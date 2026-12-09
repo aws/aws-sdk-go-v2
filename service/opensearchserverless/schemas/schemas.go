@@ -7,3754 +7,3183 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetCollection                                                            smithy.SchemaExtensions
-	eBatchGetCollectionGroup                                                       smithy.SchemaExtensions
-	eBatchGetEffectiveLifecyclePolicy                                              smithy.SchemaExtensions
-	eBatchGetLifecyclePolicy                                                       smithy.SchemaExtensions
-	eBatchGetVpcEndpoint                                                           smithy.SchemaExtensions
-	eCancelIngestionJob                                                            smithy.SchemaExtensions
-	eCreateAccessPolicy                                                            smithy.SchemaExtensions
-	eCreateCollection                                                              smithy.SchemaExtensions
-	eCreateCollectionGroup                                                         smithy.SchemaExtensions
-	eCreateIndex                                                                   smithy.SchemaExtensions
-	eCreateIngestionJob                                                            smithy.SchemaExtensions
-	eCreateIngestionStream                                                         smithy.SchemaExtensions
-	eCreateLifecyclePolicy                                                         smithy.SchemaExtensions
-	eCreateSecurityConfig                                                          smithy.SchemaExtensions
-	eCreateSecurityPolicy                                                          smithy.SchemaExtensions
-	eCreateVpcEndpoint                                                             smithy.SchemaExtensions
-	eDeleteAccessPolicy                                                            smithy.SchemaExtensions
-	eDeleteCollection                                                              smithy.SchemaExtensions
-	eDeleteCollectionGroup                                                         smithy.SchemaExtensions
-	eDeleteIndex                                                                   smithy.SchemaExtensions
-	eDeleteIngestionStream                                                         smithy.SchemaExtensions
-	eDeleteLifecyclePolicy                                                         smithy.SchemaExtensions
-	eDeleteSecurityConfig                                                          smithy.SchemaExtensions
-	eDeleteSecurityPolicy                                                          smithy.SchemaExtensions
-	eDeleteVpcEndpoint                                                             smithy.SchemaExtensions
-	eGetAccessPolicy                                                               smithy.SchemaExtensions
-	eGetAccountSettings                                                            smithy.SchemaExtensions
-	eGetIndex                                                                      smithy.SchemaExtensions
-	eGetIngestionJob                                                               smithy.SchemaExtensions
-	eGetIngestionStream                                                            smithy.SchemaExtensions
-	eGetPoliciesStats                                                              smithy.SchemaExtensions
-	eGetSecurityConfig                                                             smithy.SchemaExtensions
-	eGetSecurityPolicy                                                             smithy.SchemaExtensions
-	eListAccessPolicies                                                            smithy.SchemaExtensions
-	eListCollectionGroups                                                          smithy.SchemaExtensions
-	eListCollections                                                               smithy.SchemaExtensions
-	eListIngestionJobs                                                             smithy.SchemaExtensions
-	eListIngestionStreams                                                          smithy.SchemaExtensions
-	eListLifecyclePolicies                                                         smithy.SchemaExtensions
-	eListSecurityConfigs                                                           smithy.SchemaExtensions
-	eListSecurityPolicies                                                          smithy.SchemaExtensions
-	eListTagsForResource                                                           smithy.SchemaExtensions
-	eListVpcEndpoints                                                              smithy.SchemaExtensions
-	eTagResource                                                                   smithy.SchemaExtensions
-	eUntagResource                                                                 smithy.SchemaExtensions
-	eUpdateAccessPolicy                                                            smithy.SchemaExtensions
-	eUpdateAccountSettings                                                         smithy.SchemaExtensions
-	eUpdateCollection                                                              smithy.SchemaExtensions
-	eUpdateCollectionGroup                                                         smithy.SchemaExtensions
-	eUpdateIndex                                                                   smithy.SchemaExtensions
-	eUpdateLifecyclePolicy                                                         smithy.SchemaExtensions
-	eUpdateSecurityConfig                                                          smithy.SchemaExtensions
-	eUpdateSecurityPolicy                                                          smithy.SchemaExtensions
-	eUpdateVpcEndpoint                                                             smithy.SchemaExtensions
-	e_OpenSearchServerless                                                         smithy.SchemaExtensions
-	eAccessPolicyDetail                                                            smithy.SchemaExtensions
-	eAccessPolicyDetail_type                                                       smithy.SchemaExtensions
-	eAccessPolicyDetail_name                                                       smithy.SchemaExtensions
-	eAccessPolicyDetail_policyVersion                                              smithy.SchemaExtensions
-	eAccessPolicyDetail_description                                                smithy.SchemaExtensions
-	eAccessPolicyDetail_policy                                                     smithy.SchemaExtensions
-	eAccessPolicyDetail_createdDate                                                smithy.SchemaExtensions
-	eAccessPolicyDetail_lastModifiedDate                                           smithy.SchemaExtensions
-	eAccessPolicyStats                                                             smithy.SchemaExtensions
-	eAccessPolicyStats_DataPolicyCount                                             smithy.SchemaExtensions
-	e_AccessPolicySummaries                                                        smithy.SchemaExtensions
-	e_AccessPolicySummaries_member                                                 smithy.SchemaExtensions
-	eAccessPolicySummary                                                           smithy.SchemaExtensions
-	eAccessPolicySummary_type                                                      smithy.SchemaExtensions
-	eAccessPolicySummary_name                                                      smithy.SchemaExtensions
-	eAccessPolicySummary_policyVersion                                             smithy.SchemaExtensions
-	eAccessPolicySummary_description                                               smithy.SchemaExtensions
-	eAccessPolicySummary_createdDate                                               smithy.SchemaExtensions
-	eAccessPolicySummary_lastModifiedDate                                          smithy.SchemaExtensions
-	e_AccessPolicyType                                                             smithy.SchemaExtensions
-	eAccountSettingsDetail                                                         smithy.SchemaExtensions
-	eAccountSettingsDetail_capacityLimits                                          smithy.SchemaExtensions
-	e_Arn                                                                          smithy.SchemaExtensions
-	e_AutoscalingStatus                                                            smithy.SchemaExtensions
-	e_BucketOwnerAccountId                                                         smithy.SchemaExtensions
-	eCapacityDetails                                                               smithy.SchemaExtensions
-	eCapacityDetails_capacityInOcu                                                 smithy.SchemaExtensions
-	eCapacityDetails_autoscalingStatus                                             smithy.SchemaExtensions
-	eCapacityLimits                                                                smithy.SchemaExtensions
-	eCapacityLimits_maxIndexingCapacityInOCU                                       smithy.SchemaExtensions
-	eCapacityLimits_maxSearchCapacityInOCU                                         smithy.SchemaExtensions
-	e_ClientToken                                                                  smithy.SchemaExtensions
-	eCollectionDetail                                                              smithy.SchemaExtensions
-	eCollectionDetail_id                                                           smithy.SchemaExtensions
-	eCollectionDetail_name                                                         smithy.SchemaExtensions
-	eCollectionDetail_status                                                       smithy.SchemaExtensions
-	eCollectionDetail_type                                                         smithy.SchemaExtensions
-	eCollectionDetail_description                                                  smithy.SchemaExtensions
-	eCollectionDetail_arn                                                          smithy.SchemaExtensions
-	eCollectionDetail_kmsKeyArn                                                    smithy.SchemaExtensions
-	eCollectionDetail_standbyReplicas                                              smithy.SchemaExtensions
-	eCollectionDetail_deletionProtection                                           smithy.SchemaExtensions
-	eCollectionDetail_vectorOptions                                                smithy.SchemaExtensions
-	eCollectionDetail_createdDate                                                  smithy.SchemaExtensions
-	eCollectionDetail_lastModifiedDate                                             smithy.SchemaExtensions
-	eCollectionDetail_collectionEndpoint                                           smithy.SchemaExtensions
-	eCollectionDetail_dashboardEndpoint                                            smithy.SchemaExtensions
-	eCollectionDetail_fipsEndpoints                                                smithy.SchemaExtensions
-	eCollectionDetail_failureCode                                                  smithy.SchemaExtensions
-	eCollectionDetail_failureMessage                                               smithy.SchemaExtensions
-	eCollectionDetail_collectionGroupName                                          smithy.SchemaExtensions
-	e_CollectionDetails                                                            smithy.SchemaExtensions
-	e_CollectionDetails_member                                                     smithy.SchemaExtensions
-	eCollectionErrorDetail                                                         smithy.SchemaExtensions
-	eCollectionErrorDetail_id                                                      smithy.SchemaExtensions
-	eCollectionErrorDetail_name                                                    smithy.SchemaExtensions
-	eCollectionErrorDetail_errorMessage                                            smithy.SchemaExtensions
-	eCollectionErrorDetail_errorCode                                               smithy.SchemaExtensions
-	e_CollectionErrorDetails                                                       smithy.SchemaExtensions
-	e_CollectionErrorDetails_member                                                smithy.SchemaExtensions
-	eCollectionFilters                                                             smithy.SchemaExtensions
-	eCollectionFilters_name                                                        smithy.SchemaExtensions
-	eCollectionFilters_status                                                      smithy.SchemaExtensions
-	eCollectionFilters_collectionGroupName                                         smithy.SchemaExtensions
-	eCollectionGroupCapacityLimits                                                 smithy.SchemaExtensions
-	eCollectionGroupCapacityLimits_maxIndexingCapacityInOCU                        smithy.SchemaExtensions
-	eCollectionGroupCapacityLimits_maxSearchCapacityInOCU                          smithy.SchemaExtensions
-	eCollectionGroupCapacityLimits_minIndexingCapacityInOCU                        smithy.SchemaExtensions
-	eCollectionGroupCapacityLimits_minSearchCapacityInOCU                          smithy.SchemaExtensions
-	eCollectionGroupDetail                                                         smithy.SchemaExtensions
-	eCollectionGroupDetail_id                                                      smithy.SchemaExtensions
-	eCollectionGroupDetail_arn                                                     smithy.SchemaExtensions
-	eCollectionGroupDetail_name                                                    smithy.SchemaExtensions
-	eCollectionGroupDetail_standbyReplicas                                         smithy.SchemaExtensions
-	eCollectionGroupDetail_description                                             smithy.SchemaExtensions
-	eCollectionGroupDetail_tags                                                    smithy.SchemaExtensions
-	eCollectionGroupDetail_createdDate                                             smithy.SchemaExtensions
-	eCollectionGroupDetail_capacityLimits                                          smithy.SchemaExtensions
-	eCollectionGroupDetail_currentCapacity                                         smithy.SchemaExtensions
-	eCollectionGroupDetail_numberOfCollections                                     smithy.SchemaExtensions
-	eCollectionGroupDetail_generation                                              smithy.SchemaExtensions
-	e_CollectionGroupDetails                                                       smithy.SchemaExtensions
-	e_CollectionGroupDetails_member                                                smithy.SchemaExtensions
-	eCollectionGroupErrorDetail                                                    smithy.SchemaExtensions
-	eCollectionGroupErrorDetail_id                                                 smithy.SchemaExtensions
-	eCollectionGroupErrorDetail_name                                               smithy.SchemaExtensions
-	eCollectionGroupErrorDetail_errorMessage                                       smithy.SchemaExtensions
-	eCollectionGroupErrorDetail_errorCode                                          smithy.SchemaExtensions
-	e_CollectionGroupErrorDetails                                                  smithy.SchemaExtensions
-	e_CollectionGroupErrorDetails_member                                           smithy.SchemaExtensions
-	e_CollectionGroupId                                                            smithy.SchemaExtensions
-	e_CollectionGroupIds                                                           smithy.SchemaExtensions
-	e_CollectionGroupIds_member                                                    smithy.SchemaExtensions
-	e_CollectionGroupMaxIndexingCapacityValue                                      smithy.SchemaExtensions
-	e_CollectionGroupMaxSearchCapacityValue                                        smithy.SchemaExtensions
-	e_CollectionGroupMinIndexingCapacityValue                                      smithy.SchemaExtensions
-	e_CollectionGroupMinSearchCapacityValue                                        smithy.SchemaExtensions
-	e_CollectionGroupName                                                          smithy.SchemaExtensions
-	e_CollectionGroupNames                                                         smithy.SchemaExtensions
-	e_CollectionGroupNames_member                                                  smithy.SchemaExtensions
-	e_CollectionGroupSummaries                                                     smithy.SchemaExtensions
-	e_CollectionGroupSummaries_member                                              smithy.SchemaExtensions
-	eCollectionGroupSummary                                                        smithy.SchemaExtensions
-	eCollectionGroupSummary_id                                                     smithy.SchemaExtensions
-	eCollectionGroupSummary_arn                                                    smithy.SchemaExtensions
-	eCollectionGroupSummary_name                                                   smithy.SchemaExtensions
-	eCollectionGroupSummary_numberOfCollections                                    smithy.SchemaExtensions
-	eCollectionGroupSummary_createdDate                                            smithy.SchemaExtensions
-	eCollectionGroupSummary_capacityLimits                                         smithy.SchemaExtensions
-	eCollectionGroupSummary_generation                                             smithy.SchemaExtensions
-	e_CollectionId                                                                 smithy.SchemaExtensions
-	e_CollectionIds                                                                smithy.SchemaExtensions
-	e_CollectionIds_member                                                         smithy.SchemaExtensions
-	e_CollectionName                                                               smithy.SchemaExtensions
-	e_CollectionNames                                                              smithy.SchemaExtensions
-	e_CollectionNames_member                                                       smithy.SchemaExtensions
-	e_CollectionStatus                                                             smithy.SchemaExtensions
-	e_CollectionSummaries                                                          smithy.SchemaExtensions
-	e_CollectionSummaries_member                                                   smithy.SchemaExtensions
-	eCollectionSummary                                                             smithy.SchemaExtensions
-	eCollectionSummary_id                                                          smithy.SchemaExtensions
-	eCollectionSummary_name                                                        smithy.SchemaExtensions
-	eCollectionSummary_status                                                      smithy.SchemaExtensions
-	eCollectionSummary_arn                                                         smithy.SchemaExtensions
-	eCollectionSummary_kmsKeyArn                                                   smithy.SchemaExtensions
-	eCollectionSummary_collectionGroupName                                         smithy.SchemaExtensions
-	e_CollectionType                                                               smithy.SchemaExtensions
-	e_ConfigDescription                                                            smithy.SchemaExtensions
-	e_ConfigName                                                                   smithy.SchemaExtensions
-	eConflictException                                                             smithy.SchemaExtensions
-	eConflictException_message                                                     smithy.SchemaExtensions
-	eCreateCollectionDetail                                                        smithy.SchemaExtensions
-	eCreateCollectionDetail_id                                                     smithy.SchemaExtensions
-	eCreateCollectionDetail_name                                                   smithy.SchemaExtensions
-	eCreateCollectionDetail_status                                                 smithy.SchemaExtensions
-	eCreateCollectionDetail_type                                                   smithy.SchemaExtensions
-	eCreateCollectionDetail_description                                            smithy.SchemaExtensions
-	eCreateCollectionDetail_arn                                                    smithy.SchemaExtensions
-	eCreateCollectionDetail_kmsKeyArn                                              smithy.SchemaExtensions
-	eCreateCollectionDetail_standbyReplicas                                        smithy.SchemaExtensions
-	eCreateCollectionDetail_deletionProtection                                     smithy.SchemaExtensions
-	eCreateCollectionDetail_vectorOptions                                          smithy.SchemaExtensions
-	eCreateCollectionDetail_createdDate                                            smithy.SchemaExtensions
-	eCreateCollectionDetail_lastModifiedDate                                       smithy.SchemaExtensions
-	eCreateCollectionDetail_collectionGroupName                                    smithy.SchemaExtensions
-	eCreateCollectionGroupDetail                                                   smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_id                                                smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_arn                                               smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_name                                              smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_standbyReplicas                                   smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_description                                       smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_tags                                              smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_createdDate                                       smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_capacityLimits                                    smithy.SchemaExtensions
-	eCreateCollectionGroupDetail_generation                                        smithy.SchemaExtensions
-	eCreateIamIdentityCenterConfigOptions                                          smithy.SchemaExtensions
-	eCreateIamIdentityCenterConfigOptions_instanceArn                              smithy.SchemaExtensions
-	eCreateIamIdentityCenterConfigOptions_userAttribute                            smithy.SchemaExtensions
-	eCreateIamIdentityCenterConfigOptions_groupAttribute                           smithy.SchemaExtensions
-	eCreateVpcEndpointDetail                                                       smithy.SchemaExtensions
-	eCreateVpcEndpointDetail_id                                                    smithy.SchemaExtensions
-	eCreateVpcEndpointDetail_name                                                  smithy.SchemaExtensions
-	eCreateVpcEndpointDetail_status                                                smithy.SchemaExtensions
-	eCurrentCapacity                                                               smithy.SchemaExtensions
-	eCurrentCapacity_search                                                        smithy.SchemaExtensions
-	eCurrentCapacity_indexing                                                      smithy.SchemaExtensions
-	eDeleteCollectionDetail                                                        smithy.SchemaExtensions
-	eDeleteCollectionDetail_id                                                     smithy.SchemaExtensions
-	eDeleteCollectionDetail_name                                                   smithy.SchemaExtensions
-	eDeleteCollectionDetail_status                                                 smithy.SchemaExtensions
-	eDeleteCollectionDetail_deletionProtection                                     smithy.SchemaExtensions
-	eDeleteVpcEndpointDetail                                                       smithy.SchemaExtensions
-	eDeleteVpcEndpointDetail_id                                                    smithy.SchemaExtensions
-	eDeleteVpcEndpointDetail_name                                                  smithy.SchemaExtensions
-	eDeleteVpcEndpointDetail_status                                                smithy.SchemaExtensions
-	e_DeletionProtection                                                           smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail                                                smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail_type                                           smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail_resource                                       smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail_policyName                                     smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail_resourceType                                   smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail_retentionPeriod                                smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyDetail_noMinRetentionPeriod                           smithy.SchemaExtensions
-	e_EffectiveLifecyclePolicyDetails                                              smithy.SchemaExtensions
-	e_EffectiveLifecyclePolicyDetails_member                                       smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyErrorDetail                                           smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyErrorDetail_type                                      smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyErrorDetail_resource                                  smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyErrorDetail_errorMessage                              smithy.SchemaExtensions
-	eEffectiveLifecyclePolicyErrorDetail_errorCode                                 smithy.SchemaExtensions
-	e_EffectiveLifecyclePolicyErrorDetails                                         smithy.SchemaExtensions
-	e_EffectiveLifecyclePolicyErrorDetails_member                                  smithy.SchemaExtensions
-	eEncryptionConfig                                                              smithy.SchemaExtensions
-	eEncryptionConfig_aWSOwnedKey                                                  smithy.SchemaExtensions
-	eEncryptionConfig_kmsKeyArn                                                    smithy.SchemaExtensions
-	eFipsEndpoints                                                                 smithy.SchemaExtensions
-	eFipsEndpoints_collectionEndpoint                                              smithy.SchemaExtensions
-	eFipsEndpoints_dashboardEndpoint                                               smithy.SchemaExtensions
-	eIamFederationConfigOptions                                                    smithy.SchemaExtensions
-	eIamFederationConfigOptions_groupAttribute                                     smithy.SchemaExtensions
-	eIamFederationConfigOptions_userAttribute                                      smithy.SchemaExtensions
-	e_iamFederationGroupAttribute                                                  smithy.SchemaExtensions
-	e_iamFederationUserAttribute                                                   smithy.SchemaExtensions
-	e_IamIdentityCenterApplicationArn                                              smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions                                                smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions_instanceArn                                    smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions_applicationArn                                 smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions_applicationName                                smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions_applicationDescription                         smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions_userAttribute                                  smithy.SchemaExtensions
-	eIamIdentityCenterConfigOptions_groupAttribute                                 smithy.SchemaExtensions
-	e_IamIdentityCenterGroupAttribute                                              smithy.SchemaExtensions
-	e_IamIdentityCenterInstanceArn                                                 smithy.SchemaExtensions
-	e_IamIdentityCenterUserAttribute                                               smithy.SchemaExtensions
-	e_IndexingCapacityValue                                                        smithy.SchemaExtensions
-	e_IndexName                                                                    smithy.SchemaExtensions
-	e_IndexSchema                                                                  smithy.SchemaExtensions
-	eIngestionAlert                                                                smithy.SchemaExtensions
-	eIngestionAlert_code                                                           smithy.SchemaExtensions
-	eIngestionAlert_message                                                        smithy.SchemaExtensions
-	e_IngestionAlertCode                                                           smithy.SchemaExtensions
-	e_IngestionAlerts                                                              smithy.SchemaExtensions
-	e_IngestionAlerts_member                                                       smithy.SchemaExtensions
-	e_IngestionFailureCode                                                         smithy.SchemaExtensions
-	eIngestionFailureReason                                                        smithy.SchemaExtensions
-	eIngestionFailureReason_code                                                   smithy.SchemaExtensions
-	eIngestionFailureReason_message                                                smithy.SchemaExtensions
-	e_IngestionFailureReasons                                                      smithy.SchemaExtensions
-	e_IngestionFailureReasons_member                                               smithy.SchemaExtensions
-	e_IngestionIndexName                                                           smithy.SchemaExtensions
-	eIngestionJobDetail                                                            smithy.SchemaExtensions
-	eIngestionJobDetail_ingestionJobId                                             smithy.SchemaExtensions
-	eIngestionJobDetail_arn                                                        smithy.SchemaExtensions
-	eIngestionJobDetail_collectionId                                               smithy.SchemaExtensions
-	eIngestionJobDetail_ingestionJobName                                           smithy.SchemaExtensions
-	eIngestionJobDetail_indexName                                                  smithy.SchemaExtensions
-	eIngestionJobDetail_failureIndexName                                           smithy.SchemaExtensions
-	eIngestionJobDetail_source                                                     smithy.SchemaExtensions
-	eIngestionJobDetail_status                                                     smithy.SchemaExtensions
-	eIngestionJobDetail_state                                                      smithy.SchemaExtensions
-	eIngestionJobDetail_statistics                                                 smithy.SchemaExtensions
-	eIngestionJobDetail_revision                                                   smithy.SchemaExtensions
-	eIngestionJobDetail_createdAt                                                  smithy.SchemaExtensions
-	eIngestionJobDetail_updatedAt                                                  smithy.SchemaExtensions
-	eIngestionJobDetail_failureReasons                                             smithy.SchemaExtensions
-	eIngestionJobDetail_activeAlerts                                               smithy.SchemaExtensions
-	e_IngestionJobId                                                               smithy.SchemaExtensions
-	e_IngestionJobName                                                             smithy.SchemaExtensions
-	e_IngestionJobResourceArn                                                      smithy.SchemaExtensions
-	eIngestionJobS3Source                                                          smithy.SchemaExtensions
-	eIngestionJobS3Source_bucket                                                   smithy.SchemaExtensions
-	eIngestionJobS3Source_bucketOwnerAccountId                                     smithy.SchemaExtensions
-	eIngestionJobS3Source_keyPrefix                                                smithy.SchemaExtensions
-	eIngestionJobSource                                                            smithy.SchemaExtensions
-	eIngestionJobSource_s3                                                         smithy.SchemaExtensions
-	e_IngestionJobStatus                                                           smithy.SchemaExtensions
-	e_IngestionJobSummaries                                                        smithy.SchemaExtensions
-	e_IngestionJobSummaries_member                                                 smithy.SchemaExtensions
-	eIngestionJobSummary                                                           smithy.SchemaExtensions
-	eIngestionJobSummary_ingestionJobId                                            smithy.SchemaExtensions
-	eIngestionJobSummary_arn                                                       smithy.SchemaExtensions
-	eIngestionJobSummary_ingestionJobName                                          smithy.SchemaExtensions
-	eIngestionJobSummary_indexName                                                 smithy.SchemaExtensions
-	eIngestionJobSummary_status                                                    smithy.SchemaExtensions
-	eIngestionJobSummary_createdAt                                                 smithy.SchemaExtensions
-	eIngestionJobSummary_updatedAt                                                 smithy.SchemaExtensions
-	e_IngestionState                                                               smithy.SchemaExtensions
-	eIngestionStatistics                                                           smithy.SchemaExtensions
-	eIngestionStatistics_s3                                                        smithy.SchemaExtensions
-	eIngestionStreamDetail                                                         smithy.SchemaExtensions
-	eIngestionStreamDetail_ingestionStreamId                                       smithy.SchemaExtensions
-	eIngestionStreamDetail_arn                                                     smithy.SchemaExtensions
-	eIngestionStreamDetail_collectionId                                            smithy.SchemaExtensions
-	eIngestionStreamDetail_ingestionStreamName                                     smithy.SchemaExtensions
-	eIngestionStreamDetail_indexName                                               smithy.SchemaExtensions
-	eIngestionStreamDetail_failureIndexName                                        smithy.SchemaExtensions
-	eIngestionStreamDetail_source                                                  smithy.SchemaExtensions
-	eIngestionStreamDetail_roleArn                                                 smithy.SchemaExtensions
-	eIngestionStreamDetail_status                                                  smithy.SchemaExtensions
-	eIngestionStreamDetail_state                                                   smithy.SchemaExtensions
-	eIngestionStreamDetail_statistics                                              smithy.SchemaExtensions
-	eIngestionStreamDetail_revision                                                smithy.SchemaExtensions
-	eIngestionStreamDetail_createdAt                                               smithy.SchemaExtensions
-	eIngestionStreamDetail_updatedAt                                               smithy.SchemaExtensions
-	eIngestionStreamDetail_failureReasons                                          smithy.SchemaExtensions
-	eIngestionStreamDetail_activeAlerts                                            smithy.SchemaExtensions
-	e_IngestionStreamId                                                            smithy.SchemaExtensions
-	e_IngestionStreamName                                                          smithy.SchemaExtensions
-	e_IngestionStreamResourceArn                                                   smithy.SchemaExtensions
-	eIngestionStreamS3Source                                                       smithy.SchemaExtensions
-	eIngestionStreamS3Source_sqsArn                                                smithy.SchemaExtensions
-	eIngestionStreamS3Source_buckets                                               smithy.SchemaExtensions
-	eIngestionStreamSource                                                         smithy.SchemaExtensions
-	eIngestionStreamSource_s3                                                      smithy.SchemaExtensions
-	e_IngestionStreamStatus                                                        smithy.SchemaExtensions
-	e_IngestionStreamSummaries                                                     smithy.SchemaExtensions
-	e_IngestionStreamSummaries_member                                              smithy.SchemaExtensions
-	eIngestionStreamSummary                                                        smithy.SchemaExtensions
-	eIngestionStreamSummary_ingestionStreamId                                      smithy.SchemaExtensions
-	eIngestionStreamSummary_arn                                                    smithy.SchemaExtensions
-	eIngestionStreamSummary_ingestionStreamName                                    smithy.SchemaExtensions
-	eIngestionStreamSummary_indexName                                              smithy.SchemaExtensions
-	eIngestionStreamSummary_status                                                 smithy.SchemaExtensions
-	eIngestionStreamSummary_createdAt                                              smithy.SchemaExtensions
-	eIngestionStreamSummary_updatedAt                                              smithy.SchemaExtensions
-	e_InitialScan                                                                  smithy.SchemaExtensions
-	eInternalServerException                                                       smithy.SchemaExtensions
-	eInternalServerException_message                                               smithy.SchemaExtensions
-	eLifecyclePolicyDetail                                                         smithy.SchemaExtensions
-	eLifecyclePolicyDetail_type                                                    smithy.SchemaExtensions
-	eLifecyclePolicyDetail_name                                                    smithy.SchemaExtensions
-	eLifecyclePolicyDetail_policyVersion                                           smithy.SchemaExtensions
-	eLifecyclePolicyDetail_description                                             smithy.SchemaExtensions
-	eLifecyclePolicyDetail_policy                                                  smithy.SchemaExtensions
-	eLifecyclePolicyDetail_createdDate                                             smithy.SchemaExtensions
-	eLifecyclePolicyDetail_lastModifiedDate                                        smithy.SchemaExtensions
-	e_LifecyclePolicyDetails                                                       smithy.SchemaExtensions
-	e_LifecyclePolicyDetails_member                                                smithy.SchemaExtensions
-	eLifecyclePolicyErrorDetail                                                    smithy.SchemaExtensions
-	eLifecyclePolicyErrorDetail_type                                               smithy.SchemaExtensions
-	eLifecyclePolicyErrorDetail_name                                               smithy.SchemaExtensions
-	eLifecyclePolicyErrorDetail_errorMessage                                       smithy.SchemaExtensions
-	eLifecyclePolicyErrorDetail_errorCode                                          smithy.SchemaExtensions
-	e_LifecyclePolicyErrorDetails                                                  smithy.SchemaExtensions
-	e_LifecyclePolicyErrorDetails_member                                           smithy.SchemaExtensions
-	eLifecyclePolicyIdentifier                                                     smithy.SchemaExtensions
-	eLifecyclePolicyIdentifier_type                                                smithy.SchemaExtensions
-	eLifecyclePolicyIdentifier_name                                                smithy.SchemaExtensions
-	e_LifecyclePolicyIdentifiers                                                   smithy.SchemaExtensions
-	e_LifecyclePolicyIdentifiers_member                                            smithy.SchemaExtensions
-	eLifecyclePolicyResourceIdentifier                                             smithy.SchemaExtensions
-	eLifecyclePolicyResourceIdentifier_type                                        smithy.SchemaExtensions
-	eLifecyclePolicyResourceIdentifier_resource                                    smithy.SchemaExtensions
-	e_LifecyclePolicyResourceIdentifiers                                           smithy.SchemaExtensions
-	e_LifecyclePolicyResourceIdentifiers_member                                    smithy.SchemaExtensions
-	eLifecyclePolicyStats                                                          smithy.SchemaExtensions
-	eLifecyclePolicyStats_RetentionPolicyCount                                     smithy.SchemaExtensions
-	e_LifecyclePolicySummaries                                                     smithy.SchemaExtensions
-	e_LifecyclePolicySummaries_member                                              smithy.SchemaExtensions
-	eLifecyclePolicySummary                                                        smithy.SchemaExtensions
-	eLifecyclePolicySummary_type                                                   smithy.SchemaExtensions
-	eLifecyclePolicySummary_name                                                   smithy.SchemaExtensions
-	eLifecyclePolicySummary_policyVersion                                          smithy.SchemaExtensions
-	eLifecyclePolicySummary_description                                            smithy.SchemaExtensions
-	eLifecyclePolicySummary_createdDate                                            smithy.SchemaExtensions
-	eLifecyclePolicySummary_lastModifiedDate                                       smithy.SchemaExtensions
-	e_LifecyclePolicyType                                                          smithy.SchemaExtensions
-	e_LifecycleResource                                                            smithy.SchemaExtensions
-	e_LifecycleResourceFilter                                                      smithy.SchemaExtensions
-	e_LifecycleResourceFilter_member                                               smithy.SchemaExtensions
-	eOcuLimitExceededException                                                     smithy.SchemaExtensions
-	eOcuLimitExceededException_message                                             smithy.SchemaExtensions
-	e_openSearchServerlessEntityId                                                 smithy.SchemaExtensions
-	e_PolicyDescription                                                            smithy.SchemaExtensions
-	e_PolicyDocument                                                               smithy.SchemaExtensions
-	e_PolicyName                                                                   smithy.SchemaExtensions
-	e_PolicyVersion                                                                smithy.SchemaExtensions
-	e_Resource                                                                     smithy.SchemaExtensions
-	e_ResourceFilter                                                               smithy.SchemaExtensions
-	e_ResourceFilter_member                                                        smithy.SchemaExtensions
-	e_ResourceName                                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                                     smithy.SchemaExtensions
-	eResourceNotFoundException_message                                             smithy.SchemaExtensions
-	e_ResourceType                                                                 smithy.SchemaExtensions
-	e_RoleArn                                                                      smithy.SchemaExtensions
-	e_S3BucketNameOrArn                                                            smithy.SchemaExtensions
-	eS3Statistics                                                                  smithy.SchemaExtensions
-	eS3Statistics_objectsDiscovered                                                smithy.SchemaExtensions
-	eS3Statistics_objectsIngested                                                  smithy.SchemaExtensions
-	eS3Statistics_objectsFailed                                                    smithy.SchemaExtensions
-	eSamlConfigOptions                                                             smithy.SchemaExtensions
-	eSamlConfigOptions_metadata                                                    smithy.SchemaExtensions
-	eSamlConfigOptions_userAttribute                                               smithy.SchemaExtensions
-	eSamlConfigOptions_groupAttribute                                              smithy.SchemaExtensions
-	eSamlConfigOptions_openSearchServerlessEntityId                                smithy.SchemaExtensions
-	eSamlConfigOptions_sessionTimeout                                              smithy.SchemaExtensions
-	e_samlGroupAttribute                                                           smithy.SchemaExtensions
-	e_samlMetadata                                                                 smithy.SchemaExtensions
-	e_samlUserAttribute                                                            smithy.SchemaExtensions
-	e_SearchCapacityValue                                                          smithy.SchemaExtensions
-	eSecurityConfigDetail                                                          smithy.SchemaExtensions
-	eSecurityConfigDetail_id                                                       smithy.SchemaExtensions
-	eSecurityConfigDetail_type                                                     smithy.SchemaExtensions
-	eSecurityConfigDetail_configVersion                                            smithy.SchemaExtensions
-	eSecurityConfigDetail_description                                              smithy.SchemaExtensions
-	eSecurityConfigDetail_samlOptions                                              smithy.SchemaExtensions
-	eSecurityConfigDetail_iamIdentityCenterOptions                                 smithy.SchemaExtensions
-	eSecurityConfigDetail_iamFederationOptions                                     smithy.SchemaExtensions
-	eSecurityConfigDetail_createdDate                                              smithy.SchemaExtensions
-	eSecurityConfigDetail_lastModifiedDate                                         smithy.SchemaExtensions
-	e_SecurityConfigId                                                             smithy.SchemaExtensions
-	eSecurityConfigStats                                                           smithy.SchemaExtensions
-	eSecurityConfigStats_SamlConfigCount                                           smithy.SchemaExtensions
-	e_SecurityConfigSummaries                                                      smithy.SchemaExtensions
-	e_SecurityConfigSummaries_member                                               smithy.SchemaExtensions
-	eSecurityConfigSummary                                                         smithy.SchemaExtensions
-	eSecurityConfigSummary_id                                                      smithy.SchemaExtensions
-	eSecurityConfigSummary_type                                                    smithy.SchemaExtensions
-	eSecurityConfigSummary_configVersion                                           smithy.SchemaExtensions
-	eSecurityConfigSummary_description                                             smithy.SchemaExtensions
-	eSecurityConfigSummary_createdDate                                             smithy.SchemaExtensions
-	eSecurityConfigSummary_lastModifiedDate                                        smithy.SchemaExtensions
-	e_SecurityConfigType                                                           smithy.SchemaExtensions
-	e_SecurityGroupId                                                              smithy.SchemaExtensions
-	e_SecurityGroupIds                                                             smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                                      smithy.SchemaExtensions
-	eSecurityPolicyDetail                                                          smithy.SchemaExtensions
-	eSecurityPolicyDetail_type                                                     smithy.SchemaExtensions
-	eSecurityPolicyDetail_name                                                     smithy.SchemaExtensions
-	eSecurityPolicyDetail_policyVersion                                            smithy.SchemaExtensions
-	eSecurityPolicyDetail_description                                              smithy.SchemaExtensions
-	eSecurityPolicyDetail_policy                                                   smithy.SchemaExtensions
-	eSecurityPolicyDetail_createdDate                                              smithy.SchemaExtensions
-	eSecurityPolicyDetail_lastModifiedDate                                         smithy.SchemaExtensions
-	eSecurityPolicyStats                                                           smithy.SchemaExtensions
-	eSecurityPolicyStats_EncryptionPolicyCount                                     smithy.SchemaExtensions
-	eSecurityPolicyStats_NetworkPolicyCount                                        smithy.SchemaExtensions
-	e_SecurityPolicySummaries                                                      smithy.SchemaExtensions
-	e_SecurityPolicySummaries_member                                               smithy.SchemaExtensions
-	eSecurityPolicySummary                                                         smithy.SchemaExtensions
-	eSecurityPolicySummary_type                                                    smithy.SchemaExtensions
-	eSecurityPolicySummary_name                                                    smithy.SchemaExtensions
-	eSecurityPolicySummary_policyVersion                                           smithy.SchemaExtensions
-	eSecurityPolicySummary_description                                             smithy.SchemaExtensions
-	eSecurityPolicySummary_createdDate                                             smithy.SchemaExtensions
-	eSecurityPolicySummary_lastModifiedDate                                        smithy.SchemaExtensions
-	e_SecurityPolicyType                                                           smithy.SchemaExtensions
-	e_ServerlessGeneration                                                         smithy.SchemaExtensions
-	e_ServerlessVectorAccelerationStatus                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                       smithy.SchemaExtensions
-	e_SqsArn                                                                       smithy.SchemaExtensions
-	e_StandbyReplicas                                                              smithy.SchemaExtensions
-	eStreamBucketConfig                                                            smithy.SchemaExtensions
-	eStreamBucketConfig_bucket                                                     smithy.SchemaExtensions
-	eStreamBucketConfig_bucketOwnerAccountId                                       smithy.SchemaExtensions
-	eStreamBucketConfig_initialScan                                                smithy.SchemaExtensions
-	e_StreamBucketConfigs                                                          smithy.SchemaExtensions
-	e_StreamBucketConfigs_member                                                   smithy.SchemaExtensions
-	e_SubnetId                                                                     smithy.SchemaExtensions
-	e_SubnetIds                                                                    smithy.SchemaExtensions
-	e_SubnetIds_member                                                             smithy.SchemaExtensions
-	eTag                                                                           smithy.SchemaExtensions
-	eTag_key                                                                       smithy.SchemaExtensions
-	eTag_value                                                                     smithy.SchemaExtensions
-	e_TagKey                                                                       smithy.SchemaExtensions
-	e_TagKeys                                                                      smithy.SchemaExtensions
-	e_TagKeys_member                                                               smithy.SchemaExtensions
-	e_Tags                                                                         smithy.SchemaExtensions
-	e_Tags_member                                                                  smithy.SchemaExtensions
-	e_TagValue                                                                     smithy.SchemaExtensions
-	eUpdateCollectionDetail                                                        smithy.SchemaExtensions
-	eUpdateCollectionDetail_id                                                     smithy.SchemaExtensions
-	eUpdateCollectionDetail_name                                                   smithy.SchemaExtensions
-	eUpdateCollectionDetail_status                                                 smithy.SchemaExtensions
-	eUpdateCollectionDetail_type                                                   smithy.SchemaExtensions
-	eUpdateCollectionDetail_description                                            smithy.SchemaExtensions
-	eUpdateCollectionDetail_vectorOptions                                          smithy.SchemaExtensions
-	eUpdateCollectionDetail_kmsKeyArn                                              smithy.SchemaExtensions
-	eUpdateCollectionDetail_arn                                                    smithy.SchemaExtensions
-	eUpdateCollectionDetail_createdDate                                            smithy.SchemaExtensions
-	eUpdateCollectionDetail_lastModifiedDate                                       smithy.SchemaExtensions
-	eUpdateCollectionDetail_deletionProtection                                     smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail                                                   smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_id                                                smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_arn                                               smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_name                                              smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_description                                       smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_capacityLimits                                    smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_createdDate                                       smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_lastModifiedDate                                  smithy.SchemaExtensions
-	eUpdateCollectionGroupDetail_generation                                        smithy.SchemaExtensions
-	eUpdateIamIdentityCenterConfigOptions                                          smithy.SchemaExtensions
-	eUpdateIamIdentityCenterConfigOptions_userAttribute                            smithy.SchemaExtensions
-	eUpdateIamIdentityCenterConfigOptions_groupAttribute                           smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail                                                       smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail_id                                                    smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail_name                                                  smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail_status                                                smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail_subnetIds                                             smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail_securityGroupIds                                      smithy.SchemaExtensions
-	eUpdateVpcEndpointDetail_lastModifiedDate                                      smithy.SchemaExtensions
-	eValidationException                                                           smithy.SchemaExtensions
-	eValidationException_message                                                   smithy.SchemaExtensions
-	eVectorOptions                                                                 smithy.SchemaExtensions
-	eVectorOptions_ServerlessVectorAcceleration                                    smithy.SchemaExtensions
-	eVpcEndpointDetail                                                             smithy.SchemaExtensions
-	eVpcEndpointDetail_id                                                          smithy.SchemaExtensions
-	eVpcEndpointDetail_name                                                        smithy.SchemaExtensions
-	eVpcEndpointDetail_vpcId                                                       smithy.SchemaExtensions
-	eVpcEndpointDetail_subnetIds                                                   smithy.SchemaExtensions
-	eVpcEndpointDetail_securityGroupIds                                            smithy.SchemaExtensions
-	eVpcEndpointDetail_status                                                      smithy.SchemaExtensions
-	eVpcEndpointDetail_createdDate                                                 smithy.SchemaExtensions
-	eVpcEndpointDetail_failureCode                                                 smithy.SchemaExtensions
-	eVpcEndpointDetail_failureMessage                                              smithy.SchemaExtensions
-	e_VpcEndpointDetails                                                           smithy.SchemaExtensions
-	e_VpcEndpointDetails_member                                                    smithy.SchemaExtensions
-	eVpcEndpointErrorDetail                                                        smithy.SchemaExtensions
-	eVpcEndpointErrorDetail_id                                                     smithy.SchemaExtensions
-	eVpcEndpointErrorDetail_errorMessage                                           smithy.SchemaExtensions
-	eVpcEndpointErrorDetail_errorCode                                              smithy.SchemaExtensions
-	e_VpcEndpointErrorDetails                                                      smithy.SchemaExtensions
-	e_VpcEndpointErrorDetails_member                                               smithy.SchemaExtensions
-	eVpcEndpointFilters                                                            smithy.SchemaExtensions
-	eVpcEndpointFilters_status                                                     smithy.SchemaExtensions
-	e_VpcEndpointId                                                                smithy.SchemaExtensions
-	e_VpcEndpointIds                                                               smithy.SchemaExtensions
-	e_VpcEndpointIds_member                                                        smithy.SchemaExtensions
-	e_VpcEndpointName                                                              smithy.SchemaExtensions
-	e_VpcEndpointStatus                                                            smithy.SchemaExtensions
-	e_VpcEndpointSummaries                                                         smithy.SchemaExtensions
-	e_VpcEndpointSummaries_member                                                  smithy.SchemaExtensions
-	eVpcEndpointSummary                                                            smithy.SchemaExtensions
-	eVpcEndpointSummary_id                                                         smithy.SchemaExtensions
-	eVpcEndpointSummary_name                                                       smithy.SchemaExtensions
-	eVpcEndpointSummary_status                                                     smithy.SchemaExtensions
-	e_VpcId                                                                        smithy.SchemaExtensions
-	eBatchGetCollectionGroupRequest                                                smithy.SchemaExtensions
-	eBatchGetCollectionGroupRequest_ids                                            smithy.SchemaExtensions
-	eBatchGetCollectionGroupRequest_names                                          smithy.SchemaExtensions
-	eBatchGetCollectionGroupResponse                                               smithy.SchemaExtensions
-	eBatchGetCollectionGroupResponse_collectionGroupDetails                        smithy.SchemaExtensions
-	eBatchGetCollectionGroupResponse_collectionGroupErrorDetails                   smithy.SchemaExtensions
-	eBatchGetCollectionRequest                                                     smithy.SchemaExtensions
-	eBatchGetCollectionRequest_ids                                                 smithy.SchemaExtensions
-	eBatchGetCollectionRequest_names                                               smithy.SchemaExtensions
-	eBatchGetCollectionResponse                                                    smithy.SchemaExtensions
-	eBatchGetCollectionResponse_collectionDetails                                  smithy.SchemaExtensions
-	eBatchGetCollectionResponse_collectionErrorDetails                             smithy.SchemaExtensions
-	eBatchGetEffectiveLifecyclePolicyRequest                                       smithy.SchemaExtensions
-	eBatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers                   smithy.SchemaExtensions
-	eBatchGetEffectiveLifecyclePolicyResponse                                      smithy.SchemaExtensions
-	eBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails      smithy.SchemaExtensions
-	eBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails smithy.SchemaExtensions
-	eBatchGetLifecyclePolicyRequest                                                smithy.SchemaExtensions
-	eBatchGetLifecyclePolicyRequest_identifiers                                    smithy.SchemaExtensions
-	eBatchGetLifecyclePolicyResponse                                               smithy.SchemaExtensions
-	eBatchGetLifecyclePolicyResponse_lifecyclePolicyDetails                        smithy.SchemaExtensions
-	eBatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails                   smithy.SchemaExtensions
-	eBatchGetVpcEndpointRequest                                                    smithy.SchemaExtensions
-	eBatchGetVpcEndpointRequest_ids                                                smithy.SchemaExtensions
-	eBatchGetVpcEndpointResponse                                                   smithy.SchemaExtensions
-	eBatchGetVpcEndpointResponse_vpcEndpointDetails                                smithy.SchemaExtensions
-	eBatchGetVpcEndpointResponse_vpcEndpointErrorDetails                           smithy.SchemaExtensions
-	eCancelIngestionJobRequest                                                     smithy.SchemaExtensions
-	eCancelIngestionJobRequest_collectionId                                        smithy.SchemaExtensions
-	eCancelIngestionJobRequest_ingestionJobId                                      smithy.SchemaExtensions
-	eCancelIngestionJobRequest_clientToken                                         smithy.SchemaExtensions
-	eCancelIngestionJobResponse                                                    smithy.SchemaExtensions
-	eCancelIngestionJobResponse_ingestionJobId                                     smithy.SchemaExtensions
-	eCancelIngestionJobResponse_collectionId                                       smithy.SchemaExtensions
-	eCancelIngestionJobResponse_ingestionJobName                                   smithy.SchemaExtensions
-	eCancelIngestionJobResponse_status                                             smithy.SchemaExtensions
-	eCreateAccessPolicyRequest                                                     smithy.SchemaExtensions
-	eCreateAccessPolicyRequest_type                                                smithy.SchemaExtensions
-	eCreateAccessPolicyRequest_name                                                smithy.SchemaExtensions
-	eCreateAccessPolicyRequest_description                                         smithy.SchemaExtensions
-	eCreateAccessPolicyRequest_policy                                              smithy.SchemaExtensions
-	eCreateAccessPolicyRequest_clientToken                                         smithy.SchemaExtensions
-	eCreateAccessPolicyResponse                                                    smithy.SchemaExtensions
-	eCreateAccessPolicyResponse_accessPolicyDetail                                 smithy.SchemaExtensions
-	eCreateCollectionGroupRequest                                                  smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_name                                             smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_standbyReplicas                                  smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_description                                      smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_tags                                             smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_capacityLimits                                   smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_generation                                       smithy.SchemaExtensions
-	eCreateCollectionGroupRequest_clientToken                                      smithy.SchemaExtensions
-	eCreateCollectionGroupResponse                                                 smithy.SchemaExtensions
-	eCreateCollectionGroupResponse_createCollectionGroupDetail                     smithy.SchemaExtensions
-	eCreateCollectionRequest                                                       smithy.SchemaExtensions
-	eCreateCollectionRequest_name                                                  smithy.SchemaExtensions
-	eCreateCollectionRequest_type                                                  smithy.SchemaExtensions
-	eCreateCollectionRequest_description                                           smithy.SchemaExtensions
-	eCreateCollectionRequest_tags                                                  smithy.SchemaExtensions
-	eCreateCollectionRequest_standbyReplicas                                       smithy.SchemaExtensions
-	eCreateCollectionRequest_vectorOptions                                         smithy.SchemaExtensions
-	eCreateCollectionRequest_collectionGroupName                                   smithy.SchemaExtensions
-	eCreateCollectionRequest_encryptionConfig                                      smithy.SchemaExtensions
-	eCreateCollectionRequest_deletionProtection                                    smithy.SchemaExtensions
-	eCreateCollectionRequest_clientToken                                           smithy.SchemaExtensions
-	eCreateCollectionResponse                                                      smithy.SchemaExtensions
-	eCreateCollectionResponse_createCollectionDetail                               smithy.SchemaExtensions
-	eCreateIndexRequest                                                            smithy.SchemaExtensions
-	eCreateIndexRequest_id                                                         smithy.SchemaExtensions
-	eCreateIndexRequest_indexName                                                  smithy.SchemaExtensions
-	eCreateIndexRequest_indexSchema                                                smithy.SchemaExtensions
-	eCreateIndexResponse                                                           smithy.SchemaExtensions
-	eCreateIngestionJobRequest                                                     smithy.SchemaExtensions
-	eCreateIngestionJobRequest_collectionId                                        smithy.SchemaExtensions
-	eCreateIngestionJobRequest_ingestionJobName                                    smithy.SchemaExtensions
-	eCreateIngestionJobRequest_indexName                                           smithy.SchemaExtensions
-	eCreateIngestionJobRequest_failureIndexName                                    smithy.SchemaExtensions
-	eCreateIngestionJobRequest_source                                              smithy.SchemaExtensions
-	eCreateIngestionJobRequest_tags                                                smithy.SchemaExtensions
-	eCreateIngestionJobRequest_clientToken                                         smithy.SchemaExtensions
-	eCreateIngestionJobResponse                                                    smithy.SchemaExtensions
-	eCreateIngestionJobResponse_ingestionJobDetail                                 smithy.SchemaExtensions
-	eCreateIngestionStreamRequest                                                  smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_collectionId                                     smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_ingestionStreamName                              smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_indexName                                        smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_failureIndexName                                 smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_source                                           smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_roleArn                                          smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_tags                                             smithy.SchemaExtensions
-	eCreateIngestionStreamRequest_clientToken                                      smithy.SchemaExtensions
-	eCreateIngestionStreamResponse                                                 smithy.SchemaExtensions
-	eCreateIngestionStreamResponse_ingestionStreamDetail                           smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest                                                  smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_type                                             smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_name                                             smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_description                                      smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_policy                                           smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_clientToken                                      smithy.SchemaExtensions
-	eCreateLifecyclePolicyResponse                                                 smithy.SchemaExtensions
-	eCreateLifecyclePolicyResponse_lifecyclePolicyDetail                           smithy.SchemaExtensions
-	eCreateSecurityConfigRequest                                                   smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_type                                              smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_name                                              smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_description                                       smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_samlOptions                                       smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_iamIdentityCenterOptions                          smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_iamFederationOptions                              smithy.SchemaExtensions
-	eCreateSecurityConfigRequest_clientToken                                       smithy.SchemaExtensions
-	eCreateSecurityConfigResponse                                                  smithy.SchemaExtensions
-	eCreateSecurityConfigResponse_securityConfigDetail                             smithy.SchemaExtensions
-	eCreateSecurityPolicyRequest                                                   smithy.SchemaExtensions
-	eCreateSecurityPolicyRequest_type                                              smithy.SchemaExtensions
-	eCreateSecurityPolicyRequest_name                                              smithy.SchemaExtensions
-	eCreateSecurityPolicyRequest_description                                       smithy.SchemaExtensions
-	eCreateSecurityPolicyRequest_policy                                            smithy.SchemaExtensions
-	eCreateSecurityPolicyRequest_clientToken                                       smithy.SchemaExtensions
-	eCreateSecurityPolicyResponse                                                  smithy.SchemaExtensions
-	eCreateSecurityPolicyResponse_securityPolicyDetail                             smithy.SchemaExtensions
-	eCreateVpcEndpointRequest                                                      smithy.SchemaExtensions
-	eCreateVpcEndpointRequest_name                                                 smithy.SchemaExtensions
-	eCreateVpcEndpointRequest_vpcId                                                smithy.SchemaExtensions
-	eCreateVpcEndpointRequest_subnetIds                                            smithy.SchemaExtensions
-	eCreateVpcEndpointRequest_securityGroupIds                                     smithy.SchemaExtensions
-	eCreateVpcEndpointRequest_clientToken                                          smithy.SchemaExtensions
-	eCreateVpcEndpointResponse                                                     smithy.SchemaExtensions
-	eCreateVpcEndpointResponse_createVpcEndpointDetail                             smithy.SchemaExtensions
-	eDeleteAccessPolicyRequest                                                     smithy.SchemaExtensions
-	eDeleteAccessPolicyRequest_type                                                smithy.SchemaExtensions
-	eDeleteAccessPolicyRequest_name                                                smithy.SchemaExtensions
-	eDeleteAccessPolicyRequest_clientToken                                         smithy.SchemaExtensions
-	eDeleteAccessPolicyResponse                                                    smithy.SchemaExtensions
-	eDeleteCollectionGroupRequest                                                  smithy.SchemaExtensions
-	eDeleteCollectionGroupRequest_id                                               smithy.SchemaExtensions
-	eDeleteCollectionGroupRequest_clientToken                                      smithy.SchemaExtensions
-	eDeleteCollectionGroupResponse                                                 smithy.SchemaExtensions
-	eDeleteCollectionRequest                                                       smithy.SchemaExtensions
-	eDeleteCollectionRequest_id                                                    smithy.SchemaExtensions
-	eDeleteCollectionRequest_clientToken                                           smithy.SchemaExtensions
-	eDeleteCollectionResponse                                                      smithy.SchemaExtensions
-	eDeleteCollectionResponse_deleteCollectionDetail                               smithy.SchemaExtensions
-	eDeleteIndexRequest                                                            smithy.SchemaExtensions
-	eDeleteIndexRequest_id                                                         smithy.SchemaExtensions
-	eDeleteIndexRequest_indexName                                                  smithy.SchemaExtensions
-	eDeleteIndexResponse                                                           smithy.SchemaExtensions
-	eDeleteIngestionStreamRequest                                                  smithy.SchemaExtensions
-	eDeleteIngestionStreamRequest_collectionId                                     smithy.SchemaExtensions
-	eDeleteIngestionStreamRequest_ingestionStreamId                                smithy.SchemaExtensions
-	eDeleteIngestionStreamRequest_clientToken                                      smithy.SchemaExtensions
-	eDeleteIngestionStreamResponse                                                 smithy.SchemaExtensions
-	eDeleteIngestionStreamResponse_ingestionStreamId                               smithy.SchemaExtensions
-	eDeleteIngestionStreamResponse_collectionId                                    smithy.SchemaExtensions
-	eDeleteIngestionStreamResponse_ingestionStreamName                             smithy.SchemaExtensions
-	eDeleteIngestionStreamResponse_status                                          smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest                                                  smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest_type                                             smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest_name                                             smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest_clientToken                                      smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse                                                 smithy.SchemaExtensions
-	eDeleteSecurityConfigRequest                                                   smithy.SchemaExtensions
-	eDeleteSecurityConfigRequest_id                                                smithy.SchemaExtensions
-	eDeleteSecurityConfigRequest_clientToken                                       smithy.SchemaExtensions
-	eDeleteSecurityConfigResponse                                                  smithy.SchemaExtensions
-	eDeleteSecurityPolicyRequest                                                   smithy.SchemaExtensions
-	eDeleteSecurityPolicyRequest_type                                              smithy.SchemaExtensions
-	eDeleteSecurityPolicyRequest_name                                              smithy.SchemaExtensions
-	eDeleteSecurityPolicyRequest_clientToken                                       smithy.SchemaExtensions
-	eDeleteSecurityPolicyResponse                                                  smithy.SchemaExtensions
-	eDeleteVpcEndpointRequest                                                      smithy.SchemaExtensions
-	eDeleteVpcEndpointRequest_id                                                   smithy.SchemaExtensions
-	eDeleteVpcEndpointRequest_clientToken                                          smithy.SchemaExtensions
-	eDeleteVpcEndpointResponse                                                     smithy.SchemaExtensions
-	eDeleteVpcEndpointResponse_deleteVpcEndpointDetail                             smithy.SchemaExtensions
-	eGetAccessPolicyRequest                                                        smithy.SchemaExtensions
-	eGetAccessPolicyRequest_type                                                   smithy.SchemaExtensions
-	eGetAccessPolicyRequest_name                                                   smithy.SchemaExtensions
-	eGetAccessPolicyResponse                                                       smithy.SchemaExtensions
-	eGetAccessPolicyResponse_accessPolicyDetail                                    smithy.SchemaExtensions
-	eGetAccountSettingsRequest                                                     smithy.SchemaExtensions
-	eGetAccountSettingsResponse                                                    smithy.SchemaExtensions
-	eGetAccountSettingsResponse_accountSettingsDetail                              smithy.SchemaExtensions
-	eGetIndexRequest                                                               smithy.SchemaExtensions
-	eGetIndexRequest_id                                                            smithy.SchemaExtensions
-	eGetIndexRequest_indexName                                                     smithy.SchemaExtensions
-	eGetIndexResponse                                                              smithy.SchemaExtensions
-	eGetIndexResponse_indexSchema                                                  smithy.SchemaExtensions
-	eGetIngestionJobRequest                                                        smithy.SchemaExtensions
-	eGetIngestionJobRequest_collectionId                                           smithy.SchemaExtensions
-	eGetIngestionJobRequest_ingestionJobId                                         smithy.SchemaExtensions
-	eGetIngestionJobResponse                                                       smithy.SchemaExtensions
-	eGetIngestionJobResponse_ingestionJobDetail                                    smithy.SchemaExtensions
-	eGetIngestionStreamRequest                                                     smithy.SchemaExtensions
-	eGetIngestionStreamRequest_collectionId                                        smithy.SchemaExtensions
-	eGetIngestionStreamRequest_ingestionStreamId                                   smithy.SchemaExtensions
-	eGetIngestionStreamResponse                                                    smithy.SchemaExtensions
-	eGetIngestionStreamResponse_ingestionStreamDetail                              smithy.SchemaExtensions
-	eGetPoliciesStatsRequest                                                       smithy.SchemaExtensions
-	eGetPoliciesStatsResponse                                                      smithy.SchemaExtensions
-	eGetPoliciesStatsResponse_AccessPolicyStats                                    smithy.SchemaExtensions
-	eGetPoliciesStatsResponse_SecurityPolicyStats                                  smithy.SchemaExtensions
-	eGetPoliciesStatsResponse_SecurityConfigStats                                  smithy.SchemaExtensions
-	eGetPoliciesStatsResponse_LifecyclePolicyStats                                 smithy.SchemaExtensions
-	eGetPoliciesStatsResponse_TotalPolicyCount                                     smithy.SchemaExtensions
-	eGetSecurityConfigRequest                                                      smithy.SchemaExtensions
-	eGetSecurityConfigRequest_id                                                   smithy.SchemaExtensions
-	eGetSecurityConfigResponse                                                     smithy.SchemaExtensions
-	eGetSecurityConfigResponse_securityConfigDetail                                smithy.SchemaExtensions
-	eGetSecurityPolicyRequest                                                      smithy.SchemaExtensions
-	eGetSecurityPolicyRequest_type                                                 smithy.SchemaExtensions
-	eGetSecurityPolicyRequest_name                                                 smithy.SchemaExtensions
-	eGetSecurityPolicyResponse                                                     smithy.SchemaExtensions
-	eGetSecurityPolicyResponse_securityPolicyDetail                                smithy.SchemaExtensions
-	eListAccessPoliciesRequest                                                     smithy.SchemaExtensions
-	eListAccessPoliciesRequest_type                                                smithy.SchemaExtensions
-	eListAccessPoliciesRequest_resource                                            smithy.SchemaExtensions
-	eListAccessPoliciesRequest_nextToken                                           smithy.SchemaExtensions
-	eListAccessPoliciesRequest_maxResults                                          smithy.SchemaExtensions
-	eListAccessPoliciesResponse                                                    smithy.SchemaExtensions
-	eListAccessPoliciesResponse_accessPolicySummaries                              smithy.SchemaExtensions
-	eListAccessPoliciesResponse_nextToken                                          smithy.SchemaExtensions
-	eListCollectionGroupsRequest                                                   smithy.SchemaExtensions
-	eListCollectionGroupsRequest_nextToken                                         smithy.SchemaExtensions
-	eListCollectionGroupsRequest_maxResults                                        smithy.SchemaExtensions
-	eListCollectionGroupsResponse                                                  smithy.SchemaExtensions
-	eListCollectionGroupsResponse_collectionGroupSummaries                         smithy.SchemaExtensions
-	eListCollectionGroupsResponse_nextToken                                        smithy.SchemaExtensions
-	eListCollectionsRequest                                                        smithy.SchemaExtensions
-	eListCollectionsRequest_collectionFilters                                      smithy.SchemaExtensions
-	eListCollectionsRequest_nextToken                                              smithy.SchemaExtensions
-	eListCollectionsRequest_maxResults                                             smithy.SchemaExtensions
-	eListCollectionsResponse                                                       smithy.SchemaExtensions
-	eListCollectionsResponse_collectionSummaries                                   smithy.SchemaExtensions
-	eListCollectionsResponse_nextToken                                             smithy.SchemaExtensions
-	eListIngestionJobsRequest                                                      smithy.SchemaExtensions
-	eListIngestionJobsRequest_collectionId                                         smithy.SchemaExtensions
-	eListIngestionJobsRequest_nextToken                                            smithy.SchemaExtensions
-	eListIngestionJobsRequest_maxResults                                           smithy.SchemaExtensions
-	eListIngestionJobsResponse                                                     smithy.SchemaExtensions
-	eListIngestionJobsResponse_ingestionJobSummaries                               smithy.SchemaExtensions
-	eListIngestionJobsResponse_nextToken                                           smithy.SchemaExtensions
-	eListIngestionStreamsRequest                                                   smithy.SchemaExtensions
-	eListIngestionStreamsRequest_collectionId                                      smithy.SchemaExtensions
-	eListIngestionStreamsRequest_nextToken                                         smithy.SchemaExtensions
-	eListIngestionStreamsRequest_maxResults                                        smithy.SchemaExtensions
-	eListIngestionStreamsResponse                                                  smithy.SchemaExtensions
-	eListIngestionStreamsResponse_ingestionStreamSummaries                         smithy.SchemaExtensions
-	eListIngestionStreamsResponse_nextToken                                        smithy.SchemaExtensions
-	eListLifecyclePoliciesRequest                                                  smithy.SchemaExtensions
-	eListLifecyclePoliciesRequest_type                                             smithy.SchemaExtensions
-	eListLifecyclePoliciesRequest_resources                                        smithy.SchemaExtensions
-	eListLifecyclePoliciesRequest_nextToken                                        smithy.SchemaExtensions
-	eListLifecyclePoliciesRequest_maxResults                                       smithy.SchemaExtensions
-	eListLifecyclePoliciesResponse                                                 smithy.SchemaExtensions
-	eListLifecyclePoliciesResponse_lifecyclePolicySummaries                        smithy.SchemaExtensions
-	eListLifecyclePoliciesResponse_nextToken                                       smithy.SchemaExtensions
-	eListSecurityConfigsRequest                                                    smithy.SchemaExtensions
-	eListSecurityConfigsRequest_type                                               smithy.SchemaExtensions
-	eListSecurityConfigsRequest_nextToken                                          smithy.SchemaExtensions
-	eListSecurityConfigsRequest_maxResults                                         smithy.SchemaExtensions
-	eListSecurityConfigsResponse                                                   smithy.SchemaExtensions
-	eListSecurityConfigsResponse_securityConfigSummaries                           smithy.SchemaExtensions
-	eListSecurityConfigsResponse_nextToken                                         smithy.SchemaExtensions
-	eListSecurityPoliciesRequest                                                   smithy.SchemaExtensions
-	eListSecurityPoliciesRequest_type                                              smithy.SchemaExtensions
-	eListSecurityPoliciesRequest_resource                                          smithy.SchemaExtensions
-	eListSecurityPoliciesRequest_nextToken                                         smithy.SchemaExtensions
-	eListSecurityPoliciesRequest_maxResults                                        smithy.SchemaExtensions
-	eListSecurityPoliciesResponse                                                  smithy.SchemaExtensions
-	eListSecurityPoliciesResponse_securityPolicySummaries                          smithy.SchemaExtensions
-	eListSecurityPoliciesResponse_nextToken                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                              smithy.SchemaExtensions
-	eListVpcEndpointsRequest                                                       smithy.SchemaExtensions
-	eListVpcEndpointsRequest_vpcEndpointFilters                                    smithy.SchemaExtensions
-	eListVpcEndpointsRequest_nextToken                                             smithy.SchemaExtensions
-	eListVpcEndpointsRequest_maxResults                                            smithy.SchemaExtensions
-	eListVpcEndpointsResponse                                                      smithy.SchemaExtensions
-	eListVpcEndpointsResponse_vpcEndpointSummaries                                 smithy.SchemaExtensions
-	eListVpcEndpointsResponse_nextToken                                            smithy.SchemaExtensions
-	eTagResourceRequest                                                            smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                                smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                       smithy.SchemaExtensions
-	eTagResourceResponse                                                           smithy.SchemaExtensions
-	eUntagResourceRequest                                                          smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                              smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                  smithy.SchemaExtensions
-	eUntagResourceResponse                                                         smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest                                                     smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest_type                                                smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest_name                                                smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest_policyVersion                                       smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest_description                                         smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest_policy                                              smithy.SchemaExtensions
-	eUpdateAccessPolicyRequest_clientToken                                         smithy.SchemaExtensions
-	eUpdateAccessPolicyResponse                                                    smithy.SchemaExtensions
-	eUpdateAccessPolicyResponse_accessPolicyDetail                                 smithy.SchemaExtensions
-	eUpdateAccountSettingsRequest                                                  smithy.SchemaExtensions
-	eUpdateAccountSettingsRequest_capacityLimits                                   smithy.SchemaExtensions
-	eUpdateAccountSettingsResponse                                                 smithy.SchemaExtensions
-	eUpdateAccountSettingsResponse_accountSettingsDetail                           smithy.SchemaExtensions
-	eUpdateCollectionGroupRequest                                                  smithy.SchemaExtensions
-	eUpdateCollectionGroupRequest_id                                               smithy.SchemaExtensions
-	eUpdateCollectionGroupRequest_description                                      smithy.SchemaExtensions
-	eUpdateCollectionGroupRequest_capacityLimits                                   smithy.SchemaExtensions
-	eUpdateCollectionGroupRequest_clientToken                                      smithy.SchemaExtensions
-	eUpdateCollectionGroupResponse                                                 smithy.SchemaExtensions
-	eUpdateCollectionGroupResponse_updateCollectionGroupDetail                     smithy.SchemaExtensions
-	eUpdateCollectionRequest                                                       smithy.SchemaExtensions
-	eUpdateCollectionRequest_id                                                    smithy.SchemaExtensions
-	eUpdateCollectionRequest_description                                           smithy.SchemaExtensions
-	eUpdateCollectionRequest_vectorOptions                                         smithy.SchemaExtensions
-	eUpdateCollectionRequest_deletionProtection                                    smithy.SchemaExtensions
-	eUpdateCollectionRequest_encryptionConfig                                      smithy.SchemaExtensions
-	eUpdateCollectionRequest_clientToken                                           smithy.SchemaExtensions
-	eUpdateCollectionResponse                                                      smithy.SchemaExtensions
-	eUpdateCollectionResponse_updateCollectionDetail                               smithy.SchemaExtensions
-	eUpdateIndexRequest                                                            smithy.SchemaExtensions
-	eUpdateIndexRequest_id                                                         smithy.SchemaExtensions
-	eUpdateIndexRequest_indexName                                                  smithy.SchemaExtensions
-	eUpdateIndexRequest_indexSchema                                                smithy.SchemaExtensions
-	eUpdateIndexResponse                                                           smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest                                                  smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_type                                             smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_name                                             smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_policyVersion                                    smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_description                                      smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_policy                                           smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_clientToken                                      smithy.SchemaExtensions
-	eUpdateLifecyclePolicyResponse                                                 smithy.SchemaExtensions
-	eUpdateLifecyclePolicyResponse_lifecyclePolicyDetail                           smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest                                                   smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_id                                                smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_configVersion                                     smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_description                                       smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_samlOptions                                       smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates                   smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_iamFederationOptions                              smithy.SchemaExtensions
-	eUpdateSecurityConfigRequest_clientToken                                       smithy.SchemaExtensions
-	eUpdateSecurityConfigResponse                                                  smithy.SchemaExtensions
-	eUpdateSecurityConfigResponse_securityConfigDetail                             smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest                                                   smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest_type                                              smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest_name                                              smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest_policyVersion                                     smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest_description                                       smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest_policy                                            smithy.SchemaExtensions
-	eUpdateSecurityPolicyRequest_clientToken                                       smithy.SchemaExtensions
-	eUpdateSecurityPolicyResponse                                                  smithy.SchemaExtensions
-	eUpdateSecurityPolicyResponse_securityPolicyDetail                             smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest                                                      smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest_id                                                   smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest_addSubnetIds                                         smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest_removeSubnetIds                                      smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest_addSecurityGroupIds                                  smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest_removeSecurityGroupIds                               smithy.SchemaExtensions
-	eUpdateVpcEndpointRequest_clientToken                                          smithy.SchemaExtensions
-	eUpdateVpcEndpointResponse                                                     smithy.SchemaExtensions
-	eUpdateVpcEndpointResponse_UpdateVpcEndpointDetail                             smithy.SchemaExtensions
+const ns = "com.amazonaws.opensearchserverless"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchGetCollection                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetCollection"}
-	iBatchGetCollectionGroup                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetCollectionGroup"}
-	iBatchGetEffectiveLifecyclePolicy         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetEffectiveLifecyclePolicy"}
-	iBatchGetLifecyclePolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetLifecyclePolicy"}
-	iBatchGetVpcEndpoint                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetVpcEndpoint"}
-	iCancelIngestionJob                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CancelIngestionJob"}
-	iCreateAccessPolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateAccessPolicy"}
-	iCreateCollection                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollection"}
-	iCreateCollectionGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionGroup"}
-	iCreateIndex                              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIndex"}
-	iCreateIngestionJob                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIngestionJob"}
-	iCreateIngestionStream                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIngestionStream"}
-	iCreateLifecyclePolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateLifecyclePolicy"}
-	iCreateSecurityConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateSecurityConfig"}
-	iCreateSecurityPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateSecurityPolicy"}
-	iCreateVpcEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateVpcEndpoint"}
-	iDeleteAccessPolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteAccessPolicy"}
-	iDeleteCollection                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollection"}
-	iDeleteCollectionGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollectionGroup"}
-	iDeleteIndex                              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteIndex"}
-	iDeleteIngestionStream                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteIngestionStream"}
-	iDeleteLifecyclePolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteLifecyclePolicy"}
-	iDeleteSecurityConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteSecurityConfig"}
-	iDeleteSecurityPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteSecurityPolicy"}
-	iDeleteVpcEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteVpcEndpoint"}
-	iGetAccessPolicy                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetAccessPolicy"}
-	iGetAccountSettings                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetAccountSettings"}
-	iGetIndex                                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIndex"}
-	iGetIngestionJob                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIngestionJob"}
-	iGetIngestionStream                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIngestionStream"}
-	iGetPoliciesStats                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetPoliciesStats"}
-	iGetSecurityConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetSecurityConfig"}
-	iGetSecurityPolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetSecurityPolicy"}
-	iListAccessPolicies                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListAccessPolicies"}
-	iListCollectionGroups                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListCollectionGroups"}
-	iListCollections                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListCollections"}
-	iListIngestionJobs                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListIngestionJobs"}
-	iListIngestionStreams                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListIngestionStreams"}
-	iListLifecyclePolicies                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListLifecyclePolicies"}
-	iListSecurityConfigs                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListSecurityConfigs"}
-	iListSecurityPolicies                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListSecurityPolicies"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListTagsForResource"}
-	iListVpcEndpoints                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListVpcEndpoints"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UntagResource"}
-	iUpdateAccessPolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateAccessPolicy"}
-	iUpdateAccountSettings                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateAccountSettings"}
-	iUpdateCollection                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollection"}
-	iUpdateCollectionGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionGroup"}
-	iUpdateIndex                              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateIndex"}
-	iUpdateLifecyclePolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateLifecyclePolicy"}
-	iUpdateSecurityConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateSecurityConfig"}
-	iUpdateSecurityPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateSecurityPolicy"}
-	iUpdateVpcEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateVpcEndpoint"}
-	i_OpenSearchServerless                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "OpenSearchServerless"}
-	iAccessPolicyDetail                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AccessPolicyDetail"}
-	iAccessPolicyStats                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AccessPolicyStats"}
-	i_AccessPolicySummaries                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AccessPolicySummaries"}
-	iAccessPolicySummary                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AccessPolicySummary"}
-	i_AccessPolicyType                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AccessPolicyType"}
-	iAccountSettingsDetail                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AccountSettingsDetail"}
-	i_Arn                                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "Arn"}
-	i_AutoscalingStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "AutoscalingStatus"}
-	i_BucketOwnerAccountId                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BucketOwnerAccountId"}
-	iCapacityDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CapacityDetails"}
-	iCapacityLimits                           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CapacityLimits"}
-	i_ClientToken                             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ClientToken"}
-	iCollectionDetail                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionDetail"}
-	i_CollectionDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionDetails"}
-	iCollectionErrorDetail                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionErrorDetail"}
-	i_CollectionErrorDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionErrorDetails"}
-	iCollectionFilters                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionFilters"}
-	iCollectionGroupCapacityLimits            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupCapacityLimits"}
-	iCollectionGroupDetail                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupDetail"}
-	i_CollectionGroupDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupDetails"}
-	iCollectionGroupErrorDetail               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupErrorDetail"}
-	i_CollectionGroupErrorDetails             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupErrorDetails"}
-	i_CollectionGroupId                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupId"}
-	i_CollectionGroupIds                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupIds"}
-	i_CollectionGroupMaxIndexingCapacityValue = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupMaxIndexingCapacityValue"}
-	i_CollectionGroupMaxSearchCapacityValue   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupMaxSearchCapacityValue"}
-	i_CollectionGroupMinIndexingCapacityValue = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupMinIndexingCapacityValue"}
-	i_CollectionGroupMinSearchCapacityValue   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupMinSearchCapacityValue"}
-	i_CollectionGroupName                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupName"}
-	i_CollectionGroupNames                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupNames"}
-	i_CollectionGroupSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupSummaries"}
-	iCollectionGroupSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionGroupSummary"}
-	i_CollectionId                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionId"}
-	i_CollectionIds                           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionIds"}
-	i_CollectionName                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionName"}
-	i_CollectionNames                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionNames"}
-	i_CollectionStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionStatus"}
-	i_CollectionSummaries                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionSummaries"}
-	iCollectionSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionSummary"}
-	i_CollectionType                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CollectionType"}
-	i_ConfigDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ConfigDescription"}
-	i_ConfigName                              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ConfigName"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ConflictException"}
-	iCreateCollectionDetail                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionDetail"}
-	iCreateCollectionGroupDetail              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionGroupDetail"}
-	iCreateIamIdentityCenterConfigOptions     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIamIdentityCenterConfigOptions"}
-	iCreateVpcEndpointDetail                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateVpcEndpointDetail"}
-	iCurrentCapacity                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CurrentCapacity"}
-	iDeleteCollectionDetail                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollectionDetail"}
-	iDeleteVpcEndpointDetail                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteVpcEndpointDetail"}
-	i_DeletionProtection                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeletionProtection"}
-	iEffectiveLifecyclePolicyDetail           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "EffectiveLifecyclePolicyDetail"}
-	i_EffectiveLifecyclePolicyDetails         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "EffectiveLifecyclePolicyDetails"}
-	iEffectiveLifecyclePolicyErrorDetail      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "EffectiveLifecyclePolicyErrorDetail"}
-	i_EffectiveLifecyclePolicyErrorDetails    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "EffectiveLifecyclePolicyErrorDetails"}
-	iEncryptionConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "EncryptionConfig"}
-	iFipsEndpoints                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "FipsEndpoints"}
-	iIamFederationConfigOptions               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IamFederationConfigOptions"}
-	i_iamFederationGroupAttribute             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "iamFederationGroupAttribute"}
-	i_iamFederationUserAttribute              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "iamFederationUserAttribute"}
-	i_IamIdentityCenterApplicationArn         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IamIdentityCenterApplicationArn"}
-	iIamIdentityCenterConfigOptions           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IamIdentityCenterConfigOptions"}
-	i_IamIdentityCenterGroupAttribute         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IamIdentityCenterGroupAttribute"}
-	i_IamIdentityCenterInstanceArn            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IamIdentityCenterInstanceArn"}
-	i_IamIdentityCenterUserAttribute          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IamIdentityCenterUserAttribute"}
-	i_IndexingCapacityValue                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IndexingCapacityValue"}
-	i_IndexName                               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IndexName"}
-	i_IndexSchema                             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IndexSchema"}
-	iIngestionAlert                           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionAlert"}
-	i_IngestionAlertCode                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionAlertCode"}
-	i_IngestionAlerts                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionAlerts"}
-	i_IngestionFailureCode                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionFailureCode"}
-	iIngestionFailureReason                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionFailureReason"}
-	i_IngestionFailureReasons                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionFailureReasons"}
-	i_IngestionIndexName                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionIndexName"}
-	iIngestionJobDetail                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobDetail"}
-	i_IngestionJobId                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobId"}
-	i_IngestionJobName                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobName"}
-	i_IngestionJobResourceArn                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobResourceArn"}
-	iIngestionJobS3Source                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobS3Source"}
-	iIngestionJobSource                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobSource"}
-	i_IngestionJobStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobStatus"}
-	i_IngestionJobSummaries                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobSummaries"}
-	iIngestionJobSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionJobSummary"}
-	i_IngestionState                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionState"}
-	iIngestionStatistics                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStatistics"}
-	iIngestionStreamDetail                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamDetail"}
-	i_IngestionStreamId                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamId"}
-	i_IngestionStreamName                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamName"}
-	i_IngestionStreamResourceArn              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamResourceArn"}
-	iIngestionStreamS3Source                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamS3Source"}
-	iIngestionStreamSource                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamSource"}
-	i_IngestionStreamStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamStatus"}
-	i_IngestionStreamSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamSummaries"}
-	iIngestionStreamSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "IngestionStreamSummary"}
-	i_InitialScan                             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "InitialScan"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "InternalServerException"}
-	iLifecyclePolicyDetail                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyDetail"}
-	i_LifecyclePolicyDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyDetails"}
-	iLifecyclePolicyErrorDetail               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyErrorDetail"}
-	i_LifecyclePolicyErrorDetails             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyErrorDetails"}
-	iLifecyclePolicyIdentifier                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyIdentifier"}
-	i_LifecyclePolicyIdentifiers              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyIdentifiers"}
-	iLifecyclePolicyResourceIdentifier        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyResourceIdentifier"}
-	i_LifecyclePolicyResourceIdentifiers      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyResourceIdentifiers"}
-	iLifecyclePolicyStats                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyStats"}
-	i_LifecyclePolicySummaries                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicySummaries"}
-	iLifecyclePolicySummary                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicySummary"}
-	i_LifecyclePolicyType                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecyclePolicyType"}
-	i_LifecycleResource                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecycleResource"}
-	i_LifecycleResourceFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "LifecycleResourceFilter"}
-	iOcuLimitExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "OcuLimitExceededException"}
-	i_openSearchServerlessEntityId            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "openSearchServerlessEntityId"}
-	i_PolicyDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "PolicyDescription"}
-	i_PolicyDocument                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "PolicyDocument"}
-	i_PolicyName                              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "PolicyName"}
-	i_PolicyVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "PolicyVersion"}
-	i_Resource                                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "Resource"}
-	i_ResourceFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ResourceFilter"}
-	i_ResourceName                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ResourceName"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ResourceNotFoundException"}
-	i_ResourceType                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ResourceType"}
-	i_RoleArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "RoleArn"}
-	i_S3BucketNameOrArn                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "S3BucketNameOrArn"}
-	iS3Statistics                             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "S3Statistics"}
-	iSamlConfigOptions                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SamlConfigOptions"}
-	i_samlGroupAttribute                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "samlGroupAttribute"}
-	i_samlMetadata                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "samlMetadata"}
-	i_samlUserAttribute                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "samlUserAttribute"}
-	i_SearchCapacityValue                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SearchCapacityValue"}
-	iSecurityConfigDetail                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityConfigDetail"}
-	i_SecurityConfigId                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityConfigId"}
-	iSecurityConfigStats                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityConfigStats"}
-	i_SecurityConfigSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityConfigSummaries"}
-	iSecurityConfigSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityConfigSummary"}
-	i_SecurityConfigType                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityConfigType"}
-	i_SecurityGroupId                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityGroupId"}
-	i_SecurityGroupIds                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityGroupIds"}
-	iSecurityPolicyDetail                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityPolicyDetail"}
-	iSecurityPolicyStats                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityPolicyStats"}
-	i_SecurityPolicySummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityPolicySummaries"}
-	iSecurityPolicySummary                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityPolicySummary"}
-	i_SecurityPolicyType                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SecurityPolicyType"}
-	i_ServerlessGeneration                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ServerlessGeneration"}
-	i_ServerlessVectorAccelerationStatus      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ServerlessVectorAccelerationStatus"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ServiceQuotaExceededException"}
-	i_SqsArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SqsArn"}
-	i_StandbyReplicas                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "StandbyReplicas"}
-	iStreamBucketConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "StreamBucketConfig"}
-	i_StreamBucketConfigs                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "StreamBucketConfigs"}
-	i_SubnetId                                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SubnetId"}
-	i_SubnetIds                               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "SubnetIds"}
-	iTag                                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "Tag"}
-	i_TagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "TagKey"}
-	i_TagKeys                                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "TagKeys"}
-	i_Tags                                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "Tags"}
-	i_TagValue                                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "TagValue"}
-	iUpdateCollectionDetail                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionDetail"}
-	iUpdateCollectionGroupDetail              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionGroupDetail"}
-	iUpdateIamIdentityCenterConfigOptions     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateIamIdentityCenterConfigOptions"}
-	iUpdateVpcEndpointDetail                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateVpcEndpointDetail"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ValidationException"}
-	iVectorOptions                            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VectorOptions"}
-	iVpcEndpointDetail                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointDetail"}
-	i_VpcEndpointDetails                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointDetails"}
-	iVpcEndpointErrorDetail                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointErrorDetail"}
-	i_VpcEndpointErrorDetails                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointErrorDetails"}
-	iVpcEndpointFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointFilters"}
-	i_VpcEndpointId                           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointId"}
-	i_VpcEndpointIds                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointIds"}
-	i_VpcEndpointName                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointName"}
-	i_VpcEndpointStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointStatus"}
-	i_VpcEndpointSummaries                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointSummaries"}
-	iVpcEndpointSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcEndpointSummary"}
-	i_VpcId                                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "VpcId"}
-	iBatchGetCollectionGroupRequest           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetCollectionGroupRequest"}
-	iBatchGetCollectionGroupResponse          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetCollectionGroupResponse"}
-	iBatchGetCollectionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetCollectionRequest"}
-	iBatchGetCollectionResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetCollectionResponse"}
-	iBatchGetEffectiveLifecyclePolicyRequest  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetEffectiveLifecyclePolicyRequest"}
-	iBatchGetEffectiveLifecyclePolicyResponse = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetEffectiveLifecyclePolicyResponse"}
-	iBatchGetLifecyclePolicyRequest           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetLifecyclePolicyRequest"}
-	iBatchGetLifecyclePolicyResponse          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetLifecyclePolicyResponse"}
-	iBatchGetVpcEndpointRequest               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetVpcEndpointRequest"}
-	iBatchGetVpcEndpointResponse              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "BatchGetVpcEndpointResponse"}
-	iCancelIngestionJobRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CancelIngestionJobRequest"}
-	iCancelIngestionJobResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CancelIngestionJobResponse"}
-	iCreateAccessPolicyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateAccessPolicyRequest"}
-	iCreateAccessPolicyResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateAccessPolicyResponse"}
-	iCreateCollectionGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionGroupRequest"}
-	iCreateCollectionGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionGroupResponse"}
-	iCreateCollectionRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionRequest"}
-	iCreateCollectionResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateCollectionResponse"}
-	iCreateIndexRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIndexRequest"}
-	iCreateIndexResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIndexResponse"}
-	iCreateIngestionJobRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIngestionJobRequest"}
-	iCreateIngestionJobResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIngestionJobResponse"}
-	iCreateIngestionStreamRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIngestionStreamRequest"}
-	iCreateIngestionStreamResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateIngestionStreamResponse"}
-	iCreateLifecyclePolicyRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateLifecyclePolicyRequest"}
-	iCreateLifecyclePolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateLifecyclePolicyResponse"}
-	iCreateSecurityConfigRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateSecurityConfigRequest"}
-	iCreateSecurityConfigResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateSecurityConfigResponse"}
-	iCreateSecurityPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateSecurityPolicyRequest"}
-	iCreateSecurityPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateSecurityPolicyResponse"}
-	iCreateVpcEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateVpcEndpointRequest"}
-	iCreateVpcEndpointResponse                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "CreateVpcEndpointResponse"}
-	iDeleteAccessPolicyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteAccessPolicyRequest"}
-	iDeleteAccessPolicyResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteAccessPolicyResponse"}
-	iDeleteCollectionGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollectionGroupRequest"}
-	iDeleteCollectionGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollectionGroupResponse"}
-	iDeleteCollectionRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollectionRequest"}
-	iDeleteCollectionResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteCollectionResponse"}
-	iDeleteIndexRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteIndexRequest"}
-	iDeleteIndexResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteIndexResponse"}
-	iDeleteIngestionStreamRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteIngestionStreamRequest"}
-	iDeleteIngestionStreamResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteIngestionStreamResponse"}
-	iDeleteLifecyclePolicyRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteLifecyclePolicyRequest"}
-	iDeleteLifecyclePolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteLifecyclePolicyResponse"}
-	iDeleteSecurityConfigRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteSecurityConfigRequest"}
-	iDeleteSecurityConfigResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteSecurityConfigResponse"}
-	iDeleteSecurityPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteSecurityPolicyRequest"}
-	iDeleteSecurityPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteSecurityPolicyResponse"}
-	iDeleteVpcEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteVpcEndpointRequest"}
-	iDeleteVpcEndpointResponse                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "DeleteVpcEndpointResponse"}
-	iGetAccessPolicyRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetAccessPolicyRequest"}
-	iGetAccessPolicyResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetAccessPolicyResponse"}
-	iGetAccountSettingsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetAccountSettingsRequest"}
-	iGetAccountSettingsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetAccountSettingsResponse"}
-	iGetIndexRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIndexRequest"}
-	iGetIndexResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIndexResponse"}
-	iGetIngestionJobRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIngestionJobRequest"}
-	iGetIngestionJobResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIngestionJobResponse"}
-	iGetIngestionStreamRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIngestionStreamRequest"}
-	iGetIngestionStreamResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetIngestionStreamResponse"}
-	iGetPoliciesStatsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetPoliciesStatsRequest"}
-	iGetPoliciesStatsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetPoliciesStatsResponse"}
-	iGetSecurityConfigRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetSecurityConfigRequest"}
-	iGetSecurityConfigResponse                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetSecurityConfigResponse"}
-	iGetSecurityPolicyRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetSecurityPolicyRequest"}
-	iGetSecurityPolicyResponse                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "GetSecurityPolicyResponse"}
-	iListAccessPoliciesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListAccessPoliciesRequest"}
-	iListAccessPoliciesResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListAccessPoliciesResponse"}
-	iListCollectionGroupsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListCollectionGroupsRequest"}
-	iListCollectionGroupsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListCollectionGroupsResponse"}
-	iListCollectionsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListCollectionsRequest"}
-	iListCollectionsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListCollectionsResponse"}
-	iListIngestionJobsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListIngestionJobsRequest"}
-	iListIngestionJobsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListIngestionJobsResponse"}
-	iListIngestionStreamsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListIngestionStreamsRequest"}
-	iListIngestionStreamsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListIngestionStreamsResponse"}
-	iListLifecyclePoliciesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListLifecyclePoliciesRequest"}
-	iListLifecyclePoliciesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListLifecyclePoliciesResponse"}
-	iListSecurityConfigsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListSecurityConfigsRequest"}
-	iListSecurityConfigsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListSecurityConfigsResponse"}
-	iListSecurityPoliciesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListSecurityPoliciesRequest"}
-	iListSecurityPoliciesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListSecurityPoliciesResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListTagsForResourceResponse"}
-	iListVpcEndpointsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListVpcEndpointsRequest"}
-	iListVpcEndpointsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "ListVpcEndpointsResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UntagResourceResponse"}
-	iUpdateAccessPolicyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateAccessPolicyRequest"}
-	iUpdateAccessPolicyResponse               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateAccessPolicyResponse"}
-	iUpdateAccountSettingsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateAccountSettingsRequest"}
-	iUpdateAccountSettingsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateAccountSettingsResponse"}
-	iUpdateCollectionGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionGroupRequest"}
-	iUpdateCollectionGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionGroupResponse"}
-	iUpdateCollectionRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionRequest"}
-	iUpdateCollectionResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateCollectionResponse"}
-	iUpdateIndexRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateIndexRequest"}
-	iUpdateIndexResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateIndexResponse"}
-	iUpdateLifecyclePolicyRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateLifecyclePolicyRequest"}
-	iUpdateLifecyclePolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateLifecyclePolicyResponse"}
-	iUpdateSecurityConfigRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateSecurityConfigRequest"}
-	iUpdateSecurityConfigResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateSecurityConfigResponse"}
-	iUpdateSecurityPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateSecurityPolicyRequest"}
-	iUpdateSecurityPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateSecurityPolicyResponse"}
-	iUpdateVpcEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateVpcEndpointRequest"}
-	iUpdateVpcEndpointResponse                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchserverless", Name: "UpdateVpcEndpointResponse"}
-	pDocument                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pLong                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pFloat                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pTimestamp                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessPolicyDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPolicyDetail_type, &sAccessPolicyDetail_name, &sAccessPolicyDetail_policyVersion, &sAccessPolicyDetail_description, &sAccessPolicyDetail_policy, &sAccessPolicyDetail_createdDate, &sAccessPolicyDetail_lastModifiedDate}}
-var mAccessPolicyStats = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPolicyStats_DataPolicyCount}}
-var m_AccessPolicySummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessPolicySummaries_member}}
-var mAccessPolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPolicySummary_type, &sAccessPolicySummary_name, &sAccessPolicySummary_policyVersion, &sAccessPolicySummary_description, &sAccessPolicySummary_createdDate, &sAccessPolicySummary_lastModifiedDate}}
-var mAccountSettingsDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountSettingsDetail_capacityLimits}}
-var mCapacityDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityDetails_capacityInOcu, &sCapacityDetails_autoscalingStatus}}
-var mCapacityLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityLimits_maxIndexingCapacityInOCU, &sCapacityLimits_maxSearchCapacityInOCU}}
-var mCollectionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionDetail_id, &sCollectionDetail_name, &sCollectionDetail_status, &sCollectionDetail_type, &sCollectionDetail_description, &sCollectionDetail_arn, &sCollectionDetail_kmsKeyArn, &sCollectionDetail_standbyReplicas, &sCollectionDetail_deletionProtection, &sCollectionDetail_vectorOptions, &sCollectionDetail_createdDate, &sCollectionDetail_lastModifiedDate, &sCollectionDetail_collectionEndpoint, &sCollectionDetail_dashboardEndpoint, &sCollectionDetail_fipsEndpoints, &sCollectionDetail_failureCode, &sCollectionDetail_failureMessage, &sCollectionDetail_collectionGroupName}, Hash: &hCollectionDetail}
-var m_CollectionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionDetails_member}}
-var mCollectionErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionErrorDetail_id, &sCollectionErrorDetail_name, &sCollectionErrorDetail_errorMessage, &sCollectionErrorDetail_errorCode}}
-var m_CollectionErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionErrorDetails_member}}
-var mCollectionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionFilters_name, &sCollectionFilters_status, &sCollectionFilters_collectionGroupName}}
-var mCollectionGroupCapacityLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionGroupCapacityLimits_maxIndexingCapacityInOCU, &sCollectionGroupCapacityLimits_maxSearchCapacityInOCU, &sCollectionGroupCapacityLimits_minIndexingCapacityInOCU, &sCollectionGroupCapacityLimits_minSearchCapacityInOCU}}
-var mCollectionGroupDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionGroupDetail_id, &sCollectionGroupDetail_arn, &sCollectionGroupDetail_name, &sCollectionGroupDetail_standbyReplicas, &sCollectionGroupDetail_description, &sCollectionGroupDetail_tags, &sCollectionGroupDetail_createdDate, &sCollectionGroupDetail_capacityLimits, &sCollectionGroupDetail_currentCapacity, &sCollectionGroupDetail_numberOfCollections, &sCollectionGroupDetail_generation}, Hash: &hCollectionGroupDetail}
-var m_CollectionGroupDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionGroupDetails_member}}
-var mCollectionGroupErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionGroupErrorDetail_id, &sCollectionGroupErrorDetail_name, &sCollectionGroupErrorDetail_errorMessage, &sCollectionGroupErrorDetail_errorCode}}
-var m_CollectionGroupErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionGroupErrorDetails_member}}
-var m_CollectionGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionGroupIds_member}}
-var m_CollectionGroupNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionGroupNames_member}}
-var m_CollectionGroupSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionGroupSummaries_member}}
-var mCollectionGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionGroupSummary_id, &sCollectionGroupSummary_arn, &sCollectionGroupSummary_name, &sCollectionGroupSummary_numberOfCollections, &sCollectionGroupSummary_createdDate, &sCollectionGroupSummary_capacityLimits, &sCollectionGroupSummary_generation}}
-var m_CollectionIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionIds_member}}
-var m_CollectionNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionNames_member}}
-var m_CollectionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CollectionSummaries_member}}
-var mCollectionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCollectionSummary_id, &sCollectionSummary_name, &sCollectionSummary_status, &sCollectionSummary_arn, &sCollectionSummary_kmsKeyArn, &sCollectionSummary_collectionGroupName}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCreateCollectionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCollectionDetail_id, &sCreateCollectionDetail_name, &sCreateCollectionDetail_status, &sCreateCollectionDetail_type, &sCreateCollectionDetail_description, &sCreateCollectionDetail_arn, &sCreateCollectionDetail_kmsKeyArn, &sCreateCollectionDetail_standbyReplicas, &sCreateCollectionDetail_deletionProtection, &sCreateCollectionDetail_vectorOptions, &sCreateCollectionDetail_createdDate, &sCreateCollectionDetail_lastModifiedDate, &sCreateCollectionDetail_collectionGroupName}, Hash: &hCreateCollectionDetail}
-var mCreateCollectionGroupDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCollectionGroupDetail_id, &sCreateCollectionGroupDetail_arn, &sCreateCollectionGroupDetail_name, &sCreateCollectionGroupDetail_standbyReplicas, &sCreateCollectionGroupDetail_description, &sCreateCollectionGroupDetail_tags, &sCreateCollectionGroupDetail_createdDate, &sCreateCollectionGroupDetail_capacityLimits, &sCreateCollectionGroupDetail_generation}, Hash: &hCreateCollectionGroupDetail}
-var mCreateIamIdentityCenterConfigOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIamIdentityCenterConfigOptions_instanceArn, &sCreateIamIdentityCenterConfigOptions_userAttribute, &sCreateIamIdentityCenterConfigOptions_groupAttribute}}
-var mCreateVpcEndpointDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcEndpointDetail_id, &sCreateVpcEndpointDetail_name, &sCreateVpcEndpointDetail_status}}
-var mCurrentCapacity = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrentCapacity_search, &sCurrentCapacity_indexing}}
-var mDeleteCollectionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCollectionDetail_id, &sDeleteCollectionDetail_name, &sDeleteCollectionDetail_status, &sDeleteCollectionDetail_deletionProtection}}
-var mDeleteVpcEndpointDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcEndpointDetail_id, &sDeleteVpcEndpointDetail_name, &sDeleteVpcEndpointDetail_status}}
-var mEffectiveLifecyclePolicyDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sEffectiveLifecyclePolicyDetail_type, &sEffectiveLifecyclePolicyDetail_resource, &sEffectiveLifecyclePolicyDetail_policyName, &sEffectiveLifecyclePolicyDetail_resourceType, &sEffectiveLifecyclePolicyDetail_retentionPeriod, &sEffectiveLifecyclePolicyDetail_noMinRetentionPeriod}}
-var m_EffectiveLifecyclePolicyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_EffectiveLifecyclePolicyDetails_member}}
-var mEffectiveLifecyclePolicyErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sEffectiveLifecyclePolicyErrorDetail_type, &sEffectiveLifecyclePolicyErrorDetail_resource, &sEffectiveLifecyclePolicyErrorDetail_errorMessage, &sEffectiveLifecyclePolicyErrorDetail_errorCode}}
-var m_EffectiveLifecyclePolicyErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_EffectiveLifecyclePolicyErrorDetails_member}}
-var mEncryptionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfig_aWSOwnedKey, &sEncryptionConfig_kmsKeyArn}}
-var mFipsEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&sFipsEndpoints_collectionEndpoint, &sFipsEndpoints_dashboardEndpoint}}
-var mIamFederationConfigOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sIamFederationConfigOptions_groupAttribute, &sIamFederationConfigOptions_userAttribute}}
-var mIamIdentityCenterConfigOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sIamIdentityCenterConfigOptions_instanceArn, &sIamIdentityCenterConfigOptions_applicationArn, &sIamIdentityCenterConfigOptions_applicationName, &sIamIdentityCenterConfigOptions_applicationDescription, &sIamIdentityCenterConfigOptions_userAttribute, &sIamIdentityCenterConfigOptions_groupAttribute}}
-var mIngestionAlert = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionAlert_code, &sIngestionAlert_message}}
-var m_IngestionAlerts = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestionAlerts_member}}
-var mIngestionFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionFailureReason_code, &sIngestionFailureReason_message}}
-var m_IngestionFailureReasons = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestionFailureReasons_member}}
-var mIngestionJobDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionJobDetail_ingestionJobId, &sIngestionJobDetail_arn, &sIngestionJobDetail_collectionId, &sIngestionJobDetail_ingestionJobName, &sIngestionJobDetail_indexName, &sIngestionJobDetail_failureIndexName, &sIngestionJobDetail_source, &sIngestionJobDetail_status, &sIngestionJobDetail_state, &sIngestionJobDetail_statistics, &sIngestionJobDetail_revision, &sIngestionJobDetail_createdAt, &sIngestionJobDetail_updatedAt, &sIngestionJobDetail_failureReasons, &sIngestionJobDetail_activeAlerts}, Hash: &hIngestionJobDetail}
-var mIngestionJobS3Source = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionJobS3Source_bucket, &sIngestionJobS3Source_bucketOwnerAccountId, &sIngestionJobS3Source_keyPrefix}}
-var mIngestionJobSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionJobSource_s3}}
-var m_IngestionJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestionJobSummaries_member}}
-var mIngestionJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionJobSummary_ingestionJobId, &sIngestionJobSummary_arn, &sIngestionJobSummary_ingestionJobName, &sIngestionJobSummary_indexName, &sIngestionJobSummary_status, &sIngestionJobSummary_createdAt, &sIngestionJobSummary_updatedAt}}
-var mIngestionStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionStatistics_s3}}
-var mIngestionStreamDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionStreamDetail_ingestionStreamId, &sIngestionStreamDetail_arn, &sIngestionStreamDetail_collectionId, &sIngestionStreamDetail_ingestionStreamName, &sIngestionStreamDetail_indexName, &sIngestionStreamDetail_failureIndexName, &sIngestionStreamDetail_source, &sIngestionStreamDetail_roleArn, &sIngestionStreamDetail_status, &sIngestionStreamDetail_state, &sIngestionStreamDetail_statistics, &sIngestionStreamDetail_revision, &sIngestionStreamDetail_createdAt, &sIngestionStreamDetail_updatedAt, &sIngestionStreamDetail_failureReasons, &sIngestionStreamDetail_activeAlerts}, Hash: &hIngestionStreamDetail}
-var mIngestionStreamS3Source = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionStreamS3Source_sqsArn, &sIngestionStreamS3Source_buckets}}
-var mIngestionStreamSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionStreamSource_s3}}
-var m_IngestionStreamSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestionStreamSummaries_member}}
-var mIngestionStreamSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionStreamSummary_ingestionStreamId, &sIngestionStreamSummary_arn, &sIngestionStreamSummary_ingestionStreamName, &sIngestionStreamSummary_indexName, &sIngestionStreamSummary_status, &sIngestionStreamSummary_createdAt, &sIngestionStreamSummary_updatedAt}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLifecyclePolicyDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyDetail_type, &sLifecyclePolicyDetail_name, &sLifecyclePolicyDetail_policyVersion, &sLifecyclePolicyDetail_description, &sLifecyclePolicyDetail_policy, &sLifecyclePolicyDetail_createdDate, &sLifecyclePolicyDetail_lastModifiedDate}}
-var m_LifecyclePolicyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicyDetails_member}}
-var mLifecyclePolicyErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyErrorDetail_type, &sLifecyclePolicyErrorDetail_name, &sLifecyclePolicyErrorDetail_errorMessage, &sLifecyclePolicyErrorDetail_errorCode}}
-var m_LifecyclePolicyErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicyErrorDetails_member}}
-var mLifecyclePolicyIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyIdentifier_type, &sLifecyclePolicyIdentifier_name}}
-var m_LifecyclePolicyIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicyIdentifiers_member}}
-var mLifecyclePolicyResourceIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyResourceIdentifier_type, &sLifecyclePolicyResourceIdentifier_resource}}
-var m_LifecyclePolicyResourceIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicyResourceIdentifiers_member}}
-var mLifecyclePolicyStats = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyStats_RetentionPolicyCount}}
-var m_LifecyclePolicySummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicySummaries_member}}
-var mLifecyclePolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicySummary_type, &sLifecyclePolicySummary_name, &sLifecyclePolicySummary_policyVersion, &sLifecyclePolicySummary_description, &sLifecyclePolicySummary_createdDate, &sLifecyclePolicySummary_lastModifiedDate}}
-var m_LifecycleResourceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecycleResourceFilter_member}}
-var mOcuLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sOcuLimitExceededException_message}}
-var m_ResourceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceFilter_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3Statistics = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Statistics_objectsDiscovered, &sS3Statistics_objectsIngested, &sS3Statistics_objectsFailed}}
-var mSamlConfigOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSamlConfigOptions_metadata, &sSamlConfigOptions_userAttribute, &sSamlConfigOptions_groupAttribute, &sSamlConfigOptions_openSearchServerlessEntityId, &sSamlConfigOptions_sessionTimeout}}
-var mSecurityConfigDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityConfigDetail_id, &sSecurityConfigDetail_type, &sSecurityConfigDetail_configVersion, &sSecurityConfigDetail_description, &sSecurityConfigDetail_samlOptions, &sSecurityConfigDetail_iamIdentityCenterOptions, &sSecurityConfigDetail_iamFederationOptions, &sSecurityConfigDetail_createdDate, &sSecurityConfigDetail_lastModifiedDate}, Hash: &hSecurityConfigDetail}
-var mSecurityConfigStats = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityConfigStats_SamlConfigCount}}
-var m_SecurityConfigSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityConfigSummaries_member}}
-var mSecurityConfigSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityConfigSummary_id, &sSecurityConfigSummary_type, &sSecurityConfigSummary_configVersion, &sSecurityConfigSummary_description, &sSecurityConfigSummary_createdDate, &sSecurityConfigSummary_lastModifiedDate}}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var mSecurityPolicyDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityPolicyDetail_type, &sSecurityPolicyDetail_name, &sSecurityPolicyDetail_policyVersion, &sSecurityPolicyDetail_description, &sSecurityPolicyDetail_policy, &sSecurityPolicyDetail_createdDate, &sSecurityPolicyDetail_lastModifiedDate}}
-var mSecurityPolicyStats = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityPolicyStats_EncryptionPolicyCount, &sSecurityPolicyStats_NetworkPolicyCount}}
-var m_SecurityPolicySummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityPolicySummaries_member}}
-var mSecurityPolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityPolicySummary_type, &sSecurityPolicySummary_name, &sSecurityPolicySummary_policyVersion, &sSecurityPolicySummary_description, &sSecurityPolicySummary_createdDate, &sSecurityPolicySummary_lastModifiedDate}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mStreamBucketConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamBucketConfig_bucket, &sStreamBucketConfig_bucketOwnerAccountId, &sStreamBucketConfig_initialScan}}
-var m_StreamBucketConfigs = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamBucketConfigs_member}}
-var m_SubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIds_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mUpdateCollectionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCollectionDetail_id, &sUpdateCollectionDetail_name, &sUpdateCollectionDetail_status, &sUpdateCollectionDetail_type, &sUpdateCollectionDetail_description, &sUpdateCollectionDetail_vectorOptions, &sUpdateCollectionDetail_kmsKeyArn, &sUpdateCollectionDetail_arn, &sUpdateCollectionDetail_createdDate, &sUpdateCollectionDetail_lastModifiedDate, &sUpdateCollectionDetail_deletionProtection}, Hash: &hUpdateCollectionDetail}
-var mUpdateCollectionGroupDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCollectionGroupDetail_id, &sUpdateCollectionGroupDetail_arn, &sUpdateCollectionGroupDetail_name, &sUpdateCollectionGroupDetail_description, &sUpdateCollectionGroupDetail_capacityLimits, &sUpdateCollectionGroupDetail_createdDate, &sUpdateCollectionGroupDetail_lastModifiedDate, &sUpdateCollectionGroupDetail_generation}}
-var mUpdateIamIdentityCenterConfigOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIamIdentityCenterConfigOptions_userAttribute, &sUpdateIamIdentityCenterConfigOptions_groupAttribute}}
-var mUpdateVpcEndpointDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVpcEndpointDetail_id, &sUpdateVpcEndpointDetail_name, &sUpdateVpcEndpointDetail_status, &sUpdateVpcEndpointDetail_subnetIds, &sUpdateVpcEndpointDetail_securityGroupIds, &sUpdateVpcEndpointDetail_lastModifiedDate}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mVectorOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorOptions_ServerlessVectorAcceleration}}
-var mVpcEndpointDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcEndpointDetail_id, &sVpcEndpointDetail_name, &sVpcEndpointDetail_vpcId, &sVpcEndpointDetail_subnetIds, &sVpcEndpointDetail_securityGroupIds, &sVpcEndpointDetail_status, &sVpcEndpointDetail_createdDate, &sVpcEndpointDetail_failureCode, &sVpcEndpointDetail_failureMessage}, Hash: &hVpcEndpointDetail}
-var m_VpcEndpointDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcEndpointDetails_member}}
-var mVpcEndpointErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcEndpointErrorDetail_id, &sVpcEndpointErrorDetail_errorMessage, &sVpcEndpointErrorDetail_errorCode}}
-var m_VpcEndpointErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcEndpointErrorDetails_member}}
-var mVpcEndpointFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcEndpointFilters_status}}
-var m_VpcEndpointIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcEndpointIds_member}}
-var m_VpcEndpointSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcEndpointSummaries_member}}
-var mVpcEndpointSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcEndpointSummary_id, &sVpcEndpointSummary_name, &sVpcEndpointSummary_status}}
-var mBatchGetCollectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetCollectionGroupRequest_ids, &sBatchGetCollectionGroupRequest_names}}
-var mBatchGetCollectionGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetCollectionGroupResponse_collectionGroupDetails, &sBatchGetCollectionGroupResponse_collectionGroupErrorDetails}}
-var mBatchGetCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetCollectionRequest_ids, &sBatchGetCollectionRequest_names}}
-var mBatchGetCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetCollectionResponse_collectionDetails, &sBatchGetCollectionResponse_collectionErrorDetails}}
-var mBatchGetEffectiveLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers}}
-var mBatchGetEffectiveLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails, &sBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails}}
-var mBatchGetLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetLifecyclePolicyRequest_identifiers}}
-var mBatchGetLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetLifecyclePolicyResponse_lifecyclePolicyDetails, &sBatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails}}
-var mBatchGetVpcEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetVpcEndpointRequest_ids}}
-var mBatchGetVpcEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetVpcEndpointResponse_vpcEndpointDetails, &sBatchGetVpcEndpointResponse_vpcEndpointErrorDetails}}
-var mCancelIngestionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelIngestionJobRequest_collectionId, &sCancelIngestionJobRequest_ingestionJobId, &sCancelIngestionJobRequest_clientToken}}
-var mCancelIngestionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelIngestionJobResponse_ingestionJobId, &sCancelIngestionJobResponse_collectionId, &sCancelIngestionJobResponse_ingestionJobName, &sCancelIngestionJobResponse_status}}
-var mCreateAccessPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPolicyRequest_type, &sCreateAccessPolicyRequest_name, &sCreateAccessPolicyRequest_description, &sCreateAccessPolicyRequest_policy, &sCreateAccessPolicyRequest_clientToken}}
-var mCreateAccessPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPolicyResponse_accessPolicyDetail}}
-var mCreateCollectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCollectionGroupRequest_name, &sCreateCollectionGroupRequest_standbyReplicas, &sCreateCollectionGroupRequest_description, &sCreateCollectionGroupRequest_tags, &sCreateCollectionGroupRequest_capacityLimits, &sCreateCollectionGroupRequest_generation, &sCreateCollectionGroupRequest_clientToken}}
-var mCreateCollectionGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCollectionGroupResponse_createCollectionGroupDetail}}
-var mCreateCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCollectionRequest_name, &sCreateCollectionRequest_type, &sCreateCollectionRequest_description, &sCreateCollectionRequest_tags, &sCreateCollectionRequest_standbyReplicas, &sCreateCollectionRequest_vectorOptions, &sCreateCollectionRequest_collectionGroupName, &sCreateCollectionRequest_encryptionConfig, &sCreateCollectionRequest_deletionProtection, &sCreateCollectionRequest_clientToken}, Hash: &hCreateCollectionRequest}
-var mCreateCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCollectionResponse_createCollectionDetail}}
-var mCreateIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIndexRequest_id, &sCreateIndexRequest_indexName, &sCreateIndexRequest_indexSchema}}
-var mCreateIngestionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionJobRequest_collectionId, &sCreateIngestionJobRequest_ingestionJobName, &sCreateIngestionJobRequest_indexName, &sCreateIngestionJobRequest_failureIndexName, &sCreateIngestionJobRequest_source, &sCreateIngestionJobRequest_tags, &sCreateIngestionJobRequest_clientToken}}
-var mCreateIngestionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionJobResponse_ingestionJobDetail}}
-var mCreateIngestionStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionStreamRequest_collectionId, &sCreateIngestionStreamRequest_ingestionStreamName, &sCreateIngestionStreamRequest_indexName, &sCreateIngestionStreamRequest_failureIndexName, &sCreateIngestionStreamRequest_source, &sCreateIngestionStreamRequest_roleArn, &sCreateIngestionStreamRequest_tags, &sCreateIngestionStreamRequest_clientToken}}
-var mCreateIngestionStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionStreamResponse_ingestionStreamDetail}}
-var mCreateLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLifecyclePolicyRequest_type, &sCreateLifecyclePolicyRequest_name, &sCreateLifecyclePolicyRequest_description, &sCreateLifecyclePolicyRequest_policy, &sCreateLifecyclePolicyRequest_clientToken}}
-var mCreateLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLifecyclePolicyResponse_lifecyclePolicyDetail}}
-var mCreateSecurityConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSecurityConfigRequest_type, &sCreateSecurityConfigRequest_name, &sCreateSecurityConfigRequest_description, &sCreateSecurityConfigRequest_samlOptions, &sCreateSecurityConfigRequest_iamIdentityCenterOptions, &sCreateSecurityConfigRequest_iamFederationOptions, &sCreateSecurityConfigRequest_clientToken}}
-var mCreateSecurityConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSecurityConfigResponse_securityConfigDetail}}
-var mCreateSecurityPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSecurityPolicyRequest_type, &sCreateSecurityPolicyRequest_name, &sCreateSecurityPolicyRequest_description, &sCreateSecurityPolicyRequest_policy, &sCreateSecurityPolicyRequest_clientToken}}
-var mCreateSecurityPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSecurityPolicyResponse_securityPolicyDetail}}
-var mCreateVpcEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcEndpointRequest_name, &sCreateVpcEndpointRequest_vpcId, &sCreateVpcEndpointRequest_subnetIds, &sCreateVpcEndpointRequest_securityGroupIds, &sCreateVpcEndpointRequest_clientToken}}
-var mCreateVpcEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcEndpointResponse_createVpcEndpointDetail}}
-var mDeleteAccessPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccessPolicyRequest_type, &sDeleteAccessPolicyRequest_name, &sDeleteAccessPolicyRequest_clientToken}}
-var mDeleteCollectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCollectionGroupRequest_id, &sDeleteCollectionGroupRequest_clientToken}}
-var mDeleteCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCollectionRequest_id, &sDeleteCollectionRequest_clientToken}}
-var mDeleteCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCollectionResponse_deleteCollectionDetail}}
-var mDeleteIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIndexRequest_id, &sDeleteIndexRequest_indexName}}
-var mDeleteIngestionStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIngestionStreamRequest_collectionId, &sDeleteIngestionStreamRequest_ingestionStreamId, &sDeleteIngestionStreamRequest_clientToken}}
-var mDeleteIngestionStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIngestionStreamResponse_ingestionStreamId, &sDeleteIngestionStreamResponse_collectionId, &sDeleteIngestionStreamResponse_ingestionStreamName, &sDeleteIngestionStreamResponse_status}}
-var mDeleteLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLifecyclePolicyRequest_type, &sDeleteLifecyclePolicyRequest_name, &sDeleteLifecyclePolicyRequest_clientToken}}
-var mDeleteSecurityConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSecurityConfigRequest_id, &sDeleteSecurityConfigRequest_clientToken}}
-var mDeleteSecurityPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSecurityPolicyRequest_type, &sDeleteSecurityPolicyRequest_name, &sDeleteSecurityPolicyRequest_clientToken}}
-var mDeleteVpcEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcEndpointRequest_id, &sDeleteVpcEndpointRequest_clientToken}}
-var mDeleteVpcEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcEndpointResponse_deleteVpcEndpointDetail}}
-var mGetAccessPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessPolicyRequest_type, &sGetAccessPolicyRequest_name}}
-var mGetAccessPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessPolicyResponse_accessPolicyDetail}}
-var mGetAccountSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountSettingsResponse_accountSettingsDetail}}
-var mGetIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIndexRequest_id, &sGetIndexRequest_indexName}}
-var mGetIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIndexResponse_indexSchema}}
-var mGetIngestionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionJobRequest_collectionId, &sGetIngestionJobRequest_ingestionJobId}}
-var mGetIngestionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionJobResponse_ingestionJobDetail}}
-var mGetIngestionStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionStreamRequest_collectionId, &sGetIngestionStreamRequest_ingestionStreamId}}
-var mGetIngestionStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionStreamResponse_ingestionStreamDetail}}
-var mGetPoliciesStatsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPoliciesStatsResponse_AccessPolicyStats, &sGetPoliciesStatsResponse_SecurityPolicyStats, &sGetPoliciesStatsResponse_SecurityConfigStats, &sGetPoliciesStatsResponse_LifecyclePolicyStats, &sGetPoliciesStatsResponse_TotalPolicyCount}}
-var mGetSecurityConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSecurityConfigRequest_id}}
-var mGetSecurityConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSecurityConfigResponse_securityConfigDetail}}
-var mGetSecurityPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSecurityPolicyRequest_type, &sGetSecurityPolicyRequest_name}}
-var mGetSecurityPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSecurityPolicyResponse_securityPolicyDetail}}
-var mListAccessPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPoliciesRequest_type, &sListAccessPoliciesRequest_resource, &sListAccessPoliciesRequest_nextToken, &sListAccessPoliciesRequest_maxResults}}
-var mListAccessPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPoliciesResponse_accessPolicySummaries, &sListAccessPoliciesResponse_nextToken}}
-var mListCollectionGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCollectionGroupsRequest_nextToken, &sListCollectionGroupsRequest_maxResults}}
-var mListCollectionGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCollectionGroupsResponse_collectionGroupSummaries, &sListCollectionGroupsResponse_nextToken}}
-var mListCollectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCollectionsRequest_collectionFilters, &sListCollectionsRequest_nextToken, &sListCollectionsRequest_maxResults}}
-var mListCollectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCollectionsResponse_collectionSummaries, &sListCollectionsResponse_nextToken}}
-var mListIngestionJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionJobsRequest_collectionId, &sListIngestionJobsRequest_nextToken, &sListIngestionJobsRequest_maxResults}}
-var mListIngestionJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionJobsResponse_ingestionJobSummaries, &sListIngestionJobsResponse_nextToken}}
-var mListIngestionStreamsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionStreamsRequest_collectionId, &sListIngestionStreamsRequest_nextToken, &sListIngestionStreamsRequest_maxResults}}
-var mListIngestionStreamsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionStreamsResponse_ingestionStreamSummaries, &sListIngestionStreamsResponse_nextToken}}
-var mListLifecyclePoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLifecyclePoliciesRequest_type, &sListLifecyclePoliciesRequest_resources, &sListLifecyclePoliciesRequest_nextToken, &sListLifecyclePoliciesRequest_maxResults}}
-var mListLifecyclePoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLifecyclePoliciesResponse_lifecyclePolicySummaries, &sListLifecyclePoliciesResponse_nextToken}}
-var mListSecurityConfigsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSecurityConfigsRequest_type, &sListSecurityConfigsRequest_nextToken, &sListSecurityConfigsRequest_maxResults}}
-var mListSecurityConfigsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSecurityConfigsResponse_securityConfigSummaries, &sListSecurityConfigsResponse_nextToken}}
-var mListSecurityPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSecurityPoliciesRequest_type, &sListSecurityPoliciesRequest_resource, &sListSecurityPoliciesRequest_nextToken, &sListSecurityPoliciesRequest_maxResults}}
-var mListSecurityPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSecurityPoliciesResponse_securityPolicySummaries, &sListSecurityPoliciesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListVpcEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcEndpointsRequest_vpcEndpointFilters, &sListVpcEndpointsRequest_nextToken, &sListVpcEndpointsRequest_maxResults}}
-var mListVpcEndpointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcEndpointsResponse_vpcEndpointSummaries, &sListVpcEndpointsResponse_nextToken}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateAccessPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccessPolicyRequest_type, &sUpdateAccessPolicyRequest_name, &sUpdateAccessPolicyRequest_policyVersion, &sUpdateAccessPolicyRequest_description, &sUpdateAccessPolicyRequest_policy, &sUpdateAccessPolicyRequest_clientToken}}
-var mUpdateAccessPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccessPolicyResponse_accessPolicyDetail}}
-var mUpdateAccountSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountSettingsRequest_capacityLimits}}
-var mUpdateAccountSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountSettingsResponse_accountSettingsDetail}}
-var mUpdateCollectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCollectionGroupRequest_id, &sUpdateCollectionGroupRequest_description, &sUpdateCollectionGroupRequest_capacityLimits, &sUpdateCollectionGroupRequest_clientToken}}
-var mUpdateCollectionGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCollectionGroupResponse_updateCollectionGroupDetail}}
-var mUpdateCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCollectionRequest_id, &sUpdateCollectionRequest_description, &sUpdateCollectionRequest_vectorOptions, &sUpdateCollectionRequest_deletionProtection, &sUpdateCollectionRequest_encryptionConfig, &sUpdateCollectionRequest_clientToken}}
-var mUpdateCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCollectionResponse_updateCollectionDetail}}
-var mUpdateIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIndexRequest_id, &sUpdateIndexRequest_indexName, &sUpdateIndexRequest_indexSchema}}
-var mUpdateLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLifecyclePolicyRequest_type, &sUpdateLifecyclePolicyRequest_name, &sUpdateLifecyclePolicyRequest_policyVersion, &sUpdateLifecyclePolicyRequest_description, &sUpdateLifecyclePolicyRequest_policy, &sUpdateLifecyclePolicyRequest_clientToken}}
-var mUpdateLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLifecyclePolicyResponse_lifecyclePolicyDetail}}
-var mUpdateSecurityConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSecurityConfigRequest_id, &sUpdateSecurityConfigRequest_configVersion, &sUpdateSecurityConfigRequest_description, &sUpdateSecurityConfigRequest_samlOptions, &sUpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates, &sUpdateSecurityConfigRequest_iamFederationOptions, &sUpdateSecurityConfigRequest_clientToken}}
-var mUpdateSecurityConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSecurityConfigResponse_securityConfigDetail}}
-var mUpdateSecurityPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSecurityPolicyRequest_type, &sUpdateSecurityPolicyRequest_name, &sUpdateSecurityPolicyRequest_policyVersion, &sUpdateSecurityPolicyRequest_description, &sUpdateSecurityPolicyRequest_policy, &sUpdateSecurityPolicyRequest_clientToken}}
-var mUpdateSecurityPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSecurityPolicyResponse_securityPolicyDetail}}
-var mUpdateVpcEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVpcEndpointRequest_id, &sUpdateVpcEndpointRequest_addSubnetIds, &sUpdateVpcEndpointRequest_removeSubnetIds, &sUpdateVpcEndpointRequest_addSecurityGroupIds, &sUpdateVpcEndpointRequest_removeSecurityGroupIds, &sUpdateVpcEndpointRequest_clientToken}}
-var mUpdateVpcEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVpcEndpointResponse_UpdateVpcEndpointDetail}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hCollectionDetail = smithy.MemberHash{Seed: 33, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehy7J,
+	eqr0D,
+	eFDhA,
+	eW8xW,
+	eWD45,
+	eqyoT,
+	e8jHK,
+	esuqx,
+	enG7B,
+	e9Wwg,
+	eBn6u,
+	e76St,
+	eAMqP,
+	eFqhJ,
+	ez8kU,
+	e7MPx,
+	evROr,
+	eS2SV,
+	ejaIZ,
+	ecWTi,
+	eoh7M,
+	etbPW,
+	eRit7,
+	eKw2l,
+	eHqu7,
+	eEFQ1,
+	e8p2r,
+	ehCKr,
+	ezmnj,
+	er4nm,
+	eelBi,
+	ee04V,
+	e1qbg,
+	elSGa,
+	efIJx,
+	e2r5S,
+	efp2l,
+	eJBMc,
+	efyC2,
+	esne7,
+	eqaqJ,
+	eM9Sf,
+	ehmpS,
+	eTF9d,
+	edZFM,
+	eYFoU,
+	eUNRB,
+	ePwnU,
+	eWjFI,
+	e6j6D,
+	eyLfA,
+	elaVT,
+	eNT74,
+	ekpVu,
+	eXwPu,
+	erVuz, esLlL, efZCy, eIZOt, ekI22, eqvDu, e8VPp, ea8OC,
+	ede8g, ertFO,
+	eOs40, eOY6X,
+	eIUqY, eO8ji, e1BCB, erkJZ, elYzU, eIywH, e1c8Y,
+	eHVee,
+	enCt4, e5PzQ,
+	ec9eP,
+	ewaz7,
+	eG4o4,
+	ewtvX, euBDE, e0tTD,
+	eW5lR, eROxg, eMCjT,
+	eMQq9,
+	eOmOu, eMpAy, eWMfT, eh5Mr, earlp, eEkWC, ejUTg, eAtlP, etDgc, eahab, e2v4B, ejrIo, ejrh1, eggjx, ewGZC, er29g, e8YTI, eRlcc, ewwLB,
+	ebe67, eGA8Z,
+	eb2QP, e0nRW, ejCTs, erqBz, eF3wt,
+	eEbsQ, exRnW,
+	eA2jz, e6EVw, eFJEp, ecyKC,
+	eiv5b, eJYKR, eTmp8, eNSk2, eAXiE,
+	e7xwA, eAmrY, epBkQ, eOXaC, eiGIM, eu4P5, et3Xs, ejWjE, e6f9k, eaiyq, eD3Bl, eGftr,
+	eBHuW, ebkDS,
+	ew05g, eVNEY, eFqnJ, e2Nxi, elhzf,
+	eIGzN, eN1Xi,
+	ehYrY,
+	erTQk, egWI4,
+	ea487,
+	eyOEX,
+	es1O2,
+	eDQxi,
+	enyBR,
+	eDmZz, eofUQ,
+	exO9L, elW0h,
+	eBWjY, eHC0i, eO70n, eUGZW, eLHuO, enP6O, eIjBU, eb7bh,
+	eqzvG,
+	eOhlX, eeEIH,
+	eTG4h,
+	e91bN, eLfeE,
+	eabVa,
+	egXgZ, ettZ7,
+	eBV2B, ebwU4, eco8n, eRcDQ, e3sVf, eMzZa, e9RQ3,
+	e347o,
+	eg1Gq,
+	ehIrv,
+	erXRE, eXdI4,
+	e66fv, eFq70, elRun, eVIOU, eRzMe, e2LLV, etyaj, eY0h7, ek20w, eChb0, eww75, egJDX, eG2eM, eoUJe,
+	efdVp, eUJ6H, eojOF, epo9b, eynO3, eU208, eOQJr, ewfyo, ewekG, eck7H,
+	e0tnI, eHfQt, er9xB, e8fw1,
+	ebfY3, emgq9, eeAWY, eHOOJ,
+	eU4wZ, eLedi, e7V3p,
+	ebd51, eeK39, eVubm, ezZHV, euJow,
+	ex0KM, eRl67, eXiUg, e39ZD,
+	ewx3y,
+	ewfuS, etPvk, eWZWr, eMiGg, edyMH, eCCHK, eGoPY,
+	eje7w, evG1u,
+	e1QQv, eJfM9, eJsso, eJLUs, eexfh,
+	e84AR, eCUdG,
+	e1Y4n, eOC0b, e7k3m,
+	eRuuf, eJTzA, eSfWI,
+	emKAa, eNMSw, eZySi,
+	evPlw,
+	eFGuI,
+	eBe6N,
+	eSg7g, epWLb, edMgw, eqrcj, eoIMl, elpvB, e6VnX,
+	eZ3tw,
+	eOyHa,
+	en1iu,
+	e35H7,
+	ev9iN,
+	e2LEP,
+	e1yCp, e3u8G, emoq4,
+	eE2KF,
+	e8skW, eLfYM,
+	eTv3Y,
+	edDFo, eR0xN, eCL9E,
+	eog4x, eJd6R,
+	ed6ng,
+	etmjA, e4Dv9, e11dA, e90M8, eHoVa, ewXLW, eBRWz, eCQWJ, eow2Q, esvCj, eoC8S, ekFEK, eoOsE, e3eOZ, ezy3D, eX0nH,
+	euf87,
+	eQmtv,
+	e31Wg,
+	eAcEe, eWk6O, ebVE2, ePsqL,
+	eyvwi, eTHPP,
+	eDO90,
+	ex1u5, eZAG5,
+	eyYn1, eNiML, eYACD, ezHfR, erfuB, eLa2P, eggPL, elLoU,
+	eGMpK,
+	em0Yk, ergkm,
+	eBvsg, eh7x8, eMY8q, enlkF, eJHik, eeusY, el3vd, e4BWH, eWlvf, eL7Gw, evtu8, eoZyy, ea1HX, eUZFv, eB9uU, ePE3z, eQa9l,
+	eF3yc,
+	ezgtR,
+	eWhd3,
+	em9qb, eEgGt, egWOk,
+	eNuJB, eGQpJ,
+	ezpre,
+	e2LC7, e2Vvw,
+	eyaa9, eR8IP, eNTcG, eXBjA, eGqPR, elLoT, e3I1d, echo7,
+	eIVMh,
+	ew1MU, eFXmQ,
+	etxKo, eUkkn, e9YcG, ecKxD, eza0O, e5WYd, eJkoj, eLsmF,
+	eWbm8, eD2NG,
+	eolGm, e3RxD, ec0ZN, e774o, efwB1,
+	eZdaL, ebd9Q,
+	etcQm, e7kng, e30oL,
+	ejLBk, eo7Le,
+	ebVRK, eWTnW, eWU1F,
+	edSGr, efTbX,
+	eKZvV, epnsr,
+	exPSa, eWk5d,
+	ekbLk, eWX4h, efEIu, ee6r6, eIh28, edfqc, ehLjS,
+	efgJu,
+	ep5vm,
+	e9hR8, eMU1e,
+	epgqE, eZoVW,
+	e2dUg,
+	eRw9t,
+	eYAeA,
+	e6xO3,
+	eqyW2,
+	eyLCJ,
+	ezSRN, eUQ8d,
+	eSKtp,
+	evunP, ezfzD,
+	egfo9,
+	eRsV6,
+	eLsjj,
+	ec3x4, e2ah5, eYfh0, eX3BO,
+	e59Ba, eDVwW, e4jSi, er88x, eyBGm, eACoX,
+	e39mb,
+	eOP58,
+	eMvaU,
+	ebFKJ,
+	eKZeR, eUR0x, eZi5n, e1OZR, ePa5c, ekiw9, elXWa, eDGCK, e58ng, emPxS,
+	eCrVr,
+	eAuNg, eE19A,
+	eC2eJ, elTUJ,
+	eL0xs, epHv1, ecodu, ebHvU, esho0, eeWla, e3n4Y,
+	eIkAd,
+	eGTa8,
+	eP7pJ, e0WCH,
+	eMTov, eAAo2, eoyhO, e097y, ecWWN, etF7w, ehfwW, e6jz7,
+	e8REh, eQVFl, exyVs,
+	ejjEM, ePpFr,
+	e8Ozn, eHS7k, eNx9X, eJDAj, e8Ys1, eV4wI, e3Jle,
+	euljR,
+	eOumO,
+	eALju,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	e2NUE,
+	e2YjU,
+	ezD0Z, eFcGn, emQgy, ercWx,
+	eXdeR, eFmce,
+	epeDF,
+	eOzZV, evkqu,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	efjVt, eo40S, eu2zn, eDAHk, eVUeM, et9fS, eG2I4, e5ino, eXNMb, eduHV, e4yom, eXHp6,
+	ex0t2, e9VUA, eD7Ie, e06s3, e2OM5, e2Ihp, eLouL, ef1nF, egY4k,
+	euFzp, enyys, eJPZQ,
+	e2EW6, elobN, eMgZR, eOXOU, ecctd, eyelK, e6X7E,
+	eOfYK, eCVAt,
+	eWd4l, e3hLk,
+	ecsHU, erT0p, etijP, ecwCk, el93W, eaDiI, e1lFY, eR4lL, eC7Se, eTqPj,
+	eQEIw, ePIcO,
+	e8q1R, eej4r, esRkD, ecTMs,
+	e0dnX, e9hJ9,
+	eUKZd, etxNc,
+	eFV0Q,
+	etAtS, eVLSe,
+	eLrDx,
+	eL7Ol,
+	ez3Yl, eLbP8,
+	eMpG1, eyBPa, eaZd9, e01YK,
+	ebhaQ,
+	eEYX8, etabq, eTkvA,
+	eHEvP, eDodX, ep9tC,
+	e3pcF, eAIvr, edB6V,
+	eu7Vr, ewBlA, eBsvx,
+	eizXX, edF6k,
+	eeUMR, e0Ao5, eNBvn,
+	eCMbb, exMuT,
+	e28PP, eajio, e2m75,
+	edeyo, eqNdi,
+	eCF2K, ehaZK, ekXSe,
+	efLaj, eAVw1, e31cA, eRMZT,
+	ejCwr, e6uYD, eBw5a, et3he, ePNQ8,
+	e1mtL, epAbb, ejcnW, eLG1C, eiibx, enfcq,
+	eSd6P, eQpkK,
+	eYu7A, eECYm, eJ1fE, eHbkS, eO7Dj, e6CdQ, e9z0L, eFXYo,
+	ey8LC, eqrt2,
+	eChal, eVx0E, eOlpk, eNrbr, ebt8J, eMcoy, enl47, eG7Yp, ew3tp, eESpJ, eEZdZ,
+	eeHgs, e2KBd,
+	etwiM, e7m39, e112p, eHlxp,
+	eePCL,
+	eL60C, eqtQh, eMCI0, ed8OC, elVui, e1nPc, eH4PY, e1UXL,
+	eKlh4, eJS99,
+	eNwyG, e36Q6, eXbIX, efwFj, eKGvl, eU7Qx, ejlhu, e1tM1, e9bFl,
+	e8Bnr, ebHHh,
+	eBlS0, ePPa5, eA6dr, eeBiZ, etevC, e7WkR,
+	eZZCK, eT1rV,
+	eDzfX, eHoX2, e1qZl, evWUi, et7nI, e3clN, eZK52, eCPlm,
+	e0Q3m, ePbVB,
+	eMDK4, ervtW, eaDRP, egVun, eJ3Sk, e27YY,
+	eu5K7, eZvcH,
+	edFjv, endrf, emp1H, eO2Ox, eQVBD, eYygs,
+	e0mp6, ejycc,
+	e371n, eHbSp, eEfME, eVCAH,
+	ej4Lv,
+	eme6t, eyWwP, eOGWg,
+	eY5nc,
+	eJdLx, eJgWQ, eLCeI,
+	enqc1, e2Evu,
+	e2mF4, eCQDw, e8W9O,
+	egbjW,
+	ex2dR, e0EhC, etRyM, eIKDx,
+	eXiUE, eCmyy, e7oAh, eSZxJ, e9HTA,
+	eODyc, eRald, eMSph, e0r1p,
+	e6mO0,
+	eppgH, emDbn, ep97d,
+	eu0Do,
+	ezFeT, ep20P, eRTwK, eodBc,
+	eE86t,
+	ejKeF, eWFyp, ecB40,
+	eOKtQ, ekPBW,
+	eGnxC, eJofC, exdhh,
+	ecelH, eMgIP,
+	eYi5d,
+	eSNyc, eHGZI,
+	eIg7c, eR9YK, eugax,
+	eoT7w, eBE6O,
+	eiBN4, eS349, e1fbb,
+	e2I2N, eHOWj,
+	ezKNV, e7gdL, e2RRE,
+	eLUeU, e4YuV,
+	evU4U,
+	ehhF0, e94gj, evqNv, eO5SH, eNs9M, edPGP,
+	eVkDH, eyQo7,
+	eXdIV, e6nll,
+	exYB0, eh8oz, eZm3Q,
+	ezIin, eVsnJ,
+	eR5fS, e02L8, e1689, epT4L, ezcly,
+	ee239, eYXhm, eendz,
+	eGyCE, evHQK, ekCLh,
+	ebkon, eRptL, eQ2CX,
+	eHjfX, eWUWE, eNWfc, eJhdh,
+	eJnS4, ebasl, eqeCD,
+	eeIeJ, emHQq, e6aw2, e9JqZ,
+	exJ2s, ed896, eQdIf,
+	eKK6O, eSbAn, eobeE, efohh,
+	eHVaI, emWu9, eIoTC,
+	eYPsa, ejpk8, et82L, evTmK, eUcAD,
+	ePy5d, eDS6j, ejjEB,
+	ek74V, e5vgH, eaerx, esQ3Z,
+	e0KRu, eDio5, e6xEd,
+	e3juf, ehmNz, eGQQr, excJP, edlql,
+	eyUig, eYpHN, ecwjc,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eOKsb, exTQO, eJk8y, ekpRK,
+	eEQr3, eY2Ay, eoasW,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	epg53, ec6gd, egevs, e5eQD, eTlQh, eHzzb, epUIZ,
+	eUHym, eOoSO,
+	eLzh3, eBO5Z,
+	eXhXD, ebcUE,
+	eIelz, ecmh0, el4lB, eAAVp, emIQO,
+	eR8t6, eJFXp,
+	eF4NJ, eqxTD, esJpv, eJLrN, eKKfi, egMrp, eF7qm,
+	etX3x, eLAt1,
+	ed2sR, e294R, eN0ky, ewYHB,
+	eZ9WD,
+	eCCtm, eZTxb, e3lpe, eyfgx, e3Jwh, eCEJX, es9RE,
+	edv1j, ejzk2,
+	eE1PV, emwsd, eococ, ezb0b, e1I5A, e1gv8, e2FaS, eTvFU,
+	eAtiY, esvGF,
+	e1uv4, eMCLJ, eMm8o, etWCm, eJhie, eNMlT, e5ayG,
+	eE5Gs, e8EEV,
+	eXecD, e3kqg, eB8ME, eJq6V, e3l2B, euEwr, en8vL,
+	eVbDq, e2hgU smithy.SchemaExtensions
+
+var ihy7J = n("BatchGetCollection")
+var iqr0D = n("BatchGetCollectionGroup")
+var iFDhA = n("BatchGetEffectiveLifecyclePolicy")
+var iW8xW = n("BatchGetLifecyclePolicy")
+var iWD45 = n("BatchGetVpcEndpoint")
+var iqyoT = n("CancelIngestionJob")
+var i8jHK = n("CreateAccessPolicy")
+var isuqx = n("CreateCollection")
+var inG7B = n("CreateCollectionGroup")
+var i9Wwg = n("CreateIndex")
+var iBn6u = n("CreateIngestionJob")
+var i76St = n("CreateIngestionStream")
+var iAMqP = n("CreateLifecyclePolicy")
+var iFqhJ = n("CreateSecurityConfig")
+var iz8kU = n("CreateSecurityPolicy")
+var i7MPx = n("CreateVpcEndpoint")
+var ivROr = n("DeleteAccessPolicy")
+var iS2SV = n("DeleteCollection")
+var ijaIZ = n("DeleteCollectionGroup")
+var icWTi = n("DeleteIndex")
+var ioh7M = n("DeleteIngestionStream")
+var itbPW = n("DeleteLifecyclePolicy")
+var iRit7 = n("DeleteSecurityConfig")
+var iKw2l = n("DeleteSecurityPolicy")
+var iHqu7 = n("DeleteVpcEndpoint")
+var iEFQ1 = n("GetAccessPolicy")
+var i8p2r = n("GetAccountSettings")
+var ihCKr = n("GetIndex")
+var izmnj = n("GetIngestionJob")
+var ir4nm = n("GetIngestionStream")
+var ielBi = n("GetPoliciesStats")
+var ie04V = n("GetSecurityConfig")
+var i1qbg = n("GetSecurityPolicy")
+var ilSGa = n("ListAccessPolicies")
+var ifIJx = n("ListCollectionGroups")
+var i2r5S = n("ListCollections")
+var ifp2l = n("ListIngestionJobs")
+var iJBMc = n("ListIngestionStreams")
+var ifyC2 = n("ListLifecyclePolicies")
+var isne7 = n("ListSecurityConfigs")
+var iqaqJ = n("ListSecurityPolicies")
+var iM9Sf = n("ListTagsForResource")
+var ihmpS = n("ListVpcEndpoints")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iYFoU = n("UpdateAccessPolicy")
+var iUNRB = n("UpdateAccountSettings")
+var iPwnU = n("UpdateCollection")
+var iWjFI = n("UpdateCollectionGroup")
+var i6j6D = n("UpdateIndex")
+var iyLfA = n("UpdateLifecyclePolicy")
+var ilaVT = n("UpdateSecurityConfig")
+var iNT74 = n("UpdateSecurityPolicy")
+var ikpVu = n("UpdateVpcEndpoint")
+var iXwPu = n("OpenSearchServerless")
+var irVuz = n("AccessPolicyDetail")
+var ide8g = n("AccessPolicyStats")
+var iOs40 = n("AccessPolicySummaries")
+var iIUqY = n("AccessPolicySummary")
+var iHVee = n("AccessPolicyType")
+var inCt4 = n("AccountSettingsDetail")
+var ic9eP = n("Arn")
+var iwaz7 = n("AutoscalingStatus")
+var iG4o4 = n("BucketOwnerAccountId")
+var iwtvX = n("CapacityDetails")
+var iW5lR = n("CapacityLimits")
+var iMQq9 = n("ClientToken")
+var iOmOu = n("CollectionDetail")
+var ibe67 = n("CollectionDetails")
+var ib2QP = n("CollectionErrorDetail")
+var iEbsQ = n("CollectionErrorDetails")
+var iA2jz = n("CollectionFilters")
+var iiv5b = n("CollectionGroupCapacityLimits")
+var i7xwA = n("CollectionGroupDetail")
+var iBHuW = n("CollectionGroupDetails")
+var iw05g = n("CollectionGroupErrorDetail")
+var iIGzN = n("CollectionGroupErrorDetails")
+var ihYrY = n("CollectionGroupId")
+var irTQk = n("CollectionGroupIds")
+var ia487 = n("CollectionGroupMaxIndexingCapacityValue")
+var iyOEX = n("CollectionGroupMaxSearchCapacityValue")
+var is1O2 = n("CollectionGroupMinIndexingCapacityValue")
+var iDQxi = n("CollectionGroupMinSearchCapacityValue")
+var inyBR = n("CollectionGroupName")
+var iDmZz = n("CollectionGroupNames")
+var ixO9L = n("CollectionGroupSummaries")
+var iBWjY = n("CollectionGroupSummary")
+var iqzvG = n("CollectionId")
+var iOhlX = n("CollectionIds")
+var iTG4h = n("CollectionName")
+var i91bN = n("CollectionNames")
+var iabVa = n("CollectionStatus")
+var igXgZ = n("CollectionSummaries")
+var iBV2B = n("CollectionSummary")
+var i347o = n("CollectionType")
+var ig1Gq = n("ConfigDescription")
+var ihIrv = n("ConfigName")
+var irXRE = n("ConflictException")
+var i66fv = n("CreateCollectionDetail")
+var ifdVp = n("CreateCollectionGroupDetail")
+var i0tnI = n("CreateIamIdentityCenterConfigOptions")
+var ibfY3 = n("CreateVpcEndpointDetail")
+var iU4wZ = n("CurrentCapacity")
+var ibd51 = n("DeleteCollectionDetail")
+var ix0KM = n("DeleteVpcEndpointDetail")
+var iwx3y = n("DeletionProtection")
+var iwfuS = n("EffectiveLifecyclePolicyDetail")
+var ije7w = n("EffectiveLifecyclePolicyDetails")
+var i1QQv = n("EffectiveLifecyclePolicyErrorDetail")
+var i84AR = n("EffectiveLifecyclePolicyErrorDetails")
+var i1Y4n = n("EncryptionConfig")
+var iRuuf = n("FipsEndpoints")
+var imKAa = n("IamFederationConfigOptions")
+var ivPlw = n("iamFederationGroupAttribute")
+var iFGuI = n("iamFederationUserAttribute")
+var iBe6N = n("IamIdentityCenterApplicationArn")
+var iSg7g = n("IamIdentityCenterConfigOptions")
+var iZ3tw = n("IamIdentityCenterGroupAttribute")
+var iOyHa = n("IamIdentityCenterInstanceArn")
+var in1iu = n("IamIdentityCenterUserAttribute")
+var i35H7 = n("IndexingCapacityValue")
+var iv9iN = n("IndexName")
+var i2LEP = n("IndexSchema")
+var i1yCp = n("IngestionAlert")
+var iE2KF = n("IngestionAlertCode")
+var i8skW = n("IngestionAlerts")
+var iTv3Y = n("IngestionFailureCode")
+var idDFo = n("IngestionFailureReason")
+var iog4x = n("IngestionFailureReasons")
+var id6ng = n("IngestionIndexName")
+var itmjA = n("IngestionJobDetail")
+var iuf87 = n("IngestionJobId")
+var iQmtv = n("IngestionJobName")
+var i31Wg = n("IngestionJobResourceArn")
+var iAcEe = n("IngestionJobS3Source")
+var iyvwi = n("IngestionJobSource")
+var iDO90 = n("IngestionJobStatus")
+var ix1u5 = n("IngestionJobSummaries")
+var iyYn1 = n("IngestionJobSummary")
+var iGMpK = n("IngestionState")
+var im0Yk = n("IngestionStatistics")
+var iBvsg = n("IngestionStreamDetail")
+var iF3yc = n("IngestionStreamId")
+var izgtR = n("IngestionStreamName")
+var iWhd3 = n("IngestionStreamResourceArn")
+var im9qb = n("IngestionStreamS3Source")
+var iNuJB = n("IngestionStreamSource")
+var izpre = n("IngestionStreamStatus")
+var i2LC7 = n("IngestionStreamSummaries")
+var iyaa9 = n("IngestionStreamSummary")
+var iIVMh = n("InitialScan")
+var iw1MU = n("InternalServerException")
+var itxKo = n("LifecyclePolicyDetail")
+var iWbm8 = n("LifecyclePolicyDetails")
+var iolGm = n("LifecyclePolicyErrorDetail")
+var iZdaL = n("LifecyclePolicyErrorDetails")
+var itcQm = n("LifecyclePolicyIdentifier")
+var ijLBk = n("LifecyclePolicyIdentifiers")
+var ibVRK = n("LifecyclePolicyResourceIdentifier")
+var idSGr = n("LifecyclePolicyResourceIdentifiers")
+var iKZvV = n("LifecyclePolicyStats")
+var ixPSa = n("LifecyclePolicySummaries")
+var ikbLk = n("LifecyclePolicySummary")
+var ifgJu = n("LifecyclePolicyType")
+var ip5vm = n("LifecycleResource")
+var i9hR8 = n("LifecycleResourceFilter")
+var ipgqE = n("OcuLimitExceededException")
+var i2dUg = n("openSearchServerlessEntityId")
+var iRw9t = n("PolicyDescription")
+var iYAeA = n("PolicyDocument")
+var i6xO3 = n("PolicyName")
+var iqyW2 = n("PolicyVersion")
+var iyLCJ = n("Resource")
+var izSRN = n("ResourceFilter")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iRsV6 = n("RoleArn")
+var iLsjj = n("S3BucketNameOrArn")
+var ic3x4 = n("S3Statistics")
+var i59Ba = n("SamlConfigOptions")
+var i39mb = n("samlGroupAttribute")
+var iOP58 = n("samlMetadata")
+var iMvaU = n("samlUserAttribute")
+var ibFKJ = n("SearchCapacityValue")
+var iKZeR = n("SecurityConfigDetail")
+var iCrVr = n("SecurityConfigId")
+var iAuNg = n("SecurityConfigStats")
+var iC2eJ = n("SecurityConfigSummaries")
+var iL0xs = n("SecurityConfigSummary")
+var iIkAd = n("SecurityConfigType")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var iMTov = n("SecurityPolicyDetail")
+var i8REh = n("SecurityPolicyStats")
+var ijjEM = n("SecurityPolicySummaries")
+var i8Ozn = n("SecurityPolicySummary")
+var iuljR = n("SecurityPolicyType")
+var iOumO = n("ServerlessGeneration")
+var iALju = n("ServerlessVectorAccelerationStatus")
+var i0a0b = n("ServiceQuotaExceededException")
+var i2NUE = n("SqsArn")
+var i2YjU = n("StandbyReplicas")
+var izD0Z = n("StreamBucketConfig")
+var iXdeR = n("StreamBucketConfigs")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var ifjVt = n("UpdateCollectionDetail")
+var ix0t2 = n("UpdateCollectionGroupDetail")
+var iuFzp = n("UpdateIamIdentityCenterConfigOptions")
+var i2EW6 = n("UpdateVpcEndpointDetail")
+var iOfYK = n("ValidationException")
+var iWd4l = n("VectorOptions")
+var icsHU = n("VpcEndpointDetail")
+var iQEIw = n("VpcEndpointDetails")
+var i8q1R = n("VpcEndpointErrorDetail")
+var i0dnX = n("VpcEndpointErrorDetails")
+var iUKZd = n("VpcEndpointFilters")
+var iFV0Q = n("VpcEndpointId")
+var itAtS = n("VpcEndpointIds")
+var iLrDx = n("VpcEndpointName")
+var iL7Ol = n("VpcEndpointStatus")
+var iz3Yl = n("VpcEndpointSummaries")
+var iMpG1 = n("VpcEndpointSummary")
+var ibhaQ = n("VpcId")
+var iEYX8 = n("BatchGetCollectionGroupRequest")
+var iHEvP = n("BatchGetCollectionGroupResponse")
+var i3pcF = n("BatchGetCollectionRequest")
+var iu7Vr = n("BatchGetCollectionResponse")
+var iizXX = n("BatchGetEffectiveLifecyclePolicyRequest")
+var ieUMR = n("BatchGetEffectiveLifecyclePolicyResponse")
+var iCMbb = n("BatchGetLifecyclePolicyRequest")
+var i28PP = n("BatchGetLifecyclePolicyResponse")
+var ideyo = n("BatchGetVpcEndpointRequest")
+var iCF2K = n("BatchGetVpcEndpointResponse")
+var ifLaj = n("CancelIngestionJobRequest")
+var ijCwr = n("CancelIngestionJobResponse")
+var i1mtL = n("CreateAccessPolicyRequest")
+var iSd6P = n("CreateAccessPolicyResponse")
+var iYu7A = n("CreateCollectionGroupRequest")
+var iy8LC = n("CreateCollectionGroupResponse")
+var iChal = n("CreateCollectionRequest")
+var ieHgs = n("CreateCollectionResponse")
+var itwiM = n("CreateIndexRequest")
+var iePCL = n("CreateIndexResponse")
+var iL60C = n("CreateIngestionJobRequest")
+var iKlh4 = n("CreateIngestionJobResponse")
+var iNwyG = n("CreateIngestionStreamRequest")
+var i8Bnr = n("CreateIngestionStreamResponse")
+var iBlS0 = n("CreateLifecyclePolicyRequest")
+var iZZCK = n("CreateLifecyclePolicyResponse")
+var iDzfX = n("CreateSecurityConfigRequest")
+var i0Q3m = n("CreateSecurityConfigResponse")
+var iMDK4 = n("CreateSecurityPolicyRequest")
+var iu5K7 = n("CreateSecurityPolicyResponse")
+var idFjv = n("CreateVpcEndpointRequest")
+var i0mp6 = n("CreateVpcEndpointResponse")
+var i371n = n("DeleteAccessPolicyRequest")
+var ij4Lv = n("DeleteAccessPolicyResponse")
+var ime6t = n("DeleteCollectionGroupRequest")
+var iY5nc = n("DeleteCollectionGroupResponse")
+var iJdLx = n("DeleteCollectionRequest")
+var inqc1 = n("DeleteCollectionResponse")
+var i2mF4 = n("DeleteIndexRequest")
+var igbjW = n("DeleteIndexResponse")
+var ix2dR = n("DeleteIngestionStreamRequest")
+var iXiUE = n("DeleteIngestionStreamResponse")
+var iODyc = n("DeleteLifecyclePolicyRequest")
+var i6mO0 = n("DeleteLifecyclePolicyResponse")
+var ippgH = n("DeleteSecurityConfigRequest")
+var iu0Do = n("DeleteSecurityConfigResponse")
+var izFeT = n("DeleteSecurityPolicyRequest")
+var iE86t = n("DeleteSecurityPolicyResponse")
+var ijKeF = n("DeleteVpcEndpointRequest")
+var iOKtQ = n("DeleteVpcEndpointResponse")
+var iGnxC = n("GetAccessPolicyRequest")
+var icelH = n("GetAccessPolicyResponse")
+var iYi5d = n("GetAccountSettingsRequest")
+var iSNyc = n("GetAccountSettingsResponse")
+var iIg7c = n("GetIndexRequest")
+var ioT7w = n("GetIndexResponse")
+var iiBN4 = n("GetIngestionJobRequest")
+var i2I2N = n("GetIngestionJobResponse")
+var izKNV = n("GetIngestionStreamRequest")
+var iLUeU = n("GetIngestionStreamResponse")
+var ivU4U = n("GetPoliciesStatsRequest")
+var ihhF0 = n("GetPoliciesStatsResponse")
+var iVkDH = n("GetSecurityConfigRequest")
+var iXdIV = n("GetSecurityConfigResponse")
+var ixYB0 = n("GetSecurityPolicyRequest")
+var izIin = n("GetSecurityPolicyResponse")
+var iR5fS = n("ListAccessPoliciesRequest")
+var ie239 = n("ListAccessPoliciesResponse")
+var iGyCE = n("ListCollectionGroupsRequest")
+var ibkon = n("ListCollectionGroupsResponse")
+var iHjfX = n("ListCollectionsRequest")
+var iJnS4 = n("ListCollectionsResponse")
+var ieIeJ = n("ListIngestionJobsRequest")
+var ixJ2s = n("ListIngestionJobsResponse")
+var iKK6O = n("ListIngestionStreamsRequest")
+var iHVaI = n("ListIngestionStreamsResponse")
+var iYPsa = n("ListLifecyclePoliciesRequest")
+var iPy5d = n("ListLifecyclePoliciesResponse")
+var ik74V = n("ListSecurityConfigsRequest")
+var i0KRu = n("ListSecurityConfigsResponse")
+var i3juf = n("ListSecurityPoliciesRequest")
+var iyUig = n("ListSecurityPoliciesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iOKsb = n("ListVpcEndpointsRequest")
+var iEQr3 = n("ListVpcEndpointsResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipg53 = n("UpdateAccessPolicyRequest")
+var iUHym = n("UpdateAccessPolicyResponse")
+var iLzh3 = n("UpdateAccountSettingsRequest")
+var iXhXD = n("UpdateAccountSettingsResponse")
+var iIelz = n("UpdateCollectionGroupRequest")
+var iR8t6 = n("UpdateCollectionGroupResponse")
+var iF4NJ = n("UpdateCollectionRequest")
+var itX3x = n("UpdateCollectionResponse")
+var id2sR = n("UpdateIndexRequest")
+var iZ9WD = n("UpdateIndexResponse")
+var iCCtm = n("UpdateLifecyclePolicyRequest")
+var idv1j = n("UpdateLifecyclePolicyResponse")
+var iE1PV = n("UpdateSecurityConfigRequest")
+var iAtiY = n("UpdateSecurityConfigResponse")
+var i1uv4 = n("UpdateSecurityPolicyRequest")
+var iE5Gs = n("UpdateSecurityPolicyResponse")
+var iXecD = n("UpdateVpcEndpointRequest")
+var iVbDq = n("UpdateVpcEndpointResponse")
+var pDocument = p("Document")
+var pLong = p("Long")
+var pFloat = p("Float")
+var pString = p("String")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrVuz = l(&ssLlL, &sfZCy, &sIZOt, &skI22, &sqvDu, &s8VPp, &sa8OC)
+var mde8g = l(&srtFO)
+var mOs40 = l(&sOY6X)
+var mIUqY = l(&sO8ji, &s1BCB, &srkJZ, &slYzU, &sIywH, &s1c8Y)
+var mnCt4 = l(&s5PzQ)
+var mwtvX = l(&suBDE, &s0tTD)
+var mW5lR = l(&sROxg, &sMCjT)
+var mOmOu = lh(&hOmOu, &sMpAy, &sWMfT, &sh5Mr, &sarlp, &sEkWC, &sjUTg, &sAtlP, &stDgc, &sahab, &s2v4B, &sjrIo, &sjrh1, &sggjx, &swGZC, &sr29g, &s8YTI, &sRlcc, &swwLB)
+var mbe67 = l(&sGA8Z)
+var mb2QP = l(&s0nRW, &sjCTs, &srqBz, &sF3wt)
+var mEbsQ = l(&sxRnW)
+var mA2jz = l(&s6EVw, &sFJEp, &scyKC)
+var miv5b = l(&sJYKR, &sTmp8, &sNSk2, &sAXiE)
+var m7xwA = lh(&h7xwA, &sAmrY, &spBkQ, &sOXaC, &siGIM, &su4P5, &st3Xs, &sjWjE, &s6f9k, &saiyq, &sD3Bl, &sGftr)
+var mBHuW = l(&sbkDS)
+var mw05g = l(&sVNEY, &sFqnJ, &s2Nxi, &slhzf)
+var mIGzN = l(&sN1Xi)
+var mrTQk = l(&sgWI4)
+var mDmZz = l(&sofUQ)
+var mxO9L = l(&slW0h)
+var mBWjY = l(&sHC0i, &sO70n, &sUGZW, &sLHuO, &snP6O, &sIjBU, &sb7bh)
+var mOhlX = l(&seEIH)
+var m91bN = l(&sLfeE)
+var mgXgZ = l(&sttZ7)
+var mBV2B = l(&sbwU4, &sco8n, &sRcDQ, &s3sVf, &sMzZa, &s9RQ3)
+var mrXRE = l(&sXdI4)
+var m66fv = lh(&h66fv, &sFq70, &slRun, &sVIOU, &sRzMe, &s2LLV, &styaj, &sY0h7, &sk20w, &sChb0, &sww75, &sgJDX, &sG2eM, &soUJe)
+var mfdVp = lh(&hfdVp, &sUJ6H, &sojOF, &spo9b, &synO3, &sU208, &sOQJr, &swfyo, &swekG, &sck7H)
+var m0tnI = l(&sHfQt, &sr9xB, &s8fw1)
+var mbfY3 = l(&smgq9, &seAWY, &sHOOJ)
+var mU4wZ = l(&sLedi, &s7V3p)
+var mbd51 = l(&seK39, &sVubm, &szZHV, &suJow)
+var mx0KM = l(&sRl67, &sXiUg, &s39ZD)
+var mwfuS = l(&stPvk, &sWZWr, &sMiGg, &sdyMH, &sCCHK, &sGoPY)
+var mje7w = l(&svG1u)
+var m1QQv = l(&sJfM9, &sJsso, &sJLUs, &sexfh)
+var m84AR = l(&sCUdG)
+var m1Y4n = l(&sOC0b, &s7k3m)
+var mRuuf = l(&sJTzA, &sSfWI)
+var mmKAa = l(&sNMSw, &sZySi)
+var mSg7g = l(&spWLb, &sdMgw, &sqrcj, &soIMl, &slpvB, &s6VnX)
+var m1yCp = l(&s3u8G, &smoq4)
+var m8skW = l(&sLfYM)
+var mdDFo = l(&sR0xN, &sCL9E)
+var mog4x = l(&sJd6R)
+var mtmjA = lh(&htmjA, &s4Dv9, &s11dA, &s90M8, &sHoVa, &swXLW, &sBRWz, &sCQWJ, &sow2Q, &ssvCj, &soC8S, &skFEK, &soOsE, &s3eOZ, &szy3D, &sX0nH)
+var mAcEe = l(&sWk6O, &sbVE2, &sPsqL)
+var myvwi = l(&sTHPP)
+var mx1u5 = l(&sZAG5)
+var myYn1 = l(&sNiML, &sYACD, &szHfR, &srfuB, &sLa2P, &sggPL, &slLoU)
+var mm0Yk = l(&srgkm)
+var mBvsg = lh(&hBvsg, &sh7x8, &sMY8q, &snlkF, &sJHik, &seusY, &sl3vd, &s4BWH, &sWlvf, &sL7Gw, &svtu8, &soZyy, &sa1HX, &sUZFv, &sB9uU, &sPE3z, &sQa9l)
+var mm9qb = l(&sEgGt, &sgWOk)
+var mNuJB = l(&sGQpJ)
+var m2LC7 = l(&s2Vvw)
+var myaa9 = l(&sR8IP, &sNTcG, &sXBjA, &sGqPR, &slLoT, &s3I1d, &scho7)
+var mw1MU = l(&sFXmQ)
+var mtxKo = l(&sUkkn, &s9YcG, &scKxD, &sza0O, &s5WYd, &sJkoj, &sLsmF)
+var mWbm8 = l(&sD2NG)
+var molGm = l(&s3RxD, &sc0ZN, &s774o, &sfwB1)
+var mZdaL = l(&sbd9Q)
+var mtcQm = l(&s7kng, &s30oL)
+var mjLBk = l(&so7Le)
+var mbVRK = l(&sWTnW, &sWU1F)
+var mdSGr = l(&sfTbX)
+var mKZvV = l(&spnsr)
+var mxPSa = l(&sWk5d)
+var mkbLk = l(&sWX4h, &sfEIu, &se6r6, &sIh28, &sdfqc, &shLjS)
+var m9hR8 = l(&sMU1e)
+var mpgqE = l(&sZoVW)
+var mzSRN = l(&sUQ8d)
+var mvunP = l(&szfzD)
+var mc3x4 = l(&s2ah5, &sYfh0, &sX3BO)
+var m59Ba = l(&sDVwW, &s4jSi, &sr88x, &syBGm, &sACoX)
+var mKZeR = lh(&hKZeR, &sUR0x, &sZi5n, &s1OZR, &sPa5c, &skiw9, &slXWa, &sDGCK, &s58ng, &smPxS)
+var mAuNg = l(&sE19A)
+var mC2eJ = l(&slTUJ)
+var mL0xs = l(&spHv1, &scodu, &sbHvU, &ssho0, &seWla, &s3n4Y)
+var mP7pJ = l(&s0WCH)
+var mMTov = l(&sAAo2, &soyhO, &s097y, &scWWN, &stF7w, &shfwW, &s6jz7)
+var m8REh = l(&sQVFl, &sxyVs)
+var mjjEM = l(&sPpFr)
+var m8Ozn = l(&sHS7k, &sNx9X, &sJDAj, &s8Ys1, &sV4wI, &s3Jle)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mzD0Z = l(&sFcGn, &smQgy, &srcWx)
+var mXdeR = l(&sFmce)
+var mOzZV = l(&svkqu)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mfjVt = lh(&hfjVt, &so40S, &su2zn, &sDAHk, &sVUeM, &st9fS, &sG2I4, &s5ino, &sXNMb, &sduHV, &s4yom, &sXHp6)
+var mx0t2 = l(&s9VUA, &sD7Ie, &s06s3, &s2OM5, &s2Ihp, &sLouL, &sf1nF, &sgY4k)
+var muFzp = l(&snyys, &sJPZQ)
+var m2EW6 = l(&slobN, &sMgZR, &sOXOU, &scctd, &syelK, &s6X7E)
+var mOfYK = l(&sCVAt)
+var mWd4l = l(&s3hLk)
+var mcsHU = lh(&hcsHU, &srT0p, &stijP, &scwCk, &sl93W, &saDiI, &s1lFY, &sR4lL, &sC7Se, &sTqPj)
+var mQEIw = l(&sPIcO)
+var m8q1R = l(&sej4r, &ssRkD, &scTMs)
+var m0dnX = l(&s9hJ9)
+var mUKZd = l(&stxNc)
+var mtAtS = l(&sVLSe)
+var mz3Yl = l(&sLbP8)
+var mMpG1 = l(&syBPa, &saZd9, &s01YK)
+var mEYX8 = l(&stabq, &sTkvA)
+var mHEvP = l(&sDodX, &sp9tC)
+var m3pcF = l(&sAIvr, &sdB6V)
+var mu7Vr = l(&swBlA, &sBsvx)
+var mizXX = l(&sdF6k)
+var meUMR = l(&s0Ao5, &sNBvn)
+var mCMbb = l(&sxMuT)
+var m28PP = l(&sajio, &s2m75)
+var mdeyo = l(&sqNdi)
+var mCF2K = l(&shaZK, &skXSe)
+var mfLaj = l(&sAVw1, &s31cA, &sRMZT)
+var mjCwr = l(&s6uYD, &sBw5a, &st3he, &sPNQ8)
+var m1mtL = l(&spAbb, &sjcnW, &sLG1C, &siibx, &snfcq)
+var mSd6P = l(&sQpkK)
+var mYu7A = l(&sECYm, &sJ1fE, &sHbkS, &sO7Dj, &s6CdQ, &s9z0L, &sFXYo)
+var my8LC = l(&sqrt2)
+var mChal = lh(&hChal, &sVx0E, &sOlpk, &sNrbr, &sbt8J, &sMcoy, &snl47, &sG7Yp, &sw3tp, &sESpJ, &sEZdZ)
+var meHgs = l(&s2KBd)
+var mtwiM = l(&s7m39, &s112p, &sHlxp)
+var mL60C = l(&sqtQh, &sMCI0, &sd8OC, &slVui, &s1nPc, &sH4PY, &s1UXL)
+var mKlh4 = l(&sJS99)
+var mNwyG = l(&s36Q6, &sXbIX, &sfwFj, &sKGvl, &sU7Qx, &sjlhu, &s1tM1, &s9bFl)
+var m8Bnr = l(&sbHHh)
+var mBlS0 = l(&sPPa5, &sA6dr, &seBiZ, &stevC, &s7WkR)
+var mZZCK = l(&sT1rV)
+var mDzfX = l(&sHoX2, &s1qZl, &svWUi, &st7nI, &s3clN, &sZK52, &sCPlm)
+var m0Q3m = l(&sPbVB)
+var mMDK4 = l(&srvtW, &saDRP, &sgVun, &sJ3Sk, &s27YY)
+var mu5K7 = l(&sZvcH)
+var mdFjv = l(&sndrf, &smp1H, &sO2Ox, &sQVBD, &sYygs)
+var m0mp6 = l(&sjycc)
+var m371n = l(&sHbSp, &sEfME, &sVCAH)
+var mme6t = l(&syWwP, &sOGWg)
+var mJdLx = l(&sJgWQ, &sLCeI)
+var mnqc1 = l(&s2Evu)
+var m2mF4 = l(&sCQDw, &s8W9O)
+var mx2dR = l(&s0EhC, &stRyM, &sIKDx)
+var mXiUE = l(&sCmyy, &s7oAh, &sSZxJ, &s9HTA)
+var mODyc = l(&sRald, &sMSph, &s0r1p)
+var mppgH = l(&smDbn, &sp97d)
+var mzFeT = l(&sp20P, &sRTwK, &sodBc)
+var mjKeF = l(&sWFyp, &scB40)
+var mOKtQ = l(&skPBW)
+var mGnxC = l(&sJofC, &sxdhh)
+var mcelH = l(&sMgIP)
+var mSNyc = l(&sHGZI)
+var mIg7c = l(&sR9YK, &sugax)
+var moT7w = l(&sBE6O)
+var miBN4 = l(&sS349, &s1fbb)
+var m2I2N = l(&sHOWj)
+var mzKNV = l(&s7gdL, &s2RRE)
+var mLUeU = l(&s4YuV)
+var mhhF0 = l(&s94gj, &svqNv, &sO5SH, &sNs9M, &sdPGP)
+var mVkDH = l(&syQo7)
+var mXdIV = l(&s6nll)
+var mxYB0 = l(&sh8oz, &sZm3Q)
+var mzIin = l(&sVsnJ)
+var mR5fS = l(&s02L8, &s1689, &spT4L, &szcly)
+var me239 = l(&sYXhm, &sendz)
+var mGyCE = l(&svHQK, &skCLh)
+var mbkon = l(&sRptL, &sQ2CX)
+var mHjfX = l(&sWUWE, &sNWfc, &sJhdh)
+var mJnS4 = l(&sbasl, &sqeCD)
+var meIeJ = l(&smHQq, &s6aw2, &s9JqZ)
+var mxJ2s = l(&sd896, &sQdIf)
+var mKK6O = l(&sSbAn, &sobeE, &sfohh)
+var mHVaI = l(&smWu9, &sIoTC)
+var mYPsa = l(&sjpk8, &st82L, &svTmK, &sUcAD)
+var mPy5d = l(&sDS6j, &sjjEB)
+var mk74V = l(&s5vgH, &saerx, &ssQ3Z)
+var m0KRu = l(&sDio5, &s6xEd)
+var m3juf = l(&shmNz, &sGQQr, &sxcJP, &sdlql)
+var myUig = l(&sYpHN, &scwjc)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mOKsb = l(&sxTQO, &sJk8y, &skpRK)
+var mEQr3 = l(&sY2Ay, &soasW)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mpg53 = l(&sc6gd, &sgevs, &s5eQD, &sTlQh, &sHzzb, &spUIZ)
+var mUHym = l(&sOoSO)
+var mLzh3 = l(&sBO5Z)
+var mXhXD = l(&sbcUE)
+var mIelz = l(&scmh0, &sl4lB, &sAAVp, &smIQO)
+var mR8t6 = l(&sJFXp)
+var mF4NJ = l(&sqxTD, &ssJpv, &sJLrN, &sKKfi, &sgMrp, &sF7qm)
+var mtX3x = l(&sLAt1)
+var md2sR = l(&s294R, &sN0ky, &swYHB)
+var mCCtm = l(&sZTxb, &s3lpe, &syfgx, &s3Jwh, &sCEJX, &ss9RE)
+var mdv1j = l(&sjzk2)
+var mE1PV = l(&smwsd, &sococ, &szb0b, &s1I5A, &s1gv8, &s2FaS, &sTvFU)
+var mAtiY = l(&ssvGF)
+var m1uv4 = l(&sMCLJ, &sMm8o, &stWCm, &sJhie, &sNMlT, &s5ayG)
+var mE5Gs = l(&s8EEV)
+var mXecD = l(&s3kqg, &sB8ME, &sJq6V, &s3l2B, &suEwr, &sn8vL)
+var mVbDq = l(&s2hgU)
+
+var hOmOu = smithy.MemberHash{Seed: 33, Slots: []uint16{
 	16, 0, 0, 0, 0, 7, 0, 0, 0, 0, 18, 0, 8, 0, 0, 0, 9, 0, 0, 14, 0, 0, 4, 0,
 	0, 0, 0, 0, 0, 0, 5, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 10, 11, 15,
 	0, 0, 2, 0, 6, 0, 0, 0, 0, 0, 0, 3, 12, 1, 0, 0,
 }}
-var hCollectionGroupDetail = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h7xwA = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 1, 9, 11, 6, 0, 3, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	5, 0, 0, 0, 10, 0, 8, 0,
 }}
-var hCreateCollectionDetail = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var h66fv = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 12, 0, 0, 0, 0, 13, 4, 6, 0, 0, 0, 2, 0, 10, 8, 9, 0, 0, 0, 3, 0, 5, 0,
 	0, 0, 11, 1, 0, 0, 0, 7,
 }}
-var hCreateCollectionGroupDetail = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hfdVp = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 1, 0, 9, 6, 0, 3, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	5, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hIngestionJobDetail = smithy.MemberHash{Seed: 136, Slots: []uint16{
+var htmjA = smithy.MemberHash{Seed: 136, Slots: []uint16{
 	0, 12, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 0, 0, 8, 4, 0, 0, 9, 6, 0, 14, 11, 0,
 	13, 0, 3, 0, 1, 2, 15, 0,
 }}
-var hIngestionStreamDetail = smithy.MemberHash{Seed: 87, Slots: []uint16{
+var hBvsg = smithy.MemberHash{Seed: 87, Slots: []uint16{
 	0, 14, 3, 1, 0, 0, 0, 16, 0, 7, 0, 0, 0, 0, 0, 0, 2, 0, 5, 11, 0, 12, 8, 10,
 	0, 9, 0, 0, 13, 15, 6, 4,
 }}
-var hSecurityConfigDetail = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hKZeR = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 8, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 7, 5,
 	9, 0, 0, 0, 6, 0, 3, 0,
 }}
-var hUpdateCollectionDetail = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hfjVt = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 8, 2, 0, 0, 0, 0, 11, 0, 0, 0, 5, 0, 0, 0, 7, 0, 0, 0, 9, 1, 0, 0,
 	4, 0, 0, 3, 0, 10, 6, 0,
 }}
-var hVpcEndpointDetail = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hcsHU = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 1, 0, 0, 0, 0, 2, 8, 0, 7, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 5, 6, 0,
 	0, 0, 0, 0, 4, 9, 0, 0,
 }}
-var hCreateCollectionRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hChal = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 4, 0, 0, 2, 7, 5, 0, 6,
 	0, 8, 0, 0, 0, 3, 0, 9,
 }}
 
-var sBatchGetCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCollection, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetCollection})
-var sBatchGetCollectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCollectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetCollectionGroup})
-var sBatchGetEffectiveLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEffectiveLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetEffectiveLifecyclePolicy})
-var sBatchGetLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetLifecyclePolicy})
-var sBatchGetVpcEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetVpcEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetVpcEndpoint})
-var sCancelIngestionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelIngestionJob, Type: smithy.ShapeTypeOperation, Ext: &eCancelIngestionJob})
-var sCreateAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccessPolicy})
-var sCreateCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollection, Type: smithy.ShapeTypeOperation, Ext: &eCreateCollection})
-var sCreateCollectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateCollectionGroup})
-var sCreateIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndex, Type: smithy.ShapeTypeOperation, Ext: &eCreateIndex})
-var sCreateIngestionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateIngestionJob})
-var sCreateIngestionStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionStream, Type: smithy.ShapeTypeOperation, Ext: &eCreateIngestionStream})
-var sCreateLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateLifecyclePolicy})
-var sCreateSecurityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSecurityConfig, Type: smithy.ShapeTypeOperation, Ext: &eCreateSecurityConfig})
-var sCreateSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSecurityPolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateSecurityPolicy})
-var sCreateVpcEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eCreateVpcEndpoint})
-var sDeleteAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccessPolicy})
-var sDeleteCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCollection})
-var sDeleteCollectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCollectionGroup})
-var sDeleteIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndex, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIndex})
-var sDeleteIngestionStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionStream, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIngestionStream})
-var sDeleteLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLifecyclePolicy})
-var sDeleteSecurityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSecurityConfig, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSecurityConfig})
-var sDeleteSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSecurityPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSecurityPolicy})
-var sDeleteVpcEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVpcEndpoint})
-var sGetAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetAccessPolicy})
-var sGetAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettings, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountSettings})
-var sGetIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIndex, Type: smithy.ShapeTypeOperation, Ext: &eGetIndex})
-var sGetIngestionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionJob, Type: smithy.ShapeTypeOperation, Ext: &eGetIngestionJob})
-var sGetIngestionStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionStream, Type: smithy.ShapeTypeOperation, Ext: &eGetIngestionStream})
-var sGetPoliciesStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPoliciesStats, Type: smithy.ShapeTypeOperation, Ext: &eGetPoliciesStats})
-var sGetSecurityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSecurityConfig, Type: smithy.ShapeTypeOperation, Ext: &eGetSecurityConfig})
-var sGetSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSecurityPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetSecurityPolicy})
-var sListAccessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPolicies, Type: smithy.ShapeTypeOperation, Ext: &eListAccessPolicies})
-var sListCollectionGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCollectionGroups, Type: smithy.ShapeTypeOperation, Ext: &eListCollectionGroups})
-var sListCollections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCollections, Type: smithy.ShapeTypeOperation, Ext: &eListCollections})
-var sListIngestionJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionJobs, Type: smithy.ShapeTypeOperation, Ext: &eListIngestionJobs})
-var sListIngestionStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionStreams, Type: smithy.ShapeTypeOperation, Ext: &eListIngestionStreams})
-var sListLifecyclePolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLifecyclePolicies, Type: smithy.ShapeTypeOperation, Ext: &eListLifecyclePolicies})
-var sListSecurityConfigs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSecurityConfigs, Type: smithy.ShapeTypeOperation, Ext: &eListSecurityConfigs})
-var sListSecurityPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSecurityPolicies, Type: smithy.ShapeTypeOperation, Ext: &eListSecurityPolicies})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVpcEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcEndpoints, Type: smithy.ShapeTypeOperation, Ext: &eListVpcEndpoints})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccessPolicy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccessPolicy})
-var sUpdateAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettings, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccountSettings})
-var sUpdateCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollection, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCollection})
-var sUpdateCollectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCollectionGroup})
-var sUpdateIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIndex, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIndex})
-var sUpdateLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLifecyclePolicy})
-var sUpdateSecurityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSecurityConfig, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSecurityConfig})
-var sUpdateSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSecurityPolicy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSecurityPolicy})
-var sUpdateVpcEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVpcEndpoint})
-var s_OpenSearchServerless = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpenSearchServerless, Type: smithy.ShapeTypeService, Ext: &e_OpenSearchServerless})
-var sAccessPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPolicyDetail, Members: &mAccessPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eAccessPolicyDetail})
-var sAccessPolicyDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eAccessPolicyDetail_type})
-var sAccessPolicyDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eAccessPolicyDetail_name})
-var sAccessPolicyDetail_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eAccessPolicyDetail_policyVersion})
-var sAccessPolicyDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eAccessPolicyDetail_description})
-var sAccessPolicyDetail_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eAccessPolicyDetail_policy})
-var sAccessPolicyDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eAccessPolicyDetail_createdDate})
-var sAccessPolicyDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eAccessPolicyDetail_lastModifiedDate})
-var sAccessPolicyStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPolicyStats, Members: &mAccessPolicyStats, Type: smithy.ShapeTypeStructure, Ext: &eAccessPolicyStats})
-var sAccessPolicyStats_DataPolicyCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataPolicyCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eAccessPolicyStats_DataPolicyCount})
-var s_AccessPolicySummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPolicySummaries, Members: &m_AccessPolicySummaries, Type: smithy.ShapeTypeList, Ext: &e_AccessPolicySummaries})
-var s_AccessPolicySummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessPolicySummary, Members: &mAccessPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_AccessPolicySummaries_member})
-var sAccessPolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPolicySummary, Members: &mAccessPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &eAccessPolicySummary})
-var sAccessPolicySummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eAccessPolicySummary_type})
-var sAccessPolicySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eAccessPolicySummary_name})
-var sAccessPolicySummary_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eAccessPolicySummary_policyVersion})
-var sAccessPolicySummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eAccessPolicySummary_description})
-var sAccessPolicySummary_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eAccessPolicySummary_createdDate})
-var sAccessPolicySummary_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eAccessPolicySummary_lastModifiedDate})
-var s_AccessPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &e_AccessPolicyType})
-var sAccountSettingsDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountSettingsDetail, Members: &mAccountSettingsDetail, Type: smithy.ShapeTypeStructure, Ext: &eAccountSettingsDetail})
-var sAccountSettingsDetail_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCapacityLimits, Members: &mCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eAccountSettingsDetail_capacityLimits})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AutoscalingStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoscalingStatus, Type: smithy.ShapeTypeString, Ext: &e_AutoscalingStatus})
-var s_BucketOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketOwnerAccountId, Type: smithy.ShapeTypeString, Ext: &e_BucketOwnerAccountId})
-var sCapacityDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityDetails, Members: &mCapacityDetails, Type: smithy.ShapeTypeStructure, Ext: &eCapacityDetails})
-var sCapacityDetails_capacityInOcu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityInOcu", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eCapacityDetails_capacityInOcu})
-var sCapacityDetails_autoscalingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoscalingStatus", ID: &i_AutoscalingStatus, Type: smithy.ShapeTypeString, Ext: &eCapacityDetails_autoscalingStatus})
-var sCapacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityLimits, Members: &mCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eCapacityLimits})
-var sCapacityLimits_maxIndexingCapacityInOCU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxIndexingCapacityInOCU", ID: &i_IndexingCapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eCapacityLimits_maxIndexingCapacityInOCU})
-var sCapacityLimits_maxSearchCapacityInOCU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSearchCapacityInOCU", ID: &i_SearchCapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eCapacityLimits_maxSearchCapacityInOCU})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionDetail, Members: &mCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eCollectionDetail})
-var sCollectionDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_id})
-var sCollectionDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_name})
-var sCollectionDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_status})
-var sCollectionDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_CollectionType, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_type})
-var sCollectionDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_description})
-var sCollectionDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_arn})
-var sCollectionDetail_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_kmsKeyArn})
-var sCollectionDetail_standbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standbyReplicas", ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_standbyReplicas})
-var sCollectionDetail_deletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtection", ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_deletionProtection})
-var sCollectionDetail_vectorOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorOptions", ID: &iVectorOptions, Members: &mVectorOptions, Type: smithy.ShapeTypeStructure, Ext: &eCollectionDetail_vectorOptions})
-var sCollectionDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCollectionDetail_createdDate})
-var sCollectionDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCollectionDetail_lastModifiedDate})
-var sCollectionDetail_collectionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_collectionEndpoint})
-var sCollectionDetail_dashboardEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dashboardEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_dashboardEndpoint})
-var sCollectionDetail_fipsEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fipsEndpoints", ID: &iFipsEndpoints, Members: &mFipsEndpoints, Type: smithy.ShapeTypeStructure, Ext: &eCollectionDetail_fipsEndpoints})
-var sCollectionDetail_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_failureCode})
-var sCollectionDetail_failureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_failureMessage})
-var sCollectionDetail_collectionGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupName", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCollectionDetail_collectionGroupName})
-var s_CollectionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionDetails, Members: &m_CollectionDetails, Type: smithy.ShapeTypeList, Ext: &e_CollectionDetails})
-var s_CollectionDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCollectionDetail, Members: &mCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CollectionDetails_member})
-var sCollectionErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionErrorDetail, Members: &mCollectionErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eCollectionErrorDetail})
-var sCollectionErrorDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCollectionErrorDetail_id})
-var sCollectionErrorDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eCollectionErrorDetail_name})
-var sCollectionErrorDetail_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionErrorDetail_errorMessage})
-var sCollectionErrorDetail_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionErrorDetail_errorCode})
-var s_CollectionErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionErrorDetails, Members: &m_CollectionErrorDetails, Type: smithy.ShapeTypeList, Ext: &e_CollectionErrorDetails})
-var s_CollectionErrorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCollectionErrorDetail, Members: &mCollectionErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CollectionErrorDetails_member})
-var sCollectionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionFilters, Members: &mCollectionFilters, Type: smithy.ShapeTypeStructure, Ext: &eCollectionFilters})
-var sCollectionFilters_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eCollectionFilters_name})
-var sCollectionFilters_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &eCollectionFilters_status})
-var sCollectionFilters_collectionGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupName", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCollectionFilters_collectionGroupName})
-var sCollectionGroupCapacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupCapacityLimits})
-var sCollectionGroupCapacityLimits_maxIndexingCapacityInOCU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxIndexingCapacityInOCU", ID: &i_CollectionGroupMaxIndexingCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &eCollectionGroupCapacityLimits_maxIndexingCapacityInOCU})
-var sCollectionGroupCapacityLimits_maxSearchCapacityInOCU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSearchCapacityInOCU", ID: &i_CollectionGroupMaxSearchCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &eCollectionGroupCapacityLimits_maxSearchCapacityInOCU})
-var sCollectionGroupCapacityLimits_minIndexingCapacityInOCU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minIndexingCapacityInOCU", ID: &i_CollectionGroupMinIndexingCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &eCollectionGroupCapacityLimits_minIndexingCapacityInOCU})
-var sCollectionGroupCapacityLimits_minSearchCapacityInOCU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minSearchCapacityInOCU", ID: &i_CollectionGroupMinSearchCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &eCollectionGroupCapacityLimits_minSearchCapacityInOCU})
-var sCollectionGroupDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionGroupDetail, Members: &mCollectionGroupDetail, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupDetail})
-var sCollectionGroupDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupDetail_id})
-var sCollectionGroupDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupDetail_arn})
-var sCollectionGroupDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupDetail_name})
-var sCollectionGroupDetail_standbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standbyReplicas", ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupDetail_standbyReplicas})
-var sCollectionGroupDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupDetail_description})
-var sCollectionGroupDetail_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCollectionGroupDetail_tags})
-var sCollectionGroupDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCollectionGroupDetail_createdDate})
-var sCollectionGroupDetail_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupDetail_capacityLimits})
-var sCollectionGroupDetail_currentCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentCapacity", ID: &iCurrentCapacity, Members: &mCurrentCapacity, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupDetail_currentCapacity})
-var sCollectionGroupDetail_numberOfCollections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfCollections", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCollectionGroupDetail_numberOfCollections})
-var sCollectionGroupDetail_generation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generation", ID: &i_ServerlessGeneration, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupDetail_generation})
-var s_CollectionGroupDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupDetails, Members: &m_CollectionGroupDetails, Type: smithy.ShapeTypeList, Ext: &e_CollectionGroupDetails})
-var s_CollectionGroupDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCollectionGroupDetail, Members: &mCollectionGroupDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CollectionGroupDetails_member})
-var sCollectionGroupErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionGroupErrorDetail, Members: &mCollectionGroupErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupErrorDetail})
-var sCollectionGroupErrorDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupErrorDetail_id})
-var sCollectionGroupErrorDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupErrorDetail_name})
-var sCollectionGroupErrorDetail_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupErrorDetail_errorMessage})
-var sCollectionGroupErrorDetail_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupErrorDetail_errorCode})
-var s_CollectionGroupErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupErrorDetails, Members: &m_CollectionGroupErrorDetails, Type: smithy.ShapeTypeList, Ext: &e_CollectionGroupErrorDetails})
-var s_CollectionGroupErrorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCollectionGroupErrorDetail, Members: &mCollectionGroupErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CollectionGroupErrorDetails_member})
-var s_CollectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &e_CollectionGroupId})
-var s_CollectionGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupIds, Members: &m_CollectionGroupIds, Type: smithy.ShapeTypeList, Ext: &e_CollectionGroupIds})
-var s_CollectionGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &e_CollectionGroupIds_member})
-var s_CollectionGroupMaxIndexingCapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupMaxIndexingCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &e_CollectionGroupMaxIndexingCapacityValue})
-var s_CollectionGroupMaxSearchCapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupMaxSearchCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &e_CollectionGroupMaxSearchCapacityValue})
-var s_CollectionGroupMinIndexingCapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupMinIndexingCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &e_CollectionGroupMinIndexingCapacityValue})
-var s_CollectionGroupMinSearchCapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupMinSearchCapacityValue, Type: smithy.ShapeTypeFloat, Ext: &e_CollectionGroupMinSearchCapacityValue})
-var s_CollectionGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &e_CollectionGroupName})
-var s_CollectionGroupNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupNames, Members: &m_CollectionGroupNames, Type: smithy.ShapeTypeList, Ext: &e_CollectionGroupNames})
-var s_CollectionGroupNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &e_CollectionGroupNames_member})
-var s_CollectionGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionGroupSummaries, Members: &m_CollectionGroupSummaries, Type: smithy.ShapeTypeList, Ext: &e_CollectionGroupSummaries})
-var s_CollectionGroupSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCollectionGroupSummary, Members: &mCollectionGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CollectionGroupSummaries_member})
-var sCollectionGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionGroupSummary, Members: &mCollectionGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupSummary})
-var sCollectionGroupSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupSummary_id})
-var sCollectionGroupSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupSummary_arn})
-var sCollectionGroupSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupSummary_name})
-var sCollectionGroupSummary_numberOfCollections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfCollections", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCollectionGroupSummary_numberOfCollections})
-var sCollectionGroupSummary_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCollectionGroupSummary_createdDate})
-var sCollectionGroupSummary_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eCollectionGroupSummary_capacityLimits})
-var sCollectionGroupSummary_generation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generation", ID: &i_ServerlessGeneration, Type: smithy.ShapeTypeString, Ext: &eCollectionGroupSummary_generation})
-var s_CollectionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &e_CollectionId})
-var s_CollectionIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionIds, Members: &m_CollectionIds, Type: smithy.ShapeTypeList, Ext: &e_CollectionIds})
-var s_CollectionIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &e_CollectionIds_member})
-var s_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &e_CollectionName})
-var s_CollectionNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionNames, Members: &m_CollectionNames, Type: smithy.ShapeTypeList, Ext: &e_CollectionNames})
-var s_CollectionNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &e_CollectionNames_member})
-var s_CollectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &e_CollectionStatus})
-var s_CollectionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionSummaries, Members: &m_CollectionSummaries, Type: smithy.ShapeTypeList, Ext: &e_CollectionSummaries})
-var s_CollectionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCollectionSummary, Members: &mCollectionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CollectionSummaries_member})
-var sCollectionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCollectionSummary, Members: &mCollectionSummary, Type: smithy.ShapeTypeStructure, Ext: &eCollectionSummary})
-var sCollectionSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCollectionSummary_id})
-var sCollectionSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eCollectionSummary_name})
-var sCollectionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &eCollectionSummary_status})
-var sCollectionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionSummary_arn})
-var sCollectionSummary_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCollectionSummary_kmsKeyArn})
-var sCollectionSummary_collectionGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupName", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCollectionSummary_collectionGroupName})
-var s_CollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CollectionType, Type: smithy.ShapeTypeString, Ext: &e_CollectionType})
-var s_ConfigDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigDescription, Type: smithy.ShapeTypeString, Ext: &e_ConfigDescription})
-var s_ConfigName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigName, Type: smithy.ShapeTypeString, Ext: &e_ConfigName})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sCreateCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionDetail, Members: &mCreateCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionDetail})
-var sCreateCollectionDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_id})
-var sCreateCollectionDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_name})
-var sCreateCollectionDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_status})
-var sCreateCollectionDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_CollectionType, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_type})
-var sCreateCollectionDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_description})
-var sCreateCollectionDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_arn})
-var sCreateCollectionDetail_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_kmsKeyArn})
-var sCreateCollectionDetail_standbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standbyReplicas", ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_standbyReplicas})
-var sCreateCollectionDetail_deletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtection", ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_deletionProtection})
-var sCreateCollectionDetail_vectorOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorOptions", ID: &iVectorOptions, Members: &mVectorOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionDetail_vectorOptions})
-var sCreateCollectionDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCreateCollectionDetail_createdDate})
-var sCreateCollectionDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCreateCollectionDetail_lastModifiedDate})
-var sCreateCollectionDetail_collectionGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupName", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionDetail_collectionGroupName})
-var sCreateCollectionGroupDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionGroupDetail, Members: &mCreateCollectionGroupDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionGroupDetail})
-var sCreateCollectionGroupDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupDetail_id})
-var sCreateCollectionGroupDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupDetail_arn})
-var sCreateCollectionGroupDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupDetail_name})
-var sCreateCollectionGroupDetail_standbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standbyReplicas", ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupDetail_standbyReplicas})
-var sCreateCollectionGroupDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupDetail_description})
-var sCreateCollectionGroupDetail_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateCollectionGroupDetail_tags})
-var sCreateCollectionGroupDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCreateCollectionGroupDetail_createdDate})
-var sCreateCollectionGroupDetail_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionGroupDetail_capacityLimits})
-var sCreateCollectionGroupDetail_generation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generation", ID: &i_ServerlessGeneration, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupDetail_generation})
-var sCreateIamIdentityCenterConfigOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIamIdentityCenterConfigOptions, Members: &mCreateIamIdentityCenterConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateIamIdentityCenterConfigOptions})
-var sCreateIamIdentityCenterConfigOptions_instanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceArn", ID: &i_IamIdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateIamIdentityCenterConfigOptions_instanceArn})
-var sCreateIamIdentityCenterConfigOptions_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &i_IamIdentityCenterUserAttribute, Type: smithy.ShapeTypeString, Ext: &eCreateIamIdentityCenterConfigOptions_userAttribute})
-var sCreateIamIdentityCenterConfigOptions_groupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupAttribute", ID: &i_IamIdentityCenterGroupAttribute, Type: smithy.ShapeTypeString, Ext: &eCreateIamIdentityCenterConfigOptions_groupAttribute})
-var sCreateVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcEndpointDetail, Members: &mCreateVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcEndpointDetail})
-var sCreateVpcEndpointDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eCreateVpcEndpointDetail_id})
-var sCreateVpcEndpointDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &eCreateVpcEndpointDetail_name})
-var sCreateVpcEndpointDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &eCreateVpcEndpointDetail_status})
-var sCurrentCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrentCapacity, Members: &mCurrentCapacity, Type: smithy.ShapeTypeStructure, Ext: &eCurrentCapacity})
-var sCurrentCapacity_search = smithy.NewStaticSchema(smithy.StaticSchema{Member: "search", ID: &iCapacityDetails, Members: &mCapacityDetails, Type: smithy.ShapeTypeStructure, Ext: &eCurrentCapacity_search})
-var sCurrentCapacity_indexing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexing", ID: &iCapacityDetails, Members: &mCapacityDetails, Type: smithy.ShapeTypeStructure, Ext: &eCurrentCapacity_indexing})
-var sDeleteCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollectionDetail, Members: &mDeleteCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCollectionDetail})
-var sDeleteCollectionDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionDetail_id})
-var sDeleteCollectionDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionDetail_name})
-var sDeleteCollectionDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionDetail_status})
-var sDeleteCollectionDetail_deletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtection", ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionDetail_deletionProtection})
-var sDeleteVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcEndpointDetail, Members: &mDeleteVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcEndpointDetail})
-var sDeleteVpcEndpointDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcEndpointDetail_id})
-var sDeleteVpcEndpointDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcEndpointDetail_name})
-var sDeleteVpcEndpointDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcEndpointDetail_status})
-var s_DeletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &e_DeletionProtection})
-var sEffectiveLifecyclePolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEffectiveLifecyclePolicyDetail, Members: &mEffectiveLifecyclePolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eEffectiveLifecyclePolicyDetail})
-var sEffectiveLifecyclePolicyDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyDetail_type})
-var sEffectiveLifecyclePolicyDetail_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyDetail_resource})
-var sEffectiveLifecyclePolicyDetail_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyDetail_policyName})
-var sEffectiveLifecyclePolicyDetail_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyDetail_resourceType})
-var sEffectiveLifecyclePolicyDetail_retentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionPeriod", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyDetail_retentionPeriod})
-var sEffectiveLifecyclePolicyDetail_noMinRetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noMinRetentionPeriod", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEffectiveLifecyclePolicyDetail_noMinRetentionPeriod})
-var s_EffectiveLifecyclePolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EffectiveLifecyclePolicyDetails, Members: &m_EffectiveLifecyclePolicyDetails, Type: smithy.ShapeTypeList, Ext: &e_EffectiveLifecyclePolicyDetails})
-var s_EffectiveLifecyclePolicyDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEffectiveLifecyclePolicyDetail, Members: &mEffectiveLifecyclePolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &e_EffectiveLifecyclePolicyDetails_member})
-var sEffectiveLifecyclePolicyErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEffectiveLifecyclePolicyErrorDetail, Members: &mEffectiveLifecyclePolicyErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eEffectiveLifecyclePolicyErrorDetail})
-var sEffectiveLifecyclePolicyErrorDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyErrorDetail_type})
-var sEffectiveLifecyclePolicyErrorDetail_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyErrorDetail_resource})
-var sEffectiveLifecyclePolicyErrorDetail_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyErrorDetail_errorMessage})
-var sEffectiveLifecyclePolicyErrorDetail_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEffectiveLifecyclePolicyErrorDetail_errorCode})
-var s_EffectiveLifecyclePolicyErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EffectiveLifecyclePolicyErrorDetails, Members: &m_EffectiveLifecyclePolicyErrorDetails, Type: smithy.ShapeTypeList, Ext: &e_EffectiveLifecyclePolicyErrorDetails})
-var s_EffectiveLifecyclePolicyErrorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEffectiveLifecyclePolicyErrorDetail, Members: &mEffectiveLifecyclePolicyErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_EffectiveLifecyclePolicyErrorDetails_member})
-var sEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfig, Members: &mEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfig})
-var sEncryptionConfig_aWSOwnedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aWSOwnedKey", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEncryptionConfig_aWSOwnedKey})
-var sEncryptionConfig_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfig_kmsKeyArn})
-var sFipsEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFipsEndpoints, Members: &mFipsEndpoints, Type: smithy.ShapeTypeStructure, Ext: &eFipsEndpoints})
-var sFipsEndpoints_collectionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFipsEndpoints_collectionEndpoint})
-var sFipsEndpoints_dashboardEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dashboardEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFipsEndpoints_dashboardEndpoint})
-var sIamFederationConfigOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamFederationConfigOptions, Members: &mIamFederationConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eIamFederationConfigOptions})
-var sIamFederationConfigOptions_groupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupAttribute", ID: &i_iamFederationGroupAttribute, Type: smithy.ShapeTypeString, Ext: &eIamFederationConfigOptions_groupAttribute})
-var sIamFederationConfigOptions_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &i_iamFederationUserAttribute, Type: smithy.ShapeTypeString, Ext: &eIamFederationConfigOptions_userAttribute})
-var s_iamFederationGroupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_iamFederationGroupAttribute, Type: smithy.ShapeTypeString, Ext: &e_iamFederationGroupAttribute})
-var s_iamFederationUserAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_iamFederationUserAttribute, Type: smithy.ShapeTypeString, Ext: &e_iamFederationUserAttribute})
-var s_IamIdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamIdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_IamIdentityCenterApplicationArn})
-var sIamIdentityCenterConfigOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamIdentityCenterConfigOptions, Members: &mIamIdentityCenterConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eIamIdentityCenterConfigOptions})
-var sIamIdentityCenterConfigOptions_instanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceArn", ID: &i_IamIdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterConfigOptions_instanceArn})
-var sIamIdentityCenterConfigOptions_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_IamIdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterConfigOptions_applicationArn})
-var sIamIdentityCenterConfigOptions_applicationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterConfigOptions_applicationName})
-var sIamIdentityCenterConfigOptions_applicationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationDescription", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterConfigOptions_applicationDescription})
-var sIamIdentityCenterConfigOptions_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &i_IamIdentityCenterUserAttribute, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterConfigOptions_userAttribute})
-var sIamIdentityCenterConfigOptions_groupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupAttribute", ID: &i_IamIdentityCenterGroupAttribute, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterConfigOptions_groupAttribute})
-var s_IamIdentityCenterGroupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamIdentityCenterGroupAttribute, Type: smithy.ShapeTypeString, Ext: &e_IamIdentityCenterGroupAttribute})
-var s_IamIdentityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamIdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_IamIdentityCenterInstanceArn})
-var s_IamIdentityCenterUserAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamIdentityCenterUserAttribute, Type: smithy.ShapeTypeString, Ext: &e_IamIdentityCenterUserAttribute})
-var s_IndexingCapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexingCapacityValue, Type: smithy.ShapeTypeInteger, Ext: &e_IndexingCapacityValue})
-var s_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &e_IndexName})
-var s_IndexSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexSchema, Type: smithy.ShapeTypeDocument, Ext: &e_IndexSchema})
-var sIngestionAlert = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionAlert, Members: &mIngestionAlert, Type: smithy.ShapeTypeStructure, Ext: &eIngestionAlert})
-var sIngestionAlert_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_IngestionAlertCode, Type: smithy.ShapeTypeString, Ext: &eIngestionAlert_code})
-var sIngestionAlert_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngestionAlert_message})
-var s_IngestionAlertCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionAlertCode, Type: smithy.ShapeTypeString, Ext: &e_IngestionAlertCode})
-var s_IngestionAlerts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionAlerts, Members: &m_IngestionAlerts, Type: smithy.ShapeTypeList, Ext: &e_IngestionAlerts})
-var s_IngestionAlerts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestionAlert, Members: &mIngestionAlert, Type: smithy.ShapeTypeStructure, Ext: &e_IngestionAlerts_member})
-var s_IngestionFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionFailureCode, Type: smithy.ShapeTypeString, Ext: &e_IngestionFailureCode})
-var sIngestionFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionFailureReason, Members: &mIngestionFailureReason, Type: smithy.ShapeTypeStructure, Ext: &eIngestionFailureReason})
-var sIngestionFailureReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_IngestionFailureCode, Type: smithy.ShapeTypeString, Ext: &eIngestionFailureReason_code})
-var sIngestionFailureReason_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngestionFailureReason_message})
-var s_IngestionFailureReasons = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionFailureReasons, Members: &m_IngestionFailureReasons, Type: smithy.ShapeTypeList, Ext: &e_IngestionFailureReasons})
-var s_IngestionFailureReasons_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestionFailureReason, Members: &mIngestionFailureReason, Type: smithy.ShapeTypeStructure, Ext: &e_IngestionFailureReasons_member})
-var s_IngestionIndexName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &e_IngestionIndexName})
-var sIngestionJobDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionJobDetail, Members: &mIngestionJobDetail, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobDetail})
-var sIngestionJobDetail_ingestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_ingestionJobId})
-var sIngestionJobDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_IngestionJobResourceArn, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_arn})
-var sIngestionJobDetail_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_collectionId})
-var sIngestionJobDetail_ingestionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobName", ID: &i_IngestionJobName, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_ingestionJobName})
-var sIngestionJobDetail_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_indexName})
-var sIngestionJobDetail_failureIndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureIndexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_failureIndexName})
-var sIngestionJobDetail_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iIngestionJobSource, Members: &mIngestionJobSource, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobDetail_source})
-var sIngestionJobDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IngestionJobStatus, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_status})
-var sIngestionJobDetail_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_IngestionState, Type: smithy.ShapeTypeString, Ext: &eIngestionJobDetail_state})
-var sIngestionJobDetail_statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statistics", ID: &iIngestionStatistics, Members: &mIngestionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobDetail_statistics})
-var sIngestionJobDetail_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eIngestionJobDetail_revision})
-var sIngestionJobDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionJobDetail_createdAt})
-var sIngestionJobDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionJobDetail_updatedAt})
-var sIngestionJobDetail_failureReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReasons", ID: &i_IngestionFailureReasons, Members: &m_IngestionFailureReasons, Type: smithy.ShapeTypeList, Ext: &eIngestionJobDetail_failureReasons})
-var sIngestionJobDetail_activeAlerts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeAlerts", ID: &i_IngestionAlerts, Members: &m_IngestionAlerts, Type: smithy.ShapeTypeList, Ext: &eIngestionJobDetail_activeAlerts})
-var s_IngestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &e_IngestionJobId})
-var s_IngestionJobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionJobName, Type: smithy.ShapeTypeString, Ext: &e_IngestionJobName})
-var s_IngestionJobResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionJobResourceArn, Type: smithy.ShapeTypeString, Ext: &e_IngestionJobResourceArn})
-var sIngestionJobS3Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionJobS3Source, Members: &mIngestionJobS3Source, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobS3Source})
-var sIngestionJobS3Source_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3BucketNameOrArn, Type: smithy.ShapeTypeString, Ext: &eIngestionJobS3Source_bucket})
-var sIngestionJobS3Source_bucketOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwnerAccountId", ID: &i_BucketOwnerAccountId, Type: smithy.ShapeTypeString, Ext: &eIngestionJobS3Source_bucketOwnerAccountId})
-var sIngestionJobS3Source_keyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyPrefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngestionJobS3Source_keyPrefix})
-var sIngestionJobSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionJobSource, Members: &mIngestionJobSource, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobSource})
-var sIngestionJobSource_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iIngestionJobS3Source, Members: &mIngestionJobS3Source, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobSource_s3})
-var s_IngestionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionJobStatus, Type: smithy.ShapeTypeString, Ext: &e_IngestionJobStatus})
-var s_IngestionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionJobSummaries, Members: &m_IngestionJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_IngestionJobSummaries})
-var s_IngestionJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestionJobSummary, Members: &mIngestionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IngestionJobSummaries_member})
-var sIngestionJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionJobSummary, Members: &mIngestionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eIngestionJobSummary})
-var sIngestionJobSummary_ingestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eIngestionJobSummary_ingestionJobId})
-var sIngestionJobSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_IngestionJobResourceArn, Type: smithy.ShapeTypeString, Ext: &eIngestionJobSummary_arn})
-var sIngestionJobSummary_ingestionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobName", ID: &i_IngestionJobName, Type: smithy.ShapeTypeString, Ext: &eIngestionJobSummary_ingestionJobName})
-var sIngestionJobSummary_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eIngestionJobSummary_indexName})
-var sIngestionJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IngestionJobStatus, Type: smithy.ShapeTypeString, Ext: &eIngestionJobSummary_status})
-var sIngestionJobSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionJobSummary_createdAt})
-var sIngestionJobSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionJobSummary_updatedAt})
-var s_IngestionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionState, Type: smithy.ShapeTypeString, Ext: &e_IngestionState})
-var sIngestionStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionStatistics, Members: &mIngestionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStatistics})
-var sIngestionStatistics_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3Statistics, Members: &mS3Statistics, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStatistics_s3})
-var sIngestionStreamDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionStreamDetail, Members: &mIngestionStreamDetail, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamDetail})
-var sIngestionStreamDetail_ingestionStreamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamId", ID: &i_IngestionStreamId, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_ingestionStreamId})
-var sIngestionStreamDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_IngestionStreamResourceArn, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_arn})
-var sIngestionStreamDetail_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_collectionId})
-var sIngestionStreamDetail_ingestionStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamName", ID: &i_IngestionStreamName, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_ingestionStreamName})
-var sIngestionStreamDetail_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_indexName})
-var sIngestionStreamDetail_failureIndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureIndexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_failureIndexName})
-var sIngestionStreamDetail_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iIngestionStreamSource, Members: &mIngestionStreamSource, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamDetail_source})
-var sIngestionStreamDetail_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_roleArn})
-var sIngestionStreamDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IngestionStreamStatus, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_status})
-var sIngestionStreamDetail_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_IngestionState, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamDetail_state})
-var sIngestionStreamDetail_statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statistics", ID: &iIngestionStatistics, Members: &mIngestionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamDetail_statistics})
-var sIngestionStreamDetail_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eIngestionStreamDetail_revision})
-var sIngestionStreamDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionStreamDetail_createdAt})
-var sIngestionStreamDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionStreamDetail_updatedAt})
-var sIngestionStreamDetail_failureReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReasons", ID: &i_IngestionFailureReasons, Members: &m_IngestionFailureReasons, Type: smithy.ShapeTypeList, Ext: &eIngestionStreamDetail_failureReasons})
-var sIngestionStreamDetail_activeAlerts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeAlerts", ID: &i_IngestionAlerts, Members: &m_IngestionAlerts, Type: smithy.ShapeTypeList, Ext: &eIngestionStreamDetail_activeAlerts})
-var s_IngestionStreamId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionStreamId, Type: smithy.ShapeTypeString, Ext: &e_IngestionStreamId})
-var s_IngestionStreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionStreamName, Type: smithy.ShapeTypeString, Ext: &e_IngestionStreamName})
-var s_IngestionStreamResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionStreamResourceArn, Type: smithy.ShapeTypeString, Ext: &e_IngestionStreamResourceArn})
-var sIngestionStreamS3Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionStreamS3Source, Members: &mIngestionStreamS3Source, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamS3Source})
-var sIngestionStreamS3Source_sqsArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sqsArn", ID: &i_SqsArn, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamS3Source_sqsArn})
-var sIngestionStreamS3Source_buckets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buckets", ID: &i_StreamBucketConfigs, Members: &m_StreamBucketConfigs, Type: smithy.ShapeTypeList, Ext: &eIngestionStreamS3Source_buckets})
-var sIngestionStreamSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionStreamSource, Members: &mIngestionStreamSource, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamSource})
-var sIngestionStreamSource_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iIngestionStreamS3Source, Members: &mIngestionStreamS3Source, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamSource_s3})
-var s_IngestionStreamStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionStreamStatus, Type: smithy.ShapeTypeString, Ext: &e_IngestionStreamStatus})
-var s_IngestionStreamSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionStreamSummaries, Members: &m_IngestionStreamSummaries, Type: smithy.ShapeTypeList, Ext: &e_IngestionStreamSummaries})
-var s_IngestionStreamSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestionStreamSummary, Members: &mIngestionStreamSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IngestionStreamSummaries_member})
-var sIngestionStreamSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionStreamSummary, Members: &mIngestionStreamSummary, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStreamSummary})
-var sIngestionStreamSummary_ingestionStreamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamId", ID: &i_IngestionStreamId, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamSummary_ingestionStreamId})
-var sIngestionStreamSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_IngestionStreamResourceArn, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamSummary_arn})
-var sIngestionStreamSummary_ingestionStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamName", ID: &i_IngestionStreamName, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamSummary_ingestionStreamName})
-var sIngestionStreamSummary_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamSummary_indexName})
-var sIngestionStreamSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IngestionStreamStatus, Type: smithy.ShapeTypeString, Ext: &eIngestionStreamSummary_status})
-var sIngestionStreamSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionStreamSummary_createdAt})
-var sIngestionStreamSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionStreamSummary_updatedAt})
-var s_InitialScan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitialScan, Type: smithy.ShapeTypeString, Ext: &e_InitialScan})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLifecyclePolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyDetail, Members: &mLifecyclePolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyDetail})
-var sLifecyclePolicyDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyDetail_type})
-var sLifecyclePolicyDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyDetail_name})
-var sLifecyclePolicyDetail_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyDetail_policyVersion})
-var sLifecyclePolicyDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyDetail_description})
-var sLifecyclePolicyDetail_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eLifecyclePolicyDetail_policy})
-var sLifecyclePolicyDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLifecyclePolicyDetail_createdDate})
-var sLifecyclePolicyDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLifecyclePolicyDetail_lastModifiedDate})
-var s_LifecyclePolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyDetails, Members: &m_LifecyclePolicyDetails, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicyDetails})
-var s_LifecyclePolicyDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicyDetail, Members: &mLifecyclePolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicyDetails_member})
-var sLifecyclePolicyErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyErrorDetail, Members: &mLifecyclePolicyErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyErrorDetail})
-var sLifecyclePolicyErrorDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyErrorDetail_type})
-var sLifecyclePolicyErrorDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyErrorDetail_name})
-var sLifecyclePolicyErrorDetail_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyErrorDetail_errorMessage})
-var sLifecyclePolicyErrorDetail_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyErrorDetail_errorCode})
-var s_LifecyclePolicyErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyErrorDetails, Members: &m_LifecyclePolicyErrorDetails, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicyErrorDetails})
-var s_LifecyclePolicyErrorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicyErrorDetail, Members: &mLifecyclePolicyErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicyErrorDetails_member})
-var sLifecyclePolicyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyIdentifier, Members: &mLifecyclePolicyIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyIdentifier})
-var sLifecyclePolicyIdentifier_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyIdentifier_type})
-var sLifecyclePolicyIdentifier_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyIdentifier_name})
-var s_LifecyclePolicyIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyIdentifiers, Members: &m_LifecyclePolicyIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicyIdentifiers})
-var s_LifecyclePolicyIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicyIdentifier, Members: &mLifecyclePolicyIdentifier, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicyIdentifiers_member})
-var sLifecyclePolicyResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyResourceIdentifier, Members: &mLifecyclePolicyResourceIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyResourceIdentifier})
-var sLifecyclePolicyResourceIdentifier_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyResourceIdentifier_type})
-var sLifecyclePolicyResourceIdentifier_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyResourceIdentifier_resource})
-var s_LifecyclePolicyResourceIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyResourceIdentifiers, Members: &m_LifecyclePolicyResourceIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicyResourceIdentifiers})
-var s_LifecyclePolicyResourceIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicyResourceIdentifier, Members: &mLifecyclePolicyResourceIdentifier, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicyResourceIdentifiers_member})
-var sLifecyclePolicyStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyStats, Members: &mLifecyclePolicyStats, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyStats})
-var sLifecyclePolicyStats_RetentionPolicyCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPolicyCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLifecyclePolicyStats_RetentionPolicyCount})
-var s_LifecyclePolicySummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicySummaries, Members: &m_LifecyclePolicySummaries, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicySummaries})
-var s_LifecyclePolicySummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicySummary, Members: &mLifecyclePolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicySummaries_member})
-var sLifecyclePolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicySummary, Members: &mLifecyclePolicySummary, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicySummary})
-var sLifecyclePolicySummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicySummary_type})
-var sLifecyclePolicySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicySummary_name})
-var sLifecyclePolicySummary_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicySummary_policyVersion})
-var sLifecyclePolicySummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicySummary_description})
-var sLifecyclePolicySummary_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLifecyclePolicySummary_createdDate})
-var sLifecyclePolicySummary_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLifecyclePolicySummary_lastModifiedDate})
-var s_LifecyclePolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &e_LifecyclePolicyType})
-var s_LifecycleResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecycleResource, Type: smithy.ShapeTypeString, Ext: &e_LifecycleResource})
-var s_LifecycleResourceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecycleResourceFilter, Members: &m_LifecycleResourceFilter, Type: smithy.ShapeTypeList, Ext: &e_LifecycleResourceFilter})
-var s_LifecycleResourceFilter_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LifecycleResource, Type: smithy.ShapeTypeString, Ext: &e_LifecycleResourceFilter_member})
-var sOcuLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOcuLimitExceededException, Members: &mOcuLimitExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eOcuLimitExceededException})
-var sOcuLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOcuLimitExceededException_message})
-var s_openSearchServerlessEntityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_openSearchServerlessEntityId, Type: smithy.ShapeTypeString, Ext: &e_openSearchServerlessEntityId})
-var s_PolicyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &e_PolicyDescription})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var s_PolicyVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &e_PolicyVersion})
-var s_Resource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &e_Resource})
-var s_ResourceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceFilter, Members: &m_ResourceFilter, Type: smithy.ShapeTypeList, Ext: &e_ResourceFilter})
-var s_ResourceFilter_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Resource, Type: smithy.ShapeTypeString, Ext: &e_ResourceFilter_member})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_S3BucketNameOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketNameOrArn, Type: smithy.ShapeTypeString, Ext: &e_S3BucketNameOrArn})
-var sS3Statistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Statistics, Members: &mS3Statistics, Type: smithy.ShapeTypeStructure, Ext: &eS3Statistics})
-var sS3Statistics_objectsDiscovered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectsDiscovered", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eS3Statistics_objectsDiscovered})
-var sS3Statistics_objectsIngested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectsIngested", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eS3Statistics_objectsIngested})
-var sS3Statistics_objectsFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectsFailed", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eS3Statistics_objectsFailed})
-var sSamlConfigOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSamlConfigOptions, Members: &mSamlConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eSamlConfigOptions})
-var sSamlConfigOptions_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_samlMetadata, Type: smithy.ShapeTypeString, Ext: &eSamlConfigOptions_metadata})
-var sSamlConfigOptions_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &i_samlUserAttribute, Type: smithy.ShapeTypeString, Ext: &eSamlConfigOptions_userAttribute})
-var sSamlConfigOptions_groupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupAttribute", ID: &i_samlGroupAttribute, Type: smithy.ShapeTypeString, Ext: &eSamlConfigOptions_groupAttribute})
-var sSamlConfigOptions_openSearchServerlessEntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openSearchServerlessEntityId", ID: &i_openSearchServerlessEntityId, Type: smithy.ShapeTypeString, Ext: &eSamlConfigOptions_openSearchServerlessEntityId})
-var sSamlConfigOptions_sessionTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionTimeout", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSamlConfigOptions_sessionTimeout})
-var s_samlGroupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_samlGroupAttribute, Type: smithy.ShapeTypeString, Ext: &e_samlGroupAttribute})
-var s_samlMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_samlMetadata, Type: smithy.ShapeTypeString, Ext: &e_samlMetadata})
-var s_samlUserAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_samlUserAttribute, Type: smithy.ShapeTypeString, Ext: &e_samlUserAttribute})
-var s_SearchCapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchCapacityValue, Type: smithy.ShapeTypeInteger, Ext: &e_SearchCapacityValue})
-var sSecurityConfigDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityConfigDetail, Members: &mSecurityConfigDetail, Type: smithy.ShapeTypeStructure, Ext: &eSecurityConfigDetail})
-var sSecurityConfigDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SecurityConfigId, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigDetail_id})
-var sSecurityConfigDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityConfigType, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigDetail_type})
-var sSecurityConfigDetail_configVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigDetail_configVersion})
-var sSecurityConfigDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConfigDescription, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigDetail_description})
-var sSecurityConfigDetail_samlOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "samlOptions", ID: &iSamlConfigOptions, Members: &mSamlConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eSecurityConfigDetail_samlOptions})
-var sSecurityConfigDetail_iamIdentityCenterOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamIdentityCenterOptions", ID: &iIamIdentityCenterConfigOptions, Members: &mIamIdentityCenterConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eSecurityConfigDetail_iamIdentityCenterOptions})
-var sSecurityConfigDetail_iamFederationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamFederationOptions", ID: &iIamFederationConfigOptions, Members: &mIamFederationConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eSecurityConfigDetail_iamFederationOptions})
-var sSecurityConfigDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityConfigDetail_createdDate})
-var sSecurityConfigDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityConfigDetail_lastModifiedDate})
-var s_SecurityConfigId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityConfigId, Type: smithy.ShapeTypeString, Ext: &e_SecurityConfigId})
-var sSecurityConfigStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityConfigStats, Members: &mSecurityConfigStats, Type: smithy.ShapeTypeStructure, Ext: &eSecurityConfigStats})
-var sSecurityConfigStats_SamlConfigCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SamlConfigCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityConfigStats_SamlConfigCount})
-var s_SecurityConfigSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityConfigSummaries, Members: &m_SecurityConfigSummaries, Type: smithy.ShapeTypeList, Ext: &e_SecurityConfigSummaries})
-var s_SecurityConfigSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSecurityConfigSummary, Members: &mSecurityConfigSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SecurityConfigSummaries_member})
-var sSecurityConfigSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityConfigSummary, Members: &mSecurityConfigSummary, Type: smithy.ShapeTypeStructure, Ext: &eSecurityConfigSummary})
-var sSecurityConfigSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SecurityConfigId, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigSummary_id})
-var sSecurityConfigSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityConfigType, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigSummary_type})
-var sSecurityConfigSummary_configVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigSummary_configVersion})
-var sSecurityConfigSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConfigDescription, Type: smithy.ShapeTypeString, Ext: &eSecurityConfigSummary_description})
-var sSecurityConfigSummary_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityConfigSummary_createdDate})
-var sSecurityConfigSummary_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityConfigSummary_lastModifiedDate})
-var s_SecurityConfigType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityConfigType, Type: smithy.ShapeTypeString, Ext: &e_SecurityConfigType})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var sSecurityPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityPolicyDetail, Members: &mSecurityPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eSecurityPolicyDetail})
-var sSecurityPolicyDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicyDetail_type})
-var sSecurityPolicyDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicyDetail_name})
-var sSecurityPolicyDetail_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicyDetail_policyVersion})
-var sSecurityPolicyDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicyDetail_description})
-var sSecurityPolicyDetail_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eSecurityPolicyDetail_policy})
-var sSecurityPolicyDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityPolicyDetail_createdDate})
-var sSecurityPolicyDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityPolicyDetail_lastModifiedDate})
-var sSecurityPolicyStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityPolicyStats, Members: &mSecurityPolicyStats, Type: smithy.ShapeTypeStructure, Ext: &eSecurityPolicyStats})
-var sSecurityPolicyStats_EncryptionPolicyCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionPolicyCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityPolicyStats_EncryptionPolicyCount})
-var sSecurityPolicyStats_NetworkPolicyCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkPolicyCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityPolicyStats_NetworkPolicyCount})
-var s_SecurityPolicySummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityPolicySummaries, Members: &m_SecurityPolicySummaries, Type: smithy.ShapeTypeList, Ext: &e_SecurityPolicySummaries})
-var s_SecurityPolicySummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSecurityPolicySummary, Members: &mSecurityPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_SecurityPolicySummaries_member})
-var sSecurityPolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityPolicySummary, Members: &mSecurityPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &eSecurityPolicySummary})
-var sSecurityPolicySummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicySummary_type})
-var sSecurityPolicySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicySummary_name})
-var sSecurityPolicySummary_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicySummary_policyVersion})
-var sSecurityPolicySummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eSecurityPolicySummary_description})
-var sSecurityPolicySummary_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityPolicySummary_createdDate})
-var sSecurityPolicySummary_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSecurityPolicySummary_lastModifiedDate})
-var s_SecurityPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &e_SecurityPolicyType})
-var s_ServerlessGeneration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerlessGeneration, Type: smithy.ShapeTypeString, Ext: &e_ServerlessGeneration})
-var s_ServerlessVectorAccelerationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerlessVectorAccelerationStatus, Type: smithy.ShapeTypeString, Ext: &e_ServerlessVectorAccelerationStatus})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SqsArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqsArn, Type: smithy.ShapeTypeString, Ext: &e_SqsArn})
-var s_StandbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &e_StandbyReplicas})
-var sStreamBucketConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamBucketConfig, Members: &mStreamBucketConfig, Type: smithy.ShapeTypeStructure, Ext: &eStreamBucketConfig})
-var sStreamBucketConfig_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3BucketNameOrArn, Type: smithy.ShapeTypeString, Ext: &eStreamBucketConfig_bucket})
-var sStreamBucketConfig_bucketOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwnerAccountId", ID: &i_BucketOwnerAccountId, Type: smithy.ShapeTypeString, Ext: &eStreamBucketConfig_bucketOwnerAccountId})
-var sStreamBucketConfig_initialScan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialScan", ID: &i_InitialScan, Type: smithy.ShapeTypeString, Ext: &eStreamBucketConfig_initialScan})
-var s_StreamBucketConfigs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamBucketConfigs, Members: &m_StreamBucketConfigs, Type: smithy.ShapeTypeList, Ext: &e_StreamBucketConfigs})
-var s_StreamBucketConfigs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamBucketConfig, Members: &mStreamBucketConfig, Type: smithy.ShapeTypeStructure, Ext: &e_StreamBucketConfigs_member})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &e_SubnetIds})
-var s_SubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIds_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sUpdateCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionDetail, Members: &mUpdateCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionDetail})
-var sUpdateCollectionDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_id})
-var sUpdateCollectionDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_name})
-var sUpdateCollectionDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_CollectionStatus, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_status})
-var sUpdateCollectionDetail_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_CollectionType, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_type})
-var sUpdateCollectionDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_description})
-var sUpdateCollectionDetail_vectorOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorOptions", ID: &iVectorOptions, Members: &mVectorOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionDetail_vectorOptions})
-var sUpdateCollectionDetail_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_kmsKeyArn})
-var sUpdateCollectionDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_arn})
-var sUpdateCollectionDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateCollectionDetail_createdDate})
-var sUpdateCollectionDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateCollectionDetail_lastModifiedDate})
-var sUpdateCollectionDetail_deletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtection", ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionDetail_deletionProtection})
-var sUpdateCollectionGroupDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionGroupDetail, Members: &mUpdateCollectionGroupDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionGroupDetail})
-var sUpdateCollectionGroupDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupDetail_id})
-var sUpdateCollectionGroupDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupDetail_arn})
-var sUpdateCollectionGroupDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupDetail_name})
-var sUpdateCollectionGroupDetail_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupDetail_description})
-var sUpdateCollectionGroupDetail_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionGroupDetail_capacityLimits})
-var sUpdateCollectionGroupDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateCollectionGroupDetail_createdDate})
-var sUpdateCollectionGroupDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateCollectionGroupDetail_lastModifiedDate})
-var sUpdateCollectionGroupDetail_generation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generation", ID: &i_ServerlessGeneration, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupDetail_generation})
-var sUpdateIamIdentityCenterConfigOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIamIdentityCenterConfigOptions, Members: &mUpdateIamIdentityCenterConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIamIdentityCenterConfigOptions})
-var sUpdateIamIdentityCenterConfigOptions_userAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAttribute", ID: &i_IamIdentityCenterUserAttribute, Type: smithy.ShapeTypeString, Ext: &eUpdateIamIdentityCenterConfigOptions_userAttribute})
-var sUpdateIamIdentityCenterConfigOptions_groupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupAttribute", ID: &i_IamIdentityCenterGroupAttribute, Type: smithy.ShapeTypeString, Ext: &eUpdateIamIdentityCenterConfigOptions_groupAttribute})
-var sUpdateVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcEndpointDetail, Members: &mUpdateVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcEndpointDetail})
-var sUpdateVpcEndpointDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eUpdateVpcEndpointDetail_id})
-var sUpdateVpcEndpointDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &eUpdateVpcEndpointDetail_name})
-var sUpdateVpcEndpointDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &eUpdateVpcEndpointDetail_status})
-var sUpdateVpcEndpointDetail_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eUpdateVpcEndpointDetail_subnetIds})
-var sUpdateVpcEndpointDetail_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eUpdateVpcEndpointDetail_securityGroupIds})
-var sUpdateVpcEndpointDetail_lastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateVpcEndpointDetail_lastModifiedDate})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sVectorOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorOptions, Members: &mVectorOptions, Type: smithy.ShapeTypeStructure, Ext: &eVectorOptions})
-var sVectorOptions_ServerlessVectorAcceleration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerlessVectorAcceleration", ID: &i_ServerlessVectorAccelerationStatus, Type: smithy.ShapeTypeString, Ext: &eVectorOptions_ServerlessVectorAcceleration})
-var sVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcEndpointDetail, Members: &mVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eVpcEndpointDetail})
-var sVpcEndpointDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointDetail_id})
-var sVpcEndpointDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointDetail_name})
-var sVpcEndpointDetail_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointDetail_vpcId})
-var sVpcEndpointDetail_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eVpcEndpointDetail_subnetIds})
-var sVpcEndpointDetail_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eVpcEndpointDetail_securityGroupIds})
-var sVpcEndpointDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointDetail_status})
-var sVpcEndpointDetail_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eVpcEndpointDetail_createdDate})
-var sVpcEndpointDetail_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointDetail_failureCode})
-var sVpcEndpointDetail_failureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointDetail_failureMessage})
-var s_VpcEndpointDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointDetails, Members: &m_VpcEndpointDetails, Type: smithy.ShapeTypeList, Ext: &e_VpcEndpointDetails})
-var s_VpcEndpointDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVpcEndpointDetail, Members: &mVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &e_VpcEndpointDetails_member})
-var sVpcEndpointErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcEndpointErrorDetail, Members: &mVpcEndpointErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eVpcEndpointErrorDetail})
-var sVpcEndpointErrorDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointErrorDetail_id})
-var sVpcEndpointErrorDetail_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointErrorDetail_errorMessage})
-var sVpcEndpointErrorDetail_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointErrorDetail_errorCode})
-var s_VpcEndpointErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointErrorDetails, Members: &m_VpcEndpointErrorDetails, Type: smithy.ShapeTypeList, Ext: &e_VpcEndpointErrorDetails})
-var s_VpcEndpointErrorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVpcEndpointErrorDetail, Members: &mVpcEndpointErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_VpcEndpointErrorDetails_member})
-var sVpcEndpointFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcEndpointFilters, Members: &mVpcEndpointFilters, Type: smithy.ShapeTypeStructure, Ext: &eVpcEndpointFilters})
-var sVpcEndpointFilters_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointFilters_status})
-var s_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointId})
-var s_VpcEndpointIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointIds, Members: &m_VpcEndpointIds, Type: smithy.ShapeTypeList, Ext: &e_VpcEndpointIds})
-var s_VpcEndpointIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointIds_member})
-var s_VpcEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointName})
-var s_VpcEndpointStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointStatus})
-var s_VpcEndpointSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointSummaries, Members: &m_VpcEndpointSummaries, Type: smithy.ShapeTypeList, Ext: &e_VpcEndpointSummaries})
-var s_VpcEndpointSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVpcEndpointSummary, Members: &mVpcEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &e_VpcEndpointSummaries_member})
-var sVpcEndpointSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcEndpointSummary, Members: &mVpcEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eVpcEndpointSummary})
-var sVpcEndpointSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointSummary_id})
-var sVpcEndpointSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointSummary_name})
-var sVpcEndpointSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_VpcEndpointStatus, Type: smithy.ShapeTypeString, Ext: &eVpcEndpointSummary_status})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sBatchGetCollectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCollectionGroupRequest, Members: &mBatchGetCollectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetCollectionGroupRequest})
-var sBatchGetCollectionGroupRequest_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_CollectionGroupIds, Members: &m_CollectionGroupIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionGroupRequest_ids})
-var sBatchGetCollectionGroupRequest_names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "names", ID: &i_CollectionGroupNames, Members: &m_CollectionGroupNames, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionGroupRequest_names})
-var sBatchGetCollectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCollectionGroupResponse, Members: &mBatchGetCollectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetCollectionGroupResponse})
-var sBatchGetCollectionGroupResponse_collectionGroupDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupDetails", ID: &i_CollectionGroupDetails, Members: &m_CollectionGroupDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionGroupResponse_collectionGroupDetails})
-var sBatchGetCollectionGroupResponse_collectionGroupErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupErrorDetails", ID: &i_CollectionGroupErrorDetails, Members: &m_CollectionGroupErrorDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionGroupResponse_collectionGroupErrorDetails})
-var sBatchGetCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCollectionRequest, Members: &mBatchGetCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetCollectionRequest})
-var sBatchGetCollectionRequest_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_CollectionIds, Members: &m_CollectionIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionRequest_ids})
-var sBatchGetCollectionRequest_names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "names", ID: &i_CollectionNames, Members: &m_CollectionNames, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionRequest_names})
-var sBatchGetCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCollectionResponse, Members: &mBatchGetCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetCollectionResponse})
-var sBatchGetCollectionResponse_collectionDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionDetails", ID: &i_CollectionDetails, Members: &m_CollectionDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionResponse_collectionDetails})
-var sBatchGetCollectionResponse_collectionErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionErrorDetails", ID: &i_CollectionErrorDetails, Members: &m_CollectionErrorDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetCollectionResponse_collectionErrorDetails})
-var sBatchGetEffectiveLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEffectiveLifecyclePolicyRequest, Members: &mBatchGetEffectiveLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEffectiveLifecyclePolicyRequest})
-var sBatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifiers", ID: &i_LifecyclePolicyResourceIdentifiers, Members: &m_LifecyclePolicyResourceIdentifiers, Type: smithy.ShapeTypeList, Ext: &eBatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers})
-var sBatchGetEffectiveLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEffectiveLifecyclePolicyResponse, Members: &mBatchGetEffectiveLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEffectiveLifecyclePolicyResponse})
-var sBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveLifecyclePolicyDetails", ID: &i_EffectiveLifecyclePolicyDetails, Members: &m_EffectiveLifecyclePolicyDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails})
-var sBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveLifecyclePolicyErrorDetails", ID: &i_EffectiveLifecyclePolicyErrorDetails, Members: &m_EffectiveLifecyclePolicyErrorDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails})
-var sBatchGetLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetLifecyclePolicyRequest, Members: &mBatchGetLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetLifecyclePolicyRequest})
-var sBatchGetLifecyclePolicyRequest_identifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifiers", ID: &i_LifecyclePolicyIdentifiers, Members: &m_LifecyclePolicyIdentifiers, Type: smithy.ShapeTypeList, Ext: &eBatchGetLifecyclePolicyRequest_identifiers})
-var sBatchGetLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetLifecyclePolicyResponse, Members: &mBatchGetLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetLifecyclePolicyResponse})
-var sBatchGetLifecyclePolicyResponse_lifecyclePolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyDetails", ID: &i_LifecyclePolicyDetails, Members: &m_LifecyclePolicyDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetLifecyclePolicyResponse_lifecyclePolicyDetails})
-var sBatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyErrorDetails", ID: &i_LifecyclePolicyErrorDetails, Members: &m_LifecyclePolicyErrorDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails})
-var sBatchGetVpcEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetVpcEndpointRequest, Members: &mBatchGetVpcEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetVpcEndpointRequest})
-var sBatchGetVpcEndpointRequest_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_VpcEndpointIds, Members: &m_VpcEndpointIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetVpcEndpointRequest_ids})
-var sBatchGetVpcEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetVpcEndpointResponse, Members: &mBatchGetVpcEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetVpcEndpointResponse})
-var sBatchGetVpcEndpointResponse_vpcEndpointDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcEndpointDetails", ID: &i_VpcEndpointDetails, Members: &m_VpcEndpointDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetVpcEndpointResponse_vpcEndpointDetails})
-var sBatchGetVpcEndpointResponse_vpcEndpointErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcEndpointErrorDetails", ID: &i_VpcEndpointErrorDetails, Members: &m_VpcEndpointErrorDetails, Type: smithy.ShapeTypeList, Ext: &eBatchGetVpcEndpointResponse_vpcEndpointErrorDetails})
-var sCancelIngestionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelIngestionJobRequest, Members: &mCancelIngestionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelIngestionJobRequest})
-var sCancelIngestionJobRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobRequest_collectionId})
-var sCancelIngestionJobRequest_ingestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobRequest_ingestionJobId})
-var sCancelIngestionJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobRequest_clientToken})
-var sCancelIngestionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelIngestionJobResponse, Members: &mCancelIngestionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelIngestionJobResponse})
-var sCancelIngestionJobResponse_ingestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobResponse_ingestionJobId})
-var sCancelIngestionJobResponse_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobResponse_collectionId})
-var sCancelIngestionJobResponse_ingestionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobName", ID: &i_IngestionJobName, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobResponse_ingestionJobName})
-var sCancelIngestionJobResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IngestionJobStatus, Type: smithy.ShapeTypeString, Ext: &eCancelIngestionJobResponse_status})
-var sCreateAccessPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPolicyRequest, Members: &mCreateAccessPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPolicyRequest})
-var sCreateAccessPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPolicyRequest_type})
-var sCreateAccessPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPolicyRequest_name})
-var sCreateAccessPolicyRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPolicyRequest_description})
-var sCreateAccessPolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPolicyRequest_policy})
-var sCreateAccessPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPolicyRequest_clientToken})
-var sCreateAccessPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPolicyResponse, Members: &mCreateAccessPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPolicyResponse})
-var sCreateAccessPolicyResponse_accessPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPolicyDetail", ID: &iAccessPolicyDetail, Members: &mAccessPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPolicyResponse_accessPolicyDetail})
-var sCreateCollectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionGroupRequest, Members: &mCreateCollectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionGroupRequest})
-var sCreateCollectionGroupRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupRequest_name})
-var sCreateCollectionGroupRequest_standbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standbyReplicas", ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupRequest_standbyReplicas})
-var sCreateCollectionGroupRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupRequest_description})
-var sCreateCollectionGroupRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateCollectionGroupRequest_tags})
-var sCreateCollectionGroupRequest_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionGroupRequest_capacityLimits})
-var sCreateCollectionGroupRequest_generation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generation", ID: &i_ServerlessGeneration, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupRequest_generation})
-var sCreateCollectionGroupRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionGroupRequest_clientToken})
-var sCreateCollectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionGroupResponse, Members: &mCreateCollectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionGroupResponse})
-var sCreateCollectionGroupResponse_createCollectionGroupDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createCollectionGroupDetail", ID: &iCreateCollectionGroupDetail, Members: &mCreateCollectionGroupDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionGroupResponse_createCollectionGroupDetail})
-var sCreateCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionRequest, Members: &mCreateCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionRequest})
-var sCreateCollectionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CollectionName, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_name})
-var sCreateCollectionRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_CollectionType, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_type})
-var sCreateCollectionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_description})
-var sCreateCollectionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateCollectionRequest_tags})
-var sCreateCollectionRequest_standbyReplicas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standbyReplicas", ID: &i_StandbyReplicas, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_standbyReplicas})
-var sCreateCollectionRequest_vectorOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorOptions", ID: &iVectorOptions, Members: &mVectorOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionRequest_vectorOptions})
-var sCreateCollectionRequest_collectionGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupName", ID: &i_CollectionGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_collectionGroupName})
-var sCreateCollectionRequest_encryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfig", ID: &iEncryptionConfig, Members: &mEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionRequest_encryptionConfig})
-var sCreateCollectionRequest_deletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtection", ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_deletionProtection})
-var sCreateCollectionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCollectionRequest_clientToken})
-var sCreateCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCollectionResponse, Members: &mCreateCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionResponse})
-var sCreateCollectionResponse_createCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createCollectionDetail", ID: &iCreateCollectionDetail, Members: &mCreateCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateCollectionResponse_createCollectionDetail})
-var sCreateIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndexRequest, Members: &mCreateIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexRequest})
-var sCreateIndexRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCreateIndexRequest_id})
-var sCreateIndexRequest_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eCreateIndexRequest_indexName})
-var sCreateIndexRequest_indexSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexSchema", ID: &i_IndexSchema, Type: smithy.ShapeTypeDocument, Ext: &eCreateIndexRequest_indexSchema})
-var sCreateIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexResponse})
-var sCreateIngestionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionJobRequest, Members: &mCreateIngestionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionJobRequest})
-var sCreateIngestionJobRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionJobRequest_collectionId})
-var sCreateIngestionJobRequest_ingestionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobName", ID: &i_IngestionJobName, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionJobRequest_ingestionJobName})
-var sCreateIngestionJobRequest_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionJobRequest_indexName})
-var sCreateIngestionJobRequest_failureIndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureIndexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionJobRequest_failureIndexName})
-var sCreateIngestionJobRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iIngestionJobSource, Members: &mIngestionJobSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionJobRequest_source})
-var sCreateIngestionJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateIngestionJobRequest_tags})
-var sCreateIngestionJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionJobRequest_clientToken})
-var sCreateIngestionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionJobResponse, Members: &mCreateIngestionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionJobResponse})
-var sCreateIngestionJobResponse_ingestionJobDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobDetail", ID: &iIngestionJobDetail, Members: &mIngestionJobDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionJobResponse_ingestionJobDetail})
-var sCreateIngestionStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionStreamRequest, Members: &mCreateIngestionStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionStreamRequest})
-var sCreateIngestionStreamRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionStreamRequest_collectionId})
-var sCreateIngestionStreamRequest_ingestionStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamName", ID: &i_IngestionStreamName, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionStreamRequest_ingestionStreamName})
-var sCreateIngestionStreamRequest_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionStreamRequest_indexName})
-var sCreateIngestionStreamRequest_failureIndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureIndexName", ID: &i_IngestionIndexName, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionStreamRequest_failureIndexName})
-var sCreateIngestionStreamRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iIngestionStreamSource, Members: &mIngestionStreamSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionStreamRequest_source})
-var sCreateIngestionStreamRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionStreamRequest_roleArn})
-var sCreateIngestionStreamRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateIngestionStreamRequest_tags})
-var sCreateIngestionStreamRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionStreamRequest_clientToken})
-var sCreateIngestionStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionStreamResponse, Members: &mCreateIngestionStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionStreamResponse})
-var sCreateIngestionStreamResponse_ingestionStreamDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamDetail", ID: &iIngestionStreamDetail, Members: &mIngestionStreamDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionStreamResponse_ingestionStreamDetail})
-var sCreateLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLifecyclePolicyRequest, Members: &mCreateLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyRequest})
-var sCreateLifecyclePolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_type})
-var sCreateLifecyclePolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_name})
-var sCreateLifecyclePolicyRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_description})
-var sCreateLifecyclePolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_policy})
-var sCreateLifecyclePolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_clientToken})
-var sCreateLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLifecyclePolicyResponse, Members: &mCreateLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyResponse})
-var sCreateLifecyclePolicyResponse_lifecyclePolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyDetail", ID: &iLifecyclePolicyDetail, Members: &mLifecyclePolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyResponse_lifecyclePolicyDetail})
-var sCreateSecurityConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSecurityConfigRequest, Members: &mCreateSecurityConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityConfigRequest})
-var sCreateSecurityConfigRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityConfigType, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityConfigRequest_type})
-var sCreateSecurityConfigRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ConfigName, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityConfigRequest_name})
-var sCreateSecurityConfigRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConfigDescription, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityConfigRequest_description})
-var sCreateSecurityConfigRequest_samlOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "samlOptions", ID: &iSamlConfigOptions, Members: &mSamlConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityConfigRequest_samlOptions})
-var sCreateSecurityConfigRequest_iamIdentityCenterOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamIdentityCenterOptions", ID: &iCreateIamIdentityCenterConfigOptions, Members: &mCreateIamIdentityCenterConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityConfigRequest_iamIdentityCenterOptions})
-var sCreateSecurityConfigRequest_iamFederationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamFederationOptions", ID: &iIamFederationConfigOptions, Members: &mIamFederationConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityConfigRequest_iamFederationOptions})
-var sCreateSecurityConfigRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityConfigRequest_clientToken})
-var sCreateSecurityConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSecurityConfigResponse, Members: &mCreateSecurityConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityConfigResponse})
-var sCreateSecurityConfigResponse_securityConfigDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityConfigDetail", ID: &iSecurityConfigDetail, Members: &mSecurityConfigDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityConfigResponse_securityConfigDetail})
-var sCreateSecurityPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSecurityPolicyRequest, Members: &mCreateSecurityPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityPolicyRequest})
-var sCreateSecurityPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityPolicyRequest_type})
-var sCreateSecurityPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityPolicyRequest_name})
-var sCreateSecurityPolicyRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityPolicyRequest_description})
-var sCreateSecurityPolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityPolicyRequest_policy})
-var sCreateSecurityPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSecurityPolicyRequest_clientToken})
-var sCreateSecurityPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSecurityPolicyResponse, Members: &mCreateSecurityPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityPolicyResponse})
-var sCreateSecurityPolicyResponse_securityPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityPolicyDetail", ID: &iSecurityPolicyDetail, Members: &mSecurityPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateSecurityPolicyResponse_securityPolicyDetail})
-var sCreateVpcEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcEndpointRequest, Members: &mCreateVpcEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcEndpointRequest})
-var sCreateVpcEndpointRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VpcEndpointName, Type: smithy.ShapeTypeString, Ext: &eCreateVpcEndpointRequest_name})
-var sCreateVpcEndpointRequest_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateVpcEndpointRequest_vpcId})
-var sCreateVpcEndpointRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eCreateVpcEndpointRequest_subnetIds})
-var sCreateVpcEndpointRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eCreateVpcEndpointRequest_securityGroupIds})
-var sCreateVpcEndpointRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateVpcEndpointRequest_clientToken})
-var sCreateVpcEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcEndpointResponse, Members: &mCreateVpcEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcEndpointResponse})
-var sCreateVpcEndpointResponse_createVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVpcEndpointDetail", ID: &iCreateVpcEndpointDetail, Members: &mCreateVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcEndpointResponse_createVpcEndpointDetail})
-var sDeleteAccessPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPolicyRequest, Members: &mDeleteAccessPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessPolicyRequest})
-var sDeleteAccessPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessPolicyRequest_type})
-var sDeleteAccessPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessPolicyRequest_name})
-var sDeleteAccessPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessPolicyRequest_clientToken})
-var sDeleteAccessPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessPolicyResponse})
-var sDeleteCollectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollectionGroupRequest, Members: &mDeleteCollectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCollectionGroupRequest})
-var sDeleteCollectionGroupRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionGroupRequest_id})
-var sDeleteCollectionGroupRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionGroupRequest_clientToken})
-var sDeleteCollectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCollectionGroupResponse})
-var sDeleteCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollectionRequest, Members: &mDeleteCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCollectionRequest})
-var sDeleteCollectionRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionRequest_id})
-var sDeleteCollectionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteCollectionRequest_clientToken})
-var sDeleteCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCollectionResponse, Members: &mDeleteCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCollectionResponse})
-var sDeleteCollectionResponse_deleteCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteCollectionDetail", ID: &iDeleteCollectionDetail, Members: &mDeleteCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCollectionResponse_deleteCollectionDetail})
-var sDeleteIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexRequest, Members: &mDeleteIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexRequest})
-var sDeleteIndexRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexRequest_id})
-var sDeleteIndexRequest_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexRequest_indexName})
-var sDeleteIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexResponse})
-var sDeleteIngestionStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionStreamRequest, Members: &mDeleteIngestionStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngestionStreamRequest})
-var sDeleteIngestionStreamRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamRequest_collectionId})
-var sDeleteIngestionStreamRequest_ingestionStreamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamId", ID: &i_IngestionStreamId, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamRequest_ingestionStreamId})
-var sDeleteIngestionStreamRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamRequest_clientToken})
-var sDeleteIngestionStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionStreamResponse, Members: &mDeleteIngestionStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngestionStreamResponse})
-var sDeleteIngestionStreamResponse_ingestionStreamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamId", ID: &i_IngestionStreamId, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamResponse_ingestionStreamId})
-var sDeleteIngestionStreamResponse_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamResponse_collectionId})
-var sDeleteIngestionStreamResponse_ingestionStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamName", ID: &i_IngestionStreamName, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamResponse_ingestionStreamName})
-var sDeleteIngestionStreamResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IngestionStreamStatus, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionStreamResponse_status})
-var sDeleteLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyRequest, Members: &mDeleteLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyRequest})
-var sDeleteLifecyclePolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyRequest_type})
-var sDeleteLifecyclePolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyRequest_name})
-var sDeleteLifecyclePolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyRequest_clientToken})
-var sDeleteLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyResponse})
-var sDeleteSecurityConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSecurityConfigRequest, Members: &mDeleteSecurityConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSecurityConfigRequest})
-var sDeleteSecurityConfigRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SecurityConfigId, Type: smithy.ShapeTypeString, Ext: &eDeleteSecurityConfigRequest_id})
-var sDeleteSecurityConfigRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSecurityConfigRequest_clientToken})
-var sDeleteSecurityConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSecurityConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSecurityConfigResponse})
-var sDeleteSecurityPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSecurityPolicyRequest, Members: &mDeleteSecurityPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSecurityPolicyRequest})
-var sDeleteSecurityPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eDeleteSecurityPolicyRequest_type})
-var sDeleteSecurityPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eDeleteSecurityPolicyRequest_name})
-var sDeleteSecurityPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSecurityPolicyRequest_clientToken})
-var sDeleteSecurityPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSecurityPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSecurityPolicyResponse})
-var sDeleteVpcEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcEndpointRequest, Members: &mDeleteVpcEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcEndpointRequest})
-var sDeleteVpcEndpointRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcEndpointRequest_id})
-var sDeleteVpcEndpointRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcEndpointRequest_clientToken})
-var sDeleteVpcEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcEndpointResponse, Members: &mDeleteVpcEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcEndpointResponse})
-var sDeleteVpcEndpointResponse_deleteVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteVpcEndpointDetail", ID: &iDeleteVpcEndpointDetail, Members: &mDeleteVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcEndpointResponse_deleteVpcEndpointDetail})
-var sGetAccessPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPolicyRequest, Members: &mGetAccessPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPolicyRequest})
-var sGetAccessPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eGetAccessPolicyRequest_type})
-var sGetAccessPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eGetAccessPolicyRequest_name})
-var sGetAccessPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPolicyResponse, Members: &mGetAccessPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPolicyResponse})
-var sGetAccessPolicyResponse_accessPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPolicyDetail", ID: &iAccessPolicyDetail, Members: &mAccessPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPolicyResponse_accessPolicyDetail})
-var sGetAccountSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsRequest})
-var sGetAccountSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingsResponse, Members: &mGetAccountSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsResponse})
-var sGetAccountSettingsResponse_accountSettingsDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountSettingsDetail", ID: &iAccountSettingsDetail, Members: &mAccountSettingsDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsResponse_accountSettingsDetail})
-var sGetIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIndexRequest, Members: &mGetIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIndexRequest})
-var sGetIndexRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eGetIndexRequest_id})
-var sGetIndexRequest_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eGetIndexRequest_indexName})
-var sGetIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIndexResponse, Members: &mGetIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIndexResponse})
-var sGetIndexResponse_indexSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexSchema", ID: &i_IndexSchema, Type: smithy.ShapeTypeDocument, Ext: &eGetIndexResponse_indexSchema})
-var sGetIngestionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionJobRequest, Members: &mGetIngestionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionJobRequest})
-var sGetIngestionJobRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eGetIngestionJobRequest_collectionId})
-var sGetIngestionJobRequest_ingestionJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobId", ID: &i_IngestionJobId, Type: smithy.ShapeTypeString, Ext: &eGetIngestionJobRequest_ingestionJobId})
-var sGetIngestionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionJobResponse, Members: &mGetIngestionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionJobResponse})
-var sGetIngestionJobResponse_ingestionJobDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobDetail", ID: &iIngestionJobDetail, Members: &mIngestionJobDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionJobResponse_ingestionJobDetail})
-var sGetIngestionStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionStreamRequest, Members: &mGetIngestionStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionStreamRequest})
-var sGetIngestionStreamRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eGetIngestionStreamRequest_collectionId})
-var sGetIngestionStreamRequest_ingestionStreamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamId", ID: &i_IngestionStreamId, Type: smithy.ShapeTypeString, Ext: &eGetIngestionStreamRequest_ingestionStreamId})
-var sGetIngestionStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionStreamResponse, Members: &mGetIngestionStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionStreamResponse})
-var sGetIngestionStreamResponse_ingestionStreamDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamDetail", ID: &iIngestionStreamDetail, Members: &mIngestionStreamDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionStreamResponse_ingestionStreamDetail})
-var sGetPoliciesStatsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPoliciesStatsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPoliciesStatsRequest})
-var sGetPoliciesStatsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPoliciesStatsResponse, Members: &mGetPoliciesStatsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPoliciesStatsResponse})
-var sGetPoliciesStatsResponse_AccessPolicyStats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPolicyStats", ID: &iAccessPolicyStats, Members: &mAccessPolicyStats, Type: smithy.ShapeTypeStructure, Ext: &eGetPoliciesStatsResponse_AccessPolicyStats})
-var sGetPoliciesStatsResponse_SecurityPolicyStats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityPolicyStats", ID: &iSecurityPolicyStats, Members: &mSecurityPolicyStats, Type: smithy.ShapeTypeStructure, Ext: &eGetPoliciesStatsResponse_SecurityPolicyStats})
-var sGetPoliciesStatsResponse_SecurityConfigStats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityConfigStats", ID: &iSecurityConfigStats, Members: &mSecurityConfigStats, Type: smithy.ShapeTypeStructure, Ext: &eGetPoliciesStatsResponse_SecurityConfigStats})
-var sGetPoliciesStatsResponse_LifecyclePolicyStats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifecyclePolicyStats", ID: &iLifecyclePolicyStats, Members: &mLifecyclePolicyStats, Type: smithy.ShapeTypeStructure, Ext: &eGetPoliciesStatsResponse_LifecyclePolicyStats})
-var sGetPoliciesStatsResponse_TotalPolicyCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalPolicyCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetPoliciesStatsResponse_TotalPolicyCount})
-var sGetSecurityConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSecurityConfigRequest, Members: &mGetSecurityConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSecurityConfigRequest})
-var sGetSecurityConfigRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SecurityConfigId, Type: smithy.ShapeTypeString, Ext: &eGetSecurityConfigRequest_id})
-var sGetSecurityConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSecurityConfigResponse, Members: &mGetSecurityConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSecurityConfigResponse})
-var sGetSecurityConfigResponse_securityConfigDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityConfigDetail", ID: &iSecurityConfigDetail, Members: &mSecurityConfigDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetSecurityConfigResponse_securityConfigDetail})
-var sGetSecurityPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSecurityPolicyRequest, Members: &mGetSecurityPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSecurityPolicyRequest})
-var sGetSecurityPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eGetSecurityPolicyRequest_type})
-var sGetSecurityPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eGetSecurityPolicyRequest_name})
-var sGetSecurityPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSecurityPolicyResponse, Members: &mGetSecurityPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSecurityPolicyResponse})
-var sGetSecurityPolicyResponse_securityPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityPolicyDetail", ID: &iSecurityPolicyDetail, Members: &mSecurityPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetSecurityPolicyResponse_securityPolicyDetail})
-var sListAccessPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPoliciesRequest, Members: &mListAccessPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPoliciesRequest})
-var sListAccessPoliciesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eListAccessPoliciesRequest_type})
-var sListAccessPoliciesRequest_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_ResourceFilter, Members: &m_ResourceFilter, Type: smithy.ShapeTypeList, Ext: &eListAccessPoliciesRequest_resource})
-var sListAccessPoliciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAccessPoliciesRequest_nextToken})
-var sListAccessPoliciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAccessPoliciesRequest_maxResults})
-var sListAccessPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPoliciesResponse, Members: &mListAccessPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPoliciesResponse})
-var sListAccessPoliciesResponse_accessPolicySummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPolicySummaries", ID: &i_AccessPolicySummaries, Members: &m_AccessPolicySummaries, Type: smithy.ShapeTypeList, Ext: &eListAccessPoliciesResponse_accessPolicySummaries})
-var sListAccessPoliciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAccessPoliciesResponse_nextToken})
-var sListCollectionGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCollectionGroupsRequest, Members: &mListCollectionGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCollectionGroupsRequest})
-var sListCollectionGroupsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCollectionGroupsRequest_nextToken})
-var sListCollectionGroupsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListCollectionGroupsRequest_maxResults})
-var sListCollectionGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCollectionGroupsResponse, Members: &mListCollectionGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCollectionGroupsResponse})
-var sListCollectionGroupsResponse_collectionGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionGroupSummaries", ID: &i_CollectionGroupSummaries, Members: &m_CollectionGroupSummaries, Type: smithy.ShapeTypeList, Ext: &eListCollectionGroupsResponse_collectionGroupSummaries})
-var sListCollectionGroupsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCollectionGroupsResponse_nextToken})
-var sListCollectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCollectionsRequest, Members: &mListCollectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCollectionsRequest})
-var sListCollectionsRequest_collectionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionFilters", ID: &iCollectionFilters, Members: &mCollectionFilters, Type: smithy.ShapeTypeStructure, Ext: &eListCollectionsRequest_collectionFilters})
-var sListCollectionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCollectionsRequest_nextToken})
-var sListCollectionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListCollectionsRequest_maxResults})
-var sListCollectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCollectionsResponse, Members: &mListCollectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCollectionsResponse})
-var sListCollectionsResponse_collectionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionSummaries", ID: &i_CollectionSummaries, Members: &m_CollectionSummaries, Type: smithy.ShapeTypeList, Ext: &eListCollectionsResponse_collectionSummaries})
-var sListCollectionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCollectionsResponse_nextToken})
-var sListIngestionJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionJobsRequest, Members: &mListIngestionJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionJobsRequest})
-var sListIngestionJobsRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eListIngestionJobsRequest_collectionId})
-var sListIngestionJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIngestionJobsRequest_nextToken})
-var sListIngestionJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListIngestionJobsRequest_maxResults})
-var sListIngestionJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionJobsResponse, Members: &mListIngestionJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionJobsResponse})
-var sListIngestionJobsResponse_ingestionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionJobSummaries", ID: &i_IngestionJobSummaries, Members: &m_IngestionJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListIngestionJobsResponse_ingestionJobSummaries})
-var sListIngestionJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIngestionJobsResponse_nextToken})
-var sListIngestionStreamsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionStreamsRequest, Members: &mListIngestionStreamsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionStreamsRequest})
-var sListIngestionStreamsRequest_collectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionId", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eListIngestionStreamsRequest_collectionId})
-var sListIngestionStreamsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIngestionStreamsRequest_nextToken})
-var sListIngestionStreamsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListIngestionStreamsRequest_maxResults})
-var sListIngestionStreamsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionStreamsResponse, Members: &mListIngestionStreamsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionStreamsResponse})
-var sListIngestionStreamsResponse_ingestionStreamSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionStreamSummaries", ID: &i_IngestionStreamSummaries, Members: &m_IngestionStreamSummaries, Type: smithy.ShapeTypeList, Ext: &eListIngestionStreamsResponse_ingestionStreamSummaries})
-var sListIngestionStreamsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIngestionStreamsResponse_nextToken})
-var sListLifecyclePoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLifecyclePoliciesRequest, Members: &mListLifecyclePoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLifecyclePoliciesRequest})
-var sListLifecyclePoliciesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eListLifecyclePoliciesRequest_type})
-var sListLifecyclePoliciesRequest_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_LifecycleResourceFilter, Members: &m_LifecycleResourceFilter, Type: smithy.ShapeTypeList, Ext: &eListLifecyclePoliciesRequest_resources})
-var sListLifecyclePoliciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLifecyclePoliciesRequest_nextToken})
-var sListLifecyclePoliciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListLifecyclePoliciesRequest_maxResults})
-var sListLifecyclePoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLifecyclePoliciesResponse, Members: &mListLifecyclePoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLifecyclePoliciesResponse})
-var sListLifecyclePoliciesResponse_lifecyclePolicySummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicySummaries", ID: &i_LifecyclePolicySummaries, Members: &m_LifecyclePolicySummaries, Type: smithy.ShapeTypeList, Ext: &eListLifecyclePoliciesResponse_lifecyclePolicySummaries})
-var sListLifecyclePoliciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLifecyclePoliciesResponse_nextToken})
-var sListSecurityConfigsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSecurityConfigsRequest, Members: &mListSecurityConfigsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSecurityConfigsRequest})
-var sListSecurityConfigsRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityConfigType, Type: smithy.ShapeTypeString, Ext: &eListSecurityConfigsRequest_type})
-var sListSecurityConfigsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSecurityConfigsRequest_nextToken})
-var sListSecurityConfigsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListSecurityConfigsRequest_maxResults})
-var sListSecurityConfigsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSecurityConfigsResponse, Members: &mListSecurityConfigsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSecurityConfigsResponse})
-var sListSecurityConfigsResponse_securityConfigSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityConfigSummaries", ID: &i_SecurityConfigSummaries, Members: &m_SecurityConfigSummaries, Type: smithy.ShapeTypeList, Ext: &eListSecurityConfigsResponse_securityConfigSummaries})
-var sListSecurityConfigsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSecurityConfigsResponse_nextToken})
-var sListSecurityPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSecurityPoliciesRequest, Members: &mListSecurityPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSecurityPoliciesRequest})
-var sListSecurityPoliciesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eListSecurityPoliciesRequest_type})
-var sListSecurityPoliciesRequest_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_ResourceFilter, Members: &m_ResourceFilter, Type: smithy.ShapeTypeList, Ext: &eListSecurityPoliciesRequest_resource})
-var sListSecurityPoliciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSecurityPoliciesRequest_nextToken})
-var sListSecurityPoliciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListSecurityPoliciesRequest_maxResults})
-var sListSecurityPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSecurityPoliciesResponse, Members: &mListSecurityPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSecurityPoliciesResponse})
-var sListSecurityPoliciesResponse_securityPolicySummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityPolicySummaries", ID: &i_SecurityPolicySummaries, Members: &m_SecurityPolicySummaries, Type: smithy.ShapeTypeList, Ext: &eListSecurityPoliciesResponse_securityPolicySummaries})
-var sListSecurityPoliciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSecurityPoliciesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sListVpcEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcEndpointsRequest, Members: &mListVpcEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVpcEndpointsRequest})
-var sListVpcEndpointsRequest_vpcEndpointFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcEndpointFilters", ID: &iVpcEndpointFilters, Members: &mVpcEndpointFilters, Type: smithy.ShapeTypeStructure, Ext: &eListVpcEndpointsRequest_vpcEndpointFilters})
-var sListVpcEndpointsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListVpcEndpointsRequest_nextToken})
-var sListVpcEndpointsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListVpcEndpointsRequest_maxResults})
-var sListVpcEndpointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcEndpointsResponse, Members: &mListVpcEndpointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVpcEndpointsResponse})
-var sListVpcEndpointsResponse_vpcEndpointSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcEndpointSummaries", ID: &i_VpcEndpointSummaries, Members: &m_VpcEndpointSummaries, Type: smithy.ShapeTypeList, Ext: &eListVpcEndpointsResponse_vpcEndpointSummaries})
-var sListVpcEndpointsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListVpcEndpointsResponse_nextToken})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAccessPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccessPolicyRequest, Members: &mUpdateAccessPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccessPolicyRequest})
-var sUpdateAccessPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_AccessPolicyType, Type: smithy.ShapeTypeString, Ext: &eUpdateAccessPolicyRequest_type})
-var sUpdateAccessPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdateAccessPolicyRequest_name})
-var sUpdateAccessPolicyRequest_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateAccessPolicyRequest_policyVersion})
-var sUpdateAccessPolicyRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateAccessPolicyRequest_description})
-var sUpdateAccessPolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eUpdateAccessPolicyRequest_policy})
-var sUpdateAccessPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateAccessPolicyRequest_clientToken})
-var sUpdateAccessPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccessPolicyResponse, Members: &mUpdateAccessPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccessPolicyResponse})
-var sUpdateAccessPolicyResponse_accessPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPolicyDetail", ID: &iAccessPolicyDetail, Members: &mAccessPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccessPolicyResponse_accessPolicyDetail})
-var sUpdateAccountSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettingsRequest, Members: &mUpdateAccountSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsRequest})
-var sUpdateAccountSettingsRequest_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCapacityLimits, Members: &mCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsRequest_capacityLimits})
-var sUpdateAccountSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettingsResponse, Members: &mUpdateAccountSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsResponse})
-var sUpdateAccountSettingsResponse_accountSettingsDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountSettingsDetail", ID: &iAccountSettingsDetail, Members: &mAccountSettingsDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsResponse_accountSettingsDetail})
-var sUpdateCollectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionGroupRequest, Members: &mUpdateCollectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionGroupRequest})
-var sUpdateCollectionGroupRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionGroupId, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupRequest_id})
-var sUpdateCollectionGroupRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupRequest_description})
-var sUpdateCollectionGroupRequest_capacityLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityLimits", ID: &iCollectionGroupCapacityLimits, Members: &mCollectionGroupCapacityLimits, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionGroupRequest_capacityLimits})
-var sUpdateCollectionGroupRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionGroupRequest_clientToken})
-var sUpdateCollectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionGroupResponse, Members: &mUpdateCollectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionGroupResponse})
-var sUpdateCollectionGroupResponse_updateCollectionGroupDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateCollectionGroupDetail", ID: &iUpdateCollectionGroupDetail, Members: &mUpdateCollectionGroupDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionGroupResponse_updateCollectionGroupDetail})
-var sUpdateCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionRequest, Members: &mUpdateCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionRequest})
-var sUpdateCollectionRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionRequest_id})
-var sUpdateCollectionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionRequest_description})
-var sUpdateCollectionRequest_vectorOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorOptions", ID: &iVectorOptions, Members: &mVectorOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionRequest_vectorOptions})
-var sUpdateCollectionRequest_deletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtection", ID: &i_DeletionProtection, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionRequest_deletionProtection})
-var sUpdateCollectionRequest_encryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfig", ID: &iEncryptionConfig, Members: &mEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionRequest_encryptionConfig})
-var sUpdateCollectionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateCollectionRequest_clientToken})
-var sUpdateCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCollectionResponse, Members: &mUpdateCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionResponse})
-var sUpdateCollectionResponse_updateCollectionDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateCollectionDetail", ID: &iUpdateCollectionDetail, Members: &mUpdateCollectionDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCollectionResponse_updateCollectionDetail})
-var sUpdateIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIndexRequest, Members: &mUpdateIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIndexRequest})
-var sUpdateIndexRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CollectionId, Type: smithy.ShapeTypeString, Ext: &eUpdateIndexRequest_id})
-var sUpdateIndexRequest_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eUpdateIndexRequest_indexName})
-var sUpdateIndexRequest_indexSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexSchema", ID: &i_IndexSchema, Type: smithy.ShapeTypeDocument, Ext: &eUpdateIndexRequest_indexSchema})
-var sUpdateIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIndexResponse})
-var sUpdateLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLifecyclePolicyRequest, Members: &mUpdateLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyRequest})
-var sUpdateLifecyclePolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LifecyclePolicyType, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_type})
-var sUpdateLifecyclePolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_name})
-var sUpdateLifecyclePolicyRequest_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_policyVersion})
-var sUpdateLifecyclePolicyRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_description})
-var sUpdateLifecyclePolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_policy})
-var sUpdateLifecyclePolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_clientToken})
-var sUpdateLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLifecyclePolicyResponse, Members: &mUpdateLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyResponse})
-var sUpdateLifecyclePolicyResponse_lifecyclePolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyDetail", ID: &iLifecyclePolicyDetail, Members: &mLifecyclePolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyResponse_lifecyclePolicyDetail})
-var sUpdateSecurityConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSecurityConfigRequest, Members: &mUpdateSecurityConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityConfigRequest})
-var sUpdateSecurityConfigRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SecurityConfigId, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityConfigRequest_id})
-var sUpdateSecurityConfigRequest_configVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityConfigRequest_configVersion})
-var sUpdateSecurityConfigRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ConfigDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityConfigRequest_description})
-var sUpdateSecurityConfigRequest_samlOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "samlOptions", ID: &iSamlConfigOptions, Members: &mSamlConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityConfigRequest_samlOptions})
-var sUpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamIdentityCenterOptionsUpdates", ID: &iUpdateIamIdentityCenterConfigOptions, Members: &mUpdateIamIdentityCenterConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates})
-var sUpdateSecurityConfigRequest_iamFederationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamFederationOptions", ID: &iIamFederationConfigOptions, Members: &mIamFederationConfigOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityConfigRequest_iamFederationOptions})
-var sUpdateSecurityConfigRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityConfigRequest_clientToken})
-var sUpdateSecurityConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSecurityConfigResponse, Members: &mUpdateSecurityConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityConfigResponse})
-var sUpdateSecurityConfigResponse_securityConfigDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityConfigDetail", ID: &iSecurityConfigDetail, Members: &mSecurityConfigDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityConfigResponse_securityConfigDetail})
-var sUpdateSecurityPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSecurityPolicyRequest, Members: &mUpdateSecurityPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityPolicyRequest})
-var sUpdateSecurityPolicyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_SecurityPolicyType, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityPolicyRequest_type})
-var sUpdateSecurityPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityPolicyRequest_name})
-var sUpdateSecurityPolicyRequest_policyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyVersion", ID: &i_PolicyVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityPolicyRequest_policyVersion})
-var sUpdateSecurityPolicyRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityPolicyRequest_description})
-var sUpdateSecurityPolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityPolicyRequest_policy})
-var sUpdateSecurityPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateSecurityPolicyRequest_clientToken})
-var sUpdateSecurityPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSecurityPolicyResponse, Members: &mUpdateSecurityPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityPolicyResponse})
-var sUpdateSecurityPolicyResponse_securityPolicyDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityPolicyDetail", ID: &iSecurityPolicyDetail, Members: &mSecurityPolicyDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSecurityPolicyResponse_securityPolicyDetail})
-var sUpdateVpcEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcEndpointRequest, Members: &mUpdateVpcEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcEndpointRequest})
-var sUpdateVpcEndpointRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eUpdateVpcEndpointRequest_id})
-var sUpdateVpcEndpointRequest_addSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addSubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eUpdateVpcEndpointRequest_addSubnetIds})
-var sUpdateVpcEndpointRequest_removeSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removeSubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eUpdateVpcEndpointRequest_removeSubnetIds})
-var sUpdateVpcEndpointRequest_addSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addSecurityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eUpdateVpcEndpointRequest_addSecurityGroupIds})
-var sUpdateVpcEndpointRequest_removeSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removeSecurityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eUpdateVpcEndpointRequest_removeSecurityGroupIds})
-var sUpdateVpcEndpointRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateVpcEndpointRequest_clientToken})
-var sUpdateVpcEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcEndpointResponse, Members: &mUpdateVpcEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcEndpointResponse})
-var sUpdateVpcEndpointResponse_UpdateVpcEndpointDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateVpcEndpointDetail", ID: &iUpdateVpcEndpointDetail, Members: &mUpdateVpcEndpointDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcEndpointResponse_UpdateVpcEndpointDetail})
-
-var BatchGetCollection = &sBatchGetCollection
-
-var BatchGetCollectionGroup = &sBatchGetCollectionGroup
-
-var BatchGetEffectiveLifecyclePolicy = &sBatchGetEffectiveLifecyclePolicy
-
-var BatchGetLifecyclePolicy = &sBatchGetLifecyclePolicy
-
-var BatchGetVpcEndpoint = &sBatchGetVpcEndpoint
-
-var CancelIngestionJob = &sCancelIngestionJob
-
-var CreateAccessPolicy = &sCreateAccessPolicy
-
-var CreateCollection = &sCreateCollection
-
-var CreateCollectionGroup = &sCreateCollectionGroup
-
-var CreateIndex = &sCreateIndex
-
-var CreateIngestionJob = &sCreateIngestionJob
-
-var CreateIngestionStream = &sCreateIngestionStream
-
-var CreateLifecyclePolicy = &sCreateLifecyclePolicy
-
-var CreateSecurityConfig = &sCreateSecurityConfig
-
-var CreateSecurityPolicy = &sCreateSecurityPolicy
-
-var CreateVpcEndpoint = &sCreateVpcEndpoint
-
-var DeleteAccessPolicy = &sDeleteAccessPolicy
-
-var DeleteCollection = &sDeleteCollection
-
-var DeleteCollectionGroup = &sDeleteCollectionGroup
-
-var DeleteIndex = &sDeleteIndex
-
-var DeleteIngestionStream = &sDeleteIngestionStream
-
-var DeleteLifecyclePolicy = &sDeleteLifecyclePolicy
-
-var DeleteSecurityConfig = &sDeleteSecurityConfig
-
-var DeleteSecurityPolicy = &sDeleteSecurityPolicy
-
-var DeleteVpcEndpoint = &sDeleteVpcEndpoint
-
-var GetAccessPolicy = &sGetAccessPolicy
-
-var GetAccountSettings = &sGetAccountSettings
-
-var GetIndex = &sGetIndex
-
-var GetIngestionJob = &sGetIngestionJob
-
-var GetIngestionStream = &sGetIngestionStream
-
-var GetPoliciesStats = &sGetPoliciesStats
-
-var GetSecurityConfig = &sGetSecurityConfig
-
-var GetSecurityPolicy = &sGetSecurityPolicy
-
-var ListAccessPolicies = &sListAccessPolicies
-
-var ListCollectionGroups = &sListCollectionGroups
-
-var ListCollections = &sListCollections
-
-var ListIngestionJobs = &sListIngestionJobs
-
-var ListIngestionStreams = &sListIngestionStreams
-
-var ListLifecyclePolicies = &sListLifecyclePolicies
-
-var ListSecurityConfigs = &sListSecurityConfigs
-
-var ListSecurityPolicies = &sListSecurityPolicies
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVpcEndpoints = &sListVpcEndpoints
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAccessPolicy = &sUpdateAccessPolicy
-
-var UpdateAccountSettings = &sUpdateAccountSettings
-
-var UpdateCollection = &sUpdateCollection
-
-var UpdateCollectionGroup = &sUpdateCollectionGroup
-
-var UpdateIndex = &sUpdateIndex
-
-var UpdateLifecyclePolicy = &sUpdateLifecyclePolicy
-
-var UpdateSecurityConfig = &sUpdateSecurityConfig
-
-var UpdateSecurityPolicy = &sUpdateSecurityPolicy
-
-var UpdateVpcEndpoint = &sUpdateVpcEndpoint
-
-var _OpenSearchServerless = &s_OpenSearchServerless
-
-var AccessPolicyDetail = &sAccessPolicyDetail
-var AccessPolicyDetail_type = &sAccessPolicyDetail_type
-var AccessPolicyDetail_name = &sAccessPolicyDetail_name
-var AccessPolicyDetail_policyVersion = &sAccessPolicyDetail_policyVersion
-var AccessPolicyDetail_description = &sAccessPolicyDetail_description
-var AccessPolicyDetail_policy = &sAccessPolicyDetail_policy
-var AccessPolicyDetail_createdDate = &sAccessPolicyDetail_createdDate
-var AccessPolicyDetail_lastModifiedDate = &sAccessPolicyDetail_lastModifiedDate
-
-var AccessPolicyStats = &sAccessPolicyStats
-var AccessPolicyStats_DataPolicyCount = &sAccessPolicyStats_DataPolicyCount
-
-var _AccessPolicySummaries = &s_AccessPolicySummaries
-var _AccessPolicySummaries_member = &s_AccessPolicySummaries_member
-
-var AccessPolicySummary = &sAccessPolicySummary
-var AccessPolicySummary_type = &sAccessPolicySummary_type
-var AccessPolicySummary_name = &sAccessPolicySummary_name
-var AccessPolicySummary_policyVersion = &sAccessPolicySummary_policyVersion
-var AccessPolicySummary_description = &sAccessPolicySummary_description
-var AccessPolicySummary_createdDate = &sAccessPolicySummary_createdDate
-var AccessPolicySummary_lastModifiedDate = &sAccessPolicySummary_lastModifiedDate
-
-var _AccessPolicyType = &s_AccessPolicyType
-
-var AccountSettingsDetail = &sAccountSettingsDetail
-var AccountSettingsDetail_capacityLimits = &sAccountSettingsDetail_capacityLimits
-
-var _Arn = &s_Arn
-
-var _AutoscalingStatus = &s_AutoscalingStatus
-
-var _BucketOwnerAccountId = &s_BucketOwnerAccountId
-
-var CapacityDetails = &sCapacityDetails
-var CapacityDetails_capacityInOcu = &sCapacityDetails_capacityInOcu
-var CapacityDetails_autoscalingStatus = &sCapacityDetails_autoscalingStatus
-
-var CapacityLimits = &sCapacityLimits
-var CapacityLimits_maxIndexingCapacityInOCU = &sCapacityLimits_maxIndexingCapacityInOCU
-var CapacityLimits_maxSearchCapacityInOCU = &sCapacityLimits_maxSearchCapacityInOCU
-
-var _ClientToken = &s_ClientToken
-
-var CollectionDetail = &sCollectionDetail
-var CollectionDetail_id = &sCollectionDetail_id
-var CollectionDetail_name = &sCollectionDetail_name
-var CollectionDetail_status = &sCollectionDetail_status
-var CollectionDetail_type = &sCollectionDetail_type
-var CollectionDetail_description = &sCollectionDetail_description
-var CollectionDetail_arn = &sCollectionDetail_arn
-var CollectionDetail_kmsKeyArn = &sCollectionDetail_kmsKeyArn
-var CollectionDetail_standbyReplicas = &sCollectionDetail_standbyReplicas
-var CollectionDetail_deletionProtection = &sCollectionDetail_deletionProtection
-var CollectionDetail_vectorOptions = &sCollectionDetail_vectorOptions
-var CollectionDetail_createdDate = &sCollectionDetail_createdDate
-var CollectionDetail_lastModifiedDate = &sCollectionDetail_lastModifiedDate
-var CollectionDetail_collectionEndpoint = &sCollectionDetail_collectionEndpoint
-var CollectionDetail_dashboardEndpoint = &sCollectionDetail_dashboardEndpoint
-var CollectionDetail_fipsEndpoints = &sCollectionDetail_fipsEndpoints
-var CollectionDetail_failureCode = &sCollectionDetail_failureCode
-var CollectionDetail_failureMessage = &sCollectionDetail_failureMessage
-var CollectionDetail_collectionGroupName = &sCollectionDetail_collectionGroupName
-
-var _CollectionDetails = &s_CollectionDetails
-var _CollectionDetails_member = &s_CollectionDetails_member
-
-var CollectionErrorDetail = &sCollectionErrorDetail
-var CollectionErrorDetail_id = &sCollectionErrorDetail_id
-var CollectionErrorDetail_name = &sCollectionErrorDetail_name
-var CollectionErrorDetail_errorMessage = &sCollectionErrorDetail_errorMessage
-var CollectionErrorDetail_errorCode = &sCollectionErrorDetail_errorCode
-
-var _CollectionErrorDetails = &s_CollectionErrorDetails
-var _CollectionErrorDetails_member = &s_CollectionErrorDetails_member
-
-var CollectionFilters = &sCollectionFilters
-var CollectionFilters_name = &sCollectionFilters_name
-var CollectionFilters_status = &sCollectionFilters_status
-var CollectionFilters_collectionGroupName = &sCollectionFilters_collectionGroupName
-
-var CollectionGroupCapacityLimits = &sCollectionGroupCapacityLimits
-var CollectionGroupCapacityLimits_maxIndexingCapacityInOCU = &sCollectionGroupCapacityLimits_maxIndexingCapacityInOCU
-var CollectionGroupCapacityLimits_maxSearchCapacityInOCU = &sCollectionGroupCapacityLimits_maxSearchCapacityInOCU
-var CollectionGroupCapacityLimits_minIndexingCapacityInOCU = &sCollectionGroupCapacityLimits_minIndexingCapacityInOCU
-var CollectionGroupCapacityLimits_minSearchCapacityInOCU = &sCollectionGroupCapacityLimits_minSearchCapacityInOCU
-
-var CollectionGroupDetail = &sCollectionGroupDetail
-var CollectionGroupDetail_id = &sCollectionGroupDetail_id
-var CollectionGroupDetail_arn = &sCollectionGroupDetail_arn
-var CollectionGroupDetail_name = &sCollectionGroupDetail_name
-var CollectionGroupDetail_standbyReplicas = &sCollectionGroupDetail_standbyReplicas
-var CollectionGroupDetail_description = &sCollectionGroupDetail_description
-var CollectionGroupDetail_tags = &sCollectionGroupDetail_tags
-var CollectionGroupDetail_createdDate = &sCollectionGroupDetail_createdDate
-var CollectionGroupDetail_capacityLimits = &sCollectionGroupDetail_capacityLimits
-var CollectionGroupDetail_currentCapacity = &sCollectionGroupDetail_currentCapacity
-var CollectionGroupDetail_numberOfCollections = &sCollectionGroupDetail_numberOfCollections
-var CollectionGroupDetail_generation = &sCollectionGroupDetail_generation
-
-var _CollectionGroupDetails = &s_CollectionGroupDetails
-var _CollectionGroupDetails_member = &s_CollectionGroupDetails_member
-
-var CollectionGroupErrorDetail = &sCollectionGroupErrorDetail
-var CollectionGroupErrorDetail_id = &sCollectionGroupErrorDetail_id
-var CollectionGroupErrorDetail_name = &sCollectionGroupErrorDetail_name
-var CollectionGroupErrorDetail_errorMessage = &sCollectionGroupErrorDetail_errorMessage
-var CollectionGroupErrorDetail_errorCode = &sCollectionGroupErrorDetail_errorCode
-
-var _CollectionGroupErrorDetails = &s_CollectionGroupErrorDetails
-var _CollectionGroupErrorDetails_member = &s_CollectionGroupErrorDetails_member
-
-var _CollectionGroupId = &s_CollectionGroupId
-
-var _CollectionGroupIds = &s_CollectionGroupIds
-var _CollectionGroupIds_member = &s_CollectionGroupIds_member
-
-var _CollectionGroupMaxIndexingCapacityValue = &s_CollectionGroupMaxIndexingCapacityValue
-
-var _CollectionGroupMaxSearchCapacityValue = &s_CollectionGroupMaxSearchCapacityValue
-
-var _CollectionGroupMinIndexingCapacityValue = &s_CollectionGroupMinIndexingCapacityValue
-
-var _CollectionGroupMinSearchCapacityValue = &s_CollectionGroupMinSearchCapacityValue
-
-var _CollectionGroupName = &s_CollectionGroupName
-
-var _CollectionGroupNames = &s_CollectionGroupNames
-var _CollectionGroupNames_member = &s_CollectionGroupNames_member
-
-var _CollectionGroupSummaries = &s_CollectionGroupSummaries
-var _CollectionGroupSummaries_member = &s_CollectionGroupSummaries_member
-
-var CollectionGroupSummary = &sCollectionGroupSummary
-var CollectionGroupSummary_id = &sCollectionGroupSummary_id
-var CollectionGroupSummary_arn = &sCollectionGroupSummary_arn
-var CollectionGroupSummary_name = &sCollectionGroupSummary_name
-var CollectionGroupSummary_numberOfCollections = &sCollectionGroupSummary_numberOfCollections
-var CollectionGroupSummary_createdDate = &sCollectionGroupSummary_createdDate
-var CollectionGroupSummary_capacityLimits = &sCollectionGroupSummary_capacityLimits
-var CollectionGroupSummary_generation = &sCollectionGroupSummary_generation
-
-var _CollectionId = &s_CollectionId
-
-var _CollectionIds = &s_CollectionIds
-var _CollectionIds_member = &s_CollectionIds_member
-
-var _CollectionName = &s_CollectionName
-
-var _CollectionNames = &s_CollectionNames
-var _CollectionNames_member = &s_CollectionNames_member
-
-var _CollectionStatus = &s_CollectionStatus
-
-var _CollectionSummaries = &s_CollectionSummaries
-var _CollectionSummaries_member = &s_CollectionSummaries_member
-
-var CollectionSummary = &sCollectionSummary
-var CollectionSummary_id = &sCollectionSummary_id
-var CollectionSummary_name = &sCollectionSummary_name
-var CollectionSummary_status = &sCollectionSummary_status
-var CollectionSummary_arn = &sCollectionSummary_arn
-var CollectionSummary_kmsKeyArn = &sCollectionSummary_kmsKeyArn
-var CollectionSummary_collectionGroupName = &sCollectionSummary_collectionGroupName
-
-var _CollectionType = &s_CollectionType
-
-var _ConfigDescription = &s_ConfigDescription
-
-var _ConfigName = &s_ConfigName
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var CreateCollectionDetail = &sCreateCollectionDetail
-var CreateCollectionDetail_id = &sCreateCollectionDetail_id
-var CreateCollectionDetail_name = &sCreateCollectionDetail_name
-var CreateCollectionDetail_status = &sCreateCollectionDetail_status
-var CreateCollectionDetail_type = &sCreateCollectionDetail_type
-var CreateCollectionDetail_description = &sCreateCollectionDetail_description
-var CreateCollectionDetail_arn = &sCreateCollectionDetail_arn
-var CreateCollectionDetail_kmsKeyArn = &sCreateCollectionDetail_kmsKeyArn
-var CreateCollectionDetail_standbyReplicas = &sCreateCollectionDetail_standbyReplicas
-var CreateCollectionDetail_deletionProtection = &sCreateCollectionDetail_deletionProtection
-var CreateCollectionDetail_vectorOptions = &sCreateCollectionDetail_vectorOptions
-var CreateCollectionDetail_createdDate = &sCreateCollectionDetail_createdDate
-var CreateCollectionDetail_lastModifiedDate = &sCreateCollectionDetail_lastModifiedDate
-var CreateCollectionDetail_collectionGroupName = &sCreateCollectionDetail_collectionGroupName
-
-var CreateCollectionGroupDetail = &sCreateCollectionGroupDetail
-var CreateCollectionGroupDetail_id = &sCreateCollectionGroupDetail_id
-var CreateCollectionGroupDetail_arn = &sCreateCollectionGroupDetail_arn
-var CreateCollectionGroupDetail_name = &sCreateCollectionGroupDetail_name
-var CreateCollectionGroupDetail_standbyReplicas = &sCreateCollectionGroupDetail_standbyReplicas
-var CreateCollectionGroupDetail_description = &sCreateCollectionGroupDetail_description
-var CreateCollectionGroupDetail_tags = &sCreateCollectionGroupDetail_tags
-var CreateCollectionGroupDetail_createdDate = &sCreateCollectionGroupDetail_createdDate
-var CreateCollectionGroupDetail_capacityLimits = &sCreateCollectionGroupDetail_capacityLimits
-var CreateCollectionGroupDetail_generation = &sCreateCollectionGroupDetail_generation
-
-var CreateIamIdentityCenterConfigOptions = &sCreateIamIdentityCenterConfigOptions
-var CreateIamIdentityCenterConfigOptions_instanceArn = &sCreateIamIdentityCenterConfigOptions_instanceArn
-var CreateIamIdentityCenterConfigOptions_userAttribute = &sCreateIamIdentityCenterConfigOptions_userAttribute
-var CreateIamIdentityCenterConfigOptions_groupAttribute = &sCreateIamIdentityCenterConfigOptions_groupAttribute
-
-var CreateVpcEndpointDetail = &sCreateVpcEndpointDetail
-var CreateVpcEndpointDetail_id = &sCreateVpcEndpointDetail_id
-var CreateVpcEndpointDetail_name = &sCreateVpcEndpointDetail_name
-var CreateVpcEndpointDetail_status = &sCreateVpcEndpointDetail_status
-
-var CurrentCapacity = &sCurrentCapacity
-var CurrentCapacity_search = &sCurrentCapacity_search
-var CurrentCapacity_indexing = &sCurrentCapacity_indexing
-
-var DeleteCollectionDetail = &sDeleteCollectionDetail
-var DeleteCollectionDetail_id = &sDeleteCollectionDetail_id
-var DeleteCollectionDetail_name = &sDeleteCollectionDetail_name
-var DeleteCollectionDetail_status = &sDeleteCollectionDetail_status
-var DeleteCollectionDetail_deletionProtection = &sDeleteCollectionDetail_deletionProtection
-
-var DeleteVpcEndpointDetail = &sDeleteVpcEndpointDetail
-var DeleteVpcEndpointDetail_id = &sDeleteVpcEndpointDetail_id
-var DeleteVpcEndpointDetail_name = &sDeleteVpcEndpointDetail_name
-var DeleteVpcEndpointDetail_status = &sDeleteVpcEndpointDetail_status
-
-var _DeletionProtection = &s_DeletionProtection
-
-var EffectiveLifecyclePolicyDetail = &sEffectiveLifecyclePolicyDetail
-var EffectiveLifecyclePolicyDetail_type = &sEffectiveLifecyclePolicyDetail_type
-var EffectiveLifecyclePolicyDetail_resource = &sEffectiveLifecyclePolicyDetail_resource
-var EffectiveLifecyclePolicyDetail_policyName = &sEffectiveLifecyclePolicyDetail_policyName
-var EffectiveLifecyclePolicyDetail_resourceType = &sEffectiveLifecyclePolicyDetail_resourceType
-var EffectiveLifecyclePolicyDetail_retentionPeriod = &sEffectiveLifecyclePolicyDetail_retentionPeriod
-var EffectiveLifecyclePolicyDetail_noMinRetentionPeriod = &sEffectiveLifecyclePolicyDetail_noMinRetentionPeriod
-
-var _EffectiveLifecyclePolicyDetails = &s_EffectiveLifecyclePolicyDetails
-var _EffectiveLifecyclePolicyDetails_member = &s_EffectiveLifecyclePolicyDetails_member
-
-var EffectiveLifecyclePolicyErrorDetail = &sEffectiveLifecyclePolicyErrorDetail
-var EffectiveLifecyclePolicyErrorDetail_type = &sEffectiveLifecyclePolicyErrorDetail_type
-var EffectiveLifecyclePolicyErrorDetail_resource = &sEffectiveLifecyclePolicyErrorDetail_resource
-var EffectiveLifecyclePolicyErrorDetail_errorMessage = &sEffectiveLifecyclePolicyErrorDetail_errorMessage
-var EffectiveLifecyclePolicyErrorDetail_errorCode = &sEffectiveLifecyclePolicyErrorDetail_errorCode
-
-var _EffectiveLifecyclePolicyErrorDetails = &s_EffectiveLifecyclePolicyErrorDetails
-var _EffectiveLifecyclePolicyErrorDetails_member = &s_EffectiveLifecyclePolicyErrorDetails_member
-
-var EncryptionConfig = &sEncryptionConfig
-var EncryptionConfig_aWSOwnedKey = &sEncryptionConfig_aWSOwnedKey
-var EncryptionConfig_kmsKeyArn = &sEncryptionConfig_kmsKeyArn
-
-var FipsEndpoints = &sFipsEndpoints
-var FipsEndpoints_collectionEndpoint = &sFipsEndpoints_collectionEndpoint
-var FipsEndpoints_dashboardEndpoint = &sFipsEndpoints_dashboardEndpoint
-
-var IamFederationConfigOptions = &sIamFederationConfigOptions
-var IamFederationConfigOptions_groupAttribute = &sIamFederationConfigOptions_groupAttribute
-var IamFederationConfigOptions_userAttribute = &sIamFederationConfigOptions_userAttribute
-
-var _iamFederationGroupAttribute = &s_iamFederationGroupAttribute
-
-var _iamFederationUserAttribute = &s_iamFederationUserAttribute
-
-var _IamIdentityCenterApplicationArn = &s_IamIdentityCenterApplicationArn
-
-var IamIdentityCenterConfigOptions = &sIamIdentityCenterConfigOptions
-var IamIdentityCenterConfigOptions_instanceArn = &sIamIdentityCenterConfigOptions_instanceArn
-var IamIdentityCenterConfigOptions_applicationArn = &sIamIdentityCenterConfigOptions_applicationArn
-var IamIdentityCenterConfigOptions_applicationName = &sIamIdentityCenterConfigOptions_applicationName
-var IamIdentityCenterConfigOptions_applicationDescription = &sIamIdentityCenterConfigOptions_applicationDescription
-var IamIdentityCenterConfigOptions_userAttribute = &sIamIdentityCenterConfigOptions_userAttribute
-var IamIdentityCenterConfigOptions_groupAttribute = &sIamIdentityCenterConfigOptions_groupAttribute
-
-var _IamIdentityCenterGroupAttribute = &s_IamIdentityCenterGroupAttribute
-
-var _IamIdentityCenterInstanceArn = &s_IamIdentityCenterInstanceArn
-
-var _IamIdentityCenterUserAttribute = &s_IamIdentityCenterUserAttribute
-
-var _IndexingCapacityValue = &s_IndexingCapacityValue
-
-var _IndexName = &s_IndexName
-
-var _IndexSchema = &s_IndexSchema
-
-var IngestionAlert = &sIngestionAlert
-var IngestionAlert_code = &sIngestionAlert_code
-var IngestionAlert_message = &sIngestionAlert_message
-
-var _IngestionAlertCode = &s_IngestionAlertCode
-
-var _IngestionAlerts = &s_IngestionAlerts
-var _IngestionAlerts_member = &s_IngestionAlerts_member
-
-var _IngestionFailureCode = &s_IngestionFailureCode
-
-var IngestionFailureReason = &sIngestionFailureReason
-var IngestionFailureReason_code = &sIngestionFailureReason_code
-var IngestionFailureReason_message = &sIngestionFailureReason_message
-
-var _IngestionFailureReasons = &s_IngestionFailureReasons
-var _IngestionFailureReasons_member = &s_IngestionFailureReasons_member
-
-var _IngestionIndexName = &s_IngestionIndexName
-
-var IngestionJobDetail = &sIngestionJobDetail
-var IngestionJobDetail_ingestionJobId = &sIngestionJobDetail_ingestionJobId
-var IngestionJobDetail_arn = &sIngestionJobDetail_arn
-var IngestionJobDetail_collectionId = &sIngestionJobDetail_collectionId
-var IngestionJobDetail_ingestionJobName = &sIngestionJobDetail_ingestionJobName
-var IngestionJobDetail_indexName = &sIngestionJobDetail_indexName
-var IngestionJobDetail_failureIndexName = &sIngestionJobDetail_failureIndexName
-var IngestionJobDetail_source = &sIngestionJobDetail_source
-var IngestionJobDetail_status = &sIngestionJobDetail_status
-var IngestionJobDetail_state = &sIngestionJobDetail_state
-var IngestionJobDetail_statistics = &sIngestionJobDetail_statistics
-var IngestionJobDetail_revision = &sIngestionJobDetail_revision
-var IngestionJobDetail_createdAt = &sIngestionJobDetail_createdAt
-var IngestionJobDetail_updatedAt = &sIngestionJobDetail_updatedAt
-var IngestionJobDetail_failureReasons = &sIngestionJobDetail_failureReasons
-var IngestionJobDetail_activeAlerts = &sIngestionJobDetail_activeAlerts
-
-var _IngestionJobId = &s_IngestionJobId
-
-var _IngestionJobName = &s_IngestionJobName
-
-var _IngestionJobResourceArn = &s_IngestionJobResourceArn
-
-var IngestionJobS3Source = &sIngestionJobS3Source
-var IngestionJobS3Source_bucket = &sIngestionJobS3Source_bucket
-var IngestionJobS3Source_bucketOwnerAccountId = &sIngestionJobS3Source_bucketOwnerAccountId
-var IngestionJobS3Source_keyPrefix = &sIngestionJobS3Source_keyPrefix
-
-var IngestionJobSource = &sIngestionJobSource
-var IngestionJobSource_s3 = &sIngestionJobSource_s3
-
-var _IngestionJobStatus = &s_IngestionJobStatus
-
-var _IngestionJobSummaries = &s_IngestionJobSummaries
-var _IngestionJobSummaries_member = &s_IngestionJobSummaries_member
-
-var IngestionJobSummary = &sIngestionJobSummary
-var IngestionJobSummary_ingestionJobId = &sIngestionJobSummary_ingestionJobId
-var IngestionJobSummary_arn = &sIngestionJobSummary_arn
-var IngestionJobSummary_ingestionJobName = &sIngestionJobSummary_ingestionJobName
-var IngestionJobSummary_indexName = &sIngestionJobSummary_indexName
-var IngestionJobSummary_status = &sIngestionJobSummary_status
-var IngestionJobSummary_createdAt = &sIngestionJobSummary_createdAt
-var IngestionJobSummary_updatedAt = &sIngestionJobSummary_updatedAt
-
-var _IngestionState = &s_IngestionState
-
-var IngestionStatistics = &sIngestionStatistics
-var IngestionStatistics_s3 = &sIngestionStatistics_s3
-
-var IngestionStreamDetail = &sIngestionStreamDetail
-var IngestionStreamDetail_ingestionStreamId = &sIngestionStreamDetail_ingestionStreamId
-var IngestionStreamDetail_arn = &sIngestionStreamDetail_arn
-var IngestionStreamDetail_collectionId = &sIngestionStreamDetail_collectionId
-var IngestionStreamDetail_ingestionStreamName = &sIngestionStreamDetail_ingestionStreamName
-var IngestionStreamDetail_indexName = &sIngestionStreamDetail_indexName
-var IngestionStreamDetail_failureIndexName = &sIngestionStreamDetail_failureIndexName
-var IngestionStreamDetail_source = &sIngestionStreamDetail_source
-var IngestionStreamDetail_roleArn = &sIngestionStreamDetail_roleArn
-var IngestionStreamDetail_status = &sIngestionStreamDetail_status
-var IngestionStreamDetail_state = &sIngestionStreamDetail_state
-var IngestionStreamDetail_statistics = &sIngestionStreamDetail_statistics
-var IngestionStreamDetail_revision = &sIngestionStreamDetail_revision
-var IngestionStreamDetail_createdAt = &sIngestionStreamDetail_createdAt
-var IngestionStreamDetail_updatedAt = &sIngestionStreamDetail_updatedAt
-var IngestionStreamDetail_failureReasons = &sIngestionStreamDetail_failureReasons
-var IngestionStreamDetail_activeAlerts = &sIngestionStreamDetail_activeAlerts
-
-var _IngestionStreamId = &s_IngestionStreamId
-
-var _IngestionStreamName = &s_IngestionStreamName
-
-var _IngestionStreamResourceArn = &s_IngestionStreamResourceArn
-
-var IngestionStreamS3Source = &sIngestionStreamS3Source
-var IngestionStreamS3Source_sqsArn = &sIngestionStreamS3Source_sqsArn
-var IngestionStreamS3Source_buckets = &sIngestionStreamS3Source_buckets
-
-var IngestionStreamSource = &sIngestionStreamSource
-var IngestionStreamSource_s3 = &sIngestionStreamSource_s3
-
-var _IngestionStreamStatus = &s_IngestionStreamStatus
-
-var _IngestionStreamSummaries = &s_IngestionStreamSummaries
-var _IngestionStreamSummaries_member = &s_IngestionStreamSummaries_member
-
-var IngestionStreamSummary = &sIngestionStreamSummary
-var IngestionStreamSummary_ingestionStreamId = &sIngestionStreamSummary_ingestionStreamId
-var IngestionStreamSummary_arn = &sIngestionStreamSummary_arn
-var IngestionStreamSummary_ingestionStreamName = &sIngestionStreamSummary_ingestionStreamName
-var IngestionStreamSummary_indexName = &sIngestionStreamSummary_indexName
-var IngestionStreamSummary_status = &sIngestionStreamSummary_status
-var IngestionStreamSummary_createdAt = &sIngestionStreamSummary_createdAt
-var IngestionStreamSummary_updatedAt = &sIngestionStreamSummary_updatedAt
-
-var _InitialScan = &s_InitialScan
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LifecyclePolicyDetail = &sLifecyclePolicyDetail
-var LifecyclePolicyDetail_type = &sLifecyclePolicyDetail_type
-var LifecyclePolicyDetail_name = &sLifecyclePolicyDetail_name
-var LifecyclePolicyDetail_policyVersion = &sLifecyclePolicyDetail_policyVersion
-var LifecyclePolicyDetail_description = &sLifecyclePolicyDetail_description
-var LifecyclePolicyDetail_policy = &sLifecyclePolicyDetail_policy
-var LifecyclePolicyDetail_createdDate = &sLifecyclePolicyDetail_createdDate
-var LifecyclePolicyDetail_lastModifiedDate = &sLifecyclePolicyDetail_lastModifiedDate
-
-var _LifecyclePolicyDetails = &s_LifecyclePolicyDetails
-var _LifecyclePolicyDetails_member = &s_LifecyclePolicyDetails_member
-
-var LifecyclePolicyErrorDetail = &sLifecyclePolicyErrorDetail
-var LifecyclePolicyErrorDetail_type = &sLifecyclePolicyErrorDetail_type
-var LifecyclePolicyErrorDetail_name = &sLifecyclePolicyErrorDetail_name
-var LifecyclePolicyErrorDetail_errorMessage = &sLifecyclePolicyErrorDetail_errorMessage
-var LifecyclePolicyErrorDetail_errorCode = &sLifecyclePolicyErrorDetail_errorCode
-
-var _LifecyclePolicyErrorDetails = &s_LifecyclePolicyErrorDetails
-var _LifecyclePolicyErrorDetails_member = &s_LifecyclePolicyErrorDetails_member
-
-var LifecyclePolicyIdentifier = &sLifecyclePolicyIdentifier
-var LifecyclePolicyIdentifier_type = &sLifecyclePolicyIdentifier_type
-var LifecyclePolicyIdentifier_name = &sLifecyclePolicyIdentifier_name
-
-var _LifecyclePolicyIdentifiers = &s_LifecyclePolicyIdentifiers
-var _LifecyclePolicyIdentifiers_member = &s_LifecyclePolicyIdentifiers_member
-
-var LifecyclePolicyResourceIdentifier = &sLifecyclePolicyResourceIdentifier
-var LifecyclePolicyResourceIdentifier_type = &sLifecyclePolicyResourceIdentifier_type
-var LifecyclePolicyResourceIdentifier_resource = &sLifecyclePolicyResourceIdentifier_resource
-
-var _LifecyclePolicyResourceIdentifiers = &s_LifecyclePolicyResourceIdentifiers
-var _LifecyclePolicyResourceIdentifiers_member = &s_LifecyclePolicyResourceIdentifiers_member
-
-var LifecyclePolicyStats = &sLifecyclePolicyStats
-var LifecyclePolicyStats_RetentionPolicyCount = &sLifecyclePolicyStats_RetentionPolicyCount
-
-var _LifecyclePolicySummaries = &s_LifecyclePolicySummaries
-var _LifecyclePolicySummaries_member = &s_LifecyclePolicySummaries_member
-
-var LifecyclePolicySummary = &sLifecyclePolicySummary
-var LifecyclePolicySummary_type = &sLifecyclePolicySummary_type
-var LifecyclePolicySummary_name = &sLifecyclePolicySummary_name
-var LifecyclePolicySummary_policyVersion = &sLifecyclePolicySummary_policyVersion
-var LifecyclePolicySummary_description = &sLifecyclePolicySummary_description
-var LifecyclePolicySummary_createdDate = &sLifecyclePolicySummary_createdDate
-var LifecyclePolicySummary_lastModifiedDate = &sLifecyclePolicySummary_lastModifiedDate
-
-var _LifecyclePolicyType = &s_LifecyclePolicyType
-
-var _LifecycleResource = &s_LifecycleResource
-
-var _LifecycleResourceFilter = &s_LifecycleResourceFilter
-var _LifecycleResourceFilter_member = &s_LifecycleResourceFilter_member
-
-var OcuLimitExceededException = &sOcuLimitExceededException
-var OcuLimitExceededException_message = &sOcuLimitExceededException_message
-
-var _openSearchServerlessEntityId = &s_openSearchServerlessEntityId
-
-var _PolicyDescription = &s_PolicyDescription
-
-var _PolicyDocument = &s_PolicyDocument
-
-var _PolicyName = &s_PolicyName
-
-var _PolicyVersion = &s_PolicyVersion
-
-var _Resource = &s_Resource
-
-var _ResourceFilter = &s_ResourceFilter
-var _ResourceFilter_member = &s_ResourceFilter_member
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _ResourceType = &s_ResourceType
-
-var _RoleArn = &s_RoleArn
-
-var _S3BucketNameOrArn = &s_S3BucketNameOrArn
-
-var S3Statistics = &sS3Statistics
-var S3Statistics_objectsDiscovered = &sS3Statistics_objectsDiscovered
-var S3Statistics_objectsIngested = &sS3Statistics_objectsIngested
-var S3Statistics_objectsFailed = &sS3Statistics_objectsFailed
-
-var SamlConfigOptions = &sSamlConfigOptions
-var SamlConfigOptions_metadata = &sSamlConfigOptions_metadata
-var SamlConfigOptions_userAttribute = &sSamlConfigOptions_userAttribute
-var SamlConfigOptions_groupAttribute = &sSamlConfigOptions_groupAttribute
-var SamlConfigOptions_openSearchServerlessEntityId = &sSamlConfigOptions_openSearchServerlessEntityId
-var SamlConfigOptions_sessionTimeout = &sSamlConfigOptions_sessionTimeout
-
-var _samlGroupAttribute = &s_samlGroupAttribute
-
-var _samlMetadata = &s_samlMetadata
-
-var _samlUserAttribute = &s_samlUserAttribute
-
-var _SearchCapacityValue = &s_SearchCapacityValue
-
-var SecurityConfigDetail = &sSecurityConfigDetail
-var SecurityConfigDetail_id = &sSecurityConfigDetail_id
-var SecurityConfigDetail_type = &sSecurityConfigDetail_type
-var SecurityConfigDetail_configVersion = &sSecurityConfigDetail_configVersion
-var SecurityConfigDetail_description = &sSecurityConfigDetail_description
-var SecurityConfigDetail_samlOptions = &sSecurityConfigDetail_samlOptions
-var SecurityConfigDetail_iamIdentityCenterOptions = &sSecurityConfigDetail_iamIdentityCenterOptions
-var SecurityConfigDetail_iamFederationOptions = &sSecurityConfigDetail_iamFederationOptions
-var SecurityConfigDetail_createdDate = &sSecurityConfigDetail_createdDate
-var SecurityConfigDetail_lastModifiedDate = &sSecurityConfigDetail_lastModifiedDate
-
-var _SecurityConfigId = &s_SecurityConfigId
-
-var SecurityConfigStats = &sSecurityConfigStats
-var SecurityConfigStats_SamlConfigCount = &sSecurityConfigStats_SamlConfigCount
-
-var _SecurityConfigSummaries = &s_SecurityConfigSummaries
-var _SecurityConfigSummaries_member = &s_SecurityConfigSummaries_member
-
-var SecurityConfigSummary = &sSecurityConfigSummary
-var SecurityConfigSummary_id = &sSecurityConfigSummary_id
-var SecurityConfigSummary_type = &sSecurityConfigSummary_type
-var SecurityConfigSummary_configVersion = &sSecurityConfigSummary_configVersion
-var SecurityConfigSummary_description = &sSecurityConfigSummary_description
-var SecurityConfigSummary_createdDate = &sSecurityConfigSummary_createdDate
-var SecurityConfigSummary_lastModifiedDate = &sSecurityConfigSummary_lastModifiedDate
-
-var _SecurityConfigType = &s_SecurityConfigType
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
-
-var SecurityPolicyDetail = &sSecurityPolicyDetail
-var SecurityPolicyDetail_type = &sSecurityPolicyDetail_type
-var SecurityPolicyDetail_name = &sSecurityPolicyDetail_name
-var SecurityPolicyDetail_policyVersion = &sSecurityPolicyDetail_policyVersion
-var SecurityPolicyDetail_description = &sSecurityPolicyDetail_description
-var SecurityPolicyDetail_policy = &sSecurityPolicyDetail_policy
-var SecurityPolicyDetail_createdDate = &sSecurityPolicyDetail_createdDate
-var SecurityPolicyDetail_lastModifiedDate = &sSecurityPolicyDetail_lastModifiedDate
-
-var SecurityPolicyStats = &sSecurityPolicyStats
-var SecurityPolicyStats_EncryptionPolicyCount = &sSecurityPolicyStats_EncryptionPolicyCount
-var SecurityPolicyStats_NetworkPolicyCount = &sSecurityPolicyStats_NetworkPolicyCount
-
-var _SecurityPolicySummaries = &s_SecurityPolicySummaries
-var _SecurityPolicySummaries_member = &s_SecurityPolicySummaries_member
-
-var SecurityPolicySummary = &sSecurityPolicySummary
-var SecurityPolicySummary_type = &sSecurityPolicySummary_type
-var SecurityPolicySummary_name = &sSecurityPolicySummary_name
-var SecurityPolicySummary_policyVersion = &sSecurityPolicySummary_policyVersion
-var SecurityPolicySummary_description = &sSecurityPolicySummary_description
-var SecurityPolicySummary_createdDate = &sSecurityPolicySummary_createdDate
-var SecurityPolicySummary_lastModifiedDate = &sSecurityPolicySummary_lastModifiedDate
-
-var _SecurityPolicyType = &s_SecurityPolicyType
-
-var _ServerlessGeneration = &s_ServerlessGeneration
-
-var _ServerlessVectorAccelerationStatus = &s_ServerlessVectorAccelerationStatus
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SqsArn = &s_SqsArn
-
-var _StandbyReplicas = &s_StandbyReplicas
-
-var StreamBucketConfig = &sStreamBucketConfig
-var StreamBucketConfig_bucket = &sStreamBucketConfig_bucket
-var StreamBucketConfig_bucketOwnerAccountId = &sStreamBucketConfig_bucketOwnerAccountId
-var StreamBucketConfig_initialScan = &sStreamBucketConfig_initialScan
-
-var _StreamBucketConfigs = &s_StreamBucketConfigs
-var _StreamBucketConfigs_member = &s_StreamBucketConfigs_member
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIds = &s_SubnetIds
-var _SubnetIds_member = &s_SubnetIds_member
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var UpdateCollectionDetail = &sUpdateCollectionDetail
-var UpdateCollectionDetail_id = &sUpdateCollectionDetail_id
-var UpdateCollectionDetail_name = &sUpdateCollectionDetail_name
-var UpdateCollectionDetail_status = &sUpdateCollectionDetail_status
-var UpdateCollectionDetail_type = &sUpdateCollectionDetail_type
-var UpdateCollectionDetail_description = &sUpdateCollectionDetail_description
-var UpdateCollectionDetail_vectorOptions = &sUpdateCollectionDetail_vectorOptions
-var UpdateCollectionDetail_kmsKeyArn = &sUpdateCollectionDetail_kmsKeyArn
-var UpdateCollectionDetail_arn = &sUpdateCollectionDetail_arn
-var UpdateCollectionDetail_createdDate = &sUpdateCollectionDetail_createdDate
-var UpdateCollectionDetail_lastModifiedDate = &sUpdateCollectionDetail_lastModifiedDate
-var UpdateCollectionDetail_deletionProtection = &sUpdateCollectionDetail_deletionProtection
-
-var UpdateCollectionGroupDetail = &sUpdateCollectionGroupDetail
-var UpdateCollectionGroupDetail_id = &sUpdateCollectionGroupDetail_id
-var UpdateCollectionGroupDetail_arn = &sUpdateCollectionGroupDetail_arn
-var UpdateCollectionGroupDetail_name = &sUpdateCollectionGroupDetail_name
-var UpdateCollectionGroupDetail_description = &sUpdateCollectionGroupDetail_description
-var UpdateCollectionGroupDetail_capacityLimits = &sUpdateCollectionGroupDetail_capacityLimits
-var UpdateCollectionGroupDetail_createdDate = &sUpdateCollectionGroupDetail_createdDate
-var UpdateCollectionGroupDetail_lastModifiedDate = &sUpdateCollectionGroupDetail_lastModifiedDate
-var UpdateCollectionGroupDetail_generation = &sUpdateCollectionGroupDetail_generation
-
-var UpdateIamIdentityCenterConfigOptions = &sUpdateIamIdentityCenterConfigOptions
-var UpdateIamIdentityCenterConfigOptions_userAttribute = &sUpdateIamIdentityCenterConfigOptions_userAttribute
-var UpdateIamIdentityCenterConfigOptions_groupAttribute = &sUpdateIamIdentityCenterConfigOptions_groupAttribute
-
-var UpdateVpcEndpointDetail = &sUpdateVpcEndpointDetail
-var UpdateVpcEndpointDetail_id = &sUpdateVpcEndpointDetail_id
-var UpdateVpcEndpointDetail_name = &sUpdateVpcEndpointDetail_name
-var UpdateVpcEndpointDetail_status = &sUpdateVpcEndpointDetail_status
-var UpdateVpcEndpointDetail_subnetIds = &sUpdateVpcEndpointDetail_subnetIds
-var UpdateVpcEndpointDetail_securityGroupIds = &sUpdateVpcEndpointDetail_securityGroupIds
-var UpdateVpcEndpointDetail_lastModifiedDate = &sUpdateVpcEndpointDetail_lastModifiedDate
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var VectorOptions = &sVectorOptions
-var VectorOptions_ServerlessVectorAcceleration = &sVectorOptions_ServerlessVectorAcceleration
-
-var VpcEndpointDetail = &sVpcEndpointDetail
-var VpcEndpointDetail_id = &sVpcEndpointDetail_id
-var VpcEndpointDetail_name = &sVpcEndpointDetail_name
-var VpcEndpointDetail_vpcId = &sVpcEndpointDetail_vpcId
-var VpcEndpointDetail_subnetIds = &sVpcEndpointDetail_subnetIds
-var VpcEndpointDetail_securityGroupIds = &sVpcEndpointDetail_securityGroupIds
-var VpcEndpointDetail_status = &sVpcEndpointDetail_status
-var VpcEndpointDetail_createdDate = &sVpcEndpointDetail_createdDate
-var VpcEndpointDetail_failureCode = &sVpcEndpointDetail_failureCode
-var VpcEndpointDetail_failureMessage = &sVpcEndpointDetail_failureMessage
-
-var _VpcEndpointDetails = &s_VpcEndpointDetails
-var _VpcEndpointDetails_member = &s_VpcEndpointDetails_member
-
-var VpcEndpointErrorDetail = &sVpcEndpointErrorDetail
-var VpcEndpointErrorDetail_id = &sVpcEndpointErrorDetail_id
-var VpcEndpointErrorDetail_errorMessage = &sVpcEndpointErrorDetail_errorMessage
-var VpcEndpointErrorDetail_errorCode = &sVpcEndpointErrorDetail_errorCode
-
-var _VpcEndpointErrorDetails = &s_VpcEndpointErrorDetails
-var _VpcEndpointErrorDetails_member = &s_VpcEndpointErrorDetails_member
-
-var VpcEndpointFilters = &sVpcEndpointFilters
-var VpcEndpointFilters_status = &sVpcEndpointFilters_status
-
-var _VpcEndpointId = &s_VpcEndpointId
-
-var _VpcEndpointIds = &s_VpcEndpointIds
-var _VpcEndpointIds_member = &s_VpcEndpointIds_member
-
-var _VpcEndpointName = &s_VpcEndpointName
-
-var _VpcEndpointStatus = &s_VpcEndpointStatus
-
-var _VpcEndpointSummaries = &s_VpcEndpointSummaries
-var _VpcEndpointSummaries_member = &s_VpcEndpointSummaries_member
-
-var VpcEndpointSummary = &sVpcEndpointSummary
-var VpcEndpointSummary_id = &sVpcEndpointSummary_id
-var VpcEndpointSummary_name = &sVpcEndpointSummary_name
-var VpcEndpointSummary_status = &sVpcEndpointSummary_status
-
-var _VpcId = &s_VpcId
-
-var BatchGetCollectionGroupRequest = &sBatchGetCollectionGroupRequest
-var BatchGetCollectionGroupRequest_ids = &sBatchGetCollectionGroupRequest_ids
-var BatchGetCollectionGroupRequest_names = &sBatchGetCollectionGroupRequest_names
-
-var BatchGetCollectionGroupResponse = &sBatchGetCollectionGroupResponse
-var BatchGetCollectionGroupResponse_collectionGroupDetails = &sBatchGetCollectionGroupResponse_collectionGroupDetails
-var BatchGetCollectionGroupResponse_collectionGroupErrorDetails = &sBatchGetCollectionGroupResponse_collectionGroupErrorDetails
-
-var BatchGetCollectionRequest = &sBatchGetCollectionRequest
-var BatchGetCollectionRequest_ids = &sBatchGetCollectionRequest_ids
-var BatchGetCollectionRequest_names = &sBatchGetCollectionRequest_names
-
-var BatchGetCollectionResponse = &sBatchGetCollectionResponse
-var BatchGetCollectionResponse_collectionDetails = &sBatchGetCollectionResponse_collectionDetails
-var BatchGetCollectionResponse_collectionErrorDetails = &sBatchGetCollectionResponse_collectionErrorDetails
-
-var BatchGetEffectiveLifecyclePolicyRequest = &sBatchGetEffectiveLifecyclePolicyRequest
-var BatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers = &sBatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers
-
-var BatchGetEffectiveLifecyclePolicyResponse = &sBatchGetEffectiveLifecyclePolicyResponse
-var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails = &sBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails
-var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails = &sBatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails
-
-var BatchGetLifecyclePolicyRequest = &sBatchGetLifecyclePolicyRequest
-var BatchGetLifecyclePolicyRequest_identifiers = &sBatchGetLifecyclePolicyRequest_identifiers
-
-var BatchGetLifecyclePolicyResponse = &sBatchGetLifecyclePolicyResponse
-var BatchGetLifecyclePolicyResponse_lifecyclePolicyDetails = &sBatchGetLifecyclePolicyResponse_lifecyclePolicyDetails
-var BatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails = &sBatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails
-
-var BatchGetVpcEndpointRequest = &sBatchGetVpcEndpointRequest
-var BatchGetVpcEndpointRequest_ids = &sBatchGetVpcEndpointRequest_ids
-
-var BatchGetVpcEndpointResponse = &sBatchGetVpcEndpointResponse
-var BatchGetVpcEndpointResponse_vpcEndpointDetails = &sBatchGetVpcEndpointResponse_vpcEndpointDetails
-var BatchGetVpcEndpointResponse_vpcEndpointErrorDetails = &sBatchGetVpcEndpointResponse_vpcEndpointErrorDetails
-
-var CancelIngestionJobRequest = &sCancelIngestionJobRequest
-var CancelIngestionJobRequest_collectionId = &sCancelIngestionJobRequest_collectionId
-var CancelIngestionJobRequest_ingestionJobId = &sCancelIngestionJobRequest_ingestionJobId
-var CancelIngestionJobRequest_clientToken = &sCancelIngestionJobRequest_clientToken
-
-var CancelIngestionJobResponse = &sCancelIngestionJobResponse
-var CancelIngestionJobResponse_ingestionJobId = &sCancelIngestionJobResponse_ingestionJobId
-var CancelIngestionJobResponse_collectionId = &sCancelIngestionJobResponse_collectionId
-var CancelIngestionJobResponse_ingestionJobName = &sCancelIngestionJobResponse_ingestionJobName
-var CancelIngestionJobResponse_status = &sCancelIngestionJobResponse_status
-
-var CreateAccessPolicyRequest = &sCreateAccessPolicyRequest
-var CreateAccessPolicyRequest_type = &sCreateAccessPolicyRequest_type
-var CreateAccessPolicyRequest_name = &sCreateAccessPolicyRequest_name
-var CreateAccessPolicyRequest_description = &sCreateAccessPolicyRequest_description
-var CreateAccessPolicyRequest_policy = &sCreateAccessPolicyRequest_policy
-var CreateAccessPolicyRequest_clientToken = &sCreateAccessPolicyRequest_clientToken
-
-var CreateAccessPolicyResponse = &sCreateAccessPolicyResponse
-var CreateAccessPolicyResponse_accessPolicyDetail = &sCreateAccessPolicyResponse_accessPolicyDetail
-
-var CreateCollectionGroupRequest = &sCreateCollectionGroupRequest
-var CreateCollectionGroupRequest_name = &sCreateCollectionGroupRequest_name
-var CreateCollectionGroupRequest_standbyReplicas = &sCreateCollectionGroupRequest_standbyReplicas
-var CreateCollectionGroupRequest_description = &sCreateCollectionGroupRequest_description
-var CreateCollectionGroupRequest_tags = &sCreateCollectionGroupRequest_tags
-var CreateCollectionGroupRequest_capacityLimits = &sCreateCollectionGroupRequest_capacityLimits
-var CreateCollectionGroupRequest_generation = &sCreateCollectionGroupRequest_generation
-var CreateCollectionGroupRequest_clientToken = &sCreateCollectionGroupRequest_clientToken
-
-var CreateCollectionGroupResponse = &sCreateCollectionGroupResponse
-var CreateCollectionGroupResponse_createCollectionGroupDetail = &sCreateCollectionGroupResponse_createCollectionGroupDetail
-
-var CreateCollectionRequest = &sCreateCollectionRequest
-var CreateCollectionRequest_name = &sCreateCollectionRequest_name
-var CreateCollectionRequest_type = &sCreateCollectionRequest_type
-var CreateCollectionRequest_description = &sCreateCollectionRequest_description
-var CreateCollectionRequest_tags = &sCreateCollectionRequest_tags
-var CreateCollectionRequest_standbyReplicas = &sCreateCollectionRequest_standbyReplicas
-var CreateCollectionRequest_vectorOptions = &sCreateCollectionRequest_vectorOptions
-var CreateCollectionRequest_collectionGroupName = &sCreateCollectionRequest_collectionGroupName
-var CreateCollectionRequest_encryptionConfig = &sCreateCollectionRequest_encryptionConfig
-var CreateCollectionRequest_deletionProtection = &sCreateCollectionRequest_deletionProtection
-var CreateCollectionRequest_clientToken = &sCreateCollectionRequest_clientToken
-
-var CreateCollectionResponse = &sCreateCollectionResponse
-var CreateCollectionResponse_createCollectionDetail = &sCreateCollectionResponse_createCollectionDetail
-
-var CreateIndexRequest = &sCreateIndexRequest
-var CreateIndexRequest_id = &sCreateIndexRequest_id
-var CreateIndexRequest_indexName = &sCreateIndexRequest_indexName
-var CreateIndexRequest_indexSchema = &sCreateIndexRequest_indexSchema
-
-var CreateIndexResponse = &sCreateIndexResponse
-
-var CreateIngestionJobRequest = &sCreateIngestionJobRequest
-var CreateIngestionJobRequest_collectionId = &sCreateIngestionJobRequest_collectionId
-var CreateIngestionJobRequest_ingestionJobName = &sCreateIngestionJobRequest_ingestionJobName
-var CreateIngestionJobRequest_indexName = &sCreateIngestionJobRequest_indexName
-var CreateIngestionJobRequest_failureIndexName = &sCreateIngestionJobRequest_failureIndexName
-var CreateIngestionJobRequest_source = &sCreateIngestionJobRequest_source
-var CreateIngestionJobRequest_tags = &sCreateIngestionJobRequest_tags
-var CreateIngestionJobRequest_clientToken = &sCreateIngestionJobRequest_clientToken
-
-var CreateIngestionJobResponse = &sCreateIngestionJobResponse
-var CreateIngestionJobResponse_ingestionJobDetail = &sCreateIngestionJobResponse_ingestionJobDetail
-
-var CreateIngestionStreamRequest = &sCreateIngestionStreamRequest
-var CreateIngestionStreamRequest_collectionId = &sCreateIngestionStreamRequest_collectionId
-var CreateIngestionStreamRequest_ingestionStreamName = &sCreateIngestionStreamRequest_ingestionStreamName
-var CreateIngestionStreamRequest_indexName = &sCreateIngestionStreamRequest_indexName
-var CreateIngestionStreamRequest_failureIndexName = &sCreateIngestionStreamRequest_failureIndexName
-var CreateIngestionStreamRequest_source = &sCreateIngestionStreamRequest_source
-var CreateIngestionStreamRequest_roleArn = &sCreateIngestionStreamRequest_roleArn
-var CreateIngestionStreamRequest_tags = &sCreateIngestionStreamRequest_tags
-var CreateIngestionStreamRequest_clientToken = &sCreateIngestionStreamRequest_clientToken
-
-var CreateIngestionStreamResponse = &sCreateIngestionStreamResponse
-var CreateIngestionStreamResponse_ingestionStreamDetail = &sCreateIngestionStreamResponse_ingestionStreamDetail
-
-var CreateLifecyclePolicyRequest = &sCreateLifecyclePolicyRequest
-var CreateLifecyclePolicyRequest_type = &sCreateLifecyclePolicyRequest_type
-var CreateLifecyclePolicyRequest_name = &sCreateLifecyclePolicyRequest_name
-var CreateLifecyclePolicyRequest_description = &sCreateLifecyclePolicyRequest_description
-var CreateLifecyclePolicyRequest_policy = &sCreateLifecyclePolicyRequest_policy
-var CreateLifecyclePolicyRequest_clientToken = &sCreateLifecyclePolicyRequest_clientToken
-
-var CreateLifecyclePolicyResponse = &sCreateLifecyclePolicyResponse
-var CreateLifecyclePolicyResponse_lifecyclePolicyDetail = &sCreateLifecyclePolicyResponse_lifecyclePolicyDetail
-
-var CreateSecurityConfigRequest = &sCreateSecurityConfigRequest
-var CreateSecurityConfigRequest_type = &sCreateSecurityConfigRequest_type
-var CreateSecurityConfigRequest_name = &sCreateSecurityConfigRequest_name
-var CreateSecurityConfigRequest_description = &sCreateSecurityConfigRequest_description
-var CreateSecurityConfigRequest_samlOptions = &sCreateSecurityConfigRequest_samlOptions
-var CreateSecurityConfigRequest_iamIdentityCenterOptions = &sCreateSecurityConfigRequest_iamIdentityCenterOptions
-var CreateSecurityConfigRequest_iamFederationOptions = &sCreateSecurityConfigRequest_iamFederationOptions
-var CreateSecurityConfigRequest_clientToken = &sCreateSecurityConfigRequest_clientToken
-
-var CreateSecurityConfigResponse = &sCreateSecurityConfigResponse
-var CreateSecurityConfigResponse_securityConfigDetail = &sCreateSecurityConfigResponse_securityConfigDetail
-
-var CreateSecurityPolicyRequest = &sCreateSecurityPolicyRequest
-var CreateSecurityPolicyRequest_type = &sCreateSecurityPolicyRequest_type
-var CreateSecurityPolicyRequest_name = &sCreateSecurityPolicyRequest_name
-var CreateSecurityPolicyRequest_description = &sCreateSecurityPolicyRequest_description
-var CreateSecurityPolicyRequest_policy = &sCreateSecurityPolicyRequest_policy
-var CreateSecurityPolicyRequest_clientToken = &sCreateSecurityPolicyRequest_clientToken
-
-var CreateSecurityPolicyResponse = &sCreateSecurityPolicyResponse
-var CreateSecurityPolicyResponse_securityPolicyDetail = &sCreateSecurityPolicyResponse_securityPolicyDetail
-
-var CreateVpcEndpointRequest = &sCreateVpcEndpointRequest
-var CreateVpcEndpointRequest_name = &sCreateVpcEndpointRequest_name
-var CreateVpcEndpointRequest_vpcId = &sCreateVpcEndpointRequest_vpcId
-var CreateVpcEndpointRequest_subnetIds = &sCreateVpcEndpointRequest_subnetIds
-var CreateVpcEndpointRequest_securityGroupIds = &sCreateVpcEndpointRequest_securityGroupIds
-var CreateVpcEndpointRequest_clientToken = &sCreateVpcEndpointRequest_clientToken
-
-var CreateVpcEndpointResponse = &sCreateVpcEndpointResponse
-var CreateVpcEndpointResponse_createVpcEndpointDetail = &sCreateVpcEndpointResponse_createVpcEndpointDetail
-
-var DeleteAccessPolicyRequest = &sDeleteAccessPolicyRequest
-var DeleteAccessPolicyRequest_type = &sDeleteAccessPolicyRequest_type
-var DeleteAccessPolicyRequest_name = &sDeleteAccessPolicyRequest_name
-var DeleteAccessPolicyRequest_clientToken = &sDeleteAccessPolicyRequest_clientToken
-
-var DeleteAccessPolicyResponse = &sDeleteAccessPolicyResponse
-
-var DeleteCollectionGroupRequest = &sDeleteCollectionGroupRequest
-var DeleteCollectionGroupRequest_id = &sDeleteCollectionGroupRequest_id
-var DeleteCollectionGroupRequest_clientToken = &sDeleteCollectionGroupRequest_clientToken
-
-var DeleteCollectionGroupResponse = &sDeleteCollectionGroupResponse
-
-var DeleteCollectionRequest = &sDeleteCollectionRequest
-var DeleteCollectionRequest_id = &sDeleteCollectionRequest_id
-var DeleteCollectionRequest_clientToken = &sDeleteCollectionRequest_clientToken
-
-var DeleteCollectionResponse = &sDeleteCollectionResponse
-var DeleteCollectionResponse_deleteCollectionDetail = &sDeleteCollectionResponse_deleteCollectionDetail
-
-var DeleteIndexRequest = &sDeleteIndexRequest
-var DeleteIndexRequest_id = &sDeleteIndexRequest_id
-var DeleteIndexRequest_indexName = &sDeleteIndexRequest_indexName
-
-var DeleteIndexResponse = &sDeleteIndexResponse
-
-var DeleteIngestionStreamRequest = &sDeleteIngestionStreamRequest
-var DeleteIngestionStreamRequest_collectionId = &sDeleteIngestionStreamRequest_collectionId
-var DeleteIngestionStreamRequest_ingestionStreamId = &sDeleteIngestionStreamRequest_ingestionStreamId
-var DeleteIngestionStreamRequest_clientToken = &sDeleteIngestionStreamRequest_clientToken
-
-var DeleteIngestionStreamResponse = &sDeleteIngestionStreamResponse
-var DeleteIngestionStreamResponse_ingestionStreamId = &sDeleteIngestionStreamResponse_ingestionStreamId
-var DeleteIngestionStreamResponse_collectionId = &sDeleteIngestionStreamResponse_collectionId
-var DeleteIngestionStreamResponse_ingestionStreamName = &sDeleteIngestionStreamResponse_ingestionStreamName
-var DeleteIngestionStreamResponse_status = &sDeleteIngestionStreamResponse_status
-
-var DeleteLifecyclePolicyRequest = &sDeleteLifecyclePolicyRequest
-var DeleteLifecyclePolicyRequest_type = &sDeleteLifecyclePolicyRequest_type
-var DeleteLifecyclePolicyRequest_name = &sDeleteLifecyclePolicyRequest_name
-var DeleteLifecyclePolicyRequest_clientToken = &sDeleteLifecyclePolicyRequest_clientToken
-
-var DeleteLifecyclePolicyResponse = &sDeleteLifecyclePolicyResponse
-
-var DeleteSecurityConfigRequest = &sDeleteSecurityConfigRequest
-var DeleteSecurityConfigRequest_id = &sDeleteSecurityConfigRequest_id
-var DeleteSecurityConfigRequest_clientToken = &sDeleteSecurityConfigRequest_clientToken
-
-var DeleteSecurityConfigResponse = &sDeleteSecurityConfigResponse
-
-var DeleteSecurityPolicyRequest = &sDeleteSecurityPolicyRequest
-var DeleteSecurityPolicyRequest_type = &sDeleteSecurityPolicyRequest_type
-var DeleteSecurityPolicyRequest_name = &sDeleteSecurityPolicyRequest_name
-var DeleteSecurityPolicyRequest_clientToken = &sDeleteSecurityPolicyRequest_clientToken
-
-var DeleteSecurityPolicyResponse = &sDeleteSecurityPolicyResponse
-
-var DeleteVpcEndpointRequest = &sDeleteVpcEndpointRequest
-var DeleteVpcEndpointRequest_id = &sDeleteVpcEndpointRequest_id
-var DeleteVpcEndpointRequest_clientToken = &sDeleteVpcEndpointRequest_clientToken
-
-var DeleteVpcEndpointResponse = &sDeleteVpcEndpointResponse
-var DeleteVpcEndpointResponse_deleteVpcEndpointDetail = &sDeleteVpcEndpointResponse_deleteVpcEndpointDetail
-
-var GetAccessPolicyRequest = &sGetAccessPolicyRequest
-var GetAccessPolicyRequest_type = &sGetAccessPolicyRequest_type
-var GetAccessPolicyRequest_name = &sGetAccessPolicyRequest_name
-
-var GetAccessPolicyResponse = &sGetAccessPolicyResponse
-var GetAccessPolicyResponse_accessPolicyDetail = &sGetAccessPolicyResponse_accessPolicyDetail
-
-var GetAccountSettingsRequest = &sGetAccountSettingsRequest
-
-var GetAccountSettingsResponse = &sGetAccountSettingsResponse
-var GetAccountSettingsResponse_accountSettingsDetail = &sGetAccountSettingsResponse_accountSettingsDetail
-
-var GetIndexRequest = &sGetIndexRequest
-var GetIndexRequest_id = &sGetIndexRequest_id
-var GetIndexRequest_indexName = &sGetIndexRequest_indexName
-
-var GetIndexResponse = &sGetIndexResponse
-var GetIndexResponse_indexSchema = &sGetIndexResponse_indexSchema
-
-var GetIngestionJobRequest = &sGetIngestionJobRequest
-var GetIngestionJobRequest_collectionId = &sGetIngestionJobRequest_collectionId
-var GetIngestionJobRequest_ingestionJobId = &sGetIngestionJobRequest_ingestionJobId
-
-var GetIngestionJobResponse = &sGetIngestionJobResponse
-var GetIngestionJobResponse_ingestionJobDetail = &sGetIngestionJobResponse_ingestionJobDetail
-
-var GetIngestionStreamRequest = &sGetIngestionStreamRequest
-var GetIngestionStreamRequest_collectionId = &sGetIngestionStreamRequest_collectionId
-var GetIngestionStreamRequest_ingestionStreamId = &sGetIngestionStreamRequest_ingestionStreamId
-
-var GetIngestionStreamResponse = &sGetIngestionStreamResponse
-var GetIngestionStreamResponse_ingestionStreamDetail = &sGetIngestionStreamResponse_ingestionStreamDetail
-
-var GetPoliciesStatsRequest = &sGetPoliciesStatsRequest
-
-var GetPoliciesStatsResponse = &sGetPoliciesStatsResponse
-var GetPoliciesStatsResponse_AccessPolicyStats = &sGetPoliciesStatsResponse_AccessPolicyStats
-var GetPoliciesStatsResponse_SecurityPolicyStats = &sGetPoliciesStatsResponse_SecurityPolicyStats
-var GetPoliciesStatsResponse_SecurityConfigStats = &sGetPoliciesStatsResponse_SecurityConfigStats
-var GetPoliciesStatsResponse_LifecyclePolicyStats = &sGetPoliciesStatsResponse_LifecyclePolicyStats
-var GetPoliciesStatsResponse_TotalPolicyCount = &sGetPoliciesStatsResponse_TotalPolicyCount
-
-var GetSecurityConfigRequest = &sGetSecurityConfigRequest
-var GetSecurityConfigRequest_id = &sGetSecurityConfigRequest_id
-
-var GetSecurityConfigResponse = &sGetSecurityConfigResponse
-var GetSecurityConfigResponse_securityConfigDetail = &sGetSecurityConfigResponse_securityConfigDetail
-
-var GetSecurityPolicyRequest = &sGetSecurityPolicyRequest
-var GetSecurityPolicyRequest_type = &sGetSecurityPolicyRequest_type
-var GetSecurityPolicyRequest_name = &sGetSecurityPolicyRequest_name
-
-var GetSecurityPolicyResponse = &sGetSecurityPolicyResponse
-var GetSecurityPolicyResponse_securityPolicyDetail = &sGetSecurityPolicyResponse_securityPolicyDetail
-
-var ListAccessPoliciesRequest = &sListAccessPoliciesRequest
-var ListAccessPoliciesRequest_type = &sListAccessPoliciesRequest_type
-var ListAccessPoliciesRequest_resource = &sListAccessPoliciesRequest_resource
-var ListAccessPoliciesRequest_nextToken = &sListAccessPoliciesRequest_nextToken
-var ListAccessPoliciesRequest_maxResults = &sListAccessPoliciesRequest_maxResults
-
-var ListAccessPoliciesResponse = &sListAccessPoliciesResponse
-var ListAccessPoliciesResponse_accessPolicySummaries = &sListAccessPoliciesResponse_accessPolicySummaries
-var ListAccessPoliciesResponse_nextToken = &sListAccessPoliciesResponse_nextToken
-
-var ListCollectionGroupsRequest = &sListCollectionGroupsRequest
-var ListCollectionGroupsRequest_nextToken = &sListCollectionGroupsRequest_nextToken
-var ListCollectionGroupsRequest_maxResults = &sListCollectionGroupsRequest_maxResults
-
-var ListCollectionGroupsResponse = &sListCollectionGroupsResponse
-var ListCollectionGroupsResponse_collectionGroupSummaries = &sListCollectionGroupsResponse_collectionGroupSummaries
-var ListCollectionGroupsResponse_nextToken = &sListCollectionGroupsResponse_nextToken
-
-var ListCollectionsRequest = &sListCollectionsRequest
-var ListCollectionsRequest_collectionFilters = &sListCollectionsRequest_collectionFilters
-var ListCollectionsRequest_nextToken = &sListCollectionsRequest_nextToken
-var ListCollectionsRequest_maxResults = &sListCollectionsRequest_maxResults
-
-var ListCollectionsResponse = &sListCollectionsResponse
-var ListCollectionsResponse_collectionSummaries = &sListCollectionsResponse_collectionSummaries
-var ListCollectionsResponse_nextToken = &sListCollectionsResponse_nextToken
-
-var ListIngestionJobsRequest = &sListIngestionJobsRequest
-var ListIngestionJobsRequest_collectionId = &sListIngestionJobsRequest_collectionId
-var ListIngestionJobsRequest_nextToken = &sListIngestionJobsRequest_nextToken
-var ListIngestionJobsRequest_maxResults = &sListIngestionJobsRequest_maxResults
-
-var ListIngestionJobsResponse = &sListIngestionJobsResponse
-var ListIngestionJobsResponse_ingestionJobSummaries = &sListIngestionJobsResponse_ingestionJobSummaries
-var ListIngestionJobsResponse_nextToken = &sListIngestionJobsResponse_nextToken
-
-var ListIngestionStreamsRequest = &sListIngestionStreamsRequest
-var ListIngestionStreamsRequest_collectionId = &sListIngestionStreamsRequest_collectionId
-var ListIngestionStreamsRequest_nextToken = &sListIngestionStreamsRequest_nextToken
-var ListIngestionStreamsRequest_maxResults = &sListIngestionStreamsRequest_maxResults
-
-var ListIngestionStreamsResponse = &sListIngestionStreamsResponse
-var ListIngestionStreamsResponse_ingestionStreamSummaries = &sListIngestionStreamsResponse_ingestionStreamSummaries
-var ListIngestionStreamsResponse_nextToken = &sListIngestionStreamsResponse_nextToken
-
-var ListLifecyclePoliciesRequest = &sListLifecyclePoliciesRequest
-var ListLifecyclePoliciesRequest_type = &sListLifecyclePoliciesRequest_type
-var ListLifecyclePoliciesRequest_resources = &sListLifecyclePoliciesRequest_resources
-var ListLifecyclePoliciesRequest_nextToken = &sListLifecyclePoliciesRequest_nextToken
-var ListLifecyclePoliciesRequest_maxResults = &sListLifecyclePoliciesRequest_maxResults
-
-var ListLifecyclePoliciesResponse = &sListLifecyclePoliciesResponse
-var ListLifecyclePoliciesResponse_lifecyclePolicySummaries = &sListLifecyclePoliciesResponse_lifecyclePolicySummaries
-var ListLifecyclePoliciesResponse_nextToken = &sListLifecyclePoliciesResponse_nextToken
-
-var ListSecurityConfigsRequest = &sListSecurityConfigsRequest
-var ListSecurityConfigsRequest_type = &sListSecurityConfigsRequest_type
-var ListSecurityConfigsRequest_nextToken = &sListSecurityConfigsRequest_nextToken
-var ListSecurityConfigsRequest_maxResults = &sListSecurityConfigsRequest_maxResults
-
-var ListSecurityConfigsResponse = &sListSecurityConfigsResponse
-var ListSecurityConfigsResponse_securityConfigSummaries = &sListSecurityConfigsResponse_securityConfigSummaries
-var ListSecurityConfigsResponse_nextToken = &sListSecurityConfigsResponse_nextToken
-
-var ListSecurityPoliciesRequest = &sListSecurityPoliciesRequest
-var ListSecurityPoliciesRequest_type = &sListSecurityPoliciesRequest_type
-var ListSecurityPoliciesRequest_resource = &sListSecurityPoliciesRequest_resource
-var ListSecurityPoliciesRequest_nextToken = &sListSecurityPoliciesRequest_nextToken
-var ListSecurityPoliciesRequest_maxResults = &sListSecurityPoliciesRequest_maxResults
-
-var ListSecurityPoliciesResponse = &sListSecurityPoliciesResponse
-var ListSecurityPoliciesResponse_securityPolicySummaries = &sListSecurityPoliciesResponse_securityPolicySummaries
-var ListSecurityPoliciesResponse_nextToken = &sListSecurityPoliciesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListVpcEndpointsRequest = &sListVpcEndpointsRequest
-var ListVpcEndpointsRequest_vpcEndpointFilters = &sListVpcEndpointsRequest_vpcEndpointFilters
-var ListVpcEndpointsRequest_nextToken = &sListVpcEndpointsRequest_nextToken
-var ListVpcEndpointsRequest_maxResults = &sListVpcEndpointsRequest_maxResults
-
-var ListVpcEndpointsResponse = &sListVpcEndpointsResponse
-var ListVpcEndpointsResponse_vpcEndpointSummaries = &sListVpcEndpointsResponse_vpcEndpointSummaries
-var ListVpcEndpointsResponse_nextToken = &sListVpcEndpointsResponse_nextToken
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAccessPolicyRequest = &sUpdateAccessPolicyRequest
-var UpdateAccessPolicyRequest_type = &sUpdateAccessPolicyRequest_type
-var UpdateAccessPolicyRequest_name = &sUpdateAccessPolicyRequest_name
-var UpdateAccessPolicyRequest_policyVersion = &sUpdateAccessPolicyRequest_policyVersion
-var UpdateAccessPolicyRequest_description = &sUpdateAccessPolicyRequest_description
-var UpdateAccessPolicyRequest_policy = &sUpdateAccessPolicyRequest_policy
-var UpdateAccessPolicyRequest_clientToken = &sUpdateAccessPolicyRequest_clientToken
-
-var UpdateAccessPolicyResponse = &sUpdateAccessPolicyResponse
-var UpdateAccessPolicyResponse_accessPolicyDetail = &sUpdateAccessPolicyResponse_accessPolicyDetail
-
-var UpdateAccountSettingsRequest = &sUpdateAccountSettingsRequest
-var UpdateAccountSettingsRequest_capacityLimits = &sUpdateAccountSettingsRequest_capacityLimits
-
-var UpdateAccountSettingsResponse = &sUpdateAccountSettingsResponse
-var UpdateAccountSettingsResponse_accountSettingsDetail = &sUpdateAccountSettingsResponse_accountSettingsDetail
-
-var UpdateCollectionGroupRequest = &sUpdateCollectionGroupRequest
-var UpdateCollectionGroupRequest_id = &sUpdateCollectionGroupRequest_id
-var UpdateCollectionGroupRequest_description = &sUpdateCollectionGroupRequest_description
-var UpdateCollectionGroupRequest_capacityLimits = &sUpdateCollectionGroupRequest_capacityLimits
-var UpdateCollectionGroupRequest_clientToken = &sUpdateCollectionGroupRequest_clientToken
-
-var UpdateCollectionGroupResponse = &sUpdateCollectionGroupResponse
-var UpdateCollectionGroupResponse_updateCollectionGroupDetail = &sUpdateCollectionGroupResponse_updateCollectionGroupDetail
-
-var UpdateCollectionRequest = &sUpdateCollectionRequest
-var UpdateCollectionRequest_id = &sUpdateCollectionRequest_id
-var UpdateCollectionRequest_description = &sUpdateCollectionRequest_description
-var UpdateCollectionRequest_vectorOptions = &sUpdateCollectionRequest_vectorOptions
-var UpdateCollectionRequest_deletionProtection = &sUpdateCollectionRequest_deletionProtection
-var UpdateCollectionRequest_encryptionConfig = &sUpdateCollectionRequest_encryptionConfig
-var UpdateCollectionRequest_clientToken = &sUpdateCollectionRequest_clientToken
-
-var UpdateCollectionResponse = &sUpdateCollectionResponse
-var UpdateCollectionResponse_updateCollectionDetail = &sUpdateCollectionResponse_updateCollectionDetail
-
-var UpdateIndexRequest = &sUpdateIndexRequest
-var UpdateIndexRequest_id = &sUpdateIndexRequest_id
-var UpdateIndexRequest_indexName = &sUpdateIndexRequest_indexName
-var UpdateIndexRequest_indexSchema = &sUpdateIndexRequest_indexSchema
-
-var UpdateIndexResponse = &sUpdateIndexResponse
-
-var UpdateLifecyclePolicyRequest = &sUpdateLifecyclePolicyRequest
-var UpdateLifecyclePolicyRequest_type = &sUpdateLifecyclePolicyRequest_type
-var UpdateLifecyclePolicyRequest_name = &sUpdateLifecyclePolicyRequest_name
-var UpdateLifecyclePolicyRequest_policyVersion = &sUpdateLifecyclePolicyRequest_policyVersion
-var UpdateLifecyclePolicyRequest_description = &sUpdateLifecyclePolicyRequest_description
-var UpdateLifecyclePolicyRequest_policy = &sUpdateLifecyclePolicyRequest_policy
-var UpdateLifecyclePolicyRequest_clientToken = &sUpdateLifecyclePolicyRequest_clientToken
-
-var UpdateLifecyclePolicyResponse = &sUpdateLifecyclePolicyResponse
-var UpdateLifecyclePolicyResponse_lifecyclePolicyDetail = &sUpdateLifecyclePolicyResponse_lifecyclePolicyDetail
-
-var UpdateSecurityConfigRequest = &sUpdateSecurityConfigRequest
-var UpdateSecurityConfigRequest_id = &sUpdateSecurityConfigRequest_id
-var UpdateSecurityConfigRequest_configVersion = &sUpdateSecurityConfigRequest_configVersion
-var UpdateSecurityConfigRequest_description = &sUpdateSecurityConfigRequest_description
-var UpdateSecurityConfigRequest_samlOptions = &sUpdateSecurityConfigRequest_samlOptions
-var UpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates = &sUpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates
-var UpdateSecurityConfigRequest_iamFederationOptions = &sUpdateSecurityConfigRequest_iamFederationOptions
-var UpdateSecurityConfigRequest_clientToken = &sUpdateSecurityConfigRequest_clientToken
-
-var UpdateSecurityConfigResponse = &sUpdateSecurityConfigResponse
-var UpdateSecurityConfigResponse_securityConfigDetail = &sUpdateSecurityConfigResponse_securityConfigDetail
-
-var UpdateSecurityPolicyRequest = &sUpdateSecurityPolicyRequest
-var UpdateSecurityPolicyRequest_type = &sUpdateSecurityPolicyRequest_type
-var UpdateSecurityPolicyRequest_name = &sUpdateSecurityPolicyRequest_name
-var UpdateSecurityPolicyRequest_policyVersion = &sUpdateSecurityPolicyRequest_policyVersion
-var UpdateSecurityPolicyRequest_description = &sUpdateSecurityPolicyRequest_description
-var UpdateSecurityPolicyRequest_policy = &sUpdateSecurityPolicyRequest_policy
-var UpdateSecurityPolicyRequest_clientToken = &sUpdateSecurityPolicyRequest_clientToken
-
-var UpdateSecurityPolicyResponse = &sUpdateSecurityPolicyResponse
-var UpdateSecurityPolicyResponse_securityPolicyDetail = &sUpdateSecurityPolicyResponse_securityPolicyDetail
-
-var UpdateVpcEndpointRequest = &sUpdateVpcEndpointRequest
-var UpdateVpcEndpointRequest_id = &sUpdateVpcEndpointRequest_id
-var UpdateVpcEndpointRequest_addSubnetIds = &sUpdateVpcEndpointRequest_addSubnetIds
-var UpdateVpcEndpointRequest_removeSubnetIds = &sUpdateVpcEndpointRequest_removeSubnetIds
-var UpdateVpcEndpointRequest_addSecurityGroupIds = &sUpdateVpcEndpointRequest_addSecurityGroupIds
-var UpdateVpcEndpointRequest_removeSecurityGroupIds = &sUpdateVpcEndpointRequest_removeSecurityGroupIds
-var UpdateVpcEndpointRequest_clientToken = &sUpdateVpcEndpointRequest_clientToken
-
-var UpdateVpcEndpointResponse = &sUpdateVpcEndpointResponse
-var UpdateVpcEndpointResponse_UpdateVpcEndpointDetail = &sUpdateVpcEndpointResponse_UpdateVpcEndpointDetail
-
-var OpenSearchServerless = &smithy.ServiceSchema{Schema: &s_OpenSearchServerless, Version: "2021-11-01"}
+var shy7J = s(&ihy7J, nil, nil, kO, &ehy7J)
+var sqr0D = s(&iqr0D, nil, nil, kO, &eqr0D)
+var sFDhA = s(&iFDhA, nil, nil, kO, &eFDhA)
+var sW8xW = s(&iW8xW, nil, nil, kO, &eW8xW)
+var sWD45 = s(&iWD45, nil, nil, kO, &eWD45)
+var sqyoT = s(&iqyoT, nil, nil, kO, &eqyoT)
+var s8jHK = s(&i8jHK, nil, nil, kO, &e8jHK)
+var ssuqx = s(&isuqx, nil, nil, kO, &esuqx)
+var snG7B = s(&inG7B, nil, nil, kO, &enG7B)
+var s9Wwg = s(&i9Wwg, nil, nil, kO, &e9Wwg)
+var sBn6u = s(&iBn6u, nil, nil, kO, &eBn6u)
+var s76St = s(&i76St, nil, nil, kO, &e76St)
+var sAMqP = s(&iAMqP, nil, nil, kO, &eAMqP)
+var sFqhJ = s(&iFqhJ, nil, nil, kO, &eFqhJ)
+var sz8kU = s(&iz8kU, nil, nil, kO, &ez8kU)
+var s7MPx = s(&i7MPx, nil, nil, kO, &e7MPx)
+var svROr = s(&ivROr, nil, nil, kO, &evROr)
+var sS2SV = s(&iS2SV, nil, nil, kO, &eS2SV)
+var sjaIZ = s(&ijaIZ, nil, nil, kO, &ejaIZ)
+var scWTi = s(&icWTi, nil, nil, kO, &ecWTi)
+var soh7M = s(&ioh7M, nil, nil, kO, &eoh7M)
+var stbPW = s(&itbPW, nil, nil, kO, &etbPW)
+var sRit7 = s(&iRit7, nil, nil, kO, &eRit7)
+var sKw2l = s(&iKw2l, nil, nil, kO, &eKw2l)
+var sHqu7 = s(&iHqu7, nil, nil, kO, &eHqu7)
+var sEFQ1 = s(&iEFQ1, nil, nil, kO, &eEFQ1)
+var s8p2r = s(&i8p2r, nil, nil, kO, &e8p2r)
+var shCKr = s(&ihCKr, nil, nil, kO, &ehCKr)
+var szmnj = s(&izmnj, nil, nil, kO, &ezmnj)
+var sr4nm = s(&ir4nm, nil, nil, kO, &er4nm)
+var selBi = s(&ielBi, nil, nil, kO, &eelBi)
+var se04V = s(&ie04V, nil, nil, kO, &ee04V)
+var s1qbg = s(&i1qbg, nil, nil, kO, &e1qbg)
+var slSGa = s(&ilSGa, nil, nil, kO, &elSGa)
+var sfIJx = s(&ifIJx, nil, nil, kO, &efIJx)
+var s2r5S = s(&i2r5S, nil, nil, kO, &e2r5S)
+var sfp2l = s(&ifp2l, nil, nil, kO, &efp2l)
+var sJBMc = s(&iJBMc, nil, nil, kO, &eJBMc)
+var sfyC2 = s(&ifyC2, nil, nil, kO, &efyC2)
+var ssne7 = s(&isne7, nil, nil, kO, &esne7)
+var sqaqJ = s(&iqaqJ, nil, nil, kO, &eqaqJ)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var shmpS = s(&ihmpS, nil, nil, kO, &ehmpS)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sYFoU = s(&iYFoU, nil, nil, kO, &eYFoU)
+var sUNRB = s(&iUNRB, nil, nil, kO, &eUNRB)
+var sPwnU = s(&iPwnU, nil, nil, kO, &ePwnU)
+var sWjFI = s(&iWjFI, nil, nil, kO, &eWjFI)
+var s6j6D = s(&i6j6D, nil, nil, kO, &e6j6D)
+var syLfA = s(&iyLfA, nil, nil, kO, &eyLfA)
+var slaVT = s(&ilaVT, nil, nil, kO, &elaVT)
+var sNT74 = s(&iNT74, nil, nil, kO, &eNT74)
+var skpVu = s(&ikpVu, nil, nil, kO, &ekpVu)
+var sXwPu = s(&iXwPu, nil, nil, kV, &eXwPu)
+var srVuz = s(&irVuz, &mrVuz, nil, kT, &erVuz)
+var ssLlL = f("type", &iHVee, nil, nil, ks, &esLlL)
+var sfZCy = f("name", &i6xO3, nil, nil, ks, &efZCy)
+var sIZOt = f("policyVersion", &iqyW2, nil, nil, ks, &eIZOt)
+var skI22 = f("description", &iRw9t, nil, nil, ks, &ekI22)
+var sqvDu = f("policy", &pDocument, nil, nil, kd, &eqvDu)
+var s8VPp = f("createdDate", &pLong, nil, nil, kl, &e8VPp)
+var sa8OC = f("lastModifiedDate", &pLong, nil, nil, kl, &ea8OC)
+var sde8g = s(&ide8g, &mde8g, nil, kT, &ede8g)
+var srtFO = f("DataPolicyCount", &pLong, nil, nil, kl, &ertFO)
+var sOs40 = s(&iOs40, &mOs40, nil, kL, &eOs40)
+var sOY6X = f("member", &iIUqY, &mIUqY, nil, kT, &eOY6X)
+var sIUqY = s(&iIUqY, &mIUqY, nil, kT, &eIUqY)
+var sO8ji = f("type", &iHVee, nil, nil, ks, &eO8ji)
+var s1BCB = f("name", &i6xO3, nil, nil, ks, &e1BCB)
+var srkJZ = f("policyVersion", &iqyW2, nil, nil, ks, &erkJZ)
+var slYzU = f("description", &iRw9t, nil, nil, ks, &elYzU)
+var sIywH = f("createdDate", &pLong, nil, nil, kl, &eIywH)
+var s1c8Y = f("lastModifiedDate", &pLong, nil, nil, kl, &e1c8Y)
+var sHVee = s(&iHVee, nil, nil, ks, &eHVee)
+var snCt4 = s(&inCt4, &mnCt4, nil, kT, &enCt4)
+var s5PzQ = f("capacityLimits", &iW5lR, &mW5lR, nil, kT, &e5PzQ)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var swaz7 = s(&iwaz7, nil, nil, ks, &ewaz7)
+var sG4o4 = s(&iG4o4, nil, nil, ks, &eG4o4)
+var swtvX = s(&iwtvX, &mwtvX, nil, kT, &ewtvX)
+var suBDE = f("capacityInOcu", &pFloat, nil, nil, kf, &euBDE)
+var s0tTD = f("autoscalingStatus", &iwaz7, nil, nil, ks, &e0tTD)
+var sW5lR = s(&iW5lR, &mW5lR, nil, kT, &eW5lR)
+var sROxg = f("maxIndexingCapacityInOCU", &i35H7, nil, nil, ki, &eROxg)
+var sMCjT = f("maxSearchCapacityInOCU", &ibFKJ, nil, nil, ki, &eMCjT)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sOmOu = s(&iOmOu, &mOmOu, nil, kT, &eOmOu)
+var sMpAy = f("id", &iqzvG, nil, nil, ks, &eMpAy)
+var sWMfT = f("name", &iTG4h, nil, nil, ks, &eWMfT)
+var sh5Mr = f("status", &iabVa, nil, nil, ks, &eh5Mr)
+var sarlp = f("type", &i347o, nil, nil, ks, &earlp)
+var sEkWC = f("description", &pString, nil, nil, ks, &eEkWC)
+var sjUTg = f("arn", &pString, nil, nil, ks, &ejUTg)
+var sAtlP = f("kmsKeyArn", &pString, nil, nil, ks, &eAtlP)
+var stDgc = f("standbyReplicas", &i2YjU, nil, nil, ks, &etDgc)
+var sahab = f("deletionProtection", &iwx3y, nil, nil, ks, &eahab)
+var s2v4B = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &e2v4B)
+var sjrIo = f("createdDate", &pLong, nil, nil, kl, &ejrIo)
+var sjrh1 = f("lastModifiedDate", &pLong, nil, nil, kl, &ejrh1)
+var sggjx = f("collectionEndpoint", &pString, nil, nil, ks, &eggjx)
+var swGZC = f("dashboardEndpoint", &pString, nil, nil, ks, &ewGZC)
+var sr29g = f("fipsEndpoints", &iRuuf, &mRuuf, nil, kT, &er29g)
+var s8YTI = f("failureCode", &pString, nil, nil, ks, &e8YTI)
+var sRlcc = f("failureMessage", &pString, nil, nil, ks, &eRlcc)
+var swwLB = f("collectionGroupName", &inyBR, nil, nil, ks, &ewwLB)
+var sbe67 = s(&ibe67, &mbe67, nil, kL, &ebe67)
+var sGA8Z = f("member", &iOmOu, &mOmOu, nil, kT, &eGA8Z)
+var sb2QP = s(&ib2QP, &mb2QP, nil, kT, &eb2QP)
+var s0nRW = f("id", &iqzvG, nil, nil, ks, &e0nRW)
+var sjCTs = f("name", &iTG4h, nil, nil, ks, &ejCTs)
+var srqBz = f("errorMessage", &pString, nil, nil, ks, &erqBz)
+var sF3wt = f("errorCode", &pString, nil, nil, ks, &eF3wt)
+var sEbsQ = s(&iEbsQ, &mEbsQ, nil, kL, &eEbsQ)
+var sxRnW = f("member", &ib2QP, &mb2QP, nil, kT, &exRnW)
+var sA2jz = s(&iA2jz, &mA2jz, nil, kT, &eA2jz)
+var s6EVw = f("name", &iTG4h, nil, nil, ks, &e6EVw)
+var sFJEp = f("status", &iabVa, nil, nil, ks, &eFJEp)
+var scyKC = f("collectionGroupName", &inyBR, nil, nil, ks, &ecyKC)
+var siv5b = s(&iiv5b, &miv5b, nil, kT, &eiv5b)
+var sJYKR = f("maxIndexingCapacityInOCU", &ia487, nil, nil, kf, &eJYKR)
+var sTmp8 = f("maxSearchCapacityInOCU", &iyOEX, nil, nil, kf, &eTmp8)
+var sNSk2 = f("minIndexingCapacityInOCU", &is1O2, nil, nil, kf, &eNSk2)
+var sAXiE = f("minSearchCapacityInOCU", &iDQxi, nil, nil, kf, &eAXiE)
+var s7xwA = s(&i7xwA, &m7xwA, nil, kT, &e7xwA)
+var sAmrY = f("id", &ihYrY, nil, nil, ks, &eAmrY)
+var spBkQ = f("arn", &pString, nil, nil, ks, &epBkQ)
+var sOXaC = f("name", &inyBR, nil, nil, ks, &eOXaC)
+var siGIM = f("standbyReplicas", &i2YjU, nil, nil, ks, &eiGIM)
+var su4P5 = f("description", &pString, nil, nil, ks, &eu4P5)
+var st3Xs = f("tags", &ioKcR, &moKcR, nil, kL, &et3Xs)
+var sjWjE = f("createdDate", &pLong, nil, nil, kl, &ejWjE)
+var s6f9k = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &e6f9k)
+var saiyq = f("currentCapacity", &iU4wZ, &mU4wZ, nil, kT, &eaiyq)
+var sD3Bl = f("numberOfCollections", &pInteger, nil, nil, ki, &eD3Bl)
+var sGftr = f("generation", &iOumO, nil, nil, ks, &eGftr)
+var sBHuW = s(&iBHuW, &mBHuW, nil, kL, &eBHuW)
+var sbkDS = f("member", &i7xwA, &m7xwA, nil, kT, &ebkDS)
+var sw05g = s(&iw05g, &mw05g, nil, kT, &ew05g)
+var sVNEY = f("id", &ihYrY, nil, nil, ks, &eVNEY)
+var sFqnJ = f("name", &inyBR, nil, nil, ks, &eFqnJ)
+var s2Nxi = f("errorMessage", &pString, nil, nil, ks, &e2Nxi)
+var slhzf = f("errorCode", &pString, nil, nil, ks, &elhzf)
+var sIGzN = s(&iIGzN, &mIGzN, nil, kL, &eIGzN)
+var sN1Xi = f("member", &iw05g, &mw05g, nil, kT, &eN1Xi)
+var shYrY = s(&ihYrY, nil, nil, ks, &ehYrY)
+var srTQk = s(&irTQk, &mrTQk, nil, kL, &erTQk)
+var sgWI4 = f("member", &ihYrY, nil, nil, ks, &egWI4)
+var sa487 = s(&ia487, nil, nil, kf, &ea487)
+var syOEX = s(&iyOEX, nil, nil, kf, &eyOEX)
+var ss1O2 = s(&is1O2, nil, nil, kf, &es1O2)
+var sDQxi = s(&iDQxi, nil, nil, kf, &eDQxi)
+var snyBR = s(&inyBR, nil, nil, ks, &enyBR)
+var sDmZz = s(&iDmZz, &mDmZz, nil, kL, &eDmZz)
+var sofUQ = f("member", &inyBR, nil, nil, ks, &eofUQ)
+var sxO9L = s(&ixO9L, &mxO9L, nil, kL, &exO9L)
+var slW0h = f("member", &iBWjY, &mBWjY, nil, kT, &elW0h)
+var sBWjY = s(&iBWjY, &mBWjY, nil, kT, &eBWjY)
+var sHC0i = f("id", &ihYrY, nil, nil, ks, &eHC0i)
+var sO70n = f("arn", &pString, nil, nil, ks, &eO70n)
+var sUGZW = f("name", &inyBR, nil, nil, ks, &eUGZW)
+var sLHuO = f("numberOfCollections", &pInteger, nil, nil, ki, &eLHuO)
+var snP6O = f("createdDate", &pLong, nil, nil, kl, &enP6O)
+var sIjBU = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &eIjBU)
+var sb7bh = f("generation", &iOumO, nil, nil, ks, &eb7bh)
+var sqzvG = s(&iqzvG, nil, nil, ks, &eqzvG)
+var sOhlX = s(&iOhlX, &mOhlX, nil, kL, &eOhlX)
+var seEIH = f("member", &iqzvG, nil, nil, ks, &eeEIH)
+var sTG4h = s(&iTG4h, nil, nil, ks, &eTG4h)
+var s91bN = s(&i91bN, &m91bN, nil, kL, &e91bN)
+var sLfeE = f("member", &iTG4h, nil, nil, ks, &eLfeE)
+var sabVa = s(&iabVa, nil, nil, ks, &eabVa)
+var sgXgZ = s(&igXgZ, &mgXgZ, nil, kL, &egXgZ)
+var sttZ7 = f("member", &iBV2B, &mBV2B, nil, kT, &ettZ7)
+var sBV2B = s(&iBV2B, &mBV2B, nil, kT, &eBV2B)
+var sbwU4 = f("id", &iqzvG, nil, nil, ks, &ebwU4)
+var sco8n = f("name", &iTG4h, nil, nil, ks, &eco8n)
+var sRcDQ = f("status", &iabVa, nil, nil, ks, &eRcDQ)
+var s3sVf = f("arn", &pString, nil, nil, ks, &e3sVf)
+var sMzZa = f("kmsKeyArn", &pString, nil, nil, ks, &eMzZa)
+var s9RQ3 = f("collectionGroupName", &inyBR, nil, nil, ks, &e9RQ3)
+var s347o = s(&i347o, nil, nil, ks, &e347o)
+var sg1Gq = s(&ig1Gq, nil, nil, ks, &eg1Gq)
+var shIrv = s(&ihIrv, nil, nil, ks, &ehIrv)
+var srXRE = s(&irXRE, &mrXRE, &t1, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var s66fv = s(&i66fv, &m66fv, nil, kT, &e66fv)
+var sFq70 = f("id", &iqzvG, nil, nil, ks, &eFq70)
+var slRun = f("name", &iTG4h, nil, nil, ks, &elRun)
+var sVIOU = f("status", &iabVa, nil, nil, ks, &eVIOU)
+var sRzMe = f("type", &i347o, nil, nil, ks, &eRzMe)
+var s2LLV = f("description", &pString, nil, nil, ks, &e2LLV)
+var styaj = f("arn", &pString, nil, nil, ks, &etyaj)
+var sY0h7 = f("kmsKeyArn", &pString, nil, nil, ks, &eY0h7)
+var sk20w = f("standbyReplicas", &i2YjU, nil, nil, ks, &ek20w)
+var sChb0 = f("deletionProtection", &iwx3y, nil, nil, ks, &eChb0)
+var sww75 = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &eww75)
+var sgJDX = f("createdDate", &pLong, nil, nil, kl, &egJDX)
+var sG2eM = f("lastModifiedDate", &pLong, nil, nil, kl, &eG2eM)
+var soUJe = f("collectionGroupName", &inyBR, nil, nil, ks, &eoUJe)
+var sfdVp = s(&ifdVp, &mfdVp, nil, kT, &efdVp)
+var sUJ6H = f("id", &ihYrY, nil, nil, ks, &eUJ6H)
+var sojOF = f("arn", &pString, nil, nil, ks, &eojOF)
+var spo9b = f("name", &inyBR, nil, nil, ks, &epo9b)
+var synO3 = f("standbyReplicas", &i2YjU, nil, nil, ks, &eynO3)
+var sU208 = f("description", &pString, nil, nil, ks, &eU208)
+var sOQJr = f("tags", &ioKcR, &moKcR, nil, kL, &eOQJr)
+var swfyo = f("createdDate", &pLong, nil, nil, kl, &ewfyo)
+var swekG = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &ewekG)
+var sck7H = f("generation", &iOumO, nil, nil, ks, &eck7H)
+var s0tnI = s(&i0tnI, &m0tnI, nil, kT, &e0tnI)
+var sHfQt = f("instanceArn", &iOyHa, nil, nil, ks, &eHfQt)
+var sr9xB = f("userAttribute", &in1iu, nil, nil, ks, &er9xB)
+var s8fw1 = f("groupAttribute", &iZ3tw, nil, nil, ks, &e8fw1)
+var sbfY3 = s(&ibfY3, &mbfY3, nil, kT, &ebfY3)
+var smgq9 = f("id", &iFV0Q, nil, nil, ks, &emgq9)
+var seAWY = f("name", &iLrDx, nil, nil, ks, &eeAWY)
+var sHOOJ = f("status", &iL7Ol, nil, nil, ks, &eHOOJ)
+var sU4wZ = s(&iU4wZ, &mU4wZ, nil, kT, &eU4wZ)
+var sLedi = f("search", &iwtvX, &mwtvX, nil, kT, &eLedi)
+var s7V3p = f("indexing", &iwtvX, &mwtvX, nil, kT, &e7V3p)
+var sbd51 = s(&ibd51, &mbd51, nil, kT, &ebd51)
+var seK39 = f("id", &iqzvG, nil, nil, ks, &eeK39)
+var sVubm = f("name", &iTG4h, nil, nil, ks, &eVubm)
+var szZHV = f("status", &iabVa, nil, nil, ks, &ezZHV)
+var suJow = f("deletionProtection", &iwx3y, nil, nil, ks, &euJow)
+var sx0KM = s(&ix0KM, &mx0KM, nil, kT, &ex0KM)
+var sRl67 = f("id", &iFV0Q, nil, nil, ks, &eRl67)
+var sXiUg = f("name", &iLrDx, nil, nil, ks, &eXiUg)
+var s39ZD = f("status", &iL7Ol, nil, nil, ks, &e39ZD)
+var swx3y = s(&iwx3y, nil, nil, ks, &ewx3y)
+var swfuS = s(&iwfuS, &mwfuS, nil, kT, &ewfuS)
+var stPvk = f("type", &ifgJu, nil, nil, ks, &etPvk)
+var sWZWr = f("resource", &iyLCJ, nil, nil, ks, &eWZWr)
+var sMiGg = f("policyName", &i6xO3, nil, nil, ks, &eMiGg)
+var sdyMH = f("resourceType", &igfo9, nil, nil, ks, &edyMH)
+var sCCHK = f("retentionPeriod", &pString, nil, nil, ks, &eCCHK)
+var sGoPY = f("noMinRetentionPeriod", &pBoolean, nil, nil, kz, &eGoPY)
+var sje7w = s(&ije7w, &mje7w, nil, kL, &eje7w)
+var svG1u = f("member", &iwfuS, &mwfuS, nil, kT, &evG1u)
+var s1QQv = s(&i1QQv, &m1QQv, nil, kT, &e1QQv)
+var sJfM9 = f("type", &ifgJu, nil, nil, ks, &eJfM9)
+var sJsso = f("resource", &iyLCJ, nil, nil, ks, &eJsso)
+var sJLUs = f("errorMessage", &pString, nil, nil, ks, &eJLUs)
+var sexfh = f("errorCode", &pString, nil, nil, ks, &eexfh)
+var s84AR = s(&i84AR, &m84AR, nil, kL, &e84AR)
+var sCUdG = f("member", &i1QQv, &m1QQv, nil, kT, &eCUdG)
+var s1Y4n = s(&i1Y4n, &m1Y4n, nil, kT, &e1Y4n)
+var sOC0b = f("aWSOwnedKey", &pBoolean, nil, nil, kz, &eOC0b)
+var s7k3m = f("kmsKeyArn", &pString, nil, nil, ks, &e7k3m)
+var sRuuf = s(&iRuuf, &mRuuf, nil, kT, &eRuuf)
+var sJTzA = f("collectionEndpoint", &pString, nil, nil, ks, &eJTzA)
+var sSfWI = f("dashboardEndpoint", &pString, nil, nil, ks, &eSfWI)
+var smKAa = s(&imKAa, &mmKAa, nil, kT, &emKAa)
+var sNMSw = f("groupAttribute", &ivPlw, nil, nil, ks, &eNMSw)
+var sZySi = f("userAttribute", &iFGuI, nil, nil, ks, &eZySi)
+var svPlw = s(&ivPlw, nil, nil, ks, &evPlw)
+var sFGuI = s(&iFGuI, nil, nil, ks, &eFGuI)
+var sBe6N = s(&iBe6N, nil, nil, ks, &eBe6N)
+var sSg7g = s(&iSg7g, &mSg7g, nil, kT, &eSg7g)
+var spWLb = f("instanceArn", &iOyHa, nil, nil, ks, &epWLb)
+var sdMgw = f("applicationArn", &iBe6N, nil, nil, ks, &edMgw)
+var sqrcj = f("applicationName", &pString, nil, nil, ks, &eqrcj)
+var soIMl = f("applicationDescription", &pString, nil, nil, ks, &eoIMl)
+var slpvB = f("userAttribute", &in1iu, nil, nil, ks, &elpvB)
+var s6VnX = f("groupAttribute", &iZ3tw, nil, nil, ks, &e6VnX)
+var sZ3tw = s(&iZ3tw, nil, nil, ks, &eZ3tw)
+var sOyHa = s(&iOyHa, nil, nil, ks, &eOyHa)
+var sn1iu = s(&in1iu, nil, nil, ks, &en1iu)
+var s35H7 = s(&i35H7, nil, nil, ki, &e35H7)
+var sv9iN = s(&iv9iN, nil, nil, ks, &ev9iN)
+var s2LEP = s(&i2LEP, nil, nil, kd, &e2LEP)
+var s1yCp = s(&i1yCp, &m1yCp, nil, kT, &e1yCp)
+var s3u8G = f("code", &iE2KF, nil, nil, ks, &e3u8G)
+var smoq4 = f("message", &pString, nil, nil, ks, &emoq4)
+var sE2KF = s(&iE2KF, nil, nil, ks, &eE2KF)
+var s8skW = s(&i8skW, &m8skW, nil, kL, &e8skW)
+var sLfYM = f("member", &i1yCp, &m1yCp, nil, kT, &eLfYM)
+var sTv3Y = s(&iTv3Y, nil, nil, ks, &eTv3Y)
+var sdDFo = s(&idDFo, &mdDFo, nil, kT, &edDFo)
+var sR0xN = f("code", &iTv3Y, nil, nil, ks, &eR0xN)
+var sCL9E = f("message", &pString, nil, nil, ks, &eCL9E)
+var sog4x = s(&iog4x, &mog4x, nil, kL, &eog4x)
+var sJd6R = f("member", &idDFo, &mdDFo, nil, kT, &eJd6R)
+var sd6ng = s(&id6ng, nil, nil, ks, &ed6ng)
+var stmjA = s(&itmjA, &mtmjA, nil, kT, &etmjA)
+var s4Dv9 = f("ingestionJobId", &iuf87, nil, nil, ks, &e4Dv9)
+var s11dA = f("arn", &i31Wg, nil, nil, ks, &e11dA)
+var s90M8 = f("collectionId", &iqzvG, nil, nil, ks, &e90M8)
+var sHoVa = f("ingestionJobName", &iQmtv, nil, nil, ks, &eHoVa)
+var swXLW = f("indexName", &id6ng, nil, nil, ks, &ewXLW)
+var sBRWz = f("failureIndexName", &id6ng, nil, nil, ks, &eBRWz)
+var sCQWJ = f("source", &iyvwi, &myvwi, nil, kT, &eCQWJ)
+var sow2Q = f("status", &iDO90, nil, nil, ks, &eow2Q)
+var ssvCj = f("state", &iGMpK, nil, nil, ks, &esvCj)
+var soC8S = f("statistics", &im0Yk, &mm0Yk, nil, kT, &eoC8S)
+var skFEK = f("revision", &pLong, nil, nil, kl, &ekFEK)
+var soOsE = f("createdAt", &pTimestamp, nil, nil, kt, &eoOsE)
+var s3eOZ = f("updatedAt", &pTimestamp, nil, nil, kt, &e3eOZ)
+var szy3D = f("failureReasons", &iog4x, &mog4x, nil, kL, &ezy3D)
+var sX0nH = f("activeAlerts", &i8skW, &m8skW, nil, kL, &eX0nH)
+var suf87 = s(&iuf87, nil, nil, ks, &euf87)
+var sQmtv = s(&iQmtv, nil, nil, ks, &eQmtv)
+var s31Wg = s(&i31Wg, nil, nil, ks, &e31Wg)
+var sAcEe = s(&iAcEe, &mAcEe, nil, kT, &eAcEe)
+var sWk6O = f("bucket", &iLsjj, nil, nil, ks, &eWk6O)
+var sbVE2 = f("bucketOwnerAccountId", &iG4o4, nil, nil, ks, &ebVE2)
+var sPsqL = f("keyPrefix", &pString, nil, nil, ks, &ePsqL)
+var syvwi = s(&iyvwi, &myvwi, nil, kT, &eyvwi)
+var sTHPP = f("s3", &iAcEe, &mAcEe, nil, kT, &eTHPP)
+var sDO90 = s(&iDO90, nil, nil, ks, &eDO90)
+var sx1u5 = s(&ix1u5, &mx1u5, nil, kL, &ex1u5)
+var sZAG5 = f("member", &iyYn1, &myYn1, nil, kT, &eZAG5)
+var syYn1 = s(&iyYn1, &myYn1, nil, kT, &eyYn1)
+var sNiML = f("ingestionJobId", &iuf87, nil, nil, ks, &eNiML)
+var sYACD = f("arn", &i31Wg, nil, nil, ks, &eYACD)
+var szHfR = f("ingestionJobName", &iQmtv, nil, nil, ks, &ezHfR)
+var srfuB = f("indexName", &id6ng, nil, nil, ks, &erfuB)
+var sLa2P = f("status", &iDO90, nil, nil, ks, &eLa2P)
+var sggPL = f("createdAt", &pTimestamp, nil, nil, kt, &eggPL)
+var slLoU = f("updatedAt", &pTimestamp, nil, nil, kt, &elLoU)
+var sGMpK = s(&iGMpK, nil, nil, ks, &eGMpK)
+var sm0Yk = s(&im0Yk, &mm0Yk, nil, kT, &em0Yk)
+var srgkm = f("s3", &ic3x4, &mc3x4, nil, kT, &ergkm)
+var sBvsg = s(&iBvsg, &mBvsg, nil, kT, &eBvsg)
+var sh7x8 = f("ingestionStreamId", &iF3yc, nil, nil, ks, &eh7x8)
+var sMY8q = f("arn", &iWhd3, nil, nil, ks, &eMY8q)
+var snlkF = f("collectionId", &iqzvG, nil, nil, ks, &enlkF)
+var sJHik = f("ingestionStreamName", &izgtR, nil, nil, ks, &eJHik)
+var seusY = f("indexName", &id6ng, nil, nil, ks, &eeusY)
+var sl3vd = f("failureIndexName", &id6ng, nil, nil, ks, &el3vd)
+var s4BWH = f("source", &iNuJB, &mNuJB, nil, kT, &e4BWH)
+var sWlvf = f("roleArn", &iRsV6, nil, nil, ks, &eWlvf)
+var sL7Gw = f("status", &izpre, nil, nil, ks, &eL7Gw)
+var svtu8 = f("state", &iGMpK, nil, nil, ks, &evtu8)
+var soZyy = f("statistics", &im0Yk, &mm0Yk, nil, kT, &eoZyy)
+var sa1HX = f("revision", &pLong, nil, nil, kl, &ea1HX)
+var sUZFv = f("createdAt", &pTimestamp, nil, nil, kt, &eUZFv)
+var sB9uU = f("updatedAt", &pTimestamp, nil, nil, kt, &eB9uU)
+var sPE3z = f("failureReasons", &iog4x, &mog4x, nil, kL, &ePE3z)
+var sQa9l = f("activeAlerts", &i8skW, &m8skW, nil, kL, &eQa9l)
+var sF3yc = s(&iF3yc, nil, nil, ks, &eF3yc)
+var szgtR = s(&izgtR, nil, nil, ks, &ezgtR)
+var sWhd3 = s(&iWhd3, nil, nil, ks, &eWhd3)
+var sm9qb = s(&im9qb, &mm9qb, nil, kT, &em9qb)
+var sEgGt = f("sqsArn", &i2NUE, nil, nil, ks, &eEgGt)
+var sgWOk = f("buckets", &iXdeR, &mXdeR, nil, kL, &egWOk)
+var sNuJB = s(&iNuJB, &mNuJB, nil, kT, &eNuJB)
+var sGQpJ = f("s3", &im9qb, &mm9qb, nil, kT, &eGQpJ)
+var szpre = s(&izpre, nil, nil, ks, &ezpre)
+var s2LC7 = s(&i2LC7, &m2LC7, nil, kL, &e2LC7)
+var s2Vvw = f("member", &iyaa9, &myaa9, nil, kT, &e2Vvw)
+var syaa9 = s(&iyaa9, &myaa9, nil, kT, &eyaa9)
+var sR8IP = f("ingestionStreamId", &iF3yc, nil, nil, ks, &eR8IP)
+var sNTcG = f("arn", &iWhd3, nil, nil, ks, &eNTcG)
+var sXBjA = f("ingestionStreamName", &izgtR, nil, nil, ks, &eXBjA)
+var sGqPR = f("indexName", &id6ng, nil, nil, ks, &eGqPR)
+var slLoT = f("status", &izpre, nil, nil, ks, &elLoT)
+var s3I1d = f("createdAt", &pTimestamp, nil, nil, kt, &e3I1d)
+var scho7 = f("updatedAt", &pTimestamp, nil, nil, kt, &echo7)
+var sIVMh = s(&iIVMh, nil, nil, ks, &eIVMh)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var stxKo = s(&itxKo, &mtxKo, nil, kT, &etxKo)
+var sUkkn = f("type", &ifgJu, nil, nil, ks, &eUkkn)
+var s9YcG = f("name", &i6xO3, nil, nil, ks, &e9YcG)
+var scKxD = f("policyVersion", &iqyW2, nil, nil, ks, &ecKxD)
+var sza0O = f("description", &iRw9t, nil, nil, ks, &eza0O)
+var s5WYd = f("policy", &pDocument, nil, nil, kd, &e5WYd)
+var sJkoj = f("createdDate", &pLong, nil, nil, kl, &eJkoj)
+var sLsmF = f("lastModifiedDate", &pLong, nil, nil, kl, &eLsmF)
+var sWbm8 = s(&iWbm8, &mWbm8, nil, kL, &eWbm8)
+var sD2NG = f("member", &itxKo, &mtxKo, nil, kT, &eD2NG)
+var solGm = s(&iolGm, &molGm, nil, kT, &eolGm)
+var s3RxD = f("type", &ifgJu, nil, nil, ks, &e3RxD)
+var sc0ZN = f("name", &i6xO3, nil, nil, ks, &ec0ZN)
+var s774o = f("errorMessage", &pString, nil, nil, ks, &e774o)
+var sfwB1 = f("errorCode", &pString, nil, nil, ks, &efwB1)
+var sZdaL = s(&iZdaL, &mZdaL, nil, kL, &eZdaL)
+var sbd9Q = f("member", &iolGm, &molGm, nil, kT, &ebd9Q)
+var stcQm = s(&itcQm, &mtcQm, nil, kT, &etcQm)
+var s7kng = f("type", &ifgJu, nil, nil, ks, &e7kng)
+var s30oL = f("name", &i6xO3, nil, nil, ks, &e30oL)
+var sjLBk = s(&ijLBk, &mjLBk, nil, kL, &ejLBk)
+var so7Le = f("member", &itcQm, &mtcQm, nil, kT, &eo7Le)
+var sbVRK = s(&ibVRK, &mbVRK, nil, kT, &ebVRK)
+var sWTnW = f("type", &ifgJu, nil, nil, ks, &eWTnW)
+var sWU1F = f("resource", &iSKtp, nil, nil, ks, &eWU1F)
+var sdSGr = s(&idSGr, &mdSGr, nil, kL, &edSGr)
+var sfTbX = f("member", &ibVRK, &mbVRK, nil, kT, &efTbX)
+var sKZvV = s(&iKZvV, &mKZvV, nil, kT, &eKZvV)
+var spnsr = f("RetentionPolicyCount", &pLong, nil, nil, kl, &epnsr)
+var sxPSa = s(&ixPSa, &mxPSa, nil, kL, &exPSa)
+var sWk5d = f("member", &ikbLk, &mkbLk, nil, kT, &eWk5d)
+var skbLk = s(&ikbLk, &mkbLk, nil, kT, &ekbLk)
+var sWX4h = f("type", &ifgJu, nil, nil, ks, &eWX4h)
+var sfEIu = f("name", &i6xO3, nil, nil, ks, &efEIu)
+var se6r6 = f("policyVersion", &iqyW2, nil, nil, ks, &ee6r6)
+var sIh28 = f("description", &iRw9t, nil, nil, ks, &eIh28)
+var sdfqc = f("createdDate", &pLong, nil, nil, kl, &edfqc)
+var shLjS = f("lastModifiedDate", &pLong, nil, nil, kl, &ehLjS)
+var sfgJu = s(&ifgJu, nil, nil, ks, &efgJu)
+var sp5vm = s(&ip5vm, nil, nil, ks, &ep5vm)
+var s9hR8 = s(&i9hR8, &m9hR8, nil, kL, &e9hR8)
+var sMU1e = f("member", &ip5vm, nil, nil, ks, &eMU1e)
+var spgqE = s(&ipgqE, &mpgqE, &t3, kT, &epgqE)
+var sZoVW = f("message", &pString, nil, nil, ks, &eZoVW)
+var s2dUg = s(&i2dUg, nil, nil, ks, &e2dUg)
+var sRw9t = s(&iRw9t, nil, nil, ks, &eRw9t)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sqyW2 = s(&iqyW2, nil, nil, ks, &eqyW2)
+var syLCJ = s(&iyLCJ, nil, nil, ks, &eyLCJ)
+var szSRN = s(&izSRN, &mzSRN, nil, kL, &ezSRN)
+var sUQ8d = f("member", &iyLCJ, nil, nil, ks, &eUQ8d)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sLsjj = s(&iLsjj, nil, nil, ks, &eLsjj)
+var sc3x4 = s(&ic3x4, &mc3x4, nil, kT, &ec3x4)
+var s2ah5 = f("objectsDiscovered", &pLong, nil, nil, kl, &e2ah5)
+var sYfh0 = f("objectsIngested", &pLong, nil, nil, kl, &eYfh0)
+var sX3BO = f("objectsFailed", &pLong, nil, nil, kl, &eX3BO)
+var s59Ba = s(&i59Ba, &m59Ba, nil, kT, &e59Ba)
+var sDVwW = f("metadata", &iOP58, nil, nil, ks, &eDVwW)
+var s4jSi = f("userAttribute", &iMvaU, nil, nil, ks, &e4jSi)
+var sr88x = f("groupAttribute", &i39mb, nil, nil, ks, &er88x)
+var syBGm = f("openSearchServerlessEntityId", &i2dUg, nil, nil, ks, &eyBGm)
+var sACoX = f("sessionTimeout", &pInteger, nil, nil, ki, &eACoX)
+var s39mb = s(&i39mb, nil, nil, ks, &e39mb)
+var sOP58 = s(&iOP58, nil, nil, ks, &eOP58)
+var sMvaU = s(&iMvaU, nil, nil, ks, &eMvaU)
+var sbFKJ = s(&ibFKJ, nil, nil, ki, &ebFKJ)
+var sKZeR = s(&iKZeR, &mKZeR, nil, kT, &eKZeR)
+var sUR0x = f("id", &iCrVr, nil, nil, ks, &eUR0x)
+var sZi5n = f("type", &iIkAd, nil, nil, ks, &eZi5n)
+var s1OZR = f("configVersion", &iqyW2, nil, nil, ks, &e1OZR)
+var sPa5c = f("description", &ig1Gq, nil, nil, ks, &ePa5c)
+var skiw9 = f("samlOptions", &i59Ba, &m59Ba, nil, kT, &ekiw9)
+var slXWa = f("iamIdentityCenterOptions", &iSg7g, &mSg7g, nil, kT, &elXWa)
+var sDGCK = f("iamFederationOptions", &imKAa, &mmKAa, nil, kT, &eDGCK)
+var s58ng = f("createdDate", &pLong, nil, nil, kl, &e58ng)
+var smPxS = f("lastModifiedDate", &pLong, nil, nil, kl, &emPxS)
+var sCrVr = s(&iCrVr, nil, nil, ks, &eCrVr)
+var sAuNg = s(&iAuNg, &mAuNg, nil, kT, &eAuNg)
+var sE19A = f("SamlConfigCount", &pLong, nil, nil, kl, &eE19A)
+var sC2eJ = s(&iC2eJ, &mC2eJ, nil, kL, &eC2eJ)
+var slTUJ = f("member", &iL0xs, &mL0xs, nil, kT, &elTUJ)
+var sL0xs = s(&iL0xs, &mL0xs, nil, kT, &eL0xs)
+var spHv1 = f("id", &iCrVr, nil, nil, ks, &epHv1)
+var scodu = f("type", &iIkAd, nil, nil, ks, &ecodu)
+var sbHvU = f("configVersion", &iqyW2, nil, nil, ks, &ebHvU)
+var ssho0 = f("description", &ig1Gq, nil, nil, ks, &esho0)
+var seWla = f("createdDate", &pLong, nil, nil, kl, &eeWla)
+var s3n4Y = f("lastModifiedDate", &pLong, nil, nil, kl, &e3n4Y)
+var sIkAd = s(&iIkAd, nil, nil, ks, &eIkAd)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var sMTov = s(&iMTov, &mMTov, nil, kT, &eMTov)
+var sAAo2 = f("type", &iuljR, nil, nil, ks, &eAAo2)
+var soyhO = f("name", &i6xO3, nil, nil, ks, &eoyhO)
+var s097y = f("policyVersion", &iqyW2, nil, nil, ks, &e097y)
+var scWWN = f("description", &iRw9t, nil, nil, ks, &ecWWN)
+var stF7w = f("policy", &pDocument, nil, nil, kd, &etF7w)
+var shfwW = f("createdDate", &pLong, nil, nil, kl, &ehfwW)
+var s6jz7 = f("lastModifiedDate", &pLong, nil, nil, kl, &e6jz7)
+var s8REh = s(&i8REh, &m8REh, nil, kT, &e8REh)
+var sQVFl = f("EncryptionPolicyCount", &pLong, nil, nil, kl, &eQVFl)
+var sxyVs = f("NetworkPolicyCount", &pLong, nil, nil, kl, &exyVs)
+var sjjEM = s(&ijjEM, &mjjEM, nil, kL, &ejjEM)
+var sPpFr = f("member", &i8Ozn, &m8Ozn, nil, kT, &ePpFr)
+var s8Ozn = s(&i8Ozn, &m8Ozn, nil, kT, &e8Ozn)
+var sHS7k = f("type", &iuljR, nil, nil, ks, &eHS7k)
+var sNx9X = f("name", &i6xO3, nil, nil, ks, &eNx9X)
+var sJDAj = f("policyVersion", &iqyW2, nil, nil, ks, &eJDAj)
+var s8Ys1 = f("description", &iRw9t, nil, nil, ks, &e8Ys1)
+var sV4wI = f("createdDate", &pLong, nil, nil, kl, &eV4wI)
+var s3Jle = f("lastModifiedDate", &pLong, nil, nil, kl, &e3Jle)
+var suljR = s(&iuljR, nil, nil, ks, &euljR)
+var sOumO = s(&iOumO, nil, nil, ks, &eOumO)
+var sALju = s(&iALju, nil, nil, ks, &eALju)
+var s0a0b = s(&i0a0b, &m0a0b, &t3, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var s2NUE = s(&i2NUE, nil, nil, ks, &e2NUE)
+var s2YjU = s(&i2YjU, nil, nil, ks, &e2YjU)
+var szD0Z = s(&izD0Z, &mzD0Z, nil, kT, &ezD0Z)
+var sFcGn = f("bucket", &iLsjj, nil, nil, ks, &eFcGn)
+var smQgy = f("bucketOwnerAccountId", &iG4o4, nil, nil, ks, &emQgy)
+var srcWx = f("initialScan", &iIVMh, nil, nil, ks, &ercWx)
+var sXdeR = s(&iXdeR, &mXdeR, nil, kL, &eXdeR)
+var sFmce = f("member", &izD0Z, &mzD0Z, nil, kT, &eFmce)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sfjVt = s(&ifjVt, &mfjVt, nil, kT, &efjVt)
+var so40S = f("id", &iqzvG, nil, nil, ks, &eo40S)
+var su2zn = f("name", &iTG4h, nil, nil, ks, &eu2zn)
+var sDAHk = f("status", &iabVa, nil, nil, ks, &eDAHk)
+var sVUeM = f("type", &i347o, nil, nil, ks, &eVUeM)
+var st9fS = f("description", &pString, nil, nil, ks, &et9fS)
+var sG2I4 = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &eG2I4)
+var s5ino = f("kmsKeyArn", &pString, nil, nil, ks, &e5ino)
+var sXNMb = f("arn", &pString, nil, nil, ks, &eXNMb)
+var sduHV = f("createdDate", &pLong, nil, nil, kl, &eduHV)
+var s4yom = f("lastModifiedDate", &pLong, nil, nil, kl, &e4yom)
+var sXHp6 = f("deletionProtection", &iwx3y, nil, nil, ks, &eXHp6)
+var sx0t2 = s(&ix0t2, &mx0t2, nil, kT, &ex0t2)
+var s9VUA = f("id", &ihYrY, nil, nil, ks, &e9VUA)
+var sD7Ie = f("arn", &pString, nil, nil, ks, &eD7Ie)
+var s06s3 = f("name", &inyBR, nil, nil, ks, &e06s3)
+var s2OM5 = f("description", &pString, nil, nil, ks, &e2OM5)
+var s2Ihp = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &e2Ihp)
+var sLouL = f("createdDate", &pLong, nil, nil, kl, &eLouL)
+var sf1nF = f("lastModifiedDate", &pLong, nil, nil, kl, &ef1nF)
+var sgY4k = f("generation", &iOumO, nil, nil, ks, &egY4k)
+var suFzp = s(&iuFzp, &muFzp, nil, kT, &euFzp)
+var snyys = f("userAttribute", &in1iu, nil, nil, ks, &enyys)
+var sJPZQ = f("groupAttribute", &iZ3tw, nil, nil, ks, &eJPZQ)
+var s2EW6 = s(&i2EW6, &m2EW6, nil, kT, &e2EW6)
+var slobN = f("id", &iFV0Q, nil, nil, ks, &elobN)
+var sMgZR = f("name", &iLrDx, nil, nil, ks, &eMgZR)
+var sOXOU = f("status", &iL7Ol, nil, nil, ks, &eOXOU)
+var scctd = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &ecctd)
+var syelK = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eyelK)
+var s6X7E = f("lastModifiedDate", &pLong, nil, nil, kl, &e6X7E)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sWd4l = s(&iWd4l, &mWd4l, nil, kT, &eWd4l)
+var s3hLk = f("ServerlessVectorAcceleration", &iALju, nil, nil, ks, &e3hLk)
+var scsHU = s(&icsHU, &mcsHU, nil, kT, &ecsHU)
+var srT0p = f("id", &iFV0Q, nil, nil, ks, &erT0p)
+var stijP = f("name", &iLrDx, nil, nil, ks, &etijP)
+var scwCk = f("vpcId", &ibhaQ, nil, nil, ks, &ecwCk)
+var sl93W = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &el93W)
+var saDiI = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eaDiI)
+var s1lFY = f("status", &iL7Ol, nil, nil, ks, &e1lFY)
+var sR4lL = f("createdDate", &pLong, nil, nil, kl, &eR4lL)
+var sC7Se = f("failureCode", &pString, nil, nil, ks, &eC7Se)
+var sTqPj = f("failureMessage", &pString, nil, nil, ks, &eTqPj)
+var sQEIw = s(&iQEIw, &mQEIw, nil, kL, &eQEIw)
+var sPIcO = f("member", &icsHU, &mcsHU, nil, kT, &ePIcO)
+var s8q1R = s(&i8q1R, &m8q1R, nil, kT, &e8q1R)
+var sej4r = f("id", &iFV0Q, nil, nil, ks, &eej4r)
+var ssRkD = f("errorMessage", &pString, nil, nil, ks, &esRkD)
+var scTMs = f("errorCode", &pString, nil, nil, ks, &ecTMs)
+var s0dnX = s(&i0dnX, &m0dnX, nil, kL, &e0dnX)
+var s9hJ9 = f("member", &i8q1R, &m8q1R, nil, kT, &e9hJ9)
+var sUKZd = s(&iUKZd, &mUKZd, nil, kT, &eUKZd)
+var stxNc = f("status", &iL7Ol, nil, nil, ks, &etxNc)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var stAtS = s(&itAtS, &mtAtS, nil, kL, &etAtS)
+var sVLSe = f("member", &iFV0Q, nil, nil, ks, &eVLSe)
+var sLrDx = s(&iLrDx, nil, nil, ks, &eLrDx)
+var sL7Ol = s(&iL7Ol, nil, nil, ks, &eL7Ol)
+var sz3Yl = s(&iz3Yl, &mz3Yl, nil, kL, &ez3Yl)
+var sLbP8 = f("member", &iMpG1, &mMpG1, nil, kT, &eLbP8)
+var sMpG1 = s(&iMpG1, &mMpG1, nil, kT, &eMpG1)
+var syBPa = f("id", &iFV0Q, nil, nil, ks, &eyBPa)
+var saZd9 = f("name", &iLrDx, nil, nil, ks, &eaZd9)
+var s01YK = f("status", &iL7Ol, nil, nil, ks, &e01YK)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sEYX8 = s(&iEYX8, &mEYX8, nil, kT, &eEYX8)
+var stabq = f("ids", &irTQk, &mrTQk, nil, kL, &etabq)
+var sTkvA = f("names", &iDmZz, &mDmZz, nil, kL, &eTkvA)
+var sHEvP = s(&iHEvP, &mHEvP, nil, kT, &eHEvP)
+var sDodX = f("collectionGroupDetails", &iBHuW, &mBHuW, nil, kL, &eDodX)
+var sp9tC = f("collectionGroupErrorDetails", &iIGzN, &mIGzN, nil, kL, &ep9tC)
+var s3pcF = s(&i3pcF, &m3pcF, nil, kT, &e3pcF)
+var sAIvr = f("ids", &iOhlX, &mOhlX, nil, kL, &eAIvr)
+var sdB6V = f("names", &i91bN, &m91bN, nil, kL, &edB6V)
+var su7Vr = s(&iu7Vr, &mu7Vr, nil, kT, &eu7Vr)
+var swBlA = f("collectionDetails", &ibe67, &mbe67, nil, kL, &ewBlA)
+var sBsvx = f("collectionErrorDetails", &iEbsQ, &mEbsQ, nil, kL, &eBsvx)
+var sizXX = s(&iizXX, &mizXX, nil, kT, &eizXX)
+var sdF6k = f("resourceIdentifiers", &idSGr, &mdSGr, nil, kL, &edF6k)
+var seUMR = s(&ieUMR, &meUMR, nil, kT, &eeUMR)
+var s0Ao5 = f("effectiveLifecyclePolicyDetails", &ije7w, &mje7w, nil, kL, &e0Ao5)
+var sNBvn = f("effectiveLifecyclePolicyErrorDetails", &i84AR, &m84AR, nil, kL, &eNBvn)
+var sCMbb = s(&iCMbb, &mCMbb, nil, kT, &eCMbb)
+var sxMuT = f("identifiers", &ijLBk, &mjLBk, nil, kL, &exMuT)
+var s28PP = s(&i28PP, &m28PP, nil, kT, &e28PP)
+var sajio = f("lifecyclePolicyDetails", &iWbm8, &mWbm8, nil, kL, &eajio)
+var s2m75 = f("lifecyclePolicyErrorDetails", &iZdaL, &mZdaL, nil, kL, &e2m75)
+var sdeyo = s(&ideyo, &mdeyo, nil, kT, &edeyo)
+var sqNdi = f("ids", &itAtS, &mtAtS, nil, kL, &eqNdi)
+var sCF2K = s(&iCF2K, &mCF2K, nil, kT, &eCF2K)
+var shaZK = f("vpcEndpointDetails", &iQEIw, &mQEIw, nil, kL, &ehaZK)
+var skXSe = f("vpcEndpointErrorDetails", &i0dnX, &m0dnX, nil, kL, &ekXSe)
+var sfLaj = s(&ifLaj, &mfLaj, nil, kT, &efLaj)
+var sAVw1 = f("collectionId", &iqzvG, nil, nil, ks, &eAVw1)
+var s31cA = f("ingestionJobId", &iuf87, nil, nil, ks, &e31cA)
+var sRMZT = f("clientToken", &iMQq9, nil, nil, ks, &eRMZT)
+var sjCwr = s(&ijCwr, &mjCwr, nil, kT, &ejCwr)
+var s6uYD = f("ingestionJobId", &iuf87, nil, nil, ks, &e6uYD)
+var sBw5a = f("collectionId", &iqzvG, nil, nil, ks, &eBw5a)
+var st3he = f("ingestionJobName", &iQmtv, nil, nil, ks, &et3he)
+var sPNQ8 = f("status", &iDO90, nil, nil, ks, &ePNQ8)
+var s1mtL = s(&i1mtL, &m1mtL, nil, kT, &e1mtL)
+var spAbb = f("type", &iHVee, nil, nil, ks, &epAbb)
+var sjcnW = f("name", &i6xO3, nil, nil, ks, &ejcnW)
+var sLG1C = f("description", &iRw9t, nil, nil, ks, &eLG1C)
+var siibx = f("policy", &iYAeA, nil, nil, ks, &eiibx)
+var snfcq = f("clientToken", &iMQq9, nil, nil, ks, &enfcq)
+var sSd6P = s(&iSd6P, &mSd6P, nil, kT, &eSd6P)
+var sQpkK = f("accessPolicyDetail", &irVuz, &mrVuz, nil, kT, &eQpkK)
+var sYu7A = s(&iYu7A, &mYu7A, nil, kT, &eYu7A)
+var sECYm = f("name", &inyBR, nil, nil, ks, &eECYm)
+var sJ1fE = f("standbyReplicas", &i2YjU, nil, nil, ks, &eJ1fE)
+var sHbkS = f("description", &pString, nil, nil, ks, &eHbkS)
+var sO7Dj = f("tags", &ioKcR, &moKcR, nil, kL, &eO7Dj)
+var s6CdQ = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &e6CdQ)
+var s9z0L = f("generation", &iOumO, nil, nil, ks, &e9z0L)
+var sFXYo = f("clientToken", &iMQq9, nil, nil, ks, &eFXYo)
+var sy8LC = s(&iy8LC, &my8LC, nil, kT, &ey8LC)
+var sqrt2 = f("createCollectionGroupDetail", &ifdVp, &mfdVp, nil, kT, &eqrt2)
+var sChal = s(&iChal, &mChal, nil, kT, &eChal)
+var sVx0E = f("name", &iTG4h, nil, nil, ks, &eVx0E)
+var sOlpk = f("type", &i347o, nil, nil, ks, &eOlpk)
+var sNrbr = f("description", &pString, nil, nil, ks, &eNrbr)
+var sbt8J = f("tags", &ioKcR, &moKcR, nil, kL, &ebt8J)
+var sMcoy = f("standbyReplicas", &i2YjU, nil, nil, ks, &eMcoy)
+var snl47 = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &enl47)
+var sG7Yp = f("collectionGroupName", &inyBR, nil, nil, ks, &eG7Yp)
+var sw3tp = f("encryptionConfig", &i1Y4n, &m1Y4n, nil, kT, &ew3tp)
+var sESpJ = f("deletionProtection", &iwx3y, nil, nil, ks, &eESpJ)
+var sEZdZ = f("clientToken", &iMQq9, nil, nil, ks, &eEZdZ)
+var seHgs = s(&ieHgs, &meHgs, nil, kT, &eeHgs)
+var s2KBd = f("createCollectionDetail", &i66fv, &m66fv, nil, kT, &e2KBd)
+var stwiM = s(&itwiM, &mtwiM, nil, kT, &etwiM)
+var s7m39 = f("id", &iqzvG, nil, nil, ks, &e7m39)
+var s112p = f("indexName", &iv9iN, nil, nil, ks, &e112p)
+var sHlxp = f("indexSchema", &i2LEP, nil, nil, kd, &eHlxp)
+var sePCL = s(&iePCL, nil, nil, kT, &eePCL)
+var sL60C = s(&iL60C, &mL60C, nil, kT, &eL60C)
+var sqtQh = f("collectionId", &iqzvG, nil, nil, ks, &eqtQh)
+var sMCI0 = f("ingestionJobName", &iQmtv, nil, nil, ks, &eMCI0)
+var sd8OC = f("indexName", &id6ng, nil, nil, ks, &ed8OC)
+var slVui = f("failureIndexName", &id6ng, nil, nil, ks, &elVui)
+var s1nPc = f("source", &iyvwi, &myvwi, nil, kT, &e1nPc)
+var sH4PY = f("tags", &ioKcR, &moKcR, nil, kL, &eH4PY)
+var s1UXL = f("clientToken", &iMQq9, nil, nil, ks, &e1UXL)
+var sKlh4 = s(&iKlh4, &mKlh4, nil, kT, &eKlh4)
+var sJS99 = f("ingestionJobDetail", &itmjA, &mtmjA, nil, kT, &eJS99)
+var sNwyG = s(&iNwyG, &mNwyG, nil, kT, &eNwyG)
+var s36Q6 = f("collectionId", &iqzvG, nil, nil, ks, &e36Q6)
+var sXbIX = f("ingestionStreamName", &izgtR, nil, nil, ks, &eXbIX)
+var sfwFj = f("indexName", &id6ng, nil, nil, ks, &efwFj)
+var sKGvl = f("failureIndexName", &id6ng, nil, nil, ks, &eKGvl)
+var sU7Qx = f("source", &iNuJB, &mNuJB, nil, kT, &eU7Qx)
+var sjlhu = f("roleArn", &iRsV6, nil, nil, ks, &ejlhu)
+var s1tM1 = f("tags", &ioKcR, &moKcR, nil, kL, &e1tM1)
+var s9bFl = f("clientToken", &iMQq9, nil, nil, ks, &e9bFl)
+var s8Bnr = s(&i8Bnr, &m8Bnr, nil, kT, &e8Bnr)
+var sbHHh = f("ingestionStreamDetail", &iBvsg, &mBvsg, nil, kT, &ebHHh)
+var sBlS0 = s(&iBlS0, &mBlS0, nil, kT, &eBlS0)
+var sPPa5 = f("type", &ifgJu, nil, nil, ks, &ePPa5)
+var sA6dr = f("name", &i6xO3, nil, nil, ks, &eA6dr)
+var seBiZ = f("description", &iRw9t, nil, nil, ks, &eeBiZ)
+var stevC = f("policy", &iYAeA, nil, nil, ks, &etevC)
+var s7WkR = f("clientToken", &iMQq9, nil, nil, ks, &e7WkR)
+var sZZCK = s(&iZZCK, &mZZCK, nil, kT, &eZZCK)
+var sT1rV = f("lifecyclePolicyDetail", &itxKo, &mtxKo, nil, kT, &eT1rV)
+var sDzfX = s(&iDzfX, &mDzfX, nil, kT, &eDzfX)
+var sHoX2 = f("type", &iIkAd, nil, nil, ks, &eHoX2)
+var s1qZl = f("name", &ihIrv, nil, nil, ks, &e1qZl)
+var svWUi = f("description", &ig1Gq, nil, nil, ks, &evWUi)
+var st7nI = f("samlOptions", &i59Ba, &m59Ba, nil, kT, &et7nI)
+var s3clN = f("iamIdentityCenterOptions", &i0tnI, &m0tnI, nil, kT, &e3clN)
+var sZK52 = f("iamFederationOptions", &imKAa, &mmKAa, nil, kT, &eZK52)
+var sCPlm = f("clientToken", &iMQq9, nil, nil, ks, &eCPlm)
+var s0Q3m = s(&i0Q3m, &m0Q3m, nil, kT, &e0Q3m)
+var sPbVB = f("securityConfigDetail", &iKZeR, &mKZeR, nil, kT, &ePbVB)
+var sMDK4 = s(&iMDK4, &mMDK4, nil, kT, &eMDK4)
+var srvtW = f("type", &iuljR, nil, nil, ks, &ervtW)
+var saDRP = f("name", &i6xO3, nil, nil, ks, &eaDRP)
+var sgVun = f("description", &iRw9t, nil, nil, ks, &egVun)
+var sJ3Sk = f("policy", &iYAeA, nil, nil, ks, &eJ3Sk)
+var s27YY = f("clientToken", &iMQq9, nil, nil, ks, &e27YY)
+var su5K7 = s(&iu5K7, &mu5K7, nil, kT, &eu5K7)
+var sZvcH = f("securityPolicyDetail", &iMTov, &mMTov, nil, kT, &eZvcH)
+var sdFjv = s(&idFjv, &mdFjv, nil, kT, &edFjv)
+var sndrf = f("name", &iLrDx, nil, nil, ks, &endrf)
+var smp1H = f("vpcId", &ibhaQ, nil, nil, ks, &emp1H)
+var sO2Ox = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eO2Ox)
+var sQVBD = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eQVBD)
+var sYygs = f("clientToken", &iMQq9, nil, nil, ks, &eYygs)
+var s0mp6 = s(&i0mp6, &m0mp6, nil, kT, &e0mp6)
+var sjycc = f("createVpcEndpointDetail", &ibfY3, &mbfY3, nil, kT, &ejycc)
+var s371n = s(&i371n, &m371n, nil, kT, &e371n)
+var sHbSp = f("type", &iHVee, nil, nil, ks, &eHbSp)
+var sEfME = f("name", &i6xO3, nil, nil, ks, &eEfME)
+var sVCAH = f("clientToken", &iMQq9, nil, nil, ks, &eVCAH)
+var sj4Lv = s(&ij4Lv, nil, nil, kT, &ej4Lv)
+var sme6t = s(&ime6t, &mme6t, nil, kT, &eme6t)
+var syWwP = f("id", &ihYrY, nil, nil, ks, &eyWwP)
+var sOGWg = f("clientToken", &iMQq9, nil, nil, ks, &eOGWg)
+var sY5nc = s(&iY5nc, nil, nil, kT, &eY5nc)
+var sJdLx = s(&iJdLx, &mJdLx, nil, kT, &eJdLx)
+var sJgWQ = f("id", &iqzvG, nil, nil, ks, &eJgWQ)
+var sLCeI = f("clientToken", &iMQq9, nil, nil, ks, &eLCeI)
+var snqc1 = s(&inqc1, &mnqc1, nil, kT, &enqc1)
+var s2Evu = f("deleteCollectionDetail", &ibd51, &mbd51, nil, kT, &e2Evu)
+var s2mF4 = s(&i2mF4, &m2mF4, nil, kT, &e2mF4)
+var sCQDw = f("id", &iqzvG, nil, nil, ks, &eCQDw)
+var s8W9O = f("indexName", &iv9iN, nil, nil, ks, &e8W9O)
+var sgbjW = s(&igbjW, nil, nil, kT, &egbjW)
+var sx2dR = s(&ix2dR, &mx2dR, nil, kT, &ex2dR)
+var s0EhC = f("collectionId", &iqzvG, nil, nil, ks, &e0EhC)
+var stRyM = f("ingestionStreamId", &iF3yc, nil, nil, ks, &etRyM)
+var sIKDx = f("clientToken", &iMQq9, nil, nil, ks, &eIKDx)
+var sXiUE = s(&iXiUE, &mXiUE, nil, kT, &eXiUE)
+var sCmyy = f("ingestionStreamId", &iF3yc, nil, nil, ks, &eCmyy)
+var s7oAh = f("collectionId", &iqzvG, nil, nil, ks, &e7oAh)
+var sSZxJ = f("ingestionStreamName", &izgtR, nil, nil, ks, &eSZxJ)
+var s9HTA = f("status", &izpre, nil, nil, ks, &e9HTA)
+var sODyc = s(&iODyc, &mODyc, nil, kT, &eODyc)
+var sRald = f("type", &ifgJu, nil, nil, ks, &eRald)
+var sMSph = f("name", &i6xO3, nil, nil, ks, &eMSph)
+var s0r1p = f("clientToken", &iMQq9, nil, nil, ks, &e0r1p)
+var s6mO0 = s(&i6mO0, nil, nil, kT, &e6mO0)
+var sppgH = s(&ippgH, &mppgH, nil, kT, &eppgH)
+var smDbn = f("id", &iCrVr, nil, nil, ks, &emDbn)
+var sp97d = f("clientToken", &iMQq9, nil, nil, ks, &ep97d)
+var su0Do = s(&iu0Do, nil, nil, kT, &eu0Do)
+var szFeT = s(&izFeT, &mzFeT, nil, kT, &ezFeT)
+var sp20P = f("type", &iuljR, nil, nil, ks, &ep20P)
+var sRTwK = f("name", &i6xO3, nil, nil, ks, &eRTwK)
+var sodBc = f("clientToken", &iMQq9, nil, nil, ks, &eodBc)
+var sE86t = s(&iE86t, nil, nil, kT, &eE86t)
+var sjKeF = s(&ijKeF, &mjKeF, nil, kT, &ejKeF)
+var sWFyp = f("id", &iFV0Q, nil, nil, ks, &eWFyp)
+var scB40 = f("clientToken", &iMQq9, nil, nil, ks, &ecB40)
+var sOKtQ = s(&iOKtQ, &mOKtQ, nil, kT, &eOKtQ)
+var skPBW = f("deleteVpcEndpointDetail", &ix0KM, &mx0KM, nil, kT, &ekPBW)
+var sGnxC = s(&iGnxC, &mGnxC, nil, kT, &eGnxC)
+var sJofC = f("type", &iHVee, nil, nil, ks, &eJofC)
+var sxdhh = f("name", &i6xO3, nil, nil, ks, &exdhh)
+var scelH = s(&icelH, &mcelH, nil, kT, &ecelH)
+var sMgIP = f("accessPolicyDetail", &irVuz, &mrVuz, nil, kT, &eMgIP)
+var sYi5d = s(&iYi5d, nil, nil, kT, &eYi5d)
+var sSNyc = s(&iSNyc, &mSNyc, nil, kT, &eSNyc)
+var sHGZI = f("accountSettingsDetail", &inCt4, &mnCt4, nil, kT, &eHGZI)
+var sIg7c = s(&iIg7c, &mIg7c, nil, kT, &eIg7c)
+var sR9YK = f("id", &iqzvG, nil, nil, ks, &eR9YK)
+var sugax = f("indexName", &iv9iN, nil, nil, ks, &eugax)
+var soT7w = s(&ioT7w, &moT7w, nil, kT, &eoT7w)
+var sBE6O = f("indexSchema", &i2LEP, nil, nil, kd, &eBE6O)
+var siBN4 = s(&iiBN4, &miBN4, nil, kT, &eiBN4)
+var sS349 = f("collectionId", &iqzvG, nil, nil, ks, &eS349)
+var s1fbb = f("ingestionJobId", &iuf87, nil, nil, ks, &e1fbb)
+var s2I2N = s(&i2I2N, &m2I2N, nil, kT, &e2I2N)
+var sHOWj = f("ingestionJobDetail", &itmjA, &mtmjA, nil, kT, &eHOWj)
+var szKNV = s(&izKNV, &mzKNV, nil, kT, &ezKNV)
+var s7gdL = f("collectionId", &iqzvG, nil, nil, ks, &e7gdL)
+var s2RRE = f("ingestionStreamId", &iF3yc, nil, nil, ks, &e2RRE)
+var sLUeU = s(&iLUeU, &mLUeU, nil, kT, &eLUeU)
+var s4YuV = f("ingestionStreamDetail", &iBvsg, &mBvsg, nil, kT, &e4YuV)
+var svU4U = s(&ivU4U, nil, nil, kT, &evU4U)
+var shhF0 = s(&ihhF0, &mhhF0, nil, kT, &ehhF0)
+var s94gj = f("AccessPolicyStats", &ide8g, &mde8g, nil, kT, &e94gj)
+var svqNv = f("SecurityPolicyStats", &i8REh, &m8REh, nil, kT, &evqNv)
+var sO5SH = f("SecurityConfigStats", &iAuNg, &mAuNg, nil, kT, &eO5SH)
+var sNs9M = f("LifecyclePolicyStats", &iKZvV, &mKZvV, nil, kT, &eNs9M)
+var sdPGP = f("TotalPolicyCount", &pLong, nil, nil, kl, &edPGP)
+var sVkDH = s(&iVkDH, &mVkDH, nil, kT, &eVkDH)
+var syQo7 = f("id", &iCrVr, nil, nil, ks, &eyQo7)
+var sXdIV = s(&iXdIV, &mXdIV, nil, kT, &eXdIV)
+var s6nll = f("securityConfigDetail", &iKZeR, &mKZeR, nil, kT, &e6nll)
+var sxYB0 = s(&ixYB0, &mxYB0, nil, kT, &exYB0)
+var sh8oz = f("type", &iuljR, nil, nil, ks, &eh8oz)
+var sZm3Q = f("name", &i6xO3, nil, nil, ks, &eZm3Q)
+var szIin = s(&izIin, &mzIin, nil, kT, &ezIin)
+var sVsnJ = f("securityPolicyDetail", &iMTov, &mMTov, nil, kT, &eVsnJ)
+var sR5fS = s(&iR5fS, &mR5fS, nil, kT, &eR5fS)
+var s02L8 = f("type", &iHVee, nil, nil, ks, &e02L8)
+var s1689 = f("resource", &izSRN, &mzSRN, nil, kL, &e1689)
+var spT4L = f("nextToken", &pString, nil, nil, ks, &epT4L)
+var szcly = f("maxResults", &pInteger, nil, nil, ki, &ezcly)
+var se239 = s(&ie239, &me239, nil, kT, &ee239)
+var sYXhm = f("accessPolicySummaries", &iOs40, &mOs40, nil, kL, &eYXhm)
+var sendz = f("nextToken", &pString, nil, nil, ks, &eendz)
+var sGyCE = s(&iGyCE, &mGyCE, nil, kT, &eGyCE)
+var svHQK = f("nextToken", &pString, nil, nil, ks, &evHQK)
+var skCLh = f("maxResults", &pInteger, nil, nil, ki, &ekCLh)
+var sbkon = s(&ibkon, &mbkon, nil, kT, &ebkon)
+var sRptL = f("collectionGroupSummaries", &ixO9L, &mxO9L, nil, kL, &eRptL)
+var sQ2CX = f("nextToken", &pString, nil, nil, ks, &eQ2CX)
+var sHjfX = s(&iHjfX, &mHjfX, nil, kT, &eHjfX)
+var sWUWE = f("collectionFilters", &iA2jz, &mA2jz, nil, kT, &eWUWE)
+var sNWfc = f("nextToken", &pString, nil, nil, ks, &eNWfc)
+var sJhdh = f("maxResults", &pInteger, nil, nil, ki, &eJhdh)
+var sJnS4 = s(&iJnS4, &mJnS4, nil, kT, &eJnS4)
+var sbasl = f("collectionSummaries", &igXgZ, &mgXgZ, nil, kL, &ebasl)
+var sqeCD = f("nextToken", &pString, nil, nil, ks, &eqeCD)
+var seIeJ = s(&ieIeJ, &meIeJ, nil, kT, &eeIeJ)
+var smHQq = f("collectionId", &iqzvG, nil, nil, ks, &emHQq)
+var s6aw2 = f("nextToken", &pString, nil, nil, ks, &e6aw2)
+var s9JqZ = f("maxResults", &pInteger, nil, nil, ki, &e9JqZ)
+var sxJ2s = s(&ixJ2s, &mxJ2s, nil, kT, &exJ2s)
+var sd896 = f("ingestionJobSummaries", &ix1u5, &mx1u5, nil, kL, &ed896)
+var sQdIf = f("nextToken", &pString, nil, nil, ks, &eQdIf)
+var sKK6O = s(&iKK6O, &mKK6O, nil, kT, &eKK6O)
+var sSbAn = f("collectionId", &iqzvG, nil, nil, ks, &eSbAn)
+var sobeE = f("nextToken", &pString, nil, nil, ks, &eobeE)
+var sfohh = f("maxResults", &pInteger, nil, nil, ki, &efohh)
+var sHVaI = s(&iHVaI, &mHVaI, nil, kT, &eHVaI)
+var smWu9 = f("ingestionStreamSummaries", &i2LC7, &m2LC7, nil, kL, &emWu9)
+var sIoTC = f("nextToken", &pString, nil, nil, ks, &eIoTC)
+var sYPsa = s(&iYPsa, &mYPsa, nil, kT, &eYPsa)
+var sjpk8 = f("type", &ifgJu, nil, nil, ks, &ejpk8)
+var st82L = f("resources", &i9hR8, &m9hR8, nil, kL, &et82L)
+var svTmK = f("nextToken", &pString, nil, nil, ks, &evTmK)
+var sUcAD = f("maxResults", &pInteger, nil, nil, ki, &eUcAD)
+var sPy5d = s(&iPy5d, &mPy5d, nil, kT, &ePy5d)
+var sDS6j = f("lifecyclePolicySummaries", &ixPSa, &mxPSa, nil, kL, &eDS6j)
+var sjjEB = f("nextToken", &pString, nil, nil, ks, &ejjEB)
+var sk74V = s(&ik74V, &mk74V, nil, kT, &ek74V)
+var s5vgH = f("type", &iIkAd, nil, nil, ks, &e5vgH)
+var saerx = f("nextToken", &pString, nil, nil, ks, &eaerx)
+var ssQ3Z = f("maxResults", &pInteger, nil, nil, ki, &esQ3Z)
+var s0KRu = s(&i0KRu, &m0KRu, nil, kT, &e0KRu)
+var sDio5 = f("securityConfigSummaries", &iC2eJ, &mC2eJ, nil, kL, &eDio5)
+var s6xEd = f("nextToken", &pString, nil, nil, ks, &e6xEd)
+var s3juf = s(&i3juf, &m3juf, nil, kT, &e3juf)
+var shmNz = f("type", &iuljR, nil, nil, ks, &ehmNz)
+var sGQQr = f("resource", &izSRN, &mzSRN, nil, kL, &eGQQr)
+var sxcJP = f("nextToken", &pString, nil, nil, ks, &excJP)
+var sdlql = f("maxResults", &pInteger, nil, nil, ki, &edlql)
+var syUig = s(&iyUig, &myUig, nil, kT, &eyUig)
+var sYpHN = f("securityPolicySummaries", &ijjEM, &mjjEM, nil, kL, &eYpHN)
+var scwjc = f("nextToken", &pString, nil, nil, ks, &ecwjc)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kL, &eHWdi)
+var sOKsb = s(&iOKsb, &mOKsb, nil, kT, &eOKsb)
+var sxTQO = f("vpcEndpointFilters", &iUKZd, &mUKZd, nil, kT, &exTQO)
+var sJk8y = f("nextToken", &pString, nil, nil, ks, &eJk8y)
+var skpRK = f("maxResults", &pInteger, nil, nil, ki, &ekpRK)
+var sEQr3 = s(&iEQr3, &mEQr3, nil, kT, &eEQr3)
+var sY2Ay = f("vpcEndpointSummaries", &iz3Yl, &mz3Yl, nil, kL, &eY2Ay)
+var soasW = f("nextToken", &pString, nil, nil, ks, &eoasW)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spg53 = s(&ipg53, &mpg53, nil, kT, &epg53)
+var sc6gd = f("type", &iHVee, nil, nil, ks, &ec6gd)
+var sgevs = f("name", &i6xO3, nil, nil, ks, &egevs)
+var s5eQD = f("policyVersion", &iqyW2, nil, nil, ks, &e5eQD)
+var sTlQh = f("description", &iRw9t, nil, nil, ks, &eTlQh)
+var sHzzb = f("policy", &iYAeA, nil, nil, ks, &eHzzb)
+var spUIZ = f("clientToken", &iMQq9, nil, nil, ks, &epUIZ)
+var sUHym = s(&iUHym, &mUHym, nil, kT, &eUHym)
+var sOoSO = f("accessPolicyDetail", &irVuz, &mrVuz, nil, kT, &eOoSO)
+var sLzh3 = s(&iLzh3, &mLzh3, nil, kT, &eLzh3)
+var sBO5Z = f("capacityLimits", &iW5lR, &mW5lR, nil, kT, &eBO5Z)
+var sXhXD = s(&iXhXD, &mXhXD, nil, kT, &eXhXD)
+var sbcUE = f("accountSettingsDetail", &inCt4, &mnCt4, nil, kT, &ebcUE)
+var sIelz = s(&iIelz, &mIelz, nil, kT, &eIelz)
+var scmh0 = f("id", &ihYrY, nil, nil, ks, &ecmh0)
+var sl4lB = f("description", &pString, nil, nil, ks, &el4lB)
+var sAAVp = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &eAAVp)
+var smIQO = f("clientToken", &iMQq9, nil, nil, ks, &emIQO)
+var sR8t6 = s(&iR8t6, &mR8t6, nil, kT, &eR8t6)
+var sJFXp = f("updateCollectionGroupDetail", &ix0t2, &mx0t2, nil, kT, &eJFXp)
+var sF4NJ = s(&iF4NJ, &mF4NJ, nil, kT, &eF4NJ)
+var sqxTD = f("id", &iqzvG, nil, nil, ks, &eqxTD)
+var ssJpv = f("description", &pString, nil, nil, ks, &esJpv)
+var sJLrN = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &eJLrN)
+var sKKfi = f("deletionProtection", &iwx3y, nil, nil, ks, &eKKfi)
+var sgMrp = f("encryptionConfig", &i1Y4n, &m1Y4n, nil, kT, &egMrp)
+var sF7qm = f("clientToken", &iMQq9, nil, nil, ks, &eF7qm)
+var stX3x = s(&itX3x, &mtX3x, nil, kT, &etX3x)
+var sLAt1 = f("updateCollectionDetail", &ifjVt, &mfjVt, nil, kT, &eLAt1)
+var sd2sR = s(&id2sR, &md2sR, nil, kT, &ed2sR)
+var s294R = f("id", &iqzvG, nil, nil, ks, &e294R)
+var sN0ky = f("indexName", &iv9iN, nil, nil, ks, &eN0ky)
+var swYHB = f("indexSchema", &i2LEP, nil, nil, kd, &ewYHB)
+var sZ9WD = s(&iZ9WD, nil, nil, kT, &eZ9WD)
+var sCCtm = s(&iCCtm, &mCCtm, nil, kT, &eCCtm)
+var sZTxb = f("type", &ifgJu, nil, nil, ks, &eZTxb)
+var s3lpe = f("name", &i6xO3, nil, nil, ks, &e3lpe)
+var syfgx = f("policyVersion", &iqyW2, nil, nil, ks, &eyfgx)
+var s3Jwh = f("description", &iRw9t, nil, nil, ks, &e3Jwh)
+var sCEJX = f("policy", &iYAeA, nil, nil, ks, &eCEJX)
+var ss9RE = f("clientToken", &iMQq9, nil, nil, ks, &es9RE)
+var sdv1j = s(&idv1j, &mdv1j, nil, kT, &edv1j)
+var sjzk2 = f("lifecyclePolicyDetail", &itxKo, &mtxKo, nil, kT, &ejzk2)
+var sE1PV = s(&iE1PV, &mE1PV, nil, kT, &eE1PV)
+var smwsd = f("id", &iCrVr, nil, nil, ks, &emwsd)
+var sococ = f("configVersion", &iqyW2, nil, nil, ks, &eococ)
+var szb0b = f("description", &ig1Gq, nil, nil, ks, &ezb0b)
+var s1I5A = f("samlOptions", &i59Ba, &m59Ba, nil, kT, &e1I5A)
+var s1gv8 = f("iamIdentityCenterOptionsUpdates", &iuFzp, &muFzp, nil, kT, &e1gv8)
+var s2FaS = f("iamFederationOptions", &imKAa, &mmKAa, nil, kT, &e2FaS)
+var sTvFU = f("clientToken", &iMQq9, nil, nil, ks, &eTvFU)
+var sAtiY = s(&iAtiY, &mAtiY, nil, kT, &eAtiY)
+var ssvGF = f("securityConfigDetail", &iKZeR, &mKZeR, nil, kT, &esvGF)
+var s1uv4 = s(&i1uv4, &m1uv4, nil, kT, &e1uv4)
+var sMCLJ = f("type", &iuljR, nil, nil, ks, &eMCLJ)
+var sMm8o = f("name", &i6xO3, nil, nil, ks, &eMm8o)
+var stWCm = f("policyVersion", &iqyW2, nil, nil, ks, &etWCm)
+var sJhie = f("description", &iRw9t, nil, nil, ks, &eJhie)
+var sNMlT = f("policy", &iYAeA, nil, nil, ks, &eNMlT)
+var s5ayG = f("clientToken", &iMQq9, nil, nil, ks, &e5ayG)
+var sE5Gs = s(&iE5Gs, &mE5Gs, nil, kT, &eE5Gs)
+var s8EEV = f("securityPolicyDetail", &iMTov, &mMTov, nil, kT, &e8EEV)
+var sXecD = s(&iXecD, &mXecD, nil, kT, &eXecD)
+var s3kqg = f("id", &iFV0Q, nil, nil, ks, &e3kqg)
+var sB8ME = f("addSubnetIds", &iOzZV, &mOzZV, nil, kL, &eB8ME)
+var sJq6V = f("removeSubnetIds", &iOzZV, &mOzZV, nil, kL, &eJq6V)
+var s3l2B = f("addSecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e3l2B)
+var suEwr = f("removeSecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &euEwr)
+var sn8vL = f("clientToken", &iMQq9, nil, nil, ks, &en8vL)
+var sVbDq = s(&iVbDq, &mVbDq, nil, kT, &eVbDq)
+var s2hgU = f("UpdateVpcEndpointDetail", &i2EW6, &m2EW6, nil, kT, &e2hgU)
+
+var BatchGetCollection = &shy7J
+
+var BatchGetCollectionGroup = &sqr0D
+
+var BatchGetEffectiveLifecyclePolicy = &sFDhA
+
+var BatchGetLifecyclePolicy = &sW8xW
+
+var BatchGetVpcEndpoint = &sWD45
+
+var CancelIngestionJob = &sqyoT
+
+var CreateAccessPolicy = &s8jHK
+
+var CreateCollection = &ssuqx
+
+var CreateCollectionGroup = &snG7B
+
+var CreateIndex = &s9Wwg
+
+var CreateIngestionJob = &sBn6u
+
+var CreateIngestionStream = &s76St
+
+var CreateLifecyclePolicy = &sAMqP
+
+var CreateSecurityConfig = &sFqhJ
+
+var CreateSecurityPolicy = &sz8kU
+
+var CreateVpcEndpoint = &s7MPx
+
+var DeleteAccessPolicy = &svROr
+
+var DeleteCollection = &sS2SV
+
+var DeleteCollectionGroup = &sjaIZ
+
+var DeleteIndex = &scWTi
+
+var DeleteIngestionStream = &soh7M
+
+var DeleteLifecyclePolicy = &stbPW
+
+var DeleteSecurityConfig = &sRit7
+
+var DeleteSecurityPolicy = &sKw2l
+
+var DeleteVpcEndpoint = &sHqu7
+
+var GetAccessPolicy = &sEFQ1
+
+var GetAccountSettings = &s8p2r
+
+var GetIndex = &shCKr
+
+var GetIngestionJob = &szmnj
+
+var GetIngestionStream = &sr4nm
+
+var GetPoliciesStats = &selBi
+
+var GetSecurityConfig = &se04V
+
+var GetSecurityPolicy = &s1qbg
+
+var ListAccessPolicies = &slSGa
+
+var ListCollectionGroups = &sfIJx
+
+var ListCollections = &s2r5S
+
+var ListIngestionJobs = &sfp2l
+
+var ListIngestionStreams = &sJBMc
+
+var ListLifecyclePolicies = &sfyC2
+
+var ListSecurityConfigs = &ssne7
+
+var ListSecurityPolicies = &sqaqJ
+
+var ListTagsForResource = &sM9Sf
+
+var ListVpcEndpoints = &shmpS
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccessPolicy = &sYFoU
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateCollection = &sPwnU
+
+var UpdateCollectionGroup = &sWjFI
+
+var UpdateIndex = &s6j6D
+
+var UpdateLifecyclePolicy = &syLfA
+
+var UpdateSecurityConfig = &slaVT
+
+var UpdateSecurityPolicy = &sNT74
+
+var UpdateVpcEndpoint = &skpVu
+
+var _OpenSearchServerless = &sXwPu
+
+var AccessPolicyDetail = &srVuz
+var AccessPolicyDetail_type = &ssLlL
+var AccessPolicyDetail_name = &sfZCy
+var AccessPolicyDetail_policyVersion = &sIZOt
+var AccessPolicyDetail_description = &skI22
+var AccessPolicyDetail_policy = &sqvDu
+var AccessPolicyDetail_createdDate = &s8VPp
+var AccessPolicyDetail_lastModifiedDate = &sa8OC
+
+var AccessPolicyStats = &sde8g
+var AccessPolicyStats_DataPolicyCount = &srtFO
+
+var _AccessPolicySummaries = &sOs40
+var _AccessPolicySummaries_member = &sOY6X
+
+var AccessPolicySummary = &sIUqY
+var AccessPolicySummary_type = &sO8ji
+var AccessPolicySummary_name = &s1BCB
+var AccessPolicySummary_policyVersion = &srkJZ
+var AccessPolicySummary_description = &slYzU
+var AccessPolicySummary_createdDate = &sIywH
+var AccessPolicySummary_lastModifiedDate = &s1c8Y
+
+var _AccessPolicyType = &sHVee
+
+var AccountSettingsDetail = &snCt4
+var AccountSettingsDetail_capacityLimits = &s5PzQ
+
+var _Arn = &sc9eP
+
+var _AutoscalingStatus = &swaz7
+
+var _BucketOwnerAccountId = &sG4o4
+
+var CapacityDetails = &swtvX
+var CapacityDetails_capacityInOcu = &suBDE
+var CapacityDetails_autoscalingStatus = &s0tTD
+
+var CapacityLimits = &sW5lR
+var CapacityLimits_maxIndexingCapacityInOCU = &sROxg
+var CapacityLimits_maxSearchCapacityInOCU = &sMCjT
+
+var _ClientToken = &sMQq9
+
+var CollectionDetail = &sOmOu
+var CollectionDetail_id = &sMpAy
+var CollectionDetail_name = &sWMfT
+var CollectionDetail_status = &sh5Mr
+var CollectionDetail_type = &sarlp
+var CollectionDetail_description = &sEkWC
+var CollectionDetail_arn = &sjUTg
+var CollectionDetail_kmsKeyArn = &sAtlP
+var CollectionDetail_standbyReplicas = &stDgc
+var CollectionDetail_deletionProtection = &sahab
+var CollectionDetail_vectorOptions = &s2v4B
+var CollectionDetail_createdDate = &sjrIo
+var CollectionDetail_lastModifiedDate = &sjrh1
+var CollectionDetail_collectionEndpoint = &sggjx
+var CollectionDetail_dashboardEndpoint = &swGZC
+var CollectionDetail_fipsEndpoints = &sr29g
+var CollectionDetail_failureCode = &s8YTI
+var CollectionDetail_failureMessage = &sRlcc
+var CollectionDetail_collectionGroupName = &swwLB
+
+var _CollectionDetails = &sbe67
+var _CollectionDetails_member = &sGA8Z
+
+var CollectionErrorDetail = &sb2QP
+var CollectionErrorDetail_id = &s0nRW
+var CollectionErrorDetail_name = &sjCTs
+var CollectionErrorDetail_errorMessage = &srqBz
+var CollectionErrorDetail_errorCode = &sF3wt
+
+var _CollectionErrorDetails = &sEbsQ
+var _CollectionErrorDetails_member = &sxRnW
+
+var CollectionFilters = &sA2jz
+var CollectionFilters_name = &s6EVw
+var CollectionFilters_status = &sFJEp
+var CollectionFilters_collectionGroupName = &scyKC
+
+var CollectionGroupCapacityLimits = &siv5b
+var CollectionGroupCapacityLimits_maxIndexingCapacityInOCU = &sJYKR
+var CollectionGroupCapacityLimits_maxSearchCapacityInOCU = &sTmp8
+var CollectionGroupCapacityLimits_minIndexingCapacityInOCU = &sNSk2
+var CollectionGroupCapacityLimits_minSearchCapacityInOCU = &sAXiE
+
+var CollectionGroupDetail = &s7xwA
+var CollectionGroupDetail_id = &sAmrY
+var CollectionGroupDetail_arn = &spBkQ
+var CollectionGroupDetail_name = &sOXaC
+var CollectionGroupDetail_standbyReplicas = &siGIM
+var CollectionGroupDetail_description = &su4P5
+var CollectionGroupDetail_tags = &st3Xs
+var CollectionGroupDetail_createdDate = &sjWjE
+var CollectionGroupDetail_capacityLimits = &s6f9k
+var CollectionGroupDetail_currentCapacity = &saiyq
+var CollectionGroupDetail_numberOfCollections = &sD3Bl
+var CollectionGroupDetail_generation = &sGftr
+
+var _CollectionGroupDetails = &sBHuW
+var _CollectionGroupDetails_member = &sbkDS
+
+var CollectionGroupErrorDetail = &sw05g
+var CollectionGroupErrorDetail_id = &sVNEY
+var CollectionGroupErrorDetail_name = &sFqnJ
+var CollectionGroupErrorDetail_errorMessage = &s2Nxi
+var CollectionGroupErrorDetail_errorCode = &slhzf
+
+var _CollectionGroupErrorDetails = &sIGzN
+var _CollectionGroupErrorDetails_member = &sN1Xi
+
+var _CollectionGroupId = &shYrY
+
+var _CollectionGroupIds = &srTQk
+var _CollectionGroupIds_member = &sgWI4
+
+var _CollectionGroupMaxIndexingCapacityValue = &sa487
+
+var _CollectionGroupMaxSearchCapacityValue = &syOEX
+
+var _CollectionGroupMinIndexingCapacityValue = &ss1O2
+
+var _CollectionGroupMinSearchCapacityValue = &sDQxi
+
+var _CollectionGroupName = &snyBR
+
+var _CollectionGroupNames = &sDmZz
+var _CollectionGroupNames_member = &sofUQ
+
+var _CollectionGroupSummaries = &sxO9L
+var _CollectionGroupSummaries_member = &slW0h
+
+var CollectionGroupSummary = &sBWjY
+var CollectionGroupSummary_id = &sHC0i
+var CollectionGroupSummary_arn = &sO70n
+var CollectionGroupSummary_name = &sUGZW
+var CollectionGroupSummary_numberOfCollections = &sLHuO
+var CollectionGroupSummary_createdDate = &snP6O
+var CollectionGroupSummary_capacityLimits = &sIjBU
+var CollectionGroupSummary_generation = &sb7bh
+
+var _CollectionId = &sqzvG
+
+var _CollectionIds = &sOhlX
+var _CollectionIds_member = &seEIH
+
+var _CollectionName = &sTG4h
+
+var _CollectionNames = &s91bN
+var _CollectionNames_member = &sLfeE
+
+var _CollectionStatus = &sabVa
+
+var _CollectionSummaries = &sgXgZ
+var _CollectionSummaries_member = &sttZ7
+
+var CollectionSummary = &sBV2B
+var CollectionSummary_id = &sbwU4
+var CollectionSummary_name = &sco8n
+var CollectionSummary_status = &sRcDQ
+var CollectionSummary_arn = &s3sVf
+var CollectionSummary_kmsKeyArn = &sMzZa
+var CollectionSummary_collectionGroupName = &s9RQ3
+
+var _CollectionType = &s347o
+
+var _ConfigDescription = &sg1Gq
+
+var _ConfigName = &shIrv
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CreateCollectionDetail = &s66fv
+var CreateCollectionDetail_id = &sFq70
+var CreateCollectionDetail_name = &slRun
+var CreateCollectionDetail_status = &sVIOU
+var CreateCollectionDetail_type = &sRzMe
+var CreateCollectionDetail_description = &s2LLV
+var CreateCollectionDetail_arn = &styaj
+var CreateCollectionDetail_kmsKeyArn = &sY0h7
+var CreateCollectionDetail_standbyReplicas = &sk20w
+var CreateCollectionDetail_deletionProtection = &sChb0
+var CreateCollectionDetail_vectorOptions = &sww75
+var CreateCollectionDetail_createdDate = &sgJDX
+var CreateCollectionDetail_lastModifiedDate = &sG2eM
+var CreateCollectionDetail_collectionGroupName = &soUJe
+
+var CreateCollectionGroupDetail = &sfdVp
+var CreateCollectionGroupDetail_id = &sUJ6H
+var CreateCollectionGroupDetail_arn = &sojOF
+var CreateCollectionGroupDetail_name = &spo9b
+var CreateCollectionGroupDetail_standbyReplicas = &synO3
+var CreateCollectionGroupDetail_description = &sU208
+var CreateCollectionGroupDetail_tags = &sOQJr
+var CreateCollectionGroupDetail_createdDate = &swfyo
+var CreateCollectionGroupDetail_capacityLimits = &swekG
+var CreateCollectionGroupDetail_generation = &sck7H
+
+var CreateIamIdentityCenterConfigOptions = &s0tnI
+var CreateIamIdentityCenterConfigOptions_instanceArn = &sHfQt
+var CreateIamIdentityCenterConfigOptions_userAttribute = &sr9xB
+var CreateIamIdentityCenterConfigOptions_groupAttribute = &s8fw1
+
+var CreateVpcEndpointDetail = &sbfY3
+var CreateVpcEndpointDetail_id = &smgq9
+var CreateVpcEndpointDetail_name = &seAWY
+var CreateVpcEndpointDetail_status = &sHOOJ
+
+var CurrentCapacity = &sU4wZ
+var CurrentCapacity_search = &sLedi
+var CurrentCapacity_indexing = &s7V3p
+
+var DeleteCollectionDetail = &sbd51
+var DeleteCollectionDetail_id = &seK39
+var DeleteCollectionDetail_name = &sVubm
+var DeleteCollectionDetail_status = &szZHV
+var DeleteCollectionDetail_deletionProtection = &suJow
+
+var DeleteVpcEndpointDetail = &sx0KM
+var DeleteVpcEndpointDetail_id = &sRl67
+var DeleteVpcEndpointDetail_name = &sXiUg
+var DeleteVpcEndpointDetail_status = &s39ZD
+
+var _DeletionProtection = &swx3y
+
+var EffectiveLifecyclePolicyDetail = &swfuS
+var EffectiveLifecyclePolicyDetail_type = &stPvk
+var EffectiveLifecyclePolicyDetail_resource = &sWZWr
+var EffectiveLifecyclePolicyDetail_policyName = &sMiGg
+var EffectiveLifecyclePolicyDetail_resourceType = &sdyMH
+var EffectiveLifecyclePolicyDetail_retentionPeriod = &sCCHK
+var EffectiveLifecyclePolicyDetail_noMinRetentionPeriod = &sGoPY
+
+var _EffectiveLifecyclePolicyDetails = &sje7w
+var _EffectiveLifecyclePolicyDetails_member = &svG1u
+
+var EffectiveLifecyclePolicyErrorDetail = &s1QQv
+var EffectiveLifecyclePolicyErrorDetail_type = &sJfM9
+var EffectiveLifecyclePolicyErrorDetail_resource = &sJsso
+var EffectiveLifecyclePolicyErrorDetail_errorMessage = &sJLUs
+var EffectiveLifecyclePolicyErrorDetail_errorCode = &sexfh
+
+var _EffectiveLifecyclePolicyErrorDetails = &s84AR
+var _EffectiveLifecyclePolicyErrorDetails_member = &sCUdG
+
+var EncryptionConfig = &s1Y4n
+var EncryptionConfig_aWSOwnedKey = &sOC0b
+var EncryptionConfig_kmsKeyArn = &s7k3m
+
+var FipsEndpoints = &sRuuf
+var FipsEndpoints_collectionEndpoint = &sJTzA
+var FipsEndpoints_dashboardEndpoint = &sSfWI
+
+var IamFederationConfigOptions = &smKAa
+var IamFederationConfigOptions_groupAttribute = &sNMSw
+var IamFederationConfigOptions_userAttribute = &sZySi
+
+var _iamFederationGroupAttribute = &svPlw
+
+var _iamFederationUserAttribute = &sFGuI
+
+var _IamIdentityCenterApplicationArn = &sBe6N
+
+var IamIdentityCenterConfigOptions = &sSg7g
+var IamIdentityCenterConfigOptions_instanceArn = &spWLb
+var IamIdentityCenterConfigOptions_applicationArn = &sdMgw
+var IamIdentityCenterConfigOptions_applicationName = &sqrcj
+var IamIdentityCenterConfigOptions_applicationDescription = &soIMl
+var IamIdentityCenterConfigOptions_userAttribute = &slpvB
+var IamIdentityCenterConfigOptions_groupAttribute = &s6VnX
+
+var _IamIdentityCenterGroupAttribute = &sZ3tw
+
+var _IamIdentityCenterInstanceArn = &sOyHa
+
+var _IamIdentityCenterUserAttribute = &sn1iu
+
+var _IndexingCapacityValue = &s35H7
+
+var _IndexName = &sv9iN
+
+var _IndexSchema = &s2LEP
+
+var IngestionAlert = &s1yCp
+var IngestionAlert_code = &s3u8G
+var IngestionAlert_message = &smoq4
+
+var _IngestionAlertCode = &sE2KF
+
+var _IngestionAlerts = &s8skW
+var _IngestionAlerts_member = &sLfYM
+
+var _IngestionFailureCode = &sTv3Y
+
+var IngestionFailureReason = &sdDFo
+var IngestionFailureReason_code = &sR0xN
+var IngestionFailureReason_message = &sCL9E
+
+var _IngestionFailureReasons = &sog4x
+var _IngestionFailureReasons_member = &sJd6R
+
+var _IngestionIndexName = &sd6ng
+
+var IngestionJobDetail = &stmjA
+var IngestionJobDetail_ingestionJobId = &s4Dv9
+var IngestionJobDetail_arn = &s11dA
+var IngestionJobDetail_collectionId = &s90M8
+var IngestionJobDetail_ingestionJobName = &sHoVa
+var IngestionJobDetail_indexName = &swXLW
+var IngestionJobDetail_failureIndexName = &sBRWz
+var IngestionJobDetail_source = &sCQWJ
+var IngestionJobDetail_status = &sow2Q
+var IngestionJobDetail_state = &ssvCj
+var IngestionJobDetail_statistics = &soC8S
+var IngestionJobDetail_revision = &skFEK
+var IngestionJobDetail_createdAt = &soOsE
+var IngestionJobDetail_updatedAt = &s3eOZ
+var IngestionJobDetail_failureReasons = &szy3D
+var IngestionJobDetail_activeAlerts = &sX0nH
+
+var _IngestionJobId = &suf87
+
+var _IngestionJobName = &sQmtv
+
+var _IngestionJobResourceArn = &s31Wg
+
+var IngestionJobS3Source = &sAcEe
+var IngestionJobS3Source_bucket = &sWk6O
+var IngestionJobS3Source_bucketOwnerAccountId = &sbVE2
+var IngestionJobS3Source_keyPrefix = &sPsqL
+
+var IngestionJobSource = &syvwi
+var IngestionJobSource_s3 = &sTHPP
+
+var _IngestionJobStatus = &sDO90
+
+var _IngestionJobSummaries = &sx1u5
+var _IngestionJobSummaries_member = &sZAG5
+
+var IngestionJobSummary = &syYn1
+var IngestionJobSummary_ingestionJobId = &sNiML
+var IngestionJobSummary_arn = &sYACD
+var IngestionJobSummary_ingestionJobName = &szHfR
+var IngestionJobSummary_indexName = &srfuB
+var IngestionJobSummary_status = &sLa2P
+var IngestionJobSummary_createdAt = &sggPL
+var IngestionJobSummary_updatedAt = &slLoU
+
+var _IngestionState = &sGMpK
+
+var IngestionStatistics = &sm0Yk
+var IngestionStatistics_s3 = &srgkm
+
+var IngestionStreamDetail = &sBvsg
+var IngestionStreamDetail_ingestionStreamId = &sh7x8
+var IngestionStreamDetail_arn = &sMY8q
+var IngestionStreamDetail_collectionId = &snlkF
+var IngestionStreamDetail_ingestionStreamName = &sJHik
+var IngestionStreamDetail_indexName = &seusY
+var IngestionStreamDetail_failureIndexName = &sl3vd
+var IngestionStreamDetail_source = &s4BWH
+var IngestionStreamDetail_roleArn = &sWlvf
+var IngestionStreamDetail_status = &sL7Gw
+var IngestionStreamDetail_state = &svtu8
+var IngestionStreamDetail_statistics = &soZyy
+var IngestionStreamDetail_revision = &sa1HX
+var IngestionStreamDetail_createdAt = &sUZFv
+var IngestionStreamDetail_updatedAt = &sB9uU
+var IngestionStreamDetail_failureReasons = &sPE3z
+var IngestionStreamDetail_activeAlerts = &sQa9l
+
+var _IngestionStreamId = &sF3yc
+
+var _IngestionStreamName = &szgtR
+
+var _IngestionStreamResourceArn = &sWhd3
+
+var IngestionStreamS3Source = &sm9qb
+var IngestionStreamS3Source_sqsArn = &sEgGt
+var IngestionStreamS3Source_buckets = &sgWOk
+
+var IngestionStreamSource = &sNuJB
+var IngestionStreamSource_s3 = &sGQpJ
+
+var _IngestionStreamStatus = &szpre
+
+var _IngestionStreamSummaries = &s2LC7
+var _IngestionStreamSummaries_member = &s2Vvw
+
+var IngestionStreamSummary = &syaa9
+var IngestionStreamSummary_ingestionStreamId = &sR8IP
+var IngestionStreamSummary_arn = &sNTcG
+var IngestionStreamSummary_ingestionStreamName = &sXBjA
+var IngestionStreamSummary_indexName = &sGqPR
+var IngestionStreamSummary_status = &slLoT
+var IngestionStreamSummary_createdAt = &s3I1d
+var IngestionStreamSummary_updatedAt = &scho7
+
+var _InitialScan = &sIVMh
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LifecyclePolicyDetail = &stxKo
+var LifecyclePolicyDetail_type = &sUkkn
+var LifecyclePolicyDetail_name = &s9YcG
+var LifecyclePolicyDetail_policyVersion = &scKxD
+var LifecyclePolicyDetail_description = &sza0O
+var LifecyclePolicyDetail_policy = &s5WYd
+var LifecyclePolicyDetail_createdDate = &sJkoj
+var LifecyclePolicyDetail_lastModifiedDate = &sLsmF
+
+var _LifecyclePolicyDetails = &sWbm8
+var _LifecyclePolicyDetails_member = &sD2NG
+
+var LifecyclePolicyErrorDetail = &solGm
+var LifecyclePolicyErrorDetail_type = &s3RxD
+var LifecyclePolicyErrorDetail_name = &sc0ZN
+var LifecyclePolicyErrorDetail_errorMessage = &s774o
+var LifecyclePolicyErrorDetail_errorCode = &sfwB1
+
+var _LifecyclePolicyErrorDetails = &sZdaL
+var _LifecyclePolicyErrorDetails_member = &sbd9Q
+
+var LifecyclePolicyIdentifier = &stcQm
+var LifecyclePolicyIdentifier_type = &s7kng
+var LifecyclePolicyIdentifier_name = &s30oL
+
+var _LifecyclePolicyIdentifiers = &sjLBk
+var _LifecyclePolicyIdentifiers_member = &so7Le
+
+var LifecyclePolicyResourceIdentifier = &sbVRK
+var LifecyclePolicyResourceIdentifier_type = &sWTnW
+var LifecyclePolicyResourceIdentifier_resource = &sWU1F
+
+var _LifecyclePolicyResourceIdentifiers = &sdSGr
+var _LifecyclePolicyResourceIdentifiers_member = &sfTbX
+
+var LifecyclePolicyStats = &sKZvV
+var LifecyclePolicyStats_RetentionPolicyCount = &spnsr
+
+var _LifecyclePolicySummaries = &sxPSa
+var _LifecyclePolicySummaries_member = &sWk5d
+
+var LifecyclePolicySummary = &skbLk
+var LifecyclePolicySummary_type = &sWX4h
+var LifecyclePolicySummary_name = &sfEIu
+var LifecyclePolicySummary_policyVersion = &se6r6
+var LifecyclePolicySummary_description = &sIh28
+var LifecyclePolicySummary_createdDate = &sdfqc
+var LifecyclePolicySummary_lastModifiedDate = &shLjS
+
+var _LifecyclePolicyType = &sfgJu
+
+var _LifecycleResource = &sp5vm
+
+var _LifecycleResourceFilter = &s9hR8
+var _LifecycleResourceFilter_member = &sMU1e
+
+var OcuLimitExceededException = &spgqE
+var OcuLimitExceededException_message = &sZoVW
+
+var _openSearchServerlessEntityId = &s2dUg
+
+var _PolicyDescription = &sRw9t
+
+var _PolicyDocument = &sYAeA
+
+var _PolicyName = &s6xO3
+
+var _PolicyVersion = &sqyW2
+
+var _Resource = &syLCJ
+
+var _ResourceFilter = &szSRN
+var _ResourceFilter_member = &sUQ8d
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _ResourceType = &sgfo9
+
+var _RoleArn = &sRsV6
+
+var _S3BucketNameOrArn = &sLsjj
+
+var S3Statistics = &sc3x4
+var S3Statistics_objectsDiscovered = &s2ah5
+var S3Statistics_objectsIngested = &sYfh0
+var S3Statistics_objectsFailed = &sX3BO
+
+var SamlConfigOptions = &s59Ba
+var SamlConfigOptions_metadata = &sDVwW
+var SamlConfigOptions_userAttribute = &s4jSi
+var SamlConfigOptions_groupAttribute = &sr88x
+var SamlConfigOptions_openSearchServerlessEntityId = &syBGm
+var SamlConfigOptions_sessionTimeout = &sACoX
+
+var _samlGroupAttribute = &s39mb
+
+var _samlMetadata = &sOP58
+
+var _samlUserAttribute = &sMvaU
+
+var _SearchCapacityValue = &sbFKJ
+
+var SecurityConfigDetail = &sKZeR
+var SecurityConfigDetail_id = &sUR0x
+var SecurityConfigDetail_type = &sZi5n
+var SecurityConfigDetail_configVersion = &s1OZR
+var SecurityConfigDetail_description = &sPa5c
+var SecurityConfigDetail_samlOptions = &skiw9
+var SecurityConfigDetail_iamIdentityCenterOptions = &slXWa
+var SecurityConfigDetail_iamFederationOptions = &sDGCK
+var SecurityConfigDetail_createdDate = &s58ng
+var SecurityConfigDetail_lastModifiedDate = &smPxS
+
+var _SecurityConfigId = &sCrVr
+
+var SecurityConfigStats = &sAuNg
+var SecurityConfigStats_SamlConfigCount = &sE19A
+
+var _SecurityConfigSummaries = &sC2eJ
+var _SecurityConfigSummaries_member = &slTUJ
+
+var SecurityConfigSummary = &sL0xs
+var SecurityConfigSummary_id = &spHv1
+var SecurityConfigSummary_type = &scodu
+var SecurityConfigSummary_configVersion = &sbHvU
+var SecurityConfigSummary_description = &ssho0
+var SecurityConfigSummary_createdDate = &seWla
+var SecurityConfigSummary_lastModifiedDate = &s3n4Y
+
+var _SecurityConfigType = &sIkAd
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var SecurityPolicyDetail = &sMTov
+var SecurityPolicyDetail_type = &sAAo2
+var SecurityPolicyDetail_name = &soyhO
+var SecurityPolicyDetail_policyVersion = &s097y
+var SecurityPolicyDetail_description = &scWWN
+var SecurityPolicyDetail_policy = &stF7w
+var SecurityPolicyDetail_createdDate = &shfwW
+var SecurityPolicyDetail_lastModifiedDate = &s6jz7
+
+var SecurityPolicyStats = &s8REh
+var SecurityPolicyStats_EncryptionPolicyCount = &sQVFl
+var SecurityPolicyStats_NetworkPolicyCount = &sxyVs
+
+var _SecurityPolicySummaries = &sjjEM
+var _SecurityPolicySummaries_member = &sPpFr
+
+var SecurityPolicySummary = &s8Ozn
+var SecurityPolicySummary_type = &sHS7k
+var SecurityPolicySummary_name = &sNx9X
+var SecurityPolicySummary_policyVersion = &sJDAj
+var SecurityPolicySummary_description = &s8Ys1
+var SecurityPolicySummary_createdDate = &sV4wI
+var SecurityPolicySummary_lastModifiedDate = &s3Jle
+
+var _SecurityPolicyType = &suljR
+
+var _ServerlessGeneration = &sOumO
+
+var _ServerlessVectorAccelerationStatus = &sALju
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SqsArn = &s2NUE
+
+var _StandbyReplicas = &s2YjU
+
+var StreamBucketConfig = &szD0Z
+var StreamBucketConfig_bucket = &sFcGn
+var StreamBucketConfig_bucketOwnerAccountId = &smQgy
+var StreamBucketConfig_initialScan = &srcWx
+
+var _StreamBucketConfigs = &sXdeR
+var _StreamBucketConfigs_member = &sFmce
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var UpdateCollectionDetail = &sfjVt
+var UpdateCollectionDetail_id = &so40S
+var UpdateCollectionDetail_name = &su2zn
+var UpdateCollectionDetail_status = &sDAHk
+var UpdateCollectionDetail_type = &sVUeM
+var UpdateCollectionDetail_description = &st9fS
+var UpdateCollectionDetail_vectorOptions = &sG2I4
+var UpdateCollectionDetail_kmsKeyArn = &s5ino
+var UpdateCollectionDetail_arn = &sXNMb
+var UpdateCollectionDetail_createdDate = &sduHV
+var UpdateCollectionDetail_lastModifiedDate = &s4yom
+var UpdateCollectionDetail_deletionProtection = &sXHp6
+
+var UpdateCollectionGroupDetail = &sx0t2
+var UpdateCollectionGroupDetail_id = &s9VUA
+var UpdateCollectionGroupDetail_arn = &sD7Ie
+var UpdateCollectionGroupDetail_name = &s06s3
+var UpdateCollectionGroupDetail_description = &s2OM5
+var UpdateCollectionGroupDetail_capacityLimits = &s2Ihp
+var UpdateCollectionGroupDetail_createdDate = &sLouL
+var UpdateCollectionGroupDetail_lastModifiedDate = &sf1nF
+var UpdateCollectionGroupDetail_generation = &sgY4k
+
+var UpdateIamIdentityCenterConfigOptions = &suFzp
+var UpdateIamIdentityCenterConfigOptions_userAttribute = &snyys
+var UpdateIamIdentityCenterConfigOptions_groupAttribute = &sJPZQ
+
+var UpdateVpcEndpointDetail = &s2EW6
+var UpdateVpcEndpointDetail_id = &slobN
+var UpdateVpcEndpointDetail_name = &sMgZR
+var UpdateVpcEndpointDetail_status = &sOXOU
+var UpdateVpcEndpointDetail_subnetIds = &scctd
+var UpdateVpcEndpointDetail_securityGroupIds = &syelK
+var UpdateVpcEndpointDetail_lastModifiedDate = &s6X7E
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VectorOptions = &sWd4l
+var VectorOptions_ServerlessVectorAcceleration = &s3hLk
+
+var VpcEndpointDetail = &scsHU
+var VpcEndpointDetail_id = &srT0p
+var VpcEndpointDetail_name = &stijP
+var VpcEndpointDetail_vpcId = &scwCk
+var VpcEndpointDetail_subnetIds = &sl93W
+var VpcEndpointDetail_securityGroupIds = &saDiI
+var VpcEndpointDetail_status = &s1lFY
+var VpcEndpointDetail_createdDate = &sR4lL
+var VpcEndpointDetail_failureCode = &sC7Se
+var VpcEndpointDetail_failureMessage = &sTqPj
+
+var _VpcEndpointDetails = &sQEIw
+var _VpcEndpointDetails_member = &sPIcO
+
+var VpcEndpointErrorDetail = &s8q1R
+var VpcEndpointErrorDetail_id = &sej4r
+var VpcEndpointErrorDetail_errorMessage = &ssRkD
+var VpcEndpointErrorDetail_errorCode = &scTMs
+
+var _VpcEndpointErrorDetails = &s0dnX
+var _VpcEndpointErrorDetails_member = &s9hJ9
+
+var VpcEndpointFilters = &sUKZd
+var VpcEndpointFilters_status = &stxNc
+
+var _VpcEndpointId = &sFV0Q
+
+var _VpcEndpointIds = &stAtS
+var _VpcEndpointIds_member = &sVLSe
+
+var _VpcEndpointName = &sLrDx
+
+var _VpcEndpointStatus = &sL7Ol
+
+var _VpcEndpointSummaries = &sz3Yl
+var _VpcEndpointSummaries_member = &sLbP8
+
+var VpcEndpointSummary = &sMpG1
+var VpcEndpointSummary_id = &syBPa
+var VpcEndpointSummary_name = &saZd9
+var VpcEndpointSummary_status = &s01YK
+
+var _VpcId = &sbhaQ
+
+var BatchGetCollectionGroupRequest = &sEYX8
+var BatchGetCollectionGroupRequest_ids = &stabq
+var BatchGetCollectionGroupRequest_names = &sTkvA
+
+var BatchGetCollectionGroupResponse = &sHEvP
+var BatchGetCollectionGroupResponse_collectionGroupDetails = &sDodX
+var BatchGetCollectionGroupResponse_collectionGroupErrorDetails = &sp9tC
+
+var BatchGetCollectionRequest = &s3pcF
+var BatchGetCollectionRequest_ids = &sAIvr
+var BatchGetCollectionRequest_names = &sdB6V
+
+var BatchGetCollectionResponse = &su7Vr
+var BatchGetCollectionResponse_collectionDetails = &swBlA
+var BatchGetCollectionResponse_collectionErrorDetails = &sBsvx
+
+var BatchGetEffectiveLifecyclePolicyRequest = &sizXX
+var BatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers = &sdF6k
+
+var BatchGetEffectiveLifecyclePolicyResponse = &seUMR
+var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails = &s0Ao5
+var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails = &sNBvn
+
+var BatchGetLifecyclePolicyRequest = &sCMbb
+var BatchGetLifecyclePolicyRequest_identifiers = &sxMuT
+
+var BatchGetLifecyclePolicyResponse = &s28PP
+var BatchGetLifecyclePolicyResponse_lifecyclePolicyDetails = &sajio
+var BatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails = &s2m75
+
+var BatchGetVpcEndpointRequest = &sdeyo
+var BatchGetVpcEndpointRequest_ids = &sqNdi
+
+var BatchGetVpcEndpointResponse = &sCF2K
+var BatchGetVpcEndpointResponse_vpcEndpointDetails = &shaZK
+var BatchGetVpcEndpointResponse_vpcEndpointErrorDetails = &skXSe
+
+var CancelIngestionJobRequest = &sfLaj
+var CancelIngestionJobRequest_collectionId = &sAVw1
+var CancelIngestionJobRequest_ingestionJobId = &s31cA
+var CancelIngestionJobRequest_clientToken = &sRMZT
+
+var CancelIngestionJobResponse = &sjCwr
+var CancelIngestionJobResponse_ingestionJobId = &s6uYD
+var CancelIngestionJobResponse_collectionId = &sBw5a
+var CancelIngestionJobResponse_ingestionJobName = &st3he
+var CancelIngestionJobResponse_status = &sPNQ8
+
+var CreateAccessPolicyRequest = &s1mtL
+var CreateAccessPolicyRequest_type = &spAbb
+var CreateAccessPolicyRequest_name = &sjcnW
+var CreateAccessPolicyRequest_description = &sLG1C
+var CreateAccessPolicyRequest_policy = &siibx
+var CreateAccessPolicyRequest_clientToken = &snfcq
+
+var CreateAccessPolicyResponse = &sSd6P
+var CreateAccessPolicyResponse_accessPolicyDetail = &sQpkK
+
+var CreateCollectionGroupRequest = &sYu7A
+var CreateCollectionGroupRequest_name = &sECYm
+var CreateCollectionGroupRequest_standbyReplicas = &sJ1fE
+var CreateCollectionGroupRequest_description = &sHbkS
+var CreateCollectionGroupRequest_tags = &sO7Dj
+var CreateCollectionGroupRequest_capacityLimits = &s6CdQ
+var CreateCollectionGroupRequest_generation = &s9z0L
+var CreateCollectionGroupRequest_clientToken = &sFXYo
+
+var CreateCollectionGroupResponse = &sy8LC
+var CreateCollectionGroupResponse_createCollectionGroupDetail = &sqrt2
+
+var CreateCollectionRequest = &sChal
+var CreateCollectionRequest_name = &sVx0E
+var CreateCollectionRequest_type = &sOlpk
+var CreateCollectionRequest_description = &sNrbr
+var CreateCollectionRequest_tags = &sbt8J
+var CreateCollectionRequest_standbyReplicas = &sMcoy
+var CreateCollectionRequest_vectorOptions = &snl47
+var CreateCollectionRequest_collectionGroupName = &sG7Yp
+var CreateCollectionRequest_encryptionConfig = &sw3tp
+var CreateCollectionRequest_deletionProtection = &sESpJ
+var CreateCollectionRequest_clientToken = &sEZdZ
+
+var CreateCollectionResponse = &seHgs
+var CreateCollectionResponse_createCollectionDetail = &s2KBd
+
+var CreateIndexRequest = &stwiM
+var CreateIndexRequest_id = &s7m39
+var CreateIndexRequest_indexName = &s112p
+var CreateIndexRequest_indexSchema = &sHlxp
+
+var CreateIndexResponse = &sePCL
+
+var CreateIngestionJobRequest = &sL60C
+var CreateIngestionJobRequest_collectionId = &sqtQh
+var CreateIngestionJobRequest_ingestionJobName = &sMCI0
+var CreateIngestionJobRequest_indexName = &sd8OC
+var CreateIngestionJobRequest_failureIndexName = &slVui
+var CreateIngestionJobRequest_source = &s1nPc
+var CreateIngestionJobRequest_tags = &sH4PY
+var CreateIngestionJobRequest_clientToken = &s1UXL
+
+var CreateIngestionJobResponse = &sKlh4
+var CreateIngestionJobResponse_ingestionJobDetail = &sJS99
+
+var CreateIngestionStreamRequest = &sNwyG
+var CreateIngestionStreamRequest_collectionId = &s36Q6
+var CreateIngestionStreamRequest_ingestionStreamName = &sXbIX
+var CreateIngestionStreamRequest_indexName = &sfwFj
+var CreateIngestionStreamRequest_failureIndexName = &sKGvl
+var CreateIngestionStreamRequest_source = &sU7Qx
+var CreateIngestionStreamRequest_roleArn = &sjlhu
+var CreateIngestionStreamRequest_tags = &s1tM1
+var CreateIngestionStreamRequest_clientToken = &s9bFl
+
+var CreateIngestionStreamResponse = &s8Bnr
+var CreateIngestionStreamResponse_ingestionStreamDetail = &sbHHh
+
+var CreateLifecyclePolicyRequest = &sBlS0
+var CreateLifecyclePolicyRequest_type = &sPPa5
+var CreateLifecyclePolicyRequest_name = &sA6dr
+var CreateLifecyclePolicyRequest_description = &seBiZ
+var CreateLifecyclePolicyRequest_policy = &stevC
+var CreateLifecyclePolicyRequest_clientToken = &s7WkR
+
+var CreateLifecyclePolicyResponse = &sZZCK
+var CreateLifecyclePolicyResponse_lifecyclePolicyDetail = &sT1rV
+
+var CreateSecurityConfigRequest = &sDzfX
+var CreateSecurityConfigRequest_type = &sHoX2
+var CreateSecurityConfigRequest_name = &s1qZl
+var CreateSecurityConfigRequest_description = &svWUi
+var CreateSecurityConfigRequest_samlOptions = &st7nI
+var CreateSecurityConfigRequest_iamIdentityCenterOptions = &s3clN
+var CreateSecurityConfigRequest_iamFederationOptions = &sZK52
+var CreateSecurityConfigRequest_clientToken = &sCPlm
+
+var CreateSecurityConfigResponse = &s0Q3m
+var CreateSecurityConfigResponse_securityConfigDetail = &sPbVB
+
+var CreateSecurityPolicyRequest = &sMDK4
+var CreateSecurityPolicyRequest_type = &srvtW
+var CreateSecurityPolicyRequest_name = &saDRP
+var CreateSecurityPolicyRequest_description = &sgVun
+var CreateSecurityPolicyRequest_policy = &sJ3Sk
+var CreateSecurityPolicyRequest_clientToken = &s27YY
+
+var CreateSecurityPolicyResponse = &su5K7
+var CreateSecurityPolicyResponse_securityPolicyDetail = &sZvcH
+
+var CreateVpcEndpointRequest = &sdFjv
+var CreateVpcEndpointRequest_name = &sndrf
+var CreateVpcEndpointRequest_vpcId = &smp1H
+var CreateVpcEndpointRequest_subnetIds = &sO2Ox
+var CreateVpcEndpointRequest_securityGroupIds = &sQVBD
+var CreateVpcEndpointRequest_clientToken = &sYygs
+
+var CreateVpcEndpointResponse = &s0mp6
+var CreateVpcEndpointResponse_createVpcEndpointDetail = &sjycc
+
+var DeleteAccessPolicyRequest = &s371n
+var DeleteAccessPolicyRequest_type = &sHbSp
+var DeleteAccessPolicyRequest_name = &sEfME
+var DeleteAccessPolicyRequest_clientToken = &sVCAH
+
+var DeleteAccessPolicyResponse = &sj4Lv
+
+var DeleteCollectionGroupRequest = &sme6t
+var DeleteCollectionGroupRequest_id = &syWwP
+var DeleteCollectionGroupRequest_clientToken = &sOGWg
+
+var DeleteCollectionGroupResponse = &sY5nc
+
+var DeleteCollectionRequest = &sJdLx
+var DeleteCollectionRequest_id = &sJgWQ
+var DeleteCollectionRequest_clientToken = &sLCeI
+
+var DeleteCollectionResponse = &snqc1
+var DeleteCollectionResponse_deleteCollectionDetail = &s2Evu
+
+var DeleteIndexRequest = &s2mF4
+var DeleteIndexRequest_id = &sCQDw
+var DeleteIndexRequest_indexName = &s8W9O
+
+var DeleteIndexResponse = &sgbjW
+
+var DeleteIngestionStreamRequest = &sx2dR
+var DeleteIngestionStreamRequest_collectionId = &s0EhC
+var DeleteIngestionStreamRequest_ingestionStreamId = &stRyM
+var DeleteIngestionStreamRequest_clientToken = &sIKDx
+
+var DeleteIngestionStreamResponse = &sXiUE
+var DeleteIngestionStreamResponse_ingestionStreamId = &sCmyy
+var DeleteIngestionStreamResponse_collectionId = &s7oAh
+var DeleteIngestionStreamResponse_ingestionStreamName = &sSZxJ
+var DeleteIngestionStreamResponse_status = &s9HTA
+
+var DeleteLifecyclePolicyRequest = &sODyc
+var DeleteLifecyclePolicyRequest_type = &sRald
+var DeleteLifecyclePolicyRequest_name = &sMSph
+var DeleteLifecyclePolicyRequest_clientToken = &s0r1p
+
+var DeleteLifecyclePolicyResponse = &s6mO0
+
+var DeleteSecurityConfigRequest = &sppgH
+var DeleteSecurityConfigRequest_id = &smDbn
+var DeleteSecurityConfigRequest_clientToken = &sp97d
+
+var DeleteSecurityConfigResponse = &su0Do
+
+var DeleteSecurityPolicyRequest = &szFeT
+var DeleteSecurityPolicyRequest_type = &sp20P
+var DeleteSecurityPolicyRequest_name = &sRTwK
+var DeleteSecurityPolicyRequest_clientToken = &sodBc
+
+var DeleteSecurityPolicyResponse = &sE86t
+
+var DeleteVpcEndpointRequest = &sjKeF
+var DeleteVpcEndpointRequest_id = &sWFyp
+var DeleteVpcEndpointRequest_clientToken = &scB40
+
+var DeleteVpcEndpointResponse = &sOKtQ
+var DeleteVpcEndpointResponse_deleteVpcEndpointDetail = &skPBW
+
+var GetAccessPolicyRequest = &sGnxC
+var GetAccessPolicyRequest_type = &sJofC
+var GetAccessPolicyRequest_name = &sxdhh
+
+var GetAccessPolicyResponse = &scelH
+var GetAccessPolicyResponse_accessPolicyDetail = &sMgIP
+
+var GetAccountSettingsRequest = &sYi5d
+
+var GetAccountSettingsResponse = &sSNyc
+var GetAccountSettingsResponse_accountSettingsDetail = &sHGZI
+
+var GetIndexRequest = &sIg7c
+var GetIndexRequest_id = &sR9YK
+var GetIndexRequest_indexName = &sugax
+
+var GetIndexResponse = &soT7w
+var GetIndexResponse_indexSchema = &sBE6O
+
+var GetIngestionJobRequest = &siBN4
+var GetIngestionJobRequest_collectionId = &sS349
+var GetIngestionJobRequest_ingestionJobId = &s1fbb
+
+var GetIngestionJobResponse = &s2I2N
+var GetIngestionJobResponse_ingestionJobDetail = &sHOWj
+
+var GetIngestionStreamRequest = &szKNV
+var GetIngestionStreamRequest_collectionId = &s7gdL
+var GetIngestionStreamRequest_ingestionStreamId = &s2RRE
+
+var GetIngestionStreamResponse = &sLUeU
+var GetIngestionStreamResponse_ingestionStreamDetail = &s4YuV
+
+var GetPoliciesStatsRequest = &svU4U
+
+var GetPoliciesStatsResponse = &shhF0
+var GetPoliciesStatsResponse_AccessPolicyStats = &s94gj
+var GetPoliciesStatsResponse_SecurityPolicyStats = &svqNv
+var GetPoliciesStatsResponse_SecurityConfigStats = &sO5SH
+var GetPoliciesStatsResponse_LifecyclePolicyStats = &sNs9M
+var GetPoliciesStatsResponse_TotalPolicyCount = &sdPGP
+
+var GetSecurityConfigRequest = &sVkDH
+var GetSecurityConfigRequest_id = &syQo7
+
+var GetSecurityConfigResponse = &sXdIV
+var GetSecurityConfigResponse_securityConfigDetail = &s6nll
+
+var GetSecurityPolicyRequest = &sxYB0
+var GetSecurityPolicyRequest_type = &sh8oz
+var GetSecurityPolicyRequest_name = &sZm3Q
+
+var GetSecurityPolicyResponse = &szIin
+var GetSecurityPolicyResponse_securityPolicyDetail = &sVsnJ
+
+var ListAccessPoliciesRequest = &sR5fS
+var ListAccessPoliciesRequest_type = &s02L8
+var ListAccessPoliciesRequest_resource = &s1689
+var ListAccessPoliciesRequest_nextToken = &spT4L
+var ListAccessPoliciesRequest_maxResults = &szcly
+
+var ListAccessPoliciesResponse = &se239
+var ListAccessPoliciesResponse_accessPolicySummaries = &sYXhm
+var ListAccessPoliciesResponse_nextToken = &sendz
+
+var ListCollectionGroupsRequest = &sGyCE
+var ListCollectionGroupsRequest_nextToken = &svHQK
+var ListCollectionGroupsRequest_maxResults = &skCLh
+
+var ListCollectionGroupsResponse = &sbkon
+var ListCollectionGroupsResponse_collectionGroupSummaries = &sRptL
+var ListCollectionGroupsResponse_nextToken = &sQ2CX
+
+var ListCollectionsRequest = &sHjfX
+var ListCollectionsRequest_collectionFilters = &sWUWE
+var ListCollectionsRequest_nextToken = &sNWfc
+var ListCollectionsRequest_maxResults = &sJhdh
+
+var ListCollectionsResponse = &sJnS4
+var ListCollectionsResponse_collectionSummaries = &sbasl
+var ListCollectionsResponse_nextToken = &sqeCD
+
+var ListIngestionJobsRequest = &seIeJ
+var ListIngestionJobsRequest_collectionId = &smHQq
+var ListIngestionJobsRequest_nextToken = &s6aw2
+var ListIngestionJobsRequest_maxResults = &s9JqZ
+
+var ListIngestionJobsResponse = &sxJ2s
+var ListIngestionJobsResponse_ingestionJobSummaries = &sd896
+var ListIngestionJobsResponse_nextToken = &sQdIf
+
+var ListIngestionStreamsRequest = &sKK6O
+var ListIngestionStreamsRequest_collectionId = &sSbAn
+var ListIngestionStreamsRequest_nextToken = &sobeE
+var ListIngestionStreamsRequest_maxResults = &sfohh
+
+var ListIngestionStreamsResponse = &sHVaI
+var ListIngestionStreamsResponse_ingestionStreamSummaries = &smWu9
+var ListIngestionStreamsResponse_nextToken = &sIoTC
+
+var ListLifecyclePoliciesRequest = &sYPsa
+var ListLifecyclePoliciesRequest_type = &sjpk8
+var ListLifecyclePoliciesRequest_resources = &st82L
+var ListLifecyclePoliciesRequest_nextToken = &svTmK
+var ListLifecyclePoliciesRequest_maxResults = &sUcAD
+
+var ListLifecyclePoliciesResponse = &sPy5d
+var ListLifecyclePoliciesResponse_lifecyclePolicySummaries = &sDS6j
+var ListLifecyclePoliciesResponse_nextToken = &sjjEB
+
+var ListSecurityConfigsRequest = &sk74V
+var ListSecurityConfigsRequest_type = &s5vgH
+var ListSecurityConfigsRequest_nextToken = &saerx
+var ListSecurityConfigsRequest_maxResults = &ssQ3Z
+
+var ListSecurityConfigsResponse = &s0KRu
+var ListSecurityConfigsResponse_securityConfigSummaries = &sDio5
+var ListSecurityConfigsResponse_nextToken = &s6xEd
+
+var ListSecurityPoliciesRequest = &s3juf
+var ListSecurityPoliciesRequest_type = &shmNz
+var ListSecurityPoliciesRequest_resource = &sGQQr
+var ListSecurityPoliciesRequest_nextToken = &sxcJP
+var ListSecurityPoliciesRequest_maxResults = &sdlql
+
+var ListSecurityPoliciesResponse = &syUig
+var ListSecurityPoliciesResponse_securityPolicySummaries = &sYpHN
+var ListSecurityPoliciesResponse_nextToken = &scwjc
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListVpcEndpointsRequest = &sOKsb
+var ListVpcEndpointsRequest_vpcEndpointFilters = &sxTQO
+var ListVpcEndpointsRequest_nextToken = &sJk8y
+var ListVpcEndpointsRequest_maxResults = &skpRK
+
+var ListVpcEndpointsResponse = &sEQr3
+var ListVpcEndpointsResponse_vpcEndpointSummaries = &sY2Ay
+var ListVpcEndpointsResponse_nextToken = &soasW
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAccessPolicyRequest = &spg53
+var UpdateAccessPolicyRequest_type = &sc6gd
+var UpdateAccessPolicyRequest_name = &sgevs
+var UpdateAccessPolicyRequest_policyVersion = &s5eQD
+var UpdateAccessPolicyRequest_description = &sTlQh
+var UpdateAccessPolicyRequest_policy = &sHzzb
+var UpdateAccessPolicyRequest_clientToken = &spUIZ
+
+var UpdateAccessPolicyResponse = &sUHym
+var UpdateAccessPolicyResponse_accessPolicyDetail = &sOoSO
+
+var UpdateAccountSettingsRequest = &sLzh3
+var UpdateAccountSettingsRequest_capacityLimits = &sBO5Z
+
+var UpdateAccountSettingsResponse = &sXhXD
+var UpdateAccountSettingsResponse_accountSettingsDetail = &sbcUE
+
+var UpdateCollectionGroupRequest = &sIelz
+var UpdateCollectionGroupRequest_id = &scmh0
+var UpdateCollectionGroupRequest_description = &sl4lB
+var UpdateCollectionGroupRequest_capacityLimits = &sAAVp
+var UpdateCollectionGroupRequest_clientToken = &smIQO
+
+var UpdateCollectionGroupResponse = &sR8t6
+var UpdateCollectionGroupResponse_updateCollectionGroupDetail = &sJFXp
+
+var UpdateCollectionRequest = &sF4NJ
+var UpdateCollectionRequest_id = &sqxTD
+var UpdateCollectionRequest_description = &ssJpv
+var UpdateCollectionRequest_vectorOptions = &sJLrN
+var UpdateCollectionRequest_deletionProtection = &sKKfi
+var UpdateCollectionRequest_encryptionConfig = &sgMrp
+var UpdateCollectionRequest_clientToken = &sF7qm
+
+var UpdateCollectionResponse = &stX3x
+var UpdateCollectionResponse_updateCollectionDetail = &sLAt1
+
+var UpdateIndexRequest = &sd2sR
+var UpdateIndexRequest_id = &s294R
+var UpdateIndexRequest_indexName = &sN0ky
+var UpdateIndexRequest_indexSchema = &swYHB
+
+var UpdateIndexResponse = &sZ9WD
+
+var UpdateLifecyclePolicyRequest = &sCCtm
+var UpdateLifecyclePolicyRequest_type = &sZTxb
+var UpdateLifecyclePolicyRequest_name = &s3lpe
+var UpdateLifecyclePolicyRequest_policyVersion = &syfgx
+var UpdateLifecyclePolicyRequest_description = &s3Jwh
+var UpdateLifecyclePolicyRequest_policy = &sCEJX
+var UpdateLifecyclePolicyRequest_clientToken = &ss9RE
+
+var UpdateLifecyclePolicyResponse = &sdv1j
+var UpdateLifecyclePolicyResponse_lifecyclePolicyDetail = &sjzk2
+
+var UpdateSecurityConfigRequest = &sE1PV
+var UpdateSecurityConfigRequest_id = &smwsd
+var UpdateSecurityConfigRequest_configVersion = &sococ
+var UpdateSecurityConfigRequest_description = &szb0b
+var UpdateSecurityConfigRequest_samlOptions = &s1I5A
+var UpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates = &s1gv8
+var UpdateSecurityConfigRequest_iamFederationOptions = &s2FaS
+var UpdateSecurityConfigRequest_clientToken = &sTvFU
+
+var UpdateSecurityConfigResponse = &sAtiY
+var UpdateSecurityConfigResponse_securityConfigDetail = &ssvGF
+
+var UpdateSecurityPolicyRequest = &s1uv4
+var UpdateSecurityPolicyRequest_type = &sMCLJ
+var UpdateSecurityPolicyRequest_name = &sMm8o
+var UpdateSecurityPolicyRequest_policyVersion = &stWCm
+var UpdateSecurityPolicyRequest_description = &sJhie
+var UpdateSecurityPolicyRequest_policy = &sNMlT
+var UpdateSecurityPolicyRequest_clientToken = &s5ayG
+
+var UpdateSecurityPolicyResponse = &sE5Gs
+var UpdateSecurityPolicyResponse_securityPolicyDetail = &s8EEV
+
+var UpdateVpcEndpointRequest = &sXecD
+var UpdateVpcEndpointRequest_id = &s3kqg
+var UpdateVpcEndpointRequest_addSubnetIds = &sB8ME
+var UpdateVpcEndpointRequest_removeSubnetIds = &sJq6V
+var UpdateVpcEndpointRequest_addSecurityGroupIds = &s3l2B
+var UpdateVpcEndpointRequest_removeSecurityGroupIds = &suEwr
+var UpdateVpcEndpointRequest_clientToken = &sn8vL
+
+var UpdateVpcEndpointResponse = &sVbDq
+var UpdateVpcEndpointResponse_UpdateVpcEndpointDetail = &s2hgU
+
+var OpenSearchServerless = &smithy.ServiceSchema{Schema: &sXwPu, Version: "2021-11-01"}

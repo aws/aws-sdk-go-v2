@@ -7,1223 +7,1051 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelPracticeRun                                                smithy.SchemaExtensions
-	eCancelZonalShift                                                 smithy.SchemaExtensions
-	eCreatePracticeRunConfiguration                                   smithy.SchemaExtensions
-	eDeletePracticeRunConfiguration                                   smithy.SchemaExtensions
-	eGetAutoshiftObserverNotificationStatus                           smithy.SchemaExtensions
-	eGetManagedResource                                               smithy.SchemaExtensions
-	eListAutoshifts                                                   smithy.SchemaExtensions
-	eListManagedResources                                             smithy.SchemaExtensions
-	eListZonalShifts                                                  smithy.SchemaExtensions
-	eStartPracticeRun                                                 smithy.SchemaExtensions
-	eStartZonalShift                                                  smithy.SchemaExtensions
-	eUpdateAutoshiftObserverNotificationStatus                        smithy.SchemaExtensions
-	eUpdatePracticeRunConfiguration                                   smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfiguration                                smithy.SchemaExtensions
-	eUpdateZonalShift                                                 smithy.SchemaExtensions
-	e_PercDataPlane                                                   smithy.SchemaExtensions
-	eAccessDeniedException                                            smithy.SchemaExtensions
-	eAccessDeniedException_message                                    smithy.SchemaExtensions
-	e_AllowedWindow                                                   smithy.SchemaExtensions
-	e_AllowedWindows                                                  smithy.SchemaExtensions
-	e_AllowedWindows_member                                           smithy.SchemaExtensions
-	eAppliedStatus                                                    smithy.SchemaExtensions
-	eAppliedStatus_APPLIED                                            smithy.SchemaExtensions
-	eAppliedStatus_NOT_APPLIED                                        smithy.SchemaExtensions
-	e_AppliedWeights                                                  smithy.SchemaExtensions
-	e_AppliedWeights_key                                              smithy.SchemaExtensions
-	e_AppliedWeights_value                                            smithy.SchemaExtensions
-	eAutoshiftAppliedStatus                                           smithy.SchemaExtensions
-	eAutoshiftAppliedStatus_APPLIED                                   smithy.SchemaExtensions
-	eAutoshiftAppliedStatus_NOT_APPLIED                               smithy.SchemaExtensions
-	eAutoshiftExecutionStatus                                         smithy.SchemaExtensions
-	eAutoshiftExecutionStatus_ACTIVE                                  smithy.SchemaExtensions
-	eAutoshiftExecutionStatus_COMPLETED                               smithy.SchemaExtensions
-	eAutoshiftInResource                                              smithy.SchemaExtensions
-	eAutoshiftInResource_appliedStatus                                smithy.SchemaExtensions
-	eAutoshiftInResource_awayFrom                                     smithy.SchemaExtensions
-	eAutoshiftInResource_startTime                                    smithy.SchemaExtensions
-	eAutoshiftObserverNotificationStatus                              smithy.SchemaExtensions
-	eAutoshiftObserverNotificationStatus_ENABLED                      smithy.SchemaExtensions
-	eAutoshiftObserverNotificationStatus_DISABLED                     smithy.SchemaExtensions
-	e_AutoshiftsInResource                                            smithy.SchemaExtensions
-	e_AutoshiftsInResource_member                                     smithy.SchemaExtensions
-	e_AutoshiftSummaries                                              smithy.SchemaExtensions
-	e_AutoshiftSummaries_member                                       smithy.SchemaExtensions
-	eAutoshiftSummary                                                 smithy.SchemaExtensions
-	eAutoshiftSummary_awayFrom                                        smithy.SchemaExtensions
-	eAutoshiftSummary_endTime                                         smithy.SchemaExtensions
-	eAutoshiftSummary_startTime                                       smithy.SchemaExtensions
-	eAutoshiftSummary_status                                          smithy.SchemaExtensions
-	e_AvailabilityZone                                                smithy.SchemaExtensions
-	e_AvailabilityZones                                               smithy.SchemaExtensions
-	e_AvailabilityZones_member                                        smithy.SchemaExtensions
-	e_BlockedDate                                                     smithy.SchemaExtensions
-	e_BlockedDates                                                    smithy.SchemaExtensions
-	e_BlockedDates_member                                             smithy.SchemaExtensions
-	e_BlockedWindow                                                   smithy.SchemaExtensions
-	e_BlockedWindows                                                  smithy.SchemaExtensions
-	e_BlockedWindows_member                                           smithy.SchemaExtensions
-	e_BlockingAlarms                                                  smithy.SchemaExtensions
-	e_BlockingAlarms_member                                           smithy.SchemaExtensions
-	eConflictException                                                smithy.SchemaExtensions
-	eConflictException_message                                        smithy.SchemaExtensions
-	eConflictException_reason                                         smithy.SchemaExtensions
-	eConflictException_zonalShiftId                                   smithy.SchemaExtensions
-	eConflictExceptionReason                                          smithy.SchemaExtensions
-	eConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS               smithy.SchemaExtensions
-	eConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE            smithy.SchemaExtensions
-	eConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT       smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS    smithy.SchemaExtensions
-	eConflictExceptionReason_AUTOSHIFT_ENABLED                        smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST    smithy.SchemaExtensions
-	eConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE                   smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED              smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED             smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES                smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS              smithy.SchemaExtensions
-	eConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS         smithy.SchemaExtensions
-	eControlCondition                                                 smithy.SchemaExtensions
-	eControlCondition_type                                            smithy.SchemaExtensions
-	eControlCondition_alarmIdentifier                                 smithy.SchemaExtensions
-	eControlConditionType                                             smithy.SchemaExtensions
-	eControlConditionType_CLOUDWATCH                                  smithy.SchemaExtensions
-	e_ExpiresIn                                                       smithy.SchemaExtensions
-	e_ExpiryTime                                                      smithy.SchemaExtensions
-	eInternalServerException                                          smithy.SchemaExtensions
-	eInternalServerException_message                                  smithy.SchemaExtensions
-	e_ManagedResourceSummaries                                        smithy.SchemaExtensions
-	e_ManagedResourceSummaries_member                                 smithy.SchemaExtensions
-	eManagedResourceSummary                                           smithy.SchemaExtensions
-	eManagedResourceSummary_arn                                       smithy.SchemaExtensions
-	eManagedResourceSummary_name                                      smithy.SchemaExtensions
-	eManagedResourceSummary_availabilityZones                         smithy.SchemaExtensions
-	eManagedResourceSummary_appliedWeights                            smithy.SchemaExtensions
-	eManagedResourceSummary_zonalShifts                               smithy.SchemaExtensions
-	eManagedResourceSummary_autoshifts                                smithy.SchemaExtensions
-	eManagedResourceSummary_zonalAutoshiftStatus                      smithy.SchemaExtensions
-	eManagedResourceSummary_practiceRunStatus                         smithy.SchemaExtensions
-	e_MaxResults                                                      smithy.SchemaExtensions
-	e_MetricIdentifier                                                smithy.SchemaExtensions
-	e_OutcomeAlarms                                                   smithy.SchemaExtensions
-	e_OutcomeAlarms_member                                            smithy.SchemaExtensions
-	ePracticeRunConfiguration                                         smithy.SchemaExtensions
-	ePracticeRunConfiguration_blockingAlarms                          smithy.SchemaExtensions
-	ePracticeRunConfiguration_outcomeAlarms                           smithy.SchemaExtensions
-	ePracticeRunConfiguration_blockedWindows                          smithy.SchemaExtensions
-	ePracticeRunConfiguration_allowedWindows                          smithy.SchemaExtensions
-	ePracticeRunConfiguration_blockedDates                            smithy.SchemaExtensions
-	ePracticeRunOutcome                                               smithy.SchemaExtensions
-	ePracticeRunOutcome_FAILED                                        smithy.SchemaExtensions
-	ePracticeRunOutcome_INTERRUPTED                                   smithy.SchemaExtensions
-	ePracticeRunOutcome_PENDING                                       smithy.SchemaExtensions
-	ePracticeRunOutcome_SUCCEEDED                                     smithy.SchemaExtensions
-	ePracticeRunOutcome_CAPACITY_CHECK_FAILED                         smithy.SchemaExtensions
-	e_ResourceArn                                                     smithy.SchemaExtensions
-	e_ResourceIdentifier                                              smithy.SchemaExtensions
-	e_ResourceName                                                    smithy.SchemaExtensions
-	eResourceNotFoundException                                        smithy.SchemaExtensions
-	eResourceNotFoundException_message                                smithy.SchemaExtensions
-	eShiftType                                                        smithy.SchemaExtensions
-	eShiftType_ZONAL_SHIFT                                            smithy.SchemaExtensions
-	eShiftType_PRACTICE_RUN                                           smithy.SchemaExtensions
-	eShiftType_FIS_EXPERIMENT                                         smithy.SchemaExtensions
-	eShiftType_ZONAL_AUTOSHIFT                                        smithy.SchemaExtensions
-	e_StartTime                                                       smithy.SchemaExtensions
-	eThrottlingException                                              smithy.SchemaExtensions
-	eThrottlingException_message                                      smithy.SchemaExtensions
-	eValidationException                                              smithy.SchemaExtensions
-	eValidationException_message                                      smithy.SchemaExtensions
-	eValidationException_reason                                       smithy.SchemaExtensions
-	eValidationExceptionReason                                        smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_EXPIRES_IN                     smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_STATUS                         smithy.SchemaExtensions
-	eValidationExceptionReason_MISSING_VALUE                          smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_TOKEN                          smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER            smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_AZ                             smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_AZ                         smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ALARM_CONDITION                smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_CONDITION_TYPE                 smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PRACTICE_BLOCKER               smithy.SchemaExtensions
-	eValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED      smithy.SchemaExtensions
-	eValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED           smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW        smithy.SchemaExtensions
-	eValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS           smithy.SchemaExtensions
-	e_Weight                                                          smithy.SchemaExtensions
-	eZonalAutoshiftStatus                                             smithy.SchemaExtensions
-	eZonalAutoshiftStatus_ENABLED                                     smithy.SchemaExtensions
-	eZonalAutoshiftStatus_DISABLED                                    smithy.SchemaExtensions
-	e_ZonalShiftComment                                               smithy.SchemaExtensions
-	e_ZonalShiftId                                                    smithy.SchemaExtensions
-	eZonalShiftInResource                                             smithy.SchemaExtensions
-	eZonalShiftInResource_appliedStatus                               smithy.SchemaExtensions
-	eZonalShiftInResource_zonalShiftId                                smithy.SchemaExtensions
-	eZonalShiftInResource_resourceIdentifier                          smithy.SchemaExtensions
-	eZonalShiftInResource_awayFrom                                    smithy.SchemaExtensions
-	eZonalShiftInResource_expiryTime                                  smithy.SchemaExtensions
-	eZonalShiftInResource_startTime                                   smithy.SchemaExtensions
-	eZonalShiftInResource_comment                                     smithy.SchemaExtensions
-	eZonalShiftInResource_shiftType                                   smithy.SchemaExtensions
-	eZonalShiftInResource_practiceRunOutcome                          smithy.SchemaExtensions
-	e_ZonalShiftsInResource                                           smithy.SchemaExtensions
-	e_ZonalShiftsInResource_member                                    smithy.SchemaExtensions
-	eZonalShiftStatus                                                 smithy.SchemaExtensions
-	eZonalShiftStatus_ACTIVE                                          smithy.SchemaExtensions
-	eZonalShiftStatus_EXPIRED                                         smithy.SchemaExtensions
-	eZonalShiftStatus_CANCELED                                        smithy.SchemaExtensions
-	e_ZonalShiftSummaries                                             smithy.SchemaExtensions
-	e_ZonalShiftSummaries_member                                      smithy.SchemaExtensions
-	eZonalShiftSummary                                                smithy.SchemaExtensions
-	eZonalShiftSummary_zonalShiftId                                   smithy.SchemaExtensions
-	eZonalShiftSummary_resourceIdentifier                             smithy.SchemaExtensions
-	eZonalShiftSummary_awayFrom                                       smithy.SchemaExtensions
-	eZonalShiftSummary_expiryTime                                     smithy.SchemaExtensions
-	eZonalShiftSummary_startTime                                      smithy.SchemaExtensions
-	eZonalShiftSummary_status                                         smithy.SchemaExtensions
-	eZonalShiftSummary_comment                                        smithy.SchemaExtensions
-	eZonalShiftSummary_shiftType                                      smithy.SchemaExtensions
-	eZonalShiftSummary_practiceRunOutcome                             smithy.SchemaExtensions
-	eCancelPracticeRunRequest                                         smithy.SchemaExtensions
-	eCancelPracticeRunRequest_zonalShiftId                            smithy.SchemaExtensions
-	eCancelPracticeRunResponse                                        smithy.SchemaExtensions
-	eCancelPracticeRunResponse_zonalShiftId                           smithy.SchemaExtensions
-	eCancelPracticeRunResponse_resourceIdentifier                     smithy.SchemaExtensions
-	eCancelPracticeRunResponse_awayFrom                               smithy.SchemaExtensions
-	eCancelPracticeRunResponse_expiryTime                             smithy.SchemaExtensions
-	eCancelPracticeRunResponse_startTime                              smithy.SchemaExtensions
-	eCancelPracticeRunResponse_status                                 smithy.SchemaExtensions
-	eCancelPracticeRunResponse_comment                                smithy.SchemaExtensions
-	eCancelZonalShiftRequest                                          smithy.SchemaExtensions
-	eCancelZonalShiftRequest_zonalShiftId                             smithy.SchemaExtensions
-	eZonalShift                                                       smithy.SchemaExtensions
-	eZonalShift_zonalShiftId                                          smithy.SchemaExtensions
-	eZonalShift_resourceIdentifier                                    smithy.SchemaExtensions
-	eZonalShift_awayFrom                                              smithy.SchemaExtensions
-	eZonalShift_expiryTime                                            smithy.SchemaExtensions
-	eZonalShift_startTime                                             smithy.SchemaExtensions
-	eZonalShift_status                                                smithy.SchemaExtensions
-	eZonalShift_comment                                               smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest                            smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest_resourceIdentifier         smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest_blockedWindows             smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest_blockedDates               smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest_blockingAlarms             smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest_allowedWindows             smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationRequest_outcomeAlarms              smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationResponse                           smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationResponse_arn                       smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationResponse_name                      smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationResponse_zonalAutoshiftStatus      smithy.SchemaExtensions
-	eCreatePracticeRunConfigurationResponse_practiceRunConfiguration  smithy.SchemaExtensions
-	eDeletePracticeRunConfigurationRequest                            smithy.SchemaExtensions
-	eDeletePracticeRunConfigurationRequest_resourceIdentifier         smithy.SchemaExtensions
-	eDeletePracticeRunConfigurationResponse                           smithy.SchemaExtensions
-	eDeletePracticeRunConfigurationResponse_arn                       smithy.SchemaExtensions
-	eDeletePracticeRunConfigurationResponse_name                      smithy.SchemaExtensions
-	eDeletePracticeRunConfigurationResponse_zonalAutoshiftStatus      smithy.SchemaExtensions
-	eGetAutoshiftObserverNotificationStatusRequest                    smithy.SchemaExtensions
-	eGetAutoshiftObserverNotificationStatusResponse                   smithy.SchemaExtensions
-	eGetAutoshiftObserverNotificationStatusResponse_status            smithy.SchemaExtensions
-	eGetManagedResourceRequest                                        smithy.SchemaExtensions
-	eGetManagedResourceRequest_resourceIdentifier                     smithy.SchemaExtensions
-	eGetManagedResourceResponse                                       smithy.SchemaExtensions
-	eGetManagedResourceResponse_arn                                   smithy.SchemaExtensions
-	eGetManagedResourceResponse_name                                  smithy.SchemaExtensions
-	eGetManagedResourceResponse_appliedWeights                        smithy.SchemaExtensions
-	eGetManagedResourceResponse_zonalShifts                           smithy.SchemaExtensions
-	eGetManagedResourceResponse_autoshifts                            smithy.SchemaExtensions
-	eGetManagedResourceResponse_practiceRunConfiguration              smithy.SchemaExtensions
-	eGetManagedResourceResponse_zonalAutoshiftStatus                  smithy.SchemaExtensions
-	eListAutoshiftsRequest                                            smithy.SchemaExtensions
-	eListAutoshiftsRequest_nextToken                                  smithy.SchemaExtensions
-	eListAutoshiftsRequest_status                                     smithy.SchemaExtensions
-	eListAutoshiftsRequest_maxResults                                 smithy.SchemaExtensions
-	eListAutoshiftsResponse                                           smithy.SchemaExtensions
-	eListAutoshiftsResponse_items                                     smithy.SchemaExtensions
-	eListAutoshiftsResponse_nextToken                                 smithy.SchemaExtensions
-	eListManagedResourcesRequest                                      smithy.SchemaExtensions
-	eListManagedResourcesRequest_nextToken                            smithy.SchemaExtensions
-	eListManagedResourcesRequest_maxResults                           smithy.SchemaExtensions
-	eListManagedResourcesResponse                                     smithy.SchemaExtensions
-	eListManagedResourcesResponse_items                               smithy.SchemaExtensions
-	eListManagedResourcesResponse_nextToken                           smithy.SchemaExtensions
-	eListZonalShiftsRequest                                           smithy.SchemaExtensions
-	eListZonalShiftsRequest_nextToken                                 smithy.SchemaExtensions
-	eListZonalShiftsRequest_status                                    smithy.SchemaExtensions
-	eListZonalShiftsRequest_maxResults                                smithy.SchemaExtensions
-	eListZonalShiftsRequest_resourceIdentifier                        smithy.SchemaExtensions
-	eListZonalShiftsResponse                                          smithy.SchemaExtensions
-	eListZonalShiftsResponse_items                                    smithy.SchemaExtensions
-	eListZonalShiftsResponse_nextToken                                smithy.SchemaExtensions
-	eStartPracticeRunRequest                                          smithy.SchemaExtensions
-	eStartPracticeRunRequest_resourceIdentifier                       smithy.SchemaExtensions
-	eStartPracticeRunRequest_awayFrom                                 smithy.SchemaExtensions
-	eStartPracticeRunRequest_comment                                  smithy.SchemaExtensions
-	eStartPracticeRunResponse                                         smithy.SchemaExtensions
-	eStartPracticeRunResponse_zonalShiftId                            smithy.SchemaExtensions
-	eStartPracticeRunResponse_resourceIdentifier                      smithy.SchemaExtensions
-	eStartPracticeRunResponse_awayFrom                                smithy.SchemaExtensions
-	eStartPracticeRunResponse_expiryTime                              smithy.SchemaExtensions
-	eStartPracticeRunResponse_startTime                               smithy.SchemaExtensions
-	eStartPracticeRunResponse_status                                  smithy.SchemaExtensions
-	eStartPracticeRunResponse_comment                                 smithy.SchemaExtensions
-	eStartZonalShiftRequest                                           smithy.SchemaExtensions
-	eStartZonalShiftRequest_resourceIdentifier                        smithy.SchemaExtensions
-	eStartZonalShiftRequest_awayFrom                                  smithy.SchemaExtensions
-	eStartZonalShiftRequest_expiresIn                                 smithy.SchemaExtensions
-	eStartZonalShiftRequest_comment                                   smithy.SchemaExtensions
-	eUpdateAutoshiftObserverNotificationStatusRequest                 smithy.SchemaExtensions
-	eUpdateAutoshiftObserverNotificationStatusRequest_status          smithy.SchemaExtensions
-	eUpdateAutoshiftObserverNotificationStatusResponse                smithy.SchemaExtensions
-	eUpdateAutoshiftObserverNotificationStatusResponse_status         smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest                            smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest_resourceIdentifier         smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest_blockedWindows             smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest_blockedDates               smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest_blockingAlarms             smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest_allowedWindows             smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationRequest_outcomeAlarms              smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationResponse                           smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationResponse_arn                       smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationResponse_name                      smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus      smithy.SchemaExtensions
-	eUpdatePracticeRunConfigurationResponse_practiceRunConfiguration  smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfigurationRequest                         smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfigurationRequest_resourceIdentifier      smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus    smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfigurationResponse                        smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfigurationResponse_resourceIdentifier     smithy.SchemaExtensions
-	eUpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus   smithy.SchemaExtensions
-	eUpdateZonalShiftRequest                                          smithy.SchemaExtensions
-	eUpdateZonalShiftRequest_zonalShiftId                             smithy.SchemaExtensions
-	eUpdateZonalShiftRequest_comment                                  smithy.SchemaExtensions
-	eUpdateZonalShiftRequest_expiresIn                                smithy.SchemaExtensions
+const ns = "com.amazonaws.arczonalshift"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCancelPracticeRun                                 = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CancelPracticeRun"}
-	iCancelZonalShift                                  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CancelZonalShift"}
-	iCreatePracticeRunConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CreatePracticeRunConfiguration"}
-	iDeletePracticeRunConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "DeletePracticeRunConfiguration"}
-	iGetAutoshiftObserverNotificationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "GetAutoshiftObserverNotificationStatus"}
-	iGetManagedResource                                = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "GetManagedResource"}
-	iListAutoshifts                                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListAutoshifts"}
-	iListManagedResources                              = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListManagedResources"}
-	iListZonalShifts                                   = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListZonalShifts"}
-	iStartPracticeRun                                  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "StartPracticeRun"}
-	iStartZonalShift                                   = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "StartZonalShift"}
-	iUpdateAutoshiftObserverNotificationStatus         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateAutoshiftObserverNotificationStatus"}
-	iUpdatePracticeRunConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdatePracticeRunConfiguration"}
-	iUpdateZonalAutoshiftConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateZonalAutoshiftConfiguration"}
-	iUpdateZonalShift                                  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateZonalShift"}
-	i_PercDataPlane                                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "PercDataPlane"}
-	iAccessDeniedException                             = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AccessDeniedException"}
-	i_AllowedWindow                                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AllowedWindow"}
-	i_AllowedWindows                                   = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AllowedWindows"}
-	iAppliedStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AppliedStatus"}
-	i_AppliedWeights                                   = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AppliedWeights"}
-	iAutoshiftAppliedStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftAppliedStatus"}
-	iAutoshiftExecutionStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftExecutionStatus"}
-	iAutoshiftInResource                               = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftInResource"}
-	iAutoshiftObserverNotificationStatus               = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftObserverNotificationStatus"}
-	i_AutoshiftsInResource                             = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftsInResource"}
-	i_AutoshiftSummaries                               = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftSummaries"}
-	iAutoshiftSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AutoshiftSummary"}
-	i_AvailabilityZone                                 = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AvailabilityZone"}
-	i_AvailabilityZones                                = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "AvailabilityZones"}
-	i_BlockedDate                                      = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "BlockedDate"}
-	i_BlockedDates                                     = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "BlockedDates"}
-	i_BlockedWindow                                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "BlockedWindow"}
-	i_BlockedWindows                                   = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "BlockedWindows"}
-	i_BlockingAlarms                                   = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "BlockingAlarms"}
-	iConflictException                                 = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ConflictException"}
-	iConflictExceptionReason                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ConflictExceptionReason"}
-	iControlCondition                                  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ControlCondition"}
-	iControlConditionType                              = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ControlConditionType"}
-	i_ExpiresIn                                        = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ExpiresIn"}
-	i_ExpiryTime                                       = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ExpiryTime"}
-	iInternalServerException                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "InternalServerException"}
-	i_ManagedResourceSummaries                         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ManagedResourceSummaries"}
-	iManagedResourceSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ManagedResourceSummary"}
-	i_MaxResults                                       = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "MaxResults"}
-	i_MetricIdentifier                                 = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "MetricIdentifier"}
-	i_OutcomeAlarms                                    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "OutcomeAlarms"}
-	iPracticeRunConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "PracticeRunConfiguration"}
-	iPracticeRunOutcome                                = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "PracticeRunOutcome"}
-	i_ResourceArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ResourceArn"}
-	i_ResourceIdentifier                               = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ResourceIdentifier"}
-	i_ResourceName                                     = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ResourceName"}
-	iResourceNotFoundException                         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ResourceNotFoundException"}
-	iShiftType                                         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ShiftType"}
-	i_StartTime                                        = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "StartTime"}
-	iThrottlingException                               = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ThrottlingException"}
-	iValidationException                               = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ValidationException"}
-	iValidationExceptionReason                         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ValidationExceptionReason"}
-	i_Weight                                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "Weight"}
-	iZonalAutoshiftStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalAutoshiftStatus"}
-	i_ZonalShiftComment                                = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftComment"}
-	i_ZonalShiftId                                     = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftId"}
-	iZonalShiftInResource                              = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftInResource"}
-	i_ZonalShiftsInResource                            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftsInResource"}
-	iZonalShiftStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftStatus"}
-	i_ZonalShiftSummaries                              = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftSummaries"}
-	iZonalShiftSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShiftSummary"}
-	iCancelPracticeRunRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CancelPracticeRunRequest"}
-	iCancelPracticeRunResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CancelPracticeRunResponse"}
-	iCancelZonalShiftRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CancelZonalShiftRequest"}
-	iZonalShift                                        = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ZonalShift"}
-	iCreatePracticeRunConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CreatePracticeRunConfigurationRequest"}
-	iCreatePracticeRunConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "CreatePracticeRunConfigurationResponse"}
-	iDeletePracticeRunConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "DeletePracticeRunConfigurationRequest"}
-	iDeletePracticeRunConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "DeletePracticeRunConfigurationResponse"}
-	iGetAutoshiftObserverNotificationStatusRequest     = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "GetAutoshiftObserverNotificationStatusRequest"}
-	iGetAutoshiftObserverNotificationStatusResponse    = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "GetAutoshiftObserverNotificationStatusResponse"}
-	iGetManagedResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "GetManagedResourceRequest"}
-	iGetManagedResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "GetManagedResourceResponse"}
-	iListAutoshiftsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListAutoshiftsRequest"}
-	iListAutoshiftsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListAutoshiftsResponse"}
-	iListManagedResourcesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListManagedResourcesRequest"}
-	iListManagedResourcesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListManagedResourcesResponse"}
-	iListZonalShiftsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListZonalShiftsRequest"}
-	iListZonalShiftsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "ListZonalShiftsResponse"}
-	iStartPracticeRunRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "StartPracticeRunRequest"}
-	iStartPracticeRunResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "StartPracticeRunResponse"}
-	iStartZonalShiftRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "StartZonalShiftRequest"}
-	iUpdateAutoshiftObserverNotificationStatusRequest  = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateAutoshiftObserverNotificationStatusRequest"}
-	iUpdateAutoshiftObserverNotificationStatusResponse = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateAutoshiftObserverNotificationStatusResponse"}
-	iUpdatePracticeRunConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdatePracticeRunConfigurationRequest"}
-	iUpdatePracticeRunConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdatePracticeRunConfigurationResponse"}
-	iUpdateZonalAutoshiftConfigurationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateZonalAutoshiftConfigurationRequest"}
-	iUpdateZonalAutoshiftConfigurationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateZonalAutoshiftConfigurationResponse"}
-	iUpdateZonalShiftRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.arczonalshift", Name: "UpdateZonalShiftRequest"}
-	pString                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehHho,
+	eDQBh,
+	ed7tv,
+	eK0qy,
+	eMIzP,
+	eDRfM,
+	exr4F,
+	egKRg,
+	eLN3l,
+	eWHlT,
+	eQaf1,
+	eBlac,
+	eWsRp,
+	eVJK1,
+	eYbbg,
+	eWviA,
+	erhKV, eeVOu,
+	evAgw,
+	eW5M3, eGvaK,
+	epsu7, eJrWZ, eXX3Q,
+	ejbai, ehb51, einSa,
+	et2vY, eKf3X, elwje,
+	e0PFu, eeos6, edrHk,
+	esj0r, eRGkQ, eFaQK, ek6eV,
+	eyTRl, eEM17, eSqrJ,
+	e6zbc, evmYH,
+	eYPjS, ePRVA,
+	efRXX, efGe8, eg8rn, eItMD, eypjC,
+	e9WlG,
+	etdYk, efJJ5,
+	eMhaZ,
+	emK8P, eK7Hg,
+	eYk46,
+	eAZ9y, eEY7R,
+	eDxUN, ekmKq,
+	erXRE, eXdI4, ejEja, ewrS8,
+	ee7bz, ebC78, eWB7R, e1mCa, emV51, eSW4d, e8FpL, exNyE, eFdr5, eaeSM, eZOwP, egJsn, eX7vK,
+	ecm7W, eSepf, ePlK4,
+	eU5mA, e3RHa,
+	efN4i,
+	eG8nU,
+	ew1MU, eFXmQ,
+	eTHXQ, eXHFC,
+	eepel, eRaAi, ehbbD, eBXNG, edUlO, ez0gM, ebUNG, eGG25, eiS58,
+	eXYwW,
+	eO8O9,
+	eRxIo, eRIAk,
+	eRDjJ, eVujb, eMFAO, eelFM, efxlI, ejwxE,
+	eSi7L, e468i, euP9q, e2dao, eyL5J, ejLyj,
+	eL3Ec,
+	ePXC9,
+	eSKtp,
+	evunP, ezfzD,
+	eXKBH, e1wYW, eEVBt, eyUlL, e7CZk,
+	eGYCb,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, eAD6p, eATlw, exAHq, ewcrJ, espWN, ef7y1, eJRuR, en1bd, ebhZO, efBAn, e835j, eoJ2Y, e5Cqf, erzrY, eVsB8,
+	edQlv,
+	ef2We, eWEHB, evzCx,
+	e74sU,
+	enXTt,
+	ezt6G, e0h6E, e52Iz, eBsVZ, eaom9, e1NQ8, euTvW, eiuSB, eDmP8, eUrmZ,
+	eu4ZR, eULgc,
+	eZhGX, e1ofi, eEwdu, eTI6Z,
+	ePOjW, eeVwx,
+	e166d, eYvMr, eiU7e, eNjU9, edH0Y, efxcu, e3eLL, eGHsA, euZAX, eNmE4,
+	ePO6o, eH4C8,
+	e8tjX, eHfg0, etKij, e0dqv, epnly, e2ypZ, el0XY, eRaxK,
+	eL0tb, eHmtQ,
+	eZyud, eFKNM, eBnl2, eS981, eazCf, ecYaw, eHYbl, exOyC,
+	ekNeV, e5mOh, ehk61, eFmA5, eGpsn, e6xPa, e6EJ5,
+	e0HyX, eY990, eExYU, eANzU, eevcJ,
+	eeMoz, e63nw,
+	euvzB, eEYUa, erTDo, eVdnK,
+	eF2Is,
+	eYFCP, eKCPG,
+	eqgQA, eqMNw,
+	eyE9O, eW2ch, eLino, et1ZX, eiuZT, eY5GV, eqk5c, eB5Sj,
+	eLFgW, enPLF, e53GO, elMxl,
+	ef3Io, eNfxg, e5kPe,
+	eCnac, eWhDj, e6yAI,
+	eSwq1, eBIsx, eXebt,
+	e4oUT, e44qG, enP1Z, eTc7n, e5gUX,
+	ev6Ql, enSf3, eneaU,
+	eGihx, exR6r, ecmo0, ez3uf,
+	e0ABr, eZc7I, eWKY8, elCgj, eKzuk, eSiPy, eTt8C, exni3,
+	eFsx4, eIXMG, euqms, eX3VY, eotpQ,
+	eb7Uw, epzdS,
+	e6ftY, eOjPe,
+	e06Rf, e4TsU, eoxtt, epkna, eXJy3, eXENi, ey8ll,
+	eINP3, ehRGQ, ehKmp, ejOzs, eaLGF,
+	eEcNW, eCyuW, edNen,
+	ey063, e9RAl, ei6fd,
+	ekUmj, eb3aX, eGhin, eXptE smithy.SchemaExtensions
+
+var ihHho = n("CancelPracticeRun")
+var iDQBh = n("CancelZonalShift")
+var id7tv = n("CreatePracticeRunConfiguration")
+var iK0qy = n("DeletePracticeRunConfiguration")
+var iMIzP = n("GetAutoshiftObserverNotificationStatus")
+var iDRfM = n("GetManagedResource")
+var ixr4F = n("ListAutoshifts")
+var igKRg = n("ListManagedResources")
+var iLN3l = n("ListZonalShifts")
+var iWHlT = n("StartPracticeRun")
+var iQaf1 = n("StartZonalShift")
+var iBlac = n("UpdateAutoshiftObserverNotificationStatus")
+var iWsRp = n("UpdatePracticeRunConfiguration")
+var iVJK1 = n("UpdateZonalAutoshiftConfiguration")
+var iYbbg = n("UpdateZonalShift")
+var iWviA = n("PercDataPlane")
+var irhKV = n("AccessDeniedException")
+var ivAgw = n("AllowedWindow")
+var iW5M3 = n("AllowedWindows")
+var ipsu7 = n("AppliedStatus")
+var ijbai = n("AppliedWeights")
+var it2vY = n("AutoshiftAppliedStatus")
+var i0PFu = n("AutoshiftExecutionStatus")
+var isj0r = n("AutoshiftInResource")
+var iyTRl = n("AutoshiftObserverNotificationStatus")
+var i6zbc = n("AutoshiftsInResource")
+var iYPjS = n("AutoshiftSummaries")
+var ifRXX = n("AutoshiftSummary")
+var i9WlG = n("AvailabilityZone")
+var itdYk = n("AvailabilityZones")
+var iMhaZ = n("BlockedDate")
+var imK8P = n("BlockedDates")
+var iYk46 = n("BlockedWindow")
+var iAZ9y = n("BlockedWindows")
+var iDxUN = n("BlockingAlarms")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var icm7W = n("ControlCondition")
+var iU5mA = n("ControlConditionType")
+var ifN4i = n("ExpiresIn")
+var iG8nU = n("ExpiryTime")
+var iw1MU = n("InternalServerException")
+var iTHXQ = n("ManagedResourceSummaries")
+var iepel = n("ManagedResourceSummary")
+var iXYwW = n("MaxResults")
+var iO8O9 = n("MetricIdentifier")
+var iRxIo = n("OutcomeAlarms")
+var iRDjJ = n("PracticeRunConfiguration")
+var iSi7L = n("PracticeRunOutcome")
+var iL3Ec = n("ResourceArn")
+var iPXC9 = n("ResourceIdentifier")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iXKBH = n("ShiftType")
+var iGYCb = n("StartTime")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var idQlv = n("Weight")
+var if2We = n("ZonalAutoshiftStatus")
+var i74sU = n("ZonalShiftComment")
+var inXTt = n("ZonalShiftId")
+var izt6G = n("ZonalShiftInResource")
+var iu4ZR = n("ZonalShiftsInResource")
+var iZhGX = n("ZonalShiftStatus")
+var iPOjW = n("ZonalShiftSummaries")
+var i166d = n("ZonalShiftSummary")
+var iPO6o = n("CancelPracticeRunRequest")
+var i8tjX = n("CancelPracticeRunResponse")
+var iL0tb = n("CancelZonalShiftRequest")
+var iZyud = n("ZonalShift")
+var ikNeV = n("CreatePracticeRunConfigurationRequest")
+var i0HyX = n("CreatePracticeRunConfigurationResponse")
+var ieMoz = n("DeletePracticeRunConfigurationRequest")
+var iuvzB = n("DeletePracticeRunConfigurationResponse")
+var iF2Is = n("GetAutoshiftObserverNotificationStatusRequest")
+var iYFCP = n("GetAutoshiftObserverNotificationStatusResponse")
+var iqgQA = n("GetManagedResourceRequest")
+var iyE9O = n("GetManagedResourceResponse")
+var iLFgW = n("ListAutoshiftsRequest")
+var if3Io = n("ListAutoshiftsResponse")
+var iCnac = n("ListManagedResourcesRequest")
+var iSwq1 = n("ListManagedResourcesResponse")
+var i4oUT = n("ListZonalShiftsRequest")
+var iv6Ql = n("ListZonalShiftsResponse")
+var iGihx = n("StartPracticeRunRequest")
+var i0ABr = n("StartPracticeRunResponse")
+var iFsx4 = n("StartZonalShiftRequest")
+var ib7Uw = n("UpdateAutoshiftObserverNotificationStatusRequest")
+var i6ftY = n("UpdateAutoshiftObserverNotificationStatusResponse")
+var i06Rf = n("UpdatePracticeRunConfigurationRequest")
+var iINP3 = n("UpdatePracticeRunConfigurationResponse")
+var iEcNW = n("UpdateZonalAutoshiftConfigurationRequest")
+var iy063 = n("UpdateZonalAutoshiftConfigurationResponse")
+var ikUmj = n("UpdateZonalShiftRequest")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/practiceruns/{zonalShiftId}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/zonalshifts/{zonalShiftId}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/configuration",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/configuration/{resourceIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/autoshift-observer-notification",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managedresources/{resourceIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/autoshifts",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managedresources",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/zonalshifts",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/practiceruns",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/zonalshifts",
-	Code: 201}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/autoshift-observer-notification",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/configuration/{resourceIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/managedresources/{resourceIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/autoshifts",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managedresources",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/zonalshifts",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/practiceruns",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/zonalshifts",
+	Code: 201}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/autoshift-observer-notification",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/configuration/{resourceIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/managedresources/{resourceIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/zonalshifts/{zonalShiftId}",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceIdentifier"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceIdentifier"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AllowedWindows = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedWindows_member}}
-var mAppliedStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAppliedStatus_APPLIED, &sAppliedStatus_NOT_APPLIED}}
-var m_AppliedWeights = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppliedWeights_key, &s_AppliedWeights_value}}
-var mAutoshiftAppliedStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoshiftAppliedStatus_APPLIED, &sAutoshiftAppliedStatus_NOT_APPLIED}}
-var mAutoshiftExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoshiftExecutionStatus_ACTIVE, &sAutoshiftExecutionStatus_COMPLETED}}
-var mAutoshiftInResource = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoshiftInResource_appliedStatus, &sAutoshiftInResource_awayFrom, &sAutoshiftInResource_startTime}}
-var mAutoshiftObserverNotificationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoshiftObserverNotificationStatus_ENABLED, &sAutoshiftObserverNotificationStatus_DISABLED}}
-var m_AutoshiftsInResource = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutoshiftsInResource_member}}
-var m_AutoshiftSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutoshiftSummaries_member}}
-var mAutoshiftSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoshiftSummary_awayFrom, &sAutoshiftSummary_endTime, &sAutoshiftSummary_startTime, &sAutoshiftSummary_status}}
-var m_AvailabilityZones = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityZones_member}}
-var m_BlockedDates = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlockedDates_member}}
-var m_BlockedWindows = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlockedWindows_member}}
-var m_BlockingAlarms = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlockingAlarms_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_reason, &sConflictException_zonalShiftId}}
-var mConflictExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS, &sConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE, &sConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT, &sConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS, &sConflictExceptionReason_AUTOSHIFT_ENABLED, &sConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST, &sConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE, &sConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED, &sConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED, &sConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES, &sConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS, &sConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS}, Hash: &hConflictExceptionReason}
-var mControlCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sControlCondition_type, &sControlCondition_alarmIdentifier}}
-var mControlConditionType = smithy.SchemaMembers{List: []*smithy.Schema{&sControlConditionType_CLOUDWATCH}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_ManagedResourceSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedResourceSummaries_member}}
-var mManagedResourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedResourceSummary_arn, &sManagedResourceSummary_name, &sManagedResourceSummary_availabilityZones, &sManagedResourceSummary_appliedWeights, &sManagedResourceSummary_zonalShifts, &sManagedResourceSummary_autoshifts, &sManagedResourceSummary_zonalAutoshiftStatus, &sManagedResourceSummary_practiceRunStatus}}
-var m_OutcomeAlarms = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutcomeAlarms_member}}
-var mPracticeRunConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPracticeRunConfiguration_blockingAlarms, &sPracticeRunConfiguration_outcomeAlarms, &sPracticeRunConfiguration_blockedWindows, &sPracticeRunConfiguration_allowedWindows, &sPracticeRunConfiguration_blockedDates}}
-var mPracticeRunOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sPracticeRunOutcome_FAILED, &sPracticeRunOutcome_INTERRUPTED, &sPracticeRunOutcome_PENDING, &sPracticeRunOutcome_SUCCEEDED, &sPracticeRunOutcome_CAPACITY_CHECK_FAILED}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mShiftType = smithy.SchemaMembers{List: []*smithy.Schema{&sShiftType_ZONAL_SHIFT, &sShiftType_PRACTICE_RUN, &sShiftType_FIS_EXPERIMENT, &sShiftType_ZONAL_AUTOSHIFT}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_INVALID_EXPIRES_IN, &sValidationExceptionReason_INVALID_STATUS, &sValidationExceptionReason_MISSING_VALUE, &sValidationExceptionReason_INVALID_TOKEN, &sValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER, &sValidationExceptionReason_INVALID_AZ, &sValidationExceptionReason_UNSUPPORTED_AZ, &sValidationExceptionReason_INVALID_ALARM_CONDITION, &sValidationExceptionReason_INVALID_CONDITION_TYPE, &sValidationExceptionReason_INVALID_PRACTICE_BLOCKER, &sValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED, &sValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED, &sValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE, &sValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW, &sValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS}, Hash: &hValidationExceptionReason}
-var mZonalAutoshiftStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sZonalAutoshiftStatus_ENABLED, &sZonalAutoshiftStatus_DISABLED}}
-var mZonalShiftInResource = smithy.SchemaMembers{List: []*smithy.Schema{&sZonalShiftInResource_appliedStatus, &sZonalShiftInResource_zonalShiftId, &sZonalShiftInResource_resourceIdentifier, &sZonalShiftInResource_awayFrom, &sZonalShiftInResource_expiryTime, &sZonalShiftInResource_startTime, &sZonalShiftInResource_comment, &sZonalShiftInResource_shiftType, &sZonalShiftInResource_practiceRunOutcome}, Hash: &hZonalShiftInResource}
-var m_ZonalShiftsInResource = smithy.SchemaMembers{List: []*smithy.Schema{&s_ZonalShiftsInResource_member}}
-var mZonalShiftStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sZonalShiftStatus_ACTIVE, &sZonalShiftStatus_EXPIRED, &sZonalShiftStatus_CANCELED}}
-var m_ZonalShiftSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ZonalShiftSummaries_member}}
-var mZonalShiftSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sZonalShiftSummary_zonalShiftId, &sZonalShiftSummary_resourceIdentifier, &sZonalShiftSummary_awayFrom, &sZonalShiftSummary_expiryTime, &sZonalShiftSummary_startTime, &sZonalShiftSummary_status, &sZonalShiftSummary_comment, &sZonalShiftSummary_shiftType, &sZonalShiftSummary_practiceRunOutcome}, Hash: &hZonalShiftSummary}
-var mCancelPracticeRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelPracticeRunRequest_zonalShiftId}}
-var mCancelPracticeRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelPracticeRunResponse_zonalShiftId, &sCancelPracticeRunResponse_resourceIdentifier, &sCancelPracticeRunResponse_awayFrom, &sCancelPracticeRunResponse_expiryTime, &sCancelPracticeRunResponse_startTime, &sCancelPracticeRunResponse_status, &sCancelPracticeRunResponse_comment}}
-var mCancelZonalShiftRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelZonalShiftRequest_zonalShiftId}}
-var mZonalShift = smithy.SchemaMembers{List: []*smithy.Schema{&sZonalShift_zonalShiftId, &sZonalShift_resourceIdentifier, &sZonalShift_awayFrom, &sZonalShift_expiryTime, &sZonalShift_startTime, &sZonalShift_status, &sZonalShift_comment}}
-var mCreatePracticeRunConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePracticeRunConfigurationRequest_resourceIdentifier, &sCreatePracticeRunConfigurationRequest_blockedWindows, &sCreatePracticeRunConfigurationRequest_blockedDates, &sCreatePracticeRunConfigurationRequest_blockingAlarms, &sCreatePracticeRunConfigurationRequest_allowedWindows, &sCreatePracticeRunConfigurationRequest_outcomeAlarms}}
-var mCreatePracticeRunConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePracticeRunConfigurationResponse_arn, &sCreatePracticeRunConfigurationResponse_name, &sCreatePracticeRunConfigurationResponse_zonalAutoshiftStatus, &sCreatePracticeRunConfigurationResponse_practiceRunConfiguration}}
-var mDeletePracticeRunConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePracticeRunConfigurationRequest_resourceIdentifier}}
-var mDeletePracticeRunConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePracticeRunConfigurationResponse_arn, &sDeletePracticeRunConfigurationResponse_name, &sDeletePracticeRunConfigurationResponse_zonalAutoshiftStatus}}
-var mGetAutoshiftObserverNotificationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAutoshiftObserverNotificationStatusResponse_status}}
-var mGetManagedResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedResourceRequest_resourceIdentifier}}
-var mGetManagedResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedResourceResponse_arn, &sGetManagedResourceResponse_name, &sGetManagedResourceResponse_appliedWeights, &sGetManagedResourceResponse_zonalShifts, &sGetManagedResourceResponse_autoshifts, &sGetManagedResourceResponse_practiceRunConfiguration, &sGetManagedResourceResponse_zonalAutoshiftStatus}}
-var mListAutoshiftsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAutoshiftsRequest_nextToken, &sListAutoshiftsRequest_status, &sListAutoshiftsRequest_maxResults}}
-var mListAutoshiftsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAutoshiftsResponse_items, &sListAutoshiftsResponse_nextToken}}
-var mListManagedResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedResourcesRequest_nextToken, &sListManagedResourcesRequest_maxResults}}
-var mListManagedResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedResourcesResponse_items, &sListManagedResourcesResponse_nextToken}}
-var mListZonalShiftsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListZonalShiftsRequest_nextToken, &sListZonalShiftsRequest_status, &sListZonalShiftsRequest_maxResults, &sListZonalShiftsRequest_resourceIdentifier}}
-var mListZonalShiftsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListZonalShiftsResponse_items, &sListZonalShiftsResponse_nextToken}}
-var mStartPracticeRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPracticeRunRequest_resourceIdentifier, &sStartPracticeRunRequest_awayFrom, &sStartPracticeRunRequest_comment}}
-var mStartPracticeRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPracticeRunResponse_zonalShiftId, &sStartPracticeRunResponse_resourceIdentifier, &sStartPracticeRunResponse_awayFrom, &sStartPracticeRunResponse_expiryTime, &sStartPracticeRunResponse_startTime, &sStartPracticeRunResponse_status, &sStartPracticeRunResponse_comment}}
-var mStartZonalShiftRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartZonalShiftRequest_resourceIdentifier, &sStartZonalShiftRequest_awayFrom, &sStartZonalShiftRequest_expiresIn, &sStartZonalShiftRequest_comment}}
-var mUpdateAutoshiftObserverNotificationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAutoshiftObserverNotificationStatusRequest_status}}
-var mUpdateAutoshiftObserverNotificationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAutoshiftObserverNotificationStatusResponse_status}}
-var mUpdatePracticeRunConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePracticeRunConfigurationRequest_resourceIdentifier, &sUpdatePracticeRunConfigurationRequest_blockedWindows, &sUpdatePracticeRunConfigurationRequest_blockedDates, &sUpdatePracticeRunConfigurationRequest_blockingAlarms, &sUpdatePracticeRunConfigurationRequest_allowedWindows, &sUpdatePracticeRunConfigurationRequest_outcomeAlarms}}
-var mUpdatePracticeRunConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePracticeRunConfigurationResponse_arn, &sUpdatePracticeRunConfigurationResponse_name, &sUpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus, &sUpdatePracticeRunConfigurationResponse_practiceRunConfiguration}}
-var mUpdateZonalAutoshiftConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateZonalAutoshiftConfigurationRequest_resourceIdentifier, &sUpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus}}
-var mUpdateZonalAutoshiftConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateZonalAutoshiftConfigurationResponse_resourceIdentifier, &sUpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus}}
-var mUpdateZonalShiftRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateZonalShiftRequest_zonalShiftId, &sUpdateZonalShiftRequest_comment, &sUpdateZonalShiftRequest_expiresIn}}
+var mrhKV = l(&seVOu)
+var mW5M3 = l(&sGvaK)
+var mpsu7 = l(&sJrWZ, &sXX3Q)
+var mjbai = l(&shb51, &sinSa)
+var mt2vY = l(&sKf3X, &slwje)
+var m0PFu = l(&seos6, &sdrHk)
+var msj0r = l(&sRGkQ, &sFaQK, &sk6eV)
+var myTRl = l(&sEM17, &sSqrJ)
+var m6zbc = l(&svmYH)
+var mYPjS = l(&sPRVA)
+var mfRXX = l(&sfGe8, &sg8rn, &sItMD, &sypjC)
+var mtdYk = l(&sfJJ5)
+var mmK8P = l(&sK7Hg)
+var mAZ9y = l(&sEY7R)
+var mDxUN = l(&skmKq)
+var mrXRE = l(&sXdI4, &sjEja, &swrS8)
+var me7bz = lh(&he7bz, &sbC78, &sWB7R, &s1mCa, &smV51, &sSW4d, &s8FpL, &sxNyE, &sFdr5, &saeSM, &sZOwP, &sgJsn, &sX7vK)
+var mcm7W = l(&sSepf, &sPlK4)
+var mU5mA = l(&s3RHa)
+var mw1MU = l(&sFXmQ)
+var mTHXQ = l(&sXHFC)
+var mepel = l(&sRaAi, &shbbD, &sBXNG, &sdUlO, &sz0gM, &sbUNG, &sGG25, &siS58)
+var mRxIo = l(&sRIAk)
+var mRDjJ = l(&sVujb, &sMFAO, &selFM, &sfxlI, &sjwxE)
+var mSi7L = l(&s468i, &suP9q, &s2dao, &syL5J, &sjLyj)
+var mvunP = l(&szfzD)
+var mXKBH = l(&s1wYW, &sEVBt, &syUlL, &s7CZk)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = lh(&hKUWJ, &sAD6p, &sATlw, &sxAHq, &swcrJ, &sspWN, &sf7y1, &sJRuR, &sn1bd, &sbhZO, &sfBAn, &s835j, &soJ2Y, &s5Cqf, &srzrY, &sVsB8)
+var mf2We = l(&sWEHB, &svzCx)
+var mzt6G = lh(&hzt6G, &s0h6E, &s52Iz, &sBsVZ, &saom9, &s1NQ8, &suTvW, &siuSB, &sDmP8, &sUrmZ)
+var mu4ZR = l(&sULgc)
+var mZhGX = l(&s1ofi, &sEwdu, &sTI6Z)
+var mPOjW = l(&seVwx)
+var m166d = lh(&h166d, &sYvMr, &siU7e, &sNjU9, &sdH0Y, &sfxcu, &s3eLL, &sGHsA, &suZAX, &sNmE4)
+var mPO6o = l(&sH4C8)
+var m8tjX = l(&sHfg0, &stKij, &s0dqv, &spnly, &s2ypZ, &sl0XY, &sRaxK)
+var mL0tb = l(&sHmtQ)
+var mZyud = l(&sFKNM, &sBnl2, &sS981, &sazCf, &scYaw, &sHYbl, &sxOyC)
+var mkNeV = l(&s5mOh, &shk61, &sFmA5, &sGpsn, &s6xPa, &s6EJ5)
+var m0HyX = l(&sY990, &sExYU, &sANzU, &sevcJ)
+var meMoz = l(&s63nw)
+var muvzB = l(&sEYUa, &srTDo, &sVdnK)
+var mYFCP = l(&sKCPG)
+var mqgQA = l(&sqMNw)
+var myE9O = l(&sW2ch, &sLino, &st1ZX, &siuZT, &sY5GV, &sqk5c, &sB5Sj)
+var mLFgW = l(&snPLF, &s53GO, &slMxl)
+var mf3Io = l(&sNfxg, &s5kPe)
+var mCnac = l(&sWhDj, &s6yAI)
+var mSwq1 = l(&sBIsx, &sXebt)
+var m4oUT = l(&s44qG, &snP1Z, &sTc7n, &s5gUX)
+var mv6Ql = l(&snSf3, &sneaU)
+var mGihx = l(&sxR6r, &scmo0, &sz3uf)
+var m0ABr = l(&sZc7I, &sWKY8, &slCgj, &sKzuk, &sSiPy, &sTt8C, &sxni3)
+var mFsx4 = l(&sIXMG, &suqms, &sX3VY, &sotpQ)
+var mb7Uw = l(&spzdS)
+var m6ftY = l(&sOjPe)
+var m06Rf = l(&s4TsU, &soxtt, &spkna, &sXJy3, &sXENi, &sy8ll)
+var mINP3 = l(&shRGQ, &shKmp, &sjOzs, &saLGF)
+var mEcNW = l(&sCyuW, &sdNen)
+var my063 = l(&s9RAl, &si6fd)
+var mkUmj = l(&sb3aX, &sGhin, &sXptE)
 
-var hConflictExceptionReason = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var he7bz = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 8, 9, 0, 2, 0, 0, 0, 0, 0, 0, 12, 0, 0, 7, 0, 0, 0, 1, 0, 11, 6, 0,
 	0, 4, 0, 3, 0, 10, 0, 5,
 }}
-var hValidationExceptionReason = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var hKUWJ = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	10, 0, 4, 12, 0, 15, 2, 3, 0, 0, 0, 8, 5, 0, 0, 0, 0, 0, 0, 11, 6, 0, 0, 0,
 	9, 1, 0, 13, 0, 14, 0, 7,
 }}
-var hZonalShiftInResource = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hzt6G = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 1, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 2, 3, 6, 0, 0, 0, 5,
 	0, 7, 0, 0, 0, 4, 0, 0,
 }}
-var hZonalShiftSummary = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h166d = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 3, 0, 2, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 7, 1, 0, 0, 8, 0,
 	0, 0, 0, 0, 0, 9, 6, 0,
 }}
 
-var sCancelPracticeRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelPracticeRun, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCancelPracticeRun})
-var sCancelZonalShift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelZonalShift, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelZonalShift})
-var sCreatePracticeRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePracticeRunConfiguration, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreatePracticeRunConfiguration})
-var sDeletePracticeRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePracticeRunConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeletePracticeRunConfiguration})
-var sGetAutoshiftObserverNotificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAutoshiftObserverNotificationStatus, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetAutoshiftObserverNotificationStatus})
-var sGetManagedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedResource, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedResource})
-var sListAutoshifts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutoshifts, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListAutoshifts})
-var sListManagedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedResources, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListManagedResources})
-var sListZonalShifts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListZonalShifts, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListZonalShifts})
-var sStartPracticeRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPracticeRun, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eStartPracticeRun})
-var sStartZonalShift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartZonalShift, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eStartZonalShift})
-var sUpdateAutoshiftObserverNotificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAutoshiftObserverNotificationStatus, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAutoshiftObserverNotificationStatus})
-var sUpdatePracticeRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePracticeRunConfiguration, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePracticeRunConfiguration})
-var sUpdateZonalAutoshiftConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateZonalAutoshiftConfiguration, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eUpdateZonalAutoshiftConfiguration})
-var sUpdateZonalShift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateZonalShift, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eUpdateZonalShift})
-var s_PercDataPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PercDataPlane, Type: smithy.ShapeTypeService, Ext: &e_PercDataPlane})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AllowedWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedWindow, Type: smithy.ShapeTypeString, Ext: &e_AllowedWindow})
-var s_AllowedWindows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedWindows, Members: &m_AllowedWindows, Type: smithy.ShapeTypeList, Ext: &e_AllowedWindows})
-var s_AllowedWindows_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AllowedWindow, Type: smithy.ShapeTypeString, Ext: &e_AllowedWindows_member})
-var sAppliedStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppliedStatus, Members: &mAppliedStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppliedStatus})
-var sAppliedStatus_APPLIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppliedStatus_APPLIED})
-var sAppliedStatus_NOT_APPLIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppliedStatus_NOT_APPLIED})
-var s_AppliedWeights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppliedWeights, Members: &m_AppliedWeights, Type: smithy.ShapeTypeMap, Ext: &e_AppliedWeights})
-var s_AppliedWeights_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AppliedWeights_key})
-var s_AppliedWeights_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_Weight, Type: smithy.ShapeTypeFloat, Ext: &e_AppliedWeights_value})
-var sAutoshiftAppliedStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoshiftAppliedStatus, Members: &mAutoshiftAppliedStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoshiftAppliedStatus})
-var sAutoshiftAppliedStatus_APPLIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftAppliedStatus_APPLIED})
-var sAutoshiftAppliedStatus_NOT_APPLIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftAppliedStatus_NOT_APPLIED})
-var sAutoshiftExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoshiftExecutionStatus, Members: &mAutoshiftExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoshiftExecutionStatus})
-var sAutoshiftExecutionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftExecutionStatus_ACTIVE})
-var sAutoshiftExecutionStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftExecutionStatus_COMPLETED})
-var sAutoshiftInResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoshiftInResource, Members: &mAutoshiftInResource, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftInResource})
-var sAutoshiftInResource_appliedStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedStatus", ID: &iAutoshiftAppliedStatus, Members: &mAutoshiftAppliedStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoshiftInResource_appliedStatus})
-var sAutoshiftInResource_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eAutoshiftInResource_awayFrom})
-var sAutoshiftInResource_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAutoshiftInResource_startTime})
-var sAutoshiftObserverNotificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoshiftObserverNotificationStatus, Members: &mAutoshiftObserverNotificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoshiftObserverNotificationStatus})
-var sAutoshiftObserverNotificationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftObserverNotificationStatus_ENABLED})
-var sAutoshiftObserverNotificationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftObserverNotificationStatus_DISABLED})
-var s_AutoshiftsInResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoshiftsInResource, Members: &m_AutoshiftsInResource, Type: smithy.ShapeTypeList, Ext: &e_AutoshiftsInResource})
-var s_AutoshiftsInResource_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutoshiftInResource, Members: &mAutoshiftInResource, Type: smithy.ShapeTypeStructure, Ext: &e_AutoshiftsInResource_member})
-var s_AutoshiftSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoshiftSummaries, Members: &m_AutoshiftSummaries, Type: smithy.ShapeTypeList, Ext: &e_AutoshiftSummaries})
-var s_AutoshiftSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutoshiftSummary, Members: &mAutoshiftSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AutoshiftSummaries_member})
-var sAutoshiftSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoshiftSummary, Members: &mAutoshiftSummary, Type: smithy.ShapeTypeStructure, Ext: &eAutoshiftSummary})
-var sAutoshiftSummary_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eAutoshiftSummary_awayFrom})
-var sAutoshiftSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAutoshiftSummary_endTime})
-var sAutoshiftSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAutoshiftSummary_startTime})
-var sAutoshiftSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAutoshiftExecutionStatus, Members: &mAutoshiftExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoshiftSummary_status})
-var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
-var s_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityZones})
-var s_AvailabilityZones_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZones_member})
-var s_BlockedDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockedDate, Type: smithy.ShapeTypeString, Ext: &e_BlockedDate})
-var s_BlockedDates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockedDates, Members: &m_BlockedDates, Type: smithy.ShapeTypeList, Ext: &e_BlockedDates})
-var s_BlockedDates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BlockedDate, Type: smithy.ShapeTypeString, Ext: &e_BlockedDates_member})
-var s_BlockedWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockedWindow, Type: smithy.ShapeTypeString, Ext: &e_BlockedWindow})
-var s_BlockedWindows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockedWindows, Members: &m_BlockedWindows, Type: smithy.ShapeTypeList, Ext: &e_BlockedWindows})
-var s_BlockedWindows_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BlockedWindow, Type: smithy.ShapeTypeString, Ext: &e_BlockedWindows_member})
-var s_BlockingAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockingAlarms, Members: &m_BlockingAlarms, Type: smithy.ShapeTypeList, Ext: &e_BlockingAlarms})
-var s_BlockingAlarms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlCondition, Members: &mControlCondition, Type: smithy.ShapeTypeStructure, Ext: &e_BlockingAlarms_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_reason})
-var sConflictException_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_zonalShiftId})
-var sConflictExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictExceptionReason})
-var sConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZONAL_SHIFT_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS})
-var sConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZONAL_SHIFT_STATUS_NOT_ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE})
-var sConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT})
-var sConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_CONFIGURATION_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS})
-var sConflictExceptionReason_AUTOSHIFT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOSHIFT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_AUTOSHIFT_ENABLED})
-var sConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_CONFIGURATION_DOES_NOT_EXIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST})
-var sConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZONAL_AUTOSHIFT_ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE})
-var sConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_OUTCOME_ALARMS_RED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED})
-var sConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_BLOCKING_ALARMS_RED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED})
-var sConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_IN_BLOCKED_DATES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES})
-var sConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_IN_BLOCKED_WINDOWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS})
-var sConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_OUTSIDE_ALLOWED_WINDOWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS})
-var sControlCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlCondition, Members: &mControlCondition, Type: smithy.ShapeTypeStructure, Ext: &eControlCondition})
-var sControlCondition_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iControlConditionType, Members: &mControlConditionType, Type: smithy.ShapeTypeEnum, Ext: &eControlCondition_type})
-var sControlCondition_alarmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alarmIdentifier", ID: &i_MetricIdentifier, Type: smithy.ShapeTypeString, Ext: &eControlCondition_alarmIdentifier})
-var sControlConditionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlConditionType, Members: &mControlConditionType, Type: smithy.ShapeTypeEnum, Ext: &eControlConditionType})
-var sControlConditionType_CLOUDWATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDWATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlConditionType_CLOUDWATCH})
-var s_ExpiresIn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpiresIn, Type: smithy.ShapeTypeString, Ext: &e_ExpiresIn})
-var s_ExpiryTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_ExpiryTime})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_ManagedResourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedResourceSummaries, Members: &m_ManagedResourceSummaries, Type: smithy.ShapeTypeList, Ext: &e_ManagedResourceSummaries})
-var s_ManagedResourceSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedResourceSummary, Members: &mManagedResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedResourceSummaries_member})
-var sManagedResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedResourceSummary, Members: &mManagedResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedResourceSummary})
-var sManagedResourceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eManagedResourceSummary_arn})
-var sManagedResourceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eManagedResourceSummary_name})
-var sManagedResourceSummary_availabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eManagedResourceSummary_availabilityZones})
-var sManagedResourceSummary_appliedWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedWeights", ID: &i_AppliedWeights, Members: &m_AppliedWeights, Type: smithy.ShapeTypeMap, Ext: &eManagedResourceSummary_appliedWeights})
-var sManagedResourceSummary_zonalShifts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShifts", ID: &i_ZonalShiftsInResource, Members: &m_ZonalShiftsInResource, Type: smithy.ShapeTypeList, Ext: &eManagedResourceSummary_zonalShifts})
-var sManagedResourceSummary_autoshifts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoshifts", ID: &i_AutoshiftsInResource, Members: &m_AutoshiftsInResource, Type: smithy.ShapeTypeList, Ext: &eManagedResourceSummary_autoshifts})
-var sManagedResourceSummary_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedResourceSummary_zonalAutoshiftStatus})
-var sManagedResourceSummary_practiceRunStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "practiceRunStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedResourceSummary_practiceRunStatus})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MetricIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MetricIdentifier})
-var s_OutcomeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutcomeAlarms, Members: &m_OutcomeAlarms, Type: smithy.ShapeTypeList, Ext: &e_OutcomeAlarms})
-var s_OutcomeAlarms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlCondition, Members: &mControlCondition, Type: smithy.ShapeTypeStructure, Ext: &e_OutcomeAlarms_member})
-var sPracticeRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPracticeRunConfiguration, Members: &mPracticeRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePracticeRunConfiguration})
-var sPracticeRunConfiguration_blockingAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockingAlarms", ID: &i_BlockingAlarms, Members: &m_BlockingAlarms, Type: smithy.ShapeTypeList, Ext: &ePracticeRunConfiguration_blockingAlarms})
-var sPracticeRunConfiguration_outcomeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcomeAlarms", ID: &i_OutcomeAlarms, Members: &m_OutcomeAlarms, Type: smithy.ShapeTypeList, Ext: &ePracticeRunConfiguration_outcomeAlarms})
-var sPracticeRunConfiguration_blockedWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockedWindows", ID: &i_BlockedWindows, Members: &m_BlockedWindows, Type: smithy.ShapeTypeList, Ext: &ePracticeRunConfiguration_blockedWindows})
-var sPracticeRunConfiguration_allowedWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedWindows", ID: &i_AllowedWindows, Members: &m_AllowedWindows, Type: smithy.ShapeTypeList, Ext: &ePracticeRunConfiguration_allowedWindows})
-var sPracticeRunConfiguration_blockedDates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockedDates", ID: &i_BlockedDates, Members: &m_BlockedDates, Type: smithy.ShapeTypeList, Ext: &ePracticeRunConfiguration_blockedDates})
-var sPracticeRunOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPracticeRunOutcome, Members: &mPracticeRunOutcome, Type: smithy.ShapeTypeEnum, Ext: &ePracticeRunOutcome})
-var sPracticeRunOutcome_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePracticeRunOutcome_FAILED})
-var sPracticeRunOutcome_INTERRUPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERRUPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePracticeRunOutcome_INTERRUPTED})
-var sPracticeRunOutcome_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePracticeRunOutcome_PENDING})
-var sPracticeRunOutcome_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePracticeRunOutcome_SUCCEEDED})
-var sPracticeRunOutcome_CAPACITY_CHECK_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPACITY_CHECK_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePracticeRunOutcome_CAPACITY_CHECK_FAILED})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdentifier})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sShiftType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShiftType, Members: &mShiftType, Type: smithy.ShapeTypeEnum, Ext: &eShiftType})
-var sShiftType_ZONAL_SHIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZONAL_SHIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShiftType_ZONAL_SHIFT})
-var sShiftType_PRACTICE_RUN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRACTICE_RUN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShiftType_PRACTICE_RUN})
-var sShiftType_FIS_EXPERIMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIS_EXPERIMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShiftType_FIS_EXPERIMENT})
-var sShiftType_ZONAL_AUTOSHIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZONAL_AUTOSHIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShiftType_ZONAL_AUTOSHIFT})
-var s_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_StartTime})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_INVALID_EXPIRES_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_EXPIRES_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_EXPIRES_IN})
-var sValidationExceptionReason_INVALID_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_STATUS})
-var sValidationExceptionReason_MISSING_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MISSING_VALUE})
-var sValidationExceptionReason_INVALID_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_TOKEN})
-var sValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_RESOURCE_IDENTIFIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER})
-var sValidationExceptionReason_INVALID_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_AZ})
-var sValidationExceptionReason_UNSUPPORTED_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_AZ})
-var sValidationExceptionReason_INVALID_ALARM_CONDITION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ALARM_CONDITION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ALARM_CONDITION})
-var sValidationExceptionReason_INVALID_CONDITION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CONDITION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_CONDITION_TYPE})
-var sValidationExceptionReason_INVALID_PRACTICE_BLOCKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PRACTICE_BLOCKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PRACTICE_BLOCKER})
-var sValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIS_EXPERIMENT_UPDATE_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED})
-var sValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOSHIFT_UPDATE_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED})
-var sValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE})
-var sValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PRACTICE_ALLOWED_WINDOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW})
-var sValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFLICTING_PRACTICE_WINDOWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS})
-var s_Weight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Weight, Type: smithy.ShapeTypeFloat, Ext: &e_Weight})
-var sZonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eZonalAutoshiftStatus})
-var sZonalAutoshiftStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZonalAutoshiftStatus_ENABLED})
-var sZonalAutoshiftStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZonalAutoshiftStatus_DISABLED})
-var s_ZonalShiftComment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &e_ZonalShiftComment})
-var s_ZonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZonalShiftId, Type: smithy.ShapeTypeString, Ext: &e_ZonalShiftId})
-var sZonalShiftInResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZonalShiftInResource, Members: &mZonalShiftInResource, Type: smithy.ShapeTypeStructure, Ext: &eZonalShiftInResource})
-var sZonalShiftInResource_appliedStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedStatus", ID: &iAppliedStatus, Members: &mAppliedStatus, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftInResource_appliedStatus})
-var sZonalShiftInResource_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Type: smithy.ShapeTypeString, Ext: &eZonalShiftInResource_zonalShiftId})
-var sZonalShiftInResource_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eZonalShiftInResource_resourceIdentifier})
-var sZonalShiftInResource_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eZonalShiftInResource_awayFrom})
-var sZonalShiftInResource_expiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &eZonalShiftInResource_expiryTime})
-var sZonalShiftInResource_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eZonalShiftInResource_startTime})
-var sZonalShiftInResource_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eZonalShiftInResource_comment})
-var sZonalShiftInResource_shiftType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shiftType", ID: &iShiftType, Members: &mShiftType, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftInResource_shiftType})
-var sZonalShiftInResource_practiceRunOutcome = smithy.NewStaticSchema(smithy.StaticSchema{Member: "practiceRunOutcome", ID: &iPracticeRunOutcome, Members: &mPracticeRunOutcome, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftInResource_practiceRunOutcome})
-var s_ZonalShiftsInResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZonalShiftsInResource, Members: &m_ZonalShiftsInResource, Type: smithy.ShapeTypeList, Ext: &e_ZonalShiftsInResource})
-var s_ZonalShiftsInResource_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iZonalShiftInResource, Members: &mZonalShiftInResource, Type: smithy.ShapeTypeStructure, Ext: &e_ZonalShiftsInResource_member})
-var sZonalShiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZonalShiftStatus, Members: &mZonalShiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftStatus})
-var sZonalShiftStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZonalShiftStatus_ACTIVE})
-var sZonalShiftStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZonalShiftStatus_EXPIRED})
-var sZonalShiftStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZonalShiftStatus_CANCELED})
-var s_ZonalShiftSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZonalShiftSummaries, Members: &m_ZonalShiftSummaries, Type: smithy.ShapeTypeList, Ext: &e_ZonalShiftSummaries})
-var s_ZonalShiftSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iZonalShiftSummary, Members: &mZonalShiftSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ZonalShiftSummaries_member})
-var sZonalShiftSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZonalShiftSummary, Members: &mZonalShiftSummary, Type: smithy.ShapeTypeStructure, Ext: &eZonalShiftSummary})
-var sZonalShiftSummary_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Type: smithy.ShapeTypeString, Ext: &eZonalShiftSummary_zonalShiftId})
-var sZonalShiftSummary_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eZonalShiftSummary_resourceIdentifier})
-var sZonalShiftSummary_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eZonalShiftSummary_awayFrom})
-var sZonalShiftSummary_expiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &eZonalShiftSummary_expiryTime})
-var sZonalShiftSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eZonalShiftSummary_startTime})
-var sZonalShiftSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iZonalShiftStatus, Members: &mZonalShiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftSummary_status})
-var sZonalShiftSummary_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eZonalShiftSummary_comment})
-var sZonalShiftSummary_shiftType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shiftType", ID: &iShiftType, Members: &mShiftType, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftSummary_shiftType})
-var sZonalShiftSummary_practiceRunOutcome = smithy.NewStaticSchema(smithy.StaticSchema{Member: "practiceRunOutcome", ID: &iPracticeRunOutcome, Members: &mPracticeRunOutcome, Type: smithy.ShapeTypeEnum, Ext: &eZonalShiftSummary_practiceRunOutcome})
-var sCancelPracticeRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelPracticeRunRequest, Members: &mCancelPracticeRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelPracticeRunRequest})
-var sCancelPracticeRunRequest_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eCancelPracticeRunRequest_zonalShiftId})
-var sCancelPracticeRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelPracticeRunResponse, Members: &mCancelPracticeRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelPracticeRunResponse})
-var sCancelPracticeRunResponse_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Type: smithy.ShapeTypeString, Ext: &eCancelPracticeRunResponse_zonalShiftId})
-var sCancelPracticeRunResponse_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eCancelPracticeRunResponse_resourceIdentifier})
-var sCancelPracticeRunResponse_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eCancelPracticeRunResponse_awayFrom})
-var sCancelPracticeRunResponse_expiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCancelPracticeRunResponse_expiryTime})
-var sCancelPracticeRunResponse_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCancelPracticeRunResponse_startTime})
-var sCancelPracticeRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iZonalShiftStatus, Members: &mZonalShiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eCancelPracticeRunResponse_status})
-var sCancelPracticeRunResponse_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eCancelPracticeRunResponse_comment})
-var sCancelZonalShiftRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelZonalShiftRequest, Members: &mCancelZonalShiftRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelZonalShiftRequest})
-var sCancelZonalShiftRequest_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eCancelZonalShiftRequest_zonalShiftId})
-var sZonalShift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZonalShift, Members: &mZonalShift, Type: smithy.ShapeTypeStructure, Ext: &eZonalShift})
-var sZonalShift_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Type: smithy.ShapeTypeString, Ext: &eZonalShift_zonalShiftId})
-var sZonalShift_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eZonalShift_resourceIdentifier})
-var sZonalShift_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eZonalShift_awayFrom})
-var sZonalShift_expiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &eZonalShift_expiryTime})
-var sZonalShift_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eZonalShift_startTime})
-var sZonalShift_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iZonalShiftStatus, Members: &mZonalShiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eZonalShift_status})
-var sZonalShift_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eZonalShift_comment})
-var sCreatePracticeRunConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePracticeRunConfigurationRequest, Members: &mCreatePracticeRunConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePracticeRunConfigurationRequest})
-var sCreatePracticeRunConfigurationRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreatePracticeRunConfigurationRequest_resourceIdentifier})
-var sCreatePracticeRunConfigurationRequest_blockedWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockedWindows", ID: &i_BlockedWindows, Members: &m_BlockedWindows, Type: smithy.ShapeTypeList, Ext: &eCreatePracticeRunConfigurationRequest_blockedWindows})
-var sCreatePracticeRunConfigurationRequest_blockedDates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockedDates", ID: &i_BlockedDates, Members: &m_BlockedDates, Type: smithy.ShapeTypeList, Ext: &eCreatePracticeRunConfigurationRequest_blockedDates})
-var sCreatePracticeRunConfigurationRequest_blockingAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockingAlarms", ID: &i_BlockingAlarms, Members: &m_BlockingAlarms, Type: smithy.ShapeTypeList, Ext: &eCreatePracticeRunConfigurationRequest_blockingAlarms})
-var sCreatePracticeRunConfigurationRequest_allowedWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedWindows", ID: &i_AllowedWindows, Members: &m_AllowedWindows, Type: smithy.ShapeTypeList, Ext: &eCreatePracticeRunConfigurationRequest_allowedWindows})
-var sCreatePracticeRunConfigurationRequest_outcomeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcomeAlarms", ID: &i_OutcomeAlarms, Members: &m_OutcomeAlarms, Type: smithy.ShapeTypeList, Ext: &eCreatePracticeRunConfigurationRequest_outcomeAlarms})
-var sCreatePracticeRunConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePracticeRunConfigurationResponse, Members: &mCreatePracticeRunConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePracticeRunConfigurationResponse})
-var sCreatePracticeRunConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreatePracticeRunConfigurationResponse_arn})
-var sCreatePracticeRunConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreatePracticeRunConfigurationResponse_name})
-var sCreatePracticeRunConfigurationResponse_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreatePracticeRunConfigurationResponse_zonalAutoshiftStatus})
-var sCreatePracticeRunConfigurationResponse_practiceRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "practiceRunConfiguration", ID: &iPracticeRunConfiguration, Members: &mPracticeRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreatePracticeRunConfigurationResponse_practiceRunConfiguration})
-var sDeletePracticeRunConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePracticeRunConfigurationRequest, Members: &mDeletePracticeRunConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePracticeRunConfigurationRequest})
-var sDeletePracticeRunConfigurationRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeletePracticeRunConfigurationRequest_resourceIdentifier})
-var sDeletePracticeRunConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePracticeRunConfigurationResponse, Members: &mDeletePracticeRunConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePracticeRunConfigurationResponse})
-var sDeletePracticeRunConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeletePracticeRunConfigurationResponse_arn})
-var sDeletePracticeRunConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeletePracticeRunConfigurationResponse_name})
-var sDeletePracticeRunConfigurationResponse_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeletePracticeRunConfigurationResponse_zonalAutoshiftStatus})
-var sGetAutoshiftObserverNotificationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAutoshiftObserverNotificationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAutoshiftObserverNotificationStatusRequest})
-var sGetAutoshiftObserverNotificationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAutoshiftObserverNotificationStatusResponse, Members: &mGetAutoshiftObserverNotificationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAutoshiftObserverNotificationStatusResponse})
-var sGetAutoshiftObserverNotificationStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAutoshiftObserverNotificationStatus, Members: &mAutoshiftObserverNotificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAutoshiftObserverNotificationStatusResponse_status})
-var sGetManagedResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedResourceRequest, Members: &mGetManagedResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedResourceRequest})
-var sGetManagedResourceRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetManagedResourceRequest_resourceIdentifier})
-var sGetManagedResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedResourceResponse, Members: &mGetManagedResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedResourceResponse})
-var sGetManagedResourceResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedResourceResponse_arn})
-var sGetManagedResourceResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetManagedResourceResponse_name})
-var sGetManagedResourceResponse_appliedWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedWeights", ID: &i_AppliedWeights, Members: &m_AppliedWeights, Type: smithy.ShapeTypeMap, Ext: &eGetManagedResourceResponse_appliedWeights})
-var sGetManagedResourceResponse_zonalShifts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShifts", ID: &i_ZonalShiftsInResource, Members: &m_ZonalShiftsInResource, Type: smithy.ShapeTypeList, Ext: &eGetManagedResourceResponse_zonalShifts})
-var sGetManagedResourceResponse_autoshifts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoshifts", ID: &i_AutoshiftsInResource, Members: &m_AutoshiftsInResource, Type: smithy.ShapeTypeList, Ext: &eGetManagedResourceResponse_autoshifts})
-var sGetManagedResourceResponse_practiceRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "practiceRunConfiguration", ID: &iPracticeRunConfiguration, Members: &mPracticeRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedResourceResponse_practiceRunConfiguration})
-var sGetManagedResourceResponse_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetManagedResourceResponse_zonalAutoshiftStatus})
-var sListAutoshiftsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutoshiftsRequest, Members: &mListAutoshiftsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAutoshiftsRequest})
-var sListAutoshiftsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListAutoshiftsRequest_nextToken})
-var sListAutoshiftsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAutoshiftExecutionStatus, Members: &mAutoshiftExecutionStatus, Traits: &t23, Type: smithy.ShapeTypeEnum, Ext: &eListAutoshiftsRequest_status})
-var sListAutoshiftsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListAutoshiftsRequest_maxResults})
-var sListAutoshiftsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutoshiftsResponse, Members: &mListAutoshiftsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAutoshiftsResponse})
-var sListAutoshiftsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_AutoshiftSummaries, Members: &m_AutoshiftSummaries, Type: smithy.ShapeTypeList, Ext: &eListAutoshiftsResponse_items})
-var sListAutoshiftsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAutoshiftsResponse_nextToken})
-var sListManagedResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedResourcesRequest, Members: &mListManagedResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedResourcesRequest})
-var sListManagedResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListManagedResourcesRequest_nextToken})
-var sListManagedResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListManagedResourcesRequest_maxResults})
-var sListManagedResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedResourcesResponse, Members: &mListManagedResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedResourcesResponse})
-var sListManagedResourcesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ManagedResourceSummaries, Members: &m_ManagedResourceSummaries, Type: smithy.ShapeTypeList, Ext: &eListManagedResourcesResponse_items})
-var sListManagedResourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListManagedResourcesResponse_nextToken})
-var sListZonalShiftsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListZonalShiftsRequest, Members: &mListZonalShiftsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListZonalShiftsRequest})
-var sListZonalShiftsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListZonalShiftsRequest_nextToken})
-var sListZonalShiftsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iZonalShiftStatus, Members: &mZonalShiftStatus, Traits: &t23, Type: smithy.ShapeTypeEnum, Ext: &eListZonalShiftsRequest_status})
-var sListZonalShiftsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListZonalShiftsRequest_maxResults})
-var sListZonalShiftsRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eListZonalShiftsRequest_resourceIdentifier})
-var sListZonalShiftsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListZonalShiftsResponse, Members: &mListZonalShiftsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListZonalShiftsResponse})
-var sListZonalShiftsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ZonalShiftSummaries, Members: &m_ZonalShiftSummaries, Type: smithy.ShapeTypeList, Ext: &eListZonalShiftsResponse_items})
-var sListZonalShiftsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListZonalShiftsResponse_nextToken})
-var sStartPracticeRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPracticeRunRequest, Members: &mStartPracticeRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartPracticeRunRequest})
-var sStartPracticeRunRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunRequest_resourceIdentifier})
-var sStartPracticeRunRequest_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunRequest_awayFrom})
-var sStartPracticeRunRequest_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunRequest_comment})
-var sStartPracticeRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPracticeRunResponse, Members: &mStartPracticeRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartPracticeRunResponse})
-var sStartPracticeRunResponse_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunResponse_zonalShiftId})
-var sStartPracticeRunResponse_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunResponse_resourceIdentifier})
-var sStartPracticeRunResponse_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunResponse_awayFrom})
-var sStartPracticeRunResponse_expiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeTimestamp, Ext: &eStartPracticeRunResponse_expiryTime})
-var sStartPracticeRunResponse_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eStartPracticeRunResponse_startTime})
-var sStartPracticeRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iZonalShiftStatus, Members: &mZonalShiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartPracticeRunResponse_status})
-var sStartPracticeRunResponse_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eStartPracticeRunResponse_comment})
-var sStartZonalShiftRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartZonalShiftRequest, Members: &mStartZonalShiftRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartZonalShiftRequest})
-var sStartZonalShiftRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartZonalShiftRequest_resourceIdentifier})
-var sStartZonalShiftRequest_awayFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awayFrom", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eStartZonalShiftRequest_awayFrom})
-var sStartZonalShiftRequest_expiresIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresIn", ID: &i_ExpiresIn, Type: smithy.ShapeTypeString, Ext: &eStartZonalShiftRequest_expiresIn})
-var sStartZonalShiftRequest_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eStartZonalShiftRequest_comment})
-var sUpdateAutoshiftObserverNotificationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAutoshiftObserverNotificationStatusRequest, Members: &mUpdateAutoshiftObserverNotificationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAutoshiftObserverNotificationStatusRequest})
-var sUpdateAutoshiftObserverNotificationStatusRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAutoshiftObserverNotificationStatus, Members: &mAutoshiftObserverNotificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAutoshiftObserverNotificationStatusRequest_status})
-var sUpdateAutoshiftObserverNotificationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAutoshiftObserverNotificationStatusResponse, Members: &mUpdateAutoshiftObserverNotificationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAutoshiftObserverNotificationStatusResponse})
-var sUpdateAutoshiftObserverNotificationStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAutoshiftObserverNotificationStatus, Members: &mAutoshiftObserverNotificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAutoshiftObserverNotificationStatusResponse_status})
-var sUpdatePracticeRunConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePracticeRunConfigurationRequest, Members: &mUpdatePracticeRunConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePracticeRunConfigurationRequest})
-var sUpdatePracticeRunConfigurationRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUpdatePracticeRunConfigurationRequest_resourceIdentifier})
-var sUpdatePracticeRunConfigurationRequest_blockedWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockedWindows", ID: &i_BlockedWindows, Members: &m_BlockedWindows, Type: smithy.ShapeTypeList, Ext: &eUpdatePracticeRunConfigurationRequest_blockedWindows})
-var sUpdatePracticeRunConfigurationRequest_blockedDates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockedDates", ID: &i_BlockedDates, Members: &m_BlockedDates, Type: smithy.ShapeTypeList, Ext: &eUpdatePracticeRunConfigurationRequest_blockedDates})
-var sUpdatePracticeRunConfigurationRequest_blockingAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blockingAlarms", ID: &i_BlockingAlarms, Members: &m_BlockingAlarms, Type: smithy.ShapeTypeList, Ext: &eUpdatePracticeRunConfigurationRequest_blockingAlarms})
-var sUpdatePracticeRunConfigurationRequest_allowedWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedWindows", ID: &i_AllowedWindows, Members: &m_AllowedWindows, Type: smithy.ShapeTypeList, Ext: &eUpdatePracticeRunConfigurationRequest_allowedWindows})
-var sUpdatePracticeRunConfigurationRequest_outcomeAlarms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcomeAlarms", ID: &i_OutcomeAlarms, Members: &m_OutcomeAlarms, Type: smithy.ShapeTypeList, Ext: &eUpdatePracticeRunConfigurationRequest_outcomeAlarms})
-var sUpdatePracticeRunConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePracticeRunConfigurationResponse, Members: &mUpdatePracticeRunConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePracticeRunConfigurationResponse})
-var sUpdatePracticeRunConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePracticeRunConfigurationResponse_arn})
-var sUpdatePracticeRunConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdatePracticeRunConfigurationResponse_name})
-var sUpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus})
-var sUpdatePracticeRunConfigurationResponse_practiceRunConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "practiceRunConfiguration", ID: &iPracticeRunConfiguration, Members: &mPracticeRunConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePracticeRunConfigurationResponse_practiceRunConfiguration})
-var sUpdateZonalAutoshiftConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateZonalAutoshiftConfigurationRequest, Members: &mUpdateZonalAutoshiftConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateZonalAutoshiftConfigurationRequest})
-var sUpdateZonalAutoshiftConfigurationRequest_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUpdateZonalAutoshiftConfigurationRequest_resourceIdentifier})
-var sUpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus})
-var sUpdateZonalAutoshiftConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateZonalAutoshiftConfigurationResponse, Members: &mUpdateZonalAutoshiftConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateZonalAutoshiftConfigurationResponse})
-var sUpdateZonalAutoshiftConfigurationResponse_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateZonalAutoshiftConfigurationResponse_resourceIdentifier})
-var sUpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalAutoshiftStatus", ID: &iZonalAutoshiftStatus, Members: &mZonalAutoshiftStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus})
-var sUpdateZonalShiftRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateZonalShiftRequest, Members: &mUpdateZonalShiftRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateZonalShiftRequest})
-var sUpdateZonalShiftRequest_zonalShiftId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zonalShiftId", ID: &i_ZonalShiftId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUpdateZonalShiftRequest_zonalShiftId})
-var sUpdateZonalShiftRequest_comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comment", ID: &i_ZonalShiftComment, Type: smithy.ShapeTypeString, Ext: &eUpdateZonalShiftRequest_comment})
-var sUpdateZonalShiftRequest_expiresIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresIn", ID: &i_ExpiresIn, Type: smithy.ShapeTypeString, Ext: &eUpdateZonalShiftRequest_expiresIn})
-
-var CancelPracticeRun = &sCancelPracticeRun
-
-var CancelZonalShift = &sCancelZonalShift
-
-var CreatePracticeRunConfiguration = &sCreatePracticeRunConfiguration
-
-var DeletePracticeRunConfiguration = &sDeletePracticeRunConfiguration
-
-var GetAutoshiftObserverNotificationStatus = &sGetAutoshiftObserverNotificationStatus
-
-var GetManagedResource = &sGetManagedResource
-
-var ListAutoshifts = &sListAutoshifts
-
-var ListManagedResources = &sListManagedResources
-
-var ListZonalShifts = &sListZonalShifts
-
-var StartPracticeRun = &sStartPracticeRun
-
-var StartZonalShift = &sStartZonalShift
-
-var UpdateAutoshiftObserverNotificationStatus = &sUpdateAutoshiftObserverNotificationStatus
-
-var UpdatePracticeRunConfiguration = &sUpdatePracticeRunConfiguration
-
-var UpdateZonalAutoshiftConfiguration = &sUpdateZonalAutoshiftConfiguration
-
-var UpdateZonalShift = &sUpdateZonalShift
-
-var _PercDataPlane = &s_PercDataPlane
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AllowedWindow = &s_AllowedWindow
-
-var _AllowedWindows = &s_AllowedWindows
-var _AllowedWindows_member = &s_AllowedWindows_member
-
-var AppliedStatus = &sAppliedStatus
-var AppliedStatus_APPLIED = &sAppliedStatus_APPLIED
-var AppliedStatus_NOT_APPLIED = &sAppliedStatus_NOT_APPLIED
-
-var _AppliedWeights = &s_AppliedWeights
-var _AppliedWeights_key = &s_AppliedWeights_key
-var _AppliedWeights_value = &s_AppliedWeights_value
-
-var AutoshiftAppliedStatus = &sAutoshiftAppliedStatus
-var AutoshiftAppliedStatus_APPLIED = &sAutoshiftAppliedStatus_APPLIED
-var AutoshiftAppliedStatus_NOT_APPLIED = &sAutoshiftAppliedStatus_NOT_APPLIED
-
-var AutoshiftExecutionStatus = &sAutoshiftExecutionStatus
-var AutoshiftExecutionStatus_ACTIVE = &sAutoshiftExecutionStatus_ACTIVE
-var AutoshiftExecutionStatus_COMPLETED = &sAutoshiftExecutionStatus_COMPLETED
-
-var AutoshiftInResource = &sAutoshiftInResource
-var AutoshiftInResource_appliedStatus = &sAutoshiftInResource_appliedStatus
-var AutoshiftInResource_awayFrom = &sAutoshiftInResource_awayFrom
-var AutoshiftInResource_startTime = &sAutoshiftInResource_startTime
-
-var AutoshiftObserverNotificationStatus = &sAutoshiftObserverNotificationStatus
-var AutoshiftObserverNotificationStatus_ENABLED = &sAutoshiftObserverNotificationStatus_ENABLED
-var AutoshiftObserverNotificationStatus_DISABLED = &sAutoshiftObserverNotificationStatus_DISABLED
-
-var _AutoshiftsInResource = &s_AutoshiftsInResource
-var _AutoshiftsInResource_member = &s_AutoshiftsInResource_member
-
-var _AutoshiftSummaries = &s_AutoshiftSummaries
-var _AutoshiftSummaries_member = &s_AutoshiftSummaries_member
-
-var AutoshiftSummary = &sAutoshiftSummary
-var AutoshiftSummary_awayFrom = &sAutoshiftSummary_awayFrom
-var AutoshiftSummary_endTime = &sAutoshiftSummary_endTime
-var AutoshiftSummary_startTime = &sAutoshiftSummary_startTime
-var AutoshiftSummary_status = &sAutoshiftSummary_status
-
-var _AvailabilityZone = &s_AvailabilityZone
-
-var _AvailabilityZones = &s_AvailabilityZones
-var _AvailabilityZones_member = &s_AvailabilityZones_member
-
-var _BlockedDate = &s_BlockedDate
-
-var _BlockedDates = &s_BlockedDates
-var _BlockedDates_member = &s_BlockedDates_member
-
-var _BlockedWindow = &s_BlockedWindow
-
-var _BlockedWindows = &s_BlockedWindows
-var _BlockedWindows_member = &s_BlockedWindows_member
-
-var _BlockingAlarms = &s_BlockingAlarms
-var _BlockingAlarms_member = &s_BlockingAlarms_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_reason = &sConflictException_reason
-var ConflictException_zonalShiftId = &sConflictException_zonalShiftId
-
-var ConflictExceptionReason = &sConflictExceptionReason
-var ConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS = &sConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS
-var ConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE = &sConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE
-var ConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT = &sConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT
-var ConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS = &sConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS
-var ConflictExceptionReason_AUTOSHIFT_ENABLED = &sConflictExceptionReason_AUTOSHIFT_ENABLED
-var ConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST = &sConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST
-var ConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE = &sConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE
-var ConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED = &sConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED
-var ConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED = &sConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED
-var ConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES = &sConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES
-var ConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS = &sConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS
-var ConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS = &sConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS
-
-var ControlCondition = &sControlCondition
-var ControlCondition_type = &sControlCondition_type
-var ControlCondition_alarmIdentifier = &sControlCondition_alarmIdentifier
-
-var ControlConditionType = &sControlConditionType
-var ControlConditionType_CLOUDWATCH = &sControlConditionType_CLOUDWATCH
-
-var _ExpiresIn = &s_ExpiresIn
-
-var _ExpiryTime = &s_ExpiryTime
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _ManagedResourceSummaries = &s_ManagedResourceSummaries
-var _ManagedResourceSummaries_member = &s_ManagedResourceSummaries_member
-
-var ManagedResourceSummary = &sManagedResourceSummary
-var ManagedResourceSummary_arn = &sManagedResourceSummary_arn
-var ManagedResourceSummary_name = &sManagedResourceSummary_name
-var ManagedResourceSummary_availabilityZones = &sManagedResourceSummary_availabilityZones
-var ManagedResourceSummary_appliedWeights = &sManagedResourceSummary_appliedWeights
-var ManagedResourceSummary_zonalShifts = &sManagedResourceSummary_zonalShifts
-var ManagedResourceSummary_autoshifts = &sManagedResourceSummary_autoshifts
-var ManagedResourceSummary_zonalAutoshiftStatus = &sManagedResourceSummary_zonalAutoshiftStatus
-var ManagedResourceSummary_practiceRunStatus = &sManagedResourceSummary_practiceRunStatus
-
-var _MaxResults = &s_MaxResults
-
-var _MetricIdentifier = &s_MetricIdentifier
-
-var _OutcomeAlarms = &s_OutcomeAlarms
-var _OutcomeAlarms_member = &s_OutcomeAlarms_member
-
-var PracticeRunConfiguration = &sPracticeRunConfiguration
-var PracticeRunConfiguration_blockingAlarms = &sPracticeRunConfiguration_blockingAlarms
-var PracticeRunConfiguration_outcomeAlarms = &sPracticeRunConfiguration_outcomeAlarms
-var PracticeRunConfiguration_blockedWindows = &sPracticeRunConfiguration_blockedWindows
-var PracticeRunConfiguration_allowedWindows = &sPracticeRunConfiguration_allowedWindows
-var PracticeRunConfiguration_blockedDates = &sPracticeRunConfiguration_blockedDates
-
-var PracticeRunOutcome = &sPracticeRunOutcome
-var PracticeRunOutcome_FAILED = &sPracticeRunOutcome_FAILED
-var PracticeRunOutcome_INTERRUPTED = &sPracticeRunOutcome_INTERRUPTED
-var PracticeRunOutcome_PENDING = &sPracticeRunOutcome_PENDING
-var PracticeRunOutcome_SUCCEEDED = &sPracticeRunOutcome_SUCCEEDED
-var PracticeRunOutcome_CAPACITY_CHECK_FAILED = &sPracticeRunOutcome_CAPACITY_CHECK_FAILED
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceIdentifier = &s_ResourceIdentifier
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ShiftType = &sShiftType
-var ShiftType_ZONAL_SHIFT = &sShiftType_ZONAL_SHIFT
-var ShiftType_PRACTICE_RUN = &sShiftType_PRACTICE_RUN
-var ShiftType_FIS_EXPERIMENT = &sShiftType_FIS_EXPERIMENT
-var ShiftType_ZONAL_AUTOSHIFT = &sShiftType_ZONAL_AUTOSHIFT
-
-var _StartTime = &s_StartTime
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_INVALID_EXPIRES_IN = &sValidationExceptionReason_INVALID_EXPIRES_IN
-var ValidationExceptionReason_INVALID_STATUS = &sValidationExceptionReason_INVALID_STATUS
-var ValidationExceptionReason_MISSING_VALUE = &sValidationExceptionReason_MISSING_VALUE
-var ValidationExceptionReason_INVALID_TOKEN = &sValidationExceptionReason_INVALID_TOKEN
-var ValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER = &sValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER
-var ValidationExceptionReason_INVALID_AZ = &sValidationExceptionReason_INVALID_AZ
-var ValidationExceptionReason_UNSUPPORTED_AZ = &sValidationExceptionReason_UNSUPPORTED_AZ
-var ValidationExceptionReason_INVALID_ALARM_CONDITION = &sValidationExceptionReason_INVALID_ALARM_CONDITION
-var ValidationExceptionReason_INVALID_CONDITION_TYPE = &sValidationExceptionReason_INVALID_CONDITION_TYPE
-var ValidationExceptionReason_INVALID_PRACTICE_BLOCKER = &sValidationExceptionReason_INVALID_PRACTICE_BLOCKER
-var ValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED = &sValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED
-var ValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED = &sValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED
-var ValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE = &sValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE
-var ValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW = &sValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW
-var ValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS = &sValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS
-
-var _Weight = &s_Weight
-
-var ZonalAutoshiftStatus = &sZonalAutoshiftStatus
-var ZonalAutoshiftStatus_ENABLED = &sZonalAutoshiftStatus_ENABLED
-var ZonalAutoshiftStatus_DISABLED = &sZonalAutoshiftStatus_DISABLED
-
-var _ZonalShiftComment = &s_ZonalShiftComment
-
-var _ZonalShiftId = &s_ZonalShiftId
-
-var ZonalShiftInResource = &sZonalShiftInResource
-var ZonalShiftInResource_appliedStatus = &sZonalShiftInResource_appliedStatus
-var ZonalShiftInResource_zonalShiftId = &sZonalShiftInResource_zonalShiftId
-var ZonalShiftInResource_resourceIdentifier = &sZonalShiftInResource_resourceIdentifier
-var ZonalShiftInResource_awayFrom = &sZonalShiftInResource_awayFrom
-var ZonalShiftInResource_expiryTime = &sZonalShiftInResource_expiryTime
-var ZonalShiftInResource_startTime = &sZonalShiftInResource_startTime
-var ZonalShiftInResource_comment = &sZonalShiftInResource_comment
-var ZonalShiftInResource_shiftType = &sZonalShiftInResource_shiftType
-var ZonalShiftInResource_practiceRunOutcome = &sZonalShiftInResource_practiceRunOutcome
-
-var _ZonalShiftsInResource = &s_ZonalShiftsInResource
-var _ZonalShiftsInResource_member = &s_ZonalShiftsInResource_member
-
-var ZonalShiftStatus = &sZonalShiftStatus
-var ZonalShiftStatus_ACTIVE = &sZonalShiftStatus_ACTIVE
-var ZonalShiftStatus_EXPIRED = &sZonalShiftStatus_EXPIRED
-var ZonalShiftStatus_CANCELED = &sZonalShiftStatus_CANCELED
-
-var _ZonalShiftSummaries = &s_ZonalShiftSummaries
-var _ZonalShiftSummaries_member = &s_ZonalShiftSummaries_member
-
-var ZonalShiftSummary = &sZonalShiftSummary
-var ZonalShiftSummary_zonalShiftId = &sZonalShiftSummary_zonalShiftId
-var ZonalShiftSummary_resourceIdentifier = &sZonalShiftSummary_resourceIdentifier
-var ZonalShiftSummary_awayFrom = &sZonalShiftSummary_awayFrom
-var ZonalShiftSummary_expiryTime = &sZonalShiftSummary_expiryTime
-var ZonalShiftSummary_startTime = &sZonalShiftSummary_startTime
-var ZonalShiftSummary_status = &sZonalShiftSummary_status
-var ZonalShiftSummary_comment = &sZonalShiftSummary_comment
-var ZonalShiftSummary_shiftType = &sZonalShiftSummary_shiftType
-var ZonalShiftSummary_practiceRunOutcome = &sZonalShiftSummary_practiceRunOutcome
-
-var CancelPracticeRunRequest = &sCancelPracticeRunRequest
-var CancelPracticeRunRequest_zonalShiftId = &sCancelPracticeRunRequest_zonalShiftId
-
-var CancelPracticeRunResponse = &sCancelPracticeRunResponse
-var CancelPracticeRunResponse_zonalShiftId = &sCancelPracticeRunResponse_zonalShiftId
-var CancelPracticeRunResponse_resourceIdentifier = &sCancelPracticeRunResponse_resourceIdentifier
-var CancelPracticeRunResponse_awayFrom = &sCancelPracticeRunResponse_awayFrom
-var CancelPracticeRunResponse_expiryTime = &sCancelPracticeRunResponse_expiryTime
-var CancelPracticeRunResponse_startTime = &sCancelPracticeRunResponse_startTime
-var CancelPracticeRunResponse_status = &sCancelPracticeRunResponse_status
-var CancelPracticeRunResponse_comment = &sCancelPracticeRunResponse_comment
-
-var CancelZonalShiftRequest = &sCancelZonalShiftRequest
-var CancelZonalShiftRequest_zonalShiftId = &sCancelZonalShiftRequest_zonalShiftId
-
-var ZonalShift = &sZonalShift
-var ZonalShift_zonalShiftId = &sZonalShift_zonalShiftId
-var ZonalShift_resourceIdentifier = &sZonalShift_resourceIdentifier
-var ZonalShift_awayFrom = &sZonalShift_awayFrom
-var ZonalShift_expiryTime = &sZonalShift_expiryTime
-var ZonalShift_startTime = &sZonalShift_startTime
-var ZonalShift_status = &sZonalShift_status
-var ZonalShift_comment = &sZonalShift_comment
-
-var CreatePracticeRunConfigurationRequest = &sCreatePracticeRunConfigurationRequest
-var CreatePracticeRunConfigurationRequest_resourceIdentifier = &sCreatePracticeRunConfigurationRequest_resourceIdentifier
-var CreatePracticeRunConfigurationRequest_blockedWindows = &sCreatePracticeRunConfigurationRequest_blockedWindows
-var CreatePracticeRunConfigurationRequest_blockedDates = &sCreatePracticeRunConfigurationRequest_blockedDates
-var CreatePracticeRunConfigurationRequest_blockingAlarms = &sCreatePracticeRunConfigurationRequest_blockingAlarms
-var CreatePracticeRunConfigurationRequest_allowedWindows = &sCreatePracticeRunConfigurationRequest_allowedWindows
-var CreatePracticeRunConfigurationRequest_outcomeAlarms = &sCreatePracticeRunConfigurationRequest_outcomeAlarms
-
-var CreatePracticeRunConfigurationResponse = &sCreatePracticeRunConfigurationResponse
-var CreatePracticeRunConfigurationResponse_arn = &sCreatePracticeRunConfigurationResponse_arn
-var CreatePracticeRunConfigurationResponse_name = &sCreatePracticeRunConfigurationResponse_name
-var CreatePracticeRunConfigurationResponse_zonalAutoshiftStatus = &sCreatePracticeRunConfigurationResponse_zonalAutoshiftStatus
-var CreatePracticeRunConfigurationResponse_practiceRunConfiguration = &sCreatePracticeRunConfigurationResponse_practiceRunConfiguration
-
-var DeletePracticeRunConfigurationRequest = &sDeletePracticeRunConfigurationRequest
-var DeletePracticeRunConfigurationRequest_resourceIdentifier = &sDeletePracticeRunConfigurationRequest_resourceIdentifier
-
-var DeletePracticeRunConfigurationResponse = &sDeletePracticeRunConfigurationResponse
-var DeletePracticeRunConfigurationResponse_arn = &sDeletePracticeRunConfigurationResponse_arn
-var DeletePracticeRunConfigurationResponse_name = &sDeletePracticeRunConfigurationResponse_name
-var DeletePracticeRunConfigurationResponse_zonalAutoshiftStatus = &sDeletePracticeRunConfigurationResponse_zonalAutoshiftStatus
-
-var GetAutoshiftObserverNotificationStatusRequest = &sGetAutoshiftObserverNotificationStatusRequest
-
-var GetAutoshiftObserverNotificationStatusResponse = &sGetAutoshiftObserverNotificationStatusResponse
-var GetAutoshiftObserverNotificationStatusResponse_status = &sGetAutoshiftObserverNotificationStatusResponse_status
-
-var GetManagedResourceRequest = &sGetManagedResourceRequest
-var GetManagedResourceRequest_resourceIdentifier = &sGetManagedResourceRequest_resourceIdentifier
-
-var GetManagedResourceResponse = &sGetManagedResourceResponse
-var GetManagedResourceResponse_arn = &sGetManagedResourceResponse_arn
-var GetManagedResourceResponse_name = &sGetManagedResourceResponse_name
-var GetManagedResourceResponse_appliedWeights = &sGetManagedResourceResponse_appliedWeights
-var GetManagedResourceResponse_zonalShifts = &sGetManagedResourceResponse_zonalShifts
-var GetManagedResourceResponse_autoshifts = &sGetManagedResourceResponse_autoshifts
-var GetManagedResourceResponse_practiceRunConfiguration = &sGetManagedResourceResponse_practiceRunConfiguration
-var GetManagedResourceResponse_zonalAutoshiftStatus = &sGetManagedResourceResponse_zonalAutoshiftStatus
-
-var ListAutoshiftsRequest = &sListAutoshiftsRequest
-var ListAutoshiftsRequest_nextToken = &sListAutoshiftsRequest_nextToken
-var ListAutoshiftsRequest_status = &sListAutoshiftsRequest_status
-var ListAutoshiftsRequest_maxResults = &sListAutoshiftsRequest_maxResults
-
-var ListAutoshiftsResponse = &sListAutoshiftsResponse
-var ListAutoshiftsResponse_items = &sListAutoshiftsResponse_items
-var ListAutoshiftsResponse_nextToken = &sListAutoshiftsResponse_nextToken
-
-var ListManagedResourcesRequest = &sListManagedResourcesRequest
-var ListManagedResourcesRequest_nextToken = &sListManagedResourcesRequest_nextToken
-var ListManagedResourcesRequest_maxResults = &sListManagedResourcesRequest_maxResults
-
-var ListManagedResourcesResponse = &sListManagedResourcesResponse
-var ListManagedResourcesResponse_items = &sListManagedResourcesResponse_items
-var ListManagedResourcesResponse_nextToken = &sListManagedResourcesResponse_nextToken
-
-var ListZonalShiftsRequest = &sListZonalShiftsRequest
-var ListZonalShiftsRequest_nextToken = &sListZonalShiftsRequest_nextToken
-var ListZonalShiftsRequest_status = &sListZonalShiftsRequest_status
-var ListZonalShiftsRequest_maxResults = &sListZonalShiftsRequest_maxResults
-var ListZonalShiftsRequest_resourceIdentifier = &sListZonalShiftsRequest_resourceIdentifier
-
-var ListZonalShiftsResponse = &sListZonalShiftsResponse
-var ListZonalShiftsResponse_items = &sListZonalShiftsResponse_items
-var ListZonalShiftsResponse_nextToken = &sListZonalShiftsResponse_nextToken
-
-var StartPracticeRunRequest = &sStartPracticeRunRequest
-var StartPracticeRunRequest_resourceIdentifier = &sStartPracticeRunRequest_resourceIdentifier
-var StartPracticeRunRequest_awayFrom = &sStartPracticeRunRequest_awayFrom
-var StartPracticeRunRequest_comment = &sStartPracticeRunRequest_comment
-
-var StartPracticeRunResponse = &sStartPracticeRunResponse
-var StartPracticeRunResponse_zonalShiftId = &sStartPracticeRunResponse_zonalShiftId
-var StartPracticeRunResponse_resourceIdentifier = &sStartPracticeRunResponse_resourceIdentifier
-var StartPracticeRunResponse_awayFrom = &sStartPracticeRunResponse_awayFrom
-var StartPracticeRunResponse_expiryTime = &sStartPracticeRunResponse_expiryTime
-var StartPracticeRunResponse_startTime = &sStartPracticeRunResponse_startTime
-var StartPracticeRunResponse_status = &sStartPracticeRunResponse_status
-var StartPracticeRunResponse_comment = &sStartPracticeRunResponse_comment
-
-var StartZonalShiftRequest = &sStartZonalShiftRequest
-var StartZonalShiftRequest_resourceIdentifier = &sStartZonalShiftRequest_resourceIdentifier
-var StartZonalShiftRequest_awayFrom = &sStartZonalShiftRequest_awayFrom
-var StartZonalShiftRequest_expiresIn = &sStartZonalShiftRequest_expiresIn
-var StartZonalShiftRequest_comment = &sStartZonalShiftRequest_comment
-
-var UpdateAutoshiftObserverNotificationStatusRequest = &sUpdateAutoshiftObserverNotificationStatusRequest
-var UpdateAutoshiftObserverNotificationStatusRequest_status = &sUpdateAutoshiftObserverNotificationStatusRequest_status
-
-var UpdateAutoshiftObserverNotificationStatusResponse = &sUpdateAutoshiftObserverNotificationStatusResponse
-var UpdateAutoshiftObserverNotificationStatusResponse_status = &sUpdateAutoshiftObserverNotificationStatusResponse_status
-
-var UpdatePracticeRunConfigurationRequest = &sUpdatePracticeRunConfigurationRequest
-var UpdatePracticeRunConfigurationRequest_resourceIdentifier = &sUpdatePracticeRunConfigurationRequest_resourceIdentifier
-var UpdatePracticeRunConfigurationRequest_blockedWindows = &sUpdatePracticeRunConfigurationRequest_blockedWindows
-var UpdatePracticeRunConfigurationRequest_blockedDates = &sUpdatePracticeRunConfigurationRequest_blockedDates
-var UpdatePracticeRunConfigurationRequest_blockingAlarms = &sUpdatePracticeRunConfigurationRequest_blockingAlarms
-var UpdatePracticeRunConfigurationRequest_allowedWindows = &sUpdatePracticeRunConfigurationRequest_allowedWindows
-var UpdatePracticeRunConfigurationRequest_outcomeAlarms = &sUpdatePracticeRunConfigurationRequest_outcomeAlarms
-
-var UpdatePracticeRunConfigurationResponse = &sUpdatePracticeRunConfigurationResponse
-var UpdatePracticeRunConfigurationResponse_arn = &sUpdatePracticeRunConfigurationResponse_arn
-var UpdatePracticeRunConfigurationResponse_name = &sUpdatePracticeRunConfigurationResponse_name
-var UpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus = &sUpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus
-var UpdatePracticeRunConfigurationResponse_practiceRunConfiguration = &sUpdatePracticeRunConfigurationResponse_practiceRunConfiguration
-
-var UpdateZonalAutoshiftConfigurationRequest = &sUpdateZonalAutoshiftConfigurationRequest
-var UpdateZonalAutoshiftConfigurationRequest_resourceIdentifier = &sUpdateZonalAutoshiftConfigurationRequest_resourceIdentifier
-var UpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus = &sUpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus
-
-var UpdateZonalAutoshiftConfigurationResponse = &sUpdateZonalAutoshiftConfigurationResponse
-var UpdateZonalAutoshiftConfigurationResponse_resourceIdentifier = &sUpdateZonalAutoshiftConfigurationResponse_resourceIdentifier
-var UpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus = &sUpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus
-
-var UpdateZonalShiftRequest = &sUpdateZonalShiftRequest
-var UpdateZonalShiftRequest_zonalShiftId = &sUpdateZonalShiftRequest_zonalShiftId
-var UpdateZonalShiftRequest_comment = &sUpdateZonalShiftRequest_comment
-var UpdateZonalShiftRequest_expiresIn = &sUpdateZonalShiftRequest_expiresIn
-
-var PercDataPlane = &smithy.ServiceSchema{Schema: &s_PercDataPlane, Version: "2022-10-30"}
+var shHho = s(&ihHho, nil, &t1, kO, &ehHho)
+var sDQBh = s(&iDQBh, nil, &t2, kO, &eDQBh)
+var sd7tv = s(&id7tv, nil, &t3, kO, &ed7tv)
+var sK0qy = s(&iK0qy, nil, &t4, kO, &eK0qy)
+var sMIzP = s(&iMIzP, nil, &t5, kO, &eMIzP)
+var sDRfM = s(&iDRfM, nil, &t6, kO, &eDRfM)
+var sxr4F = s(&ixr4F, nil, &t7, kO, &exr4F)
+var sgKRg = s(&igKRg, nil, &t8, kO, &egKRg)
+var sLN3l = s(&iLN3l, nil, &t9, kO, &eLN3l)
+var sWHlT = s(&iWHlT, nil, &t10, kO, &eWHlT)
+var sQaf1 = s(&iQaf1, nil, &t11, kO, &eQaf1)
+var sBlac = s(&iBlac, nil, &t12, kO, &eBlac)
+var sWsRp = s(&iWsRp, nil, &t13, kO, &eWsRp)
+var sVJK1 = s(&iVJK1, nil, &t14, kO, &eVJK1)
+var sYbbg = s(&iYbbg, nil, &t15, kO, &eYbbg)
+var sWviA = s(&iWviA, nil, nil, kV, &eWviA)
+var srhKV = s(&irhKV, &mrhKV, &t16, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var svAgw = s(&ivAgw, nil, nil, ks, &evAgw)
+var sW5M3 = s(&iW5M3, &mW5M3, nil, kL, &eW5M3)
+var sGvaK = f("member", &ivAgw, nil, nil, ks, &eGvaK)
+var spsu7 = s(&ipsu7, &mpsu7, nil, ke, &epsu7)
+var sJrWZ = f("APPLIED", &pUnit, nil, nil, kT, &eJrWZ)
+var sXX3Q = f("NOT_APPLIED", &pUnit, nil, nil, kT, &eXX3Q)
+var sjbai = s(&ijbai, &mjbai, nil, kM, &ejbai)
+var shb51 = f("key", &i9WlG, nil, nil, ks, &ehb51)
+var sinSa = f("value", &idQlv, nil, nil, kf, &einSa)
+var st2vY = s(&it2vY, &mt2vY, nil, ke, &et2vY)
+var sKf3X = f("APPLIED", &pUnit, nil, nil, kT, &eKf3X)
+var slwje = f("NOT_APPLIED", &pUnit, nil, nil, kT, &elwje)
+var s0PFu = s(&i0PFu, &m0PFu, nil, ke, &e0PFu)
+var seos6 = f("ACTIVE", &pUnit, nil, nil, kT, &eeos6)
+var sdrHk = f("COMPLETED", &pUnit, nil, nil, kT, &edrHk)
+var ssj0r = s(&isj0r, &msj0r, nil, kT, &esj0r)
+var sRGkQ = f("appliedStatus", &it2vY, &mt2vY, nil, ke, &eRGkQ)
+var sFaQK = f("awayFrom", &i9WlG, nil, nil, ks, &eFaQK)
+var sk6eV = f("startTime", &iGYCb, nil, nil, kt, &ek6eV)
+var syTRl = s(&iyTRl, &myTRl, nil, ke, &eyTRl)
+var sEM17 = f("ENABLED", &pUnit, nil, nil, kT, &eEM17)
+var sSqrJ = f("DISABLED", &pUnit, nil, nil, kT, &eSqrJ)
+var s6zbc = s(&i6zbc, &m6zbc, nil, kL, &e6zbc)
+var svmYH = f("member", &isj0r, &msj0r, nil, kT, &evmYH)
+var sYPjS = s(&iYPjS, &mYPjS, nil, kL, &eYPjS)
+var sPRVA = f("member", &ifRXX, &mfRXX, nil, kT, &ePRVA)
+var sfRXX = s(&ifRXX, &mfRXX, nil, kT, &efRXX)
+var sfGe8 = f("awayFrom", &i9WlG, nil, nil, ks, &efGe8)
+var sg8rn = f("endTime", &iG8nU, nil, nil, kt, &eg8rn)
+var sItMD = f("startTime", &iGYCb, nil, nil, kt, &eItMD)
+var sypjC = f("status", &i0PFu, &m0PFu, nil, ke, &eypjC)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var stdYk = s(&itdYk, &mtdYk, nil, kL, &etdYk)
+var sfJJ5 = f("member", &i9WlG, nil, nil, ks, &efJJ5)
+var sMhaZ = s(&iMhaZ, nil, nil, ks, &eMhaZ)
+var smK8P = s(&imK8P, &mmK8P, nil, kL, &emK8P)
+var sK7Hg = f("member", &iMhaZ, nil, nil, ks, &eK7Hg)
+var sYk46 = s(&iYk46, nil, nil, ks, &eYk46)
+var sAZ9y = s(&iAZ9y, &mAZ9y, nil, kL, &eAZ9y)
+var sEY7R = f("member", &iYk46, nil, nil, ks, &eEY7R)
+var sDxUN = s(&iDxUN, &mDxUN, nil, kL, &eDxUN)
+var skmKq = f("member", &icm7W, &mcm7W, nil, kT, &ekmKq)
+var srXRE = s(&irXRE, &mrXRE, &t17, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sjEja = f("reason", &ie7bz, &me7bz, nil, ke, &ejEja)
+var swrS8 = f("zonalShiftId", &pString, nil, nil, ks, &ewrS8)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sbC78 = f("ZONAL_SHIFT_ALREADY_EXISTS", &pUnit, nil, nil, kT, &ebC78)
+var sWB7R = f("ZONAL_SHIFT_STATUS_NOT_ACTIVE", &pUnit, nil, nil, kT, &eWB7R)
+var s1mCa = f("SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT", &pUnit, nil, nil, kT, &e1mCa)
+var smV51 = f("PRACTICE_CONFIGURATION_ALREADY_EXISTS", &pUnit, nil, nil, kT, &emV51)
+var sSW4d = f("AUTOSHIFT_ENABLED", &pUnit, nil, nil, kT, &eSW4d)
+var s8FpL = f("PRACTICE_CONFIGURATION_DOES_NOT_EXIST", &pUnit, nil, nil, kT, &e8FpL)
+var sxNyE = f("ZONAL_AUTOSHIFT_ACTIVE", &pUnit, nil, nil, kT, &exNyE)
+var sFdr5 = f("PRACTICE_OUTCOME_ALARMS_RED", &pUnit, nil, nil, kT, &eFdr5)
+var saeSM = f("PRACTICE_BLOCKING_ALARMS_RED", &pUnit, nil, nil, kT, &eaeSM)
+var sZOwP = f("PRACTICE_IN_BLOCKED_DATES", &pUnit, nil, nil, kT, &eZOwP)
+var sgJsn = f("PRACTICE_IN_BLOCKED_WINDOWS", &pUnit, nil, nil, kT, &egJsn)
+var sX7vK = f("PRACTICE_OUTSIDE_ALLOWED_WINDOWS", &pUnit, nil, nil, kT, &eX7vK)
+var scm7W = s(&icm7W, &mcm7W, nil, kT, &ecm7W)
+var sSepf = f("type", &iU5mA, &mU5mA, nil, ke, &eSepf)
+var sPlK4 = f("alarmIdentifier", &iO8O9, nil, nil, ks, &ePlK4)
+var sU5mA = s(&iU5mA, &mU5mA, nil, ke, &eU5mA)
+var s3RHa = f("CLOUDWATCH", &pUnit, nil, nil, kT, &e3RHa)
+var sfN4i = s(&ifN4i, nil, nil, ks, &efN4i)
+var sG8nU = s(&iG8nU, nil, nil, kt, &eG8nU)
+var sw1MU = s(&iw1MU, &mw1MU, &t18, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sTHXQ = s(&iTHXQ, &mTHXQ, nil, kL, &eTHXQ)
+var sXHFC = f("member", &iepel, &mepel, nil, kT, &eXHFC)
+var sepel = s(&iepel, &mepel, nil, kT, &eepel)
+var sRaAi = f("arn", &iL3Ec, nil, nil, ks, &eRaAi)
+var shbbD = f("name", &iSKtp, nil, nil, ks, &ehbbD)
+var sBXNG = f("availabilityZones", &itdYk, &mtdYk, nil, kL, &eBXNG)
+var sdUlO = f("appliedWeights", &ijbai, &mjbai, nil, kM, &edUlO)
+var sz0gM = f("zonalShifts", &iu4ZR, &mu4ZR, nil, kL, &ez0gM)
+var sbUNG = f("autoshifts", &i6zbc, &m6zbc, nil, kL, &ebUNG)
+var sGG25 = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &eGG25)
+var siS58 = f("practiceRunStatus", &if2We, &mf2We, nil, ke, &eiS58)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sO8O9 = s(&iO8O9, nil, nil, ks, &eO8O9)
+var sRxIo = s(&iRxIo, &mRxIo, nil, kL, &eRxIo)
+var sRIAk = f("member", &icm7W, &mcm7W, nil, kT, &eRIAk)
+var sRDjJ = s(&iRDjJ, &mRDjJ, nil, kT, &eRDjJ)
+var sVujb = f("blockingAlarms", &iDxUN, &mDxUN, nil, kL, &eVujb)
+var sMFAO = f("outcomeAlarms", &iRxIo, &mRxIo, nil, kL, &eMFAO)
+var selFM = f("blockedWindows", &iAZ9y, &mAZ9y, nil, kL, &eelFM)
+var sfxlI = f("allowedWindows", &iW5M3, &mW5M3, nil, kL, &efxlI)
+var sjwxE = f("blockedDates", &imK8P, &mmK8P, nil, kL, &ejwxE)
+var sSi7L = s(&iSi7L, &mSi7L, nil, ke, &eSi7L)
+var s468i = f("FAILED", &pUnit, nil, nil, kT, &e468i)
+var suP9q = f("INTERRUPTED", &pUnit, nil, nil, kT, &euP9q)
+var s2dao = f("PENDING", &pUnit, nil, nil, kT, &e2dao)
+var syL5J = f("SUCCEEDED", &pUnit, nil, nil, kT, &eyL5J)
+var sjLyj = f("CAPACITY_CHECK_FAILED", &pUnit, nil, nil, kT, &ejLyj)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t19, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sXKBH = s(&iXKBH, &mXKBH, nil, ke, &eXKBH)
+var s1wYW = f("ZONAL_SHIFT", &pUnit, nil, nil, kT, &e1wYW)
+var sEVBt = f("PRACTICE_RUN", &pUnit, nil, nil, kT, &eEVBt)
+var syUlL = f("FIS_EXPERIMENT", &pUnit, nil, nil, kT, &eyUlL)
+var s7CZk = f("ZONAL_AUTOSHIFT", &pUnit, nil, nil, kT, &e7CZk)
+var sGYCb = s(&iGYCb, nil, nil, kt, &eGYCb)
+var sOkKV = s(&iOkKV, &mOkKV, &t20, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t21, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sAD6p = f("INVALID_EXPIRES_IN", &pUnit, nil, nil, kT, &eAD6p)
+var sATlw = f("INVALID_STATUS", &pUnit, nil, nil, kT, &eATlw)
+var sxAHq = f("MISSING_VALUE", &pUnit, nil, nil, kT, &exAHq)
+var swcrJ = f("INVALID_TOKEN", &pUnit, nil, nil, kT, &ewcrJ)
+var sspWN = f("INVALID_RESOURCE_IDENTIFIER", &pUnit, nil, nil, kT, &espWN)
+var sf7y1 = f("INVALID_AZ", &pUnit, nil, nil, kT, &ef7y1)
+var sJRuR = f("UNSUPPORTED_AZ", &pUnit, nil, nil, kT, &eJRuR)
+var sn1bd = f("INVALID_ALARM_CONDITION", &pUnit, nil, nil, kT, &en1bd)
+var sbhZO = f("INVALID_CONDITION_TYPE", &pUnit, nil, nil, kT, &ebhZO)
+var sfBAn = f("INVALID_PRACTICE_BLOCKER", &pUnit, nil, nil, kT, &efBAn)
+var s835j = f("FIS_EXPERIMENT_UPDATE_NOT_ALLOWED", &pUnit, nil, nil, kT, &e835j)
+var soJ2Y = f("AUTOSHIFT_UPDATE_NOT_ALLOWED", &pUnit, nil, nil, kT, &eoJ2Y)
+var s5Cqf = f("UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE", &pUnit, nil, nil, kT, &e5Cqf)
+var srzrY = f("INVALID_PRACTICE_ALLOWED_WINDOW", &pUnit, nil, nil, kT, &erzrY)
+var sVsB8 = f("CONFLICTING_PRACTICE_WINDOWS", &pUnit, nil, nil, kT, &eVsB8)
+var sdQlv = s(&idQlv, nil, nil, kf, &edQlv)
+var sf2We = s(&if2We, &mf2We, nil, ke, &ef2We)
+var sWEHB = f("ENABLED", &pUnit, nil, nil, kT, &eWEHB)
+var svzCx = f("DISABLED", &pUnit, nil, nil, kT, &evzCx)
+var s74sU = s(&i74sU, nil, nil, ks, &e74sU)
+var snXTt = s(&inXTt, nil, nil, ks, &enXTt)
+var szt6G = s(&izt6G, &mzt6G, nil, kT, &ezt6G)
+var s0h6E = f("appliedStatus", &ipsu7, &mpsu7, nil, ke, &e0h6E)
+var s52Iz = f("zonalShiftId", &inXTt, nil, nil, ks, &e52Iz)
+var sBsVZ = f("resourceIdentifier", &iPXC9, nil, nil, ks, &eBsVZ)
+var saom9 = f("awayFrom", &i9WlG, nil, nil, ks, &eaom9)
+var s1NQ8 = f("expiryTime", &iG8nU, nil, nil, kt, &e1NQ8)
+var suTvW = f("startTime", &iGYCb, nil, nil, kt, &euTvW)
+var siuSB = f("comment", &i74sU, nil, nil, ks, &eiuSB)
+var sDmP8 = f("shiftType", &iXKBH, &mXKBH, nil, ke, &eDmP8)
+var sUrmZ = f("practiceRunOutcome", &iSi7L, &mSi7L, nil, ke, &eUrmZ)
+var su4ZR = s(&iu4ZR, &mu4ZR, nil, kL, &eu4ZR)
+var sULgc = f("member", &izt6G, &mzt6G, nil, kT, &eULgc)
+var sZhGX = s(&iZhGX, &mZhGX, nil, ke, &eZhGX)
+var s1ofi = f("ACTIVE", &pUnit, nil, nil, kT, &e1ofi)
+var sEwdu = f("EXPIRED", &pUnit, nil, nil, kT, &eEwdu)
+var sTI6Z = f("CANCELED", &pUnit, nil, nil, kT, &eTI6Z)
+var sPOjW = s(&iPOjW, &mPOjW, nil, kL, &ePOjW)
+var seVwx = f("member", &i166d, &m166d, nil, kT, &eeVwx)
+var s166d = s(&i166d, &m166d, nil, kT, &e166d)
+var sYvMr = f("zonalShiftId", &inXTt, nil, nil, ks, &eYvMr)
+var siU7e = f("resourceIdentifier", &iPXC9, nil, nil, ks, &eiU7e)
+var sNjU9 = f("awayFrom", &i9WlG, nil, nil, ks, &eNjU9)
+var sdH0Y = f("expiryTime", &iG8nU, nil, nil, kt, &edH0Y)
+var sfxcu = f("startTime", &iGYCb, nil, nil, kt, &efxcu)
+var s3eLL = f("status", &iZhGX, &mZhGX, nil, ke, &e3eLL)
+var sGHsA = f("comment", &i74sU, nil, nil, ks, &eGHsA)
+var suZAX = f("shiftType", &iXKBH, &mXKBH, nil, ke, &euZAX)
+var sNmE4 = f("practiceRunOutcome", &iSi7L, &mSi7L, nil, ke, &eNmE4)
+var sPO6o = s(&iPO6o, &mPO6o, nil, kT, &ePO6o)
+var sH4C8 = f("zonalShiftId", &inXTt, nil, &t22, ks, &eH4C8)
+var s8tjX = s(&i8tjX, &m8tjX, nil, kT, &e8tjX)
+var sHfg0 = f("zonalShiftId", &inXTt, nil, nil, ks, &eHfg0)
+var stKij = f("resourceIdentifier", &iPXC9, nil, nil, ks, &etKij)
+var s0dqv = f("awayFrom", &i9WlG, nil, nil, ks, &e0dqv)
+var spnly = f("expiryTime", &iG8nU, nil, nil, kt, &epnly)
+var s2ypZ = f("startTime", &iGYCb, nil, nil, kt, &e2ypZ)
+var sl0XY = f("status", &iZhGX, &mZhGX, nil, ke, &el0XY)
+var sRaxK = f("comment", &i74sU, nil, nil, ks, &eRaxK)
+var sL0tb = s(&iL0tb, &mL0tb, nil, kT, &eL0tb)
+var sHmtQ = f("zonalShiftId", &inXTt, nil, &t22, ks, &eHmtQ)
+var sZyud = s(&iZyud, &mZyud, nil, kT, &eZyud)
+var sFKNM = f("zonalShiftId", &inXTt, nil, nil, ks, &eFKNM)
+var sBnl2 = f("resourceIdentifier", &iPXC9, nil, nil, ks, &eBnl2)
+var sS981 = f("awayFrom", &i9WlG, nil, nil, ks, &eS981)
+var sazCf = f("expiryTime", &iG8nU, nil, nil, kt, &eazCf)
+var scYaw = f("startTime", &iGYCb, nil, nil, kt, &ecYaw)
+var sHYbl = f("status", &iZhGX, &mZhGX, nil, ke, &eHYbl)
+var sxOyC = f("comment", &i74sU, nil, nil, ks, &exOyC)
+var skNeV = s(&ikNeV, &mkNeV, nil, kT, &ekNeV)
+var s5mOh = f("resourceIdentifier", &iPXC9, nil, nil, ks, &e5mOh)
+var shk61 = f("blockedWindows", &iAZ9y, &mAZ9y, nil, kL, &ehk61)
+var sFmA5 = f("blockedDates", &imK8P, &mmK8P, nil, kL, &eFmA5)
+var sGpsn = f("blockingAlarms", &iDxUN, &mDxUN, nil, kL, &eGpsn)
+var s6xPa = f("allowedWindows", &iW5M3, &mW5M3, nil, kL, &e6xPa)
+var s6EJ5 = f("outcomeAlarms", &iRxIo, &mRxIo, nil, kL, &e6EJ5)
+var s0HyX = s(&i0HyX, &m0HyX, nil, kT, &e0HyX)
+var sY990 = f("arn", &iL3Ec, nil, nil, ks, &eY990)
+var sExYU = f("name", &iSKtp, nil, nil, ks, &eExYU)
+var sANzU = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &eANzU)
+var sevcJ = f("practiceRunConfiguration", &iRDjJ, &mRDjJ, nil, kT, &eevcJ)
+var seMoz = s(&ieMoz, &meMoz, nil, kT, &eeMoz)
+var s63nw = f("resourceIdentifier", &iPXC9, nil, &t22, ks, &e63nw)
+var suvzB = s(&iuvzB, &muvzB, nil, kT, &euvzB)
+var sEYUa = f("arn", &iL3Ec, nil, nil, ks, &eEYUa)
+var srTDo = f("name", &iSKtp, nil, nil, ks, &erTDo)
+var sVdnK = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &eVdnK)
+var sF2Is = s(&iF2Is, nil, nil, kT, &eF2Is)
+var sYFCP = s(&iYFCP, &mYFCP, nil, kT, &eYFCP)
+var sKCPG = f("status", &iyTRl, &myTRl, nil, ke, &eKCPG)
+var sqgQA = s(&iqgQA, &mqgQA, nil, kT, &eqgQA)
+var sqMNw = f("resourceIdentifier", &iPXC9, nil, &t22, ks, &eqMNw)
+var syE9O = s(&iyE9O, &myE9O, nil, kT, &eyE9O)
+var sW2ch = f("arn", &iL3Ec, nil, nil, ks, &eW2ch)
+var sLino = f("name", &iSKtp, nil, nil, ks, &eLino)
+var st1ZX = f("appliedWeights", &ijbai, &mjbai, nil, kM, &et1ZX)
+var siuZT = f("zonalShifts", &iu4ZR, &mu4ZR, nil, kL, &eiuZT)
+var sY5GV = f("autoshifts", &i6zbc, &m6zbc, nil, kL, &eY5GV)
+var sqk5c = f("practiceRunConfiguration", &iRDjJ, &mRDjJ, nil, kT, &eqk5c)
+var sB5Sj = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &eB5Sj)
+var sLFgW = s(&iLFgW, &mLFgW, nil, kT, &eLFgW)
+var snPLF = f("nextToken", &pString, nil, &t23, ks, &enPLF)
+var s53GO = f("status", &i0PFu, &m0PFu, &t24, ke, &e53GO)
+var slMxl = f("maxResults", &iXYwW, nil, &t25, ki, &elMxl)
+var sf3Io = s(&if3Io, &mf3Io, nil, kT, &ef3Io)
+var sNfxg = f("items", &iYPjS, &mYPjS, nil, kL, &eNfxg)
+var s5kPe = f("nextToken", &pString, nil, nil, ks, &e5kPe)
+var sCnac = s(&iCnac, &mCnac, nil, kT, &eCnac)
+var sWhDj = f("nextToken", &pString, nil, &t23, ks, &eWhDj)
+var s6yAI = f("maxResults", &iXYwW, nil, &t25, ki, &e6yAI)
+var sSwq1 = s(&iSwq1, &mSwq1, nil, kT, &eSwq1)
+var sBIsx = f("items", &iTHXQ, &mTHXQ, nil, kL, &eBIsx)
+var sXebt = f("nextToken", &pString, nil, nil, ks, &eXebt)
+var s4oUT = s(&i4oUT, &m4oUT, nil, kT, &e4oUT)
+var s44qG = f("nextToken", &pString, nil, &t23, ks, &e44qG)
+var snP1Z = f("status", &iZhGX, &mZhGX, &t24, ke, &enP1Z)
+var sTc7n = f("maxResults", &iXYwW, nil, &t25, ki, &eTc7n)
+var s5gUX = f("resourceIdentifier", &iPXC9, nil, &t26, ks, &e5gUX)
+var sv6Ql = s(&iv6Ql, &mv6Ql, nil, kT, &ev6Ql)
+var snSf3 = f("items", &iPOjW, &mPOjW, nil, kL, &enSf3)
+var sneaU = f("nextToken", &pString, nil, nil, ks, &eneaU)
+var sGihx = s(&iGihx, &mGihx, nil, kT, &eGihx)
+var sxR6r = f("resourceIdentifier", &iPXC9, nil, nil, ks, &exR6r)
+var scmo0 = f("awayFrom", &i9WlG, nil, nil, ks, &ecmo0)
+var sz3uf = f("comment", &i74sU, nil, nil, ks, &ez3uf)
+var s0ABr = s(&i0ABr, &m0ABr, nil, kT, &e0ABr)
+var sZc7I = f("zonalShiftId", &inXTt, nil, nil, ks, &eZc7I)
+var sWKY8 = f("resourceIdentifier", &iPXC9, nil, nil, ks, &eWKY8)
+var slCgj = f("awayFrom", &i9WlG, nil, nil, ks, &elCgj)
+var sKzuk = f("expiryTime", &iG8nU, nil, nil, kt, &eKzuk)
+var sSiPy = f("startTime", &iGYCb, nil, nil, kt, &eSiPy)
+var sTt8C = f("status", &iZhGX, &mZhGX, nil, ke, &eTt8C)
+var sxni3 = f("comment", &i74sU, nil, nil, ks, &exni3)
+var sFsx4 = s(&iFsx4, &mFsx4, nil, kT, &eFsx4)
+var sIXMG = f("resourceIdentifier", &iPXC9, nil, nil, ks, &eIXMG)
+var suqms = f("awayFrom", &i9WlG, nil, nil, ks, &euqms)
+var sX3VY = f("expiresIn", &ifN4i, nil, nil, ks, &eX3VY)
+var sotpQ = f("comment", &i74sU, nil, nil, ks, &eotpQ)
+var sb7Uw = s(&ib7Uw, &mb7Uw, nil, kT, &eb7Uw)
+var spzdS = f("status", &iyTRl, &myTRl, nil, ke, &epzdS)
+var s6ftY = s(&i6ftY, &m6ftY, nil, kT, &e6ftY)
+var sOjPe = f("status", &iyTRl, &myTRl, nil, ke, &eOjPe)
+var s06Rf = s(&i06Rf, &m06Rf, nil, kT, &e06Rf)
+var s4TsU = f("resourceIdentifier", &iPXC9, nil, &t22, ks, &e4TsU)
+var soxtt = f("blockedWindows", &iAZ9y, &mAZ9y, nil, kL, &eoxtt)
+var spkna = f("blockedDates", &imK8P, &mmK8P, nil, kL, &epkna)
+var sXJy3 = f("blockingAlarms", &iDxUN, &mDxUN, nil, kL, &eXJy3)
+var sXENi = f("allowedWindows", &iW5M3, &mW5M3, nil, kL, &eXENi)
+var sy8ll = f("outcomeAlarms", &iRxIo, &mRxIo, nil, kL, &ey8ll)
+var sINP3 = s(&iINP3, &mINP3, nil, kT, &eINP3)
+var shRGQ = f("arn", &iL3Ec, nil, nil, ks, &ehRGQ)
+var shKmp = f("name", &iSKtp, nil, nil, ks, &ehKmp)
+var sjOzs = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &ejOzs)
+var saLGF = f("practiceRunConfiguration", &iRDjJ, &mRDjJ, nil, kT, &eaLGF)
+var sEcNW = s(&iEcNW, &mEcNW, nil, kT, &eEcNW)
+var sCyuW = f("resourceIdentifier", &iPXC9, nil, &t22, ks, &eCyuW)
+var sdNen = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &edNen)
+var sy063 = s(&iy063, &my063, nil, kT, &ey063)
+var s9RAl = f("resourceIdentifier", &iPXC9, nil, nil, ks, &e9RAl)
+var si6fd = f("zonalAutoshiftStatus", &if2We, &mf2We, nil, ke, &ei6fd)
+var skUmj = s(&ikUmj, &mkUmj, nil, kT, &ekUmj)
+var sb3aX = f("zonalShiftId", &inXTt, nil, &t22, ks, &eb3aX)
+var sGhin = f("comment", &i74sU, nil, nil, ks, &eGhin)
+var sXptE = f("expiresIn", &ifN4i, nil, nil, ks, &eXptE)
+
+var CancelPracticeRun = &shHho
+
+var CancelZonalShift = &sDQBh
+
+var CreatePracticeRunConfiguration = &sd7tv
+
+var DeletePracticeRunConfiguration = &sK0qy
+
+var GetAutoshiftObserverNotificationStatus = &sMIzP
+
+var GetManagedResource = &sDRfM
+
+var ListAutoshifts = &sxr4F
+
+var ListManagedResources = &sgKRg
+
+var ListZonalShifts = &sLN3l
+
+var StartPracticeRun = &sWHlT
+
+var StartZonalShift = &sQaf1
+
+var UpdateAutoshiftObserverNotificationStatus = &sBlac
+
+var UpdatePracticeRunConfiguration = &sWsRp
+
+var UpdateZonalAutoshiftConfiguration = &sVJK1
+
+var UpdateZonalShift = &sYbbg
+
+var _PercDataPlane = &sWviA
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AllowedWindow = &svAgw
+
+var _AllowedWindows = &sW5M3
+var _AllowedWindows_member = &sGvaK
+
+var AppliedStatus = &spsu7
+var AppliedStatus_APPLIED = &sJrWZ
+var AppliedStatus_NOT_APPLIED = &sXX3Q
+
+var _AppliedWeights = &sjbai
+var _AppliedWeights_key = &shb51
+var _AppliedWeights_value = &sinSa
+
+var AutoshiftAppliedStatus = &st2vY
+var AutoshiftAppliedStatus_APPLIED = &sKf3X
+var AutoshiftAppliedStatus_NOT_APPLIED = &slwje
+
+var AutoshiftExecutionStatus = &s0PFu
+var AutoshiftExecutionStatus_ACTIVE = &seos6
+var AutoshiftExecutionStatus_COMPLETED = &sdrHk
+
+var AutoshiftInResource = &ssj0r
+var AutoshiftInResource_appliedStatus = &sRGkQ
+var AutoshiftInResource_awayFrom = &sFaQK
+var AutoshiftInResource_startTime = &sk6eV
+
+var AutoshiftObserverNotificationStatus = &syTRl
+var AutoshiftObserverNotificationStatus_ENABLED = &sEM17
+var AutoshiftObserverNotificationStatus_DISABLED = &sSqrJ
+
+var _AutoshiftsInResource = &s6zbc
+var _AutoshiftsInResource_member = &svmYH
+
+var _AutoshiftSummaries = &sYPjS
+var _AutoshiftSummaries_member = &sPRVA
+
+var AutoshiftSummary = &sfRXX
+var AutoshiftSummary_awayFrom = &sfGe8
+var AutoshiftSummary_endTime = &sg8rn
+var AutoshiftSummary_startTime = &sItMD
+var AutoshiftSummary_status = &sypjC
+
+var _AvailabilityZone = &s9WlG
+
+var _AvailabilityZones = &stdYk
+var _AvailabilityZones_member = &sfJJ5
+
+var _BlockedDate = &sMhaZ
+
+var _BlockedDates = &smK8P
+var _BlockedDates_member = &sK7Hg
+
+var _BlockedWindow = &sYk46
+
+var _BlockedWindows = &sAZ9y
+var _BlockedWindows_member = &sEY7R
+
+var _BlockingAlarms = &sDxUN
+var _BlockingAlarms_member = &skmKq
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_reason = &sjEja
+var ConflictException_zonalShiftId = &swrS8
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_ZONAL_SHIFT_ALREADY_EXISTS = &sbC78
+var ConflictExceptionReason_ZONAL_SHIFT_STATUS_NOT_ACTIVE = &sWB7R
+var ConflictExceptionReason_SIMULTANEOUS_ZONAL_SHIFTS_CONFLICT = &s1mCa
+var ConflictExceptionReason_PRACTICE_CONFIGURATION_ALREADY_EXISTS = &smV51
+var ConflictExceptionReason_AUTOSHIFT_ENABLED = &sSW4d
+var ConflictExceptionReason_PRACTICE_CONFIGURATION_DOES_NOT_EXIST = &s8FpL
+var ConflictExceptionReason_ZONAL_AUTOSHIFT_ACTIVE = &sxNyE
+var ConflictExceptionReason_PRACTICE_OUTCOME_ALARMS_RED = &sFdr5
+var ConflictExceptionReason_PRACTICE_BLOCKING_ALARMS_RED = &saeSM
+var ConflictExceptionReason_PRACTICE_IN_BLOCKED_DATES = &sZOwP
+var ConflictExceptionReason_PRACTICE_IN_BLOCKED_WINDOWS = &sgJsn
+var ConflictExceptionReason_PRACTICE_OUTSIDE_ALLOWED_WINDOWS = &sX7vK
+
+var ControlCondition = &scm7W
+var ControlCondition_type = &sSepf
+var ControlCondition_alarmIdentifier = &sPlK4
+
+var ControlConditionType = &sU5mA
+var ControlConditionType_CLOUDWATCH = &s3RHa
+
+var _ExpiresIn = &sfN4i
+
+var _ExpiryTime = &sG8nU
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _ManagedResourceSummaries = &sTHXQ
+var _ManagedResourceSummaries_member = &sXHFC
+
+var ManagedResourceSummary = &sepel
+var ManagedResourceSummary_arn = &sRaAi
+var ManagedResourceSummary_name = &shbbD
+var ManagedResourceSummary_availabilityZones = &sBXNG
+var ManagedResourceSummary_appliedWeights = &sdUlO
+var ManagedResourceSummary_zonalShifts = &sz0gM
+var ManagedResourceSummary_autoshifts = &sbUNG
+var ManagedResourceSummary_zonalAutoshiftStatus = &sGG25
+var ManagedResourceSummary_practiceRunStatus = &siS58
+
+var _MaxResults = &sXYwW
+
+var _MetricIdentifier = &sO8O9
+
+var _OutcomeAlarms = &sRxIo
+var _OutcomeAlarms_member = &sRIAk
+
+var PracticeRunConfiguration = &sRDjJ
+var PracticeRunConfiguration_blockingAlarms = &sVujb
+var PracticeRunConfiguration_outcomeAlarms = &sMFAO
+var PracticeRunConfiguration_blockedWindows = &selFM
+var PracticeRunConfiguration_allowedWindows = &sfxlI
+var PracticeRunConfiguration_blockedDates = &sjwxE
+
+var PracticeRunOutcome = &sSi7L
+var PracticeRunOutcome_FAILED = &s468i
+var PracticeRunOutcome_INTERRUPTED = &suP9q
+var PracticeRunOutcome_PENDING = &s2dao
+var PracticeRunOutcome_SUCCEEDED = &syL5J
+var PracticeRunOutcome_CAPACITY_CHECK_FAILED = &sjLyj
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceIdentifier = &sPXC9
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ShiftType = &sXKBH
+var ShiftType_ZONAL_SHIFT = &s1wYW
+var ShiftType_PRACTICE_RUN = &sEVBt
+var ShiftType_FIS_EXPERIMENT = &syUlL
+var ShiftType_ZONAL_AUTOSHIFT = &s7CZk
+
+var _StartTime = &sGYCb
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_INVALID_EXPIRES_IN = &sAD6p
+var ValidationExceptionReason_INVALID_STATUS = &sATlw
+var ValidationExceptionReason_MISSING_VALUE = &sxAHq
+var ValidationExceptionReason_INVALID_TOKEN = &swcrJ
+var ValidationExceptionReason_INVALID_RESOURCE_IDENTIFIER = &sspWN
+var ValidationExceptionReason_INVALID_AZ = &sf7y1
+var ValidationExceptionReason_UNSUPPORTED_AZ = &sJRuR
+var ValidationExceptionReason_INVALID_ALARM_CONDITION = &sn1bd
+var ValidationExceptionReason_INVALID_CONDITION_TYPE = &sbhZO
+var ValidationExceptionReason_INVALID_PRACTICE_BLOCKER = &sfBAn
+var ValidationExceptionReason_FIS_EXPERIMENT_UPDATE_NOT_ALLOWED = &s835j
+var ValidationExceptionReason_AUTOSHIFT_UPDATE_NOT_ALLOWED = &soJ2Y
+var ValidationExceptionReason_UNSUPPORTED_PRACTICE_CANCEL_SHIFT_TYPE = &s5Cqf
+var ValidationExceptionReason_INVALID_PRACTICE_ALLOWED_WINDOW = &srzrY
+var ValidationExceptionReason_CONFLICTING_PRACTICE_WINDOWS = &sVsB8
+
+var _Weight = &sdQlv
+
+var ZonalAutoshiftStatus = &sf2We
+var ZonalAutoshiftStatus_ENABLED = &sWEHB
+var ZonalAutoshiftStatus_DISABLED = &svzCx
+
+var _ZonalShiftComment = &s74sU
+
+var _ZonalShiftId = &snXTt
+
+var ZonalShiftInResource = &szt6G
+var ZonalShiftInResource_appliedStatus = &s0h6E
+var ZonalShiftInResource_zonalShiftId = &s52Iz
+var ZonalShiftInResource_resourceIdentifier = &sBsVZ
+var ZonalShiftInResource_awayFrom = &saom9
+var ZonalShiftInResource_expiryTime = &s1NQ8
+var ZonalShiftInResource_startTime = &suTvW
+var ZonalShiftInResource_comment = &siuSB
+var ZonalShiftInResource_shiftType = &sDmP8
+var ZonalShiftInResource_practiceRunOutcome = &sUrmZ
+
+var _ZonalShiftsInResource = &su4ZR
+var _ZonalShiftsInResource_member = &sULgc
+
+var ZonalShiftStatus = &sZhGX
+var ZonalShiftStatus_ACTIVE = &s1ofi
+var ZonalShiftStatus_EXPIRED = &sEwdu
+var ZonalShiftStatus_CANCELED = &sTI6Z
+
+var _ZonalShiftSummaries = &sPOjW
+var _ZonalShiftSummaries_member = &seVwx
+
+var ZonalShiftSummary = &s166d
+var ZonalShiftSummary_zonalShiftId = &sYvMr
+var ZonalShiftSummary_resourceIdentifier = &siU7e
+var ZonalShiftSummary_awayFrom = &sNjU9
+var ZonalShiftSummary_expiryTime = &sdH0Y
+var ZonalShiftSummary_startTime = &sfxcu
+var ZonalShiftSummary_status = &s3eLL
+var ZonalShiftSummary_comment = &sGHsA
+var ZonalShiftSummary_shiftType = &suZAX
+var ZonalShiftSummary_practiceRunOutcome = &sNmE4
+
+var CancelPracticeRunRequest = &sPO6o
+var CancelPracticeRunRequest_zonalShiftId = &sH4C8
+
+var CancelPracticeRunResponse = &s8tjX
+var CancelPracticeRunResponse_zonalShiftId = &sHfg0
+var CancelPracticeRunResponse_resourceIdentifier = &stKij
+var CancelPracticeRunResponse_awayFrom = &s0dqv
+var CancelPracticeRunResponse_expiryTime = &spnly
+var CancelPracticeRunResponse_startTime = &s2ypZ
+var CancelPracticeRunResponse_status = &sl0XY
+var CancelPracticeRunResponse_comment = &sRaxK
+
+var CancelZonalShiftRequest = &sL0tb
+var CancelZonalShiftRequest_zonalShiftId = &sHmtQ
+
+var ZonalShift = &sZyud
+var ZonalShift_zonalShiftId = &sFKNM
+var ZonalShift_resourceIdentifier = &sBnl2
+var ZonalShift_awayFrom = &sS981
+var ZonalShift_expiryTime = &sazCf
+var ZonalShift_startTime = &scYaw
+var ZonalShift_status = &sHYbl
+var ZonalShift_comment = &sxOyC
+
+var CreatePracticeRunConfigurationRequest = &skNeV
+var CreatePracticeRunConfigurationRequest_resourceIdentifier = &s5mOh
+var CreatePracticeRunConfigurationRequest_blockedWindows = &shk61
+var CreatePracticeRunConfigurationRequest_blockedDates = &sFmA5
+var CreatePracticeRunConfigurationRequest_blockingAlarms = &sGpsn
+var CreatePracticeRunConfigurationRequest_allowedWindows = &s6xPa
+var CreatePracticeRunConfigurationRequest_outcomeAlarms = &s6EJ5
+
+var CreatePracticeRunConfigurationResponse = &s0HyX
+var CreatePracticeRunConfigurationResponse_arn = &sY990
+var CreatePracticeRunConfigurationResponse_name = &sExYU
+var CreatePracticeRunConfigurationResponse_zonalAutoshiftStatus = &sANzU
+var CreatePracticeRunConfigurationResponse_practiceRunConfiguration = &sevcJ
+
+var DeletePracticeRunConfigurationRequest = &seMoz
+var DeletePracticeRunConfigurationRequest_resourceIdentifier = &s63nw
+
+var DeletePracticeRunConfigurationResponse = &suvzB
+var DeletePracticeRunConfigurationResponse_arn = &sEYUa
+var DeletePracticeRunConfigurationResponse_name = &srTDo
+var DeletePracticeRunConfigurationResponse_zonalAutoshiftStatus = &sVdnK
+
+var GetAutoshiftObserverNotificationStatusRequest = &sF2Is
+
+var GetAutoshiftObserverNotificationStatusResponse = &sYFCP
+var GetAutoshiftObserverNotificationStatusResponse_status = &sKCPG
+
+var GetManagedResourceRequest = &sqgQA
+var GetManagedResourceRequest_resourceIdentifier = &sqMNw
+
+var GetManagedResourceResponse = &syE9O
+var GetManagedResourceResponse_arn = &sW2ch
+var GetManagedResourceResponse_name = &sLino
+var GetManagedResourceResponse_appliedWeights = &st1ZX
+var GetManagedResourceResponse_zonalShifts = &siuZT
+var GetManagedResourceResponse_autoshifts = &sY5GV
+var GetManagedResourceResponse_practiceRunConfiguration = &sqk5c
+var GetManagedResourceResponse_zonalAutoshiftStatus = &sB5Sj
+
+var ListAutoshiftsRequest = &sLFgW
+var ListAutoshiftsRequest_nextToken = &snPLF
+var ListAutoshiftsRequest_status = &s53GO
+var ListAutoshiftsRequest_maxResults = &slMxl
+
+var ListAutoshiftsResponse = &sf3Io
+var ListAutoshiftsResponse_items = &sNfxg
+var ListAutoshiftsResponse_nextToken = &s5kPe
+
+var ListManagedResourcesRequest = &sCnac
+var ListManagedResourcesRequest_nextToken = &sWhDj
+var ListManagedResourcesRequest_maxResults = &s6yAI
+
+var ListManagedResourcesResponse = &sSwq1
+var ListManagedResourcesResponse_items = &sBIsx
+var ListManagedResourcesResponse_nextToken = &sXebt
+
+var ListZonalShiftsRequest = &s4oUT
+var ListZonalShiftsRequest_nextToken = &s44qG
+var ListZonalShiftsRequest_status = &snP1Z
+var ListZonalShiftsRequest_maxResults = &sTc7n
+var ListZonalShiftsRequest_resourceIdentifier = &s5gUX
+
+var ListZonalShiftsResponse = &sv6Ql
+var ListZonalShiftsResponse_items = &snSf3
+var ListZonalShiftsResponse_nextToken = &sneaU
+
+var StartPracticeRunRequest = &sGihx
+var StartPracticeRunRequest_resourceIdentifier = &sxR6r
+var StartPracticeRunRequest_awayFrom = &scmo0
+var StartPracticeRunRequest_comment = &sz3uf
+
+var StartPracticeRunResponse = &s0ABr
+var StartPracticeRunResponse_zonalShiftId = &sZc7I
+var StartPracticeRunResponse_resourceIdentifier = &sWKY8
+var StartPracticeRunResponse_awayFrom = &slCgj
+var StartPracticeRunResponse_expiryTime = &sKzuk
+var StartPracticeRunResponse_startTime = &sSiPy
+var StartPracticeRunResponse_status = &sTt8C
+var StartPracticeRunResponse_comment = &sxni3
+
+var StartZonalShiftRequest = &sFsx4
+var StartZonalShiftRequest_resourceIdentifier = &sIXMG
+var StartZonalShiftRequest_awayFrom = &suqms
+var StartZonalShiftRequest_expiresIn = &sX3VY
+var StartZonalShiftRequest_comment = &sotpQ
+
+var UpdateAutoshiftObserverNotificationStatusRequest = &sb7Uw
+var UpdateAutoshiftObserverNotificationStatusRequest_status = &spzdS
+
+var UpdateAutoshiftObserverNotificationStatusResponse = &s6ftY
+var UpdateAutoshiftObserverNotificationStatusResponse_status = &sOjPe
+
+var UpdatePracticeRunConfigurationRequest = &s06Rf
+var UpdatePracticeRunConfigurationRequest_resourceIdentifier = &s4TsU
+var UpdatePracticeRunConfigurationRequest_blockedWindows = &soxtt
+var UpdatePracticeRunConfigurationRequest_blockedDates = &spkna
+var UpdatePracticeRunConfigurationRequest_blockingAlarms = &sXJy3
+var UpdatePracticeRunConfigurationRequest_allowedWindows = &sXENi
+var UpdatePracticeRunConfigurationRequest_outcomeAlarms = &sy8ll
+
+var UpdatePracticeRunConfigurationResponse = &sINP3
+var UpdatePracticeRunConfigurationResponse_arn = &shRGQ
+var UpdatePracticeRunConfigurationResponse_name = &shKmp
+var UpdatePracticeRunConfigurationResponse_zonalAutoshiftStatus = &sjOzs
+var UpdatePracticeRunConfigurationResponse_practiceRunConfiguration = &saLGF
+
+var UpdateZonalAutoshiftConfigurationRequest = &sEcNW
+var UpdateZonalAutoshiftConfigurationRequest_resourceIdentifier = &sCyuW
+var UpdateZonalAutoshiftConfigurationRequest_zonalAutoshiftStatus = &sdNen
+
+var UpdateZonalAutoshiftConfigurationResponse = &sy063
+var UpdateZonalAutoshiftConfigurationResponse_resourceIdentifier = &s9RAl
+var UpdateZonalAutoshiftConfigurationResponse_zonalAutoshiftStatus = &si6fd
+
+var UpdateZonalShiftRequest = &skUmj
+var UpdateZonalShiftRequest_zonalShiftId = &sb3aX
+var UpdateZonalShiftRequest_comment = &sGhin
+var UpdateZonalShiftRequest_expiresIn = &sXptE
+
+var PercDataPlane = &smithy.ServiceSchema{Schema: &sWviA, Version: "2022-10-30"}

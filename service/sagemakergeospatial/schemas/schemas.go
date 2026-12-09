@@ -7,2096 +7,1799 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteEarthObservationJob                                     smithy.SchemaExtensions
-	eDeleteVectorEnrichmentJob                                     smithy.SchemaExtensions
-	eExportEarthObservationJob                                     smithy.SchemaExtensions
-	eExportVectorEnrichmentJob                                     smithy.SchemaExtensions
-	eGetEarthObservationJob                                        smithy.SchemaExtensions
-	eGetRasterDataCollection                                       smithy.SchemaExtensions
-	eGetTile                                                       smithy.SchemaExtensions
-	eGetVectorEnrichmentJob                                        smithy.SchemaExtensions
-	eListEarthObservationJobs                                      smithy.SchemaExtensions
-	eListRasterDataCollections                                     smithy.SchemaExtensions
-	eListTagsForResource                                           smithy.SchemaExtensions
-	eListVectorEnrichmentJobs                                      smithy.SchemaExtensions
-	eSearchRasterDataCollection                                    smithy.SchemaExtensions
-	eStartEarthObservationJob                                      smithy.SchemaExtensions
-	eStartVectorEnrichmentJob                                      smithy.SchemaExtensions
-	eStopEarthObservationJob                                       smithy.SchemaExtensions
-	eStopVectorEnrichmentJob                                       smithy.SchemaExtensions
-	eTagResource                                                   smithy.SchemaExtensions
-	eUntagResource                                                 smithy.SchemaExtensions
-	e_SageMakerGeospatial                                          smithy.SchemaExtensions
-	eAccessDeniedException                                         smithy.SchemaExtensions
-	eAccessDeniedException_Message                                 smithy.SchemaExtensions
-	e_AlgorithmNameCloudRemoval                                    smithy.SchemaExtensions
-	e_AlgorithmNameGeoMosaic                                       smithy.SchemaExtensions
-	e_AlgorithmNameResampling                                      smithy.SchemaExtensions
-	eAreaOfInterest                                                smithy.SchemaExtensions
-	eAreaOfInterest_AreaOfInterestGeometry                         smithy.SchemaExtensions
-	eAreaOfInterestGeometry                                        smithy.SchemaExtensions
-	eAreaOfInterestGeometry_PolygonGeometry                        smithy.SchemaExtensions
-	eAreaOfInterestGeometry_MultiPolygonGeometry                   smithy.SchemaExtensions
-	e_Arn                                                          smithy.SchemaExtensions
-	e_AssetsMap                                                    smithy.SchemaExtensions
-	e_AssetsMap_key                                                smithy.SchemaExtensions
-	e_AssetsMap_value                                              smithy.SchemaExtensions
-	eAssetValue                                                    smithy.SchemaExtensions
-	eAssetValue_Href                                               smithy.SchemaExtensions
-	eBandMathConfigInput                                           smithy.SchemaExtensions
-	eBandMathConfigInput_PredefinedIndices                         smithy.SchemaExtensions
-	eBandMathConfigInput_CustomIndices                             smithy.SchemaExtensions
-	e_BinaryFile                                                   smithy.SchemaExtensions
-	eCloudMaskingConfigInput                                       smithy.SchemaExtensions
-	eCloudRemovalConfigInput                                       smithy.SchemaExtensions
-	eCloudRemovalConfigInput_AlgorithmName                         smithy.SchemaExtensions
-	eCloudRemovalConfigInput_InterpolationValue                    smithy.SchemaExtensions
-	eCloudRemovalConfigInput_TargetBands                           smithy.SchemaExtensions
-	e_ComparisonOperator                                           smithy.SchemaExtensions
-	eConflictException                                             smithy.SchemaExtensions
-	eConflictException_Message                                     smithy.SchemaExtensions
-	eConflictException_ResourceId                                  smithy.SchemaExtensions
-	eCustomIndicesInput                                            smithy.SchemaExtensions
-	eCustomIndicesInput_Operations                                 smithy.SchemaExtensions
-	e_DataCollectionArn                                            smithy.SchemaExtensions
-	e_DataCollectionsList                                          smithy.SchemaExtensions
-	e_DataCollectionsList_member                                   smithy.SchemaExtensions
-	e_DataCollectionType                                           smithy.SchemaExtensions
-	e_EarthObservationJobArn                                       smithy.SchemaExtensions
-	eEarthObservationJobErrorDetails                               smithy.SchemaExtensions
-	eEarthObservationJobErrorDetails_Type                          smithy.SchemaExtensions
-	eEarthObservationJobErrorDetails_Message                       smithy.SchemaExtensions
-	e_EarthObservationJobErrorType                                 smithy.SchemaExtensions
-	e_EarthObservationJobExportStatus                              smithy.SchemaExtensions
-	e_EarthObservationJobList                                      smithy.SchemaExtensions
-	e_EarthObservationJobList_member                               smithy.SchemaExtensions
-	e_EarthObservationJobOutputBands                               smithy.SchemaExtensions
-	e_EarthObservationJobOutputBands_member                        smithy.SchemaExtensions
-	e_EarthObservationJobStatus                                    smithy.SchemaExtensions
-	eEoCloudCoverInput                                             smithy.SchemaExtensions
-	eEoCloudCoverInput_LowerBound                                  smithy.SchemaExtensions
-	eEoCloudCoverInput_UpperBound                                  smithy.SchemaExtensions
-	e_ExecutionRoleArn                                             smithy.SchemaExtensions
-	eExportErrorDetails                                            smithy.SchemaExtensions
-	eExportErrorDetails_ExportResults                              smithy.SchemaExtensions
-	eExportErrorDetails_ExportSourceImages                         smithy.SchemaExtensions
-	eExportErrorDetailsOutput                                      smithy.SchemaExtensions
-	eExportErrorDetailsOutput_Type                                 smithy.SchemaExtensions
-	eExportErrorDetailsOutput_Message                              smithy.SchemaExtensions
-	e_ExportErrorType                                              smithy.SchemaExtensions
-	eExportS3DataInput                                             smithy.SchemaExtensions
-	eExportS3DataInput_S3Uri                                       smithy.SchemaExtensions
-	eExportS3DataInput_KmsKeyId                                    smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutputConfig                         smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutputConfig_S3Data                  smithy.SchemaExtensions
-	eFilter                                                        smithy.SchemaExtensions
-	eFilter_Name                                                   smithy.SchemaExtensions
-	eFilter_Type                                                   smithy.SchemaExtensions
-	eFilter_Minimum                                                smithy.SchemaExtensions
-	eFilter_Maximum                                                smithy.SchemaExtensions
-	e_FilterList                                                   smithy.SchemaExtensions
-	e_FilterList_member                                            smithy.SchemaExtensions
-	eGeometry                                                      smithy.SchemaExtensions
-	eGeometry_Type                                                 smithy.SchemaExtensions
-	eGeometry_Coordinates                                          smithy.SchemaExtensions
-	eGeoMosaicConfigInput                                          smithy.SchemaExtensions
-	eGeoMosaicConfigInput_AlgorithmName                            smithy.SchemaExtensions
-	eGeoMosaicConfigInput_TargetBands                              smithy.SchemaExtensions
-	e_GroupBy                                                      smithy.SchemaExtensions
-	e_ImageSourceBandList                                          smithy.SchemaExtensions
-	e_ImageSourceBandList_member                                   smithy.SchemaExtensions
-	eInputConfigInput                                              smithy.SchemaExtensions
-	eInputConfigInput_PreviousEarthObservationJobArn               smithy.SchemaExtensions
-	eInputConfigInput_RasterDataCollectionQuery                    smithy.SchemaExtensions
-	eInputConfigOutput                                             smithy.SchemaExtensions
-	eInputConfigOutput_PreviousEarthObservationJobArn              smithy.SchemaExtensions
-	eInputConfigOutput_RasterDataCollectionQuery                   smithy.SchemaExtensions
-	eInternalServerException                                       smithy.SchemaExtensions
-	eInternalServerException_Message                               smithy.SchemaExtensions
-	eInternalServerException_ResourceId                            smithy.SchemaExtensions
-	eItemSource                                                    smithy.SchemaExtensions
-	eItemSource_Id                                                 smithy.SchemaExtensions
-	eItemSource_Geometry                                           smithy.SchemaExtensions
-	eItemSource_Assets                                             smithy.SchemaExtensions
-	eItemSource_DateTime                                           smithy.SchemaExtensions
-	eItemSource_Properties                                         smithy.SchemaExtensions
-	e_ItemSourceList                                               smithy.SchemaExtensions
-	e_ItemSourceList_member                                        smithy.SchemaExtensions
-	eJobConfigInput                                                smithy.SchemaExtensions
-	eJobConfigInput_BandMathConfig                                 smithy.SchemaExtensions
-	eJobConfigInput_ResamplingConfig                               smithy.SchemaExtensions
-	eJobConfigInput_TemporalStatisticsConfig                       smithy.SchemaExtensions
-	eJobConfigInput_CloudRemovalConfig                             smithy.SchemaExtensions
-	eJobConfigInput_ZonalStatisticsConfig                          smithy.SchemaExtensions
-	eJobConfigInput_GeoMosaicConfig                                smithy.SchemaExtensions
-	eJobConfigInput_StackConfig                                    smithy.SchemaExtensions
-	eJobConfigInput_CloudMaskingConfig                             smithy.SchemaExtensions
-	eJobConfigInput_LandCoverSegmentationConfig                    smithy.SchemaExtensions
-	e_KmsKey                                                       smithy.SchemaExtensions
-	eLandCoverSegmentationConfigInput                              smithy.SchemaExtensions
-	eLandsatCloudCoverLandInput                                    smithy.SchemaExtensions
-	eLandsatCloudCoverLandInput_LowerBound                         smithy.SchemaExtensions
-	eLandsatCloudCoverLandInput_UpperBound                         smithy.SchemaExtensions
-	e_LinearRing                                                   smithy.SchemaExtensions
-	e_LinearRing_member                                            smithy.SchemaExtensions
-	e_LinearRings                                                  smithy.SchemaExtensions
-	e_LinearRings_member                                           smithy.SchemaExtensions
-	e_LinearRingsList                                              smithy.SchemaExtensions
-	e_LinearRingsList_member                                       smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig                           smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_Arn                       smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_Name                      smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_CreationTime              smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_DurationInSeconds         smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_Status                    smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_OperationType             smithy.SchemaExtensions
-	eListEarthObservationJobOutputConfig_Tags                      smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig                           smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_Arn                       smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_Name                      smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_Type                      smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_CreationTime              smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_DurationInSeconds         smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_Status                    smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutputConfig_Tags                      smithy.SchemaExtensions
-	e_LogicalOperator                                              smithy.SchemaExtensions
-	eMapMatchingConfig                                             smithy.SchemaExtensions
-	eMapMatchingConfig_IdAttributeName                             smithy.SchemaExtensions
-	eMapMatchingConfig_YAttributeName                              smithy.SchemaExtensions
-	eMapMatchingConfig_XAttributeName                              smithy.SchemaExtensions
-	eMapMatchingConfig_TimestampAttributeName                      smithy.SchemaExtensions
-	eMultiPolygonGeometryInput                                     smithy.SchemaExtensions
-	eMultiPolygonGeometryInput_Coordinates                         smithy.SchemaExtensions
-	e_NextToken                                                    smithy.SchemaExtensions
-	eOperation                                                     smithy.SchemaExtensions
-	eOperation_Name                                                smithy.SchemaExtensions
-	eOperation_Equation                                            smithy.SchemaExtensions
-	eOperation_OutputType                                          smithy.SchemaExtensions
-	e_OperationsListInput                                          smithy.SchemaExtensions
-	e_OperationsListInput_member                                   smithy.SchemaExtensions
-	eOutputBand                                                    smithy.SchemaExtensions
-	eOutputBand_BandName                                           smithy.SchemaExtensions
-	eOutputBand_OutputDataType                                     smithy.SchemaExtensions
-	eOutputConfigInput                                             smithy.SchemaExtensions
-	eOutputConfigInput_S3Data                                      smithy.SchemaExtensions
-	eOutputResolutionResamplingInput                               smithy.SchemaExtensions
-	eOutputResolutionResamplingInput_UserDefined                   smithy.SchemaExtensions
-	eOutputResolutionStackInput                                    smithy.SchemaExtensions
-	eOutputResolutionStackInput_Predefined                         smithy.SchemaExtensions
-	eOutputResolutionStackInput_UserDefined                        smithy.SchemaExtensions
-	e_OutputType                                                   smithy.SchemaExtensions
-	ePlatformInput                                                 smithy.SchemaExtensions
-	ePlatformInput_Value                                           smithy.SchemaExtensions
-	ePlatformInput_ComparisonOperator                              smithy.SchemaExtensions
-	ePolygonGeometryInput                                          smithy.SchemaExtensions
-	ePolygonGeometryInput_Coordinates                              smithy.SchemaExtensions
-	e_Position                                                     smithy.SchemaExtensions
-	e_Position_member                                              smithy.SchemaExtensions
-	e_PredefinedResolution                                         smithy.SchemaExtensions
-	eProperties                                                    smithy.SchemaExtensions
-	eProperties_EoCloudCover                                       smithy.SchemaExtensions
-	eProperties_ViewOffNadir                                       smithy.SchemaExtensions
-	eProperties_ViewSunAzimuth                                     smithy.SchemaExtensions
-	eProperties_ViewSunElevation                                   smithy.SchemaExtensions
-	eProperties_Platform                                           smithy.SchemaExtensions
-	eProperties_LandsatCloudCoverLand                              smithy.SchemaExtensions
-	eProperty                                                      smithy.SchemaExtensions
-	eProperty_EoCloudCover                                         smithy.SchemaExtensions
-	eProperty_ViewOffNadir                                         smithy.SchemaExtensions
-	eProperty_ViewSunAzimuth                                       smithy.SchemaExtensions
-	eProperty_ViewSunElevation                                     smithy.SchemaExtensions
-	eProperty_Platform                                             smithy.SchemaExtensions
-	eProperty_LandsatCloudCoverLand                                smithy.SchemaExtensions
-	ePropertyFilter                                                smithy.SchemaExtensions
-	ePropertyFilter_Property                                       smithy.SchemaExtensions
-	ePropertyFilters                                               smithy.SchemaExtensions
-	ePropertyFilters_Properties                                    smithy.SchemaExtensions
-	ePropertyFilters_LogicalOperator                               smithy.SchemaExtensions
-	e_PropertyFiltersList                                          smithy.SchemaExtensions
-	e_PropertyFiltersList_member                                   smithy.SchemaExtensions
-	eRasterDataCollectionMetadata                                  smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_Name                             smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_Arn                              smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_Type                             smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_Description                      smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_DescriptionPageUrl               smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_SupportedFilters                 smithy.SchemaExtensions
-	eRasterDataCollectionMetadata_Tags                             smithy.SchemaExtensions
-	eRasterDataCollectionQueryInput                                smithy.SchemaExtensions
-	eRasterDataCollectionQueryInput_RasterDataCollectionArn        smithy.SchemaExtensions
-	eRasterDataCollectionQueryInput_TimeRangeFilter                smithy.SchemaExtensions
-	eRasterDataCollectionQueryInput_AreaOfInterest                 smithy.SchemaExtensions
-	eRasterDataCollectionQueryInput_PropertyFilters                smithy.SchemaExtensions
-	eRasterDataCollectionQueryOutput                               smithy.SchemaExtensions
-	eRasterDataCollectionQueryOutput_RasterDataCollectionArn       smithy.SchemaExtensions
-	eRasterDataCollectionQueryOutput_RasterDataCollectionName      smithy.SchemaExtensions
-	eRasterDataCollectionQueryOutput_TimeRangeFilter               smithy.SchemaExtensions
-	eRasterDataCollectionQueryOutput_AreaOfInterest                smithy.SchemaExtensions
-	eRasterDataCollectionQueryOutput_PropertyFilters               smithy.SchemaExtensions
-	eRasterDataCollectionQueryWithBandFilterInput                  smithy.SchemaExtensions
-	eRasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter  smithy.SchemaExtensions
-	eRasterDataCollectionQueryWithBandFilterInput_AreaOfInterest   smithy.SchemaExtensions
-	eRasterDataCollectionQueryWithBandFilterInput_PropertyFilters  smithy.SchemaExtensions
-	eRasterDataCollectionQueryWithBandFilterInput_BandFilter       smithy.SchemaExtensions
-	eResamplingConfigInput                                         smithy.SchemaExtensions
-	eResamplingConfigInput_OutputResolution                        smithy.SchemaExtensions
-	eResamplingConfigInput_AlgorithmName                           smithy.SchemaExtensions
-	eResamplingConfigInput_TargetBands                             smithy.SchemaExtensions
-	eResourceNotFoundException                                     smithy.SchemaExtensions
-	eResourceNotFoundException_Message                             smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                          smithy.SchemaExtensions
-	eReverseGeocodingConfig                                        smithy.SchemaExtensions
-	eReverseGeocodingConfig_YAttributeName                         smithy.SchemaExtensions
-	eReverseGeocodingConfig_XAttributeName                         smithy.SchemaExtensions
-	e_S3Uri                                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceId                      smithy.SchemaExtensions
-	e_SortOrder                                                    smithy.SchemaExtensions
-	eStackConfigInput                                              smithy.SchemaExtensions
-	eStackConfigInput_OutputResolution                             smithy.SchemaExtensions
-	eStackConfigInput_TargetBands                                  smithy.SchemaExtensions
-	e_StringListInput                                              smithy.SchemaExtensions
-	e_StringListInput_member                                       smithy.SchemaExtensions
-	e_TagKeyList                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                            smithy.SchemaExtensions
-	e_Tags                                                         smithy.SchemaExtensions
-	e_Tags_key                                                     smithy.SchemaExtensions
-	e_Tags_value                                                   smithy.SchemaExtensions
-	e_TargetOptions                                                smithy.SchemaExtensions
-	e_TemporalStatistics                                           smithy.SchemaExtensions
-	eTemporalStatisticsConfigInput                                 smithy.SchemaExtensions
-	eTemporalStatisticsConfigInput_GroupBy                         smithy.SchemaExtensions
-	eTemporalStatisticsConfigInput_Statistics                      smithy.SchemaExtensions
-	eTemporalStatisticsConfigInput_TargetBands                     smithy.SchemaExtensions
-	e_TemporalStatisticsListInput                                  smithy.SchemaExtensions
-	e_TemporalStatisticsListInput_member                           smithy.SchemaExtensions
-	eThrottlingException                                           smithy.SchemaExtensions
-	eThrottlingException_Message                                   smithy.SchemaExtensions
-	eThrottlingException_ResourceId                                smithy.SchemaExtensions
-	eTimeRangeFilterInput                                          smithy.SchemaExtensions
-	eTimeRangeFilterInput_StartTime                                smithy.SchemaExtensions
-	eTimeRangeFilterInput_EndTime                                  smithy.SchemaExtensions
-	eTimeRangeFilterOutput                                         smithy.SchemaExtensions
-	eTimeRangeFilterOutput_StartTime                               smithy.SchemaExtensions
-	eTimeRangeFilterOutput_EndTime                                 smithy.SchemaExtensions
-	e_Unit                                                         smithy.SchemaExtensions
-	eUserDefined                                                   smithy.SchemaExtensions
-	eUserDefined_Value                                             smithy.SchemaExtensions
-	eUserDefined_Unit                                              smithy.SchemaExtensions
-	eValidationException                                           smithy.SchemaExtensions
-	eValidationException_Message                                   smithy.SchemaExtensions
-	eValidationException_ResourceId                                smithy.SchemaExtensions
-	e_VectorEnrichmentJobArn                                       smithy.SchemaExtensions
-	eVectorEnrichmentJobConfig                                     smithy.SchemaExtensions
-	eVectorEnrichmentJobConfig_ReverseGeocodingConfig              smithy.SchemaExtensions
-	eVectorEnrichmentJobConfig_MapMatchingConfig                   smithy.SchemaExtensions
-	eVectorEnrichmentJobDataSourceConfigInput                      smithy.SchemaExtensions
-	eVectorEnrichmentJobDataSourceConfigInput_S3Data               smithy.SchemaExtensions
-	e_VectorEnrichmentJobDocumentType                              smithy.SchemaExtensions
-	eVectorEnrichmentJobErrorDetails                               smithy.SchemaExtensions
-	eVectorEnrichmentJobErrorDetails_ErrorType                     smithy.SchemaExtensions
-	eVectorEnrichmentJobErrorDetails_ErrorMessage                  smithy.SchemaExtensions
-	e_VectorEnrichmentJobErrorType                                 smithy.SchemaExtensions
-	eVectorEnrichmentJobExportErrorDetails                         smithy.SchemaExtensions
-	eVectorEnrichmentJobExportErrorDetails_Type                    smithy.SchemaExtensions
-	eVectorEnrichmentJobExportErrorDetails_Message                 smithy.SchemaExtensions
-	e_VectorEnrichmentJobExportErrorType                           smithy.SchemaExtensions
-	e_VectorEnrichmentJobExportStatus                              smithy.SchemaExtensions
-	eVectorEnrichmentJobInputConfig                                smithy.SchemaExtensions
-	eVectorEnrichmentJobInputConfig_DocumentType                   smithy.SchemaExtensions
-	eVectorEnrichmentJobInputConfig_DataSourceConfig               smithy.SchemaExtensions
-	e_VectorEnrichmentJobList                                      smithy.SchemaExtensions
-	e_VectorEnrichmentJobList_member                               smithy.SchemaExtensions
-	eVectorEnrichmentJobS3Data                                     smithy.SchemaExtensions
-	eVectorEnrichmentJobS3Data_S3Uri                               smithy.SchemaExtensions
-	eVectorEnrichmentJobS3Data_KmsKeyId                            smithy.SchemaExtensions
-	e_VectorEnrichmentJobStatus                                    smithy.SchemaExtensions
-	e_VectorEnrichmentJobType                                      smithy.SchemaExtensions
-	eViewOffNadirInput                                             smithy.SchemaExtensions
-	eViewOffNadirInput_LowerBound                                  smithy.SchemaExtensions
-	eViewOffNadirInput_UpperBound                                  smithy.SchemaExtensions
-	eViewSunAzimuthInput                                           smithy.SchemaExtensions
-	eViewSunAzimuthInput_LowerBound                                smithy.SchemaExtensions
-	eViewSunAzimuthInput_UpperBound                                smithy.SchemaExtensions
-	eViewSunElevationInput                                         smithy.SchemaExtensions
-	eViewSunElevationInput_LowerBound                              smithy.SchemaExtensions
-	eViewSunElevationInput_UpperBound                              smithy.SchemaExtensions
-	e_ZonalStatistics                                              smithy.SchemaExtensions
-	eZonalStatisticsConfigInput                                    smithy.SchemaExtensions
-	eZonalStatisticsConfigInput_ZoneS3Path                         smithy.SchemaExtensions
-	eZonalStatisticsConfigInput_Statistics                         smithy.SchemaExtensions
-	eZonalStatisticsConfigInput_TargetBands                        smithy.SchemaExtensions
-	eZonalStatisticsConfigInput_ZoneS3PathKmsKeyId                 smithy.SchemaExtensions
-	e_ZonalStatisticsListInput                                     smithy.SchemaExtensions
-	e_ZonalStatisticsListInput_member                              smithy.SchemaExtensions
-	eDeleteEarthObservationJobInput                                smithy.SchemaExtensions
-	eDeleteEarthObservationJobInput_Arn                            smithy.SchemaExtensions
-	eDeleteEarthObservationJobOutput                               smithy.SchemaExtensions
-	eDeleteVectorEnrichmentJobInput                                smithy.SchemaExtensions
-	eDeleteVectorEnrichmentJobInput_Arn                            smithy.SchemaExtensions
-	eDeleteVectorEnrichmentJobOutput                               smithy.SchemaExtensions
-	eExportEarthObservationJobInput                                smithy.SchemaExtensions
-	eExportEarthObservationJobInput_Arn                            smithy.SchemaExtensions
-	eExportEarthObservationJobInput_ClientToken                    smithy.SchemaExtensions
-	eExportEarthObservationJobInput_ExecutionRoleArn               smithy.SchemaExtensions
-	eExportEarthObservationJobInput_OutputConfig                   smithy.SchemaExtensions
-	eExportEarthObservationJobInput_ExportSourceImages             smithy.SchemaExtensions
-	eExportEarthObservationJobOutput                               smithy.SchemaExtensions
-	eExportEarthObservationJobOutput_Arn                           smithy.SchemaExtensions
-	eExportEarthObservationJobOutput_CreationTime                  smithy.SchemaExtensions
-	eExportEarthObservationJobOutput_ExportStatus                  smithy.SchemaExtensions
-	eExportEarthObservationJobOutput_ExecutionRoleArn              smithy.SchemaExtensions
-	eExportEarthObservationJobOutput_OutputConfig                  smithy.SchemaExtensions
-	eExportEarthObservationJobOutput_ExportSourceImages            smithy.SchemaExtensions
-	eExportVectorEnrichmentJobInput                                smithy.SchemaExtensions
-	eExportVectorEnrichmentJobInput_Arn                            smithy.SchemaExtensions
-	eExportVectorEnrichmentJobInput_ClientToken                    smithy.SchemaExtensions
-	eExportVectorEnrichmentJobInput_ExecutionRoleArn               smithy.SchemaExtensions
-	eExportVectorEnrichmentJobInput_OutputConfig                   smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutput                               smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutput_Arn                           smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutput_CreationTime                  smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutput_ExecutionRoleArn              smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutput_ExportStatus                  smithy.SchemaExtensions
-	eExportVectorEnrichmentJobOutput_OutputConfig                  smithy.SchemaExtensions
-	eGetEarthObservationJobInput                                   smithy.SchemaExtensions
-	eGetEarthObservationJobInput_Arn                               smithy.SchemaExtensions
-	eGetEarthObservationJobOutput                                  smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_Arn                              smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_Name                             smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_CreationTime                     smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_DurationInSeconds                smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_Status                           smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_KmsKeyId                         smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_InputConfig                      smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_JobConfig                        smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_OutputBands                      smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_ExecutionRoleArn                 smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_ErrorDetails                     smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_ExportStatus                     smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_ExportErrorDetails               smithy.SchemaExtensions
-	eGetEarthObservationJobOutput_Tags                             smithy.SchemaExtensions
-	eGetRasterDataCollectionInput                                  smithy.SchemaExtensions
-	eGetRasterDataCollectionInput_Arn                              smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput                                 smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_Name                            smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_Arn                             smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_Type                            smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_Description                     smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_DescriptionPageUrl              smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_SupportedFilters                smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_ImageSourceBands                smithy.SchemaExtensions
-	eGetRasterDataCollectionOutput_Tags                            smithy.SchemaExtensions
-	eGetTileInput                                                  smithy.SchemaExtensions
-	eGetTileInput_x                                                smithy.SchemaExtensions
-	eGetTileInput_y                                                smithy.SchemaExtensions
-	eGetTileInput_z                                                smithy.SchemaExtensions
-	eGetTileInput_ImageAssets                                      smithy.SchemaExtensions
-	eGetTileInput_Target                                           smithy.SchemaExtensions
-	eGetTileInput_Arn                                              smithy.SchemaExtensions
-	eGetTileInput_ImageMask                                        smithy.SchemaExtensions
-	eGetTileInput_OutputFormat                                     smithy.SchemaExtensions
-	eGetTileInput_TimeRangeFilter                                  smithy.SchemaExtensions
-	eGetTileInput_PropertyFilters                                  smithy.SchemaExtensions
-	eGetTileInput_OutputDataType                                   smithy.SchemaExtensions
-	eGetTileInput_ExecutionRoleArn                                 smithy.SchemaExtensions
-	eGetTileOutput                                                 smithy.SchemaExtensions
-	eGetTileOutput_BinaryFile                                      smithy.SchemaExtensions
-	eGetVectorEnrichmentJobInput                                   smithy.SchemaExtensions
-	eGetVectorEnrichmentJobInput_Arn                               smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput                                  smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_Arn                              smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_Type                             smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_Name                             smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_CreationTime                     smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_DurationInSeconds                smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_Status                           smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_KmsKeyId                         smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_InputConfig                      smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_JobConfig                        smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_ExecutionRoleArn                 smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_ErrorDetails                     smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_ExportStatus                     smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_ExportErrorDetails               smithy.SchemaExtensions
-	eGetVectorEnrichmentJobOutput_Tags                             smithy.SchemaExtensions
-	eListEarthObservationJobInput                                  smithy.SchemaExtensions
-	eListEarthObservationJobInput_StatusEquals                     smithy.SchemaExtensions
-	eListEarthObservationJobInput_SortOrder                        smithy.SchemaExtensions
-	eListEarthObservationJobInput_SortBy                           smithy.SchemaExtensions
-	eListEarthObservationJobInput_NextToken                        smithy.SchemaExtensions
-	eListEarthObservationJobInput_MaxResults                       smithy.SchemaExtensions
-	eListEarthObservationJobOutput                                 smithy.SchemaExtensions
-	eListEarthObservationJobOutput_EarthObservationJobSummaries    smithy.SchemaExtensions
-	eListEarthObservationJobOutput_NextToken                       smithy.SchemaExtensions
-	eListRasterDataCollectionsInput                                smithy.SchemaExtensions
-	eListRasterDataCollectionsInput_NextToken                      smithy.SchemaExtensions
-	eListRasterDataCollectionsInput_MaxResults                     smithy.SchemaExtensions
-	eListRasterDataCollectionsOutput                               smithy.SchemaExtensions
-	eListRasterDataCollectionsOutput_RasterDataCollectionSummaries smithy.SchemaExtensions
-	eListRasterDataCollectionsOutput_NextToken                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                              smithy.SchemaExtensions
-	eListVectorEnrichmentJobInput                                  smithy.SchemaExtensions
-	eListVectorEnrichmentJobInput_StatusEquals                     smithy.SchemaExtensions
-	eListVectorEnrichmentJobInput_SortOrder                        smithy.SchemaExtensions
-	eListVectorEnrichmentJobInput_SortBy                           smithy.SchemaExtensions
-	eListVectorEnrichmentJobInput_NextToken                        smithy.SchemaExtensions
-	eListVectorEnrichmentJobInput_MaxResults                       smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutput                                 smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries    smithy.SchemaExtensions
-	eListVectorEnrichmentJobOutput_NextToken                       smithy.SchemaExtensions
-	eSearchRasterDataCollectionInput                               smithy.SchemaExtensions
-	eSearchRasterDataCollectionInput_Arn                           smithy.SchemaExtensions
-	eSearchRasterDataCollectionInput_RasterDataCollectionQuery     smithy.SchemaExtensions
-	eSearchRasterDataCollectionInput_NextToken                     smithy.SchemaExtensions
-	eSearchRasterDataCollectionOutput                              smithy.SchemaExtensions
-	eSearchRasterDataCollectionOutput_ApproximateResultCount       smithy.SchemaExtensions
-	eSearchRasterDataCollectionOutput_NextToken                    smithy.SchemaExtensions
-	eSearchRasterDataCollectionOutput_Items                        smithy.SchemaExtensions
-	eStartEarthObservationJobInput                                 smithy.SchemaExtensions
-	eStartEarthObservationJobInput_Name                            smithy.SchemaExtensions
-	eStartEarthObservationJobInput_ClientToken                     smithy.SchemaExtensions
-	eStartEarthObservationJobInput_KmsKeyId                        smithy.SchemaExtensions
-	eStartEarthObservationJobInput_InputConfig                     smithy.SchemaExtensions
-	eStartEarthObservationJobInput_JobConfig                       smithy.SchemaExtensions
-	eStartEarthObservationJobInput_ExecutionRoleArn                smithy.SchemaExtensions
-	eStartEarthObservationJobInput_Tags                            smithy.SchemaExtensions
-	eStartEarthObservationJobOutput                                smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_Name                           smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_Arn                            smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_CreationTime                   smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_DurationInSeconds              smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_Status                         smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_KmsKeyId                       smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_InputConfig                    smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_JobConfig                      smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_ExecutionRoleArn               smithy.SchemaExtensions
-	eStartEarthObservationJobOutput_Tags                           smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput                                 smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_Name                            smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_ClientToken                     smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_KmsKeyId                        smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_InputConfig                     smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_JobConfig                       smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_ExecutionRoleArn                smithy.SchemaExtensions
-	eStartVectorEnrichmentJobInput_Tags                            smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput                                smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_Name                           smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_Arn                            smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_Type                           smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_CreationTime                   smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_DurationInSeconds              smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_Status                         smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_KmsKeyId                       smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_InputConfig                    smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_JobConfig                      smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_ExecutionRoleArn               smithy.SchemaExtensions
-	eStartVectorEnrichmentJobOutput_Tags                           smithy.SchemaExtensions
-	eStopEarthObservationJobInput                                  smithy.SchemaExtensions
-	eStopEarthObservationJobInput_Arn                              smithy.SchemaExtensions
-	eStopEarthObservationJobOutput                                 smithy.SchemaExtensions
-	eStopVectorEnrichmentJobInput                                  smithy.SchemaExtensions
-	eStopVectorEnrichmentJobInput_Arn                              smithy.SchemaExtensions
-	eStopVectorEnrichmentJobOutput                                 smithy.SchemaExtensions
-	eTagResourceRequest                                            smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                       smithy.SchemaExtensions
-	eTagResourceResponse                                           smithy.SchemaExtensions
-	eUntagResourceRequest                                          smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                              smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                  smithy.SchemaExtensions
-	eUntagResourceResponse                                         smithy.SchemaExtensions
+const ns = "com.amazonaws.sagemakergeospatial"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iDeleteEarthObservationJob                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DeleteEarthObservationJob"}
-	iDeleteVectorEnrichmentJob                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DeleteVectorEnrichmentJob"}
-	iExportEarthObservationJob                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportEarthObservationJob"}
-	iExportVectorEnrichmentJob                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportVectorEnrichmentJob"}
-	iGetEarthObservationJob                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetEarthObservationJob"}
-	iGetRasterDataCollection                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetRasterDataCollection"}
-	iGetTile                                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetTile"}
-	iGetVectorEnrichmentJob                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetVectorEnrichmentJob"}
-	iListEarthObservationJobs                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListEarthObservationJobs"}
-	iListRasterDataCollections                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListRasterDataCollections"}
-	iListTagsForResource                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListTagsForResource"}
-	iListVectorEnrichmentJobs                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListVectorEnrichmentJobs"}
-	iSearchRasterDataCollection                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "SearchRasterDataCollection"}
-	iStartEarthObservationJob                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StartEarthObservationJob"}
-	iStartVectorEnrichmentJob                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StartVectorEnrichmentJob"}
-	iStopEarthObservationJob                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StopEarthObservationJob"}
-	iStopVectorEnrichmentJob                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StopVectorEnrichmentJob"}
-	iTagResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TagResource"}
-	iUntagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "UntagResource"}
-	i_SageMakerGeospatial                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "SageMakerGeospatial"}
-	iAccessDeniedException                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AccessDeniedException"}
-	i_AlgorithmNameCloudRemoval                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AlgorithmNameCloudRemoval"}
-	i_AlgorithmNameGeoMosaic                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AlgorithmNameGeoMosaic"}
-	i_AlgorithmNameResampling                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AlgorithmNameResampling"}
-	iAreaOfInterest                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AreaOfInterest"}
-	iAreaOfInterestGeometry                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AreaOfInterestGeometry"}
-	i_Arn                                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Arn"}
-	i_AssetsMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AssetsMap"}
-	iAssetValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "AssetValue"}
-	iBandMathConfigInput                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "BandMathConfigInput"}
-	i_BinaryFile                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "BinaryFile"}
-	iCloudMaskingConfigInput                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "CloudMaskingConfigInput"}
-	iCloudRemovalConfigInput                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "CloudRemovalConfigInput"}
-	i_ComparisonOperator                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ComparisonOperator"}
-	iConflictException                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ConflictException"}
-	iCustomIndicesInput                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "CustomIndicesInput"}
-	i_DataCollectionArn                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DataCollectionArn"}
-	i_DataCollectionsList                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DataCollectionsList"}
-	i_DataCollectionType                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DataCollectionType"}
-	i_EarthObservationJobArn                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobArn"}
-	iEarthObservationJobErrorDetails              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobErrorDetails"}
-	i_EarthObservationJobErrorType                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobErrorType"}
-	i_EarthObservationJobExportStatus             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobExportStatus"}
-	i_EarthObservationJobList                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobList"}
-	i_EarthObservationJobOutputBands              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobOutputBands"}
-	i_EarthObservationJobStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EarthObservationJobStatus"}
-	iEoCloudCoverInput                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "EoCloudCoverInput"}
-	i_ExecutionRoleArn                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExecutionRoleArn"}
-	iExportErrorDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportErrorDetails"}
-	iExportErrorDetailsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportErrorDetailsOutput"}
-	i_ExportErrorType                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportErrorType"}
-	iExportS3DataInput                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportS3DataInput"}
-	iExportVectorEnrichmentJobOutputConfig        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportVectorEnrichmentJobOutputConfig"}
-	iFilter                                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Filter"}
-	i_FilterList                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "FilterList"}
-	iGeometry                                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Geometry"}
-	iGeoMosaicConfigInput                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GeoMosaicConfigInput"}
-	i_GroupBy                                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GroupBy"}
-	i_ImageSourceBandList                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ImageSourceBandList"}
-	iInputConfigInput                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "InputConfigInput"}
-	iInputConfigOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "InputConfigOutput"}
-	iInternalServerException                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "InternalServerException"}
-	iItemSource                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ItemSource"}
-	i_ItemSourceList                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ItemSourceList"}
-	iJobConfigInput                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "JobConfigInput"}
-	i_KmsKey                                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "KmsKey"}
-	iLandCoverSegmentationConfigInput             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "LandCoverSegmentationConfigInput"}
-	iLandsatCloudCoverLandInput                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "LandsatCloudCoverLandInput"}
-	i_LinearRing                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "LinearRing"}
-	i_LinearRings                                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "LinearRings"}
-	i_LinearRingsList                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "LinearRingsList"}
-	iListEarthObservationJobOutputConfig          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListEarthObservationJobOutputConfig"}
-	iListVectorEnrichmentJobOutputConfig          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListVectorEnrichmentJobOutputConfig"}
-	i_LogicalOperator                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "LogicalOperator"}
-	iMapMatchingConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "MapMatchingConfig"}
-	iMultiPolygonGeometryInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "MultiPolygonGeometryInput"}
-	i_NextToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "NextToken"}
-	iOperation                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Operation"}
-	i_OperationsListInput                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "OperationsListInput"}
-	iOutputBand                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "OutputBand"}
-	iOutputConfigInput                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "OutputConfigInput"}
-	iOutputResolutionResamplingInput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "OutputResolutionResamplingInput"}
-	iOutputResolutionStackInput                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "OutputResolutionStackInput"}
-	i_OutputType                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "OutputType"}
-	iPlatformInput                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "PlatformInput"}
-	iPolygonGeometryInput                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "PolygonGeometryInput"}
-	i_Position                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Position"}
-	i_PredefinedResolution                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "PredefinedResolution"}
-	iProperties                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Properties"}
-	iProperty                                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Property"}
-	iPropertyFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "PropertyFilter"}
-	iPropertyFilters                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "PropertyFilters"}
-	i_PropertyFiltersList                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "PropertyFiltersList"}
-	iRasterDataCollectionMetadata                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "RasterDataCollectionMetadata"}
-	iRasterDataCollectionQueryInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "RasterDataCollectionQueryInput"}
-	iRasterDataCollectionQueryOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "RasterDataCollectionQueryOutput"}
-	iRasterDataCollectionQueryWithBandFilterInput = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "RasterDataCollectionQueryWithBandFilterInput"}
-	iResamplingConfigInput                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ResamplingConfigInput"}
-	iResourceNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ResourceNotFoundException"}
-	iReverseGeocodingConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ReverseGeocodingConfig"}
-	i_S3Uri                                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "S3Uri"}
-	iServiceQuotaExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ServiceQuotaExceededException"}
-	i_SortOrder                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "SortOrder"}
-	iStackConfigInput                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StackConfigInput"}
-	i_StringListInput                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StringListInput"}
-	i_TagKeyList                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TagKeyList"}
-	i_Tags                                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Tags"}
-	i_TargetOptions                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TargetOptions"}
-	i_TemporalStatistics                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TemporalStatistics"}
-	iTemporalStatisticsConfigInput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TemporalStatisticsConfigInput"}
-	i_TemporalStatisticsListInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TemporalStatisticsListInput"}
-	iThrottlingException                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ThrottlingException"}
-	iTimeRangeFilterInput                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TimeRangeFilterInput"}
-	iTimeRangeFilterOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TimeRangeFilterOutput"}
-	i_Unit                                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "Unit"}
-	iUserDefined                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "UserDefined"}
-	iValidationException                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ValidationException"}
-	i_VectorEnrichmentJobArn                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobArn"}
-	iVectorEnrichmentJobConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobConfig"}
-	iVectorEnrichmentJobDataSourceConfigInput     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobDataSourceConfigInput"}
-	i_VectorEnrichmentJobDocumentType             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobDocumentType"}
-	iVectorEnrichmentJobErrorDetails              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobErrorDetails"}
-	i_VectorEnrichmentJobErrorType                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobErrorType"}
-	iVectorEnrichmentJobExportErrorDetails        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobExportErrorDetails"}
-	i_VectorEnrichmentJobExportErrorType          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobExportErrorType"}
-	i_VectorEnrichmentJobExportStatus             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobExportStatus"}
-	iVectorEnrichmentJobInputConfig               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobInputConfig"}
-	i_VectorEnrichmentJobList                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobList"}
-	iVectorEnrichmentJobS3Data                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobS3Data"}
-	i_VectorEnrichmentJobStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobStatus"}
-	i_VectorEnrichmentJobType                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "VectorEnrichmentJobType"}
-	iViewOffNadirInput                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ViewOffNadirInput"}
-	iViewSunAzimuthInput                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ViewSunAzimuthInput"}
-	iViewSunElevationInput                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ViewSunElevationInput"}
-	i_ZonalStatistics                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ZonalStatistics"}
-	iZonalStatisticsConfigInput                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ZonalStatisticsConfigInput"}
-	i_ZonalStatisticsListInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ZonalStatisticsListInput"}
-	iDeleteEarthObservationJobInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DeleteEarthObservationJobInput"}
-	iDeleteEarthObservationJobOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DeleteEarthObservationJobOutput"}
-	iDeleteVectorEnrichmentJobInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DeleteVectorEnrichmentJobInput"}
-	iDeleteVectorEnrichmentJobOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "DeleteVectorEnrichmentJobOutput"}
-	iExportEarthObservationJobInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportEarthObservationJobInput"}
-	iExportEarthObservationJobOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportEarthObservationJobOutput"}
-	iExportVectorEnrichmentJobInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportVectorEnrichmentJobInput"}
-	iExportVectorEnrichmentJobOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ExportVectorEnrichmentJobOutput"}
-	iGetEarthObservationJobInput                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetEarthObservationJobInput"}
-	iGetEarthObservationJobOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetEarthObservationJobOutput"}
-	iGetRasterDataCollectionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetRasterDataCollectionInput"}
-	iGetRasterDataCollectionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetRasterDataCollectionOutput"}
-	iGetTileInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetTileInput"}
-	iGetTileOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetTileOutput"}
-	iGetVectorEnrichmentJobInput                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetVectorEnrichmentJobInput"}
-	iGetVectorEnrichmentJobOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "GetVectorEnrichmentJobOutput"}
-	iListEarthObservationJobInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListEarthObservationJobInput"}
-	iListEarthObservationJobOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListEarthObservationJobOutput"}
-	iListRasterDataCollectionsInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListRasterDataCollectionsInput"}
-	iListRasterDataCollectionsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListRasterDataCollectionsOutput"}
-	iListTagsForResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListTagsForResourceResponse"}
-	iListVectorEnrichmentJobInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListVectorEnrichmentJobInput"}
-	iListVectorEnrichmentJobOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "ListVectorEnrichmentJobOutput"}
-	iSearchRasterDataCollectionInput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "SearchRasterDataCollectionInput"}
-	iSearchRasterDataCollectionOutput             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "SearchRasterDataCollectionOutput"}
-	iStartEarthObservationJobInput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StartEarthObservationJobInput"}
-	iStartEarthObservationJobOutput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StartEarthObservationJobOutput"}
-	iStartVectorEnrichmentJobInput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StartVectorEnrichmentJobInput"}
-	iStartVectorEnrichmentJobOutput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StartVectorEnrichmentJobOutput"}
-	iStopEarthObservationJobInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StopEarthObservationJobInput"}
-	iStopEarthObservationJobOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StopEarthObservationJobOutput"}
-	iStopVectorEnrichmentJobInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StopVectorEnrichmentJobInput"}
-	iStopVectorEnrichmentJobOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "StopVectorEnrichmentJobOutput"}
-	iTagResourceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TagResourceRequest"}
-	iTagResourceResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "TagResourceResponse"}
-	iUntagResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergeospatial", Name: "UntagResourceResponse"}
-	pString                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pFloat                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-	pTimestamp                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pDouble                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pBoolean                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var emIRx,
+	eyjM3,
+	etzsU,
+	eTVFw,
+	e3HcP,
+	evHGo,
+	eKB7I,
+	eb7l5,
+	eynlc,
+	edq2Q,
+	eM9Sf,
+	ehxvj,
+	eRVHG,
+	eYhYw,
+	e95eN,
+	ege2O,
+	efwMi,
+	eTF9d,
+	edZFM,
+	e9heL,
+	erhKV, exSnA,
+	e1hAG,
+	eU5FY,
+	ePCRu,
+	eYJVT, etSuh,
+	eXmJF, eCmt8, eSeYu,
+	ec9eP,
+	eHrKb, enhz9, eveZM,
+	e73Nb, eUNCb,
+	eY2X3, ek3rL, eO3Te,
+	e5b4v,
+	eX5wg,
+	eOu62, eEaNj, eobvu, e5otB,
+	eoxVa,
+	erXRE, eNc7w, eq6sr,
+	eiwgB, eUpSP,
+	ewdnO,
+	ePP02, edAW7,
+	eua3l,
+	eriUo,
+	eQAoj, eQu12, eOxeC,
+	ejltF,
+	eQzKT,
+	eKzvo, er2d8,
+	emmoA, e0UiV,
+	eJrWh,
+	eA00d, emfGK, ecFaV,
+	e8l7X,
+	eeX9F, e7Svk, eazaW,
+	eKIwr, ey6SB, erg0W,
+	eMTcM,
+	eL6q9, eOLLJ, ehi85,
+	evQhq, eco0W,
+	eq2Rq, eioYp, eaOVN, ehOkr, edRGH,
+	eWXeG, eYLE4,
+	eIHXP, eZAyP, ecSJm,
+	e2lFS, elmn0, eOUzs,
+	ehNHv,
+	efkNo, eq2ut,
+	eMmZt, eHrJD, erumE,
+	etSWo, ed1lx, elPOk,
+	ew1MU, evx6u, ec4py,
+	eZs7j, eaCov, e5Prs, enQWn, e1J24, e3sax,
+	eRRmx, eYIJN,
+	eTDRU, egzrz, ePLQT, evSYV, edoy5, eEKVA, etY8Z, e6FkX, ei3J6, ezBCX,
+	eyG8G,
+	eihcW,
+	eMJFU, eZFBI, eqO91,
+	edzLm, erJUu,
+	eEW6Q, eXlX5,
+	eqbKy, efth8,
+	ejEaS, eyOEt, eY3n5, eKcUu, eX2DH, eCntO, edinj, eJEO5,
+	eh63X, eLL0f, euhEW, eGuqE, elwMb, eLzye, epVUb, eOE8h,
+	eLaek,
+	eBVpd, egdTC, e98ft, elr8x, emsT6,
+	eDAHb, eGh8b,
+	eEW8R,
+	e9XJI, eO5NU, eOmQi, eQ9uE,
+	eUs6y, emmvd,
+	elmLV, edfKv, eht1s,
+	edx9p, e5nqF,
+	eajEv, eMS9w,
+	ej0PB, eMBti, exGCY,
+	evHEx,
+	eAANS, eBGRK, eOqAg,
+	eStPW, eQB19,
+	e6RL9, enFn1,
+	e7NiN,
+	eiPWm, exm7x, ejefM, eF53a, eyPXz, eo9X7, eGRJQ,
+	etHbg, eMX5P, eJqlh, eEGEY, eaAcs, eBTF8, eKm3Y,
+	ej01C, eBbBG,
+	eKfHl, ex7SH, eivT5,
+	ePkwD, egbTg,
+	etXHA, eSnto, edmsY, elNpI, eSq86, eKYbu, erDWG, eoUbn,
+	eLrN3, erKBK, eN49u, eYZ1g, enOPx,
+	ezGLy, exiEt, elaH0, egGBU, ebmYh, eEmeg,
+	eilfT, enFcZ, epjAj, eE3C2, e9Hcm,
+	eqfTe, e4t8N, e6O5h, eXD48,
+	evunP, eYgrR, ePVt0,
+	eBQUP, eiOZM, e4Arc,
+	eo8vO,
+	e0a0b, eCqnO, eqrVz,
+	eUl7Y,
+	elrj5, exK0y, eUcDK,
+	egBNE, eqCIP,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eEsZ3,
+	eMDjQ,
+	eKjXt, e7sE7, ejWNA, e9r0I,
+	eMO2H, etjgz,
+	eOkKV, emGb8, emU4h,
+	emFVO, eXDCV, ejQOY,
+	eZmnd, evFNv, eLLHH,
+	en5pU,
+	eGrqt, e07Ue, eKFsr,
+	eOfYK, ed9Ix, ePaIT,
+	e4AYc,
+	eCgc3, es9p7, etPzh,
+	e8cCE, e5a8i,
+	eOOWG,
+	e6aRU, ek63h, e9wlm,
+	exk7x,
+	e0Hlg, emaOp, eNJCw,
+	e15Yb,
+	eZdZo,
+	eFWsU, eP0dj, eYwOk,
+	eQwpv, eUVvp,
+	euClx, el9ml, eAQ5n,
+	eqHRq,
+	eHC4g,
+	eMHvB, ehDdc, e2dpY,
+	eXK8P, eqW4z, eDPmo,
+	e1Q5w, exYmS, epyGn,
+	efsay,
+	ebQ4r, efPIB, eY20O, eBsnh, eTVCv,
+	e9BhK, eCCGd,
+	exUfK, evpD8,
+	ebYcv,
+	eK9mg, eRmmK,
+	eQItt,
+	eOegb, eujXj, eVUfN, exric, eG4fn, eeNxC,
+	eQy66, ehTIT, e3jiO, egTB7, epDoH, eSdOf, eWh6g,
+	eyI9C, eO7g6, e88lV, epcKQ, er2Us,
+	eVk3X, ebySo, eJpk0, eJvsJ, e07gD, eGrAT,
+	eWLXe, eVETP,
+	ePzbB, evvjE, efXNl, e2jGP, efIWM, eWafq, eFDQw, epF8n, eqJKl, eXMPP, eQkqa, eubuK, eaCq4, eHi1m, e8b57,
+	eW4kG, ev2fS,
+	eU0nx, eLfEH, exGVs, eqbvq, ee0zm, ejRR1, eCYRk, eS2Eu, eTUd7,
+	ehFql, eQitz, ewnYf, edtVr, e8czl, ep6y5, eay1w, eJ4za, ebjnz, eKRGV, eZd4H, eHeUi, eFz67,
+	eJFN2, eseTC,
+	eKVqM, eeRnJ,
+	eYf3o, ePcCA, e13tZ, eoBZE, eZ9aw, ekQdX, eiBSA, eSjQu, es1IG, eg0I9, eXxHu, eDqis, eAA7X, eaxyI, eaTHE,
+	eM8Mv, eDWga, ei3Kc, et4Ym, eTZXl, e9iw7,
+	exahw, ezd7i, eLUgF,
+	eEMNg, eBW5T, e6UA8,
+	ellWB, eZABD, eCvTK,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eykKu, eG9Ly, en9sl, eVztG, eTVQD, eCqgb,
+	es3oY, eMq6t, eERMe,
+	e6bn4, eZYik, eLJAA, ezRx3,
+	e41P0, eo6uJ, eZhJ2, emWdO,
+	eicBl, e9qol, eReax, e9Mwu, eso8B, ezaEp, eONui, ewPMW,
+	eDWZs, eW90U, emGgB, estDv, e4i8s, e1abl, eNmnv, eZbEs, eyohT, e0k8K, eDjeq,
+	enUVZ, eALkR, e72Nv, e4TTr, eMKLv, evHUR, e7Nw5, exzXC,
+	eRgY7, eD5Lz, e9iJl, eCKla, erB9Q, eKFMl, edUVd, eUabe, eNx98, eXHn9, ec42G, eBDYm,
+	e3ix6, eZiTV,
+	eJIuX,
+	eH1Ok, eZd1E,
+	eLnge,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var imIRx = n("DeleteEarthObservationJob")
+var iyjM3 = n("DeleteVectorEnrichmentJob")
+var itzsU = n("ExportEarthObservationJob")
+var iTVFw = n("ExportVectorEnrichmentJob")
+var i3HcP = n("GetEarthObservationJob")
+var ivHGo = n("GetRasterDataCollection")
+var iKB7I = n("GetTile")
+var ib7l5 = n("GetVectorEnrichmentJob")
+var iynlc = n("ListEarthObservationJobs")
+var idq2Q = n("ListRasterDataCollections")
+var iM9Sf = n("ListTagsForResource")
+var ihxvj = n("ListVectorEnrichmentJobs")
+var iRVHG = n("SearchRasterDataCollection")
+var iYhYw = n("StartEarthObservationJob")
+var i95eN = n("StartVectorEnrichmentJob")
+var ige2O = n("StopEarthObservationJob")
+var ifwMi = n("StopVectorEnrichmentJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9heL = n("SageMakerGeospatial")
+var irhKV = n("AccessDeniedException")
+var i1hAG = n("AlgorithmNameCloudRemoval")
+var iU5FY = n("AlgorithmNameGeoMosaic")
+var iPCRu = n("AlgorithmNameResampling")
+var iYJVT = n("AreaOfInterest")
+var iXmJF = n("AreaOfInterestGeometry")
+var ic9eP = n("Arn")
+var iHrKb = n("AssetsMap")
+var i73Nb = n("AssetValue")
+var iY2X3 = n("BandMathConfigInput")
+var i5b4v = n("BinaryFile")
+var iX5wg = n("CloudMaskingConfigInput")
+var iOu62 = n("CloudRemovalConfigInput")
+var ioxVa = n("ComparisonOperator")
+var irXRE = n("ConflictException")
+var iiwgB = n("CustomIndicesInput")
+var iwdnO = n("DataCollectionArn")
+var iPP02 = n("DataCollectionsList")
+var iua3l = n("DataCollectionType")
+var iriUo = n("EarthObservationJobArn")
+var iQAoj = n("EarthObservationJobErrorDetails")
+var ijltF = n("EarthObservationJobErrorType")
+var iQzKT = n("EarthObservationJobExportStatus")
+var iKzvo = n("EarthObservationJobList")
+var immoA = n("EarthObservationJobOutputBands")
+var iJrWh = n("EarthObservationJobStatus")
+var iA00d = n("EoCloudCoverInput")
+var i8l7X = n("ExecutionRoleArn")
+var ieX9F = n("ExportErrorDetails")
+var iKIwr = n("ExportErrorDetailsOutput")
+var iMTcM = n("ExportErrorType")
+var iL6q9 = n("ExportS3DataInput")
+var ivQhq = n("ExportVectorEnrichmentJobOutputConfig")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iIHXP = n("Geometry")
+var i2lFS = n("GeoMosaicConfigInput")
+var ihNHv = n("GroupBy")
+var ifkNo = n("ImageSourceBandList")
+var iMmZt = n("InputConfigInput")
+var itSWo = n("InputConfigOutput")
+var iw1MU = n("InternalServerException")
+var iZs7j = n("ItemSource")
+var iRRmx = n("ItemSourceList")
+var iTDRU = n("JobConfigInput")
+var iyG8G = n("KmsKey")
+var iihcW = n("LandCoverSegmentationConfigInput")
+var iMJFU = n("LandsatCloudCoverLandInput")
+var idzLm = n("LinearRing")
+var iEW6Q = n("LinearRings")
+var iqbKy = n("LinearRingsList")
+var ijEaS = n("ListEarthObservationJobOutputConfig")
+var ih63X = n("ListVectorEnrichmentJobOutputConfig")
+var iLaek = n("LogicalOperator")
+var iBVpd = n("MapMatchingConfig")
+var iDAHb = n("MultiPolygonGeometryInput")
+var iEW8R = n("NextToken")
+var i9XJI = n("Operation")
+var iUs6y = n("OperationsListInput")
+var ilmLV = n("OutputBand")
+var idx9p = n("OutputConfigInput")
+var iajEv = n("OutputResolutionResamplingInput")
+var ij0PB = n("OutputResolutionStackInput")
+var ivHEx = n("OutputType")
+var iAANS = n("PlatformInput")
+var iStPW = n("PolygonGeometryInput")
+var i6RL9 = n("Position")
+var i7NiN = n("PredefinedResolution")
+var iiPWm = n("Properties")
+var itHbg = n("Property")
+var ij01C = n("PropertyFilter")
+var iKfHl = n("PropertyFilters")
+var iPkwD = n("PropertyFiltersList")
+var itXHA = n("RasterDataCollectionMetadata")
+var iLrN3 = n("RasterDataCollectionQueryInput")
+var izGLy = n("RasterDataCollectionQueryOutput")
+var iilfT = n("RasterDataCollectionQueryWithBandFilterInput")
+var iqfTe = n("ResamplingConfigInput")
+var ivunP = n("ResourceNotFoundException")
+var iBQUP = n("ReverseGeocodingConfig")
+var io8vO = n("S3Uri")
+var i0a0b = n("ServiceQuotaExceededException")
+var iUl7Y = n("SortOrder")
+var ilrj5 = n("StackConfigInput")
+var igBNE = n("StringListInput")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iEsZ3 = n("TargetOptions")
+var iMDjQ = n("TemporalStatistics")
+var iKjXt = n("TemporalStatisticsConfigInput")
+var iMO2H = n("TemporalStatisticsListInput")
+var iOkKV = n("ThrottlingException")
+var imFVO = n("TimeRangeFilterInput")
+var iZmnd = n("TimeRangeFilterOutput")
+var in5pU = n("Unit")
+var iGrqt = n("UserDefined")
+var iOfYK = n("ValidationException")
+var i4AYc = n("VectorEnrichmentJobArn")
+var iCgc3 = n("VectorEnrichmentJobConfig")
+var i8cCE = n("VectorEnrichmentJobDataSourceConfigInput")
+var iOOWG = n("VectorEnrichmentJobDocumentType")
+var i6aRU = n("VectorEnrichmentJobErrorDetails")
+var ixk7x = n("VectorEnrichmentJobErrorType")
+var i0Hlg = n("VectorEnrichmentJobExportErrorDetails")
+var i15Yb = n("VectorEnrichmentJobExportErrorType")
+var iZdZo = n("VectorEnrichmentJobExportStatus")
+var iFWsU = n("VectorEnrichmentJobInputConfig")
+var iQwpv = n("VectorEnrichmentJobList")
+var iuClx = n("VectorEnrichmentJobS3Data")
+var iqHRq = n("VectorEnrichmentJobStatus")
+var iHC4g = n("VectorEnrichmentJobType")
+var iMHvB = n("ViewOffNadirInput")
+var iXK8P = n("ViewSunAzimuthInput")
+var i1Q5w = n("ViewSunElevationInput")
+var ifsay = n("ZonalStatistics")
+var ibQ4r = n("ZonalStatisticsConfigInput")
+var i9BhK = n("ZonalStatisticsListInput")
+var ixUfK = n("DeleteEarthObservationJobInput")
+var ibYcv = n("DeleteEarthObservationJobOutput")
+var iK9mg = n("DeleteVectorEnrichmentJobInput")
+var iQItt = n("DeleteVectorEnrichmentJobOutput")
+var iOegb = n("ExportEarthObservationJobInput")
+var iQy66 = n("ExportEarthObservationJobOutput")
+var iyI9C = n("ExportVectorEnrichmentJobInput")
+var iVk3X = n("ExportVectorEnrichmentJobOutput")
+var iWLXe = n("GetEarthObservationJobInput")
+var iPzbB = n("GetEarthObservationJobOutput")
+var iW4kG = n("GetRasterDataCollectionInput")
+var iU0nx = n("GetRasterDataCollectionOutput")
+var ihFql = n("GetTileInput")
+var iJFN2 = n("GetTileOutput")
+var iKVqM = n("GetVectorEnrichmentJobInput")
+var iYf3o = n("GetVectorEnrichmentJobOutput")
+var iM8Mv = n("ListEarthObservationJobInput")
+var ixahw = n("ListEarthObservationJobOutput")
+var iEMNg = n("ListRasterDataCollectionsInput")
+var illWB = n("ListRasterDataCollectionsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iykKu = n("ListVectorEnrichmentJobInput")
+var is3oY = n("ListVectorEnrichmentJobOutput")
+var i6bn4 = n("SearchRasterDataCollectionInput")
+var i41P0 = n("SearchRasterDataCollectionOutput")
+var iicBl = n("StartEarthObservationJobInput")
+var iDWZs = n("StartEarthObservationJobOutput")
+var inUVZ = n("StartVectorEnrichmentJobInput")
+var iRgY7 = n("StartVectorEnrichmentJobOutput")
+var i3ix6 = n("StopEarthObservationJobInput")
+var iJIuX = n("StopEarthObservationJobOutput")
+var iH1Ok = n("StopVectorEnrichmentJobInput")
+var iLnge = n("StopVectorEnrichmentJobOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pString = p("String")
+var pFloat = p("Float")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pDouble = p("Double")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/earth-observation-jobs/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/vector-enrichment-jobs/{Arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/export-earth-observation-job",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/export-earth-observation-job",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/export-vector-enrichment-jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/earth-observation-jobs/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/raster-data-collection/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tile/{z}/{x}/{y}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/vector-enrichment-jobs/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-earth-observation-jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/raster-data-collections",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-vector-enrichment-jobs",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/search-raster-data-collection",
+	URI:  "/list-vector-enrichment-jobs",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/earth-observation-jobs",
+	URI:  "/search-raster-data-collection",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/vector-enrichment-jobs",
+	URI:  "/earth-observation-jobs",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/earth-observation-jobs/stop",
+	URI:  "/vector-enrichment-jobs",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/earth-observation-jobs/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/vector-enrichment-jobs/stop",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "application/x-binary"}}, DirectMask: 0x60000}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ImageAssets"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Target"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Arn"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ImageMask"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OutputFormat"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TimeRangeFilter"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PropertyFilters"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OutputDataType"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExecutionRoleArn"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "application/x-binary"}}, DirectMask: 0x800}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "application/x-binary"}}, DirectMask: 0x60000}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ImageAssets"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Target"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Arn"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ImageMask"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OutputFormat"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TimeRangeFilter"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PropertyFilters"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OutputDataType"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExecutionRoleArn"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "application/x-binary"}}, DirectMask: 0x800}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAreaOfInterest = smithy.SchemaMembers{List: []*smithy.Schema{&sAreaOfInterest_AreaOfInterestGeometry}}
-var mAreaOfInterestGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sAreaOfInterestGeometry_PolygonGeometry, &sAreaOfInterestGeometry_MultiPolygonGeometry}}
-var m_AssetsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssetsMap_key, &s_AssetsMap_value}}
-var mAssetValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetValue_Href}}
-var mBandMathConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBandMathConfigInput_PredefinedIndices, &sBandMathConfigInput_CustomIndices}}
-var mCloudRemovalConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudRemovalConfigInput_AlgorithmName, &sCloudRemovalConfigInput_InterpolationValue, &sCloudRemovalConfigInput_TargetBands}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId}}
-var mCustomIndicesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomIndicesInput_Operations}}
-var m_DataCollectionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataCollectionsList_member}}
-var mEarthObservationJobErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sEarthObservationJobErrorDetails_Type, &sEarthObservationJobErrorDetails_Message}}
-var m_EarthObservationJobList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EarthObservationJobList_member}}
-var m_EarthObservationJobOutputBands = smithy.SchemaMembers{List: []*smithy.Schema{&s_EarthObservationJobOutputBands_member}}
-var mEoCloudCoverInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEoCloudCoverInput_LowerBound, &sEoCloudCoverInput_UpperBound}}
-var mExportErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportErrorDetails_ExportResults, &sExportErrorDetails_ExportSourceImages}}
-var mExportErrorDetailsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportErrorDetailsOutput_Type, &sExportErrorDetailsOutput_Message}}
-var mExportS3DataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportS3DataInput_S3Uri, &sExportS3DataInput_KmsKeyId}}
-var mExportVectorEnrichmentJobOutputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sExportVectorEnrichmentJobOutputConfig_S3Data}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_Name, &sFilter_Type, &sFilter_Minimum, &sFilter_Maximum}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var mGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sGeometry_Type, &sGeometry_Coordinates}}
-var mGeoMosaicConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMosaicConfigInput_AlgorithmName, &sGeoMosaicConfigInput_TargetBands}}
-var m_ImageSourceBandList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageSourceBandList_member}}
-var mInputConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInputConfigInput_PreviousEarthObservationJobArn, &sInputConfigInput_RasterDataCollectionQuery}}
-var mInputConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInputConfigOutput_PreviousEarthObservationJobArn, &sInputConfigOutput_RasterDataCollectionQuery}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_ResourceId}}
-var mItemSource = smithy.SchemaMembers{List: []*smithy.Schema{&sItemSource_Id, &sItemSource_Geometry, &sItemSource_Assets, &sItemSource_DateTime, &sItemSource_Properties}}
-var m_ItemSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ItemSourceList_member}}
-var mJobConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sJobConfigInput_BandMathConfig, &sJobConfigInput_ResamplingConfig, &sJobConfigInput_TemporalStatisticsConfig, &sJobConfigInput_CloudRemovalConfig, &sJobConfigInput_ZonalStatisticsConfig, &sJobConfigInput_GeoMosaicConfig, &sJobConfigInput_StackConfig, &sJobConfigInput_CloudMaskingConfig, &sJobConfigInput_LandCoverSegmentationConfig}, Hash: &hJobConfigInput}
-var mLandsatCloudCoverLandInput = smithy.SchemaMembers{List: []*smithy.Schema{&sLandsatCloudCoverLandInput_LowerBound, &sLandsatCloudCoverLandInput_UpperBound}}
-var m_LinearRing = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinearRing_member}}
-var m_LinearRings = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinearRings_member}}
-var m_LinearRingsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinearRingsList_member}}
-var mListEarthObservationJobOutputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sListEarthObservationJobOutputConfig_Arn, &sListEarthObservationJobOutputConfig_Name, &sListEarthObservationJobOutputConfig_CreationTime, &sListEarthObservationJobOutputConfig_DurationInSeconds, &sListEarthObservationJobOutputConfig_Status, &sListEarthObservationJobOutputConfig_OperationType, &sListEarthObservationJobOutputConfig_Tags}}
-var mListVectorEnrichmentJobOutputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorEnrichmentJobOutputConfig_Arn, &sListVectorEnrichmentJobOutputConfig_Name, &sListVectorEnrichmentJobOutputConfig_Type, &sListVectorEnrichmentJobOutputConfig_CreationTime, &sListVectorEnrichmentJobOutputConfig_DurationInSeconds, &sListVectorEnrichmentJobOutputConfig_Status, &sListVectorEnrichmentJobOutputConfig_Tags}}
-var mMapMatchingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sMapMatchingConfig_IdAttributeName, &sMapMatchingConfig_YAttributeName, &sMapMatchingConfig_XAttributeName, &sMapMatchingConfig_TimestampAttributeName}}
-var mMultiPolygonGeometryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiPolygonGeometryInput_Coordinates}}
-var mOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sOperation_Name, &sOperation_Equation, &sOperation_OutputType}}
-var m_OperationsListInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationsListInput_member}}
-var mOutputBand = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputBand_BandName, &sOutputBand_OutputDataType}}
-var mOutputConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputConfigInput_S3Data}}
-var mOutputResolutionResamplingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputResolutionResamplingInput_UserDefined}}
-var mOutputResolutionStackInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputResolutionStackInput_Predefined, &sOutputResolutionStackInput_UserDefined}}
-var mPlatformInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatformInput_Value, &sPlatformInput_ComparisonOperator}}
-var mPolygonGeometryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPolygonGeometryInput_Coordinates}}
-var m_Position = smithy.SchemaMembers{List: []*smithy.Schema{&s_Position_member}}
-var mProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sProperties_EoCloudCover, &sProperties_ViewOffNadir, &sProperties_ViewSunAzimuth, &sProperties_ViewSunElevation, &sProperties_Platform, &sProperties_LandsatCloudCoverLand}}
-var mProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sProperty_EoCloudCover, &sProperty_ViewOffNadir, &sProperty_ViewSunAzimuth, &sProperty_ViewSunElevation, &sProperty_Platform, &sProperty_LandsatCloudCoverLand}}
-var mPropertyFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sPropertyFilter_Property}}
-var mPropertyFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sPropertyFilters_Properties, &sPropertyFilters_LogicalOperator}}
-var m_PropertyFiltersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PropertyFiltersList_member}}
-var mRasterDataCollectionMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sRasterDataCollectionMetadata_Name, &sRasterDataCollectionMetadata_Arn, &sRasterDataCollectionMetadata_Type, &sRasterDataCollectionMetadata_Description, &sRasterDataCollectionMetadata_DescriptionPageUrl, &sRasterDataCollectionMetadata_SupportedFilters, &sRasterDataCollectionMetadata_Tags}}
-var mRasterDataCollectionQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRasterDataCollectionQueryInput_RasterDataCollectionArn, &sRasterDataCollectionQueryInput_TimeRangeFilter, &sRasterDataCollectionQueryInput_AreaOfInterest, &sRasterDataCollectionQueryInput_PropertyFilters}}
-var mRasterDataCollectionQueryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRasterDataCollectionQueryOutput_RasterDataCollectionArn, &sRasterDataCollectionQueryOutput_RasterDataCollectionName, &sRasterDataCollectionQueryOutput_TimeRangeFilter, &sRasterDataCollectionQueryOutput_AreaOfInterest, &sRasterDataCollectionQueryOutput_PropertyFilters}}
-var mRasterDataCollectionQueryWithBandFilterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter, &sRasterDataCollectionQueryWithBandFilterInput_AreaOfInterest, &sRasterDataCollectionQueryWithBandFilterInput_PropertyFilters, &sRasterDataCollectionQueryWithBandFilterInput_BandFilter}}
-var mResamplingConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sResamplingConfigInput_OutputResolution, &sResamplingConfigInput_AlgorithmName, &sResamplingConfigInput_TargetBands}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId}}
-var mReverseGeocodingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodingConfig_YAttributeName, &sReverseGeocodingConfig_XAttributeName}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceId}}
-var mStackConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStackConfigInput_OutputResolution, &sStackConfigInput_TargetBands}}
-var m_StringListInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringListInput_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTemporalStatisticsConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTemporalStatisticsConfigInput_GroupBy, &sTemporalStatisticsConfigInput_Statistics, &sTemporalStatisticsConfigInput_TargetBands}}
-var m_TemporalStatisticsListInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_TemporalStatisticsListInput_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_ResourceId}}
-var mTimeRangeFilterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeRangeFilterInput_StartTime, &sTimeRangeFilterInput_EndTime}}
-var mTimeRangeFilterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeRangeFilterOutput_StartTime, &sTimeRangeFilterOutput_EndTime}}
-var mUserDefined = smithy.SchemaMembers{List: []*smithy.Schema{&sUserDefined_Value, &sUserDefined_Unit}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_ResourceId}}
-var mVectorEnrichmentJobConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorEnrichmentJobConfig_ReverseGeocodingConfig, &sVectorEnrichmentJobConfig_MapMatchingConfig}}
-var mVectorEnrichmentJobDataSourceConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorEnrichmentJobDataSourceConfigInput_S3Data}}
-var mVectorEnrichmentJobErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorEnrichmentJobErrorDetails_ErrorType, &sVectorEnrichmentJobErrorDetails_ErrorMessage}}
-var mVectorEnrichmentJobExportErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorEnrichmentJobExportErrorDetails_Type, &sVectorEnrichmentJobExportErrorDetails_Message}}
-var mVectorEnrichmentJobInputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorEnrichmentJobInputConfig_DocumentType, &sVectorEnrichmentJobInputConfig_DataSourceConfig}}
-var m_VectorEnrichmentJobList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VectorEnrichmentJobList_member}}
-var mVectorEnrichmentJobS3Data = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorEnrichmentJobS3Data_S3Uri, &sVectorEnrichmentJobS3Data_KmsKeyId}}
-var mViewOffNadirInput = smithy.SchemaMembers{List: []*smithy.Schema{&sViewOffNadirInput_LowerBound, &sViewOffNadirInput_UpperBound}}
-var mViewSunAzimuthInput = smithy.SchemaMembers{List: []*smithy.Schema{&sViewSunAzimuthInput_LowerBound, &sViewSunAzimuthInput_UpperBound}}
-var mViewSunElevationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sViewSunElevationInput_LowerBound, &sViewSunElevationInput_UpperBound}}
-var mZonalStatisticsConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sZonalStatisticsConfigInput_ZoneS3Path, &sZonalStatisticsConfigInput_Statistics, &sZonalStatisticsConfigInput_TargetBands, &sZonalStatisticsConfigInput_ZoneS3PathKmsKeyId}}
-var m_ZonalStatisticsListInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_ZonalStatisticsListInput_member}}
-var mDeleteEarthObservationJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEarthObservationJobInput_Arn}}
-var mDeleteVectorEnrichmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVectorEnrichmentJobInput_Arn}}
-var mExportEarthObservationJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportEarthObservationJobInput_Arn, &sExportEarthObservationJobInput_ClientToken, &sExportEarthObservationJobInput_ExecutionRoleArn, &sExportEarthObservationJobInput_OutputConfig, &sExportEarthObservationJobInput_ExportSourceImages}}
-var mExportEarthObservationJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportEarthObservationJobOutput_Arn, &sExportEarthObservationJobOutput_CreationTime, &sExportEarthObservationJobOutput_ExportStatus, &sExportEarthObservationJobOutput_ExecutionRoleArn, &sExportEarthObservationJobOutput_OutputConfig, &sExportEarthObservationJobOutput_ExportSourceImages}}
-var mExportVectorEnrichmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportVectorEnrichmentJobInput_Arn, &sExportVectorEnrichmentJobInput_ClientToken, &sExportVectorEnrichmentJobInput_ExecutionRoleArn, &sExportVectorEnrichmentJobInput_OutputConfig}}
-var mExportVectorEnrichmentJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportVectorEnrichmentJobOutput_Arn, &sExportVectorEnrichmentJobOutput_CreationTime, &sExportVectorEnrichmentJobOutput_ExecutionRoleArn, &sExportVectorEnrichmentJobOutput_ExportStatus, &sExportVectorEnrichmentJobOutput_OutputConfig}}
-var mGetEarthObservationJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEarthObservationJobInput_Arn}}
-var mGetEarthObservationJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEarthObservationJobOutput_Arn, &sGetEarthObservationJobOutput_Name, &sGetEarthObservationJobOutput_CreationTime, &sGetEarthObservationJobOutput_DurationInSeconds, &sGetEarthObservationJobOutput_Status, &sGetEarthObservationJobOutput_KmsKeyId, &sGetEarthObservationJobOutput_InputConfig, &sGetEarthObservationJobOutput_JobConfig, &sGetEarthObservationJobOutput_OutputBands, &sGetEarthObservationJobOutput_ExecutionRoleArn, &sGetEarthObservationJobOutput_ErrorDetails, &sGetEarthObservationJobOutput_ExportStatus, &sGetEarthObservationJobOutput_ExportErrorDetails, &sGetEarthObservationJobOutput_Tags}, Hash: &hGetEarthObservationJobOutput}
-var mGetRasterDataCollectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRasterDataCollectionInput_Arn}}
-var mGetRasterDataCollectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRasterDataCollectionOutput_Name, &sGetRasterDataCollectionOutput_Arn, &sGetRasterDataCollectionOutput_Type, &sGetRasterDataCollectionOutput_Description, &sGetRasterDataCollectionOutput_DescriptionPageUrl, &sGetRasterDataCollectionOutput_SupportedFilters, &sGetRasterDataCollectionOutput_ImageSourceBands, &sGetRasterDataCollectionOutput_Tags}}
-var mGetTileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTileInput_x, &sGetTileInput_y, &sGetTileInput_z, &sGetTileInput_ImageAssets, &sGetTileInput_Target, &sGetTileInput_Arn, &sGetTileInput_ImageMask, &sGetTileInput_OutputFormat, &sGetTileInput_TimeRangeFilter, &sGetTileInput_PropertyFilters, &sGetTileInput_OutputDataType, &sGetTileInput_ExecutionRoleArn}, Hash: &hGetTileInput}
-var mGetTileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTileOutput_BinaryFile}}
-var mGetVectorEnrichmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorEnrichmentJobInput_Arn}}
-var mGetVectorEnrichmentJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorEnrichmentJobOutput_Arn, &sGetVectorEnrichmentJobOutput_Type, &sGetVectorEnrichmentJobOutput_Name, &sGetVectorEnrichmentJobOutput_CreationTime, &sGetVectorEnrichmentJobOutput_DurationInSeconds, &sGetVectorEnrichmentJobOutput_Status, &sGetVectorEnrichmentJobOutput_KmsKeyId, &sGetVectorEnrichmentJobOutput_InputConfig, &sGetVectorEnrichmentJobOutput_JobConfig, &sGetVectorEnrichmentJobOutput_ExecutionRoleArn, &sGetVectorEnrichmentJobOutput_ErrorDetails, &sGetVectorEnrichmentJobOutput_ExportStatus, &sGetVectorEnrichmentJobOutput_ExportErrorDetails, &sGetVectorEnrichmentJobOutput_Tags}, Hash: &hGetVectorEnrichmentJobOutput}
-var mListEarthObservationJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEarthObservationJobInput_StatusEquals, &sListEarthObservationJobInput_SortOrder, &sListEarthObservationJobInput_SortBy, &sListEarthObservationJobInput_NextToken, &sListEarthObservationJobInput_MaxResults}}
-var mListEarthObservationJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEarthObservationJobOutput_EarthObservationJobSummaries, &sListEarthObservationJobOutput_NextToken}}
-var mListRasterDataCollectionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRasterDataCollectionsInput_NextToken, &sListRasterDataCollectionsInput_MaxResults}}
-var mListRasterDataCollectionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRasterDataCollectionsOutput_RasterDataCollectionSummaries, &sListRasterDataCollectionsOutput_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListVectorEnrichmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorEnrichmentJobInput_StatusEquals, &sListVectorEnrichmentJobInput_SortOrder, &sListVectorEnrichmentJobInput_SortBy, &sListVectorEnrichmentJobInput_NextToken, &sListVectorEnrichmentJobInput_MaxResults}}
-var mListVectorEnrichmentJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries, &sListVectorEnrichmentJobOutput_NextToken}}
-var mSearchRasterDataCollectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchRasterDataCollectionInput_Arn, &sSearchRasterDataCollectionInput_RasterDataCollectionQuery, &sSearchRasterDataCollectionInput_NextToken}}
-var mSearchRasterDataCollectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchRasterDataCollectionOutput_ApproximateResultCount, &sSearchRasterDataCollectionOutput_NextToken, &sSearchRasterDataCollectionOutput_Items}}
-var mStartEarthObservationJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEarthObservationJobInput_Name, &sStartEarthObservationJobInput_ClientToken, &sStartEarthObservationJobInput_KmsKeyId, &sStartEarthObservationJobInput_InputConfig, &sStartEarthObservationJobInput_JobConfig, &sStartEarthObservationJobInput_ExecutionRoleArn, &sStartEarthObservationJobInput_Tags}}
-var mStartEarthObservationJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEarthObservationJobOutput_Name, &sStartEarthObservationJobOutput_Arn, &sStartEarthObservationJobOutput_CreationTime, &sStartEarthObservationJobOutput_DurationInSeconds, &sStartEarthObservationJobOutput_Status, &sStartEarthObservationJobOutput_KmsKeyId, &sStartEarthObservationJobOutput_InputConfig, &sStartEarthObservationJobOutput_JobConfig, &sStartEarthObservationJobOutput_ExecutionRoleArn, &sStartEarthObservationJobOutput_Tags}, Hash: &hStartEarthObservationJobOutput}
-var mStartVectorEnrichmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartVectorEnrichmentJobInput_Name, &sStartVectorEnrichmentJobInput_ClientToken, &sStartVectorEnrichmentJobInput_KmsKeyId, &sStartVectorEnrichmentJobInput_InputConfig, &sStartVectorEnrichmentJobInput_JobConfig, &sStartVectorEnrichmentJobInput_ExecutionRoleArn, &sStartVectorEnrichmentJobInput_Tags}}
-var mStartVectorEnrichmentJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartVectorEnrichmentJobOutput_Name, &sStartVectorEnrichmentJobOutput_Arn, &sStartVectorEnrichmentJobOutput_Type, &sStartVectorEnrichmentJobOutput_CreationTime, &sStartVectorEnrichmentJobOutput_DurationInSeconds, &sStartVectorEnrichmentJobOutput_Status, &sStartVectorEnrichmentJobOutput_KmsKeyId, &sStartVectorEnrichmentJobOutput_InputConfig, &sStartVectorEnrichmentJobOutput_JobConfig, &sStartVectorEnrichmentJobOutput_ExecutionRoleArn, &sStartVectorEnrichmentJobOutput_Tags}, Hash: &hStartVectorEnrichmentJobOutput}
-var mStopEarthObservationJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopEarthObservationJobInput_Arn}}
-var mStopVectorEnrichmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopVectorEnrichmentJobInput_Arn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
+var mrhKV = l(&sxSnA)
+var mYJVT = l(&stSuh)
+var mXmJF = l(&sCmt8, &sSeYu)
+var mHrKb = l(&snhz9, &sveZM)
+var m73Nb = l(&sUNCb)
+var mY2X3 = l(&sk3rL, &sO3Te)
+var mOu62 = l(&sEaNj, &sobvu, &s5otB)
+var mrXRE = l(&sNc7w, &sq6sr)
+var miwgB = l(&sUpSP)
+var mPP02 = l(&sdAW7)
+var mQAoj = l(&sQu12, &sOxeC)
+var mKzvo = l(&sr2d8)
+var mmmoA = l(&s0UiV)
+var mA00d = l(&smfGK, &scFaV)
+var meX9F = l(&s7Svk, &sazaW)
+var mKIwr = l(&sy6SB, &srg0W)
+var mL6q9 = l(&sOLLJ, &shi85)
+var mvQhq = l(&sco0W)
+var mq2Rq = l(&sioYp, &saOVN, &shOkr, &sdRGH)
+var mWXeG = l(&sYLE4)
+var mIHXP = l(&sZAyP, &scSJm)
+var m2lFS = l(&slmn0, &sOUzs)
+var mfkNo = l(&sq2ut)
+var mMmZt = l(&sHrJD, &srumE)
+var mtSWo = l(&sd1lx, &slPOk)
+var mw1MU = l(&svx6u, &sc4py)
+var mZs7j = l(&saCov, &s5Prs, &snQWn, &s1J24, &s3sax)
+var mRRmx = l(&sYIJN)
+var mTDRU = lh(&hTDRU, &sgzrz, &sPLQT, &svSYV, &sdoy5, &sEKVA, &stY8Z, &s6FkX, &si3J6, &szBCX)
+var mMJFU = l(&sZFBI, &sqO91)
+var mdzLm = l(&srJUu)
+var mEW6Q = l(&sXlX5)
+var mqbKy = l(&sfth8)
+var mjEaS = l(&syOEt, &sY3n5, &sKcUu, &sX2DH, &sCntO, &sdinj, &sJEO5)
+var mh63X = l(&sLL0f, &suhEW, &sGuqE, &slwMb, &sLzye, &spVUb, &sOE8h)
+var mBVpd = l(&sgdTC, &s98ft, &slr8x, &smsT6)
+var mDAHb = l(&sGh8b)
+var m9XJI = l(&sO5NU, &sOmQi, &sQ9uE)
+var mUs6y = l(&smmvd)
+var mlmLV = l(&sdfKv, &sht1s)
+var mdx9p = l(&s5nqF)
+var majEv = l(&sMS9w)
+var mj0PB = l(&sMBti, &sxGCY)
+var mAANS = l(&sBGRK, &sOqAg)
+var mStPW = l(&sQB19)
+var m6RL9 = l(&snFn1)
+var miPWm = l(&sxm7x, &sjefM, &sF53a, &syPXz, &so9X7, &sGRJQ)
+var mtHbg = l(&sMX5P, &sJqlh, &sEGEY, &saAcs, &sBTF8, &sKm3Y)
+var mj01C = l(&sBbBG)
+var mKfHl = l(&sx7SH, &sivT5)
+var mPkwD = l(&sgbTg)
+var mtXHA = l(&sSnto, &sdmsY, &slNpI, &sSq86, &sKYbu, &srDWG, &soUbn)
+var mLrN3 = l(&srKBK, &sN49u, &sYZ1g, &snOPx)
+var mzGLy = l(&sxiEt, &slaH0, &sgGBU, &sbmYh, &sEmeg)
+var milfT = l(&snFcZ, &spjAj, &sE3C2, &s9Hcm)
+var mqfTe = l(&s4t8N, &s6O5h, &sXD48)
+var mvunP = l(&sYgrR, &sPVt0)
+var mBQUP = l(&siOZM, &s4Arc)
+var m0a0b = l(&sCqnO, &sqrVz)
+var mlrj5 = l(&sxK0y, &sUcDK)
+var mgBNE = l(&sqCIP)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mKjXt = l(&s7sE7, &sjWNA, &s9r0I)
+var mMO2H = l(&stjgz)
+var mOkKV = l(&smGb8, &smU4h)
+var mmFVO = l(&sXDCV, &sjQOY)
+var mZmnd = l(&svFNv, &sLLHH)
+var mGrqt = l(&s07Ue, &sKFsr)
+var mOfYK = l(&sd9Ix, &sPaIT)
+var mCgc3 = l(&ss9p7, &stPzh)
+var m8cCE = l(&s5a8i)
+var m6aRU = l(&sk63h, &s9wlm)
+var m0Hlg = l(&smaOp, &sNJCw)
+var mFWsU = l(&sP0dj, &sYwOk)
+var mQwpv = l(&sUVvp)
+var muClx = l(&sl9ml, &sAQ5n)
+var mMHvB = l(&shDdc, &s2dpY)
+var mXK8P = l(&sqW4z, &sDPmo)
+var m1Q5w = l(&sxYmS, &spyGn)
+var mbQ4r = l(&sfPIB, &sY20O, &sBsnh, &sTVCv)
+var m9BhK = l(&sCCGd)
+var mxUfK = l(&svpD8)
+var mK9mg = l(&sRmmK)
+var mOegb = l(&sujXj, &sVUfN, &sxric, &sG4fn, &seNxC)
+var mQy66 = l(&shTIT, &s3jiO, &sgTB7, &spDoH, &sSdOf, &sWh6g)
+var myI9C = l(&sO7g6, &s88lV, &spcKQ, &sr2Us)
+var mVk3X = l(&sbySo, &sJpk0, &sJvsJ, &s07gD, &sGrAT)
+var mWLXe = l(&sVETP)
+var mPzbB = lh(&hPzbB, &svvjE, &sfXNl, &s2jGP, &sfIWM, &sWafq, &sFDQw, &spF8n, &sqJKl, &sXMPP, &sQkqa, &subuK, &saCq4, &sHi1m, &s8b57)
+var mW4kG = l(&sv2fS)
+var mU0nx = l(&sLfEH, &sxGVs, &sqbvq, &se0zm, &sjRR1, &sCYRk, &sS2Eu, &sTUd7)
+var mhFql = lh(&hhFql, &sQitz, &swnYf, &sdtVr, &s8czl, &sp6y5, &say1w, &sJ4za, &sbjnz, &sKRGV, &sZd4H, &sHeUi, &sFz67)
+var mJFN2 = l(&sseTC)
+var mKVqM = l(&seRnJ)
+var mYf3o = lh(&hYf3o, &sPcCA, &s13tZ, &soBZE, &sZ9aw, &skQdX, &siBSA, &sSjQu, &ss1IG, &sg0I9, &sXxHu, &sDqis, &sAA7X, &saxyI, &saTHE)
+var mM8Mv = l(&sDWga, &si3Kc, &st4Ym, &sTZXl, &s9iw7)
+var mxahw = l(&szd7i, &sLUgF)
+var mEMNg = l(&sBW5T, &s6UA8)
+var mllWB = l(&sZABD, &sCvTK)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mykKu = l(&sG9Ly, &sn9sl, &sVztG, &sTVQD, &sCqgb)
+var ms3oY = l(&sMq6t, &sERMe)
+var m6bn4 = l(&sZYik, &sLJAA, &szRx3)
+var m41P0 = l(&so6uJ, &sZhJ2, &smWdO)
+var micBl = l(&s9qol, &sReax, &s9Mwu, &sso8B, &szaEp, &sONui, &swPMW)
+var mDWZs = lh(&hDWZs, &sW90U, &smGgB, &sstDv, &s4i8s, &s1abl, &sNmnv, &sZbEs, &syohT, &s0k8K, &sDjeq)
+var mnUVZ = l(&sALkR, &s72Nv, &s4TTr, &sMKLv, &svHUR, &s7Nw5, &sxzXC)
+var mRgY7 = lh(&hRgY7, &sD5Lz, &s9iJl, &sCKla, &srB9Q, &sKFMl, &sdUVd, &sUabe, &sNx98, &sXHn9, &sc42G, &sBDYm)
+var m3ix6 = l(&sZiTV)
+var mH1Ok = l(&sZd1E)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
 
-var hJobConfigInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hTDRU = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 4, 3, 0, 0, 5, 0, 0, 0, 0, 0, 2, 0, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
 	6, 9, 0, 0, 0, 0, 0, 8,
 }}
-var hGetEarthObservationJobOutput = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hPzbB = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	6, 0, 0, 8, 0, 9, 0, 0, 10, 2, 0, 7, 13, 11, 3, 0, 0, 0, 14, 0, 0, 5, 0, 0,
 	0, 0, 0, 0, 0, 4, 12, 1,
 }}
-var hGetTileInput = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hhFql = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	3, 0, 9, 0, 0, 0, 2, 0, 0, 0, 4, 0, 8, 0, 5, 7, 0, 6, 11, 0, 0, 12, 0, 0,
 	0, 0, 10, 0, 0, 0, 1, 0,
 }}
-var hGetVectorEnrichmentJobOutput = smithy.MemberHash{Seed: 31, Slots: []uint16{
+var hYf3o = smithy.MemberHash{Seed: 31, Slots: []uint16{
 	5, 0, 6, 12, 13, 0, 0, 0, 14, 0, 2, 0, 0, 0, 8, 3, 9, 11, 0, 7, 0, 0, 0, 0,
 	0, 1, 4, 0, 0, 10, 0, 0,
 }}
-var hStartEarthObservationJobOutput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hDWZs = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 0, 4, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 9, 5, 0, 7,
 	0, 8, 6, 3, 0, 0, 0, 0,
 }}
-var hStartVectorEnrichmentJobOutput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hRgY7 = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 0, 5, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 10, 6, 0, 8,
 	3, 9, 7, 4, 0, 0, 0, 0,
 }}
 
-var sDeleteEarthObservationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEarthObservationJob, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEarthObservationJob})
-var sDeleteVectorEnrichmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorEnrichmentJob, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVectorEnrichmentJob})
-var sExportEarthObservationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportEarthObservationJob, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eExportEarthObservationJob})
-var sExportVectorEnrichmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportVectorEnrichmentJob, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eExportVectorEnrichmentJob})
-var sGetEarthObservationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEarthObservationJob, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetEarthObservationJob})
-var sGetRasterDataCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRasterDataCollection, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetRasterDataCollection})
-var sGetTile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTile, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetTile})
-var sGetVectorEnrichmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorEnrichmentJob, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetVectorEnrichmentJob})
-var sListEarthObservationJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEarthObservationJobs, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListEarthObservationJobs})
-var sListRasterDataCollections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRasterDataCollections, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListRasterDataCollections})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVectorEnrichmentJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorEnrichmentJobs, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListVectorEnrichmentJobs})
-var sSearchRasterDataCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchRasterDataCollection, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eSearchRasterDataCollection})
-var sStartEarthObservationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEarthObservationJob, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eStartEarthObservationJob})
-var sStartVectorEnrichmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVectorEnrichmentJob, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eStartVectorEnrichmentJob})
-var sStopEarthObservationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEarthObservationJob, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eStopEarthObservationJob})
-var sStopVectorEnrichmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopVectorEnrichmentJob, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eStopVectorEnrichmentJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_SageMakerGeospatial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerGeospatial, Type: smithy.ShapeTypeService, Ext: &e_SageMakerGeospatial})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AlgorithmNameCloudRemoval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlgorithmNameCloudRemoval, Type: smithy.ShapeTypeString, Ext: &e_AlgorithmNameCloudRemoval})
-var s_AlgorithmNameGeoMosaic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlgorithmNameGeoMosaic, Type: smithy.ShapeTypeString, Ext: &e_AlgorithmNameGeoMosaic})
-var s_AlgorithmNameResampling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlgorithmNameResampling, Type: smithy.ShapeTypeString, Ext: &e_AlgorithmNameResampling})
-var sAreaOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAreaOfInterest, Members: &mAreaOfInterest, Type: smithy.ShapeTypeUnion, Ext: &eAreaOfInterest})
-var sAreaOfInterest_AreaOfInterestGeometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaOfInterestGeometry", ID: &iAreaOfInterestGeometry, Members: &mAreaOfInterestGeometry, Type: smithy.ShapeTypeUnion, Ext: &eAreaOfInterest_AreaOfInterestGeometry})
-var sAreaOfInterestGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAreaOfInterestGeometry, Members: &mAreaOfInterestGeometry, Type: smithy.ShapeTypeUnion, Ext: &eAreaOfInterestGeometry})
-var sAreaOfInterestGeometry_PolygonGeometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolygonGeometry", ID: &iPolygonGeometryInput, Members: &mPolygonGeometryInput, Type: smithy.ShapeTypeStructure, Ext: &eAreaOfInterestGeometry_PolygonGeometry})
-var sAreaOfInterestGeometry_MultiPolygonGeometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiPolygonGeometry", ID: &iMultiPolygonGeometryInput, Members: &mMultiPolygonGeometryInput, Type: smithy.ShapeTypeStructure, Ext: &eAreaOfInterestGeometry_MultiPolygonGeometry})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AssetsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetsMap, Members: &m_AssetsMap, Type: smithy.ShapeTypeMap, Ext: &e_AssetsMap})
-var s_AssetsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AssetsMap_key})
-var s_AssetsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iAssetValue, Members: &mAssetValue, Type: smithy.ShapeTypeStructure, Ext: &e_AssetsMap_value})
-var sAssetValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetValue, Members: &mAssetValue, Type: smithy.ShapeTypeStructure, Ext: &eAssetValue})
-var sAssetValue_Href = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Href", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssetValue_Href})
-var sBandMathConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBandMathConfigInput, Members: &mBandMathConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eBandMathConfigInput})
-var sBandMathConfigInput_PredefinedIndices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredefinedIndices", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eBandMathConfigInput_PredefinedIndices})
-var sBandMathConfigInput_CustomIndices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomIndices", ID: &iCustomIndicesInput, Members: &mCustomIndicesInput, Type: smithy.ShapeTypeStructure, Ext: &eBandMathConfigInput_CustomIndices})
-var s_BinaryFile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BinaryFile, Traits: &t20, Type: smithy.ShapeTypeBlob, Ext: &e_BinaryFile})
-var sCloudMaskingConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudMaskingConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eCloudMaskingConfigInput})
-var sCloudRemovalConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudRemovalConfigInput, Members: &mCloudRemovalConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eCloudRemovalConfigInput})
-var sCloudRemovalConfigInput_AlgorithmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlgorithmName", ID: &i_AlgorithmNameCloudRemoval, Type: smithy.ShapeTypeString, Ext: &eCloudRemovalConfigInput_AlgorithmName})
-var sCloudRemovalConfigInput_InterpolationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InterpolationValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudRemovalConfigInput_InterpolationValue})
-var sCloudRemovalConfigInput_TargetBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetBands", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eCloudRemovalConfigInput_TargetBands})
-var s_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComparisonOperator, Type: smithy.ShapeTypeString, Ext: &e_ComparisonOperator})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sCustomIndicesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomIndicesInput, Members: &mCustomIndicesInput, Type: smithy.ShapeTypeStructure, Ext: &eCustomIndicesInput})
-var sCustomIndicesInput_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_OperationsListInput, Members: &m_OperationsListInput, Type: smithy.ShapeTypeList, Ext: &eCustomIndicesInput_Operations})
-var s_DataCollectionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataCollectionArn, Type: smithy.ShapeTypeString, Ext: &e_DataCollectionArn})
-var s_DataCollectionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataCollectionsList, Members: &m_DataCollectionsList, Type: smithy.ShapeTypeList, Ext: &e_DataCollectionsList})
-var s_DataCollectionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRasterDataCollectionMetadata, Members: &mRasterDataCollectionMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_DataCollectionsList_member})
-var s_DataCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataCollectionType, Type: smithy.ShapeTypeString, Ext: &e_DataCollectionType})
-var s_EarthObservationJobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EarthObservationJobArn, Type: smithy.ShapeTypeString, Ext: &e_EarthObservationJobArn})
-var sEarthObservationJobErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEarthObservationJobErrorDetails, Members: &mEarthObservationJobErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eEarthObservationJobErrorDetails})
-var sEarthObservationJobErrorDetails_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_EarthObservationJobErrorType, Type: smithy.ShapeTypeString, Ext: &eEarthObservationJobErrorDetails_Type})
-var sEarthObservationJobErrorDetails_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEarthObservationJobErrorDetails_Message})
-var s_EarthObservationJobErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EarthObservationJobErrorType, Type: smithy.ShapeTypeString, Ext: &e_EarthObservationJobErrorType})
-var s_EarthObservationJobExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EarthObservationJobExportStatus, Type: smithy.ShapeTypeString, Ext: &e_EarthObservationJobExportStatus})
-var s_EarthObservationJobList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EarthObservationJobList, Members: &m_EarthObservationJobList, Type: smithy.ShapeTypeList, Ext: &e_EarthObservationJobList})
-var s_EarthObservationJobList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListEarthObservationJobOutputConfig, Members: &mListEarthObservationJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &e_EarthObservationJobList_member})
-var s_EarthObservationJobOutputBands = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EarthObservationJobOutputBands, Members: &m_EarthObservationJobOutputBands, Type: smithy.ShapeTypeList, Ext: &e_EarthObservationJobOutputBands})
-var s_EarthObservationJobOutputBands_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutputBand, Members: &mOutputBand, Type: smithy.ShapeTypeStructure, Ext: &e_EarthObservationJobOutputBands_member})
-var s_EarthObservationJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EarthObservationJobStatus, Type: smithy.ShapeTypeString, Ext: &e_EarthObservationJobStatus})
-var sEoCloudCoverInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEoCloudCoverInput, Members: &mEoCloudCoverInput, Type: smithy.ShapeTypeStructure, Ext: &eEoCloudCoverInput})
-var sEoCloudCoverInput_LowerBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowerBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eEoCloudCoverInput_LowerBound})
-var sEoCloudCoverInput_UpperBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpperBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eEoCloudCoverInput_UpperBound})
-var s_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &e_ExecutionRoleArn})
-var sExportErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportErrorDetails, Members: &mExportErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportErrorDetails})
-var sExportErrorDetails_ExportResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportResults", ID: &iExportErrorDetailsOutput, Members: &mExportErrorDetailsOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportErrorDetails_ExportResults})
-var sExportErrorDetails_ExportSourceImages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportSourceImages", ID: &iExportErrorDetailsOutput, Members: &mExportErrorDetailsOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportErrorDetails_ExportSourceImages})
-var sExportErrorDetailsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportErrorDetailsOutput, Members: &mExportErrorDetailsOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportErrorDetailsOutput})
-var sExportErrorDetailsOutput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ExportErrorType, Type: smithy.ShapeTypeString, Ext: &eExportErrorDetailsOutput_Type})
-var sExportErrorDetailsOutput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportErrorDetailsOutput_Message})
-var s_ExportErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportErrorType, Type: smithy.ShapeTypeString, Ext: &e_ExportErrorType})
-var sExportS3DataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportS3DataInput, Members: &mExportS3DataInput, Type: smithy.ShapeTypeStructure, Ext: &eExportS3DataInput})
-var sExportS3DataInput_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eExportS3DataInput_S3Uri})
-var sExportS3DataInput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eExportS3DataInput_KmsKeyId})
-var sExportVectorEnrichmentJobOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportVectorEnrichmentJobOutputConfig, Members: &mExportVectorEnrichmentJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eExportVectorEnrichmentJobOutputConfig})
-var sExportVectorEnrichmentJobOutputConfig_S3Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Data", ID: &iVectorEnrichmentJobS3Data, Members: &mVectorEnrichmentJobS3Data, Type: smithy.ShapeTypeStructure, Ext: &eExportVectorEnrichmentJobOutputConfig_S3Data})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_Name})
-var sFilter_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_Type})
-var sFilter_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eFilter_Minimum})
-var sFilter_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eFilter_Maximum})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterList_member})
-var sGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eGeometry})
-var sGeometry_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGeometry_Type})
-var sGeometry_Coordinates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Coordinates", ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &eGeometry_Coordinates})
-var sGeoMosaicConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMosaicConfigInput, Members: &mGeoMosaicConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eGeoMosaicConfigInput})
-var sGeoMosaicConfigInput_AlgorithmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlgorithmName", ID: &i_AlgorithmNameGeoMosaic, Type: smithy.ShapeTypeString, Ext: &eGeoMosaicConfigInput_AlgorithmName})
-var sGeoMosaicConfigInput_TargetBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetBands", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eGeoMosaicConfigInput_TargetBands})
-var s_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupBy, Type: smithy.ShapeTypeString, Ext: &e_GroupBy})
-var s_ImageSourceBandList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSourceBandList, Members: &m_ImageSourceBandList, Type: smithy.ShapeTypeList, Ext: &e_ImageSourceBandList})
-var s_ImageSourceBandList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ImageSourceBandList_member})
-var sInputConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputConfigInput, Members: &mInputConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eInputConfigInput})
-var sInputConfigInput_PreviousEarthObservationJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousEarthObservationJobArn", ID: &i_EarthObservationJobArn, Type: smithy.ShapeTypeString, Ext: &eInputConfigInput_PreviousEarthObservationJobArn})
-var sInputConfigInput_RasterDataCollectionQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionQuery", ID: &iRasterDataCollectionQueryInput, Members: &mRasterDataCollectionQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eInputConfigInput_RasterDataCollectionQuery})
-var sInputConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputConfigOutput, Members: &mInputConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eInputConfigOutput})
-var sInputConfigOutput_PreviousEarthObservationJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousEarthObservationJobArn", ID: &i_EarthObservationJobArn, Type: smithy.ShapeTypeString, Ext: &eInputConfigOutput_PreviousEarthObservationJobArn})
-var sInputConfigOutput_RasterDataCollectionQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionQuery", ID: &iRasterDataCollectionQueryOutput, Members: &mRasterDataCollectionQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eInputConfigOutput_RasterDataCollectionQuery})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInternalServerException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_ResourceId})
-var sItemSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItemSource, Members: &mItemSource, Type: smithy.ShapeTypeStructure, Ext: &eItemSource})
-var sItemSource_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eItemSource_Id})
-var sItemSource_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eItemSource_Geometry})
-var sItemSource_Assets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assets", ID: &i_AssetsMap, Members: &m_AssetsMap, Type: smithy.ShapeTypeMap, Ext: &eItemSource_Assets})
-var sItemSource_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eItemSource_DateTime})
-var sItemSource_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iProperties, Members: &mProperties, Type: smithy.ShapeTypeStructure, Ext: &eItemSource_Properties})
-var s_ItemSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemSourceList, Members: &m_ItemSourceList, Type: smithy.ShapeTypeList, Ext: &e_ItemSourceList})
-var s_ItemSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iItemSource, Members: &mItemSource, Type: smithy.ShapeTypeStructure, Ext: &e_ItemSourceList_member})
-var sJobConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobConfigInput, Members: &mJobConfigInput, Type: smithy.ShapeTypeUnion, Ext: &eJobConfigInput})
-var sJobConfigInput_BandMathConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandMathConfig", ID: &iBandMathConfigInput, Members: &mBandMathConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_BandMathConfig})
-var sJobConfigInput_ResamplingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResamplingConfig", ID: &iResamplingConfigInput, Members: &mResamplingConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_ResamplingConfig})
-var sJobConfigInput_TemporalStatisticsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TemporalStatisticsConfig", ID: &iTemporalStatisticsConfigInput, Members: &mTemporalStatisticsConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_TemporalStatisticsConfig})
-var sJobConfigInput_CloudRemovalConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudRemovalConfig", ID: &iCloudRemovalConfigInput, Members: &mCloudRemovalConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_CloudRemovalConfig})
-var sJobConfigInput_ZonalStatisticsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZonalStatisticsConfig", ID: &iZonalStatisticsConfigInput, Members: &mZonalStatisticsConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_ZonalStatisticsConfig})
-var sJobConfigInput_GeoMosaicConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMosaicConfig", ID: &iGeoMosaicConfigInput, Members: &mGeoMosaicConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_GeoMosaicConfig})
-var sJobConfigInput_StackConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StackConfig", ID: &iStackConfigInput, Members: &mStackConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_StackConfig})
-var sJobConfigInput_CloudMaskingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudMaskingConfig", ID: &iCloudMaskingConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_CloudMaskingConfig})
-var sJobConfigInput_LandCoverSegmentationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LandCoverSegmentationConfig", ID: &iLandCoverSegmentationConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eJobConfigInput_LandCoverSegmentationConfig})
-var s_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &e_KmsKey})
-var sLandCoverSegmentationConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandCoverSegmentationConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eLandCoverSegmentationConfigInput})
-var sLandsatCloudCoverLandInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLandsatCloudCoverLandInput, Members: &mLandsatCloudCoverLandInput, Type: smithy.ShapeTypeStructure, Ext: &eLandsatCloudCoverLandInput})
-var sLandsatCloudCoverLandInput_LowerBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowerBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eLandsatCloudCoverLandInput_LowerBound})
-var sLandsatCloudCoverLandInput_UpperBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpperBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eLandsatCloudCoverLandInput_UpperBound})
-var s_LinearRing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinearRing, Members: &m_LinearRing, Type: smithy.ShapeTypeList, Ext: &e_LinearRing})
-var s_LinearRing_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Position, Members: &m_Position, Traits: &t23, Type: smithy.ShapeTypeList, Ext: &e_LinearRing_member})
-var s_LinearRings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &e_LinearRings})
-var s_LinearRings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LinearRing, Members: &m_LinearRing, Type: smithy.ShapeTypeList, Ext: &e_LinearRings_member})
-var s_LinearRingsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinearRingsList, Members: &m_LinearRingsList, Type: smithy.ShapeTypeList, Ext: &e_LinearRingsList})
-var s_LinearRingsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &e_LinearRingsList_member})
-var sListEarthObservationJobOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEarthObservationJobOutputConfig, Members: &mListEarthObservationJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eListEarthObservationJobOutputConfig})
-var sListEarthObservationJobOutputConfig_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobOutputConfig_Arn})
-var sListEarthObservationJobOutputConfig_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobOutputConfig_Name})
-var sListEarthObservationJobOutputConfig_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eListEarthObservationJobOutputConfig_CreationTime})
-var sListEarthObservationJobOutputConfig_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListEarthObservationJobOutputConfig_DurationInSeconds})
-var sListEarthObservationJobOutputConfig_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_EarthObservationJobStatus, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobOutputConfig_Status})
-var sListEarthObservationJobOutputConfig_OperationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobOutputConfig_OperationType})
-var sListEarthObservationJobOutputConfig_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListEarthObservationJobOutputConfig_Tags})
-var sListVectorEnrichmentJobOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorEnrichmentJobOutputConfig, Members: &mListVectorEnrichmentJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eListVectorEnrichmentJobOutputConfig})
-var sListVectorEnrichmentJobOutputConfig_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobOutputConfig_Arn})
-var sListVectorEnrichmentJobOutputConfig_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobOutputConfig_Name})
-var sListVectorEnrichmentJobOutputConfig_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_VectorEnrichmentJobType, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobOutputConfig_Type})
-var sListVectorEnrichmentJobOutputConfig_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eListVectorEnrichmentJobOutputConfig_CreationTime})
-var sListVectorEnrichmentJobOutputConfig_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListVectorEnrichmentJobOutputConfig_DurationInSeconds})
-var sListVectorEnrichmentJobOutputConfig_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_VectorEnrichmentJobStatus, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobOutputConfig_Status})
-var sListVectorEnrichmentJobOutputConfig_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListVectorEnrichmentJobOutputConfig_Tags})
-var s_LogicalOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogicalOperator, Type: smithy.ShapeTypeString, Ext: &e_LogicalOperator})
-var sMapMatchingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapMatchingConfig, Members: &mMapMatchingConfig, Type: smithy.ShapeTypeStructure, Ext: &eMapMatchingConfig})
-var sMapMatchingConfig_IdAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdAttributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMapMatchingConfig_IdAttributeName})
-var sMapMatchingConfig_YAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YAttributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMapMatchingConfig_YAttributeName})
-var sMapMatchingConfig_XAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XAttributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMapMatchingConfig_XAttributeName})
-var sMapMatchingConfig_TimestampAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampAttributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMapMatchingConfig_TimestampAttributeName})
-var sMultiPolygonGeometryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiPolygonGeometryInput, Members: &mMultiPolygonGeometryInput, Type: smithy.ShapeTypeStructure, Ext: &eMultiPolygonGeometryInput})
-var sMultiPolygonGeometryInput_Coordinates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Coordinates", ID: &i_LinearRingsList, Members: &m_LinearRingsList, Type: smithy.ShapeTypeList, Ext: &eMultiPolygonGeometryInput_Coordinates})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperation, Members: &mOperation, Type: smithy.ShapeTypeStructure, Ext: &eOperation})
-var sOperation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperation_Name})
-var sOperation_Equation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperation_Equation})
-var sOperation_OutputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputType", ID: &i_OutputType, Type: smithy.ShapeTypeString, Ext: &eOperation_OutputType})
-var s_OperationsListInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationsListInput, Members: &m_OperationsListInput, Type: smithy.ShapeTypeList, Ext: &e_OperationsListInput})
-var s_OperationsListInput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperation, Members: &mOperation, Type: smithy.ShapeTypeStructure, Ext: &e_OperationsListInput_member})
-var sOutputBand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputBand, Members: &mOutputBand, Type: smithy.ShapeTypeStructure, Ext: &eOutputBand})
-var sOutputBand_BandName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOutputBand_BandName})
-var sOutputBand_OutputDataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataType", ID: &i_OutputType, Type: smithy.ShapeTypeString, Ext: &eOutputBand_OutputDataType})
-var sOutputConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputConfigInput, Members: &mOutputConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfigInput})
-var sOutputConfigInput_S3Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Data", ID: &iExportS3DataInput, Members: &mExportS3DataInput, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfigInput_S3Data})
-var sOutputResolutionResamplingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputResolutionResamplingInput, Members: &mOutputResolutionResamplingInput, Type: smithy.ShapeTypeStructure, Ext: &eOutputResolutionResamplingInput})
-var sOutputResolutionResamplingInput_UserDefined = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserDefined", ID: &iUserDefined, Members: &mUserDefined, Type: smithy.ShapeTypeStructure, Ext: &eOutputResolutionResamplingInput_UserDefined})
-var sOutputResolutionStackInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputResolutionStackInput, Members: &mOutputResolutionStackInput, Type: smithy.ShapeTypeStructure, Ext: &eOutputResolutionStackInput})
-var sOutputResolutionStackInput_Predefined = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Predefined", ID: &i_PredefinedResolution, Type: smithy.ShapeTypeString, Ext: &eOutputResolutionStackInput_Predefined})
-var sOutputResolutionStackInput_UserDefined = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserDefined", ID: &iUserDefined, Members: &mUserDefined, Type: smithy.ShapeTypeStructure, Ext: &eOutputResolutionStackInput_UserDefined})
-var s_OutputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputType, Type: smithy.ShapeTypeString, Ext: &e_OutputType})
-var sPlatformInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatformInput, Members: &mPlatformInput, Type: smithy.ShapeTypeStructure, Ext: &ePlatformInput})
-var sPlatformInput_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePlatformInput_Value})
-var sPlatformInput_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &i_ComparisonOperator, Type: smithy.ShapeTypeString, Ext: &ePlatformInput_ComparisonOperator})
-var sPolygonGeometryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolygonGeometryInput, Members: &mPolygonGeometryInput, Type: smithy.ShapeTypeStructure, Ext: &ePolygonGeometryInput})
-var sPolygonGeometryInput_Coordinates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Coordinates", ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &ePolygonGeometryInput_Coordinates})
-var s_Position = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Position, Members: &m_Position, Traits: &t25, Type: smithy.ShapeTypeList, Ext: &e_Position})
-var s_Position_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_Position_member})
-var s_PredefinedResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PredefinedResolution, Type: smithy.ShapeTypeString, Ext: &e_PredefinedResolution})
-var sProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProperties, Members: &mProperties, Type: smithy.ShapeTypeStructure, Ext: &eProperties})
-var sProperties_EoCloudCover = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EoCloudCover", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eProperties_EoCloudCover})
-var sProperties_ViewOffNadir = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewOffNadir", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eProperties_ViewOffNadir})
-var sProperties_ViewSunAzimuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewSunAzimuth", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eProperties_ViewSunAzimuth})
-var sProperties_ViewSunElevation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewSunElevation", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eProperties_ViewSunElevation})
-var sProperties_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProperties_Platform})
-var sProperties_LandsatCloudCoverLand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LandsatCloudCoverLand", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eProperties_LandsatCloudCoverLand})
-var sProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProperty, Members: &mProperty, Type: smithy.ShapeTypeUnion, Ext: &eProperty})
-var sProperty_EoCloudCover = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EoCloudCover", ID: &iEoCloudCoverInput, Members: &mEoCloudCoverInput, Type: smithy.ShapeTypeStructure, Ext: &eProperty_EoCloudCover})
-var sProperty_ViewOffNadir = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewOffNadir", ID: &iViewOffNadirInput, Members: &mViewOffNadirInput, Type: smithy.ShapeTypeStructure, Ext: &eProperty_ViewOffNadir})
-var sProperty_ViewSunAzimuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewSunAzimuth", ID: &iViewSunAzimuthInput, Members: &mViewSunAzimuthInput, Type: smithy.ShapeTypeStructure, Ext: &eProperty_ViewSunAzimuth})
-var sProperty_ViewSunElevation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewSunElevation", ID: &iViewSunElevationInput, Members: &mViewSunElevationInput, Type: smithy.ShapeTypeStructure, Ext: &eProperty_ViewSunElevation})
-var sProperty_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatformInput, Members: &mPlatformInput, Type: smithy.ShapeTypeStructure, Ext: &eProperty_Platform})
-var sProperty_LandsatCloudCoverLand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LandsatCloudCoverLand", ID: &iLandsatCloudCoverLandInput, Members: &mLandsatCloudCoverLandInput, Type: smithy.ShapeTypeStructure, Ext: &eProperty_LandsatCloudCoverLand})
-var sPropertyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPropertyFilter, Members: &mPropertyFilter, Type: smithy.ShapeTypeStructure, Ext: &ePropertyFilter})
-var sPropertyFilter_Property = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Property", ID: &iProperty, Members: &mProperty, Type: smithy.ShapeTypeUnion, Ext: &ePropertyFilter_Property})
-var sPropertyFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPropertyFilters, Members: &mPropertyFilters, Type: smithy.ShapeTypeStructure, Ext: &ePropertyFilters})
-var sPropertyFilters_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &i_PropertyFiltersList, Members: &m_PropertyFiltersList, Type: smithy.ShapeTypeList, Ext: &ePropertyFilters_Properties})
-var sPropertyFilters_LogicalOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogicalOperator", ID: &i_LogicalOperator, Type: smithy.ShapeTypeString, Ext: &ePropertyFilters_LogicalOperator})
-var s_PropertyFiltersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PropertyFiltersList, Members: &m_PropertyFiltersList, Type: smithy.ShapeTypeList, Ext: &e_PropertyFiltersList})
-var s_PropertyFiltersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPropertyFilter, Members: &mPropertyFilter, Type: smithy.ShapeTypeStructure, Ext: &e_PropertyFiltersList_member})
-var sRasterDataCollectionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRasterDataCollectionMetadata, Members: &mRasterDataCollectionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionMetadata})
-var sRasterDataCollectionMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionMetadata_Name})
-var sRasterDataCollectionMetadata_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DataCollectionArn, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionMetadata_Arn})
-var sRasterDataCollectionMetadata_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_DataCollectionType, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionMetadata_Type})
-var sRasterDataCollectionMetadata_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionMetadata_Description})
-var sRasterDataCollectionMetadata_DescriptionPageUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DescriptionPageUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionMetadata_DescriptionPageUrl})
-var sRasterDataCollectionMetadata_SupportedFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedFilters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eRasterDataCollectionMetadata_SupportedFilters})
-var sRasterDataCollectionMetadata_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eRasterDataCollectionMetadata_Tags})
-var sRasterDataCollectionQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRasterDataCollectionQueryInput, Members: &mRasterDataCollectionQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryInput})
-var sRasterDataCollectionQueryInput_RasterDataCollectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionArn", ID: &i_DataCollectionArn, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionQueryInput_RasterDataCollectionArn})
-var sRasterDataCollectionQueryInput_TimeRangeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRangeFilter", ID: &iTimeRangeFilterInput, Members: &mTimeRangeFilterInput, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryInput_TimeRangeFilter})
-var sRasterDataCollectionQueryInput_AreaOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaOfInterest", ID: &iAreaOfInterest, Members: &mAreaOfInterest, Type: smithy.ShapeTypeUnion, Ext: &eRasterDataCollectionQueryInput_AreaOfInterest})
-var sRasterDataCollectionQueryInput_PropertyFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PropertyFilters", ID: &iPropertyFilters, Members: &mPropertyFilters, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryInput_PropertyFilters})
-var sRasterDataCollectionQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRasterDataCollectionQueryOutput, Members: &mRasterDataCollectionQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryOutput})
-var sRasterDataCollectionQueryOutput_RasterDataCollectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionArn", ID: &i_DataCollectionArn, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionQueryOutput_RasterDataCollectionArn})
-var sRasterDataCollectionQueryOutput_RasterDataCollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRasterDataCollectionQueryOutput_RasterDataCollectionName})
-var sRasterDataCollectionQueryOutput_TimeRangeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRangeFilter", ID: &iTimeRangeFilterOutput, Members: &mTimeRangeFilterOutput, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryOutput_TimeRangeFilter})
-var sRasterDataCollectionQueryOutput_AreaOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaOfInterest", ID: &iAreaOfInterest, Members: &mAreaOfInterest, Type: smithy.ShapeTypeUnion, Ext: &eRasterDataCollectionQueryOutput_AreaOfInterest})
-var sRasterDataCollectionQueryOutput_PropertyFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PropertyFilters", ID: &iPropertyFilters, Members: &mPropertyFilters, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryOutput_PropertyFilters})
-var sRasterDataCollectionQueryWithBandFilterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRasterDataCollectionQueryWithBandFilterInput, Members: &mRasterDataCollectionQueryWithBandFilterInput, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryWithBandFilterInput})
-var sRasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRangeFilter", ID: &iTimeRangeFilterInput, Members: &mTimeRangeFilterInput, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter})
-var sRasterDataCollectionQueryWithBandFilterInput_AreaOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaOfInterest", ID: &iAreaOfInterest, Members: &mAreaOfInterest, Type: smithy.ShapeTypeUnion, Ext: &eRasterDataCollectionQueryWithBandFilterInput_AreaOfInterest})
-var sRasterDataCollectionQueryWithBandFilterInput_PropertyFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PropertyFilters", ID: &iPropertyFilters, Members: &mPropertyFilters, Type: smithy.ShapeTypeStructure, Ext: &eRasterDataCollectionQueryWithBandFilterInput_PropertyFilters})
-var sRasterDataCollectionQueryWithBandFilterInput_BandFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandFilter", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eRasterDataCollectionQueryWithBandFilterInput_BandFilter})
-var sResamplingConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResamplingConfigInput, Members: &mResamplingConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eResamplingConfigInput})
-var sResamplingConfigInput_OutputResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputResolution", ID: &iOutputResolutionResamplingInput, Members: &mOutputResolutionResamplingInput, Type: smithy.ShapeTypeStructure, Ext: &eResamplingConfigInput_OutputResolution})
-var sResamplingConfigInput_AlgorithmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlgorithmName", ID: &i_AlgorithmNameResampling, Type: smithy.ShapeTypeString, Ext: &eResamplingConfigInput_AlgorithmName})
-var sResamplingConfigInput_TargetBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetBands", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eResamplingConfigInput_TargetBands})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sReverseGeocodingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodingConfig, Members: &mReverseGeocodingConfig, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodingConfig})
-var sReverseGeocodingConfig_YAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YAttributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodingConfig_YAttributeName})
-var sReverseGeocodingConfig_XAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XAttributeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodingConfig_XAttributeName})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
-var s_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &e_SortOrder})
-var sStackConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStackConfigInput, Members: &mStackConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eStackConfigInput})
-var sStackConfigInput_OutputResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputResolution", ID: &iOutputResolutionStackInput, Members: &mOutputResolutionStackInput, Type: smithy.ShapeTypeStructure, Ext: &eStackConfigInput_OutputResolution})
-var sStackConfigInput_TargetBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetBands", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eStackConfigInput_TargetBands})
-var s_StringListInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &e_StringListInput})
-var s_StringListInput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringListInput_member})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TargetOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetOptions, Type: smithy.ShapeTypeString, Ext: &e_TargetOptions})
-var s_TemporalStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemporalStatistics, Type: smithy.ShapeTypeString, Ext: &e_TemporalStatistics})
-var sTemporalStatisticsConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemporalStatisticsConfigInput, Members: &mTemporalStatisticsConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eTemporalStatisticsConfigInput})
-var sTemporalStatisticsConfigInput_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupBy", ID: &i_GroupBy, Type: smithy.ShapeTypeString, Ext: &eTemporalStatisticsConfigInput_GroupBy})
-var sTemporalStatisticsConfigInput_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &i_TemporalStatisticsListInput, Members: &m_TemporalStatisticsListInput, Type: smithy.ShapeTypeList, Ext: &eTemporalStatisticsConfigInput_Statistics})
-var sTemporalStatisticsConfigInput_TargetBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetBands", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eTemporalStatisticsConfigInput_TargetBands})
-var s_TemporalStatisticsListInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemporalStatisticsListInput, Members: &m_TemporalStatisticsListInput, Type: smithy.ShapeTypeList, Ext: &e_TemporalStatisticsListInput})
-var s_TemporalStatisticsListInput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TemporalStatistics, Type: smithy.ShapeTypeString, Ext: &e_TemporalStatisticsListInput_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ResourceId})
-var sTimeRangeFilterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeRangeFilterInput, Members: &mTimeRangeFilterInput, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eTimeRangeFilterInput})
-var sTimeRangeFilterInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRangeFilterInput_StartTime})
-var sTimeRangeFilterInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRangeFilterInput_EndTime})
-var sTimeRangeFilterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeRangeFilterOutput, Members: &mTimeRangeFilterOutput, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eTimeRangeFilterOutput})
-var sTimeRangeFilterOutput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRangeFilterOutput_StartTime})
-var sTimeRangeFilterOutput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRangeFilterOutput_EndTime})
-var s_Unit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Unit, Type: smithy.ShapeTypeString, Ext: &e_Unit})
-var sUserDefined = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserDefined, Members: &mUserDefined, Type: smithy.ShapeTypeStructure, Ext: &eUserDefined})
-var sUserDefined_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eUserDefined_Value})
-var sUserDefined_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_Unit, Type: smithy.ShapeTypeString, Ext: &eUserDefined_Unit})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_ResourceId})
-var s_VectorEnrichmentJobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobArn, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobArn})
-var sVectorEnrichmentJobConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorEnrichmentJobConfig, Members: &mVectorEnrichmentJobConfig, Type: smithy.ShapeTypeUnion, Ext: &eVectorEnrichmentJobConfig})
-var sVectorEnrichmentJobConfig_ReverseGeocodingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReverseGeocodingConfig", ID: &iReverseGeocodingConfig, Members: &mReverseGeocodingConfig, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobConfig_ReverseGeocodingConfig})
-var sVectorEnrichmentJobConfig_MapMatchingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapMatchingConfig", ID: &iMapMatchingConfig, Members: &mMapMatchingConfig, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobConfig_MapMatchingConfig})
-var sVectorEnrichmentJobDataSourceConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorEnrichmentJobDataSourceConfigInput, Members: &mVectorEnrichmentJobDataSourceConfigInput, Type: smithy.ShapeTypeUnion, Ext: &eVectorEnrichmentJobDataSourceConfigInput})
-var sVectorEnrichmentJobDataSourceConfigInput_S3Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Data", ID: &iVectorEnrichmentJobS3Data, Members: &mVectorEnrichmentJobS3Data, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobDataSourceConfigInput_S3Data})
-var s_VectorEnrichmentJobDocumentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobDocumentType, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobDocumentType})
-var sVectorEnrichmentJobErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorEnrichmentJobErrorDetails, Members: &mVectorEnrichmentJobErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobErrorDetails})
-var sVectorEnrichmentJobErrorDetails_ErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorType", ID: &i_VectorEnrichmentJobErrorType, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobErrorDetails_ErrorType})
-var sVectorEnrichmentJobErrorDetails_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobErrorDetails_ErrorMessage})
-var s_VectorEnrichmentJobErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobErrorType, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobErrorType})
-var sVectorEnrichmentJobExportErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorEnrichmentJobExportErrorDetails, Members: &mVectorEnrichmentJobExportErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobExportErrorDetails})
-var sVectorEnrichmentJobExportErrorDetails_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_VectorEnrichmentJobExportErrorType, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobExportErrorDetails_Type})
-var sVectorEnrichmentJobExportErrorDetails_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobExportErrorDetails_Message})
-var s_VectorEnrichmentJobExportErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobExportErrorType, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobExportErrorType})
-var s_VectorEnrichmentJobExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobExportStatus, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobExportStatus})
-var sVectorEnrichmentJobInputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorEnrichmentJobInputConfig, Members: &mVectorEnrichmentJobInputConfig, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobInputConfig})
-var sVectorEnrichmentJobInputConfig_DocumentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentType", ID: &i_VectorEnrichmentJobDocumentType, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobInputConfig_DocumentType})
-var sVectorEnrichmentJobInputConfig_DataSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceConfig", ID: &iVectorEnrichmentJobDataSourceConfigInput, Members: &mVectorEnrichmentJobDataSourceConfigInput, Type: smithy.ShapeTypeUnion, Ext: &eVectorEnrichmentJobInputConfig_DataSourceConfig})
-var s_VectorEnrichmentJobList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobList, Members: &m_VectorEnrichmentJobList, Type: smithy.ShapeTypeList, Ext: &e_VectorEnrichmentJobList})
-var s_VectorEnrichmentJobList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListVectorEnrichmentJobOutputConfig, Members: &mListVectorEnrichmentJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &e_VectorEnrichmentJobList_member})
-var sVectorEnrichmentJobS3Data = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorEnrichmentJobS3Data, Members: &mVectorEnrichmentJobS3Data, Type: smithy.ShapeTypeStructure, Ext: &eVectorEnrichmentJobS3Data})
-var sVectorEnrichmentJobS3Data_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobS3Data_S3Uri})
-var sVectorEnrichmentJobS3Data_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eVectorEnrichmentJobS3Data_KmsKeyId})
-var s_VectorEnrichmentJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobStatus, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobStatus})
-var s_VectorEnrichmentJobType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorEnrichmentJobType, Type: smithy.ShapeTypeString, Ext: &e_VectorEnrichmentJobType})
-var sViewOffNadirInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iViewOffNadirInput, Members: &mViewOffNadirInput, Type: smithy.ShapeTypeStructure, Ext: &eViewOffNadirInput})
-var sViewOffNadirInput_LowerBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowerBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eViewOffNadirInput_LowerBound})
-var sViewOffNadirInput_UpperBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpperBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eViewOffNadirInput_UpperBound})
-var sViewSunAzimuthInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iViewSunAzimuthInput, Members: &mViewSunAzimuthInput, Type: smithy.ShapeTypeStructure, Ext: &eViewSunAzimuthInput})
-var sViewSunAzimuthInput_LowerBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowerBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eViewSunAzimuthInput_LowerBound})
-var sViewSunAzimuthInput_UpperBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpperBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eViewSunAzimuthInput_UpperBound})
-var sViewSunElevationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iViewSunElevationInput, Members: &mViewSunElevationInput, Type: smithy.ShapeTypeStructure, Ext: &eViewSunElevationInput})
-var sViewSunElevationInput_LowerBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowerBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eViewSunElevationInput_LowerBound})
-var sViewSunElevationInput_UpperBound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpperBound", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eViewSunElevationInput_UpperBound})
-var s_ZonalStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZonalStatistics, Type: smithy.ShapeTypeString, Ext: &e_ZonalStatistics})
-var sZonalStatisticsConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZonalStatisticsConfigInput, Members: &mZonalStatisticsConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eZonalStatisticsConfigInput})
-var sZonalStatisticsConfigInput_ZoneS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZoneS3Path", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eZonalStatisticsConfigInput_ZoneS3Path})
-var sZonalStatisticsConfigInput_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &i_ZonalStatisticsListInput, Members: &m_ZonalStatisticsListInput, Type: smithy.ShapeTypeList, Ext: &eZonalStatisticsConfigInput_Statistics})
-var sZonalStatisticsConfigInput_TargetBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetBands", ID: &i_StringListInput, Members: &m_StringListInput, Type: smithy.ShapeTypeList, Ext: &eZonalStatisticsConfigInput_TargetBands})
-var sZonalStatisticsConfigInput_ZoneS3PathKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZoneS3PathKmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eZonalStatisticsConfigInput_ZoneS3PathKmsKeyId})
-var s_ZonalStatisticsListInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZonalStatisticsListInput, Members: &m_ZonalStatisticsListInput, Type: smithy.ShapeTypeList, Ext: &e_ZonalStatisticsListInput})
-var s_ZonalStatisticsListInput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ZonalStatistics, Type: smithy.ShapeTypeString, Ext: &e_ZonalStatisticsListInput_member})
-var sDeleteEarthObservationJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEarthObservationJobInput, Members: &mDeleteEarthObservationJobInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEarthObservationJobInput})
-var sDeleteEarthObservationJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EarthObservationJobArn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeleteEarthObservationJobInput_Arn})
-var sDeleteEarthObservationJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEarthObservationJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEarthObservationJobOutput})
-var sDeleteVectorEnrichmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorEnrichmentJobInput, Members: &mDeleteVectorEnrichmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorEnrichmentJobInput})
-var sDeleteVectorEnrichmentJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorEnrichmentJobInput_Arn})
-var sDeleteVectorEnrichmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorEnrichmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorEnrichmentJobOutput})
-var sExportEarthObservationJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportEarthObservationJobInput, Members: &mExportEarthObservationJobInput, Type: smithy.ShapeTypeStructure, Ext: &eExportEarthObservationJobInput})
-var sExportEarthObservationJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EarthObservationJobArn, Type: smithy.ShapeTypeString, Ext: &eExportEarthObservationJobInput_Arn})
-var sExportEarthObservationJobInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportEarthObservationJobInput_ClientToken})
-var sExportEarthObservationJobInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eExportEarthObservationJobInput_ExecutionRoleArn})
-var sExportEarthObservationJobInput_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfigInput, Members: &mOutputConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eExportEarthObservationJobInput_OutputConfig})
-var sExportEarthObservationJobInput_ExportSourceImages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportSourceImages", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eExportEarthObservationJobInput_ExportSourceImages})
-var sExportEarthObservationJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportEarthObservationJobOutput, Members: &mExportEarthObservationJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportEarthObservationJobOutput})
-var sExportEarthObservationJobOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EarthObservationJobArn, Type: smithy.ShapeTypeString, Ext: &eExportEarthObservationJobOutput_Arn})
-var sExportEarthObservationJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eExportEarthObservationJobOutput_CreationTime})
-var sExportEarthObservationJobOutput_ExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportStatus", ID: &i_EarthObservationJobExportStatus, Type: smithy.ShapeTypeString, Ext: &eExportEarthObservationJobOutput_ExportStatus})
-var sExportEarthObservationJobOutput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eExportEarthObservationJobOutput_ExecutionRoleArn})
-var sExportEarthObservationJobOutput_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfigInput, Members: &mOutputConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eExportEarthObservationJobOutput_OutputConfig})
-var sExportEarthObservationJobOutput_ExportSourceImages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportSourceImages", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eExportEarthObservationJobOutput_ExportSourceImages})
-var sExportVectorEnrichmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportVectorEnrichmentJobInput, Members: &mExportVectorEnrichmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eExportVectorEnrichmentJobInput})
-var sExportVectorEnrichmentJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Type: smithy.ShapeTypeString, Ext: &eExportVectorEnrichmentJobInput_Arn})
-var sExportVectorEnrichmentJobInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportVectorEnrichmentJobInput_ClientToken})
-var sExportVectorEnrichmentJobInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eExportVectorEnrichmentJobInput_ExecutionRoleArn})
-var sExportVectorEnrichmentJobInput_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iExportVectorEnrichmentJobOutputConfig, Members: &mExportVectorEnrichmentJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eExportVectorEnrichmentJobInput_OutputConfig})
-var sExportVectorEnrichmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportVectorEnrichmentJobOutput, Members: &mExportVectorEnrichmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportVectorEnrichmentJobOutput})
-var sExportVectorEnrichmentJobOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Type: smithy.ShapeTypeString, Ext: &eExportVectorEnrichmentJobOutput_Arn})
-var sExportVectorEnrichmentJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eExportVectorEnrichmentJobOutput_CreationTime})
-var sExportVectorEnrichmentJobOutput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eExportVectorEnrichmentJobOutput_ExecutionRoleArn})
-var sExportVectorEnrichmentJobOutput_ExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportStatus", ID: &i_VectorEnrichmentJobExportStatus, Type: smithy.ShapeTypeString, Ext: &eExportVectorEnrichmentJobOutput_ExportStatus})
-var sExportVectorEnrichmentJobOutput_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iExportVectorEnrichmentJobOutputConfig, Members: &mExportVectorEnrichmentJobOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eExportVectorEnrichmentJobOutput_OutputConfig})
-var sGetEarthObservationJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEarthObservationJobInput, Members: &mGetEarthObservationJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEarthObservationJobInput})
-var sGetEarthObservationJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EarthObservationJobArn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobInput_Arn})
-var sGetEarthObservationJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEarthObservationJobOutput, Members: &mGetEarthObservationJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEarthObservationJobOutput})
-var sGetEarthObservationJobOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobOutput_Arn})
-var sGetEarthObservationJobOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobOutput_Name})
-var sGetEarthObservationJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEarthObservationJobOutput_CreationTime})
-var sGetEarthObservationJobOutput_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetEarthObservationJobOutput_DurationInSeconds})
-var sGetEarthObservationJobOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_EarthObservationJobStatus, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobOutput_Status})
-var sGetEarthObservationJobOutput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobOutput_KmsKeyId})
-var sGetEarthObservationJobOutput_InputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfig", ID: &iInputConfigOutput, Members: &mInputConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEarthObservationJobOutput_InputConfig})
-var sGetEarthObservationJobOutput_JobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobConfig", ID: &iJobConfigInput, Members: &mJobConfigInput, Type: smithy.ShapeTypeUnion, Ext: &eGetEarthObservationJobOutput_JobConfig})
-var sGetEarthObservationJobOutput_OutputBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputBands", ID: &i_EarthObservationJobOutputBands, Members: &m_EarthObservationJobOutputBands, Type: smithy.ShapeTypeList, Ext: &eGetEarthObservationJobOutput_OutputBands})
-var sGetEarthObservationJobOutput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobOutput_ExecutionRoleArn})
-var sGetEarthObservationJobOutput_ErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorDetails", ID: &iEarthObservationJobErrorDetails, Members: &mEarthObservationJobErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetEarthObservationJobOutput_ErrorDetails})
-var sGetEarthObservationJobOutput_ExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportStatus", ID: &i_EarthObservationJobExportStatus, Type: smithy.ShapeTypeString, Ext: &eGetEarthObservationJobOutput_ExportStatus})
-var sGetEarthObservationJobOutput_ExportErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportErrorDetails", ID: &iExportErrorDetails, Members: &mExportErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetEarthObservationJobOutput_ExportErrorDetails})
-var sGetEarthObservationJobOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetEarthObservationJobOutput_Tags})
-var sGetRasterDataCollectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRasterDataCollectionInput, Members: &mGetRasterDataCollectionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRasterDataCollectionInput})
-var sGetRasterDataCollectionInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DataCollectionArn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetRasterDataCollectionInput_Arn})
-var sGetRasterDataCollectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRasterDataCollectionOutput, Members: &mGetRasterDataCollectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRasterDataCollectionOutput})
-var sGetRasterDataCollectionOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRasterDataCollectionOutput_Name})
-var sGetRasterDataCollectionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DataCollectionArn, Type: smithy.ShapeTypeString, Ext: &eGetRasterDataCollectionOutput_Arn})
-var sGetRasterDataCollectionOutput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_DataCollectionType, Type: smithy.ShapeTypeString, Ext: &eGetRasterDataCollectionOutput_Type})
-var sGetRasterDataCollectionOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRasterDataCollectionOutput_Description})
-var sGetRasterDataCollectionOutput_DescriptionPageUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DescriptionPageUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRasterDataCollectionOutput_DescriptionPageUrl})
-var sGetRasterDataCollectionOutput_SupportedFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedFilters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eGetRasterDataCollectionOutput_SupportedFilters})
-var sGetRasterDataCollectionOutput_ImageSourceBands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageSourceBands", ID: &i_ImageSourceBandList, Members: &m_ImageSourceBandList, Type: smithy.ShapeTypeList, Ext: &eGetRasterDataCollectionOutput_ImageSourceBands})
-var sGetRasterDataCollectionOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetRasterDataCollectionOutput_Tags})
-var sGetTileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTileInput, Members: &mGetTileInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTileInput})
-var sGetTileInput_x = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x", ID: &pInteger, Traits: &t30, Type: smithy.ShapeTypeInteger, Ext: &eGetTileInput_x})
-var sGetTileInput_y = smithy.NewStaticSchema(smithy.StaticSchema{Member: "y", ID: &pInteger, Traits: &t30, Type: smithy.ShapeTypeInteger, Ext: &eGetTileInput_y})
-var sGetTileInput_z = smithy.NewStaticSchema(smithy.StaticSchema{Member: "z", ID: &pInteger, Traits: &t30, Type: smithy.ShapeTypeInteger, Ext: &eGetTileInput_z})
-var sGetTileInput_ImageAssets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageAssets", ID: &i_StringListInput, Members: &m_StringListInput, Traits: &t31, Type: smithy.ShapeTypeList, Ext: &eGetTileInput_ImageAssets})
-var sGetTileInput_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_TargetOptions, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_Target})
-var sGetTileInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EarthObservationJobArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_Arn})
-var sGetTileInput_ImageMask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageMask", ID: &pBoolean, Traits: &t34, Type: smithy.ShapeTypeBoolean, Ext: &eGetTileInput_ImageMask})
-var sGetTileInput_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_OutputFormat})
-var sGetTileInput_TimeRangeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRangeFilter", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_TimeRangeFilter})
-var sGetTileInput_PropertyFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PropertyFilters", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_PropertyFilters})
-var sGetTileInput_OutputDataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataType", ID: &i_OutputType, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_OutputDataType})
-var sGetTileInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetTileInput_ExecutionRoleArn})
-var sGetTileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTileOutput, Members: &mGetTileOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTileOutput})
-var sGetTileOutput_BinaryFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BinaryFile", ID: &i_BinaryFile, Traits: &t40, Type: smithy.ShapeTypeBlob, Ext: &eGetTileOutput_BinaryFile})
-var sGetVectorEnrichmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorEnrichmentJobInput, Members: &mGetVectorEnrichmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorEnrichmentJobInput})
-var sGetVectorEnrichmentJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobInput_Arn})
-var sGetVectorEnrichmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorEnrichmentJobOutput, Members: &mGetVectorEnrichmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorEnrichmentJobOutput})
-var sGetVectorEnrichmentJobOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_Arn})
-var sGetVectorEnrichmentJobOutput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_VectorEnrichmentJobType, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_Type})
-var sGetVectorEnrichmentJobOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_Name})
-var sGetVectorEnrichmentJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetVectorEnrichmentJobOutput_CreationTime})
-var sGetVectorEnrichmentJobOutput_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetVectorEnrichmentJobOutput_DurationInSeconds})
-var sGetVectorEnrichmentJobOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_VectorEnrichmentJobStatus, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_Status})
-var sGetVectorEnrichmentJobOutput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_KmsKeyId})
-var sGetVectorEnrichmentJobOutput_InputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfig", ID: &iVectorEnrichmentJobInputConfig, Members: &mVectorEnrichmentJobInputConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorEnrichmentJobOutput_InputConfig})
-var sGetVectorEnrichmentJobOutput_JobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobConfig", ID: &iVectorEnrichmentJobConfig, Members: &mVectorEnrichmentJobConfig, Type: smithy.ShapeTypeUnion, Ext: &eGetVectorEnrichmentJobOutput_JobConfig})
-var sGetVectorEnrichmentJobOutput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_ExecutionRoleArn})
-var sGetVectorEnrichmentJobOutput_ErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorDetails", ID: &iVectorEnrichmentJobErrorDetails, Members: &mVectorEnrichmentJobErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorEnrichmentJobOutput_ErrorDetails})
-var sGetVectorEnrichmentJobOutput_ExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportStatus", ID: &i_VectorEnrichmentJobExportStatus, Type: smithy.ShapeTypeString, Ext: &eGetVectorEnrichmentJobOutput_ExportStatus})
-var sGetVectorEnrichmentJobOutput_ExportErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportErrorDetails", ID: &iVectorEnrichmentJobExportErrorDetails, Members: &mVectorEnrichmentJobExportErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorEnrichmentJobOutput_ExportErrorDetails})
-var sGetVectorEnrichmentJobOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetVectorEnrichmentJobOutput_Tags})
-var sListEarthObservationJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEarthObservationJobInput, Members: &mListEarthObservationJobInput, Type: smithy.ShapeTypeStructure, Ext: &eListEarthObservationJobInput})
-var sListEarthObservationJobInput_StatusEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusEquals", ID: &i_EarthObservationJobStatus, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobInput_StatusEquals})
-var sListEarthObservationJobInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobInput_SortOrder})
-var sListEarthObservationJobInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobInput_SortBy})
-var sListEarthObservationJobInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobInput_NextToken})
-var sListEarthObservationJobInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListEarthObservationJobInput_MaxResults})
-var sListEarthObservationJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEarthObservationJobOutput, Members: &mListEarthObservationJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEarthObservationJobOutput})
-var sListEarthObservationJobOutput_EarthObservationJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EarthObservationJobSummaries", ID: &i_EarthObservationJobList, Members: &m_EarthObservationJobList, Type: smithy.ShapeTypeList, Ext: &eListEarthObservationJobOutput_EarthObservationJobSummaries})
-var sListEarthObservationJobOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListEarthObservationJobOutput_NextToken})
-var sListRasterDataCollectionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRasterDataCollectionsInput, Members: &mListRasterDataCollectionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRasterDataCollectionsInput})
-var sListRasterDataCollectionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListRasterDataCollectionsInput_NextToken})
-var sListRasterDataCollectionsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListRasterDataCollectionsInput_MaxResults})
-var sListRasterDataCollectionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRasterDataCollectionsOutput, Members: &mListRasterDataCollectionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRasterDataCollectionsOutput})
-var sListRasterDataCollectionsOutput_RasterDataCollectionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionSummaries", ID: &i_DataCollectionsList, Members: &m_DataCollectionsList, Type: smithy.ShapeTypeList, Ext: &eListRasterDataCollectionsOutput_RasterDataCollectionSummaries})
-var sListRasterDataCollectionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListRasterDataCollectionsOutput_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sListVectorEnrichmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorEnrichmentJobInput, Members: &mListVectorEnrichmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eListVectorEnrichmentJobInput})
-var sListVectorEnrichmentJobInput_StatusEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusEquals", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobInput_StatusEquals})
-var sListVectorEnrichmentJobInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobInput_SortOrder})
-var sListVectorEnrichmentJobInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobInput_SortBy})
-var sListVectorEnrichmentJobInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobInput_NextToken})
-var sListVectorEnrichmentJobInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListVectorEnrichmentJobInput_MaxResults})
-var sListVectorEnrichmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorEnrichmentJobOutput, Members: &mListVectorEnrichmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVectorEnrichmentJobOutput})
-var sListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VectorEnrichmentJobSummaries", ID: &i_VectorEnrichmentJobList, Members: &m_VectorEnrichmentJobList, Type: smithy.ShapeTypeList, Ext: &eListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries})
-var sListVectorEnrichmentJobOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListVectorEnrichmentJobOutput_NextToken})
-var sSearchRasterDataCollectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchRasterDataCollectionInput, Members: &mSearchRasterDataCollectionInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchRasterDataCollectionInput})
-var sSearchRasterDataCollectionInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DataCollectionArn, Type: smithy.ShapeTypeString, Ext: &eSearchRasterDataCollectionInput_Arn})
-var sSearchRasterDataCollectionInput_RasterDataCollectionQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RasterDataCollectionQuery", ID: &iRasterDataCollectionQueryWithBandFilterInput, Members: &mRasterDataCollectionQueryWithBandFilterInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchRasterDataCollectionInput_RasterDataCollectionQuery})
-var sSearchRasterDataCollectionInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eSearchRasterDataCollectionInput_NextToken})
-var sSearchRasterDataCollectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchRasterDataCollectionOutput, Members: &mSearchRasterDataCollectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eSearchRasterDataCollectionOutput})
-var sSearchRasterDataCollectionOutput_ApproximateResultCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproximateResultCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchRasterDataCollectionOutput_ApproximateResultCount})
-var sSearchRasterDataCollectionOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eSearchRasterDataCollectionOutput_NextToken})
-var sSearchRasterDataCollectionOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ItemSourceList, Members: &m_ItemSourceList, Type: smithy.ShapeTypeList, Ext: &eSearchRasterDataCollectionOutput_Items})
-var sStartEarthObservationJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEarthObservationJobInput, Members: &mStartEarthObservationJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStartEarthObservationJobInput})
-var sStartEarthObservationJobInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobInput_Name})
-var sStartEarthObservationJobInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobInput_ClientToken})
-var sStartEarthObservationJobInput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobInput_KmsKeyId})
-var sStartEarthObservationJobInput_InputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfig", ID: &iInputConfigInput, Members: &mInputConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eStartEarthObservationJobInput_InputConfig})
-var sStartEarthObservationJobInput_JobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobConfig", ID: &iJobConfigInput, Members: &mJobConfigInput, Type: smithy.ShapeTypeUnion, Ext: &eStartEarthObservationJobInput_JobConfig})
-var sStartEarthObservationJobInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobInput_ExecutionRoleArn})
-var sStartEarthObservationJobInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStartEarthObservationJobInput_Tags})
-var sStartEarthObservationJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEarthObservationJobOutput, Members: &mStartEarthObservationJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartEarthObservationJobOutput})
-var sStartEarthObservationJobOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobOutput_Name})
-var sStartEarthObservationJobOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobOutput_Arn})
-var sStartEarthObservationJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eStartEarthObservationJobOutput_CreationTime})
-var sStartEarthObservationJobOutput_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eStartEarthObservationJobOutput_DurationInSeconds})
-var sStartEarthObservationJobOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_EarthObservationJobStatus, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobOutput_Status})
-var sStartEarthObservationJobOutput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobOutput_KmsKeyId})
-var sStartEarthObservationJobOutput_InputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfig", ID: &iInputConfigOutput, Members: &mInputConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartEarthObservationJobOutput_InputConfig})
-var sStartEarthObservationJobOutput_JobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobConfig", ID: &iJobConfigInput, Members: &mJobConfigInput, Type: smithy.ShapeTypeUnion, Ext: &eStartEarthObservationJobOutput_JobConfig})
-var sStartEarthObservationJobOutput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartEarthObservationJobOutput_ExecutionRoleArn})
-var sStartEarthObservationJobOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStartEarthObservationJobOutput_Tags})
-var sStartVectorEnrichmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVectorEnrichmentJobInput, Members: &mStartVectorEnrichmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStartVectorEnrichmentJobInput})
-var sStartVectorEnrichmentJobInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobInput_Name})
-var sStartVectorEnrichmentJobInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobInput_ClientToken})
-var sStartVectorEnrichmentJobInput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobInput_KmsKeyId})
-var sStartVectorEnrichmentJobInput_InputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfig", ID: &iVectorEnrichmentJobInputConfig, Members: &mVectorEnrichmentJobInputConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartVectorEnrichmentJobInput_InputConfig})
-var sStartVectorEnrichmentJobInput_JobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobConfig", ID: &iVectorEnrichmentJobConfig, Members: &mVectorEnrichmentJobConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartVectorEnrichmentJobInput_JobConfig})
-var sStartVectorEnrichmentJobInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobInput_ExecutionRoleArn})
-var sStartVectorEnrichmentJobInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStartVectorEnrichmentJobInput_Tags})
-var sStartVectorEnrichmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVectorEnrichmentJobOutput, Members: &mStartVectorEnrichmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartVectorEnrichmentJobOutput})
-var sStartVectorEnrichmentJobOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobOutput_Name})
-var sStartVectorEnrichmentJobOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobOutput_Arn})
-var sStartVectorEnrichmentJobOutput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_VectorEnrichmentJobType, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobOutput_Type})
-var sStartVectorEnrichmentJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eStartVectorEnrichmentJobOutput_CreationTime})
-var sStartVectorEnrichmentJobOutput_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eStartVectorEnrichmentJobOutput_DurationInSeconds})
-var sStartVectorEnrichmentJobOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_VectorEnrichmentJobStatus, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobOutput_Status})
-var sStartVectorEnrichmentJobOutput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobOutput_KmsKeyId})
-var sStartVectorEnrichmentJobOutput_InputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfig", ID: &iVectorEnrichmentJobInputConfig, Members: &mVectorEnrichmentJobInputConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartVectorEnrichmentJobOutput_InputConfig})
-var sStartVectorEnrichmentJobOutput_JobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobConfig", ID: &iVectorEnrichmentJobConfig, Members: &mVectorEnrichmentJobConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartVectorEnrichmentJobOutput_JobConfig})
-var sStartVectorEnrichmentJobOutput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartVectorEnrichmentJobOutput_ExecutionRoleArn})
-var sStartVectorEnrichmentJobOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStartVectorEnrichmentJobOutput_Tags})
-var sStopEarthObservationJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEarthObservationJobInput, Members: &mStopEarthObservationJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStopEarthObservationJobInput})
-var sStopEarthObservationJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EarthObservationJobArn, Type: smithy.ShapeTypeString, Ext: &eStopEarthObservationJobInput_Arn})
-var sStopEarthObservationJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEarthObservationJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopEarthObservationJobOutput})
-var sStopVectorEnrichmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopVectorEnrichmentJobInput, Members: &mStopVectorEnrichmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStopVectorEnrichmentJobInput})
-var sStopVectorEnrichmentJobInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_VectorEnrichmentJobArn, Type: smithy.ShapeTypeString, Ext: &eStopVectorEnrichmentJobInput_Arn})
-var sStopVectorEnrichmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopVectorEnrichmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopVectorEnrichmentJobOutput})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t43, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var DeleteEarthObservationJob = &sDeleteEarthObservationJob
-
-var DeleteVectorEnrichmentJob = &sDeleteVectorEnrichmentJob
-
-var ExportEarthObservationJob = &sExportEarthObservationJob
-
-var ExportVectorEnrichmentJob = &sExportVectorEnrichmentJob
-
-var GetEarthObservationJob = &sGetEarthObservationJob
-
-var GetRasterDataCollection = &sGetRasterDataCollection
-
-var GetTile = &sGetTile
-
-var GetVectorEnrichmentJob = &sGetVectorEnrichmentJob
-
-var ListEarthObservationJobs = &sListEarthObservationJobs
-
-var ListRasterDataCollections = &sListRasterDataCollections
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVectorEnrichmentJobs = &sListVectorEnrichmentJobs
-
-var SearchRasterDataCollection = &sSearchRasterDataCollection
-
-var StartEarthObservationJob = &sStartEarthObservationJob
-
-var StartVectorEnrichmentJob = &sStartVectorEnrichmentJob
-
-var StopEarthObservationJob = &sStopEarthObservationJob
-
-var StopVectorEnrichmentJob = &sStopVectorEnrichmentJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _SageMakerGeospatial = &s_SageMakerGeospatial
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AlgorithmNameCloudRemoval = &s_AlgorithmNameCloudRemoval
-
-var _AlgorithmNameGeoMosaic = &s_AlgorithmNameGeoMosaic
-
-var _AlgorithmNameResampling = &s_AlgorithmNameResampling
-
-var AreaOfInterest = &sAreaOfInterest
-var AreaOfInterest_AreaOfInterestGeometry = &sAreaOfInterest_AreaOfInterestGeometry
-
-var AreaOfInterestGeometry = &sAreaOfInterestGeometry
-var AreaOfInterestGeometry_PolygonGeometry = &sAreaOfInterestGeometry_PolygonGeometry
-var AreaOfInterestGeometry_MultiPolygonGeometry = &sAreaOfInterestGeometry_MultiPolygonGeometry
-
-var _Arn = &s_Arn
-
-var _AssetsMap = &s_AssetsMap
-var _AssetsMap_key = &s_AssetsMap_key
-var _AssetsMap_value = &s_AssetsMap_value
-
-var AssetValue = &sAssetValue
-var AssetValue_Href = &sAssetValue_Href
-
-var BandMathConfigInput = &sBandMathConfigInput
-var BandMathConfigInput_PredefinedIndices = &sBandMathConfigInput_PredefinedIndices
-var BandMathConfigInput_CustomIndices = &sBandMathConfigInput_CustomIndices
-
-var _BinaryFile = &s_BinaryFile
-
-var CloudMaskingConfigInput = &sCloudMaskingConfigInput
-
-var CloudRemovalConfigInput = &sCloudRemovalConfigInput
-var CloudRemovalConfigInput_AlgorithmName = &sCloudRemovalConfigInput_AlgorithmName
-var CloudRemovalConfigInput_InterpolationValue = &sCloudRemovalConfigInput_InterpolationValue
-var CloudRemovalConfigInput_TargetBands = &sCloudRemovalConfigInput_TargetBands
-
-var _ComparisonOperator = &s_ComparisonOperator
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-
-var CustomIndicesInput = &sCustomIndicesInput
-var CustomIndicesInput_Operations = &sCustomIndicesInput_Operations
-
-var _DataCollectionArn = &s_DataCollectionArn
-
-var _DataCollectionsList = &s_DataCollectionsList
-var _DataCollectionsList_member = &s_DataCollectionsList_member
-
-var _DataCollectionType = &s_DataCollectionType
-
-var _EarthObservationJobArn = &s_EarthObservationJobArn
-
-var EarthObservationJobErrorDetails = &sEarthObservationJobErrorDetails
-var EarthObservationJobErrorDetails_Type = &sEarthObservationJobErrorDetails_Type
-var EarthObservationJobErrorDetails_Message = &sEarthObservationJobErrorDetails_Message
-
-var _EarthObservationJobErrorType = &s_EarthObservationJobErrorType
-
-var _EarthObservationJobExportStatus = &s_EarthObservationJobExportStatus
-
-var _EarthObservationJobList = &s_EarthObservationJobList
-var _EarthObservationJobList_member = &s_EarthObservationJobList_member
-
-var _EarthObservationJobOutputBands = &s_EarthObservationJobOutputBands
-var _EarthObservationJobOutputBands_member = &s_EarthObservationJobOutputBands_member
-
-var _EarthObservationJobStatus = &s_EarthObservationJobStatus
-
-var EoCloudCoverInput = &sEoCloudCoverInput
-var EoCloudCoverInput_LowerBound = &sEoCloudCoverInput_LowerBound
-var EoCloudCoverInput_UpperBound = &sEoCloudCoverInput_UpperBound
-
-var _ExecutionRoleArn = &s_ExecutionRoleArn
-
-var ExportErrorDetails = &sExportErrorDetails
-var ExportErrorDetails_ExportResults = &sExportErrorDetails_ExportResults
-var ExportErrorDetails_ExportSourceImages = &sExportErrorDetails_ExportSourceImages
-
-var ExportErrorDetailsOutput = &sExportErrorDetailsOutput
-var ExportErrorDetailsOutput_Type = &sExportErrorDetailsOutput_Type
-var ExportErrorDetailsOutput_Message = &sExportErrorDetailsOutput_Message
-
-var _ExportErrorType = &s_ExportErrorType
-
-var ExportS3DataInput = &sExportS3DataInput
-var ExportS3DataInput_S3Uri = &sExportS3DataInput_S3Uri
-var ExportS3DataInput_KmsKeyId = &sExportS3DataInput_KmsKeyId
-
-var ExportVectorEnrichmentJobOutputConfig = &sExportVectorEnrichmentJobOutputConfig
-var ExportVectorEnrichmentJobOutputConfig_S3Data = &sExportVectorEnrichmentJobOutputConfig_S3Data
-
-var Filter = &sFilter
-var Filter_Name = &sFilter_Name
-var Filter_Type = &sFilter_Type
-var Filter_Minimum = &sFilter_Minimum
-var Filter_Maximum = &sFilter_Maximum
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var Geometry = &sGeometry
-var Geometry_Type = &sGeometry_Type
-var Geometry_Coordinates = &sGeometry_Coordinates
-
-var GeoMosaicConfigInput = &sGeoMosaicConfigInput
-var GeoMosaicConfigInput_AlgorithmName = &sGeoMosaicConfigInput_AlgorithmName
-var GeoMosaicConfigInput_TargetBands = &sGeoMosaicConfigInput_TargetBands
-
-var _GroupBy = &s_GroupBy
-
-var _ImageSourceBandList = &s_ImageSourceBandList
-var _ImageSourceBandList_member = &s_ImageSourceBandList_member
-
-var InputConfigInput = &sInputConfigInput
-var InputConfigInput_PreviousEarthObservationJobArn = &sInputConfigInput_PreviousEarthObservationJobArn
-var InputConfigInput_RasterDataCollectionQuery = &sInputConfigInput_RasterDataCollectionQuery
-
-var InputConfigOutput = &sInputConfigOutput
-var InputConfigOutput_PreviousEarthObservationJobArn = &sInputConfigOutput_PreviousEarthObservationJobArn
-var InputConfigOutput_RasterDataCollectionQuery = &sInputConfigOutput_RasterDataCollectionQuery
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-var InternalServerException_ResourceId = &sInternalServerException_ResourceId
-
-var ItemSource = &sItemSource
-var ItemSource_Id = &sItemSource_Id
-var ItemSource_Geometry = &sItemSource_Geometry
-var ItemSource_Assets = &sItemSource_Assets
-var ItemSource_DateTime = &sItemSource_DateTime
-var ItemSource_Properties = &sItemSource_Properties
-
-var _ItemSourceList = &s_ItemSourceList
-var _ItemSourceList_member = &s_ItemSourceList_member
-
-var JobConfigInput = &sJobConfigInput
-var JobConfigInput_BandMathConfig = &sJobConfigInput_BandMathConfig
-var JobConfigInput_ResamplingConfig = &sJobConfigInput_ResamplingConfig
-var JobConfigInput_TemporalStatisticsConfig = &sJobConfigInput_TemporalStatisticsConfig
-var JobConfigInput_CloudRemovalConfig = &sJobConfigInput_CloudRemovalConfig
-var JobConfigInput_ZonalStatisticsConfig = &sJobConfigInput_ZonalStatisticsConfig
-var JobConfigInput_GeoMosaicConfig = &sJobConfigInput_GeoMosaicConfig
-var JobConfigInput_StackConfig = &sJobConfigInput_StackConfig
-var JobConfigInput_CloudMaskingConfig = &sJobConfigInput_CloudMaskingConfig
-var JobConfigInput_LandCoverSegmentationConfig = &sJobConfigInput_LandCoverSegmentationConfig
-
-var _KmsKey = &s_KmsKey
-
-var LandCoverSegmentationConfigInput = &sLandCoverSegmentationConfigInput
-
-var LandsatCloudCoverLandInput = &sLandsatCloudCoverLandInput
-var LandsatCloudCoverLandInput_LowerBound = &sLandsatCloudCoverLandInput_LowerBound
-var LandsatCloudCoverLandInput_UpperBound = &sLandsatCloudCoverLandInput_UpperBound
-
-var _LinearRing = &s_LinearRing
-var _LinearRing_member = &s_LinearRing_member
-
-var _LinearRings = &s_LinearRings
-var _LinearRings_member = &s_LinearRings_member
-
-var _LinearRingsList = &s_LinearRingsList
-var _LinearRingsList_member = &s_LinearRingsList_member
-
-var ListEarthObservationJobOutputConfig = &sListEarthObservationJobOutputConfig
-var ListEarthObservationJobOutputConfig_Arn = &sListEarthObservationJobOutputConfig_Arn
-var ListEarthObservationJobOutputConfig_Name = &sListEarthObservationJobOutputConfig_Name
-var ListEarthObservationJobOutputConfig_CreationTime = &sListEarthObservationJobOutputConfig_CreationTime
-var ListEarthObservationJobOutputConfig_DurationInSeconds = &sListEarthObservationJobOutputConfig_DurationInSeconds
-var ListEarthObservationJobOutputConfig_Status = &sListEarthObservationJobOutputConfig_Status
-var ListEarthObservationJobOutputConfig_OperationType = &sListEarthObservationJobOutputConfig_OperationType
-var ListEarthObservationJobOutputConfig_Tags = &sListEarthObservationJobOutputConfig_Tags
-
-var ListVectorEnrichmentJobOutputConfig = &sListVectorEnrichmentJobOutputConfig
-var ListVectorEnrichmentJobOutputConfig_Arn = &sListVectorEnrichmentJobOutputConfig_Arn
-var ListVectorEnrichmentJobOutputConfig_Name = &sListVectorEnrichmentJobOutputConfig_Name
-var ListVectorEnrichmentJobOutputConfig_Type = &sListVectorEnrichmentJobOutputConfig_Type
-var ListVectorEnrichmentJobOutputConfig_CreationTime = &sListVectorEnrichmentJobOutputConfig_CreationTime
-var ListVectorEnrichmentJobOutputConfig_DurationInSeconds = &sListVectorEnrichmentJobOutputConfig_DurationInSeconds
-var ListVectorEnrichmentJobOutputConfig_Status = &sListVectorEnrichmentJobOutputConfig_Status
-var ListVectorEnrichmentJobOutputConfig_Tags = &sListVectorEnrichmentJobOutputConfig_Tags
-
-var _LogicalOperator = &s_LogicalOperator
-
-var MapMatchingConfig = &sMapMatchingConfig
-var MapMatchingConfig_IdAttributeName = &sMapMatchingConfig_IdAttributeName
-var MapMatchingConfig_YAttributeName = &sMapMatchingConfig_YAttributeName
-var MapMatchingConfig_XAttributeName = &sMapMatchingConfig_XAttributeName
-var MapMatchingConfig_TimestampAttributeName = &sMapMatchingConfig_TimestampAttributeName
-
-var MultiPolygonGeometryInput = &sMultiPolygonGeometryInput
-var MultiPolygonGeometryInput_Coordinates = &sMultiPolygonGeometryInput_Coordinates
-
-var _NextToken = &s_NextToken
-
-var Operation = &sOperation
-var Operation_Name = &sOperation_Name
-var Operation_Equation = &sOperation_Equation
-var Operation_OutputType = &sOperation_OutputType
-
-var _OperationsListInput = &s_OperationsListInput
-var _OperationsListInput_member = &s_OperationsListInput_member
-
-var OutputBand = &sOutputBand
-var OutputBand_BandName = &sOutputBand_BandName
-var OutputBand_OutputDataType = &sOutputBand_OutputDataType
-
-var OutputConfigInput = &sOutputConfigInput
-var OutputConfigInput_S3Data = &sOutputConfigInput_S3Data
-
-var OutputResolutionResamplingInput = &sOutputResolutionResamplingInput
-var OutputResolutionResamplingInput_UserDefined = &sOutputResolutionResamplingInput_UserDefined
-
-var OutputResolutionStackInput = &sOutputResolutionStackInput
-var OutputResolutionStackInput_Predefined = &sOutputResolutionStackInput_Predefined
-var OutputResolutionStackInput_UserDefined = &sOutputResolutionStackInput_UserDefined
-
-var _OutputType = &s_OutputType
-
-var PlatformInput = &sPlatformInput
-var PlatformInput_Value = &sPlatformInput_Value
-var PlatformInput_ComparisonOperator = &sPlatformInput_ComparisonOperator
-
-var PolygonGeometryInput = &sPolygonGeometryInput
-var PolygonGeometryInput_Coordinates = &sPolygonGeometryInput_Coordinates
-
-var _Position = &s_Position
-var _Position_member = &s_Position_member
-
-var _PredefinedResolution = &s_PredefinedResolution
-
-var Properties = &sProperties
-var Properties_EoCloudCover = &sProperties_EoCloudCover
-var Properties_ViewOffNadir = &sProperties_ViewOffNadir
-var Properties_ViewSunAzimuth = &sProperties_ViewSunAzimuth
-var Properties_ViewSunElevation = &sProperties_ViewSunElevation
-var Properties_Platform = &sProperties_Platform
-var Properties_LandsatCloudCoverLand = &sProperties_LandsatCloudCoverLand
-
-var Property = &sProperty
-var Property_EoCloudCover = &sProperty_EoCloudCover
-var Property_ViewOffNadir = &sProperty_ViewOffNadir
-var Property_ViewSunAzimuth = &sProperty_ViewSunAzimuth
-var Property_ViewSunElevation = &sProperty_ViewSunElevation
-var Property_Platform = &sProperty_Platform
-var Property_LandsatCloudCoverLand = &sProperty_LandsatCloudCoverLand
-
-var PropertyFilter = &sPropertyFilter
-var PropertyFilter_Property = &sPropertyFilter_Property
-
-var PropertyFilters = &sPropertyFilters
-var PropertyFilters_Properties = &sPropertyFilters_Properties
-var PropertyFilters_LogicalOperator = &sPropertyFilters_LogicalOperator
-
-var _PropertyFiltersList = &s_PropertyFiltersList
-var _PropertyFiltersList_member = &s_PropertyFiltersList_member
-
-var RasterDataCollectionMetadata = &sRasterDataCollectionMetadata
-var RasterDataCollectionMetadata_Name = &sRasterDataCollectionMetadata_Name
-var RasterDataCollectionMetadata_Arn = &sRasterDataCollectionMetadata_Arn
-var RasterDataCollectionMetadata_Type = &sRasterDataCollectionMetadata_Type
-var RasterDataCollectionMetadata_Description = &sRasterDataCollectionMetadata_Description
-var RasterDataCollectionMetadata_DescriptionPageUrl = &sRasterDataCollectionMetadata_DescriptionPageUrl
-var RasterDataCollectionMetadata_SupportedFilters = &sRasterDataCollectionMetadata_SupportedFilters
-var RasterDataCollectionMetadata_Tags = &sRasterDataCollectionMetadata_Tags
-
-var RasterDataCollectionQueryInput = &sRasterDataCollectionQueryInput
-var RasterDataCollectionQueryInput_RasterDataCollectionArn = &sRasterDataCollectionQueryInput_RasterDataCollectionArn
-var RasterDataCollectionQueryInput_TimeRangeFilter = &sRasterDataCollectionQueryInput_TimeRangeFilter
-var RasterDataCollectionQueryInput_AreaOfInterest = &sRasterDataCollectionQueryInput_AreaOfInterest
-var RasterDataCollectionQueryInput_PropertyFilters = &sRasterDataCollectionQueryInput_PropertyFilters
-
-var RasterDataCollectionQueryOutput = &sRasterDataCollectionQueryOutput
-var RasterDataCollectionQueryOutput_RasterDataCollectionArn = &sRasterDataCollectionQueryOutput_RasterDataCollectionArn
-var RasterDataCollectionQueryOutput_RasterDataCollectionName = &sRasterDataCollectionQueryOutput_RasterDataCollectionName
-var RasterDataCollectionQueryOutput_TimeRangeFilter = &sRasterDataCollectionQueryOutput_TimeRangeFilter
-var RasterDataCollectionQueryOutput_AreaOfInterest = &sRasterDataCollectionQueryOutput_AreaOfInterest
-var RasterDataCollectionQueryOutput_PropertyFilters = &sRasterDataCollectionQueryOutput_PropertyFilters
-
-var RasterDataCollectionQueryWithBandFilterInput = &sRasterDataCollectionQueryWithBandFilterInput
-var RasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter = &sRasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter
-var RasterDataCollectionQueryWithBandFilterInput_AreaOfInterest = &sRasterDataCollectionQueryWithBandFilterInput_AreaOfInterest
-var RasterDataCollectionQueryWithBandFilterInput_PropertyFilters = &sRasterDataCollectionQueryWithBandFilterInput_PropertyFilters
-var RasterDataCollectionQueryWithBandFilterInput_BandFilter = &sRasterDataCollectionQueryWithBandFilterInput_BandFilter
-
-var ResamplingConfigInput = &sResamplingConfigInput
-var ResamplingConfigInput_OutputResolution = &sResamplingConfigInput_OutputResolution
-var ResamplingConfigInput_AlgorithmName = &sResamplingConfigInput_AlgorithmName
-var ResamplingConfigInput_TargetBands = &sResamplingConfigInput_TargetBands
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-
-var ReverseGeocodingConfig = &sReverseGeocodingConfig
-var ReverseGeocodingConfig_YAttributeName = &sReverseGeocodingConfig_YAttributeName
-var ReverseGeocodingConfig_XAttributeName = &sReverseGeocodingConfig_XAttributeName
-
-var _S3Uri = &s_S3Uri
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
-
-var _SortOrder = &s_SortOrder
-
-var StackConfigInput = &sStackConfigInput
-var StackConfigInput_OutputResolution = &sStackConfigInput_OutputResolution
-var StackConfigInput_TargetBands = &sStackConfigInput_TargetBands
-
-var _StringListInput = &s_StringListInput
-var _StringListInput_member = &s_StringListInput_member
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TargetOptions = &s_TargetOptions
-
-var _TemporalStatistics = &s_TemporalStatistics
-
-var TemporalStatisticsConfigInput = &sTemporalStatisticsConfigInput
-var TemporalStatisticsConfigInput_GroupBy = &sTemporalStatisticsConfigInput_GroupBy
-var TemporalStatisticsConfigInput_Statistics = &sTemporalStatisticsConfigInput_Statistics
-var TemporalStatisticsConfigInput_TargetBands = &sTemporalStatisticsConfigInput_TargetBands
-
-var _TemporalStatisticsListInput = &s_TemporalStatisticsListInput
-var _TemporalStatisticsListInput_member = &s_TemporalStatisticsListInput_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_ResourceId = &sThrottlingException_ResourceId
-
-var TimeRangeFilterInput = &sTimeRangeFilterInput
-var TimeRangeFilterInput_StartTime = &sTimeRangeFilterInput_StartTime
-var TimeRangeFilterInput_EndTime = &sTimeRangeFilterInput_EndTime
-
-var TimeRangeFilterOutput = &sTimeRangeFilterOutput
-var TimeRangeFilterOutput_StartTime = &sTimeRangeFilterOutput_StartTime
-var TimeRangeFilterOutput_EndTime = &sTimeRangeFilterOutput_EndTime
-
-var _Unit = &s_Unit
-
-var UserDefined = &sUserDefined
-var UserDefined_Value = &sUserDefined_Value
-var UserDefined_Unit = &sUserDefined_Unit
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_ResourceId = &sValidationException_ResourceId
-
-var _VectorEnrichmentJobArn = &s_VectorEnrichmentJobArn
-
-var VectorEnrichmentJobConfig = &sVectorEnrichmentJobConfig
-var VectorEnrichmentJobConfig_ReverseGeocodingConfig = &sVectorEnrichmentJobConfig_ReverseGeocodingConfig
-var VectorEnrichmentJobConfig_MapMatchingConfig = &sVectorEnrichmentJobConfig_MapMatchingConfig
-
-var VectorEnrichmentJobDataSourceConfigInput = &sVectorEnrichmentJobDataSourceConfigInput
-var VectorEnrichmentJobDataSourceConfigInput_S3Data = &sVectorEnrichmentJobDataSourceConfigInput_S3Data
-
-var _VectorEnrichmentJobDocumentType = &s_VectorEnrichmentJobDocumentType
-
-var VectorEnrichmentJobErrorDetails = &sVectorEnrichmentJobErrorDetails
-var VectorEnrichmentJobErrorDetails_ErrorType = &sVectorEnrichmentJobErrorDetails_ErrorType
-var VectorEnrichmentJobErrorDetails_ErrorMessage = &sVectorEnrichmentJobErrorDetails_ErrorMessage
-
-var _VectorEnrichmentJobErrorType = &s_VectorEnrichmentJobErrorType
-
-var VectorEnrichmentJobExportErrorDetails = &sVectorEnrichmentJobExportErrorDetails
-var VectorEnrichmentJobExportErrorDetails_Type = &sVectorEnrichmentJobExportErrorDetails_Type
-var VectorEnrichmentJobExportErrorDetails_Message = &sVectorEnrichmentJobExportErrorDetails_Message
-
-var _VectorEnrichmentJobExportErrorType = &s_VectorEnrichmentJobExportErrorType
-
-var _VectorEnrichmentJobExportStatus = &s_VectorEnrichmentJobExportStatus
-
-var VectorEnrichmentJobInputConfig = &sVectorEnrichmentJobInputConfig
-var VectorEnrichmentJobInputConfig_DocumentType = &sVectorEnrichmentJobInputConfig_DocumentType
-var VectorEnrichmentJobInputConfig_DataSourceConfig = &sVectorEnrichmentJobInputConfig_DataSourceConfig
-
-var _VectorEnrichmentJobList = &s_VectorEnrichmentJobList
-var _VectorEnrichmentJobList_member = &s_VectorEnrichmentJobList_member
-
-var VectorEnrichmentJobS3Data = &sVectorEnrichmentJobS3Data
-var VectorEnrichmentJobS3Data_S3Uri = &sVectorEnrichmentJobS3Data_S3Uri
-var VectorEnrichmentJobS3Data_KmsKeyId = &sVectorEnrichmentJobS3Data_KmsKeyId
-
-var _VectorEnrichmentJobStatus = &s_VectorEnrichmentJobStatus
-
-var _VectorEnrichmentJobType = &s_VectorEnrichmentJobType
-
-var ViewOffNadirInput = &sViewOffNadirInput
-var ViewOffNadirInput_LowerBound = &sViewOffNadirInput_LowerBound
-var ViewOffNadirInput_UpperBound = &sViewOffNadirInput_UpperBound
-
-var ViewSunAzimuthInput = &sViewSunAzimuthInput
-var ViewSunAzimuthInput_LowerBound = &sViewSunAzimuthInput_LowerBound
-var ViewSunAzimuthInput_UpperBound = &sViewSunAzimuthInput_UpperBound
-
-var ViewSunElevationInput = &sViewSunElevationInput
-var ViewSunElevationInput_LowerBound = &sViewSunElevationInput_LowerBound
-var ViewSunElevationInput_UpperBound = &sViewSunElevationInput_UpperBound
-
-var _ZonalStatistics = &s_ZonalStatistics
-
-var ZonalStatisticsConfigInput = &sZonalStatisticsConfigInput
-var ZonalStatisticsConfigInput_ZoneS3Path = &sZonalStatisticsConfigInput_ZoneS3Path
-var ZonalStatisticsConfigInput_Statistics = &sZonalStatisticsConfigInput_Statistics
-var ZonalStatisticsConfigInput_TargetBands = &sZonalStatisticsConfigInput_TargetBands
-var ZonalStatisticsConfigInput_ZoneS3PathKmsKeyId = &sZonalStatisticsConfigInput_ZoneS3PathKmsKeyId
-
-var _ZonalStatisticsListInput = &s_ZonalStatisticsListInput
-var _ZonalStatisticsListInput_member = &s_ZonalStatisticsListInput_member
-
-var DeleteEarthObservationJobInput = &sDeleteEarthObservationJobInput
-var DeleteEarthObservationJobInput_Arn = &sDeleteEarthObservationJobInput_Arn
-
-var DeleteEarthObservationJobOutput = &sDeleteEarthObservationJobOutput
-
-var DeleteVectorEnrichmentJobInput = &sDeleteVectorEnrichmentJobInput
-var DeleteVectorEnrichmentJobInput_Arn = &sDeleteVectorEnrichmentJobInput_Arn
-
-var DeleteVectorEnrichmentJobOutput = &sDeleteVectorEnrichmentJobOutput
-
-var ExportEarthObservationJobInput = &sExportEarthObservationJobInput
-var ExportEarthObservationJobInput_Arn = &sExportEarthObservationJobInput_Arn
-var ExportEarthObservationJobInput_ClientToken = &sExportEarthObservationJobInput_ClientToken
-var ExportEarthObservationJobInput_ExecutionRoleArn = &sExportEarthObservationJobInput_ExecutionRoleArn
-var ExportEarthObservationJobInput_OutputConfig = &sExportEarthObservationJobInput_OutputConfig
-var ExportEarthObservationJobInput_ExportSourceImages = &sExportEarthObservationJobInput_ExportSourceImages
-
-var ExportEarthObservationJobOutput = &sExportEarthObservationJobOutput
-var ExportEarthObservationJobOutput_Arn = &sExportEarthObservationJobOutput_Arn
-var ExportEarthObservationJobOutput_CreationTime = &sExportEarthObservationJobOutput_CreationTime
-var ExportEarthObservationJobOutput_ExportStatus = &sExportEarthObservationJobOutput_ExportStatus
-var ExportEarthObservationJobOutput_ExecutionRoleArn = &sExportEarthObservationJobOutput_ExecutionRoleArn
-var ExportEarthObservationJobOutput_OutputConfig = &sExportEarthObservationJobOutput_OutputConfig
-var ExportEarthObservationJobOutput_ExportSourceImages = &sExportEarthObservationJobOutput_ExportSourceImages
-
-var ExportVectorEnrichmentJobInput = &sExportVectorEnrichmentJobInput
-var ExportVectorEnrichmentJobInput_Arn = &sExportVectorEnrichmentJobInput_Arn
-var ExportVectorEnrichmentJobInput_ClientToken = &sExportVectorEnrichmentJobInput_ClientToken
-var ExportVectorEnrichmentJobInput_ExecutionRoleArn = &sExportVectorEnrichmentJobInput_ExecutionRoleArn
-var ExportVectorEnrichmentJobInput_OutputConfig = &sExportVectorEnrichmentJobInput_OutputConfig
-
-var ExportVectorEnrichmentJobOutput = &sExportVectorEnrichmentJobOutput
-var ExportVectorEnrichmentJobOutput_Arn = &sExportVectorEnrichmentJobOutput_Arn
-var ExportVectorEnrichmentJobOutput_CreationTime = &sExportVectorEnrichmentJobOutput_CreationTime
-var ExportVectorEnrichmentJobOutput_ExecutionRoleArn = &sExportVectorEnrichmentJobOutput_ExecutionRoleArn
-var ExportVectorEnrichmentJobOutput_ExportStatus = &sExportVectorEnrichmentJobOutput_ExportStatus
-var ExportVectorEnrichmentJobOutput_OutputConfig = &sExportVectorEnrichmentJobOutput_OutputConfig
-
-var GetEarthObservationJobInput = &sGetEarthObservationJobInput
-var GetEarthObservationJobInput_Arn = &sGetEarthObservationJobInput_Arn
-
-var GetEarthObservationJobOutput = &sGetEarthObservationJobOutput
-var GetEarthObservationJobOutput_Arn = &sGetEarthObservationJobOutput_Arn
-var GetEarthObservationJobOutput_Name = &sGetEarthObservationJobOutput_Name
-var GetEarthObservationJobOutput_CreationTime = &sGetEarthObservationJobOutput_CreationTime
-var GetEarthObservationJobOutput_DurationInSeconds = &sGetEarthObservationJobOutput_DurationInSeconds
-var GetEarthObservationJobOutput_Status = &sGetEarthObservationJobOutput_Status
-var GetEarthObservationJobOutput_KmsKeyId = &sGetEarthObservationJobOutput_KmsKeyId
-var GetEarthObservationJobOutput_InputConfig = &sGetEarthObservationJobOutput_InputConfig
-var GetEarthObservationJobOutput_JobConfig = &sGetEarthObservationJobOutput_JobConfig
-var GetEarthObservationJobOutput_OutputBands = &sGetEarthObservationJobOutput_OutputBands
-var GetEarthObservationJobOutput_ExecutionRoleArn = &sGetEarthObservationJobOutput_ExecutionRoleArn
-var GetEarthObservationJobOutput_ErrorDetails = &sGetEarthObservationJobOutput_ErrorDetails
-var GetEarthObservationJobOutput_ExportStatus = &sGetEarthObservationJobOutput_ExportStatus
-var GetEarthObservationJobOutput_ExportErrorDetails = &sGetEarthObservationJobOutput_ExportErrorDetails
-var GetEarthObservationJobOutput_Tags = &sGetEarthObservationJobOutput_Tags
-
-var GetRasterDataCollectionInput = &sGetRasterDataCollectionInput
-var GetRasterDataCollectionInput_Arn = &sGetRasterDataCollectionInput_Arn
-
-var GetRasterDataCollectionOutput = &sGetRasterDataCollectionOutput
-var GetRasterDataCollectionOutput_Name = &sGetRasterDataCollectionOutput_Name
-var GetRasterDataCollectionOutput_Arn = &sGetRasterDataCollectionOutput_Arn
-var GetRasterDataCollectionOutput_Type = &sGetRasterDataCollectionOutput_Type
-var GetRasterDataCollectionOutput_Description = &sGetRasterDataCollectionOutput_Description
-var GetRasterDataCollectionOutput_DescriptionPageUrl = &sGetRasterDataCollectionOutput_DescriptionPageUrl
-var GetRasterDataCollectionOutput_SupportedFilters = &sGetRasterDataCollectionOutput_SupportedFilters
-var GetRasterDataCollectionOutput_ImageSourceBands = &sGetRasterDataCollectionOutput_ImageSourceBands
-var GetRasterDataCollectionOutput_Tags = &sGetRasterDataCollectionOutput_Tags
-
-var GetTileInput = &sGetTileInput
-var GetTileInput_x = &sGetTileInput_x
-var GetTileInput_y = &sGetTileInput_y
-var GetTileInput_z = &sGetTileInput_z
-var GetTileInput_ImageAssets = &sGetTileInput_ImageAssets
-var GetTileInput_Target = &sGetTileInput_Target
-var GetTileInput_Arn = &sGetTileInput_Arn
-var GetTileInput_ImageMask = &sGetTileInput_ImageMask
-var GetTileInput_OutputFormat = &sGetTileInput_OutputFormat
-var GetTileInput_TimeRangeFilter = &sGetTileInput_TimeRangeFilter
-var GetTileInput_PropertyFilters = &sGetTileInput_PropertyFilters
-var GetTileInput_OutputDataType = &sGetTileInput_OutputDataType
-var GetTileInput_ExecutionRoleArn = &sGetTileInput_ExecutionRoleArn
-
-var GetTileOutput = &sGetTileOutput
-var GetTileOutput_BinaryFile = &sGetTileOutput_BinaryFile
-
-var GetVectorEnrichmentJobInput = &sGetVectorEnrichmentJobInput
-var GetVectorEnrichmentJobInput_Arn = &sGetVectorEnrichmentJobInput_Arn
-
-var GetVectorEnrichmentJobOutput = &sGetVectorEnrichmentJobOutput
-var GetVectorEnrichmentJobOutput_Arn = &sGetVectorEnrichmentJobOutput_Arn
-var GetVectorEnrichmentJobOutput_Type = &sGetVectorEnrichmentJobOutput_Type
-var GetVectorEnrichmentJobOutput_Name = &sGetVectorEnrichmentJobOutput_Name
-var GetVectorEnrichmentJobOutput_CreationTime = &sGetVectorEnrichmentJobOutput_CreationTime
-var GetVectorEnrichmentJobOutput_DurationInSeconds = &sGetVectorEnrichmentJobOutput_DurationInSeconds
-var GetVectorEnrichmentJobOutput_Status = &sGetVectorEnrichmentJobOutput_Status
-var GetVectorEnrichmentJobOutput_KmsKeyId = &sGetVectorEnrichmentJobOutput_KmsKeyId
-var GetVectorEnrichmentJobOutput_InputConfig = &sGetVectorEnrichmentJobOutput_InputConfig
-var GetVectorEnrichmentJobOutput_JobConfig = &sGetVectorEnrichmentJobOutput_JobConfig
-var GetVectorEnrichmentJobOutput_ExecutionRoleArn = &sGetVectorEnrichmentJobOutput_ExecutionRoleArn
-var GetVectorEnrichmentJobOutput_ErrorDetails = &sGetVectorEnrichmentJobOutput_ErrorDetails
-var GetVectorEnrichmentJobOutput_ExportStatus = &sGetVectorEnrichmentJobOutput_ExportStatus
-var GetVectorEnrichmentJobOutput_ExportErrorDetails = &sGetVectorEnrichmentJobOutput_ExportErrorDetails
-var GetVectorEnrichmentJobOutput_Tags = &sGetVectorEnrichmentJobOutput_Tags
-
-var ListEarthObservationJobInput = &sListEarthObservationJobInput
-var ListEarthObservationJobInput_StatusEquals = &sListEarthObservationJobInput_StatusEquals
-var ListEarthObservationJobInput_SortOrder = &sListEarthObservationJobInput_SortOrder
-var ListEarthObservationJobInput_SortBy = &sListEarthObservationJobInput_SortBy
-var ListEarthObservationJobInput_NextToken = &sListEarthObservationJobInput_NextToken
-var ListEarthObservationJobInput_MaxResults = &sListEarthObservationJobInput_MaxResults
-
-var ListEarthObservationJobOutput = &sListEarthObservationJobOutput
-var ListEarthObservationJobOutput_EarthObservationJobSummaries = &sListEarthObservationJobOutput_EarthObservationJobSummaries
-var ListEarthObservationJobOutput_NextToken = &sListEarthObservationJobOutput_NextToken
-
-var ListRasterDataCollectionsInput = &sListRasterDataCollectionsInput
-var ListRasterDataCollectionsInput_NextToken = &sListRasterDataCollectionsInput_NextToken
-var ListRasterDataCollectionsInput_MaxResults = &sListRasterDataCollectionsInput_MaxResults
-
-var ListRasterDataCollectionsOutput = &sListRasterDataCollectionsOutput
-var ListRasterDataCollectionsOutput_RasterDataCollectionSummaries = &sListRasterDataCollectionsOutput_RasterDataCollectionSummaries
-var ListRasterDataCollectionsOutput_NextToken = &sListRasterDataCollectionsOutput_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListVectorEnrichmentJobInput = &sListVectorEnrichmentJobInput
-var ListVectorEnrichmentJobInput_StatusEquals = &sListVectorEnrichmentJobInput_StatusEquals
-var ListVectorEnrichmentJobInput_SortOrder = &sListVectorEnrichmentJobInput_SortOrder
-var ListVectorEnrichmentJobInput_SortBy = &sListVectorEnrichmentJobInput_SortBy
-var ListVectorEnrichmentJobInput_NextToken = &sListVectorEnrichmentJobInput_NextToken
-var ListVectorEnrichmentJobInput_MaxResults = &sListVectorEnrichmentJobInput_MaxResults
-
-var ListVectorEnrichmentJobOutput = &sListVectorEnrichmentJobOutput
-var ListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries = &sListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries
-var ListVectorEnrichmentJobOutput_NextToken = &sListVectorEnrichmentJobOutput_NextToken
-
-var SearchRasterDataCollectionInput = &sSearchRasterDataCollectionInput
-var SearchRasterDataCollectionInput_Arn = &sSearchRasterDataCollectionInput_Arn
-var SearchRasterDataCollectionInput_RasterDataCollectionQuery = &sSearchRasterDataCollectionInput_RasterDataCollectionQuery
-var SearchRasterDataCollectionInput_NextToken = &sSearchRasterDataCollectionInput_NextToken
-
-var SearchRasterDataCollectionOutput = &sSearchRasterDataCollectionOutput
-var SearchRasterDataCollectionOutput_ApproximateResultCount = &sSearchRasterDataCollectionOutput_ApproximateResultCount
-var SearchRasterDataCollectionOutput_NextToken = &sSearchRasterDataCollectionOutput_NextToken
-var SearchRasterDataCollectionOutput_Items = &sSearchRasterDataCollectionOutput_Items
-
-var StartEarthObservationJobInput = &sStartEarthObservationJobInput
-var StartEarthObservationJobInput_Name = &sStartEarthObservationJobInput_Name
-var StartEarthObservationJobInput_ClientToken = &sStartEarthObservationJobInput_ClientToken
-var StartEarthObservationJobInput_KmsKeyId = &sStartEarthObservationJobInput_KmsKeyId
-var StartEarthObservationJobInput_InputConfig = &sStartEarthObservationJobInput_InputConfig
-var StartEarthObservationJobInput_JobConfig = &sStartEarthObservationJobInput_JobConfig
-var StartEarthObservationJobInput_ExecutionRoleArn = &sStartEarthObservationJobInput_ExecutionRoleArn
-var StartEarthObservationJobInput_Tags = &sStartEarthObservationJobInput_Tags
-
-var StartEarthObservationJobOutput = &sStartEarthObservationJobOutput
-var StartEarthObservationJobOutput_Name = &sStartEarthObservationJobOutput_Name
-var StartEarthObservationJobOutput_Arn = &sStartEarthObservationJobOutput_Arn
-var StartEarthObservationJobOutput_CreationTime = &sStartEarthObservationJobOutput_CreationTime
-var StartEarthObservationJobOutput_DurationInSeconds = &sStartEarthObservationJobOutput_DurationInSeconds
-var StartEarthObservationJobOutput_Status = &sStartEarthObservationJobOutput_Status
-var StartEarthObservationJobOutput_KmsKeyId = &sStartEarthObservationJobOutput_KmsKeyId
-var StartEarthObservationJobOutput_InputConfig = &sStartEarthObservationJobOutput_InputConfig
-var StartEarthObservationJobOutput_JobConfig = &sStartEarthObservationJobOutput_JobConfig
-var StartEarthObservationJobOutput_ExecutionRoleArn = &sStartEarthObservationJobOutput_ExecutionRoleArn
-var StartEarthObservationJobOutput_Tags = &sStartEarthObservationJobOutput_Tags
-
-var StartVectorEnrichmentJobInput = &sStartVectorEnrichmentJobInput
-var StartVectorEnrichmentJobInput_Name = &sStartVectorEnrichmentJobInput_Name
-var StartVectorEnrichmentJobInput_ClientToken = &sStartVectorEnrichmentJobInput_ClientToken
-var StartVectorEnrichmentJobInput_KmsKeyId = &sStartVectorEnrichmentJobInput_KmsKeyId
-var StartVectorEnrichmentJobInput_InputConfig = &sStartVectorEnrichmentJobInput_InputConfig
-var StartVectorEnrichmentJobInput_JobConfig = &sStartVectorEnrichmentJobInput_JobConfig
-var StartVectorEnrichmentJobInput_ExecutionRoleArn = &sStartVectorEnrichmentJobInput_ExecutionRoleArn
-var StartVectorEnrichmentJobInput_Tags = &sStartVectorEnrichmentJobInput_Tags
-
-var StartVectorEnrichmentJobOutput = &sStartVectorEnrichmentJobOutput
-var StartVectorEnrichmentJobOutput_Name = &sStartVectorEnrichmentJobOutput_Name
-var StartVectorEnrichmentJobOutput_Arn = &sStartVectorEnrichmentJobOutput_Arn
-var StartVectorEnrichmentJobOutput_Type = &sStartVectorEnrichmentJobOutput_Type
-var StartVectorEnrichmentJobOutput_CreationTime = &sStartVectorEnrichmentJobOutput_CreationTime
-var StartVectorEnrichmentJobOutput_DurationInSeconds = &sStartVectorEnrichmentJobOutput_DurationInSeconds
-var StartVectorEnrichmentJobOutput_Status = &sStartVectorEnrichmentJobOutput_Status
-var StartVectorEnrichmentJobOutput_KmsKeyId = &sStartVectorEnrichmentJobOutput_KmsKeyId
-var StartVectorEnrichmentJobOutput_InputConfig = &sStartVectorEnrichmentJobOutput_InputConfig
-var StartVectorEnrichmentJobOutput_JobConfig = &sStartVectorEnrichmentJobOutput_JobConfig
-var StartVectorEnrichmentJobOutput_ExecutionRoleArn = &sStartVectorEnrichmentJobOutput_ExecutionRoleArn
-var StartVectorEnrichmentJobOutput_Tags = &sStartVectorEnrichmentJobOutput_Tags
-
-var StopEarthObservationJobInput = &sStopEarthObservationJobInput
-var StopEarthObservationJobInput_Arn = &sStopEarthObservationJobInput_Arn
-
-var StopEarthObservationJobOutput = &sStopEarthObservationJobOutput
-
-var StopVectorEnrichmentJobInput = &sStopVectorEnrichmentJobInput
-var StopVectorEnrichmentJobInput_Arn = &sStopVectorEnrichmentJobInput_Arn
-
-var StopVectorEnrichmentJobOutput = &sStopVectorEnrichmentJobOutput
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var SageMakerGeospatial = &smithy.ServiceSchema{Schema: &s_SageMakerGeospatial, Version: "2020-05-27"}
+var smIRx = s(&imIRx, nil, &t1, kO, &emIRx)
+var syjM3 = s(&iyjM3, nil, &t2, kO, &eyjM3)
+var stzsU = s(&itzsU, nil, &t3, kO, &etzsU)
+var sTVFw = s(&iTVFw, nil, &t4, kO, &eTVFw)
+var s3HcP = s(&i3HcP, nil, &t5, kO, &e3HcP)
+var svHGo = s(&ivHGo, nil, &t6, kO, &evHGo)
+var sKB7I = s(&iKB7I, nil, &t7, kO, &eKB7I)
+var sb7l5 = s(&ib7l5, nil, &t8, kO, &eb7l5)
+var synlc = s(&iynlc, nil, &t9, kO, &eynlc)
+var sdq2Q = s(&idq2Q, nil, &t10, kO, &edq2Q)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var shxvj = s(&ihxvj, nil, &t12, kO, &ehxvj)
+var sRVHG = s(&iRVHG, nil, &t13, kO, &eRVHG)
+var sYhYw = s(&iYhYw, nil, &t14, kO, &eYhYw)
+var s95eN = s(&i95eN, nil, &t15, kO, &e95eN)
+var sge2O = s(&ige2O, nil, &t16, kO, &ege2O)
+var sfwMi = s(&ifwMi, nil, &t17, kO, &efwMi)
+var sTF9d = s(&iTF9d, nil, &t18, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t19, kO, &edZFM)
+var s9heL = s(&i9heL, nil, nil, kV, &e9heL)
+var srhKV = s(&irhKV, &mrhKV, &t20, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var s1hAG = s(&i1hAG, nil, nil, ks, &e1hAG)
+var sU5FY = s(&iU5FY, nil, nil, ks, &eU5FY)
+var sPCRu = s(&iPCRu, nil, nil, ks, &ePCRu)
+var sYJVT = s(&iYJVT, &mYJVT, nil, kU, &eYJVT)
+var stSuh = f("AreaOfInterestGeometry", &iXmJF, &mXmJF, nil, kU, &etSuh)
+var sXmJF = s(&iXmJF, &mXmJF, nil, kU, &eXmJF)
+var sCmt8 = f("PolygonGeometry", &iStPW, &mStPW, nil, kT, &eCmt8)
+var sSeYu = f("MultiPolygonGeometry", &iDAHb, &mDAHb, nil, kT, &eSeYu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sHrKb = s(&iHrKb, &mHrKb, nil, kM, &eHrKb)
+var snhz9 = f("key", &pString, nil, nil, ks, &enhz9)
+var sveZM = f("value", &i73Nb, &m73Nb, nil, kT, &eveZM)
+var s73Nb = s(&i73Nb, &m73Nb, nil, kT, &e73Nb)
+var sUNCb = f("Href", &pString, nil, nil, ks, &eUNCb)
+var sY2X3 = s(&iY2X3, &mY2X3, nil, kT, &eY2X3)
+var sk3rL = f("PredefinedIndices", &igBNE, &mgBNE, nil, kL, &ek3rL)
+var sO3Te = f("CustomIndices", &iiwgB, &miwgB, nil, kT, &eO3Te)
+var s5b4v = s(&i5b4v, nil, &t21, kb, &e5b4v)
+var sX5wg = s(&iX5wg, nil, nil, kT, &eX5wg)
+var sOu62 = s(&iOu62, &mOu62, nil, kT, &eOu62)
+var sEaNj = f("AlgorithmName", &i1hAG, nil, nil, ks, &eEaNj)
+var sobvu = f("InterpolationValue", &pString, nil, nil, ks, &eobvu)
+var s5otB = f("TargetBands", &igBNE, &mgBNE, nil, kL, &e5otB)
+var soxVa = s(&ioxVa, nil, nil, ks, &eoxVa)
+var srXRE = s(&irXRE, &mrXRE, &t22, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &pString, nil, nil, ks, &eq6sr)
+var siwgB = s(&iiwgB, &miwgB, nil, kT, &eiwgB)
+var sUpSP = f("Operations", &iUs6y, &mUs6y, nil, kL, &eUpSP)
+var swdnO = s(&iwdnO, nil, nil, ks, &ewdnO)
+var sPP02 = s(&iPP02, &mPP02, nil, kL, &ePP02)
+var sdAW7 = f("member", &itXHA, &mtXHA, nil, kT, &edAW7)
+var sua3l = s(&iua3l, nil, nil, ks, &eua3l)
+var sriUo = s(&iriUo, nil, nil, ks, &eriUo)
+var sQAoj = s(&iQAoj, &mQAoj, nil, kT, &eQAoj)
+var sQu12 = f("Type", &ijltF, nil, nil, ks, &eQu12)
+var sOxeC = f("Message", &pString, nil, nil, ks, &eOxeC)
+var sjltF = s(&ijltF, nil, nil, ks, &ejltF)
+var sQzKT = s(&iQzKT, nil, nil, ks, &eQzKT)
+var sKzvo = s(&iKzvo, &mKzvo, nil, kL, &eKzvo)
+var sr2d8 = f("member", &ijEaS, &mjEaS, nil, kT, &er2d8)
+var smmoA = s(&immoA, &mmmoA, nil, kL, &emmoA)
+var s0UiV = f("member", &ilmLV, &mlmLV, nil, kT, &e0UiV)
+var sJrWh = s(&iJrWh, nil, nil, ks, &eJrWh)
+var sA00d = s(&iA00d, &mA00d, nil, kT, &eA00d)
+var smfGK = f("LowerBound", &pFloat, nil, nil, kf, &emfGK)
+var scFaV = f("UpperBound", &pFloat, nil, nil, kf, &ecFaV)
+var s8l7X = s(&i8l7X, nil, nil, ks, &e8l7X)
+var seX9F = s(&ieX9F, &meX9F, nil, kT, &eeX9F)
+var s7Svk = f("ExportResults", &iKIwr, &mKIwr, nil, kT, &e7Svk)
+var sazaW = f("ExportSourceImages", &iKIwr, &mKIwr, nil, kT, &eazaW)
+var sKIwr = s(&iKIwr, &mKIwr, nil, kT, &eKIwr)
+var sy6SB = f("Type", &iMTcM, nil, nil, ks, &ey6SB)
+var srg0W = f("Message", &pString, nil, nil, ks, &erg0W)
+var sMTcM = s(&iMTcM, nil, nil, ks, &eMTcM)
+var sL6q9 = s(&iL6q9, &mL6q9, nil, kT, &eL6q9)
+var sOLLJ = f("S3Uri", &io8vO, nil, nil, ks, &eOLLJ)
+var shi85 = f("KmsKeyId", &iyG8G, nil, nil, ks, &ehi85)
+var svQhq = s(&ivQhq, &mvQhq, nil, kT, &evQhq)
+var sco0W = f("S3Data", &iuClx, &muClx, nil, kT, &eco0W)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &pString, nil, nil, ks, &eioYp)
+var saOVN = f("Type", &pString, nil, nil, ks, &eaOVN)
+var shOkr = f("Minimum", &pFloat, nil, nil, kf, &ehOkr)
+var sdRGH = f("Maximum", &pFloat, nil, nil, kf, &edRGH)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sIHXP = s(&iIHXP, &mIHXP, nil, kT, &eIHXP)
+var sZAyP = f("Type", &pString, nil, nil, ks, &eZAyP)
+var scSJm = f("Coordinates", &iEW6Q, &mEW6Q, nil, kL, &ecSJm)
+var s2lFS = s(&i2lFS, &m2lFS, nil, kT, &e2lFS)
+var slmn0 = f("AlgorithmName", &iU5FY, nil, nil, ks, &elmn0)
+var sOUzs = f("TargetBands", &igBNE, &mgBNE, nil, kL, &eOUzs)
+var shNHv = s(&ihNHv, nil, nil, ks, &ehNHv)
+var sfkNo = s(&ifkNo, &mfkNo, nil, kL, &efkNo)
+var sq2ut = f("member", &pString, nil, nil, ks, &eq2ut)
+var sMmZt = s(&iMmZt, &mMmZt, nil, kT, &eMmZt)
+var sHrJD = f("PreviousEarthObservationJobArn", &iriUo, nil, nil, ks, &eHrJD)
+var srumE = f("RasterDataCollectionQuery", &iLrN3, &mLrN3, nil, kT, &erumE)
+var stSWo = s(&itSWo, &mtSWo, nil, kT, &etSWo)
+var sd1lx = f("PreviousEarthObservationJobArn", &iriUo, nil, nil, ks, &ed1lx)
+var slPOk = f("RasterDataCollectionQuery", &izGLy, &mzGLy, nil, kT, &elPOk)
+var sw1MU = s(&iw1MU, &mw1MU, &t23, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sc4py = f("ResourceId", &pString, nil, nil, ks, &ec4py)
+var sZs7j = s(&iZs7j, &mZs7j, nil, kT, &eZs7j)
+var saCov = f("Id", &pString, nil, nil, ks, &eaCov)
+var s5Prs = f("Geometry", &iIHXP, &mIHXP, nil, kT, &e5Prs)
+var snQWn = f("Assets", &iHrKb, &mHrKb, nil, kM, &enQWn)
+var s1J24 = f("DateTime", &pTimestamp, nil, nil, kt, &e1J24)
+var s3sax = f("Properties", &iiPWm, &miPWm, nil, kT, &e3sax)
+var sRRmx = s(&iRRmx, &mRRmx, nil, kL, &eRRmx)
+var sYIJN = f("member", &iZs7j, &mZs7j, nil, kT, &eYIJN)
+var sTDRU = s(&iTDRU, &mTDRU, nil, kU, &eTDRU)
+var sgzrz = f("BandMathConfig", &iY2X3, &mY2X3, nil, kT, &egzrz)
+var sPLQT = f("ResamplingConfig", &iqfTe, &mqfTe, nil, kT, &ePLQT)
+var svSYV = f("TemporalStatisticsConfig", &iKjXt, &mKjXt, nil, kT, &evSYV)
+var sdoy5 = f("CloudRemovalConfig", &iOu62, &mOu62, nil, kT, &edoy5)
+var sEKVA = f("ZonalStatisticsConfig", &ibQ4r, &mbQ4r, nil, kT, &eEKVA)
+var stY8Z = f("GeoMosaicConfig", &i2lFS, &m2lFS, nil, kT, &etY8Z)
+var s6FkX = f("StackConfig", &ilrj5, &mlrj5, nil, kT, &e6FkX)
+var si3J6 = f("CloudMaskingConfig", &iX5wg, nil, nil, kT, &ei3J6)
+var szBCX = f("LandCoverSegmentationConfig", &iihcW, nil, nil, kT, &ezBCX)
+var syG8G = s(&iyG8G, nil, nil, ks, &eyG8G)
+var sihcW = s(&iihcW, nil, nil, kT, &eihcW)
+var sMJFU = s(&iMJFU, &mMJFU, nil, kT, &eMJFU)
+var sZFBI = f("LowerBound", &pFloat, nil, nil, kf, &eZFBI)
+var sqO91 = f("UpperBound", &pFloat, nil, nil, kf, &eqO91)
+var sdzLm = s(&idzLm, &mdzLm, nil, kL, &edzLm)
+var srJUu = f("member", &i6RL9, &m6RL9, &t24, kL, &erJUu)
+var sEW6Q = s(&iEW6Q, &mEW6Q, nil, kL, &eEW6Q)
+var sXlX5 = f("member", &idzLm, &mdzLm, nil, kL, &eXlX5)
+var sqbKy = s(&iqbKy, &mqbKy, nil, kL, &eqbKy)
+var sfth8 = f("member", &iEW6Q, &mEW6Q, nil, kL, &efth8)
+var sjEaS = s(&ijEaS, &mjEaS, nil, kT, &ejEaS)
+var syOEt = f("Arn", &pString, nil, nil, ks, &eyOEt)
+var sY3n5 = f("Name", &pString, nil, nil, ks, &eY3n5)
+var sKcUu = f("CreationTime", &pTimestamp, nil, &t25, kt, &eKcUu)
+var sX2DH = f("DurationInSeconds", &pInteger, nil, nil, ki, &eX2DH)
+var sCntO = f("Status", &iJrWh, nil, nil, ks, &eCntO)
+var sdinj = f("OperationType", &pString, nil, nil, ks, &edinj)
+var sJEO5 = f("Tags", &ioKcR, &moKcR, nil, kM, &eJEO5)
+var sh63X = s(&ih63X, &mh63X, nil, kT, &eh63X)
+var sLL0f = f("Arn", &i4AYc, nil, nil, ks, &eLL0f)
+var suhEW = f("Name", &pString, nil, nil, ks, &euhEW)
+var sGuqE = f("Type", &iHC4g, nil, nil, ks, &eGuqE)
+var slwMb = f("CreationTime", &pTimestamp, nil, &t25, kt, &elwMb)
+var sLzye = f("DurationInSeconds", &pInteger, nil, nil, ki, &eLzye)
+var spVUb = f("Status", &iqHRq, nil, nil, ks, &epVUb)
+var sOE8h = f("Tags", &ioKcR, &moKcR, nil, kM, &eOE8h)
+var sLaek = s(&iLaek, nil, nil, ks, &eLaek)
+var sBVpd = s(&iBVpd, &mBVpd, nil, kT, &eBVpd)
+var sgdTC = f("IdAttributeName", &pString, nil, nil, ks, &egdTC)
+var s98ft = f("YAttributeName", &pString, nil, nil, ks, &e98ft)
+var slr8x = f("XAttributeName", &pString, nil, nil, ks, &elr8x)
+var smsT6 = f("TimestampAttributeName", &pString, nil, nil, ks, &emsT6)
+var sDAHb = s(&iDAHb, &mDAHb, nil, kT, &eDAHb)
+var sGh8b = f("Coordinates", &iqbKy, &mqbKy, nil, kL, &eGh8b)
+var sEW8R = s(&iEW8R, nil, &t26, ks, &eEW8R)
+var s9XJI = s(&i9XJI, &m9XJI, nil, kT, &e9XJI)
+var sO5NU = f("Name", &pString, nil, nil, ks, &eO5NU)
+var sOmQi = f("Equation", &pString, nil, nil, ks, &eOmQi)
+var sQ9uE = f("OutputType", &ivHEx, nil, nil, ks, &eQ9uE)
+var sUs6y = s(&iUs6y, &mUs6y, nil, kL, &eUs6y)
+var smmvd = f("member", &i9XJI, &m9XJI, nil, kT, &emmvd)
+var slmLV = s(&ilmLV, &mlmLV, nil, kT, &elmLV)
+var sdfKv = f("BandName", &pString, nil, nil, ks, &edfKv)
+var sht1s = f("OutputDataType", &ivHEx, nil, nil, ks, &eht1s)
+var sdx9p = s(&idx9p, &mdx9p, nil, kT, &edx9p)
+var s5nqF = f("S3Data", &iL6q9, &mL6q9, nil, kT, &e5nqF)
+var sajEv = s(&iajEv, &majEv, nil, kT, &eajEv)
+var sMS9w = f("UserDefined", &iGrqt, &mGrqt, nil, kT, &eMS9w)
+var sj0PB = s(&ij0PB, &mj0PB, nil, kT, &ej0PB)
+var sMBti = f("Predefined", &i7NiN, nil, nil, ks, &eMBti)
+var sxGCY = f("UserDefined", &iGrqt, &mGrqt, nil, kT, &exGCY)
+var svHEx = s(&ivHEx, nil, nil, ks, &evHEx)
+var sAANS = s(&iAANS, &mAANS, nil, kT, &eAANS)
+var sBGRK = f("Value", &pString, nil, nil, ks, &eBGRK)
+var sOqAg = f("ComparisonOperator", &ioxVa, nil, nil, ks, &eOqAg)
+var sStPW = s(&iStPW, &mStPW, nil, kT, &eStPW)
+var sQB19 = f("Coordinates", &iEW6Q, &mEW6Q, nil, kL, &eQB19)
+var s6RL9 = s(&i6RL9, &m6RL9, &t26, kL, &e6RL9)
+var snFn1 = f("member", &pDouble, nil, nil, kx, &enFn1)
+var s7NiN = s(&i7NiN, nil, nil, ks, &e7NiN)
+var siPWm = s(&iiPWm, &miPWm, nil, kT, &eiPWm)
+var sxm7x = f("EoCloudCover", &pFloat, nil, nil, kf, &exm7x)
+var sjefM = f("ViewOffNadir", &pFloat, nil, nil, kf, &ejefM)
+var sF53a = f("ViewSunAzimuth", &pFloat, nil, nil, kf, &eF53a)
+var syPXz = f("ViewSunElevation", &pFloat, nil, nil, kf, &eyPXz)
+var so9X7 = f("Platform", &pString, nil, nil, ks, &eo9X7)
+var sGRJQ = f("LandsatCloudCoverLand", &pFloat, nil, nil, kf, &eGRJQ)
+var stHbg = s(&itHbg, &mtHbg, nil, kU, &etHbg)
+var sMX5P = f("EoCloudCover", &iA00d, &mA00d, nil, kT, &eMX5P)
+var sJqlh = f("ViewOffNadir", &iMHvB, &mMHvB, nil, kT, &eJqlh)
+var sEGEY = f("ViewSunAzimuth", &iXK8P, &mXK8P, nil, kT, &eEGEY)
+var saAcs = f("ViewSunElevation", &i1Q5w, &m1Q5w, nil, kT, &eaAcs)
+var sBTF8 = f("Platform", &iAANS, &mAANS, nil, kT, &eBTF8)
+var sKm3Y = f("LandsatCloudCoverLand", &iMJFU, &mMJFU, nil, kT, &eKm3Y)
+var sj01C = s(&ij01C, &mj01C, nil, kT, &ej01C)
+var sBbBG = f("Property", &itHbg, &mtHbg, nil, kU, &eBbBG)
+var sKfHl = s(&iKfHl, &mKfHl, nil, kT, &eKfHl)
+var sx7SH = f("Properties", &iPkwD, &mPkwD, nil, kL, &ex7SH)
+var sivT5 = f("LogicalOperator", &iLaek, nil, nil, ks, &eivT5)
+var sPkwD = s(&iPkwD, &mPkwD, nil, kL, &ePkwD)
+var sgbTg = f("member", &ij01C, &mj01C, nil, kT, &egbTg)
+var stXHA = s(&itXHA, &mtXHA, nil, kT, &etXHA)
+var sSnto = f("Name", &pString, nil, nil, ks, &eSnto)
+var sdmsY = f("Arn", &iwdnO, nil, nil, ks, &edmsY)
+var slNpI = f("Type", &iua3l, nil, nil, ks, &elNpI)
+var sSq86 = f("Description", &pString, nil, nil, ks, &eSq86)
+var sKYbu = f("DescriptionPageUrl", &pString, nil, nil, ks, &eKYbu)
+var srDWG = f("SupportedFilters", &iWXeG, &mWXeG, nil, kL, &erDWG)
+var soUbn = f("Tags", &ioKcR, &moKcR, nil, kM, &eoUbn)
+var sLrN3 = s(&iLrN3, &mLrN3, nil, kT, &eLrN3)
+var srKBK = f("RasterDataCollectionArn", &iwdnO, nil, nil, ks, &erKBK)
+var sN49u = f("TimeRangeFilter", &imFVO, &mmFVO, &t24, kT, &eN49u)
+var sYZ1g = f("AreaOfInterest", &iYJVT, &mYJVT, nil, kU, &eYZ1g)
+var snOPx = f("PropertyFilters", &iKfHl, &mKfHl, nil, kT, &enOPx)
+var szGLy = s(&izGLy, &mzGLy, nil, kT, &ezGLy)
+var sxiEt = f("RasterDataCollectionArn", &iwdnO, nil, nil, ks, &exiEt)
+var slaH0 = f("RasterDataCollectionName", &pString, nil, nil, ks, &elaH0)
+var sgGBU = f("TimeRangeFilter", &iZmnd, &mZmnd, &t24, kT, &egGBU)
+var sbmYh = f("AreaOfInterest", &iYJVT, &mYJVT, nil, kU, &ebmYh)
+var sEmeg = f("PropertyFilters", &iKfHl, &mKfHl, nil, kT, &eEmeg)
+var silfT = s(&iilfT, &milfT, nil, kT, &eilfT)
+var snFcZ = f("TimeRangeFilter", &imFVO, &mmFVO, &t24, kT, &enFcZ)
+var spjAj = f("AreaOfInterest", &iYJVT, &mYJVT, nil, kU, &epjAj)
+var sE3C2 = f("PropertyFilters", &iKfHl, &mKfHl, nil, kT, &eE3C2)
+var s9Hcm = f("BandFilter", &igBNE, &mgBNE, nil, kL, &e9Hcm)
+var sqfTe = s(&iqfTe, &mqfTe, nil, kT, &eqfTe)
+var s4t8N = f("OutputResolution", &iajEv, &majEv, nil, kT, &e4t8N)
+var s6O5h = f("AlgorithmName", &iPCRu, nil, nil, ks, &e6O5h)
+var sXD48 = f("TargetBands", &igBNE, &mgBNE, nil, kL, &eXD48)
+var svunP = s(&ivunP, &mvunP, &t27, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &pString, nil, nil, ks, &ePVt0)
+var sBQUP = s(&iBQUP, &mBQUP, nil, kT, &eBQUP)
+var siOZM = f("YAttributeName", &pString, nil, nil, ks, &eiOZM)
+var s4Arc = f("XAttributeName", &pString, nil, nil, ks, &e4Arc)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var s0a0b = s(&i0a0b, &m0a0b, &t28, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &pString, nil, nil, ks, &eqrVz)
+var sUl7Y = s(&iUl7Y, nil, nil, ks, &eUl7Y)
+var slrj5 = s(&ilrj5, &mlrj5, nil, kT, &elrj5)
+var sxK0y = f("OutputResolution", &ij0PB, &mj0PB, nil, kT, &exK0y)
+var sUcDK = f("TargetBands", &igBNE, &mgBNE, nil, kL, &eUcDK)
+var sgBNE = s(&igBNE, &mgBNE, nil, kL, &egBNE)
+var sqCIP = f("member", &pString, nil, nil, ks, &eqCIP)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &pString, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &pString, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var sEsZ3 = s(&iEsZ3, nil, nil, ks, &eEsZ3)
+var sMDjQ = s(&iMDjQ, nil, nil, ks, &eMDjQ)
+var sKjXt = s(&iKjXt, &mKjXt, nil, kT, &eKjXt)
+var s7sE7 = f("GroupBy", &ihNHv, nil, nil, ks, &e7sE7)
+var sjWNA = f("Statistics", &iMO2H, &mMO2H, nil, kL, &ejWNA)
+var s9r0I = f("TargetBands", &igBNE, &mgBNE, nil, kL, &e9r0I)
+var sMO2H = s(&iMO2H, &mMO2H, nil, kL, &eMO2H)
+var stjgz = f("member", &iMDjQ, nil, nil, ks, &etjgz)
+var sOkKV = s(&iOkKV, &mOkKV, &t29, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var smU4h = f("ResourceId", &pString, nil, nil, ks, &emU4h)
+var smFVO = s(&imFVO, &mmFVO, &t26, kT, &emFVO)
+var sXDCV = f("StartTime", &pTimestamp, nil, nil, kt, &eXDCV)
+var sjQOY = f("EndTime", &pTimestamp, nil, nil, kt, &ejQOY)
+var sZmnd = s(&iZmnd, &mZmnd, &t26, kT, &eZmnd)
+var svFNv = f("StartTime", &pTimestamp, nil, &t25, kt, &evFNv)
+var sLLHH = f("EndTime", &pTimestamp, nil, &t25, kt, &eLLHH)
+var sn5pU = s(&in5pU, nil, nil, ks, &en5pU)
+var sGrqt = s(&iGrqt, &mGrqt, nil, kT, &eGrqt)
+var s07Ue = f("Value", &pFloat, nil, nil, kf, &e07Ue)
+var sKFsr = f("Unit", &in5pU, nil, nil, ks, &eKFsr)
+var sOfYK = s(&iOfYK, &mOfYK, &t30, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sPaIT = f("ResourceId", &pString, nil, nil, ks, &ePaIT)
+var s4AYc = s(&i4AYc, nil, nil, ks, &e4AYc)
+var sCgc3 = s(&iCgc3, &mCgc3, nil, kU, &eCgc3)
+var ss9p7 = f("ReverseGeocodingConfig", &iBQUP, &mBQUP, nil, kT, &es9p7)
+var stPzh = f("MapMatchingConfig", &iBVpd, &mBVpd, nil, kT, &etPzh)
+var s8cCE = s(&i8cCE, &m8cCE, nil, kU, &e8cCE)
+var s5a8i = f("S3Data", &iuClx, &muClx, nil, kT, &e5a8i)
+var sOOWG = s(&iOOWG, nil, nil, ks, &eOOWG)
+var s6aRU = s(&i6aRU, &m6aRU, nil, kT, &e6aRU)
+var sk63h = f("ErrorType", &ixk7x, nil, nil, ks, &ek63h)
+var s9wlm = f("ErrorMessage", &pString, nil, nil, ks, &e9wlm)
+var sxk7x = s(&ixk7x, nil, nil, ks, &exk7x)
+var s0Hlg = s(&i0Hlg, &m0Hlg, nil, kT, &e0Hlg)
+var smaOp = f("Type", &i15Yb, nil, nil, ks, &emaOp)
+var sNJCw = f("Message", &pString, nil, nil, ks, &eNJCw)
+var s15Yb = s(&i15Yb, nil, nil, ks, &e15Yb)
+var sZdZo = s(&iZdZo, nil, nil, ks, &eZdZo)
+var sFWsU = s(&iFWsU, &mFWsU, nil, kT, &eFWsU)
+var sP0dj = f("DocumentType", &iOOWG, nil, nil, ks, &eP0dj)
+var sYwOk = f("DataSourceConfig", &i8cCE, &m8cCE, nil, kU, &eYwOk)
+var sQwpv = s(&iQwpv, &mQwpv, nil, kL, &eQwpv)
+var sUVvp = f("member", &ih63X, &mh63X, nil, kT, &eUVvp)
+var suClx = s(&iuClx, &muClx, nil, kT, &euClx)
+var sl9ml = f("S3Uri", &io8vO, nil, nil, ks, &el9ml)
+var sAQ5n = f("KmsKeyId", &iyG8G, nil, nil, ks, &eAQ5n)
+var sqHRq = s(&iqHRq, nil, nil, ks, &eqHRq)
+var sHC4g = s(&iHC4g, nil, nil, ks, &eHC4g)
+var sMHvB = s(&iMHvB, &mMHvB, nil, kT, &eMHvB)
+var shDdc = f("LowerBound", &pFloat, nil, nil, kf, &ehDdc)
+var s2dpY = f("UpperBound", &pFloat, nil, nil, kf, &e2dpY)
+var sXK8P = s(&iXK8P, &mXK8P, nil, kT, &eXK8P)
+var sqW4z = f("LowerBound", &pFloat, nil, nil, kf, &eqW4z)
+var sDPmo = f("UpperBound", &pFloat, nil, nil, kf, &eDPmo)
+var s1Q5w = s(&i1Q5w, &m1Q5w, nil, kT, &e1Q5w)
+var sxYmS = f("LowerBound", &pFloat, nil, nil, kf, &exYmS)
+var spyGn = f("UpperBound", &pFloat, nil, nil, kf, &epyGn)
+var sfsay = s(&ifsay, nil, nil, ks, &efsay)
+var sbQ4r = s(&ibQ4r, &mbQ4r, nil, kT, &ebQ4r)
+var sfPIB = f("ZoneS3Path", &io8vO, nil, nil, ks, &efPIB)
+var sY20O = f("Statistics", &i9BhK, &m9BhK, nil, kL, &eY20O)
+var sBsnh = f("TargetBands", &igBNE, &mgBNE, nil, kL, &eBsnh)
+var sTVCv = f("ZoneS3PathKmsKeyId", &iyG8G, nil, nil, ks, &eTVCv)
+var s9BhK = s(&i9BhK, &m9BhK, nil, kL, &e9BhK)
+var sCCGd = f("member", &ifsay, nil, nil, ks, &eCCGd)
+var sxUfK = s(&ixUfK, &mxUfK, nil, kT, &exUfK)
+var svpD8 = f("Arn", &iriUo, nil, &t31, ks, &evpD8)
+var sbYcv = s(&ibYcv, nil, nil, kT, &ebYcv)
+var sK9mg = s(&iK9mg, &mK9mg, nil, kT, &eK9mg)
+var sRmmK = f("Arn", &i4AYc, nil, &t31, ks, &eRmmK)
+var sQItt = s(&iQItt, nil, nil, kT, &eQItt)
+var sOegb = s(&iOegb, &mOegb, nil, kT, &eOegb)
+var sujXj = f("Arn", &iriUo, nil, nil, ks, &eujXj)
+var sVUfN = f("ClientToken", &pString, nil, nil, ks, &eVUfN)
+var sxric = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &exric)
+var sG4fn = f("OutputConfig", &idx9p, &mdx9p, nil, kT, &eG4fn)
+var seNxC = f("ExportSourceImages", &pBoolean, nil, nil, kz, &eeNxC)
+var sQy66 = s(&iQy66, &mQy66, nil, kT, &eQy66)
+var shTIT = f("Arn", &iriUo, nil, nil, ks, &ehTIT)
+var s3jiO = f("CreationTime", &pTimestamp, nil, &t25, kt, &e3jiO)
+var sgTB7 = f("ExportStatus", &iQzKT, nil, nil, ks, &egTB7)
+var spDoH = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &epDoH)
+var sSdOf = f("OutputConfig", &idx9p, &mdx9p, nil, kT, &eSdOf)
+var sWh6g = f("ExportSourceImages", &pBoolean, nil, nil, kz, &eWh6g)
+var syI9C = s(&iyI9C, &myI9C, nil, kT, &eyI9C)
+var sO7g6 = f("Arn", &i4AYc, nil, nil, ks, &eO7g6)
+var s88lV = f("ClientToken", &pString, nil, nil, ks, &e88lV)
+var spcKQ = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &epcKQ)
+var sr2Us = f("OutputConfig", &ivQhq, &mvQhq, nil, kT, &er2Us)
+var sVk3X = s(&iVk3X, &mVk3X, nil, kT, &eVk3X)
+var sbySo = f("Arn", &i4AYc, nil, nil, ks, &ebySo)
+var sJpk0 = f("CreationTime", &pTimestamp, nil, &t25, kt, &eJpk0)
+var sJvsJ = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &eJvsJ)
+var s07gD = f("ExportStatus", &iZdZo, nil, nil, ks, &e07gD)
+var sGrAT = f("OutputConfig", &ivQhq, &mvQhq, nil, kT, &eGrAT)
+var sWLXe = s(&iWLXe, &mWLXe, nil, kT, &eWLXe)
+var sVETP = f("Arn", &iriUo, nil, &t31, ks, &eVETP)
+var sPzbB = s(&iPzbB, &mPzbB, nil, kT, &ePzbB)
+var svvjE = f("Arn", &pString, nil, nil, ks, &evvjE)
+var sfXNl = f("Name", &pString, nil, nil, ks, &efXNl)
+var s2jGP = f("CreationTime", &pTimestamp, nil, &t25, kt, &e2jGP)
+var sfIWM = f("DurationInSeconds", &pInteger, nil, nil, ki, &efIWM)
+var sWafq = f("Status", &iJrWh, nil, nil, ks, &eWafq)
+var sFDQw = f("KmsKeyId", &iyG8G, nil, nil, ks, &eFDQw)
+var spF8n = f("InputConfig", &itSWo, &mtSWo, nil, kT, &epF8n)
+var sqJKl = f("JobConfig", &iTDRU, &mTDRU, nil, kU, &eqJKl)
+var sXMPP = f("OutputBands", &immoA, &mmmoA, nil, kL, &eXMPP)
+var sQkqa = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &eQkqa)
+var subuK = f("ErrorDetails", &iQAoj, &mQAoj, nil, kT, &eubuK)
+var saCq4 = f("ExportStatus", &iQzKT, nil, nil, ks, &eaCq4)
+var sHi1m = f("ExportErrorDetails", &ieX9F, &meX9F, nil, kT, &eHi1m)
+var s8b57 = f("Tags", &ioKcR, &moKcR, nil, kM, &e8b57)
+var sW4kG = s(&iW4kG, &mW4kG, nil, kT, &eW4kG)
+var sv2fS = f("Arn", &iwdnO, nil, &t31, ks, &ev2fS)
+var sU0nx = s(&iU0nx, &mU0nx, nil, kT, &eU0nx)
+var sLfEH = f("Name", &pString, nil, nil, ks, &eLfEH)
+var sxGVs = f("Arn", &iwdnO, nil, nil, ks, &exGVs)
+var sqbvq = f("Type", &iua3l, nil, nil, ks, &eqbvq)
+var se0zm = f("Description", &pString, nil, nil, ks, &ee0zm)
+var sjRR1 = f("DescriptionPageUrl", &pString, nil, nil, ks, &ejRR1)
+var sCYRk = f("SupportedFilters", &iWXeG, &mWXeG, nil, kL, &eCYRk)
+var sS2Eu = f("ImageSourceBands", &ifkNo, &mfkNo, nil, kL, &eS2Eu)
+var sTUd7 = f("Tags", &ioKcR, &moKcR, nil, kM, &eTUd7)
+var shFql = s(&ihFql, &mhFql, nil, kT, &ehFql)
+var sQitz = f("x", &pInteger, nil, &t31, ki, &eQitz)
+var swnYf = f("y", &pInteger, nil, &t31, ki, &ewnYf)
+var sdtVr = f("z", &pInteger, nil, &t31, ki, &edtVr)
+var s8czl = f("ImageAssets", &igBNE, &mgBNE, &t32, kL, &e8czl)
+var sp6y5 = f("Target", &iEsZ3, nil, &t33, ks, &ep6y5)
+var say1w = f("Arn", &iriUo, nil, &t34, ks, &eay1w)
+var sJ4za = f("ImageMask", &pBoolean, nil, &t35, kz, &eJ4za)
+var sbjnz = f("OutputFormat", &pString, nil, &t36, ks, &ebjnz)
+var sKRGV = f("TimeRangeFilter", &pString, nil, &t37, ks, &eKRGV)
+var sZd4H = f("PropertyFilters", &pString, nil, &t38, ks, &eZd4H)
+var sHeUi = f("OutputDataType", &ivHEx, nil, &t39, ks, &eHeUi)
+var sFz67 = f("ExecutionRoleArn", &i8l7X, nil, &t40, ks, &eFz67)
+var sJFN2 = s(&iJFN2, &mJFN2, nil, kT, &eJFN2)
+var sseTC = f("BinaryFile", &i5b4v, nil, &t41, kb, &eseTC)
+var sKVqM = s(&iKVqM, &mKVqM, nil, kT, &eKVqM)
+var seRnJ = f("Arn", &i4AYc, nil, &t31, ks, &eeRnJ)
+var sYf3o = s(&iYf3o, &mYf3o, nil, kT, &eYf3o)
+var sPcCA = f("Arn", &pString, nil, nil, ks, &ePcCA)
+var s13tZ = f("Type", &iHC4g, nil, nil, ks, &e13tZ)
+var soBZE = f("Name", &pString, nil, nil, ks, &eoBZE)
+var sZ9aw = f("CreationTime", &pTimestamp, nil, &t25, kt, &eZ9aw)
+var skQdX = f("DurationInSeconds", &pInteger, nil, nil, ki, &ekQdX)
+var siBSA = f("Status", &iqHRq, nil, nil, ks, &eiBSA)
+var sSjQu = f("KmsKeyId", &iyG8G, nil, nil, ks, &eSjQu)
+var ss1IG = f("InputConfig", &iFWsU, &mFWsU, nil, kT, &es1IG)
+var sg0I9 = f("JobConfig", &iCgc3, &mCgc3, nil, kU, &eg0I9)
+var sXxHu = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &eXxHu)
+var sDqis = f("ErrorDetails", &i6aRU, &m6aRU, nil, kT, &eDqis)
+var sAA7X = f("ExportStatus", &iZdZo, nil, nil, ks, &eAA7X)
+var saxyI = f("ExportErrorDetails", &i0Hlg, &m0Hlg, nil, kT, &eaxyI)
+var saTHE = f("Tags", &ioKcR, &moKcR, nil, kM, &eaTHE)
+var sM8Mv = s(&iM8Mv, &mM8Mv, nil, kT, &eM8Mv)
+var sDWga = f("StatusEquals", &iJrWh, nil, nil, ks, &eDWga)
+var si3Kc = f("SortOrder", &iUl7Y, nil, nil, ks, &ei3Kc)
+var st4Ym = f("SortBy", &pString, nil, nil, ks, &et4Ym)
+var sTZXl = f("NextToken", &iEW8R, nil, &t24, ks, &eTZXl)
+var s9iw7 = f("MaxResults", &pInteger, nil, nil, ki, &e9iw7)
+var sxahw = s(&ixahw, &mxahw, nil, kT, &exahw)
+var szd7i = f("EarthObservationJobSummaries", &iKzvo, &mKzvo, nil, kL, &ezd7i)
+var sLUgF = f("NextToken", &iEW8R, nil, &t24, ks, &eLUgF)
+var sEMNg = s(&iEMNg, &mEMNg, nil, kT, &eEMNg)
+var sBW5T = f("NextToken", &iEW8R, nil, &t42, ks, &eBW5T)
+var s6UA8 = f("MaxResults", &pInteger, nil, &t43, ki, &e6UA8)
+var sllWB = s(&illWB, &mllWB, nil, kT, &ellWB)
+var sZABD = f("RasterDataCollectionSummaries", &iPP02, &mPP02, nil, kL, &eZABD)
+var sCvTK = f("NextToken", &iEW8R, nil, &t24, ks, &eCvTK)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t31, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kM, &eXaSM)
+var sykKu = s(&iykKu, &mykKu, nil, kT, &eykKu)
+var sG9Ly = f("StatusEquals", &pString, nil, nil, ks, &eG9Ly)
+var sn9sl = f("SortOrder", &iUl7Y, nil, nil, ks, &en9sl)
+var sVztG = f("SortBy", &pString, nil, nil, ks, &eVztG)
+var sTVQD = f("NextToken", &iEW8R, nil, &t24, ks, &eTVQD)
+var sCqgb = f("MaxResults", &pInteger, nil, nil, ki, &eCqgb)
+var ss3oY = s(&is3oY, &ms3oY, nil, kT, &es3oY)
+var sMq6t = f("VectorEnrichmentJobSummaries", &iQwpv, &mQwpv, nil, kL, &eMq6t)
+var sERMe = f("NextToken", &iEW8R, nil, &t24, ks, &eERMe)
+var s6bn4 = s(&i6bn4, &m6bn4, nil, kT, &e6bn4)
+var sZYik = f("Arn", &iwdnO, nil, nil, ks, &eZYik)
+var sLJAA = f("RasterDataCollectionQuery", &iilfT, &milfT, nil, kT, &eLJAA)
+var szRx3 = f("NextToken", &iEW8R, nil, &t24, ks, &ezRx3)
+var s41P0 = s(&i41P0, &m41P0, nil, kT, &e41P0)
+var so6uJ = f("ApproximateResultCount", &pInteger, nil, nil, ki, &eo6uJ)
+var sZhJ2 = f("NextToken", &iEW8R, nil, &t24, ks, &eZhJ2)
+var smWdO = f("Items", &iRRmx, &mRRmx, nil, kL, &emWdO)
+var sicBl = s(&iicBl, &micBl, nil, kT, &eicBl)
+var s9qol = f("Name", &pString, nil, nil, ks, &e9qol)
+var sReax = f("ClientToken", &pString, nil, nil, ks, &eReax)
+var s9Mwu = f("KmsKeyId", &iyG8G, nil, nil, ks, &e9Mwu)
+var sso8B = f("InputConfig", &iMmZt, &mMmZt, nil, kT, &eso8B)
+var szaEp = f("JobConfig", &iTDRU, &mTDRU, nil, kU, &ezaEp)
+var sONui = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &eONui)
+var swPMW = f("Tags", &ioKcR, &moKcR, nil, kM, &ewPMW)
+var sDWZs = s(&iDWZs, &mDWZs, nil, kT, &eDWZs)
+var sW90U = f("Name", &pString, nil, nil, ks, &eW90U)
+var smGgB = f("Arn", &pString, nil, nil, ks, &emGgB)
+var sstDv = f("CreationTime", &pTimestamp, nil, &t25, kt, &estDv)
+var s4i8s = f("DurationInSeconds", &pInteger, nil, nil, ki, &e4i8s)
+var s1abl = f("Status", &iJrWh, nil, nil, ks, &e1abl)
+var sNmnv = f("KmsKeyId", &iyG8G, nil, nil, ks, &eNmnv)
+var sZbEs = f("InputConfig", &itSWo, &mtSWo, nil, kT, &eZbEs)
+var syohT = f("JobConfig", &iTDRU, &mTDRU, nil, kU, &eyohT)
+var s0k8K = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &e0k8K)
+var sDjeq = f("Tags", &ioKcR, &moKcR, nil, kM, &eDjeq)
+var snUVZ = s(&inUVZ, &mnUVZ, nil, kT, &enUVZ)
+var sALkR = f("Name", &pString, nil, nil, ks, &eALkR)
+var s72Nv = f("ClientToken", &pString, nil, nil, ks, &e72Nv)
+var s4TTr = f("KmsKeyId", &iyG8G, nil, nil, ks, &e4TTr)
+var sMKLv = f("InputConfig", &iFWsU, &mFWsU, nil, kT, &eMKLv)
+var svHUR = f("JobConfig", &iCgc3, &mCgc3, nil, kU, &evHUR)
+var s7Nw5 = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &e7Nw5)
+var sxzXC = f("Tags", &ioKcR, &moKcR, nil, kM, &exzXC)
+var sRgY7 = s(&iRgY7, &mRgY7, nil, kT, &eRgY7)
+var sD5Lz = f("Name", &pString, nil, nil, ks, &eD5Lz)
+var s9iJl = f("Arn", &i4AYc, nil, nil, ks, &e9iJl)
+var sCKla = f("Type", &iHC4g, nil, nil, ks, &eCKla)
+var srB9Q = f("CreationTime", &pTimestamp, nil, &t25, kt, &erB9Q)
+var sKFMl = f("DurationInSeconds", &pInteger, nil, nil, ki, &eKFMl)
+var sdUVd = f("Status", &iqHRq, nil, nil, ks, &edUVd)
+var sUabe = f("KmsKeyId", &iyG8G, nil, nil, ks, &eUabe)
+var sNx98 = f("InputConfig", &iFWsU, &mFWsU, nil, kT, &eNx98)
+var sXHn9 = f("JobConfig", &iCgc3, &mCgc3, nil, kU, &eXHn9)
+var sc42G = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &ec42G)
+var sBDYm = f("Tags", &ioKcR, &moKcR, nil, kM, &eBDYm)
+var s3ix6 = s(&i3ix6, &m3ix6, nil, kT, &e3ix6)
+var sZiTV = f("Arn", &iriUo, nil, nil, ks, &eZiTV)
+var sJIuX = s(&iJIuX, nil, nil, kT, &eJIuX)
+var sH1Ok = s(&iH1Ok, &mH1Ok, nil, kT, &eH1Ok)
+var sZd1E = f("Arn", &i4AYc, nil, nil, ks, &eZd1E)
+var sLnge = s(&iLnge, nil, nil, kT, &eLnge)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t31, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t31, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t44, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var DeleteEarthObservationJob = &smIRx
+
+var DeleteVectorEnrichmentJob = &syjM3
+
+var ExportEarthObservationJob = &stzsU
+
+var ExportVectorEnrichmentJob = &sTVFw
+
+var GetEarthObservationJob = &s3HcP
+
+var GetRasterDataCollection = &svHGo
+
+var GetTile = &sKB7I
+
+var GetVectorEnrichmentJob = &sb7l5
+
+var ListEarthObservationJobs = &synlc
+
+var ListRasterDataCollections = &sdq2Q
+
+var ListTagsForResource = &sM9Sf
+
+var ListVectorEnrichmentJobs = &shxvj
+
+var SearchRasterDataCollection = &sRVHG
+
+var StartEarthObservationJob = &sYhYw
+
+var StartVectorEnrichmentJob = &s95eN
+
+var StopEarthObservationJob = &sge2O
+
+var StopVectorEnrichmentJob = &sfwMi
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _SageMakerGeospatial = &s9heL
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AlgorithmNameCloudRemoval = &s1hAG
+
+var _AlgorithmNameGeoMosaic = &sU5FY
+
+var _AlgorithmNameResampling = &sPCRu
+
+var AreaOfInterest = &sYJVT
+var AreaOfInterest_AreaOfInterestGeometry = &stSuh
+
+var AreaOfInterestGeometry = &sXmJF
+var AreaOfInterestGeometry_PolygonGeometry = &sCmt8
+var AreaOfInterestGeometry_MultiPolygonGeometry = &sSeYu
+
+var _Arn = &sc9eP
+
+var _AssetsMap = &sHrKb
+var _AssetsMap_key = &snhz9
+var _AssetsMap_value = &sveZM
+
+var AssetValue = &s73Nb
+var AssetValue_Href = &sUNCb
+
+var BandMathConfigInput = &sY2X3
+var BandMathConfigInput_PredefinedIndices = &sk3rL
+var BandMathConfigInput_CustomIndices = &sO3Te
+
+var _BinaryFile = &s5b4v
+
+var CloudMaskingConfigInput = &sX5wg
+
+var CloudRemovalConfigInput = &sOu62
+var CloudRemovalConfigInput_AlgorithmName = &sEaNj
+var CloudRemovalConfigInput_InterpolationValue = &sobvu
+var CloudRemovalConfigInput_TargetBands = &s5otB
+
+var _ComparisonOperator = &soxVa
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+
+var CustomIndicesInput = &siwgB
+var CustomIndicesInput_Operations = &sUpSP
+
+var _DataCollectionArn = &swdnO
+
+var _DataCollectionsList = &sPP02
+var _DataCollectionsList_member = &sdAW7
+
+var _DataCollectionType = &sua3l
+
+var _EarthObservationJobArn = &sriUo
+
+var EarthObservationJobErrorDetails = &sQAoj
+var EarthObservationJobErrorDetails_Type = &sQu12
+var EarthObservationJobErrorDetails_Message = &sOxeC
+
+var _EarthObservationJobErrorType = &sjltF
+
+var _EarthObservationJobExportStatus = &sQzKT
+
+var _EarthObservationJobList = &sKzvo
+var _EarthObservationJobList_member = &sr2d8
+
+var _EarthObservationJobOutputBands = &smmoA
+var _EarthObservationJobOutputBands_member = &s0UiV
+
+var _EarthObservationJobStatus = &sJrWh
+
+var EoCloudCoverInput = &sA00d
+var EoCloudCoverInput_LowerBound = &smfGK
+var EoCloudCoverInput_UpperBound = &scFaV
+
+var _ExecutionRoleArn = &s8l7X
+
+var ExportErrorDetails = &seX9F
+var ExportErrorDetails_ExportResults = &s7Svk
+var ExportErrorDetails_ExportSourceImages = &sazaW
+
+var ExportErrorDetailsOutput = &sKIwr
+var ExportErrorDetailsOutput_Type = &sy6SB
+var ExportErrorDetailsOutput_Message = &srg0W
+
+var _ExportErrorType = &sMTcM
+
+var ExportS3DataInput = &sL6q9
+var ExportS3DataInput_S3Uri = &sOLLJ
+var ExportS3DataInput_KmsKeyId = &shi85
+
+var ExportVectorEnrichmentJobOutputConfig = &svQhq
+var ExportVectorEnrichmentJobOutputConfig_S3Data = &sco0W
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Type = &saOVN
+var Filter_Minimum = &shOkr
+var Filter_Maximum = &sdRGH
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var Geometry = &sIHXP
+var Geometry_Type = &sZAyP
+var Geometry_Coordinates = &scSJm
+
+var GeoMosaicConfigInput = &s2lFS
+var GeoMosaicConfigInput_AlgorithmName = &slmn0
+var GeoMosaicConfigInput_TargetBands = &sOUzs
+
+var _GroupBy = &shNHv
+
+var _ImageSourceBandList = &sfkNo
+var _ImageSourceBandList_member = &sq2ut
+
+var InputConfigInput = &sMmZt
+var InputConfigInput_PreviousEarthObservationJobArn = &sHrJD
+var InputConfigInput_RasterDataCollectionQuery = &srumE
+
+var InputConfigOutput = &stSWo
+var InputConfigOutput_PreviousEarthObservationJobArn = &sd1lx
+var InputConfigOutput_RasterDataCollectionQuery = &slPOk
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_ResourceId = &sc4py
+
+var ItemSource = &sZs7j
+var ItemSource_Id = &saCov
+var ItemSource_Geometry = &s5Prs
+var ItemSource_Assets = &snQWn
+var ItemSource_DateTime = &s1J24
+var ItemSource_Properties = &s3sax
+
+var _ItemSourceList = &sRRmx
+var _ItemSourceList_member = &sYIJN
+
+var JobConfigInput = &sTDRU
+var JobConfigInput_BandMathConfig = &sgzrz
+var JobConfigInput_ResamplingConfig = &sPLQT
+var JobConfigInput_TemporalStatisticsConfig = &svSYV
+var JobConfigInput_CloudRemovalConfig = &sdoy5
+var JobConfigInput_ZonalStatisticsConfig = &sEKVA
+var JobConfigInput_GeoMosaicConfig = &stY8Z
+var JobConfigInput_StackConfig = &s6FkX
+var JobConfigInput_CloudMaskingConfig = &si3J6
+var JobConfigInput_LandCoverSegmentationConfig = &szBCX
+
+var _KmsKey = &syG8G
+
+var LandCoverSegmentationConfigInput = &sihcW
+
+var LandsatCloudCoverLandInput = &sMJFU
+var LandsatCloudCoverLandInput_LowerBound = &sZFBI
+var LandsatCloudCoverLandInput_UpperBound = &sqO91
+
+var _LinearRing = &sdzLm
+var _LinearRing_member = &srJUu
+
+var _LinearRings = &sEW6Q
+var _LinearRings_member = &sXlX5
+
+var _LinearRingsList = &sqbKy
+var _LinearRingsList_member = &sfth8
+
+var ListEarthObservationJobOutputConfig = &sjEaS
+var ListEarthObservationJobOutputConfig_Arn = &syOEt
+var ListEarthObservationJobOutputConfig_Name = &sY3n5
+var ListEarthObservationJobOutputConfig_CreationTime = &sKcUu
+var ListEarthObservationJobOutputConfig_DurationInSeconds = &sX2DH
+var ListEarthObservationJobOutputConfig_Status = &sCntO
+var ListEarthObservationJobOutputConfig_OperationType = &sdinj
+var ListEarthObservationJobOutputConfig_Tags = &sJEO5
+
+var ListVectorEnrichmentJobOutputConfig = &sh63X
+var ListVectorEnrichmentJobOutputConfig_Arn = &sLL0f
+var ListVectorEnrichmentJobOutputConfig_Name = &suhEW
+var ListVectorEnrichmentJobOutputConfig_Type = &sGuqE
+var ListVectorEnrichmentJobOutputConfig_CreationTime = &slwMb
+var ListVectorEnrichmentJobOutputConfig_DurationInSeconds = &sLzye
+var ListVectorEnrichmentJobOutputConfig_Status = &spVUb
+var ListVectorEnrichmentJobOutputConfig_Tags = &sOE8h
+
+var _LogicalOperator = &sLaek
+
+var MapMatchingConfig = &sBVpd
+var MapMatchingConfig_IdAttributeName = &sgdTC
+var MapMatchingConfig_YAttributeName = &s98ft
+var MapMatchingConfig_XAttributeName = &slr8x
+var MapMatchingConfig_TimestampAttributeName = &smsT6
+
+var MultiPolygonGeometryInput = &sDAHb
+var MultiPolygonGeometryInput_Coordinates = &sGh8b
+
+var _NextToken = &sEW8R
+
+var Operation = &s9XJI
+var Operation_Name = &sO5NU
+var Operation_Equation = &sOmQi
+var Operation_OutputType = &sQ9uE
+
+var _OperationsListInput = &sUs6y
+var _OperationsListInput_member = &smmvd
+
+var OutputBand = &slmLV
+var OutputBand_BandName = &sdfKv
+var OutputBand_OutputDataType = &sht1s
+
+var OutputConfigInput = &sdx9p
+var OutputConfigInput_S3Data = &s5nqF
+
+var OutputResolutionResamplingInput = &sajEv
+var OutputResolutionResamplingInput_UserDefined = &sMS9w
+
+var OutputResolutionStackInput = &sj0PB
+var OutputResolutionStackInput_Predefined = &sMBti
+var OutputResolutionStackInput_UserDefined = &sxGCY
+
+var _OutputType = &svHEx
+
+var PlatformInput = &sAANS
+var PlatformInput_Value = &sBGRK
+var PlatformInput_ComparisonOperator = &sOqAg
+
+var PolygonGeometryInput = &sStPW
+var PolygonGeometryInput_Coordinates = &sQB19
+
+var _Position = &s6RL9
+var _Position_member = &snFn1
+
+var _PredefinedResolution = &s7NiN
+
+var Properties = &siPWm
+var Properties_EoCloudCover = &sxm7x
+var Properties_ViewOffNadir = &sjefM
+var Properties_ViewSunAzimuth = &sF53a
+var Properties_ViewSunElevation = &syPXz
+var Properties_Platform = &so9X7
+var Properties_LandsatCloudCoverLand = &sGRJQ
+
+var Property = &stHbg
+var Property_EoCloudCover = &sMX5P
+var Property_ViewOffNadir = &sJqlh
+var Property_ViewSunAzimuth = &sEGEY
+var Property_ViewSunElevation = &saAcs
+var Property_Platform = &sBTF8
+var Property_LandsatCloudCoverLand = &sKm3Y
+
+var PropertyFilter = &sj01C
+var PropertyFilter_Property = &sBbBG
+
+var PropertyFilters = &sKfHl
+var PropertyFilters_Properties = &sx7SH
+var PropertyFilters_LogicalOperator = &sivT5
+
+var _PropertyFiltersList = &sPkwD
+var _PropertyFiltersList_member = &sgbTg
+
+var RasterDataCollectionMetadata = &stXHA
+var RasterDataCollectionMetadata_Name = &sSnto
+var RasterDataCollectionMetadata_Arn = &sdmsY
+var RasterDataCollectionMetadata_Type = &slNpI
+var RasterDataCollectionMetadata_Description = &sSq86
+var RasterDataCollectionMetadata_DescriptionPageUrl = &sKYbu
+var RasterDataCollectionMetadata_SupportedFilters = &srDWG
+var RasterDataCollectionMetadata_Tags = &soUbn
+
+var RasterDataCollectionQueryInput = &sLrN3
+var RasterDataCollectionQueryInput_RasterDataCollectionArn = &srKBK
+var RasterDataCollectionQueryInput_TimeRangeFilter = &sN49u
+var RasterDataCollectionQueryInput_AreaOfInterest = &sYZ1g
+var RasterDataCollectionQueryInput_PropertyFilters = &snOPx
+
+var RasterDataCollectionQueryOutput = &szGLy
+var RasterDataCollectionQueryOutput_RasterDataCollectionArn = &sxiEt
+var RasterDataCollectionQueryOutput_RasterDataCollectionName = &slaH0
+var RasterDataCollectionQueryOutput_TimeRangeFilter = &sgGBU
+var RasterDataCollectionQueryOutput_AreaOfInterest = &sbmYh
+var RasterDataCollectionQueryOutput_PropertyFilters = &sEmeg
+
+var RasterDataCollectionQueryWithBandFilterInput = &silfT
+var RasterDataCollectionQueryWithBandFilterInput_TimeRangeFilter = &snFcZ
+var RasterDataCollectionQueryWithBandFilterInput_AreaOfInterest = &spjAj
+var RasterDataCollectionQueryWithBandFilterInput_PropertyFilters = &sE3C2
+var RasterDataCollectionQueryWithBandFilterInput_BandFilter = &s9Hcm
+
+var ResamplingConfigInput = &sqfTe
+var ResamplingConfigInput_OutputResolution = &s4t8N
+var ResamplingConfigInput_AlgorithmName = &s6O5h
+var ResamplingConfigInput_TargetBands = &sXD48
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+
+var ReverseGeocodingConfig = &sBQUP
+var ReverseGeocodingConfig_YAttributeName = &siOZM
+var ReverseGeocodingConfig_XAttributeName = &s4Arc
+
+var _S3Uri = &so8vO
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+
+var _SortOrder = &sUl7Y
+
+var StackConfigInput = &slrj5
+var StackConfigInput_OutputResolution = &sxK0y
+var StackConfigInput_TargetBands = &sUcDK
+
+var _StringListInput = &sgBNE
+var _StringListInput_member = &sqCIP
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TargetOptions = &sEsZ3
+
+var _TemporalStatistics = &sMDjQ
+
+var TemporalStatisticsConfigInput = &sKjXt
+var TemporalStatisticsConfigInput_GroupBy = &s7sE7
+var TemporalStatisticsConfigInput_Statistics = &sjWNA
+var TemporalStatisticsConfigInput_TargetBands = &s9r0I
+
+var _TemporalStatisticsListInput = &sMO2H
+var _TemporalStatisticsListInput_member = &stjgz
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_ResourceId = &smU4h
+
+var TimeRangeFilterInput = &smFVO
+var TimeRangeFilterInput_StartTime = &sXDCV
+var TimeRangeFilterInput_EndTime = &sjQOY
+
+var TimeRangeFilterOutput = &sZmnd
+var TimeRangeFilterOutput_StartTime = &svFNv
+var TimeRangeFilterOutput_EndTime = &sLLHH
+
+var _Unit = &sn5pU
+
+var UserDefined = &sGrqt
+var UserDefined_Value = &s07Ue
+var UserDefined_Unit = &sKFsr
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_ResourceId = &sPaIT
+
+var _VectorEnrichmentJobArn = &s4AYc
+
+var VectorEnrichmentJobConfig = &sCgc3
+var VectorEnrichmentJobConfig_ReverseGeocodingConfig = &ss9p7
+var VectorEnrichmentJobConfig_MapMatchingConfig = &stPzh
+
+var VectorEnrichmentJobDataSourceConfigInput = &s8cCE
+var VectorEnrichmentJobDataSourceConfigInput_S3Data = &s5a8i
+
+var _VectorEnrichmentJobDocumentType = &sOOWG
+
+var VectorEnrichmentJobErrorDetails = &s6aRU
+var VectorEnrichmentJobErrorDetails_ErrorType = &sk63h
+var VectorEnrichmentJobErrorDetails_ErrorMessage = &s9wlm
+
+var _VectorEnrichmentJobErrorType = &sxk7x
+
+var VectorEnrichmentJobExportErrorDetails = &s0Hlg
+var VectorEnrichmentJobExportErrorDetails_Type = &smaOp
+var VectorEnrichmentJobExportErrorDetails_Message = &sNJCw
+
+var _VectorEnrichmentJobExportErrorType = &s15Yb
+
+var _VectorEnrichmentJobExportStatus = &sZdZo
+
+var VectorEnrichmentJobInputConfig = &sFWsU
+var VectorEnrichmentJobInputConfig_DocumentType = &sP0dj
+var VectorEnrichmentJobInputConfig_DataSourceConfig = &sYwOk
+
+var _VectorEnrichmentJobList = &sQwpv
+var _VectorEnrichmentJobList_member = &sUVvp
+
+var VectorEnrichmentJobS3Data = &suClx
+var VectorEnrichmentJobS3Data_S3Uri = &sl9ml
+var VectorEnrichmentJobS3Data_KmsKeyId = &sAQ5n
+
+var _VectorEnrichmentJobStatus = &sqHRq
+
+var _VectorEnrichmentJobType = &sHC4g
+
+var ViewOffNadirInput = &sMHvB
+var ViewOffNadirInput_LowerBound = &shDdc
+var ViewOffNadirInput_UpperBound = &s2dpY
+
+var ViewSunAzimuthInput = &sXK8P
+var ViewSunAzimuthInput_LowerBound = &sqW4z
+var ViewSunAzimuthInput_UpperBound = &sDPmo
+
+var ViewSunElevationInput = &s1Q5w
+var ViewSunElevationInput_LowerBound = &sxYmS
+var ViewSunElevationInput_UpperBound = &spyGn
+
+var _ZonalStatistics = &sfsay
+
+var ZonalStatisticsConfigInput = &sbQ4r
+var ZonalStatisticsConfigInput_ZoneS3Path = &sfPIB
+var ZonalStatisticsConfigInput_Statistics = &sY20O
+var ZonalStatisticsConfigInput_TargetBands = &sBsnh
+var ZonalStatisticsConfigInput_ZoneS3PathKmsKeyId = &sTVCv
+
+var _ZonalStatisticsListInput = &s9BhK
+var _ZonalStatisticsListInput_member = &sCCGd
+
+var DeleteEarthObservationJobInput = &sxUfK
+var DeleteEarthObservationJobInput_Arn = &svpD8
+
+var DeleteEarthObservationJobOutput = &sbYcv
+
+var DeleteVectorEnrichmentJobInput = &sK9mg
+var DeleteVectorEnrichmentJobInput_Arn = &sRmmK
+
+var DeleteVectorEnrichmentJobOutput = &sQItt
+
+var ExportEarthObservationJobInput = &sOegb
+var ExportEarthObservationJobInput_Arn = &sujXj
+var ExportEarthObservationJobInput_ClientToken = &sVUfN
+var ExportEarthObservationJobInput_ExecutionRoleArn = &sxric
+var ExportEarthObservationJobInput_OutputConfig = &sG4fn
+var ExportEarthObservationJobInput_ExportSourceImages = &seNxC
+
+var ExportEarthObservationJobOutput = &sQy66
+var ExportEarthObservationJobOutput_Arn = &shTIT
+var ExportEarthObservationJobOutput_CreationTime = &s3jiO
+var ExportEarthObservationJobOutput_ExportStatus = &sgTB7
+var ExportEarthObservationJobOutput_ExecutionRoleArn = &spDoH
+var ExportEarthObservationJobOutput_OutputConfig = &sSdOf
+var ExportEarthObservationJobOutput_ExportSourceImages = &sWh6g
+
+var ExportVectorEnrichmentJobInput = &syI9C
+var ExportVectorEnrichmentJobInput_Arn = &sO7g6
+var ExportVectorEnrichmentJobInput_ClientToken = &s88lV
+var ExportVectorEnrichmentJobInput_ExecutionRoleArn = &spcKQ
+var ExportVectorEnrichmentJobInput_OutputConfig = &sr2Us
+
+var ExportVectorEnrichmentJobOutput = &sVk3X
+var ExportVectorEnrichmentJobOutput_Arn = &sbySo
+var ExportVectorEnrichmentJobOutput_CreationTime = &sJpk0
+var ExportVectorEnrichmentJobOutput_ExecutionRoleArn = &sJvsJ
+var ExportVectorEnrichmentJobOutput_ExportStatus = &s07gD
+var ExportVectorEnrichmentJobOutput_OutputConfig = &sGrAT
+
+var GetEarthObservationJobInput = &sWLXe
+var GetEarthObservationJobInput_Arn = &sVETP
+
+var GetEarthObservationJobOutput = &sPzbB
+var GetEarthObservationJobOutput_Arn = &svvjE
+var GetEarthObservationJobOutput_Name = &sfXNl
+var GetEarthObservationJobOutput_CreationTime = &s2jGP
+var GetEarthObservationJobOutput_DurationInSeconds = &sfIWM
+var GetEarthObservationJobOutput_Status = &sWafq
+var GetEarthObservationJobOutput_KmsKeyId = &sFDQw
+var GetEarthObservationJobOutput_InputConfig = &spF8n
+var GetEarthObservationJobOutput_JobConfig = &sqJKl
+var GetEarthObservationJobOutput_OutputBands = &sXMPP
+var GetEarthObservationJobOutput_ExecutionRoleArn = &sQkqa
+var GetEarthObservationJobOutput_ErrorDetails = &subuK
+var GetEarthObservationJobOutput_ExportStatus = &saCq4
+var GetEarthObservationJobOutput_ExportErrorDetails = &sHi1m
+var GetEarthObservationJobOutput_Tags = &s8b57
+
+var GetRasterDataCollectionInput = &sW4kG
+var GetRasterDataCollectionInput_Arn = &sv2fS
+
+var GetRasterDataCollectionOutput = &sU0nx
+var GetRasterDataCollectionOutput_Name = &sLfEH
+var GetRasterDataCollectionOutput_Arn = &sxGVs
+var GetRasterDataCollectionOutput_Type = &sqbvq
+var GetRasterDataCollectionOutput_Description = &se0zm
+var GetRasterDataCollectionOutput_DescriptionPageUrl = &sjRR1
+var GetRasterDataCollectionOutput_SupportedFilters = &sCYRk
+var GetRasterDataCollectionOutput_ImageSourceBands = &sS2Eu
+var GetRasterDataCollectionOutput_Tags = &sTUd7
+
+var GetTileInput = &shFql
+var GetTileInput_x = &sQitz
+var GetTileInput_y = &swnYf
+var GetTileInput_z = &sdtVr
+var GetTileInput_ImageAssets = &s8czl
+var GetTileInput_Target = &sp6y5
+var GetTileInput_Arn = &say1w
+var GetTileInput_ImageMask = &sJ4za
+var GetTileInput_OutputFormat = &sbjnz
+var GetTileInput_TimeRangeFilter = &sKRGV
+var GetTileInput_PropertyFilters = &sZd4H
+var GetTileInput_OutputDataType = &sHeUi
+var GetTileInput_ExecutionRoleArn = &sFz67
+
+var GetTileOutput = &sJFN2
+var GetTileOutput_BinaryFile = &sseTC
+
+var GetVectorEnrichmentJobInput = &sKVqM
+var GetVectorEnrichmentJobInput_Arn = &seRnJ
+
+var GetVectorEnrichmentJobOutput = &sYf3o
+var GetVectorEnrichmentJobOutput_Arn = &sPcCA
+var GetVectorEnrichmentJobOutput_Type = &s13tZ
+var GetVectorEnrichmentJobOutput_Name = &soBZE
+var GetVectorEnrichmentJobOutput_CreationTime = &sZ9aw
+var GetVectorEnrichmentJobOutput_DurationInSeconds = &skQdX
+var GetVectorEnrichmentJobOutput_Status = &siBSA
+var GetVectorEnrichmentJobOutput_KmsKeyId = &sSjQu
+var GetVectorEnrichmentJobOutput_InputConfig = &ss1IG
+var GetVectorEnrichmentJobOutput_JobConfig = &sg0I9
+var GetVectorEnrichmentJobOutput_ExecutionRoleArn = &sXxHu
+var GetVectorEnrichmentJobOutput_ErrorDetails = &sDqis
+var GetVectorEnrichmentJobOutput_ExportStatus = &sAA7X
+var GetVectorEnrichmentJobOutput_ExportErrorDetails = &saxyI
+var GetVectorEnrichmentJobOutput_Tags = &saTHE
+
+var ListEarthObservationJobInput = &sM8Mv
+var ListEarthObservationJobInput_StatusEquals = &sDWga
+var ListEarthObservationJobInput_SortOrder = &si3Kc
+var ListEarthObservationJobInput_SortBy = &st4Ym
+var ListEarthObservationJobInput_NextToken = &sTZXl
+var ListEarthObservationJobInput_MaxResults = &s9iw7
+
+var ListEarthObservationJobOutput = &sxahw
+var ListEarthObservationJobOutput_EarthObservationJobSummaries = &szd7i
+var ListEarthObservationJobOutput_NextToken = &sLUgF
+
+var ListRasterDataCollectionsInput = &sEMNg
+var ListRasterDataCollectionsInput_NextToken = &sBW5T
+var ListRasterDataCollectionsInput_MaxResults = &s6UA8
+
+var ListRasterDataCollectionsOutput = &sllWB
+var ListRasterDataCollectionsOutput_RasterDataCollectionSummaries = &sZABD
+var ListRasterDataCollectionsOutput_NextToken = &sCvTK
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListVectorEnrichmentJobInput = &sykKu
+var ListVectorEnrichmentJobInput_StatusEquals = &sG9Ly
+var ListVectorEnrichmentJobInput_SortOrder = &sn9sl
+var ListVectorEnrichmentJobInput_SortBy = &sVztG
+var ListVectorEnrichmentJobInput_NextToken = &sTVQD
+var ListVectorEnrichmentJobInput_MaxResults = &sCqgb
+
+var ListVectorEnrichmentJobOutput = &ss3oY
+var ListVectorEnrichmentJobOutput_VectorEnrichmentJobSummaries = &sMq6t
+var ListVectorEnrichmentJobOutput_NextToken = &sERMe
+
+var SearchRasterDataCollectionInput = &s6bn4
+var SearchRasterDataCollectionInput_Arn = &sZYik
+var SearchRasterDataCollectionInput_RasterDataCollectionQuery = &sLJAA
+var SearchRasterDataCollectionInput_NextToken = &szRx3
+
+var SearchRasterDataCollectionOutput = &s41P0
+var SearchRasterDataCollectionOutput_ApproximateResultCount = &so6uJ
+var SearchRasterDataCollectionOutput_NextToken = &sZhJ2
+var SearchRasterDataCollectionOutput_Items = &smWdO
+
+var StartEarthObservationJobInput = &sicBl
+var StartEarthObservationJobInput_Name = &s9qol
+var StartEarthObservationJobInput_ClientToken = &sReax
+var StartEarthObservationJobInput_KmsKeyId = &s9Mwu
+var StartEarthObservationJobInput_InputConfig = &sso8B
+var StartEarthObservationJobInput_JobConfig = &szaEp
+var StartEarthObservationJobInput_ExecutionRoleArn = &sONui
+var StartEarthObservationJobInput_Tags = &swPMW
+
+var StartEarthObservationJobOutput = &sDWZs
+var StartEarthObservationJobOutput_Name = &sW90U
+var StartEarthObservationJobOutput_Arn = &smGgB
+var StartEarthObservationJobOutput_CreationTime = &sstDv
+var StartEarthObservationJobOutput_DurationInSeconds = &s4i8s
+var StartEarthObservationJobOutput_Status = &s1abl
+var StartEarthObservationJobOutput_KmsKeyId = &sNmnv
+var StartEarthObservationJobOutput_InputConfig = &sZbEs
+var StartEarthObservationJobOutput_JobConfig = &syohT
+var StartEarthObservationJobOutput_ExecutionRoleArn = &s0k8K
+var StartEarthObservationJobOutput_Tags = &sDjeq
+
+var StartVectorEnrichmentJobInput = &snUVZ
+var StartVectorEnrichmentJobInput_Name = &sALkR
+var StartVectorEnrichmentJobInput_ClientToken = &s72Nv
+var StartVectorEnrichmentJobInput_KmsKeyId = &s4TTr
+var StartVectorEnrichmentJobInput_InputConfig = &sMKLv
+var StartVectorEnrichmentJobInput_JobConfig = &svHUR
+var StartVectorEnrichmentJobInput_ExecutionRoleArn = &s7Nw5
+var StartVectorEnrichmentJobInput_Tags = &sxzXC
+
+var StartVectorEnrichmentJobOutput = &sRgY7
+var StartVectorEnrichmentJobOutput_Name = &sD5Lz
+var StartVectorEnrichmentJobOutput_Arn = &s9iJl
+var StartVectorEnrichmentJobOutput_Type = &sCKla
+var StartVectorEnrichmentJobOutput_CreationTime = &srB9Q
+var StartVectorEnrichmentJobOutput_DurationInSeconds = &sKFMl
+var StartVectorEnrichmentJobOutput_Status = &sdUVd
+var StartVectorEnrichmentJobOutput_KmsKeyId = &sUabe
+var StartVectorEnrichmentJobOutput_InputConfig = &sNx98
+var StartVectorEnrichmentJobOutput_JobConfig = &sXHn9
+var StartVectorEnrichmentJobOutput_ExecutionRoleArn = &sc42G
+var StartVectorEnrichmentJobOutput_Tags = &sBDYm
+
+var StopEarthObservationJobInput = &s3ix6
+var StopEarthObservationJobInput_Arn = &sZiTV
+
+var StopEarthObservationJobOutput = &sJIuX
+
+var StopVectorEnrichmentJobInput = &sH1Ok
+var StopVectorEnrichmentJobInput_Arn = &sZd1E
+
+var StopVectorEnrichmentJobOutput = &sLnge
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var SageMakerGeospatial = &smithy.ServiceSchema{Schema: &s9heL, Version: "2020-05-27"}

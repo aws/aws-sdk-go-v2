@@ -7,105 +7,116 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eJoinStorageSession                         smithy.SchemaExtensions
-	eJoinStorageSessionAsViewer                 smithy.SchemaExtensions
-	e_AWSAcuityRoutingServiceLambda             smithy.SchemaExtensions
-	eAccessDeniedException                      smithy.SchemaExtensions
-	eAccessDeniedException_message              smithy.SchemaExtensions
-	e_ChannelArn                                smithy.SchemaExtensions
-	e_ClientId                                  smithy.SchemaExtensions
-	eClientLimitExceededException               smithy.SchemaExtensions
-	eClientLimitExceededException_message       smithy.SchemaExtensions
-	eInvalidArgumentException                   smithy.SchemaExtensions
-	eInvalidArgumentException_message           smithy.SchemaExtensions
-	eResourceNotFoundException                  smithy.SchemaExtensions
-	eResourceNotFoundException_message          smithy.SchemaExtensions
-	eJoinStorageSessionAsViewerInput            smithy.SchemaExtensions
-	eJoinStorageSessionAsViewerInput_channelArn smithy.SchemaExtensions
-	eJoinStorageSessionAsViewerInput_clientId   smithy.SchemaExtensions
-	eJoinStorageSessionInput                    smithy.SchemaExtensions
-	eJoinStorageSessionInput_channelArn         smithy.SchemaExtensions
+const ns = "com.amazonaws.kinesisvideowebrtcstorage"
+
+const (
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iJoinStorageSession              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "JoinStorageSession"}
-	iJoinStorageSessionAsViewer      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "JoinStorageSessionAsViewer"}
-	i_AWSAcuityRoutingServiceLambda  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "AWSAcuityRoutingServiceLambda"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "AccessDeniedException"}
-	i_ChannelArn                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "ChannelArn"}
-	i_ClientId                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "ClientId"}
-	iClientLimitExceededException    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "ClientLimitExceededException"}
-	iInvalidArgumentException        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "InvalidArgumentException"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "ResourceNotFoundException"}
-	iJoinStorageSessionAsViewerInput = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "JoinStorageSessionAsViewerInput"}
-	iJoinStorageSessionInput         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideowebrtcstorage", Name: "JoinStorageSessionInput"}
-	pString                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ezd1d,
+	eRTfZ,
+	emr5Z,
+	erhKV, eeVOu,
+	ejmCI,
+	eMLTc,
+	eZlOy, e7map,
+	eUyIE, eS78C,
+	evunP, ezfzD,
+	ePZVr, eu9oN, eWMbN,
+	eQeZE, eaMcH smithy.SchemaExtensions
+
+var izd1d = n("JoinStorageSession")
+var iRTfZ = n("JoinStorageSessionAsViewer")
+var imr5Z = n("AWSAcuityRoutingServiceLambda")
+var irhKV = n("AccessDeniedException")
+var ijmCI = n("ChannelArn")
+var iMLTc = n("ClientId")
+var iZlOy = n("ClientLimitExceededException")
+var iUyIE = n("InvalidArgumentException")
+var ivunP = n("ResourceNotFoundException")
+var iPZVr = n("JoinStorageSessionAsViewerInput")
+var iQeZE = n("JoinStorageSessionInput")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/joinStorageSession",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/joinStorageSessionAsViewer",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mClientLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLimitExceededException_message}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mJoinStorageSessionAsViewerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sJoinStorageSessionAsViewerInput_channelArn, &sJoinStorageSessionAsViewerInput_clientId}}
-var mJoinStorageSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sJoinStorageSessionInput_channelArn}}
+var mrhKV = l(&seVOu)
+var mZlOy = l(&s7map)
+var mUyIE = l(&sS78C)
+var mvunP = l(&szfzD)
+var mPZVr = l(&su9oN, &sWMbN)
+var mQeZE = l(&saMcH)
 
-var sJoinStorageSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinStorageSession, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eJoinStorageSession})
-var sJoinStorageSessionAsViewer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinStorageSessionAsViewer, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eJoinStorageSessionAsViewer})
-var s_AWSAcuityRoutingServiceLambda = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAcuityRoutingServiceLambda, Type: smithy.ShapeTypeService, Ext: &e_AWSAcuityRoutingServiceLambda})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelArn})
-var s_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &e_ClientId})
-var sClientLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLimitExceededException, Members: &mClientLimitExceededException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eClientLimitExceededException})
-var sClientLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLimitExceededException_message})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sJoinStorageSessionAsViewerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinStorageSessionAsViewerInput, Members: &mJoinStorageSessionAsViewerInput, Type: smithy.ShapeTypeStructure, Ext: &eJoinStorageSessionAsViewerInput})
-var sJoinStorageSessionAsViewerInput_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eJoinStorageSessionAsViewerInput_channelArn})
-var sJoinStorageSessionAsViewerInput_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eJoinStorageSessionAsViewerInput_clientId})
-var sJoinStorageSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinStorageSessionInput, Members: &mJoinStorageSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eJoinStorageSessionInput})
-var sJoinStorageSessionInput_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eJoinStorageSessionInput_channelArn})
+var szd1d = s(&izd1d, nil, &t1, kO, &ezd1d)
+var sRTfZ = s(&iRTfZ, nil, &t2, kO, &eRTfZ)
+var smr5Z = s(&imr5Z, nil, nil, kV, &emr5Z)
+var srhKV = s(&irhKV, &mrhKV, &t3, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sjmCI = s(&ijmCI, nil, nil, ks, &ejmCI)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var sZlOy = s(&iZlOy, &mZlOy, &t4, kT, &eZlOy)
+var s7map = f("message", &pString, nil, nil, ks, &e7map)
+var sUyIE = s(&iUyIE, &mUyIE, &t4, kT, &eUyIE)
+var sS78C = f("message", &pString, nil, nil, ks, &eS78C)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sPZVr = s(&iPZVr, &mPZVr, nil, kT, &ePZVr)
+var su9oN = f("channelArn", &ijmCI, nil, nil, ks, &eu9oN)
+var sWMbN = f("clientId", &iMLTc, nil, nil, ks, &eWMbN)
+var sQeZE = s(&iQeZE, &mQeZE, nil, kT, &eQeZE)
+var saMcH = f("channelArn", &ijmCI, nil, nil, ks, &eaMcH)
 
-var JoinStorageSession = &sJoinStorageSession
+var JoinStorageSession = &szd1d
 
-var JoinStorageSessionAsViewer = &sJoinStorageSessionAsViewer
+var JoinStorageSessionAsViewer = &sRTfZ
 
-var _AWSAcuityRoutingServiceLambda = &s_AWSAcuityRoutingServiceLambda
+var _AWSAcuityRoutingServiceLambda = &smr5Z
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _ChannelArn = &s_ChannelArn
+var _ChannelArn = &sjmCI
 
-var _ClientId = &s_ClientId
+var _ClientId = &sMLTc
 
-var ClientLimitExceededException = &sClientLimitExceededException
-var ClientLimitExceededException_message = &sClientLimitExceededException_message
+var ClientLimitExceededException = &sZlOy
+var ClientLimitExceededException_message = &s7map
 
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_message = &sInvalidArgumentException_message
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_message = &sS78C
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var JoinStorageSessionAsViewerInput = &sJoinStorageSessionAsViewerInput
-var JoinStorageSessionAsViewerInput_channelArn = &sJoinStorageSessionAsViewerInput_channelArn
-var JoinStorageSessionAsViewerInput_clientId = &sJoinStorageSessionAsViewerInput_clientId
+var JoinStorageSessionAsViewerInput = &sPZVr
+var JoinStorageSessionAsViewerInput_channelArn = &su9oN
+var JoinStorageSessionAsViewerInput_clientId = &sWMbN
 
-var JoinStorageSessionInput = &sJoinStorageSessionInput
-var JoinStorageSessionInput_channelArn = &sJoinStorageSessionInput_channelArn
+var JoinStorageSessionInput = &sQeZE
+var JoinStorageSessionInput_channelArn = &saMcH
 
-var AWSAcuityRoutingServiceLambda = &smithy.ServiceSchema{Schema: &s_AWSAcuityRoutingServiceLambda, Version: "2018-05-10"}
+var AWSAcuityRoutingServiceLambda = &smithy.ServiceSchema{Schema: &smr5Z, Version: "2018-05-10"}

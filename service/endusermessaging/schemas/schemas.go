@@ -7,2110 +7,1831 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateBrandProfile                                                  smithy.SchemaExtensions
-	eCreateBrandProfileAttributes                                        smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistration                                  smithy.SchemaExtensions
-	eCreateNotifyCodeConfiguration                                       smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfile                                 smithy.SchemaExtensions
-	eDeleteBrandProfile                                                  smithy.SchemaExtensions
-	eDeleteBrandProfileAttribute                                         smithy.SchemaExtensions
-	eDeleteNotifyCodeConfiguration                                       smithy.SchemaExtensions
-	eGetBrandProfile                                                     smithy.SchemaExtensions
-	eGetBrandProfileAttribute                                            smithy.SchemaExtensions
-	eGetJob                                                              smithy.SchemaExtensions
-	eGetNotifyCodeConfiguration                                          smithy.SchemaExtensions
-	eListBrandProfileAttributes                                          smithy.SchemaExtensions
-	eListBrandProfiles                                                   smithy.SchemaExtensions
-	eListJobs                                                            smithy.SchemaExtensions
-	eListNotifyCodeConfigurations                                        smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfile                                   smithy.SchemaExtensions
-	eListTagsForResource                                                 smithy.SchemaExtensions
-	eSendNotifyCodeVerification                                          smithy.SchemaExtensions
-	eTagResource                                                         smithy.SchemaExtensions
-	eUntagResource                                                       smithy.SchemaExtensions
-	eUpdateBrandProfile                                                  smithy.SchemaExtensions
-	eUpdateBrandProfileAttribute                                         smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistration                                  smithy.SchemaExtensions
-	eUpdateNotifyCodeConfiguration                                       smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfile                                 smithy.SchemaExtensions
-	eValidateNotifyCodeVerification                                      smithy.SchemaExtensions
-	e_EndUserMessaging                                                   smithy.SchemaExtensions
-	eAccessDeniedException                                               smithy.SchemaExtensions
-	eAccessDeniedException_message                                       smithy.SchemaExtensions
-	e_AmazonResourceName                                                 smithy.SchemaExtensions
-	e_AttachmentBody                                                     smithy.SchemaExtensions
-	e_BrandProfileAttributeCategory                                      smithy.SchemaExtensions
-	e_BrandProfileAttributeDescription                                   smithy.SchemaExtensions
-	eBrandProfileAttributeInput                                          smithy.SchemaExtensions
-	eBrandProfileAttributeInput_attributeName                            smithy.SchemaExtensions
-	eBrandProfileAttributeInput_attributeType                            smithy.SchemaExtensions
-	eBrandProfileAttributeInput_attributeValue                           smithy.SchemaExtensions
-	eBrandProfileAttributeInput_attachmentBody                           smithy.SchemaExtensions
-	eBrandProfileAttributeInput_description                              smithy.SchemaExtensions
-	eBrandProfileAttributeInput_category                                 smithy.SchemaExtensions
-	e_BrandProfileAttributeInputList                                     smithy.SchemaExtensions
-	e_BrandProfileAttributeInputList_member                              smithy.SchemaExtensions
-	e_BrandProfileAttributeName                                          smithy.SchemaExtensions
-	eBrandProfileAttributeOutput                                         smithy.SchemaExtensions
-	eBrandProfileAttributeOutput_attributeName                           smithy.SchemaExtensions
-	eBrandProfileAttributeOutput_attributeType                           smithy.SchemaExtensions
-	eBrandProfileAttributeOutput_mediaDownloadUrl                        smithy.SchemaExtensions
-	e_BrandProfileAttributeOutputList                                    smithy.SchemaExtensions
-	e_BrandProfileAttributeOutputList_member                             smithy.SchemaExtensions
-	eBrandProfileAttributeSummary                                        smithy.SchemaExtensions
-	eBrandProfileAttributeSummary_attributeName                          smithy.SchemaExtensions
-	eBrandProfileAttributeSummary_attributeType                          smithy.SchemaExtensions
-	eBrandProfileAttributeSummary_description                            smithy.SchemaExtensions
-	eBrandProfileAttributeSummary_category                               smithy.SchemaExtensions
-	eBrandProfileAttributeSummary_createdAt                              smithy.SchemaExtensions
-	eBrandProfileAttributeSummary_updatedAt                              smithy.SchemaExtensions
-	e_BrandProfileAttributeSummaryList                                   smithy.SchemaExtensions
-	e_BrandProfileAttributeSummaryList_member                            smithy.SchemaExtensions
-	eBrandProfileAttributeType                                           smithy.SchemaExtensions
-	eBrandProfileAttributeType_TEXT                                      smithy.SchemaExtensions
-	eBrandProfileAttributeType_IMAGE                                     smithy.SchemaExtensions
-	eBrandProfileAttributeType_DOCUMENT                                  smithy.SchemaExtensions
-	e_BrandProfileAttributeValue                                         smithy.SchemaExtensions
-	e_BrandProfileIdOrArn                                                smithy.SchemaExtensions
-	eBrandProfileInfo                                                    smithy.SchemaExtensions
-	eBrandProfileInfo_brandProfileId                                     smithy.SchemaExtensions
-	eBrandProfileInfo_brandProfileArn                                    smithy.SchemaExtensions
-	eBrandProfileInfo_brandProfileName                                   smithy.SchemaExtensions
-	eBrandProfileInfo_status                                             smithy.SchemaExtensions
-	eBrandProfileInfo_deletionProtectionEnabled                          smithy.SchemaExtensions
-	eBrandProfileInfo_createdAt                                          smithy.SchemaExtensions
-	eBrandProfileInfo_updatedAt                                          smithy.SchemaExtensions
-	e_BrandProfileInfoList                                               smithy.SchemaExtensions
-	e_BrandProfileInfoList_member                                        smithy.SchemaExtensions
-	e_BrandProfileName                                                   smithy.SchemaExtensions
-	eChannelParameters                                                   smithy.SchemaExtensions
-	eChannelParameters_text                                              smithy.SchemaExtensions
-	eChannelParameters_voice                                             smithy.SchemaExtensions
-	eChannelParameters_notify                                            smithy.SchemaExtensions
-	eChannelParameters_whatsApp                                          smithy.SchemaExtensions
-	e_ClientToken                                                        smithy.SchemaExtensions
-	eCodeConfigurationParameters                                         smithy.SchemaExtensions
-	eCodeConfigurationParameters_codeType                                smithy.SchemaExtensions
-	eCodeConfigurationParameters_codeLength                              smithy.SchemaExtensions
-	eCodeConfigurationParameters_validityPeriodMinutes                   smithy.SchemaExtensions
-	eCodeConfigurationParameters_maxAttempts                             smithy.SchemaExtensions
-	e_CodeLength                                                         smithy.SchemaExtensions
-	eCodeType                                                            smithy.SchemaExtensions
-	eCodeType_NUMERIC                                                    smithy.SchemaExtensions
-	eCodeType_ALPHA                                                      smithy.SchemaExtensions
-	eCodeType_ALPHANUMERIC                                               smithy.SchemaExtensions
-	e_ConfigurationSetName                                               smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_message                                           smithy.SchemaExtensions
-	eConflictException_resourceId                                        smithy.SchemaExtensions
-	eConflictException_resourceType                                      smithy.SchemaExtensions
-	e_ContextKey                                                         smithy.SchemaExtensions
-	e_ContextMap                                                         smithy.SchemaExtensions
-	e_ContextMap_key                                                     smithy.SchemaExtensions
-	e_ContextMap_value                                                   smithy.SchemaExtensions
-	e_ContextValue                                                       smithy.SchemaExtensions
-	e_DestinationCountryParameterKey                                     smithy.SchemaExtensions
-	e_DestinationCountryParameters                                       smithy.SchemaExtensions
-	e_DestinationCountryParameters_key                                   smithy.SchemaExtensions
-	e_DestinationCountryParameters_value                                 smithy.SchemaExtensions
-	e_DestinationCountryParameterValue                                   smithy.SchemaExtensions
-	e_DestinationIdentity                                                smithy.SchemaExtensions
-	e_InlineTemplateBody                                                 smithy.SchemaExtensions
-	eInternalServerException                                             smithy.SchemaExtensions
-	eInternalServerException_message                                     smithy.SchemaExtensions
-	e_JobErrorCode                                                       smithy.SchemaExtensions
-	e_JobErrorMessage                                                    smithy.SchemaExtensions
-	e_JobId                                                              smithy.SchemaExtensions
-	e_JobOperationType                                                   smithy.SchemaExtensions
-	eJobResource                                                         smithy.SchemaExtensions
-	eJobResource_resourceType                                            smithy.SchemaExtensions
-	eJobResource_resourceId                                              smithy.SchemaExtensions
-	eJobResource_resourceArn                                             smithy.SchemaExtensions
-	e_JobResourceId                                                      smithy.SchemaExtensions
-	e_JobResourceIdentifier                                              smithy.SchemaExtensions
-	e_JobResourceList                                                    smithy.SchemaExtensions
-	e_JobResourceList_member                                             smithy.SchemaExtensions
-	eJobResourceType                                                     smithy.SchemaExtensions
-	eJobResourceType_REGISTRATION                                        smithy.SchemaExtensions
-	eJobResourceType_BRAND_PROFILE                                       smithy.SchemaExtensions
-	eJobResult                                                           smithy.SchemaExtensions
-	eJobResult_jobId                                                     smithy.SchemaExtensions
-	eJobResult_resourceIdentifier                                        smithy.SchemaExtensions
-	e_JobResults                                                         smithy.SchemaExtensions
-	e_JobResults_member                                                  smithy.SchemaExtensions
-	eJobStatus                                                           smithy.SchemaExtensions
-	eJobStatus_SUCCESS                                                   smithy.SchemaExtensions
-	eJobStatus_PROCESSING                                                smithy.SchemaExtensions
-	eJobStatus_FAILED                                                    smithy.SchemaExtensions
-	eJobSummary                                                          smithy.SchemaExtensions
-	eJobSummary_jobId                                                    smithy.SchemaExtensions
-	eJobSummary_status                                                   smithy.SchemaExtensions
-	eJobSummary_operationType                                            smithy.SchemaExtensions
-	eJobSummary_createdAt                                                smithy.SchemaExtensions
-	eJobSummary_updatedAt                                                smithy.SchemaExtensions
-	eJobSummary_brandProfileId                                           smithy.SchemaExtensions
-	eJobSummary_errorCode                                                smithy.SchemaExtensions
-	eJobSummary_errorMessage                                             smithy.SchemaExtensions
-	eJobSummary_resources                                                smithy.SchemaExtensions
-	e_JobSummaryList                                                     smithy.SchemaExtensions
-	e_JobSummaryList_member                                              smithy.SchemaExtensions
-	e_LanguageCode                                                       smithy.SchemaExtensions
-	e_MaxResults                                                         smithy.SchemaExtensions
-	e_MaxVerificationAttempts                                            smithy.SchemaExtensions
-	e_MediaDownloadUrl                                                   smithy.SchemaExtensions
-	e_MessageId                                                          smithy.SchemaExtensions
-	e_NextToken                                                          smithy.SchemaExtensions
-	eNotifyChannel                                                       smithy.SchemaExtensions
-	eNotifyChannel_TEXT                                                  smithy.SchemaExtensions
-	eNotifyChannel_VOICE                                                 smithy.SchemaExtensions
-	eNotifyChannel_WHATSAPP                                              smithy.SchemaExtensions
-	eNotifyCodeConfiguration                                             smithy.SchemaExtensions
-	eNotifyCodeConfiguration_notifyCodeConfigurationId                   smithy.SchemaExtensions
-	eNotifyCodeConfiguration_notifyCodeConfigurationArn                  smithy.SchemaExtensions
-	eNotifyCodeConfiguration_notifyCodeConfigurationName                 smithy.SchemaExtensions
-	eNotifyCodeConfiguration_codeConfigurationParameters                 smithy.SchemaExtensions
-	eNotifyCodeConfiguration_channelParameters                           smithy.SchemaExtensions
-	eNotifyCodeConfiguration_deletionProtectionEnabled                   smithy.SchemaExtensions
-	eNotifyCodeConfiguration_createdAt                                   smithy.SchemaExtensions
-	eNotifyCodeConfiguration_updatedAt                                   smithy.SchemaExtensions
-	e_NotifyCodeConfigurationId                                          smithy.SchemaExtensions
-	e_NotifyCodeConfigurationIdOrArn                                     smithy.SchemaExtensions
-	e_NotifyCodeConfigurationList                                        smithy.SchemaExtensions
-	e_NotifyCodeConfigurationList_member                                 smithy.SchemaExtensions
-	e_NotifyCodeConfigurationName                                        smithy.SchemaExtensions
-	eNotifyParameters                                                    smithy.SchemaExtensions
-	eNotifyParameters_notifyTemplateId                                   smithy.SchemaExtensions
-	eNotifyParameters_voiceId                                            smithy.SchemaExtensions
-	e_NotifyTemplateId                                                   smithy.SchemaExtensions
-	eOnAttributeConflict                                                 smithy.SchemaExtensions
-	eOnAttributeConflict_REPLACE                                         smithy.SchemaExtensions
-	eOnAttributeConflict_PRESERVE                                        smithy.SchemaExtensions
-	e_OriginationIdentity                                                smithy.SchemaExtensions
-	e_ReferenceId                                                        smithy.SchemaExtensions
-	eRegistrationAssociationSummary                                      smithy.SchemaExtensions
-	eRegistrationAssociationSummary_registrationId                       smithy.SchemaExtensions
-	eRegistrationAssociationSummary_registrationType                     smithy.SchemaExtensions
-	eRegistrationAssociationSummary_createdAt                            smithy.SchemaExtensions
-	eRegistrationAssociationSummary_smartMatchUsed                       smithy.SchemaExtensions
-	e_RegistrationAssociationSummaryList                                 smithy.SchemaExtensions
-	e_RegistrationAssociationSummaryList_member                          smithy.SchemaExtensions
-	e_RegistrationId                                                     smithy.SchemaExtensions
-	e_RegistrationIdList                                                 smithy.SchemaExtensions
-	e_RegistrationIdList_member                                          smithy.SchemaExtensions
-	e_RegistrationIdOrArn                                                smithy.SchemaExtensions
-	e_RegistrationType                                                   smithy.SchemaExtensions
-	e_RegistrationTypeList                                               smithy.SchemaExtensions
-	e_RegistrationTypeList_member                                        smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                              smithy.SchemaExtensions
-	eServiceQuotaExceededException                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                               smithy.SchemaExtensions
-	eStatus                                                              smithy.SchemaExtensions
-	eStatus_ACTIVE                                                       smithy.SchemaExtensions
-	eStatus_BLOCKED                                                      smithy.SchemaExtensions
-	eStatus_PAUSED                                                       smithy.SchemaExtensions
-	eStatus_CANCELLED                                                    smithy.SchemaExtensions
-	eStatus_FAILED                                                       smithy.SchemaExtensions
-	eTag                                                                 smithy.SchemaExtensions
-	eTag_key                                                             smithy.SchemaExtensions
-	eTag_value                                                           smithy.SchemaExtensions
-	e_TagKey                                                             smithy.SchemaExtensions
-	e_TagKeyList                                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                                  smithy.SchemaExtensions
-	e_TagList                                                            smithy.SchemaExtensions
-	e_TagList_member                                                     smithy.SchemaExtensions
-	e_TagValue                                                           smithy.SchemaExtensions
-	eTextParameters                                                      smithy.SchemaExtensions
-	eTextParameters_inlineTemplateBody                                   smithy.SchemaExtensions
-	eTextParameters_destinationCountryParameters                         smithy.SchemaExtensions
-	eThrottlingException                                                 smithy.SchemaExtensions
-	eThrottlingException_message                                         smithy.SchemaExtensions
-	eUpdateChannelParameters                                             smithy.SchemaExtensions
-	eUpdateChannelParameters_text                                        smithy.SchemaExtensions
-	eUpdateChannelParameters_voice                                       smithy.SchemaExtensions
-	eUpdateChannelParameters_notify                                      smithy.SchemaExtensions
-	eUpdateChannelParameters_whatsApp                                    smithy.SchemaExtensions
-	eUpdateCodeConfigurationParameters                                   smithy.SchemaExtensions
-	eUpdateCodeConfigurationParameters_codeType                          smithy.SchemaExtensions
-	eUpdateCodeConfigurationParameters_codeLength                        smithy.SchemaExtensions
-	eUpdateCodeConfigurationParameters_validityPeriodMinutes             smithy.SchemaExtensions
-	eUpdateCodeConfigurationParameters_maxAttempts                       smithy.SchemaExtensions
-	e_UpdateDestinationCountryParameters                                 smithy.SchemaExtensions
-	e_UpdateDestinationCountryParameters_key                             smithy.SchemaExtensions
-	e_UpdateDestinationCountryParameters_value                           smithy.SchemaExtensions
-	e_UpdateInlineTemplateBody                                           smithy.SchemaExtensions
-	e_UpdateLanguageCode                                                 smithy.SchemaExtensions
-	eUpdateNotifyParameters                                              smithy.SchemaExtensions
-	eUpdateNotifyParameters_notifyTemplateId                             smithy.SchemaExtensions
-	eUpdateNotifyParameters_voiceId                                      smithy.SchemaExtensions
-	e_UpdateNotifyTemplateId                                             smithy.SchemaExtensions
-	eUpdateTextParameters                                                smithy.SchemaExtensions
-	eUpdateTextParameters_inlineTemplateBody                             smithy.SchemaExtensions
-	eUpdateTextParameters_destinationCountryParameters                   smithy.SchemaExtensions
-	e_UpdateVoiceId                                                      smithy.SchemaExtensions
-	eUpdateVoiceParameters                                               smithy.SchemaExtensions
-	eUpdateVoiceParameters_inlineTemplateBody                            smithy.SchemaExtensions
-	eUpdateVoiceParameters_languageCode                                  smithy.SchemaExtensions
-	eUpdateVoiceParameters_voiceId                                       smithy.SchemaExtensions
-	eUpdateVoiceParameters_voiceMessageBodyTextType                      smithy.SchemaExtensions
-	eUpdateWhatsAppParameters                                            smithy.SchemaExtensions
-	eUpdateWhatsAppParameters_whatsAppTemplateName                       smithy.SchemaExtensions
-	eUpdateWhatsAppParameters_languageCode                               smithy.SchemaExtensions
-	e_UpdateWhatsAppTemplateName                                         smithy.SchemaExtensions
-	eValidationException                                                 smithy.SchemaExtensions
-	eValidationException_message                                         smithy.SchemaExtensions
-	eValidationException_fieldList                                       smithy.SchemaExtensions
-	eValidationExceptionField                                            smithy.SchemaExtensions
-	eValidationExceptionField_path                                       smithy.SchemaExtensions
-	eValidationExceptionField_message                                    smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                       smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                smithy.SchemaExtensions
-	e_ValidityPeriodMinutes                                              smithy.SchemaExtensions
-	e_VerificationCode                                                   smithy.SchemaExtensions
-	e_VerificationId                                                     smithy.SchemaExtensions
-	eVerificationStatus                                                  smithy.SchemaExtensions
-	eVerificationStatus_VALID                                            smithy.SchemaExtensions
-	eVerificationStatus_INVALID                                          smithy.SchemaExtensions
-	e_VoiceId                                                            smithy.SchemaExtensions
-	eVoiceMessageBodyTextType                                            smithy.SchemaExtensions
-	eVoiceMessageBodyTextType_TEXT                                       smithy.SchemaExtensions
-	eVoiceMessageBodyTextType_SSML                                       smithy.SchemaExtensions
-	eVoiceParameters                                                     smithy.SchemaExtensions
-	eVoiceParameters_inlineTemplateBody                                  smithy.SchemaExtensions
-	eVoiceParameters_languageCode                                        smithy.SchemaExtensions
-	eVoiceParameters_voiceId                                             smithy.SchemaExtensions
-	eVoiceParameters_voiceMessageBodyTextType                            smithy.SchemaExtensions
-	eWhatsAppParameters                                                  smithy.SchemaExtensions
-	eWhatsAppParameters_whatsAppTemplateName                             smithy.SchemaExtensions
-	eWhatsAppParameters_languageCode                                     smithy.SchemaExtensions
-	e_WhatsAppTemplateName                                               smithy.SchemaExtensions
-	eCreateBrandProfileAttributesInput                                   smithy.SchemaExtensions
-	eCreateBrandProfileAttributesInput_brandProfileId                    smithy.SchemaExtensions
-	eCreateBrandProfileAttributesInput_attributes                        smithy.SchemaExtensions
-	eCreateBrandProfileAttributesInput_clientToken                       smithy.SchemaExtensions
-	eCreateBrandProfileAttributesOutput                                  smithy.SchemaExtensions
-	eCreateBrandProfileAttributesOutput_attributes                       smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationInput                             smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationInput_registrationId              smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationInput_brandProfileName            smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationInput_smartMatch                  smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationInput_tags                        smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationInput_clientToken                 smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationOutput                            smithy.SchemaExtensions
-	eCreateBrandProfileFromRegistrationOutput_results                    smithy.SchemaExtensions
-	eCreateBrandProfileInput                                             smithy.SchemaExtensions
-	eCreateBrandProfileInput_brandProfileName                            smithy.SchemaExtensions
-	eCreateBrandProfileInput_clientToken                                 smithy.SchemaExtensions
-	eCreateBrandProfileInput_deletionProtectionEnabled                   smithy.SchemaExtensions
-	eCreateBrandProfileInput_tags                                        smithy.SchemaExtensions
-	eCreateBrandProfileOutput                                            smithy.SchemaExtensions
-	eCreateBrandProfileOutput_brandProfileId                             smithy.SchemaExtensions
-	eCreateBrandProfileOutput_brandProfileArn                            smithy.SchemaExtensions
-	eCreateBrandProfileOutput_brandProfileName                           smithy.SchemaExtensions
-	eCreateBrandProfileOutput_status                                     smithy.SchemaExtensions
-	eCreateBrandProfileOutput_deletionProtectionEnabled                  smithy.SchemaExtensions
-	eCreateBrandProfileOutput_createdAt                                  smithy.SchemaExtensions
-	eCreateBrandProfileOutput_updatedAt                                  smithy.SchemaExtensions
-	eCreateBrandProfileOutput_attributesCreated                          smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput                                  smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput_notifyCodeConfigurationName      smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput_codeConfigurationParameters      smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput_channelParameters                smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput_deletionProtectionEnabled        smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput_clientToken                      smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationInput_tags                             smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationOutput                                 smithy.SchemaExtensions
-	eCreateNotifyCodeConfigurationOutput_notifyCodeConfiguration         smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileInput                            smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileInput_brandProfileId             smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileInput_registrationTypes          smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileInput_smartMatch                 smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileInput_clientToken                smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileOutput                           smithy.SchemaExtensions
-	eCreateRegistrationsFromBrandProfileOutput_results                   smithy.SchemaExtensions
-	eDeleteBrandProfileAttributeInput                                    smithy.SchemaExtensions
-	eDeleteBrandProfileAttributeInput_brandProfileId                     smithy.SchemaExtensions
-	eDeleteBrandProfileAttributeInput_attributeName                      smithy.SchemaExtensions
-	eDeleteBrandProfileAttributeOutput                                   smithy.SchemaExtensions
-	eDeleteBrandProfileAttributeOutput_brandProfileId                    smithy.SchemaExtensions
-	eDeleteBrandProfileAttributeOutput_attributeName                     smithy.SchemaExtensions
-	eDeleteBrandProfileInput                                             smithy.SchemaExtensions
-	eDeleteBrandProfileInput_brandProfileId                              smithy.SchemaExtensions
-	eDeleteBrandProfileOutput                                            smithy.SchemaExtensions
-	eDeleteBrandProfileOutput_brandProfileId                             smithy.SchemaExtensions
-	eDeleteBrandProfileOutput_brandProfileArn                            smithy.SchemaExtensions
-	eDeleteNotifyCodeConfigurationInput                                  smithy.SchemaExtensions
-	eDeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId        smithy.SchemaExtensions
-	eDeleteNotifyCodeConfigurationOutput                                 smithy.SchemaExtensions
-	eGetBrandProfileAttributeInput                                       smithy.SchemaExtensions
-	eGetBrandProfileAttributeInput_brandProfileId                        smithy.SchemaExtensions
-	eGetBrandProfileAttributeInput_attributeName                         smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput                                      smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_attributeName                        smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_attributeType                        smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_attributeValue                       smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_description                          smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_category                             smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_mediaContentType                     smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_mediaSizeBytes                       smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_mediaDownloadUrl                     smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_createdAt                            smithy.SchemaExtensions
-	eGetBrandProfileAttributeOutput_updatedAt                            smithy.SchemaExtensions
-	eGetBrandProfileInput                                                smithy.SchemaExtensions
-	eGetBrandProfileInput_brandProfileId                                 smithy.SchemaExtensions
-	eGetBrandProfileOutput                                               smithy.SchemaExtensions
-	eGetBrandProfileOutput_brandProfileId                                smithy.SchemaExtensions
-	eGetBrandProfileOutput_brandProfileArn                               smithy.SchemaExtensions
-	eGetBrandProfileOutput_brandProfileName                              smithy.SchemaExtensions
-	eGetBrandProfileOutput_status                                        smithy.SchemaExtensions
-	eGetBrandProfileOutput_deletionProtectionEnabled                     smithy.SchemaExtensions
-	eGetBrandProfileOutput_createdAt                                     smithy.SchemaExtensions
-	eGetBrandProfileOutput_updatedAt                                     smithy.SchemaExtensions
-	eGetJobInput                                                         smithy.SchemaExtensions
-	eGetJobInput_jobId                                                   smithy.SchemaExtensions
-	eJob                                                                 smithy.SchemaExtensions
-	eJob_jobId                                                           smithy.SchemaExtensions
-	eJob_status                                                          smithy.SchemaExtensions
-	eJob_operationType                                                   smithy.SchemaExtensions
-	eJob_createdAt                                                       smithy.SchemaExtensions
-	eJob_updatedAt                                                       smithy.SchemaExtensions
-	eJob_brandProfileId                                                  smithy.SchemaExtensions
-	eJob_errorCode                                                       smithy.SchemaExtensions
-	eJob_errorMessage                                                    smithy.SchemaExtensions
-	eJob_resources                                                       smithy.SchemaExtensions
-	eGetNotifyCodeConfigurationInput                                     smithy.SchemaExtensions
-	eGetNotifyCodeConfigurationInput_notifyCodeConfigurationId           smithy.SchemaExtensions
-	eGetNotifyCodeConfigurationOutput                                    smithy.SchemaExtensions
-	eGetNotifyCodeConfigurationOutput_notifyCodeConfiguration            smithy.SchemaExtensions
-	eListBrandProfileAttributesInput                                     smithy.SchemaExtensions
-	eListBrandProfileAttributesInput_brandProfileId                      smithy.SchemaExtensions
-	eListBrandProfileAttributesInput_nextToken                           smithy.SchemaExtensions
-	eListBrandProfileAttributesInput_maxResults                          smithy.SchemaExtensions
-	eListBrandProfileAttributesOutput                                    smithy.SchemaExtensions
-	eListBrandProfileAttributesOutput_brandProfileAttributes             smithy.SchemaExtensions
-	eListBrandProfileAttributesOutput_nextToken                          smithy.SchemaExtensions
-	eListBrandProfilesInput                                              smithy.SchemaExtensions
-	eListBrandProfilesInput_nextToken                                    smithy.SchemaExtensions
-	eListBrandProfilesInput_maxResults                                   smithy.SchemaExtensions
-	eListBrandProfilesOutput                                             smithy.SchemaExtensions
-	eListBrandProfilesOutput_brandProfiles                               smithy.SchemaExtensions
-	eListBrandProfilesOutput_nextToken                                   smithy.SchemaExtensions
-	eListJobsInput                                                       smithy.SchemaExtensions
-	eListJobsInput_maxResults                                            smithy.SchemaExtensions
-	eListJobsInput_nextToken                                             smithy.SchemaExtensions
-	eListJobsInput_status                                                smithy.SchemaExtensions
-	eListJobsInput_brandProfileId                                        smithy.SchemaExtensions
-	eListJobsInput_operationType                                         smithy.SchemaExtensions
-	eListJobsOutput                                                      smithy.SchemaExtensions
-	eListJobsOutput_jobs                                                 smithy.SchemaExtensions
-	eListJobsOutput_nextToken                                            smithy.SchemaExtensions
-	eListNotifyCodeConfigurationsInput                                   smithy.SchemaExtensions
-	eListNotifyCodeConfigurationsInput_maxResults                        smithy.SchemaExtensions
-	eListNotifyCodeConfigurationsInput_nextToken                         smithy.SchemaExtensions
-	eListNotifyCodeConfigurationsOutput                                  smithy.SchemaExtensions
-	eListNotifyCodeConfigurationsOutput_notifyCodeConfigurations         smithy.SchemaExtensions
-	eListNotifyCodeConfigurationsOutput_nextToken                        smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileInput                              smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileInput_brandProfileId               smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileInput_maxResults                   smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileInput_nextToken                    smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileOutput                             smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileOutput_registrationAssociations    smithy.SchemaExtensions
-	eListRegistrationsFromBrandProfileOutput_nextToken                   smithy.SchemaExtensions
-	eListTagsForResourceInput                                            smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                smithy.SchemaExtensions
-	eListTagsForResourceOutput                                           smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                      smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput                                     smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_channel                             smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_destinationIdentity                 smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_originationIdentity                 smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_notifyCodeConfiguration             smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_overrideChannelParameters           smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_overrideCodeConfigurationParameters smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_configurationSetName                smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_context                             smithy.SchemaExtensions
-	eSendNotifyCodeVerificationInput_referenceId                         smithy.SchemaExtensions
-	eSendNotifyCodeVerificationOutput                                    smithy.SchemaExtensions
-	eSendNotifyCodeVerificationOutput_verificationId                     smithy.SchemaExtensions
-	eSendNotifyCodeVerificationOutput_messageId                          smithy.SchemaExtensions
-	eTagResourceInput                                                    smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                        smithy.SchemaExtensions
-	eTagResourceInput_tags                                               smithy.SchemaExtensions
-	eTagResourceOutput                                                   smithy.SchemaExtensions
-	eUntagResourceInput                                                  smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                      smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                          smithy.SchemaExtensions
-	eUntagResourceOutput                                                 smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput                                    smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput_brandProfileId                     smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput_attributeName                      smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput_attributeValue                     smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput_attachmentBody                     smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput_description                        smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeInput_category                           smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput                                   smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_attributeName                     smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_attributeType                     smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_attributeValue                    smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_description                       smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_category                          smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_mediaContentType                  smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_mediaSizeBytes                    smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_createdAt                         smithy.SchemaExtensions
-	eUpdateBrandProfileAttributeOutput_updatedAt                         smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationInput                             smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationInput_brandProfileId              smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationInput_registrationId              smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationInput_smartMatch                  smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationInput_onAttributeConflict         smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationInput_clientToken                 smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationOutput                            smithy.SchemaExtensions
-	eUpdateBrandProfileFromRegistrationOutput_results                    smithy.SchemaExtensions
-	eUpdateBrandProfileInput                                             smithy.SchemaExtensions
-	eUpdateBrandProfileInput_brandProfileId                              smithy.SchemaExtensions
-	eUpdateBrandProfileInput_brandProfileName                            smithy.SchemaExtensions
-	eUpdateBrandProfileInput_deletionProtectionEnabled                   smithy.SchemaExtensions
-	eUpdateBrandProfileOutput                                            smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_brandProfileId                             smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_brandProfileArn                            smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_brandProfileName                           smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_status                                     smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_deletionProtectionEnabled                  smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_createdAt                                  smithy.SchemaExtensions
-	eUpdateBrandProfileOutput_updatedAt                                  smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationInput                                  smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId        smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName      smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationInput_codeConfigurationParameters      smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationInput_channelParameters                smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationInput_deletionProtectionEnabled        smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationOutput                                 smithy.SchemaExtensions
-	eUpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration         smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileInput                            smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileInput_brandProfileId             smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileInput_registrationIds            smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileInput_smartMatch                 smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileInput_onAttributeConflict        smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileInput_clientToken                smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileOutput                           smithy.SchemaExtensions
-	eUpdateRegistrationsFromBrandProfileOutput_results                   smithy.SchemaExtensions
-	eValidateNotifyCodeVerificationInput                                 smithy.SchemaExtensions
-	eValidateNotifyCodeVerificationInput_destinationIdentity             smithy.SchemaExtensions
-	eValidateNotifyCodeVerificationInput_referenceId                     smithy.SchemaExtensions
-	eValidateNotifyCodeVerificationInput_code                            smithy.SchemaExtensions
-	eValidateNotifyCodeVerificationOutput                                smithy.SchemaExtensions
-	eValidateNotifyCodeVerificationOutput_status                         smithy.SchemaExtensions
+const ns = "com.amazonaws.endusermessaging"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateBrandProfile                        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfile"}
-	iCreateBrandProfileAttributes              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileAttributes"}
-	iCreateBrandProfileFromRegistration        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileFromRegistration"}
-	iCreateNotifyCodeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateNotifyCodeConfiguration"}
-	iCreateRegistrationsFromBrandProfile       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateRegistrationsFromBrandProfile"}
-	iDeleteBrandProfile                        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteBrandProfile"}
-	iDeleteBrandProfileAttribute               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteBrandProfileAttribute"}
-	iDeleteNotifyCodeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteNotifyCodeConfiguration"}
-	iGetBrandProfile                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetBrandProfile"}
-	iGetBrandProfileAttribute                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetBrandProfileAttribute"}
-	iGetJob                                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetJob"}
-	iGetNotifyCodeConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetNotifyCodeConfiguration"}
-	iListBrandProfileAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListBrandProfileAttributes"}
-	iListBrandProfiles                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListBrandProfiles"}
-	iListJobs                                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListJobs"}
-	iListNotifyCodeConfigurations              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListNotifyCodeConfigurations"}
-	iListRegistrationsFromBrandProfile         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListRegistrationsFromBrandProfile"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListTagsForResource"}
-	iSendNotifyCodeVerification                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "SendNotifyCodeVerification"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UntagResource"}
-	iUpdateBrandProfile                        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfile"}
-	iUpdateBrandProfileAttribute               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileAttribute"}
-	iUpdateBrandProfileFromRegistration        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileFromRegistration"}
-	iUpdateNotifyCodeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateNotifyCodeConfiguration"}
-	iUpdateRegistrationsFromBrandProfile       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateRegistrationsFromBrandProfile"}
-	iValidateNotifyCodeVerification            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidateNotifyCodeVerification"}
-	i_EndUserMessaging                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "EndUserMessaging"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "AccessDeniedException"}
-	i_AmazonResourceName                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "AmazonResourceName"}
-	i_AttachmentBody                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "AttachmentBody"}
-	i_BrandProfileAttributeCategory            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeCategory"}
-	i_BrandProfileAttributeDescription         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeDescription"}
-	iBrandProfileAttributeInput                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeInput"}
-	i_BrandProfileAttributeInputList           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeInputList"}
-	i_BrandProfileAttributeName                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeName"}
-	iBrandProfileAttributeOutput               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeOutput"}
-	i_BrandProfileAttributeOutputList          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeOutputList"}
-	iBrandProfileAttributeSummary              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeSummary"}
-	i_BrandProfileAttributeSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeSummaryList"}
-	iBrandProfileAttributeType                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeType"}
-	i_BrandProfileAttributeValue               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileAttributeValue"}
-	i_BrandProfileIdOrArn                      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileIdOrArn"}
-	iBrandProfileInfo                          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileInfo"}
-	i_BrandProfileInfoList                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileInfoList"}
-	i_BrandProfileName                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "BrandProfileName"}
-	iChannelParameters                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ChannelParameters"}
-	i_ClientToken                              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ClientToken"}
-	iCodeConfigurationParameters               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CodeConfigurationParameters"}
-	i_CodeLength                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CodeLength"}
-	iCodeType                                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CodeType"}
-	i_ConfigurationSetName                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ConfigurationSetName"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ConflictException"}
-	i_ContextKey                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ContextKey"}
-	i_ContextMap                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ContextMap"}
-	i_ContextValue                             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ContextValue"}
-	i_DestinationCountryParameterKey           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DestinationCountryParameterKey"}
-	i_DestinationCountryParameters             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DestinationCountryParameters"}
-	i_DestinationCountryParameterValue         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DestinationCountryParameterValue"}
-	i_DestinationIdentity                      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DestinationIdentity"}
-	i_InlineTemplateBody                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "InlineTemplateBody"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "InternalServerException"}
-	i_JobErrorCode                             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobErrorCode"}
-	i_JobErrorMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobErrorMessage"}
-	i_JobId                                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobId"}
-	i_JobOperationType                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobOperationType"}
-	iJobResource                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResource"}
-	i_JobResourceId                            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResourceId"}
-	i_JobResourceIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResourceIdentifier"}
-	i_JobResourceList                          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResourceList"}
-	iJobResourceType                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResourceType"}
-	iJobResult                                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResult"}
-	i_JobResults                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobResults"}
-	iJobStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobStatus"}
-	iJobSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobSummary"}
-	i_JobSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "JobSummaryList"}
-	i_LanguageCode                             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "LanguageCode"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "MaxResults"}
-	i_MaxVerificationAttempts                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "MaxVerificationAttempts"}
-	i_MediaDownloadUrl                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "MediaDownloadUrl"}
-	i_MessageId                                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "MessageId"}
-	i_NextToken                                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NextToken"}
-	iNotifyChannel                             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyChannel"}
-	iNotifyCodeConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyCodeConfiguration"}
-	i_NotifyCodeConfigurationId                = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyCodeConfigurationId"}
-	i_NotifyCodeConfigurationIdOrArn           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyCodeConfigurationIdOrArn"}
-	i_NotifyCodeConfigurationList              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyCodeConfigurationList"}
-	i_NotifyCodeConfigurationName              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyCodeConfigurationName"}
-	iNotifyParameters                          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyParameters"}
-	i_NotifyTemplateId                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "NotifyTemplateId"}
-	iOnAttributeConflict                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "OnAttributeConflict"}
-	i_OriginationIdentity                      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "OriginationIdentity"}
-	i_ReferenceId                              = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ReferenceId"}
-	iRegistrationAssociationSummary            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationAssociationSummary"}
-	i_RegistrationAssociationSummaryList       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationAssociationSummaryList"}
-	i_RegistrationId                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationId"}
-	i_RegistrationIdList                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationIdList"}
-	i_RegistrationIdOrArn                      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationIdOrArn"}
-	i_RegistrationType                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationType"}
-	i_RegistrationTypeList                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "RegistrationTypeList"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ResourceNotFoundException"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ServiceQuotaExceededException"}
-	iStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "Status"}
-	iTag                                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "Tag"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagKeyList"}
-	i_TagList                                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagList"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagValue"}
-	iTextParameters                            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TextParameters"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ThrottlingException"}
-	iUpdateChannelParameters                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateChannelParameters"}
-	iUpdateCodeConfigurationParameters         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateCodeConfigurationParameters"}
-	i_UpdateDestinationCountryParameters       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateDestinationCountryParameters"}
-	i_UpdateInlineTemplateBody                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateInlineTemplateBody"}
-	i_UpdateLanguageCode                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateLanguageCode"}
-	iUpdateNotifyParameters                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateNotifyParameters"}
-	i_UpdateNotifyTemplateId                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateNotifyTemplateId"}
-	iUpdateTextParameters                      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateTextParameters"}
-	i_UpdateVoiceId                            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateVoiceId"}
-	iUpdateVoiceParameters                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateVoiceParameters"}
-	iUpdateWhatsAppParameters                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateWhatsAppParameters"}
-	i_UpdateWhatsAppTemplateName               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateWhatsAppTemplateName"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidationException"}
-	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidationExceptionFieldList"}
-	i_ValidityPeriodMinutes                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidityPeriodMinutes"}
-	i_VerificationCode                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "VerificationCode"}
-	i_VerificationId                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "VerificationId"}
-	iVerificationStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "VerificationStatus"}
-	i_VoiceId                                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "VoiceId"}
-	iVoiceMessageBodyTextType                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "VoiceMessageBodyTextType"}
-	iVoiceParameters                           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "VoiceParameters"}
-	iWhatsAppParameters                        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "WhatsAppParameters"}
-	i_WhatsAppTemplateName                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "WhatsAppTemplateName"}
-	iCreateBrandProfileAttributesInput         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileAttributesInput"}
-	iCreateBrandProfileAttributesOutput        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileAttributesOutput"}
-	iCreateBrandProfileFromRegistrationInput   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileFromRegistrationInput"}
-	iCreateBrandProfileFromRegistrationOutput  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileFromRegistrationOutput"}
-	iCreateBrandProfileInput                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileInput"}
-	iCreateBrandProfileOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateBrandProfileOutput"}
-	iCreateNotifyCodeConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateNotifyCodeConfigurationInput"}
-	iCreateNotifyCodeConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateNotifyCodeConfigurationOutput"}
-	iCreateRegistrationsFromBrandProfileInput  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateRegistrationsFromBrandProfileInput"}
-	iCreateRegistrationsFromBrandProfileOutput = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "CreateRegistrationsFromBrandProfileOutput"}
-	iDeleteBrandProfileAttributeInput          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteBrandProfileAttributeInput"}
-	iDeleteBrandProfileAttributeOutput         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteBrandProfileAttributeOutput"}
-	iDeleteBrandProfileInput                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteBrandProfileInput"}
-	iDeleteBrandProfileOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteBrandProfileOutput"}
-	iDeleteNotifyCodeConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteNotifyCodeConfigurationInput"}
-	iDeleteNotifyCodeConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "DeleteNotifyCodeConfigurationOutput"}
-	iGetBrandProfileAttributeInput             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetBrandProfileAttributeInput"}
-	iGetBrandProfileAttributeOutput            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetBrandProfileAttributeOutput"}
-	iGetBrandProfileInput                      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetBrandProfileInput"}
-	iGetBrandProfileOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetBrandProfileOutput"}
-	iGetJobInput                               = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetJobInput"}
-	iJob                                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "Job"}
-	iGetNotifyCodeConfigurationInput           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetNotifyCodeConfigurationInput"}
-	iGetNotifyCodeConfigurationOutput          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "GetNotifyCodeConfigurationOutput"}
-	iListBrandProfileAttributesInput           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListBrandProfileAttributesInput"}
-	iListBrandProfileAttributesOutput          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListBrandProfileAttributesOutput"}
-	iListBrandProfilesInput                    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListBrandProfilesInput"}
-	iListBrandProfilesOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListBrandProfilesOutput"}
-	iListJobsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListJobsInput"}
-	iListJobsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListJobsOutput"}
-	iListNotifyCodeConfigurationsInput         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListNotifyCodeConfigurationsInput"}
-	iListNotifyCodeConfigurationsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListNotifyCodeConfigurationsOutput"}
-	iListRegistrationsFromBrandProfileInput    = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListRegistrationsFromBrandProfileInput"}
-	iListRegistrationsFromBrandProfileOutput   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListRegistrationsFromBrandProfileOutput"}
-	iListTagsForResourceInput                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ListTagsForResourceOutput"}
-	iSendNotifyCodeVerificationInput           = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "SendNotifyCodeVerificationInput"}
-	iSendNotifyCodeVerificationOutput          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "SendNotifyCodeVerificationOutput"}
-	iTagResourceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagResourceInput"}
-	iTagResourceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "TagResourceOutput"}
-	iUntagResourceInput                        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UntagResourceInput"}
-	iUntagResourceOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UntagResourceOutput"}
-	iUpdateBrandProfileAttributeInput          = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileAttributeInput"}
-	iUpdateBrandProfileAttributeOutput         = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileAttributeOutput"}
-	iUpdateBrandProfileFromRegistrationInput   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileFromRegistrationInput"}
-	iUpdateBrandProfileFromRegistrationOutput  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileFromRegistrationOutput"}
-	iUpdateBrandProfileInput                   = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileInput"}
-	iUpdateBrandProfileOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateBrandProfileOutput"}
-	iUpdateNotifyCodeConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateNotifyCodeConfigurationInput"}
-	iUpdateNotifyCodeConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateNotifyCodeConfigurationOutput"}
-	iUpdateRegistrationsFromBrandProfileInput  = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateRegistrationsFromBrandProfileInput"}
-	iUpdateRegistrationsFromBrandProfileOutput = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "UpdateRegistrationsFromBrandProfileOutput"}
-	iValidateNotifyCodeVerificationInput       = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidateNotifyCodeVerificationInput"}
-	iValidateNotifyCodeVerificationOutput      = smithy.ShapeName{Namespace: "com.amazonaws.endusermessaging", Name: "ValidateNotifyCodeVerificationOutput"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pBlob                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eUzco,
+	enNsb,
+	e1XAB,
+	e6j76,
+	e4ST6,
+	ep4Uo,
+	eJmx2,
+	eLqUa,
+	e0BKJ,
+	evPUg,
+	ep1Pl,
+	e7Jes,
+	eDKKJ,
+	ejNPs,
+	eveWg,
+	eyzCW,
+	ehsFS,
+	eM9Sf,
+	eZzsl,
+	eTF9d,
+	edZFM,
+	e2UXU,
+	euD9D,
+	ejYWP,
+	e6PRP,
+	exUqU,
+	eMIpD,
+	ebt6K,
+	erhKV, eeVOu,
+	e5dau,
+	eFxoi,
+	eEtWq,
+	eQ23f,
+	eqvui, eH5mH, e8Tfl, e2cTX, eVQKG, ehDjz, eM8iz,
+	esvPe, eCrx1,
+	ebceD,
+	exhqu, e6qVp, ertwA, elVbN,
+	eesz6, eN6jo,
+	epyVH, etEhi, enjPY, eoZq1, eGEbr, eiGni, eQuQ0,
+	esycs, epJk7,
+	e4gsN, elWuK, eAUUQ, eIaoR,
+	eA4wH,
+	ey39x,
+	eEAvU, ekSWJ, eV03m, eYW9e, e1QEG, eexJm, eVg25, eEzI2,
+	ehkpI, ecc7e,
+	epHsZ,
+	eT5DY, e6mST, eTX2g, efdwX, eQyHh,
+	eMQq9,
+	eHYKl, eWW6l, eTKxW, ePUxZ, eTLXE,
+	exy4q,
+	eLFV6, etGkt, eAMRh, emAl5,
+	emrqU,
+	erXRE, eXdI4, euFRI, erLQn,
+	eaoOx,
+	eWcAG, eV9sS, eQxpY,
+	eIH7y,
+	e6eOx,
+	eJfke, eF4Nq, eg4dg,
+	eA59D,
+	eJ3O9,
+	eHpGg,
+	ew1MU, eFXmQ,
+	eu8fd,
+	eF3vW,
+	e00Ac,
+	eE9CU,
+	emfvF, etg2i, e48qI, eGXV3,
+	eBI5A,
+	eieHQ,
+	emYQg, eRNbI,
+	eTW3Z, eO5LU, eDF5A,
+	efRHp, eVdgm, e3viV,
+	eHECk, eGUPp,
+	euDlJ, eaTOs, eaLYO, eVHJ7,
+	ed2x4, e6Ev1, e6ZDF, epioC, eQ4dQ, ehbxm, eztlx, e2brc, eCqk5, eqxLF,
+	e0nmi, eGqzc,
+	evN3g,
+	eXYwW,
+	eTbs4,
+	eMxGq,
+	e52jg,
+	eEW8R,
+	eMCHD, eU7oz, e7HO2, eLyOb,
+	e5iUD, eAZmx, eEQdM, eEzRw, e0NPl, elKlT, ez65y, e39zY, e6fxJ,
+	ecWZH,
+	e8PwQ,
+	eg0bv, eS5yX,
+	eABX9,
+	esgEP, etP9K, ePH4J,
+	eLZLr,
+	eM66r, e39e9, e3w9n,
+	eDCSJ,
+	eF4W8,
+	eAJN2, eGr4S, e2uoE, eTITS, e2Deg,
+	eD0Kl, eGgRT,
+	ep3uH,
+	eKcXo, emRjd,
+	e0Cdq,
+	eX0Kk,
+	ekCFx, e63Cj,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e0a0b, eqpX5,
+	ec8Ol, ePmoZ, eyzjf, e8atl, evV9Z, efTdt,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eXhna, eZZnz, eGcVp,
+	eOkKV, eJb8b,
+	eUUIF, egKTL, eO500, eUjoP, eSxN9,
+	eKoVS, e5riB, ep9gv, eG4ZV, eGcG7,
+	eHHyI, eH4CM, e3u7e,
+	eMItl,
+	eiQ2p,
+	e0oDU, esgqu, esxur,
+	eRTEB,
+	eAd4m, evUtm, eeeXv,
+	eESzn,
+	eiol4, eGeIs, edAQP, ecv1y, eLcf5,
+	e03Ix, e0GNb, eOI9B,
+	edmgS,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eOi8Z, efV2R,
+	ein10, efRly,
+	enY1C,
+	enhvv,
+	eVYh0,
+	ecDHS, eiZo7, efSMz,
+	em5uy,
+	exdbc, eNO4U, eW7K5,
+	e41eF, e68iG, eYxlx, ebbpW, eD42z,
+	e6so7, ejP32, e57mP,
+	eUqTS,
+	eidaM, emmMi, eVEl8, e6bGa,
+	ezAM6, eOBHZ,
+	eTw9B, e5dui, eWlCk, eeMoj, eRKoC, eCTXe,
+	eCCSL, emdFF,
+	eEPI8, e6NBz, eZpuV, eahc8, eHrzu,
+	ee8gR, e7lBb, e63Fq, eWCVP, eFNXY, eas3N, enowf, eSllQ, eY6fd,
+	eC7ro, ejxD8, e6iSq, eQDF9, egIVH, eXwZR, ewr6H,
+	eO66e, esmKU,
+	e2qqK, eqvmg, eoiga, ecNUL, eXsHc,
+	ehnhS, e97sW,
+	eSUmq, eo8tK, e5otv,
+	eo2Wb, e0bfW, e6PP8,
+	exkdp, eW2Mp,
+	eoOWV, eaD79, eIR16,
+	ehDMC, eSVQn,
+	en5hh,
+	e03Z3, eD0A1, erEdE,
+	eVfDt, eWk6l, e5L3v, eFBrE, eS1Hu, eMoKc, eUxng, eB0Lf, eRuME, eftFl, e2uQv,
+	eei5U, e8F0o,
+	egupb, e8Tr2, ejWFK, ew4aW, e9Ykd, eRigf, ebYDu, eQEdc,
+	eePw1, eo1pj,
+	eLr36, ejtgZ, eNrF3, e0pwQ, etv9c, exCV3, eHbVB, erfuK, erbvI, euBFE,
+	exUoe, efNX1,
+	e5QdX, e1ed0,
+	e8ycg, eytOf, eC1XE, eC54r,
+	eeA75, eHdji, eEPSr,
+	eLlH6, edfWI, esf4V,
+	e0oZc, ehAsd, eSumP,
+	e5E3k, e3ymj, enUB7, ekYjj, eMj7W, eKqFV,
+	eBTe2, easUa, e67PZ,
+	eQLVn, ec8Ev, excqf,
+	e4ZxO, eJDpi, egpJP,
+	eom9R, ejf4e, e8Va8, eJ9SI,
+	e0mo1, eLEI3, etUKP,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eti7S, evDkR, eHbvo, evHJM, eQISy, e9r0u, epOM3, eT74w, eDaW1, eiZY9,
+	eVvtP, ejP8H, ek8zu,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eFcAr, eifPM, eXu2N, en3ga, egvaN, e01No, emODn,
+	e38et, ebgzp, enij6, eh4Op, ewHav, eqO1Q, eXx56, eYt04, eeD7A, ebmQS,
+	eQs4p, e5e00, eOnjj, evRAu, eErCB, eK33T,
+	eiBV1, epbIb,
+	egw5x, eRswI, ejvmg, ehoJU,
+	e6Oht, e0FjM, ezaxm, e6zvn, el1yc, e6aRs, eMSEC, emw7I,
+	ej9TF, e8v26, edheI, ex6TV, ek9ml, etMAM,
+	eABAx, eamQ1,
+	eySYc, eJ74T, ewmWI, elRho, eYcTN, e8qDM,
+	eSaoh, eD9ED,
+	eOLto, eyn0a, eqnOG, eSdDy,
+	exe1R, eN4Wh smithy.SchemaExtensions
+
+var iUzco = n("CreateBrandProfile")
+var inNsb = n("CreateBrandProfileAttributes")
+var i1XAB = n("CreateBrandProfileFromRegistration")
+var i6j76 = n("CreateNotifyCodeConfiguration")
+var i4ST6 = n("CreateRegistrationsFromBrandProfile")
+var ip4Uo = n("DeleteBrandProfile")
+var iJmx2 = n("DeleteBrandProfileAttribute")
+var iLqUa = n("DeleteNotifyCodeConfiguration")
+var i0BKJ = n("GetBrandProfile")
+var ivPUg = n("GetBrandProfileAttribute")
+var ip1Pl = n("GetJob")
+var i7Jes = n("GetNotifyCodeConfiguration")
+var iDKKJ = n("ListBrandProfileAttributes")
+var ijNPs = n("ListBrandProfiles")
+var iveWg = n("ListJobs")
+var iyzCW = n("ListNotifyCodeConfigurations")
+var ihsFS = n("ListRegistrationsFromBrandProfile")
+var iM9Sf = n("ListTagsForResource")
+var iZzsl = n("SendNotifyCodeVerification")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i2UXU = n("UpdateBrandProfile")
+var iuD9D = n("UpdateBrandProfileAttribute")
+var ijYWP = n("UpdateBrandProfileFromRegistration")
+var i6PRP = n("UpdateNotifyCodeConfiguration")
+var ixUqU = n("UpdateRegistrationsFromBrandProfile")
+var iMIpD = n("ValidateNotifyCodeVerification")
+var ibt6K = n("EndUserMessaging")
+var irhKV = n("AccessDeniedException")
+var i5dau = n("AmazonResourceName")
+var iFxoi = n("AttachmentBody")
+var iEtWq = n("BrandProfileAttributeCategory")
+var iQ23f = n("BrandProfileAttributeDescription")
+var iqvui = n("BrandProfileAttributeInput")
+var isvPe = n("BrandProfileAttributeInputList")
+var ibceD = n("BrandProfileAttributeName")
+var ixhqu = n("BrandProfileAttributeOutput")
+var iesz6 = n("BrandProfileAttributeOutputList")
+var ipyVH = n("BrandProfileAttributeSummary")
+var isycs = n("BrandProfileAttributeSummaryList")
+var i4gsN = n("BrandProfileAttributeType")
+var iA4wH = n("BrandProfileAttributeValue")
+var iy39x = n("BrandProfileIdOrArn")
+var iEAvU = n("BrandProfileInfo")
+var ihkpI = n("BrandProfileInfoList")
+var ipHsZ = n("BrandProfileName")
+var iT5DY = n("ChannelParameters")
+var iMQq9 = n("ClientToken")
+var iHYKl = n("CodeConfigurationParameters")
+var ixy4q = n("CodeLength")
+var iLFV6 = n("CodeType")
+var imrqU = n("ConfigurationSetName")
+var irXRE = n("ConflictException")
+var iaoOx = n("ContextKey")
+var iWcAG = n("ContextMap")
+var iIH7y = n("ContextValue")
+var i6eOx = n("DestinationCountryParameterKey")
+var iJfke = n("DestinationCountryParameters")
+var iA59D = n("DestinationCountryParameterValue")
+var iJ3O9 = n("DestinationIdentity")
+var iHpGg = n("InlineTemplateBody")
+var iw1MU = n("InternalServerException")
+var iu8fd = n("JobErrorCode")
+var iF3vW = n("JobErrorMessage")
+var i00Ac = n("JobId")
+var iE9CU = n("JobOperationType")
+var imfvF = n("JobResource")
+var iBI5A = n("JobResourceId")
+var iieHQ = n("JobResourceIdentifier")
+var imYQg = n("JobResourceList")
+var iTW3Z = n("JobResourceType")
+var ifRHp = n("JobResult")
+var iHECk = n("JobResults")
+var iuDlJ = n("JobStatus")
+var id2x4 = n("JobSummary")
+var i0nmi = n("JobSummaryList")
+var ivN3g = n("LanguageCode")
+var iXYwW = n("MaxResults")
+var iTbs4 = n("MaxVerificationAttempts")
+var iMxGq = n("MediaDownloadUrl")
+var i52jg = n("MessageId")
+var iEW8R = n("NextToken")
+var iMCHD = n("NotifyChannel")
+var i5iUD = n("NotifyCodeConfiguration")
+var icWZH = n("NotifyCodeConfigurationId")
+var i8PwQ = n("NotifyCodeConfigurationIdOrArn")
+var ig0bv = n("NotifyCodeConfigurationList")
+var iABX9 = n("NotifyCodeConfigurationName")
+var isgEP = n("NotifyParameters")
+var iLZLr = n("NotifyTemplateId")
+var iM66r = n("OnAttributeConflict")
+var iDCSJ = n("OriginationIdentity")
+var iF4W8 = n("ReferenceId")
+var iAJN2 = n("RegistrationAssociationSummary")
+var iD0Kl = n("RegistrationAssociationSummaryList")
+var ip3uH = n("RegistrationId")
+var iKcXo = n("RegistrationIdList")
+var i0Cdq = n("RegistrationIdOrArn")
+var iX0Kk = n("RegistrationType")
+var ikCFx = n("RegistrationTypeList")
+var ivunP = n("ResourceNotFoundException")
+var i0a0b = n("ServiceQuotaExceededException")
+var ic8Ol = n("Status")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iXhna = n("TextParameters")
+var iOkKV = n("ThrottlingException")
+var iUUIF = n("UpdateChannelParameters")
+var iKoVS = n("UpdateCodeConfigurationParameters")
+var iHHyI = n("UpdateDestinationCountryParameters")
+var iMItl = n("UpdateInlineTemplateBody")
+var iiQ2p = n("UpdateLanguageCode")
+var i0oDU = n("UpdateNotifyParameters")
+var iRTEB = n("UpdateNotifyTemplateId")
+var iAd4m = n("UpdateTextParameters")
+var iESzn = n("UpdateVoiceId")
+var iiol4 = n("UpdateVoiceParameters")
+var i03Ix = n("UpdateWhatsAppParameters")
+var idmgS = n("UpdateWhatsAppTemplateName")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var inY1C = n("ValidityPeriodMinutes")
+var inhvv = n("VerificationCode")
+var iVYh0 = n("VerificationId")
+var icDHS = n("VerificationStatus")
+var im5uy = n("VoiceId")
+var ixdbc = n("VoiceMessageBodyTextType")
+var i41eF = n("VoiceParameters")
+var i6so7 = n("WhatsAppParameters")
+var iUqTS = n("WhatsAppTemplateName")
+var iidaM = n("CreateBrandProfileAttributesInput")
+var izAM6 = n("CreateBrandProfileAttributesOutput")
+var iTw9B = n("CreateBrandProfileFromRegistrationInput")
+var iCCSL = n("CreateBrandProfileFromRegistrationOutput")
+var iEPI8 = n("CreateBrandProfileInput")
+var ie8gR = n("CreateBrandProfileOutput")
+var iC7ro = n("CreateNotifyCodeConfigurationInput")
+var iO66e = n("CreateNotifyCodeConfigurationOutput")
+var i2qqK = n("CreateRegistrationsFromBrandProfileInput")
+var ihnhS = n("CreateRegistrationsFromBrandProfileOutput")
+var iSUmq = n("DeleteBrandProfileAttributeInput")
+var io2Wb = n("DeleteBrandProfileAttributeOutput")
+var ixkdp = n("DeleteBrandProfileInput")
+var ioOWV = n("DeleteBrandProfileOutput")
+var ihDMC = n("DeleteNotifyCodeConfigurationInput")
+var in5hh = n("DeleteNotifyCodeConfigurationOutput")
+var i03Z3 = n("GetBrandProfileAttributeInput")
+var iVfDt = n("GetBrandProfileAttributeOutput")
+var iei5U = n("GetBrandProfileInput")
+var igupb = n("GetBrandProfileOutput")
+var iePw1 = n("GetJobInput")
+var iLr36 = n("Job")
+var ixUoe = n("GetNotifyCodeConfigurationInput")
+var i5QdX = n("GetNotifyCodeConfigurationOutput")
+var i8ycg = n("ListBrandProfileAttributesInput")
+var ieA75 = n("ListBrandProfileAttributesOutput")
+var iLlH6 = n("ListBrandProfilesInput")
+var i0oZc = n("ListBrandProfilesOutput")
+var i5E3k = n("ListJobsInput")
+var iBTe2 = n("ListJobsOutput")
+var iQLVn = n("ListNotifyCodeConfigurationsInput")
+var i4ZxO = n("ListNotifyCodeConfigurationsOutput")
+var iom9R = n("ListRegistrationsFromBrandProfileInput")
+var i0mo1 = n("ListRegistrationsFromBrandProfileOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iti7S = n("SendNotifyCodeVerificationInput")
+var iVvtP = n("SendNotifyCodeVerificationOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iFcAr = n("UpdateBrandProfileAttributeInput")
+var i38et = n("UpdateBrandProfileAttributeOutput")
+var iQs4p = n("UpdateBrandProfileFromRegistrationInput")
+var iiBV1 = n("UpdateBrandProfileFromRegistrationOutput")
+var igw5x = n("UpdateBrandProfileInput")
+var i6Oht = n("UpdateBrandProfileOutput")
+var ij9TF = n("UpdateNotifyCodeConfigurationInput")
+var iABAx = n("UpdateNotifyCodeConfigurationOutput")
+var iySYc = n("UpdateRegistrationsFromBrandProfileInput")
+var iSaoh = n("UpdateRegistrationsFromBrandProfileOutput")
+var iOLto = n("ValidateNotifyCodeVerificationInput")
+var ixe1R = n("ValidateNotifyCodeVerificationOutput")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pBlob = p("Blob")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
+	URI:  "/v1/brand-profiles",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/create-from-registration",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/notify-code-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/create-registrations",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/brand-profiles/{brandProfileId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/create-from-registration",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/notify-code-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId}/registrations",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/{brandProfileId}/create-registrations",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/notify-code-verifications/send",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/brand-profiles/{brandProfileId+}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/update-from-registration",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/update-registrations",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/notify-code-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId}/registrations",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/notify-code-verifications/send",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/brand-profiles/{brandProfileId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/{brandProfileId}/update-from-registration",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
 	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/{brandProfileId}/update-registrations",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/notify-code-verifications/validate",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "brandProfileId"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "operationType"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "brandProfileId"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "operationType"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBrandProfileAttributeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBrandProfileAttributeInput_attributeName, &sBrandProfileAttributeInput_attributeType, &sBrandProfileAttributeInput_attributeValue, &sBrandProfileAttributeInput_attachmentBody, &sBrandProfileAttributeInput_description, &sBrandProfileAttributeInput_category}}
-var m_BrandProfileAttributeInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BrandProfileAttributeInputList_member}}
-var mBrandProfileAttributeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBrandProfileAttributeOutput_attributeName, &sBrandProfileAttributeOutput_attributeType, &sBrandProfileAttributeOutput_mediaDownloadUrl}}
-var m_BrandProfileAttributeOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BrandProfileAttributeOutputList_member}}
-var mBrandProfileAttributeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBrandProfileAttributeSummary_attributeName, &sBrandProfileAttributeSummary_attributeType, &sBrandProfileAttributeSummary_description, &sBrandProfileAttributeSummary_category, &sBrandProfileAttributeSummary_createdAt, &sBrandProfileAttributeSummary_updatedAt}}
-var m_BrandProfileAttributeSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BrandProfileAttributeSummaryList_member}}
-var mBrandProfileAttributeType = smithy.SchemaMembers{List: []*smithy.Schema{&sBrandProfileAttributeType_TEXT, &sBrandProfileAttributeType_IMAGE, &sBrandProfileAttributeType_DOCUMENT}}
-var mBrandProfileInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sBrandProfileInfo_brandProfileId, &sBrandProfileInfo_brandProfileArn, &sBrandProfileInfo_brandProfileName, &sBrandProfileInfo_status, &sBrandProfileInfo_deletionProtectionEnabled, &sBrandProfileInfo_createdAt, &sBrandProfileInfo_updatedAt}}
-var m_BrandProfileInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BrandProfileInfoList_member}}
-var mChannelParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelParameters_text, &sChannelParameters_voice, &sChannelParameters_notify, &sChannelParameters_whatsApp}}
-var mCodeConfigurationParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeConfigurationParameters_codeType, &sCodeConfigurationParameters_codeLength, &sCodeConfigurationParameters_validityPeriodMinutes, &sCodeConfigurationParameters_maxAttempts}}
-var mCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeType_NUMERIC, &sCodeType_ALPHA, &sCodeType_ALPHANUMERIC}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var m_ContextMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContextMap_key, &s_ContextMap_value}}
-var m_DestinationCountryParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_DestinationCountryParameters_key, &s_DestinationCountryParameters_value}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mJobResource = smithy.SchemaMembers{List: []*smithy.Schema{&sJobResource_resourceType, &sJobResource_resourceId, &sJobResource_resourceArn}}
-var m_JobResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobResourceList_member}}
-var mJobResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sJobResourceType_REGISTRATION, &sJobResourceType_BRAND_PROFILE}}
-var mJobResult = smithy.SchemaMembers{List: []*smithy.Schema{&sJobResult_jobId, &sJobResult_resourceIdentifier}}
-var m_JobResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobResults_member}}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_SUCCESS, &sJobStatus_PROCESSING, &sJobStatus_FAILED}}
-var mJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSummary_jobId, &sJobSummary_status, &sJobSummary_operationType, &sJobSummary_createdAt, &sJobSummary_updatedAt, &sJobSummary_brandProfileId, &sJobSummary_errorCode, &sJobSummary_errorMessage, &sJobSummary_resources}, Hash: &hJobSummary}
-var m_JobSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobSummaryList_member}}
-var mNotifyChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyChannel_TEXT, &sNotifyChannel_VOICE, &sNotifyChannel_WHATSAPP}}
-var mNotifyCodeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyCodeConfiguration_notifyCodeConfigurationId, &sNotifyCodeConfiguration_notifyCodeConfigurationArn, &sNotifyCodeConfiguration_notifyCodeConfigurationName, &sNotifyCodeConfiguration_codeConfigurationParameters, &sNotifyCodeConfiguration_channelParameters, &sNotifyCodeConfiguration_deletionProtectionEnabled, &sNotifyCodeConfiguration_createdAt, &sNotifyCodeConfiguration_updatedAt}}
-var m_NotifyCodeConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotifyCodeConfigurationList_member}}
-var mNotifyParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyParameters_notifyTemplateId, &sNotifyParameters_voiceId}}
-var mOnAttributeConflict = smithy.SchemaMembers{List: []*smithy.Schema{&sOnAttributeConflict_REPLACE, &sOnAttributeConflict_PRESERVE}}
-var mRegistrationAssociationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistrationAssociationSummary_registrationId, &sRegistrationAssociationSummary_registrationType, &sRegistrationAssociationSummary_createdAt, &sRegistrationAssociationSummary_smartMatchUsed}}
-var m_RegistrationAssociationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistrationAssociationSummaryList_member}}
-var m_RegistrationIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistrationIdList_member}}
-var m_RegistrationTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistrationTypeList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_ACTIVE, &sStatus_BLOCKED, &sStatus_PAUSED, &sStatus_CANCELLED, &sStatus_FAILED}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTextParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sTextParameters_inlineTemplateBody, &sTextParameters_destinationCountryParameters}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUpdateChannelParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelParameters_text, &sUpdateChannelParameters_voice, &sUpdateChannelParameters_notify, &sUpdateChannelParameters_whatsApp}}
-var mUpdateCodeConfigurationParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCodeConfigurationParameters_codeType, &sUpdateCodeConfigurationParameters_codeLength, &sUpdateCodeConfigurationParameters_validityPeriodMinutes, &sUpdateCodeConfigurationParameters_maxAttempts}}
-var m_UpdateDestinationCountryParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateDestinationCountryParameters_key, &s_UpdateDestinationCountryParameters_value}}
-var mUpdateNotifyParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotifyParameters_notifyTemplateId, &sUpdateNotifyParameters_voiceId}}
-var mUpdateTextParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTextParameters_inlineTemplateBody, &sUpdateTextParameters_destinationCountryParameters}}
-var mUpdateVoiceParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceParameters_inlineTemplateBody, &sUpdateVoiceParameters_languageCode, &sUpdateVoiceParameters_voiceId, &sUpdateVoiceParameters_voiceMessageBodyTextType}}
-var mUpdateWhatsAppParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWhatsAppParameters_whatsAppTemplateName, &sUpdateWhatsAppParameters_languageCode}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_path, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVerificationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sVerificationStatus_VALID, &sVerificationStatus_INVALID}}
-var mVoiceMessageBodyTextType = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceMessageBodyTextType_TEXT, &sVoiceMessageBodyTextType_SSML}}
-var mVoiceParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceParameters_inlineTemplateBody, &sVoiceParameters_languageCode, &sVoiceParameters_voiceId, &sVoiceParameters_voiceMessageBodyTextType}}
-var mWhatsAppParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppParameters_whatsAppTemplateName, &sWhatsAppParameters_languageCode}}
-var mCreateBrandProfileAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBrandProfileAttributesInput_brandProfileId, &sCreateBrandProfileAttributesInput_attributes, &sCreateBrandProfileAttributesInput_clientToken}}
-var mCreateBrandProfileAttributesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBrandProfileAttributesOutput_attributes}}
-var mCreateBrandProfileFromRegistrationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBrandProfileFromRegistrationInput_registrationId, &sCreateBrandProfileFromRegistrationInput_brandProfileName, &sCreateBrandProfileFromRegistrationInput_smartMatch, &sCreateBrandProfileFromRegistrationInput_tags, &sCreateBrandProfileFromRegistrationInput_clientToken}}
-var mCreateBrandProfileFromRegistrationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBrandProfileFromRegistrationOutput_results}}
-var mCreateBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBrandProfileInput_brandProfileName, &sCreateBrandProfileInput_clientToken, &sCreateBrandProfileInput_deletionProtectionEnabled, &sCreateBrandProfileInput_tags}}
-var mCreateBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBrandProfileOutput_brandProfileId, &sCreateBrandProfileOutput_brandProfileArn, &sCreateBrandProfileOutput_brandProfileName, &sCreateBrandProfileOutput_status, &sCreateBrandProfileOutput_deletionProtectionEnabled, &sCreateBrandProfileOutput_createdAt, &sCreateBrandProfileOutput_updatedAt, &sCreateBrandProfileOutput_attributesCreated}}
-var mCreateNotifyCodeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotifyCodeConfigurationInput_notifyCodeConfigurationName, &sCreateNotifyCodeConfigurationInput_codeConfigurationParameters, &sCreateNotifyCodeConfigurationInput_channelParameters, &sCreateNotifyCodeConfigurationInput_deletionProtectionEnabled, &sCreateNotifyCodeConfigurationInput_clientToken, &sCreateNotifyCodeConfigurationInput_tags}}
-var mCreateNotifyCodeConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotifyCodeConfigurationOutput_notifyCodeConfiguration}}
-var mCreateRegistrationsFromBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRegistrationsFromBrandProfileInput_brandProfileId, &sCreateRegistrationsFromBrandProfileInput_registrationTypes, &sCreateRegistrationsFromBrandProfileInput_smartMatch, &sCreateRegistrationsFromBrandProfileInput_clientToken}}
-var mCreateRegistrationsFromBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRegistrationsFromBrandProfileOutput_results}}
-var mDeleteBrandProfileAttributeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBrandProfileAttributeInput_brandProfileId, &sDeleteBrandProfileAttributeInput_attributeName}}
-var mDeleteBrandProfileAttributeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBrandProfileAttributeOutput_brandProfileId, &sDeleteBrandProfileAttributeOutput_attributeName}}
-var mDeleteBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBrandProfileInput_brandProfileId}}
-var mDeleteBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBrandProfileOutput_brandProfileId, &sDeleteBrandProfileOutput_brandProfileArn}}
-var mDeleteNotifyCodeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId}}
-var mGetBrandProfileAttributeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBrandProfileAttributeInput_brandProfileId, &sGetBrandProfileAttributeInput_attributeName}}
-var mGetBrandProfileAttributeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBrandProfileAttributeOutput_attributeName, &sGetBrandProfileAttributeOutput_attributeType, &sGetBrandProfileAttributeOutput_attributeValue, &sGetBrandProfileAttributeOutput_description, &sGetBrandProfileAttributeOutput_category, &sGetBrandProfileAttributeOutput_mediaContentType, &sGetBrandProfileAttributeOutput_mediaSizeBytes, &sGetBrandProfileAttributeOutput_mediaDownloadUrl, &sGetBrandProfileAttributeOutput_createdAt, &sGetBrandProfileAttributeOutput_updatedAt}, Hash: &hGetBrandProfileAttributeOutput}
-var mGetBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBrandProfileInput_brandProfileId}}
-var mGetBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBrandProfileOutput_brandProfileId, &sGetBrandProfileOutput_brandProfileArn, &sGetBrandProfileOutput_brandProfileName, &sGetBrandProfileOutput_status, &sGetBrandProfileOutput_deletionProtectionEnabled, &sGetBrandProfileOutput_createdAt, &sGetBrandProfileOutput_updatedAt}}
-var mGetJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobInput_jobId}}
-var mJob = smithy.SchemaMembers{List: []*smithy.Schema{&sJob_jobId, &sJob_status, &sJob_operationType, &sJob_createdAt, &sJob_updatedAt, &sJob_brandProfileId, &sJob_errorCode, &sJob_errorMessage, &sJob_resources}, Hash: &hJob}
-var mGetNotifyCodeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotifyCodeConfigurationInput_notifyCodeConfigurationId}}
-var mGetNotifyCodeConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotifyCodeConfigurationOutput_notifyCodeConfiguration}}
-var mListBrandProfileAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBrandProfileAttributesInput_brandProfileId, &sListBrandProfileAttributesInput_nextToken, &sListBrandProfileAttributesInput_maxResults}}
-var mListBrandProfileAttributesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBrandProfileAttributesOutput_brandProfileAttributes, &sListBrandProfileAttributesOutput_nextToken}}
-var mListBrandProfilesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBrandProfilesInput_nextToken, &sListBrandProfilesInput_maxResults}}
-var mListBrandProfilesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBrandProfilesOutput_brandProfiles, &sListBrandProfilesOutput_nextToken}}
-var mListJobsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsInput_maxResults, &sListJobsInput_nextToken, &sListJobsInput_status, &sListJobsInput_brandProfileId, &sListJobsInput_operationType}}
-var mListJobsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsOutput_jobs, &sListJobsOutput_nextToken}}
-var mListNotifyCodeConfigurationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotifyCodeConfigurationsInput_maxResults, &sListNotifyCodeConfigurationsInput_nextToken}}
-var mListNotifyCodeConfigurationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotifyCodeConfigurationsOutput_notifyCodeConfigurations, &sListNotifyCodeConfigurationsOutput_nextToken}}
-var mListRegistrationsFromBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegistrationsFromBrandProfileInput_brandProfileId, &sListRegistrationsFromBrandProfileInput_maxResults, &sListRegistrationsFromBrandProfileInput_nextToken}}
-var mListRegistrationsFromBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegistrationsFromBrandProfileOutput_registrationAssociations, &sListRegistrationsFromBrandProfileOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mSendNotifyCodeVerificationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendNotifyCodeVerificationInput_channel, &sSendNotifyCodeVerificationInput_destinationIdentity, &sSendNotifyCodeVerificationInput_originationIdentity, &sSendNotifyCodeVerificationInput_notifyCodeConfiguration, &sSendNotifyCodeVerificationInput_overrideChannelParameters, &sSendNotifyCodeVerificationInput_overrideCodeConfigurationParameters, &sSendNotifyCodeVerificationInput_configurationSetName, &sSendNotifyCodeVerificationInput_context, &sSendNotifyCodeVerificationInput_referenceId}, Hash: &hSendNotifyCodeVerificationInput}
-var mSendNotifyCodeVerificationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendNotifyCodeVerificationOutput_verificationId, &sSendNotifyCodeVerificationOutput_messageId}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateBrandProfileAttributeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBrandProfileAttributeInput_brandProfileId, &sUpdateBrandProfileAttributeInput_attributeName, &sUpdateBrandProfileAttributeInput_attributeValue, &sUpdateBrandProfileAttributeInput_attachmentBody, &sUpdateBrandProfileAttributeInput_description, &sUpdateBrandProfileAttributeInput_category}}
-var mUpdateBrandProfileAttributeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBrandProfileAttributeOutput_attributeName, &sUpdateBrandProfileAttributeOutput_attributeType, &sUpdateBrandProfileAttributeOutput_attributeValue, &sUpdateBrandProfileAttributeOutput_description, &sUpdateBrandProfileAttributeOutput_category, &sUpdateBrandProfileAttributeOutput_mediaContentType, &sUpdateBrandProfileAttributeOutput_mediaSizeBytes, &sUpdateBrandProfileAttributeOutput_createdAt, &sUpdateBrandProfileAttributeOutput_updatedAt}, Hash: &hUpdateBrandProfileAttributeOutput}
-var mUpdateBrandProfileFromRegistrationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBrandProfileFromRegistrationInput_brandProfileId, &sUpdateBrandProfileFromRegistrationInput_registrationId, &sUpdateBrandProfileFromRegistrationInput_smartMatch, &sUpdateBrandProfileFromRegistrationInput_onAttributeConflict, &sUpdateBrandProfileFromRegistrationInput_clientToken}}
-var mUpdateBrandProfileFromRegistrationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBrandProfileFromRegistrationOutput_results}}
-var mUpdateBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBrandProfileInput_brandProfileId, &sUpdateBrandProfileInput_brandProfileName, &sUpdateBrandProfileInput_deletionProtectionEnabled}}
-var mUpdateBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBrandProfileOutput_brandProfileId, &sUpdateBrandProfileOutput_brandProfileArn, &sUpdateBrandProfileOutput_brandProfileName, &sUpdateBrandProfileOutput_status, &sUpdateBrandProfileOutput_deletionProtectionEnabled, &sUpdateBrandProfileOutput_createdAt, &sUpdateBrandProfileOutput_updatedAt}}
-var mUpdateNotifyCodeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId, &sUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName, &sUpdateNotifyCodeConfigurationInput_codeConfigurationParameters, &sUpdateNotifyCodeConfigurationInput_channelParameters, &sUpdateNotifyCodeConfigurationInput_deletionProtectionEnabled}}
-var mUpdateNotifyCodeConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration}}
-var mUpdateRegistrationsFromBrandProfileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRegistrationsFromBrandProfileInput_brandProfileId, &sUpdateRegistrationsFromBrandProfileInput_registrationIds, &sUpdateRegistrationsFromBrandProfileInput_smartMatch, &sUpdateRegistrationsFromBrandProfileInput_onAttributeConflict, &sUpdateRegistrationsFromBrandProfileInput_clientToken}}
-var mUpdateRegistrationsFromBrandProfileOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRegistrationsFromBrandProfileOutput_results}}
-var mValidateNotifyCodeVerificationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sValidateNotifyCodeVerificationInput_destinationIdentity, &sValidateNotifyCodeVerificationInput_referenceId, &sValidateNotifyCodeVerificationInput_code}}
-var mValidateNotifyCodeVerificationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sValidateNotifyCodeVerificationOutput_status}}
+var mrhKV = l(&seVOu)
+var mqvui = l(&sH5mH, &s8Tfl, &s2cTX, &sVQKG, &shDjz, &sM8iz)
+var msvPe = l(&sCrx1)
+var mxhqu = l(&s6qVp, &srtwA, &slVbN)
+var mesz6 = l(&sN6jo)
+var mpyVH = l(&stEhi, &snjPY, &soZq1, &sGEbr, &siGni, &sQuQ0)
+var msycs = l(&spJk7)
+var m4gsN = l(&slWuK, &sAUUQ, &sIaoR)
+var mEAvU = l(&skSWJ, &sV03m, &sYW9e, &s1QEG, &sexJm, &sVg25, &sEzI2)
+var mhkpI = l(&scc7e)
+var mT5DY = l(&s6mST, &sTX2g, &sfdwX, &sQyHh)
+var mHYKl = l(&sWW6l, &sTKxW, &sPUxZ, &sTLXE)
+var mLFV6 = l(&stGkt, &sAMRh, &smAl5)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mWcAG = l(&sV9sS, &sQxpY)
+var mJfke = l(&sF4Nq, &sg4dg)
+var mw1MU = l(&sFXmQ)
+var mmfvF = l(&stg2i, &s48qI, &sGXV3)
+var mmYQg = l(&sRNbI)
+var mTW3Z = l(&sO5LU, &sDF5A)
+var mfRHp = l(&sVdgm, &s3viV)
+var mHECk = l(&sGUPp)
+var muDlJ = l(&saTOs, &saLYO, &sVHJ7)
+var md2x4 = lh(&hd2x4, &s6Ev1, &s6ZDF, &spioC, &sQ4dQ, &shbxm, &sztlx, &s2brc, &sCqk5, &sqxLF)
+var m0nmi = l(&sGqzc)
+var mMCHD = l(&sU7oz, &s7HO2, &sLyOb)
+var m5iUD = l(&sAZmx, &sEQdM, &sEzRw, &s0NPl, &slKlT, &sz65y, &s39zY, &s6fxJ)
+var mg0bv = l(&sS5yX)
+var msgEP = l(&stP9K, &sPH4J)
+var mM66r = l(&s39e9, &s3w9n)
+var mAJN2 = l(&sGr4S, &s2uoE, &sTITS, &s2Deg)
+var mD0Kl = l(&sGgRT)
+var mKcXo = l(&smRjd)
+var mkCFx = l(&s63Cj)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m0a0b = l(&sqpX5)
+var mc8Ol = l(&sPmoZ, &syzjf, &s8atl, &svV9Z, &sfTdt)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mXhna = l(&sZZnz, &sGcVp)
+var mOkKV = l(&sJb8b)
+var mUUIF = l(&sgKTL, &sO500, &sUjoP, &sSxN9)
+var mKoVS = l(&s5riB, &sp9gv, &sG4ZV, &sGcG7)
+var mHHyI = l(&sH4CM, &s3u7e)
+var m0oDU = l(&ssgqu, &ssxur)
+var mAd4m = l(&svUtm, &seeXv)
+var miol4 = l(&sGeIs, &sdAQP, &scv1y, &sLcf5)
+var m03Ix = l(&s0GNb, &sOI9B)
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sOi8Z, &sfV2R)
+var min10 = l(&sfRly)
+var mcDHS = l(&siZo7, &sfSMz)
+var mxdbc = l(&sNO4U, &sW7K5)
+var m41eF = l(&s68iG, &sYxlx, &sbbpW, &sD42z)
+var m6so7 = l(&sjP32, &s57mP)
+var midaM = l(&smmMi, &sVEl8, &s6bGa)
+var mzAM6 = l(&sOBHZ)
+var mTw9B = l(&s5dui, &sWlCk, &seMoj, &sRKoC, &sCTXe)
+var mCCSL = l(&smdFF)
+var mEPI8 = l(&s6NBz, &sZpuV, &sahc8, &sHrzu)
+var me8gR = l(&s7lBb, &s63Fq, &sWCVP, &sFNXY, &sas3N, &snowf, &sSllQ, &sY6fd)
+var mC7ro = l(&sjxD8, &s6iSq, &sQDF9, &sgIVH, &sXwZR, &swr6H)
+var mO66e = l(&ssmKU)
+var m2qqK = l(&sqvmg, &soiga, &scNUL, &sXsHc)
+var mhnhS = l(&s97sW)
+var mSUmq = l(&so8tK, &s5otv)
+var mo2Wb = l(&s0bfW, &s6PP8)
+var mxkdp = l(&sW2Mp)
+var moOWV = l(&saD79, &sIR16)
+var mhDMC = l(&sSVQn)
+var m03Z3 = l(&sD0A1, &srEdE)
+var mVfDt = lh(&hVfDt, &sWk6l, &s5L3v, &sFBrE, &sS1Hu, &sMoKc, &sUxng, &sB0Lf, &sRuME, &sftFl, &s2uQv)
+var mei5U = l(&s8F0o)
+var mgupb = l(&s8Tr2, &sjWFK, &sw4aW, &s9Ykd, &sRigf, &sbYDu, &sQEdc)
+var mePw1 = l(&so1pj)
+var mLr36 = lh(&hLr36, &sjtgZ, &sNrF3, &s0pwQ, &stv9c, &sxCV3, &sHbVB, &srfuK, &srbvI, &suBFE)
+var mxUoe = l(&sfNX1)
+var m5QdX = l(&s1ed0)
+var m8ycg = l(&sytOf, &sC1XE, &sC54r)
+var meA75 = l(&sHdji, &sEPSr)
+var mLlH6 = l(&sdfWI, &ssf4V)
+var m0oZc = l(&shAsd, &sSumP)
+var m5E3k = l(&s3ymj, &snUB7, &skYjj, &sMj7W, &sKqFV)
+var mBTe2 = l(&sasUa, &s67PZ)
+var mQLVn = l(&sc8Ev, &sxcqf)
+var m4ZxO = l(&sJDpi, &sgpJP)
+var mom9R = l(&sjf4e, &s8Va8, &sJ9SI)
+var m0mo1 = l(&sLEI3, &stUKP)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mti7S = lh(&hti7S, &svDkR, &sHbvo, &svHJM, &sQISy, &s9r0u, &spOM3, &sT74w, &sDaW1, &siZY9)
+var mVvtP = l(&sjP8H, &sk8zu)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mFcAr = l(&sifPM, &sXu2N, &sn3ga, &sgvaN, &s01No, &smODn)
+var m38et = lh(&h38et, &sbgzp, &snij6, &sh4Op, &swHav, &sqO1Q, &sXx56, &sYt04, &seD7A, &sbmQS)
+var mQs4p = l(&s5e00, &sOnjj, &svRAu, &sErCB, &sK33T)
+var miBV1 = l(&spbIb)
+var mgw5x = l(&sRswI, &sjvmg, &shoJU)
+var m6Oht = l(&s0FjM, &szaxm, &s6zvn, &sl1yc, &s6aRs, &sMSEC, &smw7I)
+var mj9TF = l(&s8v26, &sdheI, &sx6TV, &sk9ml, &stMAM)
+var mABAx = l(&samQ1)
+var mySYc = l(&sJ74T, &swmWI, &slRho, &sYcTN, &s8qDM)
+var mSaoh = l(&sD9ED)
+var mOLto = l(&syn0a, &sqnOG, &sSdDy)
+var mxe1R = l(&sN4Wh)
 
-var hJobSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hd2x4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 4, 0, 0, 0, 0, 0, 5, 0, 6, 0, 1, 9, 0, 0, 0, 0, 0, 0, 0, 2, 7,
 	3, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetBrandProfileAttributeOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hVfDt = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 2, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 8, 0, 0, 7, 0, 0, 0, 0,
 	5, 0, 9, 0, 0, 4, 3, 10,
 }}
-var hJob = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hLr36 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 4, 0, 0, 0, 0, 0, 5, 0, 6, 0, 1, 9, 0, 0, 0, 0, 0, 0, 0, 2, 7,
 	3, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSendNotifyCodeVerificationInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hti7S = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	8, 0, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
 	7, 1, 5, 0, 0, 0, 2, 0,
 }}
-var hUpdateBrandProfileAttributeOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h38et = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 2, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0,
 	5, 0, 8, 0, 0, 4, 3, 9,
 }}
 
-var sCreateBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfile, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateBrandProfile})
-var sCreateBrandProfileAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileAttributes, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateBrandProfileAttributes})
-var sCreateBrandProfileFromRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileFromRegistration, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateBrandProfileFromRegistration})
-var sCreateNotifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotifyCodeConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateNotifyCodeConfiguration})
-var sCreateRegistrationsFromBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegistrationsFromBrandProfile, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateRegistrationsFromBrandProfile})
-var sDeleteBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBrandProfile, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBrandProfile})
-var sDeleteBrandProfileAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBrandProfileAttribute, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBrandProfileAttribute})
-var sDeleteNotifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotifyCodeConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNotifyCodeConfiguration})
-var sGetBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBrandProfile, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetBrandProfile})
-var sGetBrandProfileAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBrandProfileAttribute, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetBrandProfileAttribute})
-var sGetJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJob, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetJob})
-var sGetNotifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotifyCodeConfiguration, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetNotifyCodeConfiguration})
-var sListBrandProfileAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBrandProfileAttributes, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListBrandProfileAttributes})
-var sListBrandProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBrandProfiles, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListBrandProfiles})
-var sListJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobs, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListJobs})
-var sListNotifyCodeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotifyCodeConfigurations, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListNotifyCodeConfigurations})
-var sListRegistrationsFromBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegistrationsFromBrandProfile, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListRegistrationsFromBrandProfile})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSendNotifyCodeVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendNotifyCodeVerification, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eSendNotifyCodeVerification})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfile, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBrandProfile})
-var sUpdateBrandProfileAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileAttribute, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBrandProfileAttribute})
-var sUpdateBrandProfileFromRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileFromRegistration, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBrandProfileFromRegistration})
-var sUpdateNotifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotifyCodeConfiguration, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotifyCodeConfiguration})
-var sUpdateRegistrationsFromBrandProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegistrationsFromBrandProfile, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRegistrationsFromBrandProfile})
-var sValidateNotifyCodeVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateNotifyCodeVerification, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eValidateNotifyCodeVerification})
-var s_EndUserMessaging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndUserMessaging, Type: smithy.ShapeTypeService, Ext: &e_EndUserMessaging})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_AttachmentBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachmentBody, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &e_AttachmentBody})
-var s_BrandProfileAttributeCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeCategory, Type: smithy.ShapeTypeString, Ext: &e_BrandProfileAttributeCategory})
-var s_BrandProfileAttributeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeDescription, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_BrandProfileAttributeDescription})
-var sBrandProfileAttributeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrandProfileAttributeInput, Members: &mBrandProfileAttributeInput, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileAttributeInput})
-var sBrandProfileAttributeInput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeInput_attributeName})
-var sBrandProfileAttributeInput_attributeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeType", ID: &iBrandProfileAttributeType, Members: &mBrandProfileAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eBrandProfileAttributeInput_attributeType})
-var sBrandProfileAttributeInput_attributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeValue", ID: &i_BrandProfileAttributeValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeInput_attributeValue})
-var sBrandProfileAttributeInput_attachmentBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentBody", ID: &i_AttachmentBody, Traits: &t29, Type: smithy.ShapeTypeBlob, Ext: &eBrandProfileAttributeInput_attachmentBody})
-var sBrandProfileAttributeInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BrandProfileAttributeDescription, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeInput_description})
-var sBrandProfileAttributeInput_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_BrandProfileAttributeCategory, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeInput_category})
-var s_BrandProfileAttributeInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeInputList, Members: &m_BrandProfileAttributeInputList, Type: smithy.ShapeTypeList, Ext: &e_BrandProfileAttributeInputList})
-var s_BrandProfileAttributeInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBrandProfileAttributeInput, Members: &mBrandProfileAttributeInput, Type: smithy.ShapeTypeStructure, Ext: &e_BrandProfileAttributeInputList_member})
-var s_BrandProfileAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_BrandProfileAttributeName})
-var sBrandProfileAttributeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrandProfileAttributeOutput, Members: &mBrandProfileAttributeOutput, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileAttributeOutput})
-var sBrandProfileAttributeOutput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeOutput_attributeName})
-var sBrandProfileAttributeOutput_attributeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeType", ID: &iBrandProfileAttributeType, Members: &mBrandProfileAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eBrandProfileAttributeOutput_attributeType})
-var sBrandProfileAttributeOutput_mediaDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaDownloadUrl", ID: &i_MediaDownloadUrl, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeOutput_mediaDownloadUrl})
-var s_BrandProfileAttributeOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeOutputList, Members: &m_BrandProfileAttributeOutputList, Type: smithy.ShapeTypeList, Ext: &e_BrandProfileAttributeOutputList})
-var s_BrandProfileAttributeOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBrandProfileAttributeOutput, Members: &mBrandProfileAttributeOutput, Type: smithy.ShapeTypeStructure, Ext: &e_BrandProfileAttributeOutputList_member})
-var sBrandProfileAttributeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrandProfileAttributeSummary, Members: &mBrandProfileAttributeSummary, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileAttributeSummary})
-var sBrandProfileAttributeSummary_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeSummary_attributeName})
-var sBrandProfileAttributeSummary_attributeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeType", ID: &iBrandProfileAttributeType, Members: &mBrandProfileAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eBrandProfileAttributeSummary_attributeType})
-var sBrandProfileAttributeSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BrandProfileAttributeDescription, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeSummary_description})
-var sBrandProfileAttributeSummary_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_BrandProfileAttributeCategory, Type: smithy.ShapeTypeString, Ext: &eBrandProfileAttributeSummary_category})
-var sBrandProfileAttributeSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBrandProfileAttributeSummary_createdAt})
-var sBrandProfileAttributeSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBrandProfileAttributeSummary_updatedAt})
-var s_BrandProfileAttributeSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeSummaryList, Members: &m_BrandProfileAttributeSummaryList, Type: smithy.ShapeTypeList, Ext: &e_BrandProfileAttributeSummaryList})
-var s_BrandProfileAttributeSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBrandProfileAttributeSummary, Members: &mBrandProfileAttributeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BrandProfileAttributeSummaryList_member})
-var sBrandProfileAttributeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrandProfileAttributeType, Members: &mBrandProfileAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eBrandProfileAttributeType})
-var sBrandProfileAttributeType_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileAttributeType_TEXT})
-var sBrandProfileAttributeType_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileAttributeType_IMAGE})
-var sBrandProfileAttributeType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileAttributeType_DOCUMENT})
-var s_BrandProfileAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileAttributeValue, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_BrandProfileAttributeValue})
-var s_BrandProfileIdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_BrandProfileIdOrArn})
-var sBrandProfileInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrandProfileInfo, Members: &mBrandProfileInfo, Type: smithy.ShapeTypeStructure, Ext: &eBrandProfileInfo})
-var sBrandProfileInfo_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eBrandProfileInfo_brandProfileId})
-var sBrandProfileInfo_brandProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eBrandProfileInfo_brandProfileArn})
-var sBrandProfileInfo_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eBrandProfileInfo_brandProfileName})
-var sBrandProfileInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eBrandProfileInfo_status})
-var sBrandProfileInfo_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBrandProfileInfo_deletionProtectionEnabled})
-var sBrandProfileInfo_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBrandProfileInfo_createdAt})
-var sBrandProfileInfo_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBrandProfileInfo_updatedAt})
-var s_BrandProfileInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileInfoList, Members: &m_BrandProfileInfoList, Type: smithy.ShapeTypeList, Ext: &e_BrandProfileInfoList})
-var s_BrandProfileInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBrandProfileInfo, Members: &mBrandProfileInfo, Type: smithy.ShapeTypeStructure, Ext: &e_BrandProfileInfoList_member})
-var s_BrandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &e_BrandProfileName})
-var sChannelParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelParameters, Members: &mChannelParameters, Type: smithy.ShapeTypeStructure, Ext: &eChannelParameters})
-var sChannelParameters_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &iTextParameters, Members: &mTextParameters, Type: smithy.ShapeTypeStructure, Ext: &eChannelParameters_text})
-var sChannelParameters_voice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voice", ID: &iVoiceParameters, Members: &mVoiceParameters, Type: smithy.ShapeTypeStructure, Ext: &eChannelParameters_voice})
-var sChannelParameters_notify = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notify", ID: &iNotifyParameters, Members: &mNotifyParameters, Type: smithy.ShapeTypeStructure, Ext: &eChannelParameters_notify})
-var sChannelParameters_whatsApp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "whatsApp", ID: &iWhatsAppParameters, Members: &mWhatsAppParameters, Type: smithy.ShapeTypeStructure, Ext: &eChannelParameters_whatsApp})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCodeConfigurationParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeConfigurationParameters, Members: &mCodeConfigurationParameters, Type: smithy.ShapeTypeStructure, Ext: &eCodeConfigurationParameters})
-var sCodeConfigurationParameters_codeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeType", ID: &iCodeType, Members: &mCodeType, Type: smithy.ShapeTypeEnum, Ext: &eCodeConfigurationParameters_codeType})
-var sCodeConfigurationParameters_codeLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeLength", ID: &i_CodeLength, Type: smithy.ShapeTypeInteger, Ext: &eCodeConfigurationParameters_codeLength})
-var sCodeConfigurationParameters_validityPeriodMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validityPeriodMinutes", ID: &i_ValidityPeriodMinutes, Type: smithy.ShapeTypeInteger, Ext: &eCodeConfigurationParameters_validityPeriodMinutes})
-var sCodeConfigurationParameters_maxAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxAttempts", ID: &i_MaxVerificationAttempts, Type: smithy.ShapeTypeInteger, Ext: &eCodeConfigurationParameters_maxAttempts})
-var s_CodeLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeLength, Type: smithy.ShapeTypeInteger, Ext: &e_CodeLength})
-var sCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeType, Members: &mCodeType, Type: smithy.ShapeTypeEnum, Ext: &eCodeType})
-var sCodeType_NUMERIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMERIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodeType_NUMERIC})
-var sCodeType_ALPHA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALPHA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodeType_ALPHA})
-var sCodeType_ALPHANUMERIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALPHANUMERIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCodeType_ALPHANUMERIC})
-var s_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationSetName})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_ContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextKey, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_ContextKey})
-var s_ContextMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextMap, Members: &m_ContextMap, Type: smithy.ShapeTypeMap, Ext: &e_ContextMap})
-var s_ContextMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ContextKey, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_ContextMap_key})
-var s_ContextMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ContextValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_ContextMap_value})
-var s_ContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextValue, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_ContextValue})
-var s_DestinationCountryParameterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationCountryParameterKey, Type: smithy.ShapeTypeString, Ext: &e_DestinationCountryParameterKey})
-var s_DestinationCountryParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationCountryParameters, Members: &m_DestinationCountryParameters, Type: smithy.ShapeTypeMap, Ext: &e_DestinationCountryParameters})
-var s_DestinationCountryParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DestinationCountryParameterKey, Type: smithy.ShapeTypeString, Ext: &e_DestinationCountryParameters_key})
-var s_DestinationCountryParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DestinationCountryParameterValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_DestinationCountryParameters_value})
-var s_DestinationCountryParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationCountryParameterValue, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_DestinationCountryParameterValue})
-var s_DestinationIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationIdentity, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_DestinationIdentity})
-var s_InlineTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InlineTemplateBody, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_InlineTemplateBody})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_JobErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &e_JobErrorCode})
-var s_JobErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_JobErrorMessage})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobOperationType, Type: smithy.ShapeTypeString, Ext: &e_JobOperationType})
-var sJobResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobResource, Members: &mJobResource, Type: smithy.ShapeTypeStructure, Ext: &eJobResource})
-var sJobResource_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iJobResourceType, Members: &mJobResourceType, Type: smithy.ShapeTypeEnum, Ext: &eJobResource_resourceType})
-var sJobResource_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_JobResourceId, Type: smithy.ShapeTypeString, Ext: &eJobResource_resourceId})
-var sJobResource_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eJobResource_resourceArn})
-var s_JobResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobResourceId, Type: smithy.ShapeTypeString, Ext: &e_JobResourceId})
-var s_JobResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_JobResourceIdentifier})
-var s_JobResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobResourceList, Members: &m_JobResourceList, Type: smithy.ShapeTypeList, Ext: &e_JobResourceList})
-var s_JobResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobResource, Members: &mJobResource, Type: smithy.ShapeTypeStructure, Ext: &e_JobResourceList_member})
-var sJobResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobResourceType, Members: &mJobResourceType, Type: smithy.ShapeTypeEnum, Ext: &eJobResourceType})
-var sJobResourceType_REGISTRATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTRATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobResourceType_REGISTRATION})
-var sJobResourceType_BRAND_PROFILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRAND_PROFILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobResourceType_BRAND_PROFILE})
-var sJobResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobResult, Members: &mJobResult, Type: smithy.ShapeTypeStructure, Ext: &eJobResult})
-var sJobResult_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eJobResult_jobId})
-var sJobResult_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_JobResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eJobResult_resourceIdentifier})
-var s_JobResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobResults, Members: &m_JobResults, Type: smithy.ShapeTypeList, Ext: &e_JobResults})
-var s_JobResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobResult, Members: &mJobResult, Type: smithy.ShapeTypeStructure, Ext: &e_JobResults_member})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUCCESS})
-var sJobStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_PROCESSING})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var sJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eJobSummary})
-var sJobSummary_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eJobSummary_jobId})
-var sJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobSummary_status})
-var sJobSummary_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &i_JobOperationType, Type: smithy.ShapeTypeString, Ext: &eJobSummary_operationType})
-var sJobSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_createdAt})
-var sJobSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_updatedAt})
-var sJobSummary_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eJobSummary_brandProfileId})
-var sJobSummary_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &eJobSummary_errorCode})
-var sJobSummary_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_JobErrorMessage, Type: smithy.ShapeTypeString, Ext: &eJobSummary_errorMessage})
-var sJobSummary_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_JobResourceList, Members: &m_JobResourceList, Type: smithy.ShapeTypeList, Ext: &eJobSummary_resources})
-var s_JobSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobSummaryList, Members: &m_JobSummaryList, Type: smithy.ShapeTypeList, Ext: &e_JobSummaryList})
-var s_JobSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_JobSummaryList_member})
-var s_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageCode, Type: smithy.ShapeTypeString, Ext: &e_LanguageCode})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxVerificationAttempts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxVerificationAttempts, Type: smithy.ShapeTypeInteger, Ext: &e_MaxVerificationAttempts})
-var s_MediaDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaDownloadUrl, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_MediaDownloadUrl})
-var s_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageId, Type: smithy.ShapeTypeString, Ext: &e_MessageId})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotifyChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyChannel, Members: &mNotifyChannel, Type: smithy.ShapeTypeEnum, Ext: &eNotifyChannel})
-var sNotifyChannel_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotifyChannel_TEXT})
-var sNotifyChannel_VOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotifyChannel_VOICE})
-var sNotifyChannel_WHATSAPP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WHATSAPP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotifyChannel_WHATSAPP})
-var sNotifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyCodeConfiguration, Members: &mNotifyCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotifyCodeConfiguration})
-var sNotifyCodeConfiguration_notifyCodeConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationId", ID: &i_NotifyCodeConfigurationId, Type: smithy.ShapeTypeString, Ext: &eNotifyCodeConfiguration_notifyCodeConfigurationId})
-var sNotifyCodeConfiguration_notifyCodeConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eNotifyCodeConfiguration_notifyCodeConfigurationArn})
-var sNotifyCodeConfiguration_notifyCodeConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationName", ID: &i_NotifyCodeConfigurationName, Type: smithy.ShapeTypeString, Ext: &eNotifyCodeConfiguration_notifyCodeConfigurationName})
-var sNotifyCodeConfiguration_codeConfigurationParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeConfigurationParameters", ID: &iCodeConfigurationParameters, Members: &mCodeConfigurationParameters, Type: smithy.ShapeTypeStructure, Ext: &eNotifyCodeConfiguration_codeConfigurationParameters})
-var sNotifyCodeConfiguration_channelParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelParameters", ID: &iChannelParameters, Members: &mChannelParameters, Type: smithy.ShapeTypeStructure, Ext: &eNotifyCodeConfiguration_channelParameters})
-var sNotifyCodeConfiguration_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eNotifyCodeConfiguration_deletionProtectionEnabled})
-var sNotifyCodeConfiguration_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eNotifyCodeConfiguration_createdAt})
-var sNotifyCodeConfiguration_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eNotifyCodeConfiguration_updatedAt})
-var s_NotifyCodeConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotifyCodeConfigurationId, Type: smithy.ShapeTypeString, Ext: &e_NotifyCodeConfigurationId})
-var s_NotifyCodeConfigurationIdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotifyCodeConfigurationIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_NotifyCodeConfigurationIdOrArn})
-var s_NotifyCodeConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotifyCodeConfigurationList, Members: &m_NotifyCodeConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_NotifyCodeConfigurationList})
-var s_NotifyCodeConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotifyCodeConfiguration, Members: &mNotifyCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_NotifyCodeConfigurationList_member})
-var s_NotifyCodeConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotifyCodeConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_NotifyCodeConfigurationName})
-var sNotifyParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyParameters, Members: &mNotifyParameters, Type: smithy.ShapeTypeStructure, Ext: &eNotifyParameters})
-var sNotifyParameters_notifyTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyTemplateId", ID: &i_NotifyTemplateId, Type: smithy.ShapeTypeString, Ext: &eNotifyParameters_notifyTemplateId})
-var sNotifyParameters_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_VoiceId, Type: smithy.ShapeTypeString, Ext: &eNotifyParameters_voiceId})
-var s_NotifyTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotifyTemplateId, Type: smithy.ShapeTypeString, Ext: &e_NotifyTemplateId})
-var sOnAttributeConflict = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOnAttributeConflict, Members: &mOnAttributeConflict, Type: smithy.ShapeTypeEnum, Ext: &eOnAttributeConflict})
-var sOnAttributeConflict_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOnAttributeConflict_REPLACE})
-var sOnAttributeConflict_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOnAttributeConflict_PRESERVE})
-var s_OriginationIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginationIdentity, Type: smithy.ShapeTypeString, Ext: &e_OriginationIdentity})
-var s_ReferenceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReferenceId, Type: smithy.ShapeTypeString, Ext: &e_ReferenceId})
-var sRegistrationAssociationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistrationAssociationSummary, Members: &mRegistrationAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationAssociationSummary})
-var sRegistrationAssociationSummary_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &eRegistrationAssociationSummary_registrationId})
-var sRegistrationAssociationSummary_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &i_RegistrationType, Type: smithy.ShapeTypeString, Ext: &eRegistrationAssociationSummary_registrationType})
-var sRegistrationAssociationSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRegistrationAssociationSummary_createdAt})
-var sRegistrationAssociationSummary_smartMatchUsed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "smartMatchUsed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRegistrationAssociationSummary_smartMatchUsed})
-var s_RegistrationAssociationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationAssociationSummaryList, Members: &m_RegistrationAssociationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RegistrationAssociationSummaryList})
-var s_RegistrationAssociationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegistrationAssociationSummary, Members: &mRegistrationAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RegistrationAssociationSummaryList_member})
-var s_RegistrationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &e_RegistrationId})
-var s_RegistrationIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationIdList, Members: &m_RegistrationIdList, Type: smithy.ShapeTypeList, Ext: &e_RegistrationIdList})
-var s_RegistrationIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegistrationIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_RegistrationIdList_member})
-var s_RegistrationIdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_RegistrationIdOrArn})
-var s_RegistrationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationType, Type: smithy.ShapeTypeString, Ext: &e_RegistrationType})
-var s_RegistrationTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationTypeList, Members: &m_RegistrationTypeList, Type: smithy.ShapeTypeList, Ext: &e_RegistrationTypeList})
-var s_RegistrationTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegistrationType, Type: smithy.ShapeTypeString, Ext: &e_RegistrationTypeList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_ACTIVE})
-var sStatus_BLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_BLOCKED})
-var sStatus_PAUSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PAUSED})
-var sStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CANCELLED})
-var sStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_FAILED})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTextParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextParameters, Members: &mTextParameters, Type: smithy.ShapeTypeStructure, Ext: &eTextParameters})
-var sTextParameters_inlineTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inlineTemplateBody", ID: &i_InlineTemplateBody, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eTextParameters_inlineTemplateBody})
-var sTextParameters_destinationCountryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationCountryParameters", ID: &i_DestinationCountryParameters, Members: &m_DestinationCountryParameters, Type: smithy.ShapeTypeMap, Ext: &eTextParameters_destinationCountryParameters})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sUpdateChannelParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelParameters, Members: &mUpdateChannelParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelParameters})
-var sUpdateChannelParameters_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &iUpdateTextParameters, Members: &mUpdateTextParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelParameters_text})
-var sUpdateChannelParameters_voice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voice", ID: &iUpdateVoiceParameters, Members: &mUpdateVoiceParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelParameters_voice})
-var sUpdateChannelParameters_notify = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notify", ID: &iUpdateNotifyParameters, Members: &mUpdateNotifyParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelParameters_notify})
-var sUpdateChannelParameters_whatsApp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "whatsApp", ID: &iUpdateWhatsAppParameters, Members: &mUpdateWhatsAppParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelParameters_whatsApp})
-var sUpdateCodeConfigurationParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCodeConfigurationParameters, Members: &mUpdateCodeConfigurationParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCodeConfigurationParameters})
-var sUpdateCodeConfigurationParameters_codeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeType", ID: &iCodeType, Members: &mCodeType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCodeConfigurationParameters_codeType})
-var sUpdateCodeConfigurationParameters_codeLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeLength", ID: &i_CodeLength, Type: smithy.ShapeTypeInteger, Ext: &eUpdateCodeConfigurationParameters_codeLength})
-var sUpdateCodeConfigurationParameters_validityPeriodMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validityPeriodMinutes", ID: &i_ValidityPeriodMinutes, Type: smithy.ShapeTypeInteger, Ext: &eUpdateCodeConfigurationParameters_validityPeriodMinutes})
-var sUpdateCodeConfigurationParameters_maxAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxAttempts", ID: &i_MaxVerificationAttempts, Type: smithy.ShapeTypeInteger, Ext: &eUpdateCodeConfigurationParameters_maxAttempts})
-var s_UpdateDestinationCountryParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateDestinationCountryParameters, Members: &m_UpdateDestinationCountryParameters, Type: smithy.ShapeTypeMap, Ext: &e_UpdateDestinationCountryParameters})
-var s_UpdateDestinationCountryParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DestinationCountryParameterKey, Type: smithy.ShapeTypeString, Ext: &e_UpdateDestinationCountryParameters_key})
-var s_UpdateDestinationCountryParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DestinationCountryParameterValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_UpdateDestinationCountryParameters_value})
-var s_UpdateInlineTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateInlineTemplateBody, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_UpdateInlineTemplateBody})
-var s_UpdateLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateLanguageCode, Type: smithy.ShapeTypeString, Ext: &e_UpdateLanguageCode})
-var sUpdateNotifyParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotifyParameters, Members: &mUpdateNotifyParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotifyParameters})
-var sUpdateNotifyParameters_notifyTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyTemplateId", ID: &i_UpdateNotifyTemplateId, Type: smithy.ShapeTypeString, Ext: &eUpdateNotifyParameters_notifyTemplateId})
-var sUpdateNotifyParameters_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_UpdateVoiceId, Type: smithy.ShapeTypeString, Ext: &eUpdateNotifyParameters_voiceId})
-var s_UpdateNotifyTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateNotifyTemplateId, Type: smithy.ShapeTypeString, Ext: &e_UpdateNotifyTemplateId})
-var sUpdateTextParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTextParameters, Members: &mUpdateTextParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTextParameters})
-var sUpdateTextParameters_inlineTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inlineTemplateBody", ID: &i_UpdateInlineTemplateBody, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateTextParameters_inlineTemplateBody})
-var sUpdateTextParameters_destinationCountryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationCountryParameters", ID: &i_UpdateDestinationCountryParameters, Members: &m_UpdateDestinationCountryParameters, Type: smithy.ShapeTypeMap, Ext: &eUpdateTextParameters_destinationCountryParameters})
-var s_UpdateVoiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateVoiceId, Type: smithy.ShapeTypeString, Ext: &e_UpdateVoiceId})
-var sUpdateVoiceParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceParameters, Members: &mUpdateVoiceParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceParameters})
-var sUpdateVoiceParameters_inlineTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inlineTemplateBody", ID: &i_UpdateInlineTemplateBody, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceParameters_inlineTemplateBody})
-var sUpdateVoiceParameters_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &i_UpdateLanguageCode, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceParameters_languageCode})
-var sUpdateVoiceParameters_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_UpdateVoiceId, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceParameters_voiceId})
-var sUpdateVoiceParameters_voiceMessageBodyTextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceMessageBodyTextType", ID: &iVoiceMessageBodyTextType, Members: &mVoiceMessageBodyTextType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateVoiceParameters_voiceMessageBodyTextType})
-var sUpdateWhatsAppParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppParameters, Members: &mUpdateWhatsAppParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppParameters})
-var sUpdateWhatsAppParameters_whatsAppTemplateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "whatsAppTemplateName", ID: &i_UpdateWhatsAppTemplateName, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppParameters_whatsAppTemplateName})
-var sUpdateWhatsAppParameters_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &i_UpdateLanguageCode, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppParameters_languageCode})
-var s_UpdateWhatsAppTemplateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateWhatsAppTemplateName, Type: smithy.ShapeTypeString, Ext: &e_UpdateWhatsAppTemplateName})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_path})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidityPeriodMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidityPeriodMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_ValidityPeriodMinutes})
-var s_VerificationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VerificationCode, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &e_VerificationCode})
-var s_VerificationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VerificationId, Type: smithy.ShapeTypeString, Ext: &e_VerificationId})
-var sVerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerificationStatus, Members: &mVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eVerificationStatus})
-var sVerificationStatus_VALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVerificationStatus_VALID})
-var sVerificationStatus_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVerificationStatus_INVALID})
-var s_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceId, Type: smithy.ShapeTypeString, Ext: &e_VoiceId})
-var sVoiceMessageBodyTextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceMessageBodyTextType, Members: &mVoiceMessageBodyTextType, Type: smithy.ShapeTypeEnum, Ext: &eVoiceMessageBodyTextType})
-var sVoiceMessageBodyTextType_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceMessageBodyTextType_TEXT})
-var sVoiceMessageBodyTextType_SSML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceMessageBodyTextType_SSML})
-var sVoiceParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceParameters, Members: &mVoiceParameters, Type: smithy.ShapeTypeStructure, Ext: &eVoiceParameters})
-var sVoiceParameters_inlineTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inlineTemplateBody", ID: &i_InlineTemplateBody, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eVoiceParameters_inlineTemplateBody})
-var sVoiceParameters_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &i_LanguageCode, Type: smithy.ShapeTypeString, Ext: &eVoiceParameters_languageCode})
-var sVoiceParameters_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_VoiceId, Type: smithy.ShapeTypeString, Ext: &eVoiceParameters_voiceId})
-var sVoiceParameters_voiceMessageBodyTextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceMessageBodyTextType", ID: &iVoiceMessageBodyTextType, Members: &mVoiceMessageBodyTextType, Type: smithy.ShapeTypeEnum, Ext: &eVoiceParameters_voiceMessageBodyTextType})
-var sWhatsAppParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppParameters, Members: &mWhatsAppParameters, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppParameters})
-var sWhatsAppParameters_whatsAppTemplateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "whatsAppTemplateName", ID: &i_WhatsAppTemplateName, Type: smithy.ShapeTypeString, Ext: &eWhatsAppParameters_whatsAppTemplateName})
-var sWhatsAppParameters_languageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageCode", ID: &i_LanguageCode, Type: smithy.ShapeTypeString, Ext: &eWhatsAppParameters_languageCode})
-var s_WhatsAppTemplateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppTemplateName, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppTemplateName})
-var sCreateBrandProfileAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileAttributesInput, Members: &mCreateBrandProfileAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBrandProfileAttributesInput})
-var sCreateBrandProfileAttributesInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileAttributesInput_brandProfileId})
-var sCreateBrandProfileAttributesInput_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_BrandProfileAttributeInputList, Members: &m_BrandProfileAttributeInputList, Type: smithy.ShapeTypeList, Ext: &eCreateBrandProfileAttributesInput_attributes})
-var sCreateBrandProfileAttributesInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileAttributesInput_clientToken})
-var sCreateBrandProfileAttributesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileAttributesOutput, Members: &mCreateBrandProfileAttributesOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBrandProfileAttributesOutput})
-var sCreateBrandProfileAttributesOutput_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_BrandProfileAttributeOutputList, Members: &m_BrandProfileAttributeOutputList, Type: smithy.ShapeTypeList, Ext: &eCreateBrandProfileAttributesOutput_attributes})
-var sCreateBrandProfileFromRegistrationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileFromRegistrationInput, Members: &mCreateBrandProfileFromRegistrationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBrandProfileFromRegistrationInput})
-var sCreateBrandProfileFromRegistrationInput_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationIdOrArn, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileFromRegistrationInput_registrationId})
-var sCreateBrandProfileFromRegistrationInput_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileFromRegistrationInput_brandProfileName})
-var sCreateBrandProfileFromRegistrationInput_smartMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "smartMatch", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBrandProfileFromRegistrationInput_smartMatch})
-var sCreateBrandProfileFromRegistrationInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateBrandProfileFromRegistrationInput_tags})
-var sCreateBrandProfileFromRegistrationInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileFromRegistrationInput_clientToken})
-var sCreateBrandProfileFromRegistrationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileFromRegistrationOutput, Members: &mCreateBrandProfileFromRegistrationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBrandProfileFromRegistrationOutput})
-var sCreateBrandProfileFromRegistrationOutput_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_JobResults, Members: &m_JobResults, Type: smithy.ShapeTypeList, Ext: &eCreateBrandProfileFromRegistrationOutput_results})
-var sCreateBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileInput, Members: &mCreateBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBrandProfileInput})
-var sCreateBrandProfileInput_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileInput_brandProfileName})
-var sCreateBrandProfileInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileInput_clientToken})
-var sCreateBrandProfileInput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBrandProfileInput_deletionProtectionEnabled})
-var sCreateBrandProfileInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateBrandProfileInput_tags})
-var sCreateBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBrandProfileOutput, Members: &mCreateBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBrandProfileOutput})
-var sCreateBrandProfileOutput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileOutput_brandProfileId})
-var sCreateBrandProfileOutput_brandProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileOutput_brandProfileArn})
-var sCreateBrandProfileOutput_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateBrandProfileOutput_brandProfileName})
-var sCreateBrandProfileOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateBrandProfileOutput_status})
-var sCreateBrandProfileOutput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBrandProfileOutput_deletionProtectionEnabled})
-var sCreateBrandProfileOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateBrandProfileOutput_createdAt})
-var sCreateBrandProfileOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateBrandProfileOutput_updatedAt})
-var sCreateBrandProfileOutput_attributesCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributesCreated", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateBrandProfileOutput_attributesCreated})
-var sCreateNotifyCodeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotifyCodeConfigurationInput, Members: &mCreateNotifyCodeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotifyCodeConfigurationInput})
-var sCreateNotifyCodeConfigurationInput_notifyCodeConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationName", ID: &i_NotifyCodeConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateNotifyCodeConfigurationInput_notifyCodeConfigurationName})
-var sCreateNotifyCodeConfigurationInput_codeConfigurationParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeConfigurationParameters", ID: &iCodeConfigurationParameters, Members: &mCodeConfigurationParameters, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotifyCodeConfigurationInput_codeConfigurationParameters})
-var sCreateNotifyCodeConfigurationInput_channelParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelParameters", ID: &iChannelParameters, Members: &mChannelParameters, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotifyCodeConfigurationInput_channelParameters})
-var sCreateNotifyCodeConfigurationInput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateNotifyCodeConfigurationInput_deletionProtectionEnabled})
-var sCreateNotifyCodeConfigurationInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateNotifyCodeConfigurationInput_clientToken})
-var sCreateNotifyCodeConfigurationInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateNotifyCodeConfigurationInput_tags})
-var sCreateNotifyCodeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotifyCodeConfigurationOutput, Members: &mCreateNotifyCodeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotifyCodeConfigurationOutput})
-var sCreateNotifyCodeConfigurationOutput_notifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfiguration", ID: &iNotifyCodeConfiguration, Members: &mNotifyCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotifyCodeConfigurationOutput_notifyCodeConfiguration})
-var sCreateRegistrationsFromBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegistrationsFromBrandProfileInput, Members: &mCreateRegistrationsFromBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegistrationsFromBrandProfileInput})
-var sCreateRegistrationsFromBrandProfileInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateRegistrationsFromBrandProfileInput_brandProfileId})
-var sCreateRegistrationsFromBrandProfileInput_registrationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationTypes", ID: &i_RegistrationTypeList, Members: &m_RegistrationTypeList, Type: smithy.ShapeTypeList, Ext: &eCreateRegistrationsFromBrandProfileInput_registrationTypes})
-var sCreateRegistrationsFromBrandProfileInput_smartMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "smartMatch", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRegistrationsFromBrandProfileInput_smartMatch})
-var sCreateRegistrationsFromBrandProfileInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateRegistrationsFromBrandProfileInput_clientToken})
-var sCreateRegistrationsFromBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRegistrationsFromBrandProfileOutput, Members: &mCreateRegistrationsFromBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRegistrationsFromBrandProfileOutput})
-var sCreateRegistrationsFromBrandProfileOutput_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_JobResults, Members: &m_JobResults, Type: smithy.ShapeTypeList, Ext: &eCreateRegistrationsFromBrandProfileOutput_results})
-var sDeleteBrandProfileAttributeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBrandProfileAttributeInput, Members: &mDeleteBrandProfileAttributeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBrandProfileAttributeInput})
-var sDeleteBrandProfileAttributeInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileAttributeInput_brandProfileId})
-var sDeleteBrandProfileAttributeInput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileAttributeInput_attributeName})
-var sDeleteBrandProfileAttributeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBrandProfileAttributeOutput, Members: &mDeleteBrandProfileAttributeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBrandProfileAttributeOutput})
-var sDeleteBrandProfileAttributeOutput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileAttributeOutput_brandProfileId})
-var sDeleteBrandProfileAttributeOutput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileAttributeOutput_attributeName})
-var sDeleteBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBrandProfileInput, Members: &mDeleteBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBrandProfileInput})
-var sDeleteBrandProfileInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileInput_brandProfileId})
-var sDeleteBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBrandProfileOutput, Members: &mDeleteBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBrandProfileOutput})
-var sDeleteBrandProfileOutput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileOutput_brandProfileId})
-var sDeleteBrandProfileOutput_brandProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteBrandProfileOutput_brandProfileArn})
-var sDeleteNotifyCodeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotifyCodeConfigurationInput, Members: &mDeleteNotifyCodeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotifyCodeConfigurationInput})
-var sDeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationId", ID: &i_NotifyCodeConfigurationIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId})
-var sDeleteNotifyCodeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotifyCodeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotifyCodeConfigurationOutput})
-var sGetBrandProfileAttributeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBrandProfileAttributeInput, Members: &mGetBrandProfileAttributeInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBrandProfileAttributeInput})
-var sGetBrandProfileAttributeInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeInput_brandProfileId})
-var sGetBrandProfileAttributeInput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeInput_attributeName})
-var sGetBrandProfileAttributeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBrandProfileAttributeOutput, Members: &mGetBrandProfileAttributeOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBrandProfileAttributeOutput})
-var sGetBrandProfileAttributeOutput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeOutput_attributeName})
-var sGetBrandProfileAttributeOutput_attributeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeType", ID: &iBrandProfileAttributeType, Members: &mBrandProfileAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eGetBrandProfileAttributeOutput_attributeType})
-var sGetBrandProfileAttributeOutput_attributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeValue", ID: &i_BrandProfileAttributeValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeOutput_attributeValue})
-var sGetBrandProfileAttributeOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BrandProfileAttributeDescription, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeOutput_description})
-var sGetBrandProfileAttributeOutput_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_BrandProfileAttributeCategory, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeOutput_category})
-var sGetBrandProfileAttributeOutput_mediaContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaContentType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeOutput_mediaContentType})
-var sGetBrandProfileAttributeOutput_mediaSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaSizeBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetBrandProfileAttributeOutput_mediaSizeBytes})
-var sGetBrandProfileAttributeOutput_mediaDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaDownloadUrl", ID: &i_MediaDownloadUrl, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileAttributeOutput_mediaDownloadUrl})
-var sGetBrandProfileAttributeOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBrandProfileAttributeOutput_createdAt})
-var sGetBrandProfileAttributeOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBrandProfileAttributeOutput_updatedAt})
-var sGetBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBrandProfileInput, Members: &mGetBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBrandProfileInput})
-var sGetBrandProfileInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileInput_brandProfileId})
-var sGetBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBrandProfileOutput, Members: &mGetBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBrandProfileOutput})
-var sGetBrandProfileOutput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileOutput_brandProfileId})
-var sGetBrandProfileOutput_brandProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileOutput_brandProfileArn})
-var sGetBrandProfileOutput_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eGetBrandProfileOutput_brandProfileName})
-var sGetBrandProfileOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBrandProfileOutput_status})
-var sGetBrandProfileOutput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetBrandProfileOutput_deletionProtectionEnabled})
-var sGetBrandProfileOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBrandProfileOutput_createdAt})
-var sGetBrandProfileOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBrandProfileOutput_updatedAt})
-var sGetJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobInput, Members: &mGetJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetJobInput})
-var sGetJobInput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetJobInput_jobId})
-var sJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eJob})
-var sJob_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eJob_jobId})
-var sJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJob_status})
-var sJob_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &i_JobOperationType, Type: smithy.ShapeTypeString, Ext: &eJob_operationType})
-var sJob_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJob_createdAt})
-var sJob_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJob_updatedAt})
-var sJob_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eJob_brandProfileId})
-var sJob_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &eJob_errorCode})
-var sJob_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_JobErrorMessage, Type: smithy.ShapeTypeString, Ext: &eJob_errorMessage})
-var sJob_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_JobResourceList, Members: &m_JobResourceList, Type: smithy.ShapeTypeList, Ext: &eJob_resources})
-var sGetNotifyCodeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotifyCodeConfigurationInput, Members: &mGetNotifyCodeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetNotifyCodeConfigurationInput})
-var sGetNotifyCodeConfigurationInput_notifyCodeConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationId", ID: &i_NotifyCodeConfigurationIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetNotifyCodeConfigurationInput_notifyCodeConfigurationId})
-var sGetNotifyCodeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotifyCodeConfigurationOutput, Members: &mGetNotifyCodeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetNotifyCodeConfigurationOutput})
-var sGetNotifyCodeConfigurationOutput_notifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfiguration", ID: &iNotifyCodeConfiguration, Members: &mNotifyCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetNotifyCodeConfigurationOutput_notifyCodeConfiguration})
-var sListBrandProfileAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBrandProfileAttributesInput, Members: &mListBrandProfileAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eListBrandProfileAttributesInput})
-var sListBrandProfileAttributesInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListBrandProfileAttributesInput_brandProfileId})
-var sListBrandProfileAttributesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListBrandProfileAttributesInput_nextToken})
-var sListBrandProfileAttributesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListBrandProfileAttributesInput_maxResults})
-var sListBrandProfileAttributesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBrandProfileAttributesOutput, Members: &mListBrandProfileAttributesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBrandProfileAttributesOutput})
-var sListBrandProfileAttributesOutput_brandProfileAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileAttributes", ID: &i_BrandProfileAttributeSummaryList, Members: &m_BrandProfileAttributeSummaryList, Type: smithy.ShapeTypeList, Ext: &eListBrandProfileAttributesOutput_brandProfileAttributes})
-var sListBrandProfileAttributesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBrandProfileAttributesOutput_nextToken})
-var sListBrandProfilesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBrandProfilesInput, Members: &mListBrandProfilesInput, Type: smithy.ShapeTypeStructure, Ext: &eListBrandProfilesInput})
-var sListBrandProfilesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListBrandProfilesInput_nextToken})
-var sListBrandProfilesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListBrandProfilesInput_maxResults})
-var sListBrandProfilesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBrandProfilesOutput, Members: &mListBrandProfilesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBrandProfilesOutput})
-var sListBrandProfilesOutput_brandProfiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfiles", ID: &i_BrandProfileInfoList, Members: &m_BrandProfileInfoList, Type: smithy.ShapeTypeList, Ext: &eListBrandProfilesOutput_brandProfiles})
-var sListBrandProfilesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBrandProfilesOutput_nextToken})
-var sListJobsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsInput, Members: &mListJobsInput, Type: smithy.ShapeTypeStructure, Ext: &eListJobsInput})
-var sListJobsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListJobsInput_maxResults})
-var sListJobsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_nextToken})
-var sListJobsInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Traits: &t40, Type: smithy.ShapeTypeEnum, Ext: &eListJobsInput_status})
-var sListJobsInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_brandProfileId})
-var sListJobsInput_operationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationType", ID: &i_JobOperationType, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_operationType})
-var sListJobsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsOutput, Members: &mListJobsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListJobsOutput})
-var sListJobsOutput_jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobs", ID: &i_JobSummaryList, Members: &m_JobSummaryList, Type: smithy.ShapeTypeList, Ext: &eListJobsOutput_jobs})
-var sListJobsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListJobsOutput_nextToken})
-var sListNotifyCodeConfigurationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotifyCodeConfigurationsInput, Members: &mListNotifyCodeConfigurationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListNotifyCodeConfigurationsInput})
-var sListNotifyCodeConfigurationsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListNotifyCodeConfigurationsInput_maxResults})
-var sListNotifyCodeConfigurationsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListNotifyCodeConfigurationsInput_nextToken})
-var sListNotifyCodeConfigurationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotifyCodeConfigurationsOutput, Members: &mListNotifyCodeConfigurationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListNotifyCodeConfigurationsOutput})
-var sListNotifyCodeConfigurationsOutput_notifyCodeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurations", ID: &i_NotifyCodeConfigurationList, Members: &m_NotifyCodeConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListNotifyCodeConfigurationsOutput_notifyCodeConfigurations})
-var sListNotifyCodeConfigurationsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotifyCodeConfigurationsOutput_nextToken})
-var sListRegistrationsFromBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegistrationsFromBrandProfileInput, Members: &mListRegistrationsFromBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eListRegistrationsFromBrandProfileInput})
-var sListRegistrationsFromBrandProfileInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListRegistrationsFromBrandProfileInput_brandProfileId})
-var sListRegistrationsFromBrandProfileInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListRegistrationsFromBrandProfileInput_maxResults})
-var sListRegistrationsFromBrandProfileInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListRegistrationsFromBrandProfileInput_nextToken})
-var sListRegistrationsFromBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegistrationsFromBrandProfileOutput, Members: &mListRegistrationsFromBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRegistrationsFromBrandProfileOutput})
-var sListRegistrationsFromBrandProfileOutput_registrationAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationAssociations", ID: &i_RegistrationAssociationSummaryList, Members: &m_RegistrationAssociationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRegistrationsFromBrandProfileOutput_registrationAssociations})
-var sListRegistrationsFromBrandProfileOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRegistrationsFromBrandProfileOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_tags})
-var sSendNotifyCodeVerificationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendNotifyCodeVerificationInput, Members: &mSendNotifyCodeVerificationInput, Type: smithy.ShapeTypeStructure, Ext: &eSendNotifyCodeVerificationInput})
-var sSendNotifyCodeVerificationInput_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &iNotifyChannel, Members: &mNotifyChannel, Type: smithy.ShapeTypeEnum, Ext: &eSendNotifyCodeVerificationInput_channel})
-var sSendNotifyCodeVerificationInput_destinationIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationIdentity", ID: &i_DestinationIdentity, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationInput_destinationIdentity})
-var sSendNotifyCodeVerificationInput_originationIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationIdentity", ID: &i_OriginationIdentity, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationInput_originationIdentity})
-var sSendNotifyCodeVerificationInput_notifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfiguration", ID: &i_NotifyCodeConfigurationIdOrArn, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationInput_notifyCodeConfiguration})
-var sSendNotifyCodeVerificationInput_overrideChannelParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrideChannelParameters", ID: &iChannelParameters, Members: &mChannelParameters, Type: smithy.ShapeTypeStructure, Ext: &eSendNotifyCodeVerificationInput_overrideChannelParameters})
-var sSendNotifyCodeVerificationInput_overrideCodeConfigurationParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrideCodeConfigurationParameters", ID: &iCodeConfigurationParameters, Members: &mCodeConfigurationParameters, Type: smithy.ShapeTypeStructure, Ext: &eSendNotifyCodeVerificationInput_overrideCodeConfigurationParameters})
-var sSendNotifyCodeVerificationInput_configurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationSetName", ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationInput_configurationSetName})
-var sSendNotifyCodeVerificationInput_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &i_ContextMap, Members: &m_ContextMap, Type: smithy.ShapeTypeMap, Ext: &eSendNotifyCodeVerificationInput_context})
-var sSendNotifyCodeVerificationInput_referenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "referenceId", ID: &i_ReferenceId, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationInput_referenceId})
-var sSendNotifyCodeVerificationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendNotifyCodeVerificationOutput, Members: &mSendNotifyCodeVerificationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSendNotifyCodeVerificationOutput})
-var sSendNotifyCodeVerificationOutput_verificationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "verificationId", ID: &i_VerificationId, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationOutput_verificationId})
-var sSendNotifyCodeVerificationOutput_messageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageId", ID: &i_MessageId, Type: smithy.ShapeTypeString, Ext: &eSendNotifyCodeVerificationOutput_messageId})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t43, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateBrandProfileAttributeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileAttributeInput, Members: &mUpdateBrandProfileAttributeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBrandProfileAttributeInput})
-var sUpdateBrandProfileAttributeInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeInput_brandProfileId})
-var sUpdateBrandProfileAttributeInput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeInput_attributeName})
-var sUpdateBrandProfileAttributeInput_attributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeValue", ID: &i_BrandProfileAttributeValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeInput_attributeValue})
-var sUpdateBrandProfileAttributeInput_attachmentBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentBody", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eUpdateBrandProfileAttributeInput_attachmentBody})
-var sUpdateBrandProfileAttributeInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BrandProfileAttributeDescription, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeInput_description})
-var sUpdateBrandProfileAttributeInput_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_BrandProfileAttributeCategory, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeInput_category})
-var sUpdateBrandProfileAttributeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileAttributeOutput, Members: &mUpdateBrandProfileAttributeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBrandProfileAttributeOutput})
-var sUpdateBrandProfileAttributeOutput_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeName", ID: &i_BrandProfileAttributeName, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeOutput_attributeName})
-var sUpdateBrandProfileAttributeOutput_attributeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeType", ID: &iBrandProfileAttributeType, Members: &mBrandProfileAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBrandProfileAttributeOutput_attributeType})
-var sUpdateBrandProfileAttributeOutput_attributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeValue", ID: &i_BrandProfileAttributeValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeOutput_attributeValue})
-var sUpdateBrandProfileAttributeOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BrandProfileAttributeDescription, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeOutput_description})
-var sUpdateBrandProfileAttributeOutput_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_BrandProfileAttributeCategory, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeOutput_category})
-var sUpdateBrandProfileAttributeOutput_mediaContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaContentType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileAttributeOutput_mediaContentType})
-var sUpdateBrandProfileAttributeOutput_mediaSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaSizeBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateBrandProfileAttributeOutput_mediaSizeBytes})
-var sUpdateBrandProfileAttributeOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateBrandProfileAttributeOutput_createdAt})
-var sUpdateBrandProfileAttributeOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateBrandProfileAttributeOutput_updatedAt})
-var sUpdateBrandProfileFromRegistrationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileFromRegistrationInput, Members: &mUpdateBrandProfileFromRegistrationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBrandProfileFromRegistrationInput})
-var sUpdateBrandProfileFromRegistrationInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileFromRegistrationInput_brandProfileId})
-var sUpdateBrandProfileFromRegistrationInput_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationIdOrArn, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileFromRegistrationInput_registrationId})
-var sUpdateBrandProfileFromRegistrationInput_smartMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "smartMatch", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBrandProfileFromRegistrationInput_smartMatch})
-var sUpdateBrandProfileFromRegistrationInput_onAttributeConflict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onAttributeConflict", ID: &iOnAttributeConflict, Members: &mOnAttributeConflict, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBrandProfileFromRegistrationInput_onAttributeConflict})
-var sUpdateBrandProfileFromRegistrationInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileFromRegistrationInput_clientToken})
-var sUpdateBrandProfileFromRegistrationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileFromRegistrationOutput, Members: &mUpdateBrandProfileFromRegistrationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBrandProfileFromRegistrationOutput})
-var sUpdateBrandProfileFromRegistrationOutput_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_JobResults, Members: &m_JobResults, Type: smithy.ShapeTypeList, Ext: &eUpdateBrandProfileFromRegistrationOutput_results})
-var sUpdateBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileInput, Members: &mUpdateBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBrandProfileInput})
-var sUpdateBrandProfileInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileInput_brandProfileId})
-var sUpdateBrandProfileInput_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileInput_brandProfileName})
-var sUpdateBrandProfileInput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBrandProfileInput_deletionProtectionEnabled})
-var sUpdateBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBrandProfileOutput, Members: &mUpdateBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBrandProfileOutput})
-var sUpdateBrandProfileOutput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileOutput_brandProfileId})
-var sUpdateBrandProfileOutput_brandProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileOutput_brandProfileArn})
-var sUpdateBrandProfileOutput_brandProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileName", ID: &i_BrandProfileName, Type: smithy.ShapeTypeString, Ext: &eUpdateBrandProfileOutput_brandProfileName})
-var sUpdateBrandProfileOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBrandProfileOutput_status})
-var sUpdateBrandProfileOutput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBrandProfileOutput_deletionProtectionEnabled})
-var sUpdateBrandProfileOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateBrandProfileOutput_createdAt})
-var sUpdateBrandProfileOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateBrandProfileOutput_updatedAt})
-var sUpdateNotifyCodeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotifyCodeConfigurationInput, Members: &mUpdateNotifyCodeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotifyCodeConfigurationInput})
-var sUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationId", ID: &i_NotifyCodeConfigurationIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId})
-var sUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfigurationName", ID: &i_NotifyCodeConfigurationName, Type: smithy.ShapeTypeString, Ext: &eUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName})
-var sUpdateNotifyCodeConfigurationInput_codeConfigurationParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeConfigurationParameters", ID: &iUpdateCodeConfigurationParameters, Members: &mUpdateCodeConfigurationParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotifyCodeConfigurationInput_codeConfigurationParameters})
-var sUpdateNotifyCodeConfigurationInput_channelParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelParameters", ID: &iUpdateChannelParameters, Members: &mUpdateChannelParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotifyCodeConfigurationInput_channelParameters})
-var sUpdateNotifyCodeConfigurationInput_deletionProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateNotifyCodeConfigurationInput_deletionProtectionEnabled})
-var sUpdateNotifyCodeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotifyCodeConfigurationOutput, Members: &mUpdateNotifyCodeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotifyCodeConfigurationOutput})
-var sUpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyCodeConfiguration", ID: &iNotifyCodeConfiguration, Members: &mNotifyCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration})
-var sUpdateRegistrationsFromBrandProfileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegistrationsFromBrandProfileInput, Members: &mUpdateRegistrationsFromBrandProfileInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRegistrationsFromBrandProfileInput})
-var sUpdateRegistrationsFromBrandProfileInput_brandProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brandProfileId", ID: &i_BrandProfileIdOrArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateRegistrationsFromBrandProfileInput_brandProfileId})
-var sUpdateRegistrationsFromBrandProfileInput_registrationIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationIds", ID: &i_RegistrationIdList, Members: &m_RegistrationIdList, Type: smithy.ShapeTypeList, Ext: &eUpdateRegistrationsFromBrandProfileInput_registrationIds})
-var sUpdateRegistrationsFromBrandProfileInput_smartMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "smartMatch", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRegistrationsFromBrandProfileInput_smartMatch})
-var sUpdateRegistrationsFromBrandProfileInput_onAttributeConflict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onAttributeConflict", ID: &iOnAttributeConflict, Members: &mOnAttributeConflict, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRegistrationsFromBrandProfileInput_onAttributeConflict})
-var sUpdateRegistrationsFromBrandProfileInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateRegistrationsFromBrandProfileInput_clientToken})
-var sUpdateRegistrationsFromBrandProfileOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRegistrationsFromBrandProfileOutput, Members: &mUpdateRegistrationsFromBrandProfileOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRegistrationsFromBrandProfileOutput})
-var sUpdateRegistrationsFromBrandProfileOutput_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_JobResults, Members: &m_JobResults, Type: smithy.ShapeTypeList, Ext: &eUpdateRegistrationsFromBrandProfileOutput_results})
-var sValidateNotifyCodeVerificationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateNotifyCodeVerificationInput, Members: &mValidateNotifyCodeVerificationInput, Type: smithy.ShapeTypeStructure, Ext: &eValidateNotifyCodeVerificationInput})
-var sValidateNotifyCodeVerificationInput_destinationIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationIdentity", ID: &i_DestinationIdentity, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eValidateNotifyCodeVerificationInput_destinationIdentity})
-var sValidateNotifyCodeVerificationInput_referenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "referenceId", ID: &i_ReferenceId, Type: smithy.ShapeTypeString, Ext: &eValidateNotifyCodeVerificationInput_referenceId})
-var sValidateNotifyCodeVerificationInput_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_VerificationCode, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eValidateNotifyCodeVerificationInput_code})
-var sValidateNotifyCodeVerificationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateNotifyCodeVerificationOutput, Members: &mValidateNotifyCodeVerificationOutput, Type: smithy.ShapeTypeStructure, Ext: &eValidateNotifyCodeVerificationOutput})
-var sValidateNotifyCodeVerificationOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iVerificationStatus, Members: &mVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eValidateNotifyCodeVerificationOutput_status})
-
-var CreateBrandProfile = &sCreateBrandProfile
-
-var CreateBrandProfileAttributes = &sCreateBrandProfileAttributes
-
-var CreateBrandProfileFromRegistration = &sCreateBrandProfileFromRegistration
-
-var CreateNotifyCodeConfiguration = &sCreateNotifyCodeConfiguration
-
-var CreateRegistrationsFromBrandProfile = &sCreateRegistrationsFromBrandProfile
-
-var DeleteBrandProfile = &sDeleteBrandProfile
-
-var DeleteBrandProfileAttribute = &sDeleteBrandProfileAttribute
-
-var DeleteNotifyCodeConfiguration = &sDeleteNotifyCodeConfiguration
-
-var GetBrandProfile = &sGetBrandProfile
-
-var GetBrandProfileAttribute = &sGetBrandProfileAttribute
-
-var GetJob = &sGetJob
-
-var GetNotifyCodeConfiguration = &sGetNotifyCodeConfiguration
-
-var ListBrandProfileAttributes = &sListBrandProfileAttributes
-
-var ListBrandProfiles = &sListBrandProfiles
-
-var ListJobs = &sListJobs
-
-var ListNotifyCodeConfigurations = &sListNotifyCodeConfigurations
-
-var ListRegistrationsFromBrandProfile = &sListRegistrationsFromBrandProfile
-
-var ListTagsForResource = &sListTagsForResource
-
-var SendNotifyCodeVerification = &sSendNotifyCodeVerification
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateBrandProfile = &sUpdateBrandProfile
-
-var UpdateBrandProfileAttribute = &sUpdateBrandProfileAttribute
-
-var UpdateBrandProfileFromRegistration = &sUpdateBrandProfileFromRegistration
-
-var UpdateNotifyCodeConfiguration = &sUpdateNotifyCodeConfiguration
-
-var UpdateRegistrationsFromBrandProfile = &sUpdateRegistrationsFromBrandProfile
-
-var ValidateNotifyCodeVerification = &sValidateNotifyCodeVerification
-
-var _EndUserMessaging = &s_EndUserMessaging
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _AttachmentBody = &s_AttachmentBody
-
-var _BrandProfileAttributeCategory = &s_BrandProfileAttributeCategory
-
-var _BrandProfileAttributeDescription = &s_BrandProfileAttributeDescription
-
-var BrandProfileAttributeInput = &sBrandProfileAttributeInput
-var BrandProfileAttributeInput_attributeName = &sBrandProfileAttributeInput_attributeName
-var BrandProfileAttributeInput_attributeType = &sBrandProfileAttributeInput_attributeType
-var BrandProfileAttributeInput_attributeValue = &sBrandProfileAttributeInput_attributeValue
-var BrandProfileAttributeInput_attachmentBody = &sBrandProfileAttributeInput_attachmentBody
-var BrandProfileAttributeInput_description = &sBrandProfileAttributeInput_description
-var BrandProfileAttributeInput_category = &sBrandProfileAttributeInput_category
-
-var _BrandProfileAttributeInputList = &s_BrandProfileAttributeInputList
-var _BrandProfileAttributeInputList_member = &s_BrandProfileAttributeInputList_member
-
-var _BrandProfileAttributeName = &s_BrandProfileAttributeName
-
-var BrandProfileAttributeOutput = &sBrandProfileAttributeOutput
-var BrandProfileAttributeOutput_attributeName = &sBrandProfileAttributeOutput_attributeName
-var BrandProfileAttributeOutput_attributeType = &sBrandProfileAttributeOutput_attributeType
-var BrandProfileAttributeOutput_mediaDownloadUrl = &sBrandProfileAttributeOutput_mediaDownloadUrl
-
-var _BrandProfileAttributeOutputList = &s_BrandProfileAttributeOutputList
-var _BrandProfileAttributeOutputList_member = &s_BrandProfileAttributeOutputList_member
-
-var BrandProfileAttributeSummary = &sBrandProfileAttributeSummary
-var BrandProfileAttributeSummary_attributeName = &sBrandProfileAttributeSummary_attributeName
-var BrandProfileAttributeSummary_attributeType = &sBrandProfileAttributeSummary_attributeType
-var BrandProfileAttributeSummary_description = &sBrandProfileAttributeSummary_description
-var BrandProfileAttributeSummary_category = &sBrandProfileAttributeSummary_category
-var BrandProfileAttributeSummary_createdAt = &sBrandProfileAttributeSummary_createdAt
-var BrandProfileAttributeSummary_updatedAt = &sBrandProfileAttributeSummary_updatedAt
-
-var _BrandProfileAttributeSummaryList = &s_BrandProfileAttributeSummaryList
-var _BrandProfileAttributeSummaryList_member = &s_BrandProfileAttributeSummaryList_member
-
-var BrandProfileAttributeType = &sBrandProfileAttributeType
-var BrandProfileAttributeType_TEXT = &sBrandProfileAttributeType_TEXT
-var BrandProfileAttributeType_IMAGE = &sBrandProfileAttributeType_IMAGE
-var BrandProfileAttributeType_DOCUMENT = &sBrandProfileAttributeType_DOCUMENT
-
-var _BrandProfileAttributeValue = &s_BrandProfileAttributeValue
-
-var _BrandProfileIdOrArn = &s_BrandProfileIdOrArn
-
-var BrandProfileInfo = &sBrandProfileInfo
-var BrandProfileInfo_brandProfileId = &sBrandProfileInfo_brandProfileId
-var BrandProfileInfo_brandProfileArn = &sBrandProfileInfo_brandProfileArn
-var BrandProfileInfo_brandProfileName = &sBrandProfileInfo_brandProfileName
-var BrandProfileInfo_status = &sBrandProfileInfo_status
-var BrandProfileInfo_deletionProtectionEnabled = &sBrandProfileInfo_deletionProtectionEnabled
-var BrandProfileInfo_createdAt = &sBrandProfileInfo_createdAt
-var BrandProfileInfo_updatedAt = &sBrandProfileInfo_updatedAt
-
-var _BrandProfileInfoList = &s_BrandProfileInfoList
-var _BrandProfileInfoList_member = &s_BrandProfileInfoList_member
-
-var _BrandProfileName = &s_BrandProfileName
-
-var ChannelParameters = &sChannelParameters
-var ChannelParameters_text = &sChannelParameters_text
-var ChannelParameters_voice = &sChannelParameters_voice
-var ChannelParameters_notify = &sChannelParameters_notify
-var ChannelParameters_whatsApp = &sChannelParameters_whatsApp
-
-var _ClientToken = &s_ClientToken
-
-var CodeConfigurationParameters = &sCodeConfigurationParameters
-var CodeConfigurationParameters_codeType = &sCodeConfigurationParameters_codeType
-var CodeConfigurationParameters_codeLength = &sCodeConfigurationParameters_codeLength
-var CodeConfigurationParameters_validityPeriodMinutes = &sCodeConfigurationParameters_validityPeriodMinutes
-var CodeConfigurationParameters_maxAttempts = &sCodeConfigurationParameters_maxAttempts
-
-var _CodeLength = &s_CodeLength
-
-var CodeType = &sCodeType
-var CodeType_NUMERIC = &sCodeType_NUMERIC
-var CodeType_ALPHA = &sCodeType_ALPHA
-var CodeType_ALPHANUMERIC = &sCodeType_ALPHANUMERIC
-
-var _ConfigurationSetName = &s_ConfigurationSetName
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _ContextKey = &s_ContextKey
-
-var _ContextMap = &s_ContextMap
-var _ContextMap_key = &s_ContextMap_key
-var _ContextMap_value = &s_ContextMap_value
-
-var _ContextValue = &s_ContextValue
-
-var _DestinationCountryParameterKey = &s_DestinationCountryParameterKey
-
-var _DestinationCountryParameters = &s_DestinationCountryParameters
-var _DestinationCountryParameters_key = &s_DestinationCountryParameters_key
-var _DestinationCountryParameters_value = &s_DestinationCountryParameters_value
-
-var _DestinationCountryParameterValue = &s_DestinationCountryParameterValue
-
-var _DestinationIdentity = &s_DestinationIdentity
-
-var _InlineTemplateBody = &s_InlineTemplateBody
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _JobErrorCode = &s_JobErrorCode
-
-var _JobErrorMessage = &s_JobErrorMessage
-
-var _JobId = &s_JobId
-
-var _JobOperationType = &s_JobOperationType
-
-var JobResource = &sJobResource
-var JobResource_resourceType = &sJobResource_resourceType
-var JobResource_resourceId = &sJobResource_resourceId
-var JobResource_resourceArn = &sJobResource_resourceArn
-
-var _JobResourceId = &s_JobResourceId
-
-var _JobResourceIdentifier = &s_JobResourceIdentifier
-
-var _JobResourceList = &s_JobResourceList
-var _JobResourceList_member = &s_JobResourceList_member
-
-var JobResourceType = &sJobResourceType
-var JobResourceType_REGISTRATION = &sJobResourceType_REGISTRATION
-var JobResourceType_BRAND_PROFILE = &sJobResourceType_BRAND_PROFILE
-
-var JobResult = &sJobResult
-var JobResult_jobId = &sJobResult_jobId
-var JobResult_resourceIdentifier = &sJobResult_resourceIdentifier
-
-var _JobResults = &s_JobResults
-var _JobResults_member = &s_JobResults_member
-
-var JobStatus = &sJobStatus
-var JobStatus_SUCCESS = &sJobStatus_SUCCESS
-var JobStatus_PROCESSING = &sJobStatus_PROCESSING
-var JobStatus_FAILED = &sJobStatus_FAILED
-
-var JobSummary = &sJobSummary
-var JobSummary_jobId = &sJobSummary_jobId
-var JobSummary_status = &sJobSummary_status
-var JobSummary_operationType = &sJobSummary_operationType
-var JobSummary_createdAt = &sJobSummary_createdAt
-var JobSummary_updatedAt = &sJobSummary_updatedAt
-var JobSummary_brandProfileId = &sJobSummary_brandProfileId
-var JobSummary_errorCode = &sJobSummary_errorCode
-var JobSummary_errorMessage = &sJobSummary_errorMessage
-var JobSummary_resources = &sJobSummary_resources
-
-var _JobSummaryList = &s_JobSummaryList
-var _JobSummaryList_member = &s_JobSummaryList_member
-
-var _LanguageCode = &s_LanguageCode
-
-var _MaxResults = &s_MaxResults
-
-var _MaxVerificationAttempts = &s_MaxVerificationAttempts
-
-var _MediaDownloadUrl = &s_MediaDownloadUrl
-
-var _MessageId = &s_MessageId
-
-var _NextToken = &s_NextToken
-
-var NotifyChannel = &sNotifyChannel
-var NotifyChannel_TEXT = &sNotifyChannel_TEXT
-var NotifyChannel_VOICE = &sNotifyChannel_VOICE
-var NotifyChannel_WHATSAPP = &sNotifyChannel_WHATSAPP
-
-var NotifyCodeConfiguration = &sNotifyCodeConfiguration
-var NotifyCodeConfiguration_notifyCodeConfigurationId = &sNotifyCodeConfiguration_notifyCodeConfigurationId
-var NotifyCodeConfiguration_notifyCodeConfigurationArn = &sNotifyCodeConfiguration_notifyCodeConfigurationArn
-var NotifyCodeConfiguration_notifyCodeConfigurationName = &sNotifyCodeConfiguration_notifyCodeConfigurationName
-var NotifyCodeConfiguration_codeConfigurationParameters = &sNotifyCodeConfiguration_codeConfigurationParameters
-var NotifyCodeConfiguration_channelParameters = &sNotifyCodeConfiguration_channelParameters
-var NotifyCodeConfiguration_deletionProtectionEnabled = &sNotifyCodeConfiguration_deletionProtectionEnabled
-var NotifyCodeConfiguration_createdAt = &sNotifyCodeConfiguration_createdAt
-var NotifyCodeConfiguration_updatedAt = &sNotifyCodeConfiguration_updatedAt
-
-var _NotifyCodeConfigurationId = &s_NotifyCodeConfigurationId
-
-var _NotifyCodeConfigurationIdOrArn = &s_NotifyCodeConfigurationIdOrArn
-
-var _NotifyCodeConfigurationList = &s_NotifyCodeConfigurationList
-var _NotifyCodeConfigurationList_member = &s_NotifyCodeConfigurationList_member
-
-var _NotifyCodeConfigurationName = &s_NotifyCodeConfigurationName
-
-var NotifyParameters = &sNotifyParameters
-var NotifyParameters_notifyTemplateId = &sNotifyParameters_notifyTemplateId
-var NotifyParameters_voiceId = &sNotifyParameters_voiceId
-
-var _NotifyTemplateId = &s_NotifyTemplateId
-
-var OnAttributeConflict = &sOnAttributeConflict
-var OnAttributeConflict_REPLACE = &sOnAttributeConflict_REPLACE
-var OnAttributeConflict_PRESERVE = &sOnAttributeConflict_PRESERVE
-
-var _OriginationIdentity = &s_OriginationIdentity
-
-var _ReferenceId = &s_ReferenceId
-
-var RegistrationAssociationSummary = &sRegistrationAssociationSummary
-var RegistrationAssociationSummary_registrationId = &sRegistrationAssociationSummary_registrationId
-var RegistrationAssociationSummary_registrationType = &sRegistrationAssociationSummary_registrationType
-var RegistrationAssociationSummary_createdAt = &sRegistrationAssociationSummary_createdAt
-var RegistrationAssociationSummary_smartMatchUsed = &sRegistrationAssociationSummary_smartMatchUsed
-
-var _RegistrationAssociationSummaryList = &s_RegistrationAssociationSummaryList
-var _RegistrationAssociationSummaryList_member = &s_RegistrationAssociationSummaryList_member
-
-var _RegistrationId = &s_RegistrationId
-
-var _RegistrationIdList = &s_RegistrationIdList
-var _RegistrationIdList_member = &s_RegistrationIdList_member
-
-var _RegistrationIdOrArn = &s_RegistrationIdOrArn
-
-var _RegistrationType = &s_RegistrationType
-
-var _RegistrationTypeList = &s_RegistrationTypeList
-var _RegistrationTypeList_member = &s_RegistrationTypeList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Status = &sStatus
-var Status_ACTIVE = &sStatus_ACTIVE
-var Status_BLOCKED = &sStatus_BLOCKED
-var Status_PAUSED = &sStatus_PAUSED
-var Status_CANCELLED = &sStatus_CANCELLED
-var Status_FAILED = &sStatus_FAILED
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TextParameters = &sTextParameters
-var TextParameters_inlineTemplateBody = &sTextParameters_inlineTemplateBody
-var TextParameters_destinationCountryParameters = &sTextParameters_destinationCountryParameters
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var UpdateChannelParameters = &sUpdateChannelParameters
-var UpdateChannelParameters_text = &sUpdateChannelParameters_text
-var UpdateChannelParameters_voice = &sUpdateChannelParameters_voice
-var UpdateChannelParameters_notify = &sUpdateChannelParameters_notify
-var UpdateChannelParameters_whatsApp = &sUpdateChannelParameters_whatsApp
-
-var UpdateCodeConfigurationParameters = &sUpdateCodeConfigurationParameters
-var UpdateCodeConfigurationParameters_codeType = &sUpdateCodeConfigurationParameters_codeType
-var UpdateCodeConfigurationParameters_codeLength = &sUpdateCodeConfigurationParameters_codeLength
-var UpdateCodeConfigurationParameters_validityPeriodMinutes = &sUpdateCodeConfigurationParameters_validityPeriodMinutes
-var UpdateCodeConfigurationParameters_maxAttempts = &sUpdateCodeConfigurationParameters_maxAttempts
-
-var _UpdateDestinationCountryParameters = &s_UpdateDestinationCountryParameters
-var _UpdateDestinationCountryParameters_key = &s_UpdateDestinationCountryParameters_key
-var _UpdateDestinationCountryParameters_value = &s_UpdateDestinationCountryParameters_value
-
-var _UpdateInlineTemplateBody = &s_UpdateInlineTemplateBody
-
-var _UpdateLanguageCode = &s_UpdateLanguageCode
-
-var UpdateNotifyParameters = &sUpdateNotifyParameters
-var UpdateNotifyParameters_notifyTemplateId = &sUpdateNotifyParameters_notifyTemplateId
-var UpdateNotifyParameters_voiceId = &sUpdateNotifyParameters_voiceId
-
-var _UpdateNotifyTemplateId = &s_UpdateNotifyTemplateId
-
-var UpdateTextParameters = &sUpdateTextParameters
-var UpdateTextParameters_inlineTemplateBody = &sUpdateTextParameters_inlineTemplateBody
-var UpdateTextParameters_destinationCountryParameters = &sUpdateTextParameters_destinationCountryParameters
-
-var _UpdateVoiceId = &s_UpdateVoiceId
-
-var UpdateVoiceParameters = &sUpdateVoiceParameters
-var UpdateVoiceParameters_inlineTemplateBody = &sUpdateVoiceParameters_inlineTemplateBody
-var UpdateVoiceParameters_languageCode = &sUpdateVoiceParameters_languageCode
-var UpdateVoiceParameters_voiceId = &sUpdateVoiceParameters_voiceId
-var UpdateVoiceParameters_voiceMessageBodyTextType = &sUpdateVoiceParameters_voiceMessageBodyTextType
-
-var UpdateWhatsAppParameters = &sUpdateWhatsAppParameters
-var UpdateWhatsAppParameters_whatsAppTemplateName = &sUpdateWhatsAppParameters_whatsAppTemplateName
-var UpdateWhatsAppParameters_languageCode = &sUpdateWhatsAppParameters_languageCode
-
-var _UpdateWhatsAppTemplateName = &s_UpdateWhatsAppTemplateName
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_path = &sValidationExceptionField_path
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidityPeriodMinutes = &s_ValidityPeriodMinutes
-
-var _VerificationCode = &s_VerificationCode
-
-var _VerificationId = &s_VerificationId
-
-var VerificationStatus = &sVerificationStatus
-var VerificationStatus_VALID = &sVerificationStatus_VALID
-var VerificationStatus_INVALID = &sVerificationStatus_INVALID
-
-var _VoiceId = &s_VoiceId
-
-var VoiceMessageBodyTextType = &sVoiceMessageBodyTextType
-var VoiceMessageBodyTextType_TEXT = &sVoiceMessageBodyTextType_TEXT
-var VoiceMessageBodyTextType_SSML = &sVoiceMessageBodyTextType_SSML
-
-var VoiceParameters = &sVoiceParameters
-var VoiceParameters_inlineTemplateBody = &sVoiceParameters_inlineTemplateBody
-var VoiceParameters_languageCode = &sVoiceParameters_languageCode
-var VoiceParameters_voiceId = &sVoiceParameters_voiceId
-var VoiceParameters_voiceMessageBodyTextType = &sVoiceParameters_voiceMessageBodyTextType
-
-var WhatsAppParameters = &sWhatsAppParameters
-var WhatsAppParameters_whatsAppTemplateName = &sWhatsAppParameters_whatsAppTemplateName
-var WhatsAppParameters_languageCode = &sWhatsAppParameters_languageCode
-
-var _WhatsAppTemplateName = &s_WhatsAppTemplateName
-
-var CreateBrandProfileAttributesInput = &sCreateBrandProfileAttributesInput
-var CreateBrandProfileAttributesInput_brandProfileId = &sCreateBrandProfileAttributesInput_brandProfileId
-var CreateBrandProfileAttributesInput_attributes = &sCreateBrandProfileAttributesInput_attributes
-var CreateBrandProfileAttributesInput_clientToken = &sCreateBrandProfileAttributesInput_clientToken
-
-var CreateBrandProfileAttributesOutput = &sCreateBrandProfileAttributesOutput
-var CreateBrandProfileAttributesOutput_attributes = &sCreateBrandProfileAttributesOutput_attributes
-
-var CreateBrandProfileFromRegistrationInput = &sCreateBrandProfileFromRegistrationInput
-var CreateBrandProfileFromRegistrationInput_registrationId = &sCreateBrandProfileFromRegistrationInput_registrationId
-var CreateBrandProfileFromRegistrationInput_brandProfileName = &sCreateBrandProfileFromRegistrationInput_brandProfileName
-var CreateBrandProfileFromRegistrationInput_smartMatch = &sCreateBrandProfileFromRegistrationInput_smartMatch
-var CreateBrandProfileFromRegistrationInput_tags = &sCreateBrandProfileFromRegistrationInput_tags
-var CreateBrandProfileFromRegistrationInput_clientToken = &sCreateBrandProfileFromRegistrationInput_clientToken
-
-var CreateBrandProfileFromRegistrationOutput = &sCreateBrandProfileFromRegistrationOutput
-var CreateBrandProfileFromRegistrationOutput_results = &sCreateBrandProfileFromRegistrationOutput_results
-
-var CreateBrandProfileInput = &sCreateBrandProfileInput
-var CreateBrandProfileInput_brandProfileName = &sCreateBrandProfileInput_brandProfileName
-var CreateBrandProfileInput_clientToken = &sCreateBrandProfileInput_clientToken
-var CreateBrandProfileInput_deletionProtectionEnabled = &sCreateBrandProfileInput_deletionProtectionEnabled
-var CreateBrandProfileInput_tags = &sCreateBrandProfileInput_tags
-
-var CreateBrandProfileOutput = &sCreateBrandProfileOutput
-var CreateBrandProfileOutput_brandProfileId = &sCreateBrandProfileOutput_brandProfileId
-var CreateBrandProfileOutput_brandProfileArn = &sCreateBrandProfileOutput_brandProfileArn
-var CreateBrandProfileOutput_brandProfileName = &sCreateBrandProfileOutput_brandProfileName
-var CreateBrandProfileOutput_status = &sCreateBrandProfileOutput_status
-var CreateBrandProfileOutput_deletionProtectionEnabled = &sCreateBrandProfileOutput_deletionProtectionEnabled
-var CreateBrandProfileOutput_createdAt = &sCreateBrandProfileOutput_createdAt
-var CreateBrandProfileOutput_updatedAt = &sCreateBrandProfileOutput_updatedAt
-var CreateBrandProfileOutput_attributesCreated = &sCreateBrandProfileOutput_attributesCreated
-
-var CreateNotifyCodeConfigurationInput = &sCreateNotifyCodeConfigurationInput
-var CreateNotifyCodeConfigurationInput_notifyCodeConfigurationName = &sCreateNotifyCodeConfigurationInput_notifyCodeConfigurationName
-var CreateNotifyCodeConfigurationInput_codeConfigurationParameters = &sCreateNotifyCodeConfigurationInput_codeConfigurationParameters
-var CreateNotifyCodeConfigurationInput_channelParameters = &sCreateNotifyCodeConfigurationInput_channelParameters
-var CreateNotifyCodeConfigurationInput_deletionProtectionEnabled = &sCreateNotifyCodeConfigurationInput_deletionProtectionEnabled
-var CreateNotifyCodeConfigurationInput_clientToken = &sCreateNotifyCodeConfigurationInput_clientToken
-var CreateNotifyCodeConfigurationInput_tags = &sCreateNotifyCodeConfigurationInput_tags
-
-var CreateNotifyCodeConfigurationOutput = &sCreateNotifyCodeConfigurationOutput
-var CreateNotifyCodeConfigurationOutput_notifyCodeConfiguration = &sCreateNotifyCodeConfigurationOutput_notifyCodeConfiguration
-
-var CreateRegistrationsFromBrandProfileInput = &sCreateRegistrationsFromBrandProfileInput
-var CreateRegistrationsFromBrandProfileInput_brandProfileId = &sCreateRegistrationsFromBrandProfileInput_brandProfileId
-var CreateRegistrationsFromBrandProfileInput_registrationTypes = &sCreateRegistrationsFromBrandProfileInput_registrationTypes
-var CreateRegistrationsFromBrandProfileInput_smartMatch = &sCreateRegistrationsFromBrandProfileInput_smartMatch
-var CreateRegistrationsFromBrandProfileInput_clientToken = &sCreateRegistrationsFromBrandProfileInput_clientToken
-
-var CreateRegistrationsFromBrandProfileOutput = &sCreateRegistrationsFromBrandProfileOutput
-var CreateRegistrationsFromBrandProfileOutput_results = &sCreateRegistrationsFromBrandProfileOutput_results
-
-var DeleteBrandProfileAttributeInput = &sDeleteBrandProfileAttributeInput
-var DeleteBrandProfileAttributeInput_brandProfileId = &sDeleteBrandProfileAttributeInput_brandProfileId
-var DeleteBrandProfileAttributeInput_attributeName = &sDeleteBrandProfileAttributeInput_attributeName
-
-var DeleteBrandProfileAttributeOutput = &sDeleteBrandProfileAttributeOutput
-var DeleteBrandProfileAttributeOutput_brandProfileId = &sDeleteBrandProfileAttributeOutput_brandProfileId
-var DeleteBrandProfileAttributeOutput_attributeName = &sDeleteBrandProfileAttributeOutput_attributeName
-
-var DeleteBrandProfileInput = &sDeleteBrandProfileInput
-var DeleteBrandProfileInput_brandProfileId = &sDeleteBrandProfileInput_brandProfileId
-
-var DeleteBrandProfileOutput = &sDeleteBrandProfileOutput
-var DeleteBrandProfileOutput_brandProfileId = &sDeleteBrandProfileOutput_brandProfileId
-var DeleteBrandProfileOutput_brandProfileArn = &sDeleteBrandProfileOutput_brandProfileArn
-
-var DeleteNotifyCodeConfigurationInput = &sDeleteNotifyCodeConfigurationInput
-var DeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sDeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId
-
-var DeleteNotifyCodeConfigurationOutput = &sDeleteNotifyCodeConfigurationOutput
-
-var GetBrandProfileAttributeInput = &sGetBrandProfileAttributeInput
-var GetBrandProfileAttributeInput_brandProfileId = &sGetBrandProfileAttributeInput_brandProfileId
-var GetBrandProfileAttributeInput_attributeName = &sGetBrandProfileAttributeInput_attributeName
-
-var GetBrandProfileAttributeOutput = &sGetBrandProfileAttributeOutput
-var GetBrandProfileAttributeOutput_attributeName = &sGetBrandProfileAttributeOutput_attributeName
-var GetBrandProfileAttributeOutput_attributeType = &sGetBrandProfileAttributeOutput_attributeType
-var GetBrandProfileAttributeOutput_attributeValue = &sGetBrandProfileAttributeOutput_attributeValue
-var GetBrandProfileAttributeOutput_description = &sGetBrandProfileAttributeOutput_description
-var GetBrandProfileAttributeOutput_category = &sGetBrandProfileAttributeOutput_category
-var GetBrandProfileAttributeOutput_mediaContentType = &sGetBrandProfileAttributeOutput_mediaContentType
-var GetBrandProfileAttributeOutput_mediaSizeBytes = &sGetBrandProfileAttributeOutput_mediaSizeBytes
-var GetBrandProfileAttributeOutput_mediaDownloadUrl = &sGetBrandProfileAttributeOutput_mediaDownloadUrl
-var GetBrandProfileAttributeOutput_createdAt = &sGetBrandProfileAttributeOutput_createdAt
-var GetBrandProfileAttributeOutput_updatedAt = &sGetBrandProfileAttributeOutput_updatedAt
-
-var GetBrandProfileInput = &sGetBrandProfileInput
-var GetBrandProfileInput_brandProfileId = &sGetBrandProfileInput_brandProfileId
-
-var GetBrandProfileOutput = &sGetBrandProfileOutput
-var GetBrandProfileOutput_brandProfileId = &sGetBrandProfileOutput_brandProfileId
-var GetBrandProfileOutput_brandProfileArn = &sGetBrandProfileOutput_brandProfileArn
-var GetBrandProfileOutput_brandProfileName = &sGetBrandProfileOutput_brandProfileName
-var GetBrandProfileOutput_status = &sGetBrandProfileOutput_status
-var GetBrandProfileOutput_deletionProtectionEnabled = &sGetBrandProfileOutput_deletionProtectionEnabled
-var GetBrandProfileOutput_createdAt = &sGetBrandProfileOutput_createdAt
-var GetBrandProfileOutput_updatedAt = &sGetBrandProfileOutput_updatedAt
-
-var GetJobInput = &sGetJobInput
-var GetJobInput_jobId = &sGetJobInput_jobId
-
-var Job = &sJob
-var Job_jobId = &sJob_jobId
-var Job_status = &sJob_status
-var Job_operationType = &sJob_operationType
-var Job_createdAt = &sJob_createdAt
-var Job_updatedAt = &sJob_updatedAt
-var Job_brandProfileId = &sJob_brandProfileId
-var Job_errorCode = &sJob_errorCode
-var Job_errorMessage = &sJob_errorMessage
-var Job_resources = &sJob_resources
-
-var GetNotifyCodeConfigurationInput = &sGetNotifyCodeConfigurationInput
-var GetNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sGetNotifyCodeConfigurationInput_notifyCodeConfigurationId
-
-var GetNotifyCodeConfigurationOutput = &sGetNotifyCodeConfigurationOutput
-var GetNotifyCodeConfigurationOutput_notifyCodeConfiguration = &sGetNotifyCodeConfigurationOutput_notifyCodeConfiguration
-
-var ListBrandProfileAttributesInput = &sListBrandProfileAttributesInput
-var ListBrandProfileAttributesInput_brandProfileId = &sListBrandProfileAttributesInput_brandProfileId
-var ListBrandProfileAttributesInput_nextToken = &sListBrandProfileAttributesInput_nextToken
-var ListBrandProfileAttributesInput_maxResults = &sListBrandProfileAttributesInput_maxResults
-
-var ListBrandProfileAttributesOutput = &sListBrandProfileAttributesOutput
-var ListBrandProfileAttributesOutput_brandProfileAttributes = &sListBrandProfileAttributesOutput_brandProfileAttributes
-var ListBrandProfileAttributesOutput_nextToken = &sListBrandProfileAttributesOutput_nextToken
-
-var ListBrandProfilesInput = &sListBrandProfilesInput
-var ListBrandProfilesInput_nextToken = &sListBrandProfilesInput_nextToken
-var ListBrandProfilesInput_maxResults = &sListBrandProfilesInput_maxResults
-
-var ListBrandProfilesOutput = &sListBrandProfilesOutput
-var ListBrandProfilesOutput_brandProfiles = &sListBrandProfilesOutput_brandProfiles
-var ListBrandProfilesOutput_nextToken = &sListBrandProfilesOutput_nextToken
-
-var ListJobsInput = &sListJobsInput
-var ListJobsInput_maxResults = &sListJobsInput_maxResults
-var ListJobsInput_nextToken = &sListJobsInput_nextToken
-var ListJobsInput_status = &sListJobsInput_status
-var ListJobsInput_brandProfileId = &sListJobsInput_brandProfileId
-var ListJobsInput_operationType = &sListJobsInput_operationType
-
-var ListJobsOutput = &sListJobsOutput
-var ListJobsOutput_jobs = &sListJobsOutput_jobs
-var ListJobsOutput_nextToken = &sListJobsOutput_nextToken
-
-var ListNotifyCodeConfigurationsInput = &sListNotifyCodeConfigurationsInput
-var ListNotifyCodeConfigurationsInput_maxResults = &sListNotifyCodeConfigurationsInput_maxResults
-var ListNotifyCodeConfigurationsInput_nextToken = &sListNotifyCodeConfigurationsInput_nextToken
-
-var ListNotifyCodeConfigurationsOutput = &sListNotifyCodeConfigurationsOutput
-var ListNotifyCodeConfigurationsOutput_notifyCodeConfigurations = &sListNotifyCodeConfigurationsOutput_notifyCodeConfigurations
-var ListNotifyCodeConfigurationsOutput_nextToken = &sListNotifyCodeConfigurationsOutput_nextToken
-
-var ListRegistrationsFromBrandProfileInput = &sListRegistrationsFromBrandProfileInput
-var ListRegistrationsFromBrandProfileInput_brandProfileId = &sListRegistrationsFromBrandProfileInput_brandProfileId
-var ListRegistrationsFromBrandProfileInput_maxResults = &sListRegistrationsFromBrandProfileInput_maxResults
-var ListRegistrationsFromBrandProfileInput_nextToken = &sListRegistrationsFromBrandProfileInput_nextToken
-
-var ListRegistrationsFromBrandProfileOutput = &sListRegistrationsFromBrandProfileOutput
-var ListRegistrationsFromBrandProfileOutput_registrationAssociations = &sListRegistrationsFromBrandProfileOutput_registrationAssociations
-var ListRegistrationsFromBrandProfileOutput_nextToken = &sListRegistrationsFromBrandProfileOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var SendNotifyCodeVerificationInput = &sSendNotifyCodeVerificationInput
-var SendNotifyCodeVerificationInput_channel = &sSendNotifyCodeVerificationInput_channel
-var SendNotifyCodeVerificationInput_destinationIdentity = &sSendNotifyCodeVerificationInput_destinationIdentity
-var SendNotifyCodeVerificationInput_originationIdentity = &sSendNotifyCodeVerificationInput_originationIdentity
-var SendNotifyCodeVerificationInput_notifyCodeConfiguration = &sSendNotifyCodeVerificationInput_notifyCodeConfiguration
-var SendNotifyCodeVerificationInput_overrideChannelParameters = &sSendNotifyCodeVerificationInput_overrideChannelParameters
-var SendNotifyCodeVerificationInput_overrideCodeConfigurationParameters = &sSendNotifyCodeVerificationInput_overrideCodeConfigurationParameters
-var SendNotifyCodeVerificationInput_configurationSetName = &sSendNotifyCodeVerificationInput_configurationSetName
-var SendNotifyCodeVerificationInput_context = &sSendNotifyCodeVerificationInput_context
-var SendNotifyCodeVerificationInput_referenceId = &sSendNotifyCodeVerificationInput_referenceId
-
-var SendNotifyCodeVerificationOutput = &sSendNotifyCodeVerificationOutput
-var SendNotifyCodeVerificationOutput_verificationId = &sSendNotifyCodeVerificationOutput_verificationId
-var SendNotifyCodeVerificationOutput_messageId = &sSendNotifyCodeVerificationOutput_messageId
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateBrandProfileAttributeInput = &sUpdateBrandProfileAttributeInput
-var UpdateBrandProfileAttributeInput_brandProfileId = &sUpdateBrandProfileAttributeInput_brandProfileId
-var UpdateBrandProfileAttributeInput_attributeName = &sUpdateBrandProfileAttributeInput_attributeName
-var UpdateBrandProfileAttributeInput_attributeValue = &sUpdateBrandProfileAttributeInput_attributeValue
-var UpdateBrandProfileAttributeInput_attachmentBody = &sUpdateBrandProfileAttributeInput_attachmentBody
-var UpdateBrandProfileAttributeInput_description = &sUpdateBrandProfileAttributeInput_description
-var UpdateBrandProfileAttributeInput_category = &sUpdateBrandProfileAttributeInput_category
-
-var UpdateBrandProfileAttributeOutput = &sUpdateBrandProfileAttributeOutput
-var UpdateBrandProfileAttributeOutput_attributeName = &sUpdateBrandProfileAttributeOutput_attributeName
-var UpdateBrandProfileAttributeOutput_attributeType = &sUpdateBrandProfileAttributeOutput_attributeType
-var UpdateBrandProfileAttributeOutput_attributeValue = &sUpdateBrandProfileAttributeOutput_attributeValue
-var UpdateBrandProfileAttributeOutput_description = &sUpdateBrandProfileAttributeOutput_description
-var UpdateBrandProfileAttributeOutput_category = &sUpdateBrandProfileAttributeOutput_category
-var UpdateBrandProfileAttributeOutput_mediaContentType = &sUpdateBrandProfileAttributeOutput_mediaContentType
-var UpdateBrandProfileAttributeOutput_mediaSizeBytes = &sUpdateBrandProfileAttributeOutput_mediaSizeBytes
-var UpdateBrandProfileAttributeOutput_createdAt = &sUpdateBrandProfileAttributeOutput_createdAt
-var UpdateBrandProfileAttributeOutput_updatedAt = &sUpdateBrandProfileAttributeOutput_updatedAt
-
-var UpdateBrandProfileFromRegistrationInput = &sUpdateBrandProfileFromRegistrationInput
-var UpdateBrandProfileFromRegistrationInput_brandProfileId = &sUpdateBrandProfileFromRegistrationInput_brandProfileId
-var UpdateBrandProfileFromRegistrationInput_registrationId = &sUpdateBrandProfileFromRegistrationInput_registrationId
-var UpdateBrandProfileFromRegistrationInput_smartMatch = &sUpdateBrandProfileFromRegistrationInput_smartMatch
-var UpdateBrandProfileFromRegistrationInput_onAttributeConflict = &sUpdateBrandProfileFromRegistrationInput_onAttributeConflict
-var UpdateBrandProfileFromRegistrationInput_clientToken = &sUpdateBrandProfileFromRegistrationInput_clientToken
-
-var UpdateBrandProfileFromRegistrationOutput = &sUpdateBrandProfileFromRegistrationOutput
-var UpdateBrandProfileFromRegistrationOutput_results = &sUpdateBrandProfileFromRegistrationOutput_results
-
-var UpdateBrandProfileInput = &sUpdateBrandProfileInput
-var UpdateBrandProfileInput_brandProfileId = &sUpdateBrandProfileInput_brandProfileId
-var UpdateBrandProfileInput_brandProfileName = &sUpdateBrandProfileInput_brandProfileName
-var UpdateBrandProfileInput_deletionProtectionEnabled = &sUpdateBrandProfileInput_deletionProtectionEnabled
-
-var UpdateBrandProfileOutput = &sUpdateBrandProfileOutput
-var UpdateBrandProfileOutput_brandProfileId = &sUpdateBrandProfileOutput_brandProfileId
-var UpdateBrandProfileOutput_brandProfileArn = &sUpdateBrandProfileOutput_brandProfileArn
-var UpdateBrandProfileOutput_brandProfileName = &sUpdateBrandProfileOutput_brandProfileName
-var UpdateBrandProfileOutput_status = &sUpdateBrandProfileOutput_status
-var UpdateBrandProfileOutput_deletionProtectionEnabled = &sUpdateBrandProfileOutput_deletionProtectionEnabled
-var UpdateBrandProfileOutput_createdAt = &sUpdateBrandProfileOutput_createdAt
-var UpdateBrandProfileOutput_updatedAt = &sUpdateBrandProfileOutput_updatedAt
-
-var UpdateNotifyCodeConfigurationInput = &sUpdateNotifyCodeConfigurationInput
-var UpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId
-var UpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName = &sUpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName
-var UpdateNotifyCodeConfigurationInput_codeConfigurationParameters = &sUpdateNotifyCodeConfigurationInput_codeConfigurationParameters
-var UpdateNotifyCodeConfigurationInput_channelParameters = &sUpdateNotifyCodeConfigurationInput_channelParameters
-var UpdateNotifyCodeConfigurationInput_deletionProtectionEnabled = &sUpdateNotifyCodeConfigurationInput_deletionProtectionEnabled
-
-var UpdateNotifyCodeConfigurationOutput = &sUpdateNotifyCodeConfigurationOutput
-var UpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration = &sUpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration
-
-var UpdateRegistrationsFromBrandProfileInput = &sUpdateRegistrationsFromBrandProfileInput
-var UpdateRegistrationsFromBrandProfileInput_brandProfileId = &sUpdateRegistrationsFromBrandProfileInput_brandProfileId
-var UpdateRegistrationsFromBrandProfileInput_registrationIds = &sUpdateRegistrationsFromBrandProfileInput_registrationIds
-var UpdateRegistrationsFromBrandProfileInput_smartMatch = &sUpdateRegistrationsFromBrandProfileInput_smartMatch
-var UpdateRegistrationsFromBrandProfileInput_onAttributeConflict = &sUpdateRegistrationsFromBrandProfileInput_onAttributeConflict
-var UpdateRegistrationsFromBrandProfileInput_clientToken = &sUpdateRegistrationsFromBrandProfileInput_clientToken
-
-var UpdateRegistrationsFromBrandProfileOutput = &sUpdateRegistrationsFromBrandProfileOutput
-var UpdateRegistrationsFromBrandProfileOutput_results = &sUpdateRegistrationsFromBrandProfileOutput_results
-
-var ValidateNotifyCodeVerificationInput = &sValidateNotifyCodeVerificationInput
-var ValidateNotifyCodeVerificationInput_destinationIdentity = &sValidateNotifyCodeVerificationInput_destinationIdentity
-var ValidateNotifyCodeVerificationInput_referenceId = &sValidateNotifyCodeVerificationInput_referenceId
-var ValidateNotifyCodeVerificationInput_code = &sValidateNotifyCodeVerificationInput_code
-
-var ValidateNotifyCodeVerificationOutput = &sValidateNotifyCodeVerificationOutput
-var ValidateNotifyCodeVerificationOutput_status = &sValidateNotifyCodeVerificationOutput_status
-
-var EndUserMessaging = &smithy.ServiceSchema{Schema: &s_EndUserMessaging, Version: "2026-09-21"}
+var sUzco = s(&iUzco, nil, &t1, kO, &eUzco)
+var snNsb = s(&inNsb, nil, &t2, kO, &enNsb)
+var s1XAB = s(&i1XAB, nil, &t3, kO, &e1XAB)
+var s6j76 = s(&i6j76, nil, &t4, kO, &e6j76)
+var s4ST6 = s(&i4ST6, nil, &t5, kO, &e4ST6)
+var sp4Uo = s(&ip4Uo, nil, &t6, kO, &ep4Uo)
+var sJmx2 = s(&iJmx2, nil, &t7, kO, &eJmx2)
+var sLqUa = s(&iLqUa, nil, &t8, kO, &eLqUa)
+var s0BKJ = s(&i0BKJ, nil, &t9, kO, &e0BKJ)
+var svPUg = s(&ivPUg, nil, &t10, kO, &evPUg)
+var sp1Pl = s(&ip1Pl, nil, &t11, kO, &ep1Pl)
+var s7Jes = s(&i7Jes, nil, &t12, kO, &e7Jes)
+var sDKKJ = s(&iDKKJ, nil, &t13, kO, &eDKKJ)
+var sjNPs = s(&ijNPs, nil, &t14, kO, &ejNPs)
+var sveWg = s(&iveWg, nil, &t15, kO, &eveWg)
+var syzCW = s(&iyzCW, nil, &t16, kO, &eyzCW)
+var shsFS = s(&ihsFS, nil, &t17, kO, &ehsFS)
+var sM9Sf = s(&iM9Sf, nil, &t18, kO, &eM9Sf)
+var sZzsl = s(&iZzsl, nil, &t19, kO, &eZzsl)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
+var s2UXU = s(&i2UXU, nil, &t22, kO, &e2UXU)
+var suD9D = s(&iuD9D, nil, &t23, kO, &euD9D)
+var sjYWP = s(&ijYWP, nil, &t24, kO, &ejYWP)
+var s6PRP = s(&i6PRP, nil, &t25, kO, &e6PRP)
+var sxUqU = s(&ixUqU, nil, &t26, kO, &exUqU)
+var sMIpD = s(&iMIpD, nil, &t27, kO, &eMIpD)
+var sbt6K = s(&ibt6K, nil, nil, kV, &ebt6K)
+var srhKV = s(&irhKV, &mrhKV, &t28, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sFxoi = s(&iFxoi, nil, &t29, kb, &eFxoi)
+var sEtWq = s(&iEtWq, nil, nil, ks, &eEtWq)
+var sQ23f = s(&iQ23f, nil, &t29, ks, &eQ23f)
+var sqvui = s(&iqvui, &mqvui, nil, kT, &eqvui)
+var sH5mH = f("attributeName", &ibceD, nil, &t30, ks, &eH5mH)
+var s8Tfl = f("attributeType", &i4gsN, &m4gsN, nil, ke, &e8Tfl)
+var s2cTX = f("attributeValue", &iA4wH, nil, &t30, ks, &e2cTX)
+var sVQKG = f("attachmentBody", &iFxoi, nil, &t30, kb, &eVQKG)
+var shDjz = f("description", &iQ23f, nil, &t30, ks, &ehDjz)
+var sM8iz = f("category", &iEtWq, nil, nil, ks, &eM8iz)
+var ssvPe = s(&isvPe, &msvPe, nil, kL, &esvPe)
+var sCrx1 = f("member", &iqvui, &mqvui, nil, kT, &eCrx1)
+var sbceD = s(&ibceD, nil, &t29, ks, &ebceD)
+var sxhqu = s(&ixhqu, &mxhqu, nil, kT, &exhqu)
+var s6qVp = f("attributeName", &ibceD, nil, &t30, ks, &e6qVp)
+var srtwA = f("attributeType", &i4gsN, &m4gsN, nil, ke, &ertwA)
+var slVbN = f("mediaDownloadUrl", &iMxGq, nil, &t30, ks, &elVbN)
+var sesz6 = s(&iesz6, &mesz6, nil, kL, &eesz6)
+var sN6jo = f("member", &ixhqu, &mxhqu, nil, kT, &eN6jo)
+var spyVH = s(&ipyVH, &mpyVH, nil, kT, &epyVH)
+var stEhi = f("attributeName", &ibceD, nil, &t30, ks, &etEhi)
+var snjPY = f("attributeType", &i4gsN, &m4gsN, nil, ke, &enjPY)
+var soZq1 = f("description", &iQ23f, nil, &t30, ks, &eoZq1)
+var sGEbr = f("category", &iEtWq, nil, nil, ks, &eGEbr)
+var siGni = f("createdAt", &pTimestamp, nil, nil, kt, &eiGni)
+var sQuQ0 = f("updatedAt", &pTimestamp, nil, nil, kt, &eQuQ0)
+var ssycs = s(&isycs, &msycs, nil, kL, &esycs)
+var spJk7 = f("member", &ipyVH, &mpyVH, nil, kT, &epJk7)
+var s4gsN = s(&i4gsN, &m4gsN, nil, ke, &e4gsN)
+var slWuK = f("TEXT", &pUnit, nil, nil, kT, &elWuK)
+var sAUUQ = f("IMAGE", &pUnit, nil, nil, kT, &eAUUQ)
+var sIaoR = f("DOCUMENT", &pUnit, nil, nil, kT, &eIaoR)
+var sA4wH = s(&iA4wH, nil, &t29, ks, &eA4wH)
+var sy39x = s(&iy39x, nil, nil, ks, &ey39x)
+var sEAvU = s(&iEAvU, &mEAvU, nil, kT, &eEAvU)
+var skSWJ = f("brandProfileId", &iy39x, nil, nil, ks, &ekSWJ)
+var sV03m = f("brandProfileArn", &i5dau, nil, nil, ks, &eV03m)
+var sYW9e = f("brandProfileName", &ipHsZ, nil, nil, ks, &eYW9e)
+var s1QEG = f("status", &ic8Ol, &mc8Ol, nil, ke, &e1QEG)
+var sexJm = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &eexJm)
+var sVg25 = f("createdAt", &pTimestamp, nil, nil, kt, &eVg25)
+var sEzI2 = f("updatedAt", &pTimestamp, nil, nil, kt, &eEzI2)
+var shkpI = s(&ihkpI, &mhkpI, nil, kL, &ehkpI)
+var scc7e = f("member", &iEAvU, &mEAvU, nil, kT, &ecc7e)
+var spHsZ = s(&ipHsZ, nil, nil, ks, &epHsZ)
+var sT5DY = s(&iT5DY, &mT5DY, nil, kT, &eT5DY)
+var s6mST = f("text", &iXhna, &mXhna, nil, kT, &e6mST)
+var sTX2g = f("voice", &i41eF, &m41eF, nil, kT, &eTX2g)
+var sfdwX = f("notify", &isgEP, &msgEP, nil, kT, &efdwX)
+var sQyHh = f("whatsApp", &i6so7, &m6so7, nil, kT, &eQyHh)
+var sMQq9 = s(&iMQq9, nil, &t29, ks, &eMQq9)
+var sHYKl = s(&iHYKl, &mHYKl, nil, kT, &eHYKl)
+var sWW6l = f("codeType", &iLFV6, &mLFV6, nil, ke, &eWW6l)
+var sTKxW = f("codeLength", &ixy4q, nil, nil, ki, &eTKxW)
+var sPUxZ = f("validityPeriodMinutes", &inY1C, nil, nil, ki, &ePUxZ)
+var sTLXE = f("maxAttempts", &iTbs4, nil, nil, ki, &eTLXE)
+var sxy4q = s(&ixy4q, nil, nil, ki, &exy4q)
+var sLFV6 = s(&iLFV6, &mLFV6, nil, ke, &eLFV6)
+var stGkt = f("NUMERIC", &pUnit, nil, nil, kT, &etGkt)
+var sAMRh = f("ALPHA", &pUnit, nil, nil, kT, &eAMRh)
+var smAl5 = f("ALPHANUMERIC", &pUnit, nil, nil, kT, &emAl5)
+var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
+var srXRE = s(&irXRE, &mrXRE, &t31, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var saoOx = s(&iaoOx, nil, &t29, ks, &eaoOx)
+var sWcAG = s(&iWcAG, &mWcAG, nil, kM, &eWcAG)
+var sV9sS = f("key", &iaoOx, nil, &t30, ks, &eV9sS)
+var sQxpY = f("value", &iIH7y, nil, &t30, ks, &eQxpY)
+var sIH7y = s(&iIH7y, nil, &t29, ks, &eIH7y)
+var s6eOx = s(&i6eOx, nil, nil, ks, &e6eOx)
+var sJfke = s(&iJfke, &mJfke, nil, kM, &eJfke)
+var sF4Nq = f("key", &i6eOx, nil, nil, ks, &eF4Nq)
+var sg4dg = f("value", &iA59D, nil, &t30, ks, &eg4dg)
+var sA59D = s(&iA59D, nil, &t29, ks, &eA59D)
+var sJ3O9 = s(&iJ3O9, nil, &t29, ks, &eJ3O9)
+var sHpGg = s(&iHpGg, nil, &t29, ks, &eHpGg)
+var sw1MU = s(&iw1MU, &mw1MU, &t32, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var su8fd = s(&iu8fd, nil, nil, ks, &eu8fd)
+var sF3vW = s(&iF3vW, nil, nil, ks, &eF3vW)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sE9CU = s(&iE9CU, nil, nil, ks, &eE9CU)
+var smfvF = s(&imfvF, &mmfvF, nil, kT, &emfvF)
+var stg2i = f("resourceType", &iTW3Z, &mTW3Z, nil, ke, &etg2i)
+var s48qI = f("resourceId", &iBI5A, nil, nil, ks, &e48qI)
+var sGXV3 = f("resourceArn", &i5dau, nil, nil, ks, &eGXV3)
+var sBI5A = s(&iBI5A, nil, nil, ks, &eBI5A)
+var sieHQ = s(&iieHQ, nil, nil, ks, &eieHQ)
+var smYQg = s(&imYQg, &mmYQg, nil, kL, &emYQg)
+var sRNbI = f("member", &imfvF, &mmfvF, nil, kT, &eRNbI)
+var sTW3Z = s(&iTW3Z, &mTW3Z, nil, ke, &eTW3Z)
+var sO5LU = f("REGISTRATION", &pUnit, nil, nil, kT, &eO5LU)
+var sDF5A = f("BRAND_PROFILE", &pUnit, nil, nil, kT, &eDF5A)
+var sfRHp = s(&ifRHp, &mfRHp, nil, kT, &efRHp)
+var sVdgm = f("jobId", &i00Ac, nil, nil, ks, &eVdgm)
+var s3viV = f("resourceIdentifier", &iieHQ, nil, nil, ks, &e3viV)
+var sHECk = s(&iHECk, &mHECk, nil, kL, &eHECk)
+var sGUPp = f("member", &ifRHp, &mfRHp, nil, kT, &eGUPp)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var saTOs = f("SUCCESS", &pUnit, nil, nil, kT, &eaTOs)
+var saLYO = f("PROCESSING", &pUnit, nil, nil, kT, &eaLYO)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sd2x4 = s(&id2x4, &md2x4, nil, kT, &ed2x4)
+var s6Ev1 = f("jobId", &i00Ac, nil, nil, ks, &e6Ev1)
+var s6ZDF = f("status", &iuDlJ, &muDlJ, nil, ke, &e6ZDF)
+var spioC = f("operationType", &iE9CU, nil, nil, ks, &epioC)
+var sQ4dQ = f("createdAt", &pTimestamp, nil, nil, kt, &eQ4dQ)
+var shbxm = f("updatedAt", &pTimestamp, nil, nil, kt, &ehbxm)
+var sztlx = f("brandProfileId", &iy39x, nil, nil, ks, &eztlx)
+var s2brc = f("errorCode", &iu8fd, nil, nil, ks, &e2brc)
+var sCqk5 = f("errorMessage", &iF3vW, nil, nil, ks, &eCqk5)
+var sqxLF = f("resources", &imYQg, &mmYQg, nil, kL, &eqxLF)
+var s0nmi = s(&i0nmi, &m0nmi, nil, kL, &e0nmi)
+var sGqzc = f("member", &id2x4, &md2x4, nil, kT, &eGqzc)
+var svN3g = s(&ivN3g, nil, nil, ks, &evN3g)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sTbs4 = s(&iTbs4, nil, nil, ki, &eTbs4)
+var sMxGq = s(&iMxGq, nil, &t29, ks, &eMxGq)
+var s52jg = s(&i52jg, nil, nil, ks, &e52jg)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sMCHD = s(&iMCHD, &mMCHD, nil, ke, &eMCHD)
+var sU7oz = f("TEXT", &pUnit, nil, nil, kT, &eU7oz)
+var s7HO2 = f("VOICE", &pUnit, nil, nil, kT, &e7HO2)
+var sLyOb = f("WHATSAPP", &pUnit, nil, nil, kT, &eLyOb)
+var s5iUD = s(&i5iUD, &m5iUD, nil, kT, &e5iUD)
+var sAZmx = f("notifyCodeConfigurationId", &icWZH, nil, nil, ks, &eAZmx)
+var sEQdM = f("notifyCodeConfigurationArn", &i5dau, nil, nil, ks, &eEQdM)
+var sEzRw = f("notifyCodeConfigurationName", &iABX9, nil, nil, ks, &eEzRw)
+var s0NPl = f("codeConfigurationParameters", &iHYKl, &mHYKl, nil, kT, &e0NPl)
+var slKlT = f("channelParameters", &iT5DY, &mT5DY, nil, kT, &elKlT)
+var sz65y = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &ez65y)
+var s39zY = f("createdAt", &pTimestamp, nil, nil, kt, &e39zY)
+var s6fxJ = f("updatedAt", &pTimestamp, nil, nil, kt, &e6fxJ)
+var scWZH = s(&icWZH, nil, nil, ks, &ecWZH)
+var s8PwQ = s(&i8PwQ, nil, nil, ks, &e8PwQ)
+var sg0bv = s(&ig0bv, &mg0bv, nil, kL, &eg0bv)
+var sS5yX = f("member", &i5iUD, &m5iUD, nil, kT, &eS5yX)
+var sABX9 = s(&iABX9, nil, nil, ks, &eABX9)
+var ssgEP = s(&isgEP, &msgEP, nil, kT, &esgEP)
+var stP9K = f("notifyTemplateId", &iLZLr, nil, nil, ks, &etP9K)
+var sPH4J = f("voiceId", &im5uy, nil, nil, ks, &ePH4J)
+var sLZLr = s(&iLZLr, nil, nil, ks, &eLZLr)
+var sM66r = s(&iM66r, &mM66r, nil, ke, &eM66r)
+var s39e9 = f("REPLACE", &pUnit, nil, nil, kT, &e39e9)
+var s3w9n = f("PRESERVE", &pUnit, nil, nil, kT, &e3w9n)
+var sDCSJ = s(&iDCSJ, nil, nil, ks, &eDCSJ)
+var sF4W8 = s(&iF4W8, nil, nil, ks, &eF4W8)
+var sAJN2 = s(&iAJN2, &mAJN2, nil, kT, &eAJN2)
+var sGr4S = f("registrationId", &ip3uH, nil, nil, ks, &eGr4S)
+var s2uoE = f("registrationType", &iX0Kk, nil, nil, ks, &e2uoE)
+var sTITS = f("createdAt", &pTimestamp, nil, nil, kt, &eTITS)
+var s2Deg = f("smartMatchUsed", &pBoolean, nil, nil, kz, &e2Deg)
+var sD0Kl = s(&iD0Kl, &mD0Kl, nil, kL, &eD0Kl)
+var sGgRT = f("member", &iAJN2, &mAJN2, nil, kT, &eGgRT)
+var sp3uH = s(&ip3uH, nil, nil, ks, &ep3uH)
+var sKcXo = s(&iKcXo, &mKcXo, nil, kL, &eKcXo)
+var smRjd = f("member", &i0Cdq, nil, nil, ks, &emRjd)
+var s0Cdq = s(&i0Cdq, nil, nil, ks, &e0Cdq)
+var sX0Kk = s(&iX0Kk, nil, nil, ks, &eX0Kk)
+var skCFx = s(&ikCFx, &mkCFx, nil, kL, &ekCFx)
+var s63Cj = f("member", &iX0Kk, nil, nil, ks, &e63Cj)
+var svunP = s(&ivunP, &mvunP, &t33, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s0a0b = s(&i0a0b, &m0a0b, &t34, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var syzjf = f("BLOCKED", &pUnit, nil, nil, kT, &eyzjf)
+var s8atl = f("PAUSED", &pUnit, nil, nil, kT, &e8atl)
+var svV9Z = f("CANCELLED", &pUnit, nil, nil, kT, &evV9Z)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sXhna = s(&iXhna, &mXhna, nil, kT, &eXhna)
+var sZZnz = f("inlineTemplateBody", &iHpGg, nil, &t30, ks, &eZZnz)
+var sGcVp = f("destinationCountryParameters", &iJfke, &mJfke, nil, kM, &eGcVp)
+var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sUUIF = s(&iUUIF, &mUUIF, nil, kT, &eUUIF)
+var sgKTL = f("text", &iAd4m, &mAd4m, nil, kT, &egKTL)
+var sO500 = f("voice", &iiol4, &miol4, nil, kT, &eO500)
+var sUjoP = f("notify", &i0oDU, &m0oDU, nil, kT, &eUjoP)
+var sSxN9 = f("whatsApp", &i03Ix, &m03Ix, nil, kT, &eSxN9)
+var sKoVS = s(&iKoVS, &mKoVS, nil, kT, &eKoVS)
+var s5riB = f("codeType", &iLFV6, &mLFV6, nil, ke, &e5riB)
+var sp9gv = f("codeLength", &ixy4q, nil, nil, ki, &ep9gv)
+var sG4ZV = f("validityPeriodMinutes", &inY1C, nil, nil, ki, &eG4ZV)
+var sGcG7 = f("maxAttempts", &iTbs4, nil, nil, ki, &eGcG7)
+var sHHyI = s(&iHHyI, &mHHyI, nil, kM, &eHHyI)
+var sH4CM = f("key", &i6eOx, nil, nil, ks, &eH4CM)
+var s3u7e = f("value", &iA59D, nil, &t30, ks, &e3u7e)
+var sMItl = s(&iMItl, nil, &t29, ks, &eMItl)
+var siQ2p = s(&iiQ2p, nil, nil, ks, &eiQ2p)
+var s0oDU = s(&i0oDU, &m0oDU, nil, kT, &e0oDU)
+var ssgqu = f("notifyTemplateId", &iRTEB, nil, nil, ks, &esgqu)
+var ssxur = f("voiceId", &iESzn, nil, nil, ks, &esxur)
+var sRTEB = s(&iRTEB, nil, nil, ks, &eRTEB)
+var sAd4m = s(&iAd4m, &mAd4m, nil, kT, &eAd4m)
+var svUtm = f("inlineTemplateBody", &iMItl, nil, &t30, ks, &evUtm)
+var seeXv = f("destinationCountryParameters", &iHHyI, &mHHyI, nil, kM, &eeeXv)
+var sESzn = s(&iESzn, nil, nil, ks, &eESzn)
+var siol4 = s(&iiol4, &miol4, nil, kT, &eiol4)
+var sGeIs = f("inlineTemplateBody", &iMItl, nil, &t30, ks, &eGeIs)
+var sdAQP = f("languageCode", &iiQ2p, nil, nil, ks, &edAQP)
+var scv1y = f("voiceId", &iESzn, nil, nil, ks, &ecv1y)
+var sLcf5 = f("voiceMessageBodyTextType", &ixdbc, &mxdbc, nil, ke, &eLcf5)
+var s03Ix = s(&i03Ix, &m03Ix, nil, kT, &e03Ix)
+var s0GNb = f("whatsAppTemplateName", &idmgS, nil, nil, ks, &e0GNb)
+var sOI9B = f("languageCode", &iiQ2p, nil, nil, ks, &eOI9B)
+var sdmgS = s(&idmgS, nil, nil, ks, &edmgS)
+var sOfYK = s(&iOfYK, &mOfYK, &t36, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOi8Z = f("path", &pString, nil, nil, ks, &eOi8Z)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var snY1C = s(&inY1C, nil, nil, ki, &enY1C)
+var snhvv = s(&inhvv, nil, &t29, ks, &enhvv)
+var sVYh0 = s(&iVYh0, nil, nil, ks, &eVYh0)
+var scDHS = s(&icDHS, &mcDHS, nil, ke, &ecDHS)
+var siZo7 = f("VALID", &pUnit, nil, nil, kT, &eiZo7)
+var sfSMz = f("INVALID", &pUnit, nil, nil, kT, &efSMz)
+var sm5uy = s(&im5uy, nil, nil, ks, &em5uy)
+var sxdbc = s(&ixdbc, &mxdbc, nil, ke, &exdbc)
+var sNO4U = f("TEXT", &pUnit, nil, nil, kT, &eNO4U)
+var sW7K5 = f("SSML", &pUnit, nil, nil, kT, &eW7K5)
+var s41eF = s(&i41eF, &m41eF, nil, kT, &e41eF)
+var s68iG = f("inlineTemplateBody", &iHpGg, nil, &t30, ks, &e68iG)
+var sYxlx = f("languageCode", &ivN3g, nil, nil, ks, &eYxlx)
+var sbbpW = f("voiceId", &im5uy, nil, nil, ks, &ebbpW)
+var sD42z = f("voiceMessageBodyTextType", &ixdbc, &mxdbc, nil, ke, &eD42z)
+var s6so7 = s(&i6so7, &m6so7, nil, kT, &e6so7)
+var sjP32 = f("whatsAppTemplateName", &iUqTS, nil, nil, ks, &ejP32)
+var s57mP = f("languageCode", &ivN3g, nil, nil, ks, &e57mP)
+var sUqTS = s(&iUqTS, nil, nil, ks, &eUqTS)
+var sidaM = s(&iidaM, &midaM, nil, kT, &eidaM)
+var smmMi = f("brandProfileId", &iy39x, nil, &t37, ks, &emmMi)
+var sVEl8 = f("attributes", &isvPe, &msvPe, nil, kL, &eVEl8)
+var s6bGa = f("clientToken", &iMQq9, nil, &t30, ks, &e6bGa)
+var szAM6 = s(&izAM6, &mzAM6, nil, kT, &ezAM6)
+var sOBHZ = f("attributes", &iesz6, &mesz6, nil, kL, &eOBHZ)
+var sTw9B = s(&iTw9B, &mTw9B, nil, kT, &eTw9B)
+var s5dui = f("registrationId", &i0Cdq, nil, nil, ks, &e5dui)
+var sWlCk = f("brandProfileName", &ipHsZ, nil, nil, ks, &eWlCk)
+var seMoj = f("smartMatch", &pBoolean, nil, nil, kz, &eeMoj)
+var sRKoC = f("tags", &ivT8A, &mvT8A, nil, kL, &eRKoC)
+var sCTXe = f("clientToken", &iMQq9, nil, &t30, ks, &eCTXe)
+var sCCSL = s(&iCCSL, &mCCSL, nil, kT, &eCCSL)
+var smdFF = f("results", &iHECk, &mHECk, nil, kL, &emdFF)
+var sEPI8 = s(&iEPI8, &mEPI8, nil, kT, &eEPI8)
+var s6NBz = f("brandProfileName", &ipHsZ, nil, nil, ks, &e6NBz)
+var sZpuV = f("clientToken", &iMQq9, nil, &t30, ks, &eZpuV)
+var sahc8 = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &eahc8)
+var sHrzu = f("tags", &ivT8A, &mvT8A, nil, kL, &eHrzu)
+var se8gR = s(&ie8gR, &me8gR, nil, kT, &ee8gR)
+var s7lBb = f("brandProfileId", &iy39x, nil, nil, ks, &e7lBb)
+var s63Fq = f("brandProfileArn", &i5dau, nil, nil, ks, &e63Fq)
+var sWCVP = f("brandProfileName", &ipHsZ, nil, nil, ks, &eWCVP)
+var sFNXY = f("status", &ic8Ol, &mc8Ol, nil, ke, &eFNXY)
+var sas3N = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &eas3N)
+var snowf = f("createdAt", &pTimestamp, nil, nil, kt, &enowf)
+var sSllQ = f("updatedAt", &pTimestamp, nil, nil, kt, &eSllQ)
+var sY6fd = f("attributesCreated", &pInteger, nil, nil, ki, &eY6fd)
+var sC7ro = s(&iC7ro, &mC7ro, nil, kT, &eC7ro)
+var sjxD8 = f("notifyCodeConfigurationName", &iABX9, nil, nil, ks, &ejxD8)
+var s6iSq = f("codeConfigurationParameters", &iHYKl, &mHYKl, nil, kT, &e6iSq)
+var sQDF9 = f("channelParameters", &iT5DY, &mT5DY, nil, kT, &eQDF9)
+var sgIVH = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &egIVH)
+var sXwZR = f("clientToken", &iMQq9, nil, &t30, ks, &eXwZR)
+var swr6H = f("tags", &ivT8A, &mvT8A, nil, kL, &ewr6H)
+var sO66e = s(&iO66e, &mO66e, nil, kT, &eO66e)
+var ssmKU = f("notifyCodeConfiguration", &i5iUD, &m5iUD, nil, kT, &esmKU)
+var s2qqK = s(&i2qqK, &m2qqK, nil, kT, &e2qqK)
+var sqvmg = f("brandProfileId", &iy39x, nil, &t37, ks, &eqvmg)
+var soiga = f("registrationTypes", &ikCFx, &mkCFx, nil, kL, &eoiga)
+var scNUL = f("smartMatch", &pBoolean, nil, nil, kz, &ecNUL)
+var sXsHc = f("clientToken", &iMQq9, nil, &t30, ks, &eXsHc)
+var shnhS = s(&ihnhS, &mhnhS, nil, kT, &ehnhS)
+var s97sW = f("results", &iHECk, &mHECk, nil, kL, &e97sW)
+var sSUmq = s(&iSUmq, &mSUmq, nil, kT, &eSUmq)
+var so8tK = f("brandProfileId", &iy39x, nil, &t37, ks, &eo8tK)
+var s5otv = f("attributeName", &ibceD, nil, &t38, ks, &e5otv)
+var so2Wb = s(&io2Wb, &mo2Wb, nil, kT, &eo2Wb)
+var s0bfW = f("brandProfileId", &iy39x, nil, nil, ks, &e0bfW)
+var s6PP8 = f("attributeName", &ibceD, nil, &t30, ks, &e6PP8)
+var sxkdp = s(&ixkdp, &mxkdp, nil, kT, &exkdp)
+var sW2Mp = f("brandProfileId", &iy39x, nil, &t37, ks, &eW2Mp)
+var soOWV = s(&ioOWV, &moOWV, nil, kT, &eoOWV)
+var saD79 = f("brandProfileId", &iy39x, nil, nil, ks, &eaD79)
+var sIR16 = f("brandProfileArn", &i5dau, nil, nil, ks, &eIR16)
+var shDMC = s(&ihDMC, &mhDMC, nil, kT, &ehDMC)
+var sSVQn = f("notifyCodeConfigurationId", &i8PwQ, nil, &t37, ks, &eSVQn)
+var sn5hh = s(&in5hh, nil, nil, kT, &en5hh)
+var s03Z3 = s(&i03Z3, &m03Z3, nil, kT, &e03Z3)
+var sD0A1 = f("brandProfileId", &iy39x, nil, &t37, ks, &eD0A1)
+var srEdE = f("attributeName", &ibceD, nil, &t38, ks, &erEdE)
+var sVfDt = s(&iVfDt, &mVfDt, nil, kT, &eVfDt)
+var sWk6l = f("attributeName", &ibceD, nil, &t30, ks, &eWk6l)
+var s5L3v = f("attributeType", &i4gsN, &m4gsN, nil, ke, &e5L3v)
+var sFBrE = f("attributeValue", &iA4wH, nil, &t30, ks, &eFBrE)
+var sS1Hu = f("description", &iQ23f, nil, &t30, ks, &eS1Hu)
+var sMoKc = f("category", &iEtWq, nil, nil, ks, &eMoKc)
+var sUxng = f("mediaContentType", &pString, nil, nil, ks, &eUxng)
+var sB0Lf = f("mediaSizeBytes", &pLong, nil, nil, kl, &eB0Lf)
+var sRuME = f("mediaDownloadUrl", &iMxGq, nil, &t30, ks, &eRuME)
+var sftFl = f("createdAt", &pTimestamp, nil, nil, kt, &eftFl)
+var s2uQv = f("updatedAt", &pTimestamp, nil, nil, kt, &e2uQv)
+var sei5U = s(&iei5U, &mei5U, nil, kT, &eei5U)
+var s8F0o = f("brandProfileId", &iy39x, nil, &t37, ks, &e8F0o)
+var sgupb = s(&igupb, &mgupb, nil, kT, &egupb)
+var s8Tr2 = f("brandProfileId", &iy39x, nil, nil, ks, &e8Tr2)
+var sjWFK = f("brandProfileArn", &i5dau, nil, nil, ks, &ejWFK)
+var sw4aW = f("brandProfileName", &ipHsZ, nil, nil, ks, &ew4aW)
+var s9Ykd = f("status", &ic8Ol, &mc8Ol, nil, ke, &e9Ykd)
+var sRigf = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &eRigf)
+var sbYDu = f("createdAt", &pTimestamp, nil, nil, kt, &ebYDu)
+var sQEdc = f("updatedAt", &pTimestamp, nil, nil, kt, &eQEdc)
+var sePw1 = s(&iePw1, &mePw1, nil, kT, &eePw1)
+var so1pj = f("jobId", &i00Ac, nil, &t37, ks, &eo1pj)
+var sLr36 = s(&iLr36, &mLr36, nil, kT, &eLr36)
+var sjtgZ = f("jobId", &i00Ac, nil, nil, ks, &ejtgZ)
+var sNrF3 = f("status", &iuDlJ, &muDlJ, nil, ke, &eNrF3)
+var s0pwQ = f("operationType", &iE9CU, nil, nil, ks, &e0pwQ)
+var stv9c = f("createdAt", &pTimestamp, nil, nil, kt, &etv9c)
+var sxCV3 = f("updatedAt", &pTimestamp, nil, nil, kt, &exCV3)
+var sHbVB = f("brandProfileId", &iy39x, nil, nil, ks, &eHbVB)
+var srfuK = f("errorCode", &iu8fd, nil, nil, ks, &erfuK)
+var srbvI = f("errorMessage", &iF3vW, nil, nil, ks, &erbvI)
+var suBFE = f("resources", &imYQg, &mmYQg, nil, kL, &euBFE)
+var sxUoe = s(&ixUoe, &mxUoe, nil, kT, &exUoe)
+var sfNX1 = f("notifyCodeConfigurationId", &i8PwQ, nil, &t37, ks, &efNX1)
+var s5QdX = s(&i5QdX, &m5QdX, nil, kT, &e5QdX)
+var s1ed0 = f("notifyCodeConfiguration", &i5iUD, &m5iUD, nil, kT, &e1ed0)
+var s8ycg = s(&i8ycg, &m8ycg, nil, kT, &e8ycg)
+var sytOf = f("brandProfileId", &iy39x, nil, &t37, ks, &eytOf)
+var sC1XE = f("nextToken", &iEW8R, nil, &t39, ks, &eC1XE)
+var sC54r = f("maxResults", &iXYwW, nil, &t40, ki, &eC54r)
+var seA75 = s(&ieA75, &meA75, nil, kT, &eeA75)
+var sHdji = f("brandProfileAttributes", &isycs, &msycs, nil, kL, &eHdji)
+var sEPSr = f("nextToken", &iEW8R, nil, nil, ks, &eEPSr)
+var sLlH6 = s(&iLlH6, &mLlH6, nil, kT, &eLlH6)
+var sdfWI = f("nextToken", &iEW8R, nil, &t39, ks, &edfWI)
+var ssf4V = f("maxResults", &iXYwW, nil, &t40, ki, &esf4V)
+var s0oZc = s(&i0oZc, &m0oZc, nil, kT, &e0oZc)
+var shAsd = f("brandProfiles", &ihkpI, &mhkpI, nil, kL, &ehAsd)
+var sSumP = f("nextToken", &iEW8R, nil, nil, ks, &eSumP)
+var s5E3k = s(&i5E3k, &m5E3k, nil, kT, &e5E3k)
+var s3ymj = f("maxResults", &iXYwW, nil, &t40, ki, &e3ymj)
+var snUB7 = f("nextToken", &iEW8R, nil, &t39, ks, &enUB7)
+var skYjj = f("status", &iuDlJ, &muDlJ, &t41, ke, &ekYjj)
+var sMj7W = f("brandProfileId", &iy39x, nil, &t42, ks, &eMj7W)
+var sKqFV = f("operationType", &iE9CU, nil, &t43, ks, &eKqFV)
+var sBTe2 = s(&iBTe2, &mBTe2, nil, kT, &eBTe2)
+var sasUa = f("jobs", &i0nmi, &m0nmi, nil, kL, &easUa)
+var s67PZ = f("nextToken", &iEW8R, nil, nil, ks, &e67PZ)
+var sQLVn = s(&iQLVn, &mQLVn, nil, kT, &eQLVn)
+var sc8Ev = f("maxResults", &iXYwW, nil, &t40, ki, &ec8Ev)
+var sxcqf = f("nextToken", &iEW8R, nil, &t39, ks, &excqf)
+var s4ZxO = s(&i4ZxO, &m4ZxO, nil, kT, &e4ZxO)
+var sJDpi = f("notifyCodeConfigurations", &ig0bv, &mg0bv, nil, kL, &eJDpi)
+var sgpJP = f("nextToken", &iEW8R, nil, nil, ks, &egpJP)
+var som9R = s(&iom9R, &mom9R, nil, kT, &eom9R)
+var sjf4e = f("brandProfileId", &iy39x, nil, &t37, ks, &ejf4e)
+var s8Va8 = f("maxResults", &iXYwW, nil, &t40, ki, &e8Va8)
+var sJ9SI = f("nextToken", &iEW8R, nil, &t39, ks, &eJ9SI)
+var s0mo1 = s(&i0mo1, &m0mo1, nil, kT, &e0mo1)
+var sLEI3 = f("registrationAssociations", &iD0Kl, &mD0Kl, nil, kL, &eLEI3)
+var stUKP = f("nextToken", &iEW8R, nil, nil, ks, &etUKP)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &i5dau, nil, &t37, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var sti7S = s(&iti7S, &mti7S, nil, kT, &eti7S)
+var svDkR = f("channel", &iMCHD, &mMCHD, nil, ke, &evDkR)
+var sHbvo = f("destinationIdentity", &iJ3O9, nil, &t30, ks, &eHbvo)
+var svHJM = f("originationIdentity", &iDCSJ, nil, nil, ks, &evHJM)
+var sQISy = f("notifyCodeConfiguration", &i8PwQ, nil, nil, ks, &eQISy)
+var s9r0u = f("overrideChannelParameters", &iT5DY, &mT5DY, nil, kT, &e9r0u)
+var spOM3 = f("overrideCodeConfigurationParameters", &iHYKl, &mHYKl, nil, kT, &epOM3)
+var sT74w = f("configurationSetName", &imrqU, nil, nil, ks, &eT74w)
+var sDaW1 = f("context", &iWcAG, &mWcAG, nil, kM, &eDaW1)
+var siZY9 = f("referenceId", &iF4W8, nil, nil, ks, &eiZY9)
+var sVvtP = s(&iVvtP, &mVvtP, nil, kT, &eVvtP)
+var sjP8H = f("verificationId", &iVYh0, nil, nil, ks, &ejP8H)
+var sk8zu = f("messageId", &i52jg, nil, nil, ks, &ek8zu)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &i5dau, nil, &t37, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &i5dau, nil, &t37, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t44, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sFcAr = s(&iFcAr, &mFcAr, nil, kT, &eFcAr)
+var sifPM = f("brandProfileId", &iy39x, nil, &t37, ks, &eifPM)
+var sXu2N = f("attributeName", &ibceD, nil, &t38, ks, &eXu2N)
+var sn3ga = f("attributeValue", &iA4wH, nil, &t30, ks, &en3ga)
+var sgvaN = f("attachmentBody", &pBlob, nil, nil, kb, &egvaN)
+var s01No = f("description", &iQ23f, nil, &t30, ks, &e01No)
+var smODn = f("category", &iEtWq, nil, nil, ks, &emODn)
+var s38et = s(&i38et, &m38et, nil, kT, &e38et)
+var sbgzp = f("attributeName", &ibceD, nil, &t30, ks, &ebgzp)
+var snij6 = f("attributeType", &i4gsN, &m4gsN, nil, ke, &enij6)
+var sh4Op = f("attributeValue", &iA4wH, nil, &t30, ks, &eh4Op)
+var swHav = f("description", &iQ23f, nil, &t30, ks, &ewHav)
+var sqO1Q = f("category", &iEtWq, nil, nil, ks, &eqO1Q)
+var sXx56 = f("mediaContentType", &pString, nil, nil, ks, &eXx56)
+var sYt04 = f("mediaSizeBytes", &pLong, nil, nil, kl, &eYt04)
+var seD7A = f("createdAt", &pTimestamp, nil, nil, kt, &eeD7A)
+var sbmQS = f("updatedAt", &pTimestamp, nil, nil, kt, &ebmQS)
+var sQs4p = s(&iQs4p, &mQs4p, nil, kT, &eQs4p)
+var s5e00 = f("brandProfileId", &iy39x, nil, &t37, ks, &e5e00)
+var sOnjj = f("registrationId", &i0Cdq, nil, nil, ks, &eOnjj)
+var svRAu = f("smartMatch", &pBoolean, nil, nil, kz, &evRAu)
+var sErCB = f("onAttributeConflict", &iM66r, &mM66r, nil, ke, &eErCB)
+var sK33T = f("clientToken", &iMQq9, nil, &t30, ks, &eK33T)
+var siBV1 = s(&iiBV1, &miBV1, nil, kT, &eiBV1)
+var spbIb = f("results", &iHECk, &mHECk, nil, kL, &epbIb)
+var sgw5x = s(&igw5x, &mgw5x, nil, kT, &egw5x)
+var sRswI = f("brandProfileId", &iy39x, nil, &t37, ks, &eRswI)
+var sjvmg = f("brandProfileName", &ipHsZ, nil, nil, ks, &ejvmg)
+var shoJU = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &ehoJU)
+var s6Oht = s(&i6Oht, &m6Oht, nil, kT, &e6Oht)
+var s0FjM = f("brandProfileId", &iy39x, nil, nil, ks, &e0FjM)
+var szaxm = f("brandProfileArn", &i5dau, nil, nil, ks, &ezaxm)
+var s6zvn = f("brandProfileName", &ipHsZ, nil, nil, ks, &e6zvn)
+var sl1yc = f("status", &ic8Ol, &mc8Ol, nil, ke, &el1yc)
+var s6aRs = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &e6aRs)
+var sMSEC = f("createdAt", &pTimestamp, nil, nil, kt, &eMSEC)
+var smw7I = f("updatedAt", &pTimestamp, nil, nil, kt, &emw7I)
+var sj9TF = s(&ij9TF, &mj9TF, nil, kT, &ej9TF)
+var s8v26 = f("notifyCodeConfigurationId", &i8PwQ, nil, &t37, ks, &e8v26)
+var sdheI = f("notifyCodeConfigurationName", &iABX9, nil, nil, ks, &edheI)
+var sx6TV = f("codeConfigurationParameters", &iKoVS, &mKoVS, nil, kT, &ex6TV)
+var sk9ml = f("channelParameters", &iUUIF, &mUUIF, nil, kT, &ek9ml)
+var stMAM = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &etMAM)
+var sABAx = s(&iABAx, &mABAx, nil, kT, &eABAx)
+var samQ1 = f("notifyCodeConfiguration", &i5iUD, &m5iUD, nil, kT, &eamQ1)
+var sySYc = s(&iySYc, &mySYc, nil, kT, &eySYc)
+var sJ74T = f("brandProfileId", &iy39x, nil, &t37, ks, &eJ74T)
+var swmWI = f("registrationIds", &iKcXo, &mKcXo, nil, kL, &ewmWI)
+var slRho = f("smartMatch", &pBoolean, nil, nil, kz, &elRho)
+var sYcTN = f("onAttributeConflict", &iM66r, &mM66r, nil, ke, &eYcTN)
+var s8qDM = f("clientToken", &iMQq9, nil, &t30, ks, &e8qDM)
+var sSaoh = s(&iSaoh, &mSaoh, nil, kT, &eSaoh)
+var sD9ED = f("results", &iHECk, &mHECk, nil, kL, &eD9ED)
+var sOLto = s(&iOLto, &mOLto, nil, kT, &eOLto)
+var syn0a = f("destinationIdentity", &iJ3O9, nil, &t30, ks, &eyn0a)
+var sqnOG = f("referenceId", &iF4W8, nil, nil, ks, &eqnOG)
+var sSdDy = f("code", &inhvv, nil, &t30, ks, &eSdDy)
+var sxe1R = s(&ixe1R, &mxe1R, nil, kT, &exe1R)
+var sN4Wh = f("status", &icDHS, &mcDHS, nil, ke, &eN4Wh)
+
+var CreateBrandProfile = &sUzco
+
+var CreateBrandProfileAttributes = &snNsb
+
+var CreateBrandProfileFromRegistration = &s1XAB
+
+var CreateNotifyCodeConfiguration = &s6j76
+
+var CreateRegistrationsFromBrandProfile = &s4ST6
+
+var DeleteBrandProfile = &sp4Uo
+
+var DeleteBrandProfileAttribute = &sJmx2
+
+var DeleteNotifyCodeConfiguration = &sLqUa
+
+var GetBrandProfile = &s0BKJ
+
+var GetBrandProfileAttribute = &svPUg
+
+var GetJob = &sp1Pl
+
+var GetNotifyCodeConfiguration = &s7Jes
+
+var ListBrandProfileAttributes = &sDKKJ
+
+var ListBrandProfiles = &sjNPs
+
+var ListJobs = &sveWg
+
+var ListNotifyCodeConfigurations = &syzCW
+
+var ListRegistrationsFromBrandProfile = &shsFS
+
+var ListTagsForResource = &sM9Sf
+
+var SendNotifyCodeVerification = &sZzsl
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBrandProfile = &s2UXU
+
+var UpdateBrandProfileAttribute = &suD9D
+
+var UpdateBrandProfileFromRegistration = &sjYWP
+
+var UpdateNotifyCodeConfiguration = &s6PRP
+
+var UpdateRegistrationsFromBrandProfile = &sxUqU
+
+var ValidateNotifyCodeVerification = &sMIpD
+
+var _EndUserMessaging = &sbt6K
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AmazonResourceName = &s5dau
+
+var _AttachmentBody = &sFxoi
+
+var _BrandProfileAttributeCategory = &sEtWq
+
+var _BrandProfileAttributeDescription = &sQ23f
+
+var BrandProfileAttributeInput = &sqvui
+var BrandProfileAttributeInput_attributeName = &sH5mH
+var BrandProfileAttributeInput_attributeType = &s8Tfl
+var BrandProfileAttributeInput_attributeValue = &s2cTX
+var BrandProfileAttributeInput_attachmentBody = &sVQKG
+var BrandProfileAttributeInput_description = &shDjz
+var BrandProfileAttributeInput_category = &sM8iz
+
+var _BrandProfileAttributeInputList = &ssvPe
+var _BrandProfileAttributeInputList_member = &sCrx1
+
+var _BrandProfileAttributeName = &sbceD
+
+var BrandProfileAttributeOutput = &sxhqu
+var BrandProfileAttributeOutput_attributeName = &s6qVp
+var BrandProfileAttributeOutput_attributeType = &srtwA
+var BrandProfileAttributeOutput_mediaDownloadUrl = &slVbN
+
+var _BrandProfileAttributeOutputList = &sesz6
+var _BrandProfileAttributeOutputList_member = &sN6jo
+
+var BrandProfileAttributeSummary = &spyVH
+var BrandProfileAttributeSummary_attributeName = &stEhi
+var BrandProfileAttributeSummary_attributeType = &snjPY
+var BrandProfileAttributeSummary_description = &soZq1
+var BrandProfileAttributeSummary_category = &sGEbr
+var BrandProfileAttributeSummary_createdAt = &siGni
+var BrandProfileAttributeSummary_updatedAt = &sQuQ0
+
+var _BrandProfileAttributeSummaryList = &ssycs
+var _BrandProfileAttributeSummaryList_member = &spJk7
+
+var BrandProfileAttributeType = &s4gsN
+var BrandProfileAttributeType_TEXT = &slWuK
+var BrandProfileAttributeType_IMAGE = &sAUUQ
+var BrandProfileAttributeType_DOCUMENT = &sIaoR
+
+var _BrandProfileAttributeValue = &sA4wH
+
+var _BrandProfileIdOrArn = &sy39x
+
+var BrandProfileInfo = &sEAvU
+var BrandProfileInfo_brandProfileId = &skSWJ
+var BrandProfileInfo_brandProfileArn = &sV03m
+var BrandProfileInfo_brandProfileName = &sYW9e
+var BrandProfileInfo_status = &s1QEG
+var BrandProfileInfo_deletionProtectionEnabled = &sexJm
+var BrandProfileInfo_createdAt = &sVg25
+var BrandProfileInfo_updatedAt = &sEzI2
+
+var _BrandProfileInfoList = &shkpI
+var _BrandProfileInfoList_member = &scc7e
+
+var _BrandProfileName = &spHsZ
+
+var ChannelParameters = &sT5DY
+var ChannelParameters_text = &s6mST
+var ChannelParameters_voice = &sTX2g
+var ChannelParameters_notify = &sfdwX
+var ChannelParameters_whatsApp = &sQyHh
+
+var _ClientToken = &sMQq9
+
+var CodeConfigurationParameters = &sHYKl
+var CodeConfigurationParameters_codeType = &sWW6l
+var CodeConfigurationParameters_codeLength = &sTKxW
+var CodeConfigurationParameters_validityPeriodMinutes = &sPUxZ
+var CodeConfigurationParameters_maxAttempts = &sTLXE
+
+var _CodeLength = &sxy4q
+
+var CodeType = &sLFV6
+var CodeType_NUMERIC = &stGkt
+var CodeType_ALPHA = &sAMRh
+var CodeType_ALPHANUMERIC = &smAl5
+
+var _ConfigurationSetName = &smrqU
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _ContextKey = &saoOx
+
+var _ContextMap = &sWcAG
+var _ContextMap_key = &sV9sS
+var _ContextMap_value = &sQxpY
+
+var _ContextValue = &sIH7y
+
+var _DestinationCountryParameterKey = &s6eOx
+
+var _DestinationCountryParameters = &sJfke
+var _DestinationCountryParameters_key = &sF4Nq
+var _DestinationCountryParameters_value = &sg4dg
+
+var _DestinationCountryParameterValue = &sA59D
+
+var _DestinationIdentity = &sJ3O9
+
+var _InlineTemplateBody = &sHpGg
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JobErrorCode = &su8fd
+
+var _JobErrorMessage = &sF3vW
+
+var _JobId = &s00Ac
+
+var _JobOperationType = &sE9CU
+
+var JobResource = &smfvF
+var JobResource_resourceType = &stg2i
+var JobResource_resourceId = &s48qI
+var JobResource_resourceArn = &sGXV3
+
+var _JobResourceId = &sBI5A
+
+var _JobResourceIdentifier = &sieHQ
+
+var _JobResourceList = &smYQg
+var _JobResourceList_member = &sRNbI
+
+var JobResourceType = &sTW3Z
+var JobResourceType_REGISTRATION = &sO5LU
+var JobResourceType_BRAND_PROFILE = &sDF5A
+
+var JobResult = &sfRHp
+var JobResult_jobId = &sVdgm
+var JobResult_resourceIdentifier = &s3viV
+
+var _JobResults = &sHECk
+var _JobResults_member = &sGUPp
+
+var JobStatus = &suDlJ
+var JobStatus_SUCCESS = &saTOs
+var JobStatus_PROCESSING = &saLYO
+var JobStatus_FAILED = &sVHJ7
+
+var JobSummary = &sd2x4
+var JobSummary_jobId = &s6Ev1
+var JobSummary_status = &s6ZDF
+var JobSummary_operationType = &spioC
+var JobSummary_createdAt = &sQ4dQ
+var JobSummary_updatedAt = &shbxm
+var JobSummary_brandProfileId = &sztlx
+var JobSummary_errorCode = &s2brc
+var JobSummary_errorMessage = &sCqk5
+var JobSummary_resources = &sqxLF
+
+var _JobSummaryList = &s0nmi
+var _JobSummaryList_member = &sGqzc
+
+var _LanguageCode = &svN3g
+
+var _MaxResults = &sXYwW
+
+var _MaxVerificationAttempts = &sTbs4
+
+var _MediaDownloadUrl = &sMxGq
+
+var _MessageId = &s52jg
+
+var _NextToken = &sEW8R
+
+var NotifyChannel = &sMCHD
+var NotifyChannel_TEXT = &sU7oz
+var NotifyChannel_VOICE = &s7HO2
+var NotifyChannel_WHATSAPP = &sLyOb
+
+var NotifyCodeConfiguration = &s5iUD
+var NotifyCodeConfiguration_notifyCodeConfigurationId = &sAZmx
+var NotifyCodeConfiguration_notifyCodeConfigurationArn = &sEQdM
+var NotifyCodeConfiguration_notifyCodeConfigurationName = &sEzRw
+var NotifyCodeConfiguration_codeConfigurationParameters = &s0NPl
+var NotifyCodeConfiguration_channelParameters = &slKlT
+var NotifyCodeConfiguration_deletionProtectionEnabled = &sz65y
+var NotifyCodeConfiguration_createdAt = &s39zY
+var NotifyCodeConfiguration_updatedAt = &s6fxJ
+
+var _NotifyCodeConfigurationId = &scWZH
+
+var _NotifyCodeConfigurationIdOrArn = &s8PwQ
+
+var _NotifyCodeConfigurationList = &sg0bv
+var _NotifyCodeConfigurationList_member = &sS5yX
+
+var _NotifyCodeConfigurationName = &sABX9
+
+var NotifyParameters = &ssgEP
+var NotifyParameters_notifyTemplateId = &stP9K
+var NotifyParameters_voiceId = &sPH4J
+
+var _NotifyTemplateId = &sLZLr
+
+var OnAttributeConflict = &sM66r
+var OnAttributeConflict_REPLACE = &s39e9
+var OnAttributeConflict_PRESERVE = &s3w9n
+
+var _OriginationIdentity = &sDCSJ
+
+var _ReferenceId = &sF4W8
+
+var RegistrationAssociationSummary = &sAJN2
+var RegistrationAssociationSummary_registrationId = &sGr4S
+var RegistrationAssociationSummary_registrationType = &s2uoE
+var RegistrationAssociationSummary_createdAt = &sTITS
+var RegistrationAssociationSummary_smartMatchUsed = &s2Deg
+
+var _RegistrationAssociationSummaryList = &sD0Kl
+var _RegistrationAssociationSummaryList_member = &sGgRT
+
+var _RegistrationId = &sp3uH
+
+var _RegistrationIdList = &sKcXo
+var _RegistrationIdList_member = &smRjd
+
+var _RegistrationIdOrArn = &s0Cdq
+
+var _RegistrationType = &sX0Kk
+
+var _RegistrationTypeList = &skCFx
+var _RegistrationTypeList_member = &s63Cj
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Status = &sc8Ol
+var Status_ACTIVE = &sPmoZ
+var Status_BLOCKED = &syzjf
+var Status_PAUSED = &s8atl
+var Status_CANCELLED = &svV9Z
+var Status_FAILED = &sfTdt
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TextParameters = &sXhna
+var TextParameters_inlineTemplateBody = &sZZnz
+var TextParameters_destinationCountryParameters = &sGcVp
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UpdateChannelParameters = &sUUIF
+var UpdateChannelParameters_text = &sgKTL
+var UpdateChannelParameters_voice = &sO500
+var UpdateChannelParameters_notify = &sUjoP
+var UpdateChannelParameters_whatsApp = &sSxN9
+
+var UpdateCodeConfigurationParameters = &sKoVS
+var UpdateCodeConfigurationParameters_codeType = &s5riB
+var UpdateCodeConfigurationParameters_codeLength = &sp9gv
+var UpdateCodeConfigurationParameters_validityPeriodMinutes = &sG4ZV
+var UpdateCodeConfigurationParameters_maxAttempts = &sGcG7
+
+var _UpdateDestinationCountryParameters = &sHHyI
+var _UpdateDestinationCountryParameters_key = &sH4CM
+var _UpdateDestinationCountryParameters_value = &s3u7e
+
+var _UpdateInlineTemplateBody = &sMItl
+
+var _UpdateLanguageCode = &siQ2p
+
+var UpdateNotifyParameters = &s0oDU
+var UpdateNotifyParameters_notifyTemplateId = &ssgqu
+var UpdateNotifyParameters_voiceId = &ssxur
+
+var _UpdateNotifyTemplateId = &sRTEB
+
+var UpdateTextParameters = &sAd4m
+var UpdateTextParameters_inlineTemplateBody = &svUtm
+var UpdateTextParameters_destinationCountryParameters = &seeXv
+
+var _UpdateVoiceId = &sESzn
+
+var UpdateVoiceParameters = &siol4
+var UpdateVoiceParameters_inlineTemplateBody = &sGeIs
+var UpdateVoiceParameters_languageCode = &sdAQP
+var UpdateVoiceParameters_voiceId = &scv1y
+var UpdateVoiceParameters_voiceMessageBodyTextType = &sLcf5
+
+var UpdateWhatsAppParameters = &s03Ix
+var UpdateWhatsAppParameters_whatsAppTemplateName = &s0GNb
+var UpdateWhatsAppParameters_languageCode = &sOI9B
+
+var _UpdateWhatsAppTemplateName = &sdmgS
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_path = &sOi8Z
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidityPeriodMinutes = &snY1C
+
+var _VerificationCode = &snhvv
+
+var _VerificationId = &sVYh0
+
+var VerificationStatus = &scDHS
+var VerificationStatus_VALID = &siZo7
+var VerificationStatus_INVALID = &sfSMz
+
+var _VoiceId = &sm5uy
+
+var VoiceMessageBodyTextType = &sxdbc
+var VoiceMessageBodyTextType_TEXT = &sNO4U
+var VoiceMessageBodyTextType_SSML = &sW7K5
+
+var VoiceParameters = &s41eF
+var VoiceParameters_inlineTemplateBody = &s68iG
+var VoiceParameters_languageCode = &sYxlx
+var VoiceParameters_voiceId = &sbbpW
+var VoiceParameters_voiceMessageBodyTextType = &sD42z
+
+var WhatsAppParameters = &s6so7
+var WhatsAppParameters_whatsAppTemplateName = &sjP32
+var WhatsAppParameters_languageCode = &s57mP
+
+var _WhatsAppTemplateName = &sUqTS
+
+var CreateBrandProfileAttributesInput = &sidaM
+var CreateBrandProfileAttributesInput_brandProfileId = &smmMi
+var CreateBrandProfileAttributesInput_attributes = &sVEl8
+var CreateBrandProfileAttributesInput_clientToken = &s6bGa
+
+var CreateBrandProfileAttributesOutput = &szAM6
+var CreateBrandProfileAttributesOutput_attributes = &sOBHZ
+
+var CreateBrandProfileFromRegistrationInput = &sTw9B
+var CreateBrandProfileFromRegistrationInput_registrationId = &s5dui
+var CreateBrandProfileFromRegistrationInput_brandProfileName = &sWlCk
+var CreateBrandProfileFromRegistrationInput_smartMatch = &seMoj
+var CreateBrandProfileFromRegistrationInput_tags = &sRKoC
+var CreateBrandProfileFromRegistrationInput_clientToken = &sCTXe
+
+var CreateBrandProfileFromRegistrationOutput = &sCCSL
+var CreateBrandProfileFromRegistrationOutput_results = &smdFF
+
+var CreateBrandProfileInput = &sEPI8
+var CreateBrandProfileInput_brandProfileName = &s6NBz
+var CreateBrandProfileInput_clientToken = &sZpuV
+var CreateBrandProfileInput_deletionProtectionEnabled = &sahc8
+var CreateBrandProfileInput_tags = &sHrzu
+
+var CreateBrandProfileOutput = &se8gR
+var CreateBrandProfileOutput_brandProfileId = &s7lBb
+var CreateBrandProfileOutput_brandProfileArn = &s63Fq
+var CreateBrandProfileOutput_brandProfileName = &sWCVP
+var CreateBrandProfileOutput_status = &sFNXY
+var CreateBrandProfileOutput_deletionProtectionEnabled = &sas3N
+var CreateBrandProfileOutput_createdAt = &snowf
+var CreateBrandProfileOutput_updatedAt = &sSllQ
+var CreateBrandProfileOutput_attributesCreated = &sY6fd
+
+var CreateNotifyCodeConfigurationInput = &sC7ro
+var CreateNotifyCodeConfigurationInput_notifyCodeConfigurationName = &sjxD8
+var CreateNotifyCodeConfigurationInput_codeConfigurationParameters = &s6iSq
+var CreateNotifyCodeConfigurationInput_channelParameters = &sQDF9
+var CreateNotifyCodeConfigurationInput_deletionProtectionEnabled = &sgIVH
+var CreateNotifyCodeConfigurationInput_clientToken = &sXwZR
+var CreateNotifyCodeConfigurationInput_tags = &swr6H
+
+var CreateNotifyCodeConfigurationOutput = &sO66e
+var CreateNotifyCodeConfigurationOutput_notifyCodeConfiguration = &ssmKU
+
+var CreateRegistrationsFromBrandProfileInput = &s2qqK
+var CreateRegistrationsFromBrandProfileInput_brandProfileId = &sqvmg
+var CreateRegistrationsFromBrandProfileInput_registrationTypes = &soiga
+var CreateRegistrationsFromBrandProfileInput_smartMatch = &scNUL
+var CreateRegistrationsFromBrandProfileInput_clientToken = &sXsHc
+
+var CreateRegistrationsFromBrandProfileOutput = &shnhS
+var CreateRegistrationsFromBrandProfileOutput_results = &s97sW
+
+var DeleteBrandProfileAttributeInput = &sSUmq
+var DeleteBrandProfileAttributeInput_brandProfileId = &so8tK
+var DeleteBrandProfileAttributeInput_attributeName = &s5otv
+
+var DeleteBrandProfileAttributeOutput = &so2Wb
+var DeleteBrandProfileAttributeOutput_brandProfileId = &s0bfW
+var DeleteBrandProfileAttributeOutput_attributeName = &s6PP8
+
+var DeleteBrandProfileInput = &sxkdp
+var DeleteBrandProfileInput_brandProfileId = &sW2Mp
+
+var DeleteBrandProfileOutput = &soOWV
+var DeleteBrandProfileOutput_brandProfileId = &saD79
+var DeleteBrandProfileOutput_brandProfileArn = &sIR16
+
+var DeleteNotifyCodeConfigurationInput = &shDMC
+var DeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sSVQn
+
+var DeleteNotifyCodeConfigurationOutput = &sn5hh
+
+var GetBrandProfileAttributeInput = &s03Z3
+var GetBrandProfileAttributeInput_brandProfileId = &sD0A1
+var GetBrandProfileAttributeInput_attributeName = &srEdE
+
+var GetBrandProfileAttributeOutput = &sVfDt
+var GetBrandProfileAttributeOutput_attributeName = &sWk6l
+var GetBrandProfileAttributeOutput_attributeType = &s5L3v
+var GetBrandProfileAttributeOutput_attributeValue = &sFBrE
+var GetBrandProfileAttributeOutput_description = &sS1Hu
+var GetBrandProfileAttributeOutput_category = &sMoKc
+var GetBrandProfileAttributeOutput_mediaContentType = &sUxng
+var GetBrandProfileAttributeOutput_mediaSizeBytes = &sB0Lf
+var GetBrandProfileAttributeOutput_mediaDownloadUrl = &sRuME
+var GetBrandProfileAttributeOutput_createdAt = &sftFl
+var GetBrandProfileAttributeOutput_updatedAt = &s2uQv
+
+var GetBrandProfileInput = &sei5U
+var GetBrandProfileInput_brandProfileId = &s8F0o
+
+var GetBrandProfileOutput = &sgupb
+var GetBrandProfileOutput_brandProfileId = &s8Tr2
+var GetBrandProfileOutput_brandProfileArn = &sjWFK
+var GetBrandProfileOutput_brandProfileName = &sw4aW
+var GetBrandProfileOutput_status = &s9Ykd
+var GetBrandProfileOutput_deletionProtectionEnabled = &sRigf
+var GetBrandProfileOutput_createdAt = &sbYDu
+var GetBrandProfileOutput_updatedAt = &sQEdc
+
+var GetJobInput = &sePw1
+var GetJobInput_jobId = &so1pj
+
+var Job = &sLr36
+var Job_jobId = &sjtgZ
+var Job_status = &sNrF3
+var Job_operationType = &s0pwQ
+var Job_createdAt = &stv9c
+var Job_updatedAt = &sxCV3
+var Job_brandProfileId = &sHbVB
+var Job_errorCode = &srfuK
+var Job_errorMessage = &srbvI
+var Job_resources = &suBFE
+
+var GetNotifyCodeConfigurationInput = &sxUoe
+var GetNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sfNX1
+
+var GetNotifyCodeConfigurationOutput = &s5QdX
+var GetNotifyCodeConfigurationOutput_notifyCodeConfiguration = &s1ed0
+
+var ListBrandProfileAttributesInput = &s8ycg
+var ListBrandProfileAttributesInput_brandProfileId = &sytOf
+var ListBrandProfileAttributesInput_nextToken = &sC1XE
+var ListBrandProfileAttributesInput_maxResults = &sC54r
+
+var ListBrandProfileAttributesOutput = &seA75
+var ListBrandProfileAttributesOutput_brandProfileAttributes = &sHdji
+var ListBrandProfileAttributesOutput_nextToken = &sEPSr
+
+var ListBrandProfilesInput = &sLlH6
+var ListBrandProfilesInput_nextToken = &sdfWI
+var ListBrandProfilesInput_maxResults = &ssf4V
+
+var ListBrandProfilesOutput = &s0oZc
+var ListBrandProfilesOutput_brandProfiles = &shAsd
+var ListBrandProfilesOutput_nextToken = &sSumP
+
+var ListJobsInput = &s5E3k
+var ListJobsInput_maxResults = &s3ymj
+var ListJobsInput_nextToken = &snUB7
+var ListJobsInput_status = &skYjj
+var ListJobsInput_brandProfileId = &sMj7W
+var ListJobsInput_operationType = &sKqFV
+
+var ListJobsOutput = &sBTe2
+var ListJobsOutput_jobs = &sasUa
+var ListJobsOutput_nextToken = &s67PZ
+
+var ListNotifyCodeConfigurationsInput = &sQLVn
+var ListNotifyCodeConfigurationsInput_maxResults = &sc8Ev
+var ListNotifyCodeConfigurationsInput_nextToken = &sxcqf
+
+var ListNotifyCodeConfigurationsOutput = &s4ZxO
+var ListNotifyCodeConfigurationsOutput_notifyCodeConfigurations = &sJDpi
+var ListNotifyCodeConfigurationsOutput_nextToken = &sgpJP
+
+var ListRegistrationsFromBrandProfileInput = &som9R
+var ListRegistrationsFromBrandProfileInput_brandProfileId = &sjf4e
+var ListRegistrationsFromBrandProfileInput_maxResults = &s8Va8
+var ListRegistrationsFromBrandProfileInput_nextToken = &sJ9SI
+
+var ListRegistrationsFromBrandProfileOutput = &s0mo1
+var ListRegistrationsFromBrandProfileOutput_registrationAssociations = &sLEI3
+var ListRegistrationsFromBrandProfileOutput_nextToken = &stUKP
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var SendNotifyCodeVerificationInput = &sti7S
+var SendNotifyCodeVerificationInput_channel = &svDkR
+var SendNotifyCodeVerificationInput_destinationIdentity = &sHbvo
+var SendNotifyCodeVerificationInput_originationIdentity = &svHJM
+var SendNotifyCodeVerificationInput_notifyCodeConfiguration = &sQISy
+var SendNotifyCodeVerificationInput_overrideChannelParameters = &s9r0u
+var SendNotifyCodeVerificationInput_overrideCodeConfigurationParameters = &spOM3
+var SendNotifyCodeVerificationInput_configurationSetName = &sT74w
+var SendNotifyCodeVerificationInput_context = &sDaW1
+var SendNotifyCodeVerificationInput_referenceId = &siZY9
+
+var SendNotifyCodeVerificationOutput = &sVvtP
+var SendNotifyCodeVerificationOutput_verificationId = &sjP8H
+var SendNotifyCodeVerificationOutput_messageId = &sk8zu
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateBrandProfileAttributeInput = &sFcAr
+var UpdateBrandProfileAttributeInput_brandProfileId = &sifPM
+var UpdateBrandProfileAttributeInput_attributeName = &sXu2N
+var UpdateBrandProfileAttributeInput_attributeValue = &sn3ga
+var UpdateBrandProfileAttributeInput_attachmentBody = &sgvaN
+var UpdateBrandProfileAttributeInput_description = &s01No
+var UpdateBrandProfileAttributeInput_category = &smODn
+
+var UpdateBrandProfileAttributeOutput = &s38et
+var UpdateBrandProfileAttributeOutput_attributeName = &sbgzp
+var UpdateBrandProfileAttributeOutput_attributeType = &snij6
+var UpdateBrandProfileAttributeOutput_attributeValue = &sh4Op
+var UpdateBrandProfileAttributeOutput_description = &swHav
+var UpdateBrandProfileAttributeOutput_category = &sqO1Q
+var UpdateBrandProfileAttributeOutput_mediaContentType = &sXx56
+var UpdateBrandProfileAttributeOutput_mediaSizeBytes = &sYt04
+var UpdateBrandProfileAttributeOutput_createdAt = &seD7A
+var UpdateBrandProfileAttributeOutput_updatedAt = &sbmQS
+
+var UpdateBrandProfileFromRegistrationInput = &sQs4p
+var UpdateBrandProfileFromRegistrationInput_brandProfileId = &s5e00
+var UpdateBrandProfileFromRegistrationInput_registrationId = &sOnjj
+var UpdateBrandProfileFromRegistrationInput_smartMatch = &svRAu
+var UpdateBrandProfileFromRegistrationInput_onAttributeConflict = &sErCB
+var UpdateBrandProfileFromRegistrationInput_clientToken = &sK33T
+
+var UpdateBrandProfileFromRegistrationOutput = &siBV1
+var UpdateBrandProfileFromRegistrationOutput_results = &spbIb
+
+var UpdateBrandProfileInput = &sgw5x
+var UpdateBrandProfileInput_brandProfileId = &sRswI
+var UpdateBrandProfileInput_brandProfileName = &sjvmg
+var UpdateBrandProfileInput_deletionProtectionEnabled = &shoJU
+
+var UpdateBrandProfileOutput = &s6Oht
+var UpdateBrandProfileOutput_brandProfileId = &s0FjM
+var UpdateBrandProfileOutput_brandProfileArn = &szaxm
+var UpdateBrandProfileOutput_brandProfileName = &s6zvn
+var UpdateBrandProfileOutput_status = &sl1yc
+var UpdateBrandProfileOutput_deletionProtectionEnabled = &s6aRs
+var UpdateBrandProfileOutput_createdAt = &sMSEC
+var UpdateBrandProfileOutput_updatedAt = &smw7I
+
+var UpdateNotifyCodeConfigurationInput = &sj9TF
+var UpdateNotifyCodeConfigurationInput_notifyCodeConfigurationId = &s8v26
+var UpdateNotifyCodeConfigurationInput_notifyCodeConfigurationName = &sdheI
+var UpdateNotifyCodeConfigurationInput_codeConfigurationParameters = &sx6TV
+var UpdateNotifyCodeConfigurationInput_channelParameters = &sk9ml
+var UpdateNotifyCodeConfigurationInput_deletionProtectionEnabled = &stMAM
+
+var UpdateNotifyCodeConfigurationOutput = &sABAx
+var UpdateNotifyCodeConfigurationOutput_notifyCodeConfiguration = &samQ1
+
+var UpdateRegistrationsFromBrandProfileInput = &sySYc
+var UpdateRegistrationsFromBrandProfileInput_brandProfileId = &sJ74T
+var UpdateRegistrationsFromBrandProfileInput_registrationIds = &swmWI
+var UpdateRegistrationsFromBrandProfileInput_smartMatch = &slRho
+var UpdateRegistrationsFromBrandProfileInput_onAttributeConflict = &sYcTN
+var UpdateRegistrationsFromBrandProfileInput_clientToken = &s8qDM
+
+var UpdateRegistrationsFromBrandProfileOutput = &sSaoh
+var UpdateRegistrationsFromBrandProfileOutput_results = &sD9ED
+
+var ValidateNotifyCodeVerificationInput = &sOLto
+var ValidateNotifyCodeVerificationInput_destinationIdentity = &syn0a
+var ValidateNotifyCodeVerificationInput_referenceId = &sqnOG
+var ValidateNotifyCodeVerificationInput_code = &sSdDy
+
+var ValidateNotifyCodeVerificationOutput = &sxe1R
+var ValidateNotifyCodeVerificationOutput_status = &sN4Wh
+
+var EndUserMessaging = &smithy.ServiceSchema{Schema: &sbt6K, Version: "2026-09-21"}

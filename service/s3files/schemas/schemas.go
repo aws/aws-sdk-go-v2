@@ -7,1540 +7,1327 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateAccessPoint                                           smithy.SchemaExtensions
-	eCreateFileSystem                                            smithy.SchemaExtensions
-	eCreateMountSession                                          smithy.SchemaExtensions
-	eCreateMountTarget                                           smithy.SchemaExtensions
-	eDeleteAccessPoint                                           smithy.SchemaExtensions
-	eDeleteFileSystem                                            smithy.SchemaExtensions
-	eDeleteFileSystemPolicy                                      smithy.SchemaExtensions
-	eDeleteMountTarget                                           smithy.SchemaExtensions
-	eGetAccessPoint                                              smithy.SchemaExtensions
-	eGetFileSystem                                               smithy.SchemaExtensions
-	eGetFileSystemPolicy                                         smithy.SchemaExtensions
-	eGetMountTarget                                              smithy.SchemaExtensions
-	eGetSynchronizationConfiguration                             smithy.SchemaExtensions
-	eListAccessPoints                                            smithy.SchemaExtensions
-	eListFileSystems                                             smithy.SchemaExtensions
-	eListMountTargets                                            smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	ePutFileSystemPolicy                                         smithy.SchemaExtensions
-	ePutSynchronizationConfiguration                             smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateMountTarget                                           smithy.SchemaExtensions
-	e_S3Files                                                    smithy.SchemaExtensions
-	e_AccessPointArn                                             smithy.SchemaExtensions
-	e_AccessPointId                                              smithy.SchemaExtensions
-	e_AccessPoints                                               smithy.SchemaExtensions
-	e_AccessPoints_member                                        smithy.SchemaExtensions
-	e_AvailabilityZoneId                                         smithy.SchemaExtensions
-	e_AwsAccountId                                               smithy.SchemaExtensions
-	e_BucketArn                                                  smithy.SchemaExtensions
-	e_ClientToken                                                smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_errorCode                                 smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	eConflictException_resourceId                                smithy.SchemaExtensions
-	eConflictException_resourceType                              smithy.SchemaExtensions
-	eCreationPermissions                                         smithy.SchemaExtensions
-	eCreationPermissions_ownerUid                                smithy.SchemaExtensions
-	eCreationPermissions_ownerGid                                smithy.SchemaExtensions
-	eCreationPermissions_permissions                             smithy.SchemaExtensions
-	e_CreationToken                                              smithy.SchemaExtensions
-	e_ErrorCode                                                  smithy.SchemaExtensions
-	eExpirationDataRule                                          smithy.SchemaExtensions
-	eExpirationDataRule_daysAfterLastAccess                      smithy.SchemaExtensions
-	e_ExpirationDataRuleList                                     smithy.SchemaExtensions
-	e_ExpirationDataRuleList_member                              smithy.SchemaExtensions
-	e_FileSystemArn                                              smithy.SchemaExtensions
-	e_FileSystemId                                               smithy.SchemaExtensions
-	e_FileSystems                                                smithy.SchemaExtensions
-	e_FileSystems_member                                         smithy.SchemaExtensions
-	e_Gid                                                        smithy.SchemaExtensions
-	eImportDataRule                                              smithy.SchemaExtensions
-	eImportDataRule_prefix                                       smithy.SchemaExtensions
-	eImportDataRule_trigger                                      smithy.SchemaExtensions
-	eImportDataRule_sizeLessThan                                 smithy.SchemaExtensions
-	e_ImportDataRuleList                                         smithy.SchemaExtensions
-	e_ImportDataRuleList_member                                  smithy.SchemaExtensions
-	eImportTrigger                                               smithy.SchemaExtensions
-	eImportTrigger_ON_DIRECTORY_FIRST_ACCESS                     smithy.SchemaExtensions
-	eImportTrigger_ON_FILE_ACCESS                                smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_errorCode                           smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	eIpAddressType                                               smithy.SchemaExtensions
-	eIpAddressType_IPV4_ONLY                                     smithy.SchemaExtensions
-	eIpAddressType_IPV6_ONLY                                     smithy.SchemaExtensions
-	eIpAddressType_DUAL_STACK                                    smithy.SchemaExtensions
-	e_Ipv4Address                                                smithy.SchemaExtensions
-	e_Ipv6Address                                                smithy.SchemaExtensions
-	e_KmsKeyId                                                   smithy.SchemaExtensions
-	eLifeCycleState                                              smithy.SchemaExtensions
-	eLifeCycleState_available                                    smithy.SchemaExtensions
-	eLifeCycleState_creating                                     smithy.SchemaExtensions
-	eLifeCycleState_deleting                                     smithy.SchemaExtensions
-	eLifeCycleState_deleted                                      smithy.SchemaExtensions
-	eLifeCycleState_error                                        smithy.SchemaExtensions
-	eLifeCycleState_updating                                     smithy.SchemaExtensions
-	eLifeCycleState_misconfigured                                smithy.SchemaExtensions
-	eListAccessPointsDescription                                 smithy.SchemaExtensions
-	eListAccessPointsDescription_accessPointArn                  smithy.SchemaExtensions
-	eListAccessPointsDescription_accessPointId                   smithy.SchemaExtensions
-	eListAccessPointsDescription_fileSystemId                    smithy.SchemaExtensions
-	eListAccessPointsDescription_status                          smithy.SchemaExtensions
-	eListAccessPointsDescription_ownerId                         smithy.SchemaExtensions
-	eListAccessPointsDescription_posixUser                       smithy.SchemaExtensions
-	eListAccessPointsDescription_rootDirectory                   smithy.SchemaExtensions
-	eListAccessPointsDescription_name                            smithy.SchemaExtensions
-	eListFileSystemsDescription                                  smithy.SchemaExtensions
-	eListFileSystemsDescription_creationTime                     smithy.SchemaExtensions
-	eListFileSystemsDescription_fileSystemArn                    smithy.SchemaExtensions
-	eListFileSystemsDescription_fileSystemId                     smithy.SchemaExtensions
-	eListFileSystemsDescription_name                             smithy.SchemaExtensions
-	eListFileSystemsDescription_bucket                           smithy.SchemaExtensions
-	eListFileSystemsDescription_status                           smithy.SchemaExtensions
-	eListFileSystemsDescription_statusMessage                    smithy.SchemaExtensions
-	eListFileSystemsDescription_roleArn                          smithy.SchemaExtensions
-	eListFileSystemsDescription_ownerId                          smithy.SchemaExtensions
-	eListMountTargetsDescription                                 smithy.SchemaExtensions
-	eListMountTargetsDescription_availabilityZoneId              smithy.SchemaExtensions
-	eListMountTargetsDescription_fileSystemId                    smithy.SchemaExtensions
-	eListMountTargetsDescription_ipv4Address                     smithy.SchemaExtensions
-	eListMountTargetsDescription_ipv6Address                     smithy.SchemaExtensions
-	eListMountTargetsDescription_status                          smithy.SchemaExtensions
-	eListMountTargetsDescription_statusMessage                   smithy.SchemaExtensions
-	eListMountTargetsDescription_mountTargetId                   smithy.SchemaExtensions
-	eListMountTargetsDescription_networkInterfaceId              smithy.SchemaExtensions
-	eListMountTargetsDescription_ownerId                         smithy.SchemaExtensions
-	eListMountTargetsDescription_subnetId                        smithy.SchemaExtensions
-	eListMountTargetsDescription_vpcId                           smithy.SchemaExtensions
-	eMountSessionEndpoint                                        smithy.SchemaExtensions
-	eMountSessionEndpoint_availabilityZoneId                     smithy.SchemaExtensions
-	eMountSessionEndpoint_ipv4Address                            smithy.SchemaExtensions
-	eMountSessionEndpoint_ipv6Address                            smithy.SchemaExtensions
-	eMountSessionEndpoint_port                                   smithy.SchemaExtensions
-	eMountSessionEndpoint_mountToken                             smithy.SchemaExtensions
-	eMountSessionEndpoint_issuedAt                               smithy.SchemaExtensions
-	e_MountSessionEndpoints                                      smithy.SchemaExtensions
-	e_MountSessionEndpoints_member                               smithy.SchemaExtensions
-	e_MountTargetId                                              smithy.SchemaExtensions
-	e_MountTargets                                               smithy.SchemaExtensions
-	e_MountTargets_member                                        smithy.SchemaExtensions
-	e_MountToken                                                 smithy.SchemaExtensions
-	e_NetworkInterfaceId                                         smithy.SchemaExtensions
-	eNetworkOrigin                                               smithy.SchemaExtensions
-	eNetworkOrigin_AWS_NETWORK                                   smithy.SchemaExtensions
-	eNetworkOrigin_EXTERNAL_NETWORK                              smithy.SchemaExtensions
-	e_OwnerGid                                                   smithy.SchemaExtensions
-	e_OwnerUid                                                   smithy.SchemaExtensions
-	e_Path                                                       smithy.SchemaExtensions
-	e_Permissions                                                smithy.SchemaExtensions
-	ePosixUser                                                   smithy.SchemaExtensions
-	ePosixUser_uid                                               smithy.SchemaExtensions
-	ePosixUser_gid                                               smithy.SchemaExtensions
-	ePosixUser_secondaryGids                                     smithy.SchemaExtensions
-	e_ResourceId                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_errorCode                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	e_RoleArn                                                    smithy.SchemaExtensions
-	eRootDirectory                                               smithy.SchemaExtensions
-	eRootDirectory_path                                          smithy.SchemaExtensions
-	eRootDirectory_creationPermissions                           smithy.SchemaExtensions
-	e_SecondaryGids                                              smithy.SchemaExtensions
-	e_SecondaryGids_member                                       smithy.SchemaExtensions
-	e_SecurityGroup                                              smithy.SchemaExtensions
-	e_SecurityGroups                                             smithy.SchemaExtensions
-	e_SecurityGroups_member                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_errorCode                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                       smithy.SchemaExtensions
-	e_StatusMessage                                              smithy.SchemaExtensions
-	e_SubnetId                                                   smithy.SchemaExtensions
-	eTag                                                         smithy.SchemaExtensions
-	eTag_key                                                     smithy.SchemaExtensions
-	eTag_value                                                   smithy.SchemaExtensions
-	e_TagKey                                                     smithy.SchemaExtensions
-	e_TagKeys                                                    smithy.SchemaExtensions
-	e_TagKeys_member                                             smithy.SchemaExtensions
-	e_TagList                                                    smithy.SchemaExtensions
-	e_TagList_member                                             smithy.SchemaExtensions
-	e_TagValue                                                   smithy.SchemaExtensions
-	eThrottlingException                                         smithy.SchemaExtensions
-	eThrottlingException_errorCode                               smithy.SchemaExtensions
-	eThrottlingException_message                                 smithy.SchemaExtensions
-	e_Uid                                                        smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_errorCode                               smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	e_VpcId                                                      smithy.SchemaExtensions
-	eCreateAccessPointRequest                                    smithy.SchemaExtensions
-	eCreateAccessPointRequest_clientToken                        smithy.SchemaExtensions
-	eCreateAccessPointRequest_tags                               smithy.SchemaExtensions
-	eCreateAccessPointRequest_fileSystemId                       smithy.SchemaExtensions
-	eCreateAccessPointRequest_posixUser                          smithy.SchemaExtensions
-	eCreateAccessPointRequest_rootDirectory                      smithy.SchemaExtensions
-	eCreateAccessPointResponse                                   smithy.SchemaExtensions
-	eCreateAccessPointResponse_accessPointArn                    smithy.SchemaExtensions
-	eCreateAccessPointResponse_accessPointId                     smithy.SchemaExtensions
-	eCreateAccessPointResponse_clientToken                       smithy.SchemaExtensions
-	eCreateAccessPointResponse_fileSystemId                      smithy.SchemaExtensions
-	eCreateAccessPointResponse_status                            smithy.SchemaExtensions
-	eCreateAccessPointResponse_ownerId                           smithy.SchemaExtensions
-	eCreateAccessPointResponse_posixUser                         smithy.SchemaExtensions
-	eCreateAccessPointResponse_rootDirectory                     smithy.SchemaExtensions
-	eCreateAccessPointResponse_tags                              smithy.SchemaExtensions
-	eCreateAccessPointResponse_name                              smithy.SchemaExtensions
-	eCreateFileSystemRequest                                     smithy.SchemaExtensions
-	eCreateFileSystemRequest_bucket                              smithy.SchemaExtensions
-	eCreateFileSystemRequest_prefix                              smithy.SchemaExtensions
-	eCreateFileSystemRequest_clientToken                         smithy.SchemaExtensions
-	eCreateFileSystemRequest_kmsKeyId                            smithy.SchemaExtensions
-	eCreateFileSystemRequest_roleArn                             smithy.SchemaExtensions
-	eCreateFileSystemRequest_tags                                smithy.SchemaExtensions
-	eCreateFileSystemRequest_acceptBucketWarning                 smithy.SchemaExtensions
-	eCreateFileSystemResponse                                    smithy.SchemaExtensions
-	eCreateFileSystemResponse_creationTime                       smithy.SchemaExtensions
-	eCreateFileSystemResponse_fileSystemArn                      smithy.SchemaExtensions
-	eCreateFileSystemResponse_fileSystemId                       smithy.SchemaExtensions
-	eCreateFileSystemResponse_bucket                             smithy.SchemaExtensions
-	eCreateFileSystemResponse_prefix                             smithy.SchemaExtensions
-	eCreateFileSystemResponse_clientToken                        smithy.SchemaExtensions
-	eCreateFileSystemResponse_kmsKeyId                           smithy.SchemaExtensions
-	eCreateFileSystemResponse_status                             smithy.SchemaExtensions
-	eCreateFileSystemResponse_statusMessage                      smithy.SchemaExtensions
-	eCreateFileSystemResponse_roleArn                            smithy.SchemaExtensions
-	eCreateFileSystemResponse_ownerId                            smithy.SchemaExtensions
-	eCreateFileSystemResponse_tags                               smithy.SchemaExtensions
-	eCreateFileSystemResponse_name                               smithy.SchemaExtensions
-	eCreateMountSessionRequest                                   smithy.SchemaExtensions
-	eCreateMountSessionRequest_fileSystemId                      smithy.SchemaExtensions
-	eCreateMountSessionRequest_preferredAvailabilityZoneId       smithy.SchemaExtensions
-	eCreateMountSessionRequest_networkOrigin                     smithy.SchemaExtensions
-	eCreateMountSessionResponse                                  smithy.SchemaExtensions
-	eCreateMountSessionResponse_fileSystemId                     smithy.SchemaExtensions
-	eCreateMountSessionResponse_preferredAvailabilityZoneId      smithy.SchemaExtensions
-	eCreateMountSessionResponse_endpoints                        smithy.SchemaExtensions
-	eCreateMountTargetRequest                                    smithy.SchemaExtensions
-	eCreateMountTargetRequest_fileSystemId                       smithy.SchemaExtensions
-	eCreateMountTargetRequest_subnetId                           smithy.SchemaExtensions
-	eCreateMountTargetRequest_ipv4Address                        smithy.SchemaExtensions
-	eCreateMountTargetRequest_ipv6Address                        smithy.SchemaExtensions
-	eCreateMountTargetRequest_ipAddressType                      smithy.SchemaExtensions
-	eCreateMountTargetRequest_securityGroups                     smithy.SchemaExtensions
-	eCreateMountTargetResponse                                   smithy.SchemaExtensions
-	eCreateMountTargetResponse_availabilityZoneId                smithy.SchemaExtensions
-	eCreateMountTargetResponse_ownerId                           smithy.SchemaExtensions
-	eCreateMountTargetResponse_mountTargetId                     smithy.SchemaExtensions
-	eCreateMountTargetResponse_fileSystemId                      smithy.SchemaExtensions
-	eCreateMountTargetResponse_subnetId                          smithy.SchemaExtensions
-	eCreateMountTargetResponse_ipv4Address                       smithy.SchemaExtensions
-	eCreateMountTargetResponse_ipv6Address                       smithy.SchemaExtensions
-	eCreateMountTargetResponse_networkInterfaceId                smithy.SchemaExtensions
-	eCreateMountTargetResponse_vpcId                             smithy.SchemaExtensions
-	eCreateMountTargetResponse_securityGroups                    smithy.SchemaExtensions
-	eCreateMountTargetResponse_status                            smithy.SchemaExtensions
-	eCreateMountTargetResponse_statusMessage                     smithy.SchemaExtensions
-	eDeleteAccessPointRequest                                    smithy.SchemaExtensions
-	eDeleteAccessPointRequest_accessPointId                      smithy.SchemaExtensions
-	eDeleteFileSystemRequest                                     smithy.SchemaExtensions
-	eDeleteFileSystemRequest_fileSystemId                        smithy.SchemaExtensions
-	eDeleteFileSystemRequest_forceDelete                         smithy.SchemaExtensions
-	eDeleteFileSystemPolicyRequest                               smithy.SchemaExtensions
-	eDeleteFileSystemPolicyRequest_fileSystemId                  smithy.SchemaExtensions
-	eDeleteMountTargetRequest                                    smithy.SchemaExtensions
-	eDeleteMountTargetRequest_mountTargetId                      smithy.SchemaExtensions
-	eGetAccessPointRequest                                       smithy.SchemaExtensions
-	eGetAccessPointRequest_accessPointId                         smithy.SchemaExtensions
-	eGetAccessPointResponse                                      smithy.SchemaExtensions
-	eGetAccessPointResponse_accessPointArn                       smithy.SchemaExtensions
-	eGetAccessPointResponse_accessPointId                        smithy.SchemaExtensions
-	eGetAccessPointResponse_clientToken                          smithy.SchemaExtensions
-	eGetAccessPointResponse_fileSystemId                         smithy.SchemaExtensions
-	eGetAccessPointResponse_status                               smithy.SchemaExtensions
-	eGetAccessPointResponse_ownerId                              smithy.SchemaExtensions
-	eGetAccessPointResponse_posixUser                            smithy.SchemaExtensions
-	eGetAccessPointResponse_rootDirectory                        smithy.SchemaExtensions
-	eGetAccessPointResponse_tags                                 smithy.SchemaExtensions
-	eGetAccessPointResponse_name                                 smithy.SchemaExtensions
-	eGetFileSystemRequest                                        smithy.SchemaExtensions
-	eGetFileSystemRequest_fileSystemId                           smithy.SchemaExtensions
-	eGetFileSystemResponse                                       smithy.SchemaExtensions
-	eGetFileSystemResponse_creationTime                          smithy.SchemaExtensions
-	eGetFileSystemResponse_fileSystemArn                         smithy.SchemaExtensions
-	eGetFileSystemResponse_fileSystemId                          smithy.SchemaExtensions
-	eGetFileSystemResponse_bucket                                smithy.SchemaExtensions
-	eGetFileSystemResponse_prefix                                smithy.SchemaExtensions
-	eGetFileSystemResponse_clientToken                           smithy.SchemaExtensions
-	eGetFileSystemResponse_kmsKeyId                              smithy.SchemaExtensions
-	eGetFileSystemResponse_status                                smithy.SchemaExtensions
-	eGetFileSystemResponse_statusMessage                         smithy.SchemaExtensions
-	eGetFileSystemResponse_roleArn                               smithy.SchemaExtensions
-	eGetFileSystemResponse_ownerId                               smithy.SchemaExtensions
-	eGetFileSystemResponse_tags                                  smithy.SchemaExtensions
-	eGetFileSystemResponse_name                                  smithy.SchemaExtensions
-	eGetFileSystemPolicyRequest                                  smithy.SchemaExtensions
-	eGetFileSystemPolicyRequest_fileSystemId                     smithy.SchemaExtensions
-	eGetFileSystemPolicyResponse                                 smithy.SchemaExtensions
-	eGetFileSystemPolicyResponse_fileSystemId                    smithy.SchemaExtensions
-	eGetFileSystemPolicyResponse_policy                          smithy.SchemaExtensions
-	eGetMountTargetRequest                                       smithy.SchemaExtensions
-	eGetMountTargetRequest_mountTargetId                         smithy.SchemaExtensions
-	eGetMountTargetResponse                                      smithy.SchemaExtensions
-	eGetMountTargetResponse_availabilityZoneId                   smithy.SchemaExtensions
-	eGetMountTargetResponse_ownerId                              smithy.SchemaExtensions
-	eGetMountTargetResponse_mountTargetId                        smithy.SchemaExtensions
-	eGetMountTargetResponse_fileSystemId                         smithy.SchemaExtensions
-	eGetMountTargetResponse_subnetId                             smithy.SchemaExtensions
-	eGetMountTargetResponse_ipv4Address                          smithy.SchemaExtensions
-	eGetMountTargetResponse_ipv6Address                          smithy.SchemaExtensions
-	eGetMountTargetResponse_networkInterfaceId                   smithy.SchemaExtensions
-	eGetMountTargetResponse_vpcId                                smithy.SchemaExtensions
-	eGetMountTargetResponse_securityGroups                       smithy.SchemaExtensions
-	eGetMountTargetResponse_status                               smithy.SchemaExtensions
-	eGetMountTargetResponse_statusMessage                        smithy.SchemaExtensions
-	eGetSynchronizationConfigurationRequest                      smithy.SchemaExtensions
-	eGetSynchronizationConfigurationRequest_fileSystemId         smithy.SchemaExtensions
-	eGetSynchronizationConfigurationResponse                     smithy.SchemaExtensions
-	eGetSynchronizationConfigurationResponse_latestVersionNumber smithy.SchemaExtensions
-	eGetSynchronizationConfigurationResponse_importDataRules     smithy.SchemaExtensions
-	eGetSynchronizationConfigurationResponse_expirationDataRules smithy.SchemaExtensions
-	eListAccessPointsRequest                                     smithy.SchemaExtensions
-	eListAccessPointsRequest_fileSystemId                        smithy.SchemaExtensions
-	eListAccessPointsRequest_maxResults                          smithy.SchemaExtensions
-	eListAccessPointsRequest_nextToken                           smithy.SchemaExtensions
-	eListAccessPointsResponse                                    smithy.SchemaExtensions
-	eListAccessPointsResponse_nextToken                          smithy.SchemaExtensions
-	eListAccessPointsResponse_accessPoints                       smithy.SchemaExtensions
-	eListFileSystemsRequest                                      smithy.SchemaExtensions
-	eListFileSystemsRequest_bucket                               smithy.SchemaExtensions
-	eListFileSystemsRequest_maxResults                           smithy.SchemaExtensions
-	eListFileSystemsRequest_nextToken                            smithy.SchemaExtensions
-	eListFileSystemsResponse                                     smithy.SchemaExtensions
-	eListFileSystemsResponse_nextToken                           smithy.SchemaExtensions
-	eListFileSystemsResponse_fileSystems                         smithy.SchemaExtensions
-	eListMountTargetsRequest                                     smithy.SchemaExtensions
-	eListMountTargetsRequest_fileSystemId                        smithy.SchemaExtensions
-	eListMountTargetsRequest_accessPointId                       smithy.SchemaExtensions
-	eListMountTargetsRequest_maxResults                          smithy.SchemaExtensions
-	eListMountTargetsRequest_nextToken                           smithy.SchemaExtensions
-	eListMountTargetsResponse                                    smithy.SchemaExtensions
-	eListMountTargetsResponse_nextToken                          smithy.SchemaExtensions
-	eListMountTargetsResponse_mountTargets                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceId                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_maxResults                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_nextToken                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                            smithy.SchemaExtensions
-	eListTagsForResourceResponse_nextToken                       smithy.SchemaExtensions
-	ePutFileSystemPolicyRequest                                  smithy.SchemaExtensions
-	ePutFileSystemPolicyRequest_fileSystemId                     smithy.SchemaExtensions
-	ePutFileSystemPolicyRequest_policy                           smithy.SchemaExtensions
-	ePutFileSystemPolicyResponse                                 smithy.SchemaExtensions
-	ePutSynchronizationConfigurationRequest                      smithy.SchemaExtensions
-	ePutSynchronizationConfigurationRequest_fileSystemId         smithy.SchemaExtensions
-	ePutSynchronizationConfigurationRequest_latestVersionNumber  smithy.SchemaExtensions
-	ePutSynchronizationConfigurationRequest_importDataRules      smithy.SchemaExtensions
-	ePutSynchronizationConfigurationRequest_expirationDataRules  smithy.SchemaExtensions
-	ePutSynchronizationConfigurationResponse                     smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceId                               smithy.SchemaExtensions
-	eTagResourceRequest_tags                                     smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceId                             smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                smithy.SchemaExtensions
-	eUpdateMountTargetRequest                                    smithy.SchemaExtensions
-	eUpdateMountTargetRequest_mountTargetId                      smithy.SchemaExtensions
-	eUpdateMountTargetRequest_securityGroups                     smithy.SchemaExtensions
-	eUpdateMountTargetResponse                                   smithy.SchemaExtensions
-	eUpdateMountTargetResponse_availabilityZoneId                smithy.SchemaExtensions
-	eUpdateMountTargetResponse_ownerId                           smithy.SchemaExtensions
-	eUpdateMountTargetResponse_mountTargetId                     smithy.SchemaExtensions
-	eUpdateMountTargetResponse_fileSystemId                      smithy.SchemaExtensions
-	eUpdateMountTargetResponse_subnetId                          smithy.SchemaExtensions
-	eUpdateMountTargetResponse_ipv4Address                       smithy.SchemaExtensions
-	eUpdateMountTargetResponse_ipv6Address                       smithy.SchemaExtensions
-	eUpdateMountTargetResponse_networkInterfaceId                smithy.SchemaExtensions
-	eUpdateMountTargetResponse_vpcId                             smithy.SchemaExtensions
-	eUpdateMountTargetResponse_securityGroups                    smithy.SchemaExtensions
-	eUpdateMountTargetResponse_status                            smithy.SchemaExtensions
-	eUpdateMountTargetResponse_statusMessage                     smithy.SchemaExtensions
+const ns = "com.amazonaws.s3files"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateAccessPoint                       = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateAccessPoint"}
-	iCreateFileSystem                        = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateFileSystem"}
-	iCreateMountSession                      = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateMountSession"}
-	iCreateMountTarget                       = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateMountTarget"}
-	iDeleteAccessPoint                       = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteAccessPoint"}
-	iDeleteFileSystem                        = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteFileSystem"}
-	iDeleteFileSystemPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteFileSystemPolicy"}
-	iDeleteMountTarget                       = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteMountTarget"}
-	iGetAccessPoint                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetAccessPoint"}
-	iGetFileSystem                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetFileSystem"}
-	iGetFileSystemPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetFileSystemPolicy"}
-	iGetMountTarget                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetMountTarget"}
-	iGetSynchronizationConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetSynchronizationConfiguration"}
-	iListAccessPoints                        = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListAccessPoints"}
-	iListFileSystems                         = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListFileSystems"}
-	iListMountTargets                        = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListMountTargets"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListTagsForResource"}
-	iPutFileSystemPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PutFileSystemPolicy"}
-	iPutSynchronizationConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PutSynchronizationConfiguration"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "UntagResource"}
-	iUpdateMountTarget                       = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "UpdateMountTarget"}
-	i_S3Files                                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "S3Files"}
-	i_AccessPointArn                         = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "AccessPointArn"}
-	i_AccessPointId                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "AccessPointId"}
-	i_AccessPoints                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "AccessPoints"}
-	i_AvailabilityZoneId                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "AvailabilityZoneId"}
-	i_AwsAccountId                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "AwsAccountId"}
-	i_BucketArn                              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "BucketArn"}
-	i_ClientToken                            = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ClientToken"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ConflictException"}
-	iCreationPermissions                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreationPermissions"}
-	i_CreationToken                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreationToken"}
-	i_ErrorCode                              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ErrorCode"}
-	iExpirationDataRule                      = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ExpirationDataRule"}
-	i_ExpirationDataRuleList                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ExpirationDataRuleList"}
-	i_FileSystemArn                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "FileSystemArn"}
-	i_FileSystemId                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "FileSystemId"}
-	i_FileSystems                            = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "FileSystems"}
-	i_Gid                                    = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Gid"}
-	iImportDataRule                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ImportDataRule"}
-	i_ImportDataRuleList                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ImportDataRuleList"}
-	iImportTrigger                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ImportTrigger"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "InternalServerException"}
-	iIpAddressType                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "IpAddressType"}
-	i_Ipv4Address                            = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Ipv4Address"}
-	i_Ipv6Address                            = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Ipv6Address"}
-	i_KmsKeyId                               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "KmsKeyId"}
-	iLifeCycleState                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "LifeCycleState"}
-	iListAccessPointsDescription             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListAccessPointsDescription"}
-	iListFileSystemsDescription              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListFileSystemsDescription"}
-	iListMountTargetsDescription             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListMountTargetsDescription"}
-	iMountSessionEndpoint                    = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "MountSessionEndpoint"}
-	i_MountSessionEndpoints                  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "MountSessionEndpoints"}
-	i_MountTargetId                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "MountTargetId"}
-	i_MountTargets                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "MountTargets"}
-	i_MountToken                             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "MountToken"}
-	i_NetworkInterfaceId                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "NetworkInterfaceId"}
-	iNetworkOrigin                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "NetworkOrigin"}
-	i_OwnerGid                               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "OwnerGid"}
-	i_OwnerUid                               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "OwnerUid"}
-	i_Path                                   = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Path"}
-	i_Permissions                            = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Permissions"}
-	iPosixUser                               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PosixUser"}
-	i_ResourceId                             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ResourceId"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ResourceNotFoundException"}
-	i_RoleArn                                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "RoleArn"}
-	iRootDirectory                           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "RootDirectory"}
-	i_SecondaryGids                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "SecondaryGids"}
-	i_SecurityGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "SecurityGroup"}
-	i_SecurityGroups                         = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "SecurityGroups"}
-	iServiceQuotaExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ServiceQuotaExceededException"}
-	i_StatusMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "StatusMessage"}
-	i_SubnetId                               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "SubnetId"}
-	iTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Tag"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "TagKey"}
-	i_TagKeys                                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "TagKeys"}
-	i_TagList                                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "TagList"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "TagValue"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ThrottlingException"}
-	i_Uid                                    = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "Uid"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ValidationException"}
-	i_VpcId                                  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "VpcId"}
-	iCreateAccessPointRequest                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateAccessPointRequest"}
-	iCreateAccessPointResponse               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateAccessPointResponse"}
-	iCreateFileSystemRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateFileSystemRequest"}
-	iCreateFileSystemResponse                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateFileSystemResponse"}
-	iCreateMountSessionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateMountSessionRequest"}
-	iCreateMountSessionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateMountSessionResponse"}
-	iCreateMountTargetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateMountTargetRequest"}
-	iCreateMountTargetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "CreateMountTargetResponse"}
-	iDeleteAccessPointRequest                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteAccessPointRequest"}
-	iDeleteFileSystemRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteFileSystemRequest"}
-	iDeleteFileSystemPolicyRequest           = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteFileSystemPolicyRequest"}
-	iDeleteMountTargetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "DeleteMountTargetRequest"}
-	iGetAccessPointRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetAccessPointRequest"}
-	iGetAccessPointResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetAccessPointResponse"}
-	iGetFileSystemRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetFileSystemRequest"}
-	iGetFileSystemResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetFileSystemResponse"}
-	iGetFileSystemPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetFileSystemPolicyRequest"}
-	iGetFileSystemPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetFileSystemPolicyResponse"}
-	iGetMountTargetRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetMountTargetRequest"}
-	iGetMountTargetResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetMountTargetResponse"}
-	iGetSynchronizationConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetSynchronizationConfigurationRequest"}
-	iGetSynchronizationConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "GetSynchronizationConfigurationResponse"}
-	iListAccessPointsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListAccessPointsRequest"}
-	iListAccessPointsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListAccessPointsResponse"}
-	iListFileSystemsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListFileSystemsRequest"}
-	iListFileSystemsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListFileSystemsResponse"}
-	iListMountTargetsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListMountTargetsRequest"}
-	iListMountTargetsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListMountTargetsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "ListTagsForResourceResponse"}
-	iPutFileSystemPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PutFileSystemPolicyRequest"}
-	iPutFileSystemPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PutFileSystemPolicyResponse"}
-	iPutSynchronizationConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PutSynchronizationConfigurationRequest"}
-	iPutSynchronizationConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "PutSynchronizationConfigurationResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "TagResourceRequest"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "UntagResourceRequest"}
-	iUpdateMountTargetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "UpdateMountTargetRequest"}
-	iUpdateMountTargetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.s3files", Name: "UpdateMountTargetResponse"}
-	pString                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e2BQa,
+	eMHFx,
+	eE0tq,
+	eyiEs,
+	eomVZ,
+	eKH5g,
+	e7cav,
+	e7h9p,
+	efD0R,
+	esNDy,
+	eDvSy,
+	etlJc,
+	ejU1f,
+	epBe6,
+	emtWU,
+	eDz9I,
+	eM9Sf,
+	euXrk,
+	ehyoc,
+	eTF9d,
+	edZFM,
+	eXLXA,
+	e9Cm4,
+	ehnfE,
+	et5Fn,
+	e7HVh, eXLDr,
+	eQYlq,
+	e4vtH,
+	eqD1N,
+	eMQq9,
+	erXRE, eK61n, eXdI4, euFRI, erLQn,
+	e8RHK, eaEX4, eJzuF, e6CuO,
+	eSvv5,
+	ew8IN,
+	eh4Ve, eiPNQ,
+	eOQkL, ecAI4,
+	e8QAV,
+	eujoM,
+	e5IJB, e7Hup,
+	eJBZ8,
+	eV2td, e3Hae, ekSYv, eqTR4,
+	ecJsV, e5AJ5,
+	e3nSZ, eZJdw, eda2V,
+	ew1MU, e40Qc, eFXmQ,
+	e13cx, eTEHT, ezOnQ, eioLC,
+	eot2U,
+	eEMRC,
+	eKbe2,
+	ePHiH, efpq9, e7XLK, eRw42, eJCyD, el6T4, eyana, extka,
+	euPSQ, eTDvL, epfsZ, e4v0W, euVwF, ebG5Z, eHb2e, enomN, eefOe,
+	eptLu, eyoMW, ewkrg, ewOYW, eyWRN, e6kow, ersnr, e00fA, eEgAd, evUrt,
+	eLQ9n, eX6se, ePue4, eP73U, eKLln, eVgRe, evW8C, eHj8v, eoTf6, eDdnX, eUy34, el4En,
+	ez3ni, eqvNV, eBTwX, egJUS, e3gMd, esPGy, eMnvY,
+	eXp6y, e60kt,
+	eNfG2,
+	e6PTG, e8hTM,
+	ePC72,
+	egh5O,
+	eQb3M, e7d0a, e2lk3,
+	exI62,
+	ee1cY,
+	e4gAu,
+	eCLtI,
+	e4ZJ0, edxLq, eMyiI, emgpH,
+	eeUog,
+	evunP, eVp3V, ezfzD,
+	eRsV6,
+	eoFcj, enzXI, eJeKA,
+	erCN0, eJNIc,
+	eGvya,
+	ej8jz, eBhaC,
+	e0a0b, eKloG, eqpX5,
+	ebS30,
+	epeDF,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eZ7sN, eliN7,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, e6ScQ, eJb8b,
+	e5Pgs,
+	eOfYK, eSqsV, eCVAt,
+	ebhaQ,
+	eQyHZ, eaMj8, esQ76, efu7M, ehiMh, eMHXi,
+	eQBws, eK23X, eQJjN, eoM8u, ep118, eVOUN, eb9a4, eTxzz, eISiz, eM0Wt, eZHoA,
+	ecABg, e1Hwp, epD5L, eHBk3, equLx, eBWnb, em5eb, eYdl7,
+	eOK3a, eMBgy, ezISb, eUFhX, eKtg6, eEeHf, eGB1L, eZAmb, eCg6b, e9NBJ, egIj5, e3SyE, ecyl1, esiya,
+	eN2tm, e1Yy8, eyuZV, e8Z27,
+	eUTnZ, ex4Zi, ek2F3, eEAKa,
+	eZUtw, eJ9hB, eK49h, e8f5E, eii0p, e5cpf, eqSjf,
+	eBkOD, eLYlq, e7Yn2, e1gBO, e4JxM, e9Xhd, e1CXb, e3ls9, eQylm, en3zs, eiqbQ, eSGkI, eBfN4,
+	ec2Vm, eOimS,
+	e10jJ, eeesO, ehBOc,
+	euprY, ec3wB,
+	eqyDR, eiIJr,
+	evwHU, eJCmq,
+	eIcGT, eid7p, eSw1K, e5dGf, emiwQ, eYRZS, eV76F, eSXV6, eNNa1, ePPCi, eRzfn,
+	e25Iw, enlzZ,
+	eyWWI, eofrT, esdkz, eOeas, efcGN, eYAKi, eZbqk, eMRr4, eSL9N, eush0, eBzyz, em8vP, e8OUV, eqSHq,
+	elZ8u, ejRkq,
+	e46iT, efTRs, esFHp,
+	eTTYm, eofQw,
+	eRMFa, eSMJr, eAEau, eMmKw, eh4A1, egwAS, eWphY, ejqr9, eVDSq, emUik, eY17M, ehc9c, eXRjx,
+	ewtnB, eJEm3,
+	ezjsh, eIA4z, eiqlJ, eFJ86,
+	ekJsl, eQW0W, eHgck, eqIDg,
+	e0Xyf, eNqci, eFWwf,
+	eBW5l, ep21P, ezOo9, etrXk,
+	eqtR7, eGnuU, e6Qxf,
+	eYGFk, ePxqQ, eEbr4, eQnWK, e6Opo,
+	e1iOs, eEDw7, eMSOx,
+	ehTxW, e9UwG, eWiXI, eIE1J,
+	eafXZ, eHWdi, eMg7Z,
+	ezuKW, emLxV, esKhs,
+	emhqi,
+	eAuKp, eldj6, eoEjn, es81l, eeQWH,
+	eeLxG,
+	eHpCO, e9OSH, eTwZT,
+	eHL0K, e77Ae, e38Ee,
+	enaj1, eQsaZ, eWhus,
+	eJj1h, eN1t2, eOFwN, eg8o0, eQcPm, ejkUu, e5YbE, evg6t, eOtmm, eWrOn, e8nFF, e62Lt, ecJMQ smithy.SchemaExtensions
+
+var i2BQa = n("CreateAccessPoint")
+var iMHFx = n("CreateFileSystem")
+var iE0tq = n("CreateMountSession")
+var iyiEs = n("CreateMountTarget")
+var iomVZ = n("DeleteAccessPoint")
+var iKH5g = n("DeleteFileSystem")
+var i7cav = n("DeleteFileSystemPolicy")
+var i7h9p = n("DeleteMountTarget")
+var ifD0R = n("GetAccessPoint")
+var isNDy = n("GetFileSystem")
+var iDvSy = n("GetFileSystemPolicy")
+var itlJc = n("GetMountTarget")
+var ijU1f = n("GetSynchronizationConfiguration")
+var ipBe6 = n("ListAccessPoints")
+var imtWU = n("ListFileSystems")
+var iDz9I = n("ListMountTargets")
+var iM9Sf = n("ListTagsForResource")
+var iuXrk = n("PutFileSystemPolicy")
+var ihyoc = n("PutSynchronizationConfiguration")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iXLXA = n("UpdateMountTarget")
+var i9Cm4 = n("S3Files")
+var ihnfE = n("AccessPointArn")
+var it5Fn = n("AccessPointId")
+var i7HVh = n("AccessPoints")
+var iQYlq = n("AvailabilityZoneId")
+var i4vtH = n("AwsAccountId")
+var iqD1N = n("BucketArn")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var i8RHK = n("CreationPermissions")
+var iSvv5 = n("CreationToken")
+var iw8IN = n("ErrorCode")
+var ih4Ve = n("ExpirationDataRule")
+var iOQkL = n("ExpirationDataRuleList")
+var i8QAV = n("FileSystemArn")
+var iujoM = n("FileSystemId")
+var i5IJB = n("FileSystems")
+var iJBZ8 = n("Gid")
+var iV2td = n("ImportDataRule")
+var icJsV = n("ImportDataRuleList")
+var i3nSZ = n("ImportTrigger")
+var iw1MU = n("InternalServerException")
+var i13cx = n("IpAddressType")
+var iot2U = n("Ipv4Address")
+var iEMRC = n("Ipv6Address")
+var iKbe2 = n("KmsKeyId")
+var iPHiH = n("LifeCycleState")
+var iuPSQ = n("ListAccessPointsDescription")
+var iptLu = n("ListFileSystemsDescription")
+var iLQ9n = n("ListMountTargetsDescription")
+var iz3ni = n("MountSessionEndpoint")
+var iXp6y = n("MountSessionEndpoints")
+var iNfG2 = n("MountTargetId")
+var i6PTG = n("MountTargets")
+var iPC72 = n("MountToken")
+var igh5O = n("NetworkInterfaceId")
+var iQb3M = n("NetworkOrigin")
+var ixI62 = n("OwnerGid")
+var ie1cY = n("OwnerUid")
+var i4gAu = n("Path")
+var iCLtI = n("Permissions")
+var i4ZJ0 = n("PosixUser")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var ioFcj = n("RootDirectory")
+var irCN0 = n("SecondaryGids")
+var iGvya = n("SecurityGroup")
+var ij8jz = n("SecurityGroups")
+var i0a0b = n("ServiceQuotaExceededException")
+var ibS30 = n("StatusMessage")
+var ipeDF = n("SubnetId")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var i5Pgs = n("Uid")
+var iOfYK = n("ValidationException")
+var ibhaQ = n("VpcId")
+var iQyHZ = n("CreateAccessPointRequest")
+var iQBws = n("CreateAccessPointResponse")
+var icABg = n("CreateFileSystemRequest")
+var iOK3a = n("CreateFileSystemResponse")
+var iN2tm = n("CreateMountSessionRequest")
+var iUTnZ = n("CreateMountSessionResponse")
+var iZUtw = n("CreateMountTargetRequest")
+var iBkOD = n("CreateMountTargetResponse")
+var ic2Vm = n("DeleteAccessPointRequest")
+var i10jJ = n("DeleteFileSystemRequest")
+var iuprY = n("DeleteFileSystemPolicyRequest")
+var iqyDR = n("DeleteMountTargetRequest")
+var ivwHU = n("GetAccessPointRequest")
+var iIcGT = n("GetAccessPointResponse")
+var i25Iw = n("GetFileSystemRequest")
+var iyWWI = n("GetFileSystemResponse")
+var ilZ8u = n("GetFileSystemPolicyRequest")
+var i46iT = n("GetFileSystemPolicyResponse")
+var iTTYm = n("GetMountTargetRequest")
+var iRMFa = n("GetMountTargetResponse")
+var iwtnB = n("GetSynchronizationConfigurationRequest")
+var izjsh = n("GetSynchronizationConfigurationResponse")
+var ikJsl = n("ListAccessPointsRequest")
+var i0Xyf = n("ListAccessPointsResponse")
+var iBW5l = n("ListFileSystemsRequest")
+var iqtR7 = n("ListFileSystemsResponse")
+var iYGFk = n("ListMountTargetsRequest")
+var i1iOs = n("ListMountTargetsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var izuKW = n("PutFileSystemPolicyRequest")
+var imhqi = n("PutFileSystemPolicyResponse")
+var iAuKp = n("PutSynchronizationConfigurationRequest")
+var ieLxG = n("PutSynchronizationConfigurationResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var inaj1 = n("UpdateMountTargetRequest")
+var iJj1h = n("UpdateMountTargetResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/access-points",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/file-systems",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/file-systems/{fileSystemId}/mount-sessions",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/mount-targets",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/access-points/{accessPointId}",
-	Code: 204}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/file-systems/{fileSystemId}",
+	URI:  "/access-points/{accessPointId}",
 	Code: 204}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/file-systems/{fileSystemId}/policy",
+	URI:  "/file-systems/{fileSystemId}",
 	Code: 204}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/file-systems/{fileSystemId}/policy",
+	Code: 204}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/mount-targets/{mountTargetId}",
 	Code: 204}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/access-points/{accessPointId}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/file-systems/{fileSystemId}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/file-systems/{fileSystemId}/policy",
-	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/mount-targets/{mountTargetId}",
+	URI:  "/file-systems/{fileSystemId}/policy",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/file-systems/{fileSystemId}/synchronization-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/access-points",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/file-systems",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/mount-targets",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-tags/{resourceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/file-systems/{fileSystemId}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/file-systems/{fileSystemId}/synchronization-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/resource-tags/{resourceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/resource-tags/{resourceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/mount-targets/{mountTargetId}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "s3files"}}, DirectMask: 0x8000}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "daysAfterLastAccess"}}, DirectMask: 0x1}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "prefix"}}, DirectMask: 0x1}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "trigger"}}, DirectMask: 0x1}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sizeLessThan"}}, DirectMask: 0x1}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "forceDelete"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "policy"}}, DirectMask: 0x1}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "latestVersionNumber"}}, DirectMask: 0x1}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "importDataRules"}}, DirectMask: 0x1}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "expirationDataRules"}}, DirectMask: 0x1}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fileSystemId"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bucket"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessPointId"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/file-systems/{fileSystemId}/synchronization-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/access-points",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/file-systems",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/mount-targets",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-tags/{resourceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/file-systems/{fileSystemId}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/file-systems/{fileSystemId}/synchronization-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/resource-tags/{resourceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/resource-tags/{resourceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/mount-targets/{mountTargetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "s3files"}}, DirectMask: 0x8000}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "daysAfterLastAccess"}}, DirectMask: 0x1}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "prefix"}}, DirectMask: 0x1}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "trigger"}}, DirectMask: 0x1}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sizeLessThan"}}, DirectMask: 0x1}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "forceDelete"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "policy"}}, DirectMask: 0x1}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "latestVersionNumber"}}, DirectMask: 0x1}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "importDataRules"}}, DirectMask: 0x1}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "expirationDataRules"}}, DirectMask: 0x1}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fileSystemId"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bucket"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessPointId"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var m_AccessPoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessPoints_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_errorCode, &sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCreationPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&sCreationPermissions_ownerUid, &sCreationPermissions_ownerGid, &sCreationPermissions_permissions}}
-var mExpirationDataRule = smithy.SchemaMembers{List: []*smithy.Schema{&sExpirationDataRule_daysAfterLastAccess}}
-var m_ExpirationDataRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExpirationDataRuleList_member}}
-var m_FileSystems = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileSystems_member}}
-var mImportDataRule = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDataRule_prefix, &sImportDataRule_trigger, &sImportDataRule_sizeLessThan}}
-var m_ImportDataRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImportDataRuleList_member}}
-var mImportTrigger = smithy.SchemaMembers{List: []*smithy.Schema{&sImportTrigger_ON_DIRECTORY_FIRST_ACCESS, &sImportTrigger_ON_FILE_ACCESS}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_errorCode, &sInternalServerException_message}}
-var mIpAddressType = smithy.SchemaMembers{List: []*smithy.Schema{&sIpAddressType_IPV4_ONLY, &sIpAddressType_IPV6_ONLY, &sIpAddressType_DUAL_STACK}}
-var mLifeCycleState = smithy.SchemaMembers{List: []*smithy.Schema{&sLifeCycleState_available, &sLifeCycleState_creating, &sLifeCycleState_deleting, &sLifeCycleState_deleted, &sLifeCycleState_error, &sLifeCycleState_updating, &sLifeCycleState_misconfigured}}
-var mListAccessPointsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPointsDescription_accessPointArn, &sListAccessPointsDescription_accessPointId, &sListAccessPointsDescription_fileSystemId, &sListAccessPointsDescription_status, &sListAccessPointsDescription_ownerId, &sListAccessPointsDescription_posixUser, &sListAccessPointsDescription_rootDirectory, &sListAccessPointsDescription_name}}
-var mListFileSystemsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSystemsDescription_creationTime, &sListFileSystemsDescription_fileSystemArn, &sListFileSystemsDescription_fileSystemId, &sListFileSystemsDescription_name, &sListFileSystemsDescription_bucket, &sListFileSystemsDescription_status, &sListFileSystemsDescription_statusMessage, &sListFileSystemsDescription_roleArn, &sListFileSystemsDescription_ownerId}, Hash: &hListFileSystemsDescription}
-var mListMountTargetsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sListMountTargetsDescription_availabilityZoneId, &sListMountTargetsDescription_fileSystemId, &sListMountTargetsDescription_ipv4Address, &sListMountTargetsDescription_ipv6Address, &sListMountTargetsDescription_status, &sListMountTargetsDescription_statusMessage, &sListMountTargetsDescription_mountTargetId, &sListMountTargetsDescription_networkInterfaceId, &sListMountTargetsDescription_ownerId, &sListMountTargetsDescription_subnetId, &sListMountTargetsDescription_vpcId}, Hash: &hListMountTargetsDescription}
-var mMountSessionEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sMountSessionEndpoint_availabilityZoneId, &sMountSessionEndpoint_ipv4Address, &sMountSessionEndpoint_ipv6Address, &sMountSessionEndpoint_port, &sMountSessionEndpoint_mountToken, &sMountSessionEndpoint_issuedAt}}
-var m_MountSessionEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_MountSessionEndpoints_member}}
-var m_MountTargets = smithy.SchemaMembers{List: []*smithy.Schema{&s_MountTargets_member}}
-var mNetworkOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkOrigin_AWS_NETWORK, &sNetworkOrigin_EXTERNAL_NETWORK}}
-var mPosixUser = smithy.SchemaMembers{List: []*smithy.Schema{&sPosixUser_uid, &sPosixUser_gid, &sPosixUser_secondaryGids}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_errorCode, &sResourceNotFoundException_message}}
-var mRootDirectory = smithy.SchemaMembers{List: []*smithy.Schema{&sRootDirectory_path, &sRootDirectory_creationPermissions}}
-var m_SecondaryGids = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecondaryGids_member}}
-var m_SecurityGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroups_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_errorCode, &sServiceQuotaExceededException_message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_errorCode, &sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_errorCode, &sValidationException_message}}
-var mCreateAccessPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPointRequest_clientToken, &sCreateAccessPointRequest_tags, &sCreateAccessPointRequest_fileSystemId, &sCreateAccessPointRequest_posixUser, &sCreateAccessPointRequest_rootDirectory}}
-var mCreateAccessPointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPointResponse_accessPointArn, &sCreateAccessPointResponse_accessPointId, &sCreateAccessPointResponse_clientToken, &sCreateAccessPointResponse_fileSystemId, &sCreateAccessPointResponse_status, &sCreateAccessPointResponse_ownerId, &sCreateAccessPointResponse_posixUser, &sCreateAccessPointResponse_rootDirectory, &sCreateAccessPointResponse_tags, &sCreateAccessPointResponse_name}, Hash: &hCreateAccessPointResponse}
-var mCreateFileSystemRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFileSystemRequest_bucket, &sCreateFileSystemRequest_prefix, &sCreateFileSystemRequest_clientToken, &sCreateFileSystemRequest_kmsKeyId, &sCreateFileSystemRequest_roleArn, &sCreateFileSystemRequest_tags, &sCreateFileSystemRequest_acceptBucketWarning}}
-var mCreateFileSystemResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFileSystemResponse_creationTime, &sCreateFileSystemResponse_fileSystemArn, &sCreateFileSystemResponse_fileSystemId, &sCreateFileSystemResponse_bucket, &sCreateFileSystemResponse_prefix, &sCreateFileSystemResponse_clientToken, &sCreateFileSystemResponse_kmsKeyId, &sCreateFileSystemResponse_status, &sCreateFileSystemResponse_statusMessage, &sCreateFileSystemResponse_roleArn, &sCreateFileSystemResponse_ownerId, &sCreateFileSystemResponse_tags, &sCreateFileSystemResponse_name}, Hash: &hCreateFileSystemResponse}
-var mCreateMountSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMountSessionRequest_fileSystemId, &sCreateMountSessionRequest_preferredAvailabilityZoneId, &sCreateMountSessionRequest_networkOrigin}}
-var mCreateMountSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMountSessionResponse_fileSystemId, &sCreateMountSessionResponse_preferredAvailabilityZoneId, &sCreateMountSessionResponse_endpoints}}
-var mCreateMountTargetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMountTargetRequest_fileSystemId, &sCreateMountTargetRequest_subnetId, &sCreateMountTargetRequest_ipv4Address, &sCreateMountTargetRequest_ipv6Address, &sCreateMountTargetRequest_ipAddressType, &sCreateMountTargetRequest_securityGroups}}
-var mCreateMountTargetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMountTargetResponse_availabilityZoneId, &sCreateMountTargetResponse_ownerId, &sCreateMountTargetResponse_mountTargetId, &sCreateMountTargetResponse_fileSystemId, &sCreateMountTargetResponse_subnetId, &sCreateMountTargetResponse_ipv4Address, &sCreateMountTargetResponse_ipv6Address, &sCreateMountTargetResponse_networkInterfaceId, &sCreateMountTargetResponse_vpcId, &sCreateMountTargetResponse_securityGroups, &sCreateMountTargetResponse_status, &sCreateMountTargetResponse_statusMessage}, Hash: &hCreateMountTargetResponse}
-var mDeleteAccessPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccessPointRequest_accessPointId}}
-var mDeleteFileSystemRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFileSystemRequest_fileSystemId, &sDeleteFileSystemRequest_forceDelete}}
-var mDeleteFileSystemPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFileSystemPolicyRequest_fileSystemId}}
-var mDeleteMountTargetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMountTargetRequest_mountTargetId}}
-var mGetAccessPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessPointRequest_accessPointId}}
-var mGetAccessPointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessPointResponse_accessPointArn, &sGetAccessPointResponse_accessPointId, &sGetAccessPointResponse_clientToken, &sGetAccessPointResponse_fileSystemId, &sGetAccessPointResponse_status, &sGetAccessPointResponse_ownerId, &sGetAccessPointResponse_posixUser, &sGetAccessPointResponse_rootDirectory, &sGetAccessPointResponse_tags, &sGetAccessPointResponse_name}, Hash: &hGetAccessPointResponse}
-var mGetFileSystemRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFileSystemRequest_fileSystemId}}
-var mGetFileSystemResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFileSystemResponse_creationTime, &sGetFileSystemResponse_fileSystemArn, &sGetFileSystemResponse_fileSystemId, &sGetFileSystemResponse_bucket, &sGetFileSystemResponse_prefix, &sGetFileSystemResponse_clientToken, &sGetFileSystemResponse_kmsKeyId, &sGetFileSystemResponse_status, &sGetFileSystemResponse_statusMessage, &sGetFileSystemResponse_roleArn, &sGetFileSystemResponse_ownerId, &sGetFileSystemResponse_tags, &sGetFileSystemResponse_name}, Hash: &hGetFileSystemResponse}
-var mGetFileSystemPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFileSystemPolicyRequest_fileSystemId}}
-var mGetFileSystemPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFileSystemPolicyResponse_fileSystemId, &sGetFileSystemPolicyResponse_policy}}
-var mGetMountTargetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMountTargetRequest_mountTargetId}}
-var mGetMountTargetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMountTargetResponse_availabilityZoneId, &sGetMountTargetResponse_ownerId, &sGetMountTargetResponse_mountTargetId, &sGetMountTargetResponse_fileSystemId, &sGetMountTargetResponse_subnetId, &sGetMountTargetResponse_ipv4Address, &sGetMountTargetResponse_ipv6Address, &sGetMountTargetResponse_networkInterfaceId, &sGetMountTargetResponse_vpcId, &sGetMountTargetResponse_securityGroups, &sGetMountTargetResponse_status, &sGetMountTargetResponse_statusMessage}, Hash: &hGetMountTargetResponse}
-var mGetSynchronizationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSynchronizationConfigurationRequest_fileSystemId}}
-var mGetSynchronizationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSynchronizationConfigurationResponse_latestVersionNumber, &sGetSynchronizationConfigurationResponse_importDataRules, &sGetSynchronizationConfigurationResponse_expirationDataRules}}
-var mListAccessPointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPointsRequest_fileSystemId, &sListAccessPointsRequest_maxResults, &sListAccessPointsRequest_nextToken}}
-var mListAccessPointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessPointsResponse_nextToken, &sListAccessPointsResponse_accessPoints}}
-var mListFileSystemsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSystemsRequest_bucket, &sListFileSystemsRequest_maxResults, &sListFileSystemsRequest_nextToken}}
-var mListFileSystemsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSystemsResponse_nextToken, &sListFileSystemsResponse_fileSystems}}
-var mListMountTargetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMountTargetsRequest_fileSystemId, &sListMountTargetsRequest_accessPointId, &sListMountTargetsRequest_maxResults, &sListMountTargetsRequest_nextToken}}
-var mListMountTargetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMountTargetsResponse_nextToken, &sListMountTargetsResponse_mountTargets}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceId, &sListTagsForResourceRequest_maxResults, &sListTagsForResourceRequest_nextToken}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags, &sListTagsForResourceResponse_nextToken}}
-var mPutFileSystemPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutFileSystemPolicyRequest_fileSystemId, &sPutFileSystemPolicyRequest_policy}}
-var mPutSynchronizationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSynchronizationConfigurationRequest_fileSystemId, &sPutSynchronizationConfigurationRequest_latestVersionNumber, &sPutSynchronizationConfigurationRequest_importDataRules, &sPutSynchronizationConfigurationRequest_expirationDataRules}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceId, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceId, &sUntagResourceRequest_tagKeys}}
-var mUpdateMountTargetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMountTargetRequest_mountTargetId, &sUpdateMountTargetRequest_securityGroups}}
-var mUpdateMountTargetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMountTargetResponse_availabilityZoneId, &sUpdateMountTargetResponse_ownerId, &sUpdateMountTargetResponse_mountTargetId, &sUpdateMountTargetResponse_fileSystemId, &sUpdateMountTargetResponse_subnetId, &sUpdateMountTargetResponse_ipv4Address, &sUpdateMountTargetResponse_ipv6Address, &sUpdateMountTargetResponse_networkInterfaceId, &sUpdateMountTargetResponse_vpcId, &sUpdateMountTargetResponse_securityGroups, &sUpdateMountTargetResponse_status, &sUpdateMountTargetResponse_statusMessage}, Hash: &hUpdateMountTargetResponse}
+var m7HVh = l(&sXLDr)
+var mrXRE = l(&sK61n, &sXdI4, &suFRI, &srLQn)
+var m8RHK = l(&saEX4, &sJzuF, &s6CuO)
+var mh4Ve = l(&siPNQ)
+var mOQkL = l(&scAI4)
+var m5IJB = l(&s7Hup)
+var mV2td = l(&s3Hae, &skSYv, &sqTR4)
+var mcJsV = l(&s5AJ5)
+var m3nSZ = l(&sZJdw, &sda2V)
+var mw1MU = l(&s40Qc, &sFXmQ)
+var m13cx = l(&sTEHT, &szOnQ, &sioLC)
+var mPHiH = l(&sfpq9, &s7XLK, &sRw42, &sJCyD, &sl6T4, &syana, &sxtka)
+var muPSQ = l(&sTDvL, &spfsZ, &s4v0W, &suVwF, &sbG5Z, &sHb2e, &snomN, &sefOe)
+var mptLu = lh(&hptLu, &syoMW, &swkrg, &swOYW, &syWRN, &s6kow, &srsnr, &s00fA, &sEgAd, &svUrt)
+var mLQ9n = lh(&hLQ9n, &sX6se, &sPue4, &sP73U, &sKLln, &sVgRe, &svW8C, &sHj8v, &soTf6, &sDdnX, &sUy34, &sl4En)
+var mz3ni = l(&sqvNV, &sBTwX, &sgJUS, &s3gMd, &ssPGy, &sMnvY)
+var mXp6y = l(&s60kt)
+var m6PTG = l(&s8hTM)
+var mQb3M = l(&s7d0a, &s2lk3)
+var m4ZJ0 = l(&sdxLq, &sMyiI, &smgpH)
+var mvunP = l(&sVp3V, &szfzD)
+var moFcj = l(&snzXI, &sJeKA)
+var mrCN0 = l(&sJNIc)
+var mj8jz = l(&sBhaC)
+var m0a0b = l(&sKloG, &sqpX5)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mZ7sN = l(&sliN7)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&s6ScQ, &sJb8b)
+var mOfYK = l(&sSqsV, &sCVAt)
+var mQyHZ = l(&saMj8, &ssQ76, &sfu7M, &shiMh, &sMHXi)
+var mQBws = lh(&hQBws, &sK23X, &sQJjN, &soM8u, &sp118, &sVOUN, &sb9a4, &sTxzz, &sISiz, &sM0Wt, &sZHoA)
+var mcABg = l(&s1Hwp, &spD5L, &sHBk3, &squLx, &sBWnb, &sm5eb, &sYdl7)
+var mOK3a = lh(&hOK3a, &sMBgy, &szISb, &sUFhX, &sKtg6, &sEeHf, &sGB1L, &sZAmb, &sCg6b, &s9NBJ, &sgIj5, &s3SyE, &scyl1, &ssiya)
+var mN2tm = l(&s1Yy8, &syuZV, &s8Z27)
+var mUTnZ = l(&sx4Zi, &sk2F3, &sEAKa)
+var mZUtw = l(&sJ9hB, &sK49h, &s8f5E, &sii0p, &s5cpf, &sqSjf)
+var mBkOD = lh(&hBkOD, &sLYlq, &s7Yn2, &s1gBO, &s4JxM, &s9Xhd, &s1CXb, &s3ls9, &sQylm, &sn3zs, &siqbQ, &sSGkI, &sBfN4)
+var mc2Vm = l(&sOimS)
+var m10jJ = l(&seesO, &shBOc)
+var muprY = l(&sc3wB)
+var mqyDR = l(&siIJr)
+var mvwHU = l(&sJCmq)
+var mIcGT = lh(&hIcGT, &sid7p, &sSw1K, &s5dGf, &smiwQ, &sYRZS, &sV76F, &sSXV6, &sNNa1, &sPPCi, &sRzfn)
+var m25Iw = l(&snlzZ)
+var myWWI = lh(&hyWWI, &sofrT, &ssdkz, &sOeas, &sfcGN, &sYAKi, &sZbqk, &sMRr4, &sSL9N, &sush0, &sBzyz, &sm8vP, &s8OUV, &sqSHq)
+var mlZ8u = l(&sjRkq)
+var m46iT = l(&sfTRs, &ssFHp)
+var mTTYm = l(&sofQw)
+var mRMFa = lh(&hRMFa, &sSMJr, &sAEau, &sMmKw, &sh4A1, &sgwAS, &sWphY, &sjqr9, &sVDSq, &smUik, &sY17M, &shc9c, &sXRjx)
+var mwtnB = l(&sJEm3)
+var mzjsh = l(&sIA4z, &siqlJ, &sFJ86)
+var mkJsl = l(&sQW0W, &sHgck, &sqIDg)
+var m0Xyf = l(&sNqci, &sFWwf)
+var mBW5l = l(&sp21P, &szOo9, &strXk)
+var mqtR7 = l(&sGnuU, &s6Qxf)
+var mYGFk = l(&sPxqQ, &sEbr4, &sQnWK, &s6Opo)
+var m1iOs = l(&sEDw7, &sMSOx)
+var mhTxW = l(&s9UwG, &sWiXI, &sIE1J)
+var mafXZ = l(&sHWdi, &sMg7Z)
+var mzuKW = l(&smLxV, &ssKhs)
+var mAuKp = l(&sldj6, &soEjn, &ss81l, &seQWH)
+var mHpCO = l(&s9OSH, &sTwZT)
+var mHL0K = l(&s77Ae, &s38Ee)
+var mnaj1 = l(&sQsaZ, &sWhus)
+var mJj1h = lh(&hJj1h, &sN1t2, &sOFwN, &sg8o0, &sQcPm, &sjkUu, &s5YbE, &svg6t, &sOtmm, &sWrOn, &s8nFF, &s62Lt, &scJMQ)
 
-var hListFileSystemsDescription = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hptLu = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 1, 0, 9, 4, 0, 8, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 6, 0, 0,
 	0, 0, 0, 7, 0, 2, 3, 0,
 }}
-var hListMountTargetsDescription = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hLQ9n = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	9, 0, 0, 3, 0, 0, 0, 0, 10, 0, 1, 7, 0, 0, 0, 2, 0, 0, 5, 0, 4, 6, 0, 0,
 	8, 0, 0, 11, 0, 0, 0, 0,
 }}
-var hCreateAccessPointResponse = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hQBws = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 8, 4, 6, 1, 2, 0, 0, 0, 0, 0, 10, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0,
 	9, 0, 3, 0, 0, 7, 0, 0,
 }}
-var hCreateFileSystemResponse = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hOK3a = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 10, 0, 9, 0, 4, 0, 13, 0, 0, 0, 1, 12, 7, 0, 0, 6, 0, 0,
 	0, 0, 5, 11, 0, 3, 2, 0,
 }}
-var hCreateMountTargetResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hBkOD = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 1, 3, 10, 0, 0, 0, 7, 12, 0, 0, 8, 9, 5, 0, 0, 0, 0, 0, 0, 11, 0, 6,
 	0, 0, 2, 0, 4, 0, 0, 0,
 }}
-var hGetAccessPointResponse = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hIcGT = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 8, 4, 6, 1, 2, 0, 0, 0, 0, 0, 10, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0,
 	9, 0, 3, 0, 0, 7, 0, 0,
 }}
-var hGetFileSystemResponse = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hyWWI = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 10, 0, 9, 0, 4, 0, 13, 0, 0, 0, 1, 12, 7, 0, 0, 6, 0, 0,
 	0, 0, 5, 11, 0, 3, 2, 0,
 }}
-var hGetMountTargetResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hRMFa = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 1, 3, 10, 0, 0, 0, 7, 12, 0, 0, 8, 9, 5, 0, 0, 0, 0, 0, 0, 11, 0, 6,
 	0, 0, 2, 0, 4, 0, 0, 0,
 }}
-var hUpdateMountTargetResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hJj1h = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 1, 3, 10, 0, 0, 0, 7, 12, 0, 0, 8, 9, 5, 0, 0, 0, 0, 0, 0, 11, 0, 6,
 	0, 0, 2, 0, 4, 0, 0, 0,
 }}
 
-var sCreateAccessPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPoint, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccessPoint})
-var sCreateFileSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFileSystem, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateFileSystem})
-var sCreateMountSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMountSession, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateMountSession})
-var sCreateMountTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMountTarget, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateMountTarget})
-var sDeleteAccessPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPoint, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccessPoint})
-var sDeleteFileSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileSystem, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFileSystem})
-var sDeleteFileSystemPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileSystemPolicy, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFileSystemPolicy})
-var sDeleteMountTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMountTarget, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMountTarget})
-var sGetAccessPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPoint, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetAccessPoint})
-var sGetFileSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileSystem, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetFileSystem})
-var sGetFileSystemPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileSystemPolicy, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetFileSystemPolicy})
-var sGetMountTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMountTarget, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetMountTarget})
-var sGetSynchronizationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSynchronizationConfiguration, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetSynchronizationConfiguration})
-var sListAccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPoints, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListAccessPoints})
-var sListFileSystems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystems, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListFileSystems})
-var sListMountTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMountTargets, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListMountTargets})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutFileSystemPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutFileSystemPolicy, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &ePutFileSystemPolicy})
-var sPutSynchronizationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSynchronizationConfiguration, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &ePutSynchronizationConfiguration})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateMountTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMountTarget, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMountTarget})
-var s_S3Files = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Files, Traits: &t22, Type: smithy.ShapeTypeService, Ext: &e_S3Files})
-var s_AccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointArn, Type: smithy.ShapeTypeString, Ext: &e_AccessPointArn})
-var s_AccessPointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointId, Type: smithy.ShapeTypeString, Ext: &e_AccessPointId})
-var s_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPoints, Members: &m_AccessPoints, Type: smithy.ShapeTypeList, Ext: &e_AccessPoints})
-var s_AccessPoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListAccessPointsDescription, Members: &mListAccessPointsDescription, Type: smithy.ShapeTypeStructure, Ext: &e_AccessPoints_member})
-var s_AvailabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZoneId})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketArn, Type: smithy.ShapeTypeString, Ext: &e_BucketArn})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eConflictException_errorCode})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCreationPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreationPermissions, Members: &mCreationPermissions, Type: smithy.ShapeTypeStructure, Ext: &eCreationPermissions})
-var sCreationPermissions_ownerUid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerUid", ID: &i_OwnerUid, Type: smithy.ShapeTypeLong, Ext: &eCreationPermissions_ownerUid})
-var sCreationPermissions_ownerGid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerGid", ID: &i_OwnerGid, Type: smithy.ShapeTypeLong, Ext: &eCreationPermissions_ownerGid})
-var sCreationPermissions_permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissions", ID: &i_Permissions, Type: smithy.ShapeTypeString, Ext: &eCreationPermissions_permissions})
-var s_CreationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreationToken, Type: smithy.ShapeTypeString, Ext: &e_CreationToken})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var sExpirationDataRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpirationDataRule, Members: &mExpirationDataRule, Type: smithy.ShapeTypeStructure, Ext: &eExpirationDataRule})
-var sExpirationDataRule_daysAfterLastAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "daysAfterLastAccess", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eExpirationDataRule_daysAfterLastAccess})
-var s_ExpirationDataRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpirationDataRuleList, Members: &m_ExpirationDataRuleList, Type: smithy.ShapeTypeList, Ext: &e_ExpirationDataRuleList})
-var s_ExpirationDataRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExpirationDataRule, Members: &mExpirationDataRule, Type: smithy.ShapeTypeStructure, Ext: &e_ExpirationDataRuleList_member})
-var s_FileSystemArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemArn, Type: smithy.ShapeTypeString, Ext: &e_FileSystemArn})
-var s_FileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &e_FileSystemId})
-var s_FileSystems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystems, Members: &m_FileSystems, Type: smithy.ShapeTypeList, Ext: &e_FileSystems})
-var s_FileSystems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListFileSystemsDescription, Members: &mListFileSystemsDescription, Type: smithy.ShapeTypeStructure, Ext: &e_FileSystems_member})
-var s_Gid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Gid, Type: smithy.ShapeTypeLong, Ext: &e_Gid})
-var sImportDataRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDataRule, Members: &mImportDataRule, Type: smithy.ShapeTypeStructure, Ext: &eImportDataRule})
-var sImportDataRule_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eImportDataRule_prefix})
-var sImportDataRule_trigger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trigger", ID: &iImportTrigger, Members: &mImportTrigger, Traits: &t26, Type: smithy.ShapeTypeEnum, Ext: &eImportDataRule_trigger})
-var sImportDataRule_sizeLessThan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeLessThan", ID: &pLong, Traits: &t27, Type: smithy.ShapeTypeLong, Ext: &eImportDataRule_sizeLessThan})
-var s_ImportDataRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportDataRuleList, Members: &m_ImportDataRuleList, Type: smithy.ShapeTypeList, Ext: &e_ImportDataRuleList})
-var s_ImportDataRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImportDataRule, Members: &mImportDataRule, Type: smithy.ShapeTypeStructure, Ext: &e_ImportDataRuleList_member})
-var sImportTrigger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportTrigger, Members: &mImportTrigger, Type: smithy.ShapeTypeEnum, Ext: &eImportTrigger})
-var sImportTrigger_ON_DIRECTORY_FIRST_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DIRECTORY_FIRST_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportTrigger_ON_DIRECTORY_FIRST_ACCESS})
-var sImportTrigger_ON_FILE_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_FILE_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportTrigger_ON_FILE_ACCESS})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_errorCode})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sIpAddressType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpAddressType, Members: &mIpAddressType, Type: smithy.ShapeTypeEnum, Ext: &eIpAddressType})
-var sIpAddressType_IPV4_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_IPV4_ONLY})
-var sIpAddressType_IPV6_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_IPV6_ONLY})
-var sIpAddressType_DUAL_STACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL_STACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_DUAL_STACK})
-var s_Ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &e_Ipv4Address})
-var s_Ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &e_Ipv6Address})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var sLifeCycleState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eLifeCycleState})
-var sLifeCycleState_available = smithy.NewStaticSchema(smithy.StaticSchema{Member: "available", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_available})
-var sLifeCycleState_creating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creating", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_creating})
-var sLifeCycleState_deleting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleting", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_deleting})
-var sLifeCycleState_deleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_deleted})
-var sLifeCycleState_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_error})
-var sLifeCycleState_updating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updating", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_updating})
-var sLifeCycleState_misconfigured = smithy.NewStaticSchema(smithy.StaticSchema{Member: "misconfigured", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleState_misconfigured})
-var sListAccessPointsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPointsDescription, Members: &mListAccessPointsDescription, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPointsDescription})
-var sListAccessPointsDescription_accessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointArn", ID: &i_AccessPointArn, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsDescription_accessPointArn})
-var sListAccessPointsDescription_accessPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointId", ID: &i_AccessPointId, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsDescription_accessPointId})
-var sListAccessPointsDescription_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsDescription_fileSystemId})
-var sListAccessPointsDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eListAccessPointsDescription_status})
-var sListAccessPointsDescription_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsDescription_ownerId})
-var sListAccessPointsDescription_posixUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "posixUser", ID: &iPosixUser, Members: &mPosixUser, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPointsDescription_posixUser})
-var sListAccessPointsDescription_rootDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rootDirectory", ID: &iRootDirectory, Members: &mRootDirectory, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPointsDescription_rootDirectory})
-var sListAccessPointsDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsDescription_name})
-var sListFileSystemsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystemsDescription, Members: &mListFileSystemsDescription, Type: smithy.ShapeTypeStructure, Ext: &eListFileSystemsDescription})
-var sListFileSystemsDescription_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFileSystemsDescription_creationTime})
-var sListFileSystemsDescription_fileSystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemArn", ID: &i_FileSystemArn, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_fileSystemArn})
-var sListFileSystemsDescription_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_fileSystemId})
-var sListFileSystemsDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_name})
-var sListFileSystemsDescription_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_BucketArn, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_bucket})
-var sListFileSystemsDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eListFileSystemsDescription_status})
-var sListFileSystemsDescription_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_statusMessage})
-var sListFileSystemsDescription_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_roleArn})
-var sListFileSystemsDescription_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsDescription_ownerId})
-var sListMountTargetsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMountTargetsDescription, Members: &mListMountTargetsDescription, Type: smithy.ShapeTypeStructure, Ext: &eListMountTargetsDescription})
-var sListMountTargetsDescription_availabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_availabilityZoneId})
-var sListMountTargetsDescription_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_fileSystemId})
-var sListMountTargetsDescription_ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Address", ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_ipv4Address})
-var sListMountTargetsDescription_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_ipv6Address})
-var sListMountTargetsDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eListMountTargetsDescription_status})
-var sListMountTargetsDescription_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_statusMessage})
-var sListMountTargetsDescription_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_mountTargetId})
-var sListMountTargetsDescription_networkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_networkInterfaceId})
-var sListMountTargetsDescription_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_ownerId})
-var sListMountTargetsDescription_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_subnetId})
-var sListMountTargetsDescription_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsDescription_vpcId})
-var sMountSessionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMountSessionEndpoint, Members: &mMountSessionEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eMountSessionEndpoint})
-var sMountSessionEndpoint_availabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eMountSessionEndpoint_availabilityZoneId})
-var sMountSessionEndpoint_ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Address", ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &eMountSessionEndpoint_ipv4Address})
-var sMountSessionEndpoint_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &eMountSessionEndpoint_ipv6Address})
-var sMountSessionEndpoint_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMountSessionEndpoint_port})
-var sMountSessionEndpoint_mountToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountToken", ID: &i_MountToken, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eMountSessionEndpoint_mountToken})
-var sMountSessionEndpoint_issuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMountSessionEndpoint_issuedAt})
-var s_MountSessionEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MountSessionEndpoints, Members: &m_MountSessionEndpoints, Type: smithy.ShapeTypeList, Ext: &e_MountSessionEndpoints})
-var s_MountSessionEndpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMountSessionEndpoint, Members: &mMountSessionEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_MountSessionEndpoints_member})
-var s_MountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MountTargetId, Type: smithy.ShapeTypeString, Ext: &e_MountTargetId})
-var s_MountTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MountTargets, Members: &m_MountTargets, Type: smithy.ShapeTypeList, Ext: &e_MountTargets})
-var s_MountTargets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListMountTargetsDescription, Members: &mListMountTargetsDescription, Type: smithy.ShapeTypeStructure, Ext: &e_MountTargets_member})
-var s_MountToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MountToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &e_MountToken})
-var s_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &e_NetworkInterfaceId})
-var sNetworkOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkOrigin, Members: &mNetworkOrigin, Type: smithy.ShapeTypeEnum, Ext: &eNetworkOrigin})
-var sNetworkOrigin_AWS_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkOrigin_AWS_NETWORK})
-var sNetworkOrigin_EXTERNAL_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkOrigin_EXTERNAL_NETWORK})
-var s_OwnerGid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OwnerGid, Type: smithy.ShapeTypeLong, Ext: &e_OwnerGid})
-var s_OwnerUid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OwnerUid, Type: smithy.ShapeTypeLong, Ext: &e_OwnerUid})
-var s_Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &e_Path})
-var s_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Permissions, Type: smithy.ShapeTypeString, Ext: &e_Permissions})
-var sPosixUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPosixUser, Members: &mPosixUser, Type: smithy.ShapeTypeStructure, Ext: &ePosixUser})
-var sPosixUser_uid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uid", ID: &i_Uid, Type: smithy.ShapeTypeLong, Ext: &ePosixUser_uid})
-var sPosixUser_gid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gid", ID: &i_Gid, Type: smithy.ShapeTypeLong, Ext: &ePosixUser_gid})
-var sPosixUser_secondaryGids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryGids", ID: &i_SecondaryGids, Members: &m_SecondaryGids, Type: smithy.ShapeTypeList, Ext: &ePosixUser_secondaryGids})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_errorCode})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sRootDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRootDirectory, Members: &mRootDirectory, Type: smithy.ShapeTypeStructure, Ext: &eRootDirectory})
-var sRootDirectory_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eRootDirectory_path})
-var sRootDirectory_creationPermissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationPermissions", ID: &iCreationPermissions, Members: &mCreationPermissions, Type: smithy.ShapeTypeStructure, Ext: &eRootDirectory_creationPermissions})
-var s_SecondaryGids = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecondaryGids, Members: &m_SecondaryGids, Type: smithy.ShapeTypeList, Ext: &e_SecondaryGids})
-var s_SecondaryGids_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Gid, Type: smithy.ShapeTypeLong, Ext: &e_SecondaryGids_member})
-var s_SecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroup})
-var s_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroups})
-var s_SecurityGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroups_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_errorCode})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &e_StatusMessage})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_errorCode})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Uid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uid, Type: smithy.ShapeTypeLong, Ext: &e_Uid})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eValidationException_errorCode})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sCreateAccessPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPointRequest, Members: &mCreateAccessPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointRequest})
-var sCreateAccessPointRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointRequest_clientToken})
-var sCreateAccessPointRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointRequest_tags})
-var sCreateAccessPointRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointRequest_fileSystemId})
-var sCreateAccessPointRequest_posixUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "posixUser", ID: &iPosixUser, Members: &mPosixUser, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointRequest_posixUser})
-var sCreateAccessPointRequest_rootDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rootDirectory", ID: &iRootDirectory, Members: &mRootDirectory, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointRequest_rootDirectory})
-var sCreateAccessPointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPointResponse, Members: &mCreateAccessPointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointResponse})
-var sCreateAccessPointResponse_accessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointArn", ID: &i_AccessPointArn, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointResponse_accessPointArn})
-var sCreateAccessPointResponse_accessPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointId", ID: &i_AccessPointId, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointResponse_accessPointId})
-var sCreateAccessPointResponse_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointResponse_clientToken})
-var sCreateAccessPointResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointResponse_fileSystemId})
-var sCreateAccessPointResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccessPointResponse_status})
-var sCreateAccessPointResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointResponse_ownerId})
-var sCreateAccessPointResponse_posixUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "posixUser", ID: &iPosixUser, Members: &mPosixUser, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointResponse_posixUser})
-var sCreateAccessPointResponse_rootDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rootDirectory", ID: &iRootDirectory, Members: &mRootDirectory, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointResponse_rootDirectory})
-var sCreateAccessPointResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointResponse_tags})
-var sCreateAccessPointResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointResponse_name})
-var sCreateFileSystemRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFileSystemRequest, Members: &mCreateFileSystemRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFileSystemRequest})
-var sCreateFileSystemRequest_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_BucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemRequest_bucket})
-var sCreateFileSystemRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemRequest_prefix})
-var sCreateFileSystemRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_CreationToken, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemRequest_clientToken})
-var sCreateFileSystemRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemRequest_kmsKeyId})
-var sCreateFileSystemRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemRequest_roleArn})
-var sCreateFileSystemRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateFileSystemRequest_tags})
-var sCreateFileSystemRequest_acceptBucketWarning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptBucketWarning", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateFileSystemRequest_acceptBucketWarning})
-var sCreateFileSystemResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFileSystemResponse, Members: &mCreateFileSystemResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFileSystemResponse})
-var sCreateFileSystemResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateFileSystemResponse_creationTime})
-var sCreateFileSystemResponse_fileSystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemArn", ID: &i_FileSystemArn, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_fileSystemArn})
-var sCreateFileSystemResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_fileSystemId})
-var sCreateFileSystemResponse_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_BucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_bucket})
-var sCreateFileSystemResponse_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_prefix})
-var sCreateFileSystemResponse_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_clientToken})
-var sCreateFileSystemResponse_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_kmsKeyId})
-var sCreateFileSystemResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eCreateFileSystemResponse_status})
-var sCreateFileSystemResponse_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_statusMessage})
-var sCreateFileSystemResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_roleArn})
-var sCreateFileSystemResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_ownerId})
-var sCreateFileSystemResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateFileSystemResponse_tags})
-var sCreateFileSystemResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eCreateFileSystemResponse_name})
-var sCreateMountSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMountSessionRequest, Members: &mCreateMountSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMountSessionRequest})
-var sCreateMountSessionRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateMountSessionRequest_fileSystemId})
-var sCreateMountSessionRequest_preferredAvailabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredAvailabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eCreateMountSessionRequest_preferredAvailabilityZoneId})
-var sCreateMountSessionRequest_networkOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkOrigin", ID: &iNetworkOrigin, Members: &mNetworkOrigin, Type: smithy.ShapeTypeEnum, Ext: &eCreateMountSessionRequest_networkOrigin})
-var sCreateMountSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMountSessionResponse, Members: &mCreateMountSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMountSessionResponse})
-var sCreateMountSessionResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eCreateMountSessionResponse_fileSystemId})
-var sCreateMountSessionResponse_preferredAvailabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredAvailabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eCreateMountSessionResponse_preferredAvailabilityZoneId})
-var sCreateMountSessionResponse_endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoints", ID: &i_MountSessionEndpoints, Members: &m_MountSessionEndpoints, Type: smithy.ShapeTypeList, Ext: &eCreateMountSessionResponse_endpoints})
-var sCreateMountTargetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMountTargetRequest, Members: &mCreateMountTargetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMountTargetRequest})
-var sCreateMountTargetRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetRequest_fileSystemId})
-var sCreateMountTargetRequest_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetRequest_subnetId})
-var sCreateMountTargetRequest_ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Address", ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetRequest_ipv4Address})
-var sCreateMountTargetRequest_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetRequest_ipv6Address})
-var sCreateMountTargetRequest_ipAddressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipAddressType", ID: &iIpAddressType, Members: &mIpAddressType, Type: smithy.ShapeTypeEnum, Ext: &eCreateMountTargetRequest_ipAddressType})
-var sCreateMountTargetRequest_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eCreateMountTargetRequest_securityGroups})
-var sCreateMountTargetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMountTargetResponse, Members: &mCreateMountTargetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMountTargetResponse})
-var sCreateMountTargetResponse_availabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_availabilityZoneId})
-var sCreateMountTargetResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_ownerId})
-var sCreateMountTargetResponse_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_mountTargetId})
-var sCreateMountTargetResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_fileSystemId})
-var sCreateMountTargetResponse_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_subnetId})
-var sCreateMountTargetResponse_ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Address", ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_ipv4Address})
-var sCreateMountTargetResponse_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_ipv6Address})
-var sCreateMountTargetResponse_networkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_networkInterfaceId})
-var sCreateMountTargetResponse_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_vpcId})
-var sCreateMountTargetResponse_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eCreateMountTargetResponse_securityGroups})
-var sCreateMountTargetResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eCreateMountTargetResponse_status})
-var sCreateMountTargetResponse_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eCreateMountTargetResponse_statusMessage})
-var sDeleteAccessPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPointRequest, Members: &mDeleteAccessPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessPointRequest})
-var sDeleteAccessPointRequest_accessPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointId", ID: &i_AccessPointId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessPointRequest_accessPointId})
-var sDeleteFileSystemRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileSystemRequest, Members: &mDeleteFileSystemRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFileSystemRequest})
-var sDeleteFileSystemRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteFileSystemRequest_fileSystemId})
-var sDeleteFileSystemRequest_forceDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forceDelete", ID: &pBoolean, Traits: &t36, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteFileSystemRequest_forceDelete})
-var sDeleteFileSystemPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileSystemPolicyRequest, Members: &mDeleteFileSystemPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFileSystemPolicyRequest})
-var sDeleteFileSystemPolicyRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteFileSystemPolicyRequest_fileSystemId})
-var sDeleteMountTargetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMountTargetRequest, Members: &mDeleteMountTargetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMountTargetRequest})
-var sDeleteMountTargetRequest_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteMountTargetRequest_mountTargetId})
-var sGetAccessPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPointRequest, Members: &mGetAccessPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPointRequest})
-var sGetAccessPointRequest_accessPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointId", ID: &i_AccessPointId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointRequest_accessPointId})
-var sGetAccessPointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessPointResponse, Members: &mGetAccessPointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPointResponse})
-var sGetAccessPointResponse_accessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointArn", ID: &i_AccessPointArn, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointResponse_accessPointArn})
-var sGetAccessPointResponse_accessPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointId", ID: &i_AccessPointId, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointResponse_accessPointId})
-var sGetAccessPointResponse_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointResponse_clientToken})
-var sGetAccessPointResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointResponse_fileSystemId})
-var sGetAccessPointResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eGetAccessPointResponse_status})
-var sGetAccessPointResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointResponse_ownerId})
-var sGetAccessPointResponse_posixUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "posixUser", ID: &iPosixUser, Members: &mPosixUser, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPointResponse_posixUser})
-var sGetAccessPointResponse_rootDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rootDirectory", ID: &iRootDirectory, Members: &mRootDirectory, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessPointResponse_rootDirectory})
-var sGetAccessPointResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eGetAccessPointResponse_tags})
-var sGetAccessPointResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eGetAccessPointResponse_name})
-var sGetFileSystemRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileSystemRequest, Members: &mGetFileSystemRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFileSystemRequest})
-var sGetFileSystemRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemRequest_fileSystemId})
-var sGetFileSystemResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileSystemResponse, Members: &mGetFileSystemResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFileSystemResponse})
-var sGetFileSystemResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetFileSystemResponse_creationTime})
-var sGetFileSystemResponse_fileSystemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemArn", ID: &i_FileSystemArn, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_fileSystemArn})
-var sGetFileSystemResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_fileSystemId})
-var sGetFileSystemResponse_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_BucketArn, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_bucket})
-var sGetFileSystemResponse_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_prefix})
-var sGetFileSystemResponse_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_clientToken})
-var sGetFileSystemResponse_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_kmsKeyId})
-var sGetFileSystemResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eGetFileSystemResponse_status})
-var sGetFileSystemResponse_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_statusMessage})
-var sGetFileSystemResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_roleArn})
-var sGetFileSystemResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_ownerId})
-var sGetFileSystemResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eGetFileSystemResponse_tags})
-var sGetFileSystemResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemResponse_name})
-var sGetFileSystemPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileSystemPolicyRequest, Members: &mGetFileSystemPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFileSystemPolicyRequest})
-var sGetFileSystemPolicyRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemPolicyRequest_fileSystemId})
-var sGetFileSystemPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileSystemPolicyResponse, Members: &mGetFileSystemPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFileSystemPolicyResponse})
-var sGetFileSystemPolicyResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemPolicyResponse_fileSystemId})
-var sGetFileSystemPolicyResponse_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eGetFileSystemPolicyResponse_policy})
-var sGetMountTargetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMountTargetRequest, Members: &mGetMountTargetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMountTargetRequest})
-var sGetMountTargetRequest_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetRequest_mountTargetId})
-var sGetMountTargetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMountTargetResponse, Members: &mGetMountTargetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMountTargetResponse})
-var sGetMountTargetResponse_availabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_availabilityZoneId})
-var sGetMountTargetResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_ownerId})
-var sGetMountTargetResponse_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_mountTargetId})
-var sGetMountTargetResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_fileSystemId})
-var sGetMountTargetResponse_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_subnetId})
-var sGetMountTargetResponse_ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Address", ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_ipv4Address})
-var sGetMountTargetResponse_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_ipv6Address})
-var sGetMountTargetResponse_networkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_networkInterfaceId})
-var sGetMountTargetResponse_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_vpcId})
-var sGetMountTargetResponse_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eGetMountTargetResponse_securityGroups})
-var sGetMountTargetResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eGetMountTargetResponse_status})
-var sGetMountTargetResponse_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetMountTargetResponse_statusMessage})
-var sGetSynchronizationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSynchronizationConfigurationRequest, Members: &mGetSynchronizationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSynchronizationConfigurationRequest})
-var sGetSynchronizationConfigurationRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetSynchronizationConfigurationRequest_fileSystemId})
-var sGetSynchronizationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSynchronizationConfigurationResponse, Members: &mGetSynchronizationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSynchronizationConfigurationResponse})
-var sGetSynchronizationConfigurationResponse_latestVersionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionNumber", ID: &pInteger, Traits: &t38, Type: smithy.ShapeTypeInteger, Ext: &eGetSynchronizationConfigurationResponse_latestVersionNumber})
-var sGetSynchronizationConfigurationResponse_importDataRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importDataRules", ID: &i_ImportDataRuleList, Members: &m_ImportDataRuleList, Traits: &t39, Type: smithy.ShapeTypeList, Ext: &eGetSynchronizationConfigurationResponse_importDataRules})
-var sGetSynchronizationConfigurationResponse_expirationDataRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationDataRules", ID: &i_ExpirationDataRuleList, Members: &m_ExpirationDataRuleList, Traits: &t40, Type: smithy.ShapeTypeList, Ext: &eGetSynchronizationConfigurationResponse_expirationDataRules})
-var sListAccessPointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPointsRequest, Members: &mListAccessPointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPointsRequest})
-var sListAccessPointsRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsRequest_fileSystemId})
-var sListAccessPointsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListAccessPointsRequest_maxResults})
-var sListAccessPointsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsRequest_nextToken})
-var sListAccessPointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessPointsResponse, Members: &mListAccessPointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccessPointsResponse})
-var sListAccessPointsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAccessPointsResponse_nextToken})
-var sListAccessPointsResponse_accessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPoints", ID: &i_AccessPoints, Members: &m_AccessPoints, Type: smithy.ShapeTypeList, Ext: &eListAccessPointsResponse_accessPoints})
-var sListFileSystemsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystemsRequest, Members: &mListFileSystemsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFileSystemsRequest})
-var sListFileSystemsRequest_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_BucketArn, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsRequest_bucket})
-var sListFileSystemsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListFileSystemsRequest_maxResults})
-var sListFileSystemsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsRequest_nextToken})
-var sListFileSystemsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystemsResponse, Members: &mListFileSystemsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFileSystemsResponse})
-var sListFileSystemsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListFileSystemsResponse_nextToken})
-var sListFileSystemsResponse_fileSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystems", ID: &i_FileSystems, Members: &m_FileSystems, Type: smithy.ShapeTypeList, Ext: &eListFileSystemsResponse_fileSystems})
-var sListMountTargetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMountTargetsRequest, Members: &mListMountTargetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMountTargetsRequest})
-var sListMountTargetsRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsRequest_fileSystemId})
-var sListMountTargetsRequest_accessPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessPointId", ID: &i_AccessPointId, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsRequest_accessPointId})
-var sListMountTargetsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListMountTargetsRequest_maxResults})
-var sListMountTargetsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsRequest_nextToken})
-var sListMountTargetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMountTargetsResponse, Members: &mListMountTargetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMountTargetsResponse})
-var sListMountTargetsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListMountTargetsResponse_nextToken})
-var sListMountTargetsResponse_mountTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargets", ID: &i_MountTargets, Members: &m_MountTargets, Type: smithy.ShapeTypeList, Ext: &eListMountTargetsResponse_mountTargets})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceId})
-var sListTagsForResourceRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t46, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_maxResults})
-var sListTagsForResourceRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_nextToken})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sListTagsForResourceResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_nextToken})
-var sPutFileSystemPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutFileSystemPolicyRequest, Members: &mPutFileSystemPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutFileSystemPolicyRequest})
-var sPutFileSystemPolicyRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePutFileSystemPolicyRequest_fileSystemId})
-var sPutFileSystemPolicyRequest_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePutFileSystemPolicyRequest_policy})
-var sPutFileSystemPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutFileSystemPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutFileSystemPolicyResponse})
-var sPutSynchronizationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSynchronizationConfigurationRequest, Members: &mPutSynchronizationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSynchronizationConfigurationRequest})
-var sPutSynchronizationConfigurationRequest_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePutSynchronizationConfigurationRequest_fileSystemId})
-var sPutSynchronizationConfigurationRequest_latestVersionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionNumber", ID: &pInteger, Traits: &t38, Type: smithy.ShapeTypeInteger, Ext: &ePutSynchronizationConfigurationRequest_latestVersionNumber})
-var sPutSynchronizationConfigurationRequest_importDataRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importDataRules", ID: &i_ImportDataRuleList, Members: &m_ImportDataRuleList, Traits: &t39, Type: smithy.ShapeTypeList, Ext: &ePutSynchronizationConfigurationRequest_importDataRules})
-var sPutSynchronizationConfigurationRequest_expirationDataRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationDataRules", ID: &i_ExpirationDataRuleList, Members: &m_ExpirationDataRuleList, Traits: &t40, Type: smithy.ShapeTypeList, Ext: &ePutSynchronizationConfigurationRequest_expirationDataRules})
-var sPutSynchronizationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSynchronizationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSynchronizationConfigurationResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceId})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceId})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t48, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUpdateMountTargetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMountTargetRequest, Members: &mUpdateMountTargetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMountTargetRequest})
-var sUpdateMountTargetRequest_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetRequest_mountTargetId})
-var sUpdateMountTargetRequest_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eUpdateMountTargetRequest_securityGroups})
-var sUpdateMountTargetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMountTargetResponse, Members: &mUpdateMountTargetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMountTargetResponse})
-var sUpdateMountTargetResponse_availabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZoneId", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_availabilityZoneId})
-var sUpdateMountTargetResponse_ownerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_ownerId})
-var sUpdateMountTargetResponse_mountTargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountTargetId", ID: &i_MountTargetId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_mountTargetId})
-var sUpdateMountTargetResponse_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_FileSystemId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_fileSystemId})
-var sUpdateMountTargetResponse_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_subnetId})
-var sUpdateMountTargetResponse_ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Address", ID: &i_Ipv4Address, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_ipv4Address})
-var sUpdateMountTargetResponse_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &i_Ipv6Address, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_ipv6Address})
-var sUpdateMountTargetResponse_networkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_networkInterfaceId})
-var sUpdateMountTargetResponse_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_vpcId})
-var sUpdateMountTargetResponse_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eUpdateMountTargetResponse_securityGroups})
-var sUpdateMountTargetResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifeCycleState, Members: &mLifeCycleState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMountTargetResponse_status})
-var sUpdateMountTargetResponse_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eUpdateMountTargetResponse_statusMessage})
-
-var CreateAccessPoint = &sCreateAccessPoint
-
-var CreateFileSystem = &sCreateFileSystem
-
-var CreateMountSession = &sCreateMountSession
-
-var CreateMountTarget = &sCreateMountTarget
-
-var DeleteAccessPoint = &sDeleteAccessPoint
-
-var DeleteFileSystem = &sDeleteFileSystem
-
-var DeleteFileSystemPolicy = &sDeleteFileSystemPolicy
-
-var DeleteMountTarget = &sDeleteMountTarget
-
-var GetAccessPoint = &sGetAccessPoint
-
-var GetFileSystem = &sGetFileSystem
-
-var GetFileSystemPolicy = &sGetFileSystemPolicy
-
-var GetMountTarget = &sGetMountTarget
-
-var GetSynchronizationConfiguration = &sGetSynchronizationConfiguration
-
-var ListAccessPoints = &sListAccessPoints
-
-var ListFileSystems = &sListFileSystems
-
-var ListMountTargets = &sListMountTargets
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutFileSystemPolicy = &sPutFileSystemPolicy
-
-var PutSynchronizationConfiguration = &sPutSynchronizationConfiguration
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateMountTarget = &sUpdateMountTarget
-
-var _S3Files = &s_S3Files
-
-var _AccessPointArn = &s_AccessPointArn
-
-var _AccessPointId = &s_AccessPointId
-
-var _AccessPoints = &s_AccessPoints
-var _AccessPoints_member = &s_AccessPoints_member
-
-var _AvailabilityZoneId = &s_AvailabilityZoneId
-
-var _AwsAccountId = &s_AwsAccountId
-
-var _BucketArn = &s_BucketArn
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_errorCode = &sConflictException_errorCode
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var CreationPermissions = &sCreationPermissions
-var CreationPermissions_ownerUid = &sCreationPermissions_ownerUid
-var CreationPermissions_ownerGid = &sCreationPermissions_ownerGid
-var CreationPermissions_permissions = &sCreationPermissions_permissions
-
-var _CreationToken = &s_CreationToken
-
-var _ErrorCode = &s_ErrorCode
-
-var ExpirationDataRule = &sExpirationDataRule
-var ExpirationDataRule_daysAfterLastAccess = &sExpirationDataRule_daysAfterLastAccess
-
-var _ExpirationDataRuleList = &s_ExpirationDataRuleList
-var _ExpirationDataRuleList_member = &s_ExpirationDataRuleList_member
-
-var _FileSystemArn = &s_FileSystemArn
-
-var _FileSystemId = &s_FileSystemId
-
-var _FileSystems = &s_FileSystems
-var _FileSystems_member = &s_FileSystems_member
-
-var _Gid = &s_Gid
-
-var ImportDataRule = &sImportDataRule
-var ImportDataRule_prefix = &sImportDataRule_prefix
-var ImportDataRule_trigger = &sImportDataRule_trigger
-var ImportDataRule_sizeLessThan = &sImportDataRule_sizeLessThan
-
-var _ImportDataRuleList = &s_ImportDataRuleList
-var _ImportDataRuleList_member = &s_ImportDataRuleList_member
-
-var ImportTrigger = &sImportTrigger
-var ImportTrigger_ON_DIRECTORY_FIRST_ACCESS = &sImportTrigger_ON_DIRECTORY_FIRST_ACCESS
-var ImportTrigger_ON_FILE_ACCESS = &sImportTrigger_ON_FILE_ACCESS
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_errorCode = &sInternalServerException_errorCode
-var InternalServerException_message = &sInternalServerException_message
-
-var IpAddressType = &sIpAddressType
-var IpAddressType_IPV4_ONLY = &sIpAddressType_IPV4_ONLY
-var IpAddressType_IPV6_ONLY = &sIpAddressType_IPV6_ONLY
-var IpAddressType_DUAL_STACK = &sIpAddressType_DUAL_STACK
-
-var _Ipv4Address = &s_Ipv4Address
-
-var _Ipv6Address = &s_Ipv6Address
-
-var _KmsKeyId = &s_KmsKeyId
-
-var LifeCycleState = &sLifeCycleState
-var LifeCycleState_available = &sLifeCycleState_available
-var LifeCycleState_creating = &sLifeCycleState_creating
-var LifeCycleState_deleting = &sLifeCycleState_deleting
-var LifeCycleState_deleted = &sLifeCycleState_deleted
-var LifeCycleState_error = &sLifeCycleState_error
-var LifeCycleState_updating = &sLifeCycleState_updating
-var LifeCycleState_misconfigured = &sLifeCycleState_misconfigured
-
-var ListAccessPointsDescription = &sListAccessPointsDescription
-var ListAccessPointsDescription_accessPointArn = &sListAccessPointsDescription_accessPointArn
-var ListAccessPointsDescription_accessPointId = &sListAccessPointsDescription_accessPointId
-var ListAccessPointsDescription_fileSystemId = &sListAccessPointsDescription_fileSystemId
-var ListAccessPointsDescription_status = &sListAccessPointsDescription_status
-var ListAccessPointsDescription_ownerId = &sListAccessPointsDescription_ownerId
-var ListAccessPointsDescription_posixUser = &sListAccessPointsDescription_posixUser
-var ListAccessPointsDescription_rootDirectory = &sListAccessPointsDescription_rootDirectory
-var ListAccessPointsDescription_name = &sListAccessPointsDescription_name
-
-var ListFileSystemsDescription = &sListFileSystemsDescription
-var ListFileSystemsDescription_creationTime = &sListFileSystemsDescription_creationTime
-var ListFileSystemsDescription_fileSystemArn = &sListFileSystemsDescription_fileSystemArn
-var ListFileSystemsDescription_fileSystemId = &sListFileSystemsDescription_fileSystemId
-var ListFileSystemsDescription_name = &sListFileSystemsDescription_name
-var ListFileSystemsDescription_bucket = &sListFileSystemsDescription_bucket
-var ListFileSystemsDescription_status = &sListFileSystemsDescription_status
-var ListFileSystemsDescription_statusMessage = &sListFileSystemsDescription_statusMessage
-var ListFileSystemsDescription_roleArn = &sListFileSystemsDescription_roleArn
-var ListFileSystemsDescription_ownerId = &sListFileSystemsDescription_ownerId
-
-var ListMountTargetsDescription = &sListMountTargetsDescription
-var ListMountTargetsDescription_availabilityZoneId = &sListMountTargetsDescription_availabilityZoneId
-var ListMountTargetsDescription_fileSystemId = &sListMountTargetsDescription_fileSystemId
-var ListMountTargetsDescription_ipv4Address = &sListMountTargetsDescription_ipv4Address
-var ListMountTargetsDescription_ipv6Address = &sListMountTargetsDescription_ipv6Address
-var ListMountTargetsDescription_status = &sListMountTargetsDescription_status
-var ListMountTargetsDescription_statusMessage = &sListMountTargetsDescription_statusMessage
-var ListMountTargetsDescription_mountTargetId = &sListMountTargetsDescription_mountTargetId
-var ListMountTargetsDescription_networkInterfaceId = &sListMountTargetsDescription_networkInterfaceId
-var ListMountTargetsDescription_ownerId = &sListMountTargetsDescription_ownerId
-var ListMountTargetsDescription_subnetId = &sListMountTargetsDescription_subnetId
-var ListMountTargetsDescription_vpcId = &sListMountTargetsDescription_vpcId
-
-var MountSessionEndpoint = &sMountSessionEndpoint
-var MountSessionEndpoint_availabilityZoneId = &sMountSessionEndpoint_availabilityZoneId
-var MountSessionEndpoint_ipv4Address = &sMountSessionEndpoint_ipv4Address
-var MountSessionEndpoint_ipv6Address = &sMountSessionEndpoint_ipv6Address
-var MountSessionEndpoint_port = &sMountSessionEndpoint_port
-var MountSessionEndpoint_mountToken = &sMountSessionEndpoint_mountToken
-var MountSessionEndpoint_issuedAt = &sMountSessionEndpoint_issuedAt
-
-var _MountSessionEndpoints = &s_MountSessionEndpoints
-var _MountSessionEndpoints_member = &s_MountSessionEndpoints_member
-
-var _MountTargetId = &s_MountTargetId
-
-var _MountTargets = &s_MountTargets
-var _MountTargets_member = &s_MountTargets_member
-
-var _MountToken = &s_MountToken
-
-var _NetworkInterfaceId = &s_NetworkInterfaceId
-
-var NetworkOrigin = &sNetworkOrigin
-var NetworkOrigin_AWS_NETWORK = &sNetworkOrigin_AWS_NETWORK
-var NetworkOrigin_EXTERNAL_NETWORK = &sNetworkOrigin_EXTERNAL_NETWORK
-
-var _OwnerGid = &s_OwnerGid
-
-var _OwnerUid = &s_OwnerUid
-
-var _Path = &s_Path
-
-var _Permissions = &s_Permissions
-
-var PosixUser = &sPosixUser
-var PosixUser_uid = &sPosixUser_uid
-var PosixUser_gid = &sPosixUser_gid
-var PosixUser_secondaryGids = &sPosixUser_secondaryGids
-
-var _ResourceId = &s_ResourceId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_errorCode = &sResourceNotFoundException_errorCode
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var RootDirectory = &sRootDirectory
-var RootDirectory_path = &sRootDirectory_path
-var RootDirectory_creationPermissions = &sRootDirectory_creationPermissions
-
-var _SecondaryGids = &s_SecondaryGids
-var _SecondaryGids_member = &s_SecondaryGids_member
-
-var _SecurityGroup = &s_SecurityGroup
-
-var _SecurityGroups = &s_SecurityGroups
-var _SecurityGroups_member = &s_SecurityGroups_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_errorCode = &sServiceQuotaExceededException_errorCode
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _StatusMessage = &s_StatusMessage
-
-var _SubnetId = &s_SubnetId
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_errorCode = &sThrottlingException_errorCode
-var ThrottlingException_message = &sThrottlingException_message
-
-var _Uid = &s_Uid
-
-var ValidationException = &sValidationException
-var ValidationException_errorCode = &sValidationException_errorCode
-var ValidationException_message = &sValidationException_message
-
-var _VpcId = &s_VpcId
-
-var CreateAccessPointRequest = &sCreateAccessPointRequest
-var CreateAccessPointRequest_clientToken = &sCreateAccessPointRequest_clientToken
-var CreateAccessPointRequest_tags = &sCreateAccessPointRequest_tags
-var CreateAccessPointRequest_fileSystemId = &sCreateAccessPointRequest_fileSystemId
-var CreateAccessPointRequest_posixUser = &sCreateAccessPointRequest_posixUser
-var CreateAccessPointRequest_rootDirectory = &sCreateAccessPointRequest_rootDirectory
-
-var CreateAccessPointResponse = &sCreateAccessPointResponse
-var CreateAccessPointResponse_accessPointArn = &sCreateAccessPointResponse_accessPointArn
-var CreateAccessPointResponse_accessPointId = &sCreateAccessPointResponse_accessPointId
-var CreateAccessPointResponse_clientToken = &sCreateAccessPointResponse_clientToken
-var CreateAccessPointResponse_fileSystemId = &sCreateAccessPointResponse_fileSystemId
-var CreateAccessPointResponse_status = &sCreateAccessPointResponse_status
-var CreateAccessPointResponse_ownerId = &sCreateAccessPointResponse_ownerId
-var CreateAccessPointResponse_posixUser = &sCreateAccessPointResponse_posixUser
-var CreateAccessPointResponse_rootDirectory = &sCreateAccessPointResponse_rootDirectory
-var CreateAccessPointResponse_tags = &sCreateAccessPointResponse_tags
-var CreateAccessPointResponse_name = &sCreateAccessPointResponse_name
-
-var CreateFileSystemRequest = &sCreateFileSystemRequest
-var CreateFileSystemRequest_bucket = &sCreateFileSystemRequest_bucket
-var CreateFileSystemRequest_prefix = &sCreateFileSystemRequest_prefix
-var CreateFileSystemRequest_clientToken = &sCreateFileSystemRequest_clientToken
-var CreateFileSystemRequest_kmsKeyId = &sCreateFileSystemRequest_kmsKeyId
-var CreateFileSystemRequest_roleArn = &sCreateFileSystemRequest_roleArn
-var CreateFileSystemRequest_tags = &sCreateFileSystemRequest_tags
-var CreateFileSystemRequest_acceptBucketWarning = &sCreateFileSystemRequest_acceptBucketWarning
-
-var CreateFileSystemResponse = &sCreateFileSystemResponse
-var CreateFileSystemResponse_creationTime = &sCreateFileSystemResponse_creationTime
-var CreateFileSystemResponse_fileSystemArn = &sCreateFileSystemResponse_fileSystemArn
-var CreateFileSystemResponse_fileSystemId = &sCreateFileSystemResponse_fileSystemId
-var CreateFileSystemResponse_bucket = &sCreateFileSystemResponse_bucket
-var CreateFileSystemResponse_prefix = &sCreateFileSystemResponse_prefix
-var CreateFileSystemResponse_clientToken = &sCreateFileSystemResponse_clientToken
-var CreateFileSystemResponse_kmsKeyId = &sCreateFileSystemResponse_kmsKeyId
-var CreateFileSystemResponse_status = &sCreateFileSystemResponse_status
-var CreateFileSystemResponse_statusMessage = &sCreateFileSystemResponse_statusMessage
-var CreateFileSystemResponse_roleArn = &sCreateFileSystemResponse_roleArn
-var CreateFileSystemResponse_ownerId = &sCreateFileSystemResponse_ownerId
-var CreateFileSystemResponse_tags = &sCreateFileSystemResponse_tags
-var CreateFileSystemResponse_name = &sCreateFileSystemResponse_name
-
-var CreateMountSessionRequest = &sCreateMountSessionRequest
-var CreateMountSessionRequest_fileSystemId = &sCreateMountSessionRequest_fileSystemId
-var CreateMountSessionRequest_preferredAvailabilityZoneId = &sCreateMountSessionRequest_preferredAvailabilityZoneId
-var CreateMountSessionRequest_networkOrigin = &sCreateMountSessionRequest_networkOrigin
-
-var CreateMountSessionResponse = &sCreateMountSessionResponse
-var CreateMountSessionResponse_fileSystemId = &sCreateMountSessionResponse_fileSystemId
-var CreateMountSessionResponse_preferredAvailabilityZoneId = &sCreateMountSessionResponse_preferredAvailabilityZoneId
-var CreateMountSessionResponse_endpoints = &sCreateMountSessionResponse_endpoints
-
-var CreateMountTargetRequest = &sCreateMountTargetRequest
-var CreateMountTargetRequest_fileSystemId = &sCreateMountTargetRequest_fileSystemId
-var CreateMountTargetRequest_subnetId = &sCreateMountTargetRequest_subnetId
-var CreateMountTargetRequest_ipv4Address = &sCreateMountTargetRequest_ipv4Address
-var CreateMountTargetRequest_ipv6Address = &sCreateMountTargetRequest_ipv6Address
-var CreateMountTargetRequest_ipAddressType = &sCreateMountTargetRequest_ipAddressType
-var CreateMountTargetRequest_securityGroups = &sCreateMountTargetRequest_securityGroups
-
-var CreateMountTargetResponse = &sCreateMountTargetResponse
-var CreateMountTargetResponse_availabilityZoneId = &sCreateMountTargetResponse_availabilityZoneId
-var CreateMountTargetResponse_ownerId = &sCreateMountTargetResponse_ownerId
-var CreateMountTargetResponse_mountTargetId = &sCreateMountTargetResponse_mountTargetId
-var CreateMountTargetResponse_fileSystemId = &sCreateMountTargetResponse_fileSystemId
-var CreateMountTargetResponse_subnetId = &sCreateMountTargetResponse_subnetId
-var CreateMountTargetResponse_ipv4Address = &sCreateMountTargetResponse_ipv4Address
-var CreateMountTargetResponse_ipv6Address = &sCreateMountTargetResponse_ipv6Address
-var CreateMountTargetResponse_networkInterfaceId = &sCreateMountTargetResponse_networkInterfaceId
-var CreateMountTargetResponse_vpcId = &sCreateMountTargetResponse_vpcId
-var CreateMountTargetResponse_securityGroups = &sCreateMountTargetResponse_securityGroups
-var CreateMountTargetResponse_status = &sCreateMountTargetResponse_status
-var CreateMountTargetResponse_statusMessage = &sCreateMountTargetResponse_statusMessage
-
-var DeleteAccessPointRequest = &sDeleteAccessPointRequest
-var DeleteAccessPointRequest_accessPointId = &sDeleteAccessPointRequest_accessPointId
-
-var DeleteFileSystemRequest = &sDeleteFileSystemRequest
-var DeleteFileSystemRequest_fileSystemId = &sDeleteFileSystemRequest_fileSystemId
-var DeleteFileSystemRequest_forceDelete = &sDeleteFileSystemRequest_forceDelete
-
-var DeleteFileSystemPolicyRequest = &sDeleteFileSystemPolicyRequest
-var DeleteFileSystemPolicyRequest_fileSystemId = &sDeleteFileSystemPolicyRequest_fileSystemId
-
-var DeleteMountTargetRequest = &sDeleteMountTargetRequest
-var DeleteMountTargetRequest_mountTargetId = &sDeleteMountTargetRequest_mountTargetId
-
-var GetAccessPointRequest = &sGetAccessPointRequest
-var GetAccessPointRequest_accessPointId = &sGetAccessPointRequest_accessPointId
-
-var GetAccessPointResponse = &sGetAccessPointResponse
-var GetAccessPointResponse_accessPointArn = &sGetAccessPointResponse_accessPointArn
-var GetAccessPointResponse_accessPointId = &sGetAccessPointResponse_accessPointId
-var GetAccessPointResponse_clientToken = &sGetAccessPointResponse_clientToken
-var GetAccessPointResponse_fileSystemId = &sGetAccessPointResponse_fileSystemId
-var GetAccessPointResponse_status = &sGetAccessPointResponse_status
-var GetAccessPointResponse_ownerId = &sGetAccessPointResponse_ownerId
-var GetAccessPointResponse_posixUser = &sGetAccessPointResponse_posixUser
-var GetAccessPointResponse_rootDirectory = &sGetAccessPointResponse_rootDirectory
-var GetAccessPointResponse_tags = &sGetAccessPointResponse_tags
-var GetAccessPointResponse_name = &sGetAccessPointResponse_name
-
-var GetFileSystemRequest = &sGetFileSystemRequest
-var GetFileSystemRequest_fileSystemId = &sGetFileSystemRequest_fileSystemId
-
-var GetFileSystemResponse = &sGetFileSystemResponse
-var GetFileSystemResponse_creationTime = &sGetFileSystemResponse_creationTime
-var GetFileSystemResponse_fileSystemArn = &sGetFileSystemResponse_fileSystemArn
-var GetFileSystemResponse_fileSystemId = &sGetFileSystemResponse_fileSystemId
-var GetFileSystemResponse_bucket = &sGetFileSystemResponse_bucket
-var GetFileSystemResponse_prefix = &sGetFileSystemResponse_prefix
-var GetFileSystemResponse_clientToken = &sGetFileSystemResponse_clientToken
-var GetFileSystemResponse_kmsKeyId = &sGetFileSystemResponse_kmsKeyId
-var GetFileSystemResponse_status = &sGetFileSystemResponse_status
-var GetFileSystemResponse_statusMessage = &sGetFileSystemResponse_statusMessage
-var GetFileSystemResponse_roleArn = &sGetFileSystemResponse_roleArn
-var GetFileSystemResponse_ownerId = &sGetFileSystemResponse_ownerId
-var GetFileSystemResponse_tags = &sGetFileSystemResponse_tags
-var GetFileSystemResponse_name = &sGetFileSystemResponse_name
-
-var GetFileSystemPolicyRequest = &sGetFileSystemPolicyRequest
-var GetFileSystemPolicyRequest_fileSystemId = &sGetFileSystemPolicyRequest_fileSystemId
-
-var GetFileSystemPolicyResponse = &sGetFileSystemPolicyResponse
-var GetFileSystemPolicyResponse_fileSystemId = &sGetFileSystemPolicyResponse_fileSystemId
-var GetFileSystemPolicyResponse_policy = &sGetFileSystemPolicyResponse_policy
-
-var GetMountTargetRequest = &sGetMountTargetRequest
-var GetMountTargetRequest_mountTargetId = &sGetMountTargetRequest_mountTargetId
-
-var GetMountTargetResponse = &sGetMountTargetResponse
-var GetMountTargetResponse_availabilityZoneId = &sGetMountTargetResponse_availabilityZoneId
-var GetMountTargetResponse_ownerId = &sGetMountTargetResponse_ownerId
-var GetMountTargetResponse_mountTargetId = &sGetMountTargetResponse_mountTargetId
-var GetMountTargetResponse_fileSystemId = &sGetMountTargetResponse_fileSystemId
-var GetMountTargetResponse_subnetId = &sGetMountTargetResponse_subnetId
-var GetMountTargetResponse_ipv4Address = &sGetMountTargetResponse_ipv4Address
-var GetMountTargetResponse_ipv6Address = &sGetMountTargetResponse_ipv6Address
-var GetMountTargetResponse_networkInterfaceId = &sGetMountTargetResponse_networkInterfaceId
-var GetMountTargetResponse_vpcId = &sGetMountTargetResponse_vpcId
-var GetMountTargetResponse_securityGroups = &sGetMountTargetResponse_securityGroups
-var GetMountTargetResponse_status = &sGetMountTargetResponse_status
-var GetMountTargetResponse_statusMessage = &sGetMountTargetResponse_statusMessage
-
-var GetSynchronizationConfigurationRequest = &sGetSynchronizationConfigurationRequest
-var GetSynchronizationConfigurationRequest_fileSystemId = &sGetSynchronizationConfigurationRequest_fileSystemId
-
-var GetSynchronizationConfigurationResponse = &sGetSynchronizationConfigurationResponse
-var GetSynchronizationConfigurationResponse_latestVersionNumber = &sGetSynchronizationConfigurationResponse_latestVersionNumber
-var GetSynchronizationConfigurationResponse_importDataRules = &sGetSynchronizationConfigurationResponse_importDataRules
-var GetSynchronizationConfigurationResponse_expirationDataRules = &sGetSynchronizationConfigurationResponse_expirationDataRules
-
-var ListAccessPointsRequest = &sListAccessPointsRequest
-var ListAccessPointsRequest_fileSystemId = &sListAccessPointsRequest_fileSystemId
-var ListAccessPointsRequest_maxResults = &sListAccessPointsRequest_maxResults
-var ListAccessPointsRequest_nextToken = &sListAccessPointsRequest_nextToken
-
-var ListAccessPointsResponse = &sListAccessPointsResponse
-var ListAccessPointsResponse_nextToken = &sListAccessPointsResponse_nextToken
-var ListAccessPointsResponse_accessPoints = &sListAccessPointsResponse_accessPoints
-
-var ListFileSystemsRequest = &sListFileSystemsRequest
-var ListFileSystemsRequest_bucket = &sListFileSystemsRequest_bucket
-var ListFileSystemsRequest_maxResults = &sListFileSystemsRequest_maxResults
-var ListFileSystemsRequest_nextToken = &sListFileSystemsRequest_nextToken
-
-var ListFileSystemsResponse = &sListFileSystemsResponse
-var ListFileSystemsResponse_nextToken = &sListFileSystemsResponse_nextToken
-var ListFileSystemsResponse_fileSystems = &sListFileSystemsResponse_fileSystems
-
-var ListMountTargetsRequest = &sListMountTargetsRequest
-var ListMountTargetsRequest_fileSystemId = &sListMountTargetsRequest_fileSystemId
-var ListMountTargetsRequest_accessPointId = &sListMountTargetsRequest_accessPointId
-var ListMountTargetsRequest_maxResults = &sListMountTargetsRequest_maxResults
-var ListMountTargetsRequest_nextToken = &sListMountTargetsRequest_nextToken
-
-var ListMountTargetsResponse = &sListMountTargetsResponse
-var ListMountTargetsResponse_nextToken = &sListMountTargetsResponse_nextToken
-var ListMountTargetsResponse_mountTargets = &sListMountTargetsResponse_mountTargets
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceId = &sListTagsForResourceRequest_resourceId
-var ListTagsForResourceRequest_maxResults = &sListTagsForResourceRequest_maxResults
-var ListTagsForResourceRequest_nextToken = &sListTagsForResourceRequest_nextToken
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-var ListTagsForResourceResponse_nextToken = &sListTagsForResourceResponse_nextToken
-
-var PutFileSystemPolicyRequest = &sPutFileSystemPolicyRequest
-var PutFileSystemPolicyRequest_fileSystemId = &sPutFileSystemPolicyRequest_fileSystemId
-var PutFileSystemPolicyRequest_policy = &sPutFileSystemPolicyRequest_policy
-
-var PutFileSystemPolicyResponse = &sPutFileSystemPolicyResponse
-
-var PutSynchronizationConfigurationRequest = &sPutSynchronizationConfigurationRequest
-var PutSynchronizationConfigurationRequest_fileSystemId = &sPutSynchronizationConfigurationRequest_fileSystemId
-var PutSynchronizationConfigurationRequest_latestVersionNumber = &sPutSynchronizationConfigurationRequest_latestVersionNumber
-var PutSynchronizationConfigurationRequest_importDataRules = &sPutSynchronizationConfigurationRequest_importDataRules
-var PutSynchronizationConfigurationRequest_expirationDataRules = &sPutSynchronizationConfigurationRequest_expirationDataRules
-
-var PutSynchronizationConfigurationResponse = &sPutSynchronizationConfigurationResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceId = &sTagResourceRequest_resourceId
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceId = &sUntagResourceRequest_resourceId
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UpdateMountTargetRequest = &sUpdateMountTargetRequest
-var UpdateMountTargetRequest_mountTargetId = &sUpdateMountTargetRequest_mountTargetId
-var UpdateMountTargetRequest_securityGroups = &sUpdateMountTargetRequest_securityGroups
-
-var UpdateMountTargetResponse = &sUpdateMountTargetResponse
-var UpdateMountTargetResponse_availabilityZoneId = &sUpdateMountTargetResponse_availabilityZoneId
-var UpdateMountTargetResponse_ownerId = &sUpdateMountTargetResponse_ownerId
-var UpdateMountTargetResponse_mountTargetId = &sUpdateMountTargetResponse_mountTargetId
-var UpdateMountTargetResponse_fileSystemId = &sUpdateMountTargetResponse_fileSystemId
-var UpdateMountTargetResponse_subnetId = &sUpdateMountTargetResponse_subnetId
-var UpdateMountTargetResponse_ipv4Address = &sUpdateMountTargetResponse_ipv4Address
-var UpdateMountTargetResponse_ipv6Address = &sUpdateMountTargetResponse_ipv6Address
-var UpdateMountTargetResponse_networkInterfaceId = &sUpdateMountTargetResponse_networkInterfaceId
-var UpdateMountTargetResponse_vpcId = &sUpdateMountTargetResponse_vpcId
-var UpdateMountTargetResponse_securityGroups = &sUpdateMountTargetResponse_securityGroups
-var UpdateMountTargetResponse_status = &sUpdateMountTargetResponse_status
-var UpdateMountTargetResponse_statusMessage = &sUpdateMountTargetResponse_statusMessage
-
-var S3Files = &smithy.ServiceSchema{Schema: &s_S3Files, Version: "2025-05-05"}
+var s2BQa = s(&i2BQa, nil, &t1, kO, &e2BQa)
+var sMHFx = s(&iMHFx, nil, &t2, kO, &eMHFx)
+var sE0tq = s(&iE0tq, nil, &t3, kO, &eE0tq)
+var syiEs = s(&iyiEs, nil, &t4, kO, &eyiEs)
+var somVZ = s(&iomVZ, nil, &t5, kO, &eomVZ)
+var sKH5g = s(&iKH5g, nil, &t6, kO, &eKH5g)
+var s7cav = s(&i7cav, nil, &t7, kO, &e7cav)
+var s7h9p = s(&i7h9p, nil, &t8, kO, &e7h9p)
+var sfD0R = s(&ifD0R, nil, &t9, kO, &efD0R)
+var ssNDy = s(&isNDy, nil, &t10, kO, &esNDy)
+var sDvSy = s(&iDvSy, nil, &t11, kO, &eDvSy)
+var stlJc = s(&itlJc, nil, &t12, kO, &etlJc)
+var sjU1f = s(&ijU1f, nil, &t13, kO, &ejU1f)
+var spBe6 = s(&ipBe6, nil, &t14, kO, &epBe6)
+var smtWU = s(&imtWU, nil, &t15, kO, &emtWU)
+var sDz9I = s(&iDz9I, nil, &t16, kO, &eDz9I)
+var sM9Sf = s(&iM9Sf, nil, &t17, kO, &eM9Sf)
+var suXrk = s(&iuXrk, nil, &t18, kO, &euXrk)
+var shyoc = s(&ihyoc, nil, &t19, kO, &ehyoc)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
+var sXLXA = s(&iXLXA, nil, &t22, kO, &eXLXA)
+var s9Cm4 = s(&i9Cm4, nil, &t23, kV, &e9Cm4)
+var shnfE = s(&ihnfE, nil, nil, ks, &ehnfE)
+var st5Fn = s(&it5Fn, nil, nil, ks, &et5Fn)
+var s7HVh = s(&i7HVh, &m7HVh, nil, kL, &e7HVh)
+var sXLDr = f("member", &iuPSQ, &muPSQ, nil, kT, &eXLDr)
+var sQYlq = s(&iQYlq, nil, nil, ks, &eQYlq)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sqD1N = s(&iqD1N, nil, nil, ks, &eqD1N)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var sK61n = f("errorCode", &iw8IN, nil, nil, ks, &eK61n)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var s8RHK = s(&i8RHK, &m8RHK, nil, kT, &e8RHK)
+var saEX4 = f("ownerUid", &ie1cY, nil, nil, kl, &eaEX4)
+var sJzuF = f("ownerGid", &ixI62, nil, nil, kl, &eJzuF)
+var s6CuO = f("permissions", &iCLtI, nil, nil, ks, &e6CuO)
+var sSvv5 = s(&iSvv5, nil, nil, ks, &eSvv5)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var sh4Ve = s(&ih4Ve, &mh4Ve, nil, kT, &eh4Ve)
+var siPNQ = f("daysAfterLastAccess", &pInteger, nil, &t25, ki, &eiPNQ)
+var sOQkL = s(&iOQkL, &mOQkL, nil, kL, &eOQkL)
+var scAI4 = f("member", &ih4Ve, &mh4Ve, nil, kT, &ecAI4)
+var s8QAV = s(&i8QAV, nil, nil, ks, &e8QAV)
+var sujoM = s(&iujoM, nil, nil, ks, &eujoM)
+var s5IJB = s(&i5IJB, &m5IJB, nil, kL, &e5IJB)
+var s7Hup = f("member", &iptLu, &mptLu, nil, kT, &e7Hup)
+var sJBZ8 = s(&iJBZ8, nil, nil, kl, &eJBZ8)
+var sV2td = s(&iV2td, &mV2td, nil, kT, &eV2td)
+var s3Hae = f("prefix", &pString, nil, &t26, ks, &e3Hae)
+var skSYv = f("trigger", &i3nSZ, &m3nSZ, &t27, ke, &ekSYv)
+var sqTR4 = f("sizeLessThan", &pLong, nil, &t28, kl, &eqTR4)
+var scJsV = s(&icJsV, &mcJsV, nil, kL, &ecJsV)
+var s5AJ5 = f("member", &iV2td, &mV2td, nil, kT, &e5AJ5)
+var s3nSZ = s(&i3nSZ, &m3nSZ, nil, ke, &e3nSZ)
+var sZJdw = f("ON_DIRECTORY_FIRST_ACCESS", &pUnit, nil, nil, kT, &eZJdw)
+var sda2V = f("ON_FILE_ACCESS", &pUnit, nil, nil, kT, &eda2V)
+var sw1MU = s(&iw1MU, &mw1MU, &t29, kT, &ew1MU)
+var s40Qc = f("errorCode", &iw8IN, nil, nil, ks, &e40Qc)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sTEHT = f("IPV4_ONLY", &pUnit, nil, nil, kT, &eTEHT)
+var szOnQ = f("IPV6_ONLY", &pUnit, nil, nil, kT, &ezOnQ)
+var sioLC = f("DUAL_STACK", &pUnit, nil, nil, kT, &eioLC)
+var sot2U = s(&iot2U, nil, nil, ks, &eot2U)
+var sEMRC = s(&iEMRC, nil, nil, ks, &eEMRC)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sPHiH = s(&iPHiH, &mPHiH, nil, ke, &ePHiH)
+var sfpq9 = f("available", &pUnit, nil, nil, kT, &efpq9)
+var s7XLK = f("creating", &pUnit, nil, nil, kT, &e7XLK)
+var sRw42 = f("deleting", &pUnit, nil, nil, kT, &eRw42)
+var sJCyD = f("deleted", &pUnit, nil, nil, kT, &eJCyD)
+var sl6T4 = f("error", &pUnit, nil, nil, kT, &el6T4)
+var syana = f("updating", &pUnit, nil, nil, kT, &eyana)
+var sxtka = f("misconfigured", &pUnit, nil, nil, kT, &extka)
+var suPSQ = s(&iuPSQ, &muPSQ, nil, kT, &euPSQ)
+var sTDvL = f("accessPointArn", &ihnfE, nil, nil, ks, &eTDvL)
+var spfsZ = f("accessPointId", &it5Fn, nil, nil, ks, &epfsZ)
+var s4v0W = f("fileSystemId", &iujoM, nil, nil, ks, &e4v0W)
+var suVwF = f("status", &iPHiH, &mPHiH, nil, ke, &euVwF)
+var sbG5Z = f("ownerId", &i4vtH, nil, nil, ks, &ebG5Z)
+var sHb2e = f("posixUser", &i4ZJ0, &m4ZJ0, nil, kT, &eHb2e)
+var snomN = f("rootDirectory", &ioFcj, &moFcj, nil, kT, &enomN)
+var sefOe = f("name", &iH8rv, nil, nil, ks, &eefOe)
+var sptLu = s(&iptLu, &mptLu, nil, kT, &eptLu)
+var syoMW = f("creationTime", &pTimestamp, nil, nil, kt, &eyoMW)
+var swkrg = f("fileSystemArn", &i8QAV, nil, nil, ks, &ewkrg)
+var swOYW = f("fileSystemId", &iujoM, nil, nil, ks, &ewOYW)
+var syWRN = f("name", &iH8rv, nil, nil, ks, &eyWRN)
+var s6kow = f("bucket", &iqD1N, nil, nil, ks, &e6kow)
+var srsnr = f("status", &iPHiH, &mPHiH, nil, ke, &ersnr)
+var s00fA = f("statusMessage", &ibS30, nil, nil, ks, &e00fA)
+var sEgAd = f("roleArn", &iRsV6, nil, nil, ks, &eEgAd)
+var svUrt = f("ownerId", &i4vtH, nil, nil, ks, &evUrt)
+var sLQ9n = s(&iLQ9n, &mLQ9n, nil, kT, &eLQ9n)
+var sX6se = f("availabilityZoneId", &iQYlq, nil, nil, ks, &eX6se)
+var sPue4 = f("fileSystemId", &iujoM, nil, nil, ks, &ePue4)
+var sP73U = f("ipv4Address", &iot2U, nil, nil, ks, &eP73U)
+var sKLln = f("ipv6Address", &iEMRC, nil, nil, ks, &eKLln)
+var sVgRe = f("status", &iPHiH, &mPHiH, nil, ke, &eVgRe)
+var svW8C = f("statusMessage", &ibS30, nil, nil, ks, &evW8C)
+var sHj8v = f("mountTargetId", &iNfG2, nil, nil, ks, &eHj8v)
+var soTf6 = f("networkInterfaceId", &igh5O, nil, nil, ks, &eoTf6)
+var sDdnX = f("ownerId", &i4vtH, nil, nil, ks, &eDdnX)
+var sUy34 = f("subnetId", &ipeDF, nil, nil, ks, &eUy34)
+var sl4En = f("vpcId", &ibhaQ, nil, nil, ks, &el4En)
+var sz3ni = s(&iz3ni, &mz3ni, nil, kT, &ez3ni)
+var sqvNV = f("availabilityZoneId", &iQYlq, nil, nil, ks, &eqvNV)
+var sBTwX = f("ipv4Address", &iot2U, nil, nil, ks, &eBTwX)
+var sgJUS = f("ipv6Address", &iEMRC, nil, nil, ks, &egJUS)
+var s3gMd = f("port", &pInteger, nil, nil, ki, &e3gMd)
+var ssPGy = f("mountToken", &iPC72, nil, &t30, ks, &esPGy)
+var sMnvY = f("issuedAt", &pTimestamp, nil, nil, kt, &eMnvY)
+var sXp6y = s(&iXp6y, &mXp6y, nil, kL, &eXp6y)
+var s60kt = f("member", &iz3ni, &mz3ni, nil, kT, &e60kt)
+var sNfG2 = s(&iNfG2, nil, nil, ks, &eNfG2)
+var s6PTG = s(&i6PTG, &m6PTG, nil, kL, &e6PTG)
+var s8hTM = f("member", &iLQ9n, &mLQ9n, nil, kT, &e8hTM)
+var sPC72 = s(&iPC72, nil, &t31, ks, &ePC72)
+var sgh5O = s(&igh5O, nil, nil, ks, &egh5O)
+var sQb3M = s(&iQb3M, &mQb3M, nil, ke, &eQb3M)
+var s7d0a = f("AWS_NETWORK", &pUnit, nil, nil, kT, &e7d0a)
+var s2lk3 = f("EXTERNAL_NETWORK", &pUnit, nil, nil, kT, &e2lk3)
+var sxI62 = s(&ixI62, nil, nil, kl, &exI62)
+var se1cY = s(&ie1cY, nil, nil, kl, &ee1cY)
+var s4gAu = s(&i4gAu, nil, nil, ks, &e4gAu)
+var sCLtI = s(&iCLtI, nil, nil, ks, &eCLtI)
+var s4ZJ0 = s(&i4ZJ0, &m4ZJ0, nil, kT, &e4ZJ0)
+var sdxLq = f("uid", &i5Pgs, nil, nil, kl, &edxLq)
+var sMyiI = f("gid", &iJBZ8, nil, nil, kl, &eMyiI)
+var smgpH = f("secondaryGids", &irCN0, &mrCN0, nil, kL, &emgpH)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t32, kT, &evunP)
+var sVp3V = f("errorCode", &iw8IN, nil, nil, ks, &eVp3V)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soFcj = s(&ioFcj, &moFcj, nil, kT, &eoFcj)
+var snzXI = f("path", &i4gAu, nil, nil, ks, &enzXI)
+var sJeKA = f("creationPermissions", &i8RHK, &m8RHK, nil, kT, &eJeKA)
+var srCN0 = s(&irCN0, &mrCN0, nil, kL, &erCN0)
+var sJNIc = f("member", &iJBZ8, nil, nil, kl, &eJNIc)
+var sGvya = s(&iGvya, nil, nil, ks, &eGvya)
+var sj8jz = s(&ij8jz, &mj8jz, nil, kL, &ej8jz)
+var sBhaC = f("member", &iGvya, nil, nil, ks, &eBhaC)
+var s0a0b = s(&i0a0b, &m0a0b, &t33, kT, &e0a0b)
+var sKloG = f("errorCode", &iw8IN, nil, nil, ks, &eKloG)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t34, kT, &eOkKV)
+var s6ScQ = f("errorCode", &iw8IN, nil, nil, ks, &e6ScQ)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5Pgs = s(&i5Pgs, nil, nil, kl, &e5Pgs)
+var sOfYK = s(&iOfYK, &mOfYK, &t35, kT, &eOfYK)
+var sSqsV = f("errorCode", &iw8IN, nil, nil, ks, &eSqsV)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sQyHZ = s(&iQyHZ, &mQyHZ, nil, kT, &eQyHZ)
+var saMj8 = f("clientToken", &iMQq9, nil, nil, ks, &eaMj8)
+var ssQ76 = f("tags", &ivT8A, &mvT8A, nil, kL, &esQ76)
+var sfu7M = f("fileSystemId", &iujoM, nil, nil, ks, &efu7M)
+var shiMh = f("posixUser", &i4ZJ0, &m4ZJ0, nil, kT, &ehiMh)
+var sMHXi = f("rootDirectory", &ioFcj, &moFcj, nil, kT, &eMHXi)
+var sQBws = s(&iQBws, &mQBws, nil, kT, &eQBws)
+var sK23X = f("accessPointArn", &ihnfE, nil, nil, ks, &eK23X)
+var sQJjN = f("accessPointId", &it5Fn, nil, nil, ks, &eQJjN)
+var soM8u = f("clientToken", &iMQq9, nil, nil, ks, &eoM8u)
+var sp118 = f("fileSystemId", &iujoM, nil, nil, ks, &ep118)
+var sVOUN = f("status", &iPHiH, &mPHiH, nil, ke, &eVOUN)
+var sb9a4 = f("ownerId", &i4vtH, nil, nil, ks, &eb9a4)
+var sTxzz = f("posixUser", &i4ZJ0, &m4ZJ0, nil, kT, &eTxzz)
+var sISiz = f("rootDirectory", &ioFcj, &moFcj, nil, kT, &eISiz)
+var sM0Wt = f("tags", &ivT8A, &mvT8A, nil, kL, &eM0Wt)
+var sZHoA = f("name", &iH8rv, nil, nil, ks, &eZHoA)
+var scABg = s(&icABg, &mcABg, nil, kT, &ecABg)
+var s1Hwp = f("bucket", &iqD1N, nil, nil, ks, &e1Hwp)
+var spD5L = f("prefix", &pString, nil, nil, ks, &epD5L)
+var sHBk3 = f("clientToken", &iSvv5, nil, nil, ks, &eHBk3)
+var squLx = f("kmsKeyId", &iKbe2, nil, nil, ks, &equLx)
+var sBWnb = f("roleArn", &iRsV6, nil, nil, ks, &eBWnb)
+var sm5eb = f("tags", &ivT8A, &mvT8A, nil, kL, &em5eb)
+var sYdl7 = f("acceptBucketWarning", &pBoolean, nil, nil, kz, &eYdl7)
+var sOK3a = s(&iOK3a, &mOK3a, nil, kT, &eOK3a)
+var sMBgy = f("creationTime", &pTimestamp, nil, nil, kt, &eMBgy)
+var szISb = f("fileSystemArn", &i8QAV, nil, nil, ks, &ezISb)
+var sUFhX = f("fileSystemId", &iujoM, nil, nil, ks, &eUFhX)
+var sKtg6 = f("bucket", &iqD1N, nil, nil, ks, &eKtg6)
+var sEeHf = f("prefix", &pString, nil, nil, ks, &eEeHf)
+var sGB1L = f("clientToken", &iMQq9, nil, nil, ks, &eGB1L)
+var sZAmb = f("kmsKeyId", &iKbe2, nil, nil, ks, &eZAmb)
+var sCg6b = f("status", &iPHiH, &mPHiH, nil, ke, &eCg6b)
+var s9NBJ = f("statusMessage", &ibS30, nil, nil, ks, &e9NBJ)
+var sgIj5 = f("roleArn", &iRsV6, nil, nil, ks, &egIj5)
+var s3SyE = f("ownerId", &i4vtH, nil, nil, ks, &e3SyE)
+var scyl1 = f("tags", &ivT8A, &mvT8A, nil, kL, &ecyl1)
+var ssiya = f("name", &iH8rv, nil, nil, ks, &esiya)
+var sN2tm = s(&iN2tm, &mN2tm, nil, kT, &eN2tm)
+var s1Yy8 = f("fileSystemId", &iujoM, nil, &t36, ks, &e1Yy8)
+var syuZV = f("preferredAvailabilityZoneId", &iQYlq, nil, nil, ks, &eyuZV)
+var s8Z27 = f("networkOrigin", &iQb3M, &mQb3M, nil, ke, &e8Z27)
+var sUTnZ = s(&iUTnZ, &mUTnZ, nil, kT, &eUTnZ)
+var sx4Zi = f("fileSystemId", &iujoM, nil, nil, ks, &ex4Zi)
+var sk2F3 = f("preferredAvailabilityZoneId", &iQYlq, nil, nil, ks, &ek2F3)
+var sEAKa = f("endpoints", &iXp6y, &mXp6y, nil, kL, &eEAKa)
+var sZUtw = s(&iZUtw, &mZUtw, nil, kT, &eZUtw)
+var sJ9hB = f("fileSystemId", &iujoM, nil, nil, ks, &eJ9hB)
+var sK49h = f("subnetId", &ipeDF, nil, nil, ks, &eK49h)
+var s8f5E = f("ipv4Address", &iot2U, nil, nil, ks, &e8f5E)
+var sii0p = f("ipv6Address", &iEMRC, nil, nil, ks, &eii0p)
+var s5cpf = f("ipAddressType", &i13cx, &m13cx, nil, ke, &e5cpf)
+var sqSjf = f("securityGroups", &ij8jz, &mj8jz, nil, kL, &eqSjf)
+var sBkOD = s(&iBkOD, &mBkOD, nil, kT, &eBkOD)
+var sLYlq = f("availabilityZoneId", &iQYlq, nil, nil, ks, &eLYlq)
+var s7Yn2 = f("ownerId", &i4vtH, nil, nil, ks, &e7Yn2)
+var s1gBO = f("mountTargetId", &iNfG2, nil, nil, ks, &e1gBO)
+var s4JxM = f("fileSystemId", &iujoM, nil, nil, ks, &e4JxM)
+var s9Xhd = f("subnetId", &ipeDF, nil, nil, ks, &e9Xhd)
+var s1CXb = f("ipv4Address", &iot2U, nil, nil, ks, &e1CXb)
+var s3ls9 = f("ipv6Address", &iEMRC, nil, nil, ks, &e3ls9)
+var sQylm = f("networkInterfaceId", &igh5O, nil, nil, ks, &eQylm)
+var sn3zs = f("vpcId", &ibhaQ, nil, nil, ks, &en3zs)
+var siqbQ = f("securityGroups", &ij8jz, &mj8jz, nil, kL, &eiqbQ)
+var sSGkI = f("status", &iPHiH, &mPHiH, nil, ke, &eSGkI)
+var sBfN4 = f("statusMessage", &ibS30, nil, nil, ks, &eBfN4)
+var sc2Vm = s(&ic2Vm, &mc2Vm, nil, kT, &ec2Vm)
+var sOimS = f("accessPointId", &it5Fn, nil, &t36, ks, &eOimS)
+var s10jJ = s(&i10jJ, &m10jJ, nil, kT, &e10jJ)
+var seesO = f("fileSystemId", &iujoM, nil, &t36, ks, &eeesO)
+var shBOc = f("forceDelete", &pBoolean, nil, &t37, kz, &ehBOc)
+var suprY = s(&iuprY, &muprY, nil, kT, &euprY)
+var sc3wB = f("fileSystemId", &iujoM, nil, &t36, ks, &ec3wB)
+var sqyDR = s(&iqyDR, &mqyDR, nil, kT, &eqyDR)
+var siIJr = f("mountTargetId", &iNfG2, nil, &t36, ks, &eiIJr)
+var svwHU = s(&ivwHU, &mvwHU, nil, kT, &evwHU)
+var sJCmq = f("accessPointId", &it5Fn, nil, &t36, ks, &eJCmq)
+var sIcGT = s(&iIcGT, &mIcGT, nil, kT, &eIcGT)
+var sid7p = f("accessPointArn", &ihnfE, nil, nil, ks, &eid7p)
+var sSw1K = f("accessPointId", &it5Fn, nil, nil, ks, &eSw1K)
+var s5dGf = f("clientToken", &iMQq9, nil, nil, ks, &e5dGf)
+var smiwQ = f("fileSystemId", &iujoM, nil, nil, ks, &emiwQ)
+var sYRZS = f("status", &iPHiH, &mPHiH, nil, ke, &eYRZS)
+var sV76F = f("ownerId", &i4vtH, nil, nil, ks, &eV76F)
+var sSXV6 = f("posixUser", &i4ZJ0, &m4ZJ0, nil, kT, &eSXV6)
+var sNNa1 = f("rootDirectory", &ioFcj, &moFcj, nil, kT, &eNNa1)
+var sPPCi = f("tags", &ivT8A, &mvT8A, nil, kL, &ePPCi)
+var sRzfn = f("name", &iH8rv, nil, nil, ks, &eRzfn)
+var s25Iw = s(&i25Iw, &m25Iw, nil, kT, &e25Iw)
+var snlzZ = f("fileSystemId", &iujoM, nil, &t36, ks, &enlzZ)
+var syWWI = s(&iyWWI, &myWWI, nil, kT, &eyWWI)
+var sofrT = f("creationTime", &pTimestamp, nil, nil, kt, &eofrT)
+var ssdkz = f("fileSystemArn", &i8QAV, nil, nil, ks, &esdkz)
+var sOeas = f("fileSystemId", &iujoM, nil, nil, ks, &eOeas)
+var sfcGN = f("bucket", &iqD1N, nil, nil, ks, &efcGN)
+var sYAKi = f("prefix", &pString, nil, nil, ks, &eYAKi)
+var sZbqk = f("clientToken", &iMQq9, nil, nil, ks, &eZbqk)
+var sMRr4 = f("kmsKeyId", &iKbe2, nil, nil, ks, &eMRr4)
+var sSL9N = f("status", &iPHiH, &mPHiH, nil, ke, &eSL9N)
+var sush0 = f("statusMessage", &ibS30, nil, nil, ks, &eush0)
+var sBzyz = f("roleArn", &iRsV6, nil, nil, ks, &eBzyz)
+var sm8vP = f("ownerId", &i4vtH, nil, nil, ks, &em8vP)
+var s8OUV = f("tags", &ivT8A, &mvT8A, nil, kL, &e8OUV)
+var sqSHq = f("name", &iH8rv, nil, nil, ks, &eqSHq)
+var slZ8u = s(&ilZ8u, &mlZ8u, nil, kT, &elZ8u)
+var sjRkq = f("fileSystemId", &iujoM, nil, &t36, ks, &ejRkq)
+var s46iT = s(&i46iT, &m46iT, nil, kT, &e46iT)
+var sfTRs = f("fileSystemId", &iujoM, nil, nil, ks, &efTRs)
+var ssFHp = f("policy", &pString, nil, &t38, ks, &esFHp)
+var sTTYm = s(&iTTYm, &mTTYm, nil, kT, &eTTYm)
+var sofQw = f("mountTargetId", &iNfG2, nil, &t36, ks, &eofQw)
+var sRMFa = s(&iRMFa, &mRMFa, nil, kT, &eRMFa)
+var sSMJr = f("availabilityZoneId", &iQYlq, nil, nil, ks, &eSMJr)
+var sAEau = f("ownerId", &i4vtH, nil, nil, ks, &eAEau)
+var sMmKw = f("mountTargetId", &iNfG2, nil, nil, ks, &eMmKw)
+var sh4A1 = f("fileSystemId", &iujoM, nil, nil, ks, &eh4A1)
+var sgwAS = f("subnetId", &ipeDF, nil, nil, ks, &egwAS)
+var sWphY = f("ipv4Address", &iot2U, nil, nil, ks, &eWphY)
+var sjqr9 = f("ipv6Address", &iEMRC, nil, nil, ks, &ejqr9)
+var sVDSq = f("networkInterfaceId", &igh5O, nil, nil, ks, &eVDSq)
+var smUik = f("vpcId", &ibhaQ, nil, nil, ks, &emUik)
+var sY17M = f("securityGroups", &ij8jz, &mj8jz, nil, kL, &eY17M)
+var shc9c = f("status", &iPHiH, &mPHiH, nil, ke, &ehc9c)
+var sXRjx = f("statusMessage", &ibS30, nil, nil, ks, &eXRjx)
+var swtnB = s(&iwtnB, &mwtnB, nil, kT, &ewtnB)
+var sJEm3 = f("fileSystemId", &iujoM, nil, &t36, ks, &eJEm3)
+var szjsh = s(&izjsh, &mzjsh, nil, kT, &ezjsh)
+var sIA4z = f("latestVersionNumber", &pInteger, nil, &t39, ki, &eIA4z)
+var siqlJ = f("importDataRules", &icJsV, &mcJsV, &t40, kL, &eiqlJ)
+var sFJ86 = f("expirationDataRules", &iOQkL, &mOQkL, &t41, kL, &eFJ86)
+var skJsl = s(&ikJsl, &mkJsl, nil, kT, &ekJsl)
+var sQW0W = f("fileSystemId", &iujoM, nil, &t42, ks, &eQW0W)
+var sHgck = f("maxResults", &pInteger, nil, &t43, ki, &eHgck)
+var sqIDg = f("nextToken", &pString, nil, &t44, ks, &eqIDg)
+var s0Xyf = s(&i0Xyf, &m0Xyf, nil, kT, &e0Xyf)
+var sNqci = f("nextToken", &pString, nil, nil, ks, &eNqci)
+var sFWwf = f("accessPoints", &i7HVh, &m7HVh, nil, kL, &eFWwf)
+var sBW5l = s(&iBW5l, &mBW5l, nil, kT, &eBW5l)
+var sp21P = f("bucket", &iqD1N, nil, &t45, ks, &ep21P)
+var szOo9 = f("maxResults", &pInteger, nil, &t43, ki, &ezOo9)
+var strXk = f("nextToken", &pString, nil, &t44, ks, &etrXk)
+var sqtR7 = s(&iqtR7, &mqtR7, nil, kT, &eqtR7)
+var sGnuU = f("nextToken", &pString, nil, nil, ks, &eGnuU)
+var s6Qxf = f("fileSystems", &i5IJB, &m5IJB, nil, kL, &e6Qxf)
+var sYGFk = s(&iYGFk, &mYGFk, nil, kT, &eYGFk)
+var sPxqQ = f("fileSystemId", &iujoM, nil, &t42, ks, &ePxqQ)
+var sEbr4 = f("accessPointId", &it5Fn, nil, &t46, ks, &eEbr4)
+var sQnWK = f("maxResults", &pInteger, nil, &t43, ki, &eQnWK)
+var s6Opo = f("nextToken", &pString, nil, &t44, ks, &e6Opo)
+var s1iOs = s(&i1iOs, &m1iOs, nil, kT, &e1iOs)
+var sEDw7 = f("nextToken", &pString, nil, nil, ks, &eEDw7)
+var sMSOx = f("mountTargets", &i6PTG, &m6PTG, nil, kL, &eMSOx)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s9UwG = f("resourceId", &ieUog, nil, &t36, ks, &e9UwG)
+var sWiXI = f("maxResults", &pInteger, nil, &t47, ki, &eWiXI)
+var sIE1J = f("nextToken", &pString, nil, &t48, ks, &eIE1J)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var sMg7Z = f("nextToken", &pString, nil, nil, ks, &eMg7Z)
+var szuKW = s(&izuKW, &mzuKW, nil, kT, &ezuKW)
+var smLxV = f("fileSystemId", &iujoM, nil, &t36, ks, &emLxV)
+var ssKhs = f("policy", &pString, nil, &t38, ks, &esKhs)
+var smhqi = s(&imhqi, nil, nil, kT, &emhqi)
+var sAuKp = s(&iAuKp, &mAuKp, nil, kT, &eAuKp)
+var sldj6 = f("fileSystemId", &iujoM, nil, &t36, ks, &eldj6)
+var soEjn = f("latestVersionNumber", &pInteger, nil, &t39, ki, &eoEjn)
+var ss81l = f("importDataRules", &icJsV, &mcJsV, &t40, kL, &es81l)
+var seQWH = f("expirationDataRules", &iOQkL, &mOQkL, &t41, kL, &eeQWH)
+var seLxG = s(&ieLxG, nil, nil, kT, &eeLxG)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var s9OSH = f("resourceId", &ieUog, nil, &t36, ks, &e9OSH)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s77Ae = f("resourceId", &ieUog, nil, &t36, ks, &e77Ae)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t49, kL, &e38Ee)
+var snaj1 = s(&inaj1, &mnaj1, nil, kT, &enaj1)
+var sQsaZ = f("mountTargetId", &iNfG2, nil, &t36, ks, &eQsaZ)
+var sWhus = f("securityGroups", &ij8jz, &mj8jz, nil, kL, &eWhus)
+var sJj1h = s(&iJj1h, &mJj1h, nil, kT, &eJj1h)
+var sN1t2 = f("availabilityZoneId", &iQYlq, nil, nil, ks, &eN1t2)
+var sOFwN = f("ownerId", &i4vtH, nil, nil, ks, &eOFwN)
+var sg8o0 = f("mountTargetId", &iNfG2, nil, nil, ks, &eg8o0)
+var sQcPm = f("fileSystemId", &iujoM, nil, nil, ks, &eQcPm)
+var sjkUu = f("subnetId", &ipeDF, nil, nil, ks, &ejkUu)
+var s5YbE = f("ipv4Address", &iot2U, nil, nil, ks, &e5YbE)
+var svg6t = f("ipv6Address", &iEMRC, nil, nil, ks, &evg6t)
+var sOtmm = f("networkInterfaceId", &igh5O, nil, nil, ks, &eOtmm)
+var sWrOn = f("vpcId", &ibhaQ, nil, nil, ks, &eWrOn)
+var s8nFF = f("securityGroups", &ij8jz, &mj8jz, nil, kL, &e8nFF)
+var s62Lt = f("status", &iPHiH, &mPHiH, nil, ke, &e62Lt)
+var scJMQ = f("statusMessage", &ibS30, nil, nil, ks, &ecJMQ)
+
+var CreateAccessPoint = &s2BQa
+
+var CreateFileSystem = &sMHFx
+
+var CreateMountSession = &sE0tq
+
+var CreateMountTarget = &syiEs
+
+var DeleteAccessPoint = &somVZ
+
+var DeleteFileSystem = &sKH5g
+
+var DeleteFileSystemPolicy = &s7cav
+
+var DeleteMountTarget = &s7h9p
+
+var GetAccessPoint = &sfD0R
+
+var GetFileSystem = &ssNDy
+
+var GetFileSystemPolicy = &sDvSy
+
+var GetMountTarget = &stlJc
+
+var GetSynchronizationConfiguration = &sjU1f
+
+var ListAccessPoints = &spBe6
+
+var ListFileSystems = &smtWU
+
+var ListMountTargets = &sDz9I
+
+var ListTagsForResource = &sM9Sf
+
+var PutFileSystemPolicy = &suXrk
+
+var PutSynchronizationConfiguration = &shyoc
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMountTarget = &sXLXA
+
+var _S3Files = &s9Cm4
+
+var _AccessPointArn = &shnfE
+
+var _AccessPointId = &st5Fn
+
+var _AccessPoints = &s7HVh
+var _AccessPoints_member = &sXLDr
+
+var _AvailabilityZoneId = &sQYlq
+
+var _AwsAccountId = &s4vtH
+
+var _BucketArn = &sqD1N
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_errorCode = &sK61n
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CreationPermissions = &s8RHK
+var CreationPermissions_ownerUid = &saEX4
+var CreationPermissions_ownerGid = &sJzuF
+var CreationPermissions_permissions = &s6CuO
+
+var _CreationToken = &sSvv5
+
+var _ErrorCode = &sw8IN
+
+var ExpirationDataRule = &sh4Ve
+var ExpirationDataRule_daysAfterLastAccess = &siPNQ
+
+var _ExpirationDataRuleList = &sOQkL
+var _ExpirationDataRuleList_member = &scAI4
+
+var _FileSystemArn = &s8QAV
+
+var _FileSystemId = &sujoM
+
+var _FileSystems = &s5IJB
+var _FileSystems_member = &s7Hup
+
+var _Gid = &sJBZ8
+
+var ImportDataRule = &sV2td
+var ImportDataRule_prefix = &s3Hae
+var ImportDataRule_trigger = &skSYv
+var ImportDataRule_sizeLessThan = &sqTR4
+
+var _ImportDataRuleList = &scJsV
+var _ImportDataRuleList_member = &s5AJ5
+
+var ImportTrigger = &s3nSZ
+var ImportTrigger_ON_DIRECTORY_FIRST_ACCESS = &sZJdw
+var ImportTrigger_ON_FILE_ACCESS = &sda2V
+
+var InternalServerException = &sw1MU
+var InternalServerException_errorCode = &s40Qc
+var InternalServerException_message = &sFXmQ
+
+var IpAddressType = &s13cx
+var IpAddressType_IPV4_ONLY = &sTEHT
+var IpAddressType_IPV6_ONLY = &szOnQ
+var IpAddressType_DUAL_STACK = &sioLC
+
+var _Ipv4Address = &sot2U
+
+var _Ipv6Address = &sEMRC
+
+var _KmsKeyId = &sKbe2
+
+var LifeCycleState = &sPHiH
+var LifeCycleState_available = &sfpq9
+var LifeCycleState_creating = &s7XLK
+var LifeCycleState_deleting = &sRw42
+var LifeCycleState_deleted = &sJCyD
+var LifeCycleState_error = &sl6T4
+var LifeCycleState_updating = &syana
+var LifeCycleState_misconfigured = &sxtka
+
+var ListAccessPointsDescription = &suPSQ
+var ListAccessPointsDescription_accessPointArn = &sTDvL
+var ListAccessPointsDescription_accessPointId = &spfsZ
+var ListAccessPointsDescription_fileSystemId = &s4v0W
+var ListAccessPointsDescription_status = &suVwF
+var ListAccessPointsDescription_ownerId = &sbG5Z
+var ListAccessPointsDescription_posixUser = &sHb2e
+var ListAccessPointsDescription_rootDirectory = &snomN
+var ListAccessPointsDescription_name = &sefOe
+
+var ListFileSystemsDescription = &sptLu
+var ListFileSystemsDescription_creationTime = &syoMW
+var ListFileSystemsDescription_fileSystemArn = &swkrg
+var ListFileSystemsDescription_fileSystemId = &swOYW
+var ListFileSystemsDescription_name = &syWRN
+var ListFileSystemsDescription_bucket = &s6kow
+var ListFileSystemsDescription_status = &srsnr
+var ListFileSystemsDescription_statusMessage = &s00fA
+var ListFileSystemsDescription_roleArn = &sEgAd
+var ListFileSystemsDescription_ownerId = &svUrt
+
+var ListMountTargetsDescription = &sLQ9n
+var ListMountTargetsDescription_availabilityZoneId = &sX6se
+var ListMountTargetsDescription_fileSystemId = &sPue4
+var ListMountTargetsDescription_ipv4Address = &sP73U
+var ListMountTargetsDescription_ipv6Address = &sKLln
+var ListMountTargetsDescription_status = &sVgRe
+var ListMountTargetsDescription_statusMessage = &svW8C
+var ListMountTargetsDescription_mountTargetId = &sHj8v
+var ListMountTargetsDescription_networkInterfaceId = &soTf6
+var ListMountTargetsDescription_ownerId = &sDdnX
+var ListMountTargetsDescription_subnetId = &sUy34
+var ListMountTargetsDescription_vpcId = &sl4En
+
+var MountSessionEndpoint = &sz3ni
+var MountSessionEndpoint_availabilityZoneId = &sqvNV
+var MountSessionEndpoint_ipv4Address = &sBTwX
+var MountSessionEndpoint_ipv6Address = &sgJUS
+var MountSessionEndpoint_port = &s3gMd
+var MountSessionEndpoint_mountToken = &ssPGy
+var MountSessionEndpoint_issuedAt = &sMnvY
+
+var _MountSessionEndpoints = &sXp6y
+var _MountSessionEndpoints_member = &s60kt
+
+var _MountTargetId = &sNfG2
+
+var _MountTargets = &s6PTG
+var _MountTargets_member = &s8hTM
+
+var _MountToken = &sPC72
+
+var _NetworkInterfaceId = &sgh5O
+
+var NetworkOrigin = &sQb3M
+var NetworkOrigin_AWS_NETWORK = &s7d0a
+var NetworkOrigin_EXTERNAL_NETWORK = &s2lk3
+
+var _OwnerGid = &sxI62
+
+var _OwnerUid = &se1cY
+
+var _Path = &s4gAu
+
+var _Permissions = &sCLtI
+
+var PosixUser = &s4ZJ0
+var PosixUser_uid = &sdxLq
+var PosixUser_gid = &sMyiI
+var PosixUser_secondaryGids = &smgpH
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_errorCode = &sVp3V
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var RootDirectory = &soFcj
+var RootDirectory_path = &snzXI
+var RootDirectory_creationPermissions = &sJeKA
+
+var _SecondaryGids = &srCN0
+var _SecondaryGids_member = &sJNIc
+
+var _SecurityGroup = &sGvya
+
+var _SecurityGroups = &sj8jz
+var _SecurityGroups_member = &sBhaC
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_errorCode = &sKloG
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _StatusMessage = &sbS30
+
+var _SubnetId = &speDF
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_errorCode = &s6ScQ
+var ThrottlingException_message = &sJb8b
+
+var _Uid = &s5Pgs
+
+var ValidationException = &sOfYK
+var ValidationException_errorCode = &sSqsV
+var ValidationException_message = &sCVAt
+
+var _VpcId = &sbhaQ
+
+var CreateAccessPointRequest = &sQyHZ
+var CreateAccessPointRequest_clientToken = &saMj8
+var CreateAccessPointRequest_tags = &ssQ76
+var CreateAccessPointRequest_fileSystemId = &sfu7M
+var CreateAccessPointRequest_posixUser = &shiMh
+var CreateAccessPointRequest_rootDirectory = &sMHXi
+
+var CreateAccessPointResponse = &sQBws
+var CreateAccessPointResponse_accessPointArn = &sK23X
+var CreateAccessPointResponse_accessPointId = &sQJjN
+var CreateAccessPointResponse_clientToken = &soM8u
+var CreateAccessPointResponse_fileSystemId = &sp118
+var CreateAccessPointResponse_status = &sVOUN
+var CreateAccessPointResponse_ownerId = &sb9a4
+var CreateAccessPointResponse_posixUser = &sTxzz
+var CreateAccessPointResponse_rootDirectory = &sISiz
+var CreateAccessPointResponse_tags = &sM0Wt
+var CreateAccessPointResponse_name = &sZHoA
+
+var CreateFileSystemRequest = &scABg
+var CreateFileSystemRequest_bucket = &s1Hwp
+var CreateFileSystemRequest_prefix = &spD5L
+var CreateFileSystemRequest_clientToken = &sHBk3
+var CreateFileSystemRequest_kmsKeyId = &squLx
+var CreateFileSystemRequest_roleArn = &sBWnb
+var CreateFileSystemRequest_tags = &sm5eb
+var CreateFileSystemRequest_acceptBucketWarning = &sYdl7
+
+var CreateFileSystemResponse = &sOK3a
+var CreateFileSystemResponse_creationTime = &sMBgy
+var CreateFileSystemResponse_fileSystemArn = &szISb
+var CreateFileSystemResponse_fileSystemId = &sUFhX
+var CreateFileSystemResponse_bucket = &sKtg6
+var CreateFileSystemResponse_prefix = &sEeHf
+var CreateFileSystemResponse_clientToken = &sGB1L
+var CreateFileSystemResponse_kmsKeyId = &sZAmb
+var CreateFileSystemResponse_status = &sCg6b
+var CreateFileSystemResponse_statusMessage = &s9NBJ
+var CreateFileSystemResponse_roleArn = &sgIj5
+var CreateFileSystemResponse_ownerId = &s3SyE
+var CreateFileSystemResponse_tags = &scyl1
+var CreateFileSystemResponse_name = &ssiya
+
+var CreateMountSessionRequest = &sN2tm
+var CreateMountSessionRequest_fileSystemId = &s1Yy8
+var CreateMountSessionRequest_preferredAvailabilityZoneId = &syuZV
+var CreateMountSessionRequest_networkOrigin = &s8Z27
+
+var CreateMountSessionResponse = &sUTnZ
+var CreateMountSessionResponse_fileSystemId = &sx4Zi
+var CreateMountSessionResponse_preferredAvailabilityZoneId = &sk2F3
+var CreateMountSessionResponse_endpoints = &sEAKa
+
+var CreateMountTargetRequest = &sZUtw
+var CreateMountTargetRequest_fileSystemId = &sJ9hB
+var CreateMountTargetRequest_subnetId = &sK49h
+var CreateMountTargetRequest_ipv4Address = &s8f5E
+var CreateMountTargetRequest_ipv6Address = &sii0p
+var CreateMountTargetRequest_ipAddressType = &s5cpf
+var CreateMountTargetRequest_securityGroups = &sqSjf
+
+var CreateMountTargetResponse = &sBkOD
+var CreateMountTargetResponse_availabilityZoneId = &sLYlq
+var CreateMountTargetResponse_ownerId = &s7Yn2
+var CreateMountTargetResponse_mountTargetId = &s1gBO
+var CreateMountTargetResponse_fileSystemId = &s4JxM
+var CreateMountTargetResponse_subnetId = &s9Xhd
+var CreateMountTargetResponse_ipv4Address = &s1CXb
+var CreateMountTargetResponse_ipv6Address = &s3ls9
+var CreateMountTargetResponse_networkInterfaceId = &sQylm
+var CreateMountTargetResponse_vpcId = &sn3zs
+var CreateMountTargetResponse_securityGroups = &siqbQ
+var CreateMountTargetResponse_status = &sSGkI
+var CreateMountTargetResponse_statusMessage = &sBfN4
+
+var DeleteAccessPointRequest = &sc2Vm
+var DeleteAccessPointRequest_accessPointId = &sOimS
+
+var DeleteFileSystemRequest = &s10jJ
+var DeleteFileSystemRequest_fileSystemId = &seesO
+var DeleteFileSystemRequest_forceDelete = &shBOc
+
+var DeleteFileSystemPolicyRequest = &suprY
+var DeleteFileSystemPolicyRequest_fileSystemId = &sc3wB
+
+var DeleteMountTargetRequest = &sqyDR
+var DeleteMountTargetRequest_mountTargetId = &siIJr
+
+var GetAccessPointRequest = &svwHU
+var GetAccessPointRequest_accessPointId = &sJCmq
+
+var GetAccessPointResponse = &sIcGT
+var GetAccessPointResponse_accessPointArn = &sid7p
+var GetAccessPointResponse_accessPointId = &sSw1K
+var GetAccessPointResponse_clientToken = &s5dGf
+var GetAccessPointResponse_fileSystemId = &smiwQ
+var GetAccessPointResponse_status = &sYRZS
+var GetAccessPointResponse_ownerId = &sV76F
+var GetAccessPointResponse_posixUser = &sSXV6
+var GetAccessPointResponse_rootDirectory = &sNNa1
+var GetAccessPointResponse_tags = &sPPCi
+var GetAccessPointResponse_name = &sRzfn
+
+var GetFileSystemRequest = &s25Iw
+var GetFileSystemRequest_fileSystemId = &snlzZ
+
+var GetFileSystemResponse = &syWWI
+var GetFileSystemResponse_creationTime = &sofrT
+var GetFileSystemResponse_fileSystemArn = &ssdkz
+var GetFileSystemResponse_fileSystemId = &sOeas
+var GetFileSystemResponse_bucket = &sfcGN
+var GetFileSystemResponse_prefix = &sYAKi
+var GetFileSystemResponse_clientToken = &sZbqk
+var GetFileSystemResponse_kmsKeyId = &sMRr4
+var GetFileSystemResponse_status = &sSL9N
+var GetFileSystemResponse_statusMessage = &sush0
+var GetFileSystemResponse_roleArn = &sBzyz
+var GetFileSystemResponse_ownerId = &sm8vP
+var GetFileSystemResponse_tags = &s8OUV
+var GetFileSystemResponse_name = &sqSHq
+
+var GetFileSystemPolicyRequest = &slZ8u
+var GetFileSystemPolicyRequest_fileSystemId = &sjRkq
+
+var GetFileSystemPolicyResponse = &s46iT
+var GetFileSystemPolicyResponse_fileSystemId = &sfTRs
+var GetFileSystemPolicyResponse_policy = &ssFHp
+
+var GetMountTargetRequest = &sTTYm
+var GetMountTargetRequest_mountTargetId = &sofQw
+
+var GetMountTargetResponse = &sRMFa
+var GetMountTargetResponse_availabilityZoneId = &sSMJr
+var GetMountTargetResponse_ownerId = &sAEau
+var GetMountTargetResponse_mountTargetId = &sMmKw
+var GetMountTargetResponse_fileSystemId = &sh4A1
+var GetMountTargetResponse_subnetId = &sgwAS
+var GetMountTargetResponse_ipv4Address = &sWphY
+var GetMountTargetResponse_ipv6Address = &sjqr9
+var GetMountTargetResponse_networkInterfaceId = &sVDSq
+var GetMountTargetResponse_vpcId = &smUik
+var GetMountTargetResponse_securityGroups = &sY17M
+var GetMountTargetResponse_status = &shc9c
+var GetMountTargetResponse_statusMessage = &sXRjx
+
+var GetSynchronizationConfigurationRequest = &swtnB
+var GetSynchronizationConfigurationRequest_fileSystemId = &sJEm3
+
+var GetSynchronizationConfigurationResponse = &szjsh
+var GetSynchronizationConfigurationResponse_latestVersionNumber = &sIA4z
+var GetSynchronizationConfigurationResponse_importDataRules = &siqlJ
+var GetSynchronizationConfigurationResponse_expirationDataRules = &sFJ86
+
+var ListAccessPointsRequest = &skJsl
+var ListAccessPointsRequest_fileSystemId = &sQW0W
+var ListAccessPointsRequest_maxResults = &sHgck
+var ListAccessPointsRequest_nextToken = &sqIDg
+
+var ListAccessPointsResponse = &s0Xyf
+var ListAccessPointsResponse_nextToken = &sNqci
+var ListAccessPointsResponse_accessPoints = &sFWwf
+
+var ListFileSystemsRequest = &sBW5l
+var ListFileSystemsRequest_bucket = &sp21P
+var ListFileSystemsRequest_maxResults = &szOo9
+var ListFileSystemsRequest_nextToken = &strXk
+
+var ListFileSystemsResponse = &sqtR7
+var ListFileSystemsResponse_nextToken = &sGnuU
+var ListFileSystemsResponse_fileSystems = &s6Qxf
+
+var ListMountTargetsRequest = &sYGFk
+var ListMountTargetsRequest_fileSystemId = &sPxqQ
+var ListMountTargetsRequest_accessPointId = &sEbr4
+var ListMountTargetsRequest_maxResults = &sQnWK
+var ListMountTargetsRequest_nextToken = &s6Opo
+
+var ListMountTargetsResponse = &s1iOs
+var ListMountTargetsResponse_nextToken = &sEDw7
+var ListMountTargetsResponse_mountTargets = &sMSOx
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceId = &s9UwG
+var ListTagsForResourceRequest_maxResults = &sWiXI
+var ListTagsForResourceRequest_nextToken = &sIE1J
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+var ListTagsForResourceResponse_nextToken = &sMg7Z
+
+var PutFileSystemPolicyRequest = &szuKW
+var PutFileSystemPolicyRequest_fileSystemId = &smLxV
+var PutFileSystemPolicyRequest_policy = &ssKhs
+
+var PutFileSystemPolicyResponse = &smhqi
+
+var PutSynchronizationConfigurationRequest = &sAuKp
+var PutSynchronizationConfigurationRequest_fileSystemId = &sldj6
+var PutSynchronizationConfigurationRequest_latestVersionNumber = &soEjn
+var PutSynchronizationConfigurationRequest_importDataRules = &ss81l
+var PutSynchronizationConfigurationRequest_expirationDataRules = &seQWH
+
+var PutSynchronizationConfigurationResponse = &seLxG
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceId = &s9OSH
+var TagResourceRequest_tags = &sTwZT
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceId = &s77Ae
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UpdateMountTargetRequest = &snaj1
+var UpdateMountTargetRequest_mountTargetId = &sQsaZ
+var UpdateMountTargetRequest_securityGroups = &sWhus
+
+var UpdateMountTargetResponse = &sJj1h
+var UpdateMountTargetResponse_availabilityZoneId = &sN1t2
+var UpdateMountTargetResponse_ownerId = &sOFwN
+var UpdateMountTargetResponse_mountTargetId = &sg8o0
+var UpdateMountTargetResponse_fileSystemId = &sQcPm
+var UpdateMountTargetResponse_subnetId = &sjkUu
+var UpdateMountTargetResponse_ipv4Address = &s5YbE
+var UpdateMountTargetResponse_ipv6Address = &svg6t
+var UpdateMountTargetResponse_networkInterfaceId = &sOtmm
+var UpdateMountTargetResponse_vpcId = &sWrOn
+var UpdateMountTargetResponse_securityGroups = &s8nFF
+var UpdateMountTargetResponse_status = &s62Lt
+var UpdateMountTargetResponse_statusMessage = &scJMQ
+
+var S3Files = &smithy.ServiceSchema{Schema: &s9Cm4, Version: "2025-05-05"}

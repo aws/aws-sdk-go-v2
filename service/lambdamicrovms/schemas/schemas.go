@@ -7,2227 +7,1848 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateMicrovmAuthToken                                     smithy.SchemaExtensions
-	eCreateMicrovmImage                                         smithy.SchemaExtensions
-	eCreateMicrovmShellAuthToken                                smithy.SchemaExtensions
-	eDeleteMicrovmImage                                         smithy.SchemaExtensions
-	eDeleteMicrovmImageVersion                                  smithy.SchemaExtensions
-	eGetMicrovm                                                 smithy.SchemaExtensions
-	eGetMicrovmImage                                            smithy.SchemaExtensions
-	eGetMicrovmImageBuild                                       smithy.SchemaExtensions
-	eGetMicrovmImageVersion                                     smithy.SchemaExtensions
-	eListManagedMicrovmImages                                   smithy.SchemaExtensions
-	eListManagedMicrovmImageVersions                            smithy.SchemaExtensions
-	eListMicrovmImageBuilds                                     smithy.SchemaExtensions
-	eListMicrovmImages                                          smithy.SchemaExtensions
-	eListMicrovmImageVersions                                   smithy.SchemaExtensions
-	eListMicrovms                                               smithy.SchemaExtensions
-	eListTags                                                   smithy.SchemaExtensions
-	eResumeMicrovm                                              smithy.SchemaExtensions
-	eRunMicrovm                                                 smithy.SchemaExtensions
-	eSuspendMicrovm                                             smithy.SchemaExtensions
-	eTagResource                                                smithy.SchemaExtensions
-	eTerminateMicrovm                                           smithy.SchemaExtensions
-	eUntagResource                                              smithy.SchemaExtensions
-	eUpdateMicrovmImage                                         smithy.SchemaExtensions
-	eUpdateMicrovmImageVersion                                  smithy.SchemaExtensions
-	e_LambdaMicrovms                                            smithy.SchemaExtensions
-	eAccessDeniedException                                      smithy.SchemaExtensions
-	eAccessDeniedException_message                              smithy.SchemaExtensions
-	eArchitecture                                               smithy.SchemaExtensions
-	eArchitecture_ARM_64                                        smithy.SchemaExtensions
-	eArchitecture_X86_64                                        smithy.SchemaExtensions
-	e_AuthTokenKey                                              smithy.SchemaExtensions
-	e_AuthTokenValue                                            smithy.SchemaExtensions
-	eBuildState                                                 smithy.SchemaExtensions
-	eBuildState_PENDING                                         smithy.SchemaExtensions
-	eBuildState_IN_PROGRESS                                     smithy.SchemaExtensions
-	eBuildState_SUCCESSFUL                                      smithy.SchemaExtensions
-	eBuildState_FAILED                                          smithy.SchemaExtensions
-	eCapability                                                 smithy.SchemaExtensions
-	eCapability_ALL                                             smithy.SchemaExtensions
-	e_CapabilityList                                            smithy.SchemaExtensions
-	e_CapabilityList_member                                     smithy.SchemaExtensions
-	eChipset                                                    smithy.SchemaExtensions
-	eChipset_GRAVITON                                           smithy.SchemaExtensions
-	eChipset_INTEL                                              smithy.SchemaExtensions
-	eCloudWatchLogging                                          smithy.SchemaExtensions
-	eCloudWatchLogging_logGroup                                 smithy.SchemaExtensions
-	eCloudWatchLogging_logStream                                smithy.SchemaExtensions
-	eCodeArtifact                                               smithy.SchemaExtensions
-	eCodeArtifact_uri                                           smithy.SchemaExtensions
-	eConflictException                                          smithy.SchemaExtensions
-	eConflictException_message                                  smithy.SchemaExtensions
-	eConflictException_resourceId                               smithy.SchemaExtensions
-	eConflictException_resourceType                             smithy.SchemaExtensions
-	eCpuConfiguration                                           smithy.SchemaExtensions
-	eCpuConfiguration_architecture                              smithy.SchemaExtensions
-	e_CpuConfigurationList                                      smithy.SchemaExtensions
-	e_CpuConfigurationList_member                               smithy.SchemaExtensions
-	e_EnvironmentVariableKey                                    smithy.SchemaExtensions
-	e_EnvironmentVariableMap                                    smithy.SchemaExtensions
-	e_EnvironmentVariableMap_key                                smithy.SchemaExtensions
-	e_EnvironmentVariableMap_value                              smithy.SchemaExtensions
-	e_EnvironmentVariableValue                                  smithy.SchemaExtensions
-	eHooks                                                      smithy.SchemaExtensions
-	eHooks_port                                                 smithy.SchemaExtensions
-	eHooks_microvmHooks                                         smithy.SchemaExtensions
-	eHooks_microvmImageHooks                                    smithy.SchemaExtensions
-	eHookState                                                  smithy.SchemaExtensions
-	eHookState_DISABLED                                         smithy.SchemaExtensions
-	eHookState_ENABLED                                          smithy.SchemaExtensions
-	eIdlePolicy                                                 smithy.SchemaExtensions
-	eIdlePolicy_maxIdleDurationSeconds                          smithy.SchemaExtensions
-	eIdlePolicy_suspendedDurationSeconds                        smithy.SchemaExtensions
-	eIdlePolicy_autoResumeEnabled                               smithy.SchemaExtensions
-	e_ImageName                                                 smithy.SchemaExtensions
-	eInsufficientCapacityException                              smithy.SchemaExtensions
-	eInsufficientCapacityException_message                      smithy.SchemaExtensions
-	eInternalServerException                                    smithy.SchemaExtensions
-	eInternalServerException_message                            smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                  smithy.SchemaExtensions
-	eInvalidParameterValueException                             smithy.SchemaExtensions
-	eInvalidParameterValueException_Type                        smithy.SchemaExtensions
-	eInvalidParameterValueException_message                     smithy.SchemaExtensions
-	e_KmsKeyIdentifier                                          smithy.SchemaExtensions
-	e_ListOfPortSpecification                                   smithy.SchemaExtensions
-	e_ListOfPortSpecification_member                            smithy.SchemaExtensions
-	eLogging                                                    smithy.SchemaExtensions
-	eLogging_disabled                                           smithy.SchemaExtensions
-	eLogging_cloudWatch                                         smithy.SchemaExtensions
-	eLoggingDisabled                                            smithy.SchemaExtensions
-	eManagedMicrovmImageSummary                                 smithy.SchemaExtensions
-	eManagedMicrovmImageSummary_imageArn                        smithy.SchemaExtensions
-	eManagedMicrovmImageSummary_createdAt                       smithy.SchemaExtensions
-	eManagedMicrovmImageSummary_updatedAt                       smithy.SchemaExtensions
-	e_ManagedMicrovmImageSummaryList                            smithy.SchemaExtensions
-	e_ManagedMicrovmImageSummaryList_member                     smithy.SchemaExtensions
-	eManagedMicrovmImageVersion                                 smithy.SchemaExtensions
-	eManagedMicrovmImageVersion_imageArn                        smithy.SchemaExtensions
-	eManagedMicrovmImageVersion_imageVersion                    smithy.SchemaExtensions
-	eManagedMicrovmImageVersion_status                          smithy.SchemaExtensions
-	eManagedMicrovmImageVersion_supportedCpuConfigurations      smithy.SchemaExtensions
-	eManagedMicrovmImageVersion_createdAt                       smithy.SchemaExtensions
-	eManagedMicrovmImageVersion_updatedAt                       smithy.SchemaExtensions
-	e_ManagedMicrovmImageVersionList                            smithy.SchemaExtensions
-	e_ManagedMicrovmImageVersionList_member                     smithy.SchemaExtensions
-	eManagedMicrovmImageVersionStatus                           smithy.SchemaExtensions
-	eManagedMicrovmImageVersionStatus_AVAILABLE                 smithy.SchemaExtensions
-	eManagedMicrovmImageVersionStatus_DEPRECATED                smithy.SchemaExtensions
-	eManagedMicrovmImageVersionStatus_RECALLED                  smithy.SchemaExtensions
-	eMicrovmHooks                                               smithy.SchemaExtensions
-	eMicrovmHooks_run                                           smithy.SchemaExtensions
-	eMicrovmHooks_runTimeoutInSeconds                           smithy.SchemaExtensions
-	eMicrovmHooks_resume                                        smithy.SchemaExtensions
-	eMicrovmHooks_resumeTimeoutInSeconds                        smithy.SchemaExtensions
-	eMicrovmHooks_suspend                                       smithy.SchemaExtensions
-	eMicrovmHooks_suspendTimeoutInSeconds                       smithy.SchemaExtensions
-	eMicrovmHooks_terminate                                     smithy.SchemaExtensions
-	eMicrovmHooks_terminateTimeoutInSeconds                     smithy.SchemaExtensions
-	e_MicrovmIdentifier                                         smithy.SchemaExtensions
-	e_MicrovmImageArn                                           smithy.SchemaExtensions
-	e_MicrovmImageBuildSummaries                                smithy.SchemaExtensions
-	e_MicrovmImageBuildSummaries_member                         smithy.SchemaExtensions
-	eMicrovmImageBuildSummary                                   smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_imageArn                          smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_imageVersion                      smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_buildId                           smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_buildState                        smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_architecture                      smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_chipset                           smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_chipsetGeneration                 smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_stateReason                       smithy.SchemaExtensions
-	eMicrovmImageBuildSummary_createdAt                         smithy.SchemaExtensions
-	eMicrovmImageHooks                                          smithy.SchemaExtensions
-	eMicrovmImageHooks_ready                                    smithy.SchemaExtensions
-	eMicrovmImageHooks_readyTimeoutInSeconds                    smithy.SchemaExtensions
-	eMicrovmImageHooks_validate                                 smithy.SchemaExtensions
-	eMicrovmImageHooks_validateTimeoutInSeconds                 smithy.SchemaExtensions
-	e_MicrovmImageIdentifier                                    smithy.SchemaExtensions
-	eMicrovmImageState                                          smithy.SchemaExtensions
-	eMicrovmImageState_CREATING                                 smithy.SchemaExtensions
-	eMicrovmImageState_CREATED                                  smithy.SchemaExtensions
-	eMicrovmImageState_CREATE_FAILED                            smithy.SchemaExtensions
-	eMicrovmImageState_UPDATING                                 smithy.SchemaExtensions
-	eMicrovmImageState_UPDATED                                  smithy.SchemaExtensions
-	eMicrovmImageState_UPDATE_FAILED                            smithy.SchemaExtensions
-	eMicrovmImageState_DELETING                                 smithy.SchemaExtensions
-	eMicrovmImageState_DELETE_FAILED                            smithy.SchemaExtensions
-	eMicrovmImageState_DELETED                                  smithy.SchemaExtensions
-	e_MicrovmImageSummaries                                     smithy.SchemaExtensions
-	e_MicrovmImageSummaries_member                              smithy.SchemaExtensions
-	eMicrovmImageSummary                                        smithy.SchemaExtensions
-	eMicrovmImageSummary_imageArn                               smithy.SchemaExtensions
-	eMicrovmImageSummary_name                                   smithy.SchemaExtensions
-	eMicrovmImageSummary_state                                  smithy.SchemaExtensions
-	eMicrovmImageSummary_latestActiveImageVersion               smithy.SchemaExtensions
-	eMicrovmImageSummary_latestFailedImageVersion               smithy.SchemaExtensions
-	eMicrovmImageSummary_createdAt                              smithy.SchemaExtensions
-	eMicrovmImageVersionState                                   smithy.SchemaExtensions
-	eMicrovmImageVersionState_PENDING                           smithy.SchemaExtensions
-	eMicrovmImageVersionState_IN_PROGRESS                       smithy.SchemaExtensions
-	eMicrovmImageVersionState_SUCCESSFUL                        smithy.SchemaExtensions
-	eMicrovmImageVersionState_FAILED                            smithy.SchemaExtensions
-	eMicrovmImageVersionState_DELETING                          smithy.SchemaExtensions
-	eMicrovmImageVersionState_DELETED                           smithy.SchemaExtensions
-	eMicrovmImageVersionState_DELETE_FAILED                     smithy.SchemaExtensions
-	eMicrovmImageVersionStatus                                  smithy.SchemaExtensions
-	eMicrovmImageVersionStatus_ACTIVE                           smithy.SchemaExtensions
-	eMicrovmImageVersionStatus_INACTIVE                         smithy.SchemaExtensions
-	eMicrovmImageVersionSummary                                 smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_baseImageArn                    smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_baseImageVersion                smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_buildRoleArn                    smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_description                     smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_codeArtifact                    smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_logging                         smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_egressNetworkConnectors         smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_cpuConfigurations               smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_resources                       smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_additionalOsCapabilities        smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_hooks                           smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_environmentVariables            smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_kmsKeyIdentifier                smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_imageArn                        smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_imageVersion                    smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_state                           smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_status                          smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_createdAt                       smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_updatedAt                       smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_stateReason                     smithy.SchemaExtensions
-	eMicrovmImageVersionSummary_tags                            smithy.SchemaExtensions
-	e_MicrovmImageVersionSummaryList                            smithy.SchemaExtensions
-	e_MicrovmImageVersionSummaryList_member                     smithy.SchemaExtensions
-	eMicrovmItem                                                smithy.SchemaExtensions
-	eMicrovmItem_microvmId                                      smithy.SchemaExtensions
-	eMicrovmItem_state                                          smithy.SchemaExtensions
-	eMicrovmItem_imageArn                                       smithy.SchemaExtensions
-	eMicrovmItem_imageVersion                                   smithy.SchemaExtensions
-	eMicrovmItem_startedAt                                      smithy.SchemaExtensions
-	e_MicrovmItemList                                           smithy.SchemaExtensions
-	e_MicrovmItemList_member                                    smithy.SchemaExtensions
-	eMicrovmState                                               smithy.SchemaExtensions
-	eMicrovmState_PENDING                                       smithy.SchemaExtensions
-	eMicrovmState_RUNNING                                       smithy.SchemaExtensions
-	eMicrovmState_SUSPENDING                                    smithy.SchemaExtensions
-	eMicrovmState_SUSPENDED                                     smithy.SchemaExtensions
-	eMicrovmState_TERMINATING                                   smithy.SchemaExtensions
-	eMicrovmState_TERMINATED                                    smithy.SchemaExtensions
-	e_NetworkConnector                                          smithy.SchemaExtensions
-	e_NetworkConnectorList                                      smithy.SchemaExtensions
-	e_NetworkConnectorList_member                               smithy.SchemaExtensions
-	e_NonBlankString                                            smithy.SchemaExtensions
-	e_PortNumber                                                smithy.SchemaExtensions
-	ePortRange                                                  smithy.SchemaExtensions
-	ePortRange_startPort                                        smithy.SchemaExtensions
-	ePortRange_endPort                                          smithy.SchemaExtensions
-	ePortSpecification                                          smithy.SchemaExtensions
-	ePortSpecification_port                                     smithy.SchemaExtensions
-	ePortSpecification_range                                    smithy.SchemaExtensions
-	ePortSpecification_allPorts                                 smithy.SchemaExtensions
-	e_PositiveInteger                                           smithy.SchemaExtensions
-	eResourceConflictException                                  smithy.SchemaExtensions
-	eResourceConflictException_Type                             smithy.SchemaExtensions
-	eResourceConflictException_message                          smithy.SchemaExtensions
-	eResourceNotFoundException                                  smithy.SchemaExtensions
-	eResourceNotFoundException_message                          smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                     smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                       smithy.SchemaExtensions
-	eResources                                                  smithy.SchemaExtensions
-	eResources_minimumMemoryInMiB                               smithy.SchemaExtensions
-	e_ResourcesList                                             smithy.SchemaExtensions
-	e_ResourcesList_member                                      smithy.SchemaExtensions
-	e_RoleArn                                                   smithy.SchemaExtensions
-	e_RunHookPayload                                            smithy.SchemaExtensions
-	eServiceException                                           smithy.SchemaExtensions
-	eServiceException_Type                                      smithy.SchemaExtensions
-	eServiceException_message                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                    smithy.SchemaExtensions
-	eSnapshotBuild                                              smithy.SchemaExtensions
-	eSnapshotBuild_memorySnapshotSizeInBytes                    smithy.SchemaExtensions
-	eSnapshotBuild_codeInstallSizeInBytes                       smithy.SchemaExtensions
-	eSnapshotBuild_diskSnapshotSizeInBytes                      smithy.SchemaExtensions
-	e_String                                                    smithy.SchemaExtensions
-	e_TaggableResource                                          smithy.SchemaExtensions
-	e_TagKey                                                    smithy.SchemaExtensions
-	e_TagKeyList                                                smithy.SchemaExtensions
-	e_TagKeyList_member                                         smithy.SchemaExtensions
-	e_Tags                                                      smithy.SchemaExtensions
-	e_Tags_key                                                  smithy.SchemaExtensions
-	e_Tags_value                                                smithy.SchemaExtensions
-	e_TagValue                                                  smithy.SchemaExtensions
-	eThrottlingException                                        smithy.SchemaExtensions
-	eThrottlingException_message                                smithy.SchemaExtensions
-	eThrottlingException_serviceCode                            smithy.SchemaExtensions
-	eThrottlingException_quotaCode                              smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                      smithy.SchemaExtensions
-	e_TokenParts                                                smithy.SchemaExtensions
-	e_TokenParts_key                                            smithy.SchemaExtensions
-	e_TokenParts_value                                          smithy.SchemaExtensions
-	eTooManyRequestsException                                   smithy.SchemaExtensions
-	eTooManyRequestsException_Type                              smithy.SchemaExtensions
-	eTooManyRequestsException_message                           smithy.SchemaExtensions
-	eValidationException                                        smithy.SchemaExtensions
-	eValidationException_message                                smithy.SchemaExtensions
-	e_Version                                                   smithy.SchemaExtensions
-	eCreateMicrovmAuthTokenRequest                              smithy.SchemaExtensions
-	eCreateMicrovmAuthTokenRequest_microvmIdentifier            smithy.SchemaExtensions
-	eCreateMicrovmAuthTokenRequest_expirationInMinutes          smithy.SchemaExtensions
-	eCreateMicrovmAuthTokenRequest_allowedPorts                 smithy.SchemaExtensions
-	eCreateMicrovmAuthTokenResponse                             smithy.SchemaExtensions
-	eCreateMicrovmAuthTokenResponse_authToken                   smithy.SchemaExtensions
-	eCreateMicrovmImageRequest                                  smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_baseImageArn                     smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_baseImageVersion                 smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_buildRoleArn                     smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_description                      smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_codeArtifact                     smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_logging                          smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_egressNetworkConnectors          smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_cpuConfigurations                smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_resources                        smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_additionalOsCapabilities         smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_hooks                            smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_environmentVariables             smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_kmsKeyIdentifier                 smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_name                             smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_tags                             smithy.SchemaExtensions
-	eCreateMicrovmImageRequest_clientToken                      smithy.SchemaExtensions
-	eCreateMicrovmImageResponse                                 smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_imageArn                        smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_name                            smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_state                           smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_latestActiveImageVersion        smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_latestFailedImageVersion        smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_createdAt                       smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_baseImageArn                    smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_baseImageVersion                smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_buildRoleArn                    smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_description                     smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_codeArtifact                    smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_logging                         smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_egressNetworkConnectors         smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_cpuConfigurations               smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_resources                       smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_additionalOsCapabilities        smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_hooks                           smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_environmentVariables            smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_kmsKeyIdentifier                smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_tags                            smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_updatedAt                       smithy.SchemaExtensions
-	eCreateMicrovmImageResponse_imageVersion                    smithy.SchemaExtensions
-	eCreateMicrovmShellAuthTokenRequest                         smithy.SchemaExtensions
-	eCreateMicrovmShellAuthTokenRequest_microvmIdentifier       smithy.SchemaExtensions
-	eCreateMicrovmShellAuthTokenRequest_expirationInMinutes     smithy.SchemaExtensions
-	eCreateMicrovmShellAuthTokenResponse                        smithy.SchemaExtensions
-	eCreateMicrovmShellAuthTokenResponse_authToken              smithy.SchemaExtensions
-	eDeleteMicrovmImageInput                                    smithy.SchemaExtensions
-	eDeleteMicrovmImageInput_imageIdentifier                    smithy.SchemaExtensions
-	eDeleteMicrovmImageOutput                                   smithy.SchemaExtensions
-	eDeleteMicrovmImageOutput_imageIdentifier                   smithy.SchemaExtensions
-	eDeleteMicrovmImageOutput_state                             smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionInput                             smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionInput_imageIdentifier             smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionInput_imageVersion                smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionOutput                            smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionOutput_imageIdentifier            smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionOutput_imageVersion               smithy.SchemaExtensions
-	eDeleteMicrovmImageVersionOutput_state                      smithy.SchemaExtensions
-	eGetMicrovmImageBuildInput                                  smithy.SchemaExtensions
-	eGetMicrovmImageBuildInput_imageIdentifier                  smithy.SchemaExtensions
-	eGetMicrovmImageBuildInput_imageVersion                     smithy.SchemaExtensions
-	eGetMicrovmImageBuildInput_buildId                          smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput                                 smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_imageArn                        smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_imageVersion                    smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_buildId                         smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_buildState                      smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_architecture                    smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_chipset                         smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_chipsetGeneration               smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_stateReason                     smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_createdAt                       smithy.SchemaExtensions
-	eGetMicrovmImageBuildOutput_snapshotBuild                   smithy.SchemaExtensions
-	eGetMicrovmImageInput                                       smithy.SchemaExtensions
-	eGetMicrovmImageInput_imageIdentifier                       smithy.SchemaExtensions
-	eGetMicrovmImageOutput                                      smithy.SchemaExtensions
-	eGetMicrovmImageOutput_imageArn                             smithy.SchemaExtensions
-	eGetMicrovmImageOutput_name                                 smithy.SchemaExtensions
-	eGetMicrovmImageOutput_state                                smithy.SchemaExtensions
-	eGetMicrovmImageOutput_latestActiveImageVersion             smithy.SchemaExtensions
-	eGetMicrovmImageOutput_latestFailedImageVersion             smithy.SchemaExtensions
-	eGetMicrovmImageOutput_createdAt                            smithy.SchemaExtensions
-	eGetMicrovmImageOutput_tags                                 smithy.SchemaExtensions
-	eGetMicrovmImageOutput_updatedAt                            smithy.SchemaExtensions
-	eGetMicrovmImageVersionInput                                smithy.SchemaExtensions
-	eGetMicrovmImageVersionInput_imageIdentifier                smithy.SchemaExtensions
-	eGetMicrovmImageVersionInput_imageVersion                   smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput                               smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_baseImageArn                  smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_baseImageVersion              smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_buildRoleArn                  smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_description                   smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_codeArtifact                  smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_logging                       smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_egressNetworkConnectors       smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_cpuConfigurations             smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_resources                     smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_additionalOsCapabilities      smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_hooks                         smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_environmentVariables          smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_kmsKeyIdentifier              smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_imageArn                      smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_imageVersion                  smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_state                         smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_status                        smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_createdAt                     smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_updatedAt                     smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_stateReason                   smithy.SchemaExtensions
-	eGetMicrovmImageVersionOutput_tags                          smithy.SchemaExtensions
-	eGetMicrovmRequest                                          smithy.SchemaExtensions
-	eGetMicrovmRequest_microvmIdentifier                        smithy.SchemaExtensions
-	eGetMicrovmResponse                                         smithy.SchemaExtensions
-	eGetMicrovmResponse_microvmId                               smithy.SchemaExtensions
-	eGetMicrovmResponse_state                                   smithy.SchemaExtensions
-	eGetMicrovmResponse_endpoint                                smithy.SchemaExtensions
-	eGetMicrovmResponse_imageArn                                smithy.SchemaExtensions
-	eGetMicrovmResponse_imageVersion                            smithy.SchemaExtensions
-	eGetMicrovmResponse_executionRoleArn                        smithy.SchemaExtensions
-	eGetMicrovmResponse_idlePolicy                              smithy.SchemaExtensions
-	eGetMicrovmResponse_maximumDurationInSeconds                smithy.SchemaExtensions
-	eGetMicrovmResponse_startedAt                               smithy.SchemaExtensions
-	eGetMicrovmResponse_terminatedAt                            smithy.SchemaExtensions
-	eGetMicrovmResponse_stateReason                             smithy.SchemaExtensions
-	eGetMicrovmResponse_kmsKeyIdentifier                        smithy.SchemaExtensions
-	eGetMicrovmResponse_ingressNetworkConnectors                smithy.SchemaExtensions
-	eGetMicrovmResponse_egressNetworkConnectors                 smithy.SchemaExtensions
-	eListManagedMicrovmImagesInput                              smithy.SchemaExtensions
-	eListManagedMicrovmImagesInput_maxResults                   smithy.SchemaExtensions
-	eListManagedMicrovmImagesInput_nextToken                    smithy.SchemaExtensions
-	eListManagedMicrovmImagesOutput                             smithy.SchemaExtensions
-	eListManagedMicrovmImagesOutput_nextToken                   smithy.SchemaExtensions
-	eListManagedMicrovmImagesOutput_items                       smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsInput                       smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsInput_maxResults            smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsInput_nextToken             smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsInput_imageIdentifier       smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsOutput                      smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsOutput_nextToken            smithy.SchemaExtensions
-	eListManagedMicrovmImageVersionsOutput_items                smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput                                smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_maxResults                     smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_nextToken                      smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_imageIdentifier                smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_imageVersion                   smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_architecture                   smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_chipset                        smithy.SchemaExtensions
-	eListMicrovmImageBuildsInput_chipsetGeneration              smithy.SchemaExtensions
-	eListMicrovmImageBuildsOutput                               smithy.SchemaExtensions
-	eListMicrovmImageBuildsOutput_nextToken                     smithy.SchemaExtensions
-	eListMicrovmImageBuildsOutput_items                         smithy.SchemaExtensions
-	eListMicrovmImagesRequest                                   smithy.SchemaExtensions
-	eListMicrovmImagesRequest_maxResults                        smithy.SchemaExtensions
-	eListMicrovmImagesRequest_nextToken                         smithy.SchemaExtensions
-	eListMicrovmImagesRequest_nameFilter                        smithy.SchemaExtensions
-	eListMicrovmImagesResponse                                  smithy.SchemaExtensions
-	eListMicrovmImagesResponse_nextToken                        smithy.SchemaExtensions
-	eListMicrovmImagesResponse_items                            smithy.SchemaExtensions
-	eListMicrovmImageVersionsInput                              smithy.SchemaExtensions
-	eListMicrovmImageVersionsInput_maxResults                   smithy.SchemaExtensions
-	eListMicrovmImageVersionsInput_nextToken                    smithy.SchemaExtensions
-	eListMicrovmImageVersionsInput_imageIdentifier              smithy.SchemaExtensions
-	eListMicrovmImageVersionsOutput                             smithy.SchemaExtensions
-	eListMicrovmImageVersionsOutput_nextToken                   smithy.SchemaExtensions
-	eListMicrovmImageVersionsOutput_items                       smithy.SchemaExtensions
-	eListMicrovmsRequest                                        smithy.SchemaExtensions
-	eListMicrovmsRequest_maxResults                             smithy.SchemaExtensions
-	eListMicrovmsRequest_nextToken                              smithy.SchemaExtensions
-	eListMicrovmsRequest_imageIdentifier                        smithy.SchemaExtensions
-	eListMicrovmsRequest_imageVersion                           smithy.SchemaExtensions
-	eListMicrovmsResponse                                       smithy.SchemaExtensions
-	eListMicrovmsResponse_nextToken                             smithy.SchemaExtensions
-	eListMicrovmsResponse_items                                 smithy.SchemaExtensions
-	eListTagsRequest                                            smithy.SchemaExtensions
-	eListTagsRequest_Resource                                   smithy.SchemaExtensions
-	eListTagsResponse                                           smithy.SchemaExtensions
-	eListTagsResponse_Tags                                      smithy.SchemaExtensions
-	eResumeMicrovmRequest                                       smithy.SchemaExtensions
-	eResumeMicrovmRequest_microvmIdentifier                     smithy.SchemaExtensions
-	eResumeMicrovmResponse                                      smithy.SchemaExtensions
-	eRunMicrovmRequest                                          smithy.SchemaExtensions
-	eRunMicrovmRequest_ingressNetworkConnectors                 smithy.SchemaExtensions
-	eRunMicrovmRequest_egressNetworkConnectors                  smithy.SchemaExtensions
-	eRunMicrovmRequest_imageIdentifier                          smithy.SchemaExtensions
-	eRunMicrovmRequest_imageVersion                             smithy.SchemaExtensions
-	eRunMicrovmRequest_executionRoleArn                         smithy.SchemaExtensions
-	eRunMicrovmRequest_idlePolicy                               smithy.SchemaExtensions
-	eRunMicrovmRequest_logging                                  smithy.SchemaExtensions
-	eRunMicrovmRequest_kmsKeyIdentifier                         smithy.SchemaExtensions
-	eRunMicrovmRequest_runHookPayload                           smithy.SchemaExtensions
-	eRunMicrovmRequest_maximumDurationInSeconds                 smithy.SchemaExtensions
-	eRunMicrovmRequest_clientToken                              smithy.SchemaExtensions
-	eRunMicrovmResponse                                         smithy.SchemaExtensions
-	eRunMicrovmResponse_microvmId                               smithy.SchemaExtensions
-	eRunMicrovmResponse_state                                   smithy.SchemaExtensions
-	eRunMicrovmResponse_endpoint                                smithy.SchemaExtensions
-	eRunMicrovmResponse_imageArn                                smithy.SchemaExtensions
-	eRunMicrovmResponse_imageVersion                            smithy.SchemaExtensions
-	eRunMicrovmResponse_executionRoleArn                        smithy.SchemaExtensions
-	eRunMicrovmResponse_idlePolicy                              smithy.SchemaExtensions
-	eRunMicrovmResponse_maximumDurationInSeconds                smithy.SchemaExtensions
-	eRunMicrovmResponse_startedAt                               smithy.SchemaExtensions
-	eRunMicrovmResponse_terminatedAt                            smithy.SchemaExtensions
-	eRunMicrovmResponse_stateReason                             smithy.SchemaExtensions
-	eRunMicrovmResponse_kmsKeyIdentifier                        smithy.SchemaExtensions
-	eRunMicrovmResponse_ingressNetworkConnectors                smithy.SchemaExtensions
-	eRunMicrovmResponse_egressNetworkConnectors                 smithy.SchemaExtensions
-	eSuspendMicrovmRequest                                      smithy.SchemaExtensions
-	eSuspendMicrovmRequest_microvmIdentifier                    smithy.SchemaExtensions
-	eSuspendMicrovmResponse                                     smithy.SchemaExtensions
-	eTagResourceRequest                                         smithy.SchemaExtensions
-	eTagResourceRequest_Resource                                smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                    smithy.SchemaExtensions
-	eTerminateMicrovmRequest                                    smithy.SchemaExtensions
-	eTerminateMicrovmRequest_microvmIdentifier                  smithy.SchemaExtensions
-	eTerminateMicrovmResponse                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                       smithy.SchemaExtensions
-	eUntagResourceRequest_Resource                              smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                               smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest                                  smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_baseImageArn                     smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_baseImageVersion                 smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_buildRoleArn                     smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_description                      smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_codeArtifact                     smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_logging                          smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_egressNetworkConnectors          smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_cpuConfigurations                smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_resources                        smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_additionalOsCapabilities         smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_hooks                            smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_environmentVariables             smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_kmsKeyIdentifier                 smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_imageIdentifier                  smithy.SchemaExtensions
-	eUpdateMicrovmImageRequest_clientToken                      smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse                                 smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_imageArn                        smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_name                            smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_state                           smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_latestActiveImageVersion        smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_latestFailedImageVersion        smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_createdAt                       smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_baseImageArn                    smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_baseImageVersion                smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_buildRoleArn                    smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_description                     smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_codeArtifact                    smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_logging                         smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_egressNetworkConnectors         smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_cpuConfigurations               smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_resources                       smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_additionalOsCapabilities        smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_hooks                           smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_environmentVariables            smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_kmsKeyIdentifier                smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_updatedAt                       smithy.SchemaExtensions
-	eUpdateMicrovmImageResponse_imageVersion                    smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionRequest                           smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionRequest_imageIdentifier           smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionRequest_imageVersion              smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionRequest_status                    smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse                          smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_baseImageArn             smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_baseImageVersion         smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_buildRoleArn             smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_description              smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_codeArtifact             smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_logging                  smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_egressNetworkConnectors  smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_cpuConfigurations        smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_resources                smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_additionalOsCapabilities smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_hooks                    smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_environmentVariables     smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_kmsKeyIdentifier         smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_imageArn                 smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_imageVersion             smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_state                    smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_status                   smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_createdAt                smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_updatedAt                smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_stateReason              smithy.SchemaExtensions
-	eUpdateMicrovmImageVersionResponse_tags                     smithy.SchemaExtensions
+const ns = "com.amazonaws.lambdamicrovms"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateMicrovmAuthToken                = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmAuthToken"}
-	iCreateMicrovmImage                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmImage"}
-	iCreateMicrovmShellAuthToken           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmShellAuthToken"}
-	iDeleteMicrovmImage                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "DeleteMicrovmImage"}
-	iDeleteMicrovmImageVersion             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "DeleteMicrovmImageVersion"}
-	iGetMicrovm                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovm"}
-	iGetMicrovmImage                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImage"}
-	iGetMicrovmImageBuild                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageBuild"}
-	iGetMicrovmImageVersion                = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageVersion"}
-	iListManagedMicrovmImages              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListManagedMicrovmImages"}
-	iListManagedMicrovmImageVersions       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListManagedMicrovmImageVersions"}
-	iListMicrovmImageBuilds                = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImageBuilds"}
-	iListMicrovmImages                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImages"}
-	iListMicrovmImageVersions              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImageVersions"}
-	iListMicrovms                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovms"}
-	iListTags                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListTags"}
-	iResumeMicrovm                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ResumeMicrovm"}
-	iRunMicrovm                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "RunMicrovm"}
-	iSuspendMicrovm                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "SuspendMicrovm"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TagResource"}
-	iTerminateMicrovm                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TerminateMicrovm"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UntagResource"}
-	iUpdateMicrovmImage                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UpdateMicrovmImage"}
-	iUpdateMicrovmImageVersion             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UpdateMicrovmImageVersion"}
-	i_LambdaMicrovms                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "LambdaMicrovms"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "AccessDeniedException"}
-	iArchitecture                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Architecture"}
-	i_AuthTokenKey                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "AuthTokenKey"}
-	i_AuthTokenValue                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "AuthTokenValue"}
-	iBuildState                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "BuildState"}
-	iCapability                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Capability"}
-	i_CapabilityList                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CapabilityList"}
-	iChipset                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Chipset"}
-	iCloudWatchLogging                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CloudWatchLogging"}
-	iCodeArtifact                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CodeArtifact"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ConflictException"}
-	iCpuConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CpuConfiguration"}
-	i_CpuConfigurationList                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CpuConfigurationList"}
-	i_EnvironmentVariableKey               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "EnvironmentVariableKey"}
-	i_EnvironmentVariableMap               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "EnvironmentVariableMap"}
-	i_EnvironmentVariableValue             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "EnvironmentVariableValue"}
-	iHooks                                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Hooks"}
-	iHookState                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "HookState"}
-	iIdlePolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "IdlePolicy"}
-	i_ImageName                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ImageName"}
-	iInsufficientCapacityException         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "InsufficientCapacityException"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "InternalServerException"}
-	iInvalidParameterValueException        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "InvalidParameterValueException"}
-	i_KmsKeyIdentifier                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "KmsKeyIdentifier"}
-	i_ListOfPortSpecification              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListOfPortSpecification"}
-	iLogging                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Logging"}
-	iLoggingDisabled                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "LoggingDisabled"}
-	iManagedMicrovmImageSummary            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ManagedMicrovmImageSummary"}
-	i_ManagedMicrovmImageSummaryList       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ManagedMicrovmImageSummaryList"}
-	iManagedMicrovmImageVersion            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ManagedMicrovmImageVersion"}
-	i_ManagedMicrovmImageVersionList       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ManagedMicrovmImageVersionList"}
-	iManagedMicrovmImageVersionStatus      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ManagedMicrovmImageVersionStatus"}
-	iMicrovmHooks                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmHooks"}
-	i_MicrovmIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmIdentifier"}
-	i_MicrovmImageArn                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageArn"}
-	i_MicrovmImageBuildSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageBuildSummaries"}
-	iMicrovmImageBuildSummary              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageBuildSummary"}
-	iMicrovmImageHooks                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageHooks"}
-	i_MicrovmImageIdentifier               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageIdentifier"}
-	iMicrovmImageState                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageState"}
-	i_MicrovmImageSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageSummaries"}
-	iMicrovmImageSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageSummary"}
-	iMicrovmImageVersionState              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageVersionState"}
-	iMicrovmImageVersionStatus             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageVersionStatus"}
-	iMicrovmImageVersionSummary            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageVersionSummary"}
-	i_MicrovmImageVersionSummaryList       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmImageVersionSummaryList"}
-	iMicrovmItem                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmItem"}
-	i_MicrovmItemList                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmItemList"}
-	iMicrovmState                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "MicrovmState"}
-	i_NetworkConnector                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "NetworkConnector"}
-	i_NetworkConnectorList                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "NetworkConnectorList"}
-	i_NonBlankString                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "NonBlankString"}
-	i_PortNumber                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "PortNumber"}
-	iPortRange                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "PortRange"}
-	iPortSpecification                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "PortSpecification"}
-	i_PositiveInteger                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "PositiveInteger"}
-	iResourceConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ResourceConflictException"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ResourceNotFoundException"}
-	iResources                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Resources"}
-	i_ResourcesList                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ResourcesList"}
-	i_RoleArn                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "RoleArn"}
-	i_RunHookPayload                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "RunHookPayload"}
-	iServiceException                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ServiceException"}
-	iServiceQuotaExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ServiceQuotaExceededException"}
-	iSnapshotBuild                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "SnapshotBuild"}
-	i_String                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "String"}
-	i_TaggableResource                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TaggableResource"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TagKey"}
-	i_TagKeyList                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TagKeyList"}
-	i_Tags                                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Tags"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TagValue"}
-	iThrottlingException                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ThrottlingException"}
-	i_TokenParts                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TokenParts"}
-	iTooManyRequestsException              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TooManyRequestsException"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ValidationException"}
-	i_Version                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "Version"}
-	iCreateMicrovmAuthTokenRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmAuthTokenRequest"}
-	iCreateMicrovmAuthTokenResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmAuthTokenResponse"}
-	iCreateMicrovmImageRequest             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmImageRequest"}
-	iCreateMicrovmImageResponse            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmImageResponse"}
-	iCreateMicrovmShellAuthTokenRequest    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmShellAuthTokenRequest"}
-	iCreateMicrovmShellAuthTokenResponse   = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "CreateMicrovmShellAuthTokenResponse"}
-	iDeleteMicrovmImageInput               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "DeleteMicrovmImageInput"}
-	iDeleteMicrovmImageOutput              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "DeleteMicrovmImageOutput"}
-	iDeleteMicrovmImageVersionInput        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "DeleteMicrovmImageVersionInput"}
-	iDeleteMicrovmImageVersionOutput       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "DeleteMicrovmImageVersionOutput"}
-	iGetMicrovmImageBuildInput             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageBuildInput"}
-	iGetMicrovmImageBuildOutput            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageBuildOutput"}
-	iGetMicrovmImageInput                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageInput"}
-	iGetMicrovmImageOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageOutput"}
-	iGetMicrovmImageVersionInput           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageVersionInput"}
-	iGetMicrovmImageVersionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmImageVersionOutput"}
-	iGetMicrovmRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmRequest"}
-	iGetMicrovmResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "GetMicrovmResponse"}
-	iListManagedMicrovmImagesInput         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListManagedMicrovmImagesInput"}
-	iListManagedMicrovmImagesOutput        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListManagedMicrovmImagesOutput"}
-	iListManagedMicrovmImageVersionsInput  = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListManagedMicrovmImageVersionsInput"}
-	iListManagedMicrovmImageVersionsOutput = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListManagedMicrovmImageVersionsOutput"}
-	iListMicrovmImageBuildsInput           = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImageBuildsInput"}
-	iListMicrovmImageBuildsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImageBuildsOutput"}
-	iListMicrovmImagesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImagesRequest"}
-	iListMicrovmImagesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImagesResponse"}
-	iListMicrovmImageVersionsInput         = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImageVersionsInput"}
-	iListMicrovmImageVersionsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmImageVersionsOutput"}
-	iListMicrovmsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmsRequest"}
-	iListMicrovmsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListMicrovmsResponse"}
-	iListTagsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListTagsRequest"}
-	iListTagsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ListTagsResponse"}
-	iResumeMicrovmRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ResumeMicrovmRequest"}
-	iResumeMicrovmResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "ResumeMicrovmResponse"}
-	iRunMicrovmRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "RunMicrovmRequest"}
-	iRunMicrovmResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "RunMicrovmResponse"}
-	iSuspendMicrovmRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "SuspendMicrovmRequest"}
-	iSuspendMicrovmResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "SuspendMicrovmResponse"}
-	iTagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TagResourceRequest"}
-	iTerminateMicrovmRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TerminateMicrovmRequest"}
-	iTerminateMicrovmResponse              = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "TerminateMicrovmResponse"}
-	iUntagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UntagResourceRequest"}
-	iUpdateMicrovmImageRequest             = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UpdateMicrovmImageRequest"}
-	iUpdateMicrovmImageResponse            = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UpdateMicrovmImageResponse"}
-	iUpdateMicrovmImageVersionRequest      = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UpdateMicrovmImageVersionRequest"}
-	iUpdateMicrovmImageVersionResponse     = smithy.ShapeName{Namespace: "com.amazonaws.lambdamicrovms", Name: "UpdateMicrovmImageVersionResponse"}
-	pString                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pTimestamp                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pLong                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eBKG5,
+	emjSy,
+	eLyXR,
+	eWyVb,
+	epC8e,
+	ernHW,
+	eRRe8,
+	eOYVj,
+	eRBR8,
+	efdTr,
+	enc40,
+	eWFOY,
+	e63c6,
+	eNr1Q,
+	eiwym,
+	eBNHD,
+	eIwTc,
+	er4wD,
+	elIYd,
+	eTF9d,
+	efHr6,
+	edZFM,
+	ewyfk,
+	e2QSq,
+	eaVbv,
+	erhKV, eeVOu,
+	eAMbd, eRa3u, eDWcz,
+	eIXGl,
+	eByay,
+	eBNOX, ehIaf, ehxHu, eu3nI, eJOhY,
+	enL28, emIsO,
+	eThpl, ebB2v,
+	e7ctJ, er8WM, eir1J,
+	e2Xjr, eXvVG, eWr8z,
+	eScgR, eV4Rd,
+	erXRE, eXdI4, euFRI, erLQn,
+	eAtUl, eI1bT,
+	eZwEM, ex3xm,
+	ebGPL,
+	ePwnS, ezeuu, eMcVf,
+	eCJrO,
+	ebPFp, e2ATf, ednfk, eJ1zE,
+	eJnNc, eotBL, ehvzK,
+	eQK1x, eHPv8, e6N04, e1v4A,
+	e5gzw,
+	eRXPv, eDdon,
+	ew1MU, eFXmQ, eYgVK,
+	eKsSt, eEUYk, ebwJ7,
+	eBctP,
+	e6tLP, e9THH,
+	e2R4D, eClCh, elUH8,
+	e0EjB,
+	e53g1, eAX40, eqnyq, ePWVq,
+	eB1ew, eKVat,
+	ey6zZ, elxfW, emPcR, eG7cP, eruUp, e1fTq, ebyKV,
+	esWe8, emLF0,
+	eQxlr, eWj2o, e4o6a, eg4kM,
+	enqvs, eZsYt, eqaCp, eyxll, eRAfz, eQaAR, eTDc7, etkuW, eO6Mz,
+	e5iGi,
+	eJzfQ,
+	enfMX, eD94e,
+	eZ2uA, eNzUt, e9N9a, e526z, erJJR, eOTbl, e5qA4, e3O4w, eLr4B, eQRLx,
+	e8va2, eCbIq, etqm3, et91P, eEkcg,
+	e6qrh,
+	eOs7E, eurHT, eqFvg, eVxdS, efWPg, ekD0y, esjOu, eNd7e, e3zZ6, eLkpR,
+	ejMEQ, ezt1x,
+	eJeKY, eKtqo, eKzWL, eLSHJ, e91SC, epZq9, eSsS0,
+	eLrK3, eBxc2, eRRdI, elDCQ, ebHa8, ee1ll, eZJF0, eYvPz,
+	eoGzN, eVjpf, euZQb,
+	eNahp, e4hNP, eSWeV, egb7n, eW2Va, ePHy5, ejhrx, ePqYV, eGapV, e1PAp, e0Y1X, eEvXq, e8hnM, eePaR, e6FC3, edA1j, ewJiD, esyWA, eYu69, eeUZq, ei0aj, eKti2,
+	ehjB7, eFDcF,
+	ehte4, exunj, eJ44Z, eQuoR, eGDOK, eglEX,
+	e47LC, eMdBa,
+	e1dJT, ekISV, eUlWa, eyteV, em04a, eGP12, etrEC,
+	eh5dW,
+	edOX5, eDoe8,
+	egn5x,
+	e6r39,
+	e6b0Q, e2x9A, eTmxy,
+	eKiQg, eO87H, eLT3G, eFU0E,
+	e3j1L,
+	eaY7k, erYpW, eFElH,
+	evunP, ezfzD, eG52Y, eZmpz,
+	elg70, e24RP,
+	eeFQd, e6pZY,
+	eRsV6,
+	eQAVB,
+	efXoh, eCLFn, ehBjm,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	egLGI, ez1XW, eMnY1, ecHBL,
+	eLdlk,
+	eJIb0,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	ed7xZ, ejyNL, evotU,
+	erBxz, ef8rB, eYs1K,
+	eOfYK, eCVAt,
+	eo6Dg,
+	eHPXy, e54PY, eWLZo, eTl03,
+	eIFY8, eKoJL,
+	e7BJd, eH1ra, ec2PR, etMhS, ejUt4, epfPB, eR7uY, ep7za, e5LCz, e6EES, eJeo2, eVN7a, eXD3F, e5MRL, eUVhU, eWJHV, eUgAC,
+	eDPgs, eBAm8, eBZjH, eSz9J, eeO1k, eyZt1, eB8Kg, eDUpq, evxUg, ef3BX, evEtS, eHcIm, e4ASs, eooEg, eeo8R, eQxCQ, eRxDp, ebSRO, eGECh, e4LOo, eRDU2, eXrDq, eSMbg,
+	eLBZc, eoekt, eQeab,
+	eOYAc, e61Xc,
+	ewjwn, eZMSd,
+	eINz9, eFXjd, eguH3,
+	e6AxR, e0DwY, e6j1c,
+	ekrFP, e5BAN, e9R1X, eyoBs,
+	eGOlg, eOO3G, eZAiq, e6gGG,
+	ePKsK, eHQKq, eXgJx, eXSTG, emJmQ, ed10Q, enC3V, ecn2I, eE4Gr, eoybd, eZiYQ,
+	eT8k3, ekrwG,
+	e1XyW, eSMW7, eO3ZY, ebIXs, eeHBM, eSvXb, eNlbE, eQYGE, ewMqi,
+	ejQiY, eS1X7, e4ChM,
+	eBfNW, eHfMl, eUUwF, eT4Ww, eHqeb, eUC7M, eS0iq, eSqP0, ezvqI, eKgrq, e0fFf, eB20O, eZ3W1, euquZ, eSXfR, eqgsn, ePiK7, eiqyo, eSgHk, e6Zn4, edfOp, eu3QS,
+	em29e, eUH4b,
+	euICS, eAc7o, eTGNj, elibA, eylpS, efSm2, eAozK, e4bfI, eobVu, eQyal, eXs5m, ejpix, eUCUX, eDmqy, eSVAR,
+	ekQrN, eeeua, eFJ6b,
+	e6EWl, eMNF5, eYoBU,
+	e347t, eIJOI, eHNjM, e7NXC,
+	e7EtX, e5UnA, e3JH0,
+	e21RB, enTHU, eJ8Y1, eFuvt, e0qlg, eyBEn, eEagq, e1XEB,
+	eGwxz, ekaB3, e64yj,
+	exCwC, ez2t7, e61Ye, eM2TU,
+	ehlJD, eRAgi, eyCjR,
+	esuOX, eN5vQ, ex1Js, edAHL,
+	eapR7, eNPMt, eXnzP,
+	ezJ1n, ezGdl, eC93L, eLR4J, ekRSO,
+	e331p, e7OZV, eGXnP,
+	epODk, eNkSc,
+	exbUj, eAtX6,
+	epax0, eNhk0,
+	ejQ0v,
+	eHcsC, eWXut, efnCA, ejkUl, epKdI, errnK, eBFdd, eX7g7, eddpE, eZAaU, eKfta, eq4Xh,
+	e0xvT, eLaCm, eemQh, eXyMp, e9vpe, eQQZe, eRD6P, eBhn2, e2vdR, eLLtX, eh8ex, epFNO, ekaLw, eABQ8, eCeRL,
+	ekZJ2, eEBZx,
+	eZifU,
+	eHpCO, etGFR, eeLaW,
+	eUdi2, emKKx,
+	eIisv,
+	eHL0K, eg5lT, eK3Vp,
+	ebVcF, eT8X4, e5Pgt, e6Cx1, ePyhw, eBULu, eMNYU, eSbCV, eQxXD, e74qp, e8fNR, e2T1w, ej7sT, ehK9l, eGg1U, emBd9,
+	e7x6k, eHZyW, eaTKq, eyFS2, eNAZX, ehBwV, ex4GL, eSqQK, eoRQc, euRLc, ecl1r, enBg6, e8cBA, eBE3X, e7PBH, eYmny, eEuRX, eK133, exDu6, e94M4, eYUL4, e6pFd,
+	emGfR, eHalM, e3zY8, e5WFS,
+	erWHE, e4mF7, ezKaN, ehhPr, ezIoo, eIGs2, e4F9M, exl9g, eVpzk, eF5Ur, ezBi2, eniFS, erVrN, eGa6r, evfaa, eY7hZ, eU8uK, ePW3n, ePN5D, e8x6m, e5j6E, eMyGc smithy.SchemaExtensions
+
+var iBKG5 = n("CreateMicrovmAuthToken")
+var imjSy = n("CreateMicrovmImage")
+var iLyXR = n("CreateMicrovmShellAuthToken")
+var iWyVb = n("DeleteMicrovmImage")
+var ipC8e = n("DeleteMicrovmImageVersion")
+var irnHW = n("GetMicrovm")
+var iRRe8 = n("GetMicrovmImage")
+var iOYVj = n("GetMicrovmImageBuild")
+var iRBR8 = n("GetMicrovmImageVersion")
+var ifdTr = n("ListManagedMicrovmImages")
+var inc40 = n("ListManagedMicrovmImageVersions")
+var iWFOY = n("ListMicrovmImageBuilds")
+var i63c6 = n("ListMicrovmImages")
+var iNr1Q = n("ListMicrovmImageVersions")
+var iiwym = n("ListMicrovms")
+var iBNHD = n("ListTags")
+var iIwTc = n("ResumeMicrovm")
+var ir4wD = n("RunMicrovm")
+var ilIYd = n("SuspendMicrovm")
+var iTF9d = n("TagResource")
+var ifHr6 = n("TerminateMicrovm")
+var idZFM = n("UntagResource")
+var iwyfk = n("UpdateMicrovmImage")
+var i2QSq = n("UpdateMicrovmImageVersion")
+var iaVbv = n("LambdaMicrovms")
+var irhKV = n("AccessDeniedException")
+var iAMbd = n("Architecture")
+var iIXGl = n("AuthTokenKey")
+var iByay = n("AuthTokenValue")
+var iBNOX = n("BuildState")
+var inL28 = n("Capability")
+var iThpl = n("CapabilityList")
+var i7ctJ = n("Chipset")
+var i2Xjr = n("CloudWatchLogging")
+var iScgR = n("CodeArtifact")
+var irXRE = n("ConflictException")
+var iAtUl = n("CpuConfiguration")
+var iZwEM = n("CpuConfigurationList")
+var ibGPL = n("EnvironmentVariableKey")
+var iPwnS = n("EnvironmentVariableMap")
+var iCJrO = n("EnvironmentVariableValue")
+var ibPFp = n("Hooks")
+var iJnNc = n("HookState")
+var iQK1x = n("IdlePolicy")
+var i5gzw = n("ImageName")
+var iRXPv = n("InsufficientCapacityException")
+var iw1MU = n("InternalServerException")
+var iKsSt = n("InvalidParameterValueException")
+var iBctP = n("KmsKeyIdentifier")
+var i6tLP = n("ListOfPortSpecification")
+var i2R4D = n("Logging")
+var i0EjB = n("LoggingDisabled")
+var i53g1 = n("ManagedMicrovmImageSummary")
+var iB1ew = n("ManagedMicrovmImageSummaryList")
+var iy6zZ = n("ManagedMicrovmImageVersion")
+var isWe8 = n("ManagedMicrovmImageVersionList")
+var iQxlr = n("ManagedMicrovmImageVersionStatus")
+var inqvs = n("MicrovmHooks")
+var i5iGi = n("MicrovmIdentifier")
+var iJzfQ = n("MicrovmImageArn")
+var infMX = n("MicrovmImageBuildSummaries")
+var iZ2uA = n("MicrovmImageBuildSummary")
+var i8va2 = n("MicrovmImageHooks")
+var i6qrh = n("MicrovmImageIdentifier")
+var iOs7E = n("MicrovmImageState")
+var ijMEQ = n("MicrovmImageSummaries")
+var iJeKY = n("MicrovmImageSummary")
+var iLrK3 = n("MicrovmImageVersionState")
+var ioGzN = n("MicrovmImageVersionStatus")
+var iNahp = n("MicrovmImageVersionSummary")
+var ihjB7 = n("MicrovmImageVersionSummaryList")
+var ihte4 = n("MicrovmItem")
+var i47LC = n("MicrovmItemList")
+var i1dJT = n("MicrovmState")
+var ih5dW = n("NetworkConnector")
+var idOX5 = n("NetworkConnectorList")
+var ign5x = n("NonBlankString")
+var i6r39 = n("PortNumber")
+var i6b0Q = n("PortRange")
+var iKiQg = n("PortSpecification")
+var i3j1L = n("PositiveInteger")
+var iaY7k = n("ResourceConflictException")
+var ivunP = n("ResourceNotFoundException")
+var ilg70 = n("Resources")
+var ieFQd = n("ResourcesList")
+var iRsV6 = n("RoleArn")
+var iQAVB = n("RunHookPayload")
+var ifXoh = n("ServiceException")
+var i0a0b = n("ServiceQuotaExceededException")
+var igLGI = n("SnapshotBuild")
+var iLdlk = n("String")
+var iJIb0 = n("TaggableResource")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var id7xZ = n("TokenParts")
+var irBxz = n("TooManyRequestsException")
+var iOfYK = n("ValidationException")
+var io6Dg = n("Version")
+var iHPXy = n("CreateMicrovmAuthTokenRequest")
+var iIFY8 = n("CreateMicrovmAuthTokenResponse")
+var i7BJd = n("CreateMicrovmImageRequest")
+var iDPgs = n("CreateMicrovmImageResponse")
+var iLBZc = n("CreateMicrovmShellAuthTokenRequest")
+var iOYAc = n("CreateMicrovmShellAuthTokenResponse")
+var iwjwn = n("DeleteMicrovmImageInput")
+var iINz9 = n("DeleteMicrovmImageOutput")
+var i6AxR = n("DeleteMicrovmImageVersionInput")
+var ikrFP = n("DeleteMicrovmImageVersionOutput")
+var iGOlg = n("GetMicrovmImageBuildInput")
+var iPKsK = n("GetMicrovmImageBuildOutput")
+var iT8k3 = n("GetMicrovmImageInput")
+var i1XyW = n("GetMicrovmImageOutput")
+var ijQiY = n("GetMicrovmImageVersionInput")
+var iBfNW = n("GetMicrovmImageVersionOutput")
+var im29e = n("GetMicrovmRequest")
+var iuICS = n("GetMicrovmResponse")
+var ikQrN = n("ListManagedMicrovmImagesInput")
+var i6EWl = n("ListManagedMicrovmImagesOutput")
+var i347t = n("ListManagedMicrovmImageVersionsInput")
+var i7EtX = n("ListManagedMicrovmImageVersionsOutput")
+var i21RB = n("ListMicrovmImageBuildsInput")
+var iGwxz = n("ListMicrovmImageBuildsOutput")
+var ixCwC = n("ListMicrovmImagesRequest")
+var ihlJD = n("ListMicrovmImagesResponse")
+var isuOX = n("ListMicrovmImageVersionsInput")
+var iapR7 = n("ListMicrovmImageVersionsOutput")
+var izJ1n = n("ListMicrovmsRequest")
+var i331p = n("ListMicrovmsResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var ipax0 = n("ResumeMicrovmRequest")
+var ijQ0v = n("ResumeMicrovmResponse")
+var iHcsC = n("RunMicrovmRequest")
+var i0xvT = n("RunMicrovmResponse")
+var ikZJ2 = n("SuspendMicrovmRequest")
+var iZifU = n("SuspendMicrovmResponse")
+var iHpCO = n("TagResourceRequest")
+var iUdi2 = n("TerminateMicrovmRequest")
+var iIisv = n("TerminateMicrovmResponse")
+var iHL0K = n("UntagResourceRequest")
+var ibVcF = n("UpdateMicrovmImageRequest")
+var i7x6k = n("UpdateMicrovmImageResponse")
+var imGfR = n("UpdateMicrovmImageVersionRequest")
+var irWHE = n("UpdateMicrovmImageVersionResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-09-09/microvms/{microvmIdentifier}/auth-token",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-09-09/microvm-images",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-09-09/microvms/{microvmIdentifier}/shell-auth-token",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2025-09-09/microvm-images/{imageIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvms/{microvmIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvm-images/{imageIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds/{buildId}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/managed-microvm-images",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/managed-microvm-images/{imageIdentifier}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvm-images",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-09-09/microvms",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2017-03-31/tags/{Resource}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-09-09/microvms/{microvmIdentifier}/resume",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-09-09/microvms",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-09-09/microvms/{microvmIdentifier}/suspend",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2017-03-31/tags/{Resource}",
-	Code: 204}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2025-09-09/microvms/{microvmIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2017-03-31/tags/{Resource}",
-	Code: 204}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2025-09-09/microvm-images/{imageIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds/{buildId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Key"}}, DirectMask: 0x8}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "architecture"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "chipset"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "chipsetGeneration"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nameFilter"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "imageIdentifier"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "imageVersion"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/managed-microvm-images",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/managed-microvm-images/{imageIdentifier}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/microvm-images",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-09-09/microvms",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2017-03-31/tags/{Resource}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-09-09/microvms/{microvmIdentifier}/resume",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-09-09/microvms",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-09-09/microvms/{microvmIdentifier}/suspend",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2017-03-31/tags/{Resource}",
+	Code: 204}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2025-09-09/microvms/{microvmIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2017-03-31/tags/{Resource}",
+	Code: 204}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2025-09-09/microvm-images/{imageIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Key"}}, DirectMask: 0x8}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "architecture"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "chipset"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "chipsetGeneration"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nameFilter"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "imageIdentifier"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "imageVersion"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mArchitecture = smithy.SchemaMembers{List: []*smithy.Schema{&sArchitecture_ARM_64, &sArchitecture_X86_64}}
-var mBuildState = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildState_PENDING, &sBuildState_IN_PROGRESS, &sBuildState_SUCCESSFUL, &sBuildState_FAILED}}
-var mCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sCapability_ALL}}
-var m_CapabilityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityList_member}}
-var mChipset = smithy.SchemaMembers{List: []*smithy.Schema{&sChipset_GRAVITON, &sChipset_INTEL}}
-var mCloudWatchLogging = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLogging_logGroup, &sCloudWatchLogging_logStream}}
-var mCodeArtifact = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeArtifact_uri}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCpuConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCpuConfiguration_architecture}}
-var m_CpuConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CpuConfigurationList_member}}
-var m_EnvironmentVariableMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentVariableMap_key, &s_EnvironmentVariableMap_value}}
-var mHooks = smithy.SchemaMembers{List: []*smithy.Schema{&sHooks_port, &sHooks_microvmHooks, &sHooks_microvmImageHooks}}
-var mHookState = smithy.SchemaMembers{List: []*smithy.Schema{&sHookState_DISABLED, &sHookState_ENABLED}}
-var mIdlePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sIdlePolicy_maxIdleDurationSeconds, &sIdlePolicy_suspendedDurationSeconds, &sIdlePolicy_autoResumeEnabled}}
-var mInsufficientCapacityException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientCapacityException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_Type, &sInvalidParameterValueException_message}}
-var m_ListOfPortSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfPortSpecification_member}}
-var mLogging = smithy.SchemaMembers{List: []*smithy.Schema{&sLogging_disabled, &sLogging_cloudWatch}}
-var mManagedMicrovmImageSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedMicrovmImageSummary_imageArn, &sManagedMicrovmImageSummary_createdAt, &sManagedMicrovmImageSummary_updatedAt}}
-var m_ManagedMicrovmImageSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedMicrovmImageSummaryList_member}}
-var mManagedMicrovmImageVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedMicrovmImageVersion_imageArn, &sManagedMicrovmImageVersion_imageVersion, &sManagedMicrovmImageVersion_status, &sManagedMicrovmImageVersion_supportedCpuConfigurations, &sManagedMicrovmImageVersion_createdAt, &sManagedMicrovmImageVersion_updatedAt}}
-var m_ManagedMicrovmImageVersionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedMicrovmImageVersionList_member}}
-var mManagedMicrovmImageVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedMicrovmImageVersionStatus_AVAILABLE, &sManagedMicrovmImageVersionStatus_DEPRECATED, &sManagedMicrovmImageVersionStatus_RECALLED}}
-var mMicrovmHooks = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmHooks_run, &sMicrovmHooks_runTimeoutInSeconds, &sMicrovmHooks_resume, &sMicrovmHooks_resumeTimeoutInSeconds, &sMicrovmHooks_suspend, &sMicrovmHooks_suspendTimeoutInSeconds, &sMicrovmHooks_terminate, &sMicrovmHooks_terminateTimeoutInSeconds}}
-var m_MicrovmImageBuildSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MicrovmImageBuildSummaries_member}}
-var mMicrovmImageBuildSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageBuildSummary_imageArn, &sMicrovmImageBuildSummary_imageVersion, &sMicrovmImageBuildSummary_buildId, &sMicrovmImageBuildSummary_buildState, &sMicrovmImageBuildSummary_architecture, &sMicrovmImageBuildSummary_chipset, &sMicrovmImageBuildSummary_chipsetGeneration, &sMicrovmImageBuildSummary_stateReason, &sMicrovmImageBuildSummary_createdAt}, Hash: &hMicrovmImageBuildSummary}
-var mMicrovmImageHooks = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageHooks_ready, &sMicrovmImageHooks_readyTimeoutInSeconds, &sMicrovmImageHooks_validate, &sMicrovmImageHooks_validateTimeoutInSeconds}}
-var mMicrovmImageState = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageState_CREATING, &sMicrovmImageState_CREATED, &sMicrovmImageState_CREATE_FAILED, &sMicrovmImageState_UPDATING, &sMicrovmImageState_UPDATED, &sMicrovmImageState_UPDATE_FAILED, &sMicrovmImageState_DELETING, &sMicrovmImageState_DELETE_FAILED, &sMicrovmImageState_DELETED}, Hash: &hMicrovmImageState}
-var m_MicrovmImageSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MicrovmImageSummaries_member}}
-var mMicrovmImageSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageSummary_imageArn, &sMicrovmImageSummary_name, &sMicrovmImageSummary_state, &sMicrovmImageSummary_latestActiveImageVersion, &sMicrovmImageSummary_latestFailedImageVersion, &sMicrovmImageSummary_createdAt}}
-var mMicrovmImageVersionState = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageVersionState_PENDING, &sMicrovmImageVersionState_IN_PROGRESS, &sMicrovmImageVersionState_SUCCESSFUL, &sMicrovmImageVersionState_FAILED, &sMicrovmImageVersionState_DELETING, &sMicrovmImageVersionState_DELETED, &sMicrovmImageVersionState_DELETE_FAILED}}
-var mMicrovmImageVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageVersionStatus_ACTIVE, &sMicrovmImageVersionStatus_INACTIVE}}
-var mMicrovmImageVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmImageVersionSummary_baseImageArn, &sMicrovmImageVersionSummary_baseImageVersion, &sMicrovmImageVersionSummary_buildRoleArn, &sMicrovmImageVersionSummary_description, &sMicrovmImageVersionSummary_codeArtifact, &sMicrovmImageVersionSummary_logging, &sMicrovmImageVersionSummary_egressNetworkConnectors, &sMicrovmImageVersionSummary_cpuConfigurations, &sMicrovmImageVersionSummary_resources, &sMicrovmImageVersionSummary_additionalOsCapabilities, &sMicrovmImageVersionSummary_hooks, &sMicrovmImageVersionSummary_environmentVariables, &sMicrovmImageVersionSummary_kmsKeyIdentifier, &sMicrovmImageVersionSummary_imageArn, &sMicrovmImageVersionSummary_imageVersion, &sMicrovmImageVersionSummary_state, &sMicrovmImageVersionSummary_status, &sMicrovmImageVersionSummary_createdAt, &sMicrovmImageVersionSummary_updatedAt, &sMicrovmImageVersionSummary_stateReason, &sMicrovmImageVersionSummary_tags}, Hash: &hMicrovmImageVersionSummary}
-var m_MicrovmImageVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MicrovmImageVersionSummaryList_member}}
-var mMicrovmItem = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmItem_microvmId, &sMicrovmItem_state, &sMicrovmItem_imageArn, &sMicrovmItem_imageVersion, &sMicrovmItem_startedAt}}
-var m_MicrovmItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MicrovmItemList_member}}
-var mMicrovmState = smithy.SchemaMembers{List: []*smithy.Schema{&sMicrovmState_PENDING, &sMicrovmState_RUNNING, &sMicrovmState_SUSPENDING, &sMicrovmState_SUSPENDED, &sMicrovmState_TERMINATING, &sMicrovmState_TERMINATED}}
-var m_NetworkConnectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkConnectorList_member}}
-var mPortRange = smithy.SchemaMembers{List: []*smithy.Schema{&sPortRange_startPort, &sPortRange_endPort}}
-var mPortSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sPortSpecification_port, &sPortSpecification_range, &sPortSpecification_allPorts}}
-var mResourceConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceConflictException_Type, &sResourceConflictException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceType, &sResourceNotFoundException_resourceId}}
-var mResources = smithy.SchemaMembers{List: []*smithy.Schema{&sResources_minimumMemoryInMiB}}
-var m_ResourcesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourcesList_member}}
-var mServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceException_Type, &sServiceException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSnapshotBuild = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotBuild_memorySnapshotSizeInBytes, &sSnapshotBuild_codeInstallSizeInBytes, &sSnapshotBuild_diskSnapshotSizeInBytes}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var m_TokenParts = smithy.SchemaMembers{List: []*smithy.Schema{&s_TokenParts_key, &s_TokenParts_value}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_Type, &sTooManyRequestsException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateMicrovmAuthTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrovmAuthTokenRequest_microvmIdentifier, &sCreateMicrovmAuthTokenRequest_expirationInMinutes, &sCreateMicrovmAuthTokenRequest_allowedPorts}}
-var mCreateMicrovmAuthTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrovmAuthTokenResponse_authToken}}
-var mCreateMicrovmImageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrovmImageRequest_baseImageArn, &sCreateMicrovmImageRequest_baseImageVersion, &sCreateMicrovmImageRequest_buildRoleArn, &sCreateMicrovmImageRequest_description, &sCreateMicrovmImageRequest_codeArtifact, &sCreateMicrovmImageRequest_logging, &sCreateMicrovmImageRequest_egressNetworkConnectors, &sCreateMicrovmImageRequest_cpuConfigurations, &sCreateMicrovmImageRequest_resources, &sCreateMicrovmImageRequest_additionalOsCapabilities, &sCreateMicrovmImageRequest_hooks, &sCreateMicrovmImageRequest_environmentVariables, &sCreateMicrovmImageRequest_kmsKeyIdentifier, &sCreateMicrovmImageRequest_name, &sCreateMicrovmImageRequest_tags, &sCreateMicrovmImageRequest_clientToken}, Hash: &hCreateMicrovmImageRequest}
-var mCreateMicrovmImageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrovmImageResponse_imageArn, &sCreateMicrovmImageResponse_name, &sCreateMicrovmImageResponse_state, &sCreateMicrovmImageResponse_latestActiveImageVersion, &sCreateMicrovmImageResponse_latestFailedImageVersion, &sCreateMicrovmImageResponse_createdAt, &sCreateMicrovmImageResponse_baseImageArn, &sCreateMicrovmImageResponse_baseImageVersion, &sCreateMicrovmImageResponse_buildRoleArn, &sCreateMicrovmImageResponse_description, &sCreateMicrovmImageResponse_codeArtifact, &sCreateMicrovmImageResponse_logging, &sCreateMicrovmImageResponse_egressNetworkConnectors, &sCreateMicrovmImageResponse_cpuConfigurations, &sCreateMicrovmImageResponse_resources, &sCreateMicrovmImageResponse_additionalOsCapabilities, &sCreateMicrovmImageResponse_hooks, &sCreateMicrovmImageResponse_environmentVariables, &sCreateMicrovmImageResponse_kmsKeyIdentifier, &sCreateMicrovmImageResponse_tags, &sCreateMicrovmImageResponse_updatedAt, &sCreateMicrovmImageResponse_imageVersion}, Hash: &hCreateMicrovmImageResponse}
-var mCreateMicrovmShellAuthTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrovmShellAuthTokenRequest_microvmIdentifier, &sCreateMicrovmShellAuthTokenRequest_expirationInMinutes}}
-var mCreateMicrovmShellAuthTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrovmShellAuthTokenResponse_authToken}}
-var mDeleteMicrovmImageInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMicrovmImageInput_imageIdentifier}}
-var mDeleteMicrovmImageOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMicrovmImageOutput_imageIdentifier, &sDeleteMicrovmImageOutput_state}}
-var mDeleteMicrovmImageVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMicrovmImageVersionInput_imageIdentifier, &sDeleteMicrovmImageVersionInput_imageVersion}}
-var mDeleteMicrovmImageVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMicrovmImageVersionOutput_imageIdentifier, &sDeleteMicrovmImageVersionOutput_imageVersion, &sDeleteMicrovmImageVersionOutput_state}}
-var mGetMicrovmImageBuildInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmImageBuildInput_imageIdentifier, &sGetMicrovmImageBuildInput_imageVersion, &sGetMicrovmImageBuildInput_buildId}}
-var mGetMicrovmImageBuildOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmImageBuildOutput_imageArn, &sGetMicrovmImageBuildOutput_imageVersion, &sGetMicrovmImageBuildOutput_buildId, &sGetMicrovmImageBuildOutput_buildState, &sGetMicrovmImageBuildOutput_architecture, &sGetMicrovmImageBuildOutput_chipset, &sGetMicrovmImageBuildOutput_chipsetGeneration, &sGetMicrovmImageBuildOutput_stateReason, &sGetMicrovmImageBuildOutput_createdAt, &sGetMicrovmImageBuildOutput_snapshotBuild}, Hash: &hGetMicrovmImageBuildOutput}
-var mGetMicrovmImageInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmImageInput_imageIdentifier}}
-var mGetMicrovmImageOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmImageOutput_imageArn, &sGetMicrovmImageOutput_name, &sGetMicrovmImageOutput_state, &sGetMicrovmImageOutput_latestActiveImageVersion, &sGetMicrovmImageOutput_latestFailedImageVersion, &sGetMicrovmImageOutput_createdAt, &sGetMicrovmImageOutput_tags, &sGetMicrovmImageOutput_updatedAt}}
-var mGetMicrovmImageVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmImageVersionInput_imageIdentifier, &sGetMicrovmImageVersionInput_imageVersion}}
-var mGetMicrovmImageVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmImageVersionOutput_baseImageArn, &sGetMicrovmImageVersionOutput_baseImageVersion, &sGetMicrovmImageVersionOutput_buildRoleArn, &sGetMicrovmImageVersionOutput_description, &sGetMicrovmImageVersionOutput_codeArtifact, &sGetMicrovmImageVersionOutput_logging, &sGetMicrovmImageVersionOutput_egressNetworkConnectors, &sGetMicrovmImageVersionOutput_cpuConfigurations, &sGetMicrovmImageVersionOutput_resources, &sGetMicrovmImageVersionOutput_additionalOsCapabilities, &sGetMicrovmImageVersionOutput_hooks, &sGetMicrovmImageVersionOutput_environmentVariables, &sGetMicrovmImageVersionOutput_kmsKeyIdentifier, &sGetMicrovmImageVersionOutput_imageArn, &sGetMicrovmImageVersionOutput_imageVersion, &sGetMicrovmImageVersionOutput_state, &sGetMicrovmImageVersionOutput_status, &sGetMicrovmImageVersionOutput_createdAt, &sGetMicrovmImageVersionOutput_updatedAt, &sGetMicrovmImageVersionOutput_stateReason, &sGetMicrovmImageVersionOutput_tags}, Hash: &hGetMicrovmImageVersionOutput}
-var mGetMicrovmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmRequest_microvmIdentifier}}
-var mGetMicrovmResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMicrovmResponse_microvmId, &sGetMicrovmResponse_state, &sGetMicrovmResponse_endpoint, &sGetMicrovmResponse_imageArn, &sGetMicrovmResponse_imageVersion, &sGetMicrovmResponse_executionRoleArn, &sGetMicrovmResponse_idlePolicy, &sGetMicrovmResponse_maximumDurationInSeconds, &sGetMicrovmResponse_startedAt, &sGetMicrovmResponse_terminatedAt, &sGetMicrovmResponse_stateReason, &sGetMicrovmResponse_kmsKeyIdentifier, &sGetMicrovmResponse_ingressNetworkConnectors, &sGetMicrovmResponse_egressNetworkConnectors}, Hash: &hGetMicrovmResponse}
-var mListManagedMicrovmImagesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedMicrovmImagesInput_maxResults, &sListManagedMicrovmImagesInput_nextToken}}
-var mListManagedMicrovmImagesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedMicrovmImagesOutput_nextToken, &sListManagedMicrovmImagesOutput_items}}
-var mListManagedMicrovmImageVersionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedMicrovmImageVersionsInput_maxResults, &sListManagedMicrovmImageVersionsInput_nextToken, &sListManagedMicrovmImageVersionsInput_imageIdentifier}}
-var mListManagedMicrovmImageVersionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedMicrovmImageVersionsOutput_nextToken, &sListManagedMicrovmImageVersionsOutput_items}}
-var mListMicrovmImageBuildsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmImageBuildsInput_maxResults, &sListMicrovmImageBuildsInput_nextToken, &sListMicrovmImageBuildsInput_imageIdentifier, &sListMicrovmImageBuildsInput_imageVersion, &sListMicrovmImageBuildsInput_architecture, &sListMicrovmImageBuildsInput_chipset, &sListMicrovmImageBuildsInput_chipsetGeneration}}
-var mListMicrovmImageBuildsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmImageBuildsOutput_nextToken, &sListMicrovmImageBuildsOutput_items}}
-var mListMicrovmImagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmImagesRequest_maxResults, &sListMicrovmImagesRequest_nextToken, &sListMicrovmImagesRequest_nameFilter}}
-var mListMicrovmImagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmImagesResponse_nextToken, &sListMicrovmImagesResponse_items}}
-var mListMicrovmImageVersionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmImageVersionsInput_maxResults, &sListMicrovmImageVersionsInput_nextToken, &sListMicrovmImageVersionsInput_imageIdentifier}}
-var mListMicrovmImageVersionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmImageVersionsOutput_nextToken, &sListMicrovmImageVersionsOutput_items}}
-var mListMicrovmsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmsRequest_maxResults, &sListMicrovmsRequest_nextToken, &sListMicrovmsRequest_imageIdentifier, &sListMicrovmsRequest_imageVersion}}
-var mListMicrovmsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrovmsResponse_nextToken, &sListMicrovmsResponse_items}}
-var mListTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsRequest_Resource}}
-var mListTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsResponse_Tags}}
-var mResumeMicrovmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResumeMicrovmRequest_microvmIdentifier}}
-var mRunMicrovmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRunMicrovmRequest_ingressNetworkConnectors, &sRunMicrovmRequest_egressNetworkConnectors, &sRunMicrovmRequest_imageIdentifier, &sRunMicrovmRequest_imageVersion, &sRunMicrovmRequest_executionRoleArn, &sRunMicrovmRequest_idlePolicy, &sRunMicrovmRequest_logging, &sRunMicrovmRequest_kmsKeyIdentifier, &sRunMicrovmRequest_runHookPayload, &sRunMicrovmRequest_maximumDurationInSeconds, &sRunMicrovmRequest_clientToken}, Hash: &hRunMicrovmRequest}
-var mRunMicrovmResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRunMicrovmResponse_microvmId, &sRunMicrovmResponse_state, &sRunMicrovmResponse_endpoint, &sRunMicrovmResponse_imageArn, &sRunMicrovmResponse_imageVersion, &sRunMicrovmResponse_executionRoleArn, &sRunMicrovmResponse_idlePolicy, &sRunMicrovmResponse_maximumDurationInSeconds, &sRunMicrovmResponse_startedAt, &sRunMicrovmResponse_terminatedAt, &sRunMicrovmResponse_stateReason, &sRunMicrovmResponse_kmsKeyIdentifier, &sRunMicrovmResponse_ingressNetworkConnectors, &sRunMicrovmResponse_egressNetworkConnectors}, Hash: &hRunMicrovmResponse}
-var mSuspendMicrovmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSuspendMicrovmRequest_microvmIdentifier}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_Resource, &sTagResourceRequest_Tags}}
-var mTerminateMicrovmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateMicrovmRequest_microvmIdentifier}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_Resource, &sUntagResourceRequest_TagKeys}}
-var mUpdateMicrovmImageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMicrovmImageRequest_baseImageArn, &sUpdateMicrovmImageRequest_baseImageVersion, &sUpdateMicrovmImageRequest_buildRoleArn, &sUpdateMicrovmImageRequest_description, &sUpdateMicrovmImageRequest_codeArtifact, &sUpdateMicrovmImageRequest_logging, &sUpdateMicrovmImageRequest_egressNetworkConnectors, &sUpdateMicrovmImageRequest_cpuConfigurations, &sUpdateMicrovmImageRequest_resources, &sUpdateMicrovmImageRequest_additionalOsCapabilities, &sUpdateMicrovmImageRequest_hooks, &sUpdateMicrovmImageRequest_environmentVariables, &sUpdateMicrovmImageRequest_kmsKeyIdentifier, &sUpdateMicrovmImageRequest_imageIdentifier, &sUpdateMicrovmImageRequest_clientToken}, Hash: &hUpdateMicrovmImageRequest}
-var mUpdateMicrovmImageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMicrovmImageResponse_imageArn, &sUpdateMicrovmImageResponse_name, &sUpdateMicrovmImageResponse_state, &sUpdateMicrovmImageResponse_latestActiveImageVersion, &sUpdateMicrovmImageResponse_latestFailedImageVersion, &sUpdateMicrovmImageResponse_createdAt, &sUpdateMicrovmImageResponse_baseImageArn, &sUpdateMicrovmImageResponse_baseImageVersion, &sUpdateMicrovmImageResponse_buildRoleArn, &sUpdateMicrovmImageResponse_description, &sUpdateMicrovmImageResponse_codeArtifact, &sUpdateMicrovmImageResponse_logging, &sUpdateMicrovmImageResponse_egressNetworkConnectors, &sUpdateMicrovmImageResponse_cpuConfigurations, &sUpdateMicrovmImageResponse_resources, &sUpdateMicrovmImageResponse_additionalOsCapabilities, &sUpdateMicrovmImageResponse_hooks, &sUpdateMicrovmImageResponse_environmentVariables, &sUpdateMicrovmImageResponse_kmsKeyIdentifier, &sUpdateMicrovmImageResponse_updatedAt, &sUpdateMicrovmImageResponse_imageVersion}, Hash: &hUpdateMicrovmImageResponse}
-var mUpdateMicrovmImageVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMicrovmImageVersionRequest_imageIdentifier, &sUpdateMicrovmImageVersionRequest_imageVersion, &sUpdateMicrovmImageVersionRequest_status}}
-var mUpdateMicrovmImageVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMicrovmImageVersionResponse_baseImageArn, &sUpdateMicrovmImageVersionResponse_baseImageVersion, &sUpdateMicrovmImageVersionResponse_buildRoleArn, &sUpdateMicrovmImageVersionResponse_description, &sUpdateMicrovmImageVersionResponse_codeArtifact, &sUpdateMicrovmImageVersionResponse_logging, &sUpdateMicrovmImageVersionResponse_egressNetworkConnectors, &sUpdateMicrovmImageVersionResponse_cpuConfigurations, &sUpdateMicrovmImageVersionResponse_resources, &sUpdateMicrovmImageVersionResponse_additionalOsCapabilities, &sUpdateMicrovmImageVersionResponse_hooks, &sUpdateMicrovmImageVersionResponse_environmentVariables, &sUpdateMicrovmImageVersionResponse_kmsKeyIdentifier, &sUpdateMicrovmImageVersionResponse_imageArn, &sUpdateMicrovmImageVersionResponse_imageVersion, &sUpdateMicrovmImageVersionResponse_state, &sUpdateMicrovmImageVersionResponse_status, &sUpdateMicrovmImageVersionResponse_createdAt, &sUpdateMicrovmImageVersionResponse_updatedAt, &sUpdateMicrovmImageVersionResponse_stateReason, &sUpdateMicrovmImageVersionResponse_tags}, Hash: &hUpdateMicrovmImageVersionResponse}
+var mrhKV = l(&seVOu)
+var mAMbd = l(&sRa3u, &sDWcz)
+var mBNOX = l(&shIaf, &shxHu, &su3nI, &sJOhY)
+var mnL28 = l(&smIsO)
+var mThpl = l(&sbB2v)
+var m7ctJ = l(&sr8WM, &sir1J)
+var m2Xjr = l(&sXvVG, &sWr8z)
+var mScgR = l(&sV4Rd)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mAtUl = l(&sI1bT)
+var mZwEM = l(&sx3xm)
+var mPwnS = l(&szeuu, &sMcVf)
+var mbPFp = l(&s2ATf, &sdnfk, &sJ1zE)
+var mJnNc = l(&sotBL, &shvzK)
+var mQK1x = l(&sHPv8, &s6N04, &s1v4A)
+var mRXPv = l(&sDdon)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mKsSt = l(&sEUYk, &sbwJ7)
+var m6tLP = l(&s9THH)
+var m2R4D = l(&sClCh, &slUH8)
+var m53g1 = l(&sAX40, &sqnyq, &sPWVq)
+var mB1ew = l(&sKVat)
+var my6zZ = l(&slxfW, &smPcR, &sG7cP, &sruUp, &s1fTq, &sbyKV)
+var msWe8 = l(&smLF0)
+var mQxlr = l(&sWj2o, &s4o6a, &sg4kM)
+var mnqvs = l(&sZsYt, &sqaCp, &syxll, &sRAfz, &sQaAR, &sTDc7, &stkuW, &sO6Mz)
+var mnfMX = l(&sD94e)
+var mZ2uA = lh(&hZ2uA, &sNzUt, &s9N9a, &s526z, &srJJR, &sOTbl, &s5qA4, &s3O4w, &sLr4B, &sQRLx)
+var m8va2 = l(&sCbIq, &stqm3, &st91P, &sEkcg)
+var mOs7E = lh(&hOs7E, &surHT, &sqFvg, &sVxdS, &sfWPg, &skD0y, &ssjOu, &sNd7e, &s3zZ6, &sLkpR)
+var mjMEQ = l(&szt1x)
+var mJeKY = l(&sKtqo, &sKzWL, &sLSHJ, &s91SC, &spZq9, &sSsS0)
+var mLrK3 = l(&sBxc2, &sRRdI, &slDCQ, &sbHa8, &se1ll, &sZJF0, &sYvPz)
+var moGzN = l(&sVjpf, &suZQb)
+var mNahp = lh(&hNahp, &s4hNP, &sSWeV, &sgb7n, &sW2Va, &sPHy5, &sjhrx, &sPqYV, &sGapV, &s1PAp, &s0Y1X, &sEvXq, &s8hnM, &sePaR, &s6FC3, &sdA1j, &swJiD, &ssyWA, &sYu69, &seUZq, &si0aj, &sKti2)
+var mhjB7 = l(&sFDcF)
+var mhte4 = l(&sxunj, &sJ44Z, &sQuoR, &sGDOK, &sglEX)
+var m47LC = l(&sMdBa)
+var m1dJT = l(&skISV, &sUlWa, &syteV, &sm04a, &sGP12, &strEC)
+var mdOX5 = l(&sDoe8)
+var m6b0Q = l(&s2x9A, &sTmxy)
+var mKiQg = l(&sO87H, &sLT3G, &sFU0E)
+var maY7k = l(&srYpW, &sFElH)
+var mvunP = l(&szfzD, &sG52Y, &sZmpz)
+var mlg70 = l(&s24RP)
+var meFQd = l(&s6pZY)
+var mfXoh = l(&sCLFn, &shBjm)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mgLGI = l(&sz1XW, &sMnY1, &scHBL)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var md7xZ = l(&sjyNL, &svotU)
+var mrBxz = l(&sf8rB, &sYs1K)
+var mOfYK = l(&sCVAt)
+var mHPXy = l(&s54PY, &sWLZo, &sTl03)
+var mIFY8 = l(&sKoJL)
+var m7BJd = lh(&h7BJd, &sH1ra, &sc2PR, &stMhS, &sjUt4, &spfPB, &sR7uY, &sp7za, &s5LCz, &s6EES, &sJeo2, &sVN7a, &sXD3F, &s5MRL, &sUVhU, &sWJHV, &sUgAC)
+var mDPgs = lh(&hDPgs, &sBAm8, &sBZjH, &sSz9J, &seO1k, &syZt1, &sB8Kg, &sDUpq, &svxUg, &sf3BX, &svEtS, &sHcIm, &s4ASs, &sooEg, &seo8R, &sQxCQ, &sRxDp, &sbSRO, &sGECh, &s4LOo, &sRDU2, &sXrDq, &sSMbg)
+var mLBZc = l(&soekt, &sQeab)
+var mOYAc = l(&s61Xc)
+var mwjwn = l(&sZMSd)
+var mINz9 = l(&sFXjd, &sguH3)
+var m6AxR = l(&s0DwY, &s6j1c)
+var mkrFP = l(&s5BAN, &s9R1X, &syoBs)
+var mGOlg = l(&sOO3G, &sZAiq, &s6gGG)
+var mPKsK = lh(&hPKsK, &sHQKq, &sXgJx, &sXSTG, &smJmQ, &sd10Q, &snC3V, &scn2I, &sE4Gr, &soybd, &sZiYQ)
+var mT8k3 = l(&skrwG)
+var m1XyW = l(&sSMW7, &sO3ZY, &sbIXs, &seHBM, &sSvXb, &sNlbE, &sQYGE, &swMqi)
+var mjQiY = l(&sS1X7, &s4ChM)
+var mBfNW = lh(&hBfNW, &sHfMl, &sUUwF, &sT4Ww, &sHqeb, &sUC7M, &sS0iq, &sSqP0, &szvqI, &sKgrq, &s0fFf, &sB20O, &sZ3W1, &suquZ, &sSXfR, &sqgsn, &sPiK7, &siqyo, &sSgHk, &s6Zn4, &sdfOp, &su3QS)
+var mm29e = l(&sUH4b)
+var muICS = lh(&huICS, &sAc7o, &sTGNj, &slibA, &sylpS, &sfSm2, &sAozK, &s4bfI, &sobVu, &sQyal, &sXs5m, &sjpix, &sUCUX, &sDmqy, &sSVAR)
+var mkQrN = l(&seeua, &sFJ6b)
+var m6EWl = l(&sMNF5, &sYoBU)
+var m347t = l(&sIJOI, &sHNjM, &s7NXC)
+var m7EtX = l(&s5UnA, &s3JH0)
+var m21RB = l(&snTHU, &sJ8Y1, &sFuvt, &s0qlg, &syBEn, &sEagq, &s1XEB)
+var mGwxz = l(&skaB3, &s64yj)
+var mxCwC = l(&sz2t7, &s61Ye, &sM2TU)
+var mhlJD = l(&sRAgi, &syCjR)
+var msuOX = l(&sN5vQ, &sx1Js, &sdAHL)
+var mapR7 = l(&sNPMt, &sXnzP)
+var mzJ1n = l(&szGdl, &sC93L, &sLR4J, &skRSO)
+var m331p = l(&s7OZV, &sGXnP)
+var mpODk = l(&sNkSc)
+var mxbUj = l(&sAtX6)
+var mpax0 = l(&sNhk0)
+var mHcsC = lh(&hHcsC, &sWXut, &sfnCA, &sjkUl, &spKdI, &srrnK, &sBFdd, &sX7g7, &sddpE, &sZAaU, &sKfta, &sq4Xh)
+var m0xvT = lh(&h0xvT, &sLaCm, &semQh, &sXyMp, &s9vpe, &sQQZe, &sRD6P, &sBhn2, &s2vdR, &sLLtX, &sh8ex, &spFNO, &skaLw, &sABQ8, &sCeRL)
+var mkZJ2 = l(&sEBZx)
+var mHpCO = l(&stGFR, &seLaW)
+var mUdi2 = l(&smKKx)
+var mHL0K = l(&sg5lT, &sK3Vp)
+var mbVcF = lh(&hbVcF, &sT8X4, &s5Pgt, &s6Cx1, &sPyhw, &sBULu, &sMNYU, &sSbCV, &sQxXD, &s74qp, &s8fNR, &s2T1w, &sj7sT, &shK9l, &sGg1U, &smBd9)
+var m7x6k = lh(&h7x6k, &sHZyW, &saTKq, &syFS2, &sNAZX, &shBwV, &sx4GL, &sSqQK, &soRQc, &suRLc, &scl1r, &snBg6, &s8cBA, &sBE3X, &s7PBH, &sYmny, &sEuRX, &sK133, &sxDu6, &s94M4, &sYUL4, &s6pFd)
+var mmGfR = l(&sHalM, &s3zY8, &s5WFS)
+var mrWHE = lh(&hrWHE, &s4mF7, &szKaN, &shhPr, &szIoo, &sIGs2, &s4F9M, &sxl9g, &sVpzk, &sF5Ur, &szBi2, &sniFS, &srVrN, &sGa6r, &svfaa, &sY7hZ, &sU8uK, &sPW3n, &sPN5D, &s8x6m, &s5j6E, &sMyGc)
 
-var hMicrovmImageBuildSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hZ2uA = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 8, 0, 0, 0, 0, 5, 6, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0, 0, 9, 0,
 	0, 0, 0, 0, 0, 4, 7, 0,
 }}
-var hMicrovmImageState = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hOs7E = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 7, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 5, 0, 4,
 	0, 0, 0, 1, 0, 2, 6, 0,
 }}
-var hMicrovmImageVersionSummary = smithy.MemberHash{Seed: 45, Slots: []uint16{
+var hNahp = smithy.MemberHash{Seed: 45, Slots: []uint16{
 	0, 0, 0, 19, 13, 18, 0, 0, 0, 0, 0, 1, 21, 0, 0, 4, 0, 0, 20, 17, 7, 0, 0, 0,
 	0, 0, 0, 0, 0, 5, 16, 0, 0, 8, 0, 0, 0, 0, 0, 0, 12, 0, 0, 2, 0, 10, 0, 0,
 	9, 0, 3, 0, 0, 11, 6, 0, 0, 15, 14, 0, 0, 0, 0, 0,
 }}
-var hCreateMicrovmImageRequest = smithy.MemberHash{Seed: 109, Slots: []uint16{
+var h7BJd = smithy.MemberHash{Seed: 109, Slots: []uint16{
 	7, 0, 4, 0, 15, 0, 0, 3, 16, 0, 0, 10, 0, 11, 12, 5, 0, 0, 0, 0, 0, 13, 8, 0,
 	14, 0, 0, 0, 1, 2, 9, 6,
 }}
-var hCreateMicrovmImageResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hDPgs = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	16, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 8, 0, 11, 0, 0, 1, 9, 14, 0, 3, 0,
 	0, 21, 0, 0, 0, 0, 10, 19, 18, 0, 0, 15, 17, 5, 0, 0, 0, 13, 0, 0, 0, 0, 7, 0,
 	0, 0, 4, 0, 0, 0, 22, 0, 0, 12, 0, 20, 0, 0, 0, 0,
 }}
-var hGetMicrovmImageBuildOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hPKsK = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 8, 0, 0, 0, 0, 5, 6, 0, 0, 0, 0, 2, 0, 3, 10, 0, 0, 0, 9, 0,
 	0, 0, 0, 0, 0, 4, 7, 0,
 }}
-var hGetMicrovmImageVersionOutput = smithy.MemberHash{Seed: 45, Slots: []uint16{
+var hBfNW = smithy.MemberHash{Seed: 45, Slots: []uint16{
 	0, 0, 0, 19, 13, 18, 0, 0, 0, 0, 0, 1, 21, 0, 0, 4, 0, 0, 20, 17, 7, 0, 0, 0,
 	0, 0, 0, 0, 0, 5, 16, 0, 0, 8, 0, 0, 0, 0, 0, 0, 12, 0, 0, 2, 0, 10, 0, 0,
 	9, 0, 3, 0, 0, 11, 6, 0, 0, 15, 14, 0, 0, 0, 0, 0,
 }}
-var hGetMicrovmResponse = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var huICS = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	0, 0, 0, 12, 7, 0, 3, 14, 0, 10, 9, 11, 6, 1, 0, 0, 13, 0, 4, 2, 0, 0, 5, 0,
 	0, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hRunMicrovmRequest = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hHcsC = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	6, 0, 0, 1, 0, 0, 10, 0, 11, 0, 0, 0, 0, 0, 7, 0, 0, 0, 3, 9, 4, 0, 0, 2,
 	0, 0, 0, 0, 0, 5, 8, 0,
 }}
-var hRunMicrovmResponse = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var h0xvT = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	0, 0, 0, 12, 7, 0, 3, 14, 0, 10, 9, 11, 6, 1, 0, 0, 13, 0, 4, 2, 0, 0, 5, 0,
 	0, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hUpdateMicrovmImageRequest = smithy.MemberHash{Seed: 109, Slots: []uint16{
+var hbVcF = smithy.MemberHash{Seed: 109, Slots: []uint16{
 	7, 0, 4, 14, 0, 0, 0, 3, 15, 0, 0, 10, 0, 11, 12, 5, 0, 0, 0, 0, 0, 13, 8, 0,
 	0, 0, 0, 0, 1, 2, 9, 6,
 }}
-var hUpdateMicrovmImageResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var h7x6k = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	16, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 8, 0, 11, 0, 0, 1, 9, 14, 0, 3, 0,
 	0, 20, 0, 0, 0, 0, 10, 19, 18, 0, 0, 15, 17, 5, 0, 0, 0, 13, 0, 0, 0, 0, 7, 0,
 	0, 0, 4, 0, 0, 0, 21, 0, 0, 12, 0, 0, 0, 0, 0, 0,
 }}
-var hUpdateMicrovmImageVersionResponse = smithy.MemberHash{Seed: 45, Slots: []uint16{
+var hrWHE = smithy.MemberHash{Seed: 45, Slots: []uint16{
 	0, 0, 0, 19, 13, 18, 0, 0, 0, 0, 0, 1, 21, 0, 0, 4, 0, 0, 20, 17, 7, 0, 0, 0,
 	0, 0, 0, 0, 0, 5, 16, 0, 0, 8, 0, 0, 0, 0, 0, 0, 12, 0, 0, 2, 0, 10, 0, 0,
 	9, 0, 3, 0, 0, 11, 6, 0, 0, 15, 14, 0, 0, 0, 0, 0,
 }}
 
-var sCreateMicrovmAuthToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmAuthToken, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateMicrovmAuthToken})
-var sCreateMicrovmImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmImage, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateMicrovmImage})
-var sCreateMicrovmShellAuthToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmShellAuthToken, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateMicrovmShellAuthToken})
-var sDeleteMicrovmImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrovmImage, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMicrovmImage})
-var sDeleteMicrovmImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrovmImageVersion, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMicrovmImageVersion})
-var sGetMicrovm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovm, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetMicrovm})
-var sGetMicrovmImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImage, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetMicrovmImage})
-var sGetMicrovmImageBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageBuild, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetMicrovmImageBuild})
-var sGetMicrovmImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageVersion, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetMicrovmImageVersion})
-var sListManagedMicrovmImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedMicrovmImages, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListManagedMicrovmImages})
-var sListManagedMicrovmImageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedMicrovmImageVersions, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListManagedMicrovmImageVersions})
-var sListMicrovmImageBuilds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImageBuilds, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListMicrovmImageBuilds})
-var sListMicrovmImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImages, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListMicrovmImages})
-var sListMicrovmImageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImageVersions, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListMicrovmImageVersions})
-var sListMicrovms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovms, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListMicrovms})
-var sListTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTags, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListTags})
-var sResumeMicrovm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeMicrovm, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eResumeMicrovm})
-var sRunMicrovm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRunMicrovm, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eRunMicrovm})
-var sSuspendMicrovm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuspendMicrovm, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eSuspendMicrovm})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateMicrovm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateMicrovm, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eTerminateMicrovm})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateMicrovmImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrovmImage, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMicrovmImage})
-var sUpdateMicrovmImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrovmImageVersion, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMicrovmImageVersion})
-var s_LambdaMicrovms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaMicrovms, Type: smithy.ShapeTypeService, Ext: &e_LambdaMicrovms})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sArchitecture = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchitecture, Members: &mArchitecture, Type: smithy.ShapeTypeEnum, Ext: &eArchitecture})
-var sArchitecture_ARM_64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARM_64", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchitecture_ARM_64})
-var sArchitecture_X86_64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X86_64", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchitecture_X86_64})
-var s_AuthTokenKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthTokenKey, Type: smithy.ShapeTypeString, Ext: &e_AuthTokenKey})
-var s_AuthTokenValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthTokenValue, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_AuthTokenValue})
-var sBuildState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildState, Members: &mBuildState, Type: smithy.ShapeTypeEnum, Ext: &eBuildState})
-var sBuildState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildState_PENDING})
-var sBuildState_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildState_IN_PROGRESS})
-var sBuildState_SUCCESSFUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESSFUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildState_SUCCESSFUL})
-var sBuildState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildState_FAILED})
-var sCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapability, Members: &mCapability, Type: smithy.ShapeTypeEnum, Ext: &eCapability})
-var sCapability_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapability_ALL})
-var s_CapabilityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &e_CapabilityList})
-var s_CapabilityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapability, Members: &mCapability, Type: smithy.ShapeTypeEnum, Ext: &e_CapabilityList_member})
-var sChipset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChipset, Members: &mChipset, Type: smithy.ShapeTypeEnum, Ext: &eChipset})
-var sChipset_GRAVITON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GRAVITON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChipset_GRAVITON})
-var sChipset_INTEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChipset_INTEL})
-var sCloudWatchLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLogging, Members: &mCloudWatchLogging, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLogging})
-var sCloudWatchLogging_logGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroup", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogging_logGroup})
-var sCloudWatchLogging_logStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logStream", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogging_logStream})
-var sCodeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eCodeArtifact})
-var sCodeArtifact_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCodeArtifact_uri})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCpuConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCpuConfiguration, Members: &mCpuConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCpuConfiguration})
-var sCpuConfiguration_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &iArchitecture, Members: &mArchitecture, Type: smithy.ShapeTypeEnum, Ext: &eCpuConfiguration_architecture})
-var s_CpuConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_CpuConfigurationList})
-var s_CpuConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCpuConfiguration, Members: &mCpuConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_CpuConfigurationList_member})
-var s_EnvironmentVariableKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariableKey, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariableKey})
-var s_EnvironmentVariableMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &e_EnvironmentVariableMap})
-var s_EnvironmentVariableMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EnvironmentVariableKey, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariableMap_key})
-var s_EnvironmentVariableMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EnvironmentVariableValue, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariableMap_value})
-var s_EnvironmentVariableValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariableValue, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariableValue})
-var sHooks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eHooks})
-var sHooks_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHooks_port})
-var sHooks_microvmHooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmHooks", ID: &iMicrovmHooks, Members: &mMicrovmHooks, Type: smithy.ShapeTypeStructure, Ext: &eHooks_microvmHooks})
-var sHooks_microvmImageHooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmImageHooks", ID: &iMicrovmImageHooks, Members: &mMicrovmImageHooks, Type: smithy.ShapeTypeStructure, Ext: &eHooks_microvmImageHooks})
-var sHookState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eHookState})
-var sHookState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHookState_DISABLED})
-var sHookState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHookState_ENABLED})
-var sIdlePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdlePolicy, Members: &mIdlePolicy, Type: smithy.ShapeTypeStructure, Ext: &eIdlePolicy})
-var sIdlePolicy_maxIdleDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxIdleDurationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdlePolicy_maxIdleDurationSeconds})
-var sIdlePolicy_suspendedDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suspendedDurationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdlePolicy_suspendedDurationSeconds})
-var sIdlePolicy_autoResumeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoResumeEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eIdlePolicy_autoResumeEnabled})
-var s_ImageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageName, Type: smithy.ShapeTypeString, Ext: &e_ImageName})
-var sInsufficientCapacityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientCapacityException, Members: &mInsufficientCapacityException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientCapacityException})
-var sInsufficientCapacityException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInsufficientCapacityException_message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t29, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_Type})
-var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
-var s_KmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyIdentifier})
-var s_ListOfPortSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfPortSpecification, Members: &m_ListOfPortSpecification, Type: smithy.ShapeTypeList, Ext: &e_ListOfPortSpecification})
-var s_ListOfPortSpecification_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPortSpecification, Members: &mPortSpecification, Type: smithy.ShapeTypeUnion, Ext: &e_ListOfPortSpecification_member})
-var sLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eLogging})
-var sLogging_disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disabled", ID: &iLoggingDisabled, Type: smithy.ShapeTypeStructure, Ext: &eLogging_disabled})
-var sLogging_cloudWatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatch", ID: &iCloudWatchLogging, Members: &mCloudWatchLogging, Type: smithy.ShapeTypeStructure, Ext: &eLogging_cloudWatch})
-var sLoggingDisabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingDisabled, Type: smithy.ShapeTypeStructure, Ext: &eLoggingDisabled})
-var sManagedMicrovmImageSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedMicrovmImageSummary, Members: &mManagedMicrovmImageSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedMicrovmImageSummary})
-var sManagedMicrovmImageSummary_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eManagedMicrovmImageSummary_imageArn})
-var sManagedMicrovmImageSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedMicrovmImageSummary_createdAt})
-var sManagedMicrovmImageSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedMicrovmImageSummary_updatedAt})
-var s_ManagedMicrovmImageSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedMicrovmImageSummaryList, Members: &m_ManagedMicrovmImageSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ManagedMicrovmImageSummaryList})
-var s_ManagedMicrovmImageSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedMicrovmImageSummary, Members: &mManagedMicrovmImageSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedMicrovmImageSummaryList_member})
-var sManagedMicrovmImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedMicrovmImageVersion, Members: &mManagedMicrovmImageVersion, Type: smithy.ShapeTypeStructure, Ext: &eManagedMicrovmImageVersion})
-var sManagedMicrovmImageVersion_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eManagedMicrovmImageVersion_imageArn})
-var sManagedMicrovmImageVersion_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eManagedMicrovmImageVersion_imageVersion})
-var sManagedMicrovmImageVersion_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iManagedMicrovmImageVersionStatus, Members: &mManagedMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedMicrovmImageVersion_status})
-var sManagedMicrovmImageVersion_supportedCpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedCpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eManagedMicrovmImageVersion_supportedCpuConfigurations})
-var sManagedMicrovmImageVersion_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedMicrovmImageVersion_createdAt})
-var sManagedMicrovmImageVersion_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedMicrovmImageVersion_updatedAt})
-var s_ManagedMicrovmImageVersionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedMicrovmImageVersionList, Members: &m_ManagedMicrovmImageVersionList, Type: smithy.ShapeTypeList, Ext: &e_ManagedMicrovmImageVersionList})
-var s_ManagedMicrovmImageVersionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedMicrovmImageVersion, Members: &mManagedMicrovmImageVersion, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedMicrovmImageVersionList_member})
-var sManagedMicrovmImageVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedMicrovmImageVersionStatus, Members: &mManagedMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedMicrovmImageVersionStatus})
-var sManagedMicrovmImageVersionStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedMicrovmImageVersionStatus_AVAILABLE})
-var sManagedMicrovmImageVersionStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedMicrovmImageVersionStatus_DEPRECATED})
-var sManagedMicrovmImageVersionStatus_RECALLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECALLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedMicrovmImageVersionStatus_RECALLED})
-var sMicrovmHooks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmHooks, Members: &mMicrovmHooks, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmHooks})
-var sMicrovmHooks_run = smithy.NewStaticSchema(smithy.StaticSchema{Member: "run", ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmHooks_run})
-var sMicrovmHooks_runTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runTimeoutInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMicrovmHooks_runTimeoutInSeconds})
-var sMicrovmHooks_resume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resume", ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmHooks_resume})
-var sMicrovmHooks_resumeTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resumeTimeoutInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMicrovmHooks_resumeTimeoutInSeconds})
-var sMicrovmHooks_suspend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suspend", ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmHooks_suspend})
-var sMicrovmHooks_suspendTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "suspendTimeoutInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMicrovmHooks_suspendTimeoutInSeconds})
-var sMicrovmHooks_terminate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "terminate", ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmHooks_terminate})
-var sMicrovmHooks_terminateTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "terminateTimeoutInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMicrovmHooks_terminateTimeoutInSeconds})
-var s_MicrovmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MicrovmIdentifier})
-var s_MicrovmImageArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmImageArn, Type: smithy.ShapeTypeString, Ext: &e_MicrovmImageArn})
-var s_MicrovmImageBuildSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmImageBuildSummaries, Members: &m_MicrovmImageBuildSummaries, Type: smithy.ShapeTypeList, Ext: &e_MicrovmImageBuildSummaries})
-var s_MicrovmImageBuildSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMicrovmImageBuildSummary, Members: &mMicrovmImageBuildSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MicrovmImageBuildSummaries_member})
-var sMicrovmImageBuildSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageBuildSummary, Members: &mMicrovmImageBuildSummary, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageBuildSummary})
-var sMicrovmImageBuildSummary_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageBuildSummary_imageArn})
-var sMicrovmImageBuildSummary_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageBuildSummary_imageVersion})
-var sMicrovmImageBuildSummary_buildId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildId", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageBuildSummary_buildId})
-var sMicrovmImageBuildSummary_buildState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildState", ID: &iBuildState, Members: &mBuildState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageBuildSummary_buildState})
-var sMicrovmImageBuildSummary_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &iArchitecture, Members: &mArchitecture, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageBuildSummary_architecture})
-var sMicrovmImageBuildSummary_chipset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chipset", ID: &iChipset, Members: &mChipset, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageBuildSummary_chipset})
-var sMicrovmImageBuildSummary_chipsetGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chipsetGeneration", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageBuildSummary_chipsetGeneration})
-var sMicrovmImageBuildSummary_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageBuildSummary_stateReason})
-var sMicrovmImageBuildSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMicrovmImageBuildSummary_createdAt})
-var sMicrovmImageHooks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageHooks, Members: &mMicrovmImageHooks, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageHooks})
-var sMicrovmImageHooks_ready = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ready", ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageHooks_ready})
-var sMicrovmImageHooks_readyTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readyTimeoutInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMicrovmImageHooks_readyTimeoutInSeconds})
-var sMicrovmImageHooks_validate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validate", ID: &iHookState, Members: &mHookState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageHooks_validate})
-var sMicrovmImageHooks_validateTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validateTimeoutInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMicrovmImageHooks_validateTimeoutInSeconds})
-var s_MicrovmImageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmImageIdentifier, Type: smithy.ShapeTypeString, Ext: &e_MicrovmImageIdentifier})
-var sMicrovmImageState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageState, Members: &mMicrovmImageState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageState})
-var sMicrovmImageState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_CREATING})
-var sMicrovmImageState_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_CREATED})
-var sMicrovmImageState_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_CREATE_FAILED})
-var sMicrovmImageState_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_UPDATING})
-var sMicrovmImageState_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_UPDATED})
-var sMicrovmImageState_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_UPDATE_FAILED})
-var sMicrovmImageState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_DELETING})
-var sMicrovmImageState_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_DELETE_FAILED})
-var sMicrovmImageState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageState_DELETED})
-var s_MicrovmImageSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmImageSummaries, Members: &m_MicrovmImageSummaries, Type: smithy.ShapeTypeList, Ext: &e_MicrovmImageSummaries})
-var s_MicrovmImageSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMicrovmImageSummary, Members: &mMicrovmImageSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MicrovmImageSummaries_member})
-var sMicrovmImageSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageSummary, Members: &mMicrovmImageSummary, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageSummary})
-var sMicrovmImageSummary_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageSummary_imageArn})
-var sMicrovmImageSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ImageName, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageSummary_name})
-var sMicrovmImageSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageState, Members: &mMicrovmImageState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageSummary_state})
-var sMicrovmImageSummary_latestActiveImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestActiveImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageSummary_latestActiveImageVersion})
-var sMicrovmImageSummary_latestFailedImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestFailedImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageSummary_latestFailedImageVersion})
-var sMicrovmImageSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMicrovmImageSummary_createdAt})
-var sMicrovmImageVersionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageVersionState, Members: &mMicrovmImageVersionState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageVersionState})
-var sMicrovmImageVersionState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_PENDING})
-var sMicrovmImageVersionState_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_IN_PROGRESS})
-var sMicrovmImageVersionState_SUCCESSFUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESSFUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_SUCCESSFUL})
-var sMicrovmImageVersionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_FAILED})
-var sMicrovmImageVersionState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_DELETING})
-var sMicrovmImageVersionState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_DELETED})
-var sMicrovmImageVersionState_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionState_DELETE_FAILED})
-var sMicrovmImageVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageVersionStatus, Members: &mMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageVersionStatus})
-var sMicrovmImageVersionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionStatus_ACTIVE})
-var sMicrovmImageVersionStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionStatus_INACTIVE})
-var sMicrovmImageVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmImageVersionSummary, Members: &mMicrovmImageVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionSummary})
-var sMicrovmImageVersionSummary_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_baseImageArn})
-var sMicrovmImageVersionSummary_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_baseImageVersion})
-var sMicrovmImageVersionSummary_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_buildRoleArn})
-var sMicrovmImageVersionSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_description})
-var sMicrovmImageVersionSummary_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eMicrovmImageVersionSummary_codeArtifact})
-var sMicrovmImageVersionSummary_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eMicrovmImageVersionSummary_logging})
-var sMicrovmImageVersionSummary_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eMicrovmImageVersionSummary_egressNetworkConnectors})
-var sMicrovmImageVersionSummary_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eMicrovmImageVersionSummary_cpuConfigurations})
-var sMicrovmImageVersionSummary_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eMicrovmImageVersionSummary_resources})
-var sMicrovmImageVersionSummary_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eMicrovmImageVersionSummary_additionalOsCapabilities})
-var sMicrovmImageVersionSummary_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmImageVersionSummary_hooks})
-var sMicrovmImageVersionSummary_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eMicrovmImageVersionSummary_environmentVariables})
-var sMicrovmImageVersionSummary_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_kmsKeyIdentifier})
-var sMicrovmImageVersionSummary_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_imageArn})
-var sMicrovmImageVersionSummary_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_imageVersion})
-var sMicrovmImageVersionSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageVersionState, Members: &mMicrovmImageVersionState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageVersionSummary_state})
-var sMicrovmImageVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iMicrovmImageVersionStatus, Members: &mMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmImageVersionSummary_status})
-var sMicrovmImageVersionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMicrovmImageVersionSummary_createdAt})
-var sMicrovmImageVersionSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMicrovmImageVersionSummary_updatedAt})
-var sMicrovmImageVersionSummary_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMicrovmImageVersionSummary_stateReason})
-var sMicrovmImageVersionSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eMicrovmImageVersionSummary_tags})
-var s_MicrovmImageVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmImageVersionSummaryList, Members: &m_MicrovmImageVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MicrovmImageVersionSummaryList})
-var s_MicrovmImageVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMicrovmImageVersionSummary, Members: &mMicrovmImageVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MicrovmImageVersionSummaryList_member})
-var sMicrovmItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmItem, Members: &mMicrovmItem, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmItem})
-var sMicrovmItem_microvmId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmId", ID: &i_MicrovmIdentifier, Type: smithy.ShapeTypeString, Ext: &eMicrovmItem_microvmId})
-var sMicrovmItem_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmState, Members: &mMicrovmState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmItem_state})
-var sMicrovmItem_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_MicrovmImageArn, Type: smithy.ShapeTypeString, Ext: &eMicrovmItem_imageArn})
-var sMicrovmItem_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eMicrovmItem_imageVersion})
-var sMicrovmItem_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMicrovmItem_startedAt})
-var s_MicrovmItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MicrovmItemList, Members: &m_MicrovmItemList, Type: smithy.ShapeTypeList, Ext: &e_MicrovmItemList})
-var s_MicrovmItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMicrovmItem, Members: &mMicrovmItem, Type: smithy.ShapeTypeStructure, Ext: &e_MicrovmItemList_member})
-var sMicrovmState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMicrovmState, Members: &mMicrovmState, Type: smithy.ShapeTypeEnum, Ext: &eMicrovmState})
-var sMicrovmState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmState_PENDING})
-var sMicrovmState_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmState_RUNNING})
-var sMicrovmState_SUSPENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmState_SUSPENDING})
-var sMicrovmState_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmState_SUSPENDED})
-var sMicrovmState_TERMINATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmState_TERMINATING})
-var sMicrovmState_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMicrovmState_TERMINATED})
-var s_NetworkConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnector, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnector})
-var s_NetworkConnectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &e_NetworkConnectorList})
-var s_NetworkConnectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NetworkConnector, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorList_member})
-var s_NonBlankString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &e_NonBlankString})
-var s_PortNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortNumber, Type: smithy.ShapeTypeInteger, Ext: &e_PortNumber})
-var sPortRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortRange, Members: &mPortRange, Type: smithy.ShapeTypeStructure, Ext: &ePortRange})
-var sPortRange_startPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startPort", ID: &i_PortNumber, Type: smithy.ShapeTypeInteger, Ext: &ePortRange_startPort})
-var sPortRange_endPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endPort", ID: &i_PortNumber, Type: smithy.ShapeTypeInteger, Ext: &ePortRange_endPort})
-var sPortSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortSpecification, Members: &mPortSpecification, Type: smithy.ShapeTypeUnion, Ext: &ePortSpecification})
-var sPortSpecification_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_PortNumber, Type: smithy.ShapeTypeInteger, Ext: &ePortSpecification_port})
-var sPortSpecification_range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "range", ID: &iPortRange, Members: &mPortRange, Type: smithy.ShapeTypeStructure, Ext: &ePortSpecification_range})
-var sPortSpecification_allPorts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allPorts", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePortSpecification_allPorts})
-var s_PositiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &e_PositiveInteger})
-var sResourceConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceConflictException, Members: &mResourceConflictException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceConflictException})
-var sResourceConflictException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceConflictException_Type})
-var sResourceConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceConflictException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResources, Members: &mResources, Type: smithy.ShapeTypeStructure, Ext: &eResources})
-var sResources_minimumMemoryInMiB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumMemoryInMiB", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResources_minimumMemoryInMiB})
-var s_ResourcesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &e_ResourcesList})
-var s_ResourcesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResources, Members: &mResources, Type: smithy.ShapeTypeStructure, Ext: &e_ResourcesList_member})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_RunHookPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RunHookPayload, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_RunHookPayload})
-var sServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceException, Members: &mServiceException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eServiceException})
-var sServiceException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceException_Type})
-var sServiceException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceException_message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sSnapshotBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotBuild, Members: &mSnapshotBuild, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotBuild})
-var sSnapshotBuild_memorySnapshotSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memorySnapshotSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSnapshotBuild_memorySnapshotSizeInBytes})
-var sSnapshotBuild_codeInstallSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeInstallSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSnapshotBuild_codeInstallSizeInBytes})
-var sSnapshotBuild_diskSnapshotSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diskSnapshotSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSnapshotBuild_diskSnapshotSizeInBytes})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TaggableResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResource, Type: smithy.ShapeTypeString, Ext: &e_TaggableResource})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t29, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_TokenParts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenParts, Members: &m_TokenParts, Type: smithy.ShapeTypeMap, Ext: &e_TokenParts})
-var s_TokenParts_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AuthTokenKey, Type: smithy.ShapeTypeString, Ext: &e_TokenParts_key})
-var s_TokenParts_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AuthTokenValue, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &e_TokenParts_value})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Type})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var sCreateMicrovmAuthTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmAuthTokenRequest, Members: &mCreateMicrovmAuthTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmAuthTokenRequest})
-var sCreateMicrovmAuthTokenRequest_microvmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmIdentifier", ID: &i_MicrovmIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmAuthTokenRequest_microvmIdentifier})
-var sCreateMicrovmAuthTokenRequest_expirationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationInMinutes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateMicrovmAuthTokenRequest_expirationInMinutes})
-var sCreateMicrovmAuthTokenRequest_allowedPorts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedPorts", ID: &i_ListOfPortSpecification, Members: &m_ListOfPortSpecification, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmAuthTokenRequest_allowedPorts})
-var sCreateMicrovmAuthTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmAuthTokenResponse, Members: &mCreateMicrovmAuthTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmAuthTokenResponse})
-var sCreateMicrovmAuthTokenResponse_authToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authToken", ID: &i_TokenParts, Members: &m_TokenParts, Type: smithy.ShapeTypeMap, Ext: &eCreateMicrovmAuthTokenResponse_authToken})
-var sCreateMicrovmImageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmImageRequest, Members: &mCreateMicrovmImageRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmImageRequest})
-var sCreateMicrovmImageRequest_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_baseImageArn})
-var sCreateMicrovmImageRequest_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_baseImageVersion})
-var sCreateMicrovmImageRequest_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_buildRoleArn})
-var sCreateMicrovmImageRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_description})
-var sCreateMicrovmImageRequest_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eCreateMicrovmImageRequest_codeArtifact})
-var sCreateMicrovmImageRequest_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eCreateMicrovmImageRequest_logging})
-var sCreateMicrovmImageRequest_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageRequest_egressNetworkConnectors})
-var sCreateMicrovmImageRequest_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageRequest_cpuConfigurations})
-var sCreateMicrovmImageRequest_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageRequest_resources})
-var sCreateMicrovmImageRequest_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageRequest_additionalOsCapabilities})
-var sCreateMicrovmImageRequest_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmImageRequest_hooks})
-var sCreateMicrovmImageRequest_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMicrovmImageRequest_environmentVariables})
-var sCreateMicrovmImageRequest_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_kmsKeyIdentifier})
-var sCreateMicrovmImageRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ImageName, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_name})
-var sCreateMicrovmImageRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateMicrovmImageRequest_tags})
-var sCreateMicrovmImageRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageRequest_clientToken})
-var sCreateMicrovmImageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmImageResponse, Members: &mCreateMicrovmImageResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmImageResponse})
-var sCreateMicrovmImageResponse_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_imageArn})
-var sCreateMicrovmImageResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ImageName, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_name})
-var sCreateMicrovmImageResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageState, Members: &mMicrovmImageState, Type: smithy.ShapeTypeEnum, Ext: &eCreateMicrovmImageResponse_state})
-var sCreateMicrovmImageResponse_latestActiveImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestActiveImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_latestActiveImageVersion})
-var sCreateMicrovmImageResponse_latestFailedImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestFailedImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_latestFailedImageVersion})
-var sCreateMicrovmImageResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMicrovmImageResponse_createdAt})
-var sCreateMicrovmImageResponse_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_baseImageArn})
-var sCreateMicrovmImageResponse_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_baseImageVersion})
-var sCreateMicrovmImageResponse_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_buildRoleArn})
-var sCreateMicrovmImageResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_description})
-var sCreateMicrovmImageResponse_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eCreateMicrovmImageResponse_codeArtifact})
-var sCreateMicrovmImageResponse_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eCreateMicrovmImageResponse_logging})
-var sCreateMicrovmImageResponse_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageResponse_egressNetworkConnectors})
-var sCreateMicrovmImageResponse_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageResponse_cpuConfigurations})
-var sCreateMicrovmImageResponse_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageResponse_resources})
-var sCreateMicrovmImageResponse_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eCreateMicrovmImageResponse_additionalOsCapabilities})
-var sCreateMicrovmImageResponse_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmImageResponse_hooks})
-var sCreateMicrovmImageResponse_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMicrovmImageResponse_environmentVariables})
-var sCreateMicrovmImageResponse_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_kmsKeyIdentifier})
-var sCreateMicrovmImageResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateMicrovmImageResponse_tags})
-var sCreateMicrovmImageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMicrovmImageResponse_updatedAt})
-var sCreateMicrovmImageResponse_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmImageResponse_imageVersion})
-var sCreateMicrovmShellAuthTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmShellAuthTokenRequest, Members: &mCreateMicrovmShellAuthTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmShellAuthTokenRequest})
-var sCreateMicrovmShellAuthTokenRequest_microvmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmIdentifier", ID: &i_MicrovmIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateMicrovmShellAuthTokenRequest_microvmIdentifier})
-var sCreateMicrovmShellAuthTokenRequest_expirationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationInMinutes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateMicrovmShellAuthTokenRequest_expirationInMinutes})
-var sCreateMicrovmShellAuthTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrovmShellAuthTokenResponse, Members: &mCreateMicrovmShellAuthTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrovmShellAuthTokenResponse})
-var sCreateMicrovmShellAuthTokenResponse_authToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authToken", ID: &i_TokenParts, Members: &m_TokenParts, Type: smithy.ShapeTypeMap, Ext: &eCreateMicrovmShellAuthTokenResponse_authToken})
-var sDeleteMicrovmImageInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrovmImageInput, Members: &mDeleteMicrovmImageInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrovmImageInput})
-var sDeleteMicrovmImageInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrovmImageInput_imageIdentifier})
-var sDeleteMicrovmImageOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrovmImageOutput, Members: &mDeleteMicrovmImageOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrovmImageOutput})
-var sDeleteMicrovmImageOutput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrovmImageOutput_imageIdentifier})
-var sDeleteMicrovmImageOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageState, Members: &mMicrovmImageState, Type: smithy.ShapeTypeEnum, Ext: &eDeleteMicrovmImageOutput_state})
-var sDeleteMicrovmImageVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrovmImageVersionInput, Members: &mDeleteMicrovmImageVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrovmImageVersionInput})
-var sDeleteMicrovmImageVersionInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrovmImageVersionInput_imageIdentifier})
-var sDeleteMicrovmImageVersionInput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrovmImageVersionInput_imageVersion})
-var sDeleteMicrovmImageVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrovmImageVersionOutput, Members: &mDeleteMicrovmImageVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrovmImageVersionOutput})
-var sDeleteMicrovmImageVersionOutput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrovmImageVersionOutput_imageIdentifier})
-var sDeleteMicrovmImageVersionOutput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrovmImageVersionOutput_imageVersion})
-var sDeleteMicrovmImageVersionOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageVersionState, Members: &mMicrovmImageVersionState, Type: smithy.ShapeTypeEnum, Ext: &eDeleteMicrovmImageVersionOutput_state})
-var sGetMicrovmImageBuildInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageBuildInput, Members: &mGetMicrovmImageBuildInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageBuildInput})
-var sGetMicrovmImageBuildInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildInput_imageIdentifier})
-var sGetMicrovmImageBuildInput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildInput_imageVersion})
-var sGetMicrovmImageBuildInput_buildId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildId", ID: &i_NonBlankString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildInput_buildId})
-var sGetMicrovmImageBuildOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageBuildOutput, Members: &mGetMicrovmImageBuildOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageBuildOutput})
-var sGetMicrovmImageBuildOutput_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildOutput_imageArn})
-var sGetMicrovmImageBuildOutput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildOutput_imageVersion})
-var sGetMicrovmImageBuildOutput_buildId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildId", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildOutput_buildId})
-var sGetMicrovmImageBuildOutput_buildState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildState", ID: &iBuildState, Members: &mBuildState, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmImageBuildOutput_buildState})
-var sGetMicrovmImageBuildOutput_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &iArchitecture, Members: &mArchitecture, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmImageBuildOutput_architecture})
-var sGetMicrovmImageBuildOutput_chipset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chipset", ID: &iChipset, Members: &mChipset, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmImageBuildOutput_chipset})
-var sGetMicrovmImageBuildOutput_chipsetGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chipsetGeneration", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildOutput_chipsetGeneration})
-var sGetMicrovmImageBuildOutput_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageBuildOutput_stateReason})
-var sGetMicrovmImageBuildOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmImageBuildOutput_createdAt})
-var sGetMicrovmImageBuildOutput_snapshotBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotBuild", ID: &iSnapshotBuild, Members: &mSnapshotBuild, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageBuildOutput_snapshotBuild})
-var sGetMicrovmImageInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageInput, Members: &mGetMicrovmImageInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageInput})
-var sGetMicrovmImageInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageInput_imageIdentifier})
-var sGetMicrovmImageOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageOutput, Members: &mGetMicrovmImageOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageOutput})
-var sGetMicrovmImageOutput_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageOutput_imageArn})
-var sGetMicrovmImageOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ImageName, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageOutput_name})
-var sGetMicrovmImageOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageState, Members: &mMicrovmImageState, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmImageOutput_state})
-var sGetMicrovmImageOutput_latestActiveImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestActiveImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageOutput_latestActiveImageVersion})
-var sGetMicrovmImageOutput_latestFailedImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestFailedImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageOutput_latestFailedImageVersion})
-var sGetMicrovmImageOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmImageOutput_createdAt})
-var sGetMicrovmImageOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetMicrovmImageOutput_tags})
-var sGetMicrovmImageOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmImageOutput_updatedAt})
-var sGetMicrovmImageVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageVersionInput, Members: &mGetMicrovmImageVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageVersionInput})
-var sGetMicrovmImageVersionInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionInput_imageIdentifier})
-var sGetMicrovmImageVersionInput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionInput_imageVersion})
-var sGetMicrovmImageVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmImageVersionOutput, Members: &mGetMicrovmImageVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageVersionOutput})
-var sGetMicrovmImageVersionOutput_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_baseImageArn})
-var sGetMicrovmImageVersionOutput_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_baseImageVersion})
-var sGetMicrovmImageVersionOutput_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_buildRoleArn})
-var sGetMicrovmImageVersionOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_description})
-var sGetMicrovmImageVersionOutput_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eGetMicrovmImageVersionOutput_codeArtifact})
-var sGetMicrovmImageVersionOutput_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eGetMicrovmImageVersionOutput_logging})
-var sGetMicrovmImageVersionOutput_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eGetMicrovmImageVersionOutput_egressNetworkConnectors})
-var sGetMicrovmImageVersionOutput_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetMicrovmImageVersionOutput_cpuConfigurations})
-var sGetMicrovmImageVersionOutput_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eGetMicrovmImageVersionOutput_resources})
-var sGetMicrovmImageVersionOutput_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eGetMicrovmImageVersionOutput_additionalOsCapabilities})
-var sGetMicrovmImageVersionOutput_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmImageVersionOutput_hooks})
-var sGetMicrovmImageVersionOutput_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eGetMicrovmImageVersionOutput_environmentVariables})
-var sGetMicrovmImageVersionOutput_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_kmsKeyIdentifier})
-var sGetMicrovmImageVersionOutput_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_imageArn})
-var sGetMicrovmImageVersionOutput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_imageVersion})
-var sGetMicrovmImageVersionOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageVersionState, Members: &mMicrovmImageVersionState, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmImageVersionOutput_state})
-var sGetMicrovmImageVersionOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iMicrovmImageVersionStatus, Members: &mMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmImageVersionOutput_status})
-var sGetMicrovmImageVersionOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmImageVersionOutput_createdAt})
-var sGetMicrovmImageVersionOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmImageVersionOutput_updatedAt})
-var sGetMicrovmImageVersionOutput_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmImageVersionOutput_stateReason})
-var sGetMicrovmImageVersionOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetMicrovmImageVersionOutput_tags})
-var sGetMicrovmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmRequest, Members: &mGetMicrovmRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmRequest})
-var sGetMicrovmRequest_microvmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmIdentifier", ID: &i_MicrovmIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmRequest_microvmIdentifier})
-var sGetMicrovmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrovmResponse, Members: &mGetMicrovmResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmResponse})
-var sGetMicrovmResponse_microvmId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmId", ID: &i_MicrovmIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_microvmId})
-var sGetMicrovmResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmState, Members: &mMicrovmState, Type: smithy.ShapeTypeEnum, Ext: &eGetMicrovmResponse_state})
-var sGetMicrovmResponse_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_endpoint})
-var sGetMicrovmResponse_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_MicrovmImageArn, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_imageArn})
-var sGetMicrovmResponse_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_imageVersion})
-var sGetMicrovmResponse_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_executionRoleArn})
-var sGetMicrovmResponse_idlePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idlePolicy", ID: &iIdlePolicy, Members: &mIdlePolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetMicrovmResponse_idlePolicy})
-var sGetMicrovmResponse_maximumDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumDurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetMicrovmResponse_maximumDurationInSeconds})
-var sGetMicrovmResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmResponse_startedAt})
-var sGetMicrovmResponse_terminatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "terminatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMicrovmResponse_terminatedAt})
-var sGetMicrovmResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_stateReason})
-var sGetMicrovmResponse_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMicrovmResponse_kmsKeyIdentifier})
-var sGetMicrovmResponse_ingressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eGetMicrovmResponse_ingressNetworkConnectors})
-var sGetMicrovmResponse_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eGetMicrovmResponse_egressNetworkConnectors})
-var sListManagedMicrovmImagesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedMicrovmImagesInput, Members: &mListManagedMicrovmImagesInput, Type: smithy.ShapeTypeStructure, Ext: &eListManagedMicrovmImagesInput})
-var sListManagedMicrovmImagesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListManagedMicrovmImagesInput_maxResults})
-var sListManagedMicrovmImagesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eListManagedMicrovmImagesInput_nextToken})
-var sListManagedMicrovmImagesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedMicrovmImagesOutput, Members: &mListManagedMicrovmImagesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListManagedMicrovmImagesOutput})
-var sListManagedMicrovmImagesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListManagedMicrovmImagesOutput_nextToken})
-var sListManagedMicrovmImagesOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ManagedMicrovmImageSummaryList, Members: &m_ManagedMicrovmImageSummaryList, Type: smithy.ShapeTypeList, Ext: &eListManagedMicrovmImagesOutput_items})
-var sListManagedMicrovmImageVersionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedMicrovmImageVersionsInput, Members: &mListManagedMicrovmImageVersionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListManagedMicrovmImageVersionsInput})
-var sListManagedMicrovmImageVersionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListManagedMicrovmImageVersionsInput_maxResults})
-var sListManagedMicrovmImageVersionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eListManagedMicrovmImageVersionsInput_nextToken})
-var sListManagedMicrovmImageVersionsInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListManagedMicrovmImageVersionsInput_imageIdentifier})
-var sListManagedMicrovmImageVersionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedMicrovmImageVersionsOutput, Members: &mListManagedMicrovmImageVersionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListManagedMicrovmImageVersionsOutput})
-var sListManagedMicrovmImageVersionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListManagedMicrovmImageVersionsOutput_nextToken})
-var sListManagedMicrovmImageVersionsOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ManagedMicrovmImageVersionList, Members: &m_ManagedMicrovmImageVersionList, Type: smithy.ShapeTypeList, Ext: &eListManagedMicrovmImageVersionsOutput_items})
-var sListMicrovmImageBuildsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImageBuildsInput, Members: &mListMicrovmImageBuildsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmImageBuildsInput})
-var sListMicrovmImageBuildsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListMicrovmImageBuildsInput_maxResults})
-var sListMicrovmImageBuildsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageBuildsInput_nextToken})
-var sListMicrovmImageBuildsInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageBuildsInput_imageIdentifier})
-var sListMicrovmImageBuildsInput_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageBuildsInput_imageVersion})
-var sListMicrovmImageBuildsInput_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &iArchitecture, Members: &mArchitecture, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &eListMicrovmImageBuildsInput_architecture})
-var sListMicrovmImageBuildsInput_chipset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chipset", ID: &iChipset, Members: &mChipset, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eListMicrovmImageBuildsInput_chipset})
-var sListMicrovmImageBuildsInput_chipsetGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chipsetGeneration", ID: &i_NonBlankString, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageBuildsInput_chipsetGeneration})
-var sListMicrovmImageBuildsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImageBuildsOutput, Members: &mListMicrovmImageBuildsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmImageBuildsOutput})
-var sListMicrovmImageBuildsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageBuildsOutput_nextToken})
-var sListMicrovmImageBuildsOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_MicrovmImageBuildSummaries, Members: &m_MicrovmImageBuildSummaries, Type: smithy.ShapeTypeList, Ext: &eListMicrovmImageBuildsOutput_items})
-var sListMicrovmImagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImagesRequest, Members: &mListMicrovmImagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmImagesRequest})
-var sListMicrovmImagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListMicrovmImagesRequest_maxResults})
-var sListMicrovmImagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImagesRequest_nextToken})
-var sListMicrovmImagesRequest_nameFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameFilter", ID: &i_NonBlankString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImagesRequest_nameFilter})
-var sListMicrovmImagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImagesResponse, Members: &mListMicrovmImagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmImagesResponse})
-var sListMicrovmImagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImagesResponse_nextToken})
-var sListMicrovmImagesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_MicrovmImageSummaries, Members: &m_MicrovmImageSummaries, Type: smithy.ShapeTypeList, Ext: &eListMicrovmImagesResponse_items})
-var sListMicrovmImageVersionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImageVersionsInput, Members: &mListMicrovmImageVersionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmImageVersionsInput})
-var sListMicrovmImageVersionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListMicrovmImageVersionsInput_maxResults})
-var sListMicrovmImageVersionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageVersionsInput_nextToken})
-var sListMicrovmImageVersionsInput_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageVersionsInput_imageIdentifier})
-var sListMicrovmImageVersionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmImageVersionsOutput, Members: &mListMicrovmImageVersionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmImageVersionsOutput})
-var sListMicrovmImageVersionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListMicrovmImageVersionsOutput_nextToken})
-var sListMicrovmImageVersionsOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_MicrovmImageVersionSummaryList, Members: &m_MicrovmImageVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListMicrovmImageVersionsOutput_items})
-var sListMicrovmsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmsRequest, Members: &mListMicrovmsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmsRequest})
-var sListMicrovmsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListMicrovmsRequest_maxResults})
-var sListMicrovmsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eListMicrovmsRequest_nextToken})
-var sListMicrovmsRequest_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListMicrovmsRequest_imageIdentifier})
-var sListMicrovmsRequest_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListMicrovmsRequest_imageVersion})
-var sListMicrovmsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrovmsResponse, Members: &mListMicrovmsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMicrovmsResponse})
-var sListMicrovmsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListMicrovmsResponse_nextToken})
-var sListMicrovmsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_MicrovmItemList, Members: &m_MicrovmItemList, Type: smithy.ShapeTypeList, Ext: &eListMicrovmsResponse_items})
-var sListTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsRequest, Members: &mListTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsRequest})
-var sListTagsRequest_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_TaggableResource, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_Resource})
-var sListTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsResponse, Members: &mListTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsResponse})
-var sListTagsResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsResponse_Tags})
-var sResumeMicrovmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeMicrovmRequest, Members: &mResumeMicrovmRequest, Type: smithy.ShapeTypeStructure, Ext: &eResumeMicrovmRequest})
-var sResumeMicrovmRequest_microvmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmIdentifier", ID: &i_MicrovmIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eResumeMicrovmRequest_microvmIdentifier})
-var sResumeMicrovmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeMicrovmResponse, Type: smithy.ShapeTypeStructure, Ext: &eResumeMicrovmResponse})
-var sRunMicrovmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRunMicrovmRequest, Members: &mRunMicrovmRequest, Type: smithy.ShapeTypeStructure, Ext: &eRunMicrovmRequest})
-var sRunMicrovmRequest_ingressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eRunMicrovmRequest_ingressNetworkConnectors})
-var sRunMicrovmRequest_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eRunMicrovmRequest_egressNetworkConnectors})
-var sRunMicrovmRequest_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmRequest_imageIdentifier})
-var sRunMicrovmRequest_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmRequest_imageVersion})
-var sRunMicrovmRequest_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmRequest_executionRoleArn})
-var sRunMicrovmRequest_idlePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idlePolicy", ID: &iIdlePolicy, Members: &mIdlePolicy, Type: smithy.ShapeTypeStructure, Ext: &eRunMicrovmRequest_idlePolicy})
-var sRunMicrovmRequest_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eRunMicrovmRequest_logging})
-var sRunMicrovmRequest_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmRequest_kmsKeyIdentifier})
-var sRunMicrovmRequest_runHookPayload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runHookPayload", ID: &i_RunHookPayload, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmRequest_runHookPayload})
-var sRunMicrovmRequest_maximumDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumDurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRunMicrovmRequest_maximumDurationInSeconds})
-var sRunMicrovmRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmRequest_clientToken})
-var sRunMicrovmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRunMicrovmResponse, Members: &mRunMicrovmResponse, Type: smithy.ShapeTypeStructure, Ext: &eRunMicrovmResponse})
-var sRunMicrovmResponse_microvmId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmId", ID: &i_MicrovmIdentifier, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_microvmId})
-var sRunMicrovmResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmState, Members: &mMicrovmState, Type: smithy.ShapeTypeEnum, Ext: &eRunMicrovmResponse_state})
-var sRunMicrovmResponse_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_endpoint})
-var sRunMicrovmResponse_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_MicrovmImageArn, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_imageArn})
-var sRunMicrovmResponse_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_imageVersion})
-var sRunMicrovmResponse_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_executionRoleArn})
-var sRunMicrovmResponse_idlePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idlePolicy", ID: &iIdlePolicy, Members: &mIdlePolicy, Type: smithy.ShapeTypeStructure, Ext: &eRunMicrovmResponse_idlePolicy})
-var sRunMicrovmResponse_maximumDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumDurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRunMicrovmResponse_maximumDurationInSeconds})
-var sRunMicrovmResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRunMicrovmResponse_startedAt})
-var sRunMicrovmResponse_terminatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "terminatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRunMicrovmResponse_terminatedAt})
-var sRunMicrovmResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_stateReason})
-var sRunMicrovmResponse_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eRunMicrovmResponse_kmsKeyIdentifier})
-var sRunMicrovmResponse_ingressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eRunMicrovmResponse_ingressNetworkConnectors})
-var sRunMicrovmResponse_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eRunMicrovmResponse_egressNetworkConnectors})
-var sSuspendMicrovmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuspendMicrovmRequest, Members: &mSuspendMicrovmRequest, Type: smithy.ShapeTypeStructure, Ext: &eSuspendMicrovmRequest})
-var sSuspendMicrovmRequest_microvmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmIdentifier", ID: &i_MicrovmIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eSuspendMicrovmRequest_microvmIdentifier})
-var sSuspendMicrovmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuspendMicrovmResponse, Type: smithy.ShapeTypeStructure, Ext: &eSuspendMicrovmResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_TaggableResource, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_Resource})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTerminateMicrovmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateMicrovmRequest, Members: &mTerminateMicrovmRequest, Type: smithy.ShapeTypeStructure, Ext: &eTerminateMicrovmRequest})
-var sTerminateMicrovmRequest_microvmIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "microvmIdentifier", ID: &i_MicrovmIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eTerminateMicrovmRequest_microvmIdentifier})
-var sTerminateMicrovmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateMicrovmResponse, Type: smithy.ShapeTypeStructure, Ext: &eTerminateMicrovmResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_TaggableResource, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_Resource})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t44, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateMicrovmImageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrovmImageRequest, Members: &mUpdateMicrovmImageRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageRequest})
-var sUpdateMicrovmImageRequest_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_baseImageArn})
-var sUpdateMicrovmImageRequest_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_baseImageVersion})
-var sUpdateMicrovmImageRequest_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_buildRoleArn})
-var sUpdateMicrovmImageRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_description})
-var sUpdateMicrovmImageRequest_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eUpdateMicrovmImageRequest_codeArtifact})
-var sUpdateMicrovmImageRequest_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eUpdateMicrovmImageRequest_logging})
-var sUpdateMicrovmImageRequest_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageRequest_egressNetworkConnectors})
-var sUpdateMicrovmImageRequest_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageRequest_cpuConfigurations})
-var sUpdateMicrovmImageRequest_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageRequest_resources})
-var sUpdateMicrovmImageRequest_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageRequest_additionalOsCapabilities})
-var sUpdateMicrovmImageRequest_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageRequest_hooks})
-var sUpdateMicrovmImageRequest_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateMicrovmImageRequest_environmentVariables})
-var sUpdateMicrovmImageRequest_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_kmsKeyIdentifier})
-var sUpdateMicrovmImageRequest_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_imageIdentifier})
-var sUpdateMicrovmImageRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageRequest_clientToken})
-var sUpdateMicrovmImageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrovmImageResponse, Members: &mUpdateMicrovmImageResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageResponse})
-var sUpdateMicrovmImageResponse_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_imageArn})
-var sUpdateMicrovmImageResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ImageName, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_name})
-var sUpdateMicrovmImageResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageState, Members: &mMicrovmImageState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMicrovmImageResponse_state})
-var sUpdateMicrovmImageResponse_latestActiveImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestActiveImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_latestActiveImageVersion})
-var sUpdateMicrovmImageResponse_latestFailedImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestFailedImageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_latestFailedImageVersion})
-var sUpdateMicrovmImageResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMicrovmImageResponse_createdAt})
-var sUpdateMicrovmImageResponse_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_baseImageArn})
-var sUpdateMicrovmImageResponse_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_baseImageVersion})
-var sUpdateMicrovmImageResponse_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_buildRoleArn})
-var sUpdateMicrovmImageResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_description})
-var sUpdateMicrovmImageResponse_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eUpdateMicrovmImageResponse_codeArtifact})
-var sUpdateMicrovmImageResponse_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eUpdateMicrovmImageResponse_logging})
-var sUpdateMicrovmImageResponse_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageResponse_egressNetworkConnectors})
-var sUpdateMicrovmImageResponse_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageResponse_cpuConfigurations})
-var sUpdateMicrovmImageResponse_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageResponse_resources})
-var sUpdateMicrovmImageResponse_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageResponse_additionalOsCapabilities})
-var sUpdateMicrovmImageResponse_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageResponse_hooks})
-var sUpdateMicrovmImageResponse_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateMicrovmImageResponse_environmentVariables})
-var sUpdateMicrovmImageResponse_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_kmsKeyIdentifier})
-var sUpdateMicrovmImageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMicrovmImageResponse_updatedAt})
-var sUpdateMicrovmImageResponse_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageResponse_imageVersion})
-var sUpdateMicrovmImageVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrovmImageVersionRequest, Members: &mUpdateMicrovmImageVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageVersionRequest})
-var sUpdateMicrovmImageVersionRequest_imageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIdentifier", ID: &i_MicrovmImageIdentifier, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionRequest_imageIdentifier})
-var sUpdateMicrovmImageVersionRequest_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionRequest_imageVersion})
-var sUpdateMicrovmImageVersionRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iMicrovmImageVersionStatus, Members: &mMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMicrovmImageVersionRequest_status})
-var sUpdateMicrovmImageVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrovmImageVersionResponse, Members: &mUpdateMicrovmImageVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageVersionResponse})
-var sUpdateMicrovmImageVersionResponse_baseImageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_baseImageArn})
-var sUpdateMicrovmImageVersionResponse_baseImageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseImageVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_baseImageVersion})
-var sUpdateMicrovmImageVersionResponse_buildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_buildRoleArn})
-var sUpdateMicrovmImageVersionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_description})
-var sUpdateMicrovmImageVersionResponse_codeArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeArtifact", ID: &iCodeArtifact, Members: &mCodeArtifact, Type: smithy.ShapeTypeUnion, Ext: &eUpdateMicrovmImageVersionResponse_codeArtifact})
-var sUpdateMicrovmImageVersionResponse_logging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logging", ID: &iLogging, Members: &mLogging, Type: smithy.ShapeTypeUnion, Ext: &eUpdateMicrovmImageVersionResponse_logging})
-var sUpdateMicrovmImageVersionResponse_egressNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egressNetworkConnectors", ID: &i_NetworkConnectorList, Members: &m_NetworkConnectorList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageVersionResponse_egressNetworkConnectors})
-var sUpdateMicrovmImageVersionResponse_cpuConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpuConfigurations", ID: &i_CpuConfigurationList, Members: &m_CpuConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageVersionResponse_cpuConfigurations})
-var sUpdateMicrovmImageVersionResponse_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourcesList, Members: &m_ResourcesList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageVersionResponse_resources})
-var sUpdateMicrovmImageVersionResponse_additionalOsCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalOsCapabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eUpdateMicrovmImageVersionResponse_additionalOsCapabilities})
-var sUpdateMicrovmImageVersionResponse_hooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hooks", ID: &iHooks, Members: &mHooks, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMicrovmImageVersionResponse_hooks})
-var sUpdateMicrovmImageVersionResponse_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariableMap, Members: &m_EnvironmentVariableMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateMicrovmImageVersionResponse_environmentVariables})
-var sUpdateMicrovmImageVersionResponse_kmsKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyIdentifier", ID: &i_KmsKeyIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_kmsKeyIdentifier})
-var sUpdateMicrovmImageVersionResponse_imageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageArn", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_imageArn})
-var sUpdateMicrovmImageVersionResponse_imageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_imageVersion})
-var sUpdateMicrovmImageVersionResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMicrovmImageVersionState, Members: &mMicrovmImageVersionState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMicrovmImageVersionResponse_state})
-var sUpdateMicrovmImageVersionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iMicrovmImageVersionStatus, Members: &mMicrovmImageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMicrovmImageVersionResponse_status})
-var sUpdateMicrovmImageVersionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMicrovmImageVersionResponse_createdAt})
-var sUpdateMicrovmImageVersionResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMicrovmImageVersionResponse_updatedAt})
-var sUpdateMicrovmImageVersionResponse_stateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMicrovmImageVersionResponse_stateReason})
-var sUpdateMicrovmImageVersionResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eUpdateMicrovmImageVersionResponse_tags})
-
-var CreateMicrovmAuthToken = &sCreateMicrovmAuthToken
-
-var CreateMicrovmImage = &sCreateMicrovmImage
-
-var CreateMicrovmShellAuthToken = &sCreateMicrovmShellAuthToken
-
-var DeleteMicrovmImage = &sDeleteMicrovmImage
-
-var DeleteMicrovmImageVersion = &sDeleteMicrovmImageVersion
-
-var GetMicrovm = &sGetMicrovm
-
-var GetMicrovmImage = &sGetMicrovmImage
-
-var GetMicrovmImageBuild = &sGetMicrovmImageBuild
-
-var GetMicrovmImageVersion = &sGetMicrovmImageVersion
-
-var ListManagedMicrovmImages = &sListManagedMicrovmImages
-
-var ListManagedMicrovmImageVersions = &sListManagedMicrovmImageVersions
-
-var ListMicrovmImageBuilds = &sListMicrovmImageBuilds
-
-var ListMicrovmImages = &sListMicrovmImages
-
-var ListMicrovmImageVersions = &sListMicrovmImageVersions
-
-var ListMicrovms = &sListMicrovms
-
-var ListTags = &sListTags
-
-var ResumeMicrovm = &sResumeMicrovm
-
-var RunMicrovm = &sRunMicrovm
-
-var SuspendMicrovm = &sSuspendMicrovm
-
-var TagResource = &sTagResource
-
-var TerminateMicrovm = &sTerminateMicrovm
-
-var UntagResource = &sUntagResource
-
-var UpdateMicrovmImage = &sUpdateMicrovmImage
-
-var UpdateMicrovmImageVersion = &sUpdateMicrovmImageVersion
-
-var _LambdaMicrovms = &s_LambdaMicrovms
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var Architecture = &sArchitecture
-var Architecture_ARM_64 = &sArchitecture_ARM_64
-var Architecture_X86_64 = &sArchitecture_X86_64
-
-var _AuthTokenKey = &s_AuthTokenKey
-
-var _AuthTokenValue = &s_AuthTokenValue
-
-var BuildState = &sBuildState
-var BuildState_PENDING = &sBuildState_PENDING
-var BuildState_IN_PROGRESS = &sBuildState_IN_PROGRESS
-var BuildState_SUCCESSFUL = &sBuildState_SUCCESSFUL
-var BuildState_FAILED = &sBuildState_FAILED
-
-var Capability = &sCapability
-var Capability_ALL = &sCapability_ALL
-
-var _CapabilityList = &s_CapabilityList
-var _CapabilityList_member = &s_CapabilityList_member
-
-var Chipset = &sChipset
-var Chipset_GRAVITON = &sChipset_GRAVITON
-var Chipset_INTEL = &sChipset_INTEL
-
-var CloudWatchLogging = &sCloudWatchLogging
-var CloudWatchLogging_logGroup = &sCloudWatchLogging_logGroup
-var CloudWatchLogging_logStream = &sCloudWatchLogging_logStream
-
-var CodeArtifact = &sCodeArtifact
-var CodeArtifact_uri = &sCodeArtifact_uri
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var CpuConfiguration = &sCpuConfiguration
-var CpuConfiguration_architecture = &sCpuConfiguration_architecture
-
-var _CpuConfigurationList = &s_CpuConfigurationList
-var _CpuConfigurationList_member = &s_CpuConfigurationList_member
-
-var _EnvironmentVariableKey = &s_EnvironmentVariableKey
-
-var _EnvironmentVariableMap = &s_EnvironmentVariableMap
-var _EnvironmentVariableMap_key = &s_EnvironmentVariableMap_key
-var _EnvironmentVariableMap_value = &s_EnvironmentVariableMap_value
-
-var _EnvironmentVariableValue = &s_EnvironmentVariableValue
-
-var Hooks = &sHooks
-var Hooks_port = &sHooks_port
-var Hooks_microvmHooks = &sHooks_microvmHooks
-var Hooks_microvmImageHooks = &sHooks_microvmImageHooks
-
-var HookState = &sHookState
-var HookState_DISABLED = &sHookState_DISABLED
-var HookState_ENABLED = &sHookState_ENABLED
-
-var IdlePolicy = &sIdlePolicy
-var IdlePolicy_maxIdleDurationSeconds = &sIdlePolicy_maxIdleDurationSeconds
-var IdlePolicy_suspendedDurationSeconds = &sIdlePolicy_suspendedDurationSeconds
-var IdlePolicy_autoResumeEnabled = &sIdlePolicy_autoResumeEnabled
-
-var _ImageName = &s_ImageName
-
-var InsufficientCapacityException = &sInsufficientCapacityException
-var InsufficientCapacityException_message = &sInsufficientCapacityException_message
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_Type = &sInvalidParameterValueException_Type
-var InvalidParameterValueException_message = &sInvalidParameterValueException_message
-
-var _KmsKeyIdentifier = &s_KmsKeyIdentifier
-
-var _ListOfPortSpecification = &s_ListOfPortSpecification
-var _ListOfPortSpecification_member = &s_ListOfPortSpecification_member
-
-var Logging = &sLogging
-var Logging_disabled = &sLogging_disabled
-var Logging_cloudWatch = &sLogging_cloudWatch
-
-var LoggingDisabled = &sLoggingDisabled
-
-var ManagedMicrovmImageSummary = &sManagedMicrovmImageSummary
-var ManagedMicrovmImageSummary_imageArn = &sManagedMicrovmImageSummary_imageArn
-var ManagedMicrovmImageSummary_createdAt = &sManagedMicrovmImageSummary_createdAt
-var ManagedMicrovmImageSummary_updatedAt = &sManagedMicrovmImageSummary_updatedAt
-
-var _ManagedMicrovmImageSummaryList = &s_ManagedMicrovmImageSummaryList
-var _ManagedMicrovmImageSummaryList_member = &s_ManagedMicrovmImageSummaryList_member
-
-var ManagedMicrovmImageVersion = &sManagedMicrovmImageVersion
-var ManagedMicrovmImageVersion_imageArn = &sManagedMicrovmImageVersion_imageArn
-var ManagedMicrovmImageVersion_imageVersion = &sManagedMicrovmImageVersion_imageVersion
-var ManagedMicrovmImageVersion_status = &sManagedMicrovmImageVersion_status
-var ManagedMicrovmImageVersion_supportedCpuConfigurations = &sManagedMicrovmImageVersion_supportedCpuConfigurations
-var ManagedMicrovmImageVersion_createdAt = &sManagedMicrovmImageVersion_createdAt
-var ManagedMicrovmImageVersion_updatedAt = &sManagedMicrovmImageVersion_updatedAt
-
-var _ManagedMicrovmImageVersionList = &s_ManagedMicrovmImageVersionList
-var _ManagedMicrovmImageVersionList_member = &s_ManagedMicrovmImageVersionList_member
-
-var ManagedMicrovmImageVersionStatus = &sManagedMicrovmImageVersionStatus
-var ManagedMicrovmImageVersionStatus_AVAILABLE = &sManagedMicrovmImageVersionStatus_AVAILABLE
-var ManagedMicrovmImageVersionStatus_DEPRECATED = &sManagedMicrovmImageVersionStatus_DEPRECATED
-var ManagedMicrovmImageVersionStatus_RECALLED = &sManagedMicrovmImageVersionStatus_RECALLED
-
-var MicrovmHooks = &sMicrovmHooks
-var MicrovmHooks_run = &sMicrovmHooks_run
-var MicrovmHooks_runTimeoutInSeconds = &sMicrovmHooks_runTimeoutInSeconds
-var MicrovmHooks_resume = &sMicrovmHooks_resume
-var MicrovmHooks_resumeTimeoutInSeconds = &sMicrovmHooks_resumeTimeoutInSeconds
-var MicrovmHooks_suspend = &sMicrovmHooks_suspend
-var MicrovmHooks_suspendTimeoutInSeconds = &sMicrovmHooks_suspendTimeoutInSeconds
-var MicrovmHooks_terminate = &sMicrovmHooks_terminate
-var MicrovmHooks_terminateTimeoutInSeconds = &sMicrovmHooks_terminateTimeoutInSeconds
-
-var _MicrovmIdentifier = &s_MicrovmIdentifier
-
-var _MicrovmImageArn = &s_MicrovmImageArn
-
-var _MicrovmImageBuildSummaries = &s_MicrovmImageBuildSummaries
-var _MicrovmImageBuildSummaries_member = &s_MicrovmImageBuildSummaries_member
-
-var MicrovmImageBuildSummary = &sMicrovmImageBuildSummary
-var MicrovmImageBuildSummary_imageArn = &sMicrovmImageBuildSummary_imageArn
-var MicrovmImageBuildSummary_imageVersion = &sMicrovmImageBuildSummary_imageVersion
-var MicrovmImageBuildSummary_buildId = &sMicrovmImageBuildSummary_buildId
-var MicrovmImageBuildSummary_buildState = &sMicrovmImageBuildSummary_buildState
-var MicrovmImageBuildSummary_architecture = &sMicrovmImageBuildSummary_architecture
-var MicrovmImageBuildSummary_chipset = &sMicrovmImageBuildSummary_chipset
-var MicrovmImageBuildSummary_chipsetGeneration = &sMicrovmImageBuildSummary_chipsetGeneration
-var MicrovmImageBuildSummary_stateReason = &sMicrovmImageBuildSummary_stateReason
-var MicrovmImageBuildSummary_createdAt = &sMicrovmImageBuildSummary_createdAt
-
-var MicrovmImageHooks = &sMicrovmImageHooks
-var MicrovmImageHooks_ready = &sMicrovmImageHooks_ready
-var MicrovmImageHooks_readyTimeoutInSeconds = &sMicrovmImageHooks_readyTimeoutInSeconds
-var MicrovmImageHooks_validate = &sMicrovmImageHooks_validate
-var MicrovmImageHooks_validateTimeoutInSeconds = &sMicrovmImageHooks_validateTimeoutInSeconds
-
-var _MicrovmImageIdentifier = &s_MicrovmImageIdentifier
-
-var MicrovmImageState = &sMicrovmImageState
-var MicrovmImageState_CREATING = &sMicrovmImageState_CREATING
-var MicrovmImageState_CREATED = &sMicrovmImageState_CREATED
-var MicrovmImageState_CREATE_FAILED = &sMicrovmImageState_CREATE_FAILED
-var MicrovmImageState_UPDATING = &sMicrovmImageState_UPDATING
-var MicrovmImageState_UPDATED = &sMicrovmImageState_UPDATED
-var MicrovmImageState_UPDATE_FAILED = &sMicrovmImageState_UPDATE_FAILED
-var MicrovmImageState_DELETING = &sMicrovmImageState_DELETING
-var MicrovmImageState_DELETE_FAILED = &sMicrovmImageState_DELETE_FAILED
-var MicrovmImageState_DELETED = &sMicrovmImageState_DELETED
-
-var _MicrovmImageSummaries = &s_MicrovmImageSummaries
-var _MicrovmImageSummaries_member = &s_MicrovmImageSummaries_member
-
-var MicrovmImageSummary = &sMicrovmImageSummary
-var MicrovmImageSummary_imageArn = &sMicrovmImageSummary_imageArn
-var MicrovmImageSummary_name = &sMicrovmImageSummary_name
-var MicrovmImageSummary_state = &sMicrovmImageSummary_state
-var MicrovmImageSummary_latestActiveImageVersion = &sMicrovmImageSummary_latestActiveImageVersion
-var MicrovmImageSummary_latestFailedImageVersion = &sMicrovmImageSummary_latestFailedImageVersion
-var MicrovmImageSummary_createdAt = &sMicrovmImageSummary_createdAt
-
-var MicrovmImageVersionState = &sMicrovmImageVersionState
-var MicrovmImageVersionState_PENDING = &sMicrovmImageVersionState_PENDING
-var MicrovmImageVersionState_IN_PROGRESS = &sMicrovmImageVersionState_IN_PROGRESS
-var MicrovmImageVersionState_SUCCESSFUL = &sMicrovmImageVersionState_SUCCESSFUL
-var MicrovmImageVersionState_FAILED = &sMicrovmImageVersionState_FAILED
-var MicrovmImageVersionState_DELETING = &sMicrovmImageVersionState_DELETING
-var MicrovmImageVersionState_DELETED = &sMicrovmImageVersionState_DELETED
-var MicrovmImageVersionState_DELETE_FAILED = &sMicrovmImageVersionState_DELETE_FAILED
-
-var MicrovmImageVersionStatus = &sMicrovmImageVersionStatus
-var MicrovmImageVersionStatus_ACTIVE = &sMicrovmImageVersionStatus_ACTIVE
-var MicrovmImageVersionStatus_INACTIVE = &sMicrovmImageVersionStatus_INACTIVE
-
-var MicrovmImageVersionSummary = &sMicrovmImageVersionSummary
-var MicrovmImageVersionSummary_baseImageArn = &sMicrovmImageVersionSummary_baseImageArn
-var MicrovmImageVersionSummary_baseImageVersion = &sMicrovmImageVersionSummary_baseImageVersion
-var MicrovmImageVersionSummary_buildRoleArn = &sMicrovmImageVersionSummary_buildRoleArn
-var MicrovmImageVersionSummary_description = &sMicrovmImageVersionSummary_description
-var MicrovmImageVersionSummary_codeArtifact = &sMicrovmImageVersionSummary_codeArtifact
-var MicrovmImageVersionSummary_logging = &sMicrovmImageVersionSummary_logging
-var MicrovmImageVersionSummary_egressNetworkConnectors = &sMicrovmImageVersionSummary_egressNetworkConnectors
-var MicrovmImageVersionSummary_cpuConfigurations = &sMicrovmImageVersionSummary_cpuConfigurations
-var MicrovmImageVersionSummary_resources = &sMicrovmImageVersionSummary_resources
-var MicrovmImageVersionSummary_additionalOsCapabilities = &sMicrovmImageVersionSummary_additionalOsCapabilities
-var MicrovmImageVersionSummary_hooks = &sMicrovmImageVersionSummary_hooks
-var MicrovmImageVersionSummary_environmentVariables = &sMicrovmImageVersionSummary_environmentVariables
-var MicrovmImageVersionSummary_kmsKeyIdentifier = &sMicrovmImageVersionSummary_kmsKeyIdentifier
-var MicrovmImageVersionSummary_imageArn = &sMicrovmImageVersionSummary_imageArn
-var MicrovmImageVersionSummary_imageVersion = &sMicrovmImageVersionSummary_imageVersion
-var MicrovmImageVersionSummary_state = &sMicrovmImageVersionSummary_state
-var MicrovmImageVersionSummary_status = &sMicrovmImageVersionSummary_status
-var MicrovmImageVersionSummary_createdAt = &sMicrovmImageVersionSummary_createdAt
-var MicrovmImageVersionSummary_updatedAt = &sMicrovmImageVersionSummary_updatedAt
-var MicrovmImageVersionSummary_stateReason = &sMicrovmImageVersionSummary_stateReason
-var MicrovmImageVersionSummary_tags = &sMicrovmImageVersionSummary_tags
-
-var _MicrovmImageVersionSummaryList = &s_MicrovmImageVersionSummaryList
-var _MicrovmImageVersionSummaryList_member = &s_MicrovmImageVersionSummaryList_member
-
-var MicrovmItem = &sMicrovmItem
-var MicrovmItem_microvmId = &sMicrovmItem_microvmId
-var MicrovmItem_state = &sMicrovmItem_state
-var MicrovmItem_imageArn = &sMicrovmItem_imageArn
-var MicrovmItem_imageVersion = &sMicrovmItem_imageVersion
-var MicrovmItem_startedAt = &sMicrovmItem_startedAt
-
-var _MicrovmItemList = &s_MicrovmItemList
-var _MicrovmItemList_member = &s_MicrovmItemList_member
-
-var MicrovmState = &sMicrovmState
-var MicrovmState_PENDING = &sMicrovmState_PENDING
-var MicrovmState_RUNNING = &sMicrovmState_RUNNING
-var MicrovmState_SUSPENDING = &sMicrovmState_SUSPENDING
-var MicrovmState_SUSPENDED = &sMicrovmState_SUSPENDED
-var MicrovmState_TERMINATING = &sMicrovmState_TERMINATING
-var MicrovmState_TERMINATED = &sMicrovmState_TERMINATED
-
-var _NetworkConnector = &s_NetworkConnector
-
-var _NetworkConnectorList = &s_NetworkConnectorList
-var _NetworkConnectorList_member = &s_NetworkConnectorList_member
-
-var _NonBlankString = &s_NonBlankString
-
-var _PortNumber = &s_PortNumber
-
-var PortRange = &sPortRange
-var PortRange_startPort = &sPortRange_startPort
-var PortRange_endPort = &sPortRange_endPort
-
-var PortSpecification = &sPortSpecification
-var PortSpecification_port = &sPortSpecification_port
-var PortSpecification_range = &sPortSpecification_range
-var PortSpecification_allPorts = &sPortSpecification_allPorts
-
-var _PositiveInteger = &s_PositiveInteger
-
-var ResourceConflictException = &sResourceConflictException
-var ResourceConflictException_Type = &sResourceConflictException_Type
-var ResourceConflictException_message = &sResourceConflictException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-
-var Resources = &sResources
-var Resources_minimumMemoryInMiB = &sResources_minimumMemoryInMiB
-
-var _ResourcesList = &s_ResourcesList
-var _ResourcesList_member = &s_ResourcesList_member
-
-var _RoleArn = &s_RoleArn
-
-var _RunHookPayload = &s_RunHookPayload
-
-var ServiceException = &sServiceException
-var ServiceException_Type = &sServiceException_Type
-var ServiceException_message = &sServiceException_message
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var SnapshotBuild = &sSnapshotBuild
-var SnapshotBuild_memorySnapshotSizeInBytes = &sSnapshotBuild_memorySnapshotSizeInBytes
-var SnapshotBuild_codeInstallSizeInBytes = &sSnapshotBuild_codeInstallSizeInBytes
-var SnapshotBuild_diskSnapshotSizeInBytes = &sSnapshotBuild_diskSnapshotSizeInBytes
-
-var _String = &s_String
-
-var _TaggableResource = &s_TaggableResource
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _TokenParts = &s_TokenParts
-var _TokenParts_key = &s_TokenParts_key
-var _TokenParts_value = &s_TokenParts_value
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_Type = &sTooManyRequestsException_Type
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _Version = &s_Version
-
-var CreateMicrovmAuthTokenRequest = &sCreateMicrovmAuthTokenRequest
-var CreateMicrovmAuthTokenRequest_microvmIdentifier = &sCreateMicrovmAuthTokenRequest_microvmIdentifier
-var CreateMicrovmAuthTokenRequest_expirationInMinutes = &sCreateMicrovmAuthTokenRequest_expirationInMinutes
-var CreateMicrovmAuthTokenRequest_allowedPorts = &sCreateMicrovmAuthTokenRequest_allowedPorts
-
-var CreateMicrovmAuthTokenResponse = &sCreateMicrovmAuthTokenResponse
-var CreateMicrovmAuthTokenResponse_authToken = &sCreateMicrovmAuthTokenResponse_authToken
-
-var CreateMicrovmImageRequest = &sCreateMicrovmImageRequest
-var CreateMicrovmImageRequest_baseImageArn = &sCreateMicrovmImageRequest_baseImageArn
-var CreateMicrovmImageRequest_baseImageVersion = &sCreateMicrovmImageRequest_baseImageVersion
-var CreateMicrovmImageRequest_buildRoleArn = &sCreateMicrovmImageRequest_buildRoleArn
-var CreateMicrovmImageRequest_description = &sCreateMicrovmImageRequest_description
-var CreateMicrovmImageRequest_codeArtifact = &sCreateMicrovmImageRequest_codeArtifact
-var CreateMicrovmImageRequest_logging = &sCreateMicrovmImageRequest_logging
-var CreateMicrovmImageRequest_egressNetworkConnectors = &sCreateMicrovmImageRequest_egressNetworkConnectors
-var CreateMicrovmImageRequest_cpuConfigurations = &sCreateMicrovmImageRequest_cpuConfigurations
-var CreateMicrovmImageRequest_resources = &sCreateMicrovmImageRequest_resources
-var CreateMicrovmImageRequest_additionalOsCapabilities = &sCreateMicrovmImageRequest_additionalOsCapabilities
-var CreateMicrovmImageRequest_hooks = &sCreateMicrovmImageRequest_hooks
-var CreateMicrovmImageRequest_environmentVariables = &sCreateMicrovmImageRequest_environmentVariables
-var CreateMicrovmImageRequest_kmsKeyIdentifier = &sCreateMicrovmImageRequest_kmsKeyIdentifier
-var CreateMicrovmImageRequest_name = &sCreateMicrovmImageRequest_name
-var CreateMicrovmImageRequest_tags = &sCreateMicrovmImageRequest_tags
-var CreateMicrovmImageRequest_clientToken = &sCreateMicrovmImageRequest_clientToken
-
-var CreateMicrovmImageResponse = &sCreateMicrovmImageResponse
-var CreateMicrovmImageResponse_imageArn = &sCreateMicrovmImageResponse_imageArn
-var CreateMicrovmImageResponse_name = &sCreateMicrovmImageResponse_name
-var CreateMicrovmImageResponse_state = &sCreateMicrovmImageResponse_state
-var CreateMicrovmImageResponse_latestActiveImageVersion = &sCreateMicrovmImageResponse_latestActiveImageVersion
-var CreateMicrovmImageResponse_latestFailedImageVersion = &sCreateMicrovmImageResponse_latestFailedImageVersion
-var CreateMicrovmImageResponse_createdAt = &sCreateMicrovmImageResponse_createdAt
-var CreateMicrovmImageResponse_baseImageArn = &sCreateMicrovmImageResponse_baseImageArn
-var CreateMicrovmImageResponse_baseImageVersion = &sCreateMicrovmImageResponse_baseImageVersion
-var CreateMicrovmImageResponse_buildRoleArn = &sCreateMicrovmImageResponse_buildRoleArn
-var CreateMicrovmImageResponse_description = &sCreateMicrovmImageResponse_description
-var CreateMicrovmImageResponse_codeArtifact = &sCreateMicrovmImageResponse_codeArtifact
-var CreateMicrovmImageResponse_logging = &sCreateMicrovmImageResponse_logging
-var CreateMicrovmImageResponse_egressNetworkConnectors = &sCreateMicrovmImageResponse_egressNetworkConnectors
-var CreateMicrovmImageResponse_cpuConfigurations = &sCreateMicrovmImageResponse_cpuConfigurations
-var CreateMicrovmImageResponse_resources = &sCreateMicrovmImageResponse_resources
-var CreateMicrovmImageResponse_additionalOsCapabilities = &sCreateMicrovmImageResponse_additionalOsCapabilities
-var CreateMicrovmImageResponse_hooks = &sCreateMicrovmImageResponse_hooks
-var CreateMicrovmImageResponse_environmentVariables = &sCreateMicrovmImageResponse_environmentVariables
-var CreateMicrovmImageResponse_kmsKeyIdentifier = &sCreateMicrovmImageResponse_kmsKeyIdentifier
-var CreateMicrovmImageResponse_tags = &sCreateMicrovmImageResponse_tags
-var CreateMicrovmImageResponse_updatedAt = &sCreateMicrovmImageResponse_updatedAt
-var CreateMicrovmImageResponse_imageVersion = &sCreateMicrovmImageResponse_imageVersion
-
-var CreateMicrovmShellAuthTokenRequest = &sCreateMicrovmShellAuthTokenRequest
-var CreateMicrovmShellAuthTokenRequest_microvmIdentifier = &sCreateMicrovmShellAuthTokenRequest_microvmIdentifier
-var CreateMicrovmShellAuthTokenRequest_expirationInMinutes = &sCreateMicrovmShellAuthTokenRequest_expirationInMinutes
-
-var CreateMicrovmShellAuthTokenResponse = &sCreateMicrovmShellAuthTokenResponse
-var CreateMicrovmShellAuthTokenResponse_authToken = &sCreateMicrovmShellAuthTokenResponse_authToken
-
-var DeleteMicrovmImageInput = &sDeleteMicrovmImageInput
-var DeleteMicrovmImageInput_imageIdentifier = &sDeleteMicrovmImageInput_imageIdentifier
-
-var DeleteMicrovmImageOutput = &sDeleteMicrovmImageOutput
-var DeleteMicrovmImageOutput_imageIdentifier = &sDeleteMicrovmImageOutput_imageIdentifier
-var DeleteMicrovmImageOutput_state = &sDeleteMicrovmImageOutput_state
-
-var DeleteMicrovmImageVersionInput = &sDeleteMicrovmImageVersionInput
-var DeleteMicrovmImageVersionInput_imageIdentifier = &sDeleteMicrovmImageVersionInput_imageIdentifier
-var DeleteMicrovmImageVersionInput_imageVersion = &sDeleteMicrovmImageVersionInput_imageVersion
-
-var DeleteMicrovmImageVersionOutput = &sDeleteMicrovmImageVersionOutput
-var DeleteMicrovmImageVersionOutput_imageIdentifier = &sDeleteMicrovmImageVersionOutput_imageIdentifier
-var DeleteMicrovmImageVersionOutput_imageVersion = &sDeleteMicrovmImageVersionOutput_imageVersion
-var DeleteMicrovmImageVersionOutput_state = &sDeleteMicrovmImageVersionOutput_state
-
-var GetMicrovmImageBuildInput = &sGetMicrovmImageBuildInput
-var GetMicrovmImageBuildInput_imageIdentifier = &sGetMicrovmImageBuildInput_imageIdentifier
-var GetMicrovmImageBuildInput_imageVersion = &sGetMicrovmImageBuildInput_imageVersion
-var GetMicrovmImageBuildInput_buildId = &sGetMicrovmImageBuildInput_buildId
-
-var GetMicrovmImageBuildOutput = &sGetMicrovmImageBuildOutput
-var GetMicrovmImageBuildOutput_imageArn = &sGetMicrovmImageBuildOutput_imageArn
-var GetMicrovmImageBuildOutput_imageVersion = &sGetMicrovmImageBuildOutput_imageVersion
-var GetMicrovmImageBuildOutput_buildId = &sGetMicrovmImageBuildOutput_buildId
-var GetMicrovmImageBuildOutput_buildState = &sGetMicrovmImageBuildOutput_buildState
-var GetMicrovmImageBuildOutput_architecture = &sGetMicrovmImageBuildOutput_architecture
-var GetMicrovmImageBuildOutput_chipset = &sGetMicrovmImageBuildOutput_chipset
-var GetMicrovmImageBuildOutput_chipsetGeneration = &sGetMicrovmImageBuildOutput_chipsetGeneration
-var GetMicrovmImageBuildOutput_stateReason = &sGetMicrovmImageBuildOutput_stateReason
-var GetMicrovmImageBuildOutput_createdAt = &sGetMicrovmImageBuildOutput_createdAt
-var GetMicrovmImageBuildOutput_snapshotBuild = &sGetMicrovmImageBuildOutput_snapshotBuild
-
-var GetMicrovmImageInput = &sGetMicrovmImageInput
-var GetMicrovmImageInput_imageIdentifier = &sGetMicrovmImageInput_imageIdentifier
-
-var GetMicrovmImageOutput = &sGetMicrovmImageOutput
-var GetMicrovmImageOutput_imageArn = &sGetMicrovmImageOutput_imageArn
-var GetMicrovmImageOutput_name = &sGetMicrovmImageOutput_name
-var GetMicrovmImageOutput_state = &sGetMicrovmImageOutput_state
-var GetMicrovmImageOutput_latestActiveImageVersion = &sGetMicrovmImageOutput_latestActiveImageVersion
-var GetMicrovmImageOutput_latestFailedImageVersion = &sGetMicrovmImageOutput_latestFailedImageVersion
-var GetMicrovmImageOutput_createdAt = &sGetMicrovmImageOutput_createdAt
-var GetMicrovmImageOutput_tags = &sGetMicrovmImageOutput_tags
-var GetMicrovmImageOutput_updatedAt = &sGetMicrovmImageOutput_updatedAt
-
-var GetMicrovmImageVersionInput = &sGetMicrovmImageVersionInput
-var GetMicrovmImageVersionInput_imageIdentifier = &sGetMicrovmImageVersionInput_imageIdentifier
-var GetMicrovmImageVersionInput_imageVersion = &sGetMicrovmImageVersionInput_imageVersion
-
-var GetMicrovmImageVersionOutput = &sGetMicrovmImageVersionOutput
-var GetMicrovmImageVersionOutput_baseImageArn = &sGetMicrovmImageVersionOutput_baseImageArn
-var GetMicrovmImageVersionOutput_baseImageVersion = &sGetMicrovmImageVersionOutput_baseImageVersion
-var GetMicrovmImageVersionOutput_buildRoleArn = &sGetMicrovmImageVersionOutput_buildRoleArn
-var GetMicrovmImageVersionOutput_description = &sGetMicrovmImageVersionOutput_description
-var GetMicrovmImageVersionOutput_codeArtifact = &sGetMicrovmImageVersionOutput_codeArtifact
-var GetMicrovmImageVersionOutput_logging = &sGetMicrovmImageVersionOutput_logging
-var GetMicrovmImageVersionOutput_egressNetworkConnectors = &sGetMicrovmImageVersionOutput_egressNetworkConnectors
-var GetMicrovmImageVersionOutput_cpuConfigurations = &sGetMicrovmImageVersionOutput_cpuConfigurations
-var GetMicrovmImageVersionOutput_resources = &sGetMicrovmImageVersionOutput_resources
-var GetMicrovmImageVersionOutput_additionalOsCapabilities = &sGetMicrovmImageVersionOutput_additionalOsCapabilities
-var GetMicrovmImageVersionOutput_hooks = &sGetMicrovmImageVersionOutput_hooks
-var GetMicrovmImageVersionOutput_environmentVariables = &sGetMicrovmImageVersionOutput_environmentVariables
-var GetMicrovmImageVersionOutput_kmsKeyIdentifier = &sGetMicrovmImageVersionOutput_kmsKeyIdentifier
-var GetMicrovmImageVersionOutput_imageArn = &sGetMicrovmImageVersionOutput_imageArn
-var GetMicrovmImageVersionOutput_imageVersion = &sGetMicrovmImageVersionOutput_imageVersion
-var GetMicrovmImageVersionOutput_state = &sGetMicrovmImageVersionOutput_state
-var GetMicrovmImageVersionOutput_status = &sGetMicrovmImageVersionOutput_status
-var GetMicrovmImageVersionOutput_createdAt = &sGetMicrovmImageVersionOutput_createdAt
-var GetMicrovmImageVersionOutput_updatedAt = &sGetMicrovmImageVersionOutput_updatedAt
-var GetMicrovmImageVersionOutput_stateReason = &sGetMicrovmImageVersionOutput_stateReason
-var GetMicrovmImageVersionOutput_tags = &sGetMicrovmImageVersionOutput_tags
-
-var GetMicrovmRequest = &sGetMicrovmRequest
-var GetMicrovmRequest_microvmIdentifier = &sGetMicrovmRequest_microvmIdentifier
-
-var GetMicrovmResponse = &sGetMicrovmResponse
-var GetMicrovmResponse_microvmId = &sGetMicrovmResponse_microvmId
-var GetMicrovmResponse_state = &sGetMicrovmResponse_state
-var GetMicrovmResponse_endpoint = &sGetMicrovmResponse_endpoint
-var GetMicrovmResponse_imageArn = &sGetMicrovmResponse_imageArn
-var GetMicrovmResponse_imageVersion = &sGetMicrovmResponse_imageVersion
-var GetMicrovmResponse_executionRoleArn = &sGetMicrovmResponse_executionRoleArn
-var GetMicrovmResponse_idlePolicy = &sGetMicrovmResponse_idlePolicy
-var GetMicrovmResponse_maximumDurationInSeconds = &sGetMicrovmResponse_maximumDurationInSeconds
-var GetMicrovmResponse_startedAt = &sGetMicrovmResponse_startedAt
-var GetMicrovmResponse_terminatedAt = &sGetMicrovmResponse_terminatedAt
-var GetMicrovmResponse_stateReason = &sGetMicrovmResponse_stateReason
-var GetMicrovmResponse_kmsKeyIdentifier = &sGetMicrovmResponse_kmsKeyIdentifier
-var GetMicrovmResponse_ingressNetworkConnectors = &sGetMicrovmResponse_ingressNetworkConnectors
-var GetMicrovmResponse_egressNetworkConnectors = &sGetMicrovmResponse_egressNetworkConnectors
-
-var ListManagedMicrovmImagesInput = &sListManagedMicrovmImagesInput
-var ListManagedMicrovmImagesInput_maxResults = &sListManagedMicrovmImagesInput_maxResults
-var ListManagedMicrovmImagesInput_nextToken = &sListManagedMicrovmImagesInput_nextToken
-
-var ListManagedMicrovmImagesOutput = &sListManagedMicrovmImagesOutput
-var ListManagedMicrovmImagesOutput_nextToken = &sListManagedMicrovmImagesOutput_nextToken
-var ListManagedMicrovmImagesOutput_items = &sListManagedMicrovmImagesOutput_items
-
-var ListManagedMicrovmImageVersionsInput = &sListManagedMicrovmImageVersionsInput
-var ListManagedMicrovmImageVersionsInput_maxResults = &sListManagedMicrovmImageVersionsInput_maxResults
-var ListManagedMicrovmImageVersionsInput_nextToken = &sListManagedMicrovmImageVersionsInput_nextToken
-var ListManagedMicrovmImageVersionsInput_imageIdentifier = &sListManagedMicrovmImageVersionsInput_imageIdentifier
-
-var ListManagedMicrovmImageVersionsOutput = &sListManagedMicrovmImageVersionsOutput
-var ListManagedMicrovmImageVersionsOutput_nextToken = &sListManagedMicrovmImageVersionsOutput_nextToken
-var ListManagedMicrovmImageVersionsOutput_items = &sListManagedMicrovmImageVersionsOutput_items
-
-var ListMicrovmImageBuildsInput = &sListMicrovmImageBuildsInput
-var ListMicrovmImageBuildsInput_maxResults = &sListMicrovmImageBuildsInput_maxResults
-var ListMicrovmImageBuildsInput_nextToken = &sListMicrovmImageBuildsInput_nextToken
-var ListMicrovmImageBuildsInput_imageIdentifier = &sListMicrovmImageBuildsInput_imageIdentifier
-var ListMicrovmImageBuildsInput_imageVersion = &sListMicrovmImageBuildsInput_imageVersion
-var ListMicrovmImageBuildsInput_architecture = &sListMicrovmImageBuildsInput_architecture
-var ListMicrovmImageBuildsInput_chipset = &sListMicrovmImageBuildsInput_chipset
-var ListMicrovmImageBuildsInput_chipsetGeneration = &sListMicrovmImageBuildsInput_chipsetGeneration
-
-var ListMicrovmImageBuildsOutput = &sListMicrovmImageBuildsOutput
-var ListMicrovmImageBuildsOutput_nextToken = &sListMicrovmImageBuildsOutput_nextToken
-var ListMicrovmImageBuildsOutput_items = &sListMicrovmImageBuildsOutput_items
-
-var ListMicrovmImagesRequest = &sListMicrovmImagesRequest
-var ListMicrovmImagesRequest_maxResults = &sListMicrovmImagesRequest_maxResults
-var ListMicrovmImagesRequest_nextToken = &sListMicrovmImagesRequest_nextToken
-var ListMicrovmImagesRequest_nameFilter = &sListMicrovmImagesRequest_nameFilter
-
-var ListMicrovmImagesResponse = &sListMicrovmImagesResponse
-var ListMicrovmImagesResponse_nextToken = &sListMicrovmImagesResponse_nextToken
-var ListMicrovmImagesResponse_items = &sListMicrovmImagesResponse_items
-
-var ListMicrovmImageVersionsInput = &sListMicrovmImageVersionsInput
-var ListMicrovmImageVersionsInput_maxResults = &sListMicrovmImageVersionsInput_maxResults
-var ListMicrovmImageVersionsInput_nextToken = &sListMicrovmImageVersionsInput_nextToken
-var ListMicrovmImageVersionsInput_imageIdentifier = &sListMicrovmImageVersionsInput_imageIdentifier
-
-var ListMicrovmImageVersionsOutput = &sListMicrovmImageVersionsOutput
-var ListMicrovmImageVersionsOutput_nextToken = &sListMicrovmImageVersionsOutput_nextToken
-var ListMicrovmImageVersionsOutput_items = &sListMicrovmImageVersionsOutput_items
-
-var ListMicrovmsRequest = &sListMicrovmsRequest
-var ListMicrovmsRequest_maxResults = &sListMicrovmsRequest_maxResults
-var ListMicrovmsRequest_nextToken = &sListMicrovmsRequest_nextToken
-var ListMicrovmsRequest_imageIdentifier = &sListMicrovmsRequest_imageIdentifier
-var ListMicrovmsRequest_imageVersion = &sListMicrovmsRequest_imageVersion
-
-var ListMicrovmsResponse = &sListMicrovmsResponse
-var ListMicrovmsResponse_nextToken = &sListMicrovmsResponse_nextToken
-var ListMicrovmsResponse_items = &sListMicrovmsResponse_items
-
-var ListTagsRequest = &sListTagsRequest
-var ListTagsRequest_Resource = &sListTagsRequest_Resource
-
-var ListTagsResponse = &sListTagsResponse
-var ListTagsResponse_Tags = &sListTagsResponse_Tags
-
-var ResumeMicrovmRequest = &sResumeMicrovmRequest
-var ResumeMicrovmRequest_microvmIdentifier = &sResumeMicrovmRequest_microvmIdentifier
-
-var ResumeMicrovmResponse = &sResumeMicrovmResponse
-
-var RunMicrovmRequest = &sRunMicrovmRequest
-var RunMicrovmRequest_ingressNetworkConnectors = &sRunMicrovmRequest_ingressNetworkConnectors
-var RunMicrovmRequest_egressNetworkConnectors = &sRunMicrovmRequest_egressNetworkConnectors
-var RunMicrovmRequest_imageIdentifier = &sRunMicrovmRequest_imageIdentifier
-var RunMicrovmRequest_imageVersion = &sRunMicrovmRequest_imageVersion
-var RunMicrovmRequest_executionRoleArn = &sRunMicrovmRequest_executionRoleArn
-var RunMicrovmRequest_idlePolicy = &sRunMicrovmRequest_idlePolicy
-var RunMicrovmRequest_logging = &sRunMicrovmRequest_logging
-var RunMicrovmRequest_kmsKeyIdentifier = &sRunMicrovmRequest_kmsKeyIdentifier
-var RunMicrovmRequest_runHookPayload = &sRunMicrovmRequest_runHookPayload
-var RunMicrovmRequest_maximumDurationInSeconds = &sRunMicrovmRequest_maximumDurationInSeconds
-var RunMicrovmRequest_clientToken = &sRunMicrovmRequest_clientToken
-
-var RunMicrovmResponse = &sRunMicrovmResponse
-var RunMicrovmResponse_microvmId = &sRunMicrovmResponse_microvmId
-var RunMicrovmResponse_state = &sRunMicrovmResponse_state
-var RunMicrovmResponse_endpoint = &sRunMicrovmResponse_endpoint
-var RunMicrovmResponse_imageArn = &sRunMicrovmResponse_imageArn
-var RunMicrovmResponse_imageVersion = &sRunMicrovmResponse_imageVersion
-var RunMicrovmResponse_executionRoleArn = &sRunMicrovmResponse_executionRoleArn
-var RunMicrovmResponse_idlePolicy = &sRunMicrovmResponse_idlePolicy
-var RunMicrovmResponse_maximumDurationInSeconds = &sRunMicrovmResponse_maximumDurationInSeconds
-var RunMicrovmResponse_startedAt = &sRunMicrovmResponse_startedAt
-var RunMicrovmResponse_terminatedAt = &sRunMicrovmResponse_terminatedAt
-var RunMicrovmResponse_stateReason = &sRunMicrovmResponse_stateReason
-var RunMicrovmResponse_kmsKeyIdentifier = &sRunMicrovmResponse_kmsKeyIdentifier
-var RunMicrovmResponse_ingressNetworkConnectors = &sRunMicrovmResponse_ingressNetworkConnectors
-var RunMicrovmResponse_egressNetworkConnectors = &sRunMicrovmResponse_egressNetworkConnectors
-
-var SuspendMicrovmRequest = &sSuspendMicrovmRequest
-var SuspendMicrovmRequest_microvmIdentifier = &sSuspendMicrovmRequest_microvmIdentifier
-
-var SuspendMicrovmResponse = &sSuspendMicrovmResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_Resource = &sTagResourceRequest_Resource
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TerminateMicrovmRequest = &sTerminateMicrovmRequest
-var TerminateMicrovmRequest_microvmIdentifier = &sTerminateMicrovmRequest_microvmIdentifier
-
-var TerminateMicrovmResponse = &sTerminateMicrovmResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_Resource = &sUntagResourceRequest_Resource
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateMicrovmImageRequest = &sUpdateMicrovmImageRequest
-var UpdateMicrovmImageRequest_baseImageArn = &sUpdateMicrovmImageRequest_baseImageArn
-var UpdateMicrovmImageRequest_baseImageVersion = &sUpdateMicrovmImageRequest_baseImageVersion
-var UpdateMicrovmImageRequest_buildRoleArn = &sUpdateMicrovmImageRequest_buildRoleArn
-var UpdateMicrovmImageRequest_description = &sUpdateMicrovmImageRequest_description
-var UpdateMicrovmImageRequest_codeArtifact = &sUpdateMicrovmImageRequest_codeArtifact
-var UpdateMicrovmImageRequest_logging = &sUpdateMicrovmImageRequest_logging
-var UpdateMicrovmImageRequest_egressNetworkConnectors = &sUpdateMicrovmImageRequest_egressNetworkConnectors
-var UpdateMicrovmImageRequest_cpuConfigurations = &sUpdateMicrovmImageRequest_cpuConfigurations
-var UpdateMicrovmImageRequest_resources = &sUpdateMicrovmImageRequest_resources
-var UpdateMicrovmImageRequest_additionalOsCapabilities = &sUpdateMicrovmImageRequest_additionalOsCapabilities
-var UpdateMicrovmImageRequest_hooks = &sUpdateMicrovmImageRequest_hooks
-var UpdateMicrovmImageRequest_environmentVariables = &sUpdateMicrovmImageRequest_environmentVariables
-var UpdateMicrovmImageRequest_kmsKeyIdentifier = &sUpdateMicrovmImageRequest_kmsKeyIdentifier
-var UpdateMicrovmImageRequest_imageIdentifier = &sUpdateMicrovmImageRequest_imageIdentifier
-var UpdateMicrovmImageRequest_clientToken = &sUpdateMicrovmImageRequest_clientToken
-
-var UpdateMicrovmImageResponse = &sUpdateMicrovmImageResponse
-var UpdateMicrovmImageResponse_imageArn = &sUpdateMicrovmImageResponse_imageArn
-var UpdateMicrovmImageResponse_name = &sUpdateMicrovmImageResponse_name
-var UpdateMicrovmImageResponse_state = &sUpdateMicrovmImageResponse_state
-var UpdateMicrovmImageResponse_latestActiveImageVersion = &sUpdateMicrovmImageResponse_latestActiveImageVersion
-var UpdateMicrovmImageResponse_latestFailedImageVersion = &sUpdateMicrovmImageResponse_latestFailedImageVersion
-var UpdateMicrovmImageResponse_createdAt = &sUpdateMicrovmImageResponse_createdAt
-var UpdateMicrovmImageResponse_baseImageArn = &sUpdateMicrovmImageResponse_baseImageArn
-var UpdateMicrovmImageResponse_baseImageVersion = &sUpdateMicrovmImageResponse_baseImageVersion
-var UpdateMicrovmImageResponse_buildRoleArn = &sUpdateMicrovmImageResponse_buildRoleArn
-var UpdateMicrovmImageResponse_description = &sUpdateMicrovmImageResponse_description
-var UpdateMicrovmImageResponse_codeArtifact = &sUpdateMicrovmImageResponse_codeArtifact
-var UpdateMicrovmImageResponse_logging = &sUpdateMicrovmImageResponse_logging
-var UpdateMicrovmImageResponse_egressNetworkConnectors = &sUpdateMicrovmImageResponse_egressNetworkConnectors
-var UpdateMicrovmImageResponse_cpuConfigurations = &sUpdateMicrovmImageResponse_cpuConfigurations
-var UpdateMicrovmImageResponse_resources = &sUpdateMicrovmImageResponse_resources
-var UpdateMicrovmImageResponse_additionalOsCapabilities = &sUpdateMicrovmImageResponse_additionalOsCapabilities
-var UpdateMicrovmImageResponse_hooks = &sUpdateMicrovmImageResponse_hooks
-var UpdateMicrovmImageResponse_environmentVariables = &sUpdateMicrovmImageResponse_environmentVariables
-var UpdateMicrovmImageResponse_kmsKeyIdentifier = &sUpdateMicrovmImageResponse_kmsKeyIdentifier
-var UpdateMicrovmImageResponse_updatedAt = &sUpdateMicrovmImageResponse_updatedAt
-var UpdateMicrovmImageResponse_imageVersion = &sUpdateMicrovmImageResponse_imageVersion
-
-var UpdateMicrovmImageVersionRequest = &sUpdateMicrovmImageVersionRequest
-var UpdateMicrovmImageVersionRequest_imageIdentifier = &sUpdateMicrovmImageVersionRequest_imageIdentifier
-var UpdateMicrovmImageVersionRequest_imageVersion = &sUpdateMicrovmImageVersionRequest_imageVersion
-var UpdateMicrovmImageVersionRequest_status = &sUpdateMicrovmImageVersionRequest_status
-
-var UpdateMicrovmImageVersionResponse = &sUpdateMicrovmImageVersionResponse
-var UpdateMicrovmImageVersionResponse_baseImageArn = &sUpdateMicrovmImageVersionResponse_baseImageArn
-var UpdateMicrovmImageVersionResponse_baseImageVersion = &sUpdateMicrovmImageVersionResponse_baseImageVersion
-var UpdateMicrovmImageVersionResponse_buildRoleArn = &sUpdateMicrovmImageVersionResponse_buildRoleArn
-var UpdateMicrovmImageVersionResponse_description = &sUpdateMicrovmImageVersionResponse_description
-var UpdateMicrovmImageVersionResponse_codeArtifact = &sUpdateMicrovmImageVersionResponse_codeArtifact
-var UpdateMicrovmImageVersionResponse_logging = &sUpdateMicrovmImageVersionResponse_logging
-var UpdateMicrovmImageVersionResponse_egressNetworkConnectors = &sUpdateMicrovmImageVersionResponse_egressNetworkConnectors
-var UpdateMicrovmImageVersionResponse_cpuConfigurations = &sUpdateMicrovmImageVersionResponse_cpuConfigurations
-var UpdateMicrovmImageVersionResponse_resources = &sUpdateMicrovmImageVersionResponse_resources
-var UpdateMicrovmImageVersionResponse_additionalOsCapabilities = &sUpdateMicrovmImageVersionResponse_additionalOsCapabilities
-var UpdateMicrovmImageVersionResponse_hooks = &sUpdateMicrovmImageVersionResponse_hooks
-var UpdateMicrovmImageVersionResponse_environmentVariables = &sUpdateMicrovmImageVersionResponse_environmentVariables
-var UpdateMicrovmImageVersionResponse_kmsKeyIdentifier = &sUpdateMicrovmImageVersionResponse_kmsKeyIdentifier
-var UpdateMicrovmImageVersionResponse_imageArn = &sUpdateMicrovmImageVersionResponse_imageArn
-var UpdateMicrovmImageVersionResponse_imageVersion = &sUpdateMicrovmImageVersionResponse_imageVersion
-var UpdateMicrovmImageVersionResponse_state = &sUpdateMicrovmImageVersionResponse_state
-var UpdateMicrovmImageVersionResponse_status = &sUpdateMicrovmImageVersionResponse_status
-var UpdateMicrovmImageVersionResponse_createdAt = &sUpdateMicrovmImageVersionResponse_createdAt
-var UpdateMicrovmImageVersionResponse_updatedAt = &sUpdateMicrovmImageVersionResponse_updatedAt
-var UpdateMicrovmImageVersionResponse_stateReason = &sUpdateMicrovmImageVersionResponse_stateReason
-var UpdateMicrovmImageVersionResponse_tags = &sUpdateMicrovmImageVersionResponse_tags
-
-var LambdaMicrovms = &smithy.ServiceSchema{Schema: &s_LambdaMicrovms, Version: "2025-09-09"}
+var sBKG5 = s(&iBKG5, nil, &t1, kO, &eBKG5)
+var smjSy = s(&imjSy, nil, &t2, kO, &emjSy)
+var sLyXR = s(&iLyXR, nil, &t3, kO, &eLyXR)
+var sWyVb = s(&iWyVb, nil, &t4, kO, &eWyVb)
+var spC8e = s(&ipC8e, nil, &t5, kO, &epC8e)
+var srnHW = s(&irnHW, nil, &t6, kO, &ernHW)
+var sRRe8 = s(&iRRe8, nil, &t7, kO, &eRRe8)
+var sOYVj = s(&iOYVj, nil, &t8, kO, &eOYVj)
+var sRBR8 = s(&iRBR8, nil, &t9, kO, &eRBR8)
+var sfdTr = s(&ifdTr, nil, &t10, kO, &efdTr)
+var snc40 = s(&inc40, nil, &t11, kO, &enc40)
+var sWFOY = s(&iWFOY, nil, &t12, kO, &eWFOY)
+var s63c6 = s(&i63c6, nil, &t13, kO, &e63c6)
+var sNr1Q = s(&iNr1Q, nil, &t14, kO, &eNr1Q)
+var siwym = s(&iiwym, nil, &t15, kO, &eiwym)
+var sBNHD = s(&iBNHD, nil, &t16, kO, &eBNHD)
+var sIwTc = s(&iIwTc, nil, &t17, kO, &eIwTc)
+var sr4wD = s(&ir4wD, nil, &t18, kO, &er4wD)
+var slIYd = s(&ilIYd, nil, &t19, kO, &elIYd)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sfHr6 = s(&ifHr6, nil, &t21, kO, &efHr6)
+var sdZFM = s(&idZFM, nil, &t22, kO, &edZFM)
+var swyfk = s(&iwyfk, nil, &t23, kO, &ewyfk)
+var s2QSq = s(&i2QSq, nil, &t24, kO, &e2QSq)
+var saVbv = s(&iaVbv, nil, nil, kV, &eaVbv)
+var srhKV = s(&irhKV, &mrhKV, &t25, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sAMbd = s(&iAMbd, &mAMbd, nil, ke, &eAMbd)
+var sRa3u = f("ARM_64", &pUnit, nil, nil, kT, &eRa3u)
+var sDWcz = f("X86_64", &pUnit, nil, nil, kT, &eDWcz)
+var sIXGl = s(&iIXGl, nil, nil, ks, &eIXGl)
+var sByay = s(&iByay, nil, &t26, ks, &eByay)
+var sBNOX = s(&iBNOX, &mBNOX, nil, ke, &eBNOX)
+var shIaf = f("PENDING", &pUnit, nil, nil, kT, &ehIaf)
+var shxHu = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ehxHu)
+var su3nI = f("SUCCESSFUL", &pUnit, nil, nil, kT, &eu3nI)
+var sJOhY = f("FAILED", &pUnit, nil, nil, kT, &eJOhY)
+var snL28 = s(&inL28, &mnL28, nil, ke, &enL28)
+var smIsO = f("ALL", &pUnit, nil, nil, kT, &emIsO)
+var sThpl = s(&iThpl, &mThpl, nil, kL, &eThpl)
+var sbB2v = f("member", &inL28, &mnL28, nil, ke, &ebB2v)
+var s7ctJ = s(&i7ctJ, &m7ctJ, nil, ke, &e7ctJ)
+var sr8WM = f("GRAVITON", &pUnit, nil, nil, kT, &er8WM)
+var sir1J = f("INTEL", &pUnit, nil, nil, kT, &eir1J)
+var s2Xjr = s(&i2Xjr, &m2Xjr, nil, kT, &e2Xjr)
+var sXvVG = f("logGroup", &iLdlk, nil, nil, ks, &eXvVG)
+var sWr8z = f("logStream", &iLdlk, nil, nil, ks, &eWr8z)
+var sScgR = s(&iScgR, &mScgR, nil, kU, &eScgR)
+var sV4Rd = f("uri", &ign5x, nil, nil, ks, &eV4Rd)
+var srXRE = s(&irXRE, &mrXRE, &t27, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sAtUl = s(&iAtUl, &mAtUl, nil, kT, &eAtUl)
+var sI1bT = f("architecture", &iAMbd, &mAMbd, nil, ke, &eI1bT)
+var sZwEM = s(&iZwEM, &mZwEM, nil, kL, &eZwEM)
+var sx3xm = f("member", &iAtUl, &mAtUl, nil, kT, &ex3xm)
+var sbGPL = s(&ibGPL, nil, nil, ks, &ebGPL)
+var sPwnS = s(&iPwnS, &mPwnS, nil, kM, &ePwnS)
+var szeuu = f("key", &ibGPL, nil, nil, ks, &ezeuu)
+var sMcVf = f("value", &iCJrO, nil, &t28, ks, &eMcVf)
+var sCJrO = s(&iCJrO, nil, &t26, ks, &eCJrO)
+var sbPFp = s(&ibPFp, &mbPFp, nil, kT, &ebPFp)
+var s2ATf = f("port", &pInteger, nil, nil, ki, &e2ATf)
+var sdnfk = f("microvmHooks", &inqvs, &mnqvs, nil, kT, &ednfk)
+var sJ1zE = f("microvmImageHooks", &i8va2, &m8va2, nil, kT, &eJ1zE)
+var sJnNc = s(&iJnNc, &mJnNc, nil, ke, &eJnNc)
+var sotBL = f("DISABLED", &pUnit, nil, nil, kT, &eotBL)
+var shvzK = f("ENABLED", &pUnit, nil, nil, kT, &ehvzK)
+var sQK1x = s(&iQK1x, &mQK1x, nil, kT, &eQK1x)
+var sHPv8 = f("maxIdleDurationSeconds", &pInteger, nil, nil, ki, &eHPv8)
+var s6N04 = f("suspendedDurationSeconds", &pInteger, nil, nil, ki, &e6N04)
+var s1v4A = f("autoResumeEnabled", &pBoolean, nil, nil, kz, &e1v4A)
+var s5gzw = s(&i5gzw, nil, nil, ks, &e5gzw)
+var sRXPv = s(&iRXPv, &mRXPv, &t29, kT, &eRXPv)
+var sDdon = f("message", &pString, nil, nil, ks, &eDdon)
+var sw1MU = s(&iw1MU, &mw1MU, &t29, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t30, ki, &eYgVK)
+var sKsSt = s(&iKsSt, &mKsSt, &t31, kT, &eKsSt)
+var sEUYk = f("Type", &pString, nil, nil, ks, &eEUYk)
+var sbwJ7 = f("message", &pString, nil, nil, ks, &ebwJ7)
+var sBctP = s(&iBctP, nil, nil, ks, &eBctP)
+var s6tLP = s(&i6tLP, &m6tLP, nil, kL, &e6tLP)
+var s9THH = f("member", &iKiQg, &mKiQg, nil, kU, &e9THH)
+var s2R4D = s(&i2R4D, &m2R4D, nil, kU, &e2R4D)
+var sClCh = f("disabled", &i0EjB, nil, nil, kT, &eClCh)
+var slUH8 = f("cloudWatch", &i2Xjr, &m2Xjr, nil, kT, &elUH8)
+var s0EjB = s(&i0EjB, nil, nil, kT, &e0EjB)
+var s53g1 = s(&i53g1, &m53g1, nil, kT, &e53g1)
+var sAX40 = f("imageArn", &ign5x, nil, nil, ks, &eAX40)
+var sqnyq = f("createdAt", &pTimestamp, nil, nil, kt, &eqnyq)
+var sPWVq = f("updatedAt", &pTimestamp, nil, nil, kt, &ePWVq)
+var sB1ew = s(&iB1ew, &mB1ew, nil, kL, &eB1ew)
+var sKVat = f("member", &i53g1, &m53g1, nil, kT, &eKVat)
+var sy6zZ = s(&iy6zZ, &my6zZ, nil, kT, &ey6zZ)
+var slxfW = f("imageArn", &ign5x, nil, nil, ks, &elxfW)
+var smPcR = f("imageVersion", &ign5x, nil, nil, ks, &emPcR)
+var sG7cP = f("status", &iQxlr, &mQxlr, nil, ke, &eG7cP)
+var sruUp = f("supportedCpuConfigurations", &iZwEM, &mZwEM, nil, kL, &eruUp)
+var s1fTq = f("createdAt", &pTimestamp, nil, nil, kt, &e1fTq)
+var sbyKV = f("updatedAt", &pTimestamp, nil, nil, kt, &ebyKV)
+var ssWe8 = s(&isWe8, &msWe8, nil, kL, &esWe8)
+var smLF0 = f("member", &iy6zZ, &my6zZ, nil, kT, &emLF0)
+var sQxlr = s(&iQxlr, &mQxlr, nil, ke, &eQxlr)
+var sWj2o = f("AVAILABLE", &pUnit, nil, nil, kT, &eWj2o)
+var s4o6a = f("DEPRECATED", &pUnit, nil, nil, kT, &e4o6a)
+var sg4kM = f("RECALLED", &pUnit, nil, nil, kT, &eg4kM)
+var snqvs = s(&inqvs, &mnqvs, nil, kT, &enqvs)
+var sZsYt = f("run", &iJnNc, &mJnNc, nil, ke, &eZsYt)
+var sqaCp = f("runTimeoutInSeconds", &pInteger, nil, nil, ki, &eqaCp)
+var syxll = f("resume", &iJnNc, &mJnNc, nil, ke, &eyxll)
+var sRAfz = f("resumeTimeoutInSeconds", &pInteger, nil, nil, ki, &eRAfz)
+var sQaAR = f("suspend", &iJnNc, &mJnNc, nil, ke, &eQaAR)
+var sTDc7 = f("suspendTimeoutInSeconds", &pInteger, nil, nil, ki, &eTDc7)
+var stkuW = f("terminate", &iJnNc, &mJnNc, nil, ke, &etkuW)
+var sO6Mz = f("terminateTimeoutInSeconds", &pInteger, nil, nil, ki, &eO6Mz)
+var s5iGi = s(&i5iGi, nil, nil, ks, &e5iGi)
+var sJzfQ = s(&iJzfQ, nil, nil, ks, &eJzfQ)
+var snfMX = s(&infMX, &mnfMX, nil, kL, &enfMX)
+var sD94e = f("member", &iZ2uA, &mZ2uA, nil, kT, &eD94e)
+var sZ2uA = s(&iZ2uA, &mZ2uA, nil, kT, &eZ2uA)
+var sNzUt = f("imageArn", &ign5x, nil, nil, ks, &eNzUt)
+var s9N9a = f("imageVersion", &ign5x, nil, nil, ks, &e9N9a)
+var s526z = f("buildId", &ign5x, nil, nil, ks, &e526z)
+var srJJR = f("buildState", &iBNOX, &mBNOX, nil, ke, &erJJR)
+var sOTbl = f("architecture", &iAMbd, &mAMbd, nil, ke, &eOTbl)
+var s5qA4 = f("chipset", &i7ctJ, &m7ctJ, nil, ke, &e5qA4)
+var s3O4w = f("chipsetGeneration", &ign5x, nil, nil, ks, &e3O4w)
+var sLr4B = f("stateReason", &pString, nil, nil, ks, &eLr4B)
+var sQRLx = f("createdAt", &pTimestamp, nil, nil, kt, &eQRLx)
+var s8va2 = s(&i8va2, &m8va2, nil, kT, &e8va2)
+var sCbIq = f("ready", &iJnNc, &mJnNc, nil, ke, &eCbIq)
+var stqm3 = f("readyTimeoutInSeconds", &pInteger, nil, nil, ki, &etqm3)
+var st91P = f("validate", &iJnNc, &mJnNc, nil, ke, &et91P)
+var sEkcg = f("validateTimeoutInSeconds", &pInteger, nil, nil, ki, &eEkcg)
+var s6qrh = s(&i6qrh, nil, nil, ks, &e6qrh)
+var sOs7E = s(&iOs7E, &mOs7E, nil, ke, &eOs7E)
+var surHT = f("CREATING", &pUnit, nil, nil, kT, &eurHT)
+var sqFvg = f("CREATED", &pUnit, nil, nil, kT, &eqFvg)
+var sVxdS = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eVxdS)
+var sfWPg = f("UPDATING", &pUnit, nil, nil, kT, &efWPg)
+var skD0y = f("UPDATED", &pUnit, nil, nil, kT, &ekD0y)
+var ssjOu = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &esjOu)
+var sNd7e = f("DELETING", &pUnit, nil, nil, kT, &eNd7e)
+var s3zZ6 = f("DELETE_FAILED", &pUnit, nil, nil, kT, &e3zZ6)
+var sLkpR = f("DELETED", &pUnit, nil, nil, kT, &eLkpR)
+var sjMEQ = s(&ijMEQ, &mjMEQ, nil, kL, &ejMEQ)
+var szt1x = f("member", &iJeKY, &mJeKY, nil, kT, &ezt1x)
+var sJeKY = s(&iJeKY, &mJeKY, nil, kT, &eJeKY)
+var sKtqo = f("imageArn", &ign5x, nil, nil, ks, &eKtqo)
+var sKzWL = f("name", &i5gzw, nil, nil, ks, &eKzWL)
+var sLSHJ = f("state", &iOs7E, &mOs7E, nil, ke, &eLSHJ)
+var s91SC = f("latestActiveImageVersion", &ign5x, nil, nil, ks, &e91SC)
+var spZq9 = f("latestFailedImageVersion", &ign5x, nil, nil, ks, &epZq9)
+var sSsS0 = f("createdAt", &pTimestamp, nil, nil, kt, &eSsS0)
+var sLrK3 = s(&iLrK3, &mLrK3, nil, ke, &eLrK3)
+var sBxc2 = f("PENDING", &pUnit, nil, nil, kT, &eBxc2)
+var sRRdI = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eRRdI)
+var slDCQ = f("SUCCESSFUL", &pUnit, nil, nil, kT, &elDCQ)
+var sbHa8 = f("FAILED", &pUnit, nil, nil, kT, &ebHa8)
+var se1ll = f("DELETING", &pUnit, nil, nil, kT, &ee1ll)
+var sZJF0 = f("DELETED", &pUnit, nil, nil, kT, &eZJF0)
+var sYvPz = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eYvPz)
+var soGzN = s(&ioGzN, &moGzN, nil, ke, &eoGzN)
+var sVjpf = f("ACTIVE", &pUnit, nil, nil, kT, &eVjpf)
+var suZQb = f("INACTIVE", &pUnit, nil, nil, kT, &euZQb)
+var sNahp = s(&iNahp, &mNahp, nil, kT, &eNahp)
+var s4hNP = f("baseImageArn", &ign5x, nil, nil, ks, &e4hNP)
+var sSWeV = f("baseImageVersion", &io6Dg, nil, nil, ks, &eSWeV)
+var sgb7n = f("buildRoleArn", &iRsV6, nil, nil, ks, &egb7n)
+var sW2Va = f("description", &pString, nil, nil, ks, &eW2Va)
+var sPHy5 = f("codeArtifact", &iScgR, &mScgR, nil, kU, &ePHy5)
+var sjhrx = f("logging", &i2R4D, &m2R4D, nil, kU, &ejhrx)
+var sPqYV = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &ePqYV)
+var sGapV = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &eGapV)
+var s1PAp = f("resources", &ieFQd, &meFQd, nil, kL, &e1PAp)
+var s0Y1X = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &e0Y1X)
+var sEvXq = f("hooks", &ibPFp, &mbPFp, nil, kT, &eEvXq)
+var s8hnM = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &e8hnM)
+var sePaR = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &eePaR)
+var s6FC3 = f("imageArn", &ign5x, nil, nil, ks, &e6FC3)
+var sdA1j = f("imageVersion", &ign5x, nil, nil, ks, &edA1j)
+var swJiD = f("state", &iLrK3, &mLrK3, nil, ke, &ewJiD)
+var ssyWA = f("status", &ioGzN, &moGzN, nil, ke, &esyWA)
+var sYu69 = f("createdAt", &pTimestamp, nil, nil, kt, &eYu69)
+var seUZq = f("updatedAt", &pTimestamp, nil, nil, kt, &eeUZq)
+var si0aj = f("stateReason", &pString, nil, nil, ks, &ei0aj)
+var sKti2 = f("tags", &ioKcR, &moKcR, nil, kM, &eKti2)
+var shjB7 = s(&ihjB7, &mhjB7, nil, kL, &ehjB7)
+var sFDcF = f("member", &iNahp, &mNahp, nil, kT, &eFDcF)
+var shte4 = s(&ihte4, &mhte4, nil, kT, &ehte4)
+var sxunj = f("microvmId", &i5iGi, nil, nil, ks, &exunj)
+var sJ44Z = f("state", &i1dJT, &m1dJT, nil, ke, &eJ44Z)
+var sQuoR = f("imageArn", &iJzfQ, nil, nil, ks, &eQuoR)
+var sGDOK = f("imageVersion", &io6Dg, nil, nil, ks, &eGDOK)
+var sglEX = f("startedAt", &pTimestamp, nil, nil, kt, &eglEX)
+var s47LC = s(&i47LC, &m47LC, nil, kL, &e47LC)
+var sMdBa = f("member", &ihte4, &mhte4, nil, kT, &eMdBa)
+var s1dJT = s(&i1dJT, &m1dJT, nil, ke, &e1dJT)
+var skISV = f("PENDING", &pUnit, nil, nil, kT, &ekISV)
+var sUlWa = f("RUNNING", &pUnit, nil, nil, kT, &eUlWa)
+var syteV = f("SUSPENDING", &pUnit, nil, nil, kT, &eyteV)
+var sm04a = f("SUSPENDED", &pUnit, nil, nil, kT, &em04a)
+var sGP12 = f("TERMINATING", &pUnit, nil, nil, kT, &eGP12)
+var strEC = f("TERMINATED", &pUnit, nil, nil, kT, &etrEC)
+var sh5dW = s(&ih5dW, nil, nil, ks, &eh5dW)
+var sdOX5 = s(&idOX5, &mdOX5, nil, kL, &edOX5)
+var sDoe8 = f("member", &ih5dW, nil, nil, ks, &eDoe8)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var s6r39 = s(&i6r39, nil, nil, ki, &e6r39)
+var s6b0Q = s(&i6b0Q, &m6b0Q, nil, kT, &e6b0Q)
+var s2x9A = f("startPort", &i6r39, nil, nil, ki, &e2x9A)
+var sTmxy = f("endPort", &i6r39, nil, nil, ki, &eTmxy)
+var sKiQg = s(&iKiQg, &mKiQg, nil, kU, &eKiQg)
+var sO87H = f("port", &i6r39, nil, nil, ki, &eO87H)
+var sLT3G = f("range", &i6b0Q, &m6b0Q, nil, kT, &eLT3G)
+var sFU0E = f("allPorts", &pUnit, nil, nil, kT, &eFU0E)
+var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
+var saY7k = s(&iaY7k, &maY7k, &t27, kT, &eaY7k)
+var srYpW = f("Type", &pString, nil, nil, ks, &erYpW)
+var sFElH = f("message", &pString, nil, nil, ks, &eFElH)
+var svunP = s(&ivunP, &mvunP, &t32, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var slg70 = s(&ilg70, &mlg70, nil, kT, &elg70)
+var s24RP = f("minimumMemoryInMiB", &pInteger, nil, nil, ki, &e24RP)
+var seFQd = s(&ieFQd, &meFQd, nil, kL, &eeFQd)
+var s6pZY = f("member", &ilg70, &mlg70, nil, kT, &e6pZY)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sQAVB = s(&iQAVB, nil, &t26, ks, &eQAVB)
+var sfXoh = s(&ifXoh, &mfXoh, &t29, kT, &efXoh)
+var sCLFn = f("Type", &pString, nil, nil, ks, &eCLFn)
+var shBjm = f("message", &pString, nil, nil, ks, &ehBjm)
+var s0a0b = s(&i0a0b, &m0a0b, &t33, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sgLGI = s(&igLGI, &mgLGI, nil, kT, &egLGI)
+var sz1XW = f("memorySnapshotSizeInBytes", &pLong, nil, nil, kl, &ez1XW)
+var sMnY1 = f("codeInstallSizeInBytes", &pLong, nil, nil, kl, &eMnY1)
+var scHBL = f("diskSnapshotSizeInBytes", &pLong, nil, nil, kl, &ecHBL)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sJIb0 = s(&iJIb0, nil, nil, ks, &eJIb0)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t34, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t30, ki, &ezMF9)
+var sd7xZ = s(&id7xZ, &md7xZ, nil, kM, &ed7xZ)
+var sjyNL = f("key", &iIXGl, nil, nil, ks, &ejyNL)
+var svotU = f("value", &iByay, nil, &t28, ks, &evotU)
+var srBxz = s(&irBxz, &mrBxz, &t35, kT, &erBxz)
+var sf8rB = f("Type", &pString, nil, nil, ks, &ef8rB)
+var sYs1K = f("message", &pString, nil, nil, ks, &eYs1K)
+var sOfYK = s(&iOfYK, &mOfYK, &t31, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sHPXy = s(&iHPXy, &mHPXy, nil, kT, &eHPXy)
+var s54PY = f("microvmIdentifier", &i5iGi, nil, &t36, ks, &e54PY)
+var sWLZo = f("expirationInMinutes", &i3j1L, nil, nil, ki, &eWLZo)
+var sTl03 = f("allowedPorts", &i6tLP, &m6tLP, nil, kL, &eTl03)
+var sIFY8 = s(&iIFY8, &mIFY8, nil, kT, &eIFY8)
+var sKoJL = f("authToken", &id7xZ, &md7xZ, nil, kM, &eKoJL)
+var s7BJd = s(&i7BJd, &m7BJd, nil, kT, &e7BJd)
+var sH1ra = f("baseImageArn", &ign5x, nil, nil, ks, &eH1ra)
+var sc2PR = f("baseImageVersion", &io6Dg, nil, nil, ks, &ec2PR)
+var stMhS = f("buildRoleArn", &iRsV6, nil, nil, ks, &etMhS)
+var sjUt4 = f("description", &pString, nil, nil, ks, &ejUt4)
+var spfPB = f("codeArtifact", &iScgR, &mScgR, nil, kU, &epfPB)
+var sR7uY = f("logging", &i2R4D, &m2R4D, nil, kU, &eR7uY)
+var sp7za = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &ep7za)
+var s5LCz = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &e5LCz)
+var s6EES = f("resources", &ieFQd, &meFQd, nil, kL, &e6EES)
+var sJeo2 = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &eJeo2)
+var sVN7a = f("hooks", &ibPFp, &mbPFp, nil, kT, &eVN7a)
+var sXD3F = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &eXD3F)
+var s5MRL = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &e5MRL)
+var sUVhU = f("name", &i5gzw, nil, nil, ks, &eUVhU)
+var sWJHV = f("tags", &ioKcR, &moKcR, nil, kM, &eWJHV)
+var sUgAC = f("clientToken", &pString, nil, nil, ks, &eUgAC)
+var sDPgs = s(&iDPgs, &mDPgs, nil, kT, &eDPgs)
+var sBAm8 = f("imageArn", &ign5x, nil, nil, ks, &eBAm8)
+var sBZjH = f("name", &i5gzw, nil, nil, ks, &eBZjH)
+var sSz9J = f("state", &iOs7E, &mOs7E, nil, ke, &eSz9J)
+var seO1k = f("latestActiveImageVersion", &ign5x, nil, nil, ks, &eeO1k)
+var syZt1 = f("latestFailedImageVersion", &ign5x, nil, nil, ks, &eyZt1)
+var sB8Kg = f("createdAt", &pTimestamp, nil, nil, kt, &eB8Kg)
+var sDUpq = f("baseImageArn", &ign5x, nil, nil, ks, &eDUpq)
+var svxUg = f("baseImageVersion", &io6Dg, nil, nil, ks, &evxUg)
+var sf3BX = f("buildRoleArn", &iRsV6, nil, nil, ks, &ef3BX)
+var svEtS = f("description", &pString, nil, nil, ks, &evEtS)
+var sHcIm = f("codeArtifact", &iScgR, &mScgR, nil, kU, &eHcIm)
+var s4ASs = f("logging", &i2R4D, &m2R4D, nil, kU, &e4ASs)
+var sooEg = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eooEg)
+var seo8R = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &eeo8R)
+var sQxCQ = f("resources", &ieFQd, &meFQd, nil, kL, &eQxCQ)
+var sRxDp = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &eRxDp)
+var sbSRO = f("hooks", &ibPFp, &mbPFp, nil, kT, &ebSRO)
+var sGECh = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &eGECh)
+var s4LOo = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &e4LOo)
+var sRDU2 = f("tags", &ioKcR, &moKcR, nil, kM, &eRDU2)
+var sXrDq = f("updatedAt", &pTimestamp, nil, nil, kt, &eXrDq)
+var sSMbg = f("imageVersion", &ign5x, nil, nil, ks, &eSMbg)
+var sLBZc = s(&iLBZc, &mLBZc, nil, kT, &eLBZc)
+var soekt = f("microvmIdentifier", &i5iGi, nil, &t36, ks, &eoekt)
+var sQeab = f("expirationInMinutes", &i3j1L, nil, nil, ki, &eQeab)
+var sOYAc = s(&iOYAc, &mOYAc, nil, kT, &eOYAc)
+var s61Xc = f("authToken", &id7xZ, &md7xZ, nil, kM, &e61Xc)
+var swjwn = s(&iwjwn, &mwjwn, nil, kT, &ewjwn)
+var sZMSd = f("imageIdentifier", &i6qrh, nil, &t36, ks, &eZMSd)
+var sINz9 = s(&iINz9, &mINz9, nil, kT, &eINz9)
+var sFXjd = f("imageIdentifier", &i6qrh, nil, nil, ks, &eFXjd)
+var sguH3 = f("state", &iOs7E, &mOs7E, nil, ke, &eguH3)
+var s6AxR = s(&i6AxR, &m6AxR, nil, kT, &e6AxR)
+var s0DwY = f("imageIdentifier", &i6qrh, nil, &t36, ks, &e0DwY)
+var s6j1c = f("imageVersion", &ign5x, nil, &t36, ks, &e6j1c)
+var skrFP = s(&ikrFP, &mkrFP, nil, kT, &ekrFP)
+var s5BAN = f("imageIdentifier", &i6qrh, nil, nil, ks, &e5BAN)
+var s9R1X = f("imageVersion", &ign5x, nil, nil, ks, &e9R1X)
+var syoBs = f("state", &iLrK3, &mLrK3, nil, ke, &eyoBs)
+var sGOlg = s(&iGOlg, &mGOlg, nil, kT, &eGOlg)
+var sOO3G = f("imageIdentifier", &i6qrh, nil, &t36, ks, &eOO3G)
+var sZAiq = f("imageVersion", &ign5x, nil, &t36, ks, &eZAiq)
+var s6gGG = f("buildId", &ign5x, nil, &t36, ks, &e6gGG)
+var sPKsK = s(&iPKsK, &mPKsK, nil, kT, &ePKsK)
+var sHQKq = f("imageArn", &ign5x, nil, nil, ks, &eHQKq)
+var sXgJx = f("imageVersion", &ign5x, nil, nil, ks, &eXgJx)
+var sXSTG = f("buildId", &ign5x, nil, nil, ks, &eXSTG)
+var smJmQ = f("buildState", &iBNOX, &mBNOX, nil, ke, &emJmQ)
+var sd10Q = f("architecture", &iAMbd, &mAMbd, nil, ke, &ed10Q)
+var snC3V = f("chipset", &i7ctJ, &m7ctJ, nil, ke, &enC3V)
+var scn2I = f("chipsetGeneration", &ign5x, nil, nil, ks, &ecn2I)
+var sE4Gr = f("stateReason", &pString, nil, nil, ks, &eE4Gr)
+var soybd = f("createdAt", &pTimestamp, nil, nil, kt, &eoybd)
+var sZiYQ = f("snapshotBuild", &igLGI, &mgLGI, nil, kT, &eZiYQ)
+var sT8k3 = s(&iT8k3, &mT8k3, nil, kT, &eT8k3)
+var skrwG = f("imageIdentifier", &i6qrh, nil, &t36, ks, &ekrwG)
+var s1XyW = s(&i1XyW, &m1XyW, nil, kT, &e1XyW)
+var sSMW7 = f("imageArn", &ign5x, nil, nil, ks, &eSMW7)
+var sO3ZY = f("name", &i5gzw, nil, nil, ks, &eO3ZY)
+var sbIXs = f("state", &iOs7E, &mOs7E, nil, ke, &ebIXs)
+var seHBM = f("latestActiveImageVersion", &ign5x, nil, nil, ks, &eeHBM)
+var sSvXb = f("latestFailedImageVersion", &ign5x, nil, nil, ks, &eSvXb)
+var sNlbE = f("createdAt", &pTimestamp, nil, nil, kt, &eNlbE)
+var sQYGE = f("tags", &ioKcR, &moKcR, nil, kM, &eQYGE)
+var swMqi = f("updatedAt", &pTimestamp, nil, nil, kt, &ewMqi)
+var sjQiY = s(&ijQiY, &mjQiY, nil, kT, &ejQiY)
+var sS1X7 = f("imageIdentifier", &i6qrh, nil, &t36, ks, &eS1X7)
+var s4ChM = f("imageVersion", &ign5x, nil, &t36, ks, &e4ChM)
+var sBfNW = s(&iBfNW, &mBfNW, nil, kT, &eBfNW)
+var sHfMl = f("baseImageArn", &ign5x, nil, nil, ks, &eHfMl)
+var sUUwF = f("baseImageVersion", &io6Dg, nil, nil, ks, &eUUwF)
+var sT4Ww = f("buildRoleArn", &iRsV6, nil, nil, ks, &eT4Ww)
+var sHqeb = f("description", &pString, nil, nil, ks, &eHqeb)
+var sUC7M = f("codeArtifact", &iScgR, &mScgR, nil, kU, &eUC7M)
+var sS0iq = f("logging", &i2R4D, &m2R4D, nil, kU, &eS0iq)
+var sSqP0 = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eSqP0)
+var szvqI = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &ezvqI)
+var sKgrq = f("resources", &ieFQd, &meFQd, nil, kL, &eKgrq)
+var s0fFf = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &e0fFf)
+var sB20O = f("hooks", &ibPFp, &mbPFp, nil, kT, &eB20O)
+var sZ3W1 = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &eZ3W1)
+var suquZ = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &euquZ)
+var sSXfR = f("imageArn", &ign5x, nil, nil, ks, &eSXfR)
+var sqgsn = f("imageVersion", &ign5x, nil, nil, ks, &eqgsn)
+var sPiK7 = f("state", &iLrK3, &mLrK3, nil, ke, &ePiK7)
+var siqyo = f("status", &ioGzN, &moGzN, nil, ke, &eiqyo)
+var sSgHk = f("createdAt", &pTimestamp, nil, nil, kt, &eSgHk)
+var s6Zn4 = f("updatedAt", &pTimestamp, nil, nil, kt, &e6Zn4)
+var sdfOp = f("stateReason", &pString, nil, nil, ks, &edfOp)
+var su3QS = f("tags", &ioKcR, &moKcR, nil, kM, &eu3QS)
+var sm29e = s(&im29e, &mm29e, nil, kT, &em29e)
+var sUH4b = f("microvmIdentifier", &i5iGi, nil, &t36, ks, &eUH4b)
+var suICS = s(&iuICS, &muICS, nil, kT, &euICS)
+var sAc7o = f("microvmId", &i5iGi, nil, nil, ks, &eAc7o)
+var sTGNj = f("state", &i1dJT, &m1dJT, nil, ke, &eTGNj)
+var slibA = f("endpoint", &pString, nil, nil, ks, &elibA)
+var sylpS = f("imageArn", &iJzfQ, nil, nil, ks, &eylpS)
+var sfSm2 = f("imageVersion", &io6Dg, nil, nil, ks, &efSm2)
+var sAozK = f("executionRoleArn", &iRsV6, nil, nil, ks, &eAozK)
+var s4bfI = f("idlePolicy", &iQK1x, &mQK1x, nil, kT, &e4bfI)
+var sobVu = f("maximumDurationInSeconds", &pInteger, nil, nil, ki, &eobVu)
+var sQyal = f("startedAt", &pTimestamp, nil, nil, kt, &eQyal)
+var sXs5m = f("terminatedAt", &pTimestamp, nil, nil, kt, &eXs5m)
+var sjpix = f("stateReason", &ign5x, nil, nil, ks, &ejpix)
+var sUCUX = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &eUCUX)
+var sDmqy = f("ingressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eDmqy)
+var sSVAR = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eSVAR)
+var skQrN = s(&ikQrN, &mkQrN, nil, kT, &ekQrN)
+var seeua = f("maxResults", &pInteger, nil, &t37, ki, &eeeua)
+var sFJ6b = f("nextToken", &iLdlk, nil, &t38, ks, &eFJ6b)
+var s6EWl = s(&i6EWl, &m6EWl, nil, kT, &e6EWl)
+var sMNF5 = f("nextToken", &iLdlk, nil, nil, ks, &eMNF5)
+var sYoBU = f("items", &iB1ew, &mB1ew, nil, kL, &eYoBU)
+var s347t = s(&i347t, &m347t, nil, kT, &e347t)
+var sIJOI = f("maxResults", &pInteger, nil, &t37, ki, &eIJOI)
+var sHNjM = f("nextToken", &iLdlk, nil, &t38, ks, &eHNjM)
+var s7NXC = f("imageIdentifier", &i6qrh, nil, &t36, ks, &e7NXC)
+var s7EtX = s(&i7EtX, &m7EtX, nil, kT, &e7EtX)
+var s5UnA = f("nextToken", &iLdlk, nil, nil, ks, &e5UnA)
+var s3JH0 = f("items", &isWe8, &msWe8, nil, kL, &e3JH0)
+var s21RB = s(&i21RB, &m21RB, nil, kT, &e21RB)
+var snTHU = f("maxResults", &pInteger, nil, &t37, ki, &enTHU)
+var sJ8Y1 = f("nextToken", &iLdlk, nil, &t38, ks, &eJ8Y1)
+var sFuvt = f("imageIdentifier", &i6qrh, nil, &t36, ks, &eFuvt)
+var s0qlg = f("imageVersion", &ign5x, nil, &t36, ks, &e0qlg)
+var syBEn = f("architecture", &iAMbd, &mAMbd, &t39, ke, &eyBEn)
+var sEagq = f("chipset", &i7ctJ, &m7ctJ, &t40, ke, &eEagq)
+var s1XEB = f("chipsetGeneration", &ign5x, nil, &t41, ks, &e1XEB)
+var sGwxz = s(&iGwxz, &mGwxz, nil, kT, &eGwxz)
+var skaB3 = f("nextToken", &iLdlk, nil, nil, ks, &ekaB3)
+var s64yj = f("items", &infMX, &mnfMX, nil, kL, &e64yj)
+var sxCwC = s(&ixCwC, &mxCwC, nil, kT, &exCwC)
+var sz2t7 = f("maxResults", &pInteger, nil, &t37, ki, &ez2t7)
+var s61Ye = f("nextToken", &iLdlk, nil, &t38, ks, &e61Ye)
+var sM2TU = f("nameFilter", &ign5x, nil, &t42, ks, &eM2TU)
+var shlJD = s(&ihlJD, &mhlJD, nil, kT, &ehlJD)
+var sRAgi = f("nextToken", &iLdlk, nil, nil, ks, &eRAgi)
+var syCjR = f("items", &ijMEQ, &mjMEQ, nil, kL, &eyCjR)
+var ssuOX = s(&isuOX, &msuOX, nil, kT, &esuOX)
+var sN5vQ = f("maxResults", &pInteger, nil, &t37, ki, &eN5vQ)
+var sx1Js = f("nextToken", &iLdlk, nil, &t38, ks, &ex1Js)
+var sdAHL = f("imageIdentifier", &i6qrh, nil, &t36, ks, &edAHL)
+var sapR7 = s(&iapR7, &mapR7, nil, kT, &eapR7)
+var sNPMt = f("nextToken", &iLdlk, nil, nil, ks, &eNPMt)
+var sXnzP = f("items", &ihjB7, &mhjB7, nil, kL, &eXnzP)
+var szJ1n = s(&izJ1n, &mzJ1n, nil, kT, &ezJ1n)
+var szGdl = f("maxResults", &pInteger, nil, &t37, ki, &ezGdl)
+var sC93L = f("nextToken", &iLdlk, nil, &t38, ks, &eC93L)
+var sLR4J = f("imageIdentifier", &i6qrh, nil, &t43, ks, &eLR4J)
+var skRSO = f("imageVersion", &pString, nil, &t44, ks, &ekRSO)
+var s331p = s(&i331p, &m331p, nil, kT, &e331p)
+var s7OZV = f("nextToken", &iLdlk, nil, nil, ks, &e7OZV)
+var sGXnP = f("items", &i47LC, &m47LC, nil, kL, &eGXnP)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var sNkSc = f("Resource", &iJIb0, nil, &t36, ks, &eNkSc)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sAtX6 = f("Tags", &ioKcR, &moKcR, nil, kM, &eAtX6)
+var spax0 = s(&ipax0, &mpax0, nil, kT, &epax0)
+var sNhk0 = f("microvmIdentifier", &i5iGi, nil, &t36, ks, &eNhk0)
+var sjQ0v = s(&ijQ0v, nil, nil, kT, &ejQ0v)
+var sHcsC = s(&iHcsC, &mHcsC, nil, kT, &eHcsC)
+var sWXut = f("ingressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eWXut)
+var sfnCA = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &efnCA)
+var sjkUl = f("imageIdentifier", &i6qrh, nil, nil, ks, &ejkUl)
+var spKdI = f("imageVersion", &io6Dg, nil, nil, ks, &epKdI)
+var srrnK = f("executionRoleArn", &iRsV6, nil, nil, ks, &errnK)
+var sBFdd = f("idlePolicy", &iQK1x, &mQK1x, nil, kT, &eBFdd)
+var sX7g7 = f("logging", &i2R4D, &m2R4D, nil, kU, &eX7g7)
+var sddpE = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &eddpE)
+var sZAaU = f("runHookPayload", &iQAVB, nil, &t28, ks, &eZAaU)
+var sKfta = f("maximumDurationInSeconds", &pInteger, nil, nil, ki, &eKfta)
+var sq4Xh = f("clientToken", &pString, nil, nil, ks, &eq4Xh)
+var s0xvT = s(&i0xvT, &m0xvT, nil, kT, &e0xvT)
+var sLaCm = f("microvmId", &i5iGi, nil, nil, ks, &eLaCm)
+var semQh = f("state", &i1dJT, &m1dJT, nil, ke, &eemQh)
+var sXyMp = f("endpoint", &pString, nil, nil, ks, &eXyMp)
+var s9vpe = f("imageArn", &iJzfQ, nil, nil, ks, &e9vpe)
+var sQQZe = f("imageVersion", &io6Dg, nil, nil, ks, &eQQZe)
+var sRD6P = f("executionRoleArn", &iRsV6, nil, nil, ks, &eRD6P)
+var sBhn2 = f("idlePolicy", &iQK1x, &mQK1x, nil, kT, &eBhn2)
+var s2vdR = f("maximumDurationInSeconds", &pInteger, nil, nil, ki, &e2vdR)
+var sLLtX = f("startedAt", &pTimestamp, nil, nil, kt, &eLLtX)
+var sh8ex = f("terminatedAt", &pTimestamp, nil, nil, kt, &eh8ex)
+var spFNO = f("stateReason", &ign5x, nil, nil, ks, &epFNO)
+var skaLw = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &ekaLw)
+var sABQ8 = f("ingressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eABQ8)
+var sCeRL = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eCeRL)
+var skZJ2 = s(&ikZJ2, &mkZJ2, nil, kT, &ekZJ2)
+var sEBZx = f("microvmIdentifier", &i5iGi, nil, &t36, ks, &eEBZx)
+var sZifU = s(&iZifU, nil, nil, kT, &eZifU)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var stGFR = f("Resource", &iJIb0, nil, &t36, ks, &etGFR)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
+var sUdi2 = s(&iUdi2, &mUdi2, nil, kT, &eUdi2)
+var smKKx = f("microvmIdentifier", &i5iGi, nil, &t36, ks, &emKKx)
+var sIisv = s(&iIisv, nil, nil, kT, &eIisv)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sg5lT = f("Resource", &iJIb0, nil, &t36, ks, &eg5lT)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t45, kL, &eK3Vp)
+var sbVcF = s(&ibVcF, &mbVcF, nil, kT, &ebVcF)
+var sT8X4 = f("baseImageArn", &ign5x, nil, nil, ks, &eT8X4)
+var s5Pgt = f("baseImageVersion", &io6Dg, nil, nil, ks, &e5Pgt)
+var s6Cx1 = f("buildRoleArn", &iRsV6, nil, nil, ks, &e6Cx1)
+var sPyhw = f("description", &pString, nil, nil, ks, &ePyhw)
+var sBULu = f("codeArtifact", &iScgR, &mScgR, nil, kU, &eBULu)
+var sMNYU = f("logging", &i2R4D, &m2R4D, nil, kU, &eMNYU)
+var sSbCV = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eSbCV)
+var sQxXD = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &eQxXD)
+var s74qp = f("resources", &ieFQd, &meFQd, nil, kL, &e74qp)
+var s8fNR = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &e8fNR)
+var s2T1w = f("hooks", &ibPFp, &mbPFp, nil, kT, &e2T1w)
+var sj7sT = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &ej7sT)
+var shK9l = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &ehK9l)
+var sGg1U = f("imageIdentifier", &i6qrh, nil, &t36, ks, &eGg1U)
+var smBd9 = f("clientToken", &pString, nil, nil, ks, &emBd9)
+var s7x6k = s(&i7x6k, &m7x6k, nil, kT, &e7x6k)
+var sHZyW = f("imageArn", &ign5x, nil, nil, ks, &eHZyW)
+var saTKq = f("name", &i5gzw, nil, nil, ks, &eaTKq)
+var syFS2 = f("state", &iOs7E, &mOs7E, nil, ke, &eyFS2)
+var sNAZX = f("latestActiveImageVersion", &ign5x, nil, nil, ks, &eNAZX)
+var shBwV = f("latestFailedImageVersion", &ign5x, nil, nil, ks, &ehBwV)
+var sx4GL = f("createdAt", &pTimestamp, nil, nil, kt, &ex4GL)
+var sSqQK = f("baseImageArn", &ign5x, nil, nil, ks, &eSqQK)
+var soRQc = f("baseImageVersion", &io6Dg, nil, nil, ks, &eoRQc)
+var suRLc = f("buildRoleArn", &iRsV6, nil, nil, ks, &euRLc)
+var scl1r = f("description", &pString, nil, nil, ks, &ecl1r)
+var snBg6 = f("codeArtifact", &iScgR, &mScgR, nil, kU, &enBg6)
+var s8cBA = f("logging", &i2R4D, &m2R4D, nil, kU, &e8cBA)
+var sBE3X = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &eBE3X)
+var s7PBH = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &e7PBH)
+var sYmny = f("resources", &ieFQd, &meFQd, nil, kL, &eYmny)
+var sEuRX = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &eEuRX)
+var sK133 = f("hooks", &ibPFp, &mbPFp, nil, kT, &eK133)
+var sxDu6 = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &exDu6)
+var s94M4 = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &e94M4)
+var sYUL4 = f("updatedAt", &pTimestamp, nil, nil, kt, &eYUL4)
+var s6pFd = f("imageVersion", &ign5x, nil, nil, ks, &e6pFd)
+var smGfR = s(&imGfR, &mmGfR, nil, kT, &emGfR)
+var sHalM = f("imageIdentifier", &i6qrh, nil, &t36, ks, &eHalM)
+var s3zY8 = f("imageVersion", &ign5x, nil, &t36, ks, &e3zY8)
+var s5WFS = f("status", &ioGzN, &moGzN, nil, ke, &e5WFS)
+var srWHE = s(&irWHE, &mrWHE, nil, kT, &erWHE)
+var s4mF7 = f("baseImageArn", &ign5x, nil, nil, ks, &e4mF7)
+var szKaN = f("baseImageVersion", &io6Dg, nil, nil, ks, &ezKaN)
+var shhPr = f("buildRoleArn", &iRsV6, nil, nil, ks, &ehhPr)
+var szIoo = f("description", &pString, nil, nil, ks, &ezIoo)
+var sIGs2 = f("codeArtifact", &iScgR, &mScgR, nil, kU, &eIGs2)
+var s4F9M = f("logging", &i2R4D, &m2R4D, nil, kU, &e4F9M)
+var sxl9g = f("egressNetworkConnectors", &idOX5, &mdOX5, nil, kL, &exl9g)
+var sVpzk = f("cpuConfigurations", &iZwEM, &mZwEM, nil, kL, &eVpzk)
+var sF5Ur = f("resources", &ieFQd, &meFQd, nil, kL, &eF5Ur)
+var szBi2 = f("additionalOsCapabilities", &iThpl, &mThpl, nil, kL, &ezBi2)
+var sniFS = f("hooks", &ibPFp, &mbPFp, nil, kT, &eniFS)
+var srVrN = f("environmentVariables", &iPwnS, &mPwnS, nil, kM, &erVrN)
+var sGa6r = f("kmsKeyIdentifier", &iBctP, nil, nil, ks, &eGa6r)
+var svfaa = f("imageArn", &ign5x, nil, nil, ks, &evfaa)
+var sY7hZ = f("imageVersion", &ign5x, nil, nil, ks, &eY7hZ)
+var sU8uK = f("state", &iLrK3, &mLrK3, nil, ke, &eU8uK)
+var sPW3n = f("status", &ioGzN, &moGzN, nil, ke, &ePW3n)
+var sPN5D = f("createdAt", &pTimestamp, nil, nil, kt, &ePN5D)
+var s8x6m = f("updatedAt", &pTimestamp, nil, nil, kt, &e8x6m)
+var s5j6E = f("stateReason", &pString, nil, nil, ks, &e5j6E)
+var sMyGc = f("tags", &ioKcR, &moKcR, nil, kM, &eMyGc)
+
+var CreateMicrovmAuthToken = &sBKG5
+
+var CreateMicrovmImage = &smjSy
+
+var CreateMicrovmShellAuthToken = &sLyXR
+
+var DeleteMicrovmImage = &sWyVb
+
+var DeleteMicrovmImageVersion = &spC8e
+
+var GetMicrovm = &srnHW
+
+var GetMicrovmImage = &sRRe8
+
+var GetMicrovmImageBuild = &sOYVj
+
+var GetMicrovmImageVersion = &sRBR8
+
+var ListManagedMicrovmImages = &sfdTr
+
+var ListManagedMicrovmImageVersions = &snc40
+
+var ListMicrovmImageBuilds = &sWFOY
+
+var ListMicrovmImages = &s63c6
+
+var ListMicrovmImageVersions = &sNr1Q
+
+var ListMicrovms = &siwym
+
+var ListTags = &sBNHD
+
+var ResumeMicrovm = &sIwTc
+
+var RunMicrovm = &sr4wD
+
+var SuspendMicrovm = &slIYd
+
+var TagResource = &sTF9d
+
+var TerminateMicrovm = &sfHr6
+
+var UntagResource = &sdZFM
+
+var UpdateMicrovmImage = &swyfk
+
+var UpdateMicrovmImageVersion = &s2QSq
+
+var _LambdaMicrovms = &saVbv
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var Architecture = &sAMbd
+var Architecture_ARM_64 = &sRa3u
+var Architecture_X86_64 = &sDWcz
+
+var _AuthTokenKey = &sIXGl
+
+var _AuthTokenValue = &sByay
+
+var BuildState = &sBNOX
+var BuildState_PENDING = &shIaf
+var BuildState_IN_PROGRESS = &shxHu
+var BuildState_SUCCESSFUL = &su3nI
+var BuildState_FAILED = &sJOhY
+
+var Capability = &snL28
+var Capability_ALL = &smIsO
+
+var _CapabilityList = &sThpl
+var _CapabilityList_member = &sbB2v
+
+var Chipset = &s7ctJ
+var Chipset_GRAVITON = &sr8WM
+var Chipset_INTEL = &sir1J
+
+var CloudWatchLogging = &s2Xjr
+var CloudWatchLogging_logGroup = &sXvVG
+var CloudWatchLogging_logStream = &sWr8z
+
+var CodeArtifact = &sScgR
+var CodeArtifact_uri = &sV4Rd
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CpuConfiguration = &sAtUl
+var CpuConfiguration_architecture = &sI1bT
+
+var _CpuConfigurationList = &sZwEM
+var _CpuConfigurationList_member = &sx3xm
+
+var _EnvironmentVariableKey = &sbGPL
+
+var _EnvironmentVariableMap = &sPwnS
+var _EnvironmentVariableMap_key = &szeuu
+var _EnvironmentVariableMap_value = &sMcVf
+
+var _EnvironmentVariableValue = &sCJrO
+
+var Hooks = &sbPFp
+var Hooks_port = &s2ATf
+var Hooks_microvmHooks = &sdnfk
+var Hooks_microvmImageHooks = &sJ1zE
+
+var HookState = &sJnNc
+var HookState_DISABLED = &sotBL
+var HookState_ENABLED = &shvzK
+
+var IdlePolicy = &sQK1x
+var IdlePolicy_maxIdleDurationSeconds = &sHPv8
+var IdlePolicy_suspendedDurationSeconds = &s6N04
+var IdlePolicy_autoResumeEnabled = &s1v4A
+
+var _ImageName = &s5gzw
+
+var InsufficientCapacityException = &sRXPv
+var InsufficientCapacityException_message = &sDdon
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_Type = &sEUYk
+var InvalidParameterValueException_message = &sbwJ7
+
+var _KmsKeyIdentifier = &sBctP
+
+var _ListOfPortSpecification = &s6tLP
+var _ListOfPortSpecification_member = &s9THH
+
+var Logging = &s2R4D
+var Logging_disabled = &sClCh
+var Logging_cloudWatch = &slUH8
+
+var LoggingDisabled = &s0EjB
+
+var ManagedMicrovmImageSummary = &s53g1
+var ManagedMicrovmImageSummary_imageArn = &sAX40
+var ManagedMicrovmImageSummary_createdAt = &sqnyq
+var ManagedMicrovmImageSummary_updatedAt = &sPWVq
+
+var _ManagedMicrovmImageSummaryList = &sB1ew
+var _ManagedMicrovmImageSummaryList_member = &sKVat
+
+var ManagedMicrovmImageVersion = &sy6zZ
+var ManagedMicrovmImageVersion_imageArn = &slxfW
+var ManagedMicrovmImageVersion_imageVersion = &smPcR
+var ManagedMicrovmImageVersion_status = &sG7cP
+var ManagedMicrovmImageVersion_supportedCpuConfigurations = &sruUp
+var ManagedMicrovmImageVersion_createdAt = &s1fTq
+var ManagedMicrovmImageVersion_updatedAt = &sbyKV
+
+var _ManagedMicrovmImageVersionList = &ssWe8
+var _ManagedMicrovmImageVersionList_member = &smLF0
+
+var ManagedMicrovmImageVersionStatus = &sQxlr
+var ManagedMicrovmImageVersionStatus_AVAILABLE = &sWj2o
+var ManagedMicrovmImageVersionStatus_DEPRECATED = &s4o6a
+var ManagedMicrovmImageVersionStatus_RECALLED = &sg4kM
+
+var MicrovmHooks = &snqvs
+var MicrovmHooks_run = &sZsYt
+var MicrovmHooks_runTimeoutInSeconds = &sqaCp
+var MicrovmHooks_resume = &syxll
+var MicrovmHooks_resumeTimeoutInSeconds = &sRAfz
+var MicrovmHooks_suspend = &sQaAR
+var MicrovmHooks_suspendTimeoutInSeconds = &sTDc7
+var MicrovmHooks_terminate = &stkuW
+var MicrovmHooks_terminateTimeoutInSeconds = &sO6Mz
+
+var _MicrovmIdentifier = &s5iGi
+
+var _MicrovmImageArn = &sJzfQ
+
+var _MicrovmImageBuildSummaries = &snfMX
+var _MicrovmImageBuildSummaries_member = &sD94e
+
+var MicrovmImageBuildSummary = &sZ2uA
+var MicrovmImageBuildSummary_imageArn = &sNzUt
+var MicrovmImageBuildSummary_imageVersion = &s9N9a
+var MicrovmImageBuildSummary_buildId = &s526z
+var MicrovmImageBuildSummary_buildState = &srJJR
+var MicrovmImageBuildSummary_architecture = &sOTbl
+var MicrovmImageBuildSummary_chipset = &s5qA4
+var MicrovmImageBuildSummary_chipsetGeneration = &s3O4w
+var MicrovmImageBuildSummary_stateReason = &sLr4B
+var MicrovmImageBuildSummary_createdAt = &sQRLx
+
+var MicrovmImageHooks = &s8va2
+var MicrovmImageHooks_ready = &sCbIq
+var MicrovmImageHooks_readyTimeoutInSeconds = &stqm3
+var MicrovmImageHooks_validate = &st91P
+var MicrovmImageHooks_validateTimeoutInSeconds = &sEkcg
+
+var _MicrovmImageIdentifier = &s6qrh
+
+var MicrovmImageState = &sOs7E
+var MicrovmImageState_CREATING = &surHT
+var MicrovmImageState_CREATED = &sqFvg
+var MicrovmImageState_CREATE_FAILED = &sVxdS
+var MicrovmImageState_UPDATING = &sfWPg
+var MicrovmImageState_UPDATED = &skD0y
+var MicrovmImageState_UPDATE_FAILED = &ssjOu
+var MicrovmImageState_DELETING = &sNd7e
+var MicrovmImageState_DELETE_FAILED = &s3zZ6
+var MicrovmImageState_DELETED = &sLkpR
+
+var _MicrovmImageSummaries = &sjMEQ
+var _MicrovmImageSummaries_member = &szt1x
+
+var MicrovmImageSummary = &sJeKY
+var MicrovmImageSummary_imageArn = &sKtqo
+var MicrovmImageSummary_name = &sKzWL
+var MicrovmImageSummary_state = &sLSHJ
+var MicrovmImageSummary_latestActiveImageVersion = &s91SC
+var MicrovmImageSummary_latestFailedImageVersion = &spZq9
+var MicrovmImageSummary_createdAt = &sSsS0
+
+var MicrovmImageVersionState = &sLrK3
+var MicrovmImageVersionState_PENDING = &sBxc2
+var MicrovmImageVersionState_IN_PROGRESS = &sRRdI
+var MicrovmImageVersionState_SUCCESSFUL = &slDCQ
+var MicrovmImageVersionState_FAILED = &sbHa8
+var MicrovmImageVersionState_DELETING = &se1ll
+var MicrovmImageVersionState_DELETED = &sZJF0
+var MicrovmImageVersionState_DELETE_FAILED = &sYvPz
+
+var MicrovmImageVersionStatus = &soGzN
+var MicrovmImageVersionStatus_ACTIVE = &sVjpf
+var MicrovmImageVersionStatus_INACTIVE = &suZQb
+
+var MicrovmImageVersionSummary = &sNahp
+var MicrovmImageVersionSummary_baseImageArn = &s4hNP
+var MicrovmImageVersionSummary_baseImageVersion = &sSWeV
+var MicrovmImageVersionSummary_buildRoleArn = &sgb7n
+var MicrovmImageVersionSummary_description = &sW2Va
+var MicrovmImageVersionSummary_codeArtifact = &sPHy5
+var MicrovmImageVersionSummary_logging = &sjhrx
+var MicrovmImageVersionSummary_egressNetworkConnectors = &sPqYV
+var MicrovmImageVersionSummary_cpuConfigurations = &sGapV
+var MicrovmImageVersionSummary_resources = &s1PAp
+var MicrovmImageVersionSummary_additionalOsCapabilities = &s0Y1X
+var MicrovmImageVersionSummary_hooks = &sEvXq
+var MicrovmImageVersionSummary_environmentVariables = &s8hnM
+var MicrovmImageVersionSummary_kmsKeyIdentifier = &sePaR
+var MicrovmImageVersionSummary_imageArn = &s6FC3
+var MicrovmImageVersionSummary_imageVersion = &sdA1j
+var MicrovmImageVersionSummary_state = &swJiD
+var MicrovmImageVersionSummary_status = &ssyWA
+var MicrovmImageVersionSummary_createdAt = &sYu69
+var MicrovmImageVersionSummary_updatedAt = &seUZq
+var MicrovmImageVersionSummary_stateReason = &si0aj
+var MicrovmImageVersionSummary_tags = &sKti2
+
+var _MicrovmImageVersionSummaryList = &shjB7
+var _MicrovmImageVersionSummaryList_member = &sFDcF
+
+var MicrovmItem = &shte4
+var MicrovmItem_microvmId = &sxunj
+var MicrovmItem_state = &sJ44Z
+var MicrovmItem_imageArn = &sQuoR
+var MicrovmItem_imageVersion = &sGDOK
+var MicrovmItem_startedAt = &sglEX
+
+var _MicrovmItemList = &s47LC
+var _MicrovmItemList_member = &sMdBa
+
+var MicrovmState = &s1dJT
+var MicrovmState_PENDING = &skISV
+var MicrovmState_RUNNING = &sUlWa
+var MicrovmState_SUSPENDING = &syteV
+var MicrovmState_SUSPENDED = &sm04a
+var MicrovmState_TERMINATING = &sGP12
+var MicrovmState_TERMINATED = &strEC
+
+var _NetworkConnector = &sh5dW
+
+var _NetworkConnectorList = &sdOX5
+var _NetworkConnectorList_member = &sDoe8
+
+var _NonBlankString = &sgn5x
+
+var _PortNumber = &s6r39
+
+var PortRange = &s6b0Q
+var PortRange_startPort = &s2x9A
+var PortRange_endPort = &sTmxy
+
+var PortSpecification = &sKiQg
+var PortSpecification_port = &sO87H
+var PortSpecification_range = &sLT3G
+var PortSpecification_allPorts = &sFU0E
+
+var _PositiveInteger = &s3j1L
+
+var ResourceConflictException = &saY7k
+var ResourceConflictException_Type = &srYpW
+var ResourceConflictException_message = &sFElH
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceType = &sG52Y
+var ResourceNotFoundException_resourceId = &sZmpz
+
+var Resources = &slg70
+var Resources_minimumMemoryInMiB = &s24RP
+
+var _ResourcesList = &seFQd
+var _ResourcesList_member = &s6pZY
+
+var _RoleArn = &sRsV6
+
+var _RunHookPayload = &sQAVB
+
+var ServiceException = &sfXoh
+var ServiceException_Type = &sCLFn
+var ServiceException_message = &shBjm
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var SnapshotBuild = &sgLGI
+var SnapshotBuild_memorySnapshotSizeInBytes = &sz1XW
+var SnapshotBuild_codeInstallSizeInBytes = &sMnY1
+var SnapshotBuild_diskSnapshotSizeInBytes = &scHBL
+
+var _String = &sLdlk
+
+var _TaggableResource = &sJIb0
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _TokenParts = &sd7xZ
+var _TokenParts_key = &sjyNL
+var _TokenParts_value = &svotU
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Type = &sf8rB
+var TooManyRequestsException_message = &sYs1K
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Version = &so6Dg
+
+var CreateMicrovmAuthTokenRequest = &sHPXy
+var CreateMicrovmAuthTokenRequest_microvmIdentifier = &s54PY
+var CreateMicrovmAuthTokenRequest_expirationInMinutes = &sWLZo
+var CreateMicrovmAuthTokenRequest_allowedPorts = &sTl03
+
+var CreateMicrovmAuthTokenResponse = &sIFY8
+var CreateMicrovmAuthTokenResponse_authToken = &sKoJL
+
+var CreateMicrovmImageRequest = &s7BJd
+var CreateMicrovmImageRequest_baseImageArn = &sH1ra
+var CreateMicrovmImageRequest_baseImageVersion = &sc2PR
+var CreateMicrovmImageRequest_buildRoleArn = &stMhS
+var CreateMicrovmImageRequest_description = &sjUt4
+var CreateMicrovmImageRequest_codeArtifact = &spfPB
+var CreateMicrovmImageRequest_logging = &sR7uY
+var CreateMicrovmImageRequest_egressNetworkConnectors = &sp7za
+var CreateMicrovmImageRequest_cpuConfigurations = &s5LCz
+var CreateMicrovmImageRequest_resources = &s6EES
+var CreateMicrovmImageRequest_additionalOsCapabilities = &sJeo2
+var CreateMicrovmImageRequest_hooks = &sVN7a
+var CreateMicrovmImageRequest_environmentVariables = &sXD3F
+var CreateMicrovmImageRequest_kmsKeyIdentifier = &s5MRL
+var CreateMicrovmImageRequest_name = &sUVhU
+var CreateMicrovmImageRequest_tags = &sWJHV
+var CreateMicrovmImageRequest_clientToken = &sUgAC
+
+var CreateMicrovmImageResponse = &sDPgs
+var CreateMicrovmImageResponse_imageArn = &sBAm8
+var CreateMicrovmImageResponse_name = &sBZjH
+var CreateMicrovmImageResponse_state = &sSz9J
+var CreateMicrovmImageResponse_latestActiveImageVersion = &seO1k
+var CreateMicrovmImageResponse_latestFailedImageVersion = &syZt1
+var CreateMicrovmImageResponse_createdAt = &sB8Kg
+var CreateMicrovmImageResponse_baseImageArn = &sDUpq
+var CreateMicrovmImageResponse_baseImageVersion = &svxUg
+var CreateMicrovmImageResponse_buildRoleArn = &sf3BX
+var CreateMicrovmImageResponse_description = &svEtS
+var CreateMicrovmImageResponse_codeArtifact = &sHcIm
+var CreateMicrovmImageResponse_logging = &s4ASs
+var CreateMicrovmImageResponse_egressNetworkConnectors = &sooEg
+var CreateMicrovmImageResponse_cpuConfigurations = &seo8R
+var CreateMicrovmImageResponse_resources = &sQxCQ
+var CreateMicrovmImageResponse_additionalOsCapabilities = &sRxDp
+var CreateMicrovmImageResponse_hooks = &sbSRO
+var CreateMicrovmImageResponse_environmentVariables = &sGECh
+var CreateMicrovmImageResponse_kmsKeyIdentifier = &s4LOo
+var CreateMicrovmImageResponse_tags = &sRDU2
+var CreateMicrovmImageResponse_updatedAt = &sXrDq
+var CreateMicrovmImageResponse_imageVersion = &sSMbg
+
+var CreateMicrovmShellAuthTokenRequest = &sLBZc
+var CreateMicrovmShellAuthTokenRequest_microvmIdentifier = &soekt
+var CreateMicrovmShellAuthTokenRequest_expirationInMinutes = &sQeab
+
+var CreateMicrovmShellAuthTokenResponse = &sOYAc
+var CreateMicrovmShellAuthTokenResponse_authToken = &s61Xc
+
+var DeleteMicrovmImageInput = &swjwn
+var DeleteMicrovmImageInput_imageIdentifier = &sZMSd
+
+var DeleteMicrovmImageOutput = &sINz9
+var DeleteMicrovmImageOutput_imageIdentifier = &sFXjd
+var DeleteMicrovmImageOutput_state = &sguH3
+
+var DeleteMicrovmImageVersionInput = &s6AxR
+var DeleteMicrovmImageVersionInput_imageIdentifier = &s0DwY
+var DeleteMicrovmImageVersionInput_imageVersion = &s6j1c
+
+var DeleteMicrovmImageVersionOutput = &skrFP
+var DeleteMicrovmImageVersionOutput_imageIdentifier = &s5BAN
+var DeleteMicrovmImageVersionOutput_imageVersion = &s9R1X
+var DeleteMicrovmImageVersionOutput_state = &syoBs
+
+var GetMicrovmImageBuildInput = &sGOlg
+var GetMicrovmImageBuildInput_imageIdentifier = &sOO3G
+var GetMicrovmImageBuildInput_imageVersion = &sZAiq
+var GetMicrovmImageBuildInput_buildId = &s6gGG
+
+var GetMicrovmImageBuildOutput = &sPKsK
+var GetMicrovmImageBuildOutput_imageArn = &sHQKq
+var GetMicrovmImageBuildOutput_imageVersion = &sXgJx
+var GetMicrovmImageBuildOutput_buildId = &sXSTG
+var GetMicrovmImageBuildOutput_buildState = &smJmQ
+var GetMicrovmImageBuildOutput_architecture = &sd10Q
+var GetMicrovmImageBuildOutput_chipset = &snC3V
+var GetMicrovmImageBuildOutput_chipsetGeneration = &scn2I
+var GetMicrovmImageBuildOutput_stateReason = &sE4Gr
+var GetMicrovmImageBuildOutput_createdAt = &soybd
+var GetMicrovmImageBuildOutput_snapshotBuild = &sZiYQ
+
+var GetMicrovmImageInput = &sT8k3
+var GetMicrovmImageInput_imageIdentifier = &skrwG
+
+var GetMicrovmImageOutput = &s1XyW
+var GetMicrovmImageOutput_imageArn = &sSMW7
+var GetMicrovmImageOutput_name = &sO3ZY
+var GetMicrovmImageOutput_state = &sbIXs
+var GetMicrovmImageOutput_latestActiveImageVersion = &seHBM
+var GetMicrovmImageOutput_latestFailedImageVersion = &sSvXb
+var GetMicrovmImageOutput_createdAt = &sNlbE
+var GetMicrovmImageOutput_tags = &sQYGE
+var GetMicrovmImageOutput_updatedAt = &swMqi
+
+var GetMicrovmImageVersionInput = &sjQiY
+var GetMicrovmImageVersionInput_imageIdentifier = &sS1X7
+var GetMicrovmImageVersionInput_imageVersion = &s4ChM
+
+var GetMicrovmImageVersionOutput = &sBfNW
+var GetMicrovmImageVersionOutput_baseImageArn = &sHfMl
+var GetMicrovmImageVersionOutput_baseImageVersion = &sUUwF
+var GetMicrovmImageVersionOutput_buildRoleArn = &sT4Ww
+var GetMicrovmImageVersionOutput_description = &sHqeb
+var GetMicrovmImageVersionOutput_codeArtifact = &sUC7M
+var GetMicrovmImageVersionOutput_logging = &sS0iq
+var GetMicrovmImageVersionOutput_egressNetworkConnectors = &sSqP0
+var GetMicrovmImageVersionOutput_cpuConfigurations = &szvqI
+var GetMicrovmImageVersionOutput_resources = &sKgrq
+var GetMicrovmImageVersionOutput_additionalOsCapabilities = &s0fFf
+var GetMicrovmImageVersionOutput_hooks = &sB20O
+var GetMicrovmImageVersionOutput_environmentVariables = &sZ3W1
+var GetMicrovmImageVersionOutput_kmsKeyIdentifier = &suquZ
+var GetMicrovmImageVersionOutput_imageArn = &sSXfR
+var GetMicrovmImageVersionOutput_imageVersion = &sqgsn
+var GetMicrovmImageVersionOutput_state = &sPiK7
+var GetMicrovmImageVersionOutput_status = &siqyo
+var GetMicrovmImageVersionOutput_createdAt = &sSgHk
+var GetMicrovmImageVersionOutput_updatedAt = &s6Zn4
+var GetMicrovmImageVersionOutput_stateReason = &sdfOp
+var GetMicrovmImageVersionOutput_tags = &su3QS
+
+var GetMicrovmRequest = &sm29e
+var GetMicrovmRequest_microvmIdentifier = &sUH4b
+
+var GetMicrovmResponse = &suICS
+var GetMicrovmResponse_microvmId = &sAc7o
+var GetMicrovmResponse_state = &sTGNj
+var GetMicrovmResponse_endpoint = &slibA
+var GetMicrovmResponse_imageArn = &sylpS
+var GetMicrovmResponse_imageVersion = &sfSm2
+var GetMicrovmResponse_executionRoleArn = &sAozK
+var GetMicrovmResponse_idlePolicy = &s4bfI
+var GetMicrovmResponse_maximumDurationInSeconds = &sobVu
+var GetMicrovmResponse_startedAt = &sQyal
+var GetMicrovmResponse_terminatedAt = &sXs5m
+var GetMicrovmResponse_stateReason = &sjpix
+var GetMicrovmResponse_kmsKeyIdentifier = &sUCUX
+var GetMicrovmResponse_ingressNetworkConnectors = &sDmqy
+var GetMicrovmResponse_egressNetworkConnectors = &sSVAR
+
+var ListManagedMicrovmImagesInput = &skQrN
+var ListManagedMicrovmImagesInput_maxResults = &seeua
+var ListManagedMicrovmImagesInput_nextToken = &sFJ6b
+
+var ListManagedMicrovmImagesOutput = &s6EWl
+var ListManagedMicrovmImagesOutput_nextToken = &sMNF5
+var ListManagedMicrovmImagesOutput_items = &sYoBU
+
+var ListManagedMicrovmImageVersionsInput = &s347t
+var ListManagedMicrovmImageVersionsInput_maxResults = &sIJOI
+var ListManagedMicrovmImageVersionsInput_nextToken = &sHNjM
+var ListManagedMicrovmImageVersionsInput_imageIdentifier = &s7NXC
+
+var ListManagedMicrovmImageVersionsOutput = &s7EtX
+var ListManagedMicrovmImageVersionsOutput_nextToken = &s5UnA
+var ListManagedMicrovmImageVersionsOutput_items = &s3JH0
+
+var ListMicrovmImageBuildsInput = &s21RB
+var ListMicrovmImageBuildsInput_maxResults = &snTHU
+var ListMicrovmImageBuildsInput_nextToken = &sJ8Y1
+var ListMicrovmImageBuildsInput_imageIdentifier = &sFuvt
+var ListMicrovmImageBuildsInput_imageVersion = &s0qlg
+var ListMicrovmImageBuildsInput_architecture = &syBEn
+var ListMicrovmImageBuildsInput_chipset = &sEagq
+var ListMicrovmImageBuildsInput_chipsetGeneration = &s1XEB
+
+var ListMicrovmImageBuildsOutput = &sGwxz
+var ListMicrovmImageBuildsOutput_nextToken = &skaB3
+var ListMicrovmImageBuildsOutput_items = &s64yj
+
+var ListMicrovmImagesRequest = &sxCwC
+var ListMicrovmImagesRequest_maxResults = &sz2t7
+var ListMicrovmImagesRequest_nextToken = &s61Ye
+var ListMicrovmImagesRequest_nameFilter = &sM2TU
+
+var ListMicrovmImagesResponse = &shlJD
+var ListMicrovmImagesResponse_nextToken = &sRAgi
+var ListMicrovmImagesResponse_items = &syCjR
+
+var ListMicrovmImageVersionsInput = &ssuOX
+var ListMicrovmImageVersionsInput_maxResults = &sN5vQ
+var ListMicrovmImageVersionsInput_nextToken = &sx1Js
+var ListMicrovmImageVersionsInput_imageIdentifier = &sdAHL
+
+var ListMicrovmImageVersionsOutput = &sapR7
+var ListMicrovmImageVersionsOutput_nextToken = &sNPMt
+var ListMicrovmImageVersionsOutput_items = &sXnzP
+
+var ListMicrovmsRequest = &szJ1n
+var ListMicrovmsRequest_maxResults = &szGdl
+var ListMicrovmsRequest_nextToken = &sC93L
+var ListMicrovmsRequest_imageIdentifier = &sLR4J
+var ListMicrovmsRequest_imageVersion = &skRSO
+
+var ListMicrovmsResponse = &s331p
+var ListMicrovmsResponse_nextToken = &s7OZV
+var ListMicrovmsResponse_items = &sGXnP
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_Resource = &sNkSc
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_Tags = &sAtX6
+
+var ResumeMicrovmRequest = &spax0
+var ResumeMicrovmRequest_microvmIdentifier = &sNhk0
+
+var ResumeMicrovmResponse = &sjQ0v
+
+var RunMicrovmRequest = &sHcsC
+var RunMicrovmRequest_ingressNetworkConnectors = &sWXut
+var RunMicrovmRequest_egressNetworkConnectors = &sfnCA
+var RunMicrovmRequest_imageIdentifier = &sjkUl
+var RunMicrovmRequest_imageVersion = &spKdI
+var RunMicrovmRequest_executionRoleArn = &srrnK
+var RunMicrovmRequest_idlePolicy = &sBFdd
+var RunMicrovmRequest_logging = &sX7g7
+var RunMicrovmRequest_kmsKeyIdentifier = &sddpE
+var RunMicrovmRequest_runHookPayload = &sZAaU
+var RunMicrovmRequest_maximumDurationInSeconds = &sKfta
+var RunMicrovmRequest_clientToken = &sq4Xh
+
+var RunMicrovmResponse = &s0xvT
+var RunMicrovmResponse_microvmId = &sLaCm
+var RunMicrovmResponse_state = &semQh
+var RunMicrovmResponse_endpoint = &sXyMp
+var RunMicrovmResponse_imageArn = &s9vpe
+var RunMicrovmResponse_imageVersion = &sQQZe
+var RunMicrovmResponse_executionRoleArn = &sRD6P
+var RunMicrovmResponse_idlePolicy = &sBhn2
+var RunMicrovmResponse_maximumDurationInSeconds = &s2vdR
+var RunMicrovmResponse_startedAt = &sLLtX
+var RunMicrovmResponse_terminatedAt = &sh8ex
+var RunMicrovmResponse_stateReason = &spFNO
+var RunMicrovmResponse_kmsKeyIdentifier = &skaLw
+var RunMicrovmResponse_ingressNetworkConnectors = &sABQ8
+var RunMicrovmResponse_egressNetworkConnectors = &sCeRL
+
+var SuspendMicrovmRequest = &skZJ2
+var SuspendMicrovmRequest_microvmIdentifier = &sEBZx
+
+var SuspendMicrovmResponse = &sZifU
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_Resource = &stGFR
+var TagResourceRequest_Tags = &seLaW
+
+var TerminateMicrovmRequest = &sUdi2
+var TerminateMicrovmRequest_microvmIdentifier = &smKKx
+
+var TerminateMicrovmResponse = &sIisv
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_Resource = &sg5lT
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateMicrovmImageRequest = &sbVcF
+var UpdateMicrovmImageRequest_baseImageArn = &sT8X4
+var UpdateMicrovmImageRequest_baseImageVersion = &s5Pgt
+var UpdateMicrovmImageRequest_buildRoleArn = &s6Cx1
+var UpdateMicrovmImageRequest_description = &sPyhw
+var UpdateMicrovmImageRequest_codeArtifact = &sBULu
+var UpdateMicrovmImageRequest_logging = &sMNYU
+var UpdateMicrovmImageRequest_egressNetworkConnectors = &sSbCV
+var UpdateMicrovmImageRequest_cpuConfigurations = &sQxXD
+var UpdateMicrovmImageRequest_resources = &s74qp
+var UpdateMicrovmImageRequest_additionalOsCapabilities = &s8fNR
+var UpdateMicrovmImageRequest_hooks = &s2T1w
+var UpdateMicrovmImageRequest_environmentVariables = &sj7sT
+var UpdateMicrovmImageRequest_kmsKeyIdentifier = &shK9l
+var UpdateMicrovmImageRequest_imageIdentifier = &sGg1U
+var UpdateMicrovmImageRequest_clientToken = &smBd9
+
+var UpdateMicrovmImageResponse = &s7x6k
+var UpdateMicrovmImageResponse_imageArn = &sHZyW
+var UpdateMicrovmImageResponse_name = &saTKq
+var UpdateMicrovmImageResponse_state = &syFS2
+var UpdateMicrovmImageResponse_latestActiveImageVersion = &sNAZX
+var UpdateMicrovmImageResponse_latestFailedImageVersion = &shBwV
+var UpdateMicrovmImageResponse_createdAt = &sx4GL
+var UpdateMicrovmImageResponse_baseImageArn = &sSqQK
+var UpdateMicrovmImageResponse_baseImageVersion = &soRQc
+var UpdateMicrovmImageResponse_buildRoleArn = &suRLc
+var UpdateMicrovmImageResponse_description = &scl1r
+var UpdateMicrovmImageResponse_codeArtifact = &snBg6
+var UpdateMicrovmImageResponse_logging = &s8cBA
+var UpdateMicrovmImageResponse_egressNetworkConnectors = &sBE3X
+var UpdateMicrovmImageResponse_cpuConfigurations = &s7PBH
+var UpdateMicrovmImageResponse_resources = &sYmny
+var UpdateMicrovmImageResponse_additionalOsCapabilities = &sEuRX
+var UpdateMicrovmImageResponse_hooks = &sK133
+var UpdateMicrovmImageResponse_environmentVariables = &sxDu6
+var UpdateMicrovmImageResponse_kmsKeyIdentifier = &s94M4
+var UpdateMicrovmImageResponse_updatedAt = &sYUL4
+var UpdateMicrovmImageResponse_imageVersion = &s6pFd
+
+var UpdateMicrovmImageVersionRequest = &smGfR
+var UpdateMicrovmImageVersionRequest_imageIdentifier = &sHalM
+var UpdateMicrovmImageVersionRequest_imageVersion = &s3zY8
+var UpdateMicrovmImageVersionRequest_status = &s5WFS
+
+var UpdateMicrovmImageVersionResponse = &srWHE
+var UpdateMicrovmImageVersionResponse_baseImageArn = &s4mF7
+var UpdateMicrovmImageVersionResponse_baseImageVersion = &szKaN
+var UpdateMicrovmImageVersionResponse_buildRoleArn = &shhPr
+var UpdateMicrovmImageVersionResponse_description = &szIoo
+var UpdateMicrovmImageVersionResponse_codeArtifact = &sIGs2
+var UpdateMicrovmImageVersionResponse_logging = &s4F9M
+var UpdateMicrovmImageVersionResponse_egressNetworkConnectors = &sxl9g
+var UpdateMicrovmImageVersionResponse_cpuConfigurations = &sVpzk
+var UpdateMicrovmImageVersionResponse_resources = &sF5Ur
+var UpdateMicrovmImageVersionResponse_additionalOsCapabilities = &szBi2
+var UpdateMicrovmImageVersionResponse_hooks = &sniFS
+var UpdateMicrovmImageVersionResponse_environmentVariables = &srVrN
+var UpdateMicrovmImageVersionResponse_kmsKeyIdentifier = &sGa6r
+var UpdateMicrovmImageVersionResponse_imageArn = &svfaa
+var UpdateMicrovmImageVersionResponse_imageVersion = &sY7hZ
+var UpdateMicrovmImageVersionResponse_state = &sU8uK
+var UpdateMicrovmImageVersionResponse_status = &sPW3n
+var UpdateMicrovmImageVersionResponse_createdAt = &sPN5D
+var UpdateMicrovmImageVersionResponse_updatedAt = &s8x6m
+var UpdateMicrovmImageVersionResponse_stateReason = &s5j6E
+var UpdateMicrovmImageVersionResponse_tags = &sMyGc
+
+var LambdaMicrovms = &smithy.ServiceSchema{Schema: &saVbv, Version: "2025-09-09"}

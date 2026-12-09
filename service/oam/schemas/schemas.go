@@ -7,901 +7,801 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateLink                                       smithy.SchemaExtensions
-	eCreateSink                                       smithy.SchemaExtensions
-	eDeleteLink                                       smithy.SchemaExtensions
-	eDeleteSink                                       smithy.SchemaExtensions
-	eGetLink                                          smithy.SchemaExtensions
-	eGetSink                                          smithy.SchemaExtensions
-	eGetSinkPolicy                                    smithy.SchemaExtensions
-	eListAttachedLinks                                smithy.SchemaExtensions
-	eListLinks                                        smithy.SchemaExtensions
-	eListSinks                                        smithy.SchemaExtensions
-	eListTagsForResource                              smithy.SchemaExtensions
-	ePutSinkPolicy                                    smithy.SchemaExtensions
-	eTagResource                                      smithy.SchemaExtensions
-	eUntagResource                                    smithy.SchemaExtensions
-	eUpdateLink                                       smithy.SchemaExtensions
-	e_oamservice                                      smithy.SchemaExtensions
-	e_Arn                                             smithy.SchemaExtensions
-	eConflictException                                smithy.SchemaExtensions
-	eConflictException_Message                        smithy.SchemaExtensions
-	eConflictException_amznErrorType                  smithy.SchemaExtensions
-	e_IncludeTags                                     smithy.SchemaExtensions
-	eInternalServiceFault                             smithy.SchemaExtensions
-	eInternalServiceFault_Message                     smithy.SchemaExtensions
-	eInternalServiceFault_amznErrorType               smithy.SchemaExtensions
-	eInvalidParameterException                        smithy.SchemaExtensions
-	eInvalidParameterException_message                smithy.SchemaExtensions
-	eInvalidParameterException_amznErrorType          smithy.SchemaExtensions
-	e_LabelTemplate                                   smithy.SchemaExtensions
-	eLinkConfiguration                                smithy.SchemaExtensions
-	eLinkConfiguration_LogGroupConfiguration          smithy.SchemaExtensions
-	eLinkConfiguration_MetricConfiguration            smithy.SchemaExtensions
-	eListAttachedLinksItem                            smithy.SchemaExtensions
-	eListAttachedLinksItem_Label                      smithy.SchemaExtensions
-	eListAttachedLinksItem_LinkArn                    smithy.SchemaExtensions
-	eListAttachedLinksItem_ResourceTypes              smithy.SchemaExtensions
-	e_ListAttachedLinksItems                          smithy.SchemaExtensions
-	e_ListAttachedLinksItems_member                   smithy.SchemaExtensions
-	e_ListAttachedLinksMaxResults                     smithy.SchemaExtensions
-	eListLinksItem                                    smithy.SchemaExtensions
-	eListLinksItem_Arn                                smithy.SchemaExtensions
-	eListLinksItem_Id                                 smithy.SchemaExtensions
-	eListLinksItem_Label                              smithy.SchemaExtensions
-	eListLinksItem_ResourceTypes                      smithy.SchemaExtensions
-	eListLinksItem_SinkArn                            smithy.SchemaExtensions
-	e_ListLinksItems                                  smithy.SchemaExtensions
-	e_ListLinksItems_member                           smithy.SchemaExtensions
-	e_ListLinksMaxResults                             smithy.SchemaExtensions
-	eListSinksItem                                    smithy.SchemaExtensions
-	eListSinksItem_Arn                                smithy.SchemaExtensions
-	eListSinksItem_Id                                 smithy.SchemaExtensions
-	eListSinksItem_Name                               smithy.SchemaExtensions
-	e_ListSinksItems                                  smithy.SchemaExtensions
-	e_ListSinksItems_member                           smithy.SchemaExtensions
-	e_ListSinksMaxResults                             smithy.SchemaExtensions
-	eLogGroupConfiguration                            smithy.SchemaExtensions
-	eLogGroupConfiguration_Filter                     smithy.SchemaExtensions
-	e_LogsFilter                                      smithy.SchemaExtensions
-	eMetricConfiguration                              smithy.SchemaExtensions
-	eMetricConfiguration_Filter                       smithy.SchemaExtensions
-	e_MetricsFilter                                   smithy.SchemaExtensions
-	eMissingRequiredParameterException                smithy.SchemaExtensions
-	eMissingRequiredParameterException_message        smithy.SchemaExtensions
-	eMissingRequiredParameterException_amznErrorType  smithy.SchemaExtensions
-	e_NextToken                                       smithy.SchemaExtensions
-	e_ResourceIdentifier                              smithy.SchemaExtensions
-	eResourceNotFoundException                        smithy.SchemaExtensions
-	eResourceNotFoundException_Message                smithy.SchemaExtensions
-	eResourceNotFoundException_amznErrorType          smithy.SchemaExtensions
-	eResourceType                                     smithy.SchemaExtensions
-	eResourceType_AWS_CLOUDWATCH_METRIC               smithy.SchemaExtensions
-	eResourceType_AWS_LOGS_LOGGROUP                   smithy.SchemaExtensions
-	eResourceType_AWS_XRAY_TRACE                      smithy.SchemaExtensions
-	eResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION smithy.SchemaExtensions
-	eResourceType_AWS_INTERNETMONITOR_MONITOR         smithy.SchemaExtensions
-	eResourceType_AWS_APPLICATION_SIGNALS_SERVICE     smithy.SchemaExtensions
-	eResourceType_AWS_APPLICATION_SIGNALS_SLO         smithy.SchemaExtensions
-	e_ResourceTypesInput                              smithy.SchemaExtensions
-	e_ResourceTypesInput_member                       smithy.SchemaExtensions
-	e_ResourceTypesOutput                             smithy.SchemaExtensions
-	e_ResourceTypesOutput_member                      smithy.SchemaExtensions
-	eServiceQuotaExceededException                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message            smithy.SchemaExtensions
-	eServiceQuotaExceededException_amznErrorType      smithy.SchemaExtensions
-	e_SinkName                                        smithy.SchemaExtensions
-	e_SinkPolicy                                      smithy.SchemaExtensions
-	e_TagKey                                          smithy.SchemaExtensions
-	e_TagKeys                                         smithy.SchemaExtensions
-	e_TagKeys_member                                  smithy.SchemaExtensions
-	e_TagMapInput                                     smithy.SchemaExtensions
-	e_TagMapInput_key                                 smithy.SchemaExtensions
-	e_TagMapInput_value                               smithy.SchemaExtensions
-	e_TagMapOutput                                    smithy.SchemaExtensions
-	e_TagMapOutput_key                                smithy.SchemaExtensions
-	e_TagMapOutput_value                              smithy.SchemaExtensions
-	e_TagValue                                        smithy.SchemaExtensions
-	eTooManyTagsException                             smithy.SchemaExtensions
-	eTooManyTagsException_Message                     smithy.SchemaExtensions
-	eValidationException                              smithy.SchemaExtensions
-	eValidationException_Message                      smithy.SchemaExtensions
-	eCreateLinkInput                                  smithy.SchemaExtensions
-	eCreateLinkInput_LabelTemplate                    smithy.SchemaExtensions
-	eCreateLinkInput_ResourceTypes                    smithy.SchemaExtensions
-	eCreateLinkInput_SinkIdentifier                   smithy.SchemaExtensions
-	eCreateLinkInput_Tags                             smithy.SchemaExtensions
-	eCreateLinkInput_LinkConfiguration                smithy.SchemaExtensions
-	eCreateLinkOutput                                 smithy.SchemaExtensions
-	eCreateLinkOutput_Arn                             smithy.SchemaExtensions
-	eCreateLinkOutput_Id                              smithy.SchemaExtensions
-	eCreateLinkOutput_Label                           smithy.SchemaExtensions
-	eCreateLinkOutput_LabelTemplate                   smithy.SchemaExtensions
-	eCreateLinkOutput_ResourceTypes                   smithy.SchemaExtensions
-	eCreateLinkOutput_SinkArn                         smithy.SchemaExtensions
-	eCreateLinkOutput_Tags                            smithy.SchemaExtensions
-	eCreateLinkOutput_LinkConfiguration               smithy.SchemaExtensions
-	eCreateSinkInput                                  smithy.SchemaExtensions
-	eCreateSinkInput_Name                             smithy.SchemaExtensions
-	eCreateSinkInput_Tags                             smithy.SchemaExtensions
-	eCreateSinkOutput                                 smithy.SchemaExtensions
-	eCreateSinkOutput_Arn                             smithy.SchemaExtensions
-	eCreateSinkOutput_Id                              smithy.SchemaExtensions
-	eCreateSinkOutput_Name                            smithy.SchemaExtensions
-	eCreateSinkOutput_Tags                            smithy.SchemaExtensions
-	eDeleteLinkInput                                  smithy.SchemaExtensions
-	eDeleteLinkInput_Identifier                       smithy.SchemaExtensions
-	eDeleteLinkOutput                                 smithy.SchemaExtensions
-	eDeleteSinkInput                                  smithy.SchemaExtensions
-	eDeleteSinkInput_Identifier                       smithy.SchemaExtensions
-	eDeleteSinkOutput                                 smithy.SchemaExtensions
-	eGetLinkInput                                     smithy.SchemaExtensions
-	eGetLinkInput_Identifier                          smithy.SchemaExtensions
-	eGetLinkInput_IncludeTags                         smithy.SchemaExtensions
-	eGetLinkOutput                                    smithy.SchemaExtensions
-	eGetLinkOutput_Arn                                smithy.SchemaExtensions
-	eGetLinkOutput_Id                                 smithy.SchemaExtensions
-	eGetLinkOutput_Label                              smithy.SchemaExtensions
-	eGetLinkOutput_LabelTemplate                      smithy.SchemaExtensions
-	eGetLinkOutput_ResourceTypes                      smithy.SchemaExtensions
-	eGetLinkOutput_SinkArn                            smithy.SchemaExtensions
-	eGetLinkOutput_Tags                               smithy.SchemaExtensions
-	eGetLinkOutput_LinkConfiguration                  smithy.SchemaExtensions
-	eGetSinkInput                                     smithy.SchemaExtensions
-	eGetSinkInput_Identifier                          smithy.SchemaExtensions
-	eGetSinkInput_IncludeTags                         smithy.SchemaExtensions
-	eGetSinkOutput                                    smithy.SchemaExtensions
-	eGetSinkOutput_Arn                                smithy.SchemaExtensions
-	eGetSinkOutput_Id                                 smithy.SchemaExtensions
-	eGetSinkOutput_Name                               smithy.SchemaExtensions
-	eGetSinkOutput_Tags                               smithy.SchemaExtensions
-	eGetSinkPolicyInput                               smithy.SchemaExtensions
-	eGetSinkPolicyInput_SinkIdentifier                smithy.SchemaExtensions
-	eGetSinkPolicyOutput                              smithy.SchemaExtensions
-	eGetSinkPolicyOutput_SinkArn                      smithy.SchemaExtensions
-	eGetSinkPolicyOutput_SinkId                       smithy.SchemaExtensions
-	eGetSinkPolicyOutput_Policy                       smithy.SchemaExtensions
-	eListAttachedLinksInput                           smithy.SchemaExtensions
-	eListAttachedLinksInput_MaxResults                smithy.SchemaExtensions
-	eListAttachedLinksInput_NextToken                 smithy.SchemaExtensions
-	eListAttachedLinksInput_SinkIdentifier            smithy.SchemaExtensions
-	eListAttachedLinksOutput                          smithy.SchemaExtensions
-	eListAttachedLinksOutput_Items                    smithy.SchemaExtensions
-	eListAttachedLinksOutput_NextToken                smithy.SchemaExtensions
-	eListLinksInput                                   smithy.SchemaExtensions
-	eListLinksInput_MaxResults                        smithy.SchemaExtensions
-	eListLinksInput_NextToken                         smithy.SchemaExtensions
-	eListLinksOutput                                  smithy.SchemaExtensions
-	eListLinksOutput_Items                            smithy.SchemaExtensions
-	eListLinksOutput_NextToken                        smithy.SchemaExtensions
-	eListSinksInput                                   smithy.SchemaExtensions
-	eListSinksInput_MaxResults                        smithy.SchemaExtensions
-	eListSinksInput_NextToken                         smithy.SchemaExtensions
-	eListSinksOutput                                  smithy.SchemaExtensions
-	eListSinksOutput_Items                            smithy.SchemaExtensions
-	eListSinksOutput_NextToken                        smithy.SchemaExtensions
-	eListTagsForResourceInput                         smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceArn             smithy.SchemaExtensions
-	eListTagsForResourceOutput                        smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                   smithy.SchemaExtensions
-	ePutSinkPolicyInput                               smithy.SchemaExtensions
-	ePutSinkPolicyInput_SinkIdentifier                smithy.SchemaExtensions
-	ePutSinkPolicyInput_Policy                        smithy.SchemaExtensions
-	ePutSinkPolicyOutput                              smithy.SchemaExtensions
-	ePutSinkPolicyOutput_SinkArn                      smithy.SchemaExtensions
-	ePutSinkPolicyOutput_SinkId                       smithy.SchemaExtensions
-	ePutSinkPolicyOutput_Policy                       smithy.SchemaExtensions
-	eTagResourceInput                                 smithy.SchemaExtensions
-	eTagResourceInput_ResourceArn                     smithy.SchemaExtensions
-	eTagResourceInput_Tags                            smithy.SchemaExtensions
-	eTagResourceOutput                                smithy.SchemaExtensions
-	eUntagResourceInput                               smithy.SchemaExtensions
-	eUntagResourceInput_ResourceArn                   smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                       smithy.SchemaExtensions
-	eUntagResourceOutput                              smithy.SchemaExtensions
-	eUpdateLinkInput                                  smithy.SchemaExtensions
-	eUpdateLinkInput_Identifier                       smithy.SchemaExtensions
-	eUpdateLinkInput_ResourceTypes                    smithy.SchemaExtensions
-	eUpdateLinkInput_LinkConfiguration                smithy.SchemaExtensions
-	eUpdateLinkInput_IncludeTags                      smithy.SchemaExtensions
-	eUpdateLinkOutput                                 smithy.SchemaExtensions
-	eUpdateLinkOutput_Arn                             smithy.SchemaExtensions
-	eUpdateLinkOutput_Id                              smithy.SchemaExtensions
-	eUpdateLinkOutput_Label                           smithy.SchemaExtensions
-	eUpdateLinkOutput_LabelTemplate                   smithy.SchemaExtensions
-	eUpdateLinkOutput_ResourceTypes                   smithy.SchemaExtensions
-	eUpdateLinkOutput_SinkArn                         smithy.SchemaExtensions
-	eUpdateLinkOutput_Tags                            smithy.SchemaExtensions
-	eUpdateLinkOutput_LinkConfiguration               smithy.SchemaExtensions
+const ns = "com.amazonaws.oam"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iCreateLink                        = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "CreateLink"}
-	iCreateSink                        = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "CreateSink"}
-	iDeleteLink                        = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "DeleteLink"}
-	iDeleteSink                        = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "DeleteSink"}
-	iGetLink                           = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetLink"}
-	iGetSink                           = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetSink"}
-	iGetSinkPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetSinkPolicy"}
-	iListAttachedLinks                 = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListAttachedLinks"}
-	iListLinks                         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListLinks"}
-	iListSinks                         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListSinks"}
-	iListTagsForResource               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListTagsForResource"}
-	iPutSinkPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "PutSinkPolicy"}
-	iTagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagResource"}
-	iUntagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "UntagResource"}
-	iUpdateLink                        = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "UpdateLink"}
-	i_oamservice                       = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "oamservice"}
-	i_Arn                              = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "Arn"}
-	iConflictException                 = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ConflictException"}
-	i_IncludeTags                      = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "IncludeTags"}
-	iInternalServiceFault              = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "InternalServiceFault"}
-	iInvalidParameterException         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "InvalidParameterException"}
-	i_LabelTemplate                    = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "LabelTemplate"}
-	iLinkConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "LinkConfiguration"}
-	iListAttachedLinksItem             = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListAttachedLinksItem"}
-	i_ListAttachedLinksItems           = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListAttachedLinksItems"}
-	i_ListAttachedLinksMaxResults      = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListAttachedLinksMaxResults"}
-	iListLinksItem                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListLinksItem"}
-	i_ListLinksItems                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListLinksItems"}
-	i_ListLinksMaxResults              = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListLinksMaxResults"}
-	iListSinksItem                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListSinksItem"}
-	i_ListSinksItems                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListSinksItems"}
-	i_ListSinksMaxResults              = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListSinksMaxResults"}
-	iLogGroupConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "LogGroupConfiguration"}
-	i_LogsFilter                       = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "LogsFilter"}
-	iMetricConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "MetricConfiguration"}
-	i_MetricsFilter                    = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "MetricsFilter"}
-	iMissingRequiredParameterException = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "MissingRequiredParameterException"}
-	i_NextToken                        = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "NextToken"}
-	i_ResourceIdentifier               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ResourceIdentifier"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ResourceNotFoundException"}
-	iResourceType                      = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ResourceType"}
-	i_ResourceTypesInput               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ResourceTypesInput"}
-	i_ResourceTypesOutput              = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ResourceTypesOutput"}
-	iServiceQuotaExceededException     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ServiceQuotaExceededException"}
-	i_SinkName                         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "SinkName"}
-	i_SinkPolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "SinkPolicy"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagKey"}
-	i_TagKeys                          = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagKeys"}
-	i_TagMapInput                      = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagMapInput"}
-	i_TagMapOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagMapOutput"}
-	i_TagValue                         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagValue"}
-	iTooManyTagsException              = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TooManyTagsException"}
-	iValidationException               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ValidationException"}
-	iCreateLinkInput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "CreateLinkInput"}
-	iCreateLinkOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "CreateLinkOutput"}
-	iCreateSinkInput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "CreateSinkInput"}
-	iCreateSinkOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "CreateSinkOutput"}
-	iDeleteLinkInput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "DeleteLinkInput"}
-	iDeleteLinkOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "DeleteLinkOutput"}
-	iDeleteSinkInput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "DeleteSinkInput"}
-	iDeleteSinkOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "DeleteSinkOutput"}
-	iGetLinkInput                      = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetLinkInput"}
-	iGetLinkOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetLinkOutput"}
-	iGetSinkInput                      = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetSinkInput"}
-	iGetSinkOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetSinkOutput"}
-	iGetSinkPolicyInput                = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetSinkPolicyInput"}
-	iGetSinkPolicyOutput               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "GetSinkPolicyOutput"}
-	iListAttachedLinksInput            = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListAttachedLinksInput"}
-	iListAttachedLinksOutput           = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListAttachedLinksOutput"}
-	iListLinksInput                    = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListLinksInput"}
-	iListLinksOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListLinksOutput"}
-	iListSinksInput                    = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListSinksInput"}
-	iListSinksOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListSinksOutput"}
-	iListTagsForResourceInput          = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput         = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "ListTagsForResourceOutput"}
-	iPutSinkPolicyInput                = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "PutSinkPolicyInput"}
-	iPutSinkPolicyOutput               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "PutSinkPolicyOutput"}
-	iTagResourceInput                  = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagResourceInput"}
-	iTagResourceOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "TagResourceOutput"}
-	iUntagResourceInput                = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "UntagResourceInput"}
-	iUntagResourceOutput               = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "UntagResourceOutput"}
-	iUpdateLinkInput                   = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "UpdateLinkInput"}
-	iUpdateLinkOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.oam", Name: "UpdateLinkOutput"}
-	pString                            = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eB0Y0,
+	etI8d,
+	eVsjG,
+	eFOcL,
+	eypyH,
+	euPvs,
+	e5SBS,
+	eUwK6,
+	ea7fd,
+	eMTzj,
+	eM9Sf,
+	enDtd,
+	eTF9d,
+	edZFM,
+	eEDoQ,
+	eiJHC,
+	ec9eP,
+	erXRE, eNc7w, eaDnC,
+	e8PRX,
+	emfH0, eAe7E, epUkN,
+	eYGNY, e0pch, eFyDJ,
+	e5XHs,
+	egiEL, eqtWf, ewAiK,
+	ex0Fz, e4OMB, eOMRn, eKAgM,
+	e6PQ9, ehhXl,
+	ejptw,
+	eqLVs, exyYb, eBkOZ, eg8PY, e2ODa, elxuO,
+	e9L7Q, esamU,
+	eiTpj,
+	eFj0b, eXafQ, efNpa, eaxwN,
+	eQ8X2, enCMT,
+	eCBX1,
+	eUXW5, eApBx,
+	ecyI5,
+	eXwGs, e5UkA,
+	eNG6O,
+	e3UhQ, edCIn, eZZgz,
+	eEW8R,
+	ePXC9,
+	evunP, eYgrR, eaRqP,
+	e7i0o, eIhnn, eZssj, evYxq, enowf, euOsg, ecAxJ, eYTFc,
+	eAPjE, eR6SY,
+	eOVGy, eIUJQ,
+	e0a0b, eCqnO, e9Gup,
+	ewWRp,
+	e2Npg,
+	enU9A,
+	eZ7sN, eliN7,
+	eStzi, eOPJb, eRIWk,
+	ezKaV, e1mC5, ecFcB,
+	eH8rv,
+	eMPOC, e6tpU,
+	eOfYK, ed9Ix,
+	eru26, ea9K2, e8A8l, eoNjk, erHn9, eLihp,
+	eiIJ8, eNnno, efROB, e7XXv, e8ujO, eIhhk, ens69, eAHmV, eh1xh,
+	ehL0C, ejeFa, eOamf,
+	eAULx, edXRB, ejRuI, eZikP, e7is3,
+	eG3Gg, ejySl,
+	eZq0o,
+	e3ndX, eo96C,
+	eIJVe,
+	eMlSZ, ew9aq, eAAPe,
+	eFSEi, ejjN4, eaVNi, eP0vT, eHINi, eNAh3, elr9q, eX9M9, eXiRV,
+	evawq, eW9Nk, ewBPa,
+	ewoTi, eJyFg, e8ibm, eKK7f, eCNLD,
+	efvuh, e8jbs,
+	e3i9S, eX5U1, eg9Sd, eZVbI,
+	eK8Oc, emZ8b, ekUA4, erzrP,
+	ejt4Q, ejLb8, eLEzI,
+	ezZqz, e6QMD, eEHc8,
+	ebKjf, eJTwv, eEXsc,
+	ecn0y, eOczL, eRMPX,
+	e1SLt, eiTvz, ecgEm,
+	eICp0, ee0xn,
+	e1Zyj, ei1yv,
+	eEUU5, e0r6P, epT7s,
+	eoAmM, eVtAA, eiNgb, elxcB,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, e6zNB,
+	eXYR6,
+	e8lKL, eyQyB, eACfA, eOwbX, eHw84,
+	efZT1, epkLi, eNxEq, etzpD, eEUTo, eyX9j, eq90c, egl4X, eW8D0 smithy.SchemaExtensions
+
+var iB0Y0 = n("CreateLink")
+var itI8d = n("CreateSink")
+var iVsjG = n("DeleteLink")
+var iFOcL = n("DeleteSink")
+var iypyH = n("GetLink")
+var iuPvs = n("GetSink")
+var i5SBS = n("GetSinkPolicy")
+var iUwK6 = n("ListAttachedLinks")
+var ia7fd = n("ListLinks")
+var iMTzj = n("ListSinks")
+var iM9Sf = n("ListTagsForResource")
+var inDtd = n("PutSinkPolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iEDoQ = n("UpdateLink")
+var iiJHC = n("oamservice")
+var ic9eP = n("Arn")
+var irXRE = n("ConflictException")
+var i8PRX = n("IncludeTags")
+var imfH0 = n("InternalServiceFault")
+var iYGNY = n("InvalidParameterException")
+var i5XHs = n("LabelTemplate")
+var igiEL = n("LinkConfiguration")
+var ix0Fz = n("ListAttachedLinksItem")
+var i6PQ9 = n("ListAttachedLinksItems")
+var ijptw = n("ListAttachedLinksMaxResults")
+var iqLVs = n("ListLinksItem")
+var i9L7Q = n("ListLinksItems")
+var iiTpj = n("ListLinksMaxResults")
+var iFj0b = n("ListSinksItem")
+var iQ8X2 = n("ListSinksItems")
+var iCBX1 = n("ListSinksMaxResults")
+var iUXW5 = n("LogGroupConfiguration")
+var icyI5 = n("LogsFilter")
+var iXwGs = n("MetricConfiguration")
+var iNG6O = n("MetricsFilter")
+var i3UhQ = n("MissingRequiredParameterException")
+var iEW8R = n("NextToken")
+var iPXC9 = n("ResourceIdentifier")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var iAPjE = n("ResourceTypesInput")
+var iOVGy = n("ResourceTypesOutput")
+var i0a0b = n("ServiceQuotaExceededException")
+var iwWRp = n("SinkName")
+var i2Npg = n("SinkPolicy")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iStzi = n("TagMapInput")
+var izKaV = n("TagMapOutput")
+var iH8rv = n("TagValue")
+var iMPOC = n("TooManyTagsException")
+var iOfYK = n("ValidationException")
+var iru26 = n("CreateLinkInput")
+var iiIJ8 = n("CreateLinkOutput")
+var ihL0C = n("CreateSinkInput")
+var iAULx = n("CreateSinkOutput")
+var iG3Gg = n("DeleteLinkInput")
+var iZq0o = n("DeleteLinkOutput")
+var i3ndX = n("DeleteSinkInput")
+var iIJVe = n("DeleteSinkOutput")
+var iMlSZ = n("GetLinkInput")
+var iFSEi = n("GetLinkOutput")
+var ivawq = n("GetSinkInput")
+var iwoTi = n("GetSinkOutput")
+var ifvuh = n("GetSinkPolicyInput")
+var i3i9S = n("GetSinkPolicyOutput")
+var iK8Oc = n("ListAttachedLinksInput")
+var ijt4Q = n("ListAttachedLinksOutput")
+var izZqz = n("ListLinksInput")
+var ibKjf = n("ListLinksOutput")
+var icn0y = n("ListSinksInput")
+var i1SLt = n("ListSinksOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iEUU5 = n("PutSinkPolicyInput")
+var ioAmM = n("PutSinkPolicyOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var i8lKL = n("UpdateLinkInput")
+var ifZT1 = n("UpdateLinkOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateLink",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateSink",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteLink",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteSink",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetLink",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetSink",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetSinkPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListAttachedLinks",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListLinks",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListSinks",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutSinkPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateLink",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
-
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_amznErrorType}}
-var mInternalServiceFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceFault_Message, &sInternalServiceFault_amznErrorType}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message, &sInvalidParameterException_amznErrorType}}
-var mLinkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkConfiguration_LogGroupConfiguration, &sLinkConfiguration_MetricConfiguration}}
-var mListAttachedLinksItem = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachedLinksItem_Label, &sListAttachedLinksItem_LinkArn, &sListAttachedLinksItem_ResourceTypes}}
-var m_ListAttachedLinksItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListAttachedLinksItems_member}}
-var mListLinksItem = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinksItem_Arn, &sListLinksItem_Id, &sListLinksItem_Label, &sListLinksItem_ResourceTypes, &sListLinksItem_SinkArn}}
-var m_ListLinksItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListLinksItems_member}}
-var mListSinksItem = smithy.SchemaMembers{List: []*smithy.Schema{&sListSinksItem_Arn, &sListSinksItem_Id, &sListSinksItem_Name}}
-var m_ListSinksItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListSinksItems_member}}
-var mLogGroupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLogGroupConfiguration_Filter}}
-var mMetricConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricConfiguration_Filter}}
-var mMissingRequiredParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sMissingRequiredParameterException_message, &sMissingRequiredParameterException_amznErrorType}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_amznErrorType}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_AWS_CLOUDWATCH_METRIC, &sResourceType_AWS_LOGS_LOGGROUP, &sResourceType_AWS_XRAY_TRACE, &sResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION, &sResourceType_AWS_INTERNETMONITOR_MONITOR, &sResourceType_AWS_APPLICATION_SIGNALS_SERVICE, &sResourceType_AWS_APPLICATION_SIGNALS_SLO}}
-var m_ResourceTypesInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypesInput_member}}
-var m_ResourceTypesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypesOutput_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_amznErrorType}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMapInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMapInput_key, &s_TagMapInput_value}}
-var m_TagMapOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMapOutput_key, &s_TagMapOutput_value}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateLinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLinkInput_LabelTemplate, &sCreateLinkInput_ResourceTypes, &sCreateLinkInput_SinkIdentifier, &sCreateLinkInput_Tags, &sCreateLinkInput_LinkConfiguration}}
-var mCreateLinkOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLinkOutput_Arn, &sCreateLinkOutput_Id, &sCreateLinkOutput_Label, &sCreateLinkOutput_LabelTemplate, &sCreateLinkOutput_ResourceTypes, &sCreateLinkOutput_SinkArn, &sCreateLinkOutput_Tags, &sCreateLinkOutput_LinkConfiguration}}
-var mCreateSinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSinkInput_Name, &sCreateSinkInput_Tags}}
-var mCreateSinkOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSinkOutput_Arn, &sCreateSinkOutput_Id, &sCreateSinkOutput_Name, &sCreateSinkOutput_Tags}}
-var mDeleteLinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLinkInput_Identifier}}
-var mDeleteSinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSinkInput_Identifier}}
-var mGetLinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkInput_Identifier, &sGetLinkInput_IncludeTags}}
-var mGetLinkOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkOutput_Arn, &sGetLinkOutput_Id, &sGetLinkOutput_Label, &sGetLinkOutput_LabelTemplate, &sGetLinkOutput_ResourceTypes, &sGetLinkOutput_SinkArn, &sGetLinkOutput_Tags, &sGetLinkOutput_LinkConfiguration}}
-var mGetSinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSinkInput_Identifier, &sGetSinkInput_IncludeTags}}
-var mGetSinkOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSinkOutput_Arn, &sGetSinkOutput_Id, &sGetSinkOutput_Name, &sGetSinkOutput_Tags}}
-var mGetSinkPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSinkPolicyInput_SinkIdentifier}}
-var mGetSinkPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSinkPolicyOutput_SinkArn, &sGetSinkPolicyOutput_SinkId, &sGetSinkPolicyOutput_Policy}}
-var mListAttachedLinksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachedLinksInput_MaxResults, &sListAttachedLinksInput_NextToken, &sListAttachedLinksInput_SinkIdentifier}}
-var mListAttachedLinksOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachedLinksOutput_Items, &sListAttachedLinksOutput_NextToken}}
-var mListLinksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinksInput_MaxResults, &sListLinksInput_NextToken}}
-var mListLinksOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinksOutput_Items, &sListLinksOutput_NextToken}}
-var mListSinksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSinksInput_MaxResults, &sListSinksInput_NextToken}}
-var mListSinksOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSinksOutput_Items, &sListSinksOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mPutSinkPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSinkPolicyInput_SinkIdentifier, &sPutSinkPolicyInput_Policy}}
-var mPutSinkPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSinkPolicyOutput_SinkArn, &sPutSinkPolicyOutput_SinkId, &sPutSinkPolicyOutput_Policy}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceArn, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceArn, &sUntagResourceInput_TagKeys}}
-var mUpdateLinkInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkInput_Identifier, &sUpdateLinkInput_ResourceTypes, &sUpdateLinkInput_LinkConfiguration, &sUpdateLinkInput_IncludeTags}}
-var mUpdateLinkOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkOutput_Arn, &sUpdateLinkOutput_Id, &sUpdateLinkOutput_Label, &sUpdateLinkOutput_LabelTemplate, &sUpdateLinkOutput_ResourceTypes, &sUpdateLinkOutput_SinkArn, &sUpdateLinkOutput_Tags, &sUpdateLinkOutput_LinkConfiguration}}
-
-var sCreateLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLink, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateLink})
-var sCreateSink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSink, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateSink})
-var sDeleteLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLink, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLink})
-var sDeleteSink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSink, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSink})
-var sGetLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLink, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetLink})
-var sGetSink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSink, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetSink})
-var sGetSinkPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSinkPolicy, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetSinkPolicy})
-var sListAttachedLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedLinks, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListAttachedLinks})
-var sListLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinks, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListLinks})
-var sListSinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSinks, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListSinks})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutSinkPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSinkPolicy, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &ePutSinkPolicy})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLink, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLink})
-var s_oamservice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_oamservice, Type: smithy.ShapeTypeService, Ext: &e_oamservice})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_amznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amznErrorType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eConflictException_amznErrorType})
-var s_IncludeTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeTags, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeTags})
-var sInternalServiceFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceFault, Members: &mInternalServiceFault, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceFault})
-var sInternalServiceFault_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServiceFault_Message})
-var sInternalServiceFault_amznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amznErrorType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInternalServiceFault_amznErrorType})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidParameterException_amznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amznErrorType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_amznErrorType})
-var s_LabelTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelTemplate, Type: smithy.ShapeTypeString, Ext: &e_LabelTemplate})
-var sLinkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkConfiguration, Members: &mLinkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLinkConfiguration})
-var sLinkConfiguration_LogGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupConfiguration", ID: &iLogGroupConfiguration, Members: &mLogGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLinkConfiguration_LogGroupConfiguration})
-var sLinkConfiguration_MetricConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricConfiguration", ID: &iMetricConfiguration, Members: &mMetricConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLinkConfiguration_MetricConfiguration})
-var sListAttachedLinksItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedLinksItem, Members: &mListAttachedLinksItem, Type: smithy.ShapeTypeStructure, Ext: &eListAttachedLinksItem})
-var sListAttachedLinksItem_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAttachedLinksItem_Label})
-var sListAttachedLinksItem_LinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAttachedLinksItem_LinkArn})
-var sListAttachedLinksItem_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesOutput, Members: &m_ResourceTypesOutput, Type: smithy.ShapeTypeList, Ext: &eListAttachedLinksItem_ResourceTypes})
-var s_ListAttachedLinksItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListAttachedLinksItems, Members: &m_ListAttachedLinksItems, Type: smithy.ShapeTypeList, Ext: &e_ListAttachedLinksItems})
-var s_ListAttachedLinksItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListAttachedLinksItem, Members: &mListAttachedLinksItem, Type: smithy.ShapeTypeStructure, Ext: &e_ListAttachedLinksItems_member})
-var s_ListAttachedLinksMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListAttachedLinksMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListAttachedLinksMaxResults})
-var sListLinksItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinksItem, Members: &mListLinksItem, Type: smithy.ShapeTypeStructure, Ext: &eListLinksItem})
-var sListLinksItem_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinksItem_Arn})
-var sListLinksItem_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinksItem_Id})
-var sListLinksItem_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinksItem_Label})
-var sListLinksItem_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesOutput, Members: &m_ResourceTypesOutput, Type: smithy.ShapeTypeList, Ext: &eListLinksItem_ResourceTypes})
-var sListLinksItem_SinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinksItem_SinkArn})
-var s_ListLinksItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListLinksItems, Members: &m_ListLinksItems, Type: smithy.ShapeTypeList, Ext: &e_ListLinksItems})
-var s_ListLinksItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListLinksItem, Members: &mListLinksItem, Type: smithy.ShapeTypeStructure, Ext: &e_ListLinksItems_member})
-var s_ListLinksMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListLinksMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListLinksMaxResults})
-var sListSinksItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSinksItem, Members: &mListSinksItem, Type: smithy.ShapeTypeStructure, Ext: &eListSinksItem})
-var sListSinksItem_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSinksItem_Arn})
-var sListSinksItem_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSinksItem_Id})
-var sListSinksItem_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSinksItem_Name})
-var s_ListSinksItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListSinksItems, Members: &m_ListSinksItems, Type: smithy.ShapeTypeList, Ext: &e_ListSinksItems})
-var s_ListSinksItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListSinksItem, Members: &mListSinksItem, Type: smithy.ShapeTypeStructure, Ext: &e_ListSinksItems_member})
-var s_ListSinksMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListSinksMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListSinksMaxResults})
-var sLogGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogGroupConfiguration, Members: &mLogGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLogGroupConfiguration})
-var sLogGroupConfiguration_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &i_LogsFilter, Type: smithy.ShapeTypeString, Ext: &eLogGroupConfiguration_Filter})
-var s_LogsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogsFilter, Type: smithy.ShapeTypeString, Ext: &e_LogsFilter})
-var sMetricConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricConfiguration, Members: &mMetricConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMetricConfiguration})
-var sMetricConfiguration_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &i_MetricsFilter, Type: smithy.ShapeTypeString, Ext: &eMetricConfiguration_Filter})
-var s_MetricsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricsFilter, Type: smithy.ShapeTypeString, Ext: &e_MetricsFilter})
-var sMissingRequiredParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMissingRequiredParameterException, Members: &mMissingRequiredParameterException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eMissingRequiredParameterException})
-var sMissingRequiredParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMissingRequiredParameterException_message})
-var sMissingRequiredParameterException_amznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amznErrorType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eMissingRequiredParameterException_amznErrorType})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdentifier})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_amznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amznErrorType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_amznErrorType})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_AWS_CLOUDWATCH_METRIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUDWATCH_METRIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_CLOUDWATCH_METRIC})
-var sResourceType_AWS_LOGS_LOGGROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_LOGS_LOGGROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_LOGS_LOGGROUP})
-var sResourceType_AWS_XRAY_TRACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_XRAY_TRACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_XRAY_TRACE})
-var sResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_APPLICATIONINSIGHTS_APPLICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION})
-var sResourceType_AWS_INTERNETMONITOR_MONITOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_INTERNETMONITOR_MONITOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_INTERNETMONITOR_MONITOR})
-var sResourceType_AWS_APPLICATION_SIGNALS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_APPLICATION_SIGNALS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_APPLICATION_SIGNALS_SERVICE})
-var sResourceType_AWS_APPLICATION_SIGNALS_SLO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_APPLICATION_SIGNALS_SLO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AWS_APPLICATION_SIGNALS_SLO})
-var s_ResourceTypesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypesInput, Members: &m_ResourceTypesInput, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypesInput})
-var s_ResourceTypesInput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceTypesInput_member})
-var s_ResourceTypesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypesOutput, Members: &m_ResourceTypesOutput, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypesOutput})
-var s_ResourceTypesOutput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ResourceTypesOutput_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_amznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amznErrorType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_amznErrorType})
-var s_SinkName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SinkName, Type: smithy.ShapeTypeString, Ext: &e_SinkName})
-var s_SinkPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SinkPolicy, Type: smithy.ShapeTypeString, Ext: &e_SinkPolicy})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMapInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMapInput, Members: &m_TagMapInput, Type: smithy.ShapeTypeMap, Ext: &e_TagMapInput})
-var s_TagMapInput_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMapInput_key})
-var s_TagMapInput_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMapInput_value})
-var s_TagMapOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &e_TagMapOutput})
-var s_TagMapOutput_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMapOutput_key})
-var s_TagMapOutput_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMapOutput_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCreateLinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkInput, Members: &mCreateLinkInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkInput})
-var sCreateLinkInput_LabelTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelTemplate", ID: &i_LabelTemplate, Type: smithy.ShapeTypeString, Ext: &eCreateLinkInput_LabelTemplate})
-var sCreateLinkInput_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesInput, Members: &m_ResourceTypesInput, Type: smithy.ShapeTypeList, Ext: &eCreateLinkInput_ResourceTypes})
-var sCreateLinkInput_SinkIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateLinkInput_SinkIdentifier})
-var sCreateLinkInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapInput, Members: &m_TagMapInput, Type: smithy.ShapeTypeMap, Ext: &eCreateLinkInput_Tags})
-var sCreateLinkInput_LinkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkConfiguration", ID: &iLinkConfiguration, Members: &mLinkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkInput_LinkConfiguration})
-var sCreateLinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkOutput, Members: &mCreateLinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkOutput})
-var sCreateLinkOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkOutput_Arn})
-var sCreateLinkOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkOutput_Id})
-var sCreateLinkOutput_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkOutput_Label})
-var sCreateLinkOutput_LabelTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelTemplate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkOutput_LabelTemplate})
-var sCreateLinkOutput_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesOutput, Members: &m_ResourceTypesOutput, Type: smithy.ShapeTypeList, Ext: &eCreateLinkOutput_ResourceTypes})
-var sCreateLinkOutput_SinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkOutput_SinkArn})
-var sCreateLinkOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &eCreateLinkOutput_Tags})
-var sCreateLinkOutput_LinkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkConfiguration", ID: &iLinkConfiguration, Members: &mLinkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkOutput_LinkConfiguration})
-var sCreateSinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSinkInput, Members: &mCreateSinkInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSinkInput})
-var sCreateSinkInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SinkName, Type: smithy.ShapeTypeString, Ext: &eCreateSinkInput_Name})
-var sCreateSinkInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapInput, Members: &m_TagMapInput, Type: smithy.ShapeTypeMap, Ext: &eCreateSinkInput_Tags})
-var sCreateSinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSinkOutput, Members: &mCreateSinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSinkOutput})
-var sCreateSinkOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateSinkOutput_Arn})
-var sCreateSinkOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateSinkOutput_Id})
-var sCreateSinkOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateSinkOutput_Name})
-var sCreateSinkOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &eCreateSinkOutput_Tags})
-var sDeleteLinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkInput, Members: &mDeleteLinkInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLinkInput})
-var sDeleteLinkInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkInput_Identifier})
-var sDeleteLinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLinkOutput})
-var sDeleteSinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSinkInput, Members: &mDeleteSinkInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSinkInput})
-var sDeleteSinkInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteSinkInput_Identifier})
-var sDeleteSinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSinkOutput})
-var sGetLinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkInput, Members: &mGetLinkInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkInput})
-var sGetLinkInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetLinkInput_Identifier})
-var sGetLinkInput_IncludeTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeTags", ID: &i_IncludeTags, Type: smithy.ShapeTypeBoolean, Ext: &eGetLinkInput_IncludeTags})
-var sGetLinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkOutput, Members: &mGetLinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkOutput})
-var sGetLinkOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLinkOutput_Arn})
-var sGetLinkOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLinkOutput_Id})
-var sGetLinkOutput_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLinkOutput_Label})
-var sGetLinkOutput_LabelTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelTemplate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLinkOutput_LabelTemplate})
-var sGetLinkOutput_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesOutput, Members: &m_ResourceTypesOutput, Type: smithy.ShapeTypeList, Ext: &eGetLinkOutput_ResourceTypes})
-var sGetLinkOutput_SinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLinkOutput_SinkArn})
-var sGetLinkOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &eGetLinkOutput_Tags})
-var sGetLinkOutput_LinkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkConfiguration", ID: &iLinkConfiguration, Members: &mLinkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkOutput_LinkConfiguration})
-var sGetSinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSinkInput, Members: &mGetSinkInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSinkInput})
-var sGetSinkInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetSinkInput_Identifier})
-var sGetSinkInput_IncludeTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeTags", ID: &i_IncludeTags, Type: smithy.ShapeTypeBoolean, Ext: &eGetSinkInput_IncludeTags})
-var sGetSinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSinkOutput, Members: &mGetSinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSinkOutput})
-var sGetSinkOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSinkOutput_Arn})
-var sGetSinkOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSinkOutput_Id})
-var sGetSinkOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSinkOutput_Name})
-var sGetSinkOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &eGetSinkOutput_Tags})
-var sGetSinkPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSinkPolicyInput, Members: &mGetSinkPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSinkPolicyInput})
-var sGetSinkPolicyInput_SinkIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetSinkPolicyInput_SinkIdentifier})
-var sGetSinkPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSinkPolicyOutput, Members: &mGetSinkPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSinkPolicyOutput})
-var sGetSinkPolicyOutput_SinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSinkPolicyOutput_SinkArn})
-var sGetSinkPolicyOutput_SinkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSinkPolicyOutput_SinkId})
-var sGetSinkPolicyOutput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSinkPolicyOutput_Policy})
-var sListAttachedLinksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedLinksInput, Members: &mListAttachedLinksInput, Type: smithy.ShapeTypeStructure, Ext: &eListAttachedLinksInput})
-var sListAttachedLinksInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListAttachedLinksMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAttachedLinksInput_MaxResults})
-var sListAttachedLinksInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAttachedLinksInput_NextToken})
-var sListAttachedLinksInput_SinkIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eListAttachedLinksInput_SinkIdentifier})
-var sListAttachedLinksOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedLinksOutput, Members: &mListAttachedLinksOutput, Type: smithy.ShapeTypeStructure, Ext: &eListAttachedLinksOutput})
-var sListAttachedLinksOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ListAttachedLinksItems, Members: &m_ListAttachedLinksItems, Type: smithy.ShapeTypeList, Ext: &eListAttachedLinksOutput_Items})
-var sListAttachedLinksOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAttachedLinksOutput_NextToken})
-var sListLinksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinksInput, Members: &mListLinksInput, Type: smithy.ShapeTypeStructure, Ext: &eListLinksInput})
-var sListLinksInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListLinksMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLinksInput_MaxResults})
-var sListLinksInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLinksInput_NextToken})
-var sListLinksOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinksOutput, Members: &mListLinksOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLinksOutput})
-var sListLinksOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ListLinksItems, Members: &m_ListLinksItems, Type: smithy.ShapeTypeList, Ext: &eListLinksOutput_Items})
-var sListLinksOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinksOutput_NextToken})
-var sListSinksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSinksInput, Members: &mListSinksInput, Type: smithy.ShapeTypeStructure, Ext: &eListSinksInput})
-var sListSinksInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListSinksMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSinksInput_MaxResults})
-var sListSinksInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSinksInput_NextToken})
-var sListSinksOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSinksOutput, Members: &mListSinksOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSinksOutput})
-var sListSinksOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ListSinksItems, Members: &m_ListSinksItems, Type: smithy.ShapeTypeList, Ext: &eListSinksOutput_Items})
-var sListSinksOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSinksOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_Tags})
-var sPutSinkPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSinkPolicyInput, Members: &mPutSinkPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutSinkPolicyInput})
-var sPutSinkPolicyInput_SinkIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &ePutSinkPolicyInput_SinkIdentifier})
-var sPutSinkPolicyInput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_SinkPolicy, Type: smithy.ShapeTypeString, Ext: &ePutSinkPolicyInput_Policy})
-var sPutSinkPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSinkPolicyOutput, Members: &mPutSinkPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutSinkPolicyOutput})
-var sPutSinkPolicyOutput_SinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutSinkPolicyOutput_SinkArn})
-var sPutSinkPolicyOutput_SinkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutSinkPolicyOutput_SinkId})
-var sPutSinkPolicyOutput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutSinkPolicyOutput_Policy})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceArn})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapInput, Members: &m_TagMapInput, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceArn})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t22, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateLinkInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkInput, Members: &mUpdateLinkInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkInput})
-var sUpdateLinkInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkInput_Identifier})
-var sUpdateLinkInput_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesInput, Members: &m_ResourceTypesInput, Type: smithy.ShapeTypeList, Ext: &eUpdateLinkInput_ResourceTypes})
-var sUpdateLinkInput_LinkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkConfiguration", ID: &iLinkConfiguration, Members: &mLinkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkInput_LinkConfiguration})
-var sUpdateLinkInput_IncludeTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeTags", ID: &i_IncludeTags, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLinkInput_IncludeTags})
-var sUpdateLinkOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkOutput, Members: &mUpdateLinkOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkOutput})
-var sUpdateLinkOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkOutput_Arn})
-var sUpdateLinkOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkOutput_Id})
-var sUpdateLinkOutput_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkOutput_Label})
-var sUpdateLinkOutput_LabelTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelTemplate", ID: &i_LabelTemplate, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkOutput_LabelTemplate})
-var sUpdateLinkOutput_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypesOutput, Members: &m_ResourceTypesOutput, Type: smithy.ShapeTypeList, Ext: &eUpdateLinkOutput_ResourceTypes})
-var sUpdateLinkOutput_SinkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SinkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkOutput_SinkArn})
-var sUpdateLinkOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMapOutput, Members: &m_TagMapOutput, Type: smithy.ShapeTypeMap, Ext: &eUpdateLinkOutput_Tags})
-var sUpdateLinkOutput_LinkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkConfiguration", ID: &iLinkConfiguration, Members: &mLinkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkOutput_LinkConfiguration})
-
-var CreateLink = &sCreateLink
-
-var CreateSink = &sCreateSink
-
-var DeleteLink = &sDeleteLink
-
-var DeleteSink = &sDeleteSink
-
-var GetLink = &sGetLink
-
-var GetSink = &sGetSink
-
-var GetSinkPolicy = &sGetSinkPolicy
-
-var ListAttachedLinks = &sListAttachedLinks
-
-var ListLinks = &sListLinks
-
-var ListSinks = &sListSinks
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutSinkPolicy = &sPutSinkPolicy
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateLink = &sUpdateLink
-
-var _oamservice = &s_oamservice
-
-var _Arn = &s_Arn
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_amznErrorType = &sConflictException_amznErrorType
-
-var _IncludeTags = &s_IncludeTags
-
-var InternalServiceFault = &sInternalServiceFault
-var InternalServiceFault_Message = &sInternalServiceFault_Message
-var InternalServiceFault_amznErrorType = &sInternalServiceFault_amznErrorType
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-var InvalidParameterException_amznErrorType = &sInvalidParameterException_amznErrorType
-
-var _LabelTemplate = &s_LabelTemplate
-
-var LinkConfiguration = &sLinkConfiguration
-var LinkConfiguration_LogGroupConfiguration = &sLinkConfiguration_LogGroupConfiguration
-var LinkConfiguration_MetricConfiguration = &sLinkConfiguration_MetricConfiguration
-
-var ListAttachedLinksItem = &sListAttachedLinksItem
-var ListAttachedLinksItem_Label = &sListAttachedLinksItem_Label
-var ListAttachedLinksItem_LinkArn = &sListAttachedLinksItem_LinkArn
-var ListAttachedLinksItem_ResourceTypes = &sListAttachedLinksItem_ResourceTypes
-
-var _ListAttachedLinksItems = &s_ListAttachedLinksItems
-var _ListAttachedLinksItems_member = &s_ListAttachedLinksItems_member
-
-var _ListAttachedLinksMaxResults = &s_ListAttachedLinksMaxResults
-
-var ListLinksItem = &sListLinksItem
-var ListLinksItem_Arn = &sListLinksItem_Arn
-var ListLinksItem_Id = &sListLinksItem_Id
-var ListLinksItem_Label = &sListLinksItem_Label
-var ListLinksItem_ResourceTypes = &sListLinksItem_ResourceTypes
-var ListLinksItem_SinkArn = &sListLinksItem_SinkArn
-
-var _ListLinksItems = &s_ListLinksItems
-var _ListLinksItems_member = &s_ListLinksItems_member
-
-var _ListLinksMaxResults = &s_ListLinksMaxResults
-
-var ListSinksItem = &sListSinksItem
-var ListSinksItem_Arn = &sListSinksItem_Arn
-var ListSinksItem_Id = &sListSinksItem_Id
-var ListSinksItem_Name = &sListSinksItem_Name
-
-var _ListSinksItems = &s_ListSinksItems
-var _ListSinksItems_member = &s_ListSinksItems_member
-
-var _ListSinksMaxResults = &s_ListSinksMaxResults
-
-var LogGroupConfiguration = &sLogGroupConfiguration
-var LogGroupConfiguration_Filter = &sLogGroupConfiguration_Filter
-
-var _LogsFilter = &s_LogsFilter
-
-var MetricConfiguration = &sMetricConfiguration
-var MetricConfiguration_Filter = &sMetricConfiguration_Filter
-
-var _MetricsFilter = &s_MetricsFilter
-
-var MissingRequiredParameterException = &sMissingRequiredParameterException
-var MissingRequiredParameterException_message = &sMissingRequiredParameterException_message
-var MissingRequiredParameterException_amznErrorType = &sMissingRequiredParameterException_amznErrorType
-
-var _NextToken = &s_NextToken
-
-var _ResourceIdentifier = &s_ResourceIdentifier
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_amznErrorType = &sResourceNotFoundException_amznErrorType
-
-var ResourceType = &sResourceType
-var ResourceType_AWS_CLOUDWATCH_METRIC = &sResourceType_AWS_CLOUDWATCH_METRIC
-var ResourceType_AWS_LOGS_LOGGROUP = &sResourceType_AWS_LOGS_LOGGROUP
-var ResourceType_AWS_XRAY_TRACE = &sResourceType_AWS_XRAY_TRACE
-var ResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION = &sResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION
-var ResourceType_AWS_INTERNETMONITOR_MONITOR = &sResourceType_AWS_INTERNETMONITOR_MONITOR
-var ResourceType_AWS_APPLICATION_SIGNALS_SERVICE = &sResourceType_AWS_APPLICATION_SIGNALS_SERVICE
-var ResourceType_AWS_APPLICATION_SIGNALS_SLO = &sResourceType_AWS_APPLICATION_SIGNALS_SLO
-
-var _ResourceTypesInput = &s_ResourceTypesInput
-var _ResourceTypesInput_member = &s_ResourceTypesInput_member
-
-var _ResourceTypesOutput = &s_ResourceTypesOutput
-var _ResourceTypesOutput_member = &s_ResourceTypesOutput_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_amznErrorType = &sServiceQuotaExceededException_amznErrorType
-
-var _SinkName = &s_SinkName
-
-var _SinkPolicy = &s_SinkPolicy
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMapInput = &s_TagMapInput
-var _TagMapInput_key = &s_TagMapInput_key
-var _TagMapInput_value = &s_TagMapInput_value
-
-var _TagMapOutput = &s_TagMapOutput
-var _TagMapOutput_key = &s_TagMapOutput_key
-var _TagMapOutput_value = &s_TagMapOutput_value
-
-var _TagValue = &s_TagValue
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_Message = &sTooManyTagsException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CreateLinkInput = &sCreateLinkInput
-var CreateLinkInput_LabelTemplate = &sCreateLinkInput_LabelTemplate
-var CreateLinkInput_ResourceTypes = &sCreateLinkInput_ResourceTypes
-var CreateLinkInput_SinkIdentifier = &sCreateLinkInput_SinkIdentifier
-var CreateLinkInput_Tags = &sCreateLinkInput_Tags
-var CreateLinkInput_LinkConfiguration = &sCreateLinkInput_LinkConfiguration
-
-var CreateLinkOutput = &sCreateLinkOutput
-var CreateLinkOutput_Arn = &sCreateLinkOutput_Arn
-var CreateLinkOutput_Id = &sCreateLinkOutput_Id
-var CreateLinkOutput_Label = &sCreateLinkOutput_Label
-var CreateLinkOutput_LabelTemplate = &sCreateLinkOutput_LabelTemplate
-var CreateLinkOutput_ResourceTypes = &sCreateLinkOutput_ResourceTypes
-var CreateLinkOutput_SinkArn = &sCreateLinkOutput_SinkArn
-var CreateLinkOutput_Tags = &sCreateLinkOutput_Tags
-var CreateLinkOutput_LinkConfiguration = &sCreateLinkOutput_LinkConfiguration
-
-var CreateSinkInput = &sCreateSinkInput
-var CreateSinkInput_Name = &sCreateSinkInput_Name
-var CreateSinkInput_Tags = &sCreateSinkInput_Tags
-
-var CreateSinkOutput = &sCreateSinkOutput
-var CreateSinkOutput_Arn = &sCreateSinkOutput_Arn
-var CreateSinkOutput_Id = &sCreateSinkOutput_Id
-var CreateSinkOutput_Name = &sCreateSinkOutput_Name
-var CreateSinkOutput_Tags = &sCreateSinkOutput_Tags
-
-var DeleteLinkInput = &sDeleteLinkInput
-var DeleteLinkInput_Identifier = &sDeleteLinkInput_Identifier
-
-var DeleteLinkOutput = &sDeleteLinkOutput
-
-var DeleteSinkInput = &sDeleteSinkInput
-var DeleteSinkInput_Identifier = &sDeleteSinkInput_Identifier
-
-var DeleteSinkOutput = &sDeleteSinkOutput
-
-var GetLinkInput = &sGetLinkInput
-var GetLinkInput_Identifier = &sGetLinkInput_Identifier
-var GetLinkInput_IncludeTags = &sGetLinkInput_IncludeTags
-
-var GetLinkOutput = &sGetLinkOutput
-var GetLinkOutput_Arn = &sGetLinkOutput_Arn
-var GetLinkOutput_Id = &sGetLinkOutput_Id
-var GetLinkOutput_Label = &sGetLinkOutput_Label
-var GetLinkOutput_LabelTemplate = &sGetLinkOutput_LabelTemplate
-var GetLinkOutput_ResourceTypes = &sGetLinkOutput_ResourceTypes
-var GetLinkOutput_SinkArn = &sGetLinkOutput_SinkArn
-var GetLinkOutput_Tags = &sGetLinkOutput_Tags
-var GetLinkOutput_LinkConfiguration = &sGetLinkOutput_LinkConfiguration
-
-var GetSinkInput = &sGetSinkInput
-var GetSinkInput_Identifier = &sGetSinkInput_Identifier
-var GetSinkInput_IncludeTags = &sGetSinkInput_IncludeTags
-
-var GetSinkOutput = &sGetSinkOutput
-var GetSinkOutput_Arn = &sGetSinkOutput_Arn
-var GetSinkOutput_Id = &sGetSinkOutput_Id
-var GetSinkOutput_Name = &sGetSinkOutput_Name
-var GetSinkOutput_Tags = &sGetSinkOutput_Tags
-
-var GetSinkPolicyInput = &sGetSinkPolicyInput
-var GetSinkPolicyInput_SinkIdentifier = &sGetSinkPolicyInput_SinkIdentifier
-
-var GetSinkPolicyOutput = &sGetSinkPolicyOutput
-var GetSinkPolicyOutput_SinkArn = &sGetSinkPolicyOutput_SinkArn
-var GetSinkPolicyOutput_SinkId = &sGetSinkPolicyOutput_SinkId
-var GetSinkPolicyOutput_Policy = &sGetSinkPolicyOutput_Policy
-
-var ListAttachedLinksInput = &sListAttachedLinksInput
-var ListAttachedLinksInput_MaxResults = &sListAttachedLinksInput_MaxResults
-var ListAttachedLinksInput_NextToken = &sListAttachedLinksInput_NextToken
-var ListAttachedLinksInput_SinkIdentifier = &sListAttachedLinksInput_SinkIdentifier
-
-var ListAttachedLinksOutput = &sListAttachedLinksOutput
-var ListAttachedLinksOutput_Items = &sListAttachedLinksOutput_Items
-var ListAttachedLinksOutput_NextToken = &sListAttachedLinksOutput_NextToken
-
-var ListLinksInput = &sListLinksInput
-var ListLinksInput_MaxResults = &sListLinksInput_MaxResults
-var ListLinksInput_NextToken = &sListLinksInput_NextToken
-
-var ListLinksOutput = &sListLinksOutput
-var ListLinksOutput_Items = &sListLinksOutput_Items
-var ListLinksOutput_NextToken = &sListLinksOutput_NextToken
-
-var ListSinksInput = &sListSinksInput
-var ListSinksInput_MaxResults = &sListSinksInput_MaxResults
-var ListSinksInput_NextToken = &sListSinksInput_NextToken
-
-var ListSinksOutput = &sListSinksOutput
-var ListSinksOutput_Items = &sListSinksOutput_Items
-var ListSinksOutput_NextToken = &sListSinksOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceArn = &sListTagsForResourceInput_ResourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var PutSinkPolicyInput = &sPutSinkPolicyInput
-var PutSinkPolicyInput_SinkIdentifier = &sPutSinkPolicyInput_SinkIdentifier
-var PutSinkPolicyInput_Policy = &sPutSinkPolicyInput_Policy
-
-var PutSinkPolicyOutput = &sPutSinkPolicyOutput
-var PutSinkPolicyOutput_SinkArn = &sPutSinkPolicyOutput_SinkArn
-var PutSinkPolicyOutput_SinkId = &sPutSinkPolicyOutput_SinkId
-var PutSinkPolicyOutput_Policy = &sPutSinkPolicyOutput_Policy
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceArn = &sTagResourceInput_ResourceArn
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceArn = &sUntagResourceInput_ResourceArn
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateLinkInput = &sUpdateLinkInput
-var UpdateLinkInput_Identifier = &sUpdateLinkInput_Identifier
-var UpdateLinkInput_ResourceTypes = &sUpdateLinkInput_ResourceTypes
-var UpdateLinkInput_LinkConfiguration = &sUpdateLinkInput_LinkConfiguration
-var UpdateLinkInput_IncludeTags = &sUpdateLinkInput_IncludeTags
-
-var UpdateLinkOutput = &sUpdateLinkOutput
-var UpdateLinkOutput_Arn = &sUpdateLinkOutput_Arn
-var UpdateLinkOutput_Id = &sUpdateLinkOutput_Id
-var UpdateLinkOutput_Label = &sUpdateLinkOutput_Label
-var UpdateLinkOutput_LabelTemplate = &sUpdateLinkOutput_LabelTemplate
-var UpdateLinkOutput_ResourceTypes = &sUpdateLinkOutput_ResourceTypes
-var UpdateLinkOutput_SinkArn = &sUpdateLinkOutput_SinkArn
-var UpdateLinkOutput_Tags = &sUpdateLinkOutput_Tags
-var UpdateLinkOutput_LinkConfiguration = &sUpdateLinkOutput_LinkConfiguration
-
-var Oamservice = &smithy.ServiceSchema{Schema: &s_oamservice, Version: "2022-06-10"}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrXRE = l(&sNc7w, &saDnC)
+var mmfH0 = l(&sAe7E, &spUkN)
+var mYGNY = l(&s0pch, &sFyDJ)
+var mgiEL = l(&sqtWf, &swAiK)
+var mx0Fz = l(&s4OMB, &sOMRn, &sKAgM)
+var m6PQ9 = l(&shhXl)
+var mqLVs = l(&sxyYb, &sBkOZ, &sg8PY, &s2ODa, &slxuO)
+var m9L7Q = l(&ssamU)
+var mFj0b = l(&sXafQ, &sfNpa, &saxwN)
+var mQ8X2 = l(&snCMT)
+var mUXW5 = l(&sApBx)
+var mXwGs = l(&s5UkA)
+var m3UhQ = l(&sdCIn, &sZZgz)
+var mvunP = l(&sYgrR, &saRqP)
+var m7i0o = l(&sIhnn, &sZssj, &svYxq, &snowf, &suOsg, &scAxJ, &sYTFc)
+var mAPjE = l(&sR6SY)
+var mOVGy = l(&sIUJQ)
+var m0a0b = l(&sCqnO, &s9Gup)
+var mZ7sN = l(&sliN7)
+var mStzi = l(&sOPJb, &sRIWk)
+var mzKaV = l(&s1mC5, &scFcB)
+var mMPOC = l(&s6tpU)
+var mOfYK = l(&sd9Ix)
+var mru26 = l(&sa9K2, &s8A8l, &soNjk, &srHn9, &sLihp)
+var miIJ8 = l(&sNnno, &sfROB, &s7XXv, &s8ujO, &sIhhk, &sns69, &sAHmV, &sh1xh)
+var mhL0C = l(&sjeFa, &sOamf)
+var mAULx = l(&sdXRB, &sjRuI, &sZikP, &s7is3)
+var mG3Gg = l(&sjySl)
+var m3ndX = l(&so96C)
+var mMlSZ = l(&sw9aq, &sAAPe)
+var mFSEi = l(&sjjN4, &saVNi, &sP0vT, &sHINi, &sNAh3, &slr9q, &sX9M9, &sXiRV)
+var mvawq = l(&sW9Nk, &swBPa)
+var mwoTi = l(&sJyFg, &s8ibm, &sKK7f, &sCNLD)
+var mfvuh = l(&s8jbs)
+var m3i9S = l(&sX5U1, &sg9Sd, &sZVbI)
+var mK8Oc = l(&smZ8b, &skUA4, &srzrP)
+var mjt4Q = l(&sjLb8, &sLEzI)
+var mzZqz = l(&s6QMD, &sEHc8)
+var mbKjf = l(&sJTwv, &sEXsc)
+var mcn0y = l(&sOczL, &sRMPX)
+var m1SLt = l(&siTvz, &scgEm)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&si1yv)
+var mEUU5 = l(&s0r6P, &spT7s)
+var moAmM = l(&sVtAA, &siNgb, &slxcB)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
+var m8lKL = l(&syQyB, &sACfA, &sOwbX, &sHw84)
+var mfZT1 = l(&spkLi, &sNxEq, &stzpD, &sEUTo, &syX9j, &sq90c, &sgl4X, &sW8D0)
+
+var sB0Y0 = s(&iB0Y0, nil, &t1, kO, &eB0Y0)
+var stI8d = s(&itI8d, nil, &t2, kO, &etI8d)
+var sVsjG = s(&iVsjG, nil, &t3, kO, &eVsjG)
+var sFOcL = s(&iFOcL, nil, &t4, kO, &eFOcL)
+var sypyH = s(&iypyH, nil, &t5, kO, &eypyH)
+var suPvs = s(&iuPvs, nil, &t6, kO, &euPvs)
+var s5SBS = s(&i5SBS, nil, &t7, kO, &e5SBS)
+var sUwK6 = s(&iUwK6, nil, &t8, kO, &eUwK6)
+var sa7fd = s(&ia7fd, nil, &t9, kO, &ea7fd)
+var sMTzj = s(&iMTzj, nil, &t10, kO, &eMTzj)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var snDtd = s(&inDtd, nil, &t12, kO, &enDtd)
+var sTF9d = s(&iTF9d, nil, &t13, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t14, kO, &edZFM)
+var sEDoQ = s(&iEDoQ, nil, &t15, kO, &eEDoQ)
+var siJHC = s(&iiJHC, nil, nil, kV, &eiJHC)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var saDnC = f("amznErrorType", &pString, nil, &t17, ks, &eaDnC)
+var s8PRX = s(&i8PRX, nil, nil, kz, &e8PRX)
+var smfH0 = s(&imfH0, &mmfH0, &t18, kT, &emfH0)
+var sAe7E = f("Message", &pString, nil, nil, ks, &eAe7E)
+var spUkN = f("amznErrorType", &pString, nil, &t17, ks, &epUkN)
+var sYGNY = s(&iYGNY, &mYGNY, &t19, kT, &eYGNY)
+var s0pch = f("message", &pString, nil, nil, ks, &e0pch)
+var sFyDJ = f("amznErrorType", &pString, nil, &t17, ks, &eFyDJ)
+var s5XHs = s(&i5XHs, nil, nil, ks, &e5XHs)
+var sgiEL = s(&igiEL, &mgiEL, nil, kT, &egiEL)
+var sqtWf = f("LogGroupConfiguration", &iUXW5, &mUXW5, nil, kT, &eqtWf)
+var swAiK = f("MetricConfiguration", &iXwGs, &mXwGs, nil, kT, &ewAiK)
+var sx0Fz = s(&ix0Fz, &mx0Fz, nil, kT, &ex0Fz)
+var s4OMB = f("Label", &pString, nil, nil, ks, &e4OMB)
+var sOMRn = f("LinkArn", &pString, nil, nil, ks, &eOMRn)
+var sKAgM = f("ResourceTypes", &iOVGy, &mOVGy, nil, kL, &eKAgM)
+var s6PQ9 = s(&i6PQ9, &m6PQ9, nil, kL, &e6PQ9)
+var shhXl = f("member", &ix0Fz, &mx0Fz, nil, kT, &ehhXl)
+var sjptw = s(&ijptw, nil, nil, ki, &ejptw)
+var sqLVs = s(&iqLVs, &mqLVs, nil, kT, &eqLVs)
+var sxyYb = f("Arn", &pString, nil, nil, ks, &exyYb)
+var sBkOZ = f("Id", &pString, nil, nil, ks, &eBkOZ)
+var sg8PY = f("Label", &pString, nil, nil, ks, &eg8PY)
+var s2ODa = f("ResourceTypes", &iOVGy, &mOVGy, nil, kL, &e2ODa)
+var slxuO = f("SinkArn", &pString, nil, nil, ks, &elxuO)
+var s9L7Q = s(&i9L7Q, &m9L7Q, nil, kL, &e9L7Q)
+var ssamU = f("member", &iqLVs, &mqLVs, nil, kT, &esamU)
+var siTpj = s(&iiTpj, nil, nil, ki, &eiTpj)
+var sFj0b = s(&iFj0b, &mFj0b, nil, kT, &eFj0b)
+var sXafQ = f("Arn", &pString, nil, nil, ks, &eXafQ)
+var sfNpa = f("Id", &pString, nil, nil, ks, &efNpa)
+var saxwN = f("Name", &pString, nil, nil, ks, &eaxwN)
+var sQ8X2 = s(&iQ8X2, &mQ8X2, nil, kL, &eQ8X2)
+var snCMT = f("member", &iFj0b, &mFj0b, nil, kT, &enCMT)
+var sCBX1 = s(&iCBX1, nil, nil, ki, &eCBX1)
+var sUXW5 = s(&iUXW5, &mUXW5, nil, kT, &eUXW5)
+var sApBx = f("Filter", &icyI5, nil, nil, ks, &eApBx)
+var scyI5 = s(&icyI5, nil, nil, ks, &ecyI5)
+var sXwGs = s(&iXwGs, &mXwGs, nil, kT, &eXwGs)
+var s5UkA = f("Filter", &iNG6O, nil, nil, ks, &e5UkA)
+var sNG6O = s(&iNG6O, nil, nil, ks, &eNG6O)
+var s3UhQ = s(&i3UhQ, &m3UhQ, &t19, kT, &e3UhQ)
+var sdCIn = f("message", &pString, nil, nil, ks, &edCIn)
+var sZZgz = f("amznErrorType", &pString, nil, &t17, ks, &eZZgz)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var svunP = s(&ivunP, &mvunP, &t20, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var saRqP = f("amznErrorType", &pString, nil, &t17, ks, &eaRqP)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sIhnn = f("AWS_CLOUDWATCH_METRIC", &pUnit, nil, nil, kT, &eIhnn)
+var sZssj = f("AWS_LOGS_LOGGROUP", &pUnit, nil, nil, kT, &eZssj)
+var svYxq = f("AWS_XRAY_TRACE", &pUnit, nil, nil, kT, &evYxq)
+var snowf = f("AWS_APPLICATIONINSIGHTS_APPLICATION", &pUnit, nil, nil, kT, &enowf)
+var suOsg = f("AWS_INTERNETMONITOR_MONITOR", &pUnit, nil, nil, kT, &euOsg)
+var scAxJ = f("AWS_APPLICATION_SIGNALS_SERVICE", &pUnit, nil, nil, kT, &ecAxJ)
+var sYTFc = f("AWS_APPLICATION_SIGNALS_SLO", &pUnit, nil, nil, kT, &eYTFc)
+var sAPjE = s(&iAPjE, &mAPjE, nil, kL, &eAPjE)
+var sR6SY = f("member", &i7i0o, &m7i0o, nil, ke, &eR6SY)
+var sOVGy = s(&iOVGy, &mOVGy, nil, kL, &eOVGy)
+var sIUJQ = f("member", &pString, nil, nil, ks, &eIUJQ)
+var s0a0b = s(&i0a0b, &m0a0b, &t21, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var s9Gup = f("amznErrorType", &pString, nil, &t17, ks, &e9Gup)
+var swWRp = s(&iwWRp, nil, nil, ks, &ewWRp)
+var s2Npg = s(&i2Npg, nil, nil, ks, &e2Npg)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sStzi = s(&iStzi, &mStzi, nil, kM, &eStzi)
+var sOPJb = f("key", &inU9A, nil, nil, ks, &eOPJb)
+var sRIWk = f("value", &iH8rv, nil, nil, ks, &eRIWk)
+var szKaV = s(&izKaV, &mzKaV, nil, kM, &ezKaV)
+var s1mC5 = f("key", &pString, nil, nil, ks, &e1mC5)
+var scFcB = f("value", &pString, nil, nil, ks, &ecFcB)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sMPOC = s(&iMPOC, &mMPOC, &t19, kT, &eMPOC)
+var s6tpU = f("Message", &pString, nil, nil, ks, &e6tpU)
+var sOfYK = s(&iOfYK, &mOfYK, &t19, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sru26 = s(&iru26, &mru26, nil, kT, &eru26)
+var sa9K2 = f("LabelTemplate", &i5XHs, nil, nil, ks, &ea9K2)
+var s8A8l = f("ResourceTypes", &iAPjE, &mAPjE, nil, kL, &e8A8l)
+var soNjk = f("SinkIdentifier", &iPXC9, nil, nil, ks, &eoNjk)
+var srHn9 = f("Tags", &iStzi, &mStzi, nil, kM, &erHn9)
+var sLihp = f("LinkConfiguration", &igiEL, &mgiEL, nil, kT, &eLihp)
+var siIJ8 = s(&iiIJ8, &miIJ8, nil, kT, &eiIJ8)
+var sNnno = f("Arn", &pString, nil, nil, ks, &eNnno)
+var sfROB = f("Id", &pString, nil, nil, ks, &efROB)
+var s7XXv = f("Label", &pString, nil, nil, ks, &e7XXv)
+var s8ujO = f("LabelTemplate", &pString, nil, nil, ks, &e8ujO)
+var sIhhk = f("ResourceTypes", &iOVGy, &mOVGy, nil, kL, &eIhhk)
+var sns69 = f("SinkArn", &pString, nil, nil, ks, &ens69)
+var sAHmV = f("Tags", &izKaV, &mzKaV, nil, kM, &eAHmV)
+var sh1xh = f("LinkConfiguration", &igiEL, &mgiEL, nil, kT, &eh1xh)
+var shL0C = s(&ihL0C, &mhL0C, nil, kT, &ehL0C)
+var sjeFa = f("Name", &iwWRp, nil, nil, ks, &ejeFa)
+var sOamf = f("Tags", &iStzi, &mStzi, nil, kM, &eOamf)
+var sAULx = s(&iAULx, &mAULx, nil, kT, &eAULx)
+var sdXRB = f("Arn", &pString, nil, nil, ks, &edXRB)
+var sjRuI = f("Id", &pString, nil, nil, ks, &ejRuI)
+var sZikP = f("Name", &pString, nil, nil, ks, &eZikP)
+var s7is3 = f("Tags", &izKaV, &mzKaV, nil, kM, &e7is3)
+var sG3Gg = s(&iG3Gg, &mG3Gg, nil, kT, &eG3Gg)
+var sjySl = f("Identifier", &iPXC9, nil, nil, ks, &ejySl)
+var sZq0o = s(&iZq0o, nil, nil, kT, &eZq0o)
+var s3ndX = s(&i3ndX, &m3ndX, nil, kT, &e3ndX)
+var so96C = f("Identifier", &iPXC9, nil, nil, ks, &eo96C)
+var sIJVe = s(&iIJVe, nil, nil, kT, &eIJVe)
+var sMlSZ = s(&iMlSZ, &mMlSZ, nil, kT, &eMlSZ)
+var sw9aq = f("Identifier", &iPXC9, nil, nil, ks, &ew9aq)
+var sAAPe = f("IncludeTags", &i8PRX, nil, nil, kz, &eAAPe)
+var sFSEi = s(&iFSEi, &mFSEi, nil, kT, &eFSEi)
+var sjjN4 = f("Arn", &pString, nil, nil, ks, &ejjN4)
+var saVNi = f("Id", &pString, nil, nil, ks, &eaVNi)
+var sP0vT = f("Label", &pString, nil, nil, ks, &eP0vT)
+var sHINi = f("LabelTemplate", &pString, nil, nil, ks, &eHINi)
+var sNAh3 = f("ResourceTypes", &iOVGy, &mOVGy, nil, kL, &eNAh3)
+var slr9q = f("SinkArn", &pString, nil, nil, ks, &elr9q)
+var sX9M9 = f("Tags", &izKaV, &mzKaV, nil, kM, &eX9M9)
+var sXiRV = f("LinkConfiguration", &igiEL, &mgiEL, nil, kT, &eXiRV)
+var svawq = s(&ivawq, &mvawq, nil, kT, &evawq)
+var sW9Nk = f("Identifier", &iPXC9, nil, nil, ks, &eW9Nk)
+var swBPa = f("IncludeTags", &i8PRX, nil, nil, kz, &ewBPa)
+var swoTi = s(&iwoTi, &mwoTi, nil, kT, &ewoTi)
+var sJyFg = f("Arn", &pString, nil, nil, ks, &eJyFg)
+var s8ibm = f("Id", &pString, nil, nil, ks, &e8ibm)
+var sKK7f = f("Name", &pString, nil, nil, ks, &eKK7f)
+var sCNLD = f("Tags", &izKaV, &mzKaV, nil, kM, &eCNLD)
+var sfvuh = s(&ifvuh, &mfvuh, nil, kT, &efvuh)
+var s8jbs = f("SinkIdentifier", &iPXC9, nil, nil, ks, &e8jbs)
+var s3i9S = s(&i3i9S, &m3i9S, nil, kT, &e3i9S)
+var sX5U1 = f("SinkArn", &pString, nil, nil, ks, &eX5U1)
+var sg9Sd = f("SinkId", &pString, nil, nil, ks, &eg9Sd)
+var sZVbI = f("Policy", &pString, nil, nil, ks, &eZVbI)
+var sK8Oc = s(&iK8Oc, &mK8Oc, nil, kT, &eK8Oc)
+var smZ8b = f("MaxResults", &ijptw, nil, nil, ki, &emZ8b)
+var skUA4 = f("NextToken", &iEW8R, nil, nil, ks, &ekUA4)
+var srzrP = f("SinkIdentifier", &iPXC9, nil, nil, ks, &erzrP)
+var sjt4Q = s(&ijt4Q, &mjt4Q, nil, kT, &ejt4Q)
+var sjLb8 = f("Items", &i6PQ9, &m6PQ9, nil, kL, &ejLb8)
+var sLEzI = f("NextToken", &pString, nil, nil, ks, &eLEzI)
+var szZqz = s(&izZqz, &mzZqz, nil, kT, &ezZqz)
+var s6QMD = f("MaxResults", &iiTpj, nil, nil, ki, &e6QMD)
+var sEHc8 = f("NextToken", &iEW8R, nil, nil, ks, &eEHc8)
+var sbKjf = s(&ibKjf, &mbKjf, nil, kT, &ebKjf)
+var sJTwv = f("Items", &i9L7Q, &m9L7Q, nil, kL, &eJTwv)
+var sEXsc = f("NextToken", &pString, nil, nil, ks, &eEXsc)
+var scn0y = s(&icn0y, &mcn0y, nil, kT, &ecn0y)
+var sOczL = f("MaxResults", &iCBX1, nil, nil, ki, &eOczL)
+var sRMPX = f("NextToken", &iEW8R, nil, nil, ks, &eRMPX)
+var s1SLt = s(&i1SLt, &m1SLt, nil, kT, &e1SLt)
+var siTvz = f("Items", &iQ8X2, &mQ8X2, nil, kL, &eiTvz)
+var scgEm = f("NextToken", &pString, nil, nil, ks, &ecgEm)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &ic9eP, nil, &t22, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &izKaV, &mzKaV, nil, kM, &ei1yv)
+var sEUU5 = s(&iEUU5, &mEUU5, nil, kT, &eEUU5)
+var s0r6P = f("SinkIdentifier", &iPXC9, nil, nil, ks, &e0r6P)
+var spT7s = f("Policy", &i2Npg, nil, nil, ks, &epT7s)
+var soAmM = s(&ioAmM, &moAmM, nil, kT, &eoAmM)
+var sVtAA = f("SinkArn", &pString, nil, nil, ks, &eVtAA)
+var siNgb = f("SinkId", &pString, nil, nil, ks, &eiNgb)
+var slxcB = f("Policy", &pString, nil, nil, ks, &elxcB)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &ic9eP, nil, &t22, ks, &e1qS3)
+var sKSNS = f("Tags", &iStzi, &mStzi, nil, kM, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &ic9eP, nil, &t22, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iZ7sN, &mZ7sN, &t23, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var s8lKL = s(&i8lKL, &m8lKL, nil, kT, &e8lKL)
+var syQyB = f("Identifier", &iPXC9, nil, nil, ks, &eyQyB)
+var sACfA = f("ResourceTypes", &iAPjE, &mAPjE, nil, kL, &eACfA)
+var sOwbX = f("LinkConfiguration", &igiEL, &mgiEL, nil, kT, &eOwbX)
+var sHw84 = f("IncludeTags", &i8PRX, nil, nil, kz, &eHw84)
+var sfZT1 = s(&ifZT1, &mfZT1, nil, kT, &efZT1)
+var spkLi = f("Arn", &pString, nil, nil, ks, &epkLi)
+var sNxEq = f("Id", &pString, nil, nil, ks, &eNxEq)
+var stzpD = f("Label", &pString, nil, nil, ks, &etzpD)
+var sEUTo = f("LabelTemplate", &i5XHs, nil, nil, ks, &eEUTo)
+var syX9j = f("ResourceTypes", &iOVGy, &mOVGy, nil, kL, &eyX9j)
+var sq90c = f("SinkArn", &pString, nil, nil, ks, &eq90c)
+var sgl4X = f("Tags", &izKaV, &mzKaV, nil, kM, &egl4X)
+var sW8D0 = f("LinkConfiguration", &igiEL, &mgiEL, nil, kT, &eW8D0)
+
+var CreateLink = &sB0Y0
+
+var CreateSink = &stI8d
+
+var DeleteLink = &sVsjG
+
+var DeleteSink = &sFOcL
+
+var GetLink = &sypyH
+
+var GetSink = &suPvs
+
+var GetSinkPolicy = &s5SBS
+
+var ListAttachedLinks = &sUwK6
+
+var ListLinks = &sa7fd
+
+var ListSinks = &sMTzj
+
+var ListTagsForResource = &sM9Sf
+
+var PutSinkPolicy = &snDtd
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLink = &sEDoQ
+
+var _oamservice = &siJHC
+
+var _Arn = &sc9eP
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_amznErrorType = &saDnC
+
+var _IncludeTags = &s8PRX
+
+var InternalServiceFault = &smfH0
+var InternalServiceFault_Message = &sAe7E
+var InternalServiceFault_amznErrorType = &spUkN
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+var InvalidParameterException_amznErrorType = &sFyDJ
+
+var _LabelTemplate = &s5XHs
+
+var LinkConfiguration = &sgiEL
+var LinkConfiguration_LogGroupConfiguration = &sqtWf
+var LinkConfiguration_MetricConfiguration = &swAiK
+
+var ListAttachedLinksItem = &sx0Fz
+var ListAttachedLinksItem_Label = &s4OMB
+var ListAttachedLinksItem_LinkArn = &sOMRn
+var ListAttachedLinksItem_ResourceTypes = &sKAgM
+
+var _ListAttachedLinksItems = &s6PQ9
+var _ListAttachedLinksItems_member = &shhXl
+
+var _ListAttachedLinksMaxResults = &sjptw
+
+var ListLinksItem = &sqLVs
+var ListLinksItem_Arn = &sxyYb
+var ListLinksItem_Id = &sBkOZ
+var ListLinksItem_Label = &sg8PY
+var ListLinksItem_ResourceTypes = &s2ODa
+var ListLinksItem_SinkArn = &slxuO
+
+var _ListLinksItems = &s9L7Q
+var _ListLinksItems_member = &ssamU
+
+var _ListLinksMaxResults = &siTpj
+
+var ListSinksItem = &sFj0b
+var ListSinksItem_Arn = &sXafQ
+var ListSinksItem_Id = &sfNpa
+var ListSinksItem_Name = &saxwN
+
+var _ListSinksItems = &sQ8X2
+var _ListSinksItems_member = &snCMT
+
+var _ListSinksMaxResults = &sCBX1
+
+var LogGroupConfiguration = &sUXW5
+var LogGroupConfiguration_Filter = &sApBx
+
+var _LogsFilter = &scyI5
+
+var MetricConfiguration = &sXwGs
+var MetricConfiguration_Filter = &s5UkA
+
+var _MetricsFilter = &sNG6O
+
+var MissingRequiredParameterException = &s3UhQ
+var MissingRequiredParameterException_message = &sdCIn
+var MissingRequiredParameterException_amznErrorType = &sZZgz
+
+var _NextToken = &sEW8R
+
+var _ResourceIdentifier = &sPXC9
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_amznErrorType = &saRqP
+
+var ResourceType = &s7i0o
+var ResourceType_AWS_CLOUDWATCH_METRIC = &sIhnn
+var ResourceType_AWS_LOGS_LOGGROUP = &sZssj
+var ResourceType_AWS_XRAY_TRACE = &svYxq
+var ResourceType_AWS_APPLICATIONINSIGHTS_APPLICATION = &snowf
+var ResourceType_AWS_INTERNETMONITOR_MONITOR = &suOsg
+var ResourceType_AWS_APPLICATION_SIGNALS_SERVICE = &scAxJ
+var ResourceType_AWS_APPLICATION_SIGNALS_SLO = &sYTFc
+
+var _ResourceTypesInput = &sAPjE
+var _ResourceTypesInput_member = &sR6SY
+
+var _ResourceTypesOutput = &sOVGy
+var _ResourceTypesOutput_member = &sIUJQ
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_amznErrorType = &s9Gup
+
+var _SinkName = &swWRp
+
+var _SinkPolicy = &s2Npg
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMapInput = &sStzi
+var _TagMapInput_key = &sOPJb
+var _TagMapInput_value = &sRIWk
+
+var _TagMapOutput = &szKaV
+var _TagMapOutput_key = &s1mC5
+var _TagMapOutput_value = &scFcB
+
+var _TagValue = &sH8rv
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateLinkInput = &sru26
+var CreateLinkInput_LabelTemplate = &sa9K2
+var CreateLinkInput_ResourceTypes = &s8A8l
+var CreateLinkInput_SinkIdentifier = &soNjk
+var CreateLinkInput_Tags = &srHn9
+var CreateLinkInput_LinkConfiguration = &sLihp
+
+var CreateLinkOutput = &siIJ8
+var CreateLinkOutput_Arn = &sNnno
+var CreateLinkOutput_Id = &sfROB
+var CreateLinkOutput_Label = &s7XXv
+var CreateLinkOutput_LabelTemplate = &s8ujO
+var CreateLinkOutput_ResourceTypes = &sIhhk
+var CreateLinkOutput_SinkArn = &sns69
+var CreateLinkOutput_Tags = &sAHmV
+var CreateLinkOutput_LinkConfiguration = &sh1xh
+
+var CreateSinkInput = &shL0C
+var CreateSinkInput_Name = &sjeFa
+var CreateSinkInput_Tags = &sOamf
+
+var CreateSinkOutput = &sAULx
+var CreateSinkOutput_Arn = &sdXRB
+var CreateSinkOutput_Id = &sjRuI
+var CreateSinkOutput_Name = &sZikP
+var CreateSinkOutput_Tags = &s7is3
+
+var DeleteLinkInput = &sG3Gg
+var DeleteLinkInput_Identifier = &sjySl
+
+var DeleteLinkOutput = &sZq0o
+
+var DeleteSinkInput = &s3ndX
+var DeleteSinkInput_Identifier = &so96C
+
+var DeleteSinkOutput = &sIJVe
+
+var GetLinkInput = &sMlSZ
+var GetLinkInput_Identifier = &sw9aq
+var GetLinkInput_IncludeTags = &sAAPe
+
+var GetLinkOutput = &sFSEi
+var GetLinkOutput_Arn = &sjjN4
+var GetLinkOutput_Id = &saVNi
+var GetLinkOutput_Label = &sP0vT
+var GetLinkOutput_LabelTemplate = &sHINi
+var GetLinkOutput_ResourceTypes = &sNAh3
+var GetLinkOutput_SinkArn = &slr9q
+var GetLinkOutput_Tags = &sX9M9
+var GetLinkOutput_LinkConfiguration = &sXiRV
+
+var GetSinkInput = &svawq
+var GetSinkInput_Identifier = &sW9Nk
+var GetSinkInput_IncludeTags = &swBPa
+
+var GetSinkOutput = &swoTi
+var GetSinkOutput_Arn = &sJyFg
+var GetSinkOutput_Id = &s8ibm
+var GetSinkOutput_Name = &sKK7f
+var GetSinkOutput_Tags = &sCNLD
+
+var GetSinkPolicyInput = &sfvuh
+var GetSinkPolicyInput_SinkIdentifier = &s8jbs
+
+var GetSinkPolicyOutput = &s3i9S
+var GetSinkPolicyOutput_SinkArn = &sX5U1
+var GetSinkPolicyOutput_SinkId = &sg9Sd
+var GetSinkPolicyOutput_Policy = &sZVbI
+
+var ListAttachedLinksInput = &sK8Oc
+var ListAttachedLinksInput_MaxResults = &smZ8b
+var ListAttachedLinksInput_NextToken = &skUA4
+var ListAttachedLinksInput_SinkIdentifier = &srzrP
+
+var ListAttachedLinksOutput = &sjt4Q
+var ListAttachedLinksOutput_Items = &sjLb8
+var ListAttachedLinksOutput_NextToken = &sLEzI
+
+var ListLinksInput = &szZqz
+var ListLinksInput_MaxResults = &s6QMD
+var ListLinksInput_NextToken = &sEHc8
+
+var ListLinksOutput = &sbKjf
+var ListLinksOutput_Items = &sJTwv
+var ListLinksOutput_NextToken = &sEXsc
+
+var ListSinksInput = &scn0y
+var ListSinksInput_MaxResults = &sOczL
+var ListSinksInput_NextToken = &sRMPX
+
+var ListSinksOutput = &s1SLt
+var ListSinksOutput_Items = &siTvz
+var ListSinksOutput_NextToken = &scgEm
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var PutSinkPolicyInput = &sEUU5
+var PutSinkPolicyInput_SinkIdentifier = &s0r6P
+var PutSinkPolicyInput_Policy = &spT7s
+
+var PutSinkPolicyOutput = &soAmM
+var PutSinkPolicyOutput_SinkArn = &sVtAA
+var PutSinkPolicyOutput_SinkId = &siNgb
+var PutSinkPolicyOutput_Policy = &slxcB
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateLinkInput = &s8lKL
+var UpdateLinkInput_Identifier = &syQyB
+var UpdateLinkInput_ResourceTypes = &sACfA
+var UpdateLinkInput_LinkConfiguration = &sOwbX
+var UpdateLinkInput_IncludeTags = &sHw84
+
+var UpdateLinkOutput = &sfZT1
+var UpdateLinkOutput_Arn = &spkLi
+var UpdateLinkOutput_Id = &sNxEq
+var UpdateLinkOutput_Label = &stzpD
+var UpdateLinkOutput_LabelTemplate = &sEUTo
+var UpdateLinkOutput_ResourceTypes = &syX9j
+var UpdateLinkOutput_SinkArn = &sq90c
+var UpdateLinkOutput_Tags = &sgl4X
+var UpdateLinkOutput_LinkConfiguration = &sW8D0
+
+var Oamservice = &smithy.ServiceSchema{Schema: &siJHC, Version: "2022-06-10"}

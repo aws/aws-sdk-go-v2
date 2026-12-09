@@ -7,1425 +7,1260 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateProfile                                            smithy.SchemaExtensions
-	eCreateTrustAnchor                                        smithy.SchemaExtensions
-	eDeleteAttributeMapping                                   smithy.SchemaExtensions
-	eDeleteCrl                                                smithy.SchemaExtensions
-	eDeleteProfile                                            smithy.SchemaExtensions
-	eDeleteTrustAnchor                                        smithy.SchemaExtensions
-	eDisableCrl                                               smithy.SchemaExtensions
-	eDisableProfile                                           smithy.SchemaExtensions
-	eDisableTrustAnchor                                       smithy.SchemaExtensions
-	eEnableCrl                                                smithy.SchemaExtensions
-	eEnableProfile                                            smithy.SchemaExtensions
-	eEnableTrustAnchor                                        smithy.SchemaExtensions
-	eGetCrl                                                   smithy.SchemaExtensions
-	eGetProfile                                               smithy.SchemaExtensions
-	eGetSubject                                               smithy.SchemaExtensions
-	eGetTrustAnchor                                           smithy.SchemaExtensions
-	eImportCrl                                                smithy.SchemaExtensions
-	eListCrls                                                 smithy.SchemaExtensions
-	eListProfiles                                             smithy.SchemaExtensions
-	eListSubjects                                             smithy.SchemaExtensions
-	eListTagsForResource                                      smithy.SchemaExtensions
-	eListTrustAnchors                                         smithy.SchemaExtensions
-	ePutAttributeMapping                                      smithy.SchemaExtensions
-	ePutNotificationSettings                                  smithy.SchemaExtensions
-	eResetNotificationSettings                                smithy.SchemaExtensions
-	eTagResource                                              smithy.SchemaExtensions
-	eUntagResource                                            smithy.SchemaExtensions
-	eUpdateCrl                                                smithy.SchemaExtensions
-	eUpdateProfile                                            smithy.SchemaExtensions
-	eUpdateTrustAnchor                                        smithy.SchemaExtensions
-	e_RolesAnywhere                                           smithy.SchemaExtensions
-	eAccessDeniedException                                    smithy.SchemaExtensions
-	eAccessDeniedException_message                            smithy.SchemaExtensions
-	e_AliasName                                               smithy.SchemaExtensions
-	e_AmazonResourceName                                      smithy.SchemaExtensions
-	eAttributeMapping                                         smithy.SchemaExtensions
-	eAttributeMapping_certificateField                        smithy.SchemaExtensions
-	eAttributeMapping_mappingRules                            smithy.SchemaExtensions
-	e_AttributeMappings                                       smithy.SchemaExtensions
-	e_AttributeMappings_member                                smithy.SchemaExtensions
-	e_CertificateField                                        smithy.SchemaExtensions
-	e_CredentialSummaries                                     smithy.SchemaExtensions
-	e_CredentialSummaries_member                              smithy.SchemaExtensions
-	eCredentialSummary                                        smithy.SchemaExtensions
-	eCredentialSummary_seenAt                                 smithy.SchemaExtensions
-	eCredentialSummary_serialNumber                           smithy.SchemaExtensions
-	eCredentialSummary_issuer                                 smithy.SchemaExtensions
-	eCredentialSummary_enabled                                smithy.SchemaExtensions
-	eCredentialSummary_x509CertificateData                    smithy.SchemaExtensions
-	eCredentialSummary_failed                                 smithy.SchemaExtensions
-	e_CrlAliasArn                                             smithy.SchemaExtensions
-	eCrlDetail                                                smithy.SchemaExtensions
-	eCrlDetail_crlId                                          smithy.SchemaExtensions
-	eCrlDetail_crlArn                                         smithy.SchemaExtensions
-	eCrlDetail_name                                           smithy.SchemaExtensions
-	eCrlDetail_enabled                                        smithy.SchemaExtensions
-	eCrlDetail_crlData                                        smithy.SchemaExtensions
-	eCrlDetail_trustAnchorArn                                 smithy.SchemaExtensions
-	eCrlDetail_createdAt                                      smithy.SchemaExtensions
-	eCrlDetail_updatedAt                                      smithy.SchemaExtensions
-	eCrlDetail_aliasName                                      smithy.SchemaExtensions
-	eCrlDetail_aliasArn                                       smithy.SchemaExtensions
-	eCrlDetail_previousAliasName                              smithy.SchemaExtensions
-	e_CrlDetails                                              smithy.SchemaExtensions
-	e_CrlDetails_member                                       smithy.SchemaExtensions
-	e_CrlIdentifier                                           smithy.SchemaExtensions
-	e_CrlResourceArn                                          smithy.SchemaExtensions
-	e_InstanceProperties                                      smithy.SchemaExtensions
-	e_InstanceProperties_member                               smithy.SchemaExtensions
-	eInstanceProperty                                         smithy.SchemaExtensions
-	eInstanceProperty_seenAt                                  smithy.SchemaExtensions
-	eInstanceProperty_properties                              smithy.SchemaExtensions
-	eInstanceProperty_failed                                  smithy.SchemaExtensions
-	e_InstancePropertyMap                                     smithy.SchemaExtensions
-	e_InstancePropertyMap_key                                 smithy.SchemaExtensions
-	e_InstancePropertyMap_value                               smithy.SchemaExtensions
-	e_ManagedPolicyList                                       smithy.SchemaExtensions
-	e_ManagedPolicyList_member                                smithy.SchemaExtensions
-	eMappingRule                                              smithy.SchemaExtensions
-	eMappingRule_specifier                                    smithy.SchemaExtensions
-	e_MappingRules                                            smithy.SchemaExtensions
-	e_MappingRules_member                                     smithy.SchemaExtensions
-	e_NotificationChannel                                     smithy.SchemaExtensions
-	e_NotificationEvent                                       smithy.SchemaExtensions
-	eNotificationSetting                                      smithy.SchemaExtensions
-	eNotificationSetting_enabled                              smithy.SchemaExtensions
-	eNotificationSetting_event                                smithy.SchemaExtensions
-	eNotificationSetting_threshold                            smithy.SchemaExtensions
-	eNotificationSetting_channel                              smithy.SchemaExtensions
-	eNotificationSettingDetail                                smithy.SchemaExtensions
-	eNotificationSettingDetail_enabled                        smithy.SchemaExtensions
-	eNotificationSettingDetail_event                          smithy.SchemaExtensions
-	eNotificationSettingDetail_threshold                      smithy.SchemaExtensions
-	eNotificationSettingDetail_channel                        smithy.SchemaExtensions
-	eNotificationSettingDetail_configuredBy                   smithy.SchemaExtensions
-	e_NotificationSettingDetails                              smithy.SchemaExtensions
-	e_NotificationSettingDetails_member                       smithy.SchemaExtensions
-	eNotificationSettingKey                                   smithy.SchemaExtensions
-	eNotificationSettingKey_event                             smithy.SchemaExtensions
-	eNotificationSettingKey_channel                           smithy.SchemaExtensions
-	e_NotificationSettingKeys                                 smithy.SchemaExtensions
-	e_NotificationSettingKeys_member                          smithy.SchemaExtensions
-	e_NotificationSettings                                    smithy.SchemaExtensions
-	e_NotificationSettings_member                             smithy.SchemaExtensions
-	e_ProfileAliasArn                                         smithy.SchemaExtensions
-	eProfileDetail                                            smithy.SchemaExtensions
-	eProfileDetail_profileId                                  smithy.SchemaExtensions
-	eProfileDetail_profileArn                                 smithy.SchemaExtensions
-	eProfileDetail_name                                       smithy.SchemaExtensions
-	eProfileDetail_requireInstanceProperties                  smithy.SchemaExtensions
-	eProfileDetail_enabled                                    smithy.SchemaExtensions
-	eProfileDetail_createdBy                                  smithy.SchemaExtensions
-	eProfileDetail_sessionPolicy                              smithy.SchemaExtensions
-	eProfileDetail_roleArns                                   smithy.SchemaExtensions
-	eProfileDetail_managedPolicyArns                          smithy.SchemaExtensions
-	eProfileDetail_createdAt                                  smithy.SchemaExtensions
-	eProfileDetail_updatedAt                                  smithy.SchemaExtensions
-	eProfileDetail_durationSeconds                            smithy.SchemaExtensions
-	eProfileDetail_acceptRoleSessionName                      smithy.SchemaExtensions
-	eProfileDetail_attributeMappings                          smithy.SchemaExtensions
-	eProfileDetail_aliasName                                  smithy.SchemaExtensions
-	eProfileDetail_aliasArn                                   smithy.SchemaExtensions
-	eProfileDetail_tipConfiguration                           smithy.SchemaExtensions
-	eProfileDetail_previousAliasName                          smithy.SchemaExtensions
-	e_ProfileDetails                                          smithy.SchemaExtensions
-	e_ProfileDetails_member                                   smithy.SchemaExtensions
-	e_ProfileIdentifier                                       smithy.SchemaExtensions
-	e_ProfileResourceArn                                      smithy.SchemaExtensions
-	e_ResourceName                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                smithy.SchemaExtensions
-	eResourceNotFoundException_message                        smithy.SchemaExtensions
-	e_RoleArn                                                 smithy.SchemaExtensions
-	e_RoleArnList                                             smithy.SchemaExtensions
-	e_RoleArnList_member                                      smithy.SchemaExtensions
-	eServiceUnavailableException                              smithy.SchemaExtensions
-	eServiceUnavailableException_message                      smithy.SchemaExtensions
-	eServiceUnavailableException_retryAfterSeconds            smithy.SchemaExtensions
-	eSource                                                   smithy.SchemaExtensions
-	eSource_sourceType                                        smithy.SchemaExtensions
-	eSource_sourceData                                        smithy.SchemaExtensions
-	eSourceData                                               smithy.SchemaExtensions
-	eSourceData_x509CertificateData                           smithy.SchemaExtensions
-	eSourceData_acmPcaArn                                     smithy.SchemaExtensions
-	e_SpecifierList                                           smithy.SchemaExtensions
-	e_SpecifierList_member                                    smithy.SchemaExtensions
-	eSubjectDetail                                            smithy.SchemaExtensions
-	eSubjectDetail_subjectArn                                 smithy.SchemaExtensions
-	eSubjectDetail_subjectId                                  smithy.SchemaExtensions
-	eSubjectDetail_enabled                                    smithy.SchemaExtensions
-	eSubjectDetail_x509Subject                                smithy.SchemaExtensions
-	eSubjectDetail_lastSeenAt                                 smithy.SchemaExtensions
-	eSubjectDetail_createdAt                                  smithy.SchemaExtensions
-	eSubjectDetail_updatedAt                                  smithy.SchemaExtensions
-	eSubjectDetail_credentials                                smithy.SchemaExtensions
-	eSubjectDetail_instanceProperties                         smithy.SchemaExtensions
-	e_SubjectSummaries                                        smithy.SchemaExtensions
-	e_SubjectSummaries_member                                 smithy.SchemaExtensions
-	eSubjectSummary                                           smithy.SchemaExtensions
-	eSubjectSummary_subjectArn                                smithy.SchemaExtensions
-	eSubjectSummary_subjectId                                 smithy.SchemaExtensions
-	eSubjectSummary_enabled                                   smithy.SchemaExtensions
-	eSubjectSummary_x509Subject                               smithy.SchemaExtensions
-	eSubjectSummary_lastSeenAt                                smithy.SchemaExtensions
-	eSubjectSummary_createdAt                                 smithy.SchemaExtensions
-	eSubjectSummary_updatedAt                                 smithy.SchemaExtensions
-	eTag                                                      smithy.SchemaExtensions
-	eTag_key                                                  smithy.SchemaExtensions
-	eTag_value                                                smithy.SchemaExtensions
-	e_TagKey                                                  smithy.SchemaExtensions
-	e_TagKeyList                                              smithy.SchemaExtensions
-	e_TagKeyList_member                                       smithy.SchemaExtensions
-	e_TagList                                                 smithy.SchemaExtensions
-	e_TagList_member                                          smithy.SchemaExtensions
-	e_TagValue                                                smithy.SchemaExtensions
-	eTipConfiguration                                         smithy.SchemaExtensions
-	eTipConfiguration_status                                  smithy.SchemaExtensions
-	eTipConfiguration_subjectType                             smithy.SchemaExtensions
-	eTipConfiguration_subjectSource                           smithy.SchemaExtensions
-	e_TipStatus                                               smithy.SchemaExtensions
-	e_TipSubjectSource                                        smithy.SchemaExtensions
-	e_TipSubjectType                                          smithy.SchemaExtensions
-	eTooManyTagsException                                     smithy.SchemaExtensions
-	eTooManyTagsException_message                             smithy.SchemaExtensions
-	e_TrustAnchorAliasArn                                     smithy.SchemaExtensions
-	eTrustAnchorDetail                                        smithy.SchemaExtensions
-	eTrustAnchorDetail_trustAnchorId                          smithy.SchemaExtensions
-	eTrustAnchorDetail_trustAnchorArn                         smithy.SchemaExtensions
-	eTrustAnchorDetail_name                                   smithy.SchemaExtensions
-	eTrustAnchorDetail_source                                 smithy.SchemaExtensions
-	eTrustAnchorDetail_enabled                                smithy.SchemaExtensions
-	eTrustAnchorDetail_crlDpRevocationEnabled                 smithy.SchemaExtensions
-	eTrustAnchorDetail_createdAt                              smithy.SchemaExtensions
-	eTrustAnchorDetail_updatedAt                              smithy.SchemaExtensions
-	eTrustAnchorDetail_notificationSettings                   smithy.SchemaExtensions
-	eTrustAnchorDetail_aliasName                              smithy.SchemaExtensions
-	eTrustAnchorDetail_aliasArn                               smithy.SchemaExtensions
-	eTrustAnchorDetail_previousAliasName                      smithy.SchemaExtensions
-	e_TrustAnchorDetails                                      smithy.SchemaExtensions
-	e_TrustAnchorDetails_member                               smithy.SchemaExtensions
-	e_TrustAnchorIdentifier                                   smithy.SchemaExtensions
-	e_TrustAnchorIdentifierArn                                smithy.SchemaExtensions
-	e_TrustAnchorResourceArn                                  smithy.SchemaExtensions
-	e_TrustAnchorType                                         smithy.SchemaExtensions
-	e_Uuid                                                    smithy.SchemaExtensions
-	eValidationException                                      smithy.SchemaExtensions
-	eValidationException_message                              smithy.SchemaExtensions
-	eCreateProfileRequest                                     smithy.SchemaExtensions
-	eCreateProfileRequest_name                                smithy.SchemaExtensions
-	eCreateProfileRequest_requireInstanceProperties           smithy.SchemaExtensions
-	eCreateProfileRequest_sessionPolicy                       smithy.SchemaExtensions
-	eCreateProfileRequest_roleArns                            smithy.SchemaExtensions
-	eCreateProfileRequest_managedPolicyArns                   smithy.SchemaExtensions
-	eCreateProfileRequest_durationSeconds                     smithy.SchemaExtensions
-	eCreateProfileRequest_enabled                             smithy.SchemaExtensions
-	eCreateProfileRequest_tags                                smithy.SchemaExtensions
-	eCreateProfileRequest_acceptRoleSessionName               smithy.SchemaExtensions
-	eCreateProfileRequest_aliasName                           smithy.SchemaExtensions
-	eCreateProfileRequest_tipConfiguration                    smithy.SchemaExtensions
-	eProfileDetailResponse                                    smithy.SchemaExtensions
-	eProfileDetailResponse_profile                            smithy.SchemaExtensions
-	eCreateTrustAnchorRequest                                 smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_name                            smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_source                          smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_enabled                         smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_crlDpRevocationEnabled          smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_tags                            smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_notificationSettings            smithy.SchemaExtensions
-	eCreateTrustAnchorRequest_aliasName                       smithy.SchemaExtensions
-	eTrustAnchorDetailResponse                                smithy.SchemaExtensions
-	eTrustAnchorDetailResponse_trustAnchor                    smithy.SchemaExtensions
-	eDeleteAttributeMappingRequest                            smithy.SchemaExtensions
-	eDeleteAttributeMappingRequest_profileId                  smithy.SchemaExtensions
-	eDeleteAttributeMappingRequest_certificateField           smithy.SchemaExtensions
-	eDeleteAttributeMappingRequest_specifiers                 smithy.SchemaExtensions
-	eDeleteAttributeMappingResponse                           smithy.SchemaExtensions
-	eDeleteAttributeMappingResponse_profile                   smithy.SchemaExtensions
-	eScalarCrlRequest                                         smithy.SchemaExtensions
-	eScalarCrlRequest_crlId                                   smithy.SchemaExtensions
-	eCrlDetailResponse                                        smithy.SchemaExtensions
-	eCrlDetailResponse_crl                                    smithy.SchemaExtensions
-	eScalarProfileRequest                                     smithy.SchemaExtensions
-	eScalarProfileRequest_profileId                           smithy.SchemaExtensions
-	eScalarTrustAnchorRequest                                 smithy.SchemaExtensions
-	eScalarTrustAnchorRequest_trustAnchorId                   smithy.SchemaExtensions
-	eScalarSubjectRequest                                     smithy.SchemaExtensions
-	eScalarSubjectRequest_subjectId                           smithy.SchemaExtensions
-	eSubjectDetailResponse                                    smithy.SchemaExtensions
-	eSubjectDetailResponse_subject                            smithy.SchemaExtensions
-	eImportCrlRequest                                         smithy.SchemaExtensions
-	eImportCrlRequest_name                                    smithy.SchemaExtensions
-	eImportCrlRequest_crlData                                 smithy.SchemaExtensions
-	eImportCrlRequest_enabled                                 smithy.SchemaExtensions
-	eImportCrlRequest_tags                                    smithy.SchemaExtensions
-	eImportCrlRequest_trustAnchorArn                          smithy.SchemaExtensions
-	eImportCrlRequest_aliasName                               smithy.SchemaExtensions
-	eListRequest                                              smithy.SchemaExtensions
-	eListRequest_nextToken                                    smithy.SchemaExtensions
-	eListRequest_pageSize                                     smithy.SchemaExtensions
-	eListCrlsResponse                                         smithy.SchemaExtensions
-	eListCrlsResponse_nextToken                               smithy.SchemaExtensions
-	eListCrlsResponse_crls                                    smithy.SchemaExtensions
-	eListProfilesResponse                                     smithy.SchemaExtensions
-	eListProfilesResponse_nextToken                           smithy.SchemaExtensions
-	eListProfilesResponse_profiles                            smithy.SchemaExtensions
-	eListSubjectsResponse                                     smithy.SchemaExtensions
-	eListSubjectsResponse_subjects                            smithy.SchemaExtensions
-	eListSubjectsResponse_nextToken                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                               smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                   smithy.SchemaExtensions
-	eListTagsForResourceResponse                              smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                         smithy.SchemaExtensions
-	eListTrustAnchorsResponse                                 smithy.SchemaExtensions
-	eListTrustAnchorsResponse_nextToken                       smithy.SchemaExtensions
-	eListTrustAnchorsResponse_trustAnchors                    smithy.SchemaExtensions
-	ePutAttributeMappingRequest                               smithy.SchemaExtensions
-	ePutAttributeMappingRequest_profileId                     smithy.SchemaExtensions
-	ePutAttributeMappingRequest_certificateField              smithy.SchemaExtensions
-	ePutAttributeMappingRequest_mappingRules                  smithy.SchemaExtensions
-	ePutAttributeMappingResponse                              smithy.SchemaExtensions
-	ePutAttributeMappingResponse_profile                      smithy.SchemaExtensions
-	ePutNotificationSettingsRequest                           smithy.SchemaExtensions
-	ePutNotificationSettingsRequest_trustAnchorId             smithy.SchemaExtensions
-	ePutNotificationSettingsRequest_notificationSettings      smithy.SchemaExtensions
-	ePutNotificationSettingsResponse                          smithy.SchemaExtensions
-	ePutNotificationSettingsResponse_trustAnchor              smithy.SchemaExtensions
-	eResetNotificationSettingsRequest                         smithy.SchemaExtensions
-	eResetNotificationSettingsRequest_trustAnchorId           smithy.SchemaExtensions
-	eResetNotificationSettingsRequest_notificationSettingKeys smithy.SchemaExtensions
-	eResetNotificationSettingsResponse                        smithy.SchemaExtensions
-	eResetNotificationSettingsResponse_trustAnchor            smithy.SchemaExtensions
-	eTagResourceRequest                                       smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                           smithy.SchemaExtensions
-	eTagResourceRequest_tags                                  smithy.SchemaExtensions
-	eTagResourceResponse                                      smithy.SchemaExtensions
-	eUntagResourceRequest                                     smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                             smithy.SchemaExtensions
-	eUntagResourceResponse                                    smithy.SchemaExtensions
-	eUpdateCrlRequest                                         smithy.SchemaExtensions
-	eUpdateCrlRequest_crlId                                   smithy.SchemaExtensions
-	eUpdateCrlRequest_name                                    smithy.SchemaExtensions
-	eUpdateCrlRequest_crlData                                 smithy.SchemaExtensions
-	eUpdateCrlRequest_aliasName                               smithy.SchemaExtensions
-	eUpdateProfileRequest                                     smithy.SchemaExtensions
-	eUpdateProfileRequest_profileId                           smithy.SchemaExtensions
-	eUpdateProfileRequest_name                                smithy.SchemaExtensions
-	eUpdateProfileRequest_sessionPolicy                       smithy.SchemaExtensions
-	eUpdateProfileRequest_roleArns                            smithy.SchemaExtensions
-	eUpdateProfileRequest_managedPolicyArns                   smithy.SchemaExtensions
-	eUpdateProfileRequest_durationSeconds                     smithy.SchemaExtensions
-	eUpdateProfileRequest_acceptRoleSessionName               smithy.SchemaExtensions
-	eUpdateProfileRequest_aliasName                           smithy.SchemaExtensions
-	eUpdateProfileRequest_tipConfiguration                    smithy.SchemaExtensions
-	eUpdateTrustAnchorRequest                                 smithy.SchemaExtensions
-	eUpdateTrustAnchorRequest_trustAnchorId                   smithy.SchemaExtensions
-	eUpdateTrustAnchorRequest_name                            smithy.SchemaExtensions
-	eUpdateTrustAnchorRequest_source                          smithy.SchemaExtensions
-	eUpdateTrustAnchorRequest_crlDpRevocationEnabled          smithy.SchemaExtensions
-	eUpdateTrustAnchorRequest_aliasName                       smithy.SchemaExtensions
+const ns = "com.amazonaws.rolesanywhere"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateProfile                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CreateProfile"}
-	iCreateTrustAnchor                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CreateTrustAnchor"}
-	iDeleteAttributeMapping            = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DeleteAttributeMapping"}
-	iDeleteCrl                         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DeleteCrl"}
-	iDeleteProfile                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DeleteProfile"}
-	iDeleteTrustAnchor                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DeleteTrustAnchor"}
-	iDisableCrl                        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DisableCrl"}
-	iDisableProfile                    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DisableProfile"}
-	iDisableTrustAnchor                = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DisableTrustAnchor"}
-	iEnableCrl                         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "EnableCrl"}
-	iEnableProfile                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "EnableProfile"}
-	iEnableTrustAnchor                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "EnableTrustAnchor"}
-	iGetCrl                            = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "GetCrl"}
-	iGetProfile                        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "GetProfile"}
-	iGetSubject                        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "GetSubject"}
-	iGetTrustAnchor                    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "GetTrustAnchor"}
-	iImportCrl                         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ImportCrl"}
-	iListCrls                          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListCrls"}
-	iListProfiles                      = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListProfiles"}
-	iListSubjects                      = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListSubjects"}
-	iListTagsForResource               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListTagsForResource"}
-	iListTrustAnchors                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListTrustAnchors"}
-	iPutAttributeMapping               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "PutAttributeMapping"}
-	iPutNotificationSettings           = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "PutNotificationSettings"}
-	iResetNotificationSettings         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ResetNotificationSettings"}
-	iTagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagResource"}
-	iUntagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UntagResource"}
-	iUpdateCrl                         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UpdateCrl"}
-	iUpdateProfile                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UpdateProfile"}
-	iUpdateTrustAnchor                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UpdateTrustAnchor"}
-	i_RolesAnywhere                    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "RolesAnywhere"}
-	iAccessDeniedException             = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "AccessDeniedException"}
-	i_AliasName                        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "AliasName"}
-	i_AmazonResourceName               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "AmazonResourceName"}
-	iAttributeMapping                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "AttributeMapping"}
-	i_AttributeMappings                = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "AttributeMappings"}
-	i_CertificateField                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CertificateField"}
-	i_CredentialSummaries              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CredentialSummaries"}
-	iCredentialSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CredentialSummary"}
-	i_CrlAliasArn                      = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CrlAliasArn"}
-	iCrlDetail                         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CrlDetail"}
-	i_CrlDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CrlDetails"}
-	i_CrlIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CrlIdentifier"}
-	i_CrlResourceArn                   = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CrlResourceArn"}
-	i_InstanceProperties               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "InstanceProperties"}
-	iInstanceProperty                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "InstanceProperty"}
-	i_InstancePropertyMap              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "InstancePropertyMap"}
-	i_ManagedPolicyList                = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ManagedPolicyList"}
-	iMappingRule                       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "MappingRule"}
-	i_MappingRules                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "MappingRules"}
-	i_NotificationChannel              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationChannel"}
-	i_NotificationEvent                = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationEvent"}
-	iNotificationSetting               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationSetting"}
-	iNotificationSettingDetail         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationSettingDetail"}
-	i_NotificationSettingDetails       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationSettingDetails"}
-	iNotificationSettingKey            = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationSettingKey"}
-	i_NotificationSettingKeys          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationSettingKeys"}
-	i_NotificationSettings             = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "NotificationSettings"}
-	i_ProfileAliasArn                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ProfileAliasArn"}
-	iProfileDetail                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ProfileDetail"}
-	i_ProfileDetails                   = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ProfileDetails"}
-	i_ProfileIdentifier                = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ProfileIdentifier"}
-	i_ProfileResourceArn               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ProfileResourceArn"}
-	i_ResourceName                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ResourceName"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ResourceNotFoundException"}
-	i_RoleArn                          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "RoleArn"}
-	i_RoleArnList                      = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "RoleArnList"}
-	iServiceUnavailableException       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ServiceUnavailableException"}
-	iSource                            = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "Source"}
-	iSourceData                        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "SourceData"}
-	i_SpecifierList                    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "SpecifierList"}
-	iSubjectDetail                     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "SubjectDetail"}
-	i_SubjectSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "SubjectSummaries"}
-	iSubjectSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "SubjectSummary"}
-	iTag                               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "Tag"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagKey"}
-	i_TagKeyList                       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagKeyList"}
-	i_TagList                          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagList"}
-	i_TagValue                         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagValue"}
-	iTipConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TipConfiguration"}
-	i_TipStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TipStatus"}
-	i_TipSubjectSource                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TipSubjectSource"}
-	i_TipSubjectType                   = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TipSubjectType"}
-	iTooManyTagsException              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TooManyTagsException"}
-	i_TrustAnchorAliasArn              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorAliasArn"}
-	iTrustAnchorDetail                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorDetail"}
-	i_TrustAnchorDetails               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorDetails"}
-	i_TrustAnchorIdentifier            = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorIdentifier"}
-	i_TrustAnchorIdentifierArn         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorIdentifierArn"}
-	i_TrustAnchorResourceArn           = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorResourceArn"}
-	i_TrustAnchorType                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorType"}
-	i_Uuid                             = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "Uuid"}
-	iValidationException               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ValidationException"}
-	iCreateProfileRequest              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CreateProfileRequest"}
-	iProfileDetailResponse             = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ProfileDetailResponse"}
-	iCreateTrustAnchorRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CreateTrustAnchorRequest"}
-	iTrustAnchorDetailResponse         = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TrustAnchorDetailResponse"}
-	iDeleteAttributeMappingRequest     = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DeleteAttributeMappingRequest"}
-	iDeleteAttributeMappingResponse    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "DeleteAttributeMappingResponse"}
-	iScalarCrlRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ScalarCrlRequest"}
-	iCrlDetailResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "CrlDetailResponse"}
-	iScalarProfileRequest              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ScalarProfileRequest"}
-	iScalarTrustAnchorRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ScalarTrustAnchorRequest"}
-	iScalarSubjectRequest              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ScalarSubjectRequest"}
-	iSubjectDetailResponse             = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "SubjectDetailResponse"}
-	iImportCrlRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ImportCrlRequest"}
-	iListRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListRequest"}
-	iListCrlsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListCrlsResponse"}
-	iListProfilesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListProfilesResponse"}
-	iListSubjectsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListSubjectsResponse"}
-	iListTagsForResourceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListTagsForResourceResponse"}
-	iListTrustAnchorsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ListTrustAnchorsResponse"}
-	iPutAttributeMappingRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "PutAttributeMappingRequest"}
-	iPutAttributeMappingResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "PutAttributeMappingResponse"}
-	iPutNotificationSettingsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "PutNotificationSettingsRequest"}
-	iPutNotificationSettingsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "PutNotificationSettingsResponse"}
-	iResetNotificationSettingsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ResetNotificationSettingsRequest"}
-	iResetNotificationSettingsResponse = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "ResetNotificationSettingsResponse"}
-	iTagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagResourceRequest"}
-	iTagResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "TagResourceResponse"}
-	iUntagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UntagResourceRequest"}
-	iUntagResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UntagResourceResponse"}
-	iUpdateCrlRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UpdateCrlRequest"}
-	iUpdateProfileRequest              = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UpdateProfileRequest"}
-	iUpdateTrustAnchorRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rolesanywhere", Name: "UpdateTrustAnchorRequest"}
-	pString                            = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pBlob                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-	pInteger                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ewyJI,
+	eng72,
+	exfq9,
+	e37jA,
+	e8Q9I,
+	eDWHQ,
+	eMH6q,
+	eDgvg,
+	e0pyJ,
+	esrgc,
+	ebyv5,
+	emThF,
+	e8RkR,
+	ey7JX,
+	et4dc,
+	eXhiv,
+	e2qLE,
+	eQmZm,
+	eTAly,
+	eKo0n,
+	eM9Sf,
+	eNhtP,
+	eqQRH,
+	e1n90,
+	eVDtg,
+	eTF9d,
+	edZFM,
+	eMtIM,
+	ePGkJ,
+	eWv6C,
+	eqgkx,
+	erhKV, eeVOu,
+	ekKGj,
+	e5dau,
+	eD8q4, eoktw, exAoQ,
+	eIIA8, e3caM,
+	eem7A,
+	eA2QP, e4eec,
+	eqS7x, ewXqy, e4fF2, eaKm5, eh8Se, eqChL, ecK9A,
+	eYBR4,
+	e1iB8, ePZNO, eUhiP, e44yS, evSgY, ezb3b, eEvlC, evOcl, e8sBW, eJpQz, e9e8w, e7x7Q,
+	equwe, e3HT9,
+	eYZy8,
+	e7sqs,
+	ep5q0, eEYO4,
+	eg5MT, eyKOb, eMdmb, eelYt,
+	eYn0r, eLYPo, ePiT5,
+	e0YPl, epjOJ,
+	eF6c8, e5jve,
+	epiSs, e1k3l,
+	eXJX2,
+	eXB28,
+	eJE9E, edp59, ew2l5, eMQ4M, ev9u8,
+	e3CPc, e79pL, eSDL8, eHyXD, e1Y0y, eGgw1,
+	e7w3X, e6BRn,
+	efyj0, evVL6, e7QzJ,
+	eVFTB, eru6d,
+	eGcxp, e4wAE,
+	e0y5t,
+	eCWhH, ejzEV, eZ2cM, emlzk, eZhWn, eZbEK, ewR61, eZqiP, e8epz, eXVWC, ef7X8, eswqr, ecZjX, eOA64, eKSqX, eqOK0, eubEA, epgQc, eL1NK,
+	eIodL, eEQn0,
+	eOWbw,
+	eZHy3,
+	eSKtp,
+	evunP, ezfzD,
+	eRsV6,
+	etHpx, een6f,
+	eywKk, elNco, eqDxi,
+	eGj5T, e6njn, eHgnD,
+	eSpFM, e8PZL, ex798,
+	enejg, eqF73,
+	e4aov, ezv5y, e9oNh, ev5Lr, evpvu, eaABs, esr8I, eFAzD, eNZn1, e9xuu,
+	eiDTK, eeKKI,
+	ep9u8, evtzN, eHshy, eIX9B, ee2rP, eYdNR, ecHPa, eyOpA,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	e1JKM, enS8X, eTRUM, ehWRw,
+	eBoqH,
+	enfOS,
+	evZ2f,
+	eMPOC, ej1Vo,
+	eBm8z,
+	eA4SX, eGlcS, eDOJB, e05mf, eppYT, ePpdV, eYUrZ, e8RSa, e12WD, eelEm, ehZbP, e9fnI, eLdhT,
+	eKoj0, eBLZ1,
+	eIzsg,
+	e6sQA,
+	e82va,
+	eSynm,
+	eSyfD,
+	eOfYK, eCVAt,
+	eNDyq, e1FBk, ekZA3, eo3Xx, eClFv, eL5FH, e6FCl, epcw1, eNhEY, eUTSz, e2vBK, e1reU,
+	eeqAX, exGtV,
+	eIgTX, eErri, ebvAf, egsGu, eM0iJ, eqeow, ehh92, eH40K,
+	eJKlh, e7sG1,
+	e8Fam, eTSuR, eHYSJ, eE771,
+	ehCwM, e93t9,
+	edAkl, ejiQS,
+	eEbtz, eF8s4,
+	eI5pz, efZRf,
+	e7pp3, eGa4o,
+	ejCN1, efmMS,
+	eovcQ, eglNo,
+	ebgkU, eLDTZ, enTkk, ejB6A, eprgH, ec9zN, e3yyU,
+	e4bZg, eci2e, eJvoI,
+	e6O2U, erNcz, ewv53,
+	e3YKp, eJv66, eOUZE,
+	elT1F, eYABL, esTCm,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eHO6y, ebERX, eJfFT,
+	eba72, e0XVS, eseMn, ezx6M,
+	e4Zyw, ecgIy,
+	eYolj, eSRcM, eJRnj,
+	eNAph, e8ilx,
+	eGO2q, e0Xok, eCf6F,
+	eQQhU, eF7NF,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	ePkdk, eegpZ, eqQ2u, e4Zeq, ePeJU,
+	ecXrn, eHxpo, e8KIc, etG0v, e5TCM, ernUm, epUDh, edIdc, e1VC4, e2gb0,
+	erF8D, edmF1, eDcYj, eXmI9, eEUw3, eIepq smithy.SchemaExtensions
+
+var iwyJI = n("CreateProfile")
+var ing72 = n("CreateTrustAnchor")
+var ixfq9 = n("DeleteAttributeMapping")
+var i37jA = n("DeleteCrl")
+var i8Q9I = n("DeleteProfile")
+var iDWHQ = n("DeleteTrustAnchor")
+var iMH6q = n("DisableCrl")
+var iDgvg = n("DisableProfile")
+var i0pyJ = n("DisableTrustAnchor")
+var isrgc = n("EnableCrl")
+var ibyv5 = n("EnableProfile")
+var imThF = n("EnableTrustAnchor")
+var i8RkR = n("GetCrl")
+var iy7JX = n("GetProfile")
+var it4dc = n("GetSubject")
+var iXhiv = n("GetTrustAnchor")
+var i2qLE = n("ImportCrl")
+var iQmZm = n("ListCrls")
+var iTAly = n("ListProfiles")
+var iKo0n = n("ListSubjects")
+var iM9Sf = n("ListTagsForResource")
+var iNhtP = n("ListTrustAnchors")
+var iqQRH = n("PutAttributeMapping")
+var i1n90 = n("PutNotificationSettings")
+var iVDtg = n("ResetNotificationSettings")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iMtIM = n("UpdateCrl")
+var iPGkJ = n("UpdateProfile")
+var iWv6C = n("UpdateTrustAnchor")
+var iqgkx = n("RolesAnywhere")
+var irhKV = n("AccessDeniedException")
+var ikKGj = n("AliasName")
+var i5dau = n("AmazonResourceName")
+var iD8q4 = n("AttributeMapping")
+var iIIA8 = n("AttributeMappings")
+var iem7A = n("CertificateField")
+var iA2QP = n("CredentialSummaries")
+var iqS7x = n("CredentialSummary")
+var iYBR4 = n("CrlAliasArn")
+var i1iB8 = n("CrlDetail")
+var iquwe = n("CrlDetails")
+var iYZy8 = n("CrlIdentifier")
+var i7sqs = n("CrlResourceArn")
+var ip5q0 = n("InstanceProperties")
+var ig5MT = n("InstanceProperty")
+var iYn0r = n("InstancePropertyMap")
+var i0YPl = n("ManagedPolicyList")
+var iF6c8 = n("MappingRule")
+var ipiSs = n("MappingRules")
+var iXJX2 = n("NotificationChannel")
+var iXB28 = n("NotificationEvent")
+var iJE9E = n("NotificationSetting")
+var i3CPc = n("NotificationSettingDetail")
+var i7w3X = n("NotificationSettingDetails")
+var ifyj0 = n("NotificationSettingKey")
+var iVFTB = n("NotificationSettingKeys")
+var iGcxp = n("NotificationSettings")
+var i0y5t = n("ProfileAliasArn")
+var iCWhH = n("ProfileDetail")
+var iIodL = n("ProfileDetails")
+var iOWbw = n("ProfileIdentifier")
+var iZHy3 = n("ProfileResourceArn")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var itHpx = n("RoleArnList")
+var iywKk = n("ServiceUnavailableException")
+var iGj5T = n("Source")
+var iSpFM = n("SourceData")
+var inejg = n("SpecifierList")
+var i4aov = n("SubjectDetail")
+var iiDTK = n("SubjectSummaries")
+var ip9u8 = n("SubjectSummary")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var i1JKM = n("TipConfiguration")
+var iBoqH = n("TipStatus")
+var infOS = n("TipSubjectSource")
+var ivZ2f = n("TipSubjectType")
+var iMPOC = n("TooManyTagsException")
+var iBm8z = n("TrustAnchorAliasArn")
+var iA4SX = n("TrustAnchorDetail")
+var iKoj0 = n("TrustAnchorDetails")
+var iIzsg = n("TrustAnchorIdentifier")
+var i6sQA = n("TrustAnchorIdentifierArn")
+var i82va = n("TrustAnchorResourceArn")
+var iSynm = n("TrustAnchorType")
+var iSyfD = n("Uuid")
+var iOfYK = n("ValidationException")
+var iNDyq = n("CreateProfileRequest")
+var ieqAX = n("ProfileDetailResponse")
+var iIgTX = n("CreateTrustAnchorRequest")
+var iJKlh = n("TrustAnchorDetailResponse")
+var i8Fam = n("DeleteAttributeMappingRequest")
+var ihCwM = n("DeleteAttributeMappingResponse")
+var idAkl = n("ScalarCrlRequest")
+var iEbtz = n("CrlDetailResponse")
+var iI5pz = n("ScalarProfileRequest")
+var i7pp3 = n("ScalarTrustAnchorRequest")
+var ijCN1 = n("ScalarSubjectRequest")
+var iovcQ = n("SubjectDetailResponse")
+var ibgkU = n("ImportCrlRequest")
+var i4bZg = n("ListRequest")
+var i6O2U = n("ListCrlsResponse")
+var i3YKp = n("ListProfilesResponse")
+var ilT1F = n("ListSubjectsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHO6y = n("ListTrustAnchorsResponse")
+var iba72 = n("PutAttributeMappingRequest")
+var i4Zyw = n("PutAttributeMappingResponse")
+var iYolj = n("PutNotificationSettingsRequest")
+var iNAph = n("PutNotificationSettingsResponse")
+var iGO2q = n("ResetNotificationSettingsRequest")
+var iQQhU = n("ResetNotificationSettingsResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iPkdk = n("UpdateCrlRequest")
+var icXrn = n("UpdateProfileRequest")
+var irF8D = n("UpdateTrustAnchorRequest")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pBlob = p("Blob")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/profiles",
 	Code: 201}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/trustanchors",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profiles/{profileId}/mappings",
-	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/crl/{crlId}",
+	URI:  "/profiles/{profileId}/mappings",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profile/{profileId}",
+	URI:  "/crl/{crlId}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/trustanchor/{trustAnchorId}",
+	URI:  "/profile/{profileId}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/crl/{crlId}/disable",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/trustanchor/{trustAnchorId}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/profile/{profileId}/disable",
+	URI:  "/crl/{crlId}/disable",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/trustanchor/{trustAnchorId}/disable",
+	URI:  "/profile/{profileId}/disable",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/crl/{crlId}/enable",
+	URI:  "/trustanchor/{trustAnchorId}/disable",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/profile/{profileId}/enable",
+	URI:  "/crl/{crlId}/enable",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/profile/{profileId}/enable",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/trustanchor/{trustAnchorId}/enable",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/crl/{crlId}",
-	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profile/{profileId}",
+	URI:  "/crl/{crlId}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/subject/{subjectId}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/trustanchor/{trustAnchorId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/crls",
-	Code: 201}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/crls",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/subjects",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ListTagsForResource",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/trustanchors",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/profiles/{profileId}/mappings",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/put-notifications-settings",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/reset-notifications-settings",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/TagResource",
-	Code: 201}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UntagResource",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/crl/{crlId}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/profile/{profileId}",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/subject/{subjectId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/trustanchor/{trustAnchorId}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateField"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "specifiers"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pageSize"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/crls",
+	Code: 201}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/crls",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/subjects",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ListTagsForResource",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/trustanchors",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/profiles/{profileId}/mappings",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/put-notifications-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/reset-notifications-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/TagResource",
+	Code: 201}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UntagResource",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/crl/{crlId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/profile/{profileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/trustanchor/{trustAnchorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateField"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "specifiers"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pageSize"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAttributeMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeMapping_certificateField, &sAttributeMapping_mappingRules}}
-var m_AttributeMappings = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeMappings_member}}
-var m_CredentialSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CredentialSummaries_member}}
-var mCredentialSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialSummary_seenAt, &sCredentialSummary_serialNumber, &sCredentialSummary_issuer, &sCredentialSummary_enabled, &sCredentialSummary_x509CertificateData, &sCredentialSummary_failed}}
-var mCrlDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCrlDetail_crlId, &sCrlDetail_crlArn, &sCrlDetail_name, &sCrlDetail_enabled, &sCrlDetail_crlData, &sCrlDetail_trustAnchorArn, &sCrlDetail_createdAt, &sCrlDetail_updatedAt, &sCrlDetail_aliasName, &sCrlDetail_aliasArn, &sCrlDetail_previousAliasName}, Hash: &hCrlDetail}
-var m_CrlDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_CrlDetails_member}}
-var m_InstanceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceProperties_member}}
-var mInstanceProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceProperty_seenAt, &sInstanceProperty_properties, &sInstanceProperty_failed}}
-var m_InstancePropertyMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstancePropertyMap_key, &s_InstancePropertyMap_value}}
-var m_ManagedPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedPolicyList_member}}
-var mMappingRule = smithy.SchemaMembers{List: []*smithy.Schema{&sMappingRule_specifier}}
-var m_MappingRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_MappingRules_member}}
-var mNotificationSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationSetting_enabled, &sNotificationSetting_event, &sNotificationSetting_threshold, &sNotificationSetting_channel}}
-var mNotificationSettingDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationSettingDetail_enabled, &sNotificationSettingDetail_event, &sNotificationSettingDetail_threshold, &sNotificationSettingDetail_channel, &sNotificationSettingDetail_configuredBy}}
-var m_NotificationSettingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationSettingDetails_member}}
-var mNotificationSettingKey = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationSettingKey_event, &sNotificationSettingKey_channel}}
-var m_NotificationSettingKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationSettingKeys_member}}
-var m_NotificationSettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationSettings_member}}
-var mProfileDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileDetail_profileId, &sProfileDetail_profileArn, &sProfileDetail_name, &sProfileDetail_requireInstanceProperties, &sProfileDetail_enabled, &sProfileDetail_createdBy, &sProfileDetail_sessionPolicy, &sProfileDetail_roleArns, &sProfileDetail_managedPolicyArns, &sProfileDetail_createdAt, &sProfileDetail_updatedAt, &sProfileDetail_durationSeconds, &sProfileDetail_acceptRoleSessionName, &sProfileDetail_attributeMappings, &sProfileDetail_aliasName, &sProfileDetail_aliasArn, &sProfileDetail_tipConfiguration, &sProfileDetail_previousAliasName}, Hash: &hProfileDetail}
-var m_ProfileDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProfileDetails_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_RoleArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoleArnList_member}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message, &sServiceUnavailableException_retryAfterSeconds}}
-var mSource = smithy.SchemaMembers{List: []*smithy.Schema{&sSource_sourceType, &sSource_sourceData}}
-var mSourceData = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceData_x509CertificateData, &sSourceData_acmPcaArn}}
-var m_SpecifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpecifierList_member}}
-var mSubjectDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectDetail_subjectArn, &sSubjectDetail_subjectId, &sSubjectDetail_enabled, &sSubjectDetail_x509Subject, &sSubjectDetail_lastSeenAt, &sSubjectDetail_createdAt, &sSubjectDetail_updatedAt, &sSubjectDetail_credentials, &sSubjectDetail_instanceProperties}, Hash: &hSubjectDetail}
-var m_SubjectSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubjectSummaries_member}}
-var mSubjectSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectSummary_subjectArn, &sSubjectSummary_subjectId, &sSubjectSummary_enabled, &sSubjectSummary_x509Subject, &sSubjectSummary_lastSeenAt, &sSubjectSummary_createdAt, &sSubjectSummary_updatedAt}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTipConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTipConfiguration_status, &sTipConfiguration_subjectType, &sTipConfiguration_subjectSource}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message}}
-var mTrustAnchorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustAnchorDetail_trustAnchorId, &sTrustAnchorDetail_trustAnchorArn, &sTrustAnchorDetail_name, &sTrustAnchorDetail_source, &sTrustAnchorDetail_enabled, &sTrustAnchorDetail_crlDpRevocationEnabled, &sTrustAnchorDetail_createdAt, &sTrustAnchorDetail_updatedAt, &sTrustAnchorDetail_notificationSettings, &sTrustAnchorDetail_aliasName, &sTrustAnchorDetail_aliasArn, &sTrustAnchorDetail_previousAliasName}, Hash: &hTrustAnchorDetail}
-var m_TrustAnchorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustAnchorDetails_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProfileRequest_name, &sCreateProfileRequest_requireInstanceProperties, &sCreateProfileRequest_sessionPolicy, &sCreateProfileRequest_roleArns, &sCreateProfileRequest_managedPolicyArns, &sCreateProfileRequest_durationSeconds, &sCreateProfileRequest_enabled, &sCreateProfileRequest_tags, &sCreateProfileRequest_acceptRoleSessionName, &sCreateProfileRequest_aliasName, &sCreateProfileRequest_tipConfiguration}, Hash: &hCreateProfileRequest}
-var mProfileDetailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileDetailResponse_profile}}
-var mCreateTrustAnchorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrustAnchorRequest_name, &sCreateTrustAnchorRequest_source, &sCreateTrustAnchorRequest_enabled, &sCreateTrustAnchorRequest_crlDpRevocationEnabled, &sCreateTrustAnchorRequest_tags, &sCreateTrustAnchorRequest_notificationSettings, &sCreateTrustAnchorRequest_aliasName}}
-var mTrustAnchorDetailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustAnchorDetailResponse_trustAnchor}}
-var mDeleteAttributeMappingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAttributeMappingRequest_profileId, &sDeleteAttributeMappingRequest_certificateField, &sDeleteAttributeMappingRequest_specifiers}}
-var mDeleteAttributeMappingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAttributeMappingResponse_profile}}
-var mScalarCrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScalarCrlRequest_crlId}}
-var mCrlDetailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCrlDetailResponse_crl}}
-var mScalarProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScalarProfileRequest_profileId}}
-var mScalarTrustAnchorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScalarTrustAnchorRequest_trustAnchorId}}
-var mScalarSubjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScalarSubjectRequest_subjectId}}
-var mSubjectDetailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectDetailResponse_subject}}
-var mImportCrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportCrlRequest_name, &sImportCrlRequest_crlData, &sImportCrlRequest_enabled, &sImportCrlRequest_tags, &sImportCrlRequest_trustAnchorArn, &sImportCrlRequest_aliasName}}
-var mListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRequest_nextToken, &sListRequest_pageSize}}
-var mListCrlsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCrlsResponse_nextToken, &sListCrlsResponse_crls}}
-var mListProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilesResponse_nextToken, &sListProfilesResponse_profiles}}
-var mListSubjectsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubjectsResponse_subjects, &sListSubjectsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListTrustAnchorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrustAnchorsResponse_nextToken, &sListTrustAnchorsResponse_trustAnchors}}
-var mPutAttributeMappingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAttributeMappingRequest_profileId, &sPutAttributeMappingRequest_certificateField, &sPutAttributeMappingRequest_mappingRules}}
-var mPutAttributeMappingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAttributeMappingResponse_profile}}
-var mPutNotificationSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutNotificationSettingsRequest_trustAnchorId, &sPutNotificationSettingsRequest_notificationSettings}}
-var mPutNotificationSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutNotificationSettingsResponse_trustAnchor}}
-var mResetNotificationSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetNotificationSettingsRequest_trustAnchorId, &sResetNotificationSettingsRequest_notificationSettingKeys}}
-var mResetNotificationSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResetNotificationSettingsResponse_trustAnchor}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateCrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCrlRequest_crlId, &sUpdateCrlRequest_name, &sUpdateCrlRequest_crlData, &sUpdateCrlRequest_aliasName}}
-var mUpdateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileRequest_profileId, &sUpdateProfileRequest_name, &sUpdateProfileRequest_sessionPolicy, &sUpdateProfileRequest_roleArns, &sUpdateProfileRequest_managedPolicyArns, &sUpdateProfileRequest_durationSeconds, &sUpdateProfileRequest_acceptRoleSessionName, &sUpdateProfileRequest_aliasName, &sUpdateProfileRequest_tipConfiguration}, Hash: &hUpdateProfileRequest}
-var mUpdateTrustAnchorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrustAnchorRequest_trustAnchorId, &sUpdateTrustAnchorRequest_name, &sUpdateTrustAnchorRequest_source, &sUpdateTrustAnchorRequest_crlDpRevocationEnabled, &sUpdateTrustAnchorRequest_aliasName}}
+var mrhKV = l(&seVOu)
+var mD8q4 = l(&soktw, &sxAoQ)
+var mIIA8 = l(&s3caM)
+var mA2QP = l(&s4eec)
+var mqS7x = l(&swXqy, &s4fF2, &saKm5, &sh8Se, &sqChL, &scK9A)
+var m1iB8 = lh(&h1iB8, &sPZNO, &sUhiP, &s44yS, &svSgY, &szb3b, &sEvlC, &svOcl, &s8sBW, &sJpQz, &s9e8w, &s7x7Q)
+var mquwe = l(&s3HT9)
+var mp5q0 = l(&sEYO4)
+var mg5MT = l(&syKOb, &sMdmb, &selYt)
+var mYn0r = l(&sLYPo, &sPiT5)
+var m0YPl = l(&spjOJ)
+var mF6c8 = l(&s5jve)
+var mpiSs = l(&s1k3l)
+var mJE9E = l(&sdp59, &sw2l5, &sMQ4M, &sv9u8)
+var m3CPc = l(&s79pL, &sSDL8, &sHyXD, &s1Y0y, &sGgw1)
+var m7w3X = l(&s6BRn)
+var mfyj0 = l(&svVL6, &s7QzJ)
+var mVFTB = l(&sru6d)
+var mGcxp = l(&s4wAE)
+var mCWhH = lh(&hCWhH, &sjzEV, &sZ2cM, &smlzk, &sZhWn, &sZbEK, &swR61, &sZqiP, &s8epz, &sXVWC, &sf7X8, &sswqr, &scZjX, &sOA64, &sKSqX, &sqOK0, &subEA, &spgQc, &sL1NK)
+var mIodL = l(&sEQn0)
+var mvunP = l(&szfzD)
+var mtHpx = l(&sen6f)
+var mywKk = l(&slNco, &sqDxi)
+var mGj5T = l(&s6njn, &sHgnD)
+var mSpFM = l(&s8PZL, &sx798)
+var mnejg = l(&sqF73)
+var m4aov = lh(&h4aov, &szv5y, &s9oNh, &sv5Lr, &svpvu, &saABs, &ssr8I, &sFAzD, &sNZn1, &s9xuu)
+var miDTK = l(&seKKI)
+var mp9u8 = l(&svtzN, &sHshy, &sIX9B, &se2rP, &sYdNR, &scHPa, &syOpA)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m1JKM = l(&snS8X, &sTRUM, &shWRw)
+var mMPOC = l(&sj1Vo)
+var mA4SX = lh(&hA4SX, &sGlcS, &sDOJB, &s05mf, &sppYT, &sPpdV, &sYUrZ, &s8RSa, &s12WD, &selEm, &shZbP, &s9fnI, &sLdhT)
+var mKoj0 = l(&sBLZ1)
+var mOfYK = l(&sCVAt)
+var mNDyq = lh(&hNDyq, &s1FBk, &skZA3, &so3Xx, &sClFv, &sL5FH, &s6FCl, &spcw1, &sNhEY, &sUTSz, &s2vBK, &s1reU)
+var meqAX = l(&sxGtV)
+var mIgTX = l(&sErri, &sbvAf, &sgsGu, &sM0iJ, &sqeow, &shh92, &sH40K)
+var mJKlh = l(&s7sG1)
+var m8Fam = l(&sTSuR, &sHYSJ, &sE771)
+var mhCwM = l(&s93t9)
+var mdAkl = l(&sjiQS)
+var mEbtz = l(&sF8s4)
+var mI5pz = l(&sfZRf)
+var m7pp3 = l(&sGa4o)
+var mjCN1 = l(&sfmMS)
+var movcQ = l(&sglNo)
+var mbgkU = l(&sLDTZ, &snTkk, &sjB6A, &sprgH, &sc9zN, &s3yyU)
+var m4bZg = l(&sci2e, &sJvoI)
+var m6O2U = l(&srNcz, &swv53)
+var m3YKp = l(&sJv66, &sOUZE)
+var mlT1F = l(&sYABL, &ssTCm)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mHO6y = l(&sbERX, &sJfFT)
+var mba72 = l(&s0XVS, &sseMn, &szx6M)
+var m4Zyw = l(&scgIy)
+var mYolj = l(&sSRcM, &sJRnj)
+var mNAph = l(&s8ilx)
+var mGO2q = l(&s0Xok, &sCf6F)
+var mQQhU = l(&sF7NF)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mPkdk = l(&segpZ, &sqQ2u, &s4Zeq, &sPeJU)
+var mcXrn = lh(&hcXrn, &sHxpo, &s8KIc, &stG0v, &s5TCM, &srnUm, &spUDh, &sdIdc, &s1VC4, &s2gb0)
+var mrF8D = l(&sdmF1, &sDcYj, &sXmI9, &sEUw3, &sIepq)
 
-var hCrlDetail = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var h1iB8 = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 11, 0, 8, 0, 7, 0, 9, 0, 0, 4, 6, 0, 0, 5,
 	0, 3, 0, 0, 0, 0, 0, 10,
 }}
-var hProfileDetail = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hCWhH = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 5, 0, 0, 3, 0, 0, 11, 0, 0, 9, 7, 0, 0, 8, 0, 15, 0, 0, 0, 6, 16,
 	0, 13, 4, 14, 0, 0, 0, 0, 0, 0, 18, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 17, 0, 1, 0, 0, 0, 0, 0, 0, 0, 12, 0, 2,
 }}
-var hSubjectDetail = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h4aov = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	2, 0, 0, 9, 0, 0, 0, 0, 8, 0, 0, 0, 1, 3, 0, 0, 6, 0, 0, 0, 0, 4, 0, 0,
 	0, 0, 0, 0, 0, 7, 0, 5,
 }}
-var hTrustAnchorDetail = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hA4SX = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 0, 0, 11, 10, 1, 0, 0, 0, 0, 6, 0, 0, 0, 0, 12, 0, 2, 0,
 	3, 7, 9, 5, 0, 4, 0, 0,
 }}
-var hCreateProfileRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hNDyq = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 7, 8, 0, 1, 0, 0, 0, 0, 0, 5, 3, 0, 0, 4, 0, 10, 11, 0, 0, 0, 0,
 	0, 9, 2, 0, 0, 6, 0, 0,
 }}
-var hUpdateProfileRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hcXrn = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 5, 3, 0, 0, 4, 0, 8, 9, 0, 1, 0, 0,
 	0, 7, 0, 0, 0, 6, 0, 0,
 }}
 
-var sCreateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfile, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateProfile})
-var sCreateTrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustAnchor, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateTrustAnchor})
-var sDeleteAttributeMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAttributeMapping, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAttributeMapping})
-var sDeleteCrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCrl, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCrl})
-var sDeleteProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProfile, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProfile})
-var sDeleteTrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrustAnchor, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTrustAnchor})
-var sDisableCrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableCrl, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDisableCrl})
-var sDisableProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableProfile, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDisableProfile})
-var sDisableTrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableTrustAnchor, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDisableTrustAnchor})
-var sEnableCrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableCrl, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eEnableCrl})
-var sEnableProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableProfile, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eEnableProfile})
-var sEnableTrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableTrustAnchor, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eEnableTrustAnchor})
-var sGetCrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCrl, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetCrl})
-var sGetProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfile, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetProfile})
-var sGetSubject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubject, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetSubject})
-var sGetTrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrustAnchor, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetTrustAnchor})
-var sImportCrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportCrl, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eImportCrl})
-var sListCrls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCrls, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListCrls})
-var sListProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfiles, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListProfiles})
-var sListSubjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubjects, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListSubjects})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTrustAnchors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrustAnchors, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListTrustAnchors})
-var sPutAttributeMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAttributeMapping, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &ePutAttributeMapping})
-var sPutNotificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutNotificationSettings, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &ePutNotificationSettings})
-var sResetNotificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetNotificationSettings, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eResetNotificationSettings})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCrl, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCrl})
-var sUpdateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfile, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProfile})
-var sUpdateTrustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustAnchor, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTrustAnchor})
-var s_RolesAnywhere = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RolesAnywhere, Type: smithy.ShapeTypeService, Ext: &e_RolesAnywhere})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &e_AliasName})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sAttributeMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeMapping, Members: &mAttributeMapping, Type: smithy.ShapeTypeStructure, Ext: &eAttributeMapping})
-var sAttributeMapping_certificateField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateField", ID: &i_CertificateField, Type: smithy.ShapeTypeString, Ext: &eAttributeMapping_certificateField})
-var sAttributeMapping_mappingRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingRules", ID: &i_MappingRules, Members: &m_MappingRules, Type: smithy.ShapeTypeList, Ext: &eAttributeMapping_mappingRules})
-var s_AttributeMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeMappings, Members: &m_AttributeMappings, Type: smithy.ShapeTypeList, Ext: &e_AttributeMappings})
-var s_AttributeMappings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeMapping, Members: &mAttributeMapping, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeMappings_member})
-var s_CertificateField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateField, Type: smithy.ShapeTypeString, Ext: &e_CertificateField})
-var s_CredentialSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialSummaries, Members: &m_CredentialSummaries, Type: smithy.ShapeTypeList, Ext: &e_CredentialSummaries})
-var s_CredentialSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCredentialSummary, Members: &mCredentialSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CredentialSummaries_member})
-var sCredentialSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialSummary, Members: &mCredentialSummary, Type: smithy.ShapeTypeStructure, Ext: &eCredentialSummary})
-var sCredentialSummary_seenAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "seenAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentialSummary_seenAt})
-var sCredentialSummary_serialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serialNumber", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCredentialSummary_serialNumber})
-var sCredentialSummary_issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuer", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCredentialSummary_issuer})
-var sCredentialSummary_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCredentialSummary_enabled})
-var sCredentialSummary_x509CertificateData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x509CertificateData", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCredentialSummary_x509CertificateData})
-var sCredentialSummary_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCredentialSummary_failed})
-var s_CrlAliasArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrlAliasArn, Type: smithy.ShapeTypeString, Ext: &e_CrlAliasArn})
-var sCrlDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrlDetail, Members: &mCrlDetail, Type: smithy.ShapeTypeStructure, Ext: &eCrlDetail})
-var sCrlDetail_crlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_crlId})
-var sCrlDetail_crlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlArn", ID: &i_CrlResourceArn, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_crlArn})
-var sCrlDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_name})
-var sCrlDetail_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCrlDetail_enabled})
-var sCrlDetail_crlData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlData", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eCrlDetail_crlData})
-var sCrlDetail_trustAnchorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorArn", ID: &i_TrustAnchorResourceArn, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_trustAnchorArn})
-var sCrlDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCrlDetail_createdAt})
-var sCrlDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eCrlDetail_updatedAt})
-var sCrlDetail_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_aliasName})
-var sCrlDetail_aliasArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasArn", ID: &i_CrlAliasArn, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_aliasArn})
-var sCrlDetail_previousAliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previousAliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eCrlDetail_previousAliasName})
-var s_CrlDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrlDetails, Members: &m_CrlDetails, Type: smithy.ShapeTypeList, Ext: &e_CrlDetails})
-var s_CrlDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCrlDetail, Members: &mCrlDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CrlDetails_member})
-var s_CrlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrlIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CrlIdentifier})
-var s_CrlResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrlResourceArn, Type: smithy.ShapeTypeString, Ext: &e_CrlResourceArn})
-var s_InstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceProperties, Members: &m_InstanceProperties, Type: smithy.ShapeTypeList, Ext: &e_InstanceProperties})
-var s_InstanceProperties_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceProperty, Members: &mInstanceProperty, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceProperties_member})
-var sInstanceProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceProperty, Members: &mInstanceProperty, Type: smithy.ShapeTypeStructure, Ext: &eInstanceProperty})
-var sInstanceProperty_seenAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "seenAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eInstanceProperty_seenAt})
-var sInstanceProperty_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_InstancePropertyMap, Members: &m_InstancePropertyMap, Type: smithy.ShapeTypeMap, Ext: &eInstanceProperty_properties})
-var sInstanceProperty_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInstanceProperty_failed})
-var s_InstancePropertyMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstancePropertyMap, Members: &m_InstancePropertyMap, Type: smithy.ShapeTypeMap, Ext: &e_InstancePropertyMap})
-var s_InstancePropertyMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_InstancePropertyMap_key})
-var s_InstancePropertyMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_InstancePropertyMap_value})
-var s_ManagedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedPolicyList, Members: &m_ManagedPolicyList, Type: smithy.ShapeTypeList, Ext: &e_ManagedPolicyList})
-var s_ManagedPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ManagedPolicyList_member})
-var sMappingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMappingRule, Members: &mMappingRule, Type: smithy.ShapeTypeStructure, Ext: &eMappingRule})
-var sMappingRule_specifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMappingRule_specifier})
-var s_MappingRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MappingRules, Members: &m_MappingRules, Type: smithy.ShapeTypeList, Ext: &e_MappingRules})
-var s_MappingRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMappingRule, Members: &mMappingRule, Type: smithy.ShapeTypeStructure, Ext: &e_MappingRules_member})
-var s_NotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationChannel, Type: smithy.ShapeTypeString, Ext: &e_NotificationChannel})
-var s_NotificationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationEvent, Type: smithy.ShapeTypeString, Ext: &e_NotificationEvent})
-var sNotificationSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationSetting, Members: &mNotificationSetting, Type: smithy.ShapeTypeStructure, Ext: &eNotificationSetting})
-var sNotificationSetting_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eNotificationSetting_enabled})
-var sNotificationSetting_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &i_NotificationEvent, Type: smithy.ShapeTypeString, Ext: &eNotificationSetting_event})
-var sNotificationSetting_threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "threshold", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eNotificationSetting_threshold})
-var sNotificationSetting_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &i_NotificationChannel, Type: smithy.ShapeTypeString, Ext: &eNotificationSetting_channel})
-var sNotificationSettingDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationSettingDetail, Members: &mNotificationSettingDetail, Type: smithy.ShapeTypeStructure, Ext: &eNotificationSettingDetail})
-var sNotificationSettingDetail_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eNotificationSettingDetail_enabled})
-var sNotificationSettingDetail_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &i_NotificationEvent, Type: smithy.ShapeTypeString, Ext: &eNotificationSettingDetail_event})
-var sNotificationSettingDetail_threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "threshold", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eNotificationSettingDetail_threshold})
-var sNotificationSettingDetail_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &i_NotificationChannel, Type: smithy.ShapeTypeString, Ext: &eNotificationSettingDetail_channel})
-var sNotificationSettingDetail_configuredBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuredBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNotificationSettingDetail_configuredBy})
-var s_NotificationSettingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationSettingDetails, Members: &m_NotificationSettingDetails, Type: smithy.ShapeTypeList, Ext: &e_NotificationSettingDetails})
-var s_NotificationSettingDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationSettingDetail, Members: &mNotificationSettingDetail, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationSettingDetails_member})
-var sNotificationSettingKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationSettingKey, Members: &mNotificationSettingKey, Type: smithy.ShapeTypeStructure, Ext: &eNotificationSettingKey})
-var sNotificationSettingKey_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &i_NotificationEvent, Type: smithy.ShapeTypeString, Ext: &eNotificationSettingKey_event})
-var sNotificationSettingKey_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &i_NotificationChannel, Type: smithy.ShapeTypeString, Ext: &eNotificationSettingKey_channel})
-var s_NotificationSettingKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationSettingKeys, Members: &m_NotificationSettingKeys, Type: smithy.ShapeTypeList, Ext: &e_NotificationSettingKeys})
-var s_NotificationSettingKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationSettingKey, Members: &mNotificationSettingKey, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationSettingKeys_member})
-var s_NotificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationSettings, Members: &m_NotificationSettings, Type: smithy.ShapeTypeList, Ext: &e_NotificationSettings})
-var s_NotificationSettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationSetting, Members: &mNotificationSetting, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationSettings_member})
-var s_ProfileAliasArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileAliasArn, Type: smithy.ShapeTypeString, Ext: &e_ProfileAliasArn})
-var sProfileDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileDetail, Members: &mProfileDetail, Type: smithy.ShapeTypeStructure, Ext: &eProfileDetail})
-var sProfileDetail_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_profileId})
-var sProfileDetail_profileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileArn", ID: &i_ProfileResourceArn, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_profileArn})
-var sProfileDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_name})
-var sProfileDetail_requireInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requireInstanceProperties", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProfileDetail_requireInstanceProperties})
-var sProfileDetail_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProfileDetail_enabled})
-var sProfileDetail_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_createdBy})
-var sProfileDetail_sessionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionPolicy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_sessionPolicy})
-var sProfileDetail_roleArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArns", ID: &i_RoleArnList, Members: &m_RoleArnList, Type: smithy.ShapeTypeList, Ext: &eProfileDetail_roleArns})
-var sProfileDetail_managedPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedPolicyArns", ID: &i_ManagedPolicyList, Members: &m_ManagedPolicyList, Type: smithy.ShapeTypeList, Ext: &eProfileDetail_managedPolicyArns})
-var sProfileDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileDetail_createdAt})
-var sProfileDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileDetail_updatedAt})
-var sProfileDetail_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eProfileDetail_durationSeconds})
-var sProfileDetail_acceptRoleSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptRoleSessionName", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProfileDetail_acceptRoleSessionName})
-var sProfileDetail_attributeMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeMappings", ID: &i_AttributeMappings, Members: &m_AttributeMappings, Type: smithy.ShapeTypeList, Ext: &eProfileDetail_attributeMappings})
-var sProfileDetail_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_aliasName})
-var sProfileDetail_aliasArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasArn", ID: &i_ProfileAliasArn, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_aliasArn})
-var sProfileDetail_tipConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tipConfiguration", ID: &iTipConfiguration, Members: &mTipConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProfileDetail_tipConfiguration})
-var sProfileDetail_previousAliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previousAliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eProfileDetail_previousAliasName})
-var s_ProfileDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileDetails, Members: &m_ProfileDetails, Type: smithy.ShapeTypeList, Ext: &e_ProfileDetails})
-var s_ProfileDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProfileDetail, Members: &mProfileDetail, Type: smithy.ShapeTypeStructure, Ext: &e_ProfileDetails_member})
-var s_ProfileIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProfileIdentifier})
-var s_ProfileResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ProfileResourceArn})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_RoleArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArnList, Members: &m_RoleArnList, Type: smithy.ShapeTypeList, Ext: &e_RoleArnList})
-var s_RoleArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArnList_member})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sServiceUnavailableException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServiceUnavailableException_retryAfterSeconds})
-var sSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eSource})
-var sSource_sourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceType", ID: &i_TrustAnchorType, Type: smithy.ShapeTypeString, Ext: &eSource_sourceType})
-var sSource_sourceData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceData", ID: &iSourceData, Members: &mSourceData, Type: smithy.ShapeTypeUnion, Ext: &eSource_sourceData})
-var sSourceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceData, Members: &mSourceData, Type: smithy.ShapeTypeUnion, Ext: &eSourceData})
-var sSourceData_x509CertificateData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x509CertificateData", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceData_x509CertificateData})
-var sSourceData_acmPcaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmPcaArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceData_acmPcaArn})
-var s_SpecifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpecifierList, Members: &m_SpecifierList, Type: smithy.ShapeTypeList, Ext: &e_SpecifierList})
-var s_SpecifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SpecifierList_member})
-var sSubjectDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectDetail, Members: &mSubjectDetail, Type: smithy.ShapeTypeStructure, Ext: &eSubjectDetail})
-var sSubjectDetail_subjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubjectDetail_subjectArn})
-var sSubjectDetail_subjectId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eSubjectDetail_subjectId})
-var sSubjectDetail_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSubjectDetail_enabled})
-var sSubjectDetail_x509Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x509Subject", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubjectDetail_x509Subject})
-var sSubjectDetail_lastSeenAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSeenAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eSubjectDetail_lastSeenAt})
-var sSubjectDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eSubjectDetail_createdAt})
-var sSubjectDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eSubjectDetail_updatedAt})
-var sSubjectDetail_credentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentials", ID: &i_CredentialSummaries, Members: &m_CredentialSummaries, Type: smithy.ShapeTypeList, Ext: &eSubjectDetail_credentials})
-var sSubjectDetail_instanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceProperties", ID: &i_InstanceProperties, Members: &m_InstanceProperties, Type: smithy.ShapeTypeList, Ext: &eSubjectDetail_instanceProperties})
-var s_SubjectSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubjectSummaries, Members: &m_SubjectSummaries, Type: smithy.ShapeTypeList, Ext: &e_SubjectSummaries})
-var s_SubjectSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubjectSummary, Members: &mSubjectSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SubjectSummaries_member})
-var sSubjectSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectSummary, Members: &mSubjectSummary, Type: smithy.ShapeTypeStructure, Ext: &eSubjectSummary})
-var sSubjectSummary_subjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubjectSummary_subjectArn})
-var sSubjectSummary_subjectId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eSubjectSummary_subjectId})
-var sSubjectSummary_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSubjectSummary_enabled})
-var sSubjectSummary_x509Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x509Subject", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubjectSummary_x509Subject})
-var sSubjectSummary_lastSeenAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSeenAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eSubjectSummary_lastSeenAt})
-var sSubjectSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eSubjectSummary_createdAt})
-var sSubjectSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eSubjectSummary_updatedAt})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTipConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTipConfiguration, Members: &mTipConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTipConfiguration})
-var sTipConfiguration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TipStatus, Type: smithy.ShapeTypeString, Ext: &eTipConfiguration_status})
-var sTipConfiguration_subjectType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectType", ID: &i_TipSubjectType, Type: smithy.ShapeTypeString, Ext: &eTipConfiguration_subjectType})
-var sTipConfiguration_subjectSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectSource", ID: &i_TipSubjectSource, Type: smithy.ShapeTypeString, Ext: &eTipConfiguration_subjectSource})
-var s_TipStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TipStatus, Type: smithy.ShapeTypeString, Ext: &e_TipStatus})
-var s_TipSubjectSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TipSubjectSource, Type: smithy.ShapeTypeString, Ext: &e_TipSubjectSource})
-var s_TipSubjectType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TipSubjectType, Type: smithy.ShapeTypeString, Ext: &e_TipSubjectType})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var s_TrustAnchorAliasArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorAliasArn, Type: smithy.ShapeTypeString, Ext: &e_TrustAnchorAliasArn})
-var sTrustAnchorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustAnchorDetail, Members: &mTrustAnchorDetail, Type: smithy.ShapeTypeStructure, Ext: &eTrustAnchorDetail})
-var sTrustAnchorDetail_trustAnchorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eTrustAnchorDetail_trustAnchorId})
-var sTrustAnchorDetail_trustAnchorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorArn", ID: &i_TrustAnchorResourceArn, Type: smithy.ShapeTypeString, Ext: &eTrustAnchorDetail_trustAnchorArn})
-var sTrustAnchorDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eTrustAnchorDetail_name})
-var sTrustAnchorDetail_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eTrustAnchorDetail_source})
-var sTrustAnchorDetail_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrustAnchorDetail_enabled})
-var sTrustAnchorDetail_crlDpRevocationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlDpRevocationEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrustAnchorDetail_crlDpRevocationEnabled})
-var sTrustAnchorDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eTrustAnchorDetail_createdAt})
-var sTrustAnchorDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t31, Type: smithy.ShapeTypeTimestamp, Ext: &eTrustAnchorDetail_updatedAt})
-var sTrustAnchorDetail_notificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationSettings", ID: &i_NotificationSettingDetails, Members: &m_NotificationSettingDetails, Type: smithy.ShapeTypeList, Ext: &eTrustAnchorDetail_notificationSettings})
-var sTrustAnchorDetail_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eTrustAnchorDetail_aliasName})
-var sTrustAnchorDetail_aliasArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasArn", ID: &i_TrustAnchorAliasArn, Type: smithy.ShapeTypeString, Ext: &eTrustAnchorDetail_aliasArn})
-var sTrustAnchorDetail_previousAliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previousAliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eTrustAnchorDetail_previousAliasName})
-var s_TrustAnchorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorDetails, Members: &m_TrustAnchorDetails, Type: smithy.ShapeTypeList, Ext: &e_TrustAnchorDetails})
-var s_TrustAnchorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustAnchorDetail, Members: &mTrustAnchorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_TrustAnchorDetails_member})
-var s_TrustAnchorIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorIdentifier, Type: smithy.ShapeTypeString, Ext: &e_TrustAnchorIdentifier})
-var s_TrustAnchorIdentifierArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorIdentifierArn, Type: smithy.ShapeTypeString, Ext: &e_TrustAnchorIdentifierArn})
-var s_TrustAnchorResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TrustAnchorResourceArn})
-var s_TrustAnchorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorType, Type: smithy.ShapeTypeString, Ext: &e_TrustAnchorType})
-var s_Uuid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &e_Uuid})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfileRequest, Members: &mCreateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileRequest})
-var sCreateProfileRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_name})
-var sCreateProfileRequest_requireInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requireInstanceProperties", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateProfileRequest_requireInstanceProperties})
-var sCreateProfileRequest_sessionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionPolicy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_sessionPolicy})
-var sCreateProfileRequest_roleArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArns", ID: &i_RoleArnList, Members: &m_RoleArnList, Type: smithy.ShapeTypeList, Ext: &eCreateProfileRequest_roleArns})
-var sCreateProfileRequest_managedPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedPolicyArns", ID: &i_ManagedPolicyList, Members: &m_ManagedPolicyList, Type: smithy.ShapeTypeList, Ext: &eCreateProfileRequest_managedPolicyArns})
-var sCreateProfileRequest_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateProfileRequest_durationSeconds})
-var sCreateProfileRequest_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateProfileRequest_enabled})
-var sCreateProfileRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProfileRequest_tags})
-var sCreateProfileRequest_acceptRoleSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptRoleSessionName", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateProfileRequest_acceptRoleSessionName})
-var sCreateProfileRequest_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_aliasName})
-var sCreateProfileRequest_tipConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tipConfiguration", ID: &iTipConfiguration, Members: &mTipConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileRequest_tipConfiguration})
-var sProfileDetailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileDetailResponse, Members: &mProfileDetailResponse, Type: smithy.ShapeTypeStructure, Ext: &eProfileDetailResponse})
-var sProfileDetailResponse_profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profile", ID: &iProfileDetail, Members: &mProfileDetail, Type: smithy.ShapeTypeStructure, Ext: &eProfileDetailResponse_profile})
-var sCreateTrustAnchorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustAnchorRequest, Members: &mCreateTrustAnchorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrustAnchorRequest})
-var sCreateTrustAnchorRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateTrustAnchorRequest_name})
-var sCreateTrustAnchorRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrustAnchorRequest_source})
-var sCreateTrustAnchorRequest_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrustAnchorRequest_enabled})
-var sCreateTrustAnchorRequest_crlDpRevocationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlDpRevocationEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrustAnchorRequest_crlDpRevocationEnabled})
-var sCreateTrustAnchorRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateTrustAnchorRequest_tags})
-var sCreateTrustAnchorRequest_notificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationSettings", ID: &i_NotificationSettings, Members: &m_NotificationSettings, Type: smithy.ShapeTypeList, Ext: &eCreateTrustAnchorRequest_notificationSettings})
-var sCreateTrustAnchorRequest_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eCreateTrustAnchorRequest_aliasName})
-var sTrustAnchorDetailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustAnchorDetailResponse, Members: &mTrustAnchorDetailResponse, Type: smithy.ShapeTypeStructure, Ext: &eTrustAnchorDetailResponse})
-var sTrustAnchorDetailResponse_trustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchor", ID: &iTrustAnchorDetail, Members: &mTrustAnchorDetail, Type: smithy.ShapeTypeStructure, Ext: &eTrustAnchorDetailResponse_trustAnchor})
-var sDeleteAttributeMappingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAttributeMappingRequest, Members: &mDeleteAttributeMappingRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAttributeMappingRequest})
-var sDeleteAttributeMappingRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eDeleteAttributeMappingRequest_profileId})
-var sDeleteAttributeMappingRequest_certificateField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateField", ID: &i_CertificateField, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteAttributeMappingRequest_certificateField})
-var sDeleteAttributeMappingRequest_specifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specifiers", ID: &i_SpecifierList, Members: &m_SpecifierList, Traits: &t39, Type: smithy.ShapeTypeList, Ext: &eDeleteAttributeMappingRequest_specifiers})
-var sDeleteAttributeMappingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAttributeMappingResponse, Members: &mDeleteAttributeMappingResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAttributeMappingResponse})
-var sDeleteAttributeMappingResponse_profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profile", ID: &iProfileDetail, Members: &mProfileDetail, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAttributeMappingResponse_profile})
-var sScalarCrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalarCrlRequest, Members: &mScalarCrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eScalarCrlRequest})
-var sScalarCrlRequest_crlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlId", ID: &i_CrlIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eScalarCrlRequest_crlId})
-var sCrlDetailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrlDetailResponse, Members: &mCrlDetailResponse, Type: smithy.ShapeTypeStructure, Ext: &eCrlDetailResponse})
-var sCrlDetailResponse_crl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crl", ID: &iCrlDetail, Members: &mCrlDetail, Type: smithy.ShapeTypeStructure, Ext: &eCrlDetailResponse_crl})
-var sScalarProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalarProfileRequest, Members: &mScalarProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eScalarProfileRequest})
-var sScalarProfileRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eScalarProfileRequest_profileId})
-var sScalarTrustAnchorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalarTrustAnchorRequest, Members: &mScalarTrustAnchorRequest, Type: smithy.ShapeTypeStructure, Ext: &eScalarTrustAnchorRequest})
-var sScalarTrustAnchorRequest_trustAnchorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorId", ID: &i_TrustAnchorIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eScalarTrustAnchorRequest_trustAnchorId})
-var sScalarSubjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalarSubjectRequest, Members: &mScalarSubjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eScalarSubjectRequest})
-var sScalarSubjectRequest_subjectId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectId", ID: &i_Uuid, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eScalarSubjectRequest_subjectId})
-var sSubjectDetailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectDetailResponse, Members: &mSubjectDetailResponse, Type: smithy.ShapeTypeStructure, Ext: &eSubjectDetailResponse})
-var sSubjectDetailResponse_subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subject", ID: &iSubjectDetail, Members: &mSubjectDetail, Type: smithy.ShapeTypeStructure, Ext: &eSubjectDetailResponse_subject})
-var sImportCrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportCrlRequest, Members: &mImportCrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportCrlRequest})
-var sImportCrlRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eImportCrlRequest_name})
-var sImportCrlRequest_crlData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlData", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eImportCrlRequest_crlData})
-var sImportCrlRequest_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImportCrlRequest_enabled})
-var sImportCrlRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eImportCrlRequest_tags})
-var sImportCrlRequest_trustAnchorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorArn", ID: &i_TrustAnchorIdentifierArn, Type: smithy.ShapeTypeString, Ext: &eImportCrlRequest_trustAnchorArn})
-var sImportCrlRequest_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eImportCrlRequest_aliasName})
-var sListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequest, Members: &mListRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRequest})
-var sListRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListRequest_nextToken})
-var sListRequest_pageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pageSize", ID: &pInteger, Traits: &t41, Type: smithy.ShapeTypeInteger, Ext: &eListRequest_pageSize})
-var sListCrlsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCrlsResponse, Members: &mListCrlsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCrlsResponse})
-var sListCrlsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCrlsResponse_nextToken})
-var sListCrlsResponse_crls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crls", ID: &i_CrlDetails, Members: &m_CrlDetails, Type: smithy.ShapeTypeList, Ext: &eListCrlsResponse_crls})
-var sListProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilesResponse, Members: &mListProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProfilesResponse})
-var sListProfilesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListProfilesResponse_nextToken})
-var sListProfilesResponse_profiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profiles", ID: &i_ProfileDetails, Members: &m_ProfileDetails, Type: smithy.ShapeTypeList, Ext: &eListProfilesResponse_profiles})
-var sListSubjectsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubjectsResponse, Members: &mListSubjectsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubjectsResponse})
-var sListSubjectsResponse_subjects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjects", ID: &i_SubjectSummaries, Members: &m_SubjectSummaries, Type: smithy.ShapeTypeList, Ext: &eListSubjectsResponse_subjects})
-var sListSubjectsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSubjectsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sListTrustAnchorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrustAnchorsResponse, Members: &mListTrustAnchorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTrustAnchorsResponse})
-var sListTrustAnchorsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListTrustAnchorsResponse_nextToken})
-var sListTrustAnchorsResponse_trustAnchors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchors", ID: &i_TrustAnchorDetails, Members: &m_TrustAnchorDetails, Type: smithy.ShapeTypeList, Ext: &eListTrustAnchorsResponse_trustAnchors})
-var sPutAttributeMappingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAttributeMappingRequest, Members: &mPutAttributeMappingRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAttributeMappingRequest})
-var sPutAttributeMappingRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePutAttributeMappingRequest_profileId})
-var sPutAttributeMappingRequest_certificateField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateField", ID: &i_CertificateField, Type: smithy.ShapeTypeString, Ext: &ePutAttributeMappingRequest_certificateField})
-var sPutAttributeMappingRequest_mappingRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappingRules", ID: &i_MappingRules, Members: &m_MappingRules, Type: smithy.ShapeTypeList, Ext: &ePutAttributeMappingRequest_mappingRules})
-var sPutAttributeMappingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAttributeMappingResponse, Members: &mPutAttributeMappingResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAttributeMappingResponse})
-var sPutAttributeMappingResponse_profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profile", ID: &iProfileDetail, Members: &mProfileDetail, Type: smithy.ShapeTypeStructure, Ext: &ePutAttributeMappingResponse_profile})
-var sPutNotificationSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutNotificationSettingsRequest, Members: &mPutNotificationSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutNotificationSettingsRequest})
-var sPutNotificationSettingsRequest_trustAnchorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &ePutNotificationSettingsRequest_trustAnchorId})
-var sPutNotificationSettingsRequest_notificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationSettings", ID: &i_NotificationSettings, Members: &m_NotificationSettings, Type: smithy.ShapeTypeList, Ext: &ePutNotificationSettingsRequest_notificationSettings})
-var sPutNotificationSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutNotificationSettingsResponse, Members: &mPutNotificationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutNotificationSettingsResponse})
-var sPutNotificationSettingsResponse_trustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchor", ID: &iTrustAnchorDetail, Members: &mTrustAnchorDetail, Type: smithy.ShapeTypeStructure, Ext: &ePutNotificationSettingsResponse_trustAnchor})
-var sResetNotificationSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetNotificationSettingsRequest, Members: &mResetNotificationSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetNotificationSettingsRequest})
-var sResetNotificationSettingsRequest_trustAnchorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eResetNotificationSettingsRequest_trustAnchorId})
-var sResetNotificationSettingsRequest_notificationSettingKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationSettingKeys", ID: &i_NotificationSettingKeys, Members: &m_NotificationSettingKeys, Type: smithy.ShapeTypeList, Ext: &eResetNotificationSettingsRequest_notificationSettingKeys})
-var sResetNotificationSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetNotificationSettingsResponse, Members: &mResetNotificationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eResetNotificationSettingsResponse})
-var sResetNotificationSettingsResponse_trustAnchor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchor", ID: &iTrustAnchorDetail, Members: &mTrustAnchorDetail, Type: smithy.ShapeTypeStructure, Ext: &eResetNotificationSettingsResponse_trustAnchor})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateCrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCrlRequest, Members: &mUpdateCrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCrlRequest})
-var sUpdateCrlRequest_crlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlId", ID: &i_CrlIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eUpdateCrlRequest_crlId})
-var sUpdateCrlRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateCrlRequest_name})
-var sUpdateCrlRequest_crlData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlData", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eUpdateCrlRequest_crlData})
-var sUpdateCrlRequest_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eUpdateCrlRequest_aliasName})
-var sUpdateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileRequest, Members: &mUpdateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileRequest})
-var sUpdateProfileRequest_profileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileId", ID: &i_ProfileIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_profileId})
-var sUpdateProfileRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_name})
-var sUpdateProfileRequest_sessionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionPolicy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_sessionPolicy})
-var sUpdateProfileRequest_roleArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArns", ID: &i_RoleArnList, Members: &m_RoleArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateProfileRequest_roleArns})
-var sUpdateProfileRequest_managedPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedPolicyArns", ID: &i_ManagedPolicyList, Members: &m_ManagedPolicyList, Type: smithy.ShapeTypeList, Ext: &eUpdateProfileRequest_managedPolicyArns})
-var sUpdateProfileRequest_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProfileRequest_durationSeconds})
-var sUpdateProfileRequest_acceptRoleSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptRoleSessionName", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateProfileRequest_acceptRoleSessionName})
-var sUpdateProfileRequest_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileRequest_aliasName})
-var sUpdateProfileRequest_tipConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tipConfiguration", ID: &iTipConfiguration, Members: &mTipConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileRequest_tipConfiguration})
-var sUpdateTrustAnchorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustAnchorRequest, Members: &mUpdateTrustAnchorRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrustAnchorRequest})
-var sUpdateTrustAnchorRequest_trustAnchorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustAnchorId", ID: &i_TrustAnchorIdentifier, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustAnchorRequest_trustAnchorId})
-var sUpdateTrustAnchorRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustAnchorRequest_name})
-var sUpdateTrustAnchorRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrustAnchorRequest_source})
-var sUpdateTrustAnchorRequest_crlDpRevocationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crlDpRevocationEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrustAnchorRequest_crlDpRevocationEnabled})
-var sUpdateTrustAnchorRequest_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustAnchorRequest_aliasName})
-
-var CreateProfile = &sCreateProfile
-
-var CreateTrustAnchor = &sCreateTrustAnchor
-
-var DeleteAttributeMapping = &sDeleteAttributeMapping
-
-var DeleteCrl = &sDeleteCrl
-
-var DeleteProfile = &sDeleteProfile
-
-var DeleteTrustAnchor = &sDeleteTrustAnchor
-
-var DisableCrl = &sDisableCrl
-
-var DisableProfile = &sDisableProfile
-
-var DisableTrustAnchor = &sDisableTrustAnchor
-
-var EnableCrl = &sEnableCrl
-
-var EnableProfile = &sEnableProfile
-
-var EnableTrustAnchor = &sEnableTrustAnchor
-
-var GetCrl = &sGetCrl
-
-var GetProfile = &sGetProfile
-
-var GetSubject = &sGetSubject
-
-var GetTrustAnchor = &sGetTrustAnchor
-
-var ImportCrl = &sImportCrl
-
-var ListCrls = &sListCrls
-
-var ListProfiles = &sListProfiles
-
-var ListSubjects = &sListSubjects
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTrustAnchors = &sListTrustAnchors
-
-var PutAttributeMapping = &sPutAttributeMapping
-
-var PutNotificationSettings = &sPutNotificationSettings
-
-var ResetNotificationSettings = &sResetNotificationSettings
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCrl = &sUpdateCrl
-
-var UpdateProfile = &sUpdateProfile
-
-var UpdateTrustAnchor = &sUpdateTrustAnchor
-
-var _RolesAnywhere = &s_RolesAnywhere
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AliasName = &s_AliasName
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var AttributeMapping = &sAttributeMapping
-var AttributeMapping_certificateField = &sAttributeMapping_certificateField
-var AttributeMapping_mappingRules = &sAttributeMapping_mappingRules
-
-var _AttributeMappings = &s_AttributeMappings
-var _AttributeMappings_member = &s_AttributeMappings_member
-
-var _CertificateField = &s_CertificateField
-
-var _CredentialSummaries = &s_CredentialSummaries
-var _CredentialSummaries_member = &s_CredentialSummaries_member
-
-var CredentialSummary = &sCredentialSummary
-var CredentialSummary_seenAt = &sCredentialSummary_seenAt
-var CredentialSummary_serialNumber = &sCredentialSummary_serialNumber
-var CredentialSummary_issuer = &sCredentialSummary_issuer
-var CredentialSummary_enabled = &sCredentialSummary_enabled
-var CredentialSummary_x509CertificateData = &sCredentialSummary_x509CertificateData
-var CredentialSummary_failed = &sCredentialSummary_failed
-
-var _CrlAliasArn = &s_CrlAliasArn
-
-var CrlDetail = &sCrlDetail
-var CrlDetail_crlId = &sCrlDetail_crlId
-var CrlDetail_crlArn = &sCrlDetail_crlArn
-var CrlDetail_name = &sCrlDetail_name
-var CrlDetail_enabled = &sCrlDetail_enabled
-var CrlDetail_crlData = &sCrlDetail_crlData
-var CrlDetail_trustAnchorArn = &sCrlDetail_trustAnchorArn
-var CrlDetail_createdAt = &sCrlDetail_createdAt
-var CrlDetail_updatedAt = &sCrlDetail_updatedAt
-var CrlDetail_aliasName = &sCrlDetail_aliasName
-var CrlDetail_aliasArn = &sCrlDetail_aliasArn
-var CrlDetail_previousAliasName = &sCrlDetail_previousAliasName
-
-var _CrlDetails = &s_CrlDetails
-var _CrlDetails_member = &s_CrlDetails_member
-
-var _CrlIdentifier = &s_CrlIdentifier
-
-var _CrlResourceArn = &s_CrlResourceArn
-
-var _InstanceProperties = &s_InstanceProperties
-var _InstanceProperties_member = &s_InstanceProperties_member
-
-var InstanceProperty = &sInstanceProperty
-var InstanceProperty_seenAt = &sInstanceProperty_seenAt
-var InstanceProperty_properties = &sInstanceProperty_properties
-var InstanceProperty_failed = &sInstanceProperty_failed
-
-var _InstancePropertyMap = &s_InstancePropertyMap
-var _InstancePropertyMap_key = &s_InstancePropertyMap_key
-var _InstancePropertyMap_value = &s_InstancePropertyMap_value
-
-var _ManagedPolicyList = &s_ManagedPolicyList
-var _ManagedPolicyList_member = &s_ManagedPolicyList_member
-
-var MappingRule = &sMappingRule
-var MappingRule_specifier = &sMappingRule_specifier
-
-var _MappingRules = &s_MappingRules
-var _MappingRules_member = &s_MappingRules_member
-
-var _NotificationChannel = &s_NotificationChannel
-
-var _NotificationEvent = &s_NotificationEvent
-
-var NotificationSetting = &sNotificationSetting
-var NotificationSetting_enabled = &sNotificationSetting_enabled
-var NotificationSetting_event = &sNotificationSetting_event
-var NotificationSetting_threshold = &sNotificationSetting_threshold
-var NotificationSetting_channel = &sNotificationSetting_channel
-
-var NotificationSettingDetail = &sNotificationSettingDetail
-var NotificationSettingDetail_enabled = &sNotificationSettingDetail_enabled
-var NotificationSettingDetail_event = &sNotificationSettingDetail_event
-var NotificationSettingDetail_threshold = &sNotificationSettingDetail_threshold
-var NotificationSettingDetail_channel = &sNotificationSettingDetail_channel
-var NotificationSettingDetail_configuredBy = &sNotificationSettingDetail_configuredBy
-
-var _NotificationSettingDetails = &s_NotificationSettingDetails
-var _NotificationSettingDetails_member = &s_NotificationSettingDetails_member
-
-var NotificationSettingKey = &sNotificationSettingKey
-var NotificationSettingKey_event = &sNotificationSettingKey_event
-var NotificationSettingKey_channel = &sNotificationSettingKey_channel
-
-var _NotificationSettingKeys = &s_NotificationSettingKeys
-var _NotificationSettingKeys_member = &s_NotificationSettingKeys_member
-
-var _NotificationSettings = &s_NotificationSettings
-var _NotificationSettings_member = &s_NotificationSettings_member
-
-var _ProfileAliasArn = &s_ProfileAliasArn
-
-var ProfileDetail = &sProfileDetail
-var ProfileDetail_profileId = &sProfileDetail_profileId
-var ProfileDetail_profileArn = &sProfileDetail_profileArn
-var ProfileDetail_name = &sProfileDetail_name
-var ProfileDetail_requireInstanceProperties = &sProfileDetail_requireInstanceProperties
-var ProfileDetail_enabled = &sProfileDetail_enabled
-var ProfileDetail_createdBy = &sProfileDetail_createdBy
-var ProfileDetail_sessionPolicy = &sProfileDetail_sessionPolicy
-var ProfileDetail_roleArns = &sProfileDetail_roleArns
-var ProfileDetail_managedPolicyArns = &sProfileDetail_managedPolicyArns
-var ProfileDetail_createdAt = &sProfileDetail_createdAt
-var ProfileDetail_updatedAt = &sProfileDetail_updatedAt
-var ProfileDetail_durationSeconds = &sProfileDetail_durationSeconds
-var ProfileDetail_acceptRoleSessionName = &sProfileDetail_acceptRoleSessionName
-var ProfileDetail_attributeMappings = &sProfileDetail_attributeMappings
-var ProfileDetail_aliasName = &sProfileDetail_aliasName
-var ProfileDetail_aliasArn = &sProfileDetail_aliasArn
-var ProfileDetail_tipConfiguration = &sProfileDetail_tipConfiguration
-var ProfileDetail_previousAliasName = &sProfileDetail_previousAliasName
-
-var _ProfileDetails = &s_ProfileDetails
-var _ProfileDetails_member = &s_ProfileDetails_member
-
-var _ProfileIdentifier = &s_ProfileIdentifier
-
-var _ProfileResourceArn = &s_ProfileResourceArn
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var _RoleArnList = &s_RoleArnList
-var _RoleArnList_member = &s_RoleArnList_member
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-var ServiceUnavailableException_retryAfterSeconds = &sServiceUnavailableException_retryAfterSeconds
-
-var Source = &sSource
-var Source_sourceType = &sSource_sourceType
-var Source_sourceData = &sSource_sourceData
-
-var SourceData = &sSourceData
-var SourceData_x509CertificateData = &sSourceData_x509CertificateData
-var SourceData_acmPcaArn = &sSourceData_acmPcaArn
-
-var _SpecifierList = &s_SpecifierList
-var _SpecifierList_member = &s_SpecifierList_member
-
-var SubjectDetail = &sSubjectDetail
-var SubjectDetail_subjectArn = &sSubjectDetail_subjectArn
-var SubjectDetail_subjectId = &sSubjectDetail_subjectId
-var SubjectDetail_enabled = &sSubjectDetail_enabled
-var SubjectDetail_x509Subject = &sSubjectDetail_x509Subject
-var SubjectDetail_lastSeenAt = &sSubjectDetail_lastSeenAt
-var SubjectDetail_createdAt = &sSubjectDetail_createdAt
-var SubjectDetail_updatedAt = &sSubjectDetail_updatedAt
-var SubjectDetail_credentials = &sSubjectDetail_credentials
-var SubjectDetail_instanceProperties = &sSubjectDetail_instanceProperties
-
-var _SubjectSummaries = &s_SubjectSummaries
-var _SubjectSummaries_member = &s_SubjectSummaries_member
-
-var SubjectSummary = &sSubjectSummary
-var SubjectSummary_subjectArn = &sSubjectSummary_subjectArn
-var SubjectSummary_subjectId = &sSubjectSummary_subjectId
-var SubjectSummary_enabled = &sSubjectSummary_enabled
-var SubjectSummary_x509Subject = &sSubjectSummary_x509Subject
-var SubjectSummary_lastSeenAt = &sSubjectSummary_lastSeenAt
-var SubjectSummary_createdAt = &sSubjectSummary_createdAt
-var SubjectSummary_updatedAt = &sSubjectSummary_updatedAt
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TipConfiguration = &sTipConfiguration
-var TipConfiguration_status = &sTipConfiguration_status
-var TipConfiguration_subjectType = &sTipConfiguration_subjectType
-var TipConfiguration_subjectSource = &sTipConfiguration_subjectSource
-
-var _TipStatus = &s_TipStatus
-
-var _TipSubjectSource = &s_TipSubjectSource
-
-var _TipSubjectType = &s_TipSubjectType
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-
-var _TrustAnchorAliasArn = &s_TrustAnchorAliasArn
-
-var TrustAnchorDetail = &sTrustAnchorDetail
-var TrustAnchorDetail_trustAnchorId = &sTrustAnchorDetail_trustAnchorId
-var TrustAnchorDetail_trustAnchorArn = &sTrustAnchorDetail_trustAnchorArn
-var TrustAnchorDetail_name = &sTrustAnchorDetail_name
-var TrustAnchorDetail_source = &sTrustAnchorDetail_source
-var TrustAnchorDetail_enabled = &sTrustAnchorDetail_enabled
-var TrustAnchorDetail_crlDpRevocationEnabled = &sTrustAnchorDetail_crlDpRevocationEnabled
-var TrustAnchorDetail_createdAt = &sTrustAnchorDetail_createdAt
-var TrustAnchorDetail_updatedAt = &sTrustAnchorDetail_updatedAt
-var TrustAnchorDetail_notificationSettings = &sTrustAnchorDetail_notificationSettings
-var TrustAnchorDetail_aliasName = &sTrustAnchorDetail_aliasName
-var TrustAnchorDetail_aliasArn = &sTrustAnchorDetail_aliasArn
-var TrustAnchorDetail_previousAliasName = &sTrustAnchorDetail_previousAliasName
-
-var _TrustAnchorDetails = &s_TrustAnchorDetails
-var _TrustAnchorDetails_member = &s_TrustAnchorDetails_member
-
-var _TrustAnchorIdentifier = &s_TrustAnchorIdentifier
-
-var _TrustAnchorIdentifierArn = &s_TrustAnchorIdentifierArn
-
-var _TrustAnchorResourceArn = &s_TrustAnchorResourceArn
-
-var _TrustAnchorType = &s_TrustAnchorType
-
-var _Uuid = &s_Uuid
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateProfileRequest = &sCreateProfileRequest
-var CreateProfileRequest_name = &sCreateProfileRequest_name
-var CreateProfileRequest_requireInstanceProperties = &sCreateProfileRequest_requireInstanceProperties
-var CreateProfileRequest_sessionPolicy = &sCreateProfileRequest_sessionPolicy
-var CreateProfileRequest_roleArns = &sCreateProfileRequest_roleArns
-var CreateProfileRequest_managedPolicyArns = &sCreateProfileRequest_managedPolicyArns
-var CreateProfileRequest_durationSeconds = &sCreateProfileRequest_durationSeconds
-var CreateProfileRequest_enabled = &sCreateProfileRequest_enabled
-var CreateProfileRequest_tags = &sCreateProfileRequest_tags
-var CreateProfileRequest_acceptRoleSessionName = &sCreateProfileRequest_acceptRoleSessionName
-var CreateProfileRequest_aliasName = &sCreateProfileRequest_aliasName
-var CreateProfileRequest_tipConfiguration = &sCreateProfileRequest_tipConfiguration
-
-var ProfileDetailResponse = &sProfileDetailResponse
-var ProfileDetailResponse_profile = &sProfileDetailResponse_profile
-
-var CreateTrustAnchorRequest = &sCreateTrustAnchorRequest
-var CreateTrustAnchorRequest_name = &sCreateTrustAnchorRequest_name
-var CreateTrustAnchorRequest_source = &sCreateTrustAnchorRequest_source
-var CreateTrustAnchorRequest_enabled = &sCreateTrustAnchorRequest_enabled
-var CreateTrustAnchorRequest_crlDpRevocationEnabled = &sCreateTrustAnchorRequest_crlDpRevocationEnabled
-var CreateTrustAnchorRequest_tags = &sCreateTrustAnchorRequest_tags
-var CreateTrustAnchorRequest_notificationSettings = &sCreateTrustAnchorRequest_notificationSettings
-var CreateTrustAnchorRequest_aliasName = &sCreateTrustAnchorRequest_aliasName
-
-var TrustAnchorDetailResponse = &sTrustAnchorDetailResponse
-var TrustAnchorDetailResponse_trustAnchor = &sTrustAnchorDetailResponse_trustAnchor
-
-var DeleteAttributeMappingRequest = &sDeleteAttributeMappingRequest
-var DeleteAttributeMappingRequest_profileId = &sDeleteAttributeMappingRequest_profileId
-var DeleteAttributeMappingRequest_certificateField = &sDeleteAttributeMappingRequest_certificateField
-var DeleteAttributeMappingRequest_specifiers = &sDeleteAttributeMappingRequest_specifiers
-
-var DeleteAttributeMappingResponse = &sDeleteAttributeMappingResponse
-var DeleteAttributeMappingResponse_profile = &sDeleteAttributeMappingResponse_profile
-
-var ScalarCrlRequest = &sScalarCrlRequest
-var ScalarCrlRequest_crlId = &sScalarCrlRequest_crlId
-
-var CrlDetailResponse = &sCrlDetailResponse
-var CrlDetailResponse_crl = &sCrlDetailResponse_crl
-
-var ScalarProfileRequest = &sScalarProfileRequest
-var ScalarProfileRequest_profileId = &sScalarProfileRequest_profileId
-
-var ScalarTrustAnchorRequest = &sScalarTrustAnchorRequest
-var ScalarTrustAnchorRequest_trustAnchorId = &sScalarTrustAnchorRequest_trustAnchorId
-
-var ScalarSubjectRequest = &sScalarSubjectRequest
-var ScalarSubjectRequest_subjectId = &sScalarSubjectRequest_subjectId
-
-var SubjectDetailResponse = &sSubjectDetailResponse
-var SubjectDetailResponse_subject = &sSubjectDetailResponse_subject
-
-var ImportCrlRequest = &sImportCrlRequest
-var ImportCrlRequest_name = &sImportCrlRequest_name
-var ImportCrlRequest_crlData = &sImportCrlRequest_crlData
-var ImportCrlRequest_enabled = &sImportCrlRequest_enabled
-var ImportCrlRequest_tags = &sImportCrlRequest_tags
-var ImportCrlRequest_trustAnchorArn = &sImportCrlRequest_trustAnchorArn
-var ImportCrlRequest_aliasName = &sImportCrlRequest_aliasName
-
-var ListRequest = &sListRequest
-var ListRequest_nextToken = &sListRequest_nextToken
-var ListRequest_pageSize = &sListRequest_pageSize
-
-var ListCrlsResponse = &sListCrlsResponse
-var ListCrlsResponse_nextToken = &sListCrlsResponse_nextToken
-var ListCrlsResponse_crls = &sListCrlsResponse_crls
-
-var ListProfilesResponse = &sListProfilesResponse
-var ListProfilesResponse_nextToken = &sListProfilesResponse_nextToken
-var ListProfilesResponse_profiles = &sListProfilesResponse_profiles
-
-var ListSubjectsResponse = &sListSubjectsResponse
-var ListSubjectsResponse_subjects = &sListSubjectsResponse_subjects
-var ListSubjectsResponse_nextToken = &sListSubjectsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListTrustAnchorsResponse = &sListTrustAnchorsResponse
-var ListTrustAnchorsResponse_nextToken = &sListTrustAnchorsResponse_nextToken
-var ListTrustAnchorsResponse_trustAnchors = &sListTrustAnchorsResponse_trustAnchors
-
-var PutAttributeMappingRequest = &sPutAttributeMappingRequest
-var PutAttributeMappingRequest_profileId = &sPutAttributeMappingRequest_profileId
-var PutAttributeMappingRequest_certificateField = &sPutAttributeMappingRequest_certificateField
-var PutAttributeMappingRequest_mappingRules = &sPutAttributeMappingRequest_mappingRules
-
-var PutAttributeMappingResponse = &sPutAttributeMappingResponse
-var PutAttributeMappingResponse_profile = &sPutAttributeMappingResponse_profile
-
-var PutNotificationSettingsRequest = &sPutNotificationSettingsRequest
-var PutNotificationSettingsRequest_trustAnchorId = &sPutNotificationSettingsRequest_trustAnchorId
-var PutNotificationSettingsRequest_notificationSettings = &sPutNotificationSettingsRequest_notificationSettings
-
-var PutNotificationSettingsResponse = &sPutNotificationSettingsResponse
-var PutNotificationSettingsResponse_trustAnchor = &sPutNotificationSettingsResponse_trustAnchor
-
-var ResetNotificationSettingsRequest = &sResetNotificationSettingsRequest
-var ResetNotificationSettingsRequest_trustAnchorId = &sResetNotificationSettingsRequest_trustAnchorId
-var ResetNotificationSettingsRequest_notificationSettingKeys = &sResetNotificationSettingsRequest_notificationSettingKeys
-
-var ResetNotificationSettingsResponse = &sResetNotificationSettingsResponse
-var ResetNotificationSettingsResponse_trustAnchor = &sResetNotificationSettingsResponse_trustAnchor
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateCrlRequest = &sUpdateCrlRequest
-var UpdateCrlRequest_crlId = &sUpdateCrlRequest_crlId
-var UpdateCrlRequest_name = &sUpdateCrlRequest_name
-var UpdateCrlRequest_crlData = &sUpdateCrlRequest_crlData
-var UpdateCrlRequest_aliasName = &sUpdateCrlRequest_aliasName
-
-var UpdateProfileRequest = &sUpdateProfileRequest
-var UpdateProfileRequest_profileId = &sUpdateProfileRequest_profileId
-var UpdateProfileRequest_name = &sUpdateProfileRequest_name
-var UpdateProfileRequest_sessionPolicy = &sUpdateProfileRequest_sessionPolicy
-var UpdateProfileRequest_roleArns = &sUpdateProfileRequest_roleArns
-var UpdateProfileRequest_managedPolicyArns = &sUpdateProfileRequest_managedPolicyArns
-var UpdateProfileRequest_durationSeconds = &sUpdateProfileRequest_durationSeconds
-var UpdateProfileRequest_acceptRoleSessionName = &sUpdateProfileRequest_acceptRoleSessionName
-var UpdateProfileRequest_aliasName = &sUpdateProfileRequest_aliasName
-var UpdateProfileRequest_tipConfiguration = &sUpdateProfileRequest_tipConfiguration
-
-var UpdateTrustAnchorRequest = &sUpdateTrustAnchorRequest
-var UpdateTrustAnchorRequest_trustAnchorId = &sUpdateTrustAnchorRequest_trustAnchorId
-var UpdateTrustAnchorRequest_name = &sUpdateTrustAnchorRequest_name
-var UpdateTrustAnchorRequest_source = &sUpdateTrustAnchorRequest_source
-var UpdateTrustAnchorRequest_crlDpRevocationEnabled = &sUpdateTrustAnchorRequest_crlDpRevocationEnabled
-var UpdateTrustAnchorRequest_aliasName = &sUpdateTrustAnchorRequest_aliasName
-
-var RolesAnywhere = &smithy.ServiceSchema{Schema: &s_RolesAnywhere, Version: "2018-05-10"}
+var swyJI = s(&iwyJI, nil, &t1, kO, &ewyJI)
+var sng72 = s(&ing72, nil, &t2, kO, &eng72)
+var sxfq9 = s(&ixfq9, nil, &t3, kO, &exfq9)
+var s37jA = s(&i37jA, nil, &t4, kO, &e37jA)
+var s8Q9I = s(&i8Q9I, nil, &t5, kO, &e8Q9I)
+var sDWHQ = s(&iDWHQ, nil, &t6, kO, &eDWHQ)
+var sMH6q = s(&iMH6q, nil, &t7, kO, &eMH6q)
+var sDgvg = s(&iDgvg, nil, &t8, kO, &eDgvg)
+var s0pyJ = s(&i0pyJ, nil, &t9, kO, &e0pyJ)
+var ssrgc = s(&isrgc, nil, &t10, kO, &esrgc)
+var sbyv5 = s(&ibyv5, nil, &t11, kO, &ebyv5)
+var smThF = s(&imThF, nil, &t12, kO, &emThF)
+var s8RkR = s(&i8RkR, nil, &t13, kO, &e8RkR)
+var sy7JX = s(&iy7JX, nil, &t14, kO, &ey7JX)
+var st4dc = s(&it4dc, nil, &t15, kO, &et4dc)
+var sXhiv = s(&iXhiv, nil, &t16, kO, &eXhiv)
+var s2qLE = s(&i2qLE, nil, &t17, kO, &e2qLE)
+var sQmZm = s(&iQmZm, nil, &t18, kO, &eQmZm)
+var sTAly = s(&iTAly, nil, &t19, kO, &eTAly)
+var sKo0n = s(&iKo0n, nil, &t20, kO, &eKo0n)
+var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
+var sNhtP = s(&iNhtP, nil, &t22, kO, &eNhtP)
+var sqQRH = s(&iqQRH, nil, &t23, kO, &eqQRH)
+var s1n90 = s(&i1n90, nil, &t24, kO, &e1n90)
+var sVDtg = s(&iVDtg, nil, &t25, kO, &eVDtg)
+var sTF9d = s(&iTF9d, nil, &t26, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t27, kO, &edZFM)
+var sMtIM = s(&iMtIM, nil, &t28, kO, &eMtIM)
+var sPGkJ = s(&iPGkJ, nil, &t29, kO, &ePGkJ)
+var sWv6C = s(&iWv6C, nil, &t30, kO, &eWv6C)
+var sqgkx = s(&iqgkx, nil, nil, kV, &eqgkx)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var skKGj = s(&ikKGj, nil, nil, ks, &ekKGj)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sD8q4 = s(&iD8q4, &mD8q4, nil, kT, &eD8q4)
+var soktw = f("certificateField", &iem7A, nil, nil, ks, &eoktw)
+var sxAoQ = f("mappingRules", &ipiSs, &mpiSs, nil, kL, &exAoQ)
+var sIIA8 = s(&iIIA8, &mIIA8, nil, kL, &eIIA8)
+var s3caM = f("member", &iD8q4, &mD8q4, nil, kT, &e3caM)
+var sem7A = s(&iem7A, nil, nil, ks, &eem7A)
+var sA2QP = s(&iA2QP, &mA2QP, nil, kL, &eA2QP)
+var s4eec = f("member", &iqS7x, &mqS7x, nil, kT, &e4eec)
+var sqS7x = s(&iqS7x, &mqS7x, nil, kT, &eqS7x)
+var swXqy = f("seenAt", &pTimestamp, nil, &t32, kt, &ewXqy)
+var s4fF2 = f("serialNumber", &pString, nil, nil, ks, &e4fF2)
+var saKm5 = f("issuer", &pString, nil, nil, ks, &eaKm5)
+var sh8Se = f("enabled", &pBoolean, nil, nil, kz, &eh8Se)
+var sqChL = f("x509CertificateData", &pString, nil, nil, ks, &eqChL)
+var scK9A = f("failed", &pBoolean, nil, nil, kz, &ecK9A)
+var sYBR4 = s(&iYBR4, nil, nil, ks, &eYBR4)
+var s1iB8 = s(&i1iB8, &m1iB8, nil, kT, &e1iB8)
+var sPZNO = f("crlId", &iSyfD, nil, nil, ks, &ePZNO)
+var sUhiP = f("crlArn", &i7sqs, nil, nil, ks, &eUhiP)
+var s44yS = f("name", &pString, nil, nil, ks, &e44yS)
+var svSgY = f("enabled", &pBoolean, nil, nil, kz, &evSgY)
+var szb3b = f("crlData", &pBlob, nil, nil, kb, &ezb3b)
+var sEvlC = f("trustAnchorArn", &i82va, nil, nil, ks, &eEvlC)
+var svOcl = f("createdAt", &pTimestamp, nil, &t32, kt, &evOcl)
+var s8sBW = f("updatedAt", &pTimestamp, nil, &t32, kt, &e8sBW)
+var sJpQz = f("aliasName", &ikKGj, nil, nil, ks, &eJpQz)
+var s9e8w = f("aliasArn", &iYBR4, nil, nil, ks, &e9e8w)
+var s7x7Q = f("previousAliasName", &ikKGj, nil, nil, ks, &e7x7Q)
+var squwe = s(&iquwe, &mquwe, nil, kL, &equwe)
+var s3HT9 = f("member", &i1iB8, &m1iB8, nil, kT, &e3HT9)
+var sYZy8 = s(&iYZy8, nil, nil, ks, &eYZy8)
+var s7sqs = s(&i7sqs, nil, nil, ks, &e7sqs)
+var sp5q0 = s(&ip5q0, &mp5q0, nil, kL, &ep5q0)
+var sEYO4 = f("member", &ig5MT, &mg5MT, nil, kT, &eEYO4)
+var sg5MT = s(&ig5MT, &mg5MT, nil, kT, &eg5MT)
+var syKOb = f("seenAt", &pTimestamp, nil, &t32, kt, &eyKOb)
+var sMdmb = f("properties", &iYn0r, &mYn0r, nil, kM, &eMdmb)
+var selYt = f("failed", &pBoolean, nil, nil, kz, &eelYt)
+var sYn0r = s(&iYn0r, &mYn0r, nil, kM, &eYn0r)
+var sLYPo = f("key", &pString, nil, nil, ks, &eLYPo)
+var sPiT5 = f("value", &pString, nil, nil, ks, &ePiT5)
+var s0YPl = s(&i0YPl, &m0YPl, nil, kL, &e0YPl)
+var spjOJ = f("member", &pString, nil, nil, ks, &epjOJ)
+var sF6c8 = s(&iF6c8, &mF6c8, nil, kT, &eF6c8)
+var s5jve = f("specifier", &pString, nil, nil, ks, &e5jve)
+var spiSs = s(&ipiSs, &mpiSs, nil, kL, &epiSs)
+var s1k3l = f("member", &iF6c8, &mF6c8, nil, kT, &e1k3l)
+var sXJX2 = s(&iXJX2, nil, nil, ks, &eXJX2)
+var sXB28 = s(&iXB28, nil, nil, ks, &eXB28)
+var sJE9E = s(&iJE9E, &mJE9E, nil, kT, &eJE9E)
+var sdp59 = f("enabled", &pBoolean, nil, nil, kz, &edp59)
+var sw2l5 = f("event", &iXB28, nil, nil, ks, &ew2l5)
+var sMQ4M = f("threshold", &pInteger, nil, nil, ki, &eMQ4M)
+var sv9u8 = f("channel", &iXJX2, nil, nil, ks, &ev9u8)
+var s3CPc = s(&i3CPc, &m3CPc, nil, kT, &e3CPc)
+var s79pL = f("enabled", &pBoolean, nil, nil, kz, &e79pL)
+var sSDL8 = f("event", &iXB28, nil, nil, ks, &eSDL8)
+var sHyXD = f("threshold", &pInteger, nil, nil, ki, &eHyXD)
+var s1Y0y = f("channel", &iXJX2, nil, nil, ks, &e1Y0y)
+var sGgw1 = f("configuredBy", &pString, nil, nil, ks, &eGgw1)
+var s7w3X = s(&i7w3X, &m7w3X, nil, kL, &e7w3X)
+var s6BRn = f("member", &i3CPc, &m3CPc, nil, kT, &e6BRn)
+var sfyj0 = s(&ifyj0, &mfyj0, nil, kT, &efyj0)
+var svVL6 = f("event", &iXB28, nil, nil, ks, &evVL6)
+var s7QzJ = f("channel", &iXJX2, nil, nil, ks, &e7QzJ)
+var sVFTB = s(&iVFTB, &mVFTB, nil, kL, &eVFTB)
+var sru6d = f("member", &ifyj0, &mfyj0, nil, kT, &eru6d)
+var sGcxp = s(&iGcxp, &mGcxp, nil, kL, &eGcxp)
+var s4wAE = f("member", &iJE9E, &mJE9E, nil, kT, &e4wAE)
+var s0y5t = s(&i0y5t, nil, nil, ks, &e0y5t)
+var sCWhH = s(&iCWhH, &mCWhH, nil, kT, &eCWhH)
+var sjzEV = f("profileId", &iSyfD, nil, nil, ks, &ejzEV)
+var sZ2cM = f("profileArn", &iZHy3, nil, nil, ks, &eZ2cM)
+var smlzk = f("name", &iSKtp, nil, nil, ks, &emlzk)
+var sZhWn = f("requireInstanceProperties", &pBoolean, nil, nil, kz, &eZhWn)
+var sZbEK = f("enabled", &pBoolean, nil, nil, kz, &eZbEK)
+var swR61 = f("createdBy", &pString, nil, nil, ks, &ewR61)
+var sZqiP = f("sessionPolicy", &pString, nil, nil, ks, &eZqiP)
+var s8epz = f("roleArns", &itHpx, &mtHpx, nil, kL, &e8epz)
+var sXVWC = f("managedPolicyArns", &i0YPl, &m0YPl, nil, kL, &eXVWC)
+var sf7X8 = f("createdAt", &pTimestamp, nil, &t32, kt, &ef7X8)
+var sswqr = f("updatedAt", &pTimestamp, nil, &t32, kt, &eswqr)
+var scZjX = f("durationSeconds", &pInteger, nil, nil, ki, &ecZjX)
+var sOA64 = f("acceptRoleSessionName", &pBoolean, nil, nil, kz, &eOA64)
+var sKSqX = f("attributeMappings", &iIIA8, &mIIA8, nil, kL, &eKSqX)
+var sqOK0 = f("aliasName", &ikKGj, nil, nil, ks, &eqOK0)
+var subEA = f("aliasArn", &i0y5t, nil, nil, ks, &eubEA)
+var spgQc = f("tipConfiguration", &i1JKM, &m1JKM, nil, kT, &epgQc)
+var sL1NK = f("previousAliasName", &ikKGj, nil, nil, ks, &eL1NK)
+var sIodL = s(&iIodL, &mIodL, nil, kL, &eIodL)
+var sEQn0 = f("member", &iCWhH, &mCWhH, nil, kT, &eEQn0)
+var sOWbw = s(&iOWbw, nil, nil, ks, &eOWbw)
+var sZHy3 = s(&iZHy3, nil, nil, ks, &eZHy3)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t33, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var stHpx = s(&itHpx, &mtHpx, nil, kL, &etHpx)
+var sen6f = f("member", &iRsV6, nil, nil, ks, &een6f)
+var sywKk = s(&iywKk, &mywKk, &t34, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var sqDxi = f("retryAfterSeconds", &pInteger, nil, nil, ki, &eqDxi)
+var sGj5T = s(&iGj5T, &mGj5T, nil, kT, &eGj5T)
+var s6njn = f("sourceType", &iSynm, nil, nil, ks, &e6njn)
+var sHgnD = f("sourceData", &iSpFM, &mSpFM, nil, kU, &eHgnD)
+var sSpFM = s(&iSpFM, &mSpFM, nil, kU, &eSpFM)
+var s8PZL = f("x509CertificateData", &pString, nil, nil, ks, &e8PZL)
+var sx798 = f("acmPcaArn", &pString, nil, nil, ks, &ex798)
+var snejg = s(&inejg, &mnejg, nil, kL, &enejg)
+var sqF73 = f("member", &pString, nil, nil, ks, &eqF73)
+var s4aov = s(&i4aov, &m4aov, nil, kT, &e4aov)
+var szv5y = f("subjectArn", &pString, nil, nil, ks, &ezv5y)
+var s9oNh = f("subjectId", &iSyfD, nil, nil, ks, &e9oNh)
+var sv5Lr = f("enabled", &pBoolean, nil, nil, kz, &ev5Lr)
+var svpvu = f("x509Subject", &pString, nil, nil, ks, &evpvu)
+var saABs = f("lastSeenAt", &pTimestamp, nil, &t32, kt, &eaABs)
+var ssr8I = f("createdAt", &pTimestamp, nil, &t32, kt, &esr8I)
+var sFAzD = f("updatedAt", &pTimestamp, nil, &t32, kt, &eFAzD)
+var sNZn1 = f("credentials", &iA2QP, &mA2QP, nil, kL, &eNZn1)
+var s9xuu = f("instanceProperties", &ip5q0, &mp5q0, nil, kL, &e9xuu)
+var siDTK = s(&iiDTK, &miDTK, nil, kL, &eiDTK)
+var seKKI = f("member", &ip9u8, &mp9u8, nil, kT, &eeKKI)
+var sp9u8 = s(&ip9u8, &mp9u8, nil, kT, &ep9u8)
+var svtzN = f("subjectArn", &pString, nil, nil, ks, &evtzN)
+var sHshy = f("subjectId", &iSyfD, nil, nil, ks, &eHshy)
+var sIX9B = f("enabled", &pBoolean, nil, nil, kz, &eIX9B)
+var se2rP = f("x509Subject", &pString, nil, nil, ks, &ee2rP)
+var sYdNR = f("lastSeenAt", &pTimestamp, nil, &t32, kt, &eYdNR)
+var scHPa = f("createdAt", &pTimestamp, nil, &t32, kt, &ecHPa)
+var syOpA = f("updatedAt", &pTimestamp, nil, &t32, kt, &eyOpA)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, &t35, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, &t35, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, &t36, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t35, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, &t36, ks, &eH8rv)
+var s1JKM = s(&i1JKM, &m1JKM, nil, kT, &e1JKM)
+var snS8X = f("status", &iBoqH, nil, nil, ks, &enS8X)
+var sTRUM = f("subjectType", &ivZ2f, nil, nil, ks, &eTRUM)
+var shWRw = f("subjectSource", &infOS, nil, nil, ks, &ehWRw)
+var sBoqH = s(&iBoqH, nil, nil, ks, &eBoqH)
+var snfOS = s(&infOS, nil, nil, ks, &enfOS)
+var svZ2f = s(&ivZ2f, nil, nil, ks, &evZ2f)
+var sMPOC = s(&iMPOC, &mMPOC, &t37, kT, &eMPOC)
+var sj1Vo = f("message", &pString, nil, nil, ks, &ej1Vo)
+var sBm8z = s(&iBm8z, nil, nil, ks, &eBm8z)
+var sA4SX = s(&iA4SX, &mA4SX, nil, kT, &eA4SX)
+var sGlcS = f("trustAnchorId", &iSyfD, nil, nil, ks, &eGlcS)
+var sDOJB = f("trustAnchorArn", &i82va, nil, nil, ks, &eDOJB)
+var s05mf = f("name", &iSKtp, nil, nil, ks, &e05mf)
+var sppYT = f("source", &iGj5T, &mGj5T, nil, kT, &eppYT)
+var sPpdV = f("enabled", &pBoolean, nil, nil, kz, &ePpdV)
+var sYUrZ = f("crlDpRevocationEnabled", &pBoolean, nil, nil, kz, &eYUrZ)
+var s8RSa = f("createdAt", &pTimestamp, nil, &t32, kt, &e8RSa)
+var s12WD = f("updatedAt", &pTimestamp, nil, &t32, kt, &e12WD)
+var selEm = f("notificationSettings", &i7w3X, &m7w3X, nil, kL, &eelEm)
+var shZbP = f("aliasName", &ikKGj, nil, nil, ks, &ehZbP)
+var s9fnI = f("aliasArn", &iBm8z, nil, nil, ks, &e9fnI)
+var sLdhT = f("previousAliasName", &ikKGj, nil, nil, ks, &eLdhT)
+var sKoj0 = s(&iKoj0, &mKoj0, nil, kL, &eKoj0)
+var sBLZ1 = f("member", &iA4SX, &mA4SX, nil, kT, &eBLZ1)
+var sIzsg = s(&iIzsg, nil, nil, ks, &eIzsg)
+var s6sQA = s(&i6sQA, nil, nil, ks, &e6sQA)
+var s82va = s(&i82va, nil, nil, ks, &e82va)
+var sSynm = s(&iSynm, nil, nil, ks, &eSynm)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sOfYK = s(&iOfYK, &mOfYK, &t37, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sNDyq = s(&iNDyq, &mNDyq, nil, kT, &eNDyq)
+var s1FBk = f("name", &iSKtp, nil, nil, ks, &e1FBk)
+var skZA3 = f("requireInstanceProperties", &pBoolean, nil, nil, kz, &ekZA3)
+var so3Xx = f("sessionPolicy", &pString, nil, nil, ks, &eo3Xx)
+var sClFv = f("roleArns", &itHpx, &mtHpx, nil, kL, &eClFv)
+var sL5FH = f("managedPolicyArns", &i0YPl, &m0YPl, nil, kL, &eL5FH)
+var s6FCl = f("durationSeconds", &pInteger, nil, nil, ki, &e6FCl)
+var spcw1 = f("enabled", &pBoolean, nil, nil, kz, &epcw1)
+var sNhEY = f("tags", &ivT8A, &mvT8A, nil, kL, &eNhEY)
+var sUTSz = f("acceptRoleSessionName", &pBoolean, nil, nil, kz, &eUTSz)
+var s2vBK = f("aliasName", &ikKGj, nil, nil, ks, &e2vBK)
+var s1reU = f("tipConfiguration", &i1JKM, &m1JKM, nil, kT, &e1reU)
+var seqAX = s(&ieqAX, &meqAX, nil, kT, &eeqAX)
+var sxGtV = f("profile", &iCWhH, &mCWhH, nil, kT, &exGtV)
+var sIgTX = s(&iIgTX, &mIgTX, nil, kT, &eIgTX)
+var sErri = f("name", &iSKtp, nil, nil, ks, &eErri)
+var sbvAf = f("source", &iGj5T, &mGj5T, nil, kT, &ebvAf)
+var sgsGu = f("enabled", &pBoolean, nil, nil, kz, &egsGu)
+var sM0iJ = f("crlDpRevocationEnabled", &pBoolean, nil, nil, kz, &eM0iJ)
+var sqeow = f("tags", &ivT8A, &mvT8A, nil, kL, &eqeow)
+var shh92 = f("notificationSettings", &iGcxp, &mGcxp, nil, kL, &ehh92)
+var sH40K = f("aliasName", &ikKGj, nil, nil, ks, &eH40K)
+var sJKlh = s(&iJKlh, &mJKlh, nil, kT, &eJKlh)
+var s7sG1 = f("trustAnchor", &iA4SX, &mA4SX, nil, kT, &e7sG1)
+var s8Fam = s(&i8Fam, &m8Fam, nil, kT, &e8Fam)
+var sTSuR = f("profileId", &iOWbw, nil, &t38, ks, &eTSuR)
+var sHYSJ = f("certificateField", &iem7A, nil, &t39, ks, &eHYSJ)
+var sE771 = f("specifiers", &inejg, &mnejg, &t40, kL, &eE771)
+var shCwM = s(&ihCwM, &mhCwM, nil, kT, &ehCwM)
+var s93t9 = f("profile", &iCWhH, &mCWhH, nil, kT, &e93t9)
+var sdAkl = s(&idAkl, &mdAkl, nil, kT, &edAkl)
+var sjiQS = f("crlId", &iYZy8, nil, &t38, ks, &ejiQS)
+var sEbtz = s(&iEbtz, &mEbtz, nil, kT, &eEbtz)
+var sF8s4 = f("crl", &i1iB8, &m1iB8, nil, kT, &eF8s4)
+var sI5pz = s(&iI5pz, &mI5pz, nil, kT, &eI5pz)
+var sfZRf = f("profileId", &iOWbw, nil, &t38, ks, &efZRf)
+var s7pp3 = s(&i7pp3, &m7pp3, nil, kT, &e7pp3)
+var sGa4o = f("trustAnchorId", &iIzsg, nil, &t38, ks, &eGa4o)
+var sjCN1 = s(&ijCN1, &mjCN1, nil, kT, &ejCN1)
+var sfmMS = f("subjectId", &iSyfD, nil, &t38, ks, &efmMS)
+var sovcQ = s(&iovcQ, &movcQ, nil, kT, &eovcQ)
+var sglNo = f("subject", &i4aov, &m4aov, nil, kT, &eglNo)
+var sbgkU = s(&ibgkU, &mbgkU, nil, kT, &ebgkU)
+var sLDTZ = f("name", &iSKtp, nil, nil, ks, &eLDTZ)
+var snTkk = f("crlData", &pBlob, nil, nil, kb, &enTkk)
+var sjB6A = f("enabled", &pBoolean, nil, nil, kz, &ejB6A)
+var sprgH = f("tags", &ivT8A, &mvT8A, nil, kL, &eprgH)
+var sc9zN = f("trustAnchorArn", &i6sQA, nil, nil, ks, &ec9zN)
+var s3yyU = f("aliasName", &ikKGj, nil, nil, ks, &e3yyU)
+var s4bZg = s(&i4bZg, &m4bZg, nil, kT, &e4bZg)
+var sci2e = f("nextToken", &pString, nil, &t41, ks, &eci2e)
+var sJvoI = f("pageSize", &pInteger, nil, &t42, ki, &eJvoI)
+var s6O2U = s(&i6O2U, &m6O2U, nil, kT, &e6O2U)
+var srNcz = f("nextToken", &pString, nil, nil, ks, &erNcz)
+var swv53 = f("crls", &iquwe, &mquwe, nil, kL, &ewv53)
+var s3YKp = s(&i3YKp, &m3YKp, nil, kT, &e3YKp)
+var sJv66 = f("nextToken", &pString, nil, nil, ks, &eJv66)
+var sOUZE = f("profiles", &iIodL, &mIodL, nil, kL, &eOUZE)
+var slT1F = s(&ilT1F, &mlT1F, nil, kT, &elT1F)
+var sYABL = f("subjects", &iiDTK, &miDTK, nil, kL, &eYABL)
+var ssTCm = f("nextToken", &pString, nil, nil, ks, &esTCm)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &i5dau, nil, &t43, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var sHO6y = s(&iHO6y, &mHO6y, nil, kT, &eHO6y)
+var sbERX = f("nextToken", &pString, nil, nil, ks, &ebERX)
+var sJfFT = f("trustAnchors", &iKoj0, &mKoj0, nil, kL, &eJfFT)
+var sba72 = s(&iba72, &mba72, nil, kT, &eba72)
+var s0XVS = f("profileId", &iOWbw, nil, &t38, ks, &e0XVS)
+var sseMn = f("certificateField", &iem7A, nil, nil, ks, &eseMn)
+var szx6M = f("mappingRules", &ipiSs, &mpiSs, nil, kL, &ezx6M)
+var s4Zyw = s(&i4Zyw, &m4Zyw, nil, kT, &e4Zyw)
+var scgIy = f("profile", &iCWhH, &mCWhH, nil, kT, &ecgIy)
+var sYolj = s(&iYolj, &mYolj, nil, kT, &eYolj)
+var sSRcM = f("trustAnchorId", &iSyfD, nil, nil, ks, &eSRcM)
+var sJRnj = f("notificationSettings", &iGcxp, &mGcxp, nil, kL, &eJRnj)
+var sNAph = s(&iNAph, &mNAph, nil, kT, &eNAph)
+var s8ilx = f("trustAnchor", &iA4SX, &mA4SX, nil, kT, &e8ilx)
+var sGO2q = s(&iGO2q, &mGO2q, nil, kT, &eGO2q)
+var s0Xok = f("trustAnchorId", &iSyfD, nil, nil, ks, &e0Xok)
+var sCf6F = f("notificationSettingKeys", &iVFTB, &mVFTB, nil, kL, &eCf6F)
+var sQQhU = s(&iQQhU, &mQQhU, nil, kT, &eQQhU)
+var sF7NF = f("trustAnchor", &iA4SX, &mA4SX, nil, kT, &eF7NF)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &i5dau, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &i5dau, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sPkdk = s(&iPkdk, &mPkdk, nil, kT, &ePkdk)
+var segpZ = f("crlId", &iYZy8, nil, &t38, ks, &eegpZ)
+var sqQ2u = f("name", &iSKtp, nil, nil, ks, &eqQ2u)
+var s4Zeq = f("crlData", &pBlob, nil, nil, kb, &e4Zeq)
+var sPeJU = f("aliasName", &ikKGj, nil, nil, ks, &ePeJU)
+var scXrn = s(&icXrn, &mcXrn, nil, kT, &ecXrn)
+var sHxpo = f("profileId", &iOWbw, nil, &t38, ks, &eHxpo)
+var s8KIc = f("name", &iSKtp, nil, nil, ks, &e8KIc)
+var stG0v = f("sessionPolicy", &pString, nil, nil, ks, &etG0v)
+var s5TCM = f("roleArns", &itHpx, &mtHpx, nil, kL, &e5TCM)
+var srnUm = f("managedPolicyArns", &i0YPl, &m0YPl, nil, kL, &ernUm)
+var spUDh = f("durationSeconds", &pInteger, nil, nil, ki, &epUDh)
+var sdIdc = f("acceptRoleSessionName", &pBoolean, nil, nil, kz, &edIdc)
+var s1VC4 = f("aliasName", &ikKGj, nil, nil, ks, &e1VC4)
+var s2gb0 = f("tipConfiguration", &i1JKM, &m1JKM, nil, kT, &e2gb0)
+var srF8D = s(&irF8D, &mrF8D, nil, kT, &erF8D)
+var sdmF1 = f("trustAnchorId", &iIzsg, nil, &t38, ks, &edmF1)
+var sDcYj = f("name", &iSKtp, nil, nil, ks, &eDcYj)
+var sXmI9 = f("source", &iGj5T, &mGj5T, nil, kT, &eXmI9)
+var sEUw3 = f("crlDpRevocationEnabled", &pBoolean, nil, nil, kz, &eEUw3)
+var sIepq = f("aliasName", &ikKGj, nil, nil, ks, &eIepq)
+
+var CreateProfile = &swyJI
+
+var CreateTrustAnchor = &sng72
+
+var DeleteAttributeMapping = &sxfq9
+
+var DeleteCrl = &s37jA
+
+var DeleteProfile = &s8Q9I
+
+var DeleteTrustAnchor = &sDWHQ
+
+var DisableCrl = &sMH6q
+
+var DisableProfile = &sDgvg
+
+var DisableTrustAnchor = &s0pyJ
+
+var EnableCrl = &ssrgc
+
+var EnableProfile = &sbyv5
+
+var EnableTrustAnchor = &smThF
+
+var GetCrl = &s8RkR
+
+var GetProfile = &sy7JX
+
+var GetSubject = &st4dc
+
+var GetTrustAnchor = &sXhiv
+
+var ImportCrl = &s2qLE
+
+var ListCrls = &sQmZm
+
+var ListProfiles = &sTAly
+
+var ListSubjects = &sKo0n
+
+var ListTagsForResource = &sM9Sf
+
+var ListTrustAnchors = &sNhtP
+
+var PutAttributeMapping = &sqQRH
+
+var PutNotificationSettings = &s1n90
+
+var ResetNotificationSettings = &sVDtg
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCrl = &sMtIM
+
+var UpdateProfile = &sPGkJ
+
+var UpdateTrustAnchor = &sWv6C
+
+var _RolesAnywhere = &sqgkx
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AliasName = &skKGj
+
+var _AmazonResourceName = &s5dau
+
+var AttributeMapping = &sD8q4
+var AttributeMapping_certificateField = &soktw
+var AttributeMapping_mappingRules = &sxAoQ
+
+var _AttributeMappings = &sIIA8
+var _AttributeMappings_member = &s3caM
+
+var _CertificateField = &sem7A
+
+var _CredentialSummaries = &sA2QP
+var _CredentialSummaries_member = &s4eec
+
+var CredentialSummary = &sqS7x
+var CredentialSummary_seenAt = &swXqy
+var CredentialSummary_serialNumber = &s4fF2
+var CredentialSummary_issuer = &saKm5
+var CredentialSummary_enabled = &sh8Se
+var CredentialSummary_x509CertificateData = &sqChL
+var CredentialSummary_failed = &scK9A
+
+var _CrlAliasArn = &sYBR4
+
+var CrlDetail = &s1iB8
+var CrlDetail_crlId = &sPZNO
+var CrlDetail_crlArn = &sUhiP
+var CrlDetail_name = &s44yS
+var CrlDetail_enabled = &svSgY
+var CrlDetail_crlData = &szb3b
+var CrlDetail_trustAnchorArn = &sEvlC
+var CrlDetail_createdAt = &svOcl
+var CrlDetail_updatedAt = &s8sBW
+var CrlDetail_aliasName = &sJpQz
+var CrlDetail_aliasArn = &s9e8w
+var CrlDetail_previousAliasName = &s7x7Q
+
+var _CrlDetails = &squwe
+var _CrlDetails_member = &s3HT9
+
+var _CrlIdentifier = &sYZy8
+
+var _CrlResourceArn = &s7sqs
+
+var _InstanceProperties = &sp5q0
+var _InstanceProperties_member = &sEYO4
+
+var InstanceProperty = &sg5MT
+var InstanceProperty_seenAt = &syKOb
+var InstanceProperty_properties = &sMdmb
+var InstanceProperty_failed = &selYt
+
+var _InstancePropertyMap = &sYn0r
+var _InstancePropertyMap_key = &sLYPo
+var _InstancePropertyMap_value = &sPiT5
+
+var _ManagedPolicyList = &s0YPl
+var _ManagedPolicyList_member = &spjOJ
+
+var MappingRule = &sF6c8
+var MappingRule_specifier = &s5jve
+
+var _MappingRules = &spiSs
+var _MappingRules_member = &s1k3l
+
+var _NotificationChannel = &sXJX2
+
+var _NotificationEvent = &sXB28
+
+var NotificationSetting = &sJE9E
+var NotificationSetting_enabled = &sdp59
+var NotificationSetting_event = &sw2l5
+var NotificationSetting_threshold = &sMQ4M
+var NotificationSetting_channel = &sv9u8
+
+var NotificationSettingDetail = &s3CPc
+var NotificationSettingDetail_enabled = &s79pL
+var NotificationSettingDetail_event = &sSDL8
+var NotificationSettingDetail_threshold = &sHyXD
+var NotificationSettingDetail_channel = &s1Y0y
+var NotificationSettingDetail_configuredBy = &sGgw1
+
+var _NotificationSettingDetails = &s7w3X
+var _NotificationSettingDetails_member = &s6BRn
+
+var NotificationSettingKey = &sfyj0
+var NotificationSettingKey_event = &svVL6
+var NotificationSettingKey_channel = &s7QzJ
+
+var _NotificationSettingKeys = &sVFTB
+var _NotificationSettingKeys_member = &sru6d
+
+var _NotificationSettings = &sGcxp
+var _NotificationSettings_member = &s4wAE
+
+var _ProfileAliasArn = &s0y5t
+
+var ProfileDetail = &sCWhH
+var ProfileDetail_profileId = &sjzEV
+var ProfileDetail_profileArn = &sZ2cM
+var ProfileDetail_name = &smlzk
+var ProfileDetail_requireInstanceProperties = &sZhWn
+var ProfileDetail_enabled = &sZbEK
+var ProfileDetail_createdBy = &swR61
+var ProfileDetail_sessionPolicy = &sZqiP
+var ProfileDetail_roleArns = &s8epz
+var ProfileDetail_managedPolicyArns = &sXVWC
+var ProfileDetail_createdAt = &sf7X8
+var ProfileDetail_updatedAt = &sswqr
+var ProfileDetail_durationSeconds = &scZjX
+var ProfileDetail_acceptRoleSessionName = &sOA64
+var ProfileDetail_attributeMappings = &sKSqX
+var ProfileDetail_aliasName = &sqOK0
+var ProfileDetail_aliasArn = &subEA
+var ProfileDetail_tipConfiguration = &spgQc
+var ProfileDetail_previousAliasName = &sL1NK
+
+var _ProfileDetails = &sIodL
+var _ProfileDetails_member = &sEQn0
+
+var _ProfileIdentifier = &sOWbw
+
+var _ProfileResourceArn = &sZHy3
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var _RoleArnList = &stHpx
+var _RoleArnList_member = &sen6f
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+var ServiceUnavailableException_retryAfterSeconds = &sqDxi
+
+var Source = &sGj5T
+var Source_sourceType = &s6njn
+var Source_sourceData = &sHgnD
+
+var SourceData = &sSpFM
+var SourceData_x509CertificateData = &s8PZL
+var SourceData_acmPcaArn = &sx798
+
+var _SpecifierList = &snejg
+var _SpecifierList_member = &sqF73
+
+var SubjectDetail = &s4aov
+var SubjectDetail_subjectArn = &szv5y
+var SubjectDetail_subjectId = &s9oNh
+var SubjectDetail_enabled = &sv5Lr
+var SubjectDetail_x509Subject = &svpvu
+var SubjectDetail_lastSeenAt = &saABs
+var SubjectDetail_createdAt = &ssr8I
+var SubjectDetail_updatedAt = &sFAzD
+var SubjectDetail_credentials = &sNZn1
+var SubjectDetail_instanceProperties = &s9xuu
+
+var _SubjectSummaries = &siDTK
+var _SubjectSummaries_member = &seKKI
+
+var SubjectSummary = &sp9u8
+var SubjectSummary_subjectArn = &svtzN
+var SubjectSummary_subjectId = &sHshy
+var SubjectSummary_enabled = &sIX9B
+var SubjectSummary_x509Subject = &se2rP
+var SubjectSummary_lastSeenAt = &sYdNR
+var SubjectSummary_createdAt = &scHPa
+var SubjectSummary_updatedAt = &syOpA
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TipConfiguration = &s1JKM
+var TipConfiguration_status = &snS8X
+var TipConfiguration_subjectType = &sTRUM
+var TipConfiguration_subjectSource = &shWRw
+
+var _TipStatus = &sBoqH
+
+var _TipSubjectSource = &snfOS
+
+var _TipSubjectType = &svZ2f
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var _TrustAnchorAliasArn = &sBm8z
+
+var TrustAnchorDetail = &sA4SX
+var TrustAnchorDetail_trustAnchorId = &sGlcS
+var TrustAnchorDetail_trustAnchorArn = &sDOJB
+var TrustAnchorDetail_name = &s05mf
+var TrustAnchorDetail_source = &sppYT
+var TrustAnchorDetail_enabled = &sPpdV
+var TrustAnchorDetail_crlDpRevocationEnabled = &sYUrZ
+var TrustAnchorDetail_createdAt = &s8RSa
+var TrustAnchorDetail_updatedAt = &s12WD
+var TrustAnchorDetail_notificationSettings = &selEm
+var TrustAnchorDetail_aliasName = &shZbP
+var TrustAnchorDetail_aliasArn = &s9fnI
+var TrustAnchorDetail_previousAliasName = &sLdhT
+
+var _TrustAnchorDetails = &sKoj0
+var _TrustAnchorDetails_member = &sBLZ1
+
+var _TrustAnchorIdentifier = &sIzsg
+
+var _TrustAnchorIdentifierArn = &s6sQA
+
+var _TrustAnchorResourceArn = &s82va
+
+var _TrustAnchorType = &sSynm
+
+var _Uuid = &sSyfD
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateProfileRequest = &sNDyq
+var CreateProfileRequest_name = &s1FBk
+var CreateProfileRequest_requireInstanceProperties = &skZA3
+var CreateProfileRequest_sessionPolicy = &so3Xx
+var CreateProfileRequest_roleArns = &sClFv
+var CreateProfileRequest_managedPolicyArns = &sL5FH
+var CreateProfileRequest_durationSeconds = &s6FCl
+var CreateProfileRequest_enabled = &spcw1
+var CreateProfileRequest_tags = &sNhEY
+var CreateProfileRequest_acceptRoleSessionName = &sUTSz
+var CreateProfileRequest_aliasName = &s2vBK
+var CreateProfileRequest_tipConfiguration = &s1reU
+
+var ProfileDetailResponse = &seqAX
+var ProfileDetailResponse_profile = &sxGtV
+
+var CreateTrustAnchorRequest = &sIgTX
+var CreateTrustAnchorRequest_name = &sErri
+var CreateTrustAnchorRequest_source = &sbvAf
+var CreateTrustAnchorRequest_enabled = &sgsGu
+var CreateTrustAnchorRequest_crlDpRevocationEnabled = &sM0iJ
+var CreateTrustAnchorRequest_tags = &sqeow
+var CreateTrustAnchorRequest_notificationSettings = &shh92
+var CreateTrustAnchorRequest_aliasName = &sH40K
+
+var TrustAnchorDetailResponse = &sJKlh
+var TrustAnchorDetailResponse_trustAnchor = &s7sG1
+
+var DeleteAttributeMappingRequest = &s8Fam
+var DeleteAttributeMappingRequest_profileId = &sTSuR
+var DeleteAttributeMappingRequest_certificateField = &sHYSJ
+var DeleteAttributeMappingRequest_specifiers = &sE771
+
+var DeleteAttributeMappingResponse = &shCwM
+var DeleteAttributeMappingResponse_profile = &s93t9
+
+var ScalarCrlRequest = &sdAkl
+var ScalarCrlRequest_crlId = &sjiQS
+
+var CrlDetailResponse = &sEbtz
+var CrlDetailResponse_crl = &sF8s4
+
+var ScalarProfileRequest = &sI5pz
+var ScalarProfileRequest_profileId = &sfZRf
+
+var ScalarTrustAnchorRequest = &s7pp3
+var ScalarTrustAnchorRequest_trustAnchorId = &sGa4o
+
+var ScalarSubjectRequest = &sjCN1
+var ScalarSubjectRequest_subjectId = &sfmMS
+
+var SubjectDetailResponse = &sovcQ
+var SubjectDetailResponse_subject = &sglNo
+
+var ImportCrlRequest = &sbgkU
+var ImportCrlRequest_name = &sLDTZ
+var ImportCrlRequest_crlData = &snTkk
+var ImportCrlRequest_enabled = &sjB6A
+var ImportCrlRequest_tags = &sprgH
+var ImportCrlRequest_trustAnchorArn = &sc9zN
+var ImportCrlRequest_aliasName = &s3yyU
+
+var ListRequest = &s4bZg
+var ListRequest_nextToken = &sci2e
+var ListRequest_pageSize = &sJvoI
+
+var ListCrlsResponse = &s6O2U
+var ListCrlsResponse_nextToken = &srNcz
+var ListCrlsResponse_crls = &swv53
+
+var ListProfilesResponse = &s3YKp
+var ListProfilesResponse_nextToken = &sJv66
+var ListProfilesResponse_profiles = &sOUZE
+
+var ListSubjectsResponse = &slT1F
+var ListSubjectsResponse_subjects = &sYABL
+var ListSubjectsResponse_nextToken = &ssTCm
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTrustAnchorsResponse = &sHO6y
+var ListTrustAnchorsResponse_nextToken = &sbERX
+var ListTrustAnchorsResponse_trustAnchors = &sJfFT
+
+var PutAttributeMappingRequest = &sba72
+var PutAttributeMappingRequest_profileId = &s0XVS
+var PutAttributeMappingRequest_certificateField = &sseMn
+var PutAttributeMappingRequest_mappingRules = &szx6M
+
+var PutAttributeMappingResponse = &s4Zyw
+var PutAttributeMappingResponse_profile = &scgIy
+
+var PutNotificationSettingsRequest = &sYolj
+var PutNotificationSettingsRequest_trustAnchorId = &sSRcM
+var PutNotificationSettingsRequest_notificationSettings = &sJRnj
+
+var PutNotificationSettingsResponse = &sNAph
+var PutNotificationSettingsResponse_trustAnchor = &s8ilx
+
+var ResetNotificationSettingsRequest = &sGO2q
+var ResetNotificationSettingsRequest_trustAnchorId = &s0Xok
+var ResetNotificationSettingsRequest_notificationSettingKeys = &sCf6F
+
+var ResetNotificationSettingsResponse = &sQQhU
+var ResetNotificationSettingsResponse_trustAnchor = &sF7NF
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateCrlRequest = &sPkdk
+var UpdateCrlRequest_crlId = &segpZ
+var UpdateCrlRequest_name = &sqQ2u
+var UpdateCrlRequest_crlData = &s4Zeq
+var UpdateCrlRequest_aliasName = &sPeJU
+
+var UpdateProfileRequest = &scXrn
+var UpdateProfileRequest_profileId = &sHxpo
+var UpdateProfileRequest_name = &s8KIc
+var UpdateProfileRequest_sessionPolicy = &stG0v
+var UpdateProfileRequest_roleArns = &s5TCM
+var UpdateProfileRequest_managedPolicyArns = &srnUm
+var UpdateProfileRequest_durationSeconds = &spUDh
+var UpdateProfileRequest_acceptRoleSessionName = &sdIdc
+var UpdateProfileRequest_aliasName = &s1VC4
+var UpdateProfileRequest_tipConfiguration = &s2gb0
+
+var UpdateTrustAnchorRequest = &srF8D
+var UpdateTrustAnchorRequest_trustAnchorId = &sdmF1
+var UpdateTrustAnchorRequest_name = &sDcYj
+var UpdateTrustAnchorRequest_source = &sXmI9
+var UpdateTrustAnchorRequest_crlDpRevocationEnabled = &sEUw3
+var UpdateTrustAnchorRequest_aliasName = &sIepq
+
+var RolesAnywhere = &smithy.ServiceSchema{Schema: &sqgkx, Version: "2018-05-10"}

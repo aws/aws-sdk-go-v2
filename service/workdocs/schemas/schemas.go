@@ -7,1568 +7,980 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAbortDocumentVersionUpload                                    smithy.SchemaExtensions
-	eActivateUser                                                  smithy.SchemaExtensions
-	eAddResourcePermissions                                        smithy.SchemaExtensions
-	eCreateComment                                                 smithy.SchemaExtensions
-	eCreateCustomMetadata                                          smithy.SchemaExtensions
-	eCreateFolder                                                  smithy.SchemaExtensions
-	eCreateLabels                                                  smithy.SchemaExtensions
-	eCreateNotificationSubscription                                smithy.SchemaExtensions
-	eCreateUser                                                    smithy.SchemaExtensions
-	eDeactivateUser                                                smithy.SchemaExtensions
-	eDeleteComment                                                 smithy.SchemaExtensions
-	eDeleteCustomMetadata                                          smithy.SchemaExtensions
-	eDeleteDocument                                                smithy.SchemaExtensions
-	eDeleteDocumentVersion                                         smithy.SchemaExtensions
-	eDeleteFolder                                                  smithy.SchemaExtensions
-	eDeleteFolderContents                                          smithy.SchemaExtensions
-	eDeleteLabels                                                  smithy.SchemaExtensions
-	eDeleteNotificationSubscription                                smithy.SchemaExtensions
-	eDeleteUser                                                    smithy.SchemaExtensions
-	eDescribeActivities                                            smithy.SchemaExtensions
-	eDescribeComments                                              smithy.SchemaExtensions
-	eDescribeDocumentVersions                                      smithy.SchemaExtensions
-	eDescribeFolderContents                                        smithy.SchemaExtensions
-	eDescribeGroups                                                smithy.SchemaExtensions
-	eDescribeNotificationSubscriptions                             smithy.SchemaExtensions
-	eDescribeResourcePermissions                                   smithy.SchemaExtensions
-	eDescribeRootFolders                                           smithy.SchemaExtensions
-	eDescribeUsers                                                 smithy.SchemaExtensions
-	eGetCurrentUser                                                smithy.SchemaExtensions
-	eGetDocument                                                   smithy.SchemaExtensions
-	eGetDocumentPath                                               smithy.SchemaExtensions
-	eGetDocumentVersion                                            smithy.SchemaExtensions
-	eGetFolder                                                     smithy.SchemaExtensions
-	eGetFolderPath                                                 smithy.SchemaExtensions
-	eGetResources                                                  smithy.SchemaExtensions
-	eInitiateDocumentVersionUpload                                 smithy.SchemaExtensions
-	eRemoveAllResourcePermissions                                  smithy.SchemaExtensions
-	eRemoveResourcePermission                                      smithy.SchemaExtensions
-	eRestoreDocumentVersions                                       smithy.SchemaExtensions
-	eSearchResources                                               smithy.SchemaExtensions
-	eUpdateDocument                                                smithy.SchemaExtensions
-	eUpdateDocumentVersion                                         smithy.SchemaExtensions
-	eUpdateFolder                                                  smithy.SchemaExtensions
-	eUpdateUser                                                    smithy.SchemaExtensions
-	e_AWSGorillaBoyService                                         smithy.SchemaExtensions
-	eActivity                                                      smithy.SchemaExtensions
-	eActivity_Type                                                 smithy.SchemaExtensions
-	eActivity_TimeStamp                                            smithy.SchemaExtensions
-	eActivity_IsIndirectActivity                                   smithy.SchemaExtensions
-	eActivity_OrganizationId                                       smithy.SchemaExtensions
-	eActivity_Initiator                                            smithy.SchemaExtensions
-	eActivity_Participants                                         smithy.SchemaExtensions
-	eActivity_ResourceMetadata                                     smithy.SchemaExtensions
-	eActivity_OriginalParent                                       smithy.SchemaExtensions
-	eActivity_CommentMetadata                                      smithy.SchemaExtensions
-	e_ActivityNamesFilterType                                      smithy.SchemaExtensions
-	eActivityType                                                  smithy.SchemaExtensions
-	eActivityType_DOCUMENT_CHECKED_IN                              smithy.SchemaExtensions
-	eActivityType_DOCUMENT_CHECKED_OUT                             smithy.SchemaExtensions
-	eActivityType_DOCUMENT_RENAMED                                 smithy.SchemaExtensions
-	eActivityType_DOCUMENT_VERSION_UPLOADED                        smithy.SchemaExtensions
-	eActivityType_DOCUMENT_VERSION_DELETED                         smithy.SchemaExtensions
-	eActivityType_DOCUMENT_VERSION_VIEWED                          smithy.SchemaExtensions
-	eActivityType_DOCUMENT_VERSION_DOWNLOADED                      smithy.SchemaExtensions
-	eActivityType_DOCUMENT_RECYCLED                                smithy.SchemaExtensions
-	eActivityType_DOCUMENT_RESTORED                                smithy.SchemaExtensions
-	eActivityType_DOCUMENT_REVERTED                                smithy.SchemaExtensions
-	eActivityType_DOCUMENT_SHARED                                  smithy.SchemaExtensions
-	eActivityType_DOCUMENT_UNSHARED                                smithy.SchemaExtensions
-	eActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED                smithy.SchemaExtensions
-	eActivityType_DOCUMENT_SHAREABLE_LINK_CREATED                  smithy.SchemaExtensions
-	eActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED                  smithy.SchemaExtensions
-	eActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED       smithy.SchemaExtensions
-	eActivityType_DOCUMENT_MOVED                                   smithy.SchemaExtensions
-	eActivityType_DOCUMENT_COMMENT_ADDED                           smithy.SchemaExtensions
-	eActivityType_DOCUMENT_COMMENT_DELETED                         smithy.SchemaExtensions
-	eActivityType_DOCUMENT_ANNOTATION_ADDED                        smithy.SchemaExtensions
-	eActivityType_DOCUMENT_ANNOTATION_DELETED                      smithy.SchemaExtensions
-	eActivityType_FOLDER_CREATED                                   smithy.SchemaExtensions
-	eActivityType_FOLDER_DELETED                                   smithy.SchemaExtensions
-	eActivityType_FOLDER_RENAMED                                   smithy.SchemaExtensions
-	eActivityType_FOLDER_RECYCLED                                  smithy.SchemaExtensions
-	eActivityType_FOLDER_RESTORED                                  smithy.SchemaExtensions
-	eActivityType_FOLDER_SHARED                                    smithy.SchemaExtensions
-	eActivityType_FOLDER_UNSHARED                                  smithy.SchemaExtensions
-	eActivityType_FOLDER_SHARE_PERMISSION_CHANGED                  smithy.SchemaExtensions
-	eActivityType_FOLDER_SHAREABLE_LINK_CREATED                    smithy.SchemaExtensions
-	eActivityType_FOLDER_SHAREABLE_LINK_REMOVED                    smithy.SchemaExtensions
-	eActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED         smithy.SchemaExtensions
-	eActivityType_FOLDER_MOVED                                     smithy.SchemaExtensions
-	e_AdditionalResponseFieldsList                                 smithy.SchemaExtensions
-	e_AdditionalResponseFieldsList_member                          smithy.SchemaExtensions
-	eAdditionalResponseFieldType                                   smithy.SchemaExtensions
-	eAdditionalResponseFieldType_WEBURL                            smithy.SchemaExtensions
-	e_AuthenticationHeaderType                                     smithy.SchemaExtensions
-	eBooleanEnumType                                               smithy.SchemaExtensions
-	eBooleanEnumType_TRUE                                          smithy.SchemaExtensions
-	eBooleanEnumType_FALSE                                         smithy.SchemaExtensions
-	e_BooleanType                                                  smithy.SchemaExtensions
-	eComment                                                       smithy.SchemaExtensions
-	eComment_CommentId                                             smithy.SchemaExtensions
-	eComment_ParentId                                              smithy.SchemaExtensions
-	eComment_ThreadId                                              smithy.SchemaExtensions
-	eComment_Text                                                  smithy.SchemaExtensions
-	eComment_Contributor                                           smithy.SchemaExtensions
-	eComment_CreatedTimestamp                                      smithy.SchemaExtensions
-	eComment_Status                                                smithy.SchemaExtensions
-	eComment_Visibility                                            smithy.SchemaExtensions
-	eComment_RecipientId                                           smithy.SchemaExtensions
-	e_CommentIdType                                                smithy.SchemaExtensions
-	e_CommentList                                                  smithy.SchemaExtensions
-	e_CommentList_member                                           smithy.SchemaExtensions
-	eCommentMetadata                                               smithy.SchemaExtensions
-	eCommentMetadata_CommentId                                     smithy.SchemaExtensions
-	eCommentMetadata_Contributor                                   smithy.SchemaExtensions
-	eCommentMetadata_CreatedTimestamp                              smithy.SchemaExtensions
-	eCommentMetadata_CommentStatus                                 smithy.SchemaExtensions
-	eCommentMetadata_RecipientId                                   smithy.SchemaExtensions
-	eCommentMetadata_ContributorId                                 smithy.SchemaExtensions
-	eCommentStatusType                                             smithy.SchemaExtensions
-	eCommentStatusType_DRAFT                                       smithy.SchemaExtensions
-	eCommentStatusType_PUBLISHED                                   smithy.SchemaExtensions
-	eCommentStatusType_DELETED                                     smithy.SchemaExtensions
-	e_CommentTextType                                              smithy.SchemaExtensions
-	eCommentVisibilityType                                         smithy.SchemaExtensions
-	eCommentVisibilityType_PUBLIC                                  smithy.SchemaExtensions
-	eCommentVisibilityType_PRIVATE                                 smithy.SchemaExtensions
-	eConcurrentModificationException                               smithy.SchemaExtensions
-	eConcurrentModificationException_Message                       smithy.SchemaExtensions
-	eConflictingOperationException                                 smithy.SchemaExtensions
-	eConflictingOperationException_Message                         smithy.SchemaExtensions
-	eContentCategoryType                                           smithy.SchemaExtensions
-	eContentCategoryType_IMAGE                                     smithy.SchemaExtensions
-	eContentCategoryType_DOCUMENT                                  smithy.SchemaExtensions
-	eContentCategoryType_PDF                                       smithy.SchemaExtensions
-	eContentCategoryType_SPREADSHEET                               smithy.SchemaExtensions
-	eContentCategoryType_PRESENTATION                              smithy.SchemaExtensions
-	eContentCategoryType_AUDIO                                     smithy.SchemaExtensions
-	eContentCategoryType_VIDEO                                     smithy.SchemaExtensions
-	eContentCategoryType_SOURCE_CODE                               smithy.SchemaExtensions
-	eContentCategoryType_OTHER                                     smithy.SchemaExtensions
-	e_CustomMetadataKeyList                                        smithy.SchemaExtensions
-	e_CustomMetadataKeyList_member                                 smithy.SchemaExtensions
-	e_CustomMetadataKeyType                                        smithy.SchemaExtensions
-	eCustomMetadataLimitExceededException                          smithy.SchemaExtensions
-	eCustomMetadataLimitExceededException_Message                  smithy.SchemaExtensions
-	e_CustomMetadataMap                                            smithy.SchemaExtensions
-	e_CustomMetadataMap_key                                        smithy.SchemaExtensions
-	e_CustomMetadataMap_value                                      smithy.SchemaExtensions
-	e_CustomMetadataValueType                                      smithy.SchemaExtensions
-	eDateRangeType                                                 smithy.SchemaExtensions
-	eDateRangeType_StartValue                                      smithy.SchemaExtensions
-	eDateRangeType_EndValue                                        smithy.SchemaExtensions
-	eDeactivatingLastSystemUserException                           smithy.SchemaExtensions
-	eDeactivatingLastSystemUserException_Message                   smithy.SchemaExtensions
-	eDeactivatingLastSystemUserException_Code                      smithy.SchemaExtensions
-	e_DocumentContentType                                          smithy.SchemaExtensions
-	eDocumentLockedForCommentsException                            smithy.SchemaExtensions
-	eDocumentLockedForCommentsException_Message                    smithy.SchemaExtensions
-	eDocumentMetadata                                              smithy.SchemaExtensions
-	eDocumentMetadata_Id                                           smithy.SchemaExtensions
-	eDocumentMetadata_CreatorId                                    smithy.SchemaExtensions
-	eDocumentMetadata_ParentFolderId                               smithy.SchemaExtensions
-	eDocumentMetadata_CreatedTimestamp                             smithy.SchemaExtensions
-	eDocumentMetadata_ModifiedTimestamp                            smithy.SchemaExtensions
-	eDocumentMetadata_LatestVersionMetadata                        smithy.SchemaExtensions
-	eDocumentMetadata_ResourceState                                smithy.SchemaExtensions
-	eDocumentMetadata_Labels                                       smithy.SchemaExtensions
-	e_DocumentMetadataList                                         smithy.SchemaExtensions
-	e_DocumentMetadataList_member                                  smithy.SchemaExtensions
-	eDocumentSourceType                                            smithy.SchemaExtensions
-	eDocumentSourceType_ORIGINAL                                   smithy.SchemaExtensions
-	eDocumentSourceType_WITH_COMMENTS                              smithy.SchemaExtensions
-	e_DocumentSourceUrlMap                                         smithy.SchemaExtensions
-	e_DocumentSourceUrlMap_key                                     smithy.SchemaExtensions
-	e_DocumentSourceUrlMap_value                                   smithy.SchemaExtensions
-	eDocumentStatusType                                            smithy.SchemaExtensions
-	eDocumentStatusType_INITIALIZED                                smithy.SchemaExtensions
-	eDocumentStatusType_ACTIVE                                     smithy.SchemaExtensions
-	eDocumentThumbnailType                                         smithy.SchemaExtensions
-	eDocumentThumbnailType_SMALL                                   smithy.SchemaExtensions
-	eDocumentThumbnailType_SMALL_HQ                                smithy.SchemaExtensions
-	eDocumentThumbnailType_LARGE                                   smithy.SchemaExtensions
-	e_DocumentThumbnailUrlMap                                      smithy.SchemaExtensions
-	e_DocumentThumbnailUrlMap_key                                  smithy.SchemaExtensions
-	e_DocumentThumbnailUrlMap_value                                smithy.SchemaExtensions
-	e_DocumentVersionIdType                                        smithy.SchemaExtensions
-	eDocumentVersionMetadata                                       smithy.SchemaExtensions
-	eDocumentVersionMetadata_Id                                    smithy.SchemaExtensions
-	eDocumentVersionMetadata_Name                                  smithy.SchemaExtensions
-	eDocumentVersionMetadata_ContentType                           smithy.SchemaExtensions
-	eDocumentVersionMetadata_Size                                  smithy.SchemaExtensions
-	eDocumentVersionMetadata_Signature                             smithy.SchemaExtensions
-	eDocumentVersionMetadata_Status                                smithy.SchemaExtensions
-	eDocumentVersionMetadata_CreatedTimestamp                      smithy.SchemaExtensions
-	eDocumentVersionMetadata_ModifiedTimestamp                     smithy.SchemaExtensions
-	eDocumentVersionMetadata_ContentCreatedTimestamp               smithy.SchemaExtensions
-	eDocumentVersionMetadata_ContentModifiedTimestamp              smithy.SchemaExtensions
-	eDocumentVersionMetadata_CreatorId                             smithy.SchemaExtensions
-	eDocumentVersionMetadata_Thumbnail                             smithy.SchemaExtensions
-	eDocumentVersionMetadata_Source                                smithy.SchemaExtensions
-	e_DocumentVersionMetadataList                                  smithy.SchemaExtensions
-	e_DocumentVersionMetadataList_member                           smithy.SchemaExtensions
-	eDocumentVersionStatus                                         smithy.SchemaExtensions
-	eDocumentVersionStatus_ACTIVE                                  smithy.SchemaExtensions
-	eDraftUploadOutOfSyncException                                 smithy.SchemaExtensions
-	eDraftUploadOutOfSyncException_Message                         smithy.SchemaExtensions
-	e_EmailAddressType                                             smithy.SchemaExtensions
-	eEntityAlreadyExistsException                                  smithy.SchemaExtensions
-	eEntityAlreadyExistsException_Message                          smithy.SchemaExtensions
-	e_EntityIdList                                                 smithy.SchemaExtensions
-	e_EntityIdList_member                                          smithy.SchemaExtensions
-	eEntityNotExistsException                                      smithy.SchemaExtensions
-	eEntityNotExistsException_Message                              smithy.SchemaExtensions
-	eEntityNotExistsException_EntityIds                            smithy.SchemaExtensions
-	e_ErrorMessageType                                             smithy.SchemaExtensions
-	e_ExceptionCodeType                                            smithy.SchemaExtensions
-	eFailedDependencyException                                     smithy.SchemaExtensions
-	eFailedDependencyException_Message                             smithy.SchemaExtensions
-	e_FieldNamesType                                               smithy.SchemaExtensions
-	eFilters                                                       smithy.SchemaExtensions
-	eFilters_TextLocales                                           smithy.SchemaExtensions
-	eFilters_ContentCategories                                     smithy.SchemaExtensions
-	eFilters_ResourceTypes                                         smithy.SchemaExtensions
-	eFilters_Labels                                                smithy.SchemaExtensions
-	eFilters_Principals                                            smithy.SchemaExtensions
-	eFilters_AncestorIds                                           smithy.SchemaExtensions
-	eFilters_SearchCollectionTypes                                 smithy.SchemaExtensions
-	eFilters_SizeRange                                             smithy.SchemaExtensions
-	eFilters_CreatedRange                                          smithy.SchemaExtensions
-	eFilters_ModifiedRange                                         smithy.SchemaExtensions
-	eFolderContentType                                             smithy.SchemaExtensions
-	eFolderContentType_ALL                                         smithy.SchemaExtensions
-	eFolderContentType_DOCUMENT                                    smithy.SchemaExtensions
-	eFolderContentType_FOLDER                                      smithy.SchemaExtensions
-	eFolderMetadata                                                smithy.SchemaExtensions
-	eFolderMetadata_Id                                             smithy.SchemaExtensions
-	eFolderMetadata_Name                                           smithy.SchemaExtensions
-	eFolderMetadata_CreatorId                                      smithy.SchemaExtensions
-	eFolderMetadata_ParentFolderId                                 smithy.SchemaExtensions
-	eFolderMetadata_CreatedTimestamp                               smithy.SchemaExtensions
-	eFolderMetadata_ModifiedTimestamp                              smithy.SchemaExtensions
-	eFolderMetadata_ResourceState                                  smithy.SchemaExtensions
-	eFolderMetadata_Signature                                      smithy.SchemaExtensions
-	eFolderMetadata_Labels                                         smithy.SchemaExtensions
-	eFolderMetadata_Size                                           smithy.SchemaExtensions
-	eFolderMetadata_LatestVersionSize                              smithy.SchemaExtensions
-	e_FolderMetadataList                                           smithy.SchemaExtensions
-	e_FolderMetadataList_member                                    smithy.SchemaExtensions
-	eGroupMetadata                                                 smithy.SchemaExtensions
-	eGroupMetadata_Id                                              smithy.SchemaExtensions
-	eGroupMetadata_Name                                            smithy.SchemaExtensions
-	e_GroupMetadataList                                            smithy.SchemaExtensions
-	e_GroupMetadataList_member                                     smithy.SchemaExtensions
-	e_GroupNameType                                                smithy.SchemaExtensions
-	e_HashType                                                     smithy.SchemaExtensions
-	e_HeaderNameType                                               smithy.SchemaExtensions
-	e_HeaderValueType                                              smithy.SchemaExtensions
-	e_IdType                                                       smithy.SchemaExtensions
-	eIllegalUserStateException                                     smithy.SchemaExtensions
-	eIllegalUserStateException_Message                             smithy.SchemaExtensions
-	eInvalidArgumentException                                      smithy.SchemaExtensions
-	eInvalidArgumentException_Message                              smithy.SchemaExtensions
-	eInvalidCommentOperationException                              smithy.SchemaExtensions
-	eInvalidCommentOperationException_Message                      smithy.SchemaExtensions
-	eInvalidOperationException                                     smithy.SchemaExtensions
-	eInvalidOperationException_Message                             smithy.SchemaExtensions
-	eInvalidPasswordException                                      smithy.SchemaExtensions
-	eInvalidPasswordException_Message                              smithy.SchemaExtensions
-	eLanguageCodeType                                              smithy.SchemaExtensions
-	eLanguageCodeType_AR                                           smithy.SchemaExtensions
-	eLanguageCodeType_BG                                           smithy.SchemaExtensions
-	eLanguageCodeType_BN                                           smithy.SchemaExtensions
-	eLanguageCodeType_DA                                           smithy.SchemaExtensions
-	eLanguageCodeType_DE                                           smithy.SchemaExtensions
-	eLanguageCodeType_CS                                           smithy.SchemaExtensions
-	eLanguageCodeType_EL                                           smithy.SchemaExtensions
-	eLanguageCodeType_EN                                           smithy.SchemaExtensions
-	eLanguageCodeType_ES                                           smithy.SchemaExtensions
-	eLanguageCodeType_FA                                           smithy.SchemaExtensions
-	eLanguageCodeType_FI                                           smithy.SchemaExtensions
-	eLanguageCodeType_FR                                           smithy.SchemaExtensions
-	eLanguageCodeType_HI                                           smithy.SchemaExtensions
-	eLanguageCodeType_HU                                           smithy.SchemaExtensions
-	eLanguageCodeType_ID                                           smithy.SchemaExtensions
-	eLanguageCodeType_IT                                           smithy.SchemaExtensions
-	eLanguageCodeType_JA                                           smithy.SchemaExtensions
-	eLanguageCodeType_KO                                           smithy.SchemaExtensions
-	eLanguageCodeType_LT                                           smithy.SchemaExtensions
-	eLanguageCodeType_LV                                           smithy.SchemaExtensions
-	eLanguageCodeType_NL                                           smithy.SchemaExtensions
-	eLanguageCodeType_NO                                           smithy.SchemaExtensions
-	eLanguageCodeType_PT                                           smithy.SchemaExtensions
-	eLanguageCodeType_RO                                           smithy.SchemaExtensions
-	eLanguageCodeType_RU                                           smithy.SchemaExtensions
-	eLanguageCodeType_SV                                           smithy.SchemaExtensions
-	eLanguageCodeType_SW                                           smithy.SchemaExtensions
-	eLanguageCodeType_TH                                           smithy.SchemaExtensions
-	eLanguageCodeType_TR                                           smithy.SchemaExtensions
-	eLanguageCodeType_ZH                                           smithy.SchemaExtensions
-	eLanguageCodeType_DEFAULT                                      smithy.SchemaExtensions
-	eLimitExceededException                                        smithy.SchemaExtensions
-	eLimitExceededException_Message                                smithy.SchemaExtensions
-	e_LimitType                                                    smithy.SchemaExtensions
-	eLocaleType                                                    smithy.SchemaExtensions
-	eLocaleType_EN                                                 smithy.SchemaExtensions
-	eLocaleType_FR                                                 smithy.SchemaExtensions
-	eLocaleType_KO                                                 smithy.SchemaExtensions
-	eLocaleType_DE                                                 smithy.SchemaExtensions
-	eLocaleType_ES                                                 smithy.SchemaExtensions
-	eLocaleType_JA                                                 smithy.SchemaExtensions
-	eLocaleType_RU                                                 smithy.SchemaExtensions
-	eLocaleType_ZH_CN                                              smithy.SchemaExtensions
-	eLocaleType_ZH_TW                                              smithy.SchemaExtensions
-	eLocaleType_PT_BR                                              smithy.SchemaExtensions
-	eLocaleType_DEFAULT                                            smithy.SchemaExtensions
-	eLongRangeType                                                 smithy.SchemaExtensions
-	eLongRangeType_StartValue                                      smithy.SchemaExtensions
-	eLongRangeType_EndValue                                        smithy.SchemaExtensions
-	e_LongType                                                     smithy.SchemaExtensions
-	e_MarkerType                                                   smithy.SchemaExtensions
-	e_MessageType                                                  smithy.SchemaExtensions
-	e_NextMarkerType                                               smithy.SchemaExtensions
-	eNotificationOptions                                           smithy.SchemaExtensions
-	eNotificationOptions_SendEmail                                 smithy.SchemaExtensions
-	eNotificationOptions_EmailMessage                              smithy.SchemaExtensions
-	eOrderByFieldType                                              smithy.SchemaExtensions
-	eOrderByFieldType_RELEVANCE                                    smithy.SchemaExtensions
-	eOrderByFieldType_NAME                                         smithy.SchemaExtensions
-	eOrderByFieldType_SIZE                                         smithy.SchemaExtensions
-	eOrderByFieldType_CREATED_TIMESTAMP                            smithy.SchemaExtensions
-	eOrderByFieldType_MODIFIED_TIMESTAMP                           smithy.SchemaExtensions
-	eOrderType                                                     smithy.SchemaExtensions
-	eOrderType_ASCENDING                                           smithy.SchemaExtensions
-	eOrderType_DESCENDING                                          smithy.SchemaExtensions
-	e_OrganizationUserList                                         smithy.SchemaExtensions
-	e_OrganizationUserList_member                                  smithy.SchemaExtensions
-	e_PageMarkerType                                               smithy.SchemaExtensions
-	eParticipants                                                  smithy.SchemaExtensions
-	eParticipants_Users                                            smithy.SchemaExtensions
-	eParticipants_Groups                                           smithy.SchemaExtensions
-	e_PasswordType                                                 smithy.SchemaExtensions
-	ePermissionInfo                                                smithy.SchemaExtensions
-	ePermissionInfo_Role                                           smithy.SchemaExtensions
-	ePermissionInfo_Type                                           smithy.SchemaExtensions
-	e_PermissionInfoList                                           smithy.SchemaExtensions
-	e_PermissionInfoList_member                                    smithy.SchemaExtensions
-	e_PositiveIntegerType                                          smithy.SchemaExtensions
-	e_PositiveSizeType                                             smithy.SchemaExtensions
-	ePrincipal                                                     smithy.SchemaExtensions
-	ePrincipal_Id                                                  smithy.SchemaExtensions
-	ePrincipal_Type                                                smithy.SchemaExtensions
-	ePrincipal_Roles                                               smithy.SchemaExtensions
-	e_PrincipalList                                                smithy.SchemaExtensions
-	e_PrincipalList_member                                         smithy.SchemaExtensions
-	ePrincipalRoleType                                             smithy.SchemaExtensions
-	ePrincipalRoleType_VIEWER                                      smithy.SchemaExtensions
-	ePrincipalRoleType_CONTRIBUTOR                                 smithy.SchemaExtensions
-	ePrincipalRoleType_OWNER                                       smithy.SchemaExtensions
-	ePrincipalRoleType_COOWNER                                     smithy.SchemaExtensions
-	ePrincipalType                                                 smithy.SchemaExtensions
-	ePrincipalType_USER                                            smithy.SchemaExtensions
-	ePrincipalType_GROUP                                           smithy.SchemaExtensions
-	ePrincipalType_INVITE                                          smithy.SchemaExtensions
-	ePrincipalType_ANONYMOUS                                       smithy.SchemaExtensions
-	ePrincipalType_ORGANIZATION                                    smithy.SchemaExtensions
-	eProhibitedStateException                                      smithy.SchemaExtensions
-	eProhibitedStateException_Message                              smithy.SchemaExtensions
-	eRequestedEntityTooLargeException                              smithy.SchemaExtensions
-	eRequestedEntityTooLargeException_Message                      smithy.SchemaExtensions
-	eResourceAlreadyCheckedOutException                            smithy.SchemaExtensions
-	eResourceAlreadyCheckedOutException_Message                    smithy.SchemaExtensions
-	eResourceCollectionType                                        smithy.SchemaExtensions
-	eResourceCollectionType_SHARED_WITH_ME                         smithy.SchemaExtensions
-	e_ResourceIdType                                               smithy.SchemaExtensions
-	eResourceMetadata                                              smithy.SchemaExtensions
-	eResourceMetadata_Type                                         smithy.SchemaExtensions
-	eResourceMetadata_Name                                         smithy.SchemaExtensions
-	eResourceMetadata_OriginalName                                 smithy.SchemaExtensions
-	eResourceMetadata_Id                                           smithy.SchemaExtensions
-	eResourceMetadata_VersionId                                    smithy.SchemaExtensions
-	eResourceMetadata_Owner                                        smithy.SchemaExtensions
-	eResourceMetadata_ParentId                                     smithy.SchemaExtensions
-	e_ResourceNameType                                             smithy.SchemaExtensions
-	eResourcePath                                                  smithy.SchemaExtensions
-	eResourcePath_Components                                       smithy.SchemaExtensions
-	eResourcePathComponent                                         smithy.SchemaExtensions
-	eResourcePathComponent_Id                                      smithy.SchemaExtensions
-	eResourcePathComponent_Name                                    smithy.SchemaExtensions
-	e_ResourcePathComponentList                                    smithy.SchemaExtensions
-	e_ResourcePathComponentList_member                             smithy.SchemaExtensions
-	eResourceSortType                                              smithy.SchemaExtensions
-	eResourceSortType_DATE                                         smithy.SchemaExtensions
-	eResourceSortType_NAME                                         smithy.SchemaExtensions
-	eResourceStateType                                             smithy.SchemaExtensions
-	eResourceStateType_ACTIVE                                      smithy.SchemaExtensions
-	eResourceStateType_RESTORING                                   smithy.SchemaExtensions
-	eResourceStateType_RECYCLING                                   smithy.SchemaExtensions
-	eResourceStateType_RECYCLED                                    smithy.SchemaExtensions
-	eResourceType                                                  smithy.SchemaExtensions
-	eResourceType_FOLDER                                           smithy.SchemaExtensions
-	eResourceType_DOCUMENT                                         smithy.SchemaExtensions
-	eResponseItem                                                  smithy.SchemaExtensions
-	eResponseItem_ResourceType                                     smithy.SchemaExtensions
-	eResponseItem_WebUrl                                           smithy.SchemaExtensions
-	eResponseItem_DocumentMetadata                                 smithy.SchemaExtensions
-	eResponseItem_FolderMetadata                                   smithy.SchemaExtensions
-	eResponseItem_CommentMetadata                                  smithy.SchemaExtensions
-	eResponseItem_DocumentVersionMetadata                          smithy.SchemaExtensions
-	e_ResponseItemsList                                            smithy.SchemaExtensions
-	e_ResponseItemsList_member                                     smithy.SchemaExtensions
-	eResponseItemType                                              smithy.SchemaExtensions
-	eResponseItemType_DOCUMENT                                     smithy.SchemaExtensions
-	eResponseItemType_FOLDER                                       smithy.SchemaExtensions
-	eResponseItemType_COMMENT                                      smithy.SchemaExtensions
-	eResponseItemType_DOCUMENT_VERSION                             smithy.SchemaExtensions
-	e_ResponseItemWebUrl                                           smithy.SchemaExtensions
-	eRolePermissionType                                            smithy.SchemaExtensions
-	eRolePermissionType_DIRECT                                     smithy.SchemaExtensions
-	eRolePermissionType_INHERITED                                  smithy.SchemaExtensions
-	eRoleType                                                      smithy.SchemaExtensions
-	eRoleType_VIEWER                                               smithy.SchemaExtensions
-	eRoleType_CONTRIBUTOR                                          smithy.SchemaExtensions
-	eRoleType_OWNER                                                smithy.SchemaExtensions
-	eRoleType_COOWNER                                              smithy.SchemaExtensions
-	e_SearchAncestorId                                             smithy.SchemaExtensions
-	e_SearchAncestorIdList                                         smithy.SchemaExtensions
-	e_SearchAncestorIdList_member                                  smithy.SchemaExtensions
-	eSearchCollectionType                                          smithy.SchemaExtensions
-	eSearchCollectionType_OWNED                                    smithy.SchemaExtensions
-	eSearchCollectionType_SHARED_WITH_ME                           smithy.SchemaExtensions
-	e_SearchCollectionTypeList                                     smithy.SchemaExtensions
-	e_SearchCollectionTypeList_member                              smithy.SchemaExtensions
-	e_SearchContentCategoryTypeList                                smithy.SchemaExtensions
-	e_SearchContentCategoryTypeList_member                         smithy.SchemaExtensions
-	e_SearchLabel                                                  smithy.SchemaExtensions
-	e_SearchLabelList                                              smithy.SchemaExtensions
-	e_SearchLabelList_member                                       smithy.SchemaExtensions
-	e_SearchMarkerType                                             smithy.SchemaExtensions
-	e_SearchPrincipalRoleList                                      smithy.SchemaExtensions
-	e_SearchPrincipalRoleList_member                               smithy.SchemaExtensions
-	eSearchPrincipalType                                           smithy.SchemaExtensions
-	eSearchPrincipalType_Id                                        smithy.SchemaExtensions
-	eSearchPrincipalType_Roles                                     smithy.SchemaExtensions
-	e_SearchPrincipalTypeList                                      smithy.SchemaExtensions
-	e_SearchPrincipalTypeList_member                               smithy.SchemaExtensions
-	eSearchQueryScopeType                                          smithy.SchemaExtensions
-	eSearchQueryScopeType_NAME                                     smithy.SchemaExtensions
-	eSearchQueryScopeType_CONTENT                                  smithy.SchemaExtensions
-	e_SearchQueryScopeTypeList                                     smithy.SchemaExtensions
-	e_SearchQueryScopeTypeList_member                              smithy.SchemaExtensions
-	e_SearchQueryType                                              smithy.SchemaExtensions
-	eSearchResourceType                                            smithy.SchemaExtensions
-	eSearchResourceType_FOLDER                                     smithy.SchemaExtensions
-	eSearchResourceType_DOCUMENT                                   smithy.SchemaExtensions
-	eSearchResourceType_COMMENT                                    smithy.SchemaExtensions
-	eSearchResourceType_DOCUMENT_VERSION                           smithy.SchemaExtensions
-	e_SearchResourceTypeList                                       smithy.SchemaExtensions
-	e_SearchResourceTypeList_member                                smithy.SchemaExtensions
-	e_SearchResultsLimitType                                       smithy.SchemaExtensions
-	e_SearchResultSortList                                         smithy.SchemaExtensions
-	e_SearchResultSortList_member                                  smithy.SchemaExtensions
-	eSearchSortResult                                              smithy.SchemaExtensions
-	eSearchSortResult_Field                                        smithy.SchemaExtensions
-	eSearchSortResult_Order                                        smithy.SchemaExtensions
-	eServiceUnavailableException                                   smithy.SchemaExtensions
-	eServiceUnavailableException_Message                           smithy.SchemaExtensions
-	e_SharedLabel                                                  smithy.SchemaExtensions
-	e_SharedLabels                                                 smithy.SchemaExtensions
-	e_SharedLabels_member                                          smithy.SchemaExtensions
-	eSharePrincipal                                                smithy.SchemaExtensions
-	eSharePrincipal_Id                                             smithy.SchemaExtensions
-	eSharePrincipal_Type                                           smithy.SchemaExtensions
-	eSharePrincipal_Role                                           smithy.SchemaExtensions
-	e_SharePrincipalList                                           smithy.SchemaExtensions
-	e_SharePrincipalList_member                                    smithy.SchemaExtensions
-	eShareResult                                                   smithy.SchemaExtensions
-	eShareResult_PrincipalId                                       smithy.SchemaExtensions
-	eShareResult_InviteePrincipalId                                smithy.SchemaExtensions
-	eShareResult_Role                                              smithy.SchemaExtensions
-	eShareResult_Status                                            smithy.SchemaExtensions
-	eShareResult_ShareId                                           smithy.SchemaExtensions
-	eShareResult_StatusMessage                                     smithy.SchemaExtensions
-	e_ShareResultsList                                             smithy.SchemaExtensions
-	e_ShareResultsList_member                                      smithy.SchemaExtensions
-	eShareStatusType                                               smithy.SchemaExtensions
-	eShareStatusType_SUCCESS                                       smithy.SchemaExtensions
-	eShareStatusType_FAILURE                                       smithy.SchemaExtensions
-	e_SignedHeaderMap                                              smithy.SchemaExtensions
-	e_SignedHeaderMap_key                                          smithy.SchemaExtensions
-	e_SignedHeaderMap_value                                        smithy.SchemaExtensions
-	e_SizeType                                                     smithy.SchemaExtensions
-	eSortOrder                                                     smithy.SchemaExtensions
-	eSortOrder_ASC                                                 smithy.SchemaExtensions
-	eSortOrder_DESC                                                smithy.SchemaExtensions
-	eStorageLimitExceededException                                 smithy.SchemaExtensions
-	eStorageLimitExceededException_Message                         smithy.SchemaExtensions
-	eStorageLimitWillExceedException                               smithy.SchemaExtensions
-	eStorageLimitWillExceedException_Message                       smithy.SchemaExtensions
-	eStorageRuleType                                               smithy.SchemaExtensions
-	eStorageRuleType_StorageAllocatedInBytes                       smithy.SchemaExtensions
-	eStorageRuleType_StorageType                                   smithy.SchemaExtensions
-	eStorageType                                                   smithy.SchemaExtensions
-	eStorageType_UNLIMITED                                         smithy.SchemaExtensions
-	eStorageType_QUOTA                                             smithy.SchemaExtensions
-	eSubscription                                                  smithy.SchemaExtensions
-	eSubscription_SubscriptionId                                   smithy.SchemaExtensions
-	eSubscription_EndPoint                                         smithy.SchemaExtensions
-	eSubscription_Protocol                                         smithy.SchemaExtensions
-	e_SubscriptionEndPointType                                     smithy.SchemaExtensions
-	e_SubscriptionList                                             smithy.SchemaExtensions
-	e_SubscriptionList_member                                      smithy.SchemaExtensions
-	eSubscriptionProtocolType                                      smithy.SchemaExtensions
-	eSubscriptionProtocolType_HTTPS                                smithy.SchemaExtensions
-	eSubscriptionProtocolType_SQS                                  smithy.SchemaExtensions
-	eSubscriptionType                                              smithy.SchemaExtensions
-	eSubscriptionType_ALL                                          smithy.SchemaExtensions
-	e_TextLocaleTypeList                                           smithy.SchemaExtensions
-	e_TextLocaleTypeList_member                                    smithy.SchemaExtensions
-	e_TimestampType                                                smithy.SchemaExtensions
-	e_TimeZoneIdType                                               smithy.SchemaExtensions
-	eTooManyLabelsException                                        smithy.SchemaExtensions
-	eTooManyLabelsException_Message                                smithy.SchemaExtensions
-	eTooManySubscriptionsException                                 smithy.SchemaExtensions
-	eTooManySubscriptionsException_Message                         smithy.SchemaExtensions
-	eUnauthorizedOperationException                                smithy.SchemaExtensions
-	eUnauthorizedOperationException_Message                        smithy.SchemaExtensions
-	eUnauthorizedOperationException_Code                           smithy.SchemaExtensions
-	eUnauthorizedResourceAccessException                           smithy.SchemaExtensions
-	eUnauthorizedResourceAccessException_Message                   smithy.SchemaExtensions
-	eUploadMetadata                                                smithy.SchemaExtensions
-	eUploadMetadata_UploadUrl                                      smithy.SchemaExtensions
-	eUploadMetadata_SignedHeaders                                  smithy.SchemaExtensions
-	e_UrlType                                                      smithy.SchemaExtensions
-	eUser                                                          smithy.SchemaExtensions
-	eUser_Id                                                       smithy.SchemaExtensions
-	eUser_Username                                                 smithy.SchemaExtensions
-	eUser_EmailAddress                                             smithy.SchemaExtensions
-	eUser_GivenName                                                smithy.SchemaExtensions
-	eUser_Surname                                                  smithy.SchemaExtensions
-	eUser_OrganizationId                                           smithy.SchemaExtensions
-	eUser_RootFolderId                                             smithy.SchemaExtensions
-	eUser_RecycleBinFolderId                                       smithy.SchemaExtensions
-	eUser_Status                                                   smithy.SchemaExtensions
-	eUser_Type                                                     smithy.SchemaExtensions
-	eUser_CreatedTimestamp                                         smithy.SchemaExtensions
-	eUser_ModifiedTimestamp                                        smithy.SchemaExtensions
-	eUser_TimeZoneId                                               smithy.SchemaExtensions
-	eUser_Locale                                                   smithy.SchemaExtensions
-	eUser_Storage                                                  smithy.SchemaExtensions
-	e_UserActivities                                               smithy.SchemaExtensions
-	e_UserActivities_member                                        smithy.SchemaExtensions
-	e_UserAttributeValueType                                       smithy.SchemaExtensions
-	eUserFilterType                                                smithy.SchemaExtensions
-	eUserFilterType_ALL                                            smithy.SchemaExtensions
-	eUserFilterType_ACTIVE_PENDING                                 smithy.SchemaExtensions
-	e_UserIdsType                                                  smithy.SchemaExtensions
-	eUserMetadata                                                  smithy.SchemaExtensions
-	eUserMetadata_Id                                               smithy.SchemaExtensions
-	eUserMetadata_Username                                         smithy.SchemaExtensions
-	eUserMetadata_GivenName                                        smithy.SchemaExtensions
-	eUserMetadata_Surname                                          smithy.SchemaExtensions
-	eUserMetadata_EmailAddress                                     smithy.SchemaExtensions
-	e_UserMetadataList                                             smithy.SchemaExtensions
-	e_UserMetadataList_member                                      smithy.SchemaExtensions
-	e_UsernameType                                                 smithy.SchemaExtensions
-	eUserSortType                                                  smithy.SchemaExtensions
-	eUserSortType_USER_NAME                                        smithy.SchemaExtensions
-	eUserSortType_FULL_NAME                                        smithy.SchemaExtensions
-	eUserSortType_STORAGE_LIMIT                                    smithy.SchemaExtensions
-	eUserSortType_USER_STATUS                                      smithy.SchemaExtensions
-	eUserSortType_STORAGE_USED                                     smithy.SchemaExtensions
-	eUserStatusType                                                smithy.SchemaExtensions
-	eUserStatusType_ACTIVE                                         smithy.SchemaExtensions
-	eUserStatusType_INACTIVE                                       smithy.SchemaExtensions
-	eUserStatusType_PENDING                                        smithy.SchemaExtensions
-	eUserStorageMetadata                                           smithy.SchemaExtensions
-	eUserStorageMetadata_StorageUtilizedInBytes                    smithy.SchemaExtensions
-	eUserStorageMetadata_StorageRule                               smithy.SchemaExtensions
-	eUserType                                                      smithy.SchemaExtensions
-	eUserType_USER                                                 smithy.SchemaExtensions
-	eUserType_ADMIN                                                smithy.SchemaExtensions
-	eUserType_POWERUSER                                            smithy.SchemaExtensions
-	eUserType_MINIMALUSER                                          smithy.SchemaExtensions
-	eUserType_WORKSPACESUSER                                       smithy.SchemaExtensions
-	eAbortDocumentVersionUploadRequest                             smithy.SchemaExtensions
-	eAbortDocumentVersionUploadRequest_AuthenticationToken         smithy.SchemaExtensions
-	eAbortDocumentVersionUploadRequest_DocumentId                  smithy.SchemaExtensions
-	eAbortDocumentVersionUploadRequest_VersionId                   smithy.SchemaExtensions
-	eActivateUserRequest                                           smithy.SchemaExtensions
-	eActivateUserRequest_UserId                                    smithy.SchemaExtensions
-	eActivateUserRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eActivateUserResponse                                          smithy.SchemaExtensions
-	eActivateUserResponse_User                                     smithy.SchemaExtensions
-	eAddResourcePermissionsRequest                                 smithy.SchemaExtensions
-	eAddResourcePermissionsRequest_AuthenticationToken             smithy.SchemaExtensions
-	eAddResourcePermissionsRequest_ResourceId                      smithy.SchemaExtensions
-	eAddResourcePermissionsRequest_Principals                      smithy.SchemaExtensions
-	eAddResourcePermissionsRequest_NotificationOptions             smithy.SchemaExtensions
-	eAddResourcePermissionsResponse                                smithy.SchemaExtensions
-	eAddResourcePermissionsResponse_ShareResults                   smithy.SchemaExtensions
-	eCreateCommentRequest                                          smithy.SchemaExtensions
-	eCreateCommentRequest_AuthenticationToken                      smithy.SchemaExtensions
-	eCreateCommentRequest_DocumentId                               smithy.SchemaExtensions
-	eCreateCommentRequest_VersionId                                smithy.SchemaExtensions
-	eCreateCommentRequest_ParentId                                 smithy.SchemaExtensions
-	eCreateCommentRequest_ThreadId                                 smithy.SchemaExtensions
-	eCreateCommentRequest_Text                                     smithy.SchemaExtensions
-	eCreateCommentRequest_Visibility                               smithy.SchemaExtensions
-	eCreateCommentRequest_NotifyCollaborators                      smithy.SchemaExtensions
-	eCreateCommentResponse                                         smithy.SchemaExtensions
-	eCreateCommentResponse_Comment                                 smithy.SchemaExtensions
-	eCreateCustomMetadataRequest                                   smithy.SchemaExtensions
-	eCreateCustomMetadataRequest_AuthenticationToken               smithy.SchemaExtensions
-	eCreateCustomMetadataRequest_ResourceId                        smithy.SchemaExtensions
-	eCreateCustomMetadataRequest_VersionId                         smithy.SchemaExtensions
-	eCreateCustomMetadataRequest_CustomMetadata                    smithy.SchemaExtensions
-	eCreateCustomMetadataResponse                                  smithy.SchemaExtensions
-	eCreateFolderRequest                                           smithy.SchemaExtensions
-	eCreateFolderRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eCreateFolderRequest_Name                                      smithy.SchemaExtensions
-	eCreateFolderRequest_ParentFolderId                            smithy.SchemaExtensions
-	eCreateFolderResponse                                          smithy.SchemaExtensions
-	eCreateFolderResponse_Metadata                                 smithy.SchemaExtensions
-	eCreateLabelsRequest                                           smithy.SchemaExtensions
-	eCreateLabelsRequest_ResourceId                                smithy.SchemaExtensions
-	eCreateLabelsRequest_Labels                                    smithy.SchemaExtensions
-	eCreateLabelsRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eCreateLabelsResponse                                          smithy.SchemaExtensions
-	eCreateNotificationSubscriptionRequest                         smithy.SchemaExtensions
-	eCreateNotificationSubscriptionRequest_OrganizationId          smithy.SchemaExtensions
-	eCreateNotificationSubscriptionRequest_Endpoint                smithy.SchemaExtensions
-	eCreateNotificationSubscriptionRequest_Protocol                smithy.SchemaExtensions
-	eCreateNotificationSubscriptionRequest_SubscriptionType        smithy.SchemaExtensions
-	eCreateNotificationSubscriptionResponse                        smithy.SchemaExtensions
-	eCreateNotificationSubscriptionResponse_Subscription           smithy.SchemaExtensions
-	eCreateUserRequest                                             smithy.SchemaExtensions
-	eCreateUserRequest_OrganizationId                              smithy.SchemaExtensions
-	eCreateUserRequest_Username                                    smithy.SchemaExtensions
-	eCreateUserRequest_EmailAddress                                smithy.SchemaExtensions
-	eCreateUserRequest_GivenName                                   smithy.SchemaExtensions
-	eCreateUserRequest_Surname                                     smithy.SchemaExtensions
-	eCreateUserRequest_Password                                    smithy.SchemaExtensions
-	eCreateUserRequest_TimeZoneId                                  smithy.SchemaExtensions
-	eCreateUserRequest_StorageRule                                 smithy.SchemaExtensions
-	eCreateUserRequest_AuthenticationToken                         smithy.SchemaExtensions
-	eCreateUserResponse                                            smithy.SchemaExtensions
-	eCreateUserResponse_User                                       smithy.SchemaExtensions
-	eDeactivateUserRequest                                         smithy.SchemaExtensions
-	eDeactivateUserRequest_UserId                                  smithy.SchemaExtensions
-	eDeactivateUserRequest_AuthenticationToken                     smithy.SchemaExtensions
-	eDeleteCommentRequest                                          smithy.SchemaExtensions
-	eDeleteCommentRequest_AuthenticationToken                      smithy.SchemaExtensions
-	eDeleteCommentRequest_DocumentId                               smithy.SchemaExtensions
-	eDeleteCommentRequest_VersionId                                smithy.SchemaExtensions
-	eDeleteCommentRequest_CommentId                                smithy.SchemaExtensions
-	eDeleteCustomMetadataRequest                                   smithy.SchemaExtensions
-	eDeleteCustomMetadataRequest_AuthenticationToken               smithy.SchemaExtensions
-	eDeleteCustomMetadataRequest_ResourceId                        smithy.SchemaExtensions
-	eDeleteCustomMetadataRequest_VersionId                         smithy.SchemaExtensions
-	eDeleteCustomMetadataRequest_Keys                              smithy.SchemaExtensions
-	eDeleteCustomMetadataRequest_DeleteAll                         smithy.SchemaExtensions
-	eDeleteCustomMetadataResponse                                  smithy.SchemaExtensions
-	eDeleteDocumentRequest                                         smithy.SchemaExtensions
-	eDeleteDocumentRequest_AuthenticationToken                     smithy.SchemaExtensions
-	eDeleteDocumentRequest_DocumentId                              smithy.SchemaExtensions
-	eDeleteDocumentVersionRequest                                  smithy.SchemaExtensions
-	eDeleteDocumentVersionRequest_AuthenticationToken              smithy.SchemaExtensions
-	eDeleteDocumentVersionRequest_DocumentId                       smithy.SchemaExtensions
-	eDeleteDocumentVersionRequest_VersionId                        smithy.SchemaExtensions
-	eDeleteDocumentVersionRequest_DeletePriorVersions              smithy.SchemaExtensions
-	eDeleteFolderContentsRequest                                   smithy.SchemaExtensions
-	eDeleteFolderContentsRequest_AuthenticationToken               smithy.SchemaExtensions
-	eDeleteFolderContentsRequest_FolderId                          smithy.SchemaExtensions
-	eDeleteFolderRequest                                           smithy.SchemaExtensions
-	eDeleteFolderRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eDeleteFolderRequest_FolderId                                  smithy.SchemaExtensions
-	eDeleteLabelsRequest                                           smithy.SchemaExtensions
-	eDeleteLabelsRequest_ResourceId                                smithy.SchemaExtensions
-	eDeleteLabelsRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eDeleteLabelsRequest_Labels                                    smithy.SchemaExtensions
-	eDeleteLabelsRequest_DeleteAll                                 smithy.SchemaExtensions
-	eDeleteLabelsResponse                                          smithy.SchemaExtensions
-	eDeleteNotificationSubscriptionRequest                         smithy.SchemaExtensions
-	eDeleteNotificationSubscriptionRequest_SubscriptionId          smithy.SchemaExtensions
-	eDeleteNotificationSubscriptionRequest_OrganizationId          smithy.SchemaExtensions
-	eDeleteUserRequest                                             smithy.SchemaExtensions
-	eDeleteUserRequest_AuthenticationToken                         smithy.SchemaExtensions
-	eDeleteUserRequest_UserId                                      smithy.SchemaExtensions
-	eDescribeActivitiesRequest                                     smithy.SchemaExtensions
-	eDescribeActivitiesRequest_AuthenticationToken                 smithy.SchemaExtensions
-	eDescribeActivitiesRequest_StartTime                           smithy.SchemaExtensions
-	eDescribeActivitiesRequest_EndTime                             smithy.SchemaExtensions
-	eDescribeActivitiesRequest_OrganizationId                      smithy.SchemaExtensions
-	eDescribeActivitiesRequest_ActivityTypes                       smithy.SchemaExtensions
-	eDescribeActivitiesRequest_ResourceId                          smithy.SchemaExtensions
-	eDescribeActivitiesRequest_UserId                              smithy.SchemaExtensions
-	eDescribeActivitiesRequest_IncludeIndirectActivities           smithy.SchemaExtensions
-	eDescribeActivitiesRequest_Limit                               smithy.SchemaExtensions
-	eDescribeActivitiesRequest_Marker                              smithy.SchemaExtensions
-	eDescribeActivitiesResponse                                    smithy.SchemaExtensions
-	eDescribeActivitiesResponse_UserActivities                     smithy.SchemaExtensions
-	eDescribeActivitiesResponse_Marker                             smithy.SchemaExtensions
-	eDescribeCommentsRequest                                       smithy.SchemaExtensions
-	eDescribeCommentsRequest_AuthenticationToken                   smithy.SchemaExtensions
-	eDescribeCommentsRequest_DocumentId                            smithy.SchemaExtensions
-	eDescribeCommentsRequest_VersionId                             smithy.SchemaExtensions
-	eDescribeCommentsRequest_Limit                                 smithy.SchemaExtensions
-	eDescribeCommentsRequest_Marker                                smithy.SchemaExtensions
-	eDescribeCommentsResponse                                      smithy.SchemaExtensions
-	eDescribeCommentsResponse_Comments                             smithy.SchemaExtensions
-	eDescribeCommentsResponse_Marker                               smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest                               smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest_AuthenticationToken           smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest_DocumentId                    smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest_Marker                        smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest_Limit                         smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest_Include                       smithy.SchemaExtensions
-	eDescribeDocumentVersionsRequest_Fields                        smithy.SchemaExtensions
-	eDescribeDocumentVersionsResponse                              smithy.SchemaExtensions
-	eDescribeDocumentVersionsResponse_DocumentVersions             smithy.SchemaExtensions
-	eDescribeDocumentVersionsResponse_Marker                       smithy.SchemaExtensions
-	eDescribeFolderContentsRequest                                 smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_AuthenticationToken             smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_FolderId                        smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_Sort                            smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_Order                           smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_Limit                           smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_Marker                          smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_Type                            smithy.SchemaExtensions
-	eDescribeFolderContentsRequest_Include                         smithy.SchemaExtensions
-	eDescribeFolderContentsResponse                                smithy.SchemaExtensions
-	eDescribeFolderContentsResponse_Folders                        smithy.SchemaExtensions
-	eDescribeFolderContentsResponse_Documents                      smithy.SchemaExtensions
-	eDescribeFolderContentsResponse_Marker                         smithy.SchemaExtensions
-	eDescribeGroupsRequest                                         smithy.SchemaExtensions
-	eDescribeGroupsRequest_AuthenticationToken                     smithy.SchemaExtensions
-	eDescribeGroupsRequest_SearchQuery                             smithy.SchemaExtensions
-	eDescribeGroupsRequest_OrganizationId                          smithy.SchemaExtensions
-	eDescribeGroupsRequest_Marker                                  smithy.SchemaExtensions
-	eDescribeGroupsRequest_Limit                                   smithy.SchemaExtensions
-	eDescribeGroupsResponse                                        smithy.SchemaExtensions
-	eDescribeGroupsResponse_Groups                                 smithy.SchemaExtensions
-	eDescribeGroupsResponse_Marker                                 smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsRequest                      smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsRequest_OrganizationId       smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsRequest_Marker               smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsRequest_Limit                smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsResponse                     smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsResponse_Subscriptions       smithy.SchemaExtensions
-	eDescribeNotificationSubscriptionsResponse_Marker              smithy.SchemaExtensions
-	eDescribeResourcePermissionsRequest                            smithy.SchemaExtensions
-	eDescribeResourcePermissionsRequest_AuthenticationToken        smithy.SchemaExtensions
-	eDescribeResourcePermissionsRequest_ResourceId                 smithy.SchemaExtensions
-	eDescribeResourcePermissionsRequest_PrincipalId                smithy.SchemaExtensions
-	eDescribeResourcePermissionsRequest_Limit                      smithy.SchemaExtensions
-	eDescribeResourcePermissionsRequest_Marker                     smithy.SchemaExtensions
-	eDescribeResourcePermissionsResponse                           smithy.SchemaExtensions
-	eDescribeResourcePermissionsResponse_Principals                smithy.SchemaExtensions
-	eDescribeResourcePermissionsResponse_Marker                    smithy.SchemaExtensions
-	eDescribeRootFoldersRequest                                    smithy.SchemaExtensions
-	eDescribeRootFoldersRequest_AuthenticationToken                smithy.SchemaExtensions
-	eDescribeRootFoldersRequest_Limit                              smithy.SchemaExtensions
-	eDescribeRootFoldersRequest_Marker                             smithy.SchemaExtensions
-	eDescribeRootFoldersResponse                                   smithy.SchemaExtensions
-	eDescribeRootFoldersResponse_Folders                           smithy.SchemaExtensions
-	eDescribeRootFoldersResponse_Marker                            smithy.SchemaExtensions
-	eDescribeUsersRequest                                          smithy.SchemaExtensions
-	eDescribeUsersRequest_AuthenticationToken                      smithy.SchemaExtensions
-	eDescribeUsersRequest_OrganizationId                           smithy.SchemaExtensions
-	eDescribeUsersRequest_UserIds                                  smithy.SchemaExtensions
-	eDescribeUsersRequest_Query                                    smithy.SchemaExtensions
-	eDescribeUsersRequest_Include                                  smithy.SchemaExtensions
-	eDescribeUsersRequest_Order                                    smithy.SchemaExtensions
-	eDescribeUsersRequest_Sort                                     smithy.SchemaExtensions
-	eDescribeUsersRequest_Marker                                   smithy.SchemaExtensions
-	eDescribeUsersRequest_Limit                                    smithy.SchemaExtensions
-	eDescribeUsersRequest_Fields                                   smithy.SchemaExtensions
-	eDescribeUsersResponse                                         smithy.SchemaExtensions
-	eDescribeUsersResponse_Users                                   smithy.SchemaExtensions
-	eDescribeUsersResponse_TotalNumberOfUsers                      smithy.SchemaExtensions
-	eDescribeUsersResponse_Marker                                  smithy.SchemaExtensions
-	eGetCurrentUserRequest                                         smithy.SchemaExtensions
-	eGetCurrentUserRequest_AuthenticationToken                     smithy.SchemaExtensions
-	eGetCurrentUserResponse                                        smithy.SchemaExtensions
-	eGetCurrentUserResponse_User                                   smithy.SchemaExtensions
-	eGetDocumentRequest                                            smithy.SchemaExtensions
-	eGetDocumentRequest_AuthenticationToken                        smithy.SchemaExtensions
-	eGetDocumentRequest_DocumentId                                 smithy.SchemaExtensions
-	eGetDocumentRequest_IncludeCustomMetadata                      smithy.SchemaExtensions
-	eGetDocumentResponse                                           smithy.SchemaExtensions
-	eGetDocumentResponse_Metadata                                  smithy.SchemaExtensions
-	eGetDocumentResponse_CustomMetadata                            smithy.SchemaExtensions
-	eGetDocumentPathRequest                                        smithy.SchemaExtensions
-	eGetDocumentPathRequest_AuthenticationToken                    smithy.SchemaExtensions
-	eGetDocumentPathRequest_DocumentId                             smithy.SchemaExtensions
-	eGetDocumentPathRequest_Limit                                  smithy.SchemaExtensions
-	eGetDocumentPathRequest_Fields                                 smithy.SchemaExtensions
-	eGetDocumentPathRequest_Marker                                 smithy.SchemaExtensions
-	eGetDocumentPathResponse                                       smithy.SchemaExtensions
-	eGetDocumentPathResponse_Path                                  smithy.SchemaExtensions
-	eGetDocumentVersionRequest                                     smithy.SchemaExtensions
-	eGetDocumentVersionRequest_AuthenticationToken                 smithy.SchemaExtensions
-	eGetDocumentVersionRequest_DocumentId                          smithy.SchemaExtensions
-	eGetDocumentVersionRequest_VersionId                           smithy.SchemaExtensions
-	eGetDocumentVersionRequest_Fields                              smithy.SchemaExtensions
-	eGetDocumentVersionRequest_IncludeCustomMetadata               smithy.SchemaExtensions
-	eGetDocumentVersionResponse                                    smithy.SchemaExtensions
-	eGetDocumentVersionResponse_Metadata                           smithy.SchemaExtensions
-	eGetDocumentVersionResponse_CustomMetadata                     smithy.SchemaExtensions
-	eGetFolderRequest                                              smithy.SchemaExtensions
-	eGetFolderRequest_AuthenticationToken                          smithy.SchemaExtensions
-	eGetFolderRequest_FolderId                                     smithy.SchemaExtensions
-	eGetFolderRequest_IncludeCustomMetadata                        smithy.SchemaExtensions
-	eGetFolderResponse                                             smithy.SchemaExtensions
-	eGetFolderResponse_Metadata                                    smithy.SchemaExtensions
-	eGetFolderResponse_CustomMetadata                              smithy.SchemaExtensions
-	eGetFolderPathRequest                                          smithy.SchemaExtensions
-	eGetFolderPathRequest_AuthenticationToken                      smithy.SchemaExtensions
-	eGetFolderPathRequest_FolderId                                 smithy.SchemaExtensions
-	eGetFolderPathRequest_Limit                                    smithy.SchemaExtensions
-	eGetFolderPathRequest_Fields                                   smithy.SchemaExtensions
-	eGetFolderPathRequest_Marker                                   smithy.SchemaExtensions
-	eGetFolderPathResponse                                         smithy.SchemaExtensions
-	eGetFolderPathResponse_Path                                    smithy.SchemaExtensions
-	eGetResourcesRequest                                           smithy.SchemaExtensions
-	eGetResourcesRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eGetResourcesRequest_UserId                                    smithy.SchemaExtensions
-	eGetResourcesRequest_CollectionType                            smithy.SchemaExtensions
-	eGetResourcesRequest_Limit                                     smithy.SchemaExtensions
-	eGetResourcesRequest_Marker                                    smithy.SchemaExtensions
-	eGetResourcesResponse                                          smithy.SchemaExtensions
-	eGetResourcesResponse_Folders                                  smithy.SchemaExtensions
-	eGetResourcesResponse_Documents                                smithy.SchemaExtensions
-	eGetResourcesResponse_Marker                                   smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest                          smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_AuthenticationToken      smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_Id                       smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_Name                     smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_ContentCreatedTimestamp  smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_ContentModifiedTimestamp smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_ContentType              smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_DocumentSizeInBytes      smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadRequest_ParentFolderId           smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadResponse                         smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadResponse_Metadata                smithy.SchemaExtensions
-	eInitiateDocumentVersionUploadResponse_UploadMetadata          smithy.SchemaExtensions
-	eRemoveAllResourcePermissionsRequest                           smithy.SchemaExtensions
-	eRemoveAllResourcePermissionsRequest_AuthenticationToken       smithy.SchemaExtensions
-	eRemoveAllResourcePermissionsRequest_ResourceId                smithy.SchemaExtensions
-	eRemoveResourcePermissionRequest                               smithy.SchemaExtensions
-	eRemoveResourcePermissionRequest_AuthenticationToken           smithy.SchemaExtensions
-	eRemoveResourcePermissionRequest_ResourceId                    smithy.SchemaExtensions
-	eRemoveResourcePermissionRequest_PrincipalId                   smithy.SchemaExtensions
-	eRemoveResourcePermissionRequest_PrincipalType                 smithy.SchemaExtensions
-	eRestoreDocumentVersionsRequest                                smithy.SchemaExtensions
-	eRestoreDocumentVersionsRequest_AuthenticationToken            smithy.SchemaExtensions
-	eRestoreDocumentVersionsRequest_DocumentId                     smithy.SchemaExtensions
-	eSearchResourcesRequest                                        smithy.SchemaExtensions
-	eSearchResourcesRequest_AuthenticationToken                    smithy.SchemaExtensions
-	eSearchResourcesRequest_QueryText                              smithy.SchemaExtensions
-	eSearchResourcesRequest_QueryScopes                            smithy.SchemaExtensions
-	eSearchResourcesRequest_OrganizationId                         smithy.SchemaExtensions
-	eSearchResourcesRequest_AdditionalResponseFields               smithy.SchemaExtensions
-	eSearchResourcesRequest_Filters                                smithy.SchemaExtensions
-	eSearchResourcesRequest_OrderBy                                smithy.SchemaExtensions
-	eSearchResourcesRequest_Limit                                  smithy.SchemaExtensions
-	eSearchResourcesRequest_Marker                                 smithy.SchemaExtensions
-	eSearchResourcesResponse                                       smithy.SchemaExtensions
-	eSearchResourcesResponse_Items                                 smithy.SchemaExtensions
-	eSearchResourcesResponse_Marker                                smithy.SchemaExtensions
-	eUpdateDocumentRequest                                         smithy.SchemaExtensions
-	eUpdateDocumentRequest_AuthenticationToken                     smithy.SchemaExtensions
-	eUpdateDocumentRequest_DocumentId                              smithy.SchemaExtensions
-	eUpdateDocumentRequest_Name                                    smithy.SchemaExtensions
-	eUpdateDocumentRequest_ParentFolderId                          smithy.SchemaExtensions
-	eUpdateDocumentRequest_ResourceState                           smithy.SchemaExtensions
-	eUpdateDocumentVersionRequest                                  smithy.SchemaExtensions
-	eUpdateDocumentVersionRequest_AuthenticationToken              smithy.SchemaExtensions
-	eUpdateDocumentVersionRequest_DocumentId                       smithy.SchemaExtensions
-	eUpdateDocumentVersionRequest_VersionId                        smithy.SchemaExtensions
-	eUpdateDocumentVersionRequest_VersionStatus                    smithy.SchemaExtensions
-	eUpdateFolderRequest                                           smithy.SchemaExtensions
-	eUpdateFolderRequest_AuthenticationToken                       smithy.SchemaExtensions
-	eUpdateFolderRequest_FolderId                                  smithy.SchemaExtensions
-	eUpdateFolderRequest_Name                                      smithy.SchemaExtensions
-	eUpdateFolderRequest_ParentFolderId                            smithy.SchemaExtensions
-	eUpdateFolderRequest_ResourceState                             smithy.SchemaExtensions
-	eUpdateUserRequest                                             smithy.SchemaExtensions
-	eUpdateUserRequest_AuthenticationToken                         smithy.SchemaExtensions
-	eUpdateUserRequest_UserId                                      smithy.SchemaExtensions
-	eUpdateUserRequest_GivenName                                   smithy.SchemaExtensions
-	eUpdateUserRequest_Surname                                     smithy.SchemaExtensions
-	eUpdateUserRequest_Type                                        smithy.SchemaExtensions
-	eUpdateUserRequest_StorageRule                                 smithy.SchemaExtensions
-	eUpdateUserRequest_TimeZoneId                                  smithy.SchemaExtensions
-	eUpdateUserRequest_Locale                                      smithy.SchemaExtensions
-	eUpdateUserRequest_GrantPoweruserPrivileges                    smithy.SchemaExtensions
-	eUpdateUserResponse                                            smithy.SchemaExtensions
-	eUpdateUserResponse_User                                       smithy.SchemaExtensions
+const ns = "com.amazonaws.workdocs"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAbortDocumentVersionUpload                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AbortDocumentVersionUpload"}
-	iActivateUser                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ActivateUser"}
-	iAddResourcePermissions                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AddResourcePermissions"}
-	iCreateComment                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateComment"}
-	iCreateCustomMetadata                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateCustomMetadata"}
-	iCreateFolder                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateFolder"}
-	iCreateLabels                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateLabels"}
-	iCreateNotificationSubscription            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateNotificationSubscription"}
-	iCreateUser                                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateUser"}
-	iDeactivateUser                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeactivateUser"}
-	iDeleteComment                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteComment"}
-	iDeleteCustomMetadata                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteCustomMetadata"}
-	iDeleteDocument                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteDocument"}
-	iDeleteDocumentVersion                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteDocumentVersion"}
-	iDeleteFolder                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteFolder"}
-	iDeleteFolderContents                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteFolderContents"}
-	iDeleteLabels                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteLabels"}
-	iDeleteNotificationSubscription            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteNotificationSubscription"}
-	iDeleteUser                                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteUser"}
-	iDescribeActivities                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeActivities"}
-	iDescribeComments                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeComments"}
-	iDescribeDocumentVersions                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeDocumentVersions"}
-	iDescribeFolderContents                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeFolderContents"}
-	iDescribeGroups                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeGroups"}
-	iDescribeNotificationSubscriptions         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeNotificationSubscriptions"}
-	iDescribeResourcePermissions               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeResourcePermissions"}
-	iDescribeRootFolders                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeRootFolders"}
-	iDescribeUsers                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeUsers"}
-	iGetCurrentUser                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetCurrentUser"}
-	iGetDocument                               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocument"}
-	iGetDocumentPath                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentPath"}
-	iGetDocumentVersion                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentVersion"}
-	iGetFolder                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetFolder"}
-	iGetFolderPath                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetFolderPath"}
-	iGetResources                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetResources"}
-	iInitiateDocumentVersionUpload             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InitiateDocumentVersionUpload"}
-	iRemoveAllResourcePermissions              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RemoveAllResourcePermissions"}
-	iRemoveResourcePermission                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RemoveResourcePermission"}
-	iRestoreDocumentVersions                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RestoreDocumentVersions"}
-	iSearchResources                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResources"}
-	iUpdateDocument                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateDocument"}
-	iUpdateDocumentVersion                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateDocumentVersion"}
-	iUpdateFolder                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateFolder"}
-	iUpdateUser                                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateUser"}
-	i_AWSGorillaBoyService                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AWSGorillaBoyService"}
-	iActivity                                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "Activity"}
-	i_ActivityNamesFilterType                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ActivityNamesFilterType"}
-	iActivityType                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ActivityType"}
-	i_AdditionalResponseFieldsList             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AdditionalResponseFieldsList"}
-	iAdditionalResponseFieldType               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AdditionalResponseFieldType"}
-	i_AuthenticationHeaderType                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AuthenticationHeaderType"}
-	iBooleanEnumType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "BooleanEnumType"}
-	i_BooleanType                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "BooleanType"}
-	iComment                                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "Comment"}
-	i_CommentIdType                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CommentIdType"}
-	i_CommentList                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CommentList"}
-	iCommentMetadata                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CommentMetadata"}
-	iCommentStatusType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CommentStatusType"}
-	i_CommentTextType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CommentTextType"}
-	iCommentVisibilityType                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CommentVisibilityType"}
-	iConcurrentModificationException           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ConcurrentModificationException"}
-	iConflictingOperationException             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ConflictingOperationException"}
-	iContentCategoryType                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ContentCategoryType"}
-	i_CustomMetadataKeyList                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CustomMetadataKeyList"}
-	i_CustomMetadataKeyType                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CustomMetadataKeyType"}
-	iCustomMetadataLimitExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CustomMetadataLimitExceededException"}
-	i_CustomMetadataMap                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CustomMetadataMap"}
-	i_CustomMetadataValueType                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CustomMetadataValueType"}
-	iDateRangeType                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DateRangeType"}
-	iDeactivatingLastSystemUserException       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeactivatingLastSystemUserException"}
-	i_DocumentContentType                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentContentType"}
-	iDocumentLockedForCommentsException        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentLockedForCommentsException"}
-	iDocumentMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentMetadata"}
-	i_DocumentMetadataList                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentMetadataList"}
-	iDocumentSourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentSourceType"}
-	i_DocumentSourceUrlMap                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentSourceUrlMap"}
-	iDocumentStatusType                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentStatusType"}
-	iDocumentThumbnailType                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentThumbnailType"}
-	i_DocumentThumbnailUrlMap                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentThumbnailUrlMap"}
-	i_DocumentVersionIdType                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentVersionIdType"}
-	iDocumentVersionMetadata                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentVersionMetadata"}
-	i_DocumentVersionMetadataList              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentVersionMetadataList"}
-	iDocumentVersionStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DocumentVersionStatus"}
-	iDraftUploadOutOfSyncException             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DraftUploadOutOfSyncException"}
-	i_EmailAddressType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "EmailAddressType"}
-	iEntityAlreadyExistsException              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "EntityAlreadyExistsException"}
-	i_EntityIdList                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "EntityIdList"}
-	iEntityNotExistsException                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "EntityNotExistsException"}
-	i_ErrorMessageType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ErrorMessageType"}
-	i_ExceptionCodeType                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ExceptionCodeType"}
-	iFailedDependencyException                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "FailedDependencyException"}
-	i_FieldNamesType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "FieldNamesType"}
-	iFilters                                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "Filters"}
-	iFolderContentType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "FolderContentType"}
-	iFolderMetadata                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "FolderMetadata"}
-	i_FolderMetadataList                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "FolderMetadataList"}
-	iGroupMetadata                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GroupMetadata"}
-	i_GroupMetadataList                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GroupMetadataList"}
-	i_GroupNameType                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GroupNameType"}
-	i_HashType                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "HashType"}
-	i_HeaderNameType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "HeaderNameType"}
-	i_HeaderValueType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "HeaderValueType"}
-	i_IdType                                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "IdType"}
-	iIllegalUserStateException                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "IllegalUserStateException"}
-	iInvalidArgumentException                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InvalidArgumentException"}
-	iInvalidCommentOperationException          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InvalidCommentOperationException"}
-	iInvalidOperationException                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InvalidOperationException"}
-	iInvalidPasswordException                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InvalidPasswordException"}
-	iLanguageCodeType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "LanguageCodeType"}
-	iLimitExceededException                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "LimitExceededException"}
-	i_LimitType                                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "LimitType"}
-	iLocaleType                                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "LocaleType"}
-	iLongRangeType                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "LongRangeType"}
-	i_LongType                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "LongType"}
-	i_MarkerType                               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "MarkerType"}
-	i_MessageType                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "MessageType"}
-	i_NextMarkerType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "NextMarkerType"}
-	iNotificationOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "NotificationOptions"}
-	iOrderByFieldType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "OrderByFieldType"}
-	iOrderType                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "OrderType"}
-	i_OrganizationUserList                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "OrganizationUserList"}
-	i_PageMarkerType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PageMarkerType"}
-	iParticipants                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "Participants"}
-	i_PasswordType                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PasswordType"}
-	iPermissionInfo                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PermissionInfo"}
-	i_PermissionInfoList                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PermissionInfoList"}
-	i_PositiveIntegerType                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PositiveIntegerType"}
-	i_PositiveSizeType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PositiveSizeType"}
-	iPrincipal                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "Principal"}
-	i_PrincipalList                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PrincipalList"}
-	iPrincipalRoleType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PrincipalRoleType"}
-	iPrincipalType                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "PrincipalType"}
-	iProhibitedStateException                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ProhibitedStateException"}
-	iRequestedEntityTooLargeException          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RequestedEntityTooLargeException"}
-	iResourceAlreadyCheckedOutException        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceAlreadyCheckedOutException"}
-	iResourceCollectionType                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceCollectionType"}
-	i_ResourceIdType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceIdType"}
-	iResourceMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceMetadata"}
-	i_ResourceNameType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceNameType"}
-	iResourcePath                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourcePath"}
-	iResourcePathComponent                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourcePathComponent"}
-	i_ResourcePathComponentList                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourcePathComponentList"}
-	iResourceSortType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceSortType"}
-	iResourceStateType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceStateType"}
-	iResourceType                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResourceType"}
-	iResponseItem                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResponseItem"}
-	i_ResponseItemsList                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResponseItemsList"}
-	iResponseItemType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResponseItemType"}
-	i_ResponseItemWebUrl                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ResponseItemWebUrl"}
-	iRolePermissionType                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RolePermissionType"}
-	iRoleType                                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RoleType"}
-	i_SearchAncestorId                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchAncestorId"}
-	i_SearchAncestorIdList                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchAncestorIdList"}
-	iSearchCollectionType                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchCollectionType"}
-	i_SearchCollectionTypeList                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchCollectionTypeList"}
-	i_SearchContentCategoryTypeList            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchContentCategoryTypeList"}
-	i_SearchLabel                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchLabel"}
-	i_SearchLabelList                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchLabelList"}
-	i_SearchMarkerType                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchMarkerType"}
-	i_SearchPrincipalRoleList                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchPrincipalRoleList"}
-	iSearchPrincipalType                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchPrincipalType"}
-	i_SearchPrincipalTypeList                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchPrincipalTypeList"}
-	iSearchQueryScopeType                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchQueryScopeType"}
-	i_SearchQueryScopeTypeList                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchQueryScopeTypeList"}
-	i_SearchQueryType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchQueryType"}
-	iSearchResourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResourceType"}
-	i_SearchResourceTypeList                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResourceTypeList"}
-	i_SearchResultsLimitType                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResultsLimitType"}
-	i_SearchResultSortList                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResultSortList"}
-	iSearchSortResult                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchSortResult"}
-	iServiceUnavailableException               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ServiceUnavailableException"}
-	i_SharedLabel                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SharedLabel"}
-	i_SharedLabels                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SharedLabels"}
-	iSharePrincipal                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SharePrincipal"}
-	i_SharePrincipalList                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SharePrincipalList"}
-	iShareResult                               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ShareResult"}
-	i_ShareResultsList                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ShareResultsList"}
-	iShareStatusType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ShareStatusType"}
-	i_SignedHeaderMap                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SignedHeaderMap"}
-	i_SizeType                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SizeType"}
-	iSortOrder                                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SortOrder"}
-	iStorageLimitExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "StorageLimitExceededException"}
-	iStorageLimitWillExceedException           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "StorageLimitWillExceedException"}
-	iStorageRuleType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "StorageRuleType"}
-	iStorageType                               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "StorageType"}
-	iSubscription                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "Subscription"}
-	i_SubscriptionEndPointType                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SubscriptionEndPointType"}
-	i_SubscriptionList                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SubscriptionList"}
-	iSubscriptionProtocolType                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SubscriptionProtocolType"}
-	iSubscriptionType                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SubscriptionType"}
-	i_TextLocaleTypeList                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "TextLocaleTypeList"}
-	i_TimestampType                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "TimestampType"}
-	i_TimeZoneIdType                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "TimeZoneIdType"}
-	iTooManyLabelsException                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "TooManyLabelsException"}
-	iTooManySubscriptionsException             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "TooManySubscriptionsException"}
-	iUnauthorizedOperationException            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UnauthorizedOperationException"}
-	iUnauthorizedResourceAccessException       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UnauthorizedResourceAccessException"}
-	iUploadMetadata                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UploadMetadata"}
-	i_UrlType                                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UrlType"}
-	iUser                                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "User"}
-	i_UserActivities                           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserActivities"}
-	i_UserAttributeValueType                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserAttributeValueType"}
-	iUserFilterType                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserFilterType"}
-	i_UserIdsType                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserIdsType"}
-	iUserMetadata                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserMetadata"}
-	i_UserMetadataList                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserMetadataList"}
-	i_UsernameType                             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UsernameType"}
-	iUserSortType                              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserSortType"}
-	iUserStatusType                            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserStatusType"}
-	iUserStorageMetadata                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserStorageMetadata"}
-	iUserType                                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UserType"}
-	iAbortDocumentVersionUploadRequest         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AbortDocumentVersionUploadRequest"}
-	iActivateUserRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ActivateUserRequest"}
-	iActivateUserResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "ActivateUserResponse"}
-	iAddResourcePermissionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AddResourcePermissionsRequest"}
-	iAddResourcePermissionsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "AddResourcePermissionsResponse"}
-	iCreateCommentRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateCommentRequest"}
-	iCreateCommentResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateCommentResponse"}
-	iCreateCustomMetadataRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateCustomMetadataRequest"}
-	iCreateCustomMetadataResponse              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateCustomMetadataResponse"}
-	iCreateFolderRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateFolderRequest"}
-	iCreateFolderResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateFolderResponse"}
-	iCreateLabelsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateLabelsRequest"}
-	iCreateLabelsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateLabelsResponse"}
-	iCreateNotificationSubscriptionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateNotificationSubscriptionRequest"}
-	iCreateNotificationSubscriptionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateNotificationSubscriptionResponse"}
-	iCreateUserRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateUserRequest"}
-	iCreateUserResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "CreateUserResponse"}
-	iDeactivateUserRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeactivateUserRequest"}
-	iDeleteCommentRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteCommentRequest"}
-	iDeleteCustomMetadataRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteCustomMetadataRequest"}
-	iDeleteCustomMetadataResponse              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteCustomMetadataResponse"}
-	iDeleteDocumentRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteDocumentRequest"}
-	iDeleteDocumentVersionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteDocumentVersionRequest"}
-	iDeleteFolderContentsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteFolderContentsRequest"}
-	iDeleteFolderRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteFolderRequest"}
-	iDeleteLabelsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteLabelsRequest"}
-	iDeleteLabelsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteLabelsResponse"}
-	iDeleteNotificationSubscriptionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteNotificationSubscriptionRequest"}
-	iDeleteUserRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DeleteUserRequest"}
-	iDescribeActivitiesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeActivitiesRequest"}
-	iDescribeActivitiesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeActivitiesResponse"}
-	iDescribeCommentsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeCommentsRequest"}
-	iDescribeCommentsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeCommentsResponse"}
-	iDescribeDocumentVersionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeDocumentVersionsRequest"}
-	iDescribeDocumentVersionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeDocumentVersionsResponse"}
-	iDescribeFolderContentsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeFolderContentsRequest"}
-	iDescribeFolderContentsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeFolderContentsResponse"}
-	iDescribeGroupsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeGroupsRequest"}
-	iDescribeGroupsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeGroupsResponse"}
-	iDescribeNotificationSubscriptionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeNotificationSubscriptionsRequest"}
-	iDescribeNotificationSubscriptionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeNotificationSubscriptionsResponse"}
-	iDescribeResourcePermissionsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeResourcePermissionsRequest"}
-	iDescribeResourcePermissionsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeResourcePermissionsResponse"}
-	iDescribeRootFoldersRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeRootFoldersRequest"}
-	iDescribeRootFoldersResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeRootFoldersResponse"}
-	iDescribeUsersRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeUsersRequest"}
-	iDescribeUsersResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "DescribeUsersResponse"}
-	iGetCurrentUserRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetCurrentUserRequest"}
-	iGetCurrentUserResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetCurrentUserResponse"}
-	iGetDocumentRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentRequest"}
-	iGetDocumentResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentResponse"}
-	iGetDocumentPathRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentPathRequest"}
-	iGetDocumentPathResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentPathResponse"}
-	iGetDocumentVersionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentVersionRequest"}
-	iGetDocumentVersionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetDocumentVersionResponse"}
-	iGetFolderRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetFolderRequest"}
-	iGetFolderResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetFolderResponse"}
-	iGetFolderPathRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetFolderPathRequest"}
-	iGetFolderPathResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetFolderPathResponse"}
-	iGetResourcesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetResourcesRequest"}
-	iGetResourcesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "GetResourcesResponse"}
-	iInitiateDocumentVersionUploadRequest      = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InitiateDocumentVersionUploadRequest"}
-	iInitiateDocumentVersionUploadResponse     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "InitiateDocumentVersionUploadResponse"}
-	iRemoveAllResourcePermissionsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RemoveAllResourcePermissionsRequest"}
-	iRemoveResourcePermissionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RemoveResourcePermissionRequest"}
-	iRestoreDocumentVersionsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "RestoreDocumentVersionsRequest"}
-	iSearchResourcesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResourcesRequest"}
-	iSearchResourcesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "SearchResourcesResponse"}
-	iUpdateDocumentRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateDocumentRequest"}
-	iUpdateDocumentVersionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateDocumentVersionRequest"}
-	iUpdateFolderRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateFolderRequest"}
-	iUpdateUserRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateUserRequest"}
-	iUpdateUserResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.workdocs", Name: "UpdateUserResponse"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eaL7c,
+	edERJ,
+	eAWut,
+	ekNiE,
+	ePIlf,
+	eUqBp,
+	eZQtz,
+	eHp0p,
+	easjA,
+	ewaLO,
+	ekC2e,
+	eFJ7t,
+	eLaOH,
+	ejvhe,
+	eqLXl,
+	e2eIb,
+	e9Zto,
+	er4uz,
+	eP3Ut,
+	eAKps,
+	e8uN0,
+	eGF4k,
+	eDHAE,
+	ePOEX,
+	egFJQ,
+	ejO1o,
+	eKryI,
+	eB85N,
+	eXLsN,
+	et79s,
+	e5gkK,
+	eiEIo,
+	eDnnu,
+	e9WtD,
+	eGD0o,
+	e91XL,
+	eNyi0,
+	eFnop,
+	etVxu,
+	eWHts,
+	eFWHQ,
+	efsdV,
+	eIX9t,
+	eI4rJ,
+	eFGcp,
+	eJZfW, euyZf, eFFJh, ei3fg, eIbmq, ekLGs, esrXu, exIk8, egzeg, ezZKm,
+	eH43Y,
+	e0xg9, eXSjY, eY795, edWtz, eJDn8, eURW2, euzlu, eikal, elkhl, eHCDB, ec4Xp, ehzF3, eGIbT, e0Ddm, eTC4J, ewUBX, e58UF, ezrH2, esccT, ez2Tb, epoiR, e6JaC, eKmEt, en2EY, eqpnV, eAFTq, etUMV, eqlUd, eptqh, eUYEv, euOEp, ePwJ5, emyvG, ePtoN,
+	eVbjz, ezSYc,
+	euUZF, ehH2a,
+	euuAm,
+	ew3Q7, eEQom, eig62,
+	e0Rrf,
+	edToh, elwOm, eFUy9, eQ7lO, eJ5Ib, emAqr, e5tGL, eTgBs, eaRGe, ewLS9,
+	egcHY,
+	euQET, eHMku,
+	egLDf, eJszx, e0uDk, e6xFf, eugJn, e0RRT, edHnD,
+	eNOI1, ez9G6, eDbDP, eWnua,
+	eyt8n,
+	eXb7W, eJpbu, eUREe,
+	eXhbY, eBycr,
+	em2o8, eogdF,
+	e9SmU, eAWSO, e1E92, eAt6R, eJ5Bv, eTeXd, eYafI, eAz4e, eF1U2, eBaqA,
+	e7ivd, eVse0,
+	egSit,
+	ePtLh, e56v2,
+	eDpLg, et9Jc, eML7x,
+	esXAW,
+	eRFLn, etKpM, etKkr,
+	ene9N, eM4S8, esQ8s,
+	eCe1N,
+	eZZSM, eRk4n,
+	e7dfg, eN49p, einVy, eAyyD, eh0oH, eB5nF, e5vKL, eumzy, eJVdE,
+	eC3Ia, ehOlG,
+	eMPwz, ekI3K, eZ73F,
+	ehtyQ, eA1wf, enkE7,
+	ewroi, eHBgX, eNDG8,
+	eGxVa, euUDt, eh3OG, epIgf,
+	eOjGQ, e9YPO, e5OXO,
+	eu5ld,
+	eywmF, eLyra, eAGTP, ehmpE, eIPui, e3rfG, eeAAz, eD6nS, eWpJ8, ev3VH, eqS3T, ef8Cn, eQPYl, eoYlw,
+	ezN4o, eGG06,
+	ek8Mv, ey3HQ,
+	eC7lr, e9X3F,
+	eDXpA,
+	ehsp3, e3V2w,
+	eMj6L, eJ9Uq,
+	eA3Fb, e5wlC, ezcjp,
+	e36x9,
+	eu4XI,
+	eA7Mz, eqeGa,
+	eScmp,
+	ei65E, eAntm, eOmbE, eZ937, e2Gg4, eGHDk, e84KT, eHk3R, ePQ3c, ere1z, eq41y,
+	eWgqF, emS21, e2zMN, elxhg,
+	en2Jk, ehZsD, eG8DB, e6jfo, eqO70, eV0Jr, e3lk5, ek2Ib, ecnFz, eb0T4, elpwA, eQQwq,
+	eGQfL, ePehm,
+	ehgvC, ecHFg, eNQCf,
+	eXAlT, eQTIB,
+	eahoJ,
+	eC25v,
+	eoG0I,
+	eKHor,
+	e86zQ,
+	evGpn, eB7xg,
+	eUyIE, eaPvg,
+	ej93h, ekurE,
+	ezGB0, e48M8,
+	e1y6V, ewcGP,
+	eTfqG, eCT83, eUqLn, eHVi1, enS59, epaOl, ecXD2, eWSCG, egwyu, evKYA, e0D3Y, eocjz, eyTlT, eMonj, e03Cg, e6muM, eE1KB, e250b, eRCjW, eVDcs, eW0TT, emkuv, e4wB8, euAAo, eSla6, eROUI, e5qWl, ecRGV, eDtiP, efhw0, emQmv, erw3S,
+	eeC8n, eSrIW,
+	e8xR9,
+	eBooY, eebMY, ey2Xe, emawy, eaPtx, en6vB, esBYn, eMTGv, etS0r, eiiuM, eVWMP, eirYS,
+	euqxy, evxDh, e8Mzx,
+	eWydy,
+	ejP8g,
+	eWcDz,
+	ePXkq,
+	ePApD, ePl38, eVaTt,
+	emqeR, e2Gw0, eKGmI, eX1YU, eYe0s, erWzK,
+	eLNP6, e66sU, e7OAd,
+	eehHp, eN0wT,
+	erXzN,
+	eOana, eeakC, eWfR1,
+	eg9XV,
+	ePaep, eJNHH, enTr1,
+	eFYO7, eQqG8,
+	eyHD3,
+	eLRaU,
+	e4O57, e4b78, eA9B4, eCSEv,
+	eMVkL, eHxHq,
+	edHa1, eWzVD, eli7K, eBlvJ, eR6oT,
+	etfxZ, eDBzg, eniXw, e99nP, ePpbh, eXfLd,
+	eZFgU, ep3Xw,
+	erzkp, evPiv,
+	emanw, eRaBc,
+	eYZkW, eZ5dz,
+	eOzJw,
+	eTLMg, ePFsb, evX3i, eV9ex, eN0ya, ekQP4, e6w1Z, e7JuD,
+	effKt,
+	eHPTH, eUPVS,
+	e30aS, e3buG, endCi,
+	exBIh, eLuvq,
+	ed5jl, e7m0I, e1bAT,
+	eCIPF, etqu9, enHXs, eovhJ, e3vnU,
+	e7i0o, eBJK4, ehPTQ,
+	etVes, e4jgd, e6bZT, eoJN0, edZ1p, eGQHJ, ekTpI,
+	edB8H, epIsO,
+	e67cu, e2Lyg, esIAg, eCVn3, eZeXu,
+	e6BMH,
+	eukib, erELC, eKtsJ,
+	ekuxi, e9MXw, epwgc, e4nHM, eBwqF,
+	ebcDp,
+	eJ4E6, eZikR,
+	ezt0o, ek3S0, ehPHZ,
+	eyjac, eSMKC,
+	eR5Uf, emgBr,
+	ebTZC,
+	ehMN8, eScfB,
+	euRLI,
+	esC4I, eKbpH,
+	e0ZKa, elLo6, eBke7,
+	ehJRl, eixoo,
+	ew9hB, eAmT8, enemJ,
+	eNazX, ePVqD,
+	eisjj,
+	e4uui, eNqZ7, e3l7A, ennz7, emwgh,
+	em7qn, es7LN,
+	eed7l,
+	eVPm9, ed3wn,
+	ektLW, earVj, eAAZ1,
+	eywKk, edz7I,
+	eZqNE,
+	eWcXA, elfNk,
+	eRV1W, ecx1O, eQPs9, eFdzK,
+	eUK7Y, ewnA2,
+	eCtNK, emJhH, ea4a5, eATPC, ephd4, eQEUe, eHEz1,
+	ePwv4, eUHy1,
+	er5CU, erfZe, eXngN,
+	ejXyV, eZDMy, edDzK,
+	eIqKy,
+	eUAS0, eP1y3, eaJgr,
+	eHZqy, eLOLd,
+	efWT0, eT7lP,
+	ee6c3, ewc86, e3A3O,
+	eTJng, eegLa, eAV5q,
+	eBSvj, egYXD, ehz0A, eBl1O,
+	eZYZK,
+	egwLe, eNGcs,
+	eeOZR, esnIq, e0YEQ,
+	eYUkC, eiFoi,
+	eEEYp, eLMxA,
+	evDoG,
+	eCwuf,
+	eQyhb, eBizY,
+	eE01O, e7QEw,
+	eeNUj, e5V7O, ectd2,
+	eZ8QJ, eqswI,
+	epTuH, eJaC0, eWHJ1,
+	ekkOo,
+	ev4Z4, e7eT7, eS9Ew, ePEyE, e5p9n, eIEbW, eN2GS, esya4, ebeTE, eRrX7, e84MP, eTr5v, exBhU, eefs7, e0H7X, ej4G5,
+	eFY0C, eLMov,
+	eM8lm,
+	eAC5V, eStce, eTPiX,
+	eiqUB,
+	elK1z, edC3g, et2hs, ey0M2, eZ1P9, eCCzS,
+	eX5kW, e9COk,
+	eYqhq,
+	eqVoD, ezUty, eTKg9, eCq97, ewr5E, eIOYg,
+	e1AcW, ePKlH, e5nCn, eG0NV,
+	eCZoR, eiVqu, eS3Af,
+	eZB06, esGa6, eGkao, et8tU, e9n2t, e0weP,
+	e6HoP, e6phG, exCUZ, e8BPz,
+	e5VIg, e50PB, ebcGp,
+	eE6By, eb4Ot,
+	eesOv, e3uWm, eZoKc, eLGem, eU47j,
+	e10oI, eVJZV,
+	eHaqQ, ePGmF, eYn18, e0tTs, ePuuP, eNx8d, ew7Ar, e6vI8, eIkd5,
+	eUMuz, eoQNW,
+	eSKHF, ev89l, e64ty, eP9lF, ee8me,
+	eaMPx,
+	eKkWe, e0soS, eoNtc, ezGyQ,
+	eAcqU, esls1,
+	ehBLE, e1vUB, edJEc, e1LiW,
+	eD8UV,
+	eTVmp, e8M4p, eyfUL, eVlZl, efVjY,
+	euDUb, e7g9l,
+	e76RU, eGeaD, eJ5rR, e18xS, eJuRB, eQUwl, eS1WW, eMmpk, eTLfx, ewTfb,
+	exypG, ehHFH,
+	esw1h, eV1qV, eMz2t,
+	eTWsL, eBN9t, eqFvA, eIxzE, eRgqP,
+	ePhGS, eFor3, evAnl, eVVsO, e9KKt, eE1JB,
+	eAbWj,
+	eFhh7, eU9Dg, e60NO,
+	eJwfh, eub5x, efmQ2, e7TAF, enV9F,
+	eAeuM, eYan9, eBzj7,
+	eG0Dj, e4j3p, eE1ih,
+	eJBwJ, ea6EO, eov8f, eLKxf, eMrrA,
+	eSoaE,
+	e8IM8, eZFcT, e0VcB,
+	eVr6d, eInZv, eoYvL,
+	emAzL, e4eHR, ef09s, edrVp, eVH6M, eqJ4r, ekQMV, eFAjk, eAtOw, eDuDm, eYBYh,
+	eVhba, ekq7r, eObfS,
+	e99nc, enf79, ekfWS, eN5U4, ee3Ry, e4gJY,
+	eSCWY, eg5CV, erQUI,
+	e7xaC, evJqQ, eNShl, eAB9d, eSNN7, e64mc, eC2Jc,
+	eyyfC, e9g1z, exXY5,
+	emEb6, e7PZ6, eUI0A, eavLK, exRXu, eEINE, ee77z, ewsqn, eWSds,
+	e0iZY, efKK4, eV3HG, emNmt,
+	evdAp, eqf7d, e9i1b, equRB, eWjCO, e8RtI,
+	e0Ex9, eLauy, eNZc2,
+	enM9E, eoR6b, e88yP, ek8uv,
+	eXTym, e1ce8, eaLpb,
+	eXdAd, eu40Q, e5Jim, eXPfX, eaal6, ewhtg,
+	eCtiS, eCsN4, eBzaf,
+	eKVo3, e97Hd, eLDqT, epNg3,
+	eoXjx, eRdVu, er5Nn,
+	eBWVE, e2XgW, eJ9y6, euQ6r, eUbC5, eT0ou, eZx71, eNpzZ, evaen, eg2qz, eCq5G,
+	elQOg, elbOs, eb2F0, etL5A,
+	eOpR1, eWTVm,
+	eWaXh, e0hMn,
+	eMVYb, enCcH, eh8JA, edC5X,
+	em84I, esKMy, eDAS8,
+	ebD9r, eiYMN, epS1t, eO8h0, eSV8s, eQEBX,
+	efBjV, eShl4,
+	euN0q, eLhXH, e8esg, eakAG, eZCLi, eg8su,
+	elHXi, e1AI7, e1AQI,
+	e7wYD, eyPWa, eKFRg, eUm37,
+	eXHq3, erKSf, eLkni,
+	ezD3r, eJYDn, e062r, ePRP4, eqDhR, ezlgQ,
+	eSK77, etwx8,
+	eGFE3, e9NcY, eVr8v, eUWX5, eGf3d, emQ8c,
+	eOJbB, elq28, eeJQg, ePGA6,
+	e5Whb, eNHOh, e6ukG, e2hoH, eXcHw, ezVjx, eR2QW, eO7Bu, eSyCp,
+	eIr4W, ecAWB, e8G3o,
+	e5BdE, eMxCn, epTY6,
+	euK3P, eUgdB, eayKg, eFEIN, eneJ2,
+	ewgBf, eoX1O, e8GmK,
+	ey2X7, eeXPz, ecEPQ, euagF, eGbrV, e0jkM, esm2C, euP4C, e26eQ, ewdZL,
+	eFBKO, e1Fgr, eEHY4,
+	eOKRJ, eUsxS, e07V2, eZedT, eZhQx, eVicI,
+	ePlb7, esG1m, es8W4, eXTCI, eu6F9,
+	erfAg, eLlD7, e0Gjn, e92Nr, eMVK8, eBGzW,
+	e5WOX, eZNmX, e2qfY, edtZu, e9DPy, eT1h4, eY29f, eroHH, egDmf, e0Ve8,
+	efKX3, eog4N smithy.SchemaExtensions
+
+var iaL7c = n("AbortDocumentVersionUpload")
+var idERJ = n("ActivateUser")
+var iAWut = n("AddResourcePermissions")
+var ikNiE = n("CreateComment")
+var iPIlf = n("CreateCustomMetadata")
+var iUqBp = n("CreateFolder")
+var iZQtz = n("CreateLabels")
+var iHp0p = n("CreateNotificationSubscription")
+var iasjA = n("CreateUser")
+var iwaLO = n("DeactivateUser")
+var ikC2e = n("DeleteComment")
+var iFJ7t = n("DeleteCustomMetadata")
+var iLaOH = n("DeleteDocument")
+var ijvhe = n("DeleteDocumentVersion")
+var iqLXl = n("DeleteFolder")
+var i2eIb = n("DeleteFolderContents")
+var i9Zto = n("DeleteLabels")
+var ir4uz = n("DeleteNotificationSubscription")
+var iP3Ut = n("DeleteUser")
+var iAKps = n("DescribeActivities")
+var i8uN0 = n("DescribeComments")
+var iGF4k = n("DescribeDocumentVersions")
+var iDHAE = n("DescribeFolderContents")
+var iPOEX = n("DescribeGroups")
+var igFJQ = n("DescribeNotificationSubscriptions")
+var ijO1o = n("DescribeResourcePermissions")
+var iKryI = n("DescribeRootFolders")
+var iB85N = n("DescribeUsers")
+var iXLsN = n("GetCurrentUser")
+var it79s = n("GetDocument")
+var i5gkK = n("GetDocumentPath")
+var iiEIo = n("GetDocumentVersion")
+var iDnnu = n("GetFolder")
+var i9WtD = n("GetFolderPath")
+var iGD0o = n("GetResources")
+var i91XL = n("InitiateDocumentVersionUpload")
+var iNyi0 = n("RemoveAllResourcePermissions")
+var iFnop = n("RemoveResourcePermission")
+var itVxu = n("RestoreDocumentVersions")
+var iWHts = n("SearchResources")
+var iFWHQ = n("UpdateDocument")
+var ifsdV = n("UpdateDocumentVersion")
+var iIX9t = n("UpdateFolder")
+var iI4rJ = n("UpdateUser")
+var iFGcp = n("AWSGorillaBoyService")
+var iJZfW = n("Activity")
+var iH43Y = n("ActivityNamesFilterType")
+var i0xg9 = n("ActivityType")
+var iVbjz = n("AdditionalResponseFieldsList")
+var iuUZF = n("AdditionalResponseFieldType")
+var iuuAm = n("AuthenticationHeaderType")
+var iw3Q7 = n("BooleanEnumType")
+var i0Rrf = n("BooleanType")
+var idToh = n("Comment")
+var igcHY = n("CommentIdType")
+var iuQET = n("CommentList")
+var igLDf = n("CommentMetadata")
+var iNOI1 = n("CommentStatusType")
+var iyt8n = n("CommentTextType")
+var iXb7W = n("CommentVisibilityType")
+var iXhbY = n("ConcurrentModificationException")
+var im2o8 = n("ConflictingOperationException")
+var i9SmU = n("ContentCategoryType")
+var i7ivd = n("CustomMetadataKeyList")
+var igSit = n("CustomMetadataKeyType")
+var iPtLh = n("CustomMetadataLimitExceededException")
+var iDpLg = n("CustomMetadataMap")
+var isXAW = n("CustomMetadataValueType")
+var iRFLn = n("DateRangeType")
+var ine9N = n("DeactivatingLastSystemUserException")
+var iCe1N = n("DocumentContentType")
+var iZZSM = n("DocumentLockedForCommentsException")
+var i7dfg = n("DocumentMetadata")
+var iC3Ia = n("DocumentMetadataList")
+var iMPwz = n("DocumentSourceType")
+var ihtyQ = n("DocumentSourceUrlMap")
+var iwroi = n("DocumentStatusType")
+var iGxVa = n("DocumentThumbnailType")
+var iOjGQ = n("DocumentThumbnailUrlMap")
+var iu5ld = n("DocumentVersionIdType")
+var iywmF = n("DocumentVersionMetadata")
+var izN4o = n("DocumentVersionMetadataList")
+var ik8Mv = n("DocumentVersionStatus")
+var iC7lr = n("DraftUploadOutOfSyncException")
+var iDXpA = n("EmailAddressType")
+var ihsp3 = n("EntityAlreadyExistsException")
+var iMj6L = n("EntityIdList")
+var iA3Fb = n("EntityNotExistsException")
+var i36x9 = n("ErrorMessageType")
+var iu4XI = n("ExceptionCodeType")
+var iA7Mz = n("FailedDependencyException")
+var iScmp = n("FieldNamesType")
+var ii65E = n("Filters")
+var iWgqF = n("FolderContentType")
+var in2Jk = n("FolderMetadata")
+var iGQfL = n("FolderMetadataList")
+var ihgvC = n("GroupMetadata")
+var iXAlT = n("GroupMetadataList")
+var iahoJ = n("GroupNameType")
+var iC25v = n("HashType")
+var ioG0I = n("HeaderNameType")
+var iKHor = n("HeaderValueType")
+var i86zQ = n("IdType")
+var ivGpn = n("IllegalUserStateException")
+var iUyIE = n("InvalidArgumentException")
+var ij93h = n("InvalidCommentOperationException")
+var izGB0 = n("InvalidOperationException")
+var i1y6V = n("InvalidPasswordException")
+var iTfqG = n("LanguageCodeType")
+var ieC8n = n("LimitExceededException")
+var i8xR9 = n("LimitType")
+var iBooY = n("LocaleType")
+var iuqxy = n("LongRangeType")
+var iWydy = n("LongType")
+var ijP8g = n("MarkerType")
+var iWcDz = n("MessageType")
+var iPXkq = n("NextMarkerType")
+var iPApD = n("NotificationOptions")
+var imqeR = n("OrderByFieldType")
+var iLNP6 = n("OrderType")
+var iehHp = n("OrganizationUserList")
+var irXzN = n("PageMarkerType")
+var iOana = n("Participants")
+var ig9XV = n("PasswordType")
+var iPaep = n("PermissionInfo")
+var iFYO7 = n("PermissionInfoList")
+var iyHD3 = n("PositiveIntegerType")
+var iLRaU = n("PositiveSizeType")
+var i4O57 = n("Principal")
+var iMVkL = n("PrincipalList")
+var idHa1 = n("PrincipalRoleType")
+var itfxZ = n("PrincipalType")
+var iZFgU = n("ProhibitedStateException")
+var irzkp = n("RequestedEntityTooLargeException")
+var imanw = n("ResourceAlreadyCheckedOutException")
+var iYZkW = n("ResourceCollectionType")
+var iOzJw = n("ResourceIdType")
+var iTLMg = n("ResourceMetadata")
+var iffKt = n("ResourceNameType")
+var iHPTH = n("ResourcePath")
+var i30aS = n("ResourcePathComponent")
+var ixBIh = n("ResourcePathComponentList")
+var id5jl = n("ResourceSortType")
+var iCIPF = n("ResourceStateType")
+var i7i0o = n("ResourceType")
+var itVes = n("ResponseItem")
+var idB8H = n("ResponseItemsList")
+var i67cu = n("ResponseItemType")
+var i6BMH = n("ResponseItemWebUrl")
+var iukib = n("RolePermissionType")
+var ikuxi = n("RoleType")
+var ibcDp = n("SearchAncestorId")
+var iJ4E6 = n("SearchAncestorIdList")
+var izt0o = n("SearchCollectionType")
+var iyjac = n("SearchCollectionTypeList")
+var iR5Uf = n("SearchContentCategoryTypeList")
+var ibTZC = n("SearchLabel")
+var ihMN8 = n("SearchLabelList")
+var iuRLI = n("SearchMarkerType")
+var isC4I = n("SearchPrincipalRoleList")
+var i0ZKa = n("SearchPrincipalType")
+var ihJRl = n("SearchPrincipalTypeList")
+var iw9hB = n("SearchQueryScopeType")
+var iNazX = n("SearchQueryScopeTypeList")
+var iisjj = n("SearchQueryType")
+var i4uui = n("SearchResourceType")
+var im7qn = n("SearchResourceTypeList")
+var ied7l = n("SearchResultsLimitType")
+var iVPm9 = n("SearchResultSortList")
+var iktLW = n("SearchSortResult")
+var iywKk = n("ServiceUnavailableException")
+var iZqNE = n("SharedLabel")
+var iWcXA = n("SharedLabels")
+var iRV1W = n("SharePrincipal")
+var iUK7Y = n("SharePrincipalList")
+var iCtNK = n("ShareResult")
+var iPwv4 = n("ShareResultsList")
+var ir5CU = n("ShareStatusType")
+var ijXyV = n("SignedHeaderMap")
+var iIqKy = n("SizeType")
+var iUAS0 = n("SortOrder")
+var iHZqy = n("StorageLimitExceededException")
+var ifWT0 = n("StorageLimitWillExceedException")
+var ie6c3 = n("StorageRuleType")
+var iTJng = n("StorageType")
+var iBSvj = n("Subscription")
+var iZYZK = n("SubscriptionEndPointType")
+var igwLe = n("SubscriptionList")
+var ieOZR = n("SubscriptionProtocolType")
+var iYUkC = n("SubscriptionType")
+var iEEYp = n("TextLocaleTypeList")
+var ivDoG = n("TimestampType")
+var iCwuf = n("TimeZoneIdType")
+var iQyhb = n("TooManyLabelsException")
+var iE01O = n("TooManySubscriptionsException")
+var ieNUj = n("UnauthorizedOperationException")
+var iZ8QJ = n("UnauthorizedResourceAccessException")
+var ipTuH = n("UploadMetadata")
+var ikkOo = n("UrlType")
+var iv4Z4 = n("User")
+var iFY0C = n("UserActivities")
+var iM8lm = n("UserAttributeValueType")
+var iAC5V = n("UserFilterType")
+var iiqUB = n("UserIdsType")
+var ilK1z = n("UserMetadata")
+var iX5kW = n("UserMetadataList")
+var iYqhq = n("UsernameType")
+var iqVoD = n("UserSortType")
+var i1AcW = n("UserStatusType")
+var iCZoR = n("UserStorageMetadata")
+var iZB06 = n("UserType")
+var i6HoP = n("AbortDocumentVersionUploadRequest")
+var i5VIg = n("ActivateUserRequest")
+var iE6By = n("ActivateUserResponse")
+var iesOv = n("AddResourcePermissionsRequest")
+var i10oI = n("AddResourcePermissionsResponse")
+var iHaqQ = n("CreateCommentRequest")
+var iUMuz = n("CreateCommentResponse")
+var iSKHF = n("CreateCustomMetadataRequest")
+var iaMPx = n("CreateCustomMetadataResponse")
+var iKkWe = n("CreateFolderRequest")
+var iAcqU = n("CreateFolderResponse")
+var ihBLE = n("CreateLabelsRequest")
+var iD8UV = n("CreateLabelsResponse")
+var iTVmp = n("CreateNotificationSubscriptionRequest")
+var iuDUb = n("CreateNotificationSubscriptionResponse")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var isw1h = n("DeactivateUserRequest")
+var iTWsL = n("DeleteCommentRequest")
+var iPhGS = n("DeleteCustomMetadataRequest")
+var iAbWj = n("DeleteCustomMetadataResponse")
+var iFhh7 = n("DeleteDocumentRequest")
+var iJwfh = n("DeleteDocumentVersionRequest")
+var iAeuM = n("DeleteFolderContentsRequest")
+var iG0Dj = n("DeleteFolderRequest")
+var iJBwJ = n("DeleteLabelsRequest")
+var iSoaE = n("DeleteLabelsResponse")
+var i8IM8 = n("DeleteNotificationSubscriptionRequest")
+var iVr6d = n("DeleteUserRequest")
+var imAzL = n("DescribeActivitiesRequest")
+var iVhba = n("DescribeActivitiesResponse")
+var i99nc = n("DescribeCommentsRequest")
+var iSCWY = n("DescribeCommentsResponse")
+var i7xaC = n("DescribeDocumentVersionsRequest")
+var iyyfC = n("DescribeDocumentVersionsResponse")
+var imEb6 = n("DescribeFolderContentsRequest")
+var i0iZY = n("DescribeFolderContentsResponse")
+var ivdAp = n("DescribeGroupsRequest")
+var i0Ex9 = n("DescribeGroupsResponse")
+var inM9E = n("DescribeNotificationSubscriptionsRequest")
+var iXTym = n("DescribeNotificationSubscriptionsResponse")
+var iXdAd = n("DescribeResourcePermissionsRequest")
+var iCtiS = n("DescribeResourcePermissionsResponse")
+var iKVo3 = n("DescribeRootFoldersRequest")
+var ioXjx = n("DescribeRootFoldersResponse")
+var iBWVE = n("DescribeUsersRequest")
+var ilQOg = n("DescribeUsersResponse")
+var iOpR1 = n("GetCurrentUserRequest")
+var iWaXh = n("GetCurrentUserResponse")
+var iMVYb = n("GetDocumentRequest")
+var im84I = n("GetDocumentResponse")
+var ibD9r = n("GetDocumentPathRequest")
+var ifBjV = n("GetDocumentPathResponse")
+var iuN0q = n("GetDocumentVersionRequest")
+var ilHXi = n("GetDocumentVersionResponse")
+var i7wYD = n("GetFolderRequest")
+var iXHq3 = n("GetFolderResponse")
+var izD3r = n("GetFolderPathRequest")
+var iSK77 = n("GetFolderPathResponse")
+var iGFE3 = n("GetResourcesRequest")
+var iOJbB = n("GetResourcesResponse")
+var i5Whb = n("InitiateDocumentVersionUploadRequest")
+var iIr4W = n("InitiateDocumentVersionUploadResponse")
+var i5BdE = n("RemoveAllResourcePermissionsRequest")
+var iuK3P = n("RemoveResourcePermissionRequest")
+var iwgBf = n("RestoreDocumentVersionsRequest")
+var iy2X7 = n("SearchResourcesRequest")
+var iFBKO = n("SearchResourcesResponse")
+var iOKRJ = n("UpdateDocumentRequest")
+var iPlb7 = n("UpdateDocumentVersionRequest")
+var irfAg = n("UpdateFolderRequest")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}",
 	Code: 204}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/api/v1/users/{UserId}/activation",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/api/v1/resources/{ResourceId}/permissions",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}/comment",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/api/v1/resources/{ResourceId}/customMetadata",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/api/v1/folders",
 	Code: 201}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/api/v1/resources/{ResourceId}/labels",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/organizations/{OrganizationId}/subscriptions",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/users",
-	Code: 201}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/users/{UserId}/activation",
-	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}/comment/{CommentId}",
-	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/resources/{ResourceId}/customMetadata",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/documents/{DocumentId}",
-	Code: 204}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/documentVersions/{DocumentId}/versions/{VersionId}",
-	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/folders/{FolderId}",
-	Code: 204}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/folders/{FolderId}/contents",
-	Code: 204}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/resources/{ResourceId}/labels",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/organizations/{OrganizationId}/subscriptions/{SubscriptionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/users/{UserId}",
-	Code: 204}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/activities",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}/comments",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/documents/{DocumentId}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/folders/{FolderId}/contents",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/groups",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api/v1/organizations/{OrganizationId}/subscriptions",
 	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/users",
+	Code: 201}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/users/{UserId}/activation",
+	Code: 204}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}/comment/{CommentId}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/resources/{ResourceId}/customMetadata",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/documents/{DocumentId}",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/documentVersions/{DocumentId}/versions/{VersionId}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/folders/{FolderId}",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/folders/{FolderId}/contents",
+	Code: 204}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/resources/{ResourceId}/labels",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/organizations/{OrganizationId}/subscriptions/{SubscriptionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/users/{UserId}",
+	Code: 204}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/activities",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}/comments",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/documents/{DocumentId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/folders/{FolderId}/contents",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/groups",
+	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/resources/{ResourceId}/permissions",
+	URI:  "/api/v1/organizations/{OrganizationId}/subscriptions",
 	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/me/root",
+	URI:  "/api/v1/resources/{ResourceId}/permissions",
 	Code: 200}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/users",
+	URI:  "/api/v1/me/root",
 	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/me",
+	URI:  "/api/v1/users",
 	Code: 200}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/documents/{DocumentId}",
+	URI:  "/api/v1/me",
 	Code: 200}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/documents/{DocumentId}/path",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/folders/{FolderId}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/folders/{FolderId}/path",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/resources",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/documents",
-	Code: 201}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/resources/{ResourceId}/permissions",
-	Code: 204}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/resources/{ResourceId}/permissions/{PrincipalId}",
-	Code: 204}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/documentVersions/restore/{DocumentId}",
-	Code: 204}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/search",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/api/v1/documents/{DocumentId}",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/documents/{DocumentId}/path",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api/v1/folders/{FolderId}",
 	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/folders/{FolderId}/path",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/resources",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/documents",
+	Code: 201}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/resources/{ResourceId}/permissions",
+	Code: 204}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/resources/{ResourceId}/permissions/{PrincipalId}",
+	Code: 204}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/documentVersions/restore/{DocumentId}",
+	Code: 204}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/search",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/v1/documents/{DocumentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/v1/documents/{DocumentId}/versions/{VersionId}",
+	Code: 200}}, DirectMask: 0x2}
 var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/v1/folders/{FolderId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/api/v1/users/{UserId}",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://aws.amazon.com/api/v1/"}}, DirectMask: 0x8000}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Authentication"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionid"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionId"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "keys"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deleteAll"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deletePriorVersions"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "labels"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "organizationId"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "activityTypes"}}, DirectMask: 0x10}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userId"}}, DirectMask: 0x10}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeIndirectActivities"}}, DirectMask: 0x10}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "marker"}}, DirectMask: 0x10}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "include"}}, DirectMask: 0x10}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fields"}}, DirectMask: 0x10}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sort"}}, DirectMask: 0x10}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "order"}}, DirectMask: 0x10}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "searchQuery"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "principalId"}}, DirectMask: 0x10}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userIds"}}, DirectMask: 0x10}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "query"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeCustomMetadata"}}, DirectMask: 0x10}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "collectionType"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://aws.amazon.com/api/v1/"}}, DirectMask: 0x8000}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Authentication"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionid"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionId"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "keys"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deleteAll"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deletePriorVersions"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "labels"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "organizationId"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "activityTypes"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userId"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeIndirectActivities"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "marker"}}, DirectMask: 0x10}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "include"}}, DirectMask: 0x10}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fields"}}, DirectMask: 0x10}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sort"}}, DirectMask: 0x10}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "order"}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "searchQuery"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "principalId"}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userIds"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "query"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeCustomMetadata"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "collectionType"}}, DirectMask: 0x10}
 
-var mActivity = smithy.SchemaMembers{List: []*smithy.Schema{&sActivity_Type, &sActivity_TimeStamp, &sActivity_IsIndirectActivity, &sActivity_OrganizationId, &sActivity_Initiator, &sActivity_Participants, &sActivity_ResourceMetadata, &sActivity_OriginalParent, &sActivity_CommentMetadata}, Hash: &hActivity}
-var mActivityType = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityType_DOCUMENT_CHECKED_IN, &sActivityType_DOCUMENT_CHECKED_OUT, &sActivityType_DOCUMENT_RENAMED, &sActivityType_DOCUMENT_VERSION_UPLOADED, &sActivityType_DOCUMENT_VERSION_DELETED, &sActivityType_DOCUMENT_VERSION_VIEWED, &sActivityType_DOCUMENT_VERSION_DOWNLOADED, &sActivityType_DOCUMENT_RECYCLED, &sActivityType_DOCUMENT_RESTORED, &sActivityType_DOCUMENT_REVERTED, &sActivityType_DOCUMENT_SHARED, &sActivityType_DOCUMENT_UNSHARED, &sActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED, &sActivityType_DOCUMENT_SHAREABLE_LINK_CREATED, &sActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED, &sActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED, &sActivityType_DOCUMENT_MOVED, &sActivityType_DOCUMENT_COMMENT_ADDED, &sActivityType_DOCUMENT_COMMENT_DELETED, &sActivityType_DOCUMENT_ANNOTATION_ADDED, &sActivityType_DOCUMENT_ANNOTATION_DELETED, &sActivityType_FOLDER_CREATED, &sActivityType_FOLDER_DELETED, &sActivityType_FOLDER_RENAMED, &sActivityType_FOLDER_RECYCLED, &sActivityType_FOLDER_RESTORED, &sActivityType_FOLDER_SHARED, &sActivityType_FOLDER_UNSHARED, &sActivityType_FOLDER_SHARE_PERMISSION_CHANGED, &sActivityType_FOLDER_SHAREABLE_LINK_CREATED, &sActivityType_FOLDER_SHAREABLE_LINK_REMOVED, &sActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED, &sActivityType_FOLDER_MOVED}, Hash: &hActivityType}
-var m_AdditionalResponseFieldsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalResponseFieldsList_member}}
-var mAdditionalResponseFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalResponseFieldType_WEBURL}}
-var mBooleanEnumType = smithy.SchemaMembers{List: []*smithy.Schema{&sBooleanEnumType_TRUE, &sBooleanEnumType_FALSE}}
-var mComment = smithy.SchemaMembers{List: []*smithy.Schema{&sComment_CommentId, &sComment_ParentId, &sComment_ThreadId, &sComment_Text, &sComment_Contributor, &sComment_CreatedTimestamp, &sComment_Status, &sComment_Visibility, &sComment_RecipientId}, Hash: &hComment}
-var m_CommentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommentList_member}}
-var mCommentMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sCommentMetadata_CommentId, &sCommentMetadata_Contributor, &sCommentMetadata_CreatedTimestamp, &sCommentMetadata_CommentStatus, &sCommentMetadata_RecipientId, &sCommentMetadata_ContributorId}}
-var mCommentStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sCommentStatusType_DRAFT, &sCommentStatusType_PUBLISHED, &sCommentStatusType_DELETED}}
-var mCommentVisibilityType = smithy.SchemaMembers{List: []*smithy.Schema{&sCommentVisibilityType_PUBLIC, &sCommentVisibilityType_PRIVATE}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConflictingOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictingOperationException_Message}}
-var mContentCategoryType = smithy.SchemaMembers{List: []*smithy.Schema{&sContentCategoryType_IMAGE, &sContentCategoryType_DOCUMENT, &sContentCategoryType_PDF, &sContentCategoryType_SPREADSHEET, &sContentCategoryType_PRESENTATION, &sContentCategoryType_AUDIO, &sContentCategoryType_VIDEO, &sContentCategoryType_SOURCE_CODE, &sContentCategoryType_OTHER}, Hash: &hContentCategoryType}
-var m_CustomMetadataKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomMetadataKeyList_member}}
-var mCustomMetadataLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomMetadataLimitExceededException_Message}}
-var m_CustomMetadataMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomMetadataMap_key, &s_CustomMetadataMap_value}}
-var mDateRangeType = smithy.SchemaMembers{List: []*smithy.Schema{&sDateRangeType_StartValue, &sDateRangeType_EndValue}}
-var mDeactivatingLastSystemUserException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivatingLastSystemUserException_Message, &sDeactivatingLastSystemUserException_Code}}
-var mDocumentLockedForCommentsException = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentLockedForCommentsException_Message}}
-var mDocumentMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentMetadata_Id, &sDocumentMetadata_CreatorId, &sDocumentMetadata_ParentFolderId, &sDocumentMetadata_CreatedTimestamp, &sDocumentMetadata_ModifiedTimestamp, &sDocumentMetadata_LatestVersionMetadata, &sDocumentMetadata_ResourceState, &sDocumentMetadata_Labels}}
-var m_DocumentMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentMetadataList_member}}
-var mDocumentSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentSourceType_ORIGINAL, &sDocumentSourceType_WITH_COMMENTS}}
-var m_DocumentSourceUrlMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentSourceUrlMap_key, &s_DocumentSourceUrlMap_value}}
-var mDocumentStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentStatusType_INITIALIZED, &sDocumentStatusType_ACTIVE}}
-var mDocumentThumbnailType = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentThumbnailType_SMALL, &sDocumentThumbnailType_SMALL_HQ, &sDocumentThumbnailType_LARGE}}
-var m_DocumentThumbnailUrlMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentThumbnailUrlMap_key, &s_DocumentThumbnailUrlMap_value}}
-var mDocumentVersionMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentVersionMetadata_Id, &sDocumentVersionMetadata_Name, &sDocumentVersionMetadata_ContentType, &sDocumentVersionMetadata_Size, &sDocumentVersionMetadata_Signature, &sDocumentVersionMetadata_Status, &sDocumentVersionMetadata_CreatedTimestamp, &sDocumentVersionMetadata_ModifiedTimestamp, &sDocumentVersionMetadata_ContentCreatedTimestamp, &sDocumentVersionMetadata_ContentModifiedTimestamp, &sDocumentVersionMetadata_CreatorId, &sDocumentVersionMetadata_Thumbnail, &sDocumentVersionMetadata_Source}, Hash: &hDocumentVersionMetadata}
-var m_DocumentVersionMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentVersionMetadataList_member}}
-var mDocumentVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentVersionStatus_ACTIVE}}
-var mDraftUploadOutOfSyncException = smithy.SchemaMembers{List: []*smithy.Schema{&sDraftUploadOutOfSyncException_Message}}
-var mEntityAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityAlreadyExistsException_Message}}
-var m_EntityIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityIdList_member}}
-var mEntityNotExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityNotExistsException_Message, &sEntityNotExistsException_EntityIds}}
-var mFailedDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedDependencyException_Message}}
-var mFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sFilters_TextLocales, &sFilters_ContentCategories, &sFilters_ResourceTypes, &sFilters_Labels, &sFilters_Principals, &sFilters_AncestorIds, &sFilters_SearchCollectionTypes, &sFilters_SizeRange, &sFilters_CreatedRange, &sFilters_ModifiedRange}, Hash: &hFilters}
-var mFolderContentType = smithy.SchemaMembers{List: []*smithy.Schema{&sFolderContentType_ALL, &sFolderContentType_DOCUMENT, &sFolderContentType_FOLDER}}
-var mFolderMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sFolderMetadata_Id, &sFolderMetadata_Name, &sFolderMetadata_CreatorId, &sFolderMetadata_ParentFolderId, &sFolderMetadata_CreatedTimestamp, &sFolderMetadata_ModifiedTimestamp, &sFolderMetadata_ResourceState, &sFolderMetadata_Signature, &sFolderMetadata_Labels, &sFolderMetadata_Size, &sFolderMetadata_LatestVersionSize}, Hash: &hFolderMetadata}
-var m_FolderMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FolderMetadataList_member}}
-var mGroupMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupMetadata_Id, &sGroupMetadata_Name}}
-var m_GroupMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupMetadataList_member}}
-var mIllegalUserStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sIllegalUserStateException_Message}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_Message}}
-var mInvalidCommentOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCommentOperationException_Message}}
-var mInvalidOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidOperationException_Message}}
-var mInvalidPasswordException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPasswordException_Message}}
-var mLanguageCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCodeType_AR, &sLanguageCodeType_BG, &sLanguageCodeType_BN, &sLanguageCodeType_DA, &sLanguageCodeType_DE, &sLanguageCodeType_CS, &sLanguageCodeType_EL, &sLanguageCodeType_EN, &sLanguageCodeType_ES, &sLanguageCodeType_FA, &sLanguageCodeType_FI, &sLanguageCodeType_FR, &sLanguageCodeType_HI, &sLanguageCodeType_HU, &sLanguageCodeType_ID, &sLanguageCodeType_IT, &sLanguageCodeType_JA, &sLanguageCodeType_KO, &sLanguageCodeType_LT, &sLanguageCodeType_LV, &sLanguageCodeType_NL, &sLanguageCodeType_NO, &sLanguageCodeType_PT, &sLanguageCodeType_RO, &sLanguageCodeType_RU, &sLanguageCodeType_SV, &sLanguageCodeType_SW, &sLanguageCodeType_TH, &sLanguageCodeType_TR, &sLanguageCodeType_ZH, &sLanguageCodeType_DEFAULT}, Hash: &hLanguageCodeType}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mLocaleType = smithy.SchemaMembers{List: []*smithy.Schema{&sLocaleType_EN, &sLocaleType_FR, &sLocaleType_KO, &sLocaleType_DE, &sLocaleType_ES, &sLocaleType_JA, &sLocaleType_RU, &sLocaleType_ZH_CN, &sLocaleType_ZH_TW, &sLocaleType_PT_BR, &sLocaleType_DEFAULT}, Hash: &hLocaleType}
-var mLongRangeType = smithy.SchemaMembers{List: []*smithy.Schema{&sLongRangeType_StartValue, &sLongRangeType_EndValue}}
-var mNotificationOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationOptions_SendEmail, &sNotificationOptions_EmailMessage}}
-var mOrderByFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderByFieldType_RELEVANCE, &sOrderByFieldType_NAME, &sOrderByFieldType_SIZE, &sOrderByFieldType_CREATED_TIMESTAMP, &sOrderByFieldType_MODIFIED_TIMESTAMP}}
-var mOrderType = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderType_ASCENDING, &sOrderType_DESCENDING}}
-var m_OrganizationUserList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationUserList_member}}
-var mParticipants = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipants_Users, &sParticipants_Groups}}
-var mPermissionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionInfo_Role, &sPermissionInfo_Type}}
-var m_PermissionInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionInfoList_member}}
-var mPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipal_Id, &sPrincipal_Type, &sPrincipal_Roles}}
-var m_PrincipalList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PrincipalList_member}}
-var mPrincipalRoleType = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalRoleType_VIEWER, &sPrincipalRoleType_CONTRIBUTOR, &sPrincipalRoleType_OWNER, &sPrincipalRoleType_COOWNER}}
-var mPrincipalType = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalType_USER, &sPrincipalType_GROUP, &sPrincipalType_INVITE, &sPrincipalType_ANONYMOUS, &sPrincipalType_ORGANIZATION}}
-var mProhibitedStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sProhibitedStateException_Message}}
-var mRequestedEntityTooLargeException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestedEntityTooLargeException_Message}}
-var mResourceAlreadyCheckedOutException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyCheckedOutException_Message}}
-var mResourceCollectionType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCollectionType_SHARED_WITH_ME}}
-var mResourceMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceMetadata_Type, &sResourceMetadata_Name, &sResourceMetadata_OriginalName, &sResourceMetadata_Id, &sResourceMetadata_VersionId, &sResourceMetadata_Owner, &sResourceMetadata_ParentId}}
-var mResourcePath = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePath_Components}}
-var mResourcePathComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePathComponent_Id, &sResourcePathComponent_Name}}
-var m_ResourcePathComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourcePathComponentList_member}}
-var mResourceSortType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSortType_DATE, &sResourceSortType_NAME}}
-var mResourceStateType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceStateType_ACTIVE, &sResourceStateType_RESTORING, &sResourceStateType_RECYCLING, &sResourceStateType_RECYCLED}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_FOLDER, &sResourceType_DOCUMENT}}
-var mResponseItem = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseItem_ResourceType, &sResponseItem_WebUrl, &sResponseItem_DocumentMetadata, &sResponseItem_FolderMetadata, &sResponseItem_CommentMetadata, &sResponseItem_DocumentVersionMetadata}}
-var m_ResponseItemsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponseItemsList_member}}
-var mResponseItemType = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseItemType_DOCUMENT, &sResponseItemType_FOLDER, &sResponseItemType_COMMENT, &sResponseItemType_DOCUMENT_VERSION}}
-var mRolePermissionType = smithy.SchemaMembers{List: []*smithy.Schema{&sRolePermissionType_DIRECT, &sRolePermissionType_INHERITED}}
-var mRoleType = smithy.SchemaMembers{List: []*smithy.Schema{&sRoleType_VIEWER, &sRoleType_CONTRIBUTOR, &sRoleType_OWNER, &sRoleType_COOWNER}}
-var m_SearchAncestorIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchAncestorIdList_member}}
-var mSearchCollectionType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCollectionType_OWNED, &sSearchCollectionType_SHARED_WITH_ME}}
-var m_SearchCollectionTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchCollectionTypeList_member}}
-var m_SearchContentCategoryTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchContentCategoryTypeList_member}}
-var m_SearchLabelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchLabelList_member}}
-var m_SearchPrincipalRoleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchPrincipalRoleList_member}}
-var mSearchPrincipalType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPrincipalType_Id, &sSearchPrincipalType_Roles}}
-var m_SearchPrincipalTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchPrincipalTypeList_member}}
-var mSearchQueryScopeType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchQueryScopeType_NAME, &sSearchQueryScopeType_CONTENT}}
-var m_SearchQueryScopeTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchQueryScopeTypeList_member}}
-var mSearchResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchResourceType_FOLDER, &sSearchResourceType_DOCUMENT, &sSearchResourceType_COMMENT, &sSearchResourceType_DOCUMENT_VERSION}}
-var m_SearchResourceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchResourceTypeList_member}}
-var m_SearchResultSortList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchResultSortList_member}}
-var mSearchSortResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSortResult_Field, &sSearchSortResult_Order}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Message}}
-var m_SharedLabels = smithy.SchemaMembers{List: []*smithy.Schema{&s_SharedLabels_member}}
-var mSharePrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sSharePrincipal_Id, &sSharePrincipal_Type, &sSharePrincipal_Role}}
-var m_SharePrincipalList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SharePrincipalList_member}}
-var mShareResult = smithy.SchemaMembers{List: []*smithy.Schema{&sShareResult_PrincipalId, &sShareResult_InviteePrincipalId, &sShareResult_Role, &sShareResult_Status, &sShareResult_ShareId, &sShareResult_StatusMessage}}
-var m_ShareResultsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ShareResultsList_member}}
-var mShareStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sShareStatusType_SUCCESS, &sShareStatusType_FAILURE}}
-var m_SignedHeaderMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SignedHeaderMap_key, &s_SignedHeaderMap_value}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASC, &sSortOrder_DESC}}
-var mStorageLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageLimitExceededException_Message}}
-var mStorageLimitWillExceedException = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageLimitWillExceedException_Message}}
-var mStorageRuleType = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageRuleType_StorageAllocatedInBytes, &sStorageRuleType_StorageType}}
-var mStorageType = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageType_UNLIMITED, &sStorageType_QUOTA}}
-var mSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscription_SubscriptionId, &sSubscription_EndPoint, &sSubscription_Protocol}}
-var m_SubscriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionList_member}}
-var mSubscriptionProtocolType = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionProtocolType_HTTPS, &sSubscriptionProtocolType_SQS}}
-var mSubscriptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionType_ALL}}
-var m_TextLocaleTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TextLocaleTypeList_member}}
-var mTooManyLabelsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyLabelsException_Message}}
-var mTooManySubscriptionsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManySubscriptionsException_Message}}
-var mUnauthorizedOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedOperationException_Message, &sUnauthorizedOperationException_Code}}
-var mUnauthorizedResourceAccessException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedResourceAccessException_Message}}
-var mUploadMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadMetadata_UploadUrl, &sUploadMetadata_SignedHeaders}}
-var mUser = smithy.SchemaMembers{List: []*smithy.Schema{&sUser_Id, &sUser_Username, &sUser_EmailAddress, &sUser_GivenName, &sUser_Surname, &sUser_OrganizationId, &sUser_RootFolderId, &sUser_RecycleBinFolderId, &sUser_Status, &sUser_Type, &sUser_CreatedTimestamp, &sUser_ModifiedTimestamp, &sUser_TimeZoneId, &sUser_Locale, &sUser_Storage}, Hash: &hUser}
-var m_UserActivities = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserActivities_member}}
-var mUserFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sUserFilterType_ALL, &sUserFilterType_ACTIVE_PENDING}}
-var mUserMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sUserMetadata_Id, &sUserMetadata_Username, &sUserMetadata_GivenName, &sUserMetadata_Surname, &sUserMetadata_EmailAddress}}
-var m_UserMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserMetadataList_member}}
-var mUserSortType = smithy.SchemaMembers{List: []*smithy.Schema{&sUserSortType_USER_NAME, &sUserSortType_FULL_NAME, &sUserSortType_STORAGE_LIMIT, &sUserSortType_USER_STATUS, &sUserSortType_STORAGE_USED}}
-var mUserStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sUserStatusType_ACTIVE, &sUserStatusType_INACTIVE, &sUserStatusType_PENDING}}
-var mUserStorageMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sUserStorageMetadata_StorageUtilizedInBytes, &sUserStorageMetadata_StorageRule}}
-var mUserType = smithy.SchemaMembers{List: []*smithy.Schema{&sUserType_USER, &sUserType_ADMIN, &sUserType_POWERUSER, &sUserType_MINIMALUSER, &sUserType_WORKSPACESUSER}}
-var mAbortDocumentVersionUploadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAbortDocumentVersionUploadRequest_AuthenticationToken, &sAbortDocumentVersionUploadRequest_DocumentId, &sAbortDocumentVersionUploadRequest_VersionId}}
-var mActivateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateUserRequest_UserId, &sActivateUserRequest_AuthenticationToken}}
-var mActivateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateUserResponse_User}}
-var mAddResourcePermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddResourcePermissionsRequest_AuthenticationToken, &sAddResourcePermissionsRequest_ResourceId, &sAddResourcePermissionsRequest_Principals, &sAddResourcePermissionsRequest_NotificationOptions}}
-var mAddResourcePermissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAddResourcePermissionsResponse_ShareResults}}
-var mCreateCommentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCommentRequest_AuthenticationToken, &sCreateCommentRequest_DocumentId, &sCreateCommentRequest_VersionId, &sCreateCommentRequest_ParentId, &sCreateCommentRequest_ThreadId, &sCreateCommentRequest_Text, &sCreateCommentRequest_Visibility, &sCreateCommentRequest_NotifyCollaborators}}
-var mCreateCommentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCommentResponse_Comment}}
-var mCreateCustomMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomMetadataRequest_AuthenticationToken, &sCreateCustomMetadataRequest_ResourceId, &sCreateCustomMetadataRequest_VersionId, &sCreateCustomMetadataRequest_CustomMetadata}}
-var mCreateFolderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFolderRequest_AuthenticationToken, &sCreateFolderRequest_Name, &sCreateFolderRequest_ParentFolderId}}
-var mCreateFolderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFolderResponse_Metadata}}
-var mCreateLabelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLabelsRequest_ResourceId, &sCreateLabelsRequest_Labels, &sCreateLabelsRequest_AuthenticationToken}}
-var mCreateNotificationSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationSubscriptionRequest_OrganizationId, &sCreateNotificationSubscriptionRequest_Endpoint, &sCreateNotificationSubscriptionRequest_Protocol, &sCreateNotificationSubscriptionRequest_SubscriptionType}}
-var mCreateNotificationSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationSubscriptionResponse_Subscription}}
-var mCreateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserRequest_OrganizationId, &sCreateUserRequest_Username, &sCreateUserRequest_EmailAddress, &sCreateUserRequest_GivenName, &sCreateUserRequest_Surname, &sCreateUserRequest_Password, &sCreateUserRequest_TimeZoneId, &sCreateUserRequest_StorageRule, &sCreateUserRequest_AuthenticationToken}, Hash: &hCreateUserRequest}
-var mCreateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserResponse_User}}
-var mDeactivateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivateUserRequest_UserId, &sDeactivateUserRequest_AuthenticationToken}}
-var mDeleteCommentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCommentRequest_AuthenticationToken, &sDeleteCommentRequest_DocumentId, &sDeleteCommentRequest_VersionId, &sDeleteCommentRequest_CommentId}}
-var mDeleteCustomMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCustomMetadataRequest_AuthenticationToken, &sDeleteCustomMetadataRequest_ResourceId, &sDeleteCustomMetadataRequest_VersionId, &sDeleteCustomMetadataRequest_Keys, &sDeleteCustomMetadataRequest_DeleteAll}}
-var mDeleteDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDocumentRequest_AuthenticationToken, &sDeleteDocumentRequest_DocumentId}}
-var mDeleteDocumentVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDocumentVersionRequest_AuthenticationToken, &sDeleteDocumentVersionRequest_DocumentId, &sDeleteDocumentVersionRequest_VersionId, &sDeleteDocumentVersionRequest_DeletePriorVersions}}
-var mDeleteFolderContentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFolderContentsRequest_AuthenticationToken, &sDeleteFolderContentsRequest_FolderId}}
-var mDeleteFolderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFolderRequest_AuthenticationToken, &sDeleteFolderRequest_FolderId}}
-var mDeleteLabelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLabelsRequest_ResourceId, &sDeleteLabelsRequest_AuthenticationToken, &sDeleteLabelsRequest_Labels, &sDeleteLabelsRequest_DeleteAll}}
-var mDeleteNotificationSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotificationSubscriptionRequest_SubscriptionId, &sDeleteNotificationSubscriptionRequest_OrganizationId}}
-var mDeleteUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUserRequest_AuthenticationToken, &sDeleteUserRequest_UserId}}
-var mDescribeActivitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeActivitiesRequest_AuthenticationToken, &sDescribeActivitiesRequest_StartTime, &sDescribeActivitiesRequest_EndTime, &sDescribeActivitiesRequest_OrganizationId, &sDescribeActivitiesRequest_ActivityTypes, &sDescribeActivitiesRequest_ResourceId, &sDescribeActivitiesRequest_UserId, &sDescribeActivitiesRequest_IncludeIndirectActivities, &sDescribeActivitiesRequest_Limit, &sDescribeActivitiesRequest_Marker}, Hash: &hDescribeActivitiesRequest}
-var mDescribeActivitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeActivitiesResponse_UserActivities, &sDescribeActivitiesResponse_Marker}}
-var mDescribeCommentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCommentsRequest_AuthenticationToken, &sDescribeCommentsRequest_DocumentId, &sDescribeCommentsRequest_VersionId, &sDescribeCommentsRequest_Limit, &sDescribeCommentsRequest_Marker}}
-var mDescribeCommentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCommentsResponse_Comments, &sDescribeCommentsResponse_Marker}}
-var mDescribeDocumentVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDocumentVersionsRequest_AuthenticationToken, &sDescribeDocumentVersionsRequest_DocumentId, &sDescribeDocumentVersionsRequest_Marker, &sDescribeDocumentVersionsRequest_Limit, &sDescribeDocumentVersionsRequest_Include, &sDescribeDocumentVersionsRequest_Fields}}
-var mDescribeDocumentVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDocumentVersionsResponse_DocumentVersions, &sDescribeDocumentVersionsResponse_Marker}}
-var mDescribeFolderContentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFolderContentsRequest_AuthenticationToken, &sDescribeFolderContentsRequest_FolderId, &sDescribeFolderContentsRequest_Sort, &sDescribeFolderContentsRequest_Order, &sDescribeFolderContentsRequest_Limit, &sDescribeFolderContentsRequest_Marker, &sDescribeFolderContentsRequest_Type, &sDescribeFolderContentsRequest_Include}}
-var mDescribeFolderContentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFolderContentsResponse_Folders, &sDescribeFolderContentsResponse_Documents, &sDescribeFolderContentsResponse_Marker}}
-var mDescribeGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGroupsRequest_AuthenticationToken, &sDescribeGroupsRequest_SearchQuery, &sDescribeGroupsRequest_OrganizationId, &sDescribeGroupsRequest_Marker, &sDescribeGroupsRequest_Limit}}
-var mDescribeGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGroupsResponse_Groups, &sDescribeGroupsResponse_Marker}}
-var mDescribeNotificationSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNotificationSubscriptionsRequest_OrganizationId, &sDescribeNotificationSubscriptionsRequest_Marker, &sDescribeNotificationSubscriptionsRequest_Limit}}
-var mDescribeNotificationSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNotificationSubscriptionsResponse_Subscriptions, &sDescribeNotificationSubscriptionsResponse_Marker}}
-var mDescribeResourcePermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePermissionsRequest_AuthenticationToken, &sDescribeResourcePermissionsRequest_ResourceId, &sDescribeResourcePermissionsRequest_PrincipalId, &sDescribeResourcePermissionsRequest_Limit, &sDescribeResourcePermissionsRequest_Marker}}
-var mDescribeResourcePermissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePermissionsResponse_Principals, &sDescribeResourcePermissionsResponse_Marker}}
-var mDescribeRootFoldersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRootFoldersRequest_AuthenticationToken, &sDescribeRootFoldersRequest_Limit, &sDescribeRootFoldersRequest_Marker}}
-var mDescribeRootFoldersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRootFoldersResponse_Folders, &sDescribeRootFoldersResponse_Marker}}
-var mDescribeUsersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUsersRequest_AuthenticationToken, &sDescribeUsersRequest_OrganizationId, &sDescribeUsersRequest_UserIds, &sDescribeUsersRequest_Query, &sDescribeUsersRequest_Include, &sDescribeUsersRequest_Order, &sDescribeUsersRequest_Sort, &sDescribeUsersRequest_Marker, &sDescribeUsersRequest_Limit, &sDescribeUsersRequest_Fields}, Hash: &hDescribeUsersRequest}
-var mDescribeUsersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUsersResponse_Users, &sDescribeUsersResponse_TotalNumberOfUsers, &sDescribeUsersResponse_Marker}}
-var mGetCurrentUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCurrentUserRequest_AuthenticationToken}}
-var mGetCurrentUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCurrentUserResponse_User}}
-var mGetDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentRequest_AuthenticationToken, &sGetDocumentRequest_DocumentId, &sGetDocumentRequest_IncludeCustomMetadata}}
-var mGetDocumentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentResponse_Metadata, &sGetDocumentResponse_CustomMetadata}}
-var mGetDocumentPathRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentPathRequest_AuthenticationToken, &sGetDocumentPathRequest_DocumentId, &sGetDocumentPathRequest_Limit, &sGetDocumentPathRequest_Fields, &sGetDocumentPathRequest_Marker}}
-var mGetDocumentPathResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentPathResponse_Path}}
-var mGetDocumentVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentVersionRequest_AuthenticationToken, &sGetDocumentVersionRequest_DocumentId, &sGetDocumentVersionRequest_VersionId, &sGetDocumentVersionRequest_Fields, &sGetDocumentVersionRequest_IncludeCustomMetadata}}
-var mGetDocumentVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentVersionResponse_Metadata, &sGetDocumentVersionResponse_CustomMetadata}}
-var mGetFolderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFolderRequest_AuthenticationToken, &sGetFolderRequest_FolderId, &sGetFolderRequest_IncludeCustomMetadata}}
-var mGetFolderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFolderResponse_Metadata, &sGetFolderResponse_CustomMetadata}}
-var mGetFolderPathRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFolderPathRequest_AuthenticationToken, &sGetFolderPathRequest_FolderId, &sGetFolderPathRequest_Limit, &sGetFolderPathRequest_Fields, &sGetFolderPathRequest_Marker}}
-var mGetFolderPathResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFolderPathResponse_Path}}
-var mGetResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcesRequest_AuthenticationToken, &sGetResourcesRequest_UserId, &sGetResourcesRequest_CollectionType, &sGetResourcesRequest_Limit, &sGetResourcesRequest_Marker}}
-var mGetResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcesResponse_Folders, &sGetResourcesResponse_Documents, &sGetResourcesResponse_Marker}}
-var mInitiateDocumentVersionUploadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateDocumentVersionUploadRequest_AuthenticationToken, &sInitiateDocumentVersionUploadRequest_Id, &sInitiateDocumentVersionUploadRequest_Name, &sInitiateDocumentVersionUploadRequest_ContentCreatedTimestamp, &sInitiateDocumentVersionUploadRequest_ContentModifiedTimestamp, &sInitiateDocumentVersionUploadRequest_ContentType, &sInitiateDocumentVersionUploadRequest_DocumentSizeInBytes, &sInitiateDocumentVersionUploadRequest_ParentFolderId}}
-var mInitiateDocumentVersionUploadResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateDocumentVersionUploadResponse_Metadata, &sInitiateDocumentVersionUploadResponse_UploadMetadata}}
-var mRemoveAllResourcePermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveAllResourcePermissionsRequest_AuthenticationToken, &sRemoveAllResourcePermissionsRequest_ResourceId}}
-var mRemoveResourcePermissionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveResourcePermissionRequest_AuthenticationToken, &sRemoveResourcePermissionRequest_ResourceId, &sRemoveResourcePermissionRequest_PrincipalId, &sRemoveResourcePermissionRequest_PrincipalType}}
-var mRestoreDocumentVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreDocumentVersionsRequest_AuthenticationToken, &sRestoreDocumentVersionsRequest_DocumentId}}
-var mSearchResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchResourcesRequest_AuthenticationToken, &sSearchResourcesRequest_QueryText, &sSearchResourcesRequest_QueryScopes, &sSearchResourcesRequest_OrganizationId, &sSearchResourcesRequest_AdditionalResponseFields, &sSearchResourcesRequest_Filters, &sSearchResourcesRequest_OrderBy, &sSearchResourcesRequest_Limit, &sSearchResourcesRequest_Marker}, Hash: &hSearchResourcesRequest}
-var mSearchResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchResourcesResponse_Items, &sSearchResourcesResponse_Marker}}
-var mUpdateDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDocumentRequest_AuthenticationToken, &sUpdateDocumentRequest_DocumentId, &sUpdateDocumentRequest_Name, &sUpdateDocumentRequest_ParentFolderId, &sUpdateDocumentRequest_ResourceState}}
-var mUpdateDocumentVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDocumentVersionRequest_AuthenticationToken, &sUpdateDocumentVersionRequest_DocumentId, &sUpdateDocumentVersionRequest_VersionId, &sUpdateDocumentVersionRequest_VersionStatus}}
-var mUpdateFolderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFolderRequest_AuthenticationToken, &sUpdateFolderRequest_FolderId, &sUpdateFolderRequest_Name, &sUpdateFolderRequest_ParentFolderId, &sUpdateFolderRequest_ResourceState}}
-var mUpdateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserRequest_AuthenticationToken, &sUpdateUserRequest_UserId, &sUpdateUserRequest_GivenName, &sUpdateUserRequest_Surname, &sUpdateUserRequest_Type, &sUpdateUserRequest_StorageRule, &sUpdateUserRequest_TimeZoneId, &sUpdateUserRequest_Locale, &sUpdateUserRequest_GrantPoweruserPrivileges}, Hash: &hUpdateUserRequest}
-var mUpdateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserResponse_User}}
+var mJZfW = lh(&hJZfW, &suyZf, &sFFJh, &si3fg, &sIbmq, &skLGs, &ssrXu, &sxIk8, &sgzeg, &szZKm)
+var m0xg9 = lh(&h0xg9, &sXSjY, &sY795, &sdWtz, &sJDn8, &sURW2, &suzlu, &sikal, &slkhl, &sHCDB, &sc4Xp, &shzF3, &sGIbT, &s0Ddm, &sTC4J, &swUBX, &s58UF, &szrH2, &ssccT, &sz2Tb, &spoiR, &s6JaC, &sKmEt, &sn2EY, &sqpnV, &sAFTq, &stUMV, &sqlUd, &sptqh, &sUYEv, &suOEp, &sPwJ5, &smyvG, &sPtoN)
+var mVbjz = l(&szSYc)
+var muUZF = l(&shH2a)
+var mw3Q7 = l(&sEQom, &sig62)
+var mdToh = lh(&hdToh, &slwOm, &sFUy9, &sQ7lO, &sJ5Ib, &smAqr, &s5tGL, &sTgBs, &saRGe, &swLS9)
+var muQET = l(&sHMku)
+var mgLDf = l(&sJszx, &s0uDk, &s6xFf, &sugJn, &s0RRT, &sdHnD)
+var mNOI1 = l(&sz9G6, &sDbDP, &sWnua)
+var mXb7W = l(&sJpbu, &sUREe)
+var mXhbY = l(&sBycr)
+var mm2o8 = l(&sogdF)
+var m9SmU = lh(&h9SmU, &sAWSO, &s1E92, &sAt6R, &sJ5Bv, &sTeXd, &sYafI, &sAz4e, &sF1U2, &sBaqA)
+var m7ivd = l(&sVse0)
+var mPtLh = l(&s56v2)
+var mDpLg = l(&st9Jc, &sML7x)
+var mRFLn = l(&stKpM, &stKkr)
+var mne9N = l(&sM4S8, &ssQ8s)
+var mZZSM = l(&sRk4n)
+var m7dfg = l(&sN49p, &sinVy, &sAyyD, &sh0oH, &sB5nF, &s5vKL, &sumzy, &sJVdE)
+var mC3Ia = l(&shOlG)
+var mMPwz = l(&skI3K, &sZ73F)
+var mhtyQ = l(&sA1wf, &snkE7)
+var mwroi = l(&sHBgX, &sNDG8)
+var mGxVa = l(&suUDt, &sh3OG, &spIgf)
+var mOjGQ = l(&s9YPO, &s5OXO)
+var mywmF = lh(&hywmF, &sLyra, &sAGTP, &shmpE, &sIPui, &s3rfG, &seAAz, &sD6nS, &sWpJ8, &sv3VH, &sqS3T, &sf8Cn, &sQPYl, &soYlw)
+var mzN4o = l(&sGG06)
+var mk8Mv = l(&sy3HQ)
+var mC7lr = l(&s9X3F)
+var mhsp3 = l(&s3V2w)
+var mMj6L = l(&sJ9Uq)
+var mA3Fb = l(&s5wlC, &szcjp)
+var mA7Mz = l(&sqeGa)
+var mi65E = lh(&hi65E, &sAntm, &sOmbE, &sZ937, &s2Gg4, &sGHDk, &s84KT, &sHk3R, &sPQ3c, &sre1z, &sq41y)
+var mWgqF = l(&smS21, &s2zMN, &slxhg)
+var mn2Jk = lh(&hn2Jk, &shZsD, &sG8DB, &s6jfo, &sqO70, &sV0Jr, &s3lk5, &sk2Ib, &scnFz, &sb0T4, &slpwA, &sQQwq)
+var mGQfL = l(&sPehm)
+var mhgvC = l(&scHFg, &sNQCf)
+var mXAlT = l(&sQTIB)
+var mvGpn = l(&sB7xg)
+var mUyIE = l(&saPvg)
+var mj93h = l(&skurE)
+var mzGB0 = l(&s48M8)
+var m1y6V = l(&swcGP)
+var mTfqG = lh(&hTfqG, &sCT83, &sUqLn, &sHVi1, &snS59, &spaOl, &scXD2, &sWSCG, &sgwyu, &svKYA, &s0D3Y, &socjz, &syTlT, &sMonj, &s03Cg, &s6muM, &sE1KB, &s250b, &sRCjW, &sVDcs, &sW0TT, &smkuv, &s4wB8, &suAAo, &sSla6, &sROUI, &s5qWl, &scRGV, &sDtiP, &sfhw0, &smQmv, &srw3S)
+var meC8n = l(&sSrIW)
+var mBooY = lh(&hBooY, &sebMY, &sy2Xe, &smawy, &saPtx, &sn6vB, &ssBYn, &sMTGv, &stS0r, &siiuM, &sVWMP, &sirYS)
+var muqxy = l(&svxDh, &s8Mzx)
+var mPApD = l(&sPl38, &sVaTt)
+var mmqeR = l(&s2Gw0, &sKGmI, &sX1YU, &sYe0s, &srWzK)
+var mLNP6 = l(&s66sU, &s7OAd)
+var mehHp = l(&sN0wT)
+var mOana = l(&seakC, &sWfR1)
+var mPaep = l(&sJNHH, &snTr1)
+var mFYO7 = l(&sQqG8)
+var m4O57 = l(&s4b78, &sA9B4, &sCSEv)
+var mMVkL = l(&sHxHq)
+var mdHa1 = l(&sWzVD, &sli7K, &sBlvJ, &sR6oT)
+var mtfxZ = l(&sDBzg, &sniXw, &s99nP, &sPpbh, &sXfLd)
+var mZFgU = l(&sp3Xw)
+var mrzkp = l(&svPiv)
+var mmanw = l(&sRaBc)
+var mYZkW = l(&sZ5dz)
+var mTLMg = l(&sPFsb, &svX3i, &sV9ex, &sN0ya, &skQP4, &s6w1Z, &s7JuD)
+var mHPTH = l(&sUPVS)
+var m30aS = l(&s3buG, &sndCi)
+var mxBIh = l(&sLuvq)
+var md5jl = l(&s7m0I, &s1bAT)
+var mCIPF = l(&stqu9, &snHXs, &sovhJ, &s3vnU)
+var m7i0o = l(&sBJK4, &shPTQ)
+var mtVes = l(&s4jgd, &s6bZT, &soJN0, &sdZ1p, &sGQHJ, &skTpI)
+var mdB8H = l(&spIsO)
+var m67cu = l(&s2Lyg, &ssIAg, &sCVn3, &sZeXu)
+var mukib = l(&srELC, &sKtsJ)
+var mkuxi = l(&s9MXw, &spwgc, &s4nHM, &sBwqF)
+var mJ4E6 = l(&sZikR)
+var mzt0o = l(&sk3S0, &shPHZ)
+var myjac = l(&sSMKC)
+var mR5Uf = l(&smgBr)
+var mhMN8 = l(&sScfB)
+var msC4I = l(&sKbpH)
+var m0ZKa = l(&slLo6, &sBke7)
+var mhJRl = l(&sixoo)
+var mw9hB = l(&sAmT8, &snemJ)
+var mNazX = l(&sPVqD)
+var m4uui = l(&sNqZ7, &s3l7A, &snnz7, &smwgh)
+var mm7qn = l(&ss7LN)
+var mVPm9 = l(&sd3wn)
+var mktLW = l(&sarVj, &sAAZ1)
+var mywKk = l(&sdz7I)
+var mWcXA = l(&slfNk)
+var mRV1W = l(&scx1O, &sQPs9, &sFdzK)
+var mUK7Y = l(&swnA2)
+var mCtNK = l(&smJhH, &sa4a5, &sATPC, &sphd4, &sQEUe, &sHEz1)
+var mPwv4 = l(&sUHy1)
+var mr5CU = l(&srfZe, &sXngN)
+var mjXyV = l(&sZDMy, &sdDzK)
+var mUAS0 = l(&sP1y3, &saJgr)
+var mHZqy = l(&sLOLd)
+var mfWT0 = l(&sT7lP)
+var me6c3 = l(&swc86, &s3A3O)
+var mTJng = l(&segLa, &sAV5q)
+var mBSvj = l(&sgYXD, &shz0A, &sBl1O)
+var mgwLe = l(&sNGcs)
+var meOZR = l(&ssnIq, &s0YEQ)
+var mYUkC = l(&siFoi)
+var mEEYp = l(&sLMxA)
+var mQyhb = l(&sBizY)
+var mE01O = l(&s7QEw)
+var meNUj = l(&s5V7O, &sctd2)
+var mZ8QJ = l(&sqswI)
+var mpTuH = l(&sJaC0, &sWHJ1)
+var mv4Z4 = lh(&hv4Z4, &s7eT7, &sS9Ew, &sPEyE, &s5p9n, &sIEbW, &sN2GS, &ssya4, &sbeTE, &sRrX7, &s84MP, &sTr5v, &sxBhU, &sefs7, &s0H7X, &sj4G5)
+var mFY0C = l(&sLMov)
+var mAC5V = l(&sStce, &sTPiX)
+var mlK1z = l(&sdC3g, &st2hs, &sy0M2, &sZ1P9, &sCCzS)
+var mX5kW = l(&s9COk)
+var mqVoD = l(&szUty, &sTKg9, &sCq97, &swr5E, &sIOYg)
+var m1AcW = l(&sPKlH, &s5nCn, &sG0NV)
+var mCZoR = l(&siVqu, &sS3Af)
+var mZB06 = l(&ssGa6, &sGkao, &st8tU, &s9n2t, &s0weP)
+var m6HoP = l(&s6phG, &sxCUZ, &s8BPz)
+var m5VIg = l(&s50PB, &sbcGp)
+var mE6By = l(&sb4Ot)
+var mesOv = l(&s3uWm, &sZoKc, &sLGem, &sU47j)
+var m10oI = l(&sVJZV)
+var mHaqQ = l(&sPGmF, &sYn18, &s0tTs, &sPuuP, &sNx8d, &sw7Ar, &s6vI8, &sIkd5)
+var mUMuz = l(&soQNW)
+var mSKHF = l(&sv89l, &s64ty, &sP9lF, &se8me)
+var mKkWe = l(&s0soS, &soNtc, &szGyQ)
+var mAcqU = l(&ssls1)
+var mhBLE = l(&s1vUB, &sdJEc, &s1LiW)
+var mTVmp = l(&s8M4p, &syfUL, &sVlZl, &sfVjY)
+var muDUb = l(&s7g9l)
+var m76RU = lh(&h76RU, &sGeaD, &sJ5rR, &s18xS, &sJuRB, &sQUwl, &sS1WW, &sMmpk, &sTLfx, &swTfb)
+var mxypG = l(&shHFH)
+var msw1h = l(&sV1qV, &sMz2t)
+var mTWsL = l(&sBN9t, &sqFvA, &sIxzE, &sRgqP)
+var mPhGS = l(&sFor3, &svAnl, &sVVsO, &s9KKt, &sE1JB)
+var mFhh7 = l(&sU9Dg, &s60NO)
+var mJwfh = l(&sub5x, &sfmQ2, &s7TAF, &snV9F)
+var mAeuM = l(&sYan9, &sBzj7)
+var mG0Dj = l(&s4j3p, &sE1ih)
+var mJBwJ = l(&sa6EO, &sov8f, &sLKxf, &sMrrA)
+var m8IM8 = l(&sZFcT, &s0VcB)
+var mVr6d = l(&sInZv, &soYvL)
+var mmAzL = lh(&hmAzL, &s4eHR, &sf09s, &sdrVp, &sVH6M, &sqJ4r, &skQMV, &sFAjk, &sAtOw, &sDuDm, &sYBYh)
+var mVhba = l(&skq7r, &sObfS)
+var m99nc = l(&snf79, &skfWS, &sN5U4, &se3Ry, &s4gJY)
+var mSCWY = l(&sg5CV, &srQUI)
+var m7xaC = l(&svJqQ, &sNShl, &sAB9d, &sSNN7, &s64mc, &sC2Jc)
+var myyfC = l(&s9g1z, &sxXY5)
+var mmEb6 = l(&s7PZ6, &sUI0A, &savLK, &sxRXu, &sEINE, &se77z, &swsqn, &sWSds)
+var m0iZY = l(&sfKK4, &sV3HG, &smNmt)
+var mvdAp = l(&sqf7d, &s9i1b, &squRB, &sWjCO, &s8RtI)
+var m0Ex9 = l(&sLauy, &sNZc2)
+var mnM9E = l(&soR6b, &s88yP, &sk8uv)
+var mXTym = l(&s1ce8, &saLpb)
+var mXdAd = l(&su40Q, &s5Jim, &sXPfX, &saal6, &swhtg)
+var mCtiS = l(&sCsN4, &sBzaf)
+var mKVo3 = l(&s97Hd, &sLDqT, &spNg3)
+var moXjx = l(&sRdVu, &sr5Nn)
+var mBWVE = lh(&hBWVE, &s2XgW, &sJ9y6, &suQ6r, &sUbC5, &sT0ou, &sZx71, &sNpzZ, &svaen, &sg2qz, &sCq5G)
+var mlQOg = l(&slbOs, &sb2F0, &stL5A)
+var mOpR1 = l(&sWTVm)
+var mWaXh = l(&s0hMn)
+var mMVYb = l(&snCcH, &sh8JA, &sdC5X)
+var mm84I = l(&ssKMy, &sDAS8)
+var mbD9r = l(&siYMN, &spS1t, &sO8h0, &sSV8s, &sQEBX)
+var mfBjV = l(&sShl4)
+var muN0q = l(&sLhXH, &s8esg, &sakAG, &sZCLi, &sg8su)
+var mlHXi = l(&s1AI7, &s1AQI)
+var m7wYD = l(&syPWa, &sKFRg, &sUm37)
+var mXHq3 = l(&srKSf, &sLkni)
+var mzD3r = l(&sJYDn, &s062r, &sPRP4, &sqDhR, &szlgQ)
+var mSK77 = l(&stwx8)
+var mGFE3 = l(&s9NcY, &sVr8v, &sUWX5, &sGf3d, &smQ8c)
+var mOJbB = l(&slq28, &seJQg, &sPGA6)
+var m5Whb = l(&sNHOh, &s6ukG, &s2hoH, &sXcHw, &szVjx, &sR2QW, &sO7Bu, &sSyCp)
+var mIr4W = l(&scAWB, &s8G3o)
+var m5BdE = l(&sMxCn, &spTY6)
+var muK3P = l(&sUgdB, &sayKg, &sFEIN, &sneJ2)
+var mwgBf = l(&soX1O, &s8GmK)
+var my2X7 = lh(&hy2X7, &seXPz, &scEPQ, &suagF, &sGbrV, &s0jkM, &ssm2C, &suP4C, &s26eQ, &swdZL)
+var mFBKO = l(&s1Fgr, &sEHY4)
+var mOKRJ = l(&sUsxS, &s07V2, &sZedT, &sZhQx, &sVicI)
+var mPlb7 = l(&ssG1m, &ss8W4, &sXTCI, &su6F9)
+var mrfAg = l(&sLlD7, &s0Gjn, &s92Nr, &sMVK8, &sBGzW)
+var m5WOX = lh(&h5WOX, &sZNmX, &s2qfY, &sdtZu, &s9DPy, &sT1h4, &sY29f, &sroHH, &sgDmf, &s0Ve8)
+var mfKX3 = l(&sog4N)
 
-var hActivity = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hJZfW = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 1, 0, 0, 7, 0, 0, 0, 0, 5, 0, 0, 0, 9,
 	0, 0, 0, 2, 0, 0, 4, 0,
 }}
-var hActivityType = smithy.MemberHash{Seed: 120, Slots: []uint16{
+var h0xg9 = smithy.MemberHash{Seed: 120, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 12, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 16,
 	0, 0, 0, 0, 0, 19, 0, 0, 29, 13, 0, 0, 0, 0, 0, 28, 2, 9, 0, 0, 0, 0, 0, 0,
 	31, 0, 20, 0, 0, 0, 18, 0, 23, 10, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 11, 0, 8, 0,
@@ -1576,2143 +988,2143 @@ var hActivityType = smithy.MemberHash{Seed: 120, Slots: []uint16{
 	0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 30, 3, 0, 0, 27, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hComment = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hdToh = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 3, 2, 0, 0, 8, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	7, 1, 0, 0, 9, 0, 6, 5,
 }}
-var hContentCategoryType = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h9SmU = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 6, 0, 2, 0, 0, 0, 0, 8, 0, 0,
 	0, 0, 0, 7, 0, 5, 0, 3,
 }}
-var hDocumentVersionMetadata = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hywmF = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	7, 0, 0, 1, 2, 0, 0, 6, 0, 3, 10, 4, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
 	8, 0, 0, 13, 12, 11, 0, 9,
 }}
-var hFilters = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hi65E = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 10, 0, 0, 4, 2, 0, 0, 0, 3, 9, 0, 0, 6, 0, 0, 7, 5, 0, 0, 0, 0, 0, 0,
 	0, 1, 0, 0, 8, 0, 0, 0,
 }}
-var hFolderMetadata = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hn2Jk = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	2, 8, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 11, 0, 4, 0, 0, 0, 0,
 	0, 0, 9, 0, 3, 0, 1, 10,
 }}
-var hLanguageCodeType = smithy.MemberHash{Seed: 3697, Slots: []uint16{
+var hTfqG = smithy.MemberHash{Seed: 3697, Slots: []uint16{
 	11, 14, 0, 9, 8, 0, 30, 12, 0, 0, 0, 0, 0, 16, 0, 0, 26, 0, 23, 0, 0, 0, 0, 0,
 	0, 4, 2, 25, 0, 0, 19, 0, 15, 0, 31, 20, 28, 6, 0, 27, 0, 0, 0, 13, 0, 21, 0, 0,
 	0, 22, 0, 3, 29, 24, 7, 0, 1, 0, 0, 10, 0, 18, 5, 17,
 }}
-var hLocaleType = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hBooY = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 3, 0, 0, 0, 7, 8, 0, 0, 1, 10, 0, 0, 6, 11, 0, 0, 9, 0, 5, 0, 0, 0,
 	0, 4, 2, 0, 0, 0, 0, 0,
 }}
-var hUser = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hv4Z4 = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	0, 0, 0, 13, 10, 0, 0, 0, 8, 0, 0, 15, 6, 0, 0, 5, 1, 0, 12, 7, 0, 4, 0, 3,
 	2, 11, 9, 0, 0, 0, 14, 0,
 }}
-var hCreateUserRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h76RU = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 4, 2, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 5, 0, 1, 7, 8,
 }}
-var hDescribeActivitiesRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hmAzL = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 5, 0, 0, 7, 6, 0, 0, 0, 0, 0, 0, 0, 0, 9, 10, 3, 0, 0, 0, 2, 0, 0, 0,
 	0, 0, 8, 0, 1, 0, 4, 0,
 }}
-var hDescribeUsersRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hBWVE = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 9, 0, 0, 1, 0, 8, 0, 4, 7, 0, 0, 10, 0, 0, 0, 0, 0, 0, 5, 3,
 	6, 0, 0, 0, 0, 2, 0, 0,
 }}
-var hSearchResourcesRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hy2X7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 5, 0, 0, 8, 2, 0, 1, 0, 9, 3, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 4, 0, 0,
 }}
-var hUpdateUserRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h5WOX = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 2, 0, 0, 0, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 6, 0,
 	0, 0, 3, 7, 1, 0, 0, 8,
 }}
 
-var sAbortDocumentVersionUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortDocumentVersionUpload, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAbortDocumentVersionUpload})
-var sActivateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateUser, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eActivateUser})
-var sAddResourcePermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddResourcePermissions, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eAddResourcePermissions})
-var sCreateComment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComment, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateComment})
-var sCreateCustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomMetadata, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateCustomMetadata})
-var sCreateFolder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFolder, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateFolder})
-var sCreateLabels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabels, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateLabels})
-var sCreateNotificationSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationSubscription, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateNotificationSubscription})
-var sCreateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUser, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateUser})
-var sDeactivateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateUser, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeactivateUser})
-var sDeleteComment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComment, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteComment})
-var sDeleteCustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomMetadata, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCustomMetadata})
-var sDeleteDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDocument, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDocument})
-var sDeleteDocumentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDocumentVersion, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDocumentVersion})
-var sDeleteFolder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFolder, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFolder})
-var sDeleteFolderContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFolderContents, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFolderContents})
-var sDeleteLabels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabels, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLabels})
-var sDeleteNotificationSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationSubscription, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNotificationSubscription})
-var sDeleteUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUser, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteUser})
-var sDescribeActivities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeActivities, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDescribeActivities})
-var sDescribeComments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeComments, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDescribeComments})
-var sDescribeDocumentVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDocumentVersions, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDocumentVersions})
-var sDescribeFolderContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFolderContents, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFolderContents})
-var sDescribeGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroups, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eDescribeGroups})
-var sDescribeNotificationSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationSubscriptions, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eDescribeNotificationSubscriptions})
-var sDescribeResourcePermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePermissions, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResourcePermissions})
-var sDescribeRootFolders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRootFolders, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRootFolders})
-var sDescribeUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUsers, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eDescribeUsers})
-var sGetCurrentUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCurrentUser, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetCurrentUser})
-var sGetDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocument, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetDocument})
-var sGetDocumentPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentPath, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetDocumentPath})
-var sGetDocumentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentVersion, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetDocumentVersion})
-var sGetFolder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFolder, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetFolder})
-var sGetFolderPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFolderPath, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetFolderPath})
-var sGetResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResources, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eGetResources})
-var sInitiateDocumentVersionUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateDocumentVersionUpload, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eInitiateDocumentVersionUpload})
-var sRemoveAllResourcePermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAllResourcePermissions, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eRemoveAllResourcePermissions})
-var sRemoveResourcePermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveResourcePermission, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eRemoveResourcePermission})
-var sRestoreDocumentVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreDocumentVersions, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eRestoreDocumentVersions})
-var sSearchResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResources, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eSearchResources})
-var sUpdateDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDocument, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDocument})
-var sUpdateDocumentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDocumentVersion, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDocumentVersion})
-var sUpdateFolder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFolder, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFolder})
-var sUpdateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUser, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUser})
-var s_AWSGorillaBoyService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSGorillaBoyService, Traits: &t44, Type: smithy.ShapeTypeService, Ext: &e_AWSGorillaBoyService})
-var sActivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivity, Members: &mActivity, Type: smithy.ShapeTypeStructure, Ext: &eActivity})
-var sActivity_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeEnum, Ext: &eActivity_Type})
-var sActivity_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeStamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eActivity_TimeStamp})
-var sActivity_IsIndirectActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsIndirectActivity", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eActivity_IsIndirectActivity})
-var sActivity_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eActivity_OrganizationId})
-var sActivity_Initiator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Initiator", ID: &iUserMetadata, Members: &mUserMetadata, Type: smithy.ShapeTypeStructure, Ext: &eActivity_Initiator})
-var sActivity_Participants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Participants", ID: &iParticipants, Members: &mParticipants, Type: smithy.ShapeTypeStructure, Ext: &eActivity_Participants})
-var sActivity_ResourceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceMetadata", ID: &iResourceMetadata, Members: &mResourceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eActivity_ResourceMetadata})
-var sActivity_OriginalParent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalParent", ID: &iResourceMetadata, Members: &mResourceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eActivity_OriginalParent})
-var sActivity_CommentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommentMetadata", ID: &iCommentMetadata, Members: &mCommentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eActivity_CommentMetadata})
-var s_ActivityNamesFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivityNamesFilterType, Type: smithy.ShapeTypeString, Ext: &e_ActivityNamesFilterType})
-var sActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeEnum, Ext: &eActivityType})
-var sActivityType_DOCUMENT_CHECKED_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_CHECKED_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_CHECKED_IN})
-var sActivityType_DOCUMENT_CHECKED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_CHECKED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_CHECKED_OUT})
-var sActivityType_DOCUMENT_RENAMED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_RENAMED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_RENAMED})
-var sActivityType_DOCUMENT_VERSION_UPLOADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_VERSION_UPLOADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_VERSION_UPLOADED})
-var sActivityType_DOCUMENT_VERSION_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_VERSION_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_VERSION_DELETED})
-var sActivityType_DOCUMENT_VERSION_VIEWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_VERSION_VIEWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_VERSION_VIEWED})
-var sActivityType_DOCUMENT_VERSION_DOWNLOADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_VERSION_DOWNLOADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_VERSION_DOWNLOADED})
-var sActivityType_DOCUMENT_RECYCLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_RECYCLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_RECYCLED})
-var sActivityType_DOCUMENT_RESTORED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_RESTORED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_RESTORED})
-var sActivityType_DOCUMENT_REVERTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_REVERTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_REVERTED})
-var sActivityType_DOCUMENT_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_SHARED})
-var sActivityType_DOCUMENT_UNSHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_UNSHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_UNSHARED})
-var sActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_SHARE_PERMISSION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED})
-var sActivityType_DOCUMENT_SHAREABLE_LINK_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_SHAREABLE_LINK_CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_SHAREABLE_LINK_CREATED})
-var sActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_SHAREABLE_LINK_REMOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED})
-var sActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED})
-var sActivityType_DOCUMENT_MOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_MOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_MOVED})
-var sActivityType_DOCUMENT_COMMENT_ADDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_COMMENT_ADDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_COMMENT_ADDED})
-var sActivityType_DOCUMENT_COMMENT_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_COMMENT_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_COMMENT_DELETED})
-var sActivityType_DOCUMENT_ANNOTATION_ADDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_ANNOTATION_ADDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_ANNOTATION_ADDED})
-var sActivityType_DOCUMENT_ANNOTATION_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_ANNOTATION_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_DOCUMENT_ANNOTATION_DELETED})
-var sActivityType_FOLDER_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_CREATED})
-var sActivityType_FOLDER_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_DELETED})
-var sActivityType_FOLDER_RENAMED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_RENAMED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_RENAMED})
-var sActivityType_FOLDER_RECYCLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_RECYCLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_RECYCLED})
-var sActivityType_FOLDER_RESTORED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_RESTORED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_RESTORED})
-var sActivityType_FOLDER_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_SHARED})
-var sActivityType_FOLDER_UNSHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_UNSHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_UNSHARED})
-var sActivityType_FOLDER_SHARE_PERMISSION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_SHARE_PERMISSION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_SHARE_PERMISSION_CHANGED})
-var sActivityType_FOLDER_SHAREABLE_LINK_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_SHAREABLE_LINK_CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_SHAREABLE_LINK_CREATED})
-var sActivityType_FOLDER_SHAREABLE_LINK_REMOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_SHAREABLE_LINK_REMOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_SHAREABLE_LINK_REMOVED})
-var sActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED})
-var sActivityType_FOLDER_MOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER_MOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityType_FOLDER_MOVED})
-var s_AdditionalResponseFieldsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalResponseFieldsList, Members: &m_AdditionalResponseFieldsList, Type: smithy.ShapeTypeList, Ext: &e_AdditionalResponseFieldsList})
-var s_AdditionalResponseFieldsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdditionalResponseFieldType, Members: &mAdditionalResponseFieldType, Type: smithy.ShapeTypeEnum, Ext: &e_AdditionalResponseFieldsList_member})
-var sAdditionalResponseFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalResponseFieldType, Members: &mAdditionalResponseFieldType, Type: smithy.ShapeTypeEnum, Ext: &eAdditionalResponseFieldType})
-var sAdditionalResponseFieldType_WEBURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBURL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalResponseFieldType_WEBURL})
-var s_AuthenticationHeaderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthenticationHeaderType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_AuthenticationHeaderType})
-var sBooleanEnumType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBooleanEnumType, Members: &mBooleanEnumType, Type: smithy.ShapeTypeEnum, Ext: &eBooleanEnumType})
-var sBooleanEnumType_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBooleanEnumType_TRUE})
-var sBooleanEnumType_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBooleanEnumType_FALSE})
-var s_BooleanType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanType})
-var sComment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComment, Members: &mComment, Type: smithy.ShapeTypeStructure, Ext: &eComment})
-var sComment_CommentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommentId", ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &eComment_CommentId})
-var sComment_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &eComment_ParentId})
-var sComment_ThreadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThreadId", ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &eComment_ThreadId})
-var sComment_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_CommentTextType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eComment_Text})
-var sComment_Contributor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contributor", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eComment_Contributor})
-var sComment_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eComment_CreatedTimestamp})
-var sComment_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCommentStatusType, Members: &mCommentStatusType, Type: smithy.ShapeTypeEnum, Ext: &eComment_Status})
-var sComment_Visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visibility", ID: &iCommentVisibilityType, Members: &mCommentVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eComment_Visibility})
-var sComment_RecipientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecipientId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eComment_RecipientId})
-var s_CommentIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &e_CommentIdType})
-var s_CommentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommentList, Members: &m_CommentList, Type: smithy.ShapeTypeList, Ext: &e_CommentList})
-var s_CommentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComment, Members: &mComment, Type: smithy.ShapeTypeStructure, Ext: &e_CommentList_member})
-var sCommentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommentMetadata, Members: &mCommentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eCommentMetadata})
-var sCommentMetadata_CommentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommentId", ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &eCommentMetadata_CommentId})
-var sCommentMetadata_Contributor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contributor", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eCommentMetadata_Contributor})
-var sCommentMetadata_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eCommentMetadata_CreatedTimestamp})
-var sCommentMetadata_CommentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommentStatus", ID: &iCommentStatusType, Members: &mCommentStatusType, Type: smithy.ShapeTypeEnum, Ext: &eCommentMetadata_CommentStatus})
-var sCommentMetadata_RecipientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecipientId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eCommentMetadata_RecipientId})
-var sCommentMetadata_ContributorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContributorId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eCommentMetadata_ContributorId})
-var sCommentStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommentStatusType, Members: &mCommentStatusType, Type: smithy.ShapeTypeEnum, Ext: &eCommentStatusType})
-var sCommentStatusType_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCommentStatusType_DRAFT})
-var sCommentStatusType_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCommentStatusType_PUBLISHED})
-var sCommentStatusType_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCommentStatusType_DELETED})
-var s_CommentTextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommentTextType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_CommentTextType})
-var sCommentVisibilityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommentVisibilityType, Members: &mCommentVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eCommentVisibilityType})
-var sCommentVisibilityType_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCommentVisibilityType_PUBLIC})
-var sCommentVisibilityType_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCommentVisibilityType_PRIVATE})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConflictingOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictingOperationException, Members: &mConflictingOperationException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eConflictingOperationException})
-var sConflictingOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eConflictingOperationException_Message})
-var sContentCategoryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentCategoryType, Members: &mContentCategoryType, Type: smithy.ShapeTypeEnum, Ext: &eContentCategoryType})
-var sContentCategoryType_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_IMAGE})
-var sContentCategoryType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_DOCUMENT})
-var sContentCategoryType_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_PDF})
-var sContentCategoryType_SPREADSHEET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPREADSHEET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_SPREADSHEET})
-var sContentCategoryType_PRESENTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESENTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_PRESENTATION})
-var sContentCategoryType_AUDIO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_AUDIO})
-var sContentCategoryType_VIDEO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIDEO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_VIDEO})
-var sContentCategoryType_SOURCE_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_SOURCE_CODE})
-var sContentCategoryType_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentCategoryType_OTHER})
-var s_CustomMetadataKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomMetadataKeyList, Members: &m_CustomMetadataKeyList, Type: smithy.ShapeTypeList, Ext: &e_CustomMetadataKeyList})
-var s_CustomMetadataKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CustomMetadataKeyType, Type: smithy.ShapeTypeString, Ext: &e_CustomMetadataKeyList_member})
-var s_CustomMetadataKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomMetadataKeyType, Type: smithy.ShapeTypeString, Ext: &e_CustomMetadataKeyType})
-var sCustomMetadataLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomMetadataLimitExceededException, Members: &mCustomMetadataLimitExceededException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eCustomMetadataLimitExceededException})
-var sCustomMetadataLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCustomMetadataLimitExceededException_Message})
-var s_CustomMetadataMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomMetadataMap, Members: &m_CustomMetadataMap, Type: smithy.ShapeTypeMap, Ext: &e_CustomMetadataMap})
-var s_CustomMetadataMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_CustomMetadataKeyType, Type: smithy.ShapeTypeString, Ext: &e_CustomMetadataMap_key})
-var s_CustomMetadataMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_CustomMetadataValueType, Type: smithy.ShapeTypeString, Ext: &e_CustomMetadataMap_value})
-var s_CustomMetadataValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomMetadataValueType, Type: smithy.ShapeTypeString, Ext: &e_CustomMetadataValueType})
-var sDateRangeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDateRangeType, Members: &mDateRangeType, Type: smithy.ShapeTypeStructure, Ext: &eDateRangeType})
-var sDateRangeType_StartValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartValue", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDateRangeType_StartValue})
-var sDateRangeType_EndValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndValue", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDateRangeType_EndValue})
-var sDeactivatingLastSystemUserException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivatingLastSystemUserException, Members: &mDeactivatingLastSystemUserException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eDeactivatingLastSystemUserException})
-var sDeactivatingLastSystemUserException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eDeactivatingLastSystemUserException_Message})
-var sDeactivatingLastSystemUserException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ExceptionCodeType, Type: smithy.ShapeTypeString, Ext: &eDeactivatingLastSystemUserException_Code})
-var s_DocumentContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentContentType, Type: smithy.ShapeTypeString, Ext: &e_DocumentContentType})
-var sDocumentLockedForCommentsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentLockedForCommentsException, Members: &mDocumentLockedForCommentsException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eDocumentLockedForCommentsException})
-var sDocumentLockedForCommentsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eDocumentLockedForCommentsException_Message})
-var sDocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDocumentMetadata})
-var sDocumentMetadata_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eDocumentMetadata_Id})
-var sDocumentMetadata_CreatorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eDocumentMetadata_CreatorId})
-var sDocumentMetadata_ParentFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eDocumentMetadata_ParentFolderId})
-var sDocumentMetadata_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentMetadata_CreatedTimestamp})
-var sDocumentMetadata_ModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentMetadata_ModifiedTimestamp})
-var sDocumentMetadata_LatestVersionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestVersionMetadata", ID: &iDocumentVersionMetadata, Members: &mDocumentVersionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDocumentMetadata_LatestVersionMetadata})
-var sDocumentMetadata_ResourceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceState", ID: &iResourceStateType, Members: &mResourceStateType, Type: smithy.ShapeTypeEnum, Ext: &eDocumentMetadata_ResourceState})
-var sDocumentMetadata_Labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Labels", ID: &i_SharedLabels, Members: &m_SharedLabels, Type: smithy.ShapeTypeList, Ext: &eDocumentMetadata_Labels})
-var s_DocumentMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentMetadataList, Members: &m_DocumentMetadataList, Type: smithy.ShapeTypeList, Ext: &e_DocumentMetadataList})
-var s_DocumentMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_DocumentMetadataList_member})
-var sDocumentSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentSourceType, Members: &mDocumentSourceType, Type: smithy.ShapeTypeEnum, Ext: &eDocumentSourceType})
-var sDocumentSourceType_ORIGINAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORIGINAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentSourceType_ORIGINAL})
-var sDocumentSourceType_WITH_COMMENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WITH_COMMENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentSourceType_WITH_COMMENTS})
-var s_DocumentSourceUrlMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentSourceUrlMap, Members: &m_DocumentSourceUrlMap, Type: smithy.ShapeTypeMap, Ext: &e_DocumentSourceUrlMap})
-var s_DocumentSourceUrlMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iDocumentSourceType, Members: &mDocumentSourceType, Type: smithy.ShapeTypeEnum, Ext: &e_DocumentSourceUrlMap_key})
-var s_DocumentSourceUrlMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_UrlType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &e_DocumentSourceUrlMap_value})
-var sDocumentStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentStatusType, Members: &mDocumentStatusType, Type: smithy.ShapeTypeEnum, Ext: &eDocumentStatusType})
-var sDocumentStatusType_INITIALIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentStatusType_INITIALIZED})
-var sDocumentStatusType_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentStatusType_ACTIVE})
-var sDocumentThumbnailType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentThumbnailType, Members: &mDocumentThumbnailType, Type: smithy.ShapeTypeEnum, Ext: &eDocumentThumbnailType})
-var sDocumentThumbnailType_SMALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentThumbnailType_SMALL})
-var sDocumentThumbnailType_SMALL_HQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMALL_HQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentThumbnailType_SMALL_HQ})
-var sDocumentThumbnailType_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentThumbnailType_LARGE})
-var s_DocumentThumbnailUrlMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentThumbnailUrlMap, Members: &m_DocumentThumbnailUrlMap, Type: smithy.ShapeTypeMap, Ext: &e_DocumentThumbnailUrlMap})
-var s_DocumentThumbnailUrlMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iDocumentThumbnailType, Members: &mDocumentThumbnailType, Type: smithy.ShapeTypeEnum, Ext: &e_DocumentThumbnailUrlMap_key})
-var s_DocumentThumbnailUrlMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_UrlType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &e_DocumentThumbnailUrlMap_value})
-var s_DocumentVersionIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentVersionIdType, Type: smithy.ShapeTypeString, Ext: &e_DocumentVersionIdType})
-var sDocumentVersionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentVersionMetadata, Members: &mDocumentVersionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDocumentVersionMetadata})
-var sDocumentVersionMetadata_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DocumentVersionIdType, Type: smithy.ShapeTypeString, Ext: &eDocumentVersionMetadata_Id})
-var sDocumentVersionMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDocumentVersionMetadata_Name})
-var sDocumentVersionMetadata_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_DocumentContentType, Type: smithy.ShapeTypeString, Ext: &eDocumentVersionMetadata_ContentType})
-var sDocumentVersionMetadata_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &eDocumentVersionMetadata_Size})
-var sDocumentVersionMetadata_Signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Signature", ID: &i_HashType, Type: smithy.ShapeTypeString, Ext: &eDocumentVersionMetadata_Signature})
-var sDocumentVersionMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDocumentStatusType, Members: &mDocumentStatusType, Type: smithy.ShapeTypeEnum, Ext: &eDocumentVersionMetadata_Status})
-var sDocumentVersionMetadata_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentVersionMetadata_CreatedTimestamp})
-var sDocumentVersionMetadata_ModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentVersionMetadata_ModifiedTimestamp})
-var sDocumentVersionMetadata_ContentCreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentCreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentVersionMetadata_ContentCreatedTimestamp})
-var sDocumentVersionMetadata_ContentModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentModifiedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentVersionMetadata_ContentModifiedTimestamp})
-var sDocumentVersionMetadata_CreatorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eDocumentVersionMetadata_CreatorId})
-var sDocumentVersionMetadata_Thumbnail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Thumbnail", ID: &i_DocumentThumbnailUrlMap, Members: &m_DocumentThumbnailUrlMap, Type: smithy.ShapeTypeMap, Ext: &eDocumentVersionMetadata_Thumbnail})
-var sDocumentVersionMetadata_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_DocumentSourceUrlMap, Members: &m_DocumentSourceUrlMap, Type: smithy.ShapeTypeMap, Ext: &eDocumentVersionMetadata_Source})
-var s_DocumentVersionMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentVersionMetadataList, Members: &m_DocumentVersionMetadataList, Type: smithy.ShapeTypeList, Ext: &e_DocumentVersionMetadataList})
-var s_DocumentVersionMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDocumentVersionMetadata, Members: &mDocumentVersionMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_DocumentVersionMetadataList_member})
-var sDocumentVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentVersionStatus, Members: &mDocumentVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDocumentVersionStatus})
-var sDocumentVersionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentVersionStatus_ACTIVE})
-var sDraftUploadOutOfSyncException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDraftUploadOutOfSyncException, Members: &mDraftUploadOutOfSyncException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eDraftUploadOutOfSyncException})
-var sDraftUploadOutOfSyncException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eDraftUploadOutOfSyncException_Message})
-var s_EmailAddressType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddressType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_EmailAddressType})
-var sEntityAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityAlreadyExistsException, Members: &mEntityAlreadyExistsException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eEntityAlreadyExistsException})
-var sEntityAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eEntityAlreadyExistsException_Message})
-var s_EntityIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityIdList, Members: &m_EntityIdList, Type: smithy.ShapeTypeList, Ext: &e_EntityIdList})
-var s_EntityIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &e_EntityIdList_member})
-var sEntityNotExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityNotExistsException, Members: &mEntityNotExistsException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eEntityNotExistsException})
-var sEntityNotExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eEntityNotExistsException_Message})
-var sEntityNotExistsException_EntityIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityIds", ID: &i_EntityIdList, Members: &m_EntityIdList, Type: smithy.ShapeTypeList, Ext: &eEntityNotExistsException_EntityIds})
-var s_ErrorMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessageType})
-var s_ExceptionCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionCodeType, Type: smithy.ShapeTypeString, Ext: &e_ExceptionCodeType})
-var sFailedDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedDependencyException, Members: &mFailedDependencyException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eFailedDependencyException})
-var sFailedDependencyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eFailedDependencyException_Message})
-var s_FieldNamesType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldNamesType, Type: smithy.ShapeTypeString, Ext: &e_FieldNamesType})
-var sFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilters, Members: &mFilters, Type: smithy.ShapeTypeStructure, Ext: &eFilters})
-var sFilters_TextLocales = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextLocales", ID: &i_TextLocaleTypeList, Members: &m_TextLocaleTypeList, Type: smithy.ShapeTypeList, Ext: &eFilters_TextLocales})
-var sFilters_ContentCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentCategories", ID: &i_SearchContentCategoryTypeList, Members: &m_SearchContentCategoryTypeList, Type: smithy.ShapeTypeList, Ext: &eFilters_ContentCategories})
-var sFilters_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_SearchResourceTypeList, Members: &m_SearchResourceTypeList, Type: smithy.ShapeTypeList, Ext: &eFilters_ResourceTypes})
-var sFilters_Labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Labels", ID: &i_SearchLabelList, Members: &m_SearchLabelList, Type: smithy.ShapeTypeList, Ext: &eFilters_Labels})
-var sFilters_Principals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Principals", ID: &i_SearchPrincipalTypeList, Members: &m_SearchPrincipalTypeList, Type: smithy.ShapeTypeList, Ext: &eFilters_Principals})
-var sFilters_AncestorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AncestorIds", ID: &i_SearchAncestorIdList, Members: &m_SearchAncestorIdList, Type: smithy.ShapeTypeList, Ext: &eFilters_AncestorIds})
-var sFilters_SearchCollectionTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchCollectionTypes", ID: &i_SearchCollectionTypeList, Members: &m_SearchCollectionTypeList, Type: smithy.ShapeTypeList, Ext: &eFilters_SearchCollectionTypes})
-var sFilters_SizeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeRange", ID: &iLongRangeType, Members: &mLongRangeType, Type: smithy.ShapeTypeStructure, Ext: &eFilters_SizeRange})
-var sFilters_CreatedRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedRange", ID: &iDateRangeType, Members: &mDateRangeType, Type: smithy.ShapeTypeStructure, Ext: &eFilters_CreatedRange})
-var sFilters_ModifiedRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedRange", ID: &iDateRangeType, Members: &mDateRangeType, Type: smithy.ShapeTypeStructure, Ext: &eFilters_ModifiedRange})
-var sFolderContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFolderContentType, Members: &mFolderContentType, Type: smithy.ShapeTypeEnum, Ext: &eFolderContentType})
-var sFolderContentType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderContentType_ALL})
-var sFolderContentType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderContentType_DOCUMENT})
-var sFolderContentType_FOLDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderContentType_FOLDER})
-var sFolderMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFolderMetadata, Members: &mFolderMetadata, Type: smithy.ShapeTypeStructure, Ext: &eFolderMetadata})
-var sFolderMetadata_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eFolderMetadata_Id})
-var sFolderMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eFolderMetadata_Name})
-var sFolderMetadata_CreatorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eFolderMetadata_CreatorId})
-var sFolderMetadata_ParentFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eFolderMetadata_ParentFolderId})
-var sFolderMetadata_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eFolderMetadata_CreatedTimestamp})
-var sFolderMetadata_ModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eFolderMetadata_ModifiedTimestamp})
-var sFolderMetadata_ResourceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceState", ID: &iResourceStateType, Members: &mResourceStateType, Type: smithy.ShapeTypeEnum, Ext: &eFolderMetadata_ResourceState})
-var sFolderMetadata_Signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Signature", ID: &i_HashType, Type: smithy.ShapeTypeString, Ext: &eFolderMetadata_Signature})
-var sFolderMetadata_Labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Labels", ID: &i_SharedLabels, Members: &m_SharedLabels, Type: smithy.ShapeTypeList, Ext: &eFolderMetadata_Labels})
-var sFolderMetadata_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &eFolderMetadata_Size})
-var sFolderMetadata_LatestVersionSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestVersionSize", ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &eFolderMetadata_LatestVersionSize})
-var s_FolderMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FolderMetadataList, Members: &m_FolderMetadataList, Type: smithy.ShapeTypeList, Ext: &e_FolderMetadataList})
-var s_FolderMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFolderMetadata, Members: &mFolderMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_FolderMetadataList_member})
-var sGroupMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupMetadata, Members: &mGroupMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGroupMetadata})
-var sGroupMetadata_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eGroupMetadata_Id})
-var sGroupMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_GroupNameType, Type: smithy.ShapeTypeString, Ext: &eGroupMetadata_Name})
-var s_GroupMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupMetadataList, Members: &m_GroupMetadataList, Type: smithy.ShapeTypeList, Ext: &e_GroupMetadataList})
-var s_GroupMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroupMetadata, Members: &mGroupMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_GroupMetadataList_member})
-var s_GroupNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupNameType, Type: smithy.ShapeTypeString, Ext: &e_GroupNameType})
-var s_HashType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HashType, Type: smithy.ShapeTypeString, Ext: &e_HashType})
-var s_HeaderNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderNameType, Type: smithy.ShapeTypeString, Ext: &e_HeaderNameType})
-var s_HeaderValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderValueType, Type: smithy.ShapeTypeString, Ext: &e_HeaderValueType})
-var s_IdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &e_IdType})
-var sIllegalUserStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIllegalUserStateException, Members: &mIllegalUserStateException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eIllegalUserStateException})
-var sIllegalUserStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eIllegalUserStateException_Message})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_Message})
-var sInvalidCommentOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCommentOperationException, Members: &mInvalidCommentOperationException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCommentOperationException})
-var sInvalidCommentOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidCommentOperationException_Message})
-var sInvalidOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidOperationException, Members: &mInvalidOperationException, Traits: &t52, Type: smithy.ShapeTypeStructure, Ext: &eInvalidOperationException})
-var sInvalidOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidOperationException_Message})
-var sInvalidPasswordException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPasswordException, Members: &mInvalidPasswordException, Traits: &t53, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPasswordException})
-var sInvalidPasswordException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidPasswordException_Message})
-var sLanguageCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCodeType, Members: &mLanguageCodeType, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCodeType})
-var sLanguageCodeType_AR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_AR})
-var sLanguageCodeType_BG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_BG})
-var sLanguageCodeType_BN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_BN})
-var sLanguageCodeType_DA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_DA})
-var sLanguageCodeType_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_DE})
-var sLanguageCodeType_CS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_CS})
-var sLanguageCodeType_EL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_EL})
-var sLanguageCodeType_EN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_EN})
-var sLanguageCodeType_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_ES})
-var sLanguageCodeType_FA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_FA})
-var sLanguageCodeType_FI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_FI})
-var sLanguageCodeType_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_FR})
-var sLanguageCodeType_HI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_HI})
-var sLanguageCodeType_HU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_HU})
-var sLanguageCodeType_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_ID})
-var sLanguageCodeType_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_IT})
-var sLanguageCodeType_JA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_JA})
-var sLanguageCodeType_KO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_KO})
-var sLanguageCodeType_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_LT})
-var sLanguageCodeType_LV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_LV})
-var sLanguageCodeType_NL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_NL})
-var sLanguageCodeType_NO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_NO})
-var sLanguageCodeType_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_PT})
-var sLanguageCodeType_RO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_RO})
-var sLanguageCodeType_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_RU})
-var sLanguageCodeType_SV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_SV})
-var sLanguageCodeType_SW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_SW})
-var sLanguageCodeType_TH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_TH})
-var sLanguageCodeType_TR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_TR})
-var sLanguageCodeType_ZH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_ZH})
-var sLanguageCodeType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeType_DEFAULT})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_LimitType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &e_LimitType})
-var sLocaleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocaleType, Members: &mLocaleType, Type: smithy.ShapeTypeEnum, Ext: &eLocaleType})
-var sLocaleType_EN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_EN})
-var sLocaleType_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_FR})
-var sLocaleType_KO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_KO})
-var sLocaleType_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_DE})
-var sLocaleType_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_ES})
-var sLocaleType_JA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_JA})
-var sLocaleType_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_RU})
-var sLocaleType_ZH_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_ZH_CN})
-var sLocaleType_ZH_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_ZH_TW})
-var sLocaleType_PT_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_PT_BR})
-var sLocaleType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocaleType_DEFAULT})
-var sLongRangeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLongRangeType, Members: &mLongRangeType, Type: smithy.ShapeTypeStructure, Ext: &eLongRangeType})
-var sLongRangeType_StartValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartValue", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eLongRangeType_StartValue})
-var sLongRangeType_EndValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndValue", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eLongRangeType_EndValue})
-var s_LongType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &e_LongType})
-var s_MarkerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &e_MarkerType})
-var s_MessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_MessageType})
-var s_NextMarkerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextMarkerType, Type: smithy.ShapeTypeString, Ext: &e_NextMarkerType})
-var sNotificationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationOptions, Members: &mNotificationOptions, Type: smithy.ShapeTypeStructure, Ext: &eNotificationOptions})
-var sNotificationOptions_SendEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendEmail", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eNotificationOptions_SendEmail})
-var sNotificationOptions_EmailMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailMessage", ID: &i_MessageType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eNotificationOptions_EmailMessage})
-var sOrderByFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderByFieldType, Members: &mOrderByFieldType, Type: smithy.ShapeTypeEnum, Ext: &eOrderByFieldType})
-var sOrderByFieldType_RELEVANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELEVANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderByFieldType_RELEVANCE})
-var sOrderByFieldType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderByFieldType_NAME})
-var sOrderByFieldType_SIZE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIZE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderByFieldType_SIZE})
-var sOrderByFieldType_CREATED_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderByFieldType_CREATED_TIMESTAMP})
-var sOrderByFieldType_MODIFIED_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODIFIED_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderByFieldType_MODIFIED_TIMESTAMP})
-var sOrderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderType, Members: &mOrderType, Type: smithy.ShapeTypeEnum, Ext: &eOrderType})
-var sOrderType_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderType_ASCENDING})
-var sOrderType_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderType_DESCENDING})
-var s_OrganizationUserList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationUserList, Members: &m_OrganizationUserList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationUserList})
-var s_OrganizationUserList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationUserList_member})
-var s_PageMarkerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &e_PageMarkerType})
-var sParticipants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipants, Members: &mParticipants, Type: smithy.ShapeTypeStructure, Ext: &eParticipants})
-var sParticipants_Users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Users", ID: &i_UserMetadataList, Members: &m_UserMetadataList, Type: smithy.ShapeTypeList, Ext: &eParticipants_Users})
-var sParticipants_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_GroupMetadataList, Members: &m_GroupMetadataList, Type: smithy.ShapeTypeList, Ext: &eParticipants_Groups})
-var s_PasswordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PasswordType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_PasswordType})
-var sPermissionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionInfo, Members: &mPermissionInfo, Type: smithy.ShapeTypeStructure, Ext: &ePermissionInfo})
-var sPermissionInfo_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoleType, Members: &mRoleType, Type: smithy.ShapeTypeEnum, Ext: &ePermissionInfo_Role})
-var sPermissionInfo_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRolePermissionType, Members: &mRolePermissionType, Type: smithy.ShapeTypeEnum, Ext: &ePermissionInfo_Type})
-var s_PermissionInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionInfoList, Members: &m_PermissionInfoList, Type: smithy.ShapeTypeList, Ext: &e_PermissionInfoList})
-var s_PermissionInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermissionInfo, Members: &mPermissionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_PermissionInfoList_member})
-var s_PositiveIntegerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveIntegerType, Type: smithy.ShapeTypeInteger, Ext: &e_PositiveIntegerType})
-var s_PositiveSizeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveSizeType, Type: smithy.ShapeTypeLong, Ext: &e_PositiveSizeType})
-var sPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipal, Members: &mPrincipal, Type: smithy.ShapeTypeStructure, Ext: &ePrincipal})
-var sPrincipal_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &ePrincipal_Id})
-var sPrincipal_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &ePrincipal_Type})
-var sPrincipal_Roles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Roles", ID: &i_PermissionInfoList, Members: &m_PermissionInfoList, Type: smithy.ShapeTypeList, Ext: &ePrincipal_Roles})
-var s_PrincipalList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalList, Members: &m_PrincipalList, Type: smithy.ShapeTypeList, Ext: &e_PrincipalList})
-var s_PrincipalList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPrincipal, Members: &mPrincipal, Type: smithy.ShapeTypeStructure, Ext: &e_PrincipalList_member})
-var sPrincipalRoleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalRoleType, Members: &mPrincipalRoleType, Type: smithy.ShapeTypeEnum, Ext: &ePrincipalRoleType})
-var sPrincipalRoleType_VIEWER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIEWER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleType_VIEWER})
-var sPrincipalRoleType_CONTRIBUTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTRIBUTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleType_CONTRIBUTOR})
-var sPrincipalRoleType_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleType_OWNER})
-var sPrincipalRoleType_COOWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COOWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleType_COOWNER})
-var sPrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &ePrincipalType})
-var sPrincipalType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_USER})
-var sPrincipalType_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_GROUP})
-var sPrincipalType_INVITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_INVITE})
-var sPrincipalType_ANONYMOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANONYMOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_ANONYMOUS})
-var sPrincipalType_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_ORGANIZATION})
-var sProhibitedStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProhibitedStateException, Members: &mProhibitedStateException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eProhibitedStateException})
-var sProhibitedStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eProhibitedStateException_Message})
-var sRequestedEntityTooLargeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestedEntityTooLargeException, Members: &mRequestedEntityTooLargeException, Traits: &t54, Type: smithy.ShapeTypeStructure, Ext: &eRequestedEntityTooLargeException})
-var sRequestedEntityTooLargeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eRequestedEntityTooLargeException_Message})
-var sResourceAlreadyCheckedOutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyCheckedOutException, Members: &mResourceAlreadyCheckedOutException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyCheckedOutException})
-var sResourceAlreadyCheckedOutException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyCheckedOutException_Message})
-var sResourceCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCollectionType, Members: &mResourceCollectionType, Type: smithy.ShapeTypeEnum, Ext: &eResourceCollectionType})
-var sResourceCollectionType_SHARED_WITH_ME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED_WITH_ME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollectionType_SHARED_WITH_ME})
-var s_ResourceIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdType})
-var sResourceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceMetadata, Members: &mResourceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResourceMetadata})
-var sResourceMetadata_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceMetadata_Type})
-var sResourceMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eResourceMetadata_Name})
-var sResourceMetadata_OriginalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalName", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eResourceMetadata_OriginalName})
-var sResourceMetadata_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eResourceMetadata_Id})
-var sResourceMetadata_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Type: smithy.ShapeTypeString, Ext: &eResourceMetadata_VersionId})
-var sResourceMetadata_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &iUserMetadata, Members: &mUserMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResourceMetadata_Owner})
-var sResourceMetadata_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eResourceMetadata_ParentId})
-var s_ResourceNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceNameType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_ResourceNameType})
-var sResourcePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePath, Members: &mResourcePath, Type: smithy.ShapeTypeStructure, Ext: &eResourcePath})
-var sResourcePath_Components = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Components", ID: &i_ResourcePathComponentList, Members: &m_ResourcePathComponentList, Type: smithy.ShapeTypeList, Ext: &eResourcePath_Components})
-var sResourcePathComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePathComponent, Members: &mResourcePathComponent, Type: smithy.ShapeTypeStructure, Ext: &eResourcePathComponent})
-var sResourcePathComponent_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eResourcePathComponent_Id})
-var sResourcePathComponent_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eResourcePathComponent_Name})
-var s_ResourcePathComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePathComponentList, Members: &m_ResourcePathComponentList, Type: smithy.ShapeTypeList, Ext: &e_ResourcePathComponentList})
-var s_ResourcePathComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourcePathComponent, Members: &mResourcePathComponent, Type: smithy.ShapeTypeStructure, Ext: &e_ResourcePathComponentList_member})
-var sResourceSortType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSortType, Members: &mResourceSortType, Type: smithy.ShapeTypeEnum, Ext: &eResourceSortType})
-var sResourceSortType_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceSortType_DATE})
-var sResourceSortType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceSortType_NAME})
-var sResourceStateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceStateType, Members: &mResourceStateType, Type: smithy.ShapeTypeEnum, Ext: &eResourceStateType})
-var sResourceStateType_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStateType_ACTIVE})
-var sResourceStateType_RESTORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStateType_RESTORING})
-var sResourceStateType_RECYCLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECYCLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStateType_RECYCLING})
-var sResourceStateType_RECYCLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECYCLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStateType_RECYCLED})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_FOLDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_FOLDER})
-var sResourceType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DOCUMENT})
-var sResponseItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseItem, Members: &mResponseItem, Type: smithy.ShapeTypeStructure, Ext: &eResponseItem})
-var sResponseItem_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResponseItemType, Members: &mResponseItemType, Type: smithy.ShapeTypeEnum, Ext: &eResponseItem_ResourceType})
-var sResponseItem_WebUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebUrl", ID: &i_ResponseItemWebUrl, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eResponseItem_WebUrl})
-var sResponseItem_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResponseItem_DocumentMetadata})
-var sResponseItem_FolderMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderMetadata", ID: &iFolderMetadata, Members: &mFolderMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResponseItem_FolderMetadata})
-var sResponseItem_CommentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommentMetadata", ID: &iCommentMetadata, Members: &mCommentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResponseItem_CommentMetadata})
-var sResponseItem_DocumentVersionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentVersionMetadata", ID: &iDocumentVersionMetadata, Members: &mDocumentVersionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResponseItem_DocumentVersionMetadata})
-var s_ResponseItemsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseItemsList, Members: &m_ResponseItemsList, Type: smithy.ShapeTypeList, Ext: &e_ResponseItemsList})
-var s_ResponseItemsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResponseItem, Members: &mResponseItem, Type: smithy.ShapeTypeStructure, Ext: &e_ResponseItemsList_member})
-var sResponseItemType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseItemType, Members: &mResponseItemType, Type: smithy.ShapeTypeEnum, Ext: &eResponseItemType})
-var sResponseItemType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponseItemType_DOCUMENT})
-var sResponseItemType_FOLDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponseItemType_FOLDER})
-var sResponseItemType_COMMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponseItemType_COMMENT})
-var sResponseItemType_DOCUMENT_VERSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_VERSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponseItemType_DOCUMENT_VERSION})
-var s_ResponseItemWebUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseItemWebUrl, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_ResponseItemWebUrl})
-var sRolePermissionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRolePermissionType, Members: &mRolePermissionType, Type: smithy.ShapeTypeEnum, Ext: &eRolePermissionType})
-var sRolePermissionType_DIRECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIRECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRolePermissionType_DIRECT})
-var sRolePermissionType_INHERITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INHERITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRolePermissionType_INHERITED})
-var sRoleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoleType, Members: &mRoleType, Type: smithy.ShapeTypeEnum, Ext: &eRoleType})
-var sRoleType_VIEWER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIEWER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoleType_VIEWER})
-var sRoleType_CONTRIBUTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTRIBUTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoleType_CONTRIBUTOR})
-var sRoleType_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoleType_OWNER})
-var sRoleType_COOWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COOWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoleType_COOWNER})
-var s_SearchAncestorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchAncestorId, Type: smithy.ShapeTypeString, Ext: &e_SearchAncestorId})
-var s_SearchAncestorIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchAncestorIdList, Members: &m_SearchAncestorIdList, Type: smithy.ShapeTypeList, Ext: &e_SearchAncestorIdList})
-var s_SearchAncestorIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SearchAncestorId, Type: smithy.ShapeTypeString, Ext: &e_SearchAncestorIdList_member})
-var sSearchCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCollectionType, Members: &mSearchCollectionType, Type: smithy.ShapeTypeEnum, Ext: &eSearchCollectionType})
-var sSearchCollectionType_OWNED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OWNED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCollectionType_OWNED})
-var sSearchCollectionType_SHARED_WITH_ME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED_WITH_ME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCollectionType_SHARED_WITH_ME})
-var s_SearchCollectionTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchCollectionTypeList, Members: &m_SearchCollectionTypeList, Type: smithy.ShapeTypeList, Ext: &e_SearchCollectionTypeList})
-var s_SearchCollectionTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchCollectionType, Members: &mSearchCollectionType, Type: smithy.ShapeTypeEnum, Ext: &e_SearchCollectionTypeList_member})
-var s_SearchContentCategoryTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchContentCategoryTypeList, Members: &m_SearchContentCategoryTypeList, Type: smithy.ShapeTypeList, Ext: &e_SearchContentCategoryTypeList})
-var s_SearchContentCategoryTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContentCategoryType, Members: &mContentCategoryType, Type: smithy.ShapeTypeEnum, Ext: &e_SearchContentCategoryTypeList_member})
-var s_SearchLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchLabel, Type: smithy.ShapeTypeString, Ext: &e_SearchLabel})
-var s_SearchLabelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchLabelList, Members: &m_SearchLabelList, Type: smithy.ShapeTypeList, Ext: &e_SearchLabelList})
-var s_SearchLabelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SearchLabel, Type: smithy.ShapeTypeString, Ext: &e_SearchLabelList_member})
-var s_SearchMarkerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchMarkerType, Type: smithy.ShapeTypeString, Ext: &e_SearchMarkerType})
-var s_SearchPrincipalRoleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchPrincipalRoleList, Members: &m_SearchPrincipalRoleList, Type: smithy.ShapeTypeList, Ext: &e_SearchPrincipalRoleList})
-var s_SearchPrincipalRoleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPrincipalRoleType, Members: &mPrincipalRoleType, Type: smithy.ShapeTypeEnum, Ext: &e_SearchPrincipalRoleList_member})
-var sSearchPrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPrincipalType, Members: &mSearchPrincipalType, Type: smithy.ShapeTypeStructure, Ext: &eSearchPrincipalType})
-var sSearchPrincipalType_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eSearchPrincipalType_Id})
-var sSearchPrincipalType_Roles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Roles", ID: &i_SearchPrincipalRoleList, Members: &m_SearchPrincipalRoleList, Type: smithy.ShapeTypeList, Ext: &eSearchPrincipalType_Roles})
-var s_SearchPrincipalTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchPrincipalTypeList, Members: &m_SearchPrincipalTypeList, Type: smithy.ShapeTypeList, Ext: &e_SearchPrincipalTypeList})
-var s_SearchPrincipalTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchPrincipalType, Members: &mSearchPrincipalType, Type: smithy.ShapeTypeStructure, Ext: &e_SearchPrincipalTypeList_member})
-var sSearchQueryScopeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchQueryScopeType, Members: &mSearchQueryScopeType, Type: smithy.ShapeTypeEnum, Ext: &eSearchQueryScopeType})
-var sSearchQueryScopeType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchQueryScopeType_NAME})
-var sSearchQueryScopeType_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchQueryScopeType_CONTENT})
-var s_SearchQueryScopeTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchQueryScopeTypeList, Members: &m_SearchQueryScopeTypeList, Type: smithy.ShapeTypeList, Ext: &e_SearchQueryScopeTypeList})
-var s_SearchQueryScopeTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchQueryScopeType, Members: &mSearchQueryScopeType, Type: smithy.ShapeTypeEnum, Ext: &e_SearchQueryScopeTypeList_member})
-var s_SearchQueryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchQueryType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_SearchQueryType})
-var sSearchResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResourceType, Members: &mSearchResourceType, Type: smithy.ShapeTypeEnum, Ext: &eSearchResourceType})
-var sSearchResourceType_FOLDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOLDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourceType_FOLDER})
-var sSearchResourceType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourceType_DOCUMENT})
-var sSearchResourceType_COMMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourceType_COMMENT})
-var sSearchResourceType_DOCUMENT_VERSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_VERSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourceType_DOCUMENT_VERSION})
-var s_SearchResourceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchResourceTypeList, Members: &m_SearchResourceTypeList, Type: smithy.ShapeTypeList, Ext: &e_SearchResourceTypeList})
-var s_SearchResourceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchResourceType, Members: &mSearchResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_SearchResourceTypeList_member})
-var s_SearchResultsLimitType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchResultsLimitType, Type: smithy.ShapeTypeInteger, Ext: &e_SearchResultsLimitType})
-var s_SearchResultSortList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchResultSortList, Members: &m_SearchResultSortList, Type: smithy.ShapeTypeList, Ext: &e_SearchResultSortList})
-var s_SearchResultSortList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchSortResult, Members: &mSearchSortResult, Type: smithy.ShapeTypeStructure, Ext: &e_SearchResultSortList_member})
-var sSearchSortResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSortResult, Members: &mSearchSortResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchSortResult})
-var sSearchSortResult_Field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Field", ID: &iOrderByFieldType, Members: &mOrderByFieldType, Type: smithy.ShapeTypeEnum, Ext: &eSearchSortResult_Field})
-var sSearchSortResult_Order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Order", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSearchSortResult_Order})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t55, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
-var s_SharedLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharedLabel, Type: smithy.ShapeTypeString, Ext: &e_SharedLabel})
-var s_SharedLabels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharedLabels, Members: &m_SharedLabels, Type: smithy.ShapeTypeList, Ext: &e_SharedLabels})
-var s_SharedLabels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SharedLabel, Type: smithy.ShapeTypeString, Ext: &e_SharedLabels_member})
-var sSharePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSharePrincipal, Members: &mSharePrincipal, Type: smithy.ShapeTypeStructure, Ext: &eSharePrincipal})
-var sSharePrincipal_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eSharePrincipal_Id})
-var sSharePrincipal_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eSharePrincipal_Type})
-var sSharePrincipal_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoleType, Members: &mRoleType, Type: smithy.ShapeTypeEnum, Ext: &eSharePrincipal_Role})
-var s_SharePrincipalList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharePrincipalList, Members: &m_SharePrincipalList, Type: smithy.ShapeTypeList, Ext: &e_SharePrincipalList})
-var s_SharePrincipalList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSharePrincipal, Members: &mSharePrincipal, Type: smithy.ShapeTypeStructure, Ext: &e_SharePrincipalList_member})
-var sShareResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareResult, Members: &mShareResult, Type: smithy.ShapeTypeStructure, Ext: &eShareResult})
-var sShareResult_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eShareResult_PrincipalId})
-var sShareResult_InviteePrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InviteePrincipalId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eShareResult_InviteePrincipalId})
-var sShareResult_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoleType, Members: &mRoleType, Type: smithy.ShapeTypeEnum, Ext: &eShareResult_Role})
-var sShareResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iShareStatusType, Members: &mShareStatusType, Type: smithy.ShapeTypeEnum, Ext: &eShareResult_Status})
-var sShareResult_ShareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eShareResult_ShareId})
-var sShareResult_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_MessageType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eShareResult_StatusMessage})
-var s_ShareResultsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShareResultsList, Members: &m_ShareResultsList, Type: smithy.ShapeTypeList, Ext: &e_ShareResultsList})
-var s_ShareResultsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iShareResult, Members: &mShareResult, Type: smithy.ShapeTypeStructure, Ext: &e_ShareResultsList_member})
-var sShareStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareStatusType, Members: &mShareStatusType, Type: smithy.ShapeTypeEnum, Ext: &eShareStatusType})
-var sShareStatusType_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatusType_SUCCESS})
-var sShareStatusType_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatusType_FAILURE})
-var s_SignedHeaderMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignedHeaderMap, Members: &m_SignedHeaderMap, Type: smithy.ShapeTypeMap, Ext: &e_SignedHeaderMap})
-var s_SignedHeaderMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_HeaderNameType, Type: smithy.ShapeTypeString, Ext: &e_SignedHeaderMap_key})
-var s_SignedHeaderMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_HeaderValueType, Type: smithy.ShapeTypeString, Ext: &e_SignedHeaderMap_value})
-var s_SizeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &e_SizeType})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASC})
-var sSortOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESC})
-var sStorageLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageLimitExceededException, Members: &mStorageLimitExceededException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eStorageLimitExceededException})
-var sStorageLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eStorageLimitExceededException_Message})
-var sStorageLimitWillExceedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageLimitWillExceedException, Members: &mStorageLimitWillExceedException, Traits: &t54, Type: smithy.ShapeTypeStructure, Ext: &eStorageLimitWillExceedException})
-var sStorageLimitWillExceedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eStorageLimitWillExceedException_Message})
-var sStorageRuleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageRuleType, Members: &mStorageRuleType, Type: smithy.ShapeTypeStructure, Ext: &eStorageRuleType})
-var sStorageRuleType_StorageAllocatedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageAllocatedInBytes", ID: &i_PositiveSizeType, Type: smithy.ShapeTypeLong, Ext: &eStorageRuleType_StorageAllocatedInBytes})
-var sStorageRuleType_StorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageType", ID: &iStorageType, Members: &mStorageType, Type: smithy.ShapeTypeEnum, Ext: &eStorageRuleType_StorageType})
-var sStorageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageType, Members: &mStorageType, Type: smithy.ShapeTypeEnum, Ext: &eStorageType})
-var sStorageType_UNLIMITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNLIMITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageType_UNLIMITED})
-var sStorageType_QUOTA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUOTA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageType_QUOTA})
-var sSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eSubscription})
-var sSubscription_SubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eSubscription_SubscriptionId})
-var sSubscription_EndPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndPoint", ID: &i_SubscriptionEndPointType, Type: smithy.ShapeTypeString, Ext: &eSubscription_EndPoint})
-var sSubscription_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iSubscriptionProtocolType, Members: &mSubscriptionProtocolType, Type: smithy.ShapeTypeEnum, Ext: &eSubscription_Protocol})
-var s_SubscriptionEndPointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionEndPointType, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionEndPointType})
-var s_SubscriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionList})
-var s_SubscriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionList_member})
-var sSubscriptionProtocolType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionProtocolType, Members: &mSubscriptionProtocolType, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionProtocolType})
-var sSubscriptionProtocolType_HTTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionProtocolType_HTTPS})
-var sSubscriptionProtocolType_SQS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionProtocolType_SQS})
-var sSubscriptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionType, Members: &mSubscriptionType, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionType})
-var sSubscriptionType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionType_ALL})
-var s_TextLocaleTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextLocaleTypeList, Members: &m_TextLocaleTypeList, Type: smithy.ShapeTypeList, Ext: &e_TextLocaleTypeList})
-var s_TextLocaleTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLanguageCodeType, Members: &mLanguageCodeType, Type: smithy.ShapeTypeEnum, Ext: &e_TextLocaleTypeList_member})
-var s_TimestampType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimestampType})
-var s_TimeZoneIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeZoneIdType, Type: smithy.ShapeTypeString, Ext: &e_TimeZoneIdType})
-var sTooManyLabelsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyLabelsException, Members: &mTooManyLabelsException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eTooManyLabelsException})
-var sTooManyLabelsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eTooManyLabelsException_Message})
-var sTooManySubscriptionsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManySubscriptionsException, Members: &mTooManySubscriptionsException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eTooManySubscriptionsException})
-var sTooManySubscriptionsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eTooManySubscriptionsException_Message})
-var sUnauthorizedOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedOperationException, Members: &mUnauthorizedOperationException, Traits: &t56, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedOperationException})
-var sUnauthorizedOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedOperationException_Message})
-var sUnauthorizedOperationException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ExceptionCodeType, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedOperationException_Code})
-var sUnauthorizedResourceAccessException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedResourceAccessException, Members: &mUnauthorizedResourceAccessException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedResourceAccessException})
-var sUnauthorizedResourceAccessException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedResourceAccessException_Message})
-var sUploadMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadMetadata, Members: &mUploadMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUploadMetadata})
-var sUploadMetadata_UploadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadUrl", ID: &i_UrlType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUploadMetadata_UploadUrl})
-var sUploadMetadata_SignedHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignedHeaders", ID: &i_SignedHeaderMap, Members: &m_SignedHeaderMap, Type: smithy.ShapeTypeMap, Ext: &eUploadMetadata_SignedHeaders})
-var s_UrlType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UrlType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_UrlType})
-var sUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUser})
-var sUser_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eUser_Id})
-var sUser_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_UsernameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUser_Username})
-var sUser_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddressType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUser_EmailAddress})
-var sUser_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUser_GivenName})
-var sUser_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUser_Surname})
-var sUser_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eUser_OrganizationId})
-var sUser_RootFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eUser_RootFolderId})
-var sUser_RecycleBinFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecycleBinFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eUser_RecycleBinFolderId})
-var sUser_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iUserStatusType, Members: &mUserStatusType, Type: smithy.ShapeTypeEnum, Ext: &eUser_Status})
-var sUser_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUser_Type})
-var sUser_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eUser_CreatedTimestamp})
-var sUser_ModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eUser_ModifiedTimestamp})
-var sUser_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneIdType, Type: smithy.ShapeTypeString, Ext: &eUser_TimeZoneId})
-var sUser_Locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locale", ID: &iLocaleType, Members: &mLocaleType, Type: smithy.ShapeTypeEnum, Ext: &eUser_Locale})
-var sUser_Storage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Storage", ID: &iUserStorageMetadata, Members: &mUserStorageMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUser_Storage})
-var s_UserActivities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserActivities, Members: &m_UserActivities, Type: smithy.ShapeTypeList, Ext: &e_UserActivities})
-var s_UserActivities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActivity, Members: &mActivity, Type: smithy.ShapeTypeStructure, Ext: &e_UserActivities_member})
-var s_UserAttributeValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserAttributeValueType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_UserAttributeValueType})
-var sUserFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserFilterType, Members: &mUserFilterType, Type: smithy.ShapeTypeEnum, Ext: &eUserFilterType})
-var sUserFilterType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserFilterType_ALL})
-var sUserFilterType_ACTIVE_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE_PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserFilterType_ACTIVE_PENDING})
-var s_UserIdsType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserIdsType, Type: smithy.ShapeTypeString, Ext: &e_UserIdsType})
-var sUserMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserMetadata, Members: &mUserMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUserMetadata})
-var sUserMetadata_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eUserMetadata_Id})
-var sUserMetadata_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_UsernameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUserMetadata_Username})
-var sUserMetadata_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUserMetadata_GivenName})
-var sUserMetadata_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUserMetadata_Surname})
-var sUserMetadata_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddressType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUserMetadata_EmailAddress})
-var s_UserMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserMetadataList, Members: &m_UserMetadataList, Type: smithy.ShapeTypeList, Ext: &e_UserMetadataList})
-var s_UserMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserMetadata, Members: &mUserMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_UserMetadataList_member})
-var s_UsernameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsernameType, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_UsernameType})
-var sUserSortType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserSortType, Members: &mUserSortType, Type: smithy.ShapeTypeEnum, Ext: &eUserSortType})
-var sUserSortType_USER_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserSortType_USER_NAME})
-var sUserSortType_FULL_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserSortType_FULL_NAME})
-var sUserSortType_STORAGE_LIMIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE_LIMIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserSortType_STORAGE_LIMIT})
-var sUserSortType_USER_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserSortType_USER_STATUS})
-var sUserSortType_STORAGE_USED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE_USED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserSortType_STORAGE_USED})
-var sUserStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserStatusType, Members: &mUserStatusType, Type: smithy.ShapeTypeEnum, Ext: &eUserStatusType})
-var sUserStatusType_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserStatusType_ACTIVE})
-var sUserStatusType_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserStatusType_INACTIVE})
-var sUserStatusType_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserStatusType_PENDING})
-var sUserStorageMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserStorageMetadata, Members: &mUserStorageMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUserStorageMetadata})
-var sUserStorageMetadata_StorageUtilizedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageUtilizedInBytes", ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &eUserStorageMetadata_StorageUtilizedInBytes})
-var sUserStorageMetadata_StorageRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageRule", ID: &iStorageRuleType, Members: &mStorageRuleType, Type: smithy.ShapeTypeStructure, Ext: &eUserStorageMetadata_StorageRule})
-var sUserType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUserType})
-var sUserType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_USER})
-var sUserType_ADMIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADMIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_ADMIN})
-var sUserType_POWERUSER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POWERUSER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_POWERUSER})
-var sUserType_MINIMALUSER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINIMALUSER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_MINIMALUSER})
-var sUserType_WORKSPACESUSER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKSPACESUSER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_WORKSPACESUSER})
-var sAbortDocumentVersionUploadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortDocumentVersionUploadRequest, Members: &mAbortDocumentVersionUploadRequest, Type: smithy.ShapeTypeStructure, Ext: &eAbortDocumentVersionUploadRequest})
-var sAbortDocumentVersionUploadRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eAbortDocumentVersionUploadRequest_AuthenticationToken})
-var sAbortDocumentVersionUploadRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eAbortDocumentVersionUploadRequest_DocumentId})
-var sAbortDocumentVersionUploadRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eAbortDocumentVersionUploadRequest_VersionId})
-var sActivateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateUserRequest, Members: &mActivateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eActivateUserRequest})
-var sActivateUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eActivateUserRequest_UserId})
-var sActivateUserRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eActivateUserRequest_AuthenticationToken})
-var sActivateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateUserResponse, Members: &mActivateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eActivateUserResponse})
-var sActivateUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eActivateUserResponse_User})
-var sAddResourcePermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddResourcePermissionsRequest, Members: &mAddResourcePermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddResourcePermissionsRequest})
-var sAddResourcePermissionsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eAddResourcePermissionsRequest_AuthenticationToken})
-var sAddResourcePermissionsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eAddResourcePermissionsRequest_ResourceId})
-var sAddResourcePermissionsRequest_Principals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Principals", ID: &i_SharePrincipalList, Members: &m_SharePrincipalList, Type: smithy.ShapeTypeList, Ext: &eAddResourcePermissionsRequest_Principals})
-var sAddResourcePermissionsRequest_NotificationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationOptions", ID: &iNotificationOptions, Members: &mNotificationOptions, Type: smithy.ShapeTypeStructure, Ext: &eAddResourcePermissionsRequest_NotificationOptions})
-var sAddResourcePermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddResourcePermissionsResponse, Members: &mAddResourcePermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddResourcePermissionsResponse})
-var sAddResourcePermissionsResponse_ShareResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareResults", ID: &i_ShareResultsList, Members: &m_ShareResultsList, Type: smithy.ShapeTypeList, Ext: &eAddResourcePermissionsResponse_ShareResults})
-var sCreateCommentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCommentRequest, Members: &mCreateCommentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCommentRequest})
-var sCreateCommentRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateCommentRequest_AuthenticationToken})
-var sCreateCommentRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateCommentRequest_DocumentId})
-var sCreateCommentRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateCommentRequest_VersionId})
-var sCreateCommentRequest_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &eCreateCommentRequest_ParentId})
-var sCreateCommentRequest_ThreadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThreadId", ID: &i_CommentIdType, Type: smithy.ShapeTypeString, Ext: &eCreateCommentRequest_ThreadId})
-var sCreateCommentRequest_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_CommentTextType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateCommentRequest_Text})
-var sCreateCommentRequest_Visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visibility", ID: &iCommentVisibilityType, Members: &mCommentVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCommentRequest_Visibility})
-var sCreateCommentRequest_NotifyCollaborators = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotifyCollaborators", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eCreateCommentRequest_NotifyCollaborators})
-var sCreateCommentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCommentResponse, Members: &mCreateCommentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCommentResponse})
-var sCreateCommentResponse_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &iComment, Members: &mComment, Type: smithy.ShapeTypeStructure, Ext: &eCreateCommentResponse_Comment})
-var sCreateCustomMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomMetadataRequest, Members: &mCreateCustomMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomMetadataRequest})
-var sCreateCustomMetadataRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateCustomMetadataRequest_AuthenticationToken})
-var sCreateCustomMetadataRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateCustomMetadataRequest_ResourceId})
-var sCreateCustomMetadataRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eCreateCustomMetadataRequest_VersionId})
-var sCreateCustomMetadataRequest_CustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomMetadata", ID: &i_CustomMetadataMap, Members: &m_CustomMetadataMap, Type: smithy.ShapeTypeMap, Ext: &eCreateCustomMetadataRequest_CustomMetadata})
-var sCreateCustomMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomMetadataResponse})
-var sCreateFolderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFolderRequest, Members: &mCreateFolderRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFolderRequest})
-var sCreateFolderRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateFolderRequest_AuthenticationToken})
-var sCreateFolderRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateFolderRequest_Name})
-var sCreateFolderRequest_ParentFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eCreateFolderRequest_ParentFolderId})
-var sCreateFolderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFolderResponse, Members: &mCreateFolderResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFolderResponse})
-var sCreateFolderResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iFolderMetadata, Members: &mFolderMetadata, Type: smithy.ShapeTypeStructure, Ext: &eCreateFolderResponse_Metadata})
-var sCreateLabelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelsRequest, Members: &mCreateLabelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLabelsRequest})
-var sCreateLabelsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateLabelsRequest_ResourceId})
-var sCreateLabelsRequest_Labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Labels", ID: &i_SharedLabels, Members: &m_SharedLabels, Type: smithy.ShapeTypeList, Ext: &eCreateLabelsRequest_Labels})
-var sCreateLabelsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateLabelsRequest_AuthenticationToken})
-var sCreateLabelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLabelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLabelsResponse})
-var sCreateNotificationSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationSubscriptionRequest, Members: &mCreateNotificationSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationSubscriptionRequest})
-var sCreateNotificationSubscriptionRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationSubscriptionRequest_OrganizationId})
-var sCreateNotificationSubscriptionRequest_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_SubscriptionEndPointType, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationSubscriptionRequest_Endpoint})
-var sCreateNotificationSubscriptionRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iSubscriptionProtocolType, Members: &mSubscriptionProtocolType, Type: smithy.ShapeTypeEnum, Ext: &eCreateNotificationSubscriptionRequest_Protocol})
-var sCreateNotificationSubscriptionRequest_SubscriptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionType", ID: &iSubscriptionType, Members: &mSubscriptionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateNotificationSubscriptionRequest_SubscriptionType})
-var sCreateNotificationSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationSubscriptionResponse, Members: &mCreateNotificationSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationSubscriptionResponse})
-var sCreateNotificationSubscriptionResponse_Subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subscription", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationSubscriptionResponse_Subscription})
-var sCreateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserRequest, Members: &mCreateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserRequest})
-var sCreateUserRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_OrganizationId})
-var sCreateUserRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_UsernameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Username})
-var sCreateUserRequest_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddressType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_EmailAddress})
-var sCreateUserRequest_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_GivenName})
-var sCreateUserRequest_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Surname})
-var sCreateUserRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_PasswordType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Password})
-var sCreateUserRequest_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneIdType, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_TimeZoneId})
-var sCreateUserRequest_StorageRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageRule", ID: &iStorageRuleType, Members: &mStorageRuleType, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserRequest_StorageRule})
-var sCreateUserRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_AuthenticationToken})
-var sCreateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserResponse, Members: &mCreateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserResponse})
-var sCreateUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserResponse_User})
-var sDeactivateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateUserRequest, Members: &mDeactivateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateUserRequest})
-var sDeactivateUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeactivateUserRequest_UserId})
-var sDeactivateUserRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeactivateUserRequest_AuthenticationToken})
-var sDeleteCommentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCommentRequest, Members: &mDeleteCommentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCommentRequest})
-var sDeleteCommentRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteCommentRequest_AuthenticationToken})
-var sDeleteCommentRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteCommentRequest_DocumentId})
-var sDeleteCommentRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteCommentRequest_VersionId})
-var sDeleteCommentRequest_CommentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommentId", ID: &i_CommentIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteCommentRequest_CommentId})
-var sDeleteCustomMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomMetadataRequest, Members: &mDeleteCustomMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomMetadataRequest})
-var sDeleteCustomMetadataRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomMetadataRequest_AuthenticationToken})
-var sDeleteCustomMetadataRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomMetadataRequest_ResourceId})
-var sDeleteCustomMetadataRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomMetadataRequest_VersionId})
-var sDeleteCustomMetadataRequest_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_CustomMetadataKeyList, Members: &m_CustomMetadataKeyList, Traits: &t61, Type: smithy.ShapeTypeList, Ext: &eDeleteCustomMetadataRequest_Keys})
-var sDeleteCustomMetadataRequest_DeleteAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteAll", ID: &i_BooleanType, Traits: &t62, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteCustomMetadataRequest_DeleteAll})
-var sDeleteCustomMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomMetadataResponse})
-var sDeleteDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDocumentRequest, Members: &mDeleteDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDocumentRequest})
-var sDeleteDocumentRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteDocumentRequest_AuthenticationToken})
-var sDeleteDocumentRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteDocumentRequest_DocumentId})
-var sDeleteDocumentVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDocumentVersionRequest, Members: &mDeleteDocumentVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDocumentVersionRequest})
-var sDeleteDocumentVersionRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteDocumentVersionRequest_AuthenticationToken})
-var sDeleteDocumentVersionRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteDocumentVersionRequest_DocumentId})
-var sDeleteDocumentVersionRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteDocumentVersionRequest_VersionId})
-var sDeleteDocumentVersionRequest_DeletePriorVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletePriorVersions", ID: &i_BooleanType, Traits: &t63, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDocumentVersionRequest_DeletePriorVersions})
-var sDeleteFolderContentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFolderContentsRequest, Members: &mDeleteFolderContentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFolderContentsRequest})
-var sDeleteFolderContentsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteFolderContentsRequest_AuthenticationToken})
-var sDeleteFolderContentsRequest_FolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteFolderContentsRequest_FolderId})
-var sDeleteFolderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFolderRequest, Members: &mDeleteFolderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFolderRequest})
-var sDeleteFolderRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteFolderRequest_AuthenticationToken})
-var sDeleteFolderRequest_FolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteFolderRequest_FolderId})
-var sDeleteLabelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabelsRequest, Members: &mDeleteLabelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLabelsRequest})
-var sDeleteLabelsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteLabelsRequest_ResourceId})
-var sDeleteLabelsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteLabelsRequest_AuthenticationToken})
-var sDeleteLabelsRequest_Labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Labels", ID: &i_SharedLabels, Members: &m_SharedLabels, Traits: &t64, Type: smithy.ShapeTypeList, Ext: &eDeleteLabelsRequest_Labels})
-var sDeleteLabelsRequest_DeleteAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteAll", ID: &i_BooleanType, Traits: &t62, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteLabelsRequest_DeleteAll})
-var sDeleteLabelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLabelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLabelsResponse})
-var sDeleteNotificationSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationSubscriptionRequest, Members: &mDeleteNotificationSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotificationSubscriptionRequest})
-var sDeleteNotificationSubscriptionRequest_SubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteNotificationSubscriptionRequest_SubscriptionId})
-var sDeleteNotificationSubscriptionRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteNotificationSubscriptionRequest_OrganizationId})
-var sDeleteUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUserRequest, Members: &mDeleteUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUserRequest})
-var sDeleteUserRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_AuthenticationToken})
-var sDeleteUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_UserId})
-var sDescribeActivitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeActivitiesRequest, Members: &mDescribeActivitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeActivitiesRequest})
-var sDescribeActivitiesRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesRequest_AuthenticationToken})
-var sDescribeActivitiesRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_TimestampType, Traits: &t65, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeActivitiesRequest_StartTime})
-var sDescribeActivitiesRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_TimestampType, Traits: &t66, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeActivitiesRequest_EndTime})
-var sDescribeActivitiesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesRequest_OrganizationId})
-var sDescribeActivitiesRequest_ActivityTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTypes", ID: &i_ActivityNamesFilterType, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesRequest_ActivityTypes})
-var sDescribeActivitiesRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_IdType, Traits: &t69, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesRequest_ResourceId})
-var sDescribeActivitiesRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_IdType, Traits: &t70, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesRequest_UserId})
-var sDescribeActivitiesRequest_IncludeIndirectActivities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeIndirectActivities", ID: &i_BooleanType, Traits: &t71, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeActivitiesRequest_IncludeIndirectActivities})
-var sDescribeActivitiesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeActivitiesRequest_Limit})
-var sDescribeActivitiesRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_SearchMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesRequest_Marker})
-var sDescribeActivitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeActivitiesResponse, Members: &mDescribeActivitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeActivitiesResponse})
-var sDescribeActivitiesResponse_UserActivities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserActivities", ID: &i_UserActivities, Members: &m_UserActivities, Type: smithy.ShapeTypeList, Ext: &eDescribeActivitiesResponse_UserActivities})
-var sDescribeActivitiesResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_SearchMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeActivitiesResponse_Marker})
-var sDescribeCommentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCommentsRequest, Members: &mDescribeCommentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCommentsRequest})
-var sDescribeCommentsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeCommentsRequest_AuthenticationToken})
-var sDescribeCommentsRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeCommentsRequest_DocumentId})
-var sDescribeCommentsRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeCommentsRequest_VersionId})
-var sDescribeCommentsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeCommentsRequest_Limit})
-var sDescribeCommentsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeCommentsRequest_Marker})
-var sDescribeCommentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCommentsResponse, Members: &mDescribeCommentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCommentsResponse})
-var sDescribeCommentsResponse_Comments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comments", ID: &i_CommentList, Members: &m_CommentList, Type: smithy.ShapeTypeList, Ext: &eDescribeCommentsResponse_Comments})
-var sDescribeCommentsResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeCommentsResponse_Marker})
-var sDescribeDocumentVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDocumentVersionsRequest, Members: &mDescribeDocumentVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDocumentVersionsRequest})
-var sDescribeDocumentVersionsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeDocumentVersionsRequest_AuthenticationToken})
-var sDescribeDocumentVersionsRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeDocumentVersionsRequest_DocumentId})
-var sDescribeDocumentVersionsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeDocumentVersionsRequest_Marker})
-var sDescribeDocumentVersionsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeDocumentVersionsRequest_Limit})
-var sDescribeDocumentVersionsRequest_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &i_FieldNamesType, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eDescribeDocumentVersionsRequest_Include})
-var sDescribeDocumentVersionsRequest_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_FieldNamesType, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDescribeDocumentVersionsRequest_Fields})
-var sDescribeDocumentVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDocumentVersionsResponse, Members: &mDescribeDocumentVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDocumentVersionsResponse})
-var sDescribeDocumentVersionsResponse_DocumentVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentVersions", ID: &i_DocumentVersionMetadataList, Members: &m_DocumentVersionMetadataList, Type: smithy.ShapeTypeList, Ext: &eDescribeDocumentVersionsResponse_DocumentVersions})
-var sDescribeDocumentVersionsResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeDocumentVersionsResponse_Marker})
-var sDescribeFolderContentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFolderContentsRequest, Members: &mDescribeFolderContentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFolderContentsRequest})
-var sDescribeFolderContentsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeFolderContentsRequest_AuthenticationToken})
-var sDescribeFolderContentsRequest_FolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeFolderContentsRequest_FolderId})
-var sDescribeFolderContentsRequest_Sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sort", ID: &iResourceSortType, Members: &mResourceSortType, Traits: &t76, Type: smithy.ShapeTypeEnum, Ext: &eDescribeFolderContentsRequest_Sort})
-var sDescribeFolderContentsRequest_Order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Order", ID: &iOrderType, Members: &mOrderType, Traits: &t77, Type: smithy.ShapeTypeEnum, Ext: &eDescribeFolderContentsRequest_Order})
-var sDescribeFolderContentsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeFolderContentsRequest_Limit})
-var sDescribeFolderContentsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeFolderContentsRequest_Marker})
-var sDescribeFolderContentsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iFolderContentType, Members: &mFolderContentType, Traits: &t78, Type: smithy.ShapeTypeEnum, Ext: &eDescribeFolderContentsRequest_Type})
-var sDescribeFolderContentsRequest_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &i_FieldNamesType, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eDescribeFolderContentsRequest_Include})
-var sDescribeFolderContentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFolderContentsResponse, Members: &mDescribeFolderContentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFolderContentsResponse})
-var sDescribeFolderContentsResponse_Folders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Folders", ID: &i_FolderMetadataList, Members: &m_FolderMetadataList, Type: smithy.ShapeTypeList, Ext: &eDescribeFolderContentsResponse_Folders})
-var sDescribeFolderContentsResponse_Documents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Documents", ID: &i_DocumentMetadataList, Members: &m_DocumentMetadataList, Type: smithy.ShapeTypeList, Ext: &eDescribeFolderContentsResponse_Documents})
-var sDescribeFolderContentsResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeFolderContentsResponse_Marker})
-var sDescribeGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroupsRequest, Members: &mDescribeGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGroupsRequest})
-var sDescribeGroupsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupsRequest_AuthenticationToken})
-var sDescribeGroupsRequest_SearchQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchQuery", ID: &i_SearchQueryType, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupsRequest_SearchQuery})
-var sDescribeGroupsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupsRequest_OrganizationId})
-var sDescribeGroupsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupsRequest_Marker})
-var sDescribeGroupsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntegerType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeGroupsRequest_Limit})
-var sDescribeGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroupsResponse, Members: &mDescribeGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGroupsResponse})
-var sDescribeGroupsResponse_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_GroupMetadataList, Members: &m_GroupMetadataList, Type: smithy.ShapeTypeList, Ext: &eDescribeGroupsResponse_Groups})
-var sDescribeGroupsResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupsResponse_Marker})
-var sDescribeNotificationSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationSubscriptionsRequest, Members: &mDescribeNotificationSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationSubscriptionsRequest})
-var sDescribeNotificationSubscriptionsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationSubscriptionsRequest_OrganizationId})
-var sDescribeNotificationSubscriptionsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationSubscriptionsRequest_Marker})
-var sDescribeNotificationSubscriptionsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeNotificationSubscriptionsRequest_Limit})
-var sDescribeNotificationSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationSubscriptionsResponse, Members: &mDescribeNotificationSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationSubscriptionsResponse})
-var sDescribeNotificationSubscriptionsResponse_Subscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subscriptions", ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &eDescribeNotificationSubscriptionsResponse_Subscriptions})
-var sDescribeNotificationSubscriptionsResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationSubscriptionsResponse_Marker})
-var sDescribeResourcePermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePermissionsRequest, Members: &mDescribeResourcePermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePermissionsRequest})
-var sDescribeResourcePermissionsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePermissionsRequest_AuthenticationToken})
-var sDescribeResourcePermissionsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePermissionsRequest_ResourceId})
-var sDescribeResourcePermissionsRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_IdType, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePermissionsRequest_PrincipalId})
-var sDescribeResourcePermissionsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeResourcePermissionsRequest_Limit})
-var sDescribeResourcePermissionsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePermissionsRequest_Marker})
-var sDescribeResourcePermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePermissionsResponse, Members: &mDescribeResourcePermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePermissionsResponse})
-var sDescribeResourcePermissionsResponse_Principals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Principals", ID: &i_PrincipalList, Members: &m_PrincipalList, Type: smithy.ShapeTypeList, Ext: &eDescribeResourcePermissionsResponse_Principals})
-var sDescribeResourcePermissionsResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePermissionsResponse_Marker})
-var sDescribeRootFoldersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRootFoldersRequest, Members: &mDescribeRootFoldersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRootFoldersRequest})
-var sDescribeRootFoldersRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeRootFoldersRequest_AuthenticationToken})
-var sDescribeRootFoldersRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeRootFoldersRequest_Limit})
-var sDescribeRootFoldersRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeRootFoldersRequest_Marker})
-var sDescribeRootFoldersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRootFoldersResponse, Members: &mDescribeRootFoldersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRootFoldersResponse})
-var sDescribeRootFoldersResponse_Folders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Folders", ID: &i_FolderMetadataList, Members: &m_FolderMetadataList, Type: smithy.ShapeTypeList, Ext: &eDescribeRootFoldersResponse_Folders})
-var sDescribeRootFoldersResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeRootFoldersResponse_Marker})
-var sDescribeUsersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUsersRequest, Members: &mDescribeUsersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUsersRequest})
-var sDescribeUsersRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersRequest_AuthenticationToken})
-var sDescribeUsersRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersRequest_OrganizationId})
-var sDescribeUsersRequest_UserIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserIds", ID: &i_UserIdsType, Traits: &t81, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersRequest_UserIds})
-var sDescribeUsersRequest_Query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Query", ID: &i_SearchQueryType, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersRequest_Query})
-var sDescribeUsersRequest_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &iUserFilterType, Members: &mUserFilterType, Traits: &t74, Type: smithy.ShapeTypeEnum, Ext: &eDescribeUsersRequest_Include})
-var sDescribeUsersRequest_Order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Order", ID: &iOrderType, Members: &mOrderType, Traits: &t77, Type: smithy.ShapeTypeEnum, Ext: &eDescribeUsersRequest_Order})
-var sDescribeUsersRequest_Sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sort", ID: &iUserSortType, Members: &mUserSortType, Traits: &t76, Type: smithy.ShapeTypeEnum, Ext: &eDescribeUsersRequest_Sort})
-var sDescribeUsersRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersRequest_Marker})
-var sDescribeUsersRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eDescribeUsersRequest_Limit})
-var sDescribeUsersRequest_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_FieldNamesType, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersRequest_Fields})
-var sDescribeUsersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUsersResponse, Members: &mDescribeUsersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUsersResponse})
-var sDescribeUsersResponse_Users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Users", ID: &i_OrganizationUserList, Members: &m_OrganizationUserList, Type: smithy.ShapeTypeList, Ext: &eDescribeUsersResponse_Users})
-var sDescribeUsersResponse_TotalNumberOfUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfUsers", ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &eDescribeUsersResponse_TotalNumberOfUsers})
-var sDescribeUsersResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeUsersResponse_Marker})
-var sGetCurrentUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCurrentUserRequest, Members: &mGetCurrentUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCurrentUserRequest})
-var sGetCurrentUserRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetCurrentUserRequest_AuthenticationToken})
-var sGetCurrentUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCurrentUserResponse, Members: &mGetCurrentUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCurrentUserResponse})
-var sGetCurrentUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eGetCurrentUserResponse_User})
-var sGetDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentRequest, Members: &mGetDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentRequest})
-var sGetDocumentRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetDocumentRequest_AuthenticationToken})
-var sGetDocumentRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetDocumentRequest_DocumentId})
-var sGetDocumentRequest_IncludeCustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCustomMetadata", ID: &i_BooleanType, Traits: &t83, Type: smithy.ShapeTypeBoolean, Ext: &eGetDocumentRequest_IncludeCustomMetadata})
-var sGetDocumentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentResponse, Members: &mGetDocumentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentResponse})
-var sGetDocumentResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentResponse_Metadata})
-var sGetDocumentResponse_CustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomMetadata", ID: &i_CustomMetadataMap, Members: &m_CustomMetadataMap, Type: smithy.ShapeTypeMap, Ext: &eGetDocumentResponse_CustomMetadata})
-var sGetDocumentPathRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentPathRequest, Members: &mGetDocumentPathRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentPathRequest})
-var sGetDocumentPathRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetDocumentPathRequest_AuthenticationToken})
-var sGetDocumentPathRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetDocumentPathRequest_DocumentId})
-var sGetDocumentPathRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eGetDocumentPathRequest_Limit})
-var sGetDocumentPathRequest_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_FieldNamesType, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetDocumentPathRequest_Fields})
-var sGetDocumentPathRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eGetDocumentPathRequest_Marker})
-var sGetDocumentPathResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentPathResponse, Members: &mGetDocumentPathResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentPathResponse})
-var sGetDocumentPathResponse_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &iResourcePath, Members: &mResourcePath, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentPathResponse_Path})
-var sGetDocumentVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentVersionRequest, Members: &mGetDocumentVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentVersionRequest})
-var sGetDocumentVersionRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetDocumentVersionRequest_AuthenticationToken})
-var sGetDocumentVersionRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetDocumentVersionRequest_DocumentId})
-var sGetDocumentVersionRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetDocumentVersionRequest_VersionId})
-var sGetDocumentVersionRequest_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_FieldNamesType, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetDocumentVersionRequest_Fields})
-var sGetDocumentVersionRequest_IncludeCustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCustomMetadata", ID: &i_BooleanType, Traits: &t83, Type: smithy.ShapeTypeBoolean, Ext: &eGetDocumentVersionRequest_IncludeCustomMetadata})
-var sGetDocumentVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentVersionResponse, Members: &mGetDocumentVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentVersionResponse})
-var sGetDocumentVersionResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iDocumentVersionMetadata, Members: &mDocumentVersionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentVersionResponse_Metadata})
-var sGetDocumentVersionResponse_CustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomMetadata", ID: &i_CustomMetadataMap, Members: &m_CustomMetadataMap, Type: smithy.ShapeTypeMap, Ext: &eGetDocumentVersionResponse_CustomMetadata})
-var sGetFolderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFolderRequest, Members: &mGetFolderRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFolderRequest})
-var sGetFolderRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetFolderRequest_AuthenticationToken})
-var sGetFolderRequest_FolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetFolderRequest_FolderId})
-var sGetFolderRequest_IncludeCustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCustomMetadata", ID: &i_BooleanType, Traits: &t83, Type: smithy.ShapeTypeBoolean, Ext: &eGetFolderRequest_IncludeCustomMetadata})
-var sGetFolderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFolderResponse, Members: &mGetFolderResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFolderResponse})
-var sGetFolderResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iFolderMetadata, Members: &mFolderMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetFolderResponse_Metadata})
-var sGetFolderResponse_CustomMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomMetadata", ID: &i_CustomMetadataMap, Members: &m_CustomMetadataMap, Type: smithy.ShapeTypeMap, Ext: &eGetFolderResponse_CustomMetadata})
-var sGetFolderPathRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFolderPathRequest, Members: &mGetFolderPathRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFolderPathRequest})
-var sGetFolderPathRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetFolderPathRequest_AuthenticationToken})
-var sGetFolderPathRequest_FolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetFolderPathRequest_FolderId})
-var sGetFolderPathRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eGetFolderPathRequest_Limit})
-var sGetFolderPathRequest_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_FieldNamesType, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetFolderPathRequest_Fields})
-var sGetFolderPathRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eGetFolderPathRequest_Marker})
-var sGetFolderPathResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFolderPathResponse, Members: &mGetFolderPathResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFolderPathResponse})
-var sGetFolderPathResponse_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &iResourcePath, Members: &mResourcePath, Type: smithy.ShapeTypeStructure, Ext: &eGetFolderPathResponse_Path})
-var sGetResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesRequest, Members: &mGetResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesRequest})
-var sGetResourcesRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetResourcesRequest_AuthenticationToken})
-var sGetResourcesRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_IdType, Traits: &t70, Type: smithy.ShapeTypeString, Ext: &eGetResourcesRequest_UserId})
-var sGetResourcesRequest_CollectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionType", ID: &iResourceCollectionType, Members: &mResourceCollectionType, Traits: &t84, Type: smithy.ShapeTypeEnum, Ext: &eGetResourcesRequest_CollectionType})
-var sGetResourcesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Traits: &t72, Type: smithy.ShapeTypeInteger, Ext: &eGetResourcesRequest_Limit})
-var sGetResourcesRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eGetResourcesRequest_Marker})
-var sGetResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesResponse, Members: &mGetResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesResponse})
-var sGetResourcesResponse_Folders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Folders", ID: &i_FolderMetadataList, Members: &m_FolderMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetResourcesResponse_Folders})
-var sGetResourcesResponse_Documents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Documents", ID: &i_DocumentMetadataList, Members: &m_DocumentMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetResourcesResponse_Documents})
-var sGetResourcesResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarkerType, Type: smithy.ShapeTypeString, Ext: &eGetResourcesResponse_Marker})
-var sInitiateDocumentVersionUploadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateDocumentVersionUploadRequest, Members: &mInitiateDocumentVersionUploadRequest, Type: smithy.ShapeTypeStructure, Ext: &eInitiateDocumentVersionUploadRequest})
-var sInitiateDocumentVersionUploadRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eInitiateDocumentVersionUploadRequest_AuthenticationToken})
-var sInitiateDocumentVersionUploadRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eInitiateDocumentVersionUploadRequest_Id})
-var sInitiateDocumentVersionUploadRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eInitiateDocumentVersionUploadRequest_Name})
-var sInitiateDocumentVersionUploadRequest_ContentCreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentCreatedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eInitiateDocumentVersionUploadRequest_ContentCreatedTimestamp})
-var sInitiateDocumentVersionUploadRequest_ContentModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentModifiedTimestamp", ID: &i_TimestampType, Type: smithy.ShapeTypeTimestamp, Ext: &eInitiateDocumentVersionUploadRequest_ContentModifiedTimestamp})
-var sInitiateDocumentVersionUploadRequest_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_DocumentContentType, Type: smithy.ShapeTypeString, Ext: &eInitiateDocumentVersionUploadRequest_ContentType})
-var sInitiateDocumentVersionUploadRequest_DocumentSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentSizeInBytes", ID: &i_SizeType, Type: smithy.ShapeTypeLong, Ext: &eInitiateDocumentVersionUploadRequest_DocumentSizeInBytes})
-var sInitiateDocumentVersionUploadRequest_ParentFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eInitiateDocumentVersionUploadRequest_ParentFolderId})
-var sInitiateDocumentVersionUploadResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateDocumentVersionUploadResponse, Members: &mInitiateDocumentVersionUploadResponse, Type: smithy.ShapeTypeStructure, Ext: &eInitiateDocumentVersionUploadResponse})
-var sInitiateDocumentVersionUploadResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eInitiateDocumentVersionUploadResponse_Metadata})
-var sInitiateDocumentVersionUploadResponse_UploadMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadMetadata", ID: &iUploadMetadata, Members: &mUploadMetadata, Type: smithy.ShapeTypeStructure, Ext: &eInitiateDocumentVersionUploadResponse_UploadMetadata})
-var sRemoveAllResourcePermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAllResourcePermissionsRequest, Members: &mRemoveAllResourcePermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveAllResourcePermissionsRequest})
-var sRemoveAllResourcePermissionsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eRemoveAllResourcePermissionsRequest_AuthenticationToken})
-var sRemoveAllResourcePermissionsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eRemoveAllResourcePermissionsRequest_ResourceId})
-var sRemoveResourcePermissionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveResourcePermissionRequest, Members: &mRemoveResourcePermissionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveResourcePermissionRequest})
-var sRemoveResourcePermissionRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eRemoveResourcePermissionRequest_AuthenticationToken})
-var sRemoveResourcePermissionRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eRemoveResourcePermissionRequest_ResourceId})
-var sRemoveResourcePermissionRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eRemoveResourcePermissionRequest_PrincipalId})
-var sRemoveResourcePermissionRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Traits: &t78, Type: smithy.ShapeTypeEnum, Ext: &eRemoveResourcePermissionRequest_PrincipalType})
-var sRestoreDocumentVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreDocumentVersionsRequest, Members: &mRestoreDocumentVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreDocumentVersionsRequest})
-var sRestoreDocumentVersionsRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eRestoreDocumentVersionsRequest_AuthenticationToken})
-var sRestoreDocumentVersionsRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eRestoreDocumentVersionsRequest_DocumentId})
-var sSearchResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResourcesRequest, Members: &mSearchResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourcesRequest})
-var sSearchResourcesRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eSearchResourcesRequest_AuthenticationToken})
-var sSearchResourcesRequest_QueryText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryText", ID: &i_SearchQueryType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eSearchResourcesRequest_QueryText})
-var sSearchResourcesRequest_QueryScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryScopes", ID: &i_SearchQueryScopeTypeList, Members: &m_SearchQueryScopeTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchResourcesRequest_QueryScopes})
-var sSearchResourcesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_IdType, Type: smithy.ShapeTypeString, Ext: &eSearchResourcesRequest_OrganizationId})
-var sSearchResourcesRequest_AdditionalResponseFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalResponseFields", ID: &i_AdditionalResponseFieldsList, Members: &m_AdditionalResponseFieldsList, Type: smithy.ShapeTypeList, Ext: &eSearchResourcesRequest_AdditionalResponseFields})
-var sSearchResourcesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iFilters, Members: &mFilters, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourcesRequest_Filters})
-var sSearchResourcesRequest_OrderBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderBy", ID: &i_SearchResultSortList, Members: &m_SearchResultSortList, Type: smithy.ShapeTypeList, Ext: &eSearchResourcesRequest_OrderBy})
-var sSearchResourcesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_SearchResultsLimitType, Type: smithy.ShapeTypeInteger, Ext: &eSearchResourcesRequest_Limit})
-var sSearchResourcesRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_NextMarkerType, Type: smithy.ShapeTypeString, Ext: &eSearchResourcesRequest_Marker})
-var sSearchResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchResourcesResponse, Members: &mSearchResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchResourcesResponse})
-var sSearchResourcesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ResponseItemsList, Members: &m_ResponseItemsList, Type: smithy.ShapeTypeList, Ext: &eSearchResourcesResponse_Items})
-var sSearchResourcesResponse_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_NextMarkerType, Type: smithy.ShapeTypeString, Ext: &eSearchResourcesResponse_Marker})
-var sUpdateDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDocumentRequest, Members: &mUpdateDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDocumentRequest})
-var sUpdateDocumentRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentRequest_AuthenticationToken})
-var sUpdateDocumentRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentRequest_DocumentId})
-var sUpdateDocumentRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentRequest_Name})
-var sUpdateDocumentRequest_ParentFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentRequest_ParentFolderId})
-var sUpdateDocumentRequest_ResourceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceState", ID: &iResourceStateType, Members: &mResourceStateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDocumentRequest_ResourceState})
-var sUpdateDocumentVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDocumentVersionRequest, Members: &mUpdateDocumentVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDocumentVersionRequest})
-var sUpdateDocumentVersionRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentVersionRequest_AuthenticationToken})
-var sUpdateDocumentVersionRequest_DocumentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentVersionRequest_DocumentId})
-var sUpdateDocumentVersionRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DocumentVersionIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateDocumentVersionRequest_VersionId})
-var sUpdateDocumentVersionRequest_VersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionStatus", ID: &iDocumentVersionStatus, Members: &mDocumentVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDocumentVersionRequest_VersionStatus})
-var sUpdateFolderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFolderRequest, Members: &mUpdateFolderRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFolderRequest})
-var sUpdateFolderRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateFolderRequest_AuthenticationToken})
-var sUpdateFolderRequest_FolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderId", ID: &i_ResourceIdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateFolderRequest_FolderId})
-var sUpdateFolderRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceNameType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateFolderRequest_Name})
-var sUpdateFolderRequest_ParentFolderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentFolderId", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateFolderRequest_ParentFolderId})
-var sUpdateFolderRequest_ResourceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceState", ID: &iResourceStateType, Members: &mResourceStateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateFolderRequest_ResourceState})
-var sUpdateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserRequest, Members: &mUpdateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequest})
-var sUpdateUserRequest_AuthenticationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationToken", ID: &i_AuthenticationHeaderType, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_AuthenticationToken})
-var sUpdateUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_IdType, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_UserId})
-var sUpdateUserRequest_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_GivenName})
-var sUpdateUserRequest_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_UserAttributeValueType, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Surname})
-var sUpdateUserRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_Type})
-var sUpdateUserRequest_StorageRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageRule", ID: &iStorageRuleType, Members: &mStorageRuleType, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequest_StorageRule})
-var sUpdateUserRequest_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_TimeZoneId})
-var sUpdateUserRequest_Locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locale", ID: &iLocaleType, Members: &mLocaleType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_Locale})
-var sUpdateUserRequest_GrantPoweruserPrivileges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantPoweruserPrivileges", ID: &iBooleanEnumType, Members: &mBooleanEnumType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_GrantPoweruserPrivileges})
-var sUpdateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserResponse, Members: &mUpdateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserResponse})
-var sUpdateUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserResponse_User})
-
-var AbortDocumentVersionUpload = &sAbortDocumentVersionUpload
-
-var ActivateUser = &sActivateUser
-
-var AddResourcePermissions = &sAddResourcePermissions
-
-var CreateComment = &sCreateComment
-
-var CreateCustomMetadata = &sCreateCustomMetadata
-
-var CreateFolder = &sCreateFolder
-
-var CreateLabels = &sCreateLabels
-
-var CreateNotificationSubscription = &sCreateNotificationSubscription
-
-var CreateUser = &sCreateUser
-
-var DeactivateUser = &sDeactivateUser
-
-var DeleteComment = &sDeleteComment
-
-var DeleteCustomMetadata = &sDeleteCustomMetadata
-
-var DeleteDocument = &sDeleteDocument
-
-var DeleteDocumentVersion = &sDeleteDocumentVersion
-
-var DeleteFolder = &sDeleteFolder
-
-var DeleteFolderContents = &sDeleteFolderContents
-
-var DeleteLabels = &sDeleteLabels
-
-var DeleteNotificationSubscription = &sDeleteNotificationSubscription
-
-var DeleteUser = &sDeleteUser
-
-var DescribeActivities = &sDescribeActivities
-
-var DescribeComments = &sDescribeComments
-
-var DescribeDocumentVersions = &sDescribeDocumentVersions
-
-var DescribeFolderContents = &sDescribeFolderContents
-
-var DescribeGroups = &sDescribeGroups
-
-var DescribeNotificationSubscriptions = &sDescribeNotificationSubscriptions
-
-var DescribeResourcePermissions = &sDescribeResourcePermissions
-
-var DescribeRootFolders = &sDescribeRootFolders
-
-var DescribeUsers = &sDescribeUsers
-
-var GetCurrentUser = &sGetCurrentUser
-
-var GetDocument = &sGetDocument
-
-var GetDocumentPath = &sGetDocumentPath
-
-var GetDocumentVersion = &sGetDocumentVersion
-
-var GetFolder = &sGetFolder
-
-var GetFolderPath = &sGetFolderPath
-
-var GetResources = &sGetResources
-
-var InitiateDocumentVersionUpload = &sInitiateDocumentVersionUpload
-
-var RemoveAllResourcePermissions = &sRemoveAllResourcePermissions
-
-var RemoveResourcePermission = &sRemoveResourcePermission
-
-var RestoreDocumentVersions = &sRestoreDocumentVersions
-
-var SearchResources = &sSearchResources
-
-var UpdateDocument = &sUpdateDocument
-
-var UpdateDocumentVersion = &sUpdateDocumentVersion
-
-var UpdateFolder = &sUpdateFolder
-
-var UpdateUser = &sUpdateUser
-
-var _AWSGorillaBoyService = &s_AWSGorillaBoyService
-
-var Activity = &sActivity
-var Activity_Type = &sActivity_Type
-var Activity_TimeStamp = &sActivity_TimeStamp
-var Activity_IsIndirectActivity = &sActivity_IsIndirectActivity
-var Activity_OrganizationId = &sActivity_OrganizationId
-var Activity_Initiator = &sActivity_Initiator
-var Activity_Participants = &sActivity_Participants
-var Activity_ResourceMetadata = &sActivity_ResourceMetadata
-var Activity_OriginalParent = &sActivity_OriginalParent
-var Activity_CommentMetadata = &sActivity_CommentMetadata
-
-var _ActivityNamesFilterType = &s_ActivityNamesFilterType
-
-var ActivityType = &sActivityType
-var ActivityType_DOCUMENT_CHECKED_IN = &sActivityType_DOCUMENT_CHECKED_IN
-var ActivityType_DOCUMENT_CHECKED_OUT = &sActivityType_DOCUMENT_CHECKED_OUT
-var ActivityType_DOCUMENT_RENAMED = &sActivityType_DOCUMENT_RENAMED
-var ActivityType_DOCUMENT_VERSION_UPLOADED = &sActivityType_DOCUMENT_VERSION_UPLOADED
-var ActivityType_DOCUMENT_VERSION_DELETED = &sActivityType_DOCUMENT_VERSION_DELETED
-var ActivityType_DOCUMENT_VERSION_VIEWED = &sActivityType_DOCUMENT_VERSION_VIEWED
-var ActivityType_DOCUMENT_VERSION_DOWNLOADED = &sActivityType_DOCUMENT_VERSION_DOWNLOADED
-var ActivityType_DOCUMENT_RECYCLED = &sActivityType_DOCUMENT_RECYCLED
-var ActivityType_DOCUMENT_RESTORED = &sActivityType_DOCUMENT_RESTORED
-var ActivityType_DOCUMENT_REVERTED = &sActivityType_DOCUMENT_REVERTED
-var ActivityType_DOCUMENT_SHARED = &sActivityType_DOCUMENT_SHARED
-var ActivityType_DOCUMENT_UNSHARED = &sActivityType_DOCUMENT_UNSHARED
-var ActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED = &sActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED
-var ActivityType_DOCUMENT_SHAREABLE_LINK_CREATED = &sActivityType_DOCUMENT_SHAREABLE_LINK_CREATED
-var ActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED = &sActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED
-var ActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED = &sActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED
-var ActivityType_DOCUMENT_MOVED = &sActivityType_DOCUMENT_MOVED
-var ActivityType_DOCUMENT_COMMENT_ADDED = &sActivityType_DOCUMENT_COMMENT_ADDED
-var ActivityType_DOCUMENT_COMMENT_DELETED = &sActivityType_DOCUMENT_COMMENT_DELETED
-var ActivityType_DOCUMENT_ANNOTATION_ADDED = &sActivityType_DOCUMENT_ANNOTATION_ADDED
-var ActivityType_DOCUMENT_ANNOTATION_DELETED = &sActivityType_DOCUMENT_ANNOTATION_DELETED
-var ActivityType_FOLDER_CREATED = &sActivityType_FOLDER_CREATED
-var ActivityType_FOLDER_DELETED = &sActivityType_FOLDER_DELETED
-var ActivityType_FOLDER_RENAMED = &sActivityType_FOLDER_RENAMED
-var ActivityType_FOLDER_RECYCLED = &sActivityType_FOLDER_RECYCLED
-var ActivityType_FOLDER_RESTORED = &sActivityType_FOLDER_RESTORED
-var ActivityType_FOLDER_SHARED = &sActivityType_FOLDER_SHARED
-var ActivityType_FOLDER_UNSHARED = &sActivityType_FOLDER_UNSHARED
-var ActivityType_FOLDER_SHARE_PERMISSION_CHANGED = &sActivityType_FOLDER_SHARE_PERMISSION_CHANGED
-var ActivityType_FOLDER_SHAREABLE_LINK_CREATED = &sActivityType_FOLDER_SHAREABLE_LINK_CREATED
-var ActivityType_FOLDER_SHAREABLE_LINK_REMOVED = &sActivityType_FOLDER_SHAREABLE_LINK_REMOVED
-var ActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED = &sActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED
-var ActivityType_FOLDER_MOVED = &sActivityType_FOLDER_MOVED
-
-var _AdditionalResponseFieldsList = &s_AdditionalResponseFieldsList
-var _AdditionalResponseFieldsList_member = &s_AdditionalResponseFieldsList_member
-
-var AdditionalResponseFieldType = &sAdditionalResponseFieldType
-var AdditionalResponseFieldType_WEBURL = &sAdditionalResponseFieldType_WEBURL
-
-var _AuthenticationHeaderType = &s_AuthenticationHeaderType
-
-var BooleanEnumType = &sBooleanEnumType
-var BooleanEnumType_TRUE = &sBooleanEnumType_TRUE
-var BooleanEnumType_FALSE = &sBooleanEnumType_FALSE
-
-var _BooleanType = &s_BooleanType
-
-var Comment = &sComment
-var Comment_CommentId = &sComment_CommentId
-var Comment_ParentId = &sComment_ParentId
-var Comment_ThreadId = &sComment_ThreadId
-var Comment_Text = &sComment_Text
-var Comment_Contributor = &sComment_Contributor
-var Comment_CreatedTimestamp = &sComment_CreatedTimestamp
-var Comment_Status = &sComment_Status
-var Comment_Visibility = &sComment_Visibility
-var Comment_RecipientId = &sComment_RecipientId
-
-var _CommentIdType = &s_CommentIdType
-
-var _CommentList = &s_CommentList
-var _CommentList_member = &s_CommentList_member
-
-var CommentMetadata = &sCommentMetadata
-var CommentMetadata_CommentId = &sCommentMetadata_CommentId
-var CommentMetadata_Contributor = &sCommentMetadata_Contributor
-var CommentMetadata_CreatedTimestamp = &sCommentMetadata_CreatedTimestamp
-var CommentMetadata_CommentStatus = &sCommentMetadata_CommentStatus
-var CommentMetadata_RecipientId = &sCommentMetadata_RecipientId
-var CommentMetadata_ContributorId = &sCommentMetadata_ContributorId
-
-var CommentStatusType = &sCommentStatusType
-var CommentStatusType_DRAFT = &sCommentStatusType_DRAFT
-var CommentStatusType_PUBLISHED = &sCommentStatusType_PUBLISHED
-var CommentStatusType_DELETED = &sCommentStatusType_DELETED
-
-var _CommentTextType = &s_CommentTextType
-
-var CommentVisibilityType = &sCommentVisibilityType
-var CommentVisibilityType_PUBLIC = &sCommentVisibilityType_PUBLIC
-var CommentVisibilityType_PRIVATE = &sCommentVisibilityType_PRIVATE
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConflictingOperationException = &sConflictingOperationException
-var ConflictingOperationException_Message = &sConflictingOperationException_Message
-
-var ContentCategoryType = &sContentCategoryType
-var ContentCategoryType_IMAGE = &sContentCategoryType_IMAGE
-var ContentCategoryType_DOCUMENT = &sContentCategoryType_DOCUMENT
-var ContentCategoryType_PDF = &sContentCategoryType_PDF
-var ContentCategoryType_SPREADSHEET = &sContentCategoryType_SPREADSHEET
-var ContentCategoryType_PRESENTATION = &sContentCategoryType_PRESENTATION
-var ContentCategoryType_AUDIO = &sContentCategoryType_AUDIO
-var ContentCategoryType_VIDEO = &sContentCategoryType_VIDEO
-var ContentCategoryType_SOURCE_CODE = &sContentCategoryType_SOURCE_CODE
-var ContentCategoryType_OTHER = &sContentCategoryType_OTHER
-
-var _CustomMetadataKeyList = &s_CustomMetadataKeyList
-var _CustomMetadataKeyList_member = &s_CustomMetadataKeyList_member
-
-var _CustomMetadataKeyType = &s_CustomMetadataKeyType
-
-var CustomMetadataLimitExceededException = &sCustomMetadataLimitExceededException
-var CustomMetadataLimitExceededException_Message = &sCustomMetadataLimitExceededException_Message
-
-var _CustomMetadataMap = &s_CustomMetadataMap
-var _CustomMetadataMap_key = &s_CustomMetadataMap_key
-var _CustomMetadataMap_value = &s_CustomMetadataMap_value
-
-var _CustomMetadataValueType = &s_CustomMetadataValueType
-
-var DateRangeType = &sDateRangeType
-var DateRangeType_StartValue = &sDateRangeType_StartValue
-var DateRangeType_EndValue = &sDateRangeType_EndValue
-
-var DeactivatingLastSystemUserException = &sDeactivatingLastSystemUserException
-var DeactivatingLastSystemUserException_Message = &sDeactivatingLastSystemUserException_Message
-var DeactivatingLastSystemUserException_Code = &sDeactivatingLastSystemUserException_Code
-
-var _DocumentContentType = &s_DocumentContentType
-
-var DocumentLockedForCommentsException = &sDocumentLockedForCommentsException
-var DocumentLockedForCommentsException_Message = &sDocumentLockedForCommentsException_Message
-
-var DocumentMetadata = &sDocumentMetadata
-var DocumentMetadata_Id = &sDocumentMetadata_Id
-var DocumentMetadata_CreatorId = &sDocumentMetadata_CreatorId
-var DocumentMetadata_ParentFolderId = &sDocumentMetadata_ParentFolderId
-var DocumentMetadata_CreatedTimestamp = &sDocumentMetadata_CreatedTimestamp
-var DocumentMetadata_ModifiedTimestamp = &sDocumentMetadata_ModifiedTimestamp
-var DocumentMetadata_LatestVersionMetadata = &sDocumentMetadata_LatestVersionMetadata
-var DocumentMetadata_ResourceState = &sDocumentMetadata_ResourceState
-var DocumentMetadata_Labels = &sDocumentMetadata_Labels
-
-var _DocumentMetadataList = &s_DocumentMetadataList
-var _DocumentMetadataList_member = &s_DocumentMetadataList_member
-
-var DocumentSourceType = &sDocumentSourceType
-var DocumentSourceType_ORIGINAL = &sDocumentSourceType_ORIGINAL
-var DocumentSourceType_WITH_COMMENTS = &sDocumentSourceType_WITH_COMMENTS
-
-var _DocumentSourceUrlMap = &s_DocumentSourceUrlMap
-var _DocumentSourceUrlMap_key = &s_DocumentSourceUrlMap_key
-var _DocumentSourceUrlMap_value = &s_DocumentSourceUrlMap_value
-
-var DocumentStatusType = &sDocumentStatusType
-var DocumentStatusType_INITIALIZED = &sDocumentStatusType_INITIALIZED
-var DocumentStatusType_ACTIVE = &sDocumentStatusType_ACTIVE
-
-var DocumentThumbnailType = &sDocumentThumbnailType
-var DocumentThumbnailType_SMALL = &sDocumentThumbnailType_SMALL
-var DocumentThumbnailType_SMALL_HQ = &sDocumentThumbnailType_SMALL_HQ
-var DocumentThumbnailType_LARGE = &sDocumentThumbnailType_LARGE
-
-var _DocumentThumbnailUrlMap = &s_DocumentThumbnailUrlMap
-var _DocumentThumbnailUrlMap_key = &s_DocumentThumbnailUrlMap_key
-var _DocumentThumbnailUrlMap_value = &s_DocumentThumbnailUrlMap_value
-
-var _DocumentVersionIdType = &s_DocumentVersionIdType
-
-var DocumentVersionMetadata = &sDocumentVersionMetadata
-var DocumentVersionMetadata_Id = &sDocumentVersionMetadata_Id
-var DocumentVersionMetadata_Name = &sDocumentVersionMetadata_Name
-var DocumentVersionMetadata_ContentType = &sDocumentVersionMetadata_ContentType
-var DocumentVersionMetadata_Size = &sDocumentVersionMetadata_Size
-var DocumentVersionMetadata_Signature = &sDocumentVersionMetadata_Signature
-var DocumentVersionMetadata_Status = &sDocumentVersionMetadata_Status
-var DocumentVersionMetadata_CreatedTimestamp = &sDocumentVersionMetadata_CreatedTimestamp
-var DocumentVersionMetadata_ModifiedTimestamp = &sDocumentVersionMetadata_ModifiedTimestamp
-var DocumentVersionMetadata_ContentCreatedTimestamp = &sDocumentVersionMetadata_ContentCreatedTimestamp
-var DocumentVersionMetadata_ContentModifiedTimestamp = &sDocumentVersionMetadata_ContentModifiedTimestamp
-var DocumentVersionMetadata_CreatorId = &sDocumentVersionMetadata_CreatorId
-var DocumentVersionMetadata_Thumbnail = &sDocumentVersionMetadata_Thumbnail
-var DocumentVersionMetadata_Source = &sDocumentVersionMetadata_Source
-
-var _DocumentVersionMetadataList = &s_DocumentVersionMetadataList
-var _DocumentVersionMetadataList_member = &s_DocumentVersionMetadataList_member
-
-var DocumentVersionStatus = &sDocumentVersionStatus
-var DocumentVersionStatus_ACTIVE = &sDocumentVersionStatus_ACTIVE
-
-var DraftUploadOutOfSyncException = &sDraftUploadOutOfSyncException
-var DraftUploadOutOfSyncException_Message = &sDraftUploadOutOfSyncException_Message
-
-var _EmailAddressType = &s_EmailAddressType
-
-var EntityAlreadyExistsException = &sEntityAlreadyExistsException
-var EntityAlreadyExistsException_Message = &sEntityAlreadyExistsException_Message
-
-var _EntityIdList = &s_EntityIdList
-var _EntityIdList_member = &s_EntityIdList_member
-
-var EntityNotExistsException = &sEntityNotExistsException
-var EntityNotExistsException_Message = &sEntityNotExistsException_Message
-var EntityNotExistsException_EntityIds = &sEntityNotExistsException_EntityIds
-
-var _ErrorMessageType = &s_ErrorMessageType
-
-var _ExceptionCodeType = &s_ExceptionCodeType
-
-var FailedDependencyException = &sFailedDependencyException
-var FailedDependencyException_Message = &sFailedDependencyException_Message
-
-var _FieldNamesType = &s_FieldNamesType
-
-var Filters = &sFilters
-var Filters_TextLocales = &sFilters_TextLocales
-var Filters_ContentCategories = &sFilters_ContentCategories
-var Filters_ResourceTypes = &sFilters_ResourceTypes
-var Filters_Labels = &sFilters_Labels
-var Filters_Principals = &sFilters_Principals
-var Filters_AncestorIds = &sFilters_AncestorIds
-var Filters_SearchCollectionTypes = &sFilters_SearchCollectionTypes
-var Filters_SizeRange = &sFilters_SizeRange
-var Filters_CreatedRange = &sFilters_CreatedRange
-var Filters_ModifiedRange = &sFilters_ModifiedRange
-
-var FolderContentType = &sFolderContentType
-var FolderContentType_ALL = &sFolderContentType_ALL
-var FolderContentType_DOCUMENT = &sFolderContentType_DOCUMENT
-var FolderContentType_FOLDER = &sFolderContentType_FOLDER
-
-var FolderMetadata = &sFolderMetadata
-var FolderMetadata_Id = &sFolderMetadata_Id
-var FolderMetadata_Name = &sFolderMetadata_Name
-var FolderMetadata_CreatorId = &sFolderMetadata_CreatorId
-var FolderMetadata_ParentFolderId = &sFolderMetadata_ParentFolderId
-var FolderMetadata_CreatedTimestamp = &sFolderMetadata_CreatedTimestamp
-var FolderMetadata_ModifiedTimestamp = &sFolderMetadata_ModifiedTimestamp
-var FolderMetadata_ResourceState = &sFolderMetadata_ResourceState
-var FolderMetadata_Signature = &sFolderMetadata_Signature
-var FolderMetadata_Labels = &sFolderMetadata_Labels
-var FolderMetadata_Size = &sFolderMetadata_Size
-var FolderMetadata_LatestVersionSize = &sFolderMetadata_LatestVersionSize
-
-var _FolderMetadataList = &s_FolderMetadataList
-var _FolderMetadataList_member = &s_FolderMetadataList_member
-
-var GroupMetadata = &sGroupMetadata
-var GroupMetadata_Id = &sGroupMetadata_Id
-var GroupMetadata_Name = &sGroupMetadata_Name
-
-var _GroupMetadataList = &s_GroupMetadataList
-var _GroupMetadataList_member = &s_GroupMetadataList_member
-
-var _GroupNameType = &s_GroupNameType
-
-var _HashType = &s_HashType
-
-var _HeaderNameType = &s_HeaderNameType
-
-var _HeaderValueType = &s_HeaderValueType
-
-var _IdType = &s_IdType
-
-var IllegalUserStateException = &sIllegalUserStateException
-var IllegalUserStateException_Message = &sIllegalUserStateException_Message
-
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_Message = &sInvalidArgumentException_Message
-
-var InvalidCommentOperationException = &sInvalidCommentOperationException
-var InvalidCommentOperationException_Message = &sInvalidCommentOperationException_Message
-
-var InvalidOperationException = &sInvalidOperationException
-var InvalidOperationException_Message = &sInvalidOperationException_Message
-
-var InvalidPasswordException = &sInvalidPasswordException
-var InvalidPasswordException_Message = &sInvalidPasswordException_Message
-
-var LanguageCodeType = &sLanguageCodeType
-var LanguageCodeType_AR = &sLanguageCodeType_AR
-var LanguageCodeType_BG = &sLanguageCodeType_BG
-var LanguageCodeType_BN = &sLanguageCodeType_BN
-var LanguageCodeType_DA = &sLanguageCodeType_DA
-var LanguageCodeType_DE = &sLanguageCodeType_DE
-var LanguageCodeType_CS = &sLanguageCodeType_CS
-var LanguageCodeType_EL = &sLanguageCodeType_EL
-var LanguageCodeType_EN = &sLanguageCodeType_EN
-var LanguageCodeType_ES = &sLanguageCodeType_ES
-var LanguageCodeType_FA = &sLanguageCodeType_FA
-var LanguageCodeType_FI = &sLanguageCodeType_FI
-var LanguageCodeType_FR = &sLanguageCodeType_FR
-var LanguageCodeType_HI = &sLanguageCodeType_HI
-var LanguageCodeType_HU = &sLanguageCodeType_HU
-var LanguageCodeType_ID = &sLanguageCodeType_ID
-var LanguageCodeType_IT = &sLanguageCodeType_IT
-var LanguageCodeType_JA = &sLanguageCodeType_JA
-var LanguageCodeType_KO = &sLanguageCodeType_KO
-var LanguageCodeType_LT = &sLanguageCodeType_LT
-var LanguageCodeType_LV = &sLanguageCodeType_LV
-var LanguageCodeType_NL = &sLanguageCodeType_NL
-var LanguageCodeType_NO = &sLanguageCodeType_NO
-var LanguageCodeType_PT = &sLanguageCodeType_PT
-var LanguageCodeType_RO = &sLanguageCodeType_RO
-var LanguageCodeType_RU = &sLanguageCodeType_RU
-var LanguageCodeType_SV = &sLanguageCodeType_SV
-var LanguageCodeType_SW = &sLanguageCodeType_SW
-var LanguageCodeType_TH = &sLanguageCodeType_TH
-var LanguageCodeType_TR = &sLanguageCodeType_TR
-var LanguageCodeType_ZH = &sLanguageCodeType_ZH
-var LanguageCodeType_DEFAULT = &sLanguageCodeType_DEFAULT
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var _LimitType = &s_LimitType
-
-var LocaleType = &sLocaleType
-var LocaleType_EN = &sLocaleType_EN
-var LocaleType_FR = &sLocaleType_FR
-var LocaleType_KO = &sLocaleType_KO
-var LocaleType_DE = &sLocaleType_DE
-var LocaleType_ES = &sLocaleType_ES
-var LocaleType_JA = &sLocaleType_JA
-var LocaleType_RU = &sLocaleType_RU
-var LocaleType_ZH_CN = &sLocaleType_ZH_CN
-var LocaleType_ZH_TW = &sLocaleType_ZH_TW
-var LocaleType_PT_BR = &sLocaleType_PT_BR
-var LocaleType_DEFAULT = &sLocaleType_DEFAULT
-
-var LongRangeType = &sLongRangeType
-var LongRangeType_StartValue = &sLongRangeType_StartValue
-var LongRangeType_EndValue = &sLongRangeType_EndValue
-
-var _LongType = &s_LongType
-
-var _MarkerType = &s_MarkerType
-
-var _MessageType = &s_MessageType
-
-var _NextMarkerType = &s_NextMarkerType
-
-var NotificationOptions = &sNotificationOptions
-var NotificationOptions_SendEmail = &sNotificationOptions_SendEmail
-var NotificationOptions_EmailMessage = &sNotificationOptions_EmailMessage
-
-var OrderByFieldType = &sOrderByFieldType
-var OrderByFieldType_RELEVANCE = &sOrderByFieldType_RELEVANCE
-var OrderByFieldType_NAME = &sOrderByFieldType_NAME
-var OrderByFieldType_SIZE = &sOrderByFieldType_SIZE
-var OrderByFieldType_CREATED_TIMESTAMP = &sOrderByFieldType_CREATED_TIMESTAMP
-var OrderByFieldType_MODIFIED_TIMESTAMP = &sOrderByFieldType_MODIFIED_TIMESTAMP
-
-var OrderType = &sOrderType
-var OrderType_ASCENDING = &sOrderType_ASCENDING
-var OrderType_DESCENDING = &sOrderType_DESCENDING
-
-var _OrganizationUserList = &s_OrganizationUserList
-var _OrganizationUserList_member = &s_OrganizationUserList_member
-
-var _PageMarkerType = &s_PageMarkerType
-
-var Participants = &sParticipants
-var Participants_Users = &sParticipants_Users
-var Participants_Groups = &sParticipants_Groups
-
-var _PasswordType = &s_PasswordType
-
-var PermissionInfo = &sPermissionInfo
-var PermissionInfo_Role = &sPermissionInfo_Role
-var PermissionInfo_Type = &sPermissionInfo_Type
-
-var _PermissionInfoList = &s_PermissionInfoList
-var _PermissionInfoList_member = &s_PermissionInfoList_member
-
-var _PositiveIntegerType = &s_PositiveIntegerType
-
-var _PositiveSizeType = &s_PositiveSizeType
-
-var Principal = &sPrincipal
-var Principal_Id = &sPrincipal_Id
-var Principal_Type = &sPrincipal_Type
-var Principal_Roles = &sPrincipal_Roles
-
-var _PrincipalList = &s_PrincipalList
-var _PrincipalList_member = &s_PrincipalList_member
-
-var PrincipalRoleType = &sPrincipalRoleType
-var PrincipalRoleType_VIEWER = &sPrincipalRoleType_VIEWER
-var PrincipalRoleType_CONTRIBUTOR = &sPrincipalRoleType_CONTRIBUTOR
-var PrincipalRoleType_OWNER = &sPrincipalRoleType_OWNER
-var PrincipalRoleType_COOWNER = &sPrincipalRoleType_COOWNER
-
-var PrincipalType = &sPrincipalType
-var PrincipalType_USER = &sPrincipalType_USER
-var PrincipalType_GROUP = &sPrincipalType_GROUP
-var PrincipalType_INVITE = &sPrincipalType_INVITE
-var PrincipalType_ANONYMOUS = &sPrincipalType_ANONYMOUS
-var PrincipalType_ORGANIZATION = &sPrincipalType_ORGANIZATION
-
-var ProhibitedStateException = &sProhibitedStateException
-var ProhibitedStateException_Message = &sProhibitedStateException_Message
-
-var RequestedEntityTooLargeException = &sRequestedEntityTooLargeException
-var RequestedEntityTooLargeException_Message = &sRequestedEntityTooLargeException_Message
-
-var ResourceAlreadyCheckedOutException = &sResourceAlreadyCheckedOutException
-var ResourceAlreadyCheckedOutException_Message = &sResourceAlreadyCheckedOutException_Message
-
-var ResourceCollectionType = &sResourceCollectionType
-var ResourceCollectionType_SHARED_WITH_ME = &sResourceCollectionType_SHARED_WITH_ME
-
-var _ResourceIdType = &s_ResourceIdType
-
-var ResourceMetadata = &sResourceMetadata
-var ResourceMetadata_Type = &sResourceMetadata_Type
-var ResourceMetadata_Name = &sResourceMetadata_Name
-var ResourceMetadata_OriginalName = &sResourceMetadata_OriginalName
-var ResourceMetadata_Id = &sResourceMetadata_Id
-var ResourceMetadata_VersionId = &sResourceMetadata_VersionId
-var ResourceMetadata_Owner = &sResourceMetadata_Owner
-var ResourceMetadata_ParentId = &sResourceMetadata_ParentId
-
-var _ResourceNameType = &s_ResourceNameType
-
-var ResourcePath = &sResourcePath
-var ResourcePath_Components = &sResourcePath_Components
-
-var ResourcePathComponent = &sResourcePathComponent
-var ResourcePathComponent_Id = &sResourcePathComponent_Id
-var ResourcePathComponent_Name = &sResourcePathComponent_Name
-
-var _ResourcePathComponentList = &s_ResourcePathComponentList
-var _ResourcePathComponentList_member = &s_ResourcePathComponentList_member
-
-var ResourceSortType = &sResourceSortType
-var ResourceSortType_DATE = &sResourceSortType_DATE
-var ResourceSortType_NAME = &sResourceSortType_NAME
-
-var ResourceStateType = &sResourceStateType
-var ResourceStateType_ACTIVE = &sResourceStateType_ACTIVE
-var ResourceStateType_RESTORING = &sResourceStateType_RESTORING
-var ResourceStateType_RECYCLING = &sResourceStateType_RECYCLING
-var ResourceStateType_RECYCLED = &sResourceStateType_RECYCLED
-
-var ResourceType = &sResourceType
-var ResourceType_FOLDER = &sResourceType_FOLDER
-var ResourceType_DOCUMENT = &sResourceType_DOCUMENT
-
-var ResponseItem = &sResponseItem
-var ResponseItem_ResourceType = &sResponseItem_ResourceType
-var ResponseItem_WebUrl = &sResponseItem_WebUrl
-var ResponseItem_DocumentMetadata = &sResponseItem_DocumentMetadata
-var ResponseItem_FolderMetadata = &sResponseItem_FolderMetadata
-var ResponseItem_CommentMetadata = &sResponseItem_CommentMetadata
-var ResponseItem_DocumentVersionMetadata = &sResponseItem_DocumentVersionMetadata
-
-var _ResponseItemsList = &s_ResponseItemsList
-var _ResponseItemsList_member = &s_ResponseItemsList_member
-
-var ResponseItemType = &sResponseItemType
-var ResponseItemType_DOCUMENT = &sResponseItemType_DOCUMENT
-var ResponseItemType_FOLDER = &sResponseItemType_FOLDER
-var ResponseItemType_COMMENT = &sResponseItemType_COMMENT
-var ResponseItemType_DOCUMENT_VERSION = &sResponseItemType_DOCUMENT_VERSION
-
-var _ResponseItemWebUrl = &s_ResponseItemWebUrl
-
-var RolePermissionType = &sRolePermissionType
-var RolePermissionType_DIRECT = &sRolePermissionType_DIRECT
-var RolePermissionType_INHERITED = &sRolePermissionType_INHERITED
-
-var RoleType = &sRoleType
-var RoleType_VIEWER = &sRoleType_VIEWER
-var RoleType_CONTRIBUTOR = &sRoleType_CONTRIBUTOR
-var RoleType_OWNER = &sRoleType_OWNER
-var RoleType_COOWNER = &sRoleType_COOWNER
-
-var _SearchAncestorId = &s_SearchAncestorId
-
-var _SearchAncestorIdList = &s_SearchAncestorIdList
-var _SearchAncestorIdList_member = &s_SearchAncestorIdList_member
-
-var SearchCollectionType = &sSearchCollectionType
-var SearchCollectionType_OWNED = &sSearchCollectionType_OWNED
-var SearchCollectionType_SHARED_WITH_ME = &sSearchCollectionType_SHARED_WITH_ME
-
-var _SearchCollectionTypeList = &s_SearchCollectionTypeList
-var _SearchCollectionTypeList_member = &s_SearchCollectionTypeList_member
-
-var _SearchContentCategoryTypeList = &s_SearchContentCategoryTypeList
-var _SearchContentCategoryTypeList_member = &s_SearchContentCategoryTypeList_member
-
-var _SearchLabel = &s_SearchLabel
-
-var _SearchLabelList = &s_SearchLabelList
-var _SearchLabelList_member = &s_SearchLabelList_member
-
-var _SearchMarkerType = &s_SearchMarkerType
-
-var _SearchPrincipalRoleList = &s_SearchPrincipalRoleList
-var _SearchPrincipalRoleList_member = &s_SearchPrincipalRoleList_member
-
-var SearchPrincipalType = &sSearchPrincipalType
-var SearchPrincipalType_Id = &sSearchPrincipalType_Id
-var SearchPrincipalType_Roles = &sSearchPrincipalType_Roles
-
-var _SearchPrincipalTypeList = &s_SearchPrincipalTypeList
-var _SearchPrincipalTypeList_member = &s_SearchPrincipalTypeList_member
-
-var SearchQueryScopeType = &sSearchQueryScopeType
-var SearchQueryScopeType_NAME = &sSearchQueryScopeType_NAME
-var SearchQueryScopeType_CONTENT = &sSearchQueryScopeType_CONTENT
-
-var _SearchQueryScopeTypeList = &s_SearchQueryScopeTypeList
-var _SearchQueryScopeTypeList_member = &s_SearchQueryScopeTypeList_member
-
-var _SearchQueryType = &s_SearchQueryType
-
-var SearchResourceType = &sSearchResourceType
-var SearchResourceType_FOLDER = &sSearchResourceType_FOLDER
-var SearchResourceType_DOCUMENT = &sSearchResourceType_DOCUMENT
-var SearchResourceType_COMMENT = &sSearchResourceType_COMMENT
-var SearchResourceType_DOCUMENT_VERSION = &sSearchResourceType_DOCUMENT_VERSION
-
-var _SearchResourceTypeList = &s_SearchResourceTypeList
-var _SearchResourceTypeList_member = &s_SearchResourceTypeList_member
-
-var _SearchResultsLimitType = &s_SearchResultsLimitType
-
-var _SearchResultSortList = &s_SearchResultSortList
-var _SearchResultSortList_member = &s_SearchResultSortList_member
-
-var SearchSortResult = &sSearchSortResult
-var SearchSortResult_Field = &sSearchSortResult_Field
-var SearchSortResult_Order = &sSearchSortResult_Order
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
-
-var _SharedLabel = &s_SharedLabel
-
-var _SharedLabels = &s_SharedLabels
-var _SharedLabels_member = &s_SharedLabels_member
-
-var SharePrincipal = &sSharePrincipal
-var SharePrincipal_Id = &sSharePrincipal_Id
-var SharePrincipal_Type = &sSharePrincipal_Type
-var SharePrincipal_Role = &sSharePrincipal_Role
-
-var _SharePrincipalList = &s_SharePrincipalList
-var _SharePrincipalList_member = &s_SharePrincipalList_member
-
-var ShareResult = &sShareResult
-var ShareResult_PrincipalId = &sShareResult_PrincipalId
-var ShareResult_InviteePrincipalId = &sShareResult_InviteePrincipalId
-var ShareResult_Role = &sShareResult_Role
-var ShareResult_Status = &sShareResult_Status
-var ShareResult_ShareId = &sShareResult_ShareId
-var ShareResult_StatusMessage = &sShareResult_StatusMessage
-
-var _ShareResultsList = &s_ShareResultsList
-var _ShareResultsList_member = &s_ShareResultsList_member
-
-var ShareStatusType = &sShareStatusType
-var ShareStatusType_SUCCESS = &sShareStatusType_SUCCESS
-var ShareStatusType_FAILURE = &sShareStatusType_FAILURE
-
-var _SignedHeaderMap = &s_SignedHeaderMap
-var _SignedHeaderMap_key = &s_SignedHeaderMap_key
-var _SignedHeaderMap_value = &s_SignedHeaderMap_value
-
-var _SizeType = &s_SizeType
-
-var SortOrder = &sSortOrder
-var SortOrder_ASC = &sSortOrder_ASC
-var SortOrder_DESC = &sSortOrder_DESC
-
-var StorageLimitExceededException = &sStorageLimitExceededException
-var StorageLimitExceededException_Message = &sStorageLimitExceededException_Message
-
-var StorageLimitWillExceedException = &sStorageLimitWillExceedException
-var StorageLimitWillExceedException_Message = &sStorageLimitWillExceedException_Message
-
-var StorageRuleType = &sStorageRuleType
-var StorageRuleType_StorageAllocatedInBytes = &sStorageRuleType_StorageAllocatedInBytes
-var StorageRuleType_StorageType = &sStorageRuleType_StorageType
-
-var StorageType = &sStorageType
-var StorageType_UNLIMITED = &sStorageType_UNLIMITED
-var StorageType_QUOTA = &sStorageType_QUOTA
-
-var Subscription = &sSubscription
-var Subscription_SubscriptionId = &sSubscription_SubscriptionId
-var Subscription_EndPoint = &sSubscription_EndPoint
-var Subscription_Protocol = &sSubscription_Protocol
-
-var _SubscriptionEndPointType = &s_SubscriptionEndPointType
-
-var _SubscriptionList = &s_SubscriptionList
-var _SubscriptionList_member = &s_SubscriptionList_member
-
-var SubscriptionProtocolType = &sSubscriptionProtocolType
-var SubscriptionProtocolType_HTTPS = &sSubscriptionProtocolType_HTTPS
-var SubscriptionProtocolType_SQS = &sSubscriptionProtocolType_SQS
-
-var SubscriptionType = &sSubscriptionType
-var SubscriptionType_ALL = &sSubscriptionType_ALL
-
-var _TextLocaleTypeList = &s_TextLocaleTypeList
-var _TextLocaleTypeList_member = &s_TextLocaleTypeList_member
-
-var _TimestampType = &s_TimestampType
-
-var _TimeZoneIdType = &s_TimeZoneIdType
-
-var TooManyLabelsException = &sTooManyLabelsException
-var TooManyLabelsException_Message = &sTooManyLabelsException_Message
-
-var TooManySubscriptionsException = &sTooManySubscriptionsException
-var TooManySubscriptionsException_Message = &sTooManySubscriptionsException_Message
-
-var UnauthorizedOperationException = &sUnauthorizedOperationException
-var UnauthorizedOperationException_Message = &sUnauthorizedOperationException_Message
-var UnauthorizedOperationException_Code = &sUnauthorizedOperationException_Code
-
-var UnauthorizedResourceAccessException = &sUnauthorizedResourceAccessException
-var UnauthorizedResourceAccessException_Message = &sUnauthorizedResourceAccessException_Message
-
-var UploadMetadata = &sUploadMetadata
-var UploadMetadata_UploadUrl = &sUploadMetadata_UploadUrl
-var UploadMetadata_SignedHeaders = &sUploadMetadata_SignedHeaders
-
-var _UrlType = &s_UrlType
-
-var User = &sUser
-var User_Id = &sUser_Id
-var User_Username = &sUser_Username
-var User_EmailAddress = &sUser_EmailAddress
-var User_GivenName = &sUser_GivenName
-var User_Surname = &sUser_Surname
-var User_OrganizationId = &sUser_OrganizationId
-var User_RootFolderId = &sUser_RootFolderId
-var User_RecycleBinFolderId = &sUser_RecycleBinFolderId
-var User_Status = &sUser_Status
-var User_Type = &sUser_Type
-var User_CreatedTimestamp = &sUser_CreatedTimestamp
-var User_ModifiedTimestamp = &sUser_ModifiedTimestamp
-var User_TimeZoneId = &sUser_TimeZoneId
-var User_Locale = &sUser_Locale
-var User_Storage = &sUser_Storage
-
-var _UserActivities = &s_UserActivities
-var _UserActivities_member = &s_UserActivities_member
-
-var _UserAttributeValueType = &s_UserAttributeValueType
-
-var UserFilterType = &sUserFilterType
-var UserFilterType_ALL = &sUserFilterType_ALL
-var UserFilterType_ACTIVE_PENDING = &sUserFilterType_ACTIVE_PENDING
-
-var _UserIdsType = &s_UserIdsType
-
-var UserMetadata = &sUserMetadata
-var UserMetadata_Id = &sUserMetadata_Id
-var UserMetadata_Username = &sUserMetadata_Username
-var UserMetadata_GivenName = &sUserMetadata_GivenName
-var UserMetadata_Surname = &sUserMetadata_Surname
-var UserMetadata_EmailAddress = &sUserMetadata_EmailAddress
-
-var _UserMetadataList = &s_UserMetadataList
-var _UserMetadataList_member = &s_UserMetadataList_member
-
-var _UsernameType = &s_UsernameType
-
-var UserSortType = &sUserSortType
-var UserSortType_USER_NAME = &sUserSortType_USER_NAME
-var UserSortType_FULL_NAME = &sUserSortType_FULL_NAME
-var UserSortType_STORAGE_LIMIT = &sUserSortType_STORAGE_LIMIT
-var UserSortType_USER_STATUS = &sUserSortType_USER_STATUS
-var UserSortType_STORAGE_USED = &sUserSortType_STORAGE_USED
-
-var UserStatusType = &sUserStatusType
-var UserStatusType_ACTIVE = &sUserStatusType_ACTIVE
-var UserStatusType_INACTIVE = &sUserStatusType_INACTIVE
-var UserStatusType_PENDING = &sUserStatusType_PENDING
-
-var UserStorageMetadata = &sUserStorageMetadata
-var UserStorageMetadata_StorageUtilizedInBytes = &sUserStorageMetadata_StorageUtilizedInBytes
-var UserStorageMetadata_StorageRule = &sUserStorageMetadata_StorageRule
-
-var UserType = &sUserType
-var UserType_USER = &sUserType_USER
-var UserType_ADMIN = &sUserType_ADMIN
-var UserType_POWERUSER = &sUserType_POWERUSER
-var UserType_MINIMALUSER = &sUserType_MINIMALUSER
-var UserType_WORKSPACESUSER = &sUserType_WORKSPACESUSER
-
-var AbortDocumentVersionUploadRequest = &sAbortDocumentVersionUploadRequest
-var AbortDocumentVersionUploadRequest_AuthenticationToken = &sAbortDocumentVersionUploadRequest_AuthenticationToken
-var AbortDocumentVersionUploadRequest_DocumentId = &sAbortDocumentVersionUploadRequest_DocumentId
-var AbortDocumentVersionUploadRequest_VersionId = &sAbortDocumentVersionUploadRequest_VersionId
-
-var ActivateUserRequest = &sActivateUserRequest
-var ActivateUserRequest_UserId = &sActivateUserRequest_UserId
-var ActivateUserRequest_AuthenticationToken = &sActivateUserRequest_AuthenticationToken
-
-var ActivateUserResponse = &sActivateUserResponse
-var ActivateUserResponse_User = &sActivateUserResponse_User
-
-var AddResourcePermissionsRequest = &sAddResourcePermissionsRequest
-var AddResourcePermissionsRequest_AuthenticationToken = &sAddResourcePermissionsRequest_AuthenticationToken
-var AddResourcePermissionsRequest_ResourceId = &sAddResourcePermissionsRequest_ResourceId
-var AddResourcePermissionsRequest_Principals = &sAddResourcePermissionsRequest_Principals
-var AddResourcePermissionsRequest_NotificationOptions = &sAddResourcePermissionsRequest_NotificationOptions
-
-var AddResourcePermissionsResponse = &sAddResourcePermissionsResponse
-var AddResourcePermissionsResponse_ShareResults = &sAddResourcePermissionsResponse_ShareResults
-
-var CreateCommentRequest = &sCreateCommentRequest
-var CreateCommentRequest_AuthenticationToken = &sCreateCommentRequest_AuthenticationToken
-var CreateCommentRequest_DocumentId = &sCreateCommentRequest_DocumentId
-var CreateCommentRequest_VersionId = &sCreateCommentRequest_VersionId
-var CreateCommentRequest_ParentId = &sCreateCommentRequest_ParentId
-var CreateCommentRequest_ThreadId = &sCreateCommentRequest_ThreadId
-var CreateCommentRequest_Text = &sCreateCommentRequest_Text
-var CreateCommentRequest_Visibility = &sCreateCommentRequest_Visibility
-var CreateCommentRequest_NotifyCollaborators = &sCreateCommentRequest_NotifyCollaborators
-
-var CreateCommentResponse = &sCreateCommentResponse
-var CreateCommentResponse_Comment = &sCreateCommentResponse_Comment
-
-var CreateCustomMetadataRequest = &sCreateCustomMetadataRequest
-var CreateCustomMetadataRequest_AuthenticationToken = &sCreateCustomMetadataRequest_AuthenticationToken
-var CreateCustomMetadataRequest_ResourceId = &sCreateCustomMetadataRequest_ResourceId
-var CreateCustomMetadataRequest_VersionId = &sCreateCustomMetadataRequest_VersionId
-var CreateCustomMetadataRequest_CustomMetadata = &sCreateCustomMetadataRequest_CustomMetadata
-
-var CreateCustomMetadataResponse = &sCreateCustomMetadataResponse
-
-var CreateFolderRequest = &sCreateFolderRequest
-var CreateFolderRequest_AuthenticationToken = &sCreateFolderRequest_AuthenticationToken
-var CreateFolderRequest_Name = &sCreateFolderRequest_Name
-var CreateFolderRequest_ParentFolderId = &sCreateFolderRequest_ParentFolderId
-
-var CreateFolderResponse = &sCreateFolderResponse
-var CreateFolderResponse_Metadata = &sCreateFolderResponse_Metadata
-
-var CreateLabelsRequest = &sCreateLabelsRequest
-var CreateLabelsRequest_ResourceId = &sCreateLabelsRequest_ResourceId
-var CreateLabelsRequest_Labels = &sCreateLabelsRequest_Labels
-var CreateLabelsRequest_AuthenticationToken = &sCreateLabelsRequest_AuthenticationToken
-
-var CreateLabelsResponse = &sCreateLabelsResponse
-
-var CreateNotificationSubscriptionRequest = &sCreateNotificationSubscriptionRequest
-var CreateNotificationSubscriptionRequest_OrganizationId = &sCreateNotificationSubscriptionRequest_OrganizationId
-var CreateNotificationSubscriptionRequest_Endpoint = &sCreateNotificationSubscriptionRequest_Endpoint
-var CreateNotificationSubscriptionRequest_Protocol = &sCreateNotificationSubscriptionRequest_Protocol
-var CreateNotificationSubscriptionRequest_SubscriptionType = &sCreateNotificationSubscriptionRequest_SubscriptionType
-
-var CreateNotificationSubscriptionResponse = &sCreateNotificationSubscriptionResponse
-var CreateNotificationSubscriptionResponse_Subscription = &sCreateNotificationSubscriptionResponse_Subscription
-
-var CreateUserRequest = &sCreateUserRequest
-var CreateUserRequest_OrganizationId = &sCreateUserRequest_OrganizationId
-var CreateUserRequest_Username = &sCreateUserRequest_Username
-var CreateUserRequest_EmailAddress = &sCreateUserRequest_EmailAddress
-var CreateUserRequest_GivenName = &sCreateUserRequest_GivenName
-var CreateUserRequest_Surname = &sCreateUserRequest_Surname
-var CreateUserRequest_Password = &sCreateUserRequest_Password
-var CreateUserRequest_TimeZoneId = &sCreateUserRequest_TimeZoneId
-var CreateUserRequest_StorageRule = &sCreateUserRequest_StorageRule
-var CreateUserRequest_AuthenticationToken = &sCreateUserRequest_AuthenticationToken
-
-var CreateUserResponse = &sCreateUserResponse
-var CreateUserResponse_User = &sCreateUserResponse_User
-
-var DeactivateUserRequest = &sDeactivateUserRequest
-var DeactivateUserRequest_UserId = &sDeactivateUserRequest_UserId
-var DeactivateUserRequest_AuthenticationToken = &sDeactivateUserRequest_AuthenticationToken
-
-var DeleteCommentRequest = &sDeleteCommentRequest
-var DeleteCommentRequest_AuthenticationToken = &sDeleteCommentRequest_AuthenticationToken
-var DeleteCommentRequest_DocumentId = &sDeleteCommentRequest_DocumentId
-var DeleteCommentRequest_VersionId = &sDeleteCommentRequest_VersionId
-var DeleteCommentRequest_CommentId = &sDeleteCommentRequest_CommentId
-
-var DeleteCustomMetadataRequest = &sDeleteCustomMetadataRequest
-var DeleteCustomMetadataRequest_AuthenticationToken = &sDeleteCustomMetadataRequest_AuthenticationToken
-var DeleteCustomMetadataRequest_ResourceId = &sDeleteCustomMetadataRequest_ResourceId
-var DeleteCustomMetadataRequest_VersionId = &sDeleteCustomMetadataRequest_VersionId
-var DeleteCustomMetadataRequest_Keys = &sDeleteCustomMetadataRequest_Keys
-var DeleteCustomMetadataRequest_DeleteAll = &sDeleteCustomMetadataRequest_DeleteAll
-
-var DeleteCustomMetadataResponse = &sDeleteCustomMetadataResponse
-
-var DeleteDocumentRequest = &sDeleteDocumentRequest
-var DeleteDocumentRequest_AuthenticationToken = &sDeleteDocumentRequest_AuthenticationToken
-var DeleteDocumentRequest_DocumentId = &sDeleteDocumentRequest_DocumentId
-
-var DeleteDocumentVersionRequest = &sDeleteDocumentVersionRequest
-var DeleteDocumentVersionRequest_AuthenticationToken = &sDeleteDocumentVersionRequest_AuthenticationToken
-var DeleteDocumentVersionRequest_DocumentId = &sDeleteDocumentVersionRequest_DocumentId
-var DeleteDocumentVersionRequest_VersionId = &sDeleteDocumentVersionRequest_VersionId
-var DeleteDocumentVersionRequest_DeletePriorVersions = &sDeleteDocumentVersionRequest_DeletePriorVersions
-
-var DeleteFolderContentsRequest = &sDeleteFolderContentsRequest
-var DeleteFolderContentsRequest_AuthenticationToken = &sDeleteFolderContentsRequest_AuthenticationToken
-var DeleteFolderContentsRequest_FolderId = &sDeleteFolderContentsRequest_FolderId
-
-var DeleteFolderRequest = &sDeleteFolderRequest
-var DeleteFolderRequest_AuthenticationToken = &sDeleteFolderRequest_AuthenticationToken
-var DeleteFolderRequest_FolderId = &sDeleteFolderRequest_FolderId
-
-var DeleteLabelsRequest = &sDeleteLabelsRequest
-var DeleteLabelsRequest_ResourceId = &sDeleteLabelsRequest_ResourceId
-var DeleteLabelsRequest_AuthenticationToken = &sDeleteLabelsRequest_AuthenticationToken
-var DeleteLabelsRequest_Labels = &sDeleteLabelsRequest_Labels
-var DeleteLabelsRequest_DeleteAll = &sDeleteLabelsRequest_DeleteAll
-
-var DeleteLabelsResponse = &sDeleteLabelsResponse
-
-var DeleteNotificationSubscriptionRequest = &sDeleteNotificationSubscriptionRequest
-var DeleteNotificationSubscriptionRequest_SubscriptionId = &sDeleteNotificationSubscriptionRequest_SubscriptionId
-var DeleteNotificationSubscriptionRequest_OrganizationId = &sDeleteNotificationSubscriptionRequest_OrganizationId
-
-var DeleteUserRequest = &sDeleteUserRequest
-var DeleteUserRequest_AuthenticationToken = &sDeleteUserRequest_AuthenticationToken
-var DeleteUserRequest_UserId = &sDeleteUserRequest_UserId
-
-var DescribeActivitiesRequest = &sDescribeActivitiesRequest
-var DescribeActivitiesRequest_AuthenticationToken = &sDescribeActivitiesRequest_AuthenticationToken
-var DescribeActivitiesRequest_StartTime = &sDescribeActivitiesRequest_StartTime
-var DescribeActivitiesRequest_EndTime = &sDescribeActivitiesRequest_EndTime
-var DescribeActivitiesRequest_OrganizationId = &sDescribeActivitiesRequest_OrganizationId
-var DescribeActivitiesRequest_ActivityTypes = &sDescribeActivitiesRequest_ActivityTypes
-var DescribeActivitiesRequest_ResourceId = &sDescribeActivitiesRequest_ResourceId
-var DescribeActivitiesRequest_UserId = &sDescribeActivitiesRequest_UserId
-var DescribeActivitiesRequest_IncludeIndirectActivities = &sDescribeActivitiesRequest_IncludeIndirectActivities
-var DescribeActivitiesRequest_Limit = &sDescribeActivitiesRequest_Limit
-var DescribeActivitiesRequest_Marker = &sDescribeActivitiesRequest_Marker
-
-var DescribeActivitiesResponse = &sDescribeActivitiesResponse
-var DescribeActivitiesResponse_UserActivities = &sDescribeActivitiesResponse_UserActivities
-var DescribeActivitiesResponse_Marker = &sDescribeActivitiesResponse_Marker
-
-var DescribeCommentsRequest = &sDescribeCommentsRequest
-var DescribeCommentsRequest_AuthenticationToken = &sDescribeCommentsRequest_AuthenticationToken
-var DescribeCommentsRequest_DocumentId = &sDescribeCommentsRequest_DocumentId
-var DescribeCommentsRequest_VersionId = &sDescribeCommentsRequest_VersionId
-var DescribeCommentsRequest_Limit = &sDescribeCommentsRequest_Limit
-var DescribeCommentsRequest_Marker = &sDescribeCommentsRequest_Marker
-
-var DescribeCommentsResponse = &sDescribeCommentsResponse
-var DescribeCommentsResponse_Comments = &sDescribeCommentsResponse_Comments
-var DescribeCommentsResponse_Marker = &sDescribeCommentsResponse_Marker
-
-var DescribeDocumentVersionsRequest = &sDescribeDocumentVersionsRequest
-var DescribeDocumentVersionsRequest_AuthenticationToken = &sDescribeDocumentVersionsRequest_AuthenticationToken
-var DescribeDocumentVersionsRequest_DocumentId = &sDescribeDocumentVersionsRequest_DocumentId
-var DescribeDocumentVersionsRequest_Marker = &sDescribeDocumentVersionsRequest_Marker
-var DescribeDocumentVersionsRequest_Limit = &sDescribeDocumentVersionsRequest_Limit
-var DescribeDocumentVersionsRequest_Include = &sDescribeDocumentVersionsRequest_Include
-var DescribeDocumentVersionsRequest_Fields = &sDescribeDocumentVersionsRequest_Fields
-
-var DescribeDocumentVersionsResponse = &sDescribeDocumentVersionsResponse
-var DescribeDocumentVersionsResponse_DocumentVersions = &sDescribeDocumentVersionsResponse_DocumentVersions
-var DescribeDocumentVersionsResponse_Marker = &sDescribeDocumentVersionsResponse_Marker
-
-var DescribeFolderContentsRequest = &sDescribeFolderContentsRequest
-var DescribeFolderContentsRequest_AuthenticationToken = &sDescribeFolderContentsRequest_AuthenticationToken
-var DescribeFolderContentsRequest_FolderId = &sDescribeFolderContentsRequest_FolderId
-var DescribeFolderContentsRequest_Sort = &sDescribeFolderContentsRequest_Sort
-var DescribeFolderContentsRequest_Order = &sDescribeFolderContentsRequest_Order
-var DescribeFolderContentsRequest_Limit = &sDescribeFolderContentsRequest_Limit
-var DescribeFolderContentsRequest_Marker = &sDescribeFolderContentsRequest_Marker
-var DescribeFolderContentsRequest_Type = &sDescribeFolderContentsRequest_Type
-var DescribeFolderContentsRequest_Include = &sDescribeFolderContentsRequest_Include
-
-var DescribeFolderContentsResponse = &sDescribeFolderContentsResponse
-var DescribeFolderContentsResponse_Folders = &sDescribeFolderContentsResponse_Folders
-var DescribeFolderContentsResponse_Documents = &sDescribeFolderContentsResponse_Documents
-var DescribeFolderContentsResponse_Marker = &sDescribeFolderContentsResponse_Marker
-
-var DescribeGroupsRequest = &sDescribeGroupsRequest
-var DescribeGroupsRequest_AuthenticationToken = &sDescribeGroupsRequest_AuthenticationToken
-var DescribeGroupsRequest_SearchQuery = &sDescribeGroupsRequest_SearchQuery
-var DescribeGroupsRequest_OrganizationId = &sDescribeGroupsRequest_OrganizationId
-var DescribeGroupsRequest_Marker = &sDescribeGroupsRequest_Marker
-var DescribeGroupsRequest_Limit = &sDescribeGroupsRequest_Limit
-
-var DescribeGroupsResponse = &sDescribeGroupsResponse
-var DescribeGroupsResponse_Groups = &sDescribeGroupsResponse_Groups
-var DescribeGroupsResponse_Marker = &sDescribeGroupsResponse_Marker
-
-var DescribeNotificationSubscriptionsRequest = &sDescribeNotificationSubscriptionsRequest
-var DescribeNotificationSubscriptionsRequest_OrganizationId = &sDescribeNotificationSubscriptionsRequest_OrganizationId
-var DescribeNotificationSubscriptionsRequest_Marker = &sDescribeNotificationSubscriptionsRequest_Marker
-var DescribeNotificationSubscriptionsRequest_Limit = &sDescribeNotificationSubscriptionsRequest_Limit
-
-var DescribeNotificationSubscriptionsResponse = &sDescribeNotificationSubscriptionsResponse
-var DescribeNotificationSubscriptionsResponse_Subscriptions = &sDescribeNotificationSubscriptionsResponse_Subscriptions
-var DescribeNotificationSubscriptionsResponse_Marker = &sDescribeNotificationSubscriptionsResponse_Marker
-
-var DescribeResourcePermissionsRequest = &sDescribeResourcePermissionsRequest
-var DescribeResourcePermissionsRequest_AuthenticationToken = &sDescribeResourcePermissionsRequest_AuthenticationToken
-var DescribeResourcePermissionsRequest_ResourceId = &sDescribeResourcePermissionsRequest_ResourceId
-var DescribeResourcePermissionsRequest_PrincipalId = &sDescribeResourcePermissionsRequest_PrincipalId
-var DescribeResourcePermissionsRequest_Limit = &sDescribeResourcePermissionsRequest_Limit
-var DescribeResourcePermissionsRequest_Marker = &sDescribeResourcePermissionsRequest_Marker
-
-var DescribeResourcePermissionsResponse = &sDescribeResourcePermissionsResponse
-var DescribeResourcePermissionsResponse_Principals = &sDescribeResourcePermissionsResponse_Principals
-var DescribeResourcePermissionsResponse_Marker = &sDescribeResourcePermissionsResponse_Marker
-
-var DescribeRootFoldersRequest = &sDescribeRootFoldersRequest
-var DescribeRootFoldersRequest_AuthenticationToken = &sDescribeRootFoldersRequest_AuthenticationToken
-var DescribeRootFoldersRequest_Limit = &sDescribeRootFoldersRequest_Limit
-var DescribeRootFoldersRequest_Marker = &sDescribeRootFoldersRequest_Marker
-
-var DescribeRootFoldersResponse = &sDescribeRootFoldersResponse
-var DescribeRootFoldersResponse_Folders = &sDescribeRootFoldersResponse_Folders
-var DescribeRootFoldersResponse_Marker = &sDescribeRootFoldersResponse_Marker
-
-var DescribeUsersRequest = &sDescribeUsersRequest
-var DescribeUsersRequest_AuthenticationToken = &sDescribeUsersRequest_AuthenticationToken
-var DescribeUsersRequest_OrganizationId = &sDescribeUsersRequest_OrganizationId
-var DescribeUsersRequest_UserIds = &sDescribeUsersRequest_UserIds
-var DescribeUsersRequest_Query = &sDescribeUsersRequest_Query
-var DescribeUsersRequest_Include = &sDescribeUsersRequest_Include
-var DescribeUsersRequest_Order = &sDescribeUsersRequest_Order
-var DescribeUsersRequest_Sort = &sDescribeUsersRequest_Sort
-var DescribeUsersRequest_Marker = &sDescribeUsersRequest_Marker
-var DescribeUsersRequest_Limit = &sDescribeUsersRequest_Limit
-var DescribeUsersRequest_Fields = &sDescribeUsersRequest_Fields
-
-var DescribeUsersResponse = &sDescribeUsersResponse
-var DescribeUsersResponse_Users = &sDescribeUsersResponse_Users
-var DescribeUsersResponse_TotalNumberOfUsers = &sDescribeUsersResponse_TotalNumberOfUsers
-var DescribeUsersResponse_Marker = &sDescribeUsersResponse_Marker
-
-var GetCurrentUserRequest = &sGetCurrentUserRequest
-var GetCurrentUserRequest_AuthenticationToken = &sGetCurrentUserRequest_AuthenticationToken
-
-var GetCurrentUserResponse = &sGetCurrentUserResponse
-var GetCurrentUserResponse_User = &sGetCurrentUserResponse_User
-
-var GetDocumentRequest = &sGetDocumentRequest
-var GetDocumentRequest_AuthenticationToken = &sGetDocumentRequest_AuthenticationToken
-var GetDocumentRequest_DocumentId = &sGetDocumentRequest_DocumentId
-var GetDocumentRequest_IncludeCustomMetadata = &sGetDocumentRequest_IncludeCustomMetadata
-
-var GetDocumentResponse = &sGetDocumentResponse
-var GetDocumentResponse_Metadata = &sGetDocumentResponse_Metadata
-var GetDocumentResponse_CustomMetadata = &sGetDocumentResponse_CustomMetadata
-
-var GetDocumentPathRequest = &sGetDocumentPathRequest
-var GetDocumentPathRequest_AuthenticationToken = &sGetDocumentPathRequest_AuthenticationToken
-var GetDocumentPathRequest_DocumentId = &sGetDocumentPathRequest_DocumentId
-var GetDocumentPathRequest_Limit = &sGetDocumentPathRequest_Limit
-var GetDocumentPathRequest_Fields = &sGetDocumentPathRequest_Fields
-var GetDocumentPathRequest_Marker = &sGetDocumentPathRequest_Marker
-
-var GetDocumentPathResponse = &sGetDocumentPathResponse
-var GetDocumentPathResponse_Path = &sGetDocumentPathResponse_Path
-
-var GetDocumentVersionRequest = &sGetDocumentVersionRequest
-var GetDocumentVersionRequest_AuthenticationToken = &sGetDocumentVersionRequest_AuthenticationToken
-var GetDocumentVersionRequest_DocumentId = &sGetDocumentVersionRequest_DocumentId
-var GetDocumentVersionRequest_VersionId = &sGetDocumentVersionRequest_VersionId
-var GetDocumentVersionRequest_Fields = &sGetDocumentVersionRequest_Fields
-var GetDocumentVersionRequest_IncludeCustomMetadata = &sGetDocumentVersionRequest_IncludeCustomMetadata
-
-var GetDocumentVersionResponse = &sGetDocumentVersionResponse
-var GetDocumentVersionResponse_Metadata = &sGetDocumentVersionResponse_Metadata
-var GetDocumentVersionResponse_CustomMetadata = &sGetDocumentVersionResponse_CustomMetadata
-
-var GetFolderRequest = &sGetFolderRequest
-var GetFolderRequest_AuthenticationToken = &sGetFolderRequest_AuthenticationToken
-var GetFolderRequest_FolderId = &sGetFolderRequest_FolderId
-var GetFolderRequest_IncludeCustomMetadata = &sGetFolderRequest_IncludeCustomMetadata
-
-var GetFolderResponse = &sGetFolderResponse
-var GetFolderResponse_Metadata = &sGetFolderResponse_Metadata
-var GetFolderResponse_CustomMetadata = &sGetFolderResponse_CustomMetadata
-
-var GetFolderPathRequest = &sGetFolderPathRequest
-var GetFolderPathRequest_AuthenticationToken = &sGetFolderPathRequest_AuthenticationToken
-var GetFolderPathRequest_FolderId = &sGetFolderPathRequest_FolderId
-var GetFolderPathRequest_Limit = &sGetFolderPathRequest_Limit
-var GetFolderPathRequest_Fields = &sGetFolderPathRequest_Fields
-var GetFolderPathRequest_Marker = &sGetFolderPathRequest_Marker
-
-var GetFolderPathResponse = &sGetFolderPathResponse
-var GetFolderPathResponse_Path = &sGetFolderPathResponse_Path
-
-var GetResourcesRequest = &sGetResourcesRequest
-var GetResourcesRequest_AuthenticationToken = &sGetResourcesRequest_AuthenticationToken
-var GetResourcesRequest_UserId = &sGetResourcesRequest_UserId
-var GetResourcesRequest_CollectionType = &sGetResourcesRequest_CollectionType
-var GetResourcesRequest_Limit = &sGetResourcesRequest_Limit
-var GetResourcesRequest_Marker = &sGetResourcesRequest_Marker
-
-var GetResourcesResponse = &sGetResourcesResponse
-var GetResourcesResponse_Folders = &sGetResourcesResponse_Folders
-var GetResourcesResponse_Documents = &sGetResourcesResponse_Documents
-var GetResourcesResponse_Marker = &sGetResourcesResponse_Marker
-
-var InitiateDocumentVersionUploadRequest = &sInitiateDocumentVersionUploadRequest
-var InitiateDocumentVersionUploadRequest_AuthenticationToken = &sInitiateDocumentVersionUploadRequest_AuthenticationToken
-var InitiateDocumentVersionUploadRequest_Id = &sInitiateDocumentVersionUploadRequest_Id
-var InitiateDocumentVersionUploadRequest_Name = &sInitiateDocumentVersionUploadRequest_Name
-var InitiateDocumentVersionUploadRequest_ContentCreatedTimestamp = &sInitiateDocumentVersionUploadRequest_ContentCreatedTimestamp
-var InitiateDocumentVersionUploadRequest_ContentModifiedTimestamp = &sInitiateDocumentVersionUploadRequest_ContentModifiedTimestamp
-var InitiateDocumentVersionUploadRequest_ContentType = &sInitiateDocumentVersionUploadRequest_ContentType
-var InitiateDocumentVersionUploadRequest_DocumentSizeInBytes = &sInitiateDocumentVersionUploadRequest_DocumentSizeInBytes
-var InitiateDocumentVersionUploadRequest_ParentFolderId = &sInitiateDocumentVersionUploadRequest_ParentFolderId
-
-var InitiateDocumentVersionUploadResponse = &sInitiateDocumentVersionUploadResponse
-var InitiateDocumentVersionUploadResponse_Metadata = &sInitiateDocumentVersionUploadResponse_Metadata
-var InitiateDocumentVersionUploadResponse_UploadMetadata = &sInitiateDocumentVersionUploadResponse_UploadMetadata
-
-var RemoveAllResourcePermissionsRequest = &sRemoveAllResourcePermissionsRequest
-var RemoveAllResourcePermissionsRequest_AuthenticationToken = &sRemoveAllResourcePermissionsRequest_AuthenticationToken
-var RemoveAllResourcePermissionsRequest_ResourceId = &sRemoveAllResourcePermissionsRequest_ResourceId
-
-var RemoveResourcePermissionRequest = &sRemoveResourcePermissionRequest
-var RemoveResourcePermissionRequest_AuthenticationToken = &sRemoveResourcePermissionRequest_AuthenticationToken
-var RemoveResourcePermissionRequest_ResourceId = &sRemoveResourcePermissionRequest_ResourceId
-var RemoveResourcePermissionRequest_PrincipalId = &sRemoveResourcePermissionRequest_PrincipalId
-var RemoveResourcePermissionRequest_PrincipalType = &sRemoveResourcePermissionRequest_PrincipalType
-
-var RestoreDocumentVersionsRequest = &sRestoreDocumentVersionsRequest
-var RestoreDocumentVersionsRequest_AuthenticationToken = &sRestoreDocumentVersionsRequest_AuthenticationToken
-var RestoreDocumentVersionsRequest_DocumentId = &sRestoreDocumentVersionsRequest_DocumentId
-
-var SearchResourcesRequest = &sSearchResourcesRequest
-var SearchResourcesRequest_AuthenticationToken = &sSearchResourcesRequest_AuthenticationToken
-var SearchResourcesRequest_QueryText = &sSearchResourcesRequest_QueryText
-var SearchResourcesRequest_QueryScopes = &sSearchResourcesRequest_QueryScopes
-var SearchResourcesRequest_OrganizationId = &sSearchResourcesRequest_OrganizationId
-var SearchResourcesRequest_AdditionalResponseFields = &sSearchResourcesRequest_AdditionalResponseFields
-var SearchResourcesRequest_Filters = &sSearchResourcesRequest_Filters
-var SearchResourcesRequest_OrderBy = &sSearchResourcesRequest_OrderBy
-var SearchResourcesRequest_Limit = &sSearchResourcesRequest_Limit
-var SearchResourcesRequest_Marker = &sSearchResourcesRequest_Marker
-
-var SearchResourcesResponse = &sSearchResourcesResponse
-var SearchResourcesResponse_Items = &sSearchResourcesResponse_Items
-var SearchResourcesResponse_Marker = &sSearchResourcesResponse_Marker
-
-var UpdateDocumentRequest = &sUpdateDocumentRequest
-var UpdateDocumentRequest_AuthenticationToken = &sUpdateDocumentRequest_AuthenticationToken
-var UpdateDocumentRequest_DocumentId = &sUpdateDocumentRequest_DocumentId
-var UpdateDocumentRequest_Name = &sUpdateDocumentRequest_Name
-var UpdateDocumentRequest_ParentFolderId = &sUpdateDocumentRequest_ParentFolderId
-var UpdateDocumentRequest_ResourceState = &sUpdateDocumentRequest_ResourceState
-
-var UpdateDocumentVersionRequest = &sUpdateDocumentVersionRequest
-var UpdateDocumentVersionRequest_AuthenticationToken = &sUpdateDocumentVersionRequest_AuthenticationToken
-var UpdateDocumentVersionRequest_DocumentId = &sUpdateDocumentVersionRequest_DocumentId
-var UpdateDocumentVersionRequest_VersionId = &sUpdateDocumentVersionRequest_VersionId
-var UpdateDocumentVersionRequest_VersionStatus = &sUpdateDocumentVersionRequest_VersionStatus
-
-var UpdateFolderRequest = &sUpdateFolderRequest
-var UpdateFolderRequest_AuthenticationToken = &sUpdateFolderRequest_AuthenticationToken
-var UpdateFolderRequest_FolderId = &sUpdateFolderRequest_FolderId
-var UpdateFolderRequest_Name = &sUpdateFolderRequest_Name
-var UpdateFolderRequest_ParentFolderId = &sUpdateFolderRequest_ParentFolderId
-var UpdateFolderRequest_ResourceState = &sUpdateFolderRequest_ResourceState
-
-var UpdateUserRequest = &sUpdateUserRequest
-var UpdateUserRequest_AuthenticationToken = &sUpdateUserRequest_AuthenticationToken
-var UpdateUserRequest_UserId = &sUpdateUserRequest_UserId
-var UpdateUserRequest_GivenName = &sUpdateUserRequest_GivenName
-var UpdateUserRequest_Surname = &sUpdateUserRequest_Surname
-var UpdateUserRequest_Type = &sUpdateUserRequest_Type
-var UpdateUserRequest_StorageRule = &sUpdateUserRequest_StorageRule
-var UpdateUserRequest_TimeZoneId = &sUpdateUserRequest_TimeZoneId
-var UpdateUserRequest_Locale = &sUpdateUserRequest_Locale
-var UpdateUserRequest_GrantPoweruserPrivileges = &sUpdateUserRequest_GrantPoweruserPrivileges
-
-var UpdateUserResponse = &sUpdateUserResponse
-var UpdateUserResponse_User = &sUpdateUserResponse_User
-
-var AWSGorillaBoyService = &smithy.ServiceSchema{Schema: &s_AWSGorillaBoyService, Version: "2016-05-01"}
+var saL7c = s(&iaL7c, nil, &t1, kO, &eaL7c)
+var sdERJ = s(&idERJ, nil, &t2, kO, &edERJ)
+var sAWut = s(&iAWut, nil, &t3, kO, &eAWut)
+var skNiE = s(&ikNiE, nil, &t4, kO, &ekNiE)
+var sPIlf = s(&iPIlf, nil, &t5, kO, &ePIlf)
+var sUqBp = s(&iUqBp, nil, &t6, kO, &eUqBp)
+var sZQtz = s(&iZQtz, nil, &t7, kO, &eZQtz)
+var sHp0p = s(&iHp0p, nil, &t8, kO, &eHp0p)
+var sasjA = s(&iasjA, nil, &t9, kO, &easjA)
+var swaLO = s(&iwaLO, nil, &t10, kO, &ewaLO)
+var skC2e = s(&ikC2e, nil, &t11, kO, &ekC2e)
+var sFJ7t = s(&iFJ7t, nil, &t12, kO, &eFJ7t)
+var sLaOH = s(&iLaOH, nil, &t13, kO, &eLaOH)
+var sjvhe = s(&ijvhe, nil, &t14, kO, &ejvhe)
+var sqLXl = s(&iqLXl, nil, &t15, kO, &eqLXl)
+var s2eIb = s(&i2eIb, nil, &t16, kO, &e2eIb)
+var s9Zto = s(&i9Zto, nil, &t17, kO, &e9Zto)
+var sr4uz = s(&ir4uz, nil, &t18, kO, &er4uz)
+var sP3Ut = s(&iP3Ut, nil, &t19, kO, &eP3Ut)
+var sAKps = s(&iAKps, nil, &t20, kO, &eAKps)
+var s8uN0 = s(&i8uN0, nil, &t21, kO, &e8uN0)
+var sGF4k = s(&iGF4k, nil, &t22, kO, &eGF4k)
+var sDHAE = s(&iDHAE, nil, &t23, kO, &eDHAE)
+var sPOEX = s(&iPOEX, nil, &t24, kO, &ePOEX)
+var sgFJQ = s(&igFJQ, nil, &t25, kO, &egFJQ)
+var sjO1o = s(&ijO1o, nil, &t26, kO, &ejO1o)
+var sKryI = s(&iKryI, nil, &t27, kO, &eKryI)
+var sB85N = s(&iB85N, nil, &t28, kO, &eB85N)
+var sXLsN = s(&iXLsN, nil, &t29, kO, &eXLsN)
+var st79s = s(&it79s, nil, &t30, kO, &et79s)
+var s5gkK = s(&i5gkK, nil, &t31, kO, &e5gkK)
+var siEIo = s(&iiEIo, nil, &t32, kO, &eiEIo)
+var sDnnu = s(&iDnnu, nil, &t33, kO, &eDnnu)
+var s9WtD = s(&i9WtD, nil, &t34, kO, &e9WtD)
+var sGD0o = s(&iGD0o, nil, &t35, kO, &eGD0o)
+var s91XL = s(&i91XL, nil, &t36, kO, &e91XL)
+var sNyi0 = s(&iNyi0, nil, &t37, kO, &eNyi0)
+var sFnop = s(&iFnop, nil, &t38, kO, &eFnop)
+var stVxu = s(&itVxu, nil, &t39, kO, &etVxu)
+var sWHts = s(&iWHts, nil, &t40, kO, &eWHts)
+var sFWHQ = s(&iFWHQ, nil, &t41, kO, &eFWHQ)
+var sfsdV = s(&ifsdV, nil, &t42, kO, &efsdV)
+var sIX9t = s(&iIX9t, nil, &t43, kO, &eIX9t)
+var sI4rJ = s(&iI4rJ, nil, &t44, kO, &eI4rJ)
+var sFGcp = s(&iFGcp, nil, &t45, kV, &eFGcp)
+var sJZfW = s(&iJZfW, &mJZfW, nil, kT, &eJZfW)
+var suyZf = f("Type", &i0xg9, &m0xg9, nil, ke, &euyZf)
+var sFFJh = f("TimeStamp", &ivDoG, nil, nil, kt, &eFFJh)
+var si3fg = f("IsIndirectActivity", &i0Rrf, nil, nil, kz, &ei3fg)
+var sIbmq = f("OrganizationId", &i86zQ, nil, nil, ks, &eIbmq)
+var skLGs = f("Initiator", &ilK1z, &mlK1z, nil, kT, &ekLGs)
+var ssrXu = f("Participants", &iOana, &mOana, nil, kT, &esrXu)
+var sxIk8 = f("ResourceMetadata", &iTLMg, &mTLMg, nil, kT, &exIk8)
+var sgzeg = f("OriginalParent", &iTLMg, &mTLMg, nil, kT, &egzeg)
+var szZKm = f("CommentMetadata", &igLDf, &mgLDf, nil, kT, &ezZKm)
+var sH43Y = s(&iH43Y, nil, nil, ks, &eH43Y)
+var s0xg9 = s(&i0xg9, &m0xg9, nil, ke, &e0xg9)
+var sXSjY = f("DOCUMENT_CHECKED_IN", &pUnit, nil, nil, kT, &eXSjY)
+var sY795 = f("DOCUMENT_CHECKED_OUT", &pUnit, nil, nil, kT, &eY795)
+var sdWtz = f("DOCUMENT_RENAMED", &pUnit, nil, nil, kT, &edWtz)
+var sJDn8 = f("DOCUMENT_VERSION_UPLOADED", &pUnit, nil, nil, kT, &eJDn8)
+var sURW2 = f("DOCUMENT_VERSION_DELETED", &pUnit, nil, nil, kT, &eURW2)
+var suzlu = f("DOCUMENT_VERSION_VIEWED", &pUnit, nil, nil, kT, &euzlu)
+var sikal = f("DOCUMENT_VERSION_DOWNLOADED", &pUnit, nil, nil, kT, &eikal)
+var slkhl = f("DOCUMENT_RECYCLED", &pUnit, nil, nil, kT, &elkhl)
+var sHCDB = f("DOCUMENT_RESTORED", &pUnit, nil, nil, kT, &eHCDB)
+var sc4Xp = f("DOCUMENT_REVERTED", &pUnit, nil, nil, kT, &ec4Xp)
+var shzF3 = f("DOCUMENT_SHARED", &pUnit, nil, nil, kT, &ehzF3)
+var sGIbT = f("DOCUMENT_UNSHARED", &pUnit, nil, nil, kT, &eGIbT)
+var s0Ddm = f("DOCUMENT_SHARE_PERMISSION_CHANGED", &pUnit, nil, nil, kT, &e0Ddm)
+var sTC4J = f("DOCUMENT_SHAREABLE_LINK_CREATED", &pUnit, nil, nil, kT, &eTC4J)
+var swUBX = f("DOCUMENT_SHAREABLE_LINK_REMOVED", &pUnit, nil, nil, kT, &ewUBX)
+var s58UF = f("DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED", &pUnit, nil, nil, kT, &e58UF)
+var szrH2 = f("DOCUMENT_MOVED", &pUnit, nil, nil, kT, &ezrH2)
+var ssccT = f("DOCUMENT_COMMENT_ADDED", &pUnit, nil, nil, kT, &esccT)
+var sz2Tb = f("DOCUMENT_COMMENT_DELETED", &pUnit, nil, nil, kT, &ez2Tb)
+var spoiR = f("DOCUMENT_ANNOTATION_ADDED", &pUnit, nil, nil, kT, &epoiR)
+var s6JaC = f("DOCUMENT_ANNOTATION_DELETED", &pUnit, nil, nil, kT, &e6JaC)
+var sKmEt = f("FOLDER_CREATED", &pUnit, nil, nil, kT, &eKmEt)
+var sn2EY = f("FOLDER_DELETED", &pUnit, nil, nil, kT, &en2EY)
+var sqpnV = f("FOLDER_RENAMED", &pUnit, nil, nil, kT, &eqpnV)
+var sAFTq = f("FOLDER_RECYCLED", &pUnit, nil, nil, kT, &eAFTq)
+var stUMV = f("FOLDER_RESTORED", &pUnit, nil, nil, kT, &etUMV)
+var sqlUd = f("FOLDER_SHARED", &pUnit, nil, nil, kT, &eqlUd)
+var sptqh = f("FOLDER_UNSHARED", &pUnit, nil, nil, kT, &eptqh)
+var sUYEv = f("FOLDER_SHARE_PERMISSION_CHANGED", &pUnit, nil, nil, kT, &eUYEv)
+var suOEp = f("FOLDER_SHAREABLE_LINK_CREATED", &pUnit, nil, nil, kT, &euOEp)
+var sPwJ5 = f("FOLDER_SHAREABLE_LINK_REMOVED", &pUnit, nil, nil, kT, &ePwJ5)
+var smyvG = f("FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED", &pUnit, nil, nil, kT, &emyvG)
+var sPtoN = f("FOLDER_MOVED", &pUnit, nil, nil, kT, &ePtoN)
+var sVbjz = s(&iVbjz, &mVbjz, nil, kL, &eVbjz)
+var szSYc = f("member", &iuUZF, &muUZF, nil, ke, &ezSYc)
+var suUZF = s(&iuUZF, &muUZF, nil, ke, &euUZF)
+var shH2a = f("WEBURL", &pUnit, nil, nil, kT, &ehH2a)
+var suuAm = s(&iuuAm, nil, &t46, ks, &euuAm)
+var sw3Q7 = s(&iw3Q7, &mw3Q7, nil, ke, &ew3Q7)
+var sEQom = f("TRUE", &pUnit, nil, nil, kT, &eEQom)
+var sig62 = f("FALSE", &pUnit, nil, nil, kT, &eig62)
+var s0Rrf = s(&i0Rrf, nil, nil, kz, &e0Rrf)
+var sdToh = s(&idToh, &mdToh, nil, kT, &edToh)
+var slwOm = f("CommentId", &igcHY, nil, nil, ks, &elwOm)
+var sFUy9 = f("ParentId", &igcHY, nil, nil, ks, &eFUy9)
+var sQ7lO = f("ThreadId", &igcHY, nil, nil, ks, &eQ7lO)
+var sJ5Ib = f("Text", &iyt8n, nil, &t47, ks, &eJ5Ib)
+var smAqr = f("Contributor", &iv4Z4, &mv4Z4, nil, kT, &emAqr)
+var s5tGL = f("CreatedTimestamp", &ivDoG, nil, nil, kt, &e5tGL)
+var sTgBs = f("Status", &iNOI1, &mNOI1, nil, ke, &eTgBs)
+var saRGe = f("Visibility", &iXb7W, &mXb7W, nil, ke, &eaRGe)
+var swLS9 = f("RecipientId", &i86zQ, nil, nil, ks, &ewLS9)
+var sgcHY = s(&igcHY, nil, nil, ks, &egcHY)
+var suQET = s(&iuQET, &muQET, nil, kL, &euQET)
+var sHMku = f("member", &idToh, &mdToh, nil, kT, &eHMku)
+var sgLDf = s(&igLDf, &mgLDf, nil, kT, &egLDf)
+var sJszx = f("CommentId", &igcHY, nil, nil, ks, &eJszx)
+var s0uDk = f("Contributor", &iv4Z4, &mv4Z4, nil, kT, &e0uDk)
+var s6xFf = f("CreatedTimestamp", &ivDoG, nil, nil, kt, &e6xFf)
+var sugJn = f("CommentStatus", &iNOI1, &mNOI1, nil, ke, &eugJn)
+var s0RRT = f("RecipientId", &i86zQ, nil, nil, ks, &e0RRT)
+var sdHnD = f("ContributorId", &i86zQ, nil, nil, ks, &edHnD)
+var sNOI1 = s(&iNOI1, &mNOI1, nil, ke, &eNOI1)
+var sz9G6 = f("DRAFT", &pUnit, nil, nil, kT, &ez9G6)
+var sDbDP = f("PUBLISHED", &pUnit, nil, nil, kT, &eDbDP)
+var sWnua = f("DELETED", &pUnit, nil, nil, kT, &eWnua)
+var syt8n = s(&iyt8n, nil, &t46, ks, &eyt8n)
+var sXb7W = s(&iXb7W, &mXb7W, nil, ke, &eXb7W)
+var sJpbu = f("PUBLIC", &pUnit, nil, nil, kT, &eJpbu)
+var sUREe = f("PRIVATE", &pUnit, nil, nil, kT, &eUREe)
+var sXhbY = s(&iXhbY, &mXhbY, &t48, kT, &eXhbY)
+var sBycr = f("Message", &i36x9, nil, nil, ks, &eBycr)
+var sm2o8 = s(&im2o8, &mm2o8, &t48, kT, &em2o8)
+var sogdF = f("Message", &i36x9, nil, nil, ks, &eogdF)
+var s9SmU = s(&i9SmU, &m9SmU, nil, ke, &e9SmU)
+var sAWSO = f("IMAGE", &pUnit, nil, nil, kT, &eAWSO)
+var s1E92 = f("DOCUMENT", &pUnit, nil, nil, kT, &e1E92)
+var sAt6R = f("PDF", &pUnit, nil, nil, kT, &eAt6R)
+var sJ5Bv = f("SPREADSHEET", &pUnit, nil, nil, kT, &eJ5Bv)
+var sTeXd = f("PRESENTATION", &pUnit, nil, nil, kT, &eTeXd)
+var sYafI = f("AUDIO", &pUnit, nil, nil, kT, &eYafI)
+var sAz4e = f("VIDEO", &pUnit, nil, nil, kT, &eAz4e)
+var sF1U2 = f("SOURCE_CODE", &pUnit, nil, nil, kT, &eF1U2)
+var sBaqA = f("OTHER", &pUnit, nil, nil, kT, &eBaqA)
+var s7ivd = s(&i7ivd, &m7ivd, nil, kL, &e7ivd)
+var sVse0 = f("member", &igSit, nil, nil, ks, &eVse0)
+var sgSit = s(&igSit, nil, nil, ks, &egSit)
+var sPtLh = s(&iPtLh, &mPtLh, &t49, kT, &ePtLh)
+var s56v2 = f("Message", &i36x9, nil, nil, ks, &e56v2)
+var sDpLg = s(&iDpLg, &mDpLg, nil, kM, &eDpLg)
+var st9Jc = f("key", &igSit, nil, nil, ks, &et9Jc)
+var sML7x = f("value", &isXAW, nil, nil, ks, &eML7x)
+var ssXAW = s(&isXAW, nil, nil, ks, &esXAW)
+var sRFLn = s(&iRFLn, &mRFLn, nil, kT, &eRFLn)
+var stKpM = f("StartValue", &ivDoG, nil, nil, kt, &etKpM)
+var stKkr = f("EndValue", &ivDoG, nil, nil, kt, &etKkr)
+var sne9N = s(&ine9N, &mne9N, &t48, kT, &ene9N)
+var sM4S8 = f("Message", &i36x9, nil, nil, ks, &eM4S8)
+var ssQ8s = f("Code", &iu4XI, nil, nil, ks, &esQ8s)
+var sCe1N = s(&iCe1N, nil, nil, ks, &eCe1N)
+var sZZSM = s(&iZZSM, &mZZSM, &t48, kT, &eZZSM)
+var sRk4n = f("Message", &i36x9, nil, nil, ks, &eRk4n)
+var s7dfg = s(&i7dfg, &m7dfg, nil, kT, &e7dfg)
+var sN49p = f("Id", &iOzJw, nil, nil, ks, &eN49p)
+var sinVy = f("CreatorId", &i86zQ, nil, nil, ks, &einVy)
+var sAyyD = f("ParentFolderId", &iOzJw, nil, nil, ks, &eAyyD)
+var sh0oH = f("CreatedTimestamp", &ivDoG, nil, nil, kt, &eh0oH)
+var sB5nF = f("ModifiedTimestamp", &ivDoG, nil, nil, kt, &eB5nF)
+var s5vKL = f("LatestVersionMetadata", &iywmF, &mywmF, nil, kT, &e5vKL)
+var sumzy = f("ResourceState", &iCIPF, &mCIPF, nil, ke, &eumzy)
+var sJVdE = f("Labels", &iWcXA, &mWcXA, nil, kL, &eJVdE)
+var sC3Ia = s(&iC3Ia, &mC3Ia, nil, kL, &eC3Ia)
+var shOlG = f("member", &i7dfg, &m7dfg, nil, kT, &ehOlG)
+var sMPwz = s(&iMPwz, &mMPwz, nil, ke, &eMPwz)
+var skI3K = f("ORIGINAL", &pUnit, nil, nil, kT, &ekI3K)
+var sZ73F = f("WITH_COMMENTS", &pUnit, nil, nil, kT, &eZ73F)
+var shtyQ = s(&ihtyQ, &mhtyQ, nil, kM, &ehtyQ)
+var sA1wf = f("key", &iMPwz, &mMPwz, nil, ke, &eA1wf)
+var snkE7 = f("value", &ikkOo, nil, &t47, ks, &enkE7)
+var swroi = s(&iwroi, &mwroi, nil, ke, &ewroi)
+var sHBgX = f("INITIALIZED", &pUnit, nil, nil, kT, &eHBgX)
+var sNDG8 = f("ACTIVE", &pUnit, nil, nil, kT, &eNDG8)
+var sGxVa = s(&iGxVa, &mGxVa, nil, ke, &eGxVa)
+var suUDt = f("SMALL", &pUnit, nil, nil, kT, &euUDt)
+var sh3OG = f("SMALL_HQ", &pUnit, nil, nil, kT, &eh3OG)
+var spIgf = f("LARGE", &pUnit, nil, nil, kT, &epIgf)
+var sOjGQ = s(&iOjGQ, &mOjGQ, nil, kM, &eOjGQ)
+var s9YPO = f("key", &iGxVa, &mGxVa, nil, ke, &e9YPO)
+var s5OXO = f("value", &ikkOo, nil, &t47, ks, &e5OXO)
+var su5ld = s(&iu5ld, nil, nil, ks, &eu5ld)
+var sywmF = s(&iywmF, &mywmF, nil, kT, &eywmF)
+var sLyra = f("Id", &iu5ld, nil, nil, ks, &eLyra)
+var sAGTP = f("Name", &iffKt, nil, &t47, ks, &eAGTP)
+var shmpE = f("ContentType", &iCe1N, nil, nil, ks, &ehmpE)
+var sIPui = f("Size", &iIqKy, nil, nil, kl, &eIPui)
+var s3rfG = f("Signature", &iC25v, nil, nil, ks, &e3rfG)
+var seAAz = f("Status", &iwroi, &mwroi, nil, ke, &eeAAz)
+var sD6nS = f("CreatedTimestamp", &ivDoG, nil, nil, kt, &eD6nS)
+var sWpJ8 = f("ModifiedTimestamp", &ivDoG, nil, nil, kt, &eWpJ8)
+var sv3VH = f("ContentCreatedTimestamp", &ivDoG, nil, nil, kt, &ev3VH)
+var sqS3T = f("ContentModifiedTimestamp", &ivDoG, nil, nil, kt, &eqS3T)
+var sf8Cn = f("CreatorId", &i86zQ, nil, nil, ks, &ef8Cn)
+var sQPYl = f("Thumbnail", &iOjGQ, &mOjGQ, nil, kM, &eQPYl)
+var soYlw = f("Source", &ihtyQ, &mhtyQ, nil, kM, &eoYlw)
+var szN4o = s(&izN4o, &mzN4o, nil, kL, &ezN4o)
+var sGG06 = f("member", &iywmF, &mywmF, nil, kT, &eGG06)
+var sk8Mv = s(&ik8Mv, &mk8Mv, nil, ke, &ek8Mv)
+var sy3HQ = f("ACTIVE", &pUnit, nil, nil, kT, &ey3HQ)
+var sC7lr = s(&iC7lr, &mC7lr, &t48, kT, &eC7lr)
+var s9X3F = f("Message", &i36x9, nil, nil, ks, &e9X3F)
+var sDXpA = s(&iDXpA, nil, &t46, ks, &eDXpA)
+var shsp3 = s(&ihsp3, &mhsp3, &t48, kT, &ehsp3)
+var s3V2w = f("Message", &i36x9, nil, nil, ks, &e3V2w)
+var sMj6L = s(&iMj6L, &mMj6L, nil, kL, &eMj6L)
+var sJ9Uq = f("member", &i86zQ, nil, nil, ks, &eJ9Uq)
+var sA3Fb = s(&iA3Fb, &mA3Fb, &t50, kT, &eA3Fb)
+var s5wlC = f("Message", &i36x9, nil, nil, ks, &e5wlC)
+var szcjp = f("EntityIds", &iMj6L, &mMj6L, nil, kL, &ezcjp)
+var s36x9 = s(&i36x9, nil, nil, ks, &e36x9)
+var su4XI = s(&iu4XI, nil, nil, ks, &eu4XI)
+var sA7Mz = s(&iA7Mz, &mA7Mz, &t51, kT, &eA7Mz)
+var sqeGa = f("Message", &i36x9, nil, nil, ks, &eqeGa)
+var sScmp = s(&iScmp, nil, nil, ks, &eScmp)
+var si65E = s(&ii65E, &mi65E, nil, kT, &ei65E)
+var sAntm = f("TextLocales", &iEEYp, &mEEYp, nil, kL, &eAntm)
+var sOmbE = f("ContentCategories", &iR5Uf, &mR5Uf, nil, kL, &eOmbE)
+var sZ937 = f("ResourceTypes", &im7qn, &mm7qn, nil, kL, &eZ937)
+var s2Gg4 = f("Labels", &ihMN8, &mhMN8, nil, kL, &e2Gg4)
+var sGHDk = f("Principals", &ihJRl, &mhJRl, nil, kL, &eGHDk)
+var s84KT = f("AncestorIds", &iJ4E6, &mJ4E6, nil, kL, &e84KT)
+var sHk3R = f("SearchCollectionTypes", &iyjac, &myjac, nil, kL, &eHk3R)
+var sPQ3c = f("SizeRange", &iuqxy, &muqxy, nil, kT, &ePQ3c)
+var sre1z = f("CreatedRange", &iRFLn, &mRFLn, nil, kT, &ere1z)
+var sq41y = f("ModifiedRange", &iRFLn, &mRFLn, nil, kT, &eq41y)
+var sWgqF = s(&iWgqF, &mWgqF, nil, ke, &eWgqF)
+var smS21 = f("ALL", &pUnit, nil, nil, kT, &emS21)
+var s2zMN = f("DOCUMENT", &pUnit, nil, nil, kT, &e2zMN)
+var slxhg = f("FOLDER", &pUnit, nil, nil, kT, &elxhg)
+var sn2Jk = s(&in2Jk, &mn2Jk, nil, kT, &en2Jk)
+var shZsD = f("Id", &iOzJw, nil, nil, ks, &ehZsD)
+var sG8DB = f("Name", &iffKt, nil, &t47, ks, &eG8DB)
+var s6jfo = f("CreatorId", &i86zQ, nil, nil, ks, &e6jfo)
+var sqO70 = f("ParentFolderId", &iOzJw, nil, nil, ks, &eqO70)
+var sV0Jr = f("CreatedTimestamp", &ivDoG, nil, nil, kt, &eV0Jr)
+var s3lk5 = f("ModifiedTimestamp", &ivDoG, nil, nil, kt, &e3lk5)
+var sk2Ib = f("ResourceState", &iCIPF, &mCIPF, nil, ke, &ek2Ib)
+var scnFz = f("Signature", &iC25v, nil, nil, ks, &ecnFz)
+var sb0T4 = f("Labels", &iWcXA, &mWcXA, nil, kL, &eb0T4)
+var slpwA = f("Size", &iIqKy, nil, nil, kl, &elpwA)
+var sQQwq = f("LatestVersionSize", &iIqKy, nil, nil, kl, &eQQwq)
+var sGQfL = s(&iGQfL, &mGQfL, nil, kL, &eGQfL)
+var sPehm = f("member", &in2Jk, &mn2Jk, nil, kT, &ePehm)
+var shgvC = s(&ihgvC, &mhgvC, nil, kT, &ehgvC)
+var scHFg = f("Id", &i86zQ, nil, nil, ks, &ecHFg)
+var sNQCf = f("Name", &iahoJ, nil, nil, ks, &eNQCf)
+var sXAlT = s(&iXAlT, &mXAlT, nil, kL, &eXAlT)
+var sQTIB = f("member", &ihgvC, &mhgvC, nil, kT, &eQTIB)
+var sahoJ = s(&iahoJ, nil, nil, ks, &eahoJ)
+var sC25v = s(&iC25v, nil, nil, ks, &eC25v)
+var soG0I = s(&ioG0I, nil, nil, ks, &eoG0I)
+var sKHor = s(&iKHor, nil, nil, ks, &eKHor)
+var s86zQ = s(&i86zQ, nil, nil, ks, &e86zQ)
+var svGpn = s(&ivGpn, &mvGpn, &t48, kT, &evGpn)
+var sB7xg = f("Message", &i36x9, nil, nil, ks, &eB7xg)
+var sUyIE = s(&iUyIE, &mUyIE, &t52, kT, &eUyIE)
+var saPvg = f("Message", &i36x9, nil, nil, ks, &eaPvg)
+var sj93h = s(&ij93h, &mj93h, &t48, kT, &ej93h)
+var skurE = f("Message", &i36x9, nil, nil, ks, &ekurE)
+var szGB0 = s(&izGB0, &mzGB0, &t53, kT, &ezGB0)
+var s48M8 = f("Message", &i36x9, nil, nil, ks, &e48M8)
+var s1y6V = s(&i1y6V, &m1y6V, &t54, kT, &e1y6V)
+var swcGP = f("Message", &i36x9, nil, nil, ks, &ewcGP)
+var sTfqG = s(&iTfqG, &mTfqG, nil, ke, &eTfqG)
+var sCT83 = f("AR", &pUnit, nil, nil, kT, &eCT83)
+var sUqLn = f("BG", &pUnit, nil, nil, kT, &eUqLn)
+var sHVi1 = f("BN", &pUnit, nil, nil, kT, &eHVi1)
+var snS59 = f("DA", &pUnit, nil, nil, kT, &enS59)
+var spaOl = f("DE", &pUnit, nil, nil, kT, &epaOl)
+var scXD2 = f("CS", &pUnit, nil, nil, kT, &ecXD2)
+var sWSCG = f("EL", &pUnit, nil, nil, kT, &eWSCG)
+var sgwyu = f("EN", &pUnit, nil, nil, kT, &egwyu)
+var svKYA = f("ES", &pUnit, nil, nil, kT, &evKYA)
+var s0D3Y = f("FA", &pUnit, nil, nil, kT, &e0D3Y)
+var socjz = f("FI", &pUnit, nil, nil, kT, &eocjz)
+var syTlT = f("FR", &pUnit, nil, nil, kT, &eyTlT)
+var sMonj = f("HI", &pUnit, nil, nil, kT, &eMonj)
+var s03Cg = f("HU", &pUnit, nil, nil, kT, &e03Cg)
+var s6muM = f("ID", &pUnit, nil, nil, kT, &e6muM)
+var sE1KB = f("IT", &pUnit, nil, nil, kT, &eE1KB)
+var s250b = f("JA", &pUnit, nil, nil, kT, &e250b)
+var sRCjW = f("KO", &pUnit, nil, nil, kT, &eRCjW)
+var sVDcs = f("LT", &pUnit, nil, nil, kT, &eVDcs)
+var sW0TT = f("LV", &pUnit, nil, nil, kT, &eW0TT)
+var smkuv = f("NL", &pUnit, nil, nil, kT, &emkuv)
+var s4wB8 = f("NO", &pUnit, nil, nil, kT, &e4wB8)
+var suAAo = f("PT", &pUnit, nil, nil, kT, &euAAo)
+var sSla6 = f("RO", &pUnit, nil, nil, kT, &eSla6)
+var sROUI = f("RU", &pUnit, nil, nil, kT, &eROUI)
+var s5qWl = f("SV", &pUnit, nil, nil, kT, &e5qWl)
+var scRGV = f("SW", &pUnit, nil, nil, kT, &ecRGV)
+var sDtiP = f("TH", &pUnit, nil, nil, kT, &eDtiP)
+var sfhw0 = f("TR", &pUnit, nil, nil, kT, &efhw0)
+var smQmv = f("ZH", &pUnit, nil, nil, kT, &emQmv)
+var srw3S = f("DEFAULT", &pUnit, nil, nil, kT, &erw3S)
+var seC8n = s(&ieC8n, &meC8n, &t48, kT, &eeC8n)
+var sSrIW = f("Message", &i36x9, nil, nil, ks, &eSrIW)
+var s8xR9 = s(&i8xR9, nil, nil, ki, &e8xR9)
+var sBooY = s(&iBooY, &mBooY, nil, ke, &eBooY)
+var sebMY = f("EN", &pUnit, nil, nil, kT, &eebMY)
+var sy2Xe = f("FR", &pUnit, nil, nil, kT, &ey2Xe)
+var smawy = f("KO", &pUnit, nil, nil, kT, &emawy)
+var saPtx = f("DE", &pUnit, nil, nil, kT, &eaPtx)
+var sn6vB = f("ES", &pUnit, nil, nil, kT, &en6vB)
+var ssBYn = f("JA", &pUnit, nil, nil, kT, &esBYn)
+var sMTGv = f("RU", &pUnit, nil, nil, kT, &eMTGv)
+var stS0r = f("ZH_CN", &pUnit, nil, nil, kT, &etS0r)
+var siiuM = f("ZH_TW", &pUnit, nil, nil, kT, &eiiuM)
+var sVWMP = f("PT_BR", &pUnit, nil, nil, kT, &eVWMP)
+var sirYS = f("DEFAULT", &pUnit, nil, nil, kT, &eirYS)
+var suqxy = s(&iuqxy, &muqxy, nil, kT, &euqxy)
+var svxDh = f("StartValue", &iWydy, nil, nil, kl, &evxDh)
+var s8Mzx = f("EndValue", &iWydy, nil, nil, kl, &e8Mzx)
+var sWydy = s(&iWydy, nil, nil, kl, &eWydy)
+var sjP8g = s(&ijP8g, nil, nil, ks, &ejP8g)
+var sWcDz = s(&iWcDz, nil, &t46, ks, &eWcDz)
+var sPXkq = s(&iPXkq, nil, nil, ks, &ePXkq)
+var sPApD = s(&iPApD, &mPApD, nil, kT, &ePApD)
+var sPl38 = f("SendEmail", &i0Rrf, nil, nil, kz, &ePl38)
+var sVaTt = f("EmailMessage", &iWcDz, nil, &t47, ks, &eVaTt)
+var smqeR = s(&imqeR, &mmqeR, nil, ke, &emqeR)
+var s2Gw0 = f("RELEVANCE", &pUnit, nil, nil, kT, &e2Gw0)
+var sKGmI = f("NAME", &pUnit, nil, nil, kT, &eKGmI)
+var sX1YU = f("SIZE", &pUnit, nil, nil, kT, &eX1YU)
+var sYe0s = f("CREATED_TIMESTAMP", &pUnit, nil, nil, kT, &eYe0s)
+var srWzK = f("MODIFIED_TIMESTAMP", &pUnit, nil, nil, kT, &erWzK)
+var sLNP6 = s(&iLNP6, &mLNP6, nil, ke, &eLNP6)
+var s66sU = f("ASCENDING", &pUnit, nil, nil, kT, &e66sU)
+var s7OAd = f("DESCENDING", &pUnit, nil, nil, kT, &e7OAd)
+var sehHp = s(&iehHp, &mehHp, nil, kL, &eehHp)
+var sN0wT = f("member", &iv4Z4, &mv4Z4, nil, kT, &eN0wT)
+var srXzN = s(&irXzN, nil, nil, ks, &erXzN)
+var sOana = s(&iOana, &mOana, nil, kT, &eOana)
+var seakC = f("Users", &iX5kW, &mX5kW, nil, kL, &eeakC)
+var sWfR1 = f("Groups", &iXAlT, &mXAlT, nil, kL, &eWfR1)
+var sg9XV = s(&ig9XV, nil, &t46, ks, &eg9XV)
+var sPaep = s(&iPaep, &mPaep, nil, kT, &ePaep)
+var sJNHH = f("Role", &ikuxi, &mkuxi, nil, ke, &eJNHH)
+var snTr1 = f("Type", &iukib, &mukib, nil, ke, &enTr1)
+var sFYO7 = s(&iFYO7, &mFYO7, nil, kL, &eFYO7)
+var sQqG8 = f("member", &iPaep, &mPaep, nil, kT, &eQqG8)
+var syHD3 = s(&iyHD3, nil, nil, ki, &eyHD3)
+var sLRaU = s(&iLRaU, nil, nil, kl, &eLRaU)
+var s4O57 = s(&i4O57, &m4O57, nil, kT, &e4O57)
+var s4b78 = f("Id", &i86zQ, nil, nil, ks, &e4b78)
+var sA9B4 = f("Type", &itfxZ, &mtfxZ, nil, ke, &eA9B4)
+var sCSEv = f("Roles", &iFYO7, &mFYO7, nil, kL, &eCSEv)
+var sMVkL = s(&iMVkL, &mMVkL, nil, kL, &eMVkL)
+var sHxHq = f("member", &i4O57, &m4O57, nil, kT, &eHxHq)
+var sdHa1 = s(&idHa1, &mdHa1, nil, ke, &edHa1)
+var sWzVD = f("VIEWER", &pUnit, nil, nil, kT, &eWzVD)
+var sli7K = f("CONTRIBUTOR", &pUnit, nil, nil, kT, &eli7K)
+var sBlvJ = f("OWNER", &pUnit, nil, nil, kT, &eBlvJ)
+var sR6oT = f("COOWNER", &pUnit, nil, nil, kT, &eR6oT)
+var stfxZ = s(&itfxZ, &mtfxZ, nil, ke, &etfxZ)
+var sDBzg = f("USER", &pUnit, nil, nil, kT, &eDBzg)
+var sniXw = f("GROUP", &pUnit, nil, nil, kT, &eniXw)
+var s99nP = f("INVITE", &pUnit, nil, nil, kT, &e99nP)
+var sPpbh = f("ANONYMOUS", &pUnit, nil, nil, kT, &ePpbh)
+var sXfLd = f("ORGANIZATION", &pUnit, nil, nil, kT, &eXfLd)
+var sZFgU = s(&iZFgU, &mZFgU, &t48, kT, &eZFgU)
+var sp3Xw = f("Message", &i36x9, nil, nil, ks, &ep3Xw)
+var srzkp = s(&irzkp, &mrzkp, &t55, kT, &erzkp)
+var svPiv = f("Message", &i36x9, nil, nil, ks, &evPiv)
+var smanw = s(&imanw, &mmanw, &t48, kT, &emanw)
+var sRaBc = f("Message", &i36x9, nil, nil, ks, &eRaBc)
+var sYZkW = s(&iYZkW, &mYZkW, nil, ke, &eYZkW)
+var sZ5dz = f("SHARED_WITH_ME", &pUnit, nil, nil, kT, &eZ5dz)
+var sOzJw = s(&iOzJw, nil, nil, ks, &eOzJw)
+var sTLMg = s(&iTLMg, &mTLMg, nil, kT, &eTLMg)
+var sPFsb = f("Type", &i7i0o, &m7i0o, nil, ke, &ePFsb)
+var svX3i = f("Name", &iffKt, nil, &t47, ks, &evX3i)
+var sV9ex = f("OriginalName", &iffKt, nil, &t47, ks, &eV9ex)
+var sN0ya = f("Id", &iOzJw, nil, nil, ks, &eN0ya)
+var skQP4 = f("VersionId", &iu5ld, nil, nil, ks, &ekQP4)
+var s6w1Z = f("Owner", &ilK1z, &mlK1z, nil, kT, &e6w1Z)
+var s7JuD = f("ParentId", &iOzJw, nil, nil, ks, &e7JuD)
+var sffKt = s(&iffKt, nil, &t46, ks, &effKt)
+var sHPTH = s(&iHPTH, &mHPTH, nil, kT, &eHPTH)
+var sUPVS = f("Components", &ixBIh, &mxBIh, nil, kL, &eUPVS)
+var s30aS = s(&i30aS, &m30aS, nil, kT, &e30aS)
+var s3buG = f("Id", &i86zQ, nil, nil, ks, &e3buG)
+var sndCi = f("Name", &iffKt, nil, &t47, ks, &endCi)
+var sxBIh = s(&ixBIh, &mxBIh, nil, kL, &exBIh)
+var sLuvq = f("member", &i30aS, &m30aS, nil, kT, &eLuvq)
+var sd5jl = s(&id5jl, &md5jl, nil, ke, &ed5jl)
+var s7m0I = f("DATE", &pUnit, nil, nil, kT, &e7m0I)
+var s1bAT = f("NAME", &pUnit, nil, nil, kT, &e1bAT)
+var sCIPF = s(&iCIPF, &mCIPF, nil, ke, &eCIPF)
+var stqu9 = f("ACTIVE", &pUnit, nil, nil, kT, &etqu9)
+var snHXs = f("RESTORING", &pUnit, nil, nil, kT, &enHXs)
+var sovhJ = f("RECYCLING", &pUnit, nil, nil, kT, &eovhJ)
+var s3vnU = f("RECYCLED", &pUnit, nil, nil, kT, &e3vnU)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sBJK4 = f("FOLDER", &pUnit, nil, nil, kT, &eBJK4)
+var shPTQ = f("DOCUMENT", &pUnit, nil, nil, kT, &ehPTQ)
+var stVes = s(&itVes, &mtVes, nil, kT, &etVes)
+var s4jgd = f("ResourceType", &i67cu, &m67cu, nil, ke, &e4jgd)
+var s6bZT = f("WebUrl", &i6BMH, nil, &t47, ks, &e6bZT)
+var soJN0 = f("DocumentMetadata", &i7dfg, &m7dfg, nil, kT, &eoJN0)
+var sdZ1p = f("FolderMetadata", &in2Jk, &mn2Jk, nil, kT, &edZ1p)
+var sGQHJ = f("CommentMetadata", &igLDf, &mgLDf, nil, kT, &eGQHJ)
+var skTpI = f("DocumentVersionMetadata", &iywmF, &mywmF, nil, kT, &ekTpI)
+var sdB8H = s(&idB8H, &mdB8H, nil, kL, &edB8H)
+var spIsO = f("member", &itVes, &mtVes, nil, kT, &epIsO)
+var s67cu = s(&i67cu, &m67cu, nil, ke, &e67cu)
+var s2Lyg = f("DOCUMENT", &pUnit, nil, nil, kT, &e2Lyg)
+var ssIAg = f("FOLDER", &pUnit, nil, nil, kT, &esIAg)
+var sCVn3 = f("COMMENT", &pUnit, nil, nil, kT, &eCVn3)
+var sZeXu = f("DOCUMENT_VERSION", &pUnit, nil, nil, kT, &eZeXu)
+var s6BMH = s(&i6BMH, nil, &t46, ks, &e6BMH)
+var sukib = s(&iukib, &mukib, nil, ke, &eukib)
+var srELC = f("DIRECT", &pUnit, nil, nil, kT, &erELC)
+var sKtsJ = f("INHERITED", &pUnit, nil, nil, kT, &eKtsJ)
+var skuxi = s(&ikuxi, &mkuxi, nil, ke, &ekuxi)
+var s9MXw = f("VIEWER", &pUnit, nil, nil, kT, &e9MXw)
+var spwgc = f("CONTRIBUTOR", &pUnit, nil, nil, kT, &epwgc)
+var s4nHM = f("OWNER", &pUnit, nil, nil, kT, &e4nHM)
+var sBwqF = f("COOWNER", &pUnit, nil, nil, kT, &eBwqF)
+var sbcDp = s(&ibcDp, nil, nil, ks, &ebcDp)
+var sJ4E6 = s(&iJ4E6, &mJ4E6, nil, kL, &eJ4E6)
+var sZikR = f("member", &ibcDp, nil, nil, ks, &eZikR)
+var szt0o = s(&izt0o, &mzt0o, nil, ke, &ezt0o)
+var sk3S0 = f("OWNED", &pUnit, nil, nil, kT, &ek3S0)
+var shPHZ = f("SHARED_WITH_ME", &pUnit, nil, nil, kT, &ehPHZ)
+var syjac = s(&iyjac, &myjac, nil, kL, &eyjac)
+var sSMKC = f("member", &izt0o, &mzt0o, nil, ke, &eSMKC)
+var sR5Uf = s(&iR5Uf, &mR5Uf, nil, kL, &eR5Uf)
+var smgBr = f("member", &i9SmU, &m9SmU, nil, ke, &emgBr)
+var sbTZC = s(&ibTZC, nil, nil, ks, &ebTZC)
+var shMN8 = s(&ihMN8, &mhMN8, nil, kL, &ehMN8)
+var sScfB = f("member", &ibTZC, nil, nil, ks, &eScfB)
+var suRLI = s(&iuRLI, nil, nil, ks, &euRLI)
+var ssC4I = s(&isC4I, &msC4I, nil, kL, &esC4I)
+var sKbpH = f("member", &idHa1, &mdHa1, nil, ke, &eKbpH)
+var s0ZKa = s(&i0ZKa, &m0ZKa, nil, kT, &e0ZKa)
+var slLo6 = f("Id", &i86zQ, nil, nil, ks, &elLo6)
+var sBke7 = f("Roles", &isC4I, &msC4I, nil, kL, &eBke7)
+var shJRl = s(&ihJRl, &mhJRl, nil, kL, &ehJRl)
+var sixoo = f("member", &i0ZKa, &m0ZKa, nil, kT, &eixoo)
+var sw9hB = s(&iw9hB, &mw9hB, nil, ke, &ew9hB)
+var sAmT8 = f("NAME", &pUnit, nil, nil, kT, &eAmT8)
+var snemJ = f("CONTENT", &pUnit, nil, nil, kT, &enemJ)
+var sNazX = s(&iNazX, &mNazX, nil, kL, &eNazX)
+var sPVqD = f("member", &iw9hB, &mw9hB, nil, ke, &ePVqD)
+var sisjj = s(&iisjj, nil, &t46, ks, &eisjj)
+var s4uui = s(&i4uui, &m4uui, nil, ke, &e4uui)
+var sNqZ7 = f("FOLDER", &pUnit, nil, nil, kT, &eNqZ7)
+var s3l7A = f("DOCUMENT", &pUnit, nil, nil, kT, &e3l7A)
+var snnz7 = f("COMMENT", &pUnit, nil, nil, kT, &ennz7)
+var smwgh = f("DOCUMENT_VERSION", &pUnit, nil, nil, kT, &emwgh)
+var sm7qn = s(&im7qn, &mm7qn, nil, kL, &em7qn)
+var ss7LN = f("member", &i4uui, &m4uui, nil, ke, &es7LN)
+var sed7l = s(&ied7l, nil, nil, ki, &eed7l)
+var sVPm9 = s(&iVPm9, &mVPm9, nil, kL, &eVPm9)
+var sd3wn = f("member", &iktLW, &mktLW, nil, kT, &ed3wn)
+var sktLW = s(&iktLW, &mktLW, nil, kT, &ektLW)
+var sarVj = f("Field", &imqeR, &mmqeR, nil, ke, &earVj)
+var sAAZ1 = f("Order", &iUAS0, &mUAS0, nil, ke, &eAAZ1)
+var sywKk = s(&iywKk, &mywKk, &t56, kT, &eywKk)
+var sdz7I = f("Message", &i36x9, nil, nil, ks, &edz7I)
+var sZqNE = s(&iZqNE, nil, nil, ks, &eZqNE)
+var sWcXA = s(&iWcXA, &mWcXA, nil, kL, &eWcXA)
+var slfNk = f("member", &iZqNE, nil, nil, ks, &elfNk)
+var sRV1W = s(&iRV1W, &mRV1W, nil, kT, &eRV1W)
+var scx1O = f("Id", &i86zQ, nil, nil, ks, &ecx1O)
+var sQPs9 = f("Type", &itfxZ, &mtfxZ, nil, ke, &eQPs9)
+var sFdzK = f("Role", &ikuxi, &mkuxi, nil, ke, &eFdzK)
+var sUK7Y = s(&iUK7Y, &mUK7Y, nil, kL, &eUK7Y)
+var swnA2 = f("member", &iRV1W, &mRV1W, nil, kT, &ewnA2)
+var sCtNK = s(&iCtNK, &mCtNK, nil, kT, &eCtNK)
+var smJhH = f("PrincipalId", &i86zQ, nil, nil, ks, &emJhH)
+var sa4a5 = f("InviteePrincipalId", &i86zQ, nil, nil, ks, &ea4a5)
+var sATPC = f("Role", &ikuxi, &mkuxi, nil, ke, &eATPC)
+var sphd4 = f("Status", &ir5CU, &mr5CU, nil, ke, &ephd4)
+var sQEUe = f("ShareId", &iOzJw, nil, nil, ks, &eQEUe)
+var sHEz1 = f("StatusMessage", &iWcDz, nil, &t47, ks, &eHEz1)
+var sPwv4 = s(&iPwv4, &mPwv4, nil, kL, &ePwv4)
+var sUHy1 = f("member", &iCtNK, &mCtNK, nil, kT, &eUHy1)
+var sr5CU = s(&ir5CU, &mr5CU, nil, ke, &er5CU)
+var srfZe = f("SUCCESS", &pUnit, nil, nil, kT, &erfZe)
+var sXngN = f("FAILURE", &pUnit, nil, nil, kT, &eXngN)
+var sjXyV = s(&ijXyV, &mjXyV, nil, kM, &ejXyV)
+var sZDMy = f("key", &ioG0I, nil, nil, ks, &eZDMy)
+var sdDzK = f("value", &iKHor, nil, nil, ks, &edDzK)
+var sIqKy = s(&iIqKy, nil, nil, kl, &eIqKy)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var sHZqy = s(&iHZqy, &mHZqy, &t48, kT, &eHZqy)
+var sLOLd = f("Message", &i36x9, nil, nil, ks, &eLOLd)
+var sfWT0 = s(&ifWT0, &mfWT0, &t55, kT, &efWT0)
+var sT7lP = f("Message", &i36x9, nil, nil, ks, &eT7lP)
+var se6c3 = s(&ie6c3, &me6c3, nil, kT, &ee6c3)
+var swc86 = f("StorageAllocatedInBytes", &iLRaU, nil, nil, kl, &ewc86)
+var s3A3O = f("StorageType", &iTJng, &mTJng, nil, ke, &e3A3O)
+var sTJng = s(&iTJng, &mTJng, nil, ke, &eTJng)
+var segLa = f("UNLIMITED", &pUnit, nil, nil, kT, &eegLa)
+var sAV5q = f("QUOTA", &pUnit, nil, nil, kT, &eAV5q)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var sgYXD = f("SubscriptionId", &i86zQ, nil, nil, ks, &egYXD)
+var shz0A = f("EndPoint", &iZYZK, nil, nil, ks, &ehz0A)
+var sBl1O = f("Protocol", &ieOZR, &meOZR, nil, ke, &eBl1O)
+var sZYZK = s(&iZYZK, nil, nil, ks, &eZYZK)
+var sgwLe = s(&igwLe, &mgwLe, nil, kL, &egwLe)
+var sNGcs = f("member", &iBSvj, &mBSvj, nil, kT, &eNGcs)
+var seOZR = s(&ieOZR, &meOZR, nil, ke, &eeOZR)
+var ssnIq = f("HTTPS", &pUnit, nil, nil, kT, &esnIq)
+var s0YEQ = f("SQS", &pUnit, nil, nil, kT, &e0YEQ)
+var sYUkC = s(&iYUkC, &mYUkC, nil, ke, &eYUkC)
+var siFoi = f("ALL", &pUnit, nil, nil, kT, &eiFoi)
+var sEEYp = s(&iEEYp, &mEEYp, nil, kL, &eEEYp)
+var sLMxA = f("member", &iTfqG, &mTfqG, nil, ke, &eLMxA)
+var svDoG = s(&ivDoG, nil, nil, kt, &evDoG)
+var sCwuf = s(&iCwuf, nil, nil, ks, &eCwuf)
+var sQyhb = s(&iQyhb, &mQyhb, &t49, kT, &eQyhb)
+var sBizY = f("Message", &i36x9, nil, nil, ks, &eBizY)
+var sE01O = s(&iE01O, &mE01O, &t49, kT, &eE01O)
+var s7QEw = f("Message", &i36x9, nil, nil, ks, &e7QEw)
+var seNUj = s(&ieNUj, &meNUj, &t57, kT, &eeNUj)
+var s5V7O = f("Message", &i36x9, nil, nil, ks, &e5V7O)
+var sctd2 = f("Code", &iu4XI, nil, nil, ks, &ectd2)
+var sZ8QJ = s(&iZ8QJ, &mZ8QJ, &t50, kT, &eZ8QJ)
+var sqswI = f("Message", &i36x9, nil, nil, ks, &eqswI)
+var spTuH = s(&ipTuH, &mpTuH, nil, kT, &epTuH)
+var sJaC0 = f("UploadUrl", &ikkOo, nil, &t47, ks, &eJaC0)
+var sWHJ1 = f("SignedHeaders", &ijXyV, &mjXyV, nil, kM, &eWHJ1)
+var skkOo = s(&ikkOo, nil, &t46, ks, &ekkOo)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var s7eT7 = f("Id", &i86zQ, nil, nil, ks, &e7eT7)
+var sS9Ew = f("Username", &iYqhq, nil, &t47, ks, &eS9Ew)
+var sPEyE = f("EmailAddress", &iDXpA, nil, &t47, ks, &ePEyE)
+var s5p9n = f("GivenName", &iM8lm, nil, &t47, ks, &e5p9n)
+var sIEbW = f("Surname", &iM8lm, nil, &t47, ks, &eIEbW)
+var sN2GS = f("OrganizationId", &i86zQ, nil, nil, ks, &eN2GS)
+var ssya4 = f("RootFolderId", &iOzJw, nil, nil, ks, &esya4)
+var sbeTE = f("RecycleBinFolderId", &iOzJw, nil, nil, ks, &ebeTE)
+var sRrX7 = f("Status", &i1AcW, &m1AcW, nil, ke, &eRrX7)
+var s84MP = f("Type", &iZB06, &mZB06, nil, ke, &e84MP)
+var sTr5v = f("CreatedTimestamp", &ivDoG, nil, nil, kt, &eTr5v)
+var sxBhU = f("ModifiedTimestamp", &ivDoG, nil, nil, kt, &exBhU)
+var sefs7 = f("TimeZoneId", &iCwuf, nil, nil, ks, &eefs7)
+var s0H7X = f("Locale", &iBooY, &mBooY, nil, ke, &e0H7X)
+var sj4G5 = f("Storage", &iCZoR, &mCZoR, nil, kT, &ej4G5)
+var sFY0C = s(&iFY0C, &mFY0C, nil, kL, &eFY0C)
+var sLMov = f("member", &iJZfW, &mJZfW, nil, kT, &eLMov)
+var sM8lm = s(&iM8lm, nil, &t46, ks, &eM8lm)
+var sAC5V = s(&iAC5V, &mAC5V, nil, ke, &eAC5V)
+var sStce = f("ALL", &pUnit, nil, nil, kT, &eStce)
+var sTPiX = f("ACTIVE_PENDING", &pUnit, nil, nil, kT, &eTPiX)
+var siqUB = s(&iiqUB, nil, nil, ks, &eiqUB)
+var slK1z = s(&ilK1z, &mlK1z, nil, kT, &elK1z)
+var sdC3g = f("Id", &i86zQ, nil, nil, ks, &edC3g)
+var st2hs = f("Username", &iYqhq, nil, &t47, ks, &et2hs)
+var sy0M2 = f("GivenName", &iM8lm, nil, &t47, ks, &ey0M2)
+var sZ1P9 = f("Surname", &iM8lm, nil, &t47, ks, &eZ1P9)
+var sCCzS = f("EmailAddress", &iDXpA, nil, &t47, ks, &eCCzS)
+var sX5kW = s(&iX5kW, &mX5kW, nil, kL, &eX5kW)
+var s9COk = f("member", &ilK1z, &mlK1z, nil, kT, &e9COk)
+var sYqhq = s(&iYqhq, nil, &t46, ks, &eYqhq)
+var sqVoD = s(&iqVoD, &mqVoD, nil, ke, &eqVoD)
+var szUty = f("USER_NAME", &pUnit, nil, nil, kT, &ezUty)
+var sTKg9 = f("FULL_NAME", &pUnit, nil, nil, kT, &eTKg9)
+var sCq97 = f("STORAGE_LIMIT", &pUnit, nil, nil, kT, &eCq97)
+var swr5E = f("USER_STATUS", &pUnit, nil, nil, kT, &ewr5E)
+var sIOYg = f("STORAGE_USED", &pUnit, nil, nil, kT, &eIOYg)
+var s1AcW = s(&i1AcW, &m1AcW, nil, ke, &e1AcW)
+var sPKlH = f("ACTIVE", &pUnit, nil, nil, kT, &ePKlH)
+var s5nCn = f("INACTIVE", &pUnit, nil, nil, kT, &e5nCn)
+var sG0NV = f("PENDING", &pUnit, nil, nil, kT, &eG0NV)
+var sCZoR = s(&iCZoR, &mCZoR, nil, kT, &eCZoR)
+var siVqu = f("StorageUtilizedInBytes", &iIqKy, nil, nil, kl, &eiVqu)
+var sS3Af = f("StorageRule", &ie6c3, &me6c3, nil, kT, &eS3Af)
+var sZB06 = s(&iZB06, &mZB06, nil, ke, &eZB06)
+var ssGa6 = f("USER", &pUnit, nil, nil, kT, &esGa6)
+var sGkao = f("ADMIN", &pUnit, nil, nil, kT, &eGkao)
+var st8tU = f("POWERUSER", &pUnit, nil, nil, kT, &et8tU)
+var s9n2t = f("MINIMALUSER", &pUnit, nil, nil, kT, &e9n2t)
+var s0weP = f("WORKSPACESUSER", &pUnit, nil, nil, kT, &e0weP)
+var s6HoP = s(&i6HoP, &m6HoP, nil, kT, &e6HoP)
+var s6phG = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e6phG)
+var sxCUZ = f("DocumentId", &iOzJw, nil, &t59, ks, &exCUZ)
+var s8BPz = f("VersionId", &iu5ld, nil, &t59, ks, &e8BPz)
+var s5VIg = s(&i5VIg, &m5VIg, nil, kT, &e5VIg)
+var s50PB = f("UserId", &i86zQ, nil, &t59, ks, &e50PB)
+var sbcGp = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &ebcGp)
+var sE6By = s(&iE6By, &mE6By, nil, kT, &eE6By)
+var sb4Ot = f("User", &iv4Z4, &mv4Z4, nil, kT, &eb4Ot)
+var sesOv = s(&iesOv, &mesOv, nil, kT, &eesOv)
+var s3uWm = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e3uWm)
+var sZoKc = f("ResourceId", &iOzJw, nil, &t59, ks, &eZoKc)
+var sLGem = f("Principals", &iUK7Y, &mUK7Y, nil, kL, &eLGem)
+var sU47j = f("NotificationOptions", &iPApD, &mPApD, nil, kT, &eU47j)
+var s10oI = s(&i10oI, &m10oI, nil, kT, &e10oI)
+var sVJZV = f("ShareResults", &iPwv4, &mPwv4, nil, kL, &eVJZV)
+var sHaqQ = s(&iHaqQ, &mHaqQ, nil, kT, &eHaqQ)
+var sPGmF = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &ePGmF)
+var sYn18 = f("DocumentId", &iOzJw, nil, &t59, ks, &eYn18)
+var s0tTs = f("VersionId", &iu5ld, nil, &t59, ks, &e0tTs)
+var sPuuP = f("ParentId", &igcHY, nil, nil, ks, &ePuuP)
+var sNx8d = f("ThreadId", &igcHY, nil, nil, ks, &eNx8d)
+var sw7Ar = f("Text", &iyt8n, nil, &t47, ks, &ew7Ar)
+var s6vI8 = f("Visibility", &iXb7W, &mXb7W, nil, ke, &e6vI8)
+var sIkd5 = f("NotifyCollaborators", &i0Rrf, nil, nil, kz, &eIkd5)
+var sUMuz = s(&iUMuz, &mUMuz, nil, kT, &eUMuz)
+var soQNW = f("Comment", &idToh, &mdToh, nil, kT, &eoQNW)
+var sSKHF = s(&iSKHF, &mSKHF, nil, kT, &eSKHF)
+var sv89l = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &ev89l)
+var s64ty = f("ResourceId", &iOzJw, nil, &t59, ks, &e64ty)
+var sP9lF = f("VersionId", &iu5ld, nil, &t60, ks, &eP9lF)
+var se8me = f("CustomMetadata", &iDpLg, &mDpLg, nil, kM, &ee8me)
+var saMPx = s(&iaMPx, nil, nil, kT, &eaMPx)
+var sKkWe = s(&iKkWe, &mKkWe, nil, kT, &eKkWe)
+var s0soS = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e0soS)
+var soNtc = f("Name", &iffKt, nil, &t47, ks, &eoNtc)
+var szGyQ = f("ParentFolderId", &iOzJw, nil, nil, ks, &ezGyQ)
+var sAcqU = s(&iAcqU, &mAcqU, nil, kT, &eAcqU)
+var ssls1 = f("Metadata", &in2Jk, &mn2Jk, nil, kT, &esls1)
+var shBLE = s(&ihBLE, &mhBLE, nil, kT, &ehBLE)
+var s1vUB = f("ResourceId", &iOzJw, nil, &t59, ks, &e1vUB)
+var sdJEc = f("Labels", &iWcXA, &mWcXA, nil, kL, &edJEc)
+var s1LiW = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e1LiW)
+var sD8UV = s(&iD8UV, nil, nil, kT, &eD8UV)
+var sTVmp = s(&iTVmp, &mTVmp, nil, kT, &eTVmp)
+var s8M4p = f("OrganizationId", &i86zQ, nil, &t59, ks, &e8M4p)
+var syfUL = f("Endpoint", &iZYZK, nil, nil, ks, &eyfUL)
+var sVlZl = f("Protocol", &ieOZR, &meOZR, nil, ke, &eVlZl)
+var sfVjY = f("SubscriptionType", &iYUkC, &mYUkC, nil, ke, &efVjY)
+var suDUb = s(&iuDUb, &muDUb, nil, kT, &euDUb)
+var s7g9l = f("Subscription", &iBSvj, &mBSvj, nil, kT, &e7g9l)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var sGeaD = f("OrganizationId", &i86zQ, nil, nil, ks, &eGeaD)
+var sJ5rR = f("Username", &iYqhq, nil, &t47, ks, &eJ5rR)
+var s18xS = f("EmailAddress", &iDXpA, nil, &t47, ks, &e18xS)
+var sJuRB = f("GivenName", &iM8lm, nil, &t47, ks, &eJuRB)
+var sQUwl = f("Surname", &iM8lm, nil, &t47, ks, &eQUwl)
+var sS1WW = f("Password", &ig9XV, nil, &t47, ks, &eS1WW)
+var sMmpk = f("TimeZoneId", &iCwuf, nil, nil, ks, &eMmpk)
+var sTLfx = f("StorageRule", &ie6c3, &me6c3, nil, kT, &eTLfx)
+var swTfb = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &ewTfb)
+var sxypG = s(&ixypG, &mxypG, nil, kT, &exypG)
+var shHFH = f("User", &iv4Z4, &mv4Z4, nil, kT, &ehHFH)
+var ssw1h = s(&isw1h, &msw1h, nil, kT, &esw1h)
+var sV1qV = f("UserId", &i86zQ, nil, &t59, ks, &eV1qV)
+var sMz2t = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eMz2t)
+var sTWsL = s(&iTWsL, &mTWsL, nil, kT, &eTWsL)
+var sBN9t = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eBN9t)
+var sqFvA = f("DocumentId", &iOzJw, nil, &t59, ks, &eqFvA)
+var sIxzE = f("VersionId", &iu5ld, nil, &t59, ks, &eIxzE)
+var sRgqP = f("CommentId", &igcHY, nil, &t59, ks, &eRgqP)
+var sPhGS = s(&iPhGS, &mPhGS, nil, kT, &ePhGS)
+var sFor3 = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eFor3)
+var svAnl = f("ResourceId", &iOzJw, nil, &t59, ks, &evAnl)
+var sVVsO = f("VersionId", &iu5ld, nil, &t61, ks, &eVVsO)
+var s9KKt = f("Keys", &i7ivd, &m7ivd, &t62, kL, &e9KKt)
+var sE1JB = f("DeleteAll", &i0Rrf, nil, &t63, kz, &eE1JB)
+var sAbWj = s(&iAbWj, nil, nil, kT, &eAbWj)
+var sFhh7 = s(&iFhh7, &mFhh7, nil, kT, &eFhh7)
+var sU9Dg = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eU9Dg)
+var s60NO = f("DocumentId", &iOzJw, nil, &t59, ks, &e60NO)
+var sJwfh = s(&iJwfh, &mJwfh, nil, kT, &eJwfh)
+var sub5x = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eub5x)
+var sfmQ2 = f("DocumentId", &iOzJw, nil, &t59, ks, &efmQ2)
+var s7TAF = f("VersionId", &iu5ld, nil, &t59, ks, &e7TAF)
+var snV9F = f("DeletePriorVersions", &i0Rrf, nil, &t64, kz, &enV9F)
+var sAeuM = s(&iAeuM, &mAeuM, nil, kT, &eAeuM)
+var sYan9 = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eYan9)
+var sBzj7 = f("FolderId", &iOzJw, nil, &t59, ks, &eBzj7)
+var sG0Dj = s(&iG0Dj, &mG0Dj, nil, kT, &eG0Dj)
+var s4j3p = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e4j3p)
+var sE1ih = f("FolderId", &iOzJw, nil, &t59, ks, &eE1ih)
+var sJBwJ = s(&iJBwJ, &mJBwJ, nil, kT, &eJBwJ)
+var sa6EO = f("ResourceId", &iOzJw, nil, &t59, ks, &ea6EO)
+var sov8f = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eov8f)
+var sLKxf = f("Labels", &iWcXA, &mWcXA, &t65, kL, &eLKxf)
+var sMrrA = f("DeleteAll", &i0Rrf, nil, &t63, kz, &eMrrA)
+var sSoaE = s(&iSoaE, nil, nil, kT, &eSoaE)
+var s8IM8 = s(&i8IM8, &m8IM8, nil, kT, &e8IM8)
+var sZFcT = f("SubscriptionId", &i86zQ, nil, &t59, ks, &eZFcT)
+var s0VcB = f("OrganizationId", &i86zQ, nil, &t59, ks, &e0VcB)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var sInZv = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eInZv)
+var soYvL = f("UserId", &i86zQ, nil, &t59, ks, &eoYvL)
+var smAzL = s(&imAzL, &mmAzL, nil, kT, &emAzL)
+var s4eHR = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e4eHR)
+var sf09s = f("StartTime", &ivDoG, nil, &t66, kt, &ef09s)
+var sdrVp = f("EndTime", &ivDoG, nil, &t67, kt, &edrVp)
+var sVH6M = f("OrganizationId", &i86zQ, nil, &t68, ks, &eVH6M)
+var sqJ4r = f("ActivityTypes", &iH43Y, nil, &t69, ks, &eqJ4r)
+var skQMV = f("ResourceId", &i86zQ, nil, &t70, ks, &ekQMV)
+var sFAjk = f("UserId", &i86zQ, nil, &t71, ks, &eFAjk)
+var sAtOw = f("IncludeIndirectActivities", &i0Rrf, nil, &t72, kz, &eAtOw)
+var sDuDm = f("Limit", &i8xR9, nil, &t73, ki, &eDuDm)
+var sYBYh = f("Marker", &iuRLI, nil, &t74, ks, &eYBYh)
+var sVhba = s(&iVhba, &mVhba, nil, kT, &eVhba)
+var skq7r = f("UserActivities", &iFY0C, &mFY0C, nil, kL, &ekq7r)
+var sObfS = f("Marker", &iuRLI, nil, nil, ks, &eObfS)
+var s99nc = s(&i99nc, &m99nc, nil, kT, &e99nc)
+var snf79 = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &enf79)
+var skfWS = f("DocumentId", &iOzJw, nil, &t59, ks, &ekfWS)
+var sN5U4 = f("VersionId", &iu5ld, nil, &t59, ks, &eN5U4)
+var se3Ry = f("Limit", &i8xR9, nil, &t73, ki, &ee3Ry)
+var s4gJY = f("Marker", &ijP8g, nil, &t74, ks, &e4gJY)
+var sSCWY = s(&iSCWY, &mSCWY, nil, kT, &eSCWY)
+var sg5CV = f("Comments", &iuQET, &muQET, nil, kL, &eg5CV)
+var srQUI = f("Marker", &ijP8g, nil, nil, ks, &erQUI)
+var s7xaC = s(&i7xaC, &m7xaC, nil, kT, &e7xaC)
+var svJqQ = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &evJqQ)
+var sNShl = f("DocumentId", &iOzJw, nil, &t59, ks, &eNShl)
+var sAB9d = f("Marker", &irXzN, nil, &t74, ks, &eAB9d)
+var sSNN7 = f("Limit", &i8xR9, nil, &t73, ki, &eSNN7)
+var s64mc = f("Include", &iScmp, nil, &t75, ks, &e64mc)
+var sC2Jc = f("Fields", &iScmp, nil, &t76, ks, &eC2Jc)
+var syyfC = s(&iyyfC, &myyfC, nil, kT, &eyyfC)
+var s9g1z = f("DocumentVersions", &izN4o, &mzN4o, nil, kL, &e9g1z)
+var sxXY5 = f("Marker", &irXzN, nil, nil, ks, &exXY5)
+var smEb6 = s(&imEb6, &mmEb6, nil, kT, &emEb6)
+var s7PZ6 = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e7PZ6)
+var sUI0A = f("FolderId", &iOzJw, nil, &t59, ks, &eUI0A)
+var savLK = f("Sort", &id5jl, &md5jl, &t77, ke, &eavLK)
+var sxRXu = f("Order", &iLNP6, &mLNP6, &t78, ke, &exRXu)
+var sEINE = f("Limit", &i8xR9, nil, &t73, ki, &eEINE)
+var se77z = f("Marker", &irXzN, nil, &t74, ks, &ee77z)
+var swsqn = f("Type", &iWgqF, &mWgqF, &t79, ke, &ewsqn)
+var sWSds = f("Include", &iScmp, nil, &t75, ks, &eWSds)
+var s0iZY = s(&i0iZY, &m0iZY, nil, kT, &e0iZY)
+var sfKK4 = f("Folders", &iGQfL, &mGQfL, nil, kL, &efKK4)
+var sV3HG = f("Documents", &iC3Ia, &mC3Ia, nil, kL, &eV3HG)
+var smNmt = f("Marker", &irXzN, nil, nil, ks, &emNmt)
+var svdAp = s(&ivdAp, &mvdAp, nil, kT, &evdAp)
+var sqf7d = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eqf7d)
+var s9i1b = f("SearchQuery", &iisjj, nil, &t80, ks, &e9i1b)
+var squRB = f("OrganizationId", &i86zQ, nil, &t68, ks, &equRB)
+var sWjCO = f("Marker", &ijP8g, nil, &t74, ks, &eWjCO)
+var s8RtI = f("Limit", &iyHD3, nil, &t73, ki, &e8RtI)
+var s0Ex9 = s(&i0Ex9, &m0Ex9, nil, kT, &e0Ex9)
+var sLauy = f("Groups", &iXAlT, &mXAlT, nil, kL, &eLauy)
+var sNZc2 = f("Marker", &ijP8g, nil, nil, ks, &eNZc2)
+var snM9E = s(&inM9E, &mnM9E, nil, kT, &enM9E)
+var soR6b = f("OrganizationId", &i86zQ, nil, &t59, ks, &eoR6b)
+var s88yP = f("Marker", &irXzN, nil, &t74, ks, &e88yP)
+var sk8uv = f("Limit", &i8xR9, nil, &t73, ki, &ek8uv)
+var sXTym = s(&iXTym, &mXTym, nil, kT, &eXTym)
+var s1ce8 = f("Subscriptions", &igwLe, &mgwLe, nil, kL, &e1ce8)
+var saLpb = f("Marker", &irXzN, nil, nil, ks, &eaLpb)
+var sXdAd = s(&iXdAd, &mXdAd, nil, kT, &eXdAd)
+var su40Q = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eu40Q)
+var s5Jim = f("ResourceId", &iOzJw, nil, &t59, ks, &e5Jim)
+var sXPfX = f("PrincipalId", &i86zQ, nil, &t81, ks, &eXPfX)
+var saal6 = f("Limit", &i8xR9, nil, &t73, ki, &eaal6)
+var swhtg = f("Marker", &irXzN, nil, &t74, ks, &ewhtg)
+var sCtiS = s(&iCtiS, &mCtiS, nil, kT, &eCtiS)
+var sCsN4 = f("Principals", &iMVkL, &mMVkL, nil, kL, &eCsN4)
+var sBzaf = f("Marker", &irXzN, nil, nil, ks, &eBzaf)
+var sKVo3 = s(&iKVo3, &mKVo3, nil, kT, &eKVo3)
+var s97Hd = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e97Hd)
+var sLDqT = f("Limit", &i8xR9, nil, &t73, ki, &eLDqT)
+var spNg3 = f("Marker", &irXzN, nil, &t74, ks, &epNg3)
+var soXjx = s(&ioXjx, &moXjx, nil, kT, &eoXjx)
+var sRdVu = f("Folders", &iGQfL, &mGQfL, nil, kL, &eRdVu)
+var sr5Nn = f("Marker", &irXzN, nil, nil, ks, &er5Nn)
+var sBWVE = s(&iBWVE, &mBWVE, nil, kT, &eBWVE)
+var s2XgW = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e2XgW)
+var sJ9y6 = f("OrganizationId", &i86zQ, nil, &t68, ks, &eJ9y6)
+var suQ6r = f("UserIds", &iiqUB, nil, &t82, ks, &euQ6r)
+var sUbC5 = f("Query", &iisjj, nil, &t83, ks, &eUbC5)
+var sT0ou = f("Include", &iAC5V, &mAC5V, &t75, ke, &eT0ou)
+var sZx71 = f("Order", &iLNP6, &mLNP6, &t78, ke, &eZx71)
+var sNpzZ = f("Sort", &iqVoD, &mqVoD, &t77, ke, &eNpzZ)
+var svaen = f("Marker", &irXzN, nil, &t74, ks, &evaen)
+var sg2qz = f("Limit", &i8xR9, nil, &t73, ki, &eg2qz)
+var sCq5G = f("Fields", &iScmp, nil, &t76, ks, &eCq5G)
+var slQOg = s(&ilQOg, &mlQOg, nil, kT, &elQOg)
+var slbOs = f("Users", &iehHp, &mehHp, nil, kL, &elbOs)
+var sb2F0 = f("TotalNumberOfUsers", &iIqKy, nil, nil, kl, &eb2F0)
+var stL5A = f("Marker", &irXzN, nil, nil, ks, &etL5A)
+var sOpR1 = s(&iOpR1, &mOpR1, nil, kT, &eOpR1)
+var sWTVm = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eWTVm)
+var sWaXh = s(&iWaXh, &mWaXh, nil, kT, &eWaXh)
+var s0hMn = f("User", &iv4Z4, &mv4Z4, nil, kT, &e0hMn)
+var sMVYb = s(&iMVYb, &mMVYb, nil, kT, &eMVYb)
+var snCcH = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &enCcH)
+var sh8JA = f("DocumentId", &iOzJw, nil, &t59, ks, &eh8JA)
+var sdC5X = f("IncludeCustomMetadata", &i0Rrf, nil, &t84, kz, &edC5X)
+var sm84I = s(&im84I, &mm84I, nil, kT, &em84I)
+var ssKMy = f("Metadata", &i7dfg, &m7dfg, nil, kT, &esKMy)
+var sDAS8 = f("CustomMetadata", &iDpLg, &mDpLg, nil, kM, &eDAS8)
+var sbD9r = s(&ibD9r, &mbD9r, nil, kT, &ebD9r)
+var siYMN = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eiYMN)
+var spS1t = f("DocumentId", &i86zQ, nil, &t59, ks, &epS1t)
+var sO8h0 = f("Limit", &i8xR9, nil, &t73, ki, &eO8h0)
+var sSV8s = f("Fields", &iScmp, nil, &t76, ks, &eSV8s)
+var sQEBX = f("Marker", &irXzN, nil, &t74, ks, &eQEBX)
+var sfBjV = s(&ifBjV, &mfBjV, nil, kT, &efBjV)
+var sShl4 = f("Path", &iHPTH, &mHPTH, nil, kT, &eShl4)
+var suN0q = s(&iuN0q, &muN0q, nil, kT, &euN0q)
+var sLhXH = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eLhXH)
+var s8esg = f("DocumentId", &iOzJw, nil, &t59, ks, &e8esg)
+var sakAG = f("VersionId", &iu5ld, nil, &t59, ks, &eakAG)
+var sZCLi = f("Fields", &iScmp, nil, &t76, ks, &eZCLi)
+var sg8su = f("IncludeCustomMetadata", &i0Rrf, nil, &t84, kz, &eg8su)
+var slHXi = s(&ilHXi, &mlHXi, nil, kT, &elHXi)
+var s1AI7 = f("Metadata", &iywmF, &mywmF, nil, kT, &e1AI7)
+var s1AQI = f("CustomMetadata", &iDpLg, &mDpLg, nil, kM, &e1AQI)
+var s7wYD = s(&i7wYD, &m7wYD, nil, kT, &e7wYD)
+var syPWa = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eyPWa)
+var sKFRg = f("FolderId", &iOzJw, nil, &t59, ks, &eKFRg)
+var sUm37 = f("IncludeCustomMetadata", &i0Rrf, nil, &t84, kz, &eUm37)
+var sXHq3 = s(&iXHq3, &mXHq3, nil, kT, &eXHq3)
+var srKSf = f("Metadata", &in2Jk, &mn2Jk, nil, kT, &erKSf)
+var sLkni = f("CustomMetadata", &iDpLg, &mDpLg, nil, kM, &eLkni)
+var szD3r = s(&izD3r, &mzD3r, nil, kT, &ezD3r)
+var sJYDn = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eJYDn)
+var s062r = f("FolderId", &i86zQ, nil, &t59, ks, &e062r)
+var sPRP4 = f("Limit", &i8xR9, nil, &t73, ki, &ePRP4)
+var sqDhR = f("Fields", &iScmp, nil, &t76, ks, &eqDhR)
+var szlgQ = f("Marker", &irXzN, nil, &t74, ks, &ezlgQ)
+var sSK77 = s(&iSK77, &mSK77, nil, kT, &eSK77)
+var stwx8 = f("Path", &iHPTH, &mHPTH, nil, kT, &etwx8)
+var sGFE3 = s(&iGFE3, &mGFE3, nil, kT, &eGFE3)
+var s9NcY = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &e9NcY)
+var sVr8v = f("UserId", &i86zQ, nil, &t71, ks, &eVr8v)
+var sUWX5 = f("CollectionType", &iYZkW, &mYZkW, &t85, ke, &eUWX5)
+var sGf3d = f("Limit", &i8xR9, nil, &t73, ki, &eGf3d)
+var smQ8c = f("Marker", &irXzN, nil, &t74, ks, &emQ8c)
+var sOJbB = s(&iOJbB, &mOJbB, nil, kT, &eOJbB)
+var slq28 = f("Folders", &iGQfL, &mGQfL, nil, kL, &elq28)
+var seJQg = f("Documents", &iC3Ia, &mC3Ia, nil, kL, &eeJQg)
+var sPGA6 = f("Marker", &irXzN, nil, nil, ks, &ePGA6)
+var s5Whb = s(&i5Whb, &m5Whb, nil, kT, &e5Whb)
+var sNHOh = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eNHOh)
+var s6ukG = f("Id", &iOzJw, nil, nil, ks, &e6ukG)
+var s2hoH = f("Name", &iffKt, nil, &t47, ks, &e2hoH)
+var sXcHw = f("ContentCreatedTimestamp", &ivDoG, nil, nil, kt, &eXcHw)
+var szVjx = f("ContentModifiedTimestamp", &ivDoG, nil, nil, kt, &ezVjx)
+var sR2QW = f("ContentType", &iCe1N, nil, nil, ks, &eR2QW)
+var sO7Bu = f("DocumentSizeInBytes", &iIqKy, nil, nil, kl, &eO7Bu)
+var sSyCp = f("ParentFolderId", &iOzJw, nil, nil, ks, &eSyCp)
+var sIr4W = s(&iIr4W, &mIr4W, nil, kT, &eIr4W)
+var scAWB = f("Metadata", &i7dfg, &m7dfg, nil, kT, &ecAWB)
+var s8G3o = f("UploadMetadata", &ipTuH, &mpTuH, nil, kT, &e8G3o)
+var s5BdE = s(&i5BdE, &m5BdE, nil, kT, &e5BdE)
+var sMxCn = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eMxCn)
+var spTY6 = f("ResourceId", &iOzJw, nil, &t59, ks, &epTY6)
+var suK3P = s(&iuK3P, &muK3P, nil, kT, &euK3P)
+var sUgdB = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eUgdB)
+var sayKg = f("ResourceId", &iOzJw, nil, &t59, ks, &eayKg)
+var sFEIN = f("PrincipalId", &i86zQ, nil, &t59, ks, &eFEIN)
+var sneJ2 = f("PrincipalType", &itfxZ, &mtfxZ, &t79, ke, &eneJ2)
+var swgBf = s(&iwgBf, &mwgBf, nil, kT, &ewgBf)
+var soX1O = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eoX1O)
+var s8GmK = f("DocumentId", &iOzJw, nil, &t59, ks, &e8GmK)
+var sy2X7 = s(&iy2X7, &my2X7, nil, kT, &ey2X7)
+var seXPz = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eeXPz)
+var scEPQ = f("QueryText", &iisjj, nil, &t47, ks, &ecEPQ)
+var suagF = f("QueryScopes", &iNazX, &mNazX, nil, kL, &euagF)
+var sGbrV = f("OrganizationId", &i86zQ, nil, nil, ks, &eGbrV)
+var s0jkM = f("AdditionalResponseFields", &iVbjz, &mVbjz, nil, kL, &e0jkM)
+var ssm2C = f("Filters", &ii65E, &mi65E, nil, kT, &esm2C)
+var suP4C = f("OrderBy", &iVPm9, &mVPm9, nil, kL, &euP4C)
+var s26eQ = f("Limit", &ied7l, nil, nil, ki, &e26eQ)
+var swdZL = f("Marker", &iPXkq, nil, nil, ks, &ewdZL)
+var sFBKO = s(&iFBKO, &mFBKO, nil, kT, &eFBKO)
+var s1Fgr = f("Items", &idB8H, &mdB8H, nil, kL, &e1Fgr)
+var sEHY4 = f("Marker", &iPXkq, nil, nil, ks, &eEHY4)
+var sOKRJ = s(&iOKRJ, &mOKRJ, nil, kT, &eOKRJ)
+var sUsxS = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eUsxS)
+var s07V2 = f("DocumentId", &iOzJw, nil, &t59, ks, &e07V2)
+var sZedT = f("Name", &iffKt, nil, &t47, ks, &eZedT)
+var sZhQx = f("ParentFolderId", &iOzJw, nil, nil, ks, &eZhQx)
+var sVicI = f("ResourceState", &iCIPF, &mCIPF, nil, ke, &eVicI)
+var sPlb7 = s(&iPlb7, &mPlb7, nil, kT, &ePlb7)
+var ssG1m = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &esG1m)
+var ss8W4 = f("DocumentId", &iOzJw, nil, &t59, ks, &es8W4)
+var sXTCI = f("VersionId", &iu5ld, nil, &t59, ks, &eXTCI)
+var su6F9 = f("VersionStatus", &ik8Mv, &mk8Mv, nil, ke, &eu6F9)
+var srfAg = s(&irfAg, &mrfAg, nil, kT, &erfAg)
+var sLlD7 = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eLlD7)
+var s0Gjn = f("FolderId", &iOzJw, nil, &t59, ks, &e0Gjn)
+var s92Nr = f("Name", &iffKt, nil, &t47, ks, &e92Nr)
+var sMVK8 = f("ParentFolderId", &iOzJw, nil, nil, ks, &eMVK8)
+var sBGzW = f("ResourceState", &iCIPF, &mCIPF, nil, ke, &eBGzW)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var sZNmX = f("AuthenticationToken", &iuuAm, nil, &t58, ks, &eZNmX)
+var s2qfY = f("UserId", &i86zQ, nil, &t59, ks, &e2qfY)
+var sdtZu = f("GivenName", &iM8lm, nil, &t47, ks, &edtZu)
+var s9DPy = f("Surname", &iM8lm, nil, &t47, ks, &e9DPy)
+var sT1h4 = f("Type", &iZB06, &mZB06, nil, ke, &eT1h4)
+var sY29f = f("StorageRule", &ie6c3, &me6c3, nil, kT, &eY29f)
+var sroHH = f("TimeZoneId", &iCwuf, nil, nil, ks, &eroHH)
+var sgDmf = f("Locale", &iBooY, &mBooY, nil, ke, &egDmf)
+var s0Ve8 = f("GrantPoweruserPrivileges", &iw3Q7, &mw3Q7, nil, ke, &e0Ve8)
+var sfKX3 = s(&ifKX3, &mfKX3, nil, kT, &efKX3)
+var sog4N = f("User", &iv4Z4, &mv4Z4, nil, kT, &eog4N)
+
+var AbortDocumentVersionUpload = &saL7c
+
+var ActivateUser = &sdERJ
+
+var AddResourcePermissions = &sAWut
+
+var CreateComment = &skNiE
+
+var CreateCustomMetadata = &sPIlf
+
+var CreateFolder = &sUqBp
+
+var CreateLabels = &sZQtz
+
+var CreateNotificationSubscription = &sHp0p
+
+var CreateUser = &sasjA
+
+var DeactivateUser = &swaLO
+
+var DeleteComment = &skC2e
+
+var DeleteCustomMetadata = &sFJ7t
+
+var DeleteDocument = &sLaOH
+
+var DeleteDocumentVersion = &sjvhe
+
+var DeleteFolder = &sqLXl
+
+var DeleteFolderContents = &s2eIb
+
+var DeleteLabels = &s9Zto
+
+var DeleteNotificationSubscription = &sr4uz
+
+var DeleteUser = &sP3Ut
+
+var DescribeActivities = &sAKps
+
+var DescribeComments = &s8uN0
+
+var DescribeDocumentVersions = &sGF4k
+
+var DescribeFolderContents = &sDHAE
+
+var DescribeGroups = &sPOEX
+
+var DescribeNotificationSubscriptions = &sgFJQ
+
+var DescribeResourcePermissions = &sjO1o
+
+var DescribeRootFolders = &sKryI
+
+var DescribeUsers = &sB85N
+
+var GetCurrentUser = &sXLsN
+
+var GetDocument = &st79s
+
+var GetDocumentPath = &s5gkK
+
+var GetDocumentVersion = &siEIo
+
+var GetFolder = &sDnnu
+
+var GetFolderPath = &s9WtD
+
+var GetResources = &sGD0o
+
+var InitiateDocumentVersionUpload = &s91XL
+
+var RemoveAllResourcePermissions = &sNyi0
+
+var RemoveResourcePermission = &sFnop
+
+var RestoreDocumentVersions = &stVxu
+
+var SearchResources = &sWHts
+
+var UpdateDocument = &sFWHQ
+
+var UpdateDocumentVersion = &sfsdV
+
+var UpdateFolder = &sIX9t
+
+var UpdateUser = &sI4rJ
+
+var _AWSGorillaBoyService = &sFGcp
+
+var Activity = &sJZfW
+var Activity_Type = &suyZf
+var Activity_TimeStamp = &sFFJh
+var Activity_IsIndirectActivity = &si3fg
+var Activity_OrganizationId = &sIbmq
+var Activity_Initiator = &skLGs
+var Activity_Participants = &ssrXu
+var Activity_ResourceMetadata = &sxIk8
+var Activity_OriginalParent = &sgzeg
+var Activity_CommentMetadata = &szZKm
+
+var _ActivityNamesFilterType = &sH43Y
+
+var ActivityType = &s0xg9
+var ActivityType_DOCUMENT_CHECKED_IN = &sXSjY
+var ActivityType_DOCUMENT_CHECKED_OUT = &sY795
+var ActivityType_DOCUMENT_RENAMED = &sdWtz
+var ActivityType_DOCUMENT_VERSION_UPLOADED = &sJDn8
+var ActivityType_DOCUMENT_VERSION_DELETED = &sURW2
+var ActivityType_DOCUMENT_VERSION_VIEWED = &suzlu
+var ActivityType_DOCUMENT_VERSION_DOWNLOADED = &sikal
+var ActivityType_DOCUMENT_RECYCLED = &slkhl
+var ActivityType_DOCUMENT_RESTORED = &sHCDB
+var ActivityType_DOCUMENT_REVERTED = &sc4Xp
+var ActivityType_DOCUMENT_SHARED = &shzF3
+var ActivityType_DOCUMENT_UNSHARED = &sGIbT
+var ActivityType_DOCUMENT_SHARE_PERMISSION_CHANGED = &s0Ddm
+var ActivityType_DOCUMENT_SHAREABLE_LINK_CREATED = &sTC4J
+var ActivityType_DOCUMENT_SHAREABLE_LINK_REMOVED = &swUBX
+var ActivityType_DOCUMENT_SHAREABLE_LINK_PERMISSION_CHANGED = &s58UF
+var ActivityType_DOCUMENT_MOVED = &szrH2
+var ActivityType_DOCUMENT_COMMENT_ADDED = &ssccT
+var ActivityType_DOCUMENT_COMMENT_DELETED = &sz2Tb
+var ActivityType_DOCUMENT_ANNOTATION_ADDED = &spoiR
+var ActivityType_DOCUMENT_ANNOTATION_DELETED = &s6JaC
+var ActivityType_FOLDER_CREATED = &sKmEt
+var ActivityType_FOLDER_DELETED = &sn2EY
+var ActivityType_FOLDER_RENAMED = &sqpnV
+var ActivityType_FOLDER_RECYCLED = &sAFTq
+var ActivityType_FOLDER_RESTORED = &stUMV
+var ActivityType_FOLDER_SHARED = &sqlUd
+var ActivityType_FOLDER_UNSHARED = &sptqh
+var ActivityType_FOLDER_SHARE_PERMISSION_CHANGED = &sUYEv
+var ActivityType_FOLDER_SHAREABLE_LINK_CREATED = &suOEp
+var ActivityType_FOLDER_SHAREABLE_LINK_REMOVED = &sPwJ5
+var ActivityType_FOLDER_SHAREABLE_LINK_PERMISSION_CHANGED = &smyvG
+var ActivityType_FOLDER_MOVED = &sPtoN
+
+var _AdditionalResponseFieldsList = &sVbjz
+var _AdditionalResponseFieldsList_member = &szSYc
+
+var AdditionalResponseFieldType = &suUZF
+var AdditionalResponseFieldType_WEBURL = &shH2a
+
+var _AuthenticationHeaderType = &suuAm
+
+var BooleanEnumType = &sw3Q7
+var BooleanEnumType_TRUE = &sEQom
+var BooleanEnumType_FALSE = &sig62
+
+var _BooleanType = &s0Rrf
+
+var Comment = &sdToh
+var Comment_CommentId = &slwOm
+var Comment_ParentId = &sFUy9
+var Comment_ThreadId = &sQ7lO
+var Comment_Text = &sJ5Ib
+var Comment_Contributor = &smAqr
+var Comment_CreatedTimestamp = &s5tGL
+var Comment_Status = &sTgBs
+var Comment_Visibility = &saRGe
+var Comment_RecipientId = &swLS9
+
+var _CommentIdType = &sgcHY
+
+var _CommentList = &suQET
+var _CommentList_member = &sHMku
+
+var CommentMetadata = &sgLDf
+var CommentMetadata_CommentId = &sJszx
+var CommentMetadata_Contributor = &s0uDk
+var CommentMetadata_CreatedTimestamp = &s6xFf
+var CommentMetadata_CommentStatus = &sugJn
+var CommentMetadata_RecipientId = &s0RRT
+var CommentMetadata_ContributorId = &sdHnD
+
+var CommentStatusType = &sNOI1
+var CommentStatusType_DRAFT = &sz9G6
+var CommentStatusType_PUBLISHED = &sDbDP
+var CommentStatusType_DELETED = &sWnua
+
+var _CommentTextType = &syt8n
+
+var CommentVisibilityType = &sXb7W
+var CommentVisibilityType_PUBLIC = &sJpbu
+var CommentVisibilityType_PRIVATE = &sUREe
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConflictingOperationException = &sm2o8
+var ConflictingOperationException_Message = &sogdF
+
+var ContentCategoryType = &s9SmU
+var ContentCategoryType_IMAGE = &sAWSO
+var ContentCategoryType_DOCUMENT = &s1E92
+var ContentCategoryType_PDF = &sAt6R
+var ContentCategoryType_SPREADSHEET = &sJ5Bv
+var ContentCategoryType_PRESENTATION = &sTeXd
+var ContentCategoryType_AUDIO = &sYafI
+var ContentCategoryType_VIDEO = &sAz4e
+var ContentCategoryType_SOURCE_CODE = &sF1U2
+var ContentCategoryType_OTHER = &sBaqA
+
+var _CustomMetadataKeyList = &s7ivd
+var _CustomMetadataKeyList_member = &sVse0
+
+var _CustomMetadataKeyType = &sgSit
+
+var CustomMetadataLimitExceededException = &sPtLh
+var CustomMetadataLimitExceededException_Message = &s56v2
+
+var _CustomMetadataMap = &sDpLg
+var _CustomMetadataMap_key = &st9Jc
+var _CustomMetadataMap_value = &sML7x
+
+var _CustomMetadataValueType = &ssXAW
+
+var DateRangeType = &sRFLn
+var DateRangeType_StartValue = &stKpM
+var DateRangeType_EndValue = &stKkr
+
+var DeactivatingLastSystemUserException = &sne9N
+var DeactivatingLastSystemUserException_Message = &sM4S8
+var DeactivatingLastSystemUserException_Code = &ssQ8s
+
+var _DocumentContentType = &sCe1N
+
+var DocumentLockedForCommentsException = &sZZSM
+var DocumentLockedForCommentsException_Message = &sRk4n
+
+var DocumentMetadata = &s7dfg
+var DocumentMetadata_Id = &sN49p
+var DocumentMetadata_CreatorId = &sinVy
+var DocumentMetadata_ParentFolderId = &sAyyD
+var DocumentMetadata_CreatedTimestamp = &sh0oH
+var DocumentMetadata_ModifiedTimestamp = &sB5nF
+var DocumentMetadata_LatestVersionMetadata = &s5vKL
+var DocumentMetadata_ResourceState = &sumzy
+var DocumentMetadata_Labels = &sJVdE
+
+var _DocumentMetadataList = &sC3Ia
+var _DocumentMetadataList_member = &shOlG
+
+var DocumentSourceType = &sMPwz
+var DocumentSourceType_ORIGINAL = &skI3K
+var DocumentSourceType_WITH_COMMENTS = &sZ73F
+
+var _DocumentSourceUrlMap = &shtyQ
+var _DocumentSourceUrlMap_key = &sA1wf
+var _DocumentSourceUrlMap_value = &snkE7
+
+var DocumentStatusType = &swroi
+var DocumentStatusType_INITIALIZED = &sHBgX
+var DocumentStatusType_ACTIVE = &sNDG8
+
+var DocumentThumbnailType = &sGxVa
+var DocumentThumbnailType_SMALL = &suUDt
+var DocumentThumbnailType_SMALL_HQ = &sh3OG
+var DocumentThumbnailType_LARGE = &spIgf
+
+var _DocumentThumbnailUrlMap = &sOjGQ
+var _DocumentThumbnailUrlMap_key = &s9YPO
+var _DocumentThumbnailUrlMap_value = &s5OXO
+
+var _DocumentVersionIdType = &su5ld
+
+var DocumentVersionMetadata = &sywmF
+var DocumentVersionMetadata_Id = &sLyra
+var DocumentVersionMetadata_Name = &sAGTP
+var DocumentVersionMetadata_ContentType = &shmpE
+var DocumentVersionMetadata_Size = &sIPui
+var DocumentVersionMetadata_Signature = &s3rfG
+var DocumentVersionMetadata_Status = &seAAz
+var DocumentVersionMetadata_CreatedTimestamp = &sD6nS
+var DocumentVersionMetadata_ModifiedTimestamp = &sWpJ8
+var DocumentVersionMetadata_ContentCreatedTimestamp = &sv3VH
+var DocumentVersionMetadata_ContentModifiedTimestamp = &sqS3T
+var DocumentVersionMetadata_CreatorId = &sf8Cn
+var DocumentVersionMetadata_Thumbnail = &sQPYl
+var DocumentVersionMetadata_Source = &soYlw
+
+var _DocumentVersionMetadataList = &szN4o
+var _DocumentVersionMetadataList_member = &sGG06
+
+var DocumentVersionStatus = &sk8Mv
+var DocumentVersionStatus_ACTIVE = &sy3HQ
+
+var DraftUploadOutOfSyncException = &sC7lr
+var DraftUploadOutOfSyncException_Message = &s9X3F
+
+var _EmailAddressType = &sDXpA
+
+var EntityAlreadyExistsException = &shsp3
+var EntityAlreadyExistsException_Message = &s3V2w
+
+var _EntityIdList = &sMj6L
+var _EntityIdList_member = &sJ9Uq
+
+var EntityNotExistsException = &sA3Fb
+var EntityNotExistsException_Message = &s5wlC
+var EntityNotExistsException_EntityIds = &szcjp
+
+var _ErrorMessageType = &s36x9
+
+var _ExceptionCodeType = &su4XI
+
+var FailedDependencyException = &sA7Mz
+var FailedDependencyException_Message = &sqeGa
+
+var _FieldNamesType = &sScmp
+
+var Filters = &si65E
+var Filters_TextLocales = &sAntm
+var Filters_ContentCategories = &sOmbE
+var Filters_ResourceTypes = &sZ937
+var Filters_Labels = &s2Gg4
+var Filters_Principals = &sGHDk
+var Filters_AncestorIds = &s84KT
+var Filters_SearchCollectionTypes = &sHk3R
+var Filters_SizeRange = &sPQ3c
+var Filters_CreatedRange = &sre1z
+var Filters_ModifiedRange = &sq41y
+
+var FolderContentType = &sWgqF
+var FolderContentType_ALL = &smS21
+var FolderContentType_DOCUMENT = &s2zMN
+var FolderContentType_FOLDER = &slxhg
+
+var FolderMetadata = &sn2Jk
+var FolderMetadata_Id = &shZsD
+var FolderMetadata_Name = &sG8DB
+var FolderMetadata_CreatorId = &s6jfo
+var FolderMetadata_ParentFolderId = &sqO70
+var FolderMetadata_CreatedTimestamp = &sV0Jr
+var FolderMetadata_ModifiedTimestamp = &s3lk5
+var FolderMetadata_ResourceState = &sk2Ib
+var FolderMetadata_Signature = &scnFz
+var FolderMetadata_Labels = &sb0T4
+var FolderMetadata_Size = &slpwA
+var FolderMetadata_LatestVersionSize = &sQQwq
+
+var _FolderMetadataList = &sGQfL
+var _FolderMetadataList_member = &sPehm
+
+var GroupMetadata = &shgvC
+var GroupMetadata_Id = &scHFg
+var GroupMetadata_Name = &sNQCf
+
+var _GroupMetadataList = &sXAlT
+var _GroupMetadataList_member = &sQTIB
+
+var _GroupNameType = &sahoJ
+
+var _HashType = &sC25v
+
+var _HeaderNameType = &soG0I
+
+var _HeaderValueType = &sKHor
+
+var _IdType = &s86zQ
+
+var IllegalUserStateException = &svGpn
+var IllegalUserStateException_Message = &sB7xg
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
+
+var InvalidCommentOperationException = &sj93h
+var InvalidCommentOperationException_Message = &skurE
+
+var InvalidOperationException = &szGB0
+var InvalidOperationException_Message = &s48M8
+
+var InvalidPasswordException = &s1y6V
+var InvalidPasswordException_Message = &swcGP
+
+var LanguageCodeType = &sTfqG
+var LanguageCodeType_AR = &sCT83
+var LanguageCodeType_BG = &sUqLn
+var LanguageCodeType_BN = &sHVi1
+var LanguageCodeType_DA = &snS59
+var LanguageCodeType_DE = &spaOl
+var LanguageCodeType_CS = &scXD2
+var LanguageCodeType_EL = &sWSCG
+var LanguageCodeType_EN = &sgwyu
+var LanguageCodeType_ES = &svKYA
+var LanguageCodeType_FA = &s0D3Y
+var LanguageCodeType_FI = &socjz
+var LanguageCodeType_FR = &syTlT
+var LanguageCodeType_HI = &sMonj
+var LanguageCodeType_HU = &s03Cg
+var LanguageCodeType_ID = &s6muM
+var LanguageCodeType_IT = &sE1KB
+var LanguageCodeType_JA = &s250b
+var LanguageCodeType_KO = &sRCjW
+var LanguageCodeType_LT = &sVDcs
+var LanguageCodeType_LV = &sW0TT
+var LanguageCodeType_NL = &smkuv
+var LanguageCodeType_NO = &s4wB8
+var LanguageCodeType_PT = &suAAo
+var LanguageCodeType_RO = &sSla6
+var LanguageCodeType_RU = &sROUI
+var LanguageCodeType_SV = &s5qWl
+var LanguageCodeType_SW = &scRGV
+var LanguageCodeType_TH = &sDtiP
+var LanguageCodeType_TR = &sfhw0
+var LanguageCodeType_ZH = &smQmv
+var LanguageCodeType_DEFAULT = &srw3S
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _LimitType = &s8xR9
+
+var LocaleType = &sBooY
+var LocaleType_EN = &sebMY
+var LocaleType_FR = &sy2Xe
+var LocaleType_KO = &smawy
+var LocaleType_DE = &saPtx
+var LocaleType_ES = &sn6vB
+var LocaleType_JA = &ssBYn
+var LocaleType_RU = &sMTGv
+var LocaleType_ZH_CN = &stS0r
+var LocaleType_ZH_TW = &siiuM
+var LocaleType_PT_BR = &sVWMP
+var LocaleType_DEFAULT = &sirYS
+
+var LongRangeType = &suqxy
+var LongRangeType_StartValue = &svxDh
+var LongRangeType_EndValue = &s8Mzx
+
+var _LongType = &sWydy
+
+var _MarkerType = &sjP8g
+
+var _MessageType = &sWcDz
+
+var _NextMarkerType = &sPXkq
+
+var NotificationOptions = &sPApD
+var NotificationOptions_SendEmail = &sPl38
+var NotificationOptions_EmailMessage = &sVaTt
+
+var OrderByFieldType = &smqeR
+var OrderByFieldType_RELEVANCE = &s2Gw0
+var OrderByFieldType_NAME = &sKGmI
+var OrderByFieldType_SIZE = &sX1YU
+var OrderByFieldType_CREATED_TIMESTAMP = &sYe0s
+var OrderByFieldType_MODIFIED_TIMESTAMP = &srWzK
+
+var OrderType = &sLNP6
+var OrderType_ASCENDING = &s66sU
+var OrderType_DESCENDING = &s7OAd
+
+var _OrganizationUserList = &sehHp
+var _OrganizationUserList_member = &sN0wT
+
+var _PageMarkerType = &srXzN
+
+var Participants = &sOana
+var Participants_Users = &seakC
+var Participants_Groups = &sWfR1
+
+var _PasswordType = &sg9XV
+
+var PermissionInfo = &sPaep
+var PermissionInfo_Role = &sJNHH
+var PermissionInfo_Type = &snTr1
+
+var _PermissionInfoList = &sFYO7
+var _PermissionInfoList_member = &sQqG8
+
+var _PositiveIntegerType = &syHD3
+
+var _PositiveSizeType = &sLRaU
+
+var Principal = &s4O57
+var Principal_Id = &s4b78
+var Principal_Type = &sA9B4
+var Principal_Roles = &sCSEv
+
+var _PrincipalList = &sMVkL
+var _PrincipalList_member = &sHxHq
+
+var PrincipalRoleType = &sdHa1
+var PrincipalRoleType_VIEWER = &sWzVD
+var PrincipalRoleType_CONTRIBUTOR = &sli7K
+var PrincipalRoleType_OWNER = &sBlvJ
+var PrincipalRoleType_COOWNER = &sR6oT
+
+var PrincipalType = &stfxZ
+var PrincipalType_USER = &sDBzg
+var PrincipalType_GROUP = &sniXw
+var PrincipalType_INVITE = &s99nP
+var PrincipalType_ANONYMOUS = &sPpbh
+var PrincipalType_ORGANIZATION = &sXfLd
+
+var ProhibitedStateException = &sZFgU
+var ProhibitedStateException_Message = &sp3Xw
+
+var RequestedEntityTooLargeException = &srzkp
+var RequestedEntityTooLargeException_Message = &svPiv
+
+var ResourceAlreadyCheckedOutException = &smanw
+var ResourceAlreadyCheckedOutException_Message = &sRaBc
+
+var ResourceCollectionType = &sYZkW
+var ResourceCollectionType_SHARED_WITH_ME = &sZ5dz
+
+var _ResourceIdType = &sOzJw
+
+var ResourceMetadata = &sTLMg
+var ResourceMetadata_Type = &sPFsb
+var ResourceMetadata_Name = &svX3i
+var ResourceMetadata_OriginalName = &sV9ex
+var ResourceMetadata_Id = &sN0ya
+var ResourceMetadata_VersionId = &skQP4
+var ResourceMetadata_Owner = &s6w1Z
+var ResourceMetadata_ParentId = &s7JuD
+
+var _ResourceNameType = &sffKt
+
+var ResourcePath = &sHPTH
+var ResourcePath_Components = &sUPVS
+
+var ResourcePathComponent = &s30aS
+var ResourcePathComponent_Id = &s3buG
+var ResourcePathComponent_Name = &sndCi
+
+var _ResourcePathComponentList = &sxBIh
+var _ResourcePathComponentList_member = &sLuvq
+
+var ResourceSortType = &sd5jl
+var ResourceSortType_DATE = &s7m0I
+var ResourceSortType_NAME = &s1bAT
+
+var ResourceStateType = &sCIPF
+var ResourceStateType_ACTIVE = &stqu9
+var ResourceStateType_RESTORING = &snHXs
+var ResourceStateType_RECYCLING = &sovhJ
+var ResourceStateType_RECYCLED = &s3vnU
+
+var ResourceType = &s7i0o
+var ResourceType_FOLDER = &sBJK4
+var ResourceType_DOCUMENT = &shPTQ
+
+var ResponseItem = &stVes
+var ResponseItem_ResourceType = &s4jgd
+var ResponseItem_WebUrl = &s6bZT
+var ResponseItem_DocumentMetadata = &soJN0
+var ResponseItem_FolderMetadata = &sdZ1p
+var ResponseItem_CommentMetadata = &sGQHJ
+var ResponseItem_DocumentVersionMetadata = &skTpI
+
+var _ResponseItemsList = &sdB8H
+var _ResponseItemsList_member = &spIsO
+
+var ResponseItemType = &s67cu
+var ResponseItemType_DOCUMENT = &s2Lyg
+var ResponseItemType_FOLDER = &ssIAg
+var ResponseItemType_COMMENT = &sCVn3
+var ResponseItemType_DOCUMENT_VERSION = &sZeXu
+
+var _ResponseItemWebUrl = &s6BMH
+
+var RolePermissionType = &sukib
+var RolePermissionType_DIRECT = &srELC
+var RolePermissionType_INHERITED = &sKtsJ
+
+var RoleType = &skuxi
+var RoleType_VIEWER = &s9MXw
+var RoleType_CONTRIBUTOR = &spwgc
+var RoleType_OWNER = &s4nHM
+var RoleType_COOWNER = &sBwqF
+
+var _SearchAncestorId = &sbcDp
+
+var _SearchAncestorIdList = &sJ4E6
+var _SearchAncestorIdList_member = &sZikR
+
+var SearchCollectionType = &szt0o
+var SearchCollectionType_OWNED = &sk3S0
+var SearchCollectionType_SHARED_WITH_ME = &shPHZ
+
+var _SearchCollectionTypeList = &syjac
+var _SearchCollectionTypeList_member = &sSMKC
+
+var _SearchContentCategoryTypeList = &sR5Uf
+var _SearchContentCategoryTypeList_member = &smgBr
+
+var _SearchLabel = &sbTZC
+
+var _SearchLabelList = &shMN8
+var _SearchLabelList_member = &sScfB
+
+var _SearchMarkerType = &suRLI
+
+var _SearchPrincipalRoleList = &ssC4I
+var _SearchPrincipalRoleList_member = &sKbpH
+
+var SearchPrincipalType = &s0ZKa
+var SearchPrincipalType_Id = &slLo6
+var SearchPrincipalType_Roles = &sBke7
+
+var _SearchPrincipalTypeList = &shJRl
+var _SearchPrincipalTypeList_member = &sixoo
+
+var SearchQueryScopeType = &sw9hB
+var SearchQueryScopeType_NAME = &sAmT8
+var SearchQueryScopeType_CONTENT = &snemJ
+
+var _SearchQueryScopeTypeList = &sNazX
+var _SearchQueryScopeTypeList_member = &sPVqD
+
+var _SearchQueryType = &sisjj
+
+var SearchResourceType = &s4uui
+var SearchResourceType_FOLDER = &sNqZ7
+var SearchResourceType_DOCUMENT = &s3l7A
+var SearchResourceType_COMMENT = &snnz7
+var SearchResourceType_DOCUMENT_VERSION = &smwgh
+
+var _SearchResourceTypeList = &sm7qn
+var _SearchResourceTypeList_member = &ss7LN
+
+var _SearchResultsLimitType = &sed7l
+
+var _SearchResultSortList = &sVPm9
+var _SearchResultSortList_member = &sd3wn
+
+var SearchSortResult = &sktLW
+var SearchSortResult_Field = &sarVj
+var SearchSortResult_Order = &sAAZ1
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var _SharedLabel = &sZqNE
+
+var _SharedLabels = &sWcXA
+var _SharedLabels_member = &slfNk
+
+var SharePrincipal = &sRV1W
+var SharePrincipal_Id = &scx1O
+var SharePrincipal_Type = &sQPs9
+var SharePrincipal_Role = &sFdzK
+
+var _SharePrincipalList = &sUK7Y
+var _SharePrincipalList_member = &swnA2
+
+var ShareResult = &sCtNK
+var ShareResult_PrincipalId = &smJhH
+var ShareResult_InviteePrincipalId = &sa4a5
+var ShareResult_Role = &sATPC
+var ShareResult_Status = &sphd4
+var ShareResult_ShareId = &sQEUe
+var ShareResult_StatusMessage = &sHEz1
+
+var _ShareResultsList = &sPwv4
+var _ShareResultsList_member = &sUHy1
+
+var ShareStatusType = &sr5CU
+var ShareStatusType_SUCCESS = &srfZe
+var ShareStatusType_FAILURE = &sXngN
+
+var _SignedHeaderMap = &sjXyV
+var _SignedHeaderMap_key = &sZDMy
+var _SignedHeaderMap_value = &sdDzK
+
+var _SizeType = &sIqKy
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DESC = &saJgr
+
+var StorageLimitExceededException = &sHZqy
+var StorageLimitExceededException_Message = &sLOLd
+
+var StorageLimitWillExceedException = &sfWT0
+var StorageLimitWillExceedException_Message = &sT7lP
+
+var StorageRuleType = &se6c3
+var StorageRuleType_StorageAllocatedInBytes = &swc86
+var StorageRuleType_StorageType = &s3A3O
+
+var StorageType = &sTJng
+var StorageType_UNLIMITED = &segLa
+var StorageType_QUOTA = &sAV5q
+
+var Subscription = &sBSvj
+var Subscription_SubscriptionId = &sgYXD
+var Subscription_EndPoint = &shz0A
+var Subscription_Protocol = &sBl1O
+
+var _SubscriptionEndPointType = &sZYZK
+
+var _SubscriptionList = &sgwLe
+var _SubscriptionList_member = &sNGcs
+
+var SubscriptionProtocolType = &seOZR
+var SubscriptionProtocolType_HTTPS = &ssnIq
+var SubscriptionProtocolType_SQS = &s0YEQ
+
+var SubscriptionType = &sYUkC
+var SubscriptionType_ALL = &siFoi
+
+var _TextLocaleTypeList = &sEEYp
+var _TextLocaleTypeList_member = &sLMxA
+
+var _TimestampType = &svDoG
+
+var _TimeZoneIdType = &sCwuf
+
+var TooManyLabelsException = &sQyhb
+var TooManyLabelsException_Message = &sBizY
+
+var TooManySubscriptionsException = &sE01O
+var TooManySubscriptionsException_Message = &s7QEw
+
+var UnauthorizedOperationException = &seNUj
+var UnauthorizedOperationException_Message = &s5V7O
+var UnauthorizedOperationException_Code = &sctd2
+
+var UnauthorizedResourceAccessException = &sZ8QJ
+var UnauthorizedResourceAccessException_Message = &sqswI
+
+var UploadMetadata = &spTuH
+var UploadMetadata_UploadUrl = &sJaC0
+var UploadMetadata_SignedHeaders = &sWHJ1
+
+var _UrlType = &skkOo
+
+var User = &sv4Z4
+var User_Id = &s7eT7
+var User_Username = &sS9Ew
+var User_EmailAddress = &sPEyE
+var User_GivenName = &s5p9n
+var User_Surname = &sIEbW
+var User_OrganizationId = &sN2GS
+var User_RootFolderId = &ssya4
+var User_RecycleBinFolderId = &sbeTE
+var User_Status = &sRrX7
+var User_Type = &s84MP
+var User_CreatedTimestamp = &sTr5v
+var User_ModifiedTimestamp = &sxBhU
+var User_TimeZoneId = &sefs7
+var User_Locale = &s0H7X
+var User_Storage = &sj4G5
+
+var _UserActivities = &sFY0C
+var _UserActivities_member = &sLMov
+
+var _UserAttributeValueType = &sM8lm
+
+var UserFilterType = &sAC5V
+var UserFilterType_ALL = &sStce
+var UserFilterType_ACTIVE_PENDING = &sTPiX
+
+var _UserIdsType = &siqUB
+
+var UserMetadata = &slK1z
+var UserMetadata_Id = &sdC3g
+var UserMetadata_Username = &st2hs
+var UserMetadata_GivenName = &sy0M2
+var UserMetadata_Surname = &sZ1P9
+var UserMetadata_EmailAddress = &sCCzS
+
+var _UserMetadataList = &sX5kW
+var _UserMetadataList_member = &s9COk
+
+var _UsernameType = &sYqhq
+
+var UserSortType = &sqVoD
+var UserSortType_USER_NAME = &szUty
+var UserSortType_FULL_NAME = &sTKg9
+var UserSortType_STORAGE_LIMIT = &sCq97
+var UserSortType_USER_STATUS = &swr5E
+var UserSortType_STORAGE_USED = &sIOYg
+
+var UserStatusType = &s1AcW
+var UserStatusType_ACTIVE = &sPKlH
+var UserStatusType_INACTIVE = &s5nCn
+var UserStatusType_PENDING = &sG0NV
+
+var UserStorageMetadata = &sCZoR
+var UserStorageMetadata_StorageUtilizedInBytes = &siVqu
+var UserStorageMetadata_StorageRule = &sS3Af
+
+var UserType = &sZB06
+var UserType_USER = &ssGa6
+var UserType_ADMIN = &sGkao
+var UserType_POWERUSER = &st8tU
+var UserType_MINIMALUSER = &s9n2t
+var UserType_WORKSPACESUSER = &s0weP
+
+var AbortDocumentVersionUploadRequest = &s6HoP
+var AbortDocumentVersionUploadRequest_AuthenticationToken = &s6phG
+var AbortDocumentVersionUploadRequest_DocumentId = &sxCUZ
+var AbortDocumentVersionUploadRequest_VersionId = &s8BPz
+
+var ActivateUserRequest = &s5VIg
+var ActivateUserRequest_UserId = &s50PB
+var ActivateUserRequest_AuthenticationToken = &sbcGp
+
+var ActivateUserResponse = &sE6By
+var ActivateUserResponse_User = &sb4Ot
+
+var AddResourcePermissionsRequest = &sesOv
+var AddResourcePermissionsRequest_AuthenticationToken = &s3uWm
+var AddResourcePermissionsRequest_ResourceId = &sZoKc
+var AddResourcePermissionsRequest_Principals = &sLGem
+var AddResourcePermissionsRequest_NotificationOptions = &sU47j
+
+var AddResourcePermissionsResponse = &s10oI
+var AddResourcePermissionsResponse_ShareResults = &sVJZV
+
+var CreateCommentRequest = &sHaqQ
+var CreateCommentRequest_AuthenticationToken = &sPGmF
+var CreateCommentRequest_DocumentId = &sYn18
+var CreateCommentRequest_VersionId = &s0tTs
+var CreateCommentRequest_ParentId = &sPuuP
+var CreateCommentRequest_ThreadId = &sNx8d
+var CreateCommentRequest_Text = &sw7Ar
+var CreateCommentRequest_Visibility = &s6vI8
+var CreateCommentRequest_NotifyCollaborators = &sIkd5
+
+var CreateCommentResponse = &sUMuz
+var CreateCommentResponse_Comment = &soQNW
+
+var CreateCustomMetadataRequest = &sSKHF
+var CreateCustomMetadataRequest_AuthenticationToken = &sv89l
+var CreateCustomMetadataRequest_ResourceId = &s64ty
+var CreateCustomMetadataRequest_VersionId = &sP9lF
+var CreateCustomMetadataRequest_CustomMetadata = &se8me
+
+var CreateCustomMetadataResponse = &saMPx
+
+var CreateFolderRequest = &sKkWe
+var CreateFolderRequest_AuthenticationToken = &s0soS
+var CreateFolderRequest_Name = &soNtc
+var CreateFolderRequest_ParentFolderId = &szGyQ
+
+var CreateFolderResponse = &sAcqU
+var CreateFolderResponse_Metadata = &ssls1
+
+var CreateLabelsRequest = &shBLE
+var CreateLabelsRequest_ResourceId = &s1vUB
+var CreateLabelsRequest_Labels = &sdJEc
+var CreateLabelsRequest_AuthenticationToken = &s1LiW
+
+var CreateLabelsResponse = &sD8UV
+
+var CreateNotificationSubscriptionRequest = &sTVmp
+var CreateNotificationSubscriptionRequest_OrganizationId = &s8M4p
+var CreateNotificationSubscriptionRequest_Endpoint = &syfUL
+var CreateNotificationSubscriptionRequest_Protocol = &sVlZl
+var CreateNotificationSubscriptionRequest_SubscriptionType = &sfVjY
+
+var CreateNotificationSubscriptionResponse = &suDUb
+var CreateNotificationSubscriptionResponse_Subscription = &s7g9l
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_OrganizationId = &sGeaD
+var CreateUserRequest_Username = &sJ5rR
+var CreateUserRequest_EmailAddress = &s18xS
+var CreateUserRequest_GivenName = &sJuRB
+var CreateUserRequest_Surname = &sQUwl
+var CreateUserRequest_Password = &sS1WW
+var CreateUserRequest_TimeZoneId = &sMmpk
+var CreateUserRequest_StorageRule = &sTLfx
+var CreateUserRequest_AuthenticationToken = &swTfb
+
+var CreateUserResponse = &sxypG
+var CreateUserResponse_User = &shHFH
+
+var DeactivateUserRequest = &ssw1h
+var DeactivateUserRequest_UserId = &sV1qV
+var DeactivateUserRequest_AuthenticationToken = &sMz2t
+
+var DeleteCommentRequest = &sTWsL
+var DeleteCommentRequest_AuthenticationToken = &sBN9t
+var DeleteCommentRequest_DocumentId = &sqFvA
+var DeleteCommentRequest_VersionId = &sIxzE
+var DeleteCommentRequest_CommentId = &sRgqP
+
+var DeleteCustomMetadataRequest = &sPhGS
+var DeleteCustomMetadataRequest_AuthenticationToken = &sFor3
+var DeleteCustomMetadataRequest_ResourceId = &svAnl
+var DeleteCustomMetadataRequest_VersionId = &sVVsO
+var DeleteCustomMetadataRequest_Keys = &s9KKt
+var DeleteCustomMetadataRequest_DeleteAll = &sE1JB
+
+var DeleteCustomMetadataResponse = &sAbWj
+
+var DeleteDocumentRequest = &sFhh7
+var DeleteDocumentRequest_AuthenticationToken = &sU9Dg
+var DeleteDocumentRequest_DocumentId = &s60NO
+
+var DeleteDocumentVersionRequest = &sJwfh
+var DeleteDocumentVersionRequest_AuthenticationToken = &sub5x
+var DeleteDocumentVersionRequest_DocumentId = &sfmQ2
+var DeleteDocumentVersionRequest_VersionId = &s7TAF
+var DeleteDocumentVersionRequest_DeletePriorVersions = &snV9F
+
+var DeleteFolderContentsRequest = &sAeuM
+var DeleteFolderContentsRequest_AuthenticationToken = &sYan9
+var DeleteFolderContentsRequest_FolderId = &sBzj7
+
+var DeleteFolderRequest = &sG0Dj
+var DeleteFolderRequest_AuthenticationToken = &s4j3p
+var DeleteFolderRequest_FolderId = &sE1ih
+
+var DeleteLabelsRequest = &sJBwJ
+var DeleteLabelsRequest_ResourceId = &sa6EO
+var DeleteLabelsRequest_AuthenticationToken = &sov8f
+var DeleteLabelsRequest_Labels = &sLKxf
+var DeleteLabelsRequest_DeleteAll = &sMrrA
+
+var DeleteLabelsResponse = &sSoaE
+
+var DeleteNotificationSubscriptionRequest = &s8IM8
+var DeleteNotificationSubscriptionRequest_SubscriptionId = &sZFcT
+var DeleteNotificationSubscriptionRequest_OrganizationId = &s0VcB
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_AuthenticationToken = &sInZv
+var DeleteUserRequest_UserId = &soYvL
+
+var DescribeActivitiesRequest = &smAzL
+var DescribeActivitiesRequest_AuthenticationToken = &s4eHR
+var DescribeActivitiesRequest_StartTime = &sf09s
+var DescribeActivitiesRequest_EndTime = &sdrVp
+var DescribeActivitiesRequest_OrganizationId = &sVH6M
+var DescribeActivitiesRequest_ActivityTypes = &sqJ4r
+var DescribeActivitiesRequest_ResourceId = &skQMV
+var DescribeActivitiesRequest_UserId = &sFAjk
+var DescribeActivitiesRequest_IncludeIndirectActivities = &sAtOw
+var DescribeActivitiesRequest_Limit = &sDuDm
+var DescribeActivitiesRequest_Marker = &sYBYh
+
+var DescribeActivitiesResponse = &sVhba
+var DescribeActivitiesResponse_UserActivities = &skq7r
+var DescribeActivitiesResponse_Marker = &sObfS
+
+var DescribeCommentsRequest = &s99nc
+var DescribeCommentsRequest_AuthenticationToken = &snf79
+var DescribeCommentsRequest_DocumentId = &skfWS
+var DescribeCommentsRequest_VersionId = &sN5U4
+var DescribeCommentsRequest_Limit = &se3Ry
+var DescribeCommentsRequest_Marker = &s4gJY
+
+var DescribeCommentsResponse = &sSCWY
+var DescribeCommentsResponse_Comments = &sg5CV
+var DescribeCommentsResponse_Marker = &srQUI
+
+var DescribeDocumentVersionsRequest = &s7xaC
+var DescribeDocumentVersionsRequest_AuthenticationToken = &svJqQ
+var DescribeDocumentVersionsRequest_DocumentId = &sNShl
+var DescribeDocumentVersionsRequest_Marker = &sAB9d
+var DescribeDocumentVersionsRequest_Limit = &sSNN7
+var DescribeDocumentVersionsRequest_Include = &s64mc
+var DescribeDocumentVersionsRequest_Fields = &sC2Jc
+
+var DescribeDocumentVersionsResponse = &syyfC
+var DescribeDocumentVersionsResponse_DocumentVersions = &s9g1z
+var DescribeDocumentVersionsResponse_Marker = &sxXY5
+
+var DescribeFolderContentsRequest = &smEb6
+var DescribeFolderContentsRequest_AuthenticationToken = &s7PZ6
+var DescribeFolderContentsRequest_FolderId = &sUI0A
+var DescribeFolderContentsRequest_Sort = &savLK
+var DescribeFolderContentsRequest_Order = &sxRXu
+var DescribeFolderContentsRequest_Limit = &sEINE
+var DescribeFolderContentsRequest_Marker = &se77z
+var DescribeFolderContentsRequest_Type = &swsqn
+var DescribeFolderContentsRequest_Include = &sWSds
+
+var DescribeFolderContentsResponse = &s0iZY
+var DescribeFolderContentsResponse_Folders = &sfKK4
+var DescribeFolderContentsResponse_Documents = &sV3HG
+var DescribeFolderContentsResponse_Marker = &smNmt
+
+var DescribeGroupsRequest = &svdAp
+var DescribeGroupsRequest_AuthenticationToken = &sqf7d
+var DescribeGroupsRequest_SearchQuery = &s9i1b
+var DescribeGroupsRequest_OrganizationId = &squRB
+var DescribeGroupsRequest_Marker = &sWjCO
+var DescribeGroupsRequest_Limit = &s8RtI
+
+var DescribeGroupsResponse = &s0Ex9
+var DescribeGroupsResponse_Groups = &sLauy
+var DescribeGroupsResponse_Marker = &sNZc2
+
+var DescribeNotificationSubscriptionsRequest = &snM9E
+var DescribeNotificationSubscriptionsRequest_OrganizationId = &soR6b
+var DescribeNotificationSubscriptionsRequest_Marker = &s88yP
+var DescribeNotificationSubscriptionsRequest_Limit = &sk8uv
+
+var DescribeNotificationSubscriptionsResponse = &sXTym
+var DescribeNotificationSubscriptionsResponse_Subscriptions = &s1ce8
+var DescribeNotificationSubscriptionsResponse_Marker = &saLpb
+
+var DescribeResourcePermissionsRequest = &sXdAd
+var DescribeResourcePermissionsRequest_AuthenticationToken = &su40Q
+var DescribeResourcePermissionsRequest_ResourceId = &s5Jim
+var DescribeResourcePermissionsRequest_PrincipalId = &sXPfX
+var DescribeResourcePermissionsRequest_Limit = &saal6
+var DescribeResourcePermissionsRequest_Marker = &swhtg
+
+var DescribeResourcePermissionsResponse = &sCtiS
+var DescribeResourcePermissionsResponse_Principals = &sCsN4
+var DescribeResourcePermissionsResponse_Marker = &sBzaf
+
+var DescribeRootFoldersRequest = &sKVo3
+var DescribeRootFoldersRequest_AuthenticationToken = &s97Hd
+var DescribeRootFoldersRequest_Limit = &sLDqT
+var DescribeRootFoldersRequest_Marker = &spNg3
+
+var DescribeRootFoldersResponse = &soXjx
+var DescribeRootFoldersResponse_Folders = &sRdVu
+var DescribeRootFoldersResponse_Marker = &sr5Nn
+
+var DescribeUsersRequest = &sBWVE
+var DescribeUsersRequest_AuthenticationToken = &s2XgW
+var DescribeUsersRequest_OrganizationId = &sJ9y6
+var DescribeUsersRequest_UserIds = &suQ6r
+var DescribeUsersRequest_Query = &sUbC5
+var DescribeUsersRequest_Include = &sT0ou
+var DescribeUsersRequest_Order = &sZx71
+var DescribeUsersRequest_Sort = &sNpzZ
+var DescribeUsersRequest_Marker = &svaen
+var DescribeUsersRequest_Limit = &sg2qz
+var DescribeUsersRequest_Fields = &sCq5G
+
+var DescribeUsersResponse = &slQOg
+var DescribeUsersResponse_Users = &slbOs
+var DescribeUsersResponse_TotalNumberOfUsers = &sb2F0
+var DescribeUsersResponse_Marker = &stL5A
+
+var GetCurrentUserRequest = &sOpR1
+var GetCurrentUserRequest_AuthenticationToken = &sWTVm
+
+var GetCurrentUserResponse = &sWaXh
+var GetCurrentUserResponse_User = &s0hMn
+
+var GetDocumentRequest = &sMVYb
+var GetDocumentRequest_AuthenticationToken = &snCcH
+var GetDocumentRequest_DocumentId = &sh8JA
+var GetDocumentRequest_IncludeCustomMetadata = &sdC5X
+
+var GetDocumentResponse = &sm84I
+var GetDocumentResponse_Metadata = &ssKMy
+var GetDocumentResponse_CustomMetadata = &sDAS8
+
+var GetDocumentPathRequest = &sbD9r
+var GetDocumentPathRequest_AuthenticationToken = &siYMN
+var GetDocumentPathRequest_DocumentId = &spS1t
+var GetDocumentPathRequest_Limit = &sO8h0
+var GetDocumentPathRequest_Fields = &sSV8s
+var GetDocumentPathRequest_Marker = &sQEBX
+
+var GetDocumentPathResponse = &sfBjV
+var GetDocumentPathResponse_Path = &sShl4
+
+var GetDocumentVersionRequest = &suN0q
+var GetDocumentVersionRequest_AuthenticationToken = &sLhXH
+var GetDocumentVersionRequest_DocumentId = &s8esg
+var GetDocumentVersionRequest_VersionId = &sakAG
+var GetDocumentVersionRequest_Fields = &sZCLi
+var GetDocumentVersionRequest_IncludeCustomMetadata = &sg8su
+
+var GetDocumentVersionResponse = &slHXi
+var GetDocumentVersionResponse_Metadata = &s1AI7
+var GetDocumentVersionResponse_CustomMetadata = &s1AQI
+
+var GetFolderRequest = &s7wYD
+var GetFolderRequest_AuthenticationToken = &syPWa
+var GetFolderRequest_FolderId = &sKFRg
+var GetFolderRequest_IncludeCustomMetadata = &sUm37
+
+var GetFolderResponse = &sXHq3
+var GetFolderResponse_Metadata = &srKSf
+var GetFolderResponse_CustomMetadata = &sLkni
+
+var GetFolderPathRequest = &szD3r
+var GetFolderPathRequest_AuthenticationToken = &sJYDn
+var GetFolderPathRequest_FolderId = &s062r
+var GetFolderPathRequest_Limit = &sPRP4
+var GetFolderPathRequest_Fields = &sqDhR
+var GetFolderPathRequest_Marker = &szlgQ
+
+var GetFolderPathResponse = &sSK77
+var GetFolderPathResponse_Path = &stwx8
+
+var GetResourcesRequest = &sGFE3
+var GetResourcesRequest_AuthenticationToken = &s9NcY
+var GetResourcesRequest_UserId = &sVr8v
+var GetResourcesRequest_CollectionType = &sUWX5
+var GetResourcesRequest_Limit = &sGf3d
+var GetResourcesRequest_Marker = &smQ8c
+
+var GetResourcesResponse = &sOJbB
+var GetResourcesResponse_Folders = &slq28
+var GetResourcesResponse_Documents = &seJQg
+var GetResourcesResponse_Marker = &sPGA6
+
+var InitiateDocumentVersionUploadRequest = &s5Whb
+var InitiateDocumentVersionUploadRequest_AuthenticationToken = &sNHOh
+var InitiateDocumentVersionUploadRequest_Id = &s6ukG
+var InitiateDocumentVersionUploadRequest_Name = &s2hoH
+var InitiateDocumentVersionUploadRequest_ContentCreatedTimestamp = &sXcHw
+var InitiateDocumentVersionUploadRequest_ContentModifiedTimestamp = &szVjx
+var InitiateDocumentVersionUploadRequest_ContentType = &sR2QW
+var InitiateDocumentVersionUploadRequest_DocumentSizeInBytes = &sO7Bu
+var InitiateDocumentVersionUploadRequest_ParentFolderId = &sSyCp
+
+var InitiateDocumentVersionUploadResponse = &sIr4W
+var InitiateDocumentVersionUploadResponse_Metadata = &scAWB
+var InitiateDocumentVersionUploadResponse_UploadMetadata = &s8G3o
+
+var RemoveAllResourcePermissionsRequest = &s5BdE
+var RemoveAllResourcePermissionsRequest_AuthenticationToken = &sMxCn
+var RemoveAllResourcePermissionsRequest_ResourceId = &spTY6
+
+var RemoveResourcePermissionRequest = &suK3P
+var RemoveResourcePermissionRequest_AuthenticationToken = &sUgdB
+var RemoveResourcePermissionRequest_ResourceId = &sayKg
+var RemoveResourcePermissionRequest_PrincipalId = &sFEIN
+var RemoveResourcePermissionRequest_PrincipalType = &sneJ2
+
+var RestoreDocumentVersionsRequest = &swgBf
+var RestoreDocumentVersionsRequest_AuthenticationToken = &soX1O
+var RestoreDocumentVersionsRequest_DocumentId = &s8GmK
+
+var SearchResourcesRequest = &sy2X7
+var SearchResourcesRequest_AuthenticationToken = &seXPz
+var SearchResourcesRequest_QueryText = &scEPQ
+var SearchResourcesRequest_QueryScopes = &suagF
+var SearchResourcesRequest_OrganizationId = &sGbrV
+var SearchResourcesRequest_AdditionalResponseFields = &s0jkM
+var SearchResourcesRequest_Filters = &ssm2C
+var SearchResourcesRequest_OrderBy = &suP4C
+var SearchResourcesRequest_Limit = &s26eQ
+var SearchResourcesRequest_Marker = &swdZL
+
+var SearchResourcesResponse = &sFBKO
+var SearchResourcesResponse_Items = &s1Fgr
+var SearchResourcesResponse_Marker = &sEHY4
+
+var UpdateDocumentRequest = &sOKRJ
+var UpdateDocumentRequest_AuthenticationToken = &sUsxS
+var UpdateDocumentRequest_DocumentId = &s07V2
+var UpdateDocumentRequest_Name = &sZedT
+var UpdateDocumentRequest_ParentFolderId = &sZhQx
+var UpdateDocumentRequest_ResourceState = &sVicI
+
+var UpdateDocumentVersionRequest = &sPlb7
+var UpdateDocumentVersionRequest_AuthenticationToken = &ssG1m
+var UpdateDocumentVersionRequest_DocumentId = &ss8W4
+var UpdateDocumentVersionRequest_VersionId = &sXTCI
+var UpdateDocumentVersionRequest_VersionStatus = &su6F9
+
+var UpdateFolderRequest = &srfAg
+var UpdateFolderRequest_AuthenticationToken = &sLlD7
+var UpdateFolderRequest_FolderId = &s0Gjn
+var UpdateFolderRequest_Name = &s92Nr
+var UpdateFolderRequest_ParentFolderId = &sMVK8
+var UpdateFolderRequest_ResourceState = &sBGzW
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_AuthenticationToken = &sZNmX
+var UpdateUserRequest_UserId = &s2qfY
+var UpdateUserRequest_GivenName = &sdtZu
+var UpdateUserRequest_Surname = &s9DPy
+var UpdateUserRequest_Type = &sT1h4
+var UpdateUserRequest_StorageRule = &sY29f
+var UpdateUserRequest_TimeZoneId = &sroHH
+var UpdateUserRequest_Locale = &sgDmf
+var UpdateUserRequest_GrantPoweruserPrivileges = &s0Ve8
+
+var UpdateUserResponse = &sfKX3
+var UpdateUserResponse_User = &sog4N
+
+var AWSGorillaBoyService = &smithy.ServiceSchema{Schema: &sFGcp, Version: "2016-05-01"}

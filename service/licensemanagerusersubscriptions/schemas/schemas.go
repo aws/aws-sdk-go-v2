@@ -7,1201 +7,1054 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateUser                                                  smithy.SchemaExtensions
-	eCreateLicenseServerEndpoint                                    smithy.SchemaExtensions
-	eDeleteLicenseServerEndpoint                                    smithy.SchemaExtensions
-	eDeregisterIdentityProvider                                     smithy.SchemaExtensions
-	eDisassociateUser                                               smithy.SchemaExtensions
-	eListIdentityProviders                                          smithy.SchemaExtensions
-	eListInstances                                                  smithy.SchemaExtensions
-	eListLicenseServerEndpoints                                     smithy.SchemaExtensions
-	eListProductSubscriptions                                       smithy.SchemaExtensions
-	eListTagsForResource                                            smithy.SchemaExtensions
-	eListUserAssociations                                           smithy.SchemaExtensions
-	eRegisterIdentityProvider                                       smithy.SchemaExtensions
-	eStartProductSubscription                                       smithy.SchemaExtensions
-	eStopProductSubscription                                        smithy.SchemaExtensions
-	eTagResource                                                    smithy.SchemaExtensions
-	eUntagResource                                                  smithy.SchemaExtensions
-	eUpdateIdentityProviderSettings                                 smithy.SchemaExtensions
-	e_LicenseManagerUserSubscriptions                               smithy.SchemaExtensions
-	eAccessDeniedException                                          smithy.SchemaExtensions
-	eAccessDeniedException_message                                  smithy.SchemaExtensions
-	eActiveDirectoryIdentityProvider                                smithy.SchemaExtensions
-	eActiveDirectoryIdentityProvider_DirectoryId                    smithy.SchemaExtensions
-	eActiveDirectoryIdentityProvider_ActiveDirectorySettings        smithy.SchemaExtensions
-	eActiveDirectoryIdentityProvider_ActiveDirectoryType            smithy.SchemaExtensions
-	eActiveDirectoryIdentityProvider_IsSharedActiveDirectory        smithy.SchemaExtensions
-	eActiveDirectorySettings                                        smithy.SchemaExtensions
-	eActiveDirectorySettings_DomainName                             smithy.SchemaExtensions
-	eActiveDirectorySettings_DomainIpv4List                         smithy.SchemaExtensions
-	eActiveDirectorySettings_DomainIpv6List                         smithy.SchemaExtensions
-	eActiveDirectorySettings_DomainCredentialsProvider              smithy.SchemaExtensions
-	eActiveDirectorySettings_DomainNetworkSettings                  smithy.SchemaExtensions
-	e_ActiveDirectoryType                                           smithy.SchemaExtensions
-	e_Arn                                                           smithy.SchemaExtensions
-	e_BoxInteger                                                    smithy.SchemaExtensions
-	eConflictException                                              smithy.SchemaExtensions
-	eConflictException_message                                      smithy.SchemaExtensions
-	eCredentialsProvider                                            smithy.SchemaExtensions
-	eCredentialsProvider_SecretsManagerCredentialsProvider          smithy.SchemaExtensions
-	e_Directory                                                     smithy.SchemaExtensions
-	eDomainNetworkSettings                                          smithy.SchemaExtensions
-	eDomainNetworkSettings_Subnets                                  smithy.SchemaExtensions
-	eFilter                                                         smithy.SchemaExtensions
-	eFilter_Attribute                                               smithy.SchemaExtensions
-	eFilter_Operation                                               smithy.SchemaExtensions
-	eFilter_Value                                                   smithy.SchemaExtensions
-	e_FilterList                                                    smithy.SchemaExtensions
-	e_FilterList_member                                             smithy.SchemaExtensions
-	eIdentityProvider                                               smithy.SchemaExtensions
-	eIdentityProvider_ActiveDirectoryIdentityProvider               smithy.SchemaExtensions
-	eIdentityProviderSummary                                        smithy.SchemaExtensions
-	eIdentityProviderSummary_IdentityProvider                       smithy.SchemaExtensions
-	eIdentityProviderSummary_Settings                               smithy.SchemaExtensions
-	eIdentityProviderSummary_Product                                smithy.SchemaExtensions
-	eIdentityProviderSummary_Status                                 smithy.SchemaExtensions
-	eIdentityProviderSummary_IdentityProviderArn                    smithy.SchemaExtensions
-	eIdentityProviderSummary_FailureMessage                         smithy.SchemaExtensions
-	eIdentityProviderSummary_OwnerAccountId                         smithy.SchemaExtensions
-	e_IdentityProviderSummaryList                                   smithy.SchemaExtensions
-	e_IdentityProviderSummaryList_member                            smithy.SchemaExtensions
-	eInstanceSummary                                                smithy.SchemaExtensions
-	eInstanceSummary_InstanceId                                     smithy.SchemaExtensions
-	eInstanceSummary_Status                                         smithy.SchemaExtensions
-	eInstanceSummary_Products                                       smithy.SchemaExtensions
-	eInstanceSummary_LastStatusCheckDate                            smithy.SchemaExtensions
-	eInstanceSummary_StatusMessage                                  smithy.SchemaExtensions
-	eInstanceSummary_OwnerAccountId                                 smithy.SchemaExtensions
-	eInstanceSummary_IdentityProvider                               smithy.SchemaExtensions
-	e_InstanceSummaryList                                           smithy.SchemaExtensions
-	e_InstanceSummaryList_member                                    smithy.SchemaExtensions
-	eInstanceUserSummary                                            smithy.SchemaExtensions
-	eInstanceUserSummary_Username                                   smithy.SchemaExtensions
-	eInstanceUserSummary_InstanceId                                 smithy.SchemaExtensions
-	eInstanceUserSummary_IdentityProvider                           smithy.SchemaExtensions
-	eInstanceUserSummary_Status                                     smithy.SchemaExtensions
-	eInstanceUserSummary_InstanceUserArn                            smithy.SchemaExtensions
-	eInstanceUserSummary_StatusMessage                              smithy.SchemaExtensions
-	eInstanceUserSummary_Domain                                     smithy.SchemaExtensions
-	eInstanceUserSummary_AssociationDate                            smithy.SchemaExtensions
-	eInstanceUserSummary_DisassociationDate                         smithy.SchemaExtensions
-	e_InstanceUserSummaryList                                       smithy.SchemaExtensions
-	e_InstanceUserSummaryList_member                                smithy.SchemaExtensions
-	eInternalServerException                                        smithy.SchemaExtensions
-	eInternalServerException_message                                smithy.SchemaExtensions
-	e_IpV4                                                          smithy.SchemaExtensions
-	e_IpV4List                                                      smithy.SchemaExtensions
-	e_IpV4List_member                                               smithy.SchemaExtensions
-	e_IpV6                                                          smithy.SchemaExtensions
-	e_IpV6List                                                      smithy.SchemaExtensions
-	e_IpV6List_member                                               smithy.SchemaExtensions
-	eLicenseServer                                                  smithy.SchemaExtensions
-	eLicenseServer_ProvisioningStatus                               smithy.SchemaExtensions
-	eLicenseServer_HealthStatus                                     smithy.SchemaExtensions
-	eLicenseServer_Ipv4Address                                      smithy.SchemaExtensions
-	eLicenseServer_Ipv6Address                                      smithy.SchemaExtensions
-	eLicenseServerEndpoint                                          smithy.SchemaExtensions
-	eLicenseServerEndpoint_IdentityProviderArn                      smithy.SchemaExtensions
-	eLicenseServerEndpoint_ServerType                               smithy.SchemaExtensions
-	eLicenseServerEndpoint_ServerEndpoint                           smithy.SchemaExtensions
-	eLicenseServerEndpoint_StatusMessage                            smithy.SchemaExtensions
-	eLicenseServerEndpoint_LicenseServerEndpointId                  smithy.SchemaExtensions
-	eLicenseServerEndpoint_LicenseServerEndpointArn                 smithy.SchemaExtensions
-	eLicenseServerEndpoint_LicenseServerEndpointProvisioningStatus  smithy.SchemaExtensions
-	eLicenseServerEndpoint_LicenseServers                           smithy.SchemaExtensions
-	eLicenseServerEndpoint_CreationTime                             smithy.SchemaExtensions
-	e_LicenseServerEndpointId                                       smithy.SchemaExtensions
-	e_LicenseServerEndpointList                                     smithy.SchemaExtensions
-	e_LicenseServerEndpointList_member                              smithy.SchemaExtensions
-	e_LicenseServerEndpointProvisioningStatus                       smithy.SchemaExtensions
-	e_LicenseServerHealthStatus                                     smithy.SchemaExtensions
-	e_LicenseServerList                                             smithy.SchemaExtensions
-	e_LicenseServerList_member                                      smithy.SchemaExtensions
-	eLicenseServerSettings                                          smithy.SchemaExtensions
-	eLicenseServerSettings_ServerType                               smithy.SchemaExtensions
-	eLicenseServerSettings_ServerSettings                           smithy.SchemaExtensions
-	eProductUserSummary                                             smithy.SchemaExtensions
-	eProductUserSummary_Username                                    smithy.SchemaExtensions
-	eProductUserSummary_Product                                     smithy.SchemaExtensions
-	eProductUserSummary_IdentityProvider                            smithy.SchemaExtensions
-	eProductUserSummary_Status                                      smithy.SchemaExtensions
-	eProductUserSummary_ProductUserArn                              smithy.SchemaExtensions
-	eProductUserSummary_StatusMessage                               smithy.SchemaExtensions
-	eProductUserSummary_Domain                                      smithy.SchemaExtensions
-	eProductUserSummary_SubscriptionStartDate                       smithy.SchemaExtensions
-	eProductUserSummary_SubscriptionEndDate                         smithy.SchemaExtensions
-	eProductUserSummary_LicenseExpirationDate                       smithy.SchemaExtensions
-	e_ProductUserSummaryList                                        smithy.SchemaExtensions
-	e_ProductUserSummaryList_member                                 smithy.SchemaExtensions
-	eRdsSalSettings                                                 smithy.SchemaExtensions
-	eRdsSalSettings_RdsSalCredentialsProvider                       smithy.SchemaExtensions
-	e_ResourceArn                                                   smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_message                              smithy.SchemaExtensions
-	eSecretsManagerCredentialsProvider                              smithy.SchemaExtensions
-	eSecretsManagerCredentialsProvider_SecretId                     smithy.SchemaExtensions
-	e_SecurityGroup                                                 smithy.SchemaExtensions
-	eServerEndpoint                                                 smithy.SchemaExtensions
-	eServerEndpoint_Endpoint                                        smithy.SchemaExtensions
-	eServerSettings                                                 smithy.SchemaExtensions
-	eServerSettings_RdsSalSettings                                  smithy.SchemaExtensions
-	e_ServerType                                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                          smithy.SchemaExtensions
-	eSettings                                                       smithy.SchemaExtensions
-	eSettings_Subnets                                               smithy.SchemaExtensions
-	eSettings_SecurityGroupId                                       smithy.SchemaExtensions
-	e_StringList                                                    smithy.SchemaExtensions
-	e_StringList_member                                             smithy.SchemaExtensions
-	e_Subnet                                                        smithy.SchemaExtensions
-	e_Subnets                                                       smithy.SchemaExtensions
-	e_Subnets_member                                                smithy.SchemaExtensions
-	e_TagKeyList                                                    smithy.SchemaExtensions
-	e_TagKeyList_member                                             smithy.SchemaExtensions
-	e_Tags                                                          smithy.SchemaExtensions
-	e_Tags_key                                                      smithy.SchemaExtensions
-	e_Tags_value                                                    smithy.SchemaExtensions
-	eThrottlingException                                            smithy.SchemaExtensions
-	eThrottlingException_message                                    smithy.SchemaExtensions
-	eUpdateSettings                                                 smithy.SchemaExtensions
-	eUpdateSettings_AddSubnets                                      smithy.SchemaExtensions
-	eUpdateSettings_RemoveSubnets                                   smithy.SchemaExtensions
-	eUpdateSettings_SecurityGroupId                                 smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_message                                    smithy.SchemaExtensions
-	eAssociateUserRequest                                           smithy.SchemaExtensions
-	eAssociateUserRequest_Username                                  smithy.SchemaExtensions
-	eAssociateUserRequest_InstanceId                                smithy.SchemaExtensions
-	eAssociateUserRequest_IdentityProvider                          smithy.SchemaExtensions
-	eAssociateUserRequest_Domain                                    smithy.SchemaExtensions
-	eAssociateUserRequest_Tags                                      smithy.SchemaExtensions
-	eAssociateUserResponse                                          smithy.SchemaExtensions
-	eAssociateUserResponse_InstanceUserSummary                      smithy.SchemaExtensions
-	eCreateLicenseServerEndpointRequest                             smithy.SchemaExtensions
-	eCreateLicenseServerEndpointRequest_IdentityProviderArn         smithy.SchemaExtensions
-	eCreateLicenseServerEndpointRequest_LicenseServerSettings       smithy.SchemaExtensions
-	eCreateLicenseServerEndpointRequest_Tags                        smithy.SchemaExtensions
-	eCreateLicenseServerEndpointResponse                            smithy.SchemaExtensions
-	eCreateLicenseServerEndpointResponse_IdentityProviderArn        smithy.SchemaExtensions
-	eCreateLicenseServerEndpointResponse_LicenseServerEndpointArn   smithy.SchemaExtensions
-	eDeleteLicenseServerEndpointRequest                             smithy.SchemaExtensions
-	eDeleteLicenseServerEndpointRequest_LicenseServerEndpointArn    smithy.SchemaExtensions
-	eDeleteLicenseServerEndpointRequest_ServerType                  smithy.SchemaExtensions
-	eDeleteLicenseServerEndpointResponse                            smithy.SchemaExtensions
-	eDeleteLicenseServerEndpointResponse_LicenseServerEndpoint      smithy.SchemaExtensions
-	eDeregisterIdentityProviderRequest                              smithy.SchemaExtensions
-	eDeregisterIdentityProviderRequest_IdentityProvider             smithy.SchemaExtensions
-	eDeregisterIdentityProviderRequest_Product                      smithy.SchemaExtensions
-	eDeregisterIdentityProviderRequest_IdentityProviderArn          smithy.SchemaExtensions
-	eDeregisterIdentityProviderResponse                             smithy.SchemaExtensions
-	eDeregisterIdentityProviderResponse_IdentityProviderSummary     smithy.SchemaExtensions
-	eDisassociateUserRequest                                        smithy.SchemaExtensions
-	eDisassociateUserRequest_Username                               smithy.SchemaExtensions
-	eDisassociateUserRequest_InstanceId                             smithy.SchemaExtensions
-	eDisassociateUserRequest_IdentityProvider                       smithy.SchemaExtensions
-	eDisassociateUserRequest_InstanceUserArn                        smithy.SchemaExtensions
-	eDisassociateUserRequest_Domain                                 smithy.SchemaExtensions
-	eDisassociateUserResponse                                       smithy.SchemaExtensions
-	eDisassociateUserResponse_InstanceUserSummary                   smithy.SchemaExtensions
-	eListIdentityProvidersRequest                                   smithy.SchemaExtensions
-	eListIdentityProvidersRequest_MaxResults                        smithy.SchemaExtensions
-	eListIdentityProvidersRequest_Filters                           smithy.SchemaExtensions
-	eListIdentityProvidersRequest_NextToken                         smithy.SchemaExtensions
-	eListIdentityProvidersResponse                                  smithy.SchemaExtensions
-	eListIdentityProvidersResponse_IdentityProviderSummaries        smithy.SchemaExtensions
-	eListIdentityProvidersResponse_NextToken                        smithy.SchemaExtensions
-	eListInstancesRequest                                           smithy.SchemaExtensions
-	eListInstancesRequest_MaxResults                                smithy.SchemaExtensions
-	eListInstancesRequest_NextToken                                 smithy.SchemaExtensions
-	eListInstancesRequest_Filters                                   smithy.SchemaExtensions
-	eListInstancesResponse                                          smithy.SchemaExtensions
-	eListInstancesResponse_InstanceSummaries                        smithy.SchemaExtensions
-	eListInstancesResponse_NextToken                                smithy.SchemaExtensions
-	eListLicenseServerEndpointsRequest                              smithy.SchemaExtensions
-	eListLicenseServerEndpointsRequest_MaxResults                   smithy.SchemaExtensions
-	eListLicenseServerEndpointsRequest_Filters                      smithy.SchemaExtensions
-	eListLicenseServerEndpointsRequest_NextToken                    smithy.SchemaExtensions
-	eListLicenseServerEndpointsResponse                             smithy.SchemaExtensions
-	eListLicenseServerEndpointsResponse_LicenseServerEndpoints      smithy.SchemaExtensions
-	eListLicenseServerEndpointsResponse_NextToken                   smithy.SchemaExtensions
-	eListProductSubscriptionsRequest                                smithy.SchemaExtensions
-	eListProductSubscriptionsRequest_Product                        smithy.SchemaExtensions
-	eListProductSubscriptionsRequest_IdentityProvider               smithy.SchemaExtensions
-	eListProductSubscriptionsRequest_MaxResults                     smithy.SchemaExtensions
-	eListProductSubscriptionsRequest_Filters                        smithy.SchemaExtensions
-	eListProductSubscriptionsRequest_NextToken                      smithy.SchemaExtensions
-	eListProductSubscriptionsResponse                               smithy.SchemaExtensions
-	eListProductSubscriptionsResponse_ProductUserSummaries          smithy.SchemaExtensions
-	eListProductSubscriptionsResponse_NextToken                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                               smithy.SchemaExtensions
-	eListUserAssociationsRequest                                    smithy.SchemaExtensions
-	eListUserAssociationsRequest_InstanceId                         smithy.SchemaExtensions
-	eListUserAssociationsRequest_IdentityProvider                   smithy.SchemaExtensions
-	eListUserAssociationsRequest_MaxResults                         smithy.SchemaExtensions
-	eListUserAssociationsRequest_Filters                            smithy.SchemaExtensions
-	eListUserAssociationsRequest_NextToken                          smithy.SchemaExtensions
-	eListUserAssociationsResponse                                   smithy.SchemaExtensions
-	eListUserAssociationsResponse_InstanceUserSummaries             smithy.SchemaExtensions
-	eListUserAssociationsResponse_NextToken                         smithy.SchemaExtensions
-	eRegisterIdentityProviderRequest                                smithy.SchemaExtensions
-	eRegisterIdentityProviderRequest_IdentityProvider               smithy.SchemaExtensions
-	eRegisterIdentityProviderRequest_Product                        smithy.SchemaExtensions
-	eRegisterIdentityProviderRequest_Settings                       smithy.SchemaExtensions
-	eRegisterIdentityProviderRequest_Tags                           smithy.SchemaExtensions
-	eRegisterIdentityProviderResponse                               smithy.SchemaExtensions
-	eRegisterIdentityProviderResponse_IdentityProviderSummary       smithy.SchemaExtensions
-	eStartProductSubscriptionRequest                                smithy.SchemaExtensions
-	eStartProductSubscriptionRequest_Username                       smithy.SchemaExtensions
-	eStartProductSubscriptionRequest_IdentityProvider               smithy.SchemaExtensions
-	eStartProductSubscriptionRequest_Product                        smithy.SchemaExtensions
-	eStartProductSubscriptionRequest_Domain                         smithy.SchemaExtensions
-	eStartProductSubscriptionRequest_Tags                           smithy.SchemaExtensions
-	eStartProductSubscriptionResponse                               smithy.SchemaExtensions
-	eStartProductSubscriptionResponse_ProductUserSummary            smithy.SchemaExtensions
-	eStopProductSubscriptionRequest                                 smithy.SchemaExtensions
-	eStopProductSubscriptionRequest_Username                        smithy.SchemaExtensions
-	eStopProductSubscriptionRequest_IdentityProvider                smithy.SchemaExtensions
-	eStopProductSubscriptionRequest_Product                         smithy.SchemaExtensions
-	eStopProductSubscriptionRequest_ProductUserArn                  smithy.SchemaExtensions
-	eStopProductSubscriptionRequest_Domain                          smithy.SchemaExtensions
-	eStopProductSubscriptionResponse                                smithy.SchemaExtensions
-	eStopProductSubscriptionResponse_ProductUserSummary             smithy.SchemaExtensions
-	eTagResourceRequest                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                        smithy.SchemaExtensions
-	eTagResourceResponse                                            smithy.SchemaExtensions
-	eUntagResourceRequest                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                          smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsRequest                          smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsRequest_IdentityProvider         smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsRequest_Product                  smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsRequest_IdentityProviderArn      smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsRequest_UpdateSettings           smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsResponse                         smithy.SchemaExtensions
-	eUpdateIdentityProviderSettingsResponse_IdentityProviderSummary smithy.SchemaExtensions
+const ns = "com.amazonaws.licensemanagerusersubscriptions"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateUser                            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "AssociateUser"}
-	iCreateLicenseServerEndpoint              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "CreateLicenseServerEndpoint"}
-	iDeleteLicenseServerEndpoint              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DeleteLicenseServerEndpoint"}
-	iDeregisterIdentityProvider               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DeregisterIdentityProvider"}
-	iDisassociateUser                         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DisassociateUser"}
-	iListIdentityProviders                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListIdentityProviders"}
-	iListInstances                            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListInstances"}
-	iListLicenseServerEndpoints               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListLicenseServerEndpoints"}
-	iListProductSubscriptions                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListProductSubscriptions"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListTagsForResource"}
-	iListUserAssociations                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListUserAssociations"}
-	iRegisterIdentityProvider                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "RegisterIdentityProvider"}
-	iStartProductSubscription                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StartProductSubscription"}
-	iStopProductSubscription                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StopProductSubscription"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UntagResource"}
-	iUpdateIdentityProviderSettings           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UpdateIdentityProviderSettings"}
-	i_LicenseManagerUserSubscriptions         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseManagerUserSubscriptions"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "AccessDeniedException"}
-	iActiveDirectoryIdentityProvider          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ActiveDirectoryIdentityProvider"}
-	iActiveDirectorySettings                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ActiveDirectorySettings"}
-	i_ActiveDirectoryType                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ActiveDirectoryType"}
-	i_Arn                                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Arn"}
-	i_BoxInteger                              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "BoxInteger"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ConflictException"}
-	iCredentialsProvider                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "CredentialsProvider"}
-	i_Directory                               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Directory"}
-	iDomainNetworkSettings                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DomainNetworkSettings"}
-	iFilter                                   = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Filter"}
-	i_FilterList                              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "FilterList"}
-	iIdentityProvider                         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IdentityProvider"}
-	iIdentityProviderSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IdentityProviderSummary"}
-	i_IdentityProviderSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IdentityProviderSummaryList"}
-	iInstanceSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "InstanceSummary"}
-	i_InstanceSummaryList                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "InstanceSummaryList"}
-	iInstanceUserSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "InstanceUserSummary"}
-	i_InstanceUserSummaryList                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "InstanceUserSummaryList"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "InternalServerException"}
-	i_IpV4                                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IpV4"}
-	i_IpV4List                                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IpV4List"}
-	i_IpV6                                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IpV6"}
-	i_IpV6List                                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "IpV6List"}
-	iLicenseServer                            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServer"}
-	iLicenseServerEndpoint                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerEndpoint"}
-	i_LicenseServerEndpointId                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerEndpointId"}
-	i_LicenseServerEndpointList               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerEndpointList"}
-	i_LicenseServerEndpointProvisioningStatus = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerEndpointProvisioningStatus"}
-	i_LicenseServerHealthStatus               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerHealthStatus"}
-	i_LicenseServerList                       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerList"}
-	iLicenseServerSettings                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "LicenseServerSettings"}
-	iProductUserSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ProductUserSummary"}
-	i_ProductUserSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ProductUserSummaryList"}
-	iRdsSalSettings                           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "RdsSalSettings"}
-	i_ResourceArn                             = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ResourceArn"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ResourceNotFoundException"}
-	iSecretsManagerCredentialsProvider        = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "SecretsManagerCredentialsProvider"}
-	i_SecurityGroup                           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "SecurityGroup"}
-	iServerEndpoint                           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ServerEndpoint"}
-	iServerSettings                           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ServerSettings"}
-	i_ServerType                              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ServerType"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ServiceQuotaExceededException"}
-	iSettings                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Settings"}
-	i_StringList                              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StringList"}
-	i_Subnet                                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Subnet"}
-	i_Subnets                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Subnets"}
-	i_TagKeyList                              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "TagKeyList"}
-	i_Tags                                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "Tags"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ThrottlingException"}
-	iUpdateSettings                           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UpdateSettings"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ValidationException"}
-	iAssociateUserRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "AssociateUserRequest"}
-	iAssociateUserResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "AssociateUserResponse"}
-	iCreateLicenseServerEndpointRequest       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "CreateLicenseServerEndpointRequest"}
-	iCreateLicenseServerEndpointResponse      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "CreateLicenseServerEndpointResponse"}
-	iDeleteLicenseServerEndpointRequest       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DeleteLicenseServerEndpointRequest"}
-	iDeleteLicenseServerEndpointResponse      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DeleteLicenseServerEndpointResponse"}
-	iDeregisterIdentityProviderRequest        = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DeregisterIdentityProviderRequest"}
-	iDeregisterIdentityProviderResponse       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DeregisterIdentityProviderResponse"}
-	iDisassociateUserRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DisassociateUserRequest"}
-	iDisassociateUserResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "DisassociateUserResponse"}
-	iListIdentityProvidersRequest             = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListIdentityProvidersRequest"}
-	iListIdentityProvidersResponse            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListIdentityProvidersResponse"}
-	iListInstancesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListInstancesRequest"}
-	iListInstancesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListInstancesResponse"}
-	iListLicenseServerEndpointsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListLicenseServerEndpointsRequest"}
-	iListLicenseServerEndpointsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListLicenseServerEndpointsResponse"}
-	iListProductSubscriptionsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListProductSubscriptionsRequest"}
-	iListProductSubscriptionsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListProductSubscriptionsResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListTagsForResourceResponse"}
-	iListUserAssociationsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListUserAssociationsRequest"}
-	iListUserAssociationsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "ListUserAssociationsResponse"}
-	iRegisterIdentityProviderRequest          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "RegisterIdentityProviderRequest"}
-	iRegisterIdentityProviderResponse         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "RegisterIdentityProviderResponse"}
-	iStartProductSubscriptionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StartProductSubscriptionRequest"}
-	iStartProductSubscriptionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StartProductSubscriptionResponse"}
-	iStopProductSubscriptionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StopProductSubscriptionRequest"}
-	iStopProductSubscriptionResponse          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "StopProductSubscriptionResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UntagResourceResponse"}
-	iUpdateIdentityProviderSettingsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UpdateIdentityProviderSettingsRequest"}
-	iUpdateIdentityProviderSettingsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerusersubscriptions", Name: "UpdateIdentityProviderSettingsResponse"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pTimestamp                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egnKt,
+	eDXAa,
+	e3zFv,
+	epU4V,
+	eMeXz,
+	eHsCh,
+	eqE7M,
+	e7sWy,
+	e1rub,
+	eM9Sf,
+	eSWOL,
+	epIMH,
+	e4xR2,
+	eBt9L,
+	eTF9d,
+	edZFM,
+	eOiw5,
+	eZwML,
+	erhKV, eeVOu,
+	eRUzp, eiGVs, euHHq, egZh6, eSKQK,
+	eGPBC, e03Is, egjfy, eNnYU, eyyC7, eMOGA,
+	eaAP3,
+	ec9eP,
+	edHqx,
+	erXRE, eXdI4,
+	el3Ft, eiEWw,
+	eFcQb,
+	eVvvR, ebXN7,
+	eq2Rq, e0jY4, ecIuC, etTb4,
+	eWXeG, eYLE4,
+	eSrvF, eheF3,
+	eUuUZ, eR8qZ, eoA5w, eN9ED, e6wSc, e7vL9, emn9l, ePXoL,
+	es5fa, eAdg7,
+	eg5IS, ezJ9M, eOx84, eNwGA, eieDF, e7FPt, eG3Cx, eVlz0,
+	eBEqL, eR9cr,
+	eYPVY, ec9M0, eXI64, eyEK9, eZNVh, eLhsM, eAMlU, epEKk, e1BUo, ef8Yh,
+	eTFDz, eN07F,
+	ew1MU, eFXmQ,
+	emKdT,
+	eGb9x, enre4,
+	eb0qJ,
+	eoXU1, eOWgu,
+	e7R3d, eRgNK, eILYH, eICww, ezZn8,
+	eAbEM, eIxzH, eVMRV, elXqj, eP3QC, eBRd3, e6dHt, etHS7, e6HBF, eH55H,
+	eyFy7,
+	eCgPM, eI2fD,
+	eOnL8,
+	eWRUk,
+	eFyjr, edeeD,
+	e7Z4s, eTrzO, ez9NB,
+	ebKi1, ewvjw, eOvC9, eCbN0, e6p5p, e9f02, e6lzi, e5RR3, eglRt, e4vBa, eyGpq,
+	euVLQ, eWxIX,
+	ejwTD, eQ2Fr,
+	eL3Ec,
+	evunP, ezfzD,
+	eIMj0, eLW3Y,
+	eGvya,
+	eKHhP, eWZX7,
+	ejmnM, ei5Bo,
+	eGsiF,
+	e0a0b, eqpX5,
+	e6Xw3, eQSiV, elwBG,
+	e8AwC, eC1Gl,
+	eHQ0e,
+	eqL0A, eF8Yu,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eOkKV, eJb8b,
+	eYbjK, eHNVf, e7yd0, ezmWp,
+	eOfYK, eCVAt,
+	eLqzR, e8yRg, eJx9I, eOGmG, e4o0p, eYAzc,
+	edKfC, e0xPo,
+	e3pHN, eBCSz, e4TmV, eL6WV,
+	eTabI, eVg0P, euUSK,
+	ewOKa, ekSeD, e5LGW,
+	eUqbE, e3Mdf,
+	eiGCA, e1xIN, eCHZD, efRkr,
+	eUOdU, ePvKQ,
+	eKxiP, e2sLn, eVxi7, eD5Tz, egosc, eJF81,
+	e4tm4, eR38d,
+	ea7cz, ecUCJ, e6n1C, eDBzs,
+	eJU3D, eiRln, eR4aJ,
+	ezVpO, eYJyJ, eaoZr, eC9rv,
+	ekKmj, elt3O, eq3ph,
+	e24GQ, eC5bE, ef617, eteY1,
+	e7pkO, evKny, e6K9t,
+	eYz46, eEX57, ec38U, eXkTc, esc75, eu5Xj,
+	ex8RZ, ei8zp, eFzEn,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	ehw9W, eNN9N, eSTTA, eDzjN, efKyU, eqtaw,
+	eBC2I, e4qno, e1MXy,
+	eQ7iC, eq5Tt, eJmbz, eSGsW, ewlBy,
+	eL2ke, ekFOj,
+	eXqTQ, eyRic, eMZoV, eC7af, eLiJU, efXrJ,
+	enheb, eoKgK,
+	eHKLI, eyAuj, eyp5l, eEdip, ehvLc, eUI4J,
+	eW9yQ, e8vlP,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eZmNn, eDkpY, ea4t3, eIhFI, eE2EJ,
+	eIjKB, e1Qmy smithy.SchemaExtensions
+
+var ignKt = n("AssociateUser")
+var iDXAa = n("CreateLicenseServerEndpoint")
+var i3zFv = n("DeleteLicenseServerEndpoint")
+var ipU4V = n("DeregisterIdentityProvider")
+var iMeXz = n("DisassociateUser")
+var iHsCh = n("ListIdentityProviders")
+var iqE7M = n("ListInstances")
+var i7sWy = n("ListLicenseServerEndpoints")
+var i1rub = n("ListProductSubscriptions")
+var iM9Sf = n("ListTagsForResource")
+var iSWOL = n("ListUserAssociations")
+var ipIMH = n("RegisterIdentityProvider")
+var i4xR2 = n("StartProductSubscription")
+var iBt9L = n("StopProductSubscription")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iOiw5 = n("UpdateIdentityProviderSettings")
+var iZwML = n("LicenseManagerUserSubscriptions")
+var irhKV = n("AccessDeniedException")
+var iRUzp = n("ActiveDirectoryIdentityProvider")
+var iGPBC = n("ActiveDirectorySettings")
+var iaAP3 = n("ActiveDirectoryType")
+var ic9eP = n("Arn")
+var idHqx = n("BoxInteger")
+var irXRE = n("ConflictException")
+var il3Ft = n("CredentialsProvider")
+var iFcQb = n("Directory")
+var iVvvR = n("DomainNetworkSettings")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iSrvF = n("IdentityProvider")
+var iUuUZ = n("IdentityProviderSummary")
+var is5fa = n("IdentityProviderSummaryList")
+var ig5IS = n("InstanceSummary")
+var iBEqL = n("InstanceSummaryList")
+var iYPVY = n("InstanceUserSummary")
+var iTFDz = n("InstanceUserSummaryList")
+var iw1MU = n("InternalServerException")
+var imKdT = n("IpV4")
+var iGb9x = n("IpV4List")
+var ib0qJ = n("IpV6")
+var ioXU1 = n("IpV6List")
+var i7R3d = n("LicenseServer")
+var iAbEM = n("LicenseServerEndpoint")
+var iyFy7 = n("LicenseServerEndpointId")
+var iCgPM = n("LicenseServerEndpointList")
+var iOnL8 = n("LicenseServerEndpointProvisioningStatus")
+var iWRUk = n("LicenseServerHealthStatus")
+var iFyjr = n("LicenseServerList")
+var i7Z4s = n("LicenseServerSettings")
+var ibKi1 = n("ProductUserSummary")
+var iuVLQ = n("ProductUserSummaryList")
+var ijwTD = n("RdsSalSettings")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iIMj0 = n("SecretsManagerCredentialsProvider")
+var iGvya = n("SecurityGroup")
+var iKHhP = n("ServerEndpoint")
+var ijmnM = n("ServerSettings")
+var iGsiF = n("ServerType")
+var i0a0b = n("ServiceQuotaExceededException")
+var i6Xw3 = n("Settings")
+var i8AwC = n("StringList")
+var iHQ0e = n("Subnet")
+var iqL0A = n("Subnets")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iOkKV = n("ThrottlingException")
+var iYbjK = n("UpdateSettings")
+var iOfYK = n("ValidationException")
+var iLqzR = n("AssociateUserRequest")
+var idKfC = n("AssociateUserResponse")
+var i3pHN = n("CreateLicenseServerEndpointRequest")
+var iTabI = n("CreateLicenseServerEndpointResponse")
+var iwOKa = n("DeleteLicenseServerEndpointRequest")
+var iUqbE = n("DeleteLicenseServerEndpointResponse")
+var iiGCA = n("DeregisterIdentityProviderRequest")
+var iUOdU = n("DeregisterIdentityProviderResponse")
+var iKxiP = n("DisassociateUserRequest")
+var i4tm4 = n("DisassociateUserResponse")
+var ia7cz = n("ListIdentityProvidersRequest")
+var iJU3D = n("ListIdentityProvidersResponse")
+var izVpO = n("ListInstancesRequest")
+var ikKmj = n("ListInstancesResponse")
+var i24GQ = n("ListLicenseServerEndpointsRequest")
+var i7pkO = n("ListLicenseServerEndpointsResponse")
+var iYz46 = n("ListProductSubscriptionsRequest")
+var ix8RZ = n("ListProductSubscriptionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ihw9W = n("ListUserAssociationsRequest")
+var iBC2I = n("ListUserAssociationsResponse")
+var iQ7iC = n("RegisterIdentityProviderRequest")
+var iL2ke = n("RegisterIdentityProviderResponse")
+var iXqTQ = n("StartProductSubscriptionRequest")
+var inheb = n("StartProductSubscriptionResponse")
+var iHKLI = n("StopProductSubscriptionRequest")
+var iW9yQ = n("StopProductSubscriptionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iZmNn = n("UpdateIdentityProviderSettingsRequest")
+var iIjKB = n("UpdateIdentityProviderSettingsResponse")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/user/AssociateUser",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/license-server/CreateLicenseServerEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/license-server/DeleteLicenseServerEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identity-provider/DeregisterIdentityProvider",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/user/DisassociateUser",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identity-provider/ListIdentityProviders",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/instance/ListInstances",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/license-server/ListLicenseServerEndpoints",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/user/ListProductSubscriptions",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/user/ListUserAssociations",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/identity-provider/RegisterIdentityProvider",
+	URI:  "/user/ListUserAssociations",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/user/StartProductSubscription",
+	URI:  "/identity-provider/RegisterIdentityProvider",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/user/StartProductSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/user/StopProductSubscription",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identity-provider/UpdateIdentityProviderSettings",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t18 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t19 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mActiveDirectoryIdentityProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveDirectoryIdentityProvider_DirectoryId, &sActiveDirectoryIdentityProvider_ActiveDirectorySettings, &sActiveDirectoryIdentityProvider_ActiveDirectoryType, &sActiveDirectoryIdentityProvider_IsSharedActiveDirectory}}
-var mActiveDirectorySettings = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveDirectorySettings_DomainName, &sActiveDirectorySettings_DomainIpv4List, &sActiveDirectorySettings_DomainIpv6List, &sActiveDirectorySettings_DomainCredentialsProvider, &sActiveDirectorySettings_DomainNetworkSettings}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCredentialsProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialsProvider_SecretsManagerCredentialsProvider}}
-var mDomainNetworkSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainNetworkSettings_Subnets}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_Attribute, &sFilter_Operation, &sFilter_Value}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var mIdentityProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityProvider_ActiveDirectoryIdentityProvider}}
-var mIdentityProviderSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityProviderSummary_IdentityProvider, &sIdentityProviderSummary_Settings, &sIdentityProviderSummary_Product, &sIdentityProviderSummary_Status, &sIdentityProviderSummary_IdentityProviderArn, &sIdentityProviderSummary_FailureMessage, &sIdentityProviderSummary_OwnerAccountId}}
-var m_IdentityProviderSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentityProviderSummaryList_member}}
-var mInstanceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceSummary_InstanceId, &sInstanceSummary_Status, &sInstanceSummary_Products, &sInstanceSummary_LastStatusCheckDate, &sInstanceSummary_StatusMessage, &sInstanceSummary_OwnerAccountId, &sInstanceSummary_IdentityProvider}}
-var m_InstanceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceSummaryList_member}}
-var mInstanceUserSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceUserSummary_Username, &sInstanceUserSummary_InstanceId, &sInstanceUserSummary_IdentityProvider, &sInstanceUserSummary_Status, &sInstanceUserSummary_InstanceUserArn, &sInstanceUserSummary_StatusMessage, &sInstanceUserSummary_Domain, &sInstanceUserSummary_AssociationDate, &sInstanceUserSummary_DisassociationDate}, Hash: &hInstanceUserSummary}
-var m_InstanceUserSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceUserSummaryList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_IpV4List = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpV4List_member}}
-var m_IpV6List = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpV6List_member}}
-var mLicenseServer = smithy.SchemaMembers{List: []*smithy.Schema{&sLicenseServer_ProvisioningStatus, &sLicenseServer_HealthStatus, &sLicenseServer_Ipv4Address, &sLicenseServer_Ipv6Address}}
-var mLicenseServerEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sLicenseServerEndpoint_IdentityProviderArn, &sLicenseServerEndpoint_ServerType, &sLicenseServerEndpoint_ServerEndpoint, &sLicenseServerEndpoint_StatusMessage, &sLicenseServerEndpoint_LicenseServerEndpointId, &sLicenseServerEndpoint_LicenseServerEndpointArn, &sLicenseServerEndpoint_LicenseServerEndpointProvisioningStatus, &sLicenseServerEndpoint_LicenseServers, &sLicenseServerEndpoint_CreationTime}, Hash: &hLicenseServerEndpoint}
-var m_LicenseServerEndpointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LicenseServerEndpointList_member}}
-var m_LicenseServerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LicenseServerList_member}}
-var mLicenseServerSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sLicenseServerSettings_ServerType, &sLicenseServerSettings_ServerSettings}}
-var mProductUserSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProductUserSummary_Username, &sProductUserSummary_Product, &sProductUserSummary_IdentityProvider, &sProductUserSummary_Status, &sProductUserSummary_ProductUserArn, &sProductUserSummary_StatusMessage, &sProductUserSummary_Domain, &sProductUserSummary_SubscriptionStartDate, &sProductUserSummary_SubscriptionEndDate, &sProductUserSummary_LicenseExpirationDate}, Hash: &hProductUserSummary}
-var m_ProductUserSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductUserSummaryList_member}}
-var mRdsSalSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsSalSettings_RdsSalCredentialsProvider}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSecretsManagerCredentialsProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretsManagerCredentialsProvider_SecretId}}
-var mServerEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sServerEndpoint_Endpoint}}
-var mServerSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sServerSettings_RdsSalSettings}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSettings_Subnets, &sSettings_SecurityGroupId}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_Subnets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Subnets_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUpdateSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSettings_AddSubnets, &sUpdateSettings_RemoveSubnets, &sUpdateSettings_SecurityGroupId}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mAssociateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateUserRequest_Username, &sAssociateUserRequest_InstanceId, &sAssociateUserRequest_IdentityProvider, &sAssociateUserRequest_Domain, &sAssociateUserRequest_Tags}}
-var mAssociateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateUserResponse_InstanceUserSummary}}
-var mCreateLicenseServerEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLicenseServerEndpointRequest_IdentityProviderArn, &sCreateLicenseServerEndpointRequest_LicenseServerSettings, &sCreateLicenseServerEndpointRequest_Tags}}
-var mCreateLicenseServerEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLicenseServerEndpointResponse_IdentityProviderArn, &sCreateLicenseServerEndpointResponse_LicenseServerEndpointArn}}
-var mDeleteLicenseServerEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLicenseServerEndpointRequest_LicenseServerEndpointArn, &sDeleteLicenseServerEndpointRequest_ServerType}}
-var mDeleteLicenseServerEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLicenseServerEndpointResponse_LicenseServerEndpoint}}
-var mDeregisterIdentityProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterIdentityProviderRequest_IdentityProvider, &sDeregisterIdentityProviderRequest_Product, &sDeregisterIdentityProviderRequest_IdentityProviderArn}}
-var mDeregisterIdentityProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterIdentityProviderResponse_IdentityProviderSummary}}
-var mDisassociateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateUserRequest_Username, &sDisassociateUserRequest_InstanceId, &sDisassociateUserRequest_IdentityProvider, &sDisassociateUserRequest_InstanceUserArn, &sDisassociateUserRequest_Domain}}
-var mDisassociateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateUserResponse_InstanceUserSummary}}
-var mListIdentityProvidersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdentityProvidersRequest_MaxResults, &sListIdentityProvidersRequest_Filters, &sListIdentityProvidersRequest_NextToken}}
-var mListIdentityProvidersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdentityProvidersResponse_IdentityProviderSummaries, &sListIdentityProvidersResponse_NextToken}}
-var mListInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesRequest_MaxResults, &sListInstancesRequest_NextToken, &sListInstancesRequest_Filters}}
-var mListInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesResponse_InstanceSummaries, &sListInstancesResponse_NextToken}}
-var mListLicenseServerEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLicenseServerEndpointsRequest_MaxResults, &sListLicenseServerEndpointsRequest_Filters, &sListLicenseServerEndpointsRequest_NextToken}}
-var mListLicenseServerEndpointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLicenseServerEndpointsResponse_LicenseServerEndpoints, &sListLicenseServerEndpointsResponse_NextToken}}
-var mListProductSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductSubscriptionsRequest_Product, &sListProductSubscriptionsRequest_IdentityProvider, &sListProductSubscriptionsRequest_MaxResults, &sListProductSubscriptionsRequest_Filters, &sListProductSubscriptionsRequest_NextToken}}
-var mListProductSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductSubscriptionsResponse_ProductUserSummaries, &sListProductSubscriptionsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListUserAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListUserAssociationsRequest_InstanceId, &sListUserAssociationsRequest_IdentityProvider, &sListUserAssociationsRequest_MaxResults, &sListUserAssociationsRequest_Filters, &sListUserAssociationsRequest_NextToken}}
-var mListUserAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListUserAssociationsResponse_InstanceUserSummaries, &sListUserAssociationsResponse_NextToken}}
-var mRegisterIdentityProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterIdentityProviderRequest_IdentityProvider, &sRegisterIdentityProviderRequest_Product, &sRegisterIdentityProviderRequest_Settings, &sRegisterIdentityProviderRequest_Tags}}
-var mRegisterIdentityProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterIdentityProviderResponse_IdentityProviderSummary}}
-var mStartProductSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartProductSubscriptionRequest_Username, &sStartProductSubscriptionRequest_IdentityProvider, &sStartProductSubscriptionRequest_Product, &sStartProductSubscriptionRequest_Domain, &sStartProductSubscriptionRequest_Tags}}
-var mStartProductSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartProductSubscriptionResponse_ProductUserSummary}}
-var mStopProductSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopProductSubscriptionRequest_Username, &sStopProductSubscriptionRequest_IdentityProvider, &sStopProductSubscriptionRequest_Product, &sStopProductSubscriptionRequest_ProductUserArn, &sStopProductSubscriptionRequest_Domain}}
-var mStopProductSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopProductSubscriptionResponse_ProductUserSummary}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateIdentityProviderSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIdentityProviderSettingsRequest_IdentityProvider, &sUpdateIdentityProviderSettingsRequest_Product, &sUpdateIdentityProviderSettingsRequest_IdentityProviderArn, &sUpdateIdentityProviderSettingsRequest_UpdateSettings}}
-var mUpdateIdentityProviderSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIdentityProviderSettingsResponse_IdentityProviderSummary}}
+var mrhKV = l(&seVOu)
+var mRUzp = l(&siGVs, &suHHq, &sgZh6, &sSKQK)
+var mGPBC = l(&s03Is, &sgjfy, &sNnYU, &syyC7, &sMOGA)
+var mrXRE = l(&sXdI4)
+var ml3Ft = l(&siEWw)
+var mVvvR = l(&sbXN7)
+var mq2Rq = l(&s0jY4, &scIuC, &stTb4)
+var mWXeG = l(&sYLE4)
+var mSrvF = l(&sheF3)
+var mUuUZ = l(&sR8qZ, &soA5w, &sN9ED, &s6wSc, &s7vL9, &smn9l, &sPXoL)
+var ms5fa = l(&sAdg7)
+var mg5IS = l(&szJ9M, &sOx84, &sNwGA, &sieDF, &s7FPt, &sG3Cx, &sVlz0)
+var mBEqL = l(&sR9cr)
+var mYPVY = lh(&hYPVY, &sc9M0, &sXI64, &syEK9, &sZNVh, &sLhsM, &sAMlU, &spEKk, &s1BUo, &sf8Yh)
+var mTFDz = l(&sN07F)
+var mw1MU = l(&sFXmQ)
+var mGb9x = l(&snre4)
+var moXU1 = l(&sOWgu)
+var m7R3d = l(&sRgNK, &sILYH, &sICww, &szZn8)
+var mAbEM = lh(&hAbEM, &sIxzH, &sVMRV, &slXqj, &sP3QC, &sBRd3, &s6dHt, &stHS7, &s6HBF, &sH55H)
+var mCgPM = l(&sI2fD)
+var mFyjr = l(&sdeeD)
+var m7Z4s = l(&sTrzO, &sz9NB)
+var mbKi1 = lh(&hbKi1, &swvjw, &sOvC9, &sCbN0, &s6p5p, &s9f02, &s6lzi, &s5RR3, &sglRt, &s4vBa, &syGpq)
+var muVLQ = l(&sWxIX)
+var mjwTD = l(&sQ2Fr)
+var mvunP = l(&szfzD)
+var mIMj0 = l(&sLW3Y)
+var mKHhP = l(&sWZX7)
+var mjmnM = l(&si5Bo)
+var m0a0b = l(&sqpX5)
+var m6Xw3 = l(&sQSiV, &slwBG)
+var m8AwC = l(&sC1Gl)
+var mqL0A = l(&sF8Yu)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b)
+var mYbjK = l(&sHNVf, &s7yd0, &szmWp)
+var mOfYK = l(&sCVAt)
+var mLqzR = l(&s8yRg, &sJx9I, &sOGmG, &s4o0p, &sYAzc)
+var mdKfC = l(&s0xPo)
+var m3pHN = l(&sBCSz, &s4TmV, &sL6WV)
+var mTabI = l(&sVg0P, &suUSK)
+var mwOKa = l(&skSeD, &s5LGW)
+var mUqbE = l(&s3Mdf)
+var miGCA = l(&s1xIN, &sCHZD, &sfRkr)
+var mUOdU = l(&sPvKQ)
+var mKxiP = l(&s2sLn, &sVxi7, &sD5Tz, &sgosc, &sJF81)
+var m4tm4 = l(&sR38d)
+var ma7cz = l(&scUCJ, &s6n1C, &sDBzs)
+var mJU3D = l(&siRln, &sR4aJ)
+var mzVpO = l(&sYJyJ, &saoZr, &sC9rv)
+var mkKmj = l(&slt3O, &sq3ph)
+var m24GQ = l(&sC5bE, &sf617, &steY1)
+var m7pkO = l(&svKny, &s6K9t)
+var mYz46 = l(&sEX57, &sc38U, &sXkTc, &ssc75, &su5Xj)
+var mx8RZ = l(&si8zp, &sFzEn)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mhw9W = l(&sNN9N, &sSTTA, &sDzjN, &sfKyU, &sqtaw)
+var mBC2I = l(&s4qno, &s1MXy)
+var mQ7iC = l(&sq5Tt, &sJmbz, &sSGsW, &swlBy)
+var mL2ke = l(&skFOj)
+var mXqTQ = l(&syRic, &sMZoV, &sC7af, &sLiJU, &sfXrJ)
+var mnheb = l(&soKgK)
+var mHKLI = l(&syAuj, &syp5l, &sEdip, &shvLc, &sUI4J)
+var mW9yQ = l(&s8vlP)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mZmNn = l(&sDkpY, &sa4t3, &sIhFI, &sE2EJ)
+var mIjKB = l(&s1Qmy)
 
-var hInstanceUserSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hYPVY = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 1, 0, 0, 9, 0, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 0,
 	0, 0, 0, 0, 3, 4, 2, 0,
 }}
-var hLicenseServerEndpoint = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hAbEM = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 2, 5, 0, 7, 0, 0, 0, 8, 6, 0, 0, 0, 3, 0, 0, 9, 0, 1, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 4,
 }}
-var hProductUserSummary = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hbKi1 = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	1, 9, 0, 4, 0, 7, 2, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 8, 3, 0, 10,
 }}
 
-var sAssociateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateUser, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateUser})
-var sCreateLicenseServerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLicenseServerEndpoint, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateLicenseServerEndpoint})
-var sDeleteLicenseServerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLicenseServerEndpoint, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLicenseServerEndpoint})
-var sDeregisterIdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterIdentityProvider, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterIdentityProvider})
-var sDisassociateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateUser, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateUser})
-var sListIdentityProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentityProviders, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListIdentityProviders})
-var sListInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstances, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListInstances})
-var sListLicenseServerEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLicenseServerEndpoints, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListLicenseServerEndpoints})
-var sListProductSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductSubscriptions, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListProductSubscriptions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListUserAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserAssociations, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListUserAssociations})
-var sRegisterIdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterIdentityProvider, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eRegisterIdentityProvider})
-var sStartProductSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartProductSubscription, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eStartProductSubscription})
-var sStopProductSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopProductSubscription, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eStopProductSubscription})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateIdentityProviderSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdentityProviderSettings, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIdentityProviderSettings})
-var s_LicenseManagerUserSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseManagerUserSubscriptions, Type: smithy.ShapeTypeService, Ext: &e_LicenseManagerUserSubscriptions})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sActiveDirectoryIdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveDirectoryIdentityProvider, Members: &mActiveDirectoryIdentityProvider, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryIdentityProvider})
-var sActiveDirectoryIdentityProvider_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_Directory, Type: smithy.ShapeTypeString, Ext: &eActiveDirectoryIdentityProvider_DirectoryId})
-var sActiveDirectoryIdentityProvider_ActiveDirectorySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveDirectorySettings", ID: &iActiveDirectorySettings, Members: &mActiveDirectorySettings, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryIdentityProvider_ActiveDirectorySettings})
-var sActiveDirectoryIdentityProvider_ActiveDirectoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveDirectoryType", ID: &i_ActiveDirectoryType, Type: smithy.ShapeTypeString, Ext: &eActiveDirectoryIdentityProvider_ActiveDirectoryType})
-var sActiveDirectoryIdentityProvider_IsSharedActiveDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsSharedActiveDirectory", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eActiveDirectoryIdentityProvider_IsSharedActiveDirectory})
-var sActiveDirectorySettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveDirectorySettings, Members: &mActiveDirectorySettings, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectorySettings})
-var sActiveDirectorySettings_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eActiveDirectorySettings_DomainName})
-var sActiveDirectorySettings_DomainIpv4List = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainIpv4List", ID: &i_IpV4List, Members: &m_IpV4List, Type: smithy.ShapeTypeList, Ext: &eActiveDirectorySettings_DomainIpv4List})
-var sActiveDirectorySettings_DomainIpv6List = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainIpv6List", ID: &i_IpV6List, Members: &m_IpV6List, Type: smithy.ShapeTypeList, Ext: &eActiveDirectorySettings_DomainIpv6List})
-var sActiveDirectorySettings_DomainCredentialsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainCredentialsProvider", ID: &iCredentialsProvider, Members: &mCredentialsProvider, Type: smithy.ShapeTypeUnion, Ext: &eActiveDirectorySettings_DomainCredentialsProvider})
-var sActiveDirectorySettings_DomainNetworkSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainNetworkSettings", ID: &iDomainNetworkSettings, Members: &mDomainNetworkSettings, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectorySettings_DomainNetworkSettings})
-var s_ActiveDirectoryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveDirectoryType, Type: smithy.ShapeTypeString, Ext: &e_ActiveDirectoryType})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_BoxInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &e_BoxInteger})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sCredentialsProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialsProvider, Members: &mCredentialsProvider, Type: smithy.ShapeTypeUnion, Ext: &eCredentialsProvider})
-var sCredentialsProvider_SecretsManagerCredentialsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerCredentialsProvider", ID: &iSecretsManagerCredentialsProvider, Members: &mSecretsManagerCredentialsProvider, Type: smithy.ShapeTypeStructure, Ext: &eCredentialsProvider_SecretsManagerCredentialsProvider})
-var s_Directory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Directory, Type: smithy.ShapeTypeString, Ext: &e_Directory})
-var sDomainNetworkSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainNetworkSettings, Members: &mDomainNetworkSettings, Type: smithy.ShapeTypeStructure, Ext: &eDomainNetworkSettings})
-var sDomainNetworkSettings_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eDomainNetworkSettings_Subnets})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_Attribute})
-var sFilter_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_Operation})
-var sFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_Value})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterList_member})
-var sIdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eIdentityProvider})
-var sIdentityProvider_ActiveDirectoryIdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveDirectoryIdentityProvider", ID: &iActiveDirectoryIdentityProvider, Members: &mActiveDirectoryIdentityProvider, Type: smithy.ShapeTypeStructure, Ext: &eIdentityProvider_ActiveDirectoryIdentityProvider})
-var sIdentityProviderSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityProviderSummary, Members: &mIdentityProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &eIdentityProviderSummary})
-var sIdentityProviderSummary_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eIdentityProviderSummary_IdentityProvider})
-var sIdentityProviderSummary_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eIdentityProviderSummary_Settings})
-var sIdentityProviderSummary_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderSummary_Product})
-var sIdentityProviderSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderSummary_Status})
-var sIdentityProviderSummary_IdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderSummary_IdentityProviderArn})
-var sIdentityProviderSummary_FailureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderSummary_FailureMessage})
-var sIdentityProviderSummary_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderSummary_OwnerAccountId})
-var s_IdentityProviderSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityProviderSummaryList, Members: &m_IdentityProviderSummaryList, Type: smithy.ShapeTypeList, Ext: &e_IdentityProviderSummaryList})
-var s_IdentityProviderSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdentityProviderSummary, Members: &mIdentityProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IdentityProviderSummaryList_member})
-var sInstanceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceSummary, Members: &mInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eInstanceSummary})
-var sInstanceSummary_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_InstanceId})
-var sInstanceSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_Status})
-var sInstanceSummary_Products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Products", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eInstanceSummary_Products})
-var sInstanceSummary_LastStatusCheckDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastStatusCheckDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_LastStatusCheckDate})
-var sInstanceSummary_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_StatusMessage})
-var sInstanceSummary_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_OwnerAccountId})
-var sInstanceSummary_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eInstanceSummary_IdentityProvider})
-var s_InstanceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceSummaryList, Members: &m_InstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_InstanceSummaryList})
-var s_InstanceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceSummary, Members: &mInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceSummaryList_member})
-var sInstanceUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceUserSummary, Members: &mInstanceUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eInstanceUserSummary})
-var sInstanceUserSummary_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_Username})
-var sInstanceUserSummary_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_InstanceId})
-var sInstanceUserSummary_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eInstanceUserSummary_IdentityProvider})
-var sInstanceUserSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_Status})
-var sInstanceUserSummary_InstanceUserArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceUserArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_InstanceUserArn})
-var sInstanceUserSummary_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_StatusMessage})
-var sInstanceUserSummary_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_Domain})
-var sInstanceUserSummary_AssociationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_AssociationDate})
-var sInstanceUserSummary_DisassociationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisassociationDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceUserSummary_DisassociationDate})
-var s_InstanceUserSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceUserSummaryList, Members: &m_InstanceUserSummaryList, Type: smithy.ShapeTypeList, Ext: &e_InstanceUserSummaryList})
-var s_InstanceUserSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceUserSummary, Members: &mInstanceUserSummary, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceUserSummaryList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_IpV4 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpV4, Type: smithy.ShapeTypeString, Ext: &e_IpV4})
-var s_IpV4List = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpV4List, Members: &m_IpV4List, Type: smithy.ShapeTypeList, Ext: &e_IpV4List})
-var s_IpV4List_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpV4, Type: smithy.ShapeTypeString, Ext: &e_IpV4List_member})
-var s_IpV6 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpV6, Type: smithy.ShapeTypeString, Ext: &e_IpV6})
-var s_IpV6List = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpV6List, Members: &m_IpV6List, Type: smithy.ShapeTypeList, Ext: &e_IpV6List})
-var s_IpV6List_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpV6, Type: smithy.ShapeTypeString, Ext: &e_IpV6List_member})
-var sLicenseServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicenseServer, Members: &mLicenseServer, Type: smithy.ShapeTypeStructure, Ext: &eLicenseServer})
-var sLicenseServer_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &i_LicenseServerEndpointProvisioningStatus, Type: smithy.ShapeTypeString, Ext: &eLicenseServer_ProvisioningStatus})
-var sLicenseServer_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &i_LicenseServerHealthStatus, Type: smithy.ShapeTypeString, Ext: &eLicenseServer_HealthStatus})
-var sLicenseServer_Ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4Address", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLicenseServer_Ipv4Address})
-var sLicenseServer_Ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Address", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLicenseServer_Ipv6Address})
-var sLicenseServerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicenseServerEndpoint, Members: &mLicenseServerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eLicenseServerEndpoint})
-var sLicenseServerEndpoint_IdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLicenseServerEndpoint_IdentityProviderArn})
-var sLicenseServerEndpoint_ServerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerType", ID: &i_ServerType, Type: smithy.ShapeTypeString, Ext: &eLicenseServerEndpoint_ServerType})
-var sLicenseServerEndpoint_ServerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerEndpoint", ID: &iServerEndpoint, Members: &mServerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eLicenseServerEndpoint_ServerEndpoint})
-var sLicenseServerEndpoint_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLicenseServerEndpoint_StatusMessage})
-var sLicenseServerEndpoint_LicenseServerEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpointId", ID: &i_LicenseServerEndpointId, Type: smithy.ShapeTypeString, Ext: &eLicenseServerEndpoint_LicenseServerEndpointId})
-var sLicenseServerEndpoint_LicenseServerEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpointArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eLicenseServerEndpoint_LicenseServerEndpointArn})
-var sLicenseServerEndpoint_LicenseServerEndpointProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpointProvisioningStatus", ID: &i_LicenseServerEndpointProvisioningStatus, Type: smithy.ShapeTypeString, Ext: &eLicenseServerEndpoint_LicenseServerEndpointProvisioningStatus})
-var sLicenseServerEndpoint_LicenseServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServers", ID: &i_LicenseServerList, Members: &m_LicenseServerList, Type: smithy.ShapeTypeList, Ext: &eLicenseServerEndpoint_LicenseServers})
-var sLicenseServerEndpoint_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLicenseServerEndpoint_CreationTime})
-var s_LicenseServerEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseServerEndpointId, Type: smithy.ShapeTypeString, Ext: &e_LicenseServerEndpointId})
-var s_LicenseServerEndpointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseServerEndpointList, Members: &m_LicenseServerEndpointList, Type: smithy.ShapeTypeList, Ext: &e_LicenseServerEndpointList})
-var s_LicenseServerEndpointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLicenseServerEndpoint, Members: &mLicenseServerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_LicenseServerEndpointList_member})
-var s_LicenseServerEndpointProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseServerEndpointProvisioningStatus, Type: smithy.ShapeTypeString, Ext: &e_LicenseServerEndpointProvisioningStatus})
-var s_LicenseServerHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseServerHealthStatus, Type: smithy.ShapeTypeString, Ext: &e_LicenseServerHealthStatus})
-var s_LicenseServerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseServerList, Members: &m_LicenseServerList, Type: smithy.ShapeTypeList, Ext: &e_LicenseServerList})
-var s_LicenseServerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLicenseServer, Members: &mLicenseServer, Type: smithy.ShapeTypeStructure, Ext: &e_LicenseServerList_member})
-var sLicenseServerSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicenseServerSettings, Members: &mLicenseServerSettings, Type: smithy.ShapeTypeStructure, Ext: &eLicenseServerSettings})
-var sLicenseServerSettings_ServerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerType", ID: &i_ServerType, Type: smithy.ShapeTypeString, Ext: &eLicenseServerSettings_ServerType})
-var sLicenseServerSettings_ServerSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSettings", ID: &iServerSettings, Members: &mServerSettings, Type: smithy.ShapeTypeUnion, Ext: &eLicenseServerSettings_ServerSettings})
-var sProductUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductUserSummary, Members: &mProductUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eProductUserSummary})
-var sProductUserSummary_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_Username})
-var sProductUserSummary_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_Product})
-var sProductUserSummary_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eProductUserSummary_IdentityProvider})
-var sProductUserSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_Status})
-var sProductUserSummary_ProductUserArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductUserArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_ProductUserArn})
-var sProductUserSummary_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_StatusMessage})
-var sProductUserSummary_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_Domain})
-var sProductUserSummary_SubscriptionStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionStartDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_SubscriptionStartDate})
-var sProductUserSummary_SubscriptionEndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionEndDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_SubscriptionEndDate})
-var sProductUserSummary_LicenseExpirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseExpirationDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProductUserSummary_LicenseExpirationDate})
-var s_ProductUserSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductUserSummaryList, Members: &m_ProductUserSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ProductUserSummaryList})
-var s_ProductUserSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProductUserSummary, Members: &mProductUserSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProductUserSummaryList_member})
-var sRdsSalSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsSalSettings, Members: &mRdsSalSettings, Type: smithy.ShapeTypeStructure, Ext: &eRdsSalSettings})
-var sRdsSalSettings_RdsSalCredentialsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RdsSalCredentialsProvider", ID: &iCredentialsProvider, Members: &mCredentialsProvider, Type: smithy.ShapeTypeUnion, Ext: &eRdsSalSettings_RdsSalCredentialsProvider})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sSecretsManagerCredentialsProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretsManagerCredentialsProvider, Members: &mSecretsManagerCredentialsProvider, Type: smithy.ShapeTypeStructure, Ext: &eSecretsManagerCredentialsProvider})
-var sSecretsManagerCredentialsProvider_SecretId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSecretsManagerCredentialsProvider_SecretId})
-var s_SecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroup})
-var sServerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerEndpoint, Members: &mServerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eServerEndpoint})
-var sServerEndpoint_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServerEndpoint_Endpoint})
-var sServerSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerSettings, Members: &mServerSettings, Type: smithy.ShapeTypeUnion, Ext: &eServerSettings})
-var sServerSettings_RdsSalSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RdsSalSettings", ID: &iRdsSalSettings, Members: &mRdsSalSettings, Type: smithy.ShapeTypeStructure, Ext: &eServerSettings_RdsSalSettings})
-var s_ServerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerType, Type: smithy.ShapeTypeString, Ext: &e_ServerType})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eSettings})
-var sSettings_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eSettings_Subnets})
-var sSettings_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupId", ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &eSettings_SecurityGroupId})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_Subnet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnet, Type: smithy.ShapeTypeString, Ext: &e_Subnet})
-var s_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &e_Subnets})
-var s_Subnets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Subnet, Type: smithy.ShapeTypeString, Ext: &e_Subnets_member})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t21, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Traits: &t21, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSettings, Members: &mUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSettings})
-var sUpdateSettings_AddSubnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddSubnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eUpdateSettings_AddSubnets})
-var sUpdateSettings_RemoveSubnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveSubnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eUpdateSettings_RemoveSubnets})
-var sUpdateSettings_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupId", ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &eUpdateSettings_SecurityGroupId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sAssociateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateUserRequest, Members: &mAssociateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateUserRequest})
-var sAssociateUserRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateUserRequest_Username})
-var sAssociateUserRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateUserRequest_InstanceId})
-var sAssociateUserRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eAssociateUserRequest_IdentityProvider})
-var sAssociateUserRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateUserRequest_Domain})
-var sAssociateUserRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eAssociateUserRequest_Tags})
-var sAssociateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateUserResponse, Members: &mAssociateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateUserResponse})
-var sAssociateUserResponse_InstanceUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceUserSummary", ID: &iInstanceUserSummary, Members: &mInstanceUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eAssociateUserResponse_InstanceUserSummary})
-var sCreateLicenseServerEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLicenseServerEndpointRequest, Members: &mCreateLicenseServerEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLicenseServerEndpointRequest})
-var sCreateLicenseServerEndpointRequest_IdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateLicenseServerEndpointRequest_IdentityProviderArn})
-var sCreateLicenseServerEndpointRequest_LicenseServerSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerSettings", ID: &iLicenseServerSettings, Members: &mLicenseServerSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateLicenseServerEndpointRequest_LicenseServerSettings})
-var sCreateLicenseServerEndpointRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eCreateLicenseServerEndpointRequest_Tags})
-var sCreateLicenseServerEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLicenseServerEndpointResponse, Members: &mCreateLicenseServerEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLicenseServerEndpointResponse})
-var sCreateLicenseServerEndpointResponse_IdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateLicenseServerEndpointResponse_IdentityProviderArn})
-var sCreateLicenseServerEndpointResponse_LicenseServerEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpointArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateLicenseServerEndpointResponse_LicenseServerEndpointArn})
-var sDeleteLicenseServerEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLicenseServerEndpointRequest, Members: &mDeleteLicenseServerEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLicenseServerEndpointRequest})
-var sDeleteLicenseServerEndpointRequest_LicenseServerEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpointArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteLicenseServerEndpointRequest_LicenseServerEndpointArn})
-var sDeleteLicenseServerEndpointRequest_ServerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerType", ID: &i_ServerType, Type: smithy.ShapeTypeString, Ext: &eDeleteLicenseServerEndpointRequest_ServerType})
-var sDeleteLicenseServerEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLicenseServerEndpointResponse, Members: &mDeleteLicenseServerEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLicenseServerEndpointResponse})
-var sDeleteLicenseServerEndpointResponse_LicenseServerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpoint", ID: &iLicenseServerEndpoint, Members: &mLicenseServerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLicenseServerEndpointResponse_LicenseServerEndpoint})
-var sDeregisterIdentityProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterIdentityProviderRequest, Members: &mDeregisterIdentityProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterIdentityProviderRequest})
-var sDeregisterIdentityProviderRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eDeregisterIdentityProviderRequest_IdentityProvider})
-var sDeregisterIdentityProviderRequest_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeregisterIdentityProviderRequest_Product})
-var sDeregisterIdentityProviderRequest_IdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeregisterIdentityProviderRequest_IdentityProviderArn})
-var sDeregisterIdentityProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterIdentityProviderResponse, Members: &mDeregisterIdentityProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterIdentityProviderResponse})
-var sDeregisterIdentityProviderResponse_IdentityProviderSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderSummary", ID: &iIdentityProviderSummary, Members: &mIdentityProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterIdentityProviderResponse_IdentityProviderSummary})
-var sDisassociateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateUserRequest, Members: &mDisassociateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateUserRequest})
-var sDisassociateUserRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDisassociateUserRequest_Username})
-var sDisassociateUserRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDisassociateUserRequest_InstanceId})
-var sDisassociateUserRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eDisassociateUserRequest_IdentityProvider})
-var sDisassociateUserRequest_InstanceUserArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceUserArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDisassociateUserRequest_InstanceUserArn})
-var sDisassociateUserRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDisassociateUserRequest_Domain})
-var sDisassociateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateUserResponse, Members: &mDisassociateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateUserResponse})
-var sDisassociateUserResponse_InstanceUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceUserSummary", ID: &iInstanceUserSummary, Members: &mInstanceUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateUserResponse_InstanceUserSummary})
-var sListIdentityProvidersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentityProvidersRequest, Members: &mListIdentityProvidersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIdentityProvidersRequest})
-var sListIdentityProvidersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListIdentityProvidersRequest_MaxResults})
-var sListIdentityProvidersRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListIdentityProvidersRequest_Filters})
-var sListIdentityProvidersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIdentityProvidersRequest_NextToken})
-var sListIdentityProvidersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentityProvidersResponse, Members: &mListIdentityProvidersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIdentityProvidersResponse})
-var sListIdentityProvidersResponse_IdentityProviderSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderSummaries", ID: &i_IdentityProviderSummaryList, Members: &m_IdentityProviderSummaryList, Type: smithy.ShapeTypeList, Ext: &eListIdentityProvidersResponse_IdentityProviderSummaries})
-var sListIdentityProvidersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIdentityProvidersResponse_NextToken})
-var sListInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesRequest, Members: &mListInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesRequest})
-var sListInstancesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListInstancesRequest_MaxResults})
-var sListInstancesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInstancesRequest_NextToken})
-var sListInstancesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListInstancesRequest_Filters})
-var sListInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesResponse, Members: &mListInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesResponse})
-var sListInstancesResponse_InstanceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceSummaries", ID: &i_InstanceSummaryList, Members: &m_InstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListInstancesResponse_InstanceSummaries})
-var sListInstancesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInstancesResponse_NextToken})
-var sListLicenseServerEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLicenseServerEndpointsRequest, Members: &mListLicenseServerEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLicenseServerEndpointsRequest})
-var sListLicenseServerEndpointsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListLicenseServerEndpointsRequest_MaxResults})
-var sListLicenseServerEndpointsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListLicenseServerEndpointsRequest_Filters})
-var sListLicenseServerEndpointsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLicenseServerEndpointsRequest_NextToken})
-var sListLicenseServerEndpointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLicenseServerEndpointsResponse, Members: &mListLicenseServerEndpointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLicenseServerEndpointsResponse})
-var sListLicenseServerEndpointsResponse_LicenseServerEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseServerEndpoints", ID: &i_LicenseServerEndpointList, Members: &m_LicenseServerEndpointList, Type: smithy.ShapeTypeList, Ext: &eListLicenseServerEndpointsResponse_LicenseServerEndpoints})
-var sListLicenseServerEndpointsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLicenseServerEndpointsResponse_NextToken})
-var sListProductSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductSubscriptionsRequest, Members: &mListProductSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProductSubscriptionsRequest})
-var sListProductSubscriptionsRequest_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListProductSubscriptionsRequest_Product})
-var sListProductSubscriptionsRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eListProductSubscriptionsRequest_IdentityProvider})
-var sListProductSubscriptionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListProductSubscriptionsRequest_MaxResults})
-var sListProductSubscriptionsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListProductSubscriptionsRequest_Filters})
-var sListProductSubscriptionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListProductSubscriptionsRequest_NextToken})
-var sListProductSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductSubscriptionsResponse, Members: &mListProductSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProductSubscriptionsResponse})
-var sListProductSubscriptionsResponse_ProductUserSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductUserSummaries", ID: &i_ProductUserSummaryList, Members: &m_ProductUserSummaryList, Type: smithy.ShapeTypeList, Ext: &eListProductSubscriptionsResponse_ProductUserSummaries})
-var sListProductSubscriptionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListProductSubscriptionsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sListUserAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserAssociationsRequest, Members: &mListUserAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListUserAssociationsRequest})
-var sListUserAssociationsRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListUserAssociationsRequest_InstanceId})
-var sListUserAssociationsRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eListUserAssociationsRequest_IdentityProvider})
-var sListUserAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListUserAssociationsRequest_MaxResults})
-var sListUserAssociationsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListUserAssociationsRequest_Filters})
-var sListUserAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListUserAssociationsRequest_NextToken})
-var sListUserAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserAssociationsResponse, Members: &mListUserAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListUserAssociationsResponse})
-var sListUserAssociationsResponse_InstanceUserSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceUserSummaries", ID: &i_InstanceUserSummaryList, Members: &m_InstanceUserSummaryList, Type: smithy.ShapeTypeList, Ext: &eListUserAssociationsResponse_InstanceUserSummaries})
-var sListUserAssociationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListUserAssociationsResponse_NextToken})
-var sRegisterIdentityProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterIdentityProviderRequest, Members: &mRegisterIdentityProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterIdentityProviderRequest})
-var sRegisterIdentityProviderRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eRegisterIdentityProviderRequest_IdentityProvider})
-var sRegisterIdentityProviderRequest_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterIdentityProviderRequest_Product})
-var sRegisterIdentityProviderRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eRegisterIdentityProviderRequest_Settings})
-var sRegisterIdentityProviderRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eRegisterIdentityProviderRequest_Tags})
-var sRegisterIdentityProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterIdentityProviderResponse, Members: &mRegisterIdentityProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterIdentityProviderResponse})
-var sRegisterIdentityProviderResponse_IdentityProviderSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderSummary", ID: &iIdentityProviderSummary, Members: &mIdentityProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &eRegisterIdentityProviderResponse_IdentityProviderSummary})
-var sStartProductSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartProductSubscriptionRequest, Members: &mStartProductSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartProductSubscriptionRequest})
-var sStartProductSubscriptionRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartProductSubscriptionRequest_Username})
-var sStartProductSubscriptionRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eStartProductSubscriptionRequest_IdentityProvider})
-var sStartProductSubscriptionRequest_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartProductSubscriptionRequest_Product})
-var sStartProductSubscriptionRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartProductSubscriptionRequest_Domain})
-var sStartProductSubscriptionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eStartProductSubscriptionRequest_Tags})
-var sStartProductSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartProductSubscriptionResponse, Members: &mStartProductSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartProductSubscriptionResponse})
-var sStartProductSubscriptionResponse_ProductUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductUserSummary", ID: &iProductUserSummary, Members: &mProductUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eStartProductSubscriptionResponse_ProductUserSummary})
-var sStopProductSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopProductSubscriptionRequest, Members: &mStopProductSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopProductSubscriptionRequest})
-var sStopProductSubscriptionRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStopProductSubscriptionRequest_Username})
-var sStopProductSubscriptionRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eStopProductSubscriptionRequest_IdentityProvider})
-var sStopProductSubscriptionRequest_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStopProductSubscriptionRequest_Product})
-var sStopProductSubscriptionRequest_ProductUserArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductUserArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStopProductSubscriptionRequest_ProductUserArn})
-var sStopProductSubscriptionRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStopProductSubscriptionRequest_Domain})
-var sStopProductSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopProductSubscriptionResponse, Members: &mStopProductSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopProductSubscriptionResponse})
-var sStopProductSubscriptionResponse_ProductUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductUserSummary", ID: &iProductUserSummary, Members: &mProductUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eStopProductSubscriptionResponse_ProductUserSummary})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t24, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateIdentityProviderSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdentityProviderSettingsRequest, Members: &mUpdateIdentityProviderSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdentityProviderSettingsRequest})
-var sUpdateIdentityProviderSettingsRequest_IdentityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProvider", ID: &iIdentityProvider, Members: &mIdentityProvider, Type: smithy.ShapeTypeUnion, Ext: &eUpdateIdentityProviderSettingsRequest_IdentityProvider})
-var sUpdateIdentityProviderSettingsRequest_Product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Product", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateIdentityProviderSettingsRequest_Product})
-var sUpdateIdentityProviderSettingsRequest_IdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdentityProviderSettingsRequest_IdentityProviderArn})
-var sUpdateIdentityProviderSettingsRequest_UpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSettings", ID: &iUpdateSettings, Members: &mUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdentityProviderSettingsRequest_UpdateSettings})
-var sUpdateIdentityProviderSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdentityProviderSettingsResponse, Members: &mUpdateIdentityProviderSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdentityProviderSettingsResponse})
-var sUpdateIdentityProviderSettingsResponse_IdentityProviderSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderSummary", ID: &iIdentityProviderSummary, Members: &mIdentityProviderSummary, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdentityProviderSettingsResponse_IdentityProviderSummary})
-
-var AssociateUser = &sAssociateUser
-
-var CreateLicenseServerEndpoint = &sCreateLicenseServerEndpoint
-
-var DeleteLicenseServerEndpoint = &sDeleteLicenseServerEndpoint
-
-var DeregisterIdentityProvider = &sDeregisterIdentityProvider
-
-var DisassociateUser = &sDisassociateUser
-
-var ListIdentityProviders = &sListIdentityProviders
-
-var ListInstances = &sListInstances
-
-var ListLicenseServerEndpoints = &sListLicenseServerEndpoints
-
-var ListProductSubscriptions = &sListProductSubscriptions
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListUserAssociations = &sListUserAssociations
-
-var RegisterIdentityProvider = &sRegisterIdentityProvider
-
-var StartProductSubscription = &sStartProductSubscription
-
-var StopProductSubscription = &sStopProductSubscription
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateIdentityProviderSettings = &sUpdateIdentityProviderSettings
-
-var _LicenseManagerUserSubscriptions = &s_LicenseManagerUserSubscriptions
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var ActiveDirectoryIdentityProvider = &sActiveDirectoryIdentityProvider
-var ActiveDirectoryIdentityProvider_DirectoryId = &sActiveDirectoryIdentityProvider_DirectoryId
-var ActiveDirectoryIdentityProvider_ActiveDirectorySettings = &sActiveDirectoryIdentityProvider_ActiveDirectorySettings
-var ActiveDirectoryIdentityProvider_ActiveDirectoryType = &sActiveDirectoryIdentityProvider_ActiveDirectoryType
-var ActiveDirectoryIdentityProvider_IsSharedActiveDirectory = &sActiveDirectoryIdentityProvider_IsSharedActiveDirectory
-
-var ActiveDirectorySettings = &sActiveDirectorySettings
-var ActiveDirectorySettings_DomainName = &sActiveDirectorySettings_DomainName
-var ActiveDirectorySettings_DomainIpv4List = &sActiveDirectorySettings_DomainIpv4List
-var ActiveDirectorySettings_DomainIpv6List = &sActiveDirectorySettings_DomainIpv6List
-var ActiveDirectorySettings_DomainCredentialsProvider = &sActiveDirectorySettings_DomainCredentialsProvider
-var ActiveDirectorySettings_DomainNetworkSettings = &sActiveDirectorySettings_DomainNetworkSettings
-
-var _ActiveDirectoryType = &s_ActiveDirectoryType
-
-var _Arn = &s_Arn
-
-var _BoxInteger = &s_BoxInteger
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var CredentialsProvider = &sCredentialsProvider
-var CredentialsProvider_SecretsManagerCredentialsProvider = &sCredentialsProvider_SecretsManagerCredentialsProvider
-
-var _Directory = &s_Directory
-
-var DomainNetworkSettings = &sDomainNetworkSettings
-var DomainNetworkSettings_Subnets = &sDomainNetworkSettings_Subnets
-
-var Filter = &sFilter
-var Filter_Attribute = &sFilter_Attribute
-var Filter_Operation = &sFilter_Operation
-var Filter_Value = &sFilter_Value
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var IdentityProvider = &sIdentityProvider
-var IdentityProvider_ActiveDirectoryIdentityProvider = &sIdentityProvider_ActiveDirectoryIdentityProvider
-
-var IdentityProviderSummary = &sIdentityProviderSummary
-var IdentityProviderSummary_IdentityProvider = &sIdentityProviderSummary_IdentityProvider
-var IdentityProviderSummary_Settings = &sIdentityProviderSummary_Settings
-var IdentityProviderSummary_Product = &sIdentityProviderSummary_Product
-var IdentityProviderSummary_Status = &sIdentityProviderSummary_Status
-var IdentityProviderSummary_IdentityProviderArn = &sIdentityProviderSummary_IdentityProviderArn
-var IdentityProviderSummary_FailureMessage = &sIdentityProviderSummary_FailureMessage
-var IdentityProviderSummary_OwnerAccountId = &sIdentityProviderSummary_OwnerAccountId
-
-var _IdentityProviderSummaryList = &s_IdentityProviderSummaryList
-var _IdentityProviderSummaryList_member = &s_IdentityProviderSummaryList_member
-
-var InstanceSummary = &sInstanceSummary
-var InstanceSummary_InstanceId = &sInstanceSummary_InstanceId
-var InstanceSummary_Status = &sInstanceSummary_Status
-var InstanceSummary_Products = &sInstanceSummary_Products
-var InstanceSummary_LastStatusCheckDate = &sInstanceSummary_LastStatusCheckDate
-var InstanceSummary_StatusMessage = &sInstanceSummary_StatusMessage
-var InstanceSummary_OwnerAccountId = &sInstanceSummary_OwnerAccountId
-var InstanceSummary_IdentityProvider = &sInstanceSummary_IdentityProvider
-
-var _InstanceSummaryList = &s_InstanceSummaryList
-var _InstanceSummaryList_member = &s_InstanceSummaryList_member
-
-var InstanceUserSummary = &sInstanceUserSummary
-var InstanceUserSummary_Username = &sInstanceUserSummary_Username
-var InstanceUserSummary_InstanceId = &sInstanceUserSummary_InstanceId
-var InstanceUserSummary_IdentityProvider = &sInstanceUserSummary_IdentityProvider
-var InstanceUserSummary_Status = &sInstanceUserSummary_Status
-var InstanceUserSummary_InstanceUserArn = &sInstanceUserSummary_InstanceUserArn
-var InstanceUserSummary_StatusMessage = &sInstanceUserSummary_StatusMessage
-var InstanceUserSummary_Domain = &sInstanceUserSummary_Domain
-var InstanceUserSummary_AssociationDate = &sInstanceUserSummary_AssociationDate
-var InstanceUserSummary_DisassociationDate = &sInstanceUserSummary_DisassociationDate
-
-var _InstanceUserSummaryList = &s_InstanceUserSummaryList
-var _InstanceUserSummaryList_member = &s_InstanceUserSummaryList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _IpV4 = &s_IpV4
-
-var _IpV4List = &s_IpV4List
-var _IpV4List_member = &s_IpV4List_member
-
-var _IpV6 = &s_IpV6
-
-var _IpV6List = &s_IpV6List
-var _IpV6List_member = &s_IpV6List_member
-
-var LicenseServer = &sLicenseServer
-var LicenseServer_ProvisioningStatus = &sLicenseServer_ProvisioningStatus
-var LicenseServer_HealthStatus = &sLicenseServer_HealthStatus
-var LicenseServer_Ipv4Address = &sLicenseServer_Ipv4Address
-var LicenseServer_Ipv6Address = &sLicenseServer_Ipv6Address
-
-var LicenseServerEndpoint = &sLicenseServerEndpoint
-var LicenseServerEndpoint_IdentityProviderArn = &sLicenseServerEndpoint_IdentityProviderArn
-var LicenseServerEndpoint_ServerType = &sLicenseServerEndpoint_ServerType
-var LicenseServerEndpoint_ServerEndpoint = &sLicenseServerEndpoint_ServerEndpoint
-var LicenseServerEndpoint_StatusMessage = &sLicenseServerEndpoint_StatusMessage
-var LicenseServerEndpoint_LicenseServerEndpointId = &sLicenseServerEndpoint_LicenseServerEndpointId
-var LicenseServerEndpoint_LicenseServerEndpointArn = &sLicenseServerEndpoint_LicenseServerEndpointArn
-var LicenseServerEndpoint_LicenseServerEndpointProvisioningStatus = &sLicenseServerEndpoint_LicenseServerEndpointProvisioningStatus
-var LicenseServerEndpoint_LicenseServers = &sLicenseServerEndpoint_LicenseServers
-var LicenseServerEndpoint_CreationTime = &sLicenseServerEndpoint_CreationTime
-
-var _LicenseServerEndpointId = &s_LicenseServerEndpointId
-
-var _LicenseServerEndpointList = &s_LicenseServerEndpointList
-var _LicenseServerEndpointList_member = &s_LicenseServerEndpointList_member
-
-var _LicenseServerEndpointProvisioningStatus = &s_LicenseServerEndpointProvisioningStatus
-
-var _LicenseServerHealthStatus = &s_LicenseServerHealthStatus
-
-var _LicenseServerList = &s_LicenseServerList
-var _LicenseServerList_member = &s_LicenseServerList_member
-
-var LicenseServerSettings = &sLicenseServerSettings
-var LicenseServerSettings_ServerType = &sLicenseServerSettings_ServerType
-var LicenseServerSettings_ServerSettings = &sLicenseServerSettings_ServerSettings
-
-var ProductUserSummary = &sProductUserSummary
-var ProductUserSummary_Username = &sProductUserSummary_Username
-var ProductUserSummary_Product = &sProductUserSummary_Product
-var ProductUserSummary_IdentityProvider = &sProductUserSummary_IdentityProvider
-var ProductUserSummary_Status = &sProductUserSummary_Status
-var ProductUserSummary_ProductUserArn = &sProductUserSummary_ProductUserArn
-var ProductUserSummary_StatusMessage = &sProductUserSummary_StatusMessage
-var ProductUserSummary_Domain = &sProductUserSummary_Domain
-var ProductUserSummary_SubscriptionStartDate = &sProductUserSummary_SubscriptionStartDate
-var ProductUserSummary_SubscriptionEndDate = &sProductUserSummary_SubscriptionEndDate
-var ProductUserSummary_LicenseExpirationDate = &sProductUserSummary_LicenseExpirationDate
-
-var _ProductUserSummaryList = &s_ProductUserSummaryList
-var _ProductUserSummaryList_member = &s_ProductUserSummaryList_member
-
-var RdsSalSettings = &sRdsSalSettings
-var RdsSalSettings_RdsSalCredentialsProvider = &sRdsSalSettings_RdsSalCredentialsProvider
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var SecretsManagerCredentialsProvider = &sSecretsManagerCredentialsProvider
-var SecretsManagerCredentialsProvider_SecretId = &sSecretsManagerCredentialsProvider_SecretId
-
-var _SecurityGroup = &s_SecurityGroup
-
-var ServerEndpoint = &sServerEndpoint
-var ServerEndpoint_Endpoint = &sServerEndpoint_Endpoint
-
-var ServerSettings = &sServerSettings
-var ServerSettings_RdsSalSettings = &sServerSettings_RdsSalSettings
-
-var _ServerType = &s_ServerType
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Settings = &sSettings
-var Settings_Subnets = &sSettings_Subnets
-var Settings_SecurityGroupId = &sSettings_SecurityGroupId
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _Subnet = &s_Subnet
-
-var _Subnets = &s_Subnets
-var _Subnets_member = &s_Subnets_member
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var UpdateSettings = &sUpdateSettings
-var UpdateSettings_AddSubnets = &sUpdateSettings_AddSubnets
-var UpdateSettings_RemoveSubnets = &sUpdateSettings_RemoveSubnets
-var UpdateSettings_SecurityGroupId = &sUpdateSettings_SecurityGroupId
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var AssociateUserRequest = &sAssociateUserRequest
-var AssociateUserRequest_Username = &sAssociateUserRequest_Username
-var AssociateUserRequest_InstanceId = &sAssociateUserRequest_InstanceId
-var AssociateUserRequest_IdentityProvider = &sAssociateUserRequest_IdentityProvider
-var AssociateUserRequest_Domain = &sAssociateUserRequest_Domain
-var AssociateUserRequest_Tags = &sAssociateUserRequest_Tags
-
-var AssociateUserResponse = &sAssociateUserResponse
-var AssociateUserResponse_InstanceUserSummary = &sAssociateUserResponse_InstanceUserSummary
-
-var CreateLicenseServerEndpointRequest = &sCreateLicenseServerEndpointRequest
-var CreateLicenseServerEndpointRequest_IdentityProviderArn = &sCreateLicenseServerEndpointRequest_IdentityProviderArn
-var CreateLicenseServerEndpointRequest_LicenseServerSettings = &sCreateLicenseServerEndpointRequest_LicenseServerSettings
-var CreateLicenseServerEndpointRequest_Tags = &sCreateLicenseServerEndpointRequest_Tags
-
-var CreateLicenseServerEndpointResponse = &sCreateLicenseServerEndpointResponse
-var CreateLicenseServerEndpointResponse_IdentityProviderArn = &sCreateLicenseServerEndpointResponse_IdentityProviderArn
-var CreateLicenseServerEndpointResponse_LicenseServerEndpointArn = &sCreateLicenseServerEndpointResponse_LicenseServerEndpointArn
-
-var DeleteLicenseServerEndpointRequest = &sDeleteLicenseServerEndpointRequest
-var DeleteLicenseServerEndpointRequest_LicenseServerEndpointArn = &sDeleteLicenseServerEndpointRequest_LicenseServerEndpointArn
-var DeleteLicenseServerEndpointRequest_ServerType = &sDeleteLicenseServerEndpointRequest_ServerType
-
-var DeleteLicenseServerEndpointResponse = &sDeleteLicenseServerEndpointResponse
-var DeleteLicenseServerEndpointResponse_LicenseServerEndpoint = &sDeleteLicenseServerEndpointResponse_LicenseServerEndpoint
-
-var DeregisterIdentityProviderRequest = &sDeregisterIdentityProviderRequest
-var DeregisterIdentityProviderRequest_IdentityProvider = &sDeregisterIdentityProviderRequest_IdentityProvider
-var DeregisterIdentityProviderRequest_Product = &sDeregisterIdentityProviderRequest_Product
-var DeregisterIdentityProviderRequest_IdentityProviderArn = &sDeregisterIdentityProviderRequest_IdentityProviderArn
-
-var DeregisterIdentityProviderResponse = &sDeregisterIdentityProviderResponse
-var DeregisterIdentityProviderResponse_IdentityProviderSummary = &sDeregisterIdentityProviderResponse_IdentityProviderSummary
-
-var DisassociateUserRequest = &sDisassociateUserRequest
-var DisassociateUserRequest_Username = &sDisassociateUserRequest_Username
-var DisassociateUserRequest_InstanceId = &sDisassociateUserRequest_InstanceId
-var DisassociateUserRequest_IdentityProvider = &sDisassociateUserRequest_IdentityProvider
-var DisassociateUserRequest_InstanceUserArn = &sDisassociateUserRequest_InstanceUserArn
-var DisassociateUserRequest_Domain = &sDisassociateUserRequest_Domain
-
-var DisassociateUserResponse = &sDisassociateUserResponse
-var DisassociateUserResponse_InstanceUserSummary = &sDisassociateUserResponse_InstanceUserSummary
-
-var ListIdentityProvidersRequest = &sListIdentityProvidersRequest
-var ListIdentityProvidersRequest_MaxResults = &sListIdentityProvidersRequest_MaxResults
-var ListIdentityProvidersRequest_Filters = &sListIdentityProvidersRequest_Filters
-var ListIdentityProvidersRequest_NextToken = &sListIdentityProvidersRequest_NextToken
-
-var ListIdentityProvidersResponse = &sListIdentityProvidersResponse
-var ListIdentityProvidersResponse_IdentityProviderSummaries = &sListIdentityProvidersResponse_IdentityProviderSummaries
-var ListIdentityProvidersResponse_NextToken = &sListIdentityProvidersResponse_NextToken
-
-var ListInstancesRequest = &sListInstancesRequest
-var ListInstancesRequest_MaxResults = &sListInstancesRequest_MaxResults
-var ListInstancesRequest_NextToken = &sListInstancesRequest_NextToken
-var ListInstancesRequest_Filters = &sListInstancesRequest_Filters
-
-var ListInstancesResponse = &sListInstancesResponse
-var ListInstancesResponse_InstanceSummaries = &sListInstancesResponse_InstanceSummaries
-var ListInstancesResponse_NextToken = &sListInstancesResponse_NextToken
-
-var ListLicenseServerEndpointsRequest = &sListLicenseServerEndpointsRequest
-var ListLicenseServerEndpointsRequest_MaxResults = &sListLicenseServerEndpointsRequest_MaxResults
-var ListLicenseServerEndpointsRequest_Filters = &sListLicenseServerEndpointsRequest_Filters
-var ListLicenseServerEndpointsRequest_NextToken = &sListLicenseServerEndpointsRequest_NextToken
-
-var ListLicenseServerEndpointsResponse = &sListLicenseServerEndpointsResponse
-var ListLicenseServerEndpointsResponse_LicenseServerEndpoints = &sListLicenseServerEndpointsResponse_LicenseServerEndpoints
-var ListLicenseServerEndpointsResponse_NextToken = &sListLicenseServerEndpointsResponse_NextToken
-
-var ListProductSubscriptionsRequest = &sListProductSubscriptionsRequest
-var ListProductSubscriptionsRequest_Product = &sListProductSubscriptionsRequest_Product
-var ListProductSubscriptionsRequest_IdentityProvider = &sListProductSubscriptionsRequest_IdentityProvider
-var ListProductSubscriptionsRequest_MaxResults = &sListProductSubscriptionsRequest_MaxResults
-var ListProductSubscriptionsRequest_Filters = &sListProductSubscriptionsRequest_Filters
-var ListProductSubscriptionsRequest_NextToken = &sListProductSubscriptionsRequest_NextToken
-
-var ListProductSubscriptionsResponse = &sListProductSubscriptionsResponse
-var ListProductSubscriptionsResponse_ProductUserSummaries = &sListProductSubscriptionsResponse_ProductUserSummaries
-var ListProductSubscriptionsResponse_NextToken = &sListProductSubscriptionsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListUserAssociationsRequest = &sListUserAssociationsRequest
-var ListUserAssociationsRequest_InstanceId = &sListUserAssociationsRequest_InstanceId
-var ListUserAssociationsRequest_IdentityProvider = &sListUserAssociationsRequest_IdentityProvider
-var ListUserAssociationsRequest_MaxResults = &sListUserAssociationsRequest_MaxResults
-var ListUserAssociationsRequest_Filters = &sListUserAssociationsRequest_Filters
-var ListUserAssociationsRequest_NextToken = &sListUserAssociationsRequest_NextToken
-
-var ListUserAssociationsResponse = &sListUserAssociationsResponse
-var ListUserAssociationsResponse_InstanceUserSummaries = &sListUserAssociationsResponse_InstanceUserSummaries
-var ListUserAssociationsResponse_NextToken = &sListUserAssociationsResponse_NextToken
-
-var RegisterIdentityProviderRequest = &sRegisterIdentityProviderRequest
-var RegisterIdentityProviderRequest_IdentityProvider = &sRegisterIdentityProviderRequest_IdentityProvider
-var RegisterIdentityProviderRequest_Product = &sRegisterIdentityProviderRequest_Product
-var RegisterIdentityProviderRequest_Settings = &sRegisterIdentityProviderRequest_Settings
-var RegisterIdentityProviderRequest_Tags = &sRegisterIdentityProviderRequest_Tags
-
-var RegisterIdentityProviderResponse = &sRegisterIdentityProviderResponse
-var RegisterIdentityProviderResponse_IdentityProviderSummary = &sRegisterIdentityProviderResponse_IdentityProviderSummary
-
-var StartProductSubscriptionRequest = &sStartProductSubscriptionRequest
-var StartProductSubscriptionRequest_Username = &sStartProductSubscriptionRequest_Username
-var StartProductSubscriptionRequest_IdentityProvider = &sStartProductSubscriptionRequest_IdentityProvider
-var StartProductSubscriptionRequest_Product = &sStartProductSubscriptionRequest_Product
-var StartProductSubscriptionRequest_Domain = &sStartProductSubscriptionRequest_Domain
-var StartProductSubscriptionRequest_Tags = &sStartProductSubscriptionRequest_Tags
-
-var StartProductSubscriptionResponse = &sStartProductSubscriptionResponse
-var StartProductSubscriptionResponse_ProductUserSummary = &sStartProductSubscriptionResponse_ProductUserSummary
-
-var StopProductSubscriptionRequest = &sStopProductSubscriptionRequest
-var StopProductSubscriptionRequest_Username = &sStopProductSubscriptionRequest_Username
-var StopProductSubscriptionRequest_IdentityProvider = &sStopProductSubscriptionRequest_IdentityProvider
-var StopProductSubscriptionRequest_Product = &sStopProductSubscriptionRequest_Product
-var StopProductSubscriptionRequest_ProductUserArn = &sStopProductSubscriptionRequest_ProductUserArn
-var StopProductSubscriptionRequest_Domain = &sStopProductSubscriptionRequest_Domain
-
-var StopProductSubscriptionResponse = &sStopProductSubscriptionResponse
-var StopProductSubscriptionResponse_ProductUserSummary = &sStopProductSubscriptionResponse_ProductUserSummary
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateIdentityProviderSettingsRequest = &sUpdateIdentityProviderSettingsRequest
-var UpdateIdentityProviderSettingsRequest_IdentityProvider = &sUpdateIdentityProviderSettingsRequest_IdentityProvider
-var UpdateIdentityProviderSettingsRequest_Product = &sUpdateIdentityProviderSettingsRequest_Product
-var UpdateIdentityProviderSettingsRequest_IdentityProviderArn = &sUpdateIdentityProviderSettingsRequest_IdentityProviderArn
-var UpdateIdentityProviderSettingsRequest_UpdateSettings = &sUpdateIdentityProviderSettingsRequest_UpdateSettings
-
-var UpdateIdentityProviderSettingsResponse = &sUpdateIdentityProviderSettingsResponse
-var UpdateIdentityProviderSettingsResponse_IdentityProviderSummary = &sUpdateIdentityProviderSettingsResponse_IdentityProviderSummary
-
-var LicenseManagerUserSubscriptions = &smithy.ServiceSchema{Schema: &s_LicenseManagerUserSubscriptions, Version: "2018-05-10"}
+var sgnKt = s(&ignKt, nil, &t1, kO, &egnKt)
+var sDXAa = s(&iDXAa, nil, &t2, kO, &eDXAa)
+var s3zFv = s(&i3zFv, nil, &t3, kO, &e3zFv)
+var spU4V = s(&ipU4V, nil, &t4, kO, &epU4V)
+var sMeXz = s(&iMeXz, nil, &t5, kO, &eMeXz)
+var sHsCh = s(&iHsCh, nil, &t6, kO, &eHsCh)
+var sqE7M = s(&iqE7M, nil, &t7, kO, &eqE7M)
+var s7sWy = s(&i7sWy, nil, &t8, kO, &e7sWy)
+var s1rub = s(&i1rub, nil, &t9, kO, &e1rub)
+var sM9Sf = s(&iM9Sf, nil, &t10, kO, &eM9Sf)
+var sSWOL = s(&iSWOL, nil, &t11, kO, &eSWOL)
+var spIMH = s(&ipIMH, nil, &t12, kO, &epIMH)
+var s4xR2 = s(&i4xR2, nil, &t13, kO, &e4xR2)
+var sBt9L = s(&iBt9L, nil, &t14, kO, &eBt9L)
+var sTF9d = s(&iTF9d, nil, &t15, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t16, kO, &edZFM)
+var sOiw5 = s(&iOiw5, nil, &t17, kO, &eOiw5)
+var sZwML = s(&iZwML, nil, nil, kV, &eZwML)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sRUzp = s(&iRUzp, &mRUzp, nil, kT, &eRUzp)
+var siGVs = f("DirectoryId", &iFcQb, nil, nil, ks, &eiGVs)
+var suHHq = f("ActiveDirectorySettings", &iGPBC, &mGPBC, nil, kT, &euHHq)
+var sgZh6 = f("ActiveDirectoryType", &iaAP3, nil, nil, ks, &egZh6)
+var sSKQK = f("IsSharedActiveDirectory", &pBoolean, nil, nil, kz, &eSKQK)
+var sGPBC = s(&iGPBC, &mGPBC, nil, kT, &eGPBC)
+var s03Is = f("DomainName", &pString, nil, nil, ks, &e03Is)
+var sgjfy = f("DomainIpv4List", &iGb9x, &mGb9x, nil, kL, &egjfy)
+var sNnYU = f("DomainIpv6List", &ioXU1, &moXU1, nil, kL, &eNnYU)
+var syyC7 = f("DomainCredentialsProvider", &il3Ft, &ml3Ft, nil, kU, &eyyC7)
+var sMOGA = f("DomainNetworkSettings", &iVvvR, &mVvvR, nil, kT, &eMOGA)
+var saAP3 = s(&iaAP3, nil, nil, ks, &eaAP3)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sdHqx = s(&idHqx, nil, nil, ki, &edHqx)
+var srXRE = s(&irXRE, &mrXRE, &t19, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sl3Ft = s(&il3Ft, &ml3Ft, nil, kU, &el3Ft)
+var siEWw = f("SecretsManagerCredentialsProvider", &iIMj0, &mIMj0, nil, kT, &eiEWw)
+var sFcQb = s(&iFcQb, nil, nil, ks, &eFcQb)
+var sVvvR = s(&iVvvR, &mVvvR, nil, kT, &eVvvR)
+var sbXN7 = f("Subnets", &iqL0A, &mqL0A, nil, kL, &ebXN7)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s0jY4 = f("Attribute", &pString, nil, nil, ks, &e0jY4)
+var scIuC = f("Operation", &pString, nil, nil, ks, &ecIuC)
+var stTb4 = f("Value", &pString, nil, nil, ks, &etTb4)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sSrvF = s(&iSrvF, &mSrvF, nil, kU, &eSrvF)
+var sheF3 = f("ActiveDirectoryIdentityProvider", &iRUzp, &mRUzp, nil, kT, &eheF3)
+var sUuUZ = s(&iUuUZ, &mUuUZ, nil, kT, &eUuUZ)
+var sR8qZ = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eR8qZ)
+var soA5w = f("Settings", &i6Xw3, &m6Xw3, nil, kT, &eoA5w)
+var sN9ED = f("Product", &pString, nil, nil, ks, &eN9ED)
+var s6wSc = f("Status", &pString, nil, nil, ks, &e6wSc)
+var s7vL9 = f("IdentityProviderArn", &ic9eP, nil, nil, ks, &e7vL9)
+var smn9l = f("FailureMessage", &pString, nil, nil, ks, &emn9l)
+var sPXoL = f("OwnerAccountId", &pString, nil, nil, ks, &ePXoL)
+var ss5fa = s(&is5fa, &ms5fa, nil, kL, &es5fa)
+var sAdg7 = f("member", &iUuUZ, &mUuUZ, nil, kT, &eAdg7)
+var sg5IS = s(&ig5IS, &mg5IS, nil, kT, &eg5IS)
+var szJ9M = f("InstanceId", &pString, nil, nil, ks, &ezJ9M)
+var sOx84 = f("Status", &pString, nil, nil, ks, &eOx84)
+var sNwGA = f("Products", &i8AwC, &m8AwC, nil, kL, &eNwGA)
+var sieDF = f("LastStatusCheckDate", &pString, nil, nil, ks, &eieDF)
+var s7FPt = f("StatusMessage", &pString, nil, nil, ks, &e7FPt)
+var sG3Cx = f("OwnerAccountId", &pString, nil, nil, ks, &eG3Cx)
+var sVlz0 = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eVlz0)
+var sBEqL = s(&iBEqL, &mBEqL, nil, kL, &eBEqL)
+var sR9cr = f("member", &ig5IS, &mg5IS, nil, kT, &eR9cr)
+var sYPVY = s(&iYPVY, &mYPVY, nil, kT, &eYPVY)
+var sc9M0 = f("Username", &pString, nil, nil, ks, &ec9M0)
+var sXI64 = f("InstanceId", &pString, nil, nil, ks, &eXI64)
+var syEK9 = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eyEK9)
+var sZNVh = f("Status", &pString, nil, nil, ks, &eZNVh)
+var sLhsM = f("InstanceUserArn", &ic9eP, nil, nil, ks, &eLhsM)
+var sAMlU = f("StatusMessage", &pString, nil, nil, ks, &eAMlU)
+var spEKk = f("Domain", &pString, nil, nil, ks, &epEKk)
+var s1BUo = f("AssociationDate", &pString, nil, nil, ks, &e1BUo)
+var sf8Yh = f("DisassociationDate", &pString, nil, nil, ks, &ef8Yh)
+var sTFDz = s(&iTFDz, &mTFDz, nil, kL, &eTFDz)
+var sN07F = f("member", &iYPVY, &mYPVY, nil, kT, &eN07F)
+var sw1MU = s(&iw1MU, &mw1MU, &t20, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var smKdT = s(&imKdT, nil, nil, ks, &emKdT)
+var sGb9x = s(&iGb9x, &mGb9x, nil, kL, &eGb9x)
+var snre4 = f("member", &imKdT, nil, nil, ks, &enre4)
+var sb0qJ = s(&ib0qJ, nil, nil, ks, &eb0qJ)
+var soXU1 = s(&ioXU1, &moXU1, nil, kL, &eoXU1)
+var sOWgu = f("member", &ib0qJ, nil, nil, ks, &eOWgu)
+var s7R3d = s(&i7R3d, &m7R3d, nil, kT, &e7R3d)
+var sRgNK = f("ProvisioningStatus", &iOnL8, nil, nil, ks, &eRgNK)
+var sILYH = f("HealthStatus", &iWRUk, nil, nil, ks, &eILYH)
+var sICww = f("Ipv4Address", &pString, nil, nil, ks, &eICww)
+var szZn8 = f("Ipv6Address", &pString, nil, nil, ks, &ezZn8)
+var sAbEM = s(&iAbEM, &mAbEM, nil, kT, &eAbEM)
+var sIxzH = f("IdentityProviderArn", &pString, nil, nil, ks, &eIxzH)
+var sVMRV = f("ServerType", &iGsiF, nil, nil, ks, &eVMRV)
+var slXqj = f("ServerEndpoint", &iKHhP, &mKHhP, nil, kT, &elXqj)
+var sP3QC = f("StatusMessage", &pString, nil, nil, ks, &eP3QC)
+var sBRd3 = f("LicenseServerEndpointId", &iyFy7, nil, nil, ks, &eBRd3)
+var s6dHt = f("LicenseServerEndpointArn", &ic9eP, nil, nil, ks, &e6dHt)
+var stHS7 = f("LicenseServerEndpointProvisioningStatus", &iOnL8, nil, nil, ks, &etHS7)
+var s6HBF = f("LicenseServers", &iFyjr, &mFyjr, nil, kL, &e6HBF)
+var sH55H = f("CreationTime", &pTimestamp, nil, nil, kt, &eH55H)
+var syFy7 = s(&iyFy7, nil, nil, ks, &eyFy7)
+var sCgPM = s(&iCgPM, &mCgPM, nil, kL, &eCgPM)
+var sI2fD = f("member", &iAbEM, &mAbEM, nil, kT, &eI2fD)
+var sOnL8 = s(&iOnL8, nil, nil, ks, &eOnL8)
+var sWRUk = s(&iWRUk, nil, nil, ks, &eWRUk)
+var sFyjr = s(&iFyjr, &mFyjr, nil, kL, &eFyjr)
+var sdeeD = f("member", &i7R3d, &m7R3d, nil, kT, &edeeD)
+var s7Z4s = s(&i7Z4s, &m7Z4s, nil, kT, &e7Z4s)
+var sTrzO = f("ServerType", &iGsiF, nil, nil, ks, &eTrzO)
+var sz9NB = f("ServerSettings", &ijmnM, &mjmnM, nil, kU, &ez9NB)
+var sbKi1 = s(&ibKi1, &mbKi1, nil, kT, &ebKi1)
+var swvjw = f("Username", &pString, nil, nil, ks, &ewvjw)
+var sOvC9 = f("Product", &pString, nil, nil, ks, &eOvC9)
+var sCbN0 = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eCbN0)
+var s6p5p = f("Status", &pString, nil, nil, ks, &e6p5p)
+var s9f02 = f("ProductUserArn", &ic9eP, nil, nil, ks, &e9f02)
+var s6lzi = f("StatusMessage", &pString, nil, nil, ks, &e6lzi)
+var s5RR3 = f("Domain", &pString, nil, nil, ks, &e5RR3)
+var sglRt = f("SubscriptionStartDate", &pString, nil, nil, ks, &eglRt)
+var s4vBa = f("SubscriptionEndDate", &pString, nil, nil, ks, &e4vBa)
+var syGpq = f("LicenseExpirationDate", &pString, nil, nil, ks, &eyGpq)
+var suVLQ = s(&iuVLQ, &muVLQ, nil, kL, &euVLQ)
+var sWxIX = f("member", &ibKi1, &mbKi1, nil, kT, &eWxIX)
+var sjwTD = s(&ijwTD, &mjwTD, nil, kT, &ejwTD)
+var sQ2Fr = f("RdsSalCredentialsProvider", &il3Ft, &ml3Ft, nil, kU, &eQ2Fr)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t21, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sIMj0 = s(&iIMj0, &mIMj0, nil, kT, &eIMj0)
+var sLW3Y = f("SecretId", &pString, nil, nil, ks, &eLW3Y)
+var sGvya = s(&iGvya, nil, nil, ks, &eGvya)
+var sKHhP = s(&iKHhP, &mKHhP, nil, kT, &eKHhP)
+var sWZX7 = f("Endpoint", &pString, nil, nil, ks, &eWZX7)
+var sjmnM = s(&ijmnM, &mjmnM, nil, kU, &ejmnM)
+var si5Bo = f("RdsSalSettings", &ijwTD, &mjwTD, nil, kT, &ei5Bo)
+var sGsiF = s(&iGsiF, nil, nil, ks, &eGsiF)
+var s0a0b = s(&i0a0b, &m0a0b, &t18, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var s6Xw3 = s(&i6Xw3, &m6Xw3, nil, kT, &e6Xw3)
+var sQSiV = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eQSiV)
+var slwBG = f("SecurityGroupId", &iGvya, nil, nil, ks, &elwBG)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sHQ0e = s(&iHQ0e, nil, nil, ks, &eHQ0e)
+var sqL0A = s(&iqL0A, &mqL0A, nil, kL, &eqL0A)
+var sF8Yu = f("member", &iHQ0e, nil, nil, ks, &eF8Yu)
+var sB7IJ = s(&iB7IJ, &mB7IJ, &t22, kL, &eB7IJ)
+var suv5f = f("member", &pString, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, &t22, kM, &eoKcR)
+var sprvF = f("key", &pString, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var sOkKV = s(&iOkKV, &mOkKV, &t18, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sYbjK = s(&iYbjK, &mYbjK, nil, kT, &eYbjK)
+var sHNVf = f("AddSubnets", &iqL0A, &mqL0A, nil, kL, &eHNVf)
+var s7yd0 = f("RemoveSubnets", &iqL0A, &mqL0A, nil, kL, &e7yd0)
+var szmWp = f("SecurityGroupId", &iGvya, nil, nil, ks, &ezmWp)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sLqzR = s(&iLqzR, &mLqzR, nil, kT, &eLqzR)
+var s8yRg = f("Username", &pString, nil, nil, ks, &e8yRg)
+var sJx9I = f("InstanceId", &pString, nil, nil, ks, &eJx9I)
+var sOGmG = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eOGmG)
+var s4o0p = f("Domain", &pString, nil, nil, ks, &e4o0p)
+var sYAzc = f("Tags", &ioKcR, &moKcR, &t23, kM, &eYAzc)
+var sdKfC = s(&idKfC, &mdKfC, nil, kT, &edKfC)
+var s0xPo = f("InstanceUserSummary", &iYPVY, &mYPVY, nil, kT, &e0xPo)
+var s3pHN = s(&i3pHN, &m3pHN, nil, kT, &e3pHN)
+var sBCSz = f("IdentityProviderArn", &ic9eP, nil, nil, ks, &eBCSz)
+var s4TmV = f("LicenseServerSettings", &i7Z4s, &m7Z4s, nil, kT, &e4TmV)
+var sL6WV = f("Tags", &ioKcR, &moKcR, &t23, kM, &eL6WV)
+var sTabI = s(&iTabI, &mTabI, nil, kT, &eTabI)
+var sVg0P = f("IdentityProviderArn", &ic9eP, nil, nil, ks, &eVg0P)
+var suUSK = f("LicenseServerEndpointArn", &ic9eP, nil, nil, ks, &euUSK)
+var swOKa = s(&iwOKa, &mwOKa, nil, kT, &ewOKa)
+var skSeD = f("LicenseServerEndpointArn", &ic9eP, nil, nil, ks, &ekSeD)
+var s5LGW = f("ServerType", &iGsiF, nil, nil, ks, &e5LGW)
+var sUqbE = s(&iUqbE, &mUqbE, nil, kT, &eUqbE)
+var s3Mdf = f("LicenseServerEndpoint", &iAbEM, &mAbEM, nil, kT, &e3Mdf)
+var siGCA = s(&iiGCA, &miGCA, nil, kT, &eiGCA)
+var s1xIN = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &e1xIN)
+var sCHZD = f("Product", &pString, nil, nil, ks, &eCHZD)
+var sfRkr = f("IdentityProviderArn", &ic9eP, nil, nil, ks, &efRkr)
+var sUOdU = s(&iUOdU, &mUOdU, nil, kT, &eUOdU)
+var sPvKQ = f("IdentityProviderSummary", &iUuUZ, &mUuUZ, nil, kT, &ePvKQ)
+var sKxiP = s(&iKxiP, &mKxiP, nil, kT, &eKxiP)
+var s2sLn = f("Username", &pString, nil, nil, ks, &e2sLn)
+var sVxi7 = f("InstanceId", &pString, nil, nil, ks, &eVxi7)
+var sD5Tz = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eD5Tz)
+var sgosc = f("InstanceUserArn", &ic9eP, nil, nil, ks, &egosc)
+var sJF81 = f("Domain", &pString, nil, nil, ks, &eJF81)
+var s4tm4 = s(&i4tm4, &m4tm4, nil, kT, &e4tm4)
+var sR38d = f("InstanceUserSummary", &iYPVY, &mYPVY, nil, kT, &eR38d)
+var sa7cz = s(&ia7cz, &ma7cz, nil, kT, &ea7cz)
+var scUCJ = f("MaxResults", &idHqx, nil, nil, ki, &ecUCJ)
+var s6n1C = f("Filters", &iWXeG, &mWXeG, nil, kL, &e6n1C)
+var sDBzs = f("NextToken", &pString, nil, nil, ks, &eDBzs)
+var sJU3D = s(&iJU3D, &mJU3D, nil, kT, &eJU3D)
+var siRln = f("IdentityProviderSummaries", &is5fa, &ms5fa, nil, kL, &eiRln)
+var sR4aJ = f("NextToken", &pString, nil, nil, ks, &eR4aJ)
+var szVpO = s(&izVpO, &mzVpO, nil, kT, &ezVpO)
+var sYJyJ = f("MaxResults", &idHqx, nil, nil, ki, &eYJyJ)
+var saoZr = f("NextToken", &pString, nil, nil, ks, &eaoZr)
+var sC9rv = f("Filters", &iWXeG, &mWXeG, nil, kL, &eC9rv)
+var skKmj = s(&ikKmj, &mkKmj, nil, kT, &ekKmj)
+var slt3O = f("InstanceSummaries", &iBEqL, &mBEqL, nil, kL, &elt3O)
+var sq3ph = f("NextToken", &pString, nil, nil, ks, &eq3ph)
+var s24GQ = s(&i24GQ, &m24GQ, nil, kT, &e24GQ)
+var sC5bE = f("MaxResults", &idHqx, nil, nil, ki, &eC5bE)
+var sf617 = f("Filters", &iWXeG, &mWXeG, nil, kL, &ef617)
+var steY1 = f("NextToken", &pString, nil, nil, ks, &eteY1)
+var s7pkO = s(&i7pkO, &m7pkO, nil, kT, &e7pkO)
+var svKny = f("LicenseServerEndpoints", &iCgPM, &mCgPM, nil, kL, &evKny)
+var s6K9t = f("NextToken", &pString, nil, nil, ks, &e6K9t)
+var sYz46 = s(&iYz46, &mYz46, nil, kT, &eYz46)
+var sEX57 = f("Product", &pString, nil, nil, ks, &eEX57)
+var sc38U = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &ec38U)
+var sXkTc = f("MaxResults", &idHqx, nil, nil, ki, &eXkTc)
+var ssc75 = f("Filters", &iWXeG, &mWXeG, nil, kL, &esc75)
+var su5Xj = f("NextToken", &pString, nil, nil, ks, &eu5Xj)
+var sx8RZ = s(&ix8RZ, &mx8RZ, nil, kT, &ex8RZ)
+var si8zp = f("ProductUserSummaries", &iuVLQ, &muVLQ, nil, kL, &ei8zp)
+var sFzEn = f("NextToken", &pString, nil, nil, ks, &eFzEn)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iL3Ec, nil, &t24, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, &t23, kM, &eXaSM)
+var shw9W = s(&ihw9W, &mhw9W, nil, kT, &ehw9W)
+var sNN9N = f("InstanceId", &pString, nil, nil, ks, &eNN9N)
+var sSTTA = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eSTTA)
+var sDzjN = f("MaxResults", &idHqx, nil, nil, ki, &eDzjN)
+var sfKyU = f("Filters", &iWXeG, &mWXeG, nil, kL, &efKyU)
+var sqtaw = f("NextToken", &pString, nil, nil, ks, &eqtaw)
+var sBC2I = s(&iBC2I, &mBC2I, nil, kT, &eBC2I)
+var s4qno = f("InstanceUserSummaries", &iTFDz, &mTFDz, nil, kL, &e4qno)
+var s1MXy = f("NextToken", &pString, nil, nil, ks, &e1MXy)
+var sQ7iC = s(&iQ7iC, &mQ7iC, nil, kT, &eQ7iC)
+var sq5Tt = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eq5Tt)
+var sJmbz = f("Product", &pString, nil, nil, ks, &eJmbz)
+var sSGsW = f("Settings", &i6Xw3, &m6Xw3, nil, kT, &eSGsW)
+var swlBy = f("Tags", &ioKcR, &moKcR, &t23, kM, &ewlBy)
+var sL2ke = s(&iL2ke, &mL2ke, nil, kT, &eL2ke)
+var skFOj = f("IdentityProviderSummary", &iUuUZ, &mUuUZ, nil, kT, &ekFOj)
+var sXqTQ = s(&iXqTQ, &mXqTQ, nil, kT, &eXqTQ)
+var syRic = f("Username", &pString, nil, nil, ks, &eyRic)
+var sMZoV = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eMZoV)
+var sC7af = f("Product", &pString, nil, nil, ks, &eC7af)
+var sLiJU = f("Domain", &pString, nil, nil, ks, &eLiJU)
+var sfXrJ = f("Tags", &ioKcR, &moKcR, &t23, kM, &efXrJ)
+var snheb = s(&inheb, &mnheb, nil, kT, &enheb)
+var soKgK = f("ProductUserSummary", &ibKi1, &mbKi1, nil, kT, &eoKgK)
+var sHKLI = s(&iHKLI, &mHKLI, nil, kT, &eHKLI)
+var syAuj = f("Username", &pString, nil, nil, ks, &eyAuj)
+var syp5l = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eyp5l)
+var sEdip = f("Product", &pString, nil, nil, ks, &eEdip)
+var shvLc = f("ProductUserArn", &ic9eP, nil, nil, ks, &ehvLc)
+var sUI4J = f("Domain", &pString, nil, nil, ks, &eUI4J)
+var sW9yQ = s(&iW9yQ, &mW9yQ, nil, kT, &eW9yQ)
+var s8vlP = f("ProductUserSummary", &ibKi1, &mbKi1, nil, kT, &e8vlP)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iL3Ec, nil, &t24, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, &t23, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iL3Ec, nil, &t24, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t25, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sZmNn = s(&iZmNn, &mZmNn, nil, kT, &eZmNn)
+var sDkpY = f("IdentityProvider", &iSrvF, &mSrvF, nil, kU, &eDkpY)
+var sa4t3 = f("Product", &pString, nil, nil, ks, &ea4t3)
+var sIhFI = f("IdentityProviderArn", &ic9eP, nil, nil, ks, &eIhFI)
+var sE2EJ = f("UpdateSettings", &iYbjK, &mYbjK, nil, kT, &eE2EJ)
+var sIjKB = s(&iIjKB, &mIjKB, nil, kT, &eIjKB)
+var s1Qmy = f("IdentityProviderSummary", &iUuUZ, &mUuUZ, nil, kT, &e1Qmy)
+
+var AssociateUser = &sgnKt
+
+var CreateLicenseServerEndpoint = &sDXAa
+
+var DeleteLicenseServerEndpoint = &s3zFv
+
+var DeregisterIdentityProvider = &spU4V
+
+var DisassociateUser = &sMeXz
+
+var ListIdentityProviders = &sHsCh
+
+var ListInstances = &sqE7M
+
+var ListLicenseServerEndpoints = &s7sWy
+
+var ListProductSubscriptions = &s1rub
+
+var ListTagsForResource = &sM9Sf
+
+var ListUserAssociations = &sSWOL
+
+var RegisterIdentityProvider = &spIMH
+
+var StartProductSubscription = &s4xR2
+
+var StopProductSubscription = &sBt9L
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateIdentityProviderSettings = &sOiw5
+
+var _LicenseManagerUserSubscriptions = &sZwML
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ActiveDirectoryIdentityProvider = &sRUzp
+var ActiveDirectoryIdentityProvider_DirectoryId = &siGVs
+var ActiveDirectoryIdentityProvider_ActiveDirectorySettings = &suHHq
+var ActiveDirectoryIdentityProvider_ActiveDirectoryType = &sgZh6
+var ActiveDirectoryIdentityProvider_IsSharedActiveDirectory = &sSKQK
+
+var ActiveDirectorySettings = &sGPBC
+var ActiveDirectorySettings_DomainName = &s03Is
+var ActiveDirectorySettings_DomainIpv4List = &sgjfy
+var ActiveDirectorySettings_DomainIpv6List = &sNnYU
+var ActiveDirectorySettings_DomainCredentialsProvider = &syyC7
+var ActiveDirectorySettings_DomainNetworkSettings = &sMOGA
+
+var _ActiveDirectoryType = &saAP3
+
+var _Arn = &sc9eP
+
+var _BoxInteger = &sdHqx
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CredentialsProvider = &sl3Ft
+var CredentialsProvider_SecretsManagerCredentialsProvider = &siEWw
+
+var _Directory = &sFcQb
+
+var DomainNetworkSettings = &sVvvR
+var DomainNetworkSettings_Subnets = &sbXN7
+
+var Filter = &sq2Rq
+var Filter_Attribute = &s0jY4
+var Filter_Operation = &scIuC
+var Filter_Value = &stTb4
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var IdentityProvider = &sSrvF
+var IdentityProvider_ActiveDirectoryIdentityProvider = &sheF3
+
+var IdentityProviderSummary = &sUuUZ
+var IdentityProviderSummary_IdentityProvider = &sR8qZ
+var IdentityProviderSummary_Settings = &soA5w
+var IdentityProviderSummary_Product = &sN9ED
+var IdentityProviderSummary_Status = &s6wSc
+var IdentityProviderSummary_IdentityProviderArn = &s7vL9
+var IdentityProviderSummary_FailureMessage = &smn9l
+var IdentityProviderSummary_OwnerAccountId = &sPXoL
+
+var _IdentityProviderSummaryList = &ss5fa
+var _IdentityProviderSummaryList_member = &sAdg7
+
+var InstanceSummary = &sg5IS
+var InstanceSummary_InstanceId = &szJ9M
+var InstanceSummary_Status = &sOx84
+var InstanceSummary_Products = &sNwGA
+var InstanceSummary_LastStatusCheckDate = &sieDF
+var InstanceSummary_StatusMessage = &s7FPt
+var InstanceSummary_OwnerAccountId = &sG3Cx
+var InstanceSummary_IdentityProvider = &sVlz0
+
+var _InstanceSummaryList = &sBEqL
+var _InstanceSummaryList_member = &sR9cr
+
+var InstanceUserSummary = &sYPVY
+var InstanceUserSummary_Username = &sc9M0
+var InstanceUserSummary_InstanceId = &sXI64
+var InstanceUserSummary_IdentityProvider = &syEK9
+var InstanceUserSummary_Status = &sZNVh
+var InstanceUserSummary_InstanceUserArn = &sLhsM
+var InstanceUserSummary_StatusMessage = &sAMlU
+var InstanceUserSummary_Domain = &spEKk
+var InstanceUserSummary_AssociationDate = &s1BUo
+var InstanceUserSummary_DisassociationDate = &sf8Yh
+
+var _InstanceUserSummaryList = &sTFDz
+var _InstanceUserSummaryList_member = &sN07F
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _IpV4 = &smKdT
+
+var _IpV4List = &sGb9x
+var _IpV4List_member = &snre4
+
+var _IpV6 = &sb0qJ
+
+var _IpV6List = &soXU1
+var _IpV6List_member = &sOWgu
+
+var LicenseServer = &s7R3d
+var LicenseServer_ProvisioningStatus = &sRgNK
+var LicenseServer_HealthStatus = &sILYH
+var LicenseServer_Ipv4Address = &sICww
+var LicenseServer_Ipv6Address = &szZn8
+
+var LicenseServerEndpoint = &sAbEM
+var LicenseServerEndpoint_IdentityProviderArn = &sIxzH
+var LicenseServerEndpoint_ServerType = &sVMRV
+var LicenseServerEndpoint_ServerEndpoint = &slXqj
+var LicenseServerEndpoint_StatusMessage = &sP3QC
+var LicenseServerEndpoint_LicenseServerEndpointId = &sBRd3
+var LicenseServerEndpoint_LicenseServerEndpointArn = &s6dHt
+var LicenseServerEndpoint_LicenseServerEndpointProvisioningStatus = &stHS7
+var LicenseServerEndpoint_LicenseServers = &s6HBF
+var LicenseServerEndpoint_CreationTime = &sH55H
+
+var _LicenseServerEndpointId = &syFy7
+
+var _LicenseServerEndpointList = &sCgPM
+var _LicenseServerEndpointList_member = &sI2fD
+
+var _LicenseServerEndpointProvisioningStatus = &sOnL8
+
+var _LicenseServerHealthStatus = &sWRUk
+
+var _LicenseServerList = &sFyjr
+var _LicenseServerList_member = &sdeeD
+
+var LicenseServerSettings = &s7Z4s
+var LicenseServerSettings_ServerType = &sTrzO
+var LicenseServerSettings_ServerSettings = &sz9NB
+
+var ProductUserSummary = &sbKi1
+var ProductUserSummary_Username = &swvjw
+var ProductUserSummary_Product = &sOvC9
+var ProductUserSummary_IdentityProvider = &sCbN0
+var ProductUserSummary_Status = &s6p5p
+var ProductUserSummary_ProductUserArn = &s9f02
+var ProductUserSummary_StatusMessage = &s6lzi
+var ProductUserSummary_Domain = &s5RR3
+var ProductUserSummary_SubscriptionStartDate = &sglRt
+var ProductUserSummary_SubscriptionEndDate = &s4vBa
+var ProductUserSummary_LicenseExpirationDate = &syGpq
+
+var _ProductUserSummaryList = &suVLQ
+var _ProductUserSummaryList_member = &sWxIX
+
+var RdsSalSettings = &sjwTD
+var RdsSalSettings_RdsSalCredentialsProvider = &sQ2Fr
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var SecretsManagerCredentialsProvider = &sIMj0
+var SecretsManagerCredentialsProvider_SecretId = &sLW3Y
+
+var _SecurityGroup = &sGvya
+
+var ServerEndpoint = &sKHhP
+var ServerEndpoint_Endpoint = &sWZX7
+
+var ServerSettings = &sjmnM
+var ServerSettings_RdsSalSettings = &si5Bo
+
+var _ServerType = &sGsiF
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Settings = &s6Xw3
+var Settings_Subnets = &sQSiV
+var Settings_SecurityGroupId = &slwBG
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _Subnet = &sHQ0e
+
+var _Subnets = &sqL0A
+var _Subnets_member = &sF8Yu
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UpdateSettings = &sYbjK
+var UpdateSettings_AddSubnets = &sHNVf
+var UpdateSettings_RemoveSubnets = &s7yd0
+var UpdateSettings_SecurityGroupId = &szmWp
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var AssociateUserRequest = &sLqzR
+var AssociateUserRequest_Username = &s8yRg
+var AssociateUserRequest_InstanceId = &sJx9I
+var AssociateUserRequest_IdentityProvider = &sOGmG
+var AssociateUserRequest_Domain = &s4o0p
+var AssociateUserRequest_Tags = &sYAzc
+
+var AssociateUserResponse = &sdKfC
+var AssociateUserResponse_InstanceUserSummary = &s0xPo
+
+var CreateLicenseServerEndpointRequest = &s3pHN
+var CreateLicenseServerEndpointRequest_IdentityProviderArn = &sBCSz
+var CreateLicenseServerEndpointRequest_LicenseServerSettings = &s4TmV
+var CreateLicenseServerEndpointRequest_Tags = &sL6WV
+
+var CreateLicenseServerEndpointResponse = &sTabI
+var CreateLicenseServerEndpointResponse_IdentityProviderArn = &sVg0P
+var CreateLicenseServerEndpointResponse_LicenseServerEndpointArn = &suUSK
+
+var DeleteLicenseServerEndpointRequest = &swOKa
+var DeleteLicenseServerEndpointRequest_LicenseServerEndpointArn = &skSeD
+var DeleteLicenseServerEndpointRequest_ServerType = &s5LGW
+
+var DeleteLicenseServerEndpointResponse = &sUqbE
+var DeleteLicenseServerEndpointResponse_LicenseServerEndpoint = &s3Mdf
+
+var DeregisterIdentityProviderRequest = &siGCA
+var DeregisterIdentityProviderRequest_IdentityProvider = &s1xIN
+var DeregisterIdentityProviderRequest_Product = &sCHZD
+var DeregisterIdentityProviderRequest_IdentityProviderArn = &sfRkr
+
+var DeregisterIdentityProviderResponse = &sUOdU
+var DeregisterIdentityProviderResponse_IdentityProviderSummary = &sPvKQ
+
+var DisassociateUserRequest = &sKxiP
+var DisassociateUserRequest_Username = &s2sLn
+var DisassociateUserRequest_InstanceId = &sVxi7
+var DisassociateUserRequest_IdentityProvider = &sD5Tz
+var DisassociateUserRequest_InstanceUserArn = &sgosc
+var DisassociateUserRequest_Domain = &sJF81
+
+var DisassociateUserResponse = &s4tm4
+var DisassociateUserResponse_InstanceUserSummary = &sR38d
+
+var ListIdentityProvidersRequest = &sa7cz
+var ListIdentityProvidersRequest_MaxResults = &scUCJ
+var ListIdentityProvidersRequest_Filters = &s6n1C
+var ListIdentityProvidersRequest_NextToken = &sDBzs
+
+var ListIdentityProvidersResponse = &sJU3D
+var ListIdentityProvidersResponse_IdentityProviderSummaries = &siRln
+var ListIdentityProvidersResponse_NextToken = &sR4aJ
+
+var ListInstancesRequest = &szVpO
+var ListInstancesRequest_MaxResults = &sYJyJ
+var ListInstancesRequest_NextToken = &saoZr
+var ListInstancesRequest_Filters = &sC9rv
+
+var ListInstancesResponse = &skKmj
+var ListInstancesResponse_InstanceSummaries = &slt3O
+var ListInstancesResponse_NextToken = &sq3ph
+
+var ListLicenseServerEndpointsRequest = &s24GQ
+var ListLicenseServerEndpointsRequest_MaxResults = &sC5bE
+var ListLicenseServerEndpointsRequest_Filters = &sf617
+var ListLicenseServerEndpointsRequest_NextToken = &steY1
+
+var ListLicenseServerEndpointsResponse = &s7pkO
+var ListLicenseServerEndpointsResponse_LicenseServerEndpoints = &svKny
+var ListLicenseServerEndpointsResponse_NextToken = &s6K9t
+
+var ListProductSubscriptionsRequest = &sYz46
+var ListProductSubscriptionsRequest_Product = &sEX57
+var ListProductSubscriptionsRequest_IdentityProvider = &sc38U
+var ListProductSubscriptionsRequest_MaxResults = &sXkTc
+var ListProductSubscriptionsRequest_Filters = &ssc75
+var ListProductSubscriptionsRequest_NextToken = &su5Xj
+
+var ListProductSubscriptionsResponse = &sx8RZ
+var ListProductSubscriptionsResponse_ProductUserSummaries = &si8zp
+var ListProductSubscriptionsResponse_NextToken = &sFzEn
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListUserAssociationsRequest = &shw9W
+var ListUserAssociationsRequest_InstanceId = &sNN9N
+var ListUserAssociationsRequest_IdentityProvider = &sSTTA
+var ListUserAssociationsRequest_MaxResults = &sDzjN
+var ListUserAssociationsRequest_Filters = &sfKyU
+var ListUserAssociationsRequest_NextToken = &sqtaw
+
+var ListUserAssociationsResponse = &sBC2I
+var ListUserAssociationsResponse_InstanceUserSummaries = &s4qno
+var ListUserAssociationsResponse_NextToken = &s1MXy
+
+var RegisterIdentityProviderRequest = &sQ7iC
+var RegisterIdentityProviderRequest_IdentityProvider = &sq5Tt
+var RegisterIdentityProviderRequest_Product = &sJmbz
+var RegisterIdentityProviderRequest_Settings = &sSGsW
+var RegisterIdentityProviderRequest_Tags = &swlBy
+
+var RegisterIdentityProviderResponse = &sL2ke
+var RegisterIdentityProviderResponse_IdentityProviderSummary = &skFOj
+
+var StartProductSubscriptionRequest = &sXqTQ
+var StartProductSubscriptionRequest_Username = &syRic
+var StartProductSubscriptionRequest_IdentityProvider = &sMZoV
+var StartProductSubscriptionRequest_Product = &sC7af
+var StartProductSubscriptionRequest_Domain = &sLiJU
+var StartProductSubscriptionRequest_Tags = &sfXrJ
+
+var StartProductSubscriptionResponse = &snheb
+var StartProductSubscriptionResponse_ProductUserSummary = &soKgK
+
+var StopProductSubscriptionRequest = &sHKLI
+var StopProductSubscriptionRequest_Username = &syAuj
+var StopProductSubscriptionRequest_IdentityProvider = &syp5l
+var StopProductSubscriptionRequest_Product = &sEdip
+var StopProductSubscriptionRequest_ProductUserArn = &shvLc
+var StopProductSubscriptionRequest_Domain = &sUI4J
+
+var StopProductSubscriptionResponse = &sW9yQ
+var StopProductSubscriptionResponse_ProductUserSummary = &s8vlP
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateIdentityProviderSettingsRequest = &sZmNn
+var UpdateIdentityProviderSettingsRequest_IdentityProvider = &sDkpY
+var UpdateIdentityProviderSettingsRequest_Product = &sa4t3
+var UpdateIdentityProviderSettingsRequest_IdentityProviderArn = &sIhFI
+var UpdateIdentityProviderSettingsRequest_UpdateSettings = &sE2EJ
+
+var UpdateIdentityProviderSettingsResponse = &sIjKB
+var UpdateIdentityProviderSettingsResponse_IdentityProviderSummary = &s1Qmy
+
+var LicenseManagerUserSubscriptions = &smithy.ServiceSchema{Schema: &sZwML, Version: "2018-05-10"}

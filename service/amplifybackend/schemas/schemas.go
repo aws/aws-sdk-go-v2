@@ -7,2466 +7,2054 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCloneBackend                                                smithy.SchemaExtensions
-	eCreateBackend                                               smithy.SchemaExtensions
-	eCreateBackendAPI                                            smithy.SchemaExtensions
-	eCreateBackendAuth                                           smithy.SchemaExtensions
-	eCreateBackendConfig                                         smithy.SchemaExtensions
-	eCreateBackendStorage                                        smithy.SchemaExtensions
-	eCreateToken                                                 smithy.SchemaExtensions
-	eDeleteBackend                                               smithy.SchemaExtensions
-	eDeleteBackendAPI                                            smithy.SchemaExtensions
-	eDeleteBackendAuth                                           smithy.SchemaExtensions
-	eDeleteBackendStorage                                        smithy.SchemaExtensions
-	eDeleteToken                                                 smithy.SchemaExtensions
-	eGenerateBackendAPIModels                                    smithy.SchemaExtensions
-	eGetBackend                                                  smithy.SchemaExtensions
-	eGetBackendAPI                                               smithy.SchemaExtensions
-	eGetBackendAPIModels                                         smithy.SchemaExtensions
-	eGetBackendAuth                                              smithy.SchemaExtensions
-	eGetBackendJob                                               smithy.SchemaExtensions
-	eGetBackendStorage                                           smithy.SchemaExtensions
-	eGetToken                                                    smithy.SchemaExtensions
-	eImportBackendAuth                                           smithy.SchemaExtensions
-	eImportBackendStorage                                        smithy.SchemaExtensions
-	eListBackendJobs                                             smithy.SchemaExtensions
-	eListS3Buckets                                               smithy.SchemaExtensions
-	eRemoveAllBackends                                           smithy.SchemaExtensions
-	eRemoveBackendConfig                                         smithy.SchemaExtensions
-	eUpdateBackendAPI                                            smithy.SchemaExtensions
-	eUpdateBackendAuth                                           smithy.SchemaExtensions
-	eUpdateBackendConfig                                         smithy.SchemaExtensions
-	eUpdateBackendJob                                            smithy.SchemaExtensions
-	eUpdateBackendStorage                                        smithy.SchemaExtensions
-	e_AmplifyBackend                                             smithy.SchemaExtensions
-	e___boolean                                                  smithy.SchemaExtensions
-	e___double                                                   smithy.SchemaExtensions
-	e___integerMin1Max25                                         smithy.SchemaExtensions
-	e___string                                                   smithy.SchemaExtensions
-	eAdditionalConstraintsElement                                smithy.SchemaExtensions
-	eAdditionalConstraintsElement_REQUIRE_DIGIT                  smithy.SchemaExtensions
-	eAdditionalConstraintsElement_REQUIRE_LOWERCASE              smithy.SchemaExtensions
-	eAdditionalConstraintsElement_REQUIRE_SYMBOL                 smithy.SchemaExtensions
-	eAdditionalConstraintsElement_REQUIRE_UPPERCASE              smithy.SchemaExtensions
-	eAuthenticatedElement                                        smithy.SchemaExtensions
-	eAuthenticatedElement_READ                                   smithy.SchemaExtensions
-	eAuthenticatedElement_CREATE_AND_UPDATE                      smithy.SchemaExtensions
-	eAuthenticatedElement_DELETE                                 smithy.SchemaExtensions
-	eAuthResources                                               smithy.SchemaExtensions
-	eAuthResources_USER_POOL_ONLY                                smithy.SchemaExtensions
-	eAuthResources_IDENTITY_POOL_AND_USER_POOL                   smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings                               smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_CognitoUserPoolId             smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_Description                   smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_ExpirationTime                smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_OpenIDAuthTTL                 smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_OpenIDClientId                smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_OpenIDIatTTL                  smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_OpenIDIssueURL                smithy.SchemaExtensions
-	eBackendAPIAppSyncAuthSettings_OpenIDProviderName            smithy.SchemaExtensions
-	eBackendAPIAuthType                                          smithy.SchemaExtensions
-	eBackendAPIAuthType_Mode                                     smithy.SchemaExtensions
-	eBackendAPIAuthType_Settings                                 smithy.SchemaExtensions
-	eBackendAPIConflictResolution                                smithy.SchemaExtensions
-	eBackendAPIConflictResolution_ResolutionStrategy             smithy.SchemaExtensions
-	eBackendAPIResourceConfig                                    smithy.SchemaExtensions
-	eBackendAPIResourceConfig_AdditionalAuthTypes                smithy.SchemaExtensions
-	eBackendAPIResourceConfig_ApiName                            smithy.SchemaExtensions
-	eBackendAPIResourceConfig_ConflictResolution                 smithy.SchemaExtensions
-	eBackendAPIResourceConfig_DefaultAuthType                    smithy.SchemaExtensions
-	eBackendAPIResourceConfig_Service                            smithy.SchemaExtensions
-	eBackendAPIResourceConfig_TransformSchema                    smithy.SchemaExtensions
-	eBackendAuthAppleProviderConfig                              smithy.SchemaExtensions
-	eBackendAuthAppleProviderConfig_ClientId                     smithy.SchemaExtensions
-	eBackendAuthAppleProviderConfig_KeyId                        smithy.SchemaExtensions
-	eBackendAuthAppleProviderConfig_PrivateKey                   smithy.SchemaExtensions
-	eBackendAuthAppleProviderConfig_TeamId                       smithy.SchemaExtensions
-	eBackendAuthSocialProviderConfig                             smithy.SchemaExtensions
-	eBackendAuthSocialProviderConfig_ClientId                    smithy.SchemaExtensions
-	eBackendAuthSocialProviderConfig_ClientSecret                smithy.SchemaExtensions
-	eBackendJobRespObj                                           smithy.SchemaExtensions
-	eBackendJobRespObj_AppId                                     smithy.SchemaExtensions
-	eBackendJobRespObj_BackendEnvironmentName                    smithy.SchemaExtensions
-	eBackendJobRespObj_CreateTime                                smithy.SchemaExtensions
-	eBackendJobRespObj_Error                                     smithy.SchemaExtensions
-	eBackendJobRespObj_JobId                                     smithy.SchemaExtensions
-	eBackendJobRespObj_Operation                                 smithy.SchemaExtensions
-	eBackendJobRespObj_Status                                    smithy.SchemaExtensions
-	eBackendJobRespObj_UpdateTime                                smithy.SchemaExtensions
-	eBackendStoragePermissions                                   smithy.SchemaExtensions
-	eBackendStoragePermissions_Authenticated                     smithy.SchemaExtensions
-	eBackendStoragePermissions_UnAuthenticated                   smithy.SchemaExtensions
-	eBadRequestException                                         smithy.SchemaExtensions
-	eBadRequestException_Message                                 smithy.SchemaExtensions
-	eCreateBackendAuthForgotPasswordConfig                       smithy.SchemaExtensions
-	eCreateBackendAuthForgotPasswordConfig_DeliveryMethod        smithy.SchemaExtensions
-	eCreateBackendAuthForgotPasswordConfig_EmailSettings         smithy.SchemaExtensions
-	eCreateBackendAuthForgotPasswordConfig_SmsSettings           smithy.SchemaExtensions
-	eCreateBackendAuthIdentityPoolConfig                         smithy.SchemaExtensions
-	eCreateBackendAuthIdentityPoolConfig_IdentityPoolName        smithy.SchemaExtensions
-	eCreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin    smithy.SchemaExtensions
-	eCreateBackendAuthMFAConfig                                  smithy.SchemaExtensions
-	eCreateBackendAuthMFAConfig_MFAMode                          smithy.SchemaExtensions
-	eCreateBackendAuthMFAConfig_Settings                         smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig                                smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig_DomainPrefix                   smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig_OAuthGrantType                 smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig_OAuthScopes                    smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig_RedirectSignInURIs             smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig_RedirectSignOutURIs            smithy.SchemaExtensions
-	eCreateBackendAuthOAuthConfig_SocialProviderSettings         smithy.SchemaExtensions
-	eCreateBackendAuthPasswordPolicyConfig                       smithy.SchemaExtensions
-	eCreateBackendAuthPasswordPolicyConfig_AdditionalConstraints smithy.SchemaExtensions
-	eCreateBackendAuthPasswordPolicyConfig_MinimumLength         smithy.SchemaExtensions
-	eCreateBackendAuthResourceConfig                             smithy.SchemaExtensions
-	eCreateBackendAuthResourceConfig_AuthResources               smithy.SchemaExtensions
-	eCreateBackendAuthResourceConfig_IdentityPoolConfigs         smithy.SchemaExtensions
-	eCreateBackendAuthResourceConfig_Service                     smithy.SchemaExtensions
-	eCreateBackendAuthResourceConfig_UserPoolConfigs             smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig                             smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_ForgotPassword              smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_Mfa                         smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_OAuth                       smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_PasswordPolicy              smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_RequiredSignUpAttributes    smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_SignInMethod                smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_UserPoolName                smithy.SchemaExtensions
-	eCreateBackendAuthUserPoolConfig_VerificationMessage         smithy.SchemaExtensions
-	eCreateBackendAuthVerificationMessageConfig                  smithy.SchemaExtensions
-	eCreateBackendAuthVerificationMessageConfig_DeliveryMethod   smithy.SchemaExtensions
-	eCreateBackendAuthVerificationMessageConfig_EmailSettings    smithy.SchemaExtensions
-	eCreateBackendAuthVerificationMessageConfig_SmsSettings      smithy.SchemaExtensions
-	eCreateBackendStorageResourceConfig                          smithy.SchemaExtensions
-	eCreateBackendStorageResourceConfig_BucketName               smithy.SchemaExtensions
-	eCreateBackendStorageResourceConfig_Permissions              smithy.SchemaExtensions
-	eCreateBackendStorageResourceConfig_ServiceName              smithy.SchemaExtensions
-	eDeliveryMethod                                              smithy.SchemaExtensions
-	eDeliveryMethod_EMAIL                                        smithy.SchemaExtensions
-	eDeliveryMethod_SMS                                          smithy.SchemaExtensions
-	eEmailSettings                                               smithy.SchemaExtensions
-	eEmailSettings_EmailMessage                                  smithy.SchemaExtensions
-	eEmailSettings_EmailSubject                                  smithy.SchemaExtensions
-	eGatewayTimeoutException                                     smithy.SchemaExtensions
-	eGatewayTimeoutException_Message                             smithy.SchemaExtensions
-	eGetBackendStorageResourceConfig                             smithy.SchemaExtensions
-	eGetBackendStorageResourceConfig_BucketName                  smithy.SchemaExtensions
-	eGetBackendStorageResourceConfig_Imported                    smithy.SchemaExtensions
-	eGetBackendStorageResourceConfig_Permissions                 smithy.SchemaExtensions
-	eGetBackendStorageResourceConfig_ServiceName                 smithy.SchemaExtensions
-	e_ListOf__string                                             smithy.SchemaExtensions
-	e_ListOf__string_member                                      smithy.SchemaExtensions
-	e_ListOfAdditionalConstraintsElement                         smithy.SchemaExtensions
-	e_ListOfAdditionalConstraintsElement_member                  smithy.SchemaExtensions
-	e_ListOfAuthenticatedElement                                 smithy.SchemaExtensions
-	e_ListOfAuthenticatedElement_member                          smithy.SchemaExtensions
-	e_ListOfBackendAPIAuthType                                   smithy.SchemaExtensions
-	e_ListOfBackendAPIAuthType_member                            smithy.SchemaExtensions
-	e_ListOfBackendJobRespObj                                    smithy.SchemaExtensions
-	e_ListOfBackendJobRespObj_member                             smithy.SchemaExtensions
-	e_ListOfMfaTypesElement                                      smithy.SchemaExtensions
-	e_ListOfMfaTypesElement_member                               smithy.SchemaExtensions
-	e_ListOfOAuthScopesElement                                   smithy.SchemaExtensions
-	e_ListOfOAuthScopesElement_member                            smithy.SchemaExtensions
-	e_ListOfRequiredSignUpAttributesElement                      smithy.SchemaExtensions
-	e_ListOfRequiredSignUpAttributesElement_member               smithy.SchemaExtensions
-	e_ListOfS3BucketInfo                                         smithy.SchemaExtensions
-	e_ListOfS3BucketInfo_member                                  smithy.SchemaExtensions
-	e_ListOfUnAuthenticatedElement                               smithy.SchemaExtensions
-	e_ListOfUnAuthenticatedElement_member                        smithy.SchemaExtensions
-	eLoginAuthConfigReqObj                                       smithy.SchemaExtensions
-	eLoginAuthConfigReqObj_AwsCognitoIdentityPoolId              smithy.SchemaExtensions
-	eLoginAuthConfigReqObj_AwsCognitoRegion                      smithy.SchemaExtensions
-	eLoginAuthConfigReqObj_AwsUserPoolsId                        smithy.SchemaExtensions
-	eLoginAuthConfigReqObj_AwsUserPoolsWebClientId               smithy.SchemaExtensions
-	eMFAMode                                                     smithy.SchemaExtensions
-	eMFAMode_ON                                                  smithy.SchemaExtensions
-	eMFAMode_OFF                                                 smithy.SchemaExtensions
-	eMFAMode_OPTIONAL                                            smithy.SchemaExtensions
-	eMfaTypesElement                                             smithy.SchemaExtensions
-	eMfaTypesElement_SMS                                         smithy.SchemaExtensions
-	eMfaTypesElement_TOTP                                        smithy.SchemaExtensions
-	eMode                                                        smithy.SchemaExtensions
-	eMode_API_KEY                                                smithy.SchemaExtensions
-	eMode_AWS_IAM                                                smithy.SchemaExtensions
-	eMode_AMAZON_COGNITO_USER_POOLS                              smithy.SchemaExtensions
-	eMode_OPENID_CONNECT                                         smithy.SchemaExtensions
-	eNotFoundException                                           smithy.SchemaExtensions
-	eNotFoundException_Message                                   smithy.SchemaExtensions
-	eNotFoundException_ResourceType                              smithy.SchemaExtensions
-	eOAuthGrantType                                              smithy.SchemaExtensions
-	eOAuthGrantType_CODE                                         smithy.SchemaExtensions
-	eOAuthGrantType_IMPLICIT                                     smithy.SchemaExtensions
-	eOAuthScopesElement                                          smithy.SchemaExtensions
-	eOAuthScopesElement_PHONE                                    smithy.SchemaExtensions
-	eOAuthScopesElement_EMAIL                                    smithy.SchemaExtensions
-	eOAuthScopesElement_OPENID                                   smithy.SchemaExtensions
-	eOAuthScopesElement_PROFILE                                  smithy.SchemaExtensions
-	eOAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN            smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement                             smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_ADDRESS                     smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_BIRTHDATE                   smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_EMAIL                       smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_FAMILY_NAME                 smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_GENDER                      smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_GIVEN_NAME                  smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_LOCALE                      smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_MIDDLE_NAME                 smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_NAME                        smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_NICKNAME                    smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_PHONE_NUMBER                smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_PICTURE                     smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_PREFERRED_USERNAME          smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_PROFILE                     smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_UPDATED_AT                  smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_WEBSITE                     smithy.SchemaExtensions
-	eRequiredSignUpAttributesElement_ZONE_INFO                   smithy.SchemaExtensions
-	eResolutionStrategy                                          smithy.SchemaExtensions
-	eResolutionStrategy_OPTIMISTIC_CONCURRENCY                   smithy.SchemaExtensions
-	eResolutionStrategy_LAMBDA                                   smithy.SchemaExtensions
-	eResolutionStrategy_AUTOMERGE                                smithy.SchemaExtensions
-	eResolutionStrategy_NONE                                     smithy.SchemaExtensions
-	eResourceConfig                                              smithy.SchemaExtensions
-	eS3BucketInfo                                                smithy.SchemaExtensions
-	eS3BucketInfo_CreationDate                                   smithy.SchemaExtensions
-	eS3BucketInfo_Name                                           smithy.SchemaExtensions
-	eService                                                     smithy.SchemaExtensions
-	eService_COGNITO                                             smithy.SchemaExtensions
-	eServiceName                                                 smithy.SchemaExtensions
-	eServiceName_S3                                              smithy.SchemaExtensions
-	eSettings                                                    smithy.SchemaExtensions
-	eSettings_MfaTypes                                           smithy.SchemaExtensions
-	eSettings_SmsMessage                                         smithy.SchemaExtensions
-	eSignInMethod                                                smithy.SchemaExtensions
-	eSignInMethod_EMAIL                                          smithy.SchemaExtensions
-	eSignInMethod_EMAIL_AND_PHONE_NUMBER                         smithy.SchemaExtensions
-	eSignInMethod_PHONE_NUMBER                                   smithy.SchemaExtensions
-	eSignInMethod_USERNAME                                       smithy.SchemaExtensions
-	eSmsSettings                                                 smithy.SchemaExtensions
-	eSmsSettings_SmsMessage                                      smithy.SchemaExtensions
-	eSocialProviderSettings                                      smithy.SchemaExtensions
-	eSocialProviderSettings_Facebook                             smithy.SchemaExtensions
-	eSocialProviderSettings_Google                               smithy.SchemaExtensions
-	eSocialProviderSettings_LoginWithAmazon                      smithy.SchemaExtensions
-	eSocialProviderSettings_SignInWithApple                      smithy.SchemaExtensions
-	eStatus                                                      smithy.SchemaExtensions
-	eStatus_LATEST                                               smithy.SchemaExtensions
-	eStatus_STALE                                                smithy.SchemaExtensions
-	eTooManyRequestsException                                    smithy.SchemaExtensions
-	eTooManyRequestsException_LimitType                          smithy.SchemaExtensions
-	eTooManyRequestsException_Message                            smithy.SchemaExtensions
-	eUnAuthenticatedElement                                      smithy.SchemaExtensions
-	eUnAuthenticatedElement_READ                                 smithy.SchemaExtensions
-	eUnAuthenticatedElement_CREATE_AND_UPDATE                    smithy.SchemaExtensions
-	eUnAuthenticatedElement_DELETE                               smithy.SchemaExtensions
-	eUpdateBackendAuthForgotPasswordConfig                       smithy.SchemaExtensions
-	eUpdateBackendAuthForgotPasswordConfig_DeliveryMethod        smithy.SchemaExtensions
-	eUpdateBackendAuthForgotPasswordConfig_EmailSettings         smithy.SchemaExtensions
-	eUpdateBackendAuthForgotPasswordConfig_SmsSettings           smithy.SchemaExtensions
-	eUpdateBackendAuthIdentityPoolConfig                         smithy.SchemaExtensions
-	eUpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin    smithy.SchemaExtensions
-	eUpdateBackendAuthMFAConfig                                  smithy.SchemaExtensions
-	eUpdateBackendAuthMFAConfig_MFAMode                          smithy.SchemaExtensions
-	eUpdateBackendAuthMFAConfig_Settings                         smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig                                smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig_DomainPrefix                   smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig_OAuthGrantType                 smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig_OAuthScopes                    smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig_RedirectSignInURIs             smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig_RedirectSignOutURIs            smithy.SchemaExtensions
-	eUpdateBackendAuthOAuthConfig_SocialProviderSettings         smithy.SchemaExtensions
-	eUpdateBackendAuthPasswordPolicyConfig                       smithy.SchemaExtensions
-	eUpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints smithy.SchemaExtensions
-	eUpdateBackendAuthPasswordPolicyConfig_MinimumLength         smithy.SchemaExtensions
-	eUpdateBackendAuthResourceConfig                             smithy.SchemaExtensions
-	eUpdateBackendAuthResourceConfig_AuthResources               smithy.SchemaExtensions
-	eUpdateBackendAuthResourceConfig_IdentityPoolConfigs         smithy.SchemaExtensions
-	eUpdateBackendAuthResourceConfig_Service                     smithy.SchemaExtensions
-	eUpdateBackendAuthResourceConfig_UserPoolConfigs             smithy.SchemaExtensions
-	eUpdateBackendAuthUserPoolConfig                             smithy.SchemaExtensions
-	eUpdateBackendAuthUserPoolConfig_ForgotPassword              smithy.SchemaExtensions
-	eUpdateBackendAuthUserPoolConfig_Mfa                         smithy.SchemaExtensions
-	eUpdateBackendAuthUserPoolConfig_OAuth                       smithy.SchemaExtensions
-	eUpdateBackendAuthUserPoolConfig_PasswordPolicy              smithy.SchemaExtensions
-	eUpdateBackendAuthUserPoolConfig_VerificationMessage         smithy.SchemaExtensions
-	eUpdateBackendAuthVerificationMessageConfig                  smithy.SchemaExtensions
-	eUpdateBackendAuthVerificationMessageConfig_DeliveryMethod   smithy.SchemaExtensions
-	eUpdateBackendAuthVerificationMessageConfig_EmailSettings    smithy.SchemaExtensions
-	eUpdateBackendAuthVerificationMessageConfig_SmsSettings      smithy.SchemaExtensions
-	eUpdateBackendStorageResourceConfig                          smithy.SchemaExtensions
-	eUpdateBackendStorageResourceConfig_Permissions              smithy.SchemaExtensions
-	eUpdateBackendStorageResourceConfig_ServiceName              smithy.SchemaExtensions
-	eCloneBackendRequest                                         smithy.SchemaExtensions
-	eCloneBackendRequest_AppId                                   smithy.SchemaExtensions
-	eCloneBackendRequest_BackendEnvironmentName                  smithy.SchemaExtensions
-	eCloneBackendRequest_TargetEnvironmentName                   smithy.SchemaExtensions
-	eCloneBackendResponse                                        smithy.SchemaExtensions
-	eCloneBackendResponse_AppId                                  smithy.SchemaExtensions
-	eCloneBackendResponse_BackendEnvironmentName                 smithy.SchemaExtensions
-	eCloneBackendResponse_Error                                  smithy.SchemaExtensions
-	eCloneBackendResponse_JobId                                  smithy.SchemaExtensions
-	eCloneBackendResponse_Operation                              smithy.SchemaExtensions
-	eCloneBackendResponse_Status                                 smithy.SchemaExtensions
-	eCreateBackendAPIRequest                                     smithy.SchemaExtensions
-	eCreateBackendAPIRequest_AppId                               smithy.SchemaExtensions
-	eCreateBackendAPIRequest_BackendEnvironmentName              smithy.SchemaExtensions
-	eCreateBackendAPIRequest_ResourceConfig                      smithy.SchemaExtensions
-	eCreateBackendAPIRequest_ResourceName                        smithy.SchemaExtensions
-	eCreateBackendAPIResponse                                    smithy.SchemaExtensions
-	eCreateBackendAPIResponse_AppId                              smithy.SchemaExtensions
-	eCreateBackendAPIResponse_BackendEnvironmentName             smithy.SchemaExtensions
-	eCreateBackendAPIResponse_Error                              smithy.SchemaExtensions
-	eCreateBackendAPIResponse_JobId                              smithy.SchemaExtensions
-	eCreateBackendAPIResponse_Operation                          smithy.SchemaExtensions
-	eCreateBackendAPIResponse_Status                             smithy.SchemaExtensions
-	eCreateBackendAuthRequest                                    smithy.SchemaExtensions
-	eCreateBackendAuthRequest_AppId                              smithy.SchemaExtensions
-	eCreateBackendAuthRequest_BackendEnvironmentName             smithy.SchemaExtensions
-	eCreateBackendAuthRequest_ResourceConfig                     smithy.SchemaExtensions
-	eCreateBackendAuthRequest_ResourceName                       smithy.SchemaExtensions
-	eCreateBackendAuthResponse                                   smithy.SchemaExtensions
-	eCreateBackendAuthResponse_AppId                             smithy.SchemaExtensions
-	eCreateBackendAuthResponse_BackendEnvironmentName            smithy.SchemaExtensions
-	eCreateBackendAuthResponse_Error                             smithy.SchemaExtensions
-	eCreateBackendAuthResponse_JobId                             smithy.SchemaExtensions
-	eCreateBackendAuthResponse_Operation                         smithy.SchemaExtensions
-	eCreateBackendAuthResponse_Status                            smithy.SchemaExtensions
-	eCreateBackendConfigRequest                                  smithy.SchemaExtensions
-	eCreateBackendConfigRequest_AppId                            smithy.SchemaExtensions
-	eCreateBackendConfigRequest_BackendManagerAppId              smithy.SchemaExtensions
-	eCreateBackendConfigResponse                                 smithy.SchemaExtensions
-	eCreateBackendConfigResponse_AppId                           smithy.SchemaExtensions
-	eCreateBackendConfigResponse_BackendEnvironmentName          smithy.SchemaExtensions
-	eCreateBackendConfigResponse_JobId                           smithy.SchemaExtensions
-	eCreateBackendConfigResponse_Status                          smithy.SchemaExtensions
-	eCreateBackendRequest                                        smithy.SchemaExtensions
-	eCreateBackendRequest_AppId                                  smithy.SchemaExtensions
-	eCreateBackendRequest_AppName                                smithy.SchemaExtensions
-	eCreateBackendRequest_BackendEnvironmentName                 smithy.SchemaExtensions
-	eCreateBackendRequest_ResourceConfig                         smithy.SchemaExtensions
-	eCreateBackendRequest_ResourceName                           smithy.SchemaExtensions
-	eCreateBackendResponse                                       smithy.SchemaExtensions
-	eCreateBackendResponse_AppId                                 smithy.SchemaExtensions
-	eCreateBackendResponse_BackendEnvironmentName                smithy.SchemaExtensions
-	eCreateBackendResponse_Error                                 smithy.SchemaExtensions
-	eCreateBackendResponse_JobId                                 smithy.SchemaExtensions
-	eCreateBackendResponse_Operation                             smithy.SchemaExtensions
-	eCreateBackendResponse_Status                                smithy.SchemaExtensions
-	eCreateBackendStorageRequest                                 smithy.SchemaExtensions
-	eCreateBackendStorageRequest_AppId                           smithy.SchemaExtensions
-	eCreateBackendStorageRequest_BackendEnvironmentName          smithy.SchemaExtensions
-	eCreateBackendStorageRequest_ResourceConfig                  smithy.SchemaExtensions
-	eCreateBackendStorageRequest_ResourceName                    smithy.SchemaExtensions
-	eCreateBackendStorageResponse                                smithy.SchemaExtensions
-	eCreateBackendStorageResponse_AppId                          smithy.SchemaExtensions
-	eCreateBackendStorageResponse_BackendEnvironmentName         smithy.SchemaExtensions
-	eCreateBackendStorageResponse_JobId                          smithy.SchemaExtensions
-	eCreateBackendStorageResponse_Status                         smithy.SchemaExtensions
-	eCreateTokenRequest                                          smithy.SchemaExtensions
-	eCreateTokenRequest_AppId                                    smithy.SchemaExtensions
-	eCreateTokenResponse                                         smithy.SchemaExtensions
-	eCreateTokenResponse_AppId                                   smithy.SchemaExtensions
-	eCreateTokenResponse_ChallengeCode                           smithy.SchemaExtensions
-	eCreateTokenResponse_SessionId                               smithy.SchemaExtensions
-	eCreateTokenResponse_Ttl                                     smithy.SchemaExtensions
-	eDeleteBackendAPIRequest                                     smithy.SchemaExtensions
-	eDeleteBackendAPIRequest_AppId                               smithy.SchemaExtensions
-	eDeleteBackendAPIRequest_BackendEnvironmentName              smithy.SchemaExtensions
-	eDeleteBackendAPIRequest_ResourceConfig                      smithy.SchemaExtensions
-	eDeleteBackendAPIRequest_ResourceName                        smithy.SchemaExtensions
-	eDeleteBackendAPIResponse                                    smithy.SchemaExtensions
-	eDeleteBackendAPIResponse_AppId                              smithy.SchemaExtensions
-	eDeleteBackendAPIResponse_BackendEnvironmentName             smithy.SchemaExtensions
-	eDeleteBackendAPIResponse_Error                              smithy.SchemaExtensions
-	eDeleteBackendAPIResponse_JobId                              smithy.SchemaExtensions
-	eDeleteBackendAPIResponse_Operation                          smithy.SchemaExtensions
-	eDeleteBackendAPIResponse_Status                             smithy.SchemaExtensions
-	eDeleteBackendAuthRequest                                    smithy.SchemaExtensions
-	eDeleteBackendAuthRequest_AppId                              smithy.SchemaExtensions
-	eDeleteBackendAuthRequest_BackendEnvironmentName             smithy.SchemaExtensions
-	eDeleteBackendAuthRequest_ResourceName                       smithy.SchemaExtensions
-	eDeleteBackendAuthResponse                                   smithy.SchemaExtensions
-	eDeleteBackendAuthResponse_AppId                             smithy.SchemaExtensions
-	eDeleteBackendAuthResponse_BackendEnvironmentName            smithy.SchemaExtensions
-	eDeleteBackendAuthResponse_Error                             smithy.SchemaExtensions
-	eDeleteBackendAuthResponse_JobId                             smithy.SchemaExtensions
-	eDeleteBackendAuthResponse_Operation                         smithy.SchemaExtensions
-	eDeleteBackendAuthResponse_Status                            smithy.SchemaExtensions
-	eDeleteBackendRequest                                        smithy.SchemaExtensions
-	eDeleteBackendRequest_AppId                                  smithy.SchemaExtensions
-	eDeleteBackendRequest_BackendEnvironmentName                 smithy.SchemaExtensions
-	eDeleteBackendResponse                                       smithy.SchemaExtensions
-	eDeleteBackendResponse_AppId                                 smithy.SchemaExtensions
-	eDeleteBackendResponse_BackendEnvironmentName                smithy.SchemaExtensions
-	eDeleteBackendResponse_Error                                 smithy.SchemaExtensions
-	eDeleteBackendResponse_JobId                                 smithy.SchemaExtensions
-	eDeleteBackendResponse_Operation                             smithy.SchemaExtensions
-	eDeleteBackendResponse_Status                                smithy.SchemaExtensions
-	eDeleteBackendStorageRequest                                 smithy.SchemaExtensions
-	eDeleteBackendStorageRequest_AppId                           smithy.SchemaExtensions
-	eDeleteBackendStorageRequest_BackendEnvironmentName          smithy.SchemaExtensions
-	eDeleteBackendStorageRequest_ResourceName                    smithy.SchemaExtensions
-	eDeleteBackendStorageRequest_ServiceName                     smithy.SchemaExtensions
-	eDeleteBackendStorageResponse                                smithy.SchemaExtensions
-	eDeleteBackendStorageResponse_AppId                          smithy.SchemaExtensions
-	eDeleteBackendStorageResponse_BackendEnvironmentName         smithy.SchemaExtensions
-	eDeleteBackendStorageResponse_JobId                          smithy.SchemaExtensions
-	eDeleteBackendStorageResponse_Status                         smithy.SchemaExtensions
-	eDeleteTokenRequest                                          smithy.SchemaExtensions
-	eDeleteTokenRequest_AppId                                    smithy.SchemaExtensions
-	eDeleteTokenRequest_SessionId                                smithy.SchemaExtensions
-	eDeleteTokenResponse                                         smithy.SchemaExtensions
-	eDeleteTokenResponse_IsSuccess                               smithy.SchemaExtensions
-	eGenerateBackendAPIModelsRequest                             smithy.SchemaExtensions
-	eGenerateBackendAPIModelsRequest_AppId                       smithy.SchemaExtensions
-	eGenerateBackendAPIModelsRequest_BackendEnvironmentName      smithy.SchemaExtensions
-	eGenerateBackendAPIModelsRequest_ResourceName                smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse                            smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse_AppId                      smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse_BackendEnvironmentName     smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse_Error                      smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse_JobId                      smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse_Operation                  smithy.SchemaExtensions
-	eGenerateBackendAPIModelsResponse_Status                     smithy.SchemaExtensions
-	eGetBackendAPIRequest                                        smithy.SchemaExtensions
-	eGetBackendAPIRequest_AppId                                  smithy.SchemaExtensions
-	eGetBackendAPIRequest_BackendEnvironmentName                 smithy.SchemaExtensions
-	eGetBackendAPIRequest_ResourceConfig                         smithy.SchemaExtensions
-	eGetBackendAPIRequest_ResourceName                           smithy.SchemaExtensions
-	eGetBackendAPIModelsRequest                                  smithy.SchemaExtensions
-	eGetBackendAPIModelsRequest_AppId                            smithy.SchemaExtensions
-	eGetBackendAPIModelsRequest_BackendEnvironmentName           smithy.SchemaExtensions
-	eGetBackendAPIModelsRequest_ResourceName                     smithy.SchemaExtensions
-	eGetBackendAPIModelsResponse                                 smithy.SchemaExtensions
-	eGetBackendAPIModelsResponse_Models                          smithy.SchemaExtensions
-	eGetBackendAPIModelsResponse_Status                          smithy.SchemaExtensions
-	eGetBackendAPIModelsResponse_ModelIntrospectionSchema        smithy.SchemaExtensions
-	eGetBackendAPIResponse                                       smithy.SchemaExtensions
-	eGetBackendAPIResponse_AppId                                 smithy.SchemaExtensions
-	eGetBackendAPIResponse_BackendEnvironmentName                smithy.SchemaExtensions
-	eGetBackendAPIResponse_Error                                 smithy.SchemaExtensions
-	eGetBackendAPIResponse_ResourceConfig                        smithy.SchemaExtensions
-	eGetBackendAPIResponse_ResourceName                          smithy.SchemaExtensions
-	eGetBackendAuthRequest                                       smithy.SchemaExtensions
-	eGetBackendAuthRequest_AppId                                 smithy.SchemaExtensions
-	eGetBackendAuthRequest_BackendEnvironmentName                smithy.SchemaExtensions
-	eGetBackendAuthRequest_ResourceName                          smithy.SchemaExtensions
-	eGetBackendAuthResponse                                      smithy.SchemaExtensions
-	eGetBackendAuthResponse_AppId                                smithy.SchemaExtensions
-	eGetBackendAuthResponse_BackendEnvironmentName               smithy.SchemaExtensions
-	eGetBackendAuthResponse_Error                                smithy.SchemaExtensions
-	eGetBackendAuthResponse_ResourceConfig                       smithy.SchemaExtensions
-	eGetBackendAuthResponse_ResourceName                         smithy.SchemaExtensions
-	eGetBackendRequest                                           smithy.SchemaExtensions
-	eGetBackendRequest_AppId                                     smithy.SchemaExtensions
-	eGetBackendRequest_BackendEnvironmentName                    smithy.SchemaExtensions
-	eGetBackendJobRequest                                        smithy.SchemaExtensions
-	eGetBackendJobRequest_AppId                                  smithy.SchemaExtensions
-	eGetBackendJobRequest_BackendEnvironmentName                 smithy.SchemaExtensions
-	eGetBackendJobRequest_JobId                                  smithy.SchemaExtensions
-	eGetBackendJobResponse                                       smithy.SchemaExtensions
-	eGetBackendJobResponse_AppId                                 smithy.SchemaExtensions
-	eGetBackendJobResponse_BackendEnvironmentName                smithy.SchemaExtensions
-	eGetBackendJobResponse_CreateTime                            smithy.SchemaExtensions
-	eGetBackendJobResponse_Error                                 smithy.SchemaExtensions
-	eGetBackendJobResponse_JobId                                 smithy.SchemaExtensions
-	eGetBackendJobResponse_Operation                             smithy.SchemaExtensions
-	eGetBackendJobResponse_Status                                smithy.SchemaExtensions
-	eGetBackendJobResponse_UpdateTime                            smithy.SchemaExtensions
-	eGetBackendResponse                                          smithy.SchemaExtensions
-	eGetBackendResponse_AmplifyFeatureFlags                      smithy.SchemaExtensions
-	eGetBackendResponse_AmplifyMetaConfig                        smithy.SchemaExtensions
-	eGetBackendResponse_AppId                                    smithy.SchemaExtensions
-	eGetBackendResponse_AppName                                  smithy.SchemaExtensions
-	eGetBackendResponse_BackendEnvironmentList                   smithy.SchemaExtensions
-	eGetBackendResponse_BackendEnvironmentName                   smithy.SchemaExtensions
-	eGetBackendResponse_Error                                    smithy.SchemaExtensions
-	eGetBackendStorageRequest                                    smithy.SchemaExtensions
-	eGetBackendStorageRequest_AppId                              smithy.SchemaExtensions
-	eGetBackendStorageRequest_BackendEnvironmentName             smithy.SchemaExtensions
-	eGetBackendStorageRequest_ResourceName                       smithy.SchemaExtensions
-	eGetBackendStorageResponse                                   smithy.SchemaExtensions
-	eGetBackendStorageResponse_AppId                             smithy.SchemaExtensions
-	eGetBackendStorageResponse_BackendEnvironmentName            smithy.SchemaExtensions
-	eGetBackendStorageResponse_ResourceConfig                    smithy.SchemaExtensions
-	eGetBackendStorageResponse_ResourceName                      smithy.SchemaExtensions
-	eGetTokenRequest                                             smithy.SchemaExtensions
-	eGetTokenRequest_AppId                                       smithy.SchemaExtensions
-	eGetTokenRequest_SessionId                                   smithy.SchemaExtensions
-	eGetTokenResponse                                            smithy.SchemaExtensions
-	eGetTokenResponse_AppId                                      smithy.SchemaExtensions
-	eGetTokenResponse_ChallengeCode                              smithy.SchemaExtensions
-	eGetTokenResponse_SessionId                                  smithy.SchemaExtensions
-	eGetTokenResponse_Ttl                                        smithy.SchemaExtensions
-	eImportBackendAuthRequest                                    smithy.SchemaExtensions
-	eImportBackendAuthRequest_AppId                              smithy.SchemaExtensions
-	eImportBackendAuthRequest_BackendEnvironmentName             smithy.SchemaExtensions
-	eImportBackendAuthRequest_IdentityPoolId                     smithy.SchemaExtensions
-	eImportBackendAuthRequest_NativeClientId                     smithy.SchemaExtensions
-	eImportBackendAuthRequest_UserPoolId                         smithy.SchemaExtensions
-	eImportBackendAuthRequest_WebClientId                        smithy.SchemaExtensions
-	eImportBackendAuthResponse                                   smithy.SchemaExtensions
-	eImportBackendAuthResponse_AppId                             smithy.SchemaExtensions
-	eImportBackendAuthResponse_BackendEnvironmentName            smithy.SchemaExtensions
-	eImportBackendAuthResponse_Error                             smithy.SchemaExtensions
-	eImportBackendAuthResponse_JobId                             smithy.SchemaExtensions
-	eImportBackendAuthResponse_Operation                         smithy.SchemaExtensions
-	eImportBackendAuthResponse_Status                            smithy.SchemaExtensions
-	eImportBackendStorageRequest                                 smithy.SchemaExtensions
-	eImportBackendStorageRequest_AppId                           smithy.SchemaExtensions
-	eImportBackendStorageRequest_BackendEnvironmentName          smithy.SchemaExtensions
-	eImportBackendStorageRequest_BucketName                      smithy.SchemaExtensions
-	eImportBackendStorageRequest_ServiceName                     smithy.SchemaExtensions
-	eImportBackendStorageResponse                                smithy.SchemaExtensions
-	eImportBackendStorageResponse_AppId                          smithy.SchemaExtensions
-	eImportBackendStorageResponse_BackendEnvironmentName         smithy.SchemaExtensions
-	eImportBackendStorageResponse_JobId                          smithy.SchemaExtensions
-	eImportBackendStorageResponse_Status                         smithy.SchemaExtensions
-	eListBackendJobsRequest                                      smithy.SchemaExtensions
-	eListBackendJobsRequest_AppId                                smithy.SchemaExtensions
-	eListBackendJobsRequest_BackendEnvironmentName               smithy.SchemaExtensions
-	eListBackendJobsRequest_JobId                                smithy.SchemaExtensions
-	eListBackendJobsRequest_MaxResults                           smithy.SchemaExtensions
-	eListBackendJobsRequest_NextToken                            smithy.SchemaExtensions
-	eListBackendJobsRequest_Operation                            smithy.SchemaExtensions
-	eListBackendJobsRequest_Status                               smithy.SchemaExtensions
-	eListBackendJobsResponse                                     smithy.SchemaExtensions
-	eListBackendJobsResponse_Jobs                                smithy.SchemaExtensions
-	eListBackendJobsResponse_NextToken                           smithy.SchemaExtensions
-	eListS3BucketsRequest                                        smithy.SchemaExtensions
-	eListS3BucketsRequest_NextToken                              smithy.SchemaExtensions
-	eListS3BucketsResponse                                       smithy.SchemaExtensions
-	eListS3BucketsResponse_Buckets                               smithy.SchemaExtensions
-	eListS3BucketsResponse_NextToken                             smithy.SchemaExtensions
-	eRemoveAllBackendsRequest                                    smithy.SchemaExtensions
-	eRemoveAllBackendsRequest_AppId                              smithy.SchemaExtensions
-	eRemoveAllBackendsRequest_CleanAmplifyApp                    smithy.SchemaExtensions
-	eRemoveAllBackendsResponse                                   smithy.SchemaExtensions
-	eRemoveAllBackendsResponse_AppId                             smithy.SchemaExtensions
-	eRemoveAllBackendsResponse_Error                             smithy.SchemaExtensions
-	eRemoveAllBackendsResponse_JobId                             smithy.SchemaExtensions
-	eRemoveAllBackendsResponse_Operation                         smithy.SchemaExtensions
-	eRemoveAllBackendsResponse_Status                            smithy.SchemaExtensions
-	eRemoveBackendConfigRequest                                  smithy.SchemaExtensions
-	eRemoveBackendConfigRequest_AppId                            smithy.SchemaExtensions
-	eRemoveBackendConfigResponse                                 smithy.SchemaExtensions
-	eRemoveBackendConfigResponse_Error                           smithy.SchemaExtensions
-	eUpdateBackendAPIRequest                                     smithy.SchemaExtensions
-	eUpdateBackendAPIRequest_AppId                               smithy.SchemaExtensions
-	eUpdateBackendAPIRequest_BackendEnvironmentName              smithy.SchemaExtensions
-	eUpdateBackendAPIRequest_ResourceConfig                      smithy.SchemaExtensions
-	eUpdateBackendAPIRequest_ResourceName                        smithy.SchemaExtensions
-	eUpdateBackendAPIResponse                                    smithy.SchemaExtensions
-	eUpdateBackendAPIResponse_AppId                              smithy.SchemaExtensions
-	eUpdateBackendAPIResponse_BackendEnvironmentName             smithy.SchemaExtensions
-	eUpdateBackendAPIResponse_Error                              smithy.SchemaExtensions
-	eUpdateBackendAPIResponse_JobId                              smithy.SchemaExtensions
-	eUpdateBackendAPIResponse_Operation                          smithy.SchemaExtensions
-	eUpdateBackendAPIResponse_Status                             smithy.SchemaExtensions
-	eUpdateBackendAuthRequest                                    smithy.SchemaExtensions
-	eUpdateBackendAuthRequest_AppId                              smithy.SchemaExtensions
-	eUpdateBackendAuthRequest_BackendEnvironmentName             smithy.SchemaExtensions
-	eUpdateBackendAuthRequest_ResourceConfig                     smithy.SchemaExtensions
-	eUpdateBackendAuthRequest_ResourceName                       smithy.SchemaExtensions
-	eUpdateBackendAuthResponse                                   smithy.SchemaExtensions
-	eUpdateBackendAuthResponse_AppId                             smithy.SchemaExtensions
-	eUpdateBackendAuthResponse_BackendEnvironmentName            smithy.SchemaExtensions
-	eUpdateBackendAuthResponse_Error                             smithy.SchemaExtensions
-	eUpdateBackendAuthResponse_JobId                             smithy.SchemaExtensions
-	eUpdateBackendAuthResponse_Operation                         smithy.SchemaExtensions
-	eUpdateBackendAuthResponse_Status                            smithy.SchemaExtensions
-	eUpdateBackendConfigRequest                                  smithy.SchemaExtensions
-	eUpdateBackendConfigRequest_AppId                            smithy.SchemaExtensions
-	eUpdateBackendConfigRequest_LoginAuthConfig                  smithy.SchemaExtensions
-	eUpdateBackendConfigResponse                                 smithy.SchemaExtensions
-	eUpdateBackendConfigResponse_AppId                           smithy.SchemaExtensions
-	eUpdateBackendConfigResponse_BackendManagerAppId             smithy.SchemaExtensions
-	eUpdateBackendConfigResponse_Error                           smithy.SchemaExtensions
-	eUpdateBackendConfigResponse_LoginAuthConfig                 smithy.SchemaExtensions
-	eUpdateBackendJobRequest                                     smithy.SchemaExtensions
-	eUpdateBackendJobRequest_AppId                               smithy.SchemaExtensions
-	eUpdateBackendJobRequest_BackendEnvironmentName              smithy.SchemaExtensions
-	eUpdateBackendJobRequest_JobId                               smithy.SchemaExtensions
-	eUpdateBackendJobRequest_Operation                           smithy.SchemaExtensions
-	eUpdateBackendJobRequest_Status                              smithy.SchemaExtensions
-	eUpdateBackendJobResponse                                    smithy.SchemaExtensions
-	eUpdateBackendJobResponse_AppId                              smithy.SchemaExtensions
-	eUpdateBackendJobResponse_BackendEnvironmentName             smithy.SchemaExtensions
-	eUpdateBackendJobResponse_CreateTime                         smithy.SchemaExtensions
-	eUpdateBackendJobResponse_Error                              smithy.SchemaExtensions
-	eUpdateBackendJobResponse_JobId                              smithy.SchemaExtensions
-	eUpdateBackendJobResponse_Operation                          smithy.SchemaExtensions
-	eUpdateBackendJobResponse_Status                             smithy.SchemaExtensions
-	eUpdateBackendJobResponse_UpdateTime                         smithy.SchemaExtensions
-	eUpdateBackendStorageRequest                                 smithy.SchemaExtensions
-	eUpdateBackendStorageRequest_AppId                           smithy.SchemaExtensions
-	eUpdateBackendStorageRequest_BackendEnvironmentName          smithy.SchemaExtensions
-	eUpdateBackendStorageRequest_ResourceConfig                  smithy.SchemaExtensions
-	eUpdateBackendStorageRequest_ResourceName                    smithy.SchemaExtensions
-	eUpdateBackendStorageResponse                                smithy.SchemaExtensions
-	eUpdateBackendStorageResponse_AppId                          smithy.SchemaExtensions
-	eUpdateBackendStorageResponse_BackendEnvironmentName         smithy.SchemaExtensions
-	eUpdateBackendStorageResponse_JobId                          smithy.SchemaExtensions
-	eUpdateBackendStorageResponse_Status                         smithy.SchemaExtensions
+const ns = "com.amazonaws.amplifybackend"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iCloneBackend                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CloneBackend"}
-	iCreateBackend                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackend"}
-	iCreateBackendAPI                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAPI"}
-	iCreateBackendAuth                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuth"}
-	iCreateBackendConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendConfig"}
-	iCreateBackendStorage                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendStorage"}
-	iCreateToken                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateToken"}
-	iDeleteBackend                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackend"}
-	iDeleteBackendAPI                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendAPI"}
-	iDeleteBackendAuth                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendAuth"}
-	iDeleteBackendStorage                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendStorage"}
-	iDeleteToken                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteToken"}
-	iGenerateBackendAPIModels                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GenerateBackendAPIModels"}
-	iGetBackend                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackend"}
-	iGetBackendAPI                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAPI"}
-	iGetBackendAPIModels                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAPIModels"}
-	iGetBackendAuth                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAuth"}
-	iGetBackendJob                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendJob"}
-	iGetBackendStorage                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendStorage"}
-	iGetToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetToken"}
-	iImportBackendAuth                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ImportBackendAuth"}
-	iImportBackendStorage                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ImportBackendStorage"}
-	iListBackendJobs                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListBackendJobs"}
-	iListS3Buckets                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListS3Buckets"}
-	iRemoveAllBackends                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RemoveAllBackends"}
-	iRemoveBackendConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RemoveBackendConfig"}
-	iUpdateBackendAPI                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAPI"}
-	iUpdateBackendAuth                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuth"}
-	iUpdateBackendConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendConfig"}
-	iUpdateBackendJob                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendJob"}
-	iUpdateBackendStorage                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendStorage"}
-	i_AmplifyBackend                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "AmplifyBackend"}
-	i___boolean                                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "__boolean"}
-	i___double                                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "__double"}
-	i___integerMin1Max25                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "__integerMin1Max25"}
-	i___string                                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "__string"}
-	iAdditionalConstraintsElement               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "AdditionalConstraintsElement"}
-	iAuthenticatedElement                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "AuthenticatedElement"}
-	iAuthResources                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "AuthResources"}
-	iBackendAPIAppSyncAuthSettings              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendAPIAppSyncAuthSettings"}
-	iBackendAPIAuthType                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendAPIAuthType"}
-	iBackendAPIConflictResolution               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendAPIConflictResolution"}
-	iBackendAPIResourceConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendAPIResourceConfig"}
-	iBackendAuthAppleProviderConfig             = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendAuthAppleProviderConfig"}
-	iBackendAuthSocialProviderConfig            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendAuthSocialProviderConfig"}
-	iBackendJobRespObj                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendJobRespObj"}
-	iBackendStoragePermissions                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BackendStoragePermissions"}
-	iBadRequestException                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "BadRequestException"}
-	iCreateBackendAuthForgotPasswordConfig      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthForgotPasswordConfig"}
-	iCreateBackendAuthIdentityPoolConfig        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthIdentityPoolConfig"}
-	iCreateBackendAuthMFAConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthMFAConfig"}
-	iCreateBackendAuthOAuthConfig               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthOAuthConfig"}
-	iCreateBackendAuthPasswordPolicyConfig      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthPasswordPolicyConfig"}
-	iCreateBackendAuthResourceConfig            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthResourceConfig"}
-	iCreateBackendAuthUserPoolConfig            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthUserPoolConfig"}
-	iCreateBackendAuthVerificationMessageConfig = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthVerificationMessageConfig"}
-	iCreateBackendStorageResourceConfig         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendStorageResourceConfig"}
-	iDeliveryMethod                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeliveryMethod"}
-	iEmailSettings                              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "EmailSettings"}
-	iGatewayTimeoutException                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GatewayTimeoutException"}
-	iGetBackendStorageResourceConfig            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendStorageResourceConfig"}
-	i_ListOf__string                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOf__string"}
-	i_ListOfAdditionalConstraintsElement        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfAdditionalConstraintsElement"}
-	i_ListOfAuthenticatedElement                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfAuthenticatedElement"}
-	i_ListOfBackendAPIAuthType                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfBackendAPIAuthType"}
-	i_ListOfBackendJobRespObj                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfBackendJobRespObj"}
-	i_ListOfMfaTypesElement                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfMfaTypesElement"}
-	i_ListOfOAuthScopesElement                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfOAuthScopesElement"}
-	i_ListOfRequiredSignUpAttributesElement     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfRequiredSignUpAttributesElement"}
-	i_ListOfS3BucketInfo                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfS3BucketInfo"}
-	i_ListOfUnAuthenticatedElement              = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListOfUnAuthenticatedElement"}
-	iLoginAuthConfigReqObj                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "LoginAuthConfigReqObj"}
-	iMFAMode                                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "MFAMode"}
-	iMfaTypesElement                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "MfaTypesElement"}
-	iMode                                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "Mode"}
-	iNotFoundException                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "NotFoundException"}
-	iOAuthGrantType                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "OAuthGrantType"}
-	iOAuthScopesElement                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "OAuthScopesElement"}
-	iRequiredSignUpAttributesElement            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RequiredSignUpAttributesElement"}
-	iResolutionStrategy                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ResolutionStrategy"}
-	iResourceConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ResourceConfig"}
-	iS3BucketInfo                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "S3BucketInfo"}
-	iService                                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "Service"}
-	iServiceName                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ServiceName"}
-	iSettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "Settings"}
-	iSignInMethod                               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "SignInMethod"}
-	iSmsSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "SmsSettings"}
-	iSocialProviderSettings                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "SocialProviderSettings"}
-	iStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "Status"}
-	iTooManyRequestsException                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "TooManyRequestsException"}
-	iUnAuthenticatedElement                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UnAuthenticatedElement"}
-	iUpdateBackendAuthForgotPasswordConfig      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthForgotPasswordConfig"}
-	iUpdateBackendAuthIdentityPoolConfig        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthIdentityPoolConfig"}
-	iUpdateBackendAuthMFAConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthMFAConfig"}
-	iUpdateBackendAuthOAuthConfig               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthOAuthConfig"}
-	iUpdateBackendAuthPasswordPolicyConfig      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthPasswordPolicyConfig"}
-	iUpdateBackendAuthResourceConfig            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthResourceConfig"}
-	iUpdateBackendAuthUserPoolConfig            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthUserPoolConfig"}
-	iUpdateBackendAuthVerificationMessageConfig = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthVerificationMessageConfig"}
-	iUpdateBackendStorageResourceConfig         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendStorageResourceConfig"}
-	iCloneBackendRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CloneBackendRequest"}
-	iCloneBackendResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CloneBackendResponse"}
-	iCreateBackendAPIRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAPIRequest"}
-	iCreateBackendAPIResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAPIResponse"}
-	iCreateBackendAuthRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthRequest"}
-	iCreateBackendAuthResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendAuthResponse"}
-	iCreateBackendConfigRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendConfigRequest"}
-	iCreateBackendConfigResponse                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendConfigResponse"}
-	iCreateBackendRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendRequest"}
-	iCreateBackendResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendResponse"}
-	iCreateBackendStorageRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendStorageRequest"}
-	iCreateBackendStorageResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateBackendStorageResponse"}
-	iCreateTokenRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateTokenRequest"}
-	iCreateTokenResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "CreateTokenResponse"}
-	iDeleteBackendAPIRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendAPIRequest"}
-	iDeleteBackendAPIResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendAPIResponse"}
-	iDeleteBackendAuthRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendAuthRequest"}
-	iDeleteBackendAuthResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendAuthResponse"}
-	iDeleteBackendRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendRequest"}
-	iDeleteBackendResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendResponse"}
-	iDeleteBackendStorageRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendStorageRequest"}
-	iDeleteBackendStorageResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteBackendStorageResponse"}
-	iDeleteTokenRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteTokenRequest"}
-	iDeleteTokenResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "DeleteTokenResponse"}
-	iGenerateBackendAPIModelsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GenerateBackendAPIModelsRequest"}
-	iGenerateBackendAPIModelsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GenerateBackendAPIModelsResponse"}
-	iGetBackendAPIRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAPIRequest"}
-	iGetBackendAPIModelsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAPIModelsRequest"}
-	iGetBackendAPIModelsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAPIModelsResponse"}
-	iGetBackendAPIResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAPIResponse"}
-	iGetBackendAuthRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAuthRequest"}
-	iGetBackendAuthResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendAuthResponse"}
-	iGetBackendRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendRequest"}
-	iGetBackendJobRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendJobRequest"}
-	iGetBackendJobResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendJobResponse"}
-	iGetBackendResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendResponse"}
-	iGetBackendStorageRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendStorageRequest"}
-	iGetBackendStorageResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetBackendStorageResponse"}
-	iGetTokenRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetTokenRequest"}
-	iGetTokenResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "GetTokenResponse"}
-	iImportBackendAuthRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ImportBackendAuthRequest"}
-	iImportBackendAuthResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ImportBackendAuthResponse"}
-	iImportBackendStorageRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ImportBackendStorageRequest"}
-	iImportBackendStorageResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ImportBackendStorageResponse"}
-	iListBackendJobsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListBackendJobsRequest"}
-	iListBackendJobsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListBackendJobsResponse"}
-	iListS3BucketsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListS3BucketsRequest"}
-	iListS3BucketsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "ListS3BucketsResponse"}
-	iRemoveAllBackendsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RemoveAllBackendsRequest"}
-	iRemoveAllBackendsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RemoveAllBackendsResponse"}
-	iRemoveBackendConfigRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RemoveBackendConfigRequest"}
-	iRemoveBackendConfigResponse                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "RemoveBackendConfigResponse"}
-	iUpdateBackendAPIRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAPIRequest"}
-	iUpdateBackendAPIResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAPIResponse"}
-	iUpdateBackendAuthRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthRequest"}
-	iUpdateBackendAuthResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendAuthResponse"}
-	iUpdateBackendConfigRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendConfigRequest"}
-	iUpdateBackendConfigResponse                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendConfigResponse"}
-	iUpdateBackendJobRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendJobRequest"}
-	iUpdateBackendJobResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendJobResponse"}
-	iUpdateBackendStorageRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendStorageRequest"}
-	iUpdateBackendStorageResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amplifybackend", Name: "UpdateBackendStorageResponse"}
-	pUnit                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e0Cku,
+	eYt6i,
+	eAmMN,
+	eUtQx,
+	eDFXr,
+	eU37h,
+	eCJs1,
+	emU6e,
+	ea91Y,
+	e8Jui,
+	eRELQ,
+	eplQp,
+	e87t7,
+	ehUpK,
+	er6iD,
+	e17F6,
+	ejVeU,
+	eJ9J2,
+	e0zAZ,
+	eNUsM,
+	eyr6z,
+	ezXmJ,
+	eRY4y,
+	eouiD,
+	eR6Dj,
+	eD51D,
+	e869h,
+	eS6oI,
+	eBNTE,
+	eptjv,
+	ei0pR,
+	ei3aW,
+	ezBjx,
+	eup66,
+	eGRtO,
+	eoC68,
+	eZ9Ub, e9mH4, epXmT, eFsiq, eTJxZ,
+	eej2J, et9Uh, eLRiY, eUKjh,
+	eiLdy, egJ6i, e0hsf,
+	erHkK, eGsmr, eq0O7, eESjT, ek2lX, efPZO, eAOaS, eWG6d, eW0Te,
+	eYOZG, eTcnt, enniL,
+	e5IlW, eZPu4,
+	eNm7g, eJdCe, epAVu, ealC0, ejb9r, ex9mY, eZ3US,
+	e3IIU, eunKX, eMmy6, eCrlK, e9zRR,
+	evgZO, eC0P0, e4Jkz,
+	eGpkC, e27bV, eEPfZ, ei1h7, ea0PR, eKqVH, eE33l, ej9b6, eYwla,
+	eda9N, eHtoM, eLesk,
+	efMKj, eAEtf,
+	eBLkV, evjAX, e6IJo, eBz9A,
+	esa4n, e6DGF, elhq7,
+	e0uAm, ebIbn, eYuEa,
+	edS3S, eYx72, edXqg, e6L4D, e3aBe, eUaLj, ecUcV,
+	eNClt, eEpsP, eQt55,
+	eOh2D, ep0sT, emxM6, elCvu, ecXuC,
+	eqX8e, e6Wn3, e6KTv, evUxP, eK2KW, e5Sy1, e9UGa, edypr, evwqc,
+	ejSyt, epu7y, eh4Vc, eBtUk,
+	eBzXU, esBVF, ekLof, ewXbt,
+	eZkuf, eHw7G, eAul0,
+	ewUwc, eSleP, eqSwD,
+	edLQf, eKnrN,
+	ehxOq, eWmju, eekBK, eLmty, eHxLx,
+	eEl14, eEXPU,
+	emhhL, e4GIc,
+	eYMXt, esKYc,
+	ebiuI, eIZuD,
+	eMQCS, euf2N,
+	ephgV, eP8c6,
+	eCncN, esGxe,
+	eM2Bp, eM7DU,
+	e4bVR, eyn8e,
+	eJKKC, eGtFM,
+	eIL51, e5qLo, eY4X2, eu4F8, ec1bG,
+	eYhbi, egyAl, e1REc, eHITb,
+	ehzpX, eEY2T, elQze,
+	eHzPI, eeIWs, ewEXS, eEAn2, eX8gd,
+	eoXX2, eXmQ2, eJNVh,
+	eMsUq, eEfe7, e0txo,
+	eF1d7, eCGDm, e5lbF, edzJB, emOKY, e3sHk,
+	ef4oq, euu4N, eqNaL, eClrw, eChcj, eY9vn, eVtB7, eei2U, e2A8m, e9lE4, eh4Wr, eV3Js, eLurr, e3Vc1, ea2a8, eh0YS, euDKF, eQmKB,
+	ektMq, esVxw, e7VTk, eNdCW, e07Wy,
+	ek3kt,
+	eLOAc, eyIQH, eBAjj,
+	eiqQT, e52S9,
+	ejTkv, eKKbh,
+	e6Xw3, evOHk, ed2gK,
+	eRR0Y, epKSU, eH8xh, etZBi, eKpe1,
+	euC4H, e9Sy0,
+	eyaq1, ehYzU, ePNud, eCAqg, erKdD,
+	ec8Ol, eaC1U, eMGFb,
+	erBxz, elThh, euCcj,
+	ed7bT, e93lq, erEvK, ePSit,
+	eHdd0, eXw6U, eTL3n, e84CI,
+	eb3DU, ePhdt,
+	eNkrQ, e0jhG, eALnS,
+	eYnWn, eGrVs, eHq25, eWuuR, eJyIt, egCEx, eA12O,
+	eOTtg, e5dOV, ee4y8,
+	eL7cg, eAZWI, e3qzd, eOyjj, ejxA4,
+	e9XkY, enABC, e6Lqo, e6ipv, esA0x, eyHNV,
+	e3ZsC, e5M94, ekCBz, eT6Vp,
+	esiQg, ekYlo, edPoe,
+	eouii, ePDyh, ekRmQ, edcLj,
+	eyavp, eoaYI, eYcSW, etnkD, eDgjM, ePfws, ePeqf,
+	eiZj3, eZdjU, eNQiy, eEMiR, eaKfG,
+	efzik, eoSmw, etTxb, eBXZx, eLlf0, egM6f, eOGVI,
+	eA1Or, eE52U, e4yK3, eXPgF, eZEfj,
+	eaFr8, eztx6, eeZlo, eMIAT, evNmY, eNMyK, enub5,
+	ei0Ac, e8vJo, eT3Ut,
+	edTpL, eonsT, erZdG, eztCi, ei6Ch,
+	euItn, emvx0, euKre, erUX9, extAl, e846M,
+	ejWsM, eD3fW, ekAM0, e7EaQ, eYgNO, ehefS, eg6hm,
+	eP7MR, ejFm0, eb9Ho, eW6yh, eShUr,
+	epccf, esY0C, eEzel, eCsDf, eAqCP,
+	e68er, epvPs,
+	edJdR, eLHbs, esZUZ, eb9IA, e8IUE,
+	eSAzq, etsYG, ePwbn, eCdat, eFhjd,
+	eOukI, eI9Ca, enxE0, e8Ix0, ekm2H, eLupZ, e0MVF,
+	etY5x, eqqYd, eRpxs, eIGMk,
+	e2xKn, eo6vO, eNVco, efbUI, e2Bpy, eMubb, ezkaK,
+	eDxAC, ejex6, eIHP3,
+	eyoXM, edfUQ, eDSpY, e70uy, eFRRL, ee4Xm, eADnC,
+	eCo3j, eywKT, ecQQk, e0LD0, eCBhT,
+	eXVrA, exS5O, e7JwM, eD19W, ewB2p,
+	egqeM, enmYT, eXsF1,
+	eg7NW, et9CT,
+	erWjC, e8CIV, erdPi, eaiJL,
+	eFgaL, eafGY, eBjUf, e5RUP, eP3dj, e69f9, eitKS,
+	eq5ct, e4mA5, epWaT, eO3yx, e15HL,
+	ekVAc, e2dqu, e3oVm, eloBK,
+	eyteK, eDxoP, ep7rG, ecnu8,
+	e0a8t, edWX3, eKfGJ, e3uXk, eHaTc, eOWkE,
+	eLImE, eYPdX, epw4b, exVUr,
+	euVfr, eU1mc, expmO, e8XJ7, eoPhs, eG4ic,
+	etlTy, ekgXW, eQDUe,
+	eV0EA, eL9nX, epQxO, eEOja,
+	egAzD, eMQqT, eezhv, eke6T, esKyd, eO8v4, eGHEf, eAaVY, ezgOL,
+	elcUL, eUGXK, eWUeM, eQM9i, eQOao, e7a9M, ebJuk, eZxsI,
+	eMgZ8, eg5LL, emuLc, ekTxo,
+	eA3Ho, ewMYw, eDvcf, e8PzO, eNrAL,
+	eTorZ, eFpLj, eL0fk,
+	eLTOr, ezaDU, eysji, eneHE, eUAjL,
+	eD2pK, eTRkt, eN8PT, eyA74, eBQtX, enO1q, evOoI,
+	ebP6j, e8c46, eltrI, eRRI6, exFZW, etjBD, etTQF,
+	eTReX, e9O30, erYv7, eOqlI, eIXnX,
+	ev68p, e8oa5, euq1M, eLo1x, eQUz1,
+	e2bxP, eorzc, e6gAO, evqf5, e0p5M, eMowu, efDbx, eUOAw,
+	eGkUf, eNxFR, ealOp,
+	edkZN, eHndw,
+	eddDq, e9F7F, eTlny,
+	eXTP3, eh9N2, eLbyj,
+	eUdcs, eXsCp, ee2eI, e7MlQ, eUqLF, eaLkV,
+	ejmkF, eWMbu,
+	euIs7, emZsu,
+	etnSp, eLAK4, eLu9K, ead4r, eMdJk,
+	ejE88, eznYK, eJaO7, eQAOo, eLioL, ecdHL, ea1Oi,
+	eHGXo, eD0ZA, eO70D, eOmD9, eE5IK,
+	ek6WV, eC5e3, eUwyH, emvBr, eCj23, emS9v, enE5N,
+	ePT60, eZ6OE, eb3VK,
+	eKRXI, eOHQ6, egeN7, eafpE, eLaP7,
+	eTqjK, eScpE, eoi9f, eAg0c, e4JP5, e1uh9,
+	eP4do, eemSb, eifbi, ejhvZ, eFwsr, eIm9p, eUvp7, emEpE, eaKmr,
+	edPeH, eybPr, eOAnM, eb0CP, eh6IX,
+	eQ8XG, eUUVC, eMiro, eEu4i, enQEN smithy.SchemaExtensions
+
+var i0Cku = n("CloneBackend")
+var iYt6i = n("CreateBackend")
+var iAmMN = n("CreateBackendAPI")
+var iUtQx = n("CreateBackendAuth")
+var iDFXr = n("CreateBackendConfig")
+var iU37h = n("CreateBackendStorage")
+var iCJs1 = n("CreateToken")
+var imU6e = n("DeleteBackend")
+var ia91Y = n("DeleteBackendAPI")
+var i8Jui = n("DeleteBackendAuth")
+var iRELQ = n("DeleteBackendStorage")
+var iplQp = n("DeleteToken")
+var i87t7 = n("GenerateBackendAPIModels")
+var ihUpK = n("GetBackend")
+var ir6iD = n("GetBackendAPI")
+var i17F6 = n("GetBackendAPIModels")
+var ijVeU = n("GetBackendAuth")
+var iJ9J2 = n("GetBackendJob")
+var i0zAZ = n("GetBackendStorage")
+var iNUsM = n("GetToken")
+var iyr6z = n("ImportBackendAuth")
+var izXmJ = n("ImportBackendStorage")
+var iRY4y = n("ListBackendJobs")
+var iouiD = n("ListS3Buckets")
+var iR6Dj = n("RemoveAllBackends")
+var iD51D = n("RemoveBackendConfig")
+var i869h = n("UpdateBackendAPI")
+var iS6oI = n("UpdateBackendAuth")
+var iBNTE = n("UpdateBackendConfig")
+var iptjv = n("UpdateBackendJob")
+var ii0pR = n("UpdateBackendStorage")
+var ii3aW = n("AmplifyBackend")
+var izBjx = n("__boolean")
+var iup66 = n("__double")
+var iGRtO = n("__integerMin1Max25")
+var ioC68 = n("__string")
+var iZ9Ub = n("AdditionalConstraintsElement")
+var iej2J = n("AuthenticatedElement")
+var iiLdy = n("AuthResources")
+var irHkK = n("BackendAPIAppSyncAuthSettings")
+var iYOZG = n("BackendAPIAuthType")
+var i5IlW = n("BackendAPIConflictResolution")
+var iNm7g = n("BackendAPIResourceConfig")
+var i3IIU = n("BackendAuthAppleProviderConfig")
+var ivgZO = n("BackendAuthSocialProviderConfig")
+var iGpkC = n("BackendJobRespObj")
+var ida9N = n("BackendStoragePermissions")
+var ifMKj = n("BadRequestException")
+var iBLkV = n("CreateBackendAuthForgotPasswordConfig")
+var isa4n = n("CreateBackendAuthIdentityPoolConfig")
+var i0uAm = n("CreateBackendAuthMFAConfig")
+var idS3S = n("CreateBackendAuthOAuthConfig")
+var iNClt = n("CreateBackendAuthPasswordPolicyConfig")
+var iOh2D = n("CreateBackendAuthResourceConfig")
+var iqX8e = n("CreateBackendAuthUserPoolConfig")
+var ijSyt = n("CreateBackendAuthVerificationMessageConfig")
+var iBzXU = n("CreateBackendStorageResourceConfig")
+var iZkuf = n("DeliveryMethod")
+var iwUwc = n("EmailSettings")
+var idLQf = n("GatewayTimeoutException")
+var ihxOq = n("GetBackendStorageResourceConfig")
+var iEl14 = n("ListOf__string")
+var imhhL = n("ListOfAdditionalConstraintsElement")
+var iYMXt = n("ListOfAuthenticatedElement")
+var ibiuI = n("ListOfBackendAPIAuthType")
+var iMQCS = n("ListOfBackendJobRespObj")
+var iphgV = n("ListOfMfaTypesElement")
+var iCncN = n("ListOfOAuthScopesElement")
+var iM2Bp = n("ListOfRequiredSignUpAttributesElement")
+var i4bVR = n("ListOfS3BucketInfo")
+var iJKKC = n("ListOfUnAuthenticatedElement")
+var iIL51 = n("LoginAuthConfigReqObj")
+var iYhbi = n("MFAMode")
+var ihzpX = n("MfaTypesElement")
+var iHzPI = n("Mode")
+var ioXX2 = n("NotFoundException")
+var iMsUq = n("OAuthGrantType")
+var iF1d7 = n("OAuthScopesElement")
+var if4oq = n("RequiredSignUpAttributesElement")
+var iktMq = n("ResolutionStrategy")
+var ik3kt = n("ResourceConfig")
+var iLOAc = n("S3BucketInfo")
+var iiqQT = n("Service")
+var ijTkv = n("ServiceName")
+var i6Xw3 = n("Settings")
+var iRR0Y = n("SignInMethod")
+var iuC4H = n("SmsSettings")
+var iyaq1 = n("SocialProviderSettings")
+var ic8Ol = n("Status")
+var irBxz = n("TooManyRequestsException")
+var id7bT = n("UnAuthenticatedElement")
+var iHdd0 = n("UpdateBackendAuthForgotPasswordConfig")
+var ib3DU = n("UpdateBackendAuthIdentityPoolConfig")
+var iNkrQ = n("UpdateBackendAuthMFAConfig")
+var iYnWn = n("UpdateBackendAuthOAuthConfig")
+var iOTtg = n("UpdateBackendAuthPasswordPolicyConfig")
+var iL7cg = n("UpdateBackendAuthResourceConfig")
+var i9XkY = n("UpdateBackendAuthUserPoolConfig")
+var i3ZsC = n("UpdateBackendAuthVerificationMessageConfig")
+var isiQg = n("UpdateBackendStorageResourceConfig")
+var iouii = n("CloneBackendRequest")
+var iyavp = n("CloneBackendResponse")
+var iiZj3 = n("CreateBackendAPIRequest")
+var ifzik = n("CreateBackendAPIResponse")
+var iA1Or = n("CreateBackendAuthRequest")
+var iaFr8 = n("CreateBackendAuthResponse")
+var ii0Ac = n("CreateBackendConfigRequest")
+var idTpL = n("CreateBackendConfigResponse")
+var iuItn = n("CreateBackendRequest")
+var ijWsM = n("CreateBackendResponse")
+var iP7MR = n("CreateBackendStorageRequest")
+var ipccf = n("CreateBackendStorageResponse")
+var i68er = n("CreateTokenRequest")
+var idJdR = n("CreateTokenResponse")
+var iSAzq = n("DeleteBackendAPIRequest")
+var iOukI = n("DeleteBackendAPIResponse")
+var itY5x = n("DeleteBackendAuthRequest")
+var i2xKn = n("DeleteBackendAuthResponse")
+var iDxAC = n("DeleteBackendRequest")
+var iyoXM = n("DeleteBackendResponse")
+var iCo3j = n("DeleteBackendStorageRequest")
+var iXVrA = n("DeleteBackendStorageResponse")
+var igqeM = n("DeleteTokenRequest")
+var ig7NW = n("DeleteTokenResponse")
+var irWjC = n("GenerateBackendAPIModelsRequest")
+var iFgaL = n("GenerateBackendAPIModelsResponse")
+var iq5ct = n("GetBackendAPIRequest")
+var ikVAc = n("GetBackendAPIModelsRequest")
+var iyteK = n("GetBackendAPIModelsResponse")
+var i0a8t = n("GetBackendAPIResponse")
+var iLImE = n("GetBackendAuthRequest")
+var iuVfr = n("GetBackendAuthResponse")
+var itlTy = n("GetBackendRequest")
+var iV0EA = n("GetBackendJobRequest")
+var igAzD = n("GetBackendJobResponse")
+var ilcUL = n("GetBackendResponse")
+var iMgZ8 = n("GetBackendStorageRequest")
+var iA3Ho = n("GetBackendStorageResponse")
+var iTorZ = n("GetTokenRequest")
+var iLTOr = n("GetTokenResponse")
+var iD2pK = n("ImportBackendAuthRequest")
+var ibP6j = n("ImportBackendAuthResponse")
+var iTReX = n("ImportBackendStorageRequest")
+var iv68p = n("ImportBackendStorageResponse")
+var i2bxP = n("ListBackendJobsRequest")
+var iGkUf = n("ListBackendJobsResponse")
+var idkZN = n("ListS3BucketsRequest")
+var iddDq = n("ListS3BucketsResponse")
+var iXTP3 = n("RemoveAllBackendsRequest")
+var iUdcs = n("RemoveAllBackendsResponse")
+var ijmkF = n("RemoveBackendConfigRequest")
+var iuIs7 = n("RemoveBackendConfigResponse")
+var itnSp = n("UpdateBackendAPIRequest")
+var ijE88 = n("UpdateBackendAPIResponse")
+var iHGXo = n("UpdateBackendAuthRequest")
+var ik6WV = n("UpdateBackendAuthResponse")
+var iPT60 = n("UpdateBackendConfigRequest")
+var iKRXI = n("UpdateBackendConfigResponse")
+var iTqjK = n("UpdateBackendJobRequest")
+var iP4do = n("UpdateBackendJobResponse")
+var idPeH = n("UpdateBackendStorageRequest")
+var iQ8XG = n("UpdateBackendStorageResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/environments/{BackendEnvironmentName}/clone",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/api",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/auth",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/config",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/storage",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/challenge",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/environments/{BackendEnvironmentName}/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/api/{BackendEnvironmentName}/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/auth/{BackendEnvironmentName}/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/storage/{BackendEnvironmentName}/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/challenge/{SessionId}/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/api/{BackendEnvironmentName}/generateModels",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/details",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/api/{BackendEnvironmentName}/details",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/api/{BackendEnvironmentName}/getModels",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/auth/{BackendEnvironmentName}/details",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/backend/{AppId}/job/{BackendEnvironmentName}/{JobId}",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/storage/{BackendEnvironmentName}/details",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/backend/{AppId}/challenge/{SessionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/auth/{BackendEnvironmentName}/import",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/storage/{BackendEnvironmentName}/import",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/job/{BackendEnvironmentName}",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/s3Buckets",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/config/remove",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/api/{BackendEnvironmentName}",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/auth/{BackendEnvironmentName}",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/config/update",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/job/{BackendEnvironmentName}/{JobId}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/backend/{AppId}/storage/{BackendEnvironmentName}",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cognitoUserPoolId"}}, DirectMask: 0x1}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "expirationTime"}}, DirectMask: 0x1}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDAuthTTL"}}, DirectMask: 0x1}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDClientId"}}, DirectMask: 0x1}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDIatTTL"}}, DirectMask: 0x1}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDIssueURL"}}, DirectMask: 0x1}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDProviderName"}}, DirectMask: 0x1}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mode"}}, DirectMask: 0x1}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "settings"}}, DirectMask: 0x1}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resolutionStrategy"}}, DirectMask: 0x1}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "additionalAuthTypes"}}, DirectMask: 0x1}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiName"}}, DirectMask: 0x1}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "conflictResolution"}}, DirectMask: 0x1}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "defaultAuthType"}}, DirectMask: 0x1}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "service"}}, DirectMask: 0x1}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transformSchema"}}, DirectMask: 0x1}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "client_id"}}, DirectMask: 0x1}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "key_id"}}, DirectMask: 0x1}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "private_key"}}, DirectMask: 0x1}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "team_id"}}, DirectMask: 0x1}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "client_secret"}}, DirectMask: 0x1}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "appId"}}, DirectMask: 0x1}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backendEnvironmentName"}}, DirectMask: 0x1}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "createTime"}}, DirectMask: 0x1}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "error"}}, DirectMask: 0x1}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "jobId"}}, DirectMask: 0x1}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operation"}}, DirectMask: 0x1}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "updateTime"}}, DirectMask: 0x1}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authenticated"}}, DirectMask: 0x1}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "unAuthenticated"}}, DirectMask: 0x1}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deliveryMethod"}}, DirectMask: 0x1}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "emailSettings"}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x1}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "smsSettings"}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x1}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityPoolName"}}, DirectMask: 0x1}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "unauthenticatedLogin"}}, DirectMask: 0x1}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainPrefix"}}, DirectMask: 0x1}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "oAuthGrantType"}}, DirectMask: 0x1}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "oAuthScopes"}}, DirectMask: 0x1}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "redirectSignInURIs"}}, DirectMask: 0x1}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "redirectSignOutURIs"}}, DirectMask: 0x1}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "socialProviderSettings"}}, DirectMask: 0x1}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "additionalConstraints"}}, DirectMask: 0x1}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "minimumLength"}}, DirectMask: 0x1}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authResources"}}, DirectMask: 0x1}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityPoolConfigs"}}, DirectMask: 0x1}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolConfigs"}}, DirectMask: 0x1}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "forgotPassword"}}, DirectMask: 0x1}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mfa"}}, DirectMask: 0x1}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "oAuth"}}, DirectMask: 0x1}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "passwordPolicy"}}, DirectMask: 0x1}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "requiredSignUpAttributes"}}, DirectMask: 0x1}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "signInMethod"}}, DirectMask: 0x1}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolName"}}, DirectMask: 0x1}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "verificationMessage"}}, DirectMask: 0x1}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bucketName"}}, DirectMask: 0x1}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "permissions"}}, DirectMask: 0x1}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serviceName"}}, DirectMask: 0x1}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "emailMessage"}}, DirectMask: 0x1}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "emailSubject"}}, DirectMask: 0x1}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "imported"}}, DirectMask: 0x1}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_cognito_identity_pool_id"}}, DirectMask: 0x1}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_cognito_region"}}, DirectMask: 0x1}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_user_pools_id"}}, DirectMask: 0x1}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_user_pools_web_client_id"}}, DirectMask: 0x1}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceType"}}, DirectMask: 0x1}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "creationDate"}}, DirectMask: 0x1}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mfaTypes"}}, DirectMask: 0x1}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "smsMessage"}}, DirectMask: 0x1}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "limitType"}}, DirectMask: 0x1}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetEnvironmentName"}}, DirectMask: 0x1}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceConfig"}}, DirectMask: 0x1}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceName"}}, DirectMask: 0x1}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backendManagerAppId"}}, DirectMask: 0x1}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "appName"}}, DirectMask: 0x1}
-var t116 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "challengeCode"}}, DirectMask: 0x1}
-var t117 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sessionId"}}, DirectMask: 0x1}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ttl"}}, DirectMask: 0x1}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "isSuccess"}}, DirectMask: 0x1}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "models"}}, DirectMask: 0x1}
-var t121 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "modelIntrospectionSchema"}}, DirectMask: 0x1}
-var t122 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "amplifyFeatureFlags"}}, DirectMask: 0x1}
-var t123 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "amplifyMetaConfig"}}, DirectMask: 0x1}
-var t124 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backendEnvironmentList"}}, DirectMask: 0x1}
-var t125 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityPoolId"}}, DirectMask: 0x1}
-var t126 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nativeClientId"}}, DirectMask: 0x1}
-var t127 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolId"}}, DirectMask: 0x1}
-var t128 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "webClientId"}}, DirectMask: 0x1}
-var t129 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxResults"}}, DirectMask: 0x1}
-var t130 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
-var t131 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "jobs"}}, DirectMask: 0x1}
-var t132 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "buckets"}}, DirectMask: 0x1}
-var t133 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cleanAmplifyApp"}}, DirectMask: 0x1}
-var t134 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "loginAuthConfig"}}, DirectMask: 0x1}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cognitoUserPoolId"}}, DirectMask: 0x1}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "expirationTime"}}, DirectMask: 0x1}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDAuthTTL"}}, DirectMask: 0x1}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDClientId"}}, DirectMask: 0x1}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDIatTTL"}}, DirectMask: 0x1}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDIssueURL"}}, DirectMask: 0x1}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openIDProviderName"}}, DirectMask: 0x1}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mode"}}, DirectMask: 0x1}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "settings"}}, DirectMask: 0x1}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resolutionStrategy"}}, DirectMask: 0x1}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "additionalAuthTypes"}}, DirectMask: 0x1}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiName"}}, DirectMask: 0x1}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "conflictResolution"}}, DirectMask: 0x1}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "defaultAuthType"}}, DirectMask: 0x1}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "service"}}, DirectMask: 0x1}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transformSchema"}}, DirectMask: 0x1}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "client_id"}}, DirectMask: 0x1}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "key_id"}}, DirectMask: 0x1}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "private_key"}}, DirectMask: 0x1}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "team_id"}}, DirectMask: 0x1}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "client_secret"}}, DirectMask: 0x1}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "appId"}}, DirectMask: 0x1}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backendEnvironmentName"}}, DirectMask: 0x1}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "createTime"}}, DirectMask: 0x1}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "error"}}, DirectMask: 0x1}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "jobId"}}, DirectMask: 0x1}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operation"}}, DirectMask: 0x1}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "updateTime"}}, DirectMask: 0x1}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authenticated"}}, DirectMask: 0x1}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "unAuthenticated"}}, DirectMask: 0x1}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deliveryMethod"}}, DirectMask: 0x1}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "emailSettings"}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x1}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "smsSettings"}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x1}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityPoolName"}}, DirectMask: 0x1}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "unauthenticatedLogin"}}, DirectMask: 0x1}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainPrefix"}}, DirectMask: 0x1}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "oAuthGrantType"}}, DirectMask: 0x1}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "oAuthScopes"}}, DirectMask: 0x1}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "redirectSignInURIs"}}, DirectMask: 0x1}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "redirectSignOutURIs"}}, DirectMask: 0x1}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "socialProviderSettings"}}, DirectMask: 0x1}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "additionalConstraints"}}, DirectMask: 0x1}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "minimumLength"}}, DirectMask: 0x1}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authResources"}}, DirectMask: 0x1}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityPoolConfigs"}}, DirectMask: 0x1}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolConfigs"}}, DirectMask: 0x1}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "forgotPassword"}}, DirectMask: 0x1}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mfa"}}, DirectMask: 0x1}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "oAuth"}}, DirectMask: 0x1}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "passwordPolicy"}}, DirectMask: 0x1}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "requiredSignUpAttributes"}}, DirectMask: 0x1}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "signInMethod"}}, DirectMask: 0x1}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolName"}}, DirectMask: 0x1}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "verificationMessage"}}, DirectMask: 0x1}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bucketName"}}, DirectMask: 0x1}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "permissions"}}, DirectMask: 0x1}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serviceName"}}, DirectMask: 0x1}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "emailMessage"}}, DirectMask: 0x1}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "emailSubject"}}, DirectMask: 0x1}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "imported"}}, DirectMask: 0x1}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_cognito_identity_pool_id"}}, DirectMask: 0x1}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_cognito_region"}}, DirectMask: 0x1}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_user_pools_id"}}, DirectMask: 0x1}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "aws_user_pools_web_client_id"}}, DirectMask: 0x1}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceType"}}, DirectMask: 0x1}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "creationDate"}}, DirectMask: 0x1}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mfaTypes"}}, DirectMask: 0x1}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "smsMessage"}}, DirectMask: 0x1}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "limitType"}}, DirectMask: 0x1}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetEnvironmentName"}}, DirectMask: 0x1}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceConfig"}}, DirectMask: 0x1}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceName"}}, DirectMask: 0x1}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backendManagerAppId"}}, DirectMask: 0x1}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "appName"}}, DirectMask: 0x1}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "challengeCode"}}, DirectMask: 0x1}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sessionId"}}, DirectMask: 0x1}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ttl"}}, DirectMask: 0x1}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "isSuccess"}}, DirectMask: 0x1}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "models"}}, DirectMask: 0x1}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "modelIntrospectionSchema"}}, DirectMask: 0x1}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "amplifyFeatureFlags"}}, DirectMask: 0x1}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "amplifyMetaConfig"}}, DirectMask: 0x1}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backendEnvironmentList"}}, DirectMask: 0x1}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityPoolId"}}, DirectMask: 0x1}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nativeClientId"}}, DirectMask: 0x1}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolId"}}, DirectMask: 0x1}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "webClientId"}}, DirectMask: 0x1}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxResults"}}, DirectMask: 0x1}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "jobs"}}, DirectMask: 0x1}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "buckets"}}, DirectMask: 0x1}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cleanAmplifyApp"}}, DirectMask: 0x1}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "loginAuthConfig"}}, DirectMask: 0x1}
 
-var mAdditionalConstraintsElement = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalConstraintsElement_REQUIRE_DIGIT, &sAdditionalConstraintsElement_REQUIRE_LOWERCASE, &sAdditionalConstraintsElement_REQUIRE_SYMBOL, &sAdditionalConstraintsElement_REQUIRE_UPPERCASE}}
-var mAuthenticatedElement = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticatedElement_READ, &sAuthenticatedElement_CREATE_AND_UPDATE, &sAuthenticatedElement_DELETE}}
-var mAuthResources = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthResources_USER_POOL_ONLY, &sAuthResources_IDENTITY_POOL_AND_USER_POOL}}
-var mBackendAPIAppSyncAuthSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendAPIAppSyncAuthSettings_CognitoUserPoolId, &sBackendAPIAppSyncAuthSettings_Description, &sBackendAPIAppSyncAuthSettings_ExpirationTime, &sBackendAPIAppSyncAuthSettings_OpenIDAuthTTL, &sBackendAPIAppSyncAuthSettings_OpenIDClientId, &sBackendAPIAppSyncAuthSettings_OpenIDIatTTL, &sBackendAPIAppSyncAuthSettings_OpenIDIssueURL, &sBackendAPIAppSyncAuthSettings_OpenIDProviderName}}
-var mBackendAPIAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendAPIAuthType_Mode, &sBackendAPIAuthType_Settings}}
-var mBackendAPIConflictResolution = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendAPIConflictResolution_ResolutionStrategy}}
-var mBackendAPIResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendAPIResourceConfig_AdditionalAuthTypes, &sBackendAPIResourceConfig_ApiName, &sBackendAPIResourceConfig_ConflictResolution, &sBackendAPIResourceConfig_DefaultAuthType, &sBackendAPIResourceConfig_Service, &sBackendAPIResourceConfig_TransformSchema}}
-var mBackendAuthAppleProviderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendAuthAppleProviderConfig_ClientId, &sBackendAuthAppleProviderConfig_KeyId, &sBackendAuthAppleProviderConfig_PrivateKey, &sBackendAuthAppleProviderConfig_TeamId}}
-var mBackendAuthSocialProviderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendAuthSocialProviderConfig_ClientId, &sBackendAuthSocialProviderConfig_ClientSecret}}
-var mBackendJobRespObj = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendJobRespObj_AppId, &sBackendJobRespObj_BackendEnvironmentName, &sBackendJobRespObj_CreateTime, &sBackendJobRespObj_Error, &sBackendJobRespObj_JobId, &sBackendJobRespObj_Operation, &sBackendJobRespObj_Status, &sBackendJobRespObj_UpdateTime}}
-var mBackendStoragePermissions = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendStoragePermissions_Authenticated, &sBackendStoragePermissions_UnAuthenticated}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_Message}}
-var mCreateBackendAuthForgotPasswordConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthForgotPasswordConfig_DeliveryMethod, &sCreateBackendAuthForgotPasswordConfig_EmailSettings, &sCreateBackendAuthForgotPasswordConfig_SmsSettings}}
-var mCreateBackendAuthIdentityPoolConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthIdentityPoolConfig_IdentityPoolName, &sCreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin}}
-var mCreateBackendAuthMFAConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthMFAConfig_MFAMode, &sCreateBackendAuthMFAConfig_Settings}}
-var mCreateBackendAuthOAuthConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthOAuthConfig_DomainPrefix, &sCreateBackendAuthOAuthConfig_OAuthGrantType, &sCreateBackendAuthOAuthConfig_OAuthScopes, &sCreateBackendAuthOAuthConfig_RedirectSignInURIs, &sCreateBackendAuthOAuthConfig_RedirectSignOutURIs, &sCreateBackendAuthOAuthConfig_SocialProviderSettings}}
-var mCreateBackendAuthPasswordPolicyConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthPasswordPolicyConfig_AdditionalConstraints, &sCreateBackendAuthPasswordPolicyConfig_MinimumLength}}
-var mCreateBackendAuthResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthResourceConfig_AuthResources, &sCreateBackendAuthResourceConfig_IdentityPoolConfigs, &sCreateBackendAuthResourceConfig_Service, &sCreateBackendAuthResourceConfig_UserPoolConfigs}}
-var mCreateBackendAuthUserPoolConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthUserPoolConfig_ForgotPassword, &sCreateBackendAuthUserPoolConfig_Mfa, &sCreateBackendAuthUserPoolConfig_OAuth, &sCreateBackendAuthUserPoolConfig_PasswordPolicy, &sCreateBackendAuthUserPoolConfig_RequiredSignUpAttributes, &sCreateBackendAuthUserPoolConfig_SignInMethod, &sCreateBackendAuthUserPoolConfig_UserPoolName, &sCreateBackendAuthUserPoolConfig_VerificationMessage}}
-var mCreateBackendAuthVerificationMessageConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthVerificationMessageConfig_DeliveryMethod, &sCreateBackendAuthVerificationMessageConfig_EmailSettings, &sCreateBackendAuthVerificationMessageConfig_SmsSettings}}
-var mCreateBackendStorageResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendStorageResourceConfig_BucketName, &sCreateBackendStorageResourceConfig_Permissions, &sCreateBackendStorageResourceConfig_ServiceName}}
-var mDeliveryMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryMethod_EMAIL, &sDeliveryMethod_SMS}}
-var mEmailSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailSettings_EmailMessage, &sEmailSettings_EmailSubject}}
-var mGatewayTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayTimeoutException_Message}}
-var mGetBackendStorageResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendStorageResourceConfig_BucketName, &sGetBackendStorageResourceConfig_Imported, &sGetBackendStorageResourceConfig_Permissions, &sGetBackendStorageResourceConfig_ServiceName}}
-var m_ListOf__string = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOf__string_member}}
-var m_ListOfAdditionalConstraintsElement = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfAdditionalConstraintsElement_member}}
-var m_ListOfAuthenticatedElement = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfAuthenticatedElement_member}}
-var m_ListOfBackendAPIAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfBackendAPIAuthType_member}}
-var m_ListOfBackendJobRespObj = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfBackendJobRespObj_member}}
-var m_ListOfMfaTypesElement = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfMfaTypesElement_member}}
-var m_ListOfOAuthScopesElement = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfOAuthScopesElement_member}}
-var m_ListOfRequiredSignUpAttributesElement = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfRequiredSignUpAttributesElement_member}}
-var m_ListOfS3BucketInfo = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfS3BucketInfo_member}}
-var m_ListOfUnAuthenticatedElement = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfUnAuthenticatedElement_member}}
-var mLoginAuthConfigReqObj = smithy.SchemaMembers{List: []*smithy.Schema{&sLoginAuthConfigReqObj_AwsCognitoIdentityPoolId, &sLoginAuthConfigReqObj_AwsCognitoRegion, &sLoginAuthConfigReqObj_AwsUserPoolsId, &sLoginAuthConfigReqObj_AwsUserPoolsWebClientId}}
-var mMFAMode = smithy.SchemaMembers{List: []*smithy.Schema{&sMFAMode_ON, &sMFAMode_OFF, &sMFAMode_OPTIONAL}}
-var mMfaTypesElement = smithy.SchemaMembers{List: []*smithy.Schema{&sMfaTypesElement_SMS, &sMfaTypesElement_TOTP}}
-var mMode = smithy.SchemaMembers{List: []*smithy.Schema{&sMode_API_KEY, &sMode_AWS_IAM, &sMode_AMAZON_COGNITO_USER_POOLS, &sMode_OPENID_CONNECT}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Message, &sNotFoundException_ResourceType}}
-var mOAuthGrantType = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthGrantType_CODE, &sOAuthGrantType_IMPLICIT}}
-var mOAuthScopesElement = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthScopesElement_PHONE, &sOAuthScopesElement_EMAIL, &sOAuthScopesElement_OPENID, &sOAuthScopesElement_PROFILE, &sOAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN}}
-var mRequiredSignUpAttributesElement = smithy.SchemaMembers{List: []*smithy.Schema{&sRequiredSignUpAttributesElement_ADDRESS, &sRequiredSignUpAttributesElement_BIRTHDATE, &sRequiredSignUpAttributesElement_EMAIL, &sRequiredSignUpAttributesElement_FAMILY_NAME, &sRequiredSignUpAttributesElement_GENDER, &sRequiredSignUpAttributesElement_GIVEN_NAME, &sRequiredSignUpAttributesElement_LOCALE, &sRequiredSignUpAttributesElement_MIDDLE_NAME, &sRequiredSignUpAttributesElement_NAME, &sRequiredSignUpAttributesElement_NICKNAME, &sRequiredSignUpAttributesElement_PHONE_NUMBER, &sRequiredSignUpAttributesElement_PICTURE, &sRequiredSignUpAttributesElement_PREFERRED_USERNAME, &sRequiredSignUpAttributesElement_PROFILE, &sRequiredSignUpAttributesElement_UPDATED_AT, &sRequiredSignUpAttributesElement_WEBSITE, &sRequiredSignUpAttributesElement_ZONE_INFO}, Hash: &hRequiredSignUpAttributesElement}
-var mResolutionStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sResolutionStrategy_OPTIMISTIC_CONCURRENCY, &sResolutionStrategy_LAMBDA, &sResolutionStrategy_AUTOMERGE, &sResolutionStrategy_NONE}}
-var mS3BucketInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketInfo_CreationDate, &sS3BucketInfo_Name}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_COGNITO}}
-var mServiceName = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceName_S3}}
-var mSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSettings_MfaTypes, &sSettings_SmsMessage}}
-var mSignInMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sSignInMethod_EMAIL, &sSignInMethod_EMAIL_AND_PHONE_NUMBER, &sSignInMethod_PHONE_NUMBER, &sSignInMethod_USERNAME}}
-var mSmsSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSmsSettings_SmsMessage}}
-var mSocialProviderSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSocialProviderSettings_Facebook, &sSocialProviderSettings_Google, &sSocialProviderSettings_LoginWithAmazon, &sSocialProviderSettings_SignInWithApple}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_LATEST, &sStatus_STALE}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_LimitType, &sTooManyRequestsException_Message}}
-var mUnAuthenticatedElement = smithy.SchemaMembers{List: []*smithy.Schema{&sUnAuthenticatedElement_READ, &sUnAuthenticatedElement_CREATE_AND_UPDATE, &sUnAuthenticatedElement_DELETE}}
-var mUpdateBackendAuthForgotPasswordConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthForgotPasswordConfig_DeliveryMethod, &sUpdateBackendAuthForgotPasswordConfig_EmailSettings, &sUpdateBackendAuthForgotPasswordConfig_SmsSettings}}
-var mUpdateBackendAuthIdentityPoolConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin}}
-var mUpdateBackendAuthMFAConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthMFAConfig_MFAMode, &sUpdateBackendAuthMFAConfig_Settings}}
-var mUpdateBackendAuthOAuthConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthOAuthConfig_DomainPrefix, &sUpdateBackendAuthOAuthConfig_OAuthGrantType, &sUpdateBackendAuthOAuthConfig_OAuthScopes, &sUpdateBackendAuthOAuthConfig_RedirectSignInURIs, &sUpdateBackendAuthOAuthConfig_RedirectSignOutURIs, &sUpdateBackendAuthOAuthConfig_SocialProviderSettings}}
-var mUpdateBackendAuthPasswordPolicyConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints, &sUpdateBackendAuthPasswordPolicyConfig_MinimumLength}}
-var mUpdateBackendAuthResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthResourceConfig_AuthResources, &sUpdateBackendAuthResourceConfig_IdentityPoolConfigs, &sUpdateBackendAuthResourceConfig_Service, &sUpdateBackendAuthResourceConfig_UserPoolConfigs}}
-var mUpdateBackendAuthUserPoolConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthUserPoolConfig_ForgotPassword, &sUpdateBackendAuthUserPoolConfig_Mfa, &sUpdateBackendAuthUserPoolConfig_OAuth, &sUpdateBackendAuthUserPoolConfig_PasswordPolicy, &sUpdateBackendAuthUserPoolConfig_VerificationMessage}}
-var mUpdateBackendAuthVerificationMessageConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthVerificationMessageConfig_DeliveryMethod, &sUpdateBackendAuthVerificationMessageConfig_EmailSettings, &sUpdateBackendAuthVerificationMessageConfig_SmsSettings}}
-var mUpdateBackendStorageResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendStorageResourceConfig_Permissions, &sUpdateBackendStorageResourceConfig_ServiceName}}
-var mCloneBackendRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCloneBackendRequest_AppId, &sCloneBackendRequest_BackendEnvironmentName, &sCloneBackendRequest_TargetEnvironmentName}}
-var mCloneBackendResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCloneBackendResponse_AppId, &sCloneBackendResponse_BackendEnvironmentName, &sCloneBackendResponse_Error, &sCloneBackendResponse_JobId, &sCloneBackendResponse_Operation, &sCloneBackendResponse_Status}}
-var mCreateBackendAPIRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAPIRequest_AppId, &sCreateBackendAPIRequest_BackendEnvironmentName, &sCreateBackendAPIRequest_ResourceConfig, &sCreateBackendAPIRequest_ResourceName}}
-var mCreateBackendAPIResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAPIResponse_AppId, &sCreateBackendAPIResponse_BackendEnvironmentName, &sCreateBackendAPIResponse_Error, &sCreateBackendAPIResponse_JobId, &sCreateBackendAPIResponse_Operation, &sCreateBackendAPIResponse_Status}}
-var mCreateBackendAuthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthRequest_AppId, &sCreateBackendAuthRequest_BackendEnvironmentName, &sCreateBackendAuthRequest_ResourceConfig, &sCreateBackendAuthRequest_ResourceName}}
-var mCreateBackendAuthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendAuthResponse_AppId, &sCreateBackendAuthResponse_BackendEnvironmentName, &sCreateBackendAuthResponse_Error, &sCreateBackendAuthResponse_JobId, &sCreateBackendAuthResponse_Operation, &sCreateBackendAuthResponse_Status}}
-var mCreateBackendConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendConfigRequest_AppId, &sCreateBackendConfigRequest_BackendManagerAppId}}
-var mCreateBackendConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendConfigResponse_AppId, &sCreateBackendConfigResponse_BackendEnvironmentName, &sCreateBackendConfigResponse_JobId, &sCreateBackendConfigResponse_Status}}
-var mCreateBackendRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendRequest_AppId, &sCreateBackendRequest_AppName, &sCreateBackendRequest_BackendEnvironmentName, &sCreateBackendRequest_ResourceConfig, &sCreateBackendRequest_ResourceName}}
-var mCreateBackendResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendResponse_AppId, &sCreateBackendResponse_BackendEnvironmentName, &sCreateBackendResponse_Error, &sCreateBackendResponse_JobId, &sCreateBackendResponse_Operation, &sCreateBackendResponse_Status}}
-var mCreateBackendStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendStorageRequest_AppId, &sCreateBackendStorageRequest_BackendEnvironmentName, &sCreateBackendStorageRequest_ResourceConfig, &sCreateBackendStorageRequest_ResourceName}}
-var mCreateBackendStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendStorageResponse_AppId, &sCreateBackendStorageResponse_BackendEnvironmentName, &sCreateBackendStorageResponse_JobId, &sCreateBackendStorageResponse_Status}}
-var mCreateTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTokenRequest_AppId}}
-var mCreateTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTokenResponse_AppId, &sCreateTokenResponse_ChallengeCode, &sCreateTokenResponse_SessionId, &sCreateTokenResponse_Ttl}}
-var mDeleteBackendAPIRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendAPIRequest_AppId, &sDeleteBackendAPIRequest_BackendEnvironmentName, &sDeleteBackendAPIRequest_ResourceConfig, &sDeleteBackendAPIRequest_ResourceName}}
-var mDeleteBackendAPIResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendAPIResponse_AppId, &sDeleteBackendAPIResponse_BackendEnvironmentName, &sDeleteBackendAPIResponse_Error, &sDeleteBackendAPIResponse_JobId, &sDeleteBackendAPIResponse_Operation, &sDeleteBackendAPIResponse_Status}}
-var mDeleteBackendAuthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendAuthRequest_AppId, &sDeleteBackendAuthRequest_BackendEnvironmentName, &sDeleteBackendAuthRequest_ResourceName}}
-var mDeleteBackendAuthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendAuthResponse_AppId, &sDeleteBackendAuthResponse_BackendEnvironmentName, &sDeleteBackendAuthResponse_Error, &sDeleteBackendAuthResponse_JobId, &sDeleteBackendAuthResponse_Operation, &sDeleteBackendAuthResponse_Status}}
-var mDeleteBackendRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendRequest_AppId, &sDeleteBackendRequest_BackendEnvironmentName}}
-var mDeleteBackendResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendResponse_AppId, &sDeleteBackendResponse_BackendEnvironmentName, &sDeleteBackendResponse_Error, &sDeleteBackendResponse_JobId, &sDeleteBackendResponse_Operation, &sDeleteBackendResponse_Status}}
-var mDeleteBackendStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendStorageRequest_AppId, &sDeleteBackendStorageRequest_BackendEnvironmentName, &sDeleteBackendStorageRequest_ResourceName, &sDeleteBackendStorageRequest_ServiceName}}
-var mDeleteBackendStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendStorageResponse_AppId, &sDeleteBackendStorageResponse_BackendEnvironmentName, &sDeleteBackendStorageResponse_JobId, &sDeleteBackendStorageResponse_Status}}
-var mDeleteTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTokenRequest_AppId, &sDeleteTokenRequest_SessionId}}
-var mDeleteTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTokenResponse_IsSuccess}}
-var mGenerateBackendAPIModelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateBackendAPIModelsRequest_AppId, &sGenerateBackendAPIModelsRequest_BackendEnvironmentName, &sGenerateBackendAPIModelsRequest_ResourceName}}
-var mGenerateBackendAPIModelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateBackendAPIModelsResponse_AppId, &sGenerateBackendAPIModelsResponse_BackendEnvironmentName, &sGenerateBackendAPIModelsResponse_Error, &sGenerateBackendAPIModelsResponse_JobId, &sGenerateBackendAPIModelsResponse_Operation, &sGenerateBackendAPIModelsResponse_Status}}
-var mGetBackendAPIRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendAPIRequest_AppId, &sGetBackendAPIRequest_BackendEnvironmentName, &sGetBackendAPIRequest_ResourceConfig, &sGetBackendAPIRequest_ResourceName}}
-var mGetBackendAPIModelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendAPIModelsRequest_AppId, &sGetBackendAPIModelsRequest_BackendEnvironmentName, &sGetBackendAPIModelsRequest_ResourceName}}
-var mGetBackendAPIModelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendAPIModelsResponse_Models, &sGetBackendAPIModelsResponse_Status, &sGetBackendAPIModelsResponse_ModelIntrospectionSchema}}
-var mGetBackendAPIResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendAPIResponse_AppId, &sGetBackendAPIResponse_BackendEnvironmentName, &sGetBackendAPIResponse_Error, &sGetBackendAPIResponse_ResourceConfig, &sGetBackendAPIResponse_ResourceName}}
-var mGetBackendAuthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendAuthRequest_AppId, &sGetBackendAuthRequest_BackendEnvironmentName, &sGetBackendAuthRequest_ResourceName}}
-var mGetBackendAuthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendAuthResponse_AppId, &sGetBackendAuthResponse_BackendEnvironmentName, &sGetBackendAuthResponse_Error, &sGetBackendAuthResponse_ResourceConfig, &sGetBackendAuthResponse_ResourceName}}
-var mGetBackendRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendRequest_AppId, &sGetBackendRequest_BackendEnvironmentName}}
-var mGetBackendJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendJobRequest_AppId, &sGetBackendJobRequest_BackendEnvironmentName, &sGetBackendJobRequest_JobId}}
-var mGetBackendJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendJobResponse_AppId, &sGetBackendJobResponse_BackendEnvironmentName, &sGetBackendJobResponse_CreateTime, &sGetBackendJobResponse_Error, &sGetBackendJobResponse_JobId, &sGetBackendJobResponse_Operation, &sGetBackendJobResponse_Status, &sGetBackendJobResponse_UpdateTime}}
-var mGetBackendResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendResponse_AmplifyFeatureFlags, &sGetBackendResponse_AmplifyMetaConfig, &sGetBackendResponse_AppId, &sGetBackendResponse_AppName, &sGetBackendResponse_BackendEnvironmentList, &sGetBackendResponse_BackendEnvironmentName, &sGetBackendResponse_Error}}
-var mGetBackendStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendStorageRequest_AppId, &sGetBackendStorageRequest_BackendEnvironmentName, &sGetBackendStorageRequest_ResourceName}}
-var mGetBackendStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendStorageResponse_AppId, &sGetBackendStorageResponse_BackendEnvironmentName, &sGetBackendStorageResponse_ResourceConfig, &sGetBackendStorageResponse_ResourceName}}
-var mGetTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTokenRequest_AppId, &sGetTokenRequest_SessionId}}
-var mGetTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTokenResponse_AppId, &sGetTokenResponse_ChallengeCode, &sGetTokenResponse_SessionId, &sGetTokenResponse_Ttl}}
-var mImportBackendAuthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportBackendAuthRequest_AppId, &sImportBackendAuthRequest_BackendEnvironmentName, &sImportBackendAuthRequest_IdentityPoolId, &sImportBackendAuthRequest_NativeClientId, &sImportBackendAuthRequest_UserPoolId, &sImportBackendAuthRequest_WebClientId}}
-var mImportBackendAuthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportBackendAuthResponse_AppId, &sImportBackendAuthResponse_BackendEnvironmentName, &sImportBackendAuthResponse_Error, &sImportBackendAuthResponse_JobId, &sImportBackendAuthResponse_Operation, &sImportBackendAuthResponse_Status}}
-var mImportBackendStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportBackendStorageRequest_AppId, &sImportBackendStorageRequest_BackendEnvironmentName, &sImportBackendStorageRequest_BucketName, &sImportBackendStorageRequest_ServiceName}}
-var mImportBackendStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportBackendStorageResponse_AppId, &sImportBackendStorageResponse_BackendEnvironmentName, &sImportBackendStorageResponse_JobId, &sImportBackendStorageResponse_Status}}
-var mListBackendJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBackendJobsRequest_AppId, &sListBackendJobsRequest_BackendEnvironmentName, &sListBackendJobsRequest_JobId, &sListBackendJobsRequest_MaxResults, &sListBackendJobsRequest_NextToken, &sListBackendJobsRequest_Operation, &sListBackendJobsRequest_Status}}
-var mListBackendJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBackendJobsResponse_Jobs, &sListBackendJobsResponse_NextToken}}
-var mListS3BucketsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListS3BucketsRequest_NextToken}}
-var mListS3BucketsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListS3BucketsResponse_Buckets, &sListS3BucketsResponse_NextToken}}
-var mRemoveAllBackendsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveAllBackendsRequest_AppId, &sRemoveAllBackendsRequest_CleanAmplifyApp}}
-var mRemoveAllBackendsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveAllBackendsResponse_AppId, &sRemoveAllBackendsResponse_Error, &sRemoveAllBackendsResponse_JobId, &sRemoveAllBackendsResponse_Operation, &sRemoveAllBackendsResponse_Status}}
-var mRemoveBackendConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveBackendConfigRequest_AppId}}
-var mRemoveBackendConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveBackendConfigResponse_Error}}
-var mUpdateBackendAPIRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAPIRequest_AppId, &sUpdateBackendAPIRequest_BackendEnvironmentName, &sUpdateBackendAPIRequest_ResourceConfig, &sUpdateBackendAPIRequest_ResourceName}}
-var mUpdateBackendAPIResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAPIResponse_AppId, &sUpdateBackendAPIResponse_BackendEnvironmentName, &sUpdateBackendAPIResponse_Error, &sUpdateBackendAPIResponse_JobId, &sUpdateBackendAPIResponse_Operation, &sUpdateBackendAPIResponse_Status}}
-var mUpdateBackendAuthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthRequest_AppId, &sUpdateBackendAuthRequest_BackendEnvironmentName, &sUpdateBackendAuthRequest_ResourceConfig, &sUpdateBackendAuthRequest_ResourceName}}
-var mUpdateBackendAuthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendAuthResponse_AppId, &sUpdateBackendAuthResponse_BackendEnvironmentName, &sUpdateBackendAuthResponse_Error, &sUpdateBackendAuthResponse_JobId, &sUpdateBackendAuthResponse_Operation, &sUpdateBackendAuthResponse_Status}}
-var mUpdateBackendConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendConfigRequest_AppId, &sUpdateBackendConfigRequest_LoginAuthConfig}}
-var mUpdateBackendConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendConfigResponse_AppId, &sUpdateBackendConfigResponse_BackendManagerAppId, &sUpdateBackendConfigResponse_Error, &sUpdateBackendConfigResponse_LoginAuthConfig}}
-var mUpdateBackendJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendJobRequest_AppId, &sUpdateBackendJobRequest_BackendEnvironmentName, &sUpdateBackendJobRequest_JobId, &sUpdateBackendJobRequest_Operation, &sUpdateBackendJobRequest_Status}}
-var mUpdateBackendJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendJobResponse_AppId, &sUpdateBackendJobResponse_BackendEnvironmentName, &sUpdateBackendJobResponse_CreateTime, &sUpdateBackendJobResponse_Error, &sUpdateBackendJobResponse_JobId, &sUpdateBackendJobResponse_Operation, &sUpdateBackendJobResponse_Status, &sUpdateBackendJobResponse_UpdateTime}}
-var mUpdateBackendStorageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendStorageRequest_AppId, &sUpdateBackendStorageRequest_BackendEnvironmentName, &sUpdateBackendStorageRequest_ResourceConfig, &sUpdateBackendStorageRequest_ResourceName}}
-var mUpdateBackendStorageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBackendStorageResponse_AppId, &sUpdateBackendStorageResponse_BackendEnvironmentName, &sUpdateBackendStorageResponse_JobId, &sUpdateBackendStorageResponse_Status}}
+var mZ9Ub = l(&s9mH4, &spXmT, &sFsiq, &sTJxZ)
+var mej2J = l(&st9Uh, &sLRiY, &sUKjh)
+var miLdy = l(&sgJ6i, &s0hsf)
+var mrHkK = l(&sGsmr, &sq0O7, &sESjT, &sk2lX, &sfPZO, &sAOaS, &sWG6d, &sW0Te)
+var mYOZG = l(&sTcnt, &snniL)
+var m5IlW = l(&sZPu4)
+var mNm7g = l(&sJdCe, &spAVu, &salC0, &sjb9r, &sx9mY, &sZ3US)
+var m3IIU = l(&sunKX, &sMmy6, &sCrlK, &s9zRR)
+var mvgZO = l(&sC0P0, &s4Jkz)
+var mGpkC = l(&s27bV, &sEPfZ, &si1h7, &sa0PR, &sKqVH, &sE33l, &sj9b6, &sYwla)
+var mda9N = l(&sHtoM, &sLesk)
+var mfMKj = l(&sAEtf)
+var mBLkV = l(&svjAX, &s6IJo, &sBz9A)
+var msa4n = l(&s6DGF, &slhq7)
+var m0uAm = l(&sbIbn, &sYuEa)
+var mdS3S = l(&sYx72, &sdXqg, &s6L4D, &s3aBe, &sUaLj, &scUcV)
+var mNClt = l(&sEpsP, &sQt55)
+var mOh2D = l(&sp0sT, &smxM6, &slCvu, &scXuC)
+var mqX8e = l(&s6Wn3, &s6KTv, &svUxP, &sK2KW, &s5Sy1, &s9UGa, &sdypr, &svwqc)
+var mjSyt = l(&spu7y, &sh4Vc, &sBtUk)
+var mBzXU = l(&ssBVF, &skLof, &swXbt)
+var mZkuf = l(&sHw7G, &sAul0)
+var mwUwc = l(&sSleP, &sqSwD)
+var mdLQf = l(&sKnrN)
+var mhxOq = l(&sWmju, &sekBK, &sLmty, &sHxLx)
+var mEl14 = l(&sEXPU)
+var mmhhL = l(&s4GIc)
+var mYMXt = l(&ssKYc)
+var mbiuI = l(&sIZuD)
+var mMQCS = l(&suf2N)
+var mphgV = l(&sP8c6)
+var mCncN = l(&ssGxe)
+var mM2Bp = l(&sM7DU)
+var m4bVR = l(&syn8e)
+var mJKKC = l(&sGtFM)
+var mIL51 = l(&s5qLo, &sY4X2, &su4F8, &sc1bG)
+var mYhbi = l(&sgyAl, &s1REc, &sHITb)
+var mhzpX = l(&sEY2T, &slQze)
+var mHzPI = l(&seIWs, &swEXS, &sEAn2, &sX8gd)
+var moXX2 = l(&sXmQ2, &sJNVh)
+var mMsUq = l(&sEfe7, &s0txo)
+var mF1d7 = l(&sCGDm, &s5lbF, &sdzJB, &smOKY, &s3sHk)
+var mf4oq = lh(&hf4oq, &suu4N, &sqNaL, &sClrw, &sChcj, &sY9vn, &sVtB7, &sei2U, &s2A8m, &s9lE4, &sh4Wr, &sV3Js, &sLurr, &s3Vc1, &sa2a8, &sh0YS, &suDKF, &sQmKB)
+var mktMq = l(&ssVxw, &s7VTk, &sNdCW, &s07Wy)
+var mLOAc = l(&syIQH, &sBAjj)
+var miqQT = l(&s52S9)
+var mjTkv = l(&sKKbh)
+var m6Xw3 = l(&svOHk, &sd2gK)
+var mRR0Y = l(&spKSU, &sH8xh, &stZBi, &sKpe1)
+var muC4H = l(&s9Sy0)
+var myaq1 = l(&shYzU, &sPNud, &sCAqg, &srKdD)
+var mc8Ol = l(&saC1U, &sMGFb)
+var mrBxz = l(&slThh, &suCcj)
+var md7bT = l(&s93lq, &srEvK, &sPSit)
+var mHdd0 = l(&sXw6U, &sTL3n, &s84CI)
+var mb3DU = l(&sPhdt)
+var mNkrQ = l(&s0jhG, &sALnS)
+var mYnWn = l(&sGrVs, &sHq25, &sWuuR, &sJyIt, &sgCEx, &sA12O)
+var mOTtg = l(&s5dOV, &se4y8)
+var mL7cg = l(&sAZWI, &s3qzd, &sOyjj, &sjxA4)
+var m9XkY = l(&snABC, &s6Lqo, &s6ipv, &ssA0x, &syHNV)
+var m3ZsC = l(&s5M94, &skCBz, &sT6Vp)
+var msiQg = l(&skYlo, &sdPoe)
+var mouii = l(&sPDyh, &skRmQ, &sdcLj)
+var myavp = l(&soaYI, &sYcSW, &stnkD, &sDgjM, &sPfws, &sPeqf)
+var miZj3 = l(&sZdjU, &sNQiy, &sEMiR, &saKfG)
+var mfzik = l(&soSmw, &stTxb, &sBXZx, &sLlf0, &sgM6f, &sOGVI)
+var mA1Or = l(&sE52U, &s4yK3, &sXPgF, &sZEfj)
+var maFr8 = l(&sztx6, &seZlo, &sMIAT, &svNmY, &sNMyK, &snub5)
+var mi0Ac = l(&s8vJo, &sT3Ut)
+var mdTpL = l(&sonsT, &srZdG, &sztCi, &si6Ch)
+var muItn = l(&smvx0, &suKre, &srUX9, &sxtAl, &s846M)
+var mjWsM = l(&sD3fW, &skAM0, &s7EaQ, &sYgNO, &shefS, &sg6hm)
+var mP7MR = l(&sjFm0, &sb9Ho, &sW6yh, &sShUr)
+var mpccf = l(&ssY0C, &sEzel, &sCsDf, &sAqCP)
+var m68er = l(&spvPs)
+var mdJdR = l(&sLHbs, &ssZUZ, &sb9IA, &s8IUE)
+var mSAzq = l(&stsYG, &sPwbn, &sCdat, &sFhjd)
+var mOukI = l(&sI9Ca, &snxE0, &s8Ix0, &skm2H, &sLupZ, &s0MVF)
+var mtY5x = l(&sqqYd, &sRpxs, &sIGMk)
+var m2xKn = l(&so6vO, &sNVco, &sfbUI, &s2Bpy, &sMubb, &szkaK)
+var mDxAC = l(&sjex6, &sIHP3)
+var myoXM = l(&sdfUQ, &sDSpY, &s70uy, &sFRRL, &se4Xm, &sADnC)
+var mCo3j = l(&sywKT, &scQQk, &s0LD0, &sCBhT)
+var mXVrA = l(&sxS5O, &s7JwM, &sD19W, &swB2p)
+var mgqeM = l(&snmYT, &sXsF1)
+var mg7NW = l(&st9CT)
+var mrWjC = l(&s8CIV, &srdPi, &saiJL)
+var mFgaL = l(&safGY, &sBjUf, &s5RUP, &sP3dj, &s69f9, &sitKS)
+var mq5ct = l(&s4mA5, &spWaT, &sO3yx, &s15HL)
+var mkVAc = l(&s2dqu, &s3oVm, &sloBK)
+var myteK = l(&sDxoP, &sp7rG, &scnu8)
+var m0a8t = l(&sdWX3, &sKfGJ, &s3uXk, &sHaTc, &sOWkE)
+var mLImE = l(&sYPdX, &spw4b, &sxVUr)
+var muVfr = l(&sU1mc, &sxpmO, &s8XJ7, &soPhs, &sG4ic)
+var mtlTy = l(&skgXW, &sQDUe)
+var mV0EA = l(&sL9nX, &spQxO, &sEOja)
+var mgAzD = l(&sMQqT, &sezhv, &ske6T, &ssKyd, &sO8v4, &sGHEf, &sAaVY, &szgOL)
+var mlcUL = l(&sUGXK, &sWUeM, &sQM9i, &sQOao, &s7a9M, &sbJuk, &sZxsI)
+var mMgZ8 = l(&sg5LL, &smuLc, &skTxo)
+var mA3Ho = l(&swMYw, &sDvcf, &s8PzO, &sNrAL)
+var mTorZ = l(&sFpLj, &sL0fk)
+var mLTOr = l(&szaDU, &sysji, &sneHE, &sUAjL)
+var mD2pK = l(&sTRkt, &sN8PT, &syA74, &sBQtX, &snO1q, &svOoI)
+var mbP6j = l(&s8c46, &sltrI, &sRRI6, &sxFZW, &stjBD, &stTQF)
+var mTReX = l(&s9O30, &srYv7, &sOqlI, &sIXnX)
+var mv68p = l(&s8oa5, &suq1M, &sLo1x, &sQUz1)
+var m2bxP = l(&sorzc, &s6gAO, &svqf5, &s0p5M, &sMowu, &sfDbx, &sUOAw)
+var mGkUf = l(&sNxFR, &salOp)
+var mdkZN = l(&sHndw)
+var mddDq = l(&s9F7F, &sTlny)
+var mXTP3 = l(&sh9N2, &sLbyj)
+var mUdcs = l(&sXsCp, &se2eI, &s7MlQ, &sUqLF, &saLkV)
+var mjmkF = l(&sWMbu)
+var muIs7 = l(&smZsu)
+var mtnSp = l(&sLAK4, &sLu9K, &sad4r, &sMdJk)
+var mjE88 = l(&sznYK, &sJaO7, &sQAOo, &sLioL, &scdHL, &sa1Oi)
+var mHGXo = l(&sD0ZA, &sO70D, &sOmD9, &sE5IK)
+var mk6WV = l(&sC5e3, &sUwyH, &smvBr, &sCj23, &smS9v, &snE5N)
+var mPT60 = l(&sZ6OE, &sb3VK)
+var mKRXI = l(&sOHQ6, &sgeN7, &safpE, &sLaP7)
+var mTqjK = l(&sScpE, &soi9f, &sAg0c, &s4JP5, &s1uh9)
+var mP4do = l(&semSb, &sifbi, &sjhvZ, &sFwsr, &sIm9p, &sUvp7, &smEpE, &saKmr)
+var mdPeH = l(&sybPr, &sOAnM, &sb0CP, &sh6IX)
+var mQ8XG = l(&sUUVC, &sMiro, &sEu4i, &snQEN)
 
-var hRequiredSignUpAttributesElement = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hf4oq = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	14, 0, 0, 1, 0, 0, 0, 2, 17, 7, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 12, 11, 0, 0,
 	0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
 	9, 0, 0, 10, 0, 8, 0, 0, 16, 0, 0, 0, 0, 0, 6, 0,
 }}
 
-var sCloneBackend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloneBackend, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCloneBackend})
-var sCreateBackend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackend, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateBackend})
-var sCreateBackendAPI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAPI, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateBackendAPI})
-var sCreateBackendAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuth, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateBackendAuth})
-var sCreateBackendConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendConfig, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateBackendConfig})
-var sCreateBackendStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendStorage, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateBackendStorage})
-var sCreateToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateToken, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateToken})
-var sDeleteBackend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackend, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBackend})
-var sDeleteBackendAPI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendAPI, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBackendAPI})
-var sDeleteBackendAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendAuth, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBackendAuth})
-var sDeleteBackendStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendStorage, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBackendStorage})
-var sDeleteToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteToken, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteToken})
-var sGenerateBackendAPIModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateBackendAPIModels, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGenerateBackendAPIModels})
-var sGetBackend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackend, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetBackend})
-var sGetBackendAPI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAPI, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetBackendAPI})
-var sGetBackendAPIModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAPIModels, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetBackendAPIModels})
-var sGetBackendAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAuth, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetBackendAuth})
-var sGetBackendJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendJob, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetBackendJob})
-var sGetBackendStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendStorage, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetBackendStorage})
-var sGetToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetToken, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetToken})
-var sImportBackendAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportBackendAuth, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eImportBackendAuth})
-var sImportBackendStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportBackendStorage, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eImportBackendStorage})
-var sListBackendJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBackendJobs, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListBackendJobs})
-var sListS3Buckets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListS3Buckets, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListS3Buckets})
-var sRemoveAllBackends = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAllBackends, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eRemoveAllBackends})
-var sRemoveBackendConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveBackendConfig, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eRemoveBackendConfig})
-var sUpdateBackendAPI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAPI, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBackendAPI})
-var sUpdateBackendAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuth, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBackendAuth})
-var sUpdateBackendConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendConfig, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBackendConfig})
-var sUpdateBackendJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendJob, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBackendJob})
-var sUpdateBackendStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendStorage, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBackendStorage})
-var s_AmplifyBackend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmplifyBackend, Type: smithy.ShapeTypeService, Ext: &e_AmplifyBackend})
-var s___boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &e___boolean})
-var s___double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___double, Type: smithy.ShapeTypeDouble, Ext: &e___double})
-var s___integerMin1Max25 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___integerMin1Max25, Type: smithy.ShapeTypeInteger, Ext: &e___integerMin1Max25})
-var s___string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___string})
-var sAdditionalConstraintsElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalConstraintsElement, Members: &mAdditionalConstraintsElement, Type: smithy.ShapeTypeEnum, Ext: &eAdditionalConstraintsElement})
-var sAdditionalConstraintsElement_REQUIRE_DIGIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRE_DIGIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalConstraintsElement_REQUIRE_DIGIT})
-var sAdditionalConstraintsElement_REQUIRE_LOWERCASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRE_LOWERCASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalConstraintsElement_REQUIRE_LOWERCASE})
-var sAdditionalConstraintsElement_REQUIRE_SYMBOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRE_SYMBOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalConstraintsElement_REQUIRE_SYMBOL})
-var sAdditionalConstraintsElement_REQUIRE_UPPERCASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRE_UPPERCASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalConstraintsElement_REQUIRE_UPPERCASE})
-var sAuthenticatedElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticatedElement, Members: &mAuthenticatedElement, Type: smithy.ShapeTypeEnum, Ext: &eAuthenticatedElement})
-var sAuthenticatedElement_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticatedElement_READ})
-var sAuthenticatedElement_CREATE_AND_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_AND_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticatedElement_CREATE_AND_UPDATE})
-var sAuthenticatedElement_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticatedElement_DELETE})
-var sAuthResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthResources, Members: &mAuthResources, Type: smithy.ShapeTypeEnum, Ext: &eAuthResources})
-var sAuthResources_USER_POOL_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_POOL_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthResources_USER_POOL_ONLY})
-var sAuthResources_IDENTITY_POOL_AND_USER_POOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_POOL_AND_USER_POOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthResources_IDENTITY_POOL_AND_USER_POOL})
-var sBackendAPIAppSyncAuthSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendAPIAppSyncAuthSettings, Members: &mBackendAPIAppSyncAuthSettings, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIAppSyncAuthSettings})
-var sBackendAPIAppSyncAuthSettings_CognitoUserPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CognitoUserPoolId", ID: &i___string, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_CognitoUserPoolId})
-var sBackendAPIAppSyncAuthSettings_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i___string, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_Description})
-var sBackendAPIAppSyncAuthSettings_ExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationTime", ID: &i___double, Traits: &t33, Type: smithy.ShapeTypeDouble, Ext: &eBackendAPIAppSyncAuthSettings_ExpirationTime})
-var sBackendAPIAppSyncAuthSettings_OpenIDAuthTTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIDAuthTTL", ID: &i___string, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_OpenIDAuthTTL})
-var sBackendAPIAppSyncAuthSettings_OpenIDClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIDClientId", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_OpenIDClientId})
-var sBackendAPIAppSyncAuthSettings_OpenIDIatTTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIDIatTTL", ID: &i___string, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_OpenIDIatTTL})
-var sBackendAPIAppSyncAuthSettings_OpenIDIssueURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIDIssueURL", ID: &i___string, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_OpenIDIssueURL})
-var sBackendAPIAppSyncAuthSettings_OpenIDProviderName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIDProviderName", ID: &i___string, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eBackendAPIAppSyncAuthSettings_OpenIDProviderName})
-var sBackendAPIAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendAPIAuthType, Members: &mBackendAPIAuthType, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIAuthType})
-var sBackendAPIAuthType_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iMode, Members: &mMode, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eBackendAPIAuthType_Mode})
-var sBackendAPIAuthType_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iBackendAPIAppSyncAuthSettings, Members: &mBackendAPIAppSyncAuthSettings, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIAuthType_Settings})
-var sBackendAPIConflictResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendAPIConflictResolution, Members: &mBackendAPIConflictResolution, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIConflictResolution})
-var sBackendAPIConflictResolution_ResolutionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResolutionStrategy", ID: &iResolutionStrategy, Members: &mResolutionStrategy, Traits: &t41, Type: smithy.ShapeTypeEnum, Ext: &eBackendAPIConflictResolution_ResolutionStrategy})
-var sBackendAPIResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendAPIResourceConfig, Members: &mBackendAPIResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIResourceConfig})
-var sBackendAPIResourceConfig_AdditionalAuthTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalAuthTypes", ID: &i_ListOfBackendAPIAuthType, Members: &m_ListOfBackendAPIAuthType, Traits: &t42, Type: smithy.ShapeTypeList, Ext: &eBackendAPIResourceConfig_AdditionalAuthTypes})
-var sBackendAPIResourceConfig_ApiName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiName", ID: &i___string, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eBackendAPIResourceConfig_ApiName})
-var sBackendAPIResourceConfig_ConflictResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConflictResolution", ID: &iBackendAPIConflictResolution, Members: &mBackendAPIConflictResolution, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIResourceConfig_ConflictResolution})
-var sBackendAPIResourceConfig_DefaultAuthType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAuthType", ID: &iBackendAPIAuthType, Members: &mBackendAPIAuthType, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eBackendAPIResourceConfig_DefaultAuthType})
-var sBackendAPIResourceConfig_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eBackendAPIResourceConfig_Service})
-var sBackendAPIResourceConfig_TransformSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransformSchema", ID: &i___string, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBackendAPIResourceConfig_TransformSchema})
-var sBackendAuthAppleProviderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendAuthAppleProviderConfig, Members: &mBackendAuthAppleProviderConfig, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eBackendAuthAppleProviderConfig})
-var sBackendAuthAppleProviderConfig_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientId", ID: &i___string, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eBackendAuthAppleProviderConfig_ClientId})
-var sBackendAuthAppleProviderConfig_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i___string, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eBackendAuthAppleProviderConfig_KeyId})
-var sBackendAuthAppleProviderConfig_PrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKey", ID: &i___string, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eBackendAuthAppleProviderConfig_PrivateKey})
-var sBackendAuthAppleProviderConfig_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i___string, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eBackendAuthAppleProviderConfig_TeamId})
-var sBackendAuthSocialProviderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendAuthSocialProviderConfig, Members: &mBackendAuthSocialProviderConfig, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eBackendAuthSocialProviderConfig})
-var sBackendAuthSocialProviderConfig_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientId", ID: &i___string, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eBackendAuthSocialProviderConfig_ClientId})
-var sBackendAuthSocialProviderConfig_ClientSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientSecret", ID: &i___string, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eBackendAuthSocialProviderConfig_ClientSecret})
-var sBackendJobRespObj = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendJobRespObj, Members: &mBackendJobRespObj, Type: smithy.ShapeTypeStructure, Ext: &eBackendJobRespObj})
-var sBackendJobRespObj_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_AppId})
-var sBackendJobRespObj_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_BackendEnvironmentName})
-var sBackendJobRespObj_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i___string, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_CreateTime})
-var sBackendJobRespObj_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_Error})
-var sBackendJobRespObj_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_JobId})
-var sBackendJobRespObj_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_Operation})
-var sBackendJobRespObj_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_Status})
-var sBackendJobRespObj_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i___string, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eBackendJobRespObj_UpdateTime})
-var sBackendStoragePermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendStoragePermissions, Members: &mBackendStoragePermissions, Type: smithy.ShapeTypeStructure, Ext: &eBackendStoragePermissions})
-var sBackendStoragePermissions_Authenticated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Authenticated", ID: &i_ListOfAuthenticatedElement, Members: &m_ListOfAuthenticatedElement, Traits: &t62, Type: smithy.ShapeTypeList, Ext: &eBackendStoragePermissions_Authenticated})
-var sBackendStoragePermissions_UnAuthenticated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnAuthenticated", ID: &i_ListOfUnAuthenticatedElement, Members: &m_ListOfUnAuthenticatedElement, Traits: &t63, Type: smithy.ShapeTypeList, Ext: &eBackendStoragePermissions_UnAuthenticated})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t64, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_Message})
-var sCreateBackendAuthForgotPasswordConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthForgotPasswordConfig, Members: &mCreateBackendAuthForgotPasswordConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthForgotPasswordConfig})
-var sCreateBackendAuthForgotPasswordConfig_DeliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryMethod", ID: &iDeliveryMethod, Members: &mDeliveryMethod, Traits: &t66, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthForgotPasswordConfig_DeliveryMethod})
-var sCreateBackendAuthForgotPasswordConfig_EmailSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailSettings", ID: &iEmailSettings, Members: &mEmailSettings, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthForgotPasswordConfig_EmailSettings})
-var sCreateBackendAuthForgotPasswordConfig_SmsSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmsSettings", ID: &iSmsSettings, Members: &mSmsSettings, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthForgotPasswordConfig_SmsSettings})
-var sCreateBackendAuthIdentityPoolConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthIdentityPoolConfig, Members: &mCreateBackendAuthIdentityPoolConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthIdentityPoolConfig})
-var sCreateBackendAuthIdentityPoolConfig_IdentityPoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolName", ID: &i___string, Traits: &t69, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthIdentityPoolConfig_IdentityPoolName})
-var sCreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnauthenticatedLogin", ID: &i___boolean, Traits: &t70, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin})
-var sCreateBackendAuthMFAConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthMFAConfig, Members: &mCreateBackendAuthMFAConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthMFAConfig})
-var sCreateBackendAuthMFAConfig_MFAMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MFAMode", ID: &iMFAMode, Members: &mMFAMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthMFAConfig_MFAMode})
-var sCreateBackendAuthMFAConfig_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iSettings, Members: &mSettings, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthMFAConfig_Settings})
-var sCreateBackendAuthOAuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthOAuthConfig, Members: &mCreateBackendAuthOAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthOAuthConfig})
-var sCreateBackendAuthOAuthConfig_DomainPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainPrefix", ID: &i___string, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthOAuthConfig_DomainPrefix})
-var sCreateBackendAuthOAuthConfig_OAuthGrantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthGrantType", ID: &iOAuthGrantType, Members: &mOAuthGrantType, Traits: &t72, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthOAuthConfig_OAuthGrantType})
-var sCreateBackendAuthOAuthConfig_OAuthScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthScopes", ID: &i_ListOfOAuthScopesElement, Members: &m_ListOfOAuthScopesElement, Traits: &t73, Type: smithy.ShapeTypeList, Ext: &eCreateBackendAuthOAuthConfig_OAuthScopes})
-var sCreateBackendAuthOAuthConfig_RedirectSignInURIs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectSignInURIs", ID: &i_ListOf__string, Members: &m_ListOf__string, Traits: &t74, Type: smithy.ShapeTypeList, Ext: &eCreateBackendAuthOAuthConfig_RedirectSignInURIs})
-var sCreateBackendAuthOAuthConfig_RedirectSignOutURIs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectSignOutURIs", ID: &i_ListOf__string, Members: &m_ListOf__string, Traits: &t75, Type: smithy.ShapeTypeList, Ext: &eCreateBackendAuthOAuthConfig_RedirectSignOutURIs})
-var sCreateBackendAuthOAuthConfig_SocialProviderSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialProviderSettings", ID: &iSocialProviderSettings, Members: &mSocialProviderSettings, Traits: &t76, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthOAuthConfig_SocialProviderSettings})
-var sCreateBackendAuthPasswordPolicyConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthPasswordPolicyConfig, Members: &mCreateBackendAuthPasswordPolicyConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthPasswordPolicyConfig})
-var sCreateBackendAuthPasswordPolicyConfig_AdditionalConstraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalConstraints", ID: &i_ListOfAdditionalConstraintsElement, Members: &m_ListOfAdditionalConstraintsElement, Traits: &t77, Type: smithy.ShapeTypeList, Ext: &eCreateBackendAuthPasswordPolicyConfig_AdditionalConstraints})
-var sCreateBackendAuthPasswordPolicyConfig_MinimumLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinimumLength", ID: &i___double, Traits: &t78, Type: smithy.ShapeTypeDouble, Ext: &eCreateBackendAuthPasswordPolicyConfig_MinimumLength})
-var sCreateBackendAuthResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthResourceConfig, Members: &mCreateBackendAuthResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthResourceConfig})
-var sCreateBackendAuthResourceConfig_AuthResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthResources", ID: &iAuthResources, Members: &mAuthResources, Traits: &t79, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthResourceConfig_AuthResources})
-var sCreateBackendAuthResourceConfig_IdentityPoolConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolConfigs", ID: &iCreateBackendAuthIdentityPoolConfig, Members: &mCreateBackendAuthIdentityPoolConfig, Traits: &t80, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthResourceConfig_IdentityPoolConfigs})
-var sCreateBackendAuthResourceConfig_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Traits: &t46, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthResourceConfig_Service})
-var sCreateBackendAuthResourceConfig_UserPoolConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserPoolConfigs", ID: &iCreateBackendAuthUserPoolConfig, Members: &mCreateBackendAuthUserPoolConfig, Traits: &t81, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthResourceConfig_UserPoolConfigs})
-var sCreateBackendAuthUserPoolConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthUserPoolConfig, Members: &mCreateBackendAuthUserPoolConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthUserPoolConfig})
-var sCreateBackendAuthUserPoolConfig_ForgotPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForgotPassword", ID: &iCreateBackendAuthForgotPasswordConfig, Members: &mCreateBackendAuthForgotPasswordConfig, Traits: &t82, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthUserPoolConfig_ForgotPassword})
-var sCreateBackendAuthUserPoolConfig_Mfa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mfa", ID: &iCreateBackendAuthMFAConfig, Members: &mCreateBackendAuthMFAConfig, Traits: &t83, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthUserPoolConfig_Mfa})
-var sCreateBackendAuthUserPoolConfig_OAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuth", ID: &iCreateBackendAuthOAuthConfig, Members: &mCreateBackendAuthOAuthConfig, Traits: &t84, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthUserPoolConfig_OAuth})
-var sCreateBackendAuthUserPoolConfig_PasswordPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PasswordPolicy", ID: &iCreateBackendAuthPasswordPolicyConfig, Members: &mCreateBackendAuthPasswordPolicyConfig, Traits: &t85, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthUserPoolConfig_PasswordPolicy})
-var sCreateBackendAuthUserPoolConfig_RequiredSignUpAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredSignUpAttributes", ID: &i_ListOfRequiredSignUpAttributesElement, Members: &m_ListOfRequiredSignUpAttributesElement, Traits: &t86, Type: smithy.ShapeTypeList, Ext: &eCreateBackendAuthUserPoolConfig_RequiredSignUpAttributes})
-var sCreateBackendAuthUserPoolConfig_SignInMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignInMethod", ID: &iSignInMethod, Members: &mSignInMethod, Traits: &t87, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthUserPoolConfig_SignInMethod})
-var sCreateBackendAuthUserPoolConfig_UserPoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserPoolName", ID: &i___string, Traits: &t88, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthUserPoolConfig_UserPoolName})
-var sCreateBackendAuthUserPoolConfig_VerificationMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationMessage", ID: &iCreateBackendAuthVerificationMessageConfig, Members: &mCreateBackendAuthVerificationMessageConfig, Traits: &t89, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthUserPoolConfig_VerificationMessage})
-var sCreateBackendAuthVerificationMessageConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthVerificationMessageConfig, Members: &mCreateBackendAuthVerificationMessageConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthVerificationMessageConfig})
-var sCreateBackendAuthVerificationMessageConfig_DeliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryMethod", ID: &iDeliveryMethod, Members: &mDeliveryMethod, Traits: &t66, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendAuthVerificationMessageConfig_DeliveryMethod})
-var sCreateBackendAuthVerificationMessageConfig_EmailSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailSettings", ID: &iEmailSettings, Members: &mEmailSettings, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthVerificationMessageConfig_EmailSettings})
-var sCreateBackendAuthVerificationMessageConfig_SmsSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmsSettings", ID: &iSmsSettings, Members: &mSmsSettings, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthVerificationMessageConfig_SmsSettings})
-var sCreateBackendStorageResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendStorageResourceConfig, Members: &mCreateBackendStorageResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendStorageResourceConfig})
-var sCreateBackendStorageResourceConfig_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i___string, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageResourceConfig_BucketName})
-var sCreateBackendStorageResourceConfig_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &iBackendStoragePermissions, Members: &mBackendStoragePermissions, Traits: &t91, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendStorageResourceConfig_Permissions})
-var sCreateBackendStorageResourceConfig_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &iServiceName, Members: &mServiceName, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eCreateBackendStorageResourceConfig_ServiceName})
-var sDeliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryMethod, Members: &mDeliveryMethod, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryMethod})
-var sDeliveryMethod_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryMethod_EMAIL})
-var sDeliveryMethod_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryMethod_SMS})
-var sEmailSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailSettings, Members: &mEmailSettings, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eEmailSettings})
-var sEmailSettings_EmailMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailMessage", ID: &i___string, Traits: &t93, Type: smithy.ShapeTypeString, Ext: &eEmailSettings_EmailMessage})
-var sEmailSettings_EmailSubject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailSubject", ID: &i___string, Traits: &t94, Type: smithy.ShapeTypeString, Ext: &eEmailSettings_EmailSubject})
-var sGatewayTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayTimeoutException, Members: &mGatewayTimeoutException, Traits: &t95, Type: smithy.ShapeTypeStructure, Ext: &eGatewayTimeoutException})
-var sGatewayTimeoutException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eGatewayTimeoutException_Message})
-var sGetBackendStorageResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendStorageResourceConfig, Members: &mGetBackendStorageResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendStorageResourceConfig})
-var sGetBackendStorageResourceConfig_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i___string, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageResourceConfig_BucketName})
-var sGetBackendStorageResourceConfig_Imported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Imported", ID: &i___boolean, Traits: &t96, Type: smithy.ShapeTypeBoolean, Ext: &eGetBackendStorageResourceConfig_Imported})
-var sGetBackendStorageResourceConfig_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &iBackendStoragePermissions, Members: &mBackendStoragePermissions, Traits: &t91, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendStorageResourceConfig_Permissions})
-var sGetBackendStorageResourceConfig_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &iServiceName, Members: &mServiceName, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eGetBackendStorageResourceConfig_ServiceName})
-var s_ListOf__string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &e_ListOf__string})
-var s_ListOf__string_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e_ListOf__string_member})
-var s_ListOfAdditionalConstraintsElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfAdditionalConstraintsElement, Members: &m_ListOfAdditionalConstraintsElement, Type: smithy.ShapeTypeList, Ext: &e_ListOfAdditionalConstraintsElement})
-var s_ListOfAdditionalConstraintsElement_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdditionalConstraintsElement, Members: &mAdditionalConstraintsElement, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfAdditionalConstraintsElement_member})
-var s_ListOfAuthenticatedElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfAuthenticatedElement, Members: &m_ListOfAuthenticatedElement, Type: smithy.ShapeTypeList, Ext: &e_ListOfAuthenticatedElement})
-var s_ListOfAuthenticatedElement_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuthenticatedElement, Members: &mAuthenticatedElement, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfAuthenticatedElement_member})
-var s_ListOfBackendAPIAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfBackendAPIAuthType, Members: &m_ListOfBackendAPIAuthType, Type: smithy.ShapeTypeList, Ext: &e_ListOfBackendAPIAuthType})
-var s_ListOfBackendAPIAuthType_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBackendAPIAuthType, Members: &mBackendAPIAuthType, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfBackendAPIAuthType_member})
-var s_ListOfBackendJobRespObj = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfBackendJobRespObj, Members: &m_ListOfBackendJobRespObj, Type: smithy.ShapeTypeList, Ext: &e_ListOfBackendJobRespObj})
-var s_ListOfBackendJobRespObj_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBackendJobRespObj, Members: &mBackendJobRespObj, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfBackendJobRespObj_member})
-var s_ListOfMfaTypesElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfMfaTypesElement, Members: &m_ListOfMfaTypesElement, Type: smithy.ShapeTypeList, Ext: &e_ListOfMfaTypesElement})
-var s_ListOfMfaTypesElement_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMfaTypesElement, Members: &mMfaTypesElement, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfMfaTypesElement_member})
-var s_ListOfOAuthScopesElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfOAuthScopesElement, Members: &m_ListOfOAuthScopesElement, Type: smithy.ShapeTypeList, Ext: &e_ListOfOAuthScopesElement})
-var s_ListOfOAuthScopesElement_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOAuthScopesElement, Members: &mOAuthScopesElement, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfOAuthScopesElement_member})
-var s_ListOfRequiredSignUpAttributesElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfRequiredSignUpAttributesElement, Members: &m_ListOfRequiredSignUpAttributesElement, Type: smithy.ShapeTypeList, Ext: &e_ListOfRequiredSignUpAttributesElement})
-var s_ListOfRequiredSignUpAttributesElement_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRequiredSignUpAttributesElement, Members: &mRequiredSignUpAttributesElement, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfRequiredSignUpAttributesElement_member})
-var s_ListOfS3BucketInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfS3BucketInfo, Members: &m_ListOfS3BucketInfo, Type: smithy.ShapeTypeList, Ext: &e_ListOfS3BucketInfo})
-var s_ListOfS3BucketInfo_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3BucketInfo, Members: &mS3BucketInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfS3BucketInfo_member})
-var s_ListOfUnAuthenticatedElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfUnAuthenticatedElement, Members: &m_ListOfUnAuthenticatedElement, Type: smithy.ShapeTypeList, Ext: &e_ListOfUnAuthenticatedElement})
-var s_ListOfUnAuthenticatedElement_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnAuthenticatedElement, Members: &mUnAuthenticatedElement, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfUnAuthenticatedElement_member})
-var sLoginAuthConfigReqObj = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoginAuthConfigReqObj, Members: &mLoginAuthConfigReqObj, Type: smithy.ShapeTypeStructure, Ext: &eLoginAuthConfigReqObj})
-var sLoginAuthConfigReqObj_AwsCognitoIdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsCognitoIdentityPoolId", ID: &i___string, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eLoginAuthConfigReqObj_AwsCognitoIdentityPoolId})
-var sLoginAuthConfigReqObj_AwsCognitoRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsCognitoRegion", ID: &i___string, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &eLoginAuthConfigReqObj_AwsCognitoRegion})
-var sLoginAuthConfigReqObj_AwsUserPoolsId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsUserPoolsId", ID: &i___string, Traits: &t99, Type: smithy.ShapeTypeString, Ext: &eLoginAuthConfigReqObj_AwsUserPoolsId})
-var sLoginAuthConfigReqObj_AwsUserPoolsWebClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsUserPoolsWebClientId", ID: &i___string, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eLoginAuthConfigReqObj_AwsUserPoolsWebClientId})
-var sMFAMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMFAMode, Members: &mMFAMode, Type: smithy.ShapeTypeEnum, Ext: &eMFAMode})
-var sMFAMode_ON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMFAMode_ON})
-var sMFAMode_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMFAMode_OFF})
-var sMFAMode_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMFAMode_OPTIONAL})
-var sMfaTypesElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMfaTypesElement, Members: &mMfaTypesElement, Type: smithy.ShapeTypeEnum, Ext: &eMfaTypesElement})
-var sMfaTypesElement_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMfaTypesElement_SMS})
-var sMfaTypesElement_TOTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMfaTypesElement_TOTP})
-var sMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMode, Members: &mMode, Type: smithy.ShapeTypeEnum, Ext: &eMode})
-var sMode_API_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMode_API_KEY})
-var sMode_AWS_IAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_IAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMode_AWS_IAM})
-var sMode_AMAZON_COGNITO_USER_POOLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_COGNITO_USER_POOLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMode_AMAZON_COGNITO_USER_POOLS})
-var sMode_OPENID_CONNECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPENID_CONNECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMode_OPENID_CONNECT})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t101, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var sNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i___string, Traits: &t102, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_ResourceType})
-var sOAuthGrantType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthGrantType, Members: &mOAuthGrantType, Type: smithy.ShapeTypeEnum, Ext: &eOAuthGrantType})
-var sOAuthGrantType_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthGrantType_CODE})
-var sOAuthGrantType_IMPLICIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPLICIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthGrantType_IMPLICIT})
-var sOAuthScopesElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthScopesElement, Members: &mOAuthScopesElement, Type: smithy.ShapeTypeEnum, Ext: &eOAuthScopesElement})
-var sOAuthScopesElement_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthScopesElement_PHONE})
-var sOAuthScopesElement_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthScopesElement_EMAIL})
-var sOAuthScopesElement_OPENID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPENID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthScopesElement_OPENID})
-var sOAuthScopesElement_PROFILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthScopesElement_PROFILE})
-var sOAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_COGNITO_SIGNIN_USER_ADMIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN})
-var sRequiredSignUpAttributesElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequiredSignUpAttributesElement, Members: &mRequiredSignUpAttributesElement, Type: smithy.ShapeTypeEnum, Ext: &eRequiredSignUpAttributesElement})
-var sRequiredSignUpAttributesElement_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_ADDRESS})
-var sRequiredSignUpAttributesElement_BIRTHDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRTHDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_BIRTHDATE})
-var sRequiredSignUpAttributesElement_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_EMAIL})
-var sRequiredSignUpAttributesElement_FAMILY_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAMILY_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_FAMILY_NAME})
-var sRequiredSignUpAttributesElement_GENDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_GENDER})
-var sRequiredSignUpAttributesElement_GIVEN_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIVEN_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_GIVEN_NAME})
-var sRequiredSignUpAttributesElement_LOCALE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCALE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_LOCALE})
-var sRequiredSignUpAttributesElement_MIDDLE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIDDLE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_MIDDLE_NAME})
-var sRequiredSignUpAttributesElement_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_NAME})
-var sRequiredSignUpAttributesElement_NICKNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NICKNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_NICKNAME})
-var sRequiredSignUpAttributesElement_PHONE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_PHONE_NUMBER})
-var sRequiredSignUpAttributesElement_PICTURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PICTURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_PICTURE})
-var sRequiredSignUpAttributesElement_PREFERRED_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREFERRED_USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_PREFERRED_USERNAME})
-var sRequiredSignUpAttributesElement_PROFILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_PROFILE})
-var sRequiredSignUpAttributesElement_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_UPDATED_AT})
-var sRequiredSignUpAttributesElement_WEBSITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBSITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_WEBSITE})
-var sRequiredSignUpAttributesElement_ZONE_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZONE_INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredSignUpAttributesElement_ZONE_INFO})
-var sResolutionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolutionStrategy, Members: &mResolutionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eResolutionStrategy})
-var sResolutionStrategy_OPTIMISTIC_CONCURRENCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIMISTIC_CONCURRENCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionStrategy_OPTIMISTIC_CONCURRENCY})
-var sResolutionStrategy_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionStrategy_LAMBDA})
-var sResolutionStrategy_AUTOMERGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMERGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionStrategy_AUTOMERGE})
-var sResolutionStrategy_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionStrategy_NONE})
-var sResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eResourceConfig})
-var sS3BucketInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BucketInfo, Members: &mS3BucketInfo, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketInfo})
-var sS3BucketInfo_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i___string, Traits: &t103, Type: smithy.ShapeTypeString, Ext: &eS3BucketInfo_CreationDate})
-var sS3BucketInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___string, Traits: &t104, Type: smithy.ShapeTypeString, Ext: &eS3BucketInfo_Name})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeEnum, Ext: &eService})
-var sService_COGNITO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COGNITO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eService_COGNITO})
-var sServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceName, Members: &mServiceName, Type: smithy.ShapeTypeEnum, Ext: &eServiceName})
-var sServiceName_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_S3})
-var sSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eSettings})
-var sSettings_MfaTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MfaTypes", ID: &i_ListOfMfaTypesElement, Members: &m_ListOfMfaTypesElement, Traits: &t105, Type: smithy.ShapeTypeList, Ext: &eSettings_MfaTypes})
-var sSettings_SmsMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmsMessage", ID: &i___string, Traits: &t106, Type: smithy.ShapeTypeString, Ext: &eSettings_SmsMessage})
-var sSignInMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignInMethod, Members: &mSignInMethod, Type: smithy.ShapeTypeEnum, Ext: &eSignInMethod})
-var sSignInMethod_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignInMethod_EMAIL})
-var sSignInMethod_EMAIL_AND_PHONE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_AND_PHONE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignInMethod_EMAIL_AND_PHONE_NUMBER})
-var sSignInMethod_PHONE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignInMethod_PHONE_NUMBER})
-var sSignInMethod_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignInMethod_USERNAME})
-var sSmsSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSmsSettings, Members: &mSmsSettings, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eSmsSettings})
-var sSmsSettings_SmsMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmsMessage", ID: &i___string, Traits: &t106, Type: smithy.ShapeTypeString, Ext: &eSmsSettings_SmsMessage})
-var sSocialProviderSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSocialProviderSettings, Members: &mSocialProviderSettings, Type: smithy.ShapeTypeStructure, Ext: &eSocialProviderSettings})
-var sSocialProviderSettings_Facebook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Facebook", ID: &iBackendAuthSocialProviderConfig, Members: &mBackendAuthSocialProviderConfig, Traits: &t107, Type: smithy.ShapeTypeStructure, Ext: &eSocialProviderSettings_Facebook})
-var sSocialProviderSettings_Google = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Google", ID: &iBackendAuthSocialProviderConfig, Members: &mBackendAuthSocialProviderConfig, Traits: &t107, Type: smithy.ShapeTypeStructure, Ext: &eSocialProviderSettings_Google})
-var sSocialProviderSettings_LoginWithAmazon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoginWithAmazon", ID: &iBackendAuthSocialProviderConfig, Members: &mBackendAuthSocialProviderConfig, Traits: &t107, Type: smithy.ShapeTypeStructure, Ext: &eSocialProviderSettings_LoginWithAmazon})
-var sSocialProviderSettings_SignInWithApple = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignInWithApple", ID: &iBackendAuthAppleProviderConfig, Members: &mBackendAuthAppleProviderConfig, Traits: &t107, Type: smithy.ShapeTypeStructure, Ext: &eSocialProviderSettings_SignInWithApple})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_LATEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LATEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_LATEST})
-var sStatus_STALE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STALE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_STALE})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t108, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_LimitType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitType", ID: &i___string, Traits: &t109, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_LimitType})
-var sTooManyRequestsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Message})
-var sUnAuthenticatedElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnAuthenticatedElement, Members: &mUnAuthenticatedElement, Type: smithy.ShapeTypeEnum, Ext: &eUnAuthenticatedElement})
-var sUnAuthenticatedElement_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnAuthenticatedElement_READ})
-var sUnAuthenticatedElement_CREATE_AND_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_AND_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnAuthenticatedElement_CREATE_AND_UPDATE})
-var sUnAuthenticatedElement_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnAuthenticatedElement_DELETE})
-var sUpdateBackendAuthForgotPasswordConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthForgotPasswordConfig, Members: &mUpdateBackendAuthForgotPasswordConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthForgotPasswordConfig})
-var sUpdateBackendAuthForgotPasswordConfig_DeliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryMethod", ID: &iDeliveryMethod, Members: &mDeliveryMethod, Traits: &t66, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendAuthForgotPasswordConfig_DeliveryMethod})
-var sUpdateBackendAuthForgotPasswordConfig_EmailSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailSettings", ID: &iEmailSettings, Members: &mEmailSettings, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthForgotPasswordConfig_EmailSettings})
-var sUpdateBackendAuthForgotPasswordConfig_SmsSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmsSettings", ID: &iSmsSettings, Members: &mSmsSettings, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthForgotPasswordConfig_SmsSettings})
-var sUpdateBackendAuthIdentityPoolConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthIdentityPoolConfig, Members: &mUpdateBackendAuthIdentityPoolConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthIdentityPoolConfig})
-var sUpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnauthenticatedLogin", ID: &i___boolean, Traits: &t70, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin})
-var sUpdateBackendAuthMFAConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthMFAConfig, Members: &mUpdateBackendAuthMFAConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthMFAConfig})
-var sUpdateBackendAuthMFAConfig_MFAMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MFAMode", ID: &iMFAMode, Members: &mMFAMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendAuthMFAConfig_MFAMode})
-var sUpdateBackendAuthMFAConfig_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iSettings, Members: &mSettings, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthMFAConfig_Settings})
-var sUpdateBackendAuthOAuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthOAuthConfig, Members: &mUpdateBackendAuthOAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthOAuthConfig})
-var sUpdateBackendAuthOAuthConfig_DomainPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainPrefix", ID: &i___string, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthOAuthConfig_DomainPrefix})
-var sUpdateBackendAuthOAuthConfig_OAuthGrantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthGrantType", ID: &iOAuthGrantType, Members: &mOAuthGrantType, Traits: &t72, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendAuthOAuthConfig_OAuthGrantType})
-var sUpdateBackendAuthOAuthConfig_OAuthScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthScopes", ID: &i_ListOfOAuthScopesElement, Members: &m_ListOfOAuthScopesElement, Traits: &t73, Type: smithy.ShapeTypeList, Ext: &eUpdateBackendAuthOAuthConfig_OAuthScopes})
-var sUpdateBackendAuthOAuthConfig_RedirectSignInURIs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectSignInURIs", ID: &i_ListOf__string, Members: &m_ListOf__string, Traits: &t74, Type: smithy.ShapeTypeList, Ext: &eUpdateBackendAuthOAuthConfig_RedirectSignInURIs})
-var sUpdateBackendAuthOAuthConfig_RedirectSignOutURIs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectSignOutURIs", ID: &i_ListOf__string, Members: &m_ListOf__string, Traits: &t75, Type: smithy.ShapeTypeList, Ext: &eUpdateBackendAuthOAuthConfig_RedirectSignOutURIs})
-var sUpdateBackendAuthOAuthConfig_SocialProviderSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialProviderSettings", ID: &iSocialProviderSettings, Members: &mSocialProviderSettings, Traits: &t76, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthOAuthConfig_SocialProviderSettings})
-var sUpdateBackendAuthPasswordPolicyConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthPasswordPolicyConfig, Members: &mUpdateBackendAuthPasswordPolicyConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthPasswordPolicyConfig})
-var sUpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalConstraints", ID: &i_ListOfAdditionalConstraintsElement, Members: &m_ListOfAdditionalConstraintsElement, Traits: &t77, Type: smithy.ShapeTypeList, Ext: &eUpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints})
-var sUpdateBackendAuthPasswordPolicyConfig_MinimumLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinimumLength", ID: &i___double, Traits: &t78, Type: smithy.ShapeTypeDouble, Ext: &eUpdateBackendAuthPasswordPolicyConfig_MinimumLength})
-var sUpdateBackendAuthResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthResourceConfig, Members: &mUpdateBackendAuthResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthResourceConfig})
-var sUpdateBackendAuthResourceConfig_AuthResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthResources", ID: &iAuthResources, Members: &mAuthResources, Traits: &t79, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendAuthResourceConfig_AuthResources})
-var sUpdateBackendAuthResourceConfig_IdentityPoolConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolConfigs", ID: &iUpdateBackendAuthIdentityPoolConfig, Members: &mUpdateBackendAuthIdentityPoolConfig, Traits: &t80, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthResourceConfig_IdentityPoolConfigs})
-var sUpdateBackendAuthResourceConfig_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Traits: &t46, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendAuthResourceConfig_Service})
-var sUpdateBackendAuthResourceConfig_UserPoolConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserPoolConfigs", ID: &iUpdateBackendAuthUserPoolConfig, Members: &mUpdateBackendAuthUserPoolConfig, Traits: &t81, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthResourceConfig_UserPoolConfigs})
-var sUpdateBackendAuthUserPoolConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthUserPoolConfig, Members: &mUpdateBackendAuthUserPoolConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthUserPoolConfig})
-var sUpdateBackendAuthUserPoolConfig_ForgotPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForgotPassword", ID: &iUpdateBackendAuthForgotPasswordConfig, Members: &mUpdateBackendAuthForgotPasswordConfig, Traits: &t82, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthUserPoolConfig_ForgotPassword})
-var sUpdateBackendAuthUserPoolConfig_Mfa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mfa", ID: &iUpdateBackendAuthMFAConfig, Members: &mUpdateBackendAuthMFAConfig, Traits: &t83, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthUserPoolConfig_Mfa})
-var sUpdateBackendAuthUserPoolConfig_OAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuth", ID: &iUpdateBackendAuthOAuthConfig, Members: &mUpdateBackendAuthOAuthConfig, Traits: &t84, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthUserPoolConfig_OAuth})
-var sUpdateBackendAuthUserPoolConfig_PasswordPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PasswordPolicy", ID: &iUpdateBackendAuthPasswordPolicyConfig, Members: &mUpdateBackendAuthPasswordPolicyConfig, Traits: &t85, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthUserPoolConfig_PasswordPolicy})
-var sUpdateBackendAuthUserPoolConfig_VerificationMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationMessage", ID: &iUpdateBackendAuthVerificationMessageConfig, Members: &mUpdateBackendAuthVerificationMessageConfig, Traits: &t89, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthUserPoolConfig_VerificationMessage})
-var sUpdateBackendAuthVerificationMessageConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthVerificationMessageConfig, Members: &mUpdateBackendAuthVerificationMessageConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthVerificationMessageConfig})
-var sUpdateBackendAuthVerificationMessageConfig_DeliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryMethod", ID: &iDeliveryMethod, Members: &mDeliveryMethod, Traits: &t66, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendAuthVerificationMessageConfig_DeliveryMethod})
-var sUpdateBackendAuthVerificationMessageConfig_EmailSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailSettings", ID: &iEmailSettings, Members: &mEmailSettings, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthVerificationMessageConfig_EmailSettings})
-var sUpdateBackendAuthVerificationMessageConfig_SmsSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmsSettings", ID: &iSmsSettings, Members: &mSmsSettings, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthVerificationMessageConfig_SmsSettings})
-var sUpdateBackendStorageResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendStorageResourceConfig, Members: &mUpdateBackendStorageResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendStorageResourceConfig})
-var sUpdateBackendStorageResourceConfig_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &iBackendStoragePermissions, Members: &mBackendStoragePermissions, Traits: &t91, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendStorageResourceConfig_Permissions})
-var sUpdateBackendStorageResourceConfig_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &iServiceName, Members: &mServiceName, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBackendStorageResourceConfig_ServiceName})
-var sCloneBackendRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloneBackendRequest, Members: &mCloneBackendRequest, Type: smithy.ShapeTypeStructure, Ext: &eCloneBackendRequest})
-var sCloneBackendRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCloneBackendRequest_AppId})
-var sCloneBackendRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCloneBackendRequest_BackendEnvironmentName})
-var sCloneBackendRequest_TargetEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetEnvironmentName", ID: &i___string, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eCloneBackendRequest_TargetEnvironmentName})
-var sCloneBackendResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloneBackendResponse, Members: &mCloneBackendResponse, Type: smithy.ShapeTypeStructure, Ext: &eCloneBackendResponse})
-var sCloneBackendResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCloneBackendResponse_AppId})
-var sCloneBackendResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCloneBackendResponse_BackendEnvironmentName})
-var sCloneBackendResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCloneBackendResponse_Error})
-var sCloneBackendResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCloneBackendResponse_JobId})
-var sCloneBackendResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eCloneBackendResponse_Operation})
-var sCloneBackendResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCloneBackendResponse_Status})
-var sCreateBackendAPIRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAPIRequest, Members: &mCreateBackendAPIRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAPIRequest})
-var sCreateBackendAPIRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIRequest_AppId})
-var sCreateBackendAPIRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIRequest_BackendEnvironmentName})
-var sCreateBackendAPIRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iBackendAPIResourceConfig, Members: &mBackendAPIResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAPIRequest_ResourceConfig})
-var sCreateBackendAPIRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIRequest_ResourceName})
-var sCreateBackendAPIResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAPIResponse, Members: &mCreateBackendAPIResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAPIResponse})
-var sCreateBackendAPIResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIResponse_AppId})
-var sCreateBackendAPIResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIResponse_BackendEnvironmentName})
-var sCreateBackendAPIResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIResponse_Error})
-var sCreateBackendAPIResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIResponse_JobId})
-var sCreateBackendAPIResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIResponse_Operation})
-var sCreateBackendAPIResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAPIResponse_Status})
-var sCreateBackendAuthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthRequest, Members: &mCreateBackendAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthRequest})
-var sCreateBackendAuthRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthRequest_AppId})
-var sCreateBackendAuthRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthRequest_BackendEnvironmentName})
-var sCreateBackendAuthRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iCreateBackendAuthResourceConfig, Members: &mCreateBackendAuthResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthRequest_ResourceConfig})
-var sCreateBackendAuthRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthRequest_ResourceName})
-var sCreateBackendAuthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendAuthResponse, Members: &mCreateBackendAuthResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendAuthResponse})
-var sCreateBackendAuthResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthResponse_AppId})
-var sCreateBackendAuthResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthResponse_BackendEnvironmentName})
-var sCreateBackendAuthResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthResponse_Error})
-var sCreateBackendAuthResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthResponse_JobId})
-var sCreateBackendAuthResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthResponse_Operation})
-var sCreateBackendAuthResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBackendAuthResponse_Status})
-var sCreateBackendConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendConfigRequest, Members: &mCreateBackendConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendConfigRequest})
-var sCreateBackendConfigRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCreateBackendConfigRequest_AppId})
-var sCreateBackendConfigRequest_BackendManagerAppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendManagerAppId", ID: &i___string, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eCreateBackendConfigRequest_BackendManagerAppId})
-var sCreateBackendConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendConfigResponse, Members: &mCreateBackendConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendConfigResponse})
-var sCreateBackendConfigResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateBackendConfigResponse_AppId})
-var sCreateBackendConfigResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendConfigResponse_BackendEnvironmentName})
-var sCreateBackendConfigResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateBackendConfigResponse_JobId})
-var sCreateBackendConfigResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBackendConfigResponse_Status})
-var sCreateBackendRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendRequest, Members: &mCreateBackendRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendRequest})
-var sCreateBackendRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateBackendRequest_AppId})
-var sCreateBackendRequest_AppName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppName", ID: &i___string, Traits: &t115, Type: smithy.ShapeTypeString, Ext: &eCreateBackendRequest_AppName})
-var sCreateBackendRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendRequest_BackendEnvironmentName})
-var sCreateBackendRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendRequest_ResourceConfig})
-var sCreateBackendRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eCreateBackendRequest_ResourceName})
-var sCreateBackendResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendResponse, Members: &mCreateBackendResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendResponse})
-var sCreateBackendResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateBackendResponse_AppId})
-var sCreateBackendResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendResponse_BackendEnvironmentName})
-var sCreateBackendResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateBackendResponse_Error})
-var sCreateBackendResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateBackendResponse_JobId})
-var sCreateBackendResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eCreateBackendResponse_Operation})
-var sCreateBackendResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBackendResponse_Status})
-var sCreateBackendStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendStorageRequest, Members: &mCreateBackendStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendStorageRequest})
-var sCreateBackendStorageRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageRequest_AppId})
-var sCreateBackendStorageRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageRequest_BackendEnvironmentName})
-var sCreateBackendStorageRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iCreateBackendStorageResourceConfig, Members: &mCreateBackendStorageResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendStorageRequest_ResourceConfig})
-var sCreateBackendStorageRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageRequest_ResourceName})
-var sCreateBackendStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendStorageResponse, Members: &mCreateBackendStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendStorageResponse})
-var sCreateBackendStorageResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageResponse_AppId})
-var sCreateBackendStorageResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageResponse_BackendEnvironmentName})
-var sCreateBackendStorageResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageResponse_JobId})
-var sCreateBackendStorageResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBackendStorageResponse_Status})
-var sCreateTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTokenRequest, Members: &mCreateTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTokenRequest})
-var sCreateTokenRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eCreateTokenRequest_AppId})
-var sCreateTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTokenResponse, Members: &mCreateTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTokenResponse})
-var sCreateTokenResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateTokenResponse_AppId})
-var sCreateTokenResponse_ChallengeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChallengeCode", ID: &i___string, Traits: &t116, Type: smithy.ShapeTypeString, Ext: &eCreateTokenResponse_ChallengeCode})
-var sCreateTokenResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i___string, Traits: &t117, Type: smithy.ShapeTypeString, Ext: &eCreateTokenResponse_SessionId})
-var sCreateTokenResponse_Ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ttl", ID: &i___string, Traits: &t118, Type: smithy.ShapeTypeString, Ext: &eCreateTokenResponse_Ttl})
-var sDeleteBackendAPIRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendAPIRequest, Members: &mDeleteBackendAPIRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendAPIRequest})
-var sDeleteBackendAPIRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIRequest_AppId})
-var sDeleteBackendAPIRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIRequest_BackendEnvironmentName})
-var sDeleteBackendAPIRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iBackendAPIResourceConfig, Members: &mBackendAPIResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendAPIRequest_ResourceConfig})
-var sDeleteBackendAPIRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIRequest_ResourceName})
-var sDeleteBackendAPIResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendAPIResponse, Members: &mDeleteBackendAPIResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendAPIResponse})
-var sDeleteBackendAPIResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIResponse_AppId})
-var sDeleteBackendAPIResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIResponse_BackendEnvironmentName})
-var sDeleteBackendAPIResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIResponse_Error})
-var sDeleteBackendAPIResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIResponse_JobId})
-var sDeleteBackendAPIResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIResponse_Operation})
-var sDeleteBackendAPIResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAPIResponse_Status})
-var sDeleteBackendAuthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendAuthRequest, Members: &mDeleteBackendAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendAuthRequest})
-var sDeleteBackendAuthRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthRequest_AppId})
-var sDeleteBackendAuthRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthRequest_BackendEnvironmentName})
-var sDeleteBackendAuthRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthRequest_ResourceName})
-var sDeleteBackendAuthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendAuthResponse, Members: &mDeleteBackendAuthResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendAuthResponse})
-var sDeleteBackendAuthResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthResponse_AppId})
-var sDeleteBackendAuthResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthResponse_BackendEnvironmentName})
-var sDeleteBackendAuthResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthResponse_Error})
-var sDeleteBackendAuthResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthResponse_JobId})
-var sDeleteBackendAuthResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthResponse_Operation})
-var sDeleteBackendAuthResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendAuthResponse_Status})
-var sDeleteBackendRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendRequest, Members: &mDeleteBackendRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendRequest})
-var sDeleteBackendRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendRequest_AppId})
-var sDeleteBackendRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendRequest_BackendEnvironmentName})
-var sDeleteBackendResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendResponse, Members: &mDeleteBackendResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendResponse})
-var sDeleteBackendResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendResponse_AppId})
-var sDeleteBackendResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendResponse_BackendEnvironmentName})
-var sDeleteBackendResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendResponse_Error})
-var sDeleteBackendResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendResponse_JobId})
-var sDeleteBackendResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendResponse_Operation})
-var sDeleteBackendResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendResponse_Status})
-var sDeleteBackendStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendStorageRequest, Members: &mDeleteBackendStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendStorageRequest})
-var sDeleteBackendStorageRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageRequest_AppId})
-var sDeleteBackendStorageRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageRequest_BackendEnvironmentName})
-var sDeleteBackendStorageRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageRequest_ResourceName})
-var sDeleteBackendStorageRequest_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &iServiceName, Members: &mServiceName, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eDeleteBackendStorageRequest_ServiceName})
-var sDeleteBackendStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendStorageResponse, Members: &mDeleteBackendStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendStorageResponse})
-var sDeleteBackendStorageResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageResponse_AppId})
-var sDeleteBackendStorageResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageResponse_BackendEnvironmentName})
-var sDeleteBackendStorageResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageResponse_JobId})
-var sDeleteBackendStorageResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendStorageResponse_Status})
-var sDeleteTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTokenRequest, Members: &mDeleteTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTokenRequest})
-var sDeleteTokenRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteTokenRequest_AppId})
-var sDeleteTokenRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eDeleteTokenRequest_SessionId})
-var sDeleteTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTokenResponse, Members: &mDeleteTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTokenResponse})
-var sDeleteTokenResponse_IsSuccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsSuccess", ID: &i___boolean, Traits: &t119, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteTokenResponse_IsSuccess})
-var sGenerateBackendAPIModelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateBackendAPIModelsRequest, Members: &mGenerateBackendAPIModelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateBackendAPIModelsRequest})
-var sGenerateBackendAPIModelsRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsRequest_AppId})
-var sGenerateBackendAPIModelsRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsRequest_BackendEnvironmentName})
-var sGenerateBackendAPIModelsRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsRequest_ResourceName})
-var sGenerateBackendAPIModelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateBackendAPIModelsResponse, Members: &mGenerateBackendAPIModelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateBackendAPIModelsResponse})
-var sGenerateBackendAPIModelsResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsResponse_AppId})
-var sGenerateBackendAPIModelsResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsResponse_BackendEnvironmentName})
-var sGenerateBackendAPIModelsResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsResponse_Error})
-var sGenerateBackendAPIModelsResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsResponse_JobId})
-var sGenerateBackendAPIModelsResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsResponse_Operation})
-var sGenerateBackendAPIModelsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGenerateBackendAPIModelsResponse_Status})
-var sGetBackendAPIRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAPIRequest, Members: &mGetBackendAPIRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAPIRequest})
-var sGetBackendAPIRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIRequest_AppId})
-var sGetBackendAPIRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIRequest_BackendEnvironmentName})
-var sGetBackendAPIRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iBackendAPIResourceConfig, Members: &mBackendAPIResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAPIRequest_ResourceConfig})
-var sGetBackendAPIRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIRequest_ResourceName})
-var sGetBackendAPIModelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAPIModelsRequest, Members: &mGetBackendAPIModelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAPIModelsRequest})
-var sGetBackendAPIModelsRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIModelsRequest_AppId})
-var sGetBackendAPIModelsRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIModelsRequest_BackendEnvironmentName})
-var sGetBackendAPIModelsRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIModelsRequest_ResourceName})
-var sGetBackendAPIModelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAPIModelsResponse, Members: &mGetBackendAPIModelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAPIModelsResponse})
-var sGetBackendAPIModelsResponse_Models = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Models", ID: &i___string, Traits: &t120, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIModelsResponse_Models})
-var sGetBackendAPIModelsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Traits: &t60, Type: smithy.ShapeTypeEnum, Ext: &eGetBackendAPIModelsResponse_Status})
-var sGetBackendAPIModelsResponse_ModelIntrospectionSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelIntrospectionSchema", ID: &i___string, Traits: &t121, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIModelsResponse_ModelIntrospectionSchema})
-var sGetBackendAPIResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAPIResponse, Members: &mGetBackendAPIResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAPIResponse})
-var sGetBackendAPIResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIResponse_AppId})
-var sGetBackendAPIResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIResponse_BackendEnvironmentName})
-var sGetBackendAPIResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIResponse_Error})
-var sGetBackendAPIResponse_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iBackendAPIResourceConfig, Members: &mBackendAPIResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAPIResponse_ResourceConfig})
-var sGetBackendAPIResponse_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendAPIResponse_ResourceName})
-var sGetBackendAuthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAuthRequest, Members: &mGetBackendAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAuthRequest})
-var sGetBackendAuthRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthRequest_AppId})
-var sGetBackendAuthRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthRequest_BackendEnvironmentName})
-var sGetBackendAuthRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthRequest_ResourceName})
-var sGetBackendAuthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendAuthResponse, Members: &mGetBackendAuthResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAuthResponse})
-var sGetBackendAuthResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthResponse_AppId})
-var sGetBackendAuthResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthResponse_BackendEnvironmentName})
-var sGetBackendAuthResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthResponse_Error})
-var sGetBackendAuthResponse_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iCreateBackendAuthResourceConfig, Members: &mCreateBackendAuthResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendAuthResponse_ResourceConfig})
-var sGetBackendAuthResponse_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendAuthResponse_ResourceName})
-var sGetBackendRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendRequest, Members: &mGetBackendRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendRequest})
-var sGetBackendRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendRequest_AppId})
-var sGetBackendRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBackendRequest_BackendEnvironmentName})
-var sGetBackendJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendJobRequest, Members: &mGetBackendJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendJobRequest})
-var sGetBackendJobRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobRequest_AppId})
-var sGetBackendJobRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobRequest_BackendEnvironmentName})
-var sGetBackendJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobRequest_JobId})
-var sGetBackendJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendJobResponse, Members: &mGetBackendJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendJobResponse})
-var sGetBackendJobResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_AppId})
-var sGetBackendJobResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_BackendEnvironmentName})
-var sGetBackendJobResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i___string, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_CreateTime})
-var sGetBackendJobResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_Error})
-var sGetBackendJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_JobId})
-var sGetBackendJobResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_Operation})
-var sGetBackendJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_Status})
-var sGetBackendJobResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i___string, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eGetBackendJobResponse_UpdateTime})
-var sGetBackendResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendResponse, Members: &mGetBackendResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendResponse})
-var sGetBackendResponse_AmplifyFeatureFlags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmplifyFeatureFlags", ID: &i___string, Traits: &t122, Type: smithy.ShapeTypeString, Ext: &eGetBackendResponse_AmplifyFeatureFlags})
-var sGetBackendResponse_AmplifyMetaConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmplifyMetaConfig", ID: &i___string, Traits: &t123, Type: smithy.ShapeTypeString, Ext: &eGetBackendResponse_AmplifyMetaConfig})
-var sGetBackendResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetBackendResponse_AppId})
-var sGetBackendResponse_AppName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppName", ID: &i___string, Traits: &t115, Type: smithy.ShapeTypeString, Ext: &eGetBackendResponse_AppName})
-var sGetBackendResponse_BackendEnvironmentList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentList", ID: &i_ListOf__string, Members: &m_ListOf__string, Traits: &t124, Type: smithy.ShapeTypeList, Ext: &eGetBackendResponse_BackendEnvironmentList})
-var sGetBackendResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBackendResponse_BackendEnvironmentName})
-var sGetBackendResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetBackendResponse_Error})
-var sGetBackendStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendStorageRequest, Members: &mGetBackendStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendStorageRequest})
-var sGetBackendStorageRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageRequest_AppId})
-var sGetBackendStorageRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageRequest_BackendEnvironmentName})
-var sGetBackendStorageRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageRequest_ResourceName})
-var sGetBackendStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendStorageResponse, Members: &mGetBackendStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendStorageResponse})
-var sGetBackendStorageResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageResponse_AppId})
-var sGetBackendStorageResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageResponse_BackendEnvironmentName})
-var sGetBackendStorageResponse_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iGetBackendStorageResourceConfig, Members: &mGetBackendStorageResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendStorageResponse_ResourceConfig})
-var sGetBackendStorageResponse_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eGetBackendStorageResponse_ResourceName})
-var sGetTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTokenRequest, Members: &mGetTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTokenRequest})
-var sGetTokenRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetTokenRequest_AppId})
-var sGetTokenRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eGetTokenRequest_SessionId})
-var sGetTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTokenResponse, Members: &mGetTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTokenResponse})
-var sGetTokenResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetTokenResponse_AppId})
-var sGetTokenResponse_ChallengeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChallengeCode", ID: &i___string, Traits: &t116, Type: smithy.ShapeTypeString, Ext: &eGetTokenResponse_ChallengeCode})
-var sGetTokenResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i___string, Traits: &t117, Type: smithy.ShapeTypeString, Ext: &eGetTokenResponse_SessionId})
-var sGetTokenResponse_Ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ttl", ID: &i___string, Traits: &t118, Type: smithy.ShapeTypeString, Ext: &eGetTokenResponse_Ttl})
-var sImportBackendAuthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportBackendAuthRequest, Members: &mImportBackendAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportBackendAuthRequest})
-var sImportBackendAuthRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthRequest_AppId})
-var sImportBackendAuthRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthRequest_BackendEnvironmentName})
-var sImportBackendAuthRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i___string, Traits: &t125, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthRequest_IdentityPoolId})
-var sImportBackendAuthRequest_NativeClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NativeClientId", ID: &i___string, Traits: &t126, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthRequest_NativeClientId})
-var sImportBackendAuthRequest_UserPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserPoolId", ID: &i___string, Traits: &t127, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthRequest_UserPoolId})
-var sImportBackendAuthRequest_WebClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebClientId", ID: &i___string, Traits: &t128, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthRequest_WebClientId})
-var sImportBackendAuthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportBackendAuthResponse, Members: &mImportBackendAuthResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportBackendAuthResponse})
-var sImportBackendAuthResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthResponse_AppId})
-var sImportBackendAuthResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthResponse_BackendEnvironmentName})
-var sImportBackendAuthResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthResponse_Error})
-var sImportBackendAuthResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthResponse_JobId})
-var sImportBackendAuthResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthResponse_Operation})
-var sImportBackendAuthResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eImportBackendAuthResponse_Status})
-var sImportBackendStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportBackendStorageRequest, Members: &mImportBackendStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportBackendStorageRequest})
-var sImportBackendStorageRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageRequest_AppId})
-var sImportBackendStorageRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageRequest_BackendEnvironmentName})
-var sImportBackendStorageRequest_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i___string, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageRequest_BucketName})
-var sImportBackendStorageRequest_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &iServiceName, Members: &mServiceName, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eImportBackendStorageRequest_ServiceName})
-var sImportBackendStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportBackendStorageResponse, Members: &mImportBackendStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportBackendStorageResponse})
-var sImportBackendStorageResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageResponse_AppId})
-var sImportBackendStorageResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageResponse_BackendEnvironmentName})
-var sImportBackendStorageResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageResponse_JobId})
-var sImportBackendStorageResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eImportBackendStorageResponse_Status})
-var sListBackendJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBackendJobsRequest, Members: &mListBackendJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBackendJobsRequest})
-var sListBackendJobsRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsRequest_AppId})
-var sListBackendJobsRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsRequest_BackendEnvironmentName})
-var sListBackendJobsRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsRequest_JobId})
-var sListBackendJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i___integerMin1Max25, Traits: &t129, Type: smithy.ShapeTypeInteger, Ext: &eListBackendJobsRequest_MaxResults})
-var sListBackendJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t130, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsRequest_NextToken})
-var sListBackendJobsRequest_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsRequest_Operation})
-var sListBackendJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsRequest_Status})
-var sListBackendJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBackendJobsResponse, Members: &mListBackendJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBackendJobsResponse})
-var sListBackendJobsResponse_Jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jobs", ID: &i_ListOfBackendJobRespObj, Members: &m_ListOfBackendJobRespObj, Traits: &t131, Type: smithy.ShapeTypeList, Ext: &eListBackendJobsResponse_Jobs})
-var sListBackendJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t130, Type: smithy.ShapeTypeString, Ext: &eListBackendJobsResponse_NextToken})
-var sListS3BucketsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListS3BucketsRequest, Members: &mListS3BucketsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListS3BucketsRequest})
-var sListS3BucketsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t130, Type: smithy.ShapeTypeString, Ext: &eListS3BucketsRequest_NextToken})
-var sListS3BucketsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListS3BucketsResponse, Members: &mListS3BucketsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListS3BucketsResponse})
-var sListS3BucketsResponse_Buckets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Buckets", ID: &i_ListOfS3BucketInfo, Members: &m_ListOfS3BucketInfo, Traits: &t132, Type: smithy.ShapeTypeList, Ext: &eListS3BucketsResponse_Buckets})
-var sListS3BucketsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t130, Type: smithy.ShapeTypeString, Ext: &eListS3BucketsResponse_NextToken})
-var sRemoveAllBackendsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAllBackendsRequest, Members: &mRemoveAllBackendsRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveAllBackendsRequest})
-var sRemoveAllBackendsRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eRemoveAllBackendsRequest_AppId})
-var sRemoveAllBackendsRequest_CleanAmplifyApp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CleanAmplifyApp", ID: &i___boolean, Traits: &t133, Type: smithy.ShapeTypeBoolean, Ext: &eRemoveAllBackendsRequest_CleanAmplifyApp})
-var sRemoveAllBackendsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAllBackendsResponse, Members: &mRemoveAllBackendsResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveAllBackendsResponse})
-var sRemoveAllBackendsResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eRemoveAllBackendsResponse_AppId})
-var sRemoveAllBackendsResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eRemoveAllBackendsResponse_Error})
-var sRemoveAllBackendsResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eRemoveAllBackendsResponse_JobId})
-var sRemoveAllBackendsResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eRemoveAllBackendsResponse_Operation})
-var sRemoveAllBackendsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eRemoveAllBackendsResponse_Status})
-var sRemoveBackendConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveBackendConfigRequest, Members: &mRemoveBackendConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveBackendConfigRequest})
-var sRemoveBackendConfigRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eRemoveBackendConfigRequest_AppId})
-var sRemoveBackendConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveBackendConfigResponse, Members: &mRemoveBackendConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveBackendConfigResponse})
-var sRemoveBackendConfigResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eRemoveBackendConfigResponse_Error})
-var sUpdateBackendAPIRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAPIRequest, Members: &mUpdateBackendAPIRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAPIRequest})
-var sUpdateBackendAPIRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIRequest_AppId})
-var sUpdateBackendAPIRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIRequest_BackendEnvironmentName})
-var sUpdateBackendAPIRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iBackendAPIResourceConfig, Members: &mBackendAPIResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAPIRequest_ResourceConfig})
-var sUpdateBackendAPIRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIRequest_ResourceName})
-var sUpdateBackendAPIResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAPIResponse, Members: &mUpdateBackendAPIResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAPIResponse})
-var sUpdateBackendAPIResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIResponse_AppId})
-var sUpdateBackendAPIResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIResponse_BackendEnvironmentName})
-var sUpdateBackendAPIResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIResponse_Error})
-var sUpdateBackendAPIResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIResponse_JobId})
-var sUpdateBackendAPIResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIResponse_Operation})
-var sUpdateBackendAPIResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAPIResponse_Status})
-var sUpdateBackendAuthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthRequest, Members: &mUpdateBackendAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthRequest})
-var sUpdateBackendAuthRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthRequest_AppId})
-var sUpdateBackendAuthRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthRequest_BackendEnvironmentName})
-var sUpdateBackendAuthRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iUpdateBackendAuthResourceConfig, Members: &mUpdateBackendAuthResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthRequest_ResourceConfig})
-var sUpdateBackendAuthRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthRequest_ResourceName})
-var sUpdateBackendAuthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendAuthResponse, Members: &mUpdateBackendAuthResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendAuthResponse})
-var sUpdateBackendAuthResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthResponse_AppId})
-var sUpdateBackendAuthResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthResponse_BackendEnvironmentName})
-var sUpdateBackendAuthResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthResponse_Error})
-var sUpdateBackendAuthResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthResponse_JobId})
-var sUpdateBackendAuthResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthResponse_Operation})
-var sUpdateBackendAuthResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendAuthResponse_Status})
-var sUpdateBackendConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendConfigRequest, Members: &mUpdateBackendConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendConfigRequest})
-var sUpdateBackendConfigRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendConfigRequest_AppId})
-var sUpdateBackendConfigRequest_LoginAuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoginAuthConfig", ID: &iLoginAuthConfigReqObj, Members: &mLoginAuthConfigReqObj, Traits: &t134, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendConfigRequest_LoginAuthConfig})
-var sUpdateBackendConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendConfigResponse, Members: &mUpdateBackendConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendConfigResponse})
-var sUpdateBackendConfigResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendConfigResponse_AppId})
-var sUpdateBackendConfigResponse_BackendManagerAppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendManagerAppId", ID: &i___string, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendConfigResponse_BackendManagerAppId})
-var sUpdateBackendConfigResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendConfigResponse_Error})
-var sUpdateBackendConfigResponse_LoginAuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoginAuthConfig", ID: &iLoginAuthConfigReqObj, Members: &mLoginAuthConfigReqObj, Traits: &t134, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendConfigResponse_LoginAuthConfig})
-var sUpdateBackendJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendJobRequest, Members: &mUpdateBackendJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendJobRequest})
-var sUpdateBackendJobRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobRequest_AppId})
-var sUpdateBackendJobRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobRequest_BackendEnvironmentName})
-var sUpdateBackendJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobRequest_JobId})
-var sUpdateBackendJobRequest_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobRequest_Operation})
-var sUpdateBackendJobRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobRequest_Status})
-var sUpdateBackendJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendJobResponse, Members: &mUpdateBackendJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendJobResponse})
-var sUpdateBackendJobResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_AppId})
-var sUpdateBackendJobResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_BackendEnvironmentName})
-var sUpdateBackendJobResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i___string, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_CreateTime})
-var sUpdateBackendJobResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_Error})
-var sUpdateBackendJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_JobId})
-var sUpdateBackendJobResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_Operation})
-var sUpdateBackendJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_Status})
-var sUpdateBackendJobResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i___string, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendJobResponse_UpdateTime})
-var sUpdateBackendStorageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendStorageRequest, Members: &mUpdateBackendStorageRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendStorageRequest})
-var sUpdateBackendStorageRequest_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageRequest_AppId})
-var sUpdateBackendStorageRequest_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageRequest_BackendEnvironmentName})
-var sUpdateBackendStorageRequest_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceConfig", ID: &iUpdateBackendStorageResourceConfig, Members: &mUpdateBackendStorageResourceConfig, Traits: &t112, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendStorageRequest_ResourceConfig})
-var sUpdateBackendStorageRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i___string, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageRequest_ResourceName})
-var sUpdateBackendStorageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBackendStorageResponse, Members: &mUpdateBackendStorageResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBackendStorageResponse})
-var sUpdateBackendStorageResponse_AppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppId", ID: &i___string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageResponse_AppId})
-var sUpdateBackendStorageResponse_BackendEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendEnvironmentName", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageResponse_BackendEnvironmentName})
-var sUpdateBackendStorageResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageResponse_JobId})
-var sUpdateBackendStorageResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateBackendStorageResponse_Status})
-
-var CloneBackend = &sCloneBackend
-
-var CreateBackend = &sCreateBackend
-
-var CreateBackendAPI = &sCreateBackendAPI
-
-var CreateBackendAuth = &sCreateBackendAuth
-
-var CreateBackendConfig = &sCreateBackendConfig
-
-var CreateBackendStorage = &sCreateBackendStorage
-
-var CreateToken = &sCreateToken
-
-var DeleteBackend = &sDeleteBackend
-
-var DeleteBackendAPI = &sDeleteBackendAPI
-
-var DeleteBackendAuth = &sDeleteBackendAuth
-
-var DeleteBackendStorage = &sDeleteBackendStorage
-
-var DeleteToken = &sDeleteToken
-
-var GenerateBackendAPIModels = &sGenerateBackendAPIModels
-
-var GetBackend = &sGetBackend
-
-var GetBackendAPI = &sGetBackendAPI
-
-var GetBackendAPIModels = &sGetBackendAPIModels
-
-var GetBackendAuth = &sGetBackendAuth
-
-var GetBackendJob = &sGetBackendJob
-
-var GetBackendStorage = &sGetBackendStorage
-
-var GetToken = &sGetToken
-
-var ImportBackendAuth = &sImportBackendAuth
-
-var ImportBackendStorage = &sImportBackendStorage
-
-var ListBackendJobs = &sListBackendJobs
-
-var ListS3Buckets = &sListS3Buckets
-
-var RemoveAllBackends = &sRemoveAllBackends
-
-var RemoveBackendConfig = &sRemoveBackendConfig
-
-var UpdateBackendAPI = &sUpdateBackendAPI
-
-var UpdateBackendAuth = &sUpdateBackendAuth
-
-var UpdateBackendConfig = &sUpdateBackendConfig
-
-var UpdateBackendJob = &sUpdateBackendJob
-
-var UpdateBackendStorage = &sUpdateBackendStorage
-
-var _AmplifyBackend = &s_AmplifyBackend
-
-var ___boolean = &s___boolean
-
-var ___double = &s___double
-
-var ___integerMin1Max25 = &s___integerMin1Max25
-
-var ___string = &s___string
-
-var AdditionalConstraintsElement = &sAdditionalConstraintsElement
-var AdditionalConstraintsElement_REQUIRE_DIGIT = &sAdditionalConstraintsElement_REQUIRE_DIGIT
-var AdditionalConstraintsElement_REQUIRE_LOWERCASE = &sAdditionalConstraintsElement_REQUIRE_LOWERCASE
-var AdditionalConstraintsElement_REQUIRE_SYMBOL = &sAdditionalConstraintsElement_REQUIRE_SYMBOL
-var AdditionalConstraintsElement_REQUIRE_UPPERCASE = &sAdditionalConstraintsElement_REQUIRE_UPPERCASE
-
-var AuthenticatedElement = &sAuthenticatedElement
-var AuthenticatedElement_READ = &sAuthenticatedElement_READ
-var AuthenticatedElement_CREATE_AND_UPDATE = &sAuthenticatedElement_CREATE_AND_UPDATE
-var AuthenticatedElement_DELETE = &sAuthenticatedElement_DELETE
-
-var AuthResources = &sAuthResources
-var AuthResources_USER_POOL_ONLY = &sAuthResources_USER_POOL_ONLY
-var AuthResources_IDENTITY_POOL_AND_USER_POOL = &sAuthResources_IDENTITY_POOL_AND_USER_POOL
-
-var BackendAPIAppSyncAuthSettings = &sBackendAPIAppSyncAuthSettings
-var BackendAPIAppSyncAuthSettings_CognitoUserPoolId = &sBackendAPIAppSyncAuthSettings_CognitoUserPoolId
-var BackendAPIAppSyncAuthSettings_Description = &sBackendAPIAppSyncAuthSettings_Description
-var BackendAPIAppSyncAuthSettings_ExpirationTime = &sBackendAPIAppSyncAuthSettings_ExpirationTime
-var BackendAPIAppSyncAuthSettings_OpenIDAuthTTL = &sBackendAPIAppSyncAuthSettings_OpenIDAuthTTL
-var BackendAPIAppSyncAuthSettings_OpenIDClientId = &sBackendAPIAppSyncAuthSettings_OpenIDClientId
-var BackendAPIAppSyncAuthSettings_OpenIDIatTTL = &sBackendAPIAppSyncAuthSettings_OpenIDIatTTL
-var BackendAPIAppSyncAuthSettings_OpenIDIssueURL = &sBackendAPIAppSyncAuthSettings_OpenIDIssueURL
-var BackendAPIAppSyncAuthSettings_OpenIDProviderName = &sBackendAPIAppSyncAuthSettings_OpenIDProviderName
-
-var BackendAPIAuthType = &sBackendAPIAuthType
-var BackendAPIAuthType_Mode = &sBackendAPIAuthType_Mode
-var BackendAPIAuthType_Settings = &sBackendAPIAuthType_Settings
-
-var BackendAPIConflictResolution = &sBackendAPIConflictResolution
-var BackendAPIConflictResolution_ResolutionStrategy = &sBackendAPIConflictResolution_ResolutionStrategy
-
-var BackendAPIResourceConfig = &sBackendAPIResourceConfig
-var BackendAPIResourceConfig_AdditionalAuthTypes = &sBackendAPIResourceConfig_AdditionalAuthTypes
-var BackendAPIResourceConfig_ApiName = &sBackendAPIResourceConfig_ApiName
-var BackendAPIResourceConfig_ConflictResolution = &sBackendAPIResourceConfig_ConflictResolution
-var BackendAPIResourceConfig_DefaultAuthType = &sBackendAPIResourceConfig_DefaultAuthType
-var BackendAPIResourceConfig_Service = &sBackendAPIResourceConfig_Service
-var BackendAPIResourceConfig_TransformSchema = &sBackendAPIResourceConfig_TransformSchema
-
-var BackendAuthAppleProviderConfig = &sBackendAuthAppleProviderConfig
-var BackendAuthAppleProviderConfig_ClientId = &sBackendAuthAppleProviderConfig_ClientId
-var BackendAuthAppleProviderConfig_KeyId = &sBackendAuthAppleProviderConfig_KeyId
-var BackendAuthAppleProviderConfig_PrivateKey = &sBackendAuthAppleProviderConfig_PrivateKey
-var BackendAuthAppleProviderConfig_TeamId = &sBackendAuthAppleProviderConfig_TeamId
-
-var BackendAuthSocialProviderConfig = &sBackendAuthSocialProviderConfig
-var BackendAuthSocialProviderConfig_ClientId = &sBackendAuthSocialProviderConfig_ClientId
-var BackendAuthSocialProviderConfig_ClientSecret = &sBackendAuthSocialProviderConfig_ClientSecret
-
-var BackendJobRespObj = &sBackendJobRespObj
-var BackendJobRespObj_AppId = &sBackendJobRespObj_AppId
-var BackendJobRespObj_BackendEnvironmentName = &sBackendJobRespObj_BackendEnvironmentName
-var BackendJobRespObj_CreateTime = &sBackendJobRespObj_CreateTime
-var BackendJobRespObj_Error = &sBackendJobRespObj_Error
-var BackendJobRespObj_JobId = &sBackendJobRespObj_JobId
-var BackendJobRespObj_Operation = &sBackendJobRespObj_Operation
-var BackendJobRespObj_Status = &sBackendJobRespObj_Status
-var BackendJobRespObj_UpdateTime = &sBackendJobRespObj_UpdateTime
-
-var BackendStoragePermissions = &sBackendStoragePermissions
-var BackendStoragePermissions_Authenticated = &sBackendStoragePermissions_Authenticated
-var BackendStoragePermissions_UnAuthenticated = &sBackendStoragePermissions_UnAuthenticated
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_Message = &sBadRequestException_Message
-
-var CreateBackendAuthForgotPasswordConfig = &sCreateBackendAuthForgotPasswordConfig
-var CreateBackendAuthForgotPasswordConfig_DeliveryMethod = &sCreateBackendAuthForgotPasswordConfig_DeliveryMethod
-var CreateBackendAuthForgotPasswordConfig_EmailSettings = &sCreateBackendAuthForgotPasswordConfig_EmailSettings
-var CreateBackendAuthForgotPasswordConfig_SmsSettings = &sCreateBackendAuthForgotPasswordConfig_SmsSettings
-
-var CreateBackendAuthIdentityPoolConfig = &sCreateBackendAuthIdentityPoolConfig
-var CreateBackendAuthIdentityPoolConfig_IdentityPoolName = &sCreateBackendAuthIdentityPoolConfig_IdentityPoolName
-var CreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin = &sCreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin
-
-var CreateBackendAuthMFAConfig = &sCreateBackendAuthMFAConfig
-var CreateBackendAuthMFAConfig_MFAMode = &sCreateBackendAuthMFAConfig_MFAMode
-var CreateBackendAuthMFAConfig_Settings = &sCreateBackendAuthMFAConfig_Settings
-
-var CreateBackendAuthOAuthConfig = &sCreateBackendAuthOAuthConfig
-var CreateBackendAuthOAuthConfig_DomainPrefix = &sCreateBackendAuthOAuthConfig_DomainPrefix
-var CreateBackendAuthOAuthConfig_OAuthGrantType = &sCreateBackendAuthOAuthConfig_OAuthGrantType
-var CreateBackendAuthOAuthConfig_OAuthScopes = &sCreateBackendAuthOAuthConfig_OAuthScopes
-var CreateBackendAuthOAuthConfig_RedirectSignInURIs = &sCreateBackendAuthOAuthConfig_RedirectSignInURIs
-var CreateBackendAuthOAuthConfig_RedirectSignOutURIs = &sCreateBackendAuthOAuthConfig_RedirectSignOutURIs
-var CreateBackendAuthOAuthConfig_SocialProviderSettings = &sCreateBackendAuthOAuthConfig_SocialProviderSettings
-
-var CreateBackendAuthPasswordPolicyConfig = &sCreateBackendAuthPasswordPolicyConfig
-var CreateBackendAuthPasswordPolicyConfig_AdditionalConstraints = &sCreateBackendAuthPasswordPolicyConfig_AdditionalConstraints
-var CreateBackendAuthPasswordPolicyConfig_MinimumLength = &sCreateBackendAuthPasswordPolicyConfig_MinimumLength
-
-var CreateBackendAuthResourceConfig = &sCreateBackendAuthResourceConfig
-var CreateBackendAuthResourceConfig_AuthResources = &sCreateBackendAuthResourceConfig_AuthResources
-var CreateBackendAuthResourceConfig_IdentityPoolConfigs = &sCreateBackendAuthResourceConfig_IdentityPoolConfigs
-var CreateBackendAuthResourceConfig_Service = &sCreateBackendAuthResourceConfig_Service
-var CreateBackendAuthResourceConfig_UserPoolConfigs = &sCreateBackendAuthResourceConfig_UserPoolConfigs
-
-var CreateBackendAuthUserPoolConfig = &sCreateBackendAuthUserPoolConfig
-var CreateBackendAuthUserPoolConfig_ForgotPassword = &sCreateBackendAuthUserPoolConfig_ForgotPassword
-var CreateBackendAuthUserPoolConfig_Mfa = &sCreateBackendAuthUserPoolConfig_Mfa
-var CreateBackendAuthUserPoolConfig_OAuth = &sCreateBackendAuthUserPoolConfig_OAuth
-var CreateBackendAuthUserPoolConfig_PasswordPolicy = &sCreateBackendAuthUserPoolConfig_PasswordPolicy
-var CreateBackendAuthUserPoolConfig_RequiredSignUpAttributes = &sCreateBackendAuthUserPoolConfig_RequiredSignUpAttributes
-var CreateBackendAuthUserPoolConfig_SignInMethod = &sCreateBackendAuthUserPoolConfig_SignInMethod
-var CreateBackendAuthUserPoolConfig_UserPoolName = &sCreateBackendAuthUserPoolConfig_UserPoolName
-var CreateBackendAuthUserPoolConfig_VerificationMessage = &sCreateBackendAuthUserPoolConfig_VerificationMessage
-
-var CreateBackendAuthVerificationMessageConfig = &sCreateBackendAuthVerificationMessageConfig
-var CreateBackendAuthVerificationMessageConfig_DeliveryMethod = &sCreateBackendAuthVerificationMessageConfig_DeliveryMethod
-var CreateBackendAuthVerificationMessageConfig_EmailSettings = &sCreateBackendAuthVerificationMessageConfig_EmailSettings
-var CreateBackendAuthVerificationMessageConfig_SmsSettings = &sCreateBackendAuthVerificationMessageConfig_SmsSettings
-
-var CreateBackendStorageResourceConfig = &sCreateBackendStorageResourceConfig
-var CreateBackendStorageResourceConfig_BucketName = &sCreateBackendStorageResourceConfig_BucketName
-var CreateBackendStorageResourceConfig_Permissions = &sCreateBackendStorageResourceConfig_Permissions
-var CreateBackendStorageResourceConfig_ServiceName = &sCreateBackendStorageResourceConfig_ServiceName
-
-var DeliveryMethod = &sDeliveryMethod
-var DeliveryMethod_EMAIL = &sDeliveryMethod_EMAIL
-var DeliveryMethod_SMS = &sDeliveryMethod_SMS
-
-var EmailSettings = &sEmailSettings
-var EmailSettings_EmailMessage = &sEmailSettings_EmailMessage
-var EmailSettings_EmailSubject = &sEmailSettings_EmailSubject
-
-var GatewayTimeoutException = &sGatewayTimeoutException
-var GatewayTimeoutException_Message = &sGatewayTimeoutException_Message
-
-var GetBackendStorageResourceConfig = &sGetBackendStorageResourceConfig
-var GetBackendStorageResourceConfig_BucketName = &sGetBackendStorageResourceConfig_BucketName
-var GetBackendStorageResourceConfig_Imported = &sGetBackendStorageResourceConfig_Imported
-var GetBackendStorageResourceConfig_Permissions = &sGetBackendStorageResourceConfig_Permissions
-var GetBackendStorageResourceConfig_ServiceName = &sGetBackendStorageResourceConfig_ServiceName
-
-var _ListOf__string = &s_ListOf__string
-var _ListOf__string_member = &s_ListOf__string_member
-
-var _ListOfAdditionalConstraintsElement = &s_ListOfAdditionalConstraintsElement
-var _ListOfAdditionalConstraintsElement_member = &s_ListOfAdditionalConstraintsElement_member
-
-var _ListOfAuthenticatedElement = &s_ListOfAuthenticatedElement
-var _ListOfAuthenticatedElement_member = &s_ListOfAuthenticatedElement_member
-
-var _ListOfBackendAPIAuthType = &s_ListOfBackendAPIAuthType
-var _ListOfBackendAPIAuthType_member = &s_ListOfBackendAPIAuthType_member
-
-var _ListOfBackendJobRespObj = &s_ListOfBackendJobRespObj
-var _ListOfBackendJobRespObj_member = &s_ListOfBackendJobRespObj_member
-
-var _ListOfMfaTypesElement = &s_ListOfMfaTypesElement
-var _ListOfMfaTypesElement_member = &s_ListOfMfaTypesElement_member
-
-var _ListOfOAuthScopesElement = &s_ListOfOAuthScopesElement
-var _ListOfOAuthScopesElement_member = &s_ListOfOAuthScopesElement_member
-
-var _ListOfRequiredSignUpAttributesElement = &s_ListOfRequiredSignUpAttributesElement
-var _ListOfRequiredSignUpAttributesElement_member = &s_ListOfRequiredSignUpAttributesElement_member
-
-var _ListOfS3BucketInfo = &s_ListOfS3BucketInfo
-var _ListOfS3BucketInfo_member = &s_ListOfS3BucketInfo_member
-
-var _ListOfUnAuthenticatedElement = &s_ListOfUnAuthenticatedElement
-var _ListOfUnAuthenticatedElement_member = &s_ListOfUnAuthenticatedElement_member
-
-var LoginAuthConfigReqObj = &sLoginAuthConfigReqObj
-var LoginAuthConfigReqObj_AwsCognitoIdentityPoolId = &sLoginAuthConfigReqObj_AwsCognitoIdentityPoolId
-var LoginAuthConfigReqObj_AwsCognitoRegion = &sLoginAuthConfigReqObj_AwsCognitoRegion
-var LoginAuthConfigReqObj_AwsUserPoolsId = &sLoginAuthConfigReqObj_AwsUserPoolsId
-var LoginAuthConfigReqObj_AwsUserPoolsWebClientId = &sLoginAuthConfigReqObj_AwsUserPoolsWebClientId
-
-var MFAMode = &sMFAMode
-var MFAMode_ON = &sMFAMode_ON
-var MFAMode_OFF = &sMFAMode_OFF
-var MFAMode_OPTIONAL = &sMFAMode_OPTIONAL
-
-var MfaTypesElement = &sMfaTypesElement
-var MfaTypesElement_SMS = &sMfaTypesElement_SMS
-var MfaTypesElement_TOTP = &sMfaTypesElement_TOTP
-
-var Mode = &sMode
-var Mode_API_KEY = &sMode_API_KEY
-var Mode_AWS_IAM = &sMode_AWS_IAM
-var Mode_AMAZON_COGNITO_USER_POOLS = &sMode_AMAZON_COGNITO_USER_POOLS
-var Mode_OPENID_CONNECT = &sMode_OPENID_CONNECT
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_Message = &sNotFoundException_Message
-var NotFoundException_ResourceType = &sNotFoundException_ResourceType
-
-var OAuthGrantType = &sOAuthGrantType
-var OAuthGrantType_CODE = &sOAuthGrantType_CODE
-var OAuthGrantType_IMPLICIT = &sOAuthGrantType_IMPLICIT
-
-var OAuthScopesElement = &sOAuthScopesElement
-var OAuthScopesElement_PHONE = &sOAuthScopesElement_PHONE
-var OAuthScopesElement_EMAIL = &sOAuthScopesElement_EMAIL
-var OAuthScopesElement_OPENID = &sOAuthScopesElement_OPENID
-var OAuthScopesElement_PROFILE = &sOAuthScopesElement_PROFILE
-var OAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN = &sOAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN
-
-var RequiredSignUpAttributesElement = &sRequiredSignUpAttributesElement
-var RequiredSignUpAttributesElement_ADDRESS = &sRequiredSignUpAttributesElement_ADDRESS
-var RequiredSignUpAttributesElement_BIRTHDATE = &sRequiredSignUpAttributesElement_BIRTHDATE
-var RequiredSignUpAttributesElement_EMAIL = &sRequiredSignUpAttributesElement_EMAIL
-var RequiredSignUpAttributesElement_FAMILY_NAME = &sRequiredSignUpAttributesElement_FAMILY_NAME
-var RequiredSignUpAttributesElement_GENDER = &sRequiredSignUpAttributesElement_GENDER
-var RequiredSignUpAttributesElement_GIVEN_NAME = &sRequiredSignUpAttributesElement_GIVEN_NAME
-var RequiredSignUpAttributesElement_LOCALE = &sRequiredSignUpAttributesElement_LOCALE
-var RequiredSignUpAttributesElement_MIDDLE_NAME = &sRequiredSignUpAttributesElement_MIDDLE_NAME
-var RequiredSignUpAttributesElement_NAME = &sRequiredSignUpAttributesElement_NAME
-var RequiredSignUpAttributesElement_NICKNAME = &sRequiredSignUpAttributesElement_NICKNAME
-var RequiredSignUpAttributesElement_PHONE_NUMBER = &sRequiredSignUpAttributesElement_PHONE_NUMBER
-var RequiredSignUpAttributesElement_PICTURE = &sRequiredSignUpAttributesElement_PICTURE
-var RequiredSignUpAttributesElement_PREFERRED_USERNAME = &sRequiredSignUpAttributesElement_PREFERRED_USERNAME
-var RequiredSignUpAttributesElement_PROFILE = &sRequiredSignUpAttributesElement_PROFILE
-var RequiredSignUpAttributesElement_UPDATED_AT = &sRequiredSignUpAttributesElement_UPDATED_AT
-var RequiredSignUpAttributesElement_WEBSITE = &sRequiredSignUpAttributesElement_WEBSITE
-var RequiredSignUpAttributesElement_ZONE_INFO = &sRequiredSignUpAttributesElement_ZONE_INFO
-
-var ResolutionStrategy = &sResolutionStrategy
-var ResolutionStrategy_OPTIMISTIC_CONCURRENCY = &sResolutionStrategy_OPTIMISTIC_CONCURRENCY
-var ResolutionStrategy_LAMBDA = &sResolutionStrategy_LAMBDA
-var ResolutionStrategy_AUTOMERGE = &sResolutionStrategy_AUTOMERGE
-var ResolutionStrategy_NONE = &sResolutionStrategy_NONE
-
-var ResourceConfig = &sResourceConfig
-
-var S3BucketInfo = &sS3BucketInfo
-var S3BucketInfo_CreationDate = &sS3BucketInfo_CreationDate
-var S3BucketInfo_Name = &sS3BucketInfo_Name
-
-var Service = &sService
-var Service_COGNITO = &sService_COGNITO
-
-var ServiceName = &sServiceName
-var ServiceName_S3 = &sServiceName_S3
-
-var Settings = &sSettings
-var Settings_MfaTypes = &sSettings_MfaTypes
-var Settings_SmsMessage = &sSettings_SmsMessage
-
-var SignInMethod = &sSignInMethod
-var SignInMethod_EMAIL = &sSignInMethod_EMAIL
-var SignInMethod_EMAIL_AND_PHONE_NUMBER = &sSignInMethod_EMAIL_AND_PHONE_NUMBER
-var SignInMethod_PHONE_NUMBER = &sSignInMethod_PHONE_NUMBER
-var SignInMethod_USERNAME = &sSignInMethod_USERNAME
-
-var SmsSettings = &sSmsSettings
-var SmsSettings_SmsMessage = &sSmsSettings_SmsMessage
-
-var SocialProviderSettings = &sSocialProviderSettings
-var SocialProviderSettings_Facebook = &sSocialProviderSettings_Facebook
-var SocialProviderSettings_Google = &sSocialProviderSettings_Google
-var SocialProviderSettings_LoginWithAmazon = &sSocialProviderSettings_LoginWithAmazon
-var SocialProviderSettings_SignInWithApple = &sSocialProviderSettings_SignInWithApple
-
-var Status = &sStatus
-var Status_LATEST = &sStatus_LATEST
-var Status_STALE = &sStatus_STALE
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_LimitType = &sTooManyRequestsException_LimitType
-var TooManyRequestsException_Message = &sTooManyRequestsException_Message
-
-var UnAuthenticatedElement = &sUnAuthenticatedElement
-var UnAuthenticatedElement_READ = &sUnAuthenticatedElement_READ
-var UnAuthenticatedElement_CREATE_AND_UPDATE = &sUnAuthenticatedElement_CREATE_AND_UPDATE
-var UnAuthenticatedElement_DELETE = &sUnAuthenticatedElement_DELETE
-
-var UpdateBackendAuthForgotPasswordConfig = &sUpdateBackendAuthForgotPasswordConfig
-var UpdateBackendAuthForgotPasswordConfig_DeliveryMethod = &sUpdateBackendAuthForgotPasswordConfig_DeliveryMethod
-var UpdateBackendAuthForgotPasswordConfig_EmailSettings = &sUpdateBackendAuthForgotPasswordConfig_EmailSettings
-var UpdateBackendAuthForgotPasswordConfig_SmsSettings = &sUpdateBackendAuthForgotPasswordConfig_SmsSettings
-
-var UpdateBackendAuthIdentityPoolConfig = &sUpdateBackendAuthIdentityPoolConfig
-var UpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin = &sUpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin
-
-var UpdateBackendAuthMFAConfig = &sUpdateBackendAuthMFAConfig
-var UpdateBackendAuthMFAConfig_MFAMode = &sUpdateBackendAuthMFAConfig_MFAMode
-var UpdateBackendAuthMFAConfig_Settings = &sUpdateBackendAuthMFAConfig_Settings
-
-var UpdateBackendAuthOAuthConfig = &sUpdateBackendAuthOAuthConfig
-var UpdateBackendAuthOAuthConfig_DomainPrefix = &sUpdateBackendAuthOAuthConfig_DomainPrefix
-var UpdateBackendAuthOAuthConfig_OAuthGrantType = &sUpdateBackendAuthOAuthConfig_OAuthGrantType
-var UpdateBackendAuthOAuthConfig_OAuthScopes = &sUpdateBackendAuthOAuthConfig_OAuthScopes
-var UpdateBackendAuthOAuthConfig_RedirectSignInURIs = &sUpdateBackendAuthOAuthConfig_RedirectSignInURIs
-var UpdateBackendAuthOAuthConfig_RedirectSignOutURIs = &sUpdateBackendAuthOAuthConfig_RedirectSignOutURIs
-var UpdateBackendAuthOAuthConfig_SocialProviderSettings = &sUpdateBackendAuthOAuthConfig_SocialProviderSettings
-
-var UpdateBackendAuthPasswordPolicyConfig = &sUpdateBackendAuthPasswordPolicyConfig
-var UpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints = &sUpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints
-var UpdateBackendAuthPasswordPolicyConfig_MinimumLength = &sUpdateBackendAuthPasswordPolicyConfig_MinimumLength
-
-var UpdateBackendAuthResourceConfig = &sUpdateBackendAuthResourceConfig
-var UpdateBackendAuthResourceConfig_AuthResources = &sUpdateBackendAuthResourceConfig_AuthResources
-var UpdateBackendAuthResourceConfig_IdentityPoolConfigs = &sUpdateBackendAuthResourceConfig_IdentityPoolConfigs
-var UpdateBackendAuthResourceConfig_Service = &sUpdateBackendAuthResourceConfig_Service
-var UpdateBackendAuthResourceConfig_UserPoolConfigs = &sUpdateBackendAuthResourceConfig_UserPoolConfigs
-
-var UpdateBackendAuthUserPoolConfig = &sUpdateBackendAuthUserPoolConfig
-var UpdateBackendAuthUserPoolConfig_ForgotPassword = &sUpdateBackendAuthUserPoolConfig_ForgotPassword
-var UpdateBackendAuthUserPoolConfig_Mfa = &sUpdateBackendAuthUserPoolConfig_Mfa
-var UpdateBackendAuthUserPoolConfig_OAuth = &sUpdateBackendAuthUserPoolConfig_OAuth
-var UpdateBackendAuthUserPoolConfig_PasswordPolicy = &sUpdateBackendAuthUserPoolConfig_PasswordPolicy
-var UpdateBackendAuthUserPoolConfig_VerificationMessage = &sUpdateBackendAuthUserPoolConfig_VerificationMessage
-
-var UpdateBackendAuthVerificationMessageConfig = &sUpdateBackendAuthVerificationMessageConfig
-var UpdateBackendAuthVerificationMessageConfig_DeliveryMethod = &sUpdateBackendAuthVerificationMessageConfig_DeliveryMethod
-var UpdateBackendAuthVerificationMessageConfig_EmailSettings = &sUpdateBackendAuthVerificationMessageConfig_EmailSettings
-var UpdateBackendAuthVerificationMessageConfig_SmsSettings = &sUpdateBackendAuthVerificationMessageConfig_SmsSettings
-
-var UpdateBackendStorageResourceConfig = &sUpdateBackendStorageResourceConfig
-var UpdateBackendStorageResourceConfig_Permissions = &sUpdateBackendStorageResourceConfig_Permissions
-var UpdateBackendStorageResourceConfig_ServiceName = &sUpdateBackendStorageResourceConfig_ServiceName
-
-var CloneBackendRequest = &sCloneBackendRequest
-var CloneBackendRequest_AppId = &sCloneBackendRequest_AppId
-var CloneBackendRequest_BackendEnvironmentName = &sCloneBackendRequest_BackendEnvironmentName
-var CloneBackendRequest_TargetEnvironmentName = &sCloneBackendRequest_TargetEnvironmentName
-
-var CloneBackendResponse = &sCloneBackendResponse
-var CloneBackendResponse_AppId = &sCloneBackendResponse_AppId
-var CloneBackendResponse_BackendEnvironmentName = &sCloneBackendResponse_BackendEnvironmentName
-var CloneBackendResponse_Error = &sCloneBackendResponse_Error
-var CloneBackendResponse_JobId = &sCloneBackendResponse_JobId
-var CloneBackendResponse_Operation = &sCloneBackendResponse_Operation
-var CloneBackendResponse_Status = &sCloneBackendResponse_Status
-
-var CreateBackendAPIRequest = &sCreateBackendAPIRequest
-var CreateBackendAPIRequest_AppId = &sCreateBackendAPIRequest_AppId
-var CreateBackendAPIRequest_BackendEnvironmentName = &sCreateBackendAPIRequest_BackendEnvironmentName
-var CreateBackendAPIRequest_ResourceConfig = &sCreateBackendAPIRequest_ResourceConfig
-var CreateBackendAPIRequest_ResourceName = &sCreateBackendAPIRequest_ResourceName
-
-var CreateBackendAPIResponse = &sCreateBackendAPIResponse
-var CreateBackendAPIResponse_AppId = &sCreateBackendAPIResponse_AppId
-var CreateBackendAPIResponse_BackendEnvironmentName = &sCreateBackendAPIResponse_BackendEnvironmentName
-var CreateBackendAPIResponse_Error = &sCreateBackendAPIResponse_Error
-var CreateBackendAPIResponse_JobId = &sCreateBackendAPIResponse_JobId
-var CreateBackendAPIResponse_Operation = &sCreateBackendAPIResponse_Operation
-var CreateBackendAPIResponse_Status = &sCreateBackendAPIResponse_Status
-
-var CreateBackendAuthRequest = &sCreateBackendAuthRequest
-var CreateBackendAuthRequest_AppId = &sCreateBackendAuthRequest_AppId
-var CreateBackendAuthRequest_BackendEnvironmentName = &sCreateBackendAuthRequest_BackendEnvironmentName
-var CreateBackendAuthRequest_ResourceConfig = &sCreateBackendAuthRequest_ResourceConfig
-var CreateBackendAuthRequest_ResourceName = &sCreateBackendAuthRequest_ResourceName
-
-var CreateBackendAuthResponse = &sCreateBackendAuthResponse
-var CreateBackendAuthResponse_AppId = &sCreateBackendAuthResponse_AppId
-var CreateBackendAuthResponse_BackendEnvironmentName = &sCreateBackendAuthResponse_BackendEnvironmentName
-var CreateBackendAuthResponse_Error = &sCreateBackendAuthResponse_Error
-var CreateBackendAuthResponse_JobId = &sCreateBackendAuthResponse_JobId
-var CreateBackendAuthResponse_Operation = &sCreateBackendAuthResponse_Operation
-var CreateBackendAuthResponse_Status = &sCreateBackendAuthResponse_Status
-
-var CreateBackendConfigRequest = &sCreateBackendConfigRequest
-var CreateBackendConfigRequest_AppId = &sCreateBackendConfigRequest_AppId
-var CreateBackendConfigRequest_BackendManagerAppId = &sCreateBackendConfigRequest_BackendManagerAppId
-
-var CreateBackendConfigResponse = &sCreateBackendConfigResponse
-var CreateBackendConfigResponse_AppId = &sCreateBackendConfigResponse_AppId
-var CreateBackendConfigResponse_BackendEnvironmentName = &sCreateBackendConfigResponse_BackendEnvironmentName
-var CreateBackendConfigResponse_JobId = &sCreateBackendConfigResponse_JobId
-var CreateBackendConfigResponse_Status = &sCreateBackendConfigResponse_Status
-
-var CreateBackendRequest = &sCreateBackendRequest
-var CreateBackendRequest_AppId = &sCreateBackendRequest_AppId
-var CreateBackendRequest_AppName = &sCreateBackendRequest_AppName
-var CreateBackendRequest_BackendEnvironmentName = &sCreateBackendRequest_BackendEnvironmentName
-var CreateBackendRequest_ResourceConfig = &sCreateBackendRequest_ResourceConfig
-var CreateBackendRequest_ResourceName = &sCreateBackendRequest_ResourceName
-
-var CreateBackendResponse = &sCreateBackendResponse
-var CreateBackendResponse_AppId = &sCreateBackendResponse_AppId
-var CreateBackendResponse_BackendEnvironmentName = &sCreateBackendResponse_BackendEnvironmentName
-var CreateBackendResponse_Error = &sCreateBackendResponse_Error
-var CreateBackendResponse_JobId = &sCreateBackendResponse_JobId
-var CreateBackendResponse_Operation = &sCreateBackendResponse_Operation
-var CreateBackendResponse_Status = &sCreateBackendResponse_Status
-
-var CreateBackendStorageRequest = &sCreateBackendStorageRequest
-var CreateBackendStorageRequest_AppId = &sCreateBackendStorageRequest_AppId
-var CreateBackendStorageRequest_BackendEnvironmentName = &sCreateBackendStorageRequest_BackendEnvironmentName
-var CreateBackendStorageRequest_ResourceConfig = &sCreateBackendStorageRequest_ResourceConfig
-var CreateBackendStorageRequest_ResourceName = &sCreateBackendStorageRequest_ResourceName
-
-var CreateBackendStorageResponse = &sCreateBackendStorageResponse
-var CreateBackendStorageResponse_AppId = &sCreateBackendStorageResponse_AppId
-var CreateBackendStorageResponse_BackendEnvironmentName = &sCreateBackendStorageResponse_BackendEnvironmentName
-var CreateBackendStorageResponse_JobId = &sCreateBackendStorageResponse_JobId
-var CreateBackendStorageResponse_Status = &sCreateBackendStorageResponse_Status
-
-var CreateTokenRequest = &sCreateTokenRequest
-var CreateTokenRequest_AppId = &sCreateTokenRequest_AppId
-
-var CreateTokenResponse = &sCreateTokenResponse
-var CreateTokenResponse_AppId = &sCreateTokenResponse_AppId
-var CreateTokenResponse_ChallengeCode = &sCreateTokenResponse_ChallengeCode
-var CreateTokenResponse_SessionId = &sCreateTokenResponse_SessionId
-var CreateTokenResponse_Ttl = &sCreateTokenResponse_Ttl
-
-var DeleteBackendAPIRequest = &sDeleteBackendAPIRequest
-var DeleteBackendAPIRequest_AppId = &sDeleteBackendAPIRequest_AppId
-var DeleteBackendAPIRequest_BackendEnvironmentName = &sDeleteBackendAPIRequest_BackendEnvironmentName
-var DeleteBackendAPIRequest_ResourceConfig = &sDeleteBackendAPIRequest_ResourceConfig
-var DeleteBackendAPIRequest_ResourceName = &sDeleteBackendAPIRequest_ResourceName
-
-var DeleteBackendAPIResponse = &sDeleteBackendAPIResponse
-var DeleteBackendAPIResponse_AppId = &sDeleteBackendAPIResponse_AppId
-var DeleteBackendAPIResponse_BackendEnvironmentName = &sDeleteBackendAPIResponse_BackendEnvironmentName
-var DeleteBackendAPIResponse_Error = &sDeleteBackendAPIResponse_Error
-var DeleteBackendAPIResponse_JobId = &sDeleteBackendAPIResponse_JobId
-var DeleteBackendAPIResponse_Operation = &sDeleteBackendAPIResponse_Operation
-var DeleteBackendAPIResponse_Status = &sDeleteBackendAPIResponse_Status
-
-var DeleteBackendAuthRequest = &sDeleteBackendAuthRequest
-var DeleteBackendAuthRequest_AppId = &sDeleteBackendAuthRequest_AppId
-var DeleteBackendAuthRequest_BackendEnvironmentName = &sDeleteBackendAuthRequest_BackendEnvironmentName
-var DeleteBackendAuthRequest_ResourceName = &sDeleteBackendAuthRequest_ResourceName
-
-var DeleteBackendAuthResponse = &sDeleteBackendAuthResponse
-var DeleteBackendAuthResponse_AppId = &sDeleteBackendAuthResponse_AppId
-var DeleteBackendAuthResponse_BackendEnvironmentName = &sDeleteBackendAuthResponse_BackendEnvironmentName
-var DeleteBackendAuthResponse_Error = &sDeleteBackendAuthResponse_Error
-var DeleteBackendAuthResponse_JobId = &sDeleteBackendAuthResponse_JobId
-var DeleteBackendAuthResponse_Operation = &sDeleteBackendAuthResponse_Operation
-var DeleteBackendAuthResponse_Status = &sDeleteBackendAuthResponse_Status
-
-var DeleteBackendRequest = &sDeleteBackendRequest
-var DeleteBackendRequest_AppId = &sDeleteBackendRequest_AppId
-var DeleteBackendRequest_BackendEnvironmentName = &sDeleteBackendRequest_BackendEnvironmentName
-
-var DeleteBackendResponse = &sDeleteBackendResponse
-var DeleteBackendResponse_AppId = &sDeleteBackendResponse_AppId
-var DeleteBackendResponse_BackendEnvironmentName = &sDeleteBackendResponse_BackendEnvironmentName
-var DeleteBackendResponse_Error = &sDeleteBackendResponse_Error
-var DeleteBackendResponse_JobId = &sDeleteBackendResponse_JobId
-var DeleteBackendResponse_Operation = &sDeleteBackendResponse_Operation
-var DeleteBackendResponse_Status = &sDeleteBackendResponse_Status
-
-var DeleteBackendStorageRequest = &sDeleteBackendStorageRequest
-var DeleteBackendStorageRequest_AppId = &sDeleteBackendStorageRequest_AppId
-var DeleteBackendStorageRequest_BackendEnvironmentName = &sDeleteBackendStorageRequest_BackendEnvironmentName
-var DeleteBackendStorageRequest_ResourceName = &sDeleteBackendStorageRequest_ResourceName
-var DeleteBackendStorageRequest_ServiceName = &sDeleteBackendStorageRequest_ServiceName
-
-var DeleteBackendStorageResponse = &sDeleteBackendStorageResponse
-var DeleteBackendStorageResponse_AppId = &sDeleteBackendStorageResponse_AppId
-var DeleteBackendStorageResponse_BackendEnvironmentName = &sDeleteBackendStorageResponse_BackendEnvironmentName
-var DeleteBackendStorageResponse_JobId = &sDeleteBackendStorageResponse_JobId
-var DeleteBackendStorageResponse_Status = &sDeleteBackendStorageResponse_Status
-
-var DeleteTokenRequest = &sDeleteTokenRequest
-var DeleteTokenRequest_AppId = &sDeleteTokenRequest_AppId
-var DeleteTokenRequest_SessionId = &sDeleteTokenRequest_SessionId
-
-var DeleteTokenResponse = &sDeleteTokenResponse
-var DeleteTokenResponse_IsSuccess = &sDeleteTokenResponse_IsSuccess
-
-var GenerateBackendAPIModelsRequest = &sGenerateBackendAPIModelsRequest
-var GenerateBackendAPIModelsRequest_AppId = &sGenerateBackendAPIModelsRequest_AppId
-var GenerateBackendAPIModelsRequest_BackendEnvironmentName = &sGenerateBackendAPIModelsRequest_BackendEnvironmentName
-var GenerateBackendAPIModelsRequest_ResourceName = &sGenerateBackendAPIModelsRequest_ResourceName
-
-var GenerateBackendAPIModelsResponse = &sGenerateBackendAPIModelsResponse
-var GenerateBackendAPIModelsResponse_AppId = &sGenerateBackendAPIModelsResponse_AppId
-var GenerateBackendAPIModelsResponse_BackendEnvironmentName = &sGenerateBackendAPIModelsResponse_BackendEnvironmentName
-var GenerateBackendAPIModelsResponse_Error = &sGenerateBackendAPIModelsResponse_Error
-var GenerateBackendAPIModelsResponse_JobId = &sGenerateBackendAPIModelsResponse_JobId
-var GenerateBackendAPIModelsResponse_Operation = &sGenerateBackendAPIModelsResponse_Operation
-var GenerateBackendAPIModelsResponse_Status = &sGenerateBackendAPIModelsResponse_Status
-
-var GetBackendAPIRequest = &sGetBackendAPIRequest
-var GetBackendAPIRequest_AppId = &sGetBackendAPIRequest_AppId
-var GetBackendAPIRequest_BackendEnvironmentName = &sGetBackendAPIRequest_BackendEnvironmentName
-var GetBackendAPIRequest_ResourceConfig = &sGetBackendAPIRequest_ResourceConfig
-var GetBackendAPIRequest_ResourceName = &sGetBackendAPIRequest_ResourceName
-
-var GetBackendAPIModelsRequest = &sGetBackendAPIModelsRequest
-var GetBackendAPIModelsRequest_AppId = &sGetBackendAPIModelsRequest_AppId
-var GetBackendAPIModelsRequest_BackendEnvironmentName = &sGetBackendAPIModelsRequest_BackendEnvironmentName
-var GetBackendAPIModelsRequest_ResourceName = &sGetBackendAPIModelsRequest_ResourceName
-
-var GetBackendAPIModelsResponse = &sGetBackendAPIModelsResponse
-var GetBackendAPIModelsResponse_Models = &sGetBackendAPIModelsResponse_Models
-var GetBackendAPIModelsResponse_Status = &sGetBackendAPIModelsResponse_Status
-var GetBackendAPIModelsResponse_ModelIntrospectionSchema = &sGetBackendAPIModelsResponse_ModelIntrospectionSchema
-
-var GetBackendAPIResponse = &sGetBackendAPIResponse
-var GetBackendAPIResponse_AppId = &sGetBackendAPIResponse_AppId
-var GetBackendAPIResponse_BackendEnvironmentName = &sGetBackendAPIResponse_BackendEnvironmentName
-var GetBackendAPIResponse_Error = &sGetBackendAPIResponse_Error
-var GetBackendAPIResponse_ResourceConfig = &sGetBackendAPIResponse_ResourceConfig
-var GetBackendAPIResponse_ResourceName = &sGetBackendAPIResponse_ResourceName
-
-var GetBackendAuthRequest = &sGetBackendAuthRequest
-var GetBackendAuthRequest_AppId = &sGetBackendAuthRequest_AppId
-var GetBackendAuthRequest_BackendEnvironmentName = &sGetBackendAuthRequest_BackendEnvironmentName
-var GetBackendAuthRequest_ResourceName = &sGetBackendAuthRequest_ResourceName
-
-var GetBackendAuthResponse = &sGetBackendAuthResponse
-var GetBackendAuthResponse_AppId = &sGetBackendAuthResponse_AppId
-var GetBackendAuthResponse_BackendEnvironmentName = &sGetBackendAuthResponse_BackendEnvironmentName
-var GetBackendAuthResponse_Error = &sGetBackendAuthResponse_Error
-var GetBackendAuthResponse_ResourceConfig = &sGetBackendAuthResponse_ResourceConfig
-var GetBackendAuthResponse_ResourceName = &sGetBackendAuthResponse_ResourceName
-
-var GetBackendRequest = &sGetBackendRequest
-var GetBackendRequest_AppId = &sGetBackendRequest_AppId
-var GetBackendRequest_BackendEnvironmentName = &sGetBackendRequest_BackendEnvironmentName
-
-var GetBackendJobRequest = &sGetBackendJobRequest
-var GetBackendJobRequest_AppId = &sGetBackendJobRequest_AppId
-var GetBackendJobRequest_BackendEnvironmentName = &sGetBackendJobRequest_BackendEnvironmentName
-var GetBackendJobRequest_JobId = &sGetBackendJobRequest_JobId
-
-var GetBackendJobResponse = &sGetBackendJobResponse
-var GetBackendJobResponse_AppId = &sGetBackendJobResponse_AppId
-var GetBackendJobResponse_BackendEnvironmentName = &sGetBackendJobResponse_BackendEnvironmentName
-var GetBackendJobResponse_CreateTime = &sGetBackendJobResponse_CreateTime
-var GetBackendJobResponse_Error = &sGetBackendJobResponse_Error
-var GetBackendJobResponse_JobId = &sGetBackendJobResponse_JobId
-var GetBackendJobResponse_Operation = &sGetBackendJobResponse_Operation
-var GetBackendJobResponse_Status = &sGetBackendJobResponse_Status
-var GetBackendJobResponse_UpdateTime = &sGetBackendJobResponse_UpdateTime
-
-var GetBackendResponse = &sGetBackendResponse
-var GetBackendResponse_AmplifyFeatureFlags = &sGetBackendResponse_AmplifyFeatureFlags
-var GetBackendResponse_AmplifyMetaConfig = &sGetBackendResponse_AmplifyMetaConfig
-var GetBackendResponse_AppId = &sGetBackendResponse_AppId
-var GetBackendResponse_AppName = &sGetBackendResponse_AppName
-var GetBackendResponse_BackendEnvironmentList = &sGetBackendResponse_BackendEnvironmentList
-var GetBackendResponse_BackendEnvironmentName = &sGetBackendResponse_BackendEnvironmentName
-var GetBackendResponse_Error = &sGetBackendResponse_Error
-
-var GetBackendStorageRequest = &sGetBackendStorageRequest
-var GetBackendStorageRequest_AppId = &sGetBackendStorageRequest_AppId
-var GetBackendStorageRequest_BackendEnvironmentName = &sGetBackendStorageRequest_BackendEnvironmentName
-var GetBackendStorageRequest_ResourceName = &sGetBackendStorageRequest_ResourceName
-
-var GetBackendStorageResponse = &sGetBackendStorageResponse
-var GetBackendStorageResponse_AppId = &sGetBackendStorageResponse_AppId
-var GetBackendStorageResponse_BackendEnvironmentName = &sGetBackendStorageResponse_BackendEnvironmentName
-var GetBackendStorageResponse_ResourceConfig = &sGetBackendStorageResponse_ResourceConfig
-var GetBackendStorageResponse_ResourceName = &sGetBackendStorageResponse_ResourceName
-
-var GetTokenRequest = &sGetTokenRequest
-var GetTokenRequest_AppId = &sGetTokenRequest_AppId
-var GetTokenRequest_SessionId = &sGetTokenRequest_SessionId
-
-var GetTokenResponse = &sGetTokenResponse
-var GetTokenResponse_AppId = &sGetTokenResponse_AppId
-var GetTokenResponse_ChallengeCode = &sGetTokenResponse_ChallengeCode
-var GetTokenResponse_SessionId = &sGetTokenResponse_SessionId
-var GetTokenResponse_Ttl = &sGetTokenResponse_Ttl
-
-var ImportBackendAuthRequest = &sImportBackendAuthRequest
-var ImportBackendAuthRequest_AppId = &sImportBackendAuthRequest_AppId
-var ImportBackendAuthRequest_BackendEnvironmentName = &sImportBackendAuthRequest_BackendEnvironmentName
-var ImportBackendAuthRequest_IdentityPoolId = &sImportBackendAuthRequest_IdentityPoolId
-var ImportBackendAuthRequest_NativeClientId = &sImportBackendAuthRequest_NativeClientId
-var ImportBackendAuthRequest_UserPoolId = &sImportBackendAuthRequest_UserPoolId
-var ImportBackendAuthRequest_WebClientId = &sImportBackendAuthRequest_WebClientId
-
-var ImportBackendAuthResponse = &sImportBackendAuthResponse
-var ImportBackendAuthResponse_AppId = &sImportBackendAuthResponse_AppId
-var ImportBackendAuthResponse_BackendEnvironmentName = &sImportBackendAuthResponse_BackendEnvironmentName
-var ImportBackendAuthResponse_Error = &sImportBackendAuthResponse_Error
-var ImportBackendAuthResponse_JobId = &sImportBackendAuthResponse_JobId
-var ImportBackendAuthResponse_Operation = &sImportBackendAuthResponse_Operation
-var ImportBackendAuthResponse_Status = &sImportBackendAuthResponse_Status
-
-var ImportBackendStorageRequest = &sImportBackendStorageRequest
-var ImportBackendStorageRequest_AppId = &sImportBackendStorageRequest_AppId
-var ImportBackendStorageRequest_BackendEnvironmentName = &sImportBackendStorageRequest_BackendEnvironmentName
-var ImportBackendStorageRequest_BucketName = &sImportBackendStorageRequest_BucketName
-var ImportBackendStorageRequest_ServiceName = &sImportBackendStorageRequest_ServiceName
-
-var ImportBackendStorageResponse = &sImportBackendStorageResponse
-var ImportBackendStorageResponse_AppId = &sImportBackendStorageResponse_AppId
-var ImportBackendStorageResponse_BackendEnvironmentName = &sImportBackendStorageResponse_BackendEnvironmentName
-var ImportBackendStorageResponse_JobId = &sImportBackendStorageResponse_JobId
-var ImportBackendStorageResponse_Status = &sImportBackendStorageResponse_Status
-
-var ListBackendJobsRequest = &sListBackendJobsRequest
-var ListBackendJobsRequest_AppId = &sListBackendJobsRequest_AppId
-var ListBackendJobsRequest_BackendEnvironmentName = &sListBackendJobsRequest_BackendEnvironmentName
-var ListBackendJobsRequest_JobId = &sListBackendJobsRequest_JobId
-var ListBackendJobsRequest_MaxResults = &sListBackendJobsRequest_MaxResults
-var ListBackendJobsRequest_NextToken = &sListBackendJobsRequest_NextToken
-var ListBackendJobsRequest_Operation = &sListBackendJobsRequest_Operation
-var ListBackendJobsRequest_Status = &sListBackendJobsRequest_Status
-
-var ListBackendJobsResponse = &sListBackendJobsResponse
-var ListBackendJobsResponse_Jobs = &sListBackendJobsResponse_Jobs
-var ListBackendJobsResponse_NextToken = &sListBackendJobsResponse_NextToken
-
-var ListS3BucketsRequest = &sListS3BucketsRequest
-var ListS3BucketsRequest_NextToken = &sListS3BucketsRequest_NextToken
-
-var ListS3BucketsResponse = &sListS3BucketsResponse
-var ListS3BucketsResponse_Buckets = &sListS3BucketsResponse_Buckets
-var ListS3BucketsResponse_NextToken = &sListS3BucketsResponse_NextToken
-
-var RemoveAllBackendsRequest = &sRemoveAllBackendsRequest
-var RemoveAllBackendsRequest_AppId = &sRemoveAllBackendsRequest_AppId
-var RemoveAllBackendsRequest_CleanAmplifyApp = &sRemoveAllBackendsRequest_CleanAmplifyApp
-
-var RemoveAllBackendsResponse = &sRemoveAllBackendsResponse
-var RemoveAllBackendsResponse_AppId = &sRemoveAllBackendsResponse_AppId
-var RemoveAllBackendsResponse_Error = &sRemoveAllBackendsResponse_Error
-var RemoveAllBackendsResponse_JobId = &sRemoveAllBackendsResponse_JobId
-var RemoveAllBackendsResponse_Operation = &sRemoveAllBackendsResponse_Operation
-var RemoveAllBackendsResponse_Status = &sRemoveAllBackendsResponse_Status
-
-var RemoveBackendConfigRequest = &sRemoveBackendConfigRequest
-var RemoveBackendConfigRequest_AppId = &sRemoveBackendConfigRequest_AppId
-
-var RemoveBackendConfigResponse = &sRemoveBackendConfigResponse
-var RemoveBackendConfigResponse_Error = &sRemoveBackendConfigResponse_Error
-
-var UpdateBackendAPIRequest = &sUpdateBackendAPIRequest
-var UpdateBackendAPIRequest_AppId = &sUpdateBackendAPIRequest_AppId
-var UpdateBackendAPIRequest_BackendEnvironmentName = &sUpdateBackendAPIRequest_BackendEnvironmentName
-var UpdateBackendAPIRequest_ResourceConfig = &sUpdateBackendAPIRequest_ResourceConfig
-var UpdateBackendAPIRequest_ResourceName = &sUpdateBackendAPIRequest_ResourceName
-
-var UpdateBackendAPIResponse = &sUpdateBackendAPIResponse
-var UpdateBackendAPIResponse_AppId = &sUpdateBackendAPIResponse_AppId
-var UpdateBackendAPIResponse_BackendEnvironmentName = &sUpdateBackendAPIResponse_BackendEnvironmentName
-var UpdateBackendAPIResponse_Error = &sUpdateBackendAPIResponse_Error
-var UpdateBackendAPIResponse_JobId = &sUpdateBackendAPIResponse_JobId
-var UpdateBackendAPIResponse_Operation = &sUpdateBackendAPIResponse_Operation
-var UpdateBackendAPIResponse_Status = &sUpdateBackendAPIResponse_Status
-
-var UpdateBackendAuthRequest = &sUpdateBackendAuthRequest
-var UpdateBackendAuthRequest_AppId = &sUpdateBackendAuthRequest_AppId
-var UpdateBackendAuthRequest_BackendEnvironmentName = &sUpdateBackendAuthRequest_BackendEnvironmentName
-var UpdateBackendAuthRequest_ResourceConfig = &sUpdateBackendAuthRequest_ResourceConfig
-var UpdateBackendAuthRequest_ResourceName = &sUpdateBackendAuthRequest_ResourceName
-
-var UpdateBackendAuthResponse = &sUpdateBackendAuthResponse
-var UpdateBackendAuthResponse_AppId = &sUpdateBackendAuthResponse_AppId
-var UpdateBackendAuthResponse_BackendEnvironmentName = &sUpdateBackendAuthResponse_BackendEnvironmentName
-var UpdateBackendAuthResponse_Error = &sUpdateBackendAuthResponse_Error
-var UpdateBackendAuthResponse_JobId = &sUpdateBackendAuthResponse_JobId
-var UpdateBackendAuthResponse_Operation = &sUpdateBackendAuthResponse_Operation
-var UpdateBackendAuthResponse_Status = &sUpdateBackendAuthResponse_Status
-
-var UpdateBackendConfigRequest = &sUpdateBackendConfigRequest
-var UpdateBackendConfigRequest_AppId = &sUpdateBackendConfigRequest_AppId
-var UpdateBackendConfigRequest_LoginAuthConfig = &sUpdateBackendConfigRequest_LoginAuthConfig
-
-var UpdateBackendConfigResponse = &sUpdateBackendConfigResponse
-var UpdateBackendConfigResponse_AppId = &sUpdateBackendConfigResponse_AppId
-var UpdateBackendConfigResponse_BackendManagerAppId = &sUpdateBackendConfigResponse_BackendManagerAppId
-var UpdateBackendConfigResponse_Error = &sUpdateBackendConfigResponse_Error
-var UpdateBackendConfigResponse_LoginAuthConfig = &sUpdateBackendConfigResponse_LoginAuthConfig
-
-var UpdateBackendJobRequest = &sUpdateBackendJobRequest
-var UpdateBackendJobRequest_AppId = &sUpdateBackendJobRequest_AppId
-var UpdateBackendJobRequest_BackendEnvironmentName = &sUpdateBackendJobRequest_BackendEnvironmentName
-var UpdateBackendJobRequest_JobId = &sUpdateBackendJobRequest_JobId
-var UpdateBackendJobRequest_Operation = &sUpdateBackendJobRequest_Operation
-var UpdateBackendJobRequest_Status = &sUpdateBackendJobRequest_Status
-
-var UpdateBackendJobResponse = &sUpdateBackendJobResponse
-var UpdateBackendJobResponse_AppId = &sUpdateBackendJobResponse_AppId
-var UpdateBackendJobResponse_BackendEnvironmentName = &sUpdateBackendJobResponse_BackendEnvironmentName
-var UpdateBackendJobResponse_CreateTime = &sUpdateBackendJobResponse_CreateTime
-var UpdateBackendJobResponse_Error = &sUpdateBackendJobResponse_Error
-var UpdateBackendJobResponse_JobId = &sUpdateBackendJobResponse_JobId
-var UpdateBackendJobResponse_Operation = &sUpdateBackendJobResponse_Operation
-var UpdateBackendJobResponse_Status = &sUpdateBackendJobResponse_Status
-var UpdateBackendJobResponse_UpdateTime = &sUpdateBackendJobResponse_UpdateTime
-
-var UpdateBackendStorageRequest = &sUpdateBackendStorageRequest
-var UpdateBackendStorageRequest_AppId = &sUpdateBackendStorageRequest_AppId
-var UpdateBackendStorageRequest_BackendEnvironmentName = &sUpdateBackendStorageRequest_BackendEnvironmentName
-var UpdateBackendStorageRequest_ResourceConfig = &sUpdateBackendStorageRequest_ResourceConfig
-var UpdateBackendStorageRequest_ResourceName = &sUpdateBackendStorageRequest_ResourceName
-
-var UpdateBackendStorageResponse = &sUpdateBackendStorageResponse
-var UpdateBackendStorageResponse_AppId = &sUpdateBackendStorageResponse_AppId
-var UpdateBackendStorageResponse_BackendEnvironmentName = &sUpdateBackendStorageResponse_BackendEnvironmentName
-var UpdateBackendStorageResponse_JobId = &sUpdateBackendStorageResponse_JobId
-var UpdateBackendStorageResponse_Status = &sUpdateBackendStorageResponse_Status
-
-var AmplifyBackend = &smithy.ServiceSchema{Schema: &s_AmplifyBackend, Version: "2020-08-11"}
+var s0Cku = s(&i0Cku, nil, &t1, kO, &e0Cku)
+var sYt6i = s(&iYt6i, nil, &t2, kO, &eYt6i)
+var sAmMN = s(&iAmMN, nil, &t3, kO, &eAmMN)
+var sUtQx = s(&iUtQx, nil, &t4, kO, &eUtQx)
+var sDFXr = s(&iDFXr, nil, &t5, kO, &eDFXr)
+var sU37h = s(&iU37h, nil, &t6, kO, &eU37h)
+var sCJs1 = s(&iCJs1, nil, &t7, kO, &eCJs1)
+var smU6e = s(&imU6e, nil, &t8, kO, &emU6e)
+var sa91Y = s(&ia91Y, nil, &t9, kO, &ea91Y)
+var s8Jui = s(&i8Jui, nil, &t10, kO, &e8Jui)
+var sRELQ = s(&iRELQ, nil, &t11, kO, &eRELQ)
+var splQp = s(&iplQp, nil, &t12, kO, &eplQp)
+var s87t7 = s(&i87t7, nil, &t13, kO, &e87t7)
+var shUpK = s(&ihUpK, nil, &t14, kO, &ehUpK)
+var sr6iD = s(&ir6iD, nil, &t15, kO, &er6iD)
+var s17F6 = s(&i17F6, nil, &t16, kO, &e17F6)
+var sjVeU = s(&ijVeU, nil, &t17, kO, &ejVeU)
+var sJ9J2 = s(&iJ9J2, nil, &t18, kO, &eJ9J2)
+var s0zAZ = s(&i0zAZ, nil, &t19, kO, &e0zAZ)
+var sNUsM = s(&iNUsM, nil, &t20, kO, &eNUsM)
+var syr6z = s(&iyr6z, nil, &t21, kO, &eyr6z)
+var szXmJ = s(&izXmJ, nil, &t22, kO, &ezXmJ)
+var sRY4y = s(&iRY4y, nil, &t23, kO, &eRY4y)
+var souiD = s(&iouiD, nil, &t24, kO, &eouiD)
+var sR6Dj = s(&iR6Dj, nil, &t25, kO, &eR6Dj)
+var sD51D = s(&iD51D, nil, &t26, kO, &eD51D)
+var s869h = s(&i869h, nil, &t27, kO, &e869h)
+var sS6oI = s(&iS6oI, nil, &t28, kO, &eS6oI)
+var sBNTE = s(&iBNTE, nil, &t29, kO, &eBNTE)
+var sptjv = s(&iptjv, nil, &t30, kO, &eptjv)
+var si0pR = s(&ii0pR, nil, &t31, kO, &ei0pR)
+var si3aW = s(&ii3aW, nil, nil, kV, &ei3aW)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sup66 = s(&iup66, nil, nil, kx, &eup66)
+var sGRtO = s(&iGRtO, nil, nil, ki, &eGRtO)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sZ9Ub = s(&iZ9Ub, &mZ9Ub, nil, ke, &eZ9Ub)
+var s9mH4 = f("REQUIRE_DIGIT", &pUnit, nil, nil, kT, &e9mH4)
+var spXmT = f("REQUIRE_LOWERCASE", &pUnit, nil, nil, kT, &epXmT)
+var sFsiq = f("REQUIRE_SYMBOL", &pUnit, nil, nil, kT, &eFsiq)
+var sTJxZ = f("REQUIRE_UPPERCASE", &pUnit, nil, nil, kT, &eTJxZ)
+var sej2J = s(&iej2J, &mej2J, nil, ke, &eej2J)
+var st9Uh = f("READ", &pUnit, nil, nil, kT, &et9Uh)
+var sLRiY = f("CREATE_AND_UPDATE", &pUnit, nil, nil, kT, &eLRiY)
+var sUKjh = f("DELETE", &pUnit, nil, nil, kT, &eUKjh)
+var siLdy = s(&iiLdy, &miLdy, nil, ke, &eiLdy)
+var sgJ6i = f("USER_POOL_ONLY", &pUnit, nil, nil, kT, &egJ6i)
+var s0hsf = f("IDENTITY_POOL_AND_USER_POOL", &pUnit, nil, nil, kT, &e0hsf)
+var srHkK = s(&irHkK, &mrHkK, nil, kT, &erHkK)
+var sGsmr = f("CognitoUserPoolId", &ioC68, nil, &t32, ks, &eGsmr)
+var sq0O7 = f("Description", &ioC68, nil, &t33, ks, &eq0O7)
+var sESjT = f("ExpirationTime", &iup66, nil, &t34, kx, &eESjT)
+var sk2lX = f("OpenIDAuthTTL", &ioC68, nil, &t35, ks, &ek2lX)
+var sfPZO = f("OpenIDClientId", &ioC68, nil, &t36, ks, &efPZO)
+var sAOaS = f("OpenIDIatTTL", &ioC68, nil, &t37, ks, &eAOaS)
+var sWG6d = f("OpenIDIssueURL", &ioC68, nil, &t38, ks, &eWG6d)
+var sW0Te = f("OpenIDProviderName", &ioC68, nil, &t39, ks, &eW0Te)
+var sYOZG = s(&iYOZG, &mYOZG, nil, kT, &eYOZG)
+var sTcnt = f("Mode", &iHzPI, &mHzPI, &t40, ke, &eTcnt)
+var snniL = f("Settings", &irHkK, &mrHkK, &t41, kT, &enniL)
+var s5IlW = s(&i5IlW, &m5IlW, nil, kT, &e5IlW)
+var sZPu4 = f("ResolutionStrategy", &iktMq, &mktMq, &t42, ke, &eZPu4)
+var sNm7g = s(&iNm7g, &mNm7g, nil, kT, &eNm7g)
+var sJdCe = f("AdditionalAuthTypes", &ibiuI, &mbiuI, &t43, kL, &eJdCe)
+var spAVu = f("ApiName", &ioC68, nil, &t44, ks, &epAVu)
+var salC0 = f("ConflictResolution", &i5IlW, &m5IlW, &t45, kT, &ealC0)
+var sjb9r = f("DefaultAuthType", &iYOZG, &mYOZG, &t46, kT, &ejb9r)
+var sx9mY = f("Service", &ioC68, nil, &t47, ks, &ex9mY)
+var sZ3US = f("TransformSchema", &ioC68, nil, &t48, ks, &eZ3US)
+var s3IIU = s(&i3IIU, &m3IIU, &t49, kT, &e3IIU)
+var sunKX = f("ClientId", &ioC68, nil, &t50, ks, &eunKX)
+var sMmy6 = f("KeyId", &ioC68, nil, &t51, ks, &eMmy6)
+var sCrlK = f("PrivateKey", &ioC68, nil, &t52, ks, &eCrlK)
+var s9zRR = f("TeamId", &ioC68, nil, &t53, ks, &e9zRR)
+var svgZO = s(&ivgZO, &mvgZO, &t49, kT, &evgZO)
+var sC0P0 = f("ClientId", &ioC68, nil, &t50, ks, &eC0P0)
+var s4Jkz = f("ClientSecret", &ioC68, nil, &t54, ks, &e4Jkz)
+var sGpkC = s(&iGpkC, &mGpkC, nil, kT, &eGpkC)
+var s27bV = f("AppId", &ioC68, nil, &t55, ks, &e27bV)
+var sEPfZ = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eEPfZ)
+var si1h7 = f("CreateTime", &ioC68, nil, &t57, ks, &ei1h7)
+var sa0PR = f("Error", &ioC68, nil, &t58, ks, &ea0PR)
+var sKqVH = f("JobId", &ioC68, nil, &t59, ks, &eKqVH)
+var sE33l = f("Operation", &ioC68, nil, &t60, ks, &eE33l)
+var sj9b6 = f("Status", &ioC68, nil, &t61, ks, &ej9b6)
+var sYwla = f("UpdateTime", &ioC68, nil, &t62, ks, &eYwla)
+var sda9N = s(&ida9N, &mda9N, nil, kT, &eda9N)
+var sHtoM = f("Authenticated", &iYMXt, &mYMXt, &t63, kL, &eHtoM)
+var sLesk = f("UnAuthenticated", &iJKKC, &mJKKC, &t64, kL, &eLesk)
+var sfMKj = s(&ifMKj, &mfMKj, &t65, kT, &efMKj)
+var sAEtf = f("Message", &ioC68, nil, &t66, ks, &eAEtf)
+var sBLkV = s(&iBLkV, &mBLkV, nil, kT, &eBLkV)
+var svjAX = f("DeliveryMethod", &iZkuf, &mZkuf, &t67, ke, &evjAX)
+var s6IJo = f("EmailSettings", &iwUwc, &mwUwc, &t68, kT, &e6IJo)
+var sBz9A = f("SmsSettings", &iuC4H, &muC4H, &t69, kT, &eBz9A)
+var ssa4n = s(&isa4n, &msa4n, nil, kT, &esa4n)
+var s6DGF = f("IdentityPoolName", &ioC68, nil, &t70, ks, &e6DGF)
+var slhq7 = f("UnauthenticatedLogin", &izBjx, nil, &t71, kz, &elhq7)
+var s0uAm = s(&i0uAm, &m0uAm, nil, kT, &e0uAm)
+var sbIbn = f("MFAMode", &iYhbi, &mYhbi, nil, ke, &ebIbn)
+var sYuEa = f("Settings", &i6Xw3, &m6Xw3, &t41, kT, &eYuEa)
+var sdS3S = s(&idS3S, &mdS3S, nil, kT, &edS3S)
+var sYx72 = f("DomainPrefix", &ioC68, nil, &t72, ks, &eYx72)
+var sdXqg = f("OAuthGrantType", &iMsUq, &mMsUq, &t73, ke, &edXqg)
+var s6L4D = f("OAuthScopes", &iCncN, &mCncN, &t74, kL, &e6L4D)
+var s3aBe = f("RedirectSignInURIs", &iEl14, &mEl14, &t75, kL, &e3aBe)
+var sUaLj = f("RedirectSignOutURIs", &iEl14, &mEl14, &t76, kL, &eUaLj)
+var scUcV = f("SocialProviderSettings", &iyaq1, &myaq1, &t77, kT, &ecUcV)
+var sNClt = s(&iNClt, &mNClt, nil, kT, &eNClt)
+var sEpsP = f("AdditionalConstraints", &imhhL, &mmhhL, &t78, kL, &eEpsP)
+var sQt55 = f("MinimumLength", &iup66, nil, &t79, kx, &eQt55)
+var sOh2D = s(&iOh2D, &mOh2D, nil, kT, &eOh2D)
+var sp0sT = f("AuthResources", &iiLdy, &miLdy, &t80, ke, &ep0sT)
+var smxM6 = f("IdentityPoolConfigs", &isa4n, &msa4n, &t81, kT, &emxM6)
+var slCvu = f("Service", &iiqQT, &miqQT, &t47, ke, &elCvu)
+var scXuC = f("UserPoolConfigs", &iqX8e, &mqX8e, &t82, kT, &ecXuC)
+var sqX8e = s(&iqX8e, &mqX8e, nil, kT, &eqX8e)
+var s6Wn3 = f("ForgotPassword", &iBLkV, &mBLkV, &t83, kT, &e6Wn3)
+var s6KTv = f("Mfa", &i0uAm, &m0uAm, &t84, kT, &e6KTv)
+var svUxP = f("OAuth", &idS3S, &mdS3S, &t85, kT, &evUxP)
+var sK2KW = f("PasswordPolicy", &iNClt, &mNClt, &t86, kT, &eK2KW)
+var s5Sy1 = f("RequiredSignUpAttributes", &iM2Bp, &mM2Bp, &t87, kL, &e5Sy1)
+var s9UGa = f("SignInMethod", &iRR0Y, &mRR0Y, &t88, ke, &e9UGa)
+var sdypr = f("UserPoolName", &ioC68, nil, &t89, ks, &edypr)
+var svwqc = f("VerificationMessage", &ijSyt, &mjSyt, &t90, kT, &evwqc)
+var sjSyt = s(&ijSyt, &mjSyt, nil, kT, &ejSyt)
+var spu7y = f("DeliveryMethod", &iZkuf, &mZkuf, &t67, ke, &epu7y)
+var sh4Vc = f("EmailSettings", &iwUwc, &mwUwc, &t68, kT, &eh4Vc)
+var sBtUk = f("SmsSettings", &iuC4H, &muC4H, &t69, kT, &eBtUk)
+var sBzXU = s(&iBzXU, &mBzXU, nil, kT, &eBzXU)
+var ssBVF = f("BucketName", &ioC68, nil, &t91, ks, &esBVF)
+var skLof = f("Permissions", &ida9N, &mda9N, &t92, kT, &ekLof)
+var swXbt = f("ServiceName", &ijTkv, &mjTkv, &t93, ke, &ewXbt)
+var sZkuf = s(&iZkuf, &mZkuf, nil, ke, &eZkuf)
+var sHw7G = f("EMAIL", &pUnit, nil, nil, kT, &eHw7G)
+var sAul0 = f("SMS", &pUnit, nil, nil, kT, &eAul0)
+var swUwc = s(&iwUwc, &mwUwc, &t49, kT, &ewUwc)
+var sSleP = f("EmailMessage", &ioC68, nil, &t94, ks, &eSleP)
+var sqSwD = f("EmailSubject", &ioC68, nil, &t95, ks, &eqSwD)
+var sdLQf = s(&idLQf, &mdLQf, &t96, kT, &edLQf)
+var sKnrN = f("Message", &ioC68, nil, &t66, ks, &eKnrN)
+var shxOq = s(&ihxOq, &mhxOq, nil, kT, &ehxOq)
+var sWmju = f("BucketName", &ioC68, nil, &t91, ks, &eWmju)
+var sekBK = f("Imported", &izBjx, nil, &t97, kz, &eekBK)
+var sLmty = f("Permissions", &ida9N, &mda9N, &t92, kT, &eLmty)
+var sHxLx = f("ServiceName", &ijTkv, &mjTkv, &t93, ke, &eHxLx)
+var sEl14 = s(&iEl14, &mEl14, nil, kL, &eEl14)
+var sEXPU = f("member", &ioC68, nil, nil, ks, &eEXPU)
+var smhhL = s(&imhhL, &mmhhL, nil, kL, &emhhL)
+var s4GIc = f("member", &iZ9Ub, &mZ9Ub, nil, ke, &e4GIc)
+var sYMXt = s(&iYMXt, &mYMXt, nil, kL, &eYMXt)
+var ssKYc = f("member", &iej2J, &mej2J, nil, ke, &esKYc)
+var sbiuI = s(&ibiuI, &mbiuI, nil, kL, &ebiuI)
+var sIZuD = f("member", &iYOZG, &mYOZG, nil, kT, &eIZuD)
+var sMQCS = s(&iMQCS, &mMQCS, nil, kL, &eMQCS)
+var suf2N = f("member", &iGpkC, &mGpkC, nil, kT, &euf2N)
+var sphgV = s(&iphgV, &mphgV, nil, kL, &ephgV)
+var sP8c6 = f("member", &ihzpX, &mhzpX, nil, ke, &eP8c6)
+var sCncN = s(&iCncN, &mCncN, nil, kL, &eCncN)
+var ssGxe = f("member", &iF1d7, &mF1d7, nil, ke, &esGxe)
+var sM2Bp = s(&iM2Bp, &mM2Bp, nil, kL, &eM2Bp)
+var sM7DU = f("member", &if4oq, &mf4oq, nil, ke, &eM7DU)
+var s4bVR = s(&i4bVR, &m4bVR, nil, kL, &e4bVR)
+var syn8e = f("member", &iLOAc, &mLOAc, nil, kT, &eyn8e)
+var sJKKC = s(&iJKKC, &mJKKC, nil, kL, &eJKKC)
+var sGtFM = f("member", &id7bT, &md7bT, nil, ke, &eGtFM)
+var sIL51 = s(&iIL51, &mIL51, nil, kT, &eIL51)
+var s5qLo = f("AwsCognitoIdentityPoolId", &ioC68, nil, &t98, ks, &e5qLo)
+var sY4X2 = f("AwsCognitoRegion", &ioC68, nil, &t99, ks, &eY4X2)
+var su4F8 = f("AwsUserPoolsId", &ioC68, nil, &t100, ks, &eu4F8)
+var sc1bG = f("AwsUserPoolsWebClientId", &ioC68, nil, &t101, ks, &ec1bG)
+var sYhbi = s(&iYhbi, &mYhbi, nil, ke, &eYhbi)
+var sgyAl = f("ON", &pUnit, nil, nil, kT, &egyAl)
+var s1REc = f("OFF", &pUnit, nil, nil, kT, &e1REc)
+var sHITb = f("OPTIONAL", &pUnit, nil, nil, kT, &eHITb)
+var shzpX = s(&ihzpX, &mhzpX, nil, ke, &ehzpX)
+var sEY2T = f("SMS", &pUnit, nil, nil, kT, &eEY2T)
+var slQze = f("TOTP", &pUnit, nil, nil, kT, &elQze)
+var sHzPI = s(&iHzPI, &mHzPI, nil, ke, &eHzPI)
+var seIWs = f("API_KEY", &pUnit, nil, nil, kT, &eeIWs)
+var swEXS = f("AWS_IAM", &pUnit, nil, nil, kT, &ewEXS)
+var sEAn2 = f("AMAZON_COGNITO_USER_POOLS", &pUnit, nil, nil, kT, &eEAn2)
+var sX8gd = f("OPENID_CONNECT", &pUnit, nil, nil, kT, &eX8gd)
+var soXX2 = s(&ioXX2, &moXX2, &t102, kT, &eoXX2)
+var sXmQ2 = f("Message", &ioC68, nil, &t66, ks, &eXmQ2)
+var sJNVh = f("ResourceType", &ioC68, nil, &t103, ks, &eJNVh)
+var sMsUq = s(&iMsUq, &mMsUq, nil, ke, &eMsUq)
+var sEfe7 = f("CODE", &pUnit, nil, nil, kT, &eEfe7)
+var s0txo = f("IMPLICIT", &pUnit, nil, nil, kT, &e0txo)
+var sF1d7 = s(&iF1d7, &mF1d7, nil, ke, &eF1d7)
+var sCGDm = f("PHONE", &pUnit, nil, nil, kT, &eCGDm)
+var s5lbF = f("EMAIL", &pUnit, nil, nil, kT, &e5lbF)
+var sdzJB = f("OPENID", &pUnit, nil, nil, kT, &edzJB)
+var smOKY = f("PROFILE", &pUnit, nil, nil, kT, &emOKY)
+var s3sHk = f("AWS_COGNITO_SIGNIN_USER_ADMIN", &pUnit, nil, nil, kT, &e3sHk)
+var sf4oq = s(&if4oq, &mf4oq, nil, ke, &ef4oq)
+var suu4N = f("ADDRESS", &pUnit, nil, nil, kT, &euu4N)
+var sqNaL = f("BIRTHDATE", &pUnit, nil, nil, kT, &eqNaL)
+var sClrw = f("EMAIL", &pUnit, nil, nil, kT, &eClrw)
+var sChcj = f("FAMILY_NAME", &pUnit, nil, nil, kT, &eChcj)
+var sY9vn = f("GENDER", &pUnit, nil, nil, kT, &eY9vn)
+var sVtB7 = f("GIVEN_NAME", &pUnit, nil, nil, kT, &eVtB7)
+var sei2U = f("LOCALE", &pUnit, nil, nil, kT, &eei2U)
+var s2A8m = f("MIDDLE_NAME", &pUnit, nil, nil, kT, &e2A8m)
+var s9lE4 = f("NAME", &pUnit, nil, nil, kT, &e9lE4)
+var sh4Wr = f("NICKNAME", &pUnit, nil, nil, kT, &eh4Wr)
+var sV3Js = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &eV3Js)
+var sLurr = f("PICTURE", &pUnit, nil, nil, kT, &eLurr)
+var s3Vc1 = f("PREFERRED_USERNAME", &pUnit, nil, nil, kT, &e3Vc1)
+var sa2a8 = f("PROFILE", &pUnit, nil, nil, kT, &ea2a8)
+var sh0YS = f("UPDATED_AT", &pUnit, nil, nil, kT, &eh0YS)
+var suDKF = f("WEBSITE", &pUnit, nil, nil, kT, &euDKF)
+var sQmKB = f("ZONE_INFO", &pUnit, nil, nil, kT, &eQmKB)
+var sktMq = s(&iktMq, &mktMq, nil, ke, &ektMq)
+var ssVxw = f("OPTIMISTIC_CONCURRENCY", &pUnit, nil, nil, kT, &esVxw)
+var s7VTk = f("LAMBDA", &pUnit, nil, nil, kT, &e7VTk)
+var sNdCW = f("AUTOMERGE", &pUnit, nil, nil, kT, &eNdCW)
+var s07Wy = f("NONE", &pUnit, nil, nil, kT, &e07Wy)
+var sk3kt = s(&ik3kt, nil, nil, kT, &ek3kt)
+var sLOAc = s(&iLOAc, &mLOAc, nil, kT, &eLOAc)
+var syIQH = f("CreationDate", &ioC68, nil, &t104, ks, &eyIQH)
+var sBAjj = f("Name", &ioC68, nil, &t105, ks, &eBAjj)
+var siqQT = s(&iiqQT, &miqQT, nil, ke, &eiqQT)
+var s52S9 = f("COGNITO", &pUnit, nil, nil, kT, &e52S9)
+var sjTkv = s(&ijTkv, &mjTkv, nil, ke, &ejTkv)
+var sKKbh = f("S3", &pUnit, nil, nil, kT, &eKKbh)
+var s6Xw3 = s(&i6Xw3, &m6Xw3, nil, kT, &e6Xw3)
+var svOHk = f("MfaTypes", &iphgV, &mphgV, &t106, kL, &evOHk)
+var sd2gK = f("SmsMessage", &ioC68, nil, &t107, ks, &ed2gK)
+var sRR0Y = s(&iRR0Y, &mRR0Y, nil, ke, &eRR0Y)
+var spKSU = f("EMAIL", &pUnit, nil, nil, kT, &epKSU)
+var sH8xh = f("EMAIL_AND_PHONE_NUMBER", &pUnit, nil, nil, kT, &eH8xh)
+var stZBi = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &etZBi)
+var sKpe1 = f("USERNAME", &pUnit, nil, nil, kT, &eKpe1)
+var suC4H = s(&iuC4H, &muC4H, &t49, kT, &euC4H)
+var s9Sy0 = f("SmsMessage", &ioC68, nil, &t107, ks, &e9Sy0)
+var syaq1 = s(&iyaq1, &myaq1, nil, kT, &eyaq1)
+var shYzU = f("Facebook", &ivgZO, &mvgZO, &t108, kT, &ehYzU)
+var sPNud = f("Google", &ivgZO, &mvgZO, &t108, kT, &ePNud)
+var sCAqg = f("LoginWithAmazon", &ivgZO, &mvgZO, &t108, kT, &eCAqg)
+var srKdD = f("SignInWithApple", &i3IIU, &m3IIU, &t108, kT, &erKdD)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var saC1U = f("LATEST", &pUnit, nil, nil, kT, &eaC1U)
+var sMGFb = f("STALE", &pUnit, nil, nil, kT, &eMGFb)
+var srBxz = s(&irBxz, &mrBxz, &t109, kT, &erBxz)
+var slThh = f("LimitType", &ioC68, nil, &t110, ks, &elThh)
+var suCcj = f("Message", &ioC68, nil, &t66, ks, &euCcj)
+var sd7bT = s(&id7bT, &md7bT, nil, ke, &ed7bT)
+var s93lq = f("READ", &pUnit, nil, nil, kT, &e93lq)
+var srEvK = f("CREATE_AND_UPDATE", &pUnit, nil, nil, kT, &erEvK)
+var sPSit = f("DELETE", &pUnit, nil, nil, kT, &ePSit)
+var sHdd0 = s(&iHdd0, &mHdd0, nil, kT, &eHdd0)
+var sXw6U = f("DeliveryMethod", &iZkuf, &mZkuf, &t67, ke, &eXw6U)
+var sTL3n = f("EmailSettings", &iwUwc, &mwUwc, &t68, kT, &eTL3n)
+var s84CI = f("SmsSettings", &iuC4H, &muC4H, &t69, kT, &e84CI)
+var sb3DU = s(&ib3DU, &mb3DU, nil, kT, &eb3DU)
+var sPhdt = f("UnauthenticatedLogin", &izBjx, nil, &t71, kz, &ePhdt)
+var sNkrQ = s(&iNkrQ, &mNkrQ, nil, kT, &eNkrQ)
+var s0jhG = f("MFAMode", &iYhbi, &mYhbi, nil, ke, &e0jhG)
+var sALnS = f("Settings", &i6Xw3, &m6Xw3, &t41, kT, &eALnS)
+var sYnWn = s(&iYnWn, &mYnWn, nil, kT, &eYnWn)
+var sGrVs = f("DomainPrefix", &ioC68, nil, &t72, ks, &eGrVs)
+var sHq25 = f("OAuthGrantType", &iMsUq, &mMsUq, &t73, ke, &eHq25)
+var sWuuR = f("OAuthScopes", &iCncN, &mCncN, &t74, kL, &eWuuR)
+var sJyIt = f("RedirectSignInURIs", &iEl14, &mEl14, &t75, kL, &eJyIt)
+var sgCEx = f("RedirectSignOutURIs", &iEl14, &mEl14, &t76, kL, &egCEx)
+var sA12O = f("SocialProviderSettings", &iyaq1, &myaq1, &t77, kT, &eA12O)
+var sOTtg = s(&iOTtg, &mOTtg, nil, kT, &eOTtg)
+var s5dOV = f("AdditionalConstraints", &imhhL, &mmhhL, &t78, kL, &e5dOV)
+var se4y8 = f("MinimumLength", &iup66, nil, &t79, kx, &ee4y8)
+var sL7cg = s(&iL7cg, &mL7cg, nil, kT, &eL7cg)
+var sAZWI = f("AuthResources", &iiLdy, &miLdy, &t80, ke, &eAZWI)
+var s3qzd = f("IdentityPoolConfigs", &ib3DU, &mb3DU, &t81, kT, &e3qzd)
+var sOyjj = f("Service", &iiqQT, &miqQT, &t47, ke, &eOyjj)
+var sjxA4 = f("UserPoolConfigs", &i9XkY, &m9XkY, &t82, kT, &ejxA4)
+var s9XkY = s(&i9XkY, &m9XkY, nil, kT, &e9XkY)
+var snABC = f("ForgotPassword", &iHdd0, &mHdd0, &t83, kT, &enABC)
+var s6Lqo = f("Mfa", &iNkrQ, &mNkrQ, &t84, kT, &e6Lqo)
+var s6ipv = f("OAuth", &iYnWn, &mYnWn, &t85, kT, &e6ipv)
+var ssA0x = f("PasswordPolicy", &iOTtg, &mOTtg, &t86, kT, &esA0x)
+var syHNV = f("VerificationMessage", &i3ZsC, &m3ZsC, &t90, kT, &eyHNV)
+var s3ZsC = s(&i3ZsC, &m3ZsC, nil, kT, &e3ZsC)
+var s5M94 = f("DeliveryMethod", &iZkuf, &mZkuf, &t67, ke, &e5M94)
+var skCBz = f("EmailSettings", &iwUwc, &mwUwc, &t68, kT, &ekCBz)
+var sT6Vp = f("SmsSettings", &iuC4H, &muC4H, &t69, kT, &eT6Vp)
+var ssiQg = s(&isiQg, &msiQg, nil, kT, &esiQg)
+var skYlo = f("Permissions", &ida9N, &mda9N, &t92, kT, &ekYlo)
+var sdPoe = f("ServiceName", &ijTkv, &mjTkv, &t93, ke, &edPoe)
+var souii = s(&iouii, &mouii, nil, kT, &eouii)
+var sPDyh = f("AppId", &ioC68, nil, &t111, ks, &ePDyh)
+var skRmQ = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &ekRmQ)
+var sdcLj = f("TargetEnvironmentName", &ioC68, nil, &t112, ks, &edcLj)
+var syavp = s(&iyavp, &myavp, nil, kT, &eyavp)
+var soaYI = f("AppId", &ioC68, nil, &t55, ks, &eoaYI)
+var sYcSW = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eYcSW)
+var stnkD = f("Error", &ioC68, nil, &t58, ks, &etnkD)
+var sDgjM = f("JobId", &ioC68, nil, &t59, ks, &eDgjM)
+var sPfws = f("Operation", &ioC68, nil, &t60, ks, &ePfws)
+var sPeqf = f("Status", &ioC68, nil, &t61, ks, &ePeqf)
+var siZj3 = s(&iiZj3, &miZj3, nil, kT, &eiZj3)
+var sZdjU = f("AppId", &ioC68, nil, &t111, ks, &eZdjU)
+var sNQiy = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eNQiy)
+var sEMiR = f("ResourceConfig", &iNm7g, &mNm7g, &t113, kT, &eEMiR)
+var saKfG = f("ResourceName", &ioC68, nil, &t114, ks, &eaKfG)
+var sfzik = s(&ifzik, &mfzik, nil, kT, &efzik)
+var soSmw = f("AppId", &ioC68, nil, &t55, ks, &eoSmw)
+var stTxb = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &etTxb)
+var sBXZx = f("Error", &ioC68, nil, &t58, ks, &eBXZx)
+var sLlf0 = f("JobId", &ioC68, nil, &t59, ks, &eLlf0)
+var sgM6f = f("Operation", &ioC68, nil, &t60, ks, &egM6f)
+var sOGVI = f("Status", &ioC68, nil, &t61, ks, &eOGVI)
+var sA1Or = s(&iA1Or, &mA1Or, nil, kT, &eA1Or)
+var sE52U = f("AppId", &ioC68, nil, &t111, ks, &eE52U)
+var s4yK3 = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &e4yK3)
+var sXPgF = f("ResourceConfig", &iOh2D, &mOh2D, &t113, kT, &eXPgF)
+var sZEfj = f("ResourceName", &ioC68, nil, &t114, ks, &eZEfj)
+var saFr8 = s(&iaFr8, &maFr8, nil, kT, &eaFr8)
+var sztx6 = f("AppId", &ioC68, nil, &t55, ks, &eztx6)
+var seZlo = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eeZlo)
+var sMIAT = f("Error", &ioC68, nil, &t58, ks, &eMIAT)
+var svNmY = f("JobId", &ioC68, nil, &t59, ks, &evNmY)
+var sNMyK = f("Operation", &ioC68, nil, &t60, ks, &eNMyK)
+var snub5 = f("Status", &ioC68, nil, &t61, ks, &enub5)
+var si0Ac = s(&ii0Ac, &mi0Ac, nil, kT, &ei0Ac)
+var s8vJo = f("AppId", &ioC68, nil, &t111, ks, &e8vJo)
+var sT3Ut = f("BackendManagerAppId", &ioC68, nil, &t115, ks, &eT3Ut)
+var sdTpL = s(&idTpL, &mdTpL, nil, kT, &edTpL)
+var sonsT = f("AppId", &ioC68, nil, &t55, ks, &eonsT)
+var srZdG = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &erZdG)
+var sztCi = f("JobId", &ioC68, nil, &t59, ks, &eztCi)
+var si6Ch = f("Status", &ioC68, nil, &t61, ks, &ei6Ch)
+var suItn = s(&iuItn, &muItn, nil, kT, &euItn)
+var smvx0 = f("AppId", &ioC68, nil, &t55, ks, &emvx0)
+var suKre = f("AppName", &ioC68, nil, &t116, ks, &euKre)
+var srUX9 = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &erUX9)
+var sxtAl = f("ResourceConfig", &ik3kt, nil, &t113, kT, &extAl)
+var s846M = f("ResourceName", &ioC68, nil, &t114, ks, &e846M)
+var sjWsM = s(&ijWsM, &mjWsM, nil, kT, &ejWsM)
+var sD3fW = f("AppId", &ioC68, nil, &t55, ks, &eD3fW)
+var skAM0 = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &ekAM0)
+var s7EaQ = f("Error", &ioC68, nil, &t58, ks, &e7EaQ)
+var sYgNO = f("JobId", &ioC68, nil, &t59, ks, &eYgNO)
+var shefS = f("Operation", &ioC68, nil, &t60, ks, &ehefS)
+var sg6hm = f("Status", &ioC68, nil, &t61, ks, &eg6hm)
+var sP7MR = s(&iP7MR, &mP7MR, nil, kT, &eP7MR)
+var sjFm0 = f("AppId", &ioC68, nil, &t111, ks, &ejFm0)
+var sb9Ho = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eb9Ho)
+var sW6yh = f("ResourceConfig", &iBzXU, &mBzXU, &t113, kT, &eW6yh)
+var sShUr = f("ResourceName", &ioC68, nil, &t114, ks, &eShUr)
+var spccf = s(&ipccf, &mpccf, nil, kT, &epccf)
+var ssY0C = f("AppId", &ioC68, nil, &t55, ks, &esY0C)
+var sEzel = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eEzel)
+var sCsDf = f("JobId", &ioC68, nil, &t59, ks, &eCsDf)
+var sAqCP = f("Status", &ioC68, nil, &t61, ks, &eAqCP)
+var s68er = s(&i68er, &m68er, nil, kT, &e68er)
+var spvPs = f("AppId", &ioC68, nil, &t111, ks, &epvPs)
+var sdJdR = s(&idJdR, &mdJdR, nil, kT, &edJdR)
+var sLHbs = f("AppId", &ioC68, nil, &t55, ks, &eLHbs)
+var ssZUZ = f("ChallengeCode", &ioC68, nil, &t117, ks, &esZUZ)
+var sb9IA = f("SessionId", &ioC68, nil, &t118, ks, &eb9IA)
+var s8IUE = f("Ttl", &ioC68, nil, &t119, ks, &e8IUE)
+var sSAzq = s(&iSAzq, &mSAzq, nil, kT, &eSAzq)
+var stsYG = f("AppId", &ioC68, nil, &t111, ks, &etsYG)
+var sPwbn = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &ePwbn)
+var sCdat = f("ResourceConfig", &iNm7g, &mNm7g, &t113, kT, &eCdat)
+var sFhjd = f("ResourceName", &ioC68, nil, &t114, ks, &eFhjd)
+var sOukI = s(&iOukI, &mOukI, nil, kT, &eOukI)
+var sI9Ca = f("AppId", &ioC68, nil, &t55, ks, &eI9Ca)
+var snxE0 = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &enxE0)
+var s8Ix0 = f("Error", &ioC68, nil, &t58, ks, &e8Ix0)
+var skm2H = f("JobId", &ioC68, nil, &t59, ks, &ekm2H)
+var sLupZ = f("Operation", &ioC68, nil, &t60, ks, &eLupZ)
+var s0MVF = f("Status", &ioC68, nil, &t61, ks, &e0MVF)
+var stY5x = s(&itY5x, &mtY5x, nil, kT, &etY5x)
+var sqqYd = f("AppId", &ioC68, nil, &t111, ks, &eqqYd)
+var sRpxs = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eRpxs)
+var sIGMk = f("ResourceName", &ioC68, nil, &t114, ks, &eIGMk)
+var s2xKn = s(&i2xKn, &m2xKn, nil, kT, &e2xKn)
+var so6vO = f("AppId", &ioC68, nil, &t55, ks, &eo6vO)
+var sNVco = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eNVco)
+var sfbUI = f("Error", &ioC68, nil, &t58, ks, &efbUI)
+var s2Bpy = f("JobId", &ioC68, nil, &t59, ks, &e2Bpy)
+var sMubb = f("Operation", &ioC68, nil, &t60, ks, &eMubb)
+var szkaK = f("Status", &ioC68, nil, &t61, ks, &ezkaK)
+var sDxAC = s(&iDxAC, &mDxAC, nil, kT, &eDxAC)
+var sjex6 = f("AppId", &ioC68, nil, &t111, ks, &ejex6)
+var sIHP3 = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eIHP3)
+var syoXM = s(&iyoXM, &myoXM, nil, kT, &eyoXM)
+var sdfUQ = f("AppId", &ioC68, nil, &t55, ks, &edfUQ)
+var sDSpY = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eDSpY)
+var s70uy = f("Error", &ioC68, nil, &t58, ks, &e70uy)
+var sFRRL = f("JobId", &ioC68, nil, &t59, ks, &eFRRL)
+var se4Xm = f("Operation", &ioC68, nil, &t60, ks, &ee4Xm)
+var sADnC = f("Status", &ioC68, nil, &t61, ks, &eADnC)
+var sCo3j = s(&iCo3j, &mCo3j, nil, kT, &eCo3j)
+var sywKT = f("AppId", &ioC68, nil, &t111, ks, &eywKT)
+var scQQk = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &ecQQk)
+var s0LD0 = f("ResourceName", &ioC68, nil, &t114, ks, &e0LD0)
+var sCBhT = f("ServiceName", &ijTkv, &mjTkv, &t93, ke, &eCBhT)
+var sXVrA = s(&iXVrA, &mXVrA, nil, kT, &eXVrA)
+var sxS5O = f("AppId", &ioC68, nil, &t55, ks, &exS5O)
+var s7JwM = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &e7JwM)
+var sD19W = f("JobId", &ioC68, nil, &t59, ks, &eD19W)
+var swB2p = f("Status", &ioC68, nil, &t61, ks, &ewB2p)
+var sgqeM = s(&igqeM, &mgqeM, nil, kT, &egqeM)
+var snmYT = f("AppId", &ioC68, nil, &t111, ks, &enmYT)
+var sXsF1 = f("SessionId", &ioC68, nil, &t111, ks, &eXsF1)
+var sg7NW = s(&ig7NW, &mg7NW, nil, kT, &eg7NW)
+var st9CT = f("IsSuccess", &izBjx, nil, &t120, kz, &et9CT)
+var srWjC = s(&irWjC, &mrWjC, nil, kT, &erWjC)
+var s8CIV = f("AppId", &ioC68, nil, &t111, ks, &e8CIV)
+var srdPi = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &erdPi)
+var saiJL = f("ResourceName", &ioC68, nil, &t114, ks, &eaiJL)
+var sFgaL = s(&iFgaL, &mFgaL, nil, kT, &eFgaL)
+var safGY = f("AppId", &ioC68, nil, &t55, ks, &eafGY)
+var sBjUf = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eBjUf)
+var s5RUP = f("Error", &ioC68, nil, &t58, ks, &e5RUP)
+var sP3dj = f("JobId", &ioC68, nil, &t59, ks, &eP3dj)
+var s69f9 = f("Operation", &ioC68, nil, &t60, ks, &e69f9)
+var sitKS = f("Status", &ioC68, nil, &t61, ks, &eitKS)
+var sq5ct = s(&iq5ct, &mq5ct, nil, kT, &eq5ct)
+var s4mA5 = f("AppId", &ioC68, nil, &t111, ks, &e4mA5)
+var spWaT = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &epWaT)
+var sO3yx = f("ResourceConfig", &iNm7g, &mNm7g, &t113, kT, &eO3yx)
+var s15HL = f("ResourceName", &ioC68, nil, &t114, ks, &e15HL)
+var skVAc = s(&ikVAc, &mkVAc, nil, kT, &ekVAc)
+var s2dqu = f("AppId", &ioC68, nil, &t111, ks, &e2dqu)
+var s3oVm = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &e3oVm)
+var sloBK = f("ResourceName", &ioC68, nil, &t114, ks, &eloBK)
+var syteK = s(&iyteK, &myteK, nil, kT, &eyteK)
+var sDxoP = f("Models", &ioC68, nil, &t121, ks, &eDxoP)
+var sp7rG = f("Status", &ic8Ol, &mc8Ol, &t61, ke, &ep7rG)
+var scnu8 = f("ModelIntrospectionSchema", &ioC68, nil, &t122, ks, &ecnu8)
+var s0a8t = s(&i0a8t, &m0a8t, nil, kT, &e0a8t)
+var sdWX3 = f("AppId", &ioC68, nil, &t55, ks, &edWX3)
+var sKfGJ = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eKfGJ)
+var s3uXk = f("Error", &ioC68, nil, &t58, ks, &e3uXk)
+var sHaTc = f("ResourceConfig", &iNm7g, &mNm7g, &t113, kT, &eHaTc)
+var sOWkE = f("ResourceName", &ioC68, nil, &t114, ks, &eOWkE)
+var sLImE = s(&iLImE, &mLImE, nil, kT, &eLImE)
+var sYPdX = f("AppId", &ioC68, nil, &t111, ks, &eYPdX)
+var spw4b = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &epw4b)
+var sxVUr = f("ResourceName", &ioC68, nil, &t114, ks, &exVUr)
+var suVfr = s(&iuVfr, &muVfr, nil, kT, &euVfr)
+var sU1mc = f("AppId", &ioC68, nil, &t55, ks, &eU1mc)
+var sxpmO = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &expmO)
+var s8XJ7 = f("Error", &ioC68, nil, &t58, ks, &e8XJ7)
+var soPhs = f("ResourceConfig", &iOh2D, &mOh2D, &t113, kT, &eoPhs)
+var sG4ic = f("ResourceName", &ioC68, nil, &t114, ks, &eG4ic)
+var stlTy = s(&itlTy, &mtlTy, nil, kT, &etlTy)
+var skgXW = f("AppId", &ioC68, nil, &t111, ks, &ekgXW)
+var sQDUe = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eQDUe)
+var sV0EA = s(&iV0EA, &mV0EA, nil, kT, &eV0EA)
+var sL9nX = f("AppId", &ioC68, nil, &t111, ks, &eL9nX)
+var spQxO = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &epQxO)
+var sEOja = f("JobId", &ioC68, nil, &t111, ks, &eEOja)
+var sgAzD = s(&igAzD, &mgAzD, nil, kT, &egAzD)
+var sMQqT = f("AppId", &ioC68, nil, &t55, ks, &eMQqT)
+var sezhv = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eezhv)
+var ske6T = f("CreateTime", &ioC68, nil, &t57, ks, &eke6T)
+var ssKyd = f("Error", &ioC68, nil, &t58, ks, &esKyd)
+var sO8v4 = f("JobId", &ioC68, nil, &t59, ks, &eO8v4)
+var sGHEf = f("Operation", &ioC68, nil, &t60, ks, &eGHEf)
+var sAaVY = f("Status", &ioC68, nil, &t61, ks, &eAaVY)
+var szgOL = f("UpdateTime", &ioC68, nil, &t62, ks, &ezgOL)
+var slcUL = s(&ilcUL, &mlcUL, nil, kT, &elcUL)
+var sUGXK = f("AmplifyFeatureFlags", &ioC68, nil, &t123, ks, &eUGXK)
+var sWUeM = f("AmplifyMetaConfig", &ioC68, nil, &t124, ks, &eWUeM)
+var sQM9i = f("AppId", &ioC68, nil, &t55, ks, &eQM9i)
+var sQOao = f("AppName", &ioC68, nil, &t116, ks, &eQOao)
+var s7a9M = f("BackendEnvironmentList", &iEl14, &mEl14, &t125, kL, &e7a9M)
+var sbJuk = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &ebJuk)
+var sZxsI = f("Error", &ioC68, nil, &t58, ks, &eZxsI)
+var sMgZ8 = s(&iMgZ8, &mMgZ8, nil, kT, &eMgZ8)
+var sg5LL = f("AppId", &ioC68, nil, &t111, ks, &eg5LL)
+var smuLc = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &emuLc)
+var skTxo = f("ResourceName", &ioC68, nil, &t114, ks, &ekTxo)
+var sA3Ho = s(&iA3Ho, &mA3Ho, nil, kT, &eA3Ho)
+var swMYw = f("AppId", &ioC68, nil, &t55, ks, &ewMYw)
+var sDvcf = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eDvcf)
+var s8PzO = f("ResourceConfig", &ihxOq, &mhxOq, &t113, kT, &e8PzO)
+var sNrAL = f("ResourceName", &ioC68, nil, &t114, ks, &eNrAL)
+var sTorZ = s(&iTorZ, &mTorZ, nil, kT, &eTorZ)
+var sFpLj = f("AppId", &ioC68, nil, &t111, ks, &eFpLj)
+var sL0fk = f("SessionId", &ioC68, nil, &t111, ks, &eL0fk)
+var sLTOr = s(&iLTOr, &mLTOr, nil, kT, &eLTOr)
+var szaDU = f("AppId", &ioC68, nil, &t55, ks, &ezaDU)
+var sysji = f("ChallengeCode", &ioC68, nil, &t117, ks, &eysji)
+var sneHE = f("SessionId", &ioC68, nil, &t118, ks, &eneHE)
+var sUAjL = f("Ttl", &ioC68, nil, &t119, ks, &eUAjL)
+var sD2pK = s(&iD2pK, &mD2pK, nil, kT, &eD2pK)
+var sTRkt = f("AppId", &ioC68, nil, &t111, ks, &eTRkt)
+var sN8PT = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eN8PT)
+var syA74 = f("IdentityPoolId", &ioC68, nil, &t126, ks, &eyA74)
+var sBQtX = f("NativeClientId", &ioC68, nil, &t127, ks, &eBQtX)
+var snO1q = f("UserPoolId", &ioC68, nil, &t128, ks, &enO1q)
+var svOoI = f("WebClientId", &ioC68, nil, &t129, ks, &evOoI)
+var sbP6j = s(&ibP6j, &mbP6j, nil, kT, &ebP6j)
+var s8c46 = f("AppId", &ioC68, nil, &t55, ks, &e8c46)
+var sltrI = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eltrI)
+var sRRI6 = f("Error", &ioC68, nil, &t58, ks, &eRRI6)
+var sxFZW = f("JobId", &ioC68, nil, &t59, ks, &exFZW)
+var stjBD = f("Operation", &ioC68, nil, &t60, ks, &etjBD)
+var stTQF = f("Status", &ioC68, nil, &t61, ks, &etTQF)
+var sTReX = s(&iTReX, &mTReX, nil, kT, &eTReX)
+var s9O30 = f("AppId", &ioC68, nil, &t111, ks, &e9O30)
+var srYv7 = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &erYv7)
+var sOqlI = f("BucketName", &ioC68, nil, &t91, ks, &eOqlI)
+var sIXnX = f("ServiceName", &ijTkv, &mjTkv, &t93, ke, &eIXnX)
+var sv68p = s(&iv68p, &mv68p, nil, kT, &ev68p)
+var s8oa5 = f("AppId", &ioC68, nil, &t55, ks, &e8oa5)
+var suq1M = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &euq1M)
+var sLo1x = f("JobId", &ioC68, nil, &t59, ks, &eLo1x)
+var sQUz1 = f("Status", &ioC68, nil, &t61, ks, &eQUz1)
+var s2bxP = s(&i2bxP, &m2bxP, nil, kT, &e2bxP)
+var sorzc = f("AppId", &ioC68, nil, &t111, ks, &eorzc)
+var s6gAO = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &e6gAO)
+var svqf5 = f("JobId", &ioC68, nil, &t59, ks, &evqf5)
+var s0p5M = f("MaxResults", &iGRtO, nil, &t130, ki, &e0p5M)
+var sMowu = f("NextToken", &ioC68, nil, &t131, ks, &eMowu)
+var sfDbx = f("Operation", &ioC68, nil, &t60, ks, &efDbx)
+var sUOAw = f("Status", &ioC68, nil, &t61, ks, &eUOAw)
+var sGkUf = s(&iGkUf, &mGkUf, nil, kT, &eGkUf)
+var sNxFR = f("Jobs", &iMQCS, &mMQCS, &t132, kL, &eNxFR)
+var salOp = f("NextToken", &ioC68, nil, &t131, ks, &ealOp)
+var sdkZN = s(&idkZN, &mdkZN, nil, kT, &edkZN)
+var sHndw = f("NextToken", &ioC68, nil, &t131, ks, &eHndw)
+var sddDq = s(&iddDq, &mddDq, nil, kT, &eddDq)
+var s9F7F = f("Buckets", &i4bVR, &m4bVR, &t133, kL, &e9F7F)
+var sTlny = f("NextToken", &ioC68, nil, &t131, ks, &eTlny)
+var sXTP3 = s(&iXTP3, &mXTP3, nil, kT, &eXTP3)
+var sh9N2 = f("AppId", &ioC68, nil, &t111, ks, &eh9N2)
+var sLbyj = f("CleanAmplifyApp", &izBjx, nil, &t134, kz, &eLbyj)
+var sUdcs = s(&iUdcs, &mUdcs, nil, kT, &eUdcs)
+var sXsCp = f("AppId", &ioC68, nil, &t55, ks, &eXsCp)
+var se2eI = f("Error", &ioC68, nil, &t58, ks, &ee2eI)
+var s7MlQ = f("JobId", &ioC68, nil, &t59, ks, &e7MlQ)
+var sUqLF = f("Operation", &ioC68, nil, &t60, ks, &eUqLF)
+var saLkV = f("Status", &ioC68, nil, &t61, ks, &eaLkV)
+var sjmkF = s(&ijmkF, &mjmkF, nil, kT, &ejmkF)
+var sWMbu = f("AppId", &ioC68, nil, &t111, ks, &eWMbu)
+var suIs7 = s(&iuIs7, &muIs7, nil, kT, &euIs7)
+var smZsu = f("Error", &ioC68, nil, &t58, ks, &emZsu)
+var stnSp = s(&itnSp, &mtnSp, nil, kT, &etnSp)
+var sLAK4 = f("AppId", &ioC68, nil, &t111, ks, &eLAK4)
+var sLu9K = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eLu9K)
+var sad4r = f("ResourceConfig", &iNm7g, &mNm7g, &t113, kT, &ead4r)
+var sMdJk = f("ResourceName", &ioC68, nil, &t114, ks, &eMdJk)
+var sjE88 = s(&ijE88, &mjE88, nil, kT, &ejE88)
+var sznYK = f("AppId", &ioC68, nil, &t55, ks, &eznYK)
+var sJaO7 = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eJaO7)
+var sQAOo = f("Error", &ioC68, nil, &t58, ks, &eQAOo)
+var sLioL = f("JobId", &ioC68, nil, &t59, ks, &eLioL)
+var scdHL = f("Operation", &ioC68, nil, &t60, ks, &ecdHL)
+var sa1Oi = f("Status", &ioC68, nil, &t61, ks, &ea1Oi)
+var sHGXo = s(&iHGXo, &mHGXo, nil, kT, &eHGXo)
+var sD0ZA = f("AppId", &ioC68, nil, &t111, ks, &eD0ZA)
+var sO70D = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eO70D)
+var sOmD9 = f("ResourceConfig", &iL7cg, &mL7cg, &t113, kT, &eOmD9)
+var sE5IK = f("ResourceName", &ioC68, nil, &t114, ks, &eE5IK)
+var sk6WV = s(&ik6WV, &mk6WV, nil, kT, &ek6WV)
+var sC5e3 = f("AppId", &ioC68, nil, &t55, ks, &eC5e3)
+var sUwyH = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eUwyH)
+var smvBr = f("Error", &ioC68, nil, &t58, ks, &emvBr)
+var sCj23 = f("JobId", &ioC68, nil, &t59, ks, &eCj23)
+var smS9v = f("Operation", &ioC68, nil, &t60, ks, &emS9v)
+var snE5N = f("Status", &ioC68, nil, &t61, ks, &enE5N)
+var sPT60 = s(&iPT60, &mPT60, nil, kT, &ePT60)
+var sZ6OE = f("AppId", &ioC68, nil, &t111, ks, &eZ6OE)
+var sb3VK = f("LoginAuthConfig", &iIL51, &mIL51, &t135, kT, &eb3VK)
+var sKRXI = s(&iKRXI, &mKRXI, nil, kT, &eKRXI)
+var sOHQ6 = f("AppId", &ioC68, nil, &t55, ks, &eOHQ6)
+var sgeN7 = f("BackendManagerAppId", &ioC68, nil, &t115, ks, &egeN7)
+var safpE = f("Error", &ioC68, nil, &t58, ks, &eafpE)
+var sLaP7 = f("LoginAuthConfig", &iIL51, &mIL51, &t135, kT, &eLaP7)
+var sTqjK = s(&iTqjK, &mTqjK, nil, kT, &eTqjK)
+var sScpE = f("AppId", &ioC68, nil, &t111, ks, &eScpE)
+var soi9f = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eoi9f)
+var sAg0c = f("JobId", &ioC68, nil, &t111, ks, &eAg0c)
+var s4JP5 = f("Operation", &ioC68, nil, &t60, ks, &e4JP5)
+var s1uh9 = f("Status", &ioC68, nil, &t61, ks, &e1uh9)
+var sP4do = s(&iP4do, &mP4do, nil, kT, &eP4do)
+var semSb = f("AppId", &ioC68, nil, &t55, ks, &eemSb)
+var sifbi = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eifbi)
+var sjhvZ = f("CreateTime", &ioC68, nil, &t57, ks, &ejhvZ)
+var sFwsr = f("Error", &ioC68, nil, &t58, ks, &eFwsr)
+var sIm9p = f("JobId", &ioC68, nil, &t59, ks, &eIm9p)
+var sUvp7 = f("Operation", &ioC68, nil, &t60, ks, &eUvp7)
+var smEpE = f("Status", &ioC68, nil, &t61, ks, &emEpE)
+var saKmr = f("UpdateTime", &ioC68, nil, &t62, ks, &eaKmr)
+var sdPeH = s(&idPeH, &mdPeH, nil, kT, &edPeH)
+var sybPr = f("AppId", &ioC68, nil, &t111, ks, &eybPr)
+var sOAnM = f("BackendEnvironmentName", &ioC68, nil, &t111, ks, &eOAnM)
+var sb0CP = f("ResourceConfig", &isiQg, &msiQg, &t113, kT, &eb0CP)
+var sh6IX = f("ResourceName", &ioC68, nil, &t114, ks, &eh6IX)
+var sQ8XG = s(&iQ8XG, &mQ8XG, nil, kT, &eQ8XG)
+var sUUVC = f("AppId", &ioC68, nil, &t55, ks, &eUUVC)
+var sMiro = f("BackendEnvironmentName", &ioC68, nil, &t56, ks, &eMiro)
+var sEu4i = f("JobId", &ioC68, nil, &t59, ks, &eEu4i)
+var snQEN = f("Status", &ioC68, nil, &t61, ks, &enQEN)
+
+var CloneBackend = &s0Cku
+
+var CreateBackend = &sYt6i
+
+var CreateBackendAPI = &sAmMN
+
+var CreateBackendAuth = &sUtQx
+
+var CreateBackendConfig = &sDFXr
+
+var CreateBackendStorage = &sU37h
+
+var CreateToken = &sCJs1
+
+var DeleteBackend = &smU6e
+
+var DeleteBackendAPI = &sa91Y
+
+var DeleteBackendAuth = &s8Jui
+
+var DeleteBackendStorage = &sRELQ
+
+var DeleteToken = &splQp
+
+var GenerateBackendAPIModels = &s87t7
+
+var GetBackend = &shUpK
+
+var GetBackendAPI = &sr6iD
+
+var GetBackendAPIModels = &s17F6
+
+var GetBackendAuth = &sjVeU
+
+var GetBackendJob = &sJ9J2
+
+var GetBackendStorage = &s0zAZ
+
+var GetToken = &sNUsM
+
+var ImportBackendAuth = &syr6z
+
+var ImportBackendStorage = &szXmJ
+
+var ListBackendJobs = &sRY4y
+
+var ListS3Buckets = &souiD
+
+var RemoveAllBackends = &sR6Dj
+
+var RemoveBackendConfig = &sD51D
+
+var UpdateBackendAPI = &s869h
+
+var UpdateBackendAuth = &sS6oI
+
+var UpdateBackendConfig = &sBNTE
+
+var UpdateBackendJob = &sptjv
+
+var UpdateBackendStorage = &si0pR
+
+var _AmplifyBackend = &si3aW
+
+var ___boolean = &szBjx
+
+var ___double = &sup66
+
+var ___integerMin1Max25 = &sGRtO
+
+var ___string = &soC68
+
+var AdditionalConstraintsElement = &sZ9Ub
+var AdditionalConstraintsElement_REQUIRE_DIGIT = &s9mH4
+var AdditionalConstraintsElement_REQUIRE_LOWERCASE = &spXmT
+var AdditionalConstraintsElement_REQUIRE_SYMBOL = &sFsiq
+var AdditionalConstraintsElement_REQUIRE_UPPERCASE = &sTJxZ
+
+var AuthenticatedElement = &sej2J
+var AuthenticatedElement_READ = &st9Uh
+var AuthenticatedElement_CREATE_AND_UPDATE = &sLRiY
+var AuthenticatedElement_DELETE = &sUKjh
+
+var AuthResources = &siLdy
+var AuthResources_USER_POOL_ONLY = &sgJ6i
+var AuthResources_IDENTITY_POOL_AND_USER_POOL = &s0hsf
+
+var BackendAPIAppSyncAuthSettings = &srHkK
+var BackendAPIAppSyncAuthSettings_CognitoUserPoolId = &sGsmr
+var BackendAPIAppSyncAuthSettings_Description = &sq0O7
+var BackendAPIAppSyncAuthSettings_ExpirationTime = &sESjT
+var BackendAPIAppSyncAuthSettings_OpenIDAuthTTL = &sk2lX
+var BackendAPIAppSyncAuthSettings_OpenIDClientId = &sfPZO
+var BackendAPIAppSyncAuthSettings_OpenIDIatTTL = &sAOaS
+var BackendAPIAppSyncAuthSettings_OpenIDIssueURL = &sWG6d
+var BackendAPIAppSyncAuthSettings_OpenIDProviderName = &sW0Te
+
+var BackendAPIAuthType = &sYOZG
+var BackendAPIAuthType_Mode = &sTcnt
+var BackendAPIAuthType_Settings = &snniL
+
+var BackendAPIConflictResolution = &s5IlW
+var BackendAPIConflictResolution_ResolutionStrategy = &sZPu4
+
+var BackendAPIResourceConfig = &sNm7g
+var BackendAPIResourceConfig_AdditionalAuthTypes = &sJdCe
+var BackendAPIResourceConfig_ApiName = &spAVu
+var BackendAPIResourceConfig_ConflictResolution = &salC0
+var BackendAPIResourceConfig_DefaultAuthType = &sjb9r
+var BackendAPIResourceConfig_Service = &sx9mY
+var BackendAPIResourceConfig_TransformSchema = &sZ3US
+
+var BackendAuthAppleProviderConfig = &s3IIU
+var BackendAuthAppleProviderConfig_ClientId = &sunKX
+var BackendAuthAppleProviderConfig_KeyId = &sMmy6
+var BackendAuthAppleProviderConfig_PrivateKey = &sCrlK
+var BackendAuthAppleProviderConfig_TeamId = &s9zRR
+
+var BackendAuthSocialProviderConfig = &svgZO
+var BackendAuthSocialProviderConfig_ClientId = &sC0P0
+var BackendAuthSocialProviderConfig_ClientSecret = &s4Jkz
+
+var BackendJobRespObj = &sGpkC
+var BackendJobRespObj_AppId = &s27bV
+var BackendJobRespObj_BackendEnvironmentName = &sEPfZ
+var BackendJobRespObj_CreateTime = &si1h7
+var BackendJobRespObj_Error = &sa0PR
+var BackendJobRespObj_JobId = &sKqVH
+var BackendJobRespObj_Operation = &sE33l
+var BackendJobRespObj_Status = &sj9b6
+var BackendJobRespObj_UpdateTime = &sYwla
+
+var BackendStoragePermissions = &sda9N
+var BackendStoragePermissions_Authenticated = &sHtoM
+var BackendStoragePermissions_UnAuthenticated = &sLesk
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+
+var CreateBackendAuthForgotPasswordConfig = &sBLkV
+var CreateBackendAuthForgotPasswordConfig_DeliveryMethod = &svjAX
+var CreateBackendAuthForgotPasswordConfig_EmailSettings = &s6IJo
+var CreateBackendAuthForgotPasswordConfig_SmsSettings = &sBz9A
+
+var CreateBackendAuthIdentityPoolConfig = &ssa4n
+var CreateBackendAuthIdentityPoolConfig_IdentityPoolName = &s6DGF
+var CreateBackendAuthIdentityPoolConfig_UnauthenticatedLogin = &slhq7
+
+var CreateBackendAuthMFAConfig = &s0uAm
+var CreateBackendAuthMFAConfig_MFAMode = &sbIbn
+var CreateBackendAuthMFAConfig_Settings = &sYuEa
+
+var CreateBackendAuthOAuthConfig = &sdS3S
+var CreateBackendAuthOAuthConfig_DomainPrefix = &sYx72
+var CreateBackendAuthOAuthConfig_OAuthGrantType = &sdXqg
+var CreateBackendAuthOAuthConfig_OAuthScopes = &s6L4D
+var CreateBackendAuthOAuthConfig_RedirectSignInURIs = &s3aBe
+var CreateBackendAuthOAuthConfig_RedirectSignOutURIs = &sUaLj
+var CreateBackendAuthOAuthConfig_SocialProviderSettings = &scUcV
+
+var CreateBackendAuthPasswordPolicyConfig = &sNClt
+var CreateBackendAuthPasswordPolicyConfig_AdditionalConstraints = &sEpsP
+var CreateBackendAuthPasswordPolicyConfig_MinimumLength = &sQt55
+
+var CreateBackendAuthResourceConfig = &sOh2D
+var CreateBackendAuthResourceConfig_AuthResources = &sp0sT
+var CreateBackendAuthResourceConfig_IdentityPoolConfigs = &smxM6
+var CreateBackendAuthResourceConfig_Service = &slCvu
+var CreateBackendAuthResourceConfig_UserPoolConfigs = &scXuC
+
+var CreateBackendAuthUserPoolConfig = &sqX8e
+var CreateBackendAuthUserPoolConfig_ForgotPassword = &s6Wn3
+var CreateBackendAuthUserPoolConfig_Mfa = &s6KTv
+var CreateBackendAuthUserPoolConfig_OAuth = &svUxP
+var CreateBackendAuthUserPoolConfig_PasswordPolicy = &sK2KW
+var CreateBackendAuthUserPoolConfig_RequiredSignUpAttributes = &s5Sy1
+var CreateBackendAuthUserPoolConfig_SignInMethod = &s9UGa
+var CreateBackendAuthUserPoolConfig_UserPoolName = &sdypr
+var CreateBackendAuthUserPoolConfig_VerificationMessage = &svwqc
+
+var CreateBackendAuthVerificationMessageConfig = &sjSyt
+var CreateBackendAuthVerificationMessageConfig_DeliveryMethod = &spu7y
+var CreateBackendAuthVerificationMessageConfig_EmailSettings = &sh4Vc
+var CreateBackendAuthVerificationMessageConfig_SmsSettings = &sBtUk
+
+var CreateBackendStorageResourceConfig = &sBzXU
+var CreateBackendStorageResourceConfig_BucketName = &ssBVF
+var CreateBackendStorageResourceConfig_Permissions = &skLof
+var CreateBackendStorageResourceConfig_ServiceName = &swXbt
+
+var DeliveryMethod = &sZkuf
+var DeliveryMethod_EMAIL = &sHw7G
+var DeliveryMethod_SMS = &sAul0
+
+var EmailSettings = &swUwc
+var EmailSettings_EmailMessage = &sSleP
+var EmailSettings_EmailSubject = &sqSwD
+
+var GatewayTimeoutException = &sdLQf
+var GatewayTimeoutException_Message = &sKnrN
+
+var GetBackendStorageResourceConfig = &shxOq
+var GetBackendStorageResourceConfig_BucketName = &sWmju
+var GetBackendStorageResourceConfig_Imported = &sekBK
+var GetBackendStorageResourceConfig_Permissions = &sLmty
+var GetBackendStorageResourceConfig_ServiceName = &sHxLx
+
+var _ListOf__string = &sEl14
+var _ListOf__string_member = &sEXPU
+
+var _ListOfAdditionalConstraintsElement = &smhhL
+var _ListOfAdditionalConstraintsElement_member = &s4GIc
+
+var _ListOfAuthenticatedElement = &sYMXt
+var _ListOfAuthenticatedElement_member = &ssKYc
+
+var _ListOfBackendAPIAuthType = &sbiuI
+var _ListOfBackendAPIAuthType_member = &sIZuD
+
+var _ListOfBackendJobRespObj = &sMQCS
+var _ListOfBackendJobRespObj_member = &suf2N
+
+var _ListOfMfaTypesElement = &sphgV
+var _ListOfMfaTypesElement_member = &sP8c6
+
+var _ListOfOAuthScopesElement = &sCncN
+var _ListOfOAuthScopesElement_member = &ssGxe
+
+var _ListOfRequiredSignUpAttributesElement = &sM2Bp
+var _ListOfRequiredSignUpAttributesElement_member = &sM7DU
+
+var _ListOfS3BucketInfo = &s4bVR
+var _ListOfS3BucketInfo_member = &syn8e
+
+var _ListOfUnAuthenticatedElement = &sJKKC
+var _ListOfUnAuthenticatedElement_member = &sGtFM
+
+var LoginAuthConfigReqObj = &sIL51
+var LoginAuthConfigReqObj_AwsCognitoIdentityPoolId = &s5qLo
+var LoginAuthConfigReqObj_AwsCognitoRegion = &sY4X2
+var LoginAuthConfigReqObj_AwsUserPoolsId = &su4F8
+var LoginAuthConfigReqObj_AwsUserPoolsWebClientId = &sc1bG
+
+var MFAMode = &sYhbi
+var MFAMode_ON = &sgyAl
+var MFAMode_OFF = &s1REc
+var MFAMode_OPTIONAL = &sHITb
+
+var MfaTypesElement = &shzpX
+var MfaTypesElement_SMS = &sEY2T
+var MfaTypesElement_TOTP = &slQze
+
+var Mode = &sHzPI
+var Mode_API_KEY = &seIWs
+var Mode_AWS_IAM = &swEXS
+var Mode_AMAZON_COGNITO_USER_POOLS = &sEAn2
+var Mode_OPENID_CONNECT = &sX8gd
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+var NotFoundException_ResourceType = &sJNVh
+
+var OAuthGrantType = &sMsUq
+var OAuthGrantType_CODE = &sEfe7
+var OAuthGrantType_IMPLICIT = &s0txo
+
+var OAuthScopesElement = &sF1d7
+var OAuthScopesElement_PHONE = &sCGDm
+var OAuthScopesElement_EMAIL = &s5lbF
+var OAuthScopesElement_OPENID = &sdzJB
+var OAuthScopesElement_PROFILE = &smOKY
+var OAuthScopesElement_AWS_COGNITO_SIGNIN_USER_ADMIN = &s3sHk
+
+var RequiredSignUpAttributesElement = &sf4oq
+var RequiredSignUpAttributesElement_ADDRESS = &suu4N
+var RequiredSignUpAttributesElement_BIRTHDATE = &sqNaL
+var RequiredSignUpAttributesElement_EMAIL = &sClrw
+var RequiredSignUpAttributesElement_FAMILY_NAME = &sChcj
+var RequiredSignUpAttributesElement_GENDER = &sY9vn
+var RequiredSignUpAttributesElement_GIVEN_NAME = &sVtB7
+var RequiredSignUpAttributesElement_LOCALE = &sei2U
+var RequiredSignUpAttributesElement_MIDDLE_NAME = &s2A8m
+var RequiredSignUpAttributesElement_NAME = &s9lE4
+var RequiredSignUpAttributesElement_NICKNAME = &sh4Wr
+var RequiredSignUpAttributesElement_PHONE_NUMBER = &sV3Js
+var RequiredSignUpAttributesElement_PICTURE = &sLurr
+var RequiredSignUpAttributesElement_PREFERRED_USERNAME = &s3Vc1
+var RequiredSignUpAttributesElement_PROFILE = &sa2a8
+var RequiredSignUpAttributesElement_UPDATED_AT = &sh0YS
+var RequiredSignUpAttributesElement_WEBSITE = &suDKF
+var RequiredSignUpAttributesElement_ZONE_INFO = &sQmKB
+
+var ResolutionStrategy = &sktMq
+var ResolutionStrategy_OPTIMISTIC_CONCURRENCY = &ssVxw
+var ResolutionStrategy_LAMBDA = &s7VTk
+var ResolutionStrategy_AUTOMERGE = &sNdCW
+var ResolutionStrategy_NONE = &s07Wy
+
+var ResourceConfig = &sk3kt
+
+var S3BucketInfo = &sLOAc
+var S3BucketInfo_CreationDate = &syIQH
+var S3BucketInfo_Name = &sBAjj
+
+var Service = &siqQT
+var Service_COGNITO = &s52S9
+
+var ServiceName = &sjTkv
+var ServiceName_S3 = &sKKbh
+
+var Settings = &s6Xw3
+var Settings_MfaTypes = &svOHk
+var Settings_SmsMessage = &sd2gK
+
+var SignInMethod = &sRR0Y
+var SignInMethod_EMAIL = &spKSU
+var SignInMethod_EMAIL_AND_PHONE_NUMBER = &sH8xh
+var SignInMethod_PHONE_NUMBER = &stZBi
+var SignInMethod_USERNAME = &sKpe1
+
+var SmsSettings = &suC4H
+var SmsSettings_SmsMessage = &s9Sy0
+
+var SocialProviderSettings = &syaq1
+var SocialProviderSettings_Facebook = &shYzU
+var SocialProviderSettings_Google = &sPNud
+var SocialProviderSettings_LoginWithAmazon = &sCAqg
+var SocialProviderSettings_SignInWithApple = &srKdD
+
+var Status = &sc8Ol
+var Status_LATEST = &saC1U
+var Status_STALE = &sMGFb
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_LimitType = &slThh
+var TooManyRequestsException_Message = &suCcj
+
+var UnAuthenticatedElement = &sd7bT
+var UnAuthenticatedElement_READ = &s93lq
+var UnAuthenticatedElement_CREATE_AND_UPDATE = &srEvK
+var UnAuthenticatedElement_DELETE = &sPSit
+
+var UpdateBackendAuthForgotPasswordConfig = &sHdd0
+var UpdateBackendAuthForgotPasswordConfig_DeliveryMethod = &sXw6U
+var UpdateBackendAuthForgotPasswordConfig_EmailSettings = &sTL3n
+var UpdateBackendAuthForgotPasswordConfig_SmsSettings = &s84CI
+
+var UpdateBackendAuthIdentityPoolConfig = &sb3DU
+var UpdateBackendAuthIdentityPoolConfig_UnauthenticatedLogin = &sPhdt
+
+var UpdateBackendAuthMFAConfig = &sNkrQ
+var UpdateBackendAuthMFAConfig_MFAMode = &s0jhG
+var UpdateBackendAuthMFAConfig_Settings = &sALnS
+
+var UpdateBackendAuthOAuthConfig = &sYnWn
+var UpdateBackendAuthOAuthConfig_DomainPrefix = &sGrVs
+var UpdateBackendAuthOAuthConfig_OAuthGrantType = &sHq25
+var UpdateBackendAuthOAuthConfig_OAuthScopes = &sWuuR
+var UpdateBackendAuthOAuthConfig_RedirectSignInURIs = &sJyIt
+var UpdateBackendAuthOAuthConfig_RedirectSignOutURIs = &sgCEx
+var UpdateBackendAuthOAuthConfig_SocialProviderSettings = &sA12O
+
+var UpdateBackendAuthPasswordPolicyConfig = &sOTtg
+var UpdateBackendAuthPasswordPolicyConfig_AdditionalConstraints = &s5dOV
+var UpdateBackendAuthPasswordPolicyConfig_MinimumLength = &se4y8
+
+var UpdateBackendAuthResourceConfig = &sL7cg
+var UpdateBackendAuthResourceConfig_AuthResources = &sAZWI
+var UpdateBackendAuthResourceConfig_IdentityPoolConfigs = &s3qzd
+var UpdateBackendAuthResourceConfig_Service = &sOyjj
+var UpdateBackendAuthResourceConfig_UserPoolConfigs = &sjxA4
+
+var UpdateBackendAuthUserPoolConfig = &s9XkY
+var UpdateBackendAuthUserPoolConfig_ForgotPassword = &snABC
+var UpdateBackendAuthUserPoolConfig_Mfa = &s6Lqo
+var UpdateBackendAuthUserPoolConfig_OAuth = &s6ipv
+var UpdateBackendAuthUserPoolConfig_PasswordPolicy = &ssA0x
+var UpdateBackendAuthUserPoolConfig_VerificationMessage = &syHNV
+
+var UpdateBackendAuthVerificationMessageConfig = &s3ZsC
+var UpdateBackendAuthVerificationMessageConfig_DeliveryMethod = &s5M94
+var UpdateBackendAuthVerificationMessageConfig_EmailSettings = &skCBz
+var UpdateBackendAuthVerificationMessageConfig_SmsSettings = &sT6Vp
+
+var UpdateBackendStorageResourceConfig = &ssiQg
+var UpdateBackendStorageResourceConfig_Permissions = &skYlo
+var UpdateBackendStorageResourceConfig_ServiceName = &sdPoe
+
+var CloneBackendRequest = &souii
+var CloneBackendRequest_AppId = &sPDyh
+var CloneBackendRequest_BackendEnvironmentName = &skRmQ
+var CloneBackendRequest_TargetEnvironmentName = &sdcLj
+
+var CloneBackendResponse = &syavp
+var CloneBackendResponse_AppId = &soaYI
+var CloneBackendResponse_BackendEnvironmentName = &sYcSW
+var CloneBackendResponse_Error = &stnkD
+var CloneBackendResponse_JobId = &sDgjM
+var CloneBackendResponse_Operation = &sPfws
+var CloneBackendResponse_Status = &sPeqf
+
+var CreateBackendAPIRequest = &siZj3
+var CreateBackendAPIRequest_AppId = &sZdjU
+var CreateBackendAPIRequest_BackendEnvironmentName = &sNQiy
+var CreateBackendAPIRequest_ResourceConfig = &sEMiR
+var CreateBackendAPIRequest_ResourceName = &saKfG
+
+var CreateBackendAPIResponse = &sfzik
+var CreateBackendAPIResponse_AppId = &soSmw
+var CreateBackendAPIResponse_BackendEnvironmentName = &stTxb
+var CreateBackendAPIResponse_Error = &sBXZx
+var CreateBackendAPIResponse_JobId = &sLlf0
+var CreateBackendAPIResponse_Operation = &sgM6f
+var CreateBackendAPIResponse_Status = &sOGVI
+
+var CreateBackendAuthRequest = &sA1Or
+var CreateBackendAuthRequest_AppId = &sE52U
+var CreateBackendAuthRequest_BackendEnvironmentName = &s4yK3
+var CreateBackendAuthRequest_ResourceConfig = &sXPgF
+var CreateBackendAuthRequest_ResourceName = &sZEfj
+
+var CreateBackendAuthResponse = &saFr8
+var CreateBackendAuthResponse_AppId = &sztx6
+var CreateBackendAuthResponse_BackendEnvironmentName = &seZlo
+var CreateBackendAuthResponse_Error = &sMIAT
+var CreateBackendAuthResponse_JobId = &svNmY
+var CreateBackendAuthResponse_Operation = &sNMyK
+var CreateBackendAuthResponse_Status = &snub5
+
+var CreateBackendConfigRequest = &si0Ac
+var CreateBackendConfigRequest_AppId = &s8vJo
+var CreateBackendConfigRequest_BackendManagerAppId = &sT3Ut
+
+var CreateBackendConfigResponse = &sdTpL
+var CreateBackendConfigResponse_AppId = &sonsT
+var CreateBackendConfigResponse_BackendEnvironmentName = &srZdG
+var CreateBackendConfigResponse_JobId = &sztCi
+var CreateBackendConfigResponse_Status = &si6Ch
+
+var CreateBackendRequest = &suItn
+var CreateBackendRequest_AppId = &smvx0
+var CreateBackendRequest_AppName = &suKre
+var CreateBackendRequest_BackendEnvironmentName = &srUX9
+var CreateBackendRequest_ResourceConfig = &sxtAl
+var CreateBackendRequest_ResourceName = &s846M
+
+var CreateBackendResponse = &sjWsM
+var CreateBackendResponse_AppId = &sD3fW
+var CreateBackendResponse_BackendEnvironmentName = &skAM0
+var CreateBackendResponse_Error = &s7EaQ
+var CreateBackendResponse_JobId = &sYgNO
+var CreateBackendResponse_Operation = &shefS
+var CreateBackendResponse_Status = &sg6hm
+
+var CreateBackendStorageRequest = &sP7MR
+var CreateBackendStorageRequest_AppId = &sjFm0
+var CreateBackendStorageRequest_BackendEnvironmentName = &sb9Ho
+var CreateBackendStorageRequest_ResourceConfig = &sW6yh
+var CreateBackendStorageRequest_ResourceName = &sShUr
+
+var CreateBackendStorageResponse = &spccf
+var CreateBackendStorageResponse_AppId = &ssY0C
+var CreateBackendStorageResponse_BackendEnvironmentName = &sEzel
+var CreateBackendStorageResponse_JobId = &sCsDf
+var CreateBackendStorageResponse_Status = &sAqCP
+
+var CreateTokenRequest = &s68er
+var CreateTokenRequest_AppId = &spvPs
+
+var CreateTokenResponse = &sdJdR
+var CreateTokenResponse_AppId = &sLHbs
+var CreateTokenResponse_ChallengeCode = &ssZUZ
+var CreateTokenResponse_SessionId = &sb9IA
+var CreateTokenResponse_Ttl = &s8IUE
+
+var DeleteBackendAPIRequest = &sSAzq
+var DeleteBackendAPIRequest_AppId = &stsYG
+var DeleteBackendAPIRequest_BackendEnvironmentName = &sPwbn
+var DeleteBackendAPIRequest_ResourceConfig = &sCdat
+var DeleteBackendAPIRequest_ResourceName = &sFhjd
+
+var DeleteBackendAPIResponse = &sOukI
+var DeleteBackendAPIResponse_AppId = &sI9Ca
+var DeleteBackendAPIResponse_BackendEnvironmentName = &snxE0
+var DeleteBackendAPIResponse_Error = &s8Ix0
+var DeleteBackendAPIResponse_JobId = &skm2H
+var DeleteBackendAPIResponse_Operation = &sLupZ
+var DeleteBackendAPIResponse_Status = &s0MVF
+
+var DeleteBackendAuthRequest = &stY5x
+var DeleteBackendAuthRequest_AppId = &sqqYd
+var DeleteBackendAuthRequest_BackendEnvironmentName = &sRpxs
+var DeleteBackendAuthRequest_ResourceName = &sIGMk
+
+var DeleteBackendAuthResponse = &s2xKn
+var DeleteBackendAuthResponse_AppId = &so6vO
+var DeleteBackendAuthResponse_BackendEnvironmentName = &sNVco
+var DeleteBackendAuthResponse_Error = &sfbUI
+var DeleteBackendAuthResponse_JobId = &s2Bpy
+var DeleteBackendAuthResponse_Operation = &sMubb
+var DeleteBackendAuthResponse_Status = &szkaK
+
+var DeleteBackendRequest = &sDxAC
+var DeleteBackendRequest_AppId = &sjex6
+var DeleteBackendRequest_BackendEnvironmentName = &sIHP3
+
+var DeleteBackendResponse = &syoXM
+var DeleteBackendResponse_AppId = &sdfUQ
+var DeleteBackendResponse_BackendEnvironmentName = &sDSpY
+var DeleteBackendResponse_Error = &s70uy
+var DeleteBackendResponse_JobId = &sFRRL
+var DeleteBackendResponse_Operation = &se4Xm
+var DeleteBackendResponse_Status = &sADnC
+
+var DeleteBackendStorageRequest = &sCo3j
+var DeleteBackendStorageRequest_AppId = &sywKT
+var DeleteBackendStorageRequest_BackendEnvironmentName = &scQQk
+var DeleteBackendStorageRequest_ResourceName = &s0LD0
+var DeleteBackendStorageRequest_ServiceName = &sCBhT
+
+var DeleteBackendStorageResponse = &sXVrA
+var DeleteBackendStorageResponse_AppId = &sxS5O
+var DeleteBackendStorageResponse_BackendEnvironmentName = &s7JwM
+var DeleteBackendStorageResponse_JobId = &sD19W
+var DeleteBackendStorageResponse_Status = &swB2p
+
+var DeleteTokenRequest = &sgqeM
+var DeleteTokenRequest_AppId = &snmYT
+var DeleteTokenRequest_SessionId = &sXsF1
+
+var DeleteTokenResponse = &sg7NW
+var DeleteTokenResponse_IsSuccess = &st9CT
+
+var GenerateBackendAPIModelsRequest = &srWjC
+var GenerateBackendAPIModelsRequest_AppId = &s8CIV
+var GenerateBackendAPIModelsRequest_BackendEnvironmentName = &srdPi
+var GenerateBackendAPIModelsRequest_ResourceName = &saiJL
+
+var GenerateBackendAPIModelsResponse = &sFgaL
+var GenerateBackendAPIModelsResponse_AppId = &safGY
+var GenerateBackendAPIModelsResponse_BackendEnvironmentName = &sBjUf
+var GenerateBackendAPIModelsResponse_Error = &s5RUP
+var GenerateBackendAPIModelsResponse_JobId = &sP3dj
+var GenerateBackendAPIModelsResponse_Operation = &s69f9
+var GenerateBackendAPIModelsResponse_Status = &sitKS
+
+var GetBackendAPIRequest = &sq5ct
+var GetBackendAPIRequest_AppId = &s4mA5
+var GetBackendAPIRequest_BackendEnvironmentName = &spWaT
+var GetBackendAPIRequest_ResourceConfig = &sO3yx
+var GetBackendAPIRequest_ResourceName = &s15HL
+
+var GetBackendAPIModelsRequest = &skVAc
+var GetBackendAPIModelsRequest_AppId = &s2dqu
+var GetBackendAPIModelsRequest_BackendEnvironmentName = &s3oVm
+var GetBackendAPIModelsRequest_ResourceName = &sloBK
+
+var GetBackendAPIModelsResponse = &syteK
+var GetBackendAPIModelsResponse_Models = &sDxoP
+var GetBackendAPIModelsResponse_Status = &sp7rG
+var GetBackendAPIModelsResponse_ModelIntrospectionSchema = &scnu8
+
+var GetBackendAPIResponse = &s0a8t
+var GetBackendAPIResponse_AppId = &sdWX3
+var GetBackendAPIResponse_BackendEnvironmentName = &sKfGJ
+var GetBackendAPIResponse_Error = &s3uXk
+var GetBackendAPIResponse_ResourceConfig = &sHaTc
+var GetBackendAPIResponse_ResourceName = &sOWkE
+
+var GetBackendAuthRequest = &sLImE
+var GetBackendAuthRequest_AppId = &sYPdX
+var GetBackendAuthRequest_BackendEnvironmentName = &spw4b
+var GetBackendAuthRequest_ResourceName = &sxVUr
+
+var GetBackendAuthResponse = &suVfr
+var GetBackendAuthResponse_AppId = &sU1mc
+var GetBackendAuthResponse_BackendEnvironmentName = &sxpmO
+var GetBackendAuthResponse_Error = &s8XJ7
+var GetBackendAuthResponse_ResourceConfig = &soPhs
+var GetBackendAuthResponse_ResourceName = &sG4ic
+
+var GetBackendRequest = &stlTy
+var GetBackendRequest_AppId = &skgXW
+var GetBackendRequest_BackendEnvironmentName = &sQDUe
+
+var GetBackendJobRequest = &sV0EA
+var GetBackendJobRequest_AppId = &sL9nX
+var GetBackendJobRequest_BackendEnvironmentName = &spQxO
+var GetBackendJobRequest_JobId = &sEOja
+
+var GetBackendJobResponse = &sgAzD
+var GetBackendJobResponse_AppId = &sMQqT
+var GetBackendJobResponse_BackendEnvironmentName = &sezhv
+var GetBackendJobResponse_CreateTime = &ske6T
+var GetBackendJobResponse_Error = &ssKyd
+var GetBackendJobResponse_JobId = &sO8v4
+var GetBackendJobResponse_Operation = &sGHEf
+var GetBackendJobResponse_Status = &sAaVY
+var GetBackendJobResponse_UpdateTime = &szgOL
+
+var GetBackendResponse = &slcUL
+var GetBackendResponse_AmplifyFeatureFlags = &sUGXK
+var GetBackendResponse_AmplifyMetaConfig = &sWUeM
+var GetBackendResponse_AppId = &sQM9i
+var GetBackendResponse_AppName = &sQOao
+var GetBackendResponse_BackendEnvironmentList = &s7a9M
+var GetBackendResponse_BackendEnvironmentName = &sbJuk
+var GetBackendResponse_Error = &sZxsI
+
+var GetBackendStorageRequest = &sMgZ8
+var GetBackendStorageRequest_AppId = &sg5LL
+var GetBackendStorageRequest_BackendEnvironmentName = &smuLc
+var GetBackendStorageRequest_ResourceName = &skTxo
+
+var GetBackendStorageResponse = &sA3Ho
+var GetBackendStorageResponse_AppId = &swMYw
+var GetBackendStorageResponse_BackendEnvironmentName = &sDvcf
+var GetBackendStorageResponse_ResourceConfig = &s8PzO
+var GetBackendStorageResponse_ResourceName = &sNrAL
+
+var GetTokenRequest = &sTorZ
+var GetTokenRequest_AppId = &sFpLj
+var GetTokenRequest_SessionId = &sL0fk
+
+var GetTokenResponse = &sLTOr
+var GetTokenResponse_AppId = &szaDU
+var GetTokenResponse_ChallengeCode = &sysji
+var GetTokenResponse_SessionId = &sneHE
+var GetTokenResponse_Ttl = &sUAjL
+
+var ImportBackendAuthRequest = &sD2pK
+var ImportBackendAuthRequest_AppId = &sTRkt
+var ImportBackendAuthRequest_BackendEnvironmentName = &sN8PT
+var ImportBackendAuthRequest_IdentityPoolId = &syA74
+var ImportBackendAuthRequest_NativeClientId = &sBQtX
+var ImportBackendAuthRequest_UserPoolId = &snO1q
+var ImportBackendAuthRequest_WebClientId = &svOoI
+
+var ImportBackendAuthResponse = &sbP6j
+var ImportBackendAuthResponse_AppId = &s8c46
+var ImportBackendAuthResponse_BackendEnvironmentName = &sltrI
+var ImportBackendAuthResponse_Error = &sRRI6
+var ImportBackendAuthResponse_JobId = &sxFZW
+var ImportBackendAuthResponse_Operation = &stjBD
+var ImportBackendAuthResponse_Status = &stTQF
+
+var ImportBackendStorageRequest = &sTReX
+var ImportBackendStorageRequest_AppId = &s9O30
+var ImportBackendStorageRequest_BackendEnvironmentName = &srYv7
+var ImportBackendStorageRequest_BucketName = &sOqlI
+var ImportBackendStorageRequest_ServiceName = &sIXnX
+
+var ImportBackendStorageResponse = &sv68p
+var ImportBackendStorageResponse_AppId = &s8oa5
+var ImportBackendStorageResponse_BackendEnvironmentName = &suq1M
+var ImportBackendStorageResponse_JobId = &sLo1x
+var ImportBackendStorageResponse_Status = &sQUz1
+
+var ListBackendJobsRequest = &s2bxP
+var ListBackendJobsRequest_AppId = &sorzc
+var ListBackendJobsRequest_BackendEnvironmentName = &s6gAO
+var ListBackendJobsRequest_JobId = &svqf5
+var ListBackendJobsRequest_MaxResults = &s0p5M
+var ListBackendJobsRequest_NextToken = &sMowu
+var ListBackendJobsRequest_Operation = &sfDbx
+var ListBackendJobsRequest_Status = &sUOAw
+
+var ListBackendJobsResponse = &sGkUf
+var ListBackendJobsResponse_Jobs = &sNxFR
+var ListBackendJobsResponse_NextToken = &salOp
+
+var ListS3BucketsRequest = &sdkZN
+var ListS3BucketsRequest_NextToken = &sHndw
+
+var ListS3BucketsResponse = &sddDq
+var ListS3BucketsResponse_Buckets = &s9F7F
+var ListS3BucketsResponse_NextToken = &sTlny
+
+var RemoveAllBackendsRequest = &sXTP3
+var RemoveAllBackendsRequest_AppId = &sh9N2
+var RemoveAllBackendsRequest_CleanAmplifyApp = &sLbyj
+
+var RemoveAllBackendsResponse = &sUdcs
+var RemoveAllBackendsResponse_AppId = &sXsCp
+var RemoveAllBackendsResponse_Error = &se2eI
+var RemoveAllBackendsResponse_JobId = &s7MlQ
+var RemoveAllBackendsResponse_Operation = &sUqLF
+var RemoveAllBackendsResponse_Status = &saLkV
+
+var RemoveBackendConfigRequest = &sjmkF
+var RemoveBackendConfigRequest_AppId = &sWMbu
+
+var RemoveBackendConfigResponse = &suIs7
+var RemoveBackendConfigResponse_Error = &smZsu
+
+var UpdateBackendAPIRequest = &stnSp
+var UpdateBackendAPIRequest_AppId = &sLAK4
+var UpdateBackendAPIRequest_BackendEnvironmentName = &sLu9K
+var UpdateBackendAPIRequest_ResourceConfig = &sad4r
+var UpdateBackendAPIRequest_ResourceName = &sMdJk
+
+var UpdateBackendAPIResponse = &sjE88
+var UpdateBackendAPIResponse_AppId = &sznYK
+var UpdateBackendAPIResponse_BackendEnvironmentName = &sJaO7
+var UpdateBackendAPIResponse_Error = &sQAOo
+var UpdateBackendAPIResponse_JobId = &sLioL
+var UpdateBackendAPIResponse_Operation = &scdHL
+var UpdateBackendAPIResponse_Status = &sa1Oi
+
+var UpdateBackendAuthRequest = &sHGXo
+var UpdateBackendAuthRequest_AppId = &sD0ZA
+var UpdateBackendAuthRequest_BackendEnvironmentName = &sO70D
+var UpdateBackendAuthRequest_ResourceConfig = &sOmD9
+var UpdateBackendAuthRequest_ResourceName = &sE5IK
+
+var UpdateBackendAuthResponse = &sk6WV
+var UpdateBackendAuthResponse_AppId = &sC5e3
+var UpdateBackendAuthResponse_BackendEnvironmentName = &sUwyH
+var UpdateBackendAuthResponse_Error = &smvBr
+var UpdateBackendAuthResponse_JobId = &sCj23
+var UpdateBackendAuthResponse_Operation = &smS9v
+var UpdateBackendAuthResponse_Status = &snE5N
+
+var UpdateBackendConfigRequest = &sPT60
+var UpdateBackendConfigRequest_AppId = &sZ6OE
+var UpdateBackendConfigRequest_LoginAuthConfig = &sb3VK
+
+var UpdateBackendConfigResponse = &sKRXI
+var UpdateBackendConfigResponse_AppId = &sOHQ6
+var UpdateBackendConfigResponse_BackendManagerAppId = &sgeN7
+var UpdateBackendConfigResponse_Error = &safpE
+var UpdateBackendConfigResponse_LoginAuthConfig = &sLaP7
+
+var UpdateBackendJobRequest = &sTqjK
+var UpdateBackendJobRequest_AppId = &sScpE
+var UpdateBackendJobRequest_BackendEnvironmentName = &soi9f
+var UpdateBackendJobRequest_JobId = &sAg0c
+var UpdateBackendJobRequest_Operation = &s4JP5
+var UpdateBackendJobRequest_Status = &s1uh9
+
+var UpdateBackendJobResponse = &sP4do
+var UpdateBackendJobResponse_AppId = &semSb
+var UpdateBackendJobResponse_BackendEnvironmentName = &sifbi
+var UpdateBackendJobResponse_CreateTime = &sjhvZ
+var UpdateBackendJobResponse_Error = &sFwsr
+var UpdateBackendJobResponse_JobId = &sIm9p
+var UpdateBackendJobResponse_Operation = &sUvp7
+var UpdateBackendJobResponse_Status = &smEpE
+var UpdateBackendJobResponse_UpdateTime = &saKmr
+
+var UpdateBackendStorageRequest = &sdPeH
+var UpdateBackendStorageRequest_AppId = &sybPr
+var UpdateBackendStorageRequest_BackendEnvironmentName = &sOAnM
+var UpdateBackendStorageRequest_ResourceConfig = &sb0CP
+var UpdateBackendStorageRequest_ResourceName = &sh6IX
+
+var UpdateBackendStorageResponse = &sQ8XG
+var UpdateBackendStorageResponse_AppId = &sUUVC
+var UpdateBackendStorageResponse_BackendEnvironmentName = &sMiro
+var UpdateBackendStorageResponse_JobId = &sEu4i
+var UpdateBackendStorageResponse_Status = &snQEN
+
+var AmplifyBackend = &smithy.ServiceSchema{Schema: &si3aW, Version: "2020-08-11"}

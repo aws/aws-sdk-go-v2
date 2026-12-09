@@ -7,1373 +7,1194 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchAddChannelRoleToAccessors                               smithy.SchemaExtensions
-	eBatchAddRole                                                 smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessors                          smithy.SchemaExtensions
-	eBatchRemoveRole                                              smithy.SchemaExtensions
-	eCreateChannel                                                smithy.SchemaExtensions
-	eCreateSpace                                                  smithy.SchemaExtensions
-	eDeleteSpace                                                  smithy.SchemaExtensions
-	eDeregisterAdmin                                              smithy.SchemaExtensions
-	eGetChannel                                                   smithy.SchemaExtensions
-	eGetSpace                                                     smithy.SchemaExtensions
-	eListChannels                                                 smithy.SchemaExtensions
-	eListSpaces                                                   smithy.SchemaExtensions
-	eListTagsForResource                                          smithy.SchemaExtensions
-	eRegisterAdmin                                                smithy.SchemaExtensions
-	eSendInvites                                                  smithy.SchemaExtensions
-	eTagResource                                                  smithy.SchemaExtensions
-	eUntagResource                                                smithy.SchemaExtensions
-	eUpdateChannel                                                smithy.SchemaExtensions
-	eUpdateSpace                                                  smithy.SchemaExtensions
-	e_RepostSpace                                                 smithy.SchemaExtensions
-	eAccessDeniedException                                        smithy.SchemaExtensions
-	eAccessDeniedException_message                                smithy.SchemaExtensions
-	e_AccessorId                                                  smithy.SchemaExtensions
-	e_AccessorIdList                                              smithy.SchemaExtensions
-	e_AccessorIdList_member                                       smithy.SchemaExtensions
-	e_AdminId                                                     smithy.SchemaExtensions
-	e_AllowedDomainsList                                          smithy.SchemaExtensions
-	e_AllowedDomainsList_member                                   smithy.SchemaExtensions
-	e_Arn                                                         smithy.SchemaExtensions
-	eBatchError                                                   smithy.SchemaExtensions
-	eBatchError_accessorId                                        smithy.SchemaExtensions
-	eBatchError_error                                             smithy.SchemaExtensions
-	eBatchError_message                                           smithy.SchemaExtensions
-	e_BatchErrorList                                              smithy.SchemaExtensions
-	e_BatchErrorList_member                                       smithy.SchemaExtensions
-	eChannelData                                                  smithy.SchemaExtensions
-	eChannelData_spaceId                                          smithy.SchemaExtensions
-	eChannelData_channelId                                        smithy.SchemaExtensions
-	eChannelData_channelName                                      smithy.SchemaExtensions
-	eChannelData_channelDescription                               smithy.SchemaExtensions
-	eChannelData_createDateTime                                   smithy.SchemaExtensions
-	eChannelData_deleteDateTime                                   smithy.SchemaExtensions
-	eChannelData_channelStatus                                    smithy.SchemaExtensions
-	eChannelData_userCount                                        smithy.SchemaExtensions
-	eChannelData_groupCount                                       smithy.SchemaExtensions
-	e_ChannelDescription                                          smithy.SchemaExtensions
-	e_ChannelId                                                   smithy.SchemaExtensions
-	e_ChannelName                                                 smithy.SchemaExtensions
-	eChannelRole                                                  smithy.SchemaExtensions
-	eChannelRole_ASKER                                            smithy.SchemaExtensions
-	eChannelRole_EXPERT                                           smithy.SchemaExtensions
-	eChannelRole_MODERATOR                                        smithy.SchemaExtensions
-	eChannelRole_SUPPORTREQUESTOR                                 smithy.SchemaExtensions
-	e_ChannelRoleList                                             smithy.SchemaExtensions
-	e_ChannelRoleList_member                                      smithy.SchemaExtensions
-	e_ChannelRoles                                                smithy.SchemaExtensions
-	e_ChannelRoles_key                                            smithy.SchemaExtensions
-	e_ChannelRoles_value                                          smithy.SchemaExtensions
-	e_ChannelsList                                                smithy.SchemaExtensions
-	e_ChannelsList_member                                         smithy.SchemaExtensions
-	eChannelStatus                                                smithy.SchemaExtensions
-	eChannelStatus_CREATED                                        smithy.SchemaExtensions
-	eChannelStatus_CREATING                                       smithy.SchemaExtensions
-	eChannelStatus_CREATE_FAILED                                  smithy.SchemaExtensions
-	eChannelStatus_DELETED                                        smithy.SchemaExtensions
-	eChannelStatus_DELETING                                       smithy.SchemaExtensions
-	eChannelStatus_DELETE_FAILED                                  smithy.SchemaExtensions
-	e_ClientId                                                    smithy.SchemaExtensions
-	eConfigurationStatus                                          smithy.SchemaExtensions
-	eConfigurationStatus_CONFIGURED                               smithy.SchemaExtensions
-	eConfigurationStatus_UNCONFIGURED                             smithy.SchemaExtensions
-	eConflictException                                            smithy.SchemaExtensions
-	eConflictException_message                                    smithy.SchemaExtensions
-	eConflictException_resourceId                                 smithy.SchemaExtensions
-	eConflictException_resourceType                               smithy.SchemaExtensions
-	e_ContentSize                                                 smithy.SchemaExtensions
-	e_EmailDomain                                                 smithy.SchemaExtensions
-	e_ErrorCode                                                   smithy.SchemaExtensions
-	e_ErrorMessage                                                smithy.SchemaExtensions
-	eFeatureEnableParameter                                       smithy.SchemaExtensions
-	eFeatureEnableParameter_ENABLED                               smithy.SchemaExtensions
-	eFeatureEnableParameter_DISABLED                              smithy.SchemaExtensions
-	eFeatureEnableStatus                                          smithy.SchemaExtensions
-	eFeatureEnableStatus_ENABLED                                  smithy.SchemaExtensions
-	eFeatureEnableStatus_DISABLED                                 smithy.SchemaExtensions
-	eFeatureEnableStatus_NOT_ALLOWED                              smithy.SchemaExtensions
-	e_GroupAdmins                                                 smithy.SchemaExtensions
-	e_GroupAdmins_member                                          smithy.SchemaExtensions
-	e_GroupCount                                                  smithy.SchemaExtensions
-	e_IdentityStoreId                                             smithy.SchemaExtensions
-	eInternalServerException                                      smithy.SchemaExtensions
-	eInternalServerException_message                              smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                    smithy.SchemaExtensions
-	e_InviteBody                                                  smithy.SchemaExtensions
-	e_InviteTitle                                                 smithy.SchemaExtensions
-	e_KMSKey                                                      smithy.SchemaExtensions
-	e_ListChannelsLimit                                           smithy.SchemaExtensions
-	e_ListSpacesLimit                                             smithy.SchemaExtensions
-	e_ProvisioningStatus                                          smithy.SchemaExtensions
-	eResourceNotFoundException                                    smithy.SchemaExtensions
-	eResourceNotFoundException_message                            smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                         smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                       smithy.SchemaExtensions
-	eRole                                                         smithy.SchemaExtensions
-	eRole_EXPERT                                                  smithy.SchemaExtensions
-	eRole_MODERATOR                                               smithy.SchemaExtensions
-	eRole_ADMINISTRATOR                                           smithy.SchemaExtensions
-	eRole_SUPPORTREQUESTOR                                        smithy.SchemaExtensions
-	e_RoleList                                                    smithy.SchemaExtensions
-	e_RoleList_member                                             smithy.SchemaExtensions
-	e_Roles                                                       smithy.SchemaExtensions
-	e_Roles_key                                                   smithy.SchemaExtensions
-	e_Roles_value                                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                      smithy.SchemaExtensions
-	eSpaceData                                                    smithy.SchemaExtensions
-	eSpaceData_spaceId                                            smithy.SchemaExtensions
-	eSpaceData_arn                                                smithy.SchemaExtensions
-	eSpaceData_name                                               smithy.SchemaExtensions
-	eSpaceData_description                                        smithy.SchemaExtensions
-	eSpaceData_status                                             smithy.SchemaExtensions
-	eSpaceData_configurationStatus                                smithy.SchemaExtensions
-	eSpaceData_vanityDomainStatus                                 smithy.SchemaExtensions
-	eSpaceData_vanityDomain                                       smithy.SchemaExtensions
-	eSpaceData_randomDomain                                       smithy.SchemaExtensions
-	eSpaceData_tier                                               smithy.SchemaExtensions
-	eSpaceData_storageLimit                                       smithy.SchemaExtensions
-	eSpaceData_createDateTime                                     smithy.SchemaExtensions
-	eSpaceData_deleteDateTime                                     smithy.SchemaExtensions
-	eSpaceData_userKMSKey                                         smithy.SchemaExtensions
-	eSpaceData_userCount                                          smithy.SchemaExtensions
-	eSpaceData_contentSize                                        smithy.SchemaExtensions
-	eSpaceData_supportedEmailDomains                              smithy.SchemaExtensions
-	e_SpaceDescription                                            smithy.SchemaExtensions
-	e_SpaceId                                                     smithy.SchemaExtensions
-	e_SpaceName                                                   smithy.SchemaExtensions
-	e_SpacesList                                                  smithy.SchemaExtensions
-	e_SpacesList_member                                           smithy.SchemaExtensions
-	e_SpaceSubdomain                                              smithy.SchemaExtensions
-	e_StorageLimit                                                smithy.SchemaExtensions
-	eSupportedEmailDomainsParameters                              smithy.SchemaExtensions
-	eSupportedEmailDomainsParameters_enabled                      smithy.SchemaExtensions
-	eSupportedEmailDomainsParameters_allowedDomains               smithy.SchemaExtensions
-	eSupportedEmailDomainsStatus                                  smithy.SchemaExtensions
-	eSupportedEmailDomainsStatus_enabled                          smithy.SchemaExtensions
-	eSupportedEmailDomainsStatus_allowedDomains                   smithy.SchemaExtensions
-	e_TagKey                                                      smithy.SchemaExtensions
-	e_TagKeyList                                                  smithy.SchemaExtensions
-	e_TagKeyList_member                                           smithy.SchemaExtensions
-	e_Tags                                                        smithy.SchemaExtensions
-	e_Tags_key                                                    smithy.SchemaExtensions
-	e_Tags_value                                                  smithy.SchemaExtensions
-	e_TagValue                                                    smithy.SchemaExtensions
-	eThrottlingException                                          smithy.SchemaExtensions
-	eThrottlingException_message                                  smithy.SchemaExtensions
-	eThrottlingException_serviceCode                              smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                        smithy.SchemaExtensions
-	eTierLevel                                                    smithy.SchemaExtensions
-	eTierLevel_BASIC                                              smithy.SchemaExtensions
-	eTierLevel_STANDARD                                           smithy.SchemaExtensions
-	e_Url                                                         smithy.SchemaExtensions
-	e_UserAdmins                                                  smithy.SchemaExtensions
-	e_UserAdmins_member                                           smithy.SchemaExtensions
-	e_UserCount                                                   smithy.SchemaExtensions
-	eValidationException                                          smithy.SchemaExtensions
-	eValidationException_message                                  smithy.SchemaExtensions
-	eValidationException_reason                                   smithy.SchemaExtensions
-	eValidationException_fieldList                                smithy.SchemaExtensions
-	eValidationExceptionField                                     smithy.SchemaExtensions
-	eValidationExceptionField_name                                smithy.SchemaExtensions
-	eValidationExceptionField_message                             smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                         smithy.SchemaExtensions
-	eValidationExceptionReason                                    smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                  smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                       smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED            smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                              smithy.SchemaExtensions
-	eVanityDomainStatus                                           smithy.SchemaExtensions
-	eVanityDomainStatus_PENDING                                   smithy.SchemaExtensions
-	eVanityDomainStatus_APPROVED                                  smithy.SchemaExtensions
-	eVanityDomainStatus_UNAPPROVED                                smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsInput                          smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsInput_spaceId                  smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsInput_channelId                smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsInput_accessorIds              smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsInput_channelRole              smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsOutput                         smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsOutput_addedAccessorIds        smithy.SchemaExtensions
-	eBatchAddChannelRoleToAccessorsOutput_errors                  smithy.SchemaExtensions
-	eBatchAddRoleInput                                            smithy.SchemaExtensions
-	eBatchAddRoleInput_spaceId                                    smithy.SchemaExtensions
-	eBatchAddRoleInput_accessorIds                                smithy.SchemaExtensions
-	eBatchAddRoleInput_role                                       smithy.SchemaExtensions
-	eBatchAddRoleOutput                                           smithy.SchemaExtensions
-	eBatchAddRoleOutput_addedAccessorIds                          smithy.SchemaExtensions
-	eBatchAddRoleOutput_errors                                    smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsInput                     smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsInput_spaceId             smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsInput_channelId           smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsInput_accessorIds         smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsInput_channelRole         smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsOutput                    smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds smithy.SchemaExtensions
-	eBatchRemoveChannelRoleFromAccessorsOutput_errors             smithy.SchemaExtensions
-	eBatchRemoveRoleInput                                         smithy.SchemaExtensions
-	eBatchRemoveRoleInput_spaceId                                 smithy.SchemaExtensions
-	eBatchRemoveRoleInput_accessorIds                             smithy.SchemaExtensions
-	eBatchRemoveRoleInput_role                                    smithy.SchemaExtensions
-	eBatchRemoveRoleOutput                                        smithy.SchemaExtensions
-	eBatchRemoveRoleOutput_removedAccessorIds                     smithy.SchemaExtensions
-	eBatchRemoveRoleOutput_errors                                 smithy.SchemaExtensions
-	eCreateChannelInput                                           smithy.SchemaExtensions
-	eCreateChannelInput_spaceId                                   smithy.SchemaExtensions
-	eCreateChannelInput_channelName                               smithy.SchemaExtensions
-	eCreateChannelInput_channelDescription                        smithy.SchemaExtensions
-	eCreateChannelOutput                                          smithy.SchemaExtensions
-	eCreateChannelOutput_channelId                                smithy.SchemaExtensions
-	eCreateSpaceInput                                             smithy.SchemaExtensions
-	eCreateSpaceInput_name                                        smithy.SchemaExtensions
-	eCreateSpaceInput_subdomain                                   smithy.SchemaExtensions
-	eCreateSpaceInput_tier                                        smithy.SchemaExtensions
-	eCreateSpaceInput_description                                 smithy.SchemaExtensions
-	eCreateSpaceInput_userKMSKey                                  smithy.SchemaExtensions
-	eCreateSpaceInput_tags                                        smithy.SchemaExtensions
-	eCreateSpaceInput_roleArn                                     smithy.SchemaExtensions
-	eCreateSpaceInput_supportedEmailDomains                       smithy.SchemaExtensions
-	eCreateSpaceOutput                                            smithy.SchemaExtensions
-	eCreateSpaceOutput_spaceId                                    smithy.SchemaExtensions
-	eDeleteSpaceInput                                             smithy.SchemaExtensions
-	eDeleteSpaceInput_spaceId                                     smithy.SchemaExtensions
-	eDeregisterAdminInput                                         smithy.SchemaExtensions
-	eDeregisterAdminInput_spaceId                                 smithy.SchemaExtensions
-	eDeregisterAdminInput_adminId                                 smithy.SchemaExtensions
-	eGetChannelInput                                              smithy.SchemaExtensions
-	eGetChannelInput_spaceId                                      smithy.SchemaExtensions
-	eGetChannelInput_channelId                                    smithy.SchemaExtensions
-	eGetChannelOutput                                             smithy.SchemaExtensions
-	eGetChannelOutput_spaceId                                     smithy.SchemaExtensions
-	eGetChannelOutput_channelId                                   smithy.SchemaExtensions
-	eGetChannelOutput_channelName                                 smithy.SchemaExtensions
-	eGetChannelOutput_channelDescription                          smithy.SchemaExtensions
-	eGetChannelOutput_createDateTime                              smithy.SchemaExtensions
-	eGetChannelOutput_deleteDateTime                              smithy.SchemaExtensions
-	eGetChannelOutput_channelRoles                                smithy.SchemaExtensions
-	eGetChannelOutput_channelStatus                               smithy.SchemaExtensions
-	eGetSpaceInput                                                smithy.SchemaExtensions
-	eGetSpaceInput_spaceId                                        smithy.SchemaExtensions
-	eGetSpaceOutput                                               smithy.SchemaExtensions
-	eGetSpaceOutput_spaceId                                       smithy.SchemaExtensions
-	eGetSpaceOutput_arn                                           smithy.SchemaExtensions
-	eGetSpaceOutput_name                                          smithy.SchemaExtensions
-	eGetSpaceOutput_status                                        smithy.SchemaExtensions
-	eGetSpaceOutput_configurationStatus                           smithy.SchemaExtensions
-	eGetSpaceOutput_clientId                                      smithy.SchemaExtensions
-	eGetSpaceOutput_identityStoreId                               smithy.SchemaExtensions
-	eGetSpaceOutput_applicationArn                                smithy.SchemaExtensions
-	eGetSpaceOutput_description                                   smithy.SchemaExtensions
-	eGetSpaceOutput_vanityDomainStatus                            smithy.SchemaExtensions
-	eGetSpaceOutput_vanityDomain                                  smithy.SchemaExtensions
-	eGetSpaceOutput_randomDomain                                  smithy.SchemaExtensions
-	eGetSpaceOutput_customerRoleArn                               smithy.SchemaExtensions
-	eGetSpaceOutput_createDateTime                                smithy.SchemaExtensions
-	eGetSpaceOutput_deleteDateTime                                smithy.SchemaExtensions
-	eGetSpaceOutput_tier                                          smithy.SchemaExtensions
-	eGetSpaceOutput_storageLimit                                  smithy.SchemaExtensions
-	eGetSpaceOutput_userAdmins                                    smithy.SchemaExtensions
-	eGetSpaceOutput_groupAdmins                                   smithy.SchemaExtensions
-	eGetSpaceOutput_roles                                         smithy.SchemaExtensions
-	eGetSpaceOutput_userKMSKey                                    smithy.SchemaExtensions
-	eGetSpaceOutput_userCount                                     smithy.SchemaExtensions
-	eGetSpaceOutput_contentSize                                   smithy.SchemaExtensions
-	eGetSpaceOutput_supportedEmailDomains                         smithy.SchemaExtensions
-	eListChannelsInput                                            smithy.SchemaExtensions
-	eListChannelsInput_spaceId                                    smithy.SchemaExtensions
-	eListChannelsInput_nextToken                                  smithy.SchemaExtensions
-	eListChannelsInput_maxResults                                 smithy.SchemaExtensions
-	eListChannelsOutput                                           smithy.SchemaExtensions
-	eListChannelsOutput_channels                                  smithy.SchemaExtensions
-	eListChannelsOutput_nextToken                                 smithy.SchemaExtensions
-	eListSpacesInput                                              smithy.SchemaExtensions
-	eListSpacesInput_nextToken                                    smithy.SchemaExtensions
-	eListSpacesInput_maxResults                                   smithy.SchemaExtensions
-	eListSpacesOutput                                             smithy.SchemaExtensions
-	eListSpacesOutput_spaces                                      smithy.SchemaExtensions
-	eListSpacesOutput_nextToken                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eListTagsForResourceResponse                                  smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                             smithy.SchemaExtensions
-	eRegisterAdminInput                                           smithy.SchemaExtensions
-	eRegisterAdminInput_spaceId                                   smithy.SchemaExtensions
-	eRegisterAdminInput_adminId                                   smithy.SchemaExtensions
-	eSendInvitesInput                                             smithy.SchemaExtensions
-	eSendInvitesInput_spaceId                                     smithy.SchemaExtensions
-	eSendInvitesInput_accessorIds                                 smithy.SchemaExtensions
-	eSendInvitesInput_title                                       smithy.SchemaExtensions
-	eSendInvitesInput_body                                        smithy.SchemaExtensions
-	eTagResourceRequest                                           smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                               smithy.SchemaExtensions
-	eTagResourceRequest_tags                                      smithy.SchemaExtensions
-	eTagResourceResponse                                          smithy.SchemaExtensions
-	eUntagResourceRequest                                         smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                             smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                 smithy.SchemaExtensions
-	eUntagResourceResponse                                        smithy.SchemaExtensions
-	eUpdateChannelInput                                           smithy.SchemaExtensions
-	eUpdateChannelInput_spaceId                                   smithy.SchemaExtensions
-	eUpdateChannelInput_channelId                                 smithy.SchemaExtensions
-	eUpdateChannelInput_channelName                               smithy.SchemaExtensions
-	eUpdateChannelInput_channelDescription                        smithy.SchemaExtensions
-	eUpdateChannelOutput                                          smithy.SchemaExtensions
-	eUpdateSpaceInput                                             smithy.SchemaExtensions
-	eUpdateSpaceInput_spaceId                                     smithy.SchemaExtensions
-	eUpdateSpaceInput_description                                 smithy.SchemaExtensions
-	eUpdateSpaceInput_tier                                        smithy.SchemaExtensions
-	eUpdateSpaceInput_roleArn                                     smithy.SchemaExtensions
-	eUpdateSpaceInput_supportedEmailDomains                       smithy.SchemaExtensions
+const ns = "com.amazonaws.repostspace"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchAddChannelRoleToAccessors            = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchAddChannelRoleToAccessors"}
-	iBatchAddRole                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchAddRole"}
-	iBatchRemoveChannelRoleFromAccessors       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchRemoveChannelRoleFromAccessors"}
-	iBatchRemoveRole                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchRemoveRole"}
-	iCreateChannel                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "CreateChannel"}
-	iCreateSpace                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "CreateSpace"}
-	iDeleteSpace                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "DeleteSpace"}
-	iDeregisterAdmin                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "DeregisterAdmin"}
-	iGetChannel                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GetChannel"}
-	iGetSpace                                  = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GetSpace"}
-	iListChannels                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListChannels"}
-	iListSpaces                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListSpaces"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListTagsForResource"}
-	iRegisterAdmin                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "RegisterAdmin"}
-	iSendInvites                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SendInvites"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UntagResource"}
-	iUpdateChannel                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UpdateChannel"}
-	iUpdateSpace                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UpdateSpace"}
-	i_RepostSpace                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "RepostSpace"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "AccessDeniedException"}
-	i_AccessorId                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "AccessorId"}
-	i_AccessorIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "AccessorIdList"}
-	i_AdminId                                  = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "AdminId"}
-	i_AllowedDomainsList                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "AllowedDomainsList"}
-	i_Arn                                      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "Arn"}
-	iBatchError                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchError"}
-	i_BatchErrorList                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchErrorList"}
-	iChannelData                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelData"}
-	i_ChannelDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelDescription"}
-	i_ChannelId                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelId"}
-	i_ChannelName                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelName"}
-	iChannelRole                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelRole"}
-	i_ChannelRoleList                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelRoleList"}
-	i_ChannelRoles                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelRoles"}
-	i_ChannelsList                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelsList"}
-	iChannelStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ChannelStatus"}
-	i_ClientId                                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ClientId"}
-	iConfigurationStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ConfigurationStatus"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ConflictException"}
-	i_ContentSize                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ContentSize"}
-	i_EmailDomain                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "EmailDomain"}
-	i_ErrorCode                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ErrorCode"}
-	i_ErrorMessage                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ErrorMessage"}
-	iFeatureEnableParameter                    = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "FeatureEnableParameter"}
-	iFeatureEnableStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "FeatureEnableStatus"}
-	i_GroupAdmins                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GroupAdmins"}
-	i_GroupCount                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GroupCount"}
-	i_IdentityStoreId                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "IdentityStoreId"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "InternalServerException"}
-	i_InviteBody                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "InviteBody"}
-	i_InviteTitle                              = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "InviteTitle"}
-	i_KMSKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "KMSKey"}
-	i_ListChannelsLimit                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListChannelsLimit"}
-	i_ListSpacesLimit                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListSpacesLimit"}
-	i_ProvisioningStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ProvisioningStatus"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ResourceNotFoundException"}
-	iRole                                      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "Role"}
-	i_RoleList                                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "RoleList"}
-	i_Roles                                    = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "Roles"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ServiceQuotaExceededException"}
-	iSpaceData                                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SpaceData"}
-	i_SpaceDescription                         = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SpaceDescription"}
-	i_SpaceId                                  = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SpaceId"}
-	i_SpaceName                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SpaceName"}
-	i_SpacesList                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SpacesList"}
-	i_SpaceSubdomain                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SpaceSubdomain"}
-	i_StorageLimit                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "StorageLimit"}
-	iSupportedEmailDomainsParameters           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SupportedEmailDomainsParameters"}
-	iSupportedEmailDomainsStatus               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SupportedEmailDomainsStatus"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TagKeyList"}
-	i_Tags                                     = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "Tags"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TagValue"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ThrottlingException"}
-	iTierLevel                                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TierLevel"}
-	i_Url                                      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "Url"}
-	i_UserAdmins                               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UserAdmins"}
-	i_UserCount                                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UserCount"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ValidationException"}
-	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ValidationExceptionReason"}
-	iVanityDomainStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "VanityDomainStatus"}
-	iBatchAddChannelRoleToAccessorsInput       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchAddChannelRoleToAccessorsInput"}
-	iBatchAddChannelRoleToAccessorsOutput      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchAddChannelRoleToAccessorsOutput"}
-	iBatchAddRoleInput                         = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchAddRoleInput"}
-	iBatchAddRoleOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchAddRoleOutput"}
-	iBatchRemoveChannelRoleFromAccessorsInput  = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchRemoveChannelRoleFromAccessorsInput"}
-	iBatchRemoveChannelRoleFromAccessorsOutput = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchRemoveChannelRoleFromAccessorsOutput"}
-	iBatchRemoveRoleInput                      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchRemoveRoleInput"}
-	iBatchRemoveRoleOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "BatchRemoveRoleOutput"}
-	iCreateChannelInput                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "CreateChannelInput"}
-	iCreateChannelOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "CreateChannelOutput"}
-	iCreateSpaceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "CreateSpaceInput"}
-	iCreateSpaceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "CreateSpaceOutput"}
-	iDeleteSpaceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "DeleteSpaceInput"}
-	iDeregisterAdminInput                      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "DeregisterAdminInput"}
-	iGetChannelInput                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GetChannelInput"}
-	iGetChannelOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GetChannelOutput"}
-	iGetSpaceInput                             = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GetSpaceInput"}
-	iGetSpaceOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "GetSpaceOutput"}
-	iListChannelsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListChannelsInput"}
-	iListChannelsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListChannelsOutput"}
-	iListSpacesInput                           = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListSpacesInput"}
-	iListSpacesOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListSpacesOutput"}
-	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "ListTagsForResourceResponse"}
-	iRegisterAdminInput                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "RegisterAdminInput"}
-	iSendInvitesInput                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "SendInvitesInput"}
-	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TagResourceRequest"}
-	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "TagResourceResponse"}
-	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UntagResourceResponse"}
-	iUpdateChannelInput                        = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UpdateChannelInput"}
-	iUpdateChannelOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UpdateChannelOutput"}
-	iUpdateSpaceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.repostspace", Name: "UpdateSpaceInput"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/spaces/{spaceId}/channels/{channelId}/roles",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eqjks,
+	ez3V6,
+	eZxns,
+	eZ35s,
+	el2tk,
+	e6UYv,
+	ezjbo,
+	e0mky,
+	e9TDX,
+	eCO1F,
+	e6PzG,
+	e0FYl,
+	eM9Sf,
+	e2JLA,
+	eZe4I,
+	eTF9d,
+	edZFM,
+	eY72D,
+	ewMQ0,
+	e1XMY,
+	erhKV, eeVOu,
+	e7X6s,
+	egYGC, e0l77,
+	eCJIK,
+	esLfG, eKUM5,
+	ec9eP,
+	eQjWr, eoNrN, eS8W0, eqDbb,
+	eLPEL, eIvP5,
+	exEBW, efbOT, ehNPi, ewKr7, ePDns, eGUj6, eXLqu, epmqx, e4RtY, efPze,
+	epYoY,
+	elxnD,
+	eOosH,
+	edOw6, eOM7W, e9wjy, efpZm, emeYT,
+	e2gRR, eqSpB,
+	eu5o2, em3PC, enUcp,
+	ete92, e46kw,
+	eSsJn, eRlem, e4lJ9, eamSH, evohJ, e0y6z, edMze,
+	eMLTc,
+	egt6R, eJ1my, eaIPX,
+	erXRE, eXdI4, euFRI, erLQn,
+	epkHD,
+	eA6dh,
+	ew8IN,
+	euPT3,
+	eyj7E, eyed5, egUFz,
+	ePPxH, eBGvq, eFsck, et5Mf,
+	eGvJS, ewNAx,
+	enqHP,
+	ekdoH,
+	ew1MU, eFXmQ, eYgVK,
+	eVTDC,
+	eoS5O,
+	esis7,
+	eS1Ik,
+	eCePY,
+	e9TFE,
+	evunP, ezfzD, eZmpz, eG52Y,
+	ecrw3, eCtB8, eocmo, es1tq, eUZRQ,
+	ebnHf, eMpR4,
+	eDnbX, e1vdC, eb0TT,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eVwPw, e8kHo, eXpS0, eBnyE, e9NQN, e8x3f, eQkMg, eNL6w, ezMoC, e7He6, exCGK, eCuPT, e8byR, e4Kq6, eALfG, eabfi, eAbZA, e0MDW,
+	eDs0O,
+	erbUF,
+	eYK78,
+	eg3aL, e7JVu,
+	ecUYK,
+	ekrRA,
+	eTDsz, eKYdN, eNDEK,
+	eA0wN, evLMG, eCcbV,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eMUho, e7Tac, eNRFO,
+	e0vDA,
+	eigCs, ebMHh,
+	egxfy,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	etEiu, emOKk, eRc5l, ey2j3,
+	eU1Lb, e9r01, e4eTE, eIo1N, emYII,
+	efFpp, e2A7D, eHmNR,
+	eBCOu, ebiKM, eRlEg, eLnLq,
+	eKS11, e1fe2, eCxMS,
+	ejM5m, ec730, e893L, eA9Rh, eOgcS,
+	erZNI, es0Dc, ewdkB,
+	ebjmP, e0he3, eEvtQ, egffS,
+	e5UWU, eQPRj, etwQm,
+	evgdX, eCpBU, eg6Ho, eT5Hv,
+	eWuDn, eT0nZ,
+	ekzPc, ebkSE, eLVdS, eS96l, esKV7, eUcXf, eQr1B, eKIrS, eRd55,
+	ezGgJ, eWNrb,
+	eZoLf, ediQ3,
+	ePc4r, eFfRs, ekTsR,
+	eT2fN, eRVQi, egqgY,
+	eLQKJ, eHyKZ, e59JT, ekeZR, ey6Hs, e0ILI, eQ9RN, eKX9S, eDJE5,
+	eh2gO, eylIi,
+	ezj5n, eZapD, ekMiH, ekUwI, eeQ4S, eXGg3, eE3Hu, exc1m, eBcQt, eXzIJ, ezqt7, egg88, e6jST, e71fN, eDF2B, eyZih, eHgep, e7r5m, eGjiO, evBzY, eTTVe, eWxL0, eubmV, eZdza, emdrF,
+	eblhJ, eyd2y, e0bXL, eS5vv,
+	eQdyj, e3rRl, exAmQ,
+	ertCG, eybCB, eLXpA,
+	eEhVn, eepu3, e53iB,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eQ0ib, e69s1, eWiQW,
+	elc2h, e5Y5I, egCeB, ep09z, e51CA,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eVtKP, emtwL, eoJxL, e0fFO, eVXGc,
+	edPPF,
+	emnMx, ewfKt, eXvQN, eLg3q, eX3pj, egLO1 smithy.SchemaExtensions
+
+var iqjks = n("BatchAddChannelRoleToAccessors")
+var iz3V6 = n("BatchAddRole")
+var iZxns = n("BatchRemoveChannelRoleFromAccessors")
+var iZ35s = n("BatchRemoveRole")
+var il2tk = n("CreateChannel")
+var i6UYv = n("CreateSpace")
+var izjbo = n("DeleteSpace")
+var i0mky = n("DeregisterAdmin")
+var i9TDX = n("GetChannel")
+var iCO1F = n("GetSpace")
+var i6PzG = n("ListChannels")
+var i0FYl = n("ListSpaces")
+var iM9Sf = n("ListTagsForResource")
+var i2JLA = n("RegisterAdmin")
+var iZe4I = n("SendInvites")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iY72D = n("UpdateChannel")
+var iwMQ0 = n("UpdateSpace")
+var i1XMY = n("RepostSpace")
+var irhKV = n("AccessDeniedException")
+var i7X6s = n("AccessorId")
+var igYGC = n("AccessorIdList")
+var iCJIK = n("AdminId")
+var isLfG = n("AllowedDomainsList")
+var ic9eP = n("Arn")
+var iQjWr = n("BatchError")
+var iLPEL = n("BatchErrorList")
+var ixEBW = n("ChannelData")
+var ipYoY = n("ChannelDescription")
+var ilxnD = n("ChannelId")
+var iOosH = n("ChannelName")
+var idOw6 = n("ChannelRole")
+var i2gRR = n("ChannelRoleList")
+var iu5o2 = n("ChannelRoles")
+var ite92 = n("ChannelsList")
+var iSsJn = n("ChannelStatus")
+var iMLTc = n("ClientId")
+var igt6R = n("ConfigurationStatus")
+var irXRE = n("ConflictException")
+var ipkHD = n("ContentSize")
+var iA6dh = n("EmailDomain")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iyj7E = n("FeatureEnableParameter")
+var iPPxH = n("FeatureEnableStatus")
+var iGvJS = n("GroupAdmins")
+var inqHP = n("GroupCount")
+var ikdoH = n("IdentityStoreId")
+var iw1MU = n("InternalServerException")
+var iVTDC = n("InviteBody")
+var ioS5O = n("InviteTitle")
+var isis7 = n("KMSKey")
+var iS1Ik = n("ListChannelsLimit")
+var iCePY = n("ListSpacesLimit")
+var i9TFE = n("ProvisioningStatus")
+var ivunP = n("ResourceNotFoundException")
+var icrw3 = n("Role")
+var ibnHf = n("RoleList")
+var iDnbX = n("Roles")
+var i0a0b = n("ServiceQuotaExceededException")
+var iVwPw = n("SpaceData")
+var iDs0O = n("SpaceDescription")
+var irbUF = n("SpaceId")
+var iYK78 = n("SpaceName")
+var ig3aL = n("SpacesList")
+var icUYK = n("SpaceSubdomain")
+var ikrRA = n("StorageLimit")
+var iTDsz = n("SupportedEmailDomainsParameters")
+var iA0wN = n("SupportedEmailDomainsStatus")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iMUho = n("TierLevel")
+var i0vDA = n("Url")
+var iigCs = n("UserAdmins")
+var igxfy = n("UserCount")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var itEiu = n("VanityDomainStatus")
+var iU1Lb = n("BatchAddChannelRoleToAccessorsInput")
+var ifFpp = n("BatchAddChannelRoleToAccessorsOutput")
+var iBCOu = n("BatchAddRoleInput")
+var iKS11 = n("BatchAddRoleOutput")
+var ijM5m = n("BatchRemoveChannelRoleFromAccessorsInput")
+var irZNI = n("BatchRemoveChannelRoleFromAccessorsOutput")
+var ibjmP = n("BatchRemoveRoleInput")
+var i5UWU = n("BatchRemoveRoleOutput")
+var ivgdX = n("CreateChannelInput")
+var iWuDn = n("CreateChannelOutput")
+var ikzPc = n("CreateSpaceInput")
+var izGgJ = n("CreateSpaceOutput")
+var iZoLf = n("DeleteSpaceInput")
+var iPc4r = n("DeregisterAdminInput")
+var iT2fN = n("GetChannelInput")
+var iLQKJ = n("GetChannelOutput")
+var ih2gO = n("GetSpaceInput")
+var izj5n = n("GetSpaceOutput")
+var iblhJ = n("ListChannelsInput")
+var iQdyj = n("ListChannelsOutput")
+var irtCG = n("ListSpacesInput")
+var iEhVn = n("ListSpacesOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iQ0ib = n("RegisterAdminInput")
+var ilc2h = n("SendInvitesInput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iVtKP = n("UpdateChannelInput")
+var idPPF = n("UpdateChannelOutput")
+var imnMx = n("UpdateSpaceInput")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/spaces/{spaceId}/roles",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/spaces/{spaceId}/channels/{channelId}/roles",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/spaces/{spaceId}/roles",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/spaces/{spaceId}/channels/{channelId}/roles",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/spaces/{spaceId}/roles",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/spaces/{spaceId}/channels",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/spaces",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/spaces/{spaceId}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/spaces/{spaceId}/admins/{adminId}",
+	URI:  "/spaces/{spaceId}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/spaces/{spaceId}/channels/{channelId}",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/spaces/{spaceId}/admins/{adminId}",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/spaces/{spaceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/spaces/{spaceId}/channels",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/spaces",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/spaces/{spaceId}/admins/{adminId}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/spaces/{spaceId}/invite",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/spaces/{spaceId}/channels/{channelId}",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/spaces/{spaceId}",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/spaces/{spaceId}/channels",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/spaces",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/spaces/{spaceId}/admins/{adminId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/spaces/{spaceId}/invite",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/spaces/{spaceId}/channels/{channelId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/spaces/{spaceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AccessorIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessorIdList_member}}
-var m_AllowedDomainsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedDomainsList_member}}
-var mBatchError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchError_accessorId, &sBatchError_error, &sBatchError_message}}
-var m_BatchErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchErrorList_member}}
-var mChannelData = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelData_spaceId, &sChannelData_channelId, &sChannelData_channelName, &sChannelData_channelDescription, &sChannelData_createDateTime, &sChannelData_deleteDateTime, &sChannelData_channelStatus, &sChannelData_userCount, &sChannelData_groupCount}, Hash: &hChannelData}
-var mChannelRole = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelRole_ASKER, &sChannelRole_EXPERT, &sChannelRole_MODERATOR, &sChannelRole_SUPPORTREQUESTOR}}
-var m_ChannelRoleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelRoleList_member}}
-var m_ChannelRoles = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelRoles_key, &s_ChannelRoles_value}}
-var m_ChannelsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelsList_member}}
-var mChannelStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelStatus_CREATED, &sChannelStatus_CREATING, &sChannelStatus_CREATE_FAILED, &sChannelStatus_DELETED, &sChannelStatus_DELETING, &sChannelStatus_DELETE_FAILED}}
-var mConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationStatus_CONFIGURED, &sConfigurationStatus_UNCONFIGURED}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mFeatureEnableParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sFeatureEnableParameter_ENABLED, &sFeatureEnableParameter_DISABLED}}
-var mFeatureEnableStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sFeatureEnableStatus_ENABLED, &sFeatureEnableStatus_DISABLED, &sFeatureEnableStatus_NOT_ALLOWED}}
-var m_GroupAdmins = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupAdmins_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mRole = smithy.SchemaMembers{List: []*smithy.Schema{&sRole_EXPERT, &sRole_MODERATOR, &sRole_ADMINISTRATOR, &sRole_SUPPORTREQUESTOR}}
-var m_RoleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoleList_member}}
-var m_Roles = smithy.SchemaMembers{List: []*smithy.Schema{&s_Roles_key, &s_Roles_value}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSpaceData = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceData_spaceId, &sSpaceData_arn, &sSpaceData_name, &sSpaceData_description, &sSpaceData_status, &sSpaceData_configurationStatus, &sSpaceData_vanityDomainStatus, &sSpaceData_vanityDomain, &sSpaceData_randomDomain, &sSpaceData_tier, &sSpaceData_storageLimit, &sSpaceData_createDateTime, &sSpaceData_deleteDateTime, &sSpaceData_userKMSKey, &sSpaceData_userCount, &sSpaceData_contentSize, &sSpaceData_supportedEmailDomains}, Hash: &hSpaceData}
-var m_SpacesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpacesList_member}}
-var mSupportedEmailDomainsParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportedEmailDomainsParameters_enabled, &sSupportedEmailDomainsParameters_allowedDomains}}
-var mSupportedEmailDomainsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportedEmailDomainsStatus_enabled, &sSupportedEmailDomainsStatus_allowedDomains}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mTierLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sTierLevel_BASIC, &sTierLevel_STANDARD}}
-var m_UserAdmins = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserAdmins_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mVanityDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sVanityDomainStatus_PENDING, &sVanityDomainStatus_APPROVED, &sVanityDomainStatus_UNAPPROVED}}
-var mBatchAddChannelRoleToAccessorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAddChannelRoleToAccessorsInput_spaceId, &sBatchAddChannelRoleToAccessorsInput_channelId, &sBatchAddChannelRoleToAccessorsInput_accessorIds, &sBatchAddChannelRoleToAccessorsInput_channelRole}}
-var mBatchAddChannelRoleToAccessorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAddChannelRoleToAccessorsOutput_addedAccessorIds, &sBatchAddChannelRoleToAccessorsOutput_errors}}
-var mBatchAddRoleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAddRoleInput_spaceId, &sBatchAddRoleInput_accessorIds, &sBatchAddRoleInput_role}}
-var mBatchAddRoleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAddRoleOutput_addedAccessorIds, &sBatchAddRoleOutput_errors}}
-var mBatchRemoveChannelRoleFromAccessorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRemoveChannelRoleFromAccessorsInput_spaceId, &sBatchRemoveChannelRoleFromAccessorsInput_channelId, &sBatchRemoveChannelRoleFromAccessorsInput_accessorIds, &sBatchRemoveChannelRoleFromAccessorsInput_channelRole}}
-var mBatchRemoveChannelRoleFromAccessorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds, &sBatchRemoveChannelRoleFromAccessorsOutput_errors}}
-var mBatchRemoveRoleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRemoveRoleInput_spaceId, &sBatchRemoveRoleInput_accessorIds, &sBatchRemoveRoleInput_role}}
-var mBatchRemoveRoleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRemoveRoleOutput_removedAccessorIds, &sBatchRemoveRoleOutput_errors}}
-var mCreateChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelInput_spaceId, &sCreateChannelInput_channelName, &sCreateChannelInput_channelDescription}}
-var mCreateChannelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelOutput_channelId}}
-var mCreateSpaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSpaceInput_name, &sCreateSpaceInput_subdomain, &sCreateSpaceInput_tier, &sCreateSpaceInput_description, &sCreateSpaceInput_userKMSKey, &sCreateSpaceInput_tags, &sCreateSpaceInput_roleArn, &sCreateSpaceInput_supportedEmailDomains}}
-var mCreateSpaceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSpaceOutput_spaceId}}
-var mDeleteSpaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSpaceInput_spaceId}}
-var mDeregisterAdminInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterAdminInput_spaceId, &sDeregisterAdminInput_adminId}}
-var mGetChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelInput_spaceId, &sGetChannelInput_channelId}}
-var mGetChannelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelOutput_spaceId, &sGetChannelOutput_channelId, &sGetChannelOutput_channelName, &sGetChannelOutput_channelDescription, &sGetChannelOutput_createDateTime, &sGetChannelOutput_deleteDateTime, &sGetChannelOutput_channelRoles, &sGetChannelOutput_channelStatus}}
-var mGetSpaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpaceInput_spaceId}}
-var mGetSpaceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpaceOutput_spaceId, &sGetSpaceOutput_arn, &sGetSpaceOutput_name, &sGetSpaceOutput_status, &sGetSpaceOutput_configurationStatus, &sGetSpaceOutput_clientId, &sGetSpaceOutput_identityStoreId, &sGetSpaceOutput_applicationArn, &sGetSpaceOutput_description, &sGetSpaceOutput_vanityDomainStatus, &sGetSpaceOutput_vanityDomain, &sGetSpaceOutput_randomDomain, &sGetSpaceOutput_customerRoleArn, &sGetSpaceOutput_createDateTime, &sGetSpaceOutput_deleteDateTime, &sGetSpaceOutput_tier, &sGetSpaceOutput_storageLimit, &sGetSpaceOutput_userAdmins, &sGetSpaceOutput_groupAdmins, &sGetSpaceOutput_roles, &sGetSpaceOutput_userKMSKey, &sGetSpaceOutput_userCount, &sGetSpaceOutput_contentSize, &sGetSpaceOutput_supportedEmailDomains}, Hash: &hGetSpaceOutput}
-var mListChannelsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsInput_spaceId, &sListChannelsInput_nextToken, &sListChannelsInput_maxResults}}
-var mListChannelsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsOutput_channels, &sListChannelsOutput_nextToken}}
-var mListSpacesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSpacesInput_nextToken, &sListSpacesInput_maxResults}}
-var mListSpacesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSpacesOutput_spaces, &sListSpacesOutput_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRegisterAdminInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterAdminInput_spaceId, &sRegisterAdminInput_adminId}}
-var mSendInvitesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendInvitesInput_spaceId, &sSendInvitesInput_accessorIds, &sSendInvitesInput_title, &sSendInvitesInput_body}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelInput_spaceId, &sUpdateChannelInput_channelId, &sUpdateChannelInput_channelName, &sUpdateChannelInput_channelDescription}}
-var mUpdateSpaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSpaceInput_spaceId, &sUpdateSpaceInput_description, &sUpdateSpaceInput_tier, &sUpdateSpaceInput_roleArn, &sUpdateSpaceInput_supportedEmailDomains}}
+var mrhKV = l(&seVOu)
+var mgYGC = l(&s0l77)
+var msLfG = l(&sKUM5)
+var mQjWr = l(&soNrN, &sS8W0, &sqDbb)
+var mLPEL = l(&sIvP5)
+var mxEBW = lh(&hxEBW, &sfbOT, &shNPi, &swKr7, &sPDns, &sGUj6, &sXLqu, &spmqx, &s4RtY, &sfPze)
+var mdOw6 = l(&sOM7W, &s9wjy, &sfpZm, &smeYT)
+var m2gRR = l(&sqSpB)
+var mu5o2 = l(&sm3PC, &snUcp)
+var mte92 = l(&s46kw)
+var mSsJn = l(&sRlem, &s4lJ9, &samSH, &svohJ, &s0y6z, &sdMze)
+var mgt6R = l(&sJ1my, &saIPX)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var myj7E = l(&syed5, &sgUFz)
+var mPPxH = l(&sBGvq, &sFsck, &st5Mf)
+var mGvJS = l(&swNAx)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mcrw3 = l(&sCtB8, &socmo, &ss1tq, &sUZRQ)
+var mbnHf = l(&sMpR4)
+var mDnbX = l(&s1vdC, &sb0TT)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mVwPw = lh(&hVwPw, &s8kHo, &sXpS0, &sBnyE, &s9NQN, &s8x3f, &sQkMg, &sNL6w, &szMoC, &s7He6, &sxCGK, &sCuPT, &s8byR, &s4Kq6, &sALfG, &sabfi, &sAbZA, &s0MDW)
+var mg3aL = l(&s7JVu)
+var mTDsz = l(&sKYdN, &sNDEK)
+var mA0wN = l(&svLMG, &sCcbV)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mMUho = l(&s7Tac, &sNRFO)
+var migCs = l(&sbMHh)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mtEiu = l(&smOKk, &sRc5l, &sy2j3)
+var mU1Lb = l(&s9r01, &s4eTE, &sIo1N, &smYII)
+var mfFpp = l(&s2A7D, &sHmNR)
+var mBCOu = l(&sbiKM, &sRlEg, &sLnLq)
+var mKS11 = l(&s1fe2, &sCxMS)
+var mjM5m = l(&sc730, &s893L, &sA9Rh, &sOgcS)
+var mrZNI = l(&ss0Dc, &swdkB)
+var mbjmP = l(&s0he3, &sEvtQ, &sgffS)
+var m5UWU = l(&sQPRj, &stwQm)
+var mvgdX = l(&sCpBU, &sg6Ho, &sT5Hv)
+var mWuDn = l(&sT0nZ)
+var mkzPc = l(&sbkSE, &sLVdS, &sS96l, &ssKV7, &sUcXf, &sQr1B, &sKIrS, &sRd55)
+var mzGgJ = l(&sWNrb)
+var mZoLf = l(&sdiQ3)
+var mPc4r = l(&sFfRs, &skTsR)
+var mT2fN = l(&sRVQi, &sgqgY)
+var mLQKJ = l(&sHyKZ, &s59JT, &skeZR, &sy6Hs, &s0ILI, &sQ9RN, &sKX9S, &sDJE5)
+var mh2gO = l(&sylIi)
+var mzj5n = lh(&hzj5n, &sZapD, &skMiH, &skUwI, &seQ4S, &sXGg3, &sE3Hu, &sxc1m, &sBcQt, &sXzIJ, &szqt7, &sgg88, &s6jST, &s71fN, &sDF2B, &syZih, &sHgep, &s7r5m, &sGjiO, &svBzY, &sTTVe, &sWxL0, &submV, &sZdza, &smdrF)
+var mblhJ = l(&syd2y, &s0bXL, &sS5vv)
+var mQdyj = l(&s3rRl, &sxAmQ)
+var mrtCG = l(&sybCB, &sLXpA)
+var mEhVn = l(&sepu3, &s53iB)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mQ0ib = l(&s69s1, &sWiQW)
+var mlc2h = l(&s5Y5I, &sgCeB, &sp09z, &s51CA)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mVtKP = l(&smtwL, &soJxL, &s0fFO, &sVXGc)
+var mmnMx = l(&swfKt, &sXvQN, &sLg3q, &sX3pj, &sgLO1)
 
-var hChannelData = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hxEBW = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 8, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0,
 	5, 6, 0, 0, 0, 0, 0, 9,
 }}
-var hSpaceData = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hVwPw = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 0, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	9, 0, 0, 15, 10, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 14, 0, 11, 6, 0, 0, 0, 8,
 	0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 16, 17, 0, 0, 3,
 }}
-var hGetSpaceOutput = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hzj5n = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 0, 0, 14, 0, 2, 21, 13, 4, 0, 0, 3, 0, 0, 1, 17, 19, 0, 0, 0, 5, 0,
 	0, 0, 0, 16, 0, 9, 7, 18, 6, 0, 12, 0, 0, 24, 23, 0, 0, 0, 8, 0, 0, 0, 0, 0,
 	0, 10, 11, 0, 0, 0, 20, 0, 0, 0, 0, 15, 0, 22, 0, 0,
 }}
 
-var sBatchAddChannelRoleToAccessors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddChannelRoleToAccessors, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchAddChannelRoleToAccessors})
-var sBatchAddRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddRole, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchAddRole})
-var sBatchRemoveChannelRoleFromAccessors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveChannelRoleFromAccessors, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchRemoveChannelRoleFromAccessors})
-var sBatchRemoveRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveRole, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eBatchRemoveRole})
-var sCreateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannel, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannel})
-var sCreateSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpace, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateSpace})
-var sDeleteSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpace, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSpace})
-var sDeregisterAdmin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterAdmin, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterAdmin})
-var sGetChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannel, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetChannel})
-var sGetSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpace, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetSpace})
-var sListChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannels, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListChannels})
-var sListSpaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpaces, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListSpaces})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterAdmin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterAdmin, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eRegisterAdmin})
-var sSendInvites = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendInvites, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eSendInvites})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannel, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChannel})
-var sUpdateSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpace, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSpace})
-var s_RepostSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepostSpace, Type: smithy.ShapeTypeService, Ext: &e_RepostSpace})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccessorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessorId, Type: smithy.ShapeTypeString, Ext: &e_AccessorId})
-var s_AccessorIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &e_AccessorIdList})
-var s_AccessorIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessorId, Type: smithy.ShapeTypeString, Ext: &e_AccessorIdList_member})
-var s_AdminId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdminId, Type: smithy.ShapeTypeString, Ext: &e_AdminId})
-var s_AllowedDomainsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedDomainsList, Members: &m_AllowedDomainsList, Type: smithy.ShapeTypeList, Ext: &e_AllowedDomainsList})
-var s_AllowedDomainsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EmailDomain, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_AllowedDomainsList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sBatchError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchError, Members: &mBatchError, Type: smithy.ShapeTypeStructure, Ext: &eBatchError})
-var sBatchError_accessorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessorId", ID: &i_AccessorId, Type: smithy.ShapeTypeString, Ext: &eBatchError_accessorId})
-var sBatchError_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &eBatchError_error})
-var sBatchError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBatchError_message})
-var s_BatchErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchErrorList, Members: &m_BatchErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchErrorList})
-var s_BatchErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchError, Members: &mBatchError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchErrorList_member})
-var sChannelData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelData, Members: &mChannelData, Type: smithy.ShapeTypeStructure, Ext: &eChannelData})
-var sChannelData_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eChannelData_spaceId})
-var sChannelData_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Type: smithy.ShapeTypeString, Ext: &eChannelData_channelId})
-var sChannelData_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_ChannelName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eChannelData_channelName})
-var sChannelData_channelDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelDescription", ID: &i_ChannelDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eChannelData_channelDescription})
-var sChannelData_createDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelData_createDateTime})
-var sChannelData_deleteDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelData_deleteDateTime})
-var sChannelData_channelStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelStatus", ID: &iChannelStatus, Members: &mChannelStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelData_channelStatus})
-var sChannelData_userCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userCount", ID: &i_UserCount, Type: smithy.ShapeTypeInteger, Ext: &eChannelData_userCount})
-var sChannelData_groupCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupCount", ID: &i_GroupCount, Type: smithy.ShapeTypeInteger, Ext: &eChannelData_groupCount})
-var s_ChannelDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelDescription, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_ChannelDescription})
-var s_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelId, Type: smithy.ShapeTypeString, Ext: &e_ChannelId})
-var s_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_ChannelName})
-var sChannelRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelRole, Members: &mChannelRole, Type: smithy.ShapeTypeEnum, Ext: &eChannelRole})
-var sChannelRole_ASKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelRole_ASKER})
-var sChannelRole_EXPERT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPERT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelRole_EXPERT})
-var sChannelRole_MODERATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODERATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelRole_MODERATOR})
-var sChannelRole_SUPPORTREQUESTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPPORTREQUESTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelRole_SUPPORTREQUESTOR})
-var s_ChannelRoleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelRoleList, Members: &m_ChannelRoleList, Type: smithy.ShapeTypeList, Ext: &e_ChannelRoleList})
-var s_ChannelRoleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelRole, Members: &mChannelRole, Type: smithy.ShapeTypeEnum, Ext: &e_ChannelRoleList_member})
-var s_ChannelRoles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelRoles, Members: &m_ChannelRoles, Type: smithy.ShapeTypeMap, Ext: &e_ChannelRoles})
-var s_ChannelRoles_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AccessorId, Type: smithy.ShapeTypeString, Ext: &e_ChannelRoles_key})
-var s_ChannelRoles_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ChannelRoleList, Members: &m_ChannelRoleList, Type: smithy.ShapeTypeList, Ext: &e_ChannelRoles_value})
-var s_ChannelsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelsList, Members: &m_ChannelsList, Type: smithy.ShapeTypeList, Ext: &e_ChannelsList})
-var s_ChannelsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelData, Members: &mChannelData, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelsList_member})
-var sChannelStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelStatus, Members: &mChannelStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelStatus})
-var sChannelStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_CREATED})
-var sChannelStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_CREATING})
-var sChannelStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_CREATE_FAILED})
-var sChannelStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_DELETED})
-var sChannelStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_DELETING})
-var sChannelStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_DELETE_FAILED})
-var s_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &e_ClientId})
-var sConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eConfigurationStatus})
-var sConfigurationStatus_CONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationStatus_CONFIGURED})
-var sConfigurationStatus_UNCONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNCONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationStatus_UNCONFIGURED})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_ContentSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentSize, Type: smithy.ShapeTypeLong, Ext: &e_ContentSize})
-var s_EmailDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailDomain, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_EmailDomain})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFeatureEnableParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeatureEnableParameter, Members: &mFeatureEnableParameter, Type: smithy.ShapeTypeEnum, Ext: &eFeatureEnableParameter})
-var sFeatureEnableParameter_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureEnableParameter_ENABLED})
-var sFeatureEnableParameter_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureEnableParameter_DISABLED})
-var sFeatureEnableStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeatureEnableStatus, Members: &mFeatureEnableStatus, Type: smithy.ShapeTypeEnum, Ext: &eFeatureEnableStatus})
-var sFeatureEnableStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureEnableStatus_ENABLED})
-var sFeatureEnableStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureEnableStatus_DISABLED})
-var sFeatureEnableStatus_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureEnableStatus_NOT_ALLOWED})
-var s_GroupAdmins = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupAdmins, Members: &m_GroupAdmins, Type: smithy.ShapeTypeList, Ext: &e_GroupAdmins})
-var s_GroupAdmins_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AdminId, Type: smithy.ShapeTypeString, Ext: &e_GroupAdmins_member})
-var s_GroupCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupCount, Type: smithy.ShapeTypeInteger, Ext: &e_GroupCount})
-var s_IdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityStoreId, Type: smithy.ShapeTypeString, Ext: &e_IdentityStoreId})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t25, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_InviteBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InviteBody, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_InviteBody})
-var s_InviteTitle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InviteTitle, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_InviteTitle})
-var s_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &e_KMSKey})
-var s_ListChannelsLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListChannelsLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListChannelsLimit})
-var s_ListSpacesLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListSpacesLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListSpacesLimit})
-var s_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisioningStatus, Type: smithy.ShapeTypeString, Ext: &e_ProvisioningStatus})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eRole})
-var sRole_EXPERT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPERT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRole_EXPERT})
-var sRole_MODERATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODERATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRole_MODERATOR})
-var sRole_ADMINISTRATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADMINISTRATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRole_ADMINISTRATOR})
-var sRole_SUPPORTREQUESTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPPORTREQUESTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRole_SUPPORTREQUESTOR})
-var s_RoleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleList, Members: &m_RoleList, Type: smithy.ShapeTypeList, Ext: &e_RoleList})
-var s_RoleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &e_RoleList_member})
-var s_Roles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Roles, Members: &m_Roles, Type: smithy.ShapeTypeMap, Ext: &e_Roles})
-var s_Roles_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AccessorId, Type: smithy.ShapeTypeString, Ext: &e_Roles_key})
-var s_Roles_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RoleList, Members: &m_RoleList, Type: smithy.ShapeTypeList, Ext: &e_Roles_value})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sSpaceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpaceData, Members: &mSpaceData, Type: smithy.ShapeTypeStructure, Ext: &eSpaceData})
-var sSpaceData_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eSpaceData_spaceId})
-var sSpaceData_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSpaceData_arn})
-var sSpaceData_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eSpaceData_name})
-var sSpaceData_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_SpaceDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eSpaceData_description})
-var sSpaceData_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ProvisioningStatus, Type: smithy.ShapeTypeString, Ext: &eSpaceData_status})
-var sSpaceData_configurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationStatus", ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eSpaceData_configurationStatus})
-var sSpaceData_vanityDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vanityDomainStatus", ID: &iVanityDomainStatus, Members: &mVanityDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eSpaceData_vanityDomainStatus})
-var sSpaceData_vanityDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vanityDomain", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eSpaceData_vanityDomain})
-var sSpaceData_randomDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "randomDomain", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eSpaceData_randomDomain})
-var sSpaceData_tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tier", ID: &iTierLevel, Members: &mTierLevel, Type: smithy.ShapeTypeEnum, Ext: &eSpaceData_tier})
-var sSpaceData_storageLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageLimit", ID: &i_StorageLimit, Type: smithy.ShapeTypeLong, Ext: &eSpaceData_storageLimit})
-var sSpaceData_createDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eSpaceData_createDateTime})
-var sSpaceData_deleteDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eSpaceData_deleteDateTime})
-var sSpaceData_userKMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userKMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eSpaceData_userKMSKey})
-var sSpaceData_userCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userCount", ID: &i_UserCount, Type: smithy.ShapeTypeInteger, Ext: &eSpaceData_userCount})
-var sSpaceData_contentSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSize", ID: &i_ContentSize, Type: smithy.ShapeTypeLong, Ext: &eSpaceData_contentSize})
-var sSpaceData_supportedEmailDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedEmailDomains", ID: &iSupportedEmailDomainsStatus, Members: &mSupportedEmailDomainsStatus, Type: smithy.ShapeTypeStructure, Ext: &eSpaceData_supportedEmailDomains})
-var s_SpaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceDescription, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_SpaceDescription})
-var s_SpaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &e_SpaceId})
-var s_SpaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_SpaceName})
-var s_SpacesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpacesList, Members: &m_SpacesList, Type: smithy.ShapeTypeList, Ext: &e_SpacesList})
-var s_SpacesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpaceData, Members: &mSpaceData, Type: smithy.ShapeTypeStructure, Ext: &e_SpacesList_member})
-var s_SpaceSubdomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceSubdomain, Type: smithy.ShapeTypeString, Ext: &e_SpaceSubdomain})
-var s_StorageLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorageLimit, Type: smithy.ShapeTypeLong, Ext: &e_StorageLimit})
-var sSupportedEmailDomainsParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportedEmailDomainsParameters, Members: &mSupportedEmailDomainsParameters, Type: smithy.ShapeTypeStructure, Ext: &eSupportedEmailDomainsParameters})
-var sSupportedEmailDomainsParameters_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &iFeatureEnableParameter, Members: &mFeatureEnableParameter, Type: smithy.ShapeTypeEnum, Ext: &eSupportedEmailDomainsParameters_enabled})
-var sSupportedEmailDomainsParameters_allowedDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedDomains", ID: &i_AllowedDomainsList, Members: &m_AllowedDomainsList, Type: smithy.ShapeTypeList, Ext: &eSupportedEmailDomainsParameters_allowedDomains})
-var sSupportedEmailDomainsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportedEmailDomainsStatus, Members: &mSupportedEmailDomainsStatus, Type: smithy.ShapeTypeStructure, Ext: &eSupportedEmailDomainsStatus})
-var sSupportedEmailDomainsStatus_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &iFeatureEnableStatus, Members: &mFeatureEnableStatus, Type: smithy.ShapeTypeEnum, Ext: &eSupportedEmailDomainsStatus_enabled})
-var sSupportedEmailDomainsStatus_allowedDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedDomains", ID: &i_AllowedDomainsList, Members: &m_AllowedDomainsList, Type: smithy.ShapeTypeList, Ext: &eSupportedEmailDomainsStatus_allowedDomains})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t25, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sTierLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTierLevel, Members: &mTierLevel, Type: smithy.ShapeTypeEnum, Ext: &eTierLevel})
-var sTierLevel_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTierLevel_BASIC})
-var sTierLevel_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTierLevel_STANDARD})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var s_UserAdmins = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserAdmins, Members: &m_UserAdmins, Type: smithy.ShapeTypeList, Ext: &e_UserAdmins})
-var s_UserAdmins_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AdminId, Type: smithy.ShapeTypeString, Ext: &e_UserAdmins_member})
-var s_UserCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserCount, Type: smithy.ShapeTypeInteger, Ext: &e_UserCount})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sVanityDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVanityDomainStatus, Members: &mVanityDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eVanityDomainStatus})
-var sVanityDomainStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVanityDomainStatus_PENDING})
-var sVanityDomainStatus_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVanityDomainStatus_APPROVED})
-var sVanityDomainStatus_UNAPPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAPPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVanityDomainStatus_UNAPPROVED})
-var sBatchAddChannelRoleToAccessorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddChannelRoleToAccessorsInput, Members: &mBatchAddChannelRoleToAccessorsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddChannelRoleToAccessorsInput})
-var sBatchAddChannelRoleToAccessorsInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchAddChannelRoleToAccessorsInput_spaceId})
-var sBatchAddChannelRoleToAccessorsInput_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchAddChannelRoleToAccessorsInput_channelId})
-var sBatchAddChannelRoleToAccessorsInput_accessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchAddChannelRoleToAccessorsInput_accessorIds})
-var sBatchAddChannelRoleToAccessorsInput_channelRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRole", ID: &iChannelRole, Members: &mChannelRole, Type: smithy.ShapeTypeEnum, Ext: &eBatchAddChannelRoleToAccessorsInput_channelRole})
-var sBatchAddChannelRoleToAccessorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddChannelRoleToAccessorsOutput, Members: &mBatchAddChannelRoleToAccessorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddChannelRoleToAccessorsOutput})
-var sBatchAddChannelRoleToAccessorsOutput_addedAccessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addedAccessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchAddChannelRoleToAccessorsOutput_addedAccessorIds})
-var sBatchAddChannelRoleToAccessorsOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchErrorList, Members: &m_BatchErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchAddChannelRoleToAccessorsOutput_errors})
-var sBatchAddRoleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddRoleInput, Members: &mBatchAddRoleInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddRoleInput})
-var sBatchAddRoleInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchAddRoleInput_spaceId})
-var sBatchAddRoleInput_accessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchAddRoleInput_accessorIds})
-var sBatchAddRoleInput_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eBatchAddRoleInput_role})
-var sBatchAddRoleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddRoleOutput, Members: &mBatchAddRoleOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddRoleOutput})
-var sBatchAddRoleOutput_addedAccessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addedAccessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchAddRoleOutput_addedAccessorIds})
-var sBatchAddRoleOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchErrorList, Members: &m_BatchErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchAddRoleOutput_errors})
-var sBatchRemoveChannelRoleFromAccessorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveChannelRoleFromAccessorsInput, Members: &mBatchRemoveChannelRoleFromAccessorsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveChannelRoleFromAccessorsInput})
-var sBatchRemoveChannelRoleFromAccessorsInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchRemoveChannelRoleFromAccessorsInput_spaceId})
-var sBatchRemoveChannelRoleFromAccessorsInput_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchRemoveChannelRoleFromAccessorsInput_channelId})
-var sBatchRemoveChannelRoleFromAccessorsInput_accessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchRemoveChannelRoleFromAccessorsInput_accessorIds})
-var sBatchRemoveChannelRoleFromAccessorsInput_channelRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRole", ID: &iChannelRole, Members: &mChannelRole, Type: smithy.ShapeTypeEnum, Ext: &eBatchRemoveChannelRoleFromAccessorsInput_channelRole})
-var sBatchRemoveChannelRoleFromAccessorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveChannelRoleFromAccessorsOutput, Members: &mBatchRemoveChannelRoleFromAccessorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveChannelRoleFromAccessorsOutput})
-var sBatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removedAccessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds})
-var sBatchRemoveChannelRoleFromAccessorsOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchErrorList, Members: &m_BatchErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchRemoveChannelRoleFromAccessorsOutput_errors})
-var sBatchRemoveRoleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveRoleInput, Members: &mBatchRemoveRoleInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveRoleInput})
-var sBatchRemoveRoleInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchRemoveRoleInput_spaceId})
-var sBatchRemoveRoleInput_accessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchRemoveRoleInput_accessorIds})
-var sBatchRemoveRoleInput_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eBatchRemoveRoleInput_role})
-var sBatchRemoveRoleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveRoleOutput, Members: &mBatchRemoveRoleOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveRoleOutput})
-var sBatchRemoveRoleOutput_removedAccessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removedAccessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eBatchRemoveRoleOutput_removedAccessorIds})
-var sBatchRemoveRoleOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchErrorList, Members: &m_BatchErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchRemoveRoleOutput_errors})
-var sCreateChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelInput, Members: &mCreateChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelInput})
-var sCreateChannelInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eCreateChannelInput_spaceId})
-var sCreateChannelInput_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_ChannelName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eCreateChannelInput_channelName})
-var sCreateChannelInput_channelDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelDescription", ID: &i_ChannelDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eCreateChannelInput_channelDescription})
-var sCreateChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelOutput, Members: &mCreateChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelOutput})
-var sCreateChannelOutput_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Type: smithy.ShapeTypeString, Ext: &eCreateChannelOutput_channelId})
-var sCreateSpaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpaceInput, Members: &mCreateSpaceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpaceInput})
-var sCreateSpaceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceInput_name})
-var sCreateSpaceInput_subdomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subdomain", ID: &i_SpaceSubdomain, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceInput_subdomain})
-var sCreateSpaceInput_tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tier", ID: &iTierLevel, Members: &mTierLevel, Type: smithy.ShapeTypeEnum, Ext: &eCreateSpaceInput_tier})
-var sCreateSpaceInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_SpaceDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceInput_description})
-var sCreateSpaceInput_userKMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userKMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceInput_userKMSKey})
-var sCreateSpaceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t20, Type: smithy.ShapeTypeMap, Ext: &eCreateSpaceInput_tags})
-var sCreateSpaceInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceInput_roleArn})
-var sCreateSpaceInput_supportedEmailDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedEmailDomains", ID: &iSupportedEmailDomainsParameters, Members: &mSupportedEmailDomainsParameters, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpaceInput_supportedEmailDomains})
-var sCreateSpaceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpaceOutput, Members: &mCreateSpaceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpaceOutput})
-var sCreateSpaceOutput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceOutput_spaceId})
-var sDeleteSpaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpaceInput, Members: &mDeleteSpaceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSpaceInput})
-var sDeleteSpaceInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeleteSpaceInput_spaceId})
-var sDeregisterAdminInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterAdminInput, Members: &mDeregisterAdminInput, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterAdminInput})
-var sDeregisterAdminInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeregisterAdminInput_spaceId})
-var sDeregisterAdminInput_adminId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminId", ID: &i_AdminId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeregisterAdminInput_adminId})
-var sGetChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelInput, Members: &mGetChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelInput})
-var sGetChannelInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetChannelInput_spaceId})
-var sGetChannelInput_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetChannelInput_channelId})
-var sGetChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelOutput, Members: &mGetChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelOutput})
-var sGetChannelOutput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eGetChannelOutput_spaceId})
-var sGetChannelOutput_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Type: smithy.ShapeTypeString, Ext: &eGetChannelOutput_channelId})
-var sGetChannelOutput_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_ChannelName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetChannelOutput_channelName})
-var sGetChannelOutput_channelDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelDescription", ID: &i_ChannelDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetChannelOutput_channelDescription})
-var sGetChannelOutput_createDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelOutput_createDateTime})
-var sGetChannelOutput_deleteDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelOutput_deleteDateTime})
-var sGetChannelOutput_channelRoles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRoles", ID: &i_ChannelRoles, Members: &m_ChannelRoles, Type: smithy.ShapeTypeMap, Ext: &eGetChannelOutput_channelRoles})
-var sGetChannelOutput_channelStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelStatus", ID: &iChannelStatus, Members: &mChannelStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetChannelOutput_channelStatus})
-var sGetSpaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpaceInput, Members: &mGetSpaceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSpaceInput})
-var sGetSpaceInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetSpaceInput_spaceId})
-var sGetSpaceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpaceOutput, Members: &mGetSpaceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSpaceOutput})
-var sGetSpaceOutput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_spaceId})
-var sGetSpaceOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_arn})
-var sGetSpaceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_name})
-var sGetSpaceOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ProvisioningStatus, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_status})
-var sGetSpaceOutput_configurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationStatus", ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSpaceOutput_configurationStatus})
-var sGetSpaceOutput_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_clientId})
-var sGetSpaceOutput_identityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityStoreId", ID: &i_IdentityStoreId, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_identityStoreId})
-var sGetSpaceOutput_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_applicationArn})
-var sGetSpaceOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_SpaceDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_description})
-var sGetSpaceOutput_vanityDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vanityDomainStatus", ID: &iVanityDomainStatus, Members: &mVanityDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSpaceOutput_vanityDomainStatus})
-var sGetSpaceOutput_vanityDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vanityDomain", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_vanityDomain})
-var sGetSpaceOutput_randomDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "randomDomain", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_randomDomain})
-var sGetSpaceOutput_customerRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_customerRoleArn})
-var sGetSpaceOutput_createDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSpaceOutput_createDateTime})
-var sGetSpaceOutput_deleteDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteDateTime", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSpaceOutput_deleteDateTime})
-var sGetSpaceOutput_tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tier", ID: &iTierLevel, Members: &mTierLevel, Type: smithy.ShapeTypeEnum, Ext: &eGetSpaceOutput_tier})
-var sGetSpaceOutput_storageLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageLimit", ID: &i_StorageLimit, Type: smithy.ShapeTypeLong, Ext: &eGetSpaceOutput_storageLimit})
-var sGetSpaceOutput_userAdmins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAdmins", ID: &i_UserAdmins, Members: &m_UserAdmins, Type: smithy.ShapeTypeList, Ext: &eGetSpaceOutput_userAdmins})
-var sGetSpaceOutput_groupAdmins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupAdmins", ID: &i_GroupAdmins, Members: &m_GroupAdmins, Type: smithy.ShapeTypeList, Ext: &eGetSpaceOutput_groupAdmins})
-var sGetSpaceOutput_roles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roles", ID: &i_Roles, Members: &m_Roles, Type: smithy.ShapeTypeMap, Ext: &eGetSpaceOutput_roles})
-var sGetSpaceOutput_userKMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userKMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eGetSpaceOutput_userKMSKey})
-var sGetSpaceOutput_userCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userCount", ID: &i_UserCount, Type: smithy.ShapeTypeInteger, Ext: &eGetSpaceOutput_userCount})
-var sGetSpaceOutput_contentSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSize", ID: &i_ContentSize, Type: smithy.ShapeTypeLong, Ext: &eGetSpaceOutput_contentSize})
-var sGetSpaceOutput_supportedEmailDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedEmailDomains", ID: &iSupportedEmailDomainsStatus, Members: &mSupportedEmailDomainsStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetSpaceOutput_supportedEmailDomains})
-var sListChannelsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsInput, Members: &mListChannelsInput, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsInput})
-var sListChannelsInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListChannelsInput_spaceId})
-var sListChannelsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListChannelsInput_nextToken})
-var sListChannelsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListChannelsLimit, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eListChannelsInput_maxResults})
-var sListChannelsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsOutput, Members: &mListChannelsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsOutput})
-var sListChannelsOutput_channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channels", ID: &i_ChannelsList, Members: &m_ChannelsList, Type: smithy.ShapeTypeList, Ext: &eListChannelsOutput_channels})
-var sListChannelsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListChannelsOutput_nextToken})
-var sListSpacesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpacesInput, Members: &mListSpacesInput, Type: smithy.ShapeTypeStructure, Ext: &eListSpacesInput})
-var sListSpacesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListSpacesInput_nextToken})
-var sListSpacesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListSpacesLimit, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eListSpacesInput_maxResults})
-var sListSpacesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpacesOutput, Members: &mListSpacesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSpacesOutput})
-var sListSpacesOutput_spaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaces", ID: &i_SpacesList, Members: &m_SpacesList, Type: smithy.ShapeTypeList, Ext: &eListSpacesOutput_spaces})
-var sListSpacesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSpacesOutput_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t20, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sRegisterAdminInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterAdminInput, Members: &mRegisterAdminInput, Type: smithy.ShapeTypeStructure, Ext: &eRegisterAdminInput})
-var sRegisterAdminInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eRegisterAdminInput_spaceId})
-var sRegisterAdminInput_adminId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminId", ID: &i_AdminId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eRegisterAdminInput_adminId})
-var sSendInvitesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendInvitesInput, Members: &mSendInvitesInput, Type: smithy.ShapeTypeStructure, Ext: &eSendInvitesInput})
-var sSendInvitesInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eSendInvitesInput_spaceId})
-var sSendInvitesInput_accessorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessorIds", ID: &i_AccessorIdList, Members: &m_AccessorIdList, Type: smithy.ShapeTypeList, Ext: &eSendInvitesInput_accessorIds})
-var sSendInvitesInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_InviteTitle, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eSendInvitesInput_title})
-var sSendInvitesInput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_InviteBody, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eSendInvitesInput_body})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t20, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t33, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelInput, Members: &mUpdateChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelInput})
-var sUpdateChannelInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelInput_spaceId})
-var sUpdateChannelInput_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_ChannelId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelInput_channelId})
-var sUpdateChannelInput_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_ChannelName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelInput_channelName})
-var sUpdateChannelInput_channelDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelDescription", ID: &i_ChannelDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelInput_channelDescription})
-var sUpdateChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelOutput})
-var sUpdateSpaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpaceInput, Members: &mUpdateSpaceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpaceInput})
-var sUpdateSpaceInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUpdateSpaceInput_spaceId})
-var sUpdateSpaceInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_SpaceDescription, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eUpdateSpaceInput_description})
-var sUpdateSpaceInput_tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tier", ID: &iTierLevel, Members: &mTierLevel, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSpaceInput_tier})
-var sUpdateSpaceInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateSpaceInput_roleArn})
-var sUpdateSpaceInput_supportedEmailDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedEmailDomains", ID: &iSupportedEmailDomainsParameters, Members: &mSupportedEmailDomainsParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpaceInput_supportedEmailDomains})
-
-var BatchAddChannelRoleToAccessors = &sBatchAddChannelRoleToAccessors
-
-var BatchAddRole = &sBatchAddRole
-
-var BatchRemoveChannelRoleFromAccessors = &sBatchRemoveChannelRoleFromAccessors
-
-var BatchRemoveRole = &sBatchRemoveRole
-
-var CreateChannel = &sCreateChannel
-
-var CreateSpace = &sCreateSpace
-
-var DeleteSpace = &sDeleteSpace
-
-var DeregisterAdmin = &sDeregisterAdmin
-
-var GetChannel = &sGetChannel
-
-var GetSpace = &sGetSpace
-
-var ListChannels = &sListChannels
-
-var ListSpaces = &sListSpaces
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterAdmin = &sRegisterAdmin
-
-var SendInvites = &sSendInvites
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateChannel = &sUpdateChannel
-
-var UpdateSpace = &sUpdateSpace
-
-var _RepostSpace = &s_RepostSpace
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccessorId = &s_AccessorId
-
-var _AccessorIdList = &s_AccessorIdList
-var _AccessorIdList_member = &s_AccessorIdList_member
-
-var _AdminId = &s_AdminId
-
-var _AllowedDomainsList = &s_AllowedDomainsList
-var _AllowedDomainsList_member = &s_AllowedDomainsList_member
-
-var _Arn = &s_Arn
-
-var BatchError = &sBatchError
-var BatchError_accessorId = &sBatchError_accessorId
-var BatchError_error = &sBatchError_error
-var BatchError_message = &sBatchError_message
-
-var _BatchErrorList = &s_BatchErrorList
-var _BatchErrorList_member = &s_BatchErrorList_member
-
-var ChannelData = &sChannelData
-var ChannelData_spaceId = &sChannelData_spaceId
-var ChannelData_channelId = &sChannelData_channelId
-var ChannelData_channelName = &sChannelData_channelName
-var ChannelData_channelDescription = &sChannelData_channelDescription
-var ChannelData_createDateTime = &sChannelData_createDateTime
-var ChannelData_deleteDateTime = &sChannelData_deleteDateTime
-var ChannelData_channelStatus = &sChannelData_channelStatus
-var ChannelData_userCount = &sChannelData_userCount
-var ChannelData_groupCount = &sChannelData_groupCount
-
-var _ChannelDescription = &s_ChannelDescription
-
-var _ChannelId = &s_ChannelId
-
-var _ChannelName = &s_ChannelName
-
-var ChannelRole = &sChannelRole
-var ChannelRole_ASKER = &sChannelRole_ASKER
-var ChannelRole_EXPERT = &sChannelRole_EXPERT
-var ChannelRole_MODERATOR = &sChannelRole_MODERATOR
-var ChannelRole_SUPPORTREQUESTOR = &sChannelRole_SUPPORTREQUESTOR
-
-var _ChannelRoleList = &s_ChannelRoleList
-var _ChannelRoleList_member = &s_ChannelRoleList_member
-
-var _ChannelRoles = &s_ChannelRoles
-var _ChannelRoles_key = &s_ChannelRoles_key
-var _ChannelRoles_value = &s_ChannelRoles_value
-
-var _ChannelsList = &s_ChannelsList
-var _ChannelsList_member = &s_ChannelsList_member
-
-var ChannelStatus = &sChannelStatus
-var ChannelStatus_CREATED = &sChannelStatus_CREATED
-var ChannelStatus_CREATING = &sChannelStatus_CREATING
-var ChannelStatus_CREATE_FAILED = &sChannelStatus_CREATE_FAILED
-var ChannelStatus_DELETED = &sChannelStatus_DELETED
-var ChannelStatus_DELETING = &sChannelStatus_DELETING
-var ChannelStatus_DELETE_FAILED = &sChannelStatus_DELETE_FAILED
-
-var _ClientId = &s_ClientId
-
-var ConfigurationStatus = &sConfigurationStatus
-var ConfigurationStatus_CONFIGURED = &sConfigurationStatus_CONFIGURED
-var ConfigurationStatus_UNCONFIGURED = &sConfigurationStatus_UNCONFIGURED
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _ContentSize = &s_ContentSize
-
-var _EmailDomain = &s_EmailDomain
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var FeatureEnableParameter = &sFeatureEnableParameter
-var FeatureEnableParameter_ENABLED = &sFeatureEnableParameter_ENABLED
-var FeatureEnableParameter_DISABLED = &sFeatureEnableParameter_DISABLED
-
-var FeatureEnableStatus = &sFeatureEnableStatus
-var FeatureEnableStatus_ENABLED = &sFeatureEnableStatus_ENABLED
-var FeatureEnableStatus_DISABLED = &sFeatureEnableStatus_DISABLED
-var FeatureEnableStatus_NOT_ALLOWED = &sFeatureEnableStatus_NOT_ALLOWED
-
-var _GroupAdmins = &s_GroupAdmins
-var _GroupAdmins_member = &s_GroupAdmins_member
-
-var _GroupCount = &s_GroupCount
-
-var _IdentityStoreId = &s_IdentityStoreId
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _InviteBody = &s_InviteBody
-
-var _InviteTitle = &s_InviteTitle
-
-var _KMSKey = &s_KMSKey
-
-var _ListChannelsLimit = &s_ListChannelsLimit
-
-var _ListSpacesLimit = &s_ListSpacesLimit
-
-var _ProvisioningStatus = &s_ProvisioningStatus
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var Role = &sRole
-var Role_EXPERT = &sRole_EXPERT
-var Role_MODERATOR = &sRole_MODERATOR
-var Role_ADMINISTRATOR = &sRole_ADMINISTRATOR
-var Role_SUPPORTREQUESTOR = &sRole_SUPPORTREQUESTOR
-
-var _RoleList = &s_RoleList
-var _RoleList_member = &s_RoleList_member
-
-var _Roles = &s_Roles
-var _Roles_key = &s_Roles_key
-var _Roles_value = &s_Roles_value
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var SpaceData = &sSpaceData
-var SpaceData_spaceId = &sSpaceData_spaceId
-var SpaceData_arn = &sSpaceData_arn
-var SpaceData_name = &sSpaceData_name
-var SpaceData_description = &sSpaceData_description
-var SpaceData_status = &sSpaceData_status
-var SpaceData_configurationStatus = &sSpaceData_configurationStatus
-var SpaceData_vanityDomainStatus = &sSpaceData_vanityDomainStatus
-var SpaceData_vanityDomain = &sSpaceData_vanityDomain
-var SpaceData_randomDomain = &sSpaceData_randomDomain
-var SpaceData_tier = &sSpaceData_tier
-var SpaceData_storageLimit = &sSpaceData_storageLimit
-var SpaceData_createDateTime = &sSpaceData_createDateTime
-var SpaceData_deleteDateTime = &sSpaceData_deleteDateTime
-var SpaceData_userKMSKey = &sSpaceData_userKMSKey
-var SpaceData_userCount = &sSpaceData_userCount
-var SpaceData_contentSize = &sSpaceData_contentSize
-var SpaceData_supportedEmailDomains = &sSpaceData_supportedEmailDomains
-
-var _SpaceDescription = &s_SpaceDescription
-
-var _SpaceId = &s_SpaceId
-
-var _SpaceName = &s_SpaceName
-
-var _SpacesList = &s_SpacesList
-var _SpacesList_member = &s_SpacesList_member
-
-var _SpaceSubdomain = &s_SpaceSubdomain
-
-var _StorageLimit = &s_StorageLimit
-
-var SupportedEmailDomainsParameters = &sSupportedEmailDomainsParameters
-var SupportedEmailDomainsParameters_enabled = &sSupportedEmailDomainsParameters_enabled
-var SupportedEmailDomainsParameters_allowedDomains = &sSupportedEmailDomainsParameters_allowedDomains
-
-var SupportedEmailDomainsStatus = &sSupportedEmailDomainsStatus
-var SupportedEmailDomainsStatus_enabled = &sSupportedEmailDomainsStatus_enabled
-var SupportedEmailDomainsStatus_allowedDomains = &sSupportedEmailDomainsStatus_allowedDomains
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var TierLevel = &sTierLevel
-var TierLevel_BASIC = &sTierLevel_BASIC
-var TierLevel_STANDARD = &sTierLevel_STANDARD
-
-var _Url = &s_Url
-
-var _UserAdmins = &s_UserAdmins
-var _UserAdmins_member = &s_UserAdmins_member
-
-var _UserCount = &s_UserCount
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var VanityDomainStatus = &sVanityDomainStatus
-var VanityDomainStatus_PENDING = &sVanityDomainStatus_PENDING
-var VanityDomainStatus_APPROVED = &sVanityDomainStatus_APPROVED
-var VanityDomainStatus_UNAPPROVED = &sVanityDomainStatus_UNAPPROVED
-
-var BatchAddChannelRoleToAccessorsInput = &sBatchAddChannelRoleToAccessorsInput
-var BatchAddChannelRoleToAccessorsInput_spaceId = &sBatchAddChannelRoleToAccessorsInput_spaceId
-var BatchAddChannelRoleToAccessorsInput_channelId = &sBatchAddChannelRoleToAccessorsInput_channelId
-var BatchAddChannelRoleToAccessorsInput_accessorIds = &sBatchAddChannelRoleToAccessorsInput_accessorIds
-var BatchAddChannelRoleToAccessorsInput_channelRole = &sBatchAddChannelRoleToAccessorsInput_channelRole
-
-var BatchAddChannelRoleToAccessorsOutput = &sBatchAddChannelRoleToAccessorsOutput
-var BatchAddChannelRoleToAccessorsOutput_addedAccessorIds = &sBatchAddChannelRoleToAccessorsOutput_addedAccessorIds
-var BatchAddChannelRoleToAccessorsOutput_errors = &sBatchAddChannelRoleToAccessorsOutput_errors
-
-var BatchAddRoleInput = &sBatchAddRoleInput
-var BatchAddRoleInput_spaceId = &sBatchAddRoleInput_spaceId
-var BatchAddRoleInput_accessorIds = &sBatchAddRoleInput_accessorIds
-var BatchAddRoleInput_role = &sBatchAddRoleInput_role
-
-var BatchAddRoleOutput = &sBatchAddRoleOutput
-var BatchAddRoleOutput_addedAccessorIds = &sBatchAddRoleOutput_addedAccessorIds
-var BatchAddRoleOutput_errors = &sBatchAddRoleOutput_errors
-
-var BatchRemoveChannelRoleFromAccessorsInput = &sBatchRemoveChannelRoleFromAccessorsInput
-var BatchRemoveChannelRoleFromAccessorsInput_spaceId = &sBatchRemoveChannelRoleFromAccessorsInput_spaceId
-var BatchRemoveChannelRoleFromAccessorsInput_channelId = &sBatchRemoveChannelRoleFromAccessorsInput_channelId
-var BatchRemoveChannelRoleFromAccessorsInput_accessorIds = &sBatchRemoveChannelRoleFromAccessorsInput_accessorIds
-var BatchRemoveChannelRoleFromAccessorsInput_channelRole = &sBatchRemoveChannelRoleFromAccessorsInput_channelRole
-
-var BatchRemoveChannelRoleFromAccessorsOutput = &sBatchRemoveChannelRoleFromAccessorsOutput
-var BatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds = &sBatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds
-var BatchRemoveChannelRoleFromAccessorsOutput_errors = &sBatchRemoveChannelRoleFromAccessorsOutput_errors
-
-var BatchRemoveRoleInput = &sBatchRemoveRoleInput
-var BatchRemoveRoleInput_spaceId = &sBatchRemoveRoleInput_spaceId
-var BatchRemoveRoleInput_accessorIds = &sBatchRemoveRoleInput_accessorIds
-var BatchRemoveRoleInput_role = &sBatchRemoveRoleInput_role
-
-var BatchRemoveRoleOutput = &sBatchRemoveRoleOutput
-var BatchRemoveRoleOutput_removedAccessorIds = &sBatchRemoveRoleOutput_removedAccessorIds
-var BatchRemoveRoleOutput_errors = &sBatchRemoveRoleOutput_errors
-
-var CreateChannelInput = &sCreateChannelInput
-var CreateChannelInput_spaceId = &sCreateChannelInput_spaceId
-var CreateChannelInput_channelName = &sCreateChannelInput_channelName
-var CreateChannelInput_channelDescription = &sCreateChannelInput_channelDescription
-
-var CreateChannelOutput = &sCreateChannelOutput
-var CreateChannelOutput_channelId = &sCreateChannelOutput_channelId
-
-var CreateSpaceInput = &sCreateSpaceInput
-var CreateSpaceInput_name = &sCreateSpaceInput_name
-var CreateSpaceInput_subdomain = &sCreateSpaceInput_subdomain
-var CreateSpaceInput_tier = &sCreateSpaceInput_tier
-var CreateSpaceInput_description = &sCreateSpaceInput_description
-var CreateSpaceInput_userKMSKey = &sCreateSpaceInput_userKMSKey
-var CreateSpaceInput_tags = &sCreateSpaceInput_tags
-var CreateSpaceInput_roleArn = &sCreateSpaceInput_roleArn
-var CreateSpaceInput_supportedEmailDomains = &sCreateSpaceInput_supportedEmailDomains
-
-var CreateSpaceOutput = &sCreateSpaceOutput
-var CreateSpaceOutput_spaceId = &sCreateSpaceOutput_spaceId
-
-var DeleteSpaceInput = &sDeleteSpaceInput
-var DeleteSpaceInput_spaceId = &sDeleteSpaceInput_spaceId
-
-var DeregisterAdminInput = &sDeregisterAdminInput
-var DeregisterAdminInput_spaceId = &sDeregisterAdminInput_spaceId
-var DeregisterAdminInput_adminId = &sDeregisterAdminInput_adminId
-
-var GetChannelInput = &sGetChannelInput
-var GetChannelInput_spaceId = &sGetChannelInput_spaceId
-var GetChannelInput_channelId = &sGetChannelInput_channelId
-
-var GetChannelOutput = &sGetChannelOutput
-var GetChannelOutput_spaceId = &sGetChannelOutput_spaceId
-var GetChannelOutput_channelId = &sGetChannelOutput_channelId
-var GetChannelOutput_channelName = &sGetChannelOutput_channelName
-var GetChannelOutput_channelDescription = &sGetChannelOutput_channelDescription
-var GetChannelOutput_createDateTime = &sGetChannelOutput_createDateTime
-var GetChannelOutput_deleteDateTime = &sGetChannelOutput_deleteDateTime
-var GetChannelOutput_channelRoles = &sGetChannelOutput_channelRoles
-var GetChannelOutput_channelStatus = &sGetChannelOutput_channelStatus
-
-var GetSpaceInput = &sGetSpaceInput
-var GetSpaceInput_spaceId = &sGetSpaceInput_spaceId
-
-var GetSpaceOutput = &sGetSpaceOutput
-var GetSpaceOutput_spaceId = &sGetSpaceOutput_spaceId
-var GetSpaceOutput_arn = &sGetSpaceOutput_arn
-var GetSpaceOutput_name = &sGetSpaceOutput_name
-var GetSpaceOutput_status = &sGetSpaceOutput_status
-var GetSpaceOutput_configurationStatus = &sGetSpaceOutput_configurationStatus
-var GetSpaceOutput_clientId = &sGetSpaceOutput_clientId
-var GetSpaceOutput_identityStoreId = &sGetSpaceOutput_identityStoreId
-var GetSpaceOutput_applicationArn = &sGetSpaceOutput_applicationArn
-var GetSpaceOutput_description = &sGetSpaceOutput_description
-var GetSpaceOutput_vanityDomainStatus = &sGetSpaceOutput_vanityDomainStatus
-var GetSpaceOutput_vanityDomain = &sGetSpaceOutput_vanityDomain
-var GetSpaceOutput_randomDomain = &sGetSpaceOutput_randomDomain
-var GetSpaceOutput_customerRoleArn = &sGetSpaceOutput_customerRoleArn
-var GetSpaceOutput_createDateTime = &sGetSpaceOutput_createDateTime
-var GetSpaceOutput_deleteDateTime = &sGetSpaceOutput_deleteDateTime
-var GetSpaceOutput_tier = &sGetSpaceOutput_tier
-var GetSpaceOutput_storageLimit = &sGetSpaceOutput_storageLimit
-var GetSpaceOutput_userAdmins = &sGetSpaceOutput_userAdmins
-var GetSpaceOutput_groupAdmins = &sGetSpaceOutput_groupAdmins
-var GetSpaceOutput_roles = &sGetSpaceOutput_roles
-var GetSpaceOutput_userKMSKey = &sGetSpaceOutput_userKMSKey
-var GetSpaceOutput_userCount = &sGetSpaceOutput_userCount
-var GetSpaceOutput_contentSize = &sGetSpaceOutput_contentSize
-var GetSpaceOutput_supportedEmailDomains = &sGetSpaceOutput_supportedEmailDomains
-
-var ListChannelsInput = &sListChannelsInput
-var ListChannelsInput_spaceId = &sListChannelsInput_spaceId
-var ListChannelsInput_nextToken = &sListChannelsInput_nextToken
-var ListChannelsInput_maxResults = &sListChannelsInput_maxResults
-
-var ListChannelsOutput = &sListChannelsOutput
-var ListChannelsOutput_channels = &sListChannelsOutput_channels
-var ListChannelsOutput_nextToken = &sListChannelsOutput_nextToken
-
-var ListSpacesInput = &sListSpacesInput
-var ListSpacesInput_nextToken = &sListSpacesInput_nextToken
-var ListSpacesInput_maxResults = &sListSpacesInput_maxResults
-
-var ListSpacesOutput = &sListSpacesOutput
-var ListSpacesOutput_spaces = &sListSpacesOutput_spaces
-var ListSpacesOutput_nextToken = &sListSpacesOutput_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RegisterAdminInput = &sRegisterAdminInput
-var RegisterAdminInput_spaceId = &sRegisterAdminInput_spaceId
-var RegisterAdminInput_adminId = &sRegisterAdminInput_adminId
-
-var SendInvitesInput = &sSendInvitesInput
-var SendInvitesInput_spaceId = &sSendInvitesInput_spaceId
-var SendInvitesInput_accessorIds = &sSendInvitesInput_accessorIds
-var SendInvitesInput_title = &sSendInvitesInput_title
-var SendInvitesInput_body = &sSendInvitesInput_body
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateChannelInput = &sUpdateChannelInput
-var UpdateChannelInput_spaceId = &sUpdateChannelInput_spaceId
-var UpdateChannelInput_channelId = &sUpdateChannelInput_channelId
-var UpdateChannelInput_channelName = &sUpdateChannelInput_channelName
-var UpdateChannelInput_channelDescription = &sUpdateChannelInput_channelDescription
-
-var UpdateChannelOutput = &sUpdateChannelOutput
-
-var UpdateSpaceInput = &sUpdateSpaceInput
-var UpdateSpaceInput_spaceId = &sUpdateSpaceInput_spaceId
-var UpdateSpaceInput_description = &sUpdateSpaceInput_description
-var UpdateSpaceInput_tier = &sUpdateSpaceInput_tier
-var UpdateSpaceInput_roleArn = &sUpdateSpaceInput_roleArn
-var UpdateSpaceInput_supportedEmailDomains = &sUpdateSpaceInput_supportedEmailDomains
-
-var RepostSpace = &smithy.ServiceSchema{Schema: &s_RepostSpace, Version: "2022-05-13"}
+var sqjks = s(&iqjks, nil, &t1, kO, &eqjks)
+var sz3V6 = s(&iz3V6, nil, &t2, kO, &ez3V6)
+var sZxns = s(&iZxns, nil, &t3, kO, &eZxns)
+var sZ35s = s(&iZ35s, nil, &t4, kO, &eZ35s)
+var sl2tk = s(&il2tk, nil, &t5, kO, &el2tk)
+var s6UYv = s(&i6UYv, nil, &t6, kO, &e6UYv)
+var szjbo = s(&izjbo, nil, &t7, kO, &ezjbo)
+var s0mky = s(&i0mky, nil, &t8, kO, &e0mky)
+var s9TDX = s(&i9TDX, nil, &t9, kO, &e9TDX)
+var sCO1F = s(&iCO1F, nil, &t10, kO, &eCO1F)
+var s6PzG = s(&i6PzG, nil, &t11, kO, &e6PzG)
+var s0FYl = s(&i0FYl, nil, &t12, kO, &e0FYl)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var s2JLA = s(&i2JLA, nil, &t14, kO, &e2JLA)
+var sZe4I = s(&iZe4I, nil, &t15, kO, &eZe4I)
+var sTF9d = s(&iTF9d, nil, &t16, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t17, kO, &edZFM)
+var sY72D = s(&iY72D, nil, &t18, kO, &eY72D)
+var swMQ0 = s(&iwMQ0, nil, &t19, kO, &ewMQ0)
+var s1XMY = s(&i1XMY, nil, nil, kV, &e1XMY)
+var srhKV = s(&irhKV, &mrhKV, &t20, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s7X6s = s(&i7X6s, nil, nil, ks, &e7X6s)
+var sgYGC = s(&igYGC, &mgYGC, nil, kL, &egYGC)
+var s0l77 = f("member", &i7X6s, nil, nil, ks, &e0l77)
+var sCJIK = s(&iCJIK, nil, nil, ks, &eCJIK)
+var ssLfG = s(&isLfG, &msLfG, nil, kL, &esLfG)
+var sKUM5 = f("member", &iA6dh, nil, &t21, ks, &eKUM5)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sQjWr = s(&iQjWr, &mQjWr, nil, kT, &eQjWr)
+var soNrN = f("accessorId", &i7X6s, nil, nil, ks, &eoNrN)
+var sS8W0 = f("error", &iw8IN, nil, nil, ki, &eS8W0)
+var sqDbb = f("message", &iuPT3, nil, nil, ks, &eqDbb)
+var sLPEL = s(&iLPEL, &mLPEL, nil, kL, &eLPEL)
+var sIvP5 = f("member", &iQjWr, &mQjWr, nil, kT, &eIvP5)
+var sxEBW = s(&ixEBW, &mxEBW, nil, kT, &exEBW)
+var sfbOT = f("spaceId", &irbUF, nil, nil, ks, &efbOT)
+var shNPi = f("channelId", &ilxnD, nil, nil, ks, &ehNPi)
+var swKr7 = f("channelName", &iOosH, nil, &t21, ks, &ewKr7)
+var sPDns = f("channelDescription", &ipYoY, nil, &t21, ks, &ePDns)
+var sGUj6 = f("createDateTime", &pTimestamp, nil, &t22, kt, &eGUj6)
+var sXLqu = f("deleteDateTime", &pTimestamp, nil, &t22, kt, &eXLqu)
+var spmqx = f("channelStatus", &iSsJn, &mSsJn, nil, ke, &epmqx)
+var s4RtY = f("userCount", &igxfy, nil, nil, ki, &e4RtY)
+var sfPze = f("groupCount", &inqHP, nil, nil, ki, &efPze)
+var spYoY = s(&ipYoY, nil, &t23, ks, &epYoY)
+var slxnD = s(&ilxnD, nil, nil, ks, &elxnD)
+var sOosH = s(&iOosH, nil, &t23, ks, &eOosH)
+var sdOw6 = s(&idOw6, &mdOw6, nil, ke, &edOw6)
+var sOM7W = f("ASKER", &pUnit, nil, nil, kT, &eOM7W)
+var s9wjy = f("EXPERT", &pUnit, nil, nil, kT, &e9wjy)
+var sfpZm = f("MODERATOR", &pUnit, nil, nil, kT, &efpZm)
+var smeYT = f("SUPPORTREQUESTOR", &pUnit, nil, nil, kT, &emeYT)
+var s2gRR = s(&i2gRR, &m2gRR, nil, kL, &e2gRR)
+var sqSpB = f("member", &idOw6, &mdOw6, nil, ke, &eqSpB)
+var su5o2 = s(&iu5o2, &mu5o2, nil, kM, &eu5o2)
+var sm3PC = f("key", &i7X6s, nil, nil, ks, &em3PC)
+var snUcp = f("value", &i2gRR, &m2gRR, nil, kL, &enUcp)
+var ste92 = s(&ite92, &mte92, nil, kL, &ete92)
+var s46kw = f("member", &ixEBW, &mxEBW, nil, kT, &e46kw)
+var sSsJn = s(&iSsJn, &mSsJn, nil, ke, &eSsJn)
+var sRlem = f("CREATED", &pUnit, nil, nil, kT, &eRlem)
+var s4lJ9 = f("CREATING", &pUnit, nil, nil, kT, &e4lJ9)
+var samSH = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eamSH)
+var svohJ = f("DELETED", &pUnit, nil, nil, kT, &evohJ)
+var s0y6z = f("DELETING", &pUnit, nil, nil, kT, &e0y6z)
+var sdMze = f("DELETE_FAILED", &pUnit, nil, nil, kT, &edMze)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var sgt6R = s(&igt6R, &mgt6R, nil, ke, &egt6R)
+var sJ1my = f("CONFIGURED", &pUnit, nil, nil, kT, &eJ1my)
+var saIPX = f("UNCONFIGURED", &pUnit, nil, nil, kT, &eaIPX)
+var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var spkHD = s(&ipkHD, nil, nil, kl, &epkHD)
+var sA6dh = s(&iA6dh, nil, &t23, ks, &eA6dh)
+var sw8IN = s(&iw8IN, nil, nil, ki, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var syj7E = s(&iyj7E, &myj7E, nil, ke, &eyj7E)
+var syed5 = f("ENABLED", &pUnit, nil, nil, kT, &eyed5)
+var sgUFz = f("DISABLED", &pUnit, nil, nil, kT, &egUFz)
+var sPPxH = s(&iPPxH, &mPPxH, nil, ke, &ePPxH)
+var sBGvq = f("ENABLED", &pUnit, nil, nil, kT, &eBGvq)
+var sFsck = f("DISABLED", &pUnit, nil, nil, kT, &eFsck)
+var st5Mf = f("NOT_ALLOWED", &pUnit, nil, nil, kT, &et5Mf)
+var sGvJS = s(&iGvJS, &mGvJS, nil, kL, &eGvJS)
+var swNAx = f("member", &iCJIK, nil, nil, ks, &ewNAx)
+var snqHP = s(&inqHP, nil, nil, ki, &enqHP)
+var skdoH = s(&ikdoH, nil, nil, ks, &ekdoH)
+var sw1MU = s(&iw1MU, &mw1MU, &t25, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t26, ki, &eYgVK)
+var sVTDC = s(&iVTDC, nil, &t23, ks, &eVTDC)
+var soS5O = s(&ioS5O, nil, &t23, ks, &eoS5O)
+var ssis7 = s(&isis7, nil, nil, ks, &esis7)
+var sS1Ik = s(&iS1Ik, nil, nil, ki, &eS1Ik)
+var sCePY = s(&iCePY, nil, nil, ki, &eCePY)
+var s9TFE = s(&i9TFE, nil, nil, ks, &e9TFE)
+var svunP = s(&ivunP, &mvunP, &t27, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var scrw3 = s(&icrw3, &mcrw3, nil, ke, &ecrw3)
+var sCtB8 = f("EXPERT", &pUnit, nil, nil, kT, &eCtB8)
+var socmo = f("MODERATOR", &pUnit, nil, nil, kT, &eocmo)
+var ss1tq = f("ADMINISTRATOR", &pUnit, nil, nil, kT, &es1tq)
+var sUZRQ = f("SUPPORTREQUESTOR", &pUnit, nil, nil, kT, &eUZRQ)
+var sbnHf = s(&ibnHf, &mbnHf, nil, kL, &ebnHf)
+var sMpR4 = f("member", &icrw3, &mcrw3, nil, ke, &eMpR4)
+var sDnbX = s(&iDnbX, &mDnbX, nil, kM, &eDnbX)
+var s1vdC = f("key", &i7X6s, nil, nil, ks, &e1vdC)
+var sb0TT = f("value", &ibnHf, &mbnHf, nil, kL, &eb0TT)
+var s0a0b = s(&i0a0b, &m0a0b, &t28, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sVwPw = s(&iVwPw, &mVwPw, nil, kT, &eVwPw)
+var s8kHo = f("spaceId", &irbUF, nil, nil, ks, &e8kHo)
+var sXpS0 = f("arn", &ic9eP, nil, nil, ks, &eXpS0)
+var sBnyE = f("name", &iYK78, nil, &t21, ks, &eBnyE)
+var s9NQN = f("description", &iDs0O, nil, &t21, ks, &e9NQN)
+var s8x3f = f("status", &i9TFE, nil, nil, ks, &e8x3f)
+var sQkMg = f("configurationStatus", &igt6R, &mgt6R, nil, ke, &eQkMg)
+var sNL6w = f("vanityDomainStatus", &itEiu, &mtEiu, nil, ke, &eNL6w)
+var szMoC = f("vanityDomain", &i0vDA, nil, nil, ks, &ezMoC)
+var s7He6 = f("randomDomain", &i0vDA, nil, nil, ks, &e7He6)
+var sxCGK = f("tier", &iMUho, &mMUho, nil, ke, &exCGK)
+var sCuPT = f("storageLimit", &ikrRA, nil, nil, kl, &eCuPT)
+var s8byR = f("createDateTime", &pTimestamp, nil, &t22, kt, &e8byR)
+var s4Kq6 = f("deleteDateTime", &pTimestamp, nil, &t22, kt, &e4Kq6)
+var sALfG = f("userKMSKey", &isis7, nil, nil, ks, &eALfG)
+var sabfi = f("userCount", &igxfy, nil, nil, ki, &eabfi)
+var sAbZA = f("contentSize", &ipkHD, nil, nil, kl, &eAbZA)
+var s0MDW = f("supportedEmailDomains", &iA0wN, &mA0wN, nil, kT, &e0MDW)
+var sDs0O = s(&iDs0O, nil, &t23, ks, &eDs0O)
+var srbUF = s(&irbUF, nil, nil, ks, &erbUF)
+var sYK78 = s(&iYK78, nil, &t23, ks, &eYK78)
+var sg3aL = s(&ig3aL, &mg3aL, nil, kL, &eg3aL)
+var s7JVu = f("member", &iVwPw, &mVwPw, nil, kT, &e7JVu)
+var scUYK = s(&icUYK, nil, nil, ks, &ecUYK)
+var skrRA = s(&ikrRA, nil, nil, kl, &ekrRA)
+var sTDsz = s(&iTDsz, &mTDsz, nil, kT, &eTDsz)
+var sKYdN = f("enabled", &iyj7E, &myj7E, nil, ke, &eKYdN)
+var sNDEK = f("allowedDomains", &isLfG, &msLfG, nil, kL, &eNDEK)
+var sA0wN = s(&iA0wN, &mA0wN, nil, kT, &eA0wN)
+var svLMG = f("enabled", &iPPxH, &mPPxH, nil, ke, &evLMG)
+var sCcbV = f("allowedDomains", &isLfG, &msLfG, nil, kL, &eCcbV)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, &t23, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t29, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t26, ki, &ezMF9)
+var sMUho = s(&iMUho, &mMUho, nil, ke, &eMUho)
+var s7Tac = f("BASIC", &pUnit, nil, nil, kT, &e7Tac)
+var sNRFO = f("STANDARD", &pUnit, nil, nil, kT, &eNRFO)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sigCs = s(&iigCs, &migCs, nil, kL, &eigCs)
+var sbMHh = f("member", &iCJIK, nil, nil, ks, &ebMHh)
+var sgxfy = s(&igxfy, nil, nil, ki, &egxfy)
+var sOfYK = s(&iOfYK, &mOfYK, &t30, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var stEiu = s(&itEiu, &mtEiu, nil, ke, &etEiu)
+var smOKk = f("PENDING", &pUnit, nil, nil, kT, &emOKk)
+var sRc5l = f("APPROVED", &pUnit, nil, nil, kT, &eRc5l)
+var sy2j3 = f("UNAPPROVED", &pUnit, nil, nil, kT, &ey2j3)
+var sU1Lb = s(&iU1Lb, &mU1Lb, nil, kT, &eU1Lb)
+var s9r01 = f("spaceId", &irbUF, nil, &t31, ks, &e9r01)
+var s4eTE = f("channelId", &ilxnD, nil, &t31, ks, &e4eTE)
+var sIo1N = f("accessorIds", &igYGC, &mgYGC, nil, kL, &eIo1N)
+var smYII = f("channelRole", &idOw6, &mdOw6, nil, ke, &emYII)
+var sfFpp = s(&ifFpp, &mfFpp, nil, kT, &efFpp)
+var s2A7D = f("addedAccessorIds", &igYGC, &mgYGC, nil, kL, &e2A7D)
+var sHmNR = f("errors", &iLPEL, &mLPEL, nil, kL, &eHmNR)
+var sBCOu = s(&iBCOu, &mBCOu, nil, kT, &eBCOu)
+var sbiKM = f("spaceId", &irbUF, nil, &t31, ks, &ebiKM)
+var sRlEg = f("accessorIds", &igYGC, &mgYGC, nil, kL, &eRlEg)
+var sLnLq = f("role", &icrw3, &mcrw3, nil, ke, &eLnLq)
+var sKS11 = s(&iKS11, &mKS11, nil, kT, &eKS11)
+var s1fe2 = f("addedAccessorIds", &igYGC, &mgYGC, nil, kL, &e1fe2)
+var sCxMS = f("errors", &iLPEL, &mLPEL, nil, kL, &eCxMS)
+var sjM5m = s(&ijM5m, &mjM5m, nil, kT, &ejM5m)
+var sc730 = f("spaceId", &irbUF, nil, &t31, ks, &ec730)
+var s893L = f("channelId", &ilxnD, nil, &t31, ks, &e893L)
+var sA9Rh = f("accessorIds", &igYGC, &mgYGC, nil, kL, &eA9Rh)
+var sOgcS = f("channelRole", &idOw6, &mdOw6, nil, ke, &eOgcS)
+var srZNI = s(&irZNI, &mrZNI, nil, kT, &erZNI)
+var ss0Dc = f("removedAccessorIds", &igYGC, &mgYGC, nil, kL, &es0Dc)
+var swdkB = f("errors", &iLPEL, &mLPEL, nil, kL, &ewdkB)
+var sbjmP = s(&ibjmP, &mbjmP, nil, kT, &ebjmP)
+var s0he3 = f("spaceId", &irbUF, nil, &t31, ks, &e0he3)
+var sEvtQ = f("accessorIds", &igYGC, &mgYGC, nil, kL, &eEvtQ)
+var sgffS = f("role", &icrw3, &mcrw3, nil, ke, &egffS)
+var s5UWU = s(&i5UWU, &m5UWU, nil, kT, &e5UWU)
+var sQPRj = f("removedAccessorIds", &igYGC, &mgYGC, nil, kL, &eQPRj)
+var stwQm = f("errors", &iLPEL, &mLPEL, nil, kL, &etwQm)
+var svgdX = s(&ivgdX, &mvgdX, nil, kT, &evgdX)
+var sCpBU = f("spaceId", &irbUF, nil, &t31, ks, &eCpBU)
+var sg6Ho = f("channelName", &iOosH, nil, &t21, ks, &eg6Ho)
+var sT5Hv = f("channelDescription", &ipYoY, nil, &t21, ks, &eT5Hv)
+var sWuDn = s(&iWuDn, &mWuDn, nil, kT, &eWuDn)
+var sT0nZ = f("channelId", &ilxnD, nil, nil, ks, &eT0nZ)
+var skzPc = s(&ikzPc, &mkzPc, nil, kT, &ekzPc)
+var sbkSE = f("name", &iYK78, nil, &t21, ks, &ebkSE)
+var sLVdS = f("subdomain", &icUYK, nil, nil, ks, &eLVdS)
+var sS96l = f("tier", &iMUho, &mMUho, nil, ke, &eS96l)
+var ssKV7 = f("description", &iDs0O, nil, &t21, ks, &esKV7)
+var sUcXf = f("userKMSKey", &isis7, nil, nil, ks, &eUcXf)
+var sQr1B = f("tags", &ioKcR, &moKcR, &t21, kM, &eQr1B)
+var sKIrS = f("roleArn", &ic9eP, nil, nil, ks, &eKIrS)
+var sRd55 = f("supportedEmailDomains", &iTDsz, &mTDsz, nil, kT, &eRd55)
+var szGgJ = s(&izGgJ, &mzGgJ, nil, kT, &ezGgJ)
+var sWNrb = f("spaceId", &irbUF, nil, nil, ks, &eWNrb)
+var sZoLf = s(&iZoLf, &mZoLf, nil, kT, &eZoLf)
+var sdiQ3 = f("spaceId", &irbUF, nil, &t31, ks, &ediQ3)
+var sPc4r = s(&iPc4r, &mPc4r, nil, kT, &ePc4r)
+var sFfRs = f("spaceId", &irbUF, nil, &t31, ks, &eFfRs)
+var skTsR = f("adminId", &iCJIK, nil, &t31, ks, &ekTsR)
+var sT2fN = s(&iT2fN, &mT2fN, nil, kT, &eT2fN)
+var sRVQi = f("spaceId", &irbUF, nil, &t31, ks, &eRVQi)
+var sgqgY = f("channelId", &ilxnD, nil, &t31, ks, &egqgY)
+var sLQKJ = s(&iLQKJ, &mLQKJ, nil, kT, &eLQKJ)
+var sHyKZ = f("spaceId", &irbUF, nil, nil, ks, &eHyKZ)
+var s59JT = f("channelId", &ilxnD, nil, nil, ks, &e59JT)
+var skeZR = f("channelName", &iOosH, nil, &t21, ks, &ekeZR)
+var sy6Hs = f("channelDescription", &ipYoY, nil, &t21, ks, &ey6Hs)
+var s0ILI = f("createDateTime", &pTimestamp, nil, &t22, kt, &e0ILI)
+var sQ9RN = f("deleteDateTime", &pTimestamp, nil, &t22, kt, &eQ9RN)
+var sKX9S = f("channelRoles", &iu5o2, &mu5o2, nil, kM, &eKX9S)
+var sDJE5 = f("channelStatus", &iSsJn, &mSsJn, nil, ke, &eDJE5)
+var sh2gO = s(&ih2gO, &mh2gO, nil, kT, &eh2gO)
+var sylIi = f("spaceId", &irbUF, nil, &t31, ks, &eylIi)
+var szj5n = s(&izj5n, &mzj5n, nil, kT, &ezj5n)
+var sZapD = f("spaceId", &irbUF, nil, nil, ks, &eZapD)
+var skMiH = f("arn", &ic9eP, nil, nil, ks, &ekMiH)
+var skUwI = f("name", &iYK78, nil, &t21, ks, &ekUwI)
+var seQ4S = f("status", &i9TFE, nil, nil, ks, &eeQ4S)
+var sXGg3 = f("configurationStatus", &igt6R, &mgt6R, nil, ke, &eXGg3)
+var sE3Hu = f("clientId", &iMLTc, nil, nil, ks, &eE3Hu)
+var sxc1m = f("identityStoreId", &ikdoH, nil, nil, ks, &exc1m)
+var sBcQt = f("applicationArn", &ic9eP, nil, nil, ks, &eBcQt)
+var sXzIJ = f("description", &iDs0O, nil, &t21, ks, &eXzIJ)
+var szqt7 = f("vanityDomainStatus", &itEiu, &mtEiu, nil, ke, &ezqt7)
+var sgg88 = f("vanityDomain", &i0vDA, nil, nil, ks, &egg88)
+var s6jST = f("randomDomain", &i0vDA, nil, nil, ks, &e6jST)
+var s71fN = f("customerRoleArn", &ic9eP, nil, nil, ks, &e71fN)
+var sDF2B = f("createDateTime", &pTimestamp, nil, &t22, kt, &eDF2B)
+var syZih = f("deleteDateTime", &pTimestamp, nil, &t22, kt, &eyZih)
+var sHgep = f("tier", &iMUho, &mMUho, nil, ke, &eHgep)
+var s7r5m = f("storageLimit", &ikrRA, nil, nil, kl, &e7r5m)
+var sGjiO = f("userAdmins", &iigCs, &migCs, nil, kL, &eGjiO)
+var svBzY = f("groupAdmins", &iGvJS, &mGvJS, nil, kL, &evBzY)
+var sTTVe = f("roles", &iDnbX, &mDnbX, nil, kM, &eTTVe)
+var sWxL0 = f("userKMSKey", &isis7, nil, nil, ks, &eWxL0)
+var submV = f("userCount", &igxfy, nil, nil, ki, &eubmV)
+var sZdza = f("contentSize", &ipkHD, nil, nil, kl, &eZdza)
+var smdrF = f("supportedEmailDomains", &iA0wN, &mA0wN, nil, kT, &emdrF)
+var sblhJ = s(&iblhJ, &mblhJ, nil, kT, &eblhJ)
+var syd2y = f("spaceId", &irbUF, nil, &t31, ks, &eyd2y)
+var s0bXL = f("nextToken", &pString, nil, &t32, ks, &e0bXL)
+var sS5vv = f("maxResults", &iS1Ik, nil, &t33, ki, &eS5vv)
+var sQdyj = s(&iQdyj, &mQdyj, nil, kT, &eQdyj)
+var s3rRl = f("channels", &ite92, &mte92, nil, kL, &e3rRl)
+var sxAmQ = f("nextToken", &pString, nil, nil, ks, &exAmQ)
+var srtCG = s(&irtCG, &mrtCG, nil, kT, &ertCG)
+var sybCB = f("nextToken", &pString, nil, &t32, ks, &eybCB)
+var sLXpA = f("maxResults", &iCePY, nil, &t33, ki, &eLXpA)
+var sEhVn = s(&iEhVn, &mEhVn, nil, kT, &eEhVn)
+var sepu3 = f("spaces", &ig3aL, &mg3aL, nil, kL, &eepu3)
+var s53iB = f("nextToken", &pString, nil, nil, ks, &e53iB)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t31, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, &t21, kM, &eHWdi)
+var sQ0ib = s(&iQ0ib, &mQ0ib, nil, kT, &eQ0ib)
+var s69s1 = f("spaceId", &irbUF, nil, &t31, ks, &e69s1)
+var sWiQW = f("adminId", &iCJIK, nil, &t31, ks, &eWiQW)
+var slc2h = s(&ilc2h, &mlc2h, nil, kT, &elc2h)
+var s5Y5I = f("spaceId", &irbUF, nil, &t31, ks, &e5Y5I)
+var sgCeB = f("accessorIds", &igYGC, &mgYGC, nil, kL, &egCeB)
+var sp09z = f("title", &ioS5O, nil, &t21, ks, &ep09z)
+var s51CA = f("body", &iVTDC, nil, &t21, ks, &e51CA)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t31, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, &t21, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t31, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t34, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sVtKP = s(&iVtKP, &mVtKP, nil, kT, &eVtKP)
+var smtwL = f("spaceId", &irbUF, nil, &t31, ks, &emtwL)
+var soJxL = f("channelId", &ilxnD, nil, &t31, ks, &eoJxL)
+var s0fFO = f("channelName", &iOosH, nil, &t21, ks, &e0fFO)
+var sVXGc = f("channelDescription", &ipYoY, nil, &t21, ks, &eVXGc)
+var sdPPF = s(&idPPF, nil, nil, kT, &edPPF)
+var smnMx = s(&imnMx, &mmnMx, nil, kT, &emnMx)
+var swfKt = f("spaceId", &irbUF, nil, &t31, ks, &ewfKt)
+var sXvQN = f("description", &iDs0O, nil, &t21, ks, &eXvQN)
+var sLg3q = f("tier", &iMUho, &mMUho, nil, ke, &eLg3q)
+var sX3pj = f("roleArn", &ic9eP, nil, nil, ks, &eX3pj)
+var sgLO1 = f("supportedEmailDomains", &iTDsz, &mTDsz, nil, kT, &egLO1)
+
+var BatchAddChannelRoleToAccessors = &sqjks
+
+var BatchAddRole = &sz3V6
+
+var BatchRemoveChannelRoleFromAccessors = &sZxns
+
+var BatchRemoveRole = &sZ35s
+
+var CreateChannel = &sl2tk
+
+var CreateSpace = &s6UYv
+
+var DeleteSpace = &szjbo
+
+var DeregisterAdmin = &s0mky
+
+var GetChannel = &s9TDX
+
+var GetSpace = &sCO1F
+
+var ListChannels = &s6PzG
+
+var ListSpaces = &s0FYl
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterAdmin = &s2JLA
+
+var SendInvites = &sZe4I
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateChannel = &sY72D
+
+var UpdateSpace = &swMQ0
+
+var _RepostSpace = &s1XMY
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccessorId = &s7X6s
+
+var _AccessorIdList = &sgYGC
+var _AccessorIdList_member = &s0l77
+
+var _AdminId = &sCJIK
+
+var _AllowedDomainsList = &ssLfG
+var _AllowedDomainsList_member = &sKUM5
+
+var _Arn = &sc9eP
+
+var BatchError = &sQjWr
+var BatchError_accessorId = &soNrN
+var BatchError_error = &sS8W0
+var BatchError_message = &sqDbb
+
+var _BatchErrorList = &sLPEL
+var _BatchErrorList_member = &sIvP5
+
+var ChannelData = &sxEBW
+var ChannelData_spaceId = &sfbOT
+var ChannelData_channelId = &shNPi
+var ChannelData_channelName = &swKr7
+var ChannelData_channelDescription = &sPDns
+var ChannelData_createDateTime = &sGUj6
+var ChannelData_deleteDateTime = &sXLqu
+var ChannelData_channelStatus = &spmqx
+var ChannelData_userCount = &s4RtY
+var ChannelData_groupCount = &sfPze
+
+var _ChannelDescription = &spYoY
+
+var _ChannelId = &slxnD
+
+var _ChannelName = &sOosH
+
+var ChannelRole = &sdOw6
+var ChannelRole_ASKER = &sOM7W
+var ChannelRole_EXPERT = &s9wjy
+var ChannelRole_MODERATOR = &sfpZm
+var ChannelRole_SUPPORTREQUESTOR = &smeYT
+
+var _ChannelRoleList = &s2gRR
+var _ChannelRoleList_member = &sqSpB
+
+var _ChannelRoles = &su5o2
+var _ChannelRoles_key = &sm3PC
+var _ChannelRoles_value = &snUcp
+
+var _ChannelsList = &ste92
+var _ChannelsList_member = &s46kw
+
+var ChannelStatus = &sSsJn
+var ChannelStatus_CREATED = &sRlem
+var ChannelStatus_CREATING = &s4lJ9
+var ChannelStatus_CREATE_FAILED = &samSH
+var ChannelStatus_DELETED = &svohJ
+var ChannelStatus_DELETING = &s0y6z
+var ChannelStatus_DELETE_FAILED = &sdMze
+
+var _ClientId = &sMLTc
+
+var ConfigurationStatus = &sgt6R
+var ConfigurationStatus_CONFIGURED = &sJ1my
+var ConfigurationStatus_UNCONFIGURED = &saIPX
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _ContentSize = &spkHD
+
+var _EmailDomain = &sA6dh
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var FeatureEnableParameter = &syj7E
+var FeatureEnableParameter_ENABLED = &syed5
+var FeatureEnableParameter_DISABLED = &sgUFz
+
+var FeatureEnableStatus = &sPPxH
+var FeatureEnableStatus_ENABLED = &sBGvq
+var FeatureEnableStatus_DISABLED = &sFsck
+var FeatureEnableStatus_NOT_ALLOWED = &st5Mf
+
+var _GroupAdmins = &sGvJS
+var _GroupAdmins_member = &swNAx
+
+var _GroupCount = &snqHP
+
+var _IdentityStoreId = &skdoH
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _InviteBody = &sVTDC
+
+var _InviteTitle = &soS5O
+
+var _KMSKey = &ssis7
+
+var _ListChannelsLimit = &sS1Ik
+
+var _ListSpacesLimit = &sCePY
+
+var _ProvisioningStatus = &s9TFE
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var Role = &scrw3
+var Role_EXPERT = &sCtB8
+var Role_MODERATOR = &socmo
+var Role_ADMINISTRATOR = &ss1tq
+var Role_SUPPORTREQUESTOR = &sUZRQ
+
+var _RoleList = &sbnHf
+var _RoleList_member = &sMpR4
+
+var _Roles = &sDnbX
+var _Roles_key = &s1vdC
+var _Roles_value = &sb0TT
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var SpaceData = &sVwPw
+var SpaceData_spaceId = &s8kHo
+var SpaceData_arn = &sXpS0
+var SpaceData_name = &sBnyE
+var SpaceData_description = &s9NQN
+var SpaceData_status = &s8x3f
+var SpaceData_configurationStatus = &sQkMg
+var SpaceData_vanityDomainStatus = &sNL6w
+var SpaceData_vanityDomain = &szMoC
+var SpaceData_randomDomain = &s7He6
+var SpaceData_tier = &sxCGK
+var SpaceData_storageLimit = &sCuPT
+var SpaceData_createDateTime = &s8byR
+var SpaceData_deleteDateTime = &s4Kq6
+var SpaceData_userKMSKey = &sALfG
+var SpaceData_userCount = &sabfi
+var SpaceData_contentSize = &sAbZA
+var SpaceData_supportedEmailDomains = &s0MDW
+
+var _SpaceDescription = &sDs0O
+
+var _SpaceId = &srbUF
+
+var _SpaceName = &sYK78
+
+var _SpacesList = &sg3aL
+var _SpacesList_member = &s7JVu
+
+var _SpaceSubdomain = &scUYK
+
+var _StorageLimit = &skrRA
+
+var SupportedEmailDomainsParameters = &sTDsz
+var SupportedEmailDomainsParameters_enabled = &sKYdN
+var SupportedEmailDomainsParameters_allowedDomains = &sNDEK
+
+var SupportedEmailDomainsStatus = &sA0wN
+var SupportedEmailDomainsStatus_enabled = &svLMG
+var SupportedEmailDomainsStatus_allowedDomains = &sCcbV
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TierLevel = &sMUho
+var TierLevel_BASIC = &s7Tac
+var TierLevel_STANDARD = &sNRFO
+
+var _Url = &s0vDA
+
+var _UserAdmins = &sigCs
+var _UserAdmins_member = &sbMHh
+
+var _UserCount = &sgxfy
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var VanityDomainStatus = &stEiu
+var VanityDomainStatus_PENDING = &smOKk
+var VanityDomainStatus_APPROVED = &sRc5l
+var VanityDomainStatus_UNAPPROVED = &sy2j3
+
+var BatchAddChannelRoleToAccessorsInput = &sU1Lb
+var BatchAddChannelRoleToAccessorsInput_spaceId = &s9r01
+var BatchAddChannelRoleToAccessorsInput_channelId = &s4eTE
+var BatchAddChannelRoleToAccessorsInput_accessorIds = &sIo1N
+var BatchAddChannelRoleToAccessorsInput_channelRole = &smYII
+
+var BatchAddChannelRoleToAccessorsOutput = &sfFpp
+var BatchAddChannelRoleToAccessorsOutput_addedAccessorIds = &s2A7D
+var BatchAddChannelRoleToAccessorsOutput_errors = &sHmNR
+
+var BatchAddRoleInput = &sBCOu
+var BatchAddRoleInput_spaceId = &sbiKM
+var BatchAddRoleInput_accessorIds = &sRlEg
+var BatchAddRoleInput_role = &sLnLq
+
+var BatchAddRoleOutput = &sKS11
+var BatchAddRoleOutput_addedAccessorIds = &s1fe2
+var BatchAddRoleOutput_errors = &sCxMS
+
+var BatchRemoveChannelRoleFromAccessorsInput = &sjM5m
+var BatchRemoveChannelRoleFromAccessorsInput_spaceId = &sc730
+var BatchRemoveChannelRoleFromAccessorsInput_channelId = &s893L
+var BatchRemoveChannelRoleFromAccessorsInput_accessorIds = &sA9Rh
+var BatchRemoveChannelRoleFromAccessorsInput_channelRole = &sOgcS
+
+var BatchRemoveChannelRoleFromAccessorsOutput = &srZNI
+var BatchRemoveChannelRoleFromAccessorsOutput_removedAccessorIds = &ss0Dc
+var BatchRemoveChannelRoleFromAccessorsOutput_errors = &swdkB
+
+var BatchRemoveRoleInput = &sbjmP
+var BatchRemoveRoleInput_spaceId = &s0he3
+var BatchRemoveRoleInput_accessorIds = &sEvtQ
+var BatchRemoveRoleInput_role = &sgffS
+
+var BatchRemoveRoleOutput = &s5UWU
+var BatchRemoveRoleOutput_removedAccessorIds = &sQPRj
+var BatchRemoveRoleOutput_errors = &stwQm
+
+var CreateChannelInput = &svgdX
+var CreateChannelInput_spaceId = &sCpBU
+var CreateChannelInput_channelName = &sg6Ho
+var CreateChannelInput_channelDescription = &sT5Hv
+
+var CreateChannelOutput = &sWuDn
+var CreateChannelOutput_channelId = &sT0nZ
+
+var CreateSpaceInput = &skzPc
+var CreateSpaceInput_name = &sbkSE
+var CreateSpaceInput_subdomain = &sLVdS
+var CreateSpaceInput_tier = &sS96l
+var CreateSpaceInput_description = &ssKV7
+var CreateSpaceInput_userKMSKey = &sUcXf
+var CreateSpaceInput_tags = &sQr1B
+var CreateSpaceInput_roleArn = &sKIrS
+var CreateSpaceInput_supportedEmailDomains = &sRd55
+
+var CreateSpaceOutput = &szGgJ
+var CreateSpaceOutput_spaceId = &sWNrb
+
+var DeleteSpaceInput = &sZoLf
+var DeleteSpaceInput_spaceId = &sdiQ3
+
+var DeregisterAdminInput = &sPc4r
+var DeregisterAdminInput_spaceId = &sFfRs
+var DeregisterAdminInput_adminId = &skTsR
+
+var GetChannelInput = &sT2fN
+var GetChannelInput_spaceId = &sRVQi
+var GetChannelInput_channelId = &sgqgY
+
+var GetChannelOutput = &sLQKJ
+var GetChannelOutput_spaceId = &sHyKZ
+var GetChannelOutput_channelId = &s59JT
+var GetChannelOutput_channelName = &skeZR
+var GetChannelOutput_channelDescription = &sy6Hs
+var GetChannelOutput_createDateTime = &s0ILI
+var GetChannelOutput_deleteDateTime = &sQ9RN
+var GetChannelOutput_channelRoles = &sKX9S
+var GetChannelOutput_channelStatus = &sDJE5
+
+var GetSpaceInput = &sh2gO
+var GetSpaceInput_spaceId = &sylIi
+
+var GetSpaceOutput = &szj5n
+var GetSpaceOutput_spaceId = &sZapD
+var GetSpaceOutput_arn = &skMiH
+var GetSpaceOutput_name = &skUwI
+var GetSpaceOutput_status = &seQ4S
+var GetSpaceOutput_configurationStatus = &sXGg3
+var GetSpaceOutput_clientId = &sE3Hu
+var GetSpaceOutput_identityStoreId = &sxc1m
+var GetSpaceOutput_applicationArn = &sBcQt
+var GetSpaceOutput_description = &sXzIJ
+var GetSpaceOutput_vanityDomainStatus = &szqt7
+var GetSpaceOutput_vanityDomain = &sgg88
+var GetSpaceOutput_randomDomain = &s6jST
+var GetSpaceOutput_customerRoleArn = &s71fN
+var GetSpaceOutput_createDateTime = &sDF2B
+var GetSpaceOutput_deleteDateTime = &syZih
+var GetSpaceOutput_tier = &sHgep
+var GetSpaceOutput_storageLimit = &s7r5m
+var GetSpaceOutput_userAdmins = &sGjiO
+var GetSpaceOutput_groupAdmins = &svBzY
+var GetSpaceOutput_roles = &sTTVe
+var GetSpaceOutput_userKMSKey = &sWxL0
+var GetSpaceOutput_userCount = &submV
+var GetSpaceOutput_contentSize = &sZdza
+var GetSpaceOutput_supportedEmailDomains = &smdrF
+
+var ListChannelsInput = &sblhJ
+var ListChannelsInput_spaceId = &syd2y
+var ListChannelsInput_nextToken = &s0bXL
+var ListChannelsInput_maxResults = &sS5vv
+
+var ListChannelsOutput = &sQdyj
+var ListChannelsOutput_channels = &s3rRl
+var ListChannelsOutput_nextToken = &sxAmQ
+
+var ListSpacesInput = &srtCG
+var ListSpacesInput_nextToken = &sybCB
+var ListSpacesInput_maxResults = &sLXpA
+
+var ListSpacesOutput = &sEhVn
+var ListSpacesOutput_spaces = &sepu3
+var ListSpacesOutput_nextToken = &s53iB
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterAdminInput = &sQ0ib
+var RegisterAdminInput_spaceId = &s69s1
+var RegisterAdminInput_adminId = &sWiQW
+
+var SendInvitesInput = &slc2h
+var SendInvitesInput_spaceId = &s5Y5I
+var SendInvitesInput_accessorIds = &sgCeB
+var SendInvitesInput_title = &sp09z
+var SendInvitesInput_body = &s51CA
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateChannelInput = &sVtKP
+var UpdateChannelInput_spaceId = &smtwL
+var UpdateChannelInput_channelId = &soJxL
+var UpdateChannelInput_channelName = &s0fFO
+var UpdateChannelInput_channelDescription = &sVXGc
+
+var UpdateChannelOutput = &sdPPF
+
+var UpdateSpaceInput = &smnMx
+var UpdateSpaceInput_spaceId = &swfKt
+var UpdateSpaceInput_description = &sXvQN
+var UpdateSpaceInput_tier = &sLg3q
+var UpdateSpaceInput_roleArn = &sX3pj
+var UpdateSpaceInput_supportedEmailDomains = &sgLO1
+
+var RepostSpace = &smithy.ServiceSchema{Schema: &s1XMY, Version: "2022-05-13"}

@@ -7,4254 +7,3498 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateDeliveryStream                                                          smithy.SchemaExtensions
-	eDeleteDeliveryStream                                                          smithy.SchemaExtensions
-	eDescribeDeliveryStream                                                        smithy.SchemaExtensions
-	eListDeliveryStreams                                                           smithy.SchemaExtensions
-	eListTagsForDeliveryStream                                                     smithy.SchemaExtensions
-	ePutRecord                                                                     smithy.SchemaExtensions
-	ePutRecordBatch                                                                smithy.SchemaExtensions
-	eStartDeliveryStreamEncryption                                                 smithy.SchemaExtensions
-	eStopDeliveryStreamEncryption                                                  smithy.SchemaExtensions
-	eTagDeliveryStream                                                             smithy.SchemaExtensions
-	eUntagDeliveryStream                                                           smithy.SchemaExtensions
-	eUpdateDestination                                                             smithy.SchemaExtensions
-	e_Firehose_20150804                                                            smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessBufferingHints                                      smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessBufferingHints_IntervalInSeconds                    smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessBufferingHints_SizeInMBs                            smithy.SchemaExtensions
-	e_AmazonOpenSearchServerlessBufferingIntervalInSeconds                         smithy.SchemaExtensions
-	e_AmazonOpenSearchServerlessBufferingSizeInMBs                                 smithy.SchemaExtensions
-	e_AmazonOpenSearchServerlessCollectionEndpoint                                 smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration                            smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_RoleARN                    smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint         smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_IndexName                  smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_BufferingHints             smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_RetryOptions               smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode               smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_S3Configuration            smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration    smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions   smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration           smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription                              smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_RoleARN                      smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint           smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_IndexName                    smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_BufferingHints               smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_RetryOptions                 smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_S3BackupMode                 smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription     smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration      smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions     smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription  smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate                                   smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_RoleARN                           smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint                smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_IndexName                         smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_BufferingHints                    smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_RetryOptions                      smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_S3Update                          smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration           smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions          smithy.SchemaExtensions
-	e_AmazonOpenSearchServerlessIndexName                                          smithy.SchemaExtensions
-	e_AmazonOpenSearchServerlessRetryDurationInSeconds                             smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessRetryOptions                                        smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessRetryOptions_DurationInSeconds                      smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessS3BackupMode                                        smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly                    smithy.SchemaExtensions
-	eAmazonOpenSearchServerlessS3BackupMode_AllDocuments                           smithy.SchemaExtensions
-	eAmazonopensearchserviceBufferingHints                                         smithy.SchemaExtensions
-	eAmazonopensearchserviceBufferingHints_IntervalInSeconds                       smithy.SchemaExtensions
-	eAmazonopensearchserviceBufferingHints_SizeInMBs                               smithy.SchemaExtensions
-	e_AmazonopensearchserviceBufferingIntervalInSeconds                            smithy.SchemaExtensions
-	e_AmazonopensearchserviceBufferingSizeInMBs                                    smithy.SchemaExtensions
-	e_AmazonopensearchserviceClusterEndpoint                                       smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration                               smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_RoleARN                       smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_DomainARN                     smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_ClusterEndpoint               smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_IndexName                     smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_TypeName                      smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod           smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_BufferingHints                smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_RetryOptions                  smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_S3BackupMode                  smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_S3Configuration               smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration       smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions      smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_VpcConfiguration              smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationConfiguration_DocumentIdOptions             smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription                                 smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_RoleARN                         smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_DomainARN                       smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_ClusterEndpoint                 smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_IndexName                       smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_TypeName                        smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_IndexRotationPeriod             smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_BufferingHints                  smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_RetryOptions                    smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_S3BackupMode                    smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_S3DestinationDescription        smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_ProcessingConfiguration         smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions        smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_VpcConfigurationDescription     smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationDescription_DocumentIdOptions               smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate                                      smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_RoleARN                              smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_DomainARN                            smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_ClusterEndpoint                      smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_IndexName                            smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_TypeName                             smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_IndexRotationPeriod                  smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_BufferingHints                       smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_RetryOptions                         smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_S3Update                             smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_ProcessingConfiguration              smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions             smithy.SchemaExtensions
-	eAmazonopensearchserviceDestinationUpdate_DocumentIdOptions                    smithy.SchemaExtensions
-	e_AmazonopensearchserviceDomainARN                                             smithy.SchemaExtensions
-	e_AmazonopensearchserviceIndexName                                             smithy.SchemaExtensions
-	eAmazonopensearchserviceIndexRotationPeriod                                    smithy.SchemaExtensions
-	eAmazonopensearchserviceIndexRotationPeriod_NoRotation                         smithy.SchemaExtensions
-	eAmazonopensearchserviceIndexRotationPeriod_OneHour                            smithy.SchemaExtensions
-	eAmazonopensearchserviceIndexRotationPeriod_OneDay                             smithy.SchemaExtensions
-	eAmazonopensearchserviceIndexRotationPeriod_OneWeek                            smithy.SchemaExtensions
-	eAmazonopensearchserviceIndexRotationPeriod_OneMonth                           smithy.SchemaExtensions
-	e_AmazonopensearchserviceRetryDurationInSeconds                                smithy.SchemaExtensions
-	eAmazonopensearchserviceRetryOptions                                           smithy.SchemaExtensions
-	eAmazonopensearchserviceRetryOptions_DurationInSeconds                         smithy.SchemaExtensions
-	eAmazonopensearchserviceS3BackupMode                                           smithy.SchemaExtensions
-	eAmazonopensearchserviceS3BackupMode_FailedDocumentsOnly                       smithy.SchemaExtensions
-	eAmazonopensearchserviceS3BackupMode_AllDocuments                              smithy.SchemaExtensions
-	e_AmazonopensearchserviceTypeName                                              smithy.SchemaExtensions
-	eAuthenticationConfiguration                                                   smithy.SchemaExtensions
-	eAuthenticationConfiguration_RoleARN                                           smithy.SchemaExtensions
-	eAuthenticationConfiguration_Connectivity                                      smithy.SchemaExtensions
-	e_AWSKMSKeyARN                                                                 smithy.SchemaExtensions
-	e_AWSKMSKeyARNForSSE                                                           smithy.SchemaExtensions
-	e_BlockSizeBytes                                                               smithy.SchemaExtensions
-	e_BooleanObject                                                                smithy.SchemaExtensions
-	e_BucketARN                                                                    smithy.SchemaExtensions
-	eBufferingHints                                                                smithy.SchemaExtensions
-	eBufferingHints_SizeInMBs                                                      smithy.SchemaExtensions
-	eBufferingHints_IntervalInSeconds                                              smithy.SchemaExtensions
-	eCatalogConfiguration                                                          smithy.SchemaExtensions
-	eCatalogConfiguration_CatalogARN                                               smithy.SchemaExtensions
-	eCatalogConfiguration_WarehouseLocation                                        smithy.SchemaExtensions
-	eCloudWatchLoggingOptions                                                      smithy.SchemaExtensions
-	eCloudWatchLoggingOptions_Enabled                                              smithy.SchemaExtensions
-	eCloudWatchLoggingOptions_LogGroupName                                         smithy.SchemaExtensions
-	eCloudWatchLoggingOptions_LogStreamName                                        smithy.SchemaExtensions
-	e_ClusterJDBCURL                                                               smithy.SchemaExtensions
-	e_ColumnToJsonKeyMappings                                                      smithy.SchemaExtensions
-	e_ColumnToJsonKeyMappings_key                                                  smithy.SchemaExtensions
-	e_ColumnToJsonKeyMappings_value                                                smithy.SchemaExtensions
-	eCompressionFormat                                                             smithy.SchemaExtensions
-	eCompressionFormat_UNCOMPRESSED                                                smithy.SchemaExtensions
-	eCompressionFormat_GZIP                                                        smithy.SchemaExtensions
-	eCompressionFormat_ZIP                                                         smithy.SchemaExtensions
-	eCompressionFormat_SNAPPY                                                      smithy.SchemaExtensions
-	eCompressionFormat_HADOOP_SNAPPY                                               smithy.SchemaExtensions
-	eConcurrentModificationException                                               smithy.SchemaExtensions
-	eConcurrentModificationException_message                                       smithy.SchemaExtensions
-	eConnectivity                                                                  smithy.SchemaExtensions
-	eConnectivity_PUBLIC                                                           smithy.SchemaExtensions
-	eConnectivity_PRIVATE                                                          smithy.SchemaExtensions
-	eContentEncoding                                                               smithy.SchemaExtensions
-	eContentEncoding_NONE                                                          smithy.SchemaExtensions
-	eContentEncoding_GZIP                                                          smithy.SchemaExtensions
-	eCopyCommand                                                                   smithy.SchemaExtensions
-	eCopyCommand_DataTableName                                                     smithy.SchemaExtensions
-	eCopyCommand_DataTableColumns                                                  smithy.SchemaExtensions
-	eCopyCommand_CopyOptions                                                       smithy.SchemaExtensions
-	e_CopyOptions                                                                  smithy.SchemaExtensions
-	e_CustomTimeZone                                                               smithy.SchemaExtensions
-	e_Data                                                                         smithy.SchemaExtensions
-	e_DatabaseColumnIncludeOrExcludeList                                           smithy.SchemaExtensions
-	e_DatabaseColumnIncludeOrExcludeList_member                                    smithy.SchemaExtensions
-	eDatabaseColumnList                                                            smithy.SchemaExtensions
-	eDatabaseColumnList_Include                                                    smithy.SchemaExtensions
-	eDatabaseColumnList_Exclude                                                    smithy.SchemaExtensions
-	e_DatabaseColumnName                                                           smithy.SchemaExtensions
-	e_DatabaseEndpoint                                                             smithy.SchemaExtensions
-	e_DatabaseIncludeOrExcludeList                                                 smithy.SchemaExtensions
-	e_DatabaseIncludeOrExcludeList_member                                          smithy.SchemaExtensions
-	eDatabaseList                                                                  smithy.SchemaExtensions
-	eDatabaseList_Include                                                          smithy.SchemaExtensions
-	eDatabaseList_Exclude                                                          smithy.SchemaExtensions
-	e_DatabaseName                                                                 smithy.SchemaExtensions
-	e_DatabasePort                                                                 smithy.SchemaExtensions
-	eDatabaseSnapshotInfo                                                          smithy.SchemaExtensions
-	eDatabaseSnapshotInfo_Id                                                       smithy.SchemaExtensions
-	eDatabaseSnapshotInfo_Table                                                    smithy.SchemaExtensions
-	eDatabaseSnapshotInfo_RequestTimestamp                                         smithy.SchemaExtensions
-	eDatabaseSnapshotInfo_RequestedBy                                              smithy.SchemaExtensions
-	eDatabaseSnapshotInfo_Status                                                   smithy.SchemaExtensions
-	eDatabaseSnapshotInfo_FailureDescription                                       smithy.SchemaExtensions
-	e_DatabaseSnapshotInfoList                                                     smithy.SchemaExtensions
-	e_DatabaseSnapshotInfoList_member                                              smithy.SchemaExtensions
-	eDatabaseSourceAuthenticationConfiguration                                     smithy.SchemaExtensions
-	eDatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration         smithy.SchemaExtensions
-	eDatabaseSourceConfiguration                                                   smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_Type                                              smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_Endpoint                                          smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_Port                                              smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_SSLMode                                           smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_Databases                                         smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_Tables                                            smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_Columns                                           smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_SurrogateKeys                                     smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_SnapshotWatermarkTable                            smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration         smithy.SchemaExtensions
-	eDatabaseSourceConfiguration_DatabaseSourceVPCConfiguration                    smithy.SchemaExtensions
-	eDatabaseSourceDescription                                                     smithy.SchemaExtensions
-	eDatabaseSourceDescription_Type                                                smithy.SchemaExtensions
-	eDatabaseSourceDescription_Endpoint                                            smithy.SchemaExtensions
-	eDatabaseSourceDescription_Port                                                smithy.SchemaExtensions
-	eDatabaseSourceDescription_SSLMode                                             smithy.SchemaExtensions
-	eDatabaseSourceDescription_Databases                                           smithy.SchemaExtensions
-	eDatabaseSourceDescription_Tables                                              smithy.SchemaExtensions
-	eDatabaseSourceDescription_Columns                                             smithy.SchemaExtensions
-	eDatabaseSourceDescription_SurrogateKeys                                       smithy.SchemaExtensions
-	eDatabaseSourceDescription_SnapshotWatermarkTable                              smithy.SchemaExtensions
-	eDatabaseSourceDescription_SnapshotInfo                                        smithy.SchemaExtensions
-	eDatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration           smithy.SchemaExtensions
-	eDatabaseSourceDescription_DatabaseSourceVPCConfiguration                      smithy.SchemaExtensions
-	eDatabaseSourceVPCConfiguration                                                smithy.SchemaExtensions
-	eDatabaseSourceVPCConfiguration_VpcEndpointServiceName                         smithy.SchemaExtensions
-	e_DatabaseSurrogateKeyList                                                     smithy.SchemaExtensions
-	e_DatabaseSurrogateKeyList_member                                              smithy.SchemaExtensions
-	e_DatabaseTableIncludeOrExcludeList                                            smithy.SchemaExtensions
-	e_DatabaseTableIncludeOrExcludeList_member                                     smithy.SchemaExtensions
-	eDatabaseTableList                                                             smithy.SchemaExtensions
-	eDatabaseTableList_Include                                                     smithy.SchemaExtensions
-	eDatabaseTableList_Exclude                                                     smithy.SchemaExtensions
-	e_DatabaseTableName                                                            smithy.SchemaExtensions
-	eDatabaseType                                                                  smithy.SchemaExtensions
-	eDatabaseType_MySQL                                                            smithy.SchemaExtensions
-	eDatabaseType_PostgreSQL                                                       smithy.SchemaExtensions
-	eDataFormatConversionConfiguration                                             smithy.SchemaExtensions
-	eDataFormatConversionConfiguration_SchemaConfiguration                         smithy.SchemaExtensions
-	eDataFormatConversionConfiguration_InputFormatConfiguration                    smithy.SchemaExtensions
-	eDataFormatConversionConfiguration_OutputFormatConfiguration                   smithy.SchemaExtensions
-	eDataFormatConversionConfiguration_Enabled                                     smithy.SchemaExtensions
-	e_DataTableColumns                                                             smithy.SchemaExtensions
-	e_DataTableName                                                                smithy.SchemaExtensions
-	eDefaultDocumentIdFormat                                                       smithy.SchemaExtensions
-	eDefaultDocumentIdFormat_FIREHOSE_DEFAULT                                      smithy.SchemaExtensions
-	eDefaultDocumentIdFormat_NO_DOCUMENT_ID                                        smithy.SchemaExtensions
-	e_DeliveryStartTimestamp                                                       smithy.SchemaExtensions
-	e_DeliveryStreamARN                                                            smithy.SchemaExtensions
-	eDeliveryStreamDescription                                                     smithy.SchemaExtensions
-	eDeliveryStreamDescription_DeliveryStreamName                                  smithy.SchemaExtensions
-	eDeliveryStreamDescription_DeliveryStreamARN                                   smithy.SchemaExtensions
-	eDeliveryStreamDescription_DeliveryStreamStatus                                smithy.SchemaExtensions
-	eDeliveryStreamDescription_FailureDescription                                  smithy.SchemaExtensions
-	eDeliveryStreamDescription_DeliveryStreamEncryptionConfiguration               smithy.SchemaExtensions
-	eDeliveryStreamDescription_DeliveryStreamType                                  smithy.SchemaExtensions
-	eDeliveryStreamDescription_VersionId                                           smithy.SchemaExtensions
-	eDeliveryStreamDescription_CreateTimestamp                                     smithy.SchemaExtensions
-	eDeliveryStreamDescription_LastUpdateTimestamp                                 smithy.SchemaExtensions
-	eDeliveryStreamDescription_Source                                              smithy.SchemaExtensions
-	eDeliveryStreamDescription_Destinations                                        smithy.SchemaExtensions
-	eDeliveryStreamDescription_HasMoreDestinations                                 smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfiguration                                         smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfiguration_KeyARN                                  smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfiguration_KeyType                                 smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfiguration_Status                                  smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfiguration_FailureDescription                      smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfigurationInput                                    smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfigurationInput_KeyARN                             smithy.SchemaExtensions
-	eDeliveryStreamEncryptionConfigurationInput_KeyType                            smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus                                                smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus_ENABLED                                        smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus_ENABLING                                       smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus_ENABLING_FAILED                                smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus_DISABLED                                       smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus_DISABLING                                      smithy.SchemaExtensions
-	eDeliveryStreamEncryptionStatus_DISABLING_FAILED                               smithy.SchemaExtensions
-	eDeliveryStreamFailureType                                                     smithy.SchemaExtensions
-	eDeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND                 smithy.SchemaExtensions
-	eDeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED        smithy.SchemaExtensions
-	eDeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED                             smithy.SchemaExtensions
-	eDeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED                             smithy.SchemaExtensions
-	eDeliveryStreamFailureType_KMS_ACCESS_DENIED                                   smithy.SchemaExtensions
-	eDeliveryStreamFailureType_DISABLED_KMS_KEY                                    smithy.SchemaExtensions
-	eDeliveryStreamFailureType_INVALID_KMS_KEY                                     smithy.SchemaExtensions
-	eDeliveryStreamFailureType_KMS_KEY_NOT_FOUND                                   smithy.SchemaExtensions
-	eDeliveryStreamFailureType_KMS_OPT_IN_REQUIRED                                 smithy.SchemaExtensions
-	eDeliveryStreamFailureType_CREATE_ENI_FAILED                                   smithy.SchemaExtensions
-	eDeliveryStreamFailureType_DELETE_ENI_FAILED                                   smithy.SchemaExtensions
-	eDeliveryStreamFailureType_SUBNET_NOT_FOUND                                    smithy.SchemaExtensions
-	eDeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND                            smithy.SchemaExtensions
-	eDeliveryStreamFailureType_ENI_ACCESS_DENIED                                   smithy.SchemaExtensions
-	eDeliveryStreamFailureType_SUBNET_ACCESS_DENIED                                smithy.SchemaExtensions
-	eDeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED                        smithy.SchemaExtensions
-	eDeliveryStreamFailureType_UNKNOWN_ERROR                                       smithy.SchemaExtensions
-	e_DeliveryStreamName                                                           smithy.SchemaExtensions
-	e_DeliveryStreamNameList                                                       smithy.SchemaExtensions
-	e_DeliveryStreamNameList_member                                                smithy.SchemaExtensions
-	eDeliveryStreamStatus                                                          smithy.SchemaExtensions
-	eDeliveryStreamStatus_CREATING                                                 smithy.SchemaExtensions
-	eDeliveryStreamStatus_CREATING_FAILED                                          smithy.SchemaExtensions
-	eDeliveryStreamStatus_DELETING                                                 smithy.SchemaExtensions
-	eDeliveryStreamStatus_DELETING_FAILED                                          smithy.SchemaExtensions
-	eDeliveryStreamStatus_ACTIVE                                                   smithy.SchemaExtensions
-	eDeliveryStreamType                                                            smithy.SchemaExtensions
-	eDeliveryStreamType_DirectPut                                                  smithy.SchemaExtensions
-	eDeliveryStreamType_KinesisStreamAsSource                                      smithy.SchemaExtensions
-	eDeliveryStreamType_MSKAsSource                                                smithy.SchemaExtensions
-	eDeliveryStreamType_DatabaseAsSource                                           smithy.SchemaExtensions
-	e_DeliveryStreamVersionId                                                      smithy.SchemaExtensions
-	e_DescribeDeliveryStreamInputLimit                                             smithy.SchemaExtensions
-	eDeserializer                                                                  smithy.SchemaExtensions
-	eDeserializer_OpenXJsonSerDe                                                   smithy.SchemaExtensions
-	eDeserializer_HiveJsonSerDe                                                    smithy.SchemaExtensions
-	eDestinationDescription                                                        smithy.SchemaExtensions
-	eDestinationDescription_DestinationId                                          smithy.SchemaExtensions
-	eDestinationDescription_S3DestinationDescription                               smithy.SchemaExtensions
-	eDestinationDescription_ExtendedS3DestinationDescription                       smithy.SchemaExtensions
-	eDestinationDescription_RedshiftDestinationDescription                         smithy.SchemaExtensions
-	eDestinationDescription_ElasticsearchDestinationDescription                    smithy.SchemaExtensions
-	eDestinationDescription_AmazonopensearchserviceDestinationDescription          smithy.SchemaExtensions
-	eDestinationDescription_SplunkDestinationDescription                           smithy.SchemaExtensions
-	eDestinationDescription_HttpEndpointDestinationDescription                     smithy.SchemaExtensions
-	eDestinationDescription_SnowflakeDestinationDescription                        smithy.SchemaExtensions
-	eDestinationDescription_AmazonOpenSearchServerlessDestinationDescription       smithy.SchemaExtensions
-	eDestinationDescription_IcebergDestinationDescription                          smithy.SchemaExtensions
-	e_DestinationDescriptionList                                                   smithy.SchemaExtensions
-	e_DestinationDescriptionList_member                                            smithy.SchemaExtensions
-	e_DestinationId                                                                smithy.SchemaExtensions
-	eDestinationTableConfiguration                                                 smithy.SchemaExtensions
-	eDestinationTableConfiguration_DestinationTableName                            smithy.SchemaExtensions
-	eDestinationTableConfiguration_DestinationDatabaseName                         smithy.SchemaExtensions
-	eDestinationTableConfiguration_UniqueKeys                                      smithy.SchemaExtensions
-	eDestinationTableConfiguration_PartitionSpec                                   smithy.SchemaExtensions
-	eDestinationTableConfiguration_S3ErrorOutputPrefix                             smithy.SchemaExtensions
-	e_DestinationTableConfigurationList                                            smithy.SchemaExtensions
-	e_DestinationTableConfigurationList_member                                     smithy.SchemaExtensions
-	eDirectPutSourceConfiguration                                                  smithy.SchemaExtensions
-	eDirectPutSourceConfiguration_ThroughputHintInMBs                              smithy.SchemaExtensions
-	eDirectPutSourceDescription                                                    smithy.SchemaExtensions
-	eDirectPutSourceDescription_ThroughputHintInMBs                                smithy.SchemaExtensions
-	eDocumentIdOptions                                                             smithy.SchemaExtensions
-	eDocumentIdOptions_DefaultDocumentIdFormat                                     smithy.SchemaExtensions
-	eDynamicPartitioningConfiguration                                              smithy.SchemaExtensions
-	eDynamicPartitioningConfiguration_RetryOptions                                 smithy.SchemaExtensions
-	eDynamicPartitioningConfiguration_Enabled                                      smithy.SchemaExtensions
-	eElasticsearchBufferingHints                                                   smithy.SchemaExtensions
-	eElasticsearchBufferingHints_IntervalInSeconds                                 smithy.SchemaExtensions
-	eElasticsearchBufferingHints_SizeInMBs                                         smithy.SchemaExtensions
-	e_ElasticsearchBufferingIntervalInSeconds                                      smithy.SchemaExtensions
-	e_ElasticsearchBufferingSizeInMBs                                              smithy.SchemaExtensions
-	e_ElasticsearchClusterEndpoint                                                 smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration                                         smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_RoleARN                                 smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_DomainARN                               smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_ClusterEndpoint                         smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_IndexName                               smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_TypeName                                smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_IndexRotationPeriod                     smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_BufferingHints                          smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_RetryOptions                            smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_S3BackupMode                            smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_S3Configuration                         smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_ProcessingConfiguration                 smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_CloudWatchLoggingOptions                smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_VpcConfiguration                        smithy.SchemaExtensions
-	eElasticsearchDestinationConfiguration_DocumentIdOptions                       smithy.SchemaExtensions
-	eElasticsearchDestinationDescription                                           smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_RoleARN                                   smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_DomainARN                                 smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_ClusterEndpoint                           smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_IndexName                                 smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_TypeName                                  smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_IndexRotationPeriod                       smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_BufferingHints                            smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_RetryOptions                              smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_S3BackupMode                              smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_S3DestinationDescription                  smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_ProcessingConfiguration                   smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_CloudWatchLoggingOptions                  smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_VpcConfigurationDescription               smithy.SchemaExtensions
-	eElasticsearchDestinationDescription_DocumentIdOptions                         smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate                                                smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_RoleARN                                        smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_DomainARN                                      smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_ClusterEndpoint                                smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_IndexName                                      smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_TypeName                                       smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_IndexRotationPeriod                            smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_BufferingHints                                 smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_RetryOptions                                   smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_S3Update                                       smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_ProcessingConfiguration                        smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_CloudWatchLoggingOptions                       smithy.SchemaExtensions
-	eElasticsearchDestinationUpdate_DocumentIdOptions                              smithy.SchemaExtensions
-	e_ElasticsearchDomainARN                                                       smithy.SchemaExtensions
-	e_ElasticsearchIndexName                                                       smithy.SchemaExtensions
-	eElasticsearchIndexRotationPeriod                                              smithy.SchemaExtensions
-	eElasticsearchIndexRotationPeriod_NoRotation                                   smithy.SchemaExtensions
-	eElasticsearchIndexRotationPeriod_OneHour                                      smithy.SchemaExtensions
-	eElasticsearchIndexRotationPeriod_OneDay                                       smithy.SchemaExtensions
-	eElasticsearchIndexRotationPeriod_OneWeek                                      smithy.SchemaExtensions
-	eElasticsearchIndexRotationPeriod_OneMonth                                     smithy.SchemaExtensions
-	e_ElasticsearchRetryDurationInSeconds                                          smithy.SchemaExtensions
-	eElasticsearchRetryOptions                                                     smithy.SchemaExtensions
-	eElasticsearchRetryOptions_DurationInSeconds                                   smithy.SchemaExtensions
-	eElasticsearchS3BackupMode                                                     smithy.SchemaExtensions
-	eElasticsearchS3BackupMode_FailedDocumentsOnly                                 smithy.SchemaExtensions
-	eElasticsearchS3BackupMode_AllDocuments                                        smithy.SchemaExtensions
-	e_ElasticsearchTypeName                                                        smithy.SchemaExtensions
-	eEncryptionConfiguration                                                       smithy.SchemaExtensions
-	eEncryptionConfiguration_NoEncryptionConfig                                    smithy.SchemaExtensions
-	eEncryptionConfiguration_KMSEncryptionConfig                                   smithy.SchemaExtensions
-	e_ErrorCode                                                                    smithy.SchemaExtensions
-	e_ErrorMessage                                                                 smithy.SchemaExtensions
-	e_ErrorOutputPrefix                                                            smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration                                            smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_RoleARN                                    smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_BucketARN                                  smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_Prefix                                     smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_ErrorOutputPrefix                          smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_BufferingHints                             smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_CompressionFormat                          smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_EncryptionConfiguration                    smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_CloudWatchLoggingOptions                   smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_ProcessingConfiguration                    smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_S3BackupMode                               smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_S3BackupConfiguration                      smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_DataFormatConversionConfiguration          smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration           smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_FileExtension                              smithy.SchemaExtensions
-	eExtendedS3DestinationConfiguration_CustomTimeZone                             smithy.SchemaExtensions
-	eExtendedS3DestinationDescription                                              smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_RoleARN                                      smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_BucketARN                                    smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_Prefix                                       smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_ErrorOutputPrefix                            smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_BufferingHints                               smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_CompressionFormat                            smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_EncryptionConfiguration                      smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_CloudWatchLoggingOptions                     smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_ProcessingConfiguration                      smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_S3BackupMode                                 smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_S3BackupDescription                          smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_DataFormatConversionConfiguration            smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_DynamicPartitioningConfiguration             smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_FileExtension                                smithy.SchemaExtensions
-	eExtendedS3DestinationDescription_CustomTimeZone                               smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate                                                   smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_RoleARN                                           smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_BucketARN                                         smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_Prefix                                            smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_ErrorOutputPrefix                                 smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_BufferingHints                                    smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_CompressionFormat                                 smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_EncryptionConfiguration                           smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_CloudWatchLoggingOptions                          smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_ProcessingConfiguration                           smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_S3BackupMode                                      smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_S3BackupUpdate                                    smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_DataFormatConversionConfiguration                 smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_DynamicPartitioningConfiguration                  smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_FileExtension                                     smithy.SchemaExtensions
-	eExtendedS3DestinationUpdate_CustomTimeZone                                    smithy.SchemaExtensions
-	eFailureDescription                                                            smithy.SchemaExtensions
-	eFailureDescription_Type                                                       smithy.SchemaExtensions
-	eFailureDescription_Details                                                    smithy.SchemaExtensions
-	e_FileExtension                                                                smithy.SchemaExtensions
-	e_GlueDataCatalogARN                                                           smithy.SchemaExtensions
-	e_HECAcknowledgmentTimeoutInSeconds                                            smithy.SchemaExtensions
-	e_HECEndpoint                                                                  smithy.SchemaExtensions
-	eHECEndpointType                                                               smithy.SchemaExtensions
-	eHECEndpointType_Raw                                                           smithy.SchemaExtensions
-	eHECEndpointType_Event                                                         smithy.SchemaExtensions
-	e_HECToken                                                                     smithy.SchemaExtensions
-	eHiveJsonSerDe                                                                 smithy.SchemaExtensions
-	eHiveJsonSerDe_TimestampFormats                                                smithy.SchemaExtensions
-	e_HttpEndpointAccessKey                                                        smithy.SchemaExtensions
-	e_HttpEndpointAttributeName                                                    smithy.SchemaExtensions
-	e_HttpEndpointAttributeValue                                                   smithy.SchemaExtensions
-	eHttpEndpointBufferingHints                                                    smithy.SchemaExtensions
-	eHttpEndpointBufferingHints_SizeInMBs                                          smithy.SchemaExtensions
-	eHttpEndpointBufferingHints_IntervalInSeconds                                  smithy.SchemaExtensions
-	e_HttpEndpointBufferingIntervalInSeconds                                       smithy.SchemaExtensions
-	e_HttpEndpointBufferingSizeInMBs                                               smithy.SchemaExtensions
-	eHttpEndpointCommonAttribute                                                   smithy.SchemaExtensions
-	eHttpEndpointCommonAttribute_AttributeName                                     smithy.SchemaExtensions
-	eHttpEndpointCommonAttribute_AttributeValue                                    smithy.SchemaExtensions
-	e_HttpEndpointCommonAttributesList                                             smithy.SchemaExtensions
-	e_HttpEndpointCommonAttributesList_member                                      smithy.SchemaExtensions
-	eHttpEndpointConfiguration                                                     smithy.SchemaExtensions
-	eHttpEndpointConfiguration_Url                                                 smithy.SchemaExtensions
-	eHttpEndpointConfiguration_Name                                                smithy.SchemaExtensions
-	eHttpEndpointConfiguration_AccessKey                                           smithy.SchemaExtensions
-	eHttpEndpointDescription                                                       smithy.SchemaExtensions
-	eHttpEndpointDescription_Url                                                   smithy.SchemaExtensions
-	eHttpEndpointDescription_Name                                                  smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration                                          smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_EndpointConfiguration                    smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_BufferingHints                           smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_CloudWatchLoggingOptions                 smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_RequestConfiguration                     smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_ProcessingConfiguration                  smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_RoleARN                                  smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_RetryOptions                             smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_S3BackupMode                             smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_S3Configuration                          smithy.SchemaExtensions
-	eHttpEndpointDestinationConfiguration_SecretsManagerConfiguration              smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription                                            smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_EndpointConfiguration                      smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_BufferingHints                             smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_CloudWatchLoggingOptions                   smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_RequestConfiguration                       smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_ProcessingConfiguration                    smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_RoleARN                                    smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_RetryOptions                               smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_S3BackupMode                               smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_S3DestinationDescription                   smithy.SchemaExtensions
-	eHttpEndpointDestinationDescription_SecretsManagerConfiguration                smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate                                                 smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_EndpointConfiguration                           smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_BufferingHints                                  smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_CloudWatchLoggingOptions                        smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_RequestConfiguration                            smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_ProcessingConfiguration                         smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_RoleARN                                         smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_RetryOptions                                    smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_S3BackupMode                                    smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_S3Update                                        smithy.SchemaExtensions
-	eHttpEndpointDestinationUpdate_SecretsManagerConfiguration                     smithy.SchemaExtensions
-	e_HttpEndpointName                                                             smithy.SchemaExtensions
-	eHttpEndpointRequestConfiguration                                              smithy.SchemaExtensions
-	eHttpEndpointRequestConfiguration_ContentEncoding                              smithy.SchemaExtensions
-	eHttpEndpointRequestConfiguration_CommonAttributes                             smithy.SchemaExtensions
-	e_HttpEndpointRetryDurationInSeconds                                           smithy.SchemaExtensions
-	eHttpEndpointRetryOptions                                                      smithy.SchemaExtensions
-	eHttpEndpointRetryOptions_DurationInSeconds                                    smithy.SchemaExtensions
-	eHttpEndpointS3BackupMode                                                      smithy.SchemaExtensions
-	eHttpEndpointS3BackupMode_FailedDataOnly                                       smithy.SchemaExtensions
-	eHttpEndpointS3BackupMode_AllData                                              smithy.SchemaExtensions
-	e_HttpEndpointUrl                                                              smithy.SchemaExtensions
-	eIcebergDestinationConfiguration                                               smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_DestinationTableConfigurationList             smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_SchemaEvolutionConfiguration                  smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_TableCreationConfiguration                    smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_BufferingHints                                smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_CloudWatchLoggingOptions                      smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_ProcessingConfiguration                       smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_S3BackupMode                                  smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_RetryOptions                                  smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_RoleARN                                       smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_AppendOnly                                    smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_CatalogConfiguration                          smithy.SchemaExtensions
-	eIcebergDestinationConfiguration_S3Configuration                               smithy.SchemaExtensions
-	eIcebergDestinationDescription                                                 smithy.SchemaExtensions
-	eIcebergDestinationDescription_DestinationTableConfigurationList               smithy.SchemaExtensions
-	eIcebergDestinationDescription_SchemaEvolutionConfiguration                    smithy.SchemaExtensions
-	eIcebergDestinationDescription_TableCreationConfiguration                      smithy.SchemaExtensions
-	eIcebergDestinationDescription_BufferingHints                                  smithy.SchemaExtensions
-	eIcebergDestinationDescription_CloudWatchLoggingOptions                        smithy.SchemaExtensions
-	eIcebergDestinationDescription_ProcessingConfiguration                         smithy.SchemaExtensions
-	eIcebergDestinationDescription_S3BackupMode                                    smithy.SchemaExtensions
-	eIcebergDestinationDescription_RetryOptions                                    smithy.SchemaExtensions
-	eIcebergDestinationDescription_RoleARN                                         smithy.SchemaExtensions
-	eIcebergDestinationDescription_AppendOnly                                      smithy.SchemaExtensions
-	eIcebergDestinationDescription_CatalogConfiguration                            smithy.SchemaExtensions
-	eIcebergDestinationDescription_S3DestinationDescription                        smithy.SchemaExtensions
-	eIcebergDestinationUpdate                                                      smithy.SchemaExtensions
-	eIcebergDestinationUpdate_DestinationTableConfigurationList                    smithy.SchemaExtensions
-	eIcebergDestinationUpdate_SchemaEvolutionConfiguration                         smithy.SchemaExtensions
-	eIcebergDestinationUpdate_TableCreationConfiguration                           smithy.SchemaExtensions
-	eIcebergDestinationUpdate_BufferingHints                                       smithy.SchemaExtensions
-	eIcebergDestinationUpdate_CloudWatchLoggingOptions                             smithy.SchemaExtensions
-	eIcebergDestinationUpdate_ProcessingConfiguration                              smithy.SchemaExtensions
-	eIcebergDestinationUpdate_S3BackupMode                                         smithy.SchemaExtensions
-	eIcebergDestinationUpdate_RetryOptions                                         smithy.SchemaExtensions
-	eIcebergDestinationUpdate_RoleARN                                              smithy.SchemaExtensions
-	eIcebergDestinationUpdate_AppendOnly                                           smithy.SchemaExtensions
-	eIcebergDestinationUpdate_CatalogConfiguration                                 smithy.SchemaExtensions
-	eIcebergDestinationUpdate_S3Configuration                                      smithy.SchemaExtensions
-	eIcebergS3BackupMode                                                           smithy.SchemaExtensions
-	eIcebergS3BackupMode_FailedDataOnly                                            smithy.SchemaExtensions
-	eIcebergS3BackupMode_AllData                                                   smithy.SchemaExtensions
-	eInputFormatConfiguration                                                      smithy.SchemaExtensions
-	eInputFormatConfiguration_Deserializer                                         smithy.SchemaExtensions
-	e_IntervalInSeconds                                                            smithy.SchemaExtensions
-	eInvalidArgumentException                                                      smithy.SchemaExtensions
-	eInvalidArgumentException_message                                              smithy.SchemaExtensions
-	eInvalidKMSResourceException                                                   smithy.SchemaExtensions
-	eInvalidKMSResourceException_code                                              smithy.SchemaExtensions
-	eInvalidKMSResourceException_message                                           smithy.SchemaExtensions
-	eInvalidSourceException                                                        smithy.SchemaExtensions
-	eInvalidSourceException_code                                                   smithy.SchemaExtensions
-	eInvalidSourceException_message                                                smithy.SchemaExtensions
-	eKeyType                                                                       smithy.SchemaExtensions
-	eKeyType_AWS_OWNED_CMK                                                         smithy.SchemaExtensions
-	eKeyType_CUSTOMER_MANAGED_CMK                                                  smithy.SchemaExtensions
-	e_KinesisStreamARN                                                             smithy.SchemaExtensions
-	eKinesisStreamSourceConfiguration                                              smithy.SchemaExtensions
-	eKinesisStreamSourceConfiguration_KinesisStreamARN                             smithy.SchemaExtensions
-	eKinesisStreamSourceConfiguration_RoleARN                                      smithy.SchemaExtensions
-	eKinesisStreamSourceDescription                                                smithy.SchemaExtensions
-	eKinesisStreamSourceDescription_KinesisStreamARN                               smithy.SchemaExtensions
-	eKinesisStreamSourceDescription_RoleARN                                        smithy.SchemaExtensions
-	eKinesisStreamSourceDescription_DeliveryStartTimestamp                         smithy.SchemaExtensions
-	eKMSEncryptionConfig                                                           smithy.SchemaExtensions
-	eKMSEncryptionConfig_AWSKMSKeyARN                                              smithy.SchemaExtensions
-	eLimitExceededException                                                        smithy.SchemaExtensions
-	eLimitExceededException_message                                                smithy.SchemaExtensions
-	e_ListDeliveryStreamsInputLimit                                                smithy.SchemaExtensions
-	e_ListOfNonEmptyStrings                                                        smithy.SchemaExtensions
-	e_ListOfNonEmptyStrings_member                                                 smithy.SchemaExtensions
-	e_ListOfNonEmptyStringsWithoutWhitespace                                       smithy.SchemaExtensions
-	e_ListOfNonEmptyStringsWithoutWhitespace_member                                smithy.SchemaExtensions
-	e_ListTagsForDeliveryStreamInputLimit                                          smithy.SchemaExtensions
-	e_ListTagsForDeliveryStreamOutputTagList                                       smithy.SchemaExtensions
-	e_ListTagsForDeliveryStreamOutputTagList_member                                smithy.SchemaExtensions
-	e_LogGroupName                                                                 smithy.SchemaExtensions
-	e_LogStreamName                                                                smithy.SchemaExtensions
-	e_MSKClusterARN                                                                smithy.SchemaExtensions
-	eMSKSourceConfiguration                                                        smithy.SchemaExtensions
-	eMSKSourceConfiguration_MSKClusterARN                                          smithy.SchemaExtensions
-	eMSKSourceConfiguration_TopicName                                              smithy.SchemaExtensions
-	eMSKSourceConfiguration_AuthenticationConfiguration                            smithy.SchemaExtensions
-	eMSKSourceConfiguration_ReadFromTimestamp                                      smithy.SchemaExtensions
-	eMSKSourceDescription                                                          smithy.SchemaExtensions
-	eMSKSourceDescription_MSKClusterARN                                            smithy.SchemaExtensions
-	eMSKSourceDescription_TopicName                                                smithy.SchemaExtensions
-	eMSKSourceDescription_AuthenticationConfiguration                              smithy.SchemaExtensions
-	eMSKSourceDescription_DeliveryStartTimestamp                                   smithy.SchemaExtensions
-	eMSKSourceDescription_ReadFromTimestamp                                        smithy.SchemaExtensions
-	eNoEncryptionConfig                                                            smithy.SchemaExtensions
-	eNoEncryptionConfig_NoEncryption                                               smithy.SchemaExtensions
-	e_NonEmptyString                                                               smithy.SchemaExtensions
-	e_NonEmptyStringWithoutWhitespace                                              smithy.SchemaExtensions
-	e_NonNegativeIntegerObject                                                     smithy.SchemaExtensions
-	eOpenXJsonSerDe                                                                smithy.SchemaExtensions
-	eOpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores                             smithy.SchemaExtensions
-	eOpenXJsonSerDe_CaseInsensitive                                                smithy.SchemaExtensions
-	eOpenXJsonSerDe_ColumnToJsonKeyMappings                                        smithy.SchemaExtensions
-	eOrcCompression                                                                smithy.SchemaExtensions
-	eOrcCompression_NONE                                                           smithy.SchemaExtensions
-	eOrcCompression_ZLIB                                                           smithy.SchemaExtensions
-	eOrcCompression_SNAPPY                                                         smithy.SchemaExtensions
-	eOrcFormatVersion                                                              smithy.SchemaExtensions
-	eOrcFormatVersion_V0_11                                                        smithy.SchemaExtensions
-	eOrcFormatVersion_V0_12                                                        smithy.SchemaExtensions
-	e_OrcRowIndexStride                                                            smithy.SchemaExtensions
-	eOrcSerDe                                                                      smithy.SchemaExtensions
-	eOrcSerDe_StripeSizeBytes                                                      smithy.SchemaExtensions
-	eOrcSerDe_BlockSizeBytes                                                       smithy.SchemaExtensions
-	eOrcSerDe_RowIndexStride                                                       smithy.SchemaExtensions
-	eOrcSerDe_EnablePadding                                                        smithy.SchemaExtensions
-	eOrcSerDe_PaddingTolerance                                                     smithy.SchemaExtensions
-	eOrcSerDe_Compression                                                          smithy.SchemaExtensions
-	eOrcSerDe_BloomFilterColumns                                                   smithy.SchemaExtensions
-	eOrcSerDe_BloomFilterFalsePositiveProbability                                  smithy.SchemaExtensions
-	eOrcSerDe_DictionaryKeyThreshold                                               smithy.SchemaExtensions
-	eOrcSerDe_FormatVersion                                                        smithy.SchemaExtensions
-	e_OrcStripeSizeBytes                                                           smithy.SchemaExtensions
-	eOutputFormatConfiguration                                                     smithy.SchemaExtensions
-	eOutputFormatConfiguration_Serializer                                          smithy.SchemaExtensions
-	eParquetCompression                                                            smithy.SchemaExtensions
-	eParquetCompression_UNCOMPRESSED                                               smithy.SchemaExtensions
-	eParquetCompression_GZIP                                                       smithy.SchemaExtensions
-	eParquetCompression_SNAPPY                                                     smithy.SchemaExtensions
-	e_ParquetPageSizeBytes                                                         smithy.SchemaExtensions
-	eParquetSerDe                                                                  smithy.SchemaExtensions
-	eParquetSerDe_BlockSizeBytes                                                   smithy.SchemaExtensions
-	eParquetSerDe_PageSizeBytes                                                    smithy.SchemaExtensions
-	eParquetSerDe_Compression                                                      smithy.SchemaExtensions
-	eParquetSerDe_EnableDictionaryCompression                                      smithy.SchemaExtensions
-	eParquetSerDe_MaxPaddingBytes                                                  smithy.SchemaExtensions
-	eParquetSerDe_WriterVersion                                                    smithy.SchemaExtensions
-	eParquetWriterVersion                                                          smithy.SchemaExtensions
-	eParquetWriterVersion_V1                                                       smithy.SchemaExtensions
-	eParquetWriterVersion_V2                                                       smithy.SchemaExtensions
-	ePartitionField                                                                smithy.SchemaExtensions
-	ePartitionField_SourceName                                                     smithy.SchemaExtensions
-	e_PartitionFields                                                              smithy.SchemaExtensions
-	e_PartitionFields_member                                                       smithy.SchemaExtensions
-	ePartitionSpec                                                                 smithy.SchemaExtensions
-	ePartitionSpec_Identity                                                        smithy.SchemaExtensions
-	e_Password                                                                     smithy.SchemaExtensions
-	e_Prefix                                                                       smithy.SchemaExtensions
-	eProcessingConfiguration                                                       smithy.SchemaExtensions
-	eProcessingConfiguration_Enabled                                               smithy.SchemaExtensions
-	eProcessingConfiguration_Processors                                            smithy.SchemaExtensions
-	eProcessor                                                                     smithy.SchemaExtensions
-	eProcessor_Type                                                                smithy.SchemaExtensions
-	eProcessor_Parameters                                                          smithy.SchemaExtensions
-	e_ProcessorList                                                                smithy.SchemaExtensions
-	e_ProcessorList_member                                                         smithy.SchemaExtensions
-	eProcessorParameter                                                            smithy.SchemaExtensions
-	eProcessorParameter_ParameterName                                              smithy.SchemaExtensions
-	eProcessorParameter_ParameterValue                                             smithy.SchemaExtensions
-	e_ProcessorParameterList                                                       smithy.SchemaExtensions
-	e_ProcessorParameterList_member                                                smithy.SchemaExtensions
-	eProcessorParameterName                                                        smithy.SchemaExtensions
-	eProcessorParameterName_LAMBDA_ARN                                             smithy.SchemaExtensions
-	eProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES                               smithy.SchemaExtensions
-	eProcessorParameterName_METADATA_EXTRACTION_QUERY                              smithy.SchemaExtensions
-	eProcessorParameterName_JSON_PARSING_ENGINE                                    smithy.SchemaExtensions
-	eProcessorParameterName_ROLE_ARN                                               smithy.SchemaExtensions
-	eProcessorParameterName_BUFFER_SIZE_IN_MB                                      smithy.SchemaExtensions
-	eProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS                             smithy.SchemaExtensions
-	eProcessorParameterName_SUB_RECORD_TYPE                                        smithy.SchemaExtensions
-	eProcessorParameterName_Delimiter                                              smithy.SchemaExtensions
-	eProcessorParameterName_COMPRESSION_FORMAT                                     smithy.SchemaExtensions
-	eProcessorParameterName_DATA_MESSAGE_EXTRACTION                                smithy.SchemaExtensions
-	e_ProcessorParameterValue                                                      smithy.SchemaExtensions
-	eProcessorType                                                                 smithy.SchemaExtensions
-	eProcessorType_RecordDeAggregation                                             smithy.SchemaExtensions
-	eProcessorType_Decompression                                                   smithy.SchemaExtensions
-	eProcessorType_CloudWatchLogProcessing                                         smithy.SchemaExtensions
-	eProcessorType_Lambda                                                          smithy.SchemaExtensions
-	eProcessorType_MetadataExtraction                                              smithy.SchemaExtensions
-	eProcessorType_AppendDelimiterToRecord                                         smithy.SchemaExtensions
-	e_Proportion                                                                   smithy.SchemaExtensions
-	e_PutRecordBatchRequestEntryList                                               smithy.SchemaExtensions
-	e_PutRecordBatchRequestEntryList_member                                        smithy.SchemaExtensions
-	ePutRecordBatchResponseEntry                                                   smithy.SchemaExtensions
-	ePutRecordBatchResponseEntry_RecordId                                          smithy.SchemaExtensions
-	ePutRecordBatchResponseEntry_ErrorCode                                         smithy.SchemaExtensions
-	ePutRecordBatchResponseEntry_ErrorMessage                                      smithy.SchemaExtensions
-	e_PutRecordBatchResponseEntryList                                              smithy.SchemaExtensions
-	e_PutRecordBatchResponseEntryList_member                                       smithy.SchemaExtensions
-	e_PutResponseRecordId                                                          smithy.SchemaExtensions
-	e_ReadFromTimestamp                                                            smithy.SchemaExtensions
-	eRecord                                                                        smithy.SchemaExtensions
-	eRecord_Data                                                                   smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration                                              smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_RoleARN                                      smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_ClusterJDBCURL                               smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_CopyCommand                                  smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_Username                                     smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_Password                                     smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_RetryOptions                                 smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_S3Configuration                              smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_ProcessingConfiguration                      smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_S3BackupMode                                 smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_S3BackupConfiguration                        smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_CloudWatchLoggingOptions                     smithy.SchemaExtensions
-	eRedshiftDestinationConfiguration_SecretsManagerConfiguration                  smithy.SchemaExtensions
-	eRedshiftDestinationDescription                                                smithy.SchemaExtensions
-	eRedshiftDestinationDescription_RoleARN                                        smithy.SchemaExtensions
-	eRedshiftDestinationDescription_ClusterJDBCURL                                 smithy.SchemaExtensions
-	eRedshiftDestinationDescription_CopyCommand                                    smithy.SchemaExtensions
-	eRedshiftDestinationDescription_Username                                       smithy.SchemaExtensions
-	eRedshiftDestinationDescription_RetryOptions                                   smithy.SchemaExtensions
-	eRedshiftDestinationDescription_S3DestinationDescription                       smithy.SchemaExtensions
-	eRedshiftDestinationDescription_ProcessingConfiguration                        smithy.SchemaExtensions
-	eRedshiftDestinationDescription_S3BackupMode                                   smithy.SchemaExtensions
-	eRedshiftDestinationDescription_S3BackupDescription                            smithy.SchemaExtensions
-	eRedshiftDestinationDescription_CloudWatchLoggingOptions                       smithy.SchemaExtensions
-	eRedshiftDestinationDescription_SecretsManagerConfiguration                    smithy.SchemaExtensions
-	eRedshiftDestinationUpdate                                                     smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_RoleARN                                             smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_ClusterJDBCURL                                      smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_CopyCommand                                         smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_Username                                            smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_Password                                            smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_RetryOptions                                        smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_S3Update                                            smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_ProcessingConfiguration                             smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_S3BackupMode                                        smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_S3BackupUpdate                                      smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_CloudWatchLoggingOptions                            smithy.SchemaExtensions
-	eRedshiftDestinationUpdate_SecretsManagerConfiguration                         smithy.SchemaExtensions
-	e_RedshiftRetryDurationInSeconds                                               smithy.SchemaExtensions
-	eRedshiftRetryOptions                                                          smithy.SchemaExtensions
-	eRedshiftRetryOptions_DurationInSeconds                                        smithy.SchemaExtensions
-	eRedshiftS3BackupMode                                                          smithy.SchemaExtensions
-	eRedshiftS3BackupMode_Disabled                                                 smithy.SchemaExtensions
-	eRedshiftS3BackupMode_Enabled                                                  smithy.SchemaExtensions
-	eResourceInUseException                                                        smithy.SchemaExtensions
-	eResourceInUseException_message                                                smithy.SchemaExtensions
-	eResourceNotFoundException                                                     smithy.SchemaExtensions
-	eResourceNotFoundException_message                                             smithy.SchemaExtensions
-	e_RetryDurationInSeconds                                                       smithy.SchemaExtensions
-	eRetryOptions                                                                  smithy.SchemaExtensions
-	eRetryOptions_DurationInSeconds                                                smithy.SchemaExtensions
-	e_RoleARN                                                                      smithy.SchemaExtensions
-	eS3BackupMode                                                                  smithy.SchemaExtensions
-	eS3BackupMode_Disabled                                                         smithy.SchemaExtensions
-	eS3BackupMode_Enabled                                                          smithy.SchemaExtensions
-	eS3DestinationConfiguration                                                    smithy.SchemaExtensions
-	eS3DestinationConfiguration_RoleARN                                            smithy.SchemaExtensions
-	eS3DestinationConfiguration_BucketARN                                          smithy.SchemaExtensions
-	eS3DestinationConfiguration_Prefix                                             smithy.SchemaExtensions
-	eS3DestinationConfiguration_ErrorOutputPrefix                                  smithy.SchemaExtensions
-	eS3DestinationConfiguration_BufferingHints                                     smithy.SchemaExtensions
-	eS3DestinationConfiguration_CompressionFormat                                  smithy.SchemaExtensions
-	eS3DestinationConfiguration_EncryptionConfiguration                            smithy.SchemaExtensions
-	eS3DestinationConfiguration_CloudWatchLoggingOptions                           smithy.SchemaExtensions
-	eS3DestinationDescription                                                      smithy.SchemaExtensions
-	eS3DestinationDescription_RoleARN                                              smithy.SchemaExtensions
-	eS3DestinationDescription_BucketARN                                            smithy.SchemaExtensions
-	eS3DestinationDescription_Prefix                                               smithy.SchemaExtensions
-	eS3DestinationDescription_ErrorOutputPrefix                                    smithy.SchemaExtensions
-	eS3DestinationDescription_BufferingHints                                       smithy.SchemaExtensions
-	eS3DestinationDescription_CompressionFormat                                    smithy.SchemaExtensions
-	eS3DestinationDescription_EncryptionConfiguration                              smithy.SchemaExtensions
-	eS3DestinationDescription_CloudWatchLoggingOptions                             smithy.SchemaExtensions
-	eS3DestinationUpdate                                                           smithy.SchemaExtensions
-	eS3DestinationUpdate_RoleARN                                                   smithy.SchemaExtensions
-	eS3DestinationUpdate_BucketARN                                                 smithy.SchemaExtensions
-	eS3DestinationUpdate_Prefix                                                    smithy.SchemaExtensions
-	eS3DestinationUpdate_ErrorOutputPrefix                                         smithy.SchemaExtensions
-	eS3DestinationUpdate_BufferingHints                                            smithy.SchemaExtensions
-	eS3DestinationUpdate_CompressionFormat                                         smithy.SchemaExtensions
-	eS3DestinationUpdate_EncryptionConfiguration                                   smithy.SchemaExtensions
-	eS3DestinationUpdate_CloudWatchLoggingOptions                                  smithy.SchemaExtensions
-	eSchemaConfiguration                                                           smithy.SchemaExtensions
-	eSchemaConfiguration_RoleARN                                                   smithy.SchemaExtensions
-	eSchemaConfiguration_CatalogId                                                 smithy.SchemaExtensions
-	eSchemaConfiguration_DatabaseName                                              smithy.SchemaExtensions
-	eSchemaConfiguration_TableName                                                 smithy.SchemaExtensions
-	eSchemaConfiguration_Region                                                    smithy.SchemaExtensions
-	eSchemaConfiguration_VersionId                                                 smithy.SchemaExtensions
-	eSchemaEvolutionConfiguration                                                  smithy.SchemaExtensions
-	eSchemaEvolutionConfiguration_Enabled                                          smithy.SchemaExtensions
-	e_SecretARN                                                                    smithy.SchemaExtensions
-	eSecretsManagerConfiguration                                                   smithy.SchemaExtensions
-	eSecretsManagerConfiguration_SecretARN                                         smithy.SchemaExtensions
-	eSecretsManagerConfiguration_RoleARN                                           smithy.SchemaExtensions
-	eSecretsManagerConfiguration_Enabled                                           smithy.SchemaExtensions
-	e_SecurityGroupIdList                                                          smithy.SchemaExtensions
-	e_SecurityGroupIdList_member                                                   smithy.SchemaExtensions
-	eSerializer                                                                    smithy.SchemaExtensions
-	eSerializer_ParquetSerDe                                                       smithy.SchemaExtensions
-	eSerializer_OrcSerDe                                                           smithy.SchemaExtensions
-	eServiceUnavailableException                                                   smithy.SchemaExtensions
-	eServiceUnavailableException_message                                           smithy.SchemaExtensions
-	e_SizeInMBs                                                                    smithy.SchemaExtensions
-	eSnapshotRequestedBy                                                           smithy.SchemaExtensions
-	eSnapshotRequestedBy_USER                                                      smithy.SchemaExtensions
-	eSnapshotRequestedBy_FIREHOSE                                                  smithy.SchemaExtensions
-	eSnapshotStatus                                                                smithy.SchemaExtensions
-	eSnapshotStatus_IN_PROGRESS                                                    smithy.SchemaExtensions
-	eSnapshotStatus_COMPLETE                                                       smithy.SchemaExtensions
-	eSnapshotStatus_SUSPENDED                                                      smithy.SchemaExtensions
-	e_SnowflakeAccountUrl                                                          smithy.SchemaExtensions
-	eSnowflakeBufferingHints                                                       smithy.SchemaExtensions
-	eSnowflakeBufferingHints_SizeInMBs                                             smithy.SchemaExtensions
-	eSnowflakeBufferingHints_IntervalInSeconds                                     smithy.SchemaExtensions
-	e_SnowflakeBufferingIntervalInSeconds                                          smithy.SchemaExtensions
-	e_SnowflakeBufferingSizeInMBs                                                  smithy.SchemaExtensions
-	e_SnowflakeContentColumnName                                                   smithy.SchemaExtensions
-	e_SnowflakeDatabase                                                            smithy.SchemaExtensions
-	eSnowflakeDataLoadingOption                                                    smithy.SchemaExtensions
-	eSnowflakeDataLoadingOption_JSON_MAPPING                                       smithy.SchemaExtensions
-	eSnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING                            smithy.SchemaExtensions
-	eSnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING               smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration                                             smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_AccountUrl                                  smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_PrivateKey                                  smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_KeyPassphrase                               smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_User                                        smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_Database                                    smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_Schema                                      smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_Table                                       smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_SnowflakeRoleConfiguration                  smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_DataLoadingOption                           smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_MetaDataColumnName                          smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_ContentColumnName                           smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_SnowflakeVpcConfiguration                   smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_CloudWatchLoggingOptions                    smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_ProcessingConfiguration                     smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_RoleARN                                     smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_RetryOptions                                smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_S3BackupMode                                smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_S3Configuration                             smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_SecretsManagerConfiguration                 smithy.SchemaExtensions
-	eSnowflakeDestinationConfiguration_BufferingHints                              smithy.SchemaExtensions
-	eSnowflakeDestinationDescription                                               smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_AccountUrl                                    smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_User                                          smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_Database                                      smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_Schema                                        smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_Table                                         smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_SnowflakeRoleConfiguration                    smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_DataLoadingOption                             smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_MetaDataColumnName                            smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_ContentColumnName                             smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_SnowflakeVpcConfiguration                     smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_CloudWatchLoggingOptions                      smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_ProcessingConfiguration                       smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_RoleARN                                       smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_RetryOptions                                  smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_S3BackupMode                                  smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_S3DestinationDescription                      smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_SecretsManagerConfiguration                   smithy.SchemaExtensions
-	eSnowflakeDestinationDescription_BufferingHints                                smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate                                                    smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_AccountUrl                                         smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_PrivateKey                                         smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_KeyPassphrase                                      smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_User                                               smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_Database                                           smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_Schema                                             smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_Table                                              smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_SnowflakeRoleConfiguration                         smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_DataLoadingOption                                  smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_MetaDataColumnName                                 smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_ContentColumnName                                  smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_CloudWatchLoggingOptions                           smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_ProcessingConfiguration                            smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_RoleARN                                            smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_RetryOptions                                       smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_S3BackupMode                                       smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_S3Update                                           smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_SecretsManagerConfiguration                        smithy.SchemaExtensions
-	eSnowflakeDestinationUpdate_BufferingHints                                     smithy.SchemaExtensions
-	e_SnowflakeKeyPassphrase                                                       smithy.SchemaExtensions
-	e_SnowflakeMetaDataColumnName                                                  smithy.SchemaExtensions
-	e_SnowflakePrivateKey                                                          smithy.SchemaExtensions
-	e_SnowflakePrivateLinkVpceId                                                   smithy.SchemaExtensions
-	e_SnowflakeRetryDurationInSeconds                                              smithy.SchemaExtensions
-	eSnowflakeRetryOptions                                                         smithy.SchemaExtensions
-	eSnowflakeRetryOptions_DurationInSeconds                                       smithy.SchemaExtensions
-	e_SnowflakeRole                                                                smithy.SchemaExtensions
-	eSnowflakeRoleConfiguration                                                    smithy.SchemaExtensions
-	eSnowflakeRoleConfiguration_Enabled                                            smithy.SchemaExtensions
-	eSnowflakeRoleConfiguration_SnowflakeRole                                      smithy.SchemaExtensions
-	eSnowflakeS3BackupMode                                                         smithy.SchemaExtensions
-	eSnowflakeS3BackupMode_FailedDataOnly                                          smithy.SchemaExtensions
-	eSnowflakeS3BackupMode_AllData                                                 smithy.SchemaExtensions
-	e_SnowflakeSchema                                                              smithy.SchemaExtensions
-	e_SnowflakeTable                                                               smithy.SchemaExtensions
-	e_SnowflakeUser                                                                smithy.SchemaExtensions
-	eSnowflakeVpcConfiguration                                                     smithy.SchemaExtensions
-	eSnowflakeVpcConfiguration_PrivateLinkVpceId                                   smithy.SchemaExtensions
-	eSourceDescription                                                             smithy.SchemaExtensions
-	eSourceDescription_DirectPutSourceDescription                                  smithy.SchemaExtensions
-	eSourceDescription_KinesisStreamSourceDescription                              smithy.SchemaExtensions
-	eSourceDescription_MSKSourceDescription                                        smithy.SchemaExtensions
-	eSourceDescription_DatabaseSourceDescription                                   smithy.SchemaExtensions
-	eSplunkBufferingHints                                                          smithy.SchemaExtensions
-	eSplunkBufferingHints_IntervalInSeconds                                        smithy.SchemaExtensions
-	eSplunkBufferingHints_SizeInMBs                                                smithy.SchemaExtensions
-	e_SplunkBufferingIntervalInSeconds                                             smithy.SchemaExtensions
-	e_SplunkBufferingSizeInMBs                                                     smithy.SchemaExtensions
-	eSplunkDestinationConfiguration                                                smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_HECEndpoint                                    smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_HECEndpointType                                smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_HECToken                                       smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds              smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_RetryOptions                                   smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_S3BackupMode                                   smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_S3Configuration                                smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_ProcessingConfiguration                        smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_CloudWatchLoggingOptions                       smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_BufferingHints                                 smithy.SchemaExtensions
-	eSplunkDestinationConfiguration_SecretsManagerConfiguration                    smithy.SchemaExtensions
-	eSplunkDestinationDescription                                                  smithy.SchemaExtensions
-	eSplunkDestinationDescription_HECEndpoint                                      smithy.SchemaExtensions
-	eSplunkDestinationDescription_HECEndpointType                                  smithy.SchemaExtensions
-	eSplunkDestinationDescription_HECToken                                         smithy.SchemaExtensions
-	eSplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds                smithy.SchemaExtensions
-	eSplunkDestinationDescription_RetryOptions                                     smithy.SchemaExtensions
-	eSplunkDestinationDescription_S3BackupMode                                     smithy.SchemaExtensions
-	eSplunkDestinationDescription_S3DestinationDescription                         smithy.SchemaExtensions
-	eSplunkDestinationDescription_ProcessingConfiguration                          smithy.SchemaExtensions
-	eSplunkDestinationDescription_CloudWatchLoggingOptions                         smithy.SchemaExtensions
-	eSplunkDestinationDescription_BufferingHints                                   smithy.SchemaExtensions
-	eSplunkDestinationDescription_SecretsManagerConfiguration                      smithy.SchemaExtensions
-	eSplunkDestinationUpdate                                                       smithy.SchemaExtensions
-	eSplunkDestinationUpdate_HECEndpoint                                           smithy.SchemaExtensions
-	eSplunkDestinationUpdate_HECEndpointType                                       smithy.SchemaExtensions
-	eSplunkDestinationUpdate_HECToken                                              smithy.SchemaExtensions
-	eSplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds                     smithy.SchemaExtensions
-	eSplunkDestinationUpdate_RetryOptions                                          smithy.SchemaExtensions
-	eSplunkDestinationUpdate_S3BackupMode                                          smithy.SchemaExtensions
-	eSplunkDestinationUpdate_S3Update                                              smithy.SchemaExtensions
-	eSplunkDestinationUpdate_ProcessingConfiguration                               smithy.SchemaExtensions
-	eSplunkDestinationUpdate_CloudWatchLoggingOptions                              smithy.SchemaExtensions
-	eSplunkDestinationUpdate_BufferingHints                                        smithy.SchemaExtensions
-	eSplunkDestinationUpdate_SecretsManagerConfiguration                           smithy.SchemaExtensions
-	e_SplunkRetryDurationInSeconds                                                 smithy.SchemaExtensions
-	eSplunkRetryOptions                                                            smithy.SchemaExtensions
-	eSplunkRetryOptions_DurationInSeconds                                          smithy.SchemaExtensions
-	eSplunkS3BackupMode                                                            smithy.SchemaExtensions
-	eSplunkS3BackupMode_FailedEventsOnly                                           smithy.SchemaExtensions
-	eSplunkS3BackupMode_AllEvents                                                  smithy.SchemaExtensions
-	eSSLMode                                                                       smithy.SchemaExtensions
-	eSSLMode_Disabled                                                              smithy.SchemaExtensions
-	eSSLMode_Enabled                                                               smithy.SchemaExtensions
-	e_StringWithLettersDigitsUnderscoresDots                                       smithy.SchemaExtensions
-	e_SubnetIdList                                                                 smithy.SchemaExtensions
-	e_SubnetIdList_member                                                          smithy.SchemaExtensions
-	eTableCreationConfiguration                                                    smithy.SchemaExtensions
-	eTableCreationConfiguration_Enabled                                            smithy.SchemaExtensions
-	eTag                                                                           smithy.SchemaExtensions
-	eTag_Key                                                                       smithy.SchemaExtensions
-	eTag_Value                                                                     smithy.SchemaExtensions
-	e_TagDeliveryStreamInputTagList                                                smithy.SchemaExtensions
-	e_TagDeliveryStreamInputTagList_member                                         smithy.SchemaExtensions
-	e_TagKey                                                                       smithy.SchemaExtensions
-	e_TagKeyList                                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                                            smithy.SchemaExtensions
-	e_TagValue                                                                     smithy.SchemaExtensions
-	e_ThroughputHintInMBs                                                          smithy.SchemaExtensions
-	e_Timestamp                                                                    smithy.SchemaExtensions
-	e_TopicName                                                                    smithy.SchemaExtensions
-	e_Username                                                                     smithy.SchemaExtensions
-	eVpcConfiguration                                                              smithy.SchemaExtensions
-	eVpcConfiguration_SubnetIds                                                    smithy.SchemaExtensions
-	eVpcConfiguration_RoleARN                                                      smithy.SchemaExtensions
-	eVpcConfiguration_SecurityGroupIds                                             smithy.SchemaExtensions
-	eVpcConfigurationDescription                                                   smithy.SchemaExtensions
-	eVpcConfigurationDescription_SubnetIds                                         smithy.SchemaExtensions
-	eVpcConfigurationDescription_RoleARN                                           smithy.SchemaExtensions
-	eVpcConfigurationDescription_SecurityGroupIds                                  smithy.SchemaExtensions
-	eVpcConfigurationDescription_VpcId                                             smithy.SchemaExtensions
-	e_VpcEndpointServiceName                                                       smithy.SchemaExtensions
-	e_WarehouseLocation                                                            smithy.SchemaExtensions
-	eCreateDeliveryStreamInput                                                     smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_DeliveryStreamName                                  smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_DeliveryStreamType                                  smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_DirectPutSourceConfiguration                        smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_KinesisStreamSourceConfiguration                    smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput          smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_S3DestinationConfiguration                          smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_ExtendedS3DestinationConfiguration                  smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_RedshiftDestinationConfiguration                    smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_ElasticsearchDestinationConfiguration               smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration     smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_SplunkDestinationConfiguration                      smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_HttpEndpointDestinationConfiguration                smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_Tags                                                smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration  smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_MSKSourceConfiguration                              smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_SnowflakeDestinationConfiguration                   smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_IcebergDestinationConfiguration                     smithy.SchemaExtensions
-	eCreateDeliveryStreamInput_DatabaseSourceConfiguration                         smithy.SchemaExtensions
-	eCreateDeliveryStreamOutput                                                    smithy.SchemaExtensions
-	eCreateDeliveryStreamOutput_DeliveryStreamARN                                  smithy.SchemaExtensions
-	eDeleteDeliveryStreamInput                                                     smithy.SchemaExtensions
-	eDeleteDeliveryStreamInput_DeliveryStreamName                                  smithy.SchemaExtensions
-	eDeleteDeliveryStreamInput_AllowForceDelete                                    smithy.SchemaExtensions
-	eDeleteDeliveryStreamOutput                                                    smithy.SchemaExtensions
-	eDescribeDeliveryStreamInput                                                   smithy.SchemaExtensions
-	eDescribeDeliveryStreamInput_DeliveryStreamName                                smithy.SchemaExtensions
-	eDescribeDeliveryStreamInput_Limit                                             smithy.SchemaExtensions
-	eDescribeDeliveryStreamInput_ExclusiveStartDestinationId                       smithy.SchemaExtensions
-	eDescribeDeliveryStreamOutput                                                  smithy.SchemaExtensions
-	eDescribeDeliveryStreamOutput_DeliveryStreamDescription                        smithy.SchemaExtensions
-	eListDeliveryStreamsInput                                                      smithy.SchemaExtensions
-	eListDeliveryStreamsInput_Limit                                                smithy.SchemaExtensions
-	eListDeliveryStreamsInput_DeliveryStreamType                                   smithy.SchemaExtensions
-	eListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName                     smithy.SchemaExtensions
-	eListDeliveryStreamsOutput                                                     smithy.SchemaExtensions
-	eListDeliveryStreamsOutput_DeliveryStreamNames                                 smithy.SchemaExtensions
-	eListDeliveryStreamsOutput_HasMoreDeliveryStreams                              smithy.SchemaExtensions
-	eListTagsForDeliveryStreamInput                                                smithy.SchemaExtensions
-	eListTagsForDeliveryStreamInput_DeliveryStreamName                             smithy.SchemaExtensions
-	eListTagsForDeliveryStreamInput_ExclusiveStartTagKey                           smithy.SchemaExtensions
-	eListTagsForDeliveryStreamInput_Limit                                          smithy.SchemaExtensions
-	eListTagsForDeliveryStreamOutput                                               smithy.SchemaExtensions
-	eListTagsForDeliveryStreamOutput_Tags                                          smithy.SchemaExtensions
-	eListTagsForDeliveryStreamOutput_HasMoreTags                                   smithy.SchemaExtensions
-	ePutRecordBatchInput                                                           smithy.SchemaExtensions
-	ePutRecordBatchInput_DeliveryStreamName                                        smithy.SchemaExtensions
-	ePutRecordBatchInput_Records                                                   smithy.SchemaExtensions
-	ePutRecordBatchOutput                                                          smithy.SchemaExtensions
-	ePutRecordBatchOutput_FailedPutCount                                           smithy.SchemaExtensions
-	ePutRecordBatchOutput_Encrypted                                                smithy.SchemaExtensions
-	ePutRecordBatchOutput_RequestResponses                                         smithy.SchemaExtensions
-	ePutRecordInput                                                                smithy.SchemaExtensions
-	ePutRecordInput_DeliveryStreamName                                             smithy.SchemaExtensions
-	ePutRecordInput_Record                                                         smithy.SchemaExtensions
-	ePutRecordOutput                                                               smithy.SchemaExtensions
-	ePutRecordOutput_RecordId                                                      smithy.SchemaExtensions
-	ePutRecordOutput_Encrypted                                                     smithy.SchemaExtensions
-	eStartDeliveryStreamEncryptionInput                                            smithy.SchemaExtensions
-	eStartDeliveryStreamEncryptionInput_DeliveryStreamName                         smithy.SchemaExtensions
-	eStartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput smithy.SchemaExtensions
-	eStartDeliveryStreamEncryptionOutput                                           smithy.SchemaExtensions
-	eStopDeliveryStreamEncryptionInput                                             smithy.SchemaExtensions
-	eStopDeliveryStreamEncryptionInput_DeliveryStreamName                          smithy.SchemaExtensions
-	eStopDeliveryStreamEncryptionOutput                                            smithy.SchemaExtensions
-	eTagDeliveryStreamInput                                                        smithy.SchemaExtensions
-	eTagDeliveryStreamInput_DeliveryStreamName                                     smithy.SchemaExtensions
-	eTagDeliveryStreamInput_Tags                                                   smithy.SchemaExtensions
-	eTagDeliveryStreamOutput                                                       smithy.SchemaExtensions
-	eUntagDeliveryStreamInput                                                      smithy.SchemaExtensions
-	eUntagDeliveryStreamInput_DeliveryStreamName                                   smithy.SchemaExtensions
-	eUntagDeliveryStreamInput_TagKeys                                              smithy.SchemaExtensions
-	eUntagDeliveryStreamOutput                                                     smithy.SchemaExtensions
-	eUpdateDestinationInput                                                        smithy.SchemaExtensions
-	eUpdateDestinationInput_DeliveryStreamName                                     smithy.SchemaExtensions
-	eUpdateDestinationInput_CurrentDeliveryStreamVersionId                         smithy.SchemaExtensions
-	eUpdateDestinationInput_DestinationId                                          smithy.SchemaExtensions
-	eUpdateDestinationInput_S3DestinationUpdate                                    smithy.SchemaExtensions
-	eUpdateDestinationInput_ExtendedS3DestinationUpdate                            smithy.SchemaExtensions
-	eUpdateDestinationInput_RedshiftDestinationUpdate                              smithy.SchemaExtensions
-	eUpdateDestinationInput_ElasticsearchDestinationUpdate                         smithy.SchemaExtensions
-	eUpdateDestinationInput_AmazonopensearchserviceDestinationUpdate               smithy.SchemaExtensions
-	eUpdateDestinationInput_SplunkDestinationUpdate                                smithy.SchemaExtensions
-	eUpdateDestinationInput_HttpEndpointDestinationUpdate                          smithy.SchemaExtensions
-	eUpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate            smithy.SchemaExtensions
-	eUpdateDestinationInput_SnowflakeDestinationUpdate                             smithy.SchemaExtensions
-	eUpdateDestinationInput_IcebergDestinationUpdate                               smithy.SchemaExtensions
-	eUpdateDestinationOutput                                                       smithy.SchemaExtensions
+const ns = "com.amazonaws.firehose"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateDeliveryStream                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CreateDeliveryStream"}
-	iDeleteDeliveryStream                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeleteDeliveryStream"}
-	iDescribeDeliveryStream                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DescribeDeliveryStream"}
-	iListDeliveryStreams                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListDeliveryStreams"}
-	iListTagsForDeliveryStream                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListTagsForDeliveryStream"}
-	iPutRecord                                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecord"}
-	iPutRecordBatch                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordBatch"}
-	iStartDeliveryStreamEncryption                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StartDeliveryStreamEncryption"}
-	iStopDeliveryStreamEncryption                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StopDeliveryStreamEncryption"}
-	iTagDeliveryStream                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagDeliveryStream"}
-	iUntagDeliveryStream                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "UntagDeliveryStream"}
-	iUpdateDestination                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "UpdateDestination"}
-	i_Firehose_20150804                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Firehose_20150804"}
-	iAmazonOpenSearchServerlessBufferingHints              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessBufferingHints"}
-	i_AmazonOpenSearchServerlessBufferingIntervalInSeconds = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessBufferingIntervalInSeconds"}
-	i_AmazonOpenSearchServerlessBufferingSizeInMBs         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessBufferingSizeInMBs"}
-	i_AmazonOpenSearchServerlessCollectionEndpoint         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessCollectionEndpoint"}
-	iAmazonOpenSearchServerlessDestinationConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessDestinationConfiguration"}
-	iAmazonOpenSearchServerlessDestinationDescription      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessDestinationDescription"}
-	iAmazonOpenSearchServerlessDestinationUpdate           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessDestinationUpdate"}
-	i_AmazonOpenSearchServerlessIndexName                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessIndexName"}
-	i_AmazonOpenSearchServerlessRetryDurationInSeconds     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessRetryDurationInSeconds"}
-	iAmazonOpenSearchServerlessRetryOptions                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessRetryOptions"}
-	iAmazonOpenSearchServerlessS3BackupMode                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonOpenSearchServerlessS3BackupMode"}
-	iAmazonopensearchserviceBufferingHints                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceBufferingHints"}
-	i_AmazonopensearchserviceBufferingIntervalInSeconds    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceBufferingIntervalInSeconds"}
-	i_AmazonopensearchserviceBufferingSizeInMBs            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceBufferingSizeInMBs"}
-	i_AmazonopensearchserviceClusterEndpoint               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceClusterEndpoint"}
-	iAmazonopensearchserviceDestinationConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceDestinationConfiguration"}
-	iAmazonopensearchserviceDestinationDescription         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceDestinationDescription"}
-	iAmazonopensearchserviceDestinationUpdate              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceDestinationUpdate"}
-	i_AmazonopensearchserviceDomainARN                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceDomainARN"}
-	i_AmazonopensearchserviceIndexName                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceIndexName"}
-	iAmazonopensearchserviceIndexRotationPeriod            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceIndexRotationPeriod"}
-	i_AmazonopensearchserviceRetryDurationInSeconds        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceRetryDurationInSeconds"}
-	iAmazonopensearchserviceRetryOptions                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceRetryOptions"}
-	iAmazonopensearchserviceS3BackupMode                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceS3BackupMode"}
-	i_AmazonopensearchserviceTypeName                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AmazonopensearchserviceTypeName"}
-	iAuthenticationConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AuthenticationConfiguration"}
-	i_AWSKMSKeyARN                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AWSKMSKeyARN"}
-	i_AWSKMSKeyARNForSSE                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "AWSKMSKeyARNForSSE"}
-	i_BlockSizeBytes                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "BlockSizeBytes"}
-	i_BooleanObject                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "BooleanObject"}
-	i_BucketARN                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "BucketARN"}
-	iBufferingHints                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "BufferingHints"}
-	iCatalogConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CatalogConfiguration"}
-	iCloudWatchLoggingOptions                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CloudWatchLoggingOptions"}
-	i_ClusterJDBCURL                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ClusterJDBCURL"}
-	i_ColumnToJsonKeyMappings                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ColumnToJsonKeyMappings"}
-	iCompressionFormat                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CompressionFormat"}
-	iConcurrentModificationException                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ConcurrentModificationException"}
-	iConnectivity                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Connectivity"}
-	iContentEncoding                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ContentEncoding"}
-	iCopyCommand                                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CopyCommand"}
-	i_CopyOptions                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CopyOptions"}
-	i_CustomTimeZone                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CustomTimeZone"}
-	i_Data                                                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Data"}
-	i_DatabaseColumnIncludeOrExcludeList                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseColumnIncludeOrExcludeList"}
-	iDatabaseColumnList                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseColumnList"}
-	i_DatabaseColumnName                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseColumnName"}
-	i_DatabaseEndpoint                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseEndpoint"}
-	i_DatabaseIncludeOrExcludeList                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseIncludeOrExcludeList"}
-	iDatabaseList                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseList"}
-	i_DatabaseName                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseName"}
-	i_DatabasePort                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabasePort"}
-	iDatabaseSnapshotInfo                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSnapshotInfo"}
-	i_DatabaseSnapshotInfoList                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSnapshotInfoList"}
-	iDatabaseSourceAuthenticationConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSourceAuthenticationConfiguration"}
-	iDatabaseSourceConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSourceConfiguration"}
-	iDatabaseSourceDescription                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSourceDescription"}
-	iDatabaseSourceVPCConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSourceVPCConfiguration"}
-	i_DatabaseSurrogateKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseSurrogateKeyList"}
-	i_DatabaseTableIncludeOrExcludeList                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseTableIncludeOrExcludeList"}
-	iDatabaseTableList                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseTableList"}
-	i_DatabaseTableName                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseTableName"}
-	iDatabaseType                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DatabaseType"}
-	iDataFormatConversionConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DataFormatConversionConfiguration"}
-	i_DataTableColumns                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DataTableColumns"}
-	i_DataTableName                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DataTableName"}
-	iDefaultDocumentIdFormat                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DefaultDocumentIdFormat"}
-	i_DeliveryStartTimestamp                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStartTimestamp"}
-	i_DeliveryStreamARN                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamARN"}
-	iDeliveryStreamDescription                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamDescription"}
-	iDeliveryStreamEncryptionConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamEncryptionConfiguration"}
-	iDeliveryStreamEncryptionConfigurationInput            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamEncryptionConfigurationInput"}
-	iDeliveryStreamEncryptionStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamEncryptionStatus"}
-	iDeliveryStreamFailureType                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamFailureType"}
-	i_DeliveryStreamName                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamName"}
-	i_DeliveryStreamNameList                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamNameList"}
-	iDeliveryStreamStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamStatus"}
-	iDeliveryStreamType                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamType"}
-	i_DeliveryStreamVersionId                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeliveryStreamVersionId"}
-	i_DescribeDeliveryStreamInputLimit                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DescribeDeliveryStreamInputLimit"}
-	iDeserializer                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Deserializer"}
-	iDestinationDescription                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DestinationDescription"}
-	i_DestinationDescriptionList                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DestinationDescriptionList"}
-	i_DestinationId                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DestinationId"}
-	iDestinationTableConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DestinationTableConfiguration"}
-	i_DestinationTableConfigurationList                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DestinationTableConfigurationList"}
-	iDirectPutSourceConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DirectPutSourceConfiguration"}
-	iDirectPutSourceDescription                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DirectPutSourceDescription"}
-	iDocumentIdOptions                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DocumentIdOptions"}
-	iDynamicPartitioningConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DynamicPartitioningConfiguration"}
-	iElasticsearchBufferingHints                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchBufferingHints"}
-	i_ElasticsearchBufferingIntervalInSeconds              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchBufferingIntervalInSeconds"}
-	i_ElasticsearchBufferingSizeInMBs                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchBufferingSizeInMBs"}
-	i_ElasticsearchClusterEndpoint                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchClusterEndpoint"}
-	iElasticsearchDestinationConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchDestinationConfiguration"}
-	iElasticsearchDestinationDescription                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchDestinationDescription"}
-	iElasticsearchDestinationUpdate                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchDestinationUpdate"}
-	i_ElasticsearchDomainARN                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchDomainARN"}
-	i_ElasticsearchIndexName                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchIndexName"}
-	iElasticsearchIndexRotationPeriod                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchIndexRotationPeriod"}
-	i_ElasticsearchRetryDurationInSeconds                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchRetryDurationInSeconds"}
-	iElasticsearchRetryOptions                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchRetryOptions"}
-	iElasticsearchS3BackupMode                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchS3BackupMode"}
-	i_ElasticsearchTypeName                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ElasticsearchTypeName"}
-	iEncryptionConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "EncryptionConfiguration"}
-	i_ErrorCode                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ErrorCode"}
-	i_ErrorMessage                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ErrorMessage"}
-	i_ErrorOutputPrefix                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ErrorOutputPrefix"}
-	iExtendedS3DestinationConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ExtendedS3DestinationConfiguration"}
-	iExtendedS3DestinationDescription                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ExtendedS3DestinationDescription"}
-	iExtendedS3DestinationUpdate                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ExtendedS3DestinationUpdate"}
-	iFailureDescription                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "FailureDescription"}
-	i_FileExtension                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "FileExtension"}
-	i_GlueDataCatalogARN                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "GlueDataCatalogARN"}
-	i_HECAcknowledgmentTimeoutInSeconds                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HECAcknowledgmentTimeoutInSeconds"}
-	i_HECEndpoint                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HECEndpoint"}
-	iHECEndpointType                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HECEndpointType"}
-	i_HECToken                                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HECToken"}
-	iHiveJsonSerDe                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HiveJsonSerDe"}
-	i_HttpEndpointAccessKey                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointAccessKey"}
-	i_HttpEndpointAttributeName                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointAttributeName"}
-	i_HttpEndpointAttributeValue                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointAttributeValue"}
-	iHttpEndpointBufferingHints                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointBufferingHints"}
-	i_HttpEndpointBufferingIntervalInSeconds               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointBufferingIntervalInSeconds"}
-	i_HttpEndpointBufferingSizeInMBs                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointBufferingSizeInMBs"}
-	iHttpEndpointCommonAttribute                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointCommonAttribute"}
-	i_HttpEndpointCommonAttributesList                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointCommonAttributesList"}
-	iHttpEndpointConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointConfiguration"}
-	iHttpEndpointDescription                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointDescription"}
-	iHttpEndpointDestinationConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointDestinationConfiguration"}
-	iHttpEndpointDestinationDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointDestinationDescription"}
-	iHttpEndpointDestinationUpdate                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointDestinationUpdate"}
-	i_HttpEndpointName                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointName"}
-	iHttpEndpointRequestConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointRequestConfiguration"}
-	i_HttpEndpointRetryDurationInSeconds                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointRetryDurationInSeconds"}
-	iHttpEndpointRetryOptions                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointRetryOptions"}
-	iHttpEndpointS3BackupMode                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointS3BackupMode"}
-	i_HttpEndpointUrl                                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "HttpEndpointUrl"}
-	iIcebergDestinationConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "IcebergDestinationConfiguration"}
-	iIcebergDestinationDescription                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "IcebergDestinationDescription"}
-	iIcebergDestinationUpdate                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "IcebergDestinationUpdate"}
-	iIcebergS3BackupMode                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "IcebergS3BackupMode"}
-	iInputFormatConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "InputFormatConfiguration"}
-	i_IntervalInSeconds                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "IntervalInSeconds"}
-	iInvalidArgumentException                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "InvalidArgumentException"}
-	iInvalidKMSResourceException                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "InvalidKMSResourceException"}
-	iInvalidSourceException                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "InvalidSourceException"}
-	iKeyType                                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "KeyType"}
-	i_KinesisStreamARN                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "KinesisStreamARN"}
-	iKinesisStreamSourceConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "KinesisStreamSourceConfiguration"}
-	iKinesisStreamSourceDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "KinesisStreamSourceDescription"}
-	iKMSEncryptionConfig                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "KMSEncryptionConfig"}
-	iLimitExceededException                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "LimitExceededException"}
-	i_ListDeliveryStreamsInputLimit                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListDeliveryStreamsInputLimit"}
-	i_ListOfNonEmptyStrings                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListOfNonEmptyStrings"}
-	i_ListOfNonEmptyStringsWithoutWhitespace               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListOfNonEmptyStringsWithoutWhitespace"}
-	i_ListTagsForDeliveryStreamInputLimit                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListTagsForDeliveryStreamInputLimit"}
-	i_ListTagsForDeliveryStreamOutputTagList               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListTagsForDeliveryStreamOutputTagList"}
-	i_LogGroupName                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "LogGroupName"}
-	i_LogStreamName                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "LogStreamName"}
-	i_MSKClusterARN                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "MSKClusterARN"}
-	iMSKSourceConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "MSKSourceConfiguration"}
-	iMSKSourceDescription                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "MSKSourceDescription"}
-	iNoEncryptionConfig                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "NoEncryptionConfig"}
-	i_NonEmptyString                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "NonEmptyString"}
-	i_NonEmptyStringWithoutWhitespace                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "NonEmptyStringWithoutWhitespace"}
-	i_NonNegativeIntegerObject                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "NonNegativeIntegerObject"}
-	iOpenXJsonSerDe                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OpenXJsonSerDe"}
-	iOrcCompression                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OrcCompression"}
-	iOrcFormatVersion                                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OrcFormatVersion"}
-	i_OrcRowIndexStride                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OrcRowIndexStride"}
-	iOrcSerDe                                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OrcSerDe"}
-	i_OrcStripeSizeBytes                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OrcStripeSizeBytes"}
-	iOutputFormatConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "OutputFormatConfiguration"}
-	iParquetCompression                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ParquetCompression"}
-	i_ParquetPageSizeBytes                                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ParquetPageSizeBytes"}
-	iParquetSerDe                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ParquetSerDe"}
-	iParquetWriterVersion                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ParquetWriterVersion"}
-	iPartitionField                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PartitionField"}
-	i_PartitionFields                                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PartitionFields"}
-	iPartitionSpec                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PartitionSpec"}
-	i_Password                                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Password"}
-	i_Prefix                                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Prefix"}
-	iProcessingConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessingConfiguration"}
-	iProcessor                                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Processor"}
-	i_ProcessorList                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessorList"}
-	iProcessorParameter                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessorParameter"}
-	i_ProcessorParameterList                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessorParameterList"}
-	iProcessorParameterName                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessorParameterName"}
-	i_ProcessorParameterValue                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessorParameterValue"}
-	iProcessorType                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ProcessorType"}
-	i_Proportion                                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Proportion"}
-	i_PutRecordBatchRequestEntryList                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordBatchRequestEntryList"}
-	iPutRecordBatchResponseEntry                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordBatchResponseEntry"}
-	i_PutRecordBatchResponseEntryList                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordBatchResponseEntryList"}
-	i_PutResponseRecordId                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutResponseRecordId"}
-	i_ReadFromTimestamp                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ReadFromTimestamp"}
-	iRecord                                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Record"}
-	iRedshiftDestinationConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RedshiftDestinationConfiguration"}
-	iRedshiftDestinationDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RedshiftDestinationDescription"}
-	iRedshiftDestinationUpdate                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RedshiftDestinationUpdate"}
-	i_RedshiftRetryDurationInSeconds                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RedshiftRetryDurationInSeconds"}
-	iRedshiftRetryOptions                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RedshiftRetryOptions"}
-	iRedshiftS3BackupMode                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RedshiftS3BackupMode"}
-	iResourceInUseException                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ResourceInUseException"}
-	iResourceNotFoundException                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ResourceNotFoundException"}
-	i_RetryDurationInSeconds                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RetryDurationInSeconds"}
-	iRetryOptions                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RetryOptions"}
-	i_RoleARN                                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "RoleARN"}
-	iS3BackupMode                                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "S3BackupMode"}
-	iS3DestinationConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "S3DestinationConfiguration"}
-	iS3DestinationDescription                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "S3DestinationDescription"}
-	iS3DestinationUpdate                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "S3DestinationUpdate"}
-	iSchemaConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SchemaConfiguration"}
-	iSchemaEvolutionConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SchemaEvolutionConfiguration"}
-	i_SecretARN                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SecretARN"}
-	iSecretsManagerConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SecretsManagerConfiguration"}
-	i_SecurityGroupIdList                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SecurityGroupIdList"}
-	iSerializer                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Serializer"}
-	iServiceUnavailableException                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ServiceUnavailableException"}
-	i_SizeInMBs                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SizeInMBs"}
-	iSnapshotRequestedBy                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnapshotRequestedBy"}
-	iSnapshotStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnapshotStatus"}
-	i_SnowflakeAccountUrl                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeAccountUrl"}
-	iSnowflakeBufferingHints                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeBufferingHints"}
-	i_SnowflakeBufferingIntervalInSeconds                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeBufferingIntervalInSeconds"}
-	i_SnowflakeBufferingSizeInMBs                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeBufferingSizeInMBs"}
-	i_SnowflakeContentColumnName                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeContentColumnName"}
-	i_SnowflakeDatabase                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeDatabase"}
-	iSnowflakeDataLoadingOption                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeDataLoadingOption"}
-	iSnowflakeDestinationConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeDestinationConfiguration"}
-	iSnowflakeDestinationDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeDestinationDescription"}
-	iSnowflakeDestinationUpdate                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeDestinationUpdate"}
-	i_SnowflakeKeyPassphrase                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeKeyPassphrase"}
-	i_SnowflakeMetaDataColumnName                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeMetaDataColumnName"}
-	i_SnowflakePrivateKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakePrivateKey"}
-	i_SnowflakePrivateLinkVpceId                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakePrivateLinkVpceId"}
-	i_SnowflakeRetryDurationInSeconds                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeRetryDurationInSeconds"}
-	iSnowflakeRetryOptions                                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeRetryOptions"}
-	i_SnowflakeRole                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeRole"}
-	iSnowflakeRoleConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeRoleConfiguration"}
-	iSnowflakeS3BackupMode                                 = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeS3BackupMode"}
-	i_SnowflakeSchema                                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeSchema"}
-	i_SnowflakeTable                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeTable"}
-	i_SnowflakeUser                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeUser"}
-	iSnowflakeVpcConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SnowflakeVpcConfiguration"}
-	iSourceDescription                                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SourceDescription"}
-	iSplunkBufferingHints                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkBufferingHints"}
-	i_SplunkBufferingIntervalInSeconds                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkBufferingIntervalInSeconds"}
-	i_SplunkBufferingSizeInMBs                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkBufferingSizeInMBs"}
-	iSplunkDestinationConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkDestinationConfiguration"}
-	iSplunkDestinationDescription                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkDestinationDescription"}
-	iSplunkDestinationUpdate                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkDestinationUpdate"}
-	i_SplunkRetryDurationInSeconds                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkRetryDurationInSeconds"}
-	iSplunkRetryOptions                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkRetryOptions"}
-	iSplunkS3BackupMode                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SplunkS3BackupMode"}
-	iSSLMode                                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SSLMode"}
-	i_StringWithLettersDigitsUnderscoresDots               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StringWithLettersDigitsUnderscoresDots"}
-	i_SubnetIdList                                         = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "SubnetIdList"}
-	iTableCreationConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TableCreationConfiguration"}
-	iTag                                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Tag"}
-	i_TagDeliveryStreamInputTagList                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagDeliveryStreamInputTagList"}
-	i_TagKey                                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagKey"}
-	i_TagKeyList                                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagKeyList"}
-	i_TagValue                                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagValue"}
-	i_ThroughputHintInMBs                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ThroughputHintInMBs"}
-	i_Timestamp                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Timestamp"}
-	i_TopicName                                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TopicName"}
-	i_Username                                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "Username"}
-	iVpcConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "VpcConfiguration"}
-	iVpcConfigurationDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "VpcConfigurationDescription"}
-	i_VpcEndpointServiceName                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "VpcEndpointServiceName"}
-	i_WarehouseLocation                                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "WarehouseLocation"}
-	iCreateDeliveryStreamInput                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CreateDeliveryStreamInput"}
-	iCreateDeliveryStreamOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "CreateDeliveryStreamOutput"}
-	iDeleteDeliveryStreamInput                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeleteDeliveryStreamInput"}
-	iDeleteDeliveryStreamOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DeleteDeliveryStreamOutput"}
-	iDescribeDeliveryStreamInput                           = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DescribeDeliveryStreamInput"}
-	iDescribeDeliveryStreamOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "DescribeDeliveryStreamOutput"}
-	iListDeliveryStreamsInput                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListDeliveryStreamsInput"}
-	iListDeliveryStreamsOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListDeliveryStreamsOutput"}
-	iListTagsForDeliveryStreamInput                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListTagsForDeliveryStreamInput"}
-	iListTagsForDeliveryStreamOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "ListTagsForDeliveryStreamOutput"}
-	iPutRecordBatchInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordBatchInput"}
-	iPutRecordBatchOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordBatchOutput"}
-	iPutRecordInput                                        = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordInput"}
-	iPutRecordOutput                                       = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "PutRecordOutput"}
-	iStartDeliveryStreamEncryptionInput                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StartDeliveryStreamEncryptionInput"}
-	iStartDeliveryStreamEncryptionOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StartDeliveryStreamEncryptionOutput"}
-	iStopDeliveryStreamEncryptionInput                     = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StopDeliveryStreamEncryptionInput"}
-	iStopDeliveryStreamEncryptionOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "StopDeliveryStreamEncryptionOutput"}
-	iTagDeliveryStreamInput                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagDeliveryStreamInput"}
-	iTagDeliveryStreamOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "TagDeliveryStreamOutput"}
-	iUntagDeliveryStreamInput                              = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "UntagDeliveryStreamInput"}
-	iUntagDeliveryStreamOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "UntagDeliveryStreamOutput"}
-	iUpdateDestinationInput                                = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "UpdateDestinationInput"}
-	iUpdateDestinationOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.firehose", Name: "UpdateDestinationOutput"}
-	pUnit                                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://firehose.amazonaws.com/doc/2015-08-04"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAmazonOpenSearchServerlessBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonOpenSearchServerlessBufferingHints_IntervalInSeconds, &sAmazonOpenSearchServerlessBufferingHints_SizeInMBs}}
-var mAmazonOpenSearchServerlessDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonOpenSearchServerlessDestinationConfiguration_RoleARN, &sAmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint, &sAmazonOpenSearchServerlessDestinationConfiguration_IndexName, &sAmazonOpenSearchServerlessDestinationConfiguration_BufferingHints, &sAmazonOpenSearchServerlessDestinationConfiguration_RetryOptions, &sAmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode, &sAmazonOpenSearchServerlessDestinationConfiguration_S3Configuration, &sAmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration, &sAmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions, &sAmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration}, Hash: &hAmazonOpenSearchServerlessDestinationConfiguration}
-var mAmazonOpenSearchServerlessDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonOpenSearchServerlessDestinationDescription_RoleARN, &sAmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint, &sAmazonOpenSearchServerlessDestinationDescription_IndexName, &sAmazonOpenSearchServerlessDestinationDescription_BufferingHints, &sAmazonOpenSearchServerlessDestinationDescription_RetryOptions, &sAmazonOpenSearchServerlessDestinationDescription_S3BackupMode, &sAmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription, &sAmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration, &sAmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions, &sAmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription}, Hash: &hAmazonOpenSearchServerlessDestinationDescription}
-var mAmazonOpenSearchServerlessDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonOpenSearchServerlessDestinationUpdate_RoleARN, &sAmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint, &sAmazonOpenSearchServerlessDestinationUpdate_IndexName, &sAmazonOpenSearchServerlessDestinationUpdate_BufferingHints, &sAmazonOpenSearchServerlessDestinationUpdate_RetryOptions, &sAmazonOpenSearchServerlessDestinationUpdate_S3Update, &sAmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration, &sAmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions}}
-var mAmazonOpenSearchServerlessRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonOpenSearchServerlessRetryOptions_DurationInSeconds}}
-var mAmazonOpenSearchServerlessS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly, &sAmazonOpenSearchServerlessS3BackupMode_AllDocuments}}
-var mAmazonopensearchserviceBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceBufferingHints_IntervalInSeconds, &sAmazonopensearchserviceBufferingHints_SizeInMBs}}
-var mAmazonopensearchserviceDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceDestinationConfiguration_RoleARN, &sAmazonopensearchserviceDestinationConfiguration_DomainARN, &sAmazonopensearchserviceDestinationConfiguration_ClusterEndpoint, &sAmazonopensearchserviceDestinationConfiguration_IndexName, &sAmazonopensearchserviceDestinationConfiguration_TypeName, &sAmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod, &sAmazonopensearchserviceDestinationConfiguration_BufferingHints, &sAmazonopensearchserviceDestinationConfiguration_RetryOptions, &sAmazonopensearchserviceDestinationConfiguration_S3BackupMode, &sAmazonopensearchserviceDestinationConfiguration_S3Configuration, &sAmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration, &sAmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions, &sAmazonopensearchserviceDestinationConfiguration_VpcConfiguration, &sAmazonopensearchserviceDestinationConfiguration_DocumentIdOptions}, Hash: &hAmazonopensearchserviceDestinationConfiguration}
-var mAmazonopensearchserviceDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceDestinationDescription_RoleARN, &sAmazonopensearchserviceDestinationDescription_DomainARN, &sAmazonopensearchserviceDestinationDescription_ClusterEndpoint, &sAmazonopensearchserviceDestinationDescription_IndexName, &sAmazonopensearchserviceDestinationDescription_TypeName, &sAmazonopensearchserviceDestinationDescription_IndexRotationPeriod, &sAmazonopensearchserviceDestinationDescription_BufferingHints, &sAmazonopensearchserviceDestinationDescription_RetryOptions, &sAmazonopensearchserviceDestinationDescription_S3BackupMode, &sAmazonopensearchserviceDestinationDescription_S3DestinationDescription, &sAmazonopensearchserviceDestinationDescription_ProcessingConfiguration, &sAmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions, &sAmazonopensearchserviceDestinationDescription_VpcConfigurationDescription, &sAmazonopensearchserviceDestinationDescription_DocumentIdOptions}, Hash: &hAmazonopensearchserviceDestinationDescription}
-var mAmazonopensearchserviceDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceDestinationUpdate_RoleARN, &sAmazonopensearchserviceDestinationUpdate_DomainARN, &sAmazonopensearchserviceDestinationUpdate_ClusterEndpoint, &sAmazonopensearchserviceDestinationUpdate_IndexName, &sAmazonopensearchserviceDestinationUpdate_TypeName, &sAmazonopensearchserviceDestinationUpdate_IndexRotationPeriod, &sAmazonopensearchserviceDestinationUpdate_BufferingHints, &sAmazonopensearchserviceDestinationUpdate_RetryOptions, &sAmazonopensearchserviceDestinationUpdate_S3Update, &sAmazonopensearchserviceDestinationUpdate_ProcessingConfiguration, &sAmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions, &sAmazonopensearchserviceDestinationUpdate_DocumentIdOptions}, Hash: &hAmazonopensearchserviceDestinationUpdate}
-var mAmazonopensearchserviceIndexRotationPeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceIndexRotationPeriod_NoRotation, &sAmazonopensearchserviceIndexRotationPeriod_OneHour, &sAmazonopensearchserviceIndexRotationPeriod_OneDay, &sAmazonopensearchserviceIndexRotationPeriod_OneWeek, &sAmazonopensearchserviceIndexRotationPeriod_OneMonth}}
-var mAmazonopensearchserviceRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceRetryOptions_DurationInSeconds}}
-var mAmazonopensearchserviceS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonopensearchserviceS3BackupMode_FailedDocumentsOnly, &sAmazonopensearchserviceS3BackupMode_AllDocuments}}
-var mAuthenticationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationConfiguration_RoleARN, &sAuthenticationConfiguration_Connectivity}}
-var mBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sBufferingHints_SizeInMBs, &sBufferingHints_IntervalInSeconds}}
-var mCatalogConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCatalogConfiguration_CatalogARN, &sCatalogConfiguration_WarehouseLocation}}
-var mCloudWatchLoggingOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLoggingOptions_Enabled, &sCloudWatchLoggingOptions_LogGroupName, &sCloudWatchLoggingOptions_LogStreamName}}
-var m_ColumnToJsonKeyMappings = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnToJsonKeyMappings_key, &s_ColumnToJsonKeyMappings_value}}
-var mCompressionFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sCompressionFormat_UNCOMPRESSED, &sCompressionFormat_GZIP, &sCompressionFormat_ZIP, &sCompressionFormat_SNAPPY, &sCompressionFormat_HADOOP_SNAPPY}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_message}}
-var mConnectivity = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectivity_PUBLIC, &sConnectivity_PRIVATE}}
-var mContentEncoding = smithy.SchemaMembers{List: []*smithy.Schema{&sContentEncoding_NONE, &sContentEncoding_GZIP}}
-var mCopyCommand = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyCommand_DataTableName, &sCopyCommand_DataTableColumns, &sCopyCommand_CopyOptions}}
-var m_DatabaseColumnIncludeOrExcludeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseColumnIncludeOrExcludeList_member}}
-var mDatabaseColumnList = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseColumnList_Include, &sDatabaseColumnList_Exclude}}
-var m_DatabaseIncludeOrExcludeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseIncludeOrExcludeList_member}}
-var mDatabaseList = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseList_Include, &sDatabaseList_Exclude}}
-var mDatabaseSnapshotInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseSnapshotInfo_Id, &sDatabaseSnapshotInfo_Table, &sDatabaseSnapshotInfo_RequestTimestamp, &sDatabaseSnapshotInfo_RequestedBy, &sDatabaseSnapshotInfo_Status, &sDatabaseSnapshotInfo_FailureDescription}}
-var m_DatabaseSnapshotInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseSnapshotInfoList_member}}
-var mDatabaseSourceAuthenticationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration}}
-var mDatabaseSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseSourceConfiguration_Type, &sDatabaseSourceConfiguration_Endpoint, &sDatabaseSourceConfiguration_Port, &sDatabaseSourceConfiguration_SSLMode, &sDatabaseSourceConfiguration_Databases, &sDatabaseSourceConfiguration_Tables, &sDatabaseSourceConfiguration_Columns, &sDatabaseSourceConfiguration_SurrogateKeys, &sDatabaseSourceConfiguration_SnapshotWatermarkTable, &sDatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration, &sDatabaseSourceConfiguration_DatabaseSourceVPCConfiguration}, Hash: &hDatabaseSourceConfiguration}
-var mDatabaseSourceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseSourceDescription_Type, &sDatabaseSourceDescription_Endpoint, &sDatabaseSourceDescription_Port, &sDatabaseSourceDescription_SSLMode, &sDatabaseSourceDescription_Databases, &sDatabaseSourceDescription_Tables, &sDatabaseSourceDescription_Columns, &sDatabaseSourceDescription_SurrogateKeys, &sDatabaseSourceDescription_SnapshotWatermarkTable, &sDatabaseSourceDescription_SnapshotInfo, &sDatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration, &sDatabaseSourceDescription_DatabaseSourceVPCConfiguration}, Hash: &hDatabaseSourceDescription}
-var mDatabaseSourceVPCConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseSourceVPCConfiguration_VpcEndpointServiceName}}
-var m_DatabaseSurrogateKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseSurrogateKeyList_member}}
-var m_DatabaseTableIncludeOrExcludeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseTableIncludeOrExcludeList_member}}
-var mDatabaseTableList = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseTableList_Include, &sDatabaseTableList_Exclude}}
-var mDatabaseType = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseType_MySQL, &sDatabaseType_PostgreSQL}}
-var mDataFormatConversionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataFormatConversionConfiguration_SchemaConfiguration, &sDataFormatConversionConfiguration_InputFormatConfiguration, &sDataFormatConversionConfiguration_OutputFormatConfiguration, &sDataFormatConversionConfiguration_Enabled}}
-var mDefaultDocumentIdFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultDocumentIdFormat_FIREHOSE_DEFAULT, &sDefaultDocumentIdFormat_NO_DOCUMENT_ID}}
-var mDeliveryStreamDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamDescription_DeliveryStreamName, &sDeliveryStreamDescription_DeliveryStreamARN, &sDeliveryStreamDescription_DeliveryStreamStatus, &sDeliveryStreamDescription_FailureDescription, &sDeliveryStreamDescription_DeliveryStreamEncryptionConfiguration, &sDeliveryStreamDescription_DeliveryStreamType, &sDeliveryStreamDescription_VersionId, &sDeliveryStreamDescription_CreateTimestamp, &sDeliveryStreamDescription_LastUpdateTimestamp, &sDeliveryStreamDescription_Source, &sDeliveryStreamDescription_Destinations, &sDeliveryStreamDescription_HasMoreDestinations}, Hash: &hDeliveryStreamDescription}
-var mDeliveryStreamEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamEncryptionConfiguration_KeyARN, &sDeliveryStreamEncryptionConfiguration_KeyType, &sDeliveryStreamEncryptionConfiguration_Status, &sDeliveryStreamEncryptionConfiguration_FailureDescription}}
-var mDeliveryStreamEncryptionConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamEncryptionConfigurationInput_KeyARN, &sDeliveryStreamEncryptionConfigurationInput_KeyType}}
-var mDeliveryStreamEncryptionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamEncryptionStatus_ENABLED, &sDeliveryStreamEncryptionStatus_ENABLING, &sDeliveryStreamEncryptionStatus_ENABLING_FAILED, &sDeliveryStreamEncryptionStatus_DISABLED, &sDeliveryStreamEncryptionStatus_DISABLING, &sDeliveryStreamEncryptionStatus_DISABLING_FAILED}}
-var mDeliveryStreamFailureType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND, &sDeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED, &sDeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED, &sDeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED, &sDeliveryStreamFailureType_KMS_ACCESS_DENIED, &sDeliveryStreamFailureType_DISABLED_KMS_KEY, &sDeliveryStreamFailureType_INVALID_KMS_KEY, &sDeliveryStreamFailureType_KMS_KEY_NOT_FOUND, &sDeliveryStreamFailureType_KMS_OPT_IN_REQUIRED, &sDeliveryStreamFailureType_CREATE_ENI_FAILED, &sDeliveryStreamFailureType_DELETE_ENI_FAILED, &sDeliveryStreamFailureType_SUBNET_NOT_FOUND, &sDeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND, &sDeliveryStreamFailureType_ENI_ACCESS_DENIED, &sDeliveryStreamFailureType_SUBNET_ACCESS_DENIED, &sDeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED, &sDeliveryStreamFailureType_UNKNOWN_ERROR}, Hash: &hDeliveryStreamFailureType}
-var m_DeliveryStreamNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeliveryStreamNameList_member}}
-var mDeliveryStreamStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamStatus_CREATING, &sDeliveryStreamStatus_CREATING_FAILED, &sDeliveryStreamStatus_DELETING, &sDeliveryStreamStatus_DELETING_FAILED, &sDeliveryStreamStatus_ACTIVE}}
-var mDeliveryStreamType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStreamType_DirectPut, &sDeliveryStreamType_KinesisStreamAsSource, &sDeliveryStreamType_MSKAsSource, &sDeliveryStreamType_DatabaseAsSource}}
-var mDeserializer = smithy.SchemaMembers{List: []*smithy.Schema{&sDeserializer_OpenXJsonSerDe, &sDeserializer_HiveJsonSerDe}}
-var mDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationDescription_DestinationId, &sDestinationDescription_S3DestinationDescription, &sDestinationDescription_ExtendedS3DestinationDescription, &sDestinationDescription_RedshiftDestinationDescription, &sDestinationDescription_ElasticsearchDestinationDescription, &sDestinationDescription_AmazonopensearchserviceDestinationDescription, &sDestinationDescription_SplunkDestinationDescription, &sDestinationDescription_HttpEndpointDestinationDescription, &sDestinationDescription_SnowflakeDestinationDescription, &sDestinationDescription_AmazonOpenSearchServerlessDestinationDescription, &sDestinationDescription_IcebergDestinationDescription}, Hash: &hDestinationDescription}
-var m_DestinationDescriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DestinationDescriptionList_member}}
-var mDestinationTableConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationTableConfiguration_DestinationTableName, &sDestinationTableConfiguration_DestinationDatabaseName, &sDestinationTableConfiguration_UniqueKeys, &sDestinationTableConfiguration_PartitionSpec, &sDestinationTableConfiguration_S3ErrorOutputPrefix}}
-var m_DestinationTableConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DestinationTableConfigurationList_member}}
-var mDirectPutSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectPutSourceConfiguration_ThroughputHintInMBs}}
-var mDirectPutSourceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectPutSourceDescription_ThroughputHintInMBs}}
-var mDocumentIdOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentIdOptions_DefaultDocumentIdFormat}}
-var mDynamicPartitioningConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamicPartitioningConfiguration_RetryOptions, &sDynamicPartitioningConfiguration_Enabled}}
-var mElasticsearchBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchBufferingHints_IntervalInSeconds, &sElasticsearchBufferingHints_SizeInMBs}}
-var mElasticsearchDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchDestinationConfiguration_RoleARN, &sElasticsearchDestinationConfiguration_DomainARN, &sElasticsearchDestinationConfiguration_ClusterEndpoint, &sElasticsearchDestinationConfiguration_IndexName, &sElasticsearchDestinationConfiguration_TypeName, &sElasticsearchDestinationConfiguration_IndexRotationPeriod, &sElasticsearchDestinationConfiguration_BufferingHints, &sElasticsearchDestinationConfiguration_RetryOptions, &sElasticsearchDestinationConfiguration_S3BackupMode, &sElasticsearchDestinationConfiguration_S3Configuration, &sElasticsearchDestinationConfiguration_ProcessingConfiguration, &sElasticsearchDestinationConfiguration_CloudWatchLoggingOptions, &sElasticsearchDestinationConfiguration_VpcConfiguration, &sElasticsearchDestinationConfiguration_DocumentIdOptions}, Hash: &hElasticsearchDestinationConfiguration}
-var mElasticsearchDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchDestinationDescription_RoleARN, &sElasticsearchDestinationDescription_DomainARN, &sElasticsearchDestinationDescription_ClusterEndpoint, &sElasticsearchDestinationDescription_IndexName, &sElasticsearchDestinationDescription_TypeName, &sElasticsearchDestinationDescription_IndexRotationPeriod, &sElasticsearchDestinationDescription_BufferingHints, &sElasticsearchDestinationDescription_RetryOptions, &sElasticsearchDestinationDescription_S3BackupMode, &sElasticsearchDestinationDescription_S3DestinationDescription, &sElasticsearchDestinationDescription_ProcessingConfiguration, &sElasticsearchDestinationDescription_CloudWatchLoggingOptions, &sElasticsearchDestinationDescription_VpcConfigurationDescription, &sElasticsearchDestinationDescription_DocumentIdOptions}, Hash: &hElasticsearchDestinationDescription}
-var mElasticsearchDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchDestinationUpdate_RoleARN, &sElasticsearchDestinationUpdate_DomainARN, &sElasticsearchDestinationUpdate_ClusterEndpoint, &sElasticsearchDestinationUpdate_IndexName, &sElasticsearchDestinationUpdate_TypeName, &sElasticsearchDestinationUpdate_IndexRotationPeriod, &sElasticsearchDestinationUpdate_BufferingHints, &sElasticsearchDestinationUpdate_RetryOptions, &sElasticsearchDestinationUpdate_S3Update, &sElasticsearchDestinationUpdate_ProcessingConfiguration, &sElasticsearchDestinationUpdate_CloudWatchLoggingOptions, &sElasticsearchDestinationUpdate_DocumentIdOptions}, Hash: &hElasticsearchDestinationUpdate}
-var mElasticsearchIndexRotationPeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchIndexRotationPeriod_NoRotation, &sElasticsearchIndexRotationPeriod_OneHour, &sElasticsearchIndexRotationPeriod_OneDay, &sElasticsearchIndexRotationPeriod_OneWeek, &sElasticsearchIndexRotationPeriod_OneMonth}}
-var mElasticsearchRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchRetryOptions_DurationInSeconds}}
-var mElasticsearchS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticsearchS3BackupMode_FailedDocumentsOnly, &sElasticsearchS3BackupMode_AllDocuments}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_NoEncryptionConfig, &sEncryptionConfiguration_KMSEncryptionConfig}}
-var mExtendedS3DestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExtendedS3DestinationConfiguration_RoleARN, &sExtendedS3DestinationConfiguration_BucketARN, &sExtendedS3DestinationConfiguration_Prefix, &sExtendedS3DestinationConfiguration_ErrorOutputPrefix, &sExtendedS3DestinationConfiguration_BufferingHints, &sExtendedS3DestinationConfiguration_CompressionFormat, &sExtendedS3DestinationConfiguration_EncryptionConfiguration, &sExtendedS3DestinationConfiguration_CloudWatchLoggingOptions, &sExtendedS3DestinationConfiguration_ProcessingConfiguration, &sExtendedS3DestinationConfiguration_S3BackupMode, &sExtendedS3DestinationConfiguration_S3BackupConfiguration, &sExtendedS3DestinationConfiguration_DataFormatConversionConfiguration, &sExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration, &sExtendedS3DestinationConfiguration_FileExtension, &sExtendedS3DestinationConfiguration_CustomTimeZone}, Hash: &hExtendedS3DestinationConfiguration}
-var mExtendedS3DestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sExtendedS3DestinationDescription_RoleARN, &sExtendedS3DestinationDescription_BucketARN, &sExtendedS3DestinationDescription_Prefix, &sExtendedS3DestinationDescription_ErrorOutputPrefix, &sExtendedS3DestinationDescription_BufferingHints, &sExtendedS3DestinationDescription_CompressionFormat, &sExtendedS3DestinationDescription_EncryptionConfiguration, &sExtendedS3DestinationDescription_CloudWatchLoggingOptions, &sExtendedS3DestinationDescription_ProcessingConfiguration, &sExtendedS3DestinationDescription_S3BackupMode, &sExtendedS3DestinationDescription_S3BackupDescription, &sExtendedS3DestinationDescription_DataFormatConversionConfiguration, &sExtendedS3DestinationDescription_DynamicPartitioningConfiguration, &sExtendedS3DestinationDescription_FileExtension, &sExtendedS3DestinationDescription_CustomTimeZone}, Hash: &hExtendedS3DestinationDescription}
-var mExtendedS3DestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sExtendedS3DestinationUpdate_RoleARN, &sExtendedS3DestinationUpdate_BucketARN, &sExtendedS3DestinationUpdate_Prefix, &sExtendedS3DestinationUpdate_ErrorOutputPrefix, &sExtendedS3DestinationUpdate_BufferingHints, &sExtendedS3DestinationUpdate_CompressionFormat, &sExtendedS3DestinationUpdate_EncryptionConfiguration, &sExtendedS3DestinationUpdate_CloudWatchLoggingOptions, &sExtendedS3DestinationUpdate_ProcessingConfiguration, &sExtendedS3DestinationUpdate_S3BackupMode, &sExtendedS3DestinationUpdate_S3BackupUpdate, &sExtendedS3DestinationUpdate_DataFormatConversionConfiguration, &sExtendedS3DestinationUpdate_DynamicPartitioningConfiguration, &sExtendedS3DestinationUpdate_FileExtension, &sExtendedS3DestinationUpdate_CustomTimeZone}, Hash: &hExtendedS3DestinationUpdate}
-var mFailureDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureDescription_Type, &sFailureDescription_Details}}
-var mHECEndpointType = smithy.SchemaMembers{List: []*smithy.Schema{&sHECEndpointType_Raw, &sHECEndpointType_Event}}
-var mHiveJsonSerDe = smithy.SchemaMembers{List: []*smithy.Schema{&sHiveJsonSerDe_TimestampFormats}}
-var mHttpEndpointBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointBufferingHints_SizeInMBs, &sHttpEndpointBufferingHints_IntervalInSeconds}}
-var mHttpEndpointCommonAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointCommonAttribute_AttributeName, &sHttpEndpointCommonAttribute_AttributeValue}}
-var m_HttpEndpointCommonAttributesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HttpEndpointCommonAttributesList_member}}
-var mHttpEndpointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointConfiguration_Url, &sHttpEndpointConfiguration_Name, &sHttpEndpointConfiguration_AccessKey}}
-var mHttpEndpointDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointDescription_Url, &sHttpEndpointDescription_Name}}
-var mHttpEndpointDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointDestinationConfiguration_EndpointConfiguration, &sHttpEndpointDestinationConfiguration_BufferingHints, &sHttpEndpointDestinationConfiguration_CloudWatchLoggingOptions, &sHttpEndpointDestinationConfiguration_RequestConfiguration, &sHttpEndpointDestinationConfiguration_ProcessingConfiguration, &sHttpEndpointDestinationConfiguration_RoleARN, &sHttpEndpointDestinationConfiguration_RetryOptions, &sHttpEndpointDestinationConfiguration_S3BackupMode, &sHttpEndpointDestinationConfiguration_S3Configuration, &sHttpEndpointDestinationConfiguration_SecretsManagerConfiguration}, Hash: &hHttpEndpointDestinationConfiguration}
-var mHttpEndpointDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointDestinationDescription_EndpointConfiguration, &sHttpEndpointDestinationDescription_BufferingHints, &sHttpEndpointDestinationDescription_CloudWatchLoggingOptions, &sHttpEndpointDestinationDescription_RequestConfiguration, &sHttpEndpointDestinationDescription_ProcessingConfiguration, &sHttpEndpointDestinationDescription_RoleARN, &sHttpEndpointDestinationDescription_RetryOptions, &sHttpEndpointDestinationDescription_S3BackupMode, &sHttpEndpointDestinationDescription_S3DestinationDescription, &sHttpEndpointDestinationDescription_SecretsManagerConfiguration}, Hash: &hHttpEndpointDestinationDescription}
-var mHttpEndpointDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointDestinationUpdate_EndpointConfiguration, &sHttpEndpointDestinationUpdate_BufferingHints, &sHttpEndpointDestinationUpdate_CloudWatchLoggingOptions, &sHttpEndpointDestinationUpdate_RequestConfiguration, &sHttpEndpointDestinationUpdate_ProcessingConfiguration, &sHttpEndpointDestinationUpdate_RoleARN, &sHttpEndpointDestinationUpdate_RetryOptions, &sHttpEndpointDestinationUpdate_S3BackupMode, &sHttpEndpointDestinationUpdate_S3Update, &sHttpEndpointDestinationUpdate_SecretsManagerConfiguration}, Hash: &hHttpEndpointDestinationUpdate}
-var mHttpEndpointRequestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointRequestConfiguration_ContentEncoding, &sHttpEndpointRequestConfiguration_CommonAttributes}}
-var mHttpEndpointRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointRetryOptions_DurationInSeconds}}
-var mHttpEndpointS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointS3BackupMode_FailedDataOnly, &sHttpEndpointS3BackupMode_AllData}}
-var mIcebergDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIcebergDestinationConfiguration_DestinationTableConfigurationList, &sIcebergDestinationConfiguration_SchemaEvolutionConfiguration, &sIcebergDestinationConfiguration_TableCreationConfiguration, &sIcebergDestinationConfiguration_BufferingHints, &sIcebergDestinationConfiguration_CloudWatchLoggingOptions, &sIcebergDestinationConfiguration_ProcessingConfiguration, &sIcebergDestinationConfiguration_S3BackupMode, &sIcebergDestinationConfiguration_RetryOptions, &sIcebergDestinationConfiguration_RoleARN, &sIcebergDestinationConfiguration_AppendOnly, &sIcebergDestinationConfiguration_CatalogConfiguration, &sIcebergDestinationConfiguration_S3Configuration}, Hash: &hIcebergDestinationConfiguration}
-var mIcebergDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sIcebergDestinationDescription_DestinationTableConfigurationList, &sIcebergDestinationDescription_SchemaEvolutionConfiguration, &sIcebergDestinationDescription_TableCreationConfiguration, &sIcebergDestinationDescription_BufferingHints, &sIcebergDestinationDescription_CloudWatchLoggingOptions, &sIcebergDestinationDescription_ProcessingConfiguration, &sIcebergDestinationDescription_S3BackupMode, &sIcebergDestinationDescription_RetryOptions, &sIcebergDestinationDescription_RoleARN, &sIcebergDestinationDescription_AppendOnly, &sIcebergDestinationDescription_CatalogConfiguration, &sIcebergDestinationDescription_S3DestinationDescription}, Hash: &hIcebergDestinationDescription}
-var mIcebergDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sIcebergDestinationUpdate_DestinationTableConfigurationList, &sIcebergDestinationUpdate_SchemaEvolutionConfiguration, &sIcebergDestinationUpdate_TableCreationConfiguration, &sIcebergDestinationUpdate_BufferingHints, &sIcebergDestinationUpdate_CloudWatchLoggingOptions, &sIcebergDestinationUpdate_ProcessingConfiguration, &sIcebergDestinationUpdate_S3BackupMode, &sIcebergDestinationUpdate_RetryOptions, &sIcebergDestinationUpdate_RoleARN, &sIcebergDestinationUpdate_AppendOnly, &sIcebergDestinationUpdate_CatalogConfiguration, &sIcebergDestinationUpdate_S3Configuration}, Hash: &hIcebergDestinationUpdate}
-var mIcebergS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sIcebergS3BackupMode_FailedDataOnly, &sIcebergS3BackupMode_AllData}}
-var mInputFormatConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInputFormatConfiguration_Deserializer}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_message}}
-var mInvalidKMSResourceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidKMSResourceException_code, &sInvalidKMSResourceException_message}}
-var mInvalidSourceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSourceException_code, &sInvalidSourceException_message}}
-var mKeyType = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyType_AWS_OWNED_CMK, &sKeyType_CUSTOMER_MANAGED_CMK}}
-var mKinesisStreamSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sKinesisStreamSourceConfiguration_KinesisStreamARN, &sKinesisStreamSourceConfiguration_RoleARN}}
-var mKinesisStreamSourceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sKinesisStreamSourceDescription_KinesisStreamARN, &sKinesisStreamSourceDescription_RoleARN, &sKinesisStreamSourceDescription_DeliveryStartTimestamp}}
-var mKMSEncryptionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSEncryptionConfig_AWSKMSKeyARN}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var m_ListOfNonEmptyStrings = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfNonEmptyStrings_member}}
-var m_ListOfNonEmptyStringsWithoutWhitespace = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfNonEmptyStringsWithoutWhitespace_member}}
-var m_ListTagsForDeliveryStreamOutputTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListTagsForDeliveryStreamOutputTagList_member}}
-var mMSKSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMSKSourceConfiguration_MSKClusterARN, &sMSKSourceConfiguration_TopicName, &sMSKSourceConfiguration_AuthenticationConfiguration, &sMSKSourceConfiguration_ReadFromTimestamp}}
-var mMSKSourceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sMSKSourceDescription_MSKClusterARN, &sMSKSourceDescription_TopicName, &sMSKSourceDescription_AuthenticationConfiguration, &sMSKSourceDescription_DeliveryStartTimestamp, &sMSKSourceDescription_ReadFromTimestamp}}
-var mNoEncryptionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sNoEncryptionConfig_NoEncryption}}
-var mOpenXJsonSerDe = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores, &sOpenXJsonSerDe_CaseInsensitive, &sOpenXJsonSerDe_ColumnToJsonKeyMappings}}
-var mOrcCompression = smithy.SchemaMembers{List: []*smithy.Schema{&sOrcCompression_NONE, &sOrcCompression_ZLIB, &sOrcCompression_SNAPPY}}
-var mOrcFormatVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sOrcFormatVersion_V0_11, &sOrcFormatVersion_V0_12}}
-var mOrcSerDe = smithy.SchemaMembers{List: []*smithy.Schema{&sOrcSerDe_StripeSizeBytes, &sOrcSerDe_BlockSizeBytes, &sOrcSerDe_RowIndexStride, &sOrcSerDe_EnablePadding, &sOrcSerDe_PaddingTolerance, &sOrcSerDe_Compression, &sOrcSerDe_BloomFilterColumns, &sOrcSerDe_BloomFilterFalsePositiveProbability, &sOrcSerDe_DictionaryKeyThreshold, &sOrcSerDe_FormatVersion}, Hash: &hOrcSerDe}
-var mOutputFormatConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormatConfiguration_Serializer}}
-var mParquetCompression = smithy.SchemaMembers{List: []*smithy.Schema{&sParquetCompression_UNCOMPRESSED, &sParquetCompression_GZIP, &sParquetCompression_SNAPPY}}
-var mParquetSerDe = smithy.SchemaMembers{List: []*smithy.Schema{&sParquetSerDe_BlockSizeBytes, &sParquetSerDe_PageSizeBytes, &sParquetSerDe_Compression, &sParquetSerDe_EnableDictionaryCompression, &sParquetSerDe_MaxPaddingBytes, &sParquetSerDe_WriterVersion}}
-var mParquetWriterVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sParquetWriterVersion_V1, &sParquetWriterVersion_V2}}
-var mPartitionField = smithy.SchemaMembers{List: []*smithy.Schema{&sPartitionField_SourceName}}
-var m_PartitionFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_PartitionFields_member}}
-var mPartitionSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sPartitionSpec_Identity}}
-var mProcessingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessingConfiguration_Enabled, &sProcessingConfiguration_Processors}}
-var mProcessor = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessor_Type, &sProcessor_Parameters}}
-var m_ProcessorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProcessorList_member}}
-var mProcessorParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessorParameter_ParameterName, &sProcessorParameter_ParameterValue}}
-var m_ProcessorParameterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProcessorParameterList_member}}
-var mProcessorParameterName = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessorParameterName_LAMBDA_ARN, &sProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES, &sProcessorParameterName_METADATA_EXTRACTION_QUERY, &sProcessorParameterName_JSON_PARSING_ENGINE, &sProcessorParameterName_ROLE_ARN, &sProcessorParameterName_BUFFER_SIZE_IN_MB, &sProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS, &sProcessorParameterName_SUB_RECORD_TYPE, &sProcessorParameterName_Delimiter, &sProcessorParameterName_COMPRESSION_FORMAT, &sProcessorParameterName_DATA_MESSAGE_EXTRACTION}, Hash: &hProcessorParameterName}
-var mProcessorType = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessorType_RecordDeAggregation, &sProcessorType_Decompression, &sProcessorType_CloudWatchLogProcessing, &sProcessorType_Lambda, &sProcessorType_MetadataExtraction, &sProcessorType_AppendDelimiterToRecord}}
-var m_PutRecordBatchRequestEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PutRecordBatchRequestEntryList_member}}
-var mPutRecordBatchResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRecordBatchResponseEntry_RecordId, &sPutRecordBatchResponseEntry_ErrorCode, &sPutRecordBatchResponseEntry_ErrorMessage}}
-var m_PutRecordBatchResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PutRecordBatchResponseEntryList_member}}
-var mRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sRecord_Data}}
-var mRedshiftDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDestinationConfiguration_RoleARN, &sRedshiftDestinationConfiguration_ClusterJDBCURL, &sRedshiftDestinationConfiguration_CopyCommand, &sRedshiftDestinationConfiguration_Username, &sRedshiftDestinationConfiguration_Password, &sRedshiftDestinationConfiguration_RetryOptions, &sRedshiftDestinationConfiguration_S3Configuration, &sRedshiftDestinationConfiguration_ProcessingConfiguration, &sRedshiftDestinationConfiguration_S3BackupMode, &sRedshiftDestinationConfiguration_S3BackupConfiguration, &sRedshiftDestinationConfiguration_CloudWatchLoggingOptions, &sRedshiftDestinationConfiguration_SecretsManagerConfiguration}, Hash: &hRedshiftDestinationConfiguration}
-var mRedshiftDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDestinationDescription_RoleARN, &sRedshiftDestinationDescription_ClusterJDBCURL, &sRedshiftDestinationDescription_CopyCommand, &sRedshiftDestinationDescription_Username, &sRedshiftDestinationDescription_RetryOptions, &sRedshiftDestinationDescription_S3DestinationDescription, &sRedshiftDestinationDescription_ProcessingConfiguration, &sRedshiftDestinationDescription_S3BackupMode, &sRedshiftDestinationDescription_S3BackupDescription, &sRedshiftDestinationDescription_CloudWatchLoggingOptions, &sRedshiftDestinationDescription_SecretsManagerConfiguration}, Hash: &hRedshiftDestinationDescription}
-var mRedshiftDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDestinationUpdate_RoleARN, &sRedshiftDestinationUpdate_ClusterJDBCURL, &sRedshiftDestinationUpdate_CopyCommand, &sRedshiftDestinationUpdate_Username, &sRedshiftDestinationUpdate_Password, &sRedshiftDestinationUpdate_RetryOptions, &sRedshiftDestinationUpdate_S3Update, &sRedshiftDestinationUpdate_ProcessingConfiguration, &sRedshiftDestinationUpdate_S3BackupMode, &sRedshiftDestinationUpdate_S3BackupUpdate, &sRedshiftDestinationUpdate_CloudWatchLoggingOptions, &sRedshiftDestinationUpdate_SecretsManagerConfiguration}, Hash: &hRedshiftDestinationUpdate}
-var mRedshiftRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftRetryOptions_DurationInSeconds}}
-var mRedshiftS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftS3BackupMode_Disabled, &sRedshiftS3BackupMode_Enabled}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryOptions_DurationInSeconds}}
-var mS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BackupMode_Disabled, &sS3BackupMode_Enabled}}
-var mS3DestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DestinationConfiguration_RoleARN, &sS3DestinationConfiguration_BucketARN, &sS3DestinationConfiguration_Prefix, &sS3DestinationConfiguration_ErrorOutputPrefix, &sS3DestinationConfiguration_BufferingHints, &sS3DestinationConfiguration_CompressionFormat, &sS3DestinationConfiguration_EncryptionConfiguration, &sS3DestinationConfiguration_CloudWatchLoggingOptions}}
-var mS3DestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DestinationDescription_RoleARN, &sS3DestinationDescription_BucketARN, &sS3DestinationDescription_Prefix, &sS3DestinationDescription_ErrorOutputPrefix, &sS3DestinationDescription_BufferingHints, &sS3DestinationDescription_CompressionFormat, &sS3DestinationDescription_EncryptionConfiguration, &sS3DestinationDescription_CloudWatchLoggingOptions}}
-var mS3DestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DestinationUpdate_RoleARN, &sS3DestinationUpdate_BucketARN, &sS3DestinationUpdate_Prefix, &sS3DestinationUpdate_ErrorOutputPrefix, &sS3DestinationUpdate_BufferingHints, &sS3DestinationUpdate_CompressionFormat, &sS3DestinationUpdate_EncryptionConfiguration, &sS3DestinationUpdate_CloudWatchLoggingOptions}}
-var mSchemaConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaConfiguration_RoleARN, &sSchemaConfiguration_CatalogId, &sSchemaConfiguration_DatabaseName, &sSchemaConfiguration_TableName, &sSchemaConfiguration_Region, &sSchemaConfiguration_VersionId}}
-var mSchemaEvolutionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaEvolutionConfiguration_Enabled}}
-var mSecretsManagerConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretsManagerConfiguration_SecretARN, &sSecretsManagerConfiguration_RoleARN, &sSecretsManagerConfiguration_Enabled}}
-var m_SecurityGroupIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIdList_member}}
-var mSerializer = smithy.SchemaMembers{List: []*smithy.Schema{&sSerializer_ParquetSerDe, &sSerializer_OrcSerDe}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mSnapshotRequestedBy = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotRequestedBy_USER, &sSnapshotRequestedBy_FIREHOSE}}
-var mSnapshotStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotStatus_IN_PROGRESS, &sSnapshotStatus_COMPLETE, &sSnapshotStatus_SUSPENDED}}
-var mSnowflakeBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeBufferingHints_SizeInMBs, &sSnowflakeBufferingHints_IntervalInSeconds}}
-var mSnowflakeDataLoadingOption = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeDataLoadingOption_JSON_MAPPING, &sSnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING, &sSnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING}}
-var mSnowflakeDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeDestinationConfiguration_AccountUrl, &sSnowflakeDestinationConfiguration_PrivateKey, &sSnowflakeDestinationConfiguration_KeyPassphrase, &sSnowflakeDestinationConfiguration_User, &sSnowflakeDestinationConfiguration_Database, &sSnowflakeDestinationConfiguration_Schema, &sSnowflakeDestinationConfiguration_Table, &sSnowflakeDestinationConfiguration_SnowflakeRoleConfiguration, &sSnowflakeDestinationConfiguration_DataLoadingOption, &sSnowflakeDestinationConfiguration_MetaDataColumnName, &sSnowflakeDestinationConfiguration_ContentColumnName, &sSnowflakeDestinationConfiguration_SnowflakeVpcConfiguration, &sSnowflakeDestinationConfiguration_CloudWatchLoggingOptions, &sSnowflakeDestinationConfiguration_ProcessingConfiguration, &sSnowflakeDestinationConfiguration_RoleARN, &sSnowflakeDestinationConfiguration_RetryOptions, &sSnowflakeDestinationConfiguration_S3BackupMode, &sSnowflakeDestinationConfiguration_S3Configuration, &sSnowflakeDestinationConfiguration_SecretsManagerConfiguration, &sSnowflakeDestinationConfiguration_BufferingHints}, Hash: &hSnowflakeDestinationConfiguration}
-var mSnowflakeDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeDestinationDescription_AccountUrl, &sSnowflakeDestinationDescription_User, &sSnowflakeDestinationDescription_Database, &sSnowflakeDestinationDescription_Schema, &sSnowflakeDestinationDescription_Table, &sSnowflakeDestinationDescription_SnowflakeRoleConfiguration, &sSnowflakeDestinationDescription_DataLoadingOption, &sSnowflakeDestinationDescription_MetaDataColumnName, &sSnowflakeDestinationDescription_ContentColumnName, &sSnowflakeDestinationDescription_SnowflakeVpcConfiguration, &sSnowflakeDestinationDescription_CloudWatchLoggingOptions, &sSnowflakeDestinationDescription_ProcessingConfiguration, &sSnowflakeDestinationDescription_RoleARN, &sSnowflakeDestinationDescription_RetryOptions, &sSnowflakeDestinationDescription_S3BackupMode, &sSnowflakeDestinationDescription_S3DestinationDescription, &sSnowflakeDestinationDescription_SecretsManagerConfiguration, &sSnowflakeDestinationDescription_BufferingHints}, Hash: &hSnowflakeDestinationDescription}
-var mSnowflakeDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeDestinationUpdate_AccountUrl, &sSnowflakeDestinationUpdate_PrivateKey, &sSnowflakeDestinationUpdate_KeyPassphrase, &sSnowflakeDestinationUpdate_User, &sSnowflakeDestinationUpdate_Database, &sSnowflakeDestinationUpdate_Schema, &sSnowflakeDestinationUpdate_Table, &sSnowflakeDestinationUpdate_SnowflakeRoleConfiguration, &sSnowflakeDestinationUpdate_DataLoadingOption, &sSnowflakeDestinationUpdate_MetaDataColumnName, &sSnowflakeDestinationUpdate_ContentColumnName, &sSnowflakeDestinationUpdate_CloudWatchLoggingOptions, &sSnowflakeDestinationUpdate_ProcessingConfiguration, &sSnowflakeDestinationUpdate_RoleARN, &sSnowflakeDestinationUpdate_RetryOptions, &sSnowflakeDestinationUpdate_S3BackupMode, &sSnowflakeDestinationUpdate_S3Update, &sSnowflakeDestinationUpdate_SecretsManagerConfiguration, &sSnowflakeDestinationUpdate_BufferingHints}, Hash: &hSnowflakeDestinationUpdate}
-var mSnowflakeRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeRetryOptions_DurationInSeconds}}
-var mSnowflakeRoleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeRoleConfiguration_Enabled, &sSnowflakeRoleConfiguration_SnowflakeRole}}
-var mSnowflakeS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeS3BackupMode_FailedDataOnly, &sSnowflakeS3BackupMode_AllData}}
-var mSnowflakeVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSnowflakeVpcConfiguration_PrivateLinkVpceId}}
-var mSourceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceDescription_DirectPutSourceDescription, &sSourceDescription_KinesisStreamSourceDescription, &sSourceDescription_MSKSourceDescription, &sSourceDescription_DatabaseSourceDescription}}
-var mSplunkBufferingHints = smithy.SchemaMembers{List: []*smithy.Schema{&sSplunkBufferingHints_IntervalInSeconds, &sSplunkBufferingHints_SizeInMBs}}
-var mSplunkDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSplunkDestinationConfiguration_HECEndpoint, &sSplunkDestinationConfiguration_HECEndpointType, &sSplunkDestinationConfiguration_HECToken, &sSplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds, &sSplunkDestinationConfiguration_RetryOptions, &sSplunkDestinationConfiguration_S3BackupMode, &sSplunkDestinationConfiguration_S3Configuration, &sSplunkDestinationConfiguration_ProcessingConfiguration, &sSplunkDestinationConfiguration_CloudWatchLoggingOptions, &sSplunkDestinationConfiguration_BufferingHints, &sSplunkDestinationConfiguration_SecretsManagerConfiguration}, Hash: &hSplunkDestinationConfiguration}
-var mSplunkDestinationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSplunkDestinationDescription_HECEndpoint, &sSplunkDestinationDescription_HECEndpointType, &sSplunkDestinationDescription_HECToken, &sSplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds, &sSplunkDestinationDescription_RetryOptions, &sSplunkDestinationDescription_S3BackupMode, &sSplunkDestinationDescription_S3DestinationDescription, &sSplunkDestinationDescription_ProcessingConfiguration, &sSplunkDestinationDescription_CloudWatchLoggingOptions, &sSplunkDestinationDescription_BufferingHints, &sSplunkDestinationDescription_SecretsManagerConfiguration}, Hash: &hSplunkDestinationDescription}
-var mSplunkDestinationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sSplunkDestinationUpdate_HECEndpoint, &sSplunkDestinationUpdate_HECEndpointType, &sSplunkDestinationUpdate_HECToken, &sSplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds, &sSplunkDestinationUpdate_RetryOptions, &sSplunkDestinationUpdate_S3BackupMode, &sSplunkDestinationUpdate_S3Update, &sSplunkDestinationUpdate_ProcessingConfiguration, &sSplunkDestinationUpdate_CloudWatchLoggingOptions, &sSplunkDestinationUpdate_BufferingHints, &sSplunkDestinationUpdate_SecretsManagerConfiguration}, Hash: &hSplunkDestinationUpdate}
-var mSplunkRetryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSplunkRetryOptions_DurationInSeconds}}
-var mSplunkS3BackupMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSplunkS3BackupMode_FailedEventsOnly, &sSplunkS3BackupMode_AllEvents}}
-var mSSLMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSSLMode_Disabled, &sSSLMode_Enabled}}
-var m_SubnetIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIdList_member}}
-var mTableCreationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTableCreationConfiguration_Enabled}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagDeliveryStreamInputTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagDeliveryStreamInputTagList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var mVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConfiguration_SubnetIds, &sVpcConfiguration_RoleARN, &sVpcConfiguration_SecurityGroupIds}}
-var mVpcConfigurationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConfigurationDescription_SubnetIds, &sVpcConfigurationDescription_RoleARN, &sVpcConfigurationDescription_SecurityGroupIds, &sVpcConfigurationDescription_VpcId}}
-var mCreateDeliveryStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeliveryStreamInput_DeliveryStreamName, &sCreateDeliveryStreamInput_DeliveryStreamType, &sCreateDeliveryStreamInput_DirectPutSourceConfiguration, &sCreateDeliveryStreamInput_KinesisStreamSourceConfiguration, &sCreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput, &sCreateDeliveryStreamInput_S3DestinationConfiguration, &sCreateDeliveryStreamInput_ExtendedS3DestinationConfiguration, &sCreateDeliveryStreamInput_RedshiftDestinationConfiguration, &sCreateDeliveryStreamInput_ElasticsearchDestinationConfiguration, &sCreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration, &sCreateDeliveryStreamInput_SplunkDestinationConfiguration, &sCreateDeliveryStreamInput_HttpEndpointDestinationConfiguration, &sCreateDeliveryStreamInput_Tags, &sCreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration, &sCreateDeliveryStreamInput_MSKSourceConfiguration, &sCreateDeliveryStreamInput_SnowflakeDestinationConfiguration, &sCreateDeliveryStreamInput_IcebergDestinationConfiguration, &sCreateDeliveryStreamInput_DatabaseSourceConfiguration}, Hash: &hCreateDeliveryStreamInput}
-var mCreateDeliveryStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeliveryStreamOutput_DeliveryStreamARN}}
-var mDeleteDeliveryStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDeliveryStreamInput_DeliveryStreamName, &sDeleteDeliveryStreamInput_AllowForceDelete}}
-var mDescribeDeliveryStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDeliveryStreamInput_DeliveryStreamName, &sDescribeDeliveryStreamInput_Limit, &sDescribeDeliveryStreamInput_ExclusiveStartDestinationId}}
-var mDescribeDeliveryStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDeliveryStreamOutput_DeliveryStreamDescription}}
-var mListDeliveryStreamsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeliveryStreamsInput_Limit, &sListDeliveryStreamsInput_DeliveryStreamType, &sListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName}}
-var mListDeliveryStreamsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeliveryStreamsOutput_DeliveryStreamNames, &sListDeliveryStreamsOutput_HasMoreDeliveryStreams}}
-var mListTagsForDeliveryStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForDeliveryStreamInput_DeliveryStreamName, &sListTagsForDeliveryStreamInput_ExclusiveStartTagKey, &sListTagsForDeliveryStreamInput_Limit}}
-var mListTagsForDeliveryStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForDeliveryStreamOutput_Tags, &sListTagsForDeliveryStreamOutput_HasMoreTags}}
-var mPutRecordBatchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRecordBatchInput_DeliveryStreamName, &sPutRecordBatchInput_Records}}
-var mPutRecordBatchOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRecordBatchOutput_FailedPutCount, &sPutRecordBatchOutput_Encrypted, &sPutRecordBatchOutput_RequestResponses}}
-var mPutRecordInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRecordInput_DeliveryStreamName, &sPutRecordInput_Record}}
-var mPutRecordOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRecordOutput_RecordId, &sPutRecordOutput_Encrypted}}
-var mStartDeliveryStreamEncryptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeliveryStreamEncryptionInput_DeliveryStreamName, &sStartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput}}
-var mStopDeliveryStreamEncryptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopDeliveryStreamEncryptionInput_DeliveryStreamName}}
-var mTagDeliveryStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagDeliveryStreamInput_DeliveryStreamName, &sTagDeliveryStreamInput_Tags}}
-var mUntagDeliveryStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagDeliveryStreamInput_DeliveryStreamName, &sUntagDeliveryStreamInput_TagKeys}}
-var mUpdateDestinationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDestinationInput_DeliveryStreamName, &sUpdateDestinationInput_CurrentDeliveryStreamVersionId, &sUpdateDestinationInput_DestinationId, &sUpdateDestinationInput_S3DestinationUpdate, &sUpdateDestinationInput_ExtendedS3DestinationUpdate, &sUpdateDestinationInput_RedshiftDestinationUpdate, &sUpdateDestinationInput_ElasticsearchDestinationUpdate, &sUpdateDestinationInput_AmazonopensearchserviceDestinationUpdate, &sUpdateDestinationInput_SplunkDestinationUpdate, &sUpdateDestinationInput_HttpEndpointDestinationUpdate, &sUpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate, &sUpdateDestinationInput_SnowflakeDestinationUpdate, &sUpdateDestinationInput_IcebergDestinationUpdate}, Hash: &hUpdateDestinationInput}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAmazonOpenSearchServerlessDestinationConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eZDQL,
+	elh1Y,
+	ejVqd,
+	ec48s,
+	e0sQX,
+	eBwhd,
+	eeWMV,
+	e99WP,
+	eznug,
+	eK6J0,
+	eEsKg,
+	eoCj5,
+	e0gqN,
+	e70ab, e8BVd, eaH0a,
+	er6PA,
+	edExp,
+	eKeqv,
+	ev69U, eNo5K, eMnpX, eSHpt, eJzSE, eBB5u, e8Vyq, eLbSn, eAJDr, e4w4L, e9k2Y,
+	ebMxB, e4tFR, egV3O, ebcjI, evFIa, ee2os, ehiju, eX7nD, ecdz4, edpwE, elFNU,
+	etb8F, e68i3, e3uVr, eifWA, eNCFA, epfSE, eZ4Wj, eZnac, eDV8J,
+	eOY0O,
+	eipnr,
+	eP6Vb, efWen,
+	eBCLO, e6yEr, eYtAB,
+	e7h2B, edxy4, equ0h,
+	ewocs,
+	eyRJ1,
+	e12di,
+	eBPMG, e19Ip, e52qu, euSdV, em4Me, e9AXK, egJrP, eLoQ4, eSn2p, eAHMT, eSDUY, eQx17, eFasX, esZLM, ewBll,
+	edGax, evvGA, eSZXr, efSTe, ehOrB, e8yRM, e2SL6, e1K2M, e8fmB, er4b8, erq0F, e9qXv, ejlTc, eK2xW, ey7BT,
+	eiMh5, e0QtG, eB1Wq, ewuy8, eOOtw, eLWZJ, eT8in, eXpHE, e0Q4e, er8db, ewDQ3, eF7fm, enIJQ,
+	eig5h,
+	ehXUr,
+	eImt7, e2oC7, ey5xZ, eqerh, ewQG0, ePI7G,
+	eK8zl,
+	e8c7F, exJKx,
+	e59EW, eRzPg, eyzTr,
+	e67W4,
+	emAxj, ehjmE, eppFl,
+	eb0Ej,
+	e5W2A,
+	eYe6e,
+	e3f4g,
+	eYi00,
+	efiCu, eMYRT, eaXf0,
+	eRqrB, eBsln, edwFr,
+	eT4Iu, ejBdG, esSZB, eOeSg,
+	eyrTr,
+	ef04U, efFuh, eqyFD,
+	enaQe, eZMjx, eQZI4, eY0WQ, eR43N, e5MPg,
+	eXhbY, eUGpQ,
+	eitmV, eqjaX, eO9aD,
+	eNTi9, eVjB1, el2Pr,
+	e826h, eKBKC, e5WaU, emcou,
+	eLgNX,
+	eMdkJ,
+	eo5sx,
+	e55N7, ehEgP,
+	esa0S, e8wMi, eSewp,
+	ezLDK,
+	eE5pq,
+	eJo73, eAOel,
+	e9Rqb, eyEe1, eE5UI,
+	eGBuJ,
+	eF47F,
+	eyjWQ, e1kPT, eY46z, ezcm9, es091, edL3W, eTCsc,
+	eUZ0V, eZEYX,
+	evAU5, eVyBY,
+	ey7A1, eHhiM, eJTEa, e8IQv, eBJVg, eKnJf, eV7ks, eNaz7, eCSbe, e3Ofv, etGN5, eFsQo,
+	eqsY7, eAAuR, eDP2n, eLvWa, ebXSe, e03Qi, ewogy, eVIhp, eZGQp, etyBx, echG9, eedqL, eupJk,
+	eJRbG, eJ7q5,
+	ec23x, ed9wT,
+	eUmpZ, eMIzt,
+	e42ja, egiaU, eZdKw,
+	eqw0O,
+	erLFF, eg8ZX, eoBwP,
+	eqEfd, en8ny, eqPXM, eXn5I, eLlrd,
+	ewCUv,
+	eLtuK,
+	eY3uu, eXg3t, ekvzH,
+	eN847,
+	e1jmA,
+	e2rxB, esXqi, eJDlU, eFyEt, eKxrx, ef0cc, e5uXa, eTkC0, eDZwS, e9Uup, exYH6, eTFyj, eFRKe,
+	eoF6h, ec7Fj, e2dfh, ewAHX, eHDMt,
+	e6LTA, evjr7, ea2PS,
+	e4alX, enuz6, e5F64, ePEEC, eGqG6, ecvJV, eLDFq,
+	ePesR, eFckL, ejCGR, eR6r2, eMUtJ, e97ge, er0WL, eIvZR, efumS, eJNVN, eoX7J, eU5pk, eCvQL, eyy4l, ezAVD, elQZ1, eFai6, eRsjq,
+	e7dbI,
+	ejsgI, eC5vQ,
+	e77Nj, erjEj, eoUgw, eYpsx, eaBwo, e8s0J,
+	ecQMy, eQXwP, ews9I, e6lv3, evlE9,
+	eERml,
+	eSXJZ,
+	e4Yjh, efxEc, eGTKz,
+	enx0i, eD5Yy, ejjth, efvw2, ejX8y, e8d5K, e4b7E, eQSlX, e6wZY, ewCwn, e1Rpl, eWfId,
+	eNCDM, ew6mj,
+	emLRU,
+	euF3B, eLdT7, eMnM5, eKJY1, ejpvu, etC2y,
+	eSKy9, e2gKL,
+	e18L4, eT9EM,
+	eFztF, eVrUj,
+	elyMY, ewpKH,
+	ezSDG, esIuC, eENZT,
+	emDDb, ekDco, eVXQt,
+	ebZvA,
+	e6sM1,
+	ekWeh,
+	eaioR, ekqCo, eRDXs, eQVEE, e3yXc, ebbuB, e7lkT, eSbIk, eP1NK, ehY9L, euKQs, etLHR, etSIR, e79zX, ei4bD,
+	eQPpN, erGaL, eBoSI, eg392, exNck, er6tQ, eQ0v3, e28ux, eofas, en8IZ, eJ8OO, eTei7, eOxNR, eTUEo, eruvc,
+	et6Bd, eScrf, eRQnY, edPvT, e8X8v, e2aUu, eCHMS, eBbuR, ehHJ2, eXRrU, e5FVR, evtM1, eiBCv,
+	euArl,
+	etFa0,
+	e9PYQ, ezF1V, ealnL, e373Z, e7D2x, ex7JB,
+	esHyh,
+	e3n8g, eAHnZ,
+	eMPVm, eMIc7, eOfbN,
+	eueFY,
+	eNS4F, eDI9L, e0RdA,
+	ew8IN,
+	euPT3,
+	epT7E,
+	efmLe, e8UTi, e0RDE, e5hFK, eWBJc, eIXhb, efp9I, e0DZ6, epgTO, eQDHV, eTVNq, eoFYG, eHzGe, epVI4, ei74J, ef2GC,
+	eJuHk, efRHk, eazBp, eP5a1, eL7mC, efSTN, eUGFh, e0qNl, e11Yr, e8xxk, eatos, eZARt, ev7nS, eduBi, eenbo, eAgVw,
+	e60r6, e7lng, ewT8n, eWxSw, eikOX, e3zSF, ekTGY, emtae, eIGGo, eUY0P, ejo75, e7UCi, elFE9, eCOv2, erOo4, eCG3H,
+	eutw8, e9EjZ, etQKv,
+	e9b5h,
+	eH36S,
+	eA5No,
+	e8pIK,
+	ewQb4, epi1s, eTTrv,
+	exnG2,
+	eH0S3, edDqr,
+	eN8bp,
+	eMBBG,
+	e2sm3,
+	emBUq, eHrJ1, epEAF,
+	eU4mh,
+	e3H2d,
+	euOyz, epIPb, eBgPM,
+	eA64G, eAUTr,
+	eWr3b, e4Skh, eOApA, eP5Nq,
+	eVEV4, eSwGX, erc4s,
+	ebQ7P, eK2cT, eeRX3, erUSj, eOmZI, e7N1M, e1DqA, eueND, eYsX2, eF9eX, eHCC6,
+	esgmS, e3uU3, ePdNx, eB1qQ, eS0Ld, eoqrH, ev1Zh, eF8nl, elCB7, enTnD, eE4bU,
+	e4cnw, ehtO4, eGQHu, exM6v, eb3v7, eVXWX, eR4F6, eg00L, eDIZN, e6AFc, eewzu,
+	eG9YD,
+	ezgec, ehA3b, ek5S8,
+	eJeMF,
+	eX4gM, ejN2d,
+	eADMS, ePFsd, eQd2c,
+	ePAwx,
+	eVzzF, e6sGU, ezXID, egmyO, eZcNm, eoNiE, ehTHW, elwjY, ed6Dw, ekoIz, ejsuW, epXR2, ekQvc,
+	et1oG, eG3nq, ejQt7, eNbK9, eGWbm, eyRnz, eqpFl, e1DrS, ejQUa, ebwsY, ejwWa, eU8Iw, eEMK3,
+	e058Q, eetde, eFgbz, eQu48, eYI5D, eQ8Td, ezmpn, eaZ11, evERz, eZnrL, eoRVc, e2I8t, eaqyA,
+	eWr5W, eOfNn, eTShK,
+	eU0kY, eepv8,
+	eEOO4,
+	eUyIE, eS78C,
+	efK6O, esbM0, e6SkI,
+	eg9DR, exXBq, erlPU,
+	efzFe, eFUQp, eobXb,
+	eUOhw,
+	ePFRW, eQeNX, edNW2,
+	e4lJP, ernMG, eUjYs, eojwa,
+	eOSYi, eRMPb,
+	eeC8n, ejZ9s,
+	eGLt8,
+	ekBAA, eyFbe,
+	euF0B, elC7B,
+	eYzcl,
+	e1nba, eAWGZ,
+	eVpG3,
+	esFAF,
+	e4Uzn,
+	exm6k, efDfE, emvUh, eagB1, eH9Hq,
+	ehlyD, eyT98, ezuYg, eoyGg, eBpE5, edn1s,
+	eTaU0, eTnKg,
+	e5PaG,
+	eitfv,
+	ePugc,
+	eHYdH, ekdU0, erX0L, eSFCZ,
+	eePmV, eH6ut, e5wMW, ecHYW,
+	ekia6, eNfRl, eaW2R,
+	ecVP6,
+	eUue4, eMEGI, eXWbV, e3aSd, eKHxh, eQkFr, eJU0J, eI15D, ekXEW, e69hE, el36R,
+	eI3P6,
+	eBsZ5, ewiFb,
+	ebyFP, eNpjt, edyIY, e5hH6,
+	elweK,
+	epzkv, eQLw6, ecmUS, eeIE5, eRicd, eR1wV, ePDcW,
+	eUKce, eFG5r, eYDzQ,
+	eeRrh, eizdG,
+	eCwHw, e3ibx,
+	eocFX, ecgZX,
+	ek0cx,
+	eQp43,
+	es5xT, e4cnq, eLEfx,
+	e4ugN, edKQP, eC02U,
+	eQSrJ, erU8x,
+	e0ntd, esKvf, ePq4W,
+	e2L5F, e6vmK,
+	eN8F6, ec8wA, enynm, epD16, edNCg, ez0Kv, eCopD, ebNX3, etyrU, eqieP, e0e59, eUhi9,
+	eo4VT,
+	eFOBM, efx3B, eHU6j, eMDUb, erGK6, ef6rG, esO5n,
+	e7YhM,
+	eWtq8, eFRYR,
+	et0gz, eN6Cu, egnx5, e21Nx,
+	exV7g, e9i2b,
+	eXYEh,
+	eW67b,
+	e9XKP, eh5DD,
+	eIjH2, ey4kE, ewRRN, esLZY, eZK0v, eDI4y, eTBHt, eg6Wh, e5kJq, eNNDh, eGuNp, eWfme, eBPgU,
+	eMlt4, e4nCl, ed0KM, eW73O, egbQp, efZpU, eDlbb, e85GH, e5S5H, ei602, evDE7, es8V5,
+	eLHdX, egX0D, ehDGP, e2Uc6, ejrCT, eEfK0, enZse, ePKhJ, eLHW0, eHIUz, eiFKp, eRepg, ej7JK,
+	eN3Wt,
+	e9sVG, eI2li,
+	e2B2w, emWap, e7Enn,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	eGG2T,
+	efLlh, eJwpv,
+	ebpdh,
+	emo26, eU86x, eYNGc,
+	exPup, e2vbx, eaJrg, ewfOG, eG0Xy, elx8O, eb6Rg, eBAHK, eqA5c,
+	eYRKJ, eDYLE, e6cmK, efayv, eJ2ow, eVnvZ, eT3kH, evu75, eu0vP,
+	eyGbw, eogni, efaZp, eoOdp, eNFew, enp9y, e655N, esLpN, esjjx,
+	eItDL, eIiPK, eypOr, e6Uyk, emiKn, eWzyy, e9fzX,
+	eXK85, edLem,
+	ekbva,
+	e5BRx, eINfx, e966h, e65qX,
+	eUtfC, eLJFp,
+	ePh01, ex1LP, ejMEZ,
+	eywKk, elNco,
+	eXltV,
+	e5A5R, eYXfZ, efQ35,
+	eJr5H, eF2Qn, eygkg, e31wQ,
+	einBO,
+	ei0vO, eYxHb, e0i7O,
+	en1II,
+	evoWH,
+	e9NvG,
+	eUAhL,
+	eEcdY, eNSgi, eIYEZ, edm9s,
+	eTIA6, eSZqs, epbCH, e2oTX, eTJeE, eqqzu, eJGh6, e4Nyt, eLOe7, ezqI9, e2ass, eJXH5, eZia4, egMm1, eh09O, emEWS, e2q8K, eVWUj, e1jsP, e69hT, etXK6,
+	eKB5q, eMNS7, e7C7Z, eHZLr, eEHkw, ecLrA, eJa08, e3gb6, ehh7v, eBAjV, eQv0C, eNlIZ, eEk23, ewzea, eqJ8T, evkCi, ek7zO, esJ67, ekdlh,
+	eWJn2, ecY0O, ebWgH, esOqD, ereWK, eKYTL, eDXds, eEQ6C, eZcaV, eb9TH, efwgR, evXbM, ecU4A, eA5mZ, e7VF9, eZbq8, eqNBA, erT4L, eKmLn, eSlQZ,
+	eq8LT,
+	evUTf,
+	eXh5G,
+	e3rm5,
+	eInRE,
+	e1MAL, e9ThB,
+	eUmxD,
+	eLODL, eTXcA, eLJyj,
+	elZiU, ePjZN, e8zfj,
+	eApw2,
+	eeSdf,
+	eTdP0,
+	eIU1I, eUr1T,
+	ekyQc, e38ta, eAiul, eozaG, eEGmz,
+	e3O7o, eCMNo, esY8N,
+	exAZV,
+	ehbxe,
+	eNpYm, enx5k, eHriM, eooyP, eNNnv, eMFF7, ebwVj, edB6B, efAbl, ezK1Y, e87Mf, erQlO,
+	emynD, eTZlh, ecjxI, esTFj, exOn4, epo2q, eG1T4, eV1h3, eblhI, e7Mem, eFhUr, ePuLR,
+	eJ9Za, ejuuJ, ejFCd, eBwm1, eBRWR, eBBVg, eizgH, enZ2d, eyfoX, eGi1F, emu4i, ebHaJ,
+	eCSCk,
+	ekYv0, ehgW7,
+	ekcmy, ebx3o, eFD3k,
+	eGwbd, emhpA, eIs0R,
+	e6Ov9,
+	ebXvG, exg2m,
+	eESvR, eY1bh,
+	e40B7, etmIz, eevSQ,
+	eXXfo, ec8Si,
+	enU9A,
+	eB7IJ, euv5f,
+	eH8rv,
+	e3Xw8,
+	enIVj,
+	eIv3H,
+	eDHqJ,
+	eMaPT, ernK9, eTAjE, e09dm,
+	eLjhu, e3CoC, ez8zr, eqnvd, eJhJf,
+	e4YHQ,
+	eiOfV,
+	eyk4f, eLdkK, ea6qx, ercWw, eDmtF, e7ePx, eqPI3, ep6xW, ejQ0V, e00bf, etwKz, eYTWX, e4MPw, e5RbE, e2VqK, esXGG, exQwK, etFfk, eAVlX,
+	eN9dT, eXlXg,
+	e4XUu, eDdYy, eabAI,
+	e2zjh,
+	eghQG, eYMaa, eUHIz, eNgDz,
+	efeuG, ewWFR,
+	eFEJ2, e4PB0, eQy4F, eiZ23,
+	esUlv, ef29w, eWCkh,
+	e4nOt, e59vo, e7663, eehhY,
+	e8BNZ, eEdIF, elewH,
+	eiVhW, eLDzZ, exWoV,
+	e4apf, ejJfO, eoRur, evKJt,
+	eH8Hl, e8JEk, eaT4d,
+	ekWpL, ehzra, egZwG,
+	es4xo, ewwJ1, e7lzz,
+	elPKR,
+	ePRZ3, eUqoh,
+	eJ7OG,
+	e25BX, ekUcH, eJoOs,
+	eCaFe,
+	ekYk2, ejzDH, eZx9U,
+	e6otp,
+	epLab, eVvH0, el9cB, e7YyD, e9yqm, eqFpq, ewHpX, elIn9, ehcrx, eTfpq, eFweU, enshE, emh58, enPpU,
+	eTb8Z smithy.SchemaExtensions
+
+var iZDQL = n("CreateDeliveryStream")
+var ilh1Y = n("DeleteDeliveryStream")
+var ijVqd = n("DescribeDeliveryStream")
+var ic48s = n("ListDeliveryStreams")
+var i0sQX = n("ListTagsForDeliveryStream")
+var iBwhd = n("PutRecord")
+var ieWMV = n("PutRecordBatch")
+var i99WP = n("StartDeliveryStreamEncryption")
+var iznug = n("StopDeliveryStreamEncryption")
+var iK6J0 = n("TagDeliveryStream")
+var iEsKg = n("UntagDeliveryStream")
+var ioCj5 = n("UpdateDestination")
+var i0gqN = n("Firehose_20150804")
+var i70ab = n("AmazonOpenSearchServerlessBufferingHints")
+var ir6PA = n("AmazonOpenSearchServerlessBufferingIntervalInSeconds")
+var idExp = n("AmazonOpenSearchServerlessBufferingSizeInMBs")
+var iKeqv = n("AmazonOpenSearchServerlessCollectionEndpoint")
+var iv69U = n("AmazonOpenSearchServerlessDestinationConfiguration")
+var ibMxB = n("AmazonOpenSearchServerlessDestinationDescription")
+var itb8F = n("AmazonOpenSearchServerlessDestinationUpdate")
+var iOY0O = n("AmazonOpenSearchServerlessIndexName")
+var iipnr = n("AmazonOpenSearchServerlessRetryDurationInSeconds")
+var iP6Vb = n("AmazonOpenSearchServerlessRetryOptions")
+var iBCLO = n("AmazonOpenSearchServerlessS3BackupMode")
+var i7h2B = n("AmazonopensearchserviceBufferingHints")
+var iwocs = n("AmazonopensearchserviceBufferingIntervalInSeconds")
+var iyRJ1 = n("AmazonopensearchserviceBufferingSizeInMBs")
+var i12di = n("AmazonopensearchserviceClusterEndpoint")
+var iBPMG = n("AmazonopensearchserviceDestinationConfiguration")
+var idGax = n("AmazonopensearchserviceDestinationDescription")
+var iiMh5 = n("AmazonopensearchserviceDestinationUpdate")
+var iig5h = n("AmazonopensearchserviceDomainARN")
+var ihXUr = n("AmazonopensearchserviceIndexName")
+var iImt7 = n("AmazonopensearchserviceIndexRotationPeriod")
+var iK8zl = n("AmazonopensearchserviceRetryDurationInSeconds")
+var i8c7F = n("AmazonopensearchserviceRetryOptions")
+var i59EW = n("AmazonopensearchserviceS3BackupMode")
+var i67W4 = n("AmazonopensearchserviceTypeName")
+var imAxj = n("AuthenticationConfiguration")
+var ib0Ej = n("AWSKMSKeyARN")
+var i5W2A = n("AWSKMSKeyARNForSSE")
+var iYe6e = n("BlockSizeBytes")
+var i3f4g = n("BooleanObject")
+var iYi00 = n("BucketARN")
+var ifiCu = n("BufferingHints")
+var iRqrB = n("CatalogConfiguration")
+var iT4Iu = n("CloudWatchLoggingOptions")
+var iyrTr = n("ClusterJDBCURL")
+var if04U = n("ColumnToJsonKeyMappings")
+var inaQe = n("CompressionFormat")
+var iXhbY = n("ConcurrentModificationException")
+var iitmV = n("Connectivity")
+var iNTi9 = n("ContentEncoding")
+var i826h = n("CopyCommand")
+var iLgNX = n("CopyOptions")
+var iMdkJ = n("CustomTimeZone")
+var io5sx = n("Data")
+var i55N7 = n("DatabaseColumnIncludeOrExcludeList")
+var isa0S = n("DatabaseColumnList")
+var izLDK = n("DatabaseColumnName")
+var iE5pq = n("DatabaseEndpoint")
+var iJo73 = n("DatabaseIncludeOrExcludeList")
+var i9Rqb = n("DatabaseList")
+var iGBuJ = n("DatabaseName")
+var iF47F = n("DatabasePort")
+var iyjWQ = n("DatabaseSnapshotInfo")
+var iUZ0V = n("DatabaseSnapshotInfoList")
+var ivAU5 = n("DatabaseSourceAuthenticationConfiguration")
+var iy7A1 = n("DatabaseSourceConfiguration")
+var iqsY7 = n("DatabaseSourceDescription")
+var iJRbG = n("DatabaseSourceVPCConfiguration")
+var ic23x = n("DatabaseSurrogateKeyList")
+var iUmpZ = n("DatabaseTableIncludeOrExcludeList")
+var i42ja = n("DatabaseTableList")
+var iqw0O = n("DatabaseTableName")
+var irLFF = n("DatabaseType")
+var iqEfd = n("DataFormatConversionConfiguration")
+var iwCUv = n("DataTableColumns")
+var iLtuK = n("DataTableName")
+var iY3uu = n("DefaultDocumentIdFormat")
+var iN847 = n("DeliveryStartTimestamp")
+var i1jmA = n("DeliveryStreamARN")
+var i2rxB = n("DeliveryStreamDescription")
+var ioF6h = n("DeliveryStreamEncryptionConfiguration")
+var i6LTA = n("DeliveryStreamEncryptionConfigurationInput")
+var i4alX = n("DeliveryStreamEncryptionStatus")
+var iPesR = n("DeliveryStreamFailureType")
+var i7dbI = n("DeliveryStreamName")
+var ijsgI = n("DeliveryStreamNameList")
+var i77Nj = n("DeliveryStreamStatus")
+var icQMy = n("DeliveryStreamType")
+var iERml = n("DeliveryStreamVersionId")
+var iSXJZ = n("DescribeDeliveryStreamInputLimit")
+var i4Yjh = n("Deserializer")
+var inx0i = n("DestinationDescription")
+var iNCDM = n("DestinationDescriptionList")
+var imLRU = n("DestinationId")
+var iuF3B = n("DestinationTableConfiguration")
+var iSKy9 = n("DestinationTableConfigurationList")
+var i18L4 = n("DirectPutSourceConfiguration")
+var iFztF = n("DirectPutSourceDescription")
+var ilyMY = n("DocumentIdOptions")
+var izSDG = n("DynamicPartitioningConfiguration")
+var imDDb = n("ElasticsearchBufferingHints")
+var ibZvA = n("ElasticsearchBufferingIntervalInSeconds")
+var i6sM1 = n("ElasticsearchBufferingSizeInMBs")
+var ikWeh = n("ElasticsearchClusterEndpoint")
+var iaioR = n("ElasticsearchDestinationConfiguration")
+var iQPpN = n("ElasticsearchDestinationDescription")
+var it6Bd = n("ElasticsearchDestinationUpdate")
+var iuArl = n("ElasticsearchDomainARN")
+var itFa0 = n("ElasticsearchIndexName")
+var i9PYQ = n("ElasticsearchIndexRotationPeriod")
+var isHyh = n("ElasticsearchRetryDurationInSeconds")
+var i3n8g = n("ElasticsearchRetryOptions")
+var iMPVm = n("ElasticsearchS3BackupMode")
+var iueFY = n("ElasticsearchTypeName")
+var iNS4F = n("EncryptionConfiguration")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var ipT7E = n("ErrorOutputPrefix")
+var ifmLe = n("ExtendedS3DestinationConfiguration")
+var iJuHk = n("ExtendedS3DestinationDescription")
+var i60r6 = n("ExtendedS3DestinationUpdate")
+var iutw8 = n("FailureDescription")
+var i9b5h = n("FileExtension")
+var iH36S = n("GlueDataCatalogARN")
+var iA5No = n("HECAcknowledgmentTimeoutInSeconds")
+var i8pIK = n("HECEndpoint")
+var iwQb4 = n("HECEndpointType")
+var ixnG2 = n("HECToken")
+var iH0S3 = n("HiveJsonSerDe")
+var iN8bp = n("HttpEndpointAccessKey")
+var iMBBG = n("HttpEndpointAttributeName")
+var i2sm3 = n("HttpEndpointAttributeValue")
+var imBUq = n("HttpEndpointBufferingHints")
+var iU4mh = n("HttpEndpointBufferingIntervalInSeconds")
+var i3H2d = n("HttpEndpointBufferingSizeInMBs")
+var iuOyz = n("HttpEndpointCommonAttribute")
+var iA64G = n("HttpEndpointCommonAttributesList")
+var iWr3b = n("HttpEndpointConfiguration")
+var iVEV4 = n("HttpEndpointDescription")
+var ibQ7P = n("HttpEndpointDestinationConfiguration")
+var isgmS = n("HttpEndpointDestinationDescription")
+var i4cnw = n("HttpEndpointDestinationUpdate")
+var iG9YD = n("HttpEndpointName")
+var izgec = n("HttpEndpointRequestConfiguration")
+var iJeMF = n("HttpEndpointRetryDurationInSeconds")
+var iX4gM = n("HttpEndpointRetryOptions")
+var iADMS = n("HttpEndpointS3BackupMode")
+var iPAwx = n("HttpEndpointUrl")
+var iVzzF = n("IcebergDestinationConfiguration")
+var it1oG = n("IcebergDestinationDescription")
+var i058Q = n("IcebergDestinationUpdate")
+var iWr5W = n("IcebergS3BackupMode")
+var iU0kY = n("InputFormatConfiguration")
+var iEOO4 = n("IntervalInSeconds")
+var iUyIE = n("InvalidArgumentException")
+var ifK6O = n("InvalidKMSResourceException")
+var ig9DR = n("InvalidSourceException")
+var ifzFe = n("KeyType")
+var iUOhw = n("KinesisStreamARN")
+var iPFRW = n("KinesisStreamSourceConfiguration")
+var i4lJP = n("KinesisStreamSourceDescription")
+var iOSYi = n("KMSEncryptionConfig")
+var ieC8n = n("LimitExceededException")
+var iGLt8 = n("ListDeliveryStreamsInputLimit")
+var ikBAA = n("ListOfNonEmptyStrings")
+var iuF0B = n("ListOfNonEmptyStringsWithoutWhitespace")
+var iYzcl = n("ListTagsForDeliveryStreamInputLimit")
+var i1nba = n("ListTagsForDeliveryStreamOutputTagList")
+var iVpG3 = n("LogGroupName")
+var isFAF = n("LogStreamName")
+var i4Uzn = n("MSKClusterARN")
+var ixm6k = n("MSKSourceConfiguration")
+var ihlyD = n("MSKSourceDescription")
+var iTaU0 = n("NoEncryptionConfig")
+var i5PaG = n("NonEmptyString")
+var iitfv = n("NonEmptyStringWithoutWhitespace")
+var iPugc = n("NonNegativeIntegerObject")
+var iHYdH = n("OpenXJsonSerDe")
+var iePmV = n("OrcCompression")
+var ikia6 = n("OrcFormatVersion")
+var icVP6 = n("OrcRowIndexStride")
+var iUue4 = n("OrcSerDe")
+var iI3P6 = n("OrcStripeSizeBytes")
+var iBsZ5 = n("OutputFormatConfiguration")
+var ibyFP = n("ParquetCompression")
+var ilweK = n("ParquetPageSizeBytes")
+var ipzkv = n("ParquetSerDe")
+var iUKce = n("ParquetWriterVersion")
+var ieRrh = n("PartitionField")
+var iCwHw = n("PartitionFields")
+var iocFX = n("PartitionSpec")
+var ik0cx = n("Password")
+var iQp43 = n("Prefix")
+var is5xT = n("ProcessingConfiguration")
+var i4ugN = n("Processor")
+var iQSrJ = n("ProcessorList")
+var i0ntd = n("ProcessorParameter")
+var i2L5F = n("ProcessorParameterList")
+var iN8F6 = n("ProcessorParameterName")
+var io4VT = n("ProcessorParameterValue")
+var iFOBM = n("ProcessorType")
+var i7YhM = n("Proportion")
+var iWtq8 = n("PutRecordBatchRequestEntryList")
+var it0gz = n("PutRecordBatchResponseEntry")
+var ixV7g = n("PutRecordBatchResponseEntryList")
+var iXYEh = n("PutResponseRecordId")
+var iW67b = n("ReadFromTimestamp")
+var i9XKP = n("Record")
+var iIjH2 = n("RedshiftDestinationConfiguration")
+var iMlt4 = n("RedshiftDestinationDescription")
+var iLHdX = n("RedshiftDestinationUpdate")
+var iN3Wt = n("RedshiftRetryDurationInSeconds")
+var i9sVG = n("RedshiftRetryOptions")
+var i2B2w = n("RedshiftS3BackupMode")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iGG2T = n("RetryDurationInSeconds")
+var ifLlh = n("RetryOptions")
+var ibpdh = n("RoleARN")
+var imo26 = n("S3BackupMode")
+var ixPup = n("S3DestinationConfiguration")
+var iYRKJ = n("S3DestinationDescription")
+var iyGbw = n("S3DestinationUpdate")
+var iItDL = n("SchemaConfiguration")
+var iXK85 = n("SchemaEvolutionConfiguration")
+var ikbva = n("SecretARN")
+var i5BRx = n("SecretsManagerConfiguration")
+var iUtfC = n("SecurityGroupIdList")
+var iPh01 = n("Serializer")
+var iywKk = n("ServiceUnavailableException")
+var iXltV = n("SizeInMBs")
+var i5A5R = n("SnapshotRequestedBy")
+var iJr5H = n("SnapshotStatus")
+var iinBO = n("SnowflakeAccountUrl")
+var ii0vO = n("SnowflakeBufferingHints")
+var in1II = n("SnowflakeBufferingIntervalInSeconds")
+var ivoWH = n("SnowflakeBufferingSizeInMBs")
+var i9NvG = n("SnowflakeContentColumnName")
+var iUAhL = n("SnowflakeDatabase")
+var iEcdY = n("SnowflakeDataLoadingOption")
+var iTIA6 = n("SnowflakeDestinationConfiguration")
+var iKB5q = n("SnowflakeDestinationDescription")
+var iWJn2 = n("SnowflakeDestinationUpdate")
+var iq8LT = n("SnowflakeKeyPassphrase")
+var ivUTf = n("SnowflakeMetaDataColumnName")
+var iXh5G = n("SnowflakePrivateKey")
+var i3rm5 = n("SnowflakePrivateLinkVpceId")
+var iInRE = n("SnowflakeRetryDurationInSeconds")
+var i1MAL = n("SnowflakeRetryOptions")
+var iUmxD = n("SnowflakeRole")
+var iLODL = n("SnowflakeRoleConfiguration")
+var ilZiU = n("SnowflakeS3BackupMode")
+var iApw2 = n("SnowflakeSchema")
+var ieSdf = n("SnowflakeTable")
+var iTdP0 = n("SnowflakeUser")
+var iIU1I = n("SnowflakeVpcConfiguration")
+var ikyQc = n("SourceDescription")
+var i3O7o = n("SplunkBufferingHints")
+var ixAZV = n("SplunkBufferingIntervalInSeconds")
+var ihbxe = n("SplunkBufferingSizeInMBs")
+var iNpYm = n("SplunkDestinationConfiguration")
+var imynD = n("SplunkDestinationDescription")
+var iJ9Za = n("SplunkDestinationUpdate")
+var iCSCk = n("SplunkRetryDurationInSeconds")
+var ikYv0 = n("SplunkRetryOptions")
+var ikcmy = n("SplunkS3BackupMode")
+var iGwbd = n("SSLMode")
+var i6Ov9 = n("StringWithLettersDigitsUnderscoresDots")
+var ibXvG = n("SubnetIdList")
+var iESvR = n("TableCreationConfiguration")
+var i40B7 = n("Tag")
+var iXXfo = n("TagDeliveryStreamInputTagList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iH8rv = n("TagValue")
+var i3Xw8 = n("ThroughputHintInMBs")
+var inIVj = n("Timestamp")
+var iIv3H = n("TopicName")
+var iDHqJ = n("Username")
+var iMaPT = n("VpcConfiguration")
+var iLjhu = n("VpcConfigurationDescription")
+var i4YHQ = n("VpcEndpointServiceName")
+var iiOfV = n("WarehouseLocation")
+var iyk4f = n("CreateDeliveryStreamInput")
+var iN9dT = n("CreateDeliveryStreamOutput")
+var i4XUu = n("DeleteDeliveryStreamInput")
+var i2zjh = n("DeleteDeliveryStreamOutput")
+var ighQG = n("DescribeDeliveryStreamInput")
+var ifeuG = n("DescribeDeliveryStreamOutput")
+var iFEJ2 = n("ListDeliveryStreamsInput")
+var isUlv = n("ListDeliveryStreamsOutput")
+var i4nOt = n("ListTagsForDeliveryStreamInput")
+var i8BNZ = n("ListTagsForDeliveryStreamOutput")
+var iiVhW = n("PutRecordBatchInput")
+var i4apf = n("PutRecordBatchOutput")
+var iH8Hl = n("PutRecordInput")
+var ikWpL = n("PutRecordOutput")
+var is4xo = n("StartDeliveryStreamEncryptionInput")
+var ilPKR = n("StartDeliveryStreamEncryptionOutput")
+var iPRZ3 = n("StopDeliveryStreamEncryptionInput")
+var iJ7OG = n("StopDeliveryStreamEncryptionOutput")
+var i25BX = n("TagDeliveryStreamInput")
+var iCaFe = n("TagDeliveryStreamOutput")
+var ikYk2 = n("UntagDeliveryStreamInput")
+var i6otp = n("UntagDeliveryStreamOutput")
+var ipLab = n("UpdateDestinationInput")
+var iTb8Z = n("UpdateDestinationOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://firehose.amazonaws.com/doc/2015-08-04"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+
+var m70ab = l(&s8BVd, &saH0a)
+var mv69U = lh(&hv69U, &sNo5K, &sMnpX, &sSHpt, &sJzSE, &sBB5u, &s8Vyq, &sLbSn, &sAJDr, &s4w4L, &s9k2Y)
+var mbMxB = lh(&hbMxB, &s4tFR, &sgV3O, &sbcjI, &svFIa, &se2os, &shiju, &sX7nD, &scdz4, &sdpwE, &slFNU)
+var mtb8F = l(&s68i3, &s3uVr, &sifWA, &sNCFA, &spfSE, &sZ4Wj, &sZnac, &sDV8J)
+var mP6Vb = l(&sfWen)
+var mBCLO = l(&s6yEr, &sYtAB)
+var m7h2B = l(&sdxy4, &squ0h)
+var mBPMG = lh(&hBPMG, &s19Ip, &s52qu, &suSdV, &sm4Me, &s9AXK, &sgJrP, &sLoQ4, &sSn2p, &sAHMT, &sSDUY, &sQx17, &sFasX, &ssZLM, &swBll)
+var mdGax = lh(&hdGax, &svvGA, &sSZXr, &sfSTe, &shOrB, &s8yRM, &s2SL6, &s1K2M, &s8fmB, &sr4b8, &srq0F, &s9qXv, &sjlTc, &sK2xW, &sy7BT)
+var miMh5 = lh(&hiMh5, &s0QtG, &sB1Wq, &swuy8, &sOOtw, &sLWZJ, &sT8in, &sXpHE, &s0Q4e, &sr8db, &swDQ3, &sF7fm, &snIJQ)
+var mImt7 = l(&s2oC7, &sy5xZ, &sqerh, &swQG0, &sPI7G)
+var m8c7F = l(&sxJKx)
+var m59EW = l(&sRzPg, &syzTr)
+var mmAxj = l(&shjmE, &sppFl)
+var mfiCu = l(&sMYRT, &saXf0)
+var mRqrB = l(&sBsln, &sdwFr)
+var mT4Iu = l(&sjBdG, &ssSZB, &sOeSg)
+var mf04U = l(&sfFuh, &sqyFD)
+var mnaQe = l(&sZMjx, &sQZI4, &sY0WQ, &sR43N, &s5MPg)
+var mXhbY = l(&sUGpQ)
+var mitmV = l(&sqjaX, &sO9aD)
+var mNTi9 = l(&sVjB1, &sl2Pr)
+var m826h = l(&sKBKC, &s5WaU, &smcou)
+var m55N7 = l(&shEgP)
+var msa0S = l(&s8wMi, &sSewp)
+var mJo73 = l(&sAOel)
+var m9Rqb = l(&syEe1, &sE5UI)
+var myjWQ = l(&s1kPT, &sY46z, &szcm9, &ss091, &sdL3W, &sTCsc)
+var mUZ0V = l(&sZEYX)
+var mvAU5 = l(&sVyBY)
+var my7A1 = lh(&hy7A1, &sHhiM, &sJTEa, &s8IQv, &sBJVg, &sKnJf, &sV7ks, &sNaz7, &sCSbe, &s3Ofv, &stGN5, &sFsQo)
+var mqsY7 = lh(&hqsY7, &sAAuR, &sDP2n, &sLvWa, &sbXSe, &s03Qi, &swogy, &sVIhp, &sZGQp, &styBx, &schG9, &sedqL, &supJk)
+var mJRbG = l(&sJ7q5)
+var mc23x = l(&sd9wT)
+var mUmpZ = l(&sMIzt)
+var m42ja = l(&sgiaU, &sZdKw)
+var mrLFF = l(&sg8ZX, &soBwP)
+var mqEfd = l(&sn8ny, &sqPXM, &sXn5I, &sLlrd)
+var mY3uu = l(&sXg3t, &skvzH)
+var m2rxB = lh(&h2rxB, &ssXqi, &sJDlU, &sFyEt, &sKxrx, &sf0cc, &s5uXa, &sTkC0, &sDZwS, &s9Uup, &sxYH6, &sTFyj, &sFRKe)
+var moF6h = l(&sc7Fj, &s2dfh, &swAHX, &sHDMt)
+var m6LTA = l(&svjr7, &sa2PS)
+var m4alX = l(&snuz6, &s5F64, &sPEEC, &sGqG6, &scvJV, &sLDFq)
+var mPesR = lh(&hPesR, &sFckL, &sjCGR, &sR6r2, &sMUtJ, &s97ge, &sr0WL, &sIvZR, &sfumS, &sJNVN, &soX7J, &sU5pk, &sCvQL, &syy4l, &szAVD, &slQZ1, &sFai6, &sRsjq)
+var mjsgI = l(&sC5vQ)
+var m77Nj = l(&srjEj, &soUgw, &sYpsx, &saBwo, &s8s0J)
+var mcQMy = l(&sQXwP, &sws9I, &s6lv3, &svlE9)
+var m4Yjh = l(&sfxEc, &sGTKz)
+var mnx0i = lh(&hnx0i, &sD5Yy, &sjjth, &sfvw2, &sjX8y, &s8d5K, &s4b7E, &sQSlX, &s6wZY, &swCwn, &s1Rpl, &sWfId)
+var mNCDM = l(&sw6mj)
+var muF3B = l(&sLdT7, &sMnM5, &sKJY1, &sjpvu, &stC2y)
+var mSKy9 = l(&s2gKL)
+var m18L4 = l(&sT9EM)
+var mFztF = l(&sVrUj)
+var mlyMY = l(&swpKH)
+var mzSDG = l(&ssIuC, &sENZT)
+var mmDDb = l(&skDco, &sVXQt)
+var maioR = lh(&haioR, &skqCo, &sRDXs, &sQVEE, &s3yXc, &sbbuB, &s7lkT, &sSbIk, &sP1NK, &shY9L, &suKQs, &stLHR, &stSIR, &s79zX, &si4bD)
+var mQPpN = lh(&hQPpN, &srGaL, &sBoSI, &sg392, &sxNck, &sr6tQ, &sQ0v3, &s28ux, &sofas, &sn8IZ, &sJ8OO, &sTei7, &sOxNR, &sTUEo, &sruvc)
+var mt6Bd = lh(&ht6Bd, &sScrf, &sRQnY, &sdPvT, &s8X8v, &s2aUu, &sCHMS, &sBbuR, &shHJ2, &sXRrU, &s5FVR, &svtM1, &siBCv)
+var m9PYQ = l(&szF1V, &salnL, &s373Z, &s7D2x, &sx7JB)
+var m3n8g = l(&sAHnZ)
+var mMPVm = l(&sMIc7, &sOfbN)
+var mNS4F = l(&sDI9L, &s0RdA)
+var mfmLe = lh(&hfmLe, &s8UTi, &s0RDE, &s5hFK, &sWBJc, &sIXhb, &sfp9I, &s0DZ6, &spgTO, &sQDHV, &sTVNq, &soFYG, &sHzGe, &spVI4, &si74J, &sf2GC)
+var mJuHk = lh(&hJuHk, &sfRHk, &sazBp, &sP5a1, &sL7mC, &sfSTN, &sUGFh, &s0qNl, &s11Yr, &s8xxk, &satos, &sZARt, &sv7nS, &sduBi, &senbo, &sAgVw)
+var m60r6 = lh(&h60r6, &s7lng, &swT8n, &sWxSw, &sikOX, &s3zSF, &skTGY, &smtae, &sIGGo, &sUY0P, &sjo75, &s7UCi, &slFE9, &sCOv2, &srOo4, &sCG3H)
+var mutw8 = l(&s9EjZ, &stQKv)
+var mwQb4 = l(&spi1s, &sTTrv)
+var mH0S3 = l(&sdDqr)
+var mmBUq = l(&sHrJ1, &spEAF)
+var muOyz = l(&spIPb, &sBgPM)
+var mA64G = l(&sAUTr)
+var mWr3b = l(&s4Skh, &sOApA, &sP5Nq)
+var mVEV4 = l(&sSwGX, &src4s)
+var mbQ7P = lh(&hbQ7P, &sK2cT, &seRX3, &srUSj, &sOmZI, &s7N1M, &s1DqA, &sueND, &sYsX2, &sF9eX, &sHCC6)
+var msgmS = lh(&hsgmS, &s3uU3, &sPdNx, &sB1qQ, &sS0Ld, &soqrH, &sv1Zh, &sF8nl, &slCB7, &snTnD, &sE4bU)
+var m4cnw = lh(&h4cnw, &shtO4, &sGQHu, &sxM6v, &sb3v7, &sVXWX, &sR4F6, &sg00L, &sDIZN, &s6AFc, &sewzu)
+var mzgec = l(&shA3b, &sk5S8)
+var mX4gM = l(&sjN2d)
+var mADMS = l(&sPFsd, &sQd2c)
+var mVzzF = lh(&hVzzF, &s6sGU, &szXID, &sgmyO, &sZcNm, &soNiE, &shTHW, &slwjY, &sd6Dw, &skoIz, &sjsuW, &spXR2, &skQvc)
+var mt1oG = lh(&ht1oG, &sG3nq, &sjQt7, &sNbK9, &sGWbm, &syRnz, &sqpFl, &s1DrS, &sjQUa, &sbwsY, &sjwWa, &sU8Iw, &sEMK3)
+var m058Q = lh(&h058Q, &setde, &sFgbz, &sQu48, &sYI5D, &sQ8Td, &szmpn, &saZ11, &svERz, &sZnrL, &soRVc, &s2I8t, &saqyA)
+var mWr5W = l(&sOfNn, &sTShK)
+var mU0kY = l(&sepv8)
+var mUyIE = l(&sS78C)
+var mfK6O = l(&ssbM0, &s6SkI)
+var mg9DR = l(&sxXBq, &srlPU)
+var mfzFe = l(&sFUQp, &sobXb)
+var mPFRW = l(&sQeNX, &sdNW2)
+var m4lJP = l(&srnMG, &sUjYs, &sojwa)
+var mOSYi = l(&sRMPb)
+var meC8n = l(&sjZ9s)
+var mkBAA = l(&syFbe)
+var muF0B = l(&slC7B)
+var m1nba = l(&sAWGZ)
+var mxm6k = l(&sfDfE, &smvUh, &sagB1, &sH9Hq)
+var mhlyD = l(&syT98, &szuYg, &soyGg, &sBpE5, &sdn1s)
+var mTaU0 = l(&sTnKg)
+var mHYdH = l(&skdU0, &srX0L, &sSFCZ)
+var mePmV = l(&sH6ut, &s5wMW, &scHYW)
+var mkia6 = l(&sNfRl, &saW2R)
+var mUue4 = lh(&hUue4, &sMEGI, &sXWbV, &s3aSd, &sKHxh, &sQkFr, &sJU0J, &sI15D, &skXEW, &s69hE, &sl36R)
+var mBsZ5 = l(&swiFb)
+var mbyFP = l(&sNpjt, &sdyIY, &s5hH6)
+var mpzkv = l(&sQLw6, &scmUS, &seIE5, &sRicd, &sR1wV, &sPDcW)
+var mUKce = l(&sFG5r, &sYDzQ)
+var meRrh = l(&sizdG)
+var mCwHw = l(&s3ibx)
+var mocFX = l(&scgZX)
+var ms5xT = l(&s4cnq, &sLEfx)
+var m4ugN = l(&sdKQP, &sC02U)
+var mQSrJ = l(&srU8x)
+var m0ntd = l(&ssKvf, &sPq4W)
+var m2L5F = l(&s6vmK)
+var mN8F6 = lh(&hN8F6, &sc8wA, &snynm, &spD16, &sdNCg, &sz0Kv, &sCopD, &sbNX3, &styrU, &sqieP, &s0e59, &sUhi9)
+var mFOBM = l(&sfx3B, &sHU6j, &sMDUb, &srGK6, &sf6rG, &ssO5n)
+var mWtq8 = l(&sFRYR)
+var mt0gz = l(&sN6Cu, &sgnx5, &s21Nx)
+var mxV7g = l(&s9i2b)
+var m9XKP = l(&sh5DD)
+var mIjH2 = lh(&hIjH2, &sy4kE, &swRRN, &ssLZY, &sZK0v, &sDI4y, &sTBHt, &sg6Wh, &s5kJq, &sNNDh, &sGuNp, &sWfme, &sBPgU)
+var mMlt4 = lh(&hMlt4, &s4nCl, &sd0KM, &sW73O, &sgbQp, &sfZpU, &sDlbb, &s85GH, &s5S5H, &si602, &svDE7, &ss8V5)
+var mLHdX = lh(&hLHdX, &sgX0D, &shDGP, &s2Uc6, &sjrCT, &sEfK0, &snZse, &sPKhJ, &sLHW0, &sHIUz, &siFKp, &sRepg, &sj7JK)
+var m9sVG = l(&sI2li)
+var m2B2w = l(&smWap, &s7Enn)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var mfLlh = l(&sJwpv)
+var mmo26 = l(&sU86x, &sYNGc)
+var mxPup = l(&s2vbx, &saJrg, &swfOG, &sG0Xy, &slx8O, &sb6Rg, &sBAHK, &sqA5c)
+var mYRKJ = l(&sDYLE, &s6cmK, &sfayv, &sJ2ow, &sVnvZ, &sT3kH, &svu75, &su0vP)
+var myGbw = l(&sogni, &sfaZp, &soOdp, &sNFew, &snp9y, &s655N, &ssLpN, &ssjjx)
+var mItDL = l(&sIiPK, &sypOr, &s6Uyk, &smiKn, &sWzyy, &s9fzX)
+var mXK85 = l(&sdLem)
+var m5BRx = l(&sINfx, &s966h, &s65qX)
+var mUtfC = l(&sLJFp)
+var mPh01 = l(&sx1LP, &sjMEZ)
+var mywKk = l(&slNco)
+var m5A5R = l(&sYXfZ, &sfQ35)
+var mJr5H = l(&sF2Qn, &sygkg, &s31wQ)
+var mi0vO = l(&sYxHb, &s0i7O)
+var mEcdY = l(&sNSgi, &sIYEZ, &sdm9s)
+var mTIA6 = lh(&hTIA6, &sSZqs, &spbCH, &s2oTX, &sTJeE, &sqqzu, &sJGh6, &s4Nyt, &sLOe7, &szqI9, &s2ass, &sJXH5, &sZia4, &sgMm1, &sh09O, &smEWS, &s2q8K, &sVWUj, &s1jsP, &s69hT, &stXK6)
+var mKB5q = lh(&hKB5q, &sMNS7, &s7C7Z, &sHZLr, &sEHkw, &scLrA, &sJa08, &s3gb6, &shh7v, &sBAjV, &sQv0C, &sNlIZ, &sEk23, &swzea, &sqJ8T, &svkCi, &sk7zO, &ssJ67, &skdlh)
+var mWJn2 = lh(&hWJn2, &scY0O, &sbWgH, &ssOqD, &sreWK, &sKYTL, &sDXds, &sEQ6C, &sZcaV, &sb9TH, &sfwgR, &svXbM, &scU4A, &sA5mZ, &s7VF9, &sZbq8, &sqNBA, &srT4L, &sKmLn, &sSlQZ)
+var m1MAL = l(&s9ThB)
+var mLODL = l(&sTXcA, &sLJyj)
+var mlZiU = l(&sPjZN, &s8zfj)
+var mIU1I = l(&sUr1T)
+var mkyQc = l(&s38ta, &sAiul, &sozaG, &sEGmz)
+var m3O7o = l(&sCMNo, &ssY8N)
+var mNpYm = lh(&hNpYm, &snx5k, &sHriM, &sooyP, &sNNnv, &sMFF7, &sbwVj, &sdB6B, &sfAbl, &szK1Y, &s87Mf, &srQlO)
+var mmynD = lh(&hmynD, &sTZlh, &scjxI, &ssTFj, &sxOn4, &spo2q, &sG1T4, &sV1h3, &sblhI, &s7Mem, &sFhUr, &sPuLR)
+var mJ9Za = lh(&hJ9Za, &sjuuJ, &sjFCd, &sBwm1, &sBRWR, &sBBVg, &sizgH, &snZ2d, &syfoX, &sGi1F, &smu4i, &sbHaJ)
+var mkYv0 = l(&shgW7)
+var mkcmy = l(&sbx3o, &sFD3k)
+var mGwbd = l(&smhpA, &sIs0R)
+var mbXvG = l(&sxg2m)
+var mESvR = l(&sY1bh)
+var m40B7 = l(&stmIz, &sevSQ)
+var mXXfo = l(&sc8Si)
+var mB7IJ = l(&suv5f)
+var mMaPT = l(&srnK9, &sTAjE, &s09dm)
+var mLjhu = l(&s3CoC, &sz8zr, &sqnvd, &sJhJf)
+var myk4f = lh(&hyk4f, &sLdkK, &sa6qx, &srcWw, &sDmtF, &s7ePx, &sqPI3, &sp6xW, &sjQ0V, &s00bf, &stwKz, &sYTWX, &s4MPw, &s5RbE, &s2VqK, &ssXGG, &sxQwK, &stFfk, &sAVlX)
+var mN9dT = l(&sXlXg)
+var m4XUu = l(&sDdYy, &sabAI)
+var mghQG = l(&sYMaa, &sUHIz, &sNgDz)
+var mfeuG = l(&swWFR)
+var mFEJ2 = l(&s4PB0, &sQy4F, &siZ23)
+var msUlv = l(&sf29w, &sWCkh)
+var m4nOt = l(&s59vo, &s7663, &sehhY)
+var m8BNZ = l(&sEdIF, &slewH)
+var miVhW = l(&sLDzZ, &sxWoV)
+var m4apf = l(&sjJfO, &soRur, &svKJt)
+var mH8Hl = l(&s8JEk, &saT4d)
+var mkWpL = l(&shzra, &sgZwG)
+var ms4xo = l(&swwJ1, &s7lzz)
+var mPRZ3 = l(&sUqoh)
+var m25BX = l(&skUcH, &sJoOs)
+var mkYk2 = l(&sjzDH, &sZx9U)
+var mpLab = lh(&hpLab, &sVvH0, &sl9cB, &s7YyD, &s9yqm, &sqFpq, &swHpX, &slIn9, &shcrx, &sTfpq, &sFweU, &snshE, &smh58, &snPpU)
+
+var hv69U = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 4, 9, 0, 0, 0, 0, 0, 6, 3, 8, 0, 2, 0, 1, 5, 0, 0, 10, 0, 7, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hAmazonOpenSearchServerlessDestinationDescription = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hbMxB = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 9, 0, 0, 6, 0, 0,
 	10, 0, 3, 1, 8, 5, 0, 0,
 }}
-var hAmazonopensearchserviceDestinationConfiguration = smithy.MemberHash{Seed: 48, Slots: []uint16{
+var hBPMG = smithy.MemberHash{Seed: 48, Slots: []uint16{
 	0, 0, 0, 3, 0, 2, 4, 0, 7, 14, 9, 0, 8, 0, 0, 0, 12, 0, 0, 6, 0, 10, 0, 5,
 	0, 11, 0, 1, 0, 0, 0, 13,
 }}
-var hAmazonopensearchserviceDestinationDescription = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hdGax = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 12, 0, 6, 2, 14, 11, 3, 5,
 	0, 7, 0, 10, 1, 0, 4, 9,
 }}
-var hAmazonopensearchserviceDestinationUpdate = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var hiMh5 = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	0, 1, 6, 0, 12, 0, 0, 7, 9, 0, 0, 0, 0, 0, 0, 11, 0, 0, 5, 0, 2, 4, 8, 10,
 	0, 0, 0, 0, 3, 0, 0, 0,
 }}
-var hDatabaseSourceConfiguration = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hy7A1 = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 11, 0, 0, 0, 0, 0, 6, 7, 2, 0, 0, 1, 8, 0, 0, 0, 5, 4, 0, 0, 9, 0, 0,
 	0, 3, 0, 0, 0, 0, 10, 0,
 }}
-var hDatabaseSourceDescription = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hqsY7 = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 12, 0, 0, 0, 0, 0, 6, 7, 2, 0, 0, 1, 8, 0, 0, 0, 5, 4, 0, 0, 9, 0, 0,
 	10, 3, 0, 0, 0, 0, 11, 0,
 }}
-var hDeliveryStreamDescription = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h2rxB = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 12, 2, 0, 0, 0, 11, 1, 0, 10, 0, 4, 0, 8, 0, 6, 0, 5,
 	0, 0, 9, 0, 7, 0, 3, 0,
 }}
-var hDeliveryStreamFailureType = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hPesR = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 11, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 14, 9, 0, 0,
 	0, 0, 0, 0, 0, 6, 0, 0, 0, 12, 0, 15, 3, 0, 0, 0, 5, 0, 10, 8, 0, 4, 0, 0,
 	7, 0, 0, 0, 0, 0, 0, 2, 0, 0, 17, 0, 13, 0, 0, 0,
 }}
-var hDestinationDescription = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hnx0i = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	10, 7, 0, 0, 0, 4, 8, 1, 0, 11, 0, 5, 0, 0, 0, 6, 9, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 2, 0, 3, 0, 0, 0,
 }}
-var hElasticsearchDestinationConfiguration = smithy.MemberHash{Seed: 48, Slots: []uint16{
+var haioR = smithy.MemberHash{Seed: 48, Slots: []uint16{
 	0, 0, 0, 3, 0, 2, 4, 0, 7, 14, 9, 0, 8, 0, 0, 0, 12, 0, 0, 6, 0, 10, 0, 5,
 	0, 11, 0, 1, 0, 0, 0, 13,
 }}
-var hElasticsearchDestinationDescription = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hQPpN = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 12, 0, 6, 2, 14, 11, 3, 5,
 	0, 7, 0, 10, 1, 0, 4, 9,
 }}
-var hElasticsearchDestinationUpdate = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var ht6Bd = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	0, 1, 6, 0, 12, 0, 0, 7, 9, 0, 0, 0, 0, 0, 0, 11, 0, 0, 5, 0, 2, 4, 8, 10,
 	0, 0, 0, 0, 3, 0, 0, 0,
 }}
-var hExtendedS3DestinationConfiguration = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hfmLe = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	8, 0, 6, 0, 0, 0, 0, 0, 14, 9, 3, 0, 15, 0, 13, 0, 0, 0, 12, 0, 0, 5, 0, 4,
 	0, 0, 11, 2, 0, 7, 1, 10,
 }}
-var hExtendedS3DestinationDescription = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hJuHk = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	7, 0, 0, 6, 0, 1, 0, 0, 4, 0, 0, 13, 10, 0, 9, 14, 3, 8, 0, 15, 11, 0, 0, 0,
 	5, 0, 0, 12, 0, 0, 2, 0,
 }}
-var hExtendedS3DestinationUpdate = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h60r6 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 15, 3, 0, 0, 0, 9, 12, 13, 2, 4, 7, 0, 0, 5, 10, 0, 0, 14, 1, 0, 0, 0, 0,
 	6, 0, 0, 11, 0, 0, 0, 8,
 }}
-var hHttpEndpointDestinationConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hbQ7P = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 2, 3, 0, 0, 0, 0, 4, 8, 0, 5, 0, 1, 0, 6, 7, 0, 0, 0, 0, 9, 0, 0,
 	0, 0, 10, 0, 0, 0, 0, 0,
 }}
-var hHttpEndpointDestinationDescription = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hsgmS = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 10, 0, 0, 5, 0, 7, 0, 0, 1, 0, 0, 2, 8, 0, 0, 4, 6, 0, 0, 0, 0,
 	0, 0, 9, 0, 0, 0, 0, 3,
 }}
-var hHttpEndpointDestinationUpdate = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h4cnw = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 2, 3, 9, 0, 0, 0, 4, 8, 0, 5, 0, 1, 0, 6, 7, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 10, 0, 0, 0, 0, 0,
 }}
-var hIcebergDestinationConfiguration = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hVzzF = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 7, 0, 6, 0, 11, 5, 0, 12, 1, 0, 8, 0,
 	4, 3, 2, 0, 10, 0, 0, 0,
 }}
-var hIcebergDestinationDescription = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var ht1oG = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	11, 0, 5, 0, 3, 0, 0, 4, 0, 0, 12, 0, 2, 6, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
 	0, 8, 0, 0, 7, 9, 10, 0,
 }}
-var hIcebergDestinationUpdate = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var h058Q = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 7, 0, 6, 0, 11, 5, 0, 12, 1, 0, 8, 0,
 	4, 3, 2, 0, 10, 0, 0, 0,
 }}
-var hOrcSerDe = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hUue4 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 5, 0, 7, 0, 0, 0, 0, 0, 0, 0, 4, 3, 0, 8, 0, 0, 9, 0, 0, 0, 0, 10, 0,
 	0, 6, 0, 1, 0, 0, 2, 0,
 }}
-var hProcessorParameterName = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var hN8F6 = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 0, 9, 0, 0, 0, 0, 5, 0, 0, 0, 7, 0, 2, 0, 6, 0, 11, 4,
 	0, 0, 10, 0, 0, 0, 8, 1,
 }}
-var hRedshiftDestinationConfiguration = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hIjH2 = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	6, 0, 0, 0, 0, 0, 8, 0, 2, 10, 0, 0, 7, 5, 0, 9, 0, 4, 0, 0, 3, 0, 0, 0,
 	0, 1, 0, 0, 12, 0, 11, 0,
 }}
-var hRedshiftDestinationDescription = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hMlt4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	9, 0, 4, 10, 0, 0, 0, 0, 0, 8, 0, 7, 0, 6, 3, 1, 5, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 11, 0, 0, 2, 0, 0,
 }}
-var hRedshiftDestinationUpdate = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hLHdX = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 8, 6, 12, 0, 9, 4, 0, 0, 0, 0, 5, 0, 2, 0, 0, 7, 3, 11, 0, 0, 0, 0, 10,
 	0, 0, 0, 0, 0, 1, 0, 0,
 }}
-var hSnowflakeDestinationConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hTIA6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 20, 0, 0, 0, 0, 0, 0, 17, 0, 14, 0, 0, 0, 0, 7, 0, 12, 1, 0, 18, 0, 0,
 	0, 0, 19, 0, 0, 0, 0, 3, 2, 4, 0, 13, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 15,
 	16, 0, 10, 0, 0, 0, 6, 0, 0, 0, 0, 0, 5, 0, 11, 0,
 }}
-var hSnowflakeDestinationDescription = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hKB5q = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 0, 18, 0, 0, 0, 0, 0, 0, 15, 0, 12, 0, 16, 0, 0, 5, 0, 10, 1, 0, 0, 0, 0,
 	0, 0, 17, 0, 0, 0, 0, 0, 0, 2, 0, 11, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 13,
 	14, 0, 8, 0, 0, 0, 4, 0, 0, 0, 0, 0, 3, 0, 9, 0,
 }}
-var hSnowflakeDestinationUpdate = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hWJn2 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 19, 0, 0, 0, 0, 0, 0, 16, 0, 13, 0, 0, 0, 0, 7, 0, 0, 1, 0, 0, 0, 0,
 	0, 0, 18, 0, 0, 0, 0, 3, 2, 4, 0, 12, 17, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 14,
 	15, 0, 10, 0, 0, 0, 6, 0, 0, 0, 0, 0, 5, 0, 11, 0,
 }}
-var hSplunkDestinationConfiguration = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hNpYm = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 4, 0, 3, 0, 2, 0, 1, 0, 0, 0, 7, 0,
 	8, 11, 0, 9, 0, 0, 10, 5,
 }}
-var hSplunkDestinationDescription = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hmynD = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 7, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 3, 9, 11, 0, 6, 0, 0,
 	0, 0, 4, 0, 8, 5, 2, 0,
 }}
-var hSplunkDestinationUpdate = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hJ9Za = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 6, 0, 4, 0, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0,
 	8, 11, 0, 9, 0, 0, 10, 5,
 }}
-var hCreateDeliveryStreamInput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hyk4f = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	18, 0, 0, 0, 0, 2, 4, 13, 0, 0, 0, 0, 0, 0, 9, 6, 0, 0, 0, 0, 0, 0, 0, 1,
 	12, 15, 0, 17, 8, 0, 0, 0, 10, 0, 0, 16, 0, 11, 0, 0, 7, 0, 0, 0, 0, 0, 14, 0,
 	0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 3, 0,
 }}
-var hUpdateDestinationInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hpLab = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	4, 5, 2, 0, 0, 0, 0, 0, 12, 0, 0, 8, 6, 0, 1, 0, 13, 0, 0, 0, 0, 0, 10, 0,
 	11, 0, 7, 0, 0, 0, 9, 3,
 }}
 
-var sCreateDeliveryStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeliveryStream, Type: smithy.ShapeTypeOperation, Ext: &eCreateDeliveryStream})
-var sDeleteDeliveryStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeliveryStream, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDeliveryStream})
-var sDescribeDeliveryStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDeliveryStream, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDeliveryStream})
-var sListDeliveryStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeliveryStreams, Type: smithy.ShapeTypeOperation, Ext: &eListDeliveryStreams})
-var sListTagsForDeliveryStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForDeliveryStream, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForDeliveryStream})
-var sPutRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecord, Type: smithy.ShapeTypeOperation, Ext: &ePutRecord})
-var sPutRecordBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecordBatch, Type: smithy.ShapeTypeOperation, Ext: &ePutRecordBatch})
-var sStartDeliveryStreamEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeliveryStreamEncryption, Type: smithy.ShapeTypeOperation, Ext: &eStartDeliveryStreamEncryption})
-var sStopDeliveryStreamEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopDeliveryStreamEncryption, Type: smithy.ShapeTypeOperation, Ext: &eStopDeliveryStreamEncryption})
-var sTagDeliveryStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagDeliveryStream, Type: smithy.ShapeTypeOperation, Ext: &eTagDeliveryStream})
-var sUntagDeliveryStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagDeliveryStream, Type: smithy.ShapeTypeOperation, Ext: &eUntagDeliveryStream})
-var sUpdateDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDestination, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDestination})
-var s_Firehose_20150804 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Firehose_20150804, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_Firehose_20150804})
-var sAmazonOpenSearchServerlessBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonOpenSearchServerlessBufferingHints, Members: &mAmazonOpenSearchServerlessBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessBufferingHints})
-var sAmazonOpenSearchServerlessBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_AmazonOpenSearchServerlessBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eAmazonOpenSearchServerlessBufferingHints_IntervalInSeconds})
-var sAmazonOpenSearchServerlessBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_AmazonOpenSearchServerlessBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eAmazonOpenSearchServerlessBufferingHints_SizeInMBs})
-var s_AmazonOpenSearchServerlessBufferingIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonOpenSearchServerlessBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_AmazonOpenSearchServerlessBufferingIntervalInSeconds})
-var s_AmazonOpenSearchServerlessBufferingSizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonOpenSearchServerlessBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_AmazonOpenSearchServerlessBufferingSizeInMBs})
-var s_AmazonOpenSearchServerlessCollectionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonOpenSearchServerlessCollectionEndpoint, Type: smithy.ShapeTypeString, Ext: &e_AmazonOpenSearchServerlessCollectionEndpoint})
-var sAmazonOpenSearchServerlessDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonOpenSearchServerlessDestinationConfiguration, Members: &mAmazonOpenSearchServerlessDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration})
-var sAmazonOpenSearchServerlessDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_RoleARN})
-var sAmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionEndpoint", ID: &i_AmazonOpenSearchServerlessCollectionEndpoint, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint})
-var sAmazonOpenSearchServerlessDestinationConfiguration_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_AmazonOpenSearchServerlessIndexName, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_IndexName})
-var sAmazonOpenSearchServerlessDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iAmazonOpenSearchServerlessBufferingHints, Members: &mAmazonOpenSearchServerlessBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_BufferingHints})
-var sAmazonOpenSearchServerlessDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iAmazonOpenSearchServerlessRetryOptions, Members: &mAmazonOpenSearchServerlessRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_RetryOptions})
-var sAmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iAmazonOpenSearchServerlessS3BackupMode, Members: &mAmazonOpenSearchServerlessS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode})
-var sAmazonOpenSearchServerlessDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_S3Configuration})
-var sAmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration})
-var sAmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions})
-var sAmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration})
-var sAmazonOpenSearchServerlessDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonOpenSearchServerlessDestinationDescription, Members: &mAmazonOpenSearchServerlessDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription})
-var sAmazonOpenSearchServerlessDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationDescription_RoleARN})
-var sAmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionEndpoint", ID: &i_AmazonOpenSearchServerlessCollectionEndpoint, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint})
-var sAmazonOpenSearchServerlessDestinationDescription_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_AmazonOpenSearchServerlessIndexName, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationDescription_IndexName})
-var sAmazonOpenSearchServerlessDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iAmazonOpenSearchServerlessBufferingHints, Members: &mAmazonOpenSearchServerlessBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription_BufferingHints})
-var sAmazonOpenSearchServerlessDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iAmazonOpenSearchServerlessRetryOptions, Members: &mAmazonOpenSearchServerlessRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription_RetryOptions})
-var sAmazonOpenSearchServerlessDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iAmazonOpenSearchServerlessS3BackupMode, Members: &mAmazonOpenSearchServerlessS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eAmazonOpenSearchServerlessDestinationDescription_S3BackupMode})
-var sAmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription})
-var sAmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration})
-var sAmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions})
-var sAmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConfigurationDescription", ID: &iVpcConfigurationDescription, Members: &mVpcConfigurationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription})
-var sAmazonOpenSearchServerlessDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonOpenSearchServerlessDestinationUpdate, Members: &mAmazonOpenSearchServerlessDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationUpdate})
-var sAmazonOpenSearchServerlessDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_RoleARN})
-var sAmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionEndpoint", ID: &i_AmazonOpenSearchServerlessCollectionEndpoint, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint})
-var sAmazonOpenSearchServerlessDestinationUpdate_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_AmazonOpenSearchServerlessIndexName, Type: smithy.ShapeTypeString, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_IndexName})
-var sAmazonOpenSearchServerlessDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iAmazonOpenSearchServerlessBufferingHints, Members: &mAmazonOpenSearchServerlessBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_BufferingHints})
-var sAmazonOpenSearchServerlessDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iAmazonOpenSearchServerlessRetryOptions, Members: &mAmazonOpenSearchServerlessRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_RetryOptions})
-var sAmazonOpenSearchServerlessDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_S3Update})
-var sAmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration})
-var sAmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions})
-var s_AmazonOpenSearchServerlessIndexName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonOpenSearchServerlessIndexName, Type: smithy.ShapeTypeString, Ext: &e_AmazonOpenSearchServerlessIndexName})
-var s_AmazonOpenSearchServerlessRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonOpenSearchServerlessRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_AmazonOpenSearchServerlessRetryDurationInSeconds})
-var sAmazonOpenSearchServerlessRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonOpenSearchServerlessRetryOptions, Members: &mAmazonOpenSearchServerlessRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessRetryOptions})
-var sAmazonOpenSearchServerlessRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_AmazonOpenSearchServerlessRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eAmazonOpenSearchServerlessRetryOptions_DurationInSeconds})
-var sAmazonOpenSearchServerlessS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonOpenSearchServerlessS3BackupMode, Members: &mAmazonOpenSearchServerlessS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eAmazonOpenSearchServerlessS3BackupMode})
-var sAmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedDocumentsOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly})
-var sAmazonOpenSearchServerlessS3BackupMode_AllDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllDocuments", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonOpenSearchServerlessS3BackupMode_AllDocuments})
-var sAmazonopensearchserviceBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceBufferingHints, Members: &mAmazonopensearchserviceBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceBufferingHints})
-var sAmazonopensearchserviceBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_AmazonopensearchserviceBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eAmazonopensearchserviceBufferingHints_IntervalInSeconds})
-var sAmazonopensearchserviceBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_AmazonopensearchserviceBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eAmazonopensearchserviceBufferingHints_SizeInMBs})
-var s_AmazonopensearchserviceBufferingIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_AmazonopensearchserviceBufferingIntervalInSeconds})
-var s_AmazonopensearchserviceBufferingSizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_AmazonopensearchserviceBufferingSizeInMBs})
-var s_AmazonopensearchserviceClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &e_AmazonopensearchserviceClusterEndpoint})
-var sAmazonopensearchserviceDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceDestinationConfiguration, Members: &mAmazonopensearchserviceDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration})
-var sAmazonopensearchserviceDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationConfiguration_RoleARN})
-var sAmazonopensearchserviceDestinationConfiguration_DomainARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainARN", ID: &i_AmazonopensearchserviceDomainARN, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationConfiguration_DomainARN})
-var sAmazonopensearchserviceDestinationConfiguration_ClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoint", ID: &i_AmazonopensearchserviceClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationConfiguration_ClusterEndpoint})
-var sAmazonopensearchserviceDestinationConfiguration_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_AmazonopensearchserviceIndexName, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationConfiguration_IndexName})
-var sAmazonopensearchserviceDestinationConfiguration_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeName", ID: &i_AmazonopensearchserviceTypeName, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationConfiguration_TypeName})
-var sAmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexRotationPeriod", ID: &iAmazonopensearchserviceIndexRotationPeriod, Members: &mAmazonopensearchserviceIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod})
-var sAmazonopensearchserviceDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iAmazonopensearchserviceBufferingHints, Members: &mAmazonopensearchserviceBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_BufferingHints})
-var sAmazonopensearchserviceDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iAmazonopensearchserviceRetryOptions, Members: &mAmazonopensearchserviceRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_RetryOptions})
-var sAmazonopensearchserviceDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iAmazonopensearchserviceS3BackupMode, Members: &mAmazonopensearchserviceS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceDestinationConfiguration_S3BackupMode})
-var sAmazonopensearchserviceDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_S3Configuration})
-var sAmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration})
-var sAmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions})
-var sAmazonopensearchserviceDestinationConfiguration_VpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_VpcConfiguration})
-var sAmazonopensearchserviceDestinationConfiguration_DocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIdOptions", ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationConfiguration_DocumentIdOptions})
-var sAmazonopensearchserviceDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceDestinationDescription, Members: &mAmazonopensearchserviceDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription})
-var sAmazonopensearchserviceDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationDescription_RoleARN})
-var sAmazonopensearchserviceDestinationDescription_DomainARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainARN", ID: &i_AmazonopensearchserviceDomainARN, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationDescription_DomainARN})
-var sAmazonopensearchserviceDestinationDescription_ClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoint", ID: &i_AmazonopensearchserviceClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationDescription_ClusterEndpoint})
-var sAmazonopensearchserviceDestinationDescription_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_AmazonopensearchserviceIndexName, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationDescription_IndexName})
-var sAmazonopensearchserviceDestinationDescription_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeName", ID: &i_AmazonopensearchserviceTypeName, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationDescription_TypeName})
-var sAmazonopensearchserviceDestinationDescription_IndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexRotationPeriod", ID: &iAmazonopensearchserviceIndexRotationPeriod, Members: &mAmazonopensearchserviceIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceDestinationDescription_IndexRotationPeriod})
-var sAmazonopensearchserviceDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iAmazonopensearchserviceBufferingHints, Members: &mAmazonopensearchserviceBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_BufferingHints})
-var sAmazonopensearchserviceDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iAmazonopensearchserviceRetryOptions, Members: &mAmazonopensearchserviceRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_RetryOptions})
-var sAmazonopensearchserviceDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iAmazonopensearchserviceS3BackupMode, Members: &mAmazonopensearchserviceS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceDestinationDescription_S3BackupMode})
-var sAmazonopensearchserviceDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_S3DestinationDescription})
-var sAmazonopensearchserviceDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_ProcessingConfiguration})
-var sAmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions})
-var sAmazonopensearchserviceDestinationDescription_VpcConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConfigurationDescription", ID: &iVpcConfigurationDescription, Members: &mVpcConfigurationDescription, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_VpcConfigurationDescription})
-var sAmazonopensearchserviceDestinationDescription_DocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIdOptions", ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationDescription_DocumentIdOptions})
-var sAmazonopensearchserviceDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceDestinationUpdate, Members: &mAmazonopensearchserviceDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate})
-var sAmazonopensearchserviceDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationUpdate_RoleARN})
-var sAmazonopensearchserviceDestinationUpdate_DomainARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainARN", ID: &i_AmazonopensearchserviceDomainARN, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationUpdate_DomainARN})
-var sAmazonopensearchserviceDestinationUpdate_ClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoint", ID: &i_AmazonopensearchserviceClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationUpdate_ClusterEndpoint})
-var sAmazonopensearchserviceDestinationUpdate_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_AmazonopensearchserviceIndexName, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationUpdate_IndexName})
-var sAmazonopensearchserviceDestinationUpdate_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeName", ID: &i_AmazonopensearchserviceTypeName, Type: smithy.ShapeTypeString, Ext: &eAmazonopensearchserviceDestinationUpdate_TypeName})
-var sAmazonopensearchserviceDestinationUpdate_IndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexRotationPeriod", ID: &iAmazonopensearchserviceIndexRotationPeriod, Members: &mAmazonopensearchserviceIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceDestinationUpdate_IndexRotationPeriod})
-var sAmazonopensearchserviceDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iAmazonopensearchserviceBufferingHints, Members: &mAmazonopensearchserviceBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate_BufferingHints})
-var sAmazonopensearchserviceDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iAmazonopensearchserviceRetryOptions, Members: &mAmazonopensearchserviceRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate_RetryOptions})
-var sAmazonopensearchserviceDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate_S3Update})
-var sAmazonopensearchserviceDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate_ProcessingConfiguration})
-var sAmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions})
-var sAmazonopensearchserviceDestinationUpdate_DocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIdOptions", ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceDestinationUpdate_DocumentIdOptions})
-var s_AmazonopensearchserviceDomainARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceDomainARN, Type: smithy.ShapeTypeString, Ext: &e_AmazonopensearchserviceDomainARN})
-var s_AmazonopensearchserviceIndexName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceIndexName, Type: smithy.ShapeTypeString, Ext: &e_AmazonopensearchserviceIndexName})
-var sAmazonopensearchserviceIndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceIndexRotationPeriod, Members: &mAmazonopensearchserviceIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceIndexRotationPeriod})
-var sAmazonopensearchserviceIndexRotationPeriod_NoRotation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoRotation", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceIndexRotationPeriod_NoRotation})
-var sAmazonopensearchserviceIndexRotationPeriod_OneHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneHour", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceIndexRotationPeriod_OneHour})
-var sAmazonopensearchserviceIndexRotationPeriod_OneDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneDay", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceIndexRotationPeriod_OneDay})
-var sAmazonopensearchserviceIndexRotationPeriod_OneWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneWeek", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceIndexRotationPeriod_OneWeek})
-var sAmazonopensearchserviceIndexRotationPeriod_OneMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneMonth", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceIndexRotationPeriod_OneMonth})
-var s_AmazonopensearchserviceRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_AmazonopensearchserviceRetryDurationInSeconds})
-var sAmazonopensearchserviceRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceRetryOptions, Members: &mAmazonopensearchserviceRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceRetryOptions})
-var sAmazonopensearchserviceRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_AmazonopensearchserviceRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eAmazonopensearchserviceRetryOptions_DurationInSeconds})
-var sAmazonopensearchserviceS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonopensearchserviceS3BackupMode, Members: &mAmazonopensearchserviceS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eAmazonopensearchserviceS3BackupMode})
-var sAmazonopensearchserviceS3BackupMode_FailedDocumentsOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedDocumentsOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceS3BackupMode_FailedDocumentsOnly})
-var sAmazonopensearchserviceS3BackupMode_AllDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllDocuments", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmazonopensearchserviceS3BackupMode_AllDocuments})
-var s_AmazonopensearchserviceTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonopensearchserviceTypeName, Type: smithy.ShapeTypeString, Ext: &e_AmazonopensearchserviceTypeName})
-var sAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationConfiguration, Members: &mAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationConfiguration})
-var sAuthenticationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eAuthenticationConfiguration_RoleARN})
-var sAuthenticationConfiguration_Connectivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connectivity", ID: &iConnectivity, Members: &mConnectivity, Type: smithy.ShapeTypeEnum, Ext: &eAuthenticationConfiguration_Connectivity})
-var s_AWSKMSKeyARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSKMSKeyARN, Type: smithy.ShapeTypeString, Ext: &e_AWSKMSKeyARN})
-var s_AWSKMSKeyARNForSSE = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSKMSKeyARNForSSE, Type: smithy.ShapeTypeString, Ext: &e_AWSKMSKeyARNForSSE})
-var s_BlockSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &e_BlockSizeBytes})
-var s_BooleanObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanObject})
-var s_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &e_BucketARN})
-var sBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eBufferingHints})
-var sBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_SizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eBufferingHints_SizeInMBs})
-var sBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_IntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eBufferingHints_IntervalInSeconds})
-var sCatalogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCatalogConfiguration, Members: &mCatalogConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCatalogConfiguration})
-var sCatalogConfiguration_CatalogARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogARN", ID: &i_GlueDataCatalogARN, Type: smithy.ShapeTypeString, Ext: &eCatalogConfiguration_CatalogARN})
-var sCatalogConfiguration_WarehouseLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarehouseLocation", ID: &i_WarehouseLocation, Type: smithy.ShapeTypeString, Ext: &eCatalogConfiguration_WarehouseLocation})
-var sCloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLoggingOptions})
-var sCloudWatchLoggingOptions_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eCloudWatchLoggingOptions_Enabled})
-var sCloudWatchLoggingOptions_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingOptions_LogGroupName})
-var sCloudWatchLoggingOptions_LogStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogStreamName", ID: &i_LogStreamName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingOptions_LogStreamName})
-var s_ClusterJDBCURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterJDBCURL, Type: smithy.ShapeTypeString, Ext: &e_ClusterJDBCURL})
-var s_ColumnToJsonKeyMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnToJsonKeyMappings, Members: &m_ColumnToJsonKeyMappings, Type: smithy.ShapeTypeMap, Ext: &e_ColumnToJsonKeyMappings})
-var s_ColumnToJsonKeyMappings_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &e_ColumnToJsonKeyMappings_key})
-var s_ColumnToJsonKeyMappings_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ColumnToJsonKeyMappings_value})
-var sCompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eCompressionFormat})
-var sCompressionFormat_UNCOMPRESSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNCOMPRESSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_UNCOMPRESSED})
-var sCompressionFormat_GZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_GZIP})
-var sCompressionFormat_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_ZIP})
-var sCompressionFormat_SNAPPY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNAPPY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_SNAPPY})
-var sCompressionFormat_HADOOP_SNAPPY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HADOOP_SNAPPY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_HADOOP_SNAPPY})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_message})
-var sConnectivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectivity, Members: &mConnectivity, Type: smithy.ShapeTypeEnum, Ext: &eConnectivity})
-var sConnectivity_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectivity_PUBLIC})
-var sConnectivity_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectivity_PRIVATE})
-var sContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentEncoding, Members: &mContentEncoding, Type: smithy.ShapeTypeEnum, Ext: &eContentEncoding})
-var sContentEncoding_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentEncoding_NONE})
-var sContentEncoding_GZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentEncoding_GZIP})
-var sCopyCommand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyCommand, Members: &mCopyCommand, Type: smithy.ShapeTypeStructure, Ext: &eCopyCommand})
-var sCopyCommand_DataTableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataTableName", ID: &i_DataTableName, Type: smithy.ShapeTypeString, Ext: &eCopyCommand_DataTableName})
-var sCopyCommand_DataTableColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataTableColumns", ID: &i_DataTableColumns, Type: smithy.ShapeTypeString, Ext: &eCopyCommand_DataTableColumns})
-var sCopyCommand_CopyOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyOptions", ID: &i_CopyOptions, Type: smithy.ShapeTypeString, Ext: &eCopyCommand_CopyOptions})
-var s_CopyOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CopyOptions, Type: smithy.ShapeTypeString, Ext: &e_CopyOptions})
-var s_CustomTimeZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomTimeZone, Type: smithy.ShapeTypeString, Ext: &e_CustomTimeZone})
-var s_Data = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Data, Type: smithy.ShapeTypeBlob, Ext: &e_Data})
-var s_DatabaseColumnIncludeOrExcludeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseColumnIncludeOrExcludeList, Members: &m_DatabaseColumnIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseColumnIncludeOrExcludeList})
-var s_DatabaseColumnIncludeOrExcludeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatabaseColumnName, Type: smithy.ShapeTypeString, Ext: &e_DatabaseColumnIncludeOrExcludeList_member})
-var sDatabaseColumnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseColumnList, Members: &mDatabaseColumnList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseColumnList})
-var sDatabaseColumnList_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &i_DatabaseColumnIncludeOrExcludeList, Members: &m_DatabaseColumnIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseColumnList_Include})
-var sDatabaseColumnList_Exclude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exclude", ID: &i_DatabaseColumnIncludeOrExcludeList, Members: &m_DatabaseColumnIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseColumnList_Exclude})
-var s_DatabaseColumnName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseColumnName, Type: smithy.ShapeTypeString, Ext: &e_DatabaseColumnName})
-var s_DatabaseEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseEndpoint, Type: smithy.ShapeTypeString, Ext: &e_DatabaseEndpoint})
-var s_DatabaseIncludeOrExcludeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseIncludeOrExcludeList, Members: &m_DatabaseIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseIncludeOrExcludeList})
-var s_DatabaseIncludeOrExcludeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatabaseName, Type: smithy.ShapeTypeString, Ext: &e_DatabaseIncludeOrExcludeList_member})
-var sDatabaseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseList, Members: &mDatabaseList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseList})
-var sDatabaseList_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &i_DatabaseIncludeOrExcludeList, Members: &m_DatabaseIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseList_Include})
-var sDatabaseList_Exclude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exclude", ID: &i_DatabaseIncludeOrExcludeList, Members: &m_DatabaseIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseList_Exclude})
-var s_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseName, Type: smithy.ShapeTypeString, Ext: &e_DatabaseName})
-var s_DatabasePort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabasePort, Type: smithy.ShapeTypeInteger, Ext: &e_DatabasePort})
-var sDatabaseSnapshotInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseSnapshotInfo, Members: &mDatabaseSnapshotInfo, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSnapshotInfo})
-var sDatabaseSnapshotInfo_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eDatabaseSnapshotInfo_Id})
-var sDatabaseSnapshotInfo_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i_DatabaseTableName, Type: smithy.ShapeTypeString, Ext: &eDatabaseSnapshotInfo_Table})
-var sDatabaseSnapshotInfo_RequestTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatabaseSnapshotInfo_RequestTimestamp})
-var sDatabaseSnapshotInfo_RequestedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedBy", ID: &iSnapshotRequestedBy, Members: &mSnapshotRequestedBy, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseSnapshotInfo_RequestedBy})
-var sDatabaseSnapshotInfo_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSnapshotStatus, Members: &mSnapshotStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseSnapshotInfo_Status})
-var sDatabaseSnapshotInfo_FailureDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureDescription", ID: &iFailureDescription, Members: &mFailureDescription, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSnapshotInfo_FailureDescription})
-var s_DatabaseSnapshotInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseSnapshotInfoList, Members: &m_DatabaseSnapshotInfoList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseSnapshotInfoList})
-var s_DatabaseSnapshotInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatabaseSnapshotInfo, Members: &mDatabaseSnapshotInfo, Type: smithy.ShapeTypeStructure, Ext: &e_DatabaseSnapshotInfoList_member})
-var sDatabaseSourceAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseSourceAuthenticationConfiguration, Members: &mDatabaseSourceAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceAuthenticationConfiguration})
-var sDatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration})
-var sDatabaseSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseSourceConfiguration, Members: &mDatabaseSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceConfiguration})
-var sDatabaseSourceConfiguration_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDatabaseType, Members: &mDatabaseType, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseSourceConfiguration_Type})
-var sDatabaseSourceConfiguration_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_DatabaseEndpoint, Type: smithy.ShapeTypeString, Ext: &eDatabaseSourceConfiguration_Endpoint})
-var sDatabaseSourceConfiguration_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_DatabasePort, Type: smithy.ShapeTypeInteger, Ext: &eDatabaseSourceConfiguration_Port})
-var sDatabaseSourceConfiguration_SSLMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSLMode", ID: &iSSLMode, Members: &mSSLMode, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseSourceConfiguration_SSLMode})
-var sDatabaseSourceConfiguration_Databases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Databases", ID: &iDatabaseList, Members: &mDatabaseList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceConfiguration_Databases})
-var sDatabaseSourceConfiguration_Tables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tables", ID: &iDatabaseTableList, Members: &mDatabaseTableList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceConfiguration_Tables})
-var sDatabaseSourceConfiguration_Columns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Columns", ID: &iDatabaseColumnList, Members: &mDatabaseColumnList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceConfiguration_Columns})
-var sDatabaseSourceConfiguration_SurrogateKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SurrogateKeys", ID: &i_DatabaseSurrogateKeyList, Members: &m_DatabaseSurrogateKeyList, Type: smithy.ShapeTypeList, Ext: &eDatabaseSourceConfiguration_SurrogateKeys})
-var sDatabaseSourceConfiguration_SnapshotWatermarkTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotWatermarkTable", ID: &i_DatabaseTableName, Type: smithy.ShapeTypeString, Ext: &eDatabaseSourceConfiguration_SnapshotWatermarkTable})
-var sDatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseSourceAuthenticationConfiguration", ID: &iDatabaseSourceAuthenticationConfiguration, Members: &mDatabaseSourceAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration})
-var sDatabaseSourceConfiguration_DatabaseSourceVPCConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseSourceVPCConfiguration", ID: &iDatabaseSourceVPCConfiguration, Members: &mDatabaseSourceVPCConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceConfiguration_DatabaseSourceVPCConfiguration})
-var sDatabaseSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseSourceDescription, Members: &mDatabaseSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceDescription})
-var sDatabaseSourceDescription_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDatabaseType, Members: &mDatabaseType, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseSourceDescription_Type})
-var sDatabaseSourceDescription_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_DatabaseEndpoint, Type: smithy.ShapeTypeString, Ext: &eDatabaseSourceDescription_Endpoint})
-var sDatabaseSourceDescription_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_DatabasePort, Type: smithy.ShapeTypeInteger, Ext: &eDatabaseSourceDescription_Port})
-var sDatabaseSourceDescription_SSLMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSLMode", ID: &iSSLMode, Members: &mSSLMode, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseSourceDescription_SSLMode})
-var sDatabaseSourceDescription_Databases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Databases", ID: &iDatabaseList, Members: &mDatabaseList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceDescription_Databases})
-var sDatabaseSourceDescription_Tables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tables", ID: &iDatabaseTableList, Members: &mDatabaseTableList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceDescription_Tables})
-var sDatabaseSourceDescription_Columns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Columns", ID: &iDatabaseColumnList, Members: &mDatabaseColumnList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceDescription_Columns})
-var sDatabaseSourceDescription_SurrogateKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SurrogateKeys", ID: &i_DatabaseColumnIncludeOrExcludeList, Members: &m_DatabaseColumnIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseSourceDescription_SurrogateKeys})
-var sDatabaseSourceDescription_SnapshotWatermarkTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotWatermarkTable", ID: &i_DatabaseTableName, Type: smithy.ShapeTypeString, Ext: &eDatabaseSourceDescription_SnapshotWatermarkTable})
-var sDatabaseSourceDescription_SnapshotInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotInfo", ID: &i_DatabaseSnapshotInfoList, Members: &m_DatabaseSnapshotInfoList, Type: smithy.ShapeTypeList, Ext: &eDatabaseSourceDescription_SnapshotInfo})
-var sDatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseSourceAuthenticationConfiguration", ID: &iDatabaseSourceAuthenticationConfiguration, Members: &mDatabaseSourceAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration})
-var sDatabaseSourceDescription_DatabaseSourceVPCConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseSourceVPCConfiguration", ID: &iDatabaseSourceVPCConfiguration, Members: &mDatabaseSourceVPCConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceDescription_DatabaseSourceVPCConfiguration})
-var sDatabaseSourceVPCConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseSourceVPCConfiguration, Members: &mDatabaseSourceVPCConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseSourceVPCConfiguration})
-var sDatabaseSourceVPCConfiguration_VpcEndpointServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointServiceName", ID: &i_VpcEndpointServiceName, Type: smithy.ShapeTypeString, Ext: &eDatabaseSourceVPCConfiguration_VpcEndpointServiceName})
-var s_DatabaseSurrogateKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseSurrogateKeyList, Members: &m_DatabaseSurrogateKeyList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseSurrogateKeyList})
-var s_DatabaseSurrogateKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &e_DatabaseSurrogateKeyList_member})
-var s_DatabaseTableIncludeOrExcludeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseTableIncludeOrExcludeList, Members: &m_DatabaseTableIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseTableIncludeOrExcludeList})
-var s_DatabaseTableIncludeOrExcludeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatabaseTableName, Type: smithy.ShapeTypeString, Ext: &e_DatabaseTableIncludeOrExcludeList_member})
-var sDatabaseTableList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseTableList, Members: &mDatabaseTableList, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseTableList})
-var sDatabaseTableList_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &i_DatabaseTableIncludeOrExcludeList, Members: &m_DatabaseTableIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseTableList_Include})
-var sDatabaseTableList_Exclude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exclude", ID: &i_DatabaseTableIncludeOrExcludeList, Members: &m_DatabaseTableIncludeOrExcludeList, Type: smithy.ShapeTypeList, Ext: &eDatabaseTableList_Exclude})
-var s_DatabaseTableName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseTableName, Type: smithy.ShapeTypeString, Ext: &e_DatabaseTableName})
-var sDatabaseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseType, Members: &mDatabaseType, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseType})
-var sDatabaseType_MySQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MySQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseType_MySQL})
-var sDatabaseType_PostgreSQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostgreSQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseType_PostgreSQL})
-var sDataFormatConversionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataFormatConversionConfiguration, Members: &mDataFormatConversionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataFormatConversionConfiguration})
-var sDataFormatConversionConfiguration_SchemaConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaConfiguration", ID: &iSchemaConfiguration, Members: &mSchemaConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataFormatConversionConfiguration_SchemaConfiguration})
-var sDataFormatConversionConfiguration_InputFormatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputFormatConfiguration", ID: &iInputFormatConfiguration, Members: &mInputFormatConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataFormatConversionConfiguration_InputFormatConfiguration})
-var sDataFormatConversionConfiguration_OutputFormatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormatConfiguration", ID: &iOutputFormatConfiguration, Members: &mOutputFormatConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataFormatConversionConfiguration_OutputFormatConfiguration})
-var sDataFormatConversionConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eDataFormatConversionConfiguration_Enabled})
-var s_DataTableColumns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTableColumns, Type: smithy.ShapeTypeString, Ext: &e_DataTableColumns})
-var s_DataTableName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTableName, Type: smithy.ShapeTypeString, Ext: &e_DataTableName})
-var sDefaultDocumentIdFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultDocumentIdFormat, Members: &mDefaultDocumentIdFormat, Type: smithy.ShapeTypeEnum, Ext: &eDefaultDocumentIdFormat})
-var sDefaultDocumentIdFormat_FIREHOSE_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIREHOSE_DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultDocumentIdFormat_FIREHOSE_DEFAULT})
-var sDefaultDocumentIdFormat_NO_DOCUMENT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_DOCUMENT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultDocumentIdFormat_NO_DOCUMENT_ID})
-var s_DeliveryStartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStartTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_DeliveryStartTimestamp})
-var s_DeliveryStreamARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStreamARN, Type: smithy.ShapeTypeString, Ext: &e_DeliveryStreamARN})
-var sDeliveryStreamDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamDescription, Members: &mDeliveryStreamDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamDescription})
-var sDeliveryStreamDescription_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eDeliveryStreamDescription_DeliveryStreamName})
-var sDeliveryStreamDescription_DeliveryStreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamARN", ID: &i_DeliveryStreamARN, Type: smithy.ShapeTypeString, Ext: &eDeliveryStreamDescription_DeliveryStreamARN})
-var sDeliveryStreamDescription_DeliveryStreamStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamStatus", ID: &iDeliveryStreamStatus, Members: &mDeliveryStreamStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamDescription_DeliveryStreamStatus})
-var sDeliveryStreamDescription_FailureDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureDescription", ID: &iFailureDescription, Members: &mFailureDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamDescription_FailureDescription})
-var sDeliveryStreamDescription_DeliveryStreamEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamEncryptionConfiguration", ID: &iDeliveryStreamEncryptionConfiguration, Members: &mDeliveryStreamEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamDescription_DeliveryStreamEncryptionConfiguration})
-var sDeliveryStreamDescription_DeliveryStreamType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamType", ID: &iDeliveryStreamType, Members: &mDeliveryStreamType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamDescription_DeliveryStreamType})
-var sDeliveryStreamDescription_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_DeliveryStreamVersionId, Type: smithy.ShapeTypeString, Ext: &eDeliveryStreamDescription_VersionId})
-var sDeliveryStreamDescription_CreateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeliveryStreamDescription_CreateTimestamp})
-var sDeliveryStreamDescription_LastUpdateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeliveryStreamDescription_LastUpdateTimestamp})
-var sDeliveryStreamDescription_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &iSourceDescription, Members: &mSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamDescription_Source})
-var sDeliveryStreamDescription_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_DestinationDescriptionList, Members: &m_DestinationDescriptionList, Type: smithy.ShapeTypeList, Ext: &eDeliveryStreamDescription_Destinations})
-var sDeliveryStreamDescription_HasMoreDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasMoreDestinations", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eDeliveryStreamDescription_HasMoreDestinations})
-var sDeliveryStreamEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamEncryptionConfiguration, Members: &mDeliveryStreamEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionConfiguration})
-var sDeliveryStreamEncryptionConfiguration_KeyARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyARN", ID: &i_AWSKMSKeyARNForSSE, Type: smithy.ShapeTypeString, Ext: &eDeliveryStreamEncryptionConfiguration_KeyARN})
-var sDeliveryStreamEncryptionConfiguration_KeyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyType", ID: &iKeyType, Members: &mKeyType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamEncryptionConfiguration_KeyType})
-var sDeliveryStreamEncryptionConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDeliveryStreamEncryptionStatus, Members: &mDeliveryStreamEncryptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamEncryptionConfiguration_Status})
-var sDeliveryStreamEncryptionConfiguration_FailureDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureDescription", ID: &iFailureDescription, Members: &mFailureDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionConfiguration_FailureDescription})
-var sDeliveryStreamEncryptionConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamEncryptionConfigurationInput, Members: &mDeliveryStreamEncryptionConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionConfigurationInput})
-var sDeliveryStreamEncryptionConfigurationInput_KeyARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyARN", ID: &i_AWSKMSKeyARNForSSE, Type: smithy.ShapeTypeString, Ext: &eDeliveryStreamEncryptionConfigurationInput_KeyARN})
-var sDeliveryStreamEncryptionConfigurationInput_KeyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyType", ID: &iKeyType, Members: &mKeyType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamEncryptionConfigurationInput_KeyType})
-var sDeliveryStreamEncryptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamEncryptionStatus, Members: &mDeliveryStreamEncryptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamEncryptionStatus})
-var sDeliveryStreamEncryptionStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionStatus_ENABLED})
-var sDeliveryStreamEncryptionStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionStatus_ENABLING})
-var sDeliveryStreamEncryptionStatus_ENABLING_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionStatus_ENABLING_FAILED})
-var sDeliveryStreamEncryptionStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionStatus_DISABLED})
-var sDeliveryStreamEncryptionStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionStatus_DISABLING})
-var sDeliveryStreamEncryptionStatus_DISABLING_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamEncryptionStatus_DISABLING_FAILED})
-var sDeliveryStreamFailureType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamFailureType, Members: &mDeliveryStreamFailureType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamFailureType})
-var sDeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND})
-var sDeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED})
-var sDeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETIRE_KMS_GRANT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED})
-var sDeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_KMS_GRANT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED})
-var sDeliveryStreamFailureType_KMS_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_KMS_ACCESS_DENIED})
-var sDeliveryStreamFailureType_DISABLED_KMS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED_KMS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_DISABLED_KMS_KEY})
-var sDeliveryStreamFailureType_INVALID_KMS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_KMS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_INVALID_KMS_KEY})
-var sDeliveryStreamFailureType_KMS_KEY_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_KEY_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_KMS_KEY_NOT_FOUND})
-var sDeliveryStreamFailureType_KMS_OPT_IN_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_OPT_IN_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_KMS_OPT_IN_REQUIRED})
-var sDeliveryStreamFailureType_CREATE_ENI_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_ENI_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_CREATE_ENI_FAILED})
-var sDeliveryStreamFailureType_DELETE_ENI_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_ENI_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_DELETE_ENI_FAILED})
-var sDeliveryStreamFailureType_SUBNET_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBNET_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_SUBNET_NOT_FOUND})
-var sDeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY_GROUP_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND})
-var sDeliveryStreamFailureType_ENI_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENI_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_ENI_ACCESS_DENIED})
-var sDeliveryStreamFailureType_SUBNET_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBNET_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_SUBNET_ACCESS_DENIED})
-var sDeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY_GROUP_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED})
-var sDeliveryStreamFailureType_UNKNOWN_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamFailureType_UNKNOWN_ERROR})
-var s_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &e_DeliveryStreamName})
-var s_DeliveryStreamNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStreamNameList, Members: &m_DeliveryStreamNameList, Type: smithy.ShapeTypeList, Ext: &e_DeliveryStreamNameList})
-var s_DeliveryStreamNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &e_DeliveryStreamNameList_member})
-var sDeliveryStreamStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamStatus, Members: &mDeliveryStreamStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamStatus})
-var sDeliveryStreamStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamStatus_CREATING})
-var sDeliveryStreamStatus_CREATING_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamStatus_CREATING_FAILED})
-var sDeliveryStreamStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamStatus_DELETING})
-var sDeliveryStreamStatus_DELETING_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamStatus_DELETING_FAILED})
-var sDeliveryStreamStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamStatus_ACTIVE})
-var sDeliveryStreamType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStreamType, Members: &mDeliveryStreamType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStreamType})
-var sDeliveryStreamType_DirectPut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectPut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamType_DirectPut})
-var sDeliveryStreamType_KinesisStreamAsSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisStreamAsSource", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamType_KinesisStreamAsSource})
-var sDeliveryStreamType_MSKAsSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSKAsSource", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamType_MSKAsSource})
-var sDeliveryStreamType_DatabaseAsSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseAsSource", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStreamType_DatabaseAsSource})
-var s_DeliveryStreamVersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStreamVersionId, Type: smithy.ShapeTypeString, Ext: &e_DeliveryStreamVersionId})
-var s_DescribeDeliveryStreamInputLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeDeliveryStreamInputLimit, Type: smithy.ShapeTypeInteger, Ext: &e_DescribeDeliveryStreamInputLimit})
-var sDeserializer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeserializer, Members: &mDeserializer, Type: smithy.ShapeTypeStructure, Ext: &eDeserializer})
-var sDeserializer_OpenXJsonSerDe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenXJsonSerDe", ID: &iOpenXJsonSerDe, Members: &mOpenXJsonSerDe, Type: smithy.ShapeTypeStructure, Ext: &eDeserializer_OpenXJsonSerDe})
-var sDeserializer_HiveJsonSerDe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiveJsonSerDe", ID: &iHiveJsonSerDe, Members: &mHiveJsonSerDe, Type: smithy.ShapeTypeStructure, Ext: &eDeserializer_HiveJsonSerDe})
-var sDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationDescription, Members: &mDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription})
-var sDestinationDescription_DestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationId", ID: &i_DestinationId, Type: smithy.ShapeTypeString, Ext: &eDestinationDescription_DestinationId})
-var sDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_S3DestinationDescription})
-var sDestinationDescription_ExtendedS3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedS3DestinationDescription", ID: &iExtendedS3DestinationDescription, Members: &mExtendedS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_ExtendedS3DestinationDescription})
-var sDestinationDescription_RedshiftDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftDestinationDescription", ID: &iRedshiftDestinationDescription, Members: &mRedshiftDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_RedshiftDestinationDescription})
-var sDestinationDescription_ElasticsearchDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ElasticsearchDestinationDescription", ID: &iElasticsearchDestinationDescription, Members: &mElasticsearchDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_ElasticsearchDestinationDescription})
-var sDestinationDescription_AmazonopensearchserviceDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonopensearchserviceDestinationDescription", ID: &iAmazonopensearchserviceDestinationDescription, Members: &mAmazonopensearchserviceDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_AmazonopensearchserviceDestinationDescription})
-var sDestinationDescription_SplunkDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplunkDestinationDescription", ID: &iSplunkDestinationDescription, Members: &mSplunkDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_SplunkDestinationDescription})
-var sDestinationDescription_HttpEndpointDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpEndpointDestinationDescription", ID: &iHttpEndpointDestinationDescription, Members: &mHttpEndpointDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_HttpEndpointDestinationDescription})
-var sDestinationDescription_SnowflakeDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeDestinationDescription", ID: &iSnowflakeDestinationDescription, Members: &mSnowflakeDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_SnowflakeDestinationDescription})
-var sDestinationDescription_AmazonOpenSearchServerlessDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonOpenSearchServerlessDestinationDescription", ID: &iAmazonOpenSearchServerlessDestinationDescription, Members: &mAmazonOpenSearchServerlessDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_AmazonOpenSearchServerlessDestinationDescription})
-var sDestinationDescription_IcebergDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IcebergDestinationDescription", ID: &iIcebergDestinationDescription, Members: &mIcebergDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDestinationDescription_IcebergDestinationDescription})
-var s_DestinationDescriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationDescriptionList, Members: &m_DestinationDescriptionList, Type: smithy.ShapeTypeList, Ext: &e_DestinationDescriptionList})
-var s_DestinationDescriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDestinationDescription, Members: &mDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &e_DestinationDescriptionList_member})
-var s_DestinationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationId, Type: smithy.ShapeTypeString, Ext: &e_DestinationId})
-var sDestinationTableConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationTableConfiguration, Members: &mDestinationTableConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationTableConfiguration})
-var sDestinationTableConfiguration_DestinationTableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationTableName", ID: &i_StringWithLettersDigitsUnderscoresDots, Type: smithy.ShapeTypeString, Ext: &eDestinationTableConfiguration_DestinationTableName})
-var sDestinationTableConfiguration_DestinationDatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationDatabaseName", ID: &i_StringWithLettersDigitsUnderscoresDots, Type: smithy.ShapeTypeString, Ext: &eDestinationTableConfiguration_DestinationDatabaseName})
-var sDestinationTableConfiguration_UniqueKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniqueKeys", ID: &i_ListOfNonEmptyStringsWithoutWhitespace, Members: &m_ListOfNonEmptyStringsWithoutWhitespace, Type: smithy.ShapeTypeList, Ext: &eDestinationTableConfiguration_UniqueKeys})
-var sDestinationTableConfiguration_PartitionSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartitionSpec", ID: &iPartitionSpec, Members: &mPartitionSpec, Type: smithy.ShapeTypeStructure, Ext: &eDestinationTableConfiguration_PartitionSpec})
-var sDestinationTableConfiguration_S3ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eDestinationTableConfiguration_S3ErrorOutputPrefix})
-var s_DestinationTableConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationTableConfigurationList, Members: &m_DestinationTableConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_DestinationTableConfigurationList})
-var s_DestinationTableConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDestinationTableConfiguration, Members: &mDestinationTableConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_DestinationTableConfigurationList_member})
-var sDirectPutSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectPutSourceConfiguration, Members: &mDirectPutSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDirectPutSourceConfiguration})
-var sDirectPutSourceConfiguration_ThroughputHintInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThroughputHintInMBs", ID: &i_ThroughputHintInMBs, Type: smithy.ShapeTypeInteger, Ext: &eDirectPutSourceConfiguration_ThroughputHintInMBs})
-var sDirectPutSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectPutSourceDescription, Members: &mDirectPutSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectPutSourceDescription})
-var sDirectPutSourceDescription_ThroughputHintInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThroughputHintInMBs", ID: &i_ThroughputHintInMBs, Type: smithy.ShapeTypeInteger, Ext: &eDirectPutSourceDescription_ThroughputHintInMBs})
-var sDocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eDocumentIdOptions})
-var sDocumentIdOptions_DefaultDocumentIdFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultDocumentIdFormat", ID: &iDefaultDocumentIdFormat, Members: &mDefaultDocumentIdFormat, Type: smithy.ShapeTypeEnum, Ext: &eDocumentIdOptions_DefaultDocumentIdFormat})
-var sDynamicPartitioningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamicPartitioningConfiguration, Members: &mDynamicPartitioningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDynamicPartitioningConfiguration})
-var sDynamicPartitioningConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRetryOptions, Members: &mRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eDynamicPartitioningConfiguration_RetryOptions})
-var sDynamicPartitioningConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eDynamicPartitioningConfiguration_Enabled})
-var sElasticsearchBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchBufferingHints, Members: &mElasticsearchBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchBufferingHints})
-var sElasticsearchBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_ElasticsearchBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eElasticsearchBufferingHints_IntervalInSeconds})
-var sElasticsearchBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_ElasticsearchBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eElasticsearchBufferingHints_SizeInMBs})
-var s_ElasticsearchBufferingIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_ElasticsearchBufferingIntervalInSeconds})
-var s_ElasticsearchBufferingSizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_ElasticsearchBufferingSizeInMBs})
-var s_ElasticsearchClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &e_ElasticsearchClusterEndpoint})
-var sElasticsearchDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchDestinationConfiguration, Members: &mElasticsearchDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration})
-var sElasticsearchDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationConfiguration_RoleARN})
-var sElasticsearchDestinationConfiguration_DomainARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainARN", ID: &i_ElasticsearchDomainARN, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationConfiguration_DomainARN})
-var sElasticsearchDestinationConfiguration_ClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoint", ID: &i_ElasticsearchClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationConfiguration_ClusterEndpoint})
-var sElasticsearchDestinationConfiguration_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ElasticsearchIndexName, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationConfiguration_IndexName})
-var sElasticsearchDestinationConfiguration_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeName", ID: &i_ElasticsearchTypeName, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationConfiguration_TypeName})
-var sElasticsearchDestinationConfiguration_IndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexRotationPeriod", ID: &iElasticsearchIndexRotationPeriod, Members: &mElasticsearchIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchDestinationConfiguration_IndexRotationPeriod})
-var sElasticsearchDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iElasticsearchBufferingHints, Members: &mElasticsearchBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_BufferingHints})
-var sElasticsearchDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iElasticsearchRetryOptions, Members: &mElasticsearchRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_RetryOptions})
-var sElasticsearchDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iElasticsearchS3BackupMode, Members: &mElasticsearchS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchDestinationConfiguration_S3BackupMode})
-var sElasticsearchDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_S3Configuration})
-var sElasticsearchDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_ProcessingConfiguration})
-var sElasticsearchDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_CloudWatchLoggingOptions})
-var sElasticsearchDestinationConfiguration_VpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_VpcConfiguration})
-var sElasticsearchDestinationConfiguration_DocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIdOptions", ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationConfiguration_DocumentIdOptions})
-var sElasticsearchDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchDestinationDescription, Members: &mElasticsearchDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription})
-var sElasticsearchDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationDescription_RoleARN})
-var sElasticsearchDestinationDescription_DomainARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainARN", ID: &i_ElasticsearchDomainARN, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationDescription_DomainARN})
-var sElasticsearchDestinationDescription_ClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoint", ID: &i_ElasticsearchClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationDescription_ClusterEndpoint})
-var sElasticsearchDestinationDescription_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ElasticsearchIndexName, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationDescription_IndexName})
-var sElasticsearchDestinationDescription_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeName", ID: &i_ElasticsearchTypeName, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationDescription_TypeName})
-var sElasticsearchDestinationDescription_IndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexRotationPeriod", ID: &iElasticsearchIndexRotationPeriod, Members: &mElasticsearchIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchDestinationDescription_IndexRotationPeriod})
-var sElasticsearchDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iElasticsearchBufferingHints, Members: &mElasticsearchBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_BufferingHints})
-var sElasticsearchDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iElasticsearchRetryOptions, Members: &mElasticsearchRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_RetryOptions})
-var sElasticsearchDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iElasticsearchS3BackupMode, Members: &mElasticsearchS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchDestinationDescription_S3BackupMode})
-var sElasticsearchDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_S3DestinationDescription})
-var sElasticsearchDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_ProcessingConfiguration})
-var sElasticsearchDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_CloudWatchLoggingOptions})
-var sElasticsearchDestinationDescription_VpcConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConfigurationDescription", ID: &iVpcConfigurationDescription, Members: &mVpcConfigurationDescription, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_VpcConfigurationDescription})
-var sElasticsearchDestinationDescription_DocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIdOptions", ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationDescription_DocumentIdOptions})
-var sElasticsearchDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchDestinationUpdate, Members: &mElasticsearchDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate})
-var sElasticsearchDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationUpdate_RoleARN})
-var sElasticsearchDestinationUpdate_DomainARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainARN", ID: &i_ElasticsearchDomainARN, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationUpdate_DomainARN})
-var sElasticsearchDestinationUpdate_ClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoint", ID: &i_ElasticsearchClusterEndpoint, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationUpdate_ClusterEndpoint})
-var sElasticsearchDestinationUpdate_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ElasticsearchIndexName, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationUpdate_IndexName})
-var sElasticsearchDestinationUpdate_TypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeName", ID: &i_ElasticsearchTypeName, Type: smithy.ShapeTypeString, Ext: &eElasticsearchDestinationUpdate_TypeName})
-var sElasticsearchDestinationUpdate_IndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexRotationPeriod", ID: &iElasticsearchIndexRotationPeriod, Members: &mElasticsearchIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchDestinationUpdate_IndexRotationPeriod})
-var sElasticsearchDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iElasticsearchBufferingHints, Members: &mElasticsearchBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate_BufferingHints})
-var sElasticsearchDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iElasticsearchRetryOptions, Members: &mElasticsearchRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate_RetryOptions})
-var sElasticsearchDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate_S3Update})
-var sElasticsearchDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate_ProcessingConfiguration})
-var sElasticsearchDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate_CloudWatchLoggingOptions})
-var sElasticsearchDestinationUpdate_DocumentIdOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIdOptions", ID: &iDocumentIdOptions, Members: &mDocumentIdOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchDestinationUpdate_DocumentIdOptions})
-var s_ElasticsearchDomainARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchDomainARN, Type: smithy.ShapeTypeString, Ext: &e_ElasticsearchDomainARN})
-var s_ElasticsearchIndexName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchIndexName, Type: smithy.ShapeTypeString, Ext: &e_ElasticsearchIndexName})
-var sElasticsearchIndexRotationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchIndexRotationPeriod, Members: &mElasticsearchIndexRotationPeriod, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchIndexRotationPeriod})
-var sElasticsearchIndexRotationPeriod_NoRotation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoRotation", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchIndexRotationPeriod_NoRotation})
-var sElasticsearchIndexRotationPeriod_OneHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneHour", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchIndexRotationPeriod_OneHour})
-var sElasticsearchIndexRotationPeriod_OneDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneDay", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchIndexRotationPeriod_OneDay})
-var sElasticsearchIndexRotationPeriod_OneWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneWeek", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchIndexRotationPeriod_OneWeek})
-var sElasticsearchIndexRotationPeriod_OneMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneMonth", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchIndexRotationPeriod_OneMonth})
-var s_ElasticsearchRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_ElasticsearchRetryDurationInSeconds})
-var sElasticsearchRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchRetryOptions, Members: &mElasticsearchRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchRetryOptions})
-var sElasticsearchRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_ElasticsearchRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eElasticsearchRetryOptions_DurationInSeconds})
-var sElasticsearchS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticsearchS3BackupMode, Members: &mElasticsearchS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eElasticsearchS3BackupMode})
-var sElasticsearchS3BackupMode_FailedDocumentsOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedDocumentsOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchS3BackupMode_FailedDocumentsOnly})
-var sElasticsearchS3BackupMode_AllDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllDocuments", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticsearchS3BackupMode_AllDocuments})
-var s_ElasticsearchTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticsearchTypeName, Type: smithy.ShapeTypeString, Ext: &e_ElasticsearchTypeName})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_NoEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoEncryptionConfig", ID: &iNoEncryptionConfig, Members: &mNoEncryptionConfig, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfiguration_NoEncryptionConfig})
-var sEncryptionConfiguration_KMSEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncryptionConfig", ID: &iKMSEncryptionConfig, Members: &mKMSEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration_KMSEncryptionConfig})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &e_ErrorOutputPrefix})
-var sExtendedS3DestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtendedS3DestinationConfiguration, Members: &mExtendedS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration})
-var sExtendedS3DestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationConfiguration_RoleARN})
-var sExtendedS3DestinationConfiguration_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketARN", ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationConfiguration_BucketARN})
-var sExtendedS3DestinationConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationConfiguration_Prefix})
-var sExtendedS3DestinationConfiguration_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationConfiguration_ErrorOutputPrefix})
-var sExtendedS3DestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_BufferingHints})
-var sExtendedS3DestinationConfiguration_CompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompressionFormat", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eExtendedS3DestinationConfiguration_CompressionFormat})
-var sExtendedS3DestinationConfiguration_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_EncryptionConfiguration})
-var sExtendedS3DestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_CloudWatchLoggingOptions})
-var sExtendedS3DestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_ProcessingConfiguration})
-var sExtendedS3DestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iS3BackupMode, Members: &mS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eExtendedS3DestinationConfiguration_S3BackupMode})
-var sExtendedS3DestinationConfiguration_S3BackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupConfiguration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_S3BackupConfiguration})
-var sExtendedS3DestinationConfiguration_DataFormatConversionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataFormatConversionConfiguration", ID: &iDataFormatConversionConfiguration, Members: &mDataFormatConversionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_DataFormatConversionConfiguration})
-var sExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicPartitioningConfiguration", ID: &iDynamicPartitioningConfiguration, Members: &mDynamicPartitioningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration})
-var sExtendedS3DestinationConfiguration_FileExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileExtension", ID: &i_FileExtension, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationConfiguration_FileExtension})
-var sExtendedS3DestinationConfiguration_CustomTimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomTimeZone", ID: &i_CustomTimeZone, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationConfiguration_CustomTimeZone})
-var sExtendedS3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtendedS3DestinationDescription, Members: &mExtendedS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription})
-var sExtendedS3DestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationDescription_RoleARN})
-var sExtendedS3DestinationDescription_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketARN", ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationDescription_BucketARN})
-var sExtendedS3DestinationDescription_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationDescription_Prefix})
-var sExtendedS3DestinationDescription_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationDescription_ErrorOutputPrefix})
-var sExtendedS3DestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_BufferingHints})
-var sExtendedS3DestinationDescription_CompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompressionFormat", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eExtendedS3DestinationDescription_CompressionFormat})
-var sExtendedS3DestinationDescription_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_EncryptionConfiguration})
-var sExtendedS3DestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_CloudWatchLoggingOptions})
-var sExtendedS3DestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_ProcessingConfiguration})
-var sExtendedS3DestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iS3BackupMode, Members: &mS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eExtendedS3DestinationDescription_S3BackupMode})
-var sExtendedS3DestinationDescription_S3BackupDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_S3BackupDescription})
-var sExtendedS3DestinationDescription_DataFormatConversionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataFormatConversionConfiguration", ID: &iDataFormatConversionConfiguration, Members: &mDataFormatConversionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_DataFormatConversionConfiguration})
-var sExtendedS3DestinationDescription_DynamicPartitioningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicPartitioningConfiguration", ID: &iDynamicPartitioningConfiguration, Members: &mDynamicPartitioningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationDescription_DynamicPartitioningConfiguration})
-var sExtendedS3DestinationDescription_FileExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileExtension", ID: &i_FileExtension, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationDescription_FileExtension})
-var sExtendedS3DestinationDescription_CustomTimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomTimeZone", ID: &i_CustomTimeZone, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationDescription_CustomTimeZone})
-var sExtendedS3DestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtendedS3DestinationUpdate, Members: &mExtendedS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate})
-var sExtendedS3DestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationUpdate_RoleARN})
-var sExtendedS3DestinationUpdate_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketARN", ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationUpdate_BucketARN})
-var sExtendedS3DestinationUpdate_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationUpdate_Prefix})
-var sExtendedS3DestinationUpdate_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationUpdate_ErrorOutputPrefix})
-var sExtendedS3DestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_BufferingHints})
-var sExtendedS3DestinationUpdate_CompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompressionFormat", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eExtendedS3DestinationUpdate_CompressionFormat})
-var sExtendedS3DestinationUpdate_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_EncryptionConfiguration})
-var sExtendedS3DestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_CloudWatchLoggingOptions})
-var sExtendedS3DestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_ProcessingConfiguration})
-var sExtendedS3DestinationUpdate_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iS3BackupMode, Members: &mS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eExtendedS3DestinationUpdate_S3BackupMode})
-var sExtendedS3DestinationUpdate_S3BackupUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupUpdate", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_S3BackupUpdate})
-var sExtendedS3DestinationUpdate_DataFormatConversionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataFormatConversionConfiguration", ID: &iDataFormatConversionConfiguration, Members: &mDataFormatConversionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_DataFormatConversionConfiguration})
-var sExtendedS3DestinationUpdate_DynamicPartitioningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicPartitioningConfiguration", ID: &iDynamicPartitioningConfiguration, Members: &mDynamicPartitioningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtendedS3DestinationUpdate_DynamicPartitioningConfiguration})
-var sExtendedS3DestinationUpdate_FileExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileExtension", ID: &i_FileExtension, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationUpdate_FileExtension})
-var sExtendedS3DestinationUpdate_CustomTimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomTimeZone", ID: &i_CustomTimeZone, Type: smithy.ShapeTypeString, Ext: &eExtendedS3DestinationUpdate_CustomTimeZone})
-var sFailureDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureDescription, Members: &mFailureDescription, Type: smithy.ShapeTypeStructure, Ext: &eFailureDescription})
-var sFailureDescription_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDeliveryStreamFailureType, Members: &mDeliveryStreamFailureType, Type: smithy.ShapeTypeEnum, Ext: &eFailureDescription_Type})
-var sFailureDescription_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFailureDescription_Details})
-var s_FileExtension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileExtension, Type: smithy.ShapeTypeString, Ext: &e_FileExtension})
-var s_GlueDataCatalogARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GlueDataCatalogARN, Type: smithy.ShapeTypeString, Ext: &e_GlueDataCatalogARN})
-var s_HECAcknowledgmentTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HECAcknowledgmentTimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_HECAcknowledgmentTimeoutInSeconds})
-var s_HECEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HECEndpoint, Type: smithy.ShapeTypeString, Ext: &e_HECEndpoint})
-var sHECEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHECEndpointType, Members: &mHECEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eHECEndpointType})
-var sHECEndpointType_Raw = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Raw", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHECEndpointType_Raw})
-var sHECEndpointType_Event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Event", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHECEndpointType_Event})
-var s_HECToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HECToken, Type: smithy.ShapeTypeString, Ext: &e_HECToken})
-var sHiveJsonSerDe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHiveJsonSerDe, Members: &mHiveJsonSerDe, Type: smithy.ShapeTypeStructure, Ext: &eHiveJsonSerDe})
-var sHiveJsonSerDe_TimestampFormats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampFormats", ID: &i_ListOfNonEmptyStrings, Members: &m_ListOfNonEmptyStrings, Type: smithy.ShapeTypeList, Ext: &eHiveJsonSerDe_TimestampFormats})
-var s_HttpEndpointAccessKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointAccessKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_HttpEndpointAccessKey})
-var s_HttpEndpointAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointAttributeName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_HttpEndpointAttributeName})
-var s_HttpEndpointAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointAttributeValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_HttpEndpointAttributeValue})
-var sHttpEndpointBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointBufferingHints, Members: &mHttpEndpointBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointBufferingHints})
-var sHttpEndpointBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_HttpEndpointBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eHttpEndpointBufferingHints_SizeInMBs})
-var sHttpEndpointBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_HttpEndpointBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eHttpEndpointBufferingHints_IntervalInSeconds})
-var s_HttpEndpointBufferingIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_HttpEndpointBufferingIntervalInSeconds})
-var s_HttpEndpointBufferingSizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_HttpEndpointBufferingSizeInMBs})
-var sHttpEndpointCommonAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointCommonAttribute, Members: &mHttpEndpointCommonAttribute, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointCommonAttribute})
-var sHttpEndpointCommonAttribute_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_HttpEndpointAttributeName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointCommonAttribute_AttributeName})
-var sHttpEndpointCommonAttribute_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValue", ID: &i_HttpEndpointAttributeValue, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointCommonAttribute_AttributeValue})
-var s_HttpEndpointCommonAttributesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointCommonAttributesList, Members: &m_HttpEndpointCommonAttributesList, Type: smithy.ShapeTypeList, Ext: &e_HttpEndpointCommonAttributesList})
-var s_HttpEndpointCommonAttributesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHttpEndpointCommonAttribute, Members: &mHttpEndpointCommonAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_HttpEndpointCommonAttributesList_member})
-var sHttpEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointConfiguration, Members: &mHttpEndpointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointConfiguration})
-var sHttpEndpointConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_HttpEndpointUrl, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointConfiguration_Url})
-var sHttpEndpointConfiguration_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HttpEndpointName, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointConfiguration_Name})
-var sHttpEndpointConfiguration_AccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKey", ID: &i_HttpEndpointAccessKey, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointConfiguration_AccessKey})
-var sHttpEndpointDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointDescription, Members: &mHttpEndpointDescription, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDescription})
-var sHttpEndpointDescription_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_HttpEndpointUrl, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointDescription_Url})
-var sHttpEndpointDescription_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HttpEndpointName, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointDescription_Name})
-var sHttpEndpointDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointDestinationConfiguration, Members: &mHttpEndpointDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration})
-var sHttpEndpointDestinationConfiguration_EndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointConfiguration", ID: &iHttpEndpointConfiguration, Members: &mHttpEndpointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_EndpointConfiguration})
-var sHttpEndpointDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iHttpEndpointBufferingHints, Members: &mHttpEndpointBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_BufferingHints})
-var sHttpEndpointDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_CloudWatchLoggingOptions})
-var sHttpEndpointDestinationConfiguration_RequestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestConfiguration", ID: &iHttpEndpointRequestConfiguration, Members: &mHttpEndpointRequestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_RequestConfiguration})
-var sHttpEndpointDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_ProcessingConfiguration})
-var sHttpEndpointDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointDestinationConfiguration_RoleARN})
-var sHttpEndpointDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iHttpEndpointRetryOptions, Members: &mHttpEndpointRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_RetryOptions})
-var sHttpEndpointDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iHttpEndpointS3BackupMode, Members: &mHttpEndpointS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eHttpEndpointDestinationConfiguration_S3BackupMode})
-var sHttpEndpointDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_S3Configuration})
-var sHttpEndpointDestinationConfiguration_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationConfiguration_SecretsManagerConfiguration})
-var sHttpEndpointDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointDestinationDescription, Members: &mHttpEndpointDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription})
-var sHttpEndpointDestinationDescription_EndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointConfiguration", ID: &iHttpEndpointDescription, Members: &mHttpEndpointDescription, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_EndpointConfiguration})
-var sHttpEndpointDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iHttpEndpointBufferingHints, Members: &mHttpEndpointBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_BufferingHints})
-var sHttpEndpointDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_CloudWatchLoggingOptions})
-var sHttpEndpointDestinationDescription_RequestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestConfiguration", ID: &iHttpEndpointRequestConfiguration, Members: &mHttpEndpointRequestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_RequestConfiguration})
-var sHttpEndpointDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_ProcessingConfiguration})
-var sHttpEndpointDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointDestinationDescription_RoleARN})
-var sHttpEndpointDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iHttpEndpointRetryOptions, Members: &mHttpEndpointRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_RetryOptions})
-var sHttpEndpointDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iHttpEndpointS3BackupMode, Members: &mHttpEndpointS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eHttpEndpointDestinationDescription_S3BackupMode})
-var sHttpEndpointDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_S3DestinationDescription})
-var sHttpEndpointDestinationDescription_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationDescription_SecretsManagerConfiguration})
-var sHttpEndpointDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointDestinationUpdate, Members: &mHttpEndpointDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate})
-var sHttpEndpointDestinationUpdate_EndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointConfiguration", ID: &iHttpEndpointConfiguration, Members: &mHttpEndpointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_EndpointConfiguration})
-var sHttpEndpointDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iHttpEndpointBufferingHints, Members: &mHttpEndpointBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_BufferingHints})
-var sHttpEndpointDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_CloudWatchLoggingOptions})
-var sHttpEndpointDestinationUpdate_RequestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestConfiguration", ID: &iHttpEndpointRequestConfiguration, Members: &mHttpEndpointRequestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_RequestConfiguration})
-var sHttpEndpointDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_ProcessingConfiguration})
-var sHttpEndpointDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointDestinationUpdate_RoleARN})
-var sHttpEndpointDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iHttpEndpointRetryOptions, Members: &mHttpEndpointRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_RetryOptions})
-var sHttpEndpointDestinationUpdate_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iHttpEndpointS3BackupMode, Members: &mHttpEndpointS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eHttpEndpointDestinationUpdate_S3BackupMode})
-var sHttpEndpointDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_S3Update})
-var sHttpEndpointDestinationUpdate_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointDestinationUpdate_SecretsManagerConfiguration})
-var s_HttpEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointName, Type: smithy.ShapeTypeString, Ext: &e_HttpEndpointName})
-var sHttpEndpointRequestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointRequestConfiguration, Members: &mHttpEndpointRequestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointRequestConfiguration})
-var sHttpEndpointRequestConfiguration_ContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentEncoding", ID: &iContentEncoding, Members: &mContentEncoding, Type: smithy.ShapeTypeEnum, Ext: &eHttpEndpointRequestConfiguration_ContentEncoding})
-var sHttpEndpointRequestConfiguration_CommonAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonAttributes", ID: &i_HttpEndpointCommonAttributesList, Members: &m_HttpEndpointCommonAttributesList, Type: smithy.ShapeTypeList, Ext: &eHttpEndpointRequestConfiguration_CommonAttributes})
-var s_HttpEndpointRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_HttpEndpointRetryDurationInSeconds})
-var sHttpEndpointRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointRetryOptions, Members: &mHttpEndpointRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointRetryOptions})
-var sHttpEndpointRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_HttpEndpointRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eHttpEndpointRetryOptions_DurationInSeconds})
-var sHttpEndpointS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointS3BackupMode, Members: &mHttpEndpointS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eHttpEndpointS3BackupMode})
-var sHttpEndpointS3BackupMode_FailedDataOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedDataOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointS3BackupMode_FailedDataOnly})
-var sHttpEndpointS3BackupMode_AllData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllData", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointS3BackupMode_AllData})
-var s_HttpEndpointUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpEndpointUrl, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_HttpEndpointUrl})
-var sIcebergDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIcebergDestinationConfiguration, Members: &mIcebergDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration})
-var sIcebergDestinationConfiguration_DestinationTableConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationTableConfigurationList", ID: &i_DestinationTableConfigurationList, Members: &m_DestinationTableConfigurationList, Type: smithy.ShapeTypeList, Ext: &eIcebergDestinationConfiguration_DestinationTableConfigurationList})
-var sIcebergDestinationConfiguration_SchemaEvolutionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaEvolutionConfiguration", ID: &iSchemaEvolutionConfiguration, Members: &mSchemaEvolutionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_SchemaEvolutionConfiguration})
-var sIcebergDestinationConfiguration_TableCreationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableCreationConfiguration", ID: &iTableCreationConfiguration, Members: &mTableCreationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_TableCreationConfiguration})
-var sIcebergDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_BufferingHints})
-var sIcebergDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_CloudWatchLoggingOptions})
-var sIcebergDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_ProcessingConfiguration})
-var sIcebergDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iIcebergS3BackupMode, Members: &mIcebergS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eIcebergDestinationConfiguration_S3BackupMode})
-var sIcebergDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRetryOptions, Members: &mRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_RetryOptions})
-var sIcebergDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eIcebergDestinationConfiguration_RoleARN})
-var sIcebergDestinationConfiguration_AppendOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendOnly", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eIcebergDestinationConfiguration_AppendOnly})
-var sIcebergDestinationConfiguration_CatalogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogConfiguration", ID: &iCatalogConfiguration, Members: &mCatalogConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_CatalogConfiguration})
-var sIcebergDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationConfiguration_S3Configuration})
-var sIcebergDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIcebergDestinationDescription, Members: &mIcebergDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription})
-var sIcebergDestinationDescription_DestinationTableConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationTableConfigurationList", ID: &i_DestinationTableConfigurationList, Members: &m_DestinationTableConfigurationList, Type: smithy.ShapeTypeList, Ext: &eIcebergDestinationDescription_DestinationTableConfigurationList})
-var sIcebergDestinationDescription_SchemaEvolutionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaEvolutionConfiguration", ID: &iSchemaEvolutionConfiguration, Members: &mSchemaEvolutionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_SchemaEvolutionConfiguration})
-var sIcebergDestinationDescription_TableCreationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableCreationConfiguration", ID: &iTableCreationConfiguration, Members: &mTableCreationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_TableCreationConfiguration})
-var sIcebergDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_BufferingHints})
-var sIcebergDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_CloudWatchLoggingOptions})
-var sIcebergDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_ProcessingConfiguration})
-var sIcebergDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iIcebergS3BackupMode, Members: &mIcebergS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eIcebergDestinationDescription_S3BackupMode})
-var sIcebergDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRetryOptions, Members: &mRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_RetryOptions})
-var sIcebergDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eIcebergDestinationDescription_RoleARN})
-var sIcebergDestinationDescription_AppendOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendOnly", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eIcebergDestinationDescription_AppendOnly})
-var sIcebergDestinationDescription_CatalogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogConfiguration", ID: &iCatalogConfiguration, Members: &mCatalogConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_CatalogConfiguration})
-var sIcebergDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationDescription_S3DestinationDescription})
-var sIcebergDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIcebergDestinationUpdate, Members: &mIcebergDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate})
-var sIcebergDestinationUpdate_DestinationTableConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationTableConfigurationList", ID: &i_DestinationTableConfigurationList, Members: &m_DestinationTableConfigurationList, Type: smithy.ShapeTypeList, Ext: &eIcebergDestinationUpdate_DestinationTableConfigurationList})
-var sIcebergDestinationUpdate_SchemaEvolutionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaEvolutionConfiguration", ID: &iSchemaEvolutionConfiguration, Members: &mSchemaEvolutionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_SchemaEvolutionConfiguration})
-var sIcebergDestinationUpdate_TableCreationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableCreationConfiguration", ID: &iTableCreationConfiguration, Members: &mTableCreationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_TableCreationConfiguration})
-var sIcebergDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_BufferingHints})
-var sIcebergDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_CloudWatchLoggingOptions})
-var sIcebergDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_ProcessingConfiguration})
-var sIcebergDestinationUpdate_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iIcebergS3BackupMode, Members: &mIcebergS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eIcebergDestinationUpdate_S3BackupMode})
-var sIcebergDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRetryOptions, Members: &mRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_RetryOptions})
-var sIcebergDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eIcebergDestinationUpdate_RoleARN})
-var sIcebergDestinationUpdate_AppendOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendOnly", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eIcebergDestinationUpdate_AppendOnly})
-var sIcebergDestinationUpdate_CatalogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogConfiguration", ID: &iCatalogConfiguration, Members: &mCatalogConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_CatalogConfiguration})
-var sIcebergDestinationUpdate_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIcebergDestinationUpdate_S3Configuration})
-var sIcebergS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIcebergS3BackupMode, Members: &mIcebergS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eIcebergS3BackupMode})
-var sIcebergS3BackupMode_FailedDataOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedDataOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIcebergS3BackupMode_FailedDataOnly})
-var sIcebergS3BackupMode_AllData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllData", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIcebergS3BackupMode_AllData})
-var sInputFormatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputFormatConfiguration, Members: &mInputFormatConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInputFormatConfiguration})
-var sInputFormatConfiguration_Deserializer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deserializer", ID: &iDeserializer, Members: &mDeserializer, Type: smithy.ShapeTypeStructure, Ext: &eInputFormatConfiguration_Deserializer})
-var s_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_IntervalInSeconds})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_message})
-var sInvalidKMSResourceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidKMSResourceException, Members: &mInvalidKMSResourceException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidKMSResourceException})
-var sInvalidKMSResourceException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInvalidKMSResourceException_code})
-var sInvalidKMSResourceException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidKMSResourceException_message})
-var sInvalidSourceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSourceException, Members: &mInvalidSourceException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSourceException})
-var sInvalidSourceException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInvalidSourceException_code})
-var sInvalidSourceException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSourceException_message})
-var sKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyType, Members: &mKeyType, Type: smithy.ShapeTypeEnum, Ext: &eKeyType})
-var sKeyType_AWS_OWNED_CMK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_OWNED_CMK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyType_AWS_OWNED_CMK})
-var sKeyType_CUSTOMER_MANAGED_CMK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_MANAGED_CMK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyType_CUSTOMER_MANAGED_CMK})
-var s_KinesisStreamARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KinesisStreamARN, Type: smithy.ShapeTypeString, Ext: &e_KinesisStreamARN})
-var sKinesisStreamSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKinesisStreamSourceConfiguration, Members: &mKinesisStreamSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eKinesisStreamSourceConfiguration})
-var sKinesisStreamSourceConfiguration_KinesisStreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisStreamARN", ID: &i_KinesisStreamARN, Type: smithy.ShapeTypeString, Ext: &eKinesisStreamSourceConfiguration_KinesisStreamARN})
-var sKinesisStreamSourceConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eKinesisStreamSourceConfiguration_RoleARN})
-var sKinesisStreamSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKinesisStreamSourceDescription, Members: &mKinesisStreamSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eKinesisStreamSourceDescription})
-var sKinesisStreamSourceDescription_KinesisStreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisStreamARN", ID: &i_KinesisStreamARN, Type: smithy.ShapeTypeString, Ext: &eKinesisStreamSourceDescription_KinesisStreamARN})
-var sKinesisStreamSourceDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eKinesisStreamSourceDescription_RoleARN})
-var sKinesisStreamSourceDescription_DeliveryStartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStartTimestamp", ID: &i_DeliveryStartTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eKinesisStreamSourceDescription_DeliveryStartTimestamp})
-var sKMSEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSEncryptionConfig, Members: &mKMSEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eKMSEncryptionConfig})
-var sKMSEncryptionConfig_AWSKMSKeyARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWSKMSKeyARN", ID: &i_AWSKMSKeyARN, Type: smithy.ShapeTypeString, Ext: &eKMSEncryptionConfig_AWSKMSKeyARN})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_ListDeliveryStreamsInputLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListDeliveryStreamsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListDeliveryStreamsInputLimit})
-var s_ListOfNonEmptyStrings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfNonEmptyStrings, Members: &m_ListOfNonEmptyStrings, Type: smithy.ShapeTypeList, Ext: &e_ListOfNonEmptyStrings})
-var s_ListOfNonEmptyStrings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ListOfNonEmptyStrings_member})
-var s_ListOfNonEmptyStringsWithoutWhitespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfNonEmptyStringsWithoutWhitespace, Members: &m_ListOfNonEmptyStringsWithoutWhitespace, Type: smithy.ShapeTypeList, Ext: &e_ListOfNonEmptyStringsWithoutWhitespace})
-var s_ListOfNonEmptyStringsWithoutWhitespace_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &e_ListOfNonEmptyStringsWithoutWhitespace_member})
-var s_ListTagsForDeliveryStreamInputLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListTagsForDeliveryStreamInputLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListTagsForDeliveryStreamInputLimit})
-var s_ListTagsForDeliveryStreamOutputTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListTagsForDeliveryStreamOutputTagList, Members: &m_ListTagsForDeliveryStreamOutputTagList, Type: smithy.ShapeTypeList, Ext: &e_ListTagsForDeliveryStreamOutputTagList})
-var s_ListTagsForDeliveryStreamOutputTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_ListTagsForDeliveryStreamOutputTagList_member})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var s_LogStreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogStreamName, Type: smithy.ShapeTypeString, Ext: &e_LogStreamName})
-var s_MSKClusterARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MSKClusterARN, Type: smithy.ShapeTypeString, Ext: &e_MSKClusterARN})
-var sMSKSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMSKSourceConfiguration, Members: &mMSKSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMSKSourceConfiguration})
-var sMSKSourceConfiguration_MSKClusterARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSKClusterARN", ID: &i_MSKClusterARN, Type: smithy.ShapeTypeString, Ext: &eMSKSourceConfiguration_MSKClusterARN})
-var sMSKSourceConfiguration_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicName", ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &eMSKSourceConfiguration_TopicName})
-var sMSKSourceConfiguration_AuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationConfiguration", ID: &iAuthenticationConfiguration, Members: &mAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMSKSourceConfiguration_AuthenticationConfiguration})
-var sMSKSourceConfiguration_ReadFromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadFromTimestamp", ID: &i_ReadFromTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMSKSourceConfiguration_ReadFromTimestamp})
-var sMSKSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMSKSourceDescription, Members: &mMSKSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eMSKSourceDescription})
-var sMSKSourceDescription_MSKClusterARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSKClusterARN", ID: &i_MSKClusterARN, Type: smithy.ShapeTypeString, Ext: &eMSKSourceDescription_MSKClusterARN})
-var sMSKSourceDescription_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicName", ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &eMSKSourceDescription_TopicName})
-var sMSKSourceDescription_AuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationConfiguration", ID: &iAuthenticationConfiguration, Members: &mAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMSKSourceDescription_AuthenticationConfiguration})
-var sMSKSourceDescription_DeliveryStartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStartTimestamp", ID: &i_DeliveryStartTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMSKSourceDescription_DeliveryStartTimestamp})
-var sMSKSourceDescription_ReadFromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadFromTimestamp", ID: &i_ReadFromTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMSKSourceDescription_ReadFromTimestamp})
-var sNoEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoEncryptionConfig, Members: &mNoEncryptionConfig, Type: smithy.ShapeTypeEnum, Ext: &eNoEncryptionConfig})
-var sNoEncryptionConfig_NoEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoEncryption", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNoEncryptionConfig_NoEncryption})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonEmptyStringWithoutWhitespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyStringWithoutWhitespace})
-var s_NonNegativeIntegerObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeIntegerObject, Type: smithy.ShapeTypeInteger, Ext: &e_NonNegativeIntegerObject})
-var sOpenXJsonSerDe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenXJsonSerDe, Members: &mOpenXJsonSerDe, Type: smithy.ShapeTypeStructure, Ext: &eOpenXJsonSerDe})
-var sOpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConvertDotsInJsonKeysToUnderscores", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eOpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores})
-var sOpenXJsonSerDe_CaseInsensitive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaseInsensitive", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eOpenXJsonSerDe_CaseInsensitive})
-var sOpenXJsonSerDe_ColumnToJsonKeyMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnToJsonKeyMappings", ID: &i_ColumnToJsonKeyMappings, Members: &m_ColumnToJsonKeyMappings, Type: smithy.ShapeTypeMap, Ext: &eOpenXJsonSerDe_ColumnToJsonKeyMappings})
-var sOrcCompression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrcCompression, Members: &mOrcCompression, Type: smithy.ShapeTypeEnum, Ext: &eOrcCompression})
-var sOrcCompression_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrcCompression_NONE})
-var sOrcCompression_ZLIB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZLIB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrcCompression_ZLIB})
-var sOrcCompression_SNAPPY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNAPPY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrcCompression_SNAPPY})
-var sOrcFormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrcFormatVersion, Members: &mOrcFormatVersion, Type: smithy.ShapeTypeEnum, Ext: &eOrcFormatVersion})
-var sOrcFormatVersion_V0_11 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V0_11", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrcFormatVersion_V0_11})
-var sOrcFormatVersion_V0_12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V0_12", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrcFormatVersion_V0_12})
-var s_OrcRowIndexStride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrcRowIndexStride, Type: smithy.ShapeTypeInteger, Ext: &e_OrcRowIndexStride})
-var sOrcSerDe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrcSerDe, Members: &mOrcSerDe, Type: smithy.ShapeTypeStructure, Ext: &eOrcSerDe})
-var sOrcSerDe_StripeSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StripeSizeBytes", ID: &i_OrcStripeSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eOrcSerDe_StripeSizeBytes})
-var sOrcSerDe_BlockSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSizeBytes", ID: &i_BlockSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eOrcSerDe_BlockSizeBytes})
-var sOrcSerDe_RowIndexStride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RowIndexStride", ID: &i_OrcRowIndexStride, Type: smithy.ShapeTypeInteger, Ext: &eOrcSerDe_RowIndexStride})
-var sOrcSerDe_EnablePadding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnablePadding", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eOrcSerDe_EnablePadding})
-var sOrcSerDe_PaddingTolerance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaddingTolerance", ID: &i_Proportion, Type: smithy.ShapeTypeDouble, Ext: &eOrcSerDe_PaddingTolerance})
-var sOrcSerDe_Compression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compression", ID: &iOrcCompression, Members: &mOrcCompression, Type: smithy.ShapeTypeEnum, Ext: &eOrcSerDe_Compression})
-var sOrcSerDe_BloomFilterColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BloomFilterColumns", ID: &i_ListOfNonEmptyStringsWithoutWhitespace, Members: &m_ListOfNonEmptyStringsWithoutWhitespace, Type: smithy.ShapeTypeList, Ext: &eOrcSerDe_BloomFilterColumns})
-var sOrcSerDe_BloomFilterFalsePositiveProbability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BloomFilterFalsePositiveProbability", ID: &i_Proportion, Type: smithy.ShapeTypeDouble, Ext: &eOrcSerDe_BloomFilterFalsePositiveProbability})
-var sOrcSerDe_DictionaryKeyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DictionaryKeyThreshold", ID: &i_Proportion, Type: smithy.ShapeTypeDouble, Ext: &eOrcSerDe_DictionaryKeyThreshold})
-var sOrcSerDe_FormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatVersion", ID: &iOrcFormatVersion, Members: &mOrcFormatVersion, Type: smithy.ShapeTypeEnum, Ext: &eOrcSerDe_FormatVersion})
-var s_OrcStripeSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrcStripeSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &e_OrcStripeSizeBytes})
-var sOutputFormatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormatConfiguration, Members: &mOutputFormatConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormatConfiguration})
-var sOutputFormatConfiguration_Serializer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Serializer", ID: &iSerializer, Members: &mSerializer, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormatConfiguration_Serializer})
-var sParquetCompression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParquetCompression, Members: &mParquetCompression, Type: smithy.ShapeTypeEnum, Ext: &eParquetCompression})
-var sParquetCompression_UNCOMPRESSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNCOMPRESSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParquetCompression_UNCOMPRESSED})
-var sParquetCompression_GZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParquetCompression_GZIP})
-var sParquetCompression_SNAPPY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNAPPY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParquetCompression_SNAPPY})
-var s_ParquetPageSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParquetPageSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &e_ParquetPageSizeBytes})
-var sParquetSerDe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParquetSerDe, Members: &mParquetSerDe, Type: smithy.ShapeTypeStructure, Ext: &eParquetSerDe})
-var sParquetSerDe_BlockSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSizeBytes", ID: &i_BlockSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eParquetSerDe_BlockSizeBytes})
-var sParquetSerDe_PageSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSizeBytes", ID: &i_ParquetPageSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eParquetSerDe_PageSizeBytes})
-var sParquetSerDe_Compression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compression", ID: &iParquetCompression, Members: &mParquetCompression, Type: smithy.ShapeTypeEnum, Ext: &eParquetSerDe_Compression})
-var sParquetSerDe_EnableDictionaryCompression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableDictionaryCompression", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eParquetSerDe_EnableDictionaryCompression})
-var sParquetSerDe_MaxPaddingBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxPaddingBytes", ID: &i_NonNegativeIntegerObject, Type: smithy.ShapeTypeInteger, Ext: &eParquetSerDe_MaxPaddingBytes})
-var sParquetSerDe_WriterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WriterVersion", ID: &iParquetWriterVersion, Members: &mParquetWriterVersion, Type: smithy.ShapeTypeEnum, Ext: &eParquetSerDe_WriterVersion})
-var sParquetWriterVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParquetWriterVersion, Members: &mParquetWriterVersion, Type: smithy.ShapeTypeEnum, Ext: &eParquetWriterVersion})
-var sParquetWriterVersion_V1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParquetWriterVersion_V1})
-var sParquetWriterVersion_V2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParquetWriterVersion_V2})
-var sPartitionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartitionField, Members: &mPartitionField, Type: smithy.ShapeTypeStructure, Ext: &ePartitionField})
-var sPartitionField_SourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceName", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &ePartitionField_SourceName})
-var s_PartitionFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartitionFields, Members: &m_PartitionFields, Type: smithy.ShapeTypeList, Ext: &e_PartitionFields})
-var s_PartitionFields_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPartitionField, Members: &mPartitionField, Type: smithy.ShapeTypeStructure, Ext: &e_PartitionFields_member})
-var sPartitionSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartitionSpec, Members: &mPartitionSpec, Type: smithy.ShapeTypeStructure, Ext: &ePartitionSpec})
-var sPartitionSpec_Identity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identity", ID: &i_PartitionFields, Members: &m_PartitionFields, Type: smithy.ShapeTypeList, Ext: &ePartitionSpec_Identity})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var s_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &e_Prefix})
-var sProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProcessingConfiguration})
-var sProcessingConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eProcessingConfiguration_Enabled})
-var sProcessingConfiguration_Processors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processors", ID: &i_ProcessorList, Members: &m_ProcessorList, Type: smithy.ShapeTypeList, Ext: &eProcessingConfiguration_Processors})
-var sProcessor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessor, Members: &mProcessor, Type: smithy.ShapeTypeStructure, Ext: &eProcessor})
-var sProcessor_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iProcessorType, Members: &mProcessorType, Type: smithy.ShapeTypeEnum, Ext: &eProcessor_Type})
-var sProcessor_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ProcessorParameterList, Members: &m_ProcessorParameterList, Type: smithy.ShapeTypeList, Ext: &eProcessor_Parameters})
-var s_ProcessorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProcessorList, Members: &m_ProcessorList, Type: smithy.ShapeTypeList, Ext: &e_ProcessorList})
-var s_ProcessorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProcessor, Members: &mProcessor, Type: smithy.ShapeTypeStructure, Ext: &e_ProcessorList_member})
-var sProcessorParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessorParameter, Members: &mProcessorParameter, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameter})
-var sProcessorParameter_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterName", ID: &iProcessorParameterName, Members: &mProcessorParameterName, Type: smithy.ShapeTypeEnum, Ext: &eProcessorParameter_ParameterName})
-var sProcessorParameter_ParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterValue", ID: &i_ProcessorParameterValue, Type: smithy.ShapeTypeString, Ext: &eProcessorParameter_ParameterValue})
-var s_ProcessorParameterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProcessorParameterList, Members: &m_ProcessorParameterList, Type: smithy.ShapeTypeList, Ext: &e_ProcessorParameterList})
-var s_ProcessorParameterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProcessorParameter, Members: &mProcessorParameter, Type: smithy.ShapeTypeStructure, Ext: &e_ProcessorParameterList_member})
-var sProcessorParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessorParameterName, Members: &mProcessorParameterName, Type: smithy.ShapeTypeEnum, Ext: &eProcessorParameterName})
-var sProcessorParameterName_LAMBDA_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_LAMBDA_ARN})
-var sProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_NUMBER_OF_RETRIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES})
-var sProcessorParameterName_METADATA_EXTRACTION_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METADATA_EXTRACTION_QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_METADATA_EXTRACTION_QUERY})
-var sProcessorParameterName_JSON_PARSING_ENGINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON_PARSING_ENGINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_JSON_PARSING_ENGINE})
-var sProcessorParameterName_ROLE_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLE_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_ROLE_ARN})
-var sProcessorParameterName_BUFFER_SIZE_IN_MB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUFFER_SIZE_IN_MB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_BUFFER_SIZE_IN_MB})
-var sProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUFFER_INTERVAL_IN_SECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS})
-var sProcessorParameterName_SUB_RECORD_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUB_RECORD_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_SUB_RECORD_TYPE})
-var sProcessorParameterName_Delimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Delimiter", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_Delimiter})
-var sProcessorParameterName_COMPRESSION_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPRESSION_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_COMPRESSION_FORMAT})
-var sProcessorParameterName_DATA_MESSAGE_EXTRACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_MESSAGE_EXTRACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorParameterName_DATA_MESSAGE_EXTRACTION})
-var s_ProcessorParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProcessorParameterValue, Type: smithy.ShapeTypeString, Ext: &e_ProcessorParameterValue})
-var sProcessorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessorType, Members: &mProcessorType, Type: smithy.ShapeTypeEnum, Ext: &eProcessorType})
-var sProcessorType_RecordDeAggregation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordDeAggregation", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorType_RecordDeAggregation})
-var sProcessorType_Decompression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Decompression", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorType_Decompression})
-var sProcessorType_CloudWatchLogProcessing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogProcessing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorType_CloudWatchLogProcessing})
-var sProcessorType_Lambda = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Lambda", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorType_Lambda})
-var sProcessorType_MetadataExtraction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetadataExtraction", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorType_MetadataExtraction})
-var sProcessorType_AppendDelimiterToRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendDelimiterToRecord", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessorType_AppendDelimiterToRecord})
-var s_Proportion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Proportion, Type: smithy.ShapeTypeDouble, Ext: &e_Proportion})
-var s_PutRecordBatchRequestEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PutRecordBatchRequestEntryList, Members: &m_PutRecordBatchRequestEntryList, Type: smithy.ShapeTypeList, Ext: &e_PutRecordBatchRequestEntryList})
-var s_PutRecordBatchRequestEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &e_PutRecordBatchRequestEntryList_member})
-var sPutRecordBatchResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecordBatchResponseEntry, Members: &mPutRecordBatchResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &ePutRecordBatchResponseEntry})
-var sPutRecordBatchResponseEntry_RecordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordId", ID: &i_PutResponseRecordId, Type: smithy.ShapeTypeString, Ext: &ePutRecordBatchResponseEntry_RecordId})
-var sPutRecordBatchResponseEntry_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &ePutRecordBatchResponseEntry_ErrorCode})
-var sPutRecordBatchResponseEntry_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &ePutRecordBatchResponseEntry_ErrorMessage})
-var s_PutRecordBatchResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PutRecordBatchResponseEntryList, Members: &m_PutRecordBatchResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_PutRecordBatchResponseEntryList})
-var s_PutRecordBatchResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPutRecordBatchResponseEntry, Members: &mPutRecordBatchResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_PutRecordBatchResponseEntryList_member})
-var s_PutResponseRecordId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PutResponseRecordId, Type: smithy.ShapeTypeString, Ext: &e_PutResponseRecordId})
-var s_ReadFromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReadFromTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_ReadFromTimestamp})
-var sRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &eRecord})
-var sRecord_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &i_Data, Type: smithy.ShapeTypeBlob, Ext: &eRecord_Data})
-var sRedshiftDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDestinationConfiguration, Members: &mRedshiftDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration})
-var sRedshiftDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationConfiguration_RoleARN})
-var sRedshiftDestinationConfiguration_ClusterJDBCURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterJDBCURL", ID: &i_ClusterJDBCURL, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationConfiguration_ClusterJDBCURL})
-var sRedshiftDestinationConfiguration_CopyCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyCommand", ID: &iCopyCommand, Members: &mCopyCommand, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_CopyCommand})
-var sRedshiftDestinationConfiguration_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationConfiguration_Username})
-var sRedshiftDestinationConfiguration_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationConfiguration_Password})
-var sRedshiftDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRedshiftRetryOptions, Members: &mRedshiftRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_RetryOptions})
-var sRedshiftDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_S3Configuration})
-var sRedshiftDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_ProcessingConfiguration})
-var sRedshiftDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iRedshiftS3BackupMode, Members: &mRedshiftS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eRedshiftDestinationConfiguration_S3BackupMode})
-var sRedshiftDestinationConfiguration_S3BackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupConfiguration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_S3BackupConfiguration})
-var sRedshiftDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_CloudWatchLoggingOptions})
-var sRedshiftDestinationConfiguration_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationConfiguration_SecretsManagerConfiguration})
-var sRedshiftDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDestinationDescription, Members: &mRedshiftDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription})
-var sRedshiftDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationDescription_RoleARN})
-var sRedshiftDestinationDescription_ClusterJDBCURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterJDBCURL", ID: &i_ClusterJDBCURL, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationDescription_ClusterJDBCURL})
-var sRedshiftDestinationDescription_CopyCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyCommand", ID: &iCopyCommand, Members: &mCopyCommand, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_CopyCommand})
-var sRedshiftDestinationDescription_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationDescription_Username})
-var sRedshiftDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRedshiftRetryOptions, Members: &mRedshiftRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_RetryOptions})
-var sRedshiftDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_S3DestinationDescription})
-var sRedshiftDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_ProcessingConfiguration})
-var sRedshiftDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iRedshiftS3BackupMode, Members: &mRedshiftS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eRedshiftDestinationDescription_S3BackupMode})
-var sRedshiftDestinationDescription_S3BackupDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_S3BackupDescription})
-var sRedshiftDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_CloudWatchLoggingOptions})
-var sRedshiftDestinationDescription_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationDescription_SecretsManagerConfiguration})
-var sRedshiftDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDestinationUpdate, Members: &mRedshiftDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate})
-var sRedshiftDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationUpdate_RoleARN})
-var sRedshiftDestinationUpdate_ClusterJDBCURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterJDBCURL", ID: &i_ClusterJDBCURL, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationUpdate_ClusterJDBCURL})
-var sRedshiftDestinationUpdate_CopyCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyCommand", ID: &iCopyCommand, Members: &mCopyCommand, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_CopyCommand})
-var sRedshiftDestinationUpdate_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationUpdate_Username})
-var sRedshiftDestinationUpdate_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRedshiftDestinationUpdate_Password})
-var sRedshiftDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iRedshiftRetryOptions, Members: &mRedshiftRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_RetryOptions})
-var sRedshiftDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_S3Update})
-var sRedshiftDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_ProcessingConfiguration})
-var sRedshiftDestinationUpdate_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iRedshiftS3BackupMode, Members: &mRedshiftS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eRedshiftDestinationUpdate_S3BackupMode})
-var sRedshiftDestinationUpdate_S3BackupUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupUpdate", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_S3BackupUpdate})
-var sRedshiftDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_CloudWatchLoggingOptions})
-var sRedshiftDestinationUpdate_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDestinationUpdate_SecretsManagerConfiguration})
-var s_RedshiftRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RedshiftRetryDurationInSeconds})
-var sRedshiftRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftRetryOptions, Members: &mRedshiftRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftRetryOptions})
-var sRedshiftRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_RedshiftRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eRedshiftRetryOptions_DurationInSeconds})
-var sRedshiftS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftS3BackupMode, Members: &mRedshiftS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eRedshiftS3BackupMode})
-var sRedshiftS3BackupMode_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftS3BackupMode_Disabled})
-var sRedshiftS3BackupMode_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftS3BackupMode_Enabled})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceInUseException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryDurationInSeconds})
-var sRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryOptions, Members: &mRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eRetryOptions})
-var sRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_RetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eRetryOptions_DurationInSeconds})
-var s_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &e_RoleARN})
-var sS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BackupMode, Members: &mS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eS3BackupMode})
-var sS3BackupMode_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3BackupMode_Disabled})
-var sS3BackupMode_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3BackupMode_Enabled})
-var sS3DestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfiguration})
-var sS3DestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfiguration_RoleARN})
-var sS3DestinationConfiguration_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketARN", ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfiguration_BucketARN})
-var sS3DestinationConfiguration_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfiguration_Prefix})
-var sS3DestinationConfiguration_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfiguration_ErrorOutputPrefix})
-var sS3DestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfiguration_BufferingHints})
-var sS3DestinationConfiguration_CompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompressionFormat", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eS3DestinationConfiguration_CompressionFormat})
-var sS3DestinationConfiguration_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfiguration_EncryptionConfiguration})
-var sS3DestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfiguration_CloudWatchLoggingOptions})
-var sS3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationDescription})
-var sS3DestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eS3DestinationDescription_RoleARN})
-var sS3DestinationDescription_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketARN", ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &eS3DestinationDescription_BucketARN})
-var sS3DestinationDescription_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eS3DestinationDescription_Prefix})
-var sS3DestinationDescription_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eS3DestinationDescription_ErrorOutputPrefix})
-var sS3DestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationDescription_BufferingHints})
-var sS3DestinationDescription_CompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompressionFormat", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eS3DestinationDescription_CompressionFormat})
-var sS3DestinationDescription_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationDescription_EncryptionConfiguration})
-var sS3DestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationDescription_CloudWatchLoggingOptions})
-var sS3DestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationUpdate})
-var sS3DestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eS3DestinationUpdate_RoleARN})
-var sS3DestinationUpdate_BucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketARN", ID: &i_BucketARN, Type: smithy.ShapeTypeString, Ext: &eS3DestinationUpdate_BucketARN})
-var sS3DestinationUpdate_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eS3DestinationUpdate_Prefix})
-var sS3DestinationUpdate_ErrorOutputPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorOutputPrefix", ID: &i_ErrorOutputPrefix, Type: smithy.ShapeTypeString, Ext: &eS3DestinationUpdate_ErrorOutputPrefix})
-var sS3DestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iBufferingHints, Members: &mBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationUpdate_BufferingHints})
-var sS3DestinationUpdate_CompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompressionFormat", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eS3DestinationUpdate_CompressionFormat})
-var sS3DestinationUpdate_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationUpdate_EncryptionConfiguration})
-var sS3DestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationUpdate_CloudWatchLoggingOptions})
-var sSchemaConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaConfiguration, Members: &mSchemaConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSchemaConfiguration})
-var sSchemaConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eSchemaConfiguration_RoleARN})
-var sSchemaConfiguration_CatalogId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogId", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eSchemaConfiguration_CatalogId})
-var sSchemaConfiguration_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eSchemaConfiguration_DatabaseName})
-var sSchemaConfiguration_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eSchemaConfiguration_TableName})
-var sSchemaConfiguration_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eSchemaConfiguration_Region})
-var sSchemaConfiguration_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eSchemaConfiguration_VersionId})
-var sSchemaEvolutionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaEvolutionConfiguration, Members: &mSchemaEvolutionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSchemaEvolutionConfiguration})
-var sSchemaEvolutionConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eSchemaEvolutionConfiguration_Enabled})
-var s_SecretARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretARN, Type: smithy.ShapeTypeString, Ext: &e_SecretARN})
-var sSecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSecretsManagerConfiguration})
-var sSecretsManagerConfiguration_SecretARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretARN", ID: &i_SecretARN, Type: smithy.ShapeTypeString, Ext: &eSecretsManagerConfiguration_SecretARN})
-var sSecretsManagerConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eSecretsManagerConfiguration_RoleARN})
-var sSecretsManagerConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eSecretsManagerConfiguration_Enabled})
-var s_SecurityGroupIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIdList})
-var s_SecurityGroupIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIdList_member})
-var sSerializer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSerializer, Members: &mSerializer, Type: smithy.ShapeTypeStructure, Ext: &eSerializer})
-var sSerializer_ParquetSerDe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParquetSerDe", ID: &iParquetSerDe, Members: &mParquetSerDe, Type: smithy.ShapeTypeStructure, Ext: &eSerializer_ParquetSerDe})
-var sSerializer_OrcSerDe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrcSerDe", ID: &iOrcSerDe, Members: &mOrcSerDe, Type: smithy.ShapeTypeStructure, Ext: &eSerializer_OrcSerDe})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var s_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_SizeInMBs})
-var sSnapshotRequestedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotRequestedBy, Members: &mSnapshotRequestedBy, Type: smithy.ShapeTypeEnum, Ext: &eSnapshotRequestedBy})
-var sSnapshotRequestedBy_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotRequestedBy_USER})
-var sSnapshotRequestedBy_FIREHOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIREHOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotRequestedBy_FIREHOSE})
-var sSnapshotStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotStatus, Members: &mSnapshotStatus, Type: smithy.ShapeTypeEnum, Ext: &eSnapshotStatus})
-var sSnapshotStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotStatus_IN_PROGRESS})
-var sSnapshotStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotStatus_COMPLETE})
-var sSnapshotStatus_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotStatus_SUSPENDED})
-var s_SnowflakeAccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeAccountUrl, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeAccountUrl})
-var sSnowflakeBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeBufferingHints, Members: &mSnowflakeBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeBufferingHints})
-var sSnowflakeBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_SnowflakeBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eSnowflakeBufferingHints_SizeInMBs})
-var sSnowflakeBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_SnowflakeBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSnowflakeBufferingHints_IntervalInSeconds})
-var s_SnowflakeBufferingIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SnowflakeBufferingIntervalInSeconds})
-var s_SnowflakeBufferingSizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_SnowflakeBufferingSizeInMBs})
-var s_SnowflakeContentColumnName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeContentColumnName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeContentColumnName})
-var s_SnowflakeDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeDatabase, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeDatabase})
-var sSnowflakeDataLoadingOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeDataLoadingOption, Members: &mSnowflakeDataLoadingOption, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDataLoadingOption})
-var sSnowflakeDataLoadingOption_JSON_MAPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON_MAPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDataLoadingOption_JSON_MAPPING})
-var sSnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIANT_CONTENT_MAPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING})
-var sSnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIANT_CONTENT_AND_METADATA_MAPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING})
-var sSnowflakeDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeDestinationConfiguration, Members: &mSnowflakeDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration})
-var sSnowflakeDestinationConfiguration_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &i_SnowflakeAccountUrl, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_AccountUrl})
-var sSnowflakeDestinationConfiguration_PrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKey", ID: &i_SnowflakePrivateKey, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_PrivateKey})
-var sSnowflakeDestinationConfiguration_KeyPassphrase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPassphrase", ID: &i_SnowflakeKeyPassphrase, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_KeyPassphrase})
-var sSnowflakeDestinationConfiguration_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SnowflakeUser, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_User})
-var sSnowflakeDestinationConfiguration_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_SnowflakeDatabase, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_Database})
-var sSnowflakeDestinationConfiguration_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_SnowflakeSchema, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_Schema})
-var sSnowflakeDestinationConfiguration_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i_SnowflakeTable, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_Table})
-var sSnowflakeDestinationConfiguration_SnowflakeRoleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeRoleConfiguration", ID: &iSnowflakeRoleConfiguration, Members: &mSnowflakeRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_SnowflakeRoleConfiguration})
-var sSnowflakeDestinationConfiguration_DataLoadingOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLoadingOption", ID: &iSnowflakeDataLoadingOption, Members: &mSnowflakeDataLoadingOption, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDestinationConfiguration_DataLoadingOption})
-var sSnowflakeDestinationConfiguration_MetaDataColumnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaDataColumnName", ID: &i_SnowflakeMetaDataColumnName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_MetaDataColumnName})
-var sSnowflakeDestinationConfiguration_ContentColumnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentColumnName", ID: &i_SnowflakeContentColumnName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_ContentColumnName})
-var sSnowflakeDestinationConfiguration_SnowflakeVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeVpcConfiguration", ID: &iSnowflakeVpcConfiguration, Members: &mSnowflakeVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_SnowflakeVpcConfiguration})
-var sSnowflakeDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_CloudWatchLoggingOptions})
-var sSnowflakeDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_ProcessingConfiguration})
-var sSnowflakeDestinationConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationConfiguration_RoleARN})
-var sSnowflakeDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iSnowflakeRetryOptions, Members: &mSnowflakeRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_RetryOptions})
-var sSnowflakeDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iSnowflakeS3BackupMode, Members: &mSnowflakeS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDestinationConfiguration_S3BackupMode})
-var sSnowflakeDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_S3Configuration})
-var sSnowflakeDestinationConfiguration_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_SecretsManagerConfiguration})
-var sSnowflakeDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iSnowflakeBufferingHints, Members: &mSnowflakeBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationConfiguration_BufferingHints})
-var sSnowflakeDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeDestinationDescription, Members: &mSnowflakeDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription})
-var sSnowflakeDestinationDescription_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &i_SnowflakeAccountUrl, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_AccountUrl})
-var sSnowflakeDestinationDescription_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SnowflakeUser, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_User})
-var sSnowflakeDestinationDescription_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_SnowflakeDatabase, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_Database})
-var sSnowflakeDestinationDescription_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_SnowflakeSchema, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_Schema})
-var sSnowflakeDestinationDescription_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i_SnowflakeTable, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_Table})
-var sSnowflakeDestinationDescription_SnowflakeRoleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeRoleConfiguration", ID: &iSnowflakeRoleConfiguration, Members: &mSnowflakeRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_SnowflakeRoleConfiguration})
-var sSnowflakeDestinationDescription_DataLoadingOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLoadingOption", ID: &iSnowflakeDataLoadingOption, Members: &mSnowflakeDataLoadingOption, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDestinationDescription_DataLoadingOption})
-var sSnowflakeDestinationDescription_MetaDataColumnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaDataColumnName", ID: &i_SnowflakeMetaDataColumnName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_MetaDataColumnName})
-var sSnowflakeDestinationDescription_ContentColumnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentColumnName", ID: &i_SnowflakeContentColumnName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_ContentColumnName})
-var sSnowflakeDestinationDescription_SnowflakeVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeVpcConfiguration", ID: &iSnowflakeVpcConfiguration, Members: &mSnowflakeVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_SnowflakeVpcConfiguration})
-var sSnowflakeDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_CloudWatchLoggingOptions})
-var sSnowflakeDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_ProcessingConfiguration})
-var sSnowflakeDestinationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationDescription_RoleARN})
-var sSnowflakeDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iSnowflakeRetryOptions, Members: &mSnowflakeRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_RetryOptions})
-var sSnowflakeDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iSnowflakeS3BackupMode, Members: &mSnowflakeS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDestinationDescription_S3BackupMode})
-var sSnowflakeDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_S3DestinationDescription})
-var sSnowflakeDestinationDescription_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_SecretsManagerConfiguration})
-var sSnowflakeDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iSnowflakeBufferingHints, Members: &mSnowflakeBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationDescription_BufferingHints})
-var sSnowflakeDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeDestinationUpdate, Members: &mSnowflakeDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate})
-var sSnowflakeDestinationUpdate_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &i_SnowflakeAccountUrl, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_AccountUrl})
-var sSnowflakeDestinationUpdate_PrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKey", ID: &i_SnowflakePrivateKey, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_PrivateKey})
-var sSnowflakeDestinationUpdate_KeyPassphrase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPassphrase", ID: &i_SnowflakeKeyPassphrase, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_KeyPassphrase})
-var sSnowflakeDestinationUpdate_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &i_SnowflakeUser, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_User})
-var sSnowflakeDestinationUpdate_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_SnowflakeDatabase, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_Database})
-var sSnowflakeDestinationUpdate_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_SnowflakeSchema, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_Schema})
-var sSnowflakeDestinationUpdate_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i_SnowflakeTable, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_Table})
-var sSnowflakeDestinationUpdate_SnowflakeRoleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeRoleConfiguration", ID: &iSnowflakeRoleConfiguration, Members: &mSnowflakeRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_SnowflakeRoleConfiguration})
-var sSnowflakeDestinationUpdate_DataLoadingOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLoadingOption", ID: &iSnowflakeDataLoadingOption, Members: &mSnowflakeDataLoadingOption, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDestinationUpdate_DataLoadingOption})
-var sSnowflakeDestinationUpdate_MetaDataColumnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaDataColumnName", ID: &i_SnowflakeMetaDataColumnName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_MetaDataColumnName})
-var sSnowflakeDestinationUpdate_ContentColumnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentColumnName", ID: &i_SnowflakeContentColumnName, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_ContentColumnName})
-var sSnowflakeDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_CloudWatchLoggingOptions})
-var sSnowflakeDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_ProcessingConfiguration})
-var sSnowflakeDestinationUpdate_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eSnowflakeDestinationUpdate_RoleARN})
-var sSnowflakeDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iSnowflakeRetryOptions, Members: &mSnowflakeRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_RetryOptions})
-var sSnowflakeDestinationUpdate_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iSnowflakeS3BackupMode, Members: &mSnowflakeS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeDestinationUpdate_S3BackupMode})
-var sSnowflakeDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_S3Update})
-var sSnowflakeDestinationUpdate_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_SecretsManagerConfiguration})
-var sSnowflakeDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iSnowflakeBufferingHints, Members: &mSnowflakeBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeDestinationUpdate_BufferingHints})
-var s_SnowflakeKeyPassphrase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeKeyPassphrase, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeKeyPassphrase})
-var s_SnowflakeMetaDataColumnName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeMetaDataColumnName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeMetaDataColumnName})
-var s_SnowflakePrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakePrivateKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakePrivateKey})
-var s_SnowflakePrivateLinkVpceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakePrivateLinkVpceId, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakePrivateLinkVpceId})
-var s_SnowflakeRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SnowflakeRetryDurationInSeconds})
-var sSnowflakeRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeRetryOptions, Members: &mSnowflakeRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeRetryOptions})
-var sSnowflakeRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_SnowflakeRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSnowflakeRetryOptions_DurationInSeconds})
-var s_SnowflakeRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeRole, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeRole})
-var sSnowflakeRoleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeRoleConfiguration, Members: &mSnowflakeRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeRoleConfiguration})
-var sSnowflakeRoleConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eSnowflakeRoleConfiguration_Enabled})
-var sSnowflakeRoleConfiguration_SnowflakeRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeRole", ID: &i_SnowflakeRole, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeRoleConfiguration_SnowflakeRole})
-var sSnowflakeS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeS3BackupMode, Members: &mSnowflakeS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSnowflakeS3BackupMode})
-var sSnowflakeS3BackupMode_FailedDataOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedDataOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeS3BackupMode_FailedDataOnly})
-var sSnowflakeS3BackupMode_AllData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllData", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeS3BackupMode_AllData})
-var s_SnowflakeSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeSchema, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeSchema})
-var s_SnowflakeTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeTable, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeTable})
-var s_SnowflakeUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnowflakeUser, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SnowflakeUser})
-var sSnowflakeVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnowflakeVpcConfiguration, Members: &mSnowflakeVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSnowflakeVpcConfiguration})
-var sSnowflakeVpcConfiguration_PrivateLinkVpceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateLinkVpceId", ID: &i_SnowflakePrivateLinkVpceId, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSnowflakeVpcConfiguration_PrivateLinkVpceId})
-var sSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceDescription, Members: &mSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eSourceDescription})
-var sSourceDescription_DirectPutSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectPutSourceDescription", ID: &iDirectPutSourceDescription, Members: &mDirectPutSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eSourceDescription_DirectPutSourceDescription})
-var sSourceDescription_KinesisStreamSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisStreamSourceDescription", ID: &iKinesisStreamSourceDescription, Members: &mKinesisStreamSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eSourceDescription_KinesisStreamSourceDescription})
-var sSourceDescription_MSKSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSKSourceDescription", ID: &iMSKSourceDescription, Members: &mMSKSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eSourceDescription_MSKSourceDescription})
-var sSourceDescription_DatabaseSourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseSourceDescription", ID: &iDatabaseSourceDescription, Members: &mDatabaseSourceDescription, Type: smithy.ShapeTypeStructure, Ext: &eSourceDescription_DatabaseSourceDescription})
-var sSplunkBufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplunkBufferingHints, Members: &mSplunkBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSplunkBufferingHints})
-var sSplunkBufferingHints_IntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalInSeconds", ID: &i_SplunkBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSplunkBufferingHints_IntervalInSeconds})
-var sSplunkBufferingHints_SizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInMBs", ID: &i_SplunkBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &eSplunkBufferingHints_SizeInMBs})
-var s_SplunkBufferingIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SplunkBufferingIntervalInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SplunkBufferingIntervalInSeconds})
-var s_SplunkBufferingSizeInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SplunkBufferingSizeInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_SplunkBufferingSizeInMBs})
-var sSplunkDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplunkDestinationConfiguration, Members: &mSplunkDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration})
-var sSplunkDestinationConfiguration_HECEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECEndpoint", ID: &i_HECEndpoint, Type: smithy.ShapeTypeString, Ext: &eSplunkDestinationConfiguration_HECEndpoint})
-var sSplunkDestinationConfiguration_HECEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECEndpointType", ID: &iHECEndpointType, Members: &mHECEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eSplunkDestinationConfiguration_HECEndpointType})
-var sSplunkDestinationConfiguration_HECToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECToken", ID: &i_HECToken, Type: smithy.ShapeTypeString, Ext: &eSplunkDestinationConfiguration_HECToken})
-var sSplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECAcknowledgmentTimeoutInSeconds", ID: &i_HECAcknowledgmentTimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds})
-var sSplunkDestinationConfiguration_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iSplunkRetryOptions, Members: &mSplunkRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration_RetryOptions})
-var sSplunkDestinationConfiguration_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iSplunkS3BackupMode, Members: &mSplunkS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSplunkDestinationConfiguration_S3BackupMode})
-var sSplunkDestinationConfiguration_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration_S3Configuration})
-var sSplunkDestinationConfiguration_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration_ProcessingConfiguration})
-var sSplunkDestinationConfiguration_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration_CloudWatchLoggingOptions})
-var sSplunkDestinationConfiguration_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iSplunkBufferingHints, Members: &mSplunkBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration_BufferingHints})
-var sSplunkDestinationConfiguration_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationConfiguration_SecretsManagerConfiguration})
-var sSplunkDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplunkDestinationDescription, Members: &mSplunkDestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription})
-var sSplunkDestinationDescription_HECEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECEndpoint", ID: &i_HECEndpoint, Type: smithy.ShapeTypeString, Ext: &eSplunkDestinationDescription_HECEndpoint})
-var sSplunkDestinationDescription_HECEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECEndpointType", ID: &iHECEndpointType, Members: &mHECEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eSplunkDestinationDescription_HECEndpointType})
-var sSplunkDestinationDescription_HECToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECToken", ID: &i_HECToken, Type: smithy.ShapeTypeString, Ext: &eSplunkDestinationDescription_HECToken})
-var sSplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECAcknowledgmentTimeoutInSeconds", ID: &i_HECAcknowledgmentTimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds})
-var sSplunkDestinationDescription_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iSplunkRetryOptions, Members: &mSplunkRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription_RetryOptions})
-var sSplunkDestinationDescription_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iSplunkS3BackupMode, Members: &mSplunkS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSplunkDestinationDescription_S3BackupMode})
-var sSplunkDestinationDescription_S3DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationDescription", ID: &iS3DestinationDescription, Members: &mS3DestinationDescription, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription_S3DestinationDescription})
-var sSplunkDestinationDescription_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription_ProcessingConfiguration})
-var sSplunkDestinationDescription_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription_CloudWatchLoggingOptions})
-var sSplunkDestinationDescription_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iSplunkBufferingHints, Members: &mSplunkBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription_BufferingHints})
-var sSplunkDestinationDescription_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationDescription_SecretsManagerConfiguration})
-var sSplunkDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplunkDestinationUpdate, Members: &mSplunkDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate})
-var sSplunkDestinationUpdate_HECEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECEndpoint", ID: &i_HECEndpoint, Type: smithy.ShapeTypeString, Ext: &eSplunkDestinationUpdate_HECEndpoint})
-var sSplunkDestinationUpdate_HECEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECEndpointType", ID: &iHECEndpointType, Members: &mHECEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eSplunkDestinationUpdate_HECEndpointType})
-var sSplunkDestinationUpdate_HECToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECToken", ID: &i_HECToken, Type: smithy.ShapeTypeString, Ext: &eSplunkDestinationUpdate_HECToken})
-var sSplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HECAcknowledgmentTimeoutInSeconds", ID: &i_HECAcknowledgmentTimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds})
-var sSplunkDestinationUpdate_RetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryOptions", ID: &iSplunkRetryOptions, Members: &mSplunkRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate_RetryOptions})
-var sSplunkDestinationUpdate_S3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BackupMode", ID: &iSplunkS3BackupMode, Members: &mSplunkS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSplunkDestinationUpdate_S3BackupMode})
-var sSplunkDestinationUpdate_S3Update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Update", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate_S3Update})
-var sSplunkDestinationUpdate_ProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate_ProcessingConfiguration})
-var sSplunkDestinationUpdate_CloudWatchLoggingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingOptions", ID: &iCloudWatchLoggingOptions, Members: &mCloudWatchLoggingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate_CloudWatchLoggingOptions})
-var sSplunkDestinationUpdate_BufferingHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BufferingHints", ID: &iSplunkBufferingHints, Members: &mSplunkBufferingHints, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate_BufferingHints})
-var sSplunkDestinationUpdate_SecretsManagerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManagerConfiguration", ID: &iSecretsManagerConfiguration, Members: &mSecretsManagerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplunkDestinationUpdate_SecretsManagerConfiguration})
-var s_SplunkRetryDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SplunkRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SplunkRetryDurationInSeconds})
-var sSplunkRetryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplunkRetryOptions, Members: &mSplunkRetryOptions, Type: smithy.ShapeTypeStructure, Ext: &eSplunkRetryOptions})
-var sSplunkRetryOptions_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_SplunkRetryDurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSplunkRetryOptions_DurationInSeconds})
-var sSplunkS3BackupMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplunkS3BackupMode, Members: &mSplunkS3BackupMode, Type: smithy.ShapeTypeEnum, Ext: &eSplunkS3BackupMode})
-var sSplunkS3BackupMode_FailedEventsOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedEventsOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSplunkS3BackupMode_FailedEventsOnly})
-var sSplunkS3BackupMode_AllEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllEvents", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSplunkS3BackupMode_AllEvents})
-var sSSLMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSLMode, Members: &mSSLMode, Type: smithy.ShapeTypeEnum, Ext: &eSSLMode})
-var sSSLMode_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSLMode_Disabled})
-var sSSLMode_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSLMode_Enabled})
-var s_StringWithLettersDigitsUnderscoresDots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringWithLettersDigitsUnderscoresDots, Type: smithy.ShapeTypeString, Ext: &e_StringWithLettersDigitsUnderscoresDots})
-var s_SubnetIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &e_SubnetIdList})
-var s_SubnetIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &e_SubnetIdList_member})
-var sTableCreationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableCreationConfiguration, Members: &mTableCreationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTableCreationConfiguration})
-var sTableCreationConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eTableCreationConfiguration_Enabled})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagDeliveryStreamInputTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagDeliveryStreamInputTagList, Members: &m_TagDeliveryStreamInputTagList, Type: smithy.ShapeTypeList, Ext: &e_TagDeliveryStreamInputTagList})
-var s_TagDeliveryStreamInputTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagDeliveryStreamInputTagList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_ThroughputHintInMBs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThroughputHintInMBs, Type: smithy.ShapeTypeInteger, Ext: &e_ThroughputHintInMBs})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &e_TopicName})
-var s_Username = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Username, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_Username})
-var sVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVpcConfiguration})
-var sVpcConfiguration_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eVpcConfiguration_SubnetIds})
-var sVpcConfiguration_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eVpcConfiguration_RoleARN})
-var sVpcConfiguration_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eVpcConfiguration_SecurityGroupIds})
-var sVpcConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConfigurationDescription, Members: &mVpcConfigurationDescription, Type: smithy.ShapeTypeStructure, Ext: &eVpcConfigurationDescription})
-var sVpcConfigurationDescription_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eVpcConfigurationDescription_SubnetIds})
-var sVpcConfigurationDescription_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eVpcConfigurationDescription_RoleARN})
-var sVpcConfigurationDescription_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eVpcConfigurationDescription_SecurityGroupIds})
-var sVpcConfigurationDescription_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_NonEmptyStringWithoutWhitespace, Type: smithy.ShapeTypeString, Ext: &eVpcConfigurationDescription_VpcId})
-var s_VpcEndpointServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointServiceName, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointServiceName})
-var s_WarehouseLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WarehouseLocation, Type: smithy.ShapeTypeString, Ext: &e_WarehouseLocation})
-var sCreateDeliveryStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeliveryStreamInput, Members: &mCreateDeliveryStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput})
-var sCreateDeliveryStreamInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eCreateDeliveryStreamInput_DeliveryStreamName})
-var sCreateDeliveryStreamInput_DeliveryStreamType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamType", ID: &iDeliveryStreamType, Members: &mDeliveryStreamType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDeliveryStreamInput_DeliveryStreamType})
-var sCreateDeliveryStreamInput_DirectPutSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectPutSourceConfiguration", ID: &iDirectPutSourceConfiguration, Members: &mDirectPutSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_DirectPutSourceConfiguration})
-var sCreateDeliveryStreamInput_KinesisStreamSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisStreamSourceConfiguration", ID: &iKinesisStreamSourceConfiguration, Members: &mKinesisStreamSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_KinesisStreamSourceConfiguration})
-var sCreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamEncryptionConfigurationInput", ID: &iDeliveryStreamEncryptionConfigurationInput, Members: &mDeliveryStreamEncryptionConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput})
-var sCreateDeliveryStreamInput_S3DestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationConfiguration", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_S3DestinationConfiguration})
-var sCreateDeliveryStreamInput_ExtendedS3DestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedS3DestinationConfiguration", ID: &iExtendedS3DestinationConfiguration, Members: &mExtendedS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_ExtendedS3DestinationConfiguration})
-var sCreateDeliveryStreamInput_RedshiftDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftDestinationConfiguration", ID: &iRedshiftDestinationConfiguration, Members: &mRedshiftDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_RedshiftDestinationConfiguration})
-var sCreateDeliveryStreamInput_ElasticsearchDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ElasticsearchDestinationConfiguration", ID: &iElasticsearchDestinationConfiguration, Members: &mElasticsearchDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_ElasticsearchDestinationConfiguration})
-var sCreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonopensearchserviceDestinationConfiguration", ID: &iAmazonopensearchserviceDestinationConfiguration, Members: &mAmazonopensearchserviceDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration})
-var sCreateDeliveryStreamInput_SplunkDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplunkDestinationConfiguration", ID: &iSplunkDestinationConfiguration, Members: &mSplunkDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_SplunkDestinationConfiguration})
-var sCreateDeliveryStreamInput_HttpEndpointDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpEndpointDestinationConfiguration", ID: &iHttpEndpointDestinationConfiguration, Members: &mHttpEndpointDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_HttpEndpointDestinationConfiguration})
-var sCreateDeliveryStreamInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagDeliveryStreamInputTagList, Members: &m_TagDeliveryStreamInputTagList, Type: smithy.ShapeTypeList, Ext: &eCreateDeliveryStreamInput_Tags})
-var sCreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonOpenSearchServerlessDestinationConfiguration", ID: &iAmazonOpenSearchServerlessDestinationConfiguration, Members: &mAmazonOpenSearchServerlessDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration})
-var sCreateDeliveryStreamInput_MSKSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSKSourceConfiguration", ID: &iMSKSourceConfiguration, Members: &mMSKSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_MSKSourceConfiguration})
-var sCreateDeliveryStreamInput_SnowflakeDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeDestinationConfiguration", ID: &iSnowflakeDestinationConfiguration, Members: &mSnowflakeDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_SnowflakeDestinationConfiguration})
-var sCreateDeliveryStreamInput_IcebergDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IcebergDestinationConfiguration", ID: &iIcebergDestinationConfiguration, Members: &mIcebergDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_IcebergDestinationConfiguration})
-var sCreateDeliveryStreamInput_DatabaseSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseSourceConfiguration", ID: &iDatabaseSourceConfiguration, Members: &mDatabaseSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamInput_DatabaseSourceConfiguration})
-var sCreateDeliveryStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeliveryStreamOutput, Members: &mCreateDeliveryStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliveryStreamOutput})
-var sCreateDeliveryStreamOutput_DeliveryStreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamARN", ID: &i_DeliveryStreamARN, Type: smithy.ShapeTypeString, Ext: &eCreateDeliveryStreamOutput_DeliveryStreamARN})
-var sDeleteDeliveryStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeliveryStreamInput, Members: &mDeleteDeliveryStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDeliveryStreamInput})
-var sDeleteDeliveryStreamInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eDeleteDeliveryStreamInput_DeliveryStreamName})
-var sDeleteDeliveryStreamInput_AllowForceDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowForceDelete", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDeliveryStreamInput_AllowForceDelete})
-var sDeleteDeliveryStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeliveryStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDeliveryStreamOutput})
-var sDescribeDeliveryStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDeliveryStreamInput, Members: &mDescribeDeliveryStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDeliveryStreamInput})
-var sDescribeDeliveryStreamInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeDeliveryStreamInput_DeliveryStreamName})
-var sDescribeDeliveryStreamInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_DescribeDeliveryStreamInputLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeDeliveryStreamInput_Limit})
-var sDescribeDeliveryStreamInput_ExclusiveStartDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExclusiveStartDestinationId", ID: &i_DestinationId, Type: smithy.ShapeTypeString, Ext: &eDescribeDeliveryStreamInput_ExclusiveStartDestinationId})
-var sDescribeDeliveryStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDeliveryStreamOutput, Members: &mDescribeDeliveryStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDeliveryStreamOutput})
-var sDescribeDeliveryStreamOutput_DeliveryStreamDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamDescription", ID: &iDeliveryStreamDescription, Members: &mDeliveryStreamDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDeliveryStreamOutput_DeliveryStreamDescription})
-var sListDeliveryStreamsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeliveryStreamsInput, Members: &mListDeliveryStreamsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDeliveryStreamsInput})
-var sListDeliveryStreamsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_ListDeliveryStreamsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &eListDeliveryStreamsInput_Limit})
-var sListDeliveryStreamsInput_DeliveryStreamType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamType", ID: &iDeliveryStreamType, Members: &mDeliveryStreamType, Type: smithy.ShapeTypeEnum, Ext: &eListDeliveryStreamsInput_DeliveryStreamType})
-var sListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExclusiveStartDeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName})
-var sListDeliveryStreamsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeliveryStreamsOutput, Members: &mListDeliveryStreamsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDeliveryStreamsOutput})
-var sListDeliveryStreamsOutput_DeliveryStreamNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamNames", ID: &i_DeliveryStreamNameList, Members: &m_DeliveryStreamNameList, Type: smithy.ShapeTypeList, Ext: &eListDeliveryStreamsOutput_DeliveryStreamNames})
-var sListDeliveryStreamsOutput_HasMoreDeliveryStreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasMoreDeliveryStreams", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eListDeliveryStreamsOutput_HasMoreDeliveryStreams})
-var sListTagsForDeliveryStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForDeliveryStreamInput, Members: &mListTagsForDeliveryStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForDeliveryStreamInput})
-var sListTagsForDeliveryStreamInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eListTagsForDeliveryStreamInput_DeliveryStreamName})
-var sListTagsForDeliveryStreamInput_ExclusiveStartTagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExclusiveStartTagKey", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eListTagsForDeliveryStreamInput_ExclusiveStartTagKey})
-var sListTagsForDeliveryStreamInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_ListTagsForDeliveryStreamInputLimit, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForDeliveryStreamInput_Limit})
-var sListTagsForDeliveryStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForDeliveryStreamOutput, Members: &mListTagsForDeliveryStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForDeliveryStreamOutput})
-var sListTagsForDeliveryStreamOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_ListTagsForDeliveryStreamOutputTagList, Members: &m_ListTagsForDeliveryStreamOutputTagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForDeliveryStreamOutput_Tags})
-var sListTagsForDeliveryStreamOutput_HasMoreTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasMoreTags", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eListTagsForDeliveryStreamOutput_HasMoreTags})
-var sPutRecordBatchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecordBatchInput, Members: &mPutRecordBatchInput, Type: smithy.ShapeTypeStructure, Ext: &ePutRecordBatchInput})
-var sPutRecordBatchInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &ePutRecordBatchInput_DeliveryStreamName})
-var sPutRecordBatchInput_Records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Records", ID: &i_PutRecordBatchRequestEntryList, Members: &m_PutRecordBatchRequestEntryList, Type: smithy.ShapeTypeList, Ext: &ePutRecordBatchInput_Records})
-var sPutRecordBatchOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecordBatchOutput, Members: &mPutRecordBatchOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutRecordBatchOutput})
-var sPutRecordBatchOutput_FailedPutCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedPutCount", ID: &i_NonNegativeIntegerObject, Type: smithy.ShapeTypeInteger, Ext: &ePutRecordBatchOutput_FailedPutCount})
-var sPutRecordBatchOutput_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &ePutRecordBatchOutput_Encrypted})
-var sPutRecordBatchOutput_RequestResponses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestResponses", ID: &i_PutRecordBatchResponseEntryList, Members: &m_PutRecordBatchResponseEntryList, Type: smithy.ShapeTypeList, Ext: &ePutRecordBatchOutput_RequestResponses})
-var sPutRecordInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecordInput, Members: &mPutRecordInput, Type: smithy.ShapeTypeStructure, Ext: &ePutRecordInput})
-var sPutRecordInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &ePutRecordInput_DeliveryStreamName})
-var sPutRecordInput_Record = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Record", ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &ePutRecordInput_Record})
-var sPutRecordOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecordOutput, Members: &mPutRecordOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutRecordOutput})
-var sPutRecordOutput_RecordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordId", ID: &i_PutResponseRecordId, Type: smithy.ShapeTypeString, Ext: &ePutRecordOutput_RecordId})
-var sPutRecordOutput_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &ePutRecordOutput_Encrypted})
-var sStartDeliveryStreamEncryptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeliveryStreamEncryptionInput, Members: &mStartDeliveryStreamEncryptionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartDeliveryStreamEncryptionInput})
-var sStartDeliveryStreamEncryptionInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eStartDeliveryStreamEncryptionInput_DeliveryStreamName})
-var sStartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamEncryptionConfigurationInput", ID: &iDeliveryStreamEncryptionConfigurationInput, Members: &mDeliveryStreamEncryptionConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eStartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput})
-var sStartDeliveryStreamEncryptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeliveryStreamEncryptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartDeliveryStreamEncryptionOutput})
-var sStopDeliveryStreamEncryptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopDeliveryStreamEncryptionInput, Members: &mStopDeliveryStreamEncryptionInput, Type: smithy.ShapeTypeStructure, Ext: &eStopDeliveryStreamEncryptionInput})
-var sStopDeliveryStreamEncryptionInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eStopDeliveryStreamEncryptionInput_DeliveryStreamName})
-var sStopDeliveryStreamEncryptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopDeliveryStreamEncryptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopDeliveryStreamEncryptionOutput})
-var sTagDeliveryStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagDeliveryStreamInput, Members: &mTagDeliveryStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eTagDeliveryStreamInput})
-var sTagDeliveryStreamInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eTagDeliveryStreamInput_DeliveryStreamName})
-var sTagDeliveryStreamInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagDeliveryStreamInputTagList, Members: &m_TagDeliveryStreamInputTagList, Type: smithy.ShapeTypeList, Ext: &eTagDeliveryStreamInput_Tags})
-var sTagDeliveryStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagDeliveryStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagDeliveryStreamOutput})
-var sUntagDeliveryStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagDeliveryStreamInput, Members: &mUntagDeliveryStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagDeliveryStreamInput})
-var sUntagDeliveryStreamInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eUntagDeliveryStreamInput_DeliveryStreamName})
-var sUntagDeliveryStreamInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagDeliveryStreamInput_TagKeys})
-var sUntagDeliveryStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagDeliveryStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagDeliveryStreamOutput})
-var sUpdateDestinationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDestinationInput, Members: &mUpdateDestinationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput})
-var sUpdateDestinationInput_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationInput_DeliveryStreamName})
-var sUpdateDestinationInput_CurrentDeliveryStreamVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentDeliveryStreamVersionId", ID: &i_DeliveryStreamVersionId, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationInput_CurrentDeliveryStreamVersionId})
-var sUpdateDestinationInput_DestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationId", ID: &i_DestinationId, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationInput_DestinationId})
-var sUpdateDestinationInput_S3DestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DestinationUpdate", ID: &iS3DestinationUpdate, Members: &mS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_S3DestinationUpdate})
-var sUpdateDestinationInput_ExtendedS3DestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedS3DestinationUpdate", ID: &iExtendedS3DestinationUpdate, Members: &mExtendedS3DestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_ExtendedS3DestinationUpdate})
-var sUpdateDestinationInput_RedshiftDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftDestinationUpdate", ID: &iRedshiftDestinationUpdate, Members: &mRedshiftDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_RedshiftDestinationUpdate})
-var sUpdateDestinationInput_ElasticsearchDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ElasticsearchDestinationUpdate", ID: &iElasticsearchDestinationUpdate, Members: &mElasticsearchDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_ElasticsearchDestinationUpdate})
-var sUpdateDestinationInput_AmazonopensearchserviceDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonopensearchserviceDestinationUpdate", ID: &iAmazonopensearchserviceDestinationUpdate, Members: &mAmazonopensearchserviceDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_AmazonopensearchserviceDestinationUpdate})
-var sUpdateDestinationInput_SplunkDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplunkDestinationUpdate", ID: &iSplunkDestinationUpdate, Members: &mSplunkDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_SplunkDestinationUpdate})
-var sUpdateDestinationInput_HttpEndpointDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpEndpointDestinationUpdate", ID: &iHttpEndpointDestinationUpdate, Members: &mHttpEndpointDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_HttpEndpointDestinationUpdate})
-var sUpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonOpenSearchServerlessDestinationUpdate", ID: &iAmazonOpenSearchServerlessDestinationUpdate, Members: &mAmazonOpenSearchServerlessDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate})
-var sUpdateDestinationInput_SnowflakeDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnowflakeDestinationUpdate", ID: &iSnowflakeDestinationUpdate, Members: &mSnowflakeDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_SnowflakeDestinationUpdate})
-var sUpdateDestinationInput_IcebergDestinationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IcebergDestinationUpdate", ID: &iIcebergDestinationUpdate, Members: &mIcebergDestinationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationInput_IcebergDestinationUpdate})
-var sUpdateDestinationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDestinationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationOutput})
-
-var CreateDeliveryStream = &sCreateDeliveryStream
-
-var DeleteDeliveryStream = &sDeleteDeliveryStream
-
-var DescribeDeliveryStream = &sDescribeDeliveryStream
-
-var ListDeliveryStreams = &sListDeliveryStreams
-
-var ListTagsForDeliveryStream = &sListTagsForDeliveryStream
-
-var PutRecord = &sPutRecord
-
-var PutRecordBatch = &sPutRecordBatch
-
-var StartDeliveryStreamEncryption = &sStartDeliveryStreamEncryption
-
-var StopDeliveryStreamEncryption = &sStopDeliveryStreamEncryption
-
-var TagDeliveryStream = &sTagDeliveryStream
-
-var UntagDeliveryStream = &sUntagDeliveryStream
-
-var UpdateDestination = &sUpdateDestination
-
-var _Firehose_20150804 = &s_Firehose_20150804
-
-var AmazonOpenSearchServerlessBufferingHints = &sAmazonOpenSearchServerlessBufferingHints
-var AmazonOpenSearchServerlessBufferingHints_IntervalInSeconds = &sAmazonOpenSearchServerlessBufferingHints_IntervalInSeconds
-var AmazonOpenSearchServerlessBufferingHints_SizeInMBs = &sAmazonOpenSearchServerlessBufferingHints_SizeInMBs
-
-var _AmazonOpenSearchServerlessBufferingIntervalInSeconds = &s_AmazonOpenSearchServerlessBufferingIntervalInSeconds
-
-var _AmazonOpenSearchServerlessBufferingSizeInMBs = &s_AmazonOpenSearchServerlessBufferingSizeInMBs
-
-var _AmazonOpenSearchServerlessCollectionEndpoint = &s_AmazonOpenSearchServerlessCollectionEndpoint
-
-var AmazonOpenSearchServerlessDestinationConfiguration = &sAmazonOpenSearchServerlessDestinationConfiguration
-var AmazonOpenSearchServerlessDestinationConfiguration_RoleARN = &sAmazonOpenSearchServerlessDestinationConfiguration_RoleARN
-var AmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint = &sAmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint
-var AmazonOpenSearchServerlessDestinationConfiguration_IndexName = &sAmazonOpenSearchServerlessDestinationConfiguration_IndexName
-var AmazonOpenSearchServerlessDestinationConfiguration_BufferingHints = &sAmazonOpenSearchServerlessDestinationConfiguration_BufferingHints
-var AmazonOpenSearchServerlessDestinationConfiguration_RetryOptions = &sAmazonOpenSearchServerlessDestinationConfiguration_RetryOptions
-var AmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode = &sAmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode
-var AmazonOpenSearchServerlessDestinationConfiguration_S3Configuration = &sAmazonOpenSearchServerlessDestinationConfiguration_S3Configuration
-var AmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration = &sAmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration
-var AmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions = &sAmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions
-var AmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration = &sAmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration
-
-var AmazonOpenSearchServerlessDestinationDescription = &sAmazonOpenSearchServerlessDestinationDescription
-var AmazonOpenSearchServerlessDestinationDescription_RoleARN = &sAmazonOpenSearchServerlessDestinationDescription_RoleARN
-var AmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint = &sAmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint
-var AmazonOpenSearchServerlessDestinationDescription_IndexName = &sAmazonOpenSearchServerlessDestinationDescription_IndexName
-var AmazonOpenSearchServerlessDestinationDescription_BufferingHints = &sAmazonOpenSearchServerlessDestinationDescription_BufferingHints
-var AmazonOpenSearchServerlessDestinationDescription_RetryOptions = &sAmazonOpenSearchServerlessDestinationDescription_RetryOptions
-var AmazonOpenSearchServerlessDestinationDescription_S3BackupMode = &sAmazonOpenSearchServerlessDestinationDescription_S3BackupMode
-var AmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription = &sAmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription
-var AmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration = &sAmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration
-var AmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions = &sAmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions
-var AmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription = &sAmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription
-
-var AmazonOpenSearchServerlessDestinationUpdate = &sAmazonOpenSearchServerlessDestinationUpdate
-var AmazonOpenSearchServerlessDestinationUpdate_RoleARN = &sAmazonOpenSearchServerlessDestinationUpdate_RoleARN
-var AmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint = &sAmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint
-var AmazonOpenSearchServerlessDestinationUpdate_IndexName = &sAmazonOpenSearchServerlessDestinationUpdate_IndexName
-var AmazonOpenSearchServerlessDestinationUpdate_BufferingHints = &sAmazonOpenSearchServerlessDestinationUpdate_BufferingHints
-var AmazonOpenSearchServerlessDestinationUpdate_RetryOptions = &sAmazonOpenSearchServerlessDestinationUpdate_RetryOptions
-var AmazonOpenSearchServerlessDestinationUpdate_S3Update = &sAmazonOpenSearchServerlessDestinationUpdate_S3Update
-var AmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration = &sAmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration
-var AmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions = &sAmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions
-
-var _AmazonOpenSearchServerlessIndexName = &s_AmazonOpenSearchServerlessIndexName
-
-var _AmazonOpenSearchServerlessRetryDurationInSeconds = &s_AmazonOpenSearchServerlessRetryDurationInSeconds
-
-var AmazonOpenSearchServerlessRetryOptions = &sAmazonOpenSearchServerlessRetryOptions
-var AmazonOpenSearchServerlessRetryOptions_DurationInSeconds = &sAmazonOpenSearchServerlessRetryOptions_DurationInSeconds
-
-var AmazonOpenSearchServerlessS3BackupMode = &sAmazonOpenSearchServerlessS3BackupMode
-var AmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly = &sAmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly
-var AmazonOpenSearchServerlessS3BackupMode_AllDocuments = &sAmazonOpenSearchServerlessS3BackupMode_AllDocuments
-
-var AmazonopensearchserviceBufferingHints = &sAmazonopensearchserviceBufferingHints
-var AmazonopensearchserviceBufferingHints_IntervalInSeconds = &sAmazonopensearchserviceBufferingHints_IntervalInSeconds
-var AmazonopensearchserviceBufferingHints_SizeInMBs = &sAmazonopensearchserviceBufferingHints_SizeInMBs
-
-var _AmazonopensearchserviceBufferingIntervalInSeconds = &s_AmazonopensearchserviceBufferingIntervalInSeconds
-
-var _AmazonopensearchserviceBufferingSizeInMBs = &s_AmazonopensearchserviceBufferingSizeInMBs
-
-var _AmazonopensearchserviceClusterEndpoint = &s_AmazonopensearchserviceClusterEndpoint
-
-var AmazonopensearchserviceDestinationConfiguration = &sAmazonopensearchserviceDestinationConfiguration
-var AmazonopensearchserviceDestinationConfiguration_RoleARN = &sAmazonopensearchserviceDestinationConfiguration_RoleARN
-var AmazonopensearchserviceDestinationConfiguration_DomainARN = &sAmazonopensearchserviceDestinationConfiguration_DomainARN
-var AmazonopensearchserviceDestinationConfiguration_ClusterEndpoint = &sAmazonopensearchserviceDestinationConfiguration_ClusterEndpoint
-var AmazonopensearchserviceDestinationConfiguration_IndexName = &sAmazonopensearchserviceDestinationConfiguration_IndexName
-var AmazonopensearchserviceDestinationConfiguration_TypeName = &sAmazonopensearchserviceDestinationConfiguration_TypeName
-var AmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod = &sAmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod
-var AmazonopensearchserviceDestinationConfiguration_BufferingHints = &sAmazonopensearchserviceDestinationConfiguration_BufferingHints
-var AmazonopensearchserviceDestinationConfiguration_RetryOptions = &sAmazonopensearchserviceDestinationConfiguration_RetryOptions
-var AmazonopensearchserviceDestinationConfiguration_S3BackupMode = &sAmazonopensearchserviceDestinationConfiguration_S3BackupMode
-var AmazonopensearchserviceDestinationConfiguration_S3Configuration = &sAmazonopensearchserviceDestinationConfiguration_S3Configuration
-var AmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration = &sAmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration
-var AmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions = &sAmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions
-var AmazonopensearchserviceDestinationConfiguration_VpcConfiguration = &sAmazonopensearchserviceDestinationConfiguration_VpcConfiguration
-var AmazonopensearchserviceDestinationConfiguration_DocumentIdOptions = &sAmazonopensearchserviceDestinationConfiguration_DocumentIdOptions
-
-var AmazonopensearchserviceDestinationDescription = &sAmazonopensearchserviceDestinationDescription
-var AmazonopensearchserviceDestinationDescription_RoleARN = &sAmazonopensearchserviceDestinationDescription_RoleARN
-var AmazonopensearchserviceDestinationDescription_DomainARN = &sAmazonopensearchserviceDestinationDescription_DomainARN
-var AmazonopensearchserviceDestinationDescription_ClusterEndpoint = &sAmazonopensearchserviceDestinationDescription_ClusterEndpoint
-var AmazonopensearchserviceDestinationDescription_IndexName = &sAmazonopensearchserviceDestinationDescription_IndexName
-var AmazonopensearchserviceDestinationDescription_TypeName = &sAmazonopensearchserviceDestinationDescription_TypeName
-var AmazonopensearchserviceDestinationDescription_IndexRotationPeriod = &sAmazonopensearchserviceDestinationDescription_IndexRotationPeriod
-var AmazonopensearchserviceDestinationDescription_BufferingHints = &sAmazonopensearchserviceDestinationDescription_BufferingHints
-var AmazonopensearchserviceDestinationDescription_RetryOptions = &sAmazonopensearchserviceDestinationDescription_RetryOptions
-var AmazonopensearchserviceDestinationDescription_S3BackupMode = &sAmazonopensearchserviceDestinationDescription_S3BackupMode
-var AmazonopensearchserviceDestinationDescription_S3DestinationDescription = &sAmazonopensearchserviceDestinationDescription_S3DestinationDescription
-var AmazonopensearchserviceDestinationDescription_ProcessingConfiguration = &sAmazonopensearchserviceDestinationDescription_ProcessingConfiguration
-var AmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions = &sAmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions
-var AmazonopensearchserviceDestinationDescription_VpcConfigurationDescription = &sAmazonopensearchserviceDestinationDescription_VpcConfigurationDescription
-var AmazonopensearchserviceDestinationDescription_DocumentIdOptions = &sAmazonopensearchserviceDestinationDescription_DocumentIdOptions
-
-var AmazonopensearchserviceDestinationUpdate = &sAmazonopensearchserviceDestinationUpdate
-var AmazonopensearchserviceDestinationUpdate_RoleARN = &sAmazonopensearchserviceDestinationUpdate_RoleARN
-var AmazonopensearchserviceDestinationUpdate_DomainARN = &sAmazonopensearchserviceDestinationUpdate_DomainARN
-var AmazonopensearchserviceDestinationUpdate_ClusterEndpoint = &sAmazonopensearchserviceDestinationUpdate_ClusterEndpoint
-var AmazonopensearchserviceDestinationUpdate_IndexName = &sAmazonopensearchserviceDestinationUpdate_IndexName
-var AmazonopensearchserviceDestinationUpdate_TypeName = &sAmazonopensearchserviceDestinationUpdate_TypeName
-var AmazonopensearchserviceDestinationUpdate_IndexRotationPeriod = &sAmazonopensearchserviceDestinationUpdate_IndexRotationPeriod
-var AmazonopensearchserviceDestinationUpdate_BufferingHints = &sAmazonopensearchserviceDestinationUpdate_BufferingHints
-var AmazonopensearchserviceDestinationUpdate_RetryOptions = &sAmazonopensearchserviceDestinationUpdate_RetryOptions
-var AmazonopensearchserviceDestinationUpdate_S3Update = &sAmazonopensearchserviceDestinationUpdate_S3Update
-var AmazonopensearchserviceDestinationUpdate_ProcessingConfiguration = &sAmazonopensearchserviceDestinationUpdate_ProcessingConfiguration
-var AmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions = &sAmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions
-var AmazonopensearchserviceDestinationUpdate_DocumentIdOptions = &sAmazonopensearchserviceDestinationUpdate_DocumentIdOptions
-
-var _AmazonopensearchserviceDomainARN = &s_AmazonopensearchserviceDomainARN
-
-var _AmazonopensearchserviceIndexName = &s_AmazonopensearchserviceIndexName
-
-var AmazonopensearchserviceIndexRotationPeriod = &sAmazonopensearchserviceIndexRotationPeriod
-var AmazonopensearchserviceIndexRotationPeriod_NoRotation = &sAmazonopensearchserviceIndexRotationPeriod_NoRotation
-var AmazonopensearchserviceIndexRotationPeriod_OneHour = &sAmazonopensearchserviceIndexRotationPeriod_OneHour
-var AmazonopensearchserviceIndexRotationPeriod_OneDay = &sAmazonopensearchserviceIndexRotationPeriod_OneDay
-var AmazonopensearchserviceIndexRotationPeriod_OneWeek = &sAmazonopensearchserviceIndexRotationPeriod_OneWeek
-var AmazonopensearchserviceIndexRotationPeriod_OneMonth = &sAmazonopensearchserviceIndexRotationPeriod_OneMonth
-
-var _AmazonopensearchserviceRetryDurationInSeconds = &s_AmazonopensearchserviceRetryDurationInSeconds
-
-var AmazonopensearchserviceRetryOptions = &sAmazonopensearchserviceRetryOptions
-var AmazonopensearchserviceRetryOptions_DurationInSeconds = &sAmazonopensearchserviceRetryOptions_DurationInSeconds
-
-var AmazonopensearchserviceS3BackupMode = &sAmazonopensearchserviceS3BackupMode
-var AmazonopensearchserviceS3BackupMode_FailedDocumentsOnly = &sAmazonopensearchserviceS3BackupMode_FailedDocumentsOnly
-var AmazonopensearchserviceS3BackupMode_AllDocuments = &sAmazonopensearchserviceS3BackupMode_AllDocuments
-
-var _AmazonopensearchserviceTypeName = &s_AmazonopensearchserviceTypeName
-
-var AuthenticationConfiguration = &sAuthenticationConfiguration
-var AuthenticationConfiguration_RoleARN = &sAuthenticationConfiguration_RoleARN
-var AuthenticationConfiguration_Connectivity = &sAuthenticationConfiguration_Connectivity
-
-var _AWSKMSKeyARN = &s_AWSKMSKeyARN
-
-var _AWSKMSKeyARNForSSE = &s_AWSKMSKeyARNForSSE
-
-var _BlockSizeBytes = &s_BlockSizeBytes
-
-var _BooleanObject = &s_BooleanObject
-
-var _BucketARN = &s_BucketARN
-
-var BufferingHints = &sBufferingHints
-var BufferingHints_SizeInMBs = &sBufferingHints_SizeInMBs
-var BufferingHints_IntervalInSeconds = &sBufferingHints_IntervalInSeconds
-
-var CatalogConfiguration = &sCatalogConfiguration
-var CatalogConfiguration_CatalogARN = &sCatalogConfiguration_CatalogARN
-var CatalogConfiguration_WarehouseLocation = &sCatalogConfiguration_WarehouseLocation
-
-var CloudWatchLoggingOptions = &sCloudWatchLoggingOptions
-var CloudWatchLoggingOptions_Enabled = &sCloudWatchLoggingOptions_Enabled
-var CloudWatchLoggingOptions_LogGroupName = &sCloudWatchLoggingOptions_LogGroupName
-var CloudWatchLoggingOptions_LogStreamName = &sCloudWatchLoggingOptions_LogStreamName
-
-var _ClusterJDBCURL = &s_ClusterJDBCURL
-
-var _ColumnToJsonKeyMappings = &s_ColumnToJsonKeyMappings
-var _ColumnToJsonKeyMappings_key = &s_ColumnToJsonKeyMappings_key
-var _ColumnToJsonKeyMappings_value = &s_ColumnToJsonKeyMappings_value
-
-var CompressionFormat = &sCompressionFormat
-var CompressionFormat_UNCOMPRESSED = &sCompressionFormat_UNCOMPRESSED
-var CompressionFormat_GZIP = &sCompressionFormat_GZIP
-var CompressionFormat_ZIP = &sCompressionFormat_ZIP
-var CompressionFormat_SNAPPY = &sCompressionFormat_SNAPPY
-var CompressionFormat_HADOOP_SNAPPY = &sCompressionFormat_HADOOP_SNAPPY
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_message = &sConcurrentModificationException_message
-
-var Connectivity = &sConnectivity
-var Connectivity_PUBLIC = &sConnectivity_PUBLIC
-var Connectivity_PRIVATE = &sConnectivity_PRIVATE
-
-var ContentEncoding = &sContentEncoding
-var ContentEncoding_NONE = &sContentEncoding_NONE
-var ContentEncoding_GZIP = &sContentEncoding_GZIP
-
-var CopyCommand = &sCopyCommand
-var CopyCommand_DataTableName = &sCopyCommand_DataTableName
-var CopyCommand_DataTableColumns = &sCopyCommand_DataTableColumns
-var CopyCommand_CopyOptions = &sCopyCommand_CopyOptions
-
-var _CopyOptions = &s_CopyOptions
-
-var _CustomTimeZone = &s_CustomTimeZone
-
-var _Data = &s_Data
-
-var _DatabaseColumnIncludeOrExcludeList = &s_DatabaseColumnIncludeOrExcludeList
-var _DatabaseColumnIncludeOrExcludeList_member = &s_DatabaseColumnIncludeOrExcludeList_member
-
-var DatabaseColumnList = &sDatabaseColumnList
-var DatabaseColumnList_Include = &sDatabaseColumnList_Include
-var DatabaseColumnList_Exclude = &sDatabaseColumnList_Exclude
-
-var _DatabaseColumnName = &s_DatabaseColumnName
-
-var _DatabaseEndpoint = &s_DatabaseEndpoint
-
-var _DatabaseIncludeOrExcludeList = &s_DatabaseIncludeOrExcludeList
-var _DatabaseIncludeOrExcludeList_member = &s_DatabaseIncludeOrExcludeList_member
-
-var DatabaseList = &sDatabaseList
-var DatabaseList_Include = &sDatabaseList_Include
-var DatabaseList_Exclude = &sDatabaseList_Exclude
-
-var _DatabaseName = &s_DatabaseName
-
-var _DatabasePort = &s_DatabasePort
-
-var DatabaseSnapshotInfo = &sDatabaseSnapshotInfo
-var DatabaseSnapshotInfo_Id = &sDatabaseSnapshotInfo_Id
-var DatabaseSnapshotInfo_Table = &sDatabaseSnapshotInfo_Table
-var DatabaseSnapshotInfo_RequestTimestamp = &sDatabaseSnapshotInfo_RequestTimestamp
-var DatabaseSnapshotInfo_RequestedBy = &sDatabaseSnapshotInfo_RequestedBy
-var DatabaseSnapshotInfo_Status = &sDatabaseSnapshotInfo_Status
-var DatabaseSnapshotInfo_FailureDescription = &sDatabaseSnapshotInfo_FailureDescription
-
-var _DatabaseSnapshotInfoList = &s_DatabaseSnapshotInfoList
-var _DatabaseSnapshotInfoList_member = &s_DatabaseSnapshotInfoList_member
-
-var DatabaseSourceAuthenticationConfiguration = &sDatabaseSourceAuthenticationConfiguration
-var DatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration = &sDatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration
-
-var DatabaseSourceConfiguration = &sDatabaseSourceConfiguration
-var DatabaseSourceConfiguration_Type = &sDatabaseSourceConfiguration_Type
-var DatabaseSourceConfiguration_Endpoint = &sDatabaseSourceConfiguration_Endpoint
-var DatabaseSourceConfiguration_Port = &sDatabaseSourceConfiguration_Port
-var DatabaseSourceConfiguration_SSLMode = &sDatabaseSourceConfiguration_SSLMode
-var DatabaseSourceConfiguration_Databases = &sDatabaseSourceConfiguration_Databases
-var DatabaseSourceConfiguration_Tables = &sDatabaseSourceConfiguration_Tables
-var DatabaseSourceConfiguration_Columns = &sDatabaseSourceConfiguration_Columns
-var DatabaseSourceConfiguration_SurrogateKeys = &sDatabaseSourceConfiguration_SurrogateKeys
-var DatabaseSourceConfiguration_SnapshotWatermarkTable = &sDatabaseSourceConfiguration_SnapshotWatermarkTable
-var DatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration = &sDatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration
-var DatabaseSourceConfiguration_DatabaseSourceVPCConfiguration = &sDatabaseSourceConfiguration_DatabaseSourceVPCConfiguration
-
-var DatabaseSourceDescription = &sDatabaseSourceDescription
-var DatabaseSourceDescription_Type = &sDatabaseSourceDescription_Type
-var DatabaseSourceDescription_Endpoint = &sDatabaseSourceDescription_Endpoint
-var DatabaseSourceDescription_Port = &sDatabaseSourceDescription_Port
-var DatabaseSourceDescription_SSLMode = &sDatabaseSourceDescription_SSLMode
-var DatabaseSourceDescription_Databases = &sDatabaseSourceDescription_Databases
-var DatabaseSourceDescription_Tables = &sDatabaseSourceDescription_Tables
-var DatabaseSourceDescription_Columns = &sDatabaseSourceDescription_Columns
-var DatabaseSourceDescription_SurrogateKeys = &sDatabaseSourceDescription_SurrogateKeys
-var DatabaseSourceDescription_SnapshotWatermarkTable = &sDatabaseSourceDescription_SnapshotWatermarkTable
-var DatabaseSourceDescription_SnapshotInfo = &sDatabaseSourceDescription_SnapshotInfo
-var DatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration = &sDatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration
-var DatabaseSourceDescription_DatabaseSourceVPCConfiguration = &sDatabaseSourceDescription_DatabaseSourceVPCConfiguration
-
-var DatabaseSourceVPCConfiguration = &sDatabaseSourceVPCConfiguration
-var DatabaseSourceVPCConfiguration_VpcEndpointServiceName = &sDatabaseSourceVPCConfiguration_VpcEndpointServiceName
-
-var _DatabaseSurrogateKeyList = &s_DatabaseSurrogateKeyList
-var _DatabaseSurrogateKeyList_member = &s_DatabaseSurrogateKeyList_member
-
-var _DatabaseTableIncludeOrExcludeList = &s_DatabaseTableIncludeOrExcludeList
-var _DatabaseTableIncludeOrExcludeList_member = &s_DatabaseTableIncludeOrExcludeList_member
-
-var DatabaseTableList = &sDatabaseTableList
-var DatabaseTableList_Include = &sDatabaseTableList_Include
-var DatabaseTableList_Exclude = &sDatabaseTableList_Exclude
-
-var _DatabaseTableName = &s_DatabaseTableName
-
-var DatabaseType = &sDatabaseType
-var DatabaseType_MySQL = &sDatabaseType_MySQL
-var DatabaseType_PostgreSQL = &sDatabaseType_PostgreSQL
-
-var DataFormatConversionConfiguration = &sDataFormatConversionConfiguration
-var DataFormatConversionConfiguration_SchemaConfiguration = &sDataFormatConversionConfiguration_SchemaConfiguration
-var DataFormatConversionConfiguration_InputFormatConfiguration = &sDataFormatConversionConfiguration_InputFormatConfiguration
-var DataFormatConversionConfiguration_OutputFormatConfiguration = &sDataFormatConversionConfiguration_OutputFormatConfiguration
-var DataFormatConversionConfiguration_Enabled = &sDataFormatConversionConfiguration_Enabled
-
-var _DataTableColumns = &s_DataTableColumns
-
-var _DataTableName = &s_DataTableName
-
-var DefaultDocumentIdFormat = &sDefaultDocumentIdFormat
-var DefaultDocumentIdFormat_FIREHOSE_DEFAULT = &sDefaultDocumentIdFormat_FIREHOSE_DEFAULT
-var DefaultDocumentIdFormat_NO_DOCUMENT_ID = &sDefaultDocumentIdFormat_NO_DOCUMENT_ID
-
-var _DeliveryStartTimestamp = &s_DeliveryStartTimestamp
-
-var _DeliveryStreamARN = &s_DeliveryStreamARN
-
-var DeliveryStreamDescription = &sDeliveryStreamDescription
-var DeliveryStreamDescription_DeliveryStreamName = &sDeliveryStreamDescription_DeliveryStreamName
-var DeliveryStreamDescription_DeliveryStreamARN = &sDeliveryStreamDescription_DeliveryStreamARN
-var DeliveryStreamDescription_DeliveryStreamStatus = &sDeliveryStreamDescription_DeliveryStreamStatus
-var DeliveryStreamDescription_FailureDescription = &sDeliveryStreamDescription_FailureDescription
-var DeliveryStreamDescription_DeliveryStreamEncryptionConfiguration = &sDeliveryStreamDescription_DeliveryStreamEncryptionConfiguration
-var DeliveryStreamDescription_DeliveryStreamType = &sDeliveryStreamDescription_DeliveryStreamType
-var DeliveryStreamDescription_VersionId = &sDeliveryStreamDescription_VersionId
-var DeliveryStreamDescription_CreateTimestamp = &sDeliveryStreamDescription_CreateTimestamp
-var DeliveryStreamDescription_LastUpdateTimestamp = &sDeliveryStreamDescription_LastUpdateTimestamp
-var DeliveryStreamDescription_Source = &sDeliveryStreamDescription_Source
-var DeliveryStreamDescription_Destinations = &sDeliveryStreamDescription_Destinations
-var DeliveryStreamDescription_HasMoreDestinations = &sDeliveryStreamDescription_HasMoreDestinations
-
-var DeliveryStreamEncryptionConfiguration = &sDeliveryStreamEncryptionConfiguration
-var DeliveryStreamEncryptionConfiguration_KeyARN = &sDeliveryStreamEncryptionConfiguration_KeyARN
-var DeliveryStreamEncryptionConfiguration_KeyType = &sDeliveryStreamEncryptionConfiguration_KeyType
-var DeliveryStreamEncryptionConfiguration_Status = &sDeliveryStreamEncryptionConfiguration_Status
-var DeliveryStreamEncryptionConfiguration_FailureDescription = &sDeliveryStreamEncryptionConfiguration_FailureDescription
-
-var DeliveryStreamEncryptionConfigurationInput = &sDeliveryStreamEncryptionConfigurationInput
-var DeliveryStreamEncryptionConfigurationInput_KeyARN = &sDeliveryStreamEncryptionConfigurationInput_KeyARN
-var DeliveryStreamEncryptionConfigurationInput_KeyType = &sDeliveryStreamEncryptionConfigurationInput_KeyType
-
-var DeliveryStreamEncryptionStatus = &sDeliveryStreamEncryptionStatus
-var DeliveryStreamEncryptionStatus_ENABLED = &sDeliveryStreamEncryptionStatus_ENABLED
-var DeliveryStreamEncryptionStatus_ENABLING = &sDeliveryStreamEncryptionStatus_ENABLING
-var DeliveryStreamEncryptionStatus_ENABLING_FAILED = &sDeliveryStreamEncryptionStatus_ENABLING_FAILED
-var DeliveryStreamEncryptionStatus_DISABLED = &sDeliveryStreamEncryptionStatus_DISABLED
-var DeliveryStreamEncryptionStatus_DISABLING = &sDeliveryStreamEncryptionStatus_DISABLING
-var DeliveryStreamEncryptionStatus_DISABLING_FAILED = &sDeliveryStreamEncryptionStatus_DISABLING_FAILED
-
-var DeliveryStreamFailureType = &sDeliveryStreamFailureType
-var DeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND = &sDeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND
-var DeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED = &sDeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED
-var DeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED = &sDeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED
-var DeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED = &sDeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED
-var DeliveryStreamFailureType_KMS_ACCESS_DENIED = &sDeliveryStreamFailureType_KMS_ACCESS_DENIED
-var DeliveryStreamFailureType_DISABLED_KMS_KEY = &sDeliveryStreamFailureType_DISABLED_KMS_KEY
-var DeliveryStreamFailureType_INVALID_KMS_KEY = &sDeliveryStreamFailureType_INVALID_KMS_KEY
-var DeliveryStreamFailureType_KMS_KEY_NOT_FOUND = &sDeliveryStreamFailureType_KMS_KEY_NOT_FOUND
-var DeliveryStreamFailureType_KMS_OPT_IN_REQUIRED = &sDeliveryStreamFailureType_KMS_OPT_IN_REQUIRED
-var DeliveryStreamFailureType_CREATE_ENI_FAILED = &sDeliveryStreamFailureType_CREATE_ENI_FAILED
-var DeliveryStreamFailureType_DELETE_ENI_FAILED = &sDeliveryStreamFailureType_DELETE_ENI_FAILED
-var DeliveryStreamFailureType_SUBNET_NOT_FOUND = &sDeliveryStreamFailureType_SUBNET_NOT_FOUND
-var DeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND = &sDeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND
-var DeliveryStreamFailureType_ENI_ACCESS_DENIED = &sDeliveryStreamFailureType_ENI_ACCESS_DENIED
-var DeliveryStreamFailureType_SUBNET_ACCESS_DENIED = &sDeliveryStreamFailureType_SUBNET_ACCESS_DENIED
-var DeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED = &sDeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED
-var DeliveryStreamFailureType_UNKNOWN_ERROR = &sDeliveryStreamFailureType_UNKNOWN_ERROR
-
-var _DeliveryStreamName = &s_DeliveryStreamName
-
-var _DeliveryStreamNameList = &s_DeliveryStreamNameList
-var _DeliveryStreamNameList_member = &s_DeliveryStreamNameList_member
-
-var DeliveryStreamStatus = &sDeliveryStreamStatus
-var DeliveryStreamStatus_CREATING = &sDeliveryStreamStatus_CREATING
-var DeliveryStreamStatus_CREATING_FAILED = &sDeliveryStreamStatus_CREATING_FAILED
-var DeliveryStreamStatus_DELETING = &sDeliveryStreamStatus_DELETING
-var DeliveryStreamStatus_DELETING_FAILED = &sDeliveryStreamStatus_DELETING_FAILED
-var DeliveryStreamStatus_ACTIVE = &sDeliveryStreamStatus_ACTIVE
-
-var DeliveryStreamType = &sDeliveryStreamType
-var DeliveryStreamType_DirectPut = &sDeliveryStreamType_DirectPut
-var DeliveryStreamType_KinesisStreamAsSource = &sDeliveryStreamType_KinesisStreamAsSource
-var DeliveryStreamType_MSKAsSource = &sDeliveryStreamType_MSKAsSource
-var DeliveryStreamType_DatabaseAsSource = &sDeliveryStreamType_DatabaseAsSource
-
-var _DeliveryStreamVersionId = &s_DeliveryStreamVersionId
-
-var _DescribeDeliveryStreamInputLimit = &s_DescribeDeliveryStreamInputLimit
-
-var Deserializer = &sDeserializer
-var Deserializer_OpenXJsonSerDe = &sDeserializer_OpenXJsonSerDe
-var Deserializer_HiveJsonSerDe = &sDeserializer_HiveJsonSerDe
-
-var DestinationDescription = &sDestinationDescription
-var DestinationDescription_DestinationId = &sDestinationDescription_DestinationId
-var DestinationDescription_S3DestinationDescription = &sDestinationDescription_S3DestinationDescription
-var DestinationDescription_ExtendedS3DestinationDescription = &sDestinationDescription_ExtendedS3DestinationDescription
-var DestinationDescription_RedshiftDestinationDescription = &sDestinationDescription_RedshiftDestinationDescription
-var DestinationDescription_ElasticsearchDestinationDescription = &sDestinationDescription_ElasticsearchDestinationDescription
-var DestinationDescription_AmazonopensearchserviceDestinationDescription = &sDestinationDescription_AmazonopensearchserviceDestinationDescription
-var DestinationDescription_SplunkDestinationDescription = &sDestinationDescription_SplunkDestinationDescription
-var DestinationDescription_HttpEndpointDestinationDescription = &sDestinationDescription_HttpEndpointDestinationDescription
-var DestinationDescription_SnowflakeDestinationDescription = &sDestinationDescription_SnowflakeDestinationDescription
-var DestinationDescription_AmazonOpenSearchServerlessDestinationDescription = &sDestinationDescription_AmazonOpenSearchServerlessDestinationDescription
-var DestinationDescription_IcebergDestinationDescription = &sDestinationDescription_IcebergDestinationDescription
-
-var _DestinationDescriptionList = &s_DestinationDescriptionList
-var _DestinationDescriptionList_member = &s_DestinationDescriptionList_member
-
-var _DestinationId = &s_DestinationId
-
-var DestinationTableConfiguration = &sDestinationTableConfiguration
-var DestinationTableConfiguration_DestinationTableName = &sDestinationTableConfiguration_DestinationTableName
-var DestinationTableConfiguration_DestinationDatabaseName = &sDestinationTableConfiguration_DestinationDatabaseName
-var DestinationTableConfiguration_UniqueKeys = &sDestinationTableConfiguration_UniqueKeys
-var DestinationTableConfiguration_PartitionSpec = &sDestinationTableConfiguration_PartitionSpec
-var DestinationTableConfiguration_S3ErrorOutputPrefix = &sDestinationTableConfiguration_S3ErrorOutputPrefix
-
-var _DestinationTableConfigurationList = &s_DestinationTableConfigurationList
-var _DestinationTableConfigurationList_member = &s_DestinationTableConfigurationList_member
-
-var DirectPutSourceConfiguration = &sDirectPutSourceConfiguration
-var DirectPutSourceConfiguration_ThroughputHintInMBs = &sDirectPutSourceConfiguration_ThroughputHintInMBs
-
-var DirectPutSourceDescription = &sDirectPutSourceDescription
-var DirectPutSourceDescription_ThroughputHintInMBs = &sDirectPutSourceDescription_ThroughputHintInMBs
-
-var DocumentIdOptions = &sDocumentIdOptions
-var DocumentIdOptions_DefaultDocumentIdFormat = &sDocumentIdOptions_DefaultDocumentIdFormat
-
-var DynamicPartitioningConfiguration = &sDynamicPartitioningConfiguration
-var DynamicPartitioningConfiguration_RetryOptions = &sDynamicPartitioningConfiguration_RetryOptions
-var DynamicPartitioningConfiguration_Enabled = &sDynamicPartitioningConfiguration_Enabled
-
-var ElasticsearchBufferingHints = &sElasticsearchBufferingHints
-var ElasticsearchBufferingHints_IntervalInSeconds = &sElasticsearchBufferingHints_IntervalInSeconds
-var ElasticsearchBufferingHints_SizeInMBs = &sElasticsearchBufferingHints_SizeInMBs
-
-var _ElasticsearchBufferingIntervalInSeconds = &s_ElasticsearchBufferingIntervalInSeconds
-
-var _ElasticsearchBufferingSizeInMBs = &s_ElasticsearchBufferingSizeInMBs
-
-var _ElasticsearchClusterEndpoint = &s_ElasticsearchClusterEndpoint
-
-var ElasticsearchDestinationConfiguration = &sElasticsearchDestinationConfiguration
-var ElasticsearchDestinationConfiguration_RoleARN = &sElasticsearchDestinationConfiguration_RoleARN
-var ElasticsearchDestinationConfiguration_DomainARN = &sElasticsearchDestinationConfiguration_DomainARN
-var ElasticsearchDestinationConfiguration_ClusterEndpoint = &sElasticsearchDestinationConfiguration_ClusterEndpoint
-var ElasticsearchDestinationConfiguration_IndexName = &sElasticsearchDestinationConfiguration_IndexName
-var ElasticsearchDestinationConfiguration_TypeName = &sElasticsearchDestinationConfiguration_TypeName
-var ElasticsearchDestinationConfiguration_IndexRotationPeriod = &sElasticsearchDestinationConfiguration_IndexRotationPeriod
-var ElasticsearchDestinationConfiguration_BufferingHints = &sElasticsearchDestinationConfiguration_BufferingHints
-var ElasticsearchDestinationConfiguration_RetryOptions = &sElasticsearchDestinationConfiguration_RetryOptions
-var ElasticsearchDestinationConfiguration_S3BackupMode = &sElasticsearchDestinationConfiguration_S3BackupMode
-var ElasticsearchDestinationConfiguration_S3Configuration = &sElasticsearchDestinationConfiguration_S3Configuration
-var ElasticsearchDestinationConfiguration_ProcessingConfiguration = &sElasticsearchDestinationConfiguration_ProcessingConfiguration
-var ElasticsearchDestinationConfiguration_CloudWatchLoggingOptions = &sElasticsearchDestinationConfiguration_CloudWatchLoggingOptions
-var ElasticsearchDestinationConfiguration_VpcConfiguration = &sElasticsearchDestinationConfiguration_VpcConfiguration
-var ElasticsearchDestinationConfiguration_DocumentIdOptions = &sElasticsearchDestinationConfiguration_DocumentIdOptions
-
-var ElasticsearchDestinationDescription = &sElasticsearchDestinationDescription
-var ElasticsearchDestinationDescription_RoleARN = &sElasticsearchDestinationDescription_RoleARN
-var ElasticsearchDestinationDescription_DomainARN = &sElasticsearchDestinationDescription_DomainARN
-var ElasticsearchDestinationDescription_ClusterEndpoint = &sElasticsearchDestinationDescription_ClusterEndpoint
-var ElasticsearchDestinationDescription_IndexName = &sElasticsearchDestinationDescription_IndexName
-var ElasticsearchDestinationDescription_TypeName = &sElasticsearchDestinationDescription_TypeName
-var ElasticsearchDestinationDescription_IndexRotationPeriod = &sElasticsearchDestinationDescription_IndexRotationPeriod
-var ElasticsearchDestinationDescription_BufferingHints = &sElasticsearchDestinationDescription_BufferingHints
-var ElasticsearchDestinationDescription_RetryOptions = &sElasticsearchDestinationDescription_RetryOptions
-var ElasticsearchDestinationDescription_S3BackupMode = &sElasticsearchDestinationDescription_S3BackupMode
-var ElasticsearchDestinationDescription_S3DestinationDescription = &sElasticsearchDestinationDescription_S3DestinationDescription
-var ElasticsearchDestinationDescription_ProcessingConfiguration = &sElasticsearchDestinationDescription_ProcessingConfiguration
-var ElasticsearchDestinationDescription_CloudWatchLoggingOptions = &sElasticsearchDestinationDescription_CloudWatchLoggingOptions
-var ElasticsearchDestinationDescription_VpcConfigurationDescription = &sElasticsearchDestinationDescription_VpcConfigurationDescription
-var ElasticsearchDestinationDescription_DocumentIdOptions = &sElasticsearchDestinationDescription_DocumentIdOptions
-
-var ElasticsearchDestinationUpdate = &sElasticsearchDestinationUpdate
-var ElasticsearchDestinationUpdate_RoleARN = &sElasticsearchDestinationUpdate_RoleARN
-var ElasticsearchDestinationUpdate_DomainARN = &sElasticsearchDestinationUpdate_DomainARN
-var ElasticsearchDestinationUpdate_ClusterEndpoint = &sElasticsearchDestinationUpdate_ClusterEndpoint
-var ElasticsearchDestinationUpdate_IndexName = &sElasticsearchDestinationUpdate_IndexName
-var ElasticsearchDestinationUpdate_TypeName = &sElasticsearchDestinationUpdate_TypeName
-var ElasticsearchDestinationUpdate_IndexRotationPeriod = &sElasticsearchDestinationUpdate_IndexRotationPeriod
-var ElasticsearchDestinationUpdate_BufferingHints = &sElasticsearchDestinationUpdate_BufferingHints
-var ElasticsearchDestinationUpdate_RetryOptions = &sElasticsearchDestinationUpdate_RetryOptions
-var ElasticsearchDestinationUpdate_S3Update = &sElasticsearchDestinationUpdate_S3Update
-var ElasticsearchDestinationUpdate_ProcessingConfiguration = &sElasticsearchDestinationUpdate_ProcessingConfiguration
-var ElasticsearchDestinationUpdate_CloudWatchLoggingOptions = &sElasticsearchDestinationUpdate_CloudWatchLoggingOptions
-var ElasticsearchDestinationUpdate_DocumentIdOptions = &sElasticsearchDestinationUpdate_DocumentIdOptions
-
-var _ElasticsearchDomainARN = &s_ElasticsearchDomainARN
-
-var _ElasticsearchIndexName = &s_ElasticsearchIndexName
-
-var ElasticsearchIndexRotationPeriod = &sElasticsearchIndexRotationPeriod
-var ElasticsearchIndexRotationPeriod_NoRotation = &sElasticsearchIndexRotationPeriod_NoRotation
-var ElasticsearchIndexRotationPeriod_OneHour = &sElasticsearchIndexRotationPeriod_OneHour
-var ElasticsearchIndexRotationPeriod_OneDay = &sElasticsearchIndexRotationPeriod_OneDay
-var ElasticsearchIndexRotationPeriod_OneWeek = &sElasticsearchIndexRotationPeriod_OneWeek
-var ElasticsearchIndexRotationPeriod_OneMonth = &sElasticsearchIndexRotationPeriod_OneMonth
-
-var _ElasticsearchRetryDurationInSeconds = &s_ElasticsearchRetryDurationInSeconds
-
-var ElasticsearchRetryOptions = &sElasticsearchRetryOptions
-var ElasticsearchRetryOptions_DurationInSeconds = &sElasticsearchRetryOptions_DurationInSeconds
-
-var ElasticsearchS3BackupMode = &sElasticsearchS3BackupMode
-var ElasticsearchS3BackupMode_FailedDocumentsOnly = &sElasticsearchS3BackupMode_FailedDocumentsOnly
-var ElasticsearchS3BackupMode_AllDocuments = &sElasticsearchS3BackupMode_AllDocuments
-
-var _ElasticsearchTypeName = &s_ElasticsearchTypeName
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_NoEncryptionConfig = &sEncryptionConfiguration_NoEncryptionConfig
-var EncryptionConfiguration_KMSEncryptionConfig = &sEncryptionConfiguration_KMSEncryptionConfig
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ErrorOutputPrefix = &s_ErrorOutputPrefix
-
-var ExtendedS3DestinationConfiguration = &sExtendedS3DestinationConfiguration
-var ExtendedS3DestinationConfiguration_RoleARN = &sExtendedS3DestinationConfiguration_RoleARN
-var ExtendedS3DestinationConfiguration_BucketARN = &sExtendedS3DestinationConfiguration_BucketARN
-var ExtendedS3DestinationConfiguration_Prefix = &sExtendedS3DestinationConfiguration_Prefix
-var ExtendedS3DestinationConfiguration_ErrorOutputPrefix = &sExtendedS3DestinationConfiguration_ErrorOutputPrefix
-var ExtendedS3DestinationConfiguration_BufferingHints = &sExtendedS3DestinationConfiguration_BufferingHints
-var ExtendedS3DestinationConfiguration_CompressionFormat = &sExtendedS3DestinationConfiguration_CompressionFormat
-var ExtendedS3DestinationConfiguration_EncryptionConfiguration = &sExtendedS3DestinationConfiguration_EncryptionConfiguration
-var ExtendedS3DestinationConfiguration_CloudWatchLoggingOptions = &sExtendedS3DestinationConfiguration_CloudWatchLoggingOptions
-var ExtendedS3DestinationConfiguration_ProcessingConfiguration = &sExtendedS3DestinationConfiguration_ProcessingConfiguration
-var ExtendedS3DestinationConfiguration_S3BackupMode = &sExtendedS3DestinationConfiguration_S3BackupMode
-var ExtendedS3DestinationConfiguration_S3BackupConfiguration = &sExtendedS3DestinationConfiguration_S3BackupConfiguration
-var ExtendedS3DestinationConfiguration_DataFormatConversionConfiguration = &sExtendedS3DestinationConfiguration_DataFormatConversionConfiguration
-var ExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration = &sExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration
-var ExtendedS3DestinationConfiguration_FileExtension = &sExtendedS3DestinationConfiguration_FileExtension
-var ExtendedS3DestinationConfiguration_CustomTimeZone = &sExtendedS3DestinationConfiguration_CustomTimeZone
-
-var ExtendedS3DestinationDescription = &sExtendedS3DestinationDescription
-var ExtendedS3DestinationDescription_RoleARN = &sExtendedS3DestinationDescription_RoleARN
-var ExtendedS3DestinationDescription_BucketARN = &sExtendedS3DestinationDescription_BucketARN
-var ExtendedS3DestinationDescription_Prefix = &sExtendedS3DestinationDescription_Prefix
-var ExtendedS3DestinationDescription_ErrorOutputPrefix = &sExtendedS3DestinationDescription_ErrorOutputPrefix
-var ExtendedS3DestinationDescription_BufferingHints = &sExtendedS3DestinationDescription_BufferingHints
-var ExtendedS3DestinationDescription_CompressionFormat = &sExtendedS3DestinationDescription_CompressionFormat
-var ExtendedS3DestinationDescription_EncryptionConfiguration = &sExtendedS3DestinationDescription_EncryptionConfiguration
-var ExtendedS3DestinationDescription_CloudWatchLoggingOptions = &sExtendedS3DestinationDescription_CloudWatchLoggingOptions
-var ExtendedS3DestinationDescription_ProcessingConfiguration = &sExtendedS3DestinationDescription_ProcessingConfiguration
-var ExtendedS3DestinationDescription_S3BackupMode = &sExtendedS3DestinationDescription_S3BackupMode
-var ExtendedS3DestinationDescription_S3BackupDescription = &sExtendedS3DestinationDescription_S3BackupDescription
-var ExtendedS3DestinationDescription_DataFormatConversionConfiguration = &sExtendedS3DestinationDescription_DataFormatConversionConfiguration
-var ExtendedS3DestinationDescription_DynamicPartitioningConfiguration = &sExtendedS3DestinationDescription_DynamicPartitioningConfiguration
-var ExtendedS3DestinationDescription_FileExtension = &sExtendedS3DestinationDescription_FileExtension
-var ExtendedS3DestinationDescription_CustomTimeZone = &sExtendedS3DestinationDescription_CustomTimeZone
-
-var ExtendedS3DestinationUpdate = &sExtendedS3DestinationUpdate
-var ExtendedS3DestinationUpdate_RoleARN = &sExtendedS3DestinationUpdate_RoleARN
-var ExtendedS3DestinationUpdate_BucketARN = &sExtendedS3DestinationUpdate_BucketARN
-var ExtendedS3DestinationUpdate_Prefix = &sExtendedS3DestinationUpdate_Prefix
-var ExtendedS3DestinationUpdate_ErrorOutputPrefix = &sExtendedS3DestinationUpdate_ErrorOutputPrefix
-var ExtendedS3DestinationUpdate_BufferingHints = &sExtendedS3DestinationUpdate_BufferingHints
-var ExtendedS3DestinationUpdate_CompressionFormat = &sExtendedS3DestinationUpdate_CompressionFormat
-var ExtendedS3DestinationUpdate_EncryptionConfiguration = &sExtendedS3DestinationUpdate_EncryptionConfiguration
-var ExtendedS3DestinationUpdate_CloudWatchLoggingOptions = &sExtendedS3DestinationUpdate_CloudWatchLoggingOptions
-var ExtendedS3DestinationUpdate_ProcessingConfiguration = &sExtendedS3DestinationUpdate_ProcessingConfiguration
-var ExtendedS3DestinationUpdate_S3BackupMode = &sExtendedS3DestinationUpdate_S3BackupMode
-var ExtendedS3DestinationUpdate_S3BackupUpdate = &sExtendedS3DestinationUpdate_S3BackupUpdate
-var ExtendedS3DestinationUpdate_DataFormatConversionConfiguration = &sExtendedS3DestinationUpdate_DataFormatConversionConfiguration
-var ExtendedS3DestinationUpdate_DynamicPartitioningConfiguration = &sExtendedS3DestinationUpdate_DynamicPartitioningConfiguration
-var ExtendedS3DestinationUpdate_FileExtension = &sExtendedS3DestinationUpdate_FileExtension
-var ExtendedS3DestinationUpdate_CustomTimeZone = &sExtendedS3DestinationUpdate_CustomTimeZone
-
-var FailureDescription = &sFailureDescription
-var FailureDescription_Type = &sFailureDescription_Type
-var FailureDescription_Details = &sFailureDescription_Details
-
-var _FileExtension = &s_FileExtension
-
-var _GlueDataCatalogARN = &s_GlueDataCatalogARN
-
-var _HECAcknowledgmentTimeoutInSeconds = &s_HECAcknowledgmentTimeoutInSeconds
-
-var _HECEndpoint = &s_HECEndpoint
-
-var HECEndpointType = &sHECEndpointType
-var HECEndpointType_Raw = &sHECEndpointType_Raw
-var HECEndpointType_Event = &sHECEndpointType_Event
-
-var _HECToken = &s_HECToken
-
-var HiveJsonSerDe = &sHiveJsonSerDe
-var HiveJsonSerDe_TimestampFormats = &sHiveJsonSerDe_TimestampFormats
-
-var _HttpEndpointAccessKey = &s_HttpEndpointAccessKey
-
-var _HttpEndpointAttributeName = &s_HttpEndpointAttributeName
-
-var _HttpEndpointAttributeValue = &s_HttpEndpointAttributeValue
-
-var HttpEndpointBufferingHints = &sHttpEndpointBufferingHints
-var HttpEndpointBufferingHints_SizeInMBs = &sHttpEndpointBufferingHints_SizeInMBs
-var HttpEndpointBufferingHints_IntervalInSeconds = &sHttpEndpointBufferingHints_IntervalInSeconds
-
-var _HttpEndpointBufferingIntervalInSeconds = &s_HttpEndpointBufferingIntervalInSeconds
-
-var _HttpEndpointBufferingSizeInMBs = &s_HttpEndpointBufferingSizeInMBs
-
-var HttpEndpointCommonAttribute = &sHttpEndpointCommonAttribute
-var HttpEndpointCommonAttribute_AttributeName = &sHttpEndpointCommonAttribute_AttributeName
-var HttpEndpointCommonAttribute_AttributeValue = &sHttpEndpointCommonAttribute_AttributeValue
-
-var _HttpEndpointCommonAttributesList = &s_HttpEndpointCommonAttributesList
-var _HttpEndpointCommonAttributesList_member = &s_HttpEndpointCommonAttributesList_member
-
-var HttpEndpointConfiguration = &sHttpEndpointConfiguration
-var HttpEndpointConfiguration_Url = &sHttpEndpointConfiguration_Url
-var HttpEndpointConfiguration_Name = &sHttpEndpointConfiguration_Name
-var HttpEndpointConfiguration_AccessKey = &sHttpEndpointConfiguration_AccessKey
-
-var HttpEndpointDescription = &sHttpEndpointDescription
-var HttpEndpointDescription_Url = &sHttpEndpointDescription_Url
-var HttpEndpointDescription_Name = &sHttpEndpointDescription_Name
-
-var HttpEndpointDestinationConfiguration = &sHttpEndpointDestinationConfiguration
-var HttpEndpointDestinationConfiguration_EndpointConfiguration = &sHttpEndpointDestinationConfiguration_EndpointConfiguration
-var HttpEndpointDestinationConfiguration_BufferingHints = &sHttpEndpointDestinationConfiguration_BufferingHints
-var HttpEndpointDestinationConfiguration_CloudWatchLoggingOptions = &sHttpEndpointDestinationConfiguration_CloudWatchLoggingOptions
-var HttpEndpointDestinationConfiguration_RequestConfiguration = &sHttpEndpointDestinationConfiguration_RequestConfiguration
-var HttpEndpointDestinationConfiguration_ProcessingConfiguration = &sHttpEndpointDestinationConfiguration_ProcessingConfiguration
-var HttpEndpointDestinationConfiguration_RoleARN = &sHttpEndpointDestinationConfiguration_RoleARN
-var HttpEndpointDestinationConfiguration_RetryOptions = &sHttpEndpointDestinationConfiguration_RetryOptions
-var HttpEndpointDestinationConfiguration_S3BackupMode = &sHttpEndpointDestinationConfiguration_S3BackupMode
-var HttpEndpointDestinationConfiguration_S3Configuration = &sHttpEndpointDestinationConfiguration_S3Configuration
-var HttpEndpointDestinationConfiguration_SecretsManagerConfiguration = &sHttpEndpointDestinationConfiguration_SecretsManagerConfiguration
-
-var HttpEndpointDestinationDescription = &sHttpEndpointDestinationDescription
-var HttpEndpointDestinationDescription_EndpointConfiguration = &sHttpEndpointDestinationDescription_EndpointConfiguration
-var HttpEndpointDestinationDescription_BufferingHints = &sHttpEndpointDestinationDescription_BufferingHints
-var HttpEndpointDestinationDescription_CloudWatchLoggingOptions = &sHttpEndpointDestinationDescription_CloudWatchLoggingOptions
-var HttpEndpointDestinationDescription_RequestConfiguration = &sHttpEndpointDestinationDescription_RequestConfiguration
-var HttpEndpointDestinationDescription_ProcessingConfiguration = &sHttpEndpointDestinationDescription_ProcessingConfiguration
-var HttpEndpointDestinationDescription_RoleARN = &sHttpEndpointDestinationDescription_RoleARN
-var HttpEndpointDestinationDescription_RetryOptions = &sHttpEndpointDestinationDescription_RetryOptions
-var HttpEndpointDestinationDescription_S3BackupMode = &sHttpEndpointDestinationDescription_S3BackupMode
-var HttpEndpointDestinationDescription_S3DestinationDescription = &sHttpEndpointDestinationDescription_S3DestinationDescription
-var HttpEndpointDestinationDescription_SecretsManagerConfiguration = &sHttpEndpointDestinationDescription_SecretsManagerConfiguration
-
-var HttpEndpointDestinationUpdate = &sHttpEndpointDestinationUpdate
-var HttpEndpointDestinationUpdate_EndpointConfiguration = &sHttpEndpointDestinationUpdate_EndpointConfiguration
-var HttpEndpointDestinationUpdate_BufferingHints = &sHttpEndpointDestinationUpdate_BufferingHints
-var HttpEndpointDestinationUpdate_CloudWatchLoggingOptions = &sHttpEndpointDestinationUpdate_CloudWatchLoggingOptions
-var HttpEndpointDestinationUpdate_RequestConfiguration = &sHttpEndpointDestinationUpdate_RequestConfiguration
-var HttpEndpointDestinationUpdate_ProcessingConfiguration = &sHttpEndpointDestinationUpdate_ProcessingConfiguration
-var HttpEndpointDestinationUpdate_RoleARN = &sHttpEndpointDestinationUpdate_RoleARN
-var HttpEndpointDestinationUpdate_RetryOptions = &sHttpEndpointDestinationUpdate_RetryOptions
-var HttpEndpointDestinationUpdate_S3BackupMode = &sHttpEndpointDestinationUpdate_S3BackupMode
-var HttpEndpointDestinationUpdate_S3Update = &sHttpEndpointDestinationUpdate_S3Update
-var HttpEndpointDestinationUpdate_SecretsManagerConfiguration = &sHttpEndpointDestinationUpdate_SecretsManagerConfiguration
-
-var _HttpEndpointName = &s_HttpEndpointName
-
-var HttpEndpointRequestConfiguration = &sHttpEndpointRequestConfiguration
-var HttpEndpointRequestConfiguration_ContentEncoding = &sHttpEndpointRequestConfiguration_ContentEncoding
-var HttpEndpointRequestConfiguration_CommonAttributes = &sHttpEndpointRequestConfiguration_CommonAttributes
-
-var _HttpEndpointRetryDurationInSeconds = &s_HttpEndpointRetryDurationInSeconds
-
-var HttpEndpointRetryOptions = &sHttpEndpointRetryOptions
-var HttpEndpointRetryOptions_DurationInSeconds = &sHttpEndpointRetryOptions_DurationInSeconds
-
-var HttpEndpointS3BackupMode = &sHttpEndpointS3BackupMode
-var HttpEndpointS3BackupMode_FailedDataOnly = &sHttpEndpointS3BackupMode_FailedDataOnly
-var HttpEndpointS3BackupMode_AllData = &sHttpEndpointS3BackupMode_AllData
-
-var _HttpEndpointUrl = &s_HttpEndpointUrl
-
-var IcebergDestinationConfiguration = &sIcebergDestinationConfiguration
-var IcebergDestinationConfiguration_DestinationTableConfigurationList = &sIcebergDestinationConfiguration_DestinationTableConfigurationList
-var IcebergDestinationConfiguration_SchemaEvolutionConfiguration = &sIcebergDestinationConfiguration_SchemaEvolutionConfiguration
-var IcebergDestinationConfiguration_TableCreationConfiguration = &sIcebergDestinationConfiguration_TableCreationConfiguration
-var IcebergDestinationConfiguration_BufferingHints = &sIcebergDestinationConfiguration_BufferingHints
-var IcebergDestinationConfiguration_CloudWatchLoggingOptions = &sIcebergDestinationConfiguration_CloudWatchLoggingOptions
-var IcebergDestinationConfiguration_ProcessingConfiguration = &sIcebergDestinationConfiguration_ProcessingConfiguration
-var IcebergDestinationConfiguration_S3BackupMode = &sIcebergDestinationConfiguration_S3BackupMode
-var IcebergDestinationConfiguration_RetryOptions = &sIcebergDestinationConfiguration_RetryOptions
-var IcebergDestinationConfiguration_RoleARN = &sIcebergDestinationConfiguration_RoleARN
-var IcebergDestinationConfiguration_AppendOnly = &sIcebergDestinationConfiguration_AppendOnly
-var IcebergDestinationConfiguration_CatalogConfiguration = &sIcebergDestinationConfiguration_CatalogConfiguration
-var IcebergDestinationConfiguration_S3Configuration = &sIcebergDestinationConfiguration_S3Configuration
-
-var IcebergDestinationDescription = &sIcebergDestinationDescription
-var IcebergDestinationDescription_DestinationTableConfigurationList = &sIcebergDestinationDescription_DestinationTableConfigurationList
-var IcebergDestinationDescription_SchemaEvolutionConfiguration = &sIcebergDestinationDescription_SchemaEvolutionConfiguration
-var IcebergDestinationDescription_TableCreationConfiguration = &sIcebergDestinationDescription_TableCreationConfiguration
-var IcebergDestinationDescription_BufferingHints = &sIcebergDestinationDescription_BufferingHints
-var IcebergDestinationDescription_CloudWatchLoggingOptions = &sIcebergDestinationDescription_CloudWatchLoggingOptions
-var IcebergDestinationDescription_ProcessingConfiguration = &sIcebergDestinationDescription_ProcessingConfiguration
-var IcebergDestinationDescription_S3BackupMode = &sIcebergDestinationDescription_S3BackupMode
-var IcebergDestinationDescription_RetryOptions = &sIcebergDestinationDescription_RetryOptions
-var IcebergDestinationDescription_RoleARN = &sIcebergDestinationDescription_RoleARN
-var IcebergDestinationDescription_AppendOnly = &sIcebergDestinationDescription_AppendOnly
-var IcebergDestinationDescription_CatalogConfiguration = &sIcebergDestinationDescription_CatalogConfiguration
-var IcebergDestinationDescription_S3DestinationDescription = &sIcebergDestinationDescription_S3DestinationDescription
-
-var IcebergDestinationUpdate = &sIcebergDestinationUpdate
-var IcebergDestinationUpdate_DestinationTableConfigurationList = &sIcebergDestinationUpdate_DestinationTableConfigurationList
-var IcebergDestinationUpdate_SchemaEvolutionConfiguration = &sIcebergDestinationUpdate_SchemaEvolutionConfiguration
-var IcebergDestinationUpdate_TableCreationConfiguration = &sIcebergDestinationUpdate_TableCreationConfiguration
-var IcebergDestinationUpdate_BufferingHints = &sIcebergDestinationUpdate_BufferingHints
-var IcebergDestinationUpdate_CloudWatchLoggingOptions = &sIcebergDestinationUpdate_CloudWatchLoggingOptions
-var IcebergDestinationUpdate_ProcessingConfiguration = &sIcebergDestinationUpdate_ProcessingConfiguration
-var IcebergDestinationUpdate_S3BackupMode = &sIcebergDestinationUpdate_S3BackupMode
-var IcebergDestinationUpdate_RetryOptions = &sIcebergDestinationUpdate_RetryOptions
-var IcebergDestinationUpdate_RoleARN = &sIcebergDestinationUpdate_RoleARN
-var IcebergDestinationUpdate_AppendOnly = &sIcebergDestinationUpdate_AppendOnly
-var IcebergDestinationUpdate_CatalogConfiguration = &sIcebergDestinationUpdate_CatalogConfiguration
-var IcebergDestinationUpdate_S3Configuration = &sIcebergDestinationUpdate_S3Configuration
-
-var IcebergS3BackupMode = &sIcebergS3BackupMode
-var IcebergS3BackupMode_FailedDataOnly = &sIcebergS3BackupMode_FailedDataOnly
-var IcebergS3BackupMode_AllData = &sIcebergS3BackupMode_AllData
-
-var InputFormatConfiguration = &sInputFormatConfiguration
-var InputFormatConfiguration_Deserializer = &sInputFormatConfiguration_Deserializer
-
-var _IntervalInSeconds = &s_IntervalInSeconds
-
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_message = &sInvalidArgumentException_message
-
-var InvalidKMSResourceException = &sInvalidKMSResourceException
-var InvalidKMSResourceException_code = &sInvalidKMSResourceException_code
-var InvalidKMSResourceException_message = &sInvalidKMSResourceException_message
-
-var InvalidSourceException = &sInvalidSourceException
-var InvalidSourceException_code = &sInvalidSourceException_code
-var InvalidSourceException_message = &sInvalidSourceException_message
-
-var KeyType = &sKeyType
-var KeyType_AWS_OWNED_CMK = &sKeyType_AWS_OWNED_CMK
-var KeyType_CUSTOMER_MANAGED_CMK = &sKeyType_CUSTOMER_MANAGED_CMK
-
-var _KinesisStreamARN = &s_KinesisStreamARN
-
-var KinesisStreamSourceConfiguration = &sKinesisStreamSourceConfiguration
-var KinesisStreamSourceConfiguration_KinesisStreamARN = &sKinesisStreamSourceConfiguration_KinesisStreamARN
-var KinesisStreamSourceConfiguration_RoleARN = &sKinesisStreamSourceConfiguration_RoleARN
-
-var KinesisStreamSourceDescription = &sKinesisStreamSourceDescription
-var KinesisStreamSourceDescription_KinesisStreamARN = &sKinesisStreamSourceDescription_KinesisStreamARN
-var KinesisStreamSourceDescription_RoleARN = &sKinesisStreamSourceDescription_RoleARN
-var KinesisStreamSourceDescription_DeliveryStartTimestamp = &sKinesisStreamSourceDescription_DeliveryStartTimestamp
-
-var KMSEncryptionConfig = &sKMSEncryptionConfig
-var KMSEncryptionConfig_AWSKMSKeyARN = &sKMSEncryptionConfig_AWSKMSKeyARN
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _ListDeliveryStreamsInputLimit = &s_ListDeliveryStreamsInputLimit
-
-var _ListOfNonEmptyStrings = &s_ListOfNonEmptyStrings
-var _ListOfNonEmptyStrings_member = &s_ListOfNonEmptyStrings_member
-
-var _ListOfNonEmptyStringsWithoutWhitespace = &s_ListOfNonEmptyStringsWithoutWhitespace
-var _ListOfNonEmptyStringsWithoutWhitespace_member = &s_ListOfNonEmptyStringsWithoutWhitespace_member
-
-var _ListTagsForDeliveryStreamInputLimit = &s_ListTagsForDeliveryStreamInputLimit
-
-var _ListTagsForDeliveryStreamOutputTagList = &s_ListTagsForDeliveryStreamOutputTagList
-var _ListTagsForDeliveryStreamOutputTagList_member = &s_ListTagsForDeliveryStreamOutputTagList_member
-
-var _LogGroupName = &s_LogGroupName
-
-var _LogStreamName = &s_LogStreamName
-
-var _MSKClusterARN = &s_MSKClusterARN
-
-var MSKSourceConfiguration = &sMSKSourceConfiguration
-var MSKSourceConfiguration_MSKClusterARN = &sMSKSourceConfiguration_MSKClusterARN
-var MSKSourceConfiguration_TopicName = &sMSKSourceConfiguration_TopicName
-var MSKSourceConfiguration_AuthenticationConfiguration = &sMSKSourceConfiguration_AuthenticationConfiguration
-var MSKSourceConfiguration_ReadFromTimestamp = &sMSKSourceConfiguration_ReadFromTimestamp
-
-var MSKSourceDescription = &sMSKSourceDescription
-var MSKSourceDescription_MSKClusterARN = &sMSKSourceDescription_MSKClusterARN
-var MSKSourceDescription_TopicName = &sMSKSourceDescription_TopicName
-var MSKSourceDescription_AuthenticationConfiguration = &sMSKSourceDescription_AuthenticationConfiguration
-var MSKSourceDescription_DeliveryStartTimestamp = &sMSKSourceDescription_DeliveryStartTimestamp
-var MSKSourceDescription_ReadFromTimestamp = &sMSKSourceDescription_ReadFromTimestamp
-
-var NoEncryptionConfig = &sNoEncryptionConfig
-var NoEncryptionConfig_NoEncryption = &sNoEncryptionConfig_NoEncryption
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonEmptyStringWithoutWhitespace = &s_NonEmptyStringWithoutWhitespace
-
-var _NonNegativeIntegerObject = &s_NonNegativeIntegerObject
-
-var OpenXJsonSerDe = &sOpenXJsonSerDe
-var OpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores = &sOpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores
-var OpenXJsonSerDe_CaseInsensitive = &sOpenXJsonSerDe_CaseInsensitive
-var OpenXJsonSerDe_ColumnToJsonKeyMappings = &sOpenXJsonSerDe_ColumnToJsonKeyMappings
-
-var OrcCompression = &sOrcCompression
-var OrcCompression_NONE = &sOrcCompression_NONE
-var OrcCompression_ZLIB = &sOrcCompression_ZLIB
-var OrcCompression_SNAPPY = &sOrcCompression_SNAPPY
-
-var OrcFormatVersion = &sOrcFormatVersion
-var OrcFormatVersion_V0_11 = &sOrcFormatVersion_V0_11
-var OrcFormatVersion_V0_12 = &sOrcFormatVersion_V0_12
-
-var _OrcRowIndexStride = &s_OrcRowIndexStride
-
-var OrcSerDe = &sOrcSerDe
-var OrcSerDe_StripeSizeBytes = &sOrcSerDe_StripeSizeBytes
-var OrcSerDe_BlockSizeBytes = &sOrcSerDe_BlockSizeBytes
-var OrcSerDe_RowIndexStride = &sOrcSerDe_RowIndexStride
-var OrcSerDe_EnablePadding = &sOrcSerDe_EnablePadding
-var OrcSerDe_PaddingTolerance = &sOrcSerDe_PaddingTolerance
-var OrcSerDe_Compression = &sOrcSerDe_Compression
-var OrcSerDe_BloomFilterColumns = &sOrcSerDe_BloomFilterColumns
-var OrcSerDe_BloomFilterFalsePositiveProbability = &sOrcSerDe_BloomFilterFalsePositiveProbability
-var OrcSerDe_DictionaryKeyThreshold = &sOrcSerDe_DictionaryKeyThreshold
-var OrcSerDe_FormatVersion = &sOrcSerDe_FormatVersion
-
-var _OrcStripeSizeBytes = &s_OrcStripeSizeBytes
-
-var OutputFormatConfiguration = &sOutputFormatConfiguration
-var OutputFormatConfiguration_Serializer = &sOutputFormatConfiguration_Serializer
-
-var ParquetCompression = &sParquetCompression
-var ParquetCompression_UNCOMPRESSED = &sParquetCompression_UNCOMPRESSED
-var ParquetCompression_GZIP = &sParquetCompression_GZIP
-var ParquetCompression_SNAPPY = &sParquetCompression_SNAPPY
-
-var _ParquetPageSizeBytes = &s_ParquetPageSizeBytes
-
-var ParquetSerDe = &sParquetSerDe
-var ParquetSerDe_BlockSizeBytes = &sParquetSerDe_BlockSizeBytes
-var ParquetSerDe_PageSizeBytes = &sParquetSerDe_PageSizeBytes
-var ParquetSerDe_Compression = &sParquetSerDe_Compression
-var ParquetSerDe_EnableDictionaryCompression = &sParquetSerDe_EnableDictionaryCompression
-var ParquetSerDe_MaxPaddingBytes = &sParquetSerDe_MaxPaddingBytes
-var ParquetSerDe_WriterVersion = &sParquetSerDe_WriterVersion
-
-var ParquetWriterVersion = &sParquetWriterVersion
-var ParquetWriterVersion_V1 = &sParquetWriterVersion_V1
-var ParquetWriterVersion_V2 = &sParquetWriterVersion_V2
-
-var PartitionField = &sPartitionField
-var PartitionField_SourceName = &sPartitionField_SourceName
-
-var _PartitionFields = &s_PartitionFields
-var _PartitionFields_member = &s_PartitionFields_member
-
-var PartitionSpec = &sPartitionSpec
-var PartitionSpec_Identity = &sPartitionSpec_Identity
-
-var _Password = &s_Password
-
-var _Prefix = &s_Prefix
-
-var ProcessingConfiguration = &sProcessingConfiguration
-var ProcessingConfiguration_Enabled = &sProcessingConfiguration_Enabled
-var ProcessingConfiguration_Processors = &sProcessingConfiguration_Processors
-
-var Processor = &sProcessor
-var Processor_Type = &sProcessor_Type
-var Processor_Parameters = &sProcessor_Parameters
-
-var _ProcessorList = &s_ProcessorList
-var _ProcessorList_member = &s_ProcessorList_member
-
-var ProcessorParameter = &sProcessorParameter
-var ProcessorParameter_ParameterName = &sProcessorParameter_ParameterName
-var ProcessorParameter_ParameterValue = &sProcessorParameter_ParameterValue
-
-var _ProcessorParameterList = &s_ProcessorParameterList
-var _ProcessorParameterList_member = &s_ProcessorParameterList_member
-
-var ProcessorParameterName = &sProcessorParameterName
-var ProcessorParameterName_LAMBDA_ARN = &sProcessorParameterName_LAMBDA_ARN
-var ProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES = &sProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES
-var ProcessorParameterName_METADATA_EXTRACTION_QUERY = &sProcessorParameterName_METADATA_EXTRACTION_QUERY
-var ProcessorParameterName_JSON_PARSING_ENGINE = &sProcessorParameterName_JSON_PARSING_ENGINE
-var ProcessorParameterName_ROLE_ARN = &sProcessorParameterName_ROLE_ARN
-var ProcessorParameterName_BUFFER_SIZE_IN_MB = &sProcessorParameterName_BUFFER_SIZE_IN_MB
-var ProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS = &sProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS
-var ProcessorParameterName_SUB_RECORD_TYPE = &sProcessorParameterName_SUB_RECORD_TYPE
-var ProcessorParameterName_Delimiter = &sProcessorParameterName_Delimiter
-var ProcessorParameterName_COMPRESSION_FORMAT = &sProcessorParameterName_COMPRESSION_FORMAT
-var ProcessorParameterName_DATA_MESSAGE_EXTRACTION = &sProcessorParameterName_DATA_MESSAGE_EXTRACTION
-
-var _ProcessorParameterValue = &s_ProcessorParameterValue
-
-var ProcessorType = &sProcessorType
-var ProcessorType_RecordDeAggregation = &sProcessorType_RecordDeAggregation
-var ProcessorType_Decompression = &sProcessorType_Decompression
-var ProcessorType_CloudWatchLogProcessing = &sProcessorType_CloudWatchLogProcessing
-var ProcessorType_Lambda = &sProcessorType_Lambda
-var ProcessorType_MetadataExtraction = &sProcessorType_MetadataExtraction
-var ProcessorType_AppendDelimiterToRecord = &sProcessorType_AppendDelimiterToRecord
-
-var _Proportion = &s_Proportion
-
-var _PutRecordBatchRequestEntryList = &s_PutRecordBatchRequestEntryList
-var _PutRecordBatchRequestEntryList_member = &s_PutRecordBatchRequestEntryList_member
-
-var PutRecordBatchResponseEntry = &sPutRecordBatchResponseEntry
-var PutRecordBatchResponseEntry_RecordId = &sPutRecordBatchResponseEntry_RecordId
-var PutRecordBatchResponseEntry_ErrorCode = &sPutRecordBatchResponseEntry_ErrorCode
-var PutRecordBatchResponseEntry_ErrorMessage = &sPutRecordBatchResponseEntry_ErrorMessage
-
-var _PutRecordBatchResponseEntryList = &s_PutRecordBatchResponseEntryList
-var _PutRecordBatchResponseEntryList_member = &s_PutRecordBatchResponseEntryList_member
-
-var _PutResponseRecordId = &s_PutResponseRecordId
-
-var _ReadFromTimestamp = &s_ReadFromTimestamp
-
-var Record = &sRecord
-var Record_Data = &sRecord_Data
-
-var RedshiftDestinationConfiguration = &sRedshiftDestinationConfiguration
-var RedshiftDestinationConfiguration_RoleARN = &sRedshiftDestinationConfiguration_RoleARN
-var RedshiftDestinationConfiguration_ClusterJDBCURL = &sRedshiftDestinationConfiguration_ClusterJDBCURL
-var RedshiftDestinationConfiguration_CopyCommand = &sRedshiftDestinationConfiguration_CopyCommand
-var RedshiftDestinationConfiguration_Username = &sRedshiftDestinationConfiguration_Username
-var RedshiftDestinationConfiguration_Password = &sRedshiftDestinationConfiguration_Password
-var RedshiftDestinationConfiguration_RetryOptions = &sRedshiftDestinationConfiguration_RetryOptions
-var RedshiftDestinationConfiguration_S3Configuration = &sRedshiftDestinationConfiguration_S3Configuration
-var RedshiftDestinationConfiguration_ProcessingConfiguration = &sRedshiftDestinationConfiguration_ProcessingConfiguration
-var RedshiftDestinationConfiguration_S3BackupMode = &sRedshiftDestinationConfiguration_S3BackupMode
-var RedshiftDestinationConfiguration_S3BackupConfiguration = &sRedshiftDestinationConfiguration_S3BackupConfiguration
-var RedshiftDestinationConfiguration_CloudWatchLoggingOptions = &sRedshiftDestinationConfiguration_CloudWatchLoggingOptions
-var RedshiftDestinationConfiguration_SecretsManagerConfiguration = &sRedshiftDestinationConfiguration_SecretsManagerConfiguration
-
-var RedshiftDestinationDescription = &sRedshiftDestinationDescription
-var RedshiftDestinationDescription_RoleARN = &sRedshiftDestinationDescription_RoleARN
-var RedshiftDestinationDescription_ClusterJDBCURL = &sRedshiftDestinationDescription_ClusterJDBCURL
-var RedshiftDestinationDescription_CopyCommand = &sRedshiftDestinationDescription_CopyCommand
-var RedshiftDestinationDescription_Username = &sRedshiftDestinationDescription_Username
-var RedshiftDestinationDescription_RetryOptions = &sRedshiftDestinationDescription_RetryOptions
-var RedshiftDestinationDescription_S3DestinationDescription = &sRedshiftDestinationDescription_S3DestinationDescription
-var RedshiftDestinationDescription_ProcessingConfiguration = &sRedshiftDestinationDescription_ProcessingConfiguration
-var RedshiftDestinationDescription_S3BackupMode = &sRedshiftDestinationDescription_S3BackupMode
-var RedshiftDestinationDescription_S3BackupDescription = &sRedshiftDestinationDescription_S3BackupDescription
-var RedshiftDestinationDescription_CloudWatchLoggingOptions = &sRedshiftDestinationDescription_CloudWatchLoggingOptions
-var RedshiftDestinationDescription_SecretsManagerConfiguration = &sRedshiftDestinationDescription_SecretsManagerConfiguration
-
-var RedshiftDestinationUpdate = &sRedshiftDestinationUpdate
-var RedshiftDestinationUpdate_RoleARN = &sRedshiftDestinationUpdate_RoleARN
-var RedshiftDestinationUpdate_ClusterJDBCURL = &sRedshiftDestinationUpdate_ClusterJDBCURL
-var RedshiftDestinationUpdate_CopyCommand = &sRedshiftDestinationUpdate_CopyCommand
-var RedshiftDestinationUpdate_Username = &sRedshiftDestinationUpdate_Username
-var RedshiftDestinationUpdate_Password = &sRedshiftDestinationUpdate_Password
-var RedshiftDestinationUpdate_RetryOptions = &sRedshiftDestinationUpdate_RetryOptions
-var RedshiftDestinationUpdate_S3Update = &sRedshiftDestinationUpdate_S3Update
-var RedshiftDestinationUpdate_ProcessingConfiguration = &sRedshiftDestinationUpdate_ProcessingConfiguration
-var RedshiftDestinationUpdate_S3BackupMode = &sRedshiftDestinationUpdate_S3BackupMode
-var RedshiftDestinationUpdate_S3BackupUpdate = &sRedshiftDestinationUpdate_S3BackupUpdate
-var RedshiftDestinationUpdate_CloudWatchLoggingOptions = &sRedshiftDestinationUpdate_CloudWatchLoggingOptions
-var RedshiftDestinationUpdate_SecretsManagerConfiguration = &sRedshiftDestinationUpdate_SecretsManagerConfiguration
-
-var _RedshiftRetryDurationInSeconds = &s_RedshiftRetryDurationInSeconds
-
-var RedshiftRetryOptions = &sRedshiftRetryOptions
-var RedshiftRetryOptions_DurationInSeconds = &sRedshiftRetryOptions_DurationInSeconds
-
-var RedshiftS3BackupMode = &sRedshiftS3BackupMode
-var RedshiftS3BackupMode_Disabled = &sRedshiftS3BackupMode_Disabled
-var RedshiftS3BackupMode_Enabled = &sRedshiftS3BackupMode_Enabled
-
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_message = &sResourceInUseException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RetryDurationInSeconds = &s_RetryDurationInSeconds
-
-var RetryOptions = &sRetryOptions
-var RetryOptions_DurationInSeconds = &sRetryOptions_DurationInSeconds
-
-var _RoleARN = &s_RoleARN
-
-var S3BackupMode = &sS3BackupMode
-var S3BackupMode_Disabled = &sS3BackupMode_Disabled
-var S3BackupMode_Enabled = &sS3BackupMode_Enabled
-
-var S3DestinationConfiguration = &sS3DestinationConfiguration
-var S3DestinationConfiguration_RoleARN = &sS3DestinationConfiguration_RoleARN
-var S3DestinationConfiguration_BucketARN = &sS3DestinationConfiguration_BucketARN
-var S3DestinationConfiguration_Prefix = &sS3DestinationConfiguration_Prefix
-var S3DestinationConfiguration_ErrorOutputPrefix = &sS3DestinationConfiguration_ErrorOutputPrefix
-var S3DestinationConfiguration_BufferingHints = &sS3DestinationConfiguration_BufferingHints
-var S3DestinationConfiguration_CompressionFormat = &sS3DestinationConfiguration_CompressionFormat
-var S3DestinationConfiguration_EncryptionConfiguration = &sS3DestinationConfiguration_EncryptionConfiguration
-var S3DestinationConfiguration_CloudWatchLoggingOptions = &sS3DestinationConfiguration_CloudWatchLoggingOptions
-
-var S3DestinationDescription = &sS3DestinationDescription
-var S3DestinationDescription_RoleARN = &sS3DestinationDescription_RoleARN
-var S3DestinationDescription_BucketARN = &sS3DestinationDescription_BucketARN
-var S3DestinationDescription_Prefix = &sS3DestinationDescription_Prefix
-var S3DestinationDescription_ErrorOutputPrefix = &sS3DestinationDescription_ErrorOutputPrefix
-var S3DestinationDescription_BufferingHints = &sS3DestinationDescription_BufferingHints
-var S3DestinationDescription_CompressionFormat = &sS3DestinationDescription_CompressionFormat
-var S3DestinationDescription_EncryptionConfiguration = &sS3DestinationDescription_EncryptionConfiguration
-var S3DestinationDescription_CloudWatchLoggingOptions = &sS3DestinationDescription_CloudWatchLoggingOptions
-
-var S3DestinationUpdate = &sS3DestinationUpdate
-var S3DestinationUpdate_RoleARN = &sS3DestinationUpdate_RoleARN
-var S3DestinationUpdate_BucketARN = &sS3DestinationUpdate_BucketARN
-var S3DestinationUpdate_Prefix = &sS3DestinationUpdate_Prefix
-var S3DestinationUpdate_ErrorOutputPrefix = &sS3DestinationUpdate_ErrorOutputPrefix
-var S3DestinationUpdate_BufferingHints = &sS3DestinationUpdate_BufferingHints
-var S3DestinationUpdate_CompressionFormat = &sS3DestinationUpdate_CompressionFormat
-var S3DestinationUpdate_EncryptionConfiguration = &sS3DestinationUpdate_EncryptionConfiguration
-var S3DestinationUpdate_CloudWatchLoggingOptions = &sS3DestinationUpdate_CloudWatchLoggingOptions
-
-var SchemaConfiguration = &sSchemaConfiguration
-var SchemaConfiguration_RoleARN = &sSchemaConfiguration_RoleARN
-var SchemaConfiguration_CatalogId = &sSchemaConfiguration_CatalogId
-var SchemaConfiguration_DatabaseName = &sSchemaConfiguration_DatabaseName
-var SchemaConfiguration_TableName = &sSchemaConfiguration_TableName
-var SchemaConfiguration_Region = &sSchemaConfiguration_Region
-var SchemaConfiguration_VersionId = &sSchemaConfiguration_VersionId
-
-var SchemaEvolutionConfiguration = &sSchemaEvolutionConfiguration
-var SchemaEvolutionConfiguration_Enabled = &sSchemaEvolutionConfiguration_Enabled
-
-var _SecretARN = &s_SecretARN
-
-var SecretsManagerConfiguration = &sSecretsManagerConfiguration
-var SecretsManagerConfiguration_SecretARN = &sSecretsManagerConfiguration_SecretARN
-var SecretsManagerConfiguration_RoleARN = &sSecretsManagerConfiguration_RoleARN
-var SecretsManagerConfiguration_Enabled = &sSecretsManagerConfiguration_Enabled
-
-var _SecurityGroupIdList = &s_SecurityGroupIdList
-var _SecurityGroupIdList_member = &s_SecurityGroupIdList_member
-
-var Serializer = &sSerializer
-var Serializer_ParquetSerDe = &sSerializer_ParquetSerDe
-var Serializer_OrcSerDe = &sSerializer_OrcSerDe
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var _SizeInMBs = &s_SizeInMBs
-
-var SnapshotRequestedBy = &sSnapshotRequestedBy
-var SnapshotRequestedBy_USER = &sSnapshotRequestedBy_USER
-var SnapshotRequestedBy_FIREHOSE = &sSnapshotRequestedBy_FIREHOSE
-
-var SnapshotStatus = &sSnapshotStatus
-var SnapshotStatus_IN_PROGRESS = &sSnapshotStatus_IN_PROGRESS
-var SnapshotStatus_COMPLETE = &sSnapshotStatus_COMPLETE
-var SnapshotStatus_SUSPENDED = &sSnapshotStatus_SUSPENDED
-
-var _SnowflakeAccountUrl = &s_SnowflakeAccountUrl
-
-var SnowflakeBufferingHints = &sSnowflakeBufferingHints
-var SnowflakeBufferingHints_SizeInMBs = &sSnowflakeBufferingHints_SizeInMBs
-var SnowflakeBufferingHints_IntervalInSeconds = &sSnowflakeBufferingHints_IntervalInSeconds
-
-var _SnowflakeBufferingIntervalInSeconds = &s_SnowflakeBufferingIntervalInSeconds
-
-var _SnowflakeBufferingSizeInMBs = &s_SnowflakeBufferingSizeInMBs
-
-var _SnowflakeContentColumnName = &s_SnowflakeContentColumnName
-
-var _SnowflakeDatabase = &s_SnowflakeDatabase
-
-var SnowflakeDataLoadingOption = &sSnowflakeDataLoadingOption
-var SnowflakeDataLoadingOption_JSON_MAPPING = &sSnowflakeDataLoadingOption_JSON_MAPPING
-var SnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING = &sSnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING
-var SnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING = &sSnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING
-
-var SnowflakeDestinationConfiguration = &sSnowflakeDestinationConfiguration
-var SnowflakeDestinationConfiguration_AccountUrl = &sSnowflakeDestinationConfiguration_AccountUrl
-var SnowflakeDestinationConfiguration_PrivateKey = &sSnowflakeDestinationConfiguration_PrivateKey
-var SnowflakeDestinationConfiguration_KeyPassphrase = &sSnowflakeDestinationConfiguration_KeyPassphrase
-var SnowflakeDestinationConfiguration_User = &sSnowflakeDestinationConfiguration_User
-var SnowflakeDestinationConfiguration_Database = &sSnowflakeDestinationConfiguration_Database
-var SnowflakeDestinationConfiguration_Schema = &sSnowflakeDestinationConfiguration_Schema
-var SnowflakeDestinationConfiguration_Table = &sSnowflakeDestinationConfiguration_Table
-var SnowflakeDestinationConfiguration_SnowflakeRoleConfiguration = &sSnowflakeDestinationConfiguration_SnowflakeRoleConfiguration
-var SnowflakeDestinationConfiguration_DataLoadingOption = &sSnowflakeDestinationConfiguration_DataLoadingOption
-var SnowflakeDestinationConfiguration_MetaDataColumnName = &sSnowflakeDestinationConfiguration_MetaDataColumnName
-var SnowflakeDestinationConfiguration_ContentColumnName = &sSnowflakeDestinationConfiguration_ContentColumnName
-var SnowflakeDestinationConfiguration_SnowflakeVpcConfiguration = &sSnowflakeDestinationConfiguration_SnowflakeVpcConfiguration
-var SnowflakeDestinationConfiguration_CloudWatchLoggingOptions = &sSnowflakeDestinationConfiguration_CloudWatchLoggingOptions
-var SnowflakeDestinationConfiguration_ProcessingConfiguration = &sSnowflakeDestinationConfiguration_ProcessingConfiguration
-var SnowflakeDestinationConfiguration_RoleARN = &sSnowflakeDestinationConfiguration_RoleARN
-var SnowflakeDestinationConfiguration_RetryOptions = &sSnowflakeDestinationConfiguration_RetryOptions
-var SnowflakeDestinationConfiguration_S3BackupMode = &sSnowflakeDestinationConfiguration_S3BackupMode
-var SnowflakeDestinationConfiguration_S3Configuration = &sSnowflakeDestinationConfiguration_S3Configuration
-var SnowflakeDestinationConfiguration_SecretsManagerConfiguration = &sSnowflakeDestinationConfiguration_SecretsManagerConfiguration
-var SnowflakeDestinationConfiguration_BufferingHints = &sSnowflakeDestinationConfiguration_BufferingHints
-
-var SnowflakeDestinationDescription = &sSnowflakeDestinationDescription
-var SnowflakeDestinationDescription_AccountUrl = &sSnowflakeDestinationDescription_AccountUrl
-var SnowflakeDestinationDescription_User = &sSnowflakeDestinationDescription_User
-var SnowflakeDestinationDescription_Database = &sSnowflakeDestinationDescription_Database
-var SnowflakeDestinationDescription_Schema = &sSnowflakeDestinationDescription_Schema
-var SnowflakeDestinationDescription_Table = &sSnowflakeDestinationDescription_Table
-var SnowflakeDestinationDescription_SnowflakeRoleConfiguration = &sSnowflakeDestinationDescription_SnowflakeRoleConfiguration
-var SnowflakeDestinationDescription_DataLoadingOption = &sSnowflakeDestinationDescription_DataLoadingOption
-var SnowflakeDestinationDescription_MetaDataColumnName = &sSnowflakeDestinationDescription_MetaDataColumnName
-var SnowflakeDestinationDescription_ContentColumnName = &sSnowflakeDestinationDescription_ContentColumnName
-var SnowflakeDestinationDescription_SnowflakeVpcConfiguration = &sSnowflakeDestinationDescription_SnowflakeVpcConfiguration
-var SnowflakeDestinationDescription_CloudWatchLoggingOptions = &sSnowflakeDestinationDescription_CloudWatchLoggingOptions
-var SnowflakeDestinationDescription_ProcessingConfiguration = &sSnowflakeDestinationDescription_ProcessingConfiguration
-var SnowflakeDestinationDescription_RoleARN = &sSnowflakeDestinationDescription_RoleARN
-var SnowflakeDestinationDescription_RetryOptions = &sSnowflakeDestinationDescription_RetryOptions
-var SnowflakeDestinationDescription_S3BackupMode = &sSnowflakeDestinationDescription_S3BackupMode
-var SnowflakeDestinationDescription_S3DestinationDescription = &sSnowflakeDestinationDescription_S3DestinationDescription
-var SnowflakeDestinationDescription_SecretsManagerConfiguration = &sSnowflakeDestinationDescription_SecretsManagerConfiguration
-var SnowflakeDestinationDescription_BufferingHints = &sSnowflakeDestinationDescription_BufferingHints
-
-var SnowflakeDestinationUpdate = &sSnowflakeDestinationUpdate
-var SnowflakeDestinationUpdate_AccountUrl = &sSnowflakeDestinationUpdate_AccountUrl
-var SnowflakeDestinationUpdate_PrivateKey = &sSnowflakeDestinationUpdate_PrivateKey
-var SnowflakeDestinationUpdate_KeyPassphrase = &sSnowflakeDestinationUpdate_KeyPassphrase
-var SnowflakeDestinationUpdate_User = &sSnowflakeDestinationUpdate_User
-var SnowflakeDestinationUpdate_Database = &sSnowflakeDestinationUpdate_Database
-var SnowflakeDestinationUpdate_Schema = &sSnowflakeDestinationUpdate_Schema
-var SnowflakeDestinationUpdate_Table = &sSnowflakeDestinationUpdate_Table
-var SnowflakeDestinationUpdate_SnowflakeRoleConfiguration = &sSnowflakeDestinationUpdate_SnowflakeRoleConfiguration
-var SnowflakeDestinationUpdate_DataLoadingOption = &sSnowflakeDestinationUpdate_DataLoadingOption
-var SnowflakeDestinationUpdate_MetaDataColumnName = &sSnowflakeDestinationUpdate_MetaDataColumnName
-var SnowflakeDestinationUpdate_ContentColumnName = &sSnowflakeDestinationUpdate_ContentColumnName
-var SnowflakeDestinationUpdate_CloudWatchLoggingOptions = &sSnowflakeDestinationUpdate_CloudWatchLoggingOptions
-var SnowflakeDestinationUpdate_ProcessingConfiguration = &sSnowflakeDestinationUpdate_ProcessingConfiguration
-var SnowflakeDestinationUpdate_RoleARN = &sSnowflakeDestinationUpdate_RoleARN
-var SnowflakeDestinationUpdate_RetryOptions = &sSnowflakeDestinationUpdate_RetryOptions
-var SnowflakeDestinationUpdate_S3BackupMode = &sSnowflakeDestinationUpdate_S3BackupMode
-var SnowflakeDestinationUpdate_S3Update = &sSnowflakeDestinationUpdate_S3Update
-var SnowflakeDestinationUpdate_SecretsManagerConfiguration = &sSnowflakeDestinationUpdate_SecretsManagerConfiguration
-var SnowflakeDestinationUpdate_BufferingHints = &sSnowflakeDestinationUpdate_BufferingHints
-
-var _SnowflakeKeyPassphrase = &s_SnowflakeKeyPassphrase
-
-var _SnowflakeMetaDataColumnName = &s_SnowflakeMetaDataColumnName
-
-var _SnowflakePrivateKey = &s_SnowflakePrivateKey
-
-var _SnowflakePrivateLinkVpceId = &s_SnowflakePrivateLinkVpceId
-
-var _SnowflakeRetryDurationInSeconds = &s_SnowflakeRetryDurationInSeconds
-
-var SnowflakeRetryOptions = &sSnowflakeRetryOptions
-var SnowflakeRetryOptions_DurationInSeconds = &sSnowflakeRetryOptions_DurationInSeconds
-
-var _SnowflakeRole = &s_SnowflakeRole
-
-var SnowflakeRoleConfiguration = &sSnowflakeRoleConfiguration
-var SnowflakeRoleConfiguration_Enabled = &sSnowflakeRoleConfiguration_Enabled
-var SnowflakeRoleConfiguration_SnowflakeRole = &sSnowflakeRoleConfiguration_SnowflakeRole
-
-var SnowflakeS3BackupMode = &sSnowflakeS3BackupMode
-var SnowflakeS3BackupMode_FailedDataOnly = &sSnowflakeS3BackupMode_FailedDataOnly
-var SnowflakeS3BackupMode_AllData = &sSnowflakeS3BackupMode_AllData
-
-var _SnowflakeSchema = &s_SnowflakeSchema
-
-var _SnowflakeTable = &s_SnowflakeTable
-
-var _SnowflakeUser = &s_SnowflakeUser
-
-var SnowflakeVpcConfiguration = &sSnowflakeVpcConfiguration
-var SnowflakeVpcConfiguration_PrivateLinkVpceId = &sSnowflakeVpcConfiguration_PrivateLinkVpceId
-
-var SourceDescription = &sSourceDescription
-var SourceDescription_DirectPutSourceDescription = &sSourceDescription_DirectPutSourceDescription
-var SourceDescription_KinesisStreamSourceDescription = &sSourceDescription_KinesisStreamSourceDescription
-var SourceDescription_MSKSourceDescription = &sSourceDescription_MSKSourceDescription
-var SourceDescription_DatabaseSourceDescription = &sSourceDescription_DatabaseSourceDescription
-
-var SplunkBufferingHints = &sSplunkBufferingHints
-var SplunkBufferingHints_IntervalInSeconds = &sSplunkBufferingHints_IntervalInSeconds
-var SplunkBufferingHints_SizeInMBs = &sSplunkBufferingHints_SizeInMBs
-
-var _SplunkBufferingIntervalInSeconds = &s_SplunkBufferingIntervalInSeconds
-
-var _SplunkBufferingSizeInMBs = &s_SplunkBufferingSizeInMBs
-
-var SplunkDestinationConfiguration = &sSplunkDestinationConfiguration
-var SplunkDestinationConfiguration_HECEndpoint = &sSplunkDestinationConfiguration_HECEndpoint
-var SplunkDestinationConfiguration_HECEndpointType = &sSplunkDestinationConfiguration_HECEndpointType
-var SplunkDestinationConfiguration_HECToken = &sSplunkDestinationConfiguration_HECToken
-var SplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds = &sSplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds
-var SplunkDestinationConfiguration_RetryOptions = &sSplunkDestinationConfiguration_RetryOptions
-var SplunkDestinationConfiguration_S3BackupMode = &sSplunkDestinationConfiguration_S3BackupMode
-var SplunkDestinationConfiguration_S3Configuration = &sSplunkDestinationConfiguration_S3Configuration
-var SplunkDestinationConfiguration_ProcessingConfiguration = &sSplunkDestinationConfiguration_ProcessingConfiguration
-var SplunkDestinationConfiguration_CloudWatchLoggingOptions = &sSplunkDestinationConfiguration_CloudWatchLoggingOptions
-var SplunkDestinationConfiguration_BufferingHints = &sSplunkDestinationConfiguration_BufferingHints
-var SplunkDestinationConfiguration_SecretsManagerConfiguration = &sSplunkDestinationConfiguration_SecretsManagerConfiguration
-
-var SplunkDestinationDescription = &sSplunkDestinationDescription
-var SplunkDestinationDescription_HECEndpoint = &sSplunkDestinationDescription_HECEndpoint
-var SplunkDestinationDescription_HECEndpointType = &sSplunkDestinationDescription_HECEndpointType
-var SplunkDestinationDescription_HECToken = &sSplunkDestinationDescription_HECToken
-var SplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds = &sSplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds
-var SplunkDestinationDescription_RetryOptions = &sSplunkDestinationDescription_RetryOptions
-var SplunkDestinationDescription_S3BackupMode = &sSplunkDestinationDescription_S3BackupMode
-var SplunkDestinationDescription_S3DestinationDescription = &sSplunkDestinationDescription_S3DestinationDescription
-var SplunkDestinationDescription_ProcessingConfiguration = &sSplunkDestinationDescription_ProcessingConfiguration
-var SplunkDestinationDescription_CloudWatchLoggingOptions = &sSplunkDestinationDescription_CloudWatchLoggingOptions
-var SplunkDestinationDescription_BufferingHints = &sSplunkDestinationDescription_BufferingHints
-var SplunkDestinationDescription_SecretsManagerConfiguration = &sSplunkDestinationDescription_SecretsManagerConfiguration
-
-var SplunkDestinationUpdate = &sSplunkDestinationUpdate
-var SplunkDestinationUpdate_HECEndpoint = &sSplunkDestinationUpdate_HECEndpoint
-var SplunkDestinationUpdate_HECEndpointType = &sSplunkDestinationUpdate_HECEndpointType
-var SplunkDestinationUpdate_HECToken = &sSplunkDestinationUpdate_HECToken
-var SplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds = &sSplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds
-var SplunkDestinationUpdate_RetryOptions = &sSplunkDestinationUpdate_RetryOptions
-var SplunkDestinationUpdate_S3BackupMode = &sSplunkDestinationUpdate_S3BackupMode
-var SplunkDestinationUpdate_S3Update = &sSplunkDestinationUpdate_S3Update
-var SplunkDestinationUpdate_ProcessingConfiguration = &sSplunkDestinationUpdate_ProcessingConfiguration
-var SplunkDestinationUpdate_CloudWatchLoggingOptions = &sSplunkDestinationUpdate_CloudWatchLoggingOptions
-var SplunkDestinationUpdate_BufferingHints = &sSplunkDestinationUpdate_BufferingHints
-var SplunkDestinationUpdate_SecretsManagerConfiguration = &sSplunkDestinationUpdate_SecretsManagerConfiguration
-
-var _SplunkRetryDurationInSeconds = &s_SplunkRetryDurationInSeconds
-
-var SplunkRetryOptions = &sSplunkRetryOptions
-var SplunkRetryOptions_DurationInSeconds = &sSplunkRetryOptions_DurationInSeconds
-
-var SplunkS3BackupMode = &sSplunkS3BackupMode
-var SplunkS3BackupMode_FailedEventsOnly = &sSplunkS3BackupMode_FailedEventsOnly
-var SplunkS3BackupMode_AllEvents = &sSplunkS3BackupMode_AllEvents
-
-var SSLMode = &sSSLMode
-var SSLMode_Disabled = &sSSLMode_Disabled
-var SSLMode_Enabled = &sSSLMode_Enabled
-
-var _StringWithLettersDigitsUnderscoresDots = &s_StringWithLettersDigitsUnderscoresDots
-
-var _SubnetIdList = &s_SubnetIdList
-var _SubnetIdList_member = &s_SubnetIdList_member
-
-var TableCreationConfiguration = &sTableCreationConfiguration
-var TableCreationConfiguration_Enabled = &sTableCreationConfiguration_Enabled
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagDeliveryStreamInputTagList = &s_TagDeliveryStreamInputTagList
-var _TagDeliveryStreamInputTagList_member = &s_TagDeliveryStreamInputTagList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagValue = &s_TagValue
-
-var _ThroughputHintInMBs = &s_ThroughputHintInMBs
-
-var _Timestamp = &s_Timestamp
-
-var _TopicName = &s_TopicName
-
-var _Username = &s_Username
-
-var VpcConfiguration = &sVpcConfiguration
-var VpcConfiguration_SubnetIds = &sVpcConfiguration_SubnetIds
-var VpcConfiguration_RoleARN = &sVpcConfiguration_RoleARN
-var VpcConfiguration_SecurityGroupIds = &sVpcConfiguration_SecurityGroupIds
-
-var VpcConfigurationDescription = &sVpcConfigurationDescription
-var VpcConfigurationDescription_SubnetIds = &sVpcConfigurationDescription_SubnetIds
-var VpcConfigurationDescription_RoleARN = &sVpcConfigurationDescription_RoleARN
-var VpcConfigurationDescription_SecurityGroupIds = &sVpcConfigurationDescription_SecurityGroupIds
-var VpcConfigurationDescription_VpcId = &sVpcConfigurationDescription_VpcId
-
-var _VpcEndpointServiceName = &s_VpcEndpointServiceName
-
-var _WarehouseLocation = &s_WarehouseLocation
-
-var CreateDeliveryStreamInput = &sCreateDeliveryStreamInput
-var CreateDeliveryStreamInput_DeliveryStreamName = &sCreateDeliveryStreamInput_DeliveryStreamName
-var CreateDeliveryStreamInput_DeliveryStreamType = &sCreateDeliveryStreamInput_DeliveryStreamType
-var CreateDeliveryStreamInput_DirectPutSourceConfiguration = &sCreateDeliveryStreamInput_DirectPutSourceConfiguration
-var CreateDeliveryStreamInput_KinesisStreamSourceConfiguration = &sCreateDeliveryStreamInput_KinesisStreamSourceConfiguration
-var CreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput = &sCreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput
-var CreateDeliveryStreamInput_S3DestinationConfiguration = &sCreateDeliveryStreamInput_S3DestinationConfiguration
-var CreateDeliveryStreamInput_ExtendedS3DestinationConfiguration = &sCreateDeliveryStreamInput_ExtendedS3DestinationConfiguration
-var CreateDeliveryStreamInput_RedshiftDestinationConfiguration = &sCreateDeliveryStreamInput_RedshiftDestinationConfiguration
-var CreateDeliveryStreamInput_ElasticsearchDestinationConfiguration = &sCreateDeliveryStreamInput_ElasticsearchDestinationConfiguration
-var CreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration = &sCreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration
-var CreateDeliveryStreamInput_SplunkDestinationConfiguration = &sCreateDeliveryStreamInput_SplunkDestinationConfiguration
-var CreateDeliveryStreamInput_HttpEndpointDestinationConfiguration = &sCreateDeliveryStreamInput_HttpEndpointDestinationConfiguration
-var CreateDeliveryStreamInput_Tags = &sCreateDeliveryStreamInput_Tags
-var CreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration = &sCreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration
-var CreateDeliveryStreamInput_MSKSourceConfiguration = &sCreateDeliveryStreamInput_MSKSourceConfiguration
-var CreateDeliveryStreamInput_SnowflakeDestinationConfiguration = &sCreateDeliveryStreamInput_SnowflakeDestinationConfiguration
-var CreateDeliveryStreamInput_IcebergDestinationConfiguration = &sCreateDeliveryStreamInput_IcebergDestinationConfiguration
-var CreateDeliveryStreamInput_DatabaseSourceConfiguration = &sCreateDeliveryStreamInput_DatabaseSourceConfiguration
-
-var CreateDeliveryStreamOutput = &sCreateDeliveryStreamOutput
-var CreateDeliveryStreamOutput_DeliveryStreamARN = &sCreateDeliveryStreamOutput_DeliveryStreamARN
-
-var DeleteDeliveryStreamInput = &sDeleteDeliveryStreamInput
-var DeleteDeliveryStreamInput_DeliveryStreamName = &sDeleteDeliveryStreamInput_DeliveryStreamName
-var DeleteDeliveryStreamInput_AllowForceDelete = &sDeleteDeliveryStreamInput_AllowForceDelete
-
-var DeleteDeliveryStreamOutput = &sDeleteDeliveryStreamOutput
-
-var DescribeDeliveryStreamInput = &sDescribeDeliveryStreamInput
-var DescribeDeliveryStreamInput_DeliveryStreamName = &sDescribeDeliveryStreamInput_DeliveryStreamName
-var DescribeDeliveryStreamInput_Limit = &sDescribeDeliveryStreamInput_Limit
-var DescribeDeliveryStreamInput_ExclusiveStartDestinationId = &sDescribeDeliveryStreamInput_ExclusiveStartDestinationId
-
-var DescribeDeliveryStreamOutput = &sDescribeDeliveryStreamOutput
-var DescribeDeliveryStreamOutput_DeliveryStreamDescription = &sDescribeDeliveryStreamOutput_DeliveryStreamDescription
-
-var ListDeliveryStreamsInput = &sListDeliveryStreamsInput
-var ListDeliveryStreamsInput_Limit = &sListDeliveryStreamsInput_Limit
-var ListDeliveryStreamsInput_DeliveryStreamType = &sListDeliveryStreamsInput_DeliveryStreamType
-var ListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName = &sListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName
-
-var ListDeliveryStreamsOutput = &sListDeliveryStreamsOutput
-var ListDeliveryStreamsOutput_DeliveryStreamNames = &sListDeliveryStreamsOutput_DeliveryStreamNames
-var ListDeliveryStreamsOutput_HasMoreDeliveryStreams = &sListDeliveryStreamsOutput_HasMoreDeliveryStreams
-
-var ListTagsForDeliveryStreamInput = &sListTagsForDeliveryStreamInput
-var ListTagsForDeliveryStreamInput_DeliveryStreamName = &sListTagsForDeliveryStreamInput_DeliveryStreamName
-var ListTagsForDeliveryStreamInput_ExclusiveStartTagKey = &sListTagsForDeliveryStreamInput_ExclusiveStartTagKey
-var ListTagsForDeliveryStreamInput_Limit = &sListTagsForDeliveryStreamInput_Limit
-
-var ListTagsForDeliveryStreamOutput = &sListTagsForDeliveryStreamOutput
-var ListTagsForDeliveryStreamOutput_Tags = &sListTagsForDeliveryStreamOutput_Tags
-var ListTagsForDeliveryStreamOutput_HasMoreTags = &sListTagsForDeliveryStreamOutput_HasMoreTags
-
-var PutRecordBatchInput = &sPutRecordBatchInput
-var PutRecordBatchInput_DeliveryStreamName = &sPutRecordBatchInput_DeliveryStreamName
-var PutRecordBatchInput_Records = &sPutRecordBatchInput_Records
-
-var PutRecordBatchOutput = &sPutRecordBatchOutput
-var PutRecordBatchOutput_FailedPutCount = &sPutRecordBatchOutput_FailedPutCount
-var PutRecordBatchOutput_Encrypted = &sPutRecordBatchOutput_Encrypted
-var PutRecordBatchOutput_RequestResponses = &sPutRecordBatchOutput_RequestResponses
-
-var PutRecordInput = &sPutRecordInput
-var PutRecordInput_DeliveryStreamName = &sPutRecordInput_DeliveryStreamName
-var PutRecordInput_Record = &sPutRecordInput_Record
-
-var PutRecordOutput = &sPutRecordOutput
-var PutRecordOutput_RecordId = &sPutRecordOutput_RecordId
-var PutRecordOutput_Encrypted = &sPutRecordOutput_Encrypted
-
-var StartDeliveryStreamEncryptionInput = &sStartDeliveryStreamEncryptionInput
-var StartDeliveryStreamEncryptionInput_DeliveryStreamName = &sStartDeliveryStreamEncryptionInput_DeliveryStreamName
-var StartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput = &sStartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput
-
-var StartDeliveryStreamEncryptionOutput = &sStartDeliveryStreamEncryptionOutput
-
-var StopDeliveryStreamEncryptionInput = &sStopDeliveryStreamEncryptionInput
-var StopDeliveryStreamEncryptionInput_DeliveryStreamName = &sStopDeliveryStreamEncryptionInput_DeliveryStreamName
-
-var StopDeliveryStreamEncryptionOutput = &sStopDeliveryStreamEncryptionOutput
-
-var TagDeliveryStreamInput = &sTagDeliveryStreamInput
-var TagDeliveryStreamInput_DeliveryStreamName = &sTagDeliveryStreamInput_DeliveryStreamName
-var TagDeliveryStreamInput_Tags = &sTagDeliveryStreamInput_Tags
-
-var TagDeliveryStreamOutput = &sTagDeliveryStreamOutput
-
-var UntagDeliveryStreamInput = &sUntagDeliveryStreamInput
-var UntagDeliveryStreamInput_DeliveryStreamName = &sUntagDeliveryStreamInput_DeliveryStreamName
-var UntagDeliveryStreamInput_TagKeys = &sUntagDeliveryStreamInput_TagKeys
-
-var UntagDeliveryStreamOutput = &sUntagDeliveryStreamOutput
-
-var UpdateDestinationInput = &sUpdateDestinationInput
-var UpdateDestinationInput_DeliveryStreamName = &sUpdateDestinationInput_DeliveryStreamName
-var UpdateDestinationInput_CurrentDeliveryStreamVersionId = &sUpdateDestinationInput_CurrentDeliveryStreamVersionId
-var UpdateDestinationInput_DestinationId = &sUpdateDestinationInput_DestinationId
-var UpdateDestinationInput_S3DestinationUpdate = &sUpdateDestinationInput_S3DestinationUpdate
-var UpdateDestinationInput_ExtendedS3DestinationUpdate = &sUpdateDestinationInput_ExtendedS3DestinationUpdate
-var UpdateDestinationInput_RedshiftDestinationUpdate = &sUpdateDestinationInput_RedshiftDestinationUpdate
-var UpdateDestinationInput_ElasticsearchDestinationUpdate = &sUpdateDestinationInput_ElasticsearchDestinationUpdate
-var UpdateDestinationInput_AmazonopensearchserviceDestinationUpdate = &sUpdateDestinationInput_AmazonopensearchserviceDestinationUpdate
-var UpdateDestinationInput_SplunkDestinationUpdate = &sUpdateDestinationInput_SplunkDestinationUpdate
-var UpdateDestinationInput_HttpEndpointDestinationUpdate = &sUpdateDestinationInput_HttpEndpointDestinationUpdate
-var UpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate = &sUpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate
-var UpdateDestinationInput_SnowflakeDestinationUpdate = &sUpdateDestinationInput_SnowflakeDestinationUpdate
-var UpdateDestinationInput_IcebergDestinationUpdate = &sUpdateDestinationInput_IcebergDestinationUpdate
-
-var UpdateDestinationOutput = &sUpdateDestinationOutput
-
-var Firehose_20150804 = &smithy.ServiceSchema{Schema: &s_Firehose_20150804, Version: "2015-08-04"}
+var sZDQL = s(&iZDQL, nil, nil, kO, &eZDQL)
+var slh1Y = s(&ilh1Y, nil, nil, kO, &elh1Y)
+var sjVqd = s(&ijVqd, nil, nil, kO, &ejVqd)
+var sc48s = s(&ic48s, nil, nil, kO, &ec48s)
+var s0sQX = s(&i0sQX, nil, nil, kO, &e0sQX)
+var sBwhd = s(&iBwhd, nil, nil, kO, &eBwhd)
+var seWMV = s(&ieWMV, nil, nil, kO, &eeWMV)
+var s99WP = s(&i99WP, nil, nil, kO, &e99WP)
+var sznug = s(&iznug, nil, nil, kO, &eznug)
+var sK6J0 = s(&iK6J0, nil, nil, kO, &eK6J0)
+var sEsKg = s(&iEsKg, nil, nil, kO, &eEsKg)
+var soCj5 = s(&ioCj5, nil, nil, kO, &eoCj5)
+var s0gqN = s(&i0gqN, nil, &t1, kV, &e0gqN)
+var s70ab = s(&i70ab, &m70ab, nil, kT, &e70ab)
+var s8BVd = f("IntervalInSeconds", &ir6PA, nil, nil, ki, &e8BVd)
+var saH0a = f("SizeInMBs", &idExp, nil, nil, ki, &eaH0a)
+var sr6PA = s(&ir6PA, nil, nil, ki, &er6PA)
+var sdExp = s(&idExp, nil, nil, ki, &edExp)
+var sKeqv = s(&iKeqv, nil, nil, ks, &eKeqv)
+var sv69U = s(&iv69U, &mv69U, nil, kT, &ev69U)
+var sNo5K = f("RoleARN", &ibpdh, nil, nil, ks, &eNo5K)
+var sMnpX = f("CollectionEndpoint", &iKeqv, nil, nil, ks, &eMnpX)
+var sSHpt = f("IndexName", &iOY0O, nil, nil, ks, &eSHpt)
+var sJzSE = f("BufferingHints", &i70ab, &m70ab, nil, kT, &eJzSE)
+var sBB5u = f("RetryOptions", &iP6Vb, &mP6Vb, nil, kT, &eBB5u)
+var s8Vyq = f("S3BackupMode", &iBCLO, &mBCLO, nil, ke, &e8Vyq)
+var sLbSn = f("S3Configuration", &ixPup, &mxPup, nil, kT, &eLbSn)
+var sAJDr = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eAJDr)
+var s4w4L = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &e4w4L)
+var s9k2Y = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &e9k2Y)
+var sbMxB = s(&ibMxB, &mbMxB, nil, kT, &ebMxB)
+var s4tFR = f("RoleARN", &ibpdh, nil, nil, ks, &e4tFR)
+var sgV3O = f("CollectionEndpoint", &iKeqv, nil, nil, ks, &egV3O)
+var sbcjI = f("IndexName", &iOY0O, nil, nil, ks, &ebcjI)
+var svFIa = f("BufferingHints", &i70ab, &m70ab, nil, kT, &evFIa)
+var se2os = f("RetryOptions", &iP6Vb, &mP6Vb, nil, kT, &ee2os)
+var shiju = f("S3BackupMode", &iBCLO, &mBCLO, nil, ke, &ehiju)
+var sX7nD = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &eX7nD)
+var scdz4 = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &ecdz4)
+var sdpwE = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &edpwE)
+var slFNU = f("VpcConfigurationDescription", &iLjhu, &mLjhu, nil, kT, &elFNU)
+var stb8F = s(&itb8F, &mtb8F, nil, kT, &etb8F)
+var s68i3 = f("RoleARN", &ibpdh, nil, nil, ks, &e68i3)
+var s3uVr = f("CollectionEndpoint", &iKeqv, nil, nil, ks, &e3uVr)
+var sifWA = f("IndexName", &iOY0O, nil, nil, ks, &eifWA)
+var sNCFA = f("BufferingHints", &i70ab, &m70ab, nil, kT, &eNCFA)
+var spfSE = f("RetryOptions", &iP6Vb, &mP6Vb, nil, kT, &epfSE)
+var sZ4Wj = f("S3Update", &iyGbw, &myGbw, nil, kT, &eZ4Wj)
+var sZnac = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eZnac)
+var sDV8J = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eDV8J)
+var sOY0O = s(&iOY0O, nil, nil, ks, &eOY0O)
+var sipnr = s(&iipnr, nil, nil, ki, &eipnr)
+var sP6Vb = s(&iP6Vb, &mP6Vb, nil, kT, &eP6Vb)
+var sfWen = f("DurationInSeconds", &iipnr, nil, nil, ki, &efWen)
+var sBCLO = s(&iBCLO, &mBCLO, nil, ke, &eBCLO)
+var s6yEr = f("FailedDocumentsOnly", &pUnit, nil, nil, kT, &e6yEr)
+var sYtAB = f("AllDocuments", &pUnit, nil, nil, kT, &eYtAB)
+var s7h2B = s(&i7h2B, &m7h2B, nil, kT, &e7h2B)
+var sdxy4 = f("IntervalInSeconds", &iwocs, nil, nil, ki, &edxy4)
+var squ0h = f("SizeInMBs", &iyRJ1, nil, nil, ki, &equ0h)
+var swocs = s(&iwocs, nil, nil, ki, &ewocs)
+var syRJ1 = s(&iyRJ1, nil, nil, ki, &eyRJ1)
+var s12di = s(&i12di, nil, nil, ks, &e12di)
+var sBPMG = s(&iBPMG, &mBPMG, nil, kT, &eBPMG)
+var s19Ip = f("RoleARN", &ibpdh, nil, nil, ks, &e19Ip)
+var s52qu = f("DomainARN", &iig5h, nil, nil, ks, &e52qu)
+var suSdV = f("ClusterEndpoint", &i12di, nil, nil, ks, &euSdV)
+var sm4Me = f("IndexName", &ihXUr, nil, nil, ks, &em4Me)
+var s9AXK = f("TypeName", &i67W4, nil, nil, ks, &e9AXK)
+var sgJrP = f("IndexRotationPeriod", &iImt7, &mImt7, nil, ke, &egJrP)
+var sLoQ4 = f("BufferingHints", &i7h2B, &m7h2B, nil, kT, &eLoQ4)
+var sSn2p = f("RetryOptions", &i8c7F, &m8c7F, nil, kT, &eSn2p)
+var sAHMT = f("S3BackupMode", &i59EW, &m59EW, nil, ke, &eAHMT)
+var sSDUY = f("S3Configuration", &ixPup, &mxPup, nil, kT, &eSDUY)
+var sQx17 = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eQx17)
+var sFasX = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eFasX)
+var ssZLM = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &esZLM)
+var swBll = f("DocumentIdOptions", &ilyMY, &mlyMY, nil, kT, &ewBll)
+var sdGax = s(&idGax, &mdGax, nil, kT, &edGax)
+var svvGA = f("RoleARN", &ibpdh, nil, nil, ks, &evvGA)
+var sSZXr = f("DomainARN", &iig5h, nil, nil, ks, &eSZXr)
+var sfSTe = f("ClusterEndpoint", &i12di, nil, nil, ks, &efSTe)
+var shOrB = f("IndexName", &ihXUr, nil, nil, ks, &ehOrB)
+var s8yRM = f("TypeName", &i67W4, nil, nil, ks, &e8yRM)
+var s2SL6 = f("IndexRotationPeriod", &iImt7, &mImt7, nil, ke, &e2SL6)
+var s1K2M = f("BufferingHints", &i7h2B, &m7h2B, nil, kT, &e1K2M)
+var s8fmB = f("RetryOptions", &i8c7F, &m8c7F, nil, kT, &e8fmB)
+var sr4b8 = f("S3BackupMode", &i59EW, &m59EW, nil, ke, &er4b8)
+var srq0F = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &erq0F)
+var s9qXv = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &e9qXv)
+var sjlTc = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &ejlTc)
+var sK2xW = f("VpcConfigurationDescription", &iLjhu, &mLjhu, nil, kT, &eK2xW)
+var sy7BT = f("DocumentIdOptions", &ilyMY, &mlyMY, nil, kT, &ey7BT)
+var siMh5 = s(&iiMh5, &miMh5, nil, kT, &eiMh5)
+var s0QtG = f("RoleARN", &ibpdh, nil, nil, ks, &e0QtG)
+var sB1Wq = f("DomainARN", &iig5h, nil, nil, ks, &eB1Wq)
+var swuy8 = f("ClusterEndpoint", &i12di, nil, nil, ks, &ewuy8)
+var sOOtw = f("IndexName", &ihXUr, nil, nil, ks, &eOOtw)
+var sLWZJ = f("TypeName", &i67W4, nil, nil, ks, &eLWZJ)
+var sT8in = f("IndexRotationPeriod", &iImt7, &mImt7, nil, ke, &eT8in)
+var sXpHE = f("BufferingHints", &i7h2B, &m7h2B, nil, kT, &eXpHE)
+var s0Q4e = f("RetryOptions", &i8c7F, &m8c7F, nil, kT, &e0Q4e)
+var sr8db = f("S3Update", &iyGbw, &myGbw, nil, kT, &er8db)
+var swDQ3 = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &ewDQ3)
+var sF7fm = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eF7fm)
+var snIJQ = f("DocumentIdOptions", &ilyMY, &mlyMY, nil, kT, &enIJQ)
+var sig5h = s(&iig5h, nil, nil, ks, &eig5h)
+var shXUr = s(&ihXUr, nil, nil, ks, &ehXUr)
+var sImt7 = s(&iImt7, &mImt7, nil, ke, &eImt7)
+var s2oC7 = f("NoRotation", &pUnit, nil, nil, kT, &e2oC7)
+var sy5xZ = f("OneHour", &pUnit, nil, nil, kT, &ey5xZ)
+var sqerh = f("OneDay", &pUnit, nil, nil, kT, &eqerh)
+var swQG0 = f("OneWeek", &pUnit, nil, nil, kT, &ewQG0)
+var sPI7G = f("OneMonth", &pUnit, nil, nil, kT, &ePI7G)
+var sK8zl = s(&iK8zl, nil, nil, ki, &eK8zl)
+var s8c7F = s(&i8c7F, &m8c7F, nil, kT, &e8c7F)
+var sxJKx = f("DurationInSeconds", &iK8zl, nil, nil, ki, &exJKx)
+var s59EW = s(&i59EW, &m59EW, nil, ke, &e59EW)
+var sRzPg = f("FailedDocumentsOnly", &pUnit, nil, nil, kT, &eRzPg)
+var syzTr = f("AllDocuments", &pUnit, nil, nil, kT, &eyzTr)
+var s67W4 = s(&i67W4, nil, nil, ks, &e67W4)
+var smAxj = s(&imAxj, &mmAxj, nil, kT, &emAxj)
+var shjmE = f("RoleARN", &ibpdh, nil, nil, ks, &ehjmE)
+var sppFl = f("Connectivity", &iitmV, &mitmV, nil, ke, &eppFl)
+var sb0Ej = s(&ib0Ej, nil, nil, ks, &eb0Ej)
+var s5W2A = s(&i5W2A, nil, nil, ks, &e5W2A)
+var sYe6e = s(&iYe6e, nil, nil, ki, &eYe6e)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var sYi00 = s(&iYi00, nil, nil, ks, &eYi00)
+var sfiCu = s(&ifiCu, &mfiCu, nil, kT, &efiCu)
+var sMYRT = f("SizeInMBs", &iXltV, nil, nil, ki, &eMYRT)
+var saXf0 = f("IntervalInSeconds", &iEOO4, nil, nil, ki, &eaXf0)
+var sRqrB = s(&iRqrB, &mRqrB, nil, kT, &eRqrB)
+var sBsln = f("CatalogARN", &iH36S, nil, nil, ks, &eBsln)
+var sdwFr = f("WarehouseLocation", &iiOfV, nil, nil, ks, &edwFr)
+var sT4Iu = s(&iT4Iu, &mT4Iu, nil, kT, &eT4Iu)
+var sjBdG = f("Enabled", &i3f4g, nil, nil, kz, &ejBdG)
+var ssSZB = f("LogGroupName", &iVpG3, nil, nil, ks, &esSZB)
+var sOeSg = f("LogStreamName", &isFAF, nil, nil, ks, &eOeSg)
+var syrTr = s(&iyrTr, nil, nil, ks, &eyrTr)
+var sf04U = s(&if04U, &mf04U, nil, kM, &ef04U)
+var sfFuh = f("key", &iitfv, nil, nil, ks, &efFuh)
+var sqyFD = f("value", &i5PaG, nil, nil, ks, &eqyFD)
+var snaQe = s(&inaQe, &mnaQe, nil, ke, &enaQe)
+var sZMjx = f("UNCOMPRESSED", &pUnit, nil, nil, kT, &eZMjx)
+var sQZI4 = f("GZIP", &pUnit, nil, nil, kT, &eQZI4)
+var sY0WQ = f("ZIP", &pUnit, nil, nil, kT, &eY0WQ)
+var sR43N = f("SNAPPY", &pUnit, nil, nil, kT, &eR43N)
+var s5MPg = f("HADOOP_SNAPPY", &pUnit, nil, nil, kT, &e5MPg)
+var sXhbY = s(&iXhbY, &mXhbY, &t2, kT, &eXhbY)
+var sUGpQ = f("message", &iuPT3, nil, nil, ks, &eUGpQ)
+var sitmV = s(&iitmV, &mitmV, nil, ke, &eitmV)
+var sqjaX = f("PUBLIC", &pUnit, nil, nil, kT, &eqjaX)
+var sO9aD = f("PRIVATE", &pUnit, nil, nil, kT, &eO9aD)
+var sNTi9 = s(&iNTi9, &mNTi9, nil, ke, &eNTi9)
+var sVjB1 = f("NONE", &pUnit, nil, nil, kT, &eVjB1)
+var sl2Pr = f("GZIP", &pUnit, nil, nil, kT, &el2Pr)
+var s826h = s(&i826h, &m826h, nil, kT, &e826h)
+var sKBKC = f("DataTableName", &iLtuK, nil, nil, ks, &eKBKC)
+var s5WaU = f("DataTableColumns", &iwCUv, nil, nil, ks, &e5WaU)
+var smcou = f("CopyOptions", &iLgNX, nil, nil, ks, &emcou)
+var sLgNX = s(&iLgNX, nil, nil, ks, &eLgNX)
+var sMdkJ = s(&iMdkJ, nil, nil, ks, &eMdkJ)
+var so5sx = s(&io5sx, nil, nil, kb, &eo5sx)
+var s55N7 = s(&i55N7, &m55N7, nil, kL, &e55N7)
+var shEgP = f("member", &izLDK, nil, nil, ks, &ehEgP)
+var ssa0S = s(&isa0S, &msa0S, nil, kT, &esa0S)
+var s8wMi = f("Include", &i55N7, &m55N7, nil, kL, &e8wMi)
+var sSewp = f("Exclude", &i55N7, &m55N7, nil, kL, &eSewp)
+var szLDK = s(&izLDK, nil, nil, ks, &ezLDK)
+var sE5pq = s(&iE5pq, nil, nil, ks, &eE5pq)
+var sJo73 = s(&iJo73, &mJo73, nil, kL, &eJo73)
+var sAOel = f("member", &iGBuJ, nil, nil, ks, &eAOel)
+var s9Rqb = s(&i9Rqb, &m9Rqb, nil, kT, &e9Rqb)
+var syEe1 = f("Include", &iJo73, &mJo73, nil, kL, &eyEe1)
+var sE5UI = f("Exclude", &iJo73, &mJo73, nil, kL, &eE5UI)
+var sGBuJ = s(&iGBuJ, nil, nil, ks, &eGBuJ)
+var sF47F = s(&iF47F, nil, nil, ki, &eF47F)
+var syjWQ = s(&iyjWQ, &myjWQ, nil, kT, &eyjWQ)
+var s1kPT = f("Id", &iitfv, nil, nil, ks, &e1kPT)
+var sY46z = f("Table", &iqw0O, nil, nil, ks, &eY46z)
+var szcm9 = f("RequestTimestamp", &inIVj, nil, nil, kt, &ezcm9)
+var ss091 = f("RequestedBy", &i5A5R, &m5A5R, nil, ke, &es091)
+var sdL3W = f("Status", &iJr5H, &mJr5H, nil, ke, &edL3W)
+var sTCsc = f("FailureDescription", &iutw8, &mutw8, nil, kT, &eTCsc)
+var sUZ0V = s(&iUZ0V, &mUZ0V, nil, kL, &eUZ0V)
+var sZEYX = f("member", &iyjWQ, &myjWQ, nil, kT, &eZEYX)
+var svAU5 = s(&ivAU5, &mvAU5, nil, kT, &evAU5)
+var sVyBY = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &eVyBY)
+var sy7A1 = s(&iy7A1, &my7A1, nil, kT, &ey7A1)
+var sHhiM = f("Type", &irLFF, &mrLFF, nil, ke, &eHhiM)
+var sJTEa = f("Endpoint", &iE5pq, nil, nil, ks, &eJTEa)
+var s8IQv = f("Port", &iF47F, nil, nil, ki, &e8IQv)
+var sBJVg = f("SSLMode", &iGwbd, &mGwbd, nil, ke, &eBJVg)
+var sKnJf = f("Databases", &i9Rqb, &m9Rqb, nil, kT, &eKnJf)
+var sV7ks = f("Tables", &i42ja, &m42ja, nil, kT, &eV7ks)
+var sNaz7 = f("Columns", &isa0S, &msa0S, nil, kT, &eNaz7)
+var sCSbe = f("SurrogateKeys", &ic23x, &mc23x, nil, kL, &eCSbe)
+var s3Ofv = f("SnapshotWatermarkTable", &iqw0O, nil, nil, ks, &e3Ofv)
+var stGN5 = f("DatabaseSourceAuthenticationConfiguration", &ivAU5, &mvAU5, nil, kT, &etGN5)
+var sFsQo = f("DatabaseSourceVPCConfiguration", &iJRbG, &mJRbG, nil, kT, &eFsQo)
+var sqsY7 = s(&iqsY7, &mqsY7, nil, kT, &eqsY7)
+var sAAuR = f("Type", &irLFF, &mrLFF, nil, ke, &eAAuR)
+var sDP2n = f("Endpoint", &iE5pq, nil, nil, ks, &eDP2n)
+var sLvWa = f("Port", &iF47F, nil, nil, ki, &eLvWa)
+var sbXSe = f("SSLMode", &iGwbd, &mGwbd, nil, ke, &ebXSe)
+var s03Qi = f("Databases", &i9Rqb, &m9Rqb, nil, kT, &e03Qi)
+var swogy = f("Tables", &i42ja, &m42ja, nil, kT, &ewogy)
+var sVIhp = f("Columns", &isa0S, &msa0S, nil, kT, &eVIhp)
+var sZGQp = f("SurrogateKeys", &i55N7, &m55N7, nil, kL, &eZGQp)
+var styBx = f("SnapshotWatermarkTable", &iqw0O, nil, nil, ks, &etyBx)
+var schG9 = f("SnapshotInfo", &iUZ0V, &mUZ0V, nil, kL, &echG9)
+var sedqL = f("DatabaseSourceAuthenticationConfiguration", &ivAU5, &mvAU5, nil, kT, &eedqL)
+var supJk = f("DatabaseSourceVPCConfiguration", &iJRbG, &mJRbG, nil, kT, &eupJk)
+var sJRbG = s(&iJRbG, &mJRbG, nil, kT, &eJRbG)
+var sJ7q5 = f("VpcEndpointServiceName", &i4YHQ, nil, nil, ks, &eJ7q5)
+var sc23x = s(&ic23x, &mc23x, nil, kL, &ec23x)
+var sd9wT = f("member", &iitfv, nil, nil, ks, &ed9wT)
+var sUmpZ = s(&iUmpZ, &mUmpZ, nil, kL, &eUmpZ)
+var sMIzt = f("member", &iqw0O, nil, nil, ks, &eMIzt)
+var s42ja = s(&i42ja, &m42ja, nil, kT, &e42ja)
+var sgiaU = f("Include", &iUmpZ, &mUmpZ, nil, kL, &egiaU)
+var sZdKw = f("Exclude", &iUmpZ, &mUmpZ, nil, kL, &eZdKw)
+var sqw0O = s(&iqw0O, nil, nil, ks, &eqw0O)
+var srLFF = s(&irLFF, &mrLFF, nil, ke, &erLFF)
+var sg8ZX = f("MySQL", &pUnit, nil, nil, kT, &eg8ZX)
+var soBwP = f("PostgreSQL", &pUnit, nil, nil, kT, &eoBwP)
+var sqEfd = s(&iqEfd, &mqEfd, nil, kT, &eqEfd)
+var sn8ny = f("SchemaConfiguration", &iItDL, &mItDL, nil, kT, &en8ny)
+var sqPXM = f("InputFormatConfiguration", &iU0kY, &mU0kY, nil, kT, &eqPXM)
+var sXn5I = f("OutputFormatConfiguration", &iBsZ5, &mBsZ5, nil, kT, &eXn5I)
+var sLlrd = f("Enabled", &i3f4g, nil, nil, kz, &eLlrd)
+var swCUv = s(&iwCUv, nil, nil, ks, &ewCUv)
+var sLtuK = s(&iLtuK, nil, nil, ks, &eLtuK)
+var sY3uu = s(&iY3uu, &mY3uu, nil, ke, &eY3uu)
+var sXg3t = f("FIREHOSE_DEFAULT", &pUnit, nil, nil, kT, &eXg3t)
+var skvzH = f("NO_DOCUMENT_ID", &pUnit, nil, nil, kT, &ekvzH)
+var sN847 = s(&iN847, nil, nil, kt, &eN847)
+var s1jmA = s(&i1jmA, nil, nil, ks, &e1jmA)
+var s2rxB = s(&i2rxB, &m2rxB, nil, kT, &e2rxB)
+var ssXqi = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &esXqi)
+var sJDlU = f("DeliveryStreamARN", &i1jmA, nil, nil, ks, &eJDlU)
+var sFyEt = f("DeliveryStreamStatus", &i77Nj, &m77Nj, nil, ke, &eFyEt)
+var sKxrx = f("FailureDescription", &iutw8, &mutw8, nil, kT, &eKxrx)
+var sf0cc = f("DeliveryStreamEncryptionConfiguration", &ioF6h, &moF6h, nil, kT, &ef0cc)
+var s5uXa = f("DeliveryStreamType", &icQMy, &mcQMy, nil, ke, &e5uXa)
+var sTkC0 = f("VersionId", &iERml, nil, nil, ks, &eTkC0)
+var sDZwS = f("CreateTimestamp", &inIVj, nil, nil, kt, &eDZwS)
+var s9Uup = f("LastUpdateTimestamp", &inIVj, nil, nil, kt, &e9Uup)
+var sxYH6 = f("Source", &ikyQc, &mkyQc, nil, kT, &exYH6)
+var sTFyj = f("Destinations", &iNCDM, &mNCDM, nil, kL, &eTFyj)
+var sFRKe = f("HasMoreDestinations", &i3f4g, nil, nil, kz, &eFRKe)
+var soF6h = s(&ioF6h, &moF6h, nil, kT, &eoF6h)
+var sc7Fj = f("KeyARN", &i5W2A, nil, nil, ks, &ec7Fj)
+var s2dfh = f("KeyType", &ifzFe, &mfzFe, nil, ke, &e2dfh)
+var swAHX = f("Status", &i4alX, &m4alX, nil, ke, &ewAHX)
+var sHDMt = f("FailureDescription", &iutw8, &mutw8, nil, kT, &eHDMt)
+var s6LTA = s(&i6LTA, &m6LTA, nil, kT, &e6LTA)
+var svjr7 = f("KeyARN", &i5W2A, nil, nil, ks, &evjr7)
+var sa2PS = f("KeyType", &ifzFe, &mfzFe, nil, ke, &ea2PS)
+var s4alX = s(&i4alX, &m4alX, nil, ke, &e4alX)
+var snuz6 = f("ENABLED", &pUnit, nil, nil, kT, &enuz6)
+var s5F64 = f("ENABLING", &pUnit, nil, nil, kT, &e5F64)
+var sPEEC = f("ENABLING_FAILED", &pUnit, nil, nil, kT, &ePEEC)
+var sGqG6 = f("DISABLED", &pUnit, nil, nil, kT, &eGqG6)
+var scvJV = f("DISABLING", &pUnit, nil, nil, kT, &ecvJV)
+var sLDFq = f("DISABLING_FAILED", &pUnit, nil, nil, kT, &eLDFq)
+var sPesR = s(&iPesR, &mPesR, nil, ke, &ePesR)
+var sFckL = f("VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND", &pUnit, nil, nil, kT, &eFckL)
+var sjCGR = f("VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED", &pUnit, nil, nil, kT, &ejCGR)
+var sR6r2 = f("RETIRE_KMS_GRANT_FAILED", &pUnit, nil, nil, kT, &eR6r2)
+var sMUtJ = f("CREATE_KMS_GRANT_FAILED", &pUnit, nil, nil, kT, &eMUtJ)
+var s97ge = f("KMS_ACCESS_DENIED", &pUnit, nil, nil, kT, &e97ge)
+var sr0WL = f("DISABLED_KMS_KEY", &pUnit, nil, nil, kT, &er0WL)
+var sIvZR = f("INVALID_KMS_KEY", &pUnit, nil, nil, kT, &eIvZR)
+var sfumS = f("KMS_KEY_NOT_FOUND", &pUnit, nil, nil, kT, &efumS)
+var sJNVN = f("KMS_OPT_IN_REQUIRED", &pUnit, nil, nil, kT, &eJNVN)
+var soX7J = f("CREATE_ENI_FAILED", &pUnit, nil, nil, kT, &eoX7J)
+var sU5pk = f("DELETE_ENI_FAILED", &pUnit, nil, nil, kT, &eU5pk)
+var sCvQL = f("SUBNET_NOT_FOUND", &pUnit, nil, nil, kT, &eCvQL)
+var syy4l = f("SECURITY_GROUP_NOT_FOUND", &pUnit, nil, nil, kT, &eyy4l)
+var szAVD = f("ENI_ACCESS_DENIED", &pUnit, nil, nil, kT, &ezAVD)
+var slQZ1 = f("SUBNET_ACCESS_DENIED", &pUnit, nil, nil, kT, &elQZ1)
+var sFai6 = f("SECURITY_GROUP_ACCESS_DENIED", &pUnit, nil, nil, kT, &eFai6)
+var sRsjq = f("UNKNOWN_ERROR", &pUnit, nil, nil, kT, &eRsjq)
+var s7dbI = s(&i7dbI, nil, nil, ks, &e7dbI)
+var sjsgI = s(&ijsgI, &mjsgI, nil, kL, &ejsgI)
+var sC5vQ = f("member", &i7dbI, nil, nil, ks, &eC5vQ)
+var s77Nj = s(&i77Nj, &m77Nj, nil, ke, &e77Nj)
+var srjEj = f("CREATING", &pUnit, nil, nil, kT, &erjEj)
+var soUgw = f("CREATING_FAILED", &pUnit, nil, nil, kT, &eoUgw)
+var sYpsx = f("DELETING", &pUnit, nil, nil, kT, &eYpsx)
+var saBwo = f("DELETING_FAILED", &pUnit, nil, nil, kT, &eaBwo)
+var s8s0J = f("ACTIVE", &pUnit, nil, nil, kT, &e8s0J)
+var scQMy = s(&icQMy, &mcQMy, nil, ke, &ecQMy)
+var sQXwP = f("DirectPut", &pUnit, nil, nil, kT, &eQXwP)
+var sws9I = f("KinesisStreamAsSource", &pUnit, nil, nil, kT, &ews9I)
+var s6lv3 = f("MSKAsSource", &pUnit, nil, nil, kT, &e6lv3)
+var svlE9 = f("DatabaseAsSource", &pUnit, nil, nil, kT, &evlE9)
+var sERml = s(&iERml, nil, nil, ks, &eERml)
+var sSXJZ = s(&iSXJZ, nil, nil, ki, &eSXJZ)
+var s4Yjh = s(&i4Yjh, &m4Yjh, nil, kT, &e4Yjh)
+var sfxEc = f("OpenXJsonSerDe", &iHYdH, &mHYdH, nil, kT, &efxEc)
+var sGTKz = f("HiveJsonSerDe", &iH0S3, &mH0S3, nil, kT, &eGTKz)
+var snx0i = s(&inx0i, &mnx0i, nil, kT, &enx0i)
+var sD5Yy = f("DestinationId", &imLRU, nil, nil, ks, &eD5Yy)
+var sjjth = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &ejjth)
+var sfvw2 = f("ExtendedS3DestinationDescription", &iJuHk, &mJuHk, nil, kT, &efvw2)
+var sjX8y = f("RedshiftDestinationDescription", &iMlt4, &mMlt4, nil, kT, &ejX8y)
+var s8d5K = f("ElasticsearchDestinationDescription", &iQPpN, &mQPpN, nil, kT, &e8d5K)
+var s4b7E = f("AmazonopensearchserviceDestinationDescription", &idGax, &mdGax, nil, kT, &e4b7E)
+var sQSlX = f("SplunkDestinationDescription", &imynD, &mmynD, nil, kT, &eQSlX)
+var s6wZY = f("HttpEndpointDestinationDescription", &isgmS, &msgmS, nil, kT, &e6wZY)
+var swCwn = f("SnowflakeDestinationDescription", &iKB5q, &mKB5q, nil, kT, &ewCwn)
+var s1Rpl = f("AmazonOpenSearchServerlessDestinationDescription", &ibMxB, &mbMxB, nil, kT, &e1Rpl)
+var sWfId = f("IcebergDestinationDescription", &it1oG, &mt1oG, nil, kT, &eWfId)
+var sNCDM = s(&iNCDM, &mNCDM, nil, kL, &eNCDM)
+var sw6mj = f("member", &inx0i, &mnx0i, nil, kT, &ew6mj)
+var smLRU = s(&imLRU, nil, nil, ks, &emLRU)
+var suF3B = s(&iuF3B, &muF3B, nil, kT, &euF3B)
+var sLdT7 = f("DestinationTableName", &i6Ov9, nil, nil, ks, &eLdT7)
+var sMnM5 = f("DestinationDatabaseName", &i6Ov9, nil, nil, ks, &eMnM5)
+var sKJY1 = f("UniqueKeys", &iuF0B, &muF0B, nil, kL, &eKJY1)
+var sjpvu = f("PartitionSpec", &iocFX, &mocFX, nil, kT, &ejpvu)
+var stC2y = f("S3ErrorOutputPrefix", &ipT7E, nil, nil, ks, &etC2y)
+var sSKy9 = s(&iSKy9, &mSKy9, nil, kL, &eSKy9)
+var s2gKL = f("member", &iuF3B, &muF3B, nil, kT, &e2gKL)
+var s18L4 = s(&i18L4, &m18L4, nil, kT, &e18L4)
+var sT9EM = f("ThroughputHintInMBs", &i3Xw8, nil, nil, ki, &eT9EM)
+var sFztF = s(&iFztF, &mFztF, nil, kT, &eFztF)
+var sVrUj = f("ThroughputHintInMBs", &i3Xw8, nil, nil, ki, &eVrUj)
+var slyMY = s(&ilyMY, &mlyMY, nil, kT, &elyMY)
+var swpKH = f("DefaultDocumentIdFormat", &iY3uu, &mY3uu, nil, ke, &ewpKH)
+var szSDG = s(&izSDG, &mzSDG, nil, kT, &ezSDG)
+var ssIuC = f("RetryOptions", &ifLlh, &mfLlh, nil, kT, &esIuC)
+var sENZT = f("Enabled", &i3f4g, nil, nil, kz, &eENZT)
+var smDDb = s(&imDDb, &mmDDb, nil, kT, &emDDb)
+var skDco = f("IntervalInSeconds", &ibZvA, nil, nil, ki, &ekDco)
+var sVXQt = f("SizeInMBs", &i6sM1, nil, nil, ki, &eVXQt)
+var sbZvA = s(&ibZvA, nil, nil, ki, &ebZvA)
+var s6sM1 = s(&i6sM1, nil, nil, ki, &e6sM1)
+var skWeh = s(&ikWeh, nil, nil, ks, &ekWeh)
+var saioR = s(&iaioR, &maioR, nil, kT, &eaioR)
+var skqCo = f("RoleARN", &ibpdh, nil, nil, ks, &ekqCo)
+var sRDXs = f("DomainARN", &iuArl, nil, nil, ks, &eRDXs)
+var sQVEE = f("ClusterEndpoint", &ikWeh, nil, nil, ks, &eQVEE)
+var s3yXc = f("IndexName", &itFa0, nil, nil, ks, &e3yXc)
+var sbbuB = f("TypeName", &iueFY, nil, nil, ks, &ebbuB)
+var s7lkT = f("IndexRotationPeriod", &i9PYQ, &m9PYQ, nil, ke, &e7lkT)
+var sSbIk = f("BufferingHints", &imDDb, &mmDDb, nil, kT, &eSbIk)
+var sP1NK = f("RetryOptions", &i3n8g, &m3n8g, nil, kT, &eP1NK)
+var shY9L = f("S3BackupMode", &iMPVm, &mMPVm, nil, ke, &ehY9L)
+var suKQs = f("S3Configuration", &ixPup, &mxPup, nil, kT, &euKQs)
+var stLHR = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &etLHR)
+var stSIR = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &etSIR)
+var s79zX = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &e79zX)
+var si4bD = f("DocumentIdOptions", &ilyMY, &mlyMY, nil, kT, &ei4bD)
+var sQPpN = s(&iQPpN, &mQPpN, nil, kT, &eQPpN)
+var srGaL = f("RoleARN", &ibpdh, nil, nil, ks, &erGaL)
+var sBoSI = f("DomainARN", &iuArl, nil, nil, ks, &eBoSI)
+var sg392 = f("ClusterEndpoint", &ikWeh, nil, nil, ks, &eg392)
+var sxNck = f("IndexName", &itFa0, nil, nil, ks, &exNck)
+var sr6tQ = f("TypeName", &iueFY, nil, nil, ks, &er6tQ)
+var sQ0v3 = f("IndexRotationPeriod", &i9PYQ, &m9PYQ, nil, ke, &eQ0v3)
+var s28ux = f("BufferingHints", &imDDb, &mmDDb, nil, kT, &e28ux)
+var sofas = f("RetryOptions", &i3n8g, &m3n8g, nil, kT, &eofas)
+var sn8IZ = f("S3BackupMode", &iMPVm, &mMPVm, nil, ke, &en8IZ)
+var sJ8OO = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &eJ8OO)
+var sTei7 = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eTei7)
+var sOxNR = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eOxNR)
+var sTUEo = f("VpcConfigurationDescription", &iLjhu, &mLjhu, nil, kT, &eTUEo)
+var sruvc = f("DocumentIdOptions", &ilyMY, &mlyMY, nil, kT, &eruvc)
+var st6Bd = s(&it6Bd, &mt6Bd, nil, kT, &et6Bd)
+var sScrf = f("RoleARN", &ibpdh, nil, nil, ks, &eScrf)
+var sRQnY = f("DomainARN", &iuArl, nil, nil, ks, &eRQnY)
+var sdPvT = f("ClusterEndpoint", &ikWeh, nil, nil, ks, &edPvT)
+var s8X8v = f("IndexName", &itFa0, nil, nil, ks, &e8X8v)
+var s2aUu = f("TypeName", &iueFY, nil, nil, ks, &e2aUu)
+var sCHMS = f("IndexRotationPeriod", &i9PYQ, &m9PYQ, nil, ke, &eCHMS)
+var sBbuR = f("BufferingHints", &imDDb, &mmDDb, nil, kT, &eBbuR)
+var shHJ2 = f("RetryOptions", &i3n8g, &m3n8g, nil, kT, &ehHJ2)
+var sXRrU = f("S3Update", &iyGbw, &myGbw, nil, kT, &eXRrU)
+var s5FVR = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &e5FVR)
+var svtM1 = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &evtM1)
+var siBCv = f("DocumentIdOptions", &ilyMY, &mlyMY, nil, kT, &eiBCv)
+var suArl = s(&iuArl, nil, nil, ks, &euArl)
+var stFa0 = s(&itFa0, nil, nil, ks, &etFa0)
+var s9PYQ = s(&i9PYQ, &m9PYQ, nil, ke, &e9PYQ)
+var szF1V = f("NoRotation", &pUnit, nil, nil, kT, &ezF1V)
+var salnL = f("OneHour", &pUnit, nil, nil, kT, &ealnL)
+var s373Z = f("OneDay", &pUnit, nil, nil, kT, &e373Z)
+var s7D2x = f("OneWeek", &pUnit, nil, nil, kT, &e7D2x)
+var sx7JB = f("OneMonth", &pUnit, nil, nil, kT, &ex7JB)
+var ssHyh = s(&isHyh, nil, nil, ki, &esHyh)
+var s3n8g = s(&i3n8g, &m3n8g, nil, kT, &e3n8g)
+var sAHnZ = f("DurationInSeconds", &isHyh, nil, nil, ki, &eAHnZ)
+var sMPVm = s(&iMPVm, &mMPVm, nil, ke, &eMPVm)
+var sMIc7 = f("FailedDocumentsOnly", &pUnit, nil, nil, kT, &eMIc7)
+var sOfbN = f("AllDocuments", &pUnit, nil, nil, kT, &eOfbN)
+var sueFY = s(&iueFY, nil, nil, ks, &eueFY)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var sDI9L = f("NoEncryptionConfig", &iTaU0, &mTaU0, nil, ke, &eDI9L)
+var s0RdA = f("KMSEncryptionConfig", &iOSYi, &mOSYi, nil, kT, &e0RdA)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var spT7E = s(&ipT7E, nil, nil, ks, &epT7E)
+var sfmLe = s(&ifmLe, &mfmLe, nil, kT, &efmLe)
+var s8UTi = f("RoleARN", &ibpdh, nil, nil, ks, &e8UTi)
+var s0RDE = f("BucketARN", &iYi00, nil, nil, ks, &e0RDE)
+var s5hFK = f("Prefix", &iQp43, nil, nil, ks, &e5hFK)
+var sWBJc = f("ErrorOutputPrefix", &ipT7E, nil, nil, ks, &eWBJc)
+var sIXhb = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &eIXhb)
+var sfp9I = f("CompressionFormat", &inaQe, &mnaQe, nil, ke, &efp9I)
+var s0DZ6 = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e0DZ6)
+var spgTO = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &epgTO)
+var sQDHV = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eQDHV)
+var sTVNq = f("S3BackupMode", &imo26, &mmo26, nil, ke, &eTVNq)
+var soFYG = f("S3BackupConfiguration", &ixPup, &mxPup, nil, kT, &eoFYG)
+var sHzGe = f("DataFormatConversionConfiguration", &iqEfd, &mqEfd, nil, kT, &eHzGe)
+var spVI4 = f("DynamicPartitioningConfiguration", &izSDG, &mzSDG, nil, kT, &epVI4)
+var si74J = f("FileExtension", &i9b5h, nil, nil, ks, &ei74J)
+var sf2GC = f("CustomTimeZone", &iMdkJ, nil, nil, ks, &ef2GC)
+var sJuHk = s(&iJuHk, &mJuHk, nil, kT, &eJuHk)
+var sfRHk = f("RoleARN", &ibpdh, nil, nil, ks, &efRHk)
+var sazBp = f("BucketARN", &iYi00, nil, nil, ks, &eazBp)
+var sP5a1 = f("Prefix", &iQp43, nil, nil, ks, &eP5a1)
+var sL7mC = f("ErrorOutputPrefix", &ipT7E, nil, nil, ks, &eL7mC)
+var sfSTN = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &efSTN)
+var sUGFh = f("CompressionFormat", &inaQe, &mnaQe, nil, ke, &eUGFh)
+var s0qNl = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e0qNl)
+var s11Yr = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &e11Yr)
+var s8xxk = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &e8xxk)
+var satos = f("S3BackupMode", &imo26, &mmo26, nil, ke, &eatos)
+var sZARt = f("S3BackupDescription", &iYRKJ, &mYRKJ, nil, kT, &eZARt)
+var sv7nS = f("DataFormatConversionConfiguration", &iqEfd, &mqEfd, nil, kT, &ev7nS)
+var sduBi = f("DynamicPartitioningConfiguration", &izSDG, &mzSDG, nil, kT, &eduBi)
+var senbo = f("FileExtension", &i9b5h, nil, nil, ks, &eenbo)
+var sAgVw = f("CustomTimeZone", &iMdkJ, nil, nil, ks, &eAgVw)
+var s60r6 = s(&i60r6, &m60r6, nil, kT, &e60r6)
+var s7lng = f("RoleARN", &ibpdh, nil, nil, ks, &e7lng)
+var swT8n = f("BucketARN", &iYi00, nil, nil, ks, &ewT8n)
+var sWxSw = f("Prefix", &iQp43, nil, nil, ks, &eWxSw)
+var sikOX = f("ErrorOutputPrefix", &ipT7E, nil, nil, ks, &eikOX)
+var s3zSF = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &e3zSF)
+var skTGY = f("CompressionFormat", &inaQe, &mnaQe, nil, ke, &ekTGY)
+var smtae = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &emtae)
+var sIGGo = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eIGGo)
+var sUY0P = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eUY0P)
+var sjo75 = f("S3BackupMode", &imo26, &mmo26, nil, ke, &ejo75)
+var s7UCi = f("S3BackupUpdate", &iyGbw, &myGbw, nil, kT, &e7UCi)
+var slFE9 = f("DataFormatConversionConfiguration", &iqEfd, &mqEfd, nil, kT, &elFE9)
+var sCOv2 = f("DynamicPartitioningConfiguration", &izSDG, &mzSDG, nil, kT, &eCOv2)
+var srOo4 = f("FileExtension", &i9b5h, nil, nil, ks, &erOo4)
+var sCG3H = f("CustomTimeZone", &iMdkJ, nil, nil, ks, &eCG3H)
+var sutw8 = s(&iutw8, &mutw8, nil, kT, &eutw8)
+var s9EjZ = f("Type", &iPesR, &mPesR, nil, ke, &e9EjZ)
+var stQKv = f("Details", &i5PaG, nil, nil, ks, &etQKv)
+var s9b5h = s(&i9b5h, nil, nil, ks, &e9b5h)
+var sH36S = s(&iH36S, nil, nil, ks, &eH36S)
+var sA5No = s(&iA5No, nil, nil, ki, &eA5No)
+var s8pIK = s(&i8pIK, nil, nil, ks, &e8pIK)
+var swQb4 = s(&iwQb4, &mwQb4, nil, ke, &ewQb4)
+var spi1s = f("Raw", &pUnit, nil, nil, kT, &epi1s)
+var sTTrv = f("Event", &pUnit, nil, nil, kT, &eTTrv)
+var sxnG2 = s(&ixnG2, nil, nil, ks, &exnG2)
+var sH0S3 = s(&iH0S3, &mH0S3, nil, kT, &eH0S3)
+var sdDqr = f("TimestampFormats", &ikBAA, &mkBAA, nil, kL, &edDqr)
+var sN8bp = s(&iN8bp, nil, &t3, ks, &eN8bp)
+var sMBBG = s(&iMBBG, nil, &t3, ks, &eMBBG)
+var s2sm3 = s(&i2sm3, nil, &t3, ks, &e2sm3)
+var smBUq = s(&imBUq, &mmBUq, nil, kT, &emBUq)
+var sHrJ1 = f("SizeInMBs", &i3H2d, nil, nil, ki, &eHrJ1)
+var spEAF = f("IntervalInSeconds", &iU4mh, nil, nil, ki, &epEAF)
+var sU4mh = s(&iU4mh, nil, nil, ki, &eU4mh)
+var s3H2d = s(&i3H2d, nil, nil, ki, &e3H2d)
+var suOyz = s(&iuOyz, &muOyz, nil, kT, &euOyz)
+var spIPb = f("AttributeName", &iMBBG, nil, &t4, ks, &epIPb)
+var sBgPM = f("AttributeValue", &i2sm3, nil, &t4, ks, &eBgPM)
+var sA64G = s(&iA64G, &mA64G, nil, kL, &eA64G)
+var sAUTr = f("member", &iuOyz, &muOyz, nil, kT, &eAUTr)
+var sWr3b = s(&iWr3b, &mWr3b, nil, kT, &eWr3b)
+var s4Skh = f("Url", &iPAwx, nil, &t4, ks, &e4Skh)
+var sOApA = f("Name", &iG9YD, nil, nil, ks, &eOApA)
+var sP5Nq = f("AccessKey", &iN8bp, nil, &t4, ks, &eP5Nq)
+var sVEV4 = s(&iVEV4, &mVEV4, nil, kT, &eVEV4)
+var sSwGX = f("Url", &iPAwx, nil, &t4, ks, &eSwGX)
+var src4s = f("Name", &iG9YD, nil, nil, ks, &erc4s)
+var sbQ7P = s(&ibQ7P, &mbQ7P, nil, kT, &ebQ7P)
+var sK2cT = f("EndpointConfiguration", &iWr3b, &mWr3b, nil, kT, &eK2cT)
+var seRX3 = f("BufferingHints", &imBUq, &mmBUq, nil, kT, &eeRX3)
+var srUSj = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &erUSj)
+var sOmZI = f("RequestConfiguration", &izgec, &mzgec, nil, kT, &eOmZI)
+var s7N1M = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &e7N1M)
+var s1DqA = f("RoleARN", &ibpdh, nil, nil, ks, &e1DqA)
+var sueND = f("RetryOptions", &iX4gM, &mX4gM, nil, kT, &eueND)
+var sYsX2 = f("S3BackupMode", &iADMS, &mADMS, nil, ke, &eYsX2)
+var sF9eX = f("S3Configuration", &ixPup, &mxPup, nil, kT, &eF9eX)
+var sHCC6 = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &eHCC6)
+var ssgmS = s(&isgmS, &msgmS, nil, kT, &esgmS)
+var s3uU3 = f("EndpointConfiguration", &iVEV4, &mVEV4, nil, kT, &e3uU3)
+var sPdNx = f("BufferingHints", &imBUq, &mmBUq, nil, kT, &ePdNx)
+var sB1qQ = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eB1qQ)
+var sS0Ld = f("RequestConfiguration", &izgec, &mzgec, nil, kT, &eS0Ld)
+var soqrH = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eoqrH)
+var sv1Zh = f("RoleARN", &ibpdh, nil, nil, ks, &ev1Zh)
+var sF8nl = f("RetryOptions", &iX4gM, &mX4gM, nil, kT, &eF8nl)
+var slCB7 = f("S3BackupMode", &iADMS, &mADMS, nil, ke, &elCB7)
+var snTnD = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &enTnD)
+var sE4bU = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &eE4bU)
+var s4cnw = s(&i4cnw, &m4cnw, nil, kT, &e4cnw)
+var shtO4 = f("EndpointConfiguration", &iWr3b, &mWr3b, nil, kT, &ehtO4)
+var sGQHu = f("BufferingHints", &imBUq, &mmBUq, nil, kT, &eGQHu)
+var sxM6v = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &exM6v)
+var sb3v7 = f("RequestConfiguration", &izgec, &mzgec, nil, kT, &eb3v7)
+var sVXWX = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eVXWX)
+var sR4F6 = f("RoleARN", &ibpdh, nil, nil, ks, &eR4F6)
+var sg00L = f("RetryOptions", &iX4gM, &mX4gM, nil, kT, &eg00L)
+var sDIZN = f("S3BackupMode", &iADMS, &mADMS, nil, ke, &eDIZN)
+var s6AFc = f("S3Update", &iyGbw, &myGbw, nil, kT, &e6AFc)
+var sewzu = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &eewzu)
+var sG9YD = s(&iG9YD, nil, nil, ks, &eG9YD)
+var szgec = s(&izgec, &mzgec, nil, kT, &ezgec)
+var shA3b = f("ContentEncoding", &iNTi9, &mNTi9, nil, ke, &ehA3b)
+var sk5S8 = f("CommonAttributes", &iA64G, &mA64G, nil, kL, &ek5S8)
+var sJeMF = s(&iJeMF, nil, nil, ki, &eJeMF)
+var sX4gM = s(&iX4gM, &mX4gM, nil, kT, &eX4gM)
+var sjN2d = f("DurationInSeconds", &iJeMF, nil, nil, ki, &ejN2d)
+var sADMS = s(&iADMS, &mADMS, nil, ke, &eADMS)
+var sPFsd = f("FailedDataOnly", &pUnit, nil, nil, kT, &ePFsd)
+var sQd2c = f("AllData", &pUnit, nil, nil, kT, &eQd2c)
+var sPAwx = s(&iPAwx, nil, &t3, ks, &ePAwx)
+var sVzzF = s(&iVzzF, &mVzzF, nil, kT, &eVzzF)
+var s6sGU = f("DestinationTableConfigurationList", &iSKy9, &mSKy9, nil, kL, &e6sGU)
+var szXID = f("SchemaEvolutionConfiguration", &iXK85, &mXK85, nil, kT, &ezXID)
+var sgmyO = f("TableCreationConfiguration", &iESvR, &mESvR, nil, kT, &egmyO)
+var sZcNm = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &eZcNm)
+var soNiE = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eoNiE)
+var shTHW = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &ehTHW)
+var slwjY = f("S3BackupMode", &iWr5W, &mWr5W, nil, ke, &elwjY)
+var sd6Dw = f("RetryOptions", &ifLlh, &mfLlh, nil, kT, &ed6Dw)
+var skoIz = f("RoleARN", &ibpdh, nil, nil, ks, &ekoIz)
+var sjsuW = f("AppendOnly", &i3f4g, nil, nil, kz, &ejsuW)
+var spXR2 = f("CatalogConfiguration", &iRqrB, &mRqrB, nil, kT, &epXR2)
+var skQvc = f("S3Configuration", &ixPup, &mxPup, nil, kT, &ekQvc)
+var st1oG = s(&it1oG, &mt1oG, nil, kT, &et1oG)
+var sG3nq = f("DestinationTableConfigurationList", &iSKy9, &mSKy9, nil, kL, &eG3nq)
+var sjQt7 = f("SchemaEvolutionConfiguration", &iXK85, &mXK85, nil, kT, &ejQt7)
+var sNbK9 = f("TableCreationConfiguration", &iESvR, &mESvR, nil, kT, &eNbK9)
+var sGWbm = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &eGWbm)
+var syRnz = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eyRnz)
+var sqpFl = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eqpFl)
+var s1DrS = f("S3BackupMode", &iWr5W, &mWr5W, nil, ke, &e1DrS)
+var sjQUa = f("RetryOptions", &ifLlh, &mfLlh, nil, kT, &ejQUa)
+var sbwsY = f("RoleARN", &ibpdh, nil, nil, ks, &ebwsY)
+var sjwWa = f("AppendOnly", &i3f4g, nil, nil, kz, &ejwWa)
+var sU8Iw = f("CatalogConfiguration", &iRqrB, &mRqrB, nil, kT, &eU8Iw)
+var sEMK3 = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &eEMK3)
+var s058Q = s(&i058Q, &m058Q, nil, kT, &e058Q)
+var setde = f("DestinationTableConfigurationList", &iSKy9, &mSKy9, nil, kL, &eetde)
+var sFgbz = f("SchemaEvolutionConfiguration", &iXK85, &mXK85, nil, kT, &eFgbz)
+var sQu48 = f("TableCreationConfiguration", &iESvR, &mESvR, nil, kT, &eQu48)
+var sYI5D = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &eYI5D)
+var sQ8Td = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eQ8Td)
+var szmpn = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &ezmpn)
+var saZ11 = f("S3BackupMode", &iWr5W, &mWr5W, nil, ke, &eaZ11)
+var svERz = f("RetryOptions", &ifLlh, &mfLlh, nil, kT, &evERz)
+var sZnrL = f("RoleARN", &ibpdh, nil, nil, ks, &eZnrL)
+var soRVc = f("AppendOnly", &i3f4g, nil, nil, kz, &eoRVc)
+var s2I8t = f("CatalogConfiguration", &iRqrB, &mRqrB, nil, kT, &e2I8t)
+var saqyA = f("S3Configuration", &ixPup, &mxPup, nil, kT, &eaqyA)
+var sWr5W = s(&iWr5W, &mWr5W, nil, ke, &eWr5W)
+var sOfNn = f("FailedDataOnly", &pUnit, nil, nil, kT, &eOfNn)
+var sTShK = f("AllData", &pUnit, nil, nil, kT, &eTShK)
+var sU0kY = s(&iU0kY, &mU0kY, nil, kT, &eU0kY)
+var sepv8 = f("Deserializer", &i4Yjh, &m4Yjh, nil, kT, &eepv8)
+var sEOO4 = s(&iEOO4, nil, nil, ki, &eEOO4)
+var sUyIE = s(&iUyIE, &mUyIE, &t2, kT, &eUyIE)
+var sS78C = f("message", &iuPT3, nil, nil, ks, &eS78C)
+var sfK6O = s(&ifK6O, &mfK6O, &t2, kT, &efK6O)
+var ssbM0 = f("code", &iw8IN, nil, nil, ks, &esbM0)
+var s6SkI = f("message", &iuPT3, nil, nil, ks, &e6SkI)
+var sg9DR = s(&ig9DR, &mg9DR, &t2, kT, &eg9DR)
+var sxXBq = f("code", &iw8IN, nil, nil, ks, &exXBq)
+var srlPU = f("message", &iuPT3, nil, nil, ks, &erlPU)
+var sfzFe = s(&ifzFe, &mfzFe, nil, ke, &efzFe)
+var sFUQp = f("AWS_OWNED_CMK", &pUnit, nil, nil, kT, &eFUQp)
+var sobXb = f("CUSTOMER_MANAGED_CMK", &pUnit, nil, nil, kT, &eobXb)
+var sUOhw = s(&iUOhw, nil, nil, ks, &eUOhw)
+var sPFRW = s(&iPFRW, &mPFRW, nil, kT, &ePFRW)
+var sQeNX = f("KinesisStreamARN", &iUOhw, nil, nil, ks, &eQeNX)
+var sdNW2 = f("RoleARN", &ibpdh, nil, nil, ks, &edNW2)
+var s4lJP = s(&i4lJP, &m4lJP, nil, kT, &e4lJP)
+var srnMG = f("KinesisStreamARN", &iUOhw, nil, nil, ks, &ernMG)
+var sUjYs = f("RoleARN", &ibpdh, nil, nil, ks, &eUjYs)
+var sojwa = f("DeliveryStartTimestamp", &iN847, nil, nil, kt, &eojwa)
+var sOSYi = s(&iOSYi, &mOSYi, nil, kT, &eOSYi)
+var sRMPb = f("AWSKMSKeyARN", &ib0Ej, nil, nil, ks, &eRMPb)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sGLt8 = s(&iGLt8, nil, nil, ki, &eGLt8)
+var skBAA = s(&ikBAA, &mkBAA, nil, kL, &ekBAA)
+var syFbe = f("member", &i5PaG, nil, nil, ks, &eyFbe)
+var suF0B = s(&iuF0B, &muF0B, nil, kL, &euF0B)
+var slC7B = f("member", &iitfv, nil, nil, ks, &elC7B)
+var sYzcl = s(&iYzcl, nil, nil, ki, &eYzcl)
+var s1nba = s(&i1nba, &m1nba, nil, kL, &e1nba)
+var sAWGZ = f("member", &i40B7, &m40B7, nil, kT, &eAWGZ)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var ssFAF = s(&isFAF, nil, nil, ks, &esFAF)
+var s4Uzn = s(&i4Uzn, nil, nil, ks, &e4Uzn)
+var sxm6k = s(&ixm6k, &mxm6k, nil, kT, &exm6k)
+var sfDfE = f("MSKClusterARN", &i4Uzn, nil, nil, ks, &efDfE)
+var smvUh = f("TopicName", &iIv3H, nil, nil, ks, &emvUh)
+var sagB1 = f("AuthenticationConfiguration", &imAxj, &mmAxj, nil, kT, &eagB1)
+var sH9Hq = f("ReadFromTimestamp", &iW67b, nil, nil, kt, &eH9Hq)
+var shlyD = s(&ihlyD, &mhlyD, nil, kT, &ehlyD)
+var syT98 = f("MSKClusterARN", &i4Uzn, nil, nil, ks, &eyT98)
+var szuYg = f("TopicName", &iIv3H, nil, nil, ks, &ezuYg)
+var soyGg = f("AuthenticationConfiguration", &imAxj, &mmAxj, nil, kT, &eoyGg)
+var sBpE5 = f("DeliveryStartTimestamp", &iN847, nil, nil, kt, &eBpE5)
+var sdn1s = f("ReadFromTimestamp", &iW67b, nil, nil, kt, &edn1s)
+var sTaU0 = s(&iTaU0, &mTaU0, nil, ke, &eTaU0)
+var sTnKg = f("NoEncryption", &pUnit, nil, nil, kT, &eTnKg)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sitfv = s(&iitfv, nil, nil, ks, &eitfv)
+var sPugc = s(&iPugc, nil, nil, ki, &ePugc)
+var sHYdH = s(&iHYdH, &mHYdH, nil, kT, &eHYdH)
+var skdU0 = f("ConvertDotsInJsonKeysToUnderscores", &i3f4g, nil, nil, kz, &ekdU0)
+var srX0L = f("CaseInsensitive", &i3f4g, nil, nil, kz, &erX0L)
+var sSFCZ = f("ColumnToJsonKeyMappings", &if04U, &mf04U, nil, kM, &eSFCZ)
+var sePmV = s(&iePmV, &mePmV, nil, ke, &eePmV)
+var sH6ut = f("NONE", &pUnit, nil, nil, kT, &eH6ut)
+var s5wMW = f("ZLIB", &pUnit, nil, nil, kT, &e5wMW)
+var scHYW = f("SNAPPY", &pUnit, nil, nil, kT, &ecHYW)
+var skia6 = s(&ikia6, &mkia6, nil, ke, &ekia6)
+var sNfRl = f("V0_11", &pUnit, nil, nil, kT, &eNfRl)
+var saW2R = f("V0_12", &pUnit, nil, nil, kT, &eaW2R)
+var scVP6 = s(&icVP6, nil, nil, ki, &ecVP6)
+var sUue4 = s(&iUue4, &mUue4, nil, kT, &eUue4)
+var sMEGI = f("StripeSizeBytes", &iI3P6, nil, nil, ki, &eMEGI)
+var sXWbV = f("BlockSizeBytes", &iYe6e, nil, nil, ki, &eXWbV)
+var s3aSd = f("RowIndexStride", &icVP6, nil, nil, ki, &e3aSd)
+var sKHxh = f("EnablePadding", &i3f4g, nil, nil, kz, &eKHxh)
+var sQkFr = f("PaddingTolerance", &i7YhM, nil, nil, kx, &eQkFr)
+var sJU0J = f("Compression", &iePmV, &mePmV, nil, ke, &eJU0J)
+var sI15D = f("BloomFilterColumns", &iuF0B, &muF0B, nil, kL, &eI15D)
+var skXEW = f("BloomFilterFalsePositiveProbability", &i7YhM, nil, nil, kx, &ekXEW)
+var s69hE = f("DictionaryKeyThreshold", &i7YhM, nil, nil, kx, &e69hE)
+var sl36R = f("FormatVersion", &ikia6, &mkia6, nil, ke, &el36R)
+var sI3P6 = s(&iI3P6, nil, nil, ki, &eI3P6)
+var sBsZ5 = s(&iBsZ5, &mBsZ5, nil, kT, &eBsZ5)
+var swiFb = f("Serializer", &iPh01, &mPh01, nil, kT, &ewiFb)
+var sbyFP = s(&ibyFP, &mbyFP, nil, ke, &ebyFP)
+var sNpjt = f("UNCOMPRESSED", &pUnit, nil, nil, kT, &eNpjt)
+var sdyIY = f("GZIP", &pUnit, nil, nil, kT, &edyIY)
+var s5hH6 = f("SNAPPY", &pUnit, nil, nil, kT, &e5hH6)
+var slweK = s(&ilweK, nil, nil, ki, &elweK)
+var spzkv = s(&ipzkv, &mpzkv, nil, kT, &epzkv)
+var sQLw6 = f("BlockSizeBytes", &iYe6e, nil, nil, ki, &eQLw6)
+var scmUS = f("PageSizeBytes", &ilweK, nil, nil, ki, &ecmUS)
+var seIE5 = f("Compression", &ibyFP, &mbyFP, nil, ke, &eeIE5)
+var sRicd = f("EnableDictionaryCompression", &i3f4g, nil, nil, kz, &eRicd)
+var sR1wV = f("MaxPaddingBytes", &iPugc, nil, nil, ki, &eR1wV)
+var sPDcW = f("WriterVersion", &iUKce, &mUKce, nil, ke, &ePDcW)
+var sUKce = s(&iUKce, &mUKce, nil, ke, &eUKce)
+var sFG5r = f("V1", &pUnit, nil, nil, kT, &eFG5r)
+var sYDzQ = f("V2", &pUnit, nil, nil, kT, &eYDzQ)
+var seRrh = s(&ieRrh, &meRrh, nil, kT, &eeRrh)
+var sizdG = f("SourceName", &iitfv, nil, nil, ks, &eizdG)
+var sCwHw = s(&iCwHw, &mCwHw, nil, kL, &eCwHw)
+var s3ibx = f("member", &ieRrh, &meRrh, nil, kT, &e3ibx)
+var socFX = s(&iocFX, &mocFX, nil, kT, &eocFX)
+var scgZX = f("Identity", &iCwHw, &mCwHw, nil, kL, &ecgZX)
+var sk0cx = s(&ik0cx, nil, &t3, ks, &ek0cx)
+var sQp43 = s(&iQp43, nil, nil, ks, &eQp43)
+var ss5xT = s(&is5xT, &ms5xT, nil, kT, &es5xT)
+var s4cnq = f("Enabled", &i3f4g, nil, nil, kz, &e4cnq)
+var sLEfx = f("Processors", &iQSrJ, &mQSrJ, nil, kL, &eLEfx)
+var s4ugN = s(&i4ugN, &m4ugN, nil, kT, &e4ugN)
+var sdKQP = f("Type", &iFOBM, &mFOBM, nil, ke, &edKQP)
+var sC02U = f("Parameters", &i2L5F, &m2L5F, nil, kL, &eC02U)
+var sQSrJ = s(&iQSrJ, &mQSrJ, nil, kL, &eQSrJ)
+var srU8x = f("member", &i4ugN, &m4ugN, nil, kT, &erU8x)
+var s0ntd = s(&i0ntd, &m0ntd, nil, kT, &e0ntd)
+var ssKvf = f("ParameterName", &iN8F6, &mN8F6, nil, ke, &esKvf)
+var sPq4W = f("ParameterValue", &io4VT, nil, nil, ks, &ePq4W)
+var s2L5F = s(&i2L5F, &m2L5F, nil, kL, &e2L5F)
+var s6vmK = f("member", &i0ntd, &m0ntd, nil, kT, &e6vmK)
+var sN8F6 = s(&iN8F6, &mN8F6, nil, ke, &eN8F6)
+var sc8wA = f("LAMBDA_ARN", &pUnit, nil, nil, kT, &ec8wA)
+var snynm = f("LAMBDA_NUMBER_OF_RETRIES", &pUnit, nil, nil, kT, &enynm)
+var spD16 = f("METADATA_EXTRACTION_QUERY", &pUnit, nil, nil, kT, &epD16)
+var sdNCg = f("JSON_PARSING_ENGINE", &pUnit, nil, nil, kT, &edNCg)
+var sz0Kv = f("ROLE_ARN", &pUnit, nil, nil, kT, &ez0Kv)
+var sCopD = f("BUFFER_SIZE_IN_MB", &pUnit, nil, nil, kT, &eCopD)
+var sbNX3 = f("BUFFER_INTERVAL_IN_SECONDS", &pUnit, nil, nil, kT, &ebNX3)
+var styrU = f("SUB_RECORD_TYPE", &pUnit, nil, nil, kT, &etyrU)
+var sqieP = f("Delimiter", &pUnit, nil, nil, kT, &eqieP)
+var s0e59 = f("COMPRESSION_FORMAT", &pUnit, nil, nil, kT, &e0e59)
+var sUhi9 = f("DATA_MESSAGE_EXTRACTION", &pUnit, nil, nil, kT, &eUhi9)
+var so4VT = s(&io4VT, nil, nil, ks, &eo4VT)
+var sFOBM = s(&iFOBM, &mFOBM, nil, ke, &eFOBM)
+var sfx3B = f("RecordDeAggregation", &pUnit, nil, nil, kT, &efx3B)
+var sHU6j = f("Decompression", &pUnit, nil, nil, kT, &eHU6j)
+var sMDUb = f("CloudWatchLogProcessing", &pUnit, nil, nil, kT, &eMDUb)
+var srGK6 = f("Lambda", &pUnit, nil, nil, kT, &erGK6)
+var sf6rG = f("MetadataExtraction", &pUnit, nil, nil, kT, &ef6rG)
+var ssO5n = f("AppendDelimiterToRecord", &pUnit, nil, nil, kT, &esO5n)
+var s7YhM = s(&i7YhM, nil, nil, kx, &e7YhM)
+var sWtq8 = s(&iWtq8, &mWtq8, nil, kL, &eWtq8)
+var sFRYR = f("member", &i9XKP, &m9XKP, nil, kT, &eFRYR)
+var st0gz = s(&it0gz, &mt0gz, nil, kT, &et0gz)
+var sN6Cu = f("RecordId", &iXYEh, nil, nil, ks, &eN6Cu)
+var sgnx5 = f("ErrorCode", &iw8IN, nil, nil, ks, &egnx5)
+var s21Nx = f("ErrorMessage", &iuPT3, nil, nil, ks, &e21Nx)
+var sxV7g = s(&ixV7g, &mxV7g, nil, kL, &exV7g)
+var s9i2b = f("member", &it0gz, &mt0gz, nil, kT, &e9i2b)
+var sXYEh = s(&iXYEh, nil, nil, ks, &eXYEh)
+var sW67b = s(&iW67b, nil, nil, kt, &eW67b)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var sh5DD = f("Data", &io5sx, nil, nil, kb, &eh5DD)
+var sIjH2 = s(&iIjH2, &mIjH2, nil, kT, &eIjH2)
+var sy4kE = f("RoleARN", &ibpdh, nil, nil, ks, &ey4kE)
+var swRRN = f("ClusterJDBCURL", &iyrTr, nil, nil, ks, &ewRRN)
+var ssLZY = f("CopyCommand", &i826h, &m826h, nil, kT, &esLZY)
+var sZK0v = f("Username", &iDHqJ, nil, &t4, ks, &eZK0v)
+var sDI4y = f("Password", &ik0cx, nil, &t4, ks, &eDI4y)
+var sTBHt = f("RetryOptions", &i9sVG, &m9sVG, nil, kT, &eTBHt)
+var sg6Wh = f("S3Configuration", &ixPup, &mxPup, nil, kT, &eg6Wh)
+var s5kJq = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &e5kJq)
+var sNNDh = f("S3BackupMode", &i2B2w, &m2B2w, nil, ke, &eNNDh)
+var sGuNp = f("S3BackupConfiguration", &ixPup, &mxPup, nil, kT, &eGuNp)
+var sWfme = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eWfme)
+var sBPgU = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &eBPgU)
+var sMlt4 = s(&iMlt4, &mMlt4, nil, kT, &eMlt4)
+var s4nCl = f("RoleARN", &ibpdh, nil, nil, ks, &e4nCl)
+var sd0KM = f("ClusterJDBCURL", &iyrTr, nil, nil, ks, &ed0KM)
+var sW73O = f("CopyCommand", &i826h, &m826h, nil, kT, &eW73O)
+var sgbQp = f("Username", &iDHqJ, nil, &t4, ks, &egbQp)
+var sfZpU = f("RetryOptions", &i9sVG, &m9sVG, nil, kT, &efZpU)
+var sDlbb = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &eDlbb)
+var s85GH = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &e85GH)
+var s5S5H = f("S3BackupMode", &i2B2w, &m2B2w, nil, ke, &e5S5H)
+var si602 = f("S3BackupDescription", &iYRKJ, &mYRKJ, nil, kT, &ei602)
+var svDE7 = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &evDE7)
+var ss8V5 = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &es8V5)
+var sLHdX = s(&iLHdX, &mLHdX, nil, kT, &eLHdX)
+var sgX0D = f("RoleARN", &ibpdh, nil, nil, ks, &egX0D)
+var shDGP = f("ClusterJDBCURL", &iyrTr, nil, nil, ks, &ehDGP)
+var s2Uc6 = f("CopyCommand", &i826h, &m826h, nil, kT, &e2Uc6)
+var sjrCT = f("Username", &iDHqJ, nil, &t4, ks, &ejrCT)
+var sEfK0 = f("Password", &ik0cx, nil, &t4, ks, &eEfK0)
+var snZse = f("RetryOptions", &i9sVG, &m9sVG, nil, kT, &enZse)
+var sPKhJ = f("S3Update", &iyGbw, &myGbw, nil, kT, &ePKhJ)
+var sLHW0 = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eLHW0)
+var sHIUz = f("S3BackupMode", &i2B2w, &m2B2w, nil, ke, &eHIUz)
+var siFKp = f("S3BackupUpdate", &iyGbw, &myGbw, nil, kT, &eiFKp)
+var sRepg = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eRepg)
+var sj7JK = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &ej7JK)
+var sN3Wt = s(&iN3Wt, nil, nil, ki, &eN3Wt)
+var s9sVG = s(&i9sVG, &m9sVG, nil, kT, &e9sVG)
+var sI2li = f("DurationInSeconds", &iN3Wt, nil, nil, ki, &eI2li)
+var s2B2w = s(&i2B2w, &m2B2w, nil, ke, &e2B2w)
+var smWap = f("Disabled", &pUnit, nil, nil, kT, &emWap)
+var s7Enn = f("Enabled", &pUnit, nil, nil, kT, &e7Enn)
+var sLBAp = s(&iLBAp, &mLBAp, &t2, kT, &eLBAp)
+var ssgjQ = f("message", &iuPT3, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t2, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sGG2T = s(&iGG2T, nil, nil, ki, &eGG2T)
+var sfLlh = s(&ifLlh, &mfLlh, nil, kT, &efLlh)
+var sJwpv = f("DurationInSeconds", &iGG2T, nil, nil, ki, &eJwpv)
+var sbpdh = s(&ibpdh, nil, nil, ks, &ebpdh)
+var smo26 = s(&imo26, &mmo26, nil, ke, &emo26)
+var sU86x = f("Disabled", &pUnit, nil, nil, kT, &eU86x)
+var sYNGc = f("Enabled", &pUnit, nil, nil, kT, &eYNGc)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var s2vbx = f("RoleARN", &ibpdh, nil, nil, ks, &e2vbx)
+var saJrg = f("BucketARN", &iYi00, nil, nil, ks, &eaJrg)
+var swfOG = f("Prefix", &iQp43, nil, nil, ks, &ewfOG)
+var sG0Xy = f("ErrorOutputPrefix", &ipT7E, nil, nil, ks, &eG0Xy)
+var slx8O = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &elx8O)
+var sb6Rg = f("CompressionFormat", &inaQe, &mnaQe, nil, ke, &eb6Rg)
+var sBAHK = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eBAHK)
+var sqA5c = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eqA5c)
+var sYRKJ = s(&iYRKJ, &mYRKJ, nil, kT, &eYRKJ)
+var sDYLE = f("RoleARN", &ibpdh, nil, nil, ks, &eDYLE)
+var s6cmK = f("BucketARN", &iYi00, nil, nil, ks, &e6cmK)
+var sfayv = f("Prefix", &iQp43, nil, nil, ks, &efayv)
+var sJ2ow = f("ErrorOutputPrefix", &ipT7E, nil, nil, ks, &eJ2ow)
+var sVnvZ = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &eVnvZ)
+var sT3kH = f("CompressionFormat", &inaQe, &mnaQe, nil, ke, &eT3kH)
+var svu75 = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &evu75)
+var su0vP = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eu0vP)
+var syGbw = s(&iyGbw, &myGbw, nil, kT, &eyGbw)
+var sogni = f("RoleARN", &ibpdh, nil, nil, ks, &eogni)
+var sfaZp = f("BucketARN", &iYi00, nil, nil, ks, &efaZp)
+var soOdp = f("Prefix", &iQp43, nil, nil, ks, &eoOdp)
+var sNFew = f("ErrorOutputPrefix", &ipT7E, nil, nil, ks, &eNFew)
+var snp9y = f("BufferingHints", &ifiCu, &mfiCu, nil, kT, &enp9y)
+var s655N = f("CompressionFormat", &inaQe, &mnaQe, nil, ke, &e655N)
+var ssLpN = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &esLpN)
+var ssjjx = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &esjjx)
+var sItDL = s(&iItDL, &mItDL, nil, kT, &eItDL)
+var sIiPK = f("RoleARN", &iitfv, nil, nil, ks, &eIiPK)
+var sypOr = f("CatalogId", &iitfv, nil, nil, ks, &eypOr)
+var s6Uyk = f("DatabaseName", &iitfv, nil, nil, ks, &e6Uyk)
+var smiKn = f("TableName", &iitfv, nil, nil, ks, &emiKn)
+var sWzyy = f("Region", &iitfv, nil, nil, ks, &eWzyy)
+var s9fzX = f("VersionId", &iitfv, nil, nil, ks, &e9fzX)
+var sXK85 = s(&iXK85, &mXK85, nil, kT, &eXK85)
+var sdLem = f("Enabled", &i3f4g, nil, nil, kz, &edLem)
+var skbva = s(&ikbva, nil, nil, ks, &ekbva)
+var s5BRx = s(&i5BRx, &m5BRx, nil, kT, &e5BRx)
+var sINfx = f("SecretARN", &ikbva, nil, nil, ks, &eINfx)
+var s966h = f("RoleARN", &ibpdh, nil, nil, ks, &e966h)
+var s65qX = f("Enabled", &i3f4g, nil, nil, kz, &e65qX)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &iitfv, nil, nil, ks, &eLJFp)
+var sPh01 = s(&iPh01, &mPh01, nil, kT, &ePh01)
+var sx1LP = f("ParquetSerDe", &ipzkv, &mpzkv, nil, kT, &ex1LP)
+var sjMEZ = f("OrcSerDe", &iUue4, &mUue4, nil, kT, &ejMEZ)
+var sywKk = s(&iywKk, &mywKk, &t5, kT, &eywKk)
+var slNco = f("message", &iuPT3, nil, nil, ks, &elNco)
+var sXltV = s(&iXltV, nil, nil, ki, &eXltV)
+var s5A5R = s(&i5A5R, &m5A5R, nil, ke, &e5A5R)
+var sYXfZ = f("USER", &pUnit, nil, nil, kT, &eYXfZ)
+var sfQ35 = f("FIREHOSE", &pUnit, nil, nil, kT, &efQ35)
+var sJr5H = s(&iJr5H, &mJr5H, nil, ke, &eJr5H)
+var sF2Qn = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eF2Qn)
+var sygkg = f("COMPLETE", &pUnit, nil, nil, kT, &eygkg)
+var s31wQ = f("SUSPENDED", &pUnit, nil, nil, kT, &e31wQ)
+var sinBO = s(&iinBO, nil, &t3, ks, &einBO)
+var si0vO = s(&ii0vO, &mi0vO, nil, kT, &ei0vO)
+var sYxHb = f("SizeInMBs", &ivoWH, nil, nil, ki, &eYxHb)
+var s0i7O = f("IntervalInSeconds", &in1II, nil, nil, ki, &e0i7O)
+var sn1II = s(&in1II, nil, nil, ki, &en1II)
+var svoWH = s(&ivoWH, nil, nil, ki, &evoWH)
+var s9NvG = s(&i9NvG, nil, &t3, ks, &e9NvG)
+var sUAhL = s(&iUAhL, nil, &t3, ks, &eUAhL)
+var sEcdY = s(&iEcdY, &mEcdY, nil, ke, &eEcdY)
+var sNSgi = f("JSON_MAPPING", &pUnit, nil, nil, kT, &eNSgi)
+var sIYEZ = f("VARIANT_CONTENT_MAPPING", &pUnit, nil, nil, kT, &eIYEZ)
+var sdm9s = f("VARIANT_CONTENT_AND_METADATA_MAPPING", &pUnit, nil, nil, kT, &edm9s)
+var sTIA6 = s(&iTIA6, &mTIA6, nil, kT, &eTIA6)
+var sSZqs = f("AccountUrl", &iinBO, nil, &t4, ks, &eSZqs)
+var spbCH = f("PrivateKey", &iXh5G, nil, &t4, ks, &epbCH)
+var s2oTX = f("KeyPassphrase", &iq8LT, nil, &t4, ks, &e2oTX)
+var sTJeE = f("User", &iTdP0, nil, &t4, ks, &eTJeE)
+var sqqzu = f("Database", &iUAhL, nil, &t4, ks, &eqqzu)
+var sJGh6 = f("Schema", &iApw2, nil, &t4, ks, &eJGh6)
+var s4Nyt = f("Table", &ieSdf, nil, &t4, ks, &e4Nyt)
+var sLOe7 = f("SnowflakeRoleConfiguration", &iLODL, &mLODL, nil, kT, &eLOe7)
+var szqI9 = f("DataLoadingOption", &iEcdY, &mEcdY, nil, ke, &ezqI9)
+var s2ass = f("MetaDataColumnName", &ivUTf, nil, &t4, ks, &e2ass)
+var sJXH5 = f("ContentColumnName", &i9NvG, nil, &t4, ks, &eJXH5)
+var sZia4 = f("SnowflakeVpcConfiguration", &iIU1I, &mIU1I, nil, kT, &eZia4)
+var sgMm1 = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &egMm1)
+var sh09O = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eh09O)
+var smEWS = f("RoleARN", &ibpdh, nil, nil, ks, &emEWS)
+var s2q8K = f("RetryOptions", &i1MAL, &m1MAL, nil, kT, &e2q8K)
+var sVWUj = f("S3BackupMode", &ilZiU, &mlZiU, nil, ke, &eVWUj)
+var s1jsP = f("S3Configuration", &ixPup, &mxPup, nil, kT, &e1jsP)
+var s69hT = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &e69hT)
+var stXK6 = f("BufferingHints", &ii0vO, &mi0vO, nil, kT, &etXK6)
+var sKB5q = s(&iKB5q, &mKB5q, nil, kT, &eKB5q)
+var sMNS7 = f("AccountUrl", &iinBO, nil, &t4, ks, &eMNS7)
+var s7C7Z = f("User", &iTdP0, nil, &t4, ks, &e7C7Z)
+var sHZLr = f("Database", &iUAhL, nil, &t4, ks, &eHZLr)
+var sEHkw = f("Schema", &iApw2, nil, &t4, ks, &eEHkw)
+var scLrA = f("Table", &ieSdf, nil, &t4, ks, &ecLrA)
+var sJa08 = f("SnowflakeRoleConfiguration", &iLODL, &mLODL, nil, kT, &eJa08)
+var s3gb6 = f("DataLoadingOption", &iEcdY, &mEcdY, nil, ke, &e3gb6)
+var shh7v = f("MetaDataColumnName", &ivUTf, nil, &t4, ks, &ehh7v)
+var sBAjV = f("ContentColumnName", &i9NvG, nil, &t4, ks, &eBAjV)
+var sQv0C = f("SnowflakeVpcConfiguration", &iIU1I, &mIU1I, nil, kT, &eQv0C)
+var sNlIZ = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eNlIZ)
+var sEk23 = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eEk23)
+var swzea = f("RoleARN", &ibpdh, nil, nil, ks, &ewzea)
+var sqJ8T = f("RetryOptions", &i1MAL, &m1MAL, nil, kT, &eqJ8T)
+var svkCi = f("S3BackupMode", &ilZiU, &mlZiU, nil, ke, &evkCi)
+var sk7zO = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &ek7zO)
+var ssJ67 = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &esJ67)
+var skdlh = f("BufferingHints", &ii0vO, &mi0vO, nil, kT, &ekdlh)
+var sWJn2 = s(&iWJn2, &mWJn2, nil, kT, &eWJn2)
+var scY0O = f("AccountUrl", &iinBO, nil, &t4, ks, &ecY0O)
+var sbWgH = f("PrivateKey", &iXh5G, nil, &t4, ks, &ebWgH)
+var ssOqD = f("KeyPassphrase", &iq8LT, nil, &t4, ks, &esOqD)
+var sreWK = f("User", &iTdP0, nil, &t4, ks, &ereWK)
+var sKYTL = f("Database", &iUAhL, nil, &t4, ks, &eKYTL)
+var sDXds = f("Schema", &iApw2, nil, &t4, ks, &eDXds)
+var sEQ6C = f("Table", &ieSdf, nil, &t4, ks, &eEQ6C)
+var sZcaV = f("SnowflakeRoleConfiguration", &iLODL, &mLODL, nil, kT, &eZcaV)
+var sb9TH = f("DataLoadingOption", &iEcdY, &mEcdY, nil, ke, &eb9TH)
+var sfwgR = f("MetaDataColumnName", &ivUTf, nil, &t4, ks, &efwgR)
+var svXbM = f("ContentColumnName", &i9NvG, nil, &t4, ks, &evXbM)
+var scU4A = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &ecU4A)
+var sA5mZ = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eA5mZ)
+var s7VF9 = f("RoleARN", &ibpdh, nil, nil, ks, &e7VF9)
+var sZbq8 = f("RetryOptions", &i1MAL, &m1MAL, nil, kT, &eZbq8)
+var sqNBA = f("S3BackupMode", &ilZiU, &mlZiU, nil, ke, &eqNBA)
+var srT4L = f("S3Update", &iyGbw, &myGbw, nil, kT, &erT4L)
+var sKmLn = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &eKmLn)
+var sSlQZ = f("BufferingHints", &ii0vO, &mi0vO, nil, kT, &eSlQZ)
+var sq8LT = s(&iq8LT, nil, &t3, ks, &eq8LT)
+var svUTf = s(&ivUTf, nil, &t3, ks, &evUTf)
+var sXh5G = s(&iXh5G, nil, &t3, ks, &eXh5G)
+var s3rm5 = s(&i3rm5, nil, &t3, ks, &e3rm5)
+var sInRE = s(&iInRE, nil, nil, ki, &eInRE)
+var s1MAL = s(&i1MAL, &m1MAL, nil, kT, &e1MAL)
+var s9ThB = f("DurationInSeconds", &iInRE, nil, nil, ki, &e9ThB)
+var sUmxD = s(&iUmxD, nil, &t3, ks, &eUmxD)
+var sLODL = s(&iLODL, &mLODL, nil, kT, &eLODL)
+var sTXcA = f("Enabled", &i3f4g, nil, nil, kz, &eTXcA)
+var sLJyj = f("SnowflakeRole", &iUmxD, nil, &t4, ks, &eLJyj)
+var slZiU = s(&ilZiU, &mlZiU, nil, ke, &elZiU)
+var sPjZN = f("FailedDataOnly", &pUnit, nil, nil, kT, &ePjZN)
+var s8zfj = f("AllData", &pUnit, nil, nil, kT, &e8zfj)
+var sApw2 = s(&iApw2, nil, &t3, ks, &eApw2)
+var seSdf = s(&ieSdf, nil, &t3, ks, &eeSdf)
+var sTdP0 = s(&iTdP0, nil, &t3, ks, &eTdP0)
+var sIU1I = s(&iIU1I, &mIU1I, nil, kT, &eIU1I)
+var sUr1T = f("PrivateLinkVpceId", &i3rm5, nil, &t4, ks, &eUr1T)
+var skyQc = s(&ikyQc, &mkyQc, nil, kT, &ekyQc)
+var s38ta = f("DirectPutSourceDescription", &iFztF, &mFztF, nil, kT, &e38ta)
+var sAiul = f("KinesisStreamSourceDescription", &i4lJP, &m4lJP, nil, kT, &eAiul)
+var sozaG = f("MSKSourceDescription", &ihlyD, &mhlyD, nil, kT, &eozaG)
+var sEGmz = f("DatabaseSourceDescription", &iqsY7, &mqsY7, nil, kT, &eEGmz)
+var s3O7o = s(&i3O7o, &m3O7o, nil, kT, &e3O7o)
+var sCMNo = f("IntervalInSeconds", &ixAZV, nil, nil, ki, &eCMNo)
+var ssY8N = f("SizeInMBs", &ihbxe, nil, nil, ki, &esY8N)
+var sxAZV = s(&ixAZV, nil, nil, ki, &exAZV)
+var shbxe = s(&ihbxe, nil, nil, ki, &ehbxe)
+var sNpYm = s(&iNpYm, &mNpYm, nil, kT, &eNpYm)
+var snx5k = f("HECEndpoint", &i8pIK, nil, nil, ks, &enx5k)
+var sHriM = f("HECEndpointType", &iwQb4, &mwQb4, nil, ke, &eHriM)
+var sooyP = f("HECToken", &ixnG2, nil, nil, ks, &eooyP)
+var sNNnv = f("HECAcknowledgmentTimeoutInSeconds", &iA5No, nil, nil, ki, &eNNnv)
+var sMFF7 = f("RetryOptions", &ikYv0, &mkYv0, nil, kT, &eMFF7)
+var sbwVj = f("S3BackupMode", &ikcmy, &mkcmy, nil, ke, &ebwVj)
+var sdB6B = f("S3Configuration", &ixPup, &mxPup, nil, kT, &edB6B)
+var sfAbl = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &efAbl)
+var szK1Y = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &ezK1Y)
+var s87Mf = f("BufferingHints", &i3O7o, &m3O7o, nil, kT, &e87Mf)
+var srQlO = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &erQlO)
+var smynD = s(&imynD, &mmynD, nil, kT, &emynD)
+var sTZlh = f("HECEndpoint", &i8pIK, nil, nil, ks, &eTZlh)
+var scjxI = f("HECEndpointType", &iwQb4, &mwQb4, nil, ke, &ecjxI)
+var ssTFj = f("HECToken", &ixnG2, nil, nil, ks, &esTFj)
+var sxOn4 = f("HECAcknowledgmentTimeoutInSeconds", &iA5No, nil, nil, ki, &exOn4)
+var spo2q = f("RetryOptions", &ikYv0, &mkYv0, nil, kT, &epo2q)
+var sG1T4 = f("S3BackupMode", &ikcmy, &mkcmy, nil, ke, &eG1T4)
+var sV1h3 = f("S3DestinationDescription", &iYRKJ, &mYRKJ, nil, kT, &eV1h3)
+var sblhI = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eblhI)
+var s7Mem = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &e7Mem)
+var sFhUr = f("BufferingHints", &i3O7o, &m3O7o, nil, kT, &eFhUr)
+var sPuLR = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &ePuLR)
+var sJ9Za = s(&iJ9Za, &mJ9Za, nil, kT, &eJ9Za)
+var sjuuJ = f("HECEndpoint", &i8pIK, nil, nil, ks, &ejuuJ)
+var sjFCd = f("HECEndpointType", &iwQb4, &mwQb4, nil, ke, &ejFCd)
+var sBwm1 = f("HECToken", &ixnG2, nil, nil, ks, &eBwm1)
+var sBRWR = f("HECAcknowledgmentTimeoutInSeconds", &iA5No, nil, nil, ki, &eBRWR)
+var sBBVg = f("RetryOptions", &ikYv0, &mkYv0, nil, kT, &eBBVg)
+var sizgH = f("S3BackupMode", &ikcmy, &mkcmy, nil, ke, &eizgH)
+var snZ2d = f("S3Update", &iyGbw, &myGbw, nil, kT, &enZ2d)
+var syfoX = f("ProcessingConfiguration", &is5xT, &ms5xT, nil, kT, &eyfoX)
+var sGi1F = f("CloudWatchLoggingOptions", &iT4Iu, &mT4Iu, nil, kT, &eGi1F)
+var smu4i = f("BufferingHints", &i3O7o, &m3O7o, nil, kT, &emu4i)
+var sbHaJ = f("SecretsManagerConfiguration", &i5BRx, &m5BRx, nil, kT, &ebHaJ)
+var sCSCk = s(&iCSCk, nil, nil, ki, &eCSCk)
+var skYv0 = s(&ikYv0, &mkYv0, nil, kT, &ekYv0)
+var shgW7 = f("DurationInSeconds", &iCSCk, nil, nil, ki, &ehgW7)
+var skcmy = s(&ikcmy, &mkcmy, nil, ke, &ekcmy)
+var sbx3o = f("FailedEventsOnly", &pUnit, nil, nil, kT, &ebx3o)
+var sFD3k = f("AllEvents", &pUnit, nil, nil, kT, &eFD3k)
+var sGwbd = s(&iGwbd, &mGwbd, nil, ke, &eGwbd)
+var smhpA = f("Disabled", &pUnit, nil, nil, kT, &emhpA)
+var sIs0R = f("Enabled", &pUnit, nil, nil, kT, &eIs0R)
+var s6Ov9 = s(&i6Ov9, nil, nil, ks, &e6Ov9)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &iitfv, nil, nil, ks, &exg2m)
+var sESvR = s(&iESvR, &mESvR, nil, kT, &eESvR)
+var sY1bh = f("Enabled", &i3f4g, nil, nil, kz, &eY1bh)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var sXXfo = s(&iXXfo, &mXXfo, nil, kL, &eXXfo)
+var sc8Si = f("member", &i40B7, &m40B7, nil, kT, &ec8Si)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s3Xw8 = s(&i3Xw8, nil, nil, ki, &e3Xw8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sIv3H = s(&iIv3H, nil, nil, ks, &eIv3H)
+var sDHqJ = s(&iDHqJ, nil, &t3, ks, &eDHqJ)
+var sMaPT = s(&iMaPT, &mMaPT, nil, kT, &eMaPT)
+var srnK9 = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &ernK9)
+var sTAjE = f("RoleARN", &ibpdh, nil, nil, ks, &eTAjE)
+var s09dm = f("SecurityGroupIds", &iUtfC, &mUtfC, nil, kL, &e09dm)
+var sLjhu = s(&iLjhu, &mLjhu, nil, kT, &eLjhu)
+var s3CoC = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &e3CoC)
+var sz8zr = f("RoleARN", &ibpdh, nil, nil, ks, &ez8zr)
+var sqnvd = f("SecurityGroupIds", &iUtfC, &mUtfC, nil, kL, &eqnvd)
+var sJhJf = f("VpcId", &iitfv, nil, nil, ks, &eJhJf)
+var s4YHQ = s(&i4YHQ, nil, nil, ks, &e4YHQ)
+var siOfV = s(&iiOfV, nil, nil, ks, &eiOfV)
+var syk4f = s(&iyk4f, &myk4f, nil, kT, &eyk4f)
+var sLdkK = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &eLdkK)
+var sa6qx = f("DeliveryStreamType", &icQMy, &mcQMy, nil, ke, &ea6qx)
+var srcWw = f("DirectPutSourceConfiguration", &i18L4, &m18L4, nil, kT, &ercWw)
+var sDmtF = f("KinesisStreamSourceConfiguration", &iPFRW, &mPFRW, nil, kT, &eDmtF)
+var s7ePx = f("DeliveryStreamEncryptionConfigurationInput", &i6LTA, &m6LTA, nil, kT, &e7ePx)
+var sqPI3 = f("S3DestinationConfiguration", &ixPup, &mxPup, nil, kT, &eqPI3)
+var sp6xW = f("ExtendedS3DestinationConfiguration", &ifmLe, &mfmLe, nil, kT, &ep6xW)
+var sjQ0V = f("RedshiftDestinationConfiguration", &iIjH2, &mIjH2, nil, kT, &ejQ0V)
+var s00bf = f("ElasticsearchDestinationConfiguration", &iaioR, &maioR, nil, kT, &e00bf)
+var stwKz = f("AmazonopensearchserviceDestinationConfiguration", &iBPMG, &mBPMG, nil, kT, &etwKz)
+var sYTWX = f("SplunkDestinationConfiguration", &iNpYm, &mNpYm, nil, kT, &eYTWX)
+var s4MPw = f("HttpEndpointDestinationConfiguration", &ibQ7P, &mbQ7P, nil, kT, &e4MPw)
+var s5RbE = f("Tags", &iXXfo, &mXXfo, nil, kL, &e5RbE)
+var s2VqK = f("AmazonOpenSearchServerlessDestinationConfiguration", &iv69U, &mv69U, nil, kT, &e2VqK)
+var ssXGG = f("MSKSourceConfiguration", &ixm6k, &mxm6k, nil, kT, &esXGG)
+var sxQwK = f("SnowflakeDestinationConfiguration", &iTIA6, &mTIA6, nil, kT, &exQwK)
+var stFfk = f("IcebergDestinationConfiguration", &iVzzF, &mVzzF, nil, kT, &etFfk)
+var sAVlX = f("DatabaseSourceConfiguration", &iy7A1, &my7A1, nil, kT, &eAVlX)
+var sN9dT = s(&iN9dT, &mN9dT, nil, kT, &eN9dT)
+var sXlXg = f("DeliveryStreamARN", &i1jmA, nil, nil, ks, &eXlXg)
+var s4XUu = s(&i4XUu, &m4XUu, nil, kT, &e4XUu)
+var sDdYy = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &eDdYy)
+var sabAI = f("AllowForceDelete", &i3f4g, nil, nil, kz, &eabAI)
+var s2zjh = s(&i2zjh, nil, nil, kT, &e2zjh)
+var sghQG = s(&ighQG, &mghQG, nil, kT, &eghQG)
+var sYMaa = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &eYMaa)
+var sUHIz = f("Limit", &iSXJZ, nil, nil, ki, &eUHIz)
+var sNgDz = f("ExclusiveStartDestinationId", &imLRU, nil, nil, ks, &eNgDz)
+var sfeuG = s(&ifeuG, &mfeuG, nil, kT, &efeuG)
+var swWFR = f("DeliveryStreamDescription", &i2rxB, &m2rxB, nil, kT, &ewWFR)
+var sFEJ2 = s(&iFEJ2, &mFEJ2, nil, kT, &eFEJ2)
+var s4PB0 = f("Limit", &iGLt8, nil, nil, ki, &e4PB0)
+var sQy4F = f("DeliveryStreamType", &icQMy, &mcQMy, nil, ke, &eQy4F)
+var siZ23 = f("ExclusiveStartDeliveryStreamName", &i7dbI, nil, nil, ks, &eiZ23)
+var ssUlv = s(&isUlv, &msUlv, nil, kT, &esUlv)
+var sf29w = f("DeliveryStreamNames", &ijsgI, &mjsgI, nil, kL, &ef29w)
+var sWCkh = f("HasMoreDeliveryStreams", &i3f4g, nil, nil, kz, &eWCkh)
+var s4nOt = s(&i4nOt, &m4nOt, nil, kT, &e4nOt)
+var s59vo = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &e59vo)
+var s7663 = f("ExclusiveStartTagKey", &inU9A, nil, nil, ks, &e7663)
+var sehhY = f("Limit", &iYzcl, nil, nil, ki, &eehhY)
+var s8BNZ = s(&i8BNZ, &m8BNZ, nil, kT, &e8BNZ)
+var sEdIF = f("Tags", &i1nba, &m1nba, nil, kL, &eEdIF)
+var slewH = f("HasMoreTags", &i3f4g, nil, nil, kz, &elewH)
+var siVhW = s(&iiVhW, &miVhW, nil, kT, &eiVhW)
+var sLDzZ = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &eLDzZ)
+var sxWoV = f("Records", &iWtq8, &mWtq8, nil, kL, &exWoV)
+var s4apf = s(&i4apf, &m4apf, nil, kT, &e4apf)
+var sjJfO = f("FailedPutCount", &iPugc, nil, nil, ki, &ejJfO)
+var soRur = f("Encrypted", &i3f4g, nil, nil, kz, &eoRur)
+var svKJt = f("RequestResponses", &ixV7g, &mxV7g, nil, kL, &evKJt)
+var sH8Hl = s(&iH8Hl, &mH8Hl, nil, kT, &eH8Hl)
+var s8JEk = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &e8JEk)
+var saT4d = f("Record", &i9XKP, &m9XKP, nil, kT, &eaT4d)
+var skWpL = s(&ikWpL, &mkWpL, nil, kT, &ekWpL)
+var shzra = f("RecordId", &iXYEh, nil, nil, ks, &ehzra)
+var sgZwG = f("Encrypted", &i3f4g, nil, nil, kz, &egZwG)
+var ss4xo = s(&is4xo, &ms4xo, nil, kT, &es4xo)
+var swwJ1 = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &ewwJ1)
+var s7lzz = f("DeliveryStreamEncryptionConfigurationInput", &i6LTA, &m6LTA, nil, kT, &e7lzz)
+var slPKR = s(&ilPKR, nil, nil, kT, &elPKR)
+var sPRZ3 = s(&iPRZ3, &mPRZ3, nil, kT, &ePRZ3)
+var sUqoh = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &eUqoh)
+var sJ7OG = s(&iJ7OG, nil, nil, kT, &eJ7OG)
+var s25BX = s(&i25BX, &m25BX, nil, kT, &e25BX)
+var skUcH = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &ekUcH)
+var sJoOs = f("Tags", &iXXfo, &mXXfo, nil, kL, &eJoOs)
+var sCaFe = s(&iCaFe, nil, nil, kT, &eCaFe)
+var skYk2 = s(&ikYk2, &mkYk2, nil, kT, &ekYk2)
+var sjzDH = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &ejzDH)
+var sZx9U = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eZx9U)
+var s6otp = s(&i6otp, nil, nil, kT, &e6otp)
+var spLab = s(&ipLab, &mpLab, nil, kT, &epLab)
+var sVvH0 = f("DeliveryStreamName", &i7dbI, nil, nil, ks, &eVvH0)
+var sl9cB = f("CurrentDeliveryStreamVersionId", &iERml, nil, nil, ks, &el9cB)
+var s7YyD = f("DestinationId", &imLRU, nil, nil, ks, &e7YyD)
+var s9yqm = f("S3DestinationUpdate", &iyGbw, &myGbw, nil, kT, &e9yqm)
+var sqFpq = f("ExtendedS3DestinationUpdate", &i60r6, &m60r6, nil, kT, &eqFpq)
+var swHpX = f("RedshiftDestinationUpdate", &iLHdX, &mLHdX, nil, kT, &ewHpX)
+var slIn9 = f("ElasticsearchDestinationUpdate", &it6Bd, &mt6Bd, nil, kT, &elIn9)
+var shcrx = f("AmazonopensearchserviceDestinationUpdate", &iiMh5, &miMh5, nil, kT, &ehcrx)
+var sTfpq = f("SplunkDestinationUpdate", &iJ9Za, &mJ9Za, nil, kT, &eTfpq)
+var sFweU = f("HttpEndpointDestinationUpdate", &i4cnw, &m4cnw, nil, kT, &eFweU)
+var snshE = f("AmazonOpenSearchServerlessDestinationUpdate", &itb8F, &mtb8F, nil, kT, &enshE)
+var smh58 = f("SnowflakeDestinationUpdate", &iWJn2, &mWJn2, nil, kT, &emh58)
+var snPpU = f("IcebergDestinationUpdate", &i058Q, &m058Q, nil, kT, &enPpU)
+var sTb8Z = s(&iTb8Z, nil, nil, kT, &eTb8Z)
+
+var CreateDeliveryStream = &sZDQL
+
+var DeleteDeliveryStream = &slh1Y
+
+var DescribeDeliveryStream = &sjVqd
+
+var ListDeliveryStreams = &sc48s
+
+var ListTagsForDeliveryStream = &s0sQX
+
+var PutRecord = &sBwhd
+
+var PutRecordBatch = &seWMV
+
+var StartDeliveryStreamEncryption = &s99WP
+
+var StopDeliveryStreamEncryption = &sznug
+
+var TagDeliveryStream = &sK6J0
+
+var UntagDeliveryStream = &sEsKg
+
+var UpdateDestination = &soCj5
+
+var _Firehose_20150804 = &s0gqN
+
+var AmazonOpenSearchServerlessBufferingHints = &s70ab
+var AmazonOpenSearchServerlessBufferingHints_IntervalInSeconds = &s8BVd
+var AmazonOpenSearchServerlessBufferingHints_SizeInMBs = &saH0a
+
+var _AmazonOpenSearchServerlessBufferingIntervalInSeconds = &sr6PA
+
+var _AmazonOpenSearchServerlessBufferingSizeInMBs = &sdExp
+
+var _AmazonOpenSearchServerlessCollectionEndpoint = &sKeqv
+
+var AmazonOpenSearchServerlessDestinationConfiguration = &sv69U
+var AmazonOpenSearchServerlessDestinationConfiguration_RoleARN = &sNo5K
+var AmazonOpenSearchServerlessDestinationConfiguration_CollectionEndpoint = &sMnpX
+var AmazonOpenSearchServerlessDestinationConfiguration_IndexName = &sSHpt
+var AmazonOpenSearchServerlessDestinationConfiguration_BufferingHints = &sJzSE
+var AmazonOpenSearchServerlessDestinationConfiguration_RetryOptions = &sBB5u
+var AmazonOpenSearchServerlessDestinationConfiguration_S3BackupMode = &s8Vyq
+var AmazonOpenSearchServerlessDestinationConfiguration_S3Configuration = &sLbSn
+var AmazonOpenSearchServerlessDestinationConfiguration_ProcessingConfiguration = &sAJDr
+var AmazonOpenSearchServerlessDestinationConfiguration_CloudWatchLoggingOptions = &s4w4L
+var AmazonOpenSearchServerlessDestinationConfiguration_VpcConfiguration = &s9k2Y
+
+var AmazonOpenSearchServerlessDestinationDescription = &sbMxB
+var AmazonOpenSearchServerlessDestinationDescription_RoleARN = &s4tFR
+var AmazonOpenSearchServerlessDestinationDescription_CollectionEndpoint = &sgV3O
+var AmazonOpenSearchServerlessDestinationDescription_IndexName = &sbcjI
+var AmazonOpenSearchServerlessDestinationDescription_BufferingHints = &svFIa
+var AmazonOpenSearchServerlessDestinationDescription_RetryOptions = &se2os
+var AmazonOpenSearchServerlessDestinationDescription_S3BackupMode = &shiju
+var AmazonOpenSearchServerlessDestinationDescription_S3DestinationDescription = &sX7nD
+var AmazonOpenSearchServerlessDestinationDescription_ProcessingConfiguration = &scdz4
+var AmazonOpenSearchServerlessDestinationDescription_CloudWatchLoggingOptions = &sdpwE
+var AmazonOpenSearchServerlessDestinationDescription_VpcConfigurationDescription = &slFNU
+
+var AmazonOpenSearchServerlessDestinationUpdate = &stb8F
+var AmazonOpenSearchServerlessDestinationUpdate_RoleARN = &s68i3
+var AmazonOpenSearchServerlessDestinationUpdate_CollectionEndpoint = &s3uVr
+var AmazonOpenSearchServerlessDestinationUpdate_IndexName = &sifWA
+var AmazonOpenSearchServerlessDestinationUpdate_BufferingHints = &sNCFA
+var AmazonOpenSearchServerlessDestinationUpdate_RetryOptions = &spfSE
+var AmazonOpenSearchServerlessDestinationUpdate_S3Update = &sZ4Wj
+var AmazonOpenSearchServerlessDestinationUpdate_ProcessingConfiguration = &sZnac
+var AmazonOpenSearchServerlessDestinationUpdate_CloudWatchLoggingOptions = &sDV8J
+
+var _AmazonOpenSearchServerlessIndexName = &sOY0O
+
+var _AmazonOpenSearchServerlessRetryDurationInSeconds = &sipnr
+
+var AmazonOpenSearchServerlessRetryOptions = &sP6Vb
+var AmazonOpenSearchServerlessRetryOptions_DurationInSeconds = &sfWen
+
+var AmazonOpenSearchServerlessS3BackupMode = &sBCLO
+var AmazonOpenSearchServerlessS3BackupMode_FailedDocumentsOnly = &s6yEr
+var AmazonOpenSearchServerlessS3BackupMode_AllDocuments = &sYtAB
+
+var AmazonopensearchserviceBufferingHints = &s7h2B
+var AmazonopensearchserviceBufferingHints_IntervalInSeconds = &sdxy4
+var AmazonopensearchserviceBufferingHints_SizeInMBs = &squ0h
+
+var _AmazonopensearchserviceBufferingIntervalInSeconds = &swocs
+
+var _AmazonopensearchserviceBufferingSizeInMBs = &syRJ1
+
+var _AmazonopensearchserviceClusterEndpoint = &s12di
+
+var AmazonopensearchserviceDestinationConfiguration = &sBPMG
+var AmazonopensearchserviceDestinationConfiguration_RoleARN = &s19Ip
+var AmazonopensearchserviceDestinationConfiguration_DomainARN = &s52qu
+var AmazonopensearchserviceDestinationConfiguration_ClusterEndpoint = &suSdV
+var AmazonopensearchserviceDestinationConfiguration_IndexName = &sm4Me
+var AmazonopensearchserviceDestinationConfiguration_TypeName = &s9AXK
+var AmazonopensearchserviceDestinationConfiguration_IndexRotationPeriod = &sgJrP
+var AmazonopensearchserviceDestinationConfiguration_BufferingHints = &sLoQ4
+var AmazonopensearchserviceDestinationConfiguration_RetryOptions = &sSn2p
+var AmazonopensearchserviceDestinationConfiguration_S3BackupMode = &sAHMT
+var AmazonopensearchserviceDestinationConfiguration_S3Configuration = &sSDUY
+var AmazonopensearchserviceDestinationConfiguration_ProcessingConfiguration = &sQx17
+var AmazonopensearchserviceDestinationConfiguration_CloudWatchLoggingOptions = &sFasX
+var AmazonopensearchserviceDestinationConfiguration_VpcConfiguration = &ssZLM
+var AmazonopensearchserviceDestinationConfiguration_DocumentIdOptions = &swBll
+
+var AmazonopensearchserviceDestinationDescription = &sdGax
+var AmazonopensearchserviceDestinationDescription_RoleARN = &svvGA
+var AmazonopensearchserviceDestinationDescription_DomainARN = &sSZXr
+var AmazonopensearchserviceDestinationDescription_ClusterEndpoint = &sfSTe
+var AmazonopensearchserviceDestinationDescription_IndexName = &shOrB
+var AmazonopensearchserviceDestinationDescription_TypeName = &s8yRM
+var AmazonopensearchserviceDestinationDescription_IndexRotationPeriod = &s2SL6
+var AmazonopensearchserviceDestinationDescription_BufferingHints = &s1K2M
+var AmazonopensearchserviceDestinationDescription_RetryOptions = &s8fmB
+var AmazonopensearchserviceDestinationDescription_S3BackupMode = &sr4b8
+var AmazonopensearchserviceDestinationDescription_S3DestinationDescription = &srq0F
+var AmazonopensearchserviceDestinationDescription_ProcessingConfiguration = &s9qXv
+var AmazonopensearchserviceDestinationDescription_CloudWatchLoggingOptions = &sjlTc
+var AmazonopensearchserviceDestinationDescription_VpcConfigurationDescription = &sK2xW
+var AmazonopensearchserviceDestinationDescription_DocumentIdOptions = &sy7BT
+
+var AmazonopensearchserviceDestinationUpdate = &siMh5
+var AmazonopensearchserviceDestinationUpdate_RoleARN = &s0QtG
+var AmazonopensearchserviceDestinationUpdate_DomainARN = &sB1Wq
+var AmazonopensearchserviceDestinationUpdate_ClusterEndpoint = &swuy8
+var AmazonopensearchserviceDestinationUpdate_IndexName = &sOOtw
+var AmazonopensearchserviceDestinationUpdate_TypeName = &sLWZJ
+var AmazonopensearchserviceDestinationUpdate_IndexRotationPeriod = &sT8in
+var AmazonopensearchserviceDestinationUpdate_BufferingHints = &sXpHE
+var AmazonopensearchserviceDestinationUpdate_RetryOptions = &s0Q4e
+var AmazonopensearchserviceDestinationUpdate_S3Update = &sr8db
+var AmazonopensearchserviceDestinationUpdate_ProcessingConfiguration = &swDQ3
+var AmazonopensearchserviceDestinationUpdate_CloudWatchLoggingOptions = &sF7fm
+var AmazonopensearchserviceDestinationUpdate_DocumentIdOptions = &snIJQ
+
+var _AmazonopensearchserviceDomainARN = &sig5h
+
+var _AmazonopensearchserviceIndexName = &shXUr
+
+var AmazonopensearchserviceIndexRotationPeriod = &sImt7
+var AmazonopensearchserviceIndexRotationPeriod_NoRotation = &s2oC7
+var AmazonopensearchserviceIndexRotationPeriod_OneHour = &sy5xZ
+var AmazonopensearchserviceIndexRotationPeriod_OneDay = &sqerh
+var AmazonopensearchserviceIndexRotationPeriod_OneWeek = &swQG0
+var AmazonopensearchserviceIndexRotationPeriod_OneMonth = &sPI7G
+
+var _AmazonopensearchserviceRetryDurationInSeconds = &sK8zl
+
+var AmazonopensearchserviceRetryOptions = &s8c7F
+var AmazonopensearchserviceRetryOptions_DurationInSeconds = &sxJKx
+
+var AmazonopensearchserviceS3BackupMode = &s59EW
+var AmazonopensearchserviceS3BackupMode_FailedDocumentsOnly = &sRzPg
+var AmazonopensearchserviceS3BackupMode_AllDocuments = &syzTr
+
+var _AmazonopensearchserviceTypeName = &s67W4
+
+var AuthenticationConfiguration = &smAxj
+var AuthenticationConfiguration_RoleARN = &shjmE
+var AuthenticationConfiguration_Connectivity = &sppFl
+
+var _AWSKMSKeyARN = &sb0Ej
+
+var _AWSKMSKeyARNForSSE = &s5W2A
+
+var _BlockSizeBytes = &sYe6e
+
+var _BooleanObject = &s3f4g
+
+var _BucketARN = &sYi00
+
+var BufferingHints = &sfiCu
+var BufferingHints_SizeInMBs = &sMYRT
+var BufferingHints_IntervalInSeconds = &saXf0
+
+var CatalogConfiguration = &sRqrB
+var CatalogConfiguration_CatalogARN = &sBsln
+var CatalogConfiguration_WarehouseLocation = &sdwFr
+
+var CloudWatchLoggingOptions = &sT4Iu
+var CloudWatchLoggingOptions_Enabled = &sjBdG
+var CloudWatchLoggingOptions_LogGroupName = &ssSZB
+var CloudWatchLoggingOptions_LogStreamName = &sOeSg
+
+var _ClusterJDBCURL = &syrTr
+
+var _ColumnToJsonKeyMappings = &sf04U
+var _ColumnToJsonKeyMappings_key = &sfFuh
+var _ColumnToJsonKeyMappings_value = &sqyFD
+
+var CompressionFormat = &snaQe
+var CompressionFormat_UNCOMPRESSED = &sZMjx
+var CompressionFormat_GZIP = &sQZI4
+var CompressionFormat_ZIP = &sY0WQ
+var CompressionFormat_SNAPPY = &sR43N
+var CompressionFormat_HADOOP_SNAPPY = &s5MPg
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var Connectivity = &sitmV
+var Connectivity_PUBLIC = &sqjaX
+var Connectivity_PRIVATE = &sO9aD
+
+var ContentEncoding = &sNTi9
+var ContentEncoding_NONE = &sVjB1
+var ContentEncoding_GZIP = &sl2Pr
+
+var CopyCommand = &s826h
+var CopyCommand_DataTableName = &sKBKC
+var CopyCommand_DataTableColumns = &s5WaU
+var CopyCommand_CopyOptions = &smcou
+
+var _CopyOptions = &sLgNX
+
+var _CustomTimeZone = &sMdkJ
+
+var _Data = &so5sx
+
+var _DatabaseColumnIncludeOrExcludeList = &s55N7
+var _DatabaseColumnIncludeOrExcludeList_member = &shEgP
+
+var DatabaseColumnList = &ssa0S
+var DatabaseColumnList_Include = &s8wMi
+var DatabaseColumnList_Exclude = &sSewp
+
+var _DatabaseColumnName = &szLDK
+
+var _DatabaseEndpoint = &sE5pq
+
+var _DatabaseIncludeOrExcludeList = &sJo73
+var _DatabaseIncludeOrExcludeList_member = &sAOel
+
+var DatabaseList = &s9Rqb
+var DatabaseList_Include = &syEe1
+var DatabaseList_Exclude = &sE5UI
+
+var _DatabaseName = &sGBuJ
+
+var _DatabasePort = &sF47F
+
+var DatabaseSnapshotInfo = &syjWQ
+var DatabaseSnapshotInfo_Id = &s1kPT
+var DatabaseSnapshotInfo_Table = &sY46z
+var DatabaseSnapshotInfo_RequestTimestamp = &szcm9
+var DatabaseSnapshotInfo_RequestedBy = &ss091
+var DatabaseSnapshotInfo_Status = &sdL3W
+var DatabaseSnapshotInfo_FailureDescription = &sTCsc
+
+var _DatabaseSnapshotInfoList = &sUZ0V
+var _DatabaseSnapshotInfoList_member = &sZEYX
+
+var DatabaseSourceAuthenticationConfiguration = &svAU5
+var DatabaseSourceAuthenticationConfiguration_SecretsManagerConfiguration = &sVyBY
+
+var DatabaseSourceConfiguration = &sy7A1
+var DatabaseSourceConfiguration_Type = &sHhiM
+var DatabaseSourceConfiguration_Endpoint = &sJTEa
+var DatabaseSourceConfiguration_Port = &s8IQv
+var DatabaseSourceConfiguration_SSLMode = &sBJVg
+var DatabaseSourceConfiguration_Databases = &sKnJf
+var DatabaseSourceConfiguration_Tables = &sV7ks
+var DatabaseSourceConfiguration_Columns = &sNaz7
+var DatabaseSourceConfiguration_SurrogateKeys = &sCSbe
+var DatabaseSourceConfiguration_SnapshotWatermarkTable = &s3Ofv
+var DatabaseSourceConfiguration_DatabaseSourceAuthenticationConfiguration = &stGN5
+var DatabaseSourceConfiguration_DatabaseSourceVPCConfiguration = &sFsQo
+
+var DatabaseSourceDescription = &sqsY7
+var DatabaseSourceDescription_Type = &sAAuR
+var DatabaseSourceDescription_Endpoint = &sDP2n
+var DatabaseSourceDescription_Port = &sLvWa
+var DatabaseSourceDescription_SSLMode = &sbXSe
+var DatabaseSourceDescription_Databases = &s03Qi
+var DatabaseSourceDescription_Tables = &swogy
+var DatabaseSourceDescription_Columns = &sVIhp
+var DatabaseSourceDescription_SurrogateKeys = &sZGQp
+var DatabaseSourceDescription_SnapshotWatermarkTable = &styBx
+var DatabaseSourceDescription_SnapshotInfo = &schG9
+var DatabaseSourceDescription_DatabaseSourceAuthenticationConfiguration = &sedqL
+var DatabaseSourceDescription_DatabaseSourceVPCConfiguration = &supJk
+
+var DatabaseSourceVPCConfiguration = &sJRbG
+var DatabaseSourceVPCConfiguration_VpcEndpointServiceName = &sJ7q5
+
+var _DatabaseSurrogateKeyList = &sc23x
+var _DatabaseSurrogateKeyList_member = &sd9wT
+
+var _DatabaseTableIncludeOrExcludeList = &sUmpZ
+var _DatabaseTableIncludeOrExcludeList_member = &sMIzt
+
+var DatabaseTableList = &s42ja
+var DatabaseTableList_Include = &sgiaU
+var DatabaseTableList_Exclude = &sZdKw
+
+var _DatabaseTableName = &sqw0O
+
+var DatabaseType = &srLFF
+var DatabaseType_MySQL = &sg8ZX
+var DatabaseType_PostgreSQL = &soBwP
+
+var DataFormatConversionConfiguration = &sqEfd
+var DataFormatConversionConfiguration_SchemaConfiguration = &sn8ny
+var DataFormatConversionConfiguration_InputFormatConfiguration = &sqPXM
+var DataFormatConversionConfiguration_OutputFormatConfiguration = &sXn5I
+var DataFormatConversionConfiguration_Enabled = &sLlrd
+
+var _DataTableColumns = &swCUv
+
+var _DataTableName = &sLtuK
+
+var DefaultDocumentIdFormat = &sY3uu
+var DefaultDocumentIdFormat_FIREHOSE_DEFAULT = &sXg3t
+var DefaultDocumentIdFormat_NO_DOCUMENT_ID = &skvzH
+
+var _DeliveryStartTimestamp = &sN847
+
+var _DeliveryStreamARN = &s1jmA
+
+var DeliveryStreamDescription = &s2rxB
+var DeliveryStreamDescription_DeliveryStreamName = &ssXqi
+var DeliveryStreamDescription_DeliveryStreamARN = &sJDlU
+var DeliveryStreamDescription_DeliveryStreamStatus = &sFyEt
+var DeliveryStreamDescription_FailureDescription = &sKxrx
+var DeliveryStreamDescription_DeliveryStreamEncryptionConfiguration = &sf0cc
+var DeliveryStreamDescription_DeliveryStreamType = &s5uXa
+var DeliveryStreamDescription_VersionId = &sTkC0
+var DeliveryStreamDescription_CreateTimestamp = &sDZwS
+var DeliveryStreamDescription_LastUpdateTimestamp = &s9Uup
+var DeliveryStreamDescription_Source = &sxYH6
+var DeliveryStreamDescription_Destinations = &sTFyj
+var DeliveryStreamDescription_HasMoreDestinations = &sFRKe
+
+var DeliveryStreamEncryptionConfiguration = &soF6h
+var DeliveryStreamEncryptionConfiguration_KeyARN = &sc7Fj
+var DeliveryStreamEncryptionConfiguration_KeyType = &s2dfh
+var DeliveryStreamEncryptionConfiguration_Status = &swAHX
+var DeliveryStreamEncryptionConfiguration_FailureDescription = &sHDMt
+
+var DeliveryStreamEncryptionConfigurationInput = &s6LTA
+var DeliveryStreamEncryptionConfigurationInput_KeyARN = &svjr7
+var DeliveryStreamEncryptionConfigurationInput_KeyType = &sa2PS
+
+var DeliveryStreamEncryptionStatus = &s4alX
+var DeliveryStreamEncryptionStatus_ENABLED = &snuz6
+var DeliveryStreamEncryptionStatus_ENABLING = &s5F64
+var DeliveryStreamEncryptionStatus_ENABLING_FAILED = &sPEEC
+var DeliveryStreamEncryptionStatus_DISABLED = &sGqG6
+var DeliveryStreamEncryptionStatus_DISABLING = &scvJV
+var DeliveryStreamEncryptionStatus_DISABLING_FAILED = &sLDFq
+
+var DeliveryStreamFailureType = &sPesR
+var DeliveryStreamFailureType_VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND = &sFckL
+var DeliveryStreamFailureType_VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED = &sjCGR
+var DeliveryStreamFailureType_RETIRE_KMS_GRANT_FAILED = &sR6r2
+var DeliveryStreamFailureType_CREATE_KMS_GRANT_FAILED = &sMUtJ
+var DeliveryStreamFailureType_KMS_ACCESS_DENIED = &s97ge
+var DeliveryStreamFailureType_DISABLED_KMS_KEY = &sr0WL
+var DeliveryStreamFailureType_INVALID_KMS_KEY = &sIvZR
+var DeliveryStreamFailureType_KMS_KEY_NOT_FOUND = &sfumS
+var DeliveryStreamFailureType_KMS_OPT_IN_REQUIRED = &sJNVN
+var DeliveryStreamFailureType_CREATE_ENI_FAILED = &soX7J
+var DeliveryStreamFailureType_DELETE_ENI_FAILED = &sU5pk
+var DeliveryStreamFailureType_SUBNET_NOT_FOUND = &sCvQL
+var DeliveryStreamFailureType_SECURITY_GROUP_NOT_FOUND = &syy4l
+var DeliveryStreamFailureType_ENI_ACCESS_DENIED = &szAVD
+var DeliveryStreamFailureType_SUBNET_ACCESS_DENIED = &slQZ1
+var DeliveryStreamFailureType_SECURITY_GROUP_ACCESS_DENIED = &sFai6
+var DeliveryStreamFailureType_UNKNOWN_ERROR = &sRsjq
+
+var _DeliveryStreamName = &s7dbI
+
+var _DeliveryStreamNameList = &sjsgI
+var _DeliveryStreamNameList_member = &sC5vQ
+
+var DeliveryStreamStatus = &s77Nj
+var DeliveryStreamStatus_CREATING = &srjEj
+var DeliveryStreamStatus_CREATING_FAILED = &soUgw
+var DeliveryStreamStatus_DELETING = &sYpsx
+var DeliveryStreamStatus_DELETING_FAILED = &saBwo
+var DeliveryStreamStatus_ACTIVE = &s8s0J
+
+var DeliveryStreamType = &scQMy
+var DeliveryStreamType_DirectPut = &sQXwP
+var DeliveryStreamType_KinesisStreamAsSource = &sws9I
+var DeliveryStreamType_MSKAsSource = &s6lv3
+var DeliveryStreamType_DatabaseAsSource = &svlE9
+
+var _DeliveryStreamVersionId = &sERml
+
+var _DescribeDeliveryStreamInputLimit = &sSXJZ
+
+var Deserializer = &s4Yjh
+var Deserializer_OpenXJsonSerDe = &sfxEc
+var Deserializer_HiveJsonSerDe = &sGTKz
+
+var DestinationDescription = &snx0i
+var DestinationDescription_DestinationId = &sD5Yy
+var DestinationDescription_S3DestinationDescription = &sjjth
+var DestinationDescription_ExtendedS3DestinationDescription = &sfvw2
+var DestinationDescription_RedshiftDestinationDescription = &sjX8y
+var DestinationDescription_ElasticsearchDestinationDescription = &s8d5K
+var DestinationDescription_AmazonopensearchserviceDestinationDescription = &s4b7E
+var DestinationDescription_SplunkDestinationDescription = &sQSlX
+var DestinationDescription_HttpEndpointDestinationDescription = &s6wZY
+var DestinationDescription_SnowflakeDestinationDescription = &swCwn
+var DestinationDescription_AmazonOpenSearchServerlessDestinationDescription = &s1Rpl
+var DestinationDescription_IcebergDestinationDescription = &sWfId
+
+var _DestinationDescriptionList = &sNCDM
+var _DestinationDescriptionList_member = &sw6mj
+
+var _DestinationId = &smLRU
+
+var DestinationTableConfiguration = &suF3B
+var DestinationTableConfiguration_DestinationTableName = &sLdT7
+var DestinationTableConfiguration_DestinationDatabaseName = &sMnM5
+var DestinationTableConfiguration_UniqueKeys = &sKJY1
+var DestinationTableConfiguration_PartitionSpec = &sjpvu
+var DestinationTableConfiguration_S3ErrorOutputPrefix = &stC2y
+
+var _DestinationTableConfigurationList = &sSKy9
+var _DestinationTableConfigurationList_member = &s2gKL
+
+var DirectPutSourceConfiguration = &s18L4
+var DirectPutSourceConfiguration_ThroughputHintInMBs = &sT9EM
+
+var DirectPutSourceDescription = &sFztF
+var DirectPutSourceDescription_ThroughputHintInMBs = &sVrUj
+
+var DocumentIdOptions = &slyMY
+var DocumentIdOptions_DefaultDocumentIdFormat = &swpKH
+
+var DynamicPartitioningConfiguration = &szSDG
+var DynamicPartitioningConfiguration_RetryOptions = &ssIuC
+var DynamicPartitioningConfiguration_Enabled = &sENZT
+
+var ElasticsearchBufferingHints = &smDDb
+var ElasticsearchBufferingHints_IntervalInSeconds = &skDco
+var ElasticsearchBufferingHints_SizeInMBs = &sVXQt
+
+var _ElasticsearchBufferingIntervalInSeconds = &sbZvA
+
+var _ElasticsearchBufferingSizeInMBs = &s6sM1
+
+var _ElasticsearchClusterEndpoint = &skWeh
+
+var ElasticsearchDestinationConfiguration = &saioR
+var ElasticsearchDestinationConfiguration_RoleARN = &skqCo
+var ElasticsearchDestinationConfiguration_DomainARN = &sRDXs
+var ElasticsearchDestinationConfiguration_ClusterEndpoint = &sQVEE
+var ElasticsearchDestinationConfiguration_IndexName = &s3yXc
+var ElasticsearchDestinationConfiguration_TypeName = &sbbuB
+var ElasticsearchDestinationConfiguration_IndexRotationPeriod = &s7lkT
+var ElasticsearchDestinationConfiguration_BufferingHints = &sSbIk
+var ElasticsearchDestinationConfiguration_RetryOptions = &sP1NK
+var ElasticsearchDestinationConfiguration_S3BackupMode = &shY9L
+var ElasticsearchDestinationConfiguration_S3Configuration = &suKQs
+var ElasticsearchDestinationConfiguration_ProcessingConfiguration = &stLHR
+var ElasticsearchDestinationConfiguration_CloudWatchLoggingOptions = &stSIR
+var ElasticsearchDestinationConfiguration_VpcConfiguration = &s79zX
+var ElasticsearchDestinationConfiguration_DocumentIdOptions = &si4bD
+
+var ElasticsearchDestinationDescription = &sQPpN
+var ElasticsearchDestinationDescription_RoleARN = &srGaL
+var ElasticsearchDestinationDescription_DomainARN = &sBoSI
+var ElasticsearchDestinationDescription_ClusterEndpoint = &sg392
+var ElasticsearchDestinationDescription_IndexName = &sxNck
+var ElasticsearchDestinationDescription_TypeName = &sr6tQ
+var ElasticsearchDestinationDescription_IndexRotationPeriod = &sQ0v3
+var ElasticsearchDestinationDescription_BufferingHints = &s28ux
+var ElasticsearchDestinationDescription_RetryOptions = &sofas
+var ElasticsearchDestinationDescription_S3BackupMode = &sn8IZ
+var ElasticsearchDestinationDescription_S3DestinationDescription = &sJ8OO
+var ElasticsearchDestinationDescription_ProcessingConfiguration = &sTei7
+var ElasticsearchDestinationDescription_CloudWatchLoggingOptions = &sOxNR
+var ElasticsearchDestinationDescription_VpcConfigurationDescription = &sTUEo
+var ElasticsearchDestinationDescription_DocumentIdOptions = &sruvc
+
+var ElasticsearchDestinationUpdate = &st6Bd
+var ElasticsearchDestinationUpdate_RoleARN = &sScrf
+var ElasticsearchDestinationUpdate_DomainARN = &sRQnY
+var ElasticsearchDestinationUpdate_ClusterEndpoint = &sdPvT
+var ElasticsearchDestinationUpdate_IndexName = &s8X8v
+var ElasticsearchDestinationUpdate_TypeName = &s2aUu
+var ElasticsearchDestinationUpdate_IndexRotationPeriod = &sCHMS
+var ElasticsearchDestinationUpdate_BufferingHints = &sBbuR
+var ElasticsearchDestinationUpdate_RetryOptions = &shHJ2
+var ElasticsearchDestinationUpdate_S3Update = &sXRrU
+var ElasticsearchDestinationUpdate_ProcessingConfiguration = &s5FVR
+var ElasticsearchDestinationUpdate_CloudWatchLoggingOptions = &svtM1
+var ElasticsearchDestinationUpdate_DocumentIdOptions = &siBCv
+
+var _ElasticsearchDomainARN = &suArl
+
+var _ElasticsearchIndexName = &stFa0
+
+var ElasticsearchIndexRotationPeriod = &s9PYQ
+var ElasticsearchIndexRotationPeriod_NoRotation = &szF1V
+var ElasticsearchIndexRotationPeriod_OneHour = &salnL
+var ElasticsearchIndexRotationPeriod_OneDay = &s373Z
+var ElasticsearchIndexRotationPeriod_OneWeek = &s7D2x
+var ElasticsearchIndexRotationPeriod_OneMonth = &sx7JB
+
+var _ElasticsearchRetryDurationInSeconds = &ssHyh
+
+var ElasticsearchRetryOptions = &s3n8g
+var ElasticsearchRetryOptions_DurationInSeconds = &sAHnZ
+
+var ElasticsearchS3BackupMode = &sMPVm
+var ElasticsearchS3BackupMode_FailedDocumentsOnly = &sMIc7
+var ElasticsearchS3BackupMode_AllDocuments = &sOfbN
+
+var _ElasticsearchTypeName = &sueFY
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_NoEncryptionConfig = &sDI9L
+var EncryptionConfiguration_KMSEncryptionConfig = &s0RdA
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _ErrorOutputPrefix = &spT7E
+
+var ExtendedS3DestinationConfiguration = &sfmLe
+var ExtendedS3DestinationConfiguration_RoleARN = &s8UTi
+var ExtendedS3DestinationConfiguration_BucketARN = &s0RDE
+var ExtendedS3DestinationConfiguration_Prefix = &s5hFK
+var ExtendedS3DestinationConfiguration_ErrorOutputPrefix = &sWBJc
+var ExtendedS3DestinationConfiguration_BufferingHints = &sIXhb
+var ExtendedS3DestinationConfiguration_CompressionFormat = &sfp9I
+var ExtendedS3DestinationConfiguration_EncryptionConfiguration = &s0DZ6
+var ExtendedS3DestinationConfiguration_CloudWatchLoggingOptions = &spgTO
+var ExtendedS3DestinationConfiguration_ProcessingConfiguration = &sQDHV
+var ExtendedS3DestinationConfiguration_S3BackupMode = &sTVNq
+var ExtendedS3DestinationConfiguration_S3BackupConfiguration = &soFYG
+var ExtendedS3DestinationConfiguration_DataFormatConversionConfiguration = &sHzGe
+var ExtendedS3DestinationConfiguration_DynamicPartitioningConfiguration = &spVI4
+var ExtendedS3DestinationConfiguration_FileExtension = &si74J
+var ExtendedS3DestinationConfiguration_CustomTimeZone = &sf2GC
+
+var ExtendedS3DestinationDescription = &sJuHk
+var ExtendedS3DestinationDescription_RoleARN = &sfRHk
+var ExtendedS3DestinationDescription_BucketARN = &sazBp
+var ExtendedS3DestinationDescription_Prefix = &sP5a1
+var ExtendedS3DestinationDescription_ErrorOutputPrefix = &sL7mC
+var ExtendedS3DestinationDescription_BufferingHints = &sfSTN
+var ExtendedS3DestinationDescription_CompressionFormat = &sUGFh
+var ExtendedS3DestinationDescription_EncryptionConfiguration = &s0qNl
+var ExtendedS3DestinationDescription_CloudWatchLoggingOptions = &s11Yr
+var ExtendedS3DestinationDescription_ProcessingConfiguration = &s8xxk
+var ExtendedS3DestinationDescription_S3BackupMode = &satos
+var ExtendedS3DestinationDescription_S3BackupDescription = &sZARt
+var ExtendedS3DestinationDescription_DataFormatConversionConfiguration = &sv7nS
+var ExtendedS3DestinationDescription_DynamicPartitioningConfiguration = &sduBi
+var ExtendedS3DestinationDescription_FileExtension = &senbo
+var ExtendedS3DestinationDescription_CustomTimeZone = &sAgVw
+
+var ExtendedS3DestinationUpdate = &s60r6
+var ExtendedS3DestinationUpdate_RoleARN = &s7lng
+var ExtendedS3DestinationUpdate_BucketARN = &swT8n
+var ExtendedS3DestinationUpdate_Prefix = &sWxSw
+var ExtendedS3DestinationUpdate_ErrorOutputPrefix = &sikOX
+var ExtendedS3DestinationUpdate_BufferingHints = &s3zSF
+var ExtendedS3DestinationUpdate_CompressionFormat = &skTGY
+var ExtendedS3DestinationUpdate_EncryptionConfiguration = &smtae
+var ExtendedS3DestinationUpdate_CloudWatchLoggingOptions = &sIGGo
+var ExtendedS3DestinationUpdate_ProcessingConfiguration = &sUY0P
+var ExtendedS3DestinationUpdate_S3BackupMode = &sjo75
+var ExtendedS3DestinationUpdate_S3BackupUpdate = &s7UCi
+var ExtendedS3DestinationUpdate_DataFormatConversionConfiguration = &slFE9
+var ExtendedS3DestinationUpdate_DynamicPartitioningConfiguration = &sCOv2
+var ExtendedS3DestinationUpdate_FileExtension = &srOo4
+var ExtendedS3DestinationUpdate_CustomTimeZone = &sCG3H
+
+var FailureDescription = &sutw8
+var FailureDescription_Type = &s9EjZ
+var FailureDescription_Details = &stQKv
+
+var _FileExtension = &s9b5h
+
+var _GlueDataCatalogARN = &sH36S
+
+var _HECAcknowledgmentTimeoutInSeconds = &sA5No
+
+var _HECEndpoint = &s8pIK
+
+var HECEndpointType = &swQb4
+var HECEndpointType_Raw = &spi1s
+var HECEndpointType_Event = &sTTrv
+
+var _HECToken = &sxnG2
+
+var HiveJsonSerDe = &sH0S3
+var HiveJsonSerDe_TimestampFormats = &sdDqr
+
+var _HttpEndpointAccessKey = &sN8bp
+
+var _HttpEndpointAttributeName = &sMBBG
+
+var _HttpEndpointAttributeValue = &s2sm3
+
+var HttpEndpointBufferingHints = &smBUq
+var HttpEndpointBufferingHints_SizeInMBs = &sHrJ1
+var HttpEndpointBufferingHints_IntervalInSeconds = &spEAF
+
+var _HttpEndpointBufferingIntervalInSeconds = &sU4mh
+
+var _HttpEndpointBufferingSizeInMBs = &s3H2d
+
+var HttpEndpointCommonAttribute = &suOyz
+var HttpEndpointCommonAttribute_AttributeName = &spIPb
+var HttpEndpointCommonAttribute_AttributeValue = &sBgPM
+
+var _HttpEndpointCommonAttributesList = &sA64G
+var _HttpEndpointCommonAttributesList_member = &sAUTr
+
+var HttpEndpointConfiguration = &sWr3b
+var HttpEndpointConfiguration_Url = &s4Skh
+var HttpEndpointConfiguration_Name = &sOApA
+var HttpEndpointConfiguration_AccessKey = &sP5Nq
+
+var HttpEndpointDescription = &sVEV4
+var HttpEndpointDescription_Url = &sSwGX
+var HttpEndpointDescription_Name = &src4s
+
+var HttpEndpointDestinationConfiguration = &sbQ7P
+var HttpEndpointDestinationConfiguration_EndpointConfiguration = &sK2cT
+var HttpEndpointDestinationConfiguration_BufferingHints = &seRX3
+var HttpEndpointDestinationConfiguration_CloudWatchLoggingOptions = &srUSj
+var HttpEndpointDestinationConfiguration_RequestConfiguration = &sOmZI
+var HttpEndpointDestinationConfiguration_ProcessingConfiguration = &s7N1M
+var HttpEndpointDestinationConfiguration_RoleARN = &s1DqA
+var HttpEndpointDestinationConfiguration_RetryOptions = &sueND
+var HttpEndpointDestinationConfiguration_S3BackupMode = &sYsX2
+var HttpEndpointDestinationConfiguration_S3Configuration = &sF9eX
+var HttpEndpointDestinationConfiguration_SecretsManagerConfiguration = &sHCC6
+
+var HttpEndpointDestinationDescription = &ssgmS
+var HttpEndpointDestinationDescription_EndpointConfiguration = &s3uU3
+var HttpEndpointDestinationDescription_BufferingHints = &sPdNx
+var HttpEndpointDestinationDescription_CloudWatchLoggingOptions = &sB1qQ
+var HttpEndpointDestinationDescription_RequestConfiguration = &sS0Ld
+var HttpEndpointDestinationDescription_ProcessingConfiguration = &soqrH
+var HttpEndpointDestinationDescription_RoleARN = &sv1Zh
+var HttpEndpointDestinationDescription_RetryOptions = &sF8nl
+var HttpEndpointDestinationDescription_S3BackupMode = &slCB7
+var HttpEndpointDestinationDescription_S3DestinationDescription = &snTnD
+var HttpEndpointDestinationDescription_SecretsManagerConfiguration = &sE4bU
+
+var HttpEndpointDestinationUpdate = &s4cnw
+var HttpEndpointDestinationUpdate_EndpointConfiguration = &shtO4
+var HttpEndpointDestinationUpdate_BufferingHints = &sGQHu
+var HttpEndpointDestinationUpdate_CloudWatchLoggingOptions = &sxM6v
+var HttpEndpointDestinationUpdate_RequestConfiguration = &sb3v7
+var HttpEndpointDestinationUpdate_ProcessingConfiguration = &sVXWX
+var HttpEndpointDestinationUpdate_RoleARN = &sR4F6
+var HttpEndpointDestinationUpdate_RetryOptions = &sg00L
+var HttpEndpointDestinationUpdate_S3BackupMode = &sDIZN
+var HttpEndpointDestinationUpdate_S3Update = &s6AFc
+var HttpEndpointDestinationUpdate_SecretsManagerConfiguration = &sewzu
+
+var _HttpEndpointName = &sG9YD
+
+var HttpEndpointRequestConfiguration = &szgec
+var HttpEndpointRequestConfiguration_ContentEncoding = &shA3b
+var HttpEndpointRequestConfiguration_CommonAttributes = &sk5S8
+
+var _HttpEndpointRetryDurationInSeconds = &sJeMF
+
+var HttpEndpointRetryOptions = &sX4gM
+var HttpEndpointRetryOptions_DurationInSeconds = &sjN2d
+
+var HttpEndpointS3BackupMode = &sADMS
+var HttpEndpointS3BackupMode_FailedDataOnly = &sPFsd
+var HttpEndpointS3BackupMode_AllData = &sQd2c
+
+var _HttpEndpointUrl = &sPAwx
+
+var IcebergDestinationConfiguration = &sVzzF
+var IcebergDestinationConfiguration_DestinationTableConfigurationList = &s6sGU
+var IcebergDestinationConfiguration_SchemaEvolutionConfiguration = &szXID
+var IcebergDestinationConfiguration_TableCreationConfiguration = &sgmyO
+var IcebergDestinationConfiguration_BufferingHints = &sZcNm
+var IcebergDestinationConfiguration_CloudWatchLoggingOptions = &soNiE
+var IcebergDestinationConfiguration_ProcessingConfiguration = &shTHW
+var IcebergDestinationConfiguration_S3BackupMode = &slwjY
+var IcebergDestinationConfiguration_RetryOptions = &sd6Dw
+var IcebergDestinationConfiguration_RoleARN = &skoIz
+var IcebergDestinationConfiguration_AppendOnly = &sjsuW
+var IcebergDestinationConfiguration_CatalogConfiguration = &spXR2
+var IcebergDestinationConfiguration_S3Configuration = &skQvc
+
+var IcebergDestinationDescription = &st1oG
+var IcebergDestinationDescription_DestinationTableConfigurationList = &sG3nq
+var IcebergDestinationDescription_SchemaEvolutionConfiguration = &sjQt7
+var IcebergDestinationDescription_TableCreationConfiguration = &sNbK9
+var IcebergDestinationDescription_BufferingHints = &sGWbm
+var IcebergDestinationDescription_CloudWatchLoggingOptions = &syRnz
+var IcebergDestinationDescription_ProcessingConfiguration = &sqpFl
+var IcebergDestinationDescription_S3BackupMode = &s1DrS
+var IcebergDestinationDescription_RetryOptions = &sjQUa
+var IcebergDestinationDescription_RoleARN = &sbwsY
+var IcebergDestinationDescription_AppendOnly = &sjwWa
+var IcebergDestinationDescription_CatalogConfiguration = &sU8Iw
+var IcebergDestinationDescription_S3DestinationDescription = &sEMK3
+
+var IcebergDestinationUpdate = &s058Q
+var IcebergDestinationUpdate_DestinationTableConfigurationList = &setde
+var IcebergDestinationUpdate_SchemaEvolutionConfiguration = &sFgbz
+var IcebergDestinationUpdate_TableCreationConfiguration = &sQu48
+var IcebergDestinationUpdate_BufferingHints = &sYI5D
+var IcebergDestinationUpdate_CloudWatchLoggingOptions = &sQ8Td
+var IcebergDestinationUpdate_ProcessingConfiguration = &szmpn
+var IcebergDestinationUpdate_S3BackupMode = &saZ11
+var IcebergDestinationUpdate_RetryOptions = &svERz
+var IcebergDestinationUpdate_RoleARN = &sZnrL
+var IcebergDestinationUpdate_AppendOnly = &soRVc
+var IcebergDestinationUpdate_CatalogConfiguration = &s2I8t
+var IcebergDestinationUpdate_S3Configuration = &saqyA
+
+var IcebergS3BackupMode = &sWr5W
+var IcebergS3BackupMode_FailedDataOnly = &sOfNn
+var IcebergS3BackupMode_AllData = &sTShK
+
+var InputFormatConfiguration = &sU0kY
+var InputFormatConfiguration_Deserializer = &sepv8
+
+var _IntervalInSeconds = &sEOO4
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_message = &sS78C
+
+var InvalidKMSResourceException = &sfK6O
+var InvalidKMSResourceException_code = &ssbM0
+var InvalidKMSResourceException_message = &s6SkI
+
+var InvalidSourceException = &sg9DR
+var InvalidSourceException_code = &sxXBq
+var InvalidSourceException_message = &srlPU
+
+var KeyType = &sfzFe
+var KeyType_AWS_OWNED_CMK = &sFUQp
+var KeyType_CUSTOMER_MANAGED_CMK = &sobXb
+
+var _KinesisStreamARN = &sUOhw
+
+var KinesisStreamSourceConfiguration = &sPFRW
+var KinesisStreamSourceConfiguration_KinesisStreamARN = &sQeNX
+var KinesisStreamSourceConfiguration_RoleARN = &sdNW2
+
+var KinesisStreamSourceDescription = &s4lJP
+var KinesisStreamSourceDescription_KinesisStreamARN = &srnMG
+var KinesisStreamSourceDescription_RoleARN = &sUjYs
+var KinesisStreamSourceDescription_DeliveryStartTimestamp = &sojwa
+
+var KMSEncryptionConfig = &sOSYi
+var KMSEncryptionConfig_AWSKMSKeyARN = &sRMPb
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _ListDeliveryStreamsInputLimit = &sGLt8
+
+var _ListOfNonEmptyStrings = &skBAA
+var _ListOfNonEmptyStrings_member = &syFbe
+
+var _ListOfNonEmptyStringsWithoutWhitespace = &suF0B
+var _ListOfNonEmptyStringsWithoutWhitespace_member = &slC7B
+
+var _ListTagsForDeliveryStreamInputLimit = &sYzcl
+
+var _ListTagsForDeliveryStreamOutputTagList = &s1nba
+var _ListTagsForDeliveryStreamOutputTagList_member = &sAWGZ
+
+var _LogGroupName = &sVpG3
+
+var _LogStreamName = &ssFAF
+
+var _MSKClusterARN = &s4Uzn
+
+var MSKSourceConfiguration = &sxm6k
+var MSKSourceConfiguration_MSKClusterARN = &sfDfE
+var MSKSourceConfiguration_TopicName = &smvUh
+var MSKSourceConfiguration_AuthenticationConfiguration = &sagB1
+var MSKSourceConfiguration_ReadFromTimestamp = &sH9Hq
+
+var MSKSourceDescription = &shlyD
+var MSKSourceDescription_MSKClusterARN = &syT98
+var MSKSourceDescription_TopicName = &szuYg
+var MSKSourceDescription_AuthenticationConfiguration = &soyGg
+var MSKSourceDescription_DeliveryStartTimestamp = &sBpE5
+var MSKSourceDescription_ReadFromTimestamp = &sdn1s
+
+var NoEncryptionConfig = &sTaU0
+var NoEncryptionConfig_NoEncryption = &sTnKg
+
+var _NonEmptyString = &s5PaG
+
+var _NonEmptyStringWithoutWhitespace = &sitfv
+
+var _NonNegativeIntegerObject = &sPugc
+
+var OpenXJsonSerDe = &sHYdH
+var OpenXJsonSerDe_ConvertDotsInJsonKeysToUnderscores = &skdU0
+var OpenXJsonSerDe_CaseInsensitive = &srX0L
+var OpenXJsonSerDe_ColumnToJsonKeyMappings = &sSFCZ
+
+var OrcCompression = &sePmV
+var OrcCompression_NONE = &sH6ut
+var OrcCompression_ZLIB = &s5wMW
+var OrcCompression_SNAPPY = &scHYW
+
+var OrcFormatVersion = &skia6
+var OrcFormatVersion_V0_11 = &sNfRl
+var OrcFormatVersion_V0_12 = &saW2R
+
+var _OrcRowIndexStride = &scVP6
+
+var OrcSerDe = &sUue4
+var OrcSerDe_StripeSizeBytes = &sMEGI
+var OrcSerDe_BlockSizeBytes = &sXWbV
+var OrcSerDe_RowIndexStride = &s3aSd
+var OrcSerDe_EnablePadding = &sKHxh
+var OrcSerDe_PaddingTolerance = &sQkFr
+var OrcSerDe_Compression = &sJU0J
+var OrcSerDe_BloomFilterColumns = &sI15D
+var OrcSerDe_BloomFilterFalsePositiveProbability = &skXEW
+var OrcSerDe_DictionaryKeyThreshold = &s69hE
+var OrcSerDe_FormatVersion = &sl36R
+
+var _OrcStripeSizeBytes = &sI3P6
+
+var OutputFormatConfiguration = &sBsZ5
+var OutputFormatConfiguration_Serializer = &swiFb
+
+var ParquetCompression = &sbyFP
+var ParquetCompression_UNCOMPRESSED = &sNpjt
+var ParquetCompression_GZIP = &sdyIY
+var ParquetCompression_SNAPPY = &s5hH6
+
+var _ParquetPageSizeBytes = &slweK
+
+var ParquetSerDe = &spzkv
+var ParquetSerDe_BlockSizeBytes = &sQLw6
+var ParquetSerDe_PageSizeBytes = &scmUS
+var ParquetSerDe_Compression = &seIE5
+var ParquetSerDe_EnableDictionaryCompression = &sRicd
+var ParquetSerDe_MaxPaddingBytes = &sR1wV
+var ParquetSerDe_WriterVersion = &sPDcW
+
+var ParquetWriterVersion = &sUKce
+var ParquetWriterVersion_V1 = &sFG5r
+var ParquetWriterVersion_V2 = &sYDzQ
+
+var PartitionField = &seRrh
+var PartitionField_SourceName = &sizdG
+
+var _PartitionFields = &sCwHw
+var _PartitionFields_member = &s3ibx
+
+var PartitionSpec = &socFX
+var PartitionSpec_Identity = &scgZX
+
+var _Password = &sk0cx
+
+var _Prefix = &sQp43
+
+var ProcessingConfiguration = &ss5xT
+var ProcessingConfiguration_Enabled = &s4cnq
+var ProcessingConfiguration_Processors = &sLEfx
+
+var Processor = &s4ugN
+var Processor_Type = &sdKQP
+var Processor_Parameters = &sC02U
+
+var _ProcessorList = &sQSrJ
+var _ProcessorList_member = &srU8x
+
+var ProcessorParameter = &s0ntd
+var ProcessorParameter_ParameterName = &ssKvf
+var ProcessorParameter_ParameterValue = &sPq4W
+
+var _ProcessorParameterList = &s2L5F
+var _ProcessorParameterList_member = &s6vmK
+
+var ProcessorParameterName = &sN8F6
+var ProcessorParameterName_LAMBDA_ARN = &sc8wA
+var ProcessorParameterName_LAMBDA_NUMBER_OF_RETRIES = &snynm
+var ProcessorParameterName_METADATA_EXTRACTION_QUERY = &spD16
+var ProcessorParameterName_JSON_PARSING_ENGINE = &sdNCg
+var ProcessorParameterName_ROLE_ARN = &sz0Kv
+var ProcessorParameterName_BUFFER_SIZE_IN_MB = &sCopD
+var ProcessorParameterName_BUFFER_INTERVAL_IN_SECONDS = &sbNX3
+var ProcessorParameterName_SUB_RECORD_TYPE = &styrU
+var ProcessorParameterName_Delimiter = &sqieP
+var ProcessorParameterName_COMPRESSION_FORMAT = &s0e59
+var ProcessorParameterName_DATA_MESSAGE_EXTRACTION = &sUhi9
+
+var _ProcessorParameterValue = &so4VT
+
+var ProcessorType = &sFOBM
+var ProcessorType_RecordDeAggregation = &sfx3B
+var ProcessorType_Decompression = &sHU6j
+var ProcessorType_CloudWatchLogProcessing = &sMDUb
+var ProcessorType_Lambda = &srGK6
+var ProcessorType_MetadataExtraction = &sf6rG
+var ProcessorType_AppendDelimiterToRecord = &ssO5n
+
+var _Proportion = &s7YhM
+
+var _PutRecordBatchRequestEntryList = &sWtq8
+var _PutRecordBatchRequestEntryList_member = &sFRYR
+
+var PutRecordBatchResponseEntry = &st0gz
+var PutRecordBatchResponseEntry_RecordId = &sN6Cu
+var PutRecordBatchResponseEntry_ErrorCode = &sgnx5
+var PutRecordBatchResponseEntry_ErrorMessage = &s21Nx
+
+var _PutRecordBatchResponseEntryList = &sxV7g
+var _PutRecordBatchResponseEntryList_member = &s9i2b
+
+var _PutResponseRecordId = &sXYEh
+
+var _ReadFromTimestamp = &sW67b
+
+var Record = &s9XKP
+var Record_Data = &sh5DD
+
+var RedshiftDestinationConfiguration = &sIjH2
+var RedshiftDestinationConfiguration_RoleARN = &sy4kE
+var RedshiftDestinationConfiguration_ClusterJDBCURL = &swRRN
+var RedshiftDestinationConfiguration_CopyCommand = &ssLZY
+var RedshiftDestinationConfiguration_Username = &sZK0v
+var RedshiftDestinationConfiguration_Password = &sDI4y
+var RedshiftDestinationConfiguration_RetryOptions = &sTBHt
+var RedshiftDestinationConfiguration_S3Configuration = &sg6Wh
+var RedshiftDestinationConfiguration_ProcessingConfiguration = &s5kJq
+var RedshiftDestinationConfiguration_S3BackupMode = &sNNDh
+var RedshiftDestinationConfiguration_S3BackupConfiguration = &sGuNp
+var RedshiftDestinationConfiguration_CloudWatchLoggingOptions = &sWfme
+var RedshiftDestinationConfiguration_SecretsManagerConfiguration = &sBPgU
+
+var RedshiftDestinationDescription = &sMlt4
+var RedshiftDestinationDescription_RoleARN = &s4nCl
+var RedshiftDestinationDescription_ClusterJDBCURL = &sd0KM
+var RedshiftDestinationDescription_CopyCommand = &sW73O
+var RedshiftDestinationDescription_Username = &sgbQp
+var RedshiftDestinationDescription_RetryOptions = &sfZpU
+var RedshiftDestinationDescription_S3DestinationDescription = &sDlbb
+var RedshiftDestinationDescription_ProcessingConfiguration = &s85GH
+var RedshiftDestinationDescription_S3BackupMode = &s5S5H
+var RedshiftDestinationDescription_S3BackupDescription = &si602
+var RedshiftDestinationDescription_CloudWatchLoggingOptions = &svDE7
+var RedshiftDestinationDescription_SecretsManagerConfiguration = &ss8V5
+
+var RedshiftDestinationUpdate = &sLHdX
+var RedshiftDestinationUpdate_RoleARN = &sgX0D
+var RedshiftDestinationUpdate_ClusterJDBCURL = &shDGP
+var RedshiftDestinationUpdate_CopyCommand = &s2Uc6
+var RedshiftDestinationUpdate_Username = &sjrCT
+var RedshiftDestinationUpdate_Password = &sEfK0
+var RedshiftDestinationUpdate_RetryOptions = &snZse
+var RedshiftDestinationUpdate_S3Update = &sPKhJ
+var RedshiftDestinationUpdate_ProcessingConfiguration = &sLHW0
+var RedshiftDestinationUpdate_S3BackupMode = &sHIUz
+var RedshiftDestinationUpdate_S3BackupUpdate = &siFKp
+var RedshiftDestinationUpdate_CloudWatchLoggingOptions = &sRepg
+var RedshiftDestinationUpdate_SecretsManagerConfiguration = &sj7JK
+
+var _RedshiftRetryDurationInSeconds = &sN3Wt
+
+var RedshiftRetryOptions = &s9sVG
+var RedshiftRetryOptions_DurationInSeconds = &sI2li
+
+var RedshiftS3BackupMode = &s2B2w
+var RedshiftS3BackupMode_Disabled = &smWap
+var RedshiftS3BackupMode_Enabled = &s7Enn
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RetryDurationInSeconds = &sGG2T
+
+var RetryOptions = &sfLlh
+var RetryOptions_DurationInSeconds = &sJwpv
+
+var _RoleARN = &sbpdh
+
+var S3BackupMode = &smo26
+var S3BackupMode_Disabled = &sU86x
+var S3BackupMode_Enabled = &sYNGc
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_RoleARN = &s2vbx
+var S3DestinationConfiguration_BucketARN = &saJrg
+var S3DestinationConfiguration_Prefix = &swfOG
+var S3DestinationConfiguration_ErrorOutputPrefix = &sG0Xy
+var S3DestinationConfiguration_BufferingHints = &slx8O
+var S3DestinationConfiguration_CompressionFormat = &sb6Rg
+var S3DestinationConfiguration_EncryptionConfiguration = &sBAHK
+var S3DestinationConfiguration_CloudWatchLoggingOptions = &sqA5c
+
+var S3DestinationDescription = &sYRKJ
+var S3DestinationDescription_RoleARN = &sDYLE
+var S3DestinationDescription_BucketARN = &s6cmK
+var S3DestinationDescription_Prefix = &sfayv
+var S3DestinationDescription_ErrorOutputPrefix = &sJ2ow
+var S3DestinationDescription_BufferingHints = &sVnvZ
+var S3DestinationDescription_CompressionFormat = &sT3kH
+var S3DestinationDescription_EncryptionConfiguration = &svu75
+var S3DestinationDescription_CloudWatchLoggingOptions = &su0vP
+
+var S3DestinationUpdate = &syGbw
+var S3DestinationUpdate_RoleARN = &sogni
+var S3DestinationUpdate_BucketARN = &sfaZp
+var S3DestinationUpdate_Prefix = &soOdp
+var S3DestinationUpdate_ErrorOutputPrefix = &sNFew
+var S3DestinationUpdate_BufferingHints = &snp9y
+var S3DestinationUpdate_CompressionFormat = &s655N
+var S3DestinationUpdate_EncryptionConfiguration = &ssLpN
+var S3DestinationUpdate_CloudWatchLoggingOptions = &ssjjx
+
+var SchemaConfiguration = &sItDL
+var SchemaConfiguration_RoleARN = &sIiPK
+var SchemaConfiguration_CatalogId = &sypOr
+var SchemaConfiguration_DatabaseName = &s6Uyk
+var SchemaConfiguration_TableName = &smiKn
+var SchemaConfiguration_Region = &sWzyy
+var SchemaConfiguration_VersionId = &s9fzX
+
+var SchemaEvolutionConfiguration = &sXK85
+var SchemaEvolutionConfiguration_Enabled = &sdLem
+
+var _SecretARN = &skbva
+
+var SecretsManagerConfiguration = &s5BRx
+var SecretsManagerConfiguration_SecretARN = &sINfx
+var SecretsManagerConfiguration_RoleARN = &s966h
+var SecretsManagerConfiguration_Enabled = &s65qX
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var Serializer = &sPh01
+var Serializer_ParquetSerDe = &sx1LP
+var Serializer_OrcSerDe = &sjMEZ
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var _SizeInMBs = &sXltV
+
+var SnapshotRequestedBy = &s5A5R
+var SnapshotRequestedBy_USER = &sYXfZ
+var SnapshotRequestedBy_FIREHOSE = &sfQ35
+
+var SnapshotStatus = &sJr5H
+var SnapshotStatus_IN_PROGRESS = &sF2Qn
+var SnapshotStatus_COMPLETE = &sygkg
+var SnapshotStatus_SUSPENDED = &s31wQ
+
+var _SnowflakeAccountUrl = &sinBO
+
+var SnowflakeBufferingHints = &si0vO
+var SnowflakeBufferingHints_SizeInMBs = &sYxHb
+var SnowflakeBufferingHints_IntervalInSeconds = &s0i7O
+
+var _SnowflakeBufferingIntervalInSeconds = &sn1II
+
+var _SnowflakeBufferingSizeInMBs = &svoWH
+
+var _SnowflakeContentColumnName = &s9NvG
+
+var _SnowflakeDatabase = &sUAhL
+
+var SnowflakeDataLoadingOption = &sEcdY
+var SnowflakeDataLoadingOption_JSON_MAPPING = &sNSgi
+var SnowflakeDataLoadingOption_VARIANT_CONTENT_MAPPING = &sIYEZ
+var SnowflakeDataLoadingOption_VARIANT_CONTENT_AND_METADATA_MAPPING = &sdm9s
+
+var SnowflakeDestinationConfiguration = &sTIA6
+var SnowflakeDestinationConfiguration_AccountUrl = &sSZqs
+var SnowflakeDestinationConfiguration_PrivateKey = &spbCH
+var SnowflakeDestinationConfiguration_KeyPassphrase = &s2oTX
+var SnowflakeDestinationConfiguration_User = &sTJeE
+var SnowflakeDestinationConfiguration_Database = &sqqzu
+var SnowflakeDestinationConfiguration_Schema = &sJGh6
+var SnowflakeDestinationConfiguration_Table = &s4Nyt
+var SnowflakeDestinationConfiguration_SnowflakeRoleConfiguration = &sLOe7
+var SnowflakeDestinationConfiguration_DataLoadingOption = &szqI9
+var SnowflakeDestinationConfiguration_MetaDataColumnName = &s2ass
+var SnowflakeDestinationConfiguration_ContentColumnName = &sJXH5
+var SnowflakeDestinationConfiguration_SnowflakeVpcConfiguration = &sZia4
+var SnowflakeDestinationConfiguration_CloudWatchLoggingOptions = &sgMm1
+var SnowflakeDestinationConfiguration_ProcessingConfiguration = &sh09O
+var SnowflakeDestinationConfiguration_RoleARN = &smEWS
+var SnowflakeDestinationConfiguration_RetryOptions = &s2q8K
+var SnowflakeDestinationConfiguration_S3BackupMode = &sVWUj
+var SnowflakeDestinationConfiguration_S3Configuration = &s1jsP
+var SnowflakeDestinationConfiguration_SecretsManagerConfiguration = &s69hT
+var SnowflakeDestinationConfiguration_BufferingHints = &stXK6
+
+var SnowflakeDestinationDescription = &sKB5q
+var SnowflakeDestinationDescription_AccountUrl = &sMNS7
+var SnowflakeDestinationDescription_User = &s7C7Z
+var SnowflakeDestinationDescription_Database = &sHZLr
+var SnowflakeDestinationDescription_Schema = &sEHkw
+var SnowflakeDestinationDescription_Table = &scLrA
+var SnowflakeDestinationDescription_SnowflakeRoleConfiguration = &sJa08
+var SnowflakeDestinationDescription_DataLoadingOption = &s3gb6
+var SnowflakeDestinationDescription_MetaDataColumnName = &shh7v
+var SnowflakeDestinationDescription_ContentColumnName = &sBAjV
+var SnowflakeDestinationDescription_SnowflakeVpcConfiguration = &sQv0C
+var SnowflakeDestinationDescription_CloudWatchLoggingOptions = &sNlIZ
+var SnowflakeDestinationDescription_ProcessingConfiguration = &sEk23
+var SnowflakeDestinationDescription_RoleARN = &swzea
+var SnowflakeDestinationDescription_RetryOptions = &sqJ8T
+var SnowflakeDestinationDescription_S3BackupMode = &svkCi
+var SnowflakeDestinationDescription_S3DestinationDescription = &sk7zO
+var SnowflakeDestinationDescription_SecretsManagerConfiguration = &ssJ67
+var SnowflakeDestinationDescription_BufferingHints = &skdlh
+
+var SnowflakeDestinationUpdate = &sWJn2
+var SnowflakeDestinationUpdate_AccountUrl = &scY0O
+var SnowflakeDestinationUpdate_PrivateKey = &sbWgH
+var SnowflakeDestinationUpdate_KeyPassphrase = &ssOqD
+var SnowflakeDestinationUpdate_User = &sreWK
+var SnowflakeDestinationUpdate_Database = &sKYTL
+var SnowflakeDestinationUpdate_Schema = &sDXds
+var SnowflakeDestinationUpdate_Table = &sEQ6C
+var SnowflakeDestinationUpdate_SnowflakeRoleConfiguration = &sZcaV
+var SnowflakeDestinationUpdate_DataLoadingOption = &sb9TH
+var SnowflakeDestinationUpdate_MetaDataColumnName = &sfwgR
+var SnowflakeDestinationUpdate_ContentColumnName = &svXbM
+var SnowflakeDestinationUpdate_CloudWatchLoggingOptions = &scU4A
+var SnowflakeDestinationUpdate_ProcessingConfiguration = &sA5mZ
+var SnowflakeDestinationUpdate_RoleARN = &s7VF9
+var SnowflakeDestinationUpdate_RetryOptions = &sZbq8
+var SnowflakeDestinationUpdate_S3BackupMode = &sqNBA
+var SnowflakeDestinationUpdate_S3Update = &srT4L
+var SnowflakeDestinationUpdate_SecretsManagerConfiguration = &sKmLn
+var SnowflakeDestinationUpdate_BufferingHints = &sSlQZ
+
+var _SnowflakeKeyPassphrase = &sq8LT
+
+var _SnowflakeMetaDataColumnName = &svUTf
+
+var _SnowflakePrivateKey = &sXh5G
+
+var _SnowflakePrivateLinkVpceId = &s3rm5
+
+var _SnowflakeRetryDurationInSeconds = &sInRE
+
+var SnowflakeRetryOptions = &s1MAL
+var SnowflakeRetryOptions_DurationInSeconds = &s9ThB
+
+var _SnowflakeRole = &sUmxD
+
+var SnowflakeRoleConfiguration = &sLODL
+var SnowflakeRoleConfiguration_Enabled = &sTXcA
+var SnowflakeRoleConfiguration_SnowflakeRole = &sLJyj
+
+var SnowflakeS3BackupMode = &slZiU
+var SnowflakeS3BackupMode_FailedDataOnly = &sPjZN
+var SnowflakeS3BackupMode_AllData = &s8zfj
+
+var _SnowflakeSchema = &sApw2
+
+var _SnowflakeTable = &seSdf
+
+var _SnowflakeUser = &sTdP0
+
+var SnowflakeVpcConfiguration = &sIU1I
+var SnowflakeVpcConfiguration_PrivateLinkVpceId = &sUr1T
+
+var SourceDescription = &skyQc
+var SourceDescription_DirectPutSourceDescription = &s38ta
+var SourceDescription_KinesisStreamSourceDescription = &sAiul
+var SourceDescription_MSKSourceDescription = &sozaG
+var SourceDescription_DatabaseSourceDescription = &sEGmz
+
+var SplunkBufferingHints = &s3O7o
+var SplunkBufferingHints_IntervalInSeconds = &sCMNo
+var SplunkBufferingHints_SizeInMBs = &ssY8N
+
+var _SplunkBufferingIntervalInSeconds = &sxAZV
+
+var _SplunkBufferingSizeInMBs = &shbxe
+
+var SplunkDestinationConfiguration = &sNpYm
+var SplunkDestinationConfiguration_HECEndpoint = &snx5k
+var SplunkDestinationConfiguration_HECEndpointType = &sHriM
+var SplunkDestinationConfiguration_HECToken = &sooyP
+var SplunkDestinationConfiguration_HECAcknowledgmentTimeoutInSeconds = &sNNnv
+var SplunkDestinationConfiguration_RetryOptions = &sMFF7
+var SplunkDestinationConfiguration_S3BackupMode = &sbwVj
+var SplunkDestinationConfiguration_S3Configuration = &sdB6B
+var SplunkDestinationConfiguration_ProcessingConfiguration = &sfAbl
+var SplunkDestinationConfiguration_CloudWatchLoggingOptions = &szK1Y
+var SplunkDestinationConfiguration_BufferingHints = &s87Mf
+var SplunkDestinationConfiguration_SecretsManagerConfiguration = &srQlO
+
+var SplunkDestinationDescription = &smynD
+var SplunkDestinationDescription_HECEndpoint = &sTZlh
+var SplunkDestinationDescription_HECEndpointType = &scjxI
+var SplunkDestinationDescription_HECToken = &ssTFj
+var SplunkDestinationDescription_HECAcknowledgmentTimeoutInSeconds = &sxOn4
+var SplunkDestinationDescription_RetryOptions = &spo2q
+var SplunkDestinationDescription_S3BackupMode = &sG1T4
+var SplunkDestinationDescription_S3DestinationDescription = &sV1h3
+var SplunkDestinationDescription_ProcessingConfiguration = &sblhI
+var SplunkDestinationDescription_CloudWatchLoggingOptions = &s7Mem
+var SplunkDestinationDescription_BufferingHints = &sFhUr
+var SplunkDestinationDescription_SecretsManagerConfiguration = &sPuLR
+
+var SplunkDestinationUpdate = &sJ9Za
+var SplunkDestinationUpdate_HECEndpoint = &sjuuJ
+var SplunkDestinationUpdate_HECEndpointType = &sjFCd
+var SplunkDestinationUpdate_HECToken = &sBwm1
+var SplunkDestinationUpdate_HECAcknowledgmentTimeoutInSeconds = &sBRWR
+var SplunkDestinationUpdate_RetryOptions = &sBBVg
+var SplunkDestinationUpdate_S3BackupMode = &sizgH
+var SplunkDestinationUpdate_S3Update = &snZ2d
+var SplunkDestinationUpdate_ProcessingConfiguration = &syfoX
+var SplunkDestinationUpdate_CloudWatchLoggingOptions = &sGi1F
+var SplunkDestinationUpdate_BufferingHints = &smu4i
+var SplunkDestinationUpdate_SecretsManagerConfiguration = &sbHaJ
+
+var _SplunkRetryDurationInSeconds = &sCSCk
+
+var SplunkRetryOptions = &skYv0
+var SplunkRetryOptions_DurationInSeconds = &shgW7
+
+var SplunkS3BackupMode = &skcmy
+var SplunkS3BackupMode_FailedEventsOnly = &sbx3o
+var SplunkS3BackupMode_AllEvents = &sFD3k
+
+var SSLMode = &sGwbd
+var SSLMode_Disabled = &smhpA
+var SSLMode_Enabled = &sIs0R
+
+var _StringWithLettersDigitsUnderscoresDots = &s6Ov9
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var TableCreationConfiguration = &sESvR
+var TableCreationConfiguration_Enabled = &sY1bh
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagDeliveryStreamInputTagList = &sXXfo
+var _TagDeliveryStreamInputTagList_member = &sc8Si
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagValue = &sH8rv
+
+var _ThroughputHintInMBs = &s3Xw8
+
+var _Timestamp = &snIVj
+
+var _TopicName = &sIv3H
+
+var _Username = &sDHqJ
+
+var VpcConfiguration = &sMaPT
+var VpcConfiguration_SubnetIds = &srnK9
+var VpcConfiguration_RoleARN = &sTAjE
+var VpcConfiguration_SecurityGroupIds = &s09dm
+
+var VpcConfigurationDescription = &sLjhu
+var VpcConfigurationDescription_SubnetIds = &s3CoC
+var VpcConfigurationDescription_RoleARN = &sz8zr
+var VpcConfigurationDescription_SecurityGroupIds = &sqnvd
+var VpcConfigurationDescription_VpcId = &sJhJf
+
+var _VpcEndpointServiceName = &s4YHQ
+
+var _WarehouseLocation = &siOfV
+
+var CreateDeliveryStreamInput = &syk4f
+var CreateDeliveryStreamInput_DeliveryStreamName = &sLdkK
+var CreateDeliveryStreamInput_DeliveryStreamType = &sa6qx
+var CreateDeliveryStreamInput_DirectPutSourceConfiguration = &srcWw
+var CreateDeliveryStreamInput_KinesisStreamSourceConfiguration = &sDmtF
+var CreateDeliveryStreamInput_DeliveryStreamEncryptionConfigurationInput = &s7ePx
+var CreateDeliveryStreamInput_S3DestinationConfiguration = &sqPI3
+var CreateDeliveryStreamInput_ExtendedS3DestinationConfiguration = &sp6xW
+var CreateDeliveryStreamInput_RedshiftDestinationConfiguration = &sjQ0V
+var CreateDeliveryStreamInput_ElasticsearchDestinationConfiguration = &s00bf
+var CreateDeliveryStreamInput_AmazonopensearchserviceDestinationConfiguration = &stwKz
+var CreateDeliveryStreamInput_SplunkDestinationConfiguration = &sYTWX
+var CreateDeliveryStreamInput_HttpEndpointDestinationConfiguration = &s4MPw
+var CreateDeliveryStreamInput_Tags = &s5RbE
+var CreateDeliveryStreamInput_AmazonOpenSearchServerlessDestinationConfiguration = &s2VqK
+var CreateDeliveryStreamInput_MSKSourceConfiguration = &ssXGG
+var CreateDeliveryStreamInput_SnowflakeDestinationConfiguration = &sxQwK
+var CreateDeliveryStreamInput_IcebergDestinationConfiguration = &stFfk
+var CreateDeliveryStreamInput_DatabaseSourceConfiguration = &sAVlX
+
+var CreateDeliveryStreamOutput = &sN9dT
+var CreateDeliveryStreamOutput_DeliveryStreamARN = &sXlXg
+
+var DeleteDeliveryStreamInput = &s4XUu
+var DeleteDeliveryStreamInput_DeliveryStreamName = &sDdYy
+var DeleteDeliveryStreamInput_AllowForceDelete = &sabAI
+
+var DeleteDeliveryStreamOutput = &s2zjh
+
+var DescribeDeliveryStreamInput = &sghQG
+var DescribeDeliveryStreamInput_DeliveryStreamName = &sYMaa
+var DescribeDeliveryStreamInput_Limit = &sUHIz
+var DescribeDeliveryStreamInput_ExclusiveStartDestinationId = &sNgDz
+
+var DescribeDeliveryStreamOutput = &sfeuG
+var DescribeDeliveryStreamOutput_DeliveryStreamDescription = &swWFR
+
+var ListDeliveryStreamsInput = &sFEJ2
+var ListDeliveryStreamsInput_Limit = &s4PB0
+var ListDeliveryStreamsInput_DeliveryStreamType = &sQy4F
+var ListDeliveryStreamsInput_ExclusiveStartDeliveryStreamName = &siZ23
+
+var ListDeliveryStreamsOutput = &ssUlv
+var ListDeliveryStreamsOutput_DeliveryStreamNames = &sf29w
+var ListDeliveryStreamsOutput_HasMoreDeliveryStreams = &sWCkh
+
+var ListTagsForDeliveryStreamInput = &s4nOt
+var ListTagsForDeliveryStreamInput_DeliveryStreamName = &s59vo
+var ListTagsForDeliveryStreamInput_ExclusiveStartTagKey = &s7663
+var ListTagsForDeliveryStreamInput_Limit = &sehhY
+
+var ListTagsForDeliveryStreamOutput = &s8BNZ
+var ListTagsForDeliveryStreamOutput_Tags = &sEdIF
+var ListTagsForDeliveryStreamOutput_HasMoreTags = &slewH
+
+var PutRecordBatchInput = &siVhW
+var PutRecordBatchInput_DeliveryStreamName = &sLDzZ
+var PutRecordBatchInput_Records = &sxWoV
+
+var PutRecordBatchOutput = &s4apf
+var PutRecordBatchOutput_FailedPutCount = &sjJfO
+var PutRecordBatchOutput_Encrypted = &soRur
+var PutRecordBatchOutput_RequestResponses = &svKJt
+
+var PutRecordInput = &sH8Hl
+var PutRecordInput_DeliveryStreamName = &s8JEk
+var PutRecordInput_Record = &saT4d
+
+var PutRecordOutput = &skWpL
+var PutRecordOutput_RecordId = &shzra
+var PutRecordOutput_Encrypted = &sgZwG
+
+var StartDeliveryStreamEncryptionInput = &ss4xo
+var StartDeliveryStreamEncryptionInput_DeliveryStreamName = &swwJ1
+var StartDeliveryStreamEncryptionInput_DeliveryStreamEncryptionConfigurationInput = &s7lzz
+
+var StartDeliveryStreamEncryptionOutput = &slPKR
+
+var StopDeliveryStreamEncryptionInput = &sPRZ3
+var StopDeliveryStreamEncryptionInput_DeliveryStreamName = &sUqoh
+
+var StopDeliveryStreamEncryptionOutput = &sJ7OG
+
+var TagDeliveryStreamInput = &s25BX
+var TagDeliveryStreamInput_DeliveryStreamName = &skUcH
+var TagDeliveryStreamInput_Tags = &sJoOs
+
+var TagDeliveryStreamOutput = &sCaFe
+
+var UntagDeliveryStreamInput = &skYk2
+var UntagDeliveryStreamInput_DeliveryStreamName = &sjzDH
+var UntagDeliveryStreamInput_TagKeys = &sZx9U
+
+var UntagDeliveryStreamOutput = &s6otp
+
+var UpdateDestinationInput = &spLab
+var UpdateDestinationInput_DeliveryStreamName = &sVvH0
+var UpdateDestinationInput_CurrentDeliveryStreamVersionId = &sl9cB
+var UpdateDestinationInput_DestinationId = &s7YyD
+var UpdateDestinationInput_S3DestinationUpdate = &s9yqm
+var UpdateDestinationInput_ExtendedS3DestinationUpdate = &sqFpq
+var UpdateDestinationInput_RedshiftDestinationUpdate = &swHpX
+var UpdateDestinationInput_ElasticsearchDestinationUpdate = &slIn9
+var UpdateDestinationInput_AmazonopensearchserviceDestinationUpdate = &shcrx
+var UpdateDestinationInput_SplunkDestinationUpdate = &sTfpq
+var UpdateDestinationInput_HttpEndpointDestinationUpdate = &sFweU
+var UpdateDestinationInput_AmazonOpenSearchServerlessDestinationUpdate = &snshE
+var UpdateDestinationInput_SnowflakeDestinationUpdate = &smh58
+var UpdateDestinationInput_IcebergDestinationUpdate = &snPpU
+
+var UpdateDestinationOutput = &sTb8Z
+
+var Firehose_20150804 = &smithy.ServiceSchema{Schema: &s0gqN, Version: "2015-08-04"}

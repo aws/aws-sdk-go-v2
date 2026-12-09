@@ -7,506 +7,467 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateSlackChannelConfiguration                                        smithy.SchemaExtensions
-	eDeleteAccountAlias                                                     smithy.SchemaExtensions
-	eDeleteSlackChannelConfiguration                                        smithy.SchemaExtensions
-	eDeleteSlackWorkspaceConfiguration                                      smithy.SchemaExtensions
-	eGetAccountAlias                                                        smithy.SchemaExtensions
-	eListSlackChannelConfigurations                                         smithy.SchemaExtensions
-	eListSlackWorkspaceConfigurations                                       smithy.SchemaExtensions
-	ePutAccountAlias                                                        smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganization                                  smithy.SchemaExtensions
-	eUpdateSlackChannelConfiguration                                        smithy.SchemaExtensions
-	e_SupportApp                                                            smithy.SchemaExtensions
-	eAccessDeniedException                                                  smithy.SchemaExtensions
-	eAccessDeniedException_message                                          smithy.SchemaExtensions
-	e_AccountType                                                           smithy.SchemaExtensions
-	e_awsAccountAlias                                                       smithy.SchemaExtensions
-	e_booleanValue                                                          smithy.SchemaExtensions
-	e_channelId                                                             smithy.SchemaExtensions
-	e_channelName                                                           smithy.SchemaExtensions
-	eConflictException                                                      smithy.SchemaExtensions
-	eConflictException_message                                              smithy.SchemaExtensions
-	e_errorMessage                                                          smithy.SchemaExtensions
-	eInternalServerException                                                smithy.SchemaExtensions
-	eInternalServerException_message                                        smithy.SchemaExtensions
-	e_NotificationSeverityLevel                                             smithy.SchemaExtensions
-	e_paginationToken                                                       smithy.SchemaExtensions
-	eResourceNotFoundException                                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                                      smithy.SchemaExtensions
-	e_roleArn                                                               smithy.SchemaExtensions
-	eServiceQuotaExceededException                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                  smithy.SchemaExtensions
-	eSlackChannelConfiguration                                              smithy.SchemaExtensions
-	eSlackChannelConfiguration_teamId                                       smithy.SchemaExtensions
-	eSlackChannelConfiguration_channelId                                    smithy.SchemaExtensions
-	eSlackChannelConfiguration_channelName                                  smithy.SchemaExtensions
-	eSlackChannelConfiguration_notifyOnCreateOrReopenCase                   smithy.SchemaExtensions
-	eSlackChannelConfiguration_notifyOnAddCorrespondenceToCase              smithy.SchemaExtensions
-	eSlackChannelConfiguration_notifyOnResolveCase                          smithy.SchemaExtensions
-	eSlackChannelConfiguration_notifyOnCaseSeverity                         smithy.SchemaExtensions
-	eSlackChannelConfiguration_channelRoleArn                               smithy.SchemaExtensions
-	e_slackChannelConfigurationList                                         smithy.SchemaExtensions
-	e_slackChannelConfigurationList_member                                  smithy.SchemaExtensions
-	eSlackWorkspaceConfiguration                                            smithy.SchemaExtensions
-	eSlackWorkspaceConfiguration_teamId                                     smithy.SchemaExtensions
-	eSlackWorkspaceConfiguration_teamName                                   smithy.SchemaExtensions
-	eSlackWorkspaceConfiguration_allowOrganizationMemberAccount             smithy.SchemaExtensions
-	e_SlackWorkspaceConfigurationList                                       smithy.SchemaExtensions
-	e_SlackWorkspaceConfigurationList_member                                smithy.SchemaExtensions
-	e_teamId                                                                smithy.SchemaExtensions
-	e_teamName                                                              smithy.SchemaExtensions
-	eValidationException                                                    smithy.SchemaExtensions
-	eValidationException_message                                            smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest                                 smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_teamId                          smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_channelId                       smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_channelName                     smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase      smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_notifyOnResolveCase             smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_notifyOnCaseSeverity            smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_channelRoleArn                  smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationResult                                  smithy.SchemaExtensions
-	eDeleteAccountAliasRequest                                              smithy.SchemaExtensions
-	eDeleteAccountAliasResult                                               smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationRequest                                 smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationRequest_teamId                          smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationRequest_channelId                       smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationResult                                  smithy.SchemaExtensions
-	eDeleteSlackWorkspaceConfigurationRequest                               smithy.SchemaExtensions
-	eDeleteSlackWorkspaceConfigurationRequest_teamId                        smithy.SchemaExtensions
-	eDeleteSlackWorkspaceConfigurationResult                                smithy.SchemaExtensions
-	eGetAccountAliasRequest                                                 smithy.SchemaExtensions
-	eGetAccountAliasResult                                                  smithy.SchemaExtensions
-	eGetAccountAliasResult_accountAlias                                     smithy.SchemaExtensions
-	eListSlackChannelConfigurationsRequest                                  smithy.SchemaExtensions
-	eListSlackChannelConfigurationsRequest_nextToken                        smithy.SchemaExtensions
-	eListSlackChannelConfigurationsResult                                   smithy.SchemaExtensions
-	eListSlackChannelConfigurationsResult_nextToken                         smithy.SchemaExtensions
-	eListSlackChannelConfigurationsResult_slackChannelConfigurations        smithy.SchemaExtensions
-	eListSlackWorkspaceConfigurationsRequest                                smithy.SchemaExtensions
-	eListSlackWorkspaceConfigurationsRequest_nextToken                      smithy.SchemaExtensions
-	eListSlackWorkspaceConfigurationsResult                                 smithy.SchemaExtensions
-	eListSlackWorkspaceConfigurationsResult_nextToken                       smithy.SchemaExtensions
-	eListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations    smithy.SchemaExtensions
-	ePutAccountAliasRequest                                                 smithy.SchemaExtensions
-	ePutAccountAliasRequest_accountAlias                                    smithy.SchemaExtensions
-	ePutAccountAliasResult                                                  smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganizationRequest                           smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganizationRequest_teamId                    smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganizationResult                            smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganizationResult_teamId                     smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganizationResult_teamName                   smithy.SchemaExtensions
-	eRegisterSlackWorkspaceForOrganizationResult_accountType                smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest                                 smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_teamId                          smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_channelId                       smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_channelName                     smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase      smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_notifyOnResolveCase             smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity            smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_channelRoleArn                  smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult                                  smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_teamId                           smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_channelId                        smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_channelName                      smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase       smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase  smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_notifyOnResolveCase              smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_notifyOnCaseSeverity             smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_channelRoleArn                   smithy.SchemaExtensions
+const ns = "com.amazonaws.supportapp"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iCreateSlackChannelConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "CreateSlackChannelConfiguration"}
-	iDeleteAccountAlias                           = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteAccountAlias"}
-	iDeleteSlackChannelConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteSlackChannelConfiguration"}
-	iDeleteSlackWorkspaceConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteSlackWorkspaceConfiguration"}
-	iGetAccountAlias                              = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "GetAccountAlias"}
-	iListSlackChannelConfigurations               = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ListSlackChannelConfigurations"}
-	iListSlackWorkspaceConfigurations             = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ListSlackWorkspaceConfigurations"}
-	iPutAccountAlias                              = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "PutAccountAlias"}
-	iRegisterSlackWorkspaceForOrganization        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "RegisterSlackWorkspaceForOrganization"}
-	iUpdateSlackChannelConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "UpdateSlackChannelConfiguration"}
-	i_SupportApp                                  = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "SupportApp"}
-	iAccessDeniedException                        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "AccessDeniedException"}
-	i_AccountType                                 = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "AccountType"}
-	i_awsAccountAlias                             = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "awsAccountAlias"}
-	i_booleanValue                                = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "booleanValue"}
-	i_channelId                                   = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "channelId"}
-	i_channelName                                 = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "channelName"}
-	iConflictException                            = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ConflictException"}
-	i_errorMessage                                = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "errorMessage"}
-	iInternalServerException                      = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "InternalServerException"}
-	i_NotificationSeverityLevel                   = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "NotificationSeverityLevel"}
-	i_paginationToken                             = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "paginationToken"}
-	iResourceNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ResourceNotFoundException"}
-	i_roleArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "roleArn"}
-	iServiceQuotaExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ServiceQuotaExceededException"}
-	iSlackChannelConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "SlackChannelConfiguration"}
-	i_slackChannelConfigurationList               = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "slackChannelConfigurationList"}
-	iSlackWorkspaceConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "SlackWorkspaceConfiguration"}
-	i_SlackWorkspaceConfigurationList             = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "SlackWorkspaceConfigurationList"}
-	i_teamId                                      = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "teamId"}
-	i_teamName                                    = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "teamName"}
-	iValidationException                          = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ValidationException"}
-	iCreateSlackChannelConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "CreateSlackChannelConfigurationRequest"}
-	iCreateSlackChannelConfigurationResult        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "CreateSlackChannelConfigurationResult"}
-	iDeleteAccountAliasRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteAccountAliasRequest"}
-	iDeleteAccountAliasResult                     = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteAccountAliasResult"}
-	iDeleteSlackChannelConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteSlackChannelConfigurationRequest"}
-	iDeleteSlackChannelConfigurationResult        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteSlackChannelConfigurationResult"}
-	iDeleteSlackWorkspaceConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteSlackWorkspaceConfigurationRequest"}
-	iDeleteSlackWorkspaceConfigurationResult      = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "DeleteSlackWorkspaceConfigurationResult"}
-	iGetAccountAliasRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "GetAccountAliasRequest"}
-	iGetAccountAliasResult                        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "GetAccountAliasResult"}
-	iListSlackChannelConfigurationsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ListSlackChannelConfigurationsRequest"}
-	iListSlackChannelConfigurationsResult         = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ListSlackChannelConfigurationsResult"}
-	iListSlackWorkspaceConfigurationsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ListSlackWorkspaceConfigurationsRequest"}
-	iListSlackWorkspaceConfigurationsResult       = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "ListSlackWorkspaceConfigurationsResult"}
-	iPutAccountAliasRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "PutAccountAliasRequest"}
-	iPutAccountAliasResult                        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "PutAccountAliasResult"}
-	iRegisterSlackWorkspaceForOrganizationRequest = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "RegisterSlackWorkspaceForOrganizationRequest"}
-	iRegisterSlackWorkspaceForOrganizationResult  = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "RegisterSlackWorkspaceForOrganizationResult"}
-	iUpdateSlackChannelConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "UpdateSlackChannelConfigurationRequest"}
-	iUpdateSlackChannelConfigurationResult        = smithy.ShapeName{Namespace: "com.amazonaws.supportapp", Name: "UpdateSlackChannelConfigurationResult"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eAYC1,
+	exDXE,
+	eu9NY,
+	eQIws,
+	ebTI1,
+	eDnio,
+	e2r6q,
+	elbOM,
+	eD0YN,
+	eAR1h,
+	efT1I,
+	erhKV, eeVOu,
+	eVl04,
+	er5bU,
+	ebQHl,
+	ewCSa,
+	etUGg,
+	erXRE, eXdI4,
+	elIeI,
+	ew1MU, eFXmQ,
+	eieAR,
+	ee8Hj,
+	evunP, ezfzD,
+	euL0M,
+	e0a0b, eqpX5,
+	eijrI, eB6eF, eNw0x, eRU8Z, ePlUR, eJwAf, erNmW, ezXcf, enBi8,
+	eR4T9, eKjeL,
+	epiKW, e85M7, e3Zpq, ehtbA,
+	ejL4o, ecKs4,
+	eLHH6,
+	eFnt7,
+	eOfYK, eCVAt,
+	ejykk, etnFa, eo930, egCsz, eS2bf, ePobX, edL5R, e68QP, ew3cy,
+	ebq6J,
+	eBT5Z,
+	eWZa7,
+	e7BJj, eJCJT, ePicX,
+	eudSS,
+	eOmeV, e12oK,
+	eZOuN,
+	eRQck,
+	ekpDS, eHo68,
+	e2Cms, eBE4Y,
+	e1cNI, eYOhU, e3aWd,
+	edSn2, e5H0R,
+	eDlry, eSSHq, eScFo,
+	ezrMO, eg6nH,
+	eQnvx,
+	e3dVv, eaYeJ,
+	eZDao, eQ8o1, ec9wL, ewYuC,
+	eDtU2, esGJd, esY3X, eaobO, epDs7, eC72V, eLSkK, ek3s9, eFtNG,
+	eQggc, ePizu, eu5Ai, eRuOd, ehdVk, eDvdB, ea9uP, eORWG, eTy2Z smithy.SchemaExtensions
+
+var iAYC1 = n("CreateSlackChannelConfiguration")
+var ixDXE = n("DeleteAccountAlias")
+var iu9NY = n("DeleteSlackChannelConfiguration")
+var iQIws = n("DeleteSlackWorkspaceConfiguration")
+var ibTI1 = n("GetAccountAlias")
+var iDnio = n("ListSlackChannelConfigurations")
+var i2r6q = n("ListSlackWorkspaceConfigurations")
+var ilbOM = n("PutAccountAlias")
+var iD0YN = n("RegisterSlackWorkspaceForOrganization")
+var iAR1h = n("UpdateSlackChannelConfiguration")
+var ifT1I = n("SupportApp")
+var irhKV = n("AccessDeniedException")
+var iVl04 = n("AccountType")
+var ir5bU = n("awsAccountAlias")
+var ibQHl = n("booleanValue")
+var iwCSa = n("channelId")
+var itUGg = n("channelName")
+var irXRE = n("ConflictException")
+var ilIeI = n("errorMessage")
+var iw1MU = n("InternalServerException")
+var iieAR = n("NotificationSeverityLevel")
+var ie8Hj = n("paginationToken")
+var ivunP = n("ResourceNotFoundException")
+var iuL0M = n("roleArn")
+var i0a0b = n("ServiceQuotaExceededException")
+var iijrI = n("SlackChannelConfiguration")
+var iR4T9 = n("slackChannelConfigurationList")
+var ipiKW = n("SlackWorkspaceConfiguration")
+var ijL4o = n("SlackWorkspaceConfigurationList")
+var iLHH6 = n("teamId")
+var iFnt7 = n("teamName")
+var iOfYK = n("ValidationException")
+var ijykk = n("CreateSlackChannelConfigurationRequest")
+var ibq6J = n("CreateSlackChannelConfigurationResult")
+var iBT5Z = n("DeleteAccountAliasRequest")
+var iWZa7 = n("DeleteAccountAliasResult")
+var i7BJj = n("DeleteSlackChannelConfigurationRequest")
+var iudSS = n("DeleteSlackChannelConfigurationResult")
+var iOmeV = n("DeleteSlackWorkspaceConfigurationRequest")
+var iZOuN = n("DeleteSlackWorkspaceConfigurationResult")
+var iRQck = n("GetAccountAliasRequest")
+var ikpDS = n("GetAccountAliasResult")
+var i2Cms = n("ListSlackChannelConfigurationsRequest")
+var i1cNI = n("ListSlackChannelConfigurationsResult")
+var idSn2 = n("ListSlackWorkspaceConfigurationsRequest")
+var iDlry = n("ListSlackWorkspaceConfigurationsResult")
+var izrMO = n("PutAccountAliasRequest")
+var iQnvx = n("PutAccountAliasResult")
+var i3dVv = n("RegisterSlackWorkspaceForOrganizationRequest")
+var iZDao = n("RegisterSlackWorkspaceForOrganizationResult")
+var iDtU2 = n("UpdateSlackChannelConfigurationRequest")
+var iQggc = n("UpdateSlackChannelConfigurationResult")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/create-slack-channel-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/delete-account-alias",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/delete-slack-channel-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/delete-slack-workspace-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/get-account-alias",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/list-slack-channel-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/list-slack-workspace-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/put-account-alias",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/register-slack-workspace-for-organization",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/control/update-slack-channel-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSlackChannelConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackChannelConfiguration_teamId, &sSlackChannelConfiguration_channelId, &sSlackChannelConfiguration_channelName, &sSlackChannelConfiguration_notifyOnCreateOrReopenCase, &sSlackChannelConfiguration_notifyOnAddCorrespondenceToCase, &sSlackChannelConfiguration_notifyOnResolveCase, &sSlackChannelConfiguration_notifyOnCaseSeverity, &sSlackChannelConfiguration_channelRoleArn}}
-var m_slackChannelConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_slackChannelConfigurationList_member}}
-var mSlackWorkspaceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackWorkspaceConfiguration_teamId, &sSlackWorkspaceConfiguration_teamName, &sSlackWorkspaceConfiguration_allowOrganizationMemberAccount}}
-var m_SlackWorkspaceConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlackWorkspaceConfigurationList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateSlackChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSlackChannelConfigurationRequest_teamId, &sCreateSlackChannelConfigurationRequest_channelId, &sCreateSlackChannelConfigurationRequest_channelName, &sCreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase, &sCreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase, &sCreateSlackChannelConfigurationRequest_notifyOnResolveCase, &sCreateSlackChannelConfigurationRequest_notifyOnCaseSeverity, &sCreateSlackChannelConfigurationRequest_channelRoleArn}}
-var mDeleteSlackChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackChannelConfigurationRequest_teamId, &sDeleteSlackChannelConfigurationRequest_channelId}}
-var mDeleteSlackWorkspaceConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackWorkspaceConfigurationRequest_teamId}}
-var mGetAccountAliasResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountAliasResult_accountAlias}}
-var mListSlackChannelConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSlackChannelConfigurationsRequest_nextToken}}
-var mListSlackChannelConfigurationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListSlackChannelConfigurationsResult_nextToken, &sListSlackChannelConfigurationsResult_slackChannelConfigurations}}
-var mListSlackWorkspaceConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSlackWorkspaceConfigurationsRequest_nextToken}}
-var mListSlackWorkspaceConfigurationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListSlackWorkspaceConfigurationsResult_nextToken, &sListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations}}
-var mPutAccountAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountAliasRequest_accountAlias}}
-var mRegisterSlackWorkspaceForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterSlackWorkspaceForOrganizationRequest_teamId}}
-var mRegisterSlackWorkspaceForOrganizationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterSlackWorkspaceForOrganizationResult_teamId, &sRegisterSlackWorkspaceForOrganizationResult_teamName, &sRegisterSlackWorkspaceForOrganizationResult_accountType}}
-var mUpdateSlackChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSlackChannelConfigurationRequest_teamId, &sUpdateSlackChannelConfigurationRequest_channelId, &sUpdateSlackChannelConfigurationRequest_channelName, &sUpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase, &sUpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase, &sUpdateSlackChannelConfigurationRequest_notifyOnResolveCase, &sUpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity, &sUpdateSlackChannelConfigurationRequest_channelRoleArn}}
-var mUpdateSlackChannelConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSlackChannelConfigurationResult_teamId, &sUpdateSlackChannelConfigurationResult_channelId, &sUpdateSlackChannelConfigurationResult_channelName, &sUpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase, &sUpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase, &sUpdateSlackChannelConfigurationResult_notifyOnResolveCase, &sUpdateSlackChannelConfigurationResult_notifyOnCaseSeverity, &sUpdateSlackChannelConfigurationResult_channelRoleArn}}
+var mrhKV = l(&seVOu)
+var mrXRE = l(&sXdI4)
+var mw1MU = l(&sFXmQ)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var mijrI = l(&sB6eF, &sNw0x, &sRU8Z, &sPlUR, &sJwAf, &srNmW, &szXcf, &snBi8)
+var mR4T9 = l(&sKjeL)
+var mpiKW = l(&s85M7, &s3Zpq, &shtbA)
+var mjL4o = l(&scKs4)
+var mOfYK = l(&sCVAt)
+var mjykk = l(&stnFa, &so930, &sgCsz, &sS2bf, &sPobX, &sdL5R, &s68QP, &sw3cy)
+var m7BJj = l(&sJCJT, &sPicX)
+var mOmeV = l(&s12oK)
+var mkpDS = l(&sHo68)
+var m2Cms = l(&sBE4Y)
+var m1cNI = l(&sYOhU, &s3aWd)
+var mdSn2 = l(&s5H0R)
+var mDlry = l(&sSSHq, &sScFo)
+var mzrMO = l(&sg6nH)
+var m3dVv = l(&saYeJ)
+var mZDao = l(&sQ8o1, &sc9wL, &swYuC)
+var mDtU2 = l(&ssGJd, &ssY3X, &saobO, &spDs7, &sC72V, &sLSkK, &sk3s9, &sFtNG)
+var mQggc = l(&sPizu, &su5Ai, &sRuOd, &shdVk, &sDvdB, &sa9uP, &sORWG, &sTy2Z)
 
-var sCreateSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfiguration, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateSlackChannelConfiguration})
-var sDeleteAccountAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAlias, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccountAlias})
-var sDeleteSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfiguration, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlackChannelConfiguration})
-var sDeleteSlackWorkspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlackWorkspaceConfiguration})
-var sGetAccountAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountAlias, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountAlias})
-var sListSlackChannelConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSlackChannelConfigurations, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListSlackChannelConfigurations})
-var sListSlackWorkspaceConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSlackWorkspaceConfigurations, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListSlackWorkspaceConfigurations})
-var sPutAccountAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountAlias, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &ePutAccountAlias})
-var sRegisterSlackWorkspaceForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterSlackWorkspaceForOrganization, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eRegisterSlackWorkspaceForOrganization})
-var sUpdateSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfiguration, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSlackChannelConfiguration})
-var s_SupportApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportApp, Type: smithy.ShapeTypeService, Ext: &e_SupportApp})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountType, Type: smithy.ShapeTypeString, Ext: &e_AccountType})
-var s_awsAccountAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_awsAccountAlias, Type: smithy.ShapeTypeString, Ext: &e_awsAccountAlias})
-var s_booleanValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &e_booleanValue})
-var s_channelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_channelId, Type: smithy.ShapeTypeString, Ext: &e_channelId})
-var s_channelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_channelName, Type: smithy.ShapeTypeString, Ext: &e_channelName})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_NotificationSeverityLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationSeverityLevel, Type: smithy.ShapeTypeString, Ext: &e_NotificationSeverityLevel})
-var s_paginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_paginationToken, Type: smithy.ShapeTypeString, Ext: &e_paginationToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &e_roleArn})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackChannelConfiguration, Members: &mSlackChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSlackChannelConfiguration})
-var sSlackChannelConfiguration_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_teamId})
-var sSlackChannelConfiguration_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_channelId, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_channelId})
-var sSlackChannelConfiguration_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_channelName, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_channelName})
-var sSlackChannelConfiguration_notifyOnCreateOrReopenCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCreateOrReopenCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eSlackChannelConfiguration_notifyOnCreateOrReopenCase})
-var sSlackChannelConfiguration_notifyOnAddCorrespondenceToCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnAddCorrespondenceToCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eSlackChannelConfiguration_notifyOnAddCorrespondenceToCase})
-var sSlackChannelConfiguration_notifyOnResolveCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnResolveCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eSlackChannelConfiguration_notifyOnResolveCase})
-var sSlackChannelConfiguration_notifyOnCaseSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCaseSeverity", ID: &i_NotificationSeverityLevel, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_notifyOnCaseSeverity})
-var sSlackChannelConfiguration_channelRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRoleArn", ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_channelRoleArn})
-var s_slackChannelConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_slackChannelConfigurationList, Members: &m_slackChannelConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_slackChannelConfigurationList})
-var s_slackChannelConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlackChannelConfiguration, Members: &mSlackChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_slackChannelConfigurationList_member})
-var sSlackWorkspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackWorkspaceConfiguration, Members: &mSlackWorkspaceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSlackWorkspaceConfiguration})
-var sSlackWorkspaceConfiguration_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eSlackWorkspaceConfiguration_teamId})
-var sSlackWorkspaceConfiguration_teamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamName", ID: &i_teamName, Type: smithy.ShapeTypeString, Ext: &eSlackWorkspaceConfiguration_teamName})
-var sSlackWorkspaceConfiguration_allowOrganizationMemberAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowOrganizationMemberAccount", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eSlackWorkspaceConfiguration_allowOrganizationMemberAccount})
-var s_SlackWorkspaceConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackWorkspaceConfigurationList, Members: &m_SlackWorkspaceConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_SlackWorkspaceConfigurationList})
-var s_SlackWorkspaceConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlackWorkspaceConfiguration, Members: &mSlackWorkspaceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_SlackWorkspaceConfigurationList_member})
-var s_teamId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &e_teamId})
-var s_teamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_teamName, Type: smithy.ShapeTypeString, Ext: &e_teamName})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateSlackChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfigurationRequest, Members: &mCreateSlackChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlackChannelConfigurationRequest})
-var sCreateSlackChannelConfigurationRequest_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_teamId})
-var sCreateSlackChannelConfigurationRequest_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_channelId, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_channelId})
-var sCreateSlackChannelConfigurationRequest_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_channelName, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_channelName})
-var sCreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCreateOrReopenCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase})
-var sCreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnAddCorrespondenceToCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase})
-var sCreateSlackChannelConfigurationRequest_notifyOnResolveCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnResolveCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSlackChannelConfigurationRequest_notifyOnResolveCase})
-var sCreateSlackChannelConfigurationRequest_notifyOnCaseSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCaseSeverity", ID: &i_NotificationSeverityLevel, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_notifyOnCaseSeverity})
-var sCreateSlackChannelConfigurationRequest_channelRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRoleArn", ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_channelRoleArn})
-var sCreateSlackChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlackChannelConfigurationResult})
-var sDeleteAccountAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountAliasRequest})
-var sDeleteAccountAliasResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAliasResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountAliasResult})
-var sDeleteSlackChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfigurationRequest, Members: &mDeleteSlackChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackChannelConfigurationRequest})
-var sDeleteSlackChannelConfigurationRequest_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackChannelConfigurationRequest_teamId})
-var sDeleteSlackChannelConfigurationRequest_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_channelId, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackChannelConfigurationRequest_channelId})
-var sDeleteSlackChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackChannelConfigurationResult})
-var sDeleteSlackWorkspaceConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceConfigurationRequest, Members: &mDeleteSlackWorkspaceConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackWorkspaceConfigurationRequest})
-var sDeleteSlackWorkspaceConfigurationRequest_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackWorkspaceConfigurationRequest_teamId})
-var sDeleteSlackWorkspaceConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackWorkspaceConfigurationResult})
-var sGetAccountAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountAliasRequest})
-var sGetAccountAliasResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountAliasResult, Members: &mGetAccountAliasResult, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountAliasResult})
-var sGetAccountAliasResult_accountAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountAlias", ID: &i_awsAccountAlias, Type: smithy.ShapeTypeString, Ext: &eGetAccountAliasResult_accountAlias})
-var sListSlackChannelConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSlackChannelConfigurationsRequest, Members: &mListSlackChannelConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSlackChannelConfigurationsRequest})
-var sListSlackChannelConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_paginationToken, Type: smithy.ShapeTypeString, Ext: &eListSlackChannelConfigurationsRequest_nextToken})
-var sListSlackChannelConfigurationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSlackChannelConfigurationsResult, Members: &mListSlackChannelConfigurationsResult, Type: smithy.ShapeTypeStructure, Ext: &eListSlackChannelConfigurationsResult})
-var sListSlackChannelConfigurationsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_paginationToken, Type: smithy.ShapeTypeString, Ext: &eListSlackChannelConfigurationsResult_nextToken})
-var sListSlackChannelConfigurationsResult_slackChannelConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slackChannelConfigurations", ID: &i_slackChannelConfigurationList, Members: &m_slackChannelConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListSlackChannelConfigurationsResult_slackChannelConfigurations})
-var sListSlackWorkspaceConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSlackWorkspaceConfigurationsRequest, Members: &mListSlackWorkspaceConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSlackWorkspaceConfigurationsRequest})
-var sListSlackWorkspaceConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_paginationToken, Type: smithy.ShapeTypeString, Ext: &eListSlackWorkspaceConfigurationsRequest_nextToken})
-var sListSlackWorkspaceConfigurationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSlackWorkspaceConfigurationsResult, Members: &mListSlackWorkspaceConfigurationsResult, Type: smithy.ShapeTypeStructure, Ext: &eListSlackWorkspaceConfigurationsResult})
-var sListSlackWorkspaceConfigurationsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_paginationToken, Type: smithy.ShapeTypeString, Ext: &eListSlackWorkspaceConfigurationsResult_nextToken})
-var sListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slackWorkspaceConfigurations", ID: &i_SlackWorkspaceConfigurationList, Members: &m_SlackWorkspaceConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations})
-var sPutAccountAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountAliasRequest, Members: &mPutAccountAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountAliasRequest})
-var sPutAccountAliasRequest_accountAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountAlias", ID: &i_awsAccountAlias, Type: smithy.ShapeTypeString, Ext: &ePutAccountAliasRequest_accountAlias})
-var sPutAccountAliasResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountAliasResult, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountAliasResult})
-var sRegisterSlackWorkspaceForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterSlackWorkspaceForOrganizationRequest, Members: &mRegisterSlackWorkspaceForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterSlackWorkspaceForOrganizationRequest})
-var sRegisterSlackWorkspaceForOrganizationRequest_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eRegisterSlackWorkspaceForOrganizationRequest_teamId})
-var sRegisterSlackWorkspaceForOrganizationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterSlackWorkspaceForOrganizationResult, Members: &mRegisterSlackWorkspaceForOrganizationResult, Type: smithy.ShapeTypeStructure, Ext: &eRegisterSlackWorkspaceForOrganizationResult})
-var sRegisterSlackWorkspaceForOrganizationResult_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eRegisterSlackWorkspaceForOrganizationResult_teamId})
-var sRegisterSlackWorkspaceForOrganizationResult_teamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamName", ID: &i_teamName, Type: smithy.ShapeTypeString, Ext: &eRegisterSlackWorkspaceForOrganizationResult_teamName})
-var sRegisterSlackWorkspaceForOrganizationResult_accountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountType", ID: &i_AccountType, Type: smithy.ShapeTypeString, Ext: &eRegisterSlackWorkspaceForOrganizationResult_accountType})
-var sUpdateSlackChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfigurationRequest, Members: &mUpdateSlackChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlackChannelConfigurationRequest})
-var sUpdateSlackChannelConfigurationRequest_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_teamId})
-var sUpdateSlackChannelConfigurationRequest_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_channelId, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_channelId})
-var sUpdateSlackChannelConfigurationRequest_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_channelName, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_channelName})
-var sUpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCreateOrReopenCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase})
-var sUpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnAddCorrespondenceToCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase})
-var sUpdateSlackChannelConfigurationRequest_notifyOnResolveCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnResolveCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationRequest_notifyOnResolveCase})
-var sUpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCaseSeverity", ID: &i_NotificationSeverityLevel, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity})
-var sUpdateSlackChannelConfigurationRequest_channelRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRoleArn", ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_channelRoleArn})
-var sUpdateSlackChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfigurationResult, Members: &mUpdateSlackChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlackChannelConfigurationResult})
-var sUpdateSlackChannelConfigurationResult_teamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "teamId", ID: &i_teamId, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationResult_teamId})
-var sUpdateSlackChannelConfigurationResult_channelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelId", ID: &i_channelId, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationResult_channelId})
-var sUpdateSlackChannelConfigurationResult_channelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelName", ID: &i_channelName, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationResult_channelName})
-var sUpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCreateOrReopenCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase})
-var sUpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnAddCorrespondenceToCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase})
-var sUpdateSlackChannelConfigurationResult_notifyOnResolveCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnResolveCase", ID: &i_booleanValue, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationResult_notifyOnResolveCase})
-var sUpdateSlackChannelConfigurationResult_notifyOnCaseSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notifyOnCaseSeverity", ID: &i_NotificationSeverityLevel, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationResult_notifyOnCaseSeverity})
-var sUpdateSlackChannelConfigurationResult_channelRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelRoleArn", ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationResult_channelRoleArn})
+var sAYC1 = s(&iAYC1, nil, &t1, kO, &eAYC1)
+var sxDXE = s(&ixDXE, nil, &t2, kO, &exDXE)
+var su9NY = s(&iu9NY, nil, &t3, kO, &eu9NY)
+var sQIws = s(&iQIws, nil, &t4, kO, &eQIws)
+var sbTI1 = s(&ibTI1, nil, &t5, kO, &ebTI1)
+var sDnio = s(&iDnio, nil, &t6, kO, &eDnio)
+var s2r6q = s(&i2r6q, nil, &t7, kO, &e2r6q)
+var slbOM = s(&ilbOM, nil, &t8, kO, &elbOM)
+var sD0YN = s(&iD0YN, nil, &t9, kO, &eD0YN)
+var sAR1h = s(&iAR1h, nil, &t10, kO, &eAR1h)
+var sfT1I = s(&ifT1I, nil, nil, kV, &efT1I)
+var srhKV = s(&irhKV, &mrhKV, &t11, kT, &erhKV)
+var seVOu = f("message", &ilIeI, nil, nil, ks, &eeVOu)
+var sVl04 = s(&iVl04, nil, nil, ks, &eVl04)
+var sr5bU = s(&ir5bU, nil, nil, ks, &er5bU)
+var sbQHl = s(&ibQHl, nil, nil, kz, &ebQHl)
+var swCSa = s(&iwCSa, nil, nil, ks, &ewCSa)
+var stUGg = s(&itUGg, nil, nil, ks, &etUGg)
+var srXRE = s(&irXRE, &mrXRE, &t12, kT, &erXRE)
+var sXdI4 = f("message", &ilIeI, nil, nil, ks, &eXdI4)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sw1MU = s(&iw1MU, &mw1MU, &t13, kT, &ew1MU)
+var sFXmQ = f("message", &ilIeI, nil, nil, ks, &eFXmQ)
+var sieAR = s(&iieAR, nil, nil, ks, &eieAR)
+var se8Hj = s(&ie8Hj, nil, nil, ks, &ee8Hj)
+var svunP = s(&ivunP, &mvunP, &t14, kT, &evunP)
+var szfzD = f("message", &ilIeI, nil, nil, ks, &ezfzD)
+var suL0M = s(&iuL0M, nil, nil, ks, &euL0M)
+var s0a0b = s(&i0a0b, &m0a0b, &t15, kT, &e0a0b)
+var sqpX5 = f("message", &ilIeI, nil, nil, ks, &eqpX5)
+var sijrI = s(&iijrI, &mijrI, nil, kT, &eijrI)
+var sB6eF = f("teamId", &iLHH6, nil, nil, ks, &eB6eF)
+var sNw0x = f("channelId", &iwCSa, nil, nil, ks, &eNw0x)
+var sRU8Z = f("channelName", &itUGg, nil, nil, ks, &eRU8Z)
+var sPlUR = f("notifyOnCreateOrReopenCase", &ibQHl, nil, nil, kz, &ePlUR)
+var sJwAf = f("notifyOnAddCorrespondenceToCase", &ibQHl, nil, nil, kz, &eJwAf)
+var srNmW = f("notifyOnResolveCase", &ibQHl, nil, nil, kz, &erNmW)
+var szXcf = f("notifyOnCaseSeverity", &iieAR, nil, nil, ks, &ezXcf)
+var snBi8 = f("channelRoleArn", &iuL0M, nil, nil, ks, &enBi8)
+var sR4T9 = s(&iR4T9, &mR4T9, nil, kL, &eR4T9)
+var sKjeL = f("member", &iijrI, &mijrI, nil, kT, &eKjeL)
+var spiKW = s(&ipiKW, &mpiKW, nil, kT, &epiKW)
+var s85M7 = f("teamId", &iLHH6, nil, nil, ks, &e85M7)
+var s3Zpq = f("teamName", &iFnt7, nil, nil, ks, &e3Zpq)
+var shtbA = f("allowOrganizationMemberAccount", &ibQHl, nil, nil, kz, &ehtbA)
+var sjL4o = s(&ijL4o, &mjL4o, nil, kL, &ejL4o)
+var scKs4 = f("member", &ipiKW, &mpiKW, nil, kT, &ecKs4)
+var sLHH6 = s(&iLHH6, nil, nil, ks, &eLHH6)
+var sFnt7 = s(&iFnt7, nil, nil, ks, &eFnt7)
+var sOfYK = s(&iOfYK, &mOfYK, &t16, kT, &eOfYK)
+var sCVAt = f("message", &ilIeI, nil, nil, ks, &eCVAt)
+var sjykk = s(&ijykk, &mjykk, nil, kT, &ejykk)
+var stnFa = f("teamId", &iLHH6, nil, nil, ks, &etnFa)
+var so930 = f("channelId", &iwCSa, nil, nil, ks, &eo930)
+var sgCsz = f("channelName", &itUGg, nil, nil, ks, &egCsz)
+var sS2bf = f("notifyOnCreateOrReopenCase", &ibQHl, nil, nil, kz, &eS2bf)
+var sPobX = f("notifyOnAddCorrespondenceToCase", &ibQHl, nil, nil, kz, &ePobX)
+var sdL5R = f("notifyOnResolveCase", &ibQHl, nil, nil, kz, &edL5R)
+var s68QP = f("notifyOnCaseSeverity", &iieAR, nil, nil, ks, &e68QP)
+var sw3cy = f("channelRoleArn", &iuL0M, nil, nil, ks, &ew3cy)
+var sbq6J = s(&ibq6J, nil, nil, kT, &ebq6J)
+var sBT5Z = s(&iBT5Z, nil, nil, kT, &eBT5Z)
+var sWZa7 = s(&iWZa7, nil, nil, kT, &eWZa7)
+var s7BJj = s(&i7BJj, &m7BJj, nil, kT, &e7BJj)
+var sJCJT = f("teamId", &iLHH6, nil, nil, ks, &eJCJT)
+var sPicX = f("channelId", &iwCSa, nil, nil, ks, &ePicX)
+var sudSS = s(&iudSS, nil, nil, kT, &eudSS)
+var sOmeV = s(&iOmeV, &mOmeV, nil, kT, &eOmeV)
+var s12oK = f("teamId", &iLHH6, nil, nil, ks, &e12oK)
+var sZOuN = s(&iZOuN, nil, nil, kT, &eZOuN)
+var sRQck = s(&iRQck, nil, nil, kT, &eRQck)
+var skpDS = s(&ikpDS, &mkpDS, nil, kT, &ekpDS)
+var sHo68 = f("accountAlias", &ir5bU, nil, nil, ks, &eHo68)
+var s2Cms = s(&i2Cms, &m2Cms, nil, kT, &e2Cms)
+var sBE4Y = f("nextToken", &ie8Hj, nil, nil, ks, &eBE4Y)
+var s1cNI = s(&i1cNI, &m1cNI, nil, kT, &e1cNI)
+var sYOhU = f("nextToken", &ie8Hj, nil, nil, ks, &eYOhU)
+var s3aWd = f("slackChannelConfigurations", &iR4T9, &mR4T9, nil, kL, &e3aWd)
+var sdSn2 = s(&idSn2, &mdSn2, nil, kT, &edSn2)
+var s5H0R = f("nextToken", &ie8Hj, nil, nil, ks, &e5H0R)
+var sDlry = s(&iDlry, &mDlry, nil, kT, &eDlry)
+var sSSHq = f("nextToken", &ie8Hj, nil, nil, ks, &eSSHq)
+var sScFo = f("slackWorkspaceConfigurations", &ijL4o, &mjL4o, nil, kL, &eScFo)
+var szrMO = s(&izrMO, &mzrMO, nil, kT, &ezrMO)
+var sg6nH = f("accountAlias", &ir5bU, nil, nil, ks, &eg6nH)
+var sQnvx = s(&iQnvx, nil, nil, kT, &eQnvx)
+var s3dVv = s(&i3dVv, &m3dVv, nil, kT, &e3dVv)
+var saYeJ = f("teamId", &iLHH6, nil, nil, ks, &eaYeJ)
+var sZDao = s(&iZDao, &mZDao, nil, kT, &eZDao)
+var sQ8o1 = f("teamId", &iLHH6, nil, nil, ks, &eQ8o1)
+var sc9wL = f("teamName", &iFnt7, nil, nil, ks, &ec9wL)
+var swYuC = f("accountType", &iVl04, nil, nil, ks, &ewYuC)
+var sDtU2 = s(&iDtU2, &mDtU2, nil, kT, &eDtU2)
+var ssGJd = f("teamId", &iLHH6, nil, nil, ks, &esGJd)
+var ssY3X = f("channelId", &iwCSa, nil, nil, ks, &esY3X)
+var saobO = f("channelName", &itUGg, nil, nil, ks, &eaobO)
+var spDs7 = f("notifyOnCreateOrReopenCase", &ibQHl, nil, nil, kz, &epDs7)
+var sC72V = f("notifyOnAddCorrespondenceToCase", &ibQHl, nil, nil, kz, &eC72V)
+var sLSkK = f("notifyOnResolveCase", &ibQHl, nil, nil, kz, &eLSkK)
+var sk3s9 = f("notifyOnCaseSeverity", &iieAR, nil, nil, ks, &ek3s9)
+var sFtNG = f("channelRoleArn", &iuL0M, nil, nil, ks, &eFtNG)
+var sQggc = s(&iQggc, &mQggc, nil, kT, &eQggc)
+var sPizu = f("teamId", &iLHH6, nil, nil, ks, &ePizu)
+var su5Ai = f("channelId", &iwCSa, nil, nil, ks, &eu5Ai)
+var sRuOd = f("channelName", &itUGg, nil, nil, ks, &eRuOd)
+var shdVk = f("notifyOnCreateOrReopenCase", &ibQHl, nil, nil, kz, &ehdVk)
+var sDvdB = f("notifyOnAddCorrespondenceToCase", &ibQHl, nil, nil, kz, &eDvdB)
+var sa9uP = f("notifyOnResolveCase", &ibQHl, nil, nil, kz, &ea9uP)
+var sORWG = f("notifyOnCaseSeverity", &iieAR, nil, nil, ks, &eORWG)
+var sTy2Z = f("channelRoleArn", &iuL0M, nil, nil, ks, &eTy2Z)
 
-var CreateSlackChannelConfiguration = &sCreateSlackChannelConfiguration
+var CreateSlackChannelConfiguration = &sAYC1
 
-var DeleteAccountAlias = &sDeleteAccountAlias
+var DeleteAccountAlias = &sxDXE
 
-var DeleteSlackChannelConfiguration = &sDeleteSlackChannelConfiguration
+var DeleteSlackChannelConfiguration = &su9NY
 
-var DeleteSlackWorkspaceConfiguration = &sDeleteSlackWorkspaceConfiguration
+var DeleteSlackWorkspaceConfiguration = &sQIws
 
-var GetAccountAlias = &sGetAccountAlias
+var GetAccountAlias = &sbTI1
 
-var ListSlackChannelConfigurations = &sListSlackChannelConfigurations
+var ListSlackChannelConfigurations = &sDnio
 
-var ListSlackWorkspaceConfigurations = &sListSlackWorkspaceConfigurations
+var ListSlackWorkspaceConfigurations = &s2r6q
 
-var PutAccountAlias = &sPutAccountAlias
+var PutAccountAlias = &slbOM
 
-var RegisterSlackWorkspaceForOrganization = &sRegisterSlackWorkspaceForOrganization
+var RegisterSlackWorkspaceForOrganization = &sD0YN
 
-var UpdateSlackChannelConfiguration = &sUpdateSlackChannelConfiguration
+var UpdateSlackChannelConfiguration = &sAR1h
 
-var _SupportApp = &s_SupportApp
+var _SupportApp = &sfT1I
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _AccountType = &s_AccountType
+var _AccountType = &sVl04
 
-var _awsAccountAlias = &s_awsAccountAlias
+var _awsAccountAlias = &sr5bU
 
-var _booleanValue = &s_booleanValue
+var _booleanValue = &sbQHl
 
-var _channelId = &s_channelId
+var _channelId = &swCSa
 
-var _channelName = &s_channelName
+var _channelName = &stUGg
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
 
-var _errorMessage = &s_errorMessage
+var _errorMessage = &slIeI
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var _NotificationSeverityLevel = &s_NotificationSeverityLevel
+var _NotificationSeverityLevel = &sieAR
 
-var _paginationToken = &s_paginationToken
+var _paginationToken = &se8Hj
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var _roleArn = &s_roleArn
+var _roleArn = &suL0M
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
 
-var SlackChannelConfiguration = &sSlackChannelConfiguration
-var SlackChannelConfiguration_teamId = &sSlackChannelConfiguration_teamId
-var SlackChannelConfiguration_channelId = &sSlackChannelConfiguration_channelId
-var SlackChannelConfiguration_channelName = &sSlackChannelConfiguration_channelName
-var SlackChannelConfiguration_notifyOnCreateOrReopenCase = &sSlackChannelConfiguration_notifyOnCreateOrReopenCase
-var SlackChannelConfiguration_notifyOnAddCorrespondenceToCase = &sSlackChannelConfiguration_notifyOnAddCorrespondenceToCase
-var SlackChannelConfiguration_notifyOnResolveCase = &sSlackChannelConfiguration_notifyOnResolveCase
-var SlackChannelConfiguration_notifyOnCaseSeverity = &sSlackChannelConfiguration_notifyOnCaseSeverity
-var SlackChannelConfiguration_channelRoleArn = &sSlackChannelConfiguration_channelRoleArn
+var SlackChannelConfiguration = &sijrI
+var SlackChannelConfiguration_teamId = &sB6eF
+var SlackChannelConfiguration_channelId = &sNw0x
+var SlackChannelConfiguration_channelName = &sRU8Z
+var SlackChannelConfiguration_notifyOnCreateOrReopenCase = &sPlUR
+var SlackChannelConfiguration_notifyOnAddCorrespondenceToCase = &sJwAf
+var SlackChannelConfiguration_notifyOnResolveCase = &srNmW
+var SlackChannelConfiguration_notifyOnCaseSeverity = &szXcf
+var SlackChannelConfiguration_channelRoleArn = &snBi8
 
-var _slackChannelConfigurationList = &s_slackChannelConfigurationList
-var _slackChannelConfigurationList_member = &s_slackChannelConfigurationList_member
+var _slackChannelConfigurationList = &sR4T9
+var _slackChannelConfigurationList_member = &sKjeL
 
-var SlackWorkspaceConfiguration = &sSlackWorkspaceConfiguration
-var SlackWorkspaceConfiguration_teamId = &sSlackWorkspaceConfiguration_teamId
-var SlackWorkspaceConfiguration_teamName = &sSlackWorkspaceConfiguration_teamName
-var SlackWorkspaceConfiguration_allowOrganizationMemberAccount = &sSlackWorkspaceConfiguration_allowOrganizationMemberAccount
+var SlackWorkspaceConfiguration = &spiKW
+var SlackWorkspaceConfiguration_teamId = &s85M7
+var SlackWorkspaceConfiguration_teamName = &s3Zpq
+var SlackWorkspaceConfiguration_allowOrganizationMemberAccount = &shtbA
 
-var _SlackWorkspaceConfigurationList = &s_SlackWorkspaceConfigurationList
-var _SlackWorkspaceConfigurationList_member = &s_SlackWorkspaceConfigurationList_member
+var _SlackWorkspaceConfigurationList = &sjL4o
+var _SlackWorkspaceConfigurationList_member = &scKs4
 
-var _teamId = &s_teamId
+var _teamId = &sLHH6
 
-var _teamName = &s_teamName
+var _teamName = &sFnt7
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
 
-var CreateSlackChannelConfigurationRequest = &sCreateSlackChannelConfigurationRequest
-var CreateSlackChannelConfigurationRequest_teamId = &sCreateSlackChannelConfigurationRequest_teamId
-var CreateSlackChannelConfigurationRequest_channelId = &sCreateSlackChannelConfigurationRequest_channelId
-var CreateSlackChannelConfigurationRequest_channelName = &sCreateSlackChannelConfigurationRequest_channelName
-var CreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase = &sCreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase
-var CreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase = &sCreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase
-var CreateSlackChannelConfigurationRequest_notifyOnResolveCase = &sCreateSlackChannelConfigurationRequest_notifyOnResolveCase
-var CreateSlackChannelConfigurationRequest_notifyOnCaseSeverity = &sCreateSlackChannelConfigurationRequest_notifyOnCaseSeverity
-var CreateSlackChannelConfigurationRequest_channelRoleArn = &sCreateSlackChannelConfigurationRequest_channelRoleArn
+var CreateSlackChannelConfigurationRequest = &sjykk
+var CreateSlackChannelConfigurationRequest_teamId = &stnFa
+var CreateSlackChannelConfigurationRequest_channelId = &so930
+var CreateSlackChannelConfigurationRequest_channelName = &sgCsz
+var CreateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase = &sS2bf
+var CreateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase = &sPobX
+var CreateSlackChannelConfigurationRequest_notifyOnResolveCase = &sdL5R
+var CreateSlackChannelConfigurationRequest_notifyOnCaseSeverity = &s68QP
+var CreateSlackChannelConfigurationRequest_channelRoleArn = &sw3cy
 
-var CreateSlackChannelConfigurationResult = &sCreateSlackChannelConfigurationResult
+var CreateSlackChannelConfigurationResult = &sbq6J
 
-var DeleteAccountAliasRequest = &sDeleteAccountAliasRequest
+var DeleteAccountAliasRequest = &sBT5Z
 
-var DeleteAccountAliasResult = &sDeleteAccountAliasResult
+var DeleteAccountAliasResult = &sWZa7
 
-var DeleteSlackChannelConfigurationRequest = &sDeleteSlackChannelConfigurationRequest
-var DeleteSlackChannelConfigurationRequest_teamId = &sDeleteSlackChannelConfigurationRequest_teamId
-var DeleteSlackChannelConfigurationRequest_channelId = &sDeleteSlackChannelConfigurationRequest_channelId
+var DeleteSlackChannelConfigurationRequest = &s7BJj
+var DeleteSlackChannelConfigurationRequest_teamId = &sJCJT
+var DeleteSlackChannelConfigurationRequest_channelId = &sPicX
 
-var DeleteSlackChannelConfigurationResult = &sDeleteSlackChannelConfigurationResult
+var DeleteSlackChannelConfigurationResult = &sudSS
 
-var DeleteSlackWorkspaceConfigurationRequest = &sDeleteSlackWorkspaceConfigurationRequest
-var DeleteSlackWorkspaceConfigurationRequest_teamId = &sDeleteSlackWorkspaceConfigurationRequest_teamId
+var DeleteSlackWorkspaceConfigurationRequest = &sOmeV
+var DeleteSlackWorkspaceConfigurationRequest_teamId = &s12oK
 
-var DeleteSlackWorkspaceConfigurationResult = &sDeleteSlackWorkspaceConfigurationResult
+var DeleteSlackWorkspaceConfigurationResult = &sZOuN
 
-var GetAccountAliasRequest = &sGetAccountAliasRequest
+var GetAccountAliasRequest = &sRQck
 
-var GetAccountAliasResult = &sGetAccountAliasResult
-var GetAccountAliasResult_accountAlias = &sGetAccountAliasResult_accountAlias
+var GetAccountAliasResult = &skpDS
+var GetAccountAliasResult_accountAlias = &sHo68
 
-var ListSlackChannelConfigurationsRequest = &sListSlackChannelConfigurationsRequest
-var ListSlackChannelConfigurationsRequest_nextToken = &sListSlackChannelConfigurationsRequest_nextToken
+var ListSlackChannelConfigurationsRequest = &s2Cms
+var ListSlackChannelConfigurationsRequest_nextToken = &sBE4Y
 
-var ListSlackChannelConfigurationsResult = &sListSlackChannelConfigurationsResult
-var ListSlackChannelConfigurationsResult_nextToken = &sListSlackChannelConfigurationsResult_nextToken
-var ListSlackChannelConfigurationsResult_slackChannelConfigurations = &sListSlackChannelConfigurationsResult_slackChannelConfigurations
+var ListSlackChannelConfigurationsResult = &s1cNI
+var ListSlackChannelConfigurationsResult_nextToken = &sYOhU
+var ListSlackChannelConfigurationsResult_slackChannelConfigurations = &s3aWd
 
-var ListSlackWorkspaceConfigurationsRequest = &sListSlackWorkspaceConfigurationsRequest
-var ListSlackWorkspaceConfigurationsRequest_nextToken = &sListSlackWorkspaceConfigurationsRequest_nextToken
+var ListSlackWorkspaceConfigurationsRequest = &sdSn2
+var ListSlackWorkspaceConfigurationsRequest_nextToken = &s5H0R
 
-var ListSlackWorkspaceConfigurationsResult = &sListSlackWorkspaceConfigurationsResult
-var ListSlackWorkspaceConfigurationsResult_nextToken = &sListSlackWorkspaceConfigurationsResult_nextToken
-var ListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations = &sListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations
+var ListSlackWorkspaceConfigurationsResult = &sDlry
+var ListSlackWorkspaceConfigurationsResult_nextToken = &sSSHq
+var ListSlackWorkspaceConfigurationsResult_slackWorkspaceConfigurations = &sScFo
 
-var PutAccountAliasRequest = &sPutAccountAliasRequest
-var PutAccountAliasRequest_accountAlias = &sPutAccountAliasRequest_accountAlias
+var PutAccountAliasRequest = &szrMO
+var PutAccountAliasRequest_accountAlias = &sg6nH
 
-var PutAccountAliasResult = &sPutAccountAliasResult
+var PutAccountAliasResult = &sQnvx
 
-var RegisterSlackWorkspaceForOrganizationRequest = &sRegisterSlackWorkspaceForOrganizationRequest
-var RegisterSlackWorkspaceForOrganizationRequest_teamId = &sRegisterSlackWorkspaceForOrganizationRequest_teamId
+var RegisterSlackWorkspaceForOrganizationRequest = &s3dVv
+var RegisterSlackWorkspaceForOrganizationRequest_teamId = &saYeJ
 
-var RegisterSlackWorkspaceForOrganizationResult = &sRegisterSlackWorkspaceForOrganizationResult
-var RegisterSlackWorkspaceForOrganizationResult_teamId = &sRegisterSlackWorkspaceForOrganizationResult_teamId
-var RegisterSlackWorkspaceForOrganizationResult_teamName = &sRegisterSlackWorkspaceForOrganizationResult_teamName
-var RegisterSlackWorkspaceForOrganizationResult_accountType = &sRegisterSlackWorkspaceForOrganizationResult_accountType
+var RegisterSlackWorkspaceForOrganizationResult = &sZDao
+var RegisterSlackWorkspaceForOrganizationResult_teamId = &sQ8o1
+var RegisterSlackWorkspaceForOrganizationResult_teamName = &sc9wL
+var RegisterSlackWorkspaceForOrganizationResult_accountType = &swYuC
 
-var UpdateSlackChannelConfigurationRequest = &sUpdateSlackChannelConfigurationRequest
-var UpdateSlackChannelConfigurationRequest_teamId = &sUpdateSlackChannelConfigurationRequest_teamId
-var UpdateSlackChannelConfigurationRequest_channelId = &sUpdateSlackChannelConfigurationRequest_channelId
-var UpdateSlackChannelConfigurationRequest_channelName = &sUpdateSlackChannelConfigurationRequest_channelName
-var UpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase = &sUpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase
-var UpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase = &sUpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase
-var UpdateSlackChannelConfigurationRequest_notifyOnResolveCase = &sUpdateSlackChannelConfigurationRequest_notifyOnResolveCase
-var UpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity = &sUpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity
-var UpdateSlackChannelConfigurationRequest_channelRoleArn = &sUpdateSlackChannelConfigurationRequest_channelRoleArn
+var UpdateSlackChannelConfigurationRequest = &sDtU2
+var UpdateSlackChannelConfigurationRequest_teamId = &ssGJd
+var UpdateSlackChannelConfigurationRequest_channelId = &ssY3X
+var UpdateSlackChannelConfigurationRequest_channelName = &saobO
+var UpdateSlackChannelConfigurationRequest_notifyOnCreateOrReopenCase = &spDs7
+var UpdateSlackChannelConfigurationRequest_notifyOnAddCorrespondenceToCase = &sC72V
+var UpdateSlackChannelConfigurationRequest_notifyOnResolveCase = &sLSkK
+var UpdateSlackChannelConfigurationRequest_notifyOnCaseSeverity = &sk3s9
+var UpdateSlackChannelConfigurationRequest_channelRoleArn = &sFtNG
 
-var UpdateSlackChannelConfigurationResult = &sUpdateSlackChannelConfigurationResult
-var UpdateSlackChannelConfigurationResult_teamId = &sUpdateSlackChannelConfigurationResult_teamId
-var UpdateSlackChannelConfigurationResult_channelId = &sUpdateSlackChannelConfigurationResult_channelId
-var UpdateSlackChannelConfigurationResult_channelName = &sUpdateSlackChannelConfigurationResult_channelName
-var UpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase = &sUpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase
-var UpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase = &sUpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase
-var UpdateSlackChannelConfigurationResult_notifyOnResolveCase = &sUpdateSlackChannelConfigurationResult_notifyOnResolveCase
-var UpdateSlackChannelConfigurationResult_notifyOnCaseSeverity = &sUpdateSlackChannelConfigurationResult_notifyOnCaseSeverity
-var UpdateSlackChannelConfigurationResult_channelRoleArn = &sUpdateSlackChannelConfigurationResult_channelRoleArn
+var UpdateSlackChannelConfigurationResult = &sQggc
+var UpdateSlackChannelConfigurationResult_teamId = &sPizu
+var UpdateSlackChannelConfigurationResult_channelId = &su5Ai
+var UpdateSlackChannelConfigurationResult_channelName = &sRuOd
+var UpdateSlackChannelConfigurationResult_notifyOnCreateOrReopenCase = &shdVk
+var UpdateSlackChannelConfigurationResult_notifyOnAddCorrespondenceToCase = &sDvdB
+var UpdateSlackChannelConfigurationResult_notifyOnResolveCase = &sa9uP
+var UpdateSlackChannelConfigurationResult_notifyOnCaseSeverity = &sORWG
+var UpdateSlackChannelConfigurationResult_channelRoleArn = &sTy2Z
 
-var SupportApp = &smithy.ServiceSchema{Schema: &s_SupportApp, Version: "2021-08-20"}
+var SupportApp = &smithy.ServiceSchema{Schema: &sfT1I, Version: "2021-08-20"}

@@ -7,2212 +7,1907 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateHttpNamespace                                 smithy.SchemaExtensions
-	eCreatePrivateDnsNamespace                           smithy.SchemaExtensions
-	eCreatePublicDnsNamespace                            smithy.SchemaExtensions
-	eCreateService                                       smithy.SchemaExtensions
-	eDeleteNamespace                                     smithy.SchemaExtensions
-	eDeleteService                                       smithy.SchemaExtensions
-	eDeleteServiceAttributes                             smithy.SchemaExtensions
-	eDeregisterInstance                                  smithy.SchemaExtensions
-	eDiscoverInstances                                   smithy.SchemaExtensions
-	eDiscoverInstancesRevision                           smithy.SchemaExtensions
-	eGetInstance                                         smithy.SchemaExtensions
-	eGetInstancesHealthStatus                            smithy.SchemaExtensions
-	eGetNamespace                                        smithy.SchemaExtensions
-	eGetOperation                                        smithy.SchemaExtensions
-	eGetService                                          smithy.SchemaExtensions
-	eGetServiceAttributes                                smithy.SchemaExtensions
-	eListInstances                                       smithy.SchemaExtensions
-	eListNamespaces                                      smithy.SchemaExtensions
-	eListOperations                                      smithy.SchemaExtensions
-	eListServices                                        smithy.SchemaExtensions
-	eListTagsForResource                                 smithy.SchemaExtensions
-	eRegisterInstance                                    smithy.SchemaExtensions
-	eTagResource                                         smithy.SchemaExtensions
-	eUntagResource                                       smithy.SchemaExtensions
-	eUpdateHttpNamespace                                 smithy.SchemaExtensions
-	eUpdateInstanceCustomHealthStatus                    smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespace                           smithy.SchemaExtensions
-	eUpdatePublicDnsNamespace                            smithy.SchemaExtensions
-	eUpdateService                                       smithy.SchemaExtensions
-	eUpdateServiceAttributes                             smithy.SchemaExtensions
-	e_Route53AutoNaming_v20170314                        smithy.SchemaExtensions
-	e_AmazonResourceName                                 smithy.SchemaExtensions
-	e_Arn                                                smithy.SchemaExtensions
-	e_Attributes                                         smithy.SchemaExtensions
-	e_Attributes_key                                     smithy.SchemaExtensions
-	e_Attributes_value                                   smithy.SchemaExtensions
-	e_AttrKey                                            smithy.SchemaExtensions
-	e_AttrValue                                          smithy.SchemaExtensions
-	e_AWSAccountId                                       smithy.SchemaExtensions
-	e_Code                                               smithy.SchemaExtensions
-	eCustomHealthNotFound                                smithy.SchemaExtensions
-	eCustomHealthNotFound_Message                        smithy.SchemaExtensions
-	eCustomHealthStatus                                  smithy.SchemaExtensions
-	eCustomHealthStatus_HEALTHY                          smithy.SchemaExtensions
-	eCustomHealthStatus_UNHEALTHY                        smithy.SchemaExtensions
-	e_DiscoverMaxResults                                 smithy.SchemaExtensions
-	eDnsConfig                                           smithy.SchemaExtensions
-	eDnsConfig_NamespaceId                               smithy.SchemaExtensions
-	eDnsConfig_RoutingPolicy                             smithy.SchemaExtensions
-	eDnsConfig_DnsRecords                                smithy.SchemaExtensions
-	eDnsConfigChange                                     smithy.SchemaExtensions
-	eDnsConfigChange_DnsRecords                          smithy.SchemaExtensions
-	eDnsProperties                                       smithy.SchemaExtensions
-	eDnsProperties_HostedZoneId                          smithy.SchemaExtensions
-	eDnsProperties_SOA                                   smithy.SchemaExtensions
-	eDnsRecord                                           smithy.SchemaExtensions
-	eDnsRecord_Type                                      smithy.SchemaExtensions
-	eDnsRecord_TTL                                       smithy.SchemaExtensions
-	e_DnsRecordList                                      smithy.SchemaExtensions
-	e_DnsRecordList_member                               smithy.SchemaExtensions
-	eDuplicateRequest                                    smithy.SchemaExtensions
-	eDuplicateRequest_Message                            smithy.SchemaExtensions
-	eDuplicateRequest_DuplicateOperationId               smithy.SchemaExtensions
-	e_ErrorMessage                                       smithy.SchemaExtensions
-	e_FailureThreshold                                   smithy.SchemaExtensions
-	eFilterCondition                                     smithy.SchemaExtensions
-	eFilterCondition_EQ                                  smithy.SchemaExtensions
-	eFilterCondition_IN                                  smithy.SchemaExtensions
-	eFilterCondition_BETWEEN                             smithy.SchemaExtensions
-	eFilterCondition_BEGINS_WITH                         smithy.SchemaExtensions
-	e_FilterValue                                        smithy.SchemaExtensions
-	e_FilterValues                                       smithy.SchemaExtensions
-	e_FilterValues_member                                smithy.SchemaExtensions
-	eHealthCheckConfig                                   smithy.SchemaExtensions
-	eHealthCheckConfig_Type                              smithy.SchemaExtensions
-	eHealthCheckConfig_ResourcePath                      smithy.SchemaExtensions
-	eHealthCheckConfig_FailureThreshold                  smithy.SchemaExtensions
-	eHealthCheckCustomConfig                             smithy.SchemaExtensions
-	eHealthCheckCustomConfig_FailureThreshold            smithy.SchemaExtensions
-	eHealthCheckType                                     smithy.SchemaExtensions
-	eHealthCheckType_HTTP                                smithy.SchemaExtensions
-	eHealthCheckType_HTTPS                               smithy.SchemaExtensions
-	eHealthCheckType_TCP                                 smithy.SchemaExtensions
-	eHealthStatus                                        smithy.SchemaExtensions
-	eHealthStatus_HEALTHY                                smithy.SchemaExtensions
-	eHealthStatus_UNHEALTHY                              smithy.SchemaExtensions
-	eHealthStatus_UNKNOWN                                smithy.SchemaExtensions
-	eHealthStatusFilter                                  smithy.SchemaExtensions
-	eHealthStatusFilter_HEALTHY                          smithy.SchemaExtensions
-	eHealthStatusFilter_UNHEALTHY                        smithy.SchemaExtensions
-	eHealthStatusFilter_ALL                              smithy.SchemaExtensions
-	eHealthStatusFilter_HEALTHY_OR_ELSE_ALL              smithy.SchemaExtensions
-	eHttpInstanceSummary                                 smithy.SchemaExtensions
-	eHttpInstanceSummary_InstanceId                      smithy.SchemaExtensions
-	eHttpInstanceSummary_NamespaceName                   smithy.SchemaExtensions
-	eHttpInstanceSummary_ServiceName                     smithy.SchemaExtensions
-	eHttpInstanceSummary_HealthStatus                    smithy.SchemaExtensions
-	eHttpInstanceSummary_Attributes                      smithy.SchemaExtensions
-	e_HttpInstanceSummaryList                            smithy.SchemaExtensions
-	e_HttpInstanceSummaryList_member                     smithy.SchemaExtensions
-	eHttpNamespaceChange                                 smithy.SchemaExtensions
-	eHttpNamespaceChange_Description                     smithy.SchemaExtensions
-	eHttpProperties                                      smithy.SchemaExtensions
-	eHttpProperties_HttpName                             smithy.SchemaExtensions
-	eInstance                                            smithy.SchemaExtensions
-	eInstance_Id                                         smithy.SchemaExtensions
-	eInstance_CreatorRequestId                           smithy.SchemaExtensions
-	eInstance_Attributes                                 smithy.SchemaExtensions
-	eInstance_CreatedByAccount                           smithy.SchemaExtensions
-	e_InstanceHealthStatusMap                            smithy.SchemaExtensions
-	e_InstanceHealthStatusMap_key                        smithy.SchemaExtensions
-	e_InstanceHealthStatusMap_value                      smithy.SchemaExtensions
-	e_InstanceId                                         smithy.SchemaExtensions
-	e_InstanceIdList                                     smithy.SchemaExtensions
-	e_InstanceIdList_member                              smithy.SchemaExtensions
-	eInstanceNotFound                                    smithy.SchemaExtensions
-	eInstanceNotFound_Message                            smithy.SchemaExtensions
-	eInstanceSummary                                     smithy.SchemaExtensions
-	eInstanceSummary_Id                                  smithy.SchemaExtensions
-	eInstanceSummary_Attributes                          smithy.SchemaExtensions
-	eInstanceSummary_CreatedByAccount                    smithy.SchemaExtensions
-	e_InstanceSummaryList                                smithy.SchemaExtensions
-	e_InstanceSummaryList_member                         smithy.SchemaExtensions
-	eInvalidInput                                        smithy.SchemaExtensions
-	eInvalidInput_Message                                smithy.SchemaExtensions
-	e_MaxResults                                         smithy.SchemaExtensions
-	e_Message                                            smithy.SchemaExtensions
-	eNamespace                                           smithy.SchemaExtensions
-	eNamespace_Id                                        smithy.SchemaExtensions
-	eNamespace_Arn                                       smithy.SchemaExtensions
-	eNamespace_ResourceOwner                             smithy.SchemaExtensions
-	eNamespace_Name                                      smithy.SchemaExtensions
-	eNamespace_Type                                      smithy.SchemaExtensions
-	eNamespace_Description                               smithy.SchemaExtensions
-	eNamespace_ServiceCount                              smithy.SchemaExtensions
-	eNamespace_Properties                                smithy.SchemaExtensions
-	eNamespace_CreateDate                                smithy.SchemaExtensions
-	eNamespace_CreatorRequestId                          smithy.SchemaExtensions
-	eNamespaceAlreadyExists                              smithy.SchemaExtensions
-	eNamespaceAlreadyExists_Message                      smithy.SchemaExtensions
-	eNamespaceAlreadyExists_CreatorRequestId             smithy.SchemaExtensions
-	eNamespaceAlreadyExists_NamespaceId                  smithy.SchemaExtensions
-	eNamespaceFilter                                     smithy.SchemaExtensions
-	eNamespaceFilter_Name                                smithy.SchemaExtensions
-	eNamespaceFilter_Values                              smithy.SchemaExtensions
-	eNamespaceFilter_Condition                           smithy.SchemaExtensions
-	eNamespaceFilterName                                 smithy.SchemaExtensions
-	eNamespaceFilterName_TYPE                            smithy.SchemaExtensions
-	eNamespaceFilterName_NAME                            smithy.SchemaExtensions
-	eNamespaceFilterName_HTTP_NAME                       smithy.SchemaExtensions
-	eNamespaceFilterName_RESOURCE_OWNER                  smithy.SchemaExtensions
-	e_NamespaceFilters                                   smithy.SchemaExtensions
-	e_NamespaceFilters_member                            smithy.SchemaExtensions
-	e_NamespaceName                                      smithy.SchemaExtensions
-	e_NamespaceNameHttp                                  smithy.SchemaExtensions
-	e_NamespaceNamePrivate                               smithy.SchemaExtensions
-	e_NamespaceNamePublic                                smithy.SchemaExtensions
-	eNamespaceNotFound                                   smithy.SchemaExtensions
-	eNamespaceNotFound_Message                           smithy.SchemaExtensions
-	eNamespaceProperties                                 smithy.SchemaExtensions
-	eNamespaceProperties_DnsProperties                   smithy.SchemaExtensions
-	eNamespaceProperties_HttpProperties                  smithy.SchemaExtensions
-	e_NamespaceSummariesList                             smithy.SchemaExtensions
-	e_NamespaceSummariesList_member                      smithy.SchemaExtensions
-	eNamespaceSummary                                    smithy.SchemaExtensions
-	eNamespaceSummary_Id                                 smithy.SchemaExtensions
-	eNamespaceSummary_Arn                                smithy.SchemaExtensions
-	eNamespaceSummary_ResourceOwner                      smithy.SchemaExtensions
-	eNamespaceSummary_Name                               smithy.SchemaExtensions
-	eNamespaceSummary_Type                               smithy.SchemaExtensions
-	eNamespaceSummary_Description                        smithy.SchemaExtensions
-	eNamespaceSummary_ServiceCount                       smithy.SchemaExtensions
-	eNamespaceSummary_Properties                         smithy.SchemaExtensions
-	eNamespaceSummary_CreateDate                         smithy.SchemaExtensions
-	eNamespaceType                                       smithy.SchemaExtensions
-	eNamespaceType_DNS_PUBLIC                            smithy.SchemaExtensions
-	eNamespaceType_DNS_PRIVATE                           smithy.SchemaExtensions
-	eNamespaceType_HTTP                                  smithy.SchemaExtensions
-	e_NextToken                                          smithy.SchemaExtensions
-	eOperation                                           smithy.SchemaExtensions
-	eOperation_Id                                        smithy.SchemaExtensions
-	eOperation_OwnerAccount                              smithy.SchemaExtensions
-	eOperation_Type                                      smithy.SchemaExtensions
-	eOperation_Status                                    smithy.SchemaExtensions
-	eOperation_ErrorMessage                              smithy.SchemaExtensions
-	eOperation_ErrorCode                                 smithy.SchemaExtensions
-	eOperation_CreateDate                                smithy.SchemaExtensions
-	eOperation_UpdateDate                                smithy.SchemaExtensions
-	eOperation_Targets                                   smithy.SchemaExtensions
-	eOperationFilter                                     smithy.SchemaExtensions
-	eOperationFilter_Name                                smithy.SchemaExtensions
-	eOperationFilter_Values                              smithy.SchemaExtensions
-	eOperationFilter_Condition                           smithy.SchemaExtensions
-	eOperationFilterName                                 smithy.SchemaExtensions
-	eOperationFilterName_NAMESPACE_ID                    smithy.SchemaExtensions
-	eOperationFilterName_SERVICE_ID                      smithy.SchemaExtensions
-	eOperationFilterName_STATUS                          smithy.SchemaExtensions
-	eOperationFilterName_TYPE                            smithy.SchemaExtensions
-	eOperationFilterName_UPDATE_DATE                     smithy.SchemaExtensions
-	e_OperationFilters                                   smithy.SchemaExtensions
-	e_OperationFilters_member                            smithy.SchemaExtensions
-	e_OperationId                                        smithy.SchemaExtensions
-	eOperationNotFound                                   smithy.SchemaExtensions
-	eOperationNotFound_Message                           smithy.SchemaExtensions
-	eOperationStatus                                     smithy.SchemaExtensions
-	eOperationStatus_SUBMITTED                           smithy.SchemaExtensions
-	eOperationStatus_PENDING                             smithy.SchemaExtensions
-	eOperationStatus_SUCCESS                             smithy.SchemaExtensions
-	eOperationStatus_FAIL                                smithy.SchemaExtensions
-	eOperationSummary                                    smithy.SchemaExtensions
-	eOperationSummary_Id                                 smithy.SchemaExtensions
-	eOperationSummary_Status                             smithy.SchemaExtensions
-	e_OperationSummaryList                               smithy.SchemaExtensions
-	e_OperationSummaryList_member                        smithy.SchemaExtensions
-	e_OperationTargetsMap                                smithy.SchemaExtensions
-	e_OperationTargetsMap_key                            smithy.SchemaExtensions
-	e_OperationTargetsMap_value                          smithy.SchemaExtensions
-	eOperationTargetType                                 smithy.SchemaExtensions
-	eOperationTargetType_NAMESPACE                       smithy.SchemaExtensions
-	eOperationTargetType_SERVICE                         smithy.SchemaExtensions
-	eOperationTargetType_INSTANCE                        smithy.SchemaExtensions
-	eOperationType                                       smithy.SchemaExtensions
-	eOperationType_CREATE_NAMESPACE                      smithy.SchemaExtensions
-	eOperationType_DELETE_NAMESPACE                      smithy.SchemaExtensions
-	eOperationType_UPDATE_NAMESPACE                      smithy.SchemaExtensions
-	eOperationType_UPDATE_SERVICE                        smithy.SchemaExtensions
-	eOperationType_REGISTER_INSTANCE                     smithy.SchemaExtensions
-	eOperationType_DEREGISTER_INSTANCE                   smithy.SchemaExtensions
-	ePrivateDnsNamespaceChange                           smithy.SchemaExtensions
-	ePrivateDnsNamespaceChange_Description               smithy.SchemaExtensions
-	ePrivateDnsNamespaceChange_Properties                smithy.SchemaExtensions
-	ePrivateDnsNamespaceProperties                       smithy.SchemaExtensions
-	ePrivateDnsNamespaceProperties_DnsProperties         smithy.SchemaExtensions
-	ePrivateDnsNamespacePropertiesChange                 smithy.SchemaExtensions
-	ePrivateDnsNamespacePropertiesChange_DnsProperties   smithy.SchemaExtensions
-	ePrivateDnsPropertiesMutable                         smithy.SchemaExtensions
-	ePrivateDnsPropertiesMutable_SOA                     smithy.SchemaExtensions
-	ePrivateDnsPropertiesMutableChange                   smithy.SchemaExtensions
-	ePrivateDnsPropertiesMutableChange_SOA               smithy.SchemaExtensions
-	ePublicDnsNamespaceChange                            smithy.SchemaExtensions
-	ePublicDnsNamespaceChange_Description                smithy.SchemaExtensions
-	ePublicDnsNamespaceChange_Properties                 smithy.SchemaExtensions
-	ePublicDnsNamespaceProperties                        smithy.SchemaExtensions
-	ePublicDnsNamespaceProperties_DnsProperties          smithy.SchemaExtensions
-	ePublicDnsNamespacePropertiesChange                  smithy.SchemaExtensions
-	ePublicDnsNamespacePropertiesChange_DnsProperties    smithy.SchemaExtensions
-	ePublicDnsPropertiesMutable                          smithy.SchemaExtensions
-	ePublicDnsPropertiesMutable_SOA                      smithy.SchemaExtensions
-	ePublicDnsPropertiesMutableChange                    smithy.SchemaExtensions
-	ePublicDnsPropertiesMutableChange_SOA                smithy.SchemaExtensions
-	e_RecordTTL                                          smithy.SchemaExtensions
-	eRecordType                                          smithy.SchemaExtensions
-	eRecordType_SRV                                      smithy.SchemaExtensions
-	eRecordType_A                                        smithy.SchemaExtensions
-	eRecordType_AAAA                                     smithy.SchemaExtensions
-	eRecordType_CNAME                                    smithy.SchemaExtensions
-	eRequestLimitExceeded                                smithy.SchemaExtensions
-	eRequestLimitExceeded_Message                        smithy.SchemaExtensions
-	e_ResourceCount                                      smithy.SchemaExtensions
-	e_ResourceDescription                                smithy.SchemaExtensions
-	e_ResourceId                                         smithy.SchemaExtensions
-	eResourceInUse                                       smithy.SchemaExtensions
-	eResourceInUse_Message                               smithy.SchemaExtensions
-	eResourceLimitExceeded                               smithy.SchemaExtensions
-	eResourceLimitExceeded_Message                       smithy.SchemaExtensions
-	eResourceNotFoundException                           smithy.SchemaExtensions
-	eResourceNotFoundException_Message                   smithy.SchemaExtensions
-	e_ResourcePath                                       smithy.SchemaExtensions
-	e_Revision                                           smithy.SchemaExtensions
-	eRoutingPolicy                                       smithy.SchemaExtensions
-	eRoutingPolicy_MULTIVALUE                            smithy.SchemaExtensions
-	eRoutingPolicy_WEIGHTED                              smithy.SchemaExtensions
-	eService                                             smithy.SchemaExtensions
-	eService_Id                                          smithy.SchemaExtensions
-	eService_Arn                                         smithy.SchemaExtensions
-	eService_ResourceOwner                               smithy.SchemaExtensions
-	eService_Name                                        smithy.SchemaExtensions
-	eService_NamespaceId                                 smithy.SchemaExtensions
-	eService_Description                                 smithy.SchemaExtensions
-	eService_InstanceCount                               smithy.SchemaExtensions
-	eService_DnsConfig                                   smithy.SchemaExtensions
-	eService_Type                                        smithy.SchemaExtensions
-	eService_HealthCheckConfig                           smithy.SchemaExtensions
-	eService_HealthCheckCustomConfig                     smithy.SchemaExtensions
-	eService_CreateDate                                  smithy.SchemaExtensions
-	eService_CreatorRequestId                            smithy.SchemaExtensions
-	eService_CreatedByAccount                            smithy.SchemaExtensions
-	eServiceAlreadyExists                                smithy.SchemaExtensions
-	eServiceAlreadyExists_Message                        smithy.SchemaExtensions
-	eServiceAlreadyExists_CreatorRequestId               smithy.SchemaExtensions
-	eServiceAlreadyExists_ServiceId                      smithy.SchemaExtensions
-	eServiceAlreadyExists_ServiceArn                     smithy.SchemaExtensions
-	e_ServiceAttributeKey                                smithy.SchemaExtensions
-	e_ServiceAttributeKeyList                            smithy.SchemaExtensions
-	e_ServiceAttributeKeyList_member                     smithy.SchemaExtensions
-	eServiceAttributes                                   smithy.SchemaExtensions
-	eServiceAttributes_ServiceArn                        smithy.SchemaExtensions
-	eServiceAttributes_ResourceOwner                     smithy.SchemaExtensions
-	eServiceAttributes_Attributes                        smithy.SchemaExtensions
-	eServiceAttributesLimitExceededException             smithy.SchemaExtensions
-	eServiceAttributesLimitExceededException_Message     smithy.SchemaExtensions
-	e_ServiceAttributesMap                               smithy.SchemaExtensions
-	e_ServiceAttributesMap_key                           smithy.SchemaExtensions
-	e_ServiceAttributesMap_value                         smithy.SchemaExtensions
-	e_ServiceAttributeValue                              smithy.SchemaExtensions
-	eServiceChange                                       smithy.SchemaExtensions
-	eServiceChange_Description                           smithy.SchemaExtensions
-	eServiceChange_DnsConfig                             smithy.SchemaExtensions
-	eServiceChange_HealthCheckConfig                     smithy.SchemaExtensions
-	eServiceFilter                                       smithy.SchemaExtensions
-	eServiceFilter_Name                                  smithy.SchemaExtensions
-	eServiceFilter_Values                                smithy.SchemaExtensions
-	eServiceFilter_Condition                             smithy.SchemaExtensions
-	eServiceFilterName                                   smithy.SchemaExtensions
-	eServiceFilterName_NAMESPACE_ID                      smithy.SchemaExtensions
-	eServiceFilterName_RESOURCE_OWNER                    smithy.SchemaExtensions
-	e_ServiceFilters                                     smithy.SchemaExtensions
-	e_ServiceFilters_member                              smithy.SchemaExtensions
-	e_ServiceName                                        smithy.SchemaExtensions
-	eServiceNotFound                                     smithy.SchemaExtensions
-	eServiceNotFound_Message                             smithy.SchemaExtensions
-	e_ServiceSummariesList                               smithy.SchemaExtensions
-	e_ServiceSummariesList_member                        smithy.SchemaExtensions
-	eServiceSummary                                      smithy.SchemaExtensions
-	eServiceSummary_Id                                   smithy.SchemaExtensions
-	eServiceSummary_Arn                                  smithy.SchemaExtensions
-	eServiceSummary_ResourceOwner                        smithy.SchemaExtensions
-	eServiceSummary_Name                                 smithy.SchemaExtensions
-	eServiceSummary_Type                                 smithy.SchemaExtensions
-	eServiceSummary_Description                          smithy.SchemaExtensions
-	eServiceSummary_InstanceCount                        smithy.SchemaExtensions
-	eServiceSummary_DnsConfig                            smithy.SchemaExtensions
-	eServiceSummary_HealthCheckConfig                    smithy.SchemaExtensions
-	eServiceSummary_HealthCheckCustomConfig              smithy.SchemaExtensions
-	eServiceSummary_CreateDate                           smithy.SchemaExtensions
-	eServiceSummary_CreatedByAccount                     smithy.SchemaExtensions
-	eServiceType                                         smithy.SchemaExtensions
-	eServiceType_HTTP                                    smithy.SchemaExtensions
-	eServiceType_DNS_HTTP                                smithy.SchemaExtensions
-	eServiceType_DNS                                     smithy.SchemaExtensions
-	eServiceTypeOption                                   smithy.SchemaExtensions
-	eServiceTypeOption_HTTP                              smithy.SchemaExtensions
-	eSOA                                                 smithy.SchemaExtensions
-	eSOA_TTL                                             smithy.SchemaExtensions
-	eSOAChange                                           smithy.SchemaExtensions
-	eSOAChange_TTL                                       smithy.SchemaExtensions
-	eTag                                                 smithy.SchemaExtensions
-	eTag_Key                                             smithy.SchemaExtensions
-	eTag_Value                                           smithy.SchemaExtensions
-	e_TagKey                                             smithy.SchemaExtensions
-	e_TagKeyList                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                  smithy.SchemaExtensions
-	e_TagList                                            smithy.SchemaExtensions
-	e_TagList_member                                     smithy.SchemaExtensions
-	e_TagValue                                           smithy.SchemaExtensions
-	e_Timestamp                                          smithy.SchemaExtensions
-	eTooManyTagsException                                smithy.SchemaExtensions
-	eTooManyTagsException_Message                        smithy.SchemaExtensions
-	eTooManyTagsException_ResourceName                   smithy.SchemaExtensions
-	eCreateHttpNamespaceRequest                          smithy.SchemaExtensions
-	eCreateHttpNamespaceRequest_Name                     smithy.SchemaExtensions
-	eCreateHttpNamespaceRequest_CreatorRequestId         smithy.SchemaExtensions
-	eCreateHttpNamespaceRequest_Description              smithy.SchemaExtensions
-	eCreateHttpNamespaceRequest_Tags                     smithy.SchemaExtensions
-	eCreateHttpNamespaceResponse                         smithy.SchemaExtensions
-	eCreateHttpNamespaceResponse_OperationId             smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest                    smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest_Name               smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest_CreatorRequestId   smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest_Description        smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest_Vpc                smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest_Tags               smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceRequest_Properties         smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceResponse                   smithy.SchemaExtensions
-	eCreatePrivateDnsNamespaceResponse_OperationId       smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceRequest                     smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceRequest_Name                smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceRequest_CreatorRequestId    smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceRequest_Description         smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceRequest_Tags                smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceRequest_Properties          smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceResponse                    smithy.SchemaExtensions
-	eCreatePublicDnsNamespaceResponse_OperationId        smithy.SchemaExtensions
-	eCreateServiceRequest                                smithy.SchemaExtensions
-	eCreateServiceRequest_Name                           smithy.SchemaExtensions
-	eCreateServiceRequest_NamespaceId                    smithy.SchemaExtensions
-	eCreateServiceRequest_CreatorRequestId               smithy.SchemaExtensions
-	eCreateServiceRequest_Description                    smithy.SchemaExtensions
-	eCreateServiceRequest_DnsConfig                      smithy.SchemaExtensions
-	eCreateServiceRequest_HealthCheckConfig              smithy.SchemaExtensions
-	eCreateServiceRequest_HealthCheckCustomConfig        smithy.SchemaExtensions
-	eCreateServiceRequest_Tags                           smithy.SchemaExtensions
-	eCreateServiceRequest_Type                           smithy.SchemaExtensions
-	eCreateServiceResponse                               smithy.SchemaExtensions
-	eCreateServiceResponse_Service                       smithy.SchemaExtensions
-	eDeleteNamespaceRequest                              smithy.SchemaExtensions
-	eDeleteNamespaceRequest_Id                           smithy.SchemaExtensions
-	eDeleteNamespaceResponse                             smithy.SchemaExtensions
-	eDeleteNamespaceResponse_OperationId                 smithy.SchemaExtensions
-	eDeleteServiceAttributesRequest                      smithy.SchemaExtensions
-	eDeleteServiceAttributesRequest_ServiceId            smithy.SchemaExtensions
-	eDeleteServiceAttributesRequest_Attributes           smithy.SchemaExtensions
-	eDeleteServiceAttributesResponse                     smithy.SchemaExtensions
-	eDeleteServiceRequest                                smithy.SchemaExtensions
-	eDeleteServiceRequest_Id                             smithy.SchemaExtensions
-	eDeleteServiceResponse                               smithy.SchemaExtensions
-	eDeregisterInstanceRequest                           smithy.SchemaExtensions
-	eDeregisterInstanceRequest_ServiceId                 smithy.SchemaExtensions
-	eDeregisterInstanceRequest_InstanceId                smithy.SchemaExtensions
-	eDeregisterInstanceResponse                          smithy.SchemaExtensions
-	eDeregisterInstanceResponse_OperationId              smithy.SchemaExtensions
-	eDiscoverInstancesRequest                            smithy.SchemaExtensions
-	eDiscoverInstancesRequest_NamespaceName              smithy.SchemaExtensions
-	eDiscoverInstancesRequest_ServiceName                smithy.SchemaExtensions
-	eDiscoverInstancesRequest_MaxResults                 smithy.SchemaExtensions
-	eDiscoverInstancesRequest_QueryParameters            smithy.SchemaExtensions
-	eDiscoverInstancesRequest_OptionalParameters         smithy.SchemaExtensions
-	eDiscoverInstancesRequest_HealthStatus               smithy.SchemaExtensions
-	eDiscoverInstancesRequest_OwnerAccount               smithy.SchemaExtensions
-	eDiscoverInstancesResponse                           smithy.SchemaExtensions
-	eDiscoverInstancesResponse_Instances                 smithy.SchemaExtensions
-	eDiscoverInstancesResponse_InstancesRevision         smithy.SchemaExtensions
-	eDiscoverInstancesRevisionRequest                    smithy.SchemaExtensions
-	eDiscoverInstancesRevisionRequest_NamespaceName      smithy.SchemaExtensions
-	eDiscoverInstancesRevisionRequest_ServiceName        smithy.SchemaExtensions
-	eDiscoverInstancesRevisionRequest_OwnerAccount       smithy.SchemaExtensions
-	eDiscoverInstancesRevisionResponse                   smithy.SchemaExtensions
-	eDiscoverInstancesRevisionResponse_InstancesRevision smithy.SchemaExtensions
-	eGetInstanceRequest                                  smithy.SchemaExtensions
-	eGetInstanceRequest_ServiceId                        smithy.SchemaExtensions
-	eGetInstanceRequest_InstanceId                       smithy.SchemaExtensions
-	eGetInstanceResponse                                 smithy.SchemaExtensions
-	eGetInstanceResponse_ResourceOwner                   smithy.SchemaExtensions
-	eGetInstanceResponse_Instance                        smithy.SchemaExtensions
-	eGetInstancesHealthStatusRequest                     smithy.SchemaExtensions
-	eGetInstancesHealthStatusRequest_ServiceId           smithy.SchemaExtensions
-	eGetInstancesHealthStatusRequest_Instances           smithy.SchemaExtensions
-	eGetInstancesHealthStatusRequest_MaxResults          smithy.SchemaExtensions
-	eGetInstancesHealthStatusRequest_NextToken           smithy.SchemaExtensions
-	eGetInstancesHealthStatusResponse                    smithy.SchemaExtensions
-	eGetInstancesHealthStatusResponse_Status             smithy.SchemaExtensions
-	eGetInstancesHealthStatusResponse_NextToken          smithy.SchemaExtensions
-	eGetNamespaceRequest                                 smithy.SchemaExtensions
-	eGetNamespaceRequest_Id                              smithy.SchemaExtensions
-	eGetNamespaceResponse                                smithy.SchemaExtensions
-	eGetNamespaceResponse_Namespace                      smithy.SchemaExtensions
-	eGetOperationRequest                                 smithy.SchemaExtensions
-	eGetOperationRequest_OperationId                     smithy.SchemaExtensions
-	eGetOperationRequest_OwnerAccount                    smithy.SchemaExtensions
-	eGetOperationResponse                                smithy.SchemaExtensions
-	eGetOperationResponse_Operation                      smithy.SchemaExtensions
-	eGetServiceAttributesRequest                         smithy.SchemaExtensions
-	eGetServiceAttributesRequest_ServiceId               smithy.SchemaExtensions
-	eGetServiceAttributesResponse                        smithy.SchemaExtensions
-	eGetServiceAttributesResponse_ServiceAttributes      smithy.SchemaExtensions
-	eGetServiceRequest                                   smithy.SchemaExtensions
-	eGetServiceRequest_Id                                smithy.SchemaExtensions
-	eGetServiceResponse                                  smithy.SchemaExtensions
-	eGetServiceResponse_Service                          smithy.SchemaExtensions
-	eListInstancesRequest                                smithy.SchemaExtensions
-	eListInstancesRequest_ServiceId                      smithy.SchemaExtensions
-	eListInstancesRequest_NextToken                      smithy.SchemaExtensions
-	eListInstancesRequest_MaxResults                     smithy.SchemaExtensions
-	eListInstancesResponse                               smithy.SchemaExtensions
-	eListInstancesResponse_ResourceOwner                 smithy.SchemaExtensions
-	eListInstancesResponse_Instances                     smithy.SchemaExtensions
-	eListInstancesResponse_NextToken                     smithy.SchemaExtensions
-	eListNamespacesRequest                               smithy.SchemaExtensions
-	eListNamespacesRequest_NextToken                     smithy.SchemaExtensions
-	eListNamespacesRequest_MaxResults                    smithy.SchemaExtensions
-	eListNamespacesRequest_Filters                       smithy.SchemaExtensions
-	eListNamespacesResponse                              smithy.SchemaExtensions
-	eListNamespacesResponse_Namespaces                   smithy.SchemaExtensions
-	eListNamespacesResponse_NextToken                    smithy.SchemaExtensions
-	eListOperationsRequest                               smithy.SchemaExtensions
-	eListOperationsRequest_NextToken                     smithy.SchemaExtensions
-	eListOperationsRequest_MaxResults                    smithy.SchemaExtensions
-	eListOperationsRequest_Filters                       smithy.SchemaExtensions
-	eListOperationsResponse                              smithy.SchemaExtensions
-	eListOperationsResponse_Operations                   smithy.SchemaExtensions
-	eListOperationsResponse_NextToken                    smithy.SchemaExtensions
-	eListServicesRequest                                 smithy.SchemaExtensions
-	eListServicesRequest_NextToken                       smithy.SchemaExtensions
-	eListServicesRequest_MaxResults                      smithy.SchemaExtensions
-	eListServicesRequest_Filters                         smithy.SchemaExtensions
-	eListServicesResponse                                smithy.SchemaExtensions
-	eListServicesResponse_Services                       smithy.SchemaExtensions
-	eListServicesResponse_NextToken                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                          smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN              smithy.SchemaExtensions
-	eListTagsForResourceResponse                         smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                    smithy.SchemaExtensions
-	eRegisterInstanceRequest                             smithy.SchemaExtensions
-	eRegisterInstanceRequest_ServiceId                   smithy.SchemaExtensions
-	eRegisterInstanceRequest_InstanceId                  smithy.SchemaExtensions
-	eRegisterInstanceRequest_CreatorRequestId            smithy.SchemaExtensions
-	eRegisterInstanceRequest_Attributes                  smithy.SchemaExtensions
-	eRegisterInstanceResponse                            smithy.SchemaExtensions
-	eRegisterInstanceResponse_OperationId                smithy.SchemaExtensions
-	eTagResourceRequest                                  smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                      smithy.SchemaExtensions
-	eTagResourceRequest_Tags                             smithy.SchemaExtensions
-	eTagResourceResponse                                 smithy.SchemaExtensions
-	eUntagResourceRequest                                smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                    smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                        smithy.SchemaExtensions
-	eUntagResourceResponse                               smithy.SchemaExtensions
-	eUpdateHttpNamespaceRequest                          smithy.SchemaExtensions
-	eUpdateHttpNamespaceRequest_Id                       smithy.SchemaExtensions
-	eUpdateHttpNamespaceRequest_UpdaterRequestId         smithy.SchemaExtensions
-	eUpdateHttpNamespaceRequest_Namespace                smithy.SchemaExtensions
-	eUpdateHttpNamespaceResponse                         smithy.SchemaExtensions
-	eUpdateHttpNamespaceResponse_OperationId             smithy.SchemaExtensions
-	eUpdateInstanceCustomHealthStatusRequest             smithy.SchemaExtensions
-	eUpdateInstanceCustomHealthStatusRequest_ServiceId   smithy.SchemaExtensions
-	eUpdateInstanceCustomHealthStatusRequest_InstanceId  smithy.SchemaExtensions
-	eUpdateInstanceCustomHealthStatusRequest_Status      smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespaceRequest                    smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespaceRequest_Id                 smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespaceRequest_UpdaterRequestId   smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespaceRequest_Namespace          smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespaceResponse                   smithy.SchemaExtensions
-	eUpdatePrivateDnsNamespaceResponse_OperationId       smithy.SchemaExtensions
-	eUpdatePublicDnsNamespaceRequest                     smithy.SchemaExtensions
-	eUpdatePublicDnsNamespaceRequest_Id                  smithy.SchemaExtensions
-	eUpdatePublicDnsNamespaceRequest_UpdaterRequestId    smithy.SchemaExtensions
-	eUpdatePublicDnsNamespaceRequest_Namespace           smithy.SchemaExtensions
-	eUpdatePublicDnsNamespaceResponse                    smithy.SchemaExtensions
-	eUpdatePublicDnsNamespaceResponse_OperationId        smithy.SchemaExtensions
-	eUpdateServiceAttributesRequest                      smithy.SchemaExtensions
-	eUpdateServiceAttributesRequest_ServiceId            smithy.SchemaExtensions
-	eUpdateServiceAttributesRequest_Attributes           smithy.SchemaExtensions
-	eUpdateServiceAttributesResponse                     smithy.SchemaExtensions
-	eUpdateServiceRequest                                smithy.SchemaExtensions
-	eUpdateServiceRequest_Id                             smithy.SchemaExtensions
-	eUpdateServiceRequest_Service                        smithy.SchemaExtensions
-	eUpdateServiceResponse                               smithy.SchemaExtensions
-	eUpdateServiceResponse_OperationId                   smithy.SchemaExtensions
+const ns = "com.amazonaws.servicediscovery"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateHttpNamespace                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreateHttpNamespace"}
-	iCreatePrivateDnsNamespace               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreatePrivateDnsNamespace"}
-	iCreatePublicDnsNamespace                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreatePublicDnsNamespace"}
-	iCreateService                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreateService"}
-	iDeleteNamespace                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteNamespace"}
-	iDeleteService                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteService"}
-	iDeleteServiceAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteServiceAttributes"}
-	iDeregisterInstance                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeregisterInstance"}
-	iDiscoverInstances                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverInstances"}
-	iDiscoverInstancesRevision               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverInstancesRevision"}
-	iGetInstance                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetInstance"}
-	iGetInstancesHealthStatus                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetInstancesHealthStatus"}
-	iGetNamespace                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetNamespace"}
-	iGetOperation                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetOperation"}
-	iGetService                              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetService"}
-	iGetServiceAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetServiceAttributes"}
-	iListInstances                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListInstances"}
-	iListNamespaces                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListNamespaces"}
-	iListOperations                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListOperations"}
-	iListServices                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListServices"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListTagsForResource"}
-	iRegisterInstance                        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RegisterInstance"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UntagResource"}
-	iUpdateHttpNamespace                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateHttpNamespace"}
-	iUpdateInstanceCustomHealthStatus        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateInstanceCustomHealthStatus"}
-	iUpdatePrivateDnsNamespace               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdatePrivateDnsNamespace"}
-	iUpdatePublicDnsNamespace                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdatePublicDnsNamespace"}
-	iUpdateService                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateService"}
-	iUpdateServiceAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateServiceAttributes"}
-	i_Route53AutoNaming_v20170314            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Route53AutoNaming_v20170314"}
-	i_AmazonResourceName                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "AmazonResourceName"}
-	i_Arn                                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Arn"}
-	i_Attributes                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Attributes"}
-	i_AttrKey                                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "AttrKey"}
-	i_AttrValue                              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "AttrValue"}
-	i_AWSAccountId                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "AWSAccountId"}
-	i_Code                                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Code"}
-	iCustomHealthNotFound                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CustomHealthNotFound"}
-	iCustomHealthStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CustomHealthStatus"}
-	i_DiscoverMaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverMaxResults"}
-	iDnsConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DnsConfig"}
-	iDnsConfigChange                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DnsConfigChange"}
-	iDnsProperties                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DnsProperties"}
-	iDnsRecord                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DnsRecord"}
-	i_DnsRecordList                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DnsRecordList"}
-	iDuplicateRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DuplicateRequest"}
-	i_ErrorMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ErrorMessage"}
-	i_FailureThreshold                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "FailureThreshold"}
-	iFilterCondition                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "FilterCondition"}
-	i_FilterValue                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "FilterValue"}
-	i_FilterValues                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "FilterValues"}
-	iHealthCheckConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HealthCheckConfig"}
-	iHealthCheckCustomConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HealthCheckCustomConfig"}
-	iHealthCheckType                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HealthCheckType"}
-	iHealthStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HealthStatus"}
-	iHealthStatusFilter                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HealthStatusFilter"}
-	iHttpInstanceSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HttpInstanceSummary"}
-	i_HttpInstanceSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HttpInstanceSummaryList"}
-	iHttpNamespaceChange                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HttpNamespaceChange"}
-	iHttpProperties                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "HttpProperties"}
-	iInstance                                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Instance"}
-	i_InstanceHealthStatusMap                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InstanceHealthStatusMap"}
-	i_InstanceId                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InstanceId"}
-	i_InstanceIdList                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InstanceIdList"}
-	iInstanceNotFound                        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InstanceNotFound"}
-	iInstanceSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InstanceSummary"}
-	i_InstanceSummaryList                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InstanceSummaryList"}
-	iInvalidInput                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "InvalidInput"}
-	i_MaxResults                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "MaxResults"}
-	i_Message                                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Message"}
-	iNamespace                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Namespace"}
-	iNamespaceAlreadyExists                  = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceAlreadyExists"}
-	iNamespaceFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceFilter"}
-	iNamespaceFilterName                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceFilterName"}
-	i_NamespaceFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceFilters"}
-	i_NamespaceName                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceName"}
-	i_NamespaceNameHttp                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceNameHttp"}
-	i_NamespaceNamePrivate                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceNamePrivate"}
-	i_NamespaceNamePublic                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceNamePublic"}
-	iNamespaceNotFound                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceNotFound"}
-	iNamespaceProperties                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceProperties"}
-	i_NamespaceSummariesList                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceSummariesList"}
-	iNamespaceSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceSummary"}
-	iNamespaceType                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NamespaceType"}
-	i_NextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "NextToken"}
-	iOperation                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Operation"}
-	iOperationFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationFilter"}
-	iOperationFilterName                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationFilterName"}
-	i_OperationFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationFilters"}
-	i_OperationId                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationId"}
-	iOperationNotFound                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationNotFound"}
-	iOperationStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationStatus"}
-	iOperationSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationSummary"}
-	i_OperationSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationSummaryList"}
-	i_OperationTargetsMap                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationTargetsMap"}
-	iOperationTargetType                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationTargetType"}
-	iOperationType                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "OperationType"}
-	iPrivateDnsNamespaceChange               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PrivateDnsNamespaceChange"}
-	iPrivateDnsNamespaceProperties           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PrivateDnsNamespaceProperties"}
-	iPrivateDnsNamespacePropertiesChange     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PrivateDnsNamespacePropertiesChange"}
-	iPrivateDnsPropertiesMutable             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PrivateDnsPropertiesMutable"}
-	iPrivateDnsPropertiesMutableChange       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PrivateDnsPropertiesMutableChange"}
-	iPublicDnsNamespaceChange                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PublicDnsNamespaceChange"}
-	iPublicDnsNamespaceProperties            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PublicDnsNamespaceProperties"}
-	iPublicDnsNamespacePropertiesChange      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PublicDnsNamespacePropertiesChange"}
-	iPublicDnsPropertiesMutable              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PublicDnsPropertiesMutable"}
-	iPublicDnsPropertiesMutableChange        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "PublicDnsPropertiesMutableChange"}
-	i_RecordTTL                              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RecordTTL"}
-	iRecordType                              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RecordType"}
-	iRequestLimitExceeded                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RequestLimitExceeded"}
-	i_ResourceCount                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourceCount"}
-	i_ResourceDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourceDescription"}
-	i_ResourceId                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourceId"}
-	iResourceInUse                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourceInUse"}
-	iResourceLimitExceeded                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourceLimitExceeded"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourceNotFoundException"}
-	i_ResourcePath                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ResourcePath"}
-	i_Revision                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Revision"}
-	iRoutingPolicy                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RoutingPolicy"}
-	iService                                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Service"}
-	iServiceAlreadyExists                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAlreadyExists"}
-	i_ServiceAttributeKey                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAttributeKey"}
-	i_ServiceAttributeKeyList                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAttributeKeyList"}
-	iServiceAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAttributes"}
-	iServiceAttributesLimitExceededException = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAttributesLimitExceededException"}
-	i_ServiceAttributesMap                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAttributesMap"}
-	i_ServiceAttributeValue                  = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceAttributeValue"}
-	iServiceChange                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceChange"}
-	iServiceFilter                           = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceFilter"}
-	iServiceFilterName                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceFilterName"}
-	i_ServiceFilters                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceFilters"}
-	i_ServiceName                            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceName"}
-	iServiceNotFound                         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceNotFound"}
-	i_ServiceSummariesList                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceSummariesList"}
-	iServiceSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceSummary"}
-	iServiceType                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceType"}
-	iServiceTypeOption                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ServiceTypeOption"}
-	iSOA                                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "SOA"}
-	iSOAChange                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "SOAChange"}
-	iTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Tag"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagKeyList"}
-	i_TagList                                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagList"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagValue"}
-	i_Timestamp                              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "Timestamp"}
-	iTooManyTagsException                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TooManyTagsException"}
-	iCreateHttpNamespaceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreateHttpNamespaceRequest"}
-	iCreateHttpNamespaceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreateHttpNamespaceResponse"}
-	iCreatePrivateDnsNamespaceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreatePrivateDnsNamespaceRequest"}
-	iCreatePrivateDnsNamespaceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreatePrivateDnsNamespaceResponse"}
-	iCreatePublicDnsNamespaceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreatePublicDnsNamespaceRequest"}
-	iCreatePublicDnsNamespaceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreatePublicDnsNamespaceResponse"}
-	iCreateServiceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreateServiceRequest"}
-	iCreateServiceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "CreateServiceResponse"}
-	iDeleteNamespaceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteNamespaceRequest"}
-	iDeleteNamespaceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteNamespaceResponse"}
-	iDeleteServiceAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteServiceAttributesRequest"}
-	iDeleteServiceAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteServiceAttributesResponse"}
-	iDeleteServiceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteServiceRequest"}
-	iDeleteServiceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeleteServiceResponse"}
-	iDeregisterInstanceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeregisterInstanceRequest"}
-	iDeregisterInstanceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DeregisterInstanceResponse"}
-	iDiscoverInstancesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverInstancesRequest"}
-	iDiscoverInstancesResponse               = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverInstancesResponse"}
-	iDiscoverInstancesRevisionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverInstancesRevisionRequest"}
-	iDiscoverInstancesRevisionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "DiscoverInstancesRevisionResponse"}
-	iGetInstanceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetInstanceRequest"}
-	iGetInstanceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetInstanceResponse"}
-	iGetInstancesHealthStatusRequest         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetInstancesHealthStatusRequest"}
-	iGetInstancesHealthStatusResponse        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetInstancesHealthStatusResponse"}
-	iGetNamespaceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetNamespaceRequest"}
-	iGetNamespaceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetNamespaceResponse"}
-	iGetOperationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetOperationRequest"}
-	iGetOperationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetOperationResponse"}
-	iGetServiceAttributesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetServiceAttributesRequest"}
-	iGetServiceAttributesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetServiceAttributesResponse"}
-	iGetServiceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetServiceRequest"}
-	iGetServiceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "GetServiceResponse"}
-	iListInstancesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListInstancesRequest"}
-	iListInstancesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListInstancesResponse"}
-	iListNamespacesRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListNamespacesRequest"}
-	iListNamespacesResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListNamespacesResponse"}
-	iListOperationsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListOperationsRequest"}
-	iListOperationsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListOperationsResponse"}
-	iListServicesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListServicesRequest"}
-	iListServicesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListServicesResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "ListTagsForResourceResponse"}
-	iRegisterInstanceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RegisterInstanceRequest"}
-	iRegisterInstanceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "RegisterInstanceResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "TagResourceResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UntagResourceResponse"}
-	iUpdateHttpNamespaceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateHttpNamespaceRequest"}
-	iUpdateHttpNamespaceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateHttpNamespaceResponse"}
-	iUpdateInstanceCustomHealthStatusRequest = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateInstanceCustomHealthStatusRequest"}
-	iUpdatePrivateDnsNamespaceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdatePrivateDnsNamespaceRequest"}
-	iUpdatePrivateDnsNamespaceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdatePrivateDnsNamespaceResponse"}
-	iUpdatePublicDnsNamespaceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdatePublicDnsNamespaceRequest"}
-	iUpdatePublicDnsNamespaceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdatePublicDnsNamespaceResponse"}
-	iUpdateServiceAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateServiceAttributesRequest"}
-	iUpdateServiceAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateServiceAttributesResponse"}
-	iUpdateServiceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateServiceRequest"}
-	iUpdateServiceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.servicediscovery", Name: "UpdateServiceResponse"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "item"}}, DirectMask: 0x8}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "InstanceId"}}, DirectMask: 0x8}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "InstanceSummary"}}, DirectMask: 0x8}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "OperationSummary"}}, DirectMask: 0x8}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var m_Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Attributes_key, &s_Attributes_value}}
-var mCustomHealthNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomHealthNotFound_Message}}
-var mCustomHealthStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomHealthStatus_HEALTHY, &sCustomHealthStatus_UNHEALTHY}}
-var mDnsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsConfig_NamespaceId, &sDnsConfig_RoutingPolicy, &sDnsConfig_DnsRecords}}
-var mDnsConfigChange = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsConfigChange_DnsRecords}}
-var mDnsProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsProperties_HostedZoneId, &sDnsProperties_SOA}}
-var mDnsRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsRecord_Type, &sDnsRecord_TTL}}
-var m_DnsRecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnsRecordList_member}}
-var mDuplicateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateRequest_Message, &sDuplicateRequest_DuplicateOperationId}}
-var mFilterCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterCondition_EQ, &sFilterCondition_IN, &sFilterCondition_BETWEEN, &sFilterCondition_BEGINS_WITH}}
-var m_FilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValues_member}}
-var mHealthCheckConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheckConfig_Type, &sHealthCheckConfig_ResourcePath, &sHealthCheckConfig_FailureThreshold}}
-var mHealthCheckCustomConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheckCustomConfig_FailureThreshold}}
-var mHealthCheckType = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheckType_HTTP, &sHealthCheckType_HTTPS, &sHealthCheckType_TCP}}
-var mHealthStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthStatus_HEALTHY, &sHealthStatus_UNHEALTHY, &sHealthStatus_UNKNOWN}}
-var mHealthStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthStatusFilter_HEALTHY, &sHealthStatusFilter_UNHEALTHY, &sHealthStatusFilter_ALL, &sHealthStatusFilter_HEALTHY_OR_ELSE_ALL}}
-var mHttpInstanceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpInstanceSummary_InstanceId, &sHttpInstanceSummary_NamespaceName, &sHttpInstanceSummary_ServiceName, &sHttpInstanceSummary_HealthStatus, &sHttpInstanceSummary_Attributes}}
-var m_HttpInstanceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HttpInstanceSummaryList_member}}
-var mHttpNamespaceChange = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpNamespaceChange_Description}}
-var mHttpProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpProperties_HttpName}}
-var mInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sInstance_Id, &sInstance_CreatorRequestId, &sInstance_Attributes, &sInstance_CreatedByAccount}}
-var m_InstanceHealthStatusMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceHealthStatusMap_key, &s_InstanceHealthStatusMap_value}}
-var m_InstanceIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceIdList_member}}
-var mInstanceNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceNotFound_Message}}
-var mInstanceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceSummary_Id, &sInstanceSummary_Attributes, &sInstanceSummary_CreatedByAccount}}
-var m_InstanceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceSummaryList_member}}
-var mInvalidInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInput_Message}}
-var mNamespace = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespace_Id, &sNamespace_Arn, &sNamespace_ResourceOwner, &sNamespace_Name, &sNamespace_Type, &sNamespace_Description, &sNamespace_ServiceCount, &sNamespace_Properties, &sNamespace_CreateDate, &sNamespace_CreatorRequestId}, Hash: &hNamespace}
-var mNamespaceAlreadyExists = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceAlreadyExists_Message, &sNamespaceAlreadyExists_CreatorRequestId, &sNamespaceAlreadyExists_NamespaceId}}
-var mNamespaceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceFilter_Name, &sNamespaceFilter_Values, &sNamespaceFilter_Condition}}
-var mNamespaceFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceFilterName_TYPE, &sNamespaceFilterName_NAME, &sNamespaceFilterName_HTTP_NAME, &sNamespaceFilterName_RESOURCE_OWNER}}
-var m_NamespaceFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_NamespaceFilters_member}}
-var mNamespaceNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceNotFound_Message}}
-var mNamespaceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceProperties_DnsProperties, &sNamespaceProperties_HttpProperties}}
-var m_NamespaceSummariesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NamespaceSummariesList_member}}
-var mNamespaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceSummary_Id, &sNamespaceSummary_Arn, &sNamespaceSummary_ResourceOwner, &sNamespaceSummary_Name, &sNamespaceSummary_Type, &sNamespaceSummary_Description, &sNamespaceSummary_ServiceCount, &sNamespaceSummary_Properties, &sNamespaceSummary_CreateDate}, Hash: &hNamespaceSummary}
-var mNamespaceType = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceType_DNS_PUBLIC, &sNamespaceType_DNS_PRIVATE, &sNamespaceType_HTTP}}
-var mOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sOperation_Id, &sOperation_OwnerAccount, &sOperation_Type, &sOperation_Status, &sOperation_ErrorMessage, &sOperation_ErrorCode, &sOperation_CreateDate, &sOperation_UpdateDate, &sOperation_Targets}, Hash: &hOperation}
-var mOperationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationFilter_Name, &sOperationFilter_Values, &sOperationFilter_Condition}}
-var mOperationFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationFilterName_NAMESPACE_ID, &sOperationFilterName_SERVICE_ID, &sOperationFilterName_STATUS, &sOperationFilterName_TYPE, &sOperationFilterName_UPDATE_DATE}}
-var m_OperationFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationFilters_member}}
-var mOperationNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationNotFound_Message}}
-var mOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationStatus_SUBMITTED, &sOperationStatus_PENDING, &sOperationStatus_SUCCESS, &sOperationStatus_FAIL}}
-var mOperationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationSummary_Id, &sOperationSummary_Status}}
-var m_OperationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationSummaryList_member}}
-var m_OperationTargetsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationTargetsMap_key, &s_OperationTargetsMap_value}}
-var mOperationTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationTargetType_NAMESPACE, &sOperationTargetType_SERVICE, &sOperationTargetType_INSTANCE}}
-var mOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationType_CREATE_NAMESPACE, &sOperationType_DELETE_NAMESPACE, &sOperationType_UPDATE_NAMESPACE, &sOperationType_UPDATE_SERVICE, &sOperationType_REGISTER_INSTANCE, &sOperationType_DEREGISTER_INSTANCE}}
-var mPrivateDnsNamespaceChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateDnsNamespaceChange_Description, &sPrivateDnsNamespaceChange_Properties}}
-var mPrivateDnsNamespaceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateDnsNamespaceProperties_DnsProperties}}
-var mPrivateDnsNamespacePropertiesChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateDnsNamespacePropertiesChange_DnsProperties}}
-var mPrivateDnsPropertiesMutable = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateDnsPropertiesMutable_SOA}}
-var mPrivateDnsPropertiesMutableChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateDnsPropertiesMutableChange_SOA}}
-var mPublicDnsNamespaceChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicDnsNamespaceChange_Description, &sPublicDnsNamespaceChange_Properties}}
-var mPublicDnsNamespaceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicDnsNamespaceProperties_DnsProperties}}
-var mPublicDnsNamespacePropertiesChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicDnsNamespacePropertiesChange_DnsProperties}}
-var mPublicDnsPropertiesMutable = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicDnsPropertiesMutable_SOA}}
-var mPublicDnsPropertiesMutableChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicDnsPropertiesMutableChange_SOA}}
-var mRecordType = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordType_SRV, &sRecordType_A, &sRecordType_AAAA, &sRecordType_CNAME}}
-var mRequestLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestLimitExceeded_Message}}
-var mResourceInUse = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUse_Message}}
-var mResourceLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceLimitExceeded_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRoutingPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sRoutingPolicy_MULTIVALUE, &sRoutingPolicy_WEIGHTED}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_Id, &sService_Arn, &sService_ResourceOwner, &sService_Name, &sService_NamespaceId, &sService_Description, &sService_InstanceCount, &sService_DnsConfig, &sService_Type, &sService_HealthCheckConfig, &sService_HealthCheckCustomConfig, &sService_CreateDate, &sService_CreatorRequestId, &sService_CreatedByAccount}, Hash: &hService}
-var mServiceAlreadyExists = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAlreadyExists_Message, &sServiceAlreadyExists_CreatorRequestId, &sServiceAlreadyExists_ServiceId, &sServiceAlreadyExists_ServiceArn}}
-var m_ServiceAttributeKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceAttributeKeyList_member}}
-var mServiceAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAttributes_ServiceArn, &sServiceAttributes_ResourceOwner, &sServiceAttributes_Attributes}}
-var mServiceAttributesLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAttributesLimitExceededException_Message}}
-var m_ServiceAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceAttributesMap_key, &s_ServiceAttributesMap_value}}
-var mServiceChange = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceChange_Description, &sServiceChange_DnsConfig, &sServiceChange_HealthCheckConfig}}
-var mServiceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceFilter_Name, &sServiceFilter_Values, &sServiceFilter_Condition}}
-var mServiceFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceFilterName_NAMESPACE_ID, &sServiceFilterName_RESOURCE_OWNER}}
-var m_ServiceFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceFilters_member}}
-var mServiceNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceNotFound_Message}}
-var m_ServiceSummariesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceSummariesList_member}}
-var mServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSummary_Id, &sServiceSummary_Arn, &sServiceSummary_ResourceOwner, &sServiceSummary_Name, &sServiceSummary_Type, &sServiceSummary_Description, &sServiceSummary_InstanceCount, &sServiceSummary_DnsConfig, &sServiceSummary_HealthCheckConfig, &sServiceSummary_HealthCheckCustomConfig, &sServiceSummary_CreateDate, &sServiceSummary_CreatedByAccount}, Hash: &hServiceSummary}
-var mServiceType = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceType_HTTP, &sServiceType_DNS_HTTP, &sServiceType_DNS}}
-var mServiceTypeOption = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTypeOption_HTTP}}
-var mSOA = smithy.SchemaMembers{List: []*smithy.Schema{&sSOA_TTL}}
-var mSOAChange = smithy.SchemaMembers{List: []*smithy.Schema{&sSOAChange_TTL}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_Message, &sTooManyTagsException_ResourceName}}
-var mCreateHttpNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHttpNamespaceRequest_Name, &sCreateHttpNamespaceRequest_CreatorRequestId, &sCreateHttpNamespaceRequest_Description, &sCreateHttpNamespaceRequest_Tags}}
-var mCreateHttpNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHttpNamespaceResponse_OperationId}}
-var mCreatePrivateDnsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePrivateDnsNamespaceRequest_Name, &sCreatePrivateDnsNamespaceRequest_CreatorRequestId, &sCreatePrivateDnsNamespaceRequest_Description, &sCreatePrivateDnsNamespaceRequest_Vpc, &sCreatePrivateDnsNamespaceRequest_Tags, &sCreatePrivateDnsNamespaceRequest_Properties}}
-var mCreatePrivateDnsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePrivateDnsNamespaceResponse_OperationId}}
-var mCreatePublicDnsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePublicDnsNamespaceRequest_Name, &sCreatePublicDnsNamespaceRequest_CreatorRequestId, &sCreatePublicDnsNamespaceRequest_Description, &sCreatePublicDnsNamespaceRequest_Tags, &sCreatePublicDnsNamespaceRequest_Properties}}
-var mCreatePublicDnsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePublicDnsNamespaceResponse_OperationId}}
-var mCreateServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceRequest_Name, &sCreateServiceRequest_NamespaceId, &sCreateServiceRequest_CreatorRequestId, &sCreateServiceRequest_Description, &sCreateServiceRequest_DnsConfig, &sCreateServiceRequest_HealthCheckConfig, &sCreateServiceRequest_HealthCheckCustomConfig, &sCreateServiceRequest_Tags, &sCreateServiceRequest_Type}, Hash: &hCreateServiceRequest}
-var mCreateServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceResponse_Service}}
-var mDeleteNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNamespaceRequest_Id}}
-var mDeleteNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNamespaceResponse_OperationId}}
-var mDeleteServiceAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceAttributesRequest_ServiceId, &sDeleteServiceAttributesRequest_Attributes}}
-var mDeleteServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceRequest_Id}}
-var mDeregisterInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterInstanceRequest_ServiceId, &sDeregisterInstanceRequest_InstanceId}}
-var mDeregisterInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterInstanceResponse_OperationId}}
-var mDiscoverInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverInstancesRequest_NamespaceName, &sDiscoverInstancesRequest_ServiceName, &sDiscoverInstancesRequest_MaxResults, &sDiscoverInstancesRequest_QueryParameters, &sDiscoverInstancesRequest_OptionalParameters, &sDiscoverInstancesRequest_HealthStatus, &sDiscoverInstancesRequest_OwnerAccount}}
-var mDiscoverInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverInstancesResponse_Instances, &sDiscoverInstancesResponse_InstancesRevision}}
-var mDiscoverInstancesRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverInstancesRevisionRequest_NamespaceName, &sDiscoverInstancesRevisionRequest_ServiceName, &sDiscoverInstancesRevisionRequest_OwnerAccount}}
-var mDiscoverInstancesRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverInstancesRevisionResponse_InstancesRevision}}
-var mGetInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstanceRequest_ServiceId, &sGetInstanceRequest_InstanceId}}
-var mGetInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstanceResponse_ResourceOwner, &sGetInstanceResponse_Instance}}
-var mGetInstancesHealthStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstancesHealthStatusRequest_ServiceId, &sGetInstancesHealthStatusRequest_Instances, &sGetInstancesHealthStatusRequest_MaxResults, &sGetInstancesHealthStatusRequest_NextToken}}
-var mGetInstancesHealthStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstancesHealthStatusResponse_Status, &sGetInstancesHealthStatusResponse_NextToken}}
-var mGetNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNamespaceRequest_Id}}
-var mGetNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNamespaceResponse_Namespace}}
-var mGetOperationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOperationRequest_OperationId, &sGetOperationRequest_OwnerAccount}}
-var mGetOperationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOperationResponse_Operation}}
-var mGetServiceAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceAttributesRequest_ServiceId}}
-var mGetServiceAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceAttributesResponse_ServiceAttributes}}
-var mGetServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceRequest_Id}}
-var mGetServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceResponse_Service}}
-var mListInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesRequest_ServiceId, &sListInstancesRequest_NextToken, &sListInstancesRequest_MaxResults}}
-var mListInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesResponse_ResourceOwner, &sListInstancesResponse_Instances, &sListInstancesResponse_NextToken}}
-var mListNamespacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNamespacesRequest_NextToken, &sListNamespacesRequest_MaxResults, &sListNamespacesRequest_Filters}}
-var mListNamespacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNamespacesResponse_Namespaces, &sListNamespacesResponse_NextToken}}
-var mListOperationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsRequest_NextToken, &sListOperationsRequest_MaxResults, &sListOperationsRequest_Filters}}
-var mListOperationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsResponse_Operations, &sListOperationsResponse_NextToken}}
-var mListServicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesRequest_NextToken, &sListServicesRequest_MaxResults, &sListServicesRequest_Filters}}
-var mListServicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesResponse_Services, &sListServicesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mRegisterInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterInstanceRequest_ServiceId, &sRegisterInstanceRequest_InstanceId, &sRegisterInstanceRequest_CreatorRequestId, &sRegisterInstanceRequest_Attributes}}
-var mRegisterInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterInstanceResponse_OperationId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateHttpNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHttpNamespaceRequest_Id, &sUpdateHttpNamespaceRequest_UpdaterRequestId, &sUpdateHttpNamespaceRequest_Namespace}}
-var mUpdateHttpNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHttpNamespaceResponse_OperationId}}
-var mUpdateInstanceCustomHealthStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstanceCustomHealthStatusRequest_ServiceId, &sUpdateInstanceCustomHealthStatusRequest_InstanceId, &sUpdateInstanceCustomHealthStatusRequest_Status}}
-var mUpdatePrivateDnsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePrivateDnsNamespaceRequest_Id, &sUpdatePrivateDnsNamespaceRequest_UpdaterRequestId, &sUpdatePrivateDnsNamespaceRequest_Namespace}}
-var mUpdatePrivateDnsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePrivateDnsNamespaceResponse_OperationId}}
-var mUpdatePublicDnsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePublicDnsNamespaceRequest_Id, &sUpdatePublicDnsNamespaceRequest_UpdaterRequestId, &sUpdatePublicDnsNamespaceRequest_Namespace}}
-var mUpdatePublicDnsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePublicDnsNamespaceResponse_OperationId}}
-var mUpdateServiceAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceAttributesRequest_ServiceId, &sUpdateServiceAttributesRequest_Attributes}}
-var mUpdateServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceRequest_Id, &sUpdateServiceRequest_Service}}
-var mUpdateServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceResponse_OperationId}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hNamespace = smithy.MemberHash{Seed: 1, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eEbBL,
+	eHpdt,
+	e45WE,
+	eEohG,
+	efivo,
+	eSKyh,
+	ep90V,
+	eKPG2,
+	eAQYR,
+	eFSfO,
+	elNkd,
+	esINj,
+	e3raf,
+	efget,
+	eD06E,
+	eGm1R,
+	eqE7M,
+	eVrNg,
+	ePUGN,
+	eJ36r,
+	eM9Sf,
+	eD2w3,
+	eTF9d,
+	edZFM,
+	e9nzT,
+	e30Dv,
+	e3paJ,
+	eILLr,
+	e0nzp,
+	ebB1d,
+	e7GyS,
+	e5dau,
+	ec9eP,
+	eOwgy, e33l8, eIOXc,
+	eQFj1,
+	e4DUo,
+	eGvNC,
+	e77U8,
+	eiHyy, eCNoo,
+	e2kaF, eVvg2, esymr,
+	eLGs7,
+	eadOK, eU7ub, eVg4x, ehFR4,
+	ePQsE, eTKvD,
+	eHVqH, eBJMw, efPvS,
+	eaBsO, eEDMw, eYeyb,
+	e34NB, eUGtb,
+	e5Fwl, ehpa8, euefM,
+	euPT3,
+	e11yK,
+	eC9aO, e0cep, eOTO9, erLlM, efgv8,
+	eRotc,
+	eCagl, egy5m,
+	eKsI5, eQfUD, e15gb, eFfo0,
+	eK2mJ, eUTRc,
+	e3K3h, eeTlz, e9Ry8, etmf8,
+	eHff5, eFpdO, erSCH, ezffJ,
+	eKcuL, eFVLz, eo4V6, eqzqg, eN3VT,
+	esVv6, e9npw, eqAdF, eMkn9, eaIqH, e2ouC,
+	eSSyJ, e2ZKO,
+	eZfHk, eId9R,
+	eHtZO, edqrj,
+	ekKj0, eTqdy, eArWe, ervyd, eHD98,
+	eYMNv, eBnOc, enh3D,
+	eIBhK,
+	eNesq, eqFzt,
+	ezKMF, eZsIY,
+	eg5IS, eRBf0, e6wk7, eEnyI,
+	eBEqL, eR9cr,
+	eI8Cs, eG0f1,
+	eXYwW,
+	eJJJN,
+	eg9ld, e0TGi, etHpL, elxtb, eWKgd, e7MFM, edpwD, e8TsW, eYJv7, eCl5i, ebgWy,
+	e6fcc, ewqeW, e3jLC, eEhb7,
+	eUKc8, ead8g, e6Pmb, eILJp,
+	e2zNN, eTtpo, eQI3l, eIJy1, e4aTg,
+	e8FQo, eYZiO,
+	eTi46,
+	efAeb,
+	et4BT,
+	eNrP3,
+	eRxcn, eQxDi,
+	eZwx8, egtu1, eg6F6,
+	eYYJO, e8fCb,
+	eMSC5, e44TK, e4L7m, e9wwT, e8laG, eXw7O, ebpMi, ehJoa, e6sNj, eT14Q,
+	eeLs0, epjfm, e53ww, edH5D,
+	eEW8R,
+	e9XJI, eOX3b, eQKE6, eGtjw, e6si7, e09ce, e36hn, efrDn, eD216, eF67V,
+	eA1nO, exbus, e8jfW, eoZlT,
+	eb5rm, e5Iim, eH5ji, eoxBs, ee5rZ, eToob,
+	eUUG6, eluaq,
+	ePpGq,
+	eUjwz, enk9J,
+	egMwI, exKQV, eDROp, eO8p3, edemw,
+	eGQoE, e88iz, ewAPv,
+	eXo4z, eIoNP,
+	eSEhk, eV8Nq, e6pzo,
+	elzG7, ebKz4, euYxx, eYRn5,
+	e4xjI, ex1no, eTmtj, ej42X, eWKPp, emREi, e1rkC,
+	eaZG0, eQaD7, eRHW7,
+	e4xTd, eaFjk,
+	eNR18, eKTt5,
+	eG4Ir, eYFBC,
+	eO5R1, eXuZv,
+	eZdMJ, eIDLC, eJhKo,
+	eJb5w, e1A5F,
+	e6sGD, eX9ZU,
+	eiiJl, eOka6,
+	eqovY, ewrUw,
+	ebFjd,
+	eP30n, e05jx, e6Ad4, e67IP, e1KD3,
+	e9hxM, emaaA,
+	eQ8r9,
+	etFqn,
+	eeUog,
+	exNEw, esZG3,
+	eHpPG, e1qHE,
+	evunP, eYgrR,
+	eePV1,
+	e9bDr,
+	eDR1d, e3XCe, ekrN1,
+	eiqQT, eg9iE, eVEZT, eLda1, ehoug, e2RmM, euFJ2, exLZM, ees9t, eOyLb, edMdc, eoEQK, e3jRs, eMuE5, evQbV,
+	eEKNI, eTxT6, ecp2S, eZnuM, ejkqz,
+	eerMQ,
+	eOS2i, eddxH,
+	eDx5A, e1QgG, ekeBY, eMF3o,
+	edZy9, eluhM,
+	ejIak, eWo3X, e58tg,
+	esBDo,
+	eC4pJ, eueVD, ecR4K, eLue6,
+	eNgiZ, eG8Wf, eCjcq, edxbl,
+	erfaW, erzX8, e9mgz,
+	eWuur, eVCft,
+	enNyI,
+	eXIn1, eDqQ6,
+	e1Q6I, eynmV,
+	e2flm, eKZFf, e3DDa, e7YeV, eFNoc, evncN, erlLA, erlDN, eTpt8, eXVMv, eljfY, eskb4, e70E1,
+	eOddX, exIXi, eitpq, eTv8Y,
+	ecCS3, envBo,
+	eMkMb, ejh8Z,
+	elJdL, e8Gcu,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	enIVj,
+	eMPOC, e6tpU, e2GQJ,
+	e6SHX, ebmrW, ea0A5, efcp1, eEZOg,
+	ereJ6, eLDmM,
+	erI2q, ejhQ7, eaxzc, eiGgk, eQgXW, eg3Af, eim6b,
+	eDN18, ePs3T,
+	eC9lr, eDPVF, eFd3a, epAon, eSAsl, eDnty,
+	e7KcG, eMP7A,
+	e9JLo, eLsCR, eONxx, edyuc, ecNvc, eFcLd, ejLAj, eq8VM, ehR2m, eGey7,
+	eyRc0, etETZ,
+	ev23w, ehAjq,
+	eYfeY, euW6b,
+	eIDHm, eZ3vr, eKIOz,
+	es6MM,
+	eI9Ux, e5ftz,
+	eFIv1,
+	eeEad, e2v9K, eGfcb,
+	ewcp5, e9973,
+	erD4T, eoKHV, ebsD8, evDFL, egm0O, eVWxN, eppEV, eAqiT,
+	ebzUd, eQTRA, egT87,
+	ejtyj, ezlQN, esus0, e8RDB,
+	e6VoQ, eESKF,
+	eYRUT, ec86R, eLF3d,
+	erIjQ, eXMYw, e18HE,
+	e7Rkh, eswhp, ePdnF, e1S8G, ercgW,
+	e2O2S, e2dQt, eVhBQ,
+	ejI53, eUciT,
+	e7gNO, evfnM,
+	eTvSC, eMLU9, ev9DX,
+	efPqd, exAJ4,
+	eOOKW, eBdhV,
+	efYuI, e0NMF,
+	eKA7s, eGFsn,
+	eYn7W, ejE1h,
+	ezVpO, eBLNS, eaoZr, eYJyJ,
+	ekKmj, ebgO6, eE81s, eq3ph,
+	eLvMl, eq4TK, eafRB, eGxv2,
+	eQ5Md, epjdI, eEdsh,
+	ev7l7, ek71n, ezIqF, elRxf,
+	e0ZbZ, e0rz7, egabN,
+	e6Jrf, egfaI, eTaD5, e5f1S,
+	ehHbt, eOHua, eFC8d,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	e0tWV, eLMMg, efCj7, eFFtF, e7r83,
+	ej2AP, eVELf,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	ezyus, ehId0, ePjVM, eIcSU,
+	e3ise, eby1s,
+	edeOs, eENmb, eY0bb, edRA2,
+	eBVli, esuo4, eqsX3, ecFcD,
+	eugQW, ezTT8,
+	e2zCg, ewi3u, eVNgs, eldmV,
+	ezgC0, elOPC,
+	e9aMc, eR30w, e5qXp,
+	ebAD8,
+	ek6CU, eOb4O, ek9b8,
+	exEyB, eXAXr smithy.SchemaExtensions
+
+var iEbBL = n("CreateHttpNamespace")
+var iHpdt = n("CreatePrivateDnsNamespace")
+var i45WE = n("CreatePublicDnsNamespace")
+var iEohG = n("CreateService")
+var ifivo = n("DeleteNamespace")
+var iSKyh = n("DeleteService")
+var ip90V = n("DeleteServiceAttributes")
+var iKPG2 = n("DeregisterInstance")
+var iAQYR = n("DiscoverInstances")
+var iFSfO = n("DiscoverInstancesRevision")
+var ilNkd = n("GetInstance")
+var isINj = n("GetInstancesHealthStatus")
+var i3raf = n("GetNamespace")
+var ifget = n("GetOperation")
+var iD06E = n("GetService")
+var iGm1R = n("GetServiceAttributes")
+var iqE7M = n("ListInstances")
+var iVrNg = n("ListNamespaces")
+var iPUGN = n("ListOperations")
+var iJ36r = n("ListServices")
+var iM9Sf = n("ListTagsForResource")
+var iD2w3 = n("RegisterInstance")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9nzT = n("UpdateHttpNamespace")
+var i30Dv = n("UpdateInstanceCustomHealthStatus")
+var i3paJ = n("UpdatePrivateDnsNamespace")
+var iILLr = n("UpdatePublicDnsNamespace")
+var i0nzp = n("UpdateService")
+var ibB1d = n("UpdateServiceAttributes")
+var i7GyS = n("Route53AutoNaming_v20170314")
+var i5dau = n("AmazonResourceName")
+var ic9eP = n("Arn")
+var iOwgy = n("Attributes")
+var iQFj1 = n("AttrKey")
+var i4DUo = n("AttrValue")
+var iGvNC = n("AWSAccountId")
+var i77U8 = n("Code")
+var iiHyy = n("CustomHealthNotFound")
+var i2kaF = n("CustomHealthStatus")
+var iLGs7 = n("DiscoverMaxResults")
+var iadOK = n("DnsConfig")
+var iPQsE = n("DnsConfigChange")
+var iHVqH = n("DnsProperties")
+var iaBsO = n("DnsRecord")
+var i34NB = n("DnsRecordList")
+var i5Fwl = n("DuplicateRequest")
+var iuPT3 = n("ErrorMessage")
+var i11yK = n("FailureThreshold")
+var iC9aO = n("FilterCondition")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var iKsI5 = n("HealthCheckConfig")
+var iK2mJ = n("HealthCheckCustomConfig")
+var i3K3h = n("HealthCheckType")
+var iHff5 = n("HealthStatus")
+var iKcuL = n("HealthStatusFilter")
+var isVv6 = n("HttpInstanceSummary")
+var iSSyJ = n("HttpInstanceSummaryList")
+var iZfHk = n("HttpNamespaceChange")
+var iHtZO = n("HttpProperties")
+var ikKj0 = n("Instance")
+var iYMNv = n("InstanceHealthStatusMap")
+var iIBhK = n("InstanceId")
+var iNesq = n("InstanceIdList")
+var izKMF = n("InstanceNotFound")
+var ig5IS = n("InstanceSummary")
+var iBEqL = n("InstanceSummaryList")
+var iI8Cs = n("InvalidInput")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var ig9ld = n("Namespace")
+var i6fcc = n("NamespaceAlreadyExists")
+var iUKc8 = n("NamespaceFilter")
+var i2zNN = n("NamespaceFilterName")
+var i8FQo = n("NamespaceFilters")
+var iTi46 = n("NamespaceName")
+var ifAeb = n("NamespaceNameHttp")
+var it4BT = n("NamespaceNamePrivate")
+var iNrP3 = n("NamespaceNamePublic")
+var iRxcn = n("NamespaceNotFound")
+var iZwx8 = n("NamespaceProperties")
+var iYYJO = n("NamespaceSummariesList")
+var iMSC5 = n("NamespaceSummary")
+var ieLs0 = n("NamespaceType")
+var iEW8R = n("NextToken")
+var i9XJI = n("Operation")
+var iA1nO = n("OperationFilter")
+var ib5rm = n("OperationFilterName")
+var iUUG6 = n("OperationFilters")
+var iPpGq = n("OperationId")
+var iUjwz = n("OperationNotFound")
+var igMwI = n("OperationStatus")
+var iGQoE = n("OperationSummary")
+var iXo4z = n("OperationSummaryList")
+var iSEhk = n("OperationTargetsMap")
+var ilzG7 = n("OperationTargetType")
+var i4xjI = n("OperationType")
+var iaZG0 = n("PrivateDnsNamespaceChange")
+var i4xTd = n("PrivateDnsNamespaceProperties")
+var iNR18 = n("PrivateDnsNamespacePropertiesChange")
+var iG4Ir = n("PrivateDnsPropertiesMutable")
+var iO5R1 = n("PrivateDnsPropertiesMutableChange")
+var iZdMJ = n("PublicDnsNamespaceChange")
+var iJb5w = n("PublicDnsNamespaceProperties")
+var i6sGD = n("PublicDnsNamespacePropertiesChange")
+var iiiJl = n("PublicDnsPropertiesMutable")
+var iqovY = n("PublicDnsPropertiesMutableChange")
+var ibFjd = n("RecordTTL")
+var iP30n = n("RecordType")
+var i9hxM = n("RequestLimitExceeded")
+var iQ8r9 = n("ResourceCount")
+var itFqn = n("ResourceDescription")
+var ieUog = n("ResourceId")
+var ixNEw = n("ResourceInUse")
+var iHpPG = n("ResourceLimitExceeded")
+var ivunP = n("ResourceNotFoundException")
+var iePV1 = n("ResourcePath")
+var i9bDr = n("Revision")
+var iDR1d = n("RoutingPolicy")
+var iiqQT = n("Service")
+var iEKNI = n("ServiceAlreadyExists")
+var ierMQ = n("ServiceAttributeKey")
+var iOS2i = n("ServiceAttributeKeyList")
+var iDx5A = n("ServiceAttributes")
+var idZy9 = n("ServiceAttributesLimitExceededException")
+var ijIak = n("ServiceAttributesMap")
+var isBDo = n("ServiceAttributeValue")
+var iC4pJ = n("ServiceChange")
+var iNgiZ = n("ServiceFilter")
+var irfaW = n("ServiceFilterName")
+var iWuur = n("ServiceFilters")
+var inNyI = n("ServiceName")
+var iXIn1 = n("ServiceNotFound")
+var i1Q6I = n("ServiceSummariesList")
+var i2flm = n("ServiceSummary")
+var iOddX = n("ServiceType")
+var icCS3 = n("ServiceTypeOption")
+var iMkMb = n("SOA")
+var ilJdL = n("SOAChange")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var iMPOC = n("TooManyTagsException")
+var i6SHX = n("CreateHttpNamespaceRequest")
+var ireJ6 = n("CreateHttpNamespaceResponse")
+var irI2q = n("CreatePrivateDnsNamespaceRequest")
+var iDN18 = n("CreatePrivateDnsNamespaceResponse")
+var iC9lr = n("CreatePublicDnsNamespaceRequest")
+var i7KcG = n("CreatePublicDnsNamespaceResponse")
+var i9JLo = n("CreateServiceRequest")
+var iyRc0 = n("CreateServiceResponse")
+var iv23w = n("DeleteNamespaceRequest")
+var iYfeY = n("DeleteNamespaceResponse")
+var iIDHm = n("DeleteServiceAttributesRequest")
+var is6MM = n("DeleteServiceAttributesResponse")
+var iI9Ux = n("DeleteServiceRequest")
+var iFIv1 = n("DeleteServiceResponse")
+var ieEad = n("DeregisterInstanceRequest")
+var iwcp5 = n("DeregisterInstanceResponse")
+var irD4T = n("DiscoverInstancesRequest")
+var ibzUd = n("DiscoverInstancesResponse")
+var ijtyj = n("DiscoverInstancesRevisionRequest")
+var i6VoQ = n("DiscoverInstancesRevisionResponse")
+var iYRUT = n("GetInstanceRequest")
+var irIjQ = n("GetInstanceResponse")
+var i7Rkh = n("GetInstancesHealthStatusRequest")
+var i2O2S = n("GetInstancesHealthStatusResponse")
+var ijI53 = n("GetNamespaceRequest")
+var i7gNO = n("GetNamespaceResponse")
+var iTvSC = n("GetOperationRequest")
+var ifPqd = n("GetOperationResponse")
+var iOOKW = n("GetServiceAttributesRequest")
+var ifYuI = n("GetServiceAttributesResponse")
+var iKA7s = n("GetServiceRequest")
+var iYn7W = n("GetServiceResponse")
+var izVpO = n("ListInstancesRequest")
+var ikKmj = n("ListInstancesResponse")
+var iLvMl = n("ListNamespacesRequest")
+var iQ5Md = n("ListNamespacesResponse")
+var iv7l7 = n("ListOperationsRequest")
+var i0ZbZ = n("ListOperationsResponse")
+var i6Jrf = n("ListServicesRequest")
+var ihHbt = n("ListServicesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i0tWV = n("RegisterInstanceRequest")
+var ij2AP = n("RegisterInstanceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var izyus = n("UpdateHttpNamespaceRequest")
+var i3ise = n("UpdateHttpNamespaceResponse")
+var ideOs = n("UpdateInstanceCustomHealthStatusRequest")
+var iBVli = n("UpdatePrivateDnsNamespaceRequest")
+var iugQW = n("UpdatePrivateDnsNamespaceResponse")
+var i2zCg = n("UpdatePublicDnsNamespaceRequest")
+var izgC0 = n("UpdatePublicDnsNamespaceResponse")
+var i9aMc = n("UpdateServiceAttributesRequest")
+var ibAD8 = n("UpdateServiceAttributesResponse")
+var ik6CU = n("UpdateServiceRequest")
+var ixEyB = n("UpdateServiceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "item"}}, DirectMask: 0x8}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "InstanceId"}}, DirectMask: 0x8}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "InstanceSummary"}}, DirectMask: 0x8}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "OperationSummary"}}, DirectMask: 0x8}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mOwgy = l(&s33l8, &sIOXc)
+var miHyy = l(&sCNoo)
+var m2kaF = l(&sVvg2, &ssymr)
+var madOK = l(&sU7ub, &sVg4x, &shFR4)
+var mPQsE = l(&sTKvD)
+var mHVqH = l(&sBJMw, &sfPvS)
+var maBsO = l(&sEDMw, &sYeyb)
+var m34NB = l(&sUGtb)
+var m5Fwl = l(&shpa8, &suefM)
+var mC9aO = l(&s0cep, &sOTO9, &srLlM, &sfgv8)
+var mCagl = l(&sgy5m)
+var mKsI5 = l(&sQfUD, &s15gb, &sFfo0)
+var mK2mJ = l(&sUTRc)
+var m3K3h = l(&seTlz, &s9Ry8, &stmf8)
+var mHff5 = l(&sFpdO, &srSCH, &szffJ)
+var mKcuL = l(&sFVLz, &so4V6, &sqzqg, &sN3VT)
+var msVv6 = l(&s9npw, &sqAdF, &sMkn9, &saIqH, &s2ouC)
+var mSSyJ = l(&s2ZKO)
+var mZfHk = l(&sId9R)
+var mHtZO = l(&sdqrj)
+var mkKj0 = l(&sTqdy, &sArWe, &srvyd, &sHD98)
+var mYMNv = l(&sBnOc, &snh3D)
+var mNesq = l(&sqFzt)
+var mzKMF = l(&sZsIY)
+var mg5IS = l(&sRBf0, &s6wk7, &sEnyI)
+var mBEqL = l(&sR9cr)
+var mI8Cs = l(&sG0f1)
+var mg9ld = lh(&hg9ld, &s0TGi, &stHpL, &slxtb, &sWKgd, &s7MFM, &sdpwD, &s8TsW, &sYJv7, &sCl5i, &sbgWy)
+var m6fcc = l(&swqeW, &s3jLC, &sEhb7)
+var mUKc8 = l(&sad8g, &s6Pmb, &sILJp)
+var m2zNN = l(&sTtpo, &sQI3l, &sIJy1, &s4aTg)
+var m8FQo = l(&sYZiO)
+var mRxcn = l(&sQxDi)
+var mZwx8 = l(&sgtu1, &sg6F6)
+var mYYJO = l(&s8fCb)
+var mMSC5 = lh(&hMSC5, &s44TK, &s4L7m, &s9wwT, &s8laG, &sXw7O, &sbpMi, &shJoa, &s6sNj, &sT14Q)
+var meLs0 = l(&spjfm, &s53ww, &sdH5D)
+var m9XJI = lh(&h9XJI, &sOX3b, &sQKE6, &sGtjw, &s6si7, &s09ce, &s36hn, &sfrDn, &sD216, &sF67V)
+var mA1nO = l(&sxbus, &s8jfW, &soZlT)
+var mb5rm = l(&s5Iim, &sH5ji, &soxBs, &se5rZ, &sToob)
+var mUUG6 = l(&sluaq)
+var mUjwz = l(&snk9J)
+var mgMwI = l(&sxKQV, &sDROp, &sO8p3, &sdemw)
+var mGQoE = l(&s88iz, &swAPv)
+var mXo4z = l(&sIoNP)
+var mSEhk = l(&sV8Nq, &s6pzo)
+var mlzG7 = l(&sbKz4, &suYxx, &sYRn5)
+var m4xjI = l(&sx1no, &sTmtj, &sj42X, &sWKPp, &smREi, &s1rkC)
+var maZG0 = l(&sQaD7, &sRHW7)
+var m4xTd = l(&saFjk)
+var mNR18 = l(&sKTt5)
+var mG4Ir = l(&sYFBC)
+var mO5R1 = l(&sXuZv)
+var mZdMJ = l(&sIDLC, &sJhKo)
+var mJb5w = l(&s1A5F)
+var m6sGD = l(&sX9ZU)
+var miiJl = l(&sOka6)
+var mqovY = l(&swrUw)
+var mP30n = l(&s05jx, &s6Ad4, &s67IP, &s1KD3)
+var m9hxM = l(&smaaA)
+var mxNEw = l(&ssZG3)
+var mHpPG = l(&s1qHE)
+var mvunP = l(&sYgrR)
+var mDR1d = l(&s3XCe, &skrN1)
+var miqQT = lh(&hiqQT, &sg9iE, &sVEZT, &sLda1, &shoug, &s2RmM, &suFJ2, &sxLZM, &ses9t, &sOyLb, &sdMdc, &soEQK, &s3jRs, &sMuE5, &svQbV)
+var mEKNI = l(&sTxT6, &scp2S, &sZnuM, &sjkqz)
+var mOS2i = l(&sddxH)
+var mDx5A = l(&s1QgG, &skeBY, &sMF3o)
+var mdZy9 = l(&sluhM)
+var mjIak = l(&sWo3X, &s58tg)
+var mC4pJ = l(&sueVD, &scR4K, &sLue6)
+var mNgiZ = l(&sG8Wf, &sCjcq, &sdxbl)
+var mrfaW = l(&srzX8, &s9mgz)
+var mWuur = l(&sVCft)
+var mXIn1 = l(&sDqQ6)
+var m1Q6I = l(&synmV)
+var m2flm = lh(&h2flm, &sKZFf, &s3DDa, &s7YeV, &sFNoc, &svncN, &srlLA, &srlDN, &sTpt8, &sXVMv, &sljfY, &sskb4, &s70E1)
+var mOddX = l(&sxIXi, &sitpq, &sTv8Y)
+var mcCS3 = l(&snvBo)
+var mMkMb = l(&sjh8Z)
+var mlJdL = l(&s8Gcu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mMPOC = l(&s6tpU, &s2GQJ)
+var m6SHX = l(&sbmrW, &sa0A5, &sfcp1, &sEZOg)
+var mreJ6 = l(&sLDmM)
+var mrI2q = l(&sjhQ7, &saxzc, &siGgk, &sQgXW, &sg3Af, &sim6b)
+var mDN18 = l(&sPs3T)
+var mC9lr = l(&sDPVF, &sFd3a, &spAon, &sSAsl, &sDnty)
+var m7KcG = l(&sMP7A)
+var m9JLo = lh(&h9JLo, &sLsCR, &sONxx, &sdyuc, &scNvc, &sFcLd, &sjLAj, &sq8VM, &shR2m, &sGey7)
+var myRc0 = l(&stETZ)
+var mv23w = l(&shAjq)
+var mYfeY = l(&suW6b)
+var mIDHm = l(&sZ3vr, &sKIOz)
+var mI9Ux = l(&s5ftz)
+var meEad = l(&s2v9K, &sGfcb)
+var mwcp5 = l(&s9973)
+var mrD4T = l(&soKHV, &sbsD8, &svDFL, &sgm0O, &sVWxN, &sppEV, &sAqiT)
+var mbzUd = l(&sQTRA, &sgT87)
+var mjtyj = l(&szlQN, &ssus0, &s8RDB)
+var m6VoQ = l(&sESKF)
+var mYRUT = l(&sc86R, &sLF3d)
+var mrIjQ = l(&sXMYw, &s18HE)
+var m7Rkh = l(&sswhp, &sPdnF, &s1S8G, &srcgW)
+var m2O2S = l(&s2dQt, &sVhBQ)
+var mjI53 = l(&sUciT)
+var m7gNO = l(&svfnM)
+var mTvSC = l(&sMLU9, &sv9DX)
+var mfPqd = l(&sxAJ4)
+var mOOKW = l(&sBdhV)
+var mfYuI = l(&s0NMF)
+var mKA7s = l(&sGFsn)
+var mYn7W = l(&sjE1h)
+var mzVpO = l(&sBLNS, &saoZr, &sYJyJ)
+var mkKmj = l(&sbgO6, &sE81s, &sq3ph)
+var mLvMl = l(&sq4TK, &safRB, &sGxv2)
+var mQ5Md = l(&spjdI, &sEdsh)
+var mv7l7 = l(&sk71n, &szIqF, &slRxf)
+var m0ZbZ = l(&s0rz7, &sgabN)
+var m6Jrf = l(&sgfaI, &sTaD5, &s5f1S)
+var mhHbt = l(&sOHua, &sFC8d)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var m0tWV = l(&sLMMg, &sfCj7, &sFFtF, &s7r83)
+var mj2AP = l(&sVELf)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mzyus = l(&shId0, &sPjVM, &sIcSU)
+var m3ise = l(&sby1s)
+var mdeOs = l(&sENmb, &sY0bb, &sdRA2)
+var mBVli = l(&ssuo4, &sqsX3, &scFcD)
+var mugQW = l(&szTT8)
+var m2zCg = l(&swi3u, &sVNgs, &sldmV)
+var mzgC0 = l(&slOPC)
+var m9aMc = l(&sR30w, &s5qXp)
+var mk6CU = l(&sOb4O, &sk9b8)
+var mxEyB = l(&sXAXr)
+
+var hg9ld = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 4, 0, 10, 8, 5, 0, 0, 0, 0, 0, 0, 1, 9, 0, 0, 7, 0, 6, 2, 3, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hNamespaceSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hMSC5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 4, 0, 0, 8, 5, 0, 0, 0, 0, 0, 0, 1, 9, 0, 0, 7, 0, 6, 2, 3, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hOperation = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h9XJI = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 5, 0, 0, 0, 0, 0, 0, 6, 0, 0,
 	4, 8, 7, 0, 0, 0, 2, 0,
 }}
-var hService = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hiqQT = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	12, 0, 0, 1, 4, 0, 14, 0, 0, 5, 0, 0, 8, 11, 0, 0, 0, 2, 9, 0, 0, 0, 0, 10,
 	0, 7, 0, 3, 0, 0, 13, 6,
 }}
-var hServiceSummary = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h2flm = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	11, 0, 0, 1, 4, 0, 12, 0, 0, 0, 0, 0, 8, 10, 0, 0, 0, 2, 5, 0, 0, 0, 0, 9,
 	0, 7, 0, 3, 0, 0, 0, 6,
 }}
-var hCreateServiceRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h9JLo = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 1, 0, 3, 0, 9, 0, 0, 0, 5, 0, 0, 2, 0, 0, 0, 0, 0, 4, 0, 7, 0,
 	0, 6, 0, 0, 0, 0, 0, 0,
 }}
 
-var sCreateHttpNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHttpNamespace, Type: smithy.ShapeTypeOperation, Ext: &eCreateHttpNamespace})
-var sCreatePrivateDnsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePrivateDnsNamespace, Type: smithy.ShapeTypeOperation, Ext: &eCreatePrivateDnsNamespace})
-var sCreatePublicDnsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePublicDnsNamespace, Type: smithy.ShapeTypeOperation, Ext: &eCreatePublicDnsNamespace})
-var sCreateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateService, Type: smithy.ShapeTypeOperation, Ext: &eCreateService})
-var sDeleteNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamespace, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNamespace})
-var sDeleteService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteService, Type: smithy.ShapeTypeOperation, Ext: &eDeleteService})
-var sDeleteServiceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceAttributes, Type: smithy.ShapeTypeOperation, Ext: &eDeleteServiceAttributes})
-var sDeregisterInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterInstance})
-var sDiscoverInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverInstances, Type: smithy.ShapeTypeOperation, Ext: &eDiscoverInstances})
-var sDiscoverInstancesRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverInstancesRevision, Type: smithy.ShapeTypeOperation, Ext: &eDiscoverInstancesRevision})
-var sGetInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstance, Type: smithy.ShapeTypeOperation, Ext: &eGetInstance})
-var sGetInstancesHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstancesHealthStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetInstancesHealthStatus})
-var sGetNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamespace, Type: smithy.ShapeTypeOperation, Ext: &eGetNamespace})
-var sGetOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOperation, Type: smithy.ShapeTypeOperation, Ext: &eGetOperation})
-var sGetService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetService, Type: smithy.ShapeTypeOperation, Ext: &eGetService})
-var sGetServiceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceAttributes})
-var sListInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstances, Type: smithy.ShapeTypeOperation, Ext: &eListInstances})
-var sListNamespaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamespaces, Type: smithy.ShapeTypeOperation, Ext: &eListNamespaces})
-var sListOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperations, Type: smithy.ShapeTypeOperation, Ext: &eListOperations})
-var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterInstance, Type: smithy.ShapeTypeOperation, Ext: &eRegisterInstance})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateHttpNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHttpNamespace, Type: smithy.ShapeTypeOperation, Ext: &eUpdateHttpNamespace})
-var sUpdateInstanceCustomHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceCustomHealthStatus, Type: smithy.ShapeTypeOperation, Ext: &eUpdateInstanceCustomHealthStatus})
-var sUpdatePrivateDnsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrivateDnsNamespace, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePrivateDnsNamespace})
-var sUpdatePublicDnsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePublicDnsNamespace, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePublicDnsNamespace})
-var sUpdateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateService, Type: smithy.ShapeTypeOperation, Ext: &eUpdateService})
-var sUpdateServiceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceAttributes, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceAttributes})
-var s_Route53AutoNaming_v20170314 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Route53AutoNaming_v20170314, Type: smithy.ShapeTypeService, Ext: &e_Route53AutoNaming_v20170314})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &e_Attributes})
-var s_Attributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AttrKey, Type: smithy.ShapeTypeString, Ext: &e_Attributes_key})
-var s_Attributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AttrValue, Type: smithy.ShapeTypeString, Ext: &e_Attributes_value})
-var s_AttrKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttrKey, Type: smithy.ShapeTypeString, Ext: &e_AttrKey})
-var s_AttrValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttrValue, Type: smithy.ShapeTypeString, Ext: &e_AttrValue})
-var s_AWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &e_AWSAccountId})
-var s_Code = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &e_Code})
-var sCustomHealthNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomHealthNotFound, Members: &mCustomHealthNotFound, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCustomHealthNotFound})
-var sCustomHealthNotFound_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCustomHealthNotFound_Message})
-var sCustomHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomHealthStatus, Members: &mCustomHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eCustomHealthStatus})
-var sCustomHealthStatus_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomHealthStatus_HEALTHY})
-var sCustomHealthStatus_UNHEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomHealthStatus_UNHEALTHY})
-var s_DiscoverMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoverMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DiscoverMaxResults})
-var sDnsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsConfig, Members: &mDnsConfig, Type: smithy.ShapeTypeStructure, Ext: &eDnsConfig})
-var sDnsConfig_NamespaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDnsConfig_NamespaceId})
-var sDnsConfig_RoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingPolicy", ID: &iRoutingPolicy, Members: &mRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eDnsConfig_RoutingPolicy})
-var sDnsConfig_DnsRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsRecords", ID: &i_DnsRecordList, Members: &m_DnsRecordList, Type: smithy.ShapeTypeList, Ext: &eDnsConfig_DnsRecords})
-var sDnsConfigChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsConfigChange, Members: &mDnsConfigChange, Type: smithy.ShapeTypeStructure, Ext: &eDnsConfigChange})
-var sDnsConfigChange_DnsRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsRecords", ID: &i_DnsRecordList, Members: &m_DnsRecordList, Type: smithy.ShapeTypeList, Ext: &eDnsConfigChange_DnsRecords})
-var sDnsProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsProperties, Members: &mDnsProperties, Type: smithy.ShapeTypeStructure, Ext: &eDnsProperties})
-var sDnsProperties_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostedZoneId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDnsProperties_HostedZoneId})
-var sDnsProperties_SOA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOA", ID: &iSOA, Members: &mSOA, Type: smithy.ShapeTypeStructure, Ext: &eDnsProperties_SOA})
-var sDnsRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsRecord, Members: &mDnsRecord, Type: smithy.ShapeTypeStructure, Ext: &eDnsRecord})
-var sDnsRecord_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eDnsRecord_Type})
-var sDnsRecord_TTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TTL", ID: &i_RecordTTL, Type: smithy.ShapeTypeLong, Ext: &eDnsRecord_TTL})
-var s_DnsRecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsRecordList, Members: &m_DnsRecordList, Type: smithy.ShapeTypeList, Ext: &e_DnsRecordList})
-var s_DnsRecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDnsRecord, Members: &mDnsRecord, Type: smithy.ShapeTypeStructure, Ext: &e_DnsRecordList_member})
-var sDuplicateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateRequest, Members: &mDuplicateRequest, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateRequest})
-var sDuplicateRequest_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateRequest_Message})
-var sDuplicateRequest_DuplicateOperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DuplicateOperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eDuplicateRequest_DuplicateOperationId})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_FailureThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureThreshold, Type: smithy.ShapeTypeInteger, Ext: &e_FailureThreshold})
-var sFilterCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterCondition, Members: &mFilterCondition, Type: smithy.ShapeTypeEnum, Ext: &eFilterCondition})
-var sFilterCondition_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterCondition_EQ})
-var sFilterCondition_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterCondition_IN})
-var sFilterCondition_BETWEEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BETWEEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterCondition_BETWEEN})
-var sFilterCondition_BEGINS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEGINS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterCondition_BEGINS_WITH})
-var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
-var s_FilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_FilterValues})
-var s_FilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_FilterValues_member})
-var sHealthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckConfig})
-var sHealthCheckConfig_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iHealthCheckType, Members: &mHealthCheckType, Type: smithy.ShapeTypeEnum, Ext: &eHealthCheckConfig_Type})
-var sHealthCheckConfig_ResourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePath", ID: &i_ResourcePath, Type: smithy.ShapeTypeString, Ext: &eHealthCheckConfig_ResourcePath})
-var sHealthCheckConfig_FailureThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureThreshold", ID: &i_FailureThreshold, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfig_FailureThreshold})
-var sHealthCheckCustomConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheckCustomConfig, Members: &mHealthCheckCustomConfig, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckCustomConfig})
-var sHealthCheckCustomConfig_FailureThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureThreshold", ID: &i_FailureThreshold, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckCustomConfig_FailureThreshold})
-var sHealthCheckType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheckType, Members: &mHealthCheckType, Type: smithy.ShapeTypeEnum, Ext: &eHealthCheckType})
-var sHealthCheckType_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckType_HTTP})
-var sHealthCheckType_HTTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckType_HTTPS})
-var sHealthCheckType_TCP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TCP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckType_TCP})
-var sHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthStatus, Members: &mHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eHealthStatus})
-var sHealthStatus_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatus_HEALTHY})
-var sHealthStatus_UNHEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatus_UNHEALTHY})
-var sHealthStatus_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatus_UNKNOWN})
-var sHealthStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthStatusFilter, Members: &mHealthStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eHealthStatusFilter})
-var sHealthStatusFilter_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatusFilter_HEALTHY})
-var sHealthStatusFilter_UNHEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatusFilter_UNHEALTHY})
-var sHealthStatusFilter_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatusFilter_ALL})
-var sHealthStatusFilter_HEALTHY_OR_ELSE_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY_OR_ELSE_ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthStatusFilter_HEALTHY_OR_ELSE_ALL})
-var sHttpInstanceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpInstanceSummary, Members: &mHttpInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eHttpInstanceSummary})
-var sHttpInstanceSummary_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eHttpInstanceSummary_InstanceId})
-var sHttpInstanceSummary_NamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceName", ID: &i_NamespaceNameHttp, Type: smithy.ShapeTypeString, Ext: &eHttpInstanceSummary_NamespaceName})
-var sHttpInstanceSummary_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eHttpInstanceSummary_ServiceName})
-var sHttpInstanceSummary_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &iHealthStatus, Members: &mHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eHttpInstanceSummary_HealthStatus})
-var sHttpInstanceSummary_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eHttpInstanceSummary_Attributes})
-var s_HttpInstanceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpInstanceSummaryList, Members: &m_HttpInstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_HttpInstanceSummaryList})
-var s_HttpInstanceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHttpInstanceSummary, Members: &mHttpInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_HttpInstanceSummaryList_member})
-var sHttpNamespaceChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpNamespaceChange, Members: &mHttpNamespaceChange, Type: smithy.ShapeTypeStructure, Ext: &eHttpNamespaceChange})
-var sHttpNamespaceChange_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eHttpNamespaceChange_Description})
-var sHttpProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpProperties, Members: &mHttpProperties, Type: smithy.ShapeTypeStructure, Ext: &eHttpProperties})
-var sHttpProperties_HttpName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eHttpProperties_HttpName})
-var sInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eInstance})
-var sInstance_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eInstance_Id})
-var sInstance_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eInstance_CreatorRequestId})
-var sInstance_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eInstance_Attributes})
-var sInstance_CreatedByAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eInstance_CreatedByAccount})
-var s_InstanceHealthStatusMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceHealthStatusMap, Members: &m_InstanceHealthStatusMap, Type: smithy.ShapeTypeMap, Ext: &e_InstanceHealthStatusMap})
-var s_InstanceHealthStatusMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceHealthStatusMap_key})
-var s_InstanceHealthStatusMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iHealthStatus, Members: &mHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &e_InstanceHealthStatusMap_value})
-var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
-var s_InstanceIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceIdList, Members: &m_InstanceIdList, Type: smithy.ShapeTypeList, Ext: &e_InstanceIdList})
-var s_InstanceIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceId, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_InstanceIdList_member})
-var sInstanceNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceNotFound, Members: &mInstanceNotFound, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInstanceNotFound})
-var sInstanceNotFound_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInstanceNotFound_Message})
-var sInstanceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceSummary, Members: &mInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eInstanceSummary})
-var sInstanceSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_Id})
-var sInstanceSummary_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eInstanceSummary_Attributes})
-var sInstanceSummary_CreatedByAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eInstanceSummary_CreatedByAccount})
-var s_InstanceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceSummaryList, Members: &m_InstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_InstanceSummaryList})
-var s_InstanceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceSummary, Members: &mInstanceSummary, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceSummaryList_member})
-var sInvalidInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInput, Members: &mInvalidInput, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInput})
-var sInvalidInput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInput_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespace, Members: &mNamespace, Type: smithy.ShapeTypeStructure, Ext: &eNamespace})
-var sNamespace_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eNamespace_Id})
-var sNamespace_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eNamespace_Arn})
-var sNamespace_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eNamespace_ResourceOwner})
-var sNamespace_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eNamespace_Name})
-var sNamespace_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iNamespaceType, Members: &mNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eNamespace_Type})
-var sNamespace_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eNamespace_Description})
-var sNamespace_ServiceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCount", ID: &i_ResourceCount, Type: smithy.ShapeTypeInteger, Ext: &eNamespace_ServiceCount})
-var sNamespace_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iNamespaceProperties, Members: &mNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespace_Properties})
-var sNamespace_CreateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eNamespace_CreateDate})
-var sNamespace_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eNamespace_CreatorRequestId})
-var sNamespaceAlreadyExists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceAlreadyExists, Members: &mNamespaceAlreadyExists, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceAlreadyExists})
-var sNamespaceAlreadyExists_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNamespaceAlreadyExists_Message})
-var sNamespaceAlreadyExists_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eNamespaceAlreadyExists_CreatorRequestId})
-var sNamespaceAlreadyExists_NamespaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eNamespaceAlreadyExists_NamespaceId})
-var sNamespaceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceFilter, Members: &mNamespaceFilter, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceFilter})
-var sNamespaceFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iNamespaceFilterName, Members: &mNamespaceFilterName, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceFilter_Name})
-var sNamespaceFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eNamespaceFilter_Values})
-var sNamespaceFilter_Condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Condition", ID: &iFilterCondition, Members: &mFilterCondition, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceFilter_Condition})
-var sNamespaceFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceFilterName, Members: &mNamespaceFilterName, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceFilterName})
-var sNamespaceFilterName_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceFilterName_TYPE})
-var sNamespaceFilterName_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceFilterName_NAME})
-var sNamespaceFilterName_HTTP_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceFilterName_HTTP_NAME})
-var sNamespaceFilterName_RESOURCE_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceFilterName_RESOURCE_OWNER})
-var s_NamespaceFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceFilters, Members: &m_NamespaceFilters, Type: smithy.ShapeTypeList, Ext: &e_NamespaceFilters})
-var s_NamespaceFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNamespaceFilter, Members: &mNamespaceFilter, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &e_NamespaceFilters_member})
-var s_NamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &e_NamespaceName})
-var s_NamespaceNameHttp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceNameHttp, Type: smithy.ShapeTypeString, Ext: &e_NamespaceNameHttp})
-var s_NamespaceNamePrivate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceNamePrivate, Type: smithy.ShapeTypeString, Ext: &e_NamespaceNamePrivate})
-var s_NamespaceNamePublic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceNamePublic, Type: smithy.ShapeTypeString, Ext: &e_NamespaceNamePublic})
-var sNamespaceNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceNotFound, Members: &mNamespaceNotFound, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceNotFound})
-var sNamespaceNotFound_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNamespaceNotFound_Message})
-var sNamespaceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceProperties, Members: &mNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceProperties})
-var sNamespaceProperties_DnsProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsProperties", ID: &iDnsProperties, Members: &mDnsProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceProperties_DnsProperties})
-var sNamespaceProperties_HttpProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpProperties", ID: &iHttpProperties, Members: &mHttpProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceProperties_HttpProperties})
-var s_NamespaceSummariesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceSummariesList, Members: &m_NamespaceSummariesList, Type: smithy.ShapeTypeList, Ext: &e_NamespaceSummariesList})
-var s_NamespaceSummariesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNamespaceSummary, Members: &mNamespaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_NamespaceSummariesList_member})
-var sNamespaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceSummary, Members: &mNamespaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceSummary})
-var sNamespaceSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eNamespaceSummary_Id})
-var sNamespaceSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eNamespaceSummary_Arn})
-var sNamespaceSummary_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eNamespaceSummary_ResourceOwner})
-var sNamespaceSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eNamespaceSummary_Name})
-var sNamespaceSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iNamespaceType, Members: &mNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceSummary_Type})
-var sNamespaceSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eNamespaceSummary_Description})
-var sNamespaceSummary_ServiceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCount", ID: &i_ResourceCount, Type: smithy.ShapeTypeInteger, Ext: &eNamespaceSummary_ServiceCount})
-var sNamespaceSummary_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iNamespaceProperties, Members: &mNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceSummary_Properties})
-var sNamespaceSummary_CreateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eNamespaceSummary_CreateDate})
-var sNamespaceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceType, Members: &mNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceType})
-var sNamespaceType_DNS_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS_PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceType_DNS_PUBLIC})
-var sNamespaceType_DNS_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS_PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceType_DNS_PRIVATE})
-var sNamespaceType_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceType_HTTP})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperation, Members: &mOperation, Type: smithy.ShapeTypeStructure, Ext: &eOperation})
-var sOperation_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eOperation_Id})
-var sOperation_OwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eOperation_OwnerAccount})
-var sOperation_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eOperation_Type})
-var sOperation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperation_Status})
-var sOperation_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eOperation_ErrorMessage})
-var sOperation_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &eOperation_ErrorCode})
-var sOperation_CreateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperation_CreateDate})
-var sOperation_UpdateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperation_UpdateDate})
-var sOperation_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_OperationTargetsMap, Members: &m_OperationTargetsMap, Type: smithy.ShapeTypeMap, Ext: &eOperation_Targets})
-var sOperationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationFilter, Members: &mOperationFilter, Type: smithy.ShapeTypeStructure, Ext: &eOperationFilter})
-var sOperationFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iOperationFilterName, Members: &mOperationFilterName, Type: smithy.ShapeTypeEnum, Ext: &eOperationFilter_Name})
-var sOperationFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eOperationFilter_Values})
-var sOperationFilter_Condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Condition", ID: &iFilterCondition, Members: &mFilterCondition, Type: smithy.ShapeTypeEnum, Ext: &eOperationFilter_Condition})
-var sOperationFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationFilterName, Members: &mOperationFilterName, Type: smithy.ShapeTypeEnum, Ext: &eOperationFilterName})
-var sOperationFilterName_NAMESPACE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAMESPACE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationFilterName_NAMESPACE_ID})
-var sOperationFilterName_SERVICE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationFilterName_SERVICE_ID})
-var sOperationFilterName_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationFilterName_STATUS})
-var sOperationFilterName_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationFilterName_TYPE})
-var sOperationFilterName_UPDATE_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationFilterName_UPDATE_DATE})
-var s_OperationFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationFilters, Members: &m_OperationFilters, Type: smithy.ShapeTypeList, Ext: &e_OperationFilters})
-var s_OperationFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperationFilter, Members: &mOperationFilter, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &e_OperationFilters_member})
-var s_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &e_OperationId})
-var sOperationNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationNotFound, Members: &mOperationNotFound, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eOperationNotFound})
-var sOperationNotFound_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOperationNotFound_Message})
-var sOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperationStatus})
-var sOperationStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_SUBMITTED})
-var sOperationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_PENDING})
-var sOperationStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_SUCCESS})
-var sOperationStatus_FAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_FAIL})
-var sOperationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationSummary, Members: &mOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &eOperationSummary})
-var sOperationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eOperationSummary_Id})
-var sOperationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperationSummary_Status})
-var s_OperationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationSummaryList, Members: &m_OperationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_OperationSummaryList})
-var s_OperationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperationSummary, Members: &mOperationSummary, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &e_OperationSummaryList_member})
-var s_OperationTargetsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationTargetsMap, Members: &m_OperationTargetsMap, Type: smithy.ShapeTypeMap, Ext: &e_OperationTargetsMap})
-var s_OperationTargetsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iOperationTargetType, Members: &mOperationTargetType, Type: smithy.ShapeTypeEnum, Ext: &e_OperationTargetsMap_key})
-var s_OperationTargetsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_OperationTargetsMap_value})
-var sOperationTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationTargetType, Members: &mOperationTargetType, Type: smithy.ShapeTypeEnum, Ext: &eOperationTargetType})
-var sOperationTargetType_NAMESPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAMESPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationTargetType_NAMESPACE})
-var sOperationTargetType_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationTargetType_SERVICE})
-var sOperationTargetType_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationTargetType_INSTANCE})
-var sOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eOperationType})
-var sOperationType_CREATE_NAMESPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_NAMESPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_CREATE_NAMESPACE})
-var sOperationType_DELETE_NAMESPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_NAMESPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_DELETE_NAMESPACE})
-var sOperationType_UPDATE_NAMESPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_NAMESPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_UPDATE_NAMESPACE})
-var sOperationType_UPDATE_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_UPDATE_SERVICE})
-var sOperationType_REGISTER_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTER_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_REGISTER_INSTANCE})
-var sOperationType_DEREGISTER_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEREGISTER_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_DEREGISTER_INSTANCE})
-var sPrivateDnsNamespaceChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateDnsNamespaceChange, Members: &mPrivateDnsNamespaceChange, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNamespaceChange})
-var sPrivateDnsNamespaceChange_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &ePrivateDnsNamespaceChange_Description})
-var sPrivateDnsNamespaceChange_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iPrivateDnsNamespacePropertiesChange, Members: &mPrivateDnsNamespacePropertiesChange, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNamespaceChange_Properties})
-var sPrivateDnsNamespaceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateDnsNamespaceProperties, Members: &mPrivateDnsNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNamespaceProperties})
-var sPrivateDnsNamespaceProperties_DnsProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsProperties", ID: &iPrivateDnsPropertiesMutable, Members: &mPrivateDnsPropertiesMutable, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNamespaceProperties_DnsProperties})
-var sPrivateDnsNamespacePropertiesChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateDnsNamespacePropertiesChange, Members: &mPrivateDnsNamespacePropertiesChange, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNamespacePropertiesChange})
-var sPrivateDnsNamespacePropertiesChange_DnsProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsProperties", ID: &iPrivateDnsPropertiesMutableChange, Members: &mPrivateDnsPropertiesMutableChange, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNamespacePropertiesChange_DnsProperties})
-var sPrivateDnsPropertiesMutable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateDnsPropertiesMutable, Members: &mPrivateDnsPropertiesMutable, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsPropertiesMutable})
-var sPrivateDnsPropertiesMutable_SOA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOA", ID: &iSOA, Members: &mSOA, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsPropertiesMutable_SOA})
-var sPrivateDnsPropertiesMutableChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateDnsPropertiesMutableChange, Members: &mPrivateDnsPropertiesMutableChange, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsPropertiesMutableChange})
-var sPrivateDnsPropertiesMutableChange_SOA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOA", ID: &iSOAChange, Members: &mSOAChange, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsPropertiesMutableChange_SOA})
-var sPublicDnsNamespaceChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicDnsNamespaceChange, Members: &mPublicDnsNamespaceChange, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsNamespaceChange})
-var sPublicDnsNamespaceChange_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &ePublicDnsNamespaceChange_Description})
-var sPublicDnsNamespaceChange_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iPublicDnsNamespacePropertiesChange, Members: &mPublicDnsNamespacePropertiesChange, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsNamespaceChange_Properties})
-var sPublicDnsNamespaceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicDnsNamespaceProperties, Members: &mPublicDnsNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsNamespaceProperties})
-var sPublicDnsNamespaceProperties_DnsProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsProperties", ID: &iPublicDnsPropertiesMutable, Members: &mPublicDnsPropertiesMutable, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsNamespaceProperties_DnsProperties})
-var sPublicDnsNamespacePropertiesChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicDnsNamespacePropertiesChange, Members: &mPublicDnsNamespacePropertiesChange, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsNamespacePropertiesChange})
-var sPublicDnsNamespacePropertiesChange_DnsProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsProperties", ID: &iPublicDnsPropertiesMutableChange, Members: &mPublicDnsPropertiesMutableChange, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsNamespacePropertiesChange_DnsProperties})
-var sPublicDnsPropertiesMutable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicDnsPropertiesMutable, Members: &mPublicDnsPropertiesMutable, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsPropertiesMutable})
-var sPublicDnsPropertiesMutable_SOA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOA", ID: &iSOA, Members: &mSOA, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsPropertiesMutable_SOA})
-var sPublicDnsPropertiesMutableChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicDnsPropertiesMutableChange, Members: &mPublicDnsPropertiesMutableChange, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsPropertiesMutableChange})
-var sPublicDnsPropertiesMutableChange_SOA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOA", ID: &iSOAChange, Members: &mSOAChange, Type: smithy.ShapeTypeStructure, Ext: &ePublicDnsPropertiesMutableChange_SOA})
-var s_RecordTTL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordTTL, Type: smithy.ShapeTypeLong, Ext: &e_RecordTTL})
-var sRecordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eRecordType})
-var sRecordType_SRV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SRV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_SRV})
-var sRecordType_A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_A})
-var sRecordType_AAAA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AAAA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_AAAA})
-var sRecordType_CNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_CNAME})
-var sRequestLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestLimitExceeded, Members: &mRequestLimitExceeded, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eRequestLimitExceeded})
-var sRequestLimitExceeded_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eRequestLimitExceeded_Message})
-var s_ResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceCount, Type: smithy.ShapeTypeInteger, Ext: &e_ResourceCount})
-var s_ResourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &e_ResourceDescription})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceInUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUse, Members: &mResourceInUse, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUse})
-var sResourceInUse_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceInUse_Message})
-var sResourceLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceLimitExceeded, Members: &mResourceLimitExceeded, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceLimitExceeded})
-var sResourceLimitExceeded_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceLimitExceeded_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResourcePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePath, Type: smithy.ShapeTypeString, Ext: &e_ResourcePath})
-var s_Revision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Revision, Type: smithy.ShapeTypeLong, Ext: &e_Revision})
-var sRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoutingPolicy, Members: &mRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eRoutingPolicy})
-var sRoutingPolicy_MULTIVALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoutingPolicy_MULTIVALUE})
-var sRoutingPolicy_WEIGHTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEIGHTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoutingPolicy_WEIGHTED})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eService})
-var sService_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eService_Id})
-var sService_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eService_Arn})
-var sService_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eService_ResourceOwner})
-var sService_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eService_Name})
-var sService_NamespaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eService_NamespaceId})
-var sService_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eService_Description})
-var sService_InstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceCount", ID: &i_ResourceCount, Type: smithy.ShapeTypeInteger, Ext: &eService_InstanceCount})
-var sService_DnsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsConfig", ID: &iDnsConfig, Members: &mDnsConfig, Type: smithy.ShapeTypeStructure, Ext: &eService_DnsConfig})
-var sService_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iServiceType, Members: &mServiceType, Type: smithy.ShapeTypeEnum, Ext: &eService_Type})
-var sService_HealthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfig", ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eService_HealthCheckConfig})
-var sService_HealthCheckCustomConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckCustomConfig", ID: &iHealthCheckCustomConfig, Members: &mHealthCheckCustomConfig, Type: smithy.ShapeTypeStructure, Ext: &eService_HealthCheckCustomConfig})
-var sService_CreateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_CreateDate})
-var sService_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eService_CreatorRequestId})
-var sService_CreatedByAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eService_CreatedByAccount})
-var sServiceAlreadyExists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAlreadyExists, Members: &mServiceAlreadyExists, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceAlreadyExists})
-var sServiceAlreadyExists_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceAlreadyExists_Message})
-var sServiceAlreadyExists_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eServiceAlreadyExists_CreatorRequestId})
-var sServiceAlreadyExists_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eServiceAlreadyExists_ServiceId})
-var sServiceAlreadyExists_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServiceAlreadyExists_ServiceArn})
-var s_ServiceAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_ServiceAttributeKey})
-var s_ServiceAttributeKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAttributeKeyList, Members: &m_ServiceAttributeKeyList, Type: smithy.ShapeTypeList, Ext: &e_ServiceAttributeKeyList})
-var s_ServiceAttributeKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ServiceAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_ServiceAttributeKeyList_member})
-var sServiceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAttributes, Members: &mServiceAttributes, Type: smithy.ShapeTypeStructure, Ext: &eServiceAttributes})
-var sServiceAttributes_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServiceAttributes_ServiceArn})
-var sServiceAttributes_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eServiceAttributes_ResourceOwner})
-var sServiceAttributes_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_ServiceAttributesMap, Members: &m_ServiceAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eServiceAttributes_Attributes})
-var sServiceAttributesLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAttributesLimitExceededException, Members: &mServiceAttributesLimitExceededException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceAttributesLimitExceededException})
-var sServiceAttributesLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceAttributesLimitExceededException_Message})
-var s_ServiceAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAttributesMap, Members: &m_ServiceAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_ServiceAttributesMap})
-var s_ServiceAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ServiceAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_ServiceAttributesMap_key})
-var s_ServiceAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ServiceAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_ServiceAttributesMap_value})
-var s_ServiceAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_ServiceAttributeValue})
-var sServiceChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceChange, Members: &mServiceChange, Type: smithy.ShapeTypeStructure, Ext: &eServiceChange})
-var sServiceChange_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eServiceChange_Description})
-var sServiceChange_DnsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsConfig", ID: &iDnsConfigChange, Members: &mDnsConfigChange, Type: smithy.ShapeTypeStructure, Ext: &eServiceChange_DnsConfig})
-var sServiceChange_HealthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfig", ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceChange_HealthCheckConfig})
-var sServiceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceFilter, Members: &mServiceFilter, Type: smithy.ShapeTypeStructure, Ext: &eServiceFilter})
-var sServiceFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iServiceFilterName, Members: &mServiceFilterName, Type: smithy.ShapeTypeEnum, Ext: &eServiceFilter_Name})
-var sServiceFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eServiceFilter_Values})
-var sServiceFilter_Condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Condition", ID: &iFilterCondition, Members: &mFilterCondition, Type: smithy.ShapeTypeEnum, Ext: &eServiceFilter_Condition})
-var sServiceFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceFilterName, Members: &mServiceFilterName, Type: smithy.ShapeTypeEnum, Ext: &eServiceFilterName})
-var sServiceFilterName_NAMESPACE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAMESPACE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceFilterName_NAMESPACE_ID})
-var sServiceFilterName_RESOURCE_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceFilterName_RESOURCE_OWNER})
-var s_ServiceFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceFilters, Members: &m_ServiceFilters, Type: smithy.ShapeTypeList, Ext: &e_ServiceFilters})
-var s_ServiceFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceFilter, Members: &mServiceFilter, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceFilters_member})
-var s_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &e_ServiceName})
-var sServiceNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceNotFound, Members: &mServiceNotFound, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eServiceNotFound})
-var sServiceNotFound_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceNotFound_Message})
-var s_ServiceSummariesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceSummariesList, Members: &m_ServiceSummariesList, Type: smithy.ShapeTypeList, Ext: &e_ServiceSummariesList})
-var s_ServiceSummariesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceSummariesList_member})
-var sServiceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary})
-var sServiceSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Id})
-var sServiceSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Arn})
-var sServiceSummary_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ResourceOwner})
-var sServiceSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Name})
-var sServiceSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iServiceType, Members: &mServiceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceSummary_Type})
-var sServiceSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Description})
-var sServiceSummary_InstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceCount", ID: &i_ResourceCount, Type: smithy.ShapeTypeInteger, Ext: &eServiceSummary_InstanceCount})
-var sServiceSummary_DnsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsConfig", ID: &iDnsConfig, Members: &mDnsConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_DnsConfig})
-var sServiceSummary_HealthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfig", ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_HealthCheckConfig})
-var sServiceSummary_HealthCheckCustomConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckCustomConfig", ID: &iHealthCheckCustomConfig, Members: &mHealthCheckCustomConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_HealthCheckCustomConfig})
-var sServiceSummary_CreateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_CreateDate})
-var sServiceSummary_CreatedByAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_CreatedByAccount})
-var sServiceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceType, Members: &mServiceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceType})
-var sServiceType_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceType_HTTP})
-var sServiceType_DNS_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS_HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceType_DNS_HTTP})
-var sServiceType_DNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceType_DNS})
-var sServiceTypeOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTypeOption, Members: &mServiceTypeOption, Type: smithy.ShapeTypeEnum, Ext: &eServiceTypeOption})
-var sServiceTypeOption_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceTypeOption_HTTP})
-var sSOA = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSOA, Members: &mSOA, Type: smithy.ShapeTypeStructure, Ext: &eSOA})
-var sSOA_TTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TTL", ID: &i_RecordTTL, Type: smithy.ShapeTypeLong, Ext: &eSOA_TTL})
-var sSOAChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSOAChange, Members: &mSOAChange, Type: smithy.ShapeTypeStructure, Ext: &eSOAChange})
-var sSOAChange_TTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TTL", ID: &i_RecordTTL, Type: smithy.ShapeTypeLong, Ext: &eSOAChange_TTL})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_Message})
-var sTooManyTagsException_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_ResourceName})
-var sCreateHttpNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHttpNamespaceRequest, Members: &mCreateHttpNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHttpNamespaceRequest})
-var sCreateHttpNamespaceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NamespaceNameHttp, Type: smithy.ShapeTypeString, Ext: &eCreateHttpNamespaceRequest_Name})
-var sCreateHttpNamespaceRequest_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateHttpNamespaceRequest_CreatorRequestId})
-var sCreateHttpNamespaceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateHttpNamespaceRequest_Description})
-var sCreateHttpNamespaceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateHttpNamespaceRequest_Tags})
-var sCreateHttpNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHttpNamespaceResponse, Members: &mCreateHttpNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateHttpNamespaceResponse})
-var sCreateHttpNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eCreateHttpNamespaceResponse_OperationId})
-var sCreatePrivateDnsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePrivateDnsNamespaceRequest, Members: &mCreatePrivateDnsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePrivateDnsNamespaceRequest})
-var sCreatePrivateDnsNamespaceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NamespaceNamePrivate, Type: smithy.ShapeTypeString, Ext: &eCreatePrivateDnsNamespaceRequest_Name})
-var sCreatePrivateDnsNamespaceRequest_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreatePrivateDnsNamespaceRequest_CreatorRequestId})
-var sCreatePrivateDnsNamespaceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreatePrivateDnsNamespaceRequest_Description})
-var sCreatePrivateDnsNamespaceRequest_Vpc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Vpc", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreatePrivateDnsNamespaceRequest_Vpc})
-var sCreatePrivateDnsNamespaceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreatePrivateDnsNamespaceRequest_Tags})
-var sCreatePrivateDnsNamespaceRequest_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iPrivateDnsNamespaceProperties, Members: &mPrivateDnsNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &eCreatePrivateDnsNamespaceRequest_Properties})
-var sCreatePrivateDnsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePrivateDnsNamespaceResponse, Members: &mCreatePrivateDnsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePrivateDnsNamespaceResponse})
-var sCreatePrivateDnsNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eCreatePrivateDnsNamespaceResponse_OperationId})
-var sCreatePublicDnsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePublicDnsNamespaceRequest, Members: &mCreatePublicDnsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePublicDnsNamespaceRequest})
-var sCreatePublicDnsNamespaceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NamespaceNamePublic, Type: smithy.ShapeTypeString, Ext: &eCreatePublicDnsNamespaceRequest_Name})
-var sCreatePublicDnsNamespaceRequest_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreatePublicDnsNamespaceRequest_CreatorRequestId})
-var sCreatePublicDnsNamespaceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreatePublicDnsNamespaceRequest_Description})
-var sCreatePublicDnsNamespaceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreatePublicDnsNamespaceRequest_Tags})
-var sCreatePublicDnsNamespaceRequest_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &iPublicDnsNamespaceProperties, Members: &mPublicDnsNamespaceProperties, Type: smithy.ShapeTypeStructure, Ext: &eCreatePublicDnsNamespaceRequest_Properties})
-var sCreatePublicDnsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePublicDnsNamespaceResponse, Members: &mCreatePublicDnsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePublicDnsNamespaceResponse})
-var sCreatePublicDnsNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eCreatePublicDnsNamespaceResponse_OperationId})
-var sCreateServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceRequest, Members: &mCreateServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest})
-var sCreateServiceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_Name})
-var sCreateServiceRequest_NamespaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_NamespaceId})
-var sCreateServiceRequest_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_CreatorRequestId})
-var sCreateServiceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_Description})
-var sCreateServiceRequest_DnsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsConfig", ID: &iDnsConfig, Members: &mDnsConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_DnsConfig})
-var sCreateServiceRequest_HealthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfig", ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_HealthCheckConfig})
-var sCreateServiceRequest_HealthCheckCustomConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckCustomConfig", ID: &iHealthCheckCustomConfig, Members: &mHealthCheckCustomConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_HealthCheckCustomConfig})
-var sCreateServiceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceRequest_Tags})
-var sCreateServiceRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iServiceTypeOption, Members: &mServiceTypeOption, Type: smithy.ShapeTypeEnum, Ext: &eCreateServiceRequest_Type})
-var sCreateServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceResponse, Members: &mCreateServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse})
-var sCreateServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse_Service})
-var sDeleteNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamespaceRequest, Members: &mDeleteNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNamespaceRequest})
-var sDeleteNamespaceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteNamespaceRequest_Id})
-var sDeleteNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamespaceResponse, Members: &mDeleteNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNamespaceResponse})
-var sDeleteNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eDeleteNamespaceResponse_OperationId})
-var sDeleteServiceAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceAttributesRequest, Members: &mDeleteServiceAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceAttributesRequest})
-var sDeleteServiceAttributesRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceAttributesRequest_ServiceId})
-var sDeleteServiceAttributesRequest_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_ServiceAttributeKeyList, Members: &m_ServiceAttributeKeyList, Type: smithy.ShapeTypeList, Ext: &eDeleteServiceAttributesRequest_Attributes})
-var sDeleteServiceAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceAttributesResponse})
-var sDeleteServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceRequest, Members: &mDeleteServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceRequest})
-var sDeleteServiceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceRequest_Id})
-var sDeleteServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceResponse})
-var sDeregisterInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterInstanceRequest, Members: &mDeregisterInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterInstanceRequest})
-var sDeregisterInstanceRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeregisterInstanceRequest_ServiceId})
-var sDeregisterInstanceRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDeregisterInstanceRequest_InstanceId})
-var sDeregisterInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterInstanceResponse, Members: &mDeregisterInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterInstanceResponse})
-var sDeregisterInstanceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eDeregisterInstanceResponse_OperationId})
-var sDiscoverInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverInstancesRequest, Members: &mDiscoverInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverInstancesRequest})
-var sDiscoverInstancesRequest_NamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eDiscoverInstancesRequest_NamespaceName})
-var sDiscoverInstancesRequest_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eDiscoverInstancesRequest_ServiceName})
-var sDiscoverInstancesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_DiscoverMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDiscoverInstancesRequest_MaxResults})
-var sDiscoverInstancesRequest_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eDiscoverInstancesRequest_QueryParameters})
-var sDiscoverInstancesRequest_OptionalParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptionalParameters", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eDiscoverInstancesRequest_OptionalParameters})
-var sDiscoverInstancesRequest_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &iHealthStatusFilter, Members: &mHealthStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eDiscoverInstancesRequest_HealthStatus})
-var sDiscoverInstancesRequest_OwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eDiscoverInstancesRequest_OwnerAccount})
-var sDiscoverInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverInstancesResponse, Members: &mDiscoverInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverInstancesResponse})
-var sDiscoverInstancesResponse_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_HttpInstanceSummaryList, Members: &m_HttpInstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &eDiscoverInstancesResponse_Instances})
-var sDiscoverInstancesResponse_InstancesRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstancesRevision", ID: &i_Revision, Type: smithy.ShapeTypeLong, Ext: &eDiscoverInstancesResponse_InstancesRevision})
-var sDiscoverInstancesRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverInstancesRevisionRequest, Members: &mDiscoverInstancesRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverInstancesRevisionRequest})
-var sDiscoverInstancesRevisionRequest_NamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eDiscoverInstancesRevisionRequest_NamespaceName})
-var sDiscoverInstancesRevisionRequest_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eDiscoverInstancesRevisionRequest_ServiceName})
-var sDiscoverInstancesRevisionRequest_OwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eDiscoverInstancesRevisionRequest_OwnerAccount})
-var sDiscoverInstancesRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverInstancesRevisionResponse, Members: &mDiscoverInstancesRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverInstancesRevisionResponse})
-var sDiscoverInstancesRevisionResponse_InstancesRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstancesRevision", ID: &i_Revision, Type: smithy.ShapeTypeLong, Ext: &eDiscoverInstancesRevisionResponse_InstancesRevision})
-var sGetInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceRequest, Members: &mGetInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceRequest})
-var sGetInstanceRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetInstanceRequest_ServiceId})
-var sGetInstanceRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eGetInstanceRequest_InstanceId})
-var sGetInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceResponse, Members: &mGetInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceResponse})
-var sGetInstanceResponse_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eGetInstanceResponse_ResourceOwner})
-var sGetInstanceResponse_Instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instance", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceResponse_Instance})
-var sGetInstancesHealthStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstancesHealthStatusRequest, Members: &mGetInstancesHealthStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInstancesHealthStatusRequest})
-var sGetInstancesHealthStatusRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetInstancesHealthStatusRequest_ServiceId})
-var sGetInstancesHealthStatusRequest_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_InstanceIdList, Members: &m_InstanceIdList, Type: smithy.ShapeTypeList, Ext: &eGetInstancesHealthStatusRequest_Instances})
-var sGetInstancesHealthStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetInstancesHealthStatusRequest_MaxResults})
-var sGetInstancesHealthStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetInstancesHealthStatusRequest_NextToken})
-var sGetInstancesHealthStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstancesHealthStatusResponse, Members: &mGetInstancesHealthStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInstancesHealthStatusResponse})
-var sGetInstancesHealthStatusResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_InstanceHealthStatusMap, Members: &m_InstanceHealthStatusMap, Type: smithy.ShapeTypeMap, Ext: &eGetInstancesHealthStatusResponse_Status})
-var sGetInstancesHealthStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetInstancesHealthStatusResponse_NextToken})
-var sGetNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamespaceRequest, Members: &mGetNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNamespaceRequest})
-var sGetNamespaceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetNamespaceRequest_Id})
-var sGetNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamespaceResponse, Members: &mGetNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNamespaceResponse})
-var sGetNamespaceResponse_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &iNamespace, Members: &mNamespace, Type: smithy.ShapeTypeStructure, Ext: &eGetNamespaceResponse_Namespace})
-var sGetOperationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOperationRequest, Members: &mGetOperationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOperationRequest})
-var sGetOperationRequest_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eGetOperationRequest_OperationId})
-var sGetOperationRequest_OwnerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccount", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eGetOperationRequest_OwnerAccount})
-var sGetOperationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOperationResponse, Members: &mGetOperationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOperationResponse})
-var sGetOperationResponse_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &iOperation, Members: &mOperation, Type: smithy.ShapeTypeStructure, Ext: &eGetOperationResponse_Operation})
-var sGetServiceAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceAttributesRequest, Members: &mGetServiceAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceAttributesRequest})
-var sGetServiceAttributesRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetServiceAttributesRequest_ServiceId})
-var sGetServiceAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceAttributesResponse, Members: &mGetServiceAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceAttributesResponse})
-var sGetServiceAttributesResponse_ServiceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceAttributes", ID: &iServiceAttributes, Members: &mServiceAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceAttributesResponse_ServiceAttributes})
-var sGetServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceRequest, Members: &mGetServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceRequest})
-var sGetServiceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetServiceRequest_Id})
-var sGetServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceResponse, Members: &mGetServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse})
-var sGetServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse_Service})
-var sListInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesRequest, Members: &mListInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesRequest})
-var sListInstancesRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListInstancesRequest_ServiceId})
-var sListInstancesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInstancesRequest_NextToken})
-var sListInstancesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInstancesRequest_MaxResults})
-var sListInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesResponse, Members: &mListInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesResponse})
-var sListInstancesResponse_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &i_AWSAccountId, Type: smithy.ShapeTypeString, Ext: &eListInstancesResponse_ResourceOwner})
-var sListInstancesResponse_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_InstanceSummaryList, Members: &m_InstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListInstancesResponse_Instances})
-var sListInstancesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInstancesResponse_NextToken})
-var sListNamespacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamespacesRequest, Members: &mListNamespacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNamespacesRequest})
-var sListNamespacesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNamespacesRequest_NextToken})
-var sListNamespacesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListNamespacesRequest_MaxResults})
-var sListNamespacesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_NamespaceFilters, Members: &m_NamespaceFilters, Type: smithy.ShapeTypeList, Ext: &eListNamespacesRequest_Filters})
-var sListNamespacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamespacesResponse, Members: &mListNamespacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNamespacesResponse})
-var sListNamespacesResponse_Namespaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespaces", ID: &i_NamespaceSummariesList, Members: &m_NamespaceSummariesList, Type: smithy.ShapeTypeList, Ext: &eListNamespacesResponse_Namespaces})
-var sListNamespacesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNamespacesResponse_NextToken})
-var sListOperationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsRequest, Members: &mListOperationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsRequest})
-var sListOperationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOperationsRequest_NextToken})
-var sListOperationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListOperationsRequest_MaxResults})
-var sListOperationsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_OperationFilters, Members: &m_OperationFilters, Type: smithy.ShapeTypeList, Ext: &eListOperationsRequest_Filters})
-var sListOperationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsResponse, Members: &mListOperationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsResponse})
-var sListOperationsResponse_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_OperationSummaryList, Members: &m_OperationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListOperationsResponse_Operations})
-var sListOperationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOperationsResponse_NextToken})
-var sListServicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesRequest, Members: &mListServicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServicesRequest})
-var sListServicesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_NextToken})
-var sListServicesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListServicesRequest_MaxResults})
-var sListServicesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_ServiceFilters, Members: &m_ServiceFilters, Type: smithy.ShapeTypeList, Ext: &eListServicesRequest_Filters})
-var sListServicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesResponse, Members: &mListServicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServicesResponse})
-var sListServicesResponse_Services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Services", ID: &i_ServiceSummariesList, Members: &m_ServiceSummariesList, Type: smithy.ShapeTypeList, Ext: &eListServicesResponse_Services})
-var sListServicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sRegisterInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterInstanceRequest, Members: &mRegisterInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterInstanceRequest})
-var sRegisterInstanceRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRegisterInstanceRequest_ServiceId})
-var sRegisterInstanceRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eRegisterInstanceRequest_InstanceId})
-var sRegisterInstanceRequest_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatorRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRegisterInstanceRequest_CreatorRequestId})
-var sRegisterInstanceRequest_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eRegisterInstanceRequest_Attributes})
-var sRegisterInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterInstanceResponse, Members: &mRegisterInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterInstanceResponse})
-var sRegisterInstanceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eRegisterInstanceResponse_OperationId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateHttpNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHttpNamespaceRequest, Members: &mUpdateHttpNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHttpNamespaceRequest})
-var sUpdateHttpNamespaceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateHttpNamespaceRequest_Id})
-var sUpdateHttpNamespaceRequest_UpdaterRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdaterRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateHttpNamespaceRequest_UpdaterRequestId})
-var sUpdateHttpNamespaceRequest_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &iHttpNamespaceChange, Members: &mHttpNamespaceChange, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHttpNamespaceRequest_Namespace})
-var sUpdateHttpNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHttpNamespaceResponse, Members: &mUpdateHttpNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHttpNamespaceResponse})
-var sUpdateHttpNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdateHttpNamespaceResponse_OperationId})
-var sUpdateInstanceCustomHealthStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceCustomHealthStatusRequest, Members: &mUpdateInstanceCustomHealthStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceCustomHealthStatusRequest})
-var sUpdateInstanceCustomHealthStatusRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceCustomHealthStatusRequest_ServiceId})
-var sUpdateInstanceCustomHealthStatusRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceCustomHealthStatusRequest_InstanceId})
-var sUpdateInstanceCustomHealthStatusRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCustomHealthStatus, Members: &mCustomHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateInstanceCustomHealthStatusRequest_Status})
-var sUpdatePrivateDnsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrivateDnsNamespaceRequest, Members: &mUpdatePrivateDnsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePrivateDnsNamespaceRequest})
-var sUpdatePrivateDnsNamespaceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdatePrivateDnsNamespaceRequest_Id})
-var sUpdatePrivateDnsNamespaceRequest_UpdaterRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdaterRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdatePrivateDnsNamespaceRequest_UpdaterRequestId})
-var sUpdatePrivateDnsNamespaceRequest_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &iPrivateDnsNamespaceChange, Members: &mPrivateDnsNamespaceChange, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePrivateDnsNamespaceRequest_Namespace})
-var sUpdatePrivateDnsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrivateDnsNamespaceResponse, Members: &mUpdatePrivateDnsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePrivateDnsNamespaceResponse})
-var sUpdatePrivateDnsNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdatePrivateDnsNamespaceResponse_OperationId})
-var sUpdatePublicDnsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePublicDnsNamespaceRequest, Members: &mUpdatePublicDnsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePublicDnsNamespaceRequest})
-var sUpdatePublicDnsNamespaceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdatePublicDnsNamespaceRequest_Id})
-var sUpdatePublicDnsNamespaceRequest_UpdaterRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdaterRequestId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eUpdatePublicDnsNamespaceRequest_UpdaterRequestId})
-var sUpdatePublicDnsNamespaceRequest_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &iPublicDnsNamespaceChange, Members: &mPublicDnsNamespaceChange, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePublicDnsNamespaceRequest_Namespace})
-var sUpdatePublicDnsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePublicDnsNamespaceResponse, Members: &mUpdatePublicDnsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePublicDnsNamespaceResponse})
-var sUpdatePublicDnsNamespaceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdatePublicDnsNamespaceResponse_OperationId})
-var sUpdateServiceAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceAttributesRequest, Members: &mUpdateServiceAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceAttributesRequest})
-var sUpdateServiceAttributesRequest_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceAttributesRequest_ServiceId})
-var sUpdateServiceAttributesRequest_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_ServiceAttributesMap, Members: &m_ServiceAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateServiceAttributesRequest_Attributes})
-var sUpdateServiceAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceAttributesResponse})
-var sUpdateServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceRequest, Members: &mUpdateServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest})
-var sUpdateServiceRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceRequest_Id})
-var sUpdateServiceRequest_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iServiceChange, Members: &mServiceChange, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest_Service})
-var sUpdateServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceResponse, Members: &mUpdateServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceResponse})
-var sUpdateServiceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceResponse_OperationId})
-
-var CreateHttpNamespace = &sCreateHttpNamespace
-
-var CreatePrivateDnsNamespace = &sCreatePrivateDnsNamespace
-
-var CreatePublicDnsNamespace = &sCreatePublicDnsNamespace
-
-var CreateService = &sCreateService
-
-var DeleteNamespace = &sDeleteNamespace
-
-var DeleteService = &sDeleteService
-
-var DeleteServiceAttributes = &sDeleteServiceAttributes
-
-var DeregisterInstance = &sDeregisterInstance
-
-var DiscoverInstances = &sDiscoverInstances
-
-var DiscoverInstancesRevision = &sDiscoverInstancesRevision
-
-var GetInstance = &sGetInstance
-
-var GetInstancesHealthStatus = &sGetInstancesHealthStatus
-
-var GetNamespace = &sGetNamespace
-
-var GetOperation = &sGetOperation
-
-var GetService = &sGetService
-
-var GetServiceAttributes = &sGetServiceAttributes
-
-var ListInstances = &sListInstances
-
-var ListNamespaces = &sListNamespaces
-
-var ListOperations = &sListOperations
-
-var ListServices = &sListServices
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterInstance = &sRegisterInstance
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateHttpNamespace = &sUpdateHttpNamespace
-
-var UpdateInstanceCustomHealthStatus = &sUpdateInstanceCustomHealthStatus
-
-var UpdatePrivateDnsNamespace = &sUpdatePrivateDnsNamespace
-
-var UpdatePublicDnsNamespace = &sUpdatePublicDnsNamespace
-
-var UpdateService = &sUpdateService
-
-var UpdateServiceAttributes = &sUpdateServiceAttributes
-
-var _Route53AutoNaming_v20170314 = &s_Route53AutoNaming_v20170314
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _Arn = &s_Arn
-
-var _Attributes = &s_Attributes
-var _Attributes_key = &s_Attributes_key
-var _Attributes_value = &s_Attributes_value
-
-var _AttrKey = &s_AttrKey
-
-var _AttrValue = &s_AttrValue
-
-var _AWSAccountId = &s_AWSAccountId
-
-var _Code = &s_Code
-
-var CustomHealthNotFound = &sCustomHealthNotFound
-var CustomHealthNotFound_Message = &sCustomHealthNotFound_Message
-
-var CustomHealthStatus = &sCustomHealthStatus
-var CustomHealthStatus_HEALTHY = &sCustomHealthStatus_HEALTHY
-var CustomHealthStatus_UNHEALTHY = &sCustomHealthStatus_UNHEALTHY
-
-var _DiscoverMaxResults = &s_DiscoverMaxResults
-
-var DnsConfig = &sDnsConfig
-var DnsConfig_NamespaceId = &sDnsConfig_NamespaceId
-var DnsConfig_RoutingPolicy = &sDnsConfig_RoutingPolicy
-var DnsConfig_DnsRecords = &sDnsConfig_DnsRecords
-
-var DnsConfigChange = &sDnsConfigChange
-var DnsConfigChange_DnsRecords = &sDnsConfigChange_DnsRecords
-
-var DnsProperties = &sDnsProperties
-var DnsProperties_HostedZoneId = &sDnsProperties_HostedZoneId
-var DnsProperties_SOA = &sDnsProperties_SOA
-
-var DnsRecord = &sDnsRecord
-var DnsRecord_Type = &sDnsRecord_Type
-var DnsRecord_TTL = &sDnsRecord_TTL
-
-var _DnsRecordList = &s_DnsRecordList
-var _DnsRecordList_member = &s_DnsRecordList_member
-
-var DuplicateRequest = &sDuplicateRequest
-var DuplicateRequest_Message = &sDuplicateRequest_Message
-var DuplicateRequest_DuplicateOperationId = &sDuplicateRequest_DuplicateOperationId
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _FailureThreshold = &s_FailureThreshold
-
-var FilterCondition = &sFilterCondition
-var FilterCondition_EQ = &sFilterCondition_EQ
-var FilterCondition_IN = &sFilterCondition_IN
-var FilterCondition_BETWEEN = &sFilterCondition_BETWEEN
-var FilterCondition_BEGINS_WITH = &sFilterCondition_BEGINS_WITH
-
-var _FilterValue = &s_FilterValue
-
-var _FilterValues = &s_FilterValues
-var _FilterValues_member = &s_FilterValues_member
-
-var HealthCheckConfig = &sHealthCheckConfig
-var HealthCheckConfig_Type = &sHealthCheckConfig_Type
-var HealthCheckConfig_ResourcePath = &sHealthCheckConfig_ResourcePath
-var HealthCheckConfig_FailureThreshold = &sHealthCheckConfig_FailureThreshold
-
-var HealthCheckCustomConfig = &sHealthCheckCustomConfig
-var HealthCheckCustomConfig_FailureThreshold = &sHealthCheckCustomConfig_FailureThreshold
-
-var HealthCheckType = &sHealthCheckType
-var HealthCheckType_HTTP = &sHealthCheckType_HTTP
-var HealthCheckType_HTTPS = &sHealthCheckType_HTTPS
-var HealthCheckType_TCP = &sHealthCheckType_TCP
-
-var HealthStatus = &sHealthStatus
-var HealthStatus_HEALTHY = &sHealthStatus_HEALTHY
-var HealthStatus_UNHEALTHY = &sHealthStatus_UNHEALTHY
-var HealthStatus_UNKNOWN = &sHealthStatus_UNKNOWN
-
-var HealthStatusFilter = &sHealthStatusFilter
-var HealthStatusFilter_HEALTHY = &sHealthStatusFilter_HEALTHY
-var HealthStatusFilter_UNHEALTHY = &sHealthStatusFilter_UNHEALTHY
-var HealthStatusFilter_ALL = &sHealthStatusFilter_ALL
-var HealthStatusFilter_HEALTHY_OR_ELSE_ALL = &sHealthStatusFilter_HEALTHY_OR_ELSE_ALL
-
-var HttpInstanceSummary = &sHttpInstanceSummary
-var HttpInstanceSummary_InstanceId = &sHttpInstanceSummary_InstanceId
-var HttpInstanceSummary_NamespaceName = &sHttpInstanceSummary_NamespaceName
-var HttpInstanceSummary_ServiceName = &sHttpInstanceSummary_ServiceName
-var HttpInstanceSummary_HealthStatus = &sHttpInstanceSummary_HealthStatus
-var HttpInstanceSummary_Attributes = &sHttpInstanceSummary_Attributes
-
-var _HttpInstanceSummaryList = &s_HttpInstanceSummaryList
-var _HttpInstanceSummaryList_member = &s_HttpInstanceSummaryList_member
-
-var HttpNamespaceChange = &sHttpNamespaceChange
-var HttpNamespaceChange_Description = &sHttpNamespaceChange_Description
-
-var HttpProperties = &sHttpProperties
-var HttpProperties_HttpName = &sHttpProperties_HttpName
-
-var Instance = &sInstance
-var Instance_Id = &sInstance_Id
-var Instance_CreatorRequestId = &sInstance_CreatorRequestId
-var Instance_Attributes = &sInstance_Attributes
-var Instance_CreatedByAccount = &sInstance_CreatedByAccount
-
-var _InstanceHealthStatusMap = &s_InstanceHealthStatusMap
-var _InstanceHealthStatusMap_key = &s_InstanceHealthStatusMap_key
-var _InstanceHealthStatusMap_value = &s_InstanceHealthStatusMap_value
-
-var _InstanceId = &s_InstanceId
-
-var _InstanceIdList = &s_InstanceIdList
-var _InstanceIdList_member = &s_InstanceIdList_member
-
-var InstanceNotFound = &sInstanceNotFound
-var InstanceNotFound_Message = &sInstanceNotFound_Message
-
-var InstanceSummary = &sInstanceSummary
-var InstanceSummary_Id = &sInstanceSummary_Id
-var InstanceSummary_Attributes = &sInstanceSummary_Attributes
-var InstanceSummary_CreatedByAccount = &sInstanceSummary_CreatedByAccount
-
-var _InstanceSummaryList = &s_InstanceSummaryList
-var _InstanceSummaryList_member = &s_InstanceSummaryList_member
-
-var InvalidInput = &sInvalidInput
-var InvalidInput_Message = &sInvalidInput_Message
-
-var _MaxResults = &s_MaxResults
-
-var _Message = &s_Message
-
-var Namespace = &sNamespace
-var Namespace_Id = &sNamespace_Id
-var Namespace_Arn = &sNamespace_Arn
-var Namespace_ResourceOwner = &sNamespace_ResourceOwner
-var Namespace_Name = &sNamespace_Name
-var Namespace_Type = &sNamespace_Type
-var Namespace_Description = &sNamespace_Description
-var Namespace_ServiceCount = &sNamespace_ServiceCount
-var Namespace_Properties = &sNamespace_Properties
-var Namespace_CreateDate = &sNamespace_CreateDate
-var Namespace_CreatorRequestId = &sNamespace_CreatorRequestId
-
-var NamespaceAlreadyExists = &sNamespaceAlreadyExists
-var NamespaceAlreadyExists_Message = &sNamespaceAlreadyExists_Message
-var NamespaceAlreadyExists_CreatorRequestId = &sNamespaceAlreadyExists_CreatorRequestId
-var NamespaceAlreadyExists_NamespaceId = &sNamespaceAlreadyExists_NamespaceId
-
-var NamespaceFilter = &sNamespaceFilter
-var NamespaceFilter_Name = &sNamespaceFilter_Name
-var NamespaceFilter_Values = &sNamespaceFilter_Values
-var NamespaceFilter_Condition = &sNamespaceFilter_Condition
-
-var NamespaceFilterName = &sNamespaceFilterName
-var NamespaceFilterName_TYPE = &sNamespaceFilterName_TYPE
-var NamespaceFilterName_NAME = &sNamespaceFilterName_NAME
-var NamespaceFilterName_HTTP_NAME = &sNamespaceFilterName_HTTP_NAME
-var NamespaceFilterName_RESOURCE_OWNER = &sNamespaceFilterName_RESOURCE_OWNER
-
-var _NamespaceFilters = &s_NamespaceFilters
-var _NamespaceFilters_member = &s_NamespaceFilters_member
-
-var _NamespaceName = &s_NamespaceName
-
-var _NamespaceNameHttp = &s_NamespaceNameHttp
-
-var _NamespaceNamePrivate = &s_NamespaceNamePrivate
-
-var _NamespaceNamePublic = &s_NamespaceNamePublic
-
-var NamespaceNotFound = &sNamespaceNotFound
-var NamespaceNotFound_Message = &sNamespaceNotFound_Message
-
-var NamespaceProperties = &sNamespaceProperties
-var NamespaceProperties_DnsProperties = &sNamespaceProperties_DnsProperties
-var NamespaceProperties_HttpProperties = &sNamespaceProperties_HttpProperties
-
-var _NamespaceSummariesList = &s_NamespaceSummariesList
-var _NamespaceSummariesList_member = &s_NamespaceSummariesList_member
-
-var NamespaceSummary = &sNamespaceSummary
-var NamespaceSummary_Id = &sNamespaceSummary_Id
-var NamespaceSummary_Arn = &sNamespaceSummary_Arn
-var NamespaceSummary_ResourceOwner = &sNamespaceSummary_ResourceOwner
-var NamespaceSummary_Name = &sNamespaceSummary_Name
-var NamespaceSummary_Type = &sNamespaceSummary_Type
-var NamespaceSummary_Description = &sNamespaceSummary_Description
-var NamespaceSummary_ServiceCount = &sNamespaceSummary_ServiceCount
-var NamespaceSummary_Properties = &sNamespaceSummary_Properties
-var NamespaceSummary_CreateDate = &sNamespaceSummary_CreateDate
-
-var NamespaceType = &sNamespaceType
-var NamespaceType_DNS_PUBLIC = &sNamespaceType_DNS_PUBLIC
-var NamespaceType_DNS_PRIVATE = &sNamespaceType_DNS_PRIVATE
-var NamespaceType_HTTP = &sNamespaceType_HTTP
-
-var _NextToken = &s_NextToken
-
-var Operation = &sOperation
-var Operation_Id = &sOperation_Id
-var Operation_OwnerAccount = &sOperation_OwnerAccount
-var Operation_Type = &sOperation_Type
-var Operation_Status = &sOperation_Status
-var Operation_ErrorMessage = &sOperation_ErrorMessage
-var Operation_ErrorCode = &sOperation_ErrorCode
-var Operation_CreateDate = &sOperation_CreateDate
-var Operation_UpdateDate = &sOperation_UpdateDate
-var Operation_Targets = &sOperation_Targets
-
-var OperationFilter = &sOperationFilter
-var OperationFilter_Name = &sOperationFilter_Name
-var OperationFilter_Values = &sOperationFilter_Values
-var OperationFilter_Condition = &sOperationFilter_Condition
-
-var OperationFilterName = &sOperationFilterName
-var OperationFilterName_NAMESPACE_ID = &sOperationFilterName_NAMESPACE_ID
-var OperationFilterName_SERVICE_ID = &sOperationFilterName_SERVICE_ID
-var OperationFilterName_STATUS = &sOperationFilterName_STATUS
-var OperationFilterName_TYPE = &sOperationFilterName_TYPE
-var OperationFilterName_UPDATE_DATE = &sOperationFilterName_UPDATE_DATE
-
-var _OperationFilters = &s_OperationFilters
-var _OperationFilters_member = &s_OperationFilters_member
-
-var _OperationId = &s_OperationId
-
-var OperationNotFound = &sOperationNotFound
-var OperationNotFound_Message = &sOperationNotFound_Message
-
-var OperationStatus = &sOperationStatus
-var OperationStatus_SUBMITTED = &sOperationStatus_SUBMITTED
-var OperationStatus_PENDING = &sOperationStatus_PENDING
-var OperationStatus_SUCCESS = &sOperationStatus_SUCCESS
-var OperationStatus_FAIL = &sOperationStatus_FAIL
-
-var OperationSummary = &sOperationSummary
-var OperationSummary_Id = &sOperationSummary_Id
-var OperationSummary_Status = &sOperationSummary_Status
-
-var _OperationSummaryList = &s_OperationSummaryList
-var _OperationSummaryList_member = &s_OperationSummaryList_member
-
-var _OperationTargetsMap = &s_OperationTargetsMap
-var _OperationTargetsMap_key = &s_OperationTargetsMap_key
-var _OperationTargetsMap_value = &s_OperationTargetsMap_value
-
-var OperationTargetType = &sOperationTargetType
-var OperationTargetType_NAMESPACE = &sOperationTargetType_NAMESPACE
-var OperationTargetType_SERVICE = &sOperationTargetType_SERVICE
-var OperationTargetType_INSTANCE = &sOperationTargetType_INSTANCE
-
-var OperationType = &sOperationType
-var OperationType_CREATE_NAMESPACE = &sOperationType_CREATE_NAMESPACE
-var OperationType_DELETE_NAMESPACE = &sOperationType_DELETE_NAMESPACE
-var OperationType_UPDATE_NAMESPACE = &sOperationType_UPDATE_NAMESPACE
-var OperationType_UPDATE_SERVICE = &sOperationType_UPDATE_SERVICE
-var OperationType_REGISTER_INSTANCE = &sOperationType_REGISTER_INSTANCE
-var OperationType_DEREGISTER_INSTANCE = &sOperationType_DEREGISTER_INSTANCE
-
-var PrivateDnsNamespaceChange = &sPrivateDnsNamespaceChange
-var PrivateDnsNamespaceChange_Description = &sPrivateDnsNamespaceChange_Description
-var PrivateDnsNamespaceChange_Properties = &sPrivateDnsNamespaceChange_Properties
-
-var PrivateDnsNamespaceProperties = &sPrivateDnsNamespaceProperties
-var PrivateDnsNamespaceProperties_DnsProperties = &sPrivateDnsNamespaceProperties_DnsProperties
-
-var PrivateDnsNamespacePropertiesChange = &sPrivateDnsNamespacePropertiesChange
-var PrivateDnsNamespacePropertiesChange_DnsProperties = &sPrivateDnsNamespacePropertiesChange_DnsProperties
-
-var PrivateDnsPropertiesMutable = &sPrivateDnsPropertiesMutable
-var PrivateDnsPropertiesMutable_SOA = &sPrivateDnsPropertiesMutable_SOA
-
-var PrivateDnsPropertiesMutableChange = &sPrivateDnsPropertiesMutableChange
-var PrivateDnsPropertiesMutableChange_SOA = &sPrivateDnsPropertiesMutableChange_SOA
-
-var PublicDnsNamespaceChange = &sPublicDnsNamespaceChange
-var PublicDnsNamespaceChange_Description = &sPublicDnsNamespaceChange_Description
-var PublicDnsNamespaceChange_Properties = &sPublicDnsNamespaceChange_Properties
-
-var PublicDnsNamespaceProperties = &sPublicDnsNamespaceProperties
-var PublicDnsNamespaceProperties_DnsProperties = &sPublicDnsNamespaceProperties_DnsProperties
-
-var PublicDnsNamespacePropertiesChange = &sPublicDnsNamespacePropertiesChange
-var PublicDnsNamespacePropertiesChange_DnsProperties = &sPublicDnsNamespacePropertiesChange_DnsProperties
-
-var PublicDnsPropertiesMutable = &sPublicDnsPropertiesMutable
-var PublicDnsPropertiesMutable_SOA = &sPublicDnsPropertiesMutable_SOA
-
-var PublicDnsPropertiesMutableChange = &sPublicDnsPropertiesMutableChange
-var PublicDnsPropertiesMutableChange_SOA = &sPublicDnsPropertiesMutableChange_SOA
-
-var _RecordTTL = &s_RecordTTL
-
-var RecordType = &sRecordType
-var RecordType_SRV = &sRecordType_SRV
-var RecordType_A = &sRecordType_A
-var RecordType_AAAA = &sRecordType_AAAA
-var RecordType_CNAME = &sRecordType_CNAME
-
-var RequestLimitExceeded = &sRequestLimitExceeded
-var RequestLimitExceeded_Message = &sRequestLimitExceeded_Message
-
-var _ResourceCount = &s_ResourceCount
-
-var _ResourceDescription = &s_ResourceDescription
-
-var _ResourceId = &s_ResourceId
-
-var ResourceInUse = &sResourceInUse
-var ResourceInUse_Message = &sResourceInUse_Message
-
-var ResourceLimitExceeded = &sResourceLimitExceeded
-var ResourceLimitExceeded_Message = &sResourceLimitExceeded_Message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResourcePath = &s_ResourcePath
-
-var _Revision = &s_Revision
-
-var RoutingPolicy = &sRoutingPolicy
-var RoutingPolicy_MULTIVALUE = &sRoutingPolicy_MULTIVALUE
-var RoutingPolicy_WEIGHTED = &sRoutingPolicy_WEIGHTED
-
-var Service = &sService
-var Service_Id = &sService_Id
-var Service_Arn = &sService_Arn
-var Service_ResourceOwner = &sService_ResourceOwner
-var Service_Name = &sService_Name
-var Service_NamespaceId = &sService_NamespaceId
-var Service_Description = &sService_Description
-var Service_InstanceCount = &sService_InstanceCount
-var Service_DnsConfig = &sService_DnsConfig
-var Service_Type = &sService_Type
-var Service_HealthCheckConfig = &sService_HealthCheckConfig
-var Service_HealthCheckCustomConfig = &sService_HealthCheckCustomConfig
-var Service_CreateDate = &sService_CreateDate
-var Service_CreatorRequestId = &sService_CreatorRequestId
-var Service_CreatedByAccount = &sService_CreatedByAccount
-
-var ServiceAlreadyExists = &sServiceAlreadyExists
-var ServiceAlreadyExists_Message = &sServiceAlreadyExists_Message
-var ServiceAlreadyExists_CreatorRequestId = &sServiceAlreadyExists_CreatorRequestId
-var ServiceAlreadyExists_ServiceId = &sServiceAlreadyExists_ServiceId
-var ServiceAlreadyExists_ServiceArn = &sServiceAlreadyExists_ServiceArn
-
-var _ServiceAttributeKey = &s_ServiceAttributeKey
-
-var _ServiceAttributeKeyList = &s_ServiceAttributeKeyList
-var _ServiceAttributeKeyList_member = &s_ServiceAttributeKeyList_member
-
-var ServiceAttributes = &sServiceAttributes
-var ServiceAttributes_ServiceArn = &sServiceAttributes_ServiceArn
-var ServiceAttributes_ResourceOwner = &sServiceAttributes_ResourceOwner
-var ServiceAttributes_Attributes = &sServiceAttributes_Attributes
-
-var ServiceAttributesLimitExceededException = &sServiceAttributesLimitExceededException
-var ServiceAttributesLimitExceededException_Message = &sServiceAttributesLimitExceededException_Message
-
-var _ServiceAttributesMap = &s_ServiceAttributesMap
-var _ServiceAttributesMap_key = &s_ServiceAttributesMap_key
-var _ServiceAttributesMap_value = &s_ServiceAttributesMap_value
-
-var _ServiceAttributeValue = &s_ServiceAttributeValue
-
-var ServiceChange = &sServiceChange
-var ServiceChange_Description = &sServiceChange_Description
-var ServiceChange_DnsConfig = &sServiceChange_DnsConfig
-var ServiceChange_HealthCheckConfig = &sServiceChange_HealthCheckConfig
-
-var ServiceFilter = &sServiceFilter
-var ServiceFilter_Name = &sServiceFilter_Name
-var ServiceFilter_Values = &sServiceFilter_Values
-var ServiceFilter_Condition = &sServiceFilter_Condition
-
-var ServiceFilterName = &sServiceFilterName
-var ServiceFilterName_NAMESPACE_ID = &sServiceFilterName_NAMESPACE_ID
-var ServiceFilterName_RESOURCE_OWNER = &sServiceFilterName_RESOURCE_OWNER
-
-var _ServiceFilters = &s_ServiceFilters
-var _ServiceFilters_member = &s_ServiceFilters_member
-
-var _ServiceName = &s_ServiceName
-
-var ServiceNotFound = &sServiceNotFound
-var ServiceNotFound_Message = &sServiceNotFound_Message
-
-var _ServiceSummariesList = &s_ServiceSummariesList
-var _ServiceSummariesList_member = &s_ServiceSummariesList_member
-
-var ServiceSummary = &sServiceSummary
-var ServiceSummary_Id = &sServiceSummary_Id
-var ServiceSummary_Arn = &sServiceSummary_Arn
-var ServiceSummary_ResourceOwner = &sServiceSummary_ResourceOwner
-var ServiceSummary_Name = &sServiceSummary_Name
-var ServiceSummary_Type = &sServiceSummary_Type
-var ServiceSummary_Description = &sServiceSummary_Description
-var ServiceSummary_InstanceCount = &sServiceSummary_InstanceCount
-var ServiceSummary_DnsConfig = &sServiceSummary_DnsConfig
-var ServiceSummary_HealthCheckConfig = &sServiceSummary_HealthCheckConfig
-var ServiceSummary_HealthCheckCustomConfig = &sServiceSummary_HealthCheckCustomConfig
-var ServiceSummary_CreateDate = &sServiceSummary_CreateDate
-var ServiceSummary_CreatedByAccount = &sServiceSummary_CreatedByAccount
-
-var ServiceType = &sServiceType
-var ServiceType_HTTP = &sServiceType_HTTP
-var ServiceType_DNS_HTTP = &sServiceType_DNS_HTTP
-var ServiceType_DNS = &sServiceType_DNS
-
-var ServiceTypeOption = &sServiceTypeOption
-var ServiceTypeOption_HTTP = &sServiceTypeOption_HTTP
-
-var SOA = &sSOA
-var SOA_TTL = &sSOA_TTL
-
-var SOAChange = &sSOAChange
-var SOAChange_TTL = &sSOAChange_TTL
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _Timestamp = &s_Timestamp
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_Message = &sTooManyTagsException_Message
-var TooManyTagsException_ResourceName = &sTooManyTagsException_ResourceName
-
-var CreateHttpNamespaceRequest = &sCreateHttpNamespaceRequest
-var CreateHttpNamespaceRequest_Name = &sCreateHttpNamespaceRequest_Name
-var CreateHttpNamespaceRequest_CreatorRequestId = &sCreateHttpNamespaceRequest_CreatorRequestId
-var CreateHttpNamespaceRequest_Description = &sCreateHttpNamespaceRequest_Description
-var CreateHttpNamespaceRequest_Tags = &sCreateHttpNamespaceRequest_Tags
-
-var CreateHttpNamespaceResponse = &sCreateHttpNamespaceResponse
-var CreateHttpNamespaceResponse_OperationId = &sCreateHttpNamespaceResponse_OperationId
-
-var CreatePrivateDnsNamespaceRequest = &sCreatePrivateDnsNamespaceRequest
-var CreatePrivateDnsNamespaceRequest_Name = &sCreatePrivateDnsNamespaceRequest_Name
-var CreatePrivateDnsNamespaceRequest_CreatorRequestId = &sCreatePrivateDnsNamespaceRequest_CreatorRequestId
-var CreatePrivateDnsNamespaceRequest_Description = &sCreatePrivateDnsNamespaceRequest_Description
-var CreatePrivateDnsNamespaceRequest_Vpc = &sCreatePrivateDnsNamespaceRequest_Vpc
-var CreatePrivateDnsNamespaceRequest_Tags = &sCreatePrivateDnsNamespaceRequest_Tags
-var CreatePrivateDnsNamespaceRequest_Properties = &sCreatePrivateDnsNamespaceRequest_Properties
-
-var CreatePrivateDnsNamespaceResponse = &sCreatePrivateDnsNamespaceResponse
-var CreatePrivateDnsNamespaceResponse_OperationId = &sCreatePrivateDnsNamespaceResponse_OperationId
-
-var CreatePublicDnsNamespaceRequest = &sCreatePublicDnsNamespaceRequest
-var CreatePublicDnsNamespaceRequest_Name = &sCreatePublicDnsNamespaceRequest_Name
-var CreatePublicDnsNamespaceRequest_CreatorRequestId = &sCreatePublicDnsNamespaceRequest_CreatorRequestId
-var CreatePublicDnsNamespaceRequest_Description = &sCreatePublicDnsNamespaceRequest_Description
-var CreatePublicDnsNamespaceRequest_Tags = &sCreatePublicDnsNamespaceRequest_Tags
-var CreatePublicDnsNamespaceRequest_Properties = &sCreatePublicDnsNamespaceRequest_Properties
-
-var CreatePublicDnsNamespaceResponse = &sCreatePublicDnsNamespaceResponse
-var CreatePublicDnsNamespaceResponse_OperationId = &sCreatePublicDnsNamespaceResponse_OperationId
-
-var CreateServiceRequest = &sCreateServiceRequest
-var CreateServiceRequest_Name = &sCreateServiceRequest_Name
-var CreateServiceRequest_NamespaceId = &sCreateServiceRequest_NamespaceId
-var CreateServiceRequest_CreatorRequestId = &sCreateServiceRequest_CreatorRequestId
-var CreateServiceRequest_Description = &sCreateServiceRequest_Description
-var CreateServiceRequest_DnsConfig = &sCreateServiceRequest_DnsConfig
-var CreateServiceRequest_HealthCheckConfig = &sCreateServiceRequest_HealthCheckConfig
-var CreateServiceRequest_HealthCheckCustomConfig = &sCreateServiceRequest_HealthCheckCustomConfig
-var CreateServiceRequest_Tags = &sCreateServiceRequest_Tags
-var CreateServiceRequest_Type = &sCreateServiceRequest_Type
-
-var CreateServiceResponse = &sCreateServiceResponse
-var CreateServiceResponse_Service = &sCreateServiceResponse_Service
-
-var DeleteNamespaceRequest = &sDeleteNamespaceRequest
-var DeleteNamespaceRequest_Id = &sDeleteNamespaceRequest_Id
-
-var DeleteNamespaceResponse = &sDeleteNamespaceResponse
-var DeleteNamespaceResponse_OperationId = &sDeleteNamespaceResponse_OperationId
-
-var DeleteServiceAttributesRequest = &sDeleteServiceAttributesRequest
-var DeleteServiceAttributesRequest_ServiceId = &sDeleteServiceAttributesRequest_ServiceId
-var DeleteServiceAttributesRequest_Attributes = &sDeleteServiceAttributesRequest_Attributes
-
-var DeleteServiceAttributesResponse = &sDeleteServiceAttributesResponse
-
-var DeleteServiceRequest = &sDeleteServiceRequest
-var DeleteServiceRequest_Id = &sDeleteServiceRequest_Id
-
-var DeleteServiceResponse = &sDeleteServiceResponse
-
-var DeregisterInstanceRequest = &sDeregisterInstanceRequest
-var DeregisterInstanceRequest_ServiceId = &sDeregisterInstanceRequest_ServiceId
-var DeregisterInstanceRequest_InstanceId = &sDeregisterInstanceRequest_InstanceId
-
-var DeregisterInstanceResponse = &sDeregisterInstanceResponse
-var DeregisterInstanceResponse_OperationId = &sDeregisterInstanceResponse_OperationId
-
-var DiscoverInstancesRequest = &sDiscoverInstancesRequest
-var DiscoverInstancesRequest_NamespaceName = &sDiscoverInstancesRequest_NamespaceName
-var DiscoverInstancesRequest_ServiceName = &sDiscoverInstancesRequest_ServiceName
-var DiscoverInstancesRequest_MaxResults = &sDiscoverInstancesRequest_MaxResults
-var DiscoverInstancesRequest_QueryParameters = &sDiscoverInstancesRequest_QueryParameters
-var DiscoverInstancesRequest_OptionalParameters = &sDiscoverInstancesRequest_OptionalParameters
-var DiscoverInstancesRequest_HealthStatus = &sDiscoverInstancesRequest_HealthStatus
-var DiscoverInstancesRequest_OwnerAccount = &sDiscoverInstancesRequest_OwnerAccount
-
-var DiscoverInstancesResponse = &sDiscoverInstancesResponse
-var DiscoverInstancesResponse_Instances = &sDiscoverInstancesResponse_Instances
-var DiscoverInstancesResponse_InstancesRevision = &sDiscoverInstancesResponse_InstancesRevision
-
-var DiscoverInstancesRevisionRequest = &sDiscoverInstancesRevisionRequest
-var DiscoverInstancesRevisionRequest_NamespaceName = &sDiscoverInstancesRevisionRequest_NamespaceName
-var DiscoverInstancesRevisionRequest_ServiceName = &sDiscoverInstancesRevisionRequest_ServiceName
-var DiscoverInstancesRevisionRequest_OwnerAccount = &sDiscoverInstancesRevisionRequest_OwnerAccount
-
-var DiscoverInstancesRevisionResponse = &sDiscoverInstancesRevisionResponse
-var DiscoverInstancesRevisionResponse_InstancesRevision = &sDiscoverInstancesRevisionResponse_InstancesRevision
-
-var GetInstanceRequest = &sGetInstanceRequest
-var GetInstanceRequest_ServiceId = &sGetInstanceRequest_ServiceId
-var GetInstanceRequest_InstanceId = &sGetInstanceRequest_InstanceId
-
-var GetInstanceResponse = &sGetInstanceResponse
-var GetInstanceResponse_ResourceOwner = &sGetInstanceResponse_ResourceOwner
-var GetInstanceResponse_Instance = &sGetInstanceResponse_Instance
-
-var GetInstancesHealthStatusRequest = &sGetInstancesHealthStatusRequest
-var GetInstancesHealthStatusRequest_ServiceId = &sGetInstancesHealthStatusRequest_ServiceId
-var GetInstancesHealthStatusRequest_Instances = &sGetInstancesHealthStatusRequest_Instances
-var GetInstancesHealthStatusRequest_MaxResults = &sGetInstancesHealthStatusRequest_MaxResults
-var GetInstancesHealthStatusRequest_NextToken = &sGetInstancesHealthStatusRequest_NextToken
-
-var GetInstancesHealthStatusResponse = &sGetInstancesHealthStatusResponse
-var GetInstancesHealthStatusResponse_Status = &sGetInstancesHealthStatusResponse_Status
-var GetInstancesHealthStatusResponse_NextToken = &sGetInstancesHealthStatusResponse_NextToken
-
-var GetNamespaceRequest = &sGetNamespaceRequest
-var GetNamespaceRequest_Id = &sGetNamespaceRequest_Id
-
-var GetNamespaceResponse = &sGetNamespaceResponse
-var GetNamespaceResponse_Namespace = &sGetNamespaceResponse_Namespace
-
-var GetOperationRequest = &sGetOperationRequest
-var GetOperationRequest_OperationId = &sGetOperationRequest_OperationId
-var GetOperationRequest_OwnerAccount = &sGetOperationRequest_OwnerAccount
-
-var GetOperationResponse = &sGetOperationResponse
-var GetOperationResponse_Operation = &sGetOperationResponse_Operation
-
-var GetServiceAttributesRequest = &sGetServiceAttributesRequest
-var GetServiceAttributesRequest_ServiceId = &sGetServiceAttributesRequest_ServiceId
-
-var GetServiceAttributesResponse = &sGetServiceAttributesResponse
-var GetServiceAttributesResponse_ServiceAttributes = &sGetServiceAttributesResponse_ServiceAttributes
-
-var GetServiceRequest = &sGetServiceRequest
-var GetServiceRequest_Id = &sGetServiceRequest_Id
-
-var GetServiceResponse = &sGetServiceResponse
-var GetServiceResponse_Service = &sGetServiceResponse_Service
-
-var ListInstancesRequest = &sListInstancesRequest
-var ListInstancesRequest_ServiceId = &sListInstancesRequest_ServiceId
-var ListInstancesRequest_NextToken = &sListInstancesRequest_NextToken
-var ListInstancesRequest_MaxResults = &sListInstancesRequest_MaxResults
-
-var ListInstancesResponse = &sListInstancesResponse
-var ListInstancesResponse_ResourceOwner = &sListInstancesResponse_ResourceOwner
-var ListInstancesResponse_Instances = &sListInstancesResponse_Instances
-var ListInstancesResponse_NextToken = &sListInstancesResponse_NextToken
-
-var ListNamespacesRequest = &sListNamespacesRequest
-var ListNamespacesRequest_NextToken = &sListNamespacesRequest_NextToken
-var ListNamespacesRequest_MaxResults = &sListNamespacesRequest_MaxResults
-var ListNamespacesRequest_Filters = &sListNamespacesRequest_Filters
-
-var ListNamespacesResponse = &sListNamespacesResponse
-var ListNamespacesResponse_Namespaces = &sListNamespacesResponse_Namespaces
-var ListNamespacesResponse_NextToken = &sListNamespacesResponse_NextToken
-
-var ListOperationsRequest = &sListOperationsRequest
-var ListOperationsRequest_NextToken = &sListOperationsRequest_NextToken
-var ListOperationsRequest_MaxResults = &sListOperationsRequest_MaxResults
-var ListOperationsRequest_Filters = &sListOperationsRequest_Filters
-
-var ListOperationsResponse = &sListOperationsResponse
-var ListOperationsResponse_Operations = &sListOperationsResponse_Operations
-var ListOperationsResponse_NextToken = &sListOperationsResponse_NextToken
-
-var ListServicesRequest = &sListServicesRequest
-var ListServicesRequest_NextToken = &sListServicesRequest_NextToken
-var ListServicesRequest_MaxResults = &sListServicesRequest_MaxResults
-var ListServicesRequest_Filters = &sListServicesRequest_Filters
-
-var ListServicesResponse = &sListServicesResponse
-var ListServicesResponse_Services = &sListServicesResponse_Services
-var ListServicesResponse_NextToken = &sListServicesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var RegisterInstanceRequest = &sRegisterInstanceRequest
-var RegisterInstanceRequest_ServiceId = &sRegisterInstanceRequest_ServiceId
-var RegisterInstanceRequest_InstanceId = &sRegisterInstanceRequest_InstanceId
-var RegisterInstanceRequest_CreatorRequestId = &sRegisterInstanceRequest_CreatorRequestId
-var RegisterInstanceRequest_Attributes = &sRegisterInstanceRequest_Attributes
-
-var RegisterInstanceResponse = &sRegisterInstanceResponse
-var RegisterInstanceResponse_OperationId = &sRegisterInstanceResponse_OperationId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateHttpNamespaceRequest = &sUpdateHttpNamespaceRequest
-var UpdateHttpNamespaceRequest_Id = &sUpdateHttpNamespaceRequest_Id
-var UpdateHttpNamespaceRequest_UpdaterRequestId = &sUpdateHttpNamespaceRequest_UpdaterRequestId
-var UpdateHttpNamespaceRequest_Namespace = &sUpdateHttpNamespaceRequest_Namespace
-
-var UpdateHttpNamespaceResponse = &sUpdateHttpNamespaceResponse
-var UpdateHttpNamespaceResponse_OperationId = &sUpdateHttpNamespaceResponse_OperationId
-
-var UpdateInstanceCustomHealthStatusRequest = &sUpdateInstanceCustomHealthStatusRequest
-var UpdateInstanceCustomHealthStatusRequest_ServiceId = &sUpdateInstanceCustomHealthStatusRequest_ServiceId
-var UpdateInstanceCustomHealthStatusRequest_InstanceId = &sUpdateInstanceCustomHealthStatusRequest_InstanceId
-var UpdateInstanceCustomHealthStatusRequest_Status = &sUpdateInstanceCustomHealthStatusRequest_Status
-
-var UpdatePrivateDnsNamespaceRequest = &sUpdatePrivateDnsNamespaceRequest
-var UpdatePrivateDnsNamespaceRequest_Id = &sUpdatePrivateDnsNamespaceRequest_Id
-var UpdatePrivateDnsNamespaceRequest_UpdaterRequestId = &sUpdatePrivateDnsNamespaceRequest_UpdaterRequestId
-var UpdatePrivateDnsNamespaceRequest_Namespace = &sUpdatePrivateDnsNamespaceRequest_Namespace
-
-var UpdatePrivateDnsNamespaceResponse = &sUpdatePrivateDnsNamespaceResponse
-var UpdatePrivateDnsNamespaceResponse_OperationId = &sUpdatePrivateDnsNamespaceResponse_OperationId
-
-var UpdatePublicDnsNamespaceRequest = &sUpdatePublicDnsNamespaceRequest
-var UpdatePublicDnsNamespaceRequest_Id = &sUpdatePublicDnsNamespaceRequest_Id
-var UpdatePublicDnsNamespaceRequest_UpdaterRequestId = &sUpdatePublicDnsNamespaceRequest_UpdaterRequestId
-var UpdatePublicDnsNamespaceRequest_Namespace = &sUpdatePublicDnsNamespaceRequest_Namespace
-
-var UpdatePublicDnsNamespaceResponse = &sUpdatePublicDnsNamespaceResponse
-var UpdatePublicDnsNamespaceResponse_OperationId = &sUpdatePublicDnsNamespaceResponse_OperationId
-
-var UpdateServiceAttributesRequest = &sUpdateServiceAttributesRequest
-var UpdateServiceAttributesRequest_ServiceId = &sUpdateServiceAttributesRequest_ServiceId
-var UpdateServiceAttributesRequest_Attributes = &sUpdateServiceAttributesRequest_Attributes
-
-var UpdateServiceAttributesResponse = &sUpdateServiceAttributesResponse
-
-var UpdateServiceRequest = &sUpdateServiceRequest
-var UpdateServiceRequest_Id = &sUpdateServiceRequest_Id
-var UpdateServiceRequest_Service = &sUpdateServiceRequest_Service
-
-var UpdateServiceResponse = &sUpdateServiceResponse
-var UpdateServiceResponse_OperationId = &sUpdateServiceResponse_OperationId
-
-var Route53AutoNaming_v20170314 = &smithy.ServiceSchema{Schema: &s_Route53AutoNaming_v20170314, Version: "2017-03-14"}
+var sEbBL = s(&iEbBL, nil, nil, kO, &eEbBL)
+var sHpdt = s(&iHpdt, nil, nil, kO, &eHpdt)
+var s45WE = s(&i45WE, nil, nil, kO, &e45WE)
+var sEohG = s(&iEohG, nil, nil, kO, &eEohG)
+var sfivo = s(&ifivo, nil, nil, kO, &efivo)
+var sSKyh = s(&iSKyh, nil, nil, kO, &eSKyh)
+var sp90V = s(&ip90V, nil, nil, kO, &ep90V)
+var sKPG2 = s(&iKPG2, nil, nil, kO, &eKPG2)
+var sAQYR = s(&iAQYR, nil, nil, kO, &eAQYR)
+var sFSfO = s(&iFSfO, nil, nil, kO, &eFSfO)
+var slNkd = s(&ilNkd, nil, nil, kO, &elNkd)
+var ssINj = s(&isINj, nil, nil, kO, &esINj)
+var s3raf = s(&i3raf, nil, nil, kO, &e3raf)
+var sfget = s(&ifget, nil, nil, kO, &efget)
+var sD06E = s(&iD06E, nil, nil, kO, &eD06E)
+var sGm1R = s(&iGm1R, nil, nil, kO, &eGm1R)
+var sqE7M = s(&iqE7M, nil, nil, kO, &eqE7M)
+var sVrNg = s(&iVrNg, nil, nil, kO, &eVrNg)
+var sPUGN = s(&iPUGN, nil, nil, kO, &ePUGN)
+var sJ36r = s(&iJ36r, nil, nil, kO, &eJ36r)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sD2w3 = s(&iD2w3, nil, nil, kO, &eD2w3)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s9nzT = s(&i9nzT, nil, nil, kO, &e9nzT)
+var s30Dv = s(&i30Dv, nil, nil, kO, &e30Dv)
+var s3paJ = s(&i3paJ, nil, nil, kO, &e3paJ)
+var sILLr = s(&iILLr, nil, nil, kO, &eILLr)
+var s0nzp = s(&i0nzp, nil, nil, kO, &e0nzp)
+var sbB1d = s(&ibB1d, nil, nil, kO, &ebB1d)
+var s7GyS = s(&i7GyS, nil, nil, kV, &e7GyS)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sOwgy = s(&iOwgy, &mOwgy, nil, kM, &eOwgy)
+var s33l8 = f("key", &iQFj1, nil, nil, ks, &e33l8)
+var sIOXc = f("value", &i4DUo, nil, nil, ks, &eIOXc)
+var sQFj1 = s(&iQFj1, nil, nil, ks, &eQFj1)
+var s4DUo = s(&i4DUo, nil, nil, ks, &e4DUo)
+var sGvNC = s(&iGvNC, nil, nil, ks, &eGvNC)
+var s77U8 = s(&i77U8, nil, nil, ks, &e77U8)
+var siHyy = s(&iiHyy, &miHyy, &t1, kT, &eiHyy)
+var sCNoo = f("Message", &iuPT3, nil, nil, ks, &eCNoo)
+var s2kaF = s(&i2kaF, &m2kaF, nil, ke, &e2kaF)
+var sVvg2 = f("HEALTHY", &pUnit, nil, nil, kT, &eVvg2)
+var ssymr = f("UNHEALTHY", &pUnit, nil, nil, kT, &esymr)
+var sLGs7 = s(&iLGs7, nil, nil, ki, &eLGs7)
+var sadOK = s(&iadOK, &madOK, nil, kT, &eadOK)
+var sU7ub = f("NamespaceId", &ieUog, nil, nil, ks, &eU7ub)
+var sVg4x = f("RoutingPolicy", &iDR1d, &mDR1d, nil, ke, &eVg4x)
+var shFR4 = f("DnsRecords", &i34NB, &m34NB, nil, kL, &ehFR4)
+var sPQsE = s(&iPQsE, &mPQsE, nil, kT, &ePQsE)
+var sTKvD = f("DnsRecords", &i34NB, &m34NB, nil, kL, &eTKvD)
+var sHVqH = s(&iHVqH, &mHVqH, nil, kT, &eHVqH)
+var sBJMw = f("HostedZoneId", &ieUog, nil, nil, ks, &eBJMw)
+var sfPvS = f("SOA", &iMkMb, &mMkMb, nil, kT, &efPvS)
+var saBsO = s(&iaBsO, &maBsO, nil, kT, &eaBsO)
+var sEDMw = f("Type", &iP30n, &mP30n, nil, ke, &eEDMw)
+var sYeyb = f("TTL", &ibFjd, nil, nil, kl, &eYeyb)
+var s34NB = s(&i34NB, &m34NB, nil, kL, &e34NB)
+var sUGtb = f("member", &iaBsO, &maBsO, nil, kT, &eUGtb)
+var s5Fwl = s(&i5Fwl, &m5Fwl, &t2, kT, &e5Fwl)
+var shpa8 = f("Message", &iuPT3, nil, nil, ks, &ehpa8)
+var suefM = f("DuplicateOperationId", &iPpGq, nil, nil, ks, &euefM)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s11yK = s(&i11yK, nil, nil, ki, &e11yK)
+var sC9aO = s(&iC9aO, &mC9aO, nil, ke, &eC9aO)
+var s0cep = f("EQ", &pUnit, nil, nil, kT, &e0cep)
+var sOTO9 = f("IN", &pUnit, nil, nil, kT, &eOTO9)
+var srLlM = f("BETWEEN", &pUnit, nil, nil, kT, &erLlM)
+var sfgv8 = f("BEGINS_WITH", &pUnit, nil, nil, kT, &efgv8)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, &t3, ks, &egy5m)
+var sKsI5 = s(&iKsI5, &mKsI5, nil, kT, &eKsI5)
+var sQfUD = f("Type", &i3K3h, &m3K3h, nil, ke, &eQfUD)
+var s15gb = f("ResourcePath", &iePV1, nil, nil, ks, &e15gb)
+var sFfo0 = f("FailureThreshold", &i11yK, nil, nil, ki, &eFfo0)
+var sK2mJ = s(&iK2mJ, &mK2mJ, nil, kT, &eK2mJ)
+var sUTRc = f("FailureThreshold", &i11yK, nil, nil, ki, &eUTRc)
+var s3K3h = s(&i3K3h, &m3K3h, nil, ke, &e3K3h)
+var seTlz = f("HTTP", &pUnit, nil, nil, kT, &eeTlz)
+var s9Ry8 = f("HTTPS", &pUnit, nil, nil, kT, &e9Ry8)
+var stmf8 = f("TCP", &pUnit, nil, nil, kT, &etmf8)
+var sHff5 = s(&iHff5, &mHff5, nil, ke, &eHff5)
+var sFpdO = f("HEALTHY", &pUnit, nil, nil, kT, &eFpdO)
+var srSCH = f("UNHEALTHY", &pUnit, nil, nil, kT, &erSCH)
+var szffJ = f("UNKNOWN", &pUnit, nil, nil, kT, &ezffJ)
+var sKcuL = s(&iKcuL, &mKcuL, nil, ke, &eKcuL)
+var sFVLz = f("HEALTHY", &pUnit, nil, nil, kT, &eFVLz)
+var so4V6 = f("UNHEALTHY", &pUnit, nil, nil, kT, &eo4V6)
+var sqzqg = f("ALL", &pUnit, nil, nil, kT, &eqzqg)
+var sN3VT = f("HEALTHY_OR_ELSE_ALL", &pUnit, nil, nil, kT, &eN3VT)
+var ssVv6 = s(&isVv6, &msVv6, nil, kT, &esVv6)
+var s9npw = f("InstanceId", &ieUog, nil, nil, ks, &e9npw)
+var sqAdF = f("NamespaceName", &ifAeb, nil, nil, ks, &eqAdF)
+var sMkn9 = f("ServiceName", &inNyI, nil, nil, ks, &eMkn9)
+var saIqH = f("HealthStatus", &iHff5, &mHff5, nil, ke, &eaIqH)
+var s2ouC = f("Attributes", &iOwgy, &mOwgy, nil, kM, &e2ouC)
+var sSSyJ = s(&iSSyJ, &mSSyJ, nil, kL, &eSSyJ)
+var s2ZKO = f("member", &isVv6, &msVv6, nil, kT, &e2ZKO)
+var sZfHk = s(&iZfHk, &mZfHk, nil, kT, &eZfHk)
+var sId9R = f("Description", &itFqn, nil, nil, ks, &eId9R)
+var sHtZO = s(&iHtZO, &mHtZO, nil, kT, &eHtZO)
+var sdqrj = f("HttpName", &iTi46, nil, nil, ks, &edqrj)
+var skKj0 = s(&ikKj0, &mkKj0, nil, kT, &ekKj0)
+var sTqdy = f("Id", &ieUog, nil, nil, ks, &eTqdy)
+var sArWe = f("CreatorRequestId", &ieUog, nil, nil, ks, &eArWe)
+var srvyd = f("Attributes", &iOwgy, &mOwgy, nil, kM, &ervyd)
+var sHD98 = f("CreatedByAccount", &iGvNC, nil, nil, ks, &eHD98)
+var sYMNv = s(&iYMNv, &mYMNv, nil, kM, &eYMNv)
+var sBnOc = f("key", &ieUog, nil, nil, ks, &eBnOc)
+var snh3D = f("value", &iHff5, &mHff5, nil, ke, &enh3D)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sNesq = s(&iNesq, &mNesq, nil, kL, &eNesq)
+var sqFzt = f("member", &ieUog, nil, &t4, ks, &eqFzt)
+var szKMF = s(&izKMF, &mzKMF, &t1, kT, &ezKMF)
+var sZsIY = f("Message", &iuPT3, nil, nil, ks, &eZsIY)
+var sg5IS = s(&ig5IS, &mg5IS, nil, kT, &eg5IS)
+var sRBf0 = f("Id", &ieUog, nil, nil, ks, &eRBf0)
+var s6wk7 = f("Attributes", &iOwgy, &mOwgy, nil, kM, &e6wk7)
+var sEnyI = f("CreatedByAccount", &iGvNC, nil, nil, ks, &eEnyI)
+var sBEqL = s(&iBEqL, &mBEqL, nil, kL, &eBEqL)
+var sR9cr = f("member", &ig5IS, &mg5IS, &t5, kT, &eR9cr)
+var sI8Cs = s(&iI8Cs, &mI8Cs, &t6, kT, &eI8Cs)
+var sG0f1 = f("Message", &iuPT3, nil, nil, ks, &eG0f1)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sg9ld = s(&ig9ld, &mg9ld, nil, kT, &eg9ld)
+var s0TGi = f("Id", &ieUog, nil, nil, ks, &e0TGi)
+var stHpL = f("Arn", &ic9eP, nil, nil, ks, &etHpL)
+var slxtb = f("ResourceOwner", &iGvNC, nil, nil, ks, &elxtb)
+var sWKgd = f("Name", &iTi46, nil, nil, ks, &eWKgd)
+var s7MFM = f("Type", &ieLs0, &meLs0, nil, ke, &e7MFM)
+var sdpwD = f("Description", &itFqn, nil, nil, ks, &edpwD)
+var s8TsW = f("ServiceCount", &iQ8r9, nil, nil, ki, &e8TsW)
+var sYJv7 = f("Properties", &iZwx8, &mZwx8, nil, kT, &eYJv7)
+var sCl5i = f("CreateDate", &inIVj, nil, nil, kt, &eCl5i)
+var sbgWy = f("CreatorRequestId", &ieUog, nil, nil, ks, &ebgWy)
+var s6fcc = s(&i6fcc, &m6fcc, &t6, kT, &e6fcc)
+var swqeW = f("Message", &iuPT3, nil, nil, ks, &ewqeW)
+var s3jLC = f("CreatorRequestId", &ieUog, nil, nil, ks, &e3jLC)
+var sEhb7 = f("NamespaceId", &ieUog, nil, nil, ks, &eEhb7)
+var sUKc8 = s(&iUKc8, &mUKc8, nil, kT, &eUKc8)
+var sad8g = f("Name", &i2zNN, &m2zNN, nil, ke, &ead8g)
+var s6Pmb = f("Values", &iCagl, &mCagl, nil, kL, &e6Pmb)
+var sILJp = f("Condition", &iC9aO, &mC9aO, nil, ke, &eILJp)
+var s2zNN = s(&i2zNN, &m2zNN, nil, ke, &e2zNN)
+var sTtpo = f("TYPE", &pUnit, nil, nil, kT, &eTtpo)
+var sQI3l = f("NAME", &pUnit, nil, nil, kT, &eQI3l)
+var sIJy1 = f("HTTP_NAME", &pUnit, nil, nil, kT, &eIJy1)
+var s4aTg = f("RESOURCE_OWNER", &pUnit, nil, nil, kT, &e4aTg)
+var s8FQo = s(&i8FQo, &m8FQo, nil, kL, &e8FQo)
+var sYZiO = f("member", &iUKc8, &mUKc8, &t3, kT, &eYZiO)
+var sTi46 = s(&iTi46, nil, nil, ks, &eTi46)
+var sfAeb = s(&ifAeb, nil, nil, ks, &efAeb)
+var st4BT = s(&it4BT, nil, nil, ks, &et4BT)
+var sNrP3 = s(&iNrP3, nil, nil, ks, &eNrP3)
+var sRxcn = s(&iRxcn, &mRxcn, &t1, kT, &eRxcn)
+var sQxDi = f("Message", &iuPT3, nil, nil, ks, &eQxDi)
+var sZwx8 = s(&iZwx8, &mZwx8, nil, kT, &eZwx8)
+var sgtu1 = f("DnsProperties", &iHVqH, &mHVqH, nil, kT, &egtu1)
+var sg6F6 = f("HttpProperties", &iHtZO, &mHtZO, nil, kT, &eg6F6)
+var sYYJO = s(&iYYJO, &mYYJO, nil, kL, &eYYJO)
+var s8fCb = f("member", &iMSC5, &mMSC5, nil, kT, &e8fCb)
+var sMSC5 = s(&iMSC5, &mMSC5, nil, kT, &eMSC5)
+var s44TK = f("Id", &ieUog, nil, nil, ks, &e44TK)
+var s4L7m = f("Arn", &ic9eP, nil, nil, ks, &e4L7m)
+var s9wwT = f("ResourceOwner", &iGvNC, nil, nil, ks, &e9wwT)
+var s8laG = f("Name", &iTi46, nil, nil, ks, &e8laG)
+var sXw7O = f("Type", &ieLs0, &meLs0, nil, ke, &eXw7O)
+var sbpMi = f("Description", &itFqn, nil, nil, ks, &ebpMi)
+var shJoa = f("ServiceCount", &iQ8r9, nil, nil, ki, &ehJoa)
+var s6sNj = f("Properties", &iZwx8, &mZwx8, nil, kT, &e6sNj)
+var sT14Q = f("CreateDate", &inIVj, nil, nil, kt, &eT14Q)
+var seLs0 = s(&ieLs0, &meLs0, nil, ke, &eeLs0)
+var spjfm = f("DNS_PUBLIC", &pUnit, nil, nil, kT, &epjfm)
+var s53ww = f("DNS_PRIVATE", &pUnit, nil, nil, kT, &e53ww)
+var sdH5D = f("HTTP", &pUnit, nil, nil, kT, &edH5D)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s9XJI = s(&i9XJI, &m9XJI, nil, kT, &e9XJI)
+var sOX3b = f("Id", &iPpGq, nil, nil, ks, &eOX3b)
+var sQKE6 = f("OwnerAccount", &iGvNC, nil, nil, ks, &eQKE6)
+var sGtjw = f("Type", &i4xjI, &m4xjI, nil, ke, &eGtjw)
+var s6si7 = f("Status", &igMwI, &mgMwI, nil, ke, &e6si7)
+var s09ce = f("ErrorMessage", &iJJJN, nil, nil, ks, &e09ce)
+var s36hn = f("ErrorCode", &i77U8, nil, nil, ks, &e36hn)
+var sfrDn = f("CreateDate", &inIVj, nil, nil, kt, &efrDn)
+var sD216 = f("UpdateDate", &inIVj, nil, nil, kt, &eD216)
+var sF67V = f("Targets", &iSEhk, &mSEhk, nil, kM, &eF67V)
+var sA1nO = s(&iA1nO, &mA1nO, nil, kT, &eA1nO)
+var sxbus = f("Name", &ib5rm, &mb5rm, nil, ke, &exbus)
+var s8jfW = f("Values", &iCagl, &mCagl, nil, kL, &e8jfW)
+var soZlT = f("Condition", &iC9aO, &mC9aO, nil, ke, &eoZlT)
+var sb5rm = s(&ib5rm, &mb5rm, nil, ke, &eb5rm)
+var s5Iim = f("NAMESPACE_ID", &pUnit, nil, nil, kT, &e5Iim)
+var sH5ji = f("SERVICE_ID", &pUnit, nil, nil, kT, &eH5ji)
+var soxBs = f("STATUS", &pUnit, nil, nil, kT, &eoxBs)
+var se5rZ = f("TYPE", &pUnit, nil, nil, kT, &ee5rZ)
+var sToob = f("UPDATE_DATE", &pUnit, nil, nil, kT, &eToob)
+var sUUG6 = s(&iUUG6, &mUUG6, nil, kL, &eUUG6)
+var sluaq = f("member", &iA1nO, &mA1nO, &t3, kT, &eluaq)
+var sPpGq = s(&iPpGq, nil, nil, ks, &ePpGq)
+var sUjwz = s(&iUjwz, &mUjwz, &t1, kT, &eUjwz)
+var snk9J = f("Message", &iuPT3, nil, nil, ks, &enk9J)
+var sgMwI = s(&igMwI, &mgMwI, nil, ke, &egMwI)
+var sxKQV = f("SUBMITTED", &pUnit, nil, nil, kT, &exKQV)
+var sDROp = f("PENDING", &pUnit, nil, nil, kT, &eDROp)
+var sO8p3 = f("SUCCESS", &pUnit, nil, nil, kT, &eO8p3)
+var sdemw = f("FAIL", &pUnit, nil, nil, kT, &edemw)
+var sGQoE = s(&iGQoE, &mGQoE, nil, kT, &eGQoE)
+var s88iz = f("Id", &iPpGq, nil, nil, ks, &e88iz)
+var swAPv = f("Status", &igMwI, &mgMwI, nil, ke, &ewAPv)
+var sXo4z = s(&iXo4z, &mXo4z, nil, kL, &eXo4z)
+var sIoNP = f("member", &iGQoE, &mGQoE, &t7, kT, &eIoNP)
+var sSEhk = s(&iSEhk, &mSEhk, nil, kM, &eSEhk)
+var sV8Nq = f("key", &ilzG7, &mlzG7, nil, ke, &eV8Nq)
+var s6pzo = f("value", &ieUog, nil, nil, ks, &e6pzo)
+var slzG7 = s(&ilzG7, &mlzG7, nil, ke, &elzG7)
+var sbKz4 = f("NAMESPACE", &pUnit, nil, nil, kT, &ebKz4)
+var suYxx = f("SERVICE", &pUnit, nil, nil, kT, &euYxx)
+var sYRn5 = f("INSTANCE", &pUnit, nil, nil, kT, &eYRn5)
+var s4xjI = s(&i4xjI, &m4xjI, nil, ke, &e4xjI)
+var sx1no = f("CREATE_NAMESPACE", &pUnit, nil, nil, kT, &ex1no)
+var sTmtj = f("DELETE_NAMESPACE", &pUnit, nil, nil, kT, &eTmtj)
+var sj42X = f("UPDATE_NAMESPACE", &pUnit, nil, nil, kT, &ej42X)
+var sWKPp = f("UPDATE_SERVICE", &pUnit, nil, nil, kT, &eWKPp)
+var smREi = f("REGISTER_INSTANCE", &pUnit, nil, nil, kT, &emREi)
+var s1rkC = f("DEREGISTER_INSTANCE", &pUnit, nil, nil, kT, &e1rkC)
+var saZG0 = s(&iaZG0, &maZG0, nil, kT, &eaZG0)
+var sQaD7 = f("Description", &itFqn, nil, nil, ks, &eQaD7)
+var sRHW7 = f("Properties", &iNR18, &mNR18, nil, kT, &eRHW7)
+var s4xTd = s(&i4xTd, &m4xTd, nil, kT, &e4xTd)
+var saFjk = f("DnsProperties", &iG4Ir, &mG4Ir, nil, kT, &eaFjk)
+var sNR18 = s(&iNR18, &mNR18, nil, kT, &eNR18)
+var sKTt5 = f("DnsProperties", &iO5R1, &mO5R1, nil, kT, &eKTt5)
+var sG4Ir = s(&iG4Ir, &mG4Ir, nil, kT, &eG4Ir)
+var sYFBC = f("SOA", &iMkMb, &mMkMb, nil, kT, &eYFBC)
+var sO5R1 = s(&iO5R1, &mO5R1, nil, kT, &eO5R1)
+var sXuZv = f("SOA", &ilJdL, &mlJdL, nil, kT, &eXuZv)
+var sZdMJ = s(&iZdMJ, &mZdMJ, nil, kT, &eZdMJ)
+var sIDLC = f("Description", &itFqn, nil, nil, ks, &eIDLC)
+var sJhKo = f("Properties", &i6sGD, &m6sGD, nil, kT, &eJhKo)
+var sJb5w = s(&iJb5w, &mJb5w, nil, kT, &eJb5w)
+var s1A5F = f("DnsProperties", &iiiJl, &miiJl, nil, kT, &e1A5F)
+var s6sGD = s(&i6sGD, &m6sGD, nil, kT, &e6sGD)
+var sX9ZU = f("DnsProperties", &iqovY, &mqovY, nil, kT, &eX9ZU)
+var siiJl = s(&iiiJl, &miiJl, nil, kT, &eiiJl)
+var sOka6 = f("SOA", &iMkMb, &mMkMb, nil, kT, &eOka6)
+var sqovY = s(&iqovY, &mqovY, nil, kT, &eqovY)
+var swrUw = f("SOA", &ilJdL, &mlJdL, nil, kT, &ewrUw)
+var sbFjd = s(&ibFjd, nil, nil, kl, &ebFjd)
+var sP30n = s(&iP30n, &mP30n, nil, ke, &eP30n)
+var s05jx = f("SRV", &pUnit, nil, nil, kT, &e05jx)
+var s6Ad4 = f("A", &pUnit, nil, nil, kT, &e6Ad4)
+var s67IP = f("AAAA", &pUnit, nil, nil, kT, &e67IP)
+var s1KD3 = f("CNAME", &pUnit, nil, nil, kT, &e1KD3)
+var s9hxM = s(&i9hxM, &m9hxM, &t8, kT, &e9hxM)
+var smaaA = f("Message", &iuPT3, nil, nil, ks, &emaaA)
+var sQ8r9 = s(&iQ8r9, nil, nil, ki, &eQ8r9)
+var stFqn = s(&itFqn, nil, nil, ks, &etFqn)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sxNEw = s(&ixNEw, &mxNEw, &t2, kT, &exNEw)
+var ssZG3 = f("Message", &iuPT3, nil, nil, ks, &esZG3)
+var sHpPG = s(&iHpPG, &mHpPG, &t6, kT, &eHpPG)
+var s1qHE = f("Message", &iuPT3, nil, nil, ks, &e1qHE)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sePV1 = s(&iePV1, nil, nil, ks, &eePV1)
+var s9bDr = s(&i9bDr, nil, nil, kl, &e9bDr)
+var sDR1d = s(&iDR1d, &mDR1d, nil, ke, &eDR1d)
+var s3XCe = f("MULTIVALUE", &pUnit, nil, nil, kT, &e3XCe)
+var skrN1 = f("WEIGHTED", &pUnit, nil, nil, kT, &ekrN1)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var sg9iE = f("Id", &ieUog, nil, nil, ks, &eg9iE)
+var sVEZT = f("Arn", &ic9eP, nil, nil, ks, &eVEZT)
+var sLda1 = f("ResourceOwner", &iGvNC, nil, nil, ks, &eLda1)
+var shoug = f("Name", &inNyI, nil, nil, ks, &ehoug)
+var s2RmM = f("NamespaceId", &ieUog, nil, nil, ks, &e2RmM)
+var suFJ2 = f("Description", &itFqn, nil, nil, ks, &euFJ2)
+var sxLZM = f("InstanceCount", &iQ8r9, nil, nil, ki, &exLZM)
+var ses9t = f("DnsConfig", &iadOK, &madOK, nil, kT, &ees9t)
+var sOyLb = f("Type", &iOddX, &mOddX, nil, ke, &eOyLb)
+var sdMdc = f("HealthCheckConfig", &iKsI5, &mKsI5, nil, kT, &edMdc)
+var soEQK = f("HealthCheckCustomConfig", &iK2mJ, &mK2mJ, nil, kT, &eoEQK)
+var s3jRs = f("CreateDate", &inIVj, nil, nil, kt, &e3jRs)
+var sMuE5 = f("CreatorRequestId", &ieUog, nil, nil, ks, &eMuE5)
+var svQbV = f("CreatedByAccount", &iGvNC, nil, nil, ks, &evQbV)
+var sEKNI = s(&iEKNI, &mEKNI, &t6, kT, &eEKNI)
+var sTxT6 = f("Message", &iuPT3, nil, nil, ks, &eTxT6)
+var scp2S = f("CreatorRequestId", &ieUog, nil, nil, ks, &ecp2S)
+var sZnuM = f("ServiceId", &ieUog, nil, nil, ks, &eZnuM)
+var sjkqz = f("ServiceArn", &ic9eP, nil, nil, ks, &ejkqz)
+var serMQ = s(&ierMQ, nil, nil, ks, &eerMQ)
+var sOS2i = s(&iOS2i, &mOS2i, nil, kL, &eOS2i)
+var sddxH = f("member", &ierMQ, nil, nil, ks, &eddxH)
+var sDx5A = s(&iDx5A, &mDx5A, nil, kT, &eDx5A)
+var s1QgG = f("ServiceArn", &ic9eP, nil, nil, ks, &e1QgG)
+var skeBY = f("ResourceOwner", &iGvNC, nil, nil, ks, &ekeBY)
+var sMF3o = f("Attributes", &ijIak, &mjIak, nil, kM, &eMF3o)
+var sdZy9 = s(&idZy9, &mdZy9, &t6, kT, &edZy9)
+var sluhM = f("Message", &iuPT3, nil, nil, ks, &eluhM)
+var sjIak = s(&ijIak, &mjIak, nil, kM, &ejIak)
+var sWo3X = f("key", &ierMQ, nil, nil, ks, &eWo3X)
+var s58tg = f("value", &isBDo, nil, nil, ks, &e58tg)
+var ssBDo = s(&isBDo, nil, nil, ks, &esBDo)
+var sC4pJ = s(&iC4pJ, &mC4pJ, nil, kT, &eC4pJ)
+var sueVD = f("Description", &itFqn, nil, nil, ks, &eueVD)
+var scR4K = f("DnsConfig", &iPQsE, &mPQsE, nil, kT, &ecR4K)
+var sLue6 = f("HealthCheckConfig", &iKsI5, &mKsI5, nil, kT, &eLue6)
+var sNgiZ = s(&iNgiZ, &mNgiZ, nil, kT, &eNgiZ)
+var sG8Wf = f("Name", &irfaW, &mrfaW, nil, ke, &eG8Wf)
+var sCjcq = f("Values", &iCagl, &mCagl, nil, kL, &eCjcq)
+var sdxbl = f("Condition", &iC9aO, &mC9aO, nil, ke, &edxbl)
+var srfaW = s(&irfaW, &mrfaW, nil, ke, &erfaW)
+var srzX8 = f("NAMESPACE_ID", &pUnit, nil, nil, kT, &erzX8)
+var s9mgz = f("RESOURCE_OWNER", &pUnit, nil, nil, kT, &e9mgz)
+var sWuur = s(&iWuur, &mWuur, nil, kL, &eWuur)
+var sVCft = f("member", &iNgiZ, &mNgiZ, &t3, kT, &eVCft)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var sXIn1 = s(&iXIn1, &mXIn1, &t1, kT, &eXIn1)
+var sDqQ6 = f("Message", &iuPT3, nil, nil, ks, &eDqQ6)
+var s1Q6I = s(&i1Q6I, &m1Q6I, nil, kL, &e1Q6I)
+var synmV = f("member", &i2flm, &m2flm, nil, kT, &eynmV)
+var s2flm = s(&i2flm, &m2flm, nil, kT, &e2flm)
+var sKZFf = f("Id", &ieUog, nil, nil, ks, &eKZFf)
+var s3DDa = f("Arn", &ic9eP, nil, nil, ks, &e3DDa)
+var s7YeV = f("ResourceOwner", &iGvNC, nil, nil, ks, &e7YeV)
+var sFNoc = f("Name", &inNyI, nil, nil, ks, &eFNoc)
+var svncN = f("Type", &iOddX, &mOddX, nil, ke, &evncN)
+var srlLA = f("Description", &itFqn, nil, nil, ks, &erlLA)
+var srlDN = f("InstanceCount", &iQ8r9, nil, nil, ki, &erlDN)
+var sTpt8 = f("DnsConfig", &iadOK, &madOK, nil, kT, &eTpt8)
+var sXVMv = f("HealthCheckConfig", &iKsI5, &mKsI5, nil, kT, &eXVMv)
+var sljfY = f("HealthCheckCustomConfig", &iK2mJ, &mK2mJ, nil, kT, &eljfY)
+var sskb4 = f("CreateDate", &inIVj, nil, nil, kt, &eskb4)
+var s70E1 = f("CreatedByAccount", &iGvNC, nil, nil, ks, &e70E1)
+var sOddX = s(&iOddX, &mOddX, nil, ke, &eOddX)
+var sxIXi = f("HTTP", &pUnit, nil, nil, kT, &exIXi)
+var sitpq = f("DNS_HTTP", &pUnit, nil, nil, kT, &eitpq)
+var sTv8Y = f("DNS", &pUnit, nil, nil, kT, &eTv8Y)
+var scCS3 = s(&icCS3, &mcCS3, nil, ke, &ecCS3)
+var snvBo = f("HTTP", &pUnit, nil, nil, kT, &envBo)
+var sMkMb = s(&iMkMb, &mMkMb, nil, kT, &eMkMb)
+var sjh8Z = f("TTL", &ibFjd, nil, nil, kl, &ejh8Z)
+var slJdL = s(&ilJdL, &mlJdL, nil, kT, &elJdL)
+var s8Gcu = f("TTL", &ibFjd, nil, nil, kl, &e8Gcu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sMPOC = s(&iMPOC, &mMPOC, &t6, kT, &eMPOC)
+var s6tpU = f("Message", &iuPT3, nil, nil, ks, &e6tpU)
+var s2GQJ = f("ResourceName", &i5dau, nil, nil, ks, &e2GQJ)
+var s6SHX = s(&i6SHX, &m6SHX, nil, kT, &e6SHX)
+var sbmrW = f("Name", &ifAeb, nil, nil, ks, &ebmrW)
+var sa0A5 = f("CreatorRequestId", &ieUog, nil, nil, ks, &ea0A5)
+var sfcp1 = f("Description", &itFqn, nil, nil, ks, &efcp1)
+var sEZOg = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEZOg)
+var sreJ6 = s(&ireJ6, &mreJ6, nil, kT, &ereJ6)
+var sLDmM = f("OperationId", &iPpGq, nil, nil, ks, &eLDmM)
+var srI2q = s(&irI2q, &mrI2q, nil, kT, &erI2q)
+var sjhQ7 = f("Name", &it4BT, nil, nil, ks, &ejhQ7)
+var saxzc = f("CreatorRequestId", &ieUog, nil, nil, ks, &eaxzc)
+var siGgk = f("Description", &itFqn, nil, nil, ks, &eiGgk)
+var sQgXW = f("Vpc", &ieUog, nil, nil, ks, &eQgXW)
+var sg3Af = f("Tags", &ivT8A, &mvT8A, nil, kL, &eg3Af)
+var sim6b = f("Properties", &i4xTd, &m4xTd, nil, kT, &eim6b)
+var sDN18 = s(&iDN18, &mDN18, nil, kT, &eDN18)
+var sPs3T = f("OperationId", &iPpGq, nil, nil, ks, &ePs3T)
+var sC9lr = s(&iC9lr, &mC9lr, nil, kT, &eC9lr)
+var sDPVF = f("Name", &iNrP3, nil, nil, ks, &eDPVF)
+var sFd3a = f("CreatorRequestId", &ieUog, nil, nil, ks, &eFd3a)
+var spAon = f("Description", &itFqn, nil, nil, ks, &epAon)
+var sSAsl = f("Tags", &ivT8A, &mvT8A, nil, kL, &eSAsl)
+var sDnty = f("Properties", &iJb5w, &mJb5w, nil, kT, &eDnty)
+var s7KcG = s(&i7KcG, &m7KcG, nil, kT, &e7KcG)
+var sMP7A = f("OperationId", &iPpGq, nil, nil, ks, &eMP7A)
+var s9JLo = s(&i9JLo, &m9JLo, nil, kT, &e9JLo)
+var sLsCR = f("Name", &inNyI, nil, nil, ks, &eLsCR)
+var sONxx = f("NamespaceId", &ic9eP, nil, nil, ks, &eONxx)
+var sdyuc = f("CreatorRequestId", &ieUog, nil, nil, ks, &edyuc)
+var scNvc = f("Description", &itFqn, nil, nil, ks, &ecNvc)
+var sFcLd = f("DnsConfig", &iadOK, &madOK, nil, kT, &eFcLd)
+var sjLAj = f("HealthCheckConfig", &iKsI5, &mKsI5, nil, kT, &ejLAj)
+var sq8VM = f("HealthCheckCustomConfig", &iK2mJ, &mK2mJ, nil, kT, &eq8VM)
+var shR2m = f("Tags", &ivT8A, &mvT8A, nil, kL, &ehR2m)
+var sGey7 = f("Type", &icCS3, &mcCS3, nil, ke, &eGey7)
+var syRc0 = s(&iyRc0, &myRc0, nil, kT, &eyRc0)
+var stETZ = f("Service", &iiqQT, &miqQT, nil, kT, &etETZ)
+var sv23w = s(&iv23w, &mv23w, nil, kT, &ev23w)
+var shAjq = f("Id", &ic9eP, nil, nil, ks, &ehAjq)
+var sYfeY = s(&iYfeY, &mYfeY, nil, kT, &eYfeY)
+var suW6b = f("OperationId", &iPpGq, nil, nil, ks, &euW6b)
+var sIDHm = s(&iIDHm, &mIDHm, nil, kT, &eIDHm)
+var sZ3vr = f("ServiceId", &ic9eP, nil, nil, ks, &eZ3vr)
+var sKIOz = f("Attributes", &iOS2i, &mOS2i, nil, kL, &eKIOz)
+var ss6MM = s(&is6MM, nil, nil, kT, &es6MM)
+var sI9Ux = s(&iI9Ux, &mI9Ux, nil, kT, &eI9Ux)
+var s5ftz = f("Id", &ic9eP, nil, nil, ks, &e5ftz)
+var sFIv1 = s(&iFIv1, nil, nil, kT, &eFIv1)
+var seEad = s(&ieEad, &meEad, nil, kT, &eeEad)
+var s2v9K = f("ServiceId", &ic9eP, nil, nil, ks, &e2v9K)
+var sGfcb = f("InstanceId", &ieUog, nil, nil, ks, &eGfcb)
+var swcp5 = s(&iwcp5, &mwcp5, nil, kT, &ewcp5)
+var s9973 = f("OperationId", &iPpGq, nil, nil, ks, &e9973)
+var srD4T = s(&irD4T, &mrD4T, nil, kT, &erD4T)
+var soKHV = f("NamespaceName", &iTi46, nil, nil, ks, &eoKHV)
+var sbsD8 = f("ServiceName", &inNyI, nil, nil, ks, &ebsD8)
+var svDFL = f("MaxResults", &iLGs7, nil, nil, ki, &evDFL)
+var sgm0O = f("QueryParameters", &iOwgy, &mOwgy, nil, kM, &egm0O)
+var sVWxN = f("OptionalParameters", &iOwgy, &mOwgy, nil, kM, &eVWxN)
+var sppEV = f("HealthStatus", &iKcuL, &mKcuL, nil, ke, &eppEV)
+var sAqiT = f("OwnerAccount", &iGvNC, nil, nil, ks, &eAqiT)
+var sbzUd = s(&ibzUd, &mbzUd, nil, kT, &ebzUd)
+var sQTRA = f("Instances", &iSSyJ, &mSSyJ, nil, kL, &eQTRA)
+var sgT87 = f("InstancesRevision", &i9bDr, nil, nil, kl, &egT87)
+var sjtyj = s(&ijtyj, &mjtyj, nil, kT, &ejtyj)
+var szlQN = f("NamespaceName", &iTi46, nil, nil, ks, &ezlQN)
+var ssus0 = f("ServiceName", &inNyI, nil, nil, ks, &esus0)
+var s8RDB = f("OwnerAccount", &iGvNC, nil, nil, ks, &e8RDB)
+var s6VoQ = s(&i6VoQ, &m6VoQ, nil, kT, &e6VoQ)
+var sESKF = f("InstancesRevision", &i9bDr, nil, nil, kl, &eESKF)
+var sYRUT = s(&iYRUT, &mYRUT, nil, kT, &eYRUT)
+var sc86R = f("ServiceId", &ic9eP, nil, nil, ks, &ec86R)
+var sLF3d = f("InstanceId", &ieUog, nil, nil, ks, &eLF3d)
+var srIjQ = s(&irIjQ, &mrIjQ, nil, kT, &erIjQ)
+var sXMYw = f("ResourceOwner", &iGvNC, nil, nil, ks, &eXMYw)
+var s18HE = f("Instance", &ikKj0, &mkKj0, nil, kT, &e18HE)
+var s7Rkh = s(&i7Rkh, &m7Rkh, nil, kT, &e7Rkh)
+var sswhp = f("ServiceId", &ic9eP, nil, nil, ks, &eswhp)
+var sPdnF = f("Instances", &iNesq, &mNesq, nil, kL, &ePdnF)
+var s1S8G = f("MaxResults", &iXYwW, nil, nil, ki, &e1S8G)
+var srcgW = f("NextToken", &iEW8R, nil, nil, ks, &ercgW)
+var s2O2S = s(&i2O2S, &m2O2S, nil, kT, &e2O2S)
+var s2dQt = f("Status", &iYMNv, &mYMNv, nil, kM, &e2dQt)
+var sVhBQ = f("NextToken", &iEW8R, nil, nil, ks, &eVhBQ)
+var sjI53 = s(&ijI53, &mjI53, nil, kT, &ejI53)
+var sUciT = f("Id", &ic9eP, nil, nil, ks, &eUciT)
+var s7gNO = s(&i7gNO, &m7gNO, nil, kT, &e7gNO)
+var svfnM = f("Namespace", &ig9ld, &mg9ld, nil, kT, &evfnM)
+var sTvSC = s(&iTvSC, &mTvSC, nil, kT, &eTvSC)
+var sMLU9 = f("OperationId", &iPpGq, nil, nil, ks, &eMLU9)
+var sv9DX = f("OwnerAccount", &iGvNC, nil, nil, ks, &ev9DX)
+var sfPqd = s(&ifPqd, &mfPqd, nil, kT, &efPqd)
+var sxAJ4 = f("Operation", &i9XJI, &m9XJI, nil, kT, &exAJ4)
+var sOOKW = s(&iOOKW, &mOOKW, nil, kT, &eOOKW)
+var sBdhV = f("ServiceId", &ic9eP, nil, nil, ks, &eBdhV)
+var sfYuI = s(&ifYuI, &mfYuI, nil, kT, &efYuI)
+var s0NMF = f("ServiceAttributes", &iDx5A, &mDx5A, nil, kT, &e0NMF)
+var sKA7s = s(&iKA7s, &mKA7s, nil, kT, &eKA7s)
+var sGFsn = f("Id", &ic9eP, nil, nil, ks, &eGFsn)
+var sYn7W = s(&iYn7W, &mYn7W, nil, kT, &eYn7W)
+var sjE1h = f("Service", &iiqQT, &miqQT, nil, kT, &ejE1h)
+var szVpO = s(&izVpO, &mzVpO, nil, kT, &ezVpO)
+var sBLNS = f("ServiceId", &ic9eP, nil, nil, ks, &eBLNS)
+var saoZr = f("NextToken", &iEW8R, nil, nil, ks, &eaoZr)
+var sYJyJ = f("MaxResults", &iXYwW, nil, nil, ki, &eYJyJ)
+var skKmj = s(&ikKmj, &mkKmj, nil, kT, &ekKmj)
+var sbgO6 = f("ResourceOwner", &iGvNC, nil, nil, ks, &ebgO6)
+var sE81s = f("Instances", &iBEqL, &mBEqL, nil, kL, &eE81s)
+var sq3ph = f("NextToken", &iEW8R, nil, nil, ks, &eq3ph)
+var sLvMl = s(&iLvMl, &mLvMl, nil, kT, &eLvMl)
+var sq4TK = f("NextToken", &iEW8R, nil, nil, ks, &eq4TK)
+var safRB = f("MaxResults", &iXYwW, nil, nil, ki, &eafRB)
+var sGxv2 = f("Filters", &i8FQo, &m8FQo, nil, kL, &eGxv2)
+var sQ5Md = s(&iQ5Md, &mQ5Md, nil, kT, &eQ5Md)
+var spjdI = f("Namespaces", &iYYJO, &mYYJO, nil, kL, &epjdI)
+var sEdsh = f("NextToken", &iEW8R, nil, nil, ks, &eEdsh)
+var sv7l7 = s(&iv7l7, &mv7l7, nil, kT, &ev7l7)
+var sk71n = f("NextToken", &iEW8R, nil, nil, ks, &ek71n)
+var szIqF = f("MaxResults", &iXYwW, nil, nil, ki, &ezIqF)
+var slRxf = f("Filters", &iUUG6, &mUUG6, nil, kL, &elRxf)
+var s0ZbZ = s(&i0ZbZ, &m0ZbZ, nil, kT, &e0ZbZ)
+var s0rz7 = f("Operations", &iXo4z, &mXo4z, nil, kL, &e0rz7)
+var sgabN = f("NextToken", &iEW8R, nil, nil, ks, &egabN)
+var s6Jrf = s(&i6Jrf, &m6Jrf, nil, kT, &e6Jrf)
+var sgfaI = f("NextToken", &iEW8R, nil, nil, ks, &egfaI)
+var sTaD5 = f("MaxResults", &iXYwW, nil, nil, ki, &eTaD5)
+var s5f1S = f("Filters", &iWuur, &mWuur, nil, kL, &e5f1S)
+var shHbt = s(&ihHbt, &mhHbt, nil, kT, &ehHbt)
+var sOHua = f("Services", &i1Q6I, &m1Q6I, nil, kL, &eOHua)
+var sFC8d = f("NextToken", &iEW8R, nil, nil, ks, &eFC8d)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s0tWV = s(&i0tWV, &m0tWV, nil, kT, &e0tWV)
+var sLMMg = f("ServiceId", &ic9eP, nil, nil, ks, &eLMMg)
+var sfCj7 = f("InstanceId", &iIBhK, nil, nil, ks, &efCj7)
+var sFFtF = f("CreatorRequestId", &ieUog, nil, nil, ks, &eFFtF)
+var s7r83 = f("Attributes", &iOwgy, &mOwgy, nil, kM, &e7r83)
+var sj2AP = s(&ij2AP, &mj2AP, nil, kT, &ej2AP)
+var sVELf = f("OperationId", &iPpGq, nil, nil, ks, &eVELf)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var szyus = s(&izyus, &mzyus, nil, kT, &ezyus)
+var shId0 = f("Id", &ic9eP, nil, nil, ks, &ehId0)
+var sPjVM = f("UpdaterRequestId", &ieUog, nil, nil, ks, &ePjVM)
+var sIcSU = f("Namespace", &iZfHk, &mZfHk, nil, kT, &eIcSU)
+var s3ise = s(&i3ise, &m3ise, nil, kT, &e3ise)
+var sby1s = f("OperationId", &iPpGq, nil, nil, ks, &eby1s)
+var sdeOs = s(&ideOs, &mdeOs, nil, kT, &edeOs)
+var sENmb = f("ServiceId", &ic9eP, nil, nil, ks, &eENmb)
+var sY0bb = f("InstanceId", &ieUog, nil, nil, ks, &eY0bb)
+var sdRA2 = f("Status", &i2kaF, &m2kaF, nil, ke, &edRA2)
+var sBVli = s(&iBVli, &mBVli, nil, kT, &eBVli)
+var ssuo4 = f("Id", &ic9eP, nil, nil, ks, &esuo4)
+var sqsX3 = f("UpdaterRequestId", &ieUog, nil, nil, ks, &eqsX3)
+var scFcD = f("Namespace", &iaZG0, &maZG0, nil, kT, &ecFcD)
+var sugQW = s(&iugQW, &mugQW, nil, kT, &eugQW)
+var szTT8 = f("OperationId", &iPpGq, nil, nil, ks, &ezTT8)
+var s2zCg = s(&i2zCg, &m2zCg, nil, kT, &e2zCg)
+var swi3u = f("Id", &ic9eP, nil, nil, ks, &ewi3u)
+var sVNgs = f("UpdaterRequestId", &ieUog, nil, nil, ks, &eVNgs)
+var sldmV = f("Namespace", &iZdMJ, &mZdMJ, nil, kT, &eldmV)
+var szgC0 = s(&izgC0, &mzgC0, nil, kT, &ezgC0)
+var slOPC = f("OperationId", &iPpGq, nil, nil, ks, &elOPC)
+var s9aMc = s(&i9aMc, &m9aMc, nil, kT, &e9aMc)
+var sR30w = f("ServiceId", &ic9eP, nil, nil, ks, &eR30w)
+var s5qXp = f("Attributes", &ijIak, &mjIak, nil, kM, &e5qXp)
+var sbAD8 = s(&ibAD8, nil, nil, kT, &ebAD8)
+var sk6CU = s(&ik6CU, &mk6CU, nil, kT, &ek6CU)
+var sOb4O = f("Id", &ic9eP, nil, nil, ks, &eOb4O)
+var sk9b8 = f("Service", &iC4pJ, &mC4pJ, nil, kT, &ek9b8)
+var sxEyB = s(&ixEyB, &mxEyB, nil, kT, &exEyB)
+var sXAXr = f("OperationId", &iPpGq, nil, nil, ks, &eXAXr)
+
+var CreateHttpNamespace = &sEbBL
+
+var CreatePrivateDnsNamespace = &sHpdt
+
+var CreatePublicDnsNamespace = &s45WE
+
+var CreateService = &sEohG
+
+var DeleteNamespace = &sfivo
+
+var DeleteService = &sSKyh
+
+var DeleteServiceAttributes = &sp90V
+
+var DeregisterInstance = &sKPG2
+
+var DiscoverInstances = &sAQYR
+
+var DiscoverInstancesRevision = &sFSfO
+
+var GetInstance = &slNkd
+
+var GetInstancesHealthStatus = &ssINj
+
+var GetNamespace = &s3raf
+
+var GetOperation = &sfget
+
+var GetService = &sD06E
+
+var GetServiceAttributes = &sGm1R
+
+var ListInstances = &sqE7M
+
+var ListNamespaces = &sVrNg
+
+var ListOperations = &sPUGN
+
+var ListServices = &sJ36r
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterInstance = &sD2w3
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateHttpNamespace = &s9nzT
+
+var UpdateInstanceCustomHealthStatus = &s30Dv
+
+var UpdatePrivateDnsNamespace = &s3paJ
+
+var UpdatePublicDnsNamespace = &sILLr
+
+var UpdateService = &s0nzp
+
+var UpdateServiceAttributes = &sbB1d
+
+var _Route53AutoNaming_v20170314 = &s7GyS
+
+var _AmazonResourceName = &s5dau
+
+var _Arn = &sc9eP
+
+var _Attributes = &sOwgy
+var _Attributes_key = &s33l8
+var _Attributes_value = &sIOXc
+
+var _AttrKey = &sQFj1
+
+var _AttrValue = &s4DUo
+
+var _AWSAccountId = &sGvNC
+
+var _Code = &s77U8
+
+var CustomHealthNotFound = &siHyy
+var CustomHealthNotFound_Message = &sCNoo
+
+var CustomHealthStatus = &s2kaF
+var CustomHealthStatus_HEALTHY = &sVvg2
+var CustomHealthStatus_UNHEALTHY = &ssymr
+
+var _DiscoverMaxResults = &sLGs7
+
+var DnsConfig = &sadOK
+var DnsConfig_NamespaceId = &sU7ub
+var DnsConfig_RoutingPolicy = &sVg4x
+var DnsConfig_DnsRecords = &shFR4
+
+var DnsConfigChange = &sPQsE
+var DnsConfigChange_DnsRecords = &sTKvD
+
+var DnsProperties = &sHVqH
+var DnsProperties_HostedZoneId = &sBJMw
+var DnsProperties_SOA = &sfPvS
+
+var DnsRecord = &saBsO
+var DnsRecord_Type = &sEDMw
+var DnsRecord_TTL = &sYeyb
+
+var _DnsRecordList = &s34NB
+var _DnsRecordList_member = &sUGtb
+
+var DuplicateRequest = &s5Fwl
+var DuplicateRequest_Message = &shpa8
+var DuplicateRequest_DuplicateOperationId = &suefM
+
+var _ErrorMessage = &suPT3
+
+var _FailureThreshold = &s11yK
+
+var FilterCondition = &sC9aO
+var FilterCondition_EQ = &s0cep
+var FilterCondition_IN = &sOTO9
+var FilterCondition_BETWEEN = &srLlM
+var FilterCondition_BEGINS_WITH = &sfgv8
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var HealthCheckConfig = &sKsI5
+var HealthCheckConfig_Type = &sQfUD
+var HealthCheckConfig_ResourcePath = &s15gb
+var HealthCheckConfig_FailureThreshold = &sFfo0
+
+var HealthCheckCustomConfig = &sK2mJ
+var HealthCheckCustomConfig_FailureThreshold = &sUTRc
+
+var HealthCheckType = &s3K3h
+var HealthCheckType_HTTP = &seTlz
+var HealthCheckType_HTTPS = &s9Ry8
+var HealthCheckType_TCP = &stmf8
+
+var HealthStatus = &sHff5
+var HealthStatus_HEALTHY = &sFpdO
+var HealthStatus_UNHEALTHY = &srSCH
+var HealthStatus_UNKNOWN = &szffJ
+
+var HealthStatusFilter = &sKcuL
+var HealthStatusFilter_HEALTHY = &sFVLz
+var HealthStatusFilter_UNHEALTHY = &so4V6
+var HealthStatusFilter_ALL = &sqzqg
+var HealthStatusFilter_HEALTHY_OR_ELSE_ALL = &sN3VT
+
+var HttpInstanceSummary = &ssVv6
+var HttpInstanceSummary_InstanceId = &s9npw
+var HttpInstanceSummary_NamespaceName = &sqAdF
+var HttpInstanceSummary_ServiceName = &sMkn9
+var HttpInstanceSummary_HealthStatus = &saIqH
+var HttpInstanceSummary_Attributes = &s2ouC
+
+var _HttpInstanceSummaryList = &sSSyJ
+var _HttpInstanceSummaryList_member = &s2ZKO
+
+var HttpNamespaceChange = &sZfHk
+var HttpNamespaceChange_Description = &sId9R
+
+var HttpProperties = &sHtZO
+var HttpProperties_HttpName = &sdqrj
+
+var Instance = &skKj0
+var Instance_Id = &sTqdy
+var Instance_CreatorRequestId = &sArWe
+var Instance_Attributes = &srvyd
+var Instance_CreatedByAccount = &sHD98
+
+var _InstanceHealthStatusMap = &sYMNv
+var _InstanceHealthStatusMap_key = &sBnOc
+var _InstanceHealthStatusMap_value = &snh3D
+
+var _InstanceId = &sIBhK
+
+var _InstanceIdList = &sNesq
+var _InstanceIdList_member = &sqFzt
+
+var InstanceNotFound = &szKMF
+var InstanceNotFound_Message = &sZsIY
+
+var InstanceSummary = &sg5IS
+var InstanceSummary_Id = &sRBf0
+var InstanceSummary_Attributes = &s6wk7
+var InstanceSummary_CreatedByAccount = &sEnyI
+
+var _InstanceSummaryList = &sBEqL
+var _InstanceSummaryList_member = &sR9cr
+
+var InvalidInput = &sI8Cs
+var InvalidInput_Message = &sG0f1
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var Namespace = &sg9ld
+var Namespace_Id = &s0TGi
+var Namespace_Arn = &stHpL
+var Namespace_ResourceOwner = &slxtb
+var Namespace_Name = &sWKgd
+var Namespace_Type = &s7MFM
+var Namespace_Description = &sdpwD
+var Namespace_ServiceCount = &s8TsW
+var Namespace_Properties = &sYJv7
+var Namespace_CreateDate = &sCl5i
+var Namespace_CreatorRequestId = &sbgWy
+
+var NamespaceAlreadyExists = &s6fcc
+var NamespaceAlreadyExists_Message = &swqeW
+var NamespaceAlreadyExists_CreatorRequestId = &s3jLC
+var NamespaceAlreadyExists_NamespaceId = &sEhb7
+
+var NamespaceFilter = &sUKc8
+var NamespaceFilter_Name = &sad8g
+var NamespaceFilter_Values = &s6Pmb
+var NamespaceFilter_Condition = &sILJp
+
+var NamespaceFilterName = &s2zNN
+var NamespaceFilterName_TYPE = &sTtpo
+var NamespaceFilterName_NAME = &sQI3l
+var NamespaceFilterName_HTTP_NAME = &sIJy1
+var NamespaceFilterName_RESOURCE_OWNER = &s4aTg
+
+var _NamespaceFilters = &s8FQo
+var _NamespaceFilters_member = &sYZiO
+
+var _NamespaceName = &sTi46
+
+var _NamespaceNameHttp = &sfAeb
+
+var _NamespaceNamePrivate = &st4BT
+
+var _NamespaceNamePublic = &sNrP3
+
+var NamespaceNotFound = &sRxcn
+var NamespaceNotFound_Message = &sQxDi
+
+var NamespaceProperties = &sZwx8
+var NamespaceProperties_DnsProperties = &sgtu1
+var NamespaceProperties_HttpProperties = &sg6F6
+
+var _NamespaceSummariesList = &sYYJO
+var _NamespaceSummariesList_member = &s8fCb
+
+var NamespaceSummary = &sMSC5
+var NamespaceSummary_Id = &s44TK
+var NamespaceSummary_Arn = &s4L7m
+var NamespaceSummary_ResourceOwner = &s9wwT
+var NamespaceSummary_Name = &s8laG
+var NamespaceSummary_Type = &sXw7O
+var NamespaceSummary_Description = &sbpMi
+var NamespaceSummary_ServiceCount = &shJoa
+var NamespaceSummary_Properties = &s6sNj
+var NamespaceSummary_CreateDate = &sT14Q
+
+var NamespaceType = &seLs0
+var NamespaceType_DNS_PUBLIC = &spjfm
+var NamespaceType_DNS_PRIVATE = &s53ww
+var NamespaceType_HTTP = &sdH5D
+
+var _NextToken = &sEW8R
+
+var Operation = &s9XJI
+var Operation_Id = &sOX3b
+var Operation_OwnerAccount = &sQKE6
+var Operation_Type = &sGtjw
+var Operation_Status = &s6si7
+var Operation_ErrorMessage = &s09ce
+var Operation_ErrorCode = &s36hn
+var Operation_CreateDate = &sfrDn
+var Operation_UpdateDate = &sD216
+var Operation_Targets = &sF67V
+
+var OperationFilter = &sA1nO
+var OperationFilter_Name = &sxbus
+var OperationFilter_Values = &s8jfW
+var OperationFilter_Condition = &soZlT
+
+var OperationFilterName = &sb5rm
+var OperationFilterName_NAMESPACE_ID = &s5Iim
+var OperationFilterName_SERVICE_ID = &sH5ji
+var OperationFilterName_STATUS = &soxBs
+var OperationFilterName_TYPE = &se5rZ
+var OperationFilterName_UPDATE_DATE = &sToob
+
+var _OperationFilters = &sUUG6
+var _OperationFilters_member = &sluaq
+
+var _OperationId = &sPpGq
+
+var OperationNotFound = &sUjwz
+var OperationNotFound_Message = &snk9J
+
+var OperationStatus = &sgMwI
+var OperationStatus_SUBMITTED = &sxKQV
+var OperationStatus_PENDING = &sDROp
+var OperationStatus_SUCCESS = &sO8p3
+var OperationStatus_FAIL = &sdemw
+
+var OperationSummary = &sGQoE
+var OperationSummary_Id = &s88iz
+var OperationSummary_Status = &swAPv
+
+var _OperationSummaryList = &sXo4z
+var _OperationSummaryList_member = &sIoNP
+
+var _OperationTargetsMap = &sSEhk
+var _OperationTargetsMap_key = &sV8Nq
+var _OperationTargetsMap_value = &s6pzo
+
+var OperationTargetType = &slzG7
+var OperationTargetType_NAMESPACE = &sbKz4
+var OperationTargetType_SERVICE = &suYxx
+var OperationTargetType_INSTANCE = &sYRn5
+
+var OperationType = &s4xjI
+var OperationType_CREATE_NAMESPACE = &sx1no
+var OperationType_DELETE_NAMESPACE = &sTmtj
+var OperationType_UPDATE_NAMESPACE = &sj42X
+var OperationType_UPDATE_SERVICE = &sWKPp
+var OperationType_REGISTER_INSTANCE = &smREi
+var OperationType_DEREGISTER_INSTANCE = &s1rkC
+
+var PrivateDnsNamespaceChange = &saZG0
+var PrivateDnsNamespaceChange_Description = &sQaD7
+var PrivateDnsNamespaceChange_Properties = &sRHW7
+
+var PrivateDnsNamespaceProperties = &s4xTd
+var PrivateDnsNamespaceProperties_DnsProperties = &saFjk
+
+var PrivateDnsNamespacePropertiesChange = &sNR18
+var PrivateDnsNamespacePropertiesChange_DnsProperties = &sKTt5
+
+var PrivateDnsPropertiesMutable = &sG4Ir
+var PrivateDnsPropertiesMutable_SOA = &sYFBC
+
+var PrivateDnsPropertiesMutableChange = &sO5R1
+var PrivateDnsPropertiesMutableChange_SOA = &sXuZv
+
+var PublicDnsNamespaceChange = &sZdMJ
+var PublicDnsNamespaceChange_Description = &sIDLC
+var PublicDnsNamespaceChange_Properties = &sJhKo
+
+var PublicDnsNamespaceProperties = &sJb5w
+var PublicDnsNamespaceProperties_DnsProperties = &s1A5F
+
+var PublicDnsNamespacePropertiesChange = &s6sGD
+var PublicDnsNamespacePropertiesChange_DnsProperties = &sX9ZU
+
+var PublicDnsPropertiesMutable = &siiJl
+var PublicDnsPropertiesMutable_SOA = &sOka6
+
+var PublicDnsPropertiesMutableChange = &sqovY
+var PublicDnsPropertiesMutableChange_SOA = &swrUw
+
+var _RecordTTL = &sbFjd
+
+var RecordType = &sP30n
+var RecordType_SRV = &s05jx
+var RecordType_A = &s6Ad4
+var RecordType_AAAA = &s67IP
+var RecordType_CNAME = &s1KD3
+
+var RequestLimitExceeded = &s9hxM
+var RequestLimitExceeded_Message = &smaaA
+
+var _ResourceCount = &sQ8r9
+
+var _ResourceDescription = &stFqn
+
+var _ResourceId = &seUog
+
+var ResourceInUse = &sxNEw
+var ResourceInUse_Message = &ssZG3
+
+var ResourceLimitExceeded = &sHpPG
+var ResourceLimitExceeded_Message = &s1qHE
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourcePath = &sePV1
+
+var _Revision = &s9bDr
+
+var RoutingPolicy = &sDR1d
+var RoutingPolicy_MULTIVALUE = &s3XCe
+var RoutingPolicy_WEIGHTED = &skrN1
+
+var Service = &siqQT
+var Service_Id = &sg9iE
+var Service_Arn = &sVEZT
+var Service_ResourceOwner = &sLda1
+var Service_Name = &shoug
+var Service_NamespaceId = &s2RmM
+var Service_Description = &suFJ2
+var Service_InstanceCount = &sxLZM
+var Service_DnsConfig = &ses9t
+var Service_Type = &sOyLb
+var Service_HealthCheckConfig = &sdMdc
+var Service_HealthCheckCustomConfig = &soEQK
+var Service_CreateDate = &s3jRs
+var Service_CreatorRequestId = &sMuE5
+var Service_CreatedByAccount = &svQbV
+
+var ServiceAlreadyExists = &sEKNI
+var ServiceAlreadyExists_Message = &sTxT6
+var ServiceAlreadyExists_CreatorRequestId = &scp2S
+var ServiceAlreadyExists_ServiceId = &sZnuM
+var ServiceAlreadyExists_ServiceArn = &sjkqz
+
+var _ServiceAttributeKey = &serMQ
+
+var _ServiceAttributeKeyList = &sOS2i
+var _ServiceAttributeKeyList_member = &sddxH
+
+var ServiceAttributes = &sDx5A
+var ServiceAttributes_ServiceArn = &s1QgG
+var ServiceAttributes_ResourceOwner = &skeBY
+var ServiceAttributes_Attributes = &sMF3o
+
+var ServiceAttributesLimitExceededException = &sdZy9
+var ServiceAttributesLimitExceededException_Message = &sluhM
+
+var _ServiceAttributesMap = &sjIak
+var _ServiceAttributesMap_key = &sWo3X
+var _ServiceAttributesMap_value = &s58tg
+
+var _ServiceAttributeValue = &ssBDo
+
+var ServiceChange = &sC4pJ
+var ServiceChange_Description = &sueVD
+var ServiceChange_DnsConfig = &scR4K
+var ServiceChange_HealthCheckConfig = &sLue6
+
+var ServiceFilter = &sNgiZ
+var ServiceFilter_Name = &sG8Wf
+var ServiceFilter_Values = &sCjcq
+var ServiceFilter_Condition = &sdxbl
+
+var ServiceFilterName = &srfaW
+var ServiceFilterName_NAMESPACE_ID = &srzX8
+var ServiceFilterName_RESOURCE_OWNER = &s9mgz
+
+var _ServiceFilters = &sWuur
+var _ServiceFilters_member = &sVCft
+
+var _ServiceName = &snNyI
+
+var ServiceNotFound = &sXIn1
+var ServiceNotFound_Message = &sDqQ6
+
+var _ServiceSummariesList = &s1Q6I
+var _ServiceSummariesList_member = &synmV
+
+var ServiceSummary = &s2flm
+var ServiceSummary_Id = &sKZFf
+var ServiceSummary_Arn = &s3DDa
+var ServiceSummary_ResourceOwner = &s7YeV
+var ServiceSummary_Name = &sFNoc
+var ServiceSummary_Type = &svncN
+var ServiceSummary_Description = &srlLA
+var ServiceSummary_InstanceCount = &srlDN
+var ServiceSummary_DnsConfig = &sTpt8
+var ServiceSummary_HealthCheckConfig = &sXVMv
+var ServiceSummary_HealthCheckCustomConfig = &sljfY
+var ServiceSummary_CreateDate = &sskb4
+var ServiceSummary_CreatedByAccount = &s70E1
+
+var ServiceType = &sOddX
+var ServiceType_HTTP = &sxIXi
+var ServiceType_DNS_HTTP = &sitpq
+var ServiceType_DNS = &sTv8Y
+
+var ServiceTypeOption = &scCS3
+var ServiceTypeOption_HTTP = &snvBo
+
+var SOA = &sMkMb
+var SOA_TTL = &sjh8Z
+
+var SOAChange = &slJdL
+var SOAChange_TTL = &s8Gcu
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+var TooManyTagsException_ResourceName = &s2GQJ
+
+var CreateHttpNamespaceRequest = &s6SHX
+var CreateHttpNamespaceRequest_Name = &sbmrW
+var CreateHttpNamespaceRequest_CreatorRequestId = &sa0A5
+var CreateHttpNamespaceRequest_Description = &sfcp1
+var CreateHttpNamespaceRequest_Tags = &sEZOg
+
+var CreateHttpNamespaceResponse = &sreJ6
+var CreateHttpNamespaceResponse_OperationId = &sLDmM
+
+var CreatePrivateDnsNamespaceRequest = &srI2q
+var CreatePrivateDnsNamespaceRequest_Name = &sjhQ7
+var CreatePrivateDnsNamespaceRequest_CreatorRequestId = &saxzc
+var CreatePrivateDnsNamespaceRequest_Description = &siGgk
+var CreatePrivateDnsNamespaceRequest_Vpc = &sQgXW
+var CreatePrivateDnsNamespaceRequest_Tags = &sg3Af
+var CreatePrivateDnsNamespaceRequest_Properties = &sim6b
+
+var CreatePrivateDnsNamespaceResponse = &sDN18
+var CreatePrivateDnsNamespaceResponse_OperationId = &sPs3T
+
+var CreatePublicDnsNamespaceRequest = &sC9lr
+var CreatePublicDnsNamespaceRequest_Name = &sDPVF
+var CreatePublicDnsNamespaceRequest_CreatorRequestId = &sFd3a
+var CreatePublicDnsNamespaceRequest_Description = &spAon
+var CreatePublicDnsNamespaceRequest_Tags = &sSAsl
+var CreatePublicDnsNamespaceRequest_Properties = &sDnty
+
+var CreatePublicDnsNamespaceResponse = &s7KcG
+var CreatePublicDnsNamespaceResponse_OperationId = &sMP7A
+
+var CreateServiceRequest = &s9JLo
+var CreateServiceRequest_Name = &sLsCR
+var CreateServiceRequest_NamespaceId = &sONxx
+var CreateServiceRequest_CreatorRequestId = &sdyuc
+var CreateServiceRequest_Description = &scNvc
+var CreateServiceRequest_DnsConfig = &sFcLd
+var CreateServiceRequest_HealthCheckConfig = &sjLAj
+var CreateServiceRequest_HealthCheckCustomConfig = &sq8VM
+var CreateServiceRequest_Tags = &shR2m
+var CreateServiceRequest_Type = &sGey7
+
+var CreateServiceResponse = &syRc0
+var CreateServiceResponse_Service = &stETZ
+
+var DeleteNamespaceRequest = &sv23w
+var DeleteNamespaceRequest_Id = &shAjq
+
+var DeleteNamespaceResponse = &sYfeY
+var DeleteNamespaceResponse_OperationId = &suW6b
+
+var DeleteServiceAttributesRequest = &sIDHm
+var DeleteServiceAttributesRequest_ServiceId = &sZ3vr
+var DeleteServiceAttributesRequest_Attributes = &sKIOz
+
+var DeleteServiceAttributesResponse = &ss6MM
+
+var DeleteServiceRequest = &sI9Ux
+var DeleteServiceRequest_Id = &s5ftz
+
+var DeleteServiceResponse = &sFIv1
+
+var DeregisterInstanceRequest = &seEad
+var DeregisterInstanceRequest_ServiceId = &s2v9K
+var DeregisterInstanceRequest_InstanceId = &sGfcb
+
+var DeregisterInstanceResponse = &swcp5
+var DeregisterInstanceResponse_OperationId = &s9973
+
+var DiscoverInstancesRequest = &srD4T
+var DiscoverInstancesRequest_NamespaceName = &soKHV
+var DiscoverInstancesRequest_ServiceName = &sbsD8
+var DiscoverInstancesRequest_MaxResults = &svDFL
+var DiscoverInstancesRequest_QueryParameters = &sgm0O
+var DiscoverInstancesRequest_OptionalParameters = &sVWxN
+var DiscoverInstancesRequest_HealthStatus = &sppEV
+var DiscoverInstancesRequest_OwnerAccount = &sAqiT
+
+var DiscoverInstancesResponse = &sbzUd
+var DiscoverInstancesResponse_Instances = &sQTRA
+var DiscoverInstancesResponse_InstancesRevision = &sgT87
+
+var DiscoverInstancesRevisionRequest = &sjtyj
+var DiscoverInstancesRevisionRequest_NamespaceName = &szlQN
+var DiscoverInstancesRevisionRequest_ServiceName = &ssus0
+var DiscoverInstancesRevisionRequest_OwnerAccount = &s8RDB
+
+var DiscoverInstancesRevisionResponse = &s6VoQ
+var DiscoverInstancesRevisionResponse_InstancesRevision = &sESKF
+
+var GetInstanceRequest = &sYRUT
+var GetInstanceRequest_ServiceId = &sc86R
+var GetInstanceRequest_InstanceId = &sLF3d
+
+var GetInstanceResponse = &srIjQ
+var GetInstanceResponse_ResourceOwner = &sXMYw
+var GetInstanceResponse_Instance = &s18HE
+
+var GetInstancesHealthStatusRequest = &s7Rkh
+var GetInstancesHealthStatusRequest_ServiceId = &sswhp
+var GetInstancesHealthStatusRequest_Instances = &sPdnF
+var GetInstancesHealthStatusRequest_MaxResults = &s1S8G
+var GetInstancesHealthStatusRequest_NextToken = &srcgW
+
+var GetInstancesHealthStatusResponse = &s2O2S
+var GetInstancesHealthStatusResponse_Status = &s2dQt
+var GetInstancesHealthStatusResponse_NextToken = &sVhBQ
+
+var GetNamespaceRequest = &sjI53
+var GetNamespaceRequest_Id = &sUciT
+
+var GetNamespaceResponse = &s7gNO
+var GetNamespaceResponse_Namespace = &svfnM
+
+var GetOperationRequest = &sTvSC
+var GetOperationRequest_OperationId = &sMLU9
+var GetOperationRequest_OwnerAccount = &sv9DX
+
+var GetOperationResponse = &sfPqd
+var GetOperationResponse_Operation = &sxAJ4
+
+var GetServiceAttributesRequest = &sOOKW
+var GetServiceAttributesRequest_ServiceId = &sBdhV
+
+var GetServiceAttributesResponse = &sfYuI
+var GetServiceAttributesResponse_ServiceAttributes = &s0NMF
+
+var GetServiceRequest = &sKA7s
+var GetServiceRequest_Id = &sGFsn
+
+var GetServiceResponse = &sYn7W
+var GetServiceResponse_Service = &sjE1h
+
+var ListInstancesRequest = &szVpO
+var ListInstancesRequest_ServiceId = &sBLNS
+var ListInstancesRequest_NextToken = &saoZr
+var ListInstancesRequest_MaxResults = &sYJyJ
+
+var ListInstancesResponse = &skKmj
+var ListInstancesResponse_ResourceOwner = &sbgO6
+var ListInstancesResponse_Instances = &sE81s
+var ListInstancesResponse_NextToken = &sq3ph
+
+var ListNamespacesRequest = &sLvMl
+var ListNamespacesRequest_NextToken = &sq4TK
+var ListNamespacesRequest_MaxResults = &safRB
+var ListNamespacesRequest_Filters = &sGxv2
+
+var ListNamespacesResponse = &sQ5Md
+var ListNamespacesResponse_Namespaces = &spjdI
+var ListNamespacesResponse_NextToken = &sEdsh
+
+var ListOperationsRequest = &sv7l7
+var ListOperationsRequest_NextToken = &sk71n
+var ListOperationsRequest_MaxResults = &szIqF
+var ListOperationsRequest_Filters = &slRxf
+
+var ListOperationsResponse = &s0ZbZ
+var ListOperationsResponse_Operations = &s0rz7
+var ListOperationsResponse_NextToken = &sgabN
+
+var ListServicesRequest = &s6Jrf
+var ListServicesRequest_NextToken = &sgfaI
+var ListServicesRequest_MaxResults = &sTaD5
+var ListServicesRequest_Filters = &s5f1S
+
+var ListServicesResponse = &shHbt
+var ListServicesResponse_Services = &sOHua
+var ListServicesResponse_NextToken = &sFC8d
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var RegisterInstanceRequest = &s0tWV
+var RegisterInstanceRequest_ServiceId = &sLMMg
+var RegisterInstanceRequest_InstanceId = &sfCj7
+var RegisterInstanceRequest_CreatorRequestId = &sFFtF
+var RegisterInstanceRequest_Attributes = &s7r83
+
+var RegisterInstanceResponse = &sj2AP
+var RegisterInstanceResponse_OperationId = &sVELf
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateHttpNamespaceRequest = &szyus
+var UpdateHttpNamespaceRequest_Id = &shId0
+var UpdateHttpNamespaceRequest_UpdaterRequestId = &sPjVM
+var UpdateHttpNamespaceRequest_Namespace = &sIcSU
+
+var UpdateHttpNamespaceResponse = &s3ise
+var UpdateHttpNamespaceResponse_OperationId = &sby1s
+
+var UpdateInstanceCustomHealthStatusRequest = &sdeOs
+var UpdateInstanceCustomHealthStatusRequest_ServiceId = &sENmb
+var UpdateInstanceCustomHealthStatusRequest_InstanceId = &sY0bb
+var UpdateInstanceCustomHealthStatusRequest_Status = &sdRA2
+
+var UpdatePrivateDnsNamespaceRequest = &sBVli
+var UpdatePrivateDnsNamespaceRequest_Id = &ssuo4
+var UpdatePrivateDnsNamespaceRequest_UpdaterRequestId = &sqsX3
+var UpdatePrivateDnsNamespaceRequest_Namespace = &scFcD
+
+var UpdatePrivateDnsNamespaceResponse = &sugQW
+var UpdatePrivateDnsNamespaceResponse_OperationId = &szTT8
+
+var UpdatePublicDnsNamespaceRequest = &s2zCg
+var UpdatePublicDnsNamespaceRequest_Id = &swi3u
+var UpdatePublicDnsNamespaceRequest_UpdaterRequestId = &sVNgs
+var UpdatePublicDnsNamespaceRequest_Namespace = &sldmV
+
+var UpdatePublicDnsNamespaceResponse = &szgC0
+var UpdatePublicDnsNamespaceResponse_OperationId = &slOPC
+
+var UpdateServiceAttributesRequest = &s9aMc
+var UpdateServiceAttributesRequest_ServiceId = &sR30w
+var UpdateServiceAttributesRequest_Attributes = &s5qXp
+
+var UpdateServiceAttributesResponse = &sbAD8
+
+var UpdateServiceRequest = &sk6CU
+var UpdateServiceRequest_Id = &sOb4O
+var UpdateServiceRequest_Service = &sk9b8
+
+var UpdateServiceResponse = &sxEyB
+var UpdateServiceResponse_OperationId = &sXAXr
+
+var Route53AutoNaming_v20170314 = &smithy.ServiceSchema{Schema: &s7GyS, Version: "2017-03-14"}

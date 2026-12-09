@@ -7,2536 +7,2183 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchDeleteTaxRegistration                                          smithy.SchemaExtensions
-	eBatchGetTaxExemptions                                               smithy.SchemaExtensions
-	eBatchPutTaxRegistration                                             smithy.SchemaExtensions
-	eDeleteSupplementalTaxRegistration                                   smithy.SchemaExtensions
-	eDeleteTaxRegistration                                               smithy.SchemaExtensions
-	eGetTaxExemptionTypes                                                smithy.SchemaExtensions
-	eGetTaxInheritance                                                   smithy.SchemaExtensions
-	eGetTaxRegistration                                                  smithy.SchemaExtensions
-	eGetTaxRegistrationDocument                                          smithy.SchemaExtensions
-	eListSupplementalTaxRegistrations                                    smithy.SchemaExtensions
-	eListTaxExemptions                                                   smithy.SchemaExtensions
-	eListTaxRegistrations                                                smithy.SchemaExtensions
-	ePutSupplementalTaxRegistration                                      smithy.SchemaExtensions
-	ePutTaxExemption                                                     smithy.SchemaExtensions
-	ePutTaxInheritance                                                   smithy.SchemaExtensions
-	ePutTaxRegistration                                                  smithy.SchemaExtensions
-	e_TaxSettings                                                        smithy.SchemaExtensions
-	eAccessDeniedException                                               smithy.SchemaExtensions
-	eAccessDeniedException_message                                       smithy.SchemaExtensions
-	eAccountDetails                                                      smithy.SchemaExtensions
-	eAccountDetails_accountId                                            smithy.SchemaExtensions
-	eAccountDetails_taxRegistration                                      smithy.SchemaExtensions
-	eAccountDetails_taxInheritanceDetails                                smithy.SchemaExtensions
-	eAccountDetails_accountMetaData                                      smithy.SchemaExtensions
-	e_AccountDetailsList                                                 smithy.SchemaExtensions
-	e_AccountDetailsList_member                                          smithy.SchemaExtensions
-	e_AccountId                                                          smithy.SchemaExtensions
-	e_AccountIds                                                         smithy.SchemaExtensions
-	e_AccountIds_member                                                  smithy.SchemaExtensions
-	eAccountMetaData                                                     smithy.SchemaExtensions
-	eAccountMetaData_accountName                                         smithy.SchemaExtensions
-	eAccountMetaData_seller                                              smithy.SchemaExtensions
-	eAccountMetaData_address                                             smithy.SchemaExtensions
-	eAccountMetaData_addressType                                         smithy.SchemaExtensions
-	eAccountMetaData_addressRoleMap                                      smithy.SchemaExtensions
-	e_AccountName                                                        smithy.SchemaExtensions
-	eAdditionalInfoRequest                                               smithy.SchemaExtensions
-	eAdditionalInfoRequest_malaysiaAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoRequest_israelAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_estoniaAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_canadaAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_spainAdditionalInfo                           smithy.SchemaExtensions
-	eAdditionalInfoRequest_kenyaAdditionalInfo                           smithy.SchemaExtensions
-	eAdditionalInfoRequest_southKoreaAdditionalInfo                      smithy.SchemaExtensions
-	eAdditionalInfoRequest_turkeyAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_georgiaAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_italyAdditionalInfo                           smithy.SchemaExtensions
-	eAdditionalInfoRequest_romaniaAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_ukraineAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_polandAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_saudiArabiaAdditionalInfo                     smithy.SchemaExtensions
-	eAdditionalInfoRequest_indonesiaAdditionalInfo                       smithy.SchemaExtensions
-	eAdditionalInfoRequest_vietnamAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_egyptAdditionalInfo                           smithy.SchemaExtensions
-	eAdditionalInfoRequest_greeceAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_uzbekistanAdditionalInfo                      smithy.SchemaExtensions
-	eAdditionalInfoRequest_philippinesAdditionalInfo                     smithy.SchemaExtensions
-	eAdditionalInfoRequest_belgiumAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_chileAdditionalInfo                           smithy.SchemaExtensions
-	eAdditionalInfoRequest_franceAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_monacoAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_germanyAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoRequest_mexicoAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_unitedArabEmiratesAdditionalInfo              smithy.SchemaExtensions
-	eAdditionalInfoRequest_norwayAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoRequest_newZealandAdditionalInfo                      smithy.SchemaExtensions
-	eAdditionalInfoResponse                                              smithy.SchemaExtensions
-	eAdditionalInfoResponse_malaysiaAdditionalInfo                       smithy.SchemaExtensions
-	eAdditionalInfoResponse_israelAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_estoniaAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_canadaAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_brazilAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_spainAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoResponse_kenyaAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoResponse_southKoreaAdditionalInfo                     smithy.SchemaExtensions
-	eAdditionalInfoResponse_turkeyAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_georgiaAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_italyAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoResponse_romaniaAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_ukraineAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_polandAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_saudiArabiaAdditionalInfo                    smithy.SchemaExtensions
-	eAdditionalInfoResponse_indiaAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoResponse_indonesiaAdditionalInfo                      smithy.SchemaExtensions
-	eAdditionalInfoResponse_vietnamAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_egyptAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoResponse_greeceAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_uzbekistanAdditionalInfo                     smithy.SchemaExtensions
-	eAdditionalInfoResponse_philippinesAdditionalInfo                    smithy.SchemaExtensions
-	eAdditionalInfoResponse_belgiumAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_chileAdditionalInfo                          smithy.SchemaExtensions
-	eAdditionalInfoResponse_franceAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_monacoAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_germanyAdditionalInfo                        smithy.SchemaExtensions
-	eAdditionalInfoResponse_mexicoAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_colombiaAdditionalInfo                       smithy.SchemaExtensions
-	eAdditionalInfoResponse_unitedArabEmiratesAdditionalInfo             smithy.SchemaExtensions
-	eAdditionalInfoResponse_norwayAdditionalInfo                         smithy.SchemaExtensions
-	eAdditionalInfoResponse_newZealandAdditionalInfo                     smithy.SchemaExtensions
-	eAddress                                                             smithy.SchemaExtensions
-	eAddress_addressLine1                                                smithy.SchemaExtensions
-	eAddress_addressLine2                                                smithy.SchemaExtensions
-	eAddress_addressLine3                                                smithy.SchemaExtensions
-	eAddress_districtOrCounty                                            smithy.SchemaExtensions
-	eAddress_city                                                        smithy.SchemaExtensions
-	eAddress_stateOrRegion                                               smithy.SchemaExtensions
-	eAddress_postalCode                                                  smithy.SchemaExtensions
-	eAddress_countryCode                                                 smithy.SchemaExtensions
-	e_AddressLine1                                                       smithy.SchemaExtensions
-	e_AddressLine2                                                       smithy.SchemaExtensions
-	e_AddressLine3                                                       smithy.SchemaExtensions
-	e_AddressRoleMap                                                     smithy.SchemaExtensions
-	e_AddressRoleMap_key                                                 smithy.SchemaExtensions
-	e_AddressRoleMap_value                                               smithy.SchemaExtensions
-	eAddressRoleType                                                     smithy.SchemaExtensions
-	eAddressRoleType_TAX_ADDRESS                                         smithy.SchemaExtensions
-	eAddressRoleType_BILLING_ADDRESS                                     smithy.SchemaExtensions
-	eAddressRoleType_CONTACT_ADDRESS                                     smithy.SchemaExtensions
-	eAttachmentUploadException                                           smithy.SchemaExtensions
-	eAttachmentUploadException_message                                   smithy.SchemaExtensions
-	e_Authorities                                                        smithy.SchemaExtensions
-	e_Authorities_member                                                 smithy.SchemaExtensions
-	eAuthority                                                           smithy.SchemaExtensions
-	eAuthority_country                                                   smithy.SchemaExtensions
-	eAuthority_state                                                     smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationError                                     smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationError_accountId                           smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationError_message                             smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationError_code                                smithy.SchemaExtensions
-	e_BatchDeleteTaxRegistrationErrors                                   smithy.SchemaExtensions
-	e_BatchDeleteTaxRegistrationErrors_member                            smithy.SchemaExtensions
-	eBatchPutTaxRegistrationError                                        smithy.SchemaExtensions
-	eBatchPutTaxRegistrationError_accountId                              smithy.SchemaExtensions
-	eBatchPutTaxRegistrationError_message                                smithy.SchemaExtensions
-	eBatchPutTaxRegistrationError_code                                   smithy.SchemaExtensions
-	e_BatchPutTaxRegistrationErrors                                      smithy.SchemaExtensions
-	e_BatchPutTaxRegistrationErrors_member                               smithy.SchemaExtensions
-	eBelgiumAdditionalInfo                                               smithy.SchemaExtensions
-	eBelgiumAdditionalInfo_peppolId                                      smithy.SchemaExtensions
-	eBelgiumAdditionalInfo_isMercuriusBoxEnabled                         smithy.SchemaExtensions
-	eBrazilAdditionalInfo                                                smithy.SchemaExtensions
-	eBrazilAdditionalInfo_ccmCode                                        smithy.SchemaExtensions
-	eBrazilAdditionalInfo_legalNatureCode                                smithy.SchemaExtensions
-	e_BusinessNumber                                                     smithy.SchemaExtensions
-	e_BusinessRegistrationNumber                                         smithy.SchemaExtensions
-	e_BusinessRepresentativeName                                         smithy.SchemaExtensions
-	eCanadaAdditionalInfo                                                smithy.SchemaExtensions
-	eCanadaAdditionalInfo_provincialSalesTaxId                           smithy.SchemaExtensions
-	eCanadaAdditionalInfo_canadaQuebecSalesTaxNumber                     smithy.SchemaExtensions
-	eCanadaAdditionalInfo_canadaRetailSalesTaxNumber                     smithy.SchemaExtensions
-	eCanadaAdditionalInfo_isResellerAccount                              smithy.SchemaExtensions
-	e_CanadaProvincialSalesTaxIdString                                   smithy.SchemaExtensions
-	e_CanadaQuebecSalesTaxNumberString                                   smithy.SchemaExtensions
-	e_CanadaRetailSalesTaxNumberString                                   smithy.SchemaExtensions
-	eCaseCreationLimitExceededException                                  smithy.SchemaExtensions
-	eCaseCreationLimitExceededException_message                          smithy.SchemaExtensions
-	e_CcmCode                                                            smithy.SchemaExtensions
-	e_CertifiedEmailId                                                   smithy.SchemaExtensions
-	eChileAdditionalInfo                                                 smithy.SchemaExtensions
-	eChileAdditionalInfo_documentType                                    smithy.SchemaExtensions
-	eChileAdditionalInfo_businessActivity                                smithy.SchemaExtensions
-	eChileDocumentType                                                   smithy.SchemaExtensions
-	eChileDocumentType_INVOICE                                           smithy.SchemaExtensions
-	eChileDocumentType_RECEIPT                                           smithy.SchemaExtensions
-	e_CigNumber                                                          smithy.SchemaExtensions
-	e_City                                                               smithy.SchemaExtensions
-	eColombiaAdditionalInfo                                              smithy.SchemaExtensions
-	eColombiaAdditionalInfo_responsibilityCodes                          smithy.SchemaExtensions
-	eColombiaAdditionalInfo_taxpayerTypeCode                             smithy.SchemaExtensions
-	eColombiaAdditionalInfo_issueDate                                    smithy.SchemaExtensions
-	e_ColombiaResponsabilidadCode                                        smithy.SchemaExtensions
-	e_ColombiaResponsabilidadesList                                      smithy.SchemaExtensions
-	e_ColombiaResponsabilidadesList_member                               smithy.SchemaExtensions
-	e_ColombiaTipoContribuyenteCode                                      smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_message                                           smithy.SchemaExtensions
-	eConflictException_errorCode                                         smithy.SchemaExtensions
-	e_ContractingAuthorityCode                                           smithy.SchemaExtensions
-	e_CountryCode                                                        smithy.SchemaExtensions
-	e_CupNumber                                                          smithy.SchemaExtensions
-	eCustomerType                                                        smithy.SchemaExtensions
-	eCustomerType_BUSINESS                                               smithy.SchemaExtensions
-	eCustomerType_INDIVIDUAL                                             smithy.SchemaExtensions
-	e_DateOfBirth                                                        smithy.SchemaExtensions
-	e_DateString                                                         smithy.SchemaExtensions
-	e_DecisionNumber                                                     smithy.SchemaExtensions
-	e_DestinationFilePath                                                smithy.SchemaExtensions
-	eDestinationS3Location                                               smithy.SchemaExtensions
-	eDestinationS3Location_bucket                                        smithy.SchemaExtensions
-	eDestinationS3Location_prefix                                        smithy.SchemaExtensions
-	e_DisplayName                                                        smithy.SchemaExtensions
-	e_District                                                           smithy.SchemaExtensions
-	e_EconomicIdentificationNumber                                       smithy.SchemaExtensions
-	eEgyptAdditionalInfo                                                 smithy.SchemaExtensions
-	eEgyptAdditionalInfo_uniqueIdentificationNumber                      smithy.SchemaExtensions
-	eEgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate        smithy.SchemaExtensions
-	e_ElectronicTransactionCodeNumber                                    smithy.SchemaExtensions
-	e_EnterpriseIdentificationNumber                                     smithy.SchemaExtensions
-	eEntityExemptionAccountStatus                                        smithy.SchemaExtensions
-	eEntityExemptionAccountStatus_None                                   smithy.SchemaExtensions
-	eEntityExemptionAccountStatus_Valid                                  smithy.SchemaExtensions
-	eEntityExemptionAccountStatus_Expired                                smithy.SchemaExtensions
-	eEntityExemptionAccountStatus_Pending                                smithy.SchemaExtensions
-	e_ErrorCode                                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                       smithy.SchemaExtensions
-	eEstoniaAdditionalInfo                                               smithy.SchemaExtensions
-	eEstoniaAdditionalInfo_registryCommercialCode                        smithy.SchemaExtensions
-	eExemptionCertificate                                                smithy.SchemaExtensions
-	eExemptionCertificate_documentName                                   smithy.SchemaExtensions
-	eExemptionCertificate_documentFile                                   smithy.SchemaExtensions
-	e_ExemptionDocumentName                                              smithy.SchemaExtensions
-	e_ExemptionFileBlob                                                  smithy.SchemaExtensions
-	e_FieldName                                                          smithy.SchemaExtensions
-	e_FileBlob                                                           smithy.SchemaExtensions
-	eFranceAdditionalInfo                                                smithy.SchemaExtensions
-	eFranceAdditionalInfo_sirenNumber                                    smithy.SchemaExtensions
-	eFranceAdditionalInfo_eInvoiceRoutingCode                            smithy.SchemaExtensions
-	e_GenericString                                                      smithy.SchemaExtensions
-	eGeorgiaAdditionalInfo                                               smithy.SchemaExtensions
-	eGeorgiaAdditionalInfo_personType                                    smithy.SchemaExtensions
-	eGermanyAdditionalInfo                                               smithy.SchemaExtensions
-	eGermanyAdditionalInfo_economicIdentificationNumber                  smithy.SchemaExtensions
-	eGermanyAdditionalInfo_steuernummer                                  smithy.SchemaExtensions
-	eGreeceAdditionalInfo                                                smithy.SchemaExtensions
-	eGreeceAdditionalInfo_contractingAuthorityCode                       smithy.SchemaExtensions
-	eHeritageStatus                                                      smithy.SchemaExtensions
-	eHeritageStatus_OptIn                                                smithy.SchemaExtensions
-	eHeritageStatus_OptOut                                               smithy.SchemaExtensions
-	eIndiaAdditionalInfo                                                 smithy.SchemaExtensions
-	eIndiaAdditionalInfo_pan                                             smithy.SchemaExtensions
-	e_IndividualRegistrationNumber                                       smithy.SchemaExtensions
-	eIndonesiaAdditionalInfo                                             smithy.SchemaExtensions
-	eIndonesiaAdditionalInfo_taxRegistrationNumberType                   smithy.SchemaExtensions
-	eIndonesiaAdditionalInfo_ppnExceptionDesignationCode                 smithy.SchemaExtensions
-	eIndonesiaAdditionalInfo_decisionNumber                              smithy.SchemaExtensions
-	eIndonesiaTaxRegistrationNumberType                                  smithy.SchemaExtensions
-	eIndonesiaTaxRegistrationNumberType_NIK                              smithy.SchemaExtensions
-	eIndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER                  smithy.SchemaExtensions
-	eIndonesiaTaxRegistrationNumberType_NPWP                             smithy.SchemaExtensions
-	eIndonesiaTaxRegistrationNumberType_NITKU                            smithy.SchemaExtensions
-	eIndustries                                                          smithy.SchemaExtensions
-	eIndustries_CIRCULATING_ORG                                          smithy.SchemaExtensions
-	eIndustries_PROFESSIONAL_ORG                                         smithy.SchemaExtensions
-	eIndustries_BANKS                                                    smithy.SchemaExtensions
-	eIndustries_INSURANCE                                                smithy.SchemaExtensions
-	eIndustries_PENSION_AND_BENEFIT_FUNDS                                smithy.SchemaExtensions
-	eIndustries_DEVELOPMENT_AGENCIES                                     smithy.SchemaExtensions
-	e_InheritanceObtainedReason                                          smithy.SchemaExtensions
-	eInternalServerException                                             smithy.SchemaExtensions
-	eInternalServerException_message                                     smithy.SchemaExtensions
-	eInternalServerException_errorCode                                   smithy.SchemaExtensions
-	eIsraelAdditionalInfo                                                smithy.SchemaExtensions
-	eIsraelAdditionalInfo_dealerType                                     smithy.SchemaExtensions
-	eIsraelAdditionalInfo_customerType                                   smithy.SchemaExtensions
-	eIsraelCustomerType                                                  smithy.SchemaExtensions
-	eIsraelCustomerType_BUSINESS                                         smithy.SchemaExtensions
-	eIsraelCustomerType_INDIVIDUAL                                       smithy.SchemaExtensions
-	eIsraelDealerType                                                    smithy.SchemaExtensions
-	eIsraelDealerType_AUTHORIZED                                         smithy.SchemaExtensions
-	eIsraelDealerType_NON_AUTHORIZED                                     smithy.SchemaExtensions
-	eItalyAdditionalInfo                                                 smithy.SchemaExtensions
-	eItalyAdditionalInfo_sdiAccountId                                    smithy.SchemaExtensions
-	eItalyAdditionalInfo_cigNumber                                       smithy.SchemaExtensions
-	eItalyAdditionalInfo_cupNumber                                       smithy.SchemaExtensions
-	eItalyAdditionalInfo_taxCode                                         smithy.SchemaExtensions
-	eItalyAdditionalInfo_customerType                                    smithy.SchemaExtensions
-	e_ItemOfBusiness                                                     smithy.SchemaExtensions
-	eJurisdiction                                                        smithy.SchemaExtensions
-	eJurisdiction_stateOrRegion                                          smithy.SchemaExtensions
-	eJurisdiction_countryCode                                            smithy.SchemaExtensions
-	eKenyaAdditionalInfo                                                 smithy.SchemaExtensions
-	eKenyaAdditionalInfo_personType                                      smithy.SchemaExtensions
-	e_KepEmailId                                                         smithy.SchemaExtensions
-	e_LegalName                                                          smithy.SchemaExtensions
-	e_LegalNatureCode                                                    smithy.SchemaExtensions
-	e_LineOfBusiness                                                     smithy.SchemaExtensions
-	eMalaysiaAdditionalInfo                                              smithy.SchemaExtensions
-	eMalaysiaAdditionalInfo_serviceTaxCodes                              smithy.SchemaExtensions
-	eMalaysiaAdditionalInfo_taxInformationNumber                         smithy.SchemaExtensions
-	eMalaysiaAdditionalInfo_businessRegistrationNumber                   smithy.SchemaExtensions
-	eMalaysiaServiceTaxCode                                              smithy.SchemaExtensions
-	eMalaysiaServiceTaxCode_CONSULTANCY                                  smithy.SchemaExtensions
-	eMalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM                smithy.SchemaExtensions
-	eMalaysiaServiceTaxCode_IT_SERVICES                                  smithy.SchemaExtensions
-	eMalaysiaServiceTaxCode_TRAINING_OR_COACHING                         smithy.SchemaExtensions
-	e_MalaysiaServiceTaxCodesList                                        smithy.SchemaExtensions
-	e_MalaysiaServiceTaxCodesList_member                                 smithy.SchemaExtensions
-	e_MaxResults                                                         smithy.SchemaExtensions
-	eMexicoAdditionalInfo                                                smithy.SchemaExtensions
-	eMexicoAdditionalInfo_taxRegime                                      smithy.SchemaExtensions
-	eMexicoAdditionalInfo_taxRegimeFullName                              smithy.SchemaExtensions
-	eMexicoAdditionalInfo_cfdiUsageCode                                  smithy.SchemaExtensions
-	e_MexicoCfdiUsageCode                                                smithy.SchemaExtensions
-	e_MexicoTaxRegimeCode                                                smithy.SchemaExtensions
-	e_MexicoTaxRegimeFullName                                            smithy.SchemaExtensions
-	eMonacoAdditionalInfo                                                smithy.SchemaExtensions
-	eMonacoAdditionalInfo_businessNumber                                 smithy.SchemaExtensions
-	eNewZealandAdditionalInfo                                            smithy.SchemaExtensions
-	eNewZealandAdditionalInfo_peppolId                                   smithy.SchemaExtensions
-	e_NewZealandPeppolId                                                 smithy.SchemaExtensions
-	eNorwayAdditionalInfo                                                smithy.SchemaExtensions
-	eNorwayAdditionalInfo_taxRegistrationNumberType                      smithy.SchemaExtensions
-	eNorwayAdditionalInfo_peppolId                                       smithy.SchemaExtensions
-	e_NorwayPeppolId                                                     smithy.SchemaExtensions
-	eNorwayTaxRegistrationNumberType                                     smithy.SchemaExtensions
-	eNorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER             smithy.SchemaExtensions
-	eNorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER           smithy.SchemaExtensions
-	e_PaginationTokenString                                              smithy.SchemaExtensions
-	e_Pan                                                                smithy.SchemaExtensions
-	e_PaymentVoucherNumber                                               smithy.SchemaExtensions
-	e_PeppolId                                                           smithy.SchemaExtensions
-	ePersonType                                                          smithy.SchemaExtensions
-	ePersonType_LEGAL_PERSON                                             smithy.SchemaExtensions
-	ePersonType_PHYSICAL_PERSON                                          smithy.SchemaExtensions
-	ePersonType_BUSINESS                                                 smithy.SchemaExtensions
-	ePhilippinesAdditionalInfo                                           smithy.SchemaExtensions
-	ePhilippinesAdditionalInfo_isVatRegistered                           smithy.SchemaExtensions
-	ePolandAdditionalInfo                                                smithy.SchemaExtensions
-	ePolandAdditionalInfo_individualRegistrationNumber                   smithy.SchemaExtensions
-	ePolandAdditionalInfo_isGroupVatEnabled                              smithy.SchemaExtensions
-	ePolandAdditionalInfo_taxRegistrationNumberType                      smithy.SchemaExtensions
-	ePolandTaxRegistrationNumberType                                     smithy.SchemaExtensions
-	ePolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER          smithy.SchemaExtensions
-	ePolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER       smithy.SchemaExtensions
-	ePolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER           smithy.SchemaExtensions
-	e_PostalCode                                                         smithy.SchemaExtensions
-	e_PpnExceptionDesignationCode                                        smithy.SchemaExtensions
-	e_RegistrationId                                                     smithy.SchemaExtensions
-	eRegistrationType                                                    smithy.SchemaExtensions
-	eRegistrationType_INTRA_EU                                           smithy.SchemaExtensions
-	eRegistrationType_LOCAL                                              smithy.SchemaExtensions
-	e_RegistryCommercialCode                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                                   smithy.SchemaExtensions
-	eResourceNotFoundException_errorCode                                 smithy.SchemaExtensions
-	eRomaniaAdditionalInfo                                               smithy.SchemaExtensions
-	eRomaniaAdditionalInfo_taxRegistrationNumberType                     smithy.SchemaExtensions
-	e_S3BucketName                                                       smithy.SchemaExtensions
-	e_S3Key                                                              smithy.SchemaExtensions
-	e_S3Prefix                                                           smithy.SchemaExtensions
-	eSaudiArabiaAdditionalInfo                                           smithy.SchemaExtensions
-	eSaudiArabiaAdditionalInfo_taxRegistrationNumberType                 smithy.SchemaExtensions
-	eSaudiArabiaTaxRegistrationNumberType                                smithy.SchemaExtensions
-	eSaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER        smithy.SchemaExtensions
-	eSaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER      smithy.SchemaExtensions
-	eSaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER smithy.SchemaExtensions
-	e_SdiAccountId                                                       smithy.SchemaExtensions
-	e_SecondaryTaxId                                                     smithy.SchemaExtensions
-	eSector                                                              smithy.SchemaExtensions
-	eSector_BUSINESS                                                     smithy.SchemaExtensions
-	eSector_INDIVIDUAL                                                   smithy.SchemaExtensions
-	eSector_PUBLIC_INSTITUTIONS                                          smithy.SchemaExtensions
-	e_Seller                                                             smithy.SchemaExtensions
-	e_SirenNumber                                                        smithy.SchemaExtensions
-	eSourceS3Location                                                    smithy.SchemaExtensions
-	eSourceS3Location_bucket                                             smithy.SchemaExtensions
-	eSourceS3Location_key                                                smithy.SchemaExtensions
-	eSouthKoreaAdditionalInfo                                            smithy.SchemaExtensions
-	eSouthKoreaAdditionalInfo_businessRepresentativeName                 smithy.SchemaExtensions
-	eSouthKoreaAdditionalInfo_lineOfBusiness                             smithy.SchemaExtensions
-	eSouthKoreaAdditionalInfo_itemOfBusiness                             smithy.SchemaExtensions
-	eSpainAdditionalInfo                                                 smithy.SchemaExtensions
-	eSpainAdditionalInfo_registrationType                                smithy.SchemaExtensions
-	e_State                                                              smithy.SchemaExtensions
-	e_StatusReasonCode                                                   smithy.SchemaExtensions
-	e_StatusReasonMessage                                                smithy.SchemaExtensions
-	e_Steuernummer                                                       smithy.SchemaExtensions
-	eSupplementalTaxRegistration                                         smithy.SchemaExtensions
-	eSupplementalTaxRegistration_registrationId                          smithy.SchemaExtensions
-	eSupplementalTaxRegistration_registrationType                        smithy.SchemaExtensions
-	eSupplementalTaxRegistration_legalName                               smithy.SchemaExtensions
-	eSupplementalTaxRegistration_address                                 smithy.SchemaExtensions
-	eSupplementalTaxRegistration_authorityId                             smithy.SchemaExtensions
-	eSupplementalTaxRegistration_status                                  smithy.SchemaExtensions
-	eSupplementalTaxRegistrationEntry                                    smithy.SchemaExtensions
-	eSupplementalTaxRegistrationEntry_registrationId                     smithy.SchemaExtensions
-	eSupplementalTaxRegistrationEntry_registrationType                   smithy.SchemaExtensions
-	eSupplementalTaxRegistrationEntry_legalName                          smithy.SchemaExtensions
-	eSupplementalTaxRegistrationEntry_address                            smithy.SchemaExtensions
-	e_SupplementalTaxRegistrationList                                    smithy.SchemaExtensions
-	e_SupplementalTaxRegistrationList_member                             smithy.SchemaExtensions
-	eSupplementalTaxRegistrationType                                     smithy.SchemaExtensions
-	eSupplementalTaxRegistrationType_VAT                                 smithy.SchemaExtensions
-	e_TaxCode                                                            smithy.SchemaExtensions
-	e_TaxDocumentAccessToken                                             smithy.SchemaExtensions
-	eTaxDocumentMetadata                                                 smithy.SchemaExtensions
-	eTaxDocumentMetadata_taxDocumentAccessToken                          smithy.SchemaExtensions
-	eTaxDocumentMetadata_taxDocumentName                                 smithy.SchemaExtensions
-	e_TaxDocumentMetadatas                                               smithy.SchemaExtensions
-	e_TaxDocumentMetadatas_member                                        smithy.SchemaExtensions
-	e_TaxDocumentName                                                    smithy.SchemaExtensions
-	eTaxExemption                                                        smithy.SchemaExtensions
-	eTaxExemption_authority                                              smithy.SchemaExtensions
-	eTaxExemption_taxExemptionType                                       smithy.SchemaExtensions
-	eTaxExemption_effectiveDate                                          smithy.SchemaExtensions
-	eTaxExemption_expirationDate                                         smithy.SchemaExtensions
-	eTaxExemption_systemEffectiveDate                                    smithy.SchemaExtensions
-	eTaxExemption_status                                                 smithy.SchemaExtensions
-	eTaxExemptionDetails                                                 smithy.SchemaExtensions
-	eTaxExemptionDetails_taxExemptions                                   smithy.SchemaExtensions
-	eTaxExemptionDetails_heritageObtainedDetails                         smithy.SchemaExtensions
-	eTaxExemptionDetails_heritageObtainedParentEntity                    smithy.SchemaExtensions
-	eTaxExemptionDetails_heritageObtainedReason                          smithy.SchemaExtensions
-	e_TaxExemptionDetailsMap                                             smithy.SchemaExtensions
-	e_TaxExemptionDetailsMap_key                                         smithy.SchemaExtensions
-	e_TaxExemptionDetailsMap_value                                       smithy.SchemaExtensions
-	e_TaxExemptions                                                      smithy.SchemaExtensions
-	e_TaxExemptions_member                                               smithy.SchemaExtensions
-	eTaxExemptionType                                                    smithy.SchemaExtensions
-	eTaxExemptionType_displayName                                        smithy.SchemaExtensions
-	eTaxExemptionType_description                                        smithy.SchemaExtensions
-	eTaxExemptionType_applicableJurisdictions                            smithy.SchemaExtensions
-	e_TaxExemptionTypes                                                  smithy.SchemaExtensions
-	e_TaxExemptionTypes_member                                           smithy.SchemaExtensions
-	e_TaxInformationNumber                                               smithy.SchemaExtensions
-	eTaxInheritanceDetails                                               smithy.SchemaExtensions
-	eTaxInheritanceDetails_parentEntityId                                smithy.SchemaExtensions
-	eTaxInheritanceDetails_inheritanceObtainedReason                     smithy.SchemaExtensions
-	e_TaxOffice                                                          smithy.SchemaExtensions
-	eTaxRegistration                                                     smithy.SchemaExtensions
-	eTaxRegistration_registrationId                                      smithy.SchemaExtensions
-	eTaxRegistration_registrationType                                    smithy.SchemaExtensions
-	eTaxRegistration_legalName                                           smithy.SchemaExtensions
-	eTaxRegistration_status                                              smithy.SchemaExtensions
-	eTaxRegistration_sector                                              smithy.SchemaExtensions
-	eTaxRegistration_taxDocumentMetadatas                                smithy.SchemaExtensions
-	eTaxRegistration_certifiedEmailId                                    smithy.SchemaExtensions
-	eTaxRegistration_additionalTaxInformation                            smithy.SchemaExtensions
-	eTaxRegistration_statusReason                                        smithy.SchemaExtensions
-	eTaxRegistration_legalAddress                                        smithy.SchemaExtensions
-	eTaxRegistrationDocFile                                              smithy.SchemaExtensions
-	eTaxRegistrationDocFile_fileName                                     smithy.SchemaExtensions
-	eTaxRegistrationDocFile_fileContent                                  smithy.SchemaExtensions
-	eTaxRegistrationDocument                                             smithy.SchemaExtensions
-	eTaxRegistrationDocument_s3Location                                  smithy.SchemaExtensions
-	eTaxRegistrationDocument_file                                        smithy.SchemaExtensions
-	e_TaxRegistrationDocuments                                           smithy.SchemaExtensions
-	e_TaxRegistrationDocuments_member                                    smithy.SchemaExtensions
-	eTaxRegistrationEntry                                                smithy.SchemaExtensions
-	eTaxRegistrationEntry_registrationId                                 smithy.SchemaExtensions
-	eTaxRegistrationEntry_registrationType                               smithy.SchemaExtensions
-	eTaxRegistrationEntry_legalName                                      smithy.SchemaExtensions
-	eTaxRegistrationEntry_legalAddress                                   smithy.SchemaExtensions
-	eTaxRegistrationEntry_sector                                         smithy.SchemaExtensions
-	eTaxRegistrationEntry_additionalTaxInformation                       smithy.SchemaExtensions
-	eTaxRegistrationEntry_verificationDetails                            smithy.SchemaExtensions
-	eTaxRegistrationEntry_certifiedEmailId                               smithy.SchemaExtensions
-	eTaxRegistrationNumberType                                           smithy.SchemaExtensions
-	eTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER                   smithy.SchemaExtensions
-	eTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER                 smithy.SchemaExtensions
-	eTaxRegistrationStatus                                               smithy.SchemaExtensions
-	eTaxRegistrationStatus_VERIFIED                                      smithy.SchemaExtensions
-	eTaxRegistrationStatus_PENDING                                       smithy.SchemaExtensions
-	eTaxRegistrationStatus_DELETED                                       smithy.SchemaExtensions
-	eTaxRegistrationStatus_REJECTED                                      smithy.SchemaExtensions
-	eTaxRegistrationStatusReason                                         smithy.SchemaExtensions
-	eTaxRegistrationStatusReason_code                                    smithy.SchemaExtensions
-	eTaxRegistrationStatusReason_message                                 smithy.SchemaExtensions
-	eTaxRegistrationType                                                 smithy.SchemaExtensions
-	eTaxRegistrationType_VAT                                             smithy.SchemaExtensions
-	eTaxRegistrationType_GST                                             smithy.SchemaExtensions
-	eTaxRegistrationType_CPF                                             smithy.SchemaExtensions
-	eTaxRegistrationType_CNPJ                                            smithy.SchemaExtensions
-	eTaxRegistrationType_SST                                             smithy.SchemaExtensions
-	eTaxRegistrationType_TIN                                             smithy.SchemaExtensions
-	eTaxRegistrationType_NRIC                                            smithy.SchemaExtensions
-	eTaxRegistrationType_PAN                                             smithy.SchemaExtensions
-	eTaxRegistrationType_NIP                                             smithy.SchemaExtensions
-	eTaxRegistrationType_CUIT                                            smithy.SchemaExtensions
-	eTaxRegistrationType_CDI                                             smithy.SchemaExtensions
-	eTaxRegistrationType_RUT                                             smithy.SchemaExtensions
-	eTaxRegistrationType_NIE                                             smithy.SchemaExtensions
-	eTaxRegistrationType_CI                                              smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction                                     smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_registrationId                      smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_registrationType                    smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_legalName                           smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_status                              smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_sector                              smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_taxDocumentMetadatas                smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_certifiedEmailId                    smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_additionalTaxInformation            smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_statusReason                        smithy.SchemaExtensions
-	eTaxRegistrationWithJurisdiction_jurisdiction                        smithy.SchemaExtensions
-	eTurkeyAdditionalInfo                                                smithy.SchemaExtensions
-	eTurkeyAdditionalInfo_taxOffice                                      smithy.SchemaExtensions
-	eTurkeyAdditionalInfo_kepEmailId                                     smithy.SchemaExtensions
-	eTurkeyAdditionalInfo_secondaryTaxId                                 smithy.SchemaExtensions
-	eTurkeyAdditionalInfo_industries                                     smithy.SchemaExtensions
-	e_UaeEmiratesId                                                      smithy.SchemaExtensions
-	e_UaePeppolId                                                        smithy.SchemaExtensions
-	eUaeTaxRegistrationNumberType                                        smithy.SchemaExtensions
-	eUaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER            smithy.SchemaExtensions
-	eUaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER          smithy.SchemaExtensions
-	e_UaeTradeLicenseNumber                                              smithy.SchemaExtensions
-	eUkraineAdditionalInfo                                               smithy.SchemaExtensions
-	eUkraineAdditionalInfo_ukraineTrnType                                smithy.SchemaExtensions
-	eUkraineTrnType                                                      smithy.SchemaExtensions
-	eUkraineTrnType_BUSINESS                                             smithy.SchemaExtensions
-	eUkraineTrnType_INDIVIDUAL                                           smithy.SchemaExtensions
-	e_UniqueIdentificationNumber                                         smithy.SchemaExtensions
-	eUnitedArabEmiratesAdditionalInfo                                    smithy.SchemaExtensions
-	eUnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType          smithy.SchemaExtensions
-	eUnitedArabEmiratesAdditionalInfo_peppolId                           smithy.SchemaExtensions
-	eUnitedArabEmiratesAdditionalInfo_tradeLicenseNumber                 smithy.SchemaExtensions
-	eUnitedArabEmiratesAdditionalInfo_emiratesId                         smithy.SchemaExtensions
-	e_Url                                                                smithy.SchemaExtensions
-	eUzbekistanAdditionalInfo                                            smithy.SchemaExtensions
-	eUzbekistanAdditionalInfo_taxRegistrationNumberType                  smithy.SchemaExtensions
-	eUzbekistanAdditionalInfo_vatRegistrationNumber                      smithy.SchemaExtensions
-	eUzbekistanTaxRegistrationNumberType                                 smithy.SchemaExtensions
-	eUzbekistanTaxRegistrationNumberType_BUSINESS                        smithy.SchemaExtensions
-	eUzbekistanTaxRegistrationNumberType_INDIVIDUAL                      smithy.SchemaExtensions
-	eValidationException                                                 smithy.SchemaExtensions
-	eValidationException_message                                         smithy.SchemaExtensions
-	eValidationException_errorCode                                       smithy.SchemaExtensions
-	eValidationException_fieldList                                       smithy.SchemaExtensions
-	eValidationExceptionErrorCode                                        smithy.SchemaExtensions
-	eValidationExceptionErrorCode_MALFORMED_TOKEN                        smithy.SchemaExtensions
-	eValidationExceptionErrorCode_EXPIRED_TOKEN                          smithy.SchemaExtensions
-	eValidationExceptionErrorCode_INVALID_TOKEN                          smithy.SchemaExtensions
-	eValidationExceptionErrorCode_FIELD_VALIDATION_FAILED                smithy.SchemaExtensions
-	eValidationExceptionErrorCode_MISSING_INPUT                          smithy.SchemaExtensions
-	eValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN     smithy.SchemaExtensions
-	eValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN            smithy.SchemaExtensions
-	eValidationExceptionField                                            smithy.SchemaExtensions
-	eValidationExceptionField_name                                       smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                       smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                smithy.SchemaExtensions
-	e_VatRegistrationNumber                                              smithy.SchemaExtensions
-	eVerificationDetails                                                 smithy.SchemaExtensions
-	eVerificationDetails_dateOfBirth                                     smithy.SchemaExtensions
-	eVerificationDetails_taxRegistrationDocuments                        smithy.SchemaExtensions
-	eVietnamAdditionalInfo                                               smithy.SchemaExtensions
-	eVietnamAdditionalInfo_enterpriseIdentificationNumber                smithy.SchemaExtensions
-	eVietnamAdditionalInfo_electronicTransactionCodeNumber               smithy.SchemaExtensions
-	eVietnamAdditionalInfo_paymentVoucherNumber                          smithy.SchemaExtensions
-	eVietnamAdditionalInfo_paymentVoucherNumberDate                      smithy.SchemaExtensions
-	eVietnamAdditionalInfo_vatCreditMethod                               smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationRequest                                   smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationRequest_accountIds                        smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationResponse                                  smithy.SchemaExtensions
-	eBatchDeleteTaxRegistrationResponse_errors                           smithy.SchemaExtensions
-	eBatchGetTaxExemptionsRequest                                        smithy.SchemaExtensions
-	eBatchGetTaxExemptionsRequest_accountIds                             smithy.SchemaExtensions
-	eBatchGetTaxExemptionsResponse                                       smithy.SchemaExtensions
-	eBatchGetTaxExemptionsResponse_taxExemptionDetailsMap                smithy.SchemaExtensions
-	eBatchGetTaxExemptionsResponse_failedAccounts                        smithy.SchemaExtensions
-	eBatchPutTaxRegistrationRequest                                      smithy.SchemaExtensions
-	eBatchPutTaxRegistrationRequest_accountIds                           smithy.SchemaExtensions
-	eBatchPutTaxRegistrationRequest_taxRegistrationEntry                 smithy.SchemaExtensions
-	eBatchPutTaxRegistrationResponse                                     smithy.SchemaExtensions
-	eBatchPutTaxRegistrationResponse_status                              smithy.SchemaExtensions
-	eBatchPutTaxRegistrationResponse_errors                              smithy.SchemaExtensions
-	eDeleteSupplementalTaxRegistrationRequest                            smithy.SchemaExtensions
-	eDeleteSupplementalTaxRegistrationRequest_authorityId                smithy.SchemaExtensions
-	eDeleteSupplementalTaxRegistrationResponse                           smithy.SchemaExtensions
-	eDeleteTaxRegistrationRequest                                        smithy.SchemaExtensions
-	eDeleteTaxRegistrationRequest_accountId                              smithy.SchemaExtensions
-	eDeleteTaxRegistrationResponse                                       smithy.SchemaExtensions
-	eGetTaxExemptionTypesRequest                                         smithy.SchemaExtensions
-	eGetTaxExemptionTypesResponse                                        smithy.SchemaExtensions
-	eGetTaxExemptionTypesResponse_taxExemptionTypes                      smithy.SchemaExtensions
-	eGetTaxInheritanceRequest                                            smithy.SchemaExtensions
-	eGetTaxInheritanceResponse                                           smithy.SchemaExtensions
-	eGetTaxInheritanceResponse_heritageStatus                            smithy.SchemaExtensions
-	eGetTaxRegistrationDocumentRequest                                   smithy.SchemaExtensions
-	eGetTaxRegistrationDocumentRequest_destinationS3Location             smithy.SchemaExtensions
-	eGetTaxRegistrationDocumentRequest_taxDocumentMetadata               smithy.SchemaExtensions
-	eGetTaxRegistrationDocumentResponse                                  smithy.SchemaExtensions
-	eGetTaxRegistrationDocumentResponse_destinationFilePath              smithy.SchemaExtensions
-	eGetTaxRegistrationDocumentResponse_presignedS3Url                   smithy.SchemaExtensions
-	eGetTaxRegistrationRequest                                           smithy.SchemaExtensions
-	eGetTaxRegistrationRequest_accountId                                 smithy.SchemaExtensions
-	eGetTaxRegistrationResponse                                          smithy.SchemaExtensions
-	eGetTaxRegistrationResponse_taxRegistration                          smithy.SchemaExtensions
-	eListSupplementalTaxRegistrationsRequest                             smithy.SchemaExtensions
-	eListSupplementalTaxRegistrationsRequest_maxResults                  smithy.SchemaExtensions
-	eListSupplementalTaxRegistrationsRequest_nextToken                   smithy.SchemaExtensions
-	eListSupplementalTaxRegistrationsResponse                            smithy.SchemaExtensions
-	eListSupplementalTaxRegistrationsResponse_taxRegistrations           smithy.SchemaExtensions
-	eListSupplementalTaxRegistrationsResponse_nextToken                  smithy.SchemaExtensions
-	eListTaxExemptionsRequest                                            smithy.SchemaExtensions
-	eListTaxExemptionsRequest_maxResults                                 smithy.SchemaExtensions
-	eListTaxExemptionsRequest_nextToken                                  smithy.SchemaExtensions
-	eListTaxExemptionsResponse                                           smithy.SchemaExtensions
-	eListTaxExemptionsResponse_nextToken                                 smithy.SchemaExtensions
-	eListTaxExemptionsResponse_taxExemptionDetailsMap                    smithy.SchemaExtensions
-	eListTaxRegistrationsRequest                                         smithy.SchemaExtensions
-	eListTaxRegistrationsRequest_maxResults                              smithy.SchemaExtensions
-	eListTaxRegistrationsRequest_nextToken                               smithy.SchemaExtensions
-	eListTaxRegistrationsResponse                                        smithy.SchemaExtensions
-	eListTaxRegistrationsResponse_accountDetails                         smithy.SchemaExtensions
-	eListTaxRegistrationsResponse_nextToken                              smithy.SchemaExtensions
-	ePutSupplementalTaxRegistrationRequest                               smithy.SchemaExtensions
-	ePutSupplementalTaxRegistrationRequest_taxRegistrationEntry          smithy.SchemaExtensions
-	ePutSupplementalTaxRegistrationResponse                              smithy.SchemaExtensions
-	ePutSupplementalTaxRegistrationResponse_authorityId                  smithy.SchemaExtensions
-	ePutSupplementalTaxRegistrationResponse_status                       smithy.SchemaExtensions
-	ePutTaxExemptionRequest                                              smithy.SchemaExtensions
-	ePutTaxExemptionRequest_accountIds                                   smithy.SchemaExtensions
-	ePutTaxExemptionRequest_authority                                    smithy.SchemaExtensions
-	ePutTaxExemptionRequest_exemptionType                                smithy.SchemaExtensions
-	ePutTaxExemptionRequest_exemptionCertificate                         smithy.SchemaExtensions
-	ePutTaxExemptionResponse                                             smithy.SchemaExtensions
-	ePutTaxExemptionResponse_caseId                                      smithy.SchemaExtensions
-	ePutTaxInheritanceRequest                                            smithy.SchemaExtensions
-	ePutTaxInheritanceRequest_heritageStatus                             smithy.SchemaExtensions
-	ePutTaxInheritanceResponse                                           smithy.SchemaExtensions
-	ePutTaxRegistrationRequest                                           smithy.SchemaExtensions
-	ePutTaxRegistrationRequest_accountId                                 smithy.SchemaExtensions
-	ePutTaxRegistrationRequest_taxRegistrationEntry                      smithy.SchemaExtensions
-	ePutTaxRegistrationResponse                                          smithy.SchemaExtensions
-	ePutTaxRegistrationResponse_status                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.taxsettings"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchDeleteTaxRegistration                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchDeleteTaxRegistration"}
-	iBatchGetTaxExemptions                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchGetTaxExemptions"}
-	iBatchPutTaxRegistration                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchPutTaxRegistration"}
-	iDeleteSupplementalTaxRegistration         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DeleteSupplementalTaxRegistration"}
-	iDeleteTaxRegistration                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DeleteTaxRegistration"}
-	iGetTaxExemptionTypes                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxExemptionTypes"}
-	iGetTaxInheritance                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxInheritance"}
-	iGetTaxRegistration                        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxRegistration"}
-	iGetTaxRegistrationDocument                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxRegistrationDocument"}
-	iListSupplementalTaxRegistrations          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListSupplementalTaxRegistrations"}
-	iListTaxExemptions                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListTaxExemptions"}
-	iListTaxRegistrations                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListTaxRegistrations"}
-	iPutSupplementalTaxRegistration            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutSupplementalTaxRegistration"}
-	iPutTaxExemption                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxExemption"}
-	iPutTaxInheritance                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxInheritance"}
-	iPutTaxRegistration                        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxRegistration"}
-	i_TaxSettings                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxSettings"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccessDeniedException"}
-	iAccountDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccountDetails"}
-	i_AccountDetailsList                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccountDetailsList"}
-	i_AccountId                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccountId"}
-	i_AccountIds                               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccountIds"}
-	iAccountMetaData                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccountMetaData"}
-	i_AccountName                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AccountName"}
-	iAdditionalInfoRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AdditionalInfoRequest"}
-	iAdditionalInfoResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AdditionalInfoResponse"}
-	iAddress                                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Address"}
-	i_AddressLine1                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AddressLine1"}
-	i_AddressLine2                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AddressLine2"}
-	i_AddressLine3                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AddressLine3"}
-	i_AddressRoleMap                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AddressRoleMap"}
-	iAddressRoleType                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AddressRoleType"}
-	iAttachmentUploadException                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "AttachmentUploadException"}
-	i_Authorities                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Authorities"}
-	iAuthority                                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Authority"}
-	iBatchDeleteTaxRegistrationError           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchDeleteTaxRegistrationError"}
-	i_BatchDeleteTaxRegistrationErrors         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchDeleteTaxRegistrationErrors"}
-	iBatchPutTaxRegistrationError              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchPutTaxRegistrationError"}
-	i_BatchPutTaxRegistrationErrors            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchPutTaxRegistrationErrors"}
-	iBelgiumAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BelgiumAdditionalInfo"}
-	iBrazilAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BrazilAdditionalInfo"}
-	i_BusinessNumber                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BusinessNumber"}
-	i_BusinessRegistrationNumber               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BusinessRegistrationNumber"}
-	i_BusinessRepresentativeName               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BusinessRepresentativeName"}
-	iCanadaAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CanadaAdditionalInfo"}
-	i_CanadaProvincialSalesTaxIdString         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CanadaProvincialSalesTaxIdString"}
-	i_CanadaQuebecSalesTaxNumberString         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CanadaQuebecSalesTaxNumberString"}
-	i_CanadaRetailSalesTaxNumberString         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CanadaRetailSalesTaxNumberString"}
-	iCaseCreationLimitExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CaseCreationLimitExceededException"}
-	i_CcmCode                                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CcmCode"}
-	i_CertifiedEmailId                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CertifiedEmailId"}
-	iChileAdditionalInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ChileAdditionalInfo"}
-	iChileDocumentType                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ChileDocumentType"}
-	i_CigNumber                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CigNumber"}
-	i_City                                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "City"}
-	iColombiaAdditionalInfo                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ColombiaAdditionalInfo"}
-	i_ColombiaResponsabilidadCode              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ColombiaResponsabilidadCode"}
-	i_ColombiaResponsabilidadesList            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ColombiaResponsabilidadesList"}
-	i_ColombiaTipoContribuyenteCode            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ColombiaTipoContribuyenteCode"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ConflictException"}
-	i_ContractingAuthorityCode                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ContractingAuthorityCode"}
-	i_CountryCode                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CountryCode"}
-	i_CupNumber                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CupNumber"}
-	iCustomerType                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "CustomerType"}
-	i_DateOfBirth                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DateOfBirth"}
-	i_DateString                               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DateString"}
-	i_DecisionNumber                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DecisionNumber"}
-	i_DestinationFilePath                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DestinationFilePath"}
-	iDestinationS3Location                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DestinationS3Location"}
-	i_DisplayName                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DisplayName"}
-	i_District                                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "District"}
-	i_EconomicIdentificationNumber             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "EconomicIdentificationNumber"}
-	iEgyptAdditionalInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "EgyptAdditionalInfo"}
-	i_ElectronicTransactionCodeNumber          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ElectronicTransactionCodeNumber"}
-	i_EnterpriseIdentificationNumber           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "EnterpriseIdentificationNumber"}
-	iEntityExemptionAccountStatus              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "EntityExemptionAccountStatus"}
-	i_ErrorCode                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ErrorCode"}
-	i_ErrorMessage                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ErrorMessage"}
-	iEstoniaAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "EstoniaAdditionalInfo"}
-	iExemptionCertificate                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ExemptionCertificate"}
-	i_ExemptionDocumentName                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ExemptionDocumentName"}
-	i_ExemptionFileBlob                        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ExemptionFileBlob"}
-	i_FieldName                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "FieldName"}
-	i_FileBlob                                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "FileBlob"}
-	iFranceAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "FranceAdditionalInfo"}
-	i_GenericString                            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GenericString"}
-	iGeorgiaAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GeorgiaAdditionalInfo"}
-	iGermanyAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GermanyAdditionalInfo"}
-	iGreeceAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GreeceAdditionalInfo"}
-	iHeritageStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "HeritageStatus"}
-	iIndiaAdditionalInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IndiaAdditionalInfo"}
-	i_IndividualRegistrationNumber             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IndividualRegistrationNumber"}
-	iIndonesiaAdditionalInfo                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IndonesiaAdditionalInfo"}
-	iIndonesiaTaxRegistrationNumberType        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IndonesiaTaxRegistrationNumberType"}
-	iIndustries                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Industries"}
-	i_InheritanceObtainedReason                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "InheritanceObtainedReason"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "InternalServerException"}
-	iIsraelAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IsraelAdditionalInfo"}
-	iIsraelCustomerType                        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IsraelCustomerType"}
-	iIsraelDealerType                          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "IsraelDealerType"}
-	iItalyAdditionalInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ItalyAdditionalInfo"}
-	i_ItemOfBusiness                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ItemOfBusiness"}
-	iJurisdiction                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Jurisdiction"}
-	iKenyaAdditionalInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "KenyaAdditionalInfo"}
-	i_KepEmailId                               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "KepEmailId"}
-	i_LegalName                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "LegalName"}
-	i_LegalNatureCode                          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "LegalNatureCode"}
-	i_LineOfBusiness                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "LineOfBusiness"}
-	iMalaysiaAdditionalInfo                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MalaysiaAdditionalInfo"}
-	iMalaysiaServiceTaxCode                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MalaysiaServiceTaxCode"}
-	i_MalaysiaServiceTaxCodesList              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MalaysiaServiceTaxCodesList"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MaxResults"}
-	iMexicoAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MexicoAdditionalInfo"}
-	i_MexicoCfdiUsageCode                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MexicoCfdiUsageCode"}
-	i_MexicoTaxRegimeCode                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MexicoTaxRegimeCode"}
-	i_MexicoTaxRegimeFullName                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MexicoTaxRegimeFullName"}
-	iMonacoAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "MonacoAdditionalInfo"}
-	iNewZealandAdditionalInfo                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "NewZealandAdditionalInfo"}
-	i_NewZealandPeppolId                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "NewZealandPeppolId"}
-	iNorwayAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "NorwayAdditionalInfo"}
-	i_NorwayPeppolId                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "NorwayPeppolId"}
-	iNorwayTaxRegistrationNumberType           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "NorwayTaxRegistrationNumberType"}
-	i_PaginationTokenString                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PaginationTokenString"}
-	i_Pan                                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Pan"}
-	i_PaymentVoucherNumber                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PaymentVoucherNumber"}
-	i_PeppolId                                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PeppolId"}
-	iPersonType                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PersonType"}
-	iPhilippinesAdditionalInfo                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PhilippinesAdditionalInfo"}
-	iPolandAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PolandAdditionalInfo"}
-	iPolandTaxRegistrationNumberType           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PolandTaxRegistrationNumberType"}
-	i_PostalCode                               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PostalCode"}
-	i_PpnExceptionDesignationCode              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PpnExceptionDesignationCode"}
-	i_RegistrationId                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "RegistrationId"}
-	iRegistrationType                          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "RegistrationType"}
-	i_RegistryCommercialCode                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "RegistryCommercialCode"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ResourceNotFoundException"}
-	iRomaniaAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "RomaniaAdditionalInfo"}
-	i_S3BucketName                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "S3BucketName"}
-	i_S3Key                                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "S3Key"}
-	i_S3Prefix                                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "S3Prefix"}
-	iSaudiArabiaAdditionalInfo                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SaudiArabiaAdditionalInfo"}
-	iSaudiArabiaTaxRegistrationNumberType      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SaudiArabiaTaxRegistrationNumberType"}
-	i_SdiAccountId                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SdiAccountId"}
-	i_SecondaryTaxId                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SecondaryTaxId"}
-	iSector                                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Sector"}
-	i_Seller                                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Seller"}
-	i_SirenNumber                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SirenNumber"}
-	iSourceS3Location                          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SourceS3Location"}
-	iSouthKoreaAdditionalInfo                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SouthKoreaAdditionalInfo"}
-	iSpainAdditionalInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SpainAdditionalInfo"}
-	i_State                                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "State"}
-	i_StatusReasonCode                         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "StatusReasonCode"}
-	i_StatusReasonMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "StatusReasonMessage"}
-	i_Steuernummer                             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Steuernummer"}
-	iSupplementalTaxRegistration               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SupplementalTaxRegistration"}
-	iSupplementalTaxRegistrationEntry          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SupplementalTaxRegistrationEntry"}
-	i_SupplementalTaxRegistrationList          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SupplementalTaxRegistrationList"}
-	iSupplementalTaxRegistrationType           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "SupplementalTaxRegistrationType"}
-	i_TaxCode                                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxCode"}
-	i_TaxDocumentAccessToken                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxDocumentAccessToken"}
-	iTaxDocumentMetadata                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxDocumentMetadata"}
-	i_TaxDocumentMetadatas                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxDocumentMetadatas"}
-	i_TaxDocumentName                          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxDocumentName"}
-	iTaxExemption                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxExemption"}
-	iTaxExemptionDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxExemptionDetails"}
-	i_TaxExemptionDetailsMap                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxExemptionDetailsMap"}
-	i_TaxExemptions                            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxExemptions"}
-	iTaxExemptionType                          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxExemptionType"}
-	i_TaxExemptionTypes                        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxExemptionTypes"}
-	i_TaxInformationNumber                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxInformationNumber"}
-	iTaxInheritanceDetails                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxInheritanceDetails"}
-	i_TaxOffice                                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxOffice"}
-	iTaxRegistration                           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistration"}
-	iTaxRegistrationDocFile                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationDocFile"}
-	iTaxRegistrationDocument                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationDocument"}
-	i_TaxRegistrationDocuments                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationDocuments"}
-	iTaxRegistrationEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationEntry"}
-	iTaxRegistrationNumberType                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationNumberType"}
-	iTaxRegistrationStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationStatus"}
-	iTaxRegistrationStatusReason               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationStatusReason"}
-	iTaxRegistrationType                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationType"}
-	iTaxRegistrationWithJurisdiction           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TaxRegistrationWithJurisdiction"}
-	iTurkeyAdditionalInfo                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "TurkeyAdditionalInfo"}
-	i_UaeEmiratesId                            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UaeEmiratesId"}
-	i_UaePeppolId                              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UaePeppolId"}
-	iUaeTaxRegistrationNumberType              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UaeTaxRegistrationNumberType"}
-	i_UaeTradeLicenseNumber                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UaeTradeLicenseNumber"}
-	iUkraineAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UkraineAdditionalInfo"}
-	iUkraineTrnType                            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UkraineTrnType"}
-	i_UniqueIdentificationNumber               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UniqueIdentificationNumber"}
-	iUnitedArabEmiratesAdditionalInfo          = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UnitedArabEmiratesAdditionalInfo"}
-	i_Url                                      = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "Url"}
-	iUzbekistanAdditionalInfo                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UzbekistanAdditionalInfo"}
-	iUzbekistanTaxRegistrationNumberType       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "UzbekistanTaxRegistrationNumberType"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ValidationException"}
-	iValidationExceptionErrorCode              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ValidationExceptionErrorCode"}
-	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ValidationExceptionFieldList"}
-	i_VatRegistrationNumber                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "VatRegistrationNumber"}
-	iVerificationDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "VerificationDetails"}
-	iVietnamAdditionalInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "VietnamAdditionalInfo"}
-	iBatchDeleteTaxRegistrationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchDeleteTaxRegistrationRequest"}
-	iBatchDeleteTaxRegistrationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchDeleteTaxRegistrationResponse"}
-	iBatchGetTaxExemptionsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchGetTaxExemptionsRequest"}
-	iBatchGetTaxExemptionsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchGetTaxExemptionsResponse"}
-	iBatchPutTaxRegistrationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchPutTaxRegistrationRequest"}
-	iBatchPutTaxRegistrationResponse           = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "BatchPutTaxRegistrationResponse"}
-	iDeleteSupplementalTaxRegistrationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DeleteSupplementalTaxRegistrationRequest"}
-	iDeleteSupplementalTaxRegistrationResponse = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DeleteSupplementalTaxRegistrationResponse"}
-	iDeleteTaxRegistrationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DeleteTaxRegistrationRequest"}
-	iDeleteTaxRegistrationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "DeleteTaxRegistrationResponse"}
-	iGetTaxExemptionTypesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxExemptionTypesRequest"}
-	iGetTaxExemptionTypesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxExemptionTypesResponse"}
-	iGetTaxInheritanceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxInheritanceRequest"}
-	iGetTaxInheritanceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxInheritanceResponse"}
-	iGetTaxRegistrationDocumentRequest         = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxRegistrationDocumentRequest"}
-	iGetTaxRegistrationDocumentResponse        = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxRegistrationDocumentResponse"}
-	iGetTaxRegistrationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxRegistrationRequest"}
-	iGetTaxRegistrationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "GetTaxRegistrationResponse"}
-	iListSupplementalTaxRegistrationsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListSupplementalTaxRegistrationsRequest"}
-	iListSupplementalTaxRegistrationsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListSupplementalTaxRegistrationsResponse"}
-	iListTaxExemptionsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListTaxExemptionsRequest"}
-	iListTaxExemptionsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListTaxExemptionsResponse"}
-	iListTaxRegistrationsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListTaxRegistrationsRequest"}
-	iListTaxRegistrationsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "ListTaxRegistrationsResponse"}
-	iPutSupplementalTaxRegistrationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutSupplementalTaxRegistrationRequest"}
-	iPutSupplementalTaxRegistrationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutSupplementalTaxRegistrationResponse"}
-	iPutTaxExemptionRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxExemptionRequest"}
-	iPutTaxExemptionResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxExemptionResponse"}
-	iPutTaxInheritanceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxInheritanceRequest"}
-	iPutTaxInheritanceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxInheritanceResponse"}
-	iPutTaxRegistrationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxRegistrationRequest"}
-	iPutTaxRegistrationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.taxsettings", Name: "PutTaxRegistrationResponse"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e8bx9,
+	e4diu,
+	eDfps,
+	e0ojB,
+	ezi3U,
+	e7zwH,
+	eClVg,
+	eaPNw,
+	eK5rm,
+	eK0h4,
+	ee8jk,
+	e6qaX,
+	exfPa,
+	ekUEm,
+	ehu11,
+	eDIFe,
+	e7xXl,
+	erhKV, eeVOu,
+	en46r, e3jLa, e4t62, eZ3Cn, echLt,
+	euVQC, e4BPd,
+	eB6R6,
+	emXjj, eZbOX,
+	ea8G0, eaDNU, eqDi7, eJplQ, ewbpe, eIghV,
+	ejeT1,
+	elbAY, eBLrD, e0Un0, eqXSW, eCOEh, entED, eWotU, eTSHb, eEVJK, eD4Xl, e26Y5, eNQcy, e14wi, eaxeh, eh2v2, eku0F, epI55, eA95h, el7L5, erEsE, eYUfz, eePGP, eYTLT, etJ48, eUs2Q, e4GEq, eRP95, eDtAX, eeoVU, euJIk,
+	eRXlC, eWohZ, eBmZf, eIHej, e8SZ7, e2iSd, eEfpQ, ej3SL, e5Fvj, ek5RI, eIqfc, eOo6U, epGGH, erooB, erjcO, erMLW, eZe1G, ecFCW, eLImf, enK1G, emgVs, edkgl, ejWB7, eG1nW, e25aL, eRUjx, eN3HA, ei8HO, e0tlO, eGv9w, eLT86, eWFLa, eEVXV,
+	eghYo, eaJDa, eZHzd, eRdoN, e7NSI, e9lZB, eWQwL, eluvN, eNlgt,
+	eWZK9,
+	e9GqX,
+	eUMiV,
+	eqTXY, ee4JS, eGoCS,
+	eYpJw, ecN4s, e1Caf, euTtj,
+	ed44Y, ePAbO,
+	efmvT, e86Yh,
+	em0cC, eyJkK, eFDIZ,
+	eTO0Y, eBzkq, e8Gxz, e1qg8,
+	eDcAJ, etdMB,
+	eq7PP, e3pF3, eIO21, edsan,
+	eS9Za, emlwi,
+	ez0iG, et6lp, e5KTK,
+	eI4ln, eAPPn, eWykX,
+	eBEuR,
+	e2GYa,
+	eb4cH,
+	eJCI3, eiadA, e6pmm, eXgwJ, efVgv,
+	entOA,
+	el3GU,
+	eJ2Lq,
+	ezkjh, eFb2f,
+	emlYd,
+	eFk0s,
+	ezmir, epGhs, eg7CW,
+	eZ93y, eNs8U, e0AzI,
+	errTa,
+	eJWCp,
+	ec16F, e0V6E, eKV2D, eiT54,
+	eLQdr,
+	edxpQ, ezRgi,
+	eqPK3,
+	erXRE, eXdI4, eK61n,
+	eyCd5,
+	eMJqC,
+	eT5IS,
+	ewZZA, eCrIA, e3jvH,
+	e7gbf,
+	e5dUo,
+	euo82,
+	eK99i,
+	eR99Y, eJc4P, eueS9,
+	eKtJd,
+	e7l8Y,
+	eRjfK,
+	ejShN, e0Qj7, eQtd7,
+	ep9K9,
+	e5Iq8,
+	eBPnE, eBfYc, e8KxV, eUQJ2, eEzYA,
+	ew8IN,
+	euPT3,
+	exC8x, eGJTh,
+	eDYob, eeQNi, eu7Oq,
+	eAPtB,
+	eIpcQ,
+	esd5f,
+	e728H,
+	eYrd0, eHWuY, ed72c,
+	eLQh6,
+	e57e9, eVwPd,
+	eL6ph, eDXKM, em7NR,
+	egu9U, eHFBj,
+	eF5l2, e6huc, eiQba,
+	eXqJd, ee9OF,
+	ekVlV,
+	ehqlL, ePEMe, egOqw, eZeom,
+	eRS4e, eF0To, eVoCZ, eL9f8, e1Oo4,
+	e1uki, er1sL, ekefv, evqii, emDF9, ed4PJ, e2IAy,
+	eI6SI,
+	ew1MU, eFXmQ, e40Qc,
+	eCm96, eop6e, eihK9,
+	eK0pM, e2Kit, eyDfC,
+	emdzs, e0aNW, eya4T,
+	eaJzI, e8590, ej3jD, e9pig, ebrys, exReJ,
+	ePK1s,
+	e4pTg, eKd3O, eFzaf,
+	eR702, epuqf,
+	elK1T,
+	erTU6,
+	eQOmE,
+	eVGSR,
+	eot78, eEDtm, eYnTh, eUu15,
+	evOd0, eZ5ao, egKbC, eGKEo, ejAfi,
+	enLbs, eZfK7,
+	eXYwW,
+	eYA4J, e96bA, e55nT, e3bK6,
+	eIjn5,
+	e4E8w,
+	ebCa9,
+	eu02f, eIFYJ,
+	ezyPY, e2GR6,
+	eTaWl,
+	esVda, eiyuP, eMCzP,
+	eKh25,
+	edrzT, eNFjK, etUi9,
+	eHaBP,
+	enbkE,
+	eehkE,
+	exprF,
+	e80eA, eTM4C, eWASE, eP2bT,
+	edPzQ, evFwk,
+	efTEZ, eZzxf, eB1YX, e2DNq,
+	ed5Wj, e9oBZ, eWmZI, eSUxk,
+	edzxD,
+	ehKFy,
+	ep3uH,
+	eZfr9, eI1M1, eFxLY,
+	elgGN,
+	evunP, ezfzD, eVp3V,
+	eaeyY, eaL9D,
+	eoY9E,
+	ey6pM,
+	eHwmy,
+	eAKL2, e4Nd5,
+	eO4H4, eDRtF, eMzP2, eZyfv,
+	ezUxq,
+	ef0N0,
+	epJSo, eAf1h, enT6l, e18T9,
+	ewO0D,
+	eCqip,
+	efYRR, efNf4, eykMD,
+	elhYg, e9wjg, edPXu, efN9g,
+	eejlu, eRq8o,
+	e6SLx,
+	eWNaZ,
+	e2i90,
+	eIjFt,
+	enQFP, eCIkU, eij36, eus5j, eqml8, esq2F, eF4YH,
+	e9wNa, eeUQa, eDry5, esppm, eMAml,
+	e06Lp, eGwev,
+	e3jhZ, eRYWm,
+	ehXqe,
+	e7NJa,
+	eXV1Q, eENCL, eKfFv,
+	enP0h, erXpF,
+	ekrBM,
+	eWuno, e37eI, ekxWd, e4lIu, ecgfw, ejhL4, eVEqT,
+	ebAwd, eqTg9, enMDT, etwDv, evpgD,
+	ekVJk, e4sfS, eeOtV,
+	e8THq, e7059,
+	eokvF, ehbLE, eMmVP, e61v4,
+	eSKGn, eRD6l,
+	eQbYb,
+	eEDRm, eqGFE, eBPof,
+	ePQk8,
+	eCoXT, ebuCi, ec38C, e7WhZ, e47GC, eDodi, eLOUD, eOY3g, eNLOa, eqgUI, eaixD,
+	eEQNR, eZtXS, e77eq,
+	eqLkh, e32sG, esnw2,
+	eYVV9, evzHI,
+	ezVky, eI8h1, e7DT3, eepp6, eabpy, e4I8E, ecoCv, ejz10, eCUGs,
+	etStE, ejTBW, eNMcO,
+	eEYvu, eHwKj, ebv0X, euJz4, eUqjZ,
+	eJszl, eMrcu, e3FPg,
+	eIjo5, eOTQ6, ep4gD, em2hn, eQT7s, ehNeu, eikpL, eKs2u, e1Vks, erFfE, eLzPV, ehXzO, e5bMh, eLReg, eFW1M,
+	eYVXZ, el2bk, e5OOV, eTvow, e5bPw, eyyGl, eqhpf, elrie, essTs, eZxWq, e5xrT,
+	eACvn, eMKe0, eX7VV, e5aOU, e0Q3n,
+	ekU1F,
+	eD2I5,
+	eXUq9, ejRqa, eRkT0,
+	enNhV,
+	eIgP1, e8t8g,
+	eX8Lv, eQVwz, eppFd,
+	elEoi,
+	e1qAh, ey5Og, ew56I, ecHkt, eMSem,
+	e0vDA,
+	eOPOD, eYSpe, eS7Cj,
+	eMC7a, eC94e, eE0tB,
+	eOfYK, eCVAt, eSqsV, egzqr,
+	eSEsy, e7onJ, e8UJ2, eGMNy, e1LzZ, eX0dQ, eGH3O, e6oYF,
+	eaupK, eAgyP,
+	ein10, efRly,
+	edw0u,
+	evaNT, eS4X2, e1al6,
+	eXkJg, eAroT, eLaKb, epQY2, e25LG, e9Ozw,
+	eA1Rq, efEEj,
+	ehm4o, ealKr,
+	eKbpI, e2q0Z,
+	eq9nJ, eiRVP, eQyxm,
+	evy34, eidpJ, erZpD,
+	eSfGh, e9sEL, eWzR9,
+	e418W, euWST,
+	eZeKb,
+	ejLK0, ebJ99,
+	et1ON,
+	e7YwW,
+	eTw6a, eOrRY,
+	eli2A,
+	eP8dp, eWw9y,
+	erAY0, ehN3Z, e3HFZ,
+	edH6I, eqG8w, ePykC,
+	epZv8, eLn2N,
+	eKVsV, eVcDG,
+	e7F2r, enAFB, echiV,
+	eASeG, e3P84, e2R0t,
+	evoR3, eNIK9, eDoAn,
+	e4tK6, emgV1, eISs0,
+	eH4mq, e2hfH, eTFYt,
+	e6PjR, efz17, eTNgY,
+	e98Ph, eHfgF,
+	e2fZ1, e5jWj, eD5Xf,
+	e9xHW, eeihc, eMxKV, ejKF9, ex9Le,
+	eDCN0, eKeYw,
+	eHNKQ, euAPw,
+	eKJuC,
+	e5wZd, er4vB, e3hK1,
+	eVlcs, ezzxs smithy.SchemaExtensions
+
+var i8bx9 = n("BatchDeleteTaxRegistration")
+var i4diu = n("BatchGetTaxExemptions")
+var iDfps = n("BatchPutTaxRegistration")
+var i0ojB = n("DeleteSupplementalTaxRegistration")
+var izi3U = n("DeleteTaxRegistration")
+var i7zwH = n("GetTaxExemptionTypes")
+var iClVg = n("GetTaxInheritance")
+var iaPNw = n("GetTaxRegistration")
+var iK5rm = n("GetTaxRegistrationDocument")
+var iK0h4 = n("ListSupplementalTaxRegistrations")
+var ie8jk = n("ListTaxExemptions")
+var i6qaX = n("ListTaxRegistrations")
+var ixfPa = n("PutSupplementalTaxRegistration")
+var ikUEm = n("PutTaxExemption")
+var ihu11 = n("PutTaxInheritance")
+var iDIFe = n("PutTaxRegistration")
+var i7xXl = n("TaxSettings")
+var irhKV = n("AccessDeniedException")
+var in46r = n("AccountDetails")
+var iuVQC = n("AccountDetailsList")
+var iB6R6 = n("AccountId")
+var imXjj = n("AccountIds")
+var ia8G0 = n("AccountMetaData")
+var ijeT1 = n("AccountName")
+var ilbAY = n("AdditionalInfoRequest")
+var iRXlC = n("AdditionalInfoResponse")
+var ighYo = n("Address")
+var iWZK9 = n("AddressLine1")
+var i9GqX = n("AddressLine2")
+var iUMiV = n("AddressLine3")
+var iqTXY = n("AddressRoleMap")
+var iYpJw = n("AddressRoleType")
+var id44Y = n("AttachmentUploadException")
+var ifmvT = n("Authorities")
+var im0cC = n("Authority")
+var iTO0Y = n("BatchDeleteTaxRegistrationError")
+var iDcAJ = n("BatchDeleteTaxRegistrationErrors")
+var iq7PP = n("BatchPutTaxRegistrationError")
+var iS9Za = n("BatchPutTaxRegistrationErrors")
+var iz0iG = n("BelgiumAdditionalInfo")
+var iI4ln = n("BrazilAdditionalInfo")
+var iBEuR = n("BusinessNumber")
+var i2GYa = n("BusinessRegistrationNumber")
+var ib4cH = n("BusinessRepresentativeName")
+var iJCI3 = n("CanadaAdditionalInfo")
+var intOA = n("CanadaProvincialSalesTaxIdString")
+var il3GU = n("CanadaQuebecSalesTaxNumberString")
+var iJ2Lq = n("CanadaRetailSalesTaxNumberString")
+var izkjh = n("CaseCreationLimitExceededException")
+var imlYd = n("CcmCode")
+var iFk0s = n("CertifiedEmailId")
+var izmir = n("ChileAdditionalInfo")
+var iZ93y = n("ChileDocumentType")
+var irrTa = n("CigNumber")
+var iJWCp = n("City")
+var ic16F = n("ColombiaAdditionalInfo")
+var iLQdr = n("ColombiaResponsabilidadCode")
+var idxpQ = n("ColombiaResponsabilidadesList")
+var iqPK3 = n("ColombiaTipoContribuyenteCode")
+var irXRE = n("ConflictException")
+var iyCd5 = n("ContractingAuthorityCode")
+var iMJqC = n("CountryCode")
+var iT5IS = n("CupNumber")
+var iwZZA = n("CustomerType")
+var i7gbf = n("DateOfBirth")
+var i5dUo = n("DateString")
+var iuo82 = n("DecisionNumber")
+var iK99i = n("DestinationFilePath")
+var iR99Y = n("DestinationS3Location")
+var iKtJd = n("DisplayName")
+var i7l8Y = n("District")
+var iRjfK = n("EconomicIdentificationNumber")
+var ijShN = n("EgyptAdditionalInfo")
+var ip9K9 = n("ElectronicTransactionCodeNumber")
+var i5Iq8 = n("EnterpriseIdentificationNumber")
+var iBPnE = n("EntityExemptionAccountStatus")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var ixC8x = n("EstoniaAdditionalInfo")
+var iDYob = n("ExemptionCertificate")
+var iAPtB = n("ExemptionDocumentName")
+var iIpcQ = n("ExemptionFileBlob")
+var isd5f = n("FieldName")
+var i728H = n("FileBlob")
+var iYrd0 = n("FranceAdditionalInfo")
+var iLQh6 = n("GenericString")
+var i57e9 = n("GeorgiaAdditionalInfo")
+var iL6ph = n("GermanyAdditionalInfo")
+var igu9U = n("GreeceAdditionalInfo")
+var iF5l2 = n("HeritageStatus")
+var iXqJd = n("IndiaAdditionalInfo")
+var ikVlV = n("IndividualRegistrationNumber")
+var ihqlL = n("IndonesiaAdditionalInfo")
+var iRS4e = n("IndonesiaTaxRegistrationNumberType")
+var i1uki = n("Industries")
+var iI6SI = n("InheritanceObtainedReason")
+var iw1MU = n("InternalServerException")
+var iCm96 = n("IsraelAdditionalInfo")
+var iK0pM = n("IsraelCustomerType")
+var imdzs = n("IsraelDealerType")
+var iaJzI = n("ItalyAdditionalInfo")
+var iPK1s = n("ItemOfBusiness")
+var i4pTg = n("Jurisdiction")
+var iR702 = n("KenyaAdditionalInfo")
+var ilK1T = n("KepEmailId")
+var irTU6 = n("LegalName")
+var iQOmE = n("LegalNatureCode")
+var iVGSR = n("LineOfBusiness")
+var iot78 = n("MalaysiaAdditionalInfo")
+var ivOd0 = n("MalaysiaServiceTaxCode")
+var inLbs = n("MalaysiaServiceTaxCodesList")
+var iXYwW = n("MaxResults")
+var iYA4J = n("MexicoAdditionalInfo")
+var iIjn5 = n("MexicoCfdiUsageCode")
+var i4E8w = n("MexicoTaxRegimeCode")
+var ibCa9 = n("MexicoTaxRegimeFullName")
+var iu02f = n("MonacoAdditionalInfo")
+var izyPY = n("NewZealandAdditionalInfo")
+var iTaWl = n("NewZealandPeppolId")
+var isVda = n("NorwayAdditionalInfo")
+var iKh25 = n("NorwayPeppolId")
+var idrzT = n("NorwayTaxRegistrationNumberType")
+var iHaBP = n("PaginationTokenString")
+var inbkE = n("Pan")
+var iehkE = n("PaymentVoucherNumber")
+var ixprF = n("PeppolId")
+var i80eA = n("PersonType")
+var idPzQ = n("PhilippinesAdditionalInfo")
+var ifTEZ = n("PolandAdditionalInfo")
+var id5Wj = n("PolandTaxRegistrationNumberType")
+var idzxD = n("PostalCode")
+var ihKFy = n("PpnExceptionDesignationCode")
+var ip3uH = n("RegistrationId")
+var iZfr9 = n("RegistrationType")
+var ilgGN = n("RegistryCommercialCode")
+var ivunP = n("ResourceNotFoundException")
+var iaeyY = n("RomaniaAdditionalInfo")
+var ioY9E = n("S3BucketName")
+var iy6pM = n("S3Key")
+var iHwmy = n("S3Prefix")
+var iAKL2 = n("SaudiArabiaAdditionalInfo")
+var iO4H4 = n("SaudiArabiaTaxRegistrationNumberType")
+var izUxq = n("SdiAccountId")
+var if0N0 = n("SecondaryTaxId")
+var ipJSo = n("Sector")
+var iwO0D = n("Seller")
+var iCqip = n("SirenNumber")
+var ifYRR = n("SourceS3Location")
+var ilhYg = n("SouthKoreaAdditionalInfo")
+var iejlu = n("SpainAdditionalInfo")
+var i6SLx = n("State")
+var iWNaZ = n("StatusReasonCode")
+var i2i90 = n("StatusReasonMessage")
+var iIjFt = n("Steuernummer")
+var inQFP = n("SupplementalTaxRegistration")
+var i9wNa = n("SupplementalTaxRegistrationEntry")
+var i06Lp = n("SupplementalTaxRegistrationList")
+var i3jhZ = n("SupplementalTaxRegistrationType")
+var ihXqe = n("TaxCode")
+var i7NJa = n("TaxDocumentAccessToken")
+var iXV1Q = n("TaxDocumentMetadata")
+var inP0h = n("TaxDocumentMetadatas")
+var ikrBM = n("TaxDocumentName")
+var iWuno = n("TaxExemption")
+var ibAwd = n("TaxExemptionDetails")
+var ikVJk = n("TaxExemptionDetailsMap")
+var i8THq = n("TaxExemptions")
+var iokvF = n("TaxExemptionType")
+var iSKGn = n("TaxExemptionTypes")
+var iQbYb = n("TaxInformationNumber")
+var iEDRm = n("TaxInheritanceDetails")
+var iPQk8 = n("TaxOffice")
+var iCoXT = n("TaxRegistration")
+var iEQNR = n("TaxRegistrationDocFile")
+var iqLkh = n("TaxRegistrationDocument")
+var iYVV9 = n("TaxRegistrationDocuments")
+var izVky = n("TaxRegistrationEntry")
+var itStE = n("TaxRegistrationNumberType")
+var iEYvu = n("TaxRegistrationStatus")
+var iJszl = n("TaxRegistrationStatusReason")
+var iIjo5 = n("TaxRegistrationType")
+var iYVXZ = n("TaxRegistrationWithJurisdiction")
+var iACvn = n("TurkeyAdditionalInfo")
+var ikU1F = n("UaeEmiratesId")
+var iD2I5 = n("UaePeppolId")
+var iXUq9 = n("UaeTaxRegistrationNumberType")
+var inNhV = n("UaeTradeLicenseNumber")
+var iIgP1 = n("UkraineAdditionalInfo")
+var iX8Lv = n("UkraineTrnType")
+var ilEoi = n("UniqueIdentificationNumber")
+var i1qAh = n("UnitedArabEmiratesAdditionalInfo")
+var i0vDA = n("Url")
+var iOPOD = n("UzbekistanAdditionalInfo")
+var iMC7a = n("UzbekistanTaxRegistrationNumberType")
+var iOfYK = n("ValidationException")
+var iSEsy = n("ValidationExceptionErrorCode")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var idw0u = n("VatRegistrationNumber")
+var ivaNT = n("VerificationDetails")
+var iXkJg = n("VietnamAdditionalInfo")
+var iA1Rq = n("BatchDeleteTaxRegistrationRequest")
+var ihm4o = n("BatchDeleteTaxRegistrationResponse")
+var iKbpI = n("BatchGetTaxExemptionsRequest")
+var iq9nJ = n("BatchGetTaxExemptionsResponse")
+var ivy34 = n("BatchPutTaxRegistrationRequest")
+var iSfGh = n("BatchPutTaxRegistrationResponse")
+var i418W = n("DeleteSupplementalTaxRegistrationRequest")
+var iZeKb = n("DeleteSupplementalTaxRegistrationResponse")
+var ijLK0 = n("DeleteTaxRegistrationRequest")
+var it1ON = n("DeleteTaxRegistrationResponse")
+var i7YwW = n("GetTaxExemptionTypesRequest")
+var iTw6a = n("GetTaxExemptionTypesResponse")
+var ili2A = n("GetTaxInheritanceRequest")
+var iP8dp = n("GetTaxInheritanceResponse")
+var irAY0 = n("GetTaxRegistrationDocumentRequest")
+var idH6I = n("GetTaxRegistrationDocumentResponse")
+var ipZv8 = n("GetTaxRegistrationRequest")
+var iKVsV = n("GetTaxRegistrationResponse")
+var i7F2r = n("ListSupplementalTaxRegistrationsRequest")
+var iASeG = n("ListSupplementalTaxRegistrationsResponse")
+var ivoR3 = n("ListTaxExemptionsRequest")
+var i4tK6 = n("ListTaxExemptionsResponse")
+var iH4mq = n("ListTaxRegistrationsRequest")
+var i6PjR = n("ListTaxRegistrationsResponse")
+var i98Ph = n("PutSupplementalTaxRegistrationRequest")
+var i2fZ1 = n("PutSupplementalTaxRegistrationResponse")
+var i9xHW = n("PutTaxExemptionRequest")
+var iDCN0 = n("PutTaxExemptionResponse")
+var iHNKQ = n("PutTaxInheritanceRequest")
+var iKJuC = n("PutTaxInheritanceResponse")
+var i5wZd = n("PutTaxRegistrationRequest")
+var iVlcs = n("PutTaxRegistrationResponse")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchDeleteTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchGetTaxExemptions",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchPutTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteSupplementalTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetTaxExemptionTypes",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetTaxInheritance",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetTaxRegistrationDocument",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListSupplementalTaxRegistrations",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTaxExemptions",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTaxRegistrations",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutSupplementalTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutTaxExemption",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutTaxInheritance",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutTaxRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountDetails_accountId, &sAccountDetails_taxRegistration, &sAccountDetails_taxInheritanceDetails, &sAccountDetails_accountMetaData}}
-var m_AccountDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountDetailsList_member}}
-var m_AccountIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIds_member}}
-var mAccountMetaData = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountMetaData_accountName, &sAccountMetaData_seller, &sAccountMetaData_address, &sAccountMetaData_addressType, &sAccountMetaData_addressRoleMap}}
-var mAdditionalInfoRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalInfoRequest_malaysiaAdditionalInfo, &sAdditionalInfoRequest_israelAdditionalInfo, &sAdditionalInfoRequest_estoniaAdditionalInfo, &sAdditionalInfoRequest_canadaAdditionalInfo, &sAdditionalInfoRequest_spainAdditionalInfo, &sAdditionalInfoRequest_kenyaAdditionalInfo, &sAdditionalInfoRequest_southKoreaAdditionalInfo, &sAdditionalInfoRequest_turkeyAdditionalInfo, &sAdditionalInfoRequest_georgiaAdditionalInfo, &sAdditionalInfoRequest_italyAdditionalInfo, &sAdditionalInfoRequest_romaniaAdditionalInfo, &sAdditionalInfoRequest_ukraineAdditionalInfo, &sAdditionalInfoRequest_polandAdditionalInfo, &sAdditionalInfoRequest_saudiArabiaAdditionalInfo, &sAdditionalInfoRequest_indonesiaAdditionalInfo, &sAdditionalInfoRequest_vietnamAdditionalInfo, &sAdditionalInfoRequest_egyptAdditionalInfo, &sAdditionalInfoRequest_greeceAdditionalInfo, &sAdditionalInfoRequest_uzbekistanAdditionalInfo, &sAdditionalInfoRequest_philippinesAdditionalInfo, &sAdditionalInfoRequest_belgiumAdditionalInfo, &sAdditionalInfoRequest_chileAdditionalInfo, &sAdditionalInfoRequest_franceAdditionalInfo, &sAdditionalInfoRequest_monacoAdditionalInfo, &sAdditionalInfoRequest_germanyAdditionalInfo, &sAdditionalInfoRequest_mexicoAdditionalInfo, &sAdditionalInfoRequest_unitedArabEmiratesAdditionalInfo, &sAdditionalInfoRequest_norwayAdditionalInfo, &sAdditionalInfoRequest_newZealandAdditionalInfo}, Hash: &hAdditionalInfoRequest}
-var mAdditionalInfoResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalInfoResponse_malaysiaAdditionalInfo, &sAdditionalInfoResponse_israelAdditionalInfo, &sAdditionalInfoResponse_estoniaAdditionalInfo, &sAdditionalInfoResponse_canadaAdditionalInfo, &sAdditionalInfoResponse_brazilAdditionalInfo, &sAdditionalInfoResponse_spainAdditionalInfo, &sAdditionalInfoResponse_kenyaAdditionalInfo, &sAdditionalInfoResponse_southKoreaAdditionalInfo, &sAdditionalInfoResponse_turkeyAdditionalInfo, &sAdditionalInfoResponse_georgiaAdditionalInfo, &sAdditionalInfoResponse_italyAdditionalInfo, &sAdditionalInfoResponse_romaniaAdditionalInfo, &sAdditionalInfoResponse_ukraineAdditionalInfo, &sAdditionalInfoResponse_polandAdditionalInfo, &sAdditionalInfoResponse_saudiArabiaAdditionalInfo, &sAdditionalInfoResponse_indiaAdditionalInfo, &sAdditionalInfoResponse_indonesiaAdditionalInfo, &sAdditionalInfoResponse_vietnamAdditionalInfo, &sAdditionalInfoResponse_egyptAdditionalInfo, &sAdditionalInfoResponse_greeceAdditionalInfo, &sAdditionalInfoResponse_uzbekistanAdditionalInfo, &sAdditionalInfoResponse_philippinesAdditionalInfo, &sAdditionalInfoResponse_belgiumAdditionalInfo, &sAdditionalInfoResponse_chileAdditionalInfo, &sAdditionalInfoResponse_franceAdditionalInfo, &sAdditionalInfoResponse_monacoAdditionalInfo, &sAdditionalInfoResponse_germanyAdditionalInfo, &sAdditionalInfoResponse_mexicoAdditionalInfo, &sAdditionalInfoResponse_colombiaAdditionalInfo, &sAdditionalInfoResponse_unitedArabEmiratesAdditionalInfo, &sAdditionalInfoResponse_norwayAdditionalInfo, &sAdditionalInfoResponse_newZealandAdditionalInfo}, Hash: &hAdditionalInfoResponse}
-var mAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sAddress_addressLine1, &sAddress_addressLine2, &sAddress_addressLine3, &sAddress_districtOrCounty, &sAddress_city, &sAddress_stateOrRegion, &sAddress_postalCode, &sAddress_countryCode}}
-var m_AddressRoleMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_AddressRoleMap_key, &s_AddressRoleMap_value}}
-var mAddressRoleType = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressRoleType_TAX_ADDRESS, &sAddressRoleType_BILLING_ADDRESS, &sAddressRoleType_CONTACT_ADDRESS}}
-var mAttachmentUploadException = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentUploadException_message}}
-var m_Authorities = smithy.SchemaMembers{List: []*smithy.Schema{&s_Authorities_member}}
-var mAuthority = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthority_country, &sAuthority_state}}
-var mBatchDeleteTaxRegistrationError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteTaxRegistrationError_accountId, &sBatchDeleteTaxRegistrationError_message, &sBatchDeleteTaxRegistrationError_code}}
-var m_BatchDeleteTaxRegistrationErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchDeleteTaxRegistrationErrors_member}}
-var mBatchPutTaxRegistrationError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutTaxRegistrationError_accountId, &sBatchPutTaxRegistrationError_message, &sBatchPutTaxRegistrationError_code}}
-var m_BatchPutTaxRegistrationErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchPutTaxRegistrationErrors_member}}
-var mBelgiumAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sBelgiumAdditionalInfo_peppolId, &sBelgiumAdditionalInfo_isMercuriusBoxEnabled}}
-var mBrazilAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sBrazilAdditionalInfo_ccmCode, &sBrazilAdditionalInfo_legalNatureCode}}
-var mCanadaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sCanadaAdditionalInfo_provincialSalesTaxId, &sCanadaAdditionalInfo_canadaQuebecSalesTaxNumber, &sCanadaAdditionalInfo_canadaRetailSalesTaxNumber, &sCanadaAdditionalInfo_isResellerAccount}}
-var mCaseCreationLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseCreationLimitExceededException_message}}
-var mChileAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sChileAdditionalInfo_documentType, &sChileAdditionalInfo_businessActivity}}
-var mChileDocumentType = smithy.SchemaMembers{List: []*smithy.Schema{&sChileDocumentType_INVOICE, &sChileDocumentType_RECEIPT}}
-var mColombiaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sColombiaAdditionalInfo_responsibilityCodes, &sColombiaAdditionalInfo_taxpayerTypeCode, &sColombiaAdditionalInfo_issueDate}}
-var m_ColombiaResponsabilidadesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColombiaResponsabilidadesList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_errorCode}}
-var mCustomerType = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerType_BUSINESS, &sCustomerType_INDIVIDUAL}}
-var mDestinationS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationS3Location_bucket, &sDestinationS3Location_prefix}}
-var mEgyptAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sEgyptAdditionalInfo_uniqueIdentificationNumber, &sEgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate}}
-var mEntityExemptionAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityExemptionAccountStatus_None, &sEntityExemptionAccountStatus_Valid, &sEntityExemptionAccountStatus_Expired, &sEntityExemptionAccountStatus_Pending}}
-var mEstoniaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sEstoniaAdditionalInfo_registryCommercialCode}}
-var mExemptionCertificate = smithy.SchemaMembers{List: []*smithy.Schema{&sExemptionCertificate_documentName, &sExemptionCertificate_documentFile}}
-var mFranceAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sFranceAdditionalInfo_sirenNumber, &sFranceAdditionalInfo_eInvoiceRoutingCode}}
-var mGeorgiaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sGeorgiaAdditionalInfo_personType}}
-var mGermanyAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sGermanyAdditionalInfo_economicIdentificationNumber, &sGermanyAdditionalInfo_steuernummer}}
-var mGreeceAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sGreeceAdditionalInfo_contractingAuthorityCode}}
-var mHeritageStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHeritageStatus_OptIn, &sHeritageStatus_OptOut}}
-var mIndiaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sIndiaAdditionalInfo_pan}}
-var mIndonesiaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sIndonesiaAdditionalInfo_taxRegistrationNumberType, &sIndonesiaAdditionalInfo_ppnExceptionDesignationCode, &sIndonesiaAdditionalInfo_decisionNumber}}
-var mIndonesiaTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sIndonesiaTaxRegistrationNumberType_NIK, &sIndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER, &sIndonesiaTaxRegistrationNumberType_NPWP, &sIndonesiaTaxRegistrationNumberType_NITKU}}
-var mIndustries = smithy.SchemaMembers{List: []*smithy.Schema{&sIndustries_CIRCULATING_ORG, &sIndustries_PROFESSIONAL_ORG, &sIndustries_BANKS, &sIndustries_INSURANCE, &sIndustries_PENSION_AND_BENEFIT_FUNDS, &sIndustries_DEVELOPMENT_AGENCIES}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_errorCode}}
-var mIsraelAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sIsraelAdditionalInfo_dealerType, &sIsraelAdditionalInfo_customerType}}
-var mIsraelCustomerType = smithy.SchemaMembers{List: []*smithy.Schema{&sIsraelCustomerType_BUSINESS, &sIsraelCustomerType_INDIVIDUAL}}
-var mIsraelDealerType = smithy.SchemaMembers{List: []*smithy.Schema{&sIsraelDealerType_AUTHORIZED, &sIsraelDealerType_NON_AUTHORIZED}}
-var mItalyAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sItalyAdditionalInfo_sdiAccountId, &sItalyAdditionalInfo_cigNumber, &sItalyAdditionalInfo_cupNumber, &sItalyAdditionalInfo_taxCode, &sItalyAdditionalInfo_customerType}}
-var mJurisdiction = smithy.SchemaMembers{List: []*smithy.Schema{&sJurisdiction_stateOrRegion, &sJurisdiction_countryCode}}
-var mKenyaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sKenyaAdditionalInfo_personType}}
-var mMalaysiaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sMalaysiaAdditionalInfo_serviceTaxCodes, &sMalaysiaAdditionalInfo_taxInformationNumber, &sMalaysiaAdditionalInfo_businessRegistrationNumber}}
-var mMalaysiaServiceTaxCode = smithy.SchemaMembers{List: []*smithy.Schema{&sMalaysiaServiceTaxCode_CONSULTANCY, &sMalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM, &sMalaysiaServiceTaxCode_IT_SERVICES, &sMalaysiaServiceTaxCode_TRAINING_OR_COACHING}}
-var m_MalaysiaServiceTaxCodesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MalaysiaServiceTaxCodesList_member}}
-var mMexicoAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sMexicoAdditionalInfo_taxRegime, &sMexicoAdditionalInfo_taxRegimeFullName, &sMexicoAdditionalInfo_cfdiUsageCode}}
-var mMonacoAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sMonacoAdditionalInfo_businessNumber}}
-var mNewZealandAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sNewZealandAdditionalInfo_peppolId}}
-var mNorwayAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sNorwayAdditionalInfo_taxRegistrationNumberType, &sNorwayAdditionalInfo_peppolId}}
-var mNorwayTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sNorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER, &sNorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER}}
-var mPersonType = smithy.SchemaMembers{List: []*smithy.Schema{&sPersonType_LEGAL_PERSON, &sPersonType_PHYSICAL_PERSON, &sPersonType_BUSINESS}}
-var mPhilippinesAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sPhilippinesAdditionalInfo_isVatRegistered}}
-var mPolandAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sPolandAdditionalInfo_individualRegistrationNumber, &sPolandAdditionalInfo_isGroupVatEnabled, &sPolandAdditionalInfo_taxRegistrationNumberType}}
-var mPolandTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sPolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER, &sPolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER, &sPolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER}}
-var mRegistrationType = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistrationType_INTRA_EU, &sRegistrationType_LOCAL}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_errorCode}}
-var mRomaniaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRomaniaAdditionalInfo_taxRegistrationNumberType}}
-var mSaudiArabiaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSaudiArabiaAdditionalInfo_taxRegistrationNumberType}}
-var mSaudiArabiaTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sSaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER, &sSaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER, &sSaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER}}
-var mSector = smithy.SchemaMembers{List: []*smithy.Schema{&sSector_BUSINESS, &sSector_INDIVIDUAL, &sSector_PUBLIC_INSTITUTIONS}}
-var mSourceS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceS3Location_bucket, &sSourceS3Location_key}}
-var mSouthKoreaAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSouthKoreaAdditionalInfo_businessRepresentativeName, &sSouthKoreaAdditionalInfo_lineOfBusiness, &sSouthKoreaAdditionalInfo_itemOfBusiness}}
-var mSpainAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSpainAdditionalInfo_registrationType}}
-var mSupplementalTaxRegistration = smithy.SchemaMembers{List: []*smithy.Schema{&sSupplementalTaxRegistration_registrationId, &sSupplementalTaxRegistration_registrationType, &sSupplementalTaxRegistration_legalName, &sSupplementalTaxRegistration_address, &sSupplementalTaxRegistration_authorityId, &sSupplementalTaxRegistration_status}}
-var mSupplementalTaxRegistrationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sSupplementalTaxRegistrationEntry_registrationId, &sSupplementalTaxRegistrationEntry_registrationType, &sSupplementalTaxRegistrationEntry_legalName, &sSupplementalTaxRegistrationEntry_address}}
-var m_SupplementalTaxRegistrationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupplementalTaxRegistrationList_member}}
-var mSupplementalTaxRegistrationType = smithy.SchemaMembers{List: []*smithy.Schema{&sSupplementalTaxRegistrationType_VAT}}
-var mTaxDocumentMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxDocumentMetadata_taxDocumentAccessToken, &sTaxDocumentMetadata_taxDocumentName}}
-var m_TaxDocumentMetadatas = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaxDocumentMetadatas_member}}
-var mTaxExemption = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxExemption_authority, &sTaxExemption_taxExemptionType, &sTaxExemption_effectiveDate, &sTaxExemption_expirationDate, &sTaxExemption_systemEffectiveDate, &sTaxExemption_status}}
-var mTaxExemptionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxExemptionDetails_taxExemptions, &sTaxExemptionDetails_heritageObtainedDetails, &sTaxExemptionDetails_heritageObtainedParentEntity, &sTaxExemptionDetails_heritageObtainedReason}}
-var m_TaxExemptionDetailsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaxExemptionDetailsMap_key, &s_TaxExemptionDetailsMap_value}}
-var m_TaxExemptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaxExemptions_member}}
-var mTaxExemptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxExemptionType_displayName, &sTaxExemptionType_description, &sTaxExemptionType_applicableJurisdictions}}
-var m_TaxExemptionTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaxExemptionTypes_member}}
-var mTaxInheritanceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxInheritanceDetails_parentEntityId, &sTaxInheritanceDetails_inheritanceObtainedReason}}
-var mTaxRegistration = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistration_registrationId, &sTaxRegistration_registrationType, &sTaxRegistration_legalName, &sTaxRegistration_status, &sTaxRegistration_sector, &sTaxRegistration_taxDocumentMetadatas, &sTaxRegistration_certifiedEmailId, &sTaxRegistration_additionalTaxInformation, &sTaxRegistration_statusReason, &sTaxRegistration_legalAddress}, Hash: &hTaxRegistration}
-var mTaxRegistrationDocFile = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationDocFile_fileName, &sTaxRegistrationDocFile_fileContent}}
-var mTaxRegistrationDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationDocument_s3Location, &sTaxRegistrationDocument_file}}
-var m_TaxRegistrationDocuments = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaxRegistrationDocuments_member}}
-var mTaxRegistrationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationEntry_registrationId, &sTaxRegistrationEntry_registrationType, &sTaxRegistrationEntry_legalName, &sTaxRegistrationEntry_legalAddress, &sTaxRegistrationEntry_sector, &sTaxRegistrationEntry_additionalTaxInformation, &sTaxRegistrationEntry_verificationDetails, &sTaxRegistrationEntry_certifiedEmailId}}
-var mTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER, &sTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER}}
-var mTaxRegistrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationStatus_VERIFIED, &sTaxRegistrationStatus_PENDING, &sTaxRegistrationStatus_DELETED, &sTaxRegistrationStatus_REJECTED}}
-var mTaxRegistrationStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationStatusReason_code, &sTaxRegistrationStatusReason_message}}
-var mTaxRegistrationType = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationType_VAT, &sTaxRegistrationType_GST, &sTaxRegistrationType_CPF, &sTaxRegistrationType_CNPJ, &sTaxRegistrationType_SST, &sTaxRegistrationType_TIN, &sTaxRegistrationType_NRIC, &sTaxRegistrationType_PAN, &sTaxRegistrationType_NIP, &sTaxRegistrationType_CUIT, &sTaxRegistrationType_CDI, &sTaxRegistrationType_RUT, &sTaxRegistrationType_NIE, &sTaxRegistrationType_CI}, Hash: &hTaxRegistrationType}
-var mTaxRegistrationWithJurisdiction = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationWithJurisdiction_registrationId, &sTaxRegistrationWithJurisdiction_registrationType, &sTaxRegistrationWithJurisdiction_legalName, &sTaxRegistrationWithJurisdiction_status, &sTaxRegistrationWithJurisdiction_sector, &sTaxRegistrationWithJurisdiction_taxDocumentMetadatas, &sTaxRegistrationWithJurisdiction_certifiedEmailId, &sTaxRegistrationWithJurisdiction_additionalTaxInformation, &sTaxRegistrationWithJurisdiction_statusReason, &sTaxRegistrationWithJurisdiction_jurisdiction}, Hash: &hTaxRegistrationWithJurisdiction}
-var mTurkeyAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sTurkeyAdditionalInfo_taxOffice, &sTurkeyAdditionalInfo_kepEmailId, &sTurkeyAdditionalInfo_secondaryTaxId, &sTurkeyAdditionalInfo_industries}}
-var mUaeTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sUaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER, &sUaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER}}
-var mUkraineAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sUkraineAdditionalInfo_ukraineTrnType}}
-var mUkraineTrnType = smithy.SchemaMembers{List: []*smithy.Schema{&sUkraineTrnType_BUSINESS, &sUkraineTrnType_INDIVIDUAL}}
-var mUnitedArabEmiratesAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sUnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType, &sUnitedArabEmiratesAdditionalInfo_peppolId, &sUnitedArabEmiratesAdditionalInfo_tradeLicenseNumber, &sUnitedArabEmiratesAdditionalInfo_emiratesId}}
-var mUzbekistanAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sUzbekistanAdditionalInfo_taxRegistrationNumberType, &sUzbekistanAdditionalInfo_vatRegistrationNumber}}
-var mUzbekistanTaxRegistrationNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sUzbekistanTaxRegistrationNumberType_BUSINESS, &sUzbekistanTaxRegistrationNumberType_INDIVIDUAL}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_errorCode, &sValidationException_fieldList}}
-var mValidationExceptionErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionErrorCode_MALFORMED_TOKEN, &sValidationExceptionErrorCode_EXPIRED_TOKEN, &sValidationExceptionErrorCode_INVALID_TOKEN, &sValidationExceptionErrorCode_FIELD_VALIDATION_FAILED, &sValidationExceptionErrorCode_MISSING_INPUT, &sValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN, &sValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVerificationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sVerificationDetails_dateOfBirth, &sVerificationDetails_taxRegistrationDocuments}}
-var mVietnamAdditionalInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sVietnamAdditionalInfo_enterpriseIdentificationNumber, &sVietnamAdditionalInfo_electronicTransactionCodeNumber, &sVietnamAdditionalInfo_paymentVoucherNumber, &sVietnamAdditionalInfo_paymentVoucherNumberDate, &sVietnamAdditionalInfo_vatCreditMethod}}
-var mBatchDeleteTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteTaxRegistrationRequest_accountIds}}
-var mBatchDeleteTaxRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteTaxRegistrationResponse_errors}}
-var mBatchGetTaxExemptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetTaxExemptionsRequest_accountIds}}
-var mBatchGetTaxExemptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetTaxExemptionsResponse_taxExemptionDetailsMap, &sBatchGetTaxExemptionsResponse_failedAccounts}}
-var mBatchPutTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutTaxRegistrationRequest_accountIds, &sBatchPutTaxRegistrationRequest_taxRegistrationEntry}}
-var mBatchPutTaxRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutTaxRegistrationResponse_status, &sBatchPutTaxRegistrationResponse_errors}}
-var mDeleteSupplementalTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSupplementalTaxRegistrationRequest_authorityId}}
-var mDeleteTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTaxRegistrationRequest_accountId}}
-var mGetTaxExemptionTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTaxExemptionTypesResponse_taxExemptionTypes}}
-var mGetTaxInheritanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTaxInheritanceResponse_heritageStatus}}
-var mGetTaxRegistrationDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTaxRegistrationDocumentRequest_destinationS3Location, &sGetTaxRegistrationDocumentRequest_taxDocumentMetadata}}
-var mGetTaxRegistrationDocumentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTaxRegistrationDocumentResponse_destinationFilePath, &sGetTaxRegistrationDocumentResponse_presignedS3Url}}
-var mGetTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTaxRegistrationRequest_accountId}}
-var mGetTaxRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTaxRegistrationResponse_taxRegistration}}
-var mListSupplementalTaxRegistrationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupplementalTaxRegistrationsRequest_maxResults, &sListSupplementalTaxRegistrationsRequest_nextToken}}
-var mListSupplementalTaxRegistrationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupplementalTaxRegistrationsResponse_taxRegistrations, &sListSupplementalTaxRegistrationsResponse_nextToken}}
-var mListTaxExemptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTaxExemptionsRequest_maxResults, &sListTaxExemptionsRequest_nextToken}}
-var mListTaxExemptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTaxExemptionsResponse_nextToken, &sListTaxExemptionsResponse_taxExemptionDetailsMap}}
-var mListTaxRegistrationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTaxRegistrationsRequest_maxResults, &sListTaxRegistrationsRequest_nextToken}}
-var mListTaxRegistrationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTaxRegistrationsResponse_accountDetails, &sListTaxRegistrationsResponse_nextToken}}
-var mPutSupplementalTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSupplementalTaxRegistrationRequest_taxRegistrationEntry}}
-var mPutSupplementalTaxRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSupplementalTaxRegistrationResponse_authorityId, &sPutSupplementalTaxRegistrationResponse_status}}
-var mPutTaxExemptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTaxExemptionRequest_accountIds, &sPutTaxExemptionRequest_authority, &sPutTaxExemptionRequest_exemptionType, &sPutTaxExemptionRequest_exemptionCertificate}}
-var mPutTaxExemptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTaxExemptionResponse_caseId}}
-var mPutTaxInheritanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTaxInheritanceRequest_heritageStatus}}
-var mPutTaxRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTaxRegistrationRequest_accountId, &sPutTaxRegistrationRequest_taxRegistrationEntry}}
-var mPutTaxRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTaxRegistrationResponse_status}}
+var mrhKV = l(&seVOu)
+var mn46r = l(&s3jLa, &s4t62, &sZ3Cn, &schLt)
+var muVQC = l(&s4BPd)
+var mmXjj = l(&sZbOX)
+var ma8G0 = l(&saDNU, &sqDi7, &sJplQ, &swbpe, &sIghV)
+var mlbAY = lh(&hlbAY, &sBLrD, &s0Un0, &sqXSW, &sCOEh, &sntED, &sWotU, &sTSHb, &sEVJK, &sD4Xl, &s26Y5, &sNQcy, &s14wi, &saxeh, &sh2v2, &sku0F, &spI55, &sA95h, &sl7L5, &srEsE, &sYUfz, &sePGP, &sYTLT, &stJ48, &sUs2Q, &s4GEq, &sRP95, &sDtAX, &seoVU, &suJIk)
+var mRXlC = lh(&hRXlC, &sWohZ, &sBmZf, &sIHej, &s8SZ7, &s2iSd, &sEfpQ, &sj3SL, &s5Fvj, &sk5RI, &sIqfc, &sOo6U, &spGGH, &srooB, &srjcO, &srMLW, &sZe1G, &scFCW, &sLImf, &snK1G, &smgVs, &sdkgl, &sjWB7, &sG1nW, &s25aL, &sRUjx, &sN3HA, &si8HO, &s0tlO, &sGv9w, &sLT86, &sWFLa, &sEVXV)
+var mghYo = l(&saJDa, &sZHzd, &sRdoN, &s7NSI, &s9lZB, &sWQwL, &sluvN, &sNlgt)
+var mqTXY = l(&se4JS, &sGoCS)
+var mYpJw = l(&scN4s, &s1Caf, &suTtj)
+var md44Y = l(&sPAbO)
+var mfmvT = l(&s86Yh)
+var mm0cC = l(&syJkK, &sFDIZ)
+var mTO0Y = l(&sBzkq, &s8Gxz, &s1qg8)
+var mDcAJ = l(&stdMB)
+var mq7PP = l(&s3pF3, &sIO21, &sdsan)
+var mS9Za = l(&smlwi)
+var mz0iG = l(&st6lp, &s5KTK)
+var mI4ln = l(&sAPPn, &sWykX)
+var mJCI3 = l(&siadA, &s6pmm, &sXgwJ, &sfVgv)
+var mzkjh = l(&sFb2f)
+var mzmir = l(&spGhs, &sg7CW)
+var mZ93y = l(&sNs8U, &s0AzI)
+var mc16F = l(&s0V6E, &sKV2D, &siT54)
+var mdxpQ = l(&szRgi)
+var mrXRE = l(&sXdI4, &sK61n)
+var mwZZA = l(&sCrIA, &s3jvH)
+var mR99Y = l(&sJc4P, &sueS9)
+var mjShN = l(&s0Qj7, &sQtd7)
+var mBPnE = l(&sBfYc, &s8KxV, &sUQJ2, &sEzYA)
+var mxC8x = l(&sGJTh)
+var mDYob = l(&seQNi, &su7Oq)
+var mYrd0 = l(&sHWuY, &sd72c)
+var m57e9 = l(&sVwPd)
+var mL6ph = l(&sDXKM, &sm7NR)
+var mgu9U = l(&sHFBj)
+var mF5l2 = l(&s6huc, &siQba)
+var mXqJd = l(&se9OF)
+var mhqlL = l(&sPEMe, &sgOqw, &sZeom)
+var mRS4e = l(&sF0To, &sVoCZ, &sL9f8, &s1Oo4)
+var m1uki = l(&sr1sL, &skefv, &svqii, &smDF9, &sd4PJ, &s2IAy)
+var mw1MU = l(&sFXmQ, &s40Qc)
+var mCm96 = l(&sop6e, &sihK9)
+var mK0pM = l(&s2Kit, &syDfC)
+var mmdzs = l(&s0aNW, &sya4T)
+var maJzI = l(&s8590, &sj3jD, &s9pig, &sbrys, &sxReJ)
+var m4pTg = l(&sKd3O, &sFzaf)
+var mR702 = l(&spuqf)
+var mot78 = l(&sEDtm, &sYnTh, &sUu15)
+var mvOd0 = l(&sZ5ao, &sgKbC, &sGKEo, &sjAfi)
+var mnLbs = l(&sZfK7)
+var mYA4J = l(&s96bA, &s55nT, &s3bK6)
+var mu02f = l(&sIFYJ)
+var mzyPY = l(&s2GR6)
+var msVda = l(&siyuP, &sMCzP)
+var mdrzT = l(&sNFjK, &stUi9)
+var m80eA = l(&sTM4C, &sWASE, &sP2bT)
+var mdPzQ = l(&svFwk)
+var mfTEZ = l(&sZzxf, &sB1YX, &s2DNq)
+var md5Wj = l(&s9oBZ, &sWmZI, &sSUxk)
+var mZfr9 = l(&sI1M1, &sFxLY)
+var mvunP = l(&szfzD, &sVp3V)
+var maeyY = l(&saL9D)
+var mAKL2 = l(&s4Nd5)
+var mO4H4 = l(&sDRtF, &sMzP2, &sZyfv)
+var mpJSo = l(&sAf1h, &snT6l, &s18T9)
+var mfYRR = l(&sfNf4, &sykMD)
+var mlhYg = l(&s9wjg, &sdPXu, &sfN9g)
+var mejlu = l(&sRq8o)
+var mnQFP = l(&sCIkU, &sij36, &sus5j, &sqml8, &ssq2F, &sF4YH)
+var m9wNa = l(&seUQa, &sDry5, &ssppm, &sMAml)
+var m06Lp = l(&sGwev)
+var m3jhZ = l(&sRYWm)
+var mXV1Q = l(&sENCL, &sKfFv)
+var mnP0h = l(&srXpF)
+var mWuno = l(&s37eI, &skxWd, &s4lIu, &scgfw, &sjhL4, &sVEqT)
+var mbAwd = l(&sqTg9, &snMDT, &stwDv, &svpgD)
+var mkVJk = l(&s4sfS, &seOtV)
+var m8THq = l(&s7059)
+var mokvF = l(&shbLE, &sMmVP, &s61v4)
+var mSKGn = l(&sRD6l)
+var mEDRm = l(&sqGFE, &sBPof)
+var mCoXT = lh(&hCoXT, &sbuCi, &sc38C, &s7WhZ, &s47GC, &sDodi, &sLOUD, &sOY3g, &sNLOa, &sqgUI, &saixD)
+var mEQNR = l(&sZtXS, &s77eq)
+var mqLkh = l(&s32sG, &ssnw2)
+var mYVV9 = l(&svzHI)
+var mzVky = l(&sI8h1, &s7DT3, &sepp6, &sabpy, &s4I8E, &scoCv, &sjz10, &sCUGs)
+var mtStE = l(&sjTBW, &sNMcO)
+var mEYvu = l(&sHwKj, &sbv0X, &suJz4, &sUqjZ)
+var mJszl = l(&sMrcu, &s3FPg)
+var mIjo5 = lh(&hIjo5, &sOTQ6, &sp4gD, &sm2hn, &sQT7s, &shNeu, &sikpL, &sKs2u, &s1Vks, &srFfE, &sLzPV, &shXzO, &s5bMh, &sLReg, &sFW1M)
+var mYVXZ = lh(&hYVXZ, &sl2bk, &s5OOV, &sTvow, &s5bPw, &syyGl, &sqhpf, &slrie, &sssTs, &sZxWq, &s5xrT)
+var mACvn = l(&sMKe0, &sX7VV, &s5aOU, &s0Q3n)
+var mXUq9 = l(&sjRqa, &sRkT0)
+var mIgP1 = l(&s8t8g)
+var mX8Lv = l(&sQVwz, &sppFd)
+var m1qAh = l(&sy5Og, &sw56I, &scHkt, &sMSem)
+var mOPOD = l(&sYSpe, &sS7Cj)
+var mMC7a = l(&sC94e, &sE0tB)
+var mOfYK = l(&sCVAt, &sSqsV, &sgzqr)
+var mSEsy = l(&s7onJ, &s8UJ2, &sGMNy, &s1LzZ, &sX0dQ, &sGH3O, &s6oYF)
+var maupK = l(&sAgyP)
+var min10 = l(&sfRly)
+var mvaNT = l(&sS4X2, &s1al6)
+var mXkJg = l(&sAroT, &sLaKb, &spQY2, &s25LG, &s9Ozw)
+var mA1Rq = l(&sfEEj)
+var mhm4o = l(&salKr)
+var mKbpI = l(&s2q0Z)
+var mq9nJ = l(&siRVP, &sQyxm)
+var mvy34 = l(&sidpJ, &srZpD)
+var mSfGh = l(&s9sEL, &sWzR9)
+var m418W = l(&suWST)
+var mjLK0 = l(&sbJ99)
+var mTw6a = l(&sOrRY)
+var mP8dp = l(&sWw9y)
+var mrAY0 = l(&shN3Z, &s3HFZ)
+var mdH6I = l(&sqG8w, &sPykC)
+var mpZv8 = l(&sLn2N)
+var mKVsV = l(&sVcDG)
+var m7F2r = l(&snAFB, &schiV)
+var mASeG = l(&s3P84, &s2R0t)
+var mvoR3 = l(&sNIK9, &sDoAn)
+var m4tK6 = l(&smgV1, &sISs0)
+var mH4mq = l(&s2hfH, &sTFYt)
+var m6PjR = l(&sfz17, &sTNgY)
+var m98Ph = l(&sHfgF)
+var m2fZ1 = l(&s5jWj, &sD5Xf)
+var m9xHW = l(&seihc, &sMxKV, &sjKF9, &sx9Le)
+var mDCN0 = l(&sKeYw)
+var mHNKQ = l(&suAPw)
+var m5wZd = l(&sr4vB, &s3hK1)
+var mVlcs = l(&szzxs)
 
-var hAdditionalInfoRequest = smithy.MemberHash{Seed: 3136, Slots: []uint16{
+var hlbAY = smithy.MemberHash{Seed: 3136, Slots: []uint16{
 	2, 0, 0, 0, 16, 0, 14, 23, 0, 10, 15, 11, 22, 1, 0, 0, 0, 0, 29, 0, 4, 9, 19, 0,
 	0, 0, 0, 0, 24, 20, 0, 26, 0, 0, 3, 0, 0, 6, 0, 0, 17, 5, 0, 0, 0, 28, 18, 0,
 	13, 12, 25, 21, 0, 0, 0, 27, 0, 0, 7, 0, 0, 8, 0, 0,
 }}
-var hAdditionalInfoResponse = smithy.MemberHash{Seed: 7990, Slots: []uint16{
+var hRXlC = smithy.MemberHash{Seed: 7990, Slots: []uint16{
 	0, 20, 0, 16, 0, 0, 0, 0, 0, 0, 18, 0, 10, 0, 0, 0, 32, 4, 0, 15, 0, 23, 19, 0,
 	0, 29, 0, 28, 26, 17, 31, 0, 2, 0, 30, 0, 0, 0, 25, 8, 0, 9, 0, 0, 0, 1, 0, 11,
 	24, 27, 0, 12, 5, 3, 6, 0, 0, 0, 14, 13, 22, 0, 21, 7,
 }}
-var hTaxRegistration = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hCoXT = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 3, 0, 5, 0, 0, 0, 0, 4, 0, 0, 0, 0, 2, 0, 0, 0, 10, 1, 6, 0, 0, 9,
 	0, 0, 0, 8, 0, 0, 7, 0,
 }}
-var hTaxRegistrationType = smithy.MemberHash{Seed: 452, Slots: []uint16{
+var hIjo5 = smithy.MemberHash{Seed: 452, Slots: []uint16{
 	0, 0, 3, 0, 0, 0, 0, 9, 0, 12, 0, 0, 0, 0, 2, 1, 5, 4, 6, 0, 0, 0, 8, 7,
 	0, 14, 0, 11, 0, 0, 10, 13,
 }}
-var hTaxRegistrationWithJurisdiction = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hYVXZ = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	5, 0, 1, 0, 3, 7, 2, 0, 0, 0, 0, 0, 0, 6, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0,
 	10, 0, 0, 4, 0, 0, 0, 0,
 }}
 
-var sBatchDeleteTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteTaxRegistration, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteTaxRegistration})
-var sBatchGetTaxExemptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetTaxExemptions, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetTaxExemptions})
-var sBatchPutTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutTaxRegistration, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchPutTaxRegistration})
-var sDeleteSupplementalTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSupplementalTaxRegistration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSupplementalTaxRegistration})
-var sDeleteTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTaxRegistration, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTaxRegistration})
-var sGetTaxExemptionTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxExemptionTypes, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetTaxExemptionTypes})
-var sGetTaxInheritance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxInheritance, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetTaxInheritance})
-var sGetTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxRegistration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetTaxRegistration})
-var sGetTaxRegistrationDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxRegistrationDocument, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetTaxRegistrationDocument})
-var sListSupplementalTaxRegistrations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupplementalTaxRegistrations, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListSupplementalTaxRegistrations})
-var sListTaxExemptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaxExemptions, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTaxExemptions})
-var sListTaxRegistrations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaxRegistrations, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListTaxRegistrations})
-var sPutSupplementalTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSupplementalTaxRegistration, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &ePutSupplementalTaxRegistration})
-var sPutTaxExemption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxExemption, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &ePutTaxExemption})
-var sPutTaxInheritance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxInheritance, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &ePutTaxInheritance})
-var sPutTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxRegistration, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &ePutTaxRegistration})
-var s_TaxSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxSettings, Type: smithy.ShapeTypeService, Ext: &e_TaxSettings})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccountDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountDetails, Members: &mAccountDetails, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eAccountDetails})
-var sAccountDetails_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountDetails_accountId})
-var sAccountDetails_taxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistration", ID: &iTaxRegistrationWithJurisdiction, Members: &mTaxRegistrationWithJurisdiction, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccountDetails_taxRegistration})
-var sAccountDetails_taxInheritanceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxInheritanceDetails", ID: &iTaxInheritanceDetails, Members: &mTaxInheritanceDetails, Type: smithy.ShapeTypeStructure, Ext: &eAccountDetails_taxInheritanceDetails})
-var sAccountDetails_accountMetaData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountMetaData", ID: &iAccountMetaData, Members: &mAccountMetaData, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccountDetails_accountMetaData})
-var s_AccountDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountDetailsList, Members: &m_AccountDetailsList, Type: smithy.ShapeTypeList, Ext: &e_AccountDetailsList})
-var s_AccountDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountDetails, Members: &mAccountDetails, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &e_AccountDetailsList_member})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIds, Members: &m_AccountIds, Type: smithy.ShapeTypeList, Ext: &e_AccountIds})
-var s_AccountIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIds_member})
-var sAccountMetaData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountMetaData, Members: &mAccountMetaData, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eAccountMetaData})
-var sAccountMetaData_accountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountName", ID: &i_AccountName, Type: smithy.ShapeTypeString, Ext: &eAccountMetaData_accountName})
-var sAccountMetaData_seller = smithy.NewStaticSchema(smithy.StaticSchema{Member: "seller", ID: &i_Seller, Type: smithy.ShapeTypeString, Ext: &eAccountMetaData_seller})
-var sAccountMetaData_address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eAccountMetaData_address})
-var sAccountMetaData_addressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressType", ID: &iAddressRoleType, Members: &mAddressRoleType, Type: smithy.ShapeTypeEnum, Ext: &eAccountMetaData_addressType})
-var sAccountMetaData_addressRoleMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressRoleMap", ID: &i_AddressRoleMap, Members: &m_AddressRoleMap, Type: smithy.ShapeTypeMap, Ext: &eAccountMetaData_addressRoleMap})
-var s_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountName, Type: smithy.ShapeTypeString, Ext: &e_AccountName})
-var sAdditionalInfoRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalInfoRequest, Members: &mAdditionalInfoRequest, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest})
-var sAdditionalInfoRequest_malaysiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "malaysiaAdditionalInfo", ID: &iMalaysiaAdditionalInfo, Members: &mMalaysiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_malaysiaAdditionalInfo})
-var sAdditionalInfoRequest_israelAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "israelAdditionalInfo", ID: &iIsraelAdditionalInfo, Members: &mIsraelAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_israelAdditionalInfo})
-var sAdditionalInfoRequest_estoniaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estoniaAdditionalInfo", ID: &iEstoniaAdditionalInfo, Members: &mEstoniaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_estoniaAdditionalInfo})
-var sAdditionalInfoRequest_canadaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canadaAdditionalInfo", ID: &iCanadaAdditionalInfo, Members: &mCanadaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_canadaAdditionalInfo})
-var sAdditionalInfoRequest_spainAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spainAdditionalInfo", ID: &iSpainAdditionalInfo, Members: &mSpainAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_spainAdditionalInfo})
-var sAdditionalInfoRequest_kenyaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kenyaAdditionalInfo", ID: &iKenyaAdditionalInfo, Members: &mKenyaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_kenyaAdditionalInfo})
-var sAdditionalInfoRequest_southKoreaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "southKoreaAdditionalInfo", ID: &iSouthKoreaAdditionalInfo, Members: &mSouthKoreaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_southKoreaAdditionalInfo})
-var sAdditionalInfoRequest_turkeyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "turkeyAdditionalInfo", ID: &iTurkeyAdditionalInfo, Members: &mTurkeyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_turkeyAdditionalInfo})
-var sAdditionalInfoRequest_georgiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "georgiaAdditionalInfo", ID: &iGeorgiaAdditionalInfo, Members: &mGeorgiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_georgiaAdditionalInfo})
-var sAdditionalInfoRequest_italyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "italyAdditionalInfo", ID: &iItalyAdditionalInfo, Members: &mItalyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_italyAdditionalInfo})
-var sAdditionalInfoRequest_romaniaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "romaniaAdditionalInfo", ID: &iRomaniaAdditionalInfo, Members: &mRomaniaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_romaniaAdditionalInfo})
-var sAdditionalInfoRequest_ukraineAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ukraineAdditionalInfo", ID: &iUkraineAdditionalInfo, Members: &mUkraineAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_ukraineAdditionalInfo})
-var sAdditionalInfoRequest_polandAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "polandAdditionalInfo", ID: &iPolandAdditionalInfo, Members: &mPolandAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_polandAdditionalInfo})
-var sAdditionalInfoRequest_saudiArabiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saudiArabiaAdditionalInfo", ID: &iSaudiArabiaAdditionalInfo, Members: &mSaudiArabiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_saudiArabiaAdditionalInfo})
-var sAdditionalInfoRequest_indonesiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indonesiaAdditionalInfo", ID: &iIndonesiaAdditionalInfo, Members: &mIndonesiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_indonesiaAdditionalInfo})
-var sAdditionalInfoRequest_vietnamAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vietnamAdditionalInfo", ID: &iVietnamAdditionalInfo, Members: &mVietnamAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_vietnamAdditionalInfo})
-var sAdditionalInfoRequest_egyptAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egyptAdditionalInfo", ID: &iEgyptAdditionalInfo, Members: &mEgyptAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_egyptAdditionalInfo})
-var sAdditionalInfoRequest_greeceAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greeceAdditionalInfo", ID: &iGreeceAdditionalInfo, Members: &mGreeceAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_greeceAdditionalInfo})
-var sAdditionalInfoRequest_uzbekistanAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uzbekistanAdditionalInfo", ID: &iUzbekistanAdditionalInfo, Members: &mUzbekistanAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_uzbekistanAdditionalInfo})
-var sAdditionalInfoRequest_philippinesAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "philippinesAdditionalInfo", ID: &iPhilippinesAdditionalInfo, Members: &mPhilippinesAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_philippinesAdditionalInfo})
-var sAdditionalInfoRequest_belgiumAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "belgiumAdditionalInfo", ID: &iBelgiumAdditionalInfo, Members: &mBelgiumAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_belgiumAdditionalInfo})
-var sAdditionalInfoRequest_chileAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chileAdditionalInfo", ID: &iChileAdditionalInfo, Members: &mChileAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_chileAdditionalInfo})
-var sAdditionalInfoRequest_franceAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "franceAdditionalInfo", ID: &iFranceAdditionalInfo, Members: &mFranceAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_franceAdditionalInfo})
-var sAdditionalInfoRequest_monacoAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monacoAdditionalInfo", ID: &iMonacoAdditionalInfo, Members: &mMonacoAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_monacoAdditionalInfo})
-var sAdditionalInfoRequest_germanyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "germanyAdditionalInfo", ID: &iGermanyAdditionalInfo, Members: &mGermanyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_germanyAdditionalInfo})
-var sAdditionalInfoRequest_mexicoAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mexicoAdditionalInfo", ID: &iMexicoAdditionalInfo, Members: &mMexicoAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_mexicoAdditionalInfo})
-var sAdditionalInfoRequest_unitedArabEmiratesAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitedArabEmiratesAdditionalInfo", ID: &iUnitedArabEmiratesAdditionalInfo, Members: &mUnitedArabEmiratesAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_unitedArabEmiratesAdditionalInfo})
-var sAdditionalInfoRequest_norwayAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "norwayAdditionalInfo", ID: &iNorwayAdditionalInfo, Members: &mNorwayAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_norwayAdditionalInfo})
-var sAdditionalInfoRequest_newZealandAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newZealandAdditionalInfo", ID: &iNewZealandAdditionalInfo, Members: &mNewZealandAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoRequest_newZealandAdditionalInfo})
-var sAdditionalInfoResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalInfoResponse, Members: &mAdditionalInfoResponse, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse})
-var sAdditionalInfoResponse_malaysiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "malaysiaAdditionalInfo", ID: &iMalaysiaAdditionalInfo, Members: &mMalaysiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_malaysiaAdditionalInfo})
-var sAdditionalInfoResponse_israelAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "israelAdditionalInfo", ID: &iIsraelAdditionalInfo, Members: &mIsraelAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_israelAdditionalInfo})
-var sAdditionalInfoResponse_estoniaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estoniaAdditionalInfo", ID: &iEstoniaAdditionalInfo, Members: &mEstoniaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_estoniaAdditionalInfo})
-var sAdditionalInfoResponse_canadaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canadaAdditionalInfo", ID: &iCanadaAdditionalInfo, Members: &mCanadaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_canadaAdditionalInfo})
-var sAdditionalInfoResponse_brazilAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brazilAdditionalInfo", ID: &iBrazilAdditionalInfo, Members: &mBrazilAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_brazilAdditionalInfo})
-var sAdditionalInfoResponse_spainAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spainAdditionalInfo", ID: &iSpainAdditionalInfo, Members: &mSpainAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_spainAdditionalInfo})
-var sAdditionalInfoResponse_kenyaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kenyaAdditionalInfo", ID: &iKenyaAdditionalInfo, Members: &mKenyaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_kenyaAdditionalInfo})
-var sAdditionalInfoResponse_southKoreaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "southKoreaAdditionalInfo", ID: &iSouthKoreaAdditionalInfo, Members: &mSouthKoreaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_southKoreaAdditionalInfo})
-var sAdditionalInfoResponse_turkeyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "turkeyAdditionalInfo", ID: &iTurkeyAdditionalInfo, Members: &mTurkeyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_turkeyAdditionalInfo})
-var sAdditionalInfoResponse_georgiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "georgiaAdditionalInfo", ID: &iGeorgiaAdditionalInfo, Members: &mGeorgiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_georgiaAdditionalInfo})
-var sAdditionalInfoResponse_italyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "italyAdditionalInfo", ID: &iItalyAdditionalInfo, Members: &mItalyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_italyAdditionalInfo})
-var sAdditionalInfoResponse_romaniaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "romaniaAdditionalInfo", ID: &iRomaniaAdditionalInfo, Members: &mRomaniaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_romaniaAdditionalInfo})
-var sAdditionalInfoResponse_ukraineAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ukraineAdditionalInfo", ID: &iUkraineAdditionalInfo, Members: &mUkraineAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_ukraineAdditionalInfo})
-var sAdditionalInfoResponse_polandAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "polandAdditionalInfo", ID: &iPolandAdditionalInfo, Members: &mPolandAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_polandAdditionalInfo})
-var sAdditionalInfoResponse_saudiArabiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saudiArabiaAdditionalInfo", ID: &iSaudiArabiaAdditionalInfo, Members: &mSaudiArabiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_saudiArabiaAdditionalInfo})
-var sAdditionalInfoResponse_indiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indiaAdditionalInfo", ID: &iIndiaAdditionalInfo, Members: &mIndiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_indiaAdditionalInfo})
-var sAdditionalInfoResponse_indonesiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indonesiaAdditionalInfo", ID: &iIndonesiaAdditionalInfo, Members: &mIndonesiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_indonesiaAdditionalInfo})
-var sAdditionalInfoResponse_vietnamAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vietnamAdditionalInfo", ID: &iVietnamAdditionalInfo, Members: &mVietnamAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_vietnamAdditionalInfo})
-var sAdditionalInfoResponse_egyptAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "egyptAdditionalInfo", ID: &iEgyptAdditionalInfo, Members: &mEgyptAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_egyptAdditionalInfo})
-var sAdditionalInfoResponse_greeceAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greeceAdditionalInfo", ID: &iGreeceAdditionalInfo, Members: &mGreeceAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_greeceAdditionalInfo})
-var sAdditionalInfoResponse_uzbekistanAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uzbekistanAdditionalInfo", ID: &iUzbekistanAdditionalInfo, Members: &mUzbekistanAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_uzbekistanAdditionalInfo})
-var sAdditionalInfoResponse_philippinesAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "philippinesAdditionalInfo", ID: &iPhilippinesAdditionalInfo, Members: &mPhilippinesAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_philippinesAdditionalInfo})
-var sAdditionalInfoResponse_belgiumAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "belgiumAdditionalInfo", ID: &iBelgiumAdditionalInfo, Members: &mBelgiumAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_belgiumAdditionalInfo})
-var sAdditionalInfoResponse_chileAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chileAdditionalInfo", ID: &iChileAdditionalInfo, Members: &mChileAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_chileAdditionalInfo})
-var sAdditionalInfoResponse_franceAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "franceAdditionalInfo", ID: &iFranceAdditionalInfo, Members: &mFranceAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_franceAdditionalInfo})
-var sAdditionalInfoResponse_monacoAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monacoAdditionalInfo", ID: &iMonacoAdditionalInfo, Members: &mMonacoAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_monacoAdditionalInfo})
-var sAdditionalInfoResponse_germanyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "germanyAdditionalInfo", ID: &iGermanyAdditionalInfo, Members: &mGermanyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_germanyAdditionalInfo})
-var sAdditionalInfoResponse_mexicoAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mexicoAdditionalInfo", ID: &iMexicoAdditionalInfo, Members: &mMexicoAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_mexicoAdditionalInfo})
-var sAdditionalInfoResponse_colombiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "colombiaAdditionalInfo", ID: &iColombiaAdditionalInfo, Members: &mColombiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_colombiaAdditionalInfo})
-var sAdditionalInfoResponse_unitedArabEmiratesAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitedArabEmiratesAdditionalInfo", ID: &iUnitedArabEmiratesAdditionalInfo, Members: &mUnitedArabEmiratesAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_unitedArabEmiratesAdditionalInfo})
-var sAdditionalInfoResponse_norwayAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "norwayAdditionalInfo", ID: &iNorwayAdditionalInfo, Members: &mNorwayAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_norwayAdditionalInfo})
-var sAdditionalInfoResponse_newZealandAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newZealandAdditionalInfo", ID: &iNewZealandAdditionalInfo, Members: &mNewZealandAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalInfoResponse_newZealandAdditionalInfo})
-var sAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eAddress})
-var sAddress_addressLine1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressLine1", ID: &i_AddressLine1, Type: smithy.ShapeTypeString, Ext: &eAddress_addressLine1})
-var sAddress_addressLine2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressLine2", ID: &i_AddressLine2, Type: smithy.ShapeTypeString, Ext: &eAddress_addressLine2})
-var sAddress_addressLine3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressLine3", ID: &i_AddressLine3, Type: smithy.ShapeTypeString, Ext: &eAddress_addressLine3})
-var sAddress_districtOrCounty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "districtOrCounty", ID: &i_District, Type: smithy.ShapeTypeString, Ext: &eAddress_districtOrCounty})
-var sAddress_city = smithy.NewStaticSchema(smithy.StaticSchema{Member: "city", ID: &i_City, Type: smithy.ShapeTypeString, Ext: &eAddress_city})
-var sAddress_stateOrRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateOrRegion", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eAddress_stateOrRegion})
-var sAddress_postalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCode", ID: &i_PostalCode, Type: smithy.ShapeTypeString, Ext: &eAddress_postalCode})
-var sAddress_countryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "countryCode", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eAddress_countryCode})
-var s_AddressLine1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine1, Type: smithy.ShapeTypeString, Ext: &e_AddressLine1})
-var s_AddressLine2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine2, Type: smithy.ShapeTypeString, Ext: &e_AddressLine2})
-var s_AddressLine3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine3, Type: smithy.ShapeTypeString, Ext: &e_AddressLine3})
-var s_AddressRoleMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressRoleMap, Members: &m_AddressRoleMap, Type: smithy.ShapeTypeMap, Ext: &e_AddressRoleMap})
-var s_AddressRoleMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iAddressRoleType, Members: &mAddressRoleType, Type: smithy.ShapeTypeEnum, Ext: &e_AddressRoleMap_key})
-var s_AddressRoleMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iJurisdiction, Members: &mJurisdiction, Type: smithy.ShapeTypeStructure, Ext: &e_AddressRoleMap_value})
-var sAddressRoleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressRoleType, Members: &mAddressRoleType, Type: smithy.ShapeTypeEnum, Ext: &eAddressRoleType})
-var sAddressRoleType_TAX_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAX_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressRoleType_TAX_ADDRESS})
-var sAddressRoleType_BILLING_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BILLING_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressRoleType_BILLING_ADDRESS})
-var sAddressRoleType_CONTACT_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTACT_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressRoleType_CONTACT_ADDRESS})
-var sAttachmentUploadException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentUploadException, Members: &mAttachmentUploadException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentUploadException})
-var sAttachmentUploadException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eAttachmentUploadException_message})
-var s_Authorities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Authorities, Members: &m_Authorities, Type: smithy.ShapeTypeList, Ext: &e_Authorities})
-var s_Authorities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuthority, Members: &mAuthority, Type: smithy.ShapeTypeStructure, Ext: &e_Authorities_member})
-var sAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthority, Members: &mAuthority, Type: smithy.ShapeTypeStructure, Ext: &eAuthority})
-var sAuthority_country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "country", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eAuthority_country})
-var sAuthority_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eAuthority_state})
-var sBatchDeleteTaxRegistrationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteTaxRegistrationError, Members: &mBatchDeleteTaxRegistrationError, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteTaxRegistrationError})
-var sBatchDeleteTaxRegistrationError_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteTaxRegistrationError_accountId})
-var sBatchDeleteTaxRegistrationError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteTaxRegistrationError_message})
-var sBatchDeleteTaxRegistrationError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteTaxRegistrationError_code})
-var s_BatchDeleteTaxRegistrationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchDeleteTaxRegistrationErrors, Members: &m_BatchDeleteTaxRegistrationErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchDeleteTaxRegistrationErrors})
-var s_BatchDeleteTaxRegistrationErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchDeleteTaxRegistrationError, Members: &mBatchDeleteTaxRegistrationError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchDeleteTaxRegistrationErrors_member})
-var sBatchPutTaxRegistrationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutTaxRegistrationError, Members: &mBatchPutTaxRegistrationError, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutTaxRegistrationError})
-var sBatchPutTaxRegistrationError_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eBatchPutTaxRegistrationError_accountId})
-var sBatchPutTaxRegistrationError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eBatchPutTaxRegistrationError_message})
-var sBatchPutTaxRegistrationError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eBatchPutTaxRegistrationError_code})
-var s_BatchPutTaxRegistrationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchPutTaxRegistrationErrors, Members: &m_BatchPutTaxRegistrationErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchPutTaxRegistrationErrors})
-var s_BatchPutTaxRegistrationErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchPutTaxRegistrationError, Members: &mBatchPutTaxRegistrationError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchPutTaxRegistrationErrors_member})
-var sBelgiumAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBelgiumAdditionalInfo, Members: &mBelgiumAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eBelgiumAdditionalInfo})
-var sBelgiumAdditionalInfo_peppolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peppolId", ID: &i_PeppolId, Type: smithy.ShapeTypeString, Ext: &eBelgiumAdditionalInfo_peppolId})
-var sBelgiumAdditionalInfo_isMercuriusBoxEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isMercuriusBoxEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBelgiumAdditionalInfo_isMercuriusBoxEnabled})
-var sBrazilAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrazilAdditionalInfo, Members: &mBrazilAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eBrazilAdditionalInfo})
-var sBrazilAdditionalInfo_ccmCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ccmCode", ID: &i_CcmCode, Type: smithy.ShapeTypeString, Ext: &eBrazilAdditionalInfo_ccmCode})
-var sBrazilAdditionalInfo_legalNatureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalNatureCode", ID: &i_LegalNatureCode, Type: smithy.ShapeTypeString, Ext: &eBrazilAdditionalInfo_legalNatureCode})
-var s_BusinessNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessNumber, Type: smithy.ShapeTypeString, Ext: &e_BusinessNumber})
-var s_BusinessRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessRegistrationNumber, Type: smithy.ShapeTypeString, Ext: &e_BusinessRegistrationNumber})
-var s_BusinessRepresentativeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessRepresentativeName, Type: smithy.ShapeTypeString, Ext: &e_BusinessRepresentativeName})
-var sCanadaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCanadaAdditionalInfo, Members: &mCanadaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eCanadaAdditionalInfo})
-var sCanadaAdditionalInfo_provincialSalesTaxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provincialSalesTaxId", ID: &i_CanadaProvincialSalesTaxIdString, Type: smithy.ShapeTypeString, Ext: &eCanadaAdditionalInfo_provincialSalesTaxId})
-var sCanadaAdditionalInfo_canadaQuebecSalesTaxNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canadaQuebecSalesTaxNumber", ID: &i_CanadaQuebecSalesTaxNumberString, Type: smithy.ShapeTypeString, Ext: &eCanadaAdditionalInfo_canadaQuebecSalesTaxNumber})
-var sCanadaAdditionalInfo_canadaRetailSalesTaxNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canadaRetailSalesTaxNumber", ID: &i_CanadaRetailSalesTaxNumberString, Type: smithy.ShapeTypeString, Ext: &eCanadaAdditionalInfo_canadaRetailSalesTaxNumber})
-var sCanadaAdditionalInfo_isResellerAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isResellerAccount", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCanadaAdditionalInfo_isResellerAccount})
-var s_CanadaProvincialSalesTaxIdString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CanadaProvincialSalesTaxIdString, Type: smithy.ShapeTypeString, Ext: &e_CanadaProvincialSalesTaxIdString})
-var s_CanadaQuebecSalesTaxNumberString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CanadaQuebecSalesTaxNumberString, Type: smithy.ShapeTypeString, Ext: &e_CanadaQuebecSalesTaxNumberString})
-var s_CanadaRetailSalesTaxNumberString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CanadaRetailSalesTaxNumberString, Type: smithy.ShapeTypeString, Ext: &e_CanadaRetailSalesTaxNumberString})
-var sCaseCreationLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseCreationLimitExceededException, Members: &mCaseCreationLimitExceededException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eCaseCreationLimitExceededException})
-var sCaseCreationLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eCaseCreationLimitExceededException_message})
-var s_CcmCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CcmCode, Type: smithy.ShapeTypeString, Ext: &e_CcmCode})
-var s_CertifiedEmailId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertifiedEmailId, Type: smithy.ShapeTypeString, Ext: &e_CertifiedEmailId})
-var sChileAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChileAdditionalInfo, Members: &mChileAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eChileAdditionalInfo})
-var sChileAdditionalInfo_documentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentType", ID: &iChileDocumentType, Members: &mChileDocumentType, Type: smithy.ShapeTypeEnum, Ext: &eChileAdditionalInfo_documentType})
-var sChileAdditionalInfo_businessActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessActivity", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eChileAdditionalInfo_businessActivity})
-var sChileDocumentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChileDocumentType, Members: &mChileDocumentType, Type: smithy.ShapeTypeEnum, Ext: &eChileDocumentType})
-var sChileDocumentType_INVOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChileDocumentType_INVOICE})
-var sChileDocumentType_RECEIPT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECEIPT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChileDocumentType_RECEIPT})
-var s_CigNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CigNumber, Type: smithy.ShapeTypeString, Ext: &e_CigNumber})
-var s_City = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_City, Type: smithy.ShapeTypeString, Ext: &e_City})
-var sColombiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColombiaAdditionalInfo, Members: &mColombiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eColombiaAdditionalInfo})
-var sColombiaAdditionalInfo_responsibilityCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responsibilityCodes", ID: &i_ColombiaResponsabilidadesList, Members: &m_ColombiaResponsabilidadesList, Type: smithy.ShapeTypeList, Ext: &eColombiaAdditionalInfo_responsibilityCodes})
-var sColombiaAdditionalInfo_taxpayerTypeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxpayerTypeCode", ID: &i_ColombiaTipoContribuyenteCode, Type: smithy.ShapeTypeString, Ext: &eColombiaAdditionalInfo_taxpayerTypeCode})
-var sColombiaAdditionalInfo_issueDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issueDate", ID: &i_DateString, Type: smithy.ShapeTypeString, Ext: &eColombiaAdditionalInfo_issueDate})
-var s_ColombiaResponsabilidadCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColombiaResponsabilidadCode, Type: smithy.ShapeTypeString, Ext: &e_ColombiaResponsabilidadCode})
-var s_ColombiaResponsabilidadesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColombiaResponsabilidadesList, Members: &m_ColombiaResponsabilidadesList, Type: smithy.ShapeTypeList, Ext: &e_ColombiaResponsabilidadesList})
-var s_ColombiaResponsabilidadesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ColombiaResponsabilidadCode, Type: smithy.ShapeTypeString, Ext: &e_ColombiaResponsabilidadesList_member})
-var s_ColombiaTipoContribuyenteCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColombiaTipoContribuyenteCode, Type: smithy.ShapeTypeString, Ext: &e_ColombiaTipoContribuyenteCode})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eConflictException_errorCode})
-var s_ContractingAuthorityCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContractingAuthorityCode, Type: smithy.ShapeTypeString, Ext: &e_ContractingAuthorityCode})
-var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
-var s_CupNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CupNumber, Type: smithy.ShapeTypeString, Ext: &e_CupNumber})
-var sCustomerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerType, Members: &mCustomerType, Type: smithy.ShapeTypeEnum, Ext: &eCustomerType})
-var sCustomerType_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerType_BUSINESS})
-var sCustomerType_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerType_INDIVIDUAL})
-var s_DateOfBirth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateOfBirth, Type: smithy.ShapeTypeString, Ext: &e_DateOfBirth})
-var s_DateString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateString, Type: smithy.ShapeTypeString, Ext: &e_DateString})
-var s_DecisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DecisionNumber, Type: smithy.ShapeTypeString, Ext: &e_DecisionNumber})
-var s_DestinationFilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationFilePath, Type: smithy.ShapeTypeString, Ext: &e_DestinationFilePath})
-var sDestinationS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationS3Location, Members: &mDestinationS3Location, Type: smithy.ShapeTypeStructure, Ext: &eDestinationS3Location})
-var sDestinationS3Location_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eDestinationS3Location_bucket})
-var sDestinationS3Location_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eDestinationS3Location_prefix})
-var s_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &e_DisplayName})
-var s_District = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_District, Type: smithy.ShapeTypeString, Ext: &e_District})
-var s_EconomicIdentificationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EconomicIdentificationNumber, Type: smithy.ShapeTypeString, Ext: &e_EconomicIdentificationNumber})
-var sEgyptAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEgyptAdditionalInfo, Members: &mEgyptAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eEgyptAdditionalInfo})
-var sEgyptAdditionalInfo_uniqueIdentificationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueIdentificationNumber", ID: &i_UniqueIdentificationNumber, Type: smithy.ShapeTypeString, Ext: &eEgyptAdditionalInfo_uniqueIdentificationNumber})
-var sEgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueIdentificationNumberExpirationDate", ID: &i_DateString, Type: smithy.ShapeTypeString, Ext: &eEgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate})
-var s_ElectronicTransactionCodeNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElectronicTransactionCodeNumber, Type: smithy.ShapeTypeString, Ext: &e_ElectronicTransactionCodeNumber})
-var s_EnterpriseIdentificationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnterpriseIdentificationNumber, Type: smithy.ShapeTypeString, Ext: &e_EnterpriseIdentificationNumber})
-var sEntityExemptionAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityExemptionAccountStatus, Members: &mEntityExemptionAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eEntityExemptionAccountStatus})
-var sEntityExemptionAccountStatus_None = smithy.NewStaticSchema(smithy.StaticSchema{Member: "None", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityExemptionAccountStatus_None})
-var sEntityExemptionAccountStatus_Valid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Valid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityExemptionAccountStatus_Valid})
-var sEntityExemptionAccountStatus_Expired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityExemptionAccountStatus_Expired})
-var sEntityExemptionAccountStatus_Pending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pending", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityExemptionAccountStatus_Pending})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sEstoniaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEstoniaAdditionalInfo, Members: &mEstoniaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eEstoniaAdditionalInfo})
-var sEstoniaAdditionalInfo_registryCommercialCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryCommercialCode", ID: &i_RegistryCommercialCode, Type: smithy.ShapeTypeString, Ext: &eEstoniaAdditionalInfo_registryCommercialCode})
-var sExemptionCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExemptionCertificate, Members: &mExemptionCertificate, Type: smithy.ShapeTypeStructure, Ext: &eExemptionCertificate})
-var sExemptionCertificate_documentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentName", ID: &i_ExemptionDocumentName, Type: smithy.ShapeTypeString, Ext: &eExemptionCertificate_documentName})
-var sExemptionCertificate_documentFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentFile", ID: &i_ExemptionFileBlob, Type: smithy.ShapeTypeBlob, Ext: &eExemptionCertificate_documentFile})
-var s_ExemptionDocumentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExemptionDocumentName, Type: smithy.ShapeTypeString, Ext: &e_ExemptionDocumentName})
-var s_ExemptionFileBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExemptionFileBlob, Type: smithy.ShapeTypeBlob, Ext: &e_ExemptionFileBlob})
-var s_FieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &e_FieldName})
-var s_FileBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileBlob, Type: smithy.ShapeTypeBlob, Ext: &e_FileBlob})
-var sFranceAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFranceAdditionalInfo, Members: &mFranceAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eFranceAdditionalInfo})
-var sFranceAdditionalInfo_sirenNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sirenNumber", ID: &i_SirenNumber, Type: smithy.ShapeTypeString, Ext: &eFranceAdditionalInfo_sirenNumber})
-var sFranceAdditionalInfo_eInvoiceRoutingCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eInvoiceRoutingCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFranceAdditionalInfo_eInvoiceRoutingCode})
-var s_GenericString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &e_GenericString})
-var sGeorgiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeorgiaAdditionalInfo, Members: &mGeorgiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eGeorgiaAdditionalInfo})
-var sGeorgiaAdditionalInfo_personType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personType", ID: &iPersonType, Members: &mPersonType, Type: smithy.ShapeTypeEnum, Ext: &eGeorgiaAdditionalInfo_personType})
-var sGermanyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGermanyAdditionalInfo, Members: &mGermanyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eGermanyAdditionalInfo})
-var sGermanyAdditionalInfo_economicIdentificationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "economicIdentificationNumber", ID: &i_EconomicIdentificationNumber, Type: smithy.ShapeTypeString, Ext: &eGermanyAdditionalInfo_economicIdentificationNumber})
-var sGermanyAdditionalInfo_steuernummer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "steuernummer", ID: &i_Steuernummer, Type: smithy.ShapeTypeString, Ext: &eGermanyAdditionalInfo_steuernummer})
-var sGreeceAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGreeceAdditionalInfo, Members: &mGreeceAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eGreeceAdditionalInfo})
-var sGreeceAdditionalInfo_contractingAuthorityCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractingAuthorityCode", ID: &i_ContractingAuthorityCode, Type: smithy.ShapeTypeString, Ext: &eGreeceAdditionalInfo_contractingAuthorityCode})
-var sHeritageStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHeritageStatus, Members: &mHeritageStatus, Type: smithy.ShapeTypeEnum, Ext: &eHeritageStatus})
-var sHeritageStatus_OptIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHeritageStatus_OptIn})
-var sHeritageStatus_OptOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHeritageStatus_OptOut})
-var sIndiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndiaAdditionalInfo, Members: &mIndiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eIndiaAdditionalInfo})
-var sIndiaAdditionalInfo_pan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pan", ID: &i_Pan, Type: smithy.ShapeTypeString, Ext: &eIndiaAdditionalInfo_pan})
-var s_IndividualRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndividualRegistrationNumber, Type: smithy.ShapeTypeString, Ext: &e_IndividualRegistrationNumber})
-var sIndonesiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndonesiaAdditionalInfo, Members: &mIndonesiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eIndonesiaAdditionalInfo})
-var sIndonesiaAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iIndonesiaTaxRegistrationNumberType, Members: &mIndonesiaTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eIndonesiaAdditionalInfo_taxRegistrationNumberType})
-var sIndonesiaAdditionalInfo_ppnExceptionDesignationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ppnExceptionDesignationCode", ID: &i_PpnExceptionDesignationCode, Type: smithy.ShapeTypeString, Ext: &eIndonesiaAdditionalInfo_ppnExceptionDesignationCode})
-var sIndonesiaAdditionalInfo_decisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionNumber", ID: &i_DecisionNumber, Type: smithy.ShapeTypeString, Ext: &eIndonesiaAdditionalInfo_decisionNumber})
-var sIndonesiaTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndonesiaTaxRegistrationNumberType, Members: &mIndonesiaTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eIndonesiaTaxRegistrationNumberType})
-var sIndonesiaTaxRegistrationNumberType_NIK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NIK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndonesiaTaxRegistrationNumberType_NIK})
-var sIndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSPORT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER})
-var sIndonesiaTaxRegistrationNumberType_NPWP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NPWP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndonesiaTaxRegistrationNumberType_NPWP})
-var sIndonesiaTaxRegistrationNumberType_NITKU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NITKU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndonesiaTaxRegistrationNumberType_NITKU})
-var sIndustries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndustries, Members: &mIndustries, Type: smithy.ShapeTypeEnum, Ext: &eIndustries})
-var sIndustries_CIRCULATING_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CIRCULATING_ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustries_CIRCULATING_ORG})
-var sIndustries_PROFESSIONAL_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFESSIONAL_ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustries_PROFESSIONAL_ORG})
-var sIndustries_BANKS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BANKS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustries_BANKS})
-var sIndustries_INSURANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSURANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustries_INSURANCE})
-var sIndustries_PENSION_AND_BENEFIT_FUNDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENSION_AND_BENEFIT_FUNDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustries_PENSION_AND_BENEFIT_FUNDS})
-var sIndustries_DEVELOPMENT_AGENCIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVELOPMENT_AGENCIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustries_DEVELOPMENT_AGENCIES})
-var s_InheritanceObtainedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InheritanceObtainedReason, Type: smithy.ShapeTypeString, Ext: &e_InheritanceObtainedReason})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_errorCode})
-var sIsraelAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIsraelAdditionalInfo, Members: &mIsraelAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eIsraelAdditionalInfo})
-var sIsraelAdditionalInfo_dealerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dealerType", ID: &iIsraelDealerType, Members: &mIsraelDealerType, Type: smithy.ShapeTypeEnum, Ext: &eIsraelAdditionalInfo_dealerType})
-var sIsraelAdditionalInfo_customerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerType", ID: &iIsraelCustomerType, Members: &mIsraelCustomerType, Type: smithy.ShapeTypeEnum, Ext: &eIsraelAdditionalInfo_customerType})
-var sIsraelCustomerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIsraelCustomerType, Members: &mIsraelCustomerType, Type: smithy.ShapeTypeEnum, Ext: &eIsraelCustomerType})
-var sIsraelCustomerType_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsraelCustomerType_BUSINESS})
-var sIsraelCustomerType_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsraelCustomerType_INDIVIDUAL})
-var sIsraelDealerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIsraelDealerType, Members: &mIsraelDealerType, Type: smithy.ShapeTypeEnum, Ext: &eIsraelDealerType})
-var sIsraelDealerType_AUTHORIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHORIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsraelDealerType_AUTHORIZED})
-var sIsraelDealerType_NON_AUTHORIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_AUTHORIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsraelDealerType_NON_AUTHORIZED})
-var sItalyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItalyAdditionalInfo, Members: &mItalyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eItalyAdditionalInfo})
-var sItalyAdditionalInfo_sdiAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sdiAccountId", ID: &i_SdiAccountId, Type: smithy.ShapeTypeString, Ext: &eItalyAdditionalInfo_sdiAccountId})
-var sItalyAdditionalInfo_cigNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cigNumber", ID: &i_CigNumber, Type: smithy.ShapeTypeString, Ext: &eItalyAdditionalInfo_cigNumber})
-var sItalyAdditionalInfo_cupNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cupNumber", ID: &i_CupNumber, Type: smithy.ShapeTypeString, Ext: &eItalyAdditionalInfo_cupNumber})
-var sItalyAdditionalInfo_taxCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxCode", ID: &i_TaxCode, Type: smithy.ShapeTypeString, Ext: &eItalyAdditionalInfo_taxCode})
-var sItalyAdditionalInfo_customerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerType", ID: &iCustomerType, Members: &mCustomerType, Type: smithy.ShapeTypeEnum, Ext: &eItalyAdditionalInfo_customerType})
-var s_ItemOfBusiness = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemOfBusiness, Type: smithy.ShapeTypeString, Ext: &e_ItemOfBusiness})
-var sJurisdiction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJurisdiction, Members: &mJurisdiction, Type: smithy.ShapeTypeStructure, Ext: &eJurisdiction})
-var sJurisdiction_stateOrRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateOrRegion", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eJurisdiction_stateOrRegion})
-var sJurisdiction_countryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "countryCode", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eJurisdiction_countryCode})
-var sKenyaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKenyaAdditionalInfo, Members: &mKenyaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eKenyaAdditionalInfo})
-var sKenyaAdditionalInfo_personType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personType", ID: &iPersonType, Members: &mPersonType, Type: smithy.ShapeTypeEnum, Ext: &eKenyaAdditionalInfo_personType})
-var s_KepEmailId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KepEmailId, Type: smithy.ShapeTypeString, Ext: &e_KepEmailId})
-var s_LegalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LegalName, Type: smithy.ShapeTypeString, Ext: &e_LegalName})
-var s_LegalNatureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LegalNatureCode, Type: smithy.ShapeTypeString, Ext: &e_LegalNatureCode})
-var s_LineOfBusiness = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LineOfBusiness, Type: smithy.ShapeTypeString, Ext: &e_LineOfBusiness})
-var sMalaysiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMalaysiaAdditionalInfo, Members: &mMalaysiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eMalaysiaAdditionalInfo})
-var sMalaysiaAdditionalInfo_serviceTaxCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTaxCodes", ID: &i_MalaysiaServiceTaxCodesList, Members: &m_MalaysiaServiceTaxCodesList, Type: smithy.ShapeTypeList, Ext: &eMalaysiaAdditionalInfo_serviceTaxCodes})
-var sMalaysiaAdditionalInfo_taxInformationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxInformationNumber", ID: &i_TaxInformationNumber, Type: smithy.ShapeTypeString, Ext: &eMalaysiaAdditionalInfo_taxInformationNumber})
-var sMalaysiaAdditionalInfo_businessRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessRegistrationNumber", ID: &i_BusinessRegistrationNumber, Type: smithy.ShapeTypeString, Ext: &eMalaysiaAdditionalInfo_businessRegistrationNumber})
-var sMalaysiaServiceTaxCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMalaysiaServiceTaxCode, Members: &mMalaysiaServiceTaxCode, Type: smithy.ShapeTypeEnum, Ext: &eMalaysiaServiceTaxCode})
-var sMalaysiaServiceTaxCode_CONSULTANCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONSULTANCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMalaysiaServiceTaxCode_CONSULTANCY})
-var sMalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIGITAL_SVC_ELECTRONIC_MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM})
-var sMalaysiaServiceTaxCode_IT_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMalaysiaServiceTaxCode_IT_SERVICES})
-var sMalaysiaServiceTaxCode_TRAINING_OR_COACHING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRAINING_OR_COACHING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMalaysiaServiceTaxCode_TRAINING_OR_COACHING})
-var s_MalaysiaServiceTaxCodesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MalaysiaServiceTaxCodesList, Members: &m_MalaysiaServiceTaxCodesList, Type: smithy.ShapeTypeList, Ext: &e_MalaysiaServiceTaxCodesList})
-var s_MalaysiaServiceTaxCodesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMalaysiaServiceTaxCode, Members: &mMalaysiaServiceTaxCode, Type: smithy.ShapeTypeEnum, Ext: &e_MalaysiaServiceTaxCodesList_member})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMexicoAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMexicoAdditionalInfo, Members: &mMexicoAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eMexicoAdditionalInfo})
-var sMexicoAdditionalInfo_taxRegime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegime", ID: &i_MexicoTaxRegimeCode, Type: smithy.ShapeTypeString, Ext: &eMexicoAdditionalInfo_taxRegime})
-var sMexicoAdditionalInfo_taxRegimeFullName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegimeFullName", ID: &i_MexicoTaxRegimeFullName, Type: smithy.ShapeTypeString, Ext: &eMexicoAdditionalInfo_taxRegimeFullName})
-var sMexicoAdditionalInfo_cfdiUsageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cfdiUsageCode", ID: &i_MexicoCfdiUsageCode, Type: smithy.ShapeTypeString, Ext: &eMexicoAdditionalInfo_cfdiUsageCode})
-var s_MexicoCfdiUsageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MexicoCfdiUsageCode, Type: smithy.ShapeTypeString, Ext: &e_MexicoCfdiUsageCode})
-var s_MexicoTaxRegimeCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MexicoTaxRegimeCode, Type: smithy.ShapeTypeString, Ext: &e_MexicoTaxRegimeCode})
-var s_MexicoTaxRegimeFullName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MexicoTaxRegimeFullName, Type: smithy.ShapeTypeString, Ext: &e_MexicoTaxRegimeFullName})
-var sMonacoAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonacoAdditionalInfo, Members: &mMonacoAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eMonacoAdditionalInfo})
-var sMonacoAdditionalInfo_businessNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessNumber", ID: &i_BusinessNumber, Type: smithy.ShapeTypeString, Ext: &eMonacoAdditionalInfo_businessNumber})
-var sNewZealandAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNewZealandAdditionalInfo, Members: &mNewZealandAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eNewZealandAdditionalInfo})
-var sNewZealandAdditionalInfo_peppolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peppolId", ID: &i_NewZealandPeppolId, Type: smithy.ShapeTypeString, Ext: &eNewZealandAdditionalInfo_peppolId})
-var s_NewZealandPeppolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NewZealandPeppolId, Type: smithy.ShapeTypeString, Ext: &e_NewZealandPeppolId})
-var sNorwayAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNorwayAdditionalInfo, Members: &mNorwayAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eNorwayAdditionalInfo})
-var sNorwayAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iNorwayTaxRegistrationNumberType, Members: &mNorwayTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eNorwayAdditionalInfo_taxRegistrationNumberType})
-var sNorwayAdditionalInfo_peppolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peppolId", ID: &i_NorwayPeppolId, Type: smithy.ShapeTypeString, Ext: &eNorwayAdditionalInfo_peppolId})
-var s_NorwayPeppolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NorwayPeppolId, Type: smithy.ShapeTypeString, Ext: &e_NorwayPeppolId})
-var sNorwayTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNorwayTaxRegistrationNumberType, Members: &mNorwayTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eNorwayTaxRegistrationNumberType})
-var sNorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER})
-var sNorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER})
-var s_PaginationTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &e_PaginationTokenString})
-var s_Pan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Pan, Type: smithy.ShapeTypeString, Ext: &e_Pan})
-var s_PaymentVoucherNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentVoucherNumber, Type: smithy.ShapeTypeString, Ext: &e_PaymentVoucherNumber})
-var s_PeppolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PeppolId, Type: smithy.ShapeTypeString, Ext: &e_PeppolId})
-var sPersonType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPersonType, Members: &mPersonType, Type: smithy.ShapeTypeEnum, Ext: &ePersonType})
-var sPersonType_LEGAL_PERSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEGAL_PERSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersonType_LEGAL_PERSON})
-var sPersonType_PHYSICAL_PERSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHYSICAL_PERSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersonType_PHYSICAL_PERSON})
-var sPersonType_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersonType_BUSINESS})
-var sPhilippinesAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhilippinesAdditionalInfo, Members: &mPhilippinesAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &ePhilippinesAdditionalInfo})
-var sPhilippinesAdditionalInfo_isVatRegistered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVatRegistered", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhilippinesAdditionalInfo_isVatRegistered})
-var sPolandAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolandAdditionalInfo, Members: &mPolandAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &ePolandAdditionalInfo})
-var sPolandAdditionalInfo_individualRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "individualRegistrationNumber", ID: &i_IndividualRegistrationNumber, Type: smithy.ShapeTypeString, Ext: &ePolandAdditionalInfo_individualRegistrationNumber})
-var sPolandAdditionalInfo_isGroupVatEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isGroupVatEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePolandAdditionalInfo_isGroupVatEnabled})
-var sPolandAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iPolandTaxRegistrationNumberType, Members: &mPolandTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &ePolandAdditionalInfo_taxRegistrationNumberType})
-var sPolandTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolandTaxRegistrationNumberType, Members: &mPolandTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &ePolandTaxRegistrationNumberType})
-var sPolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER})
-var sPolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER})
-var sPolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER})
-var s_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PostalCode, Type: smithy.ShapeTypeString, Ext: &e_PostalCode})
-var s_PpnExceptionDesignationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PpnExceptionDesignationCode, Type: smithy.ShapeTypeString, Ext: &e_PpnExceptionDesignationCode})
-var s_RegistrationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &e_RegistrationId})
-var sRegistrationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistrationType, Members: &mRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eRegistrationType})
-var sRegistrationType_INTRA_EU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTRA_EU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationType_INTRA_EU})
-var sRegistrationType_LOCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationType_LOCAL})
-var s_RegistryCommercialCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryCommercialCode, Type: smithy.ShapeTypeString, Ext: &e_RegistryCommercialCode})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_errorCode})
-var sRomaniaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRomaniaAdditionalInfo, Members: &mRomaniaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eRomaniaAdditionalInfo})
-var sRomaniaAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iTaxRegistrationNumberType, Members: &mTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eRomaniaAdditionalInfo_taxRegistrationNumberType})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_S3Key = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &e_S3Key})
-var s_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &e_S3Prefix})
-var sSaudiArabiaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaudiArabiaAdditionalInfo, Members: &mSaudiArabiaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eSaudiArabiaAdditionalInfo})
-var sSaudiArabiaAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iSaudiArabiaTaxRegistrationNumberType, Members: &mSaudiArabiaTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eSaudiArabiaAdditionalInfo_taxRegistrationNumberType})
-var sSaudiArabiaTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaudiArabiaTaxRegistrationNumberType, Members: &mSaudiArabiaTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eSaudiArabiaTaxRegistrationNumberType})
-var sSaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER})
-var sSaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAX_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER})
-var sSaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMERCIAL_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER})
-var s_SdiAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SdiAccountId, Type: smithy.ShapeTypeString, Ext: &e_SdiAccountId})
-var s_SecondaryTaxId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecondaryTaxId, Type: smithy.ShapeTypeString, Ext: &e_SecondaryTaxId})
-var sSector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eSector})
-var sSector_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSector_BUSINESS})
-var sSector_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSector_INDIVIDUAL})
-var sSector_PUBLIC_INSTITUTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_INSTITUTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSector_PUBLIC_INSTITUTIONS})
-var s_Seller = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Seller, Type: smithy.ShapeTypeString, Ext: &e_Seller})
-var s_SirenNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SirenNumber, Type: smithy.ShapeTypeString, Ext: &e_SirenNumber})
-var sSourceS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceS3Location, Members: &mSourceS3Location, Type: smithy.ShapeTypeStructure, Ext: &eSourceS3Location})
-var sSourceS3Location_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eSourceS3Location_bucket})
-var sSourceS3Location_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eSourceS3Location_key})
-var sSouthKoreaAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSouthKoreaAdditionalInfo, Members: &mSouthKoreaAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eSouthKoreaAdditionalInfo})
-var sSouthKoreaAdditionalInfo_businessRepresentativeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessRepresentativeName", ID: &i_BusinessRepresentativeName, Type: smithy.ShapeTypeString, Ext: &eSouthKoreaAdditionalInfo_businessRepresentativeName})
-var sSouthKoreaAdditionalInfo_lineOfBusiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lineOfBusiness", ID: &i_LineOfBusiness, Type: smithy.ShapeTypeString, Ext: &eSouthKoreaAdditionalInfo_lineOfBusiness})
-var sSouthKoreaAdditionalInfo_itemOfBusiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemOfBusiness", ID: &i_ItemOfBusiness, Type: smithy.ShapeTypeString, Ext: &eSouthKoreaAdditionalInfo_itemOfBusiness})
-var sSpainAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpainAdditionalInfo, Members: &mSpainAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eSpainAdditionalInfo})
-var sSpainAdditionalInfo_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iRegistrationType, Members: &mRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eSpainAdditionalInfo_registrationType})
-var s_State = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_State, Type: smithy.ShapeTypeString, Ext: &e_State})
-var s_StatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReasonCode, Type: smithy.ShapeTypeString, Ext: &e_StatusReasonCode})
-var s_StatusReasonMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReasonMessage, Type: smithy.ShapeTypeString, Ext: &e_StatusReasonMessage})
-var s_Steuernummer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Steuernummer, Type: smithy.ShapeTypeString, Ext: &e_Steuernummer})
-var sSupplementalTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupplementalTaxRegistration, Members: &mSupplementalTaxRegistration, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eSupplementalTaxRegistration})
-var sSupplementalTaxRegistration_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &eSupplementalTaxRegistration_registrationId})
-var sSupplementalTaxRegistration_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iSupplementalTaxRegistrationType, Members: &mSupplementalTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eSupplementalTaxRegistration_registrationType})
-var sSupplementalTaxRegistration_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Type: smithy.ShapeTypeString, Ext: &eSupplementalTaxRegistration_legalName})
-var sSupplementalTaxRegistration_address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eSupplementalTaxRegistration_address})
-var sSupplementalTaxRegistration_authorityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorityId", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eSupplementalTaxRegistration_authorityId})
-var sSupplementalTaxRegistration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eSupplementalTaxRegistration_status})
-var sSupplementalTaxRegistrationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupplementalTaxRegistrationEntry, Members: &mSupplementalTaxRegistrationEntry, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eSupplementalTaxRegistrationEntry})
-var sSupplementalTaxRegistrationEntry_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &eSupplementalTaxRegistrationEntry_registrationId})
-var sSupplementalTaxRegistrationEntry_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iSupplementalTaxRegistrationType, Members: &mSupplementalTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eSupplementalTaxRegistrationEntry_registrationType})
-var sSupplementalTaxRegistrationEntry_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Type: smithy.ShapeTypeString, Ext: &eSupplementalTaxRegistrationEntry_legalName})
-var sSupplementalTaxRegistrationEntry_address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eSupplementalTaxRegistrationEntry_address})
-var s_SupplementalTaxRegistrationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupplementalTaxRegistrationList, Members: &m_SupplementalTaxRegistrationList, Type: smithy.ShapeTypeList, Ext: &e_SupplementalTaxRegistrationList})
-var s_SupplementalTaxRegistrationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupplementalTaxRegistration, Members: &mSupplementalTaxRegistration, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &e_SupplementalTaxRegistrationList_member})
-var sSupplementalTaxRegistrationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupplementalTaxRegistrationType, Members: &mSupplementalTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eSupplementalTaxRegistrationType})
-var sSupplementalTaxRegistrationType_VAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSupplementalTaxRegistrationType_VAT})
-var s_TaxCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxCode, Type: smithy.ShapeTypeString, Ext: &e_TaxCode})
-var s_TaxDocumentAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxDocumentAccessToken, Type: smithy.ShapeTypeString, Ext: &e_TaxDocumentAccessToken})
-var sTaxDocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxDocumentMetadata, Members: &mTaxDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eTaxDocumentMetadata})
-var sTaxDocumentMetadata_taxDocumentAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxDocumentAccessToken", ID: &i_TaxDocumentAccessToken, Type: smithy.ShapeTypeString, Ext: &eTaxDocumentMetadata_taxDocumentAccessToken})
-var sTaxDocumentMetadata_taxDocumentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxDocumentName", ID: &i_TaxDocumentName, Type: smithy.ShapeTypeString, Ext: &eTaxDocumentMetadata_taxDocumentName})
-var s_TaxDocumentMetadatas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxDocumentMetadatas, Members: &m_TaxDocumentMetadatas, Type: smithy.ShapeTypeList, Ext: &e_TaxDocumentMetadatas})
-var s_TaxDocumentMetadatas_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaxDocumentMetadata, Members: &mTaxDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_TaxDocumentMetadatas_member})
-var s_TaxDocumentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxDocumentName, Type: smithy.ShapeTypeString, Ext: &e_TaxDocumentName})
-var sTaxExemption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxExemption, Members: &mTaxExemption, Type: smithy.ShapeTypeStructure, Ext: &eTaxExemption})
-var sTaxExemption_authority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authority", ID: &iAuthority, Members: &mAuthority, Type: smithy.ShapeTypeStructure, Ext: &eTaxExemption_authority})
-var sTaxExemption_taxExemptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxExemptionType", ID: &iTaxExemptionType, Members: &mTaxExemptionType, Type: smithy.ShapeTypeStructure, Ext: &eTaxExemption_taxExemptionType})
-var sTaxExemption_effectiveDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTaxExemption_effectiveDate})
-var sTaxExemption_expirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTaxExemption_expirationDate})
-var sTaxExemption_systemEffectiveDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemEffectiveDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTaxExemption_systemEffectiveDate})
-var sTaxExemption_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityExemptionAccountStatus, Members: &mEntityExemptionAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaxExemption_status})
-var sTaxExemptionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxExemptionDetails, Members: &mTaxExemptionDetails, Type: smithy.ShapeTypeStructure, Ext: &eTaxExemptionDetails})
-var sTaxExemptionDetails_taxExemptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxExemptions", ID: &i_TaxExemptions, Members: &m_TaxExemptions, Type: smithy.ShapeTypeList, Ext: &eTaxExemptionDetails_taxExemptions})
-var sTaxExemptionDetails_heritageObtainedDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heritageObtainedDetails", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTaxExemptionDetails_heritageObtainedDetails})
-var sTaxExemptionDetails_heritageObtainedParentEntity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heritageObtainedParentEntity", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eTaxExemptionDetails_heritageObtainedParentEntity})
-var sTaxExemptionDetails_heritageObtainedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heritageObtainedReason", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eTaxExemptionDetails_heritageObtainedReason})
-var s_TaxExemptionDetailsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxExemptionDetailsMap, Members: &m_TaxExemptionDetailsMap, Type: smithy.ShapeTypeMap, Ext: &e_TaxExemptionDetailsMap})
-var s_TaxExemptionDetailsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_TaxExemptionDetailsMap_key})
-var s_TaxExemptionDetailsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iTaxExemptionDetails, Members: &mTaxExemptionDetails, Type: smithy.ShapeTypeStructure, Ext: &e_TaxExemptionDetailsMap_value})
-var s_TaxExemptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxExemptions, Members: &m_TaxExemptions, Type: smithy.ShapeTypeList, Ext: &e_TaxExemptions})
-var s_TaxExemptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaxExemption, Members: &mTaxExemption, Type: smithy.ShapeTypeStructure, Ext: &e_TaxExemptions_member})
-var sTaxExemptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxExemptionType, Members: &mTaxExemptionType, Type: smithy.ShapeTypeStructure, Ext: &eTaxExemptionType})
-var sTaxExemptionType_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eTaxExemptionType_displayName})
-var sTaxExemptionType_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eTaxExemptionType_description})
-var sTaxExemptionType_applicableJurisdictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicableJurisdictions", ID: &i_Authorities, Members: &m_Authorities, Type: smithy.ShapeTypeList, Ext: &eTaxExemptionType_applicableJurisdictions})
-var s_TaxExemptionTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxExemptionTypes, Members: &m_TaxExemptionTypes, Type: smithy.ShapeTypeList, Ext: &e_TaxExemptionTypes})
-var s_TaxExemptionTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaxExemptionType, Members: &mTaxExemptionType, Type: smithy.ShapeTypeStructure, Ext: &e_TaxExemptionTypes_member})
-var s_TaxInformationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxInformationNumber, Type: smithy.ShapeTypeString, Ext: &e_TaxInformationNumber})
-var sTaxInheritanceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxInheritanceDetails, Members: &mTaxInheritanceDetails, Type: smithy.ShapeTypeStructure, Ext: &eTaxInheritanceDetails})
-var sTaxInheritanceDetails_parentEntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentEntityId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eTaxInheritanceDetails_parentEntityId})
-var sTaxInheritanceDetails_inheritanceObtainedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritanceObtainedReason", ID: &i_InheritanceObtainedReason, Type: smithy.ShapeTypeString, Ext: &eTaxInheritanceDetails_inheritanceObtainedReason})
-var s_TaxOffice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxOffice, Type: smithy.ShapeTypeString, Ext: &e_TaxOffice})
-var sTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistration, Members: &mTaxRegistration, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistration})
-var sTaxRegistration_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_registrationId})
-var sTaxRegistration_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iTaxRegistrationType, Members: &mTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistration_registrationType})
-var sTaxRegistration_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_legalName})
-var sTaxRegistration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistration_status})
-var sTaxRegistration_sector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sector", ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistration_sector})
-var sTaxRegistration_taxDocumentMetadatas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxDocumentMetadatas", ID: &i_TaxDocumentMetadatas, Members: &m_TaxDocumentMetadatas, Type: smithy.ShapeTypeList, Ext: &eTaxRegistration_taxDocumentMetadatas})
-var sTaxRegistration_certifiedEmailId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certifiedEmailId", ID: &i_CertifiedEmailId, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_certifiedEmailId})
-var sTaxRegistration_additionalTaxInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalTaxInformation", ID: &iAdditionalInfoResponse, Members: &mAdditionalInfoResponse, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistration_additionalTaxInformation})
-var sTaxRegistration_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iTaxRegistrationStatusReason, Members: &mTaxRegistrationStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistration_statusReason})
-var sTaxRegistration_legalAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalAddress", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistration_legalAddress})
-var sTaxRegistrationDocFile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationDocFile, Members: &mTaxRegistrationDocFile, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationDocFile})
-var sTaxRegistrationDocFile_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_TaxDocumentName, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationDocFile_fileName})
-var sTaxRegistrationDocFile_fileContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileContent", ID: &i_FileBlob, Type: smithy.ShapeTypeBlob, Ext: &eTaxRegistrationDocFile_fileContent})
-var sTaxRegistrationDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationDocument, Members: &mTaxRegistrationDocument, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationDocument})
-var sTaxRegistrationDocument_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &iSourceS3Location, Members: &mSourceS3Location, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationDocument_s3Location})
-var sTaxRegistrationDocument_file = smithy.NewStaticSchema(smithy.StaticSchema{Member: "file", ID: &iTaxRegistrationDocFile, Members: &mTaxRegistrationDocFile, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationDocument_file})
-var s_TaxRegistrationDocuments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxRegistrationDocuments, Members: &m_TaxRegistrationDocuments, Type: smithy.ShapeTypeList, Ext: &e_TaxRegistrationDocuments})
-var s_TaxRegistrationDocuments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaxRegistrationDocument, Members: &mTaxRegistrationDocument, Type: smithy.ShapeTypeStructure, Ext: &e_TaxRegistrationDocuments_member})
-var sTaxRegistrationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationEntry, Members: &mTaxRegistrationEntry, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationEntry})
-var sTaxRegistrationEntry_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationEntry_registrationId})
-var sTaxRegistrationEntry_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iTaxRegistrationType, Members: &mTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationEntry_registrationType})
-var sTaxRegistrationEntry_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationEntry_legalName})
-var sTaxRegistrationEntry_legalAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalAddress", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationEntry_legalAddress})
-var sTaxRegistrationEntry_sector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sector", ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationEntry_sector})
-var sTaxRegistrationEntry_additionalTaxInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalTaxInformation", ID: &iAdditionalInfoRequest, Members: &mAdditionalInfoRequest, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationEntry_additionalTaxInformation})
-var sTaxRegistrationEntry_verificationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "verificationDetails", ID: &iVerificationDetails, Members: &mVerificationDetails, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationEntry_verificationDetails})
-var sTaxRegistrationEntry_certifiedEmailId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certifiedEmailId", ID: &i_CertifiedEmailId, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationEntry_certifiedEmailId})
-var sTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationNumberType, Members: &mTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationNumberType})
-var sTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER})
-var sTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER})
-var sTaxRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationStatus})
-var sTaxRegistrationStatus_VERIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationStatus_VERIFIED})
-var sTaxRegistrationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationStatus_PENDING})
-var sTaxRegistrationStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationStatus_DELETED})
-var sTaxRegistrationStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationStatus_REJECTED})
-var sTaxRegistrationStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationStatusReason, Members: &mTaxRegistrationStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationStatusReason})
-var sTaxRegistrationStatusReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_StatusReasonCode, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationStatusReason_code})
-var sTaxRegistrationStatusReason_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_StatusReasonMessage, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationStatusReason_message})
-var sTaxRegistrationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationType, Members: &mTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationType})
-var sTaxRegistrationType_VAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_VAT})
-var sTaxRegistrationType_GST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_GST})
-var sTaxRegistrationType_CPF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CPF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CPF})
-var sTaxRegistrationType_CNPJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CNPJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CNPJ})
-var sTaxRegistrationType_SST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_SST})
-var sTaxRegistrationType_TIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_TIN})
-var sTaxRegistrationType_NRIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NRIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_NRIC})
-var sTaxRegistrationType_PAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_PAN})
-var sTaxRegistrationType_NIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_NIP})
-var sTaxRegistrationType_CUIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CUIT})
-var sTaxRegistrationType_CDI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CDI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CDI})
-var sTaxRegistrationType_RUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_RUT})
-var sTaxRegistrationType_NIE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NIE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_NIE})
-var sTaxRegistrationType_CI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CI})
-var sTaxRegistrationWithJurisdiction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationWithJurisdiction, Members: &mTaxRegistrationWithJurisdiction, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationWithJurisdiction})
-var sTaxRegistrationWithJurisdiction_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_RegistrationId, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationWithJurisdiction_registrationId})
-var sTaxRegistrationWithJurisdiction_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iTaxRegistrationType, Members: &mTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationWithJurisdiction_registrationType})
-var sTaxRegistrationWithJurisdiction_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationWithJurisdiction_legalName})
-var sTaxRegistrationWithJurisdiction_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationWithJurisdiction_status})
-var sTaxRegistrationWithJurisdiction_sector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sector", ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationWithJurisdiction_sector})
-var sTaxRegistrationWithJurisdiction_taxDocumentMetadatas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxDocumentMetadatas", ID: &i_TaxDocumentMetadatas, Members: &m_TaxDocumentMetadatas, Type: smithy.ShapeTypeList, Ext: &eTaxRegistrationWithJurisdiction_taxDocumentMetadatas})
-var sTaxRegistrationWithJurisdiction_certifiedEmailId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certifiedEmailId", ID: &i_CertifiedEmailId, Type: smithy.ShapeTypeString, Ext: &eTaxRegistrationWithJurisdiction_certifiedEmailId})
-var sTaxRegistrationWithJurisdiction_additionalTaxInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalTaxInformation", ID: &iAdditionalInfoResponse, Members: &mAdditionalInfoResponse, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationWithJurisdiction_additionalTaxInformation})
-var sTaxRegistrationWithJurisdiction_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iTaxRegistrationStatusReason, Members: &mTaxRegistrationStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationWithJurisdiction_statusReason})
-var sTaxRegistrationWithJurisdiction_jurisdiction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jurisdiction", ID: &iJurisdiction, Members: &mJurisdiction, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationWithJurisdiction_jurisdiction})
-var sTurkeyAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTurkeyAdditionalInfo, Members: &mTurkeyAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eTurkeyAdditionalInfo})
-var sTurkeyAdditionalInfo_taxOffice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxOffice", ID: &i_TaxOffice, Type: smithy.ShapeTypeString, Ext: &eTurkeyAdditionalInfo_taxOffice})
-var sTurkeyAdditionalInfo_kepEmailId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kepEmailId", ID: &i_KepEmailId, Type: smithy.ShapeTypeString, Ext: &eTurkeyAdditionalInfo_kepEmailId})
-var sTurkeyAdditionalInfo_secondaryTaxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryTaxId", ID: &i_SecondaryTaxId, Type: smithy.ShapeTypeString, Ext: &eTurkeyAdditionalInfo_secondaryTaxId})
-var sTurkeyAdditionalInfo_industries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "industries", ID: &iIndustries, Members: &mIndustries, Type: smithy.ShapeTypeEnum, Ext: &eTurkeyAdditionalInfo_industries})
-var s_UaeEmiratesId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UaeEmiratesId, Type: smithy.ShapeTypeString, Ext: &e_UaeEmiratesId})
-var s_UaePeppolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UaePeppolId, Type: smithy.ShapeTypeString, Ext: &e_UaePeppolId})
-var sUaeTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUaeTaxRegistrationNumberType, Members: &mUaeTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eUaeTaxRegistrationNumberType})
-var sUaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT_TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER})
-var sUaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER})
-var s_UaeTradeLicenseNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UaeTradeLicenseNumber, Type: smithy.ShapeTypeString, Ext: &e_UaeTradeLicenseNumber})
-var sUkraineAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUkraineAdditionalInfo, Members: &mUkraineAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eUkraineAdditionalInfo})
-var sUkraineAdditionalInfo_ukraineTrnType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ukraineTrnType", ID: &iUkraineTrnType, Members: &mUkraineTrnType, Type: smithy.ShapeTypeEnum, Ext: &eUkraineAdditionalInfo_ukraineTrnType})
-var sUkraineTrnType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUkraineTrnType, Members: &mUkraineTrnType, Type: smithy.ShapeTypeEnum, Ext: &eUkraineTrnType})
-var sUkraineTrnType_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUkraineTrnType_BUSINESS})
-var sUkraineTrnType_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUkraineTrnType_INDIVIDUAL})
-var s_UniqueIdentificationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UniqueIdentificationNumber, Type: smithy.ShapeTypeString, Ext: &e_UniqueIdentificationNumber})
-var sUnitedArabEmiratesAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnitedArabEmiratesAdditionalInfo, Members: &mUnitedArabEmiratesAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eUnitedArabEmiratesAdditionalInfo})
-var sUnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iUaeTaxRegistrationNumberType, Members: &mUaeTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eUnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType})
-var sUnitedArabEmiratesAdditionalInfo_peppolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peppolId", ID: &i_UaePeppolId, Type: smithy.ShapeTypeString, Ext: &eUnitedArabEmiratesAdditionalInfo_peppolId})
-var sUnitedArabEmiratesAdditionalInfo_tradeLicenseNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tradeLicenseNumber", ID: &i_UaeTradeLicenseNumber, Type: smithy.ShapeTypeString, Ext: &eUnitedArabEmiratesAdditionalInfo_tradeLicenseNumber})
-var sUnitedArabEmiratesAdditionalInfo_emiratesId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emiratesId", ID: &i_UaeEmiratesId, Type: smithy.ShapeTypeString, Ext: &eUnitedArabEmiratesAdditionalInfo_emiratesId})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var sUzbekistanAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUzbekistanAdditionalInfo, Members: &mUzbekistanAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eUzbekistanAdditionalInfo})
-var sUzbekistanAdditionalInfo_taxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumberType", ID: &iUzbekistanTaxRegistrationNumberType, Members: &mUzbekistanTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eUzbekistanAdditionalInfo_taxRegistrationNumberType})
-var sUzbekistanAdditionalInfo_vatRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vatRegistrationNumber", ID: &i_VatRegistrationNumber, Type: smithy.ShapeTypeString, Ext: &eUzbekistanAdditionalInfo_vatRegistrationNumber})
-var sUzbekistanTaxRegistrationNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUzbekistanTaxRegistrationNumberType, Members: &mUzbekistanTaxRegistrationNumberType, Type: smithy.ShapeTypeEnum, Ext: &eUzbekistanTaxRegistrationNumberType})
-var sUzbekistanTaxRegistrationNumberType_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUzbekistanTaxRegistrationNumberType_BUSINESS})
-var sUzbekistanTaxRegistrationNumberType_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUzbekistanTaxRegistrationNumberType_INDIVIDUAL})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iValidationExceptionErrorCode, Members: &mValidationExceptionErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_errorCode})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionErrorCode, Members: &mValidationExceptionErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionErrorCode})
-var sValidationExceptionErrorCode_MALFORMED_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALFORMED_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_MALFORMED_TOKEN})
-var sValidationExceptionErrorCode_EXPIRED_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_EXPIRED_TOKEN})
-var sValidationExceptionErrorCode_INVALID_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_INVALID_TOKEN})
-var sValidationExceptionErrorCode_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_FIELD_VALIDATION_FAILED})
-var sValidationExceptionErrorCode_MISSING_INPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_INPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_MISSING_INPUT})
-var sValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN})
-var sValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GST_EXISTENCE_BLOCK_SET_PAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_VatRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VatRegistrationNumber, Type: smithy.ShapeTypeString, Ext: &e_VatRegistrationNumber})
-var sVerificationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerificationDetails, Members: &mVerificationDetails, Type: smithy.ShapeTypeStructure, Ext: &eVerificationDetails})
-var sVerificationDetails_dateOfBirth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dateOfBirth", ID: &i_DateOfBirth, Type: smithy.ShapeTypeString, Ext: &eVerificationDetails_dateOfBirth})
-var sVerificationDetails_taxRegistrationDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationDocuments", ID: &i_TaxRegistrationDocuments, Members: &m_TaxRegistrationDocuments, Type: smithy.ShapeTypeList, Ext: &eVerificationDetails_taxRegistrationDocuments})
-var sVietnamAdditionalInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVietnamAdditionalInfo, Members: &mVietnamAdditionalInfo, Type: smithy.ShapeTypeStructure, Ext: &eVietnamAdditionalInfo})
-var sVietnamAdditionalInfo_enterpriseIdentificationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enterpriseIdentificationNumber", ID: &i_EnterpriseIdentificationNumber, Type: smithy.ShapeTypeString, Ext: &eVietnamAdditionalInfo_enterpriseIdentificationNumber})
-var sVietnamAdditionalInfo_electronicTransactionCodeNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "electronicTransactionCodeNumber", ID: &i_ElectronicTransactionCodeNumber, Type: smithy.ShapeTypeString, Ext: &eVietnamAdditionalInfo_electronicTransactionCodeNumber})
-var sVietnamAdditionalInfo_paymentVoucherNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentVoucherNumber", ID: &i_PaymentVoucherNumber, Type: smithy.ShapeTypeString, Ext: &eVietnamAdditionalInfo_paymentVoucherNumber})
-var sVietnamAdditionalInfo_paymentVoucherNumberDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentVoucherNumberDate", ID: &i_DateString, Type: smithy.ShapeTypeString, Ext: &eVietnamAdditionalInfo_paymentVoucherNumberDate})
-var sVietnamAdditionalInfo_vatCreditMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vatCreditMethod", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eVietnamAdditionalInfo_vatCreditMethod})
-var sBatchDeleteTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteTaxRegistrationRequest, Members: &mBatchDeleteTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteTaxRegistrationRequest})
-var sBatchDeleteTaxRegistrationRequest_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIds, Members: &m_AccountIds, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteTaxRegistrationRequest_accountIds})
-var sBatchDeleteTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteTaxRegistrationResponse, Members: &mBatchDeleteTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteTaxRegistrationResponse})
-var sBatchDeleteTaxRegistrationResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchDeleteTaxRegistrationErrors, Members: &m_BatchDeleteTaxRegistrationErrors, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteTaxRegistrationResponse_errors})
-var sBatchGetTaxExemptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetTaxExemptionsRequest, Members: &mBatchGetTaxExemptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetTaxExemptionsRequest})
-var sBatchGetTaxExemptionsRequest_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIds, Members: &m_AccountIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetTaxExemptionsRequest_accountIds})
-var sBatchGetTaxExemptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetTaxExemptionsResponse, Members: &mBatchGetTaxExemptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetTaxExemptionsResponse})
-var sBatchGetTaxExemptionsResponse_taxExemptionDetailsMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxExemptionDetailsMap", ID: &i_TaxExemptionDetailsMap, Members: &m_TaxExemptionDetailsMap, Type: smithy.ShapeTypeMap, Ext: &eBatchGetTaxExemptionsResponse_taxExemptionDetailsMap})
-var sBatchGetTaxExemptionsResponse_failedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedAccounts", ID: &i_AccountIds, Members: &m_AccountIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetTaxExemptionsResponse_failedAccounts})
-var sBatchPutTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutTaxRegistrationRequest, Members: &mBatchPutTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutTaxRegistrationRequest})
-var sBatchPutTaxRegistrationRequest_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIds, Members: &m_AccountIds, Type: smithy.ShapeTypeList, Ext: &eBatchPutTaxRegistrationRequest_accountIds})
-var sBatchPutTaxRegistrationRequest_taxRegistrationEntry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationEntry", ID: &iTaxRegistrationEntry, Members: &mTaxRegistrationEntry, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutTaxRegistrationRequest_taxRegistrationEntry})
-var sBatchPutTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutTaxRegistrationResponse, Members: &mBatchPutTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutTaxRegistrationResponse})
-var sBatchPutTaxRegistrationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBatchPutTaxRegistrationResponse_status})
-var sBatchPutTaxRegistrationResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchPutTaxRegistrationErrors, Members: &m_BatchPutTaxRegistrationErrors, Type: smithy.ShapeTypeList, Ext: &eBatchPutTaxRegistrationResponse_errors})
-var sDeleteSupplementalTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSupplementalTaxRegistrationRequest, Members: &mDeleteSupplementalTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSupplementalTaxRegistrationRequest})
-var sDeleteSupplementalTaxRegistrationRequest_authorityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorityId", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eDeleteSupplementalTaxRegistrationRequest_authorityId})
-var sDeleteSupplementalTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSupplementalTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSupplementalTaxRegistrationResponse})
-var sDeleteTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTaxRegistrationRequest, Members: &mDeleteTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTaxRegistrationRequest})
-var sDeleteTaxRegistrationRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDeleteTaxRegistrationRequest_accountId})
-var sDeleteTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTaxRegistrationResponse})
-var sGetTaxExemptionTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxExemptionTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxExemptionTypesRequest})
-var sGetTaxExemptionTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxExemptionTypesResponse, Members: &mGetTaxExemptionTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxExemptionTypesResponse})
-var sGetTaxExemptionTypesResponse_taxExemptionTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxExemptionTypes", ID: &i_TaxExemptionTypes, Members: &m_TaxExemptionTypes, Type: smithy.ShapeTypeList, Ext: &eGetTaxExemptionTypesResponse_taxExemptionTypes})
-var sGetTaxInheritanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxInheritanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxInheritanceRequest})
-var sGetTaxInheritanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxInheritanceResponse, Members: &mGetTaxInheritanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxInheritanceResponse})
-var sGetTaxInheritanceResponse_heritageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heritageStatus", ID: &iHeritageStatus, Members: &mHeritageStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetTaxInheritanceResponse_heritageStatus})
-var sGetTaxRegistrationDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxRegistrationDocumentRequest, Members: &mGetTaxRegistrationDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationDocumentRequest})
-var sGetTaxRegistrationDocumentRequest_destinationS3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Location", ID: &iDestinationS3Location, Members: &mDestinationS3Location, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationDocumentRequest_destinationS3Location})
-var sGetTaxRegistrationDocumentRequest_taxDocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxDocumentMetadata", ID: &iTaxDocumentMetadata, Members: &mTaxDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationDocumentRequest_taxDocumentMetadata})
-var sGetTaxRegistrationDocumentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxRegistrationDocumentResponse, Members: &mGetTaxRegistrationDocumentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationDocumentResponse})
-var sGetTaxRegistrationDocumentResponse_destinationFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationFilePath", ID: &i_DestinationFilePath, Type: smithy.ShapeTypeString, Ext: &eGetTaxRegistrationDocumentResponse_destinationFilePath})
-var sGetTaxRegistrationDocumentResponse_presignedS3Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "presignedS3Url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eGetTaxRegistrationDocumentResponse_presignedS3Url})
-var sGetTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxRegistrationRequest, Members: &mGetTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationRequest})
-var sGetTaxRegistrationRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetTaxRegistrationRequest_accountId})
-var sGetTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTaxRegistrationResponse, Members: &mGetTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationResponse})
-var sGetTaxRegistrationResponse_taxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistration", ID: &iTaxRegistration, Members: &mTaxRegistration, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eGetTaxRegistrationResponse_taxRegistration})
-var sListSupplementalTaxRegistrationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupplementalTaxRegistrationsRequest, Members: &mListSupplementalTaxRegistrationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSupplementalTaxRegistrationsRequest})
-var sListSupplementalTaxRegistrationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSupplementalTaxRegistrationsRequest_maxResults})
-var sListSupplementalTaxRegistrationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &eListSupplementalTaxRegistrationsRequest_nextToken})
-var sListSupplementalTaxRegistrationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupplementalTaxRegistrationsResponse, Members: &mListSupplementalTaxRegistrationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSupplementalTaxRegistrationsResponse})
-var sListSupplementalTaxRegistrationsResponse_taxRegistrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrations", ID: &i_SupplementalTaxRegistrationList, Members: &m_SupplementalTaxRegistrationList, Type: smithy.ShapeTypeList, Ext: &eListSupplementalTaxRegistrationsResponse_taxRegistrations})
-var sListSupplementalTaxRegistrationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &eListSupplementalTaxRegistrationsResponse_nextToken})
-var sListTaxExemptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaxExemptionsRequest, Members: &mListTaxExemptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTaxExemptionsRequest})
-var sListTaxExemptionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTaxExemptionsRequest_maxResults})
-var sListTaxExemptionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &eListTaxExemptionsRequest_nextToken})
-var sListTaxExemptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaxExemptionsResponse, Members: &mListTaxExemptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTaxExemptionsResponse})
-var sListTaxExemptionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &eListTaxExemptionsResponse_nextToken})
-var sListTaxExemptionsResponse_taxExemptionDetailsMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxExemptionDetailsMap", ID: &i_TaxExemptionDetailsMap, Members: &m_TaxExemptionDetailsMap, Type: smithy.ShapeTypeMap, Ext: &eListTaxExemptionsResponse_taxExemptionDetailsMap})
-var sListTaxRegistrationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaxRegistrationsRequest, Members: &mListTaxRegistrationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTaxRegistrationsRequest})
-var sListTaxRegistrationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTaxRegistrationsRequest_maxResults})
-var sListTaxRegistrationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &eListTaxRegistrationsRequest_nextToken})
-var sListTaxRegistrationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTaxRegistrationsResponse, Members: &mListTaxRegistrationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTaxRegistrationsResponse})
-var sListTaxRegistrationsResponse_accountDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountDetails", ID: &i_AccountDetailsList, Members: &m_AccountDetailsList, Type: smithy.ShapeTypeList, Ext: &eListTaxRegistrationsResponse_accountDetails})
-var sListTaxRegistrationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationTokenString, Type: smithy.ShapeTypeString, Ext: &eListTaxRegistrationsResponse_nextToken})
-var sPutSupplementalTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSupplementalTaxRegistrationRequest, Members: &mPutSupplementalTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSupplementalTaxRegistrationRequest})
-var sPutSupplementalTaxRegistrationRequest_taxRegistrationEntry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationEntry", ID: &iSupplementalTaxRegistrationEntry, Members: &mSupplementalTaxRegistrationEntry, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &ePutSupplementalTaxRegistrationRequest_taxRegistrationEntry})
-var sPutSupplementalTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSupplementalTaxRegistrationResponse, Members: &mPutSupplementalTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSupplementalTaxRegistrationResponse})
-var sPutSupplementalTaxRegistrationResponse_authorityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorityId", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &ePutSupplementalTaxRegistrationResponse_authorityId})
-var sPutSupplementalTaxRegistrationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutSupplementalTaxRegistrationResponse_status})
-var sPutTaxExemptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxExemptionRequest, Members: &mPutTaxExemptionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxExemptionRequest})
-var sPutTaxExemptionRequest_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIds, Members: &m_AccountIds, Type: smithy.ShapeTypeList, Ext: &ePutTaxExemptionRequest_accountIds})
-var sPutTaxExemptionRequest_authority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authority", ID: &iAuthority, Members: &mAuthority, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxExemptionRequest_authority})
-var sPutTaxExemptionRequest_exemptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exemptionType", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &ePutTaxExemptionRequest_exemptionType})
-var sPutTaxExemptionRequest_exemptionCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exemptionCertificate", ID: &iExemptionCertificate, Members: &mExemptionCertificate, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxExemptionRequest_exemptionCertificate})
-var sPutTaxExemptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxExemptionResponse, Members: &mPutTaxExemptionResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxExemptionResponse})
-var sPutTaxExemptionResponse_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &ePutTaxExemptionResponse_caseId})
-var sPutTaxInheritanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxInheritanceRequest, Members: &mPutTaxInheritanceRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxInheritanceRequest})
-var sPutTaxInheritanceRequest_heritageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heritageStatus", ID: &iHeritageStatus, Members: &mHeritageStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutTaxInheritanceRequest_heritageStatus})
-var sPutTaxInheritanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxInheritanceResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxInheritanceResponse})
-var sPutTaxRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxRegistrationRequest, Members: &mPutTaxRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxRegistrationRequest})
-var sPutTaxRegistrationRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePutTaxRegistrationRequest_accountId})
-var sPutTaxRegistrationRequest_taxRegistrationEntry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationEntry", ID: &iTaxRegistrationEntry, Members: &mTaxRegistrationEntry, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxRegistrationRequest_taxRegistrationEntry})
-var sPutTaxRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTaxRegistrationResponse, Members: &mPutTaxRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutTaxRegistrationResponse})
-var sPutTaxRegistrationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTaxRegistrationStatus, Members: &mTaxRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutTaxRegistrationResponse_status})
-
-var BatchDeleteTaxRegistration = &sBatchDeleteTaxRegistration
-
-var BatchGetTaxExemptions = &sBatchGetTaxExemptions
-
-var BatchPutTaxRegistration = &sBatchPutTaxRegistration
-
-var DeleteSupplementalTaxRegistration = &sDeleteSupplementalTaxRegistration
-
-var DeleteTaxRegistration = &sDeleteTaxRegistration
-
-var GetTaxExemptionTypes = &sGetTaxExemptionTypes
-
-var GetTaxInheritance = &sGetTaxInheritance
-
-var GetTaxRegistration = &sGetTaxRegistration
-
-var GetTaxRegistrationDocument = &sGetTaxRegistrationDocument
-
-var ListSupplementalTaxRegistrations = &sListSupplementalTaxRegistrations
-
-var ListTaxExemptions = &sListTaxExemptions
-
-var ListTaxRegistrations = &sListTaxRegistrations
-
-var PutSupplementalTaxRegistration = &sPutSupplementalTaxRegistration
-
-var PutTaxExemption = &sPutTaxExemption
-
-var PutTaxInheritance = &sPutTaxInheritance
-
-var PutTaxRegistration = &sPutTaxRegistration
-
-var _TaxSettings = &s_TaxSettings
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AccountDetails = &sAccountDetails
-var AccountDetails_accountId = &sAccountDetails_accountId
-var AccountDetails_taxRegistration = &sAccountDetails_taxRegistration
-var AccountDetails_taxInheritanceDetails = &sAccountDetails_taxInheritanceDetails
-var AccountDetails_accountMetaData = &sAccountDetails_accountMetaData
-
-var _AccountDetailsList = &s_AccountDetailsList
-var _AccountDetailsList_member = &s_AccountDetailsList_member
-
-var _AccountId = &s_AccountId
-
-var _AccountIds = &s_AccountIds
-var _AccountIds_member = &s_AccountIds_member
-
-var AccountMetaData = &sAccountMetaData
-var AccountMetaData_accountName = &sAccountMetaData_accountName
-var AccountMetaData_seller = &sAccountMetaData_seller
-var AccountMetaData_address = &sAccountMetaData_address
-var AccountMetaData_addressType = &sAccountMetaData_addressType
-var AccountMetaData_addressRoleMap = &sAccountMetaData_addressRoleMap
-
-var _AccountName = &s_AccountName
-
-var AdditionalInfoRequest = &sAdditionalInfoRequest
-var AdditionalInfoRequest_malaysiaAdditionalInfo = &sAdditionalInfoRequest_malaysiaAdditionalInfo
-var AdditionalInfoRequest_israelAdditionalInfo = &sAdditionalInfoRequest_israelAdditionalInfo
-var AdditionalInfoRequest_estoniaAdditionalInfo = &sAdditionalInfoRequest_estoniaAdditionalInfo
-var AdditionalInfoRequest_canadaAdditionalInfo = &sAdditionalInfoRequest_canadaAdditionalInfo
-var AdditionalInfoRequest_spainAdditionalInfo = &sAdditionalInfoRequest_spainAdditionalInfo
-var AdditionalInfoRequest_kenyaAdditionalInfo = &sAdditionalInfoRequest_kenyaAdditionalInfo
-var AdditionalInfoRequest_southKoreaAdditionalInfo = &sAdditionalInfoRequest_southKoreaAdditionalInfo
-var AdditionalInfoRequest_turkeyAdditionalInfo = &sAdditionalInfoRequest_turkeyAdditionalInfo
-var AdditionalInfoRequest_georgiaAdditionalInfo = &sAdditionalInfoRequest_georgiaAdditionalInfo
-var AdditionalInfoRequest_italyAdditionalInfo = &sAdditionalInfoRequest_italyAdditionalInfo
-var AdditionalInfoRequest_romaniaAdditionalInfo = &sAdditionalInfoRequest_romaniaAdditionalInfo
-var AdditionalInfoRequest_ukraineAdditionalInfo = &sAdditionalInfoRequest_ukraineAdditionalInfo
-var AdditionalInfoRequest_polandAdditionalInfo = &sAdditionalInfoRequest_polandAdditionalInfo
-var AdditionalInfoRequest_saudiArabiaAdditionalInfo = &sAdditionalInfoRequest_saudiArabiaAdditionalInfo
-var AdditionalInfoRequest_indonesiaAdditionalInfo = &sAdditionalInfoRequest_indonesiaAdditionalInfo
-var AdditionalInfoRequest_vietnamAdditionalInfo = &sAdditionalInfoRequest_vietnamAdditionalInfo
-var AdditionalInfoRequest_egyptAdditionalInfo = &sAdditionalInfoRequest_egyptAdditionalInfo
-var AdditionalInfoRequest_greeceAdditionalInfo = &sAdditionalInfoRequest_greeceAdditionalInfo
-var AdditionalInfoRequest_uzbekistanAdditionalInfo = &sAdditionalInfoRequest_uzbekistanAdditionalInfo
-var AdditionalInfoRequest_philippinesAdditionalInfo = &sAdditionalInfoRequest_philippinesAdditionalInfo
-var AdditionalInfoRequest_belgiumAdditionalInfo = &sAdditionalInfoRequest_belgiumAdditionalInfo
-var AdditionalInfoRequest_chileAdditionalInfo = &sAdditionalInfoRequest_chileAdditionalInfo
-var AdditionalInfoRequest_franceAdditionalInfo = &sAdditionalInfoRequest_franceAdditionalInfo
-var AdditionalInfoRequest_monacoAdditionalInfo = &sAdditionalInfoRequest_monacoAdditionalInfo
-var AdditionalInfoRequest_germanyAdditionalInfo = &sAdditionalInfoRequest_germanyAdditionalInfo
-var AdditionalInfoRequest_mexicoAdditionalInfo = &sAdditionalInfoRequest_mexicoAdditionalInfo
-var AdditionalInfoRequest_unitedArabEmiratesAdditionalInfo = &sAdditionalInfoRequest_unitedArabEmiratesAdditionalInfo
-var AdditionalInfoRequest_norwayAdditionalInfo = &sAdditionalInfoRequest_norwayAdditionalInfo
-var AdditionalInfoRequest_newZealandAdditionalInfo = &sAdditionalInfoRequest_newZealandAdditionalInfo
-
-var AdditionalInfoResponse = &sAdditionalInfoResponse
-var AdditionalInfoResponse_malaysiaAdditionalInfo = &sAdditionalInfoResponse_malaysiaAdditionalInfo
-var AdditionalInfoResponse_israelAdditionalInfo = &sAdditionalInfoResponse_israelAdditionalInfo
-var AdditionalInfoResponse_estoniaAdditionalInfo = &sAdditionalInfoResponse_estoniaAdditionalInfo
-var AdditionalInfoResponse_canadaAdditionalInfo = &sAdditionalInfoResponse_canadaAdditionalInfo
-var AdditionalInfoResponse_brazilAdditionalInfo = &sAdditionalInfoResponse_brazilAdditionalInfo
-var AdditionalInfoResponse_spainAdditionalInfo = &sAdditionalInfoResponse_spainAdditionalInfo
-var AdditionalInfoResponse_kenyaAdditionalInfo = &sAdditionalInfoResponse_kenyaAdditionalInfo
-var AdditionalInfoResponse_southKoreaAdditionalInfo = &sAdditionalInfoResponse_southKoreaAdditionalInfo
-var AdditionalInfoResponse_turkeyAdditionalInfo = &sAdditionalInfoResponse_turkeyAdditionalInfo
-var AdditionalInfoResponse_georgiaAdditionalInfo = &sAdditionalInfoResponse_georgiaAdditionalInfo
-var AdditionalInfoResponse_italyAdditionalInfo = &sAdditionalInfoResponse_italyAdditionalInfo
-var AdditionalInfoResponse_romaniaAdditionalInfo = &sAdditionalInfoResponse_romaniaAdditionalInfo
-var AdditionalInfoResponse_ukraineAdditionalInfo = &sAdditionalInfoResponse_ukraineAdditionalInfo
-var AdditionalInfoResponse_polandAdditionalInfo = &sAdditionalInfoResponse_polandAdditionalInfo
-var AdditionalInfoResponse_saudiArabiaAdditionalInfo = &sAdditionalInfoResponse_saudiArabiaAdditionalInfo
-var AdditionalInfoResponse_indiaAdditionalInfo = &sAdditionalInfoResponse_indiaAdditionalInfo
-var AdditionalInfoResponse_indonesiaAdditionalInfo = &sAdditionalInfoResponse_indonesiaAdditionalInfo
-var AdditionalInfoResponse_vietnamAdditionalInfo = &sAdditionalInfoResponse_vietnamAdditionalInfo
-var AdditionalInfoResponse_egyptAdditionalInfo = &sAdditionalInfoResponse_egyptAdditionalInfo
-var AdditionalInfoResponse_greeceAdditionalInfo = &sAdditionalInfoResponse_greeceAdditionalInfo
-var AdditionalInfoResponse_uzbekistanAdditionalInfo = &sAdditionalInfoResponse_uzbekistanAdditionalInfo
-var AdditionalInfoResponse_philippinesAdditionalInfo = &sAdditionalInfoResponse_philippinesAdditionalInfo
-var AdditionalInfoResponse_belgiumAdditionalInfo = &sAdditionalInfoResponse_belgiumAdditionalInfo
-var AdditionalInfoResponse_chileAdditionalInfo = &sAdditionalInfoResponse_chileAdditionalInfo
-var AdditionalInfoResponse_franceAdditionalInfo = &sAdditionalInfoResponse_franceAdditionalInfo
-var AdditionalInfoResponse_monacoAdditionalInfo = &sAdditionalInfoResponse_monacoAdditionalInfo
-var AdditionalInfoResponse_germanyAdditionalInfo = &sAdditionalInfoResponse_germanyAdditionalInfo
-var AdditionalInfoResponse_mexicoAdditionalInfo = &sAdditionalInfoResponse_mexicoAdditionalInfo
-var AdditionalInfoResponse_colombiaAdditionalInfo = &sAdditionalInfoResponse_colombiaAdditionalInfo
-var AdditionalInfoResponse_unitedArabEmiratesAdditionalInfo = &sAdditionalInfoResponse_unitedArabEmiratesAdditionalInfo
-var AdditionalInfoResponse_norwayAdditionalInfo = &sAdditionalInfoResponse_norwayAdditionalInfo
-var AdditionalInfoResponse_newZealandAdditionalInfo = &sAdditionalInfoResponse_newZealandAdditionalInfo
-
-var Address = &sAddress
-var Address_addressLine1 = &sAddress_addressLine1
-var Address_addressLine2 = &sAddress_addressLine2
-var Address_addressLine3 = &sAddress_addressLine3
-var Address_districtOrCounty = &sAddress_districtOrCounty
-var Address_city = &sAddress_city
-var Address_stateOrRegion = &sAddress_stateOrRegion
-var Address_postalCode = &sAddress_postalCode
-var Address_countryCode = &sAddress_countryCode
-
-var _AddressLine1 = &s_AddressLine1
-
-var _AddressLine2 = &s_AddressLine2
-
-var _AddressLine3 = &s_AddressLine3
-
-var _AddressRoleMap = &s_AddressRoleMap
-var _AddressRoleMap_key = &s_AddressRoleMap_key
-var _AddressRoleMap_value = &s_AddressRoleMap_value
-
-var AddressRoleType = &sAddressRoleType
-var AddressRoleType_TAX_ADDRESS = &sAddressRoleType_TAX_ADDRESS
-var AddressRoleType_BILLING_ADDRESS = &sAddressRoleType_BILLING_ADDRESS
-var AddressRoleType_CONTACT_ADDRESS = &sAddressRoleType_CONTACT_ADDRESS
-
-var AttachmentUploadException = &sAttachmentUploadException
-var AttachmentUploadException_message = &sAttachmentUploadException_message
-
-var _Authorities = &s_Authorities
-var _Authorities_member = &s_Authorities_member
-
-var Authority = &sAuthority
-var Authority_country = &sAuthority_country
-var Authority_state = &sAuthority_state
-
-var BatchDeleteTaxRegistrationError = &sBatchDeleteTaxRegistrationError
-var BatchDeleteTaxRegistrationError_accountId = &sBatchDeleteTaxRegistrationError_accountId
-var BatchDeleteTaxRegistrationError_message = &sBatchDeleteTaxRegistrationError_message
-var BatchDeleteTaxRegistrationError_code = &sBatchDeleteTaxRegistrationError_code
-
-var _BatchDeleteTaxRegistrationErrors = &s_BatchDeleteTaxRegistrationErrors
-var _BatchDeleteTaxRegistrationErrors_member = &s_BatchDeleteTaxRegistrationErrors_member
-
-var BatchPutTaxRegistrationError = &sBatchPutTaxRegistrationError
-var BatchPutTaxRegistrationError_accountId = &sBatchPutTaxRegistrationError_accountId
-var BatchPutTaxRegistrationError_message = &sBatchPutTaxRegistrationError_message
-var BatchPutTaxRegistrationError_code = &sBatchPutTaxRegistrationError_code
-
-var _BatchPutTaxRegistrationErrors = &s_BatchPutTaxRegistrationErrors
-var _BatchPutTaxRegistrationErrors_member = &s_BatchPutTaxRegistrationErrors_member
-
-var BelgiumAdditionalInfo = &sBelgiumAdditionalInfo
-var BelgiumAdditionalInfo_peppolId = &sBelgiumAdditionalInfo_peppolId
-var BelgiumAdditionalInfo_isMercuriusBoxEnabled = &sBelgiumAdditionalInfo_isMercuriusBoxEnabled
-
-var BrazilAdditionalInfo = &sBrazilAdditionalInfo
-var BrazilAdditionalInfo_ccmCode = &sBrazilAdditionalInfo_ccmCode
-var BrazilAdditionalInfo_legalNatureCode = &sBrazilAdditionalInfo_legalNatureCode
-
-var _BusinessNumber = &s_BusinessNumber
-
-var _BusinessRegistrationNumber = &s_BusinessRegistrationNumber
-
-var _BusinessRepresentativeName = &s_BusinessRepresentativeName
-
-var CanadaAdditionalInfo = &sCanadaAdditionalInfo
-var CanadaAdditionalInfo_provincialSalesTaxId = &sCanadaAdditionalInfo_provincialSalesTaxId
-var CanadaAdditionalInfo_canadaQuebecSalesTaxNumber = &sCanadaAdditionalInfo_canadaQuebecSalesTaxNumber
-var CanadaAdditionalInfo_canadaRetailSalesTaxNumber = &sCanadaAdditionalInfo_canadaRetailSalesTaxNumber
-var CanadaAdditionalInfo_isResellerAccount = &sCanadaAdditionalInfo_isResellerAccount
-
-var _CanadaProvincialSalesTaxIdString = &s_CanadaProvincialSalesTaxIdString
-
-var _CanadaQuebecSalesTaxNumberString = &s_CanadaQuebecSalesTaxNumberString
-
-var _CanadaRetailSalesTaxNumberString = &s_CanadaRetailSalesTaxNumberString
-
-var CaseCreationLimitExceededException = &sCaseCreationLimitExceededException
-var CaseCreationLimitExceededException_message = &sCaseCreationLimitExceededException_message
-
-var _CcmCode = &s_CcmCode
-
-var _CertifiedEmailId = &s_CertifiedEmailId
-
-var ChileAdditionalInfo = &sChileAdditionalInfo
-var ChileAdditionalInfo_documentType = &sChileAdditionalInfo_documentType
-var ChileAdditionalInfo_businessActivity = &sChileAdditionalInfo_businessActivity
-
-var ChileDocumentType = &sChileDocumentType
-var ChileDocumentType_INVOICE = &sChileDocumentType_INVOICE
-var ChileDocumentType_RECEIPT = &sChileDocumentType_RECEIPT
-
-var _CigNumber = &s_CigNumber
-
-var _City = &s_City
-
-var ColombiaAdditionalInfo = &sColombiaAdditionalInfo
-var ColombiaAdditionalInfo_responsibilityCodes = &sColombiaAdditionalInfo_responsibilityCodes
-var ColombiaAdditionalInfo_taxpayerTypeCode = &sColombiaAdditionalInfo_taxpayerTypeCode
-var ColombiaAdditionalInfo_issueDate = &sColombiaAdditionalInfo_issueDate
-
-var _ColombiaResponsabilidadCode = &s_ColombiaResponsabilidadCode
-
-var _ColombiaResponsabilidadesList = &s_ColombiaResponsabilidadesList
-var _ColombiaResponsabilidadesList_member = &s_ColombiaResponsabilidadesList_member
-
-var _ColombiaTipoContribuyenteCode = &s_ColombiaTipoContribuyenteCode
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_errorCode = &sConflictException_errorCode
-
-var _ContractingAuthorityCode = &s_ContractingAuthorityCode
-
-var _CountryCode = &s_CountryCode
-
-var _CupNumber = &s_CupNumber
-
-var CustomerType = &sCustomerType
-var CustomerType_BUSINESS = &sCustomerType_BUSINESS
-var CustomerType_INDIVIDUAL = &sCustomerType_INDIVIDUAL
-
-var _DateOfBirth = &s_DateOfBirth
-
-var _DateString = &s_DateString
-
-var _DecisionNumber = &s_DecisionNumber
-
-var _DestinationFilePath = &s_DestinationFilePath
-
-var DestinationS3Location = &sDestinationS3Location
-var DestinationS3Location_bucket = &sDestinationS3Location_bucket
-var DestinationS3Location_prefix = &sDestinationS3Location_prefix
-
-var _DisplayName = &s_DisplayName
-
-var _District = &s_District
-
-var _EconomicIdentificationNumber = &s_EconomicIdentificationNumber
-
-var EgyptAdditionalInfo = &sEgyptAdditionalInfo
-var EgyptAdditionalInfo_uniqueIdentificationNumber = &sEgyptAdditionalInfo_uniqueIdentificationNumber
-var EgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate = &sEgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate
-
-var _ElectronicTransactionCodeNumber = &s_ElectronicTransactionCodeNumber
-
-var _EnterpriseIdentificationNumber = &s_EnterpriseIdentificationNumber
-
-var EntityExemptionAccountStatus = &sEntityExemptionAccountStatus
-var EntityExemptionAccountStatus_None = &sEntityExemptionAccountStatus_None
-var EntityExemptionAccountStatus_Valid = &sEntityExemptionAccountStatus_Valid
-var EntityExemptionAccountStatus_Expired = &sEntityExemptionAccountStatus_Expired
-var EntityExemptionAccountStatus_Pending = &sEntityExemptionAccountStatus_Pending
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var EstoniaAdditionalInfo = &sEstoniaAdditionalInfo
-var EstoniaAdditionalInfo_registryCommercialCode = &sEstoniaAdditionalInfo_registryCommercialCode
-
-var ExemptionCertificate = &sExemptionCertificate
-var ExemptionCertificate_documentName = &sExemptionCertificate_documentName
-var ExemptionCertificate_documentFile = &sExemptionCertificate_documentFile
-
-var _ExemptionDocumentName = &s_ExemptionDocumentName
-
-var _ExemptionFileBlob = &s_ExemptionFileBlob
-
-var _FieldName = &s_FieldName
-
-var _FileBlob = &s_FileBlob
-
-var FranceAdditionalInfo = &sFranceAdditionalInfo
-var FranceAdditionalInfo_sirenNumber = &sFranceAdditionalInfo_sirenNumber
-var FranceAdditionalInfo_eInvoiceRoutingCode = &sFranceAdditionalInfo_eInvoiceRoutingCode
-
-var _GenericString = &s_GenericString
-
-var GeorgiaAdditionalInfo = &sGeorgiaAdditionalInfo
-var GeorgiaAdditionalInfo_personType = &sGeorgiaAdditionalInfo_personType
-
-var GermanyAdditionalInfo = &sGermanyAdditionalInfo
-var GermanyAdditionalInfo_economicIdentificationNumber = &sGermanyAdditionalInfo_economicIdentificationNumber
-var GermanyAdditionalInfo_steuernummer = &sGermanyAdditionalInfo_steuernummer
-
-var GreeceAdditionalInfo = &sGreeceAdditionalInfo
-var GreeceAdditionalInfo_contractingAuthorityCode = &sGreeceAdditionalInfo_contractingAuthorityCode
-
-var HeritageStatus = &sHeritageStatus
-var HeritageStatus_OptIn = &sHeritageStatus_OptIn
-var HeritageStatus_OptOut = &sHeritageStatus_OptOut
-
-var IndiaAdditionalInfo = &sIndiaAdditionalInfo
-var IndiaAdditionalInfo_pan = &sIndiaAdditionalInfo_pan
-
-var _IndividualRegistrationNumber = &s_IndividualRegistrationNumber
-
-var IndonesiaAdditionalInfo = &sIndonesiaAdditionalInfo
-var IndonesiaAdditionalInfo_taxRegistrationNumberType = &sIndonesiaAdditionalInfo_taxRegistrationNumberType
-var IndonesiaAdditionalInfo_ppnExceptionDesignationCode = &sIndonesiaAdditionalInfo_ppnExceptionDesignationCode
-var IndonesiaAdditionalInfo_decisionNumber = &sIndonesiaAdditionalInfo_decisionNumber
-
-var IndonesiaTaxRegistrationNumberType = &sIndonesiaTaxRegistrationNumberType
-var IndonesiaTaxRegistrationNumberType_NIK = &sIndonesiaTaxRegistrationNumberType_NIK
-var IndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER = &sIndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER
-var IndonesiaTaxRegistrationNumberType_NPWP = &sIndonesiaTaxRegistrationNumberType_NPWP
-var IndonesiaTaxRegistrationNumberType_NITKU = &sIndonesiaTaxRegistrationNumberType_NITKU
-
-var Industries = &sIndustries
-var Industries_CIRCULATING_ORG = &sIndustries_CIRCULATING_ORG
-var Industries_PROFESSIONAL_ORG = &sIndustries_PROFESSIONAL_ORG
-var Industries_BANKS = &sIndustries_BANKS
-var Industries_INSURANCE = &sIndustries_INSURANCE
-var Industries_PENSION_AND_BENEFIT_FUNDS = &sIndustries_PENSION_AND_BENEFIT_FUNDS
-var Industries_DEVELOPMENT_AGENCIES = &sIndustries_DEVELOPMENT_AGENCIES
-
-var _InheritanceObtainedReason = &s_InheritanceObtainedReason
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_errorCode = &sInternalServerException_errorCode
-
-var IsraelAdditionalInfo = &sIsraelAdditionalInfo
-var IsraelAdditionalInfo_dealerType = &sIsraelAdditionalInfo_dealerType
-var IsraelAdditionalInfo_customerType = &sIsraelAdditionalInfo_customerType
-
-var IsraelCustomerType = &sIsraelCustomerType
-var IsraelCustomerType_BUSINESS = &sIsraelCustomerType_BUSINESS
-var IsraelCustomerType_INDIVIDUAL = &sIsraelCustomerType_INDIVIDUAL
-
-var IsraelDealerType = &sIsraelDealerType
-var IsraelDealerType_AUTHORIZED = &sIsraelDealerType_AUTHORIZED
-var IsraelDealerType_NON_AUTHORIZED = &sIsraelDealerType_NON_AUTHORIZED
-
-var ItalyAdditionalInfo = &sItalyAdditionalInfo
-var ItalyAdditionalInfo_sdiAccountId = &sItalyAdditionalInfo_sdiAccountId
-var ItalyAdditionalInfo_cigNumber = &sItalyAdditionalInfo_cigNumber
-var ItalyAdditionalInfo_cupNumber = &sItalyAdditionalInfo_cupNumber
-var ItalyAdditionalInfo_taxCode = &sItalyAdditionalInfo_taxCode
-var ItalyAdditionalInfo_customerType = &sItalyAdditionalInfo_customerType
-
-var _ItemOfBusiness = &s_ItemOfBusiness
-
-var Jurisdiction = &sJurisdiction
-var Jurisdiction_stateOrRegion = &sJurisdiction_stateOrRegion
-var Jurisdiction_countryCode = &sJurisdiction_countryCode
-
-var KenyaAdditionalInfo = &sKenyaAdditionalInfo
-var KenyaAdditionalInfo_personType = &sKenyaAdditionalInfo_personType
-
-var _KepEmailId = &s_KepEmailId
-
-var _LegalName = &s_LegalName
-
-var _LegalNatureCode = &s_LegalNatureCode
-
-var _LineOfBusiness = &s_LineOfBusiness
-
-var MalaysiaAdditionalInfo = &sMalaysiaAdditionalInfo
-var MalaysiaAdditionalInfo_serviceTaxCodes = &sMalaysiaAdditionalInfo_serviceTaxCodes
-var MalaysiaAdditionalInfo_taxInformationNumber = &sMalaysiaAdditionalInfo_taxInformationNumber
-var MalaysiaAdditionalInfo_businessRegistrationNumber = &sMalaysiaAdditionalInfo_businessRegistrationNumber
-
-var MalaysiaServiceTaxCode = &sMalaysiaServiceTaxCode
-var MalaysiaServiceTaxCode_CONSULTANCY = &sMalaysiaServiceTaxCode_CONSULTANCY
-var MalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM = &sMalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM
-var MalaysiaServiceTaxCode_IT_SERVICES = &sMalaysiaServiceTaxCode_IT_SERVICES
-var MalaysiaServiceTaxCode_TRAINING_OR_COACHING = &sMalaysiaServiceTaxCode_TRAINING_OR_COACHING
-
-var _MalaysiaServiceTaxCodesList = &s_MalaysiaServiceTaxCodesList
-var _MalaysiaServiceTaxCodesList_member = &s_MalaysiaServiceTaxCodesList_member
-
-var _MaxResults = &s_MaxResults
-
-var MexicoAdditionalInfo = &sMexicoAdditionalInfo
-var MexicoAdditionalInfo_taxRegime = &sMexicoAdditionalInfo_taxRegime
-var MexicoAdditionalInfo_taxRegimeFullName = &sMexicoAdditionalInfo_taxRegimeFullName
-var MexicoAdditionalInfo_cfdiUsageCode = &sMexicoAdditionalInfo_cfdiUsageCode
-
-var _MexicoCfdiUsageCode = &s_MexicoCfdiUsageCode
-
-var _MexicoTaxRegimeCode = &s_MexicoTaxRegimeCode
-
-var _MexicoTaxRegimeFullName = &s_MexicoTaxRegimeFullName
-
-var MonacoAdditionalInfo = &sMonacoAdditionalInfo
-var MonacoAdditionalInfo_businessNumber = &sMonacoAdditionalInfo_businessNumber
-
-var NewZealandAdditionalInfo = &sNewZealandAdditionalInfo
-var NewZealandAdditionalInfo_peppolId = &sNewZealandAdditionalInfo_peppolId
-
-var _NewZealandPeppolId = &s_NewZealandPeppolId
-
-var NorwayAdditionalInfo = &sNorwayAdditionalInfo
-var NorwayAdditionalInfo_taxRegistrationNumberType = &sNorwayAdditionalInfo_taxRegistrationNumberType
-var NorwayAdditionalInfo_peppolId = &sNorwayAdditionalInfo_peppolId
-
-var _NorwayPeppolId = &s_NorwayPeppolId
-
-var NorwayTaxRegistrationNumberType = &sNorwayTaxRegistrationNumberType
-var NorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = &sNorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER
-var NorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = &sNorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER
-
-var _PaginationTokenString = &s_PaginationTokenString
-
-var _Pan = &s_Pan
-
-var _PaymentVoucherNumber = &s_PaymentVoucherNumber
-
-var _PeppolId = &s_PeppolId
-
-var PersonType = &sPersonType
-var PersonType_LEGAL_PERSON = &sPersonType_LEGAL_PERSON
-var PersonType_PHYSICAL_PERSON = &sPersonType_PHYSICAL_PERSON
-var PersonType_BUSINESS = &sPersonType_BUSINESS
-
-var PhilippinesAdditionalInfo = &sPhilippinesAdditionalInfo
-var PhilippinesAdditionalInfo_isVatRegistered = &sPhilippinesAdditionalInfo_isVatRegistered
-
-var PolandAdditionalInfo = &sPolandAdditionalInfo
-var PolandAdditionalInfo_individualRegistrationNumber = &sPolandAdditionalInfo_individualRegistrationNumber
-var PolandAdditionalInfo_isGroupVatEnabled = &sPolandAdditionalInfo_isGroupVatEnabled
-var PolandAdditionalInfo_taxRegistrationNumberType = &sPolandAdditionalInfo_taxRegistrationNumberType
-
-var PolandTaxRegistrationNumberType = &sPolandTaxRegistrationNumberType
-var PolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER = &sPolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER
-var PolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER = &sPolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER
-var PolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = &sPolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER
-
-var _PostalCode = &s_PostalCode
-
-var _PpnExceptionDesignationCode = &s_PpnExceptionDesignationCode
-
-var _RegistrationId = &s_RegistrationId
-
-var RegistrationType = &sRegistrationType
-var RegistrationType_INTRA_EU = &sRegistrationType_INTRA_EU
-var RegistrationType_LOCAL = &sRegistrationType_LOCAL
-
-var _RegistryCommercialCode = &s_RegistryCommercialCode
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_errorCode = &sResourceNotFoundException_errorCode
-
-var RomaniaAdditionalInfo = &sRomaniaAdditionalInfo
-var RomaniaAdditionalInfo_taxRegistrationNumberType = &sRomaniaAdditionalInfo_taxRegistrationNumberType
-
-var _S3BucketName = &s_S3BucketName
-
-var _S3Key = &s_S3Key
-
-var _S3Prefix = &s_S3Prefix
-
-var SaudiArabiaAdditionalInfo = &sSaudiArabiaAdditionalInfo
-var SaudiArabiaAdditionalInfo_taxRegistrationNumberType = &sSaudiArabiaAdditionalInfo_taxRegistrationNumberType
-
-var SaudiArabiaTaxRegistrationNumberType = &sSaudiArabiaTaxRegistrationNumberType
-var SaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = &sSaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER
-var SaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER = &sSaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER
-var SaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER = &sSaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER
-
-var _SdiAccountId = &s_SdiAccountId
-
-var _SecondaryTaxId = &s_SecondaryTaxId
-
-var Sector = &sSector
-var Sector_BUSINESS = &sSector_BUSINESS
-var Sector_INDIVIDUAL = &sSector_INDIVIDUAL
-var Sector_PUBLIC_INSTITUTIONS = &sSector_PUBLIC_INSTITUTIONS
-
-var _Seller = &s_Seller
-
-var _SirenNumber = &s_SirenNumber
-
-var SourceS3Location = &sSourceS3Location
-var SourceS3Location_bucket = &sSourceS3Location_bucket
-var SourceS3Location_key = &sSourceS3Location_key
-
-var SouthKoreaAdditionalInfo = &sSouthKoreaAdditionalInfo
-var SouthKoreaAdditionalInfo_businessRepresentativeName = &sSouthKoreaAdditionalInfo_businessRepresentativeName
-var SouthKoreaAdditionalInfo_lineOfBusiness = &sSouthKoreaAdditionalInfo_lineOfBusiness
-var SouthKoreaAdditionalInfo_itemOfBusiness = &sSouthKoreaAdditionalInfo_itemOfBusiness
-
-var SpainAdditionalInfo = &sSpainAdditionalInfo
-var SpainAdditionalInfo_registrationType = &sSpainAdditionalInfo_registrationType
-
-var _State = &s_State
-
-var _StatusReasonCode = &s_StatusReasonCode
-
-var _StatusReasonMessage = &s_StatusReasonMessage
-
-var _Steuernummer = &s_Steuernummer
-
-var SupplementalTaxRegistration = &sSupplementalTaxRegistration
-var SupplementalTaxRegistration_registrationId = &sSupplementalTaxRegistration_registrationId
-var SupplementalTaxRegistration_registrationType = &sSupplementalTaxRegistration_registrationType
-var SupplementalTaxRegistration_legalName = &sSupplementalTaxRegistration_legalName
-var SupplementalTaxRegistration_address = &sSupplementalTaxRegistration_address
-var SupplementalTaxRegistration_authorityId = &sSupplementalTaxRegistration_authorityId
-var SupplementalTaxRegistration_status = &sSupplementalTaxRegistration_status
-
-var SupplementalTaxRegistrationEntry = &sSupplementalTaxRegistrationEntry
-var SupplementalTaxRegistrationEntry_registrationId = &sSupplementalTaxRegistrationEntry_registrationId
-var SupplementalTaxRegistrationEntry_registrationType = &sSupplementalTaxRegistrationEntry_registrationType
-var SupplementalTaxRegistrationEntry_legalName = &sSupplementalTaxRegistrationEntry_legalName
-var SupplementalTaxRegistrationEntry_address = &sSupplementalTaxRegistrationEntry_address
-
-var _SupplementalTaxRegistrationList = &s_SupplementalTaxRegistrationList
-var _SupplementalTaxRegistrationList_member = &s_SupplementalTaxRegistrationList_member
-
-var SupplementalTaxRegistrationType = &sSupplementalTaxRegistrationType
-var SupplementalTaxRegistrationType_VAT = &sSupplementalTaxRegistrationType_VAT
-
-var _TaxCode = &s_TaxCode
-
-var _TaxDocumentAccessToken = &s_TaxDocumentAccessToken
-
-var TaxDocumentMetadata = &sTaxDocumentMetadata
-var TaxDocumentMetadata_taxDocumentAccessToken = &sTaxDocumentMetadata_taxDocumentAccessToken
-var TaxDocumentMetadata_taxDocumentName = &sTaxDocumentMetadata_taxDocumentName
-
-var _TaxDocumentMetadatas = &s_TaxDocumentMetadatas
-var _TaxDocumentMetadatas_member = &s_TaxDocumentMetadatas_member
-
-var _TaxDocumentName = &s_TaxDocumentName
-
-var TaxExemption = &sTaxExemption
-var TaxExemption_authority = &sTaxExemption_authority
-var TaxExemption_taxExemptionType = &sTaxExemption_taxExemptionType
-var TaxExemption_effectiveDate = &sTaxExemption_effectiveDate
-var TaxExemption_expirationDate = &sTaxExemption_expirationDate
-var TaxExemption_systemEffectiveDate = &sTaxExemption_systemEffectiveDate
-var TaxExemption_status = &sTaxExemption_status
-
-var TaxExemptionDetails = &sTaxExemptionDetails
-var TaxExemptionDetails_taxExemptions = &sTaxExemptionDetails_taxExemptions
-var TaxExemptionDetails_heritageObtainedDetails = &sTaxExemptionDetails_heritageObtainedDetails
-var TaxExemptionDetails_heritageObtainedParentEntity = &sTaxExemptionDetails_heritageObtainedParentEntity
-var TaxExemptionDetails_heritageObtainedReason = &sTaxExemptionDetails_heritageObtainedReason
-
-var _TaxExemptionDetailsMap = &s_TaxExemptionDetailsMap
-var _TaxExemptionDetailsMap_key = &s_TaxExemptionDetailsMap_key
-var _TaxExemptionDetailsMap_value = &s_TaxExemptionDetailsMap_value
-
-var _TaxExemptions = &s_TaxExemptions
-var _TaxExemptions_member = &s_TaxExemptions_member
-
-var TaxExemptionType = &sTaxExemptionType
-var TaxExemptionType_displayName = &sTaxExemptionType_displayName
-var TaxExemptionType_description = &sTaxExemptionType_description
-var TaxExemptionType_applicableJurisdictions = &sTaxExemptionType_applicableJurisdictions
-
-var _TaxExemptionTypes = &s_TaxExemptionTypes
-var _TaxExemptionTypes_member = &s_TaxExemptionTypes_member
-
-var _TaxInformationNumber = &s_TaxInformationNumber
-
-var TaxInheritanceDetails = &sTaxInheritanceDetails
-var TaxInheritanceDetails_parentEntityId = &sTaxInheritanceDetails_parentEntityId
-var TaxInheritanceDetails_inheritanceObtainedReason = &sTaxInheritanceDetails_inheritanceObtainedReason
-
-var _TaxOffice = &s_TaxOffice
-
-var TaxRegistration = &sTaxRegistration
-var TaxRegistration_registrationId = &sTaxRegistration_registrationId
-var TaxRegistration_registrationType = &sTaxRegistration_registrationType
-var TaxRegistration_legalName = &sTaxRegistration_legalName
-var TaxRegistration_status = &sTaxRegistration_status
-var TaxRegistration_sector = &sTaxRegistration_sector
-var TaxRegistration_taxDocumentMetadatas = &sTaxRegistration_taxDocumentMetadatas
-var TaxRegistration_certifiedEmailId = &sTaxRegistration_certifiedEmailId
-var TaxRegistration_additionalTaxInformation = &sTaxRegistration_additionalTaxInformation
-var TaxRegistration_statusReason = &sTaxRegistration_statusReason
-var TaxRegistration_legalAddress = &sTaxRegistration_legalAddress
-
-var TaxRegistrationDocFile = &sTaxRegistrationDocFile
-var TaxRegistrationDocFile_fileName = &sTaxRegistrationDocFile_fileName
-var TaxRegistrationDocFile_fileContent = &sTaxRegistrationDocFile_fileContent
-
-var TaxRegistrationDocument = &sTaxRegistrationDocument
-var TaxRegistrationDocument_s3Location = &sTaxRegistrationDocument_s3Location
-var TaxRegistrationDocument_file = &sTaxRegistrationDocument_file
-
-var _TaxRegistrationDocuments = &s_TaxRegistrationDocuments
-var _TaxRegistrationDocuments_member = &s_TaxRegistrationDocuments_member
-
-var TaxRegistrationEntry = &sTaxRegistrationEntry
-var TaxRegistrationEntry_registrationId = &sTaxRegistrationEntry_registrationId
-var TaxRegistrationEntry_registrationType = &sTaxRegistrationEntry_registrationType
-var TaxRegistrationEntry_legalName = &sTaxRegistrationEntry_legalName
-var TaxRegistrationEntry_legalAddress = &sTaxRegistrationEntry_legalAddress
-var TaxRegistrationEntry_sector = &sTaxRegistrationEntry_sector
-var TaxRegistrationEntry_additionalTaxInformation = &sTaxRegistrationEntry_additionalTaxInformation
-var TaxRegistrationEntry_verificationDetails = &sTaxRegistrationEntry_verificationDetails
-var TaxRegistrationEntry_certifiedEmailId = &sTaxRegistrationEntry_certifiedEmailId
-
-var TaxRegistrationNumberType = &sTaxRegistrationNumberType
-var TaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = &sTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER
-var TaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = &sTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER
-
-var TaxRegistrationStatus = &sTaxRegistrationStatus
-var TaxRegistrationStatus_VERIFIED = &sTaxRegistrationStatus_VERIFIED
-var TaxRegistrationStatus_PENDING = &sTaxRegistrationStatus_PENDING
-var TaxRegistrationStatus_DELETED = &sTaxRegistrationStatus_DELETED
-var TaxRegistrationStatus_REJECTED = &sTaxRegistrationStatus_REJECTED
-
-var TaxRegistrationStatusReason = &sTaxRegistrationStatusReason
-var TaxRegistrationStatusReason_code = &sTaxRegistrationStatusReason_code
-var TaxRegistrationStatusReason_message = &sTaxRegistrationStatusReason_message
-
-var TaxRegistrationType = &sTaxRegistrationType
-var TaxRegistrationType_VAT = &sTaxRegistrationType_VAT
-var TaxRegistrationType_GST = &sTaxRegistrationType_GST
-var TaxRegistrationType_CPF = &sTaxRegistrationType_CPF
-var TaxRegistrationType_CNPJ = &sTaxRegistrationType_CNPJ
-var TaxRegistrationType_SST = &sTaxRegistrationType_SST
-var TaxRegistrationType_TIN = &sTaxRegistrationType_TIN
-var TaxRegistrationType_NRIC = &sTaxRegistrationType_NRIC
-var TaxRegistrationType_PAN = &sTaxRegistrationType_PAN
-var TaxRegistrationType_NIP = &sTaxRegistrationType_NIP
-var TaxRegistrationType_CUIT = &sTaxRegistrationType_CUIT
-var TaxRegistrationType_CDI = &sTaxRegistrationType_CDI
-var TaxRegistrationType_RUT = &sTaxRegistrationType_RUT
-var TaxRegistrationType_NIE = &sTaxRegistrationType_NIE
-var TaxRegistrationType_CI = &sTaxRegistrationType_CI
-
-var TaxRegistrationWithJurisdiction = &sTaxRegistrationWithJurisdiction
-var TaxRegistrationWithJurisdiction_registrationId = &sTaxRegistrationWithJurisdiction_registrationId
-var TaxRegistrationWithJurisdiction_registrationType = &sTaxRegistrationWithJurisdiction_registrationType
-var TaxRegistrationWithJurisdiction_legalName = &sTaxRegistrationWithJurisdiction_legalName
-var TaxRegistrationWithJurisdiction_status = &sTaxRegistrationWithJurisdiction_status
-var TaxRegistrationWithJurisdiction_sector = &sTaxRegistrationWithJurisdiction_sector
-var TaxRegistrationWithJurisdiction_taxDocumentMetadatas = &sTaxRegistrationWithJurisdiction_taxDocumentMetadatas
-var TaxRegistrationWithJurisdiction_certifiedEmailId = &sTaxRegistrationWithJurisdiction_certifiedEmailId
-var TaxRegistrationWithJurisdiction_additionalTaxInformation = &sTaxRegistrationWithJurisdiction_additionalTaxInformation
-var TaxRegistrationWithJurisdiction_statusReason = &sTaxRegistrationWithJurisdiction_statusReason
-var TaxRegistrationWithJurisdiction_jurisdiction = &sTaxRegistrationWithJurisdiction_jurisdiction
-
-var TurkeyAdditionalInfo = &sTurkeyAdditionalInfo
-var TurkeyAdditionalInfo_taxOffice = &sTurkeyAdditionalInfo_taxOffice
-var TurkeyAdditionalInfo_kepEmailId = &sTurkeyAdditionalInfo_kepEmailId
-var TurkeyAdditionalInfo_secondaryTaxId = &sTurkeyAdditionalInfo_secondaryTaxId
-var TurkeyAdditionalInfo_industries = &sTurkeyAdditionalInfo_industries
-
-var _UaeEmiratesId = &s_UaeEmiratesId
-
-var _UaePeppolId = &s_UaePeppolId
-
-var UaeTaxRegistrationNumberType = &sUaeTaxRegistrationNumberType
-var UaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER = &sUaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER
-var UaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER = &sUaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER
-
-var _UaeTradeLicenseNumber = &s_UaeTradeLicenseNumber
-
-var UkraineAdditionalInfo = &sUkraineAdditionalInfo
-var UkraineAdditionalInfo_ukraineTrnType = &sUkraineAdditionalInfo_ukraineTrnType
-
-var UkraineTrnType = &sUkraineTrnType
-var UkraineTrnType_BUSINESS = &sUkraineTrnType_BUSINESS
-var UkraineTrnType_INDIVIDUAL = &sUkraineTrnType_INDIVIDUAL
-
-var _UniqueIdentificationNumber = &s_UniqueIdentificationNumber
-
-var UnitedArabEmiratesAdditionalInfo = &sUnitedArabEmiratesAdditionalInfo
-var UnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType = &sUnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType
-var UnitedArabEmiratesAdditionalInfo_peppolId = &sUnitedArabEmiratesAdditionalInfo_peppolId
-var UnitedArabEmiratesAdditionalInfo_tradeLicenseNumber = &sUnitedArabEmiratesAdditionalInfo_tradeLicenseNumber
-var UnitedArabEmiratesAdditionalInfo_emiratesId = &sUnitedArabEmiratesAdditionalInfo_emiratesId
-
-var _Url = &s_Url
-
-var UzbekistanAdditionalInfo = &sUzbekistanAdditionalInfo
-var UzbekistanAdditionalInfo_taxRegistrationNumberType = &sUzbekistanAdditionalInfo_taxRegistrationNumberType
-var UzbekistanAdditionalInfo_vatRegistrationNumber = &sUzbekistanAdditionalInfo_vatRegistrationNumber
-
-var UzbekistanTaxRegistrationNumberType = &sUzbekistanTaxRegistrationNumberType
-var UzbekistanTaxRegistrationNumberType_BUSINESS = &sUzbekistanTaxRegistrationNumberType_BUSINESS
-var UzbekistanTaxRegistrationNumberType_INDIVIDUAL = &sUzbekistanTaxRegistrationNumberType_INDIVIDUAL
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_errorCode = &sValidationException_errorCode
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionErrorCode = &sValidationExceptionErrorCode
-var ValidationExceptionErrorCode_MALFORMED_TOKEN = &sValidationExceptionErrorCode_MALFORMED_TOKEN
-var ValidationExceptionErrorCode_EXPIRED_TOKEN = &sValidationExceptionErrorCode_EXPIRED_TOKEN
-var ValidationExceptionErrorCode_INVALID_TOKEN = &sValidationExceptionErrorCode_INVALID_TOKEN
-var ValidationExceptionErrorCode_FIELD_VALIDATION_FAILED = &sValidationExceptionErrorCode_FIELD_VALIDATION_FAILED
-var ValidationExceptionErrorCode_MISSING_INPUT = &sValidationExceptionErrorCode_MISSING_INPUT
-var ValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN = &sValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN
-var ValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN = &sValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _VatRegistrationNumber = &s_VatRegistrationNumber
-
-var VerificationDetails = &sVerificationDetails
-var VerificationDetails_dateOfBirth = &sVerificationDetails_dateOfBirth
-var VerificationDetails_taxRegistrationDocuments = &sVerificationDetails_taxRegistrationDocuments
-
-var VietnamAdditionalInfo = &sVietnamAdditionalInfo
-var VietnamAdditionalInfo_enterpriseIdentificationNumber = &sVietnamAdditionalInfo_enterpriseIdentificationNumber
-var VietnamAdditionalInfo_electronicTransactionCodeNumber = &sVietnamAdditionalInfo_electronicTransactionCodeNumber
-var VietnamAdditionalInfo_paymentVoucherNumber = &sVietnamAdditionalInfo_paymentVoucherNumber
-var VietnamAdditionalInfo_paymentVoucherNumberDate = &sVietnamAdditionalInfo_paymentVoucherNumberDate
-var VietnamAdditionalInfo_vatCreditMethod = &sVietnamAdditionalInfo_vatCreditMethod
-
-var BatchDeleteTaxRegistrationRequest = &sBatchDeleteTaxRegistrationRequest
-var BatchDeleteTaxRegistrationRequest_accountIds = &sBatchDeleteTaxRegistrationRequest_accountIds
-
-var BatchDeleteTaxRegistrationResponse = &sBatchDeleteTaxRegistrationResponse
-var BatchDeleteTaxRegistrationResponse_errors = &sBatchDeleteTaxRegistrationResponse_errors
-
-var BatchGetTaxExemptionsRequest = &sBatchGetTaxExemptionsRequest
-var BatchGetTaxExemptionsRequest_accountIds = &sBatchGetTaxExemptionsRequest_accountIds
-
-var BatchGetTaxExemptionsResponse = &sBatchGetTaxExemptionsResponse
-var BatchGetTaxExemptionsResponse_taxExemptionDetailsMap = &sBatchGetTaxExemptionsResponse_taxExemptionDetailsMap
-var BatchGetTaxExemptionsResponse_failedAccounts = &sBatchGetTaxExemptionsResponse_failedAccounts
-
-var BatchPutTaxRegistrationRequest = &sBatchPutTaxRegistrationRequest
-var BatchPutTaxRegistrationRequest_accountIds = &sBatchPutTaxRegistrationRequest_accountIds
-var BatchPutTaxRegistrationRequest_taxRegistrationEntry = &sBatchPutTaxRegistrationRequest_taxRegistrationEntry
-
-var BatchPutTaxRegistrationResponse = &sBatchPutTaxRegistrationResponse
-var BatchPutTaxRegistrationResponse_status = &sBatchPutTaxRegistrationResponse_status
-var BatchPutTaxRegistrationResponse_errors = &sBatchPutTaxRegistrationResponse_errors
-
-var DeleteSupplementalTaxRegistrationRequest = &sDeleteSupplementalTaxRegistrationRequest
-var DeleteSupplementalTaxRegistrationRequest_authorityId = &sDeleteSupplementalTaxRegistrationRequest_authorityId
-
-var DeleteSupplementalTaxRegistrationResponse = &sDeleteSupplementalTaxRegistrationResponse
-
-var DeleteTaxRegistrationRequest = &sDeleteTaxRegistrationRequest
-var DeleteTaxRegistrationRequest_accountId = &sDeleteTaxRegistrationRequest_accountId
-
-var DeleteTaxRegistrationResponse = &sDeleteTaxRegistrationResponse
-
-var GetTaxExemptionTypesRequest = &sGetTaxExemptionTypesRequest
-
-var GetTaxExemptionTypesResponse = &sGetTaxExemptionTypesResponse
-var GetTaxExemptionTypesResponse_taxExemptionTypes = &sGetTaxExemptionTypesResponse_taxExemptionTypes
-
-var GetTaxInheritanceRequest = &sGetTaxInheritanceRequest
-
-var GetTaxInheritanceResponse = &sGetTaxInheritanceResponse
-var GetTaxInheritanceResponse_heritageStatus = &sGetTaxInheritanceResponse_heritageStatus
-
-var GetTaxRegistrationDocumentRequest = &sGetTaxRegistrationDocumentRequest
-var GetTaxRegistrationDocumentRequest_destinationS3Location = &sGetTaxRegistrationDocumentRequest_destinationS3Location
-var GetTaxRegistrationDocumentRequest_taxDocumentMetadata = &sGetTaxRegistrationDocumentRequest_taxDocumentMetadata
-
-var GetTaxRegistrationDocumentResponse = &sGetTaxRegistrationDocumentResponse
-var GetTaxRegistrationDocumentResponse_destinationFilePath = &sGetTaxRegistrationDocumentResponse_destinationFilePath
-var GetTaxRegistrationDocumentResponse_presignedS3Url = &sGetTaxRegistrationDocumentResponse_presignedS3Url
-
-var GetTaxRegistrationRequest = &sGetTaxRegistrationRequest
-var GetTaxRegistrationRequest_accountId = &sGetTaxRegistrationRequest_accountId
-
-var GetTaxRegistrationResponse = &sGetTaxRegistrationResponse
-var GetTaxRegistrationResponse_taxRegistration = &sGetTaxRegistrationResponse_taxRegistration
-
-var ListSupplementalTaxRegistrationsRequest = &sListSupplementalTaxRegistrationsRequest
-var ListSupplementalTaxRegistrationsRequest_maxResults = &sListSupplementalTaxRegistrationsRequest_maxResults
-var ListSupplementalTaxRegistrationsRequest_nextToken = &sListSupplementalTaxRegistrationsRequest_nextToken
-
-var ListSupplementalTaxRegistrationsResponse = &sListSupplementalTaxRegistrationsResponse
-var ListSupplementalTaxRegistrationsResponse_taxRegistrations = &sListSupplementalTaxRegistrationsResponse_taxRegistrations
-var ListSupplementalTaxRegistrationsResponse_nextToken = &sListSupplementalTaxRegistrationsResponse_nextToken
-
-var ListTaxExemptionsRequest = &sListTaxExemptionsRequest
-var ListTaxExemptionsRequest_maxResults = &sListTaxExemptionsRequest_maxResults
-var ListTaxExemptionsRequest_nextToken = &sListTaxExemptionsRequest_nextToken
-
-var ListTaxExemptionsResponse = &sListTaxExemptionsResponse
-var ListTaxExemptionsResponse_nextToken = &sListTaxExemptionsResponse_nextToken
-var ListTaxExemptionsResponse_taxExemptionDetailsMap = &sListTaxExemptionsResponse_taxExemptionDetailsMap
-
-var ListTaxRegistrationsRequest = &sListTaxRegistrationsRequest
-var ListTaxRegistrationsRequest_maxResults = &sListTaxRegistrationsRequest_maxResults
-var ListTaxRegistrationsRequest_nextToken = &sListTaxRegistrationsRequest_nextToken
-
-var ListTaxRegistrationsResponse = &sListTaxRegistrationsResponse
-var ListTaxRegistrationsResponse_accountDetails = &sListTaxRegistrationsResponse_accountDetails
-var ListTaxRegistrationsResponse_nextToken = &sListTaxRegistrationsResponse_nextToken
-
-var PutSupplementalTaxRegistrationRequest = &sPutSupplementalTaxRegistrationRequest
-var PutSupplementalTaxRegistrationRequest_taxRegistrationEntry = &sPutSupplementalTaxRegistrationRequest_taxRegistrationEntry
-
-var PutSupplementalTaxRegistrationResponse = &sPutSupplementalTaxRegistrationResponse
-var PutSupplementalTaxRegistrationResponse_authorityId = &sPutSupplementalTaxRegistrationResponse_authorityId
-var PutSupplementalTaxRegistrationResponse_status = &sPutSupplementalTaxRegistrationResponse_status
-
-var PutTaxExemptionRequest = &sPutTaxExemptionRequest
-var PutTaxExemptionRequest_accountIds = &sPutTaxExemptionRequest_accountIds
-var PutTaxExemptionRequest_authority = &sPutTaxExemptionRequest_authority
-var PutTaxExemptionRequest_exemptionType = &sPutTaxExemptionRequest_exemptionType
-var PutTaxExemptionRequest_exemptionCertificate = &sPutTaxExemptionRequest_exemptionCertificate
-
-var PutTaxExemptionResponse = &sPutTaxExemptionResponse
-var PutTaxExemptionResponse_caseId = &sPutTaxExemptionResponse_caseId
-
-var PutTaxInheritanceRequest = &sPutTaxInheritanceRequest
-var PutTaxInheritanceRequest_heritageStatus = &sPutTaxInheritanceRequest_heritageStatus
-
-var PutTaxInheritanceResponse = &sPutTaxInheritanceResponse
-
-var PutTaxRegistrationRequest = &sPutTaxRegistrationRequest
-var PutTaxRegistrationRequest_accountId = &sPutTaxRegistrationRequest_accountId
-var PutTaxRegistrationRequest_taxRegistrationEntry = &sPutTaxRegistrationRequest_taxRegistrationEntry
-
-var PutTaxRegistrationResponse = &sPutTaxRegistrationResponse
-var PutTaxRegistrationResponse_status = &sPutTaxRegistrationResponse_status
-
-var TaxSettings = &smithy.ServiceSchema{Schema: &s_TaxSettings, Version: "2018-05-10"}
+var s8bx9 = s(&i8bx9, nil, &t1, kO, &e8bx9)
+var s4diu = s(&i4diu, nil, &t2, kO, &e4diu)
+var sDfps = s(&iDfps, nil, &t3, kO, &eDfps)
+var s0ojB = s(&i0ojB, nil, &t4, kO, &e0ojB)
+var szi3U = s(&izi3U, nil, &t5, kO, &ezi3U)
+var s7zwH = s(&i7zwH, nil, &t6, kO, &e7zwH)
+var sClVg = s(&iClVg, nil, &t7, kO, &eClVg)
+var saPNw = s(&iaPNw, nil, &t8, kO, &eaPNw)
+var sK5rm = s(&iK5rm, nil, &t9, kO, &eK5rm)
+var sK0h4 = s(&iK0h4, nil, &t10, kO, &eK0h4)
+var se8jk = s(&ie8jk, nil, &t11, kO, &ee8jk)
+var s6qaX = s(&i6qaX, nil, &t12, kO, &e6qaX)
+var sxfPa = s(&ixfPa, nil, &t13, kO, &exfPa)
+var skUEm = s(&ikUEm, nil, &t14, kO, &ekUEm)
+var shu11 = s(&ihu11, nil, &t15, kO, &ehu11)
+var sDIFe = s(&iDIFe, nil, &t16, kO, &eDIFe)
+var s7xXl = s(&i7xXl, nil, nil, kV, &e7xXl)
+var srhKV = s(&irhKV, &mrhKV, &t17, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, &t18, ks, &eeVOu)
+var sn46r = s(&in46r, &mn46r, &t19, kT, &en46r)
+var s3jLa = f("accountId", &iB6R6, nil, nil, ks, &e3jLa)
+var s4t62 = f("taxRegistration", &iYVXZ, &mYVXZ, &t18, kT, &e4t62)
+var sZ3Cn = f("taxInheritanceDetails", &iEDRm, &mEDRm, nil, kT, &eZ3Cn)
+var schLt = f("accountMetaData", &ia8G0, &ma8G0, &t18, kT, &echLt)
+var suVQC = s(&iuVQC, &muVQC, nil, kL, &euVQC)
+var s4BPd = f("member", &in46r, &mn46r, &t18, kT, &e4BPd)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var smXjj = s(&imXjj, &mmXjj, nil, kL, &emXjj)
+var sZbOX = f("member", &iB6R6, nil, nil, ks, &eZbOX)
+var sa8G0 = s(&ia8G0, &ma8G0, &t19, kT, &ea8G0)
+var saDNU = f("accountName", &ijeT1, nil, nil, ks, &eaDNU)
+var sqDi7 = f("seller", &iwO0D, nil, nil, ks, &eqDi7)
+var sJplQ = f("address", &ighYo, &mghYo, nil, kT, &eJplQ)
+var swbpe = f("addressType", &iYpJw, &mYpJw, nil, ke, &ewbpe)
+var sIghV = f("addressRoleMap", &iqTXY, &mqTXY, nil, kM, &eIghV)
+var sjeT1 = s(&ijeT1, nil, nil, ks, &ejeT1)
+var slbAY = s(&ilbAY, &mlbAY, nil, kT, &elbAY)
+var sBLrD = f("malaysiaAdditionalInfo", &iot78, &mot78, nil, kT, &eBLrD)
+var s0Un0 = f("israelAdditionalInfo", &iCm96, &mCm96, nil, kT, &e0Un0)
+var sqXSW = f("estoniaAdditionalInfo", &ixC8x, &mxC8x, nil, kT, &eqXSW)
+var sCOEh = f("canadaAdditionalInfo", &iJCI3, &mJCI3, nil, kT, &eCOEh)
+var sntED = f("spainAdditionalInfo", &iejlu, &mejlu, nil, kT, &entED)
+var sWotU = f("kenyaAdditionalInfo", &iR702, &mR702, nil, kT, &eWotU)
+var sTSHb = f("southKoreaAdditionalInfo", &ilhYg, &mlhYg, nil, kT, &eTSHb)
+var sEVJK = f("turkeyAdditionalInfo", &iACvn, &mACvn, nil, kT, &eEVJK)
+var sD4Xl = f("georgiaAdditionalInfo", &i57e9, &m57e9, nil, kT, &eD4Xl)
+var s26Y5 = f("italyAdditionalInfo", &iaJzI, &maJzI, nil, kT, &e26Y5)
+var sNQcy = f("romaniaAdditionalInfo", &iaeyY, &maeyY, nil, kT, &eNQcy)
+var s14wi = f("ukraineAdditionalInfo", &iIgP1, &mIgP1, nil, kT, &e14wi)
+var saxeh = f("polandAdditionalInfo", &ifTEZ, &mfTEZ, nil, kT, &eaxeh)
+var sh2v2 = f("saudiArabiaAdditionalInfo", &iAKL2, &mAKL2, nil, kT, &eh2v2)
+var sku0F = f("indonesiaAdditionalInfo", &ihqlL, &mhqlL, nil, kT, &eku0F)
+var spI55 = f("vietnamAdditionalInfo", &iXkJg, &mXkJg, nil, kT, &epI55)
+var sA95h = f("egyptAdditionalInfo", &ijShN, &mjShN, nil, kT, &eA95h)
+var sl7L5 = f("greeceAdditionalInfo", &igu9U, &mgu9U, nil, kT, &el7L5)
+var srEsE = f("uzbekistanAdditionalInfo", &iOPOD, &mOPOD, nil, kT, &erEsE)
+var sYUfz = f("philippinesAdditionalInfo", &idPzQ, &mdPzQ, nil, kT, &eYUfz)
+var sePGP = f("belgiumAdditionalInfo", &iz0iG, &mz0iG, nil, kT, &eePGP)
+var sYTLT = f("chileAdditionalInfo", &izmir, &mzmir, nil, kT, &eYTLT)
+var stJ48 = f("franceAdditionalInfo", &iYrd0, &mYrd0, nil, kT, &etJ48)
+var sUs2Q = f("monacoAdditionalInfo", &iu02f, &mu02f, nil, kT, &eUs2Q)
+var s4GEq = f("germanyAdditionalInfo", &iL6ph, &mL6ph, nil, kT, &e4GEq)
+var sRP95 = f("mexicoAdditionalInfo", &iYA4J, &mYA4J, nil, kT, &eRP95)
+var sDtAX = f("unitedArabEmiratesAdditionalInfo", &i1qAh, &m1qAh, nil, kT, &eDtAX)
+var seoVU = f("norwayAdditionalInfo", &isVda, &msVda, nil, kT, &eeoVU)
+var suJIk = f("newZealandAdditionalInfo", &izyPY, &mzyPY, nil, kT, &euJIk)
+var sRXlC = s(&iRXlC, &mRXlC, nil, kT, &eRXlC)
+var sWohZ = f("malaysiaAdditionalInfo", &iot78, &mot78, nil, kT, &eWohZ)
+var sBmZf = f("israelAdditionalInfo", &iCm96, &mCm96, nil, kT, &eBmZf)
+var sIHej = f("estoniaAdditionalInfo", &ixC8x, &mxC8x, nil, kT, &eIHej)
+var s8SZ7 = f("canadaAdditionalInfo", &iJCI3, &mJCI3, nil, kT, &e8SZ7)
+var s2iSd = f("brazilAdditionalInfo", &iI4ln, &mI4ln, nil, kT, &e2iSd)
+var sEfpQ = f("spainAdditionalInfo", &iejlu, &mejlu, nil, kT, &eEfpQ)
+var sj3SL = f("kenyaAdditionalInfo", &iR702, &mR702, nil, kT, &ej3SL)
+var s5Fvj = f("southKoreaAdditionalInfo", &ilhYg, &mlhYg, nil, kT, &e5Fvj)
+var sk5RI = f("turkeyAdditionalInfo", &iACvn, &mACvn, nil, kT, &ek5RI)
+var sIqfc = f("georgiaAdditionalInfo", &i57e9, &m57e9, nil, kT, &eIqfc)
+var sOo6U = f("italyAdditionalInfo", &iaJzI, &maJzI, nil, kT, &eOo6U)
+var spGGH = f("romaniaAdditionalInfo", &iaeyY, &maeyY, nil, kT, &epGGH)
+var srooB = f("ukraineAdditionalInfo", &iIgP1, &mIgP1, nil, kT, &erooB)
+var srjcO = f("polandAdditionalInfo", &ifTEZ, &mfTEZ, nil, kT, &erjcO)
+var srMLW = f("saudiArabiaAdditionalInfo", &iAKL2, &mAKL2, nil, kT, &erMLW)
+var sZe1G = f("indiaAdditionalInfo", &iXqJd, &mXqJd, nil, kT, &eZe1G)
+var scFCW = f("indonesiaAdditionalInfo", &ihqlL, &mhqlL, nil, kT, &ecFCW)
+var sLImf = f("vietnamAdditionalInfo", &iXkJg, &mXkJg, nil, kT, &eLImf)
+var snK1G = f("egyptAdditionalInfo", &ijShN, &mjShN, nil, kT, &enK1G)
+var smgVs = f("greeceAdditionalInfo", &igu9U, &mgu9U, nil, kT, &emgVs)
+var sdkgl = f("uzbekistanAdditionalInfo", &iOPOD, &mOPOD, nil, kT, &edkgl)
+var sjWB7 = f("philippinesAdditionalInfo", &idPzQ, &mdPzQ, nil, kT, &ejWB7)
+var sG1nW = f("belgiumAdditionalInfo", &iz0iG, &mz0iG, nil, kT, &eG1nW)
+var s25aL = f("chileAdditionalInfo", &izmir, &mzmir, nil, kT, &e25aL)
+var sRUjx = f("franceAdditionalInfo", &iYrd0, &mYrd0, nil, kT, &eRUjx)
+var sN3HA = f("monacoAdditionalInfo", &iu02f, &mu02f, nil, kT, &eN3HA)
+var si8HO = f("germanyAdditionalInfo", &iL6ph, &mL6ph, nil, kT, &ei8HO)
+var s0tlO = f("mexicoAdditionalInfo", &iYA4J, &mYA4J, nil, kT, &e0tlO)
+var sGv9w = f("colombiaAdditionalInfo", &ic16F, &mc16F, nil, kT, &eGv9w)
+var sLT86 = f("unitedArabEmiratesAdditionalInfo", &i1qAh, &m1qAh, nil, kT, &eLT86)
+var sWFLa = f("norwayAdditionalInfo", &isVda, &msVda, nil, kT, &eWFLa)
+var sEVXV = f("newZealandAdditionalInfo", &izyPY, &mzyPY, nil, kT, &eEVXV)
+var sghYo = s(&ighYo, &mghYo, nil, kT, &eghYo)
+var saJDa = f("addressLine1", &iWZK9, nil, nil, ks, &eaJDa)
+var sZHzd = f("addressLine2", &i9GqX, nil, nil, ks, &eZHzd)
+var sRdoN = f("addressLine3", &iUMiV, nil, nil, ks, &eRdoN)
+var s7NSI = f("districtOrCounty", &i7l8Y, nil, nil, ks, &e7NSI)
+var s9lZB = f("city", &iJWCp, nil, nil, ks, &e9lZB)
+var sWQwL = f("stateOrRegion", &i6SLx, nil, nil, ks, &eWQwL)
+var sluvN = f("postalCode", &idzxD, nil, nil, ks, &eluvN)
+var sNlgt = f("countryCode", &iMJqC, nil, nil, ks, &eNlgt)
+var sWZK9 = s(&iWZK9, nil, nil, ks, &eWZK9)
+var s9GqX = s(&i9GqX, nil, nil, ks, &e9GqX)
+var sUMiV = s(&iUMiV, nil, nil, ks, &eUMiV)
+var sqTXY = s(&iqTXY, &mqTXY, nil, kM, &eqTXY)
+var se4JS = f("key", &iYpJw, &mYpJw, nil, ke, &ee4JS)
+var sGoCS = f("value", &i4pTg, &m4pTg, nil, kT, &eGoCS)
+var sYpJw = s(&iYpJw, &mYpJw, nil, ke, &eYpJw)
+var scN4s = f("TAX_ADDRESS", &pUnit, nil, nil, kT, &ecN4s)
+var s1Caf = f("BILLING_ADDRESS", &pUnit, nil, nil, kT, &e1Caf)
+var suTtj = f("CONTACT_ADDRESS", &pUnit, nil, nil, kT, &euTtj)
+var sd44Y = s(&id44Y, &md44Y, &t20, kT, &ed44Y)
+var sPAbO = f("message", &iuPT3, nil, &t18, ks, &ePAbO)
+var sfmvT = s(&ifmvT, &mfmvT, nil, kL, &efmvT)
+var s86Yh = f("member", &im0cC, &mm0cC, nil, kT, &e86Yh)
+var sm0cC = s(&im0cC, &mm0cC, nil, kT, &em0cC)
+var syJkK = f("country", &iMJqC, nil, nil, ks, &eyJkK)
+var sFDIZ = f("state", &i6SLx, nil, nil, ks, &eFDIZ)
+var sTO0Y = s(&iTO0Y, &mTO0Y, nil, kT, &eTO0Y)
+var sBzkq = f("accountId", &iB6R6, nil, nil, ks, &eBzkq)
+var s8Gxz = f("message", &iuPT3, nil, &t18, ks, &e8Gxz)
+var s1qg8 = f("code", &iw8IN, nil, nil, ks, &e1qg8)
+var sDcAJ = s(&iDcAJ, &mDcAJ, nil, kL, &eDcAJ)
+var stdMB = f("member", &iTO0Y, &mTO0Y, nil, kT, &etdMB)
+var sq7PP = s(&iq7PP, &mq7PP, nil, kT, &eq7PP)
+var s3pF3 = f("accountId", &iB6R6, nil, nil, ks, &e3pF3)
+var sIO21 = f("message", &iuPT3, nil, &t18, ks, &eIO21)
+var sdsan = f("code", &iw8IN, nil, nil, ks, &edsan)
+var sS9Za = s(&iS9Za, &mS9Za, nil, kL, &eS9Za)
+var smlwi = f("member", &iq7PP, &mq7PP, nil, kT, &emlwi)
+var sz0iG = s(&iz0iG, &mz0iG, nil, kT, &ez0iG)
+var st6lp = f("peppolId", &ixprF, nil, nil, ks, &et6lp)
+var s5KTK = f("isMercuriusBoxEnabled", &pBoolean, nil, nil, kz, &e5KTK)
+var sI4ln = s(&iI4ln, &mI4ln, nil, kT, &eI4ln)
+var sAPPn = f("ccmCode", &imlYd, nil, nil, ks, &eAPPn)
+var sWykX = f("legalNatureCode", &iQOmE, nil, nil, ks, &eWykX)
+var sBEuR = s(&iBEuR, nil, nil, ks, &eBEuR)
+var s2GYa = s(&i2GYa, nil, nil, ks, &e2GYa)
+var sb4cH = s(&ib4cH, nil, nil, ks, &eb4cH)
+var sJCI3 = s(&iJCI3, &mJCI3, nil, kT, &eJCI3)
+var siadA = f("provincialSalesTaxId", &intOA, nil, nil, ks, &eiadA)
+var s6pmm = f("canadaQuebecSalesTaxNumber", &il3GU, nil, nil, ks, &e6pmm)
+var sXgwJ = f("canadaRetailSalesTaxNumber", &iJ2Lq, nil, nil, ks, &eXgwJ)
+var sfVgv = f("isResellerAccount", &pBoolean, nil, nil, kz, &efVgv)
+var sntOA = s(&intOA, nil, nil, ks, &entOA)
+var sl3GU = s(&il3GU, nil, nil, ks, &el3GU)
+var sJ2Lq = s(&iJ2Lq, nil, nil, ks, &eJ2Lq)
+var szkjh = s(&izkjh, &mzkjh, &t21, kT, &ezkjh)
+var sFb2f = f("message", &iuPT3, nil, &t18, ks, &eFb2f)
+var smlYd = s(&imlYd, nil, nil, ks, &emlYd)
+var sFk0s = s(&iFk0s, nil, nil, ks, &eFk0s)
+var szmir = s(&izmir, &mzmir, nil, kT, &ezmir)
+var spGhs = f("documentType", &iZ93y, &mZ93y, nil, ke, &epGhs)
+var sg7CW = f("businessActivity", &iLQh6, nil, nil, ks, &eg7CW)
+var sZ93y = s(&iZ93y, &mZ93y, nil, ke, &eZ93y)
+var sNs8U = f("INVOICE", &pUnit, nil, nil, kT, &eNs8U)
+var s0AzI = f("RECEIPT", &pUnit, nil, nil, kT, &e0AzI)
+var srrTa = s(&irrTa, nil, nil, ks, &errTa)
+var sJWCp = s(&iJWCp, nil, nil, ks, &eJWCp)
+var sc16F = s(&ic16F, &mc16F, nil, kT, &ec16F)
+var s0V6E = f("responsibilityCodes", &idxpQ, &mdxpQ, nil, kL, &e0V6E)
+var sKV2D = f("taxpayerTypeCode", &iqPK3, nil, nil, ks, &eKV2D)
+var siT54 = f("issueDate", &i5dUo, nil, nil, ks, &eiT54)
+var sLQdr = s(&iLQdr, nil, nil, ks, &eLQdr)
+var sdxpQ = s(&idxpQ, &mdxpQ, nil, kL, &edxpQ)
+var szRgi = f("member", &iLQdr, nil, nil, ks, &ezRgi)
+var sqPK3 = s(&iqPK3, nil, nil, ks, &eqPK3)
+var srXRE = s(&irXRE, &mrXRE, &t22, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, &t18, ks, &eXdI4)
+var sK61n = f("errorCode", &iw8IN, nil, nil, ks, &eK61n)
+var syCd5 = s(&iyCd5, nil, nil, ks, &eyCd5)
+var sMJqC = s(&iMJqC, nil, nil, ks, &eMJqC)
+var sT5IS = s(&iT5IS, nil, nil, ks, &eT5IS)
+var swZZA = s(&iwZZA, &mwZZA, nil, ke, &ewZZA)
+var sCrIA = f("BUSINESS", &pUnit, nil, nil, kT, &eCrIA)
+var s3jvH = f("INDIVIDUAL", &pUnit, nil, nil, kT, &e3jvH)
+var s7gbf = s(&i7gbf, nil, nil, ks, &e7gbf)
+var s5dUo = s(&i5dUo, nil, nil, ks, &e5dUo)
+var suo82 = s(&iuo82, nil, nil, ks, &euo82)
+var sK99i = s(&iK99i, nil, nil, ks, &eK99i)
+var sR99Y = s(&iR99Y, &mR99Y, nil, kT, &eR99Y)
+var sJc4P = f("bucket", &ioY9E, nil, nil, ks, &eJc4P)
+var sueS9 = f("prefix", &iHwmy, nil, nil, ks, &eueS9)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var s7l8Y = s(&i7l8Y, nil, nil, ks, &e7l8Y)
+var sRjfK = s(&iRjfK, nil, nil, ks, &eRjfK)
+var sjShN = s(&ijShN, &mjShN, nil, kT, &ejShN)
+var s0Qj7 = f("uniqueIdentificationNumber", &ilEoi, nil, nil, ks, &e0Qj7)
+var sQtd7 = f("uniqueIdentificationNumberExpirationDate", &i5dUo, nil, nil, ks, &eQtd7)
+var sp9K9 = s(&ip9K9, nil, nil, ks, &ep9K9)
+var s5Iq8 = s(&i5Iq8, nil, nil, ks, &e5Iq8)
+var sBPnE = s(&iBPnE, &mBPnE, nil, ke, &eBPnE)
+var sBfYc = f("None", &pUnit, nil, nil, kT, &eBfYc)
+var s8KxV = f("Valid", &pUnit, nil, nil, kT, &e8KxV)
+var sUQJ2 = f("Expired", &pUnit, nil, nil, kT, &eUQJ2)
+var sEzYA = f("Pending", &pUnit, nil, nil, kT, &eEzYA)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, &t19, ks, &euPT3)
+var sxC8x = s(&ixC8x, &mxC8x, nil, kT, &exC8x)
+var sGJTh = f("registryCommercialCode", &ilgGN, nil, nil, ks, &eGJTh)
+var sDYob = s(&iDYob, &mDYob, nil, kT, &eDYob)
+var seQNi = f("documentName", &iAPtB, nil, nil, ks, &eeQNi)
+var su7Oq = f("documentFile", &iIpcQ, nil, nil, kb, &eu7Oq)
+var sAPtB = s(&iAPtB, nil, nil, ks, &eAPtB)
+var sIpcQ = s(&iIpcQ, nil, nil, kb, &eIpcQ)
+var ssd5f = s(&isd5f, nil, nil, ks, &esd5f)
+var s728H = s(&i728H, nil, nil, kb, &e728H)
+var sYrd0 = s(&iYrd0, &mYrd0, nil, kT, &eYrd0)
+var sHWuY = f("sirenNumber", &iCqip, nil, nil, ks, &eHWuY)
+var sd72c = f("eInvoiceRoutingCode", &pString, nil, nil, ks, &ed72c)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var s57e9 = s(&i57e9, &m57e9, nil, kT, &e57e9)
+var sVwPd = f("personType", &i80eA, &m80eA, nil, ke, &eVwPd)
+var sL6ph = s(&iL6ph, &mL6ph, nil, kT, &eL6ph)
+var sDXKM = f("economicIdentificationNumber", &iRjfK, nil, nil, ks, &eDXKM)
+var sm7NR = f("steuernummer", &iIjFt, nil, nil, ks, &em7NR)
+var sgu9U = s(&igu9U, &mgu9U, nil, kT, &egu9U)
+var sHFBj = f("contractingAuthorityCode", &iyCd5, nil, nil, ks, &eHFBj)
+var sF5l2 = s(&iF5l2, &mF5l2, nil, ke, &eF5l2)
+var s6huc = f("OptIn", &pUnit, nil, nil, kT, &e6huc)
+var siQba = f("OptOut", &pUnit, nil, nil, kT, &eiQba)
+var sXqJd = s(&iXqJd, &mXqJd, nil, kT, &eXqJd)
+var se9OF = f("pan", &inbkE, nil, nil, ks, &ee9OF)
+var skVlV = s(&ikVlV, nil, nil, ks, &ekVlV)
+var shqlL = s(&ihqlL, &mhqlL, nil, kT, &ehqlL)
+var sPEMe = f("taxRegistrationNumberType", &iRS4e, &mRS4e, nil, ke, &ePEMe)
+var sgOqw = f("ppnExceptionDesignationCode", &ihKFy, nil, nil, ks, &egOqw)
+var sZeom = f("decisionNumber", &iuo82, nil, nil, ks, &eZeom)
+var sRS4e = s(&iRS4e, &mRS4e, nil, ke, &eRS4e)
+var sF0To = f("NIK", &pUnit, nil, nil, kT, &eF0To)
+var sVoCZ = f("PASSPORT_NUMBER", &pUnit, nil, nil, kT, &eVoCZ)
+var sL9f8 = f("NPWP", &pUnit, nil, nil, kT, &eL9f8)
+var s1Oo4 = f("NITKU", &pUnit, nil, nil, kT, &e1Oo4)
+var s1uki = s(&i1uki, &m1uki, nil, ke, &e1uki)
+var sr1sL = f("CIRCULATING_ORG", &pUnit, nil, nil, kT, &er1sL)
+var skefv = f("PROFESSIONAL_ORG", &pUnit, nil, nil, kT, &ekefv)
+var svqii = f("BANKS", &pUnit, nil, nil, kT, &evqii)
+var smDF9 = f("INSURANCE", &pUnit, nil, nil, kT, &emDF9)
+var sd4PJ = f("PENSION_AND_BENEFIT_FUNDS", &pUnit, nil, nil, kT, &ed4PJ)
+var s2IAy = f("DEVELOPMENT_AGENCIES", &pUnit, nil, nil, kT, &e2IAy)
+var sI6SI = s(&iI6SI, nil, nil, ks, &eI6SI)
+var sw1MU = s(&iw1MU, &mw1MU, &t23, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, &t18, ks, &eFXmQ)
+var s40Qc = f("errorCode", &iw8IN, nil, nil, ks, &e40Qc)
+var sCm96 = s(&iCm96, &mCm96, nil, kT, &eCm96)
+var sop6e = f("dealerType", &imdzs, &mmdzs, nil, ke, &eop6e)
+var sihK9 = f("customerType", &iK0pM, &mK0pM, nil, ke, &eihK9)
+var sK0pM = s(&iK0pM, &mK0pM, nil, ke, &eK0pM)
+var s2Kit = f("BUSINESS", &pUnit, nil, nil, kT, &e2Kit)
+var syDfC = f("INDIVIDUAL", &pUnit, nil, nil, kT, &eyDfC)
+var smdzs = s(&imdzs, &mmdzs, nil, ke, &emdzs)
+var s0aNW = f("AUTHORIZED", &pUnit, nil, nil, kT, &e0aNW)
+var sya4T = f("NON_AUTHORIZED", &pUnit, nil, nil, kT, &eya4T)
+var saJzI = s(&iaJzI, &maJzI, nil, kT, &eaJzI)
+var s8590 = f("sdiAccountId", &izUxq, nil, nil, ks, &e8590)
+var sj3jD = f("cigNumber", &irrTa, nil, nil, ks, &ej3jD)
+var s9pig = f("cupNumber", &iT5IS, nil, nil, ks, &e9pig)
+var sbrys = f("taxCode", &ihXqe, nil, nil, ks, &ebrys)
+var sxReJ = f("customerType", &iwZZA, &mwZZA, nil, ke, &exReJ)
+var sPK1s = s(&iPK1s, nil, nil, ks, &ePK1s)
+var s4pTg = s(&i4pTg, &m4pTg, nil, kT, &e4pTg)
+var sKd3O = f("stateOrRegion", &i6SLx, nil, nil, ks, &eKd3O)
+var sFzaf = f("countryCode", &iMJqC, nil, nil, ks, &eFzaf)
+var sR702 = s(&iR702, &mR702, nil, kT, &eR702)
+var spuqf = f("personType", &i80eA, &m80eA, nil, ke, &epuqf)
+var slK1T = s(&ilK1T, nil, nil, ks, &elK1T)
+var srTU6 = s(&irTU6, nil, nil, ks, &erTU6)
+var sQOmE = s(&iQOmE, nil, nil, ks, &eQOmE)
+var sVGSR = s(&iVGSR, nil, nil, ks, &eVGSR)
+var sot78 = s(&iot78, &mot78, nil, kT, &eot78)
+var sEDtm = f("serviceTaxCodes", &inLbs, &mnLbs, nil, kL, &eEDtm)
+var sYnTh = f("taxInformationNumber", &iQbYb, nil, nil, ks, &eYnTh)
+var sUu15 = f("businessRegistrationNumber", &i2GYa, nil, nil, ks, &eUu15)
+var svOd0 = s(&ivOd0, &mvOd0, nil, ke, &evOd0)
+var sZ5ao = f("CONSULTANCY", &pUnit, nil, nil, kT, &eZ5ao)
+var sgKbC = f("DIGITAL_SVC_ELECTRONIC_MEDIUM", &pUnit, nil, nil, kT, &egKbC)
+var sGKEo = f("IT_SERVICES", &pUnit, nil, nil, kT, &eGKEo)
+var sjAfi = f("TRAINING_OR_COACHING", &pUnit, nil, nil, kT, &ejAfi)
+var snLbs = s(&inLbs, &mnLbs, nil, kL, &enLbs)
+var sZfK7 = f("member", &ivOd0, &mvOd0, nil, ke, &eZfK7)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sYA4J = s(&iYA4J, &mYA4J, nil, kT, &eYA4J)
+var s96bA = f("taxRegime", &i4E8w, nil, nil, ks, &e96bA)
+var s55nT = f("taxRegimeFullName", &ibCa9, nil, nil, ks, &e55nT)
+var s3bK6 = f("cfdiUsageCode", &iIjn5, nil, nil, ks, &e3bK6)
+var sIjn5 = s(&iIjn5, nil, nil, ks, &eIjn5)
+var s4E8w = s(&i4E8w, nil, nil, ks, &e4E8w)
+var sbCa9 = s(&ibCa9, nil, nil, ks, &ebCa9)
+var su02f = s(&iu02f, &mu02f, nil, kT, &eu02f)
+var sIFYJ = f("businessNumber", &iBEuR, nil, nil, ks, &eIFYJ)
+var szyPY = s(&izyPY, &mzyPY, nil, kT, &ezyPY)
+var s2GR6 = f("peppolId", &iTaWl, nil, nil, ks, &e2GR6)
+var sTaWl = s(&iTaWl, nil, nil, ks, &eTaWl)
+var ssVda = s(&isVda, &msVda, nil, kT, &esVda)
+var siyuP = f("taxRegistrationNumberType", &idrzT, &mdrzT, nil, ke, &eiyuP)
+var sMCzP = f("peppolId", &iKh25, nil, nil, ks, &eMCzP)
+var sKh25 = s(&iKh25, nil, nil, ks, &eKh25)
+var sdrzT = s(&idrzT, &mdrzT, nil, ke, &edrzT)
+var sNFjK = f("TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eNFjK)
+var stUi9 = f("LOCAL_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &etUi9)
+var sHaBP = s(&iHaBP, nil, nil, ks, &eHaBP)
+var snbkE = s(&inbkE, nil, nil, ks, &enbkE)
+var sehkE = s(&iehkE, nil, nil, ks, &eehkE)
+var sxprF = s(&ixprF, nil, nil, ks, &exprF)
+var s80eA = s(&i80eA, &m80eA, nil, ke, &e80eA)
+var sTM4C = f("LEGAL_PERSON", &pUnit, nil, nil, kT, &eTM4C)
+var sWASE = f("PHYSICAL_PERSON", &pUnit, nil, nil, kT, &eWASE)
+var sP2bT = f("BUSINESS", &pUnit, nil, nil, kT, &eP2bT)
+var sdPzQ = s(&idPzQ, &mdPzQ, nil, kT, &edPzQ)
+var svFwk = f("isVatRegistered", &pBoolean, nil, nil, kz, &evFwk)
+var sfTEZ = s(&ifTEZ, &mfTEZ, nil, kT, &efTEZ)
+var sZzxf = f("individualRegistrationNumber", &ikVlV, nil, nil, ks, &eZzxf)
+var sB1YX = f("isGroupVatEnabled", &pBoolean, nil, nil, kz, &eB1YX)
+var s2DNq = f("taxRegistrationNumberType", &id5Wj, &md5Wj, nil, ke, &e2DNq)
+var sd5Wj = s(&id5Wj, &md5Wj, nil, ke, &ed5Wj)
+var s9oBZ = f("EU_TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &e9oBZ)
+var sWmZI = f("LOCAL_TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eWmZI)
+var sSUxk = f("LOCAL_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eSUxk)
+var sdzxD = s(&idzxD, nil, nil, ks, &edzxD)
+var shKFy = s(&ihKFy, nil, nil, ks, &ehKFy)
+var sp3uH = s(&ip3uH, nil, nil, ks, &ep3uH)
+var sZfr9 = s(&iZfr9, &mZfr9, nil, ke, &eZfr9)
+var sI1M1 = f("INTRA_EU", &pUnit, nil, nil, kT, &eI1M1)
+var sFxLY = f("LOCAL", &pUnit, nil, nil, kT, &eFxLY)
+var slgGN = s(&ilgGN, nil, nil, ks, &elgGN)
+var svunP = s(&ivunP, &mvunP, &t24, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, &t18, ks, &ezfzD)
+var sVp3V = f("errorCode", &iw8IN, nil, nil, ks, &eVp3V)
+var saeyY = s(&iaeyY, &maeyY, nil, kT, &eaeyY)
+var saL9D = f("taxRegistrationNumberType", &itStE, &mtStE, nil, ke, &eaL9D)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var sAKL2 = s(&iAKL2, &mAKL2, nil, kT, &eAKL2)
+var s4Nd5 = f("taxRegistrationNumberType", &iO4H4, &mO4H4, nil, ke, &e4Nd5)
+var sO4H4 = s(&iO4H4, &mO4H4, nil, ke, &eO4H4)
+var sDRtF = f("TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eDRtF)
+var sMzP2 = f("TAX_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &eMzP2)
+var sZyfv = f("COMMERCIAL_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eZyfv)
+var szUxq = s(&izUxq, nil, nil, ks, &ezUxq)
+var sf0N0 = s(&if0N0, nil, nil, ks, &ef0N0)
+var spJSo = s(&ipJSo, &mpJSo, nil, ke, &epJSo)
+var sAf1h = f("BUSINESS", &pUnit, nil, nil, kT, &eAf1h)
+var snT6l = f("INDIVIDUAL", &pUnit, nil, nil, kT, &enT6l)
+var s18T9 = f("PUBLIC_INSTITUTIONS", &pUnit, nil, nil, kT, &e18T9)
+var swO0D = s(&iwO0D, nil, nil, ks, &ewO0D)
+var sCqip = s(&iCqip, nil, nil, ks, &eCqip)
+var sfYRR = s(&ifYRR, &mfYRR, nil, kT, &efYRR)
+var sfNf4 = f("bucket", &ioY9E, nil, nil, ks, &efNf4)
+var sykMD = f("key", &iy6pM, nil, nil, ks, &eykMD)
+var slhYg = s(&ilhYg, &mlhYg, nil, kT, &elhYg)
+var s9wjg = f("businessRepresentativeName", &ib4cH, nil, nil, ks, &e9wjg)
+var sdPXu = f("lineOfBusiness", &iVGSR, nil, nil, ks, &edPXu)
+var sfN9g = f("itemOfBusiness", &iPK1s, nil, nil, ks, &efN9g)
+var sejlu = s(&iejlu, &mejlu, nil, kT, &eejlu)
+var sRq8o = f("registrationType", &iZfr9, &mZfr9, nil, ke, &eRq8o)
+var s6SLx = s(&i6SLx, nil, nil, ks, &e6SLx)
+var sWNaZ = s(&iWNaZ, nil, nil, ks, &eWNaZ)
+var s2i90 = s(&i2i90, nil, nil, ks, &e2i90)
+var sIjFt = s(&iIjFt, nil, nil, ks, &eIjFt)
+var snQFP = s(&inQFP, &mnQFP, &t19, kT, &enQFP)
+var sCIkU = f("registrationId", &ip3uH, nil, nil, ks, &eCIkU)
+var sij36 = f("registrationType", &i3jhZ, &m3jhZ, nil, ke, &eij36)
+var sus5j = f("legalName", &irTU6, nil, nil, ks, &eus5j)
+var sqml8 = f("address", &ighYo, &mghYo, nil, kT, &eqml8)
+var ssq2F = f("authorityId", &iLQh6, nil, nil, ks, &esq2F)
+var sF4YH = f("status", &iEYvu, &mEYvu, nil, ke, &eF4YH)
+var s9wNa = s(&i9wNa, &m9wNa, &t19, kT, &e9wNa)
+var seUQa = f("registrationId", &ip3uH, nil, nil, ks, &eeUQa)
+var sDry5 = f("registrationType", &i3jhZ, &m3jhZ, nil, ke, &eDry5)
+var ssppm = f("legalName", &irTU6, nil, nil, ks, &esppm)
+var sMAml = f("address", &ighYo, &mghYo, nil, kT, &eMAml)
+var s06Lp = s(&i06Lp, &m06Lp, nil, kL, &e06Lp)
+var sGwev = f("member", &inQFP, &mnQFP, &t18, kT, &eGwev)
+var s3jhZ = s(&i3jhZ, &m3jhZ, nil, ke, &e3jhZ)
+var sRYWm = f("VAT", &pUnit, nil, nil, kT, &eRYWm)
+var shXqe = s(&ihXqe, nil, nil, ks, &ehXqe)
+var s7NJa = s(&i7NJa, nil, nil, ks, &e7NJa)
+var sXV1Q = s(&iXV1Q, &mXV1Q, nil, kT, &eXV1Q)
+var sENCL = f("taxDocumentAccessToken", &i7NJa, nil, nil, ks, &eENCL)
+var sKfFv = f("taxDocumentName", &ikrBM, nil, nil, ks, &eKfFv)
+var snP0h = s(&inP0h, &mnP0h, nil, kL, &enP0h)
+var srXpF = f("member", &iXV1Q, &mXV1Q, nil, kT, &erXpF)
+var skrBM = s(&ikrBM, nil, nil, ks, &ekrBM)
+var sWuno = s(&iWuno, &mWuno, nil, kT, &eWuno)
+var s37eI = f("authority", &im0cC, &mm0cC, nil, kT, &e37eI)
+var skxWd = f("taxExemptionType", &iokvF, &mokvF, nil, kT, &ekxWd)
+var s4lIu = f("effectiveDate", &pTimestamp, nil, nil, kt, &e4lIu)
+var scgfw = f("expirationDate", &pTimestamp, nil, nil, kt, &ecgfw)
+var sjhL4 = f("systemEffectiveDate", &pTimestamp, nil, nil, kt, &ejhL4)
+var sVEqT = f("status", &iBPnE, &mBPnE, nil, ke, &eVEqT)
+var sbAwd = s(&ibAwd, &mbAwd, nil, kT, &ebAwd)
+var sqTg9 = f("taxExemptions", &i8THq, &m8THq, nil, kL, &eqTg9)
+var snMDT = f("heritageObtainedDetails", &pBoolean, nil, nil, kz, &enMDT)
+var stwDv = f("heritageObtainedParentEntity", &iLQh6, nil, nil, ks, &etwDv)
+var svpgD = f("heritageObtainedReason", &iLQh6, nil, nil, ks, &evpgD)
+var skVJk = s(&ikVJk, &mkVJk, nil, kM, &ekVJk)
+var s4sfS = f("key", &iB6R6, nil, nil, ks, &e4sfS)
+var seOtV = f("value", &ibAwd, &mbAwd, nil, kT, &eeOtV)
+var s8THq = s(&i8THq, &m8THq, nil, kL, &e8THq)
+var s7059 = f("member", &iWuno, &mWuno, nil, kT, &e7059)
+var sokvF = s(&iokvF, &mokvF, nil, kT, &eokvF)
+var shbLE = f("displayName", &iKtJd, nil, nil, ks, &ehbLE)
+var sMmVP = f("description", &iLQh6, nil, nil, ks, &eMmVP)
+var s61v4 = f("applicableJurisdictions", &ifmvT, &mfmvT, nil, kL, &e61v4)
+var sSKGn = s(&iSKGn, &mSKGn, nil, kL, &eSKGn)
+var sRD6l = f("member", &iokvF, &mokvF, nil, kT, &eRD6l)
+var sQbYb = s(&iQbYb, nil, nil, ks, &eQbYb)
+var sEDRm = s(&iEDRm, &mEDRm, nil, kT, &eEDRm)
+var sqGFE = f("parentEntityId", &iB6R6, nil, nil, ks, &eqGFE)
+var sBPof = f("inheritanceObtainedReason", &iI6SI, nil, nil, ks, &eBPof)
+var sPQk8 = s(&iPQk8, nil, nil, ks, &ePQk8)
+var sCoXT = s(&iCoXT, &mCoXT, &t19, kT, &eCoXT)
+var sbuCi = f("registrationId", &ip3uH, nil, nil, ks, &ebuCi)
+var sc38C = f("registrationType", &iIjo5, &mIjo5, nil, ke, &ec38C)
+var s7WhZ = f("legalName", &irTU6, nil, nil, ks, &e7WhZ)
+var s47GC = f("status", &iEYvu, &mEYvu, nil, ke, &e47GC)
+var sDodi = f("sector", &ipJSo, &mpJSo, nil, ke, &eDodi)
+var sLOUD = f("taxDocumentMetadatas", &inP0h, &mnP0h, nil, kL, &eLOUD)
+var sOY3g = f("certifiedEmailId", &iFk0s, nil, nil, ks, &eOY3g)
+var sNLOa = f("additionalTaxInformation", &iRXlC, &mRXlC, nil, kT, &eNLOa)
+var sqgUI = f("statusReason", &iJszl, &mJszl, nil, kT, &eqgUI)
+var saixD = f("legalAddress", &ighYo, &mghYo, nil, kT, &eaixD)
+var sEQNR = s(&iEQNR, &mEQNR, nil, kT, &eEQNR)
+var sZtXS = f("fileName", &ikrBM, nil, nil, ks, &eZtXS)
+var s77eq = f("fileContent", &i728H, nil, nil, kb, &e77eq)
+var sqLkh = s(&iqLkh, &mqLkh, nil, kT, &eqLkh)
+var s32sG = f("s3Location", &ifYRR, &mfYRR, nil, kT, &e32sG)
+var ssnw2 = f("file", &iEQNR, &mEQNR, nil, kT, &esnw2)
+var sYVV9 = s(&iYVV9, &mYVV9, nil, kL, &eYVV9)
+var svzHI = f("member", &iqLkh, &mqLkh, nil, kT, &evzHI)
+var szVky = s(&izVky, &mzVky, &t19, kT, &ezVky)
+var sI8h1 = f("registrationId", &ip3uH, nil, nil, ks, &eI8h1)
+var s7DT3 = f("registrationType", &iIjo5, &mIjo5, nil, ke, &e7DT3)
+var sepp6 = f("legalName", &irTU6, nil, nil, ks, &eepp6)
+var sabpy = f("legalAddress", &ighYo, &mghYo, nil, kT, &eabpy)
+var s4I8E = f("sector", &ipJSo, &mpJSo, nil, ke, &e4I8E)
+var scoCv = f("additionalTaxInformation", &ilbAY, &mlbAY, nil, kT, &ecoCv)
+var sjz10 = f("verificationDetails", &ivaNT, &mvaNT, nil, kT, &ejz10)
+var sCUGs = f("certifiedEmailId", &iFk0s, nil, nil, ks, &eCUGs)
+var stStE = s(&itStE, &mtStE, nil, ke, &etStE)
+var sjTBW = f("TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &ejTBW)
+var sNMcO = f("LOCAL_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eNMcO)
+var sEYvu = s(&iEYvu, &mEYvu, nil, ke, &eEYvu)
+var sHwKj = f("VERIFIED", &pUnit, nil, nil, kT, &eHwKj)
+var sbv0X = f("PENDING", &pUnit, nil, nil, kT, &ebv0X)
+var suJz4 = f("DELETED", &pUnit, nil, nil, kT, &euJz4)
+var sUqjZ = f("REJECTED", &pUnit, nil, nil, kT, &eUqjZ)
+var sJszl = s(&iJszl, &mJszl, nil, kT, &eJszl)
+var sMrcu = f("code", &iWNaZ, nil, nil, ks, &eMrcu)
+var s3FPg = f("message", &i2i90, nil, nil, ks, &e3FPg)
+var sIjo5 = s(&iIjo5, &mIjo5, nil, ke, &eIjo5)
+var sOTQ6 = f("VAT", &pUnit, nil, nil, kT, &eOTQ6)
+var sp4gD = f("GST", &pUnit, nil, nil, kT, &ep4gD)
+var sm2hn = f("CPF", &pUnit, nil, nil, kT, &em2hn)
+var sQT7s = f("CNPJ", &pUnit, nil, nil, kT, &eQT7s)
+var shNeu = f("SST", &pUnit, nil, nil, kT, &ehNeu)
+var sikpL = f("TIN", &pUnit, nil, nil, kT, &eikpL)
+var sKs2u = f("NRIC", &pUnit, nil, nil, kT, &eKs2u)
+var s1Vks = f("PAN", &pUnit, nil, nil, kT, &e1Vks)
+var srFfE = f("NIP", &pUnit, nil, nil, kT, &erFfE)
+var sLzPV = f("CUIT", &pUnit, nil, nil, kT, &eLzPV)
+var shXzO = f("CDI", &pUnit, nil, nil, kT, &ehXzO)
+var s5bMh = f("RUT", &pUnit, nil, nil, kT, &e5bMh)
+var sLReg = f("NIE", &pUnit, nil, nil, kT, &eLReg)
+var sFW1M = f("CI", &pUnit, nil, nil, kT, &eFW1M)
+var sYVXZ = s(&iYVXZ, &mYVXZ, &t19, kT, &eYVXZ)
+var sl2bk = f("registrationId", &ip3uH, nil, nil, ks, &el2bk)
+var s5OOV = f("registrationType", &iIjo5, &mIjo5, nil, ke, &e5OOV)
+var sTvow = f("legalName", &irTU6, nil, nil, ks, &eTvow)
+var s5bPw = f("status", &iEYvu, &mEYvu, nil, ke, &e5bPw)
+var syyGl = f("sector", &ipJSo, &mpJSo, nil, ke, &eyyGl)
+var sqhpf = f("taxDocumentMetadatas", &inP0h, &mnP0h, nil, kL, &eqhpf)
+var slrie = f("certifiedEmailId", &iFk0s, nil, nil, ks, &elrie)
+var sssTs = f("additionalTaxInformation", &iRXlC, &mRXlC, nil, kT, &essTs)
+var sZxWq = f("statusReason", &iJszl, &mJszl, nil, kT, &eZxWq)
+var s5xrT = f("jurisdiction", &i4pTg, &m4pTg, nil, kT, &e5xrT)
+var sACvn = s(&iACvn, &mACvn, nil, kT, &eACvn)
+var sMKe0 = f("taxOffice", &iPQk8, nil, nil, ks, &eMKe0)
+var sX7VV = f("kepEmailId", &ilK1T, nil, nil, ks, &eX7VV)
+var s5aOU = f("secondaryTaxId", &if0N0, nil, nil, ks, &e5aOU)
+var s0Q3n = f("industries", &i1uki, &m1uki, nil, ke, &e0Q3n)
+var skU1F = s(&ikU1F, nil, nil, ks, &ekU1F)
+var sD2I5 = s(&iD2I5, nil, nil, ks, &eD2I5)
+var sXUq9 = s(&iXUq9, &mXUq9, nil, ke, &eXUq9)
+var sjRqa = f("VAT_TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &ejRqa)
+var sRkT0 = f("LOCAL_TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &eRkT0)
+var snNhV = s(&inNhV, nil, nil, ks, &enNhV)
+var sIgP1 = s(&iIgP1, &mIgP1, nil, kT, &eIgP1)
+var s8t8g = f("ukraineTrnType", &iX8Lv, &mX8Lv, nil, ke, &e8t8g)
+var sX8Lv = s(&iX8Lv, &mX8Lv, nil, ke, &eX8Lv)
+var sQVwz = f("BUSINESS", &pUnit, nil, nil, kT, &eQVwz)
+var sppFd = f("INDIVIDUAL", &pUnit, nil, nil, kT, &eppFd)
+var slEoi = s(&ilEoi, nil, nil, ks, &elEoi)
+var s1qAh = s(&i1qAh, &m1qAh, nil, kT, &e1qAh)
+var sy5Og = f("taxRegistrationNumberType", &iXUq9, &mXUq9, nil, ke, &ey5Og)
+var sw56I = f("peppolId", &iD2I5, nil, nil, ks, &ew56I)
+var scHkt = f("tradeLicenseNumber", &inNhV, nil, nil, ks, &ecHkt)
+var sMSem = f("emiratesId", &ikU1F, nil, nil, ks, &eMSem)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sOPOD = s(&iOPOD, &mOPOD, nil, kT, &eOPOD)
+var sYSpe = f("taxRegistrationNumberType", &iMC7a, &mMC7a, nil, ke, &eYSpe)
+var sS7Cj = f("vatRegistrationNumber", &idw0u, nil, nil, ks, &eS7Cj)
+var sMC7a = s(&iMC7a, &mMC7a, nil, ke, &eMC7a)
+var sC94e = f("BUSINESS", &pUnit, nil, nil, kT, &eC94e)
+var sE0tB = f("INDIVIDUAL", &pUnit, nil, nil, kT, &eE0tB)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, &t18, ks, &eCVAt)
+var sSqsV = f("errorCode", &iSEsy, &mSEsy, nil, ke, &eSqsV)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var sSEsy = s(&iSEsy, &mSEsy, nil, ke, &eSEsy)
+var s7onJ = f("MALFORMED_TOKEN", &pUnit, nil, nil, kT, &e7onJ)
+var s8UJ2 = f("EXPIRED_TOKEN", &pUnit, nil, nil, kT, &e8UJ2)
+var sGMNy = f("INVALID_TOKEN", &pUnit, nil, nil, kT, &eGMNy)
+var s1LzZ = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &e1LzZ)
+var sX0dQ = f("MISSING_INPUT", &pUnit, nil, nil, kT, &eX0dQ)
+var sGH3O = f("NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN", &pUnit, nil, nil, kT, &eGH3O)
+var s6oYF = f("GST_EXISTENCE_BLOCK_SET_PAN", &pUnit, nil, nil, kT, &e6oYF)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &isd5f, nil, nil, ks, &eAgyP)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sdw0u = s(&idw0u, nil, nil, ks, &edw0u)
+var svaNT = s(&ivaNT, &mvaNT, nil, kT, &evaNT)
+var sS4X2 = f("dateOfBirth", &i7gbf, nil, nil, ks, &eS4X2)
+var s1al6 = f("taxRegistrationDocuments", &iYVV9, &mYVV9, nil, kL, &e1al6)
+var sXkJg = s(&iXkJg, &mXkJg, nil, kT, &eXkJg)
+var sAroT = f("enterpriseIdentificationNumber", &i5Iq8, nil, nil, ks, &eAroT)
+var sLaKb = f("electronicTransactionCodeNumber", &ip9K9, nil, nil, ks, &eLaKb)
+var spQY2 = f("paymentVoucherNumber", &iehkE, nil, nil, ks, &epQY2)
+var s25LG = f("paymentVoucherNumberDate", &i5dUo, nil, nil, ks, &e25LG)
+var s9Ozw = f("vatCreditMethod", &pBoolean, nil, nil, kz, &e9Ozw)
+var sA1Rq = s(&iA1Rq, &mA1Rq, nil, kT, &eA1Rq)
+var sfEEj = f("accountIds", &imXjj, &mmXjj, nil, kL, &efEEj)
+var shm4o = s(&ihm4o, &mhm4o, nil, kT, &ehm4o)
+var salKr = f("errors", &iDcAJ, &mDcAJ, nil, kL, &ealKr)
+var sKbpI = s(&iKbpI, &mKbpI, nil, kT, &eKbpI)
+var s2q0Z = f("accountIds", &imXjj, &mmXjj, nil, kL, &e2q0Z)
+var sq9nJ = s(&iq9nJ, &mq9nJ, nil, kT, &eq9nJ)
+var siRVP = f("taxExemptionDetailsMap", &ikVJk, &mkVJk, nil, kM, &eiRVP)
+var sQyxm = f("failedAccounts", &imXjj, &mmXjj, nil, kL, &eQyxm)
+var svy34 = s(&ivy34, &mvy34, nil, kT, &evy34)
+var sidpJ = f("accountIds", &imXjj, &mmXjj, nil, kL, &eidpJ)
+var srZpD = f("taxRegistrationEntry", &izVky, &mzVky, &t18, kT, &erZpD)
+var sSfGh = s(&iSfGh, &mSfGh, nil, kT, &eSfGh)
+var s9sEL = f("status", &iEYvu, &mEYvu, nil, ke, &e9sEL)
+var sWzR9 = f("errors", &iS9Za, &mS9Za, nil, kL, &eWzR9)
+var s418W = s(&i418W, &m418W, nil, kT, &e418W)
+var suWST = f("authorityId", &iLQh6, nil, nil, ks, &euWST)
+var sZeKb = s(&iZeKb, nil, nil, kT, &eZeKb)
+var sjLK0 = s(&ijLK0, &mjLK0, nil, kT, &ejLK0)
+var sbJ99 = f("accountId", &iB6R6, nil, nil, ks, &ebJ99)
+var st1ON = s(&it1ON, nil, nil, kT, &et1ON)
+var s7YwW = s(&i7YwW, nil, nil, kT, &e7YwW)
+var sTw6a = s(&iTw6a, &mTw6a, nil, kT, &eTw6a)
+var sOrRY = f("taxExemptionTypes", &iSKGn, &mSKGn, nil, kL, &eOrRY)
+var sli2A = s(&ili2A, nil, nil, kT, &eli2A)
+var sP8dp = s(&iP8dp, &mP8dp, nil, kT, &eP8dp)
+var sWw9y = f("heritageStatus", &iF5l2, &mF5l2, nil, ke, &eWw9y)
+var srAY0 = s(&irAY0, &mrAY0, nil, kT, &erAY0)
+var shN3Z = f("destinationS3Location", &iR99Y, &mR99Y, nil, kT, &ehN3Z)
+var s3HFZ = f("taxDocumentMetadata", &iXV1Q, &mXV1Q, nil, kT, &e3HFZ)
+var sdH6I = s(&idH6I, &mdH6I, nil, kT, &edH6I)
+var sqG8w = f("destinationFilePath", &iK99i, nil, nil, ks, &eqG8w)
+var sPykC = f("presignedS3Url", &i0vDA, nil, nil, ks, &ePykC)
+var spZv8 = s(&ipZv8, &mpZv8, nil, kT, &epZv8)
+var sLn2N = f("accountId", &iB6R6, nil, nil, ks, &eLn2N)
+var sKVsV = s(&iKVsV, &mKVsV, nil, kT, &eKVsV)
+var sVcDG = f("taxRegistration", &iCoXT, &mCoXT, &t18, kT, &eVcDG)
+var s7F2r = s(&i7F2r, &m7F2r, nil, kT, &e7F2r)
+var snAFB = f("maxResults", &iXYwW, nil, nil, ki, &enAFB)
+var schiV = f("nextToken", &iHaBP, nil, nil, ks, &echiV)
+var sASeG = s(&iASeG, &mASeG, nil, kT, &eASeG)
+var s3P84 = f("taxRegistrations", &i06Lp, &m06Lp, nil, kL, &e3P84)
+var s2R0t = f("nextToken", &iHaBP, nil, nil, ks, &e2R0t)
+var svoR3 = s(&ivoR3, &mvoR3, nil, kT, &evoR3)
+var sNIK9 = f("maxResults", &iXYwW, nil, nil, ki, &eNIK9)
+var sDoAn = f("nextToken", &iHaBP, nil, nil, ks, &eDoAn)
+var s4tK6 = s(&i4tK6, &m4tK6, nil, kT, &e4tK6)
+var smgV1 = f("nextToken", &iHaBP, nil, nil, ks, &emgV1)
+var sISs0 = f("taxExemptionDetailsMap", &ikVJk, &mkVJk, nil, kM, &eISs0)
+var sH4mq = s(&iH4mq, &mH4mq, nil, kT, &eH4mq)
+var s2hfH = f("maxResults", &iXYwW, nil, nil, ki, &e2hfH)
+var sTFYt = f("nextToken", &iHaBP, nil, nil, ks, &eTFYt)
+var s6PjR = s(&i6PjR, &m6PjR, nil, kT, &e6PjR)
+var sfz17 = f("accountDetails", &iuVQC, &muVQC, nil, kL, &efz17)
+var sTNgY = f("nextToken", &iHaBP, nil, nil, ks, &eTNgY)
+var s98Ph = s(&i98Ph, &m98Ph, nil, kT, &e98Ph)
+var sHfgF = f("taxRegistrationEntry", &i9wNa, &m9wNa, &t18, kT, &eHfgF)
+var s2fZ1 = s(&i2fZ1, &m2fZ1, nil, kT, &e2fZ1)
+var s5jWj = f("authorityId", &iLQh6, nil, nil, ks, &e5jWj)
+var sD5Xf = f("status", &iEYvu, &mEYvu, nil, ke, &eD5Xf)
+var s9xHW = s(&i9xHW, &m9xHW, nil, kT, &e9xHW)
+var seihc = f("accountIds", &imXjj, &mmXjj, nil, kL, &eeihc)
+var sMxKV = f("authority", &im0cC, &mm0cC, nil, kT, &eMxKV)
+var sjKF9 = f("exemptionType", &iLQh6, nil, nil, ks, &ejKF9)
+var sx9Le = f("exemptionCertificate", &iDYob, &mDYob, nil, kT, &ex9Le)
+var sDCN0 = s(&iDCN0, &mDCN0, nil, kT, &eDCN0)
+var sKeYw = f("caseId", &iLQh6, nil, nil, ks, &eKeYw)
+var sHNKQ = s(&iHNKQ, &mHNKQ, nil, kT, &eHNKQ)
+var suAPw = f("heritageStatus", &iF5l2, &mF5l2, nil, ke, &euAPw)
+var sKJuC = s(&iKJuC, nil, nil, kT, &eKJuC)
+var s5wZd = s(&i5wZd, &m5wZd, nil, kT, &e5wZd)
+var sr4vB = f("accountId", &iB6R6, nil, nil, ks, &er4vB)
+var s3hK1 = f("taxRegistrationEntry", &izVky, &mzVky, &t18, kT, &e3hK1)
+var sVlcs = s(&iVlcs, &mVlcs, nil, kT, &eVlcs)
+var szzxs = f("status", &iEYvu, &mEYvu, nil, ke, &ezzxs)
+
+var BatchDeleteTaxRegistration = &s8bx9
+
+var BatchGetTaxExemptions = &s4diu
+
+var BatchPutTaxRegistration = &sDfps
+
+var DeleteSupplementalTaxRegistration = &s0ojB
+
+var DeleteTaxRegistration = &szi3U
+
+var GetTaxExemptionTypes = &s7zwH
+
+var GetTaxInheritance = &sClVg
+
+var GetTaxRegistration = &saPNw
+
+var GetTaxRegistrationDocument = &sK5rm
+
+var ListSupplementalTaxRegistrations = &sK0h4
+
+var ListTaxExemptions = &se8jk
+
+var ListTaxRegistrations = &s6qaX
+
+var PutSupplementalTaxRegistration = &sxfPa
+
+var PutTaxExemption = &skUEm
+
+var PutTaxInheritance = &shu11
+
+var PutTaxRegistration = &sDIFe
+
+var _TaxSettings = &s7xXl
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountDetails = &sn46r
+var AccountDetails_accountId = &s3jLa
+var AccountDetails_taxRegistration = &s4t62
+var AccountDetails_taxInheritanceDetails = &sZ3Cn
+var AccountDetails_accountMetaData = &schLt
+
+var _AccountDetailsList = &suVQC
+var _AccountDetailsList_member = &s4BPd
+
+var _AccountId = &sB6R6
+
+var _AccountIds = &smXjj
+var _AccountIds_member = &sZbOX
+
+var AccountMetaData = &sa8G0
+var AccountMetaData_accountName = &saDNU
+var AccountMetaData_seller = &sqDi7
+var AccountMetaData_address = &sJplQ
+var AccountMetaData_addressType = &swbpe
+var AccountMetaData_addressRoleMap = &sIghV
+
+var _AccountName = &sjeT1
+
+var AdditionalInfoRequest = &slbAY
+var AdditionalInfoRequest_malaysiaAdditionalInfo = &sBLrD
+var AdditionalInfoRequest_israelAdditionalInfo = &s0Un0
+var AdditionalInfoRequest_estoniaAdditionalInfo = &sqXSW
+var AdditionalInfoRequest_canadaAdditionalInfo = &sCOEh
+var AdditionalInfoRequest_spainAdditionalInfo = &sntED
+var AdditionalInfoRequest_kenyaAdditionalInfo = &sWotU
+var AdditionalInfoRequest_southKoreaAdditionalInfo = &sTSHb
+var AdditionalInfoRequest_turkeyAdditionalInfo = &sEVJK
+var AdditionalInfoRequest_georgiaAdditionalInfo = &sD4Xl
+var AdditionalInfoRequest_italyAdditionalInfo = &s26Y5
+var AdditionalInfoRequest_romaniaAdditionalInfo = &sNQcy
+var AdditionalInfoRequest_ukraineAdditionalInfo = &s14wi
+var AdditionalInfoRequest_polandAdditionalInfo = &saxeh
+var AdditionalInfoRequest_saudiArabiaAdditionalInfo = &sh2v2
+var AdditionalInfoRequest_indonesiaAdditionalInfo = &sku0F
+var AdditionalInfoRequest_vietnamAdditionalInfo = &spI55
+var AdditionalInfoRequest_egyptAdditionalInfo = &sA95h
+var AdditionalInfoRequest_greeceAdditionalInfo = &sl7L5
+var AdditionalInfoRequest_uzbekistanAdditionalInfo = &srEsE
+var AdditionalInfoRequest_philippinesAdditionalInfo = &sYUfz
+var AdditionalInfoRequest_belgiumAdditionalInfo = &sePGP
+var AdditionalInfoRequest_chileAdditionalInfo = &sYTLT
+var AdditionalInfoRequest_franceAdditionalInfo = &stJ48
+var AdditionalInfoRequest_monacoAdditionalInfo = &sUs2Q
+var AdditionalInfoRequest_germanyAdditionalInfo = &s4GEq
+var AdditionalInfoRequest_mexicoAdditionalInfo = &sRP95
+var AdditionalInfoRequest_unitedArabEmiratesAdditionalInfo = &sDtAX
+var AdditionalInfoRequest_norwayAdditionalInfo = &seoVU
+var AdditionalInfoRequest_newZealandAdditionalInfo = &suJIk
+
+var AdditionalInfoResponse = &sRXlC
+var AdditionalInfoResponse_malaysiaAdditionalInfo = &sWohZ
+var AdditionalInfoResponse_israelAdditionalInfo = &sBmZf
+var AdditionalInfoResponse_estoniaAdditionalInfo = &sIHej
+var AdditionalInfoResponse_canadaAdditionalInfo = &s8SZ7
+var AdditionalInfoResponse_brazilAdditionalInfo = &s2iSd
+var AdditionalInfoResponse_spainAdditionalInfo = &sEfpQ
+var AdditionalInfoResponse_kenyaAdditionalInfo = &sj3SL
+var AdditionalInfoResponse_southKoreaAdditionalInfo = &s5Fvj
+var AdditionalInfoResponse_turkeyAdditionalInfo = &sk5RI
+var AdditionalInfoResponse_georgiaAdditionalInfo = &sIqfc
+var AdditionalInfoResponse_italyAdditionalInfo = &sOo6U
+var AdditionalInfoResponse_romaniaAdditionalInfo = &spGGH
+var AdditionalInfoResponse_ukraineAdditionalInfo = &srooB
+var AdditionalInfoResponse_polandAdditionalInfo = &srjcO
+var AdditionalInfoResponse_saudiArabiaAdditionalInfo = &srMLW
+var AdditionalInfoResponse_indiaAdditionalInfo = &sZe1G
+var AdditionalInfoResponse_indonesiaAdditionalInfo = &scFCW
+var AdditionalInfoResponse_vietnamAdditionalInfo = &sLImf
+var AdditionalInfoResponse_egyptAdditionalInfo = &snK1G
+var AdditionalInfoResponse_greeceAdditionalInfo = &smgVs
+var AdditionalInfoResponse_uzbekistanAdditionalInfo = &sdkgl
+var AdditionalInfoResponse_philippinesAdditionalInfo = &sjWB7
+var AdditionalInfoResponse_belgiumAdditionalInfo = &sG1nW
+var AdditionalInfoResponse_chileAdditionalInfo = &s25aL
+var AdditionalInfoResponse_franceAdditionalInfo = &sRUjx
+var AdditionalInfoResponse_monacoAdditionalInfo = &sN3HA
+var AdditionalInfoResponse_germanyAdditionalInfo = &si8HO
+var AdditionalInfoResponse_mexicoAdditionalInfo = &s0tlO
+var AdditionalInfoResponse_colombiaAdditionalInfo = &sGv9w
+var AdditionalInfoResponse_unitedArabEmiratesAdditionalInfo = &sLT86
+var AdditionalInfoResponse_norwayAdditionalInfo = &sWFLa
+var AdditionalInfoResponse_newZealandAdditionalInfo = &sEVXV
+
+var Address = &sghYo
+var Address_addressLine1 = &saJDa
+var Address_addressLine2 = &sZHzd
+var Address_addressLine3 = &sRdoN
+var Address_districtOrCounty = &s7NSI
+var Address_city = &s9lZB
+var Address_stateOrRegion = &sWQwL
+var Address_postalCode = &sluvN
+var Address_countryCode = &sNlgt
+
+var _AddressLine1 = &sWZK9
+
+var _AddressLine2 = &s9GqX
+
+var _AddressLine3 = &sUMiV
+
+var _AddressRoleMap = &sqTXY
+var _AddressRoleMap_key = &se4JS
+var _AddressRoleMap_value = &sGoCS
+
+var AddressRoleType = &sYpJw
+var AddressRoleType_TAX_ADDRESS = &scN4s
+var AddressRoleType_BILLING_ADDRESS = &s1Caf
+var AddressRoleType_CONTACT_ADDRESS = &suTtj
+
+var AttachmentUploadException = &sd44Y
+var AttachmentUploadException_message = &sPAbO
+
+var _Authorities = &sfmvT
+var _Authorities_member = &s86Yh
+
+var Authority = &sm0cC
+var Authority_country = &syJkK
+var Authority_state = &sFDIZ
+
+var BatchDeleteTaxRegistrationError = &sTO0Y
+var BatchDeleteTaxRegistrationError_accountId = &sBzkq
+var BatchDeleteTaxRegistrationError_message = &s8Gxz
+var BatchDeleteTaxRegistrationError_code = &s1qg8
+
+var _BatchDeleteTaxRegistrationErrors = &sDcAJ
+var _BatchDeleteTaxRegistrationErrors_member = &stdMB
+
+var BatchPutTaxRegistrationError = &sq7PP
+var BatchPutTaxRegistrationError_accountId = &s3pF3
+var BatchPutTaxRegistrationError_message = &sIO21
+var BatchPutTaxRegistrationError_code = &sdsan
+
+var _BatchPutTaxRegistrationErrors = &sS9Za
+var _BatchPutTaxRegistrationErrors_member = &smlwi
+
+var BelgiumAdditionalInfo = &sz0iG
+var BelgiumAdditionalInfo_peppolId = &st6lp
+var BelgiumAdditionalInfo_isMercuriusBoxEnabled = &s5KTK
+
+var BrazilAdditionalInfo = &sI4ln
+var BrazilAdditionalInfo_ccmCode = &sAPPn
+var BrazilAdditionalInfo_legalNatureCode = &sWykX
+
+var _BusinessNumber = &sBEuR
+
+var _BusinessRegistrationNumber = &s2GYa
+
+var _BusinessRepresentativeName = &sb4cH
+
+var CanadaAdditionalInfo = &sJCI3
+var CanadaAdditionalInfo_provincialSalesTaxId = &siadA
+var CanadaAdditionalInfo_canadaQuebecSalesTaxNumber = &s6pmm
+var CanadaAdditionalInfo_canadaRetailSalesTaxNumber = &sXgwJ
+var CanadaAdditionalInfo_isResellerAccount = &sfVgv
+
+var _CanadaProvincialSalesTaxIdString = &sntOA
+
+var _CanadaQuebecSalesTaxNumberString = &sl3GU
+
+var _CanadaRetailSalesTaxNumberString = &sJ2Lq
+
+var CaseCreationLimitExceededException = &szkjh
+var CaseCreationLimitExceededException_message = &sFb2f
+
+var _CcmCode = &smlYd
+
+var _CertifiedEmailId = &sFk0s
+
+var ChileAdditionalInfo = &szmir
+var ChileAdditionalInfo_documentType = &spGhs
+var ChileAdditionalInfo_businessActivity = &sg7CW
+
+var ChileDocumentType = &sZ93y
+var ChileDocumentType_INVOICE = &sNs8U
+var ChileDocumentType_RECEIPT = &s0AzI
+
+var _CigNumber = &srrTa
+
+var _City = &sJWCp
+
+var ColombiaAdditionalInfo = &sc16F
+var ColombiaAdditionalInfo_responsibilityCodes = &s0V6E
+var ColombiaAdditionalInfo_taxpayerTypeCode = &sKV2D
+var ColombiaAdditionalInfo_issueDate = &siT54
+
+var _ColombiaResponsabilidadCode = &sLQdr
+
+var _ColombiaResponsabilidadesList = &sdxpQ
+var _ColombiaResponsabilidadesList_member = &szRgi
+
+var _ColombiaTipoContribuyenteCode = &sqPK3
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_errorCode = &sK61n
+
+var _ContractingAuthorityCode = &syCd5
+
+var _CountryCode = &sMJqC
+
+var _CupNumber = &sT5IS
+
+var CustomerType = &swZZA
+var CustomerType_BUSINESS = &sCrIA
+var CustomerType_INDIVIDUAL = &s3jvH
+
+var _DateOfBirth = &s7gbf
+
+var _DateString = &s5dUo
+
+var _DecisionNumber = &suo82
+
+var _DestinationFilePath = &sK99i
+
+var DestinationS3Location = &sR99Y
+var DestinationS3Location_bucket = &sJc4P
+var DestinationS3Location_prefix = &sueS9
+
+var _DisplayName = &sKtJd
+
+var _District = &s7l8Y
+
+var _EconomicIdentificationNumber = &sRjfK
+
+var EgyptAdditionalInfo = &sjShN
+var EgyptAdditionalInfo_uniqueIdentificationNumber = &s0Qj7
+var EgyptAdditionalInfo_uniqueIdentificationNumberExpirationDate = &sQtd7
+
+var _ElectronicTransactionCodeNumber = &sp9K9
+
+var _EnterpriseIdentificationNumber = &s5Iq8
+
+var EntityExemptionAccountStatus = &sBPnE
+var EntityExemptionAccountStatus_None = &sBfYc
+var EntityExemptionAccountStatus_Valid = &s8KxV
+var EntityExemptionAccountStatus_Expired = &sUQJ2
+var EntityExemptionAccountStatus_Pending = &sEzYA
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var EstoniaAdditionalInfo = &sxC8x
+var EstoniaAdditionalInfo_registryCommercialCode = &sGJTh
+
+var ExemptionCertificate = &sDYob
+var ExemptionCertificate_documentName = &seQNi
+var ExemptionCertificate_documentFile = &su7Oq
+
+var _ExemptionDocumentName = &sAPtB
+
+var _ExemptionFileBlob = &sIpcQ
+
+var _FieldName = &ssd5f
+
+var _FileBlob = &s728H
+
+var FranceAdditionalInfo = &sYrd0
+var FranceAdditionalInfo_sirenNumber = &sHWuY
+var FranceAdditionalInfo_eInvoiceRoutingCode = &sd72c
+
+var _GenericString = &sLQh6
+
+var GeorgiaAdditionalInfo = &s57e9
+var GeorgiaAdditionalInfo_personType = &sVwPd
+
+var GermanyAdditionalInfo = &sL6ph
+var GermanyAdditionalInfo_economicIdentificationNumber = &sDXKM
+var GermanyAdditionalInfo_steuernummer = &sm7NR
+
+var GreeceAdditionalInfo = &sgu9U
+var GreeceAdditionalInfo_contractingAuthorityCode = &sHFBj
+
+var HeritageStatus = &sF5l2
+var HeritageStatus_OptIn = &s6huc
+var HeritageStatus_OptOut = &siQba
+
+var IndiaAdditionalInfo = &sXqJd
+var IndiaAdditionalInfo_pan = &se9OF
+
+var _IndividualRegistrationNumber = &skVlV
+
+var IndonesiaAdditionalInfo = &shqlL
+var IndonesiaAdditionalInfo_taxRegistrationNumberType = &sPEMe
+var IndonesiaAdditionalInfo_ppnExceptionDesignationCode = &sgOqw
+var IndonesiaAdditionalInfo_decisionNumber = &sZeom
+
+var IndonesiaTaxRegistrationNumberType = &sRS4e
+var IndonesiaTaxRegistrationNumberType_NIK = &sF0To
+var IndonesiaTaxRegistrationNumberType_PASSPORT_NUMBER = &sVoCZ
+var IndonesiaTaxRegistrationNumberType_NPWP = &sL9f8
+var IndonesiaTaxRegistrationNumberType_NITKU = &s1Oo4
+
+var Industries = &s1uki
+var Industries_CIRCULATING_ORG = &sr1sL
+var Industries_PROFESSIONAL_ORG = &skefv
+var Industries_BANKS = &svqii
+var Industries_INSURANCE = &smDF9
+var Industries_PENSION_AND_BENEFIT_FUNDS = &sd4PJ
+var Industries_DEVELOPMENT_AGENCIES = &s2IAy
+
+var _InheritanceObtainedReason = &sI6SI
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_errorCode = &s40Qc
+
+var IsraelAdditionalInfo = &sCm96
+var IsraelAdditionalInfo_dealerType = &sop6e
+var IsraelAdditionalInfo_customerType = &sihK9
+
+var IsraelCustomerType = &sK0pM
+var IsraelCustomerType_BUSINESS = &s2Kit
+var IsraelCustomerType_INDIVIDUAL = &syDfC
+
+var IsraelDealerType = &smdzs
+var IsraelDealerType_AUTHORIZED = &s0aNW
+var IsraelDealerType_NON_AUTHORIZED = &sya4T
+
+var ItalyAdditionalInfo = &saJzI
+var ItalyAdditionalInfo_sdiAccountId = &s8590
+var ItalyAdditionalInfo_cigNumber = &sj3jD
+var ItalyAdditionalInfo_cupNumber = &s9pig
+var ItalyAdditionalInfo_taxCode = &sbrys
+var ItalyAdditionalInfo_customerType = &sxReJ
+
+var _ItemOfBusiness = &sPK1s
+
+var Jurisdiction = &s4pTg
+var Jurisdiction_stateOrRegion = &sKd3O
+var Jurisdiction_countryCode = &sFzaf
+
+var KenyaAdditionalInfo = &sR702
+var KenyaAdditionalInfo_personType = &spuqf
+
+var _KepEmailId = &slK1T
+
+var _LegalName = &srTU6
+
+var _LegalNatureCode = &sQOmE
+
+var _LineOfBusiness = &sVGSR
+
+var MalaysiaAdditionalInfo = &sot78
+var MalaysiaAdditionalInfo_serviceTaxCodes = &sEDtm
+var MalaysiaAdditionalInfo_taxInformationNumber = &sYnTh
+var MalaysiaAdditionalInfo_businessRegistrationNumber = &sUu15
+
+var MalaysiaServiceTaxCode = &svOd0
+var MalaysiaServiceTaxCode_CONSULTANCY = &sZ5ao
+var MalaysiaServiceTaxCode_DIGITAL_SVC_ELECTRONIC_MEDIUM = &sgKbC
+var MalaysiaServiceTaxCode_IT_SERVICES = &sGKEo
+var MalaysiaServiceTaxCode_TRAINING_OR_COACHING = &sjAfi
+
+var _MalaysiaServiceTaxCodesList = &snLbs
+var _MalaysiaServiceTaxCodesList_member = &sZfK7
+
+var _MaxResults = &sXYwW
+
+var MexicoAdditionalInfo = &sYA4J
+var MexicoAdditionalInfo_taxRegime = &s96bA
+var MexicoAdditionalInfo_taxRegimeFullName = &s55nT
+var MexicoAdditionalInfo_cfdiUsageCode = &s3bK6
+
+var _MexicoCfdiUsageCode = &sIjn5
+
+var _MexicoTaxRegimeCode = &s4E8w
+
+var _MexicoTaxRegimeFullName = &sbCa9
+
+var MonacoAdditionalInfo = &su02f
+var MonacoAdditionalInfo_businessNumber = &sIFYJ
+
+var NewZealandAdditionalInfo = &szyPY
+var NewZealandAdditionalInfo_peppolId = &s2GR6
+
+var _NewZealandPeppolId = &sTaWl
+
+var NorwayAdditionalInfo = &ssVda
+var NorwayAdditionalInfo_taxRegistrationNumberType = &siyuP
+var NorwayAdditionalInfo_peppolId = &sMCzP
+
+var _NorwayPeppolId = &sKh25
+
+var NorwayTaxRegistrationNumberType = &sdrzT
+var NorwayTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = &sNFjK
+var NorwayTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = &stUi9
+
+var _PaginationTokenString = &sHaBP
+
+var _Pan = &snbkE
+
+var _PaymentVoucherNumber = &sehkE
+
+var _PeppolId = &sxprF
+
+var PersonType = &s80eA
+var PersonType_LEGAL_PERSON = &sTM4C
+var PersonType_PHYSICAL_PERSON = &sWASE
+var PersonType_BUSINESS = &sP2bT
+
+var PhilippinesAdditionalInfo = &sdPzQ
+var PhilippinesAdditionalInfo_isVatRegistered = &svFwk
+
+var PolandAdditionalInfo = &sfTEZ
+var PolandAdditionalInfo_individualRegistrationNumber = &sZzxf
+var PolandAdditionalInfo_isGroupVatEnabled = &sB1YX
+var PolandAdditionalInfo_taxRegistrationNumberType = &s2DNq
+
+var PolandTaxRegistrationNumberType = &sd5Wj
+var PolandTaxRegistrationNumberType_EU_TAX_REGISTRATION_NUMBER = &s9oBZ
+var PolandTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER = &sWmZI
+var PolandTaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = &sSUxk
+
+var _PostalCode = &sdzxD
+
+var _PpnExceptionDesignationCode = &shKFy
+
+var _RegistrationId = &sp3uH
+
+var RegistrationType = &sZfr9
+var RegistrationType_INTRA_EU = &sI1M1
+var RegistrationType_LOCAL = &sFxLY
+
+var _RegistryCommercialCode = &slgGN
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_errorCode = &sVp3V
+
+var RomaniaAdditionalInfo = &saeyY
+var RomaniaAdditionalInfo_taxRegistrationNumberType = &saL9D
+
+var _S3BucketName = &soY9E
+
+var _S3Key = &sy6pM
+
+var _S3Prefix = &sHwmy
+
+var SaudiArabiaAdditionalInfo = &sAKL2
+var SaudiArabiaAdditionalInfo_taxRegistrationNumberType = &s4Nd5
+
+var SaudiArabiaTaxRegistrationNumberType = &sO4H4
+var SaudiArabiaTaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = &sDRtF
+var SaudiArabiaTaxRegistrationNumberType_TAX_IDENTIFICATION_NUMBER = &sMzP2
+var SaudiArabiaTaxRegistrationNumberType_COMMERCIAL_REGISTRATION_NUMBER = &sZyfv
+
+var _SdiAccountId = &szUxq
+
+var _SecondaryTaxId = &sf0N0
+
+var Sector = &spJSo
+var Sector_BUSINESS = &sAf1h
+var Sector_INDIVIDUAL = &snT6l
+var Sector_PUBLIC_INSTITUTIONS = &s18T9
+
+var _Seller = &swO0D
+
+var _SirenNumber = &sCqip
+
+var SourceS3Location = &sfYRR
+var SourceS3Location_bucket = &sfNf4
+var SourceS3Location_key = &sykMD
+
+var SouthKoreaAdditionalInfo = &slhYg
+var SouthKoreaAdditionalInfo_businessRepresentativeName = &s9wjg
+var SouthKoreaAdditionalInfo_lineOfBusiness = &sdPXu
+var SouthKoreaAdditionalInfo_itemOfBusiness = &sfN9g
+
+var SpainAdditionalInfo = &sejlu
+var SpainAdditionalInfo_registrationType = &sRq8o
+
+var _State = &s6SLx
+
+var _StatusReasonCode = &sWNaZ
+
+var _StatusReasonMessage = &s2i90
+
+var _Steuernummer = &sIjFt
+
+var SupplementalTaxRegistration = &snQFP
+var SupplementalTaxRegistration_registrationId = &sCIkU
+var SupplementalTaxRegistration_registrationType = &sij36
+var SupplementalTaxRegistration_legalName = &sus5j
+var SupplementalTaxRegistration_address = &sqml8
+var SupplementalTaxRegistration_authorityId = &ssq2F
+var SupplementalTaxRegistration_status = &sF4YH
+
+var SupplementalTaxRegistrationEntry = &s9wNa
+var SupplementalTaxRegistrationEntry_registrationId = &seUQa
+var SupplementalTaxRegistrationEntry_registrationType = &sDry5
+var SupplementalTaxRegistrationEntry_legalName = &ssppm
+var SupplementalTaxRegistrationEntry_address = &sMAml
+
+var _SupplementalTaxRegistrationList = &s06Lp
+var _SupplementalTaxRegistrationList_member = &sGwev
+
+var SupplementalTaxRegistrationType = &s3jhZ
+var SupplementalTaxRegistrationType_VAT = &sRYWm
+
+var _TaxCode = &shXqe
+
+var _TaxDocumentAccessToken = &s7NJa
+
+var TaxDocumentMetadata = &sXV1Q
+var TaxDocumentMetadata_taxDocumentAccessToken = &sENCL
+var TaxDocumentMetadata_taxDocumentName = &sKfFv
+
+var _TaxDocumentMetadatas = &snP0h
+var _TaxDocumentMetadatas_member = &srXpF
+
+var _TaxDocumentName = &skrBM
+
+var TaxExemption = &sWuno
+var TaxExemption_authority = &s37eI
+var TaxExemption_taxExemptionType = &skxWd
+var TaxExemption_effectiveDate = &s4lIu
+var TaxExemption_expirationDate = &scgfw
+var TaxExemption_systemEffectiveDate = &sjhL4
+var TaxExemption_status = &sVEqT
+
+var TaxExemptionDetails = &sbAwd
+var TaxExemptionDetails_taxExemptions = &sqTg9
+var TaxExemptionDetails_heritageObtainedDetails = &snMDT
+var TaxExemptionDetails_heritageObtainedParentEntity = &stwDv
+var TaxExemptionDetails_heritageObtainedReason = &svpgD
+
+var _TaxExemptionDetailsMap = &skVJk
+var _TaxExemptionDetailsMap_key = &s4sfS
+var _TaxExemptionDetailsMap_value = &seOtV
+
+var _TaxExemptions = &s8THq
+var _TaxExemptions_member = &s7059
+
+var TaxExemptionType = &sokvF
+var TaxExemptionType_displayName = &shbLE
+var TaxExemptionType_description = &sMmVP
+var TaxExemptionType_applicableJurisdictions = &s61v4
+
+var _TaxExemptionTypes = &sSKGn
+var _TaxExemptionTypes_member = &sRD6l
+
+var _TaxInformationNumber = &sQbYb
+
+var TaxInheritanceDetails = &sEDRm
+var TaxInheritanceDetails_parentEntityId = &sqGFE
+var TaxInheritanceDetails_inheritanceObtainedReason = &sBPof
+
+var _TaxOffice = &sPQk8
+
+var TaxRegistration = &sCoXT
+var TaxRegistration_registrationId = &sbuCi
+var TaxRegistration_registrationType = &sc38C
+var TaxRegistration_legalName = &s7WhZ
+var TaxRegistration_status = &s47GC
+var TaxRegistration_sector = &sDodi
+var TaxRegistration_taxDocumentMetadatas = &sLOUD
+var TaxRegistration_certifiedEmailId = &sOY3g
+var TaxRegistration_additionalTaxInformation = &sNLOa
+var TaxRegistration_statusReason = &sqgUI
+var TaxRegistration_legalAddress = &saixD
+
+var TaxRegistrationDocFile = &sEQNR
+var TaxRegistrationDocFile_fileName = &sZtXS
+var TaxRegistrationDocFile_fileContent = &s77eq
+
+var TaxRegistrationDocument = &sqLkh
+var TaxRegistrationDocument_s3Location = &s32sG
+var TaxRegistrationDocument_file = &ssnw2
+
+var _TaxRegistrationDocuments = &sYVV9
+var _TaxRegistrationDocuments_member = &svzHI
+
+var TaxRegistrationEntry = &szVky
+var TaxRegistrationEntry_registrationId = &sI8h1
+var TaxRegistrationEntry_registrationType = &s7DT3
+var TaxRegistrationEntry_legalName = &sepp6
+var TaxRegistrationEntry_legalAddress = &sabpy
+var TaxRegistrationEntry_sector = &s4I8E
+var TaxRegistrationEntry_additionalTaxInformation = &scoCv
+var TaxRegistrationEntry_verificationDetails = &sjz10
+var TaxRegistrationEntry_certifiedEmailId = &sCUGs
+
+var TaxRegistrationNumberType = &stStE
+var TaxRegistrationNumberType_TAX_REGISTRATION_NUMBER = &sjTBW
+var TaxRegistrationNumberType_LOCAL_REGISTRATION_NUMBER = &sNMcO
+
+var TaxRegistrationStatus = &sEYvu
+var TaxRegistrationStatus_VERIFIED = &sHwKj
+var TaxRegistrationStatus_PENDING = &sbv0X
+var TaxRegistrationStatus_DELETED = &suJz4
+var TaxRegistrationStatus_REJECTED = &sUqjZ
+
+var TaxRegistrationStatusReason = &sJszl
+var TaxRegistrationStatusReason_code = &sMrcu
+var TaxRegistrationStatusReason_message = &s3FPg
+
+var TaxRegistrationType = &sIjo5
+var TaxRegistrationType_VAT = &sOTQ6
+var TaxRegistrationType_GST = &sp4gD
+var TaxRegistrationType_CPF = &sm2hn
+var TaxRegistrationType_CNPJ = &sQT7s
+var TaxRegistrationType_SST = &shNeu
+var TaxRegistrationType_TIN = &sikpL
+var TaxRegistrationType_NRIC = &sKs2u
+var TaxRegistrationType_PAN = &s1Vks
+var TaxRegistrationType_NIP = &srFfE
+var TaxRegistrationType_CUIT = &sLzPV
+var TaxRegistrationType_CDI = &shXzO
+var TaxRegistrationType_RUT = &s5bMh
+var TaxRegistrationType_NIE = &sLReg
+var TaxRegistrationType_CI = &sFW1M
+
+var TaxRegistrationWithJurisdiction = &sYVXZ
+var TaxRegistrationWithJurisdiction_registrationId = &sl2bk
+var TaxRegistrationWithJurisdiction_registrationType = &s5OOV
+var TaxRegistrationWithJurisdiction_legalName = &sTvow
+var TaxRegistrationWithJurisdiction_status = &s5bPw
+var TaxRegistrationWithJurisdiction_sector = &syyGl
+var TaxRegistrationWithJurisdiction_taxDocumentMetadatas = &sqhpf
+var TaxRegistrationWithJurisdiction_certifiedEmailId = &slrie
+var TaxRegistrationWithJurisdiction_additionalTaxInformation = &sssTs
+var TaxRegistrationWithJurisdiction_statusReason = &sZxWq
+var TaxRegistrationWithJurisdiction_jurisdiction = &s5xrT
+
+var TurkeyAdditionalInfo = &sACvn
+var TurkeyAdditionalInfo_taxOffice = &sMKe0
+var TurkeyAdditionalInfo_kepEmailId = &sX7VV
+var TurkeyAdditionalInfo_secondaryTaxId = &s5aOU
+var TurkeyAdditionalInfo_industries = &s0Q3n
+
+var _UaeEmiratesId = &skU1F
+
+var _UaePeppolId = &sD2I5
+
+var UaeTaxRegistrationNumberType = &sXUq9
+var UaeTaxRegistrationNumberType_VAT_TAX_REGISTRATION_NUMBER = &sjRqa
+var UaeTaxRegistrationNumberType_LOCAL_TAX_REGISTRATION_NUMBER = &sRkT0
+
+var _UaeTradeLicenseNumber = &snNhV
+
+var UkraineAdditionalInfo = &sIgP1
+var UkraineAdditionalInfo_ukraineTrnType = &s8t8g
+
+var UkraineTrnType = &sX8Lv
+var UkraineTrnType_BUSINESS = &sQVwz
+var UkraineTrnType_INDIVIDUAL = &sppFd
+
+var _UniqueIdentificationNumber = &slEoi
+
+var UnitedArabEmiratesAdditionalInfo = &s1qAh
+var UnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType = &sy5Og
+var UnitedArabEmiratesAdditionalInfo_peppolId = &sw56I
+var UnitedArabEmiratesAdditionalInfo_tradeLicenseNumber = &scHkt
+var UnitedArabEmiratesAdditionalInfo_emiratesId = &sMSem
+
+var _Url = &s0vDA
+
+var UzbekistanAdditionalInfo = &sOPOD
+var UzbekistanAdditionalInfo_taxRegistrationNumberType = &sYSpe
+var UzbekistanAdditionalInfo_vatRegistrationNumber = &sS7Cj
+
+var UzbekistanTaxRegistrationNumberType = &sMC7a
+var UzbekistanTaxRegistrationNumberType_BUSINESS = &sC94e
+var UzbekistanTaxRegistrationNumberType_INDIVIDUAL = &sE0tB
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_errorCode = &sSqsV
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionErrorCode = &sSEsy
+var ValidationExceptionErrorCode_MALFORMED_TOKEN = &s7onJ
+var ValidationExceptionErrorCode_EXPIRED_TOKEN = &s8UJ2
+var ValidationExceptionErrorCode_INVALID_TOKEN = &sGMNy
+var ValidationExceptionErrorCode_FIELD_VALIDATION_FAILED = &s1LzZ
+var ValidationExceptionErrorCode_MISSING_INPUT = &sX0dQ
+var ValidationExceptionErrorCode_NON_INDIA_CUSTOMER_CAN_NOT_SET_PAN = &sGH3O
+var ValidationExceptionErrorCode_GST_EXISTENCE_BLOCK_SET_PAN = &s6oYF
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _VatRegistrationNumber = &sdw0u
+
+var VerificationDetails = &svaNT
+var VerificationDetails_dateOfBirth = &sS4X2
+var VerificationDetails_taxRegistrationDocuments = &s1al6
+
+var VietnamAdditionalInfo = &sXkJg
+var VietnamAdditionalInfo_enterpriseIdentificationNumber = &sAroT
+var VietnamAdditionalInfo_electronicTransactionCodeNumber = &sLaKb
+var VietnamAdditionalInfo_paymentVoucherNumber = &spQY2
+var VietnamAdditionalInfo_paymentVoucherNumberDate = &s25LG
+var VietnamAdditionalInfo_vatCreditMethod = &s9Ozw
+
+var BatchDeleteTaxRegistrationRequest = &sA1Rq
+var BatchDeleteTaxRegistrationRequest_accountIds = &sfEEj
+
+var BatchDeleteTaxRegistrationResponse = &shm4o
+var BatchDeleteTaxRegistrationResponse_errors = &salKr
+
+var BatchGetTaxExemptionsRequest = &sKbpI
+var BatchGetTaxExemptionsRequest_accountIds = &s2q0Z
+
+var BatchGetTaxExemptionsResponse = &sq9nJ
+var BatchGetTaxExemptionsResponse_taxExemptionDetailsMap = &siRVP
+var BatchGetTaxExemptionsResponse_failedAccounts = &sQyxm
+
+var BatchPutTaxRegistrationRequest = &svy34
+var BatchPutTaxRegistrationRequest_accountIds = &sidpJ
+var BatchPutTaxRegistrationRequest_taxRegistrationEntry = &srZpD
+
+var BatchPutTaxRegistrationResponse = &sSfGh
+var BatchPutTaxRegistrationResponse_status = &s9sEL
+var BatchPutTaxRegistrationResponse_errors = &sWzR9
+
+var DeleteSupplementalTaxRegistrationRequest = &s418W
+var DeleteSupplementalTaxRegistrationRequest_authorityId = &suWST
+
+var DeleteSupplementalTaxRegistrationResponse = &sZeKb
+
+var DeleteTaxRegistrationRequest = &sjLK0
+var DeleteTaxRegistrationRequest_accountId = &sbJ99
+
+var DeleteTaxRegistrationResponse = &st1ON
+
+var GetTaxExemptionTypesRequest = &s7YwW
+
+var GetTaxExemptionTypesResponse = &sTw6a
+var GetTaxExemptionTypesResponse_taxExemptionTypes = &sOrRY
+
+var GetTaxInheritanceRequest = &sli2A
+
+var GetTaxInheritanceResponse = &sP8dp
+var GetTaxInheritanceResponse_heritageStatus = &sWw9y
+
+var GetTaxRegistrationDocumentRequest = &srAY0
+var GetTaxRegistrationDocumentRequest_destinationS3Location = &shN3Z
+var GetTaxRegistrationDocumentRequest_taxDocumentMetadata = &s3HFZ
+
+var GetTaxRegistrationDocumentResponse = &sdH6I
+var GetTaxRegistrationDocumentResponse_destinationFilePath = &sqG8w
+var GetTaxRegistrationDocumentResponse_presignedS3Url = &sPykC
+
+var GetTaxRegistrationRequest = &spZv8
+var GetTaxRegistrationRequest_accountId = &sLn2N
+
+var GetTaxRegistrationResponse = &sKVsV
+var GetTaxRegistrationResponse_taxRegistration = &sVcDG
+
+var ListSupplementalTaxRegistrationsRequest = &s7F2r
+var ListSupplementalTaxRegistrationsRequest_maxResults = &snAFB
+var ListSupplementalTaxRegistrationsRequest_nextToken = &schiV
+
+var ListSupplementalTaxRegistrationsResponse = &sASeG
+var ListSupplementalTaxRegistrationsResponse_taxRegistrations = &s3P84
+var ListSupplementalTaxRegistrationsResponse_nextToken = &s2R0t
+
+var ListTaxExemptionsRequest = &svoR3
+var ListTaxExemptionsRequest_maxResults = &sNIK9
+var ListTaxExemptionsRequest_nextToken = &sDoAn
+
+var ListTaxExemptionsResponse = &s4tK6
+var ListTaxExemptionsResponse_nextToken = &smgV1
+var ListTaxExemptionsResponse_taxExemptionDetailsMap = &sISs0
+
+var ListTaxRegistrationsRequest = &sH4mq
+var ListTaxRegistrationsRequest_maxResults = &s2hfH
+var ListTaxRegistrationsRequest_nextToken = &sTFYt
+
+var ListTaxRegistrationsResponse = &s6PjR
+var ListTaxRegistrationsResponse_accountDetails = &sfz17
+var ListTaxRegistrationsResponse_nextToken = &sTNgY
+
+var PutSupplementalTaxRegistrationRequest = &s98Ph
+var PutSupplementalTaxRegistrationRequest_taxRegistrationEntry = &sHfgF
+
+var PutSupplementalTaxRegistrationResponse = &s2fZ1
+var PutSupplementalTaxRegistrationResponse_authorityId = &s5jWj
+var PutSupplementalTaxRegistrationResponse_status = &sD5Xf
+
+var PutTaxExemptionRequest = &s9xHW
+var PutTaxExemptionRequest_accountIds = &seihc
+var PutTaxExemptionRequest_authority = &sMxKV
+var PutTaxExemptionRequest_exemptionType = &sjKF9
+var PutTaxExemptionRequest_exemptionCertificate = &sx9Le
+
+var PutTaxExemptionResponse = &sDCN0
+var PutTaxExemptionResponse_caseId = &sKeYw
+
+var PutTaxInheritanceRequest = &sHNKQ
+var PutTaxInheritanceRequest_heritageStatus = &suAPw
+
+var PutTaxInheritanceResponse = &sKJuC
+
+var PutTaxRegistrationRequest = &s5wZd
+var PutTaxRegistrationRequest_accountId = &sr4vB
+var PutTaxRegistrationRequest_taxRegistrationEntry = &s3hK1
+
+var PutTaxRegistrationResponse = &sVlcs
+var PutTaxRegistrationResponse_status = &szzxs
+
+var TaxSettings = &smithy.ServiceSchema{Schema: &s7xXl, Version: "2018-05-10"}

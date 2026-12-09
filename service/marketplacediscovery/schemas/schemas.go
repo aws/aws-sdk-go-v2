@@ -7,3889 +7,3172 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetListing                                                                smithy.SchemaExtensions
-	eGetOffer                                                                  smithy.SchemaExtensions
-	eGetOfferSet                                                               smithy.SchemaExtensions
-	eGetOfferTerms                                                             smithy.SchemaExtensions
-	eGetProduct                                                                smithy.SchemaExtensions
-	eListFulfillmentOptions                                                    smithy.SchemaExtensions
-	eListListingAttributes                                                     smithy.SchemaExtensions
-	eListPurchaseOptions                                                       smithy.SchemaExtensions
-	eSearchFacets                                                              smithy.SchemaExtensions
-	eSearchListings                                                            smithy.SchemaExtensions
-	e_AWSMarketplaceDiscovery                                                  smithy.SchemaExtensions
-	eAccessDeniedException                                                     smithy.SchemaExtensions
-	eAccessDeniedException_message                                             smithy.SchemaExtensions
-	e_AgreementResourceId                                                      smithy.SchemaExtensions
-	e_AmazonMachineImageCidrIpAddressList                                      smithy.SchemaExtensions
-	e_AmazonMachineImageCidrIpAddressList_member                               smithy.SchemaExtensions
-	eAmazonMachineImageEbsVolume                                               smithy.SchemaExtensions
-	eAmazonMachineImageEbsVolume_volumeTypes                                   smithy.SchemaExtensions
-	eAmazonMachineImageEbsVolume_iops                                          smithy.SchemaExtensions
-	e_AmazonMachineImageEbsVolumeTypeList                                      smithy.SchemaExtensions
-	e_AmazonMachineImageEbsVolumeTypeList_member                               smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption                                       smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_fulfillmentOptionId                   smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_fulfillmentOptionName                 smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_fulfillmentOptionVersion              smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_fulfillmentOptionType                 smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName          smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_operatingSystems                      smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_recommendation                        smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_releaseNotes                          smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_usageInstructions                     smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_availableFromTime                     smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_accessUrlTemplate                     smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_architecture                          smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_amiAlias                              smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_ebsVolume                             smithy.SchemaExtensions
-	eAmazonMachineImageFulfillmentOption_shortDescription                      smithy.SchemaExtensions
-	eAmazonMachineImageOperatingSystem                                         smithy.SchemaExtensions
-	eAmazonMachineImageOperatingSystem_operatingSystemFamilyName               smithy.SchemaExtensions
-	eAmazonMachineImageOperatingSystem_operatingSystemName                     smithy.SchemaExtensions
-	eAmazonMachineImageOperatingSystem_operatingSystemVersion                  smithy.SchemaExtensions
-	e_AmazonMachineImageOperatingSystemList                                    smithy.SchemaExtensions
-	e_AmazonMachineImageOperatingSystemList_member                             smithy.SchemaExtensions
-	eAmazonMachineImageRecommendation                                          smithy.SchemaExtensions
-	eAmazonMachineImageRecommendation_instanceType                             smithy.SchemaExtensions
-	eAmazonMachineImageRecommendation_securityGroups                           smithy.SchemaExtensions
-	eAmazonMachineImageSecurityGroup                                           smithy.SchemaExtensions
-	eAmazonMachineImageSecurityGroup_protocol                                  smithy.SchemaExtensions
-	eAmazonMachineImageSecurityGroup_fromPort                                  smithy.SchemaExtensions
-	eAmazonMachineImageSecurityGroup_toPort                                    smithy.SchemaExtensions
-	eAmazonMachineImageSecurityGroup_cidrIpAddresses                           smithy.SchemaExtensions
-	e_AmazonMachineImageSecurityGroupList                                      smithy.SchemaExtensions
-	e_AmazonMachineImageSecurityGroupList_member                               smithy.SchemaExtensions
-	eApiFulfillmentOption                                                      smithy.SchemaExtensions
-	eApiFulfillmentOption_fulfillmentOptionId                                  smithy.SchemaExtensions
-	eApiFulfillmentOption_fulfillmentOptionType                                smithy.SchemaExtensions
-	eApiFulfillmentOption_fulfillmentOptionDisplayName                         smithy.SchemaExtensions
-	eApiFulfillmentOption_usageInstructions                                    smithy.SchemaExtensions
-	eApiFulfillmentOption_awsSupportedServices                                 smithy.SchemaExtensions
-	eAwsSupportedService                                                       smithy.SchemaExtensions
-	eAwsSupportedService_supportedServiceType                                  smithy.SchemaExtensions
-	eAwsSupportedService_displayName                                           smithy.SchemaExtensions
-	eAwsSupportedService_description                                           smithy.SchemaExtensions
-	e_AwsSupportedServiceList                                                  smithy.SchemaExtensions
-	e_AwsSupportedServiceList_member                                           smithy.SchemaExtensions
-	eBillingPeriodType                                                         smithy.SchemaExtensions
-	eBillingPeriodType_MONTHLY                                                 smithy.SchemaExtensions
-	e_BoundedString                                                            smithy.SchemaExtensions
-	eByolPricingTerm                                                           smithy.SchemaExtensions
-	eByolPricingTerm_id                                                        smithy.SchemaExtensions
-	eByolPricingTerm_type                                                      smithy.SchemaExtensions
-	eCaseStudiesSummary                                                        smithy.SchemaExtensions
-	eCaseStudiesSummary_caseStudyCount                                         smithy.SchemaExtensions
-	eCaseStudy                                                                 smithy.SchemaExtensions
-	eCaseStudy_caseStudyId                                                     smithy.SchemaExtensions
-	eCaseStudy_caseStudyName                                                   smithy.SchemaExtensions
-	eCaseStudy_shortDescription                                                smithy.SchemaExtensions
-	eCaseStudy_engagementDates                                                 smithy.SchemaExtensions
-	eCaseStudy_challenge                                                       smithy.SchemaExtensions
-	eCaseStudy_resolution                                                      smithy.SchemaExtensions
-	eCaseStudy_implementationApproach                                          smithy.SchemaExtensions
-	eCaseStudy_outcome                                                         smithy.SchemaExtensions
-	eCaseStudy_resources                                                       smithy.SchemaExtensions
-	e_CaseStudyId                                                              smithy.SchemaExtensions
-	e_CaseStudyIdList                                                          smithy.SchemaExtensions
-	e_CaseStudyIdList_member                                                   smithy.SchemaExtensions
-	eCaseStudyResource                                                         smithy.SchemaExtensions
-	eCaseStudyResource_contentType                                             smithy.SchemaExtensions
-	eCaseStudyResource_value                                                   smithy.SchemaExtensions
-	eCaseStudyResource_displayName                                             smithy.SchemaExtensions
-	eCaseStudyResource_resourceType                                            smithy.SchemaExtensions
-	e_CaseStudyResourceList                                                    smithy.SchemaExtensions
-	e_CaseStudyResourceList_member                                             smithy.SchemaExtensions
-	eCaseStudyResourceType                                                     smithy.SchemaExtensions
-	eCaseStudyResourceType_CASE_STUDY_WEBSITE                                  smithy.SchemaExtensions
-	e_Catalog                                                                  smithy.SchemaExtensions
-	eCategory                                                                  smithy.SchemaExtensions
-	eCategory_categoryId                                                       smithy.SchemaExtensions
-	eCategory_displayName                                                      smithy.SchemaExtensions
-	e_CategoryList                                                             smithy.SchemaExtensions
-	e_CategoryList_member                                                      smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption                                           smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_fulfillmentOptionId                       smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_fulfillmentOptionName                     smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_fulfillmentOptionType                     smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_fulfillmentOptionDisplayName              smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_fulfillmentOptionVersion                  smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_releaseNotes                              smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_usageInstructions                         smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_availableFromTime                         smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_architectureDiagramUrl                    smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_deploymentTemplateUrl                     smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_shortDescription                          smithy.SchemaExtensions
-	eCloudFormationFulfillmentOption_longDescription                           smithy.SchemaExtensions
-	eConfigurableUpfrontPricingTerm                                            smithy.SchemaExtensions
-	eConfigurableUpfrontPricingTerm_id                                         smithy.SchemaExtensions
-	eConfigurableUpfrontPricingTerm_type                                       smithy.SchemaExtensions
-	eConfigurableUpfrontPricingTerm_currencyCode                               smithy.SchemaExtensions
-	eConfigurableUpfrontPricingTerm_rateCards                                  smithy.SchemaExtensions
-	eConfigurableUpfrontRateCardItem                                           smithy.SchemaExtensions
-	eConfigurableUpfrontRateCardItem_selector                                  smithy.SchemaExtensions
-	eConfigurableUpfrontRateCardItem_constraints                               smithy.SchemaExtensions
-	eConfigurableUpfrontRateCardItem_rateCard                                  smithy.SchemaExtensions
-	e_ConfigurableUpfrontRateCardList                                          smithy.SchemaExtensions
-	e_ConfigurableUpfrontRateCardList_member                                   smithy.SchemaExtensions
-	eConstraints                                                               smithy.SchemaExtensions
-	eConstraints_multipleDimensionSelection                                    smithy.SchemaExtensions
-	eConstraints_quantityConfiguration                                         smithy.SchemaExtensions
-	eContainerFulfillmentOption                                                smithy.SchemaExtensions
-	eContainerFulfillmentOption_fulfillmentOptionId                            smithy.SchemaExtensions
-	eContainerFulfillmentOption_fulfillmentOptionName                          smithy.SchemaExtensions
-	eContainerFulfillmentOption_fulfillmentOptionType                          smithy.SchemaExtensions
-	eContainerFulfillmentOption_fulfillmentOptionDisplayName                   smithy.SchemaExtensions
-	eContainerFulfillmentOption_fulfillmentOptionVersion                       smithy.SchemaExtensions
-	eContainerFulfillmentOption_operatingSystems                               smithy.SchemaExtensions
-	eContainerFulfillmentOption_awsSupportedServices                           smithy.SchemaExtensions
-	eContainerFulfillmentOption_releaseNotes                                   smithy.SchemaExtensions
-	eContainerFulfillmentOption_usageInstructions                              smithy.SchemaExtensions
-	eContainerOperatingSystem                                                  smithy.SchemaExtensions
-	eContainerOperatingSystem_operatingSystemFamilyName                        smithy.SchemaExtensions
-	eContainerOperatingSystem_operatingSystemName                              smithy.SchemaExtensions
-	e_ContainerOperatingSystemList                                             smithy.SchemaExtensions
-	e_ContainerOperatingSystemList_member                                      smithy.SchemaExtensions
-	e_CurrencyCode                                                             smithy.SchemaExtensions
-	eDataArtifact                                                              smithy.SchemaExtensions
-	eDataArtifact_description                                                  smithy.SchemaExtensions
-	eDataArtifact_resourceArn                                                  smithy.SchemaExtensions
-	eDataArtifact_resourceType                                                 smithy.SchemaExtensions
-	eDataArtifact_dataClassification                                           smithy.SchemaExtensions
-	e_DataArtifactList                                                         smithy.SchemaExtensions
-	e_DataArtifactList_member                                                  smithy.SchemaExtensions
-	eDataExchangeFulfillmentOption                                             smithy.SchemaExtensions
-	eDataExchangeFulfillmentOption_fulfillmentOptionId                         smithy.SchemaExtensions
-	eDataExchangeFulfillmentOption_fulfillmentOptionType                       smithy.SchemaExtensions
-	eDataExchangeFulfillmentOption_fulfillmentOptionDisplayName                smithy.SchemaExtensions
-	eDataExchangeFulfillmentOption_dataArtifacts                               smithy.SchemaExtensions
-	eDeployedOnAwsStatus                                                       smithy.SchemaExtensions
-	eDeployedOnAwsStatus_DEPLOYED                                              smithy.SchemaExtensions
-	eDeployedOnAwsStatus_NOT_DEPLOYED                                          smithy.SchemaExtensions
-	eDeployedOnAwsStatus_NOT_APPLICABLE                                        smithy.SchemaExtensions
-	eDimensionLabel                                                            smithy.SchemaExtensions
-	eDimensionLabel_labelType                                                  smithy.SchemaExtensions
-	eDimensionLabel_labelValue                                                 smithy.SchemaExtensions
-	eDimensionLabel_displayName                                                smithy.SchemaExtensions
-	e_DimensionLabelList                                                       smithy.SchemaExtensions
-	e_DimensionLabelList_member                                                smithy.SchemaExtensions
-	eDimensionLabelType                                                        smithy.SchemaExtensions
-	eDimensionLabelType_REGION                                                 smithy.SchemaExtensions
-	eDimensionLabelType_SAGEMAKER_OPTION                                       smithy.SchemaExtensions
-	eDocumentItem                                                              smithy.SchemaExtensions
-	eDocumentItem_type                                                         smithy.SchemaExtensions
-	eDocumentItem_url                                                          smithy.SchemaExtensions
-	eDocumentItem_version                                                      smithy.SchemaExtensions
-	e_DocumentList                                                             smithy.SchemaExtensions
-	e_DocumentList_member                                                      smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption                                 smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId             smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName           smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType           smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName    smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion        smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_operatingSystems                smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_awsSupportedServices            smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_releaseNotes                    smithy.SchemaExtensions
-	eEc2ImageBuilderComponentFulfillmentOption_usageInstructions               smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption                                                 smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_fulfillmentOptionId                             smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_fulfillmentOptionName                           smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_fulfillmentOptionType                           smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_fulfillmentOptionDisplayName                    smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_fulfillmentOptionVersion                        smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_operatingSystems                                smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_releaseNotes                                    smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_usageInstructions                               smithy.SchemaExtensions
-	eEksAddOnFulfillmentOption_awsSupportedServices                            smithy.SchemaExtensions
-	eEksAddOnOperatingSystem                                                   smithy.SchemaExtensions
-	eEksAddOnOperatingSystem_operatingSystemFamilyName                         smithy.SchemaExtensions
-	eEksAddOnOperatingSystem_operatingSystemName                               smithy.SchemaExtensions
-	e_EksAddOnOperatingSystemList                                              smithy.SchemaExtensions
-	e_EksAddOnOperatingSystemList_member                                       smithy.SchemaExtensions
-	eEngagementDates                                                           smithy.SchemaExtensions
-	eEngagementDates_startDate                                                 smithy.SchemaExtensions
-	eEngagementDates_completionDate                                            smithy.SchemaExtensions
-	e_ExceptionMessage                                                         smithy.SchemaExtensions
-	e_FacetTypeList                                                            smithy.SchemaExtensions
-	e_FacetTypeList_member                                                     smithy.SchemaExtensions
-	eFixedPercentage                                                           smithy.SchemaExtensions
-	eFixedPercentage_percentageValue                                           smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm                                                   smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm_id                                                smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm_type                                              smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm_currencyCode                                      smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm_duration                                          smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm_price                                             smithy.SchemaExtensions
-	eFixedUpfrontPricingTerm_grants                                            smithy.SchemaExtensions
-	eFreeTrialPricingTerm                                                      smithy.SchemaExtensions
-	eFreeTrialPricingTerm_id                                                   smithy.SchemaExtensions
-	eFreeTrialPricingTerm_type                                                 smithy.SchemaExtensions
-	eFreeTrialPricingTerm_duration                                             smithy.SchemaExtensions
-	eFreeTrialPricingTerm_grants                                               smithy.SchemaExtensions
-	eFulfillmentOption                                                         smithy.SchemaExtensions
-	eFulfillmentOption_amazonMachineImageFulfillmentOption                     smithy.SchemaExtensions
-	eFulfillmentOption_apiFulfillmentOption                                    smithy.SchemaExtensions
-	eFulfillmentOption_cloudFormationFulfillmentOption                         smithy.SchemaExtensions
-	eFulfillmentOption_containerFulfillmentOption                              smithy.SchemaExtensions
-	eFulfillmentOption_helmFulfillmentOption                                   smithy.SchemaExtensions
-	eFulfillmentOption_eksAddOnFulfillmentOption                               smithy.SchemaExtensions
-	eFulfillmentOption_ec2ImageBuilderComponentFulfillmentOption               smithy.SchemaExtensions
-	eFulfillmentOption_dataExchangeFulfillmentOption                           smithy.SchemaExtensions
-	eFulfillmentOption_professionalServicesFulfillmentOption                   smithy.SchemaExtensions
-	eFulfillmentOption_saasFulfillmentOption                                   smithy.SchemaExtensions
-	eFulfillmentOption_sageMakerAlgorithmFulfillmentOption                     smithy.SchemaExtensions
-	eFulfillmentOption_sageMakerModelFulfillmentOption                         smithy.SchemaExtensions
-	e_FulfillmentOptionsList                                                   smithy.SchemaExtensions
-	e_FulfillmentOptionsList_member                                            smithy.SchemaExtensions
-	eFulfillmentOptionSummary                                                  smithy.SchemaExtensions
-	eFulfillmentOptionSummary_fulfillmentOptionType                            smithy.SchemaExtensions
-	eFulfillmentOptionSummary_displayName                                      smithy.SchemaExtensions
-	e_FulfillmentOptionSummaryList                                             smithy.SchemaExtensions
-	e_FulfillmentOptionSummaryList_member                                      smithy.SchemaExtensions
-	eFulfillmentOptionType                                                     smithy.SchemaExtensions
-	eFulfillmentOptionType_AMAZON_MACHINE_IMAGE                                smithy.SchemaExtensions
-	eFulfillmentOptionType_API                                                 smithy.SchemaExtensions
-	eFulfillmentOptionType_CLOUDFORMATION_TEMPLATE                             smithy.SchemaExtensions
-	eFulfillmentOptionType_CONTAINER                                           smithy.SchemaExtensions
-	eFulfillmentOptionType_HELM                                                smithy.SchemaExtensions
-	eFulfillmentOptionType_EKS_ADD_ON                                          smithy.SchemaExtensions
-	eFulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT                         smithy.SchemaExtensions
-	eFulfillmentOptionType_DATA_EXCHANGE                                       smithy.SchemaExtensions
-	eFulfillmentOptionType_PROFESSIONAL_SERVICES                               smithy.SchemaExtensions
-	eFulfillmentOptionType_SAAS                                                smithy.SchemaExtensions
-	eFulfillmentOptionType_SAGEMAKER_ALGORITHM                                 smithy.SchemaExtensions
-	eFulfillmentOptionType_SAGEMAKER_MODEL                                     smithy.SchemaExtensions
-	eGrantItem                                                                 smithy.SchemaExtensions
-	eGrantItem_dimensionKey                                                    smithy.SchemaExtensions
-	eGrantItem_displayName                                                     smithy.SchemaExtensions
-	eGrantItem_description                                                     smithy.SchemaExtensions
-	eGrantItem_dimensionLabels                                                 smithy.SchemaExtensions
-	eGrantItem_unit                                                            smithy.SchemaExtensions
-	eGrantItem_maxQuantity                                                     smithy.SchemaExtensions
-	e_GrantList                                                                smithy.SchemaExtensions
-	e_GrantList_member                                                         smithy.SchemaExtensions
-	eHelmFulfillmentOption                                                     smithy.SchemaExtensions
-	eHelmFulfillmentOption_fulfillmentOptionId                                 smithy.SchemaExtensions
-	eHelmFulfillmentOption_fulfillmentOptionName                               smithy.SchemaExtensions
-	eHelmFulfillmentOption_fulfillmentOptionType                               smithy.SchemaExtensions
-	eHelmFulfillmentOption_fulfillmentOptionDisplayName                        smithy.SchemaExtensions
-	eHelmFulfillmentOption_fulfillmentOptionVersion                            smithy.SchemaExtensions
-	eHelmFulfillmentOption_operatingSystems                                    smithy.SchemaExtensions
-	eHelmFulfillmentOption_releaseNotes                                        smithy.SchemaExtensions
-	eHelmFulfillmentOption_awsSupportedServices                                smithy.SchemaExtensions
-	eHelmFulfillmentOption_usageInstructions                                   smithy.SchemaExtensions
-	eHelmOperatingSystem                                                       smithy.SchemaExtensions
-	eHelmOperatingSystem_operatingSystemFamilyName                             smithy.SchemaExtensions
-	eHelmOperatingSystem_operatingSystemName                                   smithy.SchemaExtensions
-	e_HelmOperatingSystemList                                                  smithy.SchemaExtensions
-	e_HelmOperatingSystemList_member                                           smithy.SchemaExtensions
-	e_HighlightList                                                            smithy.SchemaExtensions
-	e_HighlightList_member                                                     smithy.SchemaExtensions
-	eInternalServerException                                                   smithy.SchemaExtensions
-	eInternalServerException_message                                           smithy.SchemaExtensions
-	eLegalDocumentType                                                         smithy.SchemaExtensions
-	eLegalDocumentType_CUSTOM_EULA                                             smithy.SchemaExtensions
-	eLegalDocumentType_CUSTOM_DSA                                              smithy.SchemaExtensions
-	eLegalDocumentType_ENTERPRISE_EULA                                         smithy.SchemaExtensions
-	eLegalDocumentType_STANDARD_EULA                                           smithy.SchemaExtensions
-	eLegalDocumentType_STANDARD_DSA                                            smithy.SchemaExtensions
-	eLegalTerm                                                                 smithy.SchemaExtensions
-	eLegalTerm_id                                                              smithy.SchemaExtensions
-	eLegalTerm_type                                                            smithy.SchemaExtensions
-	eLegalTerm_documents                                                       smithy.SchemaExtensions
-	eListingAssociatedEntity                                                   smithy.SchemaExtensions
-	eListingAssociatedEntity_product                                           smithy.SchemaExtensions
-	eListingAssociatedEntity_offer                                             smithy.SchemaExtensions
-	e_ListingAssociatedEntityList                                              smithy.SchemaExtensions
-	e_ListingAssociatedEntityList_member                                       smithy.SchemaExtensions
-	eListingAttributeResults                                                   smithy.SchemaExtensions
-	eListingAttributeResults_caseStudy                                         smithy.SchemaExtensions
-	eListingAttributeResults_specializationDetail                              smithy.SchemaExtensions
-	eListingAttributeResults_trustCenterSource                                 smithy.SchemaExtensions
-	eListingAttributeResults_trustCenterCertification                          smithy.SchemaExtensions
-	eListingAttributeResults_trustCenterDocument                               smithy.SchemaExtensions
-	eListingAttributeResults_trustCenterControl                                smithy.SchemaExtensions
-	eListingAttributeResults_trustCenterFaq                                    smithy.SchemaExtensions
-	eListingAttributeResults_trustCenterUpdate                                 smithy.SchemaExtensions
-	e_ListingAttributeResultsList                                              smithy.SchemaExtensions
-	e_ListingAttributeResultsList_member                                       smithy.SchemaExtensions
-	eListingAttributeType                                                      smithy.SchemaExtensions
-	eListingAttributeType_CASE_STUDY                                           smithy.SchemaExtensions
-	eListingAttributeType_SPECIALIZATION_DETAIL                                smithy.SchemaExtensions
-	eListingAttributeType_TRUST_CENTER_SOURCE                                  smithy.SchemaExtensions
-	eListingAttributeType_TRUST_CENTER_CERTIFICATION                           smithy.SchemaExtensions
-	eListingAttributeType_TRUST_CENTER_DOCUMENT                                smithy.SchemaExtensions
-	eListingAttributeType_TRUST_CENTER_CONTROL                                 smithy.SchemaExtensions
-	eListingAttributeType_TRUST_CENTER_FAQ                                     smithy.SchemaExtensions
-	eListingAttributeType_TRUST_CENTER_UPDATE                                  smithy.SchemaExtensions
-	e_ListingAttributeTypeList                                                 smithy.SchemaExtensions
-	e_ListingAttributeTypeList_member                                          smithy.SchemaExtensions
-	eListingBadge                                                              smithy.SchemaExtensions
-	eListingBadge_displayName                                                  smithy.SchemaExtensions
-	eListingBadge_badgeType                                                    smithy.SchemaExtensions
-	e_ListingBadgeList                                                         smithy.SchemaExtensions
-	e_ListingBadgeList_member                                                  smithy.SchemaExtensions
-	eListingBadgeType                                                          smithy.SchemaExtensions
-	eListingBadgeType_AWS_FREE_TIER                                            smithy.SchemaExtensions
-	eListingBadgeType_FREE_TRIAL                                               smithy.SchemaExtensions
-	eListingBadgeType_DEPLOYED_ON_AWS                                          smithy.SchemaExtensions
-	eListingBadgeType_QUICK_LAUNCH                                             smithy.SchemaExtensions
-	eListingBadgeType_MULTI_PRODUCT                                            smithy.SchemaExtensions
-	eListingFacet                                                              smithy.SchemaExtensions
-	eListingFacet_value                                                        smithy.SchemaExtensions
-	eListingFacet_displayName                                                  smithy.SchemaExtensions
-	eListingFacet_parent                                                       smithy.SchemaExtensions
-	eListingFacet_count                                                        smithy.SchemaExtensions
-	e_ListingFacetList                                                         smithy.SchemaExtensions
-	e_ListingFacetList_member                                                  smithy.SchemaExtensions
-	e_ListingId                                                                smithy.SchemaExtensions
-	eListingSummary                                                            smithy.SchemaExtensions
-	eListingSummary_listingId                                                  smithy.SchemaExtensions
-	eListingSummary_listingName                                                smithy.SchemaExtensions
-	eListingSummary_publisher                                                  smithy.SchemaExtensions
-	eListingSummary_fulfillmentOptionSummaries                                 smithy.SchemaExtensions
-	eListingSummary_catalog                                                    smithy.SchemaExtensions
-	eListingSummary_shortDescription                                           smithy.SchemaExtensions
-	eListingSummary_logoThumbnailUrl                                           smithy.SchemaExtensions
-	eListingSummary_categories                                                 smithy.SchemaExtensions
-	eListingSummary_badges                                                     smithy.SchemaExtensions
-	eListingSummary_reviewSummary                                              smithy.SchemaExtensions
-	eListingSummary_pricingModels                                              smithy.SchemaExtensions
-	eListingSummary_pricingUnits                                               smithy.SchemaExtensions
-	eListingSummary_associatedEntities                                         smithy.SchemaExtensions
-	eListingSummary_trustCenterSummary                                         smithy.SchemaExtensions
-	eListingSummary_caseStudiesSummary                                         smithy.SchemaExtensions
-	eListingSummary_useCaseSummary                                             smithy.SchemaExtensions
-	eListingSummary_sellerEngagements                                          smithy.SchemaExtensions
-	eListingSummaryAssociatedEntity                                            smithy.SchemaExtensions
-	eListingSummaryAssociatedEntity_product                                    smithy.SchemaExtensions
-	e_ListingSummaryAssociatedEntityList                                       smithy.SchemaExtensions
-	e_ListingSummaryAssociatedEntityList_member                                smithy.SchemaExtensions
-	e_ListingSummaryList                                                       smithy.SchemaExtensions
-	e_ListingSummaryList_member                                                smithy.SchemaExtensions
-	e_Locale                                                                   smithy.SchemaExtensions
-	e_MaxResults                                                               smithy.SchemaExtensions
-	eNetPaymentTerm                                                            smithy.SchemaExtensions
-	eNetPaymentTerm_id                                                         smithy.SchemaExtensions
-	eNetPaymentTerm_type                                                       smithy.SchemaExtensions
-	eNetPaymentTerm_paymentDuePeriod                                           smithy.SchemaExtensions
-	e_NextToken                                                                smithy.SchemaExtensions
-	e_NonEmptyString                                                           smithy.SchemaExtensions
-	e_NonNegativeCount                                                         smithy.SchemaExtensions
-	e_NullableString                                                           smithy.SchemaExtensions
-	eOfferAssociatedEntity                                                     smithy.SchemaExtensions
-	eOfferAssociatedEntity_product                                             smithy.SchemaExtensions
-	eOfferAssociatedEntity_offerSet                                            smithy.SchemaExtensions
-	e_OfferAssociatedEntityList                                                smithy.SchemaExtensions
-	e_OfferAssociatedEntityList_member                                         smithy.SchemaExtensions
-	e_OfferId                                                                  smithy.SchemaExtensions
-	eOfferInformation                                                          smithy.SchemaExtensions
-	eOfferInformation_offerId                                                  smithy.SchemaExtensions
-	eOfferInformation_offerName                                                smithy.SchemaExtensions
-	eOfferInformation_sellerOfRecord                                           smithy.SchemaExtensions
-	eOfferSetAssociatedEntity                                                  smithy.SchemaExtensions
-	eOfferSetAssociatedEntity_product                                          smithy.SchemaExtensions
-	eOfferSetAssociatedEntity_offer                                            smithy.SchemaExtensions
-	e_OfferSetAssociatedEntityList                                             smithy.SchemaExtensions
-	e_OfferSetAssociatedEntityList_member                                      smithy.SchemaExtensions
-	e_OfferSetId                                                               smithy.SchemaExtensions
-	eOfferSetInformation                                                       smithy.SchemaExtensions
-	eOfferSetInformation_offerSetId                                            smithy.SchemaExtensions
-	eOfferSetInformation_sellerOfRecord                                        smithy.SchemaExtensions
-	eOfferTerm                                                                 smithy.SchemaExtensions
-	eOfferTerm_byolPricingTerm                                                 smithy.SchemaExtensions
-	eOfferTerm_configurableUpfrontPricingTerm                                  smithy.SchemaExtensions
-	eOfferTerm_fixedUpfrontPricingTerm                                         smithy.SchemaExtensions
-	eOfferTerm_freeTrialPricingTerm                                            smithy.SchemaExtensions
-	eOfferTerm_legalTerm                                                       smithy.SchemaExtensions
-	eOfferTerm_paymentScheduleTerm                                             smithy.SchemaExtensions
-	eOfferTerm_recurringPaymentTerm                                            smithy.SchemaExtensions
-	eOfferTerm_renewalTerm                                                     smithy.SchemaExtensions
-	eOfferTerm_supportTerm                                                     smithy.SchemaExtensions
-	eOfferTerm_usageBasedPricingTerm                                           smithy.SchemaExtensions
-	eOfferTerm_validityTerm                                                    smithy.SchemaExtensions
-	eOfferTerm_variablePaymentTerm                                             smithy.SchemaExtensions
-	eOfferTerm_netPaymentTerm                                                  smithy.SchemaExtensions
-	e_OfferTermsList                                                           smithy.SchemaExtensions
-	e_OfferTermsList_member                                                    smithy.SchemaExtensions
-	ePaymentScheduleEntry                                                      smithy.SchemaExtensions
-	ePaymentScheduleEntry_chargeDateOffset                                     smithy.SchemaExtensions
-	ePaymentScheduleEntry_chargePercentage                                     smithy.SchemaExtensions
-	ePaymentScheduleEntry_dayOfMonth                                           smithy.SchemaExtensions
-	e_PaymentScheduleEntryList                                                 smithy.SchemaExtensions
-	e_PaymentScheduleEntryList_member                                          smithy.SchemaExtensions
-	ePaymentScheduleTerm                                                       smithy.SchemaExtensions
-	ePaymentScheduleTerm_id                                                    smithy.SchemaExtensions
-	ePaymentScheduleTerm_type                                                  smithy.SchemaExtensions
-	ePaymentScheduleTerm_currencyCode                                          smithy.SchemaExtensions
-	ePaymentScheduleTerm_schedule                                              smithy.SchemaExtensions
-	ePaymentScheduleTermTemplate                                               smithy.SchemaExtensions
-	ePaymentScheduleTermTemplate_schedule                                      smithy.SchemaExtensions
-	ePercentageRange                                                           smithy.SchemaExtensions
-	ePercentageRange_minimumValue                                              smithy.SchemaExtensions
-	ePercentageRange_maximumValue                                              smithy.SchemaExtensions
-	ePercentageRange_defaultValue                                              smithy.SchemaExtensions
-	ePriceIncrease                                                             smithy.SchemaExtensions
-	ePriceIncrease_fixedPercentage                                             smithy.SchemaExtensions
-	ePriceIncrease_percentageRange                                             smithy.SchemaExtensions
-	ePricingModel                                                              smithy.SchemaExtensions
-	ePricingModel_pricingModelType                                             smithy.SchemaExtensions
-	ePricingModel_displayName                                                  smithy.SchemaExtensions
-	e_PricingModelList                                                         smithy.SchemaExtensions
-	e_PricingModelList_member                                                  smithy.SchemaExtensions
-	ePricingModelType                                                          smithy.SchemaExtensions
-	ePricingModelType_USAGE                                                    smithy.SchemaExtensions
-	ePricingModelType_CONTRACT                                                 smithy.SchemaExtensions
-	ePricingModelType_BYOL                                                     smithy.SchemaExtensions
-	ePricingModelType_FREE                                                     smithy.SchemaExtensions
-	ePricingUnit                                                               smithy.SchemaExtensions
-	ePricingUnit_pricingUnitType                                               smithy.SchemaExtensions
-	ePricingUnit_displayName                                                   smithy.SchemaExtensions
-	e_PricingUnitList                                                          smithy.SchemaExtensions
-	e_PricingUnitList_member                                                   smithy.SchemaExtensions
-	ePricingUnitType                                                           smithy.SchemaExtensions
-	ePricingUnitType_USERS                                                     smithy.SchemaExtensions
-	ePricingUnitType_HOSTS                                                     smithy.SchemaExtensions
-	ePricingUnitType_BANDWIDTH                                                 smithy.SchemaExtensions
-	ePricingUnitType_DATA                                                      smithy.SchemaExtensions
-	ePricingUnitType_TIERS                                                     smithy.SchemaExtensions
-	ePricingUnitType_REQUESTS                                                  smithy.SchemaExtensions
-	ePricingUnitType_UNITS                                                     smithy.SchemaExtensions
-	e_ProductId                                                                smithy.SchemaExtensions
-	eProductInformation                                                        smithy.SchemaExtensions
-	eProductInformation_productId                                              smithy.SchemaExtensions
-	eProductInformation_productName                                            smithy.SchemaExtensions
-	eProductInformation_manufacturer                                           smithy.SchemaExtensions
-	eProfessionalServicesFulfillmentOption                                     smithy.SchemaExtensions
-	eProfessionalServicesFulfillmentOption_fulfillmentOptionId                 smithy.SchemaExtensions
-	eProfessionalServicesFulfillmentOption_fulfillmentOptionType               smithy.SchemaExtensions
-	eProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName        smithy.SchemaExtensions
-	ePromotionalEmbeddedImage                                                  smithy.SchemaExtensions
-	ePromotionalEmbeddedImage_title                                            smithy.SchemaExtensions
-	ePromotionalEmbeddedImage_url                                              smithy.SchemaExtensions
-	ePromotionalEmbeddedImage_description                                      smithy.SchemaExtensions
-	ePromotionalEmbeddedVideo                                                  smithy.SchemaExtensions
-	ePromotionalEmbeddedVideo_title                                            smithy.SchemaExtensions
-	ePromotionalEmbeddedVideo_url                                              smithy.SchemaExtensions
-	ePromotionalEmbeddedVideo_preview                                          smithy.SchemaExtensions
-	ePromotionalEmbeddedVideo_thumbnail                                        smithy.SchemaExtensions
-	ePromotionalEmbeddedVideo_description                                      smithy.SchemaExtensions
-	ePromotionalMedia                                                          smithy.SchemaExtensions
-	ePromotionalMedia_embeddedImage                                            smithy.SchemaExtensions
-	ePromotionalMedia_embeddedVideo                                            smithy.SchemaExtensions
-	e_PromotionalMediaList                                                     smithy.SchemaExtensions
-	e_PromotionalMediaList_member                                              smithy.SchemaExtensions
-	ePurchaseIndicator                                                         smithy.SchemaExtensions
-	ePurchaseIndicator_indicatorType                                           smithy.SchemaExtensions
-	e_PurchaseIndicatorList                                                    smithy.SchemaExtensions
-	e_PurchaseIndicatorList_member                                             smithy.SchemaExtensions
-	ePurchaseIndicatorType                                                     smithy.SchemaExtensions
-	ePurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION                      smithy.SchemaExtensions
-	ePurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION              smithy.SchemaExtensions
-	ePurchaseOptionAssociatedEntity                                            smithy.SchemaExtensions
-	ePurchaseOptionAssociatedEntity_product                                    smithy.SchemaExtensions
-	ePurchaseOptionAssociatedEntity_offer                                      smithy.SchemaExtensions
-	ePurchaseOptionAssociatedEntity_offerSet                                   smithy.SchemaExtensions
-	e_PurchaseOptionAssociatedEntityList                                       smithy.SchemaExtensions
-	e_PurchaseOptionAssociatedEntityList_member                                smithy.SchemaExtensions
-	ePurchaseOptionBadge                                                       smithy.SchemaExtensions
-	ePurchaseOptionBadge_displayName                                           smithy.SchemaExtensions
-	ePurchaseOptionBadge_badgeType                                             smithy.SchemaExtensions
-	e_PurchaseOptionBadgeList                                                  smithy.SchemaExtensions
-	e_PurchaseOptionBadgeList_member                                           smithy.SchemaExtensions
-	ePurchaseOptionBadgeType                                                   smithy.SchemaExtensions
-	ePurchaseOptionBadgeType_PRIVATE_PRICING                                   smithy.SchemaExtensions
-	ePurchaseOptionBadgeType_FUTURE_DATED                                      smithy.SchemaExtensions
-	ePurchaseOptionBadgeType_REPLACEMENT_OFFER                                 smithy.SchemaExtensions
-	ePurchaseOptionBadgeType_AUTO_RENEW                                        smithy.SchemaExtensions
-	ePurchaseOptionFilter                                                      smithy.SchemaExtensions
-	ePurchaseOptionFilter_filterType                                           smithy.SchemaExtensions
-	ePurchaseOptionFilter_filterValues                                         smithy.SchemaExtensions
-	e_PurchaseOptionFilterList                                                 smithy.SchemaExtensions
-	e_PurchaseOptionFilterList_member                                          smithy.SchemaExtensions
-	ePurchaseOptionFilterType                                                  smithy.SchemaExtensions
-	ePurchaseOptionFilterType_PRODUCT_ID                                       smithy.SchemaExtensions
-	ePurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID                      smithy.SchemaExtensions
-	ePurchaseOptionFilterType_PURCHASE_OPTION_TYPE                             smithy.SchemaExtensions
-	ePurchaseOptionFilterType_VISIBILITY_SCOPE                                 smithy.SchemaExtensions
-	ePurchaseOptionFilterType_AVAILABILITY_STATUS                              smithy.SchemaExtensions
-	e_PurchaseOptionFilterValue                                                smithy.SchemaExtensions
-	e_PurchaseOptionFilterValueList                                            smithy.SchemaExtensions
-	e_PurchaseOptionFilterValueList_member                                     smithy.SchemaExtensions
-	ePurchaseOptionSummary                                                     smithy.SchemaExtensions
-	ePurchaseOptionSummary_purchaseOptionId                                    smithy.SchemaExtensions
-	ePurchaseOptionSummary_catalog                                             smithy.SchemaExtensions
-	ePurchaseOptionSummary_purchaseOptionType                                  smithy.SchemaExtensions
-	ePurchaseOptionSummary_purchaseOptionName                                  smithy.SchemaExtensions
-	ePurchaseOptionSummary_availableFromTime                                   smithy.SchemaExtensions
-	ePurchaseOptionSummary_expirationTime                                      smithy.SchemaExtensions
-	ePurchaseOptionSummary_sellerOfRecord                                      smithy.SchemaExtensions
-	ePurchaseOptionSummary_badges                                              smithy.SchemaExtensions
-	ePurchaseOptionSummary_associatedEntities                                  smithy.SchemaExtensions
-	e_PurchaseOptionSummaryList                                                smithy.SchemaExtensions
-	e_PurchaseOptionSummaryList_member                                         smithy.SchemaExtensions
-	ePurchaseOptionType                                                        smithy.SchemaExtensions
-	ePurchaseOptionType_OFFER                                                  smithy.SchemaExtensions
-	ePurchaseOptionType_OFFERSET                                               smithy.SchemaExtensions
-	eRateCardConstraintType                                                    smithy.SchemaExtensions
-	eRateCardConstraintType_ALLOWED                                            smithy.SchemaExtensions
-	eRateCardConstraintType_DISALLOWED                                         smithy.SchemaExtensions
-	eRateCardItem                                                              smithy.SchemaExtensions
-	eRateCardItem_dimensionKey                                                 smithy.SchemaExtensions
-	eRateCardItem_displayName                                                  smithy.SchemaExtensions
-	eRateCardItem_description                                                  smithy.SchemaExtensions
-	eRateCardItem_dimensionLabels                                              smithy.SchemaExtensions
-	eRateCardItem_unit                                                         smithy.SchemaExtensions
-	eRateCardItem_price                                                        smithy.SchemaExtensions
-	eRateCardItem_regionalPrices                                               smithy.SchemaExtensions
-	e_RateCardList                                                             smithy.SchemaExtensions
-	e_RateCardList_member                                                      smithy.SchemaExtensions
-	eRecurringPaymentTerm                                                      smithy.SchemaExtensions
-	eRecurringPaymentTerm_id                                                   smithy.SchemaExtensions
-	eRecurringPaymentTerm_type                                                 smithy.SchemaExtensions
-	eRecurringPaymentTerm_currencyCode                                         smithy.SchemaExtensions
-	eRecurringPaymentTerm_billingPeriod                                        smithy.SchemaExtensions
-	eRecurringPaymentTerm_price                                                smithy.SchemaExtensions
-	eRegionalPrice                                                             smithy.SchemaExtensions
-	eRegionalPrice_region                                                      smithy.SchemaExtensions
-	eRegionalPrice_displayName                                                 smithy.SchemaExtensions
-	eRegionalPrice_price                                                       smithy.SchemaExtensions
-	e_RegionalPriceList                                                        smithy.SchemaExtensions
-	e_RegionalPriceList_member                                                 smithy.SchemaExtensions
-	eRenewalTerm                                                               smithy.SchemaExtensions
-	eRenewalTerm_id                                                            smithy.SchemaExtensions
-	eRenewalTerm_type                                                          smithy.SchemaExtensions
-	eRenewalTerm_maxRenewals                                                   smithy.SchemaExtensions
-	eRenewalTerm_lockoutPeriod                                                 smithy.SchemaExtensions
-	eRenewalTerm_adjustmentDeadline                                            smithy.SchemaExtensions
-	eRenewalTerm_priceIncrease                                                 smithy.SchemaExtensions
-	eRenewalTerm_termTemplates                                                 smithy.SchemaExtensions
-	eResource                                                                  smithy.SchemaExtensions
-	eResource_resourceType                                                     smithy.SchemaExtensions
-	eResource_contentType                                                      smithy.SchemaExtensions
-	eResource_value                                                            smithy.SchemaExtensions
-	eResource_displayName                                                      smithy.SchemaExtensions
-	eResourceContentType                                                       smithy.SchemaExtensions
-	eResourceContentType_EMAIL                                                 smithy.SchemaExtensions
-	eResourceContentType_PHONE_NUMBER                                          smithy.SchemaExtensions
-	eResourceContentType_LINK                                                  smithy.SchemaExtensions
-	eResourceContentType_OTHER                                                 smithy.SchemaExtensions
-	e_ResourceList                                                             smithy.SchemaExtensions
-	e_ResourceList_member                                                      smithy.SchemaExtensions
-	eResourceNotFoundException                                                 smithy.SchemaExtensions
-	eResourceNotFoundException_message                                         smithy.SchemaExtensions
-	eResourceType                                                              smithy.SchemaExtensions
-	eResourceType_MANUFACTURER_SUPPORT                                         smithy.SchemaExtensions
-	eResourceType_MANUFACTURER_INSTRUCTIONS                                    smithy.SchemaExtensions
-	eReviewSourceId                                                            smithy.SchemaExtensions
-	eReviewSourceId_AWS_MARKETPLACE                                            smithy.SchemaExtensions
-	eReviewSourceId_G2                                                         smithy.SchemaExtensions
-	eReviewSourceId_PEERSPOT                                                   smithy.SchemaExtensions
-	eReviewSourceSummary                                                       smithy.SchemaExtensions
-	eReviewSourceSummary_sourceName                                            smithy.SchemaExtensions
-	eReviewSourceSummary_sourceId                                              smithy.SchemaExtensions
-	eReviewSourceSummary_sourceUrl                                             smithy.SchemaExtensions
-	eReviewSourceSummary_averageRating                                         smithy.SchemaExtensions
-	eReviewSourceSummary_totalReviews                                          smithy.SchemaExtensions
-	e_ReviewSourceSummaryList                                                  smithy.SchemaExtensions
-	e_ReviewSourceSummaryList_member                                           smithy.SchemaExtensions
-	eReviewSummary                                                             smithy.SchemaExtensions
-	eReviewSummary_reviewSourceSummaries                                       smithy.SchemaExtensions
-	eSaasCloudFormationDeploymentTemplate                                      smithy.SchemaExtensions
-	eSaasCloudFormationDeploymentTemplate_templateName                         smithy.SchemaExtensions
-	eSaasCloudFormationDeploymentTemplate_description                          smithy.SchemaExtensions
-	eSaasCloudFormationDeploymentTemplate_defaultStackName                     smithy.SchemaExtensions
-	eSaasCloudFormationDeploymentTemplate_templateUrl                          smithy.SchemaExtensions
-	eSaasCloudFormationDeploymentTemplate_iamPolicy                            smithy.SchemaExtensions
-	eSaasDeploymentTemplate                                                    smithy.SchemaExtensions
-	eSaasDeploymentTemplate_cloudFormationDeploymentTemplate                   smithy.SchemaExtensions
-	e_SaasDeploymentTemplateList                                               smithy.SchemaExtensions
-	e_SaasDeploymentTemplateList_member                                        smithy.SchemaExtensions
-	eSaasFulfillmentOption                                                     smithy.SchemaExtensions
-	eSaasFulfillmentOption_fulfillmentOptionId                                 smithy.SchemaExtensions
-	eSaasFulfillmentOption_fulfillmentOptionType                               smithy.SchemaExtensions
-	eSaasFulfillmentOption_fulfillmentOptionDisplayName                        smithy.SchemaExtensions
-	eSaasFulfillmentOption_fulfillmentUrl                                      smithy.SchemaExtensions
-	eSaasFulfillmentOption_usageInstructions                                   smithy.SchemaExtensions
-	eSaasFulfillmentOption_availableFromTime                                   smithy.SchemaExtensions
-	eSaasFulfillmentOption_launchUrl                                           smithy.SchemaExtensions
-	eSaasFulfillmentOption_quickLaunch                                         smithy.SchemaExtensions
-	eSaasFulfillmentOption_deploymentTemplates                                 smithy.SchemaExtensions
-	eSaasQuickLaunchStatus                                                     smithy.SchemaExtensions
-	eSaasQuickLaunchStatus_ENABLED                                             smithy.SchemaExtensions
-	eSaasQuickLaunchStatus_DISABLED                                            smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption                                       smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionId                   smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionType                 smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName          smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion              smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_releaseNotes                          smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_usageInstructions                     smithy.SchemaExtensions
-	eSageMakerAlgorithmFulfillmentOption_recommendation                        smithy.SchemaExtensions
-	eSageMakerAlgorithmRecommendation                                          smithy.SchemaExtensions
-	eSageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType    smithy.SchemaExtensions
-	eSageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType smithy.SchemaExtensions
-	eSageMakerAlgorithmRecommendation_recommendedTrainingInstanceType          smithy.SchemaExtensions
-	e_SageMakerModelContentTypeList                                            smithy.SchemaExtensions
-	e_SageMakerModelContentTypeList_member                                     smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption                                           smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_fulfillmentOptionId                       smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_fulfillmentOptionType                     smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_fulfillmentOptionDisplayName              smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_fulfillmentOptionVersion                  smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_releaseNotes                              smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_usageInstructions                         smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_recommendation                            smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_supportedContentTypes                     smithy.SchemaExtensions
-	eSageMakerModelFulfillmentOption_supportedResponseMimeTypes                smithy.SchemaExtensions
-	eSageMakerModelRecommendation                                              smithy.SchemaExtensions
-	eSageMakerModelRecommendation_recommendedBatchTransformInstanceType        smithy.SchemaExtensions
-	eSageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType     smithy.SchemaExtensions
-	e_SageMakerModelResponseMimeTypeList                                       smithy.SchemaExtensions
-	e_SageMakerModelResponseMimeTypeList_member                                smithy.SchemaExtensions
-	eScheduleItem                                                              smithy.SchemaExtensions
-	eScheduleItem_chargeDate                                                   smithy.SchemaExtensions
-	eScheduleItem_chargeAmount                                                 smithy.SchemaExtensions
-	e_ScheduleList                                                             smithy.SchemaExtensions
-	e_ScheduleList_member                                                      smithy.SchemaExtensions
-	eSearchFacetType                                                           smithy.SchemaExtensions
-	eSearchFacetType_AVERAGE_CUSTOMER_RATING                                   smithy.SchemaExtensions
-	eSearchFacetType_CATEGORY                                                  smithy.SchemaExtensions
-	eSearchFacetType_PUBLISHER                                                 smithy.SchemaExtensions
-	eSearchFacetType_FULFILLMENT_OPTION_TYPE                                   smithy.SchemaExtensions
-	eSearchFacetType_PRICING_MODEL                                             smithy.SchemaExtensions
-	eSearchFacetType_PRICING_UNIT                                              smithy.SchemaExtensions
-	eSearchFacetType_DEPLOYED_ON_AWS                                           smithy.SchemaExtensions
-	eSearchFacetType_NUMBER_OF_PRODUCTS                                        smithy.SchemaExtensions
-	eSearchFacetType_CERTIFICATES                                              smithy.SchemaExtensions
-	eSearchFacetType_SPECIALIZATION                                            smithy.SchemaExtensions
-	eSearchFacetType_SPECIALIZATION_CATEGORY                                   smithy.SchemaExtensions
-	eSearchFacetType_SELLER_ENGAGEMENT                                         smithy.SchemaExtensions
-	eSearchFacetType_TRUST_CENTER                                              smithy.SchemaExtensions
-	eSearchFilter                                                              smithy.SchemaExtensions
-	eSearchFilter_filterType                                                   smithy.SchemaExtensions
-	eSearchFilter_filterValues                                                 smithy.SchemaExtensions
-	e_SearchFilterList                                                         smithy.SchemaExtensions
-	e_SearchFilterList_member                                                  smithy.SchemaExtensions
-	eSearchFilterType                                                          smithy.SchemaExtensions
-	eSearchFilterType_MIN_AVERAGE_CUSTOMER_RATING                              smithy.SchemaExtensions
-	eSearchFilterType_MAX_AVERAGE_CUSTOMER_RATING                              smithy.SchemaExtensions
-	eSearchFilterType_CATEGORY                                                 smithy.SchemaExtensions
-	eSearchFilterType_PUBLISHER                                                smithy.SchemaExtensions
-	eSearchFilterType_FULFILLMENT_OPTION_TYPE                                  smithy.SchemaExtensions
-	eSearchFilterType_PRICING_MODEL                                            smithy.SchemaExtensions
-	eSearchFilterType_PRICING_UNIT                                             smithy.SchemaExtensions
-	eSearchFilterType_DEPLOYED_ON_AWS                                          smithy.SchemaExtensions
-	eSearchFilterType_NUMBER_OF_PRODUCTS                                       smithy.SchemaExtensions
-	eSearchFilterType_CERTIFICATES                                             smithy.SchemaExtensions
-	eSearchFilterType_PRODUCT_ID                                               smithy.SchemaExtensions
-	eSearchFilterType_SPECIALIZATION                                           smithy.SchemaExtensions
-	eSearchFilterType_SPECIALIZATION_CATEGORY                                  smithy.SchemaExtensions
-	eSearchFilterType_SELLER_ENGAGEMENT                                        smithy.SchemaExtensions
-	eSearchFilterType_TRUST_CENTER                                             smithy.SchemaExtensions
-	e_SearchFilterValue                                                        smithy.SchemaExtensions
-	e_SearchFilterValueList                                                    smithy.SchemaExtensions
-	e_SearchFilterValueList_member                                             smithy.SchemaExtensions
-	eSearchListingsSortBy                                                      smithy.SchemaExtensions
-	eSearchListingsSortBy_RELEVANCE                                            smithy.SchemaExtensions
-	eSearchListingsSortBy_AVERAGE_CUSTOMER_RATING                              smithy.SchemaExtensions
-	eSearchListingsSortOrder                                                   smithy.SchemaExtensions
-	eSearchListingsSortOrder_DESCENDING                                        smithy.SchemaExtensions
-	eSearchListingsSortOrder_ASCENDING                                         smithy.SchemaExtensions
-	e_SearchText                                                               smithy.SchemaExtensions
-	eSelector                                                                  smithy.SchemaExtensions
-	eSelector_type                                                             smithy.SchemaExtensions
-	eSelector_value                                                            smithy.SchemaExtensions
-	eSelectorType                                                              smithy.SchemaExtensions
-	eSelectorType_DURATION                                                     smithy.SchemaExtensions
-	eSellerEngagement                                                          smithy.SchemaExtensions
-	eSellerEngagement_engagementType                                           smithy.SchemaExtensions
-	eSellerEngagement_contentType                                              smithy.SchemaExtensions
-	eSellerEngagement_value                                                    smithy.SchemaExtensions
-	eSellerEngagementContentType                                               smithy.SchemaExtensions
-	eSellerEngagementContentType_LINK                                          smithy.SchemaExtensions
-	e_SellerEngagementList                                                     smithy.SchemaExtensions
-	e_SellerEngagementList_member                                              smithy.SchemaExtensions
-	eSellerEngagementType                                                      smithy.SchemaExtensions
-	eSellerEngagementType_REQUEST_FOR_PRIVATE_OFFER                            smithy.SchemaExtensions
-	eSellerEngagementType_REQUEST_FOR_DEMO                                     smithy.SchemaExtensions
-	eSellerEngagementType_EXPRESS_PRIVATE_OFFER                                smithy.SchemaExtensions
-	eSellerEngagementType_BUY_NOW                                              smithy.SchemaExtensions
-	eSellerEngagementType_TRY_FOR_FREE                                         smithy.SchemaExtensions
-	eSellerInformation                                                         smithy.SchemaExtensions
-	eSellerInformation_sellerProfileId                                         smithy.SchemaExtensions
-	eSellerInformation_displayName                                             smithy.SchemaExtensions
-	e_SellerProfileId                                                          smithy.SchemaExtensions
-	eSpecialization                                                            smithy.SchemaExtensions
-	eSpecialization_specializationId                                           smithy.SchemaExtensions
-	eSpecialization_specializationName                                         smithy.SchemaExtensions
-	eSpecialization_description                                                smithy.SchemaExtensions
-	eSpecialization_specializationTypes                                        smithy.SchemaExtensions
-	eSpecialization_caseStudyIds                                               smithy.SchemaExtensions
-	eSpecializationCategory                                                    smithy.SchemaExtensions
-	eSpecializationCategory_specializationCategoryId                           smithy.SchemaExtensions
-	eSpecializationCategory_specializationCategoryName                         smithy.SchemaExtensions
-	eSpecializationCategory_parentSpecializationId                             smithy.SchemaExtensions
-	eSpecializationDetail                                                      smithy.SchemaExtensions
-	eSpecializationDetail_specialization                                       smithy.SchemaExtensions
-	eSpecializationDetail_specializationCategory                               smithy.SchemaExtensions
-	e_SpecializationId                                                         smithy.SchemaExtensions
-	eSpecializationType                                                        smithy.SchemaExtensions
-	eSpecializationType_USE_CASE                                               smithy.SchemaExtensions
-	eSpecializationType_INDUSTRY                                               smithy.SchemaExtensions
-	eSpecializationType_SERVICES                                               smithy.SchemaExtensions
-	eSpecializationTypeDetail                                                  smithy.SchemaExtensions
-	eSpecializationTypeDetail_specializationType                               smithy.SchemaExtensions
-	eSpecializationTypeDetail_displayName                                      smithy.SchemaExtensions
-	e_SpecializationTypeList                                                   smithy.SchemaExtensions
-	e_SpecializationTypeList_member                                            smithy.SchemaExtensions
-	eSupportTerm                                                               smithy.SchemaExtensions
-	eSupportTerm_id                                                            smithy.SchemaExtensions
-	eSupportTerm_type                                                          smithy.SchemaExtensions
-	eSupportTerm_refundPolicy                                                  smithy.SchemaExtensions
-	e_TermId                                                                   smithy.SchemaExtensions
-	eTermTemplate                                                              smithy.SchemaExtensions
-	eTermTemplate_paymentScheduleTermTemplate                                  smithy.SchemaExtensions
-	e_TermTemplateList                                                         smithy.SchemaExtensions
-	e_TermTemplateList_member                                                  smithy.SchemaExtensions
-	eTermType                                                                  smithy.SchemaExtensions
-	eTermType_BYOL_PRICING_TERM                                                smithy.SchemaExtensions
-	eTermType_CONFIGURABLE_UPFRONT_PRICING_TERM                                smithy.SchemaExtensions
-	eTermType_FIXED_UPFRONT_PRICING_TERM                                       smithy.SchemaExtensions
-	eTermType_USAGE_BASED_PRICING_TERM                                         smithy.SchemaExtensions
-	eTermType_FREE_TRIAL_PRICING_TERM                                          smithy.SchemaExtensions
-	eTermType_LEGAL_TERM                                                       smithy.SchemaExtensions
-	eTermType_PAYMENT_SCHEDULE_TERM                                            smithy.SchemaExtensions
-	eTermType_RECURRING_PAYMENT_TERM                                           smithy.SchemaExtensions
-	eTermType_RENEWAL_TERM                                                     smithy.SchemaExtensions
-	eTermType_SUPPORT_TERM                                                     smithy.SchemaExtensions
-	eTermType_VALIDITY_TERM                                                    smithy.SchemaExtensions
-	eTermType_VARIABLE_PAYMENT_TERM                                            smithy.SchemaExtensions
-	eTermType_NET_PAYMENT_TERM                                                 smithy.SchemaExtensions
-	eThrottlingException                                                       smithy.SchemaExtensions
-	eThrottlingException_message                                               smithy.SchemaExtensions
-	eTrustCenterCertificationAttribute                                         smithy.SchemaExtensions
-	eTrustCenterCertificationAttribute_certificationType                       smithy.SchemaExtensions
-	eTrustCenterCertificationAttribute_displayName                             smithy.SchemaExtensions
-	eTrustCenterCertificationAttribute_logoUrl                                 smithy.SchemaExtensions
-	eTrustCenterCertificationSummary                                           smithy.SchemaExtensions
-	eTrustCenterCertificationSummary_certificationType                         smithy.SchemaExtensions
-	eTrustCenterCertificationSummary_displayName                               smithy.SchemaExtensions
-	eTrustCenterCertificationSummary_logoUrl                                   smithy.SchemaExtensions
-	e_TrustCenterCertificationSummaryList                                      smithy.SchemaExtensions
-	e_TrustCenterCertificationSummaryList_member                               smithy.SchemaExtensions
-	eTrustCenterControl                                                        smithy.SchemaExtensions
-	eTrustCenterControl_name                                                   smithy.SchemaExtensions
-	eTrustCenterControl_description                                            smithy.SchemaExtensions
-	eTrustCenterControl_domains                                                smithy.SchemaExtensions
-	eTrustCenterControlDomain                                                  smithy.SchemaExtensions
-	eTrustCenterControlDomain_SECURITY                                         smithy.SchemaExtensions
-	eTrustCenterControlDomain_AI_GOVERNANCE                                    smithy.SchemaExtensions
-	eTrustCenterControlDomain_RESILIENCE                                       smithy.SchemaExtensions
-	e_TrustCenterControlDomainList                                             smithy.SchemaExtensions
-	e_TrustCenterControlDomainList_member                                      smithy.SchemaExtensions
-	eTrustCenterDocumentAccessType                                             smithy.SchemaExtensions
-	eTrustCenterDocumentAccessType_DOWNLOAD                                    smithy.SchemaExtensions
-	eTrustCenterDocumentAccessType_VIEW                                        smithy.SchemaExtensions
-	eTrustCenterDocumentAccessType_REQUEST_ACCESS                              smithy.SchemaExtensions
-	eTrustCenterDocumentAttribute                                              smithy.SchemaExtensions
-	eTrustCenterDocumentAttribute_contentType                                  smithy.SchemaExtensions
-	eTrustCenterDocumentAttribute_value                                        smithy.SchemaExtensions
-	eTrustCenterDocumentAttribute_displayName                                  smithy.SchemaExtensions
-	eTrustCenterDocumentAttribute_subjectArea                                  smithy.SchemaExtensions
-	eTrustCenterDocumentAttribute_accessType                                   smithy.SchemaExtensions
-	eTrustCenterFaqAttribute                                                   smithy.SchemaExtensions
-	eTrustCenterFaqAttribute_question                                          smithy.SchemaExtensions
-	eTrustCenterFaqAttribute_answer                                            smithy.SchemaExtensions
-	eTrustCenterFaqAttribute_subjectArea                                       smithy.SchemaExtensions
-	eTrustCenterProvider                                                       smithy.SchemaExtensions
-	eTrustCenterProvider_DRATA                                                 smithy.SchemaExtensions
-	eTrustCenterProvider_VANTA                                                 smithy.SchemaExtensions
-	eTrustCenterProvider_OTHER                                                 smithy.SchemaExtensions
-	eTrustCenterSource                                                         smithy.SchemaExtensions
-	eTrustCenterSource_contentType                                             smithy.SchemaExtensions
-	eTrustCenterSource_value                                                   smithy.SchemaExtensions
-	eTrustCenterSource_displayName                                             smithy.SchemaExtensions
-	eTrustCenterSource_provider                                                smithy.SchemaExtensions
-	eTrustCenterSourceSummary                                                  smithy.SchemaExtensions
-	eTrustCenterSourceSummary_contentType                                      smithy.SchemaExtensions
-	eTrustCenterSourceSummary_value                                            smithy.SchemaExtensions
-	eTrustCenterSourceSummary_displayName                                      smithy.SchemaExtensions
-	eTrustCenterSourceSummary_provider                                         smithy.SchemaExtensions
-	e_TrustCenterSourceSummaryList                                             smithy.SchemaExtensions
-	e_TrustCenterSourceSummaryList_member                                      smithy.SchemaExtensions
-	eTrustCenterSummary                                                        smithy.SchemaExtensions
-	eTrustCenterSummary_sourceSummaries                                        smithy.SchemaExtensions
-	eTrustCenterSummary_certificationSummaries                                 smithy.SchemaExtensions
-	eTrustCenterSummary_totalCertificationCount                                smithy.SchemaExtensions
-	eTrustCenterUpdateAttribute                                                smithy.SchemaExtensions
-	eTrustCenterUpdateAttribute_title                                          smithy.SchemaExtensions
-	eTrustCenterUpdateAttribute_description                                    smithy.SchemaExtensions
-	eTrustCenterUpdateAttribute_publishedTime                                  smithy.SchemaExtensions
-	e_TypeToFacetMap                                                           smithy.SchemaExtensions
-	e_TypeToFacetMap_key                                                       smithy.SchemaExtensions
-	e_TypeToFacetMap_value                                                     smithy.SchemaExtensions
-	e_URL                                                                      smithy.SchemaExtensions
-	eUsageBasedPricingTerm                                                     smithy.SchemaExtensions
-	eUsageBasedPricingTerm_id                                                  smithy.SchemaExtensions
-	eUsageBasedPricingTerm_type                                                smithy.SchemaExtensions
-	eUsageBasedPricingTerm_currencyCode                                        smithy.SchemaExtensions
-	eUsageBasedPricingTerm_rateCards                                           smithy.SchemaExtensions
-	eUsageBasedRateCardItem                                                    smithy.SchemaExtensions
-	eUsageBasedRateCardItem_rateCard                                           smithy.SchemaExtensions
-	e_UsageBasedRateCardList                                                   smithy.SchemaExtensions
-	e_UsageBasedRateCardList_member                                            smithy.SchemaExtensions
-	eUseCase                                                                   smithy.SchemaExtensions
-	eUseCase_description                                                       smithy.SchemaExtensions
-	eUseCase_displayName                                                       smithy.SchemaExtensions
-	eUseCase_value                                                             smithy.SchemaExtensions
-	eUseCaseEntry                                                              smithy.SchemaExtensions
-	eUseCaseEntry_useCase                                                      smithy.SchemaExtensions
-	eUseCaseInformation                                                        smithy.SchemaExtensions
-	eUseCaseInformation_displayName                                            smithy.SchemaExtensions
-	eUseCaseInformation_value                                                  smithy.SchemaExtensions
-	e_UseCaseList                                                              smithy.SchemaExtensions
-	e_UseCaseList_member                                                       smithy.SchemaExtensions
-	eUseCaseSummary                                                            smithy.SchemaExtensions
-	eUseCaseSummary_useCases                                                   smithy.SchemaExtensions
-	eUseCaseSummaryEntry                                                       smithy.SchemaExtensions
-	eUseCaseSummaryEntry_useCase                                               smithy.SchemaExtensions
-	e_UseCaseSummaryList                                                       smithy.SchemaExtensions
-	e_UseCaseSummaryList_member                                                smithy.SchemaExtensions
-	eValidationException                                                       smithy.SchemaExtensions
-	eValidationException_message                                               smithy.SchemaExtensions
-	eValidationException_reason                                                smithy.SchemaExtensions
-	eValidationExceptionReason                                                 smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PAGINATION_TOKEN                        smithy.SchemaExtensions
-	eValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS                    smithy.SchemaExtensions
-	eValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED                       smithy.SchemaExtensions
-	eValidityTerm                                                              smithy.SchemaExtensions
-	eValidityTerm_id                                                           smithy.SchemaExtensions
-	eValidityTerm_type                                                         smithy.SchemaExtensions
-	eValidityTerm_agreementDuration                                            smithy.SchemaExtensions
-	eValidityTerm_agreementEndDate                                             smithy.SchemaExtensions
-	eValidityTerm_agreementStartDate                                           smithy.SchemaExtensions
-	eVariablePaymentTerm                                                       smithy.SchemaExtensions
-	eVariablePaymentTerm_id                                                    smithy.SchemaExtensions
-	eVariablePaymentTerm_type                                                  smithy.SchemaExtensions
-	eVariablePaymentTerm_currencyCode                                          smithy.SchemaExtensions
-	eVariablePaymentTerm_maxTotalChargeAmount                                  smithy.SchemaExtensions
-	eGetListingInput                                                           smithy.SchemaExtensions
-	eGetListingInput_locale                                                    smithy.SchemaExtensions
-	eGetListingInput_listingId                                                 smithy.SchemaExtensions
-	eGetListingOutput                                                          smithy.SchemaExtensions
-	eGetListingOutput_locale                                                   smithy.SchemaExtensions
-	eGetListingOutput_associatedEntities                                       smithy.SchemaExtensions
-	eGetListingOutput_badges                                                   smithy.SchemaExtensions
-	eGetListingOutput_catalog                                                  smithy.SchemaExtensions
-	eGetListingOutput_categories                                               smithy.SchemaExtensions
-	eGetListingOutput_fulfillmentOptionSummaries                               smithy.SchemaExtensions
-	eGetListingOutput_highlights                                               smithy.SchemaExtensions
-	eGetListingOutput_integrationGuide                                         smithy.SchemaExtensions
-	eGetListingOutput_listingId                                                smithy.SchemaExtensions
-	eGetListingOutput_listingName                                              smithy.SchemaExtensions
-	eGetListingOutput_logoThumbnailUrl                                         smithy.SchemaExtensions
-	eGetListingOutput_longDescription                                          smithy.SchemaExtensions
-	eGetListingOutput_pricingModels                                            smithy.SchemaExtensions
-	eGetListingOutput_pricingUnits                                             smithy.SchemaExtensions
-	eGetListingOutput_promotionalMedia                                         smithy.SchemaExtensions
-	eGetListingOutput_publisher                                                smithy.SchemaExtensions
-	eGetListingOutput_resources                                                smithy.SchemaExtensions
-	eGetListingOutput_reviewSummary                                            smithy.SchemaExtensions
-	eGetListingOutput_sellerEngagements                                        smithy.SchemaExtensions
-	eGetListingOutput_shortDescription                                         smithy.SchemaExtensions
-	eGetListingOutput_useCases                                                 smithy.SchemaExtensions
-	eGetListingOutput_purchaseIndicators                                       smithy.SchemaExtensions
-	eGetOfferInput                                                             smithy.SchemaExtensions
-	eGetOfferInput_locale                                                      smithy.SchemaExtensions
-	eGetOfferInput_offerId                                                     smithy.SchemaExtensions
-	eGetOfferOutput                                                            smithy.SchemaExtensions
-	eGetOfferOutput_locale                                                     smithy.SchemaExtensions
-	eGetOfferOutput_offerId                                                    smithy.SchemaExtensions
-	eGetOfferOutput_catalog                                                    smithy.SchemaExtensions
-	eGetOfferOutput_offerName                                                  smithy.SchemaExtensions
-	eGetOfferOutput_expirationTime                                             smithy.SchemaExtensions
-	eGetOfferOutput_availableFromTime                                          smithy.SchemaExtensions
-	eGetOfferOutput_sellerOfRecord                                             smithy.SchemaExtensions
-	eGetOfferOutput_associatedEntities                                         smithy.SchemaExtensions
-	eGetOfferOutput_agreementProposalId                                        smithy.SchemaExtensions
-	eGetOfferOutput_replacementAgreementId                                     smithy.SchemaExtensions
-	eGetOfferOutput_pricingModel                                               smithy.SchemaExtensions
-	eGetOfferOutput_badges                                                     smithy.SchemaExtensions
-	eGetOfferSetInput                                                          smithy.SchemaExtensions
-	eGetOfferSetInput_locale                                                   smithy.SchemaExtensions
-	eGetOfferSetInput_offerSetId                                               smithy.SchemaExtensions
-	eGetOfferSetOutput                                                         smithy.SchemaExtensions
-	eGetOfferSetOutput_locale                                                  smithy.SchemaExtensions
-	eGetOfferSetOutput_offerSetId                                              smithy.SchemaExtensions
-	eGetOfferSetOutput_catalog                                                 smithy.SchemaExtensions
-	eGetOfferSetOutput_offerSetName                                            smithy.SchemaExtensions
-	eGetOfferSetOutput_availableFromTime                                       smithy.SchemaExtensions
-	eGetOfferSetOutput_expirationTime                                          smithy.SchemaExtensions
-	eGetOfferSetOutput_buyerNotes                                              smithy.SchemaExtensions
-	eGetOfferSetOutput_sellerOfRecord                                          smithy.SchemaExtensions
-	eGetOfferSetOutput_badges                                                  smithy.SchemaExtensions
-	eGetOfferSetOutput_associatedEntities                                      smithy.SchemaExtensions
-	eGetOfferTermsInput                                                        smithy.SchemaExtensions
-	eGetOfferTermsInput_locale                                                 smithy.SchemaExtensions
-	eGetOfferTermsInput_offerId                                                smithy.SchemaExtensions
-	eGetOfferTermsInput_maxResults                                             smithy.SchemaExtensions
-	eGetOfferTermsInput_nextToken                                              smithy.SchemaExtensions
-	eGetOfferTermsOutput                                                       smithy.SchemaExtensions
-	eGetOfferTermsOutput_locale                                                smithy.SchemaExtensions
-	eGetOfferTermsOutput_offerTerms                                            smithy.SchemaExtensions
-	eGetOfferTermsOutput_nextToken                                             smithy.SchemaExtensions
-	eGetProductInput                                                           smithy.SchemaExtensions
-	eGetProductInput_locale                                                    smithy.SchemaExtensions
-	eGetProductInput_productId                                                 smithy.SchemaExtensions
-	eGetProductOutput                                                          smithy.SchemaExtensions
-	eGetProductOutput_locale                                                   smithy.SchemaExtensions
-	eGetProductOutput_productId                                                smithy.SchemaExtensions
-	eGetProductOutput_catalog                                                  smithy.SchemaExtensions
-	eGetProductOutput_productName                                              smithy.SchemaExtensions
-	eGetProductOutput_manufacturer                                             smithy.SchemaExtensions
-	eGetProductOutput_deployedOnAws                                            smithy.SchemaExtensions
-	eGetProductOutput_shortDescription                                         smithy.SchemaExtensions
-	eGetProductOutput_longDescription                                          smithy.SchemaExtensions
-	eGetProductOutput_logoThumbnailUrl                                         smithy.SchemaExtensions
-	eGetProductOutput_fulfillmentOptionSummaries                               smithy.SchemaExtensions
-	eGetProductOutput_categories                                               smithy.SchemaExtensions
-	eGetProductOutput_highlights                                               smithy.SchemaExtensions
-	eGetProductOutput_promotionalMedia                                         smithy.SchemaExtensions
-	eGetProductOutput_resources                                                smithy.SchemaExtensions
-	eGetProductOutput_sellerEngagements                                        smithy.SchemaExtensions
-	eGetProductOutput_listingId                                                smithy.SchemaExtensions
-	eGetProductOutput_purchaseIndicators                                       smithy.SchemaExtensions
-	eListFulfillmentOptionsInput                                               smithy.SchemaExtensions
-	eListFulfillmentOptionsInput_locale                                        smithy.SchemaExtensions
-	eListFulfillmentOptionsInput_productId                                     smithy.SchemaExtensions
-	eListFulfillmentOptionsInput_maxResults                                    smithy.SchemaExtensions
-	eListFulfillmentOptionsInput_nextToken                                     smithy.SchemaExtensions
-	eListFulfillmentOptionsOutput                                              smithy.SchemaExtensions
-	eListFulfillmentOptionsOutput_locale                                       smithy.SchemaExtensions
-	eListFulfillmentOptionsOutput_fulfillmentOptions                           smithy.SchemaExtensions
-	eListFulfillmentOptionsOutput_nextToken                                    smithy.SchemaExtensions
-	eListListingAttributesInput                                                smithy.SchemaExtensions
-	eListListingAttributesInput_locale                                         smithy.SchemaExtensions
-	eListListingAttributesInput_listingId                                      smithy.SchemaExtensions
-	eListListingAttributesInput_attributeTypes                                 smithy.SchemaExtensions
-	eListListingAttributesInput_maxResults                                     smithy.SchemaExtensions
-	eListListingAttributesInput_nextToken                                      smithy.SchemaExtensions
-	eListListingAttributesOutput                                               smithy.SchemaExtensions
-	eListListingAttributesOutput_locale                                        smithy.SchemaExtensions
-	eListListingAttributesOutput_listingAttributes                             smithy.SchemaExtensions
-	eListListingAttributesOutput_nextToken                                     smithy.SchemaExtensions
-	eListPurchaseOptionsInput                                                  smithy.SchemaExtensions
-	eListPurchaseOptionsInput_locale                                           smithy.SchemaExtensions
-	eListPurchaseOptionsInput_filters                                          smithy.SchemaExtensions
-	eListPurchaseOptionsInput_maxResults                                       smithy.SchemaExtensions
-	eListPurchaseOptionsInput_nextToken                                        smithy.SchemaExtensions
-	eListPurchaseOptionsOutput                                                 smithy.SchemaExtensions
-	eListPurchaseOptionsOutput_purchaseOptions                                 smithy.SchemaExtensions
-	eListPurchaseOptionsOutput_nextToken                                       smithy.SchemaExtensions
-	eSearchFacetsInput                                                         smithy.SchemaExtensions
-	eSearchFacetsInput_locale                                                  smithy.SchemaExtensions
-	eSearchFacetsInput_searchText                                              smithy.SchemaExtensions
-	eSearchFacetsInput_filters                                                 smithy.SchemaExtensions
-	eSearchFacetsInput_facetTypes                                              smithy.SchemaExtensions
-	eSearchFacetsInput_nextToken                                               smithy.SchemaExtensions
-	eSearchFacetsOutput                                                        smithy.SchemaExtensions
-	eSearchFacetsOutput_totalResults                                           smithy.SchemaExtensions
-	eSearchFacetsOutput_listingFacets                                          smithy.SchemaExtensions
-	eSearchFacetsOutput_nextToken                                              smithy.SchemaExtensions
-	eSearchListingsInput                                                       smithy.SchemaExtensions
-	eSearchListingsInput_locale                                                smithy.SchemaExtensions
-	eSearchListingsInput_searchText                                            smithy.SchemaExtensions
-	eSearchListingsInput_filters                                               smithy.SchemaExtensions
-	eSearchListingsInput_maxResults                                            smithy.SchemaExtensions
-	eSearchListingsInput_sortBy                                                smithy.SchemaExtensions
-	eSearchListingsInput_sortOrder                                             smithy.SchemaExtensions
-	eSearchListingsInput_nextToken                                             smithy.SchemaExtensions
-	eSearchListingsOutput                                                      smithy.SchemaExtensions
-	eSearchListingsOutput_totalResults                                         smithy.SchemaExtensions
-	eSearchListingsOutput_listingSummaries                                     smithy.SchemaExtensions
-	eSearchListingsOutput_nextToken                                            smithy.SchemaExtensions
+const ns = "com.amazonaws.marketplacediscovery"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetListing                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetListing"}
-	iGetOffer                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOffer"}
-	iGetOfferSet                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferSet"}
-	iGetOfferTerms                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferTerms"}
-	iGetProduct                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetProduct"}
-	iListFulfillmentOptions                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListFulfillmentOptions"}
-	iListListingAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListListingAttributes"}
-	iListPurchaseOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListPurchaseOptions"}
-	iSearchFacets                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFacets"}
-	iSearchListings                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchListings"}
-	i_AWSMarketplaceDiscovery                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AWSMarketplaceDiscovery"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AccessDeniedException"}
-	i_AgreementResourceId                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AgreementResourceId"}
-	i_AmazonMachineImageCidrIpAddressList      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageCidrIpAddressList"}
-	iAmazonMachineImageEbsVolume               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageEbsVolume"}
-	i_AmazonMachineImageEbsVolumeTypeList      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageEbsVolumeTypeList"}
-	iAmazonMachineImageFulfillmentOption       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageFulfillmentOption"}
-	iAmazonMachineImageOperatingSystem         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageOperatingSystem"}
-	i_AmazonMachineImageOperatingSystemList    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageOperatingSystemList"}
-	iAmazonMachineImageRecommendation          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageRecommendation"}
-	iAmazonMachineImageSecurityGroup           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageSecurityGroup"}
-	i_AmazonMachineImageSecurityGroupList      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AmazonMachineImageSecurityGroupList"}
-	iApiFulfillmentOption                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ApiFulfillmentOption"}
-	iAwsSupportedService                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AwsSupportedService"}
-	i_AwsSupportedServiceList                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "AwsSupportedServiceList"}
-	iBillingPeriodType                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "BillingPeriodType"}
-	i_BoundedString                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "BoundedString"}
-	iByolPricingTerm                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ByolPricingTerm"}
-	iCaseStudiesSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudiesSummary"}
-	iCaseStudy                                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudy"}
-	i_CaseStudyId                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudyId"}
-	i_CaseStudyIdList                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudyIdList"}
-	iCaseStudyResource                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudyResource"}
-	i_CaseStudyResourceList                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudyResourceList"}
-	iCaseStudyResourceType                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CaseStudyResourceType"}
-	i_Catalog                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Catalog"}
-	iCategory                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Category"}
-	i_CategoryList                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CategoryList"}
-	iCloudFormationFulfillmentOption           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CloudFormationFulfillmentOption"}
-	iConfigurableUpfrontPricingTerm            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ConfigurableUpfrontPricingTerm"}
-	iConfigurableUpfrontRateCardItem           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ConfigurableUpfrontRateCardItem"}
-	i_ConfigurableUpfrontRateCardList          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ConfigurableUpfrontRateCardList"}
-	iConstraints                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Constraints"}
-	iContainerFulfillmentOption                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ContainerFulfillmentOption"}
-	iContainerOperatingSystem                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ContainerOperatingSystem"}
-	i_ContainerOperatingSystemList             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ContainerOperatingSystemList"}
-	i_CurrencyCode                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "CurrencyCode"}
-	iDataArtifact                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DataArtifact"}
-	i_DataArtifactList                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DataArtifactList"}
-	iDataExchangeFulfillmentOption             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DataExchangeFulfillmentOption"}
-	iDeployedOnAwsStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DeployedOnAwsStatus"}
-	iDimensionLabel                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DimensionLabel"}
-	i_DimensionLabelList                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DimensionLabelList"}
-	iDimensionLabelType                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DimensionLabelType"}
-	iDocumentItem                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DocumentItem"}
-	i_DocumentList                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "DocumentList"}
-	iEc2ImageBuilderComponentFulfillmentOption = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Ec2ImageBuilderComponentFulfillmentOption"}
-	iEksAddOnFulfillmentOption                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "EksAddOnFulfillmentOption"}
-	iEksAddOnOperatingSystem                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "EksAddOnOperatingSystem"}
-	i_EksAddOnOperatingSystemList              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "EksAddOnOperatingSystemList"}
-	iEngagementDates                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "EngagementDates"}
-	i_ExceptionMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ExceptionMessage"}
-	i_FacetTypeList                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FacetTypeList"}
-	iFixedPercentage                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FixedPercentage"}
-	iFixedUpfrontPricingTerm                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FixedUpfrontPricingTerm"}
-	iFreeTrialPricingTerm                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FreeTrialPricingTerm"}
-	iFulfillmentOption                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FulfillmentOption"}
-	i_FulfillmentOptionsList                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FulfillmentOptionsList"}
-	iFulfillmentOptionSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FulfillmentOptionSummary"}
-	i_FulfillmentOptionSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FulfillmentOptionSummaryList"}
-	iFulfillmentOptionType                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "FulfillmentOptionType"}
-	iGrantItem                                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GrantItem"}
-	i_GrantList                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GrantList"}
-	iHelmFulfillmentOption                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "HelmFulfillmentOption"}
-	iHelmOperatingSystem                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "HelmOperatingSystem"}
-	i_HelmOperatingSystemList                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "HelmOperatingSystemList"}
-	i_HighlightList                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "HighlightList"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "InternalServerException"}
-	iLegalDocumentType                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "LegalDocumentType"}
-	iLegalTerm                                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "LegalTerm"}
-	iListingAssociatedEntity                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingAssociatedEntity"}
-	i_ListingAssociatedEntityList              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingAssociatedEntityList"}
-	iListingAttributeResults                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingAttributeResults"}
-	i_ListingAttributeResultsList              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingAttributeResultsList"}
-	iListingAttributeType                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingAttributeType"}
-	i_ListingAttributeTypeList                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingAttributeTypeList"}
-	iListingBadge                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingBadge"}
-	i_ListingBadgeList                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingBadgeList"}
-	iListingBadgeType                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingBadgeType"}
-	iListingFacet                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingFacet"}
-	i_ListingFacetList                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingFacetList"}
-	i_ListingId                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingId"}
-	iListingSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingSummary"}
-	iListingSummaryAssociatedEntity            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingSummaryAssociatedEntity"}
-	i_ListingSummaryAssociatedEntityList       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingSummaryAssociatedEntityList"}
-	i_ListingSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListingSummaryList"}
-	i_Locale                                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Locale"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "MaxResults"}
-	iNetPaymentTerm                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "NetPaymentTerm"}
-	i_NextToken                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "NextToken"}
-	i_NonEmptyString                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "NonEmptyString"}
-	i_NonNegativeCount                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "NonNegativeCount"}
-	i_NullableString                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "NullableString"}
-	iOfferAssociatedEntity                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferAssociatedEntity"}
-	i_OfferAssociatedEntityList                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferAssociatedEntityList"}
-	i_OfferId                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferId"}
-	iOfferInformation                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferInformation"}
-	iOfferSetAssociatedEntity                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferSetAssociatedEntity"}
-	i_OfferSetAssociatedEntityList             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferSetAssociatedEntityList"}
-	i_OfferSetId                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferSetId"}
-	iOfferSetInformation                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferSetInformation"}
-	iOfferTerm                                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferTerm"}
-	i_OfferTermsList                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "OfferTermsList"}
-	iPaymentScheduleEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PaymentScheduleEntry"}
-	i_PaymentScheduleEntryList                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PaymentScheduleEntryList"}
-	iPaymentScheduleTerm                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PaymentScheduleTerm"}
-	iPaymentScheduleTermTemplate               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PaymentScheduleTermTemplate"}
-	iPercentageRange                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PercentageRange"}
-	iPriceIncrease                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PriceIncrease"}
-	iPricingModel                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PricingModel"}
-	i_PricingModelList                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PricingModelList"}
-	iPricingModelType                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PricingModelType"}
-	iPricingUnit                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PricingUnit"}
-	i_PricingUnitList                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PricingUnitList"}
-	iPricingUnitType                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PricingUnitType"}
-	i_ProductId                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ProductId"}
-	iProductInformation                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ProductInformation"}
-	iProfessionalServicesFulfillmentOption     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ProfessionalServicesFulfillmentOption"}
-	iPromotionalEmbeddedImage                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PromotionalEmbeddedImage"}
-	iPromotionalEmbeddedVideo                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PromotionalEmbeddedVideo"}
-	iPromotionalMedia                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PromotionalMedia"}
-	i_PromotionalMediaList                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PromotionalMediaList"}
-	iPurchaseIndicator                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseIndicator"}
-	i_PurchaseIndicatorList                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseIndicatorList"}
-	iPurchaseIndicatorType                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseIndicatorType"}
-	iPurchaseOptionAssociatedEntity            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionAssociatedEntity"}
-	i_PurchaseOptionAssociatedEntityList       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionAssociatedEntityList"}
-	iPurchaseOptionBadge                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionBadge"}
-	i_PurchaseOptionBadgeList                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionBadgeList"}
-	iPurchaseOptionBadgeType                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionBadgeType"}
-	iPurchaseOptionFilter                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionFilter"}
-	i_PurchaseOptionFilterList                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionFilterList"}
-	iPurchaseOptionFilterType                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionFilterType"}
-	i_PurchaseOptionFilterValue                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionFilterValue"}
-	i_PurchaseOptionFilterValueList            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionFilterValueList"}
-	iPurchaseOptionSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionSummary"}
-	i_PurchaseOptionSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionSummaryList"}
-	iPurchaseOptionType                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "PurchaseOptionType"}
-	iRateCardConstraintType                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RateCardConstraintType"}
-	iRateCardItem                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RateCardItem"}
-	i_RateCardList                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RateCardList"}
-	iRecurringPaymentTerm                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RecurringPaymentTerm"}
-	iRegionalPrice                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RegionalPrice"}
-	i_RegionalPriceList                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RegionalPriceList"}
-	iRenewalTerm                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "RenewalTerm"}
-	iResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Resource"}
-	iResourceContentType                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ResourceContentType"}
-	i_ResourceList                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ResourceList"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ResourceNotFoundException"}
-	iResourceType                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ResourceType"}
-	iReviewSourceId                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ReviewSourceId"}
-	iReviewSourceSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ReviewSourceSummary"}
-	i_ReviewSourceSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ReviewSourceSummaryList"}
-	iReviewSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ReviewSummary"}
-	iSaasCloudFormationDeploymentTemplate      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SaasCloudFormationDeploymentTemplate"}
-	iSaasDeploymentTemplate                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SaasDeploymentTemplate"}
-	i_SaasDeploymentTemplateList               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SaasDeploymentTemplateList"}
-	iSaasFulfillmentOption                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SaasFulfillmentOption"}
-	iSaasQuickLaunchStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SaasQuickLaunchStatus"}
-	iSageMakerAlgorithmFulfillmentOption       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SageMakerAlgorithmFulfillmentOption"}
-	iSageMakerAlgorithmRecommendation          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SageMakerAlgorithmRecommendation"}
-	i_SageMakerModelContentTypeList            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SageMakerModelContentTypeList"}
-	iSageMakerModelFulfillmentOption           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SageMakerModelFulfillmentOption"}
-	iSageMakerModelRecommendation              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SageMakerModelRecommendation"}
-	i_SageMakerModelResponseMimeTypeList       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SageMakerModelResponseMimeTypeList"}
-	iScheduleItem                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ScheduleItem"}
-	i_ScheduleList                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ScheduleList"}
-	iSearchFacetType                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFacetType"}
-	iSearchFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFilter"}
-	i_SearchFilterList                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFilterList"}
-	iSearchFilterType                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFilterType"}
-	i_SearchFilterValue                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFilterValue"}
-	i_SearchFilterValueList                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFilterValueList"}
-	iSearchListingsSortBy                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchListingsSortBy"}
-	iSearchListingsSortOrder                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchListingsSortOrder"}
-	i_SearchText                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchText"}
-	iSelector                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Selector"}
-	iSelectorType                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SelectorType"}
-	iSellerEngagement                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SellerEngagement"}
-	iSellerEngagementContentType               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SellerEngagementContentType"}
-	i_SellerEngagementList                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SellerEngagementList"}
-	iSellerEngagementType                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SellerEngagementType"}
-	iSellerInformation                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SellerInformation"}
-	i_SellerProfileId                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SellerProfileId"}
-	iSpecialization                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "Specialization"}
-	iSpecializationCategory                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SpecializationCategory"}
-	iSpecializationDetail                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SpecializationDetail"}
-	i_SpecializationId                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SpecializationId"}
-	iSpecializationType                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SpecializationType"}
-	iSpecializationTypeDetail                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SpecializationTypeDetail"}
-	i_SpecializationTypeList                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SpecializationTypeList"}
-	iSupportTerm                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SupportTerm"}
-	i_TermId                                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TermId"}
-	iTermTemplate                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TermTemplate"}
-	i_TermTemplateList                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TermTemplateList"}
-	iTermType                                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TermType"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ThrottlingException"}
-	iTrustCenterCertificationAttribute         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterCertificationAttribute"}
-	iTrustCenterCertificationSummary           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterCertificationSummary"}
-	i_TrustCenterCertificationSummaryList      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterCertificationSummaryList"}
-	iTrustCenterControl                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterControl"}
-	iTrustCenterControlDomain                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterControlDomain"}
-	i_TrustCenterControlDomainList             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterControlDomainList"}
-	iTrustCenterDocumentAccessType             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterDocumentAccessType"}
-	iTrustCenterDocumentAttribute              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterDocumentAttribute"}
-	iTrustCenterFaqAttribute                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterFaqAttribute"}
-	iTrustCenterProvider                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterProvider"}
-	iTrustCenterSource                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterSource"}
-	iTrustCenterSourceSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterSourceSummary"}
-	i_TrustCenterSourceSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterSourceSummaryList"}
-	iTrustCenterSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterSummary"}
-	iTrustCenterUpdateAttribute                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TrustCenterUpdateAttribute"}
-	i_TypeToFacetMap                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "TypeToFacetMap"}
-	i_URL                                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "URL"}
-	iUsageBasedPricingTerm                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UsageBasedPricingTerm"}
-	iUsageBasedRateCardItem                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UsageBasedRateCardItem"}
-	i_UsageBasedRateCardList                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UsageBasedRateCardList"}
-	iUseCase                                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCase"}
-	iUseCaseEntry                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCaseEntry"}
-	iUseCaseInformation                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCaseInformation"}
-	i_UseCaseList                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCaseList"}
-	iUseCaseSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCaseSummary"}
-	iUseCaseSummaryEntry                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCaseSummaryEntry"}
-	i_UseCaseSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "UseCaseSummaryList"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ValidationException"}
-	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ValidationExceptionReason"}
-	iValidityTerm                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ValidityTerm"}
-	iVariablePaymentTerm                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "VariablePaymentTerm"}
-	iGetListingInput                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetListingInput"}
-	iGetListingOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetListingOutput"}
-	iGetOfferInput                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferInput"}
-	iGetOfferOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferOutput"}
-	iGetOfferSetInput                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferSetInput"}
-	iGetOfferSetOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferSetOutput"}
-	iGetOfferTermsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferTermsInput"}
-	iGetOfferTermsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetOfferTermsOutput"}
-	iGetProductInput                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetProductInput"}
-	iGetProductOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "GetProductOutput"}
-	iListFulfillmentOptionsInput               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListFulfillmentOptionsInput"}
-	iListFulfillmentOptionsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListFulfillmentOptionsOutput"}
-	iListListingAttributesInput                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListListingAttributesInput"}
-	iListListingAttributesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListListingAttributesOutput"}
-	iListPurchaseOptionsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListPurchaseOptionsInput"}
-	iListPurchaseOptionsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "ListPurchaseOptionsOutput"}
-	iSearchFacetsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFacetsInput"}
-	iSearchFacetsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchFacetsOutput"}
-	iSearchListingsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchListingsInput"}
-	iSearchListingsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacediscovery", Name: "SearchListingsOutput"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var em5al,
+	eme62,
+	eUuYu,
+	evq0Y,
+	eWRcw,
+	ew9NB,
+	enEIl,
+	ei67I,
+	ewcBQ,
+	efKix,
+	e9svq,
+	erhKV, eeVOu,
+	eSOHn,
+	ewmm6, ex5bt,
+	eFRAa, eUfcp, ebm9s,
+	epXPm, eozwg,
+	eT4Qg, ejJoB, eLwj1, eguyF, eJMiR, eOxY4, eBP1Y, eBsAL, eGZeT, ehVza, erAt7, eZqfF, eCwCN, ewiil, eStml, e99g1,
+	eHIKH, eTCZv, efjnm, elvrT,
+	eRY6u, eehMg,
+	ego3L, eQJjt, exYYB,
+	elCqj, epK3y, eX9gS, exPIo, eeHr4,
+	e41Rq, eblhe,
+	eJsp6, e9q0m, eYIvW, e8F5P, e9E61, egG4s,
+	ee7kH, ecocK, ebpR9, e2ZA6,
+	e1ai2, egjJe,
+	ePkEv, exG1f,
+	eFXf9,
+	e4xbN, e9ohi, e7MEK,
+	eWc3Y, eZgeh,
+	eZ2zU, emKjc, em973, eIleG, eVmU4, eBK3W, e5nSL, elz5u, e3Bb5, eSCvs,
+	emwCJ,
+	eLIdV, eRS4o,
+	esHOF, euqYj, ebmSK, eraTq, eRwH8,
+	e7ln6, e9t58,
+	eRHPy, epPT9,
+	eefW5,
+	eqIEM, eKza6, ezKMO,
+	eP3bt, eLT8J,
+	e6Dqa, ev8pn, ea3uG, eUnps, erblE, e9ot2, e03J1, eIgOK, ex0ft, eFzhY, eTRA3, eZroI, eaonx,
+	eOtwp, ebnMb, ecyXx, eUbkl, eU0rh,
+	eMtHM, eYUKa, enDlO, eNBTo,
+	emuNN, exzYE,
+	eevUt, es0a0, eUOG4,
+	eyJB1, eHeoh, enmlu, eC4aE, eXhhx, egUpL, eXrnX, eJp1Y, ewEdx, eFJFL,
+	eoSyD, egmog, eJwm1,
+	eKV8Y, evd6u,
+	equlV,
+	ecmNT, ev1Du, egqHx, eEgKq, eEpOI,
+	eDswg, eS5DX,
+	e0sCe, eJJaR, eBXgA, esQoe, eAMur,
+	e8caQ, eYj7d, e0Hbx, eODgH,
+	euYKB, e6DU8, ecuAZ, e4RVP,
+	eix7c, eQpvd,
+	e6a9T, ehodt, eFSru,
+	eJVeb, e6RWA, eii95, e83ns,
+	eWrvw, e2gfn,
+	ehzBv, elFVB, eosDY, ea1mT, eOBpZ, ecLq8, eP79I, ebjXh, ehIH9, ewSOh,
+	eFvwp, em3HE, elm2X, ePnJl, eVGIH, eZooJ, e7SH2, e9bhm, eEmOe, ee5K2,
+	e4akG, eqoD7, eUhxl,
+	e6p86, eNNYT,
+	eYIge, ebYh6, eeOvu,
+	e9iqi,
+	e8SNy, e7emI,
+	e6TJD, emJsx,
+	egUYQ, ehcV7, eKnw7, eK93G, eeYiD, eQhMs, eJaeQ,
+	efSg6, eWuzZ, eYxWM, eyTnJ, eLxt6,
+	encvw, es5dv, edbmp, eQriq, evV7h, emzyO, e3k7s, eo1lu, e3hFL, eFUzU, eMYg1, e7tIr, e0tKO,
+	eJRBZ, eukiS,
+	epXzI, enKwh, eOOhu,
+	eOZCI, eV3bD,
+	el1su, efIzT, edOts, e2yt1, ehcVy, elUr8, eoy8c, ex3Z1, eKu5l, ecNmu, eP6cF, eTX6l, ekdom,
+	eI9LJ, ebefz, e2B4h, eiLAf, etPCc, eckm1, eoCTO,
+	e2xwE, eZVLw,
+	eWJQZ, edjUz, eZCTH, eJVb1, e8kOM, e4NO7, eSmas, eD8wb, eDyRN, ePYk6,
+	ejsVy, ebVJ7, eUJBI,
+	eAsqr, eIK7a,
+	e7P1E, e2XqV,
+	ew1MU, eFXmQ,
+	e4Mbo, enfOl, euUzG, enJmU, eHqVL, ewZcr,
+	e0rAA, ecOx7, exwNX, ejmf8,
+	eHvHC, eKYXF, ez4cn,
+	eZjMk, e4sVp,
+	epKVz, eYMd9, eAYtr, eZPLo, eiqXt, eYjUY, eINtf, eKX8N, e8xMJ,
+	epq8n, e16If,
+	ePL1j, emn7j, eZQJW, efoOZ, eLEzr, eapvh, eW86W, eCSSS, ehIeX,
+	e71qJ, eWHXz,
+	e662w, eob4I, ez7bE,
+	eijxO, eg4NL,
+	exKDx, eokEs, ejX1a, esssS, e44tr, ekR0N,
+	eaIO9, etMpd, eSwXa, eaIBt, eG7Ci,
+	ebis0, e3VUS,
+	eKnS1,
+	eaPPF, e6Nd2, ehHtz, eWtNl, eAlpy, ejc4d, eU9Sa, eVs4n, ePBH1, e8wLM, eVsVq, eZHa5, eOEf9, eiHiG, eOjJX, elunL, eSCFE, er0UY,
+	elvx5, ePozk,
+	eirih, eFu5B,
+	edayW, e9Uhl,
+	eBcH3,
+	eXYwW,
+	e2YuN, eVExf, ezgrd, e0q5M,
+	eEW8R,
+	e5PaG,
+	eWLbd,
+	eb049,
+	eOK62, ea9ni, ePUlY,
+	eOgw1, eZJey,
+	eYCBk,
+	eM71S, eKtVs, ew9yq, eVLu7,
+	esHXQ, ewiWO, eCTy9,
+	egxEH, eU9xu,
+	eGts6,
+	emHhk, egDCz, eZyvJ,
+	eHazO, ew1Hz, eLJRd, eII1L, e6DZY, eungi, eiPKz, epzbh, e40gA, e05mY, e5Zd4, eCGr7, eqylq, eGJVE,
+	ePRXs, ekhmT,
+	ezBB7, emwkv, eomNg, efbG0,
+	eAgre, ehgLD,
+	eD7QU, eq6Dw, e8ksv, e5Nou, eIOM9,
+	eRAPA, eDfcr,
+	emN9c, eePzy, e10HA, eVdmD,
+	et4bx, ejb3B, eIOqM,
+	eyAUn, ecD4a, eTVqr,
+	eJ4JM, ekPPS,
+	eQJLH, e1XjS, eYO19, ewS0p, ec7IM,
+	enD7l, e1Q1D, exXCR,
+	e3DjJ, e8kVs,
+	eQlol, eqVUA, eLoUH, eDUes, eA2J2, elIse, e0qpd, epW7V,
+	ekokM,
+	eqvsl, eEdo0, eqn7i, egyJJ,
+	e7d4N, eSmqX, eb4Cg, e9Gnt,
+	exHr1, eOBfO, eX0j5, eCJtv,
+	e8xhK, e3VU0, e82As, erWN0, e2PV4, euhed,
+	eAaNk, eX17K, evpTJ,
+	evIDq, ec4yr,
+	eJqOn, eXv2X,
+	efJCn, eo4IE,
+	ex2A6, eROcM, eryIo,
+	e51cx, eezvh, eYwbh, eHP95,
+	e6qWa, eHeBc,
+	edBZj, elmZQ, elvpt,
+	ezjHw, eAoOv,
+	enZ5K, eO9Wf, e7Xac, eupzj, ecZGm,
+	eDI18, epwyo, e3cMD,
+	eVs6d, epY8Z,
+	eMlU7, eAAVl, eY48P, efi7Y, ehT06, evZOq,
+	e8zPT,
+	emzSI, eHAMf,
+	epyhx, eGYHx, ebaFA, eO3eO, eIkv1, elevj, eYLAZ, eKkBx, eosTv, eQmJF,
+	epDkW, e1xJy,
+	eSckM, eOI90, ehsxx,
+	el5OM, evKV8, ev49d,
+	eogEZ, eRDDM, ev0RO, eRGsD, eKksb, e0XP4, eEUx8, ecYCQ,
+	eRIfS, eDlS6,
+	eZDQk, eSsPY, eLbQe, eHRum, eIJDs, ee9EO,
+	eT5NI, e89kz, eTDzD, eTBlT,
+	eteEf, eVpP0,
+	e3vAQ, esNAd, eLSYk, eSfVR, eWH0P, eAKkE, eKZ6v, ew25P,
+	eUqyo, eFGcC, eWy6c, ekpv2, eX6qA,
+	ephCR, eudnw, ejI7K, exjNE, e1iL7,
+	enbaC, eDzJt,
+	evunP, ezfzD,
+	e7i0o, e5DzA, eSegZ,
+	eA0hI, eYRVa, eHs6E, enGQl,
+	emEWu, eUE6A, eGQHu, eQbQU, eVS6o, etfTK,
+	eT7xQ, eImx2,
+	e3hJ4, ev5qd,
+	e3l6t, eNAyH, ed1Dj, efIwu, eJ3Ua, ePwT1,
+	e2bFr, ewqD0,
+	eKkrV, eWaWp,
+	eT6t9, eL7jV, ehPIc, exSjp, euZr7, eVLAM, epgPl, elhs1, eQWqO, eSYkZ,
+	edNF0, eyIc4, eKFQD,
+	e9jR0, evoAP, ey48G, eZ4Iz, eiWFJ, eLDFK, ewpAQ, eKmwS,
+	eVN9y, e4cGM, esKnK, eoRKS,
+	e9dZP, eslr6,
+	eM8nx, eflD5, ero1t, enG0x, e4chH, eGfHG, e0DLk, eQCpj, eDRX7, em1sX,
+	eOA5f, eFvjW, eRKhh,
+	e4rZu, eOje2,
+	exVXL, eO4or, eiUsD,
+	ecCbR, eWfbd,
+	eMznB, e52IZ, eD20J, e3ppf, ey5bv, erLq2, eqlFL, ewB3c, e9wbk, e0RsX, evJMj, eFmHI, ex1YU, e442R,
+	eBfqS, erJoQ, eHA6G,
+	epYwG, eVNb9,
+	eH3hn, evjJv, exu4R, eH0mt, e4tNR, e4HjS, eJehA, erA2M, eWdSc, eXrnN, e7Yz9, eD0RL, eDtqk, eRs41, eguP8, eumRc,
+	ewdfm,
+	ebhRt, erYeo,
+	ejCkr, e9YHX, eKGlm,
+	e3m1v, evCzt, eMoql,
+	eOEfH,
+	epdmy, eB5cT, eK92r,
+	eGiGl, eeGec,
+	eyd0U, eOtIO, edenE, e5fDF,
+	eNeV4, ej5W5,
+	e3me5, ezYUF,
+	ej7xu, ep1zF, eLGAq, ePLNK, edDsb, eZume,
+	e0GH2, eaSSQ, eyfqd,
+	eyGpv,
+	e3mP4, ezsG7, e3cYB, e659w, eGBei, eIiDG,
+	er4LM, eXaFO, eEFRa, eeAn1,
+	ehDFM, eYl1c, eRiKF,
+	eGsUn,
+	eT3UQ, ejEt7, eq9wn, eTBpR,
+	eq40p, eRHW9, eyyp3,
+	eNTvp, ey6ed,
+	eZMDs, eVw3O, elGv6, esNVy,
+	evKub,
+	edyLU, e6fgv,
+	eTtEO, ewOhP,
+	ew9hC, eUqcw, eaZZy, eDaUX, eydy1, eo5es, e6Td9, e32Gn, ezZVX, eMQaB, eFqOj, e0euS, eM9Xf, eMTOY,
+	eOkKV, eJb8b,
+	es2B2, eS6wy, eTmsV, eAJFM,
+	exAlk, ec2Yb, edqWP, eQ1XJ,
+	eYLLw, eaprP,
+	eKGDg, eJa7v, eo1Sz, eXUvm,
+	etd8s, ePDmH, eTlGU, e5WS4,
+	eZdp1, eu3Kt,
+	eHjyC, efvQf, eEwh4, eTbR1,
+	eqCvx, ezRIL, e2DY7, e9enV, e7uao, evsBl,
+	eg7PO, eK8ac, e81Xe, eIdZO,
+	eexOL, eYJLc, eymrL, ewQ3Q,
+	eOcc3, emZuN, epIQ9, eYvOX, eK2zh,
+	eUn5E, ejJTq, eNN0o, e3AS8, e939k,
+	eTw40, e8f24,
+	egJyy, e9e6X, egMkb, efUt3,
+	eadgz, eEljD, eLPBN, eO4Wf,
+	e3uxG, epihV, eSyOJ,
+	emidu,
+	eduX3, eLKvi, eppp3, efhxM, efiXo,
+	etVJG, eJNT7,
+	eP5VO, eT0xc,
+	eCT4o, eoqPu, ey340, erIFC,
+	e4oua, ebnDy,
+	elaI5, eGE3f, e5Fu7,
+	e9g9m, e5rLV,
+	eTUDZ, eROO9,
+	eINGA, ecVz5,
+	eXlbx, eyZx3,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, eAUby, eF38U, e48SI,
+	eVozv, e4qMF, e75WM, e3LyW, eGvDD, edBVQ,
+	eNRDV, e5nO3, eEExC, exq1t, eOMud,
+	eFbc8, eZ74n, eTI3l,
+	ef6Su, evv69, eJp2l, epdPY, e9hFJ, exeC5, eqJ45, epwHX, encNW, eor2m, ev9eN, etALV, eHMaQ, ejS86, eFGiv, e1i8G, eQVE3, eQ6NJ, eqIRf, ecQaV, eSew2, eJR0R, enG80,
+	e6k6j, e78sp, ef4IL,
+	eJkM9, ep9RG, ebemv, eU6gp, eU4WP, eojuX, eO5FA, eWnBF, evTaT, e7BIV, eWT4T, ezbPb, e0z5N,
+	eMS17, eqsfC, eMgEU,
+	et2ab, eFW0J, en6l3, eEzXJ, eLbeR, enFVu, eqC1c, eSr0G, e4Exw, eyURq, epLJu,
+	eCsht, eaPqo, eZ90p, e0Kpa, eoMKS,
+	eLrjp, efrk8, e6ZNK, eecDq,
+	etJNq, eIEWU, ejsbp,
+	eAWdc, eHE3c, eTPVO, ejf32, eszVV, eIh9E, eXal5, eUPeb, eO6Oz, e7Ada, eJgRk, eomwp, eku4Z, egSIg, eVMyR, ePMQ2, eQHsL, elr8A,
+	exUuZ, eHZFO, e6VKB, eLnKW, eEGWN,
+	efh5D, eTwmn, ejd4F, eQpvB,
+	ewWnT, eMhNI, ee3gb, eZRyC, eX7Ne, eU69r,
+	eL921, ekWkv, eydTR, eCoEa,
+	egmDW, eqJPT, e61Qb, ecKM7, eEHwF,
+	eGLme, eGp5o, eSjSF,
+	eXm5A, ewXv1, e4pWS, eIUIo, ew1fp, e1R4Q,
+	etH2x, epuir, eid6Y, efGep,
+	eWL2n, eOQCx, edIVd, e9Hr4, eSupj, eYv4k, eSo5j, eouMy,
+	enrIZ, eWQmN, ec6PS, eTBiI smithy.SchemaExtensions
+
+var im5al = n("GetListing")
+var ime62 = n("GetOffer")
+var iUuYu = n("GetOfferSet")
+var ivq0Y = n("GetOfferTerms")
+var iWRcw = n("GetProduct")
+var iw9NB = n("ListFulfillmentOptions")
+var inEIl = n("ListListingAttributes")
+var ii67I = n("ListPurchaseOptions")
+var iwcBQ = n("SearchFacets")
+var ifKix = n("SearchListings")
+var i9svq = n("AWSMarketplaceDiscovery")
+var irhKV = n("AccessDeniedException")
+var iSOHn = n("AgreementResourceId")
+var iwmm6 = n("AmazonMachineImageCidrIpAddressList")
+var iFRAa = n("AmazonMachineImageEbsVolume")
+var ipXPm = n("AmazonMachineImageEbsVolumeTypeList")
+var iT4Qg = n("AmazonMachineImageFulfillmentOption")
+var iHIKH = n("AmazonMachineImageOperatingSystem")
+var iRY6u = n("AmazonMachineImageOperatingSystemList")
+var igo3L = n("AmazonMachineImageRecommendation")
+var ilCqj = n("AmazonMachineImageSecurityGroup")
+var i41Rq = n("AmazonMachineImageSecurityGroupList")
+var iJsp6 = n("ApiFulfillmentOption")
+var ie7kH = n("AwsSupportedService")
+var i1ai2 = n("AwsSupportedServiceList")
+var iPkEv = n("BillingPeriodType")
+var iFXf9 = n("BoundedString")
+var i4xbN = n("ByolPricingTerm")
+var iWc3Y = n("CaseStudiesSummary")
+var iZ2zU = n("CaseStudy")
+var imwCJ = n("CaseStudyId")
+var iLIdV = n("CaseStudyIdList")
+var isHOF = n("CaseStudyResource")
+var i7ln6 = n("CaseStudyResourceList")
+var iRHPy = n("CaseStudyResourceType")
+var iefW5 = n("Catalog")
+var iqIEM = n("Category")
+var iP3bt = n("CategoryList")
+var i6Dqa = n("CloudFormationFulfillmentOption")
+var iOtwp = n("ConfigurableUpfrontPricingTerm")
+var iMtHM = n("ConfigurableUpfrontRateCardItem")
+var imuNN = n("ConfigurableUpfrontRateCardList")
+var ievUt = n("Constraints")
+var iyJB1 = n("ContainerFulfillmentOption")
+var ioSyD = n("ContainerOperatingSystem")
+var iKV8Y = n("ContainerOperatingSystemList")
+var iqulV = n("CurrencyCode")
+var icmNT = n("DataArtifact")
+var iDswg = n("DataArtifactList")
+var i0sCe = n("DataExchangeFulfillmentOption")
+var i8caQ = n("DeployedOnAwsStatus")
+var iuYKB = n("DimensionLabel")
+var iix7c = n("DimensionLabelList")
+var i6a9T = n("DimensionLabelType")
+var iJVeb = n("DocumentItem")
+var iWrvw = n("DocumentList")
+var ihzBv = n("Ec2ImageBuilderComponentFulfillmentOption")
+var iFvwp = n("EksAddOnFulfillmentOption")
+var i4akG = n("EksAddOnOperatingSystem")
+var i6p86 = n("EksAddOnOperatingSystemList")
+var iYIge = n("EngagementDates")
+var i9iqi = n("ExceptionMessage")
+var i8SNy = n("FacetTypeList")
+var i6TJD = n("FixedPercentage")
+var igUYQ = n("FixedUpfrontPricingTerm")
+var ifSg6 = n("FreeTrialPricingTerm")
+var incvw = n("FulfillmentOption")
+var iJRBZ = n("FulfillmentOptionsList")
+var ipXzI = n("FulfillmentOptionSummary")
+var iOZCI = n("FulfillmentOptionSummaryList")
+var il1su = n("FulfillmentOptionType")
+var iI9LJ = n("GrantItem")
+var i2xwE = n("GrantList")
+var iWJQZ = n("HelmFulfillmentOption")
+var ijsVy = n("HelmOperatingSystem")
+var iAsqr = n("HelmOperatingSystemList")
+var i7P1E = n("HighlightList")
+var iw1MU = n("InternalServerException")
+var i4Mbo = n("LegalDocumentType")
+var i0rAA = n("LegalTerm")
+var iHvHC = n("ListingAssociatedEntity")
+var iZjMk = n("ListingAssociatedEntityList")
+var ipKVz = n("ListingAttributeResults")
+var ipq8n = n("ListingAttributeResultsList")
+var iPL1j = n("ListingAttributeType")
+var i71qJ = n("ListingAttributeTypeList")
+var i662w = n("ListingBadge")
+var iijxO = n("ListingBadgeList")
+var ixKDx = n("ListingBadgeType")
+var iaIO9 = n("ListingFacet")
+var ibis0 = n("ListingFacetList")
+var iKnS1 = n("ListingId")
+var iaPPF = n("ListingSummary")
+var ilvx5 = n("ListingSummaryAssociatedEntity")
+var iirih = n("ListingSummaryAssociatedEntityList")
+var idayW = n("ListingSummaryList")
+var iBcH3 = n("Locale")
+var iXYwW = n("MaxResults")
+var i2YuN = n("NetPaymentTerm")
+var iEW8R = n("NextToken")
+var i5PaG = n("NonEmptyString")
+var iWLbd = n("NonNegativeCount")
+var ib049 = n("NullableString")
+var iOK62 = n("OfferAssociatedEntity")
+var iOgw1 = n("OfferAssociatedEntityList")
+var iYCBk = n("OfferId")
+var iM71S = n("OfferInformation")
+var isHXQ = n("OfferSetAssociatedEntity")
+var igxEH = n("OfferSetAssociatedEntityList")
+var iGts6 = n("OfferSetId")
+var imHhk = n("OfferSetInformation")
+var iHazO = n("OfferTerm")
+var iPRXs = n("OfferTermsList")
+var izBB7 = n("PaymentScheduleEntry")
+var iAgre = n("PaymentScheduleEntryList")
+var iD7QU = n("PaymentScheduleTerm")
+var iRAPA = n("PaymentScheduleTermTemplate")
+var imN9c = n("PercentageRange")
+var it4bx = n("PriceIncrease")
+var iyAUn = n("PricingModel")
+var iJ4JM = n("PricingModelList")
+var iQJLH = n("PricingModelType")
+var inD7l = n("PricingUnit")
+var i3DjJ = n("PricingUnitList")
+var iQlol = n("PricingUnitType")
+var ikokM = n("ProductId")
+var iqvsl = n("ProductInformation")
+var i7d4N = n("ProfessionalServicesFulfillmentOption")
+var ixHr1 = n("PromotionalEmbeddedImage")
+var i8xhK = n("PromotionalEmbeddedVideo")
+var iAaNk = n("PromotionalMedia")
+var ivIDq = n("PromotionalMediaList")
+var iJqOn = n("PurchaseIndicator")
+var ifJCn = n("PurchaseIndicatorList")
+var ix2A6 = n("PurchaseIndicatorType")
+var i51cx = n("PurchaseOptionAssociatedEntity")
+var i6qWa = n("PurchaseOptionAssociatedEntityList")
+var idBZj = n("PurchaseOptionBadge")
+var izjHw = n("PurchaseOptionBadgeList")
+var inZ5K = n("PurchaseOptionBadgeType")
+var iDI18 = n("PurchaseOptionFilter")
+var iVs6d = n("PurchaseOptionFilterList")
+var iMlU7 = n("PurchaseOptionFilterType")
+var i8zPT = n("PurchaseOptionFilterValue")
+var imzSI = n("PurchaseOptionFilterValueList")
+var ipyhx = n("PurchaseOptionSummary")
+var ipDkW = n("PurchaseOptionSummaryList")
+var iSckM = n("PurchaseOptionType")
+var il5OM = n("RateCardConstraintType")
+var iogEZ = n("RateCardItem")
+var iRIfS = n("RateCardList")
+var iZDQk = n("RecurringPaymentTerm")
+var iT5NI = n("RegionalPrice")
+var iteEf = n("RegionalPriceList")
+var i3vAQ = n("RenewalTerm")
+var iUqyo = n("Resource")
+var iphCR = n("ResourceContentType")
+var inbaC = n("ResourceList")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var iA0hI = n("ReviewSourceId")
+var imEWu = n("ReviewSourceSummary")
+var iT7xQ = n("ReviewSourceSummaryList")
+var i3hJ4 = n("ReviewSummary")
+var i3l6t = n("SaasCloudFormationDeploymentTemplate")
+var i2bFr = n("SaasDeploymentTemplate")
+var iKkrV = n("SaasDeploymentTemplateList")
+var iT6t9 = n("SaasFulfillmentOption")
+var idNF0 = n("SaasQuickLaunchStatus")
+var i9jR0 = n("SageMakerAlgorithmFulfillmentOption")
+var iVN9y = n("SageMakerAlgorithmRecommendation")
+var i9dZP = n("SageMakerModelContentTypeList")
+var iM8nx = n("SageMakerModelFulfillmentOption")
+var iOA5f = n("SageMakerModelRecommendation")
+var i4rZu = n("SageMakerModelResponseMimeTypeList")
+var ixVXL = n("ScheduleItem")
+var icCbR = n("ScheduleList")
+var iMznB = n("SearchFacetType")
+var iBfqS = n("SearchFilter")
+var ipYwG = n("SearchFilterList")
+var iH3hn = n("SearchFilterType")
+var iwdfm = n("SearchFilterValue")
+var ibhRt = n("SearchFilterValueList")
+var ijCkr = n("SearchListingsSortBy")
+var i3m1v = n("SearchListingsSortOrder")
+var iOEfH = n("SearchText")
+var ipdmy = n("Selector")
+var iGiGl = n("SelectorType")
+var iyd0U = n("SellerEngagement")
+var iNeV4 = n("SellerEngagementContentType")
+var i3me5 = n("SellerEngagementList")
+var ij7xu = n("SellerEngagementType")
+var i0GH2 = n("SellerInformation")
+var iyGpv = n("SellerProfileId")
+var i3mP4 = n("Specialization")
+var ir4LM = n("SpecializationCategory")
+var ihDFM = n("SpecializationDetail")
+var iGsUn = n("SpecializationId")
+var iT3UQ = n("SpecializationType")
+var iq40p = n("SpecializationTypeDetail")
+var iNTvp = n("SpecializationTypeList")
+var iZMDs = n("SupportTerm")
+var ivKub = n("TermId")
+var idyLU = n("TermTemplate")
+var iTtEO = n("TermTemplateList")
+var iw9hC = n("TermType")
+var iOkKV = n("ThrottlingException")
+var is2B2 = n("TrustCenterCertificationAttribute")
+var ixAlk = n("TrustCenterCertificationSummary")
+var iYLLw = n("TrustCenterCertificationSummaryList")
+var iKGDg = n("TrustCenterControl")
+var itd8s = n("TrustCenterControlDomain")
+var iZdp1 = n("TrustCenterControlDomainList")
+var iHjyC = n("TrustCenterDocumentAccessType")
+var iqCvx = n("TrustCenterDocumentAttribute")
+var ig7PO = n("TrustCenterFaqAttribute")
+var iexOL = n("TrustCenterProvider")
+var iOcc3 = n("TrustCenterSource")
+var iUn5E = n("TrustCenterSourceSummary")
+var iTw40 = n("TrustCenterSourceSummaryList")
+var igJyy = n("TrustCenterSummary")
+var iadgz = n("TrustCenterUpdateAttribute")
+var i3uxG = n("TypeToFacetMap")
+var imidu = n("URL")
+var iduX3 = n("UsageBasedPricingTerm")
+var itVJG = n("UsageBasedRateCardItem")
+var iP5VO = n("UsageBasedRateCardList")
+var iCT4o = n("UseCase")
+var i4oua = n("UseCaseEntry")
+var ilaI5 = n("UseCaseInformation")
+var i9g9m = n("UseCaseList")
+var iTUDZ = n("UseCaseSummary")
+var iINGA = n("UseCaseSummaryEntry")
+var iXlbx = n("UseCaseSummaryList")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var iVozv = n("ValidityTerm")
+var iNRDV = n("VariablePaymentTerm")
+var iFbc8 = n("GetListingInput")
+var if6Su = n("GetListingOutput")
+var i6k6j = n("GetOfferInput")
+var iJkM9 = n("GetOfferOutput")
+var iMS17 = n("GetOfferSetInput")
+var it2ab = n("GetOfferSetOutput")
+var iCsht = n("GetOfferTermsInput")
+var iLrjp = n("GetOfferTermsOutput")
+var itJNq = n("GetProductInput")
+var iAWdc = n("GetProductOutput")
+var ixUuZ = n("ListFulfillmentOptionsInput")
+var ifh5D = n("ListFulfillmentOptionsOutput")
+var iwWnT = n("ListListingAttributesInput")
+var iL921 = n("ListListingAttributesOutput")
+var igmDW = n("ListPurchaseOptionsInput")
+var iGLme = n("ListPurchaseOptionsOutput")
+var iXm5A = n("SearchFacetsInput")
+var itH2x = n("SearchFacetsOutput")
+var iWL2n = n("SearchListingsInput")
+var inrIZ = n("SearchListingsOutput")
+var pString = p("String")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/getListing",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/getOffer",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/getOfferSet",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/getOfferTerms",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/getProduct",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/listFulfillmentOptions",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/listListingAttributes",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/listPurchaseOptions",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/searchFacets",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-02-05/searchListings",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AmazonMachineImageCidrIpAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AmazonMachineImageCidrIpAddressList_member}}
-var mAmazonMachineImageEbsVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonMachineImageEbsVolume_volumeTypes, &sAmazonMachineImageEbsVolume_iops}}
-var m_AmazonMachineImageEbsVolumeTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AmazonMachineImageEbsVolumeTypeList_member}}
-var mAmazonMachineImageFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonMachineImageFulfillmentOption_fulfillmentOptionId, &sAmazonMachineImageFulfillmentOption_fulfillmentOptionName, &sAmazonMachineImageFulfillmentOption_fulfillmentOptionVersion, &sAmazonMachineImageFulfillmentOption_fulfillmentOptionType, &sAmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName, &sAmazonMachineImageFulfillmentOption_operatingSystems, &sAmazonMachineImageFulfillmentOption_recommendation, &sAmazonMachineImageFulfillmentOption_releaseNotes, &sAmazonMachineImageFulfillmentOption_usageInstructions, &sAmazonMachineImageFulfillmentOption_availableFromTime, &sAmazonMachineImageFulfillmentOption_accessUrlTemplate, &sAmazonMachineImageFulfillmentOption_architecture, &sAmazonMachineImageFulfillmentOption_amiAlias, &sAmazonMachineImageFulfillmentOption_ebsVolume, &sAmazonMachineImageFulfillmentOption_shortDescription}, Hash: &hAmazonMachineImageFulfillmentOption}
-var mAmazonMachineImageOperatingSystem = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonMachineImageOperatingSystem_operatingSystemFamilyName, &sAmazonMachineImageOperatingSystem_operatingSystemName, &sAmazonMachineImageOperatingSystem_operatingSystemVersion}}
-var m_AmazonMachineImageOperatingSystemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AmazonMachineImageOperatingSystemList_member}}
-var mAmazonMachineImageRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonMachineImageRecommendation_instanceType, &sAmazonMachineImageRecommendation_securityGroups}}
-var mAmazonMachineImageSecurityGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonMachineImageSecurityGroup_protocol, &sAmazonMachineImageSecurityGroup_fromPort, &sAmazonMachineImageSecurityGroup_toPort, &sAmazonMachineImageSecurityGroup_cidrIpAddresses}}
-var m_AmazonMachineImageSecurityGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AmazonMachineImageSecurityGroupList_member}}
-var mApiFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sApiFulfillmentOption_fulfillmentOptionId, &sApiFulfillmentOption_fulfillmentOptionType, &sApiFulfillmentOption_fulfillmentOptionDisplayName, &sApiFulfillmentOption_usageInstructions, &sApiFulfillmentOption_awsSupportedServices}}
-var mAwsSupportedService = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsSupportedService_supportedServiceType, &sAwsSupportedService_displayName, &sAwsSupportedService_description}}
-var m_AwsSupportedServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsSupportedServiceList_member}}
-var mBillingPeriodType = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingPeriodType_MONTHLY}}
-var mByolPricingTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sByolPricingTerm_id, &sByolPricingTerm_type}}
-var mCaseStudiesSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseStudiesSummary_caseStudyCount}}
-var mCaseStudy = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseStudy_caseStudyId, &sCaseStudy_caseStudyName, &sCaseStudy_shortDescription, &sCaseStudy_engagementDates, &sCaseStudy_challenge, &sCaseStudy_resolution, &sCaseStudy_implementationApproach, &sCaseStudy_outcome, &sCaseStudy_resources}, Hash: &hCaseStudy}
-var m_CaseStudyIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CaseStudyIdList_member}}
-var mCaseStudyResource = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseStudyResource_contentType, &sCaseStudyResource_value, &sCaseStudyResource_displayName, &sCaseStudyResource_resourceType}}
-var m_CaseStudyResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CaseStudyResourceList_member}}
-var mCaseStudyResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseStudyResourceType_CASE_STUDY_WEBSITE}}
-var mCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sCategory_categoryId, &sCategory_displayName}}
-var m_CategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryList_member}}
-var mCloudFormationFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudFormationFulfillmentOption_fulfillmentOptionId, &sCloudFormationFulfillmentOption_fulfillmentOptionName, &sCloudFormationFulfillmentOption_fulfillmentOptionType, &sCloudFormationFulfillmentOption_fulfillmentOptionDisplayName, &sCloudFormationFulfillmentOption_fulfillmentOptionVersion, &sCloudFormationFulfillmentOption_releaseNotes, &sCloudFormationFulfillmentOption_usageInstructions, &sCloudFormationFulfillmentOption_availableFromTime, &sCloudFormationFulfillmentOption_architectureDiagramUrl, &sCloudFormationFulfillmentOption_deploymentTemplateUrl, &sCloudFormationFulfillmentOption_shortDescription, &sCloudFormationFulfillmentOption_longDescription}, Hash: &hCloudFormationFulfillmentOption}
-var mConfigurableUpfrontPricingTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurableUpfrontPricingTerm_id, &sConfigurableUpfrontPricingTerm_type, &sConfigurableUpfrontPricingTerm_currencyCode, &sConfigurableUpfrontPricingTerm_rateCards}}
-var mConfigurableUpfrontRateCardItem = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurableUpfrontRateCardItem_selector, &sConfigurableUpfrontRateCardItem_constraints, &sConfigurableUpfrontRateCardItem_rateCard}}
-var m_ConfigurableUpfrontRateCardList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurableUpfrontRateCardList_member}}
-var mConstraints = smithy.SchemaMembers{List: []*smithy.Schema{&sConstraints_multipleDimensionSelection, &sConstraints_quantityConfiguration}}
-var mContainerFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerFulfillmentOption_fulfillmentOptionId, &sContainerFulfillmentOption_fulfillmentOptionName, &sContainerFulfillmentOption_fulfillmentOptionType, &sContainerFulfillmentOption_fulfillmentOptionDisplayName, &sContainerFulfillmentOption_fulfillmentOptionVersion, &sContainerFulfillmentOption_operatingSystems, &sContainerFulfillmentOption_awsSupportedServices, &sContainerFulfillmentOption_releaseNotes, &sContainerFulfillmentOption_usageInstructions}, Hash: &hContainerFulfillmentOption}
-var mContainerOperatingSystem = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerOperatingSystem_operatingSystemFamilyName, &sContainerOperatingSystem_operatingSystemName}}
-var m_ContainerOperatingSystemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContainerOperatingSystemList_member}}
-var mDataArtifact = smithy.SchemaMembers{List: []*smithy.Schema{&sDataArtifact_description, &sDataArtifact_resourceArn, &sDataArtifact_resourceType, &sDataArtifact_dataClassification}}
-var m_DataArtifactList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataArtifactList_member}}
-var mDataExchangeFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sDataExchangeFulfillmentOption_fulfillmentOptionId, &sDataExchangeFulfillmentOption_fulfillmentOptionType, &sDataExchangeFulfillmentOption_fulfillmentOptionDisplayName, &sDataExchangeFulfillmentOption_dataArtifacts}}
-var mDeployedOnAwsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeployedOnAwsStatus_DEPLOYED, &sDeployedOnAwsStatus_NOT_DEPLOYED, &sDeployedOnAwsStatus_NOT_APPLICABLE}}
-var mDimensionLabel = smithy.SchemaMembers{List: []*smithy.Schema{&sDimensionLabel_labelType, &sDimensionLabel_labelValue, &sDimensionLabel_displayName}}
-var m_DimensionLabelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionLabelList_member}}
-var mDimensionLabelType = smithy.SchemaMembers{List: []*smithy.Schema{&sDimensionLabelType_REGION, &sDimensionLabelType_SAGEMAKER_OPTION}}
-var mDocumentItem = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentItem_type, &sDocumentItem_url, &sDocumentItem_version}}
-var m_DocumentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentList_member}}
-var mEc2ImageBuilderComponentFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId, &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName, &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType, &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName, &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion, &sEc2ImageBuilderComponentFulfillmentOption_operatingSystems, &sEc2ImageBuilderComponentFulfillmentOption_awsSupportedServices, &sEc2ImageBuilderComponentFulfillmentOption_releaseNotes, &sEc2ImageBuilderComponentFulfillmentOption_usageInstructions}, Hash: &hEc2ImageBuilderComponentFulfillmentOption}
-var mEksAddOnFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sEksAddOnFulfillmentOption_fulfillmentOptionId, &sEksAddOnFulfillmentOption_fulfillmentOptionName, &sEksAddOnFulfillmentOption_fulfillmentOptionType, &sEksAddOnFulfillmentOption_fulfillmentOptionDisplayName, &sEksAddOnFulfillmentOption_fulfillmentOptionVersion, &sEksAddOnFulfillmentOption_operatingSystems, &sEksAddOnFulfillmentOption_releaseNotes, &sEksAddOnFulfillmentOption_usageInstructions, &sEksAddOnFulfillmentOption_awsSupportedServices}, Hash: &hEksAddOnFulfillmentOption}
-var mEksAddOnOperatingSystem = smithy.SchemaMembers{List: []*smithy.Schema{&sEksAddOnOperatingSystem_operatingSystemFamilyName, &sEksAddOnOperatingSystem_operatingSystemName}}
-var m_EksAddOnOperatingSystemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EksAddOnOperatingSystemList_member}}
-var mEngagementDates = smithy.SchemaMembers{List: []*smithy.Schema{&sEngagementDates_startDate, &sEngagementDates_completionDate}}
-var m_FacetTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FacetTypeList_member}}
-var mFixedPercentage = smithy.SchemaMembers{List: []*smithy.Schema{&sFixedPercentage_percentageValue}}
-var mFixedUpfrontPricingTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sFixedUpfrontPricingTerm_id, &sFixedUpfrontPricingTerm_type, &sFixedUpfrontPricingTerm_currencyCode, &sFixedUpfrontPricingTerm_duration, &sFixedUpfrontPricingTerm_price, &sFixedUpfrontPricingTerm_grants}}
-var mFreeTrialPricingTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sFreeTrialPricingTerm_id, &sFreeTrialPricingTerm_type, &sFreeTrialPricingTerm_duration, &sFreeTrialPricingTerm_grants}}
-var mFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentOption_amazonMachineImageFulfillmentOption, &sFulfillmentOption_apiFulfillmentOption, &sFulfillmentOption_cloudFormationFulfillmentOption, &sFulfillmentOption_containerFulfillmentOption, &sFulfillmentOption_helmFulfillmentOption, &sFulfillmentOption_eksAddOnFulfillmentOption, &sFulfillmentOption_ec2ImageBuilderComponentFulfillmentOption, &sFulfillmentOption_dataExchangeFulfillmentOption, &sFulfillmentOption_professionalServicesFulfillmentOption, &sFulfillmentOption_saasFulfillmentOption, &sFulfillmentOption_sageMakerAlgorithmFulfillmentOption, &sFulfillmentOption_sageMakerModelFulfillmentOption}, Hash: &hFulfillmentOption}
-var m_FulfillmentOptionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FulfillmentOptionsList_member}}
-var mFulfillmentOptionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentOptionSummary_fulfillmentOptionType, &sFulfillmentOptionSummary_displayName}}
-var m_FulfillmentOptionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FulfillmentOptionSummaryList_member}}
-var mFulfillmentOptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentOptionType_AMAZON_MACHINE_IMAGE, &sFulfillmentOptionType_API, &sFulfillmentOptionType_CLOUDFORMATION_TEMPLATE, &sFulfillmentOptionType_CONTAINER, &sFulfillmentOptionType_HELM, &sFulfillmentOptionType_EKS_ADD_ON, &sFulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT, &sFulfillmentOptionType_DATA_EXCHANGE, &sFulfillmentOptionType_PROFESSIONAL_SERVICES, &sFulfillmentOptionType_SAAS, &sFulfillmentOptionType_SAGEMAKER_ALGORITHM, &sFulfillmentOptionType_SAGEMAKER_MODEL}, Hash: &hFulfillmentOptionType}
-var mGrantItem = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantItem_dimensionKey, &sGrantItem_displayName, &sGrantItem_description, &sGrantItem_dimensionLabels, &sGrantItem_unit, &sGrantItem_maxQuantity}}
-var m_GrantList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GrantList_member}}
-var mHelmFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sHelmFulfillmentOption_fulfillmentOptionId, &sHelmFulfillmentOption_fulfillmentOptionName, &sHelmFulfillmentOption_fulfillmentOptionType, &sHelmFulfillmentOption_fulfillmentOptionDisplayName, &sHelmFulfillmentOption_fulfillmentOptionVersion, &sHelmFulfillmentOption_operatingSystems, &sHelmFulfillmentOption_releaseNotes, &sHelmFulfillmentOption_awsSupportedServices, &sHelmFulfillmentOption_usageInstructions}, Hash: &hHelmFulfillmentOption}
-var mHelmOperatingSystem = smithy.SchemaMembers{List: []*smithy.Schema{&sHelmOperatingSystem_operatingSystemFamilyName, &sHelmOperatingSystem_operatingSystemName}}
-var m_HelmOperatingSystemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HelmOperatingSystemList_member}}
-var m_HighlightList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HighlightList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLegalDocumentType = smithy.SchemaMembers{List: []*smithy.Schema{&sLegalDocumentType_CUSTOM_EULA, &sLegalDocumentType_CUSTOM_DSA, &sLegalDocumentType_ENTERPRISE_EULA, &sLegalDocumentType_STANDARD_EULA, &sLegalDocumentType_STANDARD_DSA}}
-var mLegalTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sLegalTerm_id, &sLegalTerm_type, &sLegalTerm_documents}}
-var mListingAssociatedEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sListingAssociatedEntity_product, &sListingAssociatedEntity_offer}}
-var m_ListingAssociatedEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingAssociatedEntityList_member}}
-var mListingAttributeResults = smithy.SchemaMembers{List: []*smithy.Schema{&sListingAttributeResults_caseStudy, &sListingAttributeResults_specializationDetail, &sListingAttributeResults_trustCenterSource, &sListingAttributeResults_trustCenterCertification, &sListingAttributeResults_trustCenterDocument, &sListingAttributeResults_trustCenterControl, &sListingAttributeResults_trustCenterFaq, &sListingAttributeResults_trustCenterUpdate}}
-var m_ListingAttributeResultsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingAttributeResultsList_member}}
-var mListingAttributeType = smithy.SchemaMembers{List: []*smithy.Schema{&sListingAttributeType_CASE_STUDY, &sListingAttributeType_SPECIALIZATION_DETAIL, &sListingAttributeType_TRUST_CENTER_SOURCE, &sListingAttributeType_TRUST_CENTER_CERTIFICATION, &sListingAttributeType_TRUST_CENTER_DOCUMENT, &sListingAttributeType_TRUST_CENTER_CONTROL, &sListingAttributeType_TRUST_CENTER_FAQ, &sListingAttributeType_TRUST_CENTER_UPDATE}}
-var m_ListingAttributeTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingAttributeTypeList_member}}
-var mListingBadge = smithy.SchemaMembers{List: []*smithy.Schema{&sListingBadge_displayName, &sListingBadge_badgeType}}
-var m_ListingBadgeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingBadgeList_member}}
-var mListingBadgeType = smithy.SchemaMembers{List: []*smithy.Schema{&sListingBadgeType_AWS_FREE_TIER, &sListingBadgeType_FREE_TRIAL, &sListingBadgeType_DEPLOYED_ON_AWS, &sListingBadgeType_QUICK_LAUNCH, &sListingBadgeType_MULTI_PRODUCT}}
-var mListingFacet = smithy.SchemaMembers{List: []*smithy.Schema{&sListingFacet_value, &sListingFacet_displayName, &sListingFacet_parent, &sListingFacet_count}}
-var m_ListingFacetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingFacetList_member}}
-var mListingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sListingSummary_listingId, &sListingSummary_listingName, &sListingSummary_publisher, &sListingSummary_fulfillmentOptionSummaries, &sListingSummary_catalog, &sListingSummary_shortDescription, &sListingSummary_logoThumbnailUrl, &sListingSummary_categories, &sListingSummary_badges, &sListingSummary_reviewSummary, &sListingSummary_pricingModels, &sListingSummary_pricingUnits, &sListingSummary_associatedEntities, &sListingSummary_trustCenterSummary, &sListingSummary_caseStudiesSummary, &sListingSummary_useCaseSummary, &sListingSummary_sellerEngagements}, Hash: &hListingSummary}
-var mListingSummaryAssociatedEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sListingSummaryAssociatedEntity_product}}
-var m_ListingSummaryAssociatedEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingSummaryAssociatedEntityList_member}}
-var m_ListingSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListingSummaryList_member}}
-var mNetPaymentTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sNetPaymentTerm_id, &sNetPaymentTerm_type, &sNetPaymentTerm_paymentDuePeriod}}
-var mOfferAssociatedEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sOfferAssociatedEntity_product, &sOfferAssociatedEntity_offerSet}}
-var m_OfferAssociatedEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OfferAssociatedEntityList_member}}
-var mOfferInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sOfferInformation_offerId, &sOfferInformation_offerName, &sOfferInformation_sellerOfRecord}}
-var mOfferSetAssociatedEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sOfferSetAssociatedEntity_product, &sOfferSetAssociatedEntity_offer}}
-var m_OfferSetAssociatedEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OfferSetAssociatedEntityList_member}}
-var mOfferSetInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sOfferSetInformation_offerSetId, &sOfferSetInformation_sellerOfRecord}}
-var mOfferTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sOfferTerm_byolPricingTerm, &sOfferTerm_configurableUpfrontPricingTerm, &sOfferTerm_fixedUpfrontPricingTerm, &sOfferTerm_freeTrialPricingTerm, &sOfferTerm_legalTerm, &sOfferTerm_paymentScheduleTerm, &sOfferTerm_recurringPaymentTerm, &sOfferTerm_renewalTerm, &sOfferTerm_supportTerm, &sOfferTerm_usageBasedPricingTerm, &sOfferTerm_validityTerm, &sOfferTerm_variablePaymentTerm, &sOfferTerm_netPaymentTerm}, Hash: &hOfferTerm}
-var m_OfferTermsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OfferTermsList_member}}
-var mPaymentScheduleEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentScheduleEntry_chargeDateOffset, &sPaymentScheduleEntry_chargePercentage, &sPaymentScheduleEntry_dayOfMonth}}
-var m_PaymentScheduleEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PaymentScheduleEntryList_member}}
-var mPaymentScheduleTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentScheduleTerm_id, &sPaymentScheduleTerm_type, &sPaymentScheduleTerm_currencyCode, &sPaymentScheduleTerm_schedule}}
-var mPaymentScheduleTermTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentScheduleTermTemplate_schedule}}
-var mPercentageRange = smithy.SchemaMembers{List: []*smithy.Schema{&sPercentageRange_minimumValue, &sPercentageRange_maximumValue, &sPercentageRange_defaultValue}}
-var mPriceIncrease = smithy.SchemaMembers{List: []*smithy.Schema{&sPriceIncrease_fixedPercentage, &sPriceIncrease_percentageRange}}
-var mPricingModel = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingModel_pricingModelType, &sPricingModel_displayName}}
-var m_PricingModelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PricingModelList_member}}
-var mPricingModelType = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingModelType_USAGE, &sPricingModelType_CONTRACT, &sPricingModelType_BYOL, &sPricingModelType_FREE}}
-var mPricingUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingUnit_pricingUnitType, &sPricingUnit_displayName}}
-var m_PricingUnitList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PricingUnitList_member}}
-var mPricingUnitType = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingUnitType_USERS, &sPricingUnitType_HOSTS, &sPricingUnitType_BANDWIDTH, &sPricingUnitType_DATA, &sPricingUnitType_TIERS, &sPricingUnitType_REQUESTS, &sPricingUnitType_UNITS}}
-var mProductInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sProductInformation_productId, &sProductInformation_productName, &sProductInformation_manufacturer}}
-var mProfessionalServicesFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sProfessionalServicesFulfillmentOption_fulfillmentOptionId, &sProfessionalServicesFulfillmentOption_fulfillmentOptionType, &sProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName}}
-var mPromotionalEmbeddedImage = smithy.SchemaMembers{List: []*smithy.Schema{&sPromotionalEmbeddedImage_title, &sPromotionalEmbeddedImage_url, &sPromotionalEmbeddedImage_description}}
-var mPromotionalEmbeddedVideo = smithy.SchemaMembers{List: []*smithy.Schema{&sPromotionalEmbeddedVideo_title, &sPromotionalEmbeddedVideo_url, &sPromotionalEmbeddedVideo_preview, &sPromotionalEmbeddedVideo_thumbnail, &sPromotionalEmbeddedVideo_description}}
-var mPromotionalMedia = smithy.SchemaMembers{List: []*smithy.Schema{&sPromotionalMedia_embeddedImage, &sPromotionalMedia_embeddedVideo}}
-var m_PromotionalMediaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PromotionalMediaList_member}}
-var mPurchaseIndicator = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseIndicator_indicatorType}}
-var m_PurchaseIndicatorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PurchaseIndicatorList_member}}
-var mPurchaseIndicatorType = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION, &sPurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION}}
-var mPurchaseOptionAssociatedEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionAssociatedEntity_product, &sPurchaseOptionAssociatedEntity_offer, &sPurchaseOptionAssociatedEntity_offerSet}}
-var m_PurchaseOptionAssociatedEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PurchaseOptionAssociatedEntityList_member}}
-var mPurchaseOptionBadge = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionBadge_displayName, &sPurchaseOptionBadge_badgeType}}
-var m_PurchaseOptionBadgeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PurchaseOptionBadgeList_member}}
-var mPurchaseOptionBadgeType = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionBadgeType_PRIVATE_PRICING, &sPurchaseOptionBadgeType_FUTURE_DATED, &sPurchaseOptionBadgeType_REPLACEMENT_OFFER, &sPurchaseOptionBadgeType_AUTO_RENEW}}
-var mPurchaseOptionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionFilter_filterType, &sPurchaseOptionFilter_filterValues}}
-var m_PurchaseOptionFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PurchaseOptionFilterList_member}}
-var mPurchaseOptionFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionFilterType_PRODUCT_ID, &sPurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID, &sPurchaseOptionFilterType_PURCHASE_OPTION_TYPE, &sPurchaseOptionFilterType_VISIBILITY_SCOPE, &sPurchaseOptionFilterType_AVAILABILITY_STATUS}}
-var m_PurchaseOptionFilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PurchaseOptionFilterValueList_member}}
-var mPurchaseOptionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionSummary_purchaseOptionId, &sPurchaseOptionSummary_catalog, &sPurchaseOptionSummary_purchaseOptionType, &sPurchaseOptionSummary_purchaseOptionName, &sPurchaseOptionSummary_availableFromTime, &sPurchaseOptionSummary_expirationTime, &sPurchaseOptionSummary_sellerOfRecord, &sPurchaseOptionSummary_badges, &sPurchaseOptionSummary_associatedEntities}, Hash: &hPurchaseOptionSummary}
-var m_PurchaseOptionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PurchaseOptionSummaryList_member}}
-var mPurchaseOptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOptionType_OFFER, &sPurchaseOptionType_OFFERSET}}
-var mRateCardConstraintType = smithy.SchemaMembers{List: []*smithy.Schema{&sRateCardConstraintType_ALLOWED, &sRateCardConstraintType_DISALLOWED}}
-var mRateCardItem = smithy.SchemaMembers{List: []*smithy.Schema{&sRateCardItem_dimensionKey, &sRateCardItem_displayName, &sRateCardItem_description, &sRateCardItem_dimensionLabels, &sRateCardItem_unit, &sRateCardItem_price, &sRateCardItem_regionalPrices}}
-var m_RateCardList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RateCardList_member}}
-var mRecurringPaymentTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sRecurringPaymentTerm_id, &sRecurringPaymentTerm_type, &sRecurringPaymentTerm_currencyCode, &sRecurringPaymentTerm_billingPeriod, &sRecurringPaymentTerm_price}}
-var mRegionalPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionalPrice_region, &sRegionalPrice_displayName, &sRegionalPrice_price}}
-var m_RegionalPriceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionalPriceList_member}}
-var mRenewalTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewalTerm_id, &sRenewalTerm_type, &sRenewalTerm_maxRenewals, &sRenewalTerm_lockoutPeriod, &sRenewalTerm_adjustmentDeadline, &sRenewalTerm_priceIncrease, &sRenewalTerm_termTemplates}}
-var mResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResource_resourceType, &sResource_contentType, &sResource_value, &sResource_displayName}}
-var mResourceContentType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceContentType_EMAIL, &sResourceContentType_PHONE_NUMBER, &sResourceContentType_LINK, &sResourceContentType_OTHER}}
-var m_ResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_MANUFACTURER_SUPPORT, &sResourceType_MANUFACTURER_INSTRUCTIONS}}
-var mReviewSourceId = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewSourceId_AWS_MARKETPLACE, &sReviewSourceId_G2, &sReviewSourceId_PEERSPOT}}
-var mReviewSourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewSourceSummary_sourceName, &sReviewSourceSummary_sourceId, &sReviewSourceSummary_sourceUrl, &sReviewSourceSummary_averageRating, &sReviewSourceSummary_totalReviews}}
-var m_ReviewSourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReviewSourceSummaryList_member}}
-var mReviewSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewSummary_reviewSourceSummaries}}
-var mSaasCloudFormationDeploymentTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sSaasCloudFormationDeploymentTemplate_templateName, &sSaasCloudFormationDeploymentTemplate_description, &sSaasCloudFormationDeploymentTemplate_defaultStackName, &sSaasCloudFormationDeploymentTemplate_templateUrl, &sSaasCloudFormationDeploymentTemplate_iamPolicy}}
-var mSaasDeploymentTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sSaasDeploymentTemplate_cloudFormationDeploymentTemplate}}
-var m_SaasDeploymentTemplateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SaasDeploymentTemplateList_member}}
-var mSaasFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sSaasFulfillmentOption_fulfillmentOptionId, &sSaasFulfillmentOption_fulfillmentOptionType, &sSaasFulfillmentOption_fulfillmentOptionDisplayName, &sSaasFulfillmentOption_fulfillmentUrl, &sSaasFulfillmentOption_usageInstructions, &sSaasFulfillmentOption_availableFromTime, &sSaasFulfillmentOption_launchUrl, &sSaasFulfillmentOption_quickLaunch, &sSaasFulfillmentOption_deploymentTemplates}, Hash: &hSaasFulfillmentOption}
-var mSaasQuickLaunchStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSaasQuickLaunchStatus_ENABLED, &sSaasQuickLaunchStatus_DISABLED}}
-var mSageMakerAlgorithmFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionId, &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionType, &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName, &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion, &sSageMakerAlgorithmFulfillmentOption_releaseNotes, &sSageMakerAlgorithmFulfillmentOption_usageInstructions, &sSageMakerAlgorithmFulfillmentOption_recommendation}}
-var mSageMakerAlgorithmRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType, &sSageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType, &sSageMakerAlgorithmRecommendation_recommendedTrainingInstanceType}}
-var m_SageMakerModelContentTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SageMakerModelContentTypeList_member}}
-var mSageMakerModelFulfillmentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerModelFulfillmentOption_fulfillmentOptionId, &sSageMakerModelFulfillmentOption_fulfillmentOptionType, &sSageMakerModelFulfillmentOption_fulfillmentOptionDisplayName, &sSageMakerModelFulfillmentOption_fulfillmentOptionVersion, &sSageMakerModelFulfillmentOption_releaseNotes, &sSageMakerModelFulfillmentOption_usageInstructions, &sSageMakerModelFulfillmentOption_recommendation, &sSageMakerModelFulfillmentOption_supportedContentTypes, &sSageMakerModelFulfillmentOption_supportedResponseMimeTypes}, Hash: &hSageMakerModelFulfillmentOption}
-var mSageMakerModelRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerModelRecommendation_recommendedBatchTransformInstanceType, &sSageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType}}
-var m_SageMakerModelResponseMimeTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SageMakerModelResponseMimeTypeList_member}}
-var mScheduleItem = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleItem_chargeDate, &sScheduleItem_chargeAmount}}
-var m_ScheduleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScheduleList_member}}
-var mSearchFacetType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFacetType_AVERAGE_CUSTOMER_RATING, &sSearchFacetType_CATEGORY, &sSearchFacetType_PUBLISHER, &sSearchFacetType_FULFILLMENT_OPTION_TYPE, &sSearchFacetType_PRICING_MODEL, &sSearchFacetType_PRICING_UNIT, &sSearchFacetType_DEPLOYED_ON_AWS, &sSearchFacetType_NUMBER_OF_PRODUCTS, &sSearchFacetType_CERTIFICATES, &sSearchFacetType_SPECIALIZATION, &sSearchFacetType_SPECIALIZATION_CATEGORY, &sSearchFacetType_SELLER_ENGAGEMENT, &sSearchFacetType_TRUST_CENTER}, Hash: &hSearchFacetType}
-var mSearchFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFilter_filterType, &sSearchFilter_filterValues}}
-var m_SearchFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchFilterList_member}}
-var mSearchFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFilterType_MIN_AVERAGE_CUSTOMER_RATING, &sSearchFilterType_MAX_AVERAGE_CUSTOMER_RATING, &sSearchFilterType_CATEGORY, &sSearchFilterType_PUBLISHER, &sSearchFilterType_FULFILLMENT_OPTION_TYPE, &sSearchFilterType_PRICING_MODEL, &sSearchFilterType_PRICING_UNIT, &sSearchFilterType_DEPLOYED_ON_AWS, &sSearchFilterType_NUMBER_OF_PRODUCTS, &sSearchFilterType_CERTIFICATES, &sSearchFilterType_PRODUCT_ID, &sSearchFilterType_SPECIALIZATION, &sSearchFilterType_SPECIALIZATION_CATEGORY, &sSearchFilterType_SELLER_ENGAGEMENT, &sSearchFilterType_TRUST_CENTER}, Hash: &hSearchFilterType}
-var m_SearchFilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchFilterValueList_member}}
-var mSearchListingsSortBy = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchListingsSortBy_RELEVANCE, &sSearchListingsSortBy_AVERAGE_CUSTOMER_RATING}}
-var mSearchListingsSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchListingsSortOrder_DESCENDING, &sSearchListingsSortOrder_ASCENDING}}
-var mSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sSelector_type, &sSelector_value}}
-var mSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sSelectorType_DURATION}}
-var mSellerEngagement = smithy.SchemaMembers{List: []*smithy.Schema{&sSellerEngagement_engagementType, &sSellerEngagement_contentType, &sSellerEngagement_value}}
-var mSellerEngagementContentType = smithy.SchemaMembers{List: []*smithy.Schema{&sSellerEngagementContentType_LINK}}
-var m_SellerEngagementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SellerEngagementList_member}}
-var mSellerEngagementType = smithy.SchemaMembers{List: []*smithy.Schema{&sSellerEngagementType_REQUEST_FOR_PRIVATE_OFFER, &sSellerEngagementType_REQUEST_FOR_DEMO, &sSellerEngagementType_EXPRESS_PRIVATE_OFFER, &sSellerEngagementType_BUY_NOW, &sSellerEngagementType_TRY_FOR_FREE}}
-var mSellerInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sSellerInformation_sellerProfileId, &sSellerInformation_displayName}}
-var mSpecialization = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecialization_specializationId, &sSpecialization_specializationName, &sSpecialization_description, &sSpecialization_specializationTypes, &sSpecialization_caseStudyIds}}
-var mSpecializationCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecializationCategory_specializationCategoryId, &sSpecializationCategory_specializationCategoryName, &sSpecializationCategory_parentSpecializationId}}
-var mSpecializationDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecializationDetail_specialization, &sSpecializationDetail_specializationCategory}}
-var mSpecializationType = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecializationType_USE_CASE, &sSpecializationType_INDUSTRY, &sSpecializationType_SERVICES}}
-var mSpecializationTypeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecializationTypeDetail_specializationType, &sSpecializationTypeDetail_displayName}}
-var m_SpecializationTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpecializationTypeList_member}}
-var mSupportTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportTerm_id, &sSupportTerm_type, &sSupportTerm_refundPolicy}}
-var mTermTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sTermTemplate_paymentScheduleTermTemplate}}
-var m_TermTemplateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TermTemplateList_member}}
-var mTermType = smithy.SchemaMembers{List: []*smithy.Schema{&sTermType_BYOL_PRICING_TERM, &sTermType_CONFIGURABLE_UPFRONT_PRICING_TERM, &sTermType_FIXED_UPFRONT_PRICING_TERM, &sTermType_USAGE_BASED_PRICING_TERM, &sTermType_FREE_TRIAL_PRICING_TERM, &sTermType_LEGAL_TERM, &sTermType_PAYMENT_SCHEDULE_TERM, &sTermType_RECURRING_PAYMENT_TERM, &sTermType_RENEWAL_TERM, &sTermType_SUPPORT_TERM, &sTermType_VALIDITY_TERM, &sTermType_VARIABLE_PAYMENT_TERM, &sTermType_NET_PAYMENT_TERM}, Hash: &hTermType}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTrustCenterCertificationAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterCertificationAttribute_certificationType, &sTrustCenterCertificationAttribute_displayName, &sTrustCenterCertificationAttribute_logoUrl}}
-var mTrustCenterCertificationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterCertificationSummary_certificationType, &sTrustCenterCertificationSummary_displayName, &sTrustCenterCertificationSummary_logoUrl}}
-var m_TrustCenterCertificationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustCenterCertificationSummaryList_member}}
-var mTrustCenterControl = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterControl_name, &sTrustCenterControl_description, &sTrustCenterControl_domains}}
-var mTrustCenterControlDomain = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterControlDomain_SECURITY, &sTrustCenterControlDomain_AI_GOVERNANCE, &sTrustCenterControlDomain_RESILIENCE}}
-var m_TrustCenterControlDomainList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustCenterControlDomainList_member}}
-var mTrustCenterDocumentAccessType = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterDocumentAccessType_DOWNLOAD, &sTrustCenterDocumentAccessType_VIEW, &sTrustCenterDocumentAccessType_REQUEST_ACCESS}}
-var mTrustCenterDocumentAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterDocumentAttribute_contentType, &sTrustCenterDocumentAttribute_value, &sTrustCenterDocumentAttribute_displayName, &sTrustCenterDocumentAttribute_subjectArea, &sTrustCenterDocumentAttribute_accessType}}
-var mTrustCenterFaqAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterFaqAttribute_question, &sTrustCenterFaqAttribute_answer, &sTrustCenterFaqAttribute_subjectArea}}
-var mTrustCenterProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterProvider_DRATA, &sTrustCenterProvider_VANTA, &sTrustCenterProvider_OTHER}}
-var mTrustCenterSource = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterSource_contentType, &sTrustCenterSource_value, &sTrustCenterSource_displayName, &sTrustCenterSource_provider}}
-var mTrustCenterSourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterSourceSummary_contentType, &sTrustCenterSourceSummary_value, &sTrustCenterSourceSummary_displayName, &sTrustCenterSourceSummary_provider}}
-var m_TrustCenterSourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustCenterSourceSummaryList_member}}
-var mTrustCenterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterSummary_sourceSummaries, &sTrustCenterSummary_certificationSummaries, &sTrustCenterSummary_totalCertificationCount}}
-var mTrustCenterUpdateAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustCenterUpdateAttribute_title, &sTrustCenterUpdateAttribute_description, &sTrustCenterUpdateAttribute_publishedTime}}
-var m_TypeToFacetMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypeToFacetMap_key, &s_TypeToFacetMap_value}}
-var mUsageBasedPricingTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageBasedPricingTerm_id, &sUsageBasedPricingTerm_type, &sUsageBasedPricingTerm_currencyCode, &sUsageBasedPricingTerm_rateCards}}
-var mUsageBasedRateCardItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageBasedRateCardItem_rateCard}}
-var m_UsageBasedRateCardList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageBasedRateCardList_member}}
-var mUseCase = smithy.SchemaMembers{List: []*smithy.Schema{&sUseCase_description, &sUseCase_displayName, &sUseCase_value}}
-var mUseCaseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sUseCaseEntry_useCase}}
-var mUseCaseInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sUseCaseInformation_displayName, &sUseCaseInformation_value}}
-var m_UseCaseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UseCaseList_member}}
-var mUseCaseSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sUseCaseSummary_useCases}}
-var mUseCaseSummaryEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sUseCaseSummaryEntry_useCase}}
-var m_UseCaseSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UseCaseSummaryList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_INVALID_PAGINATION_TOKEN, &sValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS, &sValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED}}
-var mValidityTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sValidityTerm_id, &sValidityTerm_type, &sValidityTerm_agreementDuration, &sValidityTerm_agreementEndDate, &sValidityTerm_agreementStartDate}}
-var mVariablePaymentTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sVariablePaymentTerm_id, &sVariablePaymentTerm_type, &sVariablePaymentTerm_currencyCode, &sVariablePaymentTerm_maxTotalChargeAmount}}
-var mGetListingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetListingInput_locale, &sGetListingInput_listingId}}
-var mGetListingOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetListingOutput_locale, &sGetListingOutput_associatedEntities, &sGetListingOutput_badges, &sGetListingOutput_catalog, &sGetListingOutput_categories, &sGetListingOutput_fulfillmentOptionSummaries, &sGetListingOutput_highlights, &sGetListingOutput_integrationGuide, &sGetListingOutput_listingId, &sGetListingOutput_listingName, &sGetListingOutput_logoThumbnailUrl, &sGetListingOutput_longDescription, &sGetListingOutput_pricingModels, &sGetListingOutput_pricingUnits, &sGetListingOutput_promotionalMedia, &sGetListingOutput_publisher, &sGetListingOutput_resources, &sGetListingOutput_reviewSummary, &sGetListingOutput_sellerEngagements, &sGetListingOutput_shortDescription, &sGetListingOutput_useCases, &sGetListingOutput_purchaseIndicators}, Hash: &hGetListingOutput}
-var mGetOfferInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOfferInput_locale, &sGetOfferInput_offerId}}
-var mGetOfferOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOfferOutput_locale, &sGetOfferOutput_offerId, &sGetOfferOutput_catalog, &sGetOfferOutput_offerName, &sGetOfferOutput_expirationTime, &sGetOfferOutput_availableFromTime, &sGetOfferOutput_sellerOfRecord, &sGetOfferOutput_associatedEntities, &sGetOfferOutput_agreementProposalId, &sGetOfferOutput_replacementAgreementId, &sGetOfferOutput_pricingModel, &sGetOfferOutput_badges}, Hash: &hGetOfferOutput}
-var mGetOfferSetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOfferSetInput_locale, &sGetOfferSetInput_offerSetId}}
-var mGetOfferSetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOfferSetOutput_locale, &sGetOfferSetOutput_offerSetId, &sGetOfferSetOutput_catalog, &sGetOfferSetOutput_offerSetName, &sGetOfferSetOutput_availableFromTime, &sGetOfferSetOutput_expirationTime, &sGetOfferSetOutput_buyerNotes, &sGetOfferSetOutput_sellerOfRecord, &sGetOfferSetOutput_badges, &sGetOfferSetOutput_associatedEntities}, Hash: &hGetOfferSetOutput}
-var mGetOfferTermsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOfferTermsInput_locale, &sGetOfferTermsInput_offerId, &sGetOfferTermsInput_maxResults, &sGetOfferTermsInput_nextToken}}
-var mGetOfferTermsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOfferTermsOutput_locale, &sGetOfferTermsOutput_offerTerms, &sGetOfferTermsOutput_nextToken}}
-var mGetProductInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductInput_locale, &sGetProductInput_productId}}
-var mGetProductOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductOutput_locale, &sGetProductOutput_productId, &sGetProductOutput_catalog, &sGetProductOutput_productName, &sGetProductOutput_manufacturer, &sGetProductOutput_deployedOnAws, &sGetProductOutput_shortDescription, &sGetProductOutput_longDescription, &sGetProductOutput_logoThumbnailUrl, &sGetProductOutput_fulfillmentOptionSummaries, &sGetProductOutput_categories, &sGetProductOutput_highlights, &sGetProductOutput_promotionalMedia, &sGetProductOutput_resources, &sGetProductOutput_sellerEngagements, &sGetProductOutput_listingId, &sGetProductOutput_purchaseIndicators}, Hash: &hGetProductOutput}
-var mListFulfillmentOptionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFulfillmentOptionsInput_locale, &sListFulfillmentOptionsInput_productId, &sListFulfillmentOptionsInput_maxResults, &sListFulfillmentOptionsInput_nextToken}}
-var mListFulfillmentOptionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFulfillmentOptionsOutput_locale, &sListFulfillmentOptionsOutput_fulfillmentOptions, &sListFulfillmentOptionsOutput_nextToken}}
-var mListListingAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListListingAttributesInput_locale, &sListListingAttributesInput_listingId, &sListListingAttributesInput_attributeTypes, &sListListingAttributesInput_maxResults, &sListListingAttributesInput_nextToken}}
-var mListListingAttributesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListListingAttributesOutput_locale, &sListListingAttributesOutput_listingAttributes, &sListListingAttributesOutput_nextToken}}
-var mListPurchaseOptionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPurchaseOptionsInput_locale, &sListPurchaseOptionsInput_filters, &sListPurchaseOptionsInput_maxResults, &sListPurchaseOptionsInput_nextToken}}
-var mListPurchaseOptionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPurchaseOptionsOutput_purchaseOptions, &sListPurchaseOptionsOutput_nextToken}}
-var mSearchFacetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFacetsInput_locale, &sSearchFacetsInput_searchText, &sSearchFacetsInput_filters, &sSearchFacetsInput_facetTypes, &sSearchFacetsInput_nextToken}}
-var mSearchFacetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFacetsOutput_totalResults, &sSearchFacetsOutput_listingFacets, &sSearchFacetsOutput_nextToken}}
-var mSearchListingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchListingsInput_locale, &sSearchListingsInput_searchText, &sSearchListingsInput_filters, &sSearchListingsInput_maxResults, &sSearchListingsInput_sortBy, &sSearchListingsInput_sortOrder, &sSearchListingsInput_nextToken}}
-var mSearchListingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchListingsOutput_totalResults, &sSearchListingsOutput_listingSummaries, &sSearchListingsOutput_nextToken}}
+var mrhKV = l(&seVOu)
+var mwmm6 = l(&sx5bt)
+var mFRAa = l(&sUfcp, &sbm9s)
+var mpXPm = l(&sozwg)
+var mT4Qg = lh(&hT4Qg, &sjJoB, &sLwj1, &sguyF, &sJMiR, &sOxY4, &sBP1Y, &sBsAL, &sGZeT, &shVza, &srAt7, &sZqfF, &sCwCN, &swiil, &sStml, &s99g1)
+var mHIKH = l(&sTCZv, &sfjnm, &slvrT)
+var mRY6u = l(&sehMg)
+var mgo3L = l(&sQJjt, &sxYYB)
+var mlCqj = l(&spK3y, &sX9gS, &sxPIo, &seHr4)
+var m41Rq = l(&sblhe)
+var mJsp6 = l(&s9q0m, &sYIvW, &s8F5P, &s9E61, &sgG4s)
+var me7kH = l(&scocK, &sbpR9, &s2ZA6)
+var m1ai2 = l(&sgjJe)
+var mPkEv = l(&sxG1f)
+var m4xbN = l(&s9ohi, &s7MEK)
+var mWc3Y = l(&sZgeh)
+var mZ2zU = lh(&hZ2zU, &smKjc, &sm973, &sIleG, &sVmU4, &sBK3W, &s5nSL, &slz5u, &s3Bb5, &sSCvs)
+var mLIdV = l(&sRS4o)
+var msHOF = l(&suqYj, &sbmSK, &sraTq, &sRwH8)
+var m7ln6 = l(&s9t58)
+var mRHPy = l(&spPT9)
+var mqIEM = l(&sKza6, &szKMO)
+var mP3bt = l(&sLT8J)
+var m6Dqa = lh(&h6Dqa, &sv8pn, &sa3uG, &sUnps, &srblE, &s9ot2, &s03J1, &sIgOK, &sx0ft, &sFzhY, &sTRA3, &sZroI, &saonx)
+var mOtwp = l(&sbnMb, &scyXx, &sUbkl, &sU0rh)
+var mMtHM = l(&sYUKa, &snDlO, &sNBTo)
+var mmuNN = l(&sxzYE)
+var mevUt = l(&ss0a0, &sUOG4)
+var myJB1 = lh(&hyJB1, &sHeoh, &snmlu, &sC4aE, &sXhhx, &sgUpL, &sXrnX, &sJp1Y, &swEdx, &sFJFL)
+var moSyD = l(&sgmog, &sJwm1)
+var mKV8Y = l(&svd6u)
+var mcmNT = l(&sv1Du, &sgqHx, &sEgKq, &sEpOI)
+var mDswg = l(&sS5DX)
+var m0sCe = l(&sJJaR, &sBXgA, &ssQoe, &sAMur)
+var m8caQ = l(&sYj7d, &s0Hbx, &sODgH)
+var muYKB = l(&s6DU8, &scuAZ, &s4RVP)
+var mix7c = l(&sQpvd)
+var m6a9T = l(&shodt, &sFSru)
+var mJVeb = l(&s6RWA, &sii95, &s83ns)
+var mWrvw = l(&s2gfn)
+var mhzBv = lh(&hhzBv, &slFVB, &sosDY, &sa1mT, &sOBpZ, &scLq8, &sP79I, &sbjXh, &shIH9, &swSOh)
+var mFvwp = lh(&hFvwp, &sm3HE, &slm2X, &sPnJl, &sVGIH, &sZooJ, &s7SH2, &s9bhm, &sEmOe, &se5K2)
+var m4akG = l(&sqoD7, &sUhxl)
+var m6p86 = l(&sNNYT)
+var mYIge = l(&sbYh6, &seOvu)
+var m8SNy = l(&s7emI)
+var m6TJD = l(&smJsx)
+var mgUYQ = l(&shcV7, &sKnw7, &sK93G, &seYiD, &sQhMs, &sJaeQ)
+var mfSg6 = l(&sWuzZ, &sYxWM, &syTnJ, &sLxt6)
+var mncvw = lh(&hncvw, &ss5dv, &sdbmp, &sQriq, &svV7h, &smzyO, &s3k7s, &so1lu, &s3hFL, &sFUzU, &sMYg1, &s7tIr, &s0tKO)
+var mJRBZ = l(&sukiS)
+var mpXzI = l(&snKwh, &sOOhu)
+var mOZCI = l(&sV3bD)
+var ml1su = lh(&hl1su, &sfIzT, &sdOts, &s2yt1, &shcVy, &slUr8, &soy8c, &sx3Z1, &sKu5l, &scNmu, &sP6cF, &sTX6l, &skdom)
+var mI9LJ = l(&sbefz, &s2B4h, &siLAf, &stPCc, &sckm1, &soCTO)
+var m2xwE = l(&sZVLw)
+var mWJQZ = lh(&hWJQZ, &sdjUz, &sZCTH, &sJVb1, &s8kOM, &s4NO7, &sSmas, &sD8wb, &sDyRN, &sPYk6)
+var mjsVy = l(&sbVJ7, &sUJBI)
+var mAsqr = l(&sIK7a)
+var m7P1E = l(&s2XqV)
+var mw1MU = l(&sFXmQ)
+var m4Mbo = l(&snfOl, &suUzG, &snJmU, &sHqVL, &swZcr)
+var m0rAA = l(&scOx7, &sxwNX, &sjmf8)
+var mHvHC = l(&sKYXF, &sz4cn)
+var mZjMk = l(&s4sVp)
+var mpKVz = l(&sYMd9, &sAYtr, &sZPLo, &siqXt, &sYjUY, &sINtf, &sKX8N, &s8xMJ)
+var mpq8n = l(&s16If)
+var mPL1j = l(&smn7j, &sZQJW, &sfoOZ, &sLEzr, &sapvh, &sW86W, &sCSSS, &shIeX)
+var m71qJ = l(&sWHXz)
+var m662w = l(&sob4I, &sz7bE)
+var mijxO = l(&sg4NL)
+var mxKDx = l(&sokEs, &sjX1a, &ssssS, &s44tr, &skR0N)
+var maIO9 = l(&stMpd, &sSwXa, &saIBt, &sG7Ci)
+var mbis0 = l(&s3VUS)
+var maPPF = lh(&haPPF, &s6Nd2, &shHtz, &sWtNl, &sAlpy, &sjc4d, &sU9Sa, &sVs4n, &sPBH1, &s8wLM, &sVsVq, &sZHa5, &sOEf9, &siHiG, &sOjJX, &slunL, &sSCFE, &sr0UY)
+var mlvx5 = l(&sPozk)
+var mirih = l(&sFu5B)
+var mdayW = l(&s9Uhl)
+var m2YuN = l(&sVExf, &szgrd, &s0q5M)
+var mOK62 = l(&sa9ni, &sPUlY)
+var mOgw1 = l(&sZJey)
+var mM71S = l(&sKtVs, &sw9yq, &sVLu7)
+var msHXQ = l(&swiWO, &sCTy9)
+var mgxEH = l(&sU9xu)
+var mmHhk = l(&sgDCz, &sZyvJ)
+var mHazO = lh(&hHazO, &sw1Hz, &sLJRd, &sII1L, &s6DZY, &sungi, &siPKz, &spzbh, &s40gA, &s05mY, &s5Zd4, &sCGr7, &sqylq, &sGJVE)
+var mPRXs = l(&skhmT)
+var mzBB7 = l(&smwkv, &somNg, &sfbG0)
+var mAgre = l(&shgLD)
+var mD7QU = l(&sq6Dw, &s8ksv, &s5Nou, &sIOM9)
+var mRAPA = l(&sDfcr)
+var mmN9c = l(&sePzy, &s10HA, &sVdmD)
+var mt4bx = l(&sjb3B, &sIOqM)
+var myAUn = l(&scD4a, &sTVqr)
+var mJ4JM = l(&skPPS)
+var mQJLH = l(&s1XjS, &sYO19, &swS0p, &sc7IM)
+var mnD7l = l(&s1Q1D, &sxXCR)
+var m3DjJ = l(&s8kVs)
+var mQlol = l(&sqVUA, &sLoUH, &sDUes, &sA2J2, &slIse, &s0qpd, &spW7V)
+var mqvsl = l(&sEdo0, &sqn7i, &sgyJJ)
+var m7d4N = l(&sSmqX, &sb4Cg, &s9Gnt)
+var mxHr1 = l(&sOBfO, &sX0j5, &sCJtv)
+var m8xhK = l(&s3VU0, &s82As, &srWN0, &s2PV4, &suhed)
+var mAaNk = l(&sX17K, &svpTJ)
+var mvIDq = l(&sc4yr)
+var mJqOn = l(&sXv2X)
+var mfJCn = l(&so4IE)
+var mx2A6 = l(&sROcM, &sryIo)
+var m51cx = l(&sezvh, &sYwbh, &sHP95)
+var m6qWa = l(&sHeBc)
+var mdBZj = l(&slmZQ, &slvpt)
+var mzjHw = l(&sAoOv)
+var mnZ5K = l(&sO9Wf, &s7Xac, &supzj, &scZGm)
+var mDI18 = l(&spwyo, &s3cMD)
+var mVs6d = l(&spY8Z)
+var mMlU7 = l(&sAAVl, &sY48P, &sfi7Y, &shT06, &svZOq)
+var mmzSI = l(&sHAMf)
+var mpyhx = lh(&hpyhx, &sGYHx, &sbaFA, &sO3eO, &sIkv1, &slevj, &sYLAZ, &sKkBx, &sosTv, &sQmJF)
+var mpDkW = l(&s1xJy)
+var mSckM = l(&sOI90, &shsxx)
+var ml5OM = l(&svKV8, &sv49d)
+var mogEZ = l(&sRDDM, &sv0RO, &sRGsD, &sKksb, &s0XP4, &sEUx8, &scYCQ)
+var mRIfS = l(&sDlS6)
+var mZDQk = l(&sSsPY, &sLbQe, &sHRum, &sIJDs, &se9EO)
+var mT5NI = l(&s89kz, &sTDzD, &sTBlT)
+var mteEf = l(&sVpP0)
+var m3vAQ = l(&ssNAd, &sLSYk, &sSfVR, &sWH0P, &sAKkE, &sKZ6v, &sw25P)
+var mUqyo = l(&sFGcC, &sWy6c, &skpv2, &sX6qA)
+var mphCR = l(&sudnw, &sjI7K, &sxjNE, &s1iL7)
+var mnbaC = l(&sDzJt)
+var mvunP = l(&szfzD)
+var m7i0o = l(&s5DzA, &sSegZ)
+var mA0hI = l(&sYRVa, &sHs6E, &snGQl)
+var mmEWu = l(&sUE6A, &sGQHu, &sQbQU, &sVS6o, &stfTK)
+var mT7xQ = l(&sImx2)
+var m3hJ4 = l(&sv5qd)
+var m3l6t = l(&sNAyH, &sd1Dj, &sfIwu, &sJ3Ua, &sPwT1)
+var m2bFr = l(&swqD0)
+var mKkrV = l(&sWaWp)
+var mT6t9 = lh(&hT6t9, &sL7jV, &shPIc, &sxSjp, &suZr7, &sVLAM, &spgPl, &slhs1, &sQWqO, &sSYkZ)
+var mdNF0 = l(&syIc4, &sKFQD)
+var m9jR0 = l(&svoAP, &sy48G, &sZ4Iz, &siWFJ, &sLDFK, &swpAQ, &sKmwS)
+var mVN9y = l(&s4cGM, &ssKnK, &soRKS)
+var m9dZP = l(&sslr6)
+var mM8nx = lh(&hM8nx, &sflD5, &sro1t, &snG0x, &s4chH, &sGfHG, &s0DLk, &sQCpj, &sDRX7, &sm1sX)
+var mOA5f = l(&sFvjW, &sRKhh)
+var m4rZu = l(&sOje2)
+var mxVXL = l(&sO4or, &siUsD)
+var mcCbR = l(&sWfbd)
+var mMznB = lh(&hMznB, &s52IZ, &sD20J, &s3ppf, &sy5bv, &srLq2, &sqlFL, &swB3c, &s9wbk, &s0RsX, &svJMj, &sFmHI, &sx1YU, &s442R)
+var mBfqS = l(&srJoQ, &sHA6G)
+var mpYwG = l(&sVNb9)
+var mH3hn = lh(&hH3hn, &svjJv, &sxu4R, &sH0mt, &s4tNR, &s4HjS, &sJehA, &srA2M, &sWdSc, &sXrnN, &s7Yz9, &sD0RL, &sDtqk, &sRs41, &sguP8, &sumRc)
+var mbhRt = l(&srYeo)
+var mjCkr = l(&s9YHX, &sKGlm)
+var m3m1v = l(&svCzt, &sMoql)
+var mpdmy = l(&sB5cT, &sK92r)
+var mGiGl = l(&seGec)
+var myd0U = l(&sOtIO, &sdenE, &s5fDF)
+var mNeV4 = l(&sj5W5)
+var m3me5 = l(&szYUF)
+var mj7xu = l(&sp1zF, &sLGAq, &sPLNK, &sdDsb, &sZume)
+var m0GH2 = l(&saSSQ, &syfqd)
+var m3mP4 = l(&szsG7, &s3cYB, &s659w, &sGBei, &sIiDG)
+var mr4LM = l(&sXaFO, &sEFRa, &seAn1)
+var mhDFM = l(&sYl1c, &sRiKF)
+var mT3UQ = l(&sjEt7, &sq9wn, &sTBpR)
+var mq40p = l(&sRHW9, &syyp3)
+var mNTvp = l(&sy6ed)
+var mZMDs = l(&sVw3O, &slGv6, &ssNVy)
+var mdyLU = l(&s6fgv)
+var mTtEO = l(&swOhP)
+var mw9hC = lh(&hw9hC, &sUqcw, &saZZy, &sDaUX, &sydy1, &so5es, &s6Td9, &s32Gn, &szZVX, &sMQaB, &sFqOj, &s0euS, &sM9Xf, &sMTOY)
+var mOkKV = l(&sJb8b)
+var ms2B2 = l(&sS6wy, &sTmsV, &sAJFM)
+var mxAlk = l(&sc2Yb, &sdqWP, &sQ1XJ)
+var mYLLw = l(&saprP)
+var mKGDg = l(&sJa7v, &so1Sz, &sXUvm)
+var mtd8s = l(&sPDmH, &sTlGU, &s5WS4)
+var mZdp1 = l(&su3Kt)
+var mHjyC = l(&sfvQf, &sEwh4, &sTbR1)
+var mqCvx = l(&szRIL, &s2DY7, &s9enV, &s7uao, &svsBl)
+var mg7PO = l(&sK8ac, &s81Xe, &sIdZO)
+var mexOL = l(&sYJLc, &symrL, &swQ3Q)
+var mOcc3 = l(&smZuN, &spIQ9, &sYvOX, &sK2zh)
+var mUn5E = l(&sjJTq, &sNN0o, &s3AS8, &s939k)
+var mTw40 = l(&s8f24)
+var mgJyy = l(&s9e6X, &sgMkb, &sfUt3)
+var madgz = l(&sEljD, &sLPBN, &sO4Wf)
+var m3uxG = l(&spihV, &sSyOJ)
+var mduX3 = l(&sLKvi, &sppp3, &sfhxM, &sfiXo)
+var mtVJG = l(&sJNT7)
+var mP5VO = l(&sT0xc)
+var mCT4o = l(&soqPu, &sy340, &srIFC)
+var m4oua = l(&sbnDy)
+var mlaI5 = l(&sGE3f, &s5Fu7)
+var m9g9m = l(&s5rLV)
+var mTUDZ = l(&sROO9)
+var mINGA = l(&scVz5)
+var mXlbx = l(&syZx3)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = l(&sAUby, &sF38U, &s48SI)
+var mVozv = l(&s4qMF, &s75WM, &s3LyW, &sGvDD, &sdBVQ)
+var mNRDV = l(&s5nO3, &sEExC, &sxq1t, &sOMud)
+var mFbc8 = l(&sZ74n, &sTI3l)
+var mf6Su = lh(&hf6Su, &svv69, &sJp2l, &spdPY, &s9hFJ, &sxeC5, &sqJ45, &spwHX, &sncNW, &sor2m, &sv9eN, &stALV, &sHMaQ, &sjS86, &sFGiv, &s1i8G, &sQVE3, &sQ6NJ, &sqIRf, &scQaV, &sSew2, &sJR0R, &snG80)
+var m6k6j = l(&s78sp, &sf4IL)
+var mJkM9 = lh(&hJkM9, &sp9RG, &sbemv, &sU6gp, &sU4WP, &sojuX, &sO5FA, &sWnBF, &svTaT, &s7BIV, &sWT4T, &szbPb, &s0z5N)
+var mMS17 = l(&sqsfC, &sMgEU)
+var mt2ab = lh(&ht2ab, &sFW0J, &sn6l3, &sEzXJ, &sLbeR, &snFVu, &sqC1c, &sSr0G, &s4Exw, &syURq, &spLJu)
+var mCsht = l(&saPqo, &sZ90p, &s0Kpa, &soMKS)
+var mLrjp = l(&sfrk8, &s6ZNK, &secDq)
+var mtJNq = l(&sIEWU, &sjsbp)
+var mAWdc = lh(&hAWdc, &sHE3c, &sTPVO, &sjf32, &sszVV, &sIh9E, &sXal5, &sUPeb, &sO6Oz, &s7Ada, &sJgRk, &somwp, &sku4Z, &sgSIg, &sVMyR, &sPMQ2, &sQHsL, &slr8A)
+var mxUuZ = l(&sHZFO, &s6VKB, &sLnKW, &sEGWN)
+var mfh5D = l(&sTwmn, &sjd4F, &sQpvB)
+var mwWnT = l(&sMhNI, &se3gb, &sZRyC, &sX7Ne, &sU69r)
+var mL921 = l(&skWkv, &sydTR, &sCoEa)
+var mgmDW = l(&sqJPT, &s61Qb, &scKM7, &sEHwF)
+var mGLme = l(&sGp5o, &sSjSF)
+var mXm5A = l(&swXv1, &s4pWS, &sIUIo, &sw1fp, &s1R4Q)
+var mtH2x = l(&spuir, &sid6Y, &sfGep)
+var mWL2n = l(&sOQCx, &sdIVd, &s9Hr4, &sSupj, &sYv4k, &sSo5j, &souMy)
+var mnrIZ = l(&sWQmN, &sc6PS, &sTBiI)
 
-var hAmazonMachineImageFulfillmentOption = smithy.MemberHash{Seed: 48, Slots: []uint16{
+var hT4Qg = smithy.MemberHash{Seed: 48, Slots: []uint16{
 	0, 0, 4, 6, 0, 0, 0, 2, 13, 1, 0, 0, 5, 3, 8, 0, 12, 0, 11, 10, 0, 14, 0, 7,
 	0, 0, 0, 9, 0, 0, 15, 0,
 }}
-var hCaseStudy = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hZ2zU = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 8, 4, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
 	3, 9, 6, 7, 2, 0, 0, 0,
 }}
-var hCloudFormationFulfillmentOption = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h6Dqa = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 0, 0, 0, 1, 12, 0, 2, 0, 6, 0, 5, 11, 0, 4, 0, 0, 0, 0, 9, 8, 0, 0, 7,
 	0, 0, 0, 0, 0, 0, 10, 0,
 }}
-var hContainerFulfillmentOption = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hyJB1 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 4, 0, 0, 6, 0, 0, 0, 8, 1, 0, 2, 9, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 	0, 0, 0, 3, 7, 0, 0, 0,
 }}
-var hEc2ImageBuilderComponentFulfillmentOption = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hhzBv = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 4, 0, 0, 6, 0, 0, 0, 8, 1, 0, 2, 9, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 	0, 0, 0, 3, 7, 0, 0, 0,
 }}
-var hEksAddOnFulfillmentOption = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hFvwp = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 4, 0, 0, 6, 0, 0, 0, 7, 1, 0, 2, 8, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 	0, 0, 0, 3, 9, 0, 0, 0,
 }}
-var hFulfillmentOption = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hncvw = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 9, 0, 0, 0, 3, 11, 5, 2, 0, 6, 0, 0, 1, 0, 0, 10, 0, 0, 0, 0, 0, 0,
 	12, 7, 0, 4, 0, 0, 8, 0,
 }}
-var hFulfillmentOptionType = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hl1su = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 7, 0, 0, 0, 0, 1, 0, 5, 0, 12, 0, 9, 6, 0, 0, 2, 0, 0, 4, 3, 0, 11,
 	0, 8, 10, 0, 0, 0, 0, 0,
 }}
-var hHelmFulfillmentOption = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hWJQZ = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 4, 0, 0, 6, 0, 0, 0, 7, 1, 0, 2, 9, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 	0, 0, 0, 3, 8, 0, 0, 0,
 }}
-var hListingSummary = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var haPPF = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 6, 0, 10, 4, 0, 0, 0, 0, 0, 15, 2, 0, 0, 0, 13, 12, 0, 0, 0, 3, 0,
 	0, 0, 0, 0, 8, 1, 0, 7, 0, 0, 17, 0, 0, 0, 0, 0, 11, 0, 9, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 16, 14, 0, 0, 0, 0, 0, 0, 5, 0,
 }}
-var hOfferTerm = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hHazO = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 13, 6, 0, 0, 0, 4, 3, 0, 1, 7, 9, 0, 0, 11, 0, 12, 0, 2, 0, 0, 0, 0, 0,
 	0, 0, 5, 8, 0, 10, 0, 0,
 }}
-var hPurchaseOptionSummary = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hpyhx = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	9, 0, 0, 3, 0, 0, 0, 8, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
 	0, 4, 0, 0, 5, 7, 0, 6,
 }}
-var hSaasFulfillmentOption = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hT6t9 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 7, 5, 0, 0, 9, 0, 2, 0, 4, 0, 8, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSageMakerModelFulfillmentOption = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hM8nx = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 0, 0, 9, 1, 0, 0, 0, 0, 5, 0, 4, 8, 0, 3, 0, 0, 0, 0, 0, 0, 7, 0, 6,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSearchFacetType = smithy.MemberHash{Seed: 63, Slots: []uint16{
+var hMznB = smithy.MemberHash{Seed: 63, Slots: []uint16{
 	0, 9, 7, 0, 0, 0, 3, 0, 0, 0, 0, 12, 2, 11, 0, 8, 0, 13, 0, 5, 1, 0, 0, 6,
 	0, 0, 0, 0, 0, 4, 0, 10,
 }}
-var hSearchFilterType = smithy.MemberHash{Seed: 39, Slots: []uint16{
+var hH3hn = smithy.MemberHash{Seed: 39, Slots: []uint16{
 	12, 15, 0, 6, 14, 3, 0, 7, 0, 0, 9, 0, 0, 0, 0, 0, 8, 1, 2, 0, 0, 5, 0, 0,
 	10, 4, 11, 13, 0, 0, 0, 0,
 }}
-var hTermType = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hw9hC = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 3, 6, 0, 1, 0, 0, 4, 0, 0, 10, 0, 0, 0, 0, 13, 11, 0, 0, 0, 0, 5, 7, 0,
 	8, 0, 0, 2, 12, 0, 9, 0,
 }}
-var hGetListingOutput = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hf6Su = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	0, 13, 0, 0, 0, 0, 6, 0, 18, 0, 14, 0, 22, 0, 0, 9, 0, 0, 0, 11, 0, 16, 0, 0,
 	0, 0, 0, 0, 19, 7, 10, 0, 0, 12, 20, 5, 0, 0, 0, 0, 15, 0, 0, 1, 0, 0, 0, 17,
 	0, 21, 0, 3, 0, 0, 0, 0, 8, 4, 0, 0, 2, 0, 0, 0,
 }}
-var hGetOfferOutput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hJkM9 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 9, 12, 0, 0, 0, 4, 11, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 3,
 	0, 0, 0, 0, 6, 7, 10, 5,
 }}
-var hGetOfferSetOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var ht2ab = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 7, 1, 0, 6, 5, 0, 0, 0,
 	8, 0, 0, 0, 0, 4, 3, 2,
 }}
-var hGetProductOutput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hAWdc = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 12, 0, 14, 15, 0, 0, 0, 4, 0, 10, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 13, 0, 9, 0, 0, 0, 0, 0,
 	17, 0, 11, 8, 5, 0, 0, 0, 0, 16, 1, 0, 0, 3, 0, 0,
 }}
 
-var sGetListing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetListing, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetListing})
-var sGetOffer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOffer, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetOffer})
-var sGetOfferSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferSet, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetOfferSet})
-var sGetOfferTerms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferTerms, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetOfferTerms})
-var sGetProduct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProduct, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetProduct})
-var sListFulfillmentOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFulfillmentOptions, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListFulfillmentOptions})
-var sListListingAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListListingAttributes, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListListingAttributes})
-var sListPurchaseOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPurchaseOptions, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListPurchaseOptions})
-var sSearchFacets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFacets, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eSearchFacets})
-var sSearchListings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchListings, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eSearchListings})
-var s_AWSMarketplaceDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMarketplaceDiscovery, Type: smithy.ShapeTypeService, Ext: &e_AWSMarketplaceDiscovery})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AgreementResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgreementResourceId, Type: smithy.ShapeTypeString, Ext: &e_AgreementResourceId})
-var s_AmazonMachineImageCidrIpAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonMachineImageCidrIpAddressList, Members: &m_AmazonMachineImageCidrIpAddressList, Type: smithy.ShapeTypeList, Ext: &e_AmazonMachineImageCidrIpAddressList})
-var s_AmazonMachineImageCidrIpAddressList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AmazonMachineImageCidrIpAddressList_member})
-var sAmazonMachineImageEbsVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonMachineImageEbsVolume, Members: &mAmazonMachineImageEbsVolume, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageEbsVolume})
-var sAmazonMachineImageEbsVolume_volumeTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "volumeTypes", ID: &i_AmazonMachineImageEbsVolumeTypeList, Members: &m_AmazonMachineImageEbsVolumeTypeList, Type: smithy.ShapeTypeList, Ext: &eAmazonMachineImageEbsVolume_volumeTypes})
-var sAmazonMachineImageEbsVolume_iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iops", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAmazonMachineImageEbsVolume_iops})
-var s_AmazonMachineImageEbsVolumeTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonMachineImageEbsVolumeTypeList, Members: &m_AmazonMachineImageEbsVolumeTypeList, Type: smithy.ShapeTypeList, Ext: &e_AmazonMachineImageEbsVolumeTypeList})
-var s_AmazonMachineImageEbsVolumeTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AmazonMachineImageEbsVolumeTypeList_member})
-var sAmazonMachineImageFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonMachineImageFulfillmentOption, Members: &mAmazonMachineImageFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageFulfillmentOption})
-var sAmazonMachineImageFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_fulfillmentOptionId})
-var sAmazonMachineImageFulfillmentOption_fulfillmentOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_fulfillmentOptionName})
-var sAmazonMachineImageFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_fulfillmentOptionVersion})
-var sAmazonMachineImageFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eAmazonMachineImageFulfillmentOption_fulfillmentOptionType})
-var sAmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName})
-var sAmazonMachineImageFulfillmentOption_operatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystems", ID: &i_AmazonMachineImageOperatingSystemList, Members: &m_AmazonMachineImageOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eAmazonMachineImageFulfillmentOption_operatingSystems})
-var sAmazonMachineImageFulfillmentOption_recommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendation", ID: &iAmazonMachineImageRecommendation, Members: &mAmazonMachineImageRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageFulfillmentOption_recommendation})
-var sAmazonMachineImageFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_releaseNotes})
-var sAmazonMachineImageFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_usageInstructions})
-var sAmazonMachineImageFulfillmentOption_availableFromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availableFromTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAmazonMachineImageFulfillmentOption_availableFromTime})
-var sAmazonMachineImageFulfillmentOption_accessUrlTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessUrlTemplate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_accessUrlTemplate})
-var sAmazonMachineImageFulfillmentOption_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_architecture})
-var sAmazonMachineImageFulfillmentOption_amiAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amiAlias", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_amiAlias})
-var sAmazonMachineImageFulfillmentOption_ebsVolume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsVolume", ID: &iAmazonMachineImageEbsVolume, Members: &mAmazonMachineImageEbsVolume, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageFulfillmentOption_ebsVolume})
-var sAmazonMachineImageFulfillmentOption_shortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shortDescription", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageFulfillmentOption_shortDescription})
-var sAmazonMachineImageOperatingSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonMachineImageOperatingSystem, Members: &mAmazonMachineImageOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageOperatingSystem})
-var sAmazonMachineImageOperatingSystem_operatingSystemFamilyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemFamilyName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageOperatingSystem_operatingSystemFamilyName})
-var sAmazonMachineImageOperatingSystem_operatingSystemName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageOperatingSystem_operatingSystemName})
-var sAmazonMachineImageOperatingSystem_operatingSystemVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageOperatingSystem_operatingSystemVersion})
-var s_AmazonMachineImageOperatingSystemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonMachineImageOperatingSystemList, Members: &m_AmazonMachineImageOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &e_AmazonMachineImageOperatingSystemList})
-var s_AmazonMachineImageOperatingSystemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAmazonMachineImageOperatingSystem, Members: &mAmazonMachineImageOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &e_AmazonMachineImageOperatingSystemList_member})
-var sAmazonMachineImageRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonMachineImageRecommendation, Members: &mAmazonMachineImageRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageRecommendation})
-var sAmazonMachineImageRecommendation_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageRecommendation_instanceType})
-var sAmazonMachineImageRecommendation_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_AmazonMachineImageSecurityGroupList, Members: &m_AmazonMachineImageSecurityGroupList, Type: smithy.ShapeTypeList, Ext: &eAmazonMachineImageRecommendation_securityGroups})
-var sAmazonMachineImageSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonMachineImageSecurityGroup, Members: &mAmazonMachineImageSecurityGroup, Type: smithy.ShapeTypeStructure, Ext: &eAmazonMachineImageSecurityGroup})
-var sAmazonMachineImageSecurityGroup_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmazonMachineImageSecurityGroup_protocol})
-var sAmazonMachineImageSecurityGroup_fromPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromPort", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAmazonMachineImageSecurityGroup_fromPort})
-var sAmazonMachineImageSecurityGroup_toPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toPort", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAmazonMachineImageSecurityGroup_toPort})
-var sAmazonMachineImageSecurityGroup_cidrIpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cidrIpAddresses", ID: &i_AmazonMachineImageCidrIpAddressList, Members: &m_AmazonMachineImageCidrIpAddressList, Type: smithy.ShapeTypeList, Ext: &eAmazonMachineImageSecurityGroup_cidrIpAddresses})
-var s_AmazonMachineImageSecurityGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonMachineImageSecurityGroupList, Members: &m_AmazonMachineImageSecurityGroupList, Type: smithy.ShapeTypeList, Ext: &e_AmazonMachineImageSecurityGroupList})
-var s_AmazonMachineImageSecurityGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAmazonMachineImageSecurityGroup, Members: &mAmazonMachineImageSecurityGroup, Type: smithy.ShapeTypeStructure, Ext: &e_AmazonMachineImageSecurityGroupList_member})
-var sApiFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiFulfillmentOption, Members: &mApiFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eApiFulfillmentOption})
-var sApiFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiFulfillmentOption_fulfillmentOptionId})
-var sApiFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eApiFulfillmentOption_fulfillmentOptionType})
-var sApiFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiFulfillmentOption_fulfillmentOptionDisplayName})
-var sApiFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiFulfillmentOption_usageInstructions})
-var sApiFulfillmentOption_awsSupportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSupportedServices", ID: &i_AwsSupportedServiceList, Members: &m_AwsSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eApiFulfillmentOption_awsSupportedServices})
-var sAwsSupportedService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsSupportedService, Members: &mAwsSupportedService, Type: smithy.ShapeTypeStructure, Ext: &eAwsSupportedService})
-var sAwsSupportedService_supportedServiceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedServiceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAwsSupportedService_supportedServiceType})
-var sAwsSupportedService_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAwsSupportedService_displayName})
-var sAwsSupportedService_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAwsSupportedService_description})
-var s_AwsSupportedServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsSupportedServiceList, Members: &m_AwsSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &e_AwsSupportedServiceList})
-var s_AwsSupportedServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAwsSupportedService, Members: &mAwsSupportedService, Type: smithy.ShapeTypeStructure, Ext: &e_AwsSupportedServiceList_member})
-var sBillingPeriodType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingPeriodType, Members: &mBillingPeriodType, Type: smithy.ShapeTypeEnum, Ext: &eBillingPeriodType})
-var sBillingPeriodType_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingPeriodType_MONTHLY})
-var s_BoundedString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &e_BoundedString})
-var sByolPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iByolPricingTerm, Members: &mByolPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eByolPricingTerm})
-var sByolPricingTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eByolPricingTerm_id})
-var sByolPricingTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eByolPricingTerm_type})
-var sCaseStudiesSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseStudiesSummary, Members: &mCaseStudiesSummary, Type: smithy.ShapeTypeStructure, Ext: &eCaseStudiesSummary})
-var sCaseStudiesSummary_caseStudyCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseStudyCount", ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &eCaseStudiesSummary_caseStudyCount})
-var sCaseStudy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseStudy, Members: &mCaseStudy, Type: smithy.ShapeTypeStructure, Ext: &eCaseStudy})
-var sCaseStudy_caseStudyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseStudyId", ID: &i_CaseStudyId, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_caseStudyId})
-var sCaseStudy_caseStudyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseStudyName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_caseStudyName})
-var sCaseStudy_shortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shortDescription", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_shortDescription})
-var sCaseStudy_engagementDates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engagementDates", ID: &iEngagementDates, Members: &mEngagementDates, Type: smithy.ShapeTypeStructure, Ext: &eCaseStudy_engagementDates})
-var sCaseStudy_challenge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "challenge", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_challenge})
-var sCaseStudy_resolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolution", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_resolution})
-var sCaseStudy_implementationApproach = smithy.NewStaticSchema(smithy.StaticSchema{Member: "implementationApproach", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_implementationApproach})
-var sCaseStudy_outcome = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcome", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eCaseStudy_outcome})
-var sCaseStudy_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_CaseStudyResourceList, Members: &m_CaseStudyResourceList, Type: smithy.ShapeTypeList, Ext: &eCaseStudy_resources})
-var s_CaseStudyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseStudyId, Type: smithy.ShapeTypeString, Ext: &e_CaseStudyId})
-var s_CaseStudyIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseStudyIdList, Members: &m_CaseStudyIdList, Type: smithy.ShapeTypeList, Ext: &e_CaseStudyIdList})
-var s_CaseStudyIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CaseStudyId, Type: smithy.ShapeTypeString, Ext: &e_CaseStudyIdList_member})
-var sCaseStudyResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseStudyResource, Members: &mCaseStudyResource, Type: smithy.ShapeTypeStructure, Ext: &eCaseStudyResource})
-var sCaseStudyResource_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iResourceContentType, Members: &mResourceContentType, Type: smithy.ShapeTypeEnum, Ext: &eCaseStudyResource_contentType})
-var sCaseStudyResource_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCaseStudyResource_value})
-var sCaseStudyResource_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCaseStudyResource_displayName})
-var sCaseStudyResource_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iCaseStudyResourceType, Members: &mCaseStudyResourceType, Type: smithy.ShapeTypeEnum, Ext: &eCaseStudyResource_resourceType})
-var s_CaseStudyResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseStudyResourceList, Members: &m_CaseStudyResourceList, Type: smithy.ShapeTypeList, Ext: &e_CaseStudyResourceList})
-var s_CaseStudyResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCaseStudyResource, Members: &mCaseStudyResource, Type: smithy.ShapeTypeStructure, Ext: &e_CaseStudyResourceList_member})
-var sCaseStudyResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseStudyResourceType, Members: &mCaseStudyResourceType, Type: smithy.ShapeTypeEnum, Ext: &eCaseStudyResourceType})
-var sCaseStudyResourceType_CASE_STUDY_WEBSITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CASE_STUDY_WEBSITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaseStudyResourceType_CASE_STUDY_WEBSITE})
-var s_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &e_Catalog})
-var sCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &eCategory})
-var sCategory_categoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoryId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCategory_categoryId})
-var sCategory_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCategory_displayName})
-var s_CategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &e_CategoryList})
-var s_CategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &e_CategoryList_member})
-var sCloudFormationFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudFormationFulfillmentOption, Members: &mCloudFormationFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationFulfillmentOption})
-var sCloudFormationFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_fulfillmentOptionId})
-var sCloudFormationFulfillmentOption_fulfillmentOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_fulfillmentOptionName})
-var sCloudFormationFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eCloudFormationFulfillmentOption_fulfillmentOptionType})
-var sCloudFormationFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_fulfillmentOptionDisplayName})
-var sCloudFormationFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_fulfillmentOptionVersion})
-var sCloudFormationFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_releaseNotes})
-var sCloudFormationFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_usageInstructions})
-var sCloudFormationFulfillmentOption_availableFromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availableFromTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudFormationFulfillmentOption_availableFromTime})
-var sCloudFormationFulfillmentOption_architectureDiagramUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architectureDiagramUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_architectureDiagramUrl})
-var sCloudFormationFulfillmentOption_deploymentTemplateUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentTemplateUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_deploymentTemplateUrl})
-var sCloudFormationFulfillmentOption_shortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shortDescription", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_shortDescription})
-var sCloudFormationFulfillmentOption_longDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longDescription", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCloudFormationFulfillmentOption_longDescription})
-var sConfigurableUpfrontPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurableUpfrontPricingTerm, Members: &mConfigurableUpfrontPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableUpfrontPricingTerm})
-var sConfigurableUpfrontPricingTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eConfigurableUpfrontPricingTerm_id})
-var sConfigurableUpfrontPricingTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eConfigurableUpfrontPricingTerm_type})
-var sConfigurableUpfrontPricingTerm_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eConfigurableUpfrontPricingTerm_currencyCode})
-var sConfigurableUpfrontPricingTerm_rateCards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rateCards", ID: &i_ConfigurableUpfrontRateCardList, Members: &m_ConfigurableUpfrontRateCardList, Type: smithy.ShapeTypeList, Ext: &eConfigurableUpfrontPricingTerm_rateCards})
-var sConfigurableUpfrontRateCardItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurableUpfrontRateCardItem, Members: &mConfigurableUpfrontRateCardItem, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableUpfrontRateCardItem})
-var sConfigurableUpfrontRateCardItem_selector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "selector", ID: &iSelector, Members: &mSelector, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableUpfrontRateCardItem_selector})
-var sConfigurableUpfrontRateCardItem_constraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "constraints", ID: &iConstraints, Members: &mConstraints, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableUpfrontRateCardItem_constraints})
-var sConfigurableUpfrontRateCardItem_rateCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rateCard", ID: &i_RateCardList, Members: &m_RateCardList, Type: smithy.ShapeTypeList, Ext: &eConfigurableUpfrontRateCardItem_rateCard})
-var s_ConfigurableUpfrontRateCardList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurableUpfrontRateCardList, Members: &m_ConfigurableUpfrontRateCardList, Type: smithy.ShapeTypeList, Ext: &e_ConfigurableUpfrontRateCardList})
-var s_ConfigurableUpfrontRateCardList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfigurableUpfrontRateCardItem, Members: &mConfigurableUpfrontRateCardItem, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigurableUpfrontRateCardList_member})
-var sConstraints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConstraints, Members: &mConstraints, Type: smithy.ShapeTypeStructure, Ext: &eConstraints})
-var sConstraints_multipleDimensionSelection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multipleDimensionSelection", ID: &iRateCardConstraintType, Members: &mRateCardConstraintType, Type: smithy.ShapeTypeEnum, Ext: &eConstraints_multipleDimensionSelection})
-var sConstraints_quantityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantityConfiguration", ID: &iRateCardConstraintType, Members: &mRateCardConstraintType, Type: smithy.ShapeTypeEnum, Ext: &eConstraints_quantityConfiguration})
-var sContainerFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerFulfillmentOption, Members: &mContainerFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eContainerFulfillmentOption})
-var sContainerFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerFulfillmentOption_fulfillmentOptionId})
-var sContainerFulfillmentOption_fulfillmentOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerFulfillmentOption_fulfillmentOptionName})
-var sContainerFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eContainerFulfillmentOption_fulfillmentOptionType})
-var sContainerFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerFulfillmentOption_fulfillmentOptionDisplayName})
-var sContainerFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerFulfillmentOption_fulfillmentOptionVersion})
-var sContainerFulfillmentOption_operatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystems", ID: &i_ContainerOperatingSystemList, Members: &m_ContainerOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eContainerFulfillmentOption_operatingSystems})
-var sContainerFulfillmentOption_awsSupportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSupportedServices", ID: &i_AwsSupportedServiceList, Members: &m_AwsSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eContainerFulfillmentOption_awsSupportedServices})
-var sContainerFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerFulfillmentOption_releaseNotes})
-var sContainerFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerFulfillmentOption_usageInstructions})
-var sContainerOperatingSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerOperatingSystem, Members: &mContainerOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &eContainerOperatingSystem})
-var sContainerOperatingSystem_operatingSystemFamilyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemFamilyName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerOperatingSystem_operatingSystemFamilyName})
-var sContainerOperatingSystem_operatingSystemName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContainerOperatingSystem_operatingSystemName})
-var s_ContainerOperatingSystemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerOperatingSystemList, Members: &m_ContainerOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &e_ContainerOperatingSystemList})
-var s_ContainerOperatingSystemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContainerOperatingSystem, Members: &mContainerOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &e_ContainerOperatingSystemList_member})
-var s_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &e_CurrencyCode})
-var sDataArtifact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataArtifact, Members: &mDataArtifact, Type: smithy.ShapeTypeStructure, Ext: &eDataArtifact})
-var sDataArtifact_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataArtifact_description})
-var sDataArtifact_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataArtifact_resourceArn})
-var sDataArtifact_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataArtifact_resourceType})
-var sDataArtifact_dataClassification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataClassification", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataArtifact_dataClassification})
-var s_DataArtifactList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataArtifactList, Members: &m_DataArtifactList, Type: smithy.ShapeTypeList, Ext: &e_DataArtifactList})
-var s_DataArtifactList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataArtifact, Members: &mDataArtifact, Type: smithy.ShapeTypeStructure, Ext: &e_DataArtifactList_member})
-var sDataExchangeFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataExchangeFulfillmentOption, Members: &mDataExchangeFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eDataExchangeFulfillmentOption})
-var sDataExchangeFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataExchangeFulfillmentOption_fulfillmentOptionId})
-var sDataExchangeFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eDataExchangeFulfillmentOption_fulfillmentOptionType})
-var sDataExchangeFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataExchangeFulfillmentOption_fulfillmentOptionDisplayName})
-var sDataExchangeFulfillmentOption_dataArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataArtifacts", ID: &i_DataArtifactList, Members: &m_DataArtifactList, Type: smithy.ShapeTypeList, Ext: &eDataExchangeFulfillmentOption_dataArtifacts})
-var sDeployedOnAwsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeployedOnAwsStatus, Members: &mDeployedOnAwsStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeployedOnAwsStatus})
-var sDeployedOnAwsStatus_DEPLOYED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeployedOnAwsStatus_DEPLOYED})
-var sDeployedOnAwsStatus_NOT_DEPLOYED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_DEPLOYED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeployedOnAwsStatus_NOT_DEPLOYED})
-var sDeployedOnAwsStatus_NOT_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeployedOnAwsStatus_NOT_APPLICABLE})
-var sDimensionLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimensionLabel, Members: &mDimensionLabel, Type: smithy.ShapeTypeStructure, Ext: &eDimensionLabel})
-var sDimensionLabel_labelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelType", ID: &iDimensionLabelType, Members: &mDimensionLabelType, Type: smithy.ShapeTypeEnum, Ext: &eDimensionLabel_labelType})
-var sDimensionLabel_labelValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelValue", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eDimensionLabel_labelValue})
-var sDimensionLabel_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eDimensionLabel_displayName})
-var s_DimensionLabelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionLabelList, Members: &m_DimensionLabelList, Type: smithy.ShapeTypeList, Ext: &e_DimensionLabelList})
-var s_DimensionLabelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimensionLabel, Members: &mDimensionLabel, Type: smithy.ShapeTypeStructure, Ext: &e_DimensionLabelList_member})
-var sDimensionLabelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimensionLabelType, Members: &mDimensionLabelType, Type: smithy.ShapeTypeEnum, Ext: &eDimensionLabelType})
-var sDimensionLabelType_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimensionLabelType_REGION})
-var sDimensionLabelType_SAGEMAKER_OPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER_OPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimensionLabelType_SAGEMAKER_OPTION})
-var sDocumentItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentItem, Members: &mDocumentItem, Type: smithy.ShapeTypeStructure, Ext: &eDocumentItem})
-var sDocumentItem_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iLegalDocumentType, Members: &mLegalDocumentType, Type: smithy.ShapeTypeEnum, Ext: &eDocumentItem_type})
-var sDocumentItem_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eDocumentItem_url})
-var sDocumentItem_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDocumentItem_version})
-var s_DocumentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentList, Members: &m_DocumentList, Type: smithy.ShapeTypeList, Ext: &e_DocumentList})
-var s_DocumentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDocumentItem, Members: &mDocumentItem, Type: smithy.ShapeTypeStructure, Ext: &e_DocumentList_member})
-var sEc2ImageBuilderComponentFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2ImageBuilderComponentFulfillmentOption, Members: &mEc2ImageBuilderComponentFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eEc2ImageBuilderComponentFulfillmentOption})
-var sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId})
-var sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName})
-var sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType})
-var sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName})
-var sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion})
-var sEc2ImageBuilderComponentFulfillmentOption_operatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystems", ID: &i_ContainerOperatingSystemList, Members: &m_ContainerOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eEc2ImageBuilderComponentFulfillmentOption_operatingSystems})
-var sEc2ImageBuilderComponentFulfillmentOption_awsSupportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSupportedServices", ID: &i_AwsSupportedServiceList, Members: &m_AwsSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eEc2ImageBuilderComponentFulfillmentOption_awsSupportedServices})
-var sEc2ImageBuilderComponentFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ImageBuilderComponentFulfillmentOption_releaseNotes})
-var sEc2ImageBuilderComponentFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ImageBuilderComponentFulfillmentOption_usageInstructions})
-var sEksAddOnFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksAddOnFulfillmentOption, Members: &mEksAddOnFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eEksAddOnFulfillmentOption})
-var sEksAddOnFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnFulfillmentOption_fulfillmentOptionId})
-var sEksAddOnFulfillmentOption_fulfillmentOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnFulfillmentOption_fulfillmentOptionName})
-var sEksAddOnFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eEksAddOnFulfillmentOption_fulfillmentOptionType})
-var sEksAddOnFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnFulfillmentOption_fulfillmentOptionDisplayName})
-var sEksAddOnFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnFulfillmentOption_fulfillmentOptionVersion})
-var sEksAddOnFulfillmentOption_operatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystems", ID: &i_EksAddOnOperatingSystemList, Members: &m_EksAddOnOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eEksAddOnFulfillmentOption_operatingSystems})
-var sEksAddOnFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnFulfillmentOption_releaseNotes})
-var sEksAddOnFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnFulfillmentOption_usageInstructions})
-var sEksAddOnFulfillmentOption_awsSupportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSupportedServices", ID: &i_AwsSupportedServiceList, Members: &m_AwsSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eEksAddOnFulfillmentOption_awsSupportedServices})
-var sEksAddOnOperatingSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksAddOnOperatingSystem, Members: &mEksAddOnOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &eEksAddOnOperatingSystem})
-var sEksAddOnOperatingSystem_operatingSystemFamilyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemFamilyName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnOperatingSystem_operatingSystemFamilyName})
-var sEksAddOnOperatingSystem_operatingSystemName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksAddOnOperatingSystem_operatingSystemName})
-var s_EksAddOnOperatingSystemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksAddOnOperatingSystemList, Members: &m_EksAddOnOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &e_EksAddOnOperatingSystemList})
-var s_EksAddOnOperatingSystemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEksAddOnOperatingSystem, Members: &mEksAddOnOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &e_EksAddOnOperatingSystemList_member})
-var sEngagementDates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngagementDates, Members: &mEngagementDates, Type: smithy.ShapeTypeStructure, Ext: &eEngagementDates})
-var sEngagementDates_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEngagementDates_startDate})
-var sEngagementDates_completionDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completionDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEngagementDates_completionDate})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_FacetTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FacetTypeList, Members: &m_FacetTypeList, Type: smithy.ShapeTypeList, Ext: &e_FacetTypeList})
-var s_FacetTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchFacetType, Members: &mSearchFacetType, Type: smithy.ShapeTypeEnum, Ext: &e_FacetTypeList_member})
-var sFixedPercentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFixedPercentage, Members: &mFixedPercentage, Type: smithy.ShapeTypeStructure, Ext: &eFixedPercentage})
-var sFixedPercentage_percentageValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "percentageValue", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eFixedPercentage_percentageValue})
-var sFixedUpfrontPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFixedUpfrontPricingTerm, Members: &mFixedUpfrontPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eFixedUpfrontPricingTerm})
-var sFixedUpfrontPricingTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eFixedUpfrontPricingTerm_id})
-var sFixedUpfrontPricingTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eFixedUpfrontPricingTerm_type})
-var sFixedUpfrontPricingTerm_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eFixedUpfrontPricingTerm_currencyCode})
-var sFixedUpfrontPricingTerm_duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "duration", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eFixedUpfrontPricingTerm_duration})
-var sFixedUpfrontPricingTerm_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eFixedUpfrontPricingTerm_price})
-var sFixedUpfrontPricingTerm_grants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grants", ID: &i_GrantList, Members: &m_GrantList, Type: smithy.ShapeTypeList, Ext: &eFixedUpfrontPricingTerm_grants})
-var sFreeTrialPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFreeTrialPricingTerm, Members: &mFreeTrialPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eFreeTrialPricingTerm})
-var sFreeTrialPricingTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eFreeTrialPricingTerm_id})
-var sFreeTrialPricingTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eFreeTrialPricingTerm_type})
-var sFreeTrialPricingTerm_duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "duration", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eFreeTrialPricingTerm_duration})
-var sFreeTrialPricingTerm_grants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grants", ID: &i_GrantList, Members: &m_GrantList, Type: smithy.ShapeTypeList, Ext: &eFreeTrialPricingTerm_grants})
-var sFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentOption, Members: &mFulfillmentOption, Type: smithy.ShapeTypeUnion, Ext: &eFulfillmentOption})
-var sFulfillmentOption_amazonMachineImageFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amazonMachineImageFulfillmentOption", ID: &iAmazonMachineImageFulfillmentOption, Members: &mAmazonMachineImageFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_amazonMachineImageFulfillmentOption})
-var sFulfillmentOption_apiFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiFulfillmentOption", ID: &iApiFulfillmentOption, Members: &mApiFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_apiFulfillmentOption})
-var sFulfillmentOption_cloudFormationFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudFormationFulfillmentOption", ID: &iCloudFormationFulfillmentOption, Members: &mCloudFormationFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_cloudFormationFulfillmentOption})
-var sFulfillmentOption_containerFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containerFulfillmentOption", ID: &iContainerFulfillmentOption, Members: &mContainerFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_containerFulfillmentOption})
-var sFulfillmentOption_helmFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "helmFulfillmentOption", ID: &iHelmFulfillmentOption, Members: &mHelmFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_helmFulfillmentOption})
-var sFulfillmentOption_eksAddOnFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eksAddOnFulfillmentOption", ID: &iEksAddOnFulfillmentOption, Members: &mEksAddOnFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_eksAddOnFulfillmentOption})
-var sFulfillmentOption_ec2ImageBuilderComponentFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2ImageBuilderComponentFulfillmentOption", ID: &iEc2ImageBuilderComponentFulfillmentOption, Members: &mEc2ImageBuilderComponentFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_ec2ImageBuilderComponentFulfillmentOption})
-var sFulfillmentOption_dataExchangeFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataExchangeFulfillmentOption", ID: &iDataExchangeFulfillmentOption, Members: &mDataExchangeFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_dataExchangeFulfillmentOption})
-var sFulfillmentOption_professionalServicesFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "professionalServicesFulfillmentOption", ID: &iProfessionalServicesFulfillmentOption, Members: &mProfessionalServicesFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_professionalServicesFulfillmentOption})
-var sFulfillmentOption_saasFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saasFulfillmentOption", ID: &iSaasFulfillmentOption, Members: &mSaasFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_saasFulfillmentOption})
-var sFulfillmentOption_sageMakerAlgorithmFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sageMakerAlgorithmFulfillmentOption", ID: &iSageMakerAlgorithmFulfillmentOption, Members: &mSageMakerAlgorithmFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_sageMakerAlgorithmFulfillmentOption})
-var sFulfillmentOption_sageMakerModelFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sageMakerModelFulfillmentOption", ID: &iSageMakerModelFulfillmentOption, Members: &mSageMakerModelFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOption_sageMakerModelFulfillmentOption})
-var s_FulfillmentOptionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FulfillmentOptionsList, Members: &m_FulfillmentOptionsList, Type: smithy.ShapeTypeList, Ext: &e_FulfillmentOptionsList})
-var s_FulfillmentOptionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFulfillmentOption, Members: &mFulfillmentOption, Type: smithy.ShapeTypeUnion, Ext: &e_FulfillmentOptionsList_member})
-var sFulfillmentOptionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentOptionSummary, Members: &mFulfillmentOptionSummary, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionSummary})
-var sFulfillmentOptionSummary_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eFulfillmentOptionSummary_fulfillmentOptionType})
-var sFulfillmentOptionSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFulfillmentOptionSummary_displayName})
-var s_FulfillmentOptionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FulfillmentOptionSummaryList, Members: &m_FulfillmentOptionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FulfillmentOptionSummaryList})
-var s_FulfillmentOptionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFulfillmentOptionSummary, Members: &mFulfillmentOptionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FulfillmentOptionSummaryList_member})
-var sFulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eFulfillmentOptionType})
-var sFulfillmentOptionType_AMAZON_MACHINE_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_MACHINE_IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_AMAZON_MACHINE_IMAGE})
-var sFulfillmentOptionType_API = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_API})
-var sFulfillmentOptionType_CLOUDFORMATION_TEMPLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFORMATION_TEMPLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_CLOUDFORMATION_TEMPLATE})
-var sFulfillmentOptionType_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_CONTAINER})
-var sFulfillmentOptionType_HELM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HELM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_HELM})
-var sFulfillmentOptionType_EKS_ADD_ON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EKS_ADD_ON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_EKS_ADD_ON})
-var sFulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_IMAGE_BUILDER_COMPONENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT})
-var sFulfillmentOptionType_DATA_EXCHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_EXCHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_DATA_EXCHANGE})
-var sFulfillmentOptionType_PROFESSIONAL_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFESSIONAL_SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_PROFESSIONAL_SERVICES})
-var sFulfillmentOptionType_SAAS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAAS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_SAAS})
-var sFulfillmentOptionType_SAGEMAKER_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER_ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_SAGEMAKER_ALGORITHM})
-var sFulfillmentOptionType_SAGEMAKER_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER_MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentOptionType_SAGEMAKER_MODEL})
-var sGrantItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantItem, Members: &mGrantItem, Type: smithy.ShapeTypeStructure, Ext: &eGrantItem})
-var sGrantItem_dimensionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimensionKey", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eGrantItem_dimensionKey})
-var sGrantItem_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eGrantItem_displayName})
-var sGrantItem_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eGrantItem_description})
-var sGrantItem_dimensionLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimensionLabels", ID: &i_DimensionLabelList, Members: &m_DimensionLabelList, Type: smithy.ShapeTypeList, Ext: &eGrantItem_dimensionLabels})
-var sGrantItem_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eGrantItem_unit})
-var sGrantItem_maxQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxQuantity", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGrantItem_maxQuantity})
-var s_GrantList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantList, Members: &m_GrantList, Type: smithy.ShapeTypeList, Ext: &e_GrantList})
-var s_GrantList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGrantItem, Members: &mGrantItem, Type: smithy.ShapeTypeStructure, Ext: &e_GrantList_member})
-var sHelmFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHelmFulfillmentOption, Members: &mHelmFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eHelmFulfillmentOption})
-var sHelmFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmFulfillmentOption_fulfillmentOptionId})
-var sHelmFulfillmentOption_fulfillmentOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmFulfillmentOption_fulfillmentOptionName})
-var sHelmFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eHelmFulfillmentOption_fulfillmentOptionType})
-var sHelmFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmFulfillmentOption_fulfillmentOptionDisplayName})
-var sHelmFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmFulfillmentOption_fulfillmentOptionVersion})
-var sHelmFulfillmentOption_operatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystems", ID: &i_HelmOperatingSystemList, Members: &m_HelmOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eHelmFulfillmentOption_operatingSystems})
-var sHelmFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmFulfillmentOption_releaseNotes})
-var sHelmFulfillmentOption_awsSupportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSupportedServices", ID: &i_AwsSupportedServiceList, Members: &m_AwsSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eHelmFulfillmentOption_awsSupportedServices})
-var sHelmFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmFulfillmentOption_usageInstructions})
-var sHelmOperatingSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHelmOperatingSystem, Members: &mHelmOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &eHelmOperatingSystem})
-var sHelmOperatingSystem_operatingSystemFamilyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemFamilyName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmOperatingSystem_operatingSystemFamilyName})
-var sHelmOperatingSystem_operatingSystemName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operatingSystemName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHelmOperatingSystem_operatingSystemName})
-var s_HelmOperatingSystemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HelmOperatingSystemList, Members: &m_HelmOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &e_HelmOperatingSystemList})
-var s_HelmOperatingSystemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHelmOperatingSystem, Members: &mHelmOperatingSystem, Type: smithy.ShapeTypeStructure, Ext: &e_HelmOperatingSystemList_member})
-var s_HighlightList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &e_HighlightList})
-var s_HighlightList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_HighlightList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLegalDocumentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLegalDocumentType, Members: &mLegalDocumentType, Type: smithy.ShapeTypeEnum, Ext: &eLegalDocumentType})
-var sLegalDocumentType_CUSTOM_EULA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_EULA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLegalDocumentType_CUSTOM_EULA})
-var sLegalDocumentType_CUSTOM_DSA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_DSA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLegalDocumentType_CUSTOM_DSA})
-var sLegalDocumentType_ENTERPRISE_EULA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTERPRISE_EULA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLegalDocumentType_ENTERPRISE_EULA})
-var sLegalDocumentType_STANDARD_EULA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD_EULA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLegalDocumentType_STANDARD_EULA})
-var sLegalDocumentType_STANDARD_DSA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD_DSA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLegalDocumentType_STANDARD_DSA})
-var sLegalTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLegalTerm, Members: &mLegalTerm, Type: smithy.ShapeTypeStructure, Ext: &eLegalTerm})
-var sLegalTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eLegalTerm_id})
-var sLegalTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eLegalTerm_type})
-var sLegalTerm_documents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documents", ID: &i_DocumentList, Members: &m_DocumentList, Type: smithy.ShapeTypeList, Ext: &eLegalTerm_documents})
-var sListingAssociatedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingAssociatedEntity, Members: &mListingAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &eListingAssociatedEntity})
-var sListingAssociatedEntity_product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "product", ID: &iProductInformation, Members: &mProductInformation, Type: smithy.ShapeTypeStructure, Ext: &eListingAssociatedEntity_product})
-var sListingAssociatedEntity_offer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offer", ID: &iOfferInformation, Members: &mOfferInformation, Type: smithy.ShapeTypeStructure, Ext: &eListingAssociatedEntity_offer})
-var s_ListingAssociatedEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingAssociatedEntityList, Members: &m_ListingAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &e_ListingAssociatedEntityList})
-var s_ListingAssociatedEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingAssociatedEntity, Members: &mListingAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &e_ListingAssociatedEntityList_member})
-var sListingAttributeResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingAttributeResults, Members: &mListingAttributeResults, Type: smithy.ShapeTypeUnion, Ext: &eListingAttributeResults})
-var sListingAttributeResults_caseStudy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseStudy", ID: &iCaseStudy, Members: &mCaseStudy, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_caseStudy})
-var sListingAttributeResults_specializationDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationDetail", ID: &iSpecializationDetail, Members: &mSpecializationDetail, Type: smithy.ShapeTypeUnion, Ext: &eListingAttributeResults_specializationDetail})
-var sListingAttributeResults_trustCenterSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterSource", ID: &iTrustCenterSource, Members: &mTrustCenterSource, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_trustCenterSource})
-var sListingAttributeResults_trustCenterCertification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterCertification", ID: &iTrustCenterCertificationAttribute, Members: &mTrustCenterCertificationAttribute, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_trustCenterCertification})
-var sListingAttributeResults_trustCenterDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterDocument", ID: &iTrustCenterDocumentAttribute, Members: &mTrustCenterDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_trustCenterDocument})
-var sListingAttributeResults_trustCenterControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterControl", ID: &iTrustCenterControl, Members: &mTrustCenterControl, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_trustCenterControl})
-var sListingAttributeResults_trustCenterFaq = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterFaq", ID: &iTrustCenterFaqAttribute, Members: &mTrustCenterFaqAttribute, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_trustCenterFaq})
-var sListingAttributeResults_trustCenterUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterUpdate", ID: &iTrustCenterUpdateAttribute, Members: &mTrustCenterUpdateAttribute, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeResults_trustCenterUpdate})
-var s_ListingAttributeResultsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingAttributeResultsList, Members: &m_ListingAttributeResultsList, Type: smithy.ShapeTypeList, Ext: &e_ListingAttributeResultsList})
-var s_ListingAttributeResultsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingAttributeResults, Members: &mListingAttributeResults, Type: smithy.ShapeTypeUnion, Ext: &e_ListingAttributeResultsList_member})
-var sListingAttributeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingAttributeType, Members: &mListingAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eListingAttributeType})
-var sListingAttributeType_CASE_STUDY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CASE_STUDY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_CASE_STUDY})
-var sListingAttributeType_SPECIALIZATION_DETAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPECIALIZATION_DETAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_SPECIALIZATION_DETAIL})
-var sListingAttributeType_TRUST_CENTER_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_TRUST_CENTER_SOURCE})
-var sListingAttributeType_TRUST_CENTER_CERTIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER_CERTIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_TRUST_CENTER_CERTIFICATION})
-var sListingAttributeType_TRUST_CENTER_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER_DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_TRUST_CENTER_DOCUMENT})
-var sListingAttributeType_TRUST_CENTER_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_TRUST_CENTER_CONTROL})
-var sListingAttributeType_TRUST_CENTER_FAQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER_FAQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_TRUST_CENTER_FAQ})
-var sListingAttributeType_TRUST_CENTER_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingAttributeType_TRUST_CENTER_UPDATE})
-var s_ListingAttributeTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingAttributeTypeList, Members: &m_ListingAttributeTypeList, Type: smithy.ShapeTypeList, Ext: &e_ListingAttributeTypeList})
-var s_ListingAttributeTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingAttributeType, Members: &mListingAttributeType, Type: smithy.ShapeTypeEnum, Ext: &e_ListingAttributeTypeList_member})
-var sListingBadge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingBadge, Members: &mListingBadge, Type: smithy.ShapeTypeStructure, Ext: &eListingBadge})
-var sListingBadge_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListingBadge_displayName})
-var sListingBadge_badgeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badgeType", ID: &iListingBadgeType, Members: &mListingBadgeType, Type: smithy.ShapeTypeEnum, Ext: &eListingBadge_badgeType})
-var s_ListingBadgeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingBadgeList, Members: &m_ListingBadgeList, Type: smithy.ShapeTypeList, Ext: &e_ListingBadgeList})
-var s_ListingBadgeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingBadge, Members: &mListingBadge, Type: smithy.ShapeTypeStructure, Ext: &e_ListingBadgeList_member})
-var sListingBadgeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingBadgeType, Members: &mListingBadgeType, Type: smithy.ShapeTypeEnum, Ext: &eListingBadgeType})
-var sListingBadgeType_AWS_FREE_TIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_FREE_TIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingBadgeType_AWS_FREE_TIER})
-var sListingBadgeType_FREE_TRIAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_TRIAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingBadgeType_FREE_TRIAL})
-var sListingBadgeType_DEPLOYED_ON_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYED_ON_AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingBadgeType_DEPLOYED_ON_AWS})
-var sListingBadgeType_QUICK_LAUNCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUICK_LAUNCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingBadgeType_QUICK_LAUNCH})
-var sListingBadgeType_MULTI_PRODUCT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_PRODUCT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListingBadgeType_MULTI_PRODUCT})
-var sListingFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingFacet, Members: &mListingFacet, Type: smithy.ShapeTypeStructure, Ext: &eListingFacet})
-var sListingFacet_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListingFacet_value})
-var sListingFacet_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListingFacet_displayName})
-var sListingFacet_parent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parent", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eListingFacet_parent})
-var sListingFacet_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &eListingFacet_count})
-var s_ListingFacetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingFacetList, Members: &m_ListingFacetList, Type: smithy.ShapeTypeList, Ext: &e_ListingFacetList})
-var s_ListingFacetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingFacet, Members: &mListingFacet, Type: smithy.ShapeTypeStructure, Ext: &e_ListingFacetList_member})
-var s_ListingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingId, Type: smithy.ShapeTypeString, Ext: &e_ListingId})
-var sListingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingSummary, Members: &mListingSummary, Type: smithy.ShapeTypeStructure, Ext: &eListingSummary})
-var sListingSummary_listingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingId", ID: &i_ListingId, Type: smithy.ShapeTypeString, Ext: &eListingSummary_listingId})
-var sListingSummary_listingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListingSummary_listingName})
-var sListingSummary_publisher = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publisher", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eListingSummary_publisher})
-var sListingSummary_fulfillmentOptionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionSummaries", ID: &i_FulfillmentOptionSummaryList, Members: &m_FulfillmentOptionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_fulfillmentOptionSummaries})
-var sListingSummary_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eListingSummary_catalog})
-var sListingSummary_shortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shortDescription", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListingSummary_shortDescription})
-var sListingSummary_logoThumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoThumbnailUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eListingSummary_logoThumbnailUrl})
-var sListingSummary_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_categories})
-var sListingSummary_badges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badges", ID: &i_ListingBadgeList, Members: &m_ListingBadgeList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_badges})
-var sListingSummary_reviewSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reviewSummary", ID: &iReviewSummary, Members: &mReviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eListingSummary_reviewSummary})
-var sListingSummary_pricingModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModels", ID: &i_PricingModelList, Members: &m_PricingModelList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_pricingModels})
-var sListingSummary_pricingUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingUnits", ID: &i_PricingUnitList, Members: &m_PricingUnitList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_pricingUnits})
-var sListingSummary_associatedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedEntities", ID: &i_ListingSummaryAssociatedEntityList, Members: &m_ListingSummaryAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_associatedEntities})
-var sListingSummary_trustCenterSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustCenterSummary", ID: &iTrustCenterSummary, Members: &mTrustCenterSummary, Type: smithy.ShapeTypeStructure, Ext: &eListingSummary_trustCenterSummary})
-var sListingSummary_caseStudiesSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseStudiesSummary", ID: &iCaseStudiesSummary, Members: &mCaseStudiesSummary, Type: smithy.ShapeTypeStructure, Ext: &eListingSummary_caseStudiesSummary})
-var sListingSummary_useCaseSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useCaseSummary", ID: &iUseCaseSummary, Members: &mUseCaseSummary, Type: smithy.ShapeTypeStructure, Ext: &eListingSummary_useCaseSummary})
-var sListingSummary_sellerEngagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerEngagements", ID: &i_SellerEngagementList, Members: &m_SellerEngagementList, Type: smithy.ShapeTypeList, Ext: &eListingSummary_sellerEngagements})
-var sListingSummaryAssociatedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListingSummaryAssociatedEntity, Members: &mListingSummaryAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &eListingSummaryAssociatedEntity})
-var sListingSummaryAssociatedEntity_product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "product", ID: &iProductInformation, Members: &mProductInformation, Type: smithy.ShapeTypeStructure, Ext: &eListingSummaryAssociatedEntity_product})
-var s_ListingSummaryAssociatedEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingSummaryAssociatedEntityList, Members: &m_ListingSummaryAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &e_ListingSummaryAssociatedEntityList})
-var s_ListingSummaryAssociatedEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingSummaryAssociatedEntity, Members: &mListingSummaryAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &e_ListingSummaryAssociatedEntityList_member})
-var s_ListingSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListingSummaryList, Members: &m_ListingSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ListingSummaryList})
-var s_ListingSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListingSummary, Members: &mListingSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ListingSummaryList_member})
-var s_Locale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &e_Locale})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sNetPaymentTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetPaymentTerm, Members: &mNetPaymentTerm, Type: smithy.ShapeTypeStructure, Ext: &eNetPaymentTerm})
-var sNetPaymentTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eNetPaymentTerm_id})
-var sNetPaymentTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eNetPaymentTerm_type})
-var sNetPaymentTerm_paymentDuePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentDuePeriod", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eNetPaymentTerm_paymentDuePeriod})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonNegativeCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &e_NonNegativeCount})
-var s_NullableString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &e_NullableString})
-var sOfferAssociatedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOfferAssociatedEntity, Members: &mOfferAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &eOfferAssociatedEntity})
-var sOfferAssociatedEntity_product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "product", ID: &iProductInformation, Members: &mProductInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferAssociatedEntity_product})
-var sOfferAssociatedEntity_offerSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerSet", ID: &iOfferSetInformation, Members: &mOfferSetInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferAssociatedEntity_offerSet})
-var s_OfferAssociatedEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OfferAssociatedEntityList, Members: &m_OfferAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &e_OfferAssociatedEntityList})
-var s_OfferAssociatedEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOfferAssociatedEntity, Members: &mOfferAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &e_OfferAssociatedEntityList_member})
-var s_OfferId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OfferId, Type: smithy.ShapeTypeString, Ext: &e_OfferId})
-var sOfferInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOfferInformation, Members: &mOfferInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferInformation})
-var sOfferInformation_offerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerId", ID: &i_OfferId, Type: smithy.ShapeTypeString, Ext: &eOfferInformation_offerId})
-var sOfferInformation_offerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerName", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eOfferInformation_offerName})
-var sOfferInformation_sellerOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerOfRecord", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferInformation_sellerOfRecord})
-var sOfferSetAssociatedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOfferSetAssociatedEntity, Members: &mOfferSetAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &eOfferSetAssociatedEntity})
-var sOfferSetAssociatedEntity_product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "product", ID: &iProductInformation, Members: &mProductInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferSetAssociatedEntity_product})
-var sOfferSetAssociatedEntity_offer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offer", ID: &iOfferInformation, Members: &mOfferInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferSetAssociatedEntity_offer})
-var s_OfferSetAssociatedEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OfferSetAssociatedEntityList, Members: &m_OfferSetAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &e_OfferSetAssociatedEntityList})
-var s_OfferSetAssociatedEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOfferSetAssociatedEntity, Members: &mOfferSetAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &e_OfferSetAssociatedEntityList_member})
-var s_OfferSetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OfferSetId, Type: smithy.ShapeTypeString, Ext: &e_OfferSetId})
-var sOfferSetInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOfferSetInformation, Members: &mOfferSetInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferSetInformation})
-var sOfferSetInformation_offerSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerSetId", ID: &i_OfferSetId, Type: smithy.ShapeTypeString, Ext: &eOfferSetInformation_offerSetId})
-var sOfferSetInformation_sellerOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerOfRecord", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eOfferSetInformation_sellerOfRecord})
-var sOfferTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOfferTerm, Members: &mOfferTerm, Type: smithy.ShapeTypeUnion, Ext: &eOfferTerm})
-var sOfferTerm_byolPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "byolPricingTerm", ID: &iByolPricingTerm, Members: &mByolPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_byolPricingTerm})
-var sOfferTerm_configurableUpfrontPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurableUpfrontPricingTerm", ID: &iConfigurableUpfrontPricingTerm, Members: &mConfigurableUpfrontPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_configurableUpfrontPricingTerm})
-var sOfferTerm_fixedUpfrontPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fixedUpfrontPricingTerm", ID: &iFixedUpfrontPricingTerm, Members: &mFixedUpfrontPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_fixedUpfrontPricingTerm})
-var sOfferTerm_freeTrialPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freeTrialPricingTerm", ID: &iFreeTrialPricingTerm, Members: &mFreeTrialPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_freeTrialPricingTerm})
-var sOfferTerm_legalTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalTerm", ID: &iLegalTerm, Members: &mLegalTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_legalTerm})
-var sOfferTerm_paymentScheduleTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentScheduleTerm", ID: &iPaymentScheduleTerm, Members: &mPaymentScheduleTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_paymentScheduleTerm})
-var sOfferTerm_recurringPaymentTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recurringPaymentTerm", ID: &iRecurringPaymentTerm, Members: &mRecurringPaymentTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_recurringPaymentTerm})
-var sOfferTerm_renewalTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renewalTerm", ID: &iRenewalTerm, Members: &mRenewalTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_renewalTerm})
-var sOfferTerm_supportTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportTerm", ID: &iSupportTerm, Members: &mSupportTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_supportTerm})
-var sOfferTerm_usageBasedPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageBasedPricingTerm", ID: &iUsageBasedPricingTerm, Members: &mUsageBasedPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_usageBasedPricingTerm})
-var sOfferTerm_validityTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validityTerm", ID: &iValidityTerm, Members: &mValidityTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_validityTerm})
-var sOfferTerm_variablePaymentTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variablePaymentTerm", ID: &iVariablePaymentTerm, Members: &mVariablePaymentTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_variablePaymentTerm})
-var sOfferTerm_netPaymentTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "netPaymentTerm", ID: &iNetPaymentTerm, Members: &mNetPaymentTerm, Type: smithy.ShapeTypeStructure, Ext: &eOfferTerm_netPaymentTerm})
-var s_OfferTermsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OfferTermsList, Members: &m_OfferTermsList, Type: smithy.ShapeTypeList, Ext: &e_OfferTermsList})
-var s_OfferTermsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOfferTerm, Members: &mOfferTerm, Type: smithy.ShapeTypeUnion, Ext: &e_OfferTermsList_member})
-var sPaymentScheduleEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentScheduleEntry, Members: &mPaymentScheduleEntry, Type: smithy.ShapeTypeStructure, Ext: &ePaymentScheduleEntry})
-var sPaymentScheduleEntry_chargeDateOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargeDateOffset", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &ePaymentScheduleEntry_chargeDateOffset})
-var sPaymentScheduleEntry_chargePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargePercentage", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &ePaymentScheduleEntry_chargePercentage})
-var sPaymentScheduleEntry_dayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dayOfMonth", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePaymentScheduleEntry_dayOfMonth})
-var s_PaymentScheduleEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentScheduleEntryList, Members: &m_PaymentScheduleEntryList, Type: smithy.ShapeTypeList, Ext: &e_PaymentScheduleEntryList})
-var s_PaymentScheduleEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPaymentScheduleEntry, Members: &mPaymentScheduleEntry, Type: smithy.ShapeTypeStructure, Ext: &e_PaymentScheduleEntryList_member})
-var sPaymentScheduleTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentScheduleTerm, Members: &mPaymentScheduleTerm, Type: smithy.ShapeTypeStructure, Ext: &ePaymentScheduleTerm})
-var sPaymentScheduleTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &ePaymentScheduleTerm_id})
-var sPaymentScheduleTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &ePaymentScheduleTerm_type})
-var sPaymentScheduleTerm_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &ePaymentScheduleTerm_currencyCode})
-var sPaymentScheduleTerm_schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedule", ID: &i_ScheduleList, Members: &m_ScheduleList, Type: smithy.ShapeTypeList, Ext: &ePaymentScheduleTerm_schedule})
-var sPaymentScheduleTermTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentScheduleTermTemplate, Members: &mPaymentScheduleTermTemplate, Type: smithy.ShapeTypeStructure, Ext: &ePaymentScheduleTermTemplate})
-var sPaymentScheduleTermTemplate_schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedule", ID: &i_PaymentScheduleEntryList, Members: &m_PaymentScheduleEntryList, Type: smithy.ShapeTypeList, Ext: &ePaymentScheduleTermTemplate_schedule})
-var sPercentageRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPercentageRange, Members: &mPercentageRange, Type: smithy.ShapeTypeStructure, Ext: &ePercentageRange})
-var sPercentageRange_minimumValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumValue", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &ePercentageRange_minimumValue})
-var sPercentageRange_maximumValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumValue", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &ePercentageRange_maximumValue})
-var sPercentageRange_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &ePercentageRange_defaultValue})
-var sPriceIncrease = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPriceIncrease, Members: &mPriceIncrease, Type: smithy.ShapeTypeUnion, Ext: &ePriceIncrease})
-var sPriceIncrease_fixedPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fixedPercentage", ID: &iFixedPercentage, Members: &mFixedPercentage, Type: smithy.ShapeTypeStructure, Ext: &ePriceIncrease_fixedPercentage})
-var sPriceIncrease_percentageRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "percentageRange", ID: &iPercentageRange, Members: &mPercentageRange, Type: smithy.ShapeTypeStructure, Ext: &ePriceIncrease_percentageRange})
-var sPricingModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeStructure, Ext: &ePricingModel})
-var sPricingModel_pricingModelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModelType", ID: &iPricingModelType, Members: &mPricingModelType, Type: smithy.ShapeTypeEnum, Ext: &ePricingModel_pricingModelType})
-var sPricingModel_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePricingModel_displayName})
-var s_PricingModelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PricingModelList, Members: &m_PricingModelList, Type: smithy.ShapeTypeList, Ext: &e_PricingModelList})
-var s_PricingModelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeStructure, Ext: &e_PricingModelList_member})
-var sPricingModelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingModelType, Members: &mPricingModelType, Type: smithy.ShapeTypeEnum, Ext: &ePricingModelType})
-var sPricingModelType_USAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModelType_USAGE})
-var sPricingModelType_CONTRACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTRACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModelType_CONTRACT})
-var sPricingModelType_BYOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModelType_BYOL})
-var sPricingModelType_FREE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModelType_FREE})
-var sPricingUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingUnit, Members: &mPricingUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnit})
-var sPricingUnit_pricingUnitType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingUnitType", ID: &iPricingUnitType, Members: &mPricingUnitType, Type: smithy.ShapeTypeEnum, Ext: &ePricingUnit_pricingUnitType})
-var sPricingUnit_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePricingUnit_displayName})
-var s_PricingUnitList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PricingUnitList, Members: &m_PricingUnitList, Type: smithy.ShapeTypeList, Ext: &e_PricingUnitList})
-var s_PricingUnitList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPricingUnit, Members: &mPricingUnit, Type: smithy.ShapeTypeStructure, Ext: &e_PricingUnitList_member})
-var sPricingUnitType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingUnitType, Members: &mPricingUnitType, Type: smithy.ShapeTypeEnum, Ext: &ePricingUnitType})
-var sPricingUnitType_USERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_USERS})
-var sPricingUnitType_HOSTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOSTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_HOSTS})
-var sPricingUnitType_BANDWIDTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BANDWIDTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_BANDWIDTH})
-var sPricingUnitType_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_DATA})
-var sPricingUnitType_TIERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_TIERS})
-var sPricingUnitType_REQUESTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_REQUESTS})
-var sPricingUnitType_UNITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingUnitType_UNITS})
-var s_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &e_ProductId})
-var sProductInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductInformation, Members: &mProductInformation, Type: smithy.ShapeTypeStructure, Ext: &eProductInformation})
-var sProductInformation_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eProductInformation_productId})
-var sProductInformation_productName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProductInformation_productName})
-var sProductInformation_manufacturer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manufacturer", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eProductInformation_manufacturer})
-var sProfessionalServicesFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfessionalServicesFulfillmentOption, Members: &mProfessionalServicesFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eProfessionalServicesFulfillmentOption})
-var sProfessionalServicesFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProfessionalServicesFulfillmentOption_fulfillmentOptionId})
-var sProfessionalServicesFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eProfessionalServicesFulfillmentOption_fulfillmentOptionType})
-var sProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName})
-var sPromotionalEmbeddedImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPromotionalEmbeddedImage, Members: &mPromotionalEmbeddedImage, Type: smithy.ShapeTypeStructure, Ext: &ePromotionalEmbeddedImage})
-var sPromotionalEmbeddedImage_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedImage_title})
-var sPromotionalEmbeddedImage_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedImage_url})
-var sPromotionalEmbeddedImage_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedImage_description})
-var sPromotionalEmbeddedVideo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPromotionalEmbeddedVideo, Members: &mPromotionalEmbeddedVideo, Type: smithy.ShapeTypeStructure, Ext: &ePromotionalEmbeddedVideo})
-var sPromotionalEmbeddedVideo_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedVideo_title})
-var sPromotionalEmbeddedVideo_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedVideo_url})
-var sPromotionalEmbeddedVideo_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedVideo_preview})
-var sPromotionalEmbeddedVideo_thumbnail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thumbnail", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedVideo_thumbnail})
-var sPromotionalEmbeddedVideo_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &ePromotionalEmbeddedVideo_description})
-var sPromotionalMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPromotionalMedia, Members: &mPromotionalMedia, Type: smithy.ShapeTypeUnion, Ext: &ePromotionalMedia})
-var sPromotionalMedia_embeddedImage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "embeddedImage", ID: &iPromotionalEmbeddedImage, Members: &mPromotionalEmbeddedImage, Type: smithy.ShapeTypeStructure, Ext: &ePromotionalMedia_embeddedImage})
-var sPromotionalMedia_embeddedVideo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "embeddedVideo", ID: &iPromotionalEmbeddedVideo, Members: &mPromotionalEmbeddedVideo, Type: smithy.ShapeTypeStructure, Ext: &ePromotionalMedia_embeddedVideo})
-var s_PromotionalMediaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PromotionalMediaList, Members: &m_PromotionalMediaList, Type: smithy.ShapeTypeList, Ext: &e_PromotionalMediaList})
-var s_PromotionalMediaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPromotionalMedia, Members: &mPromotionalMedia, Type: smithy.ShapeTypeUnion, Ext: &e_PromotionalMediaList_member})
-var sPurchaseIndicator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseIndicator, Members: &mPurchaseIndicator, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseIndicator})
-var sPurchaseIndicator_indicatorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indicatorType", ID: &iPurchaseIndicatorType, Members: &mPurchaseIndicatorType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseIndicator_indicatorType})
-var s_PurchaseIndicatorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseIndicatorList, Members: &m_PurchaseIndicatorList, Type: smithy.ShapeTypeList, Ext: &e_PurchaseIndicatorList})
-var s_PurchaseIndicatorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPurchaseIndicator, Members: &mPurchaseIndicator, Type: smithy.ShapeTypeStructure, Ext: &e_PurchaseIndicatorList_member})
-var sPurchaseIndicatorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseIndicatorType, Members: &mPurchaseIndicatorType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseIndicatorType})
-var sPurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_AVAILABLE_FOR_SUBSCRIPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION})
-var sPurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION})
-var sPurchaseOptionAssociatedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionAssociatedEntity, Members: &mPurchaseOptionAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionAssociatedEntity})
-var sPurchaseOptionAssociatedEntity_product = smithy.NewStaticSchema(smithy.StaticSchema{Member: "product", ID: &iProductInformation, Members: &mProductInformation, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionAssociatedEntity_product})
-var sPurchaseOptionAssociatedEntity_offer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offer", ID: &iOfferInformation, Members: &mOfferInformation, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionAssociatedEntity_offer})
-var sPurchaseOptionAssociatedEntity_offerSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerSet", ID: &iOfferSetInformation, Members: &mOfferSetInformation, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionAssociatedEntity_offerSet})
-var s_PurchaseOptionAssociatedEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseOptionAssociatedEntityList, Members: &m_PurchaseOptionAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &e_PurchaseOptionAssociatedEntityList})
-var s_PurchaseOptionAssociatedEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPurchaseOptionAssociatedEntity, Members: &mPurchaseOptionAssociatedEntity, Type: smithy.ShapeTypeStructure, Ext: &e_PurchaseOptionAssociatedEntityList_member})
-var sPurchaseOptionBadge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionBadge, Members: &mPurchaseOptionBadge, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionBadge})
-var sPurchaseOptionBadge_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePurchaseOptionBadge_displayName})
-var sPurchaseOptionBadge_badgeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badgeType", ID: &iPurchaseOptionBadgeType, Members: &mPurchaseOptionBadgeType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOptionBadge_badgeType})
-var s_PurchaseOptionBadgeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseOptionBadgeList, Members: &m_PurchaseOptionBadgeList, Type: smithy.ShapeTypeList, Ext: &e_PurchaseOptionBadgeList})
-var s_PurchaseOptionBadgeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPurchaseOptionBadge, Members: &mPurchaseOptionBadge, Type: smithy.ShapeTypeStructure, Ext: &e_PurchaseOptionBadgeList_member})
-var sPurchaseOptionBadgeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionBadgeType, Members: &mPurchaseOptionBadgeType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOptionBadgeType})
-var sPurchaseOptionBadgeType_PRIVATE_PRICING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE_PRICING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionBadgeType_PRIVATE_PRICING})
-var sPurchaseOptionBadgeType_FUTURE_DATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FUTURE_DATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionBadgeType_FUTURE_DATED})
-var sPurchaseOptionBadgeType_REPLACEMENT_OFFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACEMENT_OFFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionBadgeType_REPLACEMENT_OFFER})
-var sPurchaseOptionBadgeType_AUTO_RENEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTO_RENEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionBadgeType_AUTO_RENEW})
-var sPurchaseOptionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionFilter, Members: &mPurchaseOptionFilter, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionFilter})
-var sPurchaseOptionFilter_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iPurchaseOptionFilterType, Members: &mPurchaseOptionFilterType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOptionFilter_filterType})
-var sPurchaseOptionFilter_filterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterValues", ID: &i_PurchaseOptionFilterValueList, Members: &m_PurchaseOptionFilterValueList, Type: smithy.ShapeTypeList, Ext: &ePurchaseOptionFilter_filterValues})
-var s_PurchaseOptionFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseOptionFilterList, Members: &m_PurchaseOptionFilterList, Type: smithy.ShapeTypeList, Ext: &e_PurchaseOptionFilterList})
-var s_PurchaseOptionFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPurchaseOptionFilter, Members: &mPurchaseOptionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_PurchaseOptionFilterList_member})
-var sPurchaseOptionFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionFilterType, Members: &mPurchaseOptionFilterType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOptionFilterType})
-var sPurchaseOptionFilterType_PRODUCT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionFilterType_PRODUCT_ID})
-var sPurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELLER_OF_RECORD_PROFILE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID})
-var sPurchaseOptionFilterType_PURCHASE_OPTION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PURCHASE_OPTION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionFilterType_PURCHASE_OPTION_TYPE})
-var sPurchaseOptionFilterType_VISIBILITY_SCOPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VISIBILITY_SCOPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionFilterType_VISIBILITY_SCOPE})
-var sPurchaseOptionFilterType_AVAILABILITY_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABILITY_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionFilterType_AVAILABILITY_STATUS})
-var s_PurchaseOptionFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseOptionFilterValue, Type: smithy.ShapeTypeString, Ext: &e_PurchaseOptionFilterValue})
-var s_PurchaseOptionFilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseOptionFilterValueList, Members: &m_PurchaseOptionFilterValueList, Type: smithy.ShapeTypeList, Ext: &e_PurchaseOptionFilterValueList})
-var s_PurchaseOptionFilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PurchaseOptionFilterValue, Type: smithy.ShapeTypeString, Ext: &e_PurchaseOptionFilterValueList_member})
-var sPurchaseOptionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionSummary, Members: &mPurchaseOptionSummary, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionSummary})
-var sPurchaseOptionSummary_purchaseOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOptionId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePurchaseOptionSummary_purchaseOptionId})
-var sPurchaseOptionSummary_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &ePurchaseOptionSummary_catalog})
-var sPurchaseOptionSummary_purchaseOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOptionType", ID: &iPurchaseOptionType, Members: &mPurchaseOptionType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOptionSummary_purchaseOptionType})
-var sPurchaseOptionSummary_purchaseOptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOptionName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePurchaseOptionSummary_purchaseOptionName})
-var sPurchaseOptionSummary_availableFromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availableFromTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePurchaseOptionSummary_availableFromTime})
-var sPurchaseOptionSummary_expirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePurchaseOptionSummary_expirationTime})
-var sPurchaseOptionSummary_sellerOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerOfRecord", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionSummary_sellerOfRecord})
-var sPurchaseOptionSummary_badges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badges", ID: &i_PurchaseOptionBadgeList, Members: &m_PurchaseOptionBadgeList, Type: smithy.ShapeTypeList, Ext: &ePurchaseOptionSummary_badges})
-var sPurchaseOptionSummary_associatedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedEntities", ID: &i_PurchaseOptionAssociatedEntityList, Members: &m_PurchaseOptionAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &ePurchaseOptionSummary_associatedEntities})
-var s_PurchaseOptionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PurchaseOptionSummaryList, Members: &m_PurchaseOptionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PurchaseOptionSummaryList})
-var s_PurchaseOptionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPurchaseOptionSummary, Members: &mPurchaseOptionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PurchaseOptionSummaryList_member})
-var sPurchaseOptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOptionType, Members: &mPurchaseOptionType, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOptionType})
-var sPurchaseOptionType_OFFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionType_OFFER})
-var sPurchaseOptionType_OFFERSET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFFERSET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOptionType_OFFERSET})
-var sRateCardConstraintType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRateCardConstraintType, Members: &mRateCardConstraintType, Type: smithy.ShapeTypeEnum, Ext: &eRateCardConstraintType})
-var sRateCardConstraintType_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRateCardConstraintType_ALLOWED})
-var sRateCardConstraintType_DISALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRateCardConstraintType_DISALLOWED})
-var sRateCardItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRateCardItem, Members: &mRateCardItem, Type: smithy.ShapeTypeStructure, Ext: &eRateCardItem})
-var sRateCardItem_dimensionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimensionKey", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRateCardItem_dimensionKey})
-var sRateCardItem_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRateCardItem_displayName})
-var sRateCardItem_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRateCardItem_description})
-var sRateCardItem_dimensionLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimensionLabels", ID: &i_DimensionLabelList, Members: &m_DimensionLabelList, Type: smithy.ShapeTypeList, Ext: &eRateCardItem_dimensionLabels})
-var sRateCardItem_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRateCardItem_unit})
-var sRateCardItem_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRateCardItem_price})
-var sRateCardItem_regionalPrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionalPrices", ID: &i_RegionalPriceList, Members: &m_RegionalPriceList, Type: smithy.ShapeTypeList, Ext: &eRateCardItem_regionalPrices})
-var s_RateCardList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RateCardList, Members: &m_RateCardList, Type: smithy.ShapeTypeList, Ext: &e_RateCardList})
-var s_RateCardList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRateCardItem, Members: &mRateCardItem, Type: smithy.ShapeTypeStructure, Ext: &e_RateCardList_member})
-var sRecurringPaymentTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecurringPaymentTerm, Members: &mRecurringPaymentTerm, Type: smithy.ShapeTypeStructure, Ext: &eRecurringPaymentTerm})
-var sRecurringPaymentTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eRecurringPaymentTerm_id})
-var sRecurringPaymentTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eRecurringPaymentTerm_type})
-var sRecurringPaymentTerm_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eRecurringPaymentTerm_currencyCode})
-var sRecurringPaymentTerm_billingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingPeriod", ID: &iBillingPeriodType, Members: &mBillingPeriodType, Type: smithy.ShapeTypeEnum, Ext: &eRecurringPaymentTerm_billingPeriod})
-var sRecurringPaymentTerm_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRecurringPaymentTerm_price})
-var sRegionalPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionalPrice, Members: &mRegionalPrice, Type: smithy.ShapeTypeStructure, Ext: &eRegionalPrice})
-var sRegionalPrice_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegionalPrice_region})
-var sRegionalPrice_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRegionalPrice_displayName})
-var sRegionalPrice_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRegionalPrice_price})
-var s_RegionalPriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionalPriceList, Members: &m_RegionalPriceList, Type: smithy.ShapeTypeList, Ext: &e_RegionalPriceList})
-var s_RegionalPriceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegionalPrice, Members: &mRegionalPrice, Type: smithy.ShapeTypeStructure, Ext: &e_RegionalPriceList_member})
-var sRenewalTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewalTerm, Members: &mRenewalTerm, Type: smithy.ShapeTypeStructure, Ext: &eRenewalTerm})
-var sRenewalTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eRenewalTerm_id})
-var sRenewalTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eRenewalTerm_type})
-var sRenewalTerm_maxRenewals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxRenewals", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRenewalTerm_maxRenewals})
-var sRenewalTerm_lockoutPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockoutPeriod", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRenewalTerm_lockoutPeriod})
-var sRenewalTerm_adjustmentDeadline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adjustmentDeadline", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRenewalTerm_adjustmentDeadline})
-var sRenewalTerm_priceIncrease = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priceIncrease", ID: &iPriceIncrease, Members: &mPriceIncrease, Type: smithy.ShapeTypeUnion, Ext: &eRenewalTerm_priceIncrease})
-var sRenewalTerm_termTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "termTemplates", ID: &i_TermTemplateList, Members: &m_TermTemplateList, Type: smithy.ShapeTypeList, Ext: &eRenewalTerm_termTemplates})
-var sResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &eResource})
-var sResource_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResource_resourceType})
-var sResource_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iResourceContentType, Members: &mResourceContentType, Type: smithy.ShapeTypeEnum, Ext: &eResource_contentType})
-var sResource_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eResource_value})
-var sResource_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eResource_displayName})
-var sResourceContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceContentType, Members: &mResourceContentType, Type: smithy.ShapeTypeEnum, Ext: &eResourceContentType})
-var sResourceContentType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceContentType_EMAIL})
-var sResourceContentType_PHONE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceContentType_PHONE_NUMBER})
-var sResourceContentType_LINK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceContentType_LINK})
-var sResourceContentType_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceContentType_OTHER})
-var s_ResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &e_ResourceList})
-var s_ResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_MANUFACTURER_SUPPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUFACTURER_SUPPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_MANUFACTURER_SUPPORT})
-var sResourceType_MANUFACTURER_INSTRUCTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUFACTURER_INSTRUCTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_MANUFACTURER_INSTRUCTIONS})
-var sReviewSourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewSourceId, Members: &mReviewSourceId, Type: smithy.ShapeTypeEnum, Ext: &eReviewSourceId})
-var sReviewSourceId_AWS_MARKETPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_MARKETPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewSourceId_AWS_MARKETPLACE})
-var sReviewSourceId_G2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "G2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewSourceId_G2})
-var sReviewSourceId_PEERSPOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PEERSPOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewSourceId_PEERSPOT})
-var sReviewSourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewSourceSummary, Members: &mReviewSourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eReviewSourceSummary})
-var sReviewSourceSummary_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eReviewSourceSummary_sourceName})
-var sReviewSourceSummary_sourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceId", ID: &iReviewSourceId, Members: &mReviewSourceId, Type: smithy.ShapeTypeEnum, Ext: &eReviewSourceSummary_sourceId})
-var sReviewSourceSummary_sourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eReviewSourceSummary_sourceUrl})
-var sReviewSourceSummary_averageRating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "averageRating", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eReviewSourceSummary_averageRating})
-var sReviewSourceSummary_totalReviews = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalReviews", ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &eReviewSourceSummary_totalReviews})
-var s_ReviewSourceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReviewSourceSummaryList, Members: &m_ReviewSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ReviewSourceSummaryList})
-var s_ReviewSourceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReviewSourceSummary, Members: &mReviewSourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReviewSourceSummaryList_member})
-var sReviewSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewSummary, Members: &mReviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eReviewSummary})
-var sReviewSummary_reviewSourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reviewSourceSummaries", ID: &i_ReviewSourceSummaryList, Members: &m_ReviewSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eReviewSummary_reviewSourceSummaries})
-var sSaasCloudFormationDeploymentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaasCloudFormationDeploymentTemplate, Members: &mSaasCloudFormationDeploymentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eSaasCloudFormationDeploymentTemplate})
-var sSaasCloudFormationDeploymentTemplate_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasCloudFormationDeploymentTemplate_templateName})
-var sSaasCloudFormationDeploymentTemplate_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasCloudFormationDeploymentTemplate_description})
-var sSaasCloudFormationDeploymentTemplate_defaultStackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultStackName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasCloudFormationDeploymentTemplate_defaultStackName})
-var sSaasCloudFormationDeploymentTemplate_templateUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eSaasCloudFormationDeploymentTemplate_templateUrl})
-var sSaasCloudFormationDeploymentTemplate_iamPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamPolicy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasCloudFormationDeploymentTemplate_iamPolicy})
-var sSaasDeploymentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaasDeploymentTemplate, Members: &mSaasDeploymentTemplate, Type: smithy.ShapeTypeUnion, Ext: &eSaasDeploymentTemplate})
-var sSaasDeploymentTemplate_cloudFormationDeploymentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudFormationDeploymentTemplate", ID: &iSaasCloudFormationDeploymentTemplate, Members: &mSaasCloudFormationDeploymentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eSaasDeploymentTemplate_cloudFormationDeploymentTemplate})
-var s_SaasDeploymentTemplateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SaasDeploymentTemplateList, Members: &m_SaasDeploymentTemplateList, Type: smithy.ShapeTypeList, Ext: &e_SaasDeploymentTemplateList})
-var s_SaasDeploymentTemplateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSaasDeploymentTemplate, Members: &mSaasDeploymentTemplate, Type: smithy.ShapeTypeUnion, Ext: &e_SaasDeploymentTemplateList_member})
-var sSaasFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaasFulfillmentOption, Members: &mSaasFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eSaasFulfillmentOption})
-var sSaasFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasFulfillmentOption_fulfillmentOptionId})
-var sSaasFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eSaasFulfillmentOption_fulfillmentOptionType})
-var sSaasFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasFulfillmentOption_fulfillmentOptionDisplayName})
-var sSaasFulfillmentOption_fulfillmentUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasFulfillmentOption_fulfillmentUrl})
-var sSaasFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaasFulfillmentOption_usageInstructions})
-var sSaasFulfillmentOption_availableFromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availableFromTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSaasFulfillmentOption_availableFromTime})
-var sSaasFulfillmentOption_launchUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eSaasFulfillmentOption_launchUrl})
-var sSaasFulfillmentOption_quickLaunch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quickLaunch", ID: &iSaasQuickLaunchStatus, Members: &mSaasQuickLaunchStatus, Type: smithy.ShapeTypeEnum, Ext: &eSaasFulfillmentOption_quickLaunch})
-var sSaasFulfillmentOption_deploymentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentTemplates", ID: &i_SaasDeploymentTemplateList, Members: &m_SaasDeploymentTemplateList, Type: smithy.ShapeTypeList, Ext: &eSaasFulfillmentOption_deploymentTemplates})
-var sSaasQuickLaunchStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaasQuickLaunchStatus, Members: &mSaasQuickLaunchStatus, Type: smithy.ShapeTypeEnum, Ext: &eSaasQuickLaunchStatus})
-var sSaasQuickLaunchStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSaasQuickLaunchStatus_ENABLED})
-var sSaasQuickLaunchStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSaasQuickLaunchStatus_DISABLED})
-var sSageMakerAlgorithmFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerAlgorithmFulfillmentOption, Members: &mSageMakerAlgorithmFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerAlgorithmFulfillmentOption})
-var sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionId})
-var sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionType})
-var sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName})
-var sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion})
-var sSageMakerAlgorithmFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmFulfillmentOption_releaseNotes})
-var sSageMakerAlgorithmFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmFulfillmentOption_usageInstructions})
-var sSageMakerAlgorithmFulfillmentOption_recommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendation", ID: &iSageMakerAlgorithmRecommendation, Members: &mSageMakerAlgorithmRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerAlgorithmFulfillmentOption_recommendation})
-var sSageMakerAlgorithmRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerAlgorithmRecommendation, Members: &mSageMakerAlgorithmRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerAlgorithmRecommendation})
-var sSageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedBatchTransformInstanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType})
-var sSageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedRealtimeInferenceInstanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType})
-var sSageMakerAlgorithmRecommendation_recommendedTrainingInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedTrainingInstanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerAlgorithmRecommendation_recommendedTrainingInstanceType})
-var s_SageMakerModelContentTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerModelContentTypeList, Members: &m_SageMakerModelContentTypeList, Type: smithy.ShapeTypeList, Ext: &e_SageMakerModelContentTypeList})
-var s_SageMakerModelContentTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SageMakerModelContentTypeList_member})
-var sSageMakerModelFulfillmentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerModelFulfillmentOption, Members: &mSageMakerModelFulfillmentOption, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerModelFulfillmentOption})
-var sSageMakerModelFulfillmentOption_fulfillmentOptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelFulfillmentOption_fulfillmentOptionId})
-var sSageMakerModelFulfillmentOption_fulfillmentOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionType", ID: &iFulfillmentOptionType, Members: &mFulfillmentOptionType, Type: smithy.ShapeTypeEnum, Ext: &eSageMakerModelFulfillmentOption_fulfillmentOptionType})
-var sSageMakerModelFulfillmentOption_fulfillmentOptionDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionDisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelFulfillmentOption_fulfillmentOptionDisplayName})
-var sSageMakerModelFulfillmentOption_fulfillmentOptionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelFulfillmentOption_fulfillmentOptionVersion})
-var sSageMakerModelFulfillmentOption_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelFulfillmentOption_releaseNotes})
-var sSageMakerModelFulfillmentOption_usageInstructions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageInstructions", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelFulfillmentOption_usageInstructions})
-var sSageMakerModelFulfillmentOption_recommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendation", ID: &iSageMakerModelRecommendation, Members: &mSageMakerModelRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerModelFulfillmentOption_recommendation})
-var sSageMakerModelFulfillmentOption_supportedContentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedContentTypes", ID: &i_SageMakerModelContentTypeList, Members: &m_SageMakerModelContentTypeList, Type: smithy.ShapeTypeList, Ext: &eSageMakerModelFulfillmentOption_supportedContentTypes})
-var sSageMakerModelFulfillmentOption_supportedResponseMimeTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedResponseMimeTypes", ID: &i_SageMakerModelResponseMimeTypeList, Members: &m_SageMakerModelResponseMimeTypeList, Type: smithy.ShapeTypeList, Ext: &eSageMakerModelFulfillmentOption_supportedResponseMimeTypes})
-var sSageMakerModelRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerModelRecommendation, Members: &mSageMakerModelRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerModelRecommendation})
-var sSageMakerModelRecommendation_recommendedBatchTransformInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedBatchTransformInstanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelRecommendation_recommendedBatchTransformInstanceType})
-var sSageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedRealtimeInferenceInstanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType})
-var s_SageMakerModelResponseMimeTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerModelResponseMimeTypeList, Members: &m_SageMakerModelResponseMimeTypeList, Type: smithy.ShapeTypeList, Ext: &e_SageMakerModelResponseMimeTypeList})
-var s_SageMakerModelResponseMimeTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SageMakerModelResponseMimeTypeList_member})
-var sScheduleItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleItem, Members: &mScheduleItem, Type: smithy.ShapeTypeStructure, Ext: &eScheduleItem})
-var sScheduleItem_chargeDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargeDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eScheduleItem_chargeDate})
-var sScheduleItem_chargeAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargeAmount", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eScheduleItem_chargeAmount})
-var s_ScheduleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleList, Members: &m_ScheduleList, Type: smithy.ShapeTypeList, Ext: &e_ScheduleList})
-var s_ScheduleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScheduleItem, Members: &mScheduleItem, Type: smithy.ShapeTypeStructure, Ext: &e_ScheduleList_member})
-var sSearchFacetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFacetType, Members: &mSearchFacetType, Type: smithy.ShapeTypeEnum, Ext: &eSearchFacetType})
-var sSearchFacetType_AVERAGE_CUSTOMER_RATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVERAGE_CUSTOMER_RATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_AVERAGE_CUSTOMER_RATING})
-var sSearchFacetType_CATEGORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CATEGORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_CATEGORY})
-var sSearchFacetType_PUBLISHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_PUBLISHER})
-var sSearchFacetType_FULFILLMENT_OPTION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULFILLMENT_OPTION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_FULFILLMENT_OPTION_TYPE})
-var sSearchFacetType_PRICING_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRICING_MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_PRICING_MODEL})
-var sSearchFacetType_PRICING_UNIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRICING_UNIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_PRICING_UNIT})
-var sSearchFacetType_DEPLOYED_ON_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYED_ON_AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_DEPLOYED_ON_AWS})
-var sSearchFacetType_NUMBER_OF_PRODUCTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMBER_OF_PRODUCTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_NUMBER_OF_PRODUCTS})
-var sSearchFacetType_CERTIFICATES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_CERTIFICATES})
-var sSearchFacetType_SPECIALIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPECIALIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_SPECIALIZATION})
-var sSearchFacetType_SPECIALIZATION_CATEGORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPECIALIZATION_CATEGORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_SPECIALIZATION_CATEGORY})
-var sSearchFacetType_SELLER_ENGAGEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELLER_ENGAGEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_SELLER_ENGAGEMENT})
-var sSearchFacetType_TRUST_CENTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetType_TRUST_CENTER})
-var sSearchFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFilter, Members: &mSearchFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilter})
-var sSearchFilter_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iSearchFilterType, Members: &mSearchFilterType, Type: smithy.ShapeTypeEnum, Ext: &eSearchFilter_filterType})
-var sSearchFilter_filterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterValues", ID: &i_SearchFilterValueList, Members: &m_SearchFilterValueList, Type: smithy.ShapeTypeList, Ext: &eSearchFilter_filterValues})
-var s_SearchFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchFilterList, Members: &m_SearchFilterList, Type: smithy.ShapeTypeList, Ext: &e_SearchFilterList})
-var s_SearchFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchFilter, Members: &mSearchFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SearchFilterList_member})
-var sSearchFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFilterType, Members: &mSearchFilterType, Type: smithy.ShapeTypeEnum, Ext: &eSearchFilterType})
-var sSearchFilterType_MIN_AVERAGE_CUSTOMER_RATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIN_AVERAGE_CUSTOMER_RATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_MIN_AVERAGE_CUSTOMER_RATING})
-var sSearchFilterType_MAX_AVERAGE_CUSTOMER_RATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_AVERAGE_CUSTOMER_RATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_MAX_AVERAGE_CUSTOMER_RATING})
-var sSearchFilterType_CATEGORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CATEGORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_CATEGORY})
-var sSearchFilterType_PUBLISHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_PUBLISHER})
-var sSearchFilterType_FULFILLMENT_OPTION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULFILLMENT_OPTION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_FULFILLMENT_OPTION_TYPE})
-var sSearchFilterType_PRICING_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRICING_MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_PRICING_MODEL})
-var sSearchFilterType_PRICING_UNIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRICING_UNIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_PRICING_UNIT})
-var sSearchFilterType_DEPLOYED_ON_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYED_ON_AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_DEPLOYED_ON_AWS})
-var sSearchFilterType_NUMBER_OF_PRODUCTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMBER_OF_PRODUCTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_NUMBER_OF_PRODUCTS})
-var sSearchFilterType_CERTIFICATES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_CERTIFICATES})
-var sSearchFilterType_PRODUCT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_PRODUCT_ID})
-var sSearchFilterType_SPECIALIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPECIALIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_SPECIALIZATION})
-var sSearchFilterType_SPECIALIZATION_CATEGORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPECIALIZATION_CATEGORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_SPECIALIZATION_CATEGORY})
-var sSearchFilterType_SELLER_ENGAGEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELLER_ENGAGEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_SELLER_ENGAGEMENT})
-var sSearchFilterType_TRUST_CENTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_CENTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilterType_TRUST_CENTER})
-var s_SearchFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SearchFilterValue})
-var s_SearchFilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchFilterValueList, Members: &m_SearchFilterValueList, Type: smithy.ShapeTypeList, Ext: &e_SearchFilterValueList})
-var s_SearchFilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SearchFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SearchFilterValueList_member})
-var sSearchListingsSortBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchListingsSortBy, Members: &mSearchListingsSortBy, Type: smithy.ShapeTypeEnum, Ext: &eSearchListingsSortBy})
-var sSearchListingsSortBy_RELEVANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELEVANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchListingsSortBy_RELEVANCE})
-var sSearchListingsSortBy_AVERAGE_CUSTOMER_RATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVERAGE_CUSTOMER_RATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchListingsSortBy_AVERAGE_CUSTOMER_RATING})
-var sSearchListingsSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchListingsSortOrder, Members: &mSearchListingsSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSearchListingsSortOrder})
-var sSearchListingsSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchListingsSortOrder_DESCENDING})
-var sSearchListingsSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchListingsSortOrder_ASCENDING})
-var s_SearchText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchText, Type: smithy.ShapeTypeString, Ext: &e_SearchText})
-var sSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSelector, Members: &mSelector, Type: smithy.ShapeTypeStructure, Ext: &eSelector})
-var sSelector_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSelectorType, Members: &mSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eSelector_type})
-var sSelector_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eSelector_value})
-var sSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSelectorType, Members: &mSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eSelectorType})
-var sSelectorType_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSelectorType_DURATION})
-var sSellerEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSellerEngagement, Members: &mSellerEngagement, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagement})
-var sSellerEngagement_engagementType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engagementType", ID: &iSellerEngagementType, Members: &mSellerEngagementType, Type: smithy.ShapeTypeEnum, Ext: &eSellerEngagement_engagementType})
-var sSellerEngagement_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iSellerEngagementContentType, Members: &mSellerEngagementContentType, Type: smithy.ShapeTypeEnum, Ext: &eSellerEngagement_contentType})
-var sSellerEngagement_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSellerEngagement_value})
-var sSellerEngagementContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSellerEngagementContentType, Members: &mSellerEngagementContentType, Type: smithy.ShapeTypeEnum, Ext: &eSellerEngagementContentType})
-var sSellerEngagementContentType_LINK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagementContentType_LINK})
-var s_SellerEngagementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SellerEngagementList, Members: &m_SellerEngagementList, Type: smithy.ShapeTypeList, Ext: &e_SellerEngagementList})
-var s_SellerEngagementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSellerEngagement, Members: &mSellerEngagement, Type: smithy.ShapeTypeStructure, Ext: &e_SellerEngagementList_member})
-var sSellerEngagementType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSellerEngagementType, Members: &mSellerEngagementType, Type: smithy.ShapeTypeEnum, Ext: &eSellerEngagementType})
-var sSellerEngagementType_REQUEST_FOR_PRIVATE_OFFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_FOR_PRIVATE_OFFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagementType_REQUEST_FOR_PRIVATE_OFFER})
-var sSellerEngagementType_REQUEST_FOR_DEMO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_FOR_DEMO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagementType_REQUEST_FOR_DEMO})
-var sSellerEngagementType_EXPRESS_PRIVATE_OFFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPRESS_PRIVATE_OFFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagementType_EXPRESS_PRIVATE_OFFER})
-var sSellerEngagementType_BUY_NOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUY_NOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagementType_BUY_NOW})
-var sSellerEngagementType_TRY_FOR_FREE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRY_FOR_FREE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSellerEngagementType_TRY_FOR_FREE})
-var sSellerInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eSellerInformation})
-var sSellerInformation_sellerProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerProfileId", ID: &i_SellerProfileId, Type: smithy.ShapeTypeString, Ext: &eSellerInformation_sellerProfileId})
-var sSellerInformation_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSellerInformation_displayName})
-var s_SellerProfileId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SellerProfileId, Type: smithy.ShapeTypeString, Ext: &e_SellerProfileId})
-var sSpecialization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecialization, Members: &mSpecialization, Type: smithy.ShapeTypeStructure, Ext: &eSpecialization})
-var sSpecialization_specializationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationId", ID: &i_SpecializationId, Type: smithy.ShapeTypeString, Ext: &eSpecialization_specializationId})
-var sSpecialization_specializationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSpecialization_specializationName})
-var sSpecialization_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSpecialization_description})
-var sSpecialization_specializationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationTypes", ID: &i_SpecializationTypeList, Members: &m_SpecializationTypeList, Type: smithy.ShapeTypeList, Ext: &eSpecialization_specializationTypes})
-var sSpecialization_caseStudyIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseStudyIds", ID: &i_CaseStudyIdList, Members: &m_CaseStudyIdList, Type: smithy.ShapeTypeList, Ext: &eSpecialization_caseStudyIds})
-var sSpecializationCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecializationCategory, Members: &mSpecializationCategory, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationCategory})
-var sSpecializationCategory_specializationCategoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationCategoryId", ID: &i_SpecializationId, Type: smithy.ShapeTypeString, Ext: &eSpecializationCategory_specializationCategoryId})
-var sSpecializationCategory_specializationCategoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationCategoryName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSpecializationCategory_specializationCategoryName})
-var sSpecializationCategory_parentSpecializationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentSpecializationId", ID: &i_SpecializationId, Type: smithy.ShapeTypeString, Ext: &eSpecializationCategory_parentSpecializationId})
-var sSpecializationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecializationDetail, Members: &mSpecializationDetail, Type: smithy.ShapeTypeUnion, Ext: &eSpecializationDetail})
-var sSpecializationDetail_specialization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specialization", ID: &iSpecialization, Members: &mSpecialization, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationDetail_specialization})
-var sSpecializationDetail_specializationCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationCategory", ID: &iSpecializationCategory, Members: &mSpecializationCategory, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationDetail_specializationCategory})
-var s_SpecializationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpecializationId, Type: smithy.ShapeTypeString, Ext: &e_SpecializationId})
-var sSpecializationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecializationType, Members: &mSpecializationType, Type: smithy.ShapeTypeEnum, Ext: &eSpecializationType})
-var sSpecializationType_USE_CASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USE_CASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationType_USE_CASE})
-var sSpecializationType_INDUSTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDUSTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationType_INDUSTRY})
-var sSpecializationType_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationType_SERVICES})
-var sSpecializationTypeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecializationTypeDetail, Members: &mSpecializationTypeDetail, Type: smithy.ShapeTypeStructure, Ext: &eSpecializationTypeDetail})
-var sSpecializationTypeDetail_specializationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializationType", ID: &iSpecializationType, Members: &mSpecializationType, Type: smithy.ShapeTypeEnum, Ext: &eSpecializationTypeDetail_specializationType})
-var sSpecializationTypeDetail_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSpecializationTypeDetail_displayName})
-var s_SpecializationTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpecializationTypeList, Members: &m_SpecializationTypeList, Type: smithy.ShapeTypeList, Ext: &e_SpecializationTypeList})
-var s_SpecializationTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpecializationTypeDetail, Members: &mSpecializationTypeDetail, Type: smithy.ShapeTypeStructure, Ext: &e_SpecializationTypeList_member})
-var sSupportTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportTerm, Members: &mSupportTerm, Type: smithy.ShapeTypeStructure, Ext: &eSupportTerm})
-var sSupportTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eSupportTerm_id})
-var sSupportTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eSupportTerm_type})
-var sSupportTerm_refundPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refundPolicy", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eSupportTerm_refundPolicy})
-var s_TermId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &e_TermId})
-var sTermTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTermTemplate, Members: &mTermTemplate, Type: smithy.ShapeTypeUnion, Ext: &eTermTemplate})
-var sTermTemplate_paymentScheduleTermTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentScheduleTermTemplate", ID: &iPaymentScheduleTermTemplate, Members: &mPaymentScheduleTermTemplate, Type: smithy.ShapeTypeStructure, Ext: &eTermTemplate_paymentScheduleTermTemplate})
-var s_TermTemplateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TermTemplateList, Members: &m_TermTemplateList, Type: smithy.ShapeTypeList, Ext: &e_TermTemplateList})
-var s_TermTemplateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTermTemplate, Members: &mTermTemplate, Type: smithy.ShapeTypeUnion, Ext: &e_TermTemplateList_member})
-var sTermType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eTermType})
-var sTermType_BYOL_PRICING_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYOL_PRICING_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_BYOL_PRICING_TERM})
-var sTermType_CONFIGURABLE_UPFRONT_PRICING_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIGURABLE_UPFRONT_PRICING_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_CONFIGURABLE_UPFRONT_PRICING_TERM})
-var sTermType_FIXED_UPFRONT_PRICING_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIXED_UPFRONT_PRICING_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_FIXED_UPFRONT_PRICING_TERM})
-var sTermType_USAGE_BASED_PRICING_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE_BASED_PRICING_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_USAGE_BASED_PRICING_TERM})
-var sTermType_FREE_TRIAL_PRICING_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_TRIAL_PRICING_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_FREE_TRIAL_PRICING_TERM})
-var sTermType_LEGAL_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEGAL_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_LEGAL_TERM})
-var sTermType_PAYMENT_SCHEDULE_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENT_SCHEDULE_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_PAYMENT_SCHEDULE_TERM})
-var sTermType_RECURRING_PAYMENT_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECURRING_PAYMENT_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_RECURRING_PAYMENT_TERM})
-var sTermType_RENEWAL_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RENEWAL_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_RENEWAL_TERM})
-var sTermType_SUPPORT_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPPORT_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_SUPPORT_TERM})
-var sTermType_VALIDITY_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDITY_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_VALIDITY_TERM})
-var sTermType_VARIABLE_PAYMENT_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIABLE_PAYMENT_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_VARIABLE_PAYMENT_TERM})
-var sTermType_NET_PAYMENT_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NET_PAYMENT_TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTermType_NET_PAYMENT_TERM})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTrustCenterCertificationAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterCertificationAttribute, Members: &mTrustCenterCertificationAttribute, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterCertificationAttribute})
-var sTrustCenterCertificationAttribute_certificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificationType", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterCertificationAttribute_certificationType})
-var sTrustCenterCertificationAttribute_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterCertificationAttribute_displayName})
-var sTrustCenterCertificationAttribute_logoUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eTrustCenterCertificationAttribute_logoUrl})
-var sTrustCenterCertificationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterCertificationSummary, Members: &mTrustCenterCertificationSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterCertificationSummary})
-var sTrustCenterCertificationSummary_certificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificationType", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterCertificationSummary_certificationType})
-var sTrustCenterCertificationSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterCertificationSummary_displayName})
-var sTrustCenterCertificationSummary_logoUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eTrustCenterCertificationSummary_logoUrl})
-var s_TrustCenterCertificationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustCenterCertificationSummaryList, Members: &m_TrustCenterCertificationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TrustCenterCertificationSummaryList})
-var s_TrustCenterCertificationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustCenterCertificationSummary, Members: &mTrustCenterCertificationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TrustCenterCertificationSummaryList_member})
-var sTrustCenterControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterControl, Members: &mTrustCenterControl, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterControl})
-var sTrustCenterControl_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterControl_name})
-var sTrustCenterControl_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterControl_description})
-var sTrustCenterControl_domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domains", ID: &i_TrustCenterControlDomainList, Members: &m_TrustCenterControlDomainList, Type: smithy.ShapeTypeList, Ext: &eTrustCenterControl_domains})
-var sTrustCenterControlDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterControlDomain, Members: &mTrustCenterControlDomain, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterControlDomain})
-var sTrustCenterControlDomain_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterControlDomain_SECURITY})
-var sTrustCenterControlDomain_AI_GOVERNANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI_GOVERNANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterControlDomain_AI_GOVERNANCE})
-var sTrustCenterControlDomain_RESILIENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESILIENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterControlDomain_RESILIENCE})
-var s_TrustCenterControlDomainList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustCenterControlDomainList, Members: &m_TrustCenterControlDomainList, Type: smithy.ShapeTypeList, Ext: &e_TrustCenterControlDomainList})
-var s_TrustCenterControlDomainList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustCenterControlDomain, Members: &mTrustCenterControlDomain, Type: smithy.ShapeTypeEnum, Ext: &e_TrustCenterControlDomainList_member})
-var sTrustCenterDocumentAccessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterDocumentAccessType, Members: &mTrustCenterDocumentAccessType, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterDocumentAccessType})
-var sTrustCenterDocumentAccessType_DOWNLOAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOWNLOAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterDocumentAccessType_DOWNLOAD})
-var sTrustCenterDocumentAccessType_VIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterDocumentAccessType_VIEW})
-var sTrustCenterDocumentAccessType_REQUEST_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterDocumentAccessType_REQUEST_ACCESS})
-var sTrustCenterDocumentAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterDocumentAttribute, Members: &mTrustCenterDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterDocumentAttribute})
-var sTrustCenterDocumentAttribute_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iResourceContentType, Members: &mResourceContentType, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterDocumentAttribute_contentType})
-var sTrustCenterDocumentAttribute_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterDocumentAttribute_value})
-var sTrustCenterDocumentAttribute_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterDocumentAttribute_displayName})
-var sTrustCenterDocumentAttribute_subjectArea = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectArea", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterDocumentAttribute_subjectArea})
-var sTrustCenterDocumentAttribute_accessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessType", ID: &iTrustCenterDocumentAccessType, Members: &mTrustCenterDocumentAccessType, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterDocumentAttribute_accessType})
-var sTrustCenterFaqAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterFaqAttribute, Members: &mTrustCenterFaqAttribute, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterFaqAttribute})
-var sTrustCenterFaqAttribute_question = smithy.NewStaticSchema(smithy.StaticSchema{Member: "question", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterFaqAttribute_question})
-var sTrustCenterFaqAttribute_answer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "answer", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterFaqAttribute_answer})
-var sTrustCenterFaqAttribute_subjectArea = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectArea", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterFaqAttribute_subjectArea})
-var sTrustCenterProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterProvider, Members: &mTrustCenterProvider, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterProvider})
-var sTrustCenterProvider_DRATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterProvider_DRATA})
-var sTrustCenterProvider_VANTA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VANTA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterProvider_VANTA})
-var sTrustCenterProvider_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterProvider_OTHER})
-var sTrustCenterSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterSource, Members: &mTrustCenterSource, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterSource})
-var sTrustCenterSource_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iResourceContentType, Members: &mResourceContentType, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterSource_contentType})
-var sTrustCenterSource_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterSource_value})
-var sTrustCenterSource_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterSource_displayName})
-var sTrustCenterSource_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iTrustCenterProvider, Members: &mTrustCenterProvider, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterSource_provider})
-var sTrustCenterSourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterSourceSummary, Members: &mTrustCenterSourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterSourceSummary})
-var sTrustCenterSourceSummary_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iResourceContentType, Members: &mResourceContentType, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterSourceSummary_contentType})
-var sTrustCenterSourceSummary_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterSourceSummary_value})
-var sTrustCenterSourceSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterSourceSummary_displayName})
-var sTrustCenterSourceSummary_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iTrustCenterProvider, Members: &mTrustCenterProvider, Type: smithy.ShapeTypeEnum, Ext: &eTrustCenterSourceSummary_provider})
-var s_TrustCenterSourceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustCenterSourceSummaryList, Members: &m_TrustCenterSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TrustCenterSourceSummaryList})
-var s_TrustCenterSourceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustCenterSourceSummary, Members: &mTrustCenterSourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TrustCenterSourceSummaryList_member})
-var sTrustCenterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterSummary, Members: &mTrustCenterSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterSummary})
-var sTrustCenterSummary_sourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceSummaries", ID: &i_TrustCenterSourceSummaryList, Members: &m_TrustCenterSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eTrustCenterSummary_sourceSummaries})
-var sTrustCenterSummary_certificationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificationSummaries", ID: &i_TrustCenterCertificationSummaryList, Members: &m_TrustCenterCertificationSummaryList, Type: smithy.ShapeTypeList, Ext: &eTrustCenterSummary_certificationSummaries})
-var sTrustCenterSummary_totalCertificationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalCertificationCount", ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &eTrustCenterSummary_totalCertificationCount})
-var sTrustCenterUpdateAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustCenterUpdateAttribute, Members: &mTrustCenterUpdateAttribute, Type: smithy.ShapeTypeStructure, Ext: &eTrustCenterUpdateAttribute})
-var sTrustCenterUpdateAttribute_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterUpdateAttribute_title})
-var sTrustCenterUpdateAttribute_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTrustCenterUpdateAttribute_description})
-var sTrustCenterUpdateAttribute_publishedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTrustCenterUpdateAttribute_publishedTime})
-var s_TypeToFacetMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypeToFacetMap, Members: &m_TypeToFacetMap, Type: smithy.ShapeTypeMap, Ext: &e_TypeToFacetMap})
-var s_TypeToFacetMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iSearchFacetType, Members: &mSearchFacetType, Type: smithy.ShapeTypeEnum, Ext: &e_TypeToFacetMap_key})
-var s_TypeToFacetMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ListingFacetList, Members: &m_ListingFacetList, Type: smithy.ShapeTypeList, Ext: &e_TypeToFacetMap_value})
-var s_URL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &e_URL})
-var sUsageBasedPricingTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageBasedPricingTerm, Members: &mUsageBasedPricingTerm, Type: smithy.ShapeTypeStructure, Ext: &eUsageBasedPricingTerm})
-var sUsageBasedPricingTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eUsageBasedPricingTerm_id})
-var sUsageBasedPricingTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eUsageBasedPricingTerm_type})
-var sUsageBasedPricingTerm_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eUsageBasedPricingTerm_currencyCode})
-var sUsageBasedPricingTerm_rateCards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rateCards", ID: &i_UsageBasedRateCardList, Members: &m_UsageBasedRateCardList, Type: smithy.ShapeTypeList, Ext: &eUsageBasedPricingTerm_rateCards})
-var sUsageBasedRateCardItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageBasedRateCardItem, Members: &mUsageBasedRateCardItem, Type: smithy.ShapeTypeStructure, Ext: &eUsageBasedRateCardItem})
-var sUsageBasedRateCardItem_rateCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rateCard", ID: &i_RateCardList, Members: &m_RateCardList, Type: smithy.ShapeTypeList, Ext: &eUsageBasedRateCardItem_rateCard})
-var s_UsageBasedRateCardList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageBasedRateCardList, Members: &m_UsageBasedRateCardList, Type: smithy.ShapeTypeList, Ext: &e_UsageBasedRateCardList})
-var s_UsageBasedRateCardList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUsageBasedRateCardItem, Members: &mUsageBasedRateCardItem, Type: smithy.ShapeTypeStructure, Ext: &e_UsageBasedRateCardList_member})
-var sUseCase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUseCase, Members: &mUseCase, Type: smithy.ShapeTypeStructure, Ext: &eUseCase})
-var sUseCase_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUseCase_description})
-var sUseCase_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUseCase_displayName})
-var sUseCase_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUseCase_value})
-var sUseCaseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUseCaseEntry, Members: &mUseCaseEntry, Type: smithy.ShapeTypeStructure, Ext: &eUseCaseEntry})
-var sUseCaseEntry_useCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useCase", ID: &iUseCase, Members: &mUseCase, Type: smithy.ShapeTypeStructure, Ext: &eUseCaseEntry_useCase})
-var sUseCaseInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUseCaseInformation, Members: &mUseCaseInformation, Type: smithy.ShapeTypeStructure, Ext: &eUseCaseInformation})
-var sUseCaseInformation_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUseCaseInformation_displayName})
-var sUseCaseInformation_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUseCaseInformation_value})
-var s_UseCaseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UseCaseList, Members: &m_UseCaseList, Type: smithy.ShapeTypeList, Ext: &e_UseCaseList})
-var s_UseCaseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUseCaseEntry, Members: &mUseCaseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_UseCaseList_member})
-var sUseCaseSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUseCaseSummary, Members: &mUseCaseSummary, Type: smithy.ShapeTypeStructure, Ext: &eUseCaseSummary})
-var sUseCaseSummary_useCases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useCases", ID: &i_UseCaseSummaryList, Members: &m_UseCaseSummaryList, Type: smithy.ShapeTypeList, Ext: &eUseCaseSummary_useCases})
-var sUseCaseSummaryEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUseCaseSummaryEntry, Members: &mUseCaseSummaryEntry, Type: smithy.ShapeTypeStructure, Ext: &eUseCaseSummaryEntry})
-var sUseCaseSummaryEntry_useCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useCase", ID: &iUseCaseInformation, Members: &mUseCaseInformation, Type: smithy.ShapeTypeStructure, Ext: &eUseCaseSummaryEntry_useCase})
-var s_UseCaseSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UseCaseSummaryList, Members: &m_UseCaseSummaryList, Type: smithy.ShapeTypeList, Ext: &e_UseCaseSummaryList})
-var s_UseCaseSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUseCaseSummaryEntry, Members: &mUseCaseSummaryEntry, Type: smithy.ShapeTypeStructure, Ext: &e_UseCaseSummaryList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_INVALID_PAGINATION_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGINATION_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PAGINATION_TOKEN})
-var sValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALFORMED_REQUEST_PARAMETERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS})
-var sValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAGINATION_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED})
-var sValidityTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidityTerm, Members: &mValidityTerm, Type: smithy.ShapeTypeStructure, Ext: &eValidityTerm})
-var sValidityTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eValidityTerm_id})
-var sValidityTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eValidityTerm_type})
-var sValidityTerm_agreementDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agreementDuration", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eValidityTerm_agreementDuration})
-var sValidityTerm_agreementEndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agreementEndDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eValidityTerm_agreementEndDate})
-var sValidityTerm_agreementStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agreementStartDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eValidityTerm_agreementStartDate})
-var sVariablePaymentTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVariablePaymentTerm, Members: &mVariablePaymentTerm, Type: smithy.ShapeTypeStructure, Ext: &eVariablePaymentTerm})
-var sVariablePaymentTerm_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_TermId, Type: smithy.ShapeTypeString, Ext: &eVariablePaymentTerm_id})
-var sVariablePaymentTerm_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTermType, Members: &mTermType, Type: smithy.ShapeTypeEnum, Ext: &eVariablePaymentTerm_type})
-var sVariablePaymentTerm_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eVariablePaymentTerm_currencyCode})
-var sVariablePaymentTerm_maxTotalChargeAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTotalChargeAmount", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eVariablePaymentTerm_maxTotalChargeAmount})
-var sGetListingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetListingInput, Members: &mGetListingInput, Type: smithy.ShapeTypeStructure, Ext: &eGetListingInput})
-var sGetListingInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetListingInput_locale})
-var sGetListingInput_listingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingId", ID: &i_ListingId, Type: smithy.ShapeTypeString, Ext: &eGetListingInput_listingId})
-var sGetListingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetListingOutput, Members: &mGetListingOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetListingOutput})
-var sGetListingOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_locale})
-var sGetListingOutput_associatedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedEntities", ID: &i_ListingAssociatedEntityList, Members: &m_ListingAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_associatedEntities})
-var sGetListingOutput_badges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badges", ID: &i_ListingBadgeList, Members: &m_ListingBadgeList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_badges})
-var sGetListingOutput_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_catalog})
-var sGetListingOutput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_categories})
-var sGetListingOutput_fulfillmentOptionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionSummaries", ID: &i_FulfillmentOptionSummaryList, Members: &m_FulfillmentOptionSummaryList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_fulfillmentOptionSummaries})
-var sGetListingOutput_highlights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "highlights", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_highlights})
-var sGetListingOutput_integrationGuide = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integrationGuide", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_integrationGuide})
-var sGetListingOutput_listingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingId", ID: &i_ListingId, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_listingId})
-var sGetListingOutput_listingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_listingName})
-var sGetListingOutput_logoThumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoThumbnailUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_logoThumbnailUrl})
-var sGetListingOutput_longDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longDescription", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_longDescription})
-var sGetListingOutput_pricingModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModels", ID: &i_PricingModelList, Members: &m_PricingModelList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_pricingModels})
-var sGetListingOutput_pricingUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingUnits", ID: &i_PricingUnitList, Members: &m_PricingUnitList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_pricingUnits})
-var sGetListingOutput_promotionalMedia = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promotionalMedia", ID: &i_PromotionalMediaList, Members: &m_PromotionalMediaList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_promotionalMedia})
-var sGetListingOutput_publisher = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publisher", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eGetListingOutput_publisher})
-var sGetListingOutput_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_resources})
-var sGetListingOutput_reviewSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reviewSummary", ID: &iReviewSummary, Members: &mReviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetListingOutput_reviewSummary})
-var sGetListingOutput_sellerEngagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerEngagements", ID: &i_SellerEngagementList, Members: &m_SellerEngagementList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_sellerEngagements})
-var sGetListingOutput_shortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shortDescription", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetListingOutput_shortDescription})
-var sGetListingOutput_useCases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useCases", ID: &i_UseCaseList, Members: &m_UseCaseList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_useCases})
-var sGetListingOutput_purchaseIndicators = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseIndicators", ID: &i_PurchaseIndicatorList, Members: &m_PurchaseIndicatorList, Type: smithy.ShapeTypeList, Ext: &eGetListingOutput_purchaseIndicators})
-var sGetOfferInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferInput, Members: &mGetOfferInput, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferInput})
-var sGetOfferInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetOfferInput_locale})
-var sGetOfferInput_offerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerId", ID: &i_OfferId, Type: smithy.ShapeTypeString, Ext: &eGetOfferInput_offerId})
-var sGetOfferOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferOutput, Members: &mGetOfferOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferOutput})
-var sGetOfferOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetOfferOutput_locale})
-var sGetOfferOutput_offerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerId", ID: &i_OfferId, Type: smithy.ShapeTypeString, Ext: &eGetOfferOutput_offerId})
-var sGetOfferOutput_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eGetOfferOutput_catalog})
-var sGetOfferOutput_offerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerName", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eGetOfferOutput_offerName})
-var sGetOfferOutput_expirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOfferOutput_expirationTime})
-var sGetOfferOutput_availableFromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availableFromTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOfferOutput_availableFromTime})
-var sGetOfferOutput_sellerOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerOfRecord", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferOutput_sellerOfRecord})
-var sGetOfferOutput_associatedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedEntities", ID: &i_OfferAssociatedEntityList, Members: &m_OfferAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &eGetOfferOutput_associatedEntities})
-var sGetOfferOutput_agreementProposalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agreementProposalId", ID: &i_AgreementResourceId, Type: smithy.ShapeTypeString, Ext: &eGetOfferOutput_agreementProposalId})
-var sGetOfferOutput_replacementAgreementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replacementAgreementId", ID: &i_AgreementResourceId, Type: smithy.ShapeTypeString, Ext: &eGetOfferOutput_replacementAgreementId})
-var sGetOfferOutput_pricingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModel", ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferOutput_pricingModel})
-var sGetOfferOutput_badges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badges", ID: &i_PurchaseOptionBadgeList, Members: &m_PurchaseOptionBadgeList, Type: smithy.ShapeTypeList, Ext: &eGetOfferOutput_badges})
-var sGetOfferSetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferSetInput, Members: &mGetOfferSetInput, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferSetInput})
-var sGetOfferSetInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetInput_locale})
-var sGetOfferSetInput_offerSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerSetId", ID: &i_OfferSetId, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetInput_offerSetId})
-var sGetOfferSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferSetOutput, Members: &mGetOfferSetOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferSetOutput})
-var sGetOfferSetOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetOutput_locale})
-var sGetOfferSetOutput_offerSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerSetId", ID: &i_OfferSetId, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetOutput_offerSetId})
-var sGetOfferSetOutput_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetOutput_catalog})
-var sGetOfferSetOutput_offerSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerSetName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetOutput_offerSetName})
-var sGetOfferSetOutput_availableFromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availableFromTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOfferSetOutput_availableFromTime})
-var sGetOfferSetOutput_expirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOfferSetOutput_expirationTime})
-var sGetOfferSetOutput_buyerNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buyerNotes", ID: &i_NullableString, Type: smithy.ShapeTypeString, Ext: &eGetOfferSetOutput_buyerNotes})
-var sGetOfferSetOutput_sellerOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerOfRecord", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferSetOutput_sellerOfRecord})
-var sGetOfferSetOutput_badges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badges", ID: &i_PurchaseOptionBadgeList, Members: &m_PurchaseOptionBadgeList, Type: smithy.ShapeTypeList, Ext: &eGetOfferSetOutput_badges})
-var sGetOfferSetOutput_associatedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedEntities", ID: &i_OfferSetAssociatedEntityList, Members: &m_OfferSetAssociatedEntityList, Type: smithy.ShapeTypeList, Ext: &eGetOfferSetOutput_associatedEntities})
-var sGetOfferTermsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferTermsInput, Members: &mGetOfferTermsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferTermsInput})
-var sGetOfferTermsInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetOfferTermsInput_locale})
-var sGetOfferTermsInput_offerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerId", ID: &i_OfferId, Type: smithy.ShapeTypeString, Ext: &eGetOfferTermsInput_offerId})
-var sGetOfferTermsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetOfferTermsInput_maxResults})
-var sGetOfferTermsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetOfferTermsInput_nextToken})
-var sGetOfferTermsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOfferTermsOutput, Members: &mGetOfferTermsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetOfferTermsOutput})
-var sGetOfferTermsOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetOfferTermsOutput_locale})
-var sGetOfferTermsOutput_offerTerms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offerTerms", ID: &i_OfferTermsList, Members: &m_OfferTermsList, Type: smithy.ShapeTypeList, Ext: &eGetOfferTermsOutput_offerTerms})
-var sGetOfferTermsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetOfferTermsOutput_nextToken})
-var sGetProductInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductInput, Members: &mGetProductInput, Type: smithy.ShapeTypeStructure, Ext: &eGetProductInput})
-var sGetProductInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetProductInput_locale})
-var sGetProductInput_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eGetProductInput_productId})
-var sGetProductOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductOutput, Members: &mGetProductOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetProductOutput})
-var sGetProductOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_locale})
-var sGetProductOutput_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_productId})
-var sGetProductOutput_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_catalog})
-var sGetProductOutput_productName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_productName})
-var sGetProductOutput_manufacturer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manufacturer", ID: &iSellerInformation, Members: &mSellerInformation, Type: smithy.ShapeTypeStructure, Ext: &eGetProductOutput_manufacturer})
-var sGetProductOutput_deployedOnAws = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployedOnAws", ID: &iDeployedOnAwsStatus, Members: &mDeployedOnAwsStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetProductOutput_deployedOnAws})
-var sGetProductOutput_shortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shortDescription", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_shortDescription})
-var sGetProductOutput_longDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longDescription", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_longDescription})
-var sGetProductOutput_logoThumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoThumbnailUrl", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_logoThumbnailUrl})
-var sGetProductOutput_fulfillmentOptionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptionSummaries", ID: &i_FulfillmentOptionSummaryList, Members: &m_FulfillmentOptionSummaryList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_fulfillmentOptionSummaries})
-var sGetProductOutput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_categories})
-var sGetProductOutput_highlights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "highlights", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_highlights})
-var sGetProductOutput_promotionalMedia = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promotionalMedia", ID: &i_PromotionalMediaList, Members: &m_PromotionalMediaList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_promotionalMedia})
-var sGetProductOutput_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_resources})
-var sGetProductOutput_sellerEngagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sellerEngagements", ID: &i_SellerEngagementList, Members: &m_SellerEngagementList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_sellerEngagements})
-var sGetProductOutput_listingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingId", ID: &i_ListingId, Type: smithy.ShapeTypeString, Ext: &eGetProductOutput_listingId})
-var sGetProductOutput_purchaseIndicators = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseIndicators", ID: &i_PurchaseIndicatorList, Members: &m_PurchaseIndicatorList, Type: smithy.ShapeTypeList, Ext: &eGetProductOutput_purchaseIndicators})
-var sListFulfillmentOptionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFulfillmentOptionsInput, Members: &mListFulfillmentOptionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListFulfillmentOptionsInput})
-var sListFulfillmentOptionsInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eListFulfillmentOptionsInput_locale})
-var sListFulfillmentOptionsInput_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eListFulfillmentOptionsInput_productId})
-var sListFulfillmentOptionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListFulfillmentOptionsInput_maxResults})
-var sListFulfillmentOptionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFulfillmentOptionsInput_nextToken})
-var sListFulfillmentOptionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFulfillmentOptionsOutput, Members: &mListFulfillmentOptionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListFulfillmentOptionsOutput})
-var sListFulfillmentOptionsOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eListFulfillmentOptionsOutput_locale})
-var sListFulfillmentOptionsOutput_fulfillmentOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentOptions", ID: &i_FulfillmentOptionsList, Members: &m_FulfillmentOptionsList, Type: smithy.ShapeTypeList, Ext: &eListFulfillmentOptionsOutput_fulfillmentOptions})
-var sListFulfillmentOptionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFulfillmentOptionsOutput_nextToken})
-var sListListingAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListListingAttributesInput, Members: &mListListingAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eListListingAttributesInput})
-var sListListingAttributesInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eListListingAttributesInput_locale})
-var sListListingAttributesInput_listingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingId", ID: &i_ListingId, Type: smithy.ShapeTypeString, Ext: &eListListingAttributesInput_listingId})
-var sListListingAttributesInput_attributeTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeTypes", ID: &i_ListingAttributeTypeList, Members: &m_ListingAttributeTypeList, Type: smithy.ShapeTypeList, Ext: &eListListingAttributesInput_attributeTypes})
-var sListListingAttributesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListListingAttributesInput_maxResults})
-var sListListingAttributesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListListingAttributesInput_nextToken})
-var sListListingAttributesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListListingAttributesOutput, Members: &mListListingAttributesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListListingAttributesOutput})
-var sListListingAttributesOutput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eListListingAttributesOutput_locale})
-var sListListingAttributesOutput_listingAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingAttributes", ID: &i_ListingAttributeResultsList, Members: &m_ListingAttributeResultsList, Type: smithy.ShapeTypeList, Ext: &eListListingAttributesOutput_listingAttributes})
-var sListListingAttributesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListListingAttributesOutput_nextToken})
-var sListPurchaseOptionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPurchaseOptionsInput, Members: &mListPurchaseOptionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPurchaseOptionsInput})
-var sListPurchaseOptionsInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eListPurchaseOptionsInput_locale})
-var sListPurchaseOptionsInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_PurchaseOptionFilterList, Members: &m_PurchaseOptionFilterList, Type: smithy.ShapeTypeList, Ext: &eListPurchaseOptionsInput_filters})
-var sListPurchaseOptionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPurchaseOptionsInput_maxResults})
-var sListPurchaseOptionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPurchaseOptionsInput_nextToken})
-var sListPurchaseOptionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPurchaseOptionsOutput, Members: &mListPurchaseOptionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPurchaseOptionsOutput})
-var sListPurchaseOptionsOutput_purchaseOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOptions", ID: &i_PurchaseOptionSummaryList, Members: &m_PurchaseOptionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPurchaseOptionsOutput_purchaseOptions})
-var sListPurchaseOptionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPurchaseOptionsOutput_nextToken})
-var sSearchFacetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFacetsInput, Members: &mSearchFacetsInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetsInput})
-var sSearchFacetsInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eSearchFacetsInput_locale})
-var sSearchFacetsInput_searchText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchText", ID: &i_SearchText, Type: smithy.ShapeTypeString, Ext: &eSearchFacetsInput_searchText})
-var sSearchFacetsInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchFilterList, Members: &m_SearchFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchFacetsInput_filters})
-var sSearchFacetsInput_facetTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "facetTypes", ID: &i_FacetTypeList, Members: &m_FacetTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchFacetsInput_facetTypes})
-var sSearchFacetsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchFacetsInput_nextToken})
-var sSearchFacetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFacetsOutput, Members: &mSearchFacetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eSearchFacetsOutput})
-var sSearchFacetsOutput_totalResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResults", ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &eSearchFacetsOutput_totalResults})
-var sSearchFacetsOutput_listingFacets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingFacets", ID: &i_TypeToFacetMap, Members: &m_TypeToFacetMap, Type: smithy.ShapeTypeMap, Ext: &eSearchFacetsOutput_listingFacets})
-var sSearchFacetsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchFacetsOutput_nextToken})
-var sSearchListingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchListingsInput, Members: &mSearchListingsInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchListingsInput})
-var sSearchListingsInput_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_Locale, Type: smithy.ShapeTypeString, Ext: &eSearchListingsInput_locale})
-var sSearchListingsInput_searchText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchText", ID: &i_SearchText, Type: smithy.ShapeTypeString, Ext: &eSearchListingsInput_searchText})
-var sSearchListingsInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchFilterList, Members: &m_SearchFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchListingsInput_filters})
-var sSearchListingsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchListingsInput_maxResults})
-var sSearchListingsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iSearchListingsSortBy, Members: &mSearchListingsSortBy, Type: smithy.ShapeTypeEnum, Ext: &eSearchListingsInput_sortBy})
-var sSearchListingsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSearchListingsSortOrder, Members: &mSearchListingsSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSearchListingsInput_sortOrder})
-var sSearchListingsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchListingsInput_nextToken})
-var sSearchListingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchListingsOutput, Members: &mSearchListingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eSearchListingsOutput})
-var sSearchListingsOutput_totalResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResults", ID: &i_NonNegativeCount, Type: smithy.ShapeTypeLong, Ext: &eSearchListingsOutput_totalResults})
-var sSearchListingsOutput_listingSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingSummaries", ID: &i_ListingSummaryList, Members: &m_ListingSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchListingsOutput_listingSummaries})
-var sSearchListingsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchListingsOutput_nextToken})
-
-var GetListing = &sGetListing
-
-var GetOffer = &sGetOffer
-
-var GetOfferSet = &sGetOfferSet
-
-var GetOfferTerms = &sGetOfferTerms
-
-var GetProduct = &sGetProduct
-
-var ListFulfillmentOptions = &sListFulfillmentOptions
-
-var ListListingAttributes = &sListListingAttributes
-
-var ListPurchaseOptions = &sListPurchaseOptions
-
-var SearchFacets = &sSearchFacets
-
-var SearchListings = &sSearchListings
-
-var _AWSMarketplaceDiscovery = &s_AWSMarketplaceDiscovery
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AgreementResourceId = &s_AgreementResourceId
-
-var _AmazonMachineImageCidrIpAddressList = &s_AmazonMachineImageCidrIpAddressList
-var _AmazonMachineImageCidrIpAddressList_member = &s_AmazonMachineImageCidrIpAddressList_member
-
-var AmazonMachineImageEbsVolume = &sAmazonMachineImageEbsVolume
-var AmazonMachineImageEbsVolume_volumeTypes = &sAmazonMachineImageEbsVolume_volumeTypes
-var AmazonMachineImageEbsVolume_iops = &sAmazonMachineImageEbsVolume_iops
-
-var _AmazonMachineImageEbsVolumeTypeList = &s_AmazonMachineImageEbsVolumeTypeList
-var _AmazonMachineImageEbsVolumeTypeList_member = &s_AmazonMachineImageEbsVolumeTypeList_member
-
-var AmazonMachineImageFulfillmentOption = &sAmazonMachineImageFulfillmentOption
-var AmazonMachineImageFulfillmentOption_fulfillmentOptionId = &sAmazonMachineImageFulfillmentOption_fulfillmentOptionId
-var AmazonMachineImageFulfillmentOption_fulfillmentOptionName = &sAmazonMachineImageFulfillmentOption_fulfillmentOptionName
-var AmazonMachineImageFulfillmentOption_fulfillmentOptionVersion = &sAmazonMachineImageFulfillmentOption_fulfillmentOptionVersion
-var AmazonMachineImageFulfillmentOption_fulfillmentOptionType = &sAmazonMachineImageFulfillmentOption_fulfillmentOptionType
-var AmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName = &sAmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName
-var AmazonMachineImageFulfillmentOption_operatingSystems = &sAmazonMachineImageFulfillmentOption_operatingSystems
-var AmazonMachineImageFulfillmentOption_recommendation = &sAmazonMachineImageFulfillmentOption_recommendation
-var AmazonMachineImageFulfillmentOption_releaseNotes = &sAmazonMachineImageFulfillmentOption_releaseNotes
-var AmazonMachineImageFulfillmentOption_usageInstructions = &sAmazonMachineImageFulfillmentOption_usageInstructions
-var AmazonMachineImageFulfillmentOption_availableFromTime = &sAmazonMachineImageFulfillmentOption_availableFromTime
-var AmazonMachineImageFulfillmentOption_accessUrlTemplate = &sAmazonMachineImageFulfillmentOption_accessUrlTemplate
-var AmazonMachineImageFulfillmentOption_architecture = &sAmazonMachineImageFulfillmentOption_architecture
-var AmazonMachineImageFulfillmentOption_amiAlias = &sAmazonMachineImageFulfillmentOption_amiAlias
-var AmazonMachineImageFulfillmentOption_ebsVolume = &sAmazonMachineImageFulfillmentOption_ebsVolume
-var AmazonMachineImageFulfillmentOption_shortDescription = &sAmazonMachineImageFulfillmentOption_shortDescription
-
-var AmazonMachineImageOperatingSystem = &sAmazonMachineImageOperatingSystem
-var AmazonMachineImageOperatingSystem_operatingSystemFamilyName = &sAmazonMachineImageOperatingSystem_operatingSystemFamilyName
-var AmazonMachineImageOperatingSystem_operatingSystemName = &sAmazonMachineImageOperatingSystem_operatingSystemName
-var AmazonMachineImageOperatingSystem_operatingSystemVersion = &sAmazonMachineImageOperatingSystem_operatingSystemVersion
-
-var _AmazonMachineImageOperatingSystemList = &s_AmazonMachineImageOperatingSystemList
-var _AmazonMachineImageOperatingSystemList_member = &s_AmazonMachineImageOperatingSystemList_member
-
-var AmazonMachineImageRecommendation = &sAmazonMachineImageRecommendation
-var AmazonMachineImageRecommendation_instanceType = &sAmazonMachineImageRecommendation_instanceType
-var AmazonMachineImageRecommendation_securityGroups = &sAmazonMachineImageRecommendation_securityGroups
-
-var AmazonMachineImageSecurityGroup = &sAmazonMachineImageSecurityGroup
-var AmazonMachineImageSecurityGroup_protocol = &sAmazonMachineImageSecurityGroup_protocol
-var AmazonMachineImageSecurityGroup_fromPort = &sAmazonMachineImageSecurityGroup_fromPort
-var AmazonMachineImageSecurityGroup_toPort = &sAmazonMachineImageSecurityGroup_toPort
-var AmazonMachineImageSecurityGroup_cidrIpAddresses = &sAmazonMachineImageSecurityGroup_cidrIpAddresses
-
-var _AmazonMachineImageSecurityGroupList = &s_AmazonMachineImageSecurityGroupList
-var _AmazonMachineImageSecurityGroupList_member = &s_AmazonMachineImageSecurityGroupList_member
-
-var ApiFulfillmentOption = &sApiFulfillmentOption
-var ApiFulfillmentOption_fulfillmentOptionId = &sApiFulfillmentOption_fulfillmentOptionId
-var ApiFulfillmentOption_fulfillmentOptionType = &sApiFulfillmentOption_fulfillmentOptionType
-var ApiFulfillmentOption_fulfillmentOptionDisplayName = &sApiFulfillmentOption_fulfillmentOptionDisplayName
-var ApiFulfillmentOption_usageInstructions = &sApiFulfillmentOption_usageInstructions
-var ApiFulfillmentOption_awsSupportedServices = &sApiFulfillmentOption_awsSupportedServices
-
-var AwsSupportedService = &sAwsSupportedService
-var AwsSupportedService_supportedServiceType = &sAwsSupportedService_supportedServiceType
-var AwsSupportedService_displayName = &sAwsSupportedService_displayName
-var AwsSupportedService_description = &sAwsSupportedService_description
-
-var _AwsSupportedServiceList = &s_AwsSupportedServiceList
-var _AwsSupportedServiceList_member = &s_AwsSupportedServiceList_member
-
-var BillingPeriodType = &sBillingPeriodType
-var BillingPeriodType_MONTHLY = &sBillingPeriodType_MONTHLY
-
-var _BoundedString = &s_BoundedString
-
-var ByolPricingTerm = &sByolPricingTerm
-var ByolPricingTerm_id = &sByolPricingTerm_id
-var ByolPricingTerm_type = &sByolPricingTerm_type
-
-var CaseStudiesSummary = &sCaseStudiesSummary
-var CaseStudiesSummary_caseStudyCount = &sCaseStudiesSummary_caseStudyCount
-
-var CaseStudy = &sCaseStudy
-var CaseStudy_caseStudyId = &sCaseStudy_caseStudyId
-var CaseStudy_caseStudyName = &sCaseStudy_caseStudyName
-var CaseStudy_shortDescription = &sCaseStudy_shortDescription
-var CaseStudy_engagementDates = &sCaseStudy_engagementDates
-var CaseStudy_challenge = &sCaseStudy_challenge
-var CaseStudy_resolution = &sCaseStudy_resolution
-var CaseStudy_implementationApproach = &sCaseStudy_implementationApproach
-var CaseStudy_outcome = &sCaseStudy_outcome
-var CaseStudy_resources = &sCaseStudy_resources
-
-var _CaseStudyId = &s_CaseStudyId
-
-var _CaseStudyIdList = &s_CaseStudyIdList
-var _CaseStudyIdList_member = &s_CaseStudyIdList_member
-
-var CaseStudyResource = &sCaseStudyResource
-var CaseStudyResource_contentType = &sCaseStudyResource_contentType
-var CaseStudyResource_value = &sCaseStudyResource_value
-var CaseStudyResource_displayName = &sCaseStudyResource_displayName
-var CaseStudyResource_resourceType = &sCaseStudyResource_resourceType
-
-var _CaseStudyResourceList = &s_CaseStudyResourceList
-var _CaseStudyResourceList_member = &s_CaseStudyResourceList_member
-
-var CaseStudyResourceType = &sCaseStudyResourceType
-var CaseStudyResourceType_CASE_STUDY_WEBSITE = &sCaseStudyResourceType_CASE_STUDY_WEBSITE
-
-var _Catalog = &s_Catalog
-
-var Category = &sCategory
-var Category_categoryId = &sCategory_categoryId
-var Category_displayName = &sCategory_displayName
-
-var _CategoryList = &s_CategoryList
-var _CategoryList_member = &s_CategoryList_member
-
-var CloudFormationFulfillmentOption = &sCloudFormationFulfillmentOption
-var CloudFormationFulfillmentOption_fulfillmentOptionId = &sCloudFormationFulfillmentOption_fulfillmentOptionId
-var CloudFormationFulfillmentOption_fulfillmentOptionName = &sCloudFormationFulfillmentOption_fulfillmentOptionName
-var CloudFormationFulfillmentOption_fulfillmentOptionType = &sCloudFormationFulfillmentOption_fulfillmentOptionType
-var CloudFormationFulfillmentOption_fulfillmentOptionDisplayName = &sCloudFormationFulfillmentOption_fulfillmentOptionDisplayName
-var CloudFormationFulfillmentOption_fulfillmentOptionVersion = &sCloudFormationFulfillmentOption_fulfillmentOptionVersion
-var CloudFormationFulfillmentOption_releaseNotes = &sCloudFormationFulfillmentOption_releaseNotes
-var CloudFormationFulfillmentOption_usageInstructions = &sCloudFormationFulfillmentOption_usageInstructions
-var CloudFormationFulfillmentOption_availableFromTime = &sCloudFormationFulfillmentOption_availableFromTime
-var CloudFormationFulfillmentOption_architectureDiagramUrl = &sCloudFormationFulfillmentOption_architectureDiagramUrl
-var CloudFormationFulfillmentOption_deploymentTemplateUrl = &sCloudFormationFulfillmentOption_deploymentTemplateUrl
-var CloudFormationFulfillmentOption_shortDescription = &sCloudFormationFulfillmentOption_shortDescription
-var CloudFormationFulfillmentOption_longDescription = &sCloudFormationFulfillmentOption_longDescription
-
-var ConfigurableUpfrontPricingTerm = &sConfigurableUpfrontPricingTerm
-var ConfigurableUpfrontPricingTerm_id = &sConfigurableUpfrontPricingTerm_id
-var ConfigurableUpfrontPricingTerm_type = &sConfigurableUpfrontPricingTerm_type
-var ConfigurableUpfrontPricingTerm_currencyCode = &sConfigurableUpfrontPricingTerm_currencyCode
-var ConfigurableUpfrontPricingTerm_rateCards = &sConfigurableUpfrontPricingTerm_rateCards
-
-var ConfigurableUpfrontRateCardItem = &sConfigurableUpfrontRateCardItem
-var ConfigurableUpfrontRateCardItem_selector = &sConfigurableUpfrontRateCardItem_selector
-var ConfigurableUpfrontRateCardItem_constraints = &sConfigurableUpfrontRateCardItem_constraints
-var ConfigurableUpfrontRateCardItem_rateCard = &sConfigurableUpfrontRateCardItem_rateCard
-
-var _ConfigurableUpfrontRateCardList = &s_ConfigurableUpfrontRateCardList
-var _ConfigurableUpfrontRateCardList_member = &s_ConfigurableUpfrontRateCardList_member
-
-var Constraints = &sConstraints
-var Constraints_multipleDimensionSelection = &sConstraints_multipleDimensionSelection
-var Constraints_quantityConfiguration = &sConstraints_quantityConfiguration
-
-var ContainerFulfillmentOption = &sContainerFulfillmentOption
-var ContainerFulfillmentOption_fulfillmentOptionId = &sContainerFulfillmentOption_fulfillmentOptionId
-var ContainerFulfillmentOption_fulfillmentOptionName = &sContainerFulfillmentOption_fulfillmentOptionName
-var ContainerFulfillmentOption_fulfillmentOptionType = &sContainerFulfillmentOption_fulfillmentOptionType
-var ContainerFulfillmentOption_fulfillmentOptionDisplayName = &sContainerFulfillmentOption_fulfillmentOptionDisplayName
-var ContainerFulfillmentOption_fulfillmentOptionVersion = &sContainerFulfillmentOption_fulfillmentOptionVersion
-var ContainerFulfillmentOption_operatingSystems = &sContainerFulfillmentOption_operatingSystems
-var ContainerFulfillmentOption_awsSupportedServices = &sContainerFulfillmentOption_awsSupportedServices
-var ContainerFulfillmentOption_releaseNotes = &sContainerFulfillmentOption_releaseNotes
-var ContainerFulfillmentOption_usageInstructions = &sContainerFulfillmentOption_usageInstructions
-
-var ContainerOperatingSystem = &sContainerOperatingSystem
-var ContainerOperatingSystem_operatingSystemFamilyName = &sContainerOperatingSystem_operatingSystemFamilyName
-var ContainerOperatingSystem_operatingSystemName = &sContainerOperatingSystem_operatingSystemName
-
-var _ContainerOperatingSystemList = &s_ContainerOperatingSystemList
-var _ContainerOperatingSystemList_member = &s_ContainerOperatingSystemList_member
-
-var _CurrencyCode = &s_CurrencyCode
-
-var DataArtifact = &sDataArtifact
-var DataArtifact_description = &sDataArtifact_description
-var DataArtifact_resourceArn = &sDataArtifact_resourceArn
-var DataArtifact_resourceType = &sDataArtifact_resourceType
-var DataArtifact_dataClassification = &sDataArtifact_dataClassification
-
-var _DataArtifactList = &s_DataArtifactList
-var _DataArtifactList_member = &s_DataArtifactList_member
-
-var DataExchangeFulfillmentOption = &sDataExchangeFulfillmentOption
-var DataExchangeFulfillmentOption_fulfillmentOptionId = &sDataExchangeFulfillmentOption_fulfillmentOptionId
-var DataExchangeFulfillmentOption_fulfillmentOptionType = &sDataExchangeFulfillmentOption_fulfillmentOptionType
-var DataExchangeFulfillmentOption_fulfillmentOptionDisplayName = &sDataExchangeFulfillmentOption_fulfillmentOptionDisplayName
-var DataExchangeFulfillmentOption_dataArtifacts = &sDataExchangeFulfillmentOption_dataArtifacts
-
-var DeployedOnAwsStatus = &sDeployedOnAwsStatus
-var DeployedOnAwsStatus_DEPLOYED = &sDeployedOnAwsStatus_DEPLOYED
-var DeployedOnAwsStatus_NOT_DEPLOYED = &sDeployedOnAwsStatus_NOT_DEPLOYED
-var DeployedOnAwsStatus_NOT_APPLICABLE = &sDeployedOnAwsStatus_NOT_APPLICABLE
-
-var DimensionLabel = &sDimensionLabel
-var DimensionLabel_labelType = &sDimensionLabel_labelType
-var DimensionLabel_labelValue = &sDimensionLabel_labelValue
-var DimensionLabel_displayName = &sDimensionLabel_displayName
-
-var _DimensionLabelList = &s_DimensionLabelList
-var _DimensionLabelList_member = &s_DimensionLabelList_member
-
-var DimensionLabelType = &sDimensionLabelType
-var DimensionLabelType_REGION = &sDimensionLabelType_REGION
-var DimensionLabelType_SAGEMAKER_OPTION = &sDimensionLabelType_SAGEMAKER_OPTION
-
-var DocumentItem = &sDocumentItem
-var DocumentItem_type = &sDocumentItem_type
-var DocumentItem_url = &sDocumentItem_url
-var DocumentItem_version = &sDocumentItem_version
-
-var _DocumentList = &s_DocumentList
-var _DocumentList_member = &s_DocumentList_member
-
-var Ec2ImageBuilderComponentFulfillmentOption = &sEc2ImageBuilderComponentFulfillmentOption
-var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId = &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId
-var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName = &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName
-var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType = &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType
-var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName = &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName
-var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion = &sEc2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion
-var Ec2ImageBuilderComponentFulfillmentOption_operatingSystems = &sEc2ImageBuilderComponentFulfillmentOption_operatingSystems
-var Ec2ImageBuilderComponentFulfillmentOption_awsSupportedServices = &sEc2ImageBuilderComponentFulfillmentOption_awsSupportedServices
-var Ec2ImageBuilderComponentFulfillmentOption_releaseNotes = &sEc2ImageBuilderComponentFulfillmentOption_releaseNotes
-var Ec2ImageBuilderComponentFulfillmentOption_usageInstructions = &sEc2ImageBuilderComponentFulfillmentOption_usageInstructions
-
-var EksAddOnFulfillmentOption = &sEksAddOnFulfillmentOption
-var EksAddOnFulfillmentOption_fulfillmentOptionId = &sEksAddOnFulfillmentOption_fulfillmentOptionId
-var EksAddOnFulfillmentOption_fulfillmentOptionName = &sEksAddOnFulfillmentOption_fulfillmentOptionName
-var EksAddOnFulfillmentOption_fulfillmentOptionType = &sEksAddOnFulfillmentOption_fulfillmentOptionType
-var EksAddOnFulfillmentOption_fulfillmentOptionDisplayName = &sEksAddOnFulfillmentOption_fulfillmentOptionDisplayName
-var EksAddOnFulfillmentOption_fulfillmentOptionVersion = &sEksAddOnFulfillmentOption_fulfillmentOptionVersion
-var EksAddOnFulfillmentOption_operatingSystems = &sEksAddOnFulfillmentOption_operatingSystems
-var EksAddOnFulfillmentOption_releaseNotes = &sEksAddOnFulfillmentOption_releaseNotes
-var EksAddOnFulfillmentOption_usageInstructions = &sEksAddOnFulfillmentOption_usageInstructions
-var EksAddOnFulfillmentOption_awsSupportedServices = &sEksAddOnFulfillmentOption_awsSupportedServices
-
-var EksAddOnOperatingSystem = &sEksAddOnOperatingSystem
-var EksAddOnOperatingSystem_operatingSystemFamilyName = &sEksAddOnOperatingSystem_operatingSystemFamilyName
-var EksAddOnOperatingSystem_operatingSystemName = &sEksAddOnOperatingSystem_operatingSystemName
-
-var _EksAddOnOperatingSystemList = &s_EksAddOnOperatingSystemList
-var _EksAddOnOperatingSystemList_member = &s_EksAddOnOperatingSystemList_member
-
-var EngagementDates = &sEngagementDates
-var EngagementDates_startDate = &sEngagementDates_startDate
-var EngagementDates_completionDate = &sEngagementDates_completionDate
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var _FacetTypeList = &s_FacetTypeList
-var _FacetTypeList_member = &s_FacetTypeList_member
-
-var FixedPercentage = &sFixedPercentage
-var FixedPercentage_percentageValue = &sFixedPercentage_percentageValue
-
-var FixedUpfrontPricingTerm = &sFixedUpfrontPricingTerm
-var FixedUpfrontPricingTerm_id = &sFixedUpfrontPricingTerm_id
-var FixedUpfrontPricingTerm_type = &sFixedUpfrontPricingTerm_type
-var FixedUpfrontPricingTerm_currencyCode = &sFixedUpfrontPricingTerm_currencyCode
-var FixedUpfrontPricingTerm_duration = &sFixedUpfrontPricingTerm_duration
-var FixedUpfrontPricingTerm_price = &sFixedUpfrontPricingTerm_price
-var FixedUpfrontPricingTerm_grants = &sFixedUpfrontPricingTerm_grants
-
-var FreeTrialPricingTerm = &sFreeTrialPricingTerm
-var FreeTrialPricingTerm_id = &sFreeTrialPricingTerm_id
-var FreeTrialPricingTerm_type = &sFreeTrialPricingTerm_type
-var FreeTrialPricingTerm_duration = &sFreeTrialPricingTerm_duration
-var FreeTrialPricingTerm_grants = &sFreeTrialPricingTerm_grants
-
-var FulfillmentOption = &sFulfillmentOption
-var FulfillmentOption_amazonMachineImageFulfillmentOption = &sFulfillmentOption_amazonMachineImageFulfillmentOption
-var FulfillmentOption_apiFulfillmentOption = &sFulfillmentOption_apiFulfillmentOption
-var FulfillmentOption_cloudFormationFulfillmentOption = &sFulfillmentOption_cloudFormationFulfillmentOption
-var FulfillmentOption_containerFulfillmentOption = &sFulfillmentOption_containerFulfillmentOption
-var FulfillmentOption_helmFulfillmentOption = &sFulfillmentOption_helmFulfillmentOption
-var FulfillmentOption_eksAddOnFulfillmentOption = &sFulfillmentOption_eksAddOnFulfillmentOption
-var FulfillmentOption_ec2ImageBuilderComponentFulfillmentOption = &sFulfillmentOption_ec2ImageBuilderComponentFulfillmentOption
-var FulfillmentOption_dataExchangeFulfillmentOption = &sFulfillmentOption_dataExchangeFulfillmentOption
-var FulfillmentOption_professionalServicesFulfillmentOption = &sFulfillmentOption_professionalServicesFulfillmentOption
-var FulfillmentOption_saasFulfillmentOption = &sFulfillmentOption_saasFulfillmentOption
-var FulfillmentOption_sageMakerAlgorithmFulfillmentOption = &sFulfillmentOption_sageMakerAlgorithmFulfillmentOption
-var FulfillmentOption_sageMakerModelFulfillmentOption = &sFulfillmentOption_sageMakerModelFulfillmentOption
-
-var _FulfillmentOptionsList = &s_FulfillmentOptionsList
-var _FulfillmentOptionsList_member = &s_FulfillmentOptionsList_member
-
-var FulfillmentOptionSummary = &sFulfillmentOptionSummary
-var FulfillmentOptionSummary_fulfillmentOptionType = &sFulfillmentOptionSummary_fulfillmentOptionType
-var FulfillmentOptionSummary_displayName = &sFulfillmentOptionSummary_displayName
-
-var _FulfillmentOptionSummaryList = &s_FulfillmentOptionSummaryList
-var _FulfillmentOptionSummaryList_member = &s_FulfillmentOptionSummaryList_member
-
-var FulfillmentOptionType = &sFulfillmentOptionType
-var FulfillmentOptionType_AMAZON_MACHINE_IMAGE = &sFulfillmentOptionType_AMAZON_MACHINE_IMAGE
-var FulfillmentOptionType_API = &sFulfillmentOptionType_API
-var FulfillmentOptionType_CLOUDFORMATION_TEMPLATE = &sFulfillmentOptionType_CLOUDFORMATION_TEMPLATE
-var FulfillmentOptionType_CONTAINER = &sFulfillmentOptionType_CONTAINER
-var FulfillmentOptionType_HELM = &sFulfillmentOptionType_HELM
-var FulfillmentOptionType_EKS_ADD_ON = &sFulfillmentOptionType_EKS_ADD_ON
-var FulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT = &sFulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT
-var FulfillmentOptionType_DATA_EXCHANGE = &sFulfillmentOptionType_DATA_EXCHANGE
-var FulfillmentOptionType_PROFESSIONAL_SERVICES = &sFulfillmentOptionType_PROFESSIONAL_SERVICES
-var FulfillmentOptionType_SAAS = &sFulfillmentOptionType_SAAS
-var FulfillmentOptionType_SAGEMAKER_ALGORITHM = &sFulfillmentOptionType_SAGEMAKER_ALGORITHM
-var FulfillmentOptionType_SAGEMAKER_MODEL = &sFulfillmentOptionType_SAGEMAKER_MODEL
-
-var GrantItem = &sGrantItem
-var GrantItem_dimensionKey = &sGrantItem_dimensionKey
-var GrantItem_displayName = &sGrantItem_displayName
-var GrantItem_description = &sGrantItem_description
-var GrantItem_dimensionLabels = &sGrantItem_dimensionLabels
-var GrantItem_unit = &sGrantItem_unit
-var GrantItem_maxQuantity = &sGrantItem_maxQuantity
-
-var _GrantList = &s_GrantList
-var _GrantList_member = &s_GrantList_member
-
-var HelmFulfillmentOption = &sHelmFulfillmentOption
-var HelmFulfillmentOption_fulfillmentOptionId = &sHelmFulfillmentOption_fulfillmentOptionId
-var HelmFulfillmentOption_fulfillmentOptionName = &sHelmFulfillmentOption_fulfillmentOptionName
-var HelmFulfillmentOption_fulfillmentOptionType = &sHelmFulfillmentOption_fulfillmentOptionType
-var HelmFulfillmentOption_fulfillmentOptionDisplayName = &sHelmFulfillmentOption_fulfillmentOptionDisplayName
-var HelmFulfillmentOption_fulfillmentOptionVersion = &sHelmFulfillmentOption_fulfillmentOptionVersion
-var HelmFulfillmentOption_operatingSystems = &sHelmFulfillmentOption_operatingSystems
-var HelmFulfillmentOption_releaseNotes = &sHelmFulfillmentOption_releaseNotes
-var HelmFulfillmentOption_awsSupportedServices = &sHelmFulfillmentOption_awsSupportedServices
-var HelmFulfillmentOption_usageInstructions = &sHelmFulfillmentOption_usageInstructions
-
-var HelmOperatingSystem = &sHelmOperatingSystem
-var HelmOperatingSystem_operatingSystemFamilyName = &sHelmOperatingSystem_operatingSystemFamilyName
-var HelmOperatingSystem_operatingSystemName = &sHelmOperatingSystem_operatingSystemName
-
-var _HelmOperatingSystemList = &s_HelmOperatingSystemList
-var _HelmOperatingSystemList_member = &s_HelmOperatingSystemList_member
-
-var _HighlightList = &s_HighlightList
-var _HighlightList_member = &s_HighlightList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LegalDocumentType = &sLegalDocumentType
-var LegalDocumentType_CUSTOM_EULA = &sLegalDocumentType_CUSTOM_EULA
-var LegalDocumentType_CUSTOM_DSA = &sLegalDocumentType_CUSTOM_DSA
-var LegalDocumentType_ENTERPRISE_EULA = &sLegalDocumentType_ENTERPRISE_EULA
-var LegalDocumentType_STANDARD_EULA = &sLegalDocumentType_STANDARD_EULA
-var LegalDocumentType_STANDARD_DSA = &sLegalDocumentType_STANDARD_DSA
-
-var LegalTerm = &sLegalTerm
-var LegalTerm_id = &sLegalTerm_id
-var LegalTerm_type = &sLegalTerm_type
-var LegalTerm_documents = &sLegalTerm_documents
-
-var ListingAssociatedEntity = &sListingAssociatedEntity
-var ListingAssociatedEntity_product = &sListingAssociatedEntity_product
-var ListingAssociatedEntity_offer = &sListingAssociatedEntity_offer
-
-var _ListingAssociatedEntityList = &s_ListingAssociatedEntityList
-var _ListingAssociatedEntityList_member = &s_ListingAssociatedEntityList_member
-
-var ListingAttributeResults = &sListingAttributeResults
-var ListingAttributeResults_caseStudy = &sListingAttributeResults_caseStudy
-var ListingAttributeResults_specializationDetail = &sListingAttributeResults_specializationDetail
-var ListingAttributeResults_trustCenterSource = &sListingAttributeResults_trustCenterSource
-var ListingAttributeResults_trustCenterCertification = &sListingAttributeResults_trustCenterCertification
-var ListingAttributeResults_trustCenterDocument = &sListingAttributeResults_trustCenterDocument
-var ListingAttributeResults_trustCenterControl = &sListingAttributeResults_trustCenterControl
-var ListingAttributeResults_trustCenterFaq = &sListingAttributeResults_trustCenterFaq
-var ListingAttributeResults_trustCenterUpdate = &sListingAttributeResults_trustCenterUpdate
-
-var _ListingAttributeResultsList = &s_ListingAttributeResultsList
-var _ListingAttributeResultsList_member = &s_ListingAttributeResultsList_member
-
-var ListingAttributeType = &sListingAttributeType
-var ListingAttributeType_CASE_STUDY = &sListingAttributeType_CASE_STUDY
-var ListingAttributeType_SPECIALIZATION_DETAIL = &sListingAttributeType_SPECIALIZATION_DETAIL
-var ListingAttributeType_TRUST_CENTER_SOURCE = &sListingAttributeType_TRUST_CENTER_SOURCE
-var ListingAttributeType_TRUST_CENTER_CERTIFICATION = &sListingAttributeType_TRUST_CENTER_CERTIFICATION
-var ListingAttributeType_TRUST_CENTER_DOCUMENT = &sListingAttributeType_TRUST_CENTER_DOCUMENT
-var ListingAttributeType_TRUST_CENTER_CONTROL = &sListingAttributeType_TRUST_CENTER_CONTROL
-var ListingAttributeType_TRUST_CENTER_FAQ = &sListingAttributeType_TRUST_CENTER_FAQ
-var ListingAttributeType_TRUST_CENTER_UPDATE = &sListingAttributeType_TRUST_CENTER_UPDATE
-
-var _ListingAttributeTypeList = &s_ListingAttributeTypeList
-var _ListingAttributeTypeList_member = &s_ListingAttributeTypeList_member
-
-var ListingBadge = &sListingBadge
-var ListingBadge_displayName = &sListingBadge_displayName
-var ListingBadge_badgeType = &sListingBadge_badgeType
-
-var _ListingBadgeList = &s_ListingBadgeList
-var _ListingBadgeList_member = &s_ListingBadgeList_member
-
-var ListingBadgeType = &sListingBadgeType
-var ListingBadgeType_AWS_FREE_TIER = &sListingBadgeType_AWS_FREE_TIER
-var ListingBadgeType_FREE_TRIAL = &sListingBadgeType_FREE_TRIAL
-var ListingBadgeType_DEPLOYED_ON_AWS = &sListingBadgeType_DEPLOYED_ON_AWS
-var ListingBadgeType_QUICK_LAUNCH = &sListingBadgeType_QUICK_LAUNCH
-var ListingBadgeType_MULTI_PRODUCT = &sListingBadgeType_MULTI_PRODUCT
-
-var ListingFacet = &sListingFacet
-var ListingFacet_value = &sListingFacet_value
-var ListingFacet_displayName = &sListingFacet_displayName
-var ListingFacet_parent = &sListingFacet_parent
-var ListingFacet_count = &sListingFacet_count
-
-var _ListingFacetList = &s_ListingFacetList
-var _ListingFacetList_member = &s_ListingFacetList_member
-
-var _ListingId = &s_ListingId
-
-var ListingSummary = &sListingSummary
-var ListingSummary_listingId = &sListingSummary_listingId
-var ListingSummary_listingName = &sListingSummary_listingName
-var ListingSummary_publisher = &sListingSummary_publisher
-var ListingSummary_fulfillmentOptionSummaries = &sListingSummary_fulfillmentOptionSummaries
-var ListingSummary_catalog = &sListingSummary_catalog
-var ListingSummary_shortDescription = &sListingSummary_shortDescription
-var ListingSummary_logoThumbnailUrl = &sListingSummary_logoThumbnailUrl
-var ListingSummary_categories = &sListingSummary_categories
-var ListingSummary_badges = &sListingSummary_badges
-var ListingSummary_reviewSummary = &sListingSummary_reviewSummary
-var ListingSummary_pricingModels = &sListingSummary_pricingModels
-var ListingSummary_pricingUnits = &sListingSummary_pricingUnits
-var ListingSummary_associatedEntities = &sListingSummary_associatedEntities
-var ListingSummary_trustCenterSummary = &sListingSummary_trustCenterSummary
-var ListingSummary_caseStudiesSummary = &sListingSummary_caseStudiesSummary
-var ListingSummary_useCaseSummary = &sListingSummary_useCaseSummary
-var ListingSummary_sellerEngagements = &sListingSummary_sellerEngagements
-
-var ListingSummaryAssociatedEntity = &sListingSummaryAssociatedEntity
-var ListingSummaryAssociatedEntity_product = &sListingSummaryAssociatedEntity_product
-
-var _ListingSummaryAssociatedEntityList = &s_ListingSummaryAssociatedEntityList
-var _ListingSummaryAssociatedEntityList_member = &s_ListingSummaryAssociatedEntityList_member
-
-var _ListingSummaryList = &s_ListingSummaryList
-var _ListingSummaryList_member = &s_ListingSummaryList_member
-
-var _Locale = &s_Locale
-
-var _MaxResults = &s_MaxResults
-
-var NetPaymentTerm = &sNetPaymentTerm
-var NetPaymentTerm_id = &sNetPaymentTerm_id
-var NetPaymentTerm_type = &sNetPaymentTerm_type
-var NetPaymentTerm_paymentDuePeriod = &sNetPaymentTerm_paymentDuePeriod
-
-var _NextToken = &s_NextToken
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonNegativeCount = &s_NonNegativeCount
-
-var _NullableString = &s_NullableString
-
-var OfferAssociatedEntity = &sOfferAssociatedEntity
-var OfferAssociatedEntity_product = &sOfferAssociatedEntity_product
-var OfferAssociatedEntity_offerSet = &sOfferAssociatedEntity_offerSet
-
-var _OfferAssociatedEntityList = &s_OfferAssociatedEntityList
-var _OfferAssociatedEntityList_member = &s_OfferAssociatedEntityList_member
-
-var _OfferId = &s_OfferId
-
-var OfferInformation = &sOfferInformation
-var OfferInformation_offerId = &sOfferInformation_offerId
-var OfferInformation_offerName = &sOfferInformation_offerName
-var OfferInformation_sellerOfRecord = &sOfferInformation_sellerOfRecord
-
-var OfferSetAssociatedEntity = &sOfferSetAssociatedEntity
-var OfferSetAssociatedEntity_product = &sOfferSetAssociatedEntity_product
-var OfferSetAssociatedEntity_offer = &sOfferSetAssociatedEntity_offer
-
-var _OfferSetAssociatedEntityList = &s_OfferSetAssociatedEntityList
-var _OfferSetAssociatedEntityList_member = &s_OfferSetAssociatedEntityList_member
-
-var _OfferSetId = &s_OfferSetId
-
-var OfferSetInformation = &sOfferSetInformation
-var OfferSetInformation_offerSetId = &sOfferSetInformation_offerSetId
-var OfferSetInformation_sellerOfRecord = &sOfferSetInformation_sellerOfRecord
-
-var OfferTerm = &sOfferTerm
-var OfferTerm_byolPricingTerm = &sOfferTerm_byolPricingTerm
-var OfferTerm_configurableUpfrontPricingTerm = &sOfferTerm_configurableUpfrontPricingTerm
-var OfferTerm_fixedUpfrontPricingTerm = &sOfferTerm_fixedUpfrontPricingTerm
-var OfferTerm_freeTrialPricingTerm = &sOfferTerm_freeTrialPricingTerm
-var OfferTerm_legalTerm = &sOfferTerm_legalTerm
-var OfferTerm_paymentScheduleTerm = &sOfferTerm_paymentScheduleTerm
-var OfferTerm_recurringPaymentTerm = &sOfferTerm_recurringPaymentTerm
-var OfferTerm_renewalTerm = &sOfferTerm_renewalTerm
-var OfferTerm_supportTerm = &sOfferTerm_supportTerm
-var OfferTerm_usageBasedPricingTerm = &sOfferTerm_usageBasedPricingTerm
-var OfferTerm_validityTerm = &sOfferTerm_validityTerm
-var OfferTerm_variablePaymentTerm = &sOfferTerm_variablePaymentTerm
-var OfferTerm_netPaymentTerm = &sOfferTerm_netPaymentTerm
-
-var _OfferTermsList = &s_OfferTermsList
-var _OfferTermsList_member = &s_OfferTermsList_member
-
-var PaymentScheduleEntry = &sPaymentScheduleEntry
-var PaymentScheduleEntry_chargeDateOffset = &sPaymentScheduleEntry_chargeDateOffset
-var PaymentScheduleEntry_chargePercentage = &sPaymentScheduleEntry_chargePercentage
-var PaymentScheduleEntry_dayOfMonth = &sPaymentScheduleEntry_dayOfMonth
-
-var _PaymentScheduleEntryList = &s_PaymentScheduleEntryList
-var _PaymentScheduleEntryList_member = &s_PaymentScheduleEntryList_member
-
-var PaymentScheduleTerm = &sPaymentScheduleTerm
-var PaymentScheduleTerm_id = &sPaymentScheduleTerm_id
-var PaymentScheduleTerm_type = &sPaymentScheduleTerm_type
-var PaymentScheduleTerm_currencyCode = &sPaymentScheduleTerm_currencyCode
-var PaymentScheduleTerm_schedule = &sPaymentScheduleTerm_schedule
-
-var PaymentScheduleTermTemplate = &sPaymentScheduleTermTemplate
-var PaymentScheduleTermTemplate_schedule = &sPaymentScheduleTermTemplate_schedule
-
-var PercentageRange = &sPercentageRange
-var PercentageRange_minimumValue = &sPercentageRange_minimumValue
-var PercentageRange_maximumValue = &sPercentageRange_maximumValue
-var PercentageRange_defaultValue = &sPercentageRange_defaultValue
-
-var PriceIncrease = &sPriceIncrease
-var PriceIncrease_fixedPercentage = &sPriceIncrease_fixedPercentage
-var PriceIncrease_percentageRange = &sPriceIncrease_percentageRange
-
-var PricingModel = &sPricingModel
-var PricingModel_pricingModelType = &sPricingModel_pricingModelType
-var PricingModel_displayName = &sPricingModel_displayName
-
-var _PricingModelList = &s_PricingModelList
-var _PricingModelList_member = &s_PricingModelList_member
-
-var PricingModelType = &sPricingModelType
-var PricingModelType_USAGE = &sPricingModelType_USAGE
-var PricingModelType_CONTRACT = &sPricingModelType_CONTRACT
-var PricingModelType_BYOL = &sPricingModelType_BYOL
-var PricingModelType_FREE = &sPricingModelType_FREE
-
-var PricingUnit = &sPricingUnit
-var PricingUnit_pricingUnitType = &sPricingUnit_pricingUnitType
-var PricingUnit_displayName = &sPricingUnit_displayName
-
-var _PricingUnitList = &s_PricingUnitList
-var _PricingUnitList_member = &s_PricingUnitList_member
-
-var PricingUnitType = &sPricingUnitType
-var PricingUnitType_USERS = &sPricingUnitType_USERS
-var PricingUnitType_HOSTS = &sPricingUnitType_HOSTS
-var PricingUnitType_BANDWIDTH = &sPricingUnitType_BANDWIDTH
-var PricingUnitType_DATA = &sPricingUnitType_DATA
-var PricingUnitType_TIERS = &sPricingUnitType_TIERS
-var PricingUnitType_REQUESTS = &sPricingUnitType_REQUESTS
-var PricingUnitType_UNITS = &sPricingUnitType_UNITS
-
-var _ProductId = &s_ProductId
-
-var ProductInformation = &sProductInformation
-var ProductInformation_productId = &sProductInformation_productId
-var ProductInformation_productName = &sProductInformation_productName
-var ProductInformation_manufacturer = &sProductInformation_manufacturer
-
-var ProfessionalServicesFulfillmentOption = &sProfessionalServicesFulfillmentOption
-var ProfessionalServicesFulfillmentOption_fulfillmentOptionId = &sProfessionalServicesFulfillmentOption_fulfillmentOptionId
-var ProfessionalServicesFulfillmentOption_fulfillmentOptionType = &sProfessionalServicesFulfillmentOption_fulfillmentOptionType
-var ProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName = &sProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName
-
-var PromotionalEmbeddedImage = &sPromotionalEmbeddedImage
-var PromotionalEmbeddedImage_title = &sPromotionalEmbeddedImage_title
-var PromotionalEmbeddedImage_url = &sPromotionalEmbeddedImage_url
-var PromotionalEmbeddedImage_description = &sPromotionalEmbeddedImage_description
-
-var PromotionalEmbeddedVideo = &sPromotionalEmbeddedVideo
-var PromotionalEmbeddedVideo_title = &sPromotionalEmbeddedVideo_title
-var PromotionalEmbeddedVideo_url = &sPromotionalEmbeddedVideo_url
-var PromotionalEmbeddedVideo_preview = &sPromotionalEmbeddedVideo_preview
-var PromotionalEmbeddedVideo_thumbnail = &sPromotionalEmbeddedVideo_thumbnail
-var PromotionalEmbeddedVideo_description = &sPromotionalEmbeddedVideo_description
-
-var PromotionalMedia = &sPromotionalMedia
-var PromotionalMedia_embeddedImage = &sPromotionalMedia_embeddedImage
-var PromotionalMedia_embeddedVideo = &sPromotionalMedia_embeddedVideo
-
-var _PromotionalMediaList = &s_PromotionalMediaList
-var _PromotionalMediaList_member = &s_PromotionalMediaList_member
-
-var PurchaseIndicator = &sPurchaseIndicator
-var PurchaseIndicator_indicatorType = &sPurchaseIndicator_indicatorType
-
-var _PurchaseIndicatorList = &s_PurchaseIndicatorList
-var _PurchaseIndicatorList_member = &s_PurchaseIndicatorList_member
-
-var PurchaseIndicatorType = &sPurchaseIndicatorType
-var PurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION = &sPurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION
-var PurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION = &sPurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION
-
-var PurchaseOptionAssociatedEntity = &sPurchaseOptionAssociatedEntity
-var PurchaseOptionAssociatedEntity_product = &sPurchaseOptionAssociatedEntity_product
-var PurchaseOptionAssociatedEntity_offer = &sPurchaseOptionAssociatedEntity_offer
-var PurchaseOptionAssociatedEntity_offerSet = &sPurchaseOptionAssociatedEntity_offerSet
-
-var _PurchaseOptionAssociatedEntityList = &s_PurchaseOptionAssociatedEntityList
-var _PurchaseOptionAssociatedEntityList_member = &s_PurchaseOptionAssociatedEntityList_member
-
-var PurchaseOptionBadge = &sPurchaseOptionBadge
-var PurchaseOptionBadge_displayName = &sPurchaseOptionBadge_displayName
-var PurchaseOptionBadge_badgeType = &sPurchaseOptionBadge_badgeType
-
-var _PurchaseOptionBadgeList = &s_PurchaseOptionBadgeList
-var _PurchaseOptionBadgeList_member = &s_PurchaseOptionBadgeList_member
-
-var PurchaseOptionBadgeType = &sPurchaseOptionBadgeType
-var PurchaseOptionBadgeType_PRIVATE_PRICING = &sPurchaseOptionBadgeType_PRIVATE_PRICING
-var PurchaseOptionBadgeType_FUTURE_DATED = &sPurchaseOptionBadgeType_FUTURE_DATED
-var PurchaseOptionBadgeType_REPLACEMENT_OFFER = &sPurchaseOptionBadgeType_REPLACEMENT_OFFER
-var PurchaseOptionBadgeType_AUTO_RENEW = &sPurchaseOptionBadgeType_AUTO_RENEW
-
-var PurchaseOptionFilter = &sPurchaseOptionFilter
-var PurchaseOptionFilter_filterType = &sPurchaseOptionFilter_filterType
-var PurchaseOptionFilter_filterValues = &sPurchaseOptionFilter_filterValues
-
-var _PurchaseOptionFilterList = &s_PurchaseOptionFilterList
-var _PurchaseOptionFilterList_member = &s_PurchaseOptionFilterList_member
-
-var PurchaseOptionFilterType = &sPurchaseOptionFilterType
-var PurchaseOptionFilterType_PRODUCT_ID = &sPurchaseOptionFilterType_PRODUCT_ID
-var PurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID = &sPurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID
-var PurchaseOptionFilterType_PURCHASE_OPTION_TYPE = &sPurchaseOptionFilterType_PURCHASE_OPTION_TYPE
-var PurchaseOptionFilterType_VISIBILITY_SCOPE = &sPurchaseOptionFilterType_VISIBILITY_SCOPE
-var PurchaseOptionFilterType_AVAILABILITY_STATUS = &sPurchaseOptionFilterType_AVAILABILITY_STATUS
-
-var _PurchaseOptionFilterValue = &s_PurchaseOptionFilterValue
-
-var _PurchaseOptionFilterValueList = &s_PurchaseOptionFilterValueList
-var _PurchaseOptionFilterValueList_member = &s_PurchaseOptionFilterValueList_member
-
-var PurchaseOptionSummary = &sPurchaseOptionSummary
-var PurchaseOptionSummary_purchaseOptionId = &sPurchaseOptionSummary_purchaseOptionId
-var PurchaseOptionSummary_catalog = &sPurchaseOptionSummary_catalog
-var PurchaseOptionSummary_purchaseOptionType = &sPurchaseOptionSummary_purchaseOptionType
-var PurchaseOptionSummary_purchaseOptionName = &sPurchaseOptionSummary_purchaseOptionName
-var PurchaseOptionSummary_availableFromTime = &sPurchaseOptionSummary_availableFromTime
-var PurchaseOptionSummary_expirationTime = &sPurchaseOptionSummary_expirationTime
-var PurchaseOptionSummary_sellerOfRecord = &sPurchaseOptionSummary_sellerOfRecord
-var PurchaseOptionSummary_badges = &sPurchaseOptionSummary_badges
-var PurchaseOptionSummary_associatedEntities = &sPurchaseOptionSummary_associatedEntities
-
-var _PurchaseOptionSummaryList = &s_PurchaseOptionSummaryList
-var _PurchaseOptionSummaryList_member = &s_PurchaseOptionSummaryList_member
-
-var PurchaseOptionType = &sPurchaseOptionType
-var PurchaseOptionType_OFFER = &sPurchaseOptionType_OFFER
-var PurchaseOptionType_OFFERSET = &sPurchaseOptionType_OFFERSET
-
-var RateCardConstraintType = &sRateCardConstraintType
-var RateCardConstraintType_ALLOWED = &sRateCardConstraintType_ALLOWED
-var RateCardConstraintType_DISALLOWED = &sRateCardConstraintType_DISALLOWED
-
-var RateCardItem = &sRateCardItem
-var RateCardItem_dimensionKey = &sRateCardItem_dimensionKey
-var RateCardItem_displayName = &sRateCardItem_displayName
-var RateCardItem_description = &sRateCardItem_description
-var RateCardItem_dimensionLabels = &sRateCardItem_dimensionLabels
-var RateCardItem_unit = &sRateCardItem_unit
-var RateCardItem_price = &sRateCardItem_price
-var RateCardItem_regionalPrices = &sRateCardItem_regionalPrices
-
-var _RateCardList = &s_RateCardList
-var _RateCardList_member = &s_RateCardList_member
-
-var RecurringPaymentTerm = &sRecurringPaymentTerm
-var RecurringPaymentTerm_id = &sRecurringPaymentTerm_id
-var RecurringPaymentTerm_type = &sRecurringPaymentTerm_type
-var RecurringPaymentTerm_currencyCode = &sRecurringPaymentTerm_currencyCode
-var RecurringPaymentTerm_billingPeriod = &sRecurringPaymentTerm_billingPeriod
-var RecurringPaymentTerm_price = &sRecurringPaymentTerm_price
-
-var RegionalPrice = &sRegionalPrice
-var RegionalPrice_region = &sRegionalPrice_region
-var RegionalPrice_displayName = &sRegionalPrice_displayName
-var RegionalPrice_price = &sRegionalPrice_price
-
-var _RegionalPriceList = &s_RegionalPriceList
-var _RegionalPriceList_member = &s_RegionalPriceList_member
-
-var RenewalTerm = &sRenewalTerm
-var RenewalTerm_id = &sRenewalTerm_id
-var RenewalTerm_type = &sRenewalTerm_type
-var RenewalTerm_maxRenewals = &sRenewalTerm_maxRenewals
-var RenewalTerm_lockoutPeriod = &sRenewalTerm_lockoutPeriod
-var RenewalTerm_adjustmentDeadline = &sRenewalTerm_adjustmentDeadline
-var RenewalTerm_priceIncrease = &sRenewalTerm_priceIncrease
-var RenewalTerm_termTemplates = &sRenewalTerm_termTemplates
-
-var Resource = &sResource
-var Resource_resourceType = &sResource_resourceType
-var Resource_contentType = &sResource_contentType
-var Resource_value = &sResource_value
-var Resource_displayName = &sResource_displayName
-
-var ResourceContentType = &sResourceContentType
-var ResourceContentType_EMAIL = &sResourceContentType_EMAIL
-var ResourceContentType_PHONE_NUMBER = &sResourceContentType_PHONE_NUMBER
-var ResourceContentType_LINK = &sResourceContentType_LINK
-var ResourceContentType_OTHER = &sResourceContentType_OTHER
-
-var _ResourceList = &s_ResourceList
-var _ResourceList_member = &s_ResourceList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ResourceType = &sResourceType
-var ResourceType_MANUFACTURER_SUPPORT = &sResourceType_MANUFACTURER_SUPPORT
-var ResourceType_MANUFACTURER_INSTRUCTIONS = &sResourceType_MANUFACTURER_INSTRUCTIONS
-
-var ReviewSourceId = &sReviewSourceId
-var ReviewSourceId_AWS_MARKETPLACE = &sReviewSourceId_AWS_MARKETPLACE
-var ReviewSourceId_G2 = &sReviewSourceId_G2
-var ReviewSourceId_PEERSPOT = &sReviewSourceId_PEERSPOT
-
-var ReviewSourceSummary = &sReviewSourceSummary
-var ReviewSourceSummary_sourceName = &sReviewSourceSummary_sourceName
-var ReviewSourceSummary_sourceId = &sReviewSourceSummary_sourceId
-var ReviewSourceSummary_sourceUrl = &sReviewSourceSummary_sourceUrl
-var ReviewSourceSummary_averageRating = &sReviewSourceSummary_averageRating
-var ReviewSourceSummary_totalReviews = &sReviewSourceSummary_totalReviews
-
-var _ReviewSourceSummaryList = &s_ReviewSourceSummaryList
-var _ReviewSourceSummaryList_member = &s_ReviewSourceSummaryList_member
-
-var ReviewSummary = &sReviewSummary
-var ReviewSummary_reviewSourceSummaries = &sReviewSummary_reviewSourceSummaries
-
-var SaasCloudFormationDeploymentTemplate = &sSaasCloudFormationDeploymentTemplate
-var SaasCloudFormationDeploymentTemplate_templateName = &sSaasCloudFormationDeploymentTemplate_templateName
-var SaasCloudFormationDeploymentTemplate_description = &sSaasCloudFormationDeploymentTemplate_description
-var SaasCloudFormationDeploymentTemplate_defaultStackName = &sSaasCloudFormationDeploymentTemplate_defaultStackName
-var SaasCloudFormationDeploymentTemplate_templateUrl = &sSaasCloudFormationDeploymentTemplate_templateUrl
-var SaasCloudFormationDeploymentTemplate_iamPolicy = &sSaasCloudFormationDeploymentTemplate_iamPolicy
-
-var SaasDeploymentTemplate = &sSaasDeploymentTemplate
-var SaasDeploymentTemplate_cloudFormationDeploymentTemplate = &sSaasDeploymentTemplate_cloudFormationDeploymentTemplate
-
-var _SaasDeploymentTemplateList = &s_SaasDeploymentTemplateList
-var _SaasDeploymentTemplateList_member = &s_SaasDeploymentTemplateList_member
-
-var SaasFulfillmentOption = &sSaasFulfillmentOption
-var SaasFulfillmentOption_fulfillmentOptionId = &sSaasFulfillmentOption_fulfillmentOptionId
-var SaasFulfillmentOption_fulfillmentOptionType = &sSaasFulfillmentOption_fulfillmentOptionType
-var SaasFulfillmentOption_fulfillmentOptionDisplayName = &sSaasFulfillmentOption_fulfillmentOptionDisplayName
-var SaasFulfillmentOption_fulfillmentUrl = &sSaasFulfillmentOption_fulfillmentUrl
-var SaasFulfillmentOption_usageInstructions = &sSaasFulfillmentOption_usageInstructions
-var SaasFulfillmentOption_availableFromTime = &sSaasFulfillmentOption_availableFromTime
-var SaasFulfillmentOption_launchUrl = &sSaasFulfillmentOption_launchUrl
-var SaasFulfillmentOption_quickLaunch = &sSaasFulfillmentOption_quickLaunch
-var SaasFulfillmentOption_deploymentTemplates = &sSaasFulfillmentOption_deploymentTemplates
-
-var SaasQuickLaunchStatus = &sSaasQuickLaunchStatus
-var SaasQuickLaunchStatus_ENABLED = &sSaasQuickLaunchStatus_ENABLED
-var SaasQuickLaunchStatus_DISABLED = &sSaasQuickLaunchStatus_DISABLED
-
-var SageMakerAlgorithmFulfillmentOption = &sSageMakerAlgorithmFulfillmentOption
-var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionId = &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionId
-var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionType = &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionType
-var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName = &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName
-var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion = &sSageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion
-var SageMakerAlgorithmFulfillmentOption_releaseNotes = &sSageMakerAlgorithmFulfillmentOption_releaseNotes
-var SageMakerAlgorithmFulfillmentOption_usageInstructions = &sSageMakerAlgorithmFulfillmentOption_usageInstructions
-var SageMakerAlgorithmFulfillmentOption_recommendation = &sSageMakerAlgorithmFulfillmentOption_recommendation
-
-var SageMakerAlgorithmRecommendation = &sSageMakerAlgorithmRecommendation
-var SageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType = &sSageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType
-var SageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType = &sSageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType
-var SageMakerAlgorithmRecommendation_recommendedTrainingInstanceType = &sSageMakerAlgorithmRecommendation_recommendedTrainingInstanceType
-
-var _SageMakerModelContentTypeList = &s_SageMakerModelContentTypeList
-var _SageMakerModelContentTypeList_member = &s_SageMakerModelContentTypeList_member
-
-var SageMakerModelFulfillmentOption = &sSageMakerModelFulfillmentOption
-var SageMakerModelFulfillmentOption_fulfillmentOptionId = &sSageMakerModelFulfillmentOption_fulfillmentOptionId
-var SageMakerModelFulfillmentOption_fulfillmentOptionType = &sSageMakerModelFulfillmentOption_fulfillmentOptionType
-var SageMakerModelFulfillmentOption_fulfillmentOptionDisplayName = &sSageMakerModelFulfillmentOption_fulfillmentOptionDisplayName
-var SageMakerModelFulfillmentOption_fulfillmentOptionVersion = &sSageMakerModelFulfillmentOption_fulfillmentOptionVersion
-var SageMakerModelFulfillmentOption_releaseNotes = &sSageMakerModelFulfillmentOption_releaseNotes
-var SageMakerModelFulfillmentOption_usageInstructions = &sSageMakerModelFulfillmentOption_usageInstructions
-var SageMakerModelFulfillmentOption_recommendation = &sSageMakerModelFulfillmentOption_recommendation
-var SageMakerModelFulfillmentOption_supportedContentTypes = &sSageMakerModelFulfillmentOption_supportedContentTypes
-var SageMakerModelFulfillmentOption_supportedResponseMimeTypes = &sSageMakerModelFulfillmentOption_supportedResponseMimeTypes
-
-var SageMakerModelRecommendation = &sSageMakerModelRecommendation
-var SageMakerModelRecommendation_recommendedBatchTransformInstanceType = &sSageMakerModelRecommendation_recommendedBatchTransformInstanceType
-var SageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType = &sSageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType
-
-var _SageMakerModelResponseMimeTypeList = &s_SageMakerModelResponseMimeTypeList
-var _SageMakerModelResponseMimeTypeList_member = &s_SageMakerModelResponseMimeTypeList_member
-
-var ScheduleItem = &sScheduleItem
-var ScheduleItem_chargeDate = &sScheduleItem_chargeDate
-var ScheduleItem_chargeAmount = &sScheduleItem_chargeAmount
-
-var _ScheduleList = &s_ScheduleList
-var _ScheduleList_member = &s_ScheduleList_member
-
-var SearchFacetType = &sSearchFacetType
-var SearchFacetType_AVERAGE_CUSTOMER_RATING = &sSearchFacetType_AVERAGE_CUSTOMER_RATING
-var SearchFacetType_CATEGORY = &sSearchFacetType_CATEGORY
-var SearchFacetType_PUBLISHER = &sSearchFacetType_PUBLISHER
-var SearchFacetType_FULFILLMENT_OPTION_TYPE = &sSearchFacetType_FULFILLMENT_OPTION_TYPE
-var SearchFacetType_PRICING_MODEL = &sSearchFacetType_PRICING_MODEL
-var SearchFacetType_PRICING_UNIT = &sSearchFacetType_PRICING_UNIT
-var SearchFacetType_DEPLOYED_ON_AWS = &sSearchFacetType_DEPLOYED_ON_AWS
-var SearchFacetType_NUMBER_OF_PRODUCTS = &sSearchFacetType_NUMBER_OF_PRODUCTS
-var SearchFacetType_CERTIFICATES = &sSearchFacetType_CERTIFICATES
-var SearchFacetType_SPECIALIZATION = &sSearchFacetType_SPECIALIZATION
-var SearchFacetType_SPECIALIZATION_CATEGORY = &sSearchFacetType_SPECIALIZATION_CATEGORY
-var SearchFacetType_SELLER_ENGAGEMENT = &sSearchFacetType_SELLER_ENGAGEMENT
-var SearchFacetType_TRUST_CENTER = &sSearchFacetType_TRUST_CENTER
-
-var SearchFilter = &sSearchFilter
-var SearchFilter_filterType = &sSearchFilter_filterType
-var SearchFilter_filterValues = &sSearchFilter_filterValues
-
-var _SearchFilterList = &s_SearchFilterList
-var _SearchFilterList_member = &s_SearchFilterList_member
-
-var SearchFilterType = &sSearchFilterType
-var SearchFilterType_MIN_AVERAGE_CUSTOMER_RATING = &sSearchFilterType_MIN_AVERAGE_CUSTOMER_RATING
-var SearchFilterType_MAX_AVERAGE_CUSTOMER_RATING = &sSearchFilterType_MAX_AVERAGE_CUSTOMER_RATING
-var SearchFilterType_CATEGORY = &sSearchFilterType_CATEGORY
-var SearchFilterType_PUBLISHER = &sSearchFilterType_PUBLISHER
-var SearchFilterType_FULFILLMENT_OPTION_TYPE = &sSearchFilterType_FULFILLMENT_OPTION_TYPE
-var SearchFilterType_PRICING_MODEL = &sSearchFilterType_PRICING_MODEL
-var SearchFilterType_PRICING_UNIT = &sSearchFilterType_PRICING_UNIT
-var SearchFilterType_DEPLOYED_ON_AWS = &sSearchFilterType_DEPLOYED_ON_AWS
-var SearchFilterType_NUMBER_OF_PRODUCTS = &sSearchFilterType_NUMBER_OF_PRODUCTS
-var SearchFilterType_CERTIFICATES = &sSearchFilterType_CERTIFICATES
-var SearchFilterType_PRODUCT_ID = &sSearchFilterType_PRODUCT_ID
-var SearchFilterType_SPECIALIZATION = &sSearchFilterType_SPECIALIZATION
-var SearchFilterType_SPECIALIZATION_CATEGORY = &sSearchFilterType_SPECIALIZATION_CATEGORY
-var SearchFilterType_SELLER_ENGAGEMENT = &sSearchFilterType_SELLER_ENGAGEMENT
-var SearchFilterType_TRUST_CENTER = &sSearchFilterType_TRUST_CENTER
-
-var _SearchFilterValue = &s_SearchFilterValue
-
-var _SearchFilterValueList = &s_SearchFilterValueList
-var _SearchFilterValueList_member = &s_SearchFilterValueList_member
-
-var SearchListingsSortBy = &sSearchListingsSortBy
-var SearchListingsSortBy_RELEVANCE = &sSearchListingsSortBy_RELEVANCE
-var SearchListingsSortBy_AVERAGE_CUSTOMER_RATING = &sSearchListingsSortBy_AVERAGE_CUSTOMER_RATING
-
-var SearchListingsSortOrder = &sSearchListingsSortOrder
-var SearchListingsSortOrder_DESCENDING = &sSearchListingsSortOrder_DESCENDING
-var SearchListingsSortOrder_ASCENDING = &sSearchListingsSortOrder_ASCENDING
-
-var _SearchText = &s_SearchText
-
-var Selector = &sSelector
-var Selector_type = &sSelector_type
-var Selector_value = &sSelector_value
-
-var SelectorType = &sSelectorType
-var SelectorType_DURATION = &sSelectorType_DURATION
-
-var SellerEngagement = &sSellerEngagement
-var SellerEngagement_engagementType = &sSellerEngagement_engagementType
-var SellerEngagement_contentType = &sSellerEngagement_contentType
-var SellerEngagement_value = &sSellerEngagement_value
-
-var SellerEngagementContentType = &sSellerEngagementContentType
-var SellerEngagementContentType_LINK = &sSellerEngagementContentType_LINK
-
-var _SellerEngagementList = &s_SellerEngagementList
-var _SellerEngagementList_member = &s_SellerEngagementList_member
-
-var SellerEngagementType = &sSellerEngagementType
-var SellerEngagementType_REQUEST_FOR_PRIVATE_OFFER = &sSellerEngagementType_REQUEST_FOR_PRIVATE_OFFER
-var SellerEngagementType_REQUEST_FOR_DEMO = &sSellerEngagementType_REQUEST_FOR_DEMO
-var SellerEngagementType_EXPRESS_PRIVATE_OFFER = &sSellerEngagementType_EXPRESS_PRIVATE_OFFER
-var SellerEngagementType_BUY_NOW = &sSellerEngagementType_BUY_NOW
-var SellerEngagementType_TRY_FOR_FREE = &sSellerEngagementType_TRY_FOR_FREE
-
-var SellerInformation = &sSellerInformation
-var SellerInformation_sellerProfileId = &sSellerInformation_sellerProfileId
-var SellerInformation_displayName = &sSellerInformation_displayName
-
-var _SellerProfileId = &s_SellerProfileId
-
-var Specialization = &sSpecialization
-var Specialization_specializationId = &sSpecialization_specializationId
-var Specialization_specializationName = &sSpecialization_specializationName
-var Specialization_description = &sSpecialization_description
-var Specialization_specializationTypes = &sSpecialization_specializationTypes
-var Specialization_caseStudyIds = &sSpecialization_caseStudyIds
-
-var SpecializationCategory = &sSpecializationCategory
-var SpecializationCategory_specializationCategoryId = &sSpecializationCategory_specializationCategoryId
-var SpecializationCategory_specializationCategoryName = &sSpecializationCategory_specializationCategoryName
-var SpecializationCategory_parentSpecializationId = &sSpecializationCategory_parentSpecializationId
-
-var SpecializationDetail = &sSpecializationDetail
-var SpecializationDetail_specialization = &sSpecializationDetail_specialization
-var SpecializationDetail_specializationCategory = &sSpecializationDetail_specializationCategory
-
-var _SpecializationId = &s_SpecializationId
-
-var SpecializationType = &sSpecializationType
-var SpecializationType_USE_CASE = &sSpecializationType_USE_CASE
-var SpecializationType_INDUSTRY = &sSpecializationType_INDUSTRY
-var SpecializationType_SERVICES = &sSpecializationType_SERVICES
-
-var SpecializationTypeDetail = &sSpecializationTypeDetail
-var SpecializationTypeDetail_specializationType = &sSpecializationTypeDetail_specializationType
-var SpecializationTypeDetail_displayName = &sSpecializationTypeDetail_displayName
-
-var _SpecializationTypeList = &s_SpecializationTypeList
-var _SpecializationTypeList_member = &s_SpecializationTypeList_member
-
-var SupportTerm = &sSupportTerm
-var SupportTerm_id = &sSupportTerm_id
-var SupportTerm_type = &sSupportTerm_type
-var SupportTerm_refundPolicy = &sSupportTerm_refundPolicy
-
-var _TermId = &s_TermId
-
-var TermTemplate = &sTermTemplate
-var TermTemplate_paymentScheduleTermTemplate = &sTermTemplate_paymentScheduleTermTemplate
-
-var _TermTemplateList = &s_TermTemplateList
-var _TermTemplateList_member = &s_TermTemplateList_member
-
-var TermType = &sTermType
-var TermType_BYOL_PRICING_TERM = &sTermType_BYOL_PRICING_TERM
-var TermType_CONFIGURABLE_UPFRONT_PRICING_TERM = &sTermType_CONFIGURABLE_UPFRONT_PRICING_TERM
-var TermType_FIXED_UPFRONT_PRICING_TERM = &sTermType_FIXED_UPFRONT_PRICING_TERM
-var TermType_USAGE_BASED_PRICING_TERM = &sTermType_USAGE_BASED_PRICING_TERM
-var TermType_FREE_TRIAL_PRICING_TERM = &sTermType_FREE_TRIAL_PRICING_TERM
-var TermType_LEGAL_TERM = &sTermType_LEGAL_TERM
-var TermType_PAYMENT_SCHEDULE_TERM = &sTermType_PAYMENT_SCHEDULE_TERM
-var TermType_RECURRING_PAYMENT_TERM = &sTermType_RECURRING_PAYMENT_TERM
-var TermType_RENEWAL_TERM = &sTermType_RENEWAL_TERM
-var TermType_SUPPORT_TERM = &sTermType_SUPPORT_TERM
-var TermType_VALIDITY_TERM = &sTermType_VALIDITY_TERM
-var TermType_VARIABLE_PAYMENT_TERM = &sTermType_VARIABLE_PAYMENT_TERM
-var TermType_NET_PAYMENT_TERM = &sTermType_NET_PAYMENT_TERM
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TrustCenterCertificationAttribute = &sTrustCenterCertificationAttribute
-var TrustCenterCertificationAttribute_certificationType = &sTrustCenterCertificationAttribute_certificationType
-var TrustCenterCertificationAttribute_displayName = &sTrustCenterCertificationAttribute_displayName
-var TrustCenterCertificationAttribute_logoUrl = &sTrustCenterCertificationAttribute_logoUrl
-
-var TrustCenterCertificationSummary = &sTrustCenterCertificationSummary
-var TrustCenterCertificationSummary_certificationType = &sTrustCenterCertificationSummary_certificationType
-var TrustCenterCertificationSummary_displayName = &sTrustCenterCertificationSummary_displayName
-var TrustCenterCertificationSummary_logoUrl = &sTrustCenterCertificationSummary_logoUrl
-
-var _TrustCenterCertificationSummaryList = &s_TrustCenterCertificationSummaryList
-var _TrustCenterCertificationSummaryList_member = &s_TrustCenterCertificationSummaryList_member
-
-var TrustCenterControl = &sTrustCenterControl
-var TrustCenterControl_name = &sTrustCenterControl_name
-var TrustCenterControl_description = &sTrustCenterControl_description
-var TrustCenterControl_domains = &sTrustCenterControl_domains
-
-var TrustCenterControlDomain = &sTrustCenterControlDomain
-var TrustCenterControlDomain_SECURITY = &sTrustCenterControlDomain_SECURITY
-var TrustCenterControlDomain_AI_GOVERNANCE = &sTrustCenterControlDomain_AI_GOVERNANCE
-var TrustCenterControlDomain_RESILIENCE = &sTrustCenterControlDomain_RESILIENCE
-
-var _TrustCenterControlDomainList = &s_TrustCenterControlDomainList
-var _TrustCenterControlDomainList_member = &s_TrustCenterControlDomainList_member
-
-var TrustCenterDocumentAccessType = &sTrustCenterDocumentAccessType
-var TrustCenterDocumentAccessType_DOWNLOAD = &sTrustCenterDocumentAccessType_DOWNLOAD
-var TrustCenterDocumentAccessType_VIEW = &sTrustCenterDocumentAccessType_VIEW
-var TrustCenterDocumentAccessType_REQUEST_ACCESS = &sTrustCenterDocumentAccessType_REQUEST_ACCESS
-
-var TrustCenterDocumentAttribute = &sTrustCenterDocumentAttribute
-var TrustCenterDocumentAttribute_contentType = &sTrustCenterDocumentAttribute_contentType
-var TrustCenterDocumentAttribute_value = &sTrustCenterDocumentAttribute_value
-var TrustCenterDocumentAttribute_displayName = &sTrustCenterDocumentAttribute_displayName
-var TrustCenterDocumentAttribute_subjectArea = &sTrustCenterDocumentAttribute_subjectArea
-var TrustCenterDocumentAttribute_accessType = &sTrustCenterDocumentAttribute_accessType
-
-var TrustCenterFaqAttribute = &sTrustCenterFaqAttribute
-var TrustCenterFaqAttribute_question = &sTrustCenterFaqAttribute_question
-var TrustCenterFaqAttribute_answer = &sTrustCenterFaqAttribute_answer
-var TrustCenterFaqAttribute_subjectArea = &sTrustCenterFaqAttribute_subjectArea
-
-var TrustCenterProvider = &sTrustCenterProvider
-var TrustCenterProvider_DRATA = &sTrustCenterProvider_DRATA
-var TrustCenterProvider_VANTA = &sTrustCenterProvider_VANTA
-var TrustCenterProvider_OTHER = &sTrustCenterProvider_OTHER
-
-var TrustCenterSource = &sTrustCenterSource
-var TrustCenterSource_contentType = &sTrustCenterSource_contentType
-var TrustCenterSource_value = &sTrustCenterSource_value
-var TrustCenterSource_displayName = &sTrustCenterSource_displayName
-var TrustCenterSource_provider = &sTrustCenterSource_provider
-
-var TrustCenterSourceSummary = &sTrustCenterSourceSummary
-var TrustCenterSourceSummary_contentType = &sTrustCenterSourceSummary_contentType
-var TrustCenterSourceSummary_value = &sTrustCenterSourceSummary_value
-var TrustCenterSourceSummary_displayName = &sTrustCenterSourceSummary_displayName
-var TrustCenterSourceSummary_provider = &sTrustCenterSourceSummary_provider
-
-var _TrustCenterSourceSummaryList = &s_TrustCenterSourceSummaryList
-var _TrustCenterSourceSummaryList_member = &s_TrustCenterSourceSummaryList_member
-
-var TrustCenterSummary = &sTrustCenterSummary
-var TrustCenterSummary_sourceSummaries = &sTrustCenterSummary_sourceSummaries
-var TrustCenterSummary_certificationSummaries = &sTrustCenterSummary_certificationSummaries
-var TrustCenterSummary_totalCertificationCount = &sTrustCenterSummary_totalCertificationCount
-
-var TrustCenterUpdateAttribute = &sTrustCenterUpdateAttribute
-var TrustCenterUpdateAttribute_title = &sTrustCenterUpdateAttribute_title
-var TrustCenterUpdateAttribute_description = &sTrustCenterUpdateAttribute_description
-var TrustCenterUpdateAttribute_publishedTime = &sTrustCenterUpdateAttribute_publishedTime
-
-var _TypeToFacetMap = &s_TypeToFacetMap
-var _TypeToFacetMap_key = &s_TypeToFacetMap_key
-var _TypeToFacetMap_value = &s_TypeToFacetMap_value
-
-var _URL = &s_URL
-
-var UsageBasedPricingTerm = &sUsageBasedPricingTerm
-var UsageBasedPricingTerm_id = &sUsageBasedPricingTerm_id
-var UsageBasedPricingTerm_type = &sUsageBasedPricingTerm_type
-var UsageBasedPricingTerm_currencyCode = &sUsageBasedPricingTerm_currencyCode
-var UsageBasedPricingTerm_rateCards = &sUsageBasedPricingTerm_rateCards
-
-var UsageBasedRateCardItem = &sUsageBasedRateCardItem
-var UsageBasedRateCardItem_rateCard = &sUsageBasedRateCardItem_rateCard
-
-var _UsageBasedRateCardList = &s_UsageBasedRateCardList
-var _UsageBasedRateCardList_member = &s_UsageBasedRateCardList_member
-
-var UseCase = &sUseCase
-var UseCase_description = &sUseCase_description
-var UseCase_displayName = &sUseCase_displayName
-var UseCase_value = &sUseCase_value
-
-var UseCaseEntry = &sUseCaseEntry
-var UseCaseEntry_useCase = &sUseCaseEntry_useCase
-
-var UseCaseInformation = &sUseCaseInformation
-var UseCaseInformation_displayName = &sUseCaseInformation_displayName
-var UseCaseInformation_value = &sUseCaseInformation_value
-
-var _UseCaseList = &s_UseCaseList
-var _UseCaseList_member = &s_UseCaseList_member
-
-var UseCaseSummary = &sUseCaseSummary
-var UseCaseSummary_useCases = &sUseCaseSummary_useCases
-
-var UseCaseSummaryEntry = &sUseCaseSummaryEntry
-var UseCaseSummaryEntry_useCase = &sUseCaseSummaryEntry_useCase
-
-var _UseCaseSummaryList = &s_UseCaseSummaryList
-var _UseCaseSummaryList_member = &s_UseCaseSummaryList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_INVALID_PAGINATION_TOKEN = &sValidationExceptionReason_INVALID_PAGINATION_TOKEN
-var ValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS = &sValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS
-var ValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED = &sValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED
-
-var ValidityTerm = &sValidityTerm
-var ValidityTerm_id = &sValidityTerm_id
-var ValidityTerm_type = &sValidityTerm_type
-var ValidityTerm_agreementDuration = &sValidityTerm_agreementDuration
-var ValidityTerm_agreementEndDate = &sValidityTerm_agreementEndDate
-var ValidityTerm_agreementStartDate = &sValidityTerm_agreementStartDate
-
-var VariablePaymentTerm = &sVariablePaymentTerm
-var VariablePaymentTerm_id = &sVariablePaymentTerm_id
-var VariablePaymentTerm_type = &sVariablePaymentTerm_type
-var VariablePaymentTerm_currencyCode = &sVariablePaymentTerm_currencyCode
-var VariablePaymentTerm_maxTotalChargeAmount = &sVariablePaymentTerm_maxTotalChargeAmount
-
-var GetListingInput = &sGetListingInput
-var GetListingInput_locale = &sGetListingInput_locale
-var GetListingInput_listingId = &sGetListingInput_listingId
-
-var GetListingOutput = &sGetListingOutput
-var GetListingOutput_locale = &sGetListingOutput_locale
-var GetListingOutput_associatedEntities = &sGetListingOutput_associatedEntities
-var GetListingOutput_badges = &sGetListingOutput_badges
-var GetListingOutput_catalog = &sGetListingOutput_catalog
-var GetListingOutput_categories = &sGetListingOutput_categories
-var GetListingOutput_fulfillmentOptionSummaries = &sGetListingOutput_fulfillmentOptionSummaries
-var GetListingOutput_highlights = &sGetListingOutput_highlights
-var GetListingOutput_integrationGuide = &sGetListingOutput_integrationGuide
-var GetListingOutput_listingId = &sGetListingOutput_listingId
-var GetListingOutput_listingName = &sGetListingOutput_listingName
-var GetListingOutput_logoThumbnailUrl = &sGetListingOutput_logoThumbnailUrl
-var GetListingOutput_longDescription = &sGetListingOutput_longDescription
-var GetListingOutput_pricingModels = &sGetListingOutput_pricingModels
-var GetListingOutput_pricingUnits = &sGetListingOutput_pricingUnits
-var GetListingOutput_promotionalMedia = &sGetListingOutput_promotionalMedia
-var GetListingOutput_publisher = &sGetListingOutput_publisher
-var GetListingOutput_resources = &sGetListingOutput_resources
-var GetListingOutput_reviewSummary = &sGetListingOutput_reviewSummary
-var GetListingOutput_sellerEngagements = &sGetListingOutput_sellerEngagements
-var GetListingOutput_shortDescription = &sGetListingOutput_shortDescription
-var GetListingOutput_useCases = &sGetListingOutput_useCases
-var GetListingOutput_purchaseIndicators = &sGetListingOutput_purchaseIndicators
-
-var GetOfferInput = &sGetOfferInput
-var GetOfferInput_locale = &sGetOfferInput_locale
-var GetOfferInput_offerId = &sGetOfferInput_offerId
-
-var GetOfferOutput = &sGetOfferOutput
-var GetOfferOutput_locale = &sGetOfferOutput_locale
-var GetOfferOutput_offerId = &sGetOfferOutput_offerId
-var GetOfferOutput_catalog = &sGetOfferOutput_catalog
-var GetOfferOutput_offerName = &sGetOfferOutput_offerName
-var GetOfferOutput_expirationTime = &sGetOfferOutput_expirationTime
-var GetOfferOutput_availableFromTime = &sGetOfferOutput_availableFromTime
-var GetOfferOutput_sellerOfRecord = &sGetOfferOutput_sellerOfRecord
-var GetOfferOutput_associatedEntities = &sGetOfferOutput_associatedEntities
-var GetOfferOutput_agreementProposalId = &sGetOfferOutput_agreementProposalId
-var GetOfferOutput_replacementAgreementId = &sGetOfferOutput_replacementAgreementId
-var GetOfferOutput_pricingModel = &sGetOfferOutput_pricingModel
-var GetOfferOutput_badges = &sGetOfferOutput_badges
-
-var GetOfferSetInput = &sGetOfferSetInput
-var GetOfferSetInput_locale = &sGetOfferSetInput_locale
-var GetOfferSetInput_offerSetId = &sGetOfferSetInput_offerSetId
-
-var GetOfferSetOutput = &sGetOfferSetOutput
-var GetOfferSetOutput_locale = &sGetOfferSetOutput_locale
-var GetOfferSetOutput_offerSetId = &sGetOfferSetOutput_offerSetId
-var GetOfferSetOutput_catalog = &sGetOfferSetOutput_catalog
-var GetOfferSetOutput_offerSetName = &sGetOfferSetOutput_offerSetName
-var GetOfferSetOutput_availableFromTime = &sGetOfferSetOutput_availableFromTime
-var GetOfferSetOutput_expirationTime = &sGetOfferSetOutput_expirationTime
-var GetOfferSetOutput_buyerNotes = &sGetOfferSetOutput_buyerNotes
-var GetOfferSetOutput_sellerOfRecord = &sGetOfferSetOutput_sellerOfRecord
-var GetOfferSetOutput_badges = &sGetOfferSetOutput_badges
-var GetOfferSetOutput_associatedEntities = &sGetOfferSetOutput_associatedEntities
-
-var GetOfferTermsInput = &sGetOfferTermsInput
-var GetOfferTermsInput_locale = &sGetOfferTermsInput_locale
-var GetOfferTermsInput_offerId = &sGetOfferTermsInput_offerId
-var GetOfferTermsInput_maxResults = &sGetOfferTermsInput_maxResults
-var GetOfferTermsInput_nextToken = &sGetOfferTermsInput_nextToken
-
-var GetOfferTermsOutput = &sGetOfferTermsOutput
-var GetOfferTermsOutput_locale = &sGetOfferTermsOutput_locale
-var GetOfferTermsOutput_offerTerms = &sGetOfferTermsOutput_offerTerms
-var GetOfferTermsOutput_nextToken = &sGetOfferTermsOutput_nextToken
-
-var GetProductInput = &sGetProductInput
-var GetProductInput_locale = &sGetProductInput_locale
-var GetProductInput_productId = &sGetProductInput_productId
-
-var GetProductOutput = &sGetProductOutput
-var GetProductOutput_locale = &sGetProductOutput_locale
-var GetProductOutput_productId = &sGetProductOutput_productId
-var GetProductOutput_catalog = &sGetProductOutput_catalog
-var GetProductOutput_productName = &sGetProductOutput_productName
-var GetProductOutput_manufacturer = &sGetProductOutput_manufacturer
-var GetProductOutput_deployedOnAws = &sGetProductOutput_deployedOnAws
-var GetProductOutput_shortDescription = &sGetProductOutput_shortDescription
-var GetProductOutput_longDescription = &sGetProductOutput_longDescription
-var GetProductOutput_logoThumbnailUrl = &sGetProductOutput_logoThumbnailUrl
-var GetProductOutput_fulfillmentOptionSummaries = &sGetProductOutput_fulfillmentOptionSummaries
-var GetProductOutput_categories = &sGetProductOutput_categories
-var GetProductOutput_highlights = &sGetProductOutput_highlights
-var GetProductOutput_promotionalMedia = &sGetProductOutput_promotionalMedia
-var GetProductOutput_resources = &sGetProductOutput_resources
-var GetProductOutput_sellerEngagements = &sGetProductOutput_sellerEngagements
-var GetProductOutput_listingId = &sGetProductOutput_listingId
-var GetProductOutput_purchaseIndicators = &sGetProductOutput_purchaseIndicators
-
-var ListFulfillmentOptionsInput = &sListFulfillmentOptionsInput
-var ListFulfillmentOptionsInput_locale = &sListFulfillmentOptionsInput_locale
-var ListFulfillmentOptionsInput_productId = &sListFulfillmentOptionsInput_productId
-var ListFulfillmentOptionsInput_maxResults = &sListFulfillmentOptionsInput_maxResults
-var ListFulfillmentOptionsInput_nextToken = &sListFulfillmentOptionsInput_nextToken
-
-var ListFulfillmentOptionsOutput = &sListFulfillmentOptionsOutput
-var ListFulfillmentOptionsOutput_locale = &sListFulfillmentOptionsOutput_locale
-var ListFulfillmentOptionsOutput_fulfillmentOptions = &sListFulfillmentOptionsOutput_fulfillmentOptions
-var ListFulfillmentOptionsOutput_nextToken = &sListFulfillmentOptionsOutput_nextToken
-
-var ListListingAttributesInput = &sListListingAttributesInput
-var ListListingAttributesInput_locale = &sListListingAttributesInput_locale
-var ListListingAttributesInput_listingId = &sListListingAttributesInput_listingId
-var ListListingAttributesInput_attributeTypes = &sListListingAttributesInput_attributeTypes
-var ListListingAttributesInput_maxResults = &sListListingAttributesInput_maxResults
-var ListListingAttributesInput_nextToken = &sListListingAttributesInput_nextToken
-
-var ListListingAttributesOutput = &sListListingAttributesOutput
-var ListListingAttributesOutput_locale = &sListListingAttributesOutput_locale
-var ListListingAttributesOutput_listingAttributes = &sListListingAttributesOutput_listingAttributes
-var ListListingAttributesOutput_nextToken = &sListListingAttributesOutput_nextToken
-
-var ListPurchaseOptionsInput = &sListPurchaseOptionsInput
-var ListPurchaseOptionsInput_locale = &sListPurchaseOptionsInput_locale
-var ListPurchaseOptionsInput_filters = &sListPurchaseOptionsInput_filters
-var ListPurchaseOptionsInput_maxResults = &sListPurchaseOptionsInput_maxResults
-var ListPurchaseOptionsInput_nextToken = &sListPurchaseOptionsInput_nextToken
-
-var ListPurchaseOptionsOutput = &sListPurchaseOptionsOutput
-var ListPurchaseOptionsOutput_purchaseOptions = &sListPurchaseOptionsOutput_purchaseOptions
-var ListPurchaseOptionsOutput_nextToken = &sListPurchaseOptionsOutput_nextToken
-
-var SearchFacetsInput = &sSearchFacetsInput
-var SearchFacetsInput_locale = &sSearchFacetsInput_locale
-var SearchFacetsInput_searchText = &sSearchFacetsInput_searchText
-var SearchFacetsInput_filters = &sSearchFacetsInput_filters
-var SearchFacetsInput_facetTypes = &sSearchFacetsInput_facetTypes
-var SearchFacetsInput_nextToken = &sSearchFacetsInput_nextToken
-
-var SearchFacetsOutput = &sSearchFacetsOutput
-var SearchFacetsOutput_totalResults = &sSearchFacetsOutput_totalResults
-var SearchFacetsOutput_listingFacets = &sSearchFacetsOutput_listingFacets
-var SearchFacetsOutput_nextToken = &sSearchFacetsOutput_nextToken
-
-var SearchListingsInput = &sSearchListingsInput
-var SearchListingsInput_locale = &sSearchListingsInput_locale
-var SearchListingsInput_searchText = &sSearchListingsInput_searchText
-var SearchListingsInput_filters = &sSearchListingsInput_filters
-var SearchListingsInput_maxResults = &sSearchListingsInput_maxResults
-var SearchListingsInput_sortBy = &sSearchListingsInput_sortBy
-var SearchListingsInput_sortOrder = &sSearchListingsInput_sortOrder
-var SearchListingsInput_nextToken = &sSearchListingsInput_nextToken
-
-var SearchListingsOutput = &sSearchListingsOutput
-var SearchListingsOutput_totalResults = &sSearchListingsOutput_totalResults
-var SearchListingsOutput_listingSummaries = &sSearchListingsOutput_listingSummaries
-var SearchListingsOutput_nextToken = &sSearchListingsOutput_nextToken
-
-var AWSMarketplaceDiscovery = &smithy.ServiceSchema{Schema: &s_AWSMarketplaceDiscovery, Version: "2026-02-05"}
+var sm5al = s(&im5al, nil, &t1, kO, &em5al)
+var sme62 = s(&ime62, nil, &t2, kO, &eme62)
+var sUuYu = s(&iUuYu, nil, &t3, kO, &eUuYu)
+var svq0Y = s(&ivq0Y, nil, &t4, kO, &evq0Y)
+var sWRcw = s(&iWRcw, nil, &t5, kO, &eWRcw)
+var sw9NB = s(&iw9NB, nil, &t6, kO, &ew9NB)
+var snEIl = s(&inEIl, nil, &t7, kO, &enEIl)
+var si67I = s(&ii67I, nil, &t8, kO, &ei67I)
+var swcBQ = s(&iwcBQ, nil, &t9, kO, &ewcBQ)
+var sfKix = s(&ifKix, nil, &t10, kO, &efKix)
+var s9svq = s(&i9svq, nil, nil, kV, &e9svq)
+var srhKV = s(&irhKV, &mrhKV, &t11, kT, &erhKV)
+var seVOu = f("message", &i9iqi, nil, nil, ks, &eeVOu)
+var sSOHn = s(&iSOHn, nil, nil, ks, &eSOHn)
+var swmm6 = s(&iwmm6, &mwmm6, nil, kL, &ewmm6)
+var sx5bt = f("member", &pString, nil, nil, ks, &ex5bt)
+var sFRAa = s(&iFRAa, &mFRAa, nil, kT, &eFRAa)
+var sUfcp = f("volumeTypes", &ipXPm, &mpXPm, nil, kL, &eUfcp)
+var sbm9s = f("iops", &pInteger, nil, nil, ki, &ebm9s)
+var spXPm = s(&ipXPm, &mpXPm, nil, kL, &epXPm)
+var sozwg = f("member", &pString, nil, nil, ks, &eozwg)
+var sT4Qg = s(&iT4Qg, &mT4Qg, nil, kT, &eT4Qg)
+var sjJoB = f("fulfillmentOptionId", &pString, nil, nil, ks, &ejJoB)
+var sLwj1 = f("fulfillmentOptionName", &pString, nil, nil, ks, &eLwj1)
+var sguyF = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &eguyF)
+var sJMiR = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eJMiR)
+var sOxY4 = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &eOxY4)
+var sBP1Y = f("operatingSystems", &iRY6u, &mRY6u, nil, kL, &eBP1Y)
+var sBsAL = f("recommendation", &igo3L, &mgo3L, nil, kT, &eBsAL)
+var sGZeT = f("releaseNotes", &pString, nil, nil, ks, &eGZeT)
+var shVza = f("usageInstructions", &pString, nil, nil, ks, &ehVza)
+var srAt7 = f("availableFromTime", &pTimestamp, nil, nil, kt, &erAt7)
+var sZqfF = f("accessUrlTemplate", &pString, nil, nil, ks, &eZqfF)
+var sCwCN = f("architecture", &pString, nil, nil, ks, &eCwCN)
+var swiil = f("amiAlias", &pString, nil, nil, ks, &ewiil)
+var sStml = f("ebsVolume", &iFRAa, &mFRAa, nil, kT, &eStml)
+var s99g1 = f("shortDescription", &pString, nil, nil, ks, &e99g1)
+var sHIKH = s(&iHIKH, &mHIKH, nil, kT, &eHIKH)
+var sTCZv = f("operatingSystemFamilyName", &pString, nil, nil, ks, &eTCZv)
+var sfjnm = f("operatingSystemName", &pString, nil, nil, ks, &efjnm)
+var slvrT = f("operatingSystemVersion", &pString, nil, nil, ks, &elvrT)
+var sRY6u = s(&iRY6u, &mRY6u, nil, kL, &eRY6u)
+var sehMg = f("member", &iHIKH, &mHIKH, nil, kT, &eehMg)
+var sgo3L = s(&igo3L, &mgo3L, nil, kT, &ego3L)
+var sQJjt = f("instanceType", &pString, nil, nil, ks, &eQJjt)
+var sxYYB = f("securityGroups", &i41Rq, &m41Rq, nil, kL, &exYYB)
+var slCqj = s(&ilCqj, &mlCqj, nil, kT, &elCqj)
+var spK3y = f("protocol", &pString, nil, nil, ks, &epK3y)
+var sX9gS = f("fromPort", &pInteger, nil, nil, ki, &eX9gS)
+var sxPIo = f("toPort", &pInteger, nil, nil, ki, &exPIo)
+var seHr4 = f("cidrIpAddresses", &iwmm6, &mwmm6, nil, kL, &eeHr4)
+var s41Rq = s(&i41Rq, &m41Rq, nil, kL, &e41Rq)
+var sblhe = f("member", &ilCqj, &mlCqj, nil, kT, &eblhe)
+var sJsp6 = s(&iJsp6, &mJsp6, nil, kT, &eJsp6)
+var s9q0m = f("fulfillmentOptionId", &pString, nil, nil, ks, &e9q0m)
+var sYIvW = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eYIvW)
+var s8F5P = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &e8F5P)
+var s9E61 = f("usageInstructions", &pString, nil, nil, ks, &e9E61)
+var sgG4s = f("awsSupportedServices", &i1ai2, &m1ai2, nil, kL, &egG4s)
+var se7kH = s(&ie7kH, &me7kH, nil, kT, &ee7kH)
+var scocK = f("supportedServiceType", &pString, nil, nil, ks, &ecocK)
+var sbpR9 = f("displayName", &pString, nil, nil, ks, &ebpR9)
+var s2ZA6 = f("description", &pString, nil, nil, ks, &e2ZA6)
+var s1ai2 = s(&i1ai2, &m1ai2, nil, kL, &e1ai2)
+var sgjJe = f("member", &ie7kH, &me7kH, nil, kT, &egjJe)
+var sPkEv = s(&iPkEv, &mPkEv, nil, ke, &ePkEv)
+var sxG1f = f("MONTHLY", &pUnit, nil, nil, kT, &exG1f)
+var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
+var s4xbN = s(&i4xbN, &m4xbN, nil, kT, &e4xbN)
+var s9ohi = f("id", &ivKub, nil, nil, ks, &e9ohi)
+var s7MEK = f("type", &iw9hC, &mw9hC, nil, ke, &e7MEK)
+var sWc3Y = s(&iWc3Y, &mWc3Y, nil, kT, &eWc3Y)
+var sZgeh = f("caseStudyCount", &iWLbd, nil, nil, kl, &eZgeh)
+var sZ2zU = s(&iZ2zU, &mZ2zU, nil, kT, &eZ2zU)
+var smKjc = f("caseStudyId", &imwCJ, nil, nil, ks, &emKjc)
+var sm973 = f("caseStudyName", &i5PaG, nil, nil, ks, &em973)
+var sIleG = f("shortDescription", &i5PaG, nil, nil, ks, &eIleG)
+var sVmU4 = f("engagementDates", &iYIge, &mYIge, nil, kT, &eVmU4)
+var sBK3W = f("challenge", &ib049, nil, nil, ks, &eBK3W)
+var s5nSL = f("resolution", &ib049, nil, nil, ks, &e5nSL)
+var slz5u = f("implementationApproach", &ib049, nil, nil, ks, &elz5u)
+var s3Bb5 = f("outcome", &ib049, nil, nil, ks, &e3Bb5)
+var sSCvs = f("resources", &i7ln6, &m7ln6, nil, kL, &eSCvs)
+var smwCJ = s(&imwCJ, nil, nil, ks, &emwCJ)
+var sLIdV = s(&iLIdV, &mLIdV, nil, kL, &eLIdV)
+var sRS4o = f("member", &imwCJ, nil, nil, ks, &eRS4o)
+var ssHOF = s(&isHOF, &msHOF, nil, kT, &esHOF)
+var suqYj = f("contentType", &iphCR, &mphCR, nil, ke, &euqYj)
+var sbmSK = f("value", &pString, nil, nil, ks, &ebmSK)
+var sraTq = f("displayName", &pString, nil, nil, ks, &eraTq)
+var sRwH8 = f("resourceType", &iRHPy, &mRHPy, nil, ke, &eRwH8)
+var s7ln6 = s(&i7ln6, &m7ln6, nil, kL, &e7ln6)
+var s9t58 = f("member", &isHOF, &msHOF, nil, kT, &e9t58)
+var sRHPy = s(&iRHPy, &mRHPy, nil, ke, &eRHPy)
+var spPT9 = f("CASE_STUDY_WEBSITE", &pUnit, nil, nil, kT, &epPT9)
+var sefW5 = s(&iefW5, nil, nil, ks, &eefW5)
+var sqIEM = s(&iqIEM, &mqIEM, nil, kT, &eqIEM)
+var sKza6 = f("categoryId", &i5PaG, nil, nil, ks, &eKza6)
+var szKMO = f("displayName", &i5PaG, nil, nil, ks, &ezKMO)
+var sP3bt = s(&iP3bt, &mP3bt, nil, kL, &eP3bt)
+var sLT8J = f("member", &iqIEM, &mqIEM, nil, kT, &eLT8J)
+var s6Dqa = s(&i6Dqa, &m6Dqa, nil, kT, &e6Dqa)
+var sv8pn = f("fulfillmentOptionId", &pString, nil, nil, ks, &ev8pn)
+var sa3uG = f("fulfillmentOptionName", &pString, nil, nil, ks, &ea3uG)
+var sUnps = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eUnps)
+var srblE = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &erblE)
+var s9ot2 = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &e9ot2)
+var s03J1 = f("releaseNotes", &pString, nil, nil, ks, &e03J1)
+var sIgOK = f("usageInstructions", &pString, nil, nil, ks, &eIgOK)
+var sx0ft = f("availableFromTime", &pTimestamp, nil, nil, kt, &ex0ft)
+var sFzhY = f("architectureDiagramUrl", &pString, nil, nil, ks, &eFzhY)
+var sTRA3 = f("deploymentTemplateUrl", &pString, nil, nil, ks, &eTRA3)
+var sZroI = f("shortDescription", &pString, nil, nil, ks, &eZroI)
+var saonx = f("longDescription", &pString, nil, nil, ks, &eaonx)
+var sOtwp = s(&iOtwp, &mOtwp, nil, kT, &eOtwp)
+var sbnMb = f("id", &ivKub, nil, nil, ks, &ebnMb)
+var scyXx = f("type", &iw9hC, &mw9hC, nil, ke, &ecyXx)
+var sUbkl = f("currencyCode", &iqulV, nil, nil, ks, &eUbkl)
+var sU0rh = f("rateCards", &imuNN, &mmuNN, nil, kL, &eU0rh)
+var sMtHM = s(&iMtHM, &mMtHM, nil, kT, &eMtHM)
+var sYUKa = f("selector", &ipdmy, &mpdmy, nil, kT, &eYUKa)
+var snDlO = f("constraints", &ievUt, &mevUt, nil, kT, &enDlO)
+var sNBTo = f("rateCard", &iRIfS, &mRIfS, nil, kL, &eNBTo)
+var smuNN = s(&imuNN, &mmuNN, nil, kL, &emuNN)
+var sxzYE = f("member", &iMtHM, &mMtHM, nil, kT, &exzYE)
+var sevUt = s(&ievUt, &mevUt, nil, kT, &eevUt)
+var ss0a0 = f("multipleDimensionSelection", &il5OM, &ml5OM, nil, ke, &es0a0)
+var sUOG4 = f("quantityConfiguration", &il5OM, &ml5OM, nil, ke, &eUOG4)
+var syJB1 = s(&iyJB1, &myJB1, nil, kT, &eyJB1)
+var sHeoh = f("fulfillmentOptionId", &pString, nil, nil, ks, &eHeoh)
+var snmlu = f("fulfillmentOptionName", &pString, nil, nil, ks, &enmlu)
+var sC4aE = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eC4aE)
+var sXhhx = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &eXhhx)
+var sgUpL = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &egUpL)
+var sXrnX = f("operatingSystems", &iKV8Y, &mKV8Y, nil, kL, &eXrnX)
+var sJp1Y = f("awsSupportedServices", &i1ai2, &m1ai2, nil, kL, &eJp1Y)
+var swEdx = f("releaseNotes", &pString, nil, nil, ks, &ewEdx)
+var sFJFL = f("usageInstructions", &pString, nil, nil, ks, &eFJFL)
+var soSyD = s(&ioSyD, &moSyD, nil, kT, &eoSyD)
+var sgmog = f("operatingSystemFamilyName", &pString, nil, nil, ks, &egmog)
+var sJwm1 = f("operatingSystemName", &pString, nil, nil, ks, &eJwm1)
+var sKV8Y = s(&iKV8Y, &mKV8Y, nil, kL, &eKV8Y)
+var svd6u = f("member", &ioSyD, &moSyD, nil, kT, &evd6u)
+var squlV = s(&iqulV, nil, nil, ks, &equlV)
+var scmNT = s(&icmNT, &mcmNT, nil, kT, &ecmNT)
+var sv1Du = f("description", &pString, nil, nil, ks, &ev1Du)
+var sgqHx = f("resourceArn", &pString, nil, nil, ks, &egqHx)
+var sEgKq = f("resourceType", &pString, nil, nil, ks, &eEgKq)
+var sEpOI = f("dataClassification", &pString, nil, nil, ks, &eEpOI)
+var sDswg = s(&iDswg, &mDswg, nil, kL, &eDswg)
+var sS5DX = f("member", &icmNT, &mcmNT, nil, kT, &eS5DX)
+var s0sCe = s(&i0sCe, &m0sCe, nil, kT, &e0sCe)
+var sJJaR = f("fulfillmentOptionId", &pString, nil, nil, ks, &eJJaR)
+var sBXgA = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eBXgA)
+var ssQoe = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &esQoe)
+var sAMur = f("dataArtifacts", &iDswg, &mDswg, nil, kL, &eAMur)
+var s8caQ = s(&i8caQ, &m8caQ, nil, ke, &e8caQ)
+var sYj7d = f("DEPLOYED", &pUnit, nil, nil, kT, &eYj7d)
+var s0Hbx = f("NOT_DEPLOYED", &pUnit, nil, nil, kT, &e0Hbx)
+var sODgH = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eODgH)
+var suYKB = s(&iuYKB, &muYKB, nil, kT, &euYKB)
+var s6DU8 = f("labelType", &i6a9T, &m6a9T, nil, ke, &e6DU8)
+var scuAZ = f("labelValue", &iFXf9, nil, nil, ks, &ecuAZ)
+var s4RVP = f("displayName", &iFXf9, nil, nil, ks, &e4RVP)
+var six7c = s(&iix7c, &mix7c, nil, kL, &eix7c)
+var sQpvd = f("member", &iuYKB, &muYKB, nil, kT, &eQpvd)
+var s6a9T = s(&i6a9T, &m6a9T, nil, ke, &e6a9T)
+var shodt = f("REGION", &pUnit, nil, nil, kT, &ehodt)
+var sFSru = f("SAGEMAKER_OPTION", &pUnit, nil, nil, kT, &eFSru)
+var sJVeb = s(&iJVeb, &mJVeb, nil, kT, &eJVeb)
+var s6RWA = f("type", &i4Mbo, &m4Mbo, nil, ke, &e6RWA)
+var sii95 = f("url", &imidu, nil, nil, ks, &eii95)
+var s83ns = f("version", &pString, nil, nil, ks, &e83ns)
+var sWrvw = s(&iWrvw, &mWrvw, nil, kL, &eWrvw)
+var s2gfn = f("member", &iJVeb, &mJVeb, nil, kT, &e2gfn)
+var shzBv = s(&ihzBv, &mhzBv, nil, kT, &ehzBv)
+var slFVB = f("fulfillmentOptionId", &pString, nil, nil, ks, &elFVB)
+var sosDY = f("fulfillmentOptionName", &pString, nil, nil, ks, &eosDY)
+var sa1mT = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &ea1mT)
+var sOBpZ = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &eOBpZ)
+var scLq8 = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &ecLq8)
+var sP79I = f("operatingSystems", &iKV8Y, &mKV8Y, nil, kL, &eP79I)
+var sbjXh = f("awsSupportedServices", &i1ai2, &m1ai2, nil, kL, &ebjXh)
+var shIH9 = f("releaseNotes", &pString, nil, nil, ks, &ehIH9)
+var swSOh = f("usageInstructions", &pString, nil, nil, ks, &ewSOh)
+var sFvwp = s(&iFvwp, &mFvwp, nil, kT, &eFvwp)
+var sm3HE = f("fulfillmentOptionId", &pString, nil, nil, ks, &em3HE)
+var slm2X = f("fulfillmentOptionName", &pString, nil, nil, ks, &elm2X)
+var sPnJl = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &ePnJl)
+var sVGIH = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &eVGIH)
+var sZooJ = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &eZooJ)
+var s7SH2 = f("operatingSystems", &i6p86, &m6p86, nil, kL, &e7SH2)
+var s9bhm = f("releaseNotes", &pString, nil, nil, ks, &e9bhm)
+var sEmOe = f("usageInstructions", &pString, nil, nil, ks, &eEmOe)
+var se5K2 = f("awsSupportedServices", &i1ai2, &m1ai2, nil, kL, &ee5K2)
+var s4akG = s(&i4akG, &m4akG, nil, kT, &e4akG)
+var sqoD7 = f("operatingSystemFamilyName", &pString, nil, nil, ks, &eqoD7)
+var sUhxl = f("operatingSystemName", &pString, nil, nil, ks, &eUhxl)
+var s6p86 = s(&i6p86, &m6p86, nil, kL, &e6p86)
+var sNNYT = f("member", &i4akG, &m4akG, nil, kT, &eNNYT)
+var sYIge = s(&iYIge, &mYIge, nil, kT, &eYIge)
+var sbYh6 = f("startDate", &pTimestamp, nil, nil, kt, &ebYh6)
+var seOvu = f("completionDate", &pTimestamp, nil, nil, kt, &eeOvu)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var s8SNy = s(&i8SNy, &m8SNy, nil, kL, &e8SNy)
+var s7emI = f("member", &iMznB, &mMznB, nil, ke, &e7emI)
+var s6TJD = s(&i6TJD, &m6TJD, nil, kT, &e6TJD)
+var smJsx = f("percentageValue", &iFXf9, nil, nil, ks, &emJsx)
+var sgUYQ = s(&igUYQ, &mgUYQ, nil, kT, &egUYQ)
+var shcV7 = f("id", &ivKub, nil, nil, ks, &ehcV7)
+var sKnw7 = f("type", &iw9hC, &mw9hC, nil, ke, &eKnw7)
+var sK93G = f("currencyCode", &iqulV, nil, nil, ks, &eK93G)
+var seYiD = f("duration", &iFXf9, nil, nil, ks, &eeYiD)
+var sQhMs = f("price", &iFXf9, nil, nil, ks, &eQhMs)
+var sJaeQ = f("grants", &i2xwE, &m2xwE, nil, kL, &eJaeQ)
+var sfSg6 = s(&ifSg6, &mfSg6, nil, kT, &efSg6)
+var sWuzZ = f("id", &ivKub, nil, nil, ks, &eWuzZ)
+var sYxWM = f("type", &iw9hC, &mw9hC, nil, ke, &eYxWM)
+var syTnJ = f("duration", &iFXf9, nil, nil, ks, &eyTnJ)
+var sLxt6 = f("grants", &i2xwE, &m2xwE, nil, kL, &eLxt6)
+var sncvw = s(&incvw, &mncvw, nil, kU, &encvw)
+var ss5dv = f("amazonMachineImageFulfillmentOption", &iT4Qg, &mT4Qg, nil, kT, &es5dv)
+var sdbmp = f("apiFulfillmentOption", &iJsp6, &mJsp6, nil, kT, &edbmp)
+var sQriq = f("cloudFormationFulfillmentOption", &i6Dqa, &m6Dqa, nil, kT, &eQriq)
+var svV7h = f("containerFulfillmentOption", &iyJB1, &myJB1, nil, kT, &evV7h)
+var smzyO = f("helmFulfillmentOption", &iWJQZ, &mWJQZ, nil, kT, &emzyO)
+var s3k7s = f("eksAddOnFulfillmentOption", &iFvwp, &mFvwp, nil, kT, &e3k7s)
+var so1lu = f("ec2ImageBuilderComponentFulfillmentOption", &ihzBv, &mhzBv, nil, kT, &eo1lu)
+var s3hFL = f("dataExchangeFulfillmentOption", &i0sCe, &m0sCe, nil, kT, &e3hFL)
+var sFUzU = f("professionalServicesFulfillmentOption", &i7d4N, &m7d4N, nil, kT, &eFUzU)
+var sMYg1 = f("saasFulfillmentOption", &iT6t9, &mT6t9, nil, kT, &eMYg1)
+var s7tIr = f("sageMakerAlgorithmFulfillmentOption", &i9jR0, &m9jR0, nil, kT, &e7tIr)
+var s0tKO = f("sageMakerModelFulfillmentOption", &iM8nx, &mM8nx, nil, kT, &e0tKO)
+var sJRBZ = s(&iJRBZ, &mJRBZ, nil, kL, &eJRBZ)
+var sukiS = f("member", &incvw, &mncvw, nil, kU, &eukiS)
+var spXzI = s(&ipXzI, &mpXzI, nil, kT, &epXzI)
+var snKwh = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &enKwh)
+var sOOhu = f("displayName", &i5PaG, nil, nil, ks, &eOOhu)
+var sOZCI = s(&iOZCI, &mOZCI, nil, kL, &eOZCI)
+var sV3bD = f("member", &ipXzI, &mpXzI, nil, kT, &eV3bD)
+var sl1su = s(&il1su, &ml1su, nil, ke, &el1su)
+var sfIzT = f("AMAZON_MACHINE_IMAGE", &pUnit, nil, nil, kT, &efIzT)
+var sdOts = f("API", &pUnit, nil, nil, kT, &edOts)
+var s2yt1 = f("CLOUDFORMATION_TEMPLATE", &pUnit, nil, nil, kT, &e2yt1)
+var shcVy = f("CONTAINER", &pUnit, nil, nil, kT, &ehcVy)
+var slUr8 = f("HELM", &pUnit, nil, nil, kT, &elUr8)
+var soy8c = f("EKS_ADD_ON", &pUnit, nil, nil, kT, &eoy8c)
+var sx3Z1 = f("EC2_IMAGE_BUILDER_COMPONENT", &pUnit, nil, nil, kT, &ex3Z1)
+var sKu5l = f("DATA_EXCHANGE", &pUnit, nil, nil, kT, &eKu5l)
+var scNmu = f("PROFESSIONAL_SERVICES", &pUnit, nil, nil, kT, &ecNmu)
+var sP6cF = f("SAAS", &pUnit, nil, nil, kT, &eP6cF)
+var sTX6l = f("SAGEMAKER_ALGORITHM", &pUnit, nil, nil, kT, &eTX6l)
+var skdom = f("SAGEMAKER_MODEL", &pUnit, nil, nil, kT, &ekdom)
+var sI9LJ = s(&iI9LJ, &mI9LJ, nil, kT, &eI9LJ)
+var sbefz = f("dimensionKey", &iFXf9, nil, nil, ks, &ebefz)
+var s2B4h = f("displayName", &iFXf9, nil, nil, ks, &e2B4h)
+var siLAf = f("description", &iFXf9, nil, nil, ks, &eiLAf)
+var stPCc = f("dimensionLabels", &iix7c, &mix7c, nil, kL, &etPCc)
+var sckm1 = f("unit", &iFXf9, nil, nil, ks, &eckm1)
+var soCTO = f("maxQuantity", &pInteger, nil, nil, ki, &eoCTO)
+var s2xwE = s(&i2xwE, &m2xwE, nil, kL, &e2xwE)
+var sZVLw = f("member", &iI9LJ, &mI9LJ, nil, kT, &eZVLw)
+var sWJQZ = s(&iWJQZ, &mWJQZ, nil, kT, &eWJQZ)
+var sdjUz = f("fulfillmentOptionId", &pString, nil, nil, ks, &edjUz)
+var sZCTH = f("fulfillmentOptionName", &pString, nil, nil, ks, &eZCTH)
+var sJVb1 = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eJVb1)
+var s8kOM = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &e8kOM)
+var s4NO7 = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &e4NO7)
+var sSmas = f("operatingSystems", &iAsqr, &mAsqr, nil, kL, &eSmas)
+var sD8wb = f("releaseNotes", &pString, nil, nil, ks, &eD8wb)
+var sDyRN = f("awsSupportedServices", &i1ai2, &m1ai2, nil, kL, &eDyRN)
+var sPYk6 = f("usageInstructions", &pString, nil, nil, ks, &ePYk6)
+var sjsVy = s(&ijsVy, &mjsVy, nil, kT, &ejsVy)
+var sbVJ7 = f("operatingSystemFamilyName", &pString, nil, nil, ks, &ebVJ7)
+var sUJBI = f("operatingSystemName", &pString, nil, nil, ks, &eUJBI)
+var sAsqr = s(&iAsqr, &mAsqr, nil, kL, &eAsqr)
+var sIK7a = f("member", &ijsVy, &mjsVy, nil, kT, &eIK7a)
+var s7P1E = s(&i7P1E, &m7P1E, nil, kL, &e7P1E)
+var s2XqV = f("member", &i5PaG, nil, nil, ks, &e2XqV)
+var sw1MU = s(&iw1MU, &mw1MU, &t12, kT, &ew1MU)
+var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
+var s4Mbo = s(&i4Mbo, &m4Mbo, nil, ke, &e4Mbo)
+var snfOl = f("CUSTOM_EULA", &pUnit, nil, nil, kT, &enfOl)
+var suUzG = f("CUSTOM_DSA", &pUnit, nil, nil, kT, &euUzG)
+var snJmU = f("ENTERPRISE_EULA", &pUnit, nil, nil, kT, &enJmU)
+var sHqVL = f("STANDARD_EULA", &pUnit, nil, nil, kT, &eHqVL)
+var swZcr = f("STANDARD_DSA", &pUnit, nil, nil, kT, &ewZcr)
+var s0rAA = s(&i0rAA, &m0rAA, nil, kT, &e0rAA)
+var scOx7 = f("id", &ivKub, nil, nil, ks, &ecOx7)
+var sxwNX = f("type", &iw9hC, &mw9hC, nil, ke, &exwNX)
+var sjmf8 = f("documents", &iWrvw, &mWrvw, nil, kL, &ejmf8)
+var sHvHC = s(&iHvHC, &mHvHC, nil, kT, &eHvHC)
+var sKYXF = f("product", &iqvsl, &mqvsl, nil, kT, &eKYXF)
+var sz4cn = f("offer", &iM71S, &mM71S, nil, kT, &ez4cn)
+var sZjMk = s(&iZjMk, &mZjMk, nil, kL, &eZjMk)
+var s4sVp = f("member", &iHvHC, &mHvHC, nil, kT, &e4sVp)
+var spKVz = s(&ipKVz, &mpKVz, nil, kU, &epKVz)
+var sYMd9 = f("caseStudy", &iZ2zU, &mZ2zU, nil, kT, &eYMd9)
+var sAYtr = f("specializationDetail", &ihDFM, &mhDFM, nil, kU, &eAYtr)
+var sZPLo = f("trustCenterSource", &iOcc3, &mOcc3, nil, kT, &eZPLo)
+var siqXt = f("trustCenterCertification", &is2B2, &ms2B2, nil, kT, &eiqXt)
+var sYjUY = f("trustCenterDocument", &iqCvx, &mqCvx, nil, kT, &eYjUY)
+var sINtf = f("trustCenterControl", &iKGDg, &mKGDg, nil, kT, &eINtf)
+var sKX8N = f("trustCenterFaq", &ig7PO, &mg7PO, nil, kT, &eKX8N)
+var s8xMJ = f("trustCenterUpdate", &iadgz, &madgz, nil, kT, &e8xMJ)
+var spq8n = s(&ipq8n, &mpq8n, nil, kL, &epq8n)
+var s16If = f("member", &ipKVz, &mpKVz, nil, kU, &e16If)
+var sPL1j = s(&iPL1j, &mPL1j, nil, ke, &ePL1j)
+var smn7j = f("CASE_STUDY", &pUnit, nil, nil, kT, &emn7j)
+var sZQJW = f("SPECIALIZATION_DETAIL", &pUnit, nil, nil, kT, &eZQJW)
+var sfoOZ = f("TRUST_CENTER_SOURCE", &pUnit, nil, nil, kT, &efoOZ)
+var sLEzr = f("TRUST_CENTER_CERTIFICATION", &pUnit, nil, nil, kT, &eLEzr)
+var sapvh = f("TRUST_CENTER_DOCUMENT", &pUnit, nil, nil, kT, &eapvh)
+var sW86W = f("TRUST_CENTER_CONTROL", &pUnit, nil, nil, kT, &eW86W)
+var sCSSS = f("TRUST_CENTER_FAQ", &pUnit, nil, nil, kT, &eCSSS)
+var shIeX = f("TRUST_CENTER_UPDATE", &pUnit, nil, nil, kT, &ehIeX)
+var s71qJ = s(&i71qJ, &m71qJ, nil, kL, &e71qJ)
+var sWHXz = f("member", &iPL1j, &mPL1j, nil, ke, &eWHXz)
+var s662w = s(&i662w, &m662w, nil, kT, &e662w)
+var sob4I = f("displayName", &i5PaG, nil, nil, ks, &eob4I)
+var sz7bE = f("badgeType", &ixKDx, &mxKDx, nil, ke, &ez7bE)
+var sijxO = s(&iijxO, &mijxO, nil, kL, &eijxO)
+var sg4NL = f("member", &i662w, &m662w, nil, kT, &eg4NL)
+var sxKDx = s(&ixKDx, &mxKDx, nil, ke, &exKDx)
+var sokEs = f("AWS_FREE_TIER", &pUnit, nil, nil, kT, &eokEs)
+var sjX1a = f("FREE_TRIAL", &pUnit, nil, nil, kT, &ejX1a)
+var ssssS = f("DEPLOYED_ON_AWS", &pUnit, nil, nil, kT, &esssS)
+var s44tr = f("QUICK_LAUNCH", &pUnit, nil, nil, kT, &e44tr)
+var skR0N = f("MULTI_PRODUCT", &pUnit, nil, nil, kT, &ekR0N)
+var saIO9 = s(&iaIO9, &maIO9, nil, kT, &eaIO9)
+var stMpd = f("value", &i5PaG, nil, nil, ks, &etMpd)
+var sSwXa = f("displayName", &i5PaG, nil, nil, ks, &eSwXa)
+var saIBt = f("parent", &ib049, nil, nil, ks, &eaIBt)
+var sG7Ci = f("count", &iWLbd, nil, nil, kl, &eG7Ci)
+var sbis0 = s(&ibis0, &mbis0, nil, kL, &ebis0)
+var s3VUS = f("member", &iaIO9, &maIO9, nil, kT, &e3VUS)
+var sKnS1 = s(&iKnS1, nil, nil, ks, &eKnS1)
+var saPPF = s(&iaPPF, &maPPF, nil, kT, &eaPPF)
+var s6Nd2 = f("listingId", &iKnS1, nil, nil, ks, &e6Nd2)
+var shHtz = f("listingName", &i5PaG, nil, nil, ks, &ehHtz)
+var sWtNl = f("publisher", &i0GH2, &m0GH2, nil, kT, &eWtNl)
+var sAlpy = f("fulfillmentOptionSummaries", &iOZCI, &mOZCI, nil, kL, &eAlpy)
+var sjc4d = f("catalog", &iefW5, nil, nil, ks, &ejc4d)
+var sU9Sa = f("shortDescription", &i5PaG, nil, nil, ks, &eU9Sa)
+var sVs4n = f("logoThumbnailUrl", &imidu, nil, nil, ks, &eVs4n)
+var sPBH1 = f("categories", &iP3bt, &mP3bt, nil, kL, &ePBH1)
+var s8wLM = f("badges", &iijxO, &mijxO, nil, kL, &e8wLM)
+var sVsVq = f("reviewSummary", &i3hJ4, &m3hJ4, nil, kT, &eVsVq)
+var sZHa5 = f("pricingModels", &iJ4JM, &mJ4JM, nil, kL, &eZHa5)
+var sOEf9 = f("pricingUnits", &i3DjJ, &m3DjJ, nil, kL, &eOEf9)
+var siHiG = f("associatedEntities", &iirih, &mirih, nil, kL, &eiHiG)
+var sOjJX = f("trustCenterSummary", &igJyy, &mgJyy, nil, kT, &eOjJX)
+var slunL = f("caseStudiesSummary", &iWc3Y, &mWc3Y, nil, kT, &elunL)
+var sSCFE = f("useCaseSummary", &iTUDZ, &mTUDZ, nil, kT, &eSCFE)
+var sr0UY = f("sellerEngagements", &i3me5, &m3me5, nil, kL, &er0UY)
+var slvx5 = s(&ilvx5, &mlvx5, nil, kT, &elvx5)
+var sPozk = f("product", &iqvsl, &mqvsl, nil, kT, &ePozk)
+var sirih = s(&iirih, &mirih, nil, kL, &eirih)
+var sFu5B = f("member", &ilvx5, &mlvx5, nil, kT, &eFu5B)
+var sdayW = s(&idayW, &mdayW, nil, kL, &edayW)
+var s9Uhl = f("member", &iaPPF, &maPPF, nil, kT, &e9Uhl)
+var sBcH3 = s(&iBcH3, nil, nil, ks, &eBcH3)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s2YuN = s(&i2YuN, &m2YuN, nil, kT, &e2YuN)
+var sVExf = f("id", &ivKub, nil, nil, ks, &eVExf)
+var szgrd = f("type", &iw9hC, &mw9hC, nil, ke, &ezgrd)
+var s0q5M = f("paymentDuePeriod", &iFXf9, nil, nil, ks, &e0q5M)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sWLbd = s(&iWLbd, nil, nil, kl, &eWLbd)
+var sb049 = s(&ib049, nil, nil, ks, &eb049)
+var sOK62 = s(&iOK62, &mOK62, nil, kT, &eOK62)
+var sa9ni = f("product", &iqvsl, &mqvsl, nil, kT, &ea9ni)
+var sPUlY = f("offerSet", &imHhk, &mmHhk, nil, kT, &ePUlY)
+var sOgw1 = s(&iOgw1, &mOgw1, nil, kL, &eOgw1)
+var sZJey = f("member", &iOK62, &mOK62, nil, kT, &eZJey)
+var sYCBk = s(&iYCBk, nil, nil, ks, &eYCBk)
+var sM71S = s(&iM71S, &mM71S, nil, kT, &eM71S)
+var sKtVs = f("offerId", &iYCBk, nil, nil, ks, &eKtVs)
+var sw9yq = f("offerName", &ib049, nil, nil, ks, &ew9yq)
+var sVLu7 = f("sellerOfRecord", &i0GH2, &m0GH2, nil, kT, &eVLu7)
+var ssHXQ = s(&isHXQ, &msHXQ, nil, kT, &esHXQ)
+var swiWO = f("product", &iqvsl, &mqvsl, nil, kT, &ewiWO)
+var sCTy9 = f("offer", &iM71S, &mM71S, nil, kT, &eCTy9)
+var sgxEH = s(&igxEH, &mgxEH, nil, kL, &egxEH)
+var sU9xu = f("member", &isHXQ, &msHXQ, nil, kT, &eU9xu)
+var sGts6 = s(&iGts6, nil, nil, ks, &eGts6)
+var smHhk = s(&imHhk, &mmHhk, nil, kT, &emHhk)
+var sgDCz = f("offerSetId", &iGts6, nil, nil, ks, &egDCz)
+var sZyvJ = f("sellerOfRecord", &i0GH2, &m0GH2, nil, kT, &eZyvJ)
+var sHazO = s(&iHazO, &mHazO, nil, kU, &eHazO)
+var sw1Hz = f("byolPricingTerm", &i4xbN, &m4xbN, nil, kT, &ew1Hz)
+var sLJRd = f("configurableUpfrontPricingTerm", &iOtwp, &mOtwp, nil, kT, &eLJRd)
+var sII1L = f("fixedUpfrontPricingTerm", &igUYQ, &mgUYQ, nil, kT, &eII1L)
+var s6DZY = f("freeTrialPricingTerm", &ifSg6, &mfSg6, nil, kT, &e6DZY)
+var sungi = f("legalTerm", &i0rAA, &m0rAA, nil, kT, &eungi)
+var siPKz = f("paymentScheduleTerm", &iD7QU, &mD7QU, nil, kT, &eiPKz)
+var spzbh = f("recurringPaymentTerm", &iZDQk, &mZDQk, nil, kT, &epzbh)
+var s40gA = f("renewalTerm", &i3vAQ, &m3vAQ, nil, kT, &e40gA)
+var s05mY = f("supportTerm", &iZMDs, &mZMDs, nil, kT, &e05mY)
+var s5Zd4 = f("usageBasedPricingTerm", &iduX3, &mduX3, nil, kT, &e5Zd4)
+var sCGr7 = f("validityTerm", &iVozv, &mVozv, nil, kT, &eCGr7)
+var sqylq = f("variablePaymentTerm", &iNRDV, &mNRDV, nil, kT, &eqylq)
+var sGJVE = f("netPaymentTerm", &i2YuN, &m2YuN, nil, kT, &eGJVE)
+var sPRXs = s(&iPRXs, &mPRXs, nil, kL, &ePRXs)
+var skhmT = f("member", &iHazO, &mHazO, nil, kU, &ekhmT)
+var szBB7 = s(&izBB7, &mzBB7, nil, kT, &ezBB7)
+var smwkv = f("chargeDateOffset", &iFXf9, nil, nil, ks, &emwkv)
+var somNg = f("chargePercentage", &iFXf9, nil, nil, ks, &eomNg)
+var sfbG0 = f("dayOfMonth", &pInteger, nil, nil, ki, &efbG0)
+var sAgre = s(&iAgre, &mAgre, nil, kL, &eAgre)
+var shgLD = f("member", &izBB7, &mzBB7, nil, kT, &ehgLD)
+var sD7QU = s(&iD7QU, &mD7QU, nil, kT, &eD7QU)
+var sq6Dw = f("id", &ivKub, nil, nil, ks, &eq6Dw)
+var s8ksv = f("type", &iw9hC, &mw9hC, nil, ke, &e8ksv)
+var s5Nou = f("currencyCode", &iqulV, nil, nil, ks, &e5Nou)
+var sIOM9 = f("schedule", &icCbR, &mcCbR, nil, kL, &eIOM9)
+var sRAPA = s(&iRAPA, &mRAPA, nil, kT, &eRAPA)
+var sDfcr = f("schedule", &iAgre, &mAgre, nil, kL, &eDfcr)
+var smN9c = s(&imN9c, &mmN9c, nil, kT, &emN9c)
+var sePzy = f("minimumValue", &iFXf9, nil, nil, ks, &eePzy)
+var s10HA = f("maximumValue", &iFXf9, nil, nil, ks, &e10HA)
+var sVdmD = f("defaultValue", &iFXf9, nil, nil, ks, &eVdmD)
+var st4bx = s(&it4bx, &mt4bx, nil, kU, &et4bx)
+var sjb3B = f("fixedPercentage", &i6TJD, &m6TJD, nil, kT, &ejb3B)
+var sIOqM = f("percentageRange", &imN9c, &mmN9c, nil, kT, &eIOqM)
+var syAUn = s(&iyAUn, &myAUn, nil, kT, &eyAUn)
+var scD4a = f("pricingModelType", &iQJLH, &mQJLH, nil, ke, &ecD4a)
+var sTVqr = f("displayName", &i5PaG, nil, nil, ks, &eTVqr)
+var sJ4JM = s(&iJ4JM, &mJ4JM, nil, kL, &eJ4JM)
+var skPPS = f("member", &iyAUn, &myAUn, nil, kT, &ekPPS)
+var sQJLH = s(&iQJLH, &mQJLH, nil, ke, &eQJLH)
+var s1XjS = f("USAGE", &pUnit, nil, nil, kT, &e1XjS)
+var sYO19 = f("CONTRACT", &pUnit, nil, nil, kT, &eYO19)
+var swS0p = f("BYOL", &pUnit, nil, nil, kT, &ewS0p)
+var sc7IM = f("FREE", &pUnit, nil, nil, kT, &ec7IM)
+var snD7l = s(&inD7l, &mnD7l, nil, kT, &enD7l)
+var s1Q1D = f("pricingUnitType", &iQlol, &mQlol, nil, ke, &e1Q1D)
+var sxXCR = f("displayName", &i5PaG, nil, nil, ks, &exXCR)
+var s3DjJ = s(&i3DjJ, &m3DjJ, nil, kL, &e3DjJ)
+var s8kVs = f("member", &inD7l, &mnD7l, nil, kT, &e8kVs)
+var sQlol = s(&iQlol, &mQlol, nil, ke, &eQlol)
+var sqVUA = f("USERS", &pUnit, nil, nil, kT, &eqVUA)
+var sLoUH = f("HOSTS", &pUnit, nil, nil, kT, &eLoUH)
+var sDUes = f("BANDWIDTH", &pUnit, nil, nil, kT, &eDUes)
+var sA2J2 = f("DATA", &pUnit, nil, nil, kT, &eA2J2)
+var slIse = f("TIERS", &pUnit, nil, nil, kT, &elIse)
+var s0qpd = f("REQUESTS", &pUnit, nil, nil, kT, &e0qpd)
+var spW7V = f("UNITS", &pUnit, nil, nil, kT, &epW7V)
+var skokM = s(&ikokM, nil, nil, ks, &ekokM)
+var sqvsl = s(&iqvsl, &mqvsl, nil, kT, &eqvsl)
+var sEdo0 = f("productId", &ikokM, nil, nil, ks, &eEdo0)
+var sqn7i = f("productName", &i5PaG, nil, nil, ks, &eqn7i)
+var sgyJJ = f("manufacturer", &i0GH2, &m0GH2, nil, kT, &egyJJ)
+var s7d4N = s(&i7d4N, &m7d4N, nil, kT, &e7d4N)
+var sSmqX = f("fulfillmentOptionId", &pString, nil, nil, ks, &eSmqX)
+var sb4Cg = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eb4Cg)
+var s9Gnt = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &e9Gnt)
+var sxHr1 = s(&ixHr1, &mxHr1, nil, kT, &exHr1)
+var sOBfO = f("title", &i5PaG, nil, nil, ks, &eOBfO)
+var sX0j5 = f("url", &imidu, nil, nil, ks, &eX0j5)
+var sCJtv = f("description", &ib049, nil, nil, ks, &eCJtv)
+var s8xhK = s(&i8xhK, &m8xhK, nil, kT, &e8xhK)
+var s3VU0 = f("title", &i5PaG, nil, nil, ks, &e3VU0)
+var s82As = f("url", &imidu, nil, nil, ks, &e82As)
+var srWN0 = f("preview", &imidu, nil, nil, ks, &erWN0)
+var s2PV4 = f("thumbnail", &imidu, nil, nil, ks, &e2PV4)
+var suhed = f("description", &ib049, nil, nil, ks, &euhed)
+var sAaNk = s(&iAaNk, &mAaNk, nil, kU, &eAaNk)
+var sX17K = f("embeddedImage", &ixHr1, &mxHr1, nil, kT, &eX17K)
+var svpTJ = f("embeddedVideo", &i8xhK, &m8xhK, nil, kT, &evpTJ)
+var svIDq = s(&ivIDq, &mvIDq, nil, kL, &evIDq)
+var sc4yr = f("member", &iAaNk, &mAaNk, nil, kU, &ec4yr)
+var sJqOn = s(&iJqOn, &mJqOn, nil, kT, &eJqOn)
+var sXv2X = f("indicatorType", &ix2A6, &mx2A6, nil, ke, &eXv2X)
+var sfJCn = s(&ifJCn, &mfJCn, nil, kL, &efJCn)
+var so4IE = f("member", &iJqOn, &mJqOn, nil, kT, &eo4IE)
+var sx2A6 = s(&ix2A6, &mx2A6, nil, ke, &ex2A6)
+var sROcM = f("NOT_AVAILABLE_FOR_SUBSCRIPTION", &pUnit, nil, nil, kT, &eROcM)
+var sryIo = f("AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION", &pUnit, nil, nil, kT, &eryIo)
+var s51cx = s(&i51cx, &m51cx, nil, kT, &e51cx)
+var sezvh = f("product", &iqvsl, &mqvsl, nil, kT, &eezvh)
+var sYwbh = f("offer", &iM71S, &mM71S, nil, kT, &eYwbh)
+var sHP95 = f("offerSet", &imHhk, &mmHhk, nil, kT, &eHP95)
+var s6qWa = s(&i6qWa, &m6qWa, nil, kL, &e6qWa)
+var sHeBc = f("member", &i51cx, &m51cx, nil, kT, &eHeBc)
+var sdBZj = s(&idBZj, &mdBZj, nil, kT, &edBZj)
+var slmZQ = f("displayName", &i5PaG, nil, nil, ks, &elmZQ)
+var slvpt = f("badgeType", &inZ5K, &mnZ5K, nil, ke, &elvpt)
+var szjHw = s(&izjHw, &mzjHw, nil, kL, &ezjHw)
+var sAoOv = f("member", &idBZj, &mdBZj, nil, kT, &eAoOv)
+var snZ5K = s(&inZ5K, &mnZ5K, nil, ke, &enZ5K)
+var sO9Wf = f("PRIVATE_PRICING", &pUnit, nil, nil, kT, &eO9Wf)
+var s7Xac = f("FUTURE_DATED", &pUnit, nil, nil, kT, &e7Xac)
+var supzj = f("REPLACEMENT_OFFER", &pUnit, nil, nil, kT, &eupzj)
+var scZGm = f("AUTO_RENEW", &pUnit, nil, nil, kT, &ecZGm)
+var sDI18 = s(&iDI18, &mDI18, nil, kT, &eDI18)
+var spwyo = f("filterType", &iMlU7, &mMlU7, nil, ke, &epwyo)
+var s3cMD = f("filterValues", &imzSI, &mmzSI, nil, kL, &e3cMD)
+var sVs6d = s(&iVs6d, &mVs6d, nil, kL, &eVs6d)
+var spY8Z = f("member", &iDI18, &mDI18, nil, kT, &epY8Z)
+var sMlU7 = s(&iMlU7, &mMlU7, nil, ke, &eMlU7)
+var sAAVl = f("PRODUCT_ID", &pUnit, nil, nil, kT, &eAAVl)
+var sY48P = f("SELLER_OF_RECORD_PROFILE_ID", &pUnit, nil, nil, kT, &eY48P)
+var sfi7Y = f("PURCHASE_OPTION_TYPE", &pUnit, nil, nil, kT, &efi7Y)
+var shT06 = f("VISIBILITY_SCOPE", &pUnit, nil, nil, kT, &ehT06)
+var svZOq = f("AVAILABILITY_STATUS", &pUnit, nil, nil, kT, &evZOq)
+var s8zPT = s(&i8zPT, nil, nil, ks, &e8zPT)
+var smzSI = s(&imzSI, &mmzSI, nil, kL, &emzSI)
+var sHAMf = f("member", &i8zPT, nil, nil, ks, &eHAMf)
+var spyhx = s(&ipyhx, &mpyhx, nil, kT, &epyhx)
+var sGYHx = f("purchaseOptionId", &i5PaG, nil, nil, ks, &eGYHx)
+var sbaFA = f("catalog", &iefW5, nil, nil, ks, &ebaFA)
+var sO3eO = f("purchaseOptionType", &iSckM, &mSckM, nil, ke, &eO3eO)
+var sIkv1 = f("purchaseOptionName", &i5PaG, nil, nil, ks, &eIkv1)
+var slevj = f("availableFromTime", &pTimestamp, nil, nil, kt, &elevj)
+var sYLAZ = f("expirationTime", &pTimestamp, nil, nil, kt, &eYLAZ)
+var sKkBx = f("sellerOfRecord", &i0GH2, &m0GH2, nil, kT, &eKkBx)
+var sosTv = f("badges", &izjHw, &mzjHw, nil, kL, &eosTv)
+var sQmJF = f("associatedEntities", &i6qWa, &m6qWa, nil, kL, &eQmJF)
+var spDkW = s(&ipDkW, &mpDkW, nil, kL, &epDkW)
+var s1xJy = f("member", &ipyhx, &mpyhx, nil, kT, &e1xJy)
+var sSckM = s(&iSckM, &mSckM, nil, ke, &eSckM)
+var sOI90 = f("OFFER", &pUnit, nil, nil, kT, &eOI90)
+var shsxx = f("OFFERSET", &pUnit, nil, nil, kT, &ehsxx)
+var sl5OM = s(&il5OM, &ml5OM, nil, ke, &el5OM)
+var svKV8 = f("ALLOWED", &pUnit, nil, nil, kT, &evKV8)
+var sv49d = f("DISALLOWED", &pUnit, nil, nil, kT, &ev49d)
+var sogEZ = s(&iogEZ, &mogEZ, nil, kT, &eogEZ)
+var sRDDM = f("dimensionKey", &iFXf9, nil, nil, ks, &eRDDM)
+var sv0RO = f("displayName", &iFXf9, nil, nil, ks, &ev0RO)
+var sRGsD = f("description", &iFXf9, nil, nil, ks, &eRGsD)
+var sKksb = f("dimensionLabels", &iix7c, &mix7c, nil, kL, &eKksb)
+var s0XP4 = f("unit", &iFXf9, nil, nil, ks, &e0XP4)
+var sEUx8 = f("price", &iFXf9, nil, nil, ks, &eEUx8)
+var scYCQ = f("regionalPrices", &iteEf, &mteEf, nil, kL, &ecYCQ)
+var sRIfS = s(&iRIfS, &mRIfS, nil, kL, &eRIfS)
+var sDlS6 = f("member", &iogEZ, &mogEZ, nil, kT, &eDlS6)
+var sZDQk = s(&iZDQk, &mZDQk, nil, kT, &eZDQk)
+var sSsPY = f("id", &ivKub, nil, nil, ks, &eSsPY)
+var sLbQe = f("type", &iw9hC, &mw9hC, nil, ke, &eLbQe)
+var sHRum = f("currencyCode", &iqulV, nil, nil, ks, &eHRum)
+var sIJDs = f("billingPeriod", &iPkEv, &mPkEv, nil, ke, &eIJDs)
+var se9EO = f("price", &iFXf9, nil, nil, ks, &ee9EO)
+var sT5NI = s(&iT5NI, &mT5NI, nil, kT, &eT5NI)
+var s89kz = f("region", &pString, nil, nil, ks, &e89kz)
+var sTDzD = f("displayName", &iFXf9, nil, nil, ks, &eTDzD)
+var sTBlT = f("price", &iFXf9, nil, nil, ks, &eTBlT)
+var steEf = s(&iteEf, &mteEf, nil, kL, &eteEf)
+var sVpP0 = f("member", &iT5NI, &mT5NI, nil, kT, &eVpP0)
+var s3vAQ = s(&i3vAQ, &m3vAQ, nil, kT, &e3vAQ)
+var ssNAd = f("id", &ivKub, nil, nil, ks, &esNAd)
+var sLSYk = f("type", &iw9hC, &mw9hC, nil, ke, &eLSYk)
+var sSfVR = f("maxRenewals", &pInteger, nil, nil, ki, &eSfVR)
+var sWH0P = f("lockoutPeriod", &iFXf9, nil, nil, ks, &eWH0P)
+var sAKkE = f("adjustmentDeadline", &iFXf9, nil, nil, ks, &eAKkE)
+var sKZ6v = f("priceIncrease", &it4bx, &mt4bx, nil, kU, &eKZ6v)
+var sw25P = f("termTemplates", &iTtEO, &mTtEO, nil, kL, &ew25P)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var sFGcC = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eFGcC)
+var sWy6c = f("contentType", &iphCR, &mphCR, nil, ke, &eWy6c)
+var skpv2 = f("value", &i5PaG, nil, nil, ks, &ekpv2)
+var sX6qA = f("displayName", &ib049, nil, nil, ks, &eX6qA)
+var sphCR = s(&iphCR, &mphCR, nil, ke, &ephCR)
+var sudnw = f("EMAIL", &pUnit, nil, nil, kT, &eudnw)
+var sjI7K = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &ejI7K)
+var sxjNE = f("LINK", &pUnit, nil, nil, kT, &exjNE)
+var s1iL7 = f("OTHER", &pUnit, nil, nil, kT, &e1iL7)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iUqyo, &mUqyo, nil, kT, &eDzJt)
+var svunP = s(&ivunP, &mvunP, &t13, kT, &evunP)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var s5DzA = f("MANUFACTURER_SUPPORT", &pUnit, nil, nil, kT, &e5DzA)
+var sSegZ = f("MANUFACTURER_INSTRUCTIONS", &pUnit, nil, nil, kT, &eSegZ)
+var sA0hI = s(&iA0hI, &mA0hI, nil, ke, &eA0hI)
+var sYRVa = f("AWS_MARKETPLACE", &pUnit, nil, nil, kT, &eYRVa)
+var sHs6E = f("G2", &pUnit, nil, nil, kT, &eHs6E)
+var snGQl = f("PEERSPOT", &pUnit, nil, nil, kT, &enGQl)
+var smEWu = s(&imEWu, &mmEWu, nil, kT, &emEWu)
+var sUE6A = f("sourceName", &i5PaG, nil, nil, ks, &eUE6A)
+var sGQHu = f("sourceId", &iA0hI, &mA0hI, nil, ke, &eGQHu)
+var sQbQU = f("sourceUrl", &imidu, nil, nil, ks, &eQbQU)
+var sVS6o = f("averageRating", &i5PaG, nil, nil, ks, &eVS6o)
+var stfTK = f("totalReviews", &iWLbd, nil, nil, kl, &etfTK)
+var sT7xQ = s(&iT7xQ, &mT7xQ, nil, kL, &eT7xQ)
+var sImx2 = f("member", &imEWu, &mmEWu, nil, kT, &eImx2)
+var s3hJ4 = s(&i3hJ4, &m3hJ4, nil, kT, &e3hJ4)
+var sv5qd = f("reviewSourceSummaries", &iT7xQ, &mT7xQ, nil, kL, &ev5qd)
+var s3l6t = s(&i3l6t, &m3l6t, nil, kT, &e3l6t)
+var sNAyH = f("templateName", &pString, nil, nil, ks, &eNAyH)
+var sd1Dj = f("description", &pString, nil, nil, ks, &ed1Dj)
+var sfIwu = f("defaultStackName", &pString, nil, nil, ks, &efIwu)
+var sJ3Ua = f("templateUrl", &imidu, nil, nil, ks, &eJ3Ua)
+var sPwT1 = f("iamPolicy", &pString, nil, nil, ks, &ePwT1)
+var s2bFr = s(&i2bFr, &m2bFr, nil, kU, &e2bFr)
+var swqD0 = f("cloudFormationDeploymentTemplate", &i3l6t, &m3l6t, nil, kT, &ewqD0)
+var sKkrV = s(&iKkrV, &mKkrV, nil, kL, &eKkrV)
+var sWaWp = f("member", &i2bFr, &m2bFr, nil, kU, &eWaWp)
+var sT6t9 = s(&iT6t9, &mT6t9, nil, kT, &eT6t9)
+var sL7jV = f("fulfillmentOptionId", &pString, nil, nil, ks, &eL7jV)
+var shPIc = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &ehPIc)
+var sxSjp = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &exSjp)
+var suZr7 = f("fulfillmentUrl", &pString, nil, nil, ks, &euZr7)
+var sVLAM = f("usageInstructions", &pString, nil, nil, ks, &eVLAM)
+var spgPl = f("availableFromTime", &pTimestamp, nil, nil, kt, &epgPl)
+var slhs1 = f("launchUrl", &imidu, nil, nil, ks, &elhs1)
+var sQWqO = f("quickLaunch", &idNF0, &mdNF0, nil, ke, &eQWqO)
+var sSYkZ = f("deploymentTemplates", &iKkrV, &mKkrV, nil, kL, &eSYkZ)
+var sdNF0 = s(&idNF0, &mdNF0, nil, ke, &edNF0)
+var syIc4 = f("ENABLED", &pUnit, nil, nil, kT, &eyIc4)
+var sKFQD = f("DISABLED", &pUnit, nil, nil, kT, &eKFQD)
+var s9jR0 = s(&i9jR0, &m9jR0, nil, kT, &e9jR0)
+var svoAP = f("fulfillmentOptionId", &pString, nil, nil, ks, &evoAP)
+var sy48G = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &ey48G)
+var sZ4Iz = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &eZ4Iz)
+var siWFJ = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &eiWFJ)
+var sLDFK = f("releaseNotes", &pString, nil, nil, ks, &eLDFK)
+var swpAQ = f("usageInstructions", &pString, nil, nil, ks, &ewpAQ)
+var sKmwS = f("recommendation", &iVN9y, &mVN9y, nil, kT, &eKmwS)
+var sVN9y = s(&iVN9y, &mVN9y, nil, kT, &eVN9y)
+var s4cGM = f("recommendedBatchTransformInstanceType", &pString, nil, nil, ks, &e4cGM)
+var ssKnK = f("recommendedRealtimeInferenceInstanceType", &pString, nil, nil, ks, &esKnK)
+var soRKS = f("recommendedTrainingInstanceType", &pString, nil, nil, ks, &eoRKS)
+var s9dZP = s(&i9dZP, &m9dZP, nil, kL, &e9dZP)
+var sslr6 = f("member", &pString, nil, nil, ks, &eslr6)
+var sM8nx = s(&iM8nx, &mM8nx, nil, kT, &eM8nx)
+var sflD5 = f("fulfillmentOptionId", &pString, nil, nil, ks, &eflD5)
+var sro1t = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &ero1t)
+var snG0x = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &enG0x)
+var s4chH = f("fulfillmentOptionVersion", &pString, nil, nil, ks, &e4chH)
+var sGfHG = f("releaseNotes", &pString, nil, nil, ks, &eGfHG)
+var s0DLk = f("usageInstructions", &pString, nil, nil, ks, &e0DLk)
+var sQCpj = f("recommendation", &iOA5f, &mOA5f, nil, kT, &eQCpj)
+var sDRX7 = f("supportedContentTypes", &i9dZP, &m9dZP, nil, kL, &eDRX7)
+var sm1sX = f("supportedResponseMimeTypes", &i4rZu, &m4rZu, nil, kL, &em1sX)
+var sOA5f = s(&iOA5f, &mOA5f, nil, kT, &eOA5f)
+var sFvjW = f("recommendedBatchTransformInstanceType", &pString, nil, nil, ks, &eFvjW)
+var sRKhh = f("recommendedRealtimeInferenceInstanceType", &pString, nil, nil, ks, &eRKhh)
+var s4rZu = s(&i4rZu, &m4rZu, nil, kL, &e4rZu)
+var sOje2 = f("member", &pString, nil, nil, ks, &eOje2)
+var sxVXL = s(&ixVXL, &mxVXL, nil, kT, &exVXL)
+var sO4or = f("chargeDate", &pTimestamp, nil, nil, kt, &eO4or)
+var siUsD = f("chargeAmount", &iFXf9, nil, nil, ks, &eiUsD)
+var scCbR = s(&icCbR, &mcCbR, nil, kL, &ecCbR)
+var sWfbd = f("member", &ixVXL, &mxVXL, nil, kT, &eWfbd)
+var sMznB = s(&iMznB, &mMznB, nil, ke, &eMznB)
+var s52IZ = f("AVERAGE_CUSTOMER_RATING", &pUnit, nil, nil, kT, &e52IZ)
+var sD20J = f("CATEGORY", &pUnit, nil, nil, kT, &eD20J)
+var s3ppf = f("PUBLISHER", &pUnit, nil, nil, kT, &e3ppf)
+var sy5bv = f("FULFILLMENT_OPTION_TYPE", &pUnit, nil, nil, kT, &ey5bv)
+var srLq2 = f("PRICING_MODEL", &pUnit, nil, nil, kT, &erLq2)
+var sqlFL = f("PRICING_UNIT", &pUnit, nil, nil, kT, &eqlFL)
+var swB3c = f("DEPLOYED_ON_AWS", &pUnit, nil, nil, kT, &ewB3c)
+var s9wbk = f("NUMBER_OF_PRODUCTS", &pUnit, nil, nil, kT, &e9wbk)
+var s0RsX = f("CERTIFICATES", &pUnit, nil, nil, kT, &e0RsX)
+var svJMj = f("SPECIALIZATION", &pUnit, nil, nil, kT, &evJMj)
+var sFmHI = f("SPECIALIZATION_CATEGORY", &pUnit, nil, nil, kT, &eFmHI)
+var sx1YU = f("SELLER_ENGAGEMENT", &pUnit, nil, nil, kT, &ex1YU)
+var s442R = f("TRUST_CENTER", &pUnit, nil, nil, kT, &e442R)
+var sBfqS = s(&iBfqS, &mBfqS, nil, kT, &eBfqS)
+var srJoQ = f("filterType", &iH3hn, &mH3hn, nil, ke, &erJoQ)
+var sHA6G = f("filterValues", &ibhRt, &mbhRt, nil, kL, &eHA6G)
+var spYwG = s(&ipYwG, &mpYwG, nil, kL, &epYwG)
+var sVNb9 = f("member", &iBfqS, &mBfqS, nil, kT, &eVNb9)
+var sH3hn = s(&iH3hn, &mH3hn, nil, ke, &eH3hn)
+var svjJv = f("MIN_AVERAGE_CUSTOMER_RATING", &pUnit, nil, nil, kT, &evjJv)
+var sxu4R = f("MAX_AVERAGE_CUSTOMER_RATING", &pUnit, nil, nil, kT, &exu4R)
+var sH0mt = f("CATEGORY", &pUnit, nil, nil, kT, &eH0mt)
+var s4tNR = f("PUBLISHER", &pUnit, nil, nil, kT, &e4tNR)
+var s4HjS = f("FULFILLMENT_OPTION_TYPE", &pUnit, nil, nil, kT, &e4HjS)
+var sJehA = f("PRICING_MODEL", &pUnit, nil, nil, kT, &eJehA)
+var srA2M = f("PRICING_UNIT", &pUnit, nil, nil, kT, &erA2M)
+var sWdSc = f("DEPLOYED_ON_AWS", &pUnit, nil, nil, kT, &eWdSc)
+var sXrnN = f("NUMBER_OF_PRODUCTS", &pUnit, nil, nil, kT, &eXrnN)
+var s7Yz9 = f("CERTIFICATES", &pUnit, nil, nil, kT, &e7Yz9)
+var sD0RL = f("PRODUCT_ID", &pUnit, nil, nil, kT, &eD0RL)
+var sDtqk = f("SPECIALIZATION", &pUnit, nil, nil, kT, &eDtqk)
+var sRs41 = f("SPECIALIZATION_CATEGORY", &pUnit, nil, nil, kT, &eRs41)
+var sguP8 = f("SELLER_ENGAGEMENT", &pUnit, nil, nil, kT, &eguP8)
+var sumRc = f("TRUST_CENTER", &pUnit, nil, nil, kT, &eumRc)
+var swdfm = s(&iwdfm, nil, nil, ks, &ewdfm)
+var sbhRt = s(&ibhRt, &mbhRt, nil, kL, &ebhRt)
+var srYeo = f("member", &iwdfm, nil, nil, ks, &erYeo)
+var sjCkr = s(&ijCkr, &mjCkr, nil, ke, &ejCkr)
+var s9YHX = f("RELEVANCE", &pUnit, nil, nil, kT, &e9YHX)
+var sKGlm = f("AVERAGE_CUSTOMER_RATING", &pUnit, nil, nil, kT, &eKGlm)
+var s3m1v = s(&i3m1v, &m3m1v, nil, ke, &e3m1v)
+var svCzt = f("DESCENDING", &pUnit, nil, nil, kT, &evCzt)
+var sMoql = f("ASCENDING", &pUnit, nil, nil, kT, &eMoql)
+var sOEfH = s(&iOEfH, nil, nil, ks, &eOEfH)
+var spdmy = s(&ipdmy, &mpdmy, nil, kT, &epdmy)
+var sB5cT = f("type", &iGiGl, &mGiGl, nil, ke, &eB5cT)
+var sK92r = f("value", &iFXf9, nil, nil, ks, &eK92r)
+var sGiGl = s(&iGiGl, &mGiGl, nil, ke, &eGiGl)
+var seGec = f("DURATION", &pUnit, nil, nil, kT, &eeGec)
+var syd0U = s(&iyd0U, &myd0U, nil, kT, &eyd0U)
+var sOtIO = f("engagementType", &ij7xu, &mj7xu, nil, ke, &eOtIO)
+var sdenE = f("contentType", &iNeV4, &mNeV4, nil, ke, &edenE)
+var s5fDF = f("value", &i5PaG, nil, nil, ks, &e5fDF)
+var sNeV4 = s(&iNeV4, &mNeV4, nil, ke, &eNeV4)
+var sj5W5 = f("LINK", &pUnit, nil, nil, kT, &ej5W5)
+var s3me5 = s(&i3me5, &m3me5, nil, kL, &e3me5)
+var szYUF = f("member", &iyd0U, &myd0U, nil, kT, &ezYUF)
+var sj7xu = s(&ij7xu, &mj7xu, nil, ke, &ej7xu)
+var sp1zF = f("REQUEST_FOR_PRIVATE_OFFER", &pUnit, nil, nil, kT, &ep1zF)
+var sLGAq = f("REQUEST_FOR_DEMO", &pUnit, nil, nil, kT, &eLGAq)
+var sPLNK = f("EXPRESS_PRIVATE_OFFER", &pUnit, nil, nil, kT, &ePLNK)
+var sdDsb = f("BUY_NOW", &pUnit, nil, nil, kT, &edDsb)
+var sZume = f("TRY_FOR_FREE", &pUnit, nil, nil, kT, &eZume)
+var s0GH2 = s(&i0GH2, &m0GH2, nil, kT, &e0GH2)
+var saSSQ = f("sellerProfileId", &iyGpv, nil, nil, ks, &eaSSQ)
+var syfqd = f("displayName", &i5PaG, nil, nil, ks, &eyfqd)
+var syGpv = s(&iyGpv, nil, nil, ks, &eyGpv)
+var s3mP4 = s(&i3mP4, &m3mP4, nil, kT, &e3mP4)
+var szsG7 = f("specializationId", &iGsUn, nil, nil, ks, &ezsG7)
+var s3cYB = f("specializationName", &i5PaG, nil, nil, ks, &e3cYB)
+var s659w = f("description", &i5PaG, nil, nil, ks, &e659w)
+var sGBei = f("specializationTypes", &iNTvp, &mNTvp, nil, kL, &eGBei)
+var sIiDG = f("caseStudyIds", &iLIdV, &mLIdV, nil, kL, &eIiDG)
+var sr4LM = s(&ir4LM, &mr4LM, nil, kT, &er4LM)
+var sXaFO = f("specializationCategoryId", &iGsUn, nil, nil, ks, &eXaFO)
+var sEFRa = f("specializationCategoryName", &i5PaG, nil, nil, ks, &eEFRa)
+var seAn1 = f("parentSpecializationId", &iGsUn, nil, nil, ks, &eeAn1)
+var shDFM = s(&ihDFM, &mhDFM, nil, kU, &ehDFM)
+var sYl1c = f("specialization", &i3mP4, &m3mP4, nil, kT, &eYl1c)
+var sRiKF = f("specializationCategory", &ir4LM, &mr4LM, nil, kT, &eRiKF)
+var sGsUn = s(&iGsUn, nil, nil, ks, &eGsUn)
+var sT3UQ = s(&iT3UQ, &mT3UQ, nil, ke, &eT3UQ)
+var sjEt7 = f("USE_CASE", &pUnit, nil, nil, kT, &ejEt7)
+var sq9wn = f("INDUSTRY", &pUnit, nil, nil, kT, &eq9wn)
+var sTBpR = f("SERVICES", &pUnit, nil, nil, kT, &eTBpR)
+var sq40p = s(&iq40p, &mq40p, nil, kT, &eq40p)
+var sRHW9 = f("specializationType", &iT3UQ, &mT3UQ, nil, ke, &eRHW9)
+var syyp3 = f("displayName", &i5PaG, nil, nil, ks, &eyyp3)
+var sNTvp = s(&iNTvp, &mNTvp, nil, kL, &eNTvp)
+var sy6ed = f("member", &iq40p, &mq40p, nil, kT, &ey6ed)
+var sZMDs = s(&iZMDs, &mZMDs, nil, kT, &eZMDs)
+var sVw3O = f("id", &ivKub, nil, nil, ks, &eVw3O)
+var slGv6 = f("type", &iw9hC, &mw9hC, nil, ke, &elGv6)
+var ssNVy = f("refundPolicy", &iFXf9, nil, nil, ks, &esNVy)
+var svKub = s(&ivKub, nil, nil, ks, &evKub)
+var sdyLU = s(&idyLU, &mdyLU, nil, kU, &edyLU)
+var s6fgv = f("paymentScheduleTermTemplate", &iRAPA, &mRAPA, nil, kT, &e6fgv)
+var sTtEO = s(&iTtEO, &mTtEO, nil, kL, &eTtEO)
+var swOhP = f("member", &idyLU, &mdyLU, nil, kU, &ewOhP)
+var sw9hC = s(&iw9hC, &mw9hC, nil, ke, &ew9hC)
+var sUqcw = f("BYOL_PRICING_TERM", &pUnit, nil, nil, kT, &eUqcw)
+var saZZy = f("CONFIGURABLE_UPFRONT_PRICING_TERM", &pUnit, nil, nil, kT, &eaZZy)
+var sDaUX = f("FIXED_UPFRONT_PRICING_TERM", &pUnit, nil, nil, kT, &eDaUX)
+var sydy1 = f("USAGE_BASED_PRICING_TERM", &pUnit, nil, nil, kT, &eydy1)
+var so5es = f("FREE_TRIAL_PRICING_TERM", &pUnit, nil, nil, kT, &eo5es)
+var s6Td9 = f("LEGAL_TERM", &pUnit, nil, nil, kT, &e6Td9)
+var s32Gn = f("PAYMENT_SCHEDULE_TERM", &pUnit, nil, nil, kT, &e32Gn)
+var szZVX = f("RECURRING_PAYMENT_TERM", &pUnit, nil, nil, kT, &ezZVX)
+var sMQaB = f("RENEWAL_TERM", &pUnit, nil, nil, kT, &eMQaB)
+var sFqOj = f("SUPPORT_TERM", &pUnit, nil, nil, kT, &eFqOj)
+var s0euS = f("VALIDITY_TERM", &pUnit, nil, nil, kT, &e0euS)
+var sM9Xf = f("VARIABLE_PAYMENT_TERM", &pUnit, nil, nil, kT, &eM9Xf)
+var sMTOY = f("NET_PAYMENT_TERM", &pUnit, nil, nil, kT, &eMTOY)
+var sOkKV = s(&iOkKV, &mOkKV, &t14, kT, &eOkKV)
+var sJb8b = f("message", &i9iqi, nil, nil, ks, &eJb8b)
+var ss2B2 = s(&is2B2, &ms2B2, nil, kT, &es2B2)
+var sS6wy = f("certificationType", &i5PaG, nil, nil, ks, &eS6wy)
+var sTmsV = f("displayName", &i5PaG, nil, nil, ks, &eTmsV)
+var sAJFM = f("logoUrl", &imidu, nil, nil, ks, &eAJFM)
+var sxAlk = s(&ixAlk, &mxAlk, nil, kT, &exAlk)
+var sc2Yb = f("certificationType", &i5PaG, nil, nil, ks, &ec2Yb)
+var sdqWP = f("displayName", &i5PaG, nil, nil, ks, &edqWP)
+var sQ1XJ = f("logoUrl", &imidu, nil, nil, ks, &eQ1XJ)
+var sYLLw = s(&iYLLw, &mYLLw, nil, kL, &eYLLw)
+var saprP = f("member", &ixAlk, &mxAlk, nil, kT, &eaprP)
+var sKGDg = s(&iKGDg, &mKGDg, nil, kT, &eKGDg)
+var sJa7v = f("name", &i5PaG, nil, nil, ks, &eJa7v)
+var so1Sz = f("description", &pString, nil, nil, ks, &eo1Sz)
+var sXUvm = f("domains", &iZdp1, &mZdp1, nil, kL, &eXUvm)
+var std8s = s(&itd8s, &mtd8s, nil, ke, &etd8s)
+var sPDmH = f("SECURITY", &pUnit, nil, nil, kT, &ePDmH)
+var sTlGU = f("AI_GOVERNANCE", &pUnit, nil, nil, kT, &eTlGU)
+var s5WS4 = f("RESILIENCE", &pUnit, nil, nil, kT, &e5WS4)
+var sZdp1 = s(&iZdp1, &mZdp1, nil, kL, &eZdp1)
+var su3Kt = f("member", &itd8s, &mtd8s, nil, ke, &eu3Kt)
+var sHjyC = s(&iHjyC, &mHjyC, nil, ke, &eHjyC)
+var sfvQf = f("DOWNLOAD", &pUnit, nil, nil, kT, &efvQf)
+var sEwh4 = f("VIEW", &pUnit, nil, nil, kT, &eEwh4)
+var sTbR1 = f("REQUEST_ACCESS", &pUnit, nil, nil, kT, &eTbR1)
+var sqCvx = s(&iqCvx, &mqCvx, nil, kT, &eqCvx)
+var szRIL = f("contentType", &iphCR, &mphCR, nil, ke, &ezRIL)
+var s2DY7 = f("value", &pString, nil, nil, ks, &e2DY7)
+var s9enV = f("displayName", &pString, nil, nil, ks, &e9enV)
+var s7uao = f("subjectArea", &i5PaG, nil, nil, ks, &e7uao)
+var svsBl = f("accessType", &iHjyC, &mHjyC, nil, ke, &evsBl)
+var sg7PO = s(&ig7PO, &mg7PO, nil, kT, &eg7PO)
+var sK8ac = f("question", &i5PaG, nil, nil, ks, &eK8ac)
+var s81Xe = f("answer", &pString, nil, nil, ks, &e81Xe)
+var sIdZO = f("subjectArea", &i5PaG, nil, nil, ks, &eIdZO)
+var sexOL = s(&iexOL, &mexOL, nil, ke, &eexOL)
+var sYJLc = f("DRATA", &pUnit, nil, nil, kT, &eYJLc)
+var symrL = f("VANTA", &pUnit, nil, nil, kT, &eymrL)
+var swQ3Q = f("OTHER", &pUnit, nil, nil, kT, &ewQ3Q)
+var sOcc3 = s(&iOcc3, &mOcc3, nil, kT, &eOcc3)
+var smZuN = f("contentType", &iphCR, &mphCR, nil, ke, &emZuN)
+var spIQ9 = f("value", &pString, nil, nil, ks, &epIQ9)
+var sYvOX = f("displayName", &pString, nil, nil, ks, &eYvOX)
+var sK2zh = f("provider", &iexOL, &mexOL, nil, ke, &eK2zh)
+var sUn5E = s(&iUn5E, &mUn5E, nil, kT, &eUn5E)
+var sjJTq = f("contentType", &iphCR, &mphCR, nil, ke, &ejJTq)
+var sNN0o = f("value", &pString, nil, nil, ks, &eNN0o)
+var s3AS8 = f("displayName", &pString, nil, nil, ks, &e3AS8)
+var s939k = f("provider", &iexOL, &mexOL, nil, ke, &e939k)
+var sTw40 = s(&iTw40, &mTw40, nil, kL, &eTw40)
+var s8f24 = f("member", &iUn5E, &mUn5E, nil, kT, &e8f24)
+var sgJyy = s(&igJyy, &mgJyy, nil, kT, &egJyy)
+var s9e6X = f("sourceSummaries", &iTw40, &mTw40, nil, kL, &e9e6X)
+var sgMkb = f("certificationSummaries", &iYLLw, &mYLLw, nil, kL, &egMkb)
+var sfUt3 = f("totalCertificationCount", &iWLbd, nil, nil, kl, &efUt3)
+var sadgz = s(&iadgz, &madgz, nil, kT, &eadgz)
+var sEljD = f("title", &i5PaG, nil, nil, ks, &eEljD)
+var sLPBN = f("description", &pString, nil, nil, ks, &eLPBN)
+var sO4Wf = f("publishedTime", &pTimestamp, nil, nil, kt, &eO4Wf)
+var s3uxG = s(&i3uxG, &m3uxG, nil, kM, &e3uxG)
+var spihV = f("key", &iMznB, &mMznB, nil, ke, &epihV)
+var sSyOJ = f("value", &ibis0, &mbis0, nil, kL, &eSyOJ)
+var smidu = s(&imidu, nil, nil, ks, &emidu)
+var sduX3 = s(&iduX3, &mduX3, nil, kT, &eduX3)
+var sLKvi = f("id", &ivKub, nil, nil, ks, &eLKvi)
+var sppp3 = f("type", &iw9hC, &mw9hC, nil, ke, &eppp3)
+var sfhxM = f("currencyCode", &iqulV, nil, nil, ks, &efhxM)
+var sfiXo = f("rateCards", &iP5VO, &mP5VO, nil, kL, &efiXo)
+var stVJG = s(&itVJG, &mtVJG, nil, kT, &etVJG)
+var sJNT7 = f("rateCard", &iRIfS, &mRIfS, nil, kL, &eJNT7)
+var sP5VO = s(&iP5VO, &mP5VO, nil, kL, &eP5VO)
+var sT0xc = f("member", &itVJG, &mtVJG, nil, kT, &eT0xc)
+var sCT4o = s(&iCT4o, &mCT4o, nil, kT, &eCT4o)
+var soqPu = f("description", &i5PaG, nil, nil, ks, &eoqPu)
+var sy340 = f("displayName", &i5PaG, nil, nil, ks, &ey340)
+var srIFC = f("value", &i5PaG, nil, nil, ks, &erIFC)
+var s4oua = s(&i4oua, &m4oua, nil, kT, &e4oua)
+var sbnDy = f("useCase", &iCT4o, &mCT4o, nil, kT, &ebnDy)
+var slaI5 = s(&ilaI5, &mlaI5, nil, kT, &elaI5)
+var sGE3f = f("displayName", &i5PaG, nil, nil, ks, &eGE3f)
+var s5Fu7 = f("value", &i5PaG, nil, nil, ks, &e5Fu7)
+var s9g9m = s(&i9g9m, &m9g9m, nil, kL, &e9g9m)
+var s5rLV = f("member", &i4oua, &m4oua, nil, kT, &e5rLV)
+var sTUDZ = s(&iTUDZ, &mTUDZ, nil, kT, &eTUDZ)
+var sROO9 = f("useCases", &iXlbx, &mXlbx, nil, kL, &eROO9)
+var sINGA = s(&iINGA, &mINGA, nil, kT, &eINGA)
+var scVz5 = f("useCase", &ilaI5, &mlaI5, nil, kT, &ecVz5)
+var sXlbx = s(&iXlbx, &mXlbx, nil, kL, &eXlbx)
+var syZx3 = f("member", &iINGA, &mINGA, nil, kT, &eyZx3)
+var sOfYK = s(&iOfYK, &mOfYK, &t15, kT, &eOfYK)
+var sCVAt = f("message", &i9iqi, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sAUby = f("INVALID_PAGINATION_TOKEN", &pUnit, nil, nil, kT, &eAUby)
+var sF38U = f("MALFORMED_REQUEST_PARAMETERS", &pUnit, nil, nil, kT, &eF38U)
+var s48SI = f("PAGINATION_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e48SI)
+var sVozv = s(&iVozv, &mVozv, nil, kT, &eVozv)
+var s4qMF = f("id", &ivKub, nil, nil, ks, &e4qMF)
+var s75WM = f("type", &iw9hC, &mw9hC, nil, ke, &e75WM)
+var s3LyW = f("agreementDuration", &iFXf9, nil, nil, ks, &e3LyW)
+var sGvDD = f("agreementEndDate", &pTimestamp, nil, nil, kt, &eGvDD)
+var sdBVQ = f("agreementStartDate", &pTimestamp, nil, nil, kt, &edBVQ)
+var sNRDV = s(&iNRDV, &mNRDV, nil, kT, &eNRDV)
+var s5nO3 = f("id", &ivKub, nil, nil, ks, &e5nO3)
+var sEExC = f("type", &iw9hC, &mw9hC, nil, ke, &eEExC)
+var sxq1t = f("currencyCode", &iqulV, nil, nil, ks, &exq1t)
+var sOMud = f("maxTotalChargeAmount", &iFXf9, nil, nil, ks, &eOMud)
+var sFbc8 = s(&iFbc8, &mFbc8, nil, kT, &eFbc8)
+var sZ74n = f("locale", &iBcH3, nil, nil, ks, &eZ74n)
+var sTI3l = f("listingId", &iKnS1, nil, nil, ks, &eTI3l)
+var sf6Su = s(&if6Su, &mf6Su, nil, kT, &ef6Su)
+var svv69 = f("locale", &iBcH3, nil, nil, ks, &evv69)
+var sJp2l = f("associatedEntities", &iZjMk, &mZjMk, nil, kL, &eJp2l)
+var spdPY = f("badges", &iijxO, &mijxO, nil, kL, &epdPY)
+var s9hFJ = f("catalog", &iefW5, nil, nil, ks, &e9hFJ)
+var sxeC5 = f("categories", &iP3bt, &mP3bt, nil, kL, &exeC5)
+var sqJ45 = f("fulfillmentOptionSummaries", &iOZCI, &mOZCI, nil, kL, &eqJ45)
+var spwHX = f("highlights", &i7P1E, &m7P1E, nil, kL, &epwHX)
+var sncNW = f("integrationGuide", &ib049, nil, nil, ks, &encNW)
+var sor2m = f("listingId", &iKnS1, nil, nil, ks, &eor2m)
+var sv9eN = f("listingName", &i5PaG, nil, nil, ks, &ev9eN)
+var stALV = f("logoThumbnailUrl", &imidu, nil, nil, ks, &etALV)
+var sHMaQ = f("longDescription", &i5PaG, nil, nil, ks, &eHMaQ)
+var sjS86 = f("pricingModels", &iJ4JM, &mJ4JM, nil, kL, &ejS86)
+var sFGiv = f("pricingUnits", &i3DjJ, &m3DjJ, nil, kL, &eFGiv)
+var s1i8G = f("promotionalMedia", &ivIDq, &mvIDq, nil, kL, &e1i8G)
+var sQVE3 = f("publisher", &i0GH2, &m0GH2, nil, kT, &eQVE3)
+var sQ6NJ = f("resources", &inbaC, &mnbaC, nil, kL, &eQ6NJ)
+var sqIRf = f("reviewSummary", &i3hJ4, &m3hJ4, nil, kT, &eqIRf)
+var scQaV = f("sellerEngagements", &i3me5, &m3me5, nil, kL, &ecQaV)
+var sSew2 = f("shortDescription", &i5PaG, nil, nil, ks, &eSew2)
+var sJR0R = f("useCases", &i9g9m, &m9g9m, nil, kL, &eJR0R)
+var snG80 = f("purchaseIndicators", &ifJCn, &mfJCn, nil, kL, &enG80)
+var s6k6j = s(&i6k6j, &m6k6j, nil, kT, &e6k6j)
+var s78sp = f("locale", &iBcH3, nil, nil, ks, &e78sp)
+var sf4IL = f("offerId", &iYCBk, nil, nil, ks, &ef4IL)
+var sJkM9 = s(&iJkM9, &mJkM9, nil, kT, &eJkM9)
+var sp9RG = f("locale", &iBcH3, nil, nil, ks, &ep9RG)
+var sbemv = f("offerId", &iYCBk, nil, nil, ks, &ebemv)
+var sU6gp = f("catalog", &iefW5, nil, nil, ks, &eU6gp)
+var sU4WP = f("offerName", &ib049, nil, nil, ks, &eU4WP)
+var sojuX = f("expirationTime", &pTimestamp, nil, nil, kt, &eojuX)
+var sO5FA = f("availableFromTime", &pTimestamp, nil, nil, kt, &eO5FA)
+var sWnBF = f("sellerOfRecord", &i0GH2, &m0GH2, nil, kT, &eWnBF)
+var svTaT = f("associatedEntities", &iOgw1, &mOgw1, nil, kL, &evTaT)
+var s7BIV = f("agreementProposalId", &iSOHn, nil, nil, ks, &e7BIV)
+var sWT4T = f("replacementAgreementId", &iSOHn, nil, nil, ks, &eWT4T)
+var szbPb = f("pricingModel", &iyAUn, &myAUn, nil, kT, &ezbPb)
+var s0z5N = f("badges", &izjHw, &mzjHw, nil, kL, &e0z5N)
+var sMS17 = s(&iMS17, &mMS17, nil, kT, &eMS17)
+var sqsfC = f("locale", &iBcH3, nil, nil, ks, &eqsfC)
+var sMgEU = f("offerSetId", &iGts6, nil, nil, ks, &eMgEU)
+var st2ab = s(&it2ab, &mt2ab, nil, kT, &et2ab)
+var sFW0J = f("locale", &iBcH3, nil, nil, ks, &eFW0J)
+var sn6l3 = f("offerSetId", &iGts6, nil, nil, ks, &en6l3)
+var sEzXJ = f("catalog", &iefW5, nil, nil, ks, &eEzXJ)
+var sLbeR = f("offerSetName", &i5PaG, nil, nil, ks, &eLbeR)
+var snFVu = f("availableFromTime", &pTimestamp, nil, nil, kt, &enFVu)
+var sqC1c = f("expirationTime", &pTimestamp, nil, nil, kt, &eqC1c)
+var sSr0G = f("buyerNotes", &ib049, nil, nil, ks, &eSr0G)
+var s4Exw = f("sellerOfRecord", &i0GH2, &m0GH2, nil, kT, &e4Exw)
+var syURq = f("badges", &izjHw, &mzjHw, nil, kL, &eyURq)
+var spLJu = f("associatedEntities", &igxEH, &mgxEH, nil, kL, &epLJu)
+var sCsht = s(&iCsht, &mCsht, nil, kT, &eCsht)
+var saPqo = f("locale", &iBcH3, nil, nil, ks, &eaPqo)
+var sZ90p = f("offerId", &iYCBk, nil, nil, ks, &eZ90p)
+var s0Kpa = f("maxResults", &pInteger, nil, nil, ki, &e0Kpa)
+var soMKS = f("nextToken", &iEW8R, nil, nil, ks, &eoMKS)
+var sLrjp = s(&iLrjp, &mLrjp, nil, kT, &eLrjp)
+var sfrk8 = f("locale", &iBcH3, nil, nil, ks, &efrk8)
+var s6ZNK = f("offerTerms", &iPRXs, &mPRXs, nil, kL, &e6ZNK)
+var secDq = f("nextToken", &iEW8R, nil, nil, ks, &eecDq)
+var stJNq = s(&itJNq, &mtJNq, nil, kT, &etJNq)
+var sIEWU = f("locale", &iBcH3, nil, nil, ks, &eIEWU)
+var sjsbp = f("productId", &ikokM, nil, nil, ks, &ejsbp)
+var sAWdc = s(&iAWdc, &mAWdc, nil, kT, &eAWdc)
+var sHE3c = f("locale", &iBcH3, nil, nil, ks, &eHE3c)
+var sTPVO = f("productId", &ikokM, nil, nil, ks, &eTPVO)
+var sjf32 = f("catalog", &iefW5, nil, nil, ks, &ejf32)
+var sszVV = f("productName", &i5PaG, nil, nil, ks, &eszVV)
+var sIh9E = f("manufacturer", &i0GH2, &m0GH2, nil, kT, &eIh9E)
+var sXal5 = f("deployedOnAws", &i8caQ, &m8caQ, nil, ke, &eXal5)
+var sUPeb = f("shortDescription", &i5PaG, nil, nil, ks, &eUPeb)
+var sO6Oz = f("longDescription", &i5PaG, nil, nil, ks, &eO6Oz)
+var s7Ada = f("logoThumbnailUrl", &imidu, nil, nil, ks, &e7Ada)
+var sJgRk = f("fulfillmentOptionSummaries", &iOZCI, &mOZCI, nil, kL, &eJgRk)
+var somwp = f("categories", &iP3bt, &mP3bt, nil, kL, &eomwp)
+var sku4Z = f("highlights", &i7P1E, &m7P1E, nil, kL, &eku4Z)
+var sgSIg = f("promotionalMedia", &ivIDq, &mvIDq, nil, kL, &egSIg)
+var sVMyR = f("resources", &inbaC, &mnbaC, nil, kL, &eVMyR)
+var sPMQ2 = f("sellerEngagements", &i3me5, &m3me5, nil, kL, &ePMQ2)
+var sQHsL = f("listingId", &iKnS1, nil, nil, ks, &eQHsL)
+var slr8A = f("purchaseIndicators", &ifJCn, &mfJCn, nil, kL, &elr8A)
+var sxUuZ = s(&ixUuZ, &mxUuZ, nil, kT, &exUuZ)
+var sHZFO = f("locale", &iBcH3, nil, nil, ks, &eHZFO)
+var s6VKB = f("productId", &ikokM, nil, nil, ks, &e6VKB)
+var sLnKW = f("maxResults", &pInteger, nil, nil, ki, &eLnKW)
+var sEGWN = f("nextToken", &iEW8R, nil, nil, ks, &eEGWN)
+var sfh5D = s(&ifh5D, &mfh5D, nil, kT, &efh5D)
+var sTwmn = f("locale", &iBcH3, nil, nil, ks, &eTwmn)
+var sjd4F = f("fulfillmentOptions", &iJRBZ, &mJRBZ, nil, kL, &ejd4F)
+var sQpvB = f("nextToken", &iEW8R, nil, nil, ks, &eQpvB)
+var swWnT = s(&iwWnT, &mwWnT, nil, kT, &ewWnT)
+var sMhNI = f("locale", &iBcH3, nil, nil, ks, &eMhNI)
+var se3gb = f("listingId", &iKnS1, nil, nil, ks, &ee3gb)
+var sZRyC = f("attributeTypes", &i71qJ, &m71qJ, nil, kL, &eZRyC)
+var sX7Ne = f("maxResults", &iXYwW, nil, nil, ki, &eX7Ne)
+var sU69r = f("nextToken", &iEW8R, nil, nil, ks, &eU69r)
+var sL921 = s(&iL921, &mL921, nil, kT, &eL921)
+var skWkv = f("locale", &iBcH3, nil, nil, ks, &ekWkv)
+var sydTR = f("listingAttributes", &ipq8n, &mpq8n, nil, kL, &eydTR)
+var sCoEa = f("nextToken", &iEW8R, nil, nil, ks, &eCoEa)
+var sgmDW = s(&igmDW, &mgmDW, nil, kT, &egmDW)
+var sqJPT = f("locale", &iBcH3, nil, nil, ks, &eqJPT)
+var s61Qb = f("filters", &iVs6d, &mVs6d, nil, kL, &e61Qb)
+var scKM7 = f("maxResults", &iXYwW, nil, nil, ki, &ecKM7)
+var sEHwF = f("nextToken", &iEW8R, nil, nil, ks, &eEHwF)
+var sGLme = s(&iGLme, &mGLme, nil, kT, &eGLme)
+var sGp5o = f("purchaseOptions", &ipDkW, &mpDkW, nil, kL, &eGp5o)
+var sSjSF = f("nextToken", &iEW8R, nil, nil, ks, &eSjSF)
+var sXm5A = s(&iXm5A, &mXm5A, nil, kT, &eXm5A)
+var swXv1 = f("locale", &iBcH3, nil, nil, ks, &ewXv1)
+var s4pWS = f("searchText", &iOEfH, nil, nil, ks, &e4pWS)
+var sIUIo = f("filters", &ipYwG, &mpYwG, nil, kL, &eIUIo)
+var sw1fp = f("facetTypes", &i8SNy, &m8SNy, nil, kL, &ew1fp)
+var s1R4Q = f("nextToken", &iEW8R, nil, nil, ks, &e1R4Q)
+var stH2x = s(&itH2x, &mtH2x, nil, kT, &etH2x)
+var spuir = f("totalResults", &iWLbd, nil, nil, kl, &epuir)
+var sid6Y = f("listingFacets", &i3uxG, &m3uxG, nil, kM, &eid6Y)
+var sfGep = f("nextToken", &iEW8R, nil, nil, ks, &efGep)
+var sWL2n = s(&iWL2n, &mWL2n, nil, kT, &eWL2n)
+var sOQCx = f("locale", &iBcH3, nil, nil, ks, &eOQCx)
+var sdIVd = f("searchText", &iOEfH, nil, nil, ks, &edIVd)
+var s9Hr4 = f("filters", &ipYwG, &mpYwG, nil, kL, &e9Hr4)
+var sSupj = f("maxResults", &iXYwW, nil, nil, ki, &eSupj)
+var sYv4k = f("sortBy", &ijCkr, &mjCkr, nil, ke, &eYv4k)
+var sSo5j = f("sortOrder", &i3m1v, &m3m1v, nil, ke, &eSo5j)
+var souMy = f("nextToken", &iEW8R, nil, nil, ks, &eouMy)
+var snrIZ = s(&inrIZ, &mnrIZ, nil, kT, &enrIZ)
+var sWQmN = f("totalResults", &iWLbd, nil, nil, kl, &eWQmN)
+var sc6PS = f("listingSummaries", &idayW, &mdayW, nil, kL, &ec6PS)
+var sTBiI = f("nextToken", &iEW8R, nil, nil, ks, &eTBiI)
+
+var GetListing = &sm5al
+
+var GetOffer = &sme62
+
+var GetOfferSet = &sUuYu
+
+var GetOfferTerms = &svq0Y
+
+var GetProduct = &sWRcw
+
+var ListFulfillmentOptions = &sw9NB
+
+var ListListingAttributes = &snEIl
+
+var ListPurchaseOptions = &si67I
+
+var SearchFacets = &swcBQ
+
+var SearchListings = &sfKix
+
+var _AWSMarketplaceDiscovery = &s9svq
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AgreementResourceId = &sSOHn
+
+var _AmazonMachineImageCidrIpAddressList = &swmm6
+var _AmazonMachineImageCidrIpAddressList_member = &sx5bt
+
+var AmazonMachineImageEbsVolume = &sFRAa
+var AmazonMachineImageEbsVolume_volumeTypes = &sUfcp
+var AmazonMachineImageEbsVolume_iops = &sbm9s
+
+var _AmazonMachineImageEbsVolumeTypeList = &spXPm
+var _AmazonMachineImageEbsVolumeTypeList_member = &sozwg
+
+var AmazonMachineImageFulfillmentOption = &sT4Qg
+var AmazonMachineImageFulfillmentOption_fulfillmentOptionId = &sjJoB
+var AmazonMachineImageFulfillmentOption_fulfillmentOptionName = &sLwj1
+var AmazonMachineImageFulfillmentOption_fulfillmentOptionVersion = &sguyF
+var AmazonMachineImageFulfillmentOption_fulfillmentOptionType = &sJMiR
+var AmazonMachineImageFulfillmentOption_fulfillmentOptionDisplayName = &sOxY4
+var AmazonMachineImageFulfillmentOption_operatingSystems = &sBP1Y
+var AmazonMachineImageFulfillmentOption_recommendation = &sBsAL
+var AmazonMachineImageFulfillmentOption_releaseNotes = &sGZeT
+var AmazonMachineImageFulfillmentOption_usageInstructions = &shVza
+var AmazonMachineImageFulfillmentOption_availableFromTime = &srAt7
+var AmazonMachineImageFulfillmentOption_accessUrlTemplate = &sZqfF
+var AmazonMachineImageFulfillmentOption_architecture = &sCwCN
+var AmazonMachineImageFulfillmentOption_amiAlias = &swiil
+var AmazonMachineImageFulfillmentOption_ebsVolume = &sStml
+var AmazonMachineImageFulfillmentOption_shortDescription = &s99g1
+
+var AmazonMachineImageOperatingSystem = &sHIKH
+var AmazonMachineImageOperatingSystem_operatingSystemFamilyName = &sTCZv
+var AmazonMachineImageOperatingSystem_operatingSystemName = &sfjnm
+var AmazonMachineImageOperatingSystem_operatingSystemVersion = &slvrT
+
+var _AmazonMachineImageOperatingSystemList = &sRY6u
+var _AmazonMachineImageOperatingSystemList_member = &sehMg
+
+var AmazonMachineImageRecommendation = &sgo3L
+var AmazonMachineImageRecommendation_instanceType = &sQJjt
+var AmazonMachineImageRecommendation_securityGroups = &sxYYB
+
+var AmazonMachineImageSecurityGroup = &slCqj
+var AmazonMachineImageSecurityGroup_protocol = &spK3y
+var AmazonMachineImageSecurityGroup_fromPort = &sX9gS
+var AmazonMachineImageSecurityGroup_toPort = &sxPIo
+var AmazonMachineImageSecurityGroup_cidrIpAddresses = &seHr4
+
+var _AmazonMachineImageSecurityGroupList = &s41Rq
+var _AmazonMachineImageSecurityGroupList_member = &sblhe
+
+var ApiFulfillmentOption = &sJsp6
+var ApiFulfillmentOption_fulfillmentOptionId = &s9q0m
+var ApiFulfillmentOption_fulfillmentOptionType = &sYIvW
+var ApiFulfillmentOption_fulfillmentOptionDisplayName = &s8F5P
+var ApiFulfillmentOption_usageInstructions = &s9E61
+var ApiFulfillmentOption_awsSupportedServices = &sgG4s
+
+var AwsSupportedService = &se7kH
+var AwsSupportedService_supportedServiceType = &scocK
+var AwsSupportedService_displayName = &sbpR9
+var AwsSupportedService_description = &s2ZA6
+
+var _AwsSupportedServiceList = &s1ai2
+var _AwsSupportedServiceList_member = &sgjJe
+
+var BillingPeriodType = &sPkEv
+var BillingPeriodType_MONTHLY = &sxG1f
+
+var _BoundedString = &sFXf9
+
+var ByolPricingTerm = &s4xbN
+var ByolPricingTerm_id = &s9ohi
+var ByolPricingTerm_type = &s7MEK
+
+var CaseStudiesSummary = &sWc3Y
+var CaseStudiesSummary_caseStudyCount = &sZgeh
+
+var CaseStudy = &sZ2zU
+var CaseStudy_caseStudyId = &smKjc
+var CaseStudy_caseStudyName = &sm973
+var CaseStudy_shortDescription = &sIleG
+var CaseStudy_engagementDates = &sVmU4
+var CaseStudy_challenge = &sBK3W
+var CaseStudy_resolution = &s5nSL
+var CaseStudy_implementationApproach = &slz5u
+var CaseStudy_outcome = &s3Bb5
+var CaseStudy_resources = &sSCvs
+
+var _CaseStudyId = &smwCJ
+
+var _CaseStudyIdList = &sLIdV
+var _CaseStudyIdList_member = &sRS4o
+
+var CaseStudyResource = &ssHOF
+var CaseStudyResource_contentType = &suqYj
+var CaseStudyResource_value = &sbmSK
+var CaseStudyResource_displayName = &sraTq
+var CaseStudyResource_resourceType = &sRwH8
+
+var _CaseStudyResourceList = &s7ln6
+var _CaseStudyResourceList_member = &s9t58
+
+var CaseStudyResourceType = &sRHPy
+var CaseStudyResourceType_CASE_STUDY_WEBSITE = &spPT9
+
+var _Catalog = &sefW5
+
+var Category = &sqIEM
+var Category_categoryId = &sKza6
+var Category_displayName = &szKMO
+
+var _CategoryList = &sP3bt
+var _CategoryList_member = &sLT8J
+
+var CloudFormationFulfillmentOption = &s6Dqa
+var CloudFormationFulfillmentOption_fulfillmentOptionId = &sv8pn
+var CloudFormationFulfillmentOption_fulfillmentOptionName = &sa3uG
+var CloudFormationFulfillmentOption_fulfillmentOptionType = &sUnps
+var CloudFormationFulfillmentOption_fulfillmentOptionDisplayName = &srblE
+var CloudFormationFulfillmentOption_fulfillmentOptionVersion = &s9ot2
+var CloudFormationFulfillmentOption_releaseNotes = &s03J1
+var CloudFormationFulfillmentOption_usageInstructions = &sIgOK
+var CloudFormationFulfillmentOption_availableFromTime = &sx0ft
+var CloudFormationFulfillmentOption_architectureDiagramUrl = &sFzhY
+var CloudFormationFulfillmentOption_deploymentTemplateUrl = &sTRA3
+var CloudFormationFulfillmentOption_shortDescription = &sZroI
+var CloudFormationFulfillmentOption_longDescription = &saonx
+
+var ConfigurableUpfrontPricingTerm = &sOtwp
+var ConfigurableUpfrontPricingTerm_id = &sbnMb
+var ConfigurableUpfrontPricingTerm_type = &scyXx
+var ConfigurableUpfrontPricingTerm_currencyCode = &sUbkl
+var ConfigurableUpfrontPricingTerm_rateCards = &sU0rh
+
+var ConfigurableUpfrontRateCardItem = &sMtHM
+var ConfigurableUpfrontRateCardItem_selector = &sYUKa
+var ConfigurableUpfrontRateCardItem_constraints = &snDlO
+var ConfigurableUpfrontRateCardItem_rateCard = &sNBTo
+
+var _ConfigurableUpfrontRateCardList = &smuNN
+var _ConfigurableUpfrontRateCardList_member = &sxzYE
+
+var Constraints = &sevUt
+var Constraints_multipleDimensionSelection = &ss0a0
+var Constraints_quantityConfiguration = &sUOG4
+
+var ContainerFulfillmentOption = &syJB1
+var ContainerFulfillmentOption_fulfillmentOptionId = &sHeoh
+var ContainerFulfillmentOption_fulfillmentOptionName = &snmlu
+var ContainerFulfillmentOption_fulfillmentOptionType = &sC4aE
+var ContainerFulfillmentOption_fulfillmentOptionDisplayName = &sXhhx
+var ContainerFulfillmentOption_fulfillmentOptionVersion = &sgUpL
+var ContainerFulfillmentOption_operatingSystems = &sXrnX
+var ContainerFulfillmentOption_awsSupportedServices = &sJp1Y
+var ContainerFulfillmentOption_releaseNotes = &swEdx
+var ContainerFulfillmentOption_usageInstructions = &sFJFL
+
+var ContainerOperatingSystem = &soSyD
+var ContainerOperatingSystem_operatingSystemFamilyName = &sgmog
+var ContainerOperatingSystem_operatingSystemName = &sJwm1
+
+var _ContainerOperatingSystemList = &sKV8Y
+var _ContainerOperatingSystemList_member = &svd6u
+
+var _CurrencyCode = &squlV
+
+var DataArtifact = &scmNT
+var DataArtifact_description = &sv1Du
+var DataArtifact_resourceArn = &sgqHx
+var DataArtifact_resourceType = &sEgKq
+var DataArtifact_dataClassification = &sEpOI
+
+var _DataArtifactList = &sDswg
+var _DataArtifactList_member = &sS5DX
+
+var DataExchangeFulfillmentOption = &s0sCe
+var DataExchangeFulfillmentOption_fulfillmentOptionId = &sJJaR
+var DataExchangeFulfillmentOption_fulfillmentOptionType = &sBXgA
+var DataExchangeFulfillmentOption_fulfillmentOptionDisplayName = &ssQoe
+var DataExchangeFulfillmentOption_dataArtifacts = &sAMur
+
+var DeployedOnAwsStatus = &s8caQ
+var DeployedOnAwsStatus_DEPLOYED = &sYj7d
+var DeployedOnAwsStatus_NOT_DEPLOYED = &s0Hbx
+var DeployedOnAwsStatus_NOT_APPLICABLE = &sODgH
+
+var DimensionLabel = &suYKB
+var DimensionLabel_labelType = &s6DU8
+var DimensionLabel_labelValue = &scuAZ
+var DimensionLabel_displayName = &s4RVP
+
+var _DimensionLabelList = &six7c
+var _DimensionLabelList_member = &sQpvd
+
+var DimensionLabelType = &s6a9T
+var DimensionLabelType_REGION = &shodt
+var DimensionLabelType_SAGEMAKER_OPTION = &sFSru
+
+var DocumentItem = &sJVeb
+var DocumentItem_type = &s6RWA
+var DocumentItem_url = &sii95
+var DocumentItem_version = &s83ns
+
+var _DocumentList = &sWrvw
+var _DocumentList_member = &s2gfn
+
+var Ec2ImageBuilderComponentFulfillmentOption = &shzBv
+var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionId = &slFVB
+var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionName = &sosDY
+var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionType = &sa1mT
+var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionDisplayName = &sOBpZ
+var Ec2ImageBuilderComponentFulfillmentOption_fulfillmentOptionVersion = &scLq8
+var Ec2ImageBuilderComponentFulfillmentOption_operatingSystems = &sP79I
+var Ec2ImageBuilderComponentFulfillmentOption_awsSupportedServices = &sbjXh
+var Ec2ImageBuilderComponentFulfillmentOption_releaseNotes = &shIH9
+var Ec2ImageBuilderComponentFulfillmentOption_usageInstructions = &swSOh
+
+var EksAddOnFulfillmentOption = &sFvwp
+var EksAddOnFulfillmentOption_fulfillmentOptionId = &sm3HE
+var EksAddOnFulfillmentOption_fulfillmentOptionName = &slm2X
+var EksAddOnFulfillmentOption_fulfillmentOptionType = &sPnJl
+var EksAddOnFulfillmentOption_fulfillmentOptionDisplayName = &sVGIH
+var EksAddOnFulfillmentOption_fulfillmentOptionVersion = &sZooJ
+var EksAddOnFulfillmentOption_operatingSystems = &s7SH2
+var EksAddOnFulfillmentOption_releaseNotes = &s9bhm
+var EksAddOnFulfillmentOption_usageInstructions = &sEmOe
+var EksAddOnFulfillmentOption_awsSupportedServices = &se5K2
+
+var EksAddOnOperatingSystem = &s4akG
+var EksAddOnOperatingSystem_operatingSystemFamilyName = &sqoD7
+var EksAddOnOperatingSystem_operatingSystemName = &sUhxl
+
+var _EksAddOnOperatingSystemList = &s6p86
+var _EksAddOnOperatingSystemList_member = &sNNYT
+
+var EngagementDates = &sYIge
+var EngagementDates_startDate = &sbYh6
+var EngagementDates_completionDate = &seOvu
+
+var _ExceptionMessage = &s9iqi
+
+var _FacetTypeList = &s8SNy
+var _FacetTypeList_member = &s7emI
+
+var FixedPercentage = &s6TJD
+var FixedPercentage_percentageValue = &smJsx
+
+var FixedUpfrontPricingTerm = &sgUYQ
+var FixedUpfrontPricingTerm_id = &shcV7
+var FixedUpfrontPricingTerm_type = &sKnw7
+var FixedUpfrontPricingTerm_currencyCode = &sK93G
+var FixedUpfrontPricingTerm_duration = &seYiD
+var FixedUpfrontPricingTerm_price = &sQhMs
+var FixedUpfrontPricingTerm_grants = &sJaeQ
+
+var FreeTrialPricingTerm = &sfSg6
+var FreeTrialPricingTerm_id = &sWuzZ
+var FreeTrialPricingTerm_type = &sYxWM
+var FreeTrialPricingTerm_duration = &syTnJ
+var FreeTrialPricingTerm_grants = &sLxt6
+
+var FulfillmentOption = &sncvw
+var FulfillmentOption_amazonMachineImageFulfillmentOption = &ss5dv
+var FulfillmentOption_apiFulfillmentOption = &sdbmp
+var FulfillmentOption_cloudFormationFulfillmentOption = &sQriq
+var FulfillmentOption_containerFulfillmentOption = &svV7h
+var FulfillmentOption_helmFulfillmentOption = &smzyO
+var FulfillmentOption_eksAddOnFulfillmentOption = &s3k7s
+var FulfillmentOption_ec2ImageBuilderComponentFulfillmentOption = &so1lu
+var FulfillmentOption_dataExchangeFulfillmentOption = &s3hFL
+var FulfillmentOption_professionalServicesFulfillmentOption = &sFUzU
+var FulfillmentOption_saasFulfillmentOption = &sMYg1
+var FulfillmentOption_sageMakerAlgorithmFulfillmentOption = &s7tIr
+var FulfillmentOption_sageMakerModelFulfillmentOption = &s0tKO
+
+var _FulfillmentOptionsList = &sJRBZ
+var _FulfillmentOptionsList_member = &sukiS
+
+var FulfillmentOptionSummary = &spXzI
+var FulfillmentOptionSummary_fulfillmentOptionType = &snKwh
+var FulfillmentOptionSummary_displayName = &sOOhu
+
+var _FulfillmentOptionSummaryList = &sOZCI
+var _FulfillmentOptionSummaryList_member = &sV3bD
+
+var FulfillmentOptionType = &sl1su
+var FulfillmentOptionType_AMAZON_MACHINE_IMAGE = &sfIzT
+var FulfillmentOptionType_API = &sdOts
+var FulfillmentOptionType_CLOUDFORMATION_TEMPLATE = &s2yt1
+var FulfillmentOptionType_CONTAINER = &shcVy
+var FulfillmentOptionType_HELM = &slUr8
+var FulfillmentOptionType_EKS_ADD_ON = &soy8c
+var FulfillmentOptionType_EC2_IMAGE_BUILDER_COMPONENT = &sx3Z1
+var FulfillmentOptionType_DATA_EXCHANGE = &sKu5l
+var FulfillmentOptionType_PROFESSIONAL_SERVICES = &scNmu
+var FulfillmentOptionType_SAAS = &sP6cF
+var FulfillmentOptionType_SAGEMAKER_ALGORITHM = &sTX6l
+var FulfillmentOptionType_SAGEMAKER_MODEL = &skdom
+
+var GrantItem = &sI9LJ
+var GrantItem_dimensionKey = &sbefz
+var GrantItem_displayName = &s2B4h
+var GrantItem_description = &siLAf
+var GrantItem_dimensionLabels = &stPCc
+var GrantItem_unit = &sckm1
+var GrantItem_maxQuantity = &soCTO
+
+var _GrantList = &s2xwE
+var _GrantList_member = &sZVLw
+
+var HelmFulfillmentOption = &sWJQZ
+var HelmFulfillmentOption_fulfillmentOptionId = &sdjUz
+var HelmFulfillmentOption_fulfillmentOptionName = &sZCTH
+var HelmFulfillmentOption_fulfillmentOptionType = &sJVb1
+var HelmFulfillmentOption_fulfillmentOptionDisplayName = &s8kOM
+var HelmFulfillmentOption_fulfillmentOptionVersion = &s4NO7
+var HelmFulfillmentOption_operatingSystems = &sSmas
+var HelmFulfillmentOption_releaseNotes = &sD8wb
+var HelmFulfillmentOption_awsSupportedServices = &sDyRN
+var HelmFulfillmentOption_usageInstructions = &sPYk6
+
+var HelmOperatingSystem = &sjsVy
+var HelmOperatingSystem_operatingSystemFamilyName = &sbVJ7
+var HelmOperatingSystem_operatingSystemName = &sUJBI
+
+var _HelmOperatingSystemList = &sAsqr
+var _HelmOperatingSystemList_member = &sIK7a
+
+var _HighlightList = &s7P1E
+var _HighlightList_member = &s2XqV
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LegalDocumentType = &s4Mbo
+var LegalDocumentType_CUSTOM_EULA = &snfOl
+var LegalDocumentType_CUSTOM_DSA = &suUzG
+var LegalDocumentType_ENTERPRISE_EULA = &snJmU
+var LegalDocumentType_STANDARD_EULA = &sHqVL
+var LegalDocumentType_STANDARD_DSA = &swZcr
+
+var LegalTerm = &s0rAA
+var LegalTerm_id = &scOx7
+var LegalTerm_type = &sxwNX
+var LegalTerm_documents = &sjmf8
+
+var ListingAssociatedEntity = &sHvHC
+var ListingAssociatedEntity_product = &sKYXF
+var ListingAssociatedEntity_offer = &sz4cn
+
+var _ListingAssociatedEntityList = &sZjMk
+var _ListingAssociatedEntityList_member = &s4sVp
+
+var ListingAttributeResults = &spKVz
+var ListingAttributeResults_caseStudy = &sYMd9
+var ListingAttributeResults_specializationDetail = &sAYtr
+var ListingAttributeResults_trustCenterSource = &sZPLo
+var ListingAttributeResults_trustCenterCertification = &siqXt
+var ListingAttributeResults_trustCenterDocument = &sYjUY
+var ListingAttributeResults_trustCenterControl = &sINtf
+var ListingAttributeResults_trustCenterFaq = &sKX8N
+var ListingAttributeResults_trustCenterUpdate = &s8xMJ
+
+var _ListingAttributeResultsList = &spq8n
+var _ListingAttributeResultsList_member = &s16If
+
+var ListingAttributeType = &sPL1j
+var ListingAttributeType_CASE_STUDY = &smn7j
+var ListingAttributeType_SPECIALIZATION_DETAIL = &sZQJW
+var ListingAttributeType_TRUST_CENTER_SOURCE = &sfoOZ
+var ListingAttributeType_TRUST_CENTER_CERTIFICATION = &sLEzr
+var ListingAttributeType_TRUST_CENTER_DOCUMENT = &sapvh
+var ListingAttributeType_TRUST_CENTER_CONTROL = &sW86W
+var ListingAttributeType_TRUST_CENTER_FAQ = &sCSSS
+var ListingAttributeType_TRUST_CENTER_UPDATE = &shIeX
+
+var _ListingAttributeTypeList = &s71qJ
+var _ListingAttributeTypeList_member = &sWHXz
+
+var ListingBadge = &s662w
+var ListingBadge_displayName = &sob4I
+var ListingBadge_badgeType = &sz7bE
+
+var _ListingBadgeList = &sijxO
+var _ListingBadgeList_member = &sg4NL
+
+var ListingBadgeType = &sxKDx
+var ListingBadgeType_AWS_FREE_TIER = &sokEs
+var ListingBadgeType_FREE_TRIAL = &sjX1a
+var ListingBadgeType_DEPLOYED_ON_AWS = &ssssS
+var ListingBadgeType_QUICK_LAUNCH = &s44tr
+var ListingBadgeType_MULTI_PRODUCT = &skR0N
+
+var ListingFacet = &saIO9
+var ListingFacet_value = &stMpd
+var ListingFacet_displayName = &sSwXa
+var ListingFacet_parent = &saIBt
+var ListingFacet_count = &sG7Ci
+
+var _ListingFacetList = &sbis0
+var _ListingFacetList_member = &s3VUS
+
+var _ListingId = &sKnS1
+
+var ListingSummary = &saPPF
+var ListingSummary_listingId = &s6Nd2
+var ListingSummary_listingName = &shHtz
+var ListingSummary_publisher = &sWtNl
+var ListingSummary_fulfillmentOptionSummaries = &sAlpy
+var ListingSummary_catalog = &sjc4d
+var ListingSummary_shortDescription = &sU9Sa
+var ListingSummary_logoThumbnailUrl = &sVs4n
+var ListingSummary_categories = &sPBH1
+var ListingSummary_badges = &s8wLM
+var ListingSummary_reviewSummary = &sVsVq
+var ListingSummary_pricingModels = &sZHa5
+var ListingSummary_pricingUnits = &sOEf9
+var ListingSummary_associatedEntities = &siHiG
+var ListingSummary_trustCenterSummary = &sOjJX
+var ListingSummary_caseStudiesSummary = &slunL
+var ListingSummary_useCaseSummary = &sSCFE
+var ListingSummary_sellerEngagements = &sr0UY
+
+var ListingSummaryAssociatedEntity = &slvx5
+var ListingSummaryAssociatedEntity_product = &sPozk
+
+var _ListingSummaryAssociatedEntityList = &sirih
+var _ListingSummaryAssociatedEntityList_member = &sFu5B
+
+var _ListingSummaryList = &sdayW
+var _ListingSummaryList_member = &s9Uhl
+
+var _Locale = &sBcH3
+
+var _MaxResults = &sXYwW
+
+var NetPaymentTerm = &s2YuN
+var NetPaymentTerm_id = &sVExf
+var NetPaymentTerm_type = &szgrd
+var NetPaymentTerm_paymentDuePeriod = &s0q5M
+
+var _NextToken = &sEW8R
+
+var _NonEmptyString = &s5PaG
+
+var _NonNegativeCount = &sWLbd
+
+var _NullableString = &sb049
+
+var OfferAssociatedEntity = &sOK62
+var OfferAssociatedEntity_product = &sa9ni
+var OfferAssociatedEntity_offerSet = &sPUlY
+
+var _OfferAssociatedEntityList = &sOgw1
+var _OfferAssociatedEntityList_member = &sZJey
+
+var _OfferId = &sYCBk
+
+var OfferInformation = &sM71S
+var OfferInformation_offerId = &sKtVs
+var OfferInformation_offerName = &sw9yq
+var OfferInformation_sellerOfRecord = &sVLu7
+
+var OfferSetAssociatedEntity = &ssHXQ
+var OfferSetAssociatedEntity_product = &swiWO
+var OfferSetAssociatedEntity_offer = &sCTy9
+
+var _OfferSetAssociatedEntityList = &sgxEH
+var _OfferSetAssociatedEntityList_member = &sU9xu
+
+var _OfferSetId = &sGts6
+
+var OfferSetInformation = &smHhk
+var OfferSetInformation_offerSetId = &sgDCz
+var OfferSetInformation_sellerOfRecord = &sZyvJ
+
+var OfferTerm = &sHazO
+var OfferTerm_byolPricingTerm = &sw1Hz
+var OfferTerm_configurableUpfrontPricingTerm = &sLJRd
+var OfferTerm_fixedUpfrontPricingTerm = &sII1L
+var OfferTerm_freeTrialPricingTerm = &s6DZY
+var OfferTerm_legalTerm = &sungi
+var OfferTerm_paymentScheduleTerm = &siPKz
+var OfferTerm_recurringPaymentTerm = &spzbh
+var OfferTerm_renewalTerm = &s40gA
+var OfferTerm_supportTerm = &s05mY
+var OfferTerm_usageBasedPricingTerm = &s5Zd4
+var OfferTerm_validityTerm = &sCGr7
+var OfferTerm_variablePaymentTerm = &sqylq
+var OfferTerm_netPaymentTerm = &sGJVE
+
+var _OfferTermsList = &sPRXs
+var _OfferTermsList_member = &skhmT
+
+var PaymentScheduleEntry = &szBB7
+var PaymentScheduleEntry_chargeDateOffset = &smwkv
+var PaymentScheduleEntry_chargePercentage = &somNg
+var PaymentScheduleEntry_dayOfMonth = &sfbG0
+
+var _PaymentScheduleEntryList = &sAgre
+var _PaymentScheduleEntryList_member = &shgLD
+
+var PaymentScheduleTerm = &sD7QU
+var PaymentScheduleTerm_id = &sq6Dw
+var PaymentScheduleTerm_type = &s8ksv
+var PaymentScheduleTerm_currencyCode = &s5Nou
+var PaymentScheduleTerm_schedule = &sIOM9
+
+var PaymentScheduleTermTemplate = &sRAPA
+var PaymentScheduleTermTemplate_schedule = &sDfcr
+
+var PercentageRange = &smN9c
+var PercentageRange_minimumValue = &sePzy
+var PercentageRange_maximumValue = &s10HA
+var PercentageRange_defaultValue = &sVdmD
+
+var PriceIncrease = &st4bx
+var PriceIncrease_fixedPercentage = &sjb3B
+var PriceIncrease_percentageRange = &sIOqM
+
+var PricingModel = &syAUn
+var PricingModel_pricingModelType = &scD4a
+var PricingModel_displayName = &sTVqr
+
+var _PricingModelList = &sJ4JM
+var _PricingModelList_member = &skPPS
+
+var PricingModelType = &sQJLH
+var PricingModelType_USAGE = &s1XjS
+var PricingModelType_CONTRACT = &sYO19
+var PricingModelType_BYOL = &swS0p
+var PricingModelType_FREE = &sc7IM
+
+var PricingUnit = &snD7l
+var PricingUnit_pricingUnitType = &s1Q1D
+var PricingUnit_displayName = &sxXCR
+
+var _PricingUnitList = &s3DjJ
+var _PricingUnitList_member = &s8kVs
+
+var PricingUnitType = &sQlol
+var PricingUnitType_USERS = &sqVUA
+var PricingUnitType_HOSTS = &sLoUH
+var PricingUnitType_BANDWIDTH = &sDUes
+var PricingUnitType_DATA = &sA2J2
+var PricingUnitType_TIERS = &slIse
+var PricingUnitType_REQUESTS = &s0qpd
+var PricingUnitType_UNITS = &spW7V
+
+var _ProductId = &skokM
+
+var ProductInformation = &sqvsl
+var ProductInformation_productId = &sEdo0
+var ProductInformation_productName = &sqn7i
+var ProductInformation_manufacturer = &sgyJJ
+
+var ProfessionalServicesFulfillmentOption = &s7d4N
+var ProfessionalServicesFulfillmentOption_fulfillmentOptionId = &sSmqX
+var ProfessionalServicesFulfillmentOption_fulfillmentOptionType = &sb4Cg
+var ProfessionalServicesFulfillmentOption_fulfillmentOptionDisplayName = &s9Gnt
+
+var PromotionalEmbeddedImage = &sxHr1
+var PromotionalEmbeddedImage_title = &sOBfO
+var PromotionalEmbeddedImage_url = &sX0j5
+var PromotionalEmbeddedImage_description = &sCJtv
+
+var PromotionalEmbeddedVideo = &s8xhK
+var PromotionalEmbeddedVideo_title = &s3VU0
+var PromotionalEmbeddedVideo_url = &s82As
+var PromotionalEmbeddedVideo_preview = &srWN0
+var PromotionalEmbeddedVideo_thumbnail = &s2PV4
+var PromotionalEmbeddedVideo_description = &suhed
+
+var PromotionalMedia = &sAaNk
+var PromotionalMedia_embeddedImage = &sX17K
+var PromotionalMedia_embeddedVideo = &svpTJ
+
+var _PromotionalMediaList = &svIDq
+var _PromotionalMediaList_member = &sc4yr
+
+var PurchaseIndicator = &sJqOn
+var PurchaseIndicator_indicatorType = &sXv2X
+
+var _PurchaseIndicatorList = &sfJCn
+var _PurchaseIndicatorList_member = &so4IE
+
+var PurchaseIndicatorType = &sx2A6
+var PurchaseIndicatorType_NOT_AVAILABLE_FOR_SUBSCRIPTION = &sROcM
+var PurchaseIndicatorType_AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION = &sryIo
+
+var PurchaseOptionAssociatedEntity = &s51cx
+var PurchaseOptionAssociatedEntity_product = &sezvh
+var PurchaseOptionAssociatedEntity_offer = &sYwbh
+var PurchaseOptionAssociatedEntity_offerSet = &sHP95
+
+var _PurchaseOptionAssociatedEntityList = &s6qWa
+var _PurchaseOptionAssociatedEntityList_member = &sHeBc
+
+var PurchaseOptionBadge = &sdBZj
+var PurchaseOptionBadge_displayName = &slmZQ
+var PurchaseOptionBadge_badgeType = &slvpt
+
+var _PurchaseOptionBadgeList = &szjHw
+var _PurchaseOptionBadgeList_member = &sAoOv
+
+var PurchaseOptionBadgeType = &snZ5K
+var PurchaseOptionBadgeType_PRIVATE_PRICING = &sO9Wf
+var PurchaseOptionBadgeType_FUTURE_DATED = &s7Xac
+var PurchaseOptionBadgeType_REPLACEMENT_OFFER = &supzj
+var PurchaseOptionBadgeType_AUTO_RENEW = &scZGm
+
+var PurchaseOptionFilter = &sDI18
+var PurchaseOptionFilter_filterType = &spwyo
+var PurchaseOptionFilter_filterValues = &s3cMD
+
+var _PurchaseOptionFilterList = &sVs6d
+var _PurchaseOptionFilterList_member = &spY8Z
+
+var PurchaseOptionFilterType = &sMlU7
+var PurchaseOptionFilterType_PRODUCT_ID = &sAAVl
+var PurchaseOptionFilterType_SELLER_OF_RECORD_PROFILE_ID = &sY48P
+var PurchaseOptionFilterType_PURCHASE_OPTION_TYPE = &sfi7Y
+var PurchaseOptionFilterType_VISIBILITY_SCOPE = &shT06
+var PurchaseOptionFilterType_AVAILABILITY_STATUS = &svZOq
+
+var _PurchaseOptionFilterValue = &s8zPT
+
+var _PurchaseOptionFilterValueList = &smzSI
+var _PurchaseOptionFilterValueList_member = &sHAMf
+
+var PurchaseOptionSummary = &spyhx
+var PurchaseOptionSummary_purchaseOptionId = &sGYHx
+var PurchaseOptionSummary_catalog = &sbaFA
+var PurchaseOptionSummary_purchaseOptionType = &sO3eO
+var PurchaseOptionSummary_purchaseOptionName = &sIkv1
+var PurchaseOptionSummary_availableFromTime = &slevj
+var PurchaseOptionSummary_expirationTime = &sYLAZ
+var PurchaseOptionSummary_sellerOfRecord = &sKkBx
+var PurchaseOptionSummary_badges = &sosTv
+var PurchaseOptionSummary_associatedEntities = &sQmJF
+
+var _PurchaseOptionSummaryList = &spDkW
+var _PurchaseOptionSummaryList_member = &s1xJy
+
+var PurchaseOptionType = &sSckM
+var PurchaseOptionType_OFFER = &sOI90
+var PurchaseOptionType_OFFERSET = &shsxx
+
+var RateCardConstraintType = &sl5OM
+var RateCardConstraintType_ALLOWED = &svKV8
+var RateCardConstraintType_DISALLOWED = &sv49d
+
+var RateCardItem = &sogEZ
+var RateCardItem_dimensionKey = &sRDDM
+var RateCardItem_displayName = &sv0RO
+var RateCardItem_description = &sRGsD
+var RateCardItem_dimensionLabels = &sKksb
+var RateCardItem_unit = &s0XP4
+var RateCardItem_price = &sEUx8
+var RateCardItem_regionalPrices = &scYCQ
+
+var _RateCardList = &sRIfS
+var _RateCardList_member = &sDlS6
+
+var RecurringPaymentTerm = &sZDQk
+var RecurringPaymentTerm_id = &sSsPY
+var RecurringPaymentTerm_type = &sLbQe
+var RecurringPaymentTerm_currencyCode = &sHRum
+var RecurringPaymentTerm_billingPeriod = &sIJDs
+var RecurringPaymentTerm_price = &se9EO
+
+var RegionalPrice = &sT5NI
+var RegionalPrice_region = &s89kz
+var RegionalPrice_displayName = &sTDzD
+var RegionalPrice_price = &sTBlT
+
+var _RegionalPriceList = &steEf
+var _RegionalPriceList_member = &sVpP0
+
+var RenewalTerm = &s3vAQ
+var RenewalTerm_id = &ssNAd
+var RenewalTerm_type = &sLSYk
+var RenewalTerm_maxRenewals = &sSfVR
+var RenewalTerm_lockoutPeriod = &sWH0P
+var RenewalTerm_adjustmentDeadline = &sAKkE
+var RenewalTerm_priceIncrease = &sKZ6v
+var RenewalTerm_termTemplates = &sw25P
+
+var Resource = &sUqyo
+var Resource_resourceType = &sFGcC
+var Resource_contentType = &sWy6c
+var Resource_value = &skpv2
+var Resource_displayName = &sX6qA
+
+var ResourceContentType = &sphCR
+var ResourceContentType_EMAIL = &sudnw
+var ResourceContentType_PHONE_NUMBER = &sjI7K
+var ResourceContentType_LINK = &sxjNE
+var ResourceContentType_OTHER = &s1iL7
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceType = &s7i0o
+var ResourceType_MANUFACTURER_SUPPORT = &s5DzA
+var ResourceType_MANUFACTURER_INSTRUCTIONS = &sSegZ
+
+var ReviewSourceId = &sA0hI
+var ReviewSourceId_AWS_MARKETPLACE = &sYRVa
+var ReviewSourceId_G2 = &sHs6E
+var ReviewSourceId_PEERSPOT = &snGQl
+
+var ReviewSourceSummary = &smEWu
+var ReviewSourceSummary_sourceName = &sUE6A
+var ReviewSourceSummary_sourceId = &sGQHu
+var ReviewSourceSummary_sourceUrl = &sQbQU
+var ReviewSourceSummary_averageRating = &sVS6o
+var ReviewSourceSummary_totalReviews = &stfTK
+
+var _ReviewSourceSummaryList = &sT7xQ
+var _ReviewSourceSummaryList_member = &sImx2
+
+var ReviewSummary = &s3hJ4
+var ReviewSummary_reviewSourceSummaries = &sv5qd
+
+var SaasCloudFormationDeploymentTemplate = &s3l6t
+var SaasCloudFormationDeploymentTemplate_templateName = &sNAyH
+var SaasCloudFormationDeploymentTemplate_description = &sd1Dj
+var SaasCloudFormationDeploymentTemplate_defaultStackName = &sfIwu
+var SaasCloudFormationDeploymentTemplate_templateUrl = &sJ3Ua
+var SaasCloudFormationDeploymentTemplate_iamPolicy = &sPwT1
+
+var SaasDeploymentTemplate = &s2bFr
+var SaasDeploymentTemplate_cloudFormationDeploymentTemplate = &swqD0
+
+var _SaasDeploymentTemplateList = &sKkrV
+var _SaasDeploymentTemplateList_member = &sWaWp
+
+var SaasFulfillmentOption = &sT6t9
+var SaasFulfillmentOption_fulfillmentOptionId = &sL7jV
+var SaasFulfillmentOption_fulfillmentOptionType = &shPIc
+var SaasFulfillmentOption_fulfillmentOptionDisplayName = &sxSjp
+var SaasFulfillmentOption_fulfillmentUrl = &suZr7
+var SaasFulfillmentOption_usageInstructions = &sVLAM
+var SaasFulfillmentOption_availableFromTime = &spgPl
+var SaasFulfillmentOption_launchUrl = &slhs1
+var SaasFulfillmentOption_quickLaunch = &sQWqO
+var SaasFulfillmentOption_deploymentTemplates = &sSYkZ
+
+var SaasQuickLaunchStatus = &sdNF0
+var SaasQuickLaunchStatus_ENABLED = &syIc4
+var SaasQuickLaunchStatus_DISABLED = &sKFQD
+
+var SageMakerAlgorithmFulfillmentOption = &s9jR0
+var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionId = &svoAP
+var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionType = &sy48G
+var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionDisplayName = &sZ4Iz
+var SageMakerAlgorithmFulfillmentOption_fulfillmentOptionVersion = &siWFJ
+var SageMakerAlgorithmFulfillmentOption_releaseNotes = &sLDFK
+var SageMakerAlgorithmFulfillmentOption_usageInstructions = &swpAQ
+var SageMakerAlgorithmFulfillmentOption_recommendation = &sKmwS
+
+var SageMakerAlgorithmRecommendation = &sVN9y
+var SageMakerAlgorithmRecommendation_recommendedBatchTransformInstanceType = &s4cGM
+var SageMakerAlgorithmRecommendation_recommendedRealtimeInferenceInstanceType = &ssKnK
+var SageMakerAlgorithmRecommendation_recommendedTrainingInstanceType = &soRKS
+
+var _SageMakerModelContentTypeList = &s9dZP
+var _SageMakerModelContentTypeList_member = &sslr6
+
+var SageMakerModelFulfillmentOption = &sM8nx
+var SageMakerModelFulfillmentOption_fulfillmentOptionId = &sflD5
+var SageMakerModelFulfillmentOption_fulfillmentOptionType = &sro1t
+var SageMakerModelFulfillmentOption_fulfillmentOptionDisplayName = &snG0x
+var SageMakerModelFulfillmentOption_fulfillmentOptionVersion = &s4chH
+var SageMakerModelFulfillmentOption_releaseNotes = &sGfHG
+var SageMakerModelFulfillmentOption_usageInstructions = &s0DLk
+var SageMakerModelFulfillmentOption_recommendation = &sQCpj
+var SageMakerModelFulfillmentOption_supportedContentTypes = &sDRX7
+var SageMakerModelFulfillmentOption_supportedResponseMimeTypes = &sm1sX
+
+var SageMakerModelRecommendation = &sOA5f
+var SageMakerModelRecommendation_recommendedBatchTransformInstanceType = &sFvjW
+var SageMakerModelRecommendation_recommendedRealtimeInferenceInstanceType = &sRKhh
+
+var _SageMakerModelResponseMimeTypeList = &s4rZu
+var _SageMakerModelResponseMimeTypeList_member = &sOje2
+
+var ScheduleItem = &sxVXL
+var ScheduleItem_chargeDate = &sO4or
+var ScheduleItem_chargeAmount = &siUsD
+
+var _ScheduleList = &scCbR
+var _ScheduleList_member = &sWfbd
+
+var SearchFacetType = &sMznB
+var SearchFacetType_AVERAGE_CUSTOMER_RATING = &s52IZ
+var SearchFacetType_CATEGORY = &sD20J
+var SearchFacetType_PUBLISHER = &s3ppf
+var SearchFacetType_FULFILLMENT_OPTION_TYPE = &sy5bv
+var SearchFacetType_PRICING_MODEL = &srLq2
+var SearchFacetType_PRICING_UNIT = &sqlFL
+var SearchFacetType_DEPLOYED_ON_AWS = &swB3c
+var SearchFacetType_NUMBER_OF_PRODUCTS = &s9wbk
+var SearchFacetType_CERTIFICATES = &s0RsX
+var SearchFacetType_SPECIALIZATION = &svJMj
+var SearchFacetType_SPECIALIZATION_CATEGORY = &sFmHI
+var SearchFacetType_SELLER_ENGAGEMENT = &sx1YU
+var SearchFacetType_TRUST_CENTER = &s442R
+
+var SearchFilter = &sBfqS
+var SearchFilter_filterType = &srJoQ
+var SearchFilter_filterValues = &sHA6G
+
+var _SearchFilterList = &spYwG
+var _SearchFilterList_member = &sVNb9
+
+var SearchFilterType = &sH3hn
+var SearchFilterType_MIN_AVERAGE_CUSTOMER_RATING = &svjJv
+var SearchFilterType_MAX_AVERAGE_CUSTOMER_RATING = &sxu4R
+var SearchFilterType_CATEGORY = &sH0mt
+var SearchFilterType_PUBLISHER = &s4tNR
+var SearchFilterType_FULFILLMENT_OPTION_TYPE = &s4HjS
+var SearchFilterType_PRICING_MODEL = &sJehA
+var SearchFilterType_PRICING_UNIT = &srA2M
+var SearchFilterType_DEPLOYED_ON_AWS = &sWdSc
+var SearchFilterType_NUMBER_OF_PRODUCTS = &sXrnN
+var SearchFilterType_CERTIFICATES = &s7Yz9
+var SearchFilterType_PRODUCT_ID = &sD0RL
+var SearchFilterType_SPECIALIZATION = &sDtqk
+var SearchFilterType_SPECIALIZATION_CATEGORY = &sRs41
+var SearchFilterType_SELLER_ENGAGEMENT = &sguP8
+var SearchFilterType_TRUST_CENTER = &sumRc
+
+var _SearchFilterValue = &swdfm
+
+var _SearchFilterValueList = &sbhRt
+var _SearchFilterValueList_member = &srYeo
+
+var SearchListingsSortBy = &sjCkr
+var SearchListingsSortBy_RELEVANCE = &s9YHX
+var SearchListingsSortBy_AVERAGE_CUSTOMER_RATING = &sKGlm
+
+var SearchListingsSortOrder = &s3m1v
+var SearchListingsSortOrder_DESCENDING = &svCzt
+var SearchListingsSortOrder_ASCENDING = &sMoql
+
+var _SearchText = &sOEfH
+
+var Selector = &spdmy
+var Selector_type = &sB5cT
+var Selector_value = &sK92r
+
+var SelectorType = &sGiGl
+var SelectorType_DURATION = &seGec
+
+var SellerEngagement = &syd0U
+var SellerEngagement_engagementType = &sOtIO
+var SellerEngagement_contentType = &sdenE
+var SellerEngagement_value = &s5fDF
+
+var SellerEngagementContentType = &sNeV4
+var SellerEngagementContentType_LINK = &sj5W5
+
+var _SellerEngagementList = &s3me5
+var _SellerEngagementList_member = &szYUF
+
+var SellerEngagementType = &sj7xu
+var SellerEngagementType_REQUEST_FOR_PRIVATE_OFFER = &sp1zF
+var SellerEngagementType_REQUEST_FOR_DEMO = &sLGAq
+var SellerEngagementType_EXPRESS_PRIVATE_OFFER = &sPLNK
+var SellerEngagementType_BUY_NOW = &sdDsb
+var SellerEngagementType_TRY_FOR_FREE = &sZume
+
+var SellerInformation = &s0GH2
+var SellerInformation_sellerProfileId = &saSSQ
+var SellerInformation_displayName = &syfqd
+
+var _SellerProfileId = &syGpv
+
+var Specialization = &s3mP4
+var Specialization_specializationId = &szsG7
+var Specialization_specializationName = &s3cYB
+var Specialization_description = &s659w
+var Specialization_specializationTypes = &sGBei
+var Specialization_caseStudyIds = &sIiDG
+
+var SpecializationCategory = &sr4LM
+var SpecializationCategory_specializationCategoryId = &sXaFO
+var SpecializationCategory_specializationCategoryName = &sEFRa
+var SpecializationCategory_parentSpecializationId = &seAn1
+
+var SpecializationDetail = &shDFM
+var SpecializationDetail_specialization = &sYl1c
+var SpecializationDetail_specializationCategory = &sRiKF
+
+var _SpecializationId = &sGsUn
+
+var SpecializationType = &sT3UQ
+var SpecializationType_USE_CASE = &sjEt7
+var SpecializationType_INDUSTRY = &sq9wn
+var SpecializationType_SERVICES = &sTBpR
+
+var SpecializationTypeDetail = &sq40p
+var SpecializationTypeDetail_specializationType = &sRHW9
+var SpecializationTypeDetail_displayName = &syyp3
+
+var _SpecializationTypeList = &sNTvp
+var _SpecializationTypeList_member = &sy6ed
+
+var SupportTerm = &sZMDs
+var SupportTerm_id = &sVw3O
+var SupportTerm_type = &slGv6
+var SupportTerm_refundPolicy = &ssNVy
+
+var _TermId = &svKub
+
+var TermTemplate = &sdyLU
+var TermTemplate_paymentScheduleTermTemplate = &s6fgv
+
+var _TermTemplateList = &sTtEO
+var _TermTemplateList_member = &swOhP
+
+var TermType = &sw9hC
+var TermType_BYOL_PRICING_TERM = &sUqcw
+var TermType_CONFIGURABLE_UPFRONT_PRICING_TERM = &saZZy
+var TermType_FIXED_UPFRONT_PRICING_TERM = &sDaUX
+var TermType_USAGE_BASED_PRICING_TERM = &sydy1
+var TermType_FREE_TRIAL_PRICING_TERM = &so5es
+var TermType_LEGAL_TERM = &s6Td9
+var TermType_PAYMENT_SCHEDULE_TERM = &s32Gn
+var TermType_RECURRING_PAYMENT_TERM = &szZVX
+var TermType_RENEWAL_TERM = &sMQaB
+var TermType_SUPPORT_TERM = &sFqOj
+var TermType_VALIDITY_TERM = &s0euS
+var TermType_VARIABLE_PAYMENT_TERM = &sM9Xf
+var TermType_NET_PAYMENT_TERM = &sMTOY
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TrustCenterCertificationAttribute = &ss2B2
+var TrustCenterCertificationAttribute_certificationType = &sS6wy
+var TrustCenterCertificationAttribute_displayName = &sTmsV
+var TrustCenterCertificationAttribute_logoUrl = &sAJFM
+
+var TrustCenterCertificationSummary = &sxAlk
+var TrustCenterCertificationSummary_certificationType = &sc2Yb
+var TrustCenterCertificationSummary_displayName = &sdqWP
+var TrustCenterCertificationSummary_logoUrl = &sQ1XJ
+
+var _TrustCenterCertificationSummaryList = &sYLLw
+var _TrustCenterCertificationSummaryList_member = &saprP
+
+var TrustCenterControl = &sKGDg
+var TrustCenterControl_name = &sJa7v
+var TrustCenterControl_description = &so1Sz
+var TrustCenterControl_domains = &sXUvm
+
+var TrustCenterControlDomain = &std8s
+var TrustCenterControlDomain_SECURITY = &sPDmH
+var TrustCenterControlDomain_AI_GOVERNANCE = &sTlGU
+var TrustCenterControlDomain_RESILIENCE = &s5WS4
+
+var _TrustCenterControlDomainList = &sZdp1
+var _TrustCenterControlDomainList_member = &su3Kt
+
+var TrustCenterDocumentAccessType = &sHjyC
+var TrustCenterDocumentAccessType_DOWNLOAD = &sfvQf
+var TrustCenterDocumentAccessType_VIEW = &sEwh4
+var TrustCenterDocumentAccessType_REQUEST_ACCESS = &sTbR1
+
+var TrustCenterDocumentAttribute = &sqCvx
+var TrustCenterDocumentAttribute_contentType = &szRIL
+var TrustCenterDocumentAttribute_value = &s2DY7
+var TrustCenterDocumentAttribute_displayName = &s9enV
+var TrustCenterDocumentAttribute_subjectArea = &s7uao
+var TrustCenterDocumentAttribute_accessType = &svsBl
+
+var TrustCenterFaqAttribute = &sg7PO
+var TrustCenterFaqAttribute_question = &sK8ac
+var TrustCenterFaqAttribute_answer = &s81Xe
+var TrustCenterFaqAttribute_subjectArea = &sIdZO
+
+var TrustCenterProvider = &sexOL
+var TrustCenterProvider_DRATA = &sYJLc
+var TrustCenterProvider_VANTA = &symrL
+var TrustCenterProvider_OTHER = &swQ3Q
+
+var TrustCenterSource = &sOcc3
+var TrustCenterSource_contentType = &smZuN
+var TrustCenterSource_value = &spIQ9
+var TrustCenterSource_displayName = &sYvOX
+var TrustCenterSource_provider = &sK2zh
+
+var TrustCenterSourceSummary = &sUn5E
+var TrustCenterSourceSummary_contentType = &sjJTq
+var TrustCenterSourceSummary_value = &sNN0o
+var TrustCenterSourceSummary_displayName = &s3AS8
+var TrustCenterSourceSummary_provider = &s939k
+
+var _TrustCenterSourceSummaryList = &sTw40
+var _TrustCenterSourceSummaryList_member = &s8f24
+
+var TrustCenterSummary = &sgJyy
+var TrustCenterSummary_sourceSummaries = &s9e6X
+var TrustCenterSummary_certificationSummaries = &sgMkb
+var TrustCenterSummary_totalCertificationCount = &sfUt3
+
+var TrustCenterUpdateAttribute = &sadgz
+var TrustCenterUpdateAttribute_title = &sEljD
+var TrustCenterUpdateAttribute_description = &sLPBN
+var TrustCenterUpdateAttribute_publishedTime = &sO4Wf
+
+var _TypeToFacetMap = &s3uxG
+var _TypeToFacetMap_key = &spihV
+var _TypeToFacetMap_value = &sSyOJ
+
+var _URL = &smidu
+
+var UsageBasedPricingTerm = &sduX3
+var UsageBasedPricingTerm_id = &sLKvi
+var UsageBasedPricingTerm_type = &sppp3
+var UsageBasedPricingTerm_currencyCode = &sfhxM
+var UsageBasedPricingTerm_rateCards = &sfiXo
+
+var UsageBasedRateCardItem = &stVJG
+var UsageBasedRateCardItem_rateCard = &sJNT7
+
+var _UsageBasedRateCardList = &sP5VO
+var _UsageBasedRateCardList_member = &sT0xc
+
+var UseCase = &sCT4o
+var UseCase_description = &soqPu
+var UseCase_displayName = &sy340
+var UseCase_value = &srIFC
+
+var UseCaseEntry = &s4oua
+var UseCaseEntry_useCase = &sbnDy
+
+var UseCaseInformation = &slaI5
+var UseCaseInformation_displayName = &sGE3f
+var UseCaseInformation_value = &s5Fu7
+
+var _UseCaseList = &s9g9m
+var _UseCaseList_member = &s5rLV
+
+var UseCaseSummary = &sTUDZ
+var UseCaseSummary_useCases = &sROO9
+
+var UseCaseSummaryEntry = &sINGA
+var UseCaseSummaryEntry_useCase = &scVz5
+
+var _UseCaseSummaryList = &sXlbx
+var _UseCaseSummaryList_member = &syZx3
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_INVALID_PAGINATION_TOKEN = &sAUby
+var ValidationExceptionReason_MALFORMED_REQUEST_PARAMETERS = &sF38U
+var ValidationExceptionReason_PAGINATION_LIMIT_EXCEEDED = &s48SI
+
+var ValidityTerm = &sVozv
+var ValidityTerm_id = &s4qMF
+var ValidityTerm_type = &s75WM
+var ValidityTerm_agreementDuration = &s3LyW
+var ValidityTerm_agreementEndDate = &sGvDD
+var ValidityTerm_agreementStartDate = &sdBVQ
+
+var VariablePaymentTerm = &sNRDV
+var VariablePaymentTerm_id = &s5nO3
+var VariablePaymentTerm_type = &sEExC
+var VariablePaymentTerm_currencyCode = &sxq1t
+var VariablePaymentTerm_maxTotalChargeAmount = &sOMud
+
+var GetListingInput = &sFbc8
+var GetListingInput_locale = &sZ74n
+var GetListingInput_listingId = &sTI3l
+
+var GetListingOutput = &sf6Su
+var GetListingOutput_locale = &svv69
+var GetListingOutput_associatedEntities = &sJp2l
+var GetListingOutput_badges = &spdPY
+var GetListingOutput_catalog = &s9hFJ
+var GetListingOutput_categories = &sxeC5
+var GetListingOutput_fulfillmentOptionSummaries = &sqJ45
+var GetListingOutput_highlights = &spwHX
+var GetListingOutput_integrationGuide = &sncNW
+var GetListingOutput_listingId = &sor2m
+var GetListingOutput_listingName = &sv9eN
+var GetListingOutput_logoThumbnailUrl = &stALV
+var GetListingOutput_longDescription = &sHMaQ
+var GetListingOutput_pricingModels = &sjS86
+var GetListingOutput_pricingUnits = &sFGiv
+var GetListingOutput_promotionalMedia = &s1i8G
+var GetListingOutput_publisher = &sQVE3
+var GetListingOutput_resources = &sQ6NJ
+var GetListingOutput_reviewSummary = &sqIRf
+var GetListingOutput_sellerEngagements = &scQaV
+var GetListingOutput_shortDescription = &sSew2
+var GetListingOutput_useCases = &sJR0R
+var GetListingOutput_purchaseIndicators = &snG80
+
+var GetOfferInput = &s6k6j
+var GetOfferInput_locale = &s78sp
+var GetOfferInput_offerId = &sf4IL
+
+var GetOfferOutput = &sJkM9
+var GetOfferOutput_locale = &sp9RG
+var GetOfferOutput_offerId = &sbemv
+var GetOfferOutput_catalog = &sU6gp
+var GetOfferOutput_offerName = &sU4WP
+var GetOfferOutput_expirationTime = &sojuX
+var GetOfferOutput_availableFromTime = &sO5FA
+var GetOfferOutput_sellerOfRecord = &sWnBF
+var GetOfferOutput_associatedEntities = &svTaT
+var GetOfferOutput_agreementProposalId = &s7BIV
+var GetOfferOutput_replacementAgreementId = &sWT4T
+var GetOfferOutput_pricingModel = &szbPb
+var GetOfferOutput_badges = &s0z5N
+
+var GetOfferSetInput = &sMS17
+var GetOfferSetInput_locale = &sqsfC
+var GetOfferSetInput_offerSetId = &sMgEU
+
+var GetOfferSetOutput = &st2ab
+var GetOfferSetOutput_locale = &sFW0J
+var GetOfferSetOutput_offerSetId = &sn6l3
+var GetOfferSetOutput_catalog = &sEzXJ
+var GetOfferSetOutput_offerSetName = &sLbeR
+var GetOfferSetOutput_availableFromTime = &snFVu
+var GetOfferSetOutput_expirationTime = &sqC1c
+var GetOfferSetOutput_buyerNotes = &sSr0G
+var GetOfferSetOutput_sellerOfRecord = &s4Exw
+var GetOfferSetOutput_badges = &syURq
+var GetOfferSetOutput_associatedEntities = &spLJu
+
+var GetOfferTermsInput = &sCsht
+var GetOfferTermsInput_locale = &saPqo
+var GetOfferTermsInput_offerId = &sZ90p
+var GetOfferTermsInput_maxResults = &s0Kpa
+var GetOfferTermsInput_nextToken = &soMKS
+
+var GetOfferTermsOutput = &sLrjp
+var GetOfferTermsOutput_locale = &sfrk8
+var GetOfferTermsOutput_offerTerms = &s6ZNK
+var GetOfferTermsOutput_nextToken = &secDq
+
+var GetProductInput = &stJNq
+var GetProductInput_locale = &sIEWU
+var GetProductInput_productId = &sjsbp
+
+var GetProductOutput = &sAWdc
+var GetProductOutput_locale = &sHE3c
+var GetProductOutput_productId = &sTPVO
+var GetProductOutput_catalog = &sjf32
+var GetProductOutput_productName = &sszVV
+var GetProductOutput_manufacturer = &sIh9E
+var GetProductOutput_deployedOnAws = &sXal5
+var GetProductOutput_shortDescription = &sUPeb
+var GetProductOutput_longDescription = &sO6Oz
+var GetProductOutput_logoThumbnailUrl = &s7Ada
+var GetProductOutput_fulfillmentOptionSummaries = &sJgRk
+var GetProductOutput_categories = &somwp
+var GetProductOutput_highlights = &sku4Z
+var GetProductOutput_promotionalMedia = &sgSIg
+var GetProductOutput_resources = &sVMyR
+var GetProductOutput_sellerEngagements = &sPMQ2
+var GetProductOutput_listingId = &sQHsL
+var GetProductOutput_purchaseIndicators = &slr8A
+
+var ListFulfillmentOptionsInput = &sxUuZ
+var ListFulfillmentOptionsInput_locale = &sHZFO
+var ListFulfillmentOptionsInput_productId = &s6VKB
+var ListFulfillmentOptionsInput_maxResults = &sLnKW
+var ListFulfillmentOptionsInput_nextToken = &sEGWN
+
+var ListFulfillmentOptionsOutput = &sfh5D
+var ListFulfillmentOptionsOutput_locale = &sTwmn
+var ListFulfillmentOptionsOutput_fulfillmentOptions = &sjd4F
+var ListFulfillmentOptionsOutput_nextToken = &sQpvB
+
+var ListListingAttributesInput = &swWnT
+var ListListingAttributesInput_locale = &sMhNI
+var ListListingAttributesInput_listingId = &se3gb
+var ListListingAttributesInput_attributeTypes = &sZRyC
+var ListListingAttributesInput_maxResults = &sX7Ne
+var ListListingAttributesInput_nextToken = &sU69r
+
+var ListListingAttributesOutput = &sL921
+var ListListingAttributesOutput_locale = &skWkv
+var ListListingAttributesOutput_listingAttributes = &sydTR
+var ListListingAttributesOutput_nextToken = &sCoEa
+
+var ListPurchaseOptionsInput = &sgmDW
+var ListPurchaseOptionsInput_locale = &sqJPT
+var ListPurchaseOptionsInput_filters = &s61Qb
+var ListPurchaseOptionsInput_maxResults = &scKM7
+var ListPurchaseOptionsInput_nextToken = &sEHwF
+
+var ListPurchaseOptionsOutput = &sGLme
+var ListPurchaseOptionsOutput_purchaseOptions = &sGp5o
+var ListPurchaseOptionsOutput_nextToken = &sSjSF
+
+var SearchFacetsInput = &sXm5A
+var SearchFacetsInput_locale = &swXv1
+var SearchFacetsInput_searchText = &s4pWS
+var SearchFacetsInput_filters = &sIUIo
+var SearchFacetsInput_facetTypes = &sw1fp
+var SearchFacetsInput_nextToken = &s1R4Q
+
+var SearchFacetsOutput = &stH2x
+var SearchFacetsOutput_totalResults = &spuir
+var SearchFacetsOutput_listingFacets = &sid6Y
+var SearchFacetsOutput_nextToken = &sfGep
+
+var SearchListingsInput = &sWL2n
+var SearchListingsInput_locale = &sOQCx
+var SearchListingsInput_searchText = &sdIVd
+var SearchListingsInput_filters = &s9Hr4
+var SearchListingsInput_maxResults = &sSupj
+var SearchListingsInput_sortBy = &sYv4k
+var SearchListingsInput_sortOrder = &sSo5j
+var SearchListingsInput_nextToken = &souMy
+
+var SearchListingsOutput = &snrIZ
+var SearchListingsOutput_totalResults = &sWQmN
+var SearchListingsOutput_listingSummaries = &sc6PS
+var SearchListingsOutput_nextToken = &sTBiI
+
+var AWSMarketplaceDiscovery = &smithy.ServiceSchema{Schema: &s9svq, Version: "2026-02-05"}

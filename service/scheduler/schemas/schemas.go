@@ -7,1319 +7,1179 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateSchedule                                    smithy.SchemaExtensions
-	eCreateScheduleGroup                               smithy.SchemaExtensions
-	eDeleteSchedule                                    smithy.SchemaExtensions
-	eDeleteScheduleGroup                               smithy.SchemaExtensions
-	eGetSchedule                                       smithy.SchemaExtensions
-	eGetScheduleGroup                                  smithy.SchemaExtensions
-	eListScheduleGroups                                smithy.SchemaExtensions
-	eListSchedules                                     smithy.SchemaExtensions
-	eListTagsForResource                               smithy.SchemaExtensions
-	eTagResource                                       smithy.SchemaExtensions
-	eUntagResource                                     smithy.SchemaExtensions
-	eUpdateSchedule                                    smithy.SchemaExtensions
-	e_AWSChronosService                                smithy.SchemaExtensions
-	e_ActionAfterCompletion                            smithy.SchemaExtensions
-	e_AssignPublicIp                                   smithy.SchemaExtensions
-	eAwsVpcConfiguration                               smithy.SchemaExtensions
-	eAwsVpcConfiguration_Subnets                       smithy.SchemaExtensions
-	eAwsVpcConfiguration_SecurityGroups                smithy.SchemaExtensions
-	eAwsVpcConfiguration_AssignPublicIp                smithy.SchemaExtensions
-	e_CapacityProvider                                 smithy.SchemaExtensions
-	e_CapacityProviderStrategy                         smithy.SchemaExtensions
-	e_CapacityProviderStrategy_member                  smithy.SchemaExtensions
-	eCapacityProviderStrategyItem                      smithy.SchemaExtensions
-	eCapacityProviderStrategyItem_capacityProvider     smithy.SchemaExtensions
-	eCapacityProviderStrategyItem_weight               smithy.SchemaExtensions
-	eCapacityProviderStrategyItem_base                 smithy.SchemaExtensions
-	e_CapacityProviderStrategyItemBase                 smithy.SchemaExtensions
-	e_CapacityProviderStrategyItemWeight               smithy.SchemaExtensions
-	e_ClientToken                                      smithy.SchemaExtensions
-	eConflictException                                 smithy.SchemaExtensions
-	eConflictException_Message                         smithy.SchemaExtensions
-	e_CreationDate                                     smithy.SchemaExtensions
-	eDeadLetterConfig                                  smithy.SchemaExtensions
-	eDeadLetterConfig_Arn                              smithy.SchemaExtensions
-	e_Description                                      smithy.SchemaExtensions
-	e_DetailType                                       smithy.SchemaExtensions
-	eEcsParameters                                     smithy.SchemaExtensions
-	eEcsParameters_TaskDefinitionArn                   smithy.SchemaExtensions
-	eEcsParameters_TaskCount                           smithy.SchemaExtensions
-	eEcsParameters_LaunchType                          smithy.SchemaExtensions
-	eEcsParameters_NetworkConfiguration                smithy.SchemaExtensions
-	eEcsParameters_PlatformVersion                     smithy.SchemaExtensions
-	eEcsParameters_Group                               smithy.SchemaExtensions
-	eEcsParameters_CapacityProviderStrategy            smithy.SchemaExtensions
-	eEcsParameters_EnableECSManagedTags                smithy.SchemaExtensions
-	eEcsParameters_EnableExecuteCommand                smithy.SchemaExtensions
-	eEcsParameters_PlacementConstraints                smithy.SchemaExtensions
-	eEcsParameters_PlacementStrategy                   smithy.SchemaExtensions
-	eEcsParameters_PropagateTags                       smithy.SchemaExtensions
-	eEcsParameters_ReferenceId                         smithy.SchemaExtensions
-	eEcsParameters_Tags                                smithy.SchemaExtensions
-	e_EnableECSManagedTags                             smithy.SchemaExtensions
-	e_EnableExecuteCommand                             smithy.SchemaExtensions
-	e_EndDate                                          smithy.SchemaExtensions
-	e_EventBridgeMetadataKey                           smithy.SchemaExtensions
-	e_EventBridgeMetadataMap                           smithy.SchemaExtensions
-	e_EventBridgeMetadataMap_key                       smithy.SchemaExtensions
-	e_EventBridgeMetadataMap_value                     smithy.SchemaExtensions
-	e_EventBridgeMetadataValue                         smithy.SchemaExtensions
-	eEventBridgeParameters                             smithy.SchemaExtensions
-	eEventBridgeParameters_DetailType                  smithy.SchemaExtensions
-	eEventBridgeParameters_Source                      smithy.SchemaExtensions
-	eEventBridgePutEventsV2Parameters                  smithy.SchemaExtensions
-	eEventBridgePutEventsV2Parameters_DetailType       smithy.SchemaExtensions
-	eEventBridgePutEventsV2Parameters_Source           smithy.SchemaExtensions
-	eEventBridgePutRawEventsParameters                 smithy.SchemaExtensions
-	eEventBridgePutRawEventsParameters_Metadata        smithy.SchemaExtensions
-	eFlexibleTimeWindow                                smithy.SchemaExtensions
-	eFlexibleTimeWindow_Mode                           smithy.SchemaExtensions
-	eFlexibleTimeWindow_MaximumWindowInMinutes         smithy.SchemaExtensions
-	e_FlexibleTimeWindowMode                           smithy.SchemaExtensions
-	e_Group                                            smithy.SchemaExtensions
-	eInternalServerException                           smithy.SchemaExtensions
-	eInternalServerException_Message                   smithy.SchemaExtensions
-	eKinesisParameters                                 smithy.SchemaExtensions
-	eKinesisParameters_PartitionKey                    smithy.SchemaExtensions
-	e_KmsKeyArn                                        smithy.SchemaExtensions
-	e_LastModificationDate                             smithy.SchemaExtensions
-	e_LaunchType                                       smithy.SchemaExtensions
-	e_MaximumEventAgeInSeconds                         smithy.SchemaExtensions
-	e_MaximumRetryAttempts                             smithy.SchemaExtensions
-	e_MaximumWindowInMinutes                           smithy.SchemaExtensions
-	e_MaxResults                                       smithy.SchemaExtensions
-	e_MessageGroupId                                   smithy.SchemaExtensions
-	e_Name                                             smithy.SchemaExtensions
-	e_NamePrefix                                       smithy.SchemaExtensions
-	eNetworkConfiguration                              smithy.SchemaExtensions
-	eNetworkConfiguration_awsvpcConfiguration          smithy.SchemaExtensions
-	e_NextToken                                        smithy.SchemaExtensions
-	ePlacementConstraint                               smithy.SchemaExtensions
-	ePlacementConstraint_type                          smithy.SchemaExtensions
-	ePlacementConstraint_expression                    smithy.SchemaExtensions
-	e_PlacementConstraintExpression                    smithy.SchemaExtensions
-	e_PlacementConstraints                             smithy.SchemaExtensions
-	e_PlacementConstraints_member                      smithy.SchemaExtensions
-	e_PlacementConstraintType                          smithy.SchemaExtensions
-	e_PlacementStrategies                              smithy.SchemaExtensions
-	e_PlacementStrategies_member                       smithy.SchemaExtensions
-	ePlacementStrategy                                 smithy.SchemaExtensions
-	ePlacementStrategy_type                            smithy.SchemaExtensions
-	ePlacementStrategy_field                           smithy.SchemaExtensions
-	e_PlacementStrategyField                           smithy.SchemaExtensions
-	e_PlacementStrategyType                            smithy.SchemaExtensions
-	e_PlatformVersion                                  smithy.SchemaExtensions
-	e_PropagateTags                                    smithy.SchemaExtensions
-	e_ReferenceId                                      smithy.SchemaExtensions
-	e_ResourceArn                                      smithy.SchemaExtensions
-	eResourceNotFoundException                         smithy.SchemaExtensions
-	eResourceNotFoundException_Message                 smithy.SchemaExtensions
-	eRetryPolicy                                       smithy.SchemaExtensions
-	eRetryPolicy_MaximumEventAgeInSeconds              smithy.SchemaExtensions
-	eRetryPolicy_MaximumRetryAttempts                  smithy.SchemaExtensions
-	e_RoleArn                                          smithy.SchemaExtensions
-	eSageMakerPipelineParameter                        smithy.SchemaExtensions
-	eSageMakerPipelineParameter_Name                   smithy.SchemaExtensions
-	eSageMakerPipelineParameter_Value                  smithy.SchemaExtensions
-	e_SageMakerPipelineParameterList                   smithy.SchemaExtensions
-	e_SageMakerPipelineParameterList_member            smithy.SchemaExtensions
-	e_SageMakerPipelineParameterName                   smithy.SchemaExtensions
-	eSageMakerPipelineParameters                       smithy.SchemaExtensions
-	eSageMakerPipelineParameters_PipelineParameterList smithy.SchemaExtensions
-	e_SageMakerPipelineParameterValue                  smithy.SchemaExtensions
-	e_ScheduleArn                                      smithy.SchemaExtensions
-	e_ScheduleExpression                               smithy.SchemaExtensions
-	e_ScheduleExpressionTimezone                       smithy.SchemaExtensions
-	e_ScheduleGroupArn                                 smithy.SchemaExtensions
-	e_ScheduleGroupList                                smithy.SchemaExtensions
-	e_ScheduleGroupList_member                         smithy.SchemaExtensions
-	e_ScheduleGroupName                                smithy.SchemaExtensions
-	e_ScheduleGroupNamePrefix                          smithy.SchemaExtensions
-	e_ScheduleGroupState                               smithy.SchemaExtensions
-	eScheduleGroupSummary                              smithy.SchemaExtensions
-	eScheduleGroupSummary_Arn                          smithy.SchemaExtensions
-	eScheduleGroupSummary_Name                         smithy.SchemaExtensions
-	eScheduleGroupSummary_State                        smithy.SchemaExtensions
-	eScheduleGroupSummary_CreationDate                 smithy.SchemaExtensions
-	eScheduleGroupSummary_LastModificationDate         smithy.SchemaExtensions
-	e_ScheduleList                                     smithy.SchemaExtensions
-	e_ScheduleList_member                              smithy.SchemaExtensions
-	e_ScheduleState                                    smithy.SchemaExtensions
-	eScheduleSummary                                   smithy.SchemaExtensions
-	eScheduleSummary_Arn                               smithy.SchemaExtensions
-	eScheduleSummary_Name                              smithy.SchemaExtensions
-	eScheduleSummary_GroupName                         smithy.SchemaExtensions
-	eScheduleSummary_State                             smithy.SchemaExtensions
-	eScheduleSummary_CreationDate                      smithy.SchemaExtensions
-	eScheduleSummary_LastModificationDate              smithy.SchemaExtensions
-	eScheduleSummary_Target                            smithy.SchemaExtensions
-	e_SecurityGroup                                    smithy.SchemaExtensions
-	e_SecurityGroups                                   smithy.SchemaExtensions
-	e_SecurityGroups_member                            smithy.SchemaExtensions
-	eServiceQuotaExceededException                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message             smithy.SchemaExtensions
-	e_Source                                           smithy.SchemaExtensions
-	eSqsParameters                                     smithy.SchemaExtensions
-	eSqsParameters_MessageGroupId                      smithy.SchemaExtensions
-	e_StartDate                                        smithy.SchemaExtensions
-	e_Subnet                                           smithy.SchemaExtensions
-	e_Subnets                                          smithy.SchemaExtensions
-	e_Subnets_member                                   smithy.SchemaExtensions
-	eTag                                               smithy.SchemaExtensions
-	eTag_Key                                           smithy.SchemaExtensions
-	eTag_Value                                         smithy.SchemaExtensions
-	e_TagKey                                           smithy.SchemaExtensions
-	e_TagKeyList                                       smithy.SchemaExtensions
-	e_TagKeyList_member                                smithy.SchemaExtensions
-	e_TagList                                          smithy.SchemaExtensions
-	e_TagList_member                                   smithy.SchemaExtensions
-	e_TagMap                                           smithy.SchemaExtensions
-	e_TagMap_key                                       smithy.SchemaExtensions
-	e_TagMap_value                                     smithy.SchemaExtensions
-	e_TagResourceArn                                   smithy.SchemaExtensions
-	e_Tags                                             smithy.SchemaExtensions
-	e_Tags_member                                      smithy.SchemaExtensions
-	e_TagValue                                         smithy.SchemaExtensions
-	eTarget                                            smithy.SchemaExtensions
-	eTarget_Arn                                        smithy.SchemaExtensions
-	eTarget_RoleArn                                    smithy.SchemaExtensions
-	eTarget_DeadLetterConfig                           smithy.SchemaExtensions
-	eTarget_RetryPolicy                                smithy.SchemaExtensions
-	eTarget_Input                                      smithy.SchemaExtensions
-	eTarget_EcsParameters                              smithy.SchemaExtensions
-	eTarget_EventBridgeParameters                      smithy.SchemaExtensions
-	eTarget_EventBridgePutEventsV2Parameters           smithy.SchemaExtensions
-	eTarget_EventBridgePutRawEventsParameters          smithy.SchemaExtensions
-	eTarget_KinesisParameters                          smithy.SchemaExtensions
-	eTarget_SageMakerPipelineParameters                smithy.SchemaExtensions
-	eTarget_SqsParameters                              smithy.SchemaExtensions
-	e_TargetArn                                        smithy.SchemaExtensions
-	e_TargetInput                                      smithy.SchemaExtensions
-	e_TargetPartitionKey                               smithy.SchemaExtensions
-	eTargetSummary                                     smithy.SchemaExtensions
-	eTargetSummary_Arn                                 smithy.SchemaExtensions
-	e_TaskCount                                        smithy.SchemaExtensions
-	e_TaskDefinitionArn                                smithy.SchemaExtensions
-	eThrottlingException                               smithy.SchemaExtensions
-	eThrottlingException_Message                       smithy.SchemaExtensions
-	eValidationException                               smithy.SchemaExtensions
-	eValidationException_Message                       smithy.SchemaExtensions
-	eCreateScheduleGroupInput                          smithy.SchemaExtensions
-	eCreateScheduleGroupInput_Name                     smithy.SchemaExtensions
-	eCreateScheduleGroupInput_Tags                     smithy.SchemaExtensions
-	eCreateScheduleGroupInput_ClientToken              smithy.SchemaExtensions
-	eCreateScheduleGroupOutput                         smithy.SchemaExtensions
-	eCreateScheduleGroupOutput_ScheduleGroupArn        smithy.SchemaExtensions
-	eCreateScheduleInput                               smithy.SchemaExtensions
-	eCreateScheduleInput_Name                          smithy.SchemaExtensions
-	eCreateScheduleInput_GroupName                     smithy.SchemaExtensions
-	eCreateScheduleInput_ScheduleExpression            smithy.SchemaExtensions
-	eCreateScheduleInput_StartDate                     smithy.SchemaExtensions
-	eCreateScheduleInput_EndDate                       smithy.SchemaExtensions
-	eCreateScheduleInput_Description                   smithy.SchemaExtensions
-	eCreateScheduleInput_ScheduleExpressionTimezone    smithy.SchemaExtensions
-	eCreateScheduleInput_State                         smithy.SchemaExtensions
-	eCreateScheduleInput_KmsKeyArn                     smithy.SchemaExtensions
-	eCreateScheduleInput_Target                        smithy.SchemaExtensions
-	eCreateScheduleInput_FlexibleTimeWindow            smithy.SchemaExtensions
-	eCreateScheduleInput_ClientToken                   smithy.SchemaExtensions
-	eCreateScheduleInput_ActionAfterCompletion         smithy.SchemaExtensions
-	eCreateScheduleOutput                              smithy.SchemaExtensions
-	eCreateScheduleOutput_ScheduleArn                  smithy.SchemaExtensions
-	eDeleteScheduleGroupInput                          smithy.SchemaExtensions
-	eDeleteScheduleGroupInput_Name                     smithy.SchemaExtensions
-	eDeleteScheduleGroupInput_ClientToken              smithy.SchemaExtensions
-	eDeleteScheduleGroupOutput                         smithy.SchemaExtensions
-	eDeleteScheduleInput                               smithy.SchemaExtensions
-	eDeleteScheduleInput_Name                          smithy.SchemaExtensions
-	eDeleteScheduleInput_GroupName                     smithy.SchemaExtensions
-	eDeleteScheduleInput_ClientToken                   smithy.SchemaExtensions
-	eDeleteScheduleOutput                              smithy.SchemaExtensions
-	eGetScheduleGroupInput                             smithy.SchemaExtensions
-	eGetScheduleGroupInput_Name                        smithy.SchemaExtensions
-	eGetScheduleGroupOutput                            smithy.SchemaExtensions
-	eGetScheduleGroupOutput_Arn                        smithy.SchemaExtensions
-	eGetScheduleGroupOutput_Name                       smithy.SchemaExtensions
-	eGetScheduleGroupOutput_State                      smithy.SchemaExtensions
-	eGetScheduleGroupOutput_CreationDate               smithy.SchemaExtensions
-	eGetScheduleGroupOutput_LastModificationDate       smithy.SchemaExtensions
-	eGetScheduleInput                                  smithy.SchemaExtensions
-	eGetScheduleInput_Name                             smithy.SchemaExtensions
-	eGetScheduleInput_GroupName                        smithy.SchemaExtensions
-	eGetScheduleOutput                                 smithy.SchemaExtensions
-	eGetScheduleOutput_Arn                             smithy.SchemaExtensions
-	eGetScheduleOutput_GroupName                       smithy.SchemaExtensions
-	eGetScheduleOutput_Name                            smithy.SchemaExtensions
-	eGetScheduleOutput_ScheduleExpression              smithy.SchemaExtensions
-	eGetScheduleOutput_StartDate                       smithy.SchemaExtensions
-	eGetScheduleOutput_EndDate                         smithy.SchemaExtensions
-	eGetScheduleOutput_Description                     smithy.SchemaExtensions
-	eGetScheduleOutput_ScheduleExpressionTimezone      smithy.SchemaExtensions
-	eGetScheduleOutput_State                           smithy.SchemaExtensions
-	eGetScheduleOutput_CreationDate                    smithy.SchemaExtensions
-	eGetScheduleOutput_LastModificationDate            smithy.SchemaExtensions
-	eGetScheduleOutput_KmsKeyArn                       smithy.SchemaExtensions
-	eGetScheduleOutput_Target                          smithy.SchemaExtensions
-	eGetScheduleOutput_FlexibleTimeWindow              smithy.SchemaExtensions
-	eGetScheduleOutput_ActionAfterCompletion           smithy.SchemaExtensions
-	eListScheduleGroupsInput                           smithy.SchemaExtensions
-	eListScheduleGroupsInput_NamePrefix                smithy.SchemaExtensions
-	eListScheduleGroupsInput_NextToken                 smithy.SchemaExtensions
-	eListScheduleGroupsInput_MaxResults                smithy.SchemaExtensions
-	eListScheduleGroupsOutput                          smithy.SchemaExtensions
-	eListScheduleGroupsOutput_NextToken                smithy.SchemaExtensions
-	eListScheduleGroupsOutput_ScheduleGroups           smithy.SchemaExtensions
-	eListSchedulesInput                                smithy.SchemaExtensions
-	eListSchedulesInput_GroupName                      smithy.SchemaExtensions
-	eListSchedulesInput_NamePrefix                     smithy.SchemaExtensions
-	eListSchedulesInput_State                          smithy.SchemaExtensions
-	eListSchedulesInput_NextToken                      smithy.SchemaExtensions
-	eListSchedulesInput_MaxResults                     smithy.SchemaExtensions
-	eListSchedulesOutput                               smithy.SchemaExtensions
-	eListSchedulesOutput_NextToken                     smithy.SchemaExtensions
-	eListSchedulesOutput_Schedules                     smithy.SchemaExtensions
-	eListTagsForResourceInput                          smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceArn              smithy.SchemaExtensions
-	eListTagsForResourceOutput                         smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                    smithy.SchemaExtensions
-	eTagResourceInput                                  smithy.SchemaExtensions
-	eTagResourceInput_ResourceArn                      smithy.SchemaExtensions
-	eTagResourceInput_Tags                             smithy.SchemaExtensions
-	eTagResourceOutput                                 smithy.SchemaExtensions
-	eUntagResourceInput                                smithy.SchemaExtensions
-	eUntagResourceInput_ResourceArn                    smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                        smithy.SchemaExtensions
-	eUntagResourceOutput                               smithy.SchemaExtensions
-	eUpdateScheduleInput                               smithy.SchemaExtensions
-	eUpdateScheduleInput_Name                          smithy.SchemaExtensions
-	eUpdateScheduleInput_GroupName                     smithy.SchemaExtensions
-	eUpdateScheduleInput_ScheduleExpression            smithy.SchemaExtensions
-	eUpdateScheduleInput_StartDate                     smithy.SchemaExtensions
-	eUpdateScheduleInput_EndDate                       smithy.SchemaExtensions
-	eUpdateScheduleInput_Description                   smithy.SchemaExtensions
-	eUpdateScheduleInput_ScheduleExpressionTimezone    smithy.SchemaExtensions
-	eUpdateScheduleInput_State                         smithy.SchemaExtensions
-	eUpdateScheduleInput_KmsKeyArn                     smithy.SchemaExtensions
-	eUpdateScheduleInput_Target                        smithy.SchemaExtensions
-	eUpdateScheduleInput_FlexibleTimeWindow            smithy.SchemaExtensions
-	eUpdateScheduleInput_ClientToken                   smithy.SchemaExtensions
-	eUpdateScheduleInput_ActionAfterCompletion         smithy.SchemaExtensions
-	eUpdateScheduleOutput                              smithy.SchemaExtensions
-	eUpdateScheduleOutput_ScheduleArn                  smithy.SchemaExtensions
+const ns = "com.amazonaws.scheduler"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateSchedule                      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreateSchedule"}
-	iCreateScheduleGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreateScheduleGroup"}
-	iDeleteSchedule                      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeleteSchedule"}
-	iDeleteScheduleGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeleteScheduleGroup"}
-	iGetSchedule                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "GetSchedule"}
-	iGetScheduleGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "GetScheduleGroup"}
-	iListScheduleGroups                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListScheduleGroups"}
-	iListSchedules                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListSchedules"}
-	iListTagsForResource                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListTagsForResource"}
-	iTagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagResource"}
-	iUntagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "UntagResource"}
-	iUpdateSchedule                      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "UpdateSchedule"}
-	i_AWSChronosService                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "AWSChronosService"}
-	i_ActionAfterCompletion              = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ActionAfterCompletion"}
-	i_AssignPublicIp                     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "AssignPublicIp"}
-	iAwsVpcConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "AwsVpcConfiguration"}
-	i_CapacityProvider                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CapacityProvider"}
-	i_CapacityProviderStrategy           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CapacityProviderStrategy"}
-	iCapacityProviderStrategyItem        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CapacityProviderStrategyItem"}
-	i_CapacityProviderStrategyItemBase   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CapacityProviderStrategyItemBase"}
-	i_CapacityProviderStrategyItemWeight = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CapacityProviderStrategyItemWeight"}
-	i_ClientToken                        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ClientToken"}
-	iConflictException                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ConflictException"}
-	i_CreationDate                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreationDate"}
-	iDeadLetterConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeadLetterConfig"}
-	i_Description                        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Description"}
-	i_DetailType                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DetailType"}
-	iEcsParameters                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EcsParameters"}
-	i_EnableECSManagedTags               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EnableECSManagedTags"}
-	i_EnableExecuteCommand               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EnableExecuteCommand"}
-	i_EndDate                            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EndDate"}
-	i_EventBridgeMetadataKey             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EventBridgeMetadataKey"}
-	i_EventBridgeMetadataMap             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EventBridgeMetadataMap"}
-	i_EventBridgeMetadataValue           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EventBridgeMetadataValue"}
-	iEventBridgeParameters               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EventBridgeParameters"}
-	iEventBridgePutEventsV2Parameters    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EventBridgePutEventsV2Parameters"}
-	iEventBridgePutRawEventsParameters   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "EventBridgePutRawEventsParameters"}
-	iFlexibleTimeWindow                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "FlexibleTimeWindow"}
-	i_FlexibleTimeWindowMode             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "FlexibleTimeWindowMode"}
-	i_Group                              = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Group"}
-	iInternalServerException             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "InternalServerException"}
-	iKinesisParameters                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "KinesisParameters"}
-	i_KmsKeyArn                          = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "KmsKeyArn"}
-	i_LastModificationDate               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "LastModificationDate"}
-	i_LaunchType                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "LaunchType"}
-	i_MaximumEventAgeInSeconds           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "MaximumEventAgeInSeconds"}
-	i_MaximumRetryAttempts               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "MaximumRetryAttempts"}
-	i_MaximumWindowInMinutes             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "MaximumWindowInMinutes"}
-	i_MaxResults                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "MaxResults"}
-	i_MessageGroupId                     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "MessageGroupId"}
-	i_Name                               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Name"}
-	i_NamePrefix                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "NamePrefix"}
-	iNetworkConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "NetworkConfiguration"}
-	i_NextToken                          = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "NextToken"}
-	iPlacementConstraint                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementConstraint"}
-	i_PlacementConstraintExpression      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementConstraintExpression"}
-	i_PlacementConstraints               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementConstraints"}
-	i_PlacementConstraintType            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementConstraintType"}
-	i_PlacementStrategies                = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementStrategies"}
-	iPlacementStrategy                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementStrategy"}
-	i_PlacementStrategyField             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementStrategyField"}
-	i_PlacementStrategyType              = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlacementStrategyType"}
-	i_PlatformVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PlatformVersion"}
-	i_PropagateTags                      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "PropagateTags"}
-	i_ReferenceId                        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ReferenceId"}
-	i_ResourceArn                        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ResourceArn"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ResourceNotFoundException"}
-	iRetryPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "RetryPolicy"}
-	i_RoleArn                            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "RoleArn"}
-	iSageMakerPipelineParameter          = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SageMakerPipelineParameter"}
-	i_SageMakerPipelineParameterList     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SageMakerPipelineParameterList"}
-	i_SageMakerPipelineParameterName     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SageMakerPipelineParameterName"}
-	iSageMakerPipelineParameters         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SageMakerPipelineParameters"}
-	i_SageMakerPipelineParameterValue    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SageMakerPipelineParameterValue"}
-	i_ScheduleArn                        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleArn"}
-	i_ScheduleExpression                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleExpression"}
-	i_ScheduleExpressionTimezone         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleExpressionTimezone"}
-	i_ScheduleGroupArn                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleGroupArn"}
-	i_ScheduleGroupList                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleGroupList"}
-	i_ScheduleGroupName                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleGroupName"}
-	i_ScheduleGroupNamePrefix            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleGroupNamePrefix"}
-	i_ScheduleGroupState                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleGroupState"}
-	iScheduleGroupSummary                = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleGroupSummary"}
-	i_ScheduleList                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleList"}
-	i_ScheduleState                      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleState"}
-	iScheduleSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ScheduleSummary"}
-	i_SecurityGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SecurityGroup"}
-	i_SecurityGroups                     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SecurityGroups"}
-	iServiceQuotaExceededException       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ServiceQuotaExceededException"}
-	i_Source                             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Source"}
-	iSqsParameters                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "SqsParameters"}
-	i_StartDate                          = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "StartDate"}
-	i_Subnet                             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Subnet"}
-	i_Subnets                            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Subnets"}
-	iTag                                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Tag"}
-	i_TagKey                             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagKey"}
-	i_TagKeyList                         = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagKeyList"}
-	i_TagList                            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagList"}
-	i_TagMap                             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagMap"}
-	i_TagResourceArn                     = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagResourceArn"}
-	i_Tags                               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Tags"}
-	i_TagValue                           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagValue"}
-	iTarget                              = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "Target"}
-	i_TargetArn                          = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TargetArn"}
-	i_TargetInput                        = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TargetInput"}
-	i_TargetPartitionKey                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TargetPartitionKey"}
-	iTargetSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TargetSummary"}
-	i_TaskCount                          = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TaskCount"}
-	i_TaskDefinitionArn                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TaskDefinitionArn"}
-	iThrottlingException                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ThrottlingException"}
-	iValidationException                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ValidationException"}
-	iCreateScheduleGroupInput            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreateScheduleGroupInput"}
-	iCreateScheduleGroupOutput           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreateScheduleGroupOutput"}
-	iCreateScheduleInput                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreateScheduleInput"}
-	iCreateScheduleOutput                = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "CreateScheduleOutput"}
-	iDeleteScheduleGroupInput            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeleteScheduleGroupInput"}
-	iDeleteScheduleGroupOutput           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeleteScheduleGroupOutput"}
-	iDeleteScheduleInput                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeleteScheduleInput"}
-	iDeleteScheduleOutput                = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "DeleteScheduleOutput"}
-	iGetScheduleGroupInput               = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "GetScheduleGroupInput"}
-	iGetScheduleGroupOutput              = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "GetScheduleGroupOutput"}
-	iGetScheduleInput                    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "GetScheduleInput"}
-	iGetScheduleOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "GetScheduleOutput"}
-	iListScheduleGroupsInput             = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListScheduleGroupsInput"}
-	iListScheduleGroupsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListScheduleGroupsOutput"}
-	iListSchedulesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListSchedulesInput"}
-	iListSchedulesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListSchedulesOutput"}
-	iListTagsForResourceInput            = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput           = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "ListTagsForResourceOutput"}
-	iTagResourceInput                    = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagResourceInput"}
-	iTagResourceOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "TagResourceOutput"}
-	iUntagResourceInput                  = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "UntagResourceInput"}
-	iUntagResourceOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "UntagResourceOutput"}
-	iUpdateScheduleInput                 = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "UpdateScheduleInput"}
-	iUpdateScheduleOutput                = smithy.ShapeName{Namespace: "com.amazonaws.scheduler", Name: "UpdateScheduleOutput"}
-	pString                              = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/schedules/{Name}",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehIbq,
+	e4niJ,
+	em4JD,
+	e2H2r,
+	ewzSD,
+	egE86,
+	eEGr4,
+	e7yqF,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	e0gvZ,
+	e4N1p,
+	eakFx,
+	eeaF5,
+	eBzuM, eU6p3, eYi19, errxV,
+	e1UtH,
+	elY7e, eD17U,
+	e6CnT, euNuc, eFTwF, eoTvd,
+	et4kq,
+	ecESZ,
+	eMQq9,
+	erXRE, eNc7w,
+	ebZ7C,
+	eBNvO, eTZgt,
+	eaKgY,
+	e9DAG,
+	eU1yS, egYq4, eyfzh, eca5T, eQWke, ekDhD, eY0uW, e0gqj, exLuT, eiDKE, ekr8Q, eeQeN, exZuO, ebUdH, ePPE1,
+	et12a,
+	e0c3v,
+	eUF0R,
+	eDbGE,
+	eQGCy, elVIc, eN6Dh,
+	eeNKM,
+	eejWq, eeg6X, eHGqG,
+	eYUzi, eaeXw, elP52,
+	e3FMU, esqGU,
+	evh1J, esfXQ, eUiis,
+	eGZg4,
+	eYQps,
+	ew1MU, evx6u,
+	egVcP, et593,
+	eNyb9,
+	exAqS,
+	e0JhT,
+	euCCz,
+	ejzbV,
+	eQbsE,
+	eXYwW,
+	eVbfo,
+	eLDAO,
+	epNGL,
+	eEyg1, exVqs,
+	eEW8R,
+	e7ENq, eptYu, etoMl,
+	eWBRZ,
+	eYj86, ev7g1,
+	ehslp,
+	eRRCm, eu6v2,
+	eJSuE, e4vDb, e59eT,
+	e2k11,
+	eXfwy,
+	ef3Ob,
+	e8nEs,
+	eF4W8,
+	eL3Ec,
+	evunP, eYgrR,
+	e0leO, e2Lze, edFNF,
+	eRsV6,
+	e0zgA, eTLPP, eoiMA,
+	eMJog, eQAmt,
+	eHHdX,
+	eQhNv, eP4Nb,
+	en8IT,
+	eP4c3,
+	ePG9s,
+	ebl5y,
+	eYBkY,
+	e21DU, e4u4G,
+	en6m3,
+	erxTl,
+	e3koL,
+	e7J0F, eTNEu, ebbkT, eWKuL, e084V, eVxpO,
+	ecCbR, eWfbd,
+	eivxo,
+	e03Mx, eEsBl, e1IkS, eQqIr, e9U80, e2e6x, ewXoT, eFRm4,
+	eGvya,
+	ej8jz, eBhaC,
+	e0a0b, eCqnO,
+	eaOad,
+	eh6BN, e39kB,
+	eVg2d,
+	eHQ0e,
+	eqL0A, eF8Yu,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	e3suJ, eKVhH, eC7qN,
+	eU3fm,
+	eoKcR, egBAt,
+	eH8rv,
+	edhjO, etp33, eIF8W, eXxVh, eqt6v, e0DHP, e6dL9, ehzGD, emDk7, eyohQ, eE9Gc, ePd3i, eMT9N,
+	enmYH,
+	e1eZJ,
+	ezuy1,
+	eakvX, ed4KW,
+	ehtMb,
+	eREb6,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	eAyZs, eQoCs, eoneq, e3Bmh,
+	en6x7, ef87F,
+	ezuHe, eDTPk, eaVfx, eJNFR, ejkl7, eF4wH, e2n7s, e9GCo, eQxi9, euYzr, e5LjH, e9vVd, eDHZ4, eKpkm,
+	eHMHP, eX9GT,
+	e8iG6, ecu0l, ea88k,
+	e4eFK,
+	eh1Ak, ey5MD, eX7sh, edA2R,
+	e3X9n,
+	eyIqU, emecu,
+	e09IM, eqY9G, emD6R, eG87G, euvL7, eyWCu,
+	eOJKh, eKxxg, em4eV,
+	eCOHi, edWLn, es19d, eaBGv, ein9u, eoY5j, evrXA, eFtYU, eE2RL, ezBSM, eFbNt, eKBvS, eqN9D, eBmlY, exqMF, ew9mO,
+	e9ato, eTc8u, e4nGJ, eBXWt,
+	eXt1L, ePzqz, ejouv,
+	eduvj, ekXhM, ecNOj, eaz8f, eTFJV, eqKCQ,
+	euqlO, eaqCK, eyAkU,
+	eICp0, ee0xn,
+	e1Zyj, ei1yv,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, e6zNB,
+	eXYR6,
+	eaRnv, e1Jno, esPk6, ecMuc, esRnx, ezLH4, eTNYd, ek4B9, eLp90, ezcsS, eE7lJ, eSZKE, e8FSJ, ex1BT,
+	eymZv, e78gU smithy.SchemaExtensions
+
+var ihIbq = n("CreateSchedule")
+var i4niJ = n("CreateScheduleGroup")
+var im4JD = n("DeleteSchedule")
+var i2H2r = n("DeleteScheduleGroup")
+var iwzSD = n("GetSchedule")
+var igE86 = n("GetScheduleGroup")
+var iEGr4 = n("ListScheduleGroups")
+var i7yqF = n("ListSchedules")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i0gvZ = n("UpdateSchedule")
+var i4N1p = n("AWSChronosService")
+var iakFx = n("ActionAfterCompletion")
+var ieaF5 = n("AssignPublicIp")
+var iBzuM = n("AwsVpcConfiguration")
+var i1UtH = n("CapacityProvider")
+var ilY7e = n("CapacityProviderStrategy")
+var i6CnT = n("CapacityProviderStrategyItem")
+var it4kq = n("CapacityProviderStrategyItemBase")
+var icESZ = n("CapacityProviderStrategyItemWeight")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var ibZ7C = n("CreationDate")
+var iBNvO = n("DeadLetterConfig")
+var iaKgY = n("Description")
+var i9DAG = n("DetailType")
+var iU1yS = n("EcsParameters")
+var it12a = n("EnableECSManagedTags")
+var i0c3v = n("EnableExecuteCommand")
+var iUF0R = n("EndDate")
+var iDbGE = n("EventBridgeMetadataKey")
+var iQGCy = n("EventBridgeMetadataMap")
+var ieNKM = n("EventBridgeMetadataValue")
+var iejWq = n("EventBridgeParameters")
+var iYUzi = n("EventBridgePutEventsV2Parameters")
+var i3FMU = n("EventBridgePutRawEventsParameters")
+var ivh1J = n("FlexibleTimeWindow")
+var iGZg4 = n("FlexibleTimeWindowMode")
+var iYQps = n("Group")
+var iw1MU = n("InternalServerException")
+var igVcP = n("KinesisParameters")
+var iNyb9 = n("KmsKeyArn")
+var ixAqS = n("LastModificationDate")
+var i0JhT = n("LaunchType")
+var iuCCz = n("MaximumEventAgeInSeconds")
+var ijzbV = n("MaximumRetryAttempts")
+var iQbsE = n("MaximumWindowInMinutes")
+var iXYwW = n("MaxResults")
+var iVbfo = n("MessageGroupId")
+var iLDAO = n("Name")
+var ipNGL = n("NamePrefix")
+var iEyg1 = n("NetworkConfiguration")
+var iEW8R = n("NextToken")
+var i7ENq = n("PlacementConstraint")
+var iWBRZ = n("PlacementConstraintExpression")
+var iYj86 = n("PlacementConstraints")
+var ihslp = n("PlacementConstraintType")
+var iRRCm = n("PlacementStrategies")
+var iJSuE = n("PlacementStrategy")
+var i2k11 = n("PlacementStrategyField")
+var iXfwy = n("PlacementStrategyType")
+var if3Ob = n("PlatformVersion")
+var i8nEs = n("PropagateTags")
+var iF4W8 = n("ReferenceId")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var i0leO = n("RetryPolicy")
+var iRsV6 = n("RoleArn")
+var i0zgA = n("SageMakerPipelineParameter")
+var iMJog = n("SageMakerPipelineParameterList")
+var iHHdX = n("SageMakerPipelineParameterName")
+var iQhNv = n("SageMakerPipelineParameters")
+var in8IT = n("SageMakerPipelineParameterValue")
+var iP4c3 = n("ScheduleArn")
+var iPG9s = n("ScheduleExpression")
+var ibl5y = n("ScheduleExpressionTimezone")
+var iYBkY = n("ScheduleGroupArn")
+var i21DU = n("ScheduleGroupList")
+var in6m3 = n("ScheduleGroupName")
+var irxTl = n("ScheduleGroupNamePrefix")
+var i3koL = n("ScheduleGroupState")
+var i7J0F = n("ScheduleGroupSummary")
+var icCbR = n("ScheduleList")
+var iivxo = n("ScheduleState")
+var i03Mx = n("ScheduleSummary")
+var iGvya = n("SecurityGroup")
+var ij8jz = n("SecurityGroups")
+var i0a0b = n("ServiceQuotaExceededException")
+var iaOad = n("Source")
+var ih6BN = n("SqsParameters")
+var iVg2d = n("StartDate")
+var iHQ0e = n("Subnet")
+var iqL0A = n("Subnets")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var i3suJ = n("TagMap")
+var iU3fm = n("TagResourceArn")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var idhjO = n("Target")
+var inmYH = n("TargetArn")
+var i1eZJ = n("TargetInput")
+var izuy1 = n("TargetPartitionKey")
+var iakvX = n("TargetSummary")
+var ihtMb = n("TaskCount")
+var iREb6 = n("TaskDefinitionArn")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iAyZs = n("CreateScheduleGroupInput")
+var in6x7 = n("CreateScheduleGroupOutput")
+var izuHe = n("CreateScheduleInput")
+var iHMHP = n("CreateScheduleOutput")
+var i8iG6 = n("DeleteScheduleGroupInput")
+var i4eFK = n("DeleteScheduleGroupOutput")
+var ih1Ak = n("DeleteScheduleInput")
+var i3X9n = n("DeleteScheduleOutput")
+var iyIqU = n("GetScheduleGroupInput")
+var i09IM = n("GetScheduleGroupOutput")
+var iOJKh = n("GetScheduleInput")
+var iCOHi = n("GetScheduleOutput")
+var i9ato = n("ListScheduleGroupsInput")
+var iXt1L = n("ListScheduleGroupsOutput")
+var iduvj = n("ListSchedulesInput")
+var iuqlO = n("ListSchedulesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iaRnv = n("UpdateScheduleInput")
+var iymZv = n("UpdateScheduleOutput")
+var pString = p("String")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/schedule-groups/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/schedules/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/schedule-groups/{Name}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/schedule-groups/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/schedules/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/schedule-groups/{Name}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/schedule-groups/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/schedule-groups",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/schedules",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/schedules/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "groupName"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NamePrefix"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ScheduleGroup"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schedule-groups/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schedule-groups",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schedules",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/schedules/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "groupName"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NamePrefix"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ScheduleGroup"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
 
-var mAwsVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsVpcConfiguration_Subnets, &sAwsVpcConfiguration_SecurityGroups, &sAwsVpcConfiguration_AssignPublicIp}}
-var m_CapacityProviderStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapacityProviderStrategy_member}}
-var mCapacityProviderStrategyItem = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityProviderStrategyItem_capacityProvider, &sCapacityProviderStrategyItem_weight, &sCapacityProviderStrategyItem_base}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mDeadLetterConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDeadLetterConfig_Arn}}
-var mEcsParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sEcsParameters_TaskDefinitionArn, &sEcsParameters_TaskCount, &sEcsParameters_LaunchType, &sEcsParameters_NetworkConfiguration, &sEcsParameters_PlatformVersion, &sEcsParameters_Group, &sEcsParameters_CapacityProviderStrategy, &sEcsParameters_EnableECSManagedTags, &sEcsParameters_EnableExecuteCommand, &sEcsParameters_PlacementConstraints, &sEcsParameters_PlacementStrategy, &sEcsParameters_PropagateTags, &sEcsParameters_ReferenceId, &sEcsParameters_Tags}, Hash: &hEcsParameters}
-var m_EventBridgeMetadataMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventBridgeMetadataMap_key, &s_EventBridgeMetadataMap_value}}
-var mEventBridgeParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sEventBridgeParameters_DetailType, &sEventBridgeParameters_Source}}
-var mEventBridgePutEventsV2Parameters = smithy.SchemaMembers{List: []*smithy.Schema{&sEventBridgePutEventsV2Parameters_DetailType, &sEventBridgePutEventsV2Parameters_Source}}
-var mEventBridgePutRawEventsParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sEventBridgePutRawEventsParameters_Metadata}}
-var mFlexibleTimeWindow = smithy.SchemaMembers{List: []*smithy.Schema{&sFlexibleTimeWindow_Mode, &sFlexibleTimeWindow_MaximumWindowInMinutes}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mKinesisParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sKinesisParameters_PartitionKey}}
-var mNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConfiguration_awsvpcConfiguration}}
-var mPlacementConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sPlacementConstraint_type, &sPlacementConstraint_expression}}
-var m_PlacementConstraints = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlacementConstraints_member}}
-var m_PlacementStrategies = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlacementStrategies_member}}
-var mPlacementStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sPlacementStrategy_type, &sPlacementStrategy_field}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRetryPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryPolicy_MaximumEventAgeInSeconds, &sRetryPolicy_MaximumRetryAttempts}}
-var mSageMakerPipelineParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerPipelineParameter_Name, &sSageMakerPipelineParameter_Value}}
-var m_SageMakerPipelineParameterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SageMakerPipelineParameterList_member}}
-var mSageMakerPipelineParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerPipelineParameters_PipelineParameterList}}
-var m_ScheduleGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScheduleGroupList_member}}
-var mScheduleGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleGroupSummary_Arn, &sScheduleGroupSummary_Name, &sScheduleGroupSummary_State, &sScheduleGroupSummary_CreationDate, &sScheduleGroupSummary_LastModificationDate}}
-var m_ScheduleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScheduleList_member}}
-var mScheduleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleSummary_Arn, &sScheduleSummary_Name, &sScheduleSummary_GroupName, &sScheduleSummary_State, &sScheduleSummary_CreationDate, &sScheduleSummary_LastModificationDate, &sScheduleSummary_Target}}
-var m_SecurityGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroups_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSqsParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sSqsParameters_MessageGroupId}}
-var m_Subnets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Subnets_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sTarget_Arn, &sTarget_RoleArn, &sTarget_DeadLetterConfig, &sTarget_RetryPolicy, &sTarget_Input, &sTarget_EcsParameters, &sTarget_EventBridgeParameters, &sTarget_EventBridgePutEventsV2Parameters, &sTarget_EventBridgePutRawEventsParameters, &sTarget_KinesisParameters, &sTarget_SageMakerPipelineParameters, &sTarget_SqsParameters}, Hash: &hTarget}
-var mTargetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetSummary_Arn}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateScheduleGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScheduleGroupInput_Name, &sCreateScheduleGroupInput_Tags, &sCreateScheduleGroupInput_ClientToken}}
-var mCreateScheduleGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScheduleGroupOutput_ScheduleGroupArn}}
-var mCreateScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScheduleInput_Name, &sCreateScheduleInput_GroupName, &sCreateScheduleInput_ScheduleExpression, &sCreateScheduleInput_StartDate, &sCreateScheduleInput_EndDate, &sCreateScheduleInput_Description, &sCreateScheduleInput_ScheduleExpressionTimezone, &sCreateScheduleInput_State, &sCreateScheduleInput_KmsKeyArn, &sCreateScheduleInput_Target, &sCreateScheduleInput_FlexibleTimeWindow, &sCreateScheduleInput_ClientToken, &sCreateScheduleInput_ActionAfterCompletion}, Hash: &hCreateScheduleInput}
-var mCreateScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScheduleOutput_ScheduleArn}}
-var mDeleteScheduleGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScheduleGroupInput_Name, &sDeleteScheduleGroupInput_ClientToken}}
-var mDeleteScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScheduleInput_Name, &sDeleteScheduleInput_GroupName, &sDeleteScheduleInput_ClientToken}}
-var mGetScheduleGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScheduleGroupInput_Name}}
-var mGetScheduleGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScheduleGroupOutput_Arn, &sGetScheduleGroupOutput_Name, &sGetScheduleGroupOutput_State, &sGetScheduleGroupOutput_CreationDate, &sGetScheduleGroupOutput_LastModificationDate}}
-var mGetScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScheduleInput_Name, &sGetScheduleInput_GroupName}}
-var mGetScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScheduleOutput_Arn, &sGetScheduleOutput_GroupName, &sGetScheduleOutput_Name, &sGetScheduleOutput_ScheduleExpression, &sGetScheduleOutput_StartDate, &sGetScheduleOutput_EndDate, &sGetScheduleOutput_Description, &sGetScheduleOutput_ScheduleExpressionTimezone, &sGetScheduleOutput_State, &sGetScheduleOutput_CreationDate, &sGetScheduleOutput_LastModificationDate, &sGetScheduleOutput_KmsKeyArn, &sGetScheduleOutput_Target, &sGetScheduleOutput_FlexibleTimeWindow, &sGetScheduleOutput_ActionAfterCompletion}, Hash: &hGetScheduleOutput}
-var mListScheduleGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScheduleGroupsInput_NamePrefix, &sListScheduleGroupsInput_NextToken, &sListScheduleGroupsInput_MaxResults}}
-var mListScheduleGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScheduleGroupsOutput_NextToken, &sListScheduleGroupsOutput_ScheduleGroups}}
-var mListSchedulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchedulesInput_GroupName, &sListSchedulesInput_NamePrefix, &sListSchedulesInput_State, &sListSchedulesInput_NextToken, &sListSchedulesInput_MaxResults}}
-var mListSchedulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchedulesOutput_NextToken, &sListSchedulesOutput_Schedules}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceArn, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceArn, &sUntagResourceInput_TagKeys}}
-var mUpdateScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScheduleInput_Name, &sUpdateScheduleInput_GroupName, &sUpdateScheduleInput_ScheduleExpression, &sUpdateScheduleInput_StartDate, &sUpdateScheduleInput_EndDate, &sUpdateScheduleInput_Description, &sUpdateScheduleInput_ScheduleExpressionTimezone, &sUpdateScheduleInput_State, &sUpdateScheduleInput_KmsKeyArn, &sUpdateScheduleInput_Target, &sUpdateScheduleInput_FlexibleTimeWindow, &sUpdateScheduleInput_ClientToken, &sUpdateScheduleInput_ActionAfterCompletion}, Hash: &hUpdateScheduleInput}
-var mUpdateScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScheduleOutput_ScheduleArn}}
+var mBzuM = l(&sU6p3, &sYi19, &srrxV)
+var mlY7e = l(&sD17U)
+var m6CnT = l(&suNuc, &sFTwF, &soTvd)
+var mrXRE = l(&sNc7w)
+var mBNvO = l(&sTZgt)
+var mU1yS = lh(&hU1yS, &sgYq4, &syfzh, &sca5T, &sQWke, &skDhD, &sY0uW, &s0gqj, &sxLuT, &siDKE, &skr8Q, &seQeN, &sxZuO, &sbUdH, &sPPE1)
+var mQGCy = l(&slVIc, &sN6Dh)
+var mejWq = l(&seg6X, &sHGqG)
+var mYUzi = l(&saeXw, &slP52)
+var m3FMU = l(&ssqGU)
+var mvh1J = l(&ssfXQ, &sUiis)
+var mw1MU = l(&svx6u)
+var mgVcP = l(&st593)
+var mEyg1 = l(&sxVqs)
+var m7ENq = l(&sptYu, &stoMl)
+var mYj86 = l(&sv7g1)
+var mRRCm = l(&su6v2)
+var mJSuE = l(&s4vDb, &s59eT)
+var mvunP = l(&sYgrR)
+var m0leO = l(&s2Lze, &sdFNF)
+var m0zgA = l(&sTLPP, &soiMA)
+var mMJog = l(&sQAmt)
+var mQhNv = l(&sP4Nb)
+var m21DU = l(&s4u4G)
+var m7J0F = l(&sTNEu, &sbbkT, &sWKuL, &s084V, &sVxpO)
+var mcCbR = l(&sWfbd)
+var m03Mx = l(&sEsBl, &s1IkS, &sQqIr, &s9U80, &s2e6x, &swXoT, &sFRm4)
+var mj8jz = l(&sBhaC)
+var m0a0b = l(&sCqnO)
+var mh6BN = l(&s39kB)
+var mqL0A = l(&sF8Yu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m3suJ = l(&sKVhH, &sC7qN)
+var moKcR = l(&sgBAt)
+var mdhjO = lh(&hdhjO, &stp33, &sIF8W, &sXxVh, &sqt6v, &s0DHP, &s6dL9, &shzGD, &smDk7, &syohQ, &sE9Gc, &sPd3i, &sMT9N)
+var makvX = l(&sd4KW)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mAyZs = l(&sQoCs, &soneq, &s3Bmh)
+var mn6x7 = l(&sf87F)
+var mzuHe = lh(&hzuHe, &sDTPk, &saVfx, &sJNFR, &sjkl7, &sF4wH, &s2n7s, &s9GCo, &sQxi9, &suYzr, &s5LjH, &s9vVd, &sDHZ4, &sKpkm)
+var mHMHP = l(&sX9GT)
+var m8iG6 = l(&scu0l, &sa88k)
+var mh1Ak = l(&sy5MD, &sX7sh, &sdA2R)
+var myIqU = l(&smecu)
+var m09IM = l(&sqY9G, &smD6R, &sG87G, &suvL7, &syWCu)
+var mOJKh = l(&sKxxg, &sm4eV)
+var mCOHi = lh(&hCOHi, &sdWLn, &ss19d, &saBGv, &sin9u, &soY5j, &svrXA, &sFtYU, &sE2RL, &szBSM, &sFbNt, &sKBvS, &sqN9D, &sBmlY, &sxqMF, &sw9mO)
+var m9ato = l(&sTc8u, &s4nGJ, &sBXWt)
+var mXt1L = l(&sPzqz, &sjouv)
+var mduvj = l(&skXhM, &scNOj, &saz8f, &sTFJV, &sqKCQ)
+var muqlO = l(&saqCK, &syAkU)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&si1yv)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
+var maRnv = lh(&haRnv, &s1Jno, &ssPk6, &scMuc, &ssRnx, &szLH4, &sTNYd, &sk4B9, &sLp90, &szcsS, &sE7lJ, &sSZKE, &s8FSJ, &sx1BT)
+var mymZv = l(&s78gU)
 
-var hEcsParameters = smithy.MemberHash{Seed: 51, Slots: []uint16{
+var hU1yS = smithy.MemberHash{Seed: 51, Slots: []uint16{
 	0, 12, 9, 6, 0, 7, 3, 0, 0, 5, 1, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 11, 0, 0,
 	0, 0, 8, 14, 10, 0, 2, 4,
 }}
-var hTarget = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hdhjO = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 7, 2, 0, 0, 0, 0, 4, 0, 0, 0, 11, 0, 12, 0, 0, 5, 1, 0, 10, 9, 0, 0, 0,
 	0, 0, 8, 6, 0, 3, 0, 0,
 }}
-var hCreateScheduleInput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hzuHe = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 1, 0, 0, 0, 6, 11, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 0, 5, 0, 10, 2, 12, 0,
 	0, 9, 4, 0, 7, 13, 0, 0,
 }}
-var hGetScheduleOutput = smithy.MemberHash{Seed: 79, Slots: []uint16{
+var hCOHi = smithy.MemberHash{Seed: 79, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 12, 0, 3, 13, 10, 11, 0, 0, 0, 9, 2, 0, 0, 0, 4, 14, 0, 8,
 	0, 0, 15, 1, 6, 0, 0, 5,
 }}
-var hUpdateScheduleInput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var haRnv = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 1, 0, 0, 0, 6, 11, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 0, 5, 0, 10, 2, 12, 0,
 	0, 9, 4, 0, 7, 13, 0, 0,
 }}
 
-var sCreateSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchedule, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateSchedule})
-var sCreateScheduleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScheduleGroup, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateScheduleGroup})
-var sDeleteSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchedule, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSchedule})
-var sDeleteScheduleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScheduleGroup, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteScheduleGroup})
-var sGetSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchedule, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetSchedule})
-var sGetScheduleGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScheduleGroup, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetScheduleGroup})
-var sListScheduleGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScheduleGroups, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListScheduleGroups})
-var sListSchedules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchedules, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListSchedules})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchedule, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSchedule})
-var s_AWSChronosService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSChronosService, Type: smithy.ShapeTypeService, Ext: &e_AWSChronosService})
-var s_ActionAfterCompletion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionAfterCompletion, Type: smithy.ShapeTypeString, Ext: &e_ActionAfterCompletion})
-var s_AssignPublicIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssignPublicIp, Type: smithy.ShapeTypeString, Ext: &e_AssignPublicIp})
-var sAwsVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsVpcConfiguration, Members: &mAwsVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAwsVpcConfiguration})
-var sAwsVpcConfiguration_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eAwsVpcConfiguration_Subnets})
-var sAwsVpcConfiguration_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eAwsVpcConfiguration_SecurityGroups})
-var sAwsVpcConfiguration_AssignPublicIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignPublicIp", ID: &i_AssignPublicIp, Type: smithy.ShapeTypeString, Ext: &eAwsVpcConfiguration_AssignPublicIp})
-var s_CapacityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityProvider, Type: smithy.ShapeTypeString, Ext: &e_CapacityProvider})
-var s_CapacityProviderStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityProviderStrategy, Members: &m_CapacityProviderStrategy, Type: smithy.ShapeTypeList, Ext: &e_CapacityProviderStrategy})
-var s_CapacityProviderStrategy_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapacityProviderStrategyItem, Members: &mCapacityProviderStrategyItem, Type: smithy.ShapeTypeStructure, Ext: &e_CapacityProviderStrategy_member})
-var sCapacityProviderStrategyItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityProviderStrategyItem, Members: &mCapacityProviderStrategyItem, Type: smithy.ShapeTypeStructure, Ext: &eCapacityProviderStrategyItem})
-var sCapacityProviderStrategyItem_capacityProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityProvider", ID: &i_CapacityProvider, Type: smithy.ShapeTypeString, Ext: &eCapacityProviderStrategyItem_capacityProvider})
-var sCapacityProviderStrategyItem_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_CapacityProviderStrategyItemWeight, Type: smithy.ShapeTypeInteger, Ext: &eCapacityProviderStrategyItem_weight})
-var sCapacityProviderStrategyItem_base = smithy.NewStaticSchema(smithy.StaticSchema{Member: "base", ID: &i_CapacityProviderStrategyItemBase, Type: smithy.ShapeTypeInteger, Ext: &eCapacityProviderStrategyItem_base})
-var s_CapacityProviderStrategyItemBase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityProviderStrategyItemBase, Type: smithy.ShapeTypeInteger, Ext: &e_CapacityProviderStrategyItemBase})
-var s_CapacityProviderStrategyItemWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityProviderStrategyItemWeight, Type: smithy.ShapeTypeInteger, Ext: &e_CapacityProviderStrategyItemWeight})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreationDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreationDate})
-var sDeadLetterConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeadLetterConfig, Members: &mDeadLetterConfig, Type: smithy.ShapeTypeStructure, Ext: &eDeadLetterConfig})
-var sDeadLetterConfig_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeadLetterConfig_Arn})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DetailType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DetailType, Type: smithy.ShapeTypeString, Ext: &e_DetailType})
-var sEcsParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEcsParameters, Members: &mEcsParameters, Type: smithy.ShapeTypeStructure, Ext: &eEcsParameters})
-var sEcsParameters_TaskDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskDefinitionArn", ID: &i_TaskDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eEcsParameters_TaskDefinitionArn})
-var sEcsParameters_TaskCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskCount", ID: &i_TaskCount, Type: smithy.ShapeTypeInteger, Ext: &eEcsParameters_TaskCount})
-var sEcsParameters_LaunchType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LaunchType", ID: &i_LaunchType, Type: smithy.ShapeTypeString, Ext: &eEcsParameters_LaunchType})
-var sEcsParameters_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEcsParameters_NetworkConfiguration})
-var sEcsParameters_PlatformVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformVersion", ID: &i_PlatformVersion, Type: smithy.ShapeTypeString, Ext: &eEcsParameters_PlatformVersion})
-var sEcsParameters_Group = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Group", ID: &i_Group, Type: smithy.ShapeTypeString, Ext: &eEcsParameters_Group})
-var sEcsParameters_CapacityProviderStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityProviderStrategy", ID: &i_CapacityProviderStrategy, Members: &m_CapacityProviderStrategy, Type: smithy.ShapeTypeList, Ext: &eEcsParameters_CapacityProviderStrategy})
-var sEcsParameters_EnableECSManagedTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableECSManagedTags", ID: &i_EnableECSManagedTags, Type: smithy.ShapeTypeBoolean, Ext: &eEcsParameters_EnableECSManagedTags})
-var sEcsParameters_EnableExecuteCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableExecuteCommand", ID: &i_EnableExecuteCommand, Type: smithy.ShapeTypeBoolean, Ext: &eEcsParameters_EnableExecuteCommand})
-var sEcsParameters_PlacementConstraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlacementConstraints", ID: &i_PlacementConstraints, Members: &m_PlacementConstraints, Type: smithy.ShapeTypeList, Ext: &eEcsParameters_PlacementConstraints})
-var sEcsParameters_PlacementStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlacementStrategy", ID: &i_PlacementStrategies, Members: &m_PlacementStrategies, Type: smithy.ShapeTypeList, Ext: &eEcsParameters_PlacementStrategy})
-var sEcsParameters_PropagateTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PropagateTags", ID: &i_PropagateTags, Type: smithy.ShapeTypeString, Ext: &eEcsParameters_PropagateTags})
-var sEcsParameters_ReferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReferenceId", ID: &i_ReferenceId, Type: smithy.ShapeTypeString, Ext: &eEcsParameters_ReferenceId})
-var sEcsParameters_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eEcsParameters_Tags})
-var s_EnableECSManagedTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableECSManagedTags, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableECSManagedTags})
-var s_EnableExecuteCommand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableExecuteCommand, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableExecuteCommand})
-var s_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_EndDate})
-var s_EventBridgeMetadataKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventBridgeMetadataKey, Type: smithy.ShapeTypeString, Ext: &e_EventBridgeMetadataKey})
-var s_EventBridgeMetadataMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventBridgeMetadataMap, Members: &m_EventBridgeMetadataMap, Type: smithy.ShapeTypeMap, Ext: &e_EventBridgeMetadataMap})
-var s_EventBridgeMetadataMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EventBridgeMetadataKey, Type: smithy.ShapeTypeString, Ext: &e_EventBridgeMetadataMap_key})
-var s_EventBridgeMetadataMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EventBridgeMetadataValue, Type: smithy.ShapeTypeString, Ext: &e_EventBridgeMetadataMap_value})
-var s_EventBridgeMetadataValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventBridgeMetadataValue, Type: smithy.ShapeTypeString, Ext: &e_EventBridgeMetadataValue})
-var sEventBridgeParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventBridgeParameters, Members: &mEventBridgeParameters, Type: smithy.ShapeTypeStructure, Ext: &eEventBridgeParameters})
-var sEventBridgeParameters_DetailType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetailType", ID: &i_DetailType, Type: smithy.ShapeTypeString, Ext: &eEventBridgeParameters_DetailType})
-var sEventBridgeParameters_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eEventBridgeParameters_Source})
-var sEventBridgePutEventsV2Parameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventBridgePutEventsV2Parameters, Members: &mEventBridgePutEventsV2Parameters, Type: smithy.ShapeTypeStructure, Ext: &eEventBridgePutEventsV2Parameters})
-var sEventBridgePutEventsV2Parameters_DetailType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetailType", ID: &i_DetailType, Type: smithy.ShapeTypeString, Ext: &eEventBridgePutEventsV2Parameters_DetailType})
-var sEventBridgePutEventsV2Parameters_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eEventBridgePutEventsV2Parameters_Source})
-var sEventBridgePutRawEventsParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventBridgePutRawEventsParameters, Members: &mEventBridgePutRawEventsParameters, Type: smithy.ShapeTypeStructure, Ext: &eEventBridgePutRawEventsParameters})
-var sEventBridgePutRawEventsParameters_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &i_EventBridgeMetadataMap, Members: &m_EventBridgeMetadataMap, Type: smithy.ShapeTypeMap, Ext: &eEventBridgePutRawEventsParameters_Metadata})
-var sFlexibleTimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlexibleTimeWindow, Members: &mFlexibleTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eFlexibleTimeWindow})
-var sFlexibleTimeWindow_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &i_FlexibleTimeWindowMode, Type: smithy.ShapeTypeString, Ext: &eFlexibleTimeWindow_Mode})
-var sFlexibleTimeWindow_MaximumWindowInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumWindowInMinutes", ID: &i_MaximumWindowInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eFlexibleTimeWindow_MaximumWindowInMinutes})
-var s_FlexibleTimeWindowMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlexibleTimeWindowMode, Type: smithy.ShapeTypeString, Ext: &e_FlexibleTimeWindowMode})
-var s_Group = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Group, Type: smithy.ShapeTypeString, Ext: &e_Group})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sKinesisParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKinesisParameters, Members: &mKinesisParameters, Type: smithy.ShapeTypeStructure, Ext: &eKinesisParameters})
-var sKinesisParameters_PartitionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartitionKey", ID: &i_TargetPartitionKey, Type: smithy.ShapeTypeString, Ext: &eKinesisParameters_PartitionKey})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastModificationDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastModificationDate})
-var s_LaunchType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchType, Type: smithy.ShapeTypeString, Ext: &e_LaunchType})
-var s_MaximumEventAgeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumEventAgeInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumEventAgeInSeconds})
-var s_MaximumRetryAttempts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumRetryAttempts, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumRetryAttempts})
-var s_MaximumWindowInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumWindowInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumWindowInMinutes})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MessageGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageGroupId, Type: smithy.ShapeTypeString, Ext: &e_MessageGroupId})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamePrefix, Type: smithy.ShapeTypeString, Ext: &e_NamePrefix})
-var sNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration})
-var sNetworkConfiguration_awsvpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsvpcConfiguration", ID: &iAwsVpcConfiguration, Members: &mAwsVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration_awsvpcConfiguration})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sPlacementConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlacementConstraint, Members: &mPlacementConstraint, Type: smithy.ShapeTypeStructure, Ext: &ePlacementConstraint})
-var sPlacementConstraint_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_PlacementConstraintType, Type: smithy.ShapeTypeString, Ext: &ePlacementConstraint_type})
-var sPlacementConstraint_expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expression", ID: &i_PlacementConstraintExpression, Type: smithy.ShapeTypeString, Ext: &ePlacementConstraint_expression})
-var s_PlacementConstraintExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementConstraintExpression, Type: smithy.ShapeTypeString, Ext: &e_PlacementConstraintExpression})
-var s_PlacementConstraints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementConstraints, Members: &m_PlacementConstraints, Type: smithy.ShapeTypeList, Ext: &e_PlacementConstraints})
-var s_PlacementConstraints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlacementConstraint, Members: &mPlacementConstraint, Type: smithy.ShapeTypeStructure, Ext: &e_PlacementConstraints_member})
-var s_PlacementConstraintType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementConstraintType, Type: smithy.ShapeTypeString, Ext: &e_PlacementConstraintType})
-var s_PlacementStrategies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementStrategies, Members: &m_PlacementStrategies, Type: smithy.ShapeTypeList, Ext: &e_PlacementStrategies})
-var s_PlacementStrategies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlacementStrategy, Members: &mPlacementStrategy, Type: smithy.ShapeTypeStructure, Ext: &e_PlacementStrategies_member})
-var sPlacementStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlacementStrategy, Members: &mPlacementStrategy, Type: smithy.ShapeTypeStructure, Ext: &ePlacementStrategy})
-var sPlacementStrategy_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_PlacementStrategyType, Type: smithy.ShapeTypeString, Ext: &ePlacementStrategy_type})
-var sPlacementStrategy_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &i_PlacementStrategyField, Type: smithy.ShapeTypeString, Ext: &ePlacementStrategy_field})
-var s_PlacementStrategyField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementStrategyField, Type: smithy.ShapeTypeString, Ext: &e_PlacementStrategyField})
-var s_PlacementStrategyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementStrategyType, Type: smithy.ShapeTypeString, Ext: &e_PlacementStrategyType})
-var s_PlatformVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlatformVersion, Type: smithy.ShapeTypeString, Ext: &e_PlatformVersion})
-var s_PropagateTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PropagateTags, Type: smithy.ShapeTypeString, Ext: &e_PropagateTags})
-var s_ReferenceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReferenceId, Type: smithy.ShapeTypeString, Ext: &e_ReferenceId})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sRetryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryPolicy, Members: &mRetryPolicy, Type: smithy.ShapeTypeStructure, Ext: &eRetryPolicy})
-var sRetryPolicy_MaximumEventAgeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumEventAgeInSeconds", ID: &i_MaximumEventAgeInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eRetryPolicy_MaximumEventAgeInSeconds})
-var sRetryPolicy_MaximumRetryAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumRetryAttempts", ID: &i_MaximumRetryAttempts, Type: smithy.ShapeTypeInteger, Ext: &eRetryPolicy_MaximumRetryAttempts})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sSageMakerPipelineParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerPipelineParameter, Members: &mSageMakerPipelineParameter, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerPipelineParameter})
-var sSageMakerPipelineParameter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SageMakerPipelineParameterName, Type: smithy.ShapeTypeString, Ext: &eSageMakerPipelineParameter_Name})
-var sSageMakerPipelineParameter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SageMakerPipelineParameterValue, Type: smithy.ShapeTypeString, Ext: &eSageMakerPipelineParameter_Value})
-var s_SageMakerPipelineParameterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerPipelineParameterList, Members: &m_SageMakerPipelineParameterList, Type: smithy.ShapeTypeList, Ext: &e_SageMakerPipelineParameterList})
-var s_SageMakerPipelineParameterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSageMakerPipelineParameter, Members: &mSageMakerPipelineParameter, Type: smithy.ShapeTypeStructure, Ext: &e_SageMakerPipelineParameterList_member})
-var s_SageMakerPipelineParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerPipelineParameterName, Type: smithy.ShapeTypeString, Ext: &e_SageMakerPipelineParameterName})
-var sSageMakerPipelineParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerPipelineParameters, Members: &mSageMakerPipelineParameters, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerPipelineParameters})
-var sSageMakerPipelineParameters_PipelineParameterList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PipelineParameterList", ID: &i_SageMakerPipelineParameterList, Members: &m_SageMakerPipelineParameterList, Type: smithy.ShapeTypeList, Ext: &eSageMakerPipelineParameters_PipelineParameterList})
-var s_SageMakerPipelineParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerPipelineParameterValue, Type: smithy.ShapeTypeString, Ext: &e_SageMakerPipelineParameterValue})
-var s_ScheduleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleArn, Type: smithy.ShapeTypeString, Ext: &e_ScheduleArn})
-var s_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &e_ScheduleExpression})
-var s_ScheduleExpressionTimezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleExpressionTimezone, Type: smithy.ShapeTypeString, Ext: &e_ScheduleExpressionTimezone})
-var s_ScheduleGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleGroupArn, Type: smithy.ShapeTypeString, Ext: &e_ScheduleGroupArn})
-var s_ScheduleGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleGroupList, Members: &m_ScheduleGroupList, Type: smithy.ShapeTypeList, Ext: &e_ScheduleGroupList})
-var s_ScheduleGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScheduleGroupSummary, Members: &mScheduleGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ScheduleGroupList_member})
-var s_ScheduleGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &e_ScheduleGroupName})
-var s_ScheduleGroupNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleGroupNamePrefix, Type: smithy.ShapeTypeString, Ext: &e_ScheduleGroupNamePrefix})
-var s_ScheduleGroupState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleGroupState, Type: smithy.ShapeTypeString, Ext: &e_ScheduleGroupState})
-var sScheduleGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleGroupSummary, Members: &mScheduleGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eScheduleGroupSummary})
-var sScheduleGroupSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ScheduleGroupArn, Type: smithy.ShapeTypeString, Ext: &eScheduleGroupSummary_Arn})
-var sScheduleGroupSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &eScheduleGroupSummary_Name})
-var sScheduleGroupSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleGroupState, Type: smithy.ShapeTypeString, Ext: &eScheduleGroupSummary_State})
-var sScheduleGroupSummary_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_CreationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eScheduleGroupSummary_CreationDate})
-var sScheduleGroupSummary_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationDate", ID: &i_LastModificationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eScheduleGroupSummary_LastModificationDate})
-var s_ScheduleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleList, Members: &m_ScheduleList, Type: smithy.ShapeTypeList, Ext: &e_ScheduleList})
-var s_ScheduleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScheduleSummary, Members: &mScheduleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ScheduleList_member})
-var s_ScheduleState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleState, Type: smithy.ShapeTypeString, Ext: &e_ScheduleState})
-var sScheduleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleSummary, Members: &mScheduleSummary, Type: smithy.ShapeTypeStructure, Ext: &eScheduleSummary})
-var sScheduleSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ScheduleArn, Type: smithy.ShapeTypeString, Ext: &eScheduleSummary_Arn})
-var sScheduleSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eScheduleSummary_Name})
-var sScheduleSummary_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &eScheduleSummary_GroupName})
-var sScheduleSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleState, Type: smithy.ShapeTypeString, Ext: &eScheduleSummary_State})
-var sScheduleSummary_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_CreationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eScheduleSummary_CreationDate})
-var sScheduleSummary_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationDate", ID: &i_LastModificationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eScheduleSummary_LastModificationDate})
-var sScheduleSummary_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTargetSummary, Members: &mTargetSummary, Type: smithy.ShapeTypeStructure, Ext: &eScheduleSummary_Target})
-var s_SecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroup})
-var s_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroups})
-var s_SecurityGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroup, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroups_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &e_Source})
-var sSqsParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqsParameters, Members: &mSqsParameters, Type: smithy.ShapeTypeStructure, Ext: &eSqsParameters})
-var sSqsParameters_MessageGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageGroupId", ID: &i_MessageGroupId, Type: smithy.ShapeTypeString, Ext: &eSqsParameters_MessageGroupId})
-var s_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_StartDate})
-var s_Subnet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnet, Type: smithy.ShapeTypeString, Ext: &e_Subnet})
-var s_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &e_Subnets})
-var s_Subnets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Subnet, Type: smithy.ShapeTypeString, Ext: &e_Subnets_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TagResourceArn})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eTarget})
-var sTarget_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_TargetArn, Type: smithy.ShapeTypeString, Ext: &eTarget_Arn})
-var sTarget_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eTarget_RoleArn})
-var sTarget_DeadLetterConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeadLetterConfig", ID: &iDeadLetterConfig, Members: &mDeadLetterConfig, Type: smithy.ShapeTypeStructure, Ext: &eTarget_DeadLetterConfig})
-var sTarget_RetryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryPolicy", ID: &iRetryPolicy, Members: &mRetryPolicy, Type: smithy.ShapeTypeStructure, Ext: &eTarget_RetryPolicy})
-var sTarget_Input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Input", ID: &i_TargetInput, Type: smithy.ShapeTypeString, Ext: &eTarget_Input})
-var sTarget_EcsParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EcsParameters", ID: &iEcsParameters, Members: &mEcsParameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_EcsParameters})
-var sTarget_EventBridgeParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgeParameters", ID: &iEventBridgeParameters, Members: &mEventBridgeParameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_EventBridgeParameters})
-var sTarget_EventBridgePutEventsV2Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgePutEventsV2Parameters", ID: &iEventBridgePutEventsV2Parameters, Members: &mEventBridgePutEventsV2Parameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_EventBridgePutEventsV2Parameters})
-var sTarget_EventBridgePutRawEventsParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgePutRawEventsParameters", ID: &iEventBridgePutRawEventsParameters, Members: &mEventBridgePutRawEventsParameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_EventBridgePutRawEventsParameters})
-var sTarget_KinesisParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisParameters", ID: &iKinesisParameters, Members: &mKinesisParameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_KinesisParameters})
-var sTarget_SageMakerPipelineParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SageMakerPipelineParameters", ID: &iSageMakerPipelineParameters, Members: &mSageMakerPipelineParameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_SageMakerPipelineParameters})
-var sTarget_SqsParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SqsParameters", ID: &iSqsParameters, Members: &mSqsParameters, Type: smithy.ShapeTypeStructure, Ext: &eTarget_SqsParameters})
-var s_TargetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetArn, Type: smithy.ShapeTypeString, Ext: &e_TargetArn})
-var s_TargetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetInput, Type: smithy.ShapeTypeString, Ext: &e_TargetInput})
-var s_TargetPartitionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetPartitionKey, Type: smithy.ShapeTypeString, Ext: &e_TargetPartitionKey})
-var sTargetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetSummary, Members: &mTargetSummary, Type: smithy.ShapeTypeStructure, Ext: &eTargetSummary})
-var sTargetSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_TargetArn, Type: smithy.ShapeTypeString, Ext: &eTargetSummary_Arn})
-var s_TaskCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskCount, Type: smithy.ShapeTypeInteger, Ext: &e_TaskCount})
-var s_TaskDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskDefinitionArn, Type: smithy.ShapeTypeString, Ext: &e_TaskDefinitionArn})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCreateScheduleGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScheduleGroupInput, Members: &mCreateScheduleGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScheduleGroupInput})
-var sCreateScheduleGroupInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ScheduleGroupName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleGroupInput_Name})
-var sCreateScheduleGroupInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateScheduleGroupInput_Tags})
-var sCreateScheduleGroupInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleGroupInput_ClientToken})
-var sCreateScheduleGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScheduleGroupOutput, Members: &mCreateScheduleGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScheduleGroupOutput})
-var sCreateScheduleGroupOutput_ScheduleGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleGroupArn", ID: &i_ScheduleGroupArn, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleGroupOutput_ScheduleGroupArn})
-var sCreateScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScheduleInput, Members: &mCreateScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScheduleInput})
-var sCreateScheduleInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_Name})
-var sCreateScheduleInput_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_GroupName})
-var sCreateScheduleInput_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpression", ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_ScheduleExpression})
-var sCreateScheduleInput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_StartDate, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateScheduleInput_StartDate})
-var sCreateScheduleInput_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_EndDate, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateScheduleInput_EndDate})
-var sCreateScheduleInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_Description})
-var sCreateScheduleInput_ScheduleExpressionTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpressionTimezone", ID: &i_ScheduleExpressionTimezone, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_ScheduleExpressionTimezone})
-var sCreateScheduleInput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleState, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_State})
-var sCreateScheduleInput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_KmsKeyArn})
-var sCreateScheduleInput_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eCreateScheduleInput_Target})
-var sCreateScheduleInput_FlexibleTimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlexibleTimeWindow", ID: &iFlexibleTimeWindow, Members: &mFlexibleTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eCreateScheduleInput_FlexibleTimeWindow})
-var sCreateScheduleInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_ClientToken})
-var sCreateScheduleInput_ActionAfterCompletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionAfterCompletion", ID: &i_ActionAfterCompletion, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleInput_ActionAfterCompletion})
-var sCreateScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScheduleOutput, Members: &mCreateScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScheduleOutput})
-var sCreateScheduleOutput_ScheduleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleArn", ID: &i_ScheduleArn, Type: smithy.ShapeTypeString, Ext: &eCreateScheduleOutput_ScheduleArn})
-var sDeleteScheduleGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScheduleGroupInput, Members: &mDeleteScheduleGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScheduleGroupInput})
-var sDeleteScheduleGroupInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ScheduleGroupName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDeleteScheduleGroupInput_Name})
-var sDeleteScheduleGroupInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteScheduleGroupInput_ClientToken})
-var sDeleteScheduleGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScheduleGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScheduleGroupOutput})
-var sDeleteScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScheduleInput, Members: &mDeleteScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScheduleInput})
-var sDeleteScheduleInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDeleteScheduleInput_Name})
-var sDeleteScheduleInput_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eDeleteScheduleInput_GroupName})
-var sDeleteScheduleInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteScheduleInput_ClientToken})
-var sDeleteScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScheduleOutput})
-var sGetScheduleGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScheduleGroupInput, Members: &mGetScheduleGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eGetScheduleGroupInput})
-var sGetScheduleGroupInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ScheduleGroupName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetScheduleGroupInput_Name})
-var sGetScheduleGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScheduleGroupOutput, Members: &mGetScheduleGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetScheduleGroupOutput})
-var sGetScheduleGroupOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ScheduleGroupArn, Type: smithy.ShapeTypeString, Ext: &eGetScheduleGroupOutput_Arn})
-var sGetScheduleGroupOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &eGetScheduleGroupOutput_Name})
-var sGetScheduleGroupOutput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleGroupState, Type: smithy.ShapeTypeString, Ext: &eGetScheduleGroupOutput_State})
-var sGetScheduleGroupOutput_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_CreationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScheduleGroupOutput_CreationDate})
-var sGetScheduleGroupOutput_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationDate", ID: &i_LastModificationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScheduleGroupOutput_LastModificationDate})
-var sGetScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScheduleInput, Members: &mGetScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eGetScheduleInput})
-var sGetScheduleInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetScheduleInput_Name})
-var sGetScheduleInput_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetScheduleInput_GroupName})
-var sGetScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScheduleOutput, Members: &mGetScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetScheduleOutput})
-var sGetScheduleOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ScheduleArn, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_Arn})
-var sGetScheduleOutput_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_GroupName})
-var sGetScheduleOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_Name})
-var sGetScheduleOutput_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpression", ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_ScheduleExpression})
-var sGetScheduleOutput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_StartDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScheduleOutput_StartDate})
-var sGetScheduleOutput_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_EndDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScheduleOutput_EndDate})
-var sGetScheduleOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_Description})
-var sGetScheduleOutput_ScheduleExpressionTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpressionTimezone", ID: &i_ScheduleExpressionTimezone, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_ScheduleExpressionTimezone})
-var sGetScheduleOutput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleState, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_State})
-var sGetScheduleOutput_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_CreationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScheduleOutput_CreationDate})
-var sGetScheduleOutput_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationDate", ID: &i_LastModificationDate, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScheduleOutput_LastModificationDate})
-var sGetScheduleOutput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_KmsKeyArn})
-var sGetScheduleOutput_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eGetScheduleOutput_Target})
-var sGetScheduleOutput_FlexibleTimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlexibleTimeWindow", ID: &iFlexibleTimeWindow, Members: &mFlexibleTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eGetScheduleOutput_FlexibleTimeWindow})
-var sGetScheduleOutput_ActionAfterCompletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionAfterCompletion", ID: &i_ActionAfterCompletion, Type: smithy.ShapeTypeString, Ext: &eGetScheduleOutput_ActionAfterCompletion})
-var sListScheduleGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScheduleGroupsInput, Members: &mListScheduleGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListScheduleGroupsInput})
-var sListScheduleGroupsInput_NamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamePrefix", ID: &i_ScheduleGroupNamePrefix, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListScheduleGroupsInput_NamePrefix})
-var sListScheduleGroupsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListScheduleGroupsInput_NextToken})
-var sListScheduleGroupsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListScheduleGroupsInput_MaxResults})
-var sListScheduleGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScheduleGroupsOutput, Members: &mListScheduleGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListScheduleGroupsOutput})
-var sListScheduleGroupsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListScheduleGroupsOutput_NextToken})
-var sListScheduleGroupsOutput_ScheduleGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleGroups", ID: &i_ScheduleGroupList, Members: &m_ScheduleGroupList, Type: smithy.ShapeTypeList, Ext: &eListScheduleGroupsOutput_ScheduleGroups})
-var sListSchedulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchedulesInput, Members: &mListSchedulesInput, Type: smithy.ShapeTypeStructure, Ext: &eListSchedulesInput})
-var sListSchedulesInput_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListSchedulesInput_GroupName})
-var sListSchedulesInput_NamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamePrefix", ID: &i_NamePrefix, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListSchedulesInput_NamePrefix})
-var sListSchedulesInput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleState, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eListSchedulesInput_State})
-var sListSchedulesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListSchedulesInput_NextToken})
-var sListSchedulesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListSchedulesInput_MaxResults})
-var sListSchedulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchedulesOutput, Members: &mListSchedulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSchedulesOutput})
-var sListSchedulesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchedulesOutput_NextToken})
-var sListSchedulesOutput_Schedules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedules", ID: &i_ScheduleList, Members: &m_ScheduleList, Type: smithy.ShapeTypeList, Ext: &eListSchedulesOutput_Schedules})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TagResourceArn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_Tags})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TagResourceArn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceArn})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TagResourceArn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceArn})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t26, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScheduleInput, Members: &mUpdateScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScheduleInput})
-var sUpdateScheduleInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_Name})
-var sUpdateScheduleInput_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_ScheduleGroupName, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_GroupName})
-var sUpdateScheduleInput_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpression", ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_ScheduleExpression})
-var sUpdateScheduleInput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_StartDate, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateScheduleInput_StartDate})
-var sUpdateScheduleInput_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_EndDate, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateScheduleInput_EndDate})
-var sUpdateScheduleInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_Description})
-var sUpdateScheduleInput_ScheduleExpressionTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpressionTimezone", ID: &i_ScheduleExpressionTimezone, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_ScheduleExpressionTimezone})
-var sUpdateScheduleInput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ScheduleState, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_State})
-var sUpdateScheduleInput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_KmsKeyArn})
-var sUpdateScheduleInput_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScheduleInput_Target})
-var sUpdateScheduleInput_FlexibleTimeWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlexibleTimeWindow", ID: &iFlexibleTimeWindow, Members: &mFlexibleTimeWindow, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScheduleInput_FlexibleTimeWindow})
-var sUpdateScheduleInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_ClientToken})
-var sUpdateScheduleInput_ActionAfterCompletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionAfterCompletion", ID: &i_ActionAfterCompletion, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleInput_ActionAfterCompletion})
-var sUpdateScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScheduleOutput, Members: &mUpdateScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScheduleOutput})
-var sUpdateScheduleOutput_ScheduleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleArn", ID: &i_ScheduleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateScheduleOutput_ScheduleArn})
-
-var CreateSchedule = &sCreateSchedule
-
-var CreateScheduleGroup = &sCreateScheduleGroup
-
-var DeleteSchedule = &sDeleteSchedule
-
-var DeleteScheduleGroup = &sDeleteScheduleGroup
-
-var GetSchedule = &sGetSchedule
-
-var GetScheduleGroup = &sGetScheduleGroup
-
-var ListScheduleGroups = &sListScheduleGroups
-
-var ListSchedules = &sListSchedules
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateSchedule = &sUpdateSchedule
-
-var _AWSChronosService = &s_AWSChronosService
-
-var _ActionAfterCompletion = &s_ActionAfterCompletion
-
-var _AssignPublicIp = &s_AssignPublicIp
-
-var AwsVpcConfiguration = &sAwsVpcConfiguration
-var AwsVpcConfiguration_Subnets = &sAwsVpcConfiguration_Subnets
-var AwsVpcConfiguration_SecurityGroups = &sAwsVpcConfiguration_SecurityGroups
-var AwsVpcConfiguration_AssignPublicIp = &sAwsVpcConfiguration_AssignPublicIp
-
-var _CapacityProvider = &s_CapacityProvider
-
-var _CapacityProviderStrategy = &s_CapacityProviderStrategy
-var _CapacityProviderStrategy_member = &s_CapacityProviderStrategy_member
-
-var CapacityProviderStrategyItem = &sCapacityProviderStrategyItem
-var CapacityProviderStrategyItem_capacityProvider = &sCapacityProviderStrategyItem_capacityProvider
-var CapacityProviderStrategyItem_weight = &sCapacityProviderStrategyItem_weight
-var CapacityProviderStrategyItem_base = &sCapacityProviderStrategyItem_base
-
-var _CapacityProviderStrategyItemBase = &s_CapacityProviderStrategyItemBase
-
-var _CapacityProviderStrategyItemWeight = &s_CapacityProviderStrategyItemWeight
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _CreationDate = &s_CreationDate
-
-var DeadLetterConfig = &sDeadLetterConfig
-var DeadLetterConfig_Arn = &sDeadLetterConfig_Arn
-
-var _Description = &s_Description
-
-var _DetailType = &s_DetailType
-
-var EcsParameters = &sEcsParameters
-var EcsParameters_TaskDefinitionArn = &sEcsParameters_TaskDefinitionArn
-var EcsParameters_TaskCount = &sEcsParameters_TaskCount
-var EcsParameters_LaunchType = &sEcsParameters_LaunchType
-var EcsParameters_NetworkConfiguration = &sEcsParameters_NetworkConfiguration
-var EcsParameters_PlatformVersion = &sEcsParameters_PlatformVersion
-var EcsParameters_Group = &sEcsParameters_Group
-var EcsParameters_CapacityProviderStrategy = &sEcsParameters_CapacityProviderStrategy
-var EcsParameters_EnableECSManagedTags = &sEcsParameters_EnableECSManagedTags
-var EcsParameters_EnableExecuteCommand = &sEcsParameters_EnableExecuteCommand
-var EcsParameters_PlacementConstraints = &sEcsParameters_PlacementConstraints
-var EcsParameters_PlacementStrategy = &sEcsParameters_PlacementStrategy
-var EcsParameters_PropagateTags = &sEcsParameters_PropagateTags
-var EcsParameters_ReferenceId = &sEcsParameters_ReferenceId
-var EcsParameters_Tags = &sEcsParameters_Tags
-
-var _EnableECSManagedTags = &s_EnableECSManagedTags
-
-var _EnableExecuteCommand = &s_EnableExecuteCommand
-
-var _EndDate = &s_EndDate
-
-var _EventBridgeMetadataKey = &s_EventBridgeMetadataKey
-
-var _EventBridgeMetadataMap = &s_EventBridgeMetadataMap
-var _EventBridgeMetadataMap_key = &s_EventBridgeMetadataMap_key
-var _EventBridgeMetadataMap_value = &s_EventBridgeMetadataMap_value
-
-var _EventBridgeMetadataValue = &s_EventBridgeMetadataValue
-
-var EventBridgeParameters = &sEventBridgeParameters
-var EventBridgeParameters_DetailType = &sEventBridgeParameters_DetailType
-var EventBridgeParameters_Source = &sEventBridgeParameters_Source
-
-var EventBridgePutEventsV2Parameters = &sEventBridgePutEventsV2Parameters
-var EventBridgePutEventsV2Parameters_DetailType = &sEventBridgePutEventsV2Parameters_DetailType
-var EventBridgePutEventsV2Parameters_Source = &sEventBridgePutEventsV2Parameters_Source
-
-var EventBridgePutRawEventsParameters = &sEventBridgePutRawEventsParameters
-var EventBridgePutRawEventsParameters_Metadata = &sEventBridgePutRawEventsParameters_Metadata
-
-var FlexibleTimeWindow = &sFlexibleTimeWindow
-var FlexibleTimeWindow_Mode = &sFlexibleTimeWindow_Mode
-var FlexibleTimeWindow_MaximumWindowInMinutes = &sFlexibleTimeWindow_MaximumWindowInMinutes
-
-var _FlexibleTimeWindowMode = &s_FlexibleTimeWindowMode
-
-var _Group = &s_Group
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var KinesisParameters = &sKinesisParameters
-var KinesisParameters_PartitionKey = &sKinesisParameters_PartitionKey
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LastModificationDate = &s_LastModificationDate
-
-var _LaunchType = &s_LaunchType
-
-var _MaximumEventAgeInSeconds = &s_MaximumEventAgeInSeconds
-
-var _MaximumRetryAttempts = &s_MaximumRetryAttempts
-
-var _MaximumWindowInMinutes = &s_MaximumWindowInMinutes
-
-var _MaxResults = &s_MaxResults
-
-var _MessageGroupId = &s_MessageGroupId
-
-var _Name = &s_Name
-
-var _NamePrefix = &s_NamePrefix
-
-var NetworkConfiguration = &sNetworkConfiguration
-var NetworkConfiguration_awsvpcConfiguration = &sNetworkConfiguration_awsvpcConfiguration
-
-var _NextToken = &s_NextToken
-
-var PlacementConstraint = &sPlacementConstraint
-var PlacementConstraint_type = &sPlacementConstraint_type
-var PlacementConstraint_expression = &sPlacementConstraint_expression
-
-var _PlacementConstraintExpression = &s_PlacementConstraintExpression
-
-var _PlacementConstraints = &s_PlacementConstraints
-var _PlacementConstraints_member = &s_PlacementConstraints_member
-
-var _PlacementConstraintType = &s_PlacementConstraintType
-
-var _PlacementStrategies = &s_PlacementStrategies
-var _PlacementStrategies_member = &s_PlacementStrategies_member
-
-var PlacementStrategy = &sPlacementStrategy
-var PlacementStrategy_type = &sPlacementStrategy_type
-var PlacementStrategy_field = &sPlacementStrategy_field
-
-var _PlacementStrategyField = &s_PlacementStrategyField
-
-var _PlacementStrategyType = &s_PlacementStrategyType
-
-var _PlatformVersion = &s_PlatformVersion
-
-var _PropagateTags = &s_PropagateTags
-
-var _ReferenceId = &s_ReferenceId
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var RetryPolicy = &sRetryPolicy
-var RetryPolicy_MaximumEventAgeInSeconds = &sRetryPolicy_MaximumEventAgeInSeconds
-var RetryPolicy_MaximumRetryAttempts = &sRetryPolicy_MaximumRetryAttempts
-
-var _RoleArn = &s_RoleArn
-
-var SageMakerPipelineParameter = &sSageMakerPipelineParameter
-var SageMakerPipelineParameter_Name = &sSageMakerPipelineParameter_Name
-var SageMakerPipelineParameter_Value = &sSageMakerPipelineParameter_Value
-
-var _SageMakerPipelineParameterList = &s_SageMakerPipelineParameterList
-var _SageMakerPipelineParameterList_member = &s_SageMakerPipelineParameterList_member
-
-var _SageMakerPipelineParameterName = &s_SageMakerPipelineParameterName
-
-var SageMakerPipelineParameters = &sSageMakerPipelineParameters
-var SageMakerPipelineParameters_PipelineParameterList = &sSageMakerPipelineParameters_PipelineParameterList
-
-var _SageMakerPipelineParameterValue = &s_SageMakerPipelineParameterValue
-
-var _ScheduleArn = &s_ScheduleArn
-
-var _ScheduleExpression = &s_ScheduleExpression
-
-var _ScheduleExpressionTimezone = &s_ScheduleExpressionTimezone
-
-var _ScheduleGroupArn = &s_ScheduleGroupArn
-
-var _ScheduleGroupList = &s_ScheduleGroupList
-var _ScheduleGroupList_member = &s_ScheduleGroupList_member
-
-var _ScheduleGroupName = &s_ScheduleGroupName
-
-var _ScheduleGroupNamePrefix = &s_ScheduleGroupNamePrefix
-
-var _ScheduleGroupState = &s_ScheduleGroupState
-
-var ScheduleGroupSummary = &sScheduleGroupSummary
-var ScheduleGroupSummary_Arn = &sScheduleGroupSummary_Arn
-var ScheduleGroupSummary_Name = &sScheduleGroupSummary_Name
-var ScheduleGroupSummary_State = &sScheduleGroupSummary_State
-var ScheduleGroupSummary_CreationDate = &sScheduleGroupSummary_CreationDate
-var ScheduleGroupSummary_LastModificationDate = &sScheduleGroupSummary_LastModificationDate
-
-var _ScheduleList = &s_ScheduleList
-var _ScheduleList_member = &s_ScheduleList_member
-
-var _ScheduleState = &s_ScheduleState
-
-var ScheduleSummary = &sScheduleSummary
-var ScheduleSummary_Arn = &sScheduleSummary_Arn
-var ScheduleSummary_Name = &sScheduleSummary_Name
-var ScheduleSummary_GroupName = &sScheduleSummary_GroupName
-var ScheduleSummary_State = &sScheduleSummary_State
-var ScheduleSummary_CreationDate = &sScheduleSummary_CreationDate
-var ScheduleSummary_LastModificationDate = &sScheduleSummary_LastModificationDate
-var ScheduleSummary_Target = &sScheduleSummary_Target
-
-var _SecurityGroup = &s_SecurityGroup
-
-var _SecurityGroups = &s_SecurityGroups
-var _SecurityGroups_member = &s_SecurityGroups_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _Source = &s_Source
-
-var SqsParameters = &sSqsParameters
-var SqsParameters_MessageGroupId = &sSqsParameters_MessageGroupId
-
-var _StartDate = &s_StartDate
-
-var _Subnet = &s_Subnet
-
-var _Subnets = &s_Subnets
-var _Subnets_member = &s_Subnets_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagResourceArn = &s_TagResourceArn
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var Target = &sTarget
-var Target_Arn = &sTarget_Arn
-var Target_RoleArn = &sTarget_RoleArn
-var Target_DeadLetterConfig = &sTarget_DeadLetterConfig
-var Target_RetryPolicy = &sTarget_RetryPolicy
-var Target_Input = &sTarget_Input
-var Target_EcsParameters = &sTarget_EcsParameters
-var Target_EventBridgeParameters = &sTarget_EventBridgeParameters
-var Target_EventBridgePutEventsV2Parameters = &sTarget_EventBridgePutEventsV2Parameters
-var Target_EventBridgePutRawEventsParameters = &sTarget_EventBridgePutRawEventsParameters
-var Target_KinesisParameters = &sTarget_KinesisParameters
-var Target_SageMakerPipelineParameters = &sTarget_SageMakerPipelineParameters
-var Target_SqsParameters = &sTarget_SqsParameters
-
-var _TargetArn = &s_TargetArn
-
-var _TargetInput = &s_TargetInput
-
-var _TargetPartitionKey = &s_TargetPartitionKey
-
-var TargetSummary = &sTargetSummary
-var TargetSummary_Arn = &sTargetSummary_Arn
-
-var _TaskCount = &s_TaskCount
-
-var _TaskDefinitionArn = &s_TaskDefinitionArn
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CreateScheduleGroupInput = &sCreateScheduleGroupInput
-var CreateScheduleGroupInput_Name = &sCreateScheduleGroupInput_Name
-var CreateScheduleGroupInput_Tags = &sCreateScheduleGroupInput_Tags
-var CreateScheduleGroupInput_ClientToken = &sCreateScheduleGroupInput_ClientToken
-
-var CreateScheduleGroupOutput = &sCreateScheduleGroupOutput
-var CreateScheduleGroupOutput_ScheduleGroupArn = &sCreateScheduleGroupOutput_ScheduleGroupArn
-
-var CreateScheduleInput = &sCreateScheduleInput
-var CreateScheduleInput_Name = &sCreateScheduleInput_Name
-var CreateScheduleInput_GroupName = &sCreateScheduleInput_GroupName
-var CreateScheduleInput_ScheduleExpression = &sCreateScheduleInput_ScheduleExpression
-var CreateScheduleInput_StartDate = &sCreateScheduleInput_StartDate
-var CreateScheduleInput_EndDate = &sCreateScheduleInput_EndDate
-var CreateScheduleInput_Description = &sCreateScheduleInput_Description
-var CreateScheduleInput_ScheduleExpressionTimezone = &sCreateScheduleInput_ScheduleExpressionTimezone
-var CreateScheduleInput_State = &sCreateScheduleInput_State
-var CreateScheduleInput_KmsKeyArn = &sCreateScheduleInput_KmsKeyArn
-var CreateScheduleInput_Target = &sCreateScheduleInput_Target
-var CreateScheduleInput_FlexibleTimeWindow = &sCreateScheduleInput_FlexibleTimeWindow
-var CreateScheduleInput_ClientToken = &sCreateScheduleInput_ClientToken
-var CreateScheduleInput_ActionAfterCompletion = &sCreateScheduleInput_ActionAfterCompletion
-
-var CreateScheduleOutput = &sCreateScheduleOutput
-var CreateScheduleOutput_ScheduleArn = &sCreateScheduleOutput_ScheduleArn
-
-var DeleteScheduleGroupInput = &sDeleteScheduleGroupInput
-var DeleteScheduleGroupInput_Name = &sDeleteScheduleGroupInput_Name
-var DeleteScheduleGroupInput_ClientToken = &sDeleteScheduleGroupInput_ClientToken
-
-var DeleteScheduleGroupOutput = &sDeleteScheduleGroupOutput
-
-var DeleteScheduleInput = &sDeleteScheduleInput
-var DeleteScheduleInput_Name = &sDeleteScheduleInput_Name
-var DeleteScheduleInput_GroupName = &sDeleteScheduleInput_GroupName
-var DeleteScheduleInput_ClientToken = &sDeleteScheduleInput_ClientToken
-
-var DeleteScheduleOutput = &sDeleteScheduleOutput
-
-var GetScheduleGroupInput = &sGetScheduleGroupInput
-var GetScheduleGroupInput_Name = &sGetScheduleGroupInput_Name
-
-var GetScheduleGroupOutput = &sGetScheduleGroupOutput
-var GetScheduleGroupOutput_Arn = &sGetScheduleGroupOutput_Arn
-var GetScheduleGroupOutput_Name = &sGetScheduleGroupOutput_Name
-var GetScheduleGroupOutput_State = &sGetScheduleGroupOutput_State
-var GetScheduleGroupOutput_CreationDate = &sGetScheduleGroupOutput_CreationDate
-var GetScheduleGroupOutput_LastModificationDate = &sGetScheduleGroupOutput_LastModificationDate
-
-var GetScheduleInput = &sGetScheduleInput
-var GetScheduleInput_Name = &sGetScheduleInput_Name
-var GetScheduleInput_GroupName = &sGetScheduleInput_GroupName
-
-var GetScheduleOutput = &sGetScheduleOutput
-var GetScheduleOutput_Arn = &sGetScheduleOutput_Arn
-var GetScheduleOutput_GroupName = &sGetScheduleOutput_GroupName
-var GetScheduleOutput_Name = &sGetScheduleOutput_Name
-var GetScheduleOutput_ScheduleExpression = &sGetScheduleOutput_ScheduleExpression
-var GetScheduleOutput_StartDate = &sGetScheduleOutput_StartDate
-var GetScheduleOutput_EndDate = &sGetScheduleOutput_EndDate
-var GetScheduleOutput_Description = &sGetScheduleOutput_Description
-var GetScheduleOutput_ScheduleExpressionTimezone = &sGetScheduleOutput_ScheduleExpressionTimezone
-var GetScheduleOutput_State = &sGetScheduleOutput_State
-var GetScheduleOutput_CreationDate = &sGetScheduleOutput_CreationDate
-var GetScheduleOutput_LastModificationDate = &sGetScheduleOutput_LastModificationDate
-var GetScheduleOutput_KmsKeyArn = &sGetScheduleOutput_KmsKeyArn
-var GetScheduleOutput_Target = &sGetScheduleOutput_Target
-var GetScheduleOutput_FlexibleTimeWindow = &sGetScheduleOutput_FlexibleTimeWindow
-var GetScheduleOutput_ActionAfterCompletion = &sGetScheduleOutput_ActionAfterCompletion
-
-var ListScheduleGroupsInput = &sListScheduleGroupsInput
-var ListScheduleGroupsInput_NamePrefix = &sListScheduleGroupsInput_NamePrefix
-var ListScheduleGroupsInput_NextToken = &sListScheduleGroupsInput_NextToken
-var ListScheduleGroupsInput_MaxResults = &sListScheduleGroupsInput_MaxResults
-
-var ListScheduleGroupsOutput = &sListScheduleGroupsOutput
-var ListScheduleGroupsOutput_NextToken = &sListScheduleGroupsOutput_NextToken
-var ListScheduleGroupsOutput_ScheduleGroups = &sListScheduleGroupsOutput_ScheduleGroups
-
-var ListSchedulesInput = &sListSchedulesInput
-var ListSchedulesInput_GroupName = &sListSchedulesInput_GroupName
-var ListSchedulesInput_NamePrefix = &sListSchedulesInput_NamePrefix
-var ListSchedulesInput_State = &sListSchedulesInput_State
-var ListSchedulesInput_NextToken = &sListSchedulesInput_NextToken
-var ListSchedulesInput_MaxResults = &sListSchedulesInput_MaxResults
-
-var ListSchedulesOutput = &sListSchedulesOutput
-var ListSchedulesOutput_NextToken = &sListSchedulesOutput_NextToken
-var ListSchedulesOutput_Schedules = &sListSchedulesOutput_Schedules
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceArn = &sListTagsForResourceInput_ResourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceArn = &sTagResourceInput_ResourceArn
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceArn = &sUntagResourceInput_ResourceArn
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateScheduleInput = &sUpdateScheduleInput
-var UpdateScheduleInput_Name = &sUpdateScheduleInput_Name
-var UpdateScheduleInput_GroupName = &sUpdateScheduleInput_GroupName
-var UpdateScheduleInput_ScheduleExpression = &sUpdateScheduleInput_ScheduleExpression
-var UpdateScheduleInput_StartDate = &sUpdateScheduleInput_StartDate
-var UpdateScheduleInput_EndDate = &sUpdateScheduleInput_EndDate
-var UpdateScheduleInput_Description = &sUpdateScheduleInput_Description
-var UpdateScheduleInput_ScheduleExpressionTimezone = &sUpdateScheduleInput_ScheduleExpressionTimezone
-var UpdateScheduleInput_State = &sUpdateScheduleInput_State
-var UpdateScheduleInput_KmsKeyArn = &sUpdateScheduleInput_KmsKeyArn
-var UpdateScheduleInput_Target = &sUpdateScheduleInput_Target
-var UpdateScheduleInput_FlexibleTimeWindow = &sUpdateScheduleInput_FlexibleTimeWindow
-var UpdateScheduleInput_ClientToken = &sUpdateScheduleInput_ClientToken
-var UpdateScheduleInput_ActionAfterCompletion = &sUpdateScheduleInput_ActionAfterCompletion
-
-var UpdateScheduleOutput = &sUpdateScheduleOutput
-var UpdateScheduleOutput_ScheduleArn = &sUpdateScheduleOutput_ScheduleArn
-
-var AWSChronosService = &smithy.ServiceSchema{Schema: &s_AWSChronosService, Version: "2021-06-30"}
+var shIbq = s(&ihIbq, nil, &t1, kO, &ehIbq)
+var s4niJ = s(&i4niJ, nil, &t2, kO, &e4niJ)
+var sm4JD = s(&im4JD, nil, &t3, kO, &em4JD)
+var s2H2r = s(&i2H2r, nil, &t4, kO, &e2H2r)
+var swzSD = s(&iwzSD, nil, &t5, kO, &ewzSD)
+var sgE86 = s(&igE86, nil, &t6, kO, &egE86)
+var sEGr4 = s(&iEGr4, nil, &t7, kO, &eEGr4)
+var s7yqF = s(&i7yqF, nil, &t8, kO, &e7yqF)
+var sM9Sf = s(&iM9Sf, nil, &t9, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t11, kO, &edZFM)
+var s0gvZ = s(&i0gvZ, nil, &t12, kO, &e0gvZ)
+var s4N1p = s(&i4N1p, nil, nil, kV, &e4N1p)
+var sakFx = s(&iakFx, nil, nil, ks, &eakFx)
+var seaF5 = s(&ieaF5, nil, nil, ks, &eeaF5)
+var sBzuM = s(&iBzuM, &mBzuM, nil, kT, &eBzuM)
+var sU6p3 = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eU6p3)
+var sYi19 = f("SecurityGroups", &ij8jz, &mj8jz, nil, kL, &eYi19)
+var srrxV = f("AssignPublicIp", &ieaF5, nil, nil, ks, &errxV)
+var s1UtH = s(&i1UtH, nil, nil, ks, &e1UtH)
+var slY7e = s(&ilY7e, &mlY7e, nil, kL, &elY7e)
+var sD17U = f("member", &i6CnT, &m6CnT, nil, kT, &eD17U)
+var s6CnT = s(&i6CnT, &m6CnT, nil, kT, &e6CnT)
+var suNuc = f("capacityProvider", &i1UtH, nil, nil, ks, &euNuc)
+var sFTwF = f("weight", &icESZ, nil, nil, ki, &eFTwF)
+var soTvd = f("base", &it4kq, nil, nil, ki, &eoTvd)
+var st4kq = s(&it4kq, nil, nil, ki, &et4kq)
+var scESZ = s(&icESZ, nil, nil, ki, &ecESZ)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t13, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sbZ7C = s(&ibZ7C, nil, nil, kt, &ebZ7C)
+var sBNvO = s(&iBNvO, &mBNvO, nil, kT, &eBNvO)
+var sTZgt = f("Arn", &iL3Ec, nil, nil, ks, &eTZgt)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var s9DAG = s(&i9DAG, nil, nil, ks, &e9DAG)
+var sU1yS = s(&iU1yS, &mU1yS, nil, kT, &eU1yS)
+var sgYq4 = f("TaskDefinitionArn", &iREb6, nil, nil, ks, &egYq4)
+var syfzh = f("TaskCount", &ihtMb, nil, nil, ki, &eyfzh)
+var sca5T = f("LaunchType", &i0JhT, nil, nil, ks, &eca5T)
+var sQWke = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &eQWke)
+var skDhD = f("PlatformVersion", &if3Ob, nil, nil, ks, &ekDhD)
+var sY0uW = f("Group", &iYQps, nil, nil, ks, &eY0uW)
+var s0gqj = f("CapacityProviderStrategy", &ilY7e, &mlY7e, nil, kL, &e0gqj)
+var sxLuT = f("EnableECSManagedTags", &it12a, nil, nil, kz, &exLuT)
+var siDKE = f("EnableExecuteCommand", &i0c3v, nil, nil, kz, &eiDKE)
+var skr8Q = f("PlacementConstraints", &iYj86, &mYj86, nil, kL, &ekr8Q)
+var seQeN = f("PlacementStrategy", &iRRCm, &mRRCm, nil, kL, &eeQeN)
+var sxZuO = f("PropagateTags", &i8nEs, nil, nil, ks, &exZuO)
+var sbUdH = f("ReferenceId", &iF4W8, nil, nil, ks, &ebUdH)
+var sPPE1 = f("Tags", &ioKcR, &moKcR, nil, kL, &ePPE1)
+var st12a = s(&it12a, nil, nil, kz, &et12a)
+var s0c3v = s(&i0c3v, nil, nil, kz, &e0c3v)
+var sUF0R = s(&iUF0R, nil, nil, kt, &eUF0R)
+var sDbGE = s(&iDbGE, nil, nil, ks, &eDbGE)
+var sQGCy = s(&iQGCy, &mQGCy, nil, kM, &eQGCy)
+var slVIc = f("key", &iDbGE, nil, nil, ks, &elVIc)
+var sN6Dh = f("value", &ieNKM, nil, nil, ks, &eN6Dh)
+var seNKM = s(&ieNKM, nil, nil, ks, &eeNKM)
+var sejWq = s(&iejWq, &mejWq, nil, kT, &eejWq)
+var seg6X = f("DetailType", &i9DAG, nil, nil, ks, &eeg6X)
+var sHGqG = f("Source", &iaOad, nil, nil, ks, &eHGqG)
+var sYUzi = s(&iYUzi, &mYUzi, nil, kT, &eYUzi)
+var saeXw = f("DetailType", &i9DAG, nil, nil, ks, &eaeXw)
+var slP52 = f("Source", &iaOad, nil, nil, ks, &elP52)
+var s3FMU = s(&i3FMU, &m3FMU, nil, kT, &e3FMU)
+var ssqGU = f("Metadata", &iQGCy, &mQGCy, nil, kM, &esqGU)
+var svh1J = s(&ivh1J, &mvh1J, nil, kT, &evh1J)
+var ssfXQ = f("Mode", &iGZg4, nil, nil, ks, &esfXQ)
+var sUiis = f("MaximumWindowInMinutes", &iQbsE, nil, nil, ki, &eUiis)
+var sGZg4 = s(&iGZg4, nil, nil, ks, &eGZg4)
+var sYQps = s(&iYQps, nil, nil, ks, &eYQps)
+var sw1MU = s(&iw1MU, &mw1MU, &t14, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sgVcP = s(&igVcP, &mgVcP, nil, kT, &egVcP)
+var st593 = f("PartitionKey", &izuy1, nil, nil, ks, &et593)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sxAqS = s(&ixAqS, nil, nil, kt, &exAqS)
+var s0JhT = s(&i0JhT, nil, nil, ks, &e0JhT)
+var suCCz = s(&iuCCz, nil, nil, ki, &euCCz)
+var sjzbV = s(&ijzbV, nil, nil, ki, &ejzbV)
+var sQbsE = s(&iQbsE, nil, nil, ki, &eQbsE)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sVbfo = s(&iVbfo, nil, nil, ks, &eVbfo)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var spNGL = s(&ipNGL, nil, nil, ks, &epNGL)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kT, &eEyg1)
+var sxVqs = f("awsvpcConfiguration", &iBzuM, &mBzuM, nil, kT, &exVqs)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s7ENq = s(&i7ENq, &m7ENq, nil, kT, &e7ENq)
+var sptYu = f("type", &ihslp, nil, nil, ks, &eptYu)
+var stoMl = f("expression", &iWBRZ, nil, nil, ks, &etoMl)
+var sWBRZ = s(&iWBRZ, nil, nil, ks, &eWBRZ)
+var sYj86 = s(&iYj86, &mYj86, nil, kL, &eYj86)
+var sv7g1 = f("member", &i7ENq, &m7ENq, nil, kT, &ev7g1)
+var shslp = s(&ihslp, nil, nil, ks, &ehslp)
+var sRRCm = s(&iRRCm, &mRRCm, nil, kL, &eRRCm)
+var su6v2 = f("member", &iJSuE, &mJSuE, nil, kT, &eu6v2)
+var sJSuE = s(&iJSuE, &mJSuE, nil, kT, &eJSuE)
+var s4vDb = f("type", &iXfwy, nil, nil, ks, &e4vDb)
+var s59eT = f("field", &i2k11, nil, nil, ks, &e59eT)
+var s2k11 = s(&i2k11, nil, nil, ks, &e2k11)
+var sXfwy = s(&iXfwy, nil, nil, ks, &eXfwy)
+var sf3Ob = s(&if3Ob, nil, nil, ks, &ef3Ob)
+var s8nEs = s(&i8nEs, nil, nil, ks, &e8nEs)
+var sF4W8 = s(&iF4W8, nil, nil, ks, &eF4W8)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t15, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var s0leO = s(&i0leO, &m0leO, nil, kT, &e0leO)
+var s2Lze = f("MaximumEventAgeInSeconds", &iuCCz, nil, nil, ki, &e2Lze)
+var sdFNF = f("MaximumRetryAttempts", &ijzbV, nil, nil, ki, &edFNF)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s0zgA = s(&i0zgA, &m0zgA, nil, kT, &e0zgA)
+var sTLPP = f("Name", &iHHdX, nil, nil, ks, &eTLPP)
+var soiMA = f("Value", &in8IT, nil, nil, ks, &eoiMA)
+var sMJog = s(&iMJog, &mMJog, nil, kL, &eMJog)
+var sQAmt = f("member", &i0zgA, &m0zgA, nil, kT, &eQAmt)
+var sHHdX = s(&iHHdX, nil, nil, ks, &eHHdX)
+var sQhNv = s(&iQhNv, &mQhNv, nil, kT, &eQhNv)
+var sP4Nb = f("PipelineParameterList", &iMJog, &mMJog, nil, kL, &eP4Nb)
+var sn8IT = s(&in8IT, nil, nil, ks, &en8IT)
+var sP4c3 = s(&iP4c3, nil, nil, ks, &eP4c3)
+var sPG9s = s(&iPG9s, nil, nil, ks, &ePG9s)
+var sbl5y = s(&ibl5y, nil, nil, ks, &ebl5y)
+var sYBkY = s(&iYBkY, nil, nil, ks, &eYBkY)
+var s21DU = s(&i21DU, &m21DU, nil, kL, &e21DU)
+var s4u4G = f("member", &i7J0F, &m7J0F, nil, kT, &e4u4G)
+var sn6m3 = s(&in6m3, nil, nil, ks, &en6m3)
+var srxTl = s(&irxTl, nil, nil, ks, &erxTl)
+var s3koL = s(&i3koL, nil, nil, ks, &e3koL)
+var s7J0F = s(&i7J0F, &m7J0F, nil, kT, &e7J0F)
+var sTNEu = f("Arn", &iYBkY, nil, nil, ks, &eTNEu)
+var sbbkT = f("Name", &in6m3, nil, nil, ks, &ebbkT)
+var sWKuL = f("State", &i3koL, nil, nil, ks, &eWKuL)
+var s084V = f("CreationDate", &ibZ7C, nil, nil, kt, &e084V)
+var sVxpO = f("LastModificationDate", &ixAqS, nil, nil, kt, &eVxpO)
+var scCbR = s(&icCbR, &mcCbR, nil, kL, &ecCbR)
+var sWfbd = f("member", &i03Mx, &m03Mx, nil, kT, &eWfbd)
+var sivxo = s(&iivxo, nil, nil, ks, &eivxo)
+var s03Mx = s(&i03Mx, &m03Mx, nil, kT, &e03Mx)
+var sEsBl = f("Arn", &iP4c3, nil, nil, ks, &eEsBl)
+var s1IkS = f("Name", &iLDAO, nil, nil, ks, &e1IkS)
+var sQqIr = f("GroupName", &in6m3, nil, nil, ks, &eQqIr)
+var s9U80 = f("State", &iivxo, nil, nil, ks, &e9U80)
+var s2e6x = f("CreationDate", &ibZ7C, nil, nil, kt, &e2e6x)
+var swXoT = f("LastModificationDate", &ixAqS, nil, nil, kt, &ewXoT)
+var sFRm4 = f("Target", &iakvX, &makvX, nil, kT, &eFRm4)
+var sGvya = s(&iGvya, nil, nil, ks, &eGvya)
+var sj8jz = s(&ij8jz, &mj8jz, nil, kL, &ej8jz)
+var sBhaC = f("member", &iGvya, nil, nil, ks, &eBhaC)
+var s0a0b = s(&i0a0b, &m0a0b, &t16, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var sh6BN = s(&ih6BN, &mh6BN, nil, kT, &eh6BN)
+var s39kB = f("MessageGroupId", &iVbfo, nil, nil, ks, &e39kB)
+var sVg2d = s(&iVg2d, nil, nil, kt, &eVg2d)
+var sHQ0e = s(&iHQ0e, nil, nil, ks, &eHQ0e)
+var sqL0A = s(&iqL0A, &mqL0A, nil, kL, &eqL0A)
+var sF8Yu = f("member", &iHQ0e, nil, nil, ks, &eF8Yu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sU3fm = s(&iU3fm, nil, nil, ks, &eU3fm)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i3suJ, &m3suJ, nil, kM, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sdhjO = s(&idhjO, &mdhjO, nil, kT, &edhjO)
+var stp33 = f("Arn", &inmYH, nil, nil, ks, &etp33)
+var sIF8W = f("RoleArn", &iRsV6, nil, nil, ks, &eIF8W)
+var sXxVh = f("DeadLetterConfig", &iBNvO, &mBNvO, nil, kT, &eXxVh)
+var sqt6v = f("RetryPolicy", &i0leO, &m0leO, nil, kT, &eqt6v)
+var s0DHP = f("Input", &i1eZJ, nil, nil, ks, &e0DHP)
+var s6dL9 = f("EcsParameters", &iU1yS, &mU1yS, nil, kT, &e6dL9)
+var shzGD = f("EventBridgeParameters", &iejWq, &mejWq, nil, kT, &ehzGD)
+var smDk7 = f("EventBridgePutEventsV2Parameters", &iYUzi, &mYUzi, nil, kT, &emDk7)
+var syohQ = f("EventBridgePutRawEventsParameters", &i3FMU, &m3FMU, nil, kT, &eyohQ)
+var sE9Gc = f("KinesisParameters", &igVcP, &mgVcP, nil, kT, &eE9Gc)
+var sPd3i = f("SageMakerPipelineParameters", &iQhNv, &mQhNv, nil, kT, &ePd3i)
+var sMT9N = f("SqsParameters", &ih6BN, &mh6BN, nil, kT, &eMT9N)
+var snmYH = s(&inmYH, nil, nil, ks, &enmYH)
+var s1eZJ = s(&i1eZJ, nil, nil, ks, &e1eZJ)
+var szuy1 = s(&izuy1, nil, nil, ks, &ezuy1)
+var sakvX = s(&iakvX, &makvX, nil, kT, &eakvX)
+var sd4KW = f("Arn", &inmYH, nil, nil, ks, &ed4KW)
+var shtMb = s(&ihtMb, nil, nil, ki, &ehtMb)
+var sREb6 = s(&iREb6, nil, nil, ks, &eREb6)
+var sOkKV = s(&iOkKV, &mOkKV, &t17, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sAyZs = s(&iAyZs, &mAyZs, nil, kT, &eAyZs)
+var sQoCs = f("Name", &in6m3, nil, &t19, ks, &eQoCs)
+var soneq = f("Tags", &ivT8A, &mvT8A, nil, kL, &eoneq)
+var s3Bmh = f("ClientToken", &iMQq9, nil, nil, ks, &e3Bmh)
+var sn6x7 = s(&in6x7, &mn6x7, nil, kT, &en6x7)
+var sf87F = f("ScheduleGroupArn", &iYBkY, nil, nil, ks, &ef87F)
+var szuHe = s(&izuHe, &mzuHe, nil, kT, &ezuHe)
+var sDTPk = f("Name", &iLDAO, nil, &t19, ks, &eDTPk)
+var saVfx = f("GroupName", &in6m3, nil, nil, ks, &eaVfx)
+var sJNFR = f("ScheduleExpression", &iPG9s, nil, nil, ks, &eJNFR)
+var sjkl7 = f("StartDate", &iVg2d, nil, nil, kt, &ejkl7)
+var sF4wH = f("EndDate", &iUF0R, nil, nil, kt, &eF4wH)
+var s2n7s = f("Description", &iaKgY, nil, nil, ks, &e2n7s)
+var s9GCo = f("ScheduleExpressionTimezone", &ibl5y, nil, nil, ks, &e9GCo)
+var sQxi9 = f("State", &iivxo, nil, nil, ks, &eQxi9)
+var suYzr = f("KmsKeyArn", &iNyb9, nil, nil, ks, &euYzr)
+var s5LjH = f("Target", &idhjO, &mdhjO, nil, kT, &e5LjH)
+var s9vVd = f("FlexibleTimeWindow", &ivh1J, &mvh1J, nil, kT, &e9vVd)
+var sDHZ4 = f("ClientToken", &iMQq9, nil, nil, ks, &eDHZ4)
+var sKpkm = f("ActionAfterCompletion", &iakFx, nil, nil, ks, &eKpkm)
+var sHMHP = s(&iHMHP, &mHMHP, nil, kT, &eHMHP)
+var sX9GT = f("ScheduleArn", &iP4c3, nil, nil, ks, &eX9GT)
+var s8iG6 = s(&i8iG6, &m8iG6, nil, kT, &e8iG6)
+var scu0l = f("Name", &in6m3, nil, &t19, ks, &ecu0l)
+var sa88k = f("ClientToken", &iMQq9, nil, &t20, ks, &ea88k)
+var s4eFK = s(&i4eFK, nil, nil, kT, &e4eFK)
+var sh1Ak = s(&ih1Ak, &mh1Ak, nil, kT, &eh1Ak)
+var sy5MD = f("Name", &iLDAO, nil, &t19, ks, &ey5MD)
+var sX7sh = f("GroupName", &in6m3, nil, &t21, ks, &eX7sh)
+var sdA2R = f("ClientToken", &iMQq9, nil, &t20, ks, &edA2R)
+var s3X9n = s(&i3X9n, nil, nil, kT, &e3X9n)
+var syIqU = s(&iyIqU, &myIqU, nil, kT, &eyIqU)
+var smecu = f("Name", &in6m3, nil, &t19, ks, &emecu)
+var s09IM = s(&i09IM, &m09IM, nil, kT, &e09IM)
+var sqY9G = f("Arn", &iYBkY, nil, nil, ks, &eqY9G)
+var smD6R = f("Name", &in6m3, nil, nil, ks, &emD6R)
+var sG87G = f("State", &i3koL, nil, nil, ks, &eG87G)
+var suvL7 = f("CreationDate", &ibZ7C, nil, nil, kt, &euvL7)
+var syWCu = f("LastModificationDate", &ixAqS, nil, nil, kt, &eyWCu)
+var sOJKh = s(&iOJKh, &mOJKh, nil, kT, &eOJKh)
+var sKxxg = f("Name", &iLDAO, nil, &t19, ks, &eKxxg)
+var sm4eV = f("GroupName", &in6m3, nil, &t21, ks, &em4eV)
+var sCOHi = s(&iCOHi, &mCOHi, nil, kT, &eCOHi)
+var sdWLn = f("Arn", &iP4c3, nil, nil, ks, &edWLn)
+var ss19d = f("GroupName", &in6m3, nil, nil, ks, &es19d)
+var saBGv = f("Name", &iLDAO, nil, nil, ks, &eaBGv)
+var sin9u = f("ScheduleExpression", &iPG9s, nil, nil, ks, &ein9u)
+var soY5j = f("StartDate", &iVg2d, nil, nil, kt, &eoY5j)
+var svrXA = f("EndDate", &iUF0R, nil, nil, kt, &evrXA)
+var sFtYU = f("Description", &iaKgY, nil, nil, ks, &eFtYU)
+var sE2RL = f("ScheduleExpressionTimezone", &ibl5y, nil, nil, ks, &eE2RL)
+var szBSM = f("State", &iivxo, nil, nil, ks, &ezBSM)
+var sFbNt = f("CreationDate", &ibZ7C, nil, nil, kt, &eFbNt)
+var sKBvS = f("LastModificationDate", &ixAqS, nil, nil, kt, &eKBvS)
+var sqN9D = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eqN9D)
+var sBmlY = f("Target", &idhjO, &mdhjO, nil, kT, &eBmlY)
+var sxqMF = f("FlexibleTimeWindow", &ivh1J, &mvh1J, nil, kT, &exqMF)
+var sw9mO = f("ActionAfterCompletion", &iakFx, nil, nil, ks, &ew9mO)
+var s9ato = s(&i9ato, &m9ato, nil, kT, &e9ato)
+var sTc8u = f("NamePrefix", &irxTl, nil, &t22, ks, &eTc8u)
+var s4nGJ = f("NextToken", &iEW8R, nil, &t23, ks, &e4nGJ)
+var sBXWt = f("MaxResults", &iXYwW, nil, &t24, ki, &eBXWt)
+var sXt1L = s(&iXt1L, &mXt1L, nil, kT, &eXt1L)
+var sPzqz = f("NextToken", &iEW8R, nil, nil, ks, &ePzqz)
+var sjouv = f("ScheduleGroups", &i21DU, &m21DU, nil, kL, &ejouv)
+var sduvj = s(&iduvj, &mduvj, nil, kT, &eduvj)
+var skXhM = f("GroupName", &in6m3, nil, &t25, ks, &ekXhM)
+var scNOj = f("NamePrefix", &ipNGL, nil, &t22, ks, &ecNOj)
+var saz8f = f("State", &iivxo, nil, &t26, ks, &eaz8f)
+var sTFJV = f("NextToken", &iEW8R, nil, &t23, ks, &eTFJV)
+var sqKCQ = f("MaxResults", &iXYwW, nil, &t24, ki, &eqKCQ)
+var suqlO = s(&iuqlO, &muqlO, nil, kT, &euqlO)
+var saqCK = f("NextToken", &iEW8R, nil, nil, ks, &eaqCK)
+var syAkU = f("Schedules", &icCbR, &mcCbR, nil, kL, &eyAkU)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &iU3fm, nil, &t19, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &iU3fm, nil, &t19, ks, &e1qS3)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &iU3fm, nil, &t19, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, &t27, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var saRnv = s(&iaRnv, &maRnv, nil, kT, &eaRnv)
+var s1Jno = f("Name", &iLDAO, nil, &t19, ks, &e1Jno)
+var ssPk6 = f("GroupName", &in6m3, nil, nil, ks, &esPk6)
+var scMuc = f("ScheduleExpression", &iPG9s, nil, nil, ks, &ecMuc)
+var ssRnx = f("StartDate", &iVg2d, nil, nil, kt, &esRnx)
+var szLH4 = f("EndDate", &iUF0R, nil, nil, kt, &ezLH4)
+var sTNYd = f("Description", &iaKgY, nil, nil, ks, &eTNYd)
+var sk4B9 = f("ScheduleExpressionTimezone", &ibl5y, nil, nil, ks, &ek4B9)
+var sLp90 = f("State", &iivxo, nil, nil, ks, &eLp90)
+var szcsS = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ezcsS)
+var sE7lJ = f("Target", &idhjO, &mdhjO, nil, kT, &eE7lJ)
+var sSZKE = f("FlexibleTimeWindow", &ivh1J, &mvh1J, nil, kT, &eSZKE)
+var s8FSJ = f("ClientToken", &iMQq9, nil, nil, ks, &e8FSJ)
+var sx1BT = f("ActionAfterCompletion", &iakFx, nil, nil, ks, &ex1BT)
+var symZv = s(&iymZv, &mymZv, nil, kT, &eymZv)
+var s78gU = f("ScheduleArn", &iP4c3, nil, nil, ks, &e78gU)
+
+var CreateSchedule = &shIbq
+
+var CreateScheduleGroup = &s4niJ
+
+var DeleteSchedule = &sm4JD
+
+var DeleteScheduleGroup = &s2H2r
+
+var GetSchedule = &swzSD
+
+var GetScheduleGroup = &sgE86
+
+var ListScheduleGroups = &sEGr4
+
+var ListSchedules = &s7yqF
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateSchedule = &s0gvZ
+
+var _AWSChronosService = &s4N1p
+
+var _ActionAfterCompletion = &sakFx
+
+var _AssignPublicIp = &seaF5
+
+var AwsVpcConfiguration = &sBzuM
+var AwsVpcConfiguration_Subnets = &sU6p3
+var AwsVpcConfiguration_SecurityGroups = &sYi19
+var AwsVpcConfiguration_AssignPublicIp = &srrxV
+
+var _CapacityProvider = &s1UtH
+
+var _CapacityProviderStrategy = &slY7e
+var _CapacityProviderStrategy_member = &sD17U
+
+var CapacityProviderStrategyItem = &s6CnT
+var CapacityProviderStrategyItem_capacityProvider = &suNuc
+var CapacityProviderStrategyItem_weight = &sFTwF
+var CapacityProviderStrategyItem_base = &soTvd
+
+var _CapacityProviderStrategyItemBase = &st4kq
+
+var _CapacityProviderStrategyItemWeight = &scESZ
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _CreationDate = &sbZ7C
+
+var DeadLetterConfig = &sBNvO
+var DeadLetterConfig_Arn = &sTZgt
+
+var _Description = &saKgY
+
+var _DetailType = &s9DAG
+
+var EcsParameters = &sU1yS
+var EcsParameters_TaskDefinitionArn = &sgYq4
+var EcsParameters_TaskCount = &syfzh
+var EcsParameters_LaunchType = &sca5T
+var EcsParameters_NetworkConfiguration = &sQWke
+var EcsParameters_PlatformVersion = &skDhD
+var EcsParameters_Group = &sY0uW
+var EcsParameters_CapacityProviderStrategy = &s0gqj
+var EcsParameters_EnableECSManagedTags = &sxLuT
+var EcsParameters_EnableExecuteCommand = &siDKE
+var EcsParameters_PlacementConstraints = &skr8Q
+var EcsParameters_PlacementStrategy = &seQeN
+var EcsParameters_PropagateTags = &sxZuO
+var EcsParameters_ReferenceId = &sbUdH
+var EcsParameters_Tags = &sPPE1
+
+var _EnableECSManagedTags = &st12a
+
+var _EnableExecuteCommand = &s0c3v
+
+var _EndDate = &sUF0R
+
+var _EventBridgeMetadataKey = &sDbGE
+
+var _EventBridgeMetadataMap = &sQGCy
+var _EventBridgeMetadataMap_key = &slVIc
+var _EventBridgeMetadataMap_value = &sN6Dh
+
+var _EventBridgeMetadataValue = &seNKM
+
+var EventBridgeParameters = &sejWq
+var EventBridgeParameters_DetailType = &seg6X
+var EventBridgeParameters_Source = &sHGqG
+
+var EventBridgePutEventsV2Parameters = &sYUzi
+var EventBridgePutEventsV2Parameters_DetailType = &saeXw
+var EventBridgePutEventsV2Parameters_Source = &slP52
+
+var EventBridgePutRawEventsParameters = &s3FMU
+var EventBridgePutRawEventsParameters_Metadata = &ssqGU
+
+var FlexibleTimeWindow = &svh1J
+var FlexibleTimeWindow_Mode = &ssfXQ
+var FlexibleTimeWindow_MaximumWindowInMinutes = &sUiis
+
+var _FlexibleTimeWindowMode = &sGZg4
+
+var _Group = &sYQps
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var KinesisParameters = &sgVcP
+var KinesisParameters_PartitionKey = &st593
+
+var _KmsKeyArn = &sNyb9
+
+var _LastModificationDate = &sxAqS
+
+var _LaunchType = &s0JhT
+
+var _MaximumEventAgeInSeconds = &suCCz
+
+var _MaximumRetryAttempts = &sjzbV
+
+var _MaximumWindowInMinutes = &sQbsE
+
+var _MaxResults = &sXYwW
+
+var _MessageGroupId = &sVbfo
+
+var _Name = &sLDAO
+
+var _NamePrefix = &spNGL
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_awsvpcConfiguration = &sxVqs
+
+var _NextToken = &sEW8R
+
+var PlacementConstraint = &s7ENq
+var PlacementConstraint_type = &sptYu
+var PlacementConstraint_expression = &stoMl
+
+var _PlacementConstraintExpression = &sWBRZ
+
+var _PlacementConstraints = &sYj86
+var _PlacementConstraints_member = &sv7g1
+
+var _PlacementConstraintType = &shslp
+
+var _PlacementStrategies = &sRRCm
+var _PlacementStrategies_member = &su6v2
+
+var PlacementStrategy = &sJSuE
+var PlacementStrategy_type = &s4vDb
+var PlacementStrategy_field = &s59eT
+
+var _PlacementStrategyField = &s2k11
+
+var _PlacementStrategyType = &sXfwy
+
+var _PlatformVersion = &sf3Ob
+
+var _PropagateTags = &s8nEs
+
+var _ReferenceId = &sF4W8
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RetryPolicy = &s0leO
+var RetryPolicy_MaximumEventAgeInSeconds = &s2Lze
+var RetryPolicy_MaximumRetryAttempts = &sdFNF
+
+var _RoleArn = &sRsV6
+
+var SageMakerPipelineParameter = &s0zgA
+var SageMakerPipelineParameter_Name = &sTLPP
+var SageMakerPipelineParameter_Value = &soiMA
+
+var _SageMakerPipelineParameterList = &sMJog
+var _SageMakerPipelineParameterList_member = &sQAmt
+
+var _SageMakerPipelineParameterName = &sHHdX
+
+var SageMakerPipelineParameters = &sQhNv
+var SageMakerPipelineParameters_PipelineParameterList = &sP4Nb
+
+var _SageMakerPipelineParameterValue = &sn8IT
+
+var _ScheduleArn = &sP4c3
+
+var _ScheduleExpression = &sPG9s
+
+var _ScheduleExpressionTimezone = &sbl5y
+
+var _ScheduleGroupArn = &sYBkY
+
+var _ScheduleGroupList = &s21DU
+var _ScheduleGroupList_member = &s4u4G
+
+var _ScheduleGroupName = &sn6m3
+
+var _ScheduleGroupNamePrefix = &srxTl
+
+var _ScheduleGroupState = &s3koL
+
+var ScheduleGroupSummary = &s7J0F
+var ScheduleGroupSummary_Arn = &sTNEu
+var ScheduleGroupSummary_Name = &sbbkT
+var ScheduleGroupSummary_State = &sWKuL
+var ScheduleGroupSummary_CreationDate = &s084V
+var ScheduleGroupSummary_LastModificationDate = &sVxpO
+
+var _ScheduleList = &scCbR
+var _ScheduleList_member = &sWfbd
+
+var _ScheduleState = &sivxo
+
+var ScheduleSummary = &s03Mx
+var ScheduleSummary_Arn = &sEsBl
+var ScheduleSummary_Name = &s1IkS
+var ScheduleSummary_GroupName = &sQqIr
+var ScheduleSummary_State = &s9U80
+var ScheduleSummary_CreationDate = &s2e6x
+var ScheduleSummary_LastModificationDate = &swXoT
+var ScheduleSummary_Target = &sFRm4
+
+var _SecurityGroup = &sGvya
+
+var _SecurityGroups = &sj8jz
+var _SecurityGroups_member = &sBhaC
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _Source = &saOad
+
+var SqsParameters = &sh6BN
+var SqsParameters_MessageGroupId = &s39kB
+
+var _StartDate = &sVg2d
+
+var _Subnet = &sHQ0e
+
+var _Subnets = &sqL0A
+var _Subnets_member = &sF8Yu
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagResourceArn = &sU3fm
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var Target = &sdhjO
+var Target_Arn = &stp33
+var Target_RoleArn = &sIF8W
+var Target_DeadLetterConfig = &sXxVh
+var Target_RetryPolicy = &sqt6v
+var Target_Input = &s0DHP
+var Target_EcsParameters = &s6dL9
+var Target_EventBridgeParameters = &shzGD
+var Target_EventBridgePutEventsV2Parameters = &smDk7
+var Target_EventBridgePutRawEventsParameters = &syohQ
+var Target_KinesisParameters = &sE9Gc
+var Target_SageMakerPipelineParameters = &sPd3i
+var Target_SqsParameters = &sMT9N
+
+var _TargetArn = &snmYH
+
+var _TargetInput = &s1eZJ
+
+var _TargetPartitionKey = &szuy1
+
+var TargetSummary = &sakvX
+var TargetSummary_Arn = &sd4KW
+
+var _TaskCount = &shtMb
+
+var _TaskDefinitionArn = &sREb6
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateScheduleGroupInput = &sAyZs
+var CreateScheduleGroupInput_Name = &sQoCs
+var CreateScheduleGroupInput_Tags = &soneq
+var CreateScheduleGroupInput_ClientToken = &s3Bmh
+
+var CreateScheduleGroupOutput = &sn6x7
+var CreateScheduleGroupOutput_ScheduleGroupArn = &sf87F
+
+var CreateScheduleInput = &szuHe
+var CreateScheduleInput_Name = &sDTPk
+var CreateScheduleInput_GroupName = &saVfx
+var CreateScheduleInput_ScheduleExpression = &sJNFR
+var CreateScheduleInput_StartDate = &sjkl7
+var CreateScheduleInput_EndDate = &sF4wH
+var CreateScheduleInput_Description = &s2n7s
+var CreateScheduleInput_ScheduleExpressionTimezone = &s9GCo
+var CreateScheduleInput_State = &sQxi9
+var CreateScheduleInput_KmsKeyArn = &suYzr
+var CreateScheduleInput_Target = &s5LjH
+var CreateScheduleInput_FlexibleTimeWindow = &s9vVd
+var CreateScheduleInput_ClientToken = &sDHZ4
+var CreateScheduleInput_ActionAfterCompletion = &sKpkm
+
+var CreateScheduleOutput = &sHMHP
+var CreateScheduleOutput_ScheduleArn = &sX9GT
+
+var DeleteScheduleGroupInput = &s8iG6
+var DeleteScheduleGroupInput_Name = &scu0l
+var DeleteScheduleGroupInput_ClientToken = &sa88k
+
+var DeleteScheduleGroupOutput = &s4eFK
+
+var DeleteScheduleInput = &sh1Ak
+var DeleteScheduleInput_Name = &sy5MD
+var DeleteScheduleInput_GroupName = &sX7sh
+var DeleteScheduleInput_ClientToken = &sdA2R
+
+var DeleteScheduleOutput = &s3X9n
+
+var GetScheduleGroupInput = &syIqU
+var GetScheduleGroupInput_Name = &smecu
+
+var GetScheduleGroupOutput = &s09IM
+var GetScheduleGroupOutput_Arn = &sqY9G
+var GetScheduleGroupOutput_Name = &smD6R
+var GetScheduleGroupOutput_State = &sG87G
+var GetScheduleGroupOutput_CreationDate = &suvL7
+var GetScheduleGroupOutput_LastModificationDate = &syWCu
+
+var GetScheduleInput = &sOJKh
+var GetScheduleInput_Name = &sKxxg
+var GetScheduleInput_GroupName = &sm4eV
+
+var GetScheduleOutput = &sCOHi
+var GetScheduleOutput_Arn = &sdWLn
+var GetScheduleOutput_GroupName = &ss19d
+var GetScheduleOutput_Name = &saBGv
+var GetScheduleOutput_ScheduleExpression = &sin9u
+var GetScheduleOutput_StartDate = &soY5j
+var GetScheduleOutput_EndDate = &svrXA
+var GetScheduleOutput_Description = &sFtYU
+var GetScheduleOutput_ScheduleExpressionTimezone = &sE2RL
+var GetScheduleOutput_State = &szBSM
+var GetScheduleOutput_CreationDate = &sFbNt
+var GetScheduleOutput_LastModificationDate = &sKBvS
+var GetScheduleOutput_KmsKeyArn = &sqN9D
+var GetScheduleOutput_Target = &sBmlY
+var GetScheduleOutput_FlexibleTimeWindow = &sxqMF
+var GetScheduleOutput_ActionAfterCompletion = &sw9mO
+
+var ListScheduleGroupsInput = &s9ato
+var ListScheduleGroupsInput_NamePrefix = &sTc8u
+var ListScheduleGroupsInput_NextToken = &s4nGJ
+var ListScheduleGroupsInput_MaxResults = &sBXWt
+
+var ListScheduleGroupsOutput = &sXt1L
+var ListScheduleGroupsOutput_NextToken = &sPzqz
+var ListScheduleGroupsOutput_ScheduleGroups = &sjouv
+
+var ListSchedulesInput = &sduvj
+var ListSchedulesInput_GroupName = &skXhM
+var ListSchedulesInput_NamePrefix = &scNOj
+var ListSchedulesInput_State = &saz8f
+var ListSchedulesInput_NextToken = &sTFJV
+var ListSchedulesInput_MaxResults = &sqKCQ
+
+var ListSchedulesOutput = &suqlO
+var ListSchedulesOutput_NextToken = &saqCK
+var ListSchedulesOutput_Schedules = &syAkU
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateScheduleInput = &saRnv
+var UpdateScheduleInput_Name = &s1Jno
+var UpdateScheduleInput_GroupName = &ssPk6
+var UpdateScheduleInput_ScheduleExpression = &scMuc
+var UpdateScheduleInput_StartDate = &ssRnx
+var UpdateScheduleInput_EndDate = &szLH4
+var UpdateScheduleInput_Description = &sTNYd
+var UpdateScheduleInput_ScheduleExpressionTimezone = &sk4B9
+var UpdateScheduleInput_State = &sLp90
+var UpdateScheduleInput_KmsKeyArn = &szcsS
+var UpdateScheduleInput_Target = &sE7lJ
+var UpdateScheduleInput_FlexibleTimeWindow = &sSZKE
+var UpdateScheduleInput_ClientToken = &s8FSJ
+var UpdateScheduleInput_ActionAfterCompletion = &sx1BT
+
+var UpdateScheduleOutput = &symZv
+var UpdateScheduleOutput_ScheduleArn = &s78gU
+
+var AWSChronosService = &smithy.ServiceSchema{Schema: &s4N1p, Version: "2021-06-30"}

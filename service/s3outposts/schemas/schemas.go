@@ -7,493 +7,461 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateEndpoint                              smithy.SchemaExtensions
-	eDeleteEndpoint                              smithy.SchemaExtensions
-	eListEndpoints                               smithy.SchemaExtensions
-	eListOutpostsWithS3                          smithy.SchemaExtensions
-	eListSharedEndpoints                         smithy.SchemaExtensions
-	e_S3Outposts                                 smithy.SchemaExtensions
-	eAccessDeniedException                       smithy.SchemaExtensions
-	eAccessDeniedException_Message               smithy.SchemaExtensions
-	e_AwsAccountId                               smithy.SchemaExtensions
-	e_CapacityInBytes                            smithy.SchemaExtensions
-	e_CidrBlock                                  smithy.SchemaExtensions
-	eConflictException                           smithy.SchemaExtensions
-	eConflictException_Message                   smithy.SchemaExtensions
-	e_CreationTime                               smithy.SchemaExtensions
-	e_CustomerOwnedIpv4Pool                      smithy.SchemaExtensions
-	eEndpoint                                    smithy.SchemaExtensions
-	eEndpoint_EndpointArn                        smithy.SchemaExtensions
-	eEndpoint_OutpostsId                         smithy.SchemaExtensions
-	eEndpoint_CidrBlock                          smithy.SchemaExtensions
-	eEndpoint_Status                             smithy.SchemaExtensions
-	eEndpoint_CreationTime                       smithy.SchemaExtensions
-	eEndpoint_NetworkInterfaces                  smithy.SchemaExtensions
-	eEndpoint_VpcId                              smithy.SchemaExtensions
-	eEndpoint_SubnetId                           smithy.SchemaExtensions
-	eEndpoint_SecurityGroupId                    smithy.SchemaExtensions
-	eEndpoint_AccessType                         smithy.SchemaExtensions
-	eEndpoint_CustomerOwnedIpv4Pool              smithy.SchemaExtensions
-	eEndpoint_FailedReason                       smithy.SchemaExtensions
-	eEndpointAccessType                          smithy.SchemaExtensions
-	eEndpointAccessType_PRIVATE                  smithy.SchemaExtensions
-	eEndpointAccessType_CUSTOMER_OWNED_IP        smithy.SchemaExtensions
-	e_EndpointArn                                smithy.SchemaExtensions
-	e_EndpointId                                 smithy.SchemaExtensions
-	e_Endpoints                                  smithy.SchemaExtensions
-	e_Endpoints_member                           smithy.SchemaExtensions
-	eEndpointStatus                              smithy.SchemaExtensions
-	eEndpointStatus_PENDING                      smithy.SchemaExtensions
-	eEndpointStatus_AVAILABLE                    smithy.SchemaExtensions
-	eEndpointStatus_DELETING                     smithy.SchemaExtensions
-	eEndpointStatus_CREATE_FAILED                smithy.SchemaExtensions
-	eEndpointStatus_DELETE_FAILED                smithy.SchemaExtensions
-	e_ErrorCode                                  smithy.SchemaExtensions
-	e_ErrorMessage                               smithy.SchemaExtensions
-	eFailedReason                                smithy.SchemaExtensions
-	eFailedReason_ErrorCode                      smithy.SchemaExtensions
-	eFailedReason_Message                        smithy.SchemaExtensions
-	eInternalServerException                     smithy.SchemaExtensions
-	eInternalServerException_Message             smithy.SchemaExtensions
-	e_MaxResults                                 smithy.SchemaExtensions
-	e_Message                                    smithy.SchemaExtensions
-	eNetworkInterface                            smithy.SchemaExtensions
-	eNetworkInterface_NetworkInterfaceId         smithy.SchemaExtensions
-	e_NetworkInterfaceId                         smithy.SchemaExtensions
-	e_NetworkInterfaces                          smithy.SchemaExtensions
-	e_NetworkInterfaces_member                   smithy.SchemaExtensions
-	e_NextToken                                  smithy.SchemaExtensions
-	eOutpost                                     smithy.SchemaExtensions
-	eOutpost_OutpostArn                          smithy.SchemaExtensions
-	eOutpost_S3OutpostArn                        smithy.SchemaExtensions
-	eOutpost_OutpostId                           smithy.SchemaExtensions
-	eOutpost_OwnerId                             smithy.SchemaExtensions
-	eOutpost_CapacityInBytes                     smithy.SchemaExtensions
-	e_OutpostArn                                 smithy.SchemaExtensions
-	e_OutpostId                                  smithy.SchemaExtensions
-	eOutpostOfflineException                     smithy.SchemaExtensions
-	eOutpostOfflineException_Message             smithy.SchemaExtensions
-	e_Outposts                                   smithy.SchemaExtensions
-	e_Outposts_member                            smithy.SchemaExtensions
-	eResourceNotFoundException                   smithy.SchemaExtensions
-	eResourceNotFoundException_Message           smithy.SchemaExtensions
-	e_S3OutpostArn                               smithy.SchemaExtensions
-	e_SecurityGroupId                            smithy.SchemaExtensions
-	e_SubnetId                                   smithy.SchemaExtensions
-	eThrottlingException                         smithy.SchemaExtensions
-	eThrottlingException_Message                 smithy.SchemaExtensions
-	eValidationException                         smithy.SchemaExtensions
-	eValidationException_Message                 smithy.SchemaExtensions
-	e_VpcId                                      smithy.SchemaExtensions
-	eCreateEndpointRequest                       smithy.SchemaExtensions
-	eCreateEndpointRequest_OutpostId             smithy.SchemaExtensions
-	eCreateEndpointRequest_SubnetId              smithy.SchemaExtensions
-	eCreateEndpointRequest_SecurityGroupId       smithy.SchemaExtensions
-	eCreateEndpointRequest_AccessType            smithy.SchemaExtensions
-	eCreateEndpointRequest_CustomerOwnedIpv4Pool smithy.SchemaExtensions
-	eCreateEndpointResult                        smithy.SchemaExtensions
-	eCreateEndpointResult_EndpointArn            smithy.SchemaExtensions
-	eDeleteEndpointRequest                       smithy.SchemaExtensions
-	eDeleteEndpointRequest_EndpointId            smithy.SchemaExtensions
-	eDeleteEndpointRequest_OutpostId             smithy.SchemaExtensions
-	eListEndpointsRequest                        smithy.SchemaExtensions
-	eListEndpointsRequest_NextToken              smithy.SchemaExtensions
-	eListEndpointsRequest_MaxResults             smithy.SchemaExtensions
-	eListEndpointsResult                         smithy.SchemaExtensions
-	eListEndpointsResult_Endpoints               smithy.SchemaExtensions
-	eListEndpointsResult_NextToken               smithy.SchemaExtensions
-	eListOutpostsWithS3Request                   smithy.SchemaExtensions
-	eListOutpostsWithS3Request_NextToken         smithy.SchemaExtensions
-	eListOutpostsWithS3Request_MaxResults        smithy.SchemaExtensions
-	eListOutpostsWithS3Result                    smithy.SchemaExtensions
-	eListOutpostsWithS3Result_Outposts           smithy.SchemaExtensions
-	eListOutpostsWithS3Result_NextToken          smithy.SchemaExtensions
-	eListSharedEndpointsRequest                  smithy.SchemaExtensions
-	eListSharedEndpointsRequest_NextToken        smithy.SchemaExtensions
-	eListSharedEndpointsRequest_MaxResults       smithy.SchemaExtensions
-	eListSharedEndpointsRequest_OutpostId        smithy.SchemaExtensions
-	eListSharedEndpointsResult                   smithy.SchemaExtensions
-	eListSharedEndpointsResult_Endpoints         smithy.SchemaExtensions
-	eListSharedEndpointsResult_NextToken         smithy.SchemaExtensions
+const ns = "com.amazonaws.s3outposts"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateEndpoint             = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CreateEndpoint"}
-	iDeleteEndpoint             = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "DeleteEndpoint"}
-	iListEndpoints              = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListEndpoints"}
-	iListOutpostsWithS3         = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListOutpostsWithS3"}
-	iListSharedEndpoints        = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListSharedEndpoints"}
-	i_S3Outposts                = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "S3Outposts"}
-	iAccessDeniedException      = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "AccessDeniedException"}
-	i_AwsAccountId              = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "AwsAccountId"}
-	i_CapacityInBytes           = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CapacityInBytes"}
-	i_CidrBlock                 = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CidrBlock"}
-	iConflictException          = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ConflictException"}
-	i_CreationTime              = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CreationTime"}
-	i_CustomerOwnedIpv4Pool     = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CustomerOwnedIpv4Pool"}
-	iEndpoint                   = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "Endpoint"}
-	iEndpointAccessType         = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "EndpointAccessType"}
-	i_EndpointArn               = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "EndpointArn"}
-	i_EndpointId                = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "EndpointId"}
-	i_Endpoints                 = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "Endpoints"}
-	iEndpointStatus             = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "EndpointStatus"}
-	i_ErrorCode                 = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ErrorCode"}
-	i_ErrorMessage              = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ErrorMessage"}
-	iFailedReason               = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "FailedReason"}
-	iInternalServerException    = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "InternalServerException"}
-	i_MaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "MaxResults"}
-	i_Message                   = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "Message"}
-	iNetworkInterface           = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "NetworkInterface"}
-	i_NetworkInterfaceId        = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "NetworkInterfaceId"}
-	i_NetworkInterfaces         = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "NetworkInterfaces"}
-	i_NextToken                 = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "NextToken"}
-	iOutpost                    = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "Outpost"}
-	i_OutpostArn                = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "OutpostArn"}
-	i_OutpostId                 = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "OutpostId"}
-	iOutpostOfflineException    = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "OutpostOfflineException"}
-	i_Outposts                  = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "Outposts"}
-	iResourceNotFoundException  = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ResourceNotFoundException"}
-	i_S3OutpostArn              = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "S3OutpostArn"}
-	i_SecurityGroupId           = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "SecurityGroupId"}
-	i_SubnetId                  = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "SubnetId"}
-	iThrottlingException        = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ThrottlingException"}
-	iValidationException        = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ValidationException"}
-	i_VpcId                     = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "VpcId"}
-	iCreateEndpointRequest      = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CreateEndpointRequest"}
-	iCreateEndpointResult       = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "CreateEndpointResult"}
-	iDeleteEndpointRequest      = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "DeleteEndpointRequest"}
-	iListEndpointsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListEndpointsRequest"}
-	iListEndpointsResult        = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListEndpointsResult"}
-	iListOutpostsWithS3Request  = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListOutpostsWithS3Request"}
-	iListOutpostsWithS3Result   = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListOutpostsWithS3Result"}
-	iListSharedEndpointsRequest = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListSharedEndpointsRequest"}
-	iListSharedEndpointsResult  = smithy.ShapeName{Namespace: "com.amazonaws.s3outposts", Name: "ListSharedEndpointsResult"}
-	pUnit                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ePCsy,
+	eoTLZ,
+	eJVoT,
+	elyif,
+	e6qyi,
+	eSGOA,
+	erhKV, exSnA,
+	e4vtH,
+	eZ5EN,
+	eYIOP,
+	erXRE, eNc7w,
+	ekn8Z,
+	eI4fM,
+	ei5Yq, eAp0b, epsvG, eIZlE, eDXXt, eHk34, e6oB0, eszrZ, ebDeK, eIfRm, ePc2q, eJmQi, eUTNZ,
+	eqRH0, eFLWE, eslVa,
+	ezeE9,
+	eGn3Q,
+	euyV9, emFjM,
+	eReaJ, eshn7, eL6Kh, eGrY2, ePtwV, eRn98,
+	ew8IN,
+	euPT3,
+	eZbgv, eslrH, eZSQq,
+	ew1MU, evx6u,
+	eXYwW,
+	eJJJN,
+	ei8co, enNTL,
+	egh5O,
+	e2vsS, ewRmO,
+	eEW8R,
+	e3u73, e5eyK, esIzJ, e7iM1, etJZg, ejhIx,
+	eoUxu,
+	eFVDI,
+	eEdi8, eUYK6,
+	e6OES, e7tPk,
+	evunP, eYgrR,
+	ed9jR,
+	eGTa8,
+	epeDF,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	ebhaQ,
+	eHeBK, ei8as, evA6H, e2kAz, eqObD, ev7DV,
+	ePVLV, eLnOh,
+	eVnmj, e5cS3, eiYSe,
+	eJWdM, ehZSf, e4oA9,
+	e8nCU, e7K8s, esTyI,
+	etTZc, eEVte, e75tQ,
+	eA7Kc, e7KN4, eG5vU,
+	exifv, ePyoV, eyso9, eIQRy,
+	eykC7, eNKuA, eYDAV smithy.SchemaExtensions
+
+var iPCsy = n("CreateEndpoint")
+var ioTLZ = n("DeleteEndpoint")
+var iJVoT = n("ListEndpoints")
+var ilyif = n("ListOutpostsWithS3")
+var i6qyi = n("ListSharedEndpoints")
+var iSGOA = n("S3Outposts")
+var irhKV = n("AccessDeniedException")
+var i4vtH = n("AwsAccountId")
+var iZ5EN = n("CapacityInBytes")
+var iYIOP = n("CidrBlock")
+var irXRE = n("ConflictException")
+var ikn8Z = n("CreationTime")
+var iI4fM = n("CustomerOwnedIpv4Pool")
+var ii5Yq = n("Endpoint")
+var iqRH0 = n("EndpointAccessType")
+var izeE9 = n("EndpointArn")
+var iGn3Q = n("EndpointId")
+var iuyV9 = n("Endpoints")
+var iReaJ = n("EndpointStatus")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iZbgv = n("FailedReason")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var ii8co = n("NetworkInterface")
+var igh5O = n("NetworkInterfaceId")
+var i2vsS = n("NetworkInterfaces")
+var iEW8R = n("NextToken")
+var i3u73 = n("Outpost")
+var ioUxu = n("OutpostArn")
+var iFVDI = n("OutpostId")
+var iEdi8 = n("OutpostOfflineException")
+var i6OES = n("Outposts")
+var ivunP = n("ResourceNotFoundException")
+var id9jR = n("S3OutpostArn")
+var iGTa8 = n("SecurityGroupId")
+var ipeDF = n("SubnetId")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var ibhaQ = n("VpcId")
+var iHeBK = n("CreateEndpointRequest")
+var iPVLV = n("CreateEndpointResult")
+var iVnmj = n("DeleteEndpointRequest")
+var iJWdM = n("ListEndpointsRequest")
+var i8nCU = n("ListEndpointsResult")
+var itTZc = n("ListOutpostsWithS3Request")
+var iA7Kc = n("ListOutpostsWithS3Result")
+var ixifv = n("ListSharedEndpointsRequest")
+var iykC7 = n("ListSharedEndpointsResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/S3Outposts/CreateEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/S3Outposts/DeleteEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/S3Outposts/ListEndpoints",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/S3Outposts/ListOutpostsWithS3",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/S3Outposts/ListSharedEndpoints",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endpointId"}}, DirectMask: 0x10}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "outpostId"}}, DirectMask: 0x10}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endpointId"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "outpostId"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpoint_EndpointArn, &sEndpoint_OutpostsId, &sEndpoint_CidrBlock, &sEndpoint_Status, &sEndpoint_CreationTime, &sEndpoint_NetworkInterfaces, &sEndpoint_VpcId, &sEndpoint_SubnetId, &sEndpoint_SecurityGroupId, &sEndpoint_AccessType, &sEndpoint_CustomerOwnedIpv4Pool, &sEndpoint_FailedReason}, Hash: &hEndpoint}
-var mEndpointAccessType = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointAccessType_PRIVATE, &sEndpointAccessType_CUSTOMER_OWNED_IP}}
-var m_Endpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_Endpoints_member}}
-var mEndpointStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointStatus_PENDING, &sEndpointStatus_AVAILABLE, &sEndpointStatus_DELETING, &sEndpointStatus_CREATE_FAILED, &sEndpointStatus_DELETE_FAILED}}
-var mFailedReason = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedReason_ErrorCode, &sFailedReason_Message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mNetworkInterface = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkInterface_NetworkInterfaceId}}
-var m_NetworkInterfaces = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkInterfaces_member}}
-var mOutpost = smithy.SchemaMembers{List: []*smithy.Schema{&sOutpost_OutpostArn, &sOutpost_S3OutpostArn, &sOutpost_OutpostId, &sOutpost_OwnerId, &sOutpost_CapacityInBytes}}
-var mOutpostOfflineException = smithy.SchemaMembers{List: []*smithy.Schema{&sOutpostOfflineException_Message}}
-var m_Outposts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Outposts_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEndpointRequest_OutpostId, &sCreateEndpointRequest_SubnetId, &sCreateEndpointRequest_SecurityGroupId, &sCreateEndpointRequest_AccessType, &sCreateEndpointRequest_CustomerOwnedIpv4Pool}}
-var mCreateEndpointResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEndpointResult_EndpointArn}}
-var mDeleteEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEndpointRequest_EndpointId, &sDeleteEndpointRequest_OutpostId}}
-var mListEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEndpointsRequest_NextToken, &sListEndpointsRequest_MaxResults}}
-var mListEndpointsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListEndpointsResult_Endpoints, &sListEndpointsResult_NextToken}}
-var mListOutpostsWithS3Request = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutpostsWithS3Request_NextToken, &sListOutpostsWithS3Request_MaxResults}}
-var mListOutpostsWithS3Result = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutpostsWithS3Result_Outposts, &sListOutpostsWithS3Result_NextToken}}
-var mListSharedEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSharedEndpointsRequest_NextToken, &sListSharedEndpointsRequest_MaxResults, &sListSharedEndpointsRequest_OutpostId}}
-var mListSharedEndpointsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListSharedEndpointsResult_Endpoints, &sListSharedEndpointsResult_NextToken}}
+var mrhKV = l(&sxSnA)
+var mrXRE = l(&sNc7w)
+var mi5Yq = lh(&hi5Yq, &sAp0b, &spsvG, &sIZlE, &sDXXt, &sHk34, &s6oB0, &sszrZ, &sbDeK, &sIfRm, &sPc2q, &sJmQi, &sUTNZ)
+var mqRH0 = l(&sFLWE, &sslVa)
+var muyV9 = l(&smFjM)
+var mReaJ = l(&sshn7, &sL6Kh, &sGrY2, &sPtwV, &sRn98)
+var mZbgv = l(&sslrH, &sZSQq)
+var mw1MU = l(&svx6u)
+var mi8co = l(&snNTL)
+var m2vsS = l(&swRmO)
+var m3u73 = l(&s5eyK, &ssIzJ, &s7iM1, &stJZg, &sjhIx)
+var mEdi8 = l(&sUYK6)
+var m6OES = l(&s7tPk)
+var mvunP = l(&sYgrR)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mHeBK = l(&si8as, &svA6H, &s2kAz, &sqObD, &sv7DV)
+var mPVLV = l(&sLnOh)
+var mVnmj = l(&s5cS3, &siYSe)
+var mJWdM = l(&shZSf, &s4oA9)
+var m8nCU = l(&s7K8s, &ssTyI)
+var mtTZc = l(&sEVte, &s75tQ)
+var mA7Kc = l(&s7KN4, &sG5vU)
+var mxifv = l(&sPyoV, &syso9, &sIQRy)
+var mykC7 = l(&sNKuA, &sYDAV)
 
-var hEndpoint = smithy.MemberHash{Seed: 59, Slots: []uint16{
+var hi5Yq = smithy.MemberHash{Seed: 59, Slots: []uint16{
 	5, 12, 0, 0, 10, 0, 0, 0, 0, 4, 1, 0, 0, 7, 0, 9, 0, 0, 0, 0, 8, 0, 2, 6,
 	0, 0, 0, 0, 0, 3, 11, 0,
 }}
 
-var sCreateEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEndpoint, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateEndpoint})
-var sDeleteEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEndpoint, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEndpoint})
-var sListEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEndpoints, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListEndpoints})
-var sListOutpostsWithS3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutpostsWithS3, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListOutpostsWithS3})
-var sListSharedEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedEndpoints, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListSharedEndpoints})
-var s_S3Outposts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Outposts, Type: smithy.ShapeTypeService, Ext: &e_S3Outposts})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_CapacityInBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityInBytes, Type: smithy.ShapeTypeLong, Ext: &e_CapacityInBytes})
-var s_CidrBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrBlock, Type: smithy.ShapeTypeString, Ext: &e_CidrBlock})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreationTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreationTime})
-var s_CustomerOwnedIpv4Pool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerOwnedIpv4Pool, Type: smithy.ShapeTypeString, Ext: &e_CustomerOwnedIpv4Pool})
-var sEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eEndpoint})
-var sEndpoint_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &eEndpoint_EndpointArn})
-var sEndpoint_OutpostsId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutpostsId", ID: &i_OutpostId, Type: smithy.ShapeTypeString, Ext: &eEndpoint_OutpostsId})
-var sEndpoint_CidrBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrBlock", ID: &i_CidrBlock, Type: smithy.ShapeTypeString, Ext: &eEndpoint_CidrBlock})
-var sEndpoint_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEndpointStatus, Members: &mEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eEndpoint_Status})
-var sEndpoint_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_CreationTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEndpoint_CreationTime})
-var sEndpoint_NetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaces", ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &eEndpoint_NetworkInterfaces})
-var sEndpoint_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eEndpoint_VpcId})
-var sEndpoint_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eEndpoint_SubnetId})
-var sEndpoint_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupId", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &eEndpoint_SecurityGroupId})
-var sEndpoint_AccessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessType", ID: &iEndpointAccessType, Members: &mEndpointAccessType, Type: smithy.ShapeTypeEnum, Ext: &eEndpoint_AccessType})
-var sEndpoint_CustomerOwnedIpv4Pool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerOwnedIpv4Pool", ID: &i_CustomerOwnedIpv4Pool, Type: smithy.ShapeTypeString, Ext: &eEndpoint_CustomerOwnedIpv4Pool})
-var sEndpoint_FailedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedReason", ID: &iFailedReason, Members: &mFailedReason, Type: smithy.ShapeTypeStructure, Ext: &eEndpoint_FailedReason})
-var sEndpointAccessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointAccessType, Members: &mEndpointAccessType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointAccessType})
-var sEndpointAccessType_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointAccessType_PRIVATE})
-var sEndpointAccessType_CUSTOMER_OWNED_IP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_OWNED_IP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointAccessType_CUSTOMER_OWNED_IP})
-var s_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &e_EndpointArn})
-var s_EndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &e_EndpointId})
-var s_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoints, Members: &m_Endpoints, Type: smithy.ShapeTypeList, Ext: &e_Endpoints})
-var s_Endpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_Endpoints_member})
-var sEndpointStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointStatus, Members: &mEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eEndpointStatus})
-var sEndpointStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointStatus_PENDING})
-var sEndpointStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointStatus_AVAILABLE})
-var sEndpointStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointStatus_DELETING})
-var sEndpointStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointStatus_CREATE_FAILED})
-var sEndpointStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointStatus_DELETE_FAILED})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFailedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedReason, Members: &mFailedReason, Type: smithy.ShapeTypeStructure, Ext: &eFailedReason})
-var sFailedReason_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eFailedReason_ErrorCode})
-var sFailedReason_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eFailedReason_Message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sNetworkInterface = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &eNetworkInterface})
-var sNetworkInterface_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_NetworkInterfaceId})
-var s_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &e_NetworkInterfaceId})
-var s_NetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &e_NetworkInterfaces})
-var s_NetworkInterfaces_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &e_NetworkInterfaces_member})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOutpost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutpost, Members: &mOutpost, Type: smithy.ShapeTypeStructure, Ext: &eOutpost})
-var sOutpost_OutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutpostArn", ID: &i_OutpostArn, Type: smithy.ShapeTypeString, Ext: &eOutpost_OutpostArn})
-var sOutpost_S3OutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3OutpostArn", ID: &i_S3OutpostArn, Type: smithy.ShapeTypeString, Ext: &eOutpost_S3OutpostArn})
-var sOutpost_OutpostId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutpostId", ID: &i_OutpostId, Type: smithy.ShapeTypeString, Ext: &eOutpost_OutpostId})
-var sOutpost_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eOutpost_OwnerId})
-var sOutpost_CapacityInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityInBytes", ID: &i_CapacityInBytes, Type: smithy.ShapeTypeLong, Ext: &eOutpost_CapacityInBytes})
-var s_OutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutpostArn, Type: smithy.ShapeTypeString, Ext: &e_OutpostArn})
-var s_OutpostId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutpostId, Type: smithy.ShapeTypeString, Ext: &e_OutpostId})
-var sOutpostOfflineException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutpostOfflineException, Members: &mOutpostOfflineException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eOutpostOfflineException})
-var sOutpostOfflineException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOutpostOfflineException_Message})
-var s_Outposts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Outposts, Members: &m_Outposts, Type: smithy.ShapeTypeList, Ext: &e_Outposts})
-var s_Outposts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutpost, Members: &mOutpost, Type: smithy.ShapeTypeStructure, Ext: &e_Outposts_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_S3OutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3OutpostArn, Type: smithy.ShapeTypeString, Ext: &e_S3OutpostArn})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sCreateEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEndpointRequest, Members: &mCreateEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEndpointRequest})
-var sCreateEndpointRequest_OutpostId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutpostId", ID: &i_OutpostId, Type: smithy.ShapeTypeString, Ext: &eCreateEndpointRequest_OutpostId})
-var sCreateEndpointRequest_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eCreateEndpointRequest_SubnetId})
-var sCreateEndpointRequest_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupId", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &eCreateEndpointRequest_SecurityGroupId})
-var sCreateEndpointRequest_AccessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessType", ID: &iEndpointAccessType, Members: &mEndpointAccessType, Type: smithy.ShapeTypeEnum, Ext: &eCreateEndpointRequest_AccessType})
-var sCreateEndpointRequest_CustomerOwnedIpv4Pool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerOwnedIpv4Pool", ID: &i_CustomerOwnedIpv4Pool, Type: smithy.ShapeTypeString, Ext: &eCreateEndpointRequest_CustomerOwnedIpv4Pool})
-var sCreateEndpointResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEndpointResult, Members: &mCreateEndpointResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateEndpointResult})
-var sCreateEndpointResult_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_EndpointArn, Type: smithy.ShapeTypeString, Ext: &eCreateEndpointResult_EndpointArn})
-var sDeleteEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEndpointRequest, Members: &mDeleteEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEndpointRequest})
-var sDeleteEndpointRequest_EndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointId", ID: &i_EndpointId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eDeleteEndpointRequest_EndpointId})
-var sDeleteEndpointRequest_OutpostId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutpostId", ID: &i_OutpostId, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eDeleteEndpointRequest_OutpostId})
-var sListEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEndpointsRequest, Members: &mListEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEndpointsRequest})
-var sListEndpointsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eListEndpointsRequest_NextToken})
-var sListEndpointsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t14, Type: smithy.ShapeTypeInteger, Ext: &eListEndpointsRequest_MaxResults})
-var sListEndpointsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEndpointsResult, Members: &mListEndpointsResult, Type: smithy.ShapeTypeStructure, Ext: &eListEndpointsResult})
-var sListEndpointsResult_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_Endpoints, Members: &m_Endpoints, Type: smithy.ShapeTypeList, Ext: &eListEndpointsResult_Endpoints})
-var sListEndpointsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEndpointsResult_NextToken})
-var sListOutpostsWithS3Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutpostsWithS3Request, Members: &mListOutpostsWithS3Request, Type: smithy.ShapeTypeStructure, Ext: &eListOutpostsWithS3Request})
-var sListOutpostsWithS3Request_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eListOutpostsWithS3Request_NextToken})
-var sListOutpostsWithS3Request_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t14, Type: smithy.ShapeTypeInteger, Ext: &eListOutpostsWithS3Request_MaxResults})
-var sListOutpostsWithS3Result = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutpostsWithS3Result, Members: &mListOutpostsWithS3Result, Type: smithy.ShapeTypeStructure, Ext: &eListOutpostsWithS3Result})
-var sListOutpostsWithS3Result_Outposts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Outposts", ID: &i_Outposts, Members: &m_Outposts, Type: smithy.ShapeTypeList, Ext: &eListOutpostsWithS3Result_Outposts})
-var sListOutpostsWithS3Result_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOutpostsWithS3Result_NextToken})
-var sListSharedEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedEndpointsRequest, Members: &mListSharedEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSharedEndpointsRequest})
-var sListSharedEndpointsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eListSharedEndpointsRequest_NextToken})
-var sListSharedEndpointsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t14, Type: smithy.ShapeTypeInteger, Ext: &eListSharedEndpointsRequest_MaxResults})
-var sListSharedEndpointsRequest_OutpostId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutpostId", ID: &i_OutpostId, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListSharedEndpointsRequest_OutpostId})
-var sListSharedEndpointsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedEndpointsResult, Members: &mListSharedEndpointsResult, Type: smithy.ShapeTypeStructure, Ext: &eListSharedEndpointsResult})
-var sListSharedEndpointsResult_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_Endpoints, Members: &m_Endpoints, Type: smithy.ShapeTypeList, Ext: &eListSharedEndpointsResult_Endpoints})
-var sListSharedEndpointsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSharedEndpointsResult_NextToken})
+var sPCsy = s(&iPCsy, nil, &t1, kO, &ePCsy)
+var soTLZ = s(&ioTLZ, nil, &t2, kO, &eoTLZ)
+var sJVoT = s(&iJVoT, nil, &t3, kO, &eJVoT)
+var slyif = s(&ilyif, nil, &t4, kO, &elyif)
+var s6qyi = s(&i6qyi, nil, &t5, kO, &e6qyi)
+var sSGOA = s(&iSGOA, nil, nil, kV, &eSGOA)
+var srhKV = s(&irhKV, &mrhKV, &t6, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sZ5EN = s(&iZ5EN, nil, nil, kl, &eZ5EN)
+var sYIOP = s(&iYIOP, nil, nil, ks, &eYIOP)
+var srXRE = s(&irXRE, &mrXRE, &t7, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var skn8Z = s(&ikn8Z, nil, nil, kt, &ekn8Z)
+var sI4fM = s(&iI4fM, nil, nil, ks, &eI4fM)
+var si5Yq = s(&ii5Yq, &mi5Yq, nil, kT, &ei5Yq)
+var sAp0b = f("EndpointArn", &izeE9, nil, nil, ks, &eAp0b)
+var spsvG = f("OutpostsId", &iFVDI, nil, nil, ks, &epsvG)
+var sIZlE = f("CidrBlock", &iYIOP, nil, nil, ks, &eIZlE)
+var sDXXt = f("Status", &iReaJ, &mReaJ, nil, ke, &eDXXt)
+var sHk34 = f("CreationTime", &ikn8Z, nil, nil, kt, &eHk34)
+var s6oB0 = f("NetworkInterfaces", &i2vsS, &m2vsS, nil, kL, &e6oB0)
+var sszrZ = f("VpcId", &ibhaQ, nil, nil, ks, &eszrZ)
+var sbDeK = f("SubnetId", &ipeDF, nil, nil, ks, &ebDeK)
+var sIfRm = f("SecurityGroupId", &iGTa8, nil, nil, ks, &eIfRm)
+var sPc2q = f("AccessType", &iqRH0, &mqRH0, nil, ke, &ePc2q)
+var sJmQi = f("CustomerOwnedIpv4Pool", &iI4fM, nil, nil, ks, &eJmQi)
+var sUTNZ = f("FailedReason", &iZbgv, &mZbgv, nil, kT, &eUTNZ)
+var sqRH0 = s(&iqRH0, &mqRH0, nil, ke, &eqRH0)
+var sFLWE = f("PRIVATE", &pUnit, nil, nil, kT, &eFLWE)
+var sslVa = f("CUSTOMER_OWNED_IP", &pUnit, nil, nil, kT, &eslVa)
+var szeE9 = s(&izeE9, nil, nil, ks, &ezeE9)
+var sGn3Q = s(&iGn3Q, nil, nil, ks, &eGn3Q)
+var suyV9 = s(&iuyV9, &muyV9, nil, kL, &euyV9)
+var smFjM = f("member", &ii5Yq, &mi5Yq, nil, kT, &emFjM)
+var sReaJ = s(&iReaJ, &mReaJ, nil, ke, &eReaJ)
+var sshn7 = f("PENDING", &pUnit, nil, nil, kT, &eshn7)
+var sL6Kh = f("AVAILABLE", &pUnit, nil, nil, kT, &eL6Kh)
+var sGrY2 = f("DELETING", &pUnit, nil, nil, kT, &eGrY2)
+var sPtwV = f("CREATE_FAILED", &pUnit, nil, nil, kT, &ePtwV)
+var sRn98 = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eRn98)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sZbgv = s(&iZbgv, &mZbgv, nil, kT, &eZbgv)
+var sslrH = f("ErrorCode", &iw8IN, nil, nil, ks, &eslrH)
+var sZSQq = f("Message", &iJJJN, nil, nil, ks, &eZSQq)
+var sw1MU = s(&iw1MU, &mw1MU, &t8, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var si8co = s(&ii8co, &mi8co, nil, kT, &ei8co)
+var snNTL = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &enNTL)
+var sgh5O = s(&igh5O, nil, nil, ks, &egh5O)
+var s2vsS = s(&i2vsS, &m2vsS, nil, kL, &e2vsS)
+var swRmO = f("member", &ii8co, &mi8co, nil, kT, &ewRmO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s3u73 = s(&i3u73, &m3u73, nil, kT, &e3u73)
+var s5eyK = f("OutpostArn", &ioUxu, nil, nil, ks, &e5eyK)
+var ssIzJ = f("S3OutpostArn", &id9jR, nil, nil, ks, &esIzJ)
+var s7iM1 = f("OutpostId", &iFVDI, nil, nil, ks, &e7iM1)
+var stJZg = f("OwnerId", &i4vtH, nil, nil, ks, &etJZg)
+var sjhIx = f("CapacityInBytes", &iZ5EN, nil, nil, kl, &ejhIx)
+var soUxu = s(&ioUxu, nil, nil, ks, &eoUxu)
+var sFVDI = s(&iFVDI, nil, nil, ks, &eFVDI)
+var sEdi8 = s(&iEdi8, &mEdi8, &t9, kT, &eEdi8)
+var sUYK6 = f("Message", &iuPT3, nil, nil, ks, &eUYK6)
+var s6OES = s(&i6OES, &m6OES, nil, kL, &e6OES)
+var s7tPk = f("member", &i3u73, &m3u73, nil, kT, &e7tPk)
+var svunP = s(&ivunP, &mvunP, &t10, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sd9jR = s(&id9jR, nil, nil, ks, &ed9jR)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOkKV = s(&iOkKV, &mOkKV, &t11, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sHeBK = s(&iHeBK, &mHeBK, nil, kT, &eHeBK)
+var si8as = f("OutpostId", &iFVDI, nil, nil, ks, &ei8as)
+var svA6H = f("SubnetId", &ipeDF, nil, nil, ks, &evA6H)
+var s2kAz = f("SecurityGroupId", &iGTa8, nil, nil, ks, &e2kAz)
+var sqObD = f("AccessType", &iqRH0, &mqRH0, nil, ke, &eqObD)
+var sv7DV = f("CustomerOwnedIpv4Pool", &iI4fM, nil, nil, ks, &ev7DV)
+var sPVLV = s(&iPVLV, &mPVLV, nil, kT, &ePVLV)
+var sLnOh = f("EndpointArn", &izeE9, nil, nil, ks, &eLnOh)
+var sVnmj = s(&iVnmj, &mVnmj, nil, kT, &eVnmj)
+var s5cS3 = f("EndpointId", &iGn3Q, nil, &t12, ks, &e5cS3)
+var siYSe = f("OutpostId", &iFVDI, nil, &t13, ks, &eiYSe)
+var sJWdM = s(&iJWdM, &mJWdM, nil, kT, &eJWdM)
+var shZSf = f("NextToken", &iEW8R, nil, &t14, ks, &ehZSf)
+var s4oA9 = f("MaxResults", &iXYwW, nil, &t15, ki, &e4oA9)
+var s8nCU = s(&i8nCU, &m8nCU, nil, kT, &e8nCU)
+var s7K8s = f("Endpoints", &iuyV9, &muyV9, nil, kL, &e7K8s)
+var ssTyI = f("NextToken", &iEW8R, nil, nil, ks, &esTyI)
+var stTZc = s(&itTZc, &mtTZc, nil, kT, &etTZc)
+var sEVte = f("NextToken", &iEW8R, nil, &t14, ks, &eEVte)
+var s75tQ = f("MaxResults", &iXYwW, nil, &t15, ki, &e75tQ)
+var sA7Kc = s(&iA7Kc, &mA7Kc, nil, kT, &eA7Kc)
+var s7KN4 = f("Outposts", &i6OES, &m6OES, nil, kL, &e7KN4)
+var sG5vU = f("NextToken", &iEW8R, nil, nil, ks, &eG5vU)
+var sxifv = s(&ixifv, &mxifv, nil, kT, &exifv)
+var sPyoV = f("NextToken", &iEW8R, nil, &t14, ks, &ePyoV)
+var syso9 = f("MaxResults", &iXYwW, nil, &t15, ki, &eyso9)
+var sIQRy = f("OutpostId", &iFVDI, nil, &t13, ks, &eIQRy)
+var sykC7 = s(&iykC7, &mykC7, nil, kT, &eykC7)
+var sNKuA = f("Endpoints", &iuyV9, &muyV9, nil, kL, &eNKuA)
+var sYDAV = f("NextToken", &iEW8R, nil, nil, ks, &eYDAV)
 
-var CreateEndpoint = &sCreateEndpoint
+var CreateEndpoint = &sPCsy
 
-var DeleteEndpoint = &sDeleteEndpoint
+var DeleteEndpoint = &soTLZ
 
-var ListEndpoints = &sListEndpoints
+var ListEndpoints = &sJVoT
 
-var ListOutpostsWithS3 = &sListOutpostsWithS3
+var ListOutpostsWithS3 = &slyif
 
-var ListSharedEndpoints = &sListSharedEndpoints
+var ListSharedEndpoints = &s6qyi
 
-var _S3Outposts = &s_S3Outposts
+var _S3Outposts = &sSGOA
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var _AwsAccountId = &s_AwsAccountId
+var _AwsAccountId = &s4vtH
 
-var _CapacityInBytes = &s_CapacityInBytes
+var _CapacityInBytes = &sZ5EN
 
-var _CidrBlock = &s_CidrBlock
+var _CidrBlock = &sYIOP
 
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
 
-var _CreationTime = &s_CreationTime
+var _CreationTime = &skn8Z
 
-var _CustomerOwnedIpv4Pool = &s_CustomerOwnedIpv4Pool
+var _CustomerOwnedIpv4Pool = &sI4fM
 
-var Endpoint = &sEndpoint
-var Endpoint_EndpointArn = &sEndpoint_EndpointArn
-var Endpoint_OutpostsId = &sEndpoint_OutpostsId
-var Endpoint_CidrBlock = &sEndpoint_CidrBlock
-var Endpoint_Status = &sEndpoint_Status
-var Endpoint_CreationTime = &sEndpoint_CreationTime
-var Endpoint_NetworkInterfaces = &sEndpoint_NetworkInterfaces
-var Endpoint_VpcId = &sEndpoint_VpcId
-var Endpoint_SubnetId = &sEndpoint_SubnetId
-var Endpoint_SecurityGroupId = &sEndpoint_SecurityGroupId
-var Endpoint_AccessType = &sEndpoint_AccessType
-var Endpoint_CustomerOwnedIpv4Pool = &sEndpoint_CustomerOwnedIpv4Pool
-var Endpoint_FailedReason = &sEndpoint_FailedReason
+var Endpoint = &si5Yq
+var Endpoint_EndpointArn = &sAp0b
+var Endpoint_OutpostsId = &spsvG
+var Endpoint_CidrBlock = &sIZlE
+var Endpoint_Status = &sDXXt
+var Endpoint_CreationTime = &sHk34
+var Endpoint_NetworkInterfaces = &s6oB0
+var Endpoint_VpcId = &sszrZ
+var Endpoint_SubnetId = &sbDeK
+var Endpoint_SecurityGroupId = &sIfRm
+var Endpoint_AccessType = &sPc2q
+var Endpoint_CustomerOwnedIpv4Pool = &sJmQi
+var Endpoint_FailedReason = &sUTNZ
 
-var EndpointAccessType = &sEndpointAccessType
-var EndpointAccessType_PRIVATE = &sEndpointAccessType_PRIVATE
-var EndpointAccessType_CUSTOMER_OWNED_IP = &sEndpointAccessType_CUSTOMER_OWNED_IP
+var EndpointAccessType = &sqRH0
+var EndpointAccessType_PRIVATE = &sFLWE
+var EndpointAccessType_CUSTOMER_OWNED_IP = &sslVa
 
-var _EndpointArn = &s_EndpointArn
+var _EndpointArn = &szeE9
 
-var _EndpointId = &s_EndpointId
+var _EndpointId = &sGn3Q
 
-var _Endpoints = &s_Endpoints
-var _Endpoints_member = &s_Endpoints_member
+var _Endpoints = &suyV9
+var _Endpoints_member = &smFjM
 
-var EndpointStatus = &sEndpointStatus
-var EndpointStatus_PENDING = &sEndpointStatus_PENDING
-var EndpointStatus_AVAILABLE = &sEndpointStatus_AVAILABLE
-var EndpointStatus_DELETING = &sEndpointStatus_DELETING
-var EndpointStatus_CREATE_FAILED = &sEndpointStatus_CREATE_FAILED
-var EndpointStatus_DELETE_FAILED = &sEndpointStatus_DELETE_FAILED
+var EndpointStatus = &sReaJ
+var EndpointStatus_PENDING = &sshn7
+var EndpointStatus_AVAILABLE = &sL6Kh
+var EndpointStatus_DELETING = &sGrY2
+var EndpointStatus_CREATE_FAILED = &sPtwV
+var EndpointStatus_DELETE_FAILED = &sRn98
 
-var _ErrorCode = &s_ErrorCode
+var _ErrorCode = &sw8IN
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var FailedReason = &sFailedReason
-var FailedReason_ErrorCode = &sFailedReason_ErrorCode
-var FailedReason_Message = &sFailedReason_Message
+var FailedReason = &sZbgv
+var FailedReason_ErrorCode = &sslrH
+var FailedReason_Message = &sZSQq
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _Message = &s_Message
+var _Message = &sJJJN
 
-var NetworkInterface = &sNetworkInterface
-var NetworkInterface_NetworkInterfaceId = &sNetworkInterface_NetworkInterfaceId
+var NetworkInterface = &si8co
+var NetworkInterface_NetworkInterfaceId = &snNTL
 
-var _NetworkInterfaceId = &s_NetworkInterfaceId
+var _NetworkInterfaceId = &sgh5O
 
-var _NetworkInterfaces = &s_NetworkInterfaces
-var _NetworkInterfaces_member = &s_NetworkInterfaces_member
+var _NetworkInterfaces = &s2vsS
+var _NetworkInterfaces_member = &swRmO
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var Outpost = &sOutpost
-var Outpost_OutpostArn = &sOutpost_OutpostArn
-var Outpost_S3OutpostArn = &sOutpost_S3OutpostArn
-var Outpost_OutpostId = &sOutpost_OutpostId
-var Outpost_OwnerId = &sOutpost_OwnerId
-var Outpost_CapacityInBytes = &sOutpost_CapacityInBytes
+var Outpost = &s3u73
+var Outpost_OutpostArn = &s5eyK
+var Outpost_S3OutpostArn = &ssIzJ
+var Outpost_OutpostId = &s7iM1
+var Outpost_OwnerId = &stJZg
+var Outpost_CapacityInBytes = &sjhIx
 
-var _OutpostArn = &s_OutpostArn
+var _OutpostArn = &soUxu
 
-var _OutpostId = &s_OutpostId
+var _OutpostId = &sFVDI
 
-var OutpostOfflineException = &sOutpostOfflineException
-var OutpostOfflineException_Message = &sOutpostOfflineException_Message
+var OutpostOfflineException = &sEdi8
+var OutpostOfflineException_Message = &sUYK6
 
-var _Outposts = &s_Outposts
-var _Outposts_member = &s_Outposts_member
+var _Outposts = &s6OES
+var _Outposts_member = &s7tPk
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var _S3OutpostArn = &s_S3OutpostArn
+var _S3OutpostArn = &sd9jR
 
-var _SecurityGroupId = &s_SecurityGroupId
+var _SecurityGroupId = &sGTa8
 
-var _SubnetId = &s_SubnetId
+var _SubnetId = &speDF
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
 
-var _VpcId = &s_VpcId
+var _VpcId = &sbhaQ
 
-var CreateEndpointRequest = &sCreateEndpointRequest
-var CreateEndpointRequest_OutpostId = &sCreateEndpointRequest_OutpostId
-var CreateEndpointRequest_SubnetId = &sCreateEndpointRequest_SubnetId
-var CreateEndpointRequest_SecurityGroupId = &sCreateEndpointRequest_SecurityGroupId
-var CreateEndpointRequest_AccessType = &sCreateEndpointRequest_AccessType
-var CreateEndpointRequest_CustomerOwnedIpv4Pool = &sCreateEndpointRequest_CustomerOwnedIpv4Pool
+var CreateEndpointRequest = &sHeBK
+var CreateEndpointRequest_OutpostId = &si8as
+var CreateEndpointRequest_SubnetId = &svA6H
+var CreateEndpointRequest_SecurityGroupId = &s2kAz
+var CreateEndpointRequest_AccessType = &sqObD
+var CreateEndpointRequest_CustomerOwnedIpv4Pool = &sv7DV
 
-var CreateEndpointResult = &sCreateEndpointResult
-var CreateEndpointResult_EndpointArn = &sCreateEndpointResult_EndpointArn
+var CreateEndpointResult = &sPVLV
+var CreateEndpointResult_EndpointArn = &sLnOh
 
-var DeleteEndpointRequest = &sDeleteEndpointRequest
-var DeleteEndpointRequest_EndpointId = &sDeleteEndpointRequest_EndpointId
-var DeleteEndpointRequest_OutpostId = &sDeleteEndpointRequest_OutpostId
+var DeleteEndpointRequest = &sVnmj
+var DeleteEndpointRequest_EndpointId = &s5cS3
+var DeleteEndpointRequest_OutpostId = &siYSe
 
-var ListEndpointsRequest = &sListEndpointsRequest
-var ListEndpointsRequest_NextToken = &sListEndpointsRequest_NextToken
-var ListEndpointsRequest_MaxResults = &sListEndpointsRequest_MaxResults
+var ListEndpointsRequest = &sJWdM
+var ListEndpointsRequest_NextToken = &shZSf
+var ListEndpointsRequest_MaxResults = &s4oA9
 
-var ListEndpointsResult = &sListEndpointsResult
-var ListEndpointsResult_Endpoints = &sListEndpointsResult_Endpoints
-var ListEndpointsResult_NextToken = &sListEndpointsResult_NextToken
+var ListEndpointsResult = &s8nCU
+var ListEndpointsResult_Endpoints = &s7K8s
+var ListEndpointsResult_NextToken = &ssTyI
 
-var ListOutpostsWithS3Request = &sListOutpostsWithS3Request
-var ListOutpostsWithS3Request_NextToken = &sListOutpostsWithS3Request_NextToken
-var ListOutpostsWithS3Request_MaxResults = &sListOutpostsWithS3Request_MaxResults
+var ListOutpostsWithS3Request = &stTZc
+var ListOutpostsWithS3Request_NextToken = &sEVte
+var ListOutpostsWithS3Request_MaxResults = &s75tQ
 
-var ListOutpostsWithS3Result = &sListOutpostsWithS3Result
-var ListOutpostsWithS3Result_Outposts = &sListOutpostsWithS3Result_Outposts
-var ListOutpostsWithS3Result_NextToken = &sListOutpostsWithS3Result_NextToken
+var ListOutpostsWithS3Result = &sA7Kc
+var ListOutpostsWithS3Result_Outposts = &s7KN4
+var ListOutpostsWithS3Result_NextToken = &sG5vU
 
-var ListSharedEndpointsRequest = &sListSharedEndpointsRequest
-var ListSharedEndpointsRequest_NextToken = &sListSharedEndpointsRequest_NextToken
-var ListSharedEndpointsRequest_MaxResults = &sListSharedEndpointsRequest_MaxResults
-var ListSharedEndpointsRequest_OutpostId = &sListSharedEndpointsRequest_OutpostId
+var ListSharedEndpointsRequest = &sxifv
+var ListSharedEndpointsRequest_NextToken = &sPyoV
+var ListSharedEndpointsRequest_MaxResults = &syso9
+var ListSharedEndpointsRequest_OutpostId = &sIQRy
 
-var ListSharedEndpointsResult = &sListSharedEndpointsResult
-var ListSharedEndpointsResult_Endpoints = &sListSharedEndpointsResult_Endpoints
-var ListSharedEndpointsResult_NextToken = &sListSharedEndpointsResult_NextToken
+var ListSharedEndpointsResult = &sykC7
+var ListSharedEndpointsResult_Endpoints = &sNKuA
+var ListSharedEndpointsResult_NextToken = &sYDAV
 
-var S3Outposts = &smithy.ServiceSchema{Schema: &s_S3Outposts, Version: "2017-07-25"}
+var S3Outposts = &smithy.ServiceSchema{Schema: &sSGOA, Version: "2017-07-25"}

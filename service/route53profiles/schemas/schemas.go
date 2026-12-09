@@ -7,968 +7,867 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateProfile                                                     smithy.SchemaExtensions
-	eAssociateResourceToProfile                                           smithy.SchemaExtensions
-	eCreateProfile                                                        smithy.SchemaExtensions
-	eDeleteProfile                                                        smithy.SchemaExtensions
-	eDisassociateProfile                                                  smithy.SchemaExtensions
-	eDisassociateResourceFromProfile                                      smithy.SchemaExtensions
-	eGetProfile                                                           smithy.SchemaExtensions
-	eGetProfileAssociation                                                smithy.SchemaExtensions
-	eGetProfileResourceAssociation                                        smithy.SchemaExtensions
-	eListProfileAssociations                                              smithy.SchemaExtensions
-	eListProfileResourceAssociations                                      smithy.SchemaExtensions
-	eListProfiles                                                         smithy.SchemaExtensions
-	eListTagsForResource                                                  smithy.SchemaExtensions
-	eTagResource                                                          smithy.SchemaExtensions
-	eUntagResource                                                        smithy.SchemaExtensions
-	eUpdateProfileAssociation                                             smithy.SchemaExtensions
-	eUpdateProfileResourceAssociation                                     smithy.SchemaExtensions
-	e_Route53Profiles                                                     smithy.SchemaExtensions
-	eAccessDeniedException                                                smithy.SchemaExtensions
-	eAccessDeniedException_Message                                        smithy.SchemaExtensions
-	e_AccountId                                                           smithy.SchemaExtensions
-	e_Arn                                                                 smithy.SchemaExtensions
-	eConflictException                                                    smithy.SchemaExtensions
-	eConflictException_Message                                            smithy.SchemaExtensions
-	e_CreatorRequestId                                                    smithy.SchemaExtensions
-	e_ExceptionMessage                                                    smithy.SchemaExtensions
-	eInternalServiceErrorException                                        smithy.SchemaExtensions
-	eInternalServiceErrorException_Message                                smithy.SchemaExtensions
-	eInvalidNextTokenException                                            smithy.SchemaExtensions
-	eInvalidNextTokenException_Message                                    smithy.SchemaExtensions
-	eInvalidParameterException                                            smithy.SchemaExtensions
-	eInvalidParameterException_Message                                    smithy.SchemaExtensions
-	eInvalidParameterException_FieldName                                  smithy.SchemaExtensions
-	eLimitExceededException                                               smithy.SchemaExtensions
-	eLimitExceededException_Message                                       smithy.SchemaExtensions
-	eLimitExceededException_ResourceType                                  smithy.SchemaExtensions
-	e_MaxResults                                                          smithy.SchemaExtensions
-	e_Name                                                                smithy.SchemaExtensions
-	e_NextToken                                                           smithy.SchemaExtensions
-	e_Priority                                                            smithy.SchemaExtensions
-	eProfile                                                              smithy.SchemaExtensions
-	eProfile_Id                                                           smithy.SchemaExtensions
-	eProfile_Arn                                                          smithy.SchemaExtensions
-	eProfile_Name                                                         smithy.SchemaExtensions
-	eProfile_OwnerId                                                      smithy.SchemaExtensions
-	eProfile_Status                                                       smithy.SchemaExtensions
-	eProfile_StatusMessage                                                smithy.SchemaExtensions
-	eProfile_ShareStatus                                                  smithy.SchemaExtensions
-	eProfile_CreationTime                                                 smithy.SchemaExtensions
-	eProfile_ModificationTime                                             smithy.SchemaExtensions
-	eProfile_ClientToken                                                  smithy.SchemaExtensions
-	eProfileAssociation                                                   smithy.SchemaExtensions
-	eProfileAssociation_Id                                                smithy.SchemaExtensions
-	eProfileAssociation_Name                                              smithy.SchemaExtensions
-	eProfileAssociation_OwnerId                                           smithy.SchemaExtensions
-	eProfileAssociation_ProfileId                                         smithy.SchemaExtensions
-	eProfileAssociation_ResourceId                                        smithy.SchemaExtensions
-	eProfileAssociation_Status                                            smithy.SchemaExtensions
-	eProfileAssociation_StatusMessage                                     smithy.SchemaExtensions
-	eProfileAssociation_CreationTime                                      smithy.SchemaExtensions
-	eProfileAssociation_ModificationTime                                  smithy.SchemaExtensions
-	eProfileAssociation_Priority                                          smithy.SchemaExtensions
-	e_ProfileAssociations                                                 smithy.SchemaExtensions
-	e_ProfileAssociations_member                                          smithy.SchemaExtensions
-	eProfileResourceAssociation                                           smithy.SchemaExtensions
-	eProfileResourceAssociation_Id                                        smithy.SchemaExtensions
-	eProfileResourceAssociation_Name                                      smithy.SchemaExtensions
-	eProfileResourceAssociation_OwnerId                                   smithy.SchemaExtensions
-	eProfileResourceAssociation_ProfileId                                 smithy.SchemaExtensions
-	eProfileResourceAssociation_ResourceArn                               smithy.SchemaExtensions
-	eProfileResourceAssociation_ResourceType                              smithy.SchemaExtensions
-	eProfileResourceAssociation_ResourceProperties                        smithy.SchemaExtensions
-	eProfileResourceAssociation_Status                                    smithy.SchemaExtensions
-	eProfileResourceAssociation_StatusMessage                             smithy.SchemaExtensions
-	eProfileResourceAssociation_CreationTime                              smithy.SchemaExtensions
-	eProfileResourceAssociation_ModificationTime                          smithy.SchemaExtensions
-	e_ProfileResourceAssociations                                         smithy.SchemaExtensions
-	e_ProfileResourceAssociations_member                                  smithy.SchemaExtensions
-	eProfileStatus                                                        smithy.SchemaExtensions
-	eProfileStatus_COMPLETE                                               smithy.SchemaExtensions
-	eProfileStatus_DELETING                                               smithy.SchemaExtensions
-	eProfileStatus_UPDATING                                               smithy.SchemaExtensions
-	eProfileStatus_CREATING                                               smithy.SchemaExtensions
-	eProfileStatus_DELETED                                                smithy.SchemaExtensions
-	eProfileStatus_FAILED                                                 smithy.SchemaExtensions
-	eProfileSummary                                                       smithy.SchemaExtensions
-	eProfileSummary_Id                                                    smithy.SchemaExtensions
-	eProfileSummary_Arn                                                   smithy.SchemaExtensions
-	eProfileSummary_Name                                                  smithy.SchemaExtensions
-	eProfileSummary_ShareStatus                                           smithy.SchemaExtensions
-	e_ProfileSummaryList                                                  smithy.SchemaExtensions
-	e_ProfileSummaryList_member                                           smithy.SchemaExtensions
-	eResourceExistsException                                              smithy.SchemaExtensions
-	eResourceExistsException_Message                                      smithy.SchemaExtensions
-	eResourceExistsException_ResourceType                                 smithy.SchemaExtensions
-	e_ResourceId                                                          smithy.SchemaExtensions
-	eResourceNotFoundException                                            smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                    smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                               smithy.SchemaExtensions
-	e_ResourceProperties                                                  smithy.SchemaExtensions
-	e_Rfc3339Timestamp                                                    smithy.SchemaExtensions
-	eShareStatus                                                          smithy.SchemaExtensions
-	eShareStatus_NOT_SHARED                                               smithy.SchemaExtensions
-	eShareStatus_SHARED_WITH_ME                                           smithy.SchemaExtensions
-	eShareStatus_SHARED_BY_ME                                             smithy.SchemaExtensions
-	e_String                                                              smithy.SchemaExtensions
-	eTag                                                                  smithy.SchemaExtensions
-	eTag_Key                                                              smithy.SchemaExtensions
-	eTag_Value                                                            smithy.SchemaExtensions
-	e_TagKey                                                              smithy.SchemaExtensions
-	e_TagKeyList                                                          smithy.SchemaExtensions
-	e_TagKeyList_member                                                   smithy.SchemaExtensions
-	e_TagList                                                             smithy.SchemaExtensions
-	e_TagList_member                                                      smithy.SchemaExtensions
-	e_TagMap                                                              smithy.SchemaExtensions
-	e_TagMap_key                                                          smithy.SchemaExtensions
-	e_TagMap_value                                                        smithy.SchemaExtensions
-	e_TagValue                                                            smithy.SchemaExtensions
-	eThrottlingException                                                  smithy.SchemaExtensions
-	eThrottlingException_Message                                          smithy.SchemaExtensions
-	eValidationException                                                  smithy.SchemaExtensions
-	eValidationException_Message                                          smithy.SchemaExtensions
-	eAssociateProfileRequest                                              smithy.SchemaExtensions
-	eAssociateProfileRequest_ProfileId                                    smithy.SchemaExtensions
-	eAssociateProfileRequest_ResourceId                                   smithy.SchemaExtensions
-	eAssociateProfileRequest_Name                                         smithy.SchemaExtensions
-	eAssociateProfileRequest_Tags                                         smithy.SchemaExtensions
-	eAssociateProfileRequest_Priority                                     smithy.SchemaExtensions
-	eAssociateProfileResponse                                             smithy.SchemaExtensions
-	eAssociateProfileResponse_ProfileAssociation                          smithy.SchemaExtensions
-	eAssociateResourceToProfileRequest                                    smithy.SchemaExtensions
-	eAssociateResourceToProfileRequest_ProfileId                          smithy.SchemaExtensions
-	eAssociateResourceToProfileRequest_ResourceArn                        smithy.SchemaExtensions
-	eAssociateResourceToProfileRequest_Name                               smithy.SchemaExtensions
-	eAssociateResourceToProfileRequest_ResourceProperties                 smithy.SchemaExtensions
-	eAssociateResourceToProfileResponse                                   smithy.SchemaExtensions
-	eAssociateResourceToProfileResponse_ProfileResourceAssociation        smithy.SchemaExtensions
-	eCreateProfileRequest                                                 smithy.SchemaExtensions
-	eCreateProfileRequest_Name                                            smithy.SchemaExtensions
-	eCreateProfileRequest_ClientToken                                     smithy.SchemaExtensions
-	eCreateProfileRequest_Tags                                            smithy.SchemaExtensions
-	eCreateProfileResponse                                                smithy.SchemaExtensions
-	eCreateProfileResponse_Profile                                        smithy.SchemaExtensions
-	eDeleteProfileRequest                                                 smithy.SchemaExtensions
-	eDeleteProfileRequest_ProfileId                                       smithy.SchemaExtensions
-	eDeleteProfileResponse                                                smithy.SchemaExtensions
-	eDeleteProfileResponse_Profile                                        smithy.SchemaExtensions
-	eDisassociateProfileRequest                                           smithy.SchemaExtensions
-	eDisassociateProfileRequest_ProfileId                                 smithy.SchemaExtensions
-	eDisassociateProfileRequest_ResourceId                                smithy.SchemaExtensions
-	eDisassociateProfileResponse                                          smithy.SchemaExtensions
-	eDisassociateProfileResponse_ProfileAssociation                       smithy.SchemaExtensions
-	eDisassociateResourceFromProfileRequest                               smithy.SchemaExtensions
-	eDisassociateResourceFromProfileRequest_ProfileId                     smithy.SchemaExtensions
-	eDisassociateResourceFromProfileRequest_ResourceArn                   smithy.SchemaExtensions
-	eDisassociateResourceFromProfileResponse                              smithy.SchemaExtensions
-	eDisassociateResourceFromProfileResponse_ProfileResourceAssociation   smithy.SchemaExtensions
-	eGetProfileAssociationRequest                                         smithy.SchemaExtensions
-	eGetProfileAssociationRequest_ProfileAssociationId                    smithy.SchemaExtensions
-	eGetProfileAssociationResponse                                        smithy.SchemaExtensions
-	eGetProfileAssociationResponse_ProfileAssociation                     smithy.SchemaExtensions
-	eGetProfileRequest                                                    smithy.SchemaExtensions
-	eGetProfileRequest_ProfileId                                          smithy.SchemaExtensions
-	eGetProfileResponse                                                   smithy.SchemaExtensions
-	eGetProfileResponse_Profile                                           smithy.SchemaExtensions
-	eGetProfileResourceAssociationRequest                                 smithy.SchemaExtensions
-	eGetProfileResourceAssociationRequest_ProfileResourceAssociationId    smithy.SchemaExtensions
-	eGetProfileResourceAssociationResponse                                smithy.SchemaExtensions
-	eGetProfileResourceAssociationResponse_ProfileResourceAssociation     smithy.SchemaExtensions
-	eListProfileAssociationsRequest                                       smithy.SchemaExtensions
-	eListProfileAssociationsRequest_ResourceId                            smithy.SchemaExtensions
-	eListProfileAssociationsRequest_ProfileId                             smithy.SchemaExtensions
-	eListProfileAssociationsRequest_MaxResults                            smithy.SchemaExtensions
-	eListProfileAssociationsRequest_NextToken                             smithy.SchemaExtensions
-	eListProfileAssociationsResponse                                      smithy.SchemaExtensions
-	eListProfileAssociationsResponse_ProfileAssociations                  smithy.SchemaExtensions
-	eListProfileAssociationsResponse_NextToken                            smithy.SchemaExtensions
-	eListProfileResourceAssociationsRequest                               smithy.SchemaExtensions
-	eListProfileResourceAssociationsRequest_ProfileId                     smithy.SchemaExtensions
-	eListProfileResourceAssociationsRequest_ResourceType                  smithy.SchemaExtensions
-	eListProfileResourceAssociationsRequest_ResourceArn                   smithy.SchemaExtensions
-	eListProfileResourceAssociationsRequest_MaxResults                    smithy.SchemaExtensions
-	eListProfileResourceAssociationsRequest_NextToken                     smithy.SchemaExtensions
-	eListProfileResourceAssociationsResponse                              smithy.SchemaExtensions
-	eListProfileResourceAssociationsResponse_ProfileResourceAssociations  smithy.SchemaExtensions
-	eListProfileResourceAssociationsResponse_NextToken                    smithy.SchemaExtensions
-	eListProfilesRequest                                                  smithy.SchemaExtensions
-	eListProfilesRequest_MaxResults                                       smithy.SchemaExtensions
-	eListProfilesRequest_NextToken                                        smithy.SchemaExtensions
-	eListProfilesResponse                                                 smithy.SchemaExtensions
-	eListProfilesResponse_ProfileSummaries                                smithy.SchemaExtensions
-	eListProfilesResponse_NextToken                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eListTagsForResourceResponse                                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                     smithy.SchemaExtensions
-	eTagResourceRequest                                                   smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                       smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                              smithy.SchemaExtensions
-	eTagResourceResponse                                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                                 smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                     smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                         smithy.SchemaExtensions
-	eUntagResourceResponse                                                smithy.SchemaExtensions
-	eUpdateProfileAssociationRequest                                      smithy.SchemaExtensions
-	eUpdateProfileAssociationRequest_ProfileAssociationId                 smithy.SchemaExtensions
-	eUpdateProfileAssociationRequest_Name                                 smithy.SchemaExtensions
-	eUpdateProfileAssociationRequest_Priority                             smithy.SchemaExtensions
-	eUpdateProfileAssociationResponse                                     smithy.SchemaExtensions
-	eUpdateProfileAssociationResponse_ProfileAssociation                  smithy.SchemaExtensions
-	eUpdateProfileResourceAssociationRequest                              smithy.SchemaExtensions
-	eUpdateProfileResourceAssociationRequest_ProfileResourceAssociationId smithy.SchemaExtensions
-	eUpdateProfileResourceAssociationRequest_Name                         smithy.SchemaExtensions
-	eUpdateProfileResourceAssociationRequest_ResourceProperties           smithy.SchemaExtensions
-	eUpdateProfileResourceAssociationResponse                             smithy.SchemaExtensions
-	eUpdateProfileResourceAssociationResponse_ProfileResourceAssociation  smithy.SchemaExtensions
+const ns = "com.amazonaws.route53profiles"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateProfile                         = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AssociateProfile"}
-	iAssociateResourceToProfile               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AssociateResourceToProfile"}
-	iCreateProfile                            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "CreateProfile"}
-	iDeleteProfile                            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DeleteProfile"}
-	iDisassociateProfile                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DisassociateProfile"}
-	iDisassociateResourceFromProfile          = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DisassociateResourceFromProfile"}
-	iGetProfile                               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfile"}
-	iGetProfileAssociation                    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileAssociation"}
-	iGetProfileResourceAssociation            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileResourceAssociation"}
-	iListProfileAssociations                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfileAssociations"}
-	iListProfileResourceAssociations          = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfileResourceAssociations"}
-	iListProfiles                             = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfiles"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListTagsForResource"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UntagResource"}
-	iUpdateProfileAssociation                 = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UpdateProfileAssociation"}
-	iUpdateProfileResourceAssociation         = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UpdateProfileResourceAssociation"}
-	i_Route53Profiles                         = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Route53Profiles"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AccessDeniedException"}
-	i_AccountId                               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AccountId"}
-	i_Arn                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Arn"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ConflictException"}
-	i_CreatorRequestId                        = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "CreatorRequestId"}
-	i_ExceptionMessage                        = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ExceptionMessage"}
-	iInternalServiceErrorException            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "InternalServiceErrorException"}
-	iInvalidNextTokenException                = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "InvalidNextTokenException"}
-	iInvalidParameterException                = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "InvalidParameterException"}
-	iLimitExceededException                   = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "LimitExceededException"}
-	i_MaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "MaxResults"}
-	i_Name                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Name"}
-	i_NextToken                               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "NextToken"}
-	i_Priority                                = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Priority"}
-	iProfile                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Profile"}
-	iProfileAssociation                       = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileAssociation"}
-	i_ProfileAssociations                     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileAssociations"}
-	iProfileResourceAssociation               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileResourceAssociation"}
-	i_ProfileResourceAssociations             = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileResourceAssociations"}
-	iProfileStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileStatus"}
-	iProfileSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileSummary"}
-	i_ProfileSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ProfileSummaryList"}
-	iResourceExistsException                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ResourceExistsException"}
-	i_ResourceId                              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ResourceId"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ResourceNotFoundException"}
-	i_ResourceProperties                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ResourceProperties"}
-	i_Rfc3339Timestamp                        = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Rfc3339Timestamp"}
-	iShareStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ShareStatus"}
-	i_String                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "String"}
-	iTag                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "Tag"}
-	i_TagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagKey"}
-	i_TagKeyList                              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagKeyList"}
-	i_TagList                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagList"}
-	i_TagMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagMap"}
-	i_TagValue                                = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagValue"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ThrottlingException"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ValidationException"}
-	iAssociateProfileRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AssociateProfileRequest"}
-	iAssociateProfileResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AssociateProfileResponse"}
-	iAssociateResourceToProfileRequest        = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AssociateResourceToProfileRequest"}
-	iAssociateResourceToProfileResponse       = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "AssociateResourceToProfileResponse"}
-	iCreateProfileRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "CreateProfileRequest"}
-	iCreateProfileResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "CreateProfileResponse"}
-	iDeleteProfileRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DeleteProfileRequest"}
-	iDeleteProfileResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DeleteProfileResponse"}
-	iDisassociateProfileRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DisassociateProfileRequest"}
-	iDisassociateProfileResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DisassociateProfileResponse"}
-	iDisassociateResourceFromProfileRequest   = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DisassociateResourceFromProfileRequest"}
-	iDisassociateResourceFromProfileResponse  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "DisassociateResourceFromProfileResponse"}
-	iGetProfileAssociationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileAssociationRequest"}
-	iGetProfileAssociationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileAssociationResponse"}
-	iGetProfileRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileRequest"}
-	iGetProfileResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileResponse"}
-	iGetProfileResourceAssociationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileResourceAssociationRequest"}
-	iGetProfileResourceAssociationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "GetProfileResourceAssociationResponse"}
-	iListProfileAssociationsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfileAssociationsRequest"}
-	iListProfileAssociationsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfileAssociationsResponse"}
-	iListProfileResourceAssociationsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfileResourceAssociationsRequest"}
-	iListProfileResourceAssociationsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfileResourceAssociationsResponse"}
-	iListProfilesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfilesRequest"}
-	iListProfilesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListProfilesResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UntagResourceResponse"}
-	iUpdateProfileAssociationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UpdateProfileAssociationRequest"}
-	iUpdateProfileAssociationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UpdateProfileAssociationResponse"}
-	iUpdateProfileResourceAssociationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UpdateProfileResourceAssociationRequest"}
-	iUpdateProfileResourceAssociationResponse = smithy.ShapeName{Namespace: "com.amazonaws.route53profiles", Name: "UpdateProfileResourceAssociationResponse"}
-	pUnit                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eOryO,
+	efjOA,
+	ewyJI,
+	e8Q9I,
+	e1SgW,
+	eRWId,
+	ey7JX,
+	eeL82,
+	e4G3B,
+	ecLZg,
+	eJ5Tx,
+	eTAly,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eIh0E,
+	esYDH,
+	ez01B,
+	erhKV, exSnA,
+	eB6R6,
+	ec9eP,
+	erXRE, eNc7w,
+	e1x0x,
+	e9iqi,
+	eoRfl, etzui,
+	e5b4x, eWWNk,
+	eYGNY, elPnG, eXn4P,
+	eeC8n, eSrIW, eczXH,
+	eXYwW,
+	eLDAO,
+	eEW8R,
+	e4Jsi,
+	eOwWu, e3pI4, eVBOk, eOWOd, e0wne, eFvqz, eh1qR, eX3mG, enwiD, eNls4, e0h46,
+	eNp7O, ePjqs, eD4hb, exk1H, ewsoq, eSthm, e6rsJ, e7ty6, ea2Ur, e5Eev, eMf4W,
+	eP1X0, e1lNN,
+	ejROP, etbKp, eKnp2, eC1Ss, eO6VO, emtSq, eDZmJ, evkzL, eSXTO, ejilQ, eZIKH, eBlLX,
+	ebUqx, ertTo,
+	eXDsp, eGYhK, eWDl7, eTQYg, eQQ3i, e8bE1, ee2XY,
+	elLEG, eAnxE, eQs7z, ee16Y, eeFvl,
+	ep8Qy, eNWWI,
+	enCBK, euSfW, et6GG,
+	eeUog,
+	evunP, eYgrR, ezgDS,
+	ej0i7,
+	eKDnW,
+	eaYu0, eTbgQ, ensvo, eOMv5,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	eXzqi, eGaD0, e8oBG, eRaia, eQcUs, em117,
+	edQeL, efY3o,
+	eKaD3, eOyZO, eqZ3Y, eVtFz, enMsF,
+	eThRH, eYcMY,
+	eNDyq, ege4I, e3SJA, eG5qD,
+	eccHd, ecuau,
+	eADPp, eY3m5,
+	eU1CG, eOS99,
+	e3FZr, eb06d, eW0rF,
+	eGuV1, ebwBc,
+	e61gn, eAEpA, eJLP2,
+	eMOFV, eypHH,
+	eT3Nx, eq6yR,
+	ecDtr, eexiw,
+	e4heX, enCDD,
+	epkye, emXHw,
+	efMWK, eTiOO,
+	eWjiq, e0GHF,
+	e9m33, ew2mU, ekwev, e1Msq, eg3mG,
+	eQOKP, eqPIo, eopv9,
+	eVvrO, eiBl5, eimEh, etynu, ebptp, eYSHL,
+	eXFAq, eacjZ, eH8Wr,
+	eXaun, e5bIL, elMOO,
+	e3YKp, eQEKC, eNukc,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eb2Gc, eN2pk, emuVh, eK0zJ,
+	e68YW, egOqd,
+	eXsOa, eFocV, eP7Kz, eIAXU,
+	ecIRm, eYR8Q smithy.SchemaExtensions
+
+var iOryO = n("AssociateProfile")
+var ifjOA = n("AssociateResourceToProfile")
+var iwyJI = n("CreateProfile")
+var i8Q9I = n("DeleteProfile")
+var i1SgW = n("DisassociateProfile")
+var iRWId = n("DisassociateResourceFromProfile")
+var iy7JX = n("GetProfile")
+var ieL82 = n("GetProfileAssociation")
+var i4G3B = n("GetProfileResourceAssociation")
+var icLZg = n("ListProfileAssociations")
+var iJ5Tx = n("ListProfileResourceAssociations")
+var iTAly = n("ListProfiles")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iIh0E = n("UpdateProfileAssociation")
+var isYDH = n("UpdateProfileResourceAssociation")
+var iz01B = n("Route53Profiles")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ic9eP = n("Arn")
+var irXRE = n("ConflictException")
+var i1x0x = n("CreatorRequestId")
+var i9iqi = n("ExceptionMessage")
+var ioRfl = n("InternalServiceErrorException")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var ieC8n = n("LimitExceededException")
+var iXYwW = n("MaxResults")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var i4Jsi = n("Priority")
+var iOwWu = n("Profile")
+var iNp7O = n("ProfileAssociation")
+var iP1X0 = n("ProfileAssociations")
+var ijROP = n("ProfileResourceAssociation")
+var ibUqx = n("ProfileResourceAssociations")
+var iXDsp = n("ProfileStatus")
+var ilLEG = n("ProfileSummary")
+var ip8Qy = n("ProfileSummaryList")
+var inCBK = n("ResourceExistsException")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var ij0i7 = n("ResourceProperties")
+var iKDnW = n("Rfc3339Timestamp")
+var iaYu0 = n("ShareStatus")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iXzqi = n("AssociateProfileRequest")
+var idQeL = n("AssociateProfileResponse")
+var iKaD3 = n("AssociateResourceToProfileRequest")
+var iThRH = n("AssociateResourceToProfileResponse")
+var iNDyq = n("CreateProfileRequest")
+var iccHd = n("CreateProfileResponse")
+var iADPp = n("DeleteProfileRequest")
+var iU1CG = n("DeleteProfileResponse")
+var i3FZr = n("DisassociateProfileRequest")
+var iGuV1 = n("DisassociateProfileResponse")
+var i61gn = n("DisassociateResourceFromProfileRequest")
+var iMOFV = n("DisassociateResourceFromProfileResponse")
+var iT3Nx = n("GetProfileAssociationRequest")
+var icDtr = n("GetProfileAssociationResponse")
+var i4heX = n("GetProfileRequest")
+var ipkye = n("GetProfileResponse")
+var ifMWK = n("GetProfileResourceAssociationRequest")
+var iWjiq = n("GetProfileResourceAssociationResponse")
+var i9m33 = n("ListProfileAssociationsRequest")
+var iQOKP = n("ListProfileAssociationsResponse")
+var iVvrO = n("ListProfileResourceAssociationsRequest")
+var iXFAq = n("ListProfileResourceAssociationsResponse")
+var iXaun = n("ListProfilesRequest")
+var i3YKp = n("ListProfilesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ib2Gc = n("UpdateProfileAssociationRequest")
+var i68YW = n("UpdateProfileAssociationResponse")
+var iXsOa = n("UpdateProfileResourceAssociationRequest")
+var icIRm = n("UpdateProfileResourceAssociationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/profileassociation",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/profileresourceassociation",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/profile",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profile/{ProfileId}",
-	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profileassociation/Profileid/{ProfileId}/resourceid/{ResourceId}",
+	URI:  "/profile/{ProfileId}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/profileassociation/Profileid/{ProfileId}/resourceid/{ResourceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/profileresourceassociation/profileid/{ProfileId}/resourcearn/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/profile/{ProfileId}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileassociation/{ProfileAssociationId}",
-	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileresourceassociation/{ProfileResourceAssociationId}",
+	URI:  "/profileassociation/{ProfileAssociationId}",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileassociations",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileresourceassociations/profileid/{ProfileId}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/profileassociation/{ProfileAssociationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/profileresourceassociation/{ProfileResourceAssociationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileId"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profileassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profileresourceassociations/profileid/{ProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/profileassociation/{ProfileAssociationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/profileresourceassociation/{ProfileResourceAssociationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileId"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_Message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message, &sInvalidParameterException_FieldName}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message, &sLimitExceededException_ResourceType}}
-var mProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sProfile_Id, &sProfile_Arn, &sProfile_Name, &sProfile_OwnerId, &sProfile_Status, &sProfile_StatusMessage, &sProfile_ShareStatus, &sProfile_CreationTime, &sProfile_ModificationTime, &sProfile_ClientToken}, Hash: &hProfile}
-var mProfileAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileAssociation_Id, &sProfileAssociation_Name, &sProfileAssociation_OwnerId, &sProfileAssociation_ProfileId, &sProfileAssociation_ResourceId, &sProfileAssociation_Status, &sProfileAssociation_StatusMessage, &sProfileAssociation_CreationTime, &sProfileAssociation_ModificationTime, &sProfileAssociation_Priority}, Hash: &hProfileAssociation}
-var m_ProfileAssociations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProfileAssociations_member}}
-var mProfileResourceAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileResourceAssociation_Id, &sProfileResourceAssociation_Name, &sProfileResourceAssociation_OwnerId, &sProfileResourceAssociation_ProfileId, &sProfileResourceAssociation_ResourceArn, &sProfileResourceAssociation_ResourceType, &sProfileResourceAssociation_ResourceProperties, &sProfileResourceAssociation_Status, &sProfileResourceAssociation_StatusMessage, &sProfileResourceAssociation_CreationTime, &sProfileResourceAssociation_ModificationTime}, Hash: &hProfileResourceAssociation}
-var m_ProfileResourceAssociations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProfileResourceAssociations_member}}
-var mProfileStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileStatus_COMPLETE, &sProfileStatus_DELETING, &sProfileStatus_UPDATING, &sProfileStatus_CREATING, &sProfileStatus_DELETED, &sProfileStatus_FAILED}}
-var mProfileSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileSummary_Id, &sProfileSummary_Arn, &sProfileSummary_Name, &sProfileSummary_ShareStatus}}
-var m_ProfileSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProfileSummaryList_member}}
-var mResourceExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceExistsException_Message, &sResourceExistsException_ResourceType}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceType}}
-var mShareStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sShareStatus_NOT_SHARED, &sShareStatus_SHARED_WITH_ME, &sShareStatus_SHARED_BY_ME}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mAssociateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateProfileRequest_ProfileId, &sAssociateProfileRequest_ResourceId, &sAssociateProfileRequest_Name, &sAssociateProfileRequest_Tags, &sAssociateProfileRequest_Priority}}
-var mAssociateProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateProfileResponse_ProfileAssociation}}
-var mAssociateResourceToProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateResourceToProfileRequest_ProfileId, &sAssociateResourceToProfileRequest_ResourceArn, &sAssociateResourceToProfileRequest_Name, &sAssociateResourceToProfileRequest_ResourceProperties}}
-var mAssociateResourceToProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateResourceToProfileResponse_ProfileResourceAssociation}}
-var mCreateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProfileRequest_Name, &sCreateProfileRequest_ClientToken, &sCreateProfileRequest_Tags}}
-var mCreateProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProfileResponse_Profile}}
-var mDeleteProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProfileRequest_ProfileId}}
-var mDeleteProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProfileResponse_Profile}}
-var mDisassociateProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateProfileRequest_ProfileId, &sDisassociateProfileRequest_ResourceId}}
-var mDisassociateProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateProfileResponse_ProfileAssociation}}
-var mDisassociateResourceFromProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateResourceFromProfileRequest_ProfileId, &sDisassociateResourceFromProfileRequest_ResourceArn}}
-var mDisassociateResourceFromProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateResourceFromProfileResponse_ProfileResourceAssociation}}
-var mGetProfileAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileAssociationRequest_ProfileAssociationId}}
-var mGetProfileAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileAssociationResponse_ProfileAssociation}}
-var mGetProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileRequest_ProfileId}}
-var mGetProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileResponse_Profile}}
-var mGetProfileResourceAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileResourceAssociationRequest_ProfileResourceAssociationId}}
-var mGetProfileResourceAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProfileResourceAssociationResponse_ProfileResourceAssociation}}
-var mListProfileAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfileAssociationsRequest_ResourceId, &sListProfileAssociationsRequest_ProfileId, &sListProfileAssociationsRequest_MaxResults, &sListProfileAssociationsRequest_NextToken}}
-var mListProfileAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfileAssociationsResponse_ProfileAssociations, &sListProfileAssociationsResponse_NextToken}}
-var mListProfileResourceAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfileResourceAssociationsRequest_ProfileId, &sListProfileResourceAssociationsRequest_ResourceType, &sListProfileResourceAssociationsRequest_ResourceArn, &sListProfileResourceAssociationsRequest_MaxResults, &sListProfileResourceAssociationsRequest_NextToken}}
-var mListProfileResourceAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfileResourceAssociationsResponse_ProfileResourceAssociations, &sListProfileResourceAssociationsResponse_NextToken}}
-var mListProfilesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilesRequest_MaxResults, &sListProfilesRequest_NextToken}}
-var mListProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilesResponse_ProfileSummaries, &sListProfilesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateProfileAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileAssociationRequest_ProfileAssociationId, &sUpdateProfileAssociationRequest_Name, &sUpdateProfileAssociationRequest_Priority}}
-var mUpdateProfileAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileAssociationResponse_ProfileAssociation}}
-var mUpdateProfileResourceAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileResourceAssociationRequest_ProfileResourceAssociationId, &sUpdateProfileResourceAssociationRequest_Name, &sUpdateProfileResourceAssociationRequest_ResourceProperties}}
-var mUpdateProfileResourceAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileResourceAssociationResponse_ProfileResourceAssociation}}
+var mrhKV = l(&sxSnA)
+var mrXRE = l(&sNc7w)
+var moRfl = l(&stzui)
+var m5b4x = l(&sWWNk)
+var mYGNY = l(&slPnG, &sXn4P)
+var meC8n = l(&sSrIW, &sczXH)
+var mOwWu = lh(&hOwWu, &s3pI4, &sVBOk, &sOWOd, &s0wne, &sFvqz, &sh1qR, &sX3mG, &snwiD, &sNls4, &s0h46)
+var mNp7O = lh(&hNp7O, &sPjqs, &sD4hb, &sxk1H, &swsoq, &sSthm, &s6rsJ, &s7ty6, &sa2Ur, &s5Eev, &sMf4W)
+var mP1X0 = l(&s1lNN)
+var mjROP = lh(&hjROP, &stbKp, &sKnp2, &sC1Ss, &sO6VO, &smtSq, &sDZmJ, &svkzL, &sSXTO, &sjilQ, &sZIKH, &sBlLX)
+var mbUqx = l(&srtTo)
+var mXDsp = l(&sGYhK, &sWDl7, &sTQYg, &sQQ3i, &s8bE1, &se2XY)
+var mlLEG = l(&sAnxE, &sQs7z, &se16Y, &seFvl)
+var mp8Qy = l(&sNWWI)
+var mnCBK = l(&suSfW, &st6GG)
+var mvunP = l(&sYgrR, &szgDS)
+var maYu0 = l(&sTbgQ, &snsvo, &sOMv5)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mXzqi = l(&sGaD0, &s8oBG, &sRaia, &sQcUs, &sm117)
+var mdQeL = l(&sfY3o)
+var mKaD3 = l(&sOyZO, &sqZ3Y, &sVtFz, &snMsF)
+var mThRH = l(&sYcMY)
+var mNDyq = l(&sge4I, &s3SJA, &sG5qD)
+var mccHd = l(&scuau)
+var mADPp = l(&sY3m5)
+var mU1CG = l(&sOS99)
+var m3FZr = l(&sb06d, &sW0rF)
+var mGuV1 = l(&sbwBc)
+var m61gn = l(&sAEpA, &sJLP2)
+var mMOFV = l(&sypHH)
+var mT3Nx = l(&sq6yR)
+var mcDtr = l(&sexiw)
+var m4heX = l(&snCDD)
+var mpkye = l(&smXHw)
+var mfMWK = l(&sTiOO)
+var mWjiq = l(&s0GHF)
+var m9m33 = l(&sw2mU, &skwev, &s1Msq, &sg3mG)
+var mQOKP = l(&sqPIo, &sopv9)
+var mVvrO = l(&siBl5, &simEh, &stynu, &sbptp, &sYSHL)
+var mXFAq = l(&sacjZ, &sH8Wr)
+var mXaun = l(&s5bIL, &slMOO)
+var m3YKp = l(&sQEKC, &sNukc)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mb2Gc = l(&sN2pk, &smuVh, &sK0zJ)
+var m68YW = l(&sgOqd)
+var mXsOa = l(&sFocV, &sP7Kz, &sIAXU)
+var mcIRm = l(&sYR8Q)
 
-var hProfile = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hOwWu = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 1, 3, 0, 0, 5, 0, 4, 0, 0, 0, 9, 0, 6, 0, 2, 0, 10, 7, 8, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hProfileAssociation = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hNp7O = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	10, 0, 0, 1, 2, 5, 0, 6, 0, 3, 0, 0, 0, 9, 0, 7, 0, 0, 0, 0, 4, 8, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hProfileResourceAssociation = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hjROP = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	7, 0, 10, 0, 0, 0, 0, 0, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 0,
 	0, 11, 0, 0, 9, 8, 2, 3,
 }}
 
-var sAssociateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateProfile, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateProfile})
-var sAssociateResourceToProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateResourceToProfile, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateResourceToProfile})
-var sCreateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfile, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateProfile})
-var sDeleteProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProfile, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProfile})
-var sDisassociateProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateProfile, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateProfile})
-var sDisassociateResourceFromProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateResourceFromProfile, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateResourceFromProfile})
-var sGetProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfile, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetProfile})
-var sGetProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileAssociation, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetProfileAssociation})
-var sGetProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileResourceAssociation, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetProfileResourceAssociation})
-var sListProfileAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfileAssociations, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListProfileAssociations})
-var sListProfileResourceAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfileResourceAssociations, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListProfileResourceAssociations})
-var sListProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfiles, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListProfiles})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileAssociation, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProfileAssociation})
-var sUpdateProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileResourceAssociation, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProfileResourceAssociation})
-var s_Route53Profiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Route53Profiles, Type: smithy.ShapeTypeService, Ext: &e_Route53Profiles})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_CreatorRequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatorRequestId, Type: smithy.ShapeTypeString, Ext: &e_CreatorRequestId})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_Message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var sInvalidParameterException_FieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_FieldName})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sLimitExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_ResourceType})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_Priority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &e_Priority})
-var sProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfile, Members: &mProfile, Type: smithy.ShapeTypeStructure, Ext: &eProfile})
-var sProfile_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfile_Id})
-var sProfile_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProfile_Arn})
-var sProfile_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eProfile_Name})
-var sProfile_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eProfile_OwnerId})
-var sProfile_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProfileStatus, Members: &mProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eProfile_Status})
-var sProfile_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProfile_StatusMessage})
-var sProfile_ShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareStatus", ID: &iShareStatus, Members: &mShareStatus, Type: smithy.ShapeTypeEnum, Ext: &eProfile_ShareStatus})
-var sProfile_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProfile_CreationTime})
-var sProfile_ModificationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModificationTime", ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProfile_ModificationTime})
-var sProfile_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_CreatorRequestId, Type: smithy.ShapeTypeString, Ext: &eProfile_ClientToken})
-var sProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileAssociation, Members: &mProfileAssociation, Type: smithy.ShapeTypeStructure, Ext: &eProfileAssociation})
-var sProfileAssociation_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfileAssociation_Id})
-var sProfileAssociation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eProfileAssociation_Name})
-var sProfileAssociation_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eProfileAssociation_OwnerId})
-var sProfileAssociation_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfileAssociation_ProfileId})
-var sProfileAssociation_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfileAssociation_ResourceId})
-var sProfileAssociation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProfileStatus, Members: &mProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eProfileAssociation_Status})
-var sProfileAssociation_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProfileAssociation_StatusMessage})
-var sProfileAssociation_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileAssociation_CreationTime})
-var sProfileAssociation_ModificationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModificationTime", ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileAssociation_ModificationTime})
-var sProfileAssociation_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eProfileAssociation_Priority})
-var s_ProfileAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileAssociations, Members: &m_ProfileAssociations, Type: smithy.ShapeTypeList, Ext: &e_ProfileAssociations})
-var s_ProfileAssociations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProfileAssociation, Members: &mProfileAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_ProfileAssociations_member})
-var sProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileResourceAssociation, Members: &mProfileResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &eProfileResourceAssociation})
-var sProfileResourceAssociation_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_Id})
-var sProfileResourceAssociation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_Name})
-var sProfileResourceAssociation_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_OwnerId})
-var sProfileResourceAssociation_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_ProfileId})
-var sProfileResourceAssociation_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_ResourceArn})
-var sProfileResourceAssociation_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_ResourceType})
-var sProfileResourceAssociation_ResourceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceProperties", ID: &i_ResourceProperties, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_ResourceProperties})
-var sProfileResourceAssociation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProfileStatus, Members: &mProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eProfileResourceAssociation_Status})
-var sProfileResourceAssociation_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProfileResourceAssociation_StatusMessage})
-var sProfileResourceAssociation_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileResourceAssociation_CreationTime})
-var sProfileResourceAssociation_ModificationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModificationTime", ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProfileResourceAssociation_ModificationTime})
-var s_ProfileResourceAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileResourceAssociations, Members: &m_ProfileResourceAssociations, Type: smithy.ShapeTypeList, Ext: &e_ProfileResourceAssociations})
-var s_ProfileResourceAssociations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProfileResourceAssociation, Members: &mProfileResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_ProfileResourceAssociations_member})
-var sProfileStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileStatus, Members: &mProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eProfileStatus})
-var sProfileStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfileStatus_COMPLETE})
-var sProfileStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfileStatus_DELETING})
-var sProfileStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfileStatus_UPDATING})
-var sProfileStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfileStatus_CREATING})
-var sProfileStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfileStatus_DELETED})
-var sProfileStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfileStatus_FAILED})
-var sProfileSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileSummary, Members: &mProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &eProfileSummary})
-var sProfileSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_Id})
-var sProfileSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_Arn})
-var sProfileSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eProfileSummary_Name})
-var sProfileSummary_ShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareStatus", ID: &iShareStatus, Members: &mShareStatus, Type: smithy.ShapeTypeEnum, Ext: &eProfileSummary_ShareStatus})
-var s_ProfileSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileSummaryList, Members: &m_ProfileSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ProfileSummaryList})
-var s_ProfileSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProfileSummary, Members: &mProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProfileSummaryList_member})
-var sResourceExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceExistsException, Members: &mResourceExistsException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResourceExistsException})
-var sResourceExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceExistsException_Message})
-var sResourceExistsException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceExistsException_ResourceType})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var s_ResourceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceProperties, Type: smithy.ShapeTypeString, Ext: &e_ResourceProperties})
-var s_Rfc3339Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Rfc3339Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Rfc3339Timestamp})
-var sShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareStatus, Members: &mShareStatus, Type: smithy.ShapeTypeEnum, Ext: &eShareStatus})
-var sShareStatus_NOT_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_NOT_SHARED})
-var sShareStatus_SHARED_WITH_ME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED_WITH_ME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_SHARED_WITH_ME})
-var sShareStatus_SHARED_BY_ME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED_BY_ME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_SHARED_BY_ME})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sAssociateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateProfileRequest, Members: &mAssociateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateProfileRequest})
-var sAssociateProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eAssociateProfileRequest_ProfileId})
-var sAssociateProfileRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eAssociateProfileRequest_ResourceId})
-var sAssociateProfileRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eAssociateProfileRequest_Name})
-var sAssociateProfileRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eAssociateProfileRequest_Tags})
-var sAssociateProfileRequest_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eAssociateProfileRequest_Priority})
-var sAssociateProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateProfileResponse, Members: &mAssociateProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateProfileResponse})
-var sAssociateProfileResponse_ProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociation", ID: &iProfileAssociation, Members: &mProfileAssociation, Type: smithy.ShapeTypeStructure, Ext: &eAssociateProfileResponse_ProfileAssociation})
-var sAssociateResourceToProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateResourceToProfileRequest, Members: &mAssociateResourceToProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateResourceToProfileRequest})
-var sAssociateResourceToProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eAssociateResourceToProfileRequest_ProfileId})
-var sAssociateResourceToProfileRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssociateResourceToProfileRequest_ResourceArn})
-var sAssociateResourceToProfileRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eAssociateResourceToProfileRequest_Name})
-var sAssociateResourceToProfileRequest_ResourceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceProperties", ID: &i_ResourceProperties, Type: smithy.ShapeTypeString, Ext: &eAssociateResourceToProfileRequest_ResourceProperties})
-var sAssociateResourceToProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateResourceToProfileResponse, Members: &mAssociateResourceToProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateResourceToProfileResponse})
-var sAssociateResourceToProfileResponse_ProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociation", ID: &iProfileResourceAssociation, Members: &mProfileResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &eAssociateResourceToProfileResponse_ProfileResourceAssociation})
-var sCreateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfileRequest, Members: &mCreateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileRequest})
-var sCreateProfileRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_Name})
-var sCreateProfileRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_CreatorRequestId, Type: smithy.ShapeTypeString, Ext: &eCreateProfileRequest_ClientToken})
-var sCreateProfileRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProfileRequest_Tags})
-var sCreateProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProfileResponse, Members: &mCreateProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileResponse})
-var sCreateProfileResponse_Profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Profile", ID: &iProfile, Members: &mProfile, Type: smithy.ShapeTypeStructure, Ext: &eCreateProfileResponse_Profile})
-var sDeleteProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProfileRequest, Members: &mDeleteProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProfileRequest})
-var sDeleteProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDeleteProfileRequest_ProfileId})
-var sDeleteProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProfileResponse, Members: &mDeleteProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProfileResponse})
-var sDeleteProfileResponse_Profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Profile", ID: &iProfile, Members: &mProfile, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProfileResponse_Profile})
-var sDisassociateProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateProfileRequest, Members: &mDisassociateProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateProfileRequest})
-var sDisassociateProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDisassociateProfileRequest_ProfileId})
-var sDisassociateProfileRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDisassociateProfileRequest_ResourceId})
-var sDisassociateProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateProfileResponse, Members: &mDisassociateProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateProfileResponse})
-var sDisassociateProfileResponse_ProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociation", ID: &iProfileAssociation, Members: &mProfileAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateProfileResponse_ProfileAssociation})
-var sDisassociateResourceFromProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateResourceFromProfileRequest, Members: &mDisassociateResourceFromProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateResourceFromProfileRequest})
-var sDisassociateResourceFromProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDisassociateResourceFromProfileRequest_ProfileId})
-var sDisassociateResourceFromProfileRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDisassociateResourceFromProfileRequest_ResourceArn})
-var sDisassociateResourceFromProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateResourceFromProfileResponse, Members: &mDisassociateResourceFromProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateResourceFromProfileResponse})
-var sDisassociateResourceFromProfileResponse_ProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociation", ID: &iProfileResourceAssociation, Members: &mProfileResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateResourceFromProfileResponse_ProfileResourceAssociation})
-var sGetProfileAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileAssociationRequest, Members: &mGetProfileAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileAssociationRequest})
-var sGetProfileAssociationRequest_ProfileAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociationId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetProfileAssociationRequest_ProfileAssociationId})
-var sGetProfileAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileAssociationResponse, Members: &mGetProfileAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileAssociationResponse})
-var sGetProfileAssociationResponse_ProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociation", ID: &iProfileAssociation, Members: &mProfileAssociation, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileAssociationResponse_ProfileAssociation})
-var sGetProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileRequest, Members: &mGetProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileRequest})
-var sGetProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetProfileRequest_ProfileId})
-var sGetProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileResponse, Members: &mGetProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileResponse})
-var sGetProfileResponse_Profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Profile", ID: &iProfile, Members: &mProfile, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileResponse_Profile})
-var sGetProfileResourceAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileResourceAssociationRequest, Members: &mGetProfileResourceAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileResourceAssociationRequest})
-var sGetProfileResourceAssociationRequest_ProfileResourceAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociationId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetProfileResourceAssociationRequest_ProfileResourceAssociationId})
-var sGetProfileResourceAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProfileResourceAssociationResponse, Members: &mGetProfileResourceAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileResourceAssociationResponse})
-var sGetProfileResourceAssociationResponse_ProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociation", ID: &iProfileResourceAssociation, Members: &mProfileResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &eGetProfileResourceAssociationResponse_ProfileResourceAssociation})
-var sListProfileAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfileAssociationsRequest, Members: &mListProfileAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProfileAssociationsRequest})
-var sListProfileAssociationsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListProfileAssociationsRequest_ResourceId})
-var sListProfileAssociationsRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListProfileAssociationsRequest_ProfileId})
-var sListProfileAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListProfileAssociationsRequest_MaxResults})
-var sListProfileAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListProfileAssociationsRequest_NextToken})
-var sListProfileAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfileAssociationsResponse, Members: &mListProfileAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProfileAssociationsResponse})
-var sListProfileAssociationsResponse_ProfileAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociations", ID: &i_ProfileAssociations, Members: &m_ProfileAssociations, Type: smithy.ShapeTypeList, Ext: &eListProfileAssociationsResponse_ProfileAssociations})
-var sListProfileAssociationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProfileAssociationsResponse_NextToken})
-var sListProfileResourceAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfileResourceAssociationsRequest, Members: &mListProfileResourceAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProfileResourceAssociationsRequest})
-var sListProfileResourceAssociationsRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListProfileResourceAssociationsRequest_ProfileId})
-var sListProfileResourceAssociationsRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListProfileResourceAssociationsRequest_ResourceType})
-var sListProfileResourceAssociationsRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListProfileResourceAssociationsRequest_ResourceArn})
-var sListProfileResourceAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListProfileResourceAssociationsRequest_MaxResults})
-var sListProfileResourceAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListProfileResourceAssociationsRequest_NextToken})
-var sListProfileResourceAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfileResourceAssociationsResponse, Members: &mListProfileResourceAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProfileResourceAssociationsResponse})
-var sListProfileResourceAssociationsResponse_ProfileResourceAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociations", ID: &i_ProfileResourceAssociations, Members: &m_ProfileResourceAssociations, Type: smithy.ShapeTypeList, Ext: &eListProfileResourceAssociationsResponse_ProfileResourceAssociations})
-var sListProfileResourceAssociationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProfileResourceAssociationsResponse_NextToken})
-var sListProfilesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilesRequest, Members: &mListProfilesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProfilesRequest})
-var sListProfilesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListProfilesRequest_MaxResults})
-var sListProfilesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListProfilesRequest_NextToken})
-var sListProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilesResponse, Members: &mListProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProfilesResponse})
-var sListProfilesResponse_ProfileSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileSummaries", ID: &i_ProfileSummaryList, Members: &m_ProfileSummaryList, Type: smithy.ShapeTypeList, Ext: &eListProfilesResponse_ProfileSummaries})
-var sListProfilesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProfilesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t25, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateProfileAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileAssociationRequest, Members: &mUpdateProfileAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileAssociationRequest})
-var sUpdateProfileAssociationRequest_ProfileAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociationId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileAssociationRequest_ProfileAssociationId})
-var sUpdateProfileAssociationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileAssociationRequest_Name})
-var sUpdateProfileAssociationRequest_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProfileAssociationRequest_Priority})
-var sUpdateProfileAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileAssociationResponse, Members: &mUpdateProfileAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileAssociationResponse})
-var sUpdateProfileAssociationResponse_ProfileAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileAssociation", ID: &iProfileAssociation, Members: &mProfileAssociation, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileAssociationResponse_ProfileAssociation})
-var sUpdateProfileResourceAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileResourceAssociationRequest, Members: &mUpdateProfileResourceAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileResourceAssociationRequest})
-var sUpdateProfileResourceAssociationRequest_ProfileResourceAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociationId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResourceAssociationRequest_ProfileResourceAssociationId})
-var sUpdateProfileResourceAssociationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResourceAssociationRequest_Name})
-var sUpdateProfileResourceAssociationRequest_ResourceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceProperties", ID: &i_ResourceProperties, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileResourceAssociationRequest_ResourceProperties})
-var sUpdateProfileResourceAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileResourceAssociationResponse, Members: &mUpdateProfileResourceAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileResourceAssociationResponse})
-var sUpdateProfileResourceAssociationResponse_ProfileResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileResourceAssociation", ID: &iProfileResourceAssociation, Members: &mProfileResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileResourceAssociationResponse_ProfileResourceAssociation})
-
-var AssociateProfile = &sAssociateProfile
-
-var AssociateResourceToProfile = &sAssociateResourceToProfile
-
-var CreateProfile = &sCreateProfile
-
-var DeleteProfile = &sDeleteProfile
-
-var DisassociateProfile = &sDisassociateProfile
-
-var DisassociateResourceFromProfile = &sDisassociateResourceFromProfile
-
-var GetProfile = &sGetProfile
-
-var GetProfileAssociation = &sGetProfileAssociation
-
-var GetProfileResourceAssociation = &sGetProfileResourceAssociation
-
-var ListProfileAssociations = &sListProfileAssociations
-
-var ListProfileResourceAssociations = &sListProfileResourceAssociations
-
-var ListProfiles = &sListProfiles
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateProfileAssociation = &sUpdateProfileAssociation
-
-var UpdateProfileResourceAssociation = &sUpdateProfileResourceAssociation
-
-var _Route53Profiles = &s_Route53Profiles
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AccountId = &s_AccountId
-
-var _Arn = &s_Arn
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _CreatorRequestId = &s_CreatorRequestId
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_Message = &sInternalServiceErrorException_Message
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
-var InvalidParameterException_FieldName = &sInvalidParameterException_FieldName
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-var LimitExceededException_ResourceType = &sLimitExceededException_ResourceType
-
-var _MaxResults = &s_MaxResults
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var _Priority = &s_Priority
-
-var Profile = &sProfile
-var Profile_Id = &sProfile_Id
-var Profile_Arn = &sProfile_Arn
-var Profile_Name = &sProfile_Name
-var Profile_OwnerId = &sProfile_OwnerId
-var Profile_Status = &sProfile_Status
-var Profile_StatusMessage = &sProfile_StatusMessage
-var Profile_ShareStatus = &sProfile_ShareStatus
-var Profile_CreationTime = &sProfile_CreationTime
-var Profile_ModificationTime = &sProfile_ModificationTime
-var Profile_ClientToken = &sProfile_ClientToken
-
-var ProfileAssociation = &sProfileAssociation
-var ProfileAssociation_Id = &sProfileAssociation_Id
-var ProfileAssociation_Name = &sProfileAssociation_Name
-var ProfileAssociation_OwnerId = &sProfileAssociation_OwnerId
-var ProfileAssociation_ProfileId = &sProfileAssociation_ProfileId
-var ProfileAssociation_ResourceId = &sProfileAssociation_ResourceId
-var ProfileAssociation_Status = &sProfileAssociation_Status
-var ProfileAssociation_StatusMessage = &sProfileAssociation_StatusMessage
-var ProfileAssociation_CreationTime = &sProfileAssociation_CreationTime
-var ProfileAssociation_ModificationTime = &sProfileAssociation_ModificationTime
-var ProfileAssociation_Priority = &sProfileAssociation_Priority
-
-var _ProfileAssociations = &s_ProfileAssociations
-var _ProfileAssociations_member = &s_ProfileAssociations_member
-
-var ProfileResourceAssociation = &sProfileResourceAssociation
-var ProfileResourceAssociation_Id = &sProfileResourceAssociation_Id
-var ProfileResourceAssociation_Name = &sProfileResourceAssociation_Name
-var ProfileResourceAssociation_OwnerId = &sProfileResourceAssociation_OwnerId
-var ProfileResourceAssociation_ProfileId = &sProfileResourceAssociation_ProfileId
-var ProfileResourceAssociation_ResourceArn = &sProfileResourceAssociation_ResourceArn
-var ProfileResourceAssociation_ResourceType = &sProfileResourceAssociation_ResourceType
-var ProfileResourceAssociation_ResourceProperties = &sProfileResourceAssociation_ResourceProperties
-var ProfileResourceAssociation_Status = &sProfileResourceAssociation_Status
-var ProfileResourceAssociation_StatusMessage = &sProfileResourceAssociation_StatusMessage
-var ProfileResourceAssociation_CreationTime = &sProfileResourceAssociation_CreationTime
-var ProfileResourceAssociation_ModificationTime = &sProfileResourceAssociation_ModificationTime
-
-var _ProfileResourceAssociations = &s_ProfileResourceAssociations
-var _ProfileResourceAssociations_member = &s_ProfileResourceAssociations_member
-
-var ProfileStatus = &sProfileStatus
-var ProfileStatus_COMPLETE = &sProfileStatus_COMPLETE
-var ProfileStatus_DELETING = &sProfileStatus_DELETING
-var ProfileStatus_UPDATING = &sProfileStatus_UPDATING
-var ProfileStatus_CREATING = &sProfileStatus_CREATING
-var ProfileStatus_DELETED = &sProfileStatus_DELETED
-var ProfileStatus_FAILED = &sProfileStatus_FAILED
-
-var ProfileSummary = &sProfileSummary
-var ProfileSummary_Id = &sProfileSummary_Id
-var ProfileSummary_Arn = &sProfileSummary_Arn
-var ProfileSummary_Name = &sProfileSummary_Name
-var ProfileSummary_ShareStatus = &sProfileSummary_ShareStatus
-
-var _ProfileSummaryList = &s_ProfileSummaryList
-var _ProfileSummaryList_member = &s_ProfileSummaryList_member
-
-var ResourceExistsException = &sResourceExistsException
-var ResourceExistsException_Message = &sResourceExistsException_Message
-var ResourceExistsException_ResourceType = &sResourceExistsException_ResourceType
-
-var _ResourceId = &s_ResourceId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var _ResourceProperties = &s_ResourceProperties
-
-var _Rfc3339Timestamp = &s_Rfc3339Timestamp
-
-var ShareStatus = &sShareStatus
-var ShareStatus_NOT_SHARED = &sShareStatus_NOT_SHARED
-var ShareStatus_SHARED_WITH_ME = &sShareStatus_SHARED_WITH_ME
-var ShareStatus_SHARED_BY_ME = &sShareStatus_SHARED_BY_ME
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var AssociateProfileRequest = &sAssociateProfileRequest
-var AssociateProfileRequest_ProfileId = &sAssociateProfileRequest_ProfileId
-var AssociateProfileRequest_ResourceId = &sAssociateProfileRequest_ResourceId
-var AssociateProfileRequest_Name = &sAssociateProfileRequest_Name
-var AssociateProfileRequest_Tags = &sAssociateProfileRequest_Tags
-var AssociateProfileRequest_Priority = &sAssociateProfileRequest_Priority
-
-var AssociateProfileResponse = &sAssociateProfileResponse
-var AssociateProfileResponse_ProfileAssociation = &sAssociateProfileResponse_ProfileAssociation
-
-var AssociateResourceToProfileRequest = &sAssociateResourceToProfileRequest
-var AssociateResourceToProfileRequest_ProfileId = &sAssociateResourceToProfileRequest_ProfileId
-var AssociateResourceToProfileRequest_ResourceArn = &sAssociateResourceToProfileRequest_ResourceArn
-var AssociateResourceToProfileRequest_Name = &sAssociateResourceToProfileRequest_Name
-var AssociateResourceToProfileRequest_ResourceProperties = &sAssociateResourceToProfileRequest_ResourceProperties
-
-var AssociateResourceToProfileResponse = &sAssociateResourceToProfileResponse
-var AssociateResourceToProfileResponse_ProfileResourceAssociation = &sAssociateResourceToProfileResponse_ProfileResourceAssociation
-
-var CreateProfileRequest = &sCreateProfileRequest
-var CreateProfileRequest_Name = &sCreateProfileRequest_Name
-var CreateProfileRequest_ClientToken = &sCreateProfileRequest_ClientToken
-var CreateProfileRequest_Tags = &sCreateProfileRequest_Tags
-
-var CreateProfileResponse = &sCreateProfileResponse
-var CreateProfileResponse_Profile = &sCreateProfileResponse_Profile
-
-var DeleteProfileRequest = &sDeleteProfileRequest
-var DeleteProfileRequest_ProfileId = &sDeleteProfileRequest_ProfileId
-
-var DeleteProfileResponse = &sDeleteProfileResponse
-var DeleteProfileResponse_Profile = &sDeleteProfileResponse_Profile
-
-var DisassociateProfileRequest = &sDisassociateProfileRequest
-var DisassociateProfileRequest_ProfileId = &sDisassociateProfileRequest_ProfileId
-var DisassociateProfileRequest_ResourceId = &sDisassociateProfileRequest_ResourceId
-
-var DisassociateProfileResponse = &sDisassociateProfileResponse
-var DisassociateProfileResponse_ProfileAssociation = &sDisassociateProfileResponse_ProfileAssociation
-
-var DisassociateResourceFromProfileRequest = &sDisassociateResourceFromProfileRequest
-var DisassociateResourceFromProfileRequest_ProfileId = &sDisassociateResourceFromProfileRequest_ProfileId
-var DisassociateResourceFromProfileRequest_ResourceArn = &sDisassociateResourceFromProfileRequest_ResourceArn
-
-var DisassociateResourceFromProfileResponse = &sDisassociateResourceFromProfileResponse
-var DisassociateResourceFromProfileResponse_ProfileResourceAssociation = &sDisassociateResourceFromProfileResponse_ProfileResourceAssociation
-
-var GetProfileAssociationRequest = &sGetProfileAssociationRequest
-var GetProfileAssociationRequest_ProfileAssociationId = &sGetProfileAssociationRequest_ProfileAssociationId
-
-var GetProfileAssociationResponse = &sGetProfileAssociationResponse
-var GetProfileAssociationResponse_ProfileAssociation = &sGetProfileAssociationResponse_ProfileAssociation
-
-var GetProfileRequest = &sGetProfileRequest
-var GetProfileRequest_ProfileId = &sGetProfileRequest_ProfileId
-
-var GetProfileResponse = &sGetProfileResponse
-var GetProfileResponse_Profile = &sGetProfileResponse_Profile
-
-var GetProfileResourceAssociationRequest = &sGetProfileResourceAssociationRequest
-var GetProfileResourceAssociationRequest_ProfileResourceAssociationId = &sGetProfileResourceAssociationRequest_ProfileResourceAssociationId
-
-var GetProfileResourceAssociationResponse = &sGetProfileResourceAssociationResponse
-var GetProfileResourceAssociationResponse_ProfileResourceAssociation = &sGetProfileResourceAssociationResponse_ProfileResourceAssociation
-
-var ListProfileAssociationsRequest = &sListProfileAssociationsRequest
-var ListProfileAssociationsRequest_ResourceId = &sListProfileAssociationsRequest_ResourceId
-var ListProfileAssociationsRequest_ProfileId = &sListProfileAssociationsRequest_ProfileId
-var ListProfileAssociationsRequest_MaxResults = &sListProfileAssociationsRequest_MaxResults
-var ListProfileAssociationsRequest_NextToken = &sListProfileAssociationsRequest_NextToken
-
-var ListProfileAssociationsResponse = &sListProfileAssociationsResponse
-var ListProfileAssociationsResponse_ProfileAssociations = &sListProfileAssociationsResponse_ProfileAssociations
-var ListProfileAssociationsResponse_NextToken = &sListProfileAssociationsResponse_NextToken
-
-var ListProfileResourceAssociationsRequest = &sListProfileResourceAssociationsRequest
-var ListProfileResourceAssociationsRequest_ProfileId = &sListProfileResourceAssociationsRequest_ProfileId
-var ListProfileResourceAssociationsRequest_ResourceType = &sListProfileResourceAssociationsRequest_ResourceType
-var ListProfileResourceAssociationsRequest_ResourceArn = &sListProfileResourceAssociationsRequest_ResourceArn
-var ListProfileResourceAssociationsRequest_MaxResults = &sListProfileResourceAssociationsRequest_MaxResults
-var ListProfileResourceAssociationsRequest_NextToken = &sListProfileResourceAssociationsRequest_NextToken
-
-var ListProfileResourceAssociationsResponse = &sListProfileResourceAssociationsResponse
-var ListProfileResourceAssociationsResponse_ProfileResourceAssociations = &sListProfileResourceAssociationsResponse_ProfileResourceAssociations
-var ListProfileResourceAssociationsResponse_NextToken = &sListProfileResourceAssociationsResponse_NextToken
-
-var ListProfilesRequest = &sListProfilesRequest
-var ListProfilesRequest_MaxResults = &sListProfilesRequest_MaxResults
-var ListProfilesRequest_NextToken = &sListProfilesRequest_NextToken
-
-var ListProfilesResponse = &sListProfilesResponse
-var ListProfilesResponse_ProfileSummaries = &sListProfilesResponse_ProfileSummaries
-var ListProfilesResponse_NextToken = &sListProfilesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateProfileAssociationRequest = &sUpdateProfileAssociationRequest
-var UpdateProfileAssociationRequest_ProfileAssociationId = &sUpdateProfileAssociationRequest_ProfileAssociationId
-var UpdateProfileAssociationRequest_Name = &sUpdateProfileAssociationRequest_Name
-var UpdateProfileAssociationRequest_Priority = &sUpdateProfileAssociationRequest_Priority
-
-var UpdateProfileAssociationResponse = &sUpdateProfileAssociationResponse
-var UpdateProfileAssociationResponse_ProfileAssociation = &sUpdateProfileAssociationResponse_ProfileAssociation
-
-var UpdateProfileResourceAssociationRequest = &sUpdateProfileResourceAssociationRequest
-var UpdateProfileResourceAssociationRequest_ProfileResourceAssociationId = &sUpdateProfileResourceAssociationRequest_ProfileResourceAssociationId
-var UpdateProfileResourceAssociationRequest_Name = &sUpdateProfileResourceAssociationRequest_Name
-var UpdateProfileResourceAssociationRequest_ResourceProperties = &sUpdateProfileResourceAssociationRequest_ResourceProperties
-
-var UpdateProfileResourceAssociationResponse = &sUpdateProfileResourceAssociationResponse
-var UpdateProfileResourceAssociationResponse_ProfileResourceAssociation = &sUpdateProfileResourceAssociationResponse_ProfileResourceAssociation
-
-var Route53Profiles = &smithy.ServiceSchema{Schema: &s_Route53Profiles, Version: "2018-05-10"}
+var sOryO = s(&iOryO, nil, &t1, kO, &eOryO)
+var sfjOA = s(&ifjOA, nil, &t2, kO, &efjOA)
+var swyJI = s(&iwyJI, nil, &t3, kO, &ewyJI)
+var s8Q9I = s(&i8Q9I, nil, &t4, kO, &e8Q9I)
+var s1SgW = s(&i1SgW, nil, &t5, kO, &e1SgW)
+var sRWId = s(&iRWId, nil, &t6, kO, &eRWId)
+var sy7JX = s(&iy7JX, nil, &t7, kO, &ey7JX)
+var seL82 = s(&ieL82, nil, &t8, kO, &eeL82)
+var s4G3B = s(&i4G3B, nil, &t9, kO, &e4G3B)
+var scLZg = s(&icLZg, nil, &t10, kO, &ecLZg)
+var sJ5Tx = s(&iJ5Tx, nil, &t11, kO, &eJ5Tx)
+var sTAly = s(&iTAly, nil, &t12, kO, &eTAly)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t14, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t15, kO, &edZFM)
+var sIh0E = s(&iIh0E, nil, &t16, kO, &eIh0E)
+var ssYDH = s(&isYDH, nil, &t17, kO, &esYDH)
+var sz01B = s(&iz01B, nil, nil, kV, &ez01B)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var srXRE = s(&irXRE, &mrXRE, &t18, kT, &erXRE)
+var sNc7w = f("Message", &i9iqi, nil, nil, ks, &eNc7w)
+var s1x0x = s(&i1x0x, nil, nil, ks, &e1x0x)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var soRfl = s(&ioRfl, &moRfl, &t18, kT, &eoRfl)
+var stzui = f("Message", &i9iqi, nil, nil, ks, &etzui)
+var s5b4x = s(&i5b4x, &m5b4x, &t18, kT, &e5b4x)
+var sWWNk = f("Message", &iLdlk, nil, nil, ks, &eWWNk)
+var sYGNY = s(&iYGNY, &mYGNY, &t18, kT, &eYGNY)
+var slPnG = f("Message", &i9iqi, nil, nil, ks, &elPnG)
+var sXn4P = f("FieldName", &iLdlk, nil, nil, ks, &eXn4P)
+var seC8n = s(&ieC8n, &meC8n, &t18, kT, &eeC8n)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var sczXH = f("ResourceType", &iLdlk, nil, nil, ks, &eczXH)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s4Jsi = s(&i4Jsi, nil, nil, ki, &e4Jsi)
+var sOwWu = s(&iOwWu, &mOwWu, nil, kT, &eOwWu)
+var s3pI4 = f("Id", &ieUog, nil, nil, ks, &e3pI4)
+var sVBOk = f("Arn", &ic9eP, nil, nil, ks, &eVBOk)
+var sOWOd = f("Name", &iLDAO, nil, nil, ks, &eOWOd)
+var s0wne = f("OwnerId", &iB6R6, nil, nil, ks, &e0wne)
+var sFvqz = f("Status", &iXDsp, &mXDsp, nil, ke, &eFvqz)
+var sh1qR = f("StatusMessage", &iLdlk, nil, nil, ks, &eh1qR)
+var sX3mG = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &eX3mG)
+var snwiD = f("CreationTime", &iKDnW, nil, nil, kt, &enwiD)
+var sNls4 = f("ModificationTime", &iKDnW, nil, nil, kt, &eNls4)
+var s0h46 = f("ClientToken", &i1x0x, nil, nil, ks, &e0h46)
+var sNp7O = s(&iNp7O, &mNp7O, nil, kT, &eNp7O)
+var sPjqs = f("Id", &ieUog, nil, nil, ks, &ePjqs)
+var sD4hb = f("Name", &iLDAO, nil, nil, ks, &eD4hb)
+var sxk1H = f("OwnerId", &iB6R6, nil, nil, ks, &exk1H)
+var swsoq = f("ProfileId", &ieUog, nil, nil, ks, &ewsoq)
+var sSthm = f("ResourceId", &ieUog, nil, nil, ks, &eSthm)
+var s6rsJ = f("Status", &iXDsp, &mXDsp, nil, ke, &e6rsJ)
+var s7ty6 = f("StatusMessage", &iLdlk, nil, nil, ks, &e7ty6)
+var sa2Ur = f("CreationTime", &iKDnW, nil, nil, kt, &ea2Ur)
+var s5Eev = f("ModificationTime", &iKDnW, nil, nil, kt, &e5Eev)
+var sMf4W = f("Priority", &i4Jsi, nil, nil, ki, &eMf4W)
+var sP1X0 = s(&iP1X0, &mP1X0, nil, kL, &eP1X0)
+var s1lNN = f("member", &iNp7O, &mNp7O, nil, kT, &e1lNN)
+var sjROP = s(&ijROP, &mjROP, nil, kT, &ejROP)
+var stbKp = f("Id", &ieUog, nil, nil, ks, &etbKp)
+var sKnp2 = f("Name", &iLDAO, nil, nil, ks, &eKnp2)
+var sC1Ss = f("OwnerId", &iB6R6, nil, nil, ks, &eC1Ss)
+var sO6VO = f("ProfileId", &ieUog, nil, nil, ks, &eO6VO)
+var smtSq = f("ResourceArn", &ic9eP, nil, nil, ks, &emtSq)
+var sDZmJ = f("ResourceType", &iLdlk, nil, nil, ks, &eDZmJ)
+var svkzL = f("ResourceProperties", &ij0i7, nil, nil, ks, &evkzL)
+var sSXTO = f("Status", &iXDsp, &mXDsp, nil, ke, &eSXTO)
+var sjilQ = f("StatusMessage", &iLdlk, nil, nil, ks, &ejilQ)
+var sZIKH = f("CreationTime", &iKDnW, nil, nil, kt, &eZIKH)
+var sBlLX = f("ModificationTime", &iKDnW, nil, nil, kt, &eBlLX)
+var sbUqx = s(&ibUqx, &mbUqx, nil, kL, &ebUqx)
+var srtTo = f("member", &ijROP, &mjROP, nil, kT, &ertTo)
+var sXDsp = s(&iXDsp, &mXDsp, nil, ke, &eXDsp)
+var sGYhK = f("COMPLETE", &pUnit, nil, nil, kT, &eGYhK)
+var sWDl7 = f("DELETING", &pUnit, nil, nil, kT, &eWDl7)
+var sTQYg = f("UPDATING", &pUnit, nil, nil, kT, &eTQYg)
+var sQQ3i = f("CREATING", &pUnit, nil, nil, kT, &eQQ3i)
+var s8bE1 = f("DELETED", &pUnit, nil, nil, kT, &e8bE1)
+var se2XY = f("FAILED", &pUnit, nil, nil, kT, &ee2XY)
+var slLEG = s(&ilLEG, &mlLEG, nil, kT, &elLEG)
+var sAnxE = f("Id", &ieUog, nil, nil, ks, &eAnxE)
+var sQs7z = f("Arn", &ic9eP, nil, nil, ks, &eQs7z)
+var se16Y = f("Name", &iLDAO, nil, nil, ks, &ee16Y)
+var seFvl = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &eeFvl)
+var sp8Qy = s(&ip8Qy, &mp8Qy, nil, kL, &ep8Qy)
+var sNWWI = f("member", &ilLEG, &mlLEG, nil, kT, &eNWWI)
+var snCBK = s(&inCBK, &mnCBK, &t18, kT, &enCBK)
+var suSfW = f("Message", &iLdlk, nil, nil, ks, &euSfW)
+var st6GG = f("ResourceType", &iLdlk, nil, nil, ks, &et6GG)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var szgDS = f("ResourceType", &iLdlk, nil, nil, ks, &ezgDS)
+var sj0i7 = s(&ij0i7, nil, nil, ks, &ej0i7)
+var sKDnW = s(&iKDnW, nil, nil, kt, &eKDnW)
+var saYu0 = s(&iaYu0, &maYu0, nil, ke, &eaYu0)
+var sTbgQ = f("NOT_SHARED", &pUnit, nil, nil, kT, &eTbgQ)
+var snsvo = f("SHARED_WITH_ME", &pUnit, nil, nil, kT, &ensvo)
+var sOMv5 = f("SHARED_BY_ME", &pUnit, nil, nil, kT, &eOMv5)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t18, kT, &eOkKV)
+var smGb8 = f("Message", &i9iqi, nil, nil, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sd9Ix = f("Message", &i9iqi, nil, nil, ks, &ed9Ix)
+var sXzqi = s(&iXzqi, &mXzqi, nil, kT, &eXzqi)
+var sGaD0 = f("ProfileId", &ieUog, nil, nil, ks, &eGaD0)
+var s8oBG = f("ResourceId", &ieUog, nil, nil, ks, &e8oBG)
+var sRaia = f("Name", &iLDAO, nil, nil, ks, &eRaia)
+var sQcUs = f("Tags", &ivT8A, &mvT8A, nil, kL, &eQcUs)
+var sm117 = f("Priority", &i4Jsi, nil, nil, ki, &em117)
+var sdQeL = s(&idQeL, &mdQeL, nil, kT, &edQeL)
+var sfY3o = f("ProfileAssociation", &iNp7O, &mNp7O, nil, kT, &efY3o)
+var sKaD3 = s(&iKaD3, &mKaD3, nil, kT, &eKaD3)
+var sOyZO = f("ProfileId", &ieUog, nil, nil, ks, &eOyZO)
+var sqZ3Y = f("ResourceArn", &ic9eP, nil, nil, ks, &eqZ3Y)
+var sVtFz = f("Name", &iLDAO, nil, nil, ks, &eVtFz)
+var snMsF = f("ResourceProperties", &ij0i7, nil, nil, ks, &enMsF)
+var sThRH = s(&iThRH, &mThRH, nil, kT, &eThRH)
+var sYcMY = f("ProfileResourceAssociation", &ijROP, &mjROP, nil, kT, &eYcMY)
+var sNDyq = s(&iNDyq, &mNDyq, nil, kT, &eNDyq)
+var sge4I = f("Name", &iLDAO, nil, nil, ks, &ege4I)
+var s3SJA = f("ClientToken", &i1x0x, nil, nil, ks, &e3SJA)
+var sG5qD = f("Tags", &ivT8A, &mvT8A, nil, kL, &eG5qD)
+var sccHd = s(&iccHd, &mccHd, nil, kT, &eccHd)
+var scuau = f("Profile", &iOwWu, &mOwWu, nil, kT, &ecuau)
+var sADPp = s(&iADPp, &mADPp, nil, kT, &eADPp)
+var sY3m5 = f("ProfileId", &ieUog, nil, &t19, ks, &eY3m5)
+var sU1CG = s(&iU1CG, &mU1CG, nil, kT, &eU1CG)
+var sOS99 = f("Profile", &iOwWu, &mOwWu, nil, kT, &eOS99)
+var s3FZr = s(&i3FZr, &m3FZr, nil, kT, &e3FZr)
+var sb06d = f("ProfileId", &ieUog, nil, &t19, ks, &eb06d)
+var sW0rF = f("ResourceId", &ieUog, nil, &t19, ks, &eW0rF)
+var sGuV1 = s(&iGuV1, &mGuV1, nil, kT, &eGuV1)
+var sbwBc = f("ProfileAssociation", &iNp7O, &mNp7O, nil, kT, &ebwBc)
+var s61gn = s(&i61gn, &m61gn, nil, kT, &e61gn)
+var sAEpA = f("ProfileId", &ieUog, nil, &t19, ks, &eAEpA)
+var sJLP2 = f("ResourceArn", &ic9eP, nil, &t19, ks, &eJLP2)
+var sMOFV = s(&iMOFV, &mMOFV, nil, kT, &eMOFV)
+var sypHH = f("ProfileResourceAssociation", &ijROP, &mjROP, nil, kT, &eypHH)
+var sT3Nx = s(&iT3Nx, &mT3Nx, nil, kT, &eT3Nx)
+var sq6yR = f("ProfileAssociationId", &ieUog, nil, &t19, ks, &eq6yR)
+var scDtr = s(&icDtr, &mcDtr, nil, kT, &ecDtr)
+var sexiw = f("ProfileAssociation", &iNp7O, &mNp7O, nil, kT, &eexiw)
+var s4heX = s(&i4heX, &m4heX, nil, kT, &e4heX)
+var snCDD = f("ProfileId", &ieUog, nil, &t19, ks, &enCDD)
+var spkye = s(&ipkye, &mpkye, nil, kT, &epkye)
+var smXHw = f("Profile", &iOwWu, &mOwWu, nil, kT, &emXHw)
+var sfMWK = s(&ifMWK, &mfMWK, nil, kT, &efMWK)
+var sTiOO = f("ProfileResourceAssociationId", &ieUog, nil, &t19, ks, &eTiOO)
+var sWjiq = s(&iWjiq, &mWjiq, nil, kT, &eWjiq)
+var s0GHF = f("ProfileResourceAssociation", &ijROP, &mjROP, nil, kT, &e0GHF)
+var s9m33 = s(&i9m33, &m9m33, nil, kT, &e9m33)
+var sw2mU = f("ResourceId", &ieUog, nil, &t20, ks, &ew2mU)
+var skwev = f("ProfileId", &ieUog, nil, &t21, ks, &ekwev)
+var s1Msq = f("MaxResults", &iXYwW, nil, &t22, ki, &e1Msq)
+var sg3mG = f("NextToken", &iEW8R, nil, &t23, ks, &eg3mG)
+var sQOKP = s(&iQOKP, &mQOKP, nil, kT, &eQOKP)
+var sqPIo = f("ProfileAssociations", &iP1X0, &mP1X0, nil, kL, &eqPIo)
+var sopv9 = f("NextToken", &iEW8R, nil, nil, ks, &eopv9)
+var sVvrO = s(&iVvrO, &mVvrO, nil, kT, &eVvrO)
+var siBl5 = f("ProfileId", &ieUog, nil, &t19, ks, &eiBl5)
+var simEh = f("ResourceType", &iLdlk, nil, &t24, ks, &eimEh)
+var stynu = f("ResourceArn", &ic9eP, nil, &t25, ks, &etynu)
+var sbptp = f("MaxResults", &iXYwW, nil, &t22, ki, &ebptp)
+var sYSHL = f("NextToken", &iEW8R, nil, &t23, ks, &eYSHL)
+var sXFAq = s(&iXFAq, &mXFAq, nil, kT, &eXFAq)
+var sacjZ = f("ProfileResourceAssociations", &ibUqx, &mbUqx, nil, kL, &eacjZ)
+var sH8Wr = f("NextToken", &iEW8R, nil, nil, ks, &eH8Wr)
+var sXaun = s(&iXaun, &mXaun, nil, kT, &eXaun)
+var s5bIL = f("MaxResults", &iXYwW, nil, &t22, ki, &e5bIL)
+var slMOO = f("NextToken", &iEW8R, nil, &t23, ks, &elMOO)
+var s3YKp = s(&i3YKp, &m3YKp, nil, kT, &e3YKp)
+var sQEKC = f("ProfileSummaries", &ip8Qy, &mp8Qy, nil, kL, &eQEKC)
+var sNukc = f("NextToken", &iEW8R, nil, nil, ks, &eNukc)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t19, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t19, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t19, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t26, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sb2Gc = s(&ib2Gc, &mb2Gc, nil, kT, &eb2Gc)
+var sN2pk = f("ProfileAssociationId", &ieUog, nil, &t19, ks, &eN2pk)
+var smuVh = f("Name", &iLDAO, nil, nil, ks, &emuVh)
+var sK0zJ = f("Priority", &i4Jsi, nil, nil, ki, &eK0zJ)
+var s68YW = s(&i68YW, &m68YW, nil, kT, &e68YW)
+var sgOqd = f("ProfileAssociation", &iNp7O, &mNp7O, nil, kT, &egOqd)
+var sXsOa = s(&iXsOa, &mXsOa, nil, kT, &eXsOa)
+var sFocV = f("ProfileResourceAssociationId", &ieUog, nil, &t19, ks, &eFocV)
+var sP7Kz = f("Name", &iLDAO, nil, nil, ks, &eP7Kz)
+var sIAXU = f("ResourceProperties", &ij0i7, nil, nil, ks, &eIAXU)
+var scIRm = s(&icIRm, &mcIRm, nil, kT, &ecIRm)
+var sYR8Q = f("ProfileResourceAssociation", &ijROP, &mjROP, nil, kT, &eYR8Q)
+
+var AssociateProfile = &sOryO
+
+var AssociateResourceToProfile = &sfjOA
+
+var CreateProfile = &swyJI
+
+var DeleteProfile = &s8Q9I
+
+var DisassociateProfile = &s1SgW
+
+var DisassociateResourceFromProfile = &sRWId
+
+var GetProfile = &sy7JX
+
+var GetProfileAssociation = &seL82
+
+var GetProfileResourceAssociation = &s4G3B
+
+var ListProfileAssociations = &scLZg
+
+var ListProfileResourceAssociations = &sJ5Tx
+
+var ListProfiles = &sTAly
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateProfileAssociation = &sIh0E
+
+var UpdateProfileResourceAssociation = &ssYDH
+
+var _Route53Profiles = &sz01B
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _Arn = &sc9eP
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _CreatorRequestId = &s1x0x
+
+var _ExceptionMessage = &s9iqi
+
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_Message = &stzui
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+var InvalidParameterException_FieldName = &sXn4P
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+var LimitExceededException_ResourceType = &sczXH
+
+var _MaxResults = &sXYwW
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _Priority = &s4Jsi
+
+var Profile = &sOwWu
+var Profile_Id = &s3pI4
+var Profile_Arn = &sVBOk
+var Profile_Name = &sOWOd
+var Profile_OwnerId = &s0wne
+var Profile_Status = &sFvqz
+var Profile_StatusMessage = &sh1qR
+var Profile_ShareStatus = &sX3mG
+var Profile_CreationTime = &snwiD
+var Profile_ModificationTime = &sNls4
+var Profile_ClientToken = &s0h46
+
+var ProfileAssociation = &sNp7O
+var ProfileAssociation_Id = &sPjqs
+var ProfileAssociation_Name = &sD4hb
+var ProfileAssociation_OwnerId = &sxk1H
+var ProfileAssociation_ProfileId = &swsoq
+var ProfileAssociation_ResourceId = &sSthm
+var ProfileAssociation_Status = &s6rsJ
+var ProfileAssociation_StatusMessage = &s7ty6
+var ProfileAssociation_CreationTime = &sa2Ur
+var ProfileAssociation_ModificationTime = &s5Eev
+var ProfileAssociation_Priority = &sMf4W
+
+var _ProfileAssociations = &sP1X0
+var _ProfileAssociations_member = &s1lNN
+
+var ProfileResourceAssociation = &sjROP
+var ProfileResourceAssociation_Id = &stbKp
+var ProfileResourceAssociation_Name = &sKnp2
+var ProfileResourceAssociation_OwnerId = &sC1Ss
+var ProfileResourceAssociation_ProfileId = &sO6VO
+var ProfileResourceAssociation_ResourceArn = &smtSq
+var ProfileResourceAssociation_ResourceType = &sDZmJ
+var ProfileResourceAssociation_ResourceProperties = &svkzL
+var ProfileResourceAssociation_Status = &sSXTO
+var ProfileResourceAssociation_StatusMessage = &sjilQ
+var ProfileResourceAssociation_CreationTime = &sZIKH
+var ProfileResourceAssociation_ModificationTime = &sBlLX
+
+var _ProfileResourceAssociations = &sbUqx
+var _ProfileResourceAssociations_member = &srtTo
+
+var ProfileStatus = &sXDsp
+var ProfileStatus_COMPLETE = &sGYhK
+var ProfileStatus_DELETING = &sWDl7
+var ProfileStatus_UPDATING = &sTQYg
+var ProfileStatus_CREATING = &sQQ3i
+var ProfileStatus_DELETED = &s8bE1
+var ProfileStatus_FAILED = &se2XY
+
+var ProfileSummary = &slLEG
+var ProfileSummary_Id = &sAnxE
+var ProfileSummary_Arn = &sQs7z
+var ProfileSummary_Name = &se16Y
+var ProfileSummary_ShareStatus = &seFvl
+
+var _ProfileSummaryList = &sp8Qy
+var _ProfileSummaryList_member = &sNWWI
+
+var ResourceExistsException = &snCBK
+var ResourceExistsException_Message = &suSfW
+var ResourceExistsException_ResourceType = &st6GG
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResourceProperties = &sj0i7
+
+var _Rfc3339Timestamp = &sKDnW
+
+var ShareStatus = &saYu0
+var ShareStatus_NOT_SHARED = &sTbgQ
+var ShareStatus_SHARED_WITH_ME = &snsvo
+var ShareStatus_SHARED_BY_ME = &sOMv5
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var AssociateProfileRequest = &sXzqi
+var AssociateProfileRequest_ProfileId = &sGaD0
+var AssociateProfileRequest_ResourceId = &s8oBG
+var AssociateProfileRequest_Name = &sRaia
+var AssociateProfileRequest_Tags = &sQcUs
+var AssociateProfileRequest_Priority = &sm117
+
+var AssociateProfileResponse = &sdQeL
+var AssociateProfileResponse_ProfileAssociation = &sfY3o
+
+var AssociateResourceToProfileRequest = &sKaD3
+var AssociateResourceToProfileRequest_ProfileId = &sOyZO
+var AssociateResourceToProfileRequest_ResourceArn = &sqZ3Y
+var AssociateResourceToProfileRequest_Name = &sVtFz
+var AssociateResourceToProfileRequest_ResourceProperties = &snMsF
+
+var AssociateResourceToProfileResponse = &sThRH
+var AssociateResourceToProfileResponse_ProfileResourceAssociation = &sYcMY
+
+var CreateProfileRequest = &sNDyq
+var CreateProfileRequest_Name = &sge4I
+var CreateProfileRequest_ClientToken = &s3SJA
+var CreateProfileRequest_Tags = &sG5qD
+
+var CreateProfileResponse = &sccHd
+var CreateProfileResponse_Profile = &scuau
+
+var DeleteProfileRequest = &sADPp
+var DeleteProfileRequest_ProfileId = &sY3m5
+
+var DeleteProfileResponse = &sU1CG
+var DeleteProfileResponse_Profile = &sOS99
+
+var DisassociateProfileRequest = &s3FZr
+var DisassociateProfileRequest_ProfileId = &sb06d
+var DisassociateProfileRequest_ResourceId = &sW0rF
+
+var DisassociateProfileResponse = &sGuV1
+var DisassociateProfileResponse_ProfileAssociation = &sbwBc
+
+var DisassociateResourceFromProfileRequest = &s61gn
+var DisassociateResourceFromProfileRequest_ProfileId = &sAEpA
+var DisassociateResourceFromProfileRequest_ResourceArn = &sJLP2
+
+var DisassociateResourceFromProfileResponse = &sMOFV
+var DisassociateResourceFromProfileResponse_ProfileResourceAssociation = &sypHH
+
+var GetProfileAssociationRequest = &sT3Nx
+var GetProfileAssociationRequest_ProfileAssociationId = &sq6yR
+
+var GetProfileAssociationResponse = &scDtr
+var GetProfileAssociationResponse_ProfileAssociation = &sexiw
+
+var GetProfileRequest = &s4heX
+var GetProfileRequest_ProfileId = &snCDD
+
+var GetProfileResponse = &spkye
+var GetProfileResponse_Profile = &smXHw
+
+var GetProfileResourceAssociationRequest = &sfMWK
+var GetProfileResourceAssociationRequest_ProfileResourceAssociationId = &sTiOO
+
+var GetProfileResourceAssociationResponse = &sWjiq
+var GetProfileResourceAssociationResponse_ProfileResourceAssociation = &s0GHF
+
+var ListProfileAssociationsRequest = &s9m33
+var ListProfileAssociationsRequest_ResourceId = &sw2mU
+var ListProfileAssociationsRequest_ProfileId = &skwev
+var ListProfileAssociationsRequest_MaxResults = &s1Msq
+var ListProfileAssociationsRequest_NextToken = &sg3mG
+
+var ListProfileAssociationsResponse = &sQOKP
+var ListProfileAssociationsResponse_ProfileAssociations = &sqPIo
+var ListProfileAssociationsResponse_NextToken = &sopv9
+
+var ListProfileResourceAssociationsRequest = &sVvrO
+var ListProfileResourceAssociationsRequest_ProfileId = &siBl5
+var ListProfileResourceAssociationsRequest_ResourceType = &simEh
+var ListProfileResourceAssociationsRequest_ResourceArn = &stynu
+var ListProfileResourceAssociationsRequest_MaxResults = &sbptp
+var ListProfileResourceAssociationsRequest_NextToken = &sYSHL
+
+var ListProfileResourceAssociationsResponse = &sXFAq
+var ListProfileResourceAssociationsResponse_ProfileResourceAssociations = &sacjZ
+var ListProfileResourceAssociationsResponse_NextToken = &sH8Wr
+
+var ListProfilesRequest = &sXaun
+var ListProfilesRequest_MaxResults = &s5bIL
+var ListProfilesRequest_NextToken = &slMOO
+
+var ListProfilesResponse = &s3YKp
+var ListProfilesResponse_ProfileSummaries = &sQEKC
+var ListProfilesResponse_NextToken = &sNukc
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateProfileAssociationRequest = &sb2Gc
+var UpdateProfileAssociationRequest_ProfileAssociationId = &sN2pk
+var UpdateProfileAssociationRequest_Name = &smuVh
+var UpdateProfileAssociationRequest_Priority = &sK0zJ
+
+var UpdateProfileAssociationResponse = &s68YW
+var UpdateProfileAssociationResponse_ProfileAssociation = &sgOqd
+
+var UpdateProfileResourceAssociationRequest = &sXsOa
+var UpdateProfileResourceAssociationRequest_ProfileResourceAssociationId = &sFocV
+var UpdateProfileResourceAssociationRequest_Name = &sP7Kz
+var UpdateProfileResourceAssociationRequest_ResourceProperties = &sIAXU
+
+var UpdateProfileResourceAssociationResponse = &scIRm
+var UpdateProfileResourceAssociationResponse_ProfileResourceAssociation = &sYR8Q
+
+var Route53Profiles = &smithy.ServiceSchema{Schema: &sz01B, Version: "2018-05-10"}

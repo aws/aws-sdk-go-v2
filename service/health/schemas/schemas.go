@@ -7,2382 +7,2050 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eConfigureTags                                                                               smithy.SchemaExtensions
-	eConfigureTagsForOrganization                                                                smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganization                                                     smithy.SchemaExtensions
-	eDescribeAffectedEntities                                                                    smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganization                                                     smithy.SchemaExtensions
-	eDescribeEntityAggregates                                                                    smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganization                                                     smithy.SchemaExtensions
-	eDescribeEventAggregates                                                                     smithy.SchemaExtensions
-	eDescribeEventDetails                                                                        smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganization                                                         smithy.SchemaExtensions
-	eDescribeEvents                                                                              smithy.SchemaExtensions
-	eDescribeEventsForOrganization                                                               smithy.SchemaExtensions
-	eDescribeEventTypes                                                                          smithy.SchemaExtensions
-	eDescribeHealthServiceStatusForOrganization                                                  smithy.SchemaExtensions
-	eDescribeServiceLifecycle                                                                    smithy.SchemaExtensions
-	eDescribeTagKeys                                                                             smithy.SchemaExtensions
-	eDescribeTagKeysForOrganization                                                              smithy.SchemaExtensions
-	eDescribeTags                                                                                smithy.SchemaExtensions
-	eDescribeTagsForOrganization                                                                 smithy.SchemaExtensions
-	eDescribeTagsOnboardingStatus                                                                smithy.SchemaExtensions
-	eDescribeTagsOnboardingStatusForOrganization                                                 smithy.SchemaExtensions
-	eDisableHealthServiceAccessForOrganization                                                   smithy.SchemaExtensions
-	eDisableTags                                                                                 smithy.SchemaExtensions
-	eDisableTagsForOrganization                                                                  smithy.SchemaExtensions
-	eEnableHealthServiceAccessForOrganization                                                    smithy.SchemaExtensions
-	eEnableTags                                                                                  smithy.SchemaExtensions
-	eEnableTagsForOrganization                                                                   smithy.SchemaExtensions
-	e_AWSHealth_20160804                                                                         smithy.SchemaExtensions
-	eAccountEntity                                                                               smithy.SchemaExtensions
-	eAccountEntity_accountId                                                                     smithy.SchemaExtensions
-	eAccountEntity_accountTags                                                                   smithy.SchemaExtensions
-	eAccountEntityAggregate                                                                      smithy.SchemaExtensions
-	eAccountEntityAggregate_accountId                                                            smithy.SchemaExtensions
-	eAccountEntityAggregate_count                                                                smithy.SchemaExtensions
-	eAccountEntityAggregate_statuses                                                             smithy.SchemaExtensions
-	e_AccountEntityAggregatesList                                                                smithy.SchemaExtensions
-	e_AccountEntityAggregatesList_member                                                         smithy.SchemaExtensions
-	e_accountId                                                                                  smithy.SchemaExtensions
-	eAccountTag                                                                                  smithy.SchemaExtensions
-	eAccountTag_key                                                                              smithy.SchemaExtensions
-	eAccountTag_value                                                                            smithy.SchemaExtensions
-	eAccountTag_type                                                                             smithy.SchemaExtensions
-	e_AccountTagKey                                                                              smithy.SchemaExtensions
-	e_AccountTagList                                                                             smithy.SchemaExtensions
-	e_AccountTagList_member                                                                      smithy.SchemaExtensions
-	e_AccountTagSet                                                                              smithy.SchemaExtensions
-	e_AccountTagSet_key                                                                          smithy.SchemaExtensions
-	e_AccountTagSet_value                                                                        smithy.SchemaExtensions
-	eAccountTagType                                                                              smithy.SchemaExtensions
-	eAccountTagType_ACCOUNT_RESOURCE_TAG                                                         smithy.SchemaExtensions
-	e_AccountTagValue                                                                            smithy.SchemaExtensions
-	e_AffectedAccountEntityList                                                                  smithy.SchemaExtensions
-	e_AffectedAccountEntityList_member                                                           smithy.SchemaExtensions
-	eAffectedAccountFilter                                                                       smithy.SchemaExtensions
-	eAffectedAccountFilter_eventArn                                                              smithy.SchemaExtensions
-	eAffectedAccountFilter_tags                                                                  smithy.SchemaExtensions
-	e_AffectedAccountsForOrganizationTagFilter                                                   smithy.SchemaExtensions
-	e_AffectedAccountsForOrganizationTagFilter_key                                               smithy.SchemaExtensions
-	e_AffectedAccountsForOrganizationTagFilter_value                                             smithy.SchemaExtensions
-	e_AffectedAccountsForOrganizationTagValueList                                                smithy.SchemaExtensions
-	e_AffectedAccountsForOrganizationTagValueList_member                                         smithy.SchemaExtensions
-	e_affectedAccountsList                                                                       smithy.SchemaExtensions
-	e_affectedAccountsList_member                                                                smithy.SchemaExtensions
-	e_AffectedEntitiesForOrganizationTagFilter                                                   smithy.SchemaExtensions
-	e_AffectedEntitiesForOrganizationTagFilter_key                                               smithy.SchemaExtensions
-	e_AffectedEntitiesForOrganizationTagFilter_value                                             smithy.SchemaExtensions
-	e_AffectedEntitiesForOrganizationTagValueList                                                smithy.SchemaExtensions
-	e_AffectedEntitiesForOrganizationTagValueList_member                                         smithy.SchemaExtensions
-	eAffectedEntity                                                                              smithy.SchemaExtensions
-	eAffectedEntity_entityArn                                                                    smithy.SchemaExtensions
-	eAffectedEntity_eventArn                                                                     smithy.SchemaExtensions
-	eAffectedEntity_entityValue                                                                  smithy.SchemaExtensions
-	eAffectedEntity_entityUrl                                                                    smithy.SchemaExtensions
-	eAffectedEntity_awsAccountId                                                                 smithy.SchemaExtensions
-	eAffectedEntity_lastUpdatedTime                                                              smithy.SchemaExtensions
-	eAffectedEntity_statusCode                                                                   smithy.SchemaExtensions
-	eAffectedEntity_resourceTags                                                                 smithy.SchemaExtensions
-	eAffectedEntity_accountTags                                                                  smithy.SchemaExtensions
-	eAffectedEntity_entityMetadata                                                               smithy.SchemaExtensions
-	e_aggregateValue                                                                             smithy.SchemaExtensions
-	e_availabilityZone                                                                           smithy.SchemaExtensions
-	e_availabilityZones                                                                          smithy.SchemaExtensions
-	e_availabilityZones_member                                                                   smithy.SchemaExtensions
-	e_awsAccountIdsList                                                                          smithy.SchemaExtensions
-	e_awsAccountIdsList_member                                                                   smithy.SchemaExtensions
-	e_Boolean                                                                                    smithy.SchemaExtensions
-	eConcurrentModificationException                                                             smithy.SchemaExtensions
-	eConcurrentModificationException_message                                                     smithy.SchemaExtensions
-	e_ConfigureTagsForOrganizationResponseTagKeyList                                             smithy.SchemaExtensions
-	e_ConfigureTagsForOrganizationResponseTagKeyList_member                                      smithy.SchemaExtensions
-	e_ConfigureTagsForOrganizationTagKeyList                                                     smithy.SchemaExtensions
-	e_ConfigureTagsForOrganizationTagKeyList_member                                              smithy.SchemaExtensions
-	e_ConfigureTagsRequestTagKeyList                                                             smithy.SchemaExtensions
-	e_ConfigureTagsRequestTagKeyList_member                                                      smithy.SchemaExtensions
-	e_ConfigureTagsResourceTagKeyList                                                            smithy.SchemaExtensions
-	e_ConfigureTagsResourceTagKeyList_member                                                     smithy.SchemaExtensions
-	eConfigureTagsTagKey                                                                         smithy.SchemaExtensions
-	eConfigureTagsTagKey_key                                                                     smithy.SchemaExtensions
-	eConfigureTagsTagKey_enabledForEventBridge                                                   smithy.SchemaExtensions
-	e_count                                                                                      smithy.SchemaExtensions
-	eDateTimeRange                                                                               smithy.SchemaExtensions
-	eDateTimeRange_from                                                                          smithy.SchemaExtensions
-	eDateTimeRange_to                                                                            smithy.SchemaExtensions
-	e_dateTimeRangeList                                                                          smithy.SchemaExtensions
-	e_dateTimeRangeList_member                                                                   smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesForOrganizationFailedSet                                           smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesForOrganizationFailedSet_member                                    smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesTagFilter                                                          smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesTagFilter_key                                                      smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesTagFilter_value                                                    smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesTagValueList                                                       smithy.SchemaExtensions
-	e_DescribeAffectedEntitiesTagValueList_member                                                smithy.SchemaExtensions
-	e_DescribeEntityAggregatesTagFilter                                                          smithy.SchemaExtensions
-	e_DescribeEntityAggregatesTagFilter_key                                                      smithy.SchemaExtensions
-	e_DescribeEntityAggregatesTagFilter_value                                                    smithy.SchemaExtensions
-	e_DescribeEntityAggregatesTagValueList                                                       smithy.SchemaExtensions
-	e_DescribeEntityAggregatesTagValueList_member                                                smithy.SchemaExtensions
-	e_DescribeEventDetailsFailedSet                                                              smithy.SchemaExtensions
-	e_DescribeEventDetailsFailedSet_member                                                       smithy.SchemaExtensions
-	e_DescribeEventDetailsForOrganizationFailedSet                                               smithy.SchemaExtensions
-	e_DescribeEventDetailsForOrganizationFailedSet_member                                        smithy.SchemaExtensions
-	e_DescribeEventDetailsForOrganizationSuccessfulSet                                           smithy.SchemaExtensions
-	e_DescribeEventDetailsForOrganizationSuccessfulSet_member                                    smithy.SchemaExtensions
-	e_DescribeEventDetailsSuccessfulSet                                                          smithy.SchemaExtensions
-	e_DescribeEventDetailsSuccessfulSet_member                                                   smithy.SchemaExtensions
-	e_DescribeEventsTagFilter                                                                    smithy.SchemaExtensions
-	e_DescribeEventsTagFilter_key                                                                smithy.SchemaExtensions
-	e_DescribeEventsTagFilter_value                                                              smithy.SchemaExtensions
-	e_DescribeEventsTagValueList                                                                 smithy.SchemaExtensions
-	e_DescribeEventsTagValueList_member                                                          smithy.SchemaExtensions
-	eDescribeTagsForOrganizationFilter                                                           smithy.SchemaExtensions
-	eDescribeTagsForOrganizationFilter_tagTypes                                                  smithy.SchemaExtensions
-	eEntityAccountFilter                                                                         smithy.SchemaExtensions
-	eEntityAccountFilter_eventArn                                                                smithy.SchemaExtensions
-	eEntityAccountFilter_awsAccountId                                                            smithy.SchemaExtensions
-	eEntityAccountFilter_statusCodes                                                             smithy.SchemaExtensions
-	eEntityAccountFilter_tags                                                                    smithy.SchemaExtensions
-	eEntityAggregate                                                                             smithy.SchemaExtensions
-	eEntityAggregate_eventArn                                                                    smithy.SchemaExtensions
-	eEntityAggregate_count                                                                       smithy.SchemaExtensions
-	eEntityAggregate_statuses                                                                    smithy.SchemaExtensions
-	eEntityAggregateFilter                                                                       smithy.SchemaExtensions
-	eEntityAggregateFilter_tags                                                                  smithy.SchemaExtensions
-	e_EntityAggregateList                                                                        smithy.SchemaExtensions
-	e_EntityAggregateList_member                                                                 smithy.SchemaExtensions
-	e_entityArn                                                                                  smithy.SchemaExtensions
-	e_entityArnList                                                                              smithy.SchemaExtensions
-	e_entityArnList_member                                                                       smithy.SchemaExtensions
-	eEntityFilter                                                                                smithy.SchemaExtensions
-	eEntityFilter_eventArns                                                                      smithy.SchemaExtensions
-	eEntityFilter_entityArns                                                                     smithy.SchemaExtensions
-	eEntityFilter_entityValues                                                                   smithy.SchemaExtensions
-	eEntityFilter_lastUpdatedTimes                                                               smithy.SchemaExtensions
-	eEntityFilter_tags                                                                           smithy.SchemaExtensions
-	eEntityFilter_statusCodes                                                                    smithy.SchemaExtensions
-	e_EntityList                                                                                 smithy.SchemaExtensions
-	e_EntityList_member                                                                          smithy.SchemaExtensions
-	e_entityMetadata                                                                             smithy.SchemaExtensions
-	e_entityMetadata_key                                                                         smithy.SchemaExtensions
-	e_entityMetadata_value                                                                       smithy.SchemaExtensions
-	e_entityMetadataKey                                                                          smithy.SchemaExtensions
-	e_entityMetadataValue                                                                        smithy.SchemaExtensions
-	eentityStatusCode                                                                            smithy.SchemaExtensions
-	eentityStatusCode_IMPAIRED                                                                   smithy.SchemaExtensions
-	eentityStatusCode_UNIMPAIRED                                                                 smithy.SchemaExtensions
-	eentityStatusCode_UNKNOWN                                                                    smithy.SchemaExtensions
-	eentityStatusCode_PENDING                                                                    smithy.SchemaExtensions
-	eentityStatusCode_RESOLVED                                                                   smithy.SchemaExtensions
-	e_entityStatusCodeList                                                                       smithy.SchemaExtensions
-	e_entityStatusCodeList_member                                                                smithy.SchemaExtensions
-	e_entityStatuses                                                                             smithy.SchemaExtensions
-	e_entityStatuses_key                                                                         smithy.SchemaExtensions
-	e_entityStatuses_value                                                                       smithy.SchemaExtensions
-	e_entityUrl                                                                                  smithy.SchemaExtensions
-	e_entityValue                                                                                smithy.SchemaExtensions
-	e_entityValueList                                                                            smithy.SchemaExtensions
-	e_entityValueList_member                                                                     smithy.SchemaExtensions
-	eEvent                                                                                       smithy.SchemaExtensions
-	eEvent_arn                                                                                   smithy.SchemaExtensions
-	eEvent_service                                                                               smithy.SchemaExtensions
-	eEvent_eventTypeCode                                                                         smithy.SchemaExtensions
-	eEvent_eventTypeCategory                                                                     smithy.SchemaExtensions
-	eEvent_region                                                                                smithy.SchemaExtensions
-	eEvent_availabilityZone                                                                      smithy.SchemaExtensions
-	eEvent_startTime                                                                             smithy.SchemaExtensions
-	eEvent_endTime                                                                               smithy.SchemaExtensions
-	eEvent_lastUpdatedTime                                                                       smithy.SchemaExtensions
-	eEvent_statusCode                                                                            smithy.SchemaExtensions
-	eEvent_eventScopeCode                                                                        smithy.SchemaExtensions
-	eEvent_actionability                                                                         smithy.SchemaExtensions
-	eEvent_personas                                                                              smithy.SchemaExtensions
-	eEventAccountFilter                                                                          smithy.SchemaExtensions
-	eEventAccountFilter_eventArn                                                                 smithy.SchemaExtensions
-	eEventAccountFilter_awsAccountId                                                             smithy.SchemaExtensions
-	eEventActionability                                                                          smithy.SchemaExtensions
-	eEventActionability_ACTION_REQUIRED                                                          smithy.SchemaExtensions
-	eEventActionability_ACTION_MAY_BE_REQUIRED                                                   smithy.SchemaExtensions
-	eEventActionability_INFORMATIONAL                                                            smithy.SchemaExtensions
-	e_EventActionabilityList                                                                     smithy.SchemaExtensions
-	e_EventActionabilityList_member                                                              smithy.SchemaExtensions
-	eEventAggregate                                                                              smithy.SchemaExtensions
-	eEventAggregate_aggregateValue                                                               smithy.SchemaExtensions
-	eEventAggregate_count                                                                        smithy.SchemaExtensions
-	eeventAggregateField                                                                         smithy.SchemaExtensions
-	eeventAggregateField_EventTypeCategory                                                       smithy.SchemaExtensions
-	e_EventAggregateList                                                                         smithy.SchemaExtensions
-	e_EventAggregateList_member                                                                  smithy.SchemaExtensions
-	e_eventArn                                                                                   smithy.SchemaExtensions
-	e_eventArnList                                                                               smithy.SchemaExtensions
-	e_eventArnList_member                                                                        smithy.SchemaExtensions
-	e_EventArnsList                                                                              smithy.SchemaExtensions
-	e_EventArnsList_member                                                                       smithy.SchemaExtensions
-	eEventDescription                                                                            smithy.SchemaExtensions
-	eEventDescription_latestDescription                                                          smithy.SchemaExtensions
-	e_EventDescription2                                                                          smithy.SchemaExtensions
-	eEventDetails                                                                                smithy.SchemaExtensions
-	eEventDetails_event                                                                          smithy.SchemaExtensions
-	eEventDetails_eventDescription                                                               smithy.SchemaExtensions
-	eEventDetails_eventMetadata                                                                  smithy.SchemaExtensions
-	eEventDetailsErrorItem                                                                       smithy.SchemaExtensions
-	eEventDetailsErrorItem_eventArn                                                              smithy.SchemaExtensions
-	eEventDetailsErrorItem_errorName                                                             smithy.SchemaExtensions
-	eEventDetailsErrorItem_errorMessage                                                          smithy.SchemaExtensions
-	eEventFilter                                                                                 smithy.SchemaExtensions
-	eEventFilter_actionabilities                                                                 smithy.SchemaExtensions
-	eEventFilter_eventArns                                                                       smithy.SchemaExtensions
-	eEventFilter_eventTypeCodes                                                                  smithy.SchemaExtensions
-	eEventFilter_services                                                                        smithy.SchemaExtensions
-	eEventFilter_regions                                                                         smithy.SchemaExtensions
-	eEventFilter_availabilityZones                                                               smithy.SchemaExtensions
-	eEventFilter_startTimes                                                                      smithy.SchemaExtensions
-	eEventFilter_endTimes                                                                        smithy.SchemaExtensions
-	eEventFilter_lastUpdatedTimes                                                                smithy.SchemaExtensions
-	eEventFilter_entityArns                                                                      smithy.SchemaExtensions
-	eEventFilter_entityValues                                                                    smithy.SchemaExtensions
-	eEventFilter_eventTypeCategories                                                             smithy.SchemaExtensions
-	eEventFilter_tags                                                                            smithy.SchemaExtensions
-	eEventFilter_eventStatusCodes                                                                smithy.SchemaExtensions
-	eEventFilter_personas                                                                        smithy.SchemaExtensions
-	e_EventList                                                                                  smithy.SchemaExtensions
-	e_EventList_member                                                                           smithy.SchemaExtensions
-	e_eventMetadata                                                                              smithy.SchemaExtensions
-	e_eventMetadata_key                                                                          smithy.SchemaExtensions
-	e_eventMetadata_value                                                                        smithy.SchemaExtensions
-	eEventPersona                                                                                smithy.SchemaExtensions
-	eEventPersona_OPERATIONS                                                                     smithy.SchemaExtensions
-	eEventPersona_SECURITY                                                                       smithy.SchemaExtensions
-	eEventPersona_BILLING                                                                        smithy.SchemaExtensions
-	e_EventPersonaList                                                                           smithy.SchemaExtensions
-	e_EventPersonaList_member                                                                    smithy.SchemaExtensions
-	eeventScopeCode                                                                              smithy.SchemaExtensions
-	eeventScopeCode_PUBLIC                                                                       smithy.SchemaExtensions
-	eeventScopeCode_ACCOUNT_SPECIFIC                                                             smithy.SchemaExtensions
-	eeventScopeCode_NONE                                                                         smithy.SchemaExtensions
-	eeventStatusCode                                                                             smithy.SchemaExtensions
-	eeventStatusCode_OPEN                                                                        smithy.SchemaExtensions
-	eeventStatusCode_CLOSED                                                                      smithy.SchemaExtensions
-	eeventStatusCode_UPCOMING                                                                    smithy.SchemaExtensions
-	e_eventStatusCodeList                                                                        smithy.SchemaExtensions
-	e_eventStatusCodeList_member                                                                 smithy.SchemaExtensions
-	eEventType                                                                                   smithy.SchemaExtensions
-	eEventType_service                                                                           smithy.SchemaExtensions
-	eEventType_code                                                                              smithy.SchemaExtensions
-	eEventType_category                                                                          smithy.SchemaExtensions
-	eEventType_actionability                                                                     smithy.SchemaExtensions
-	eEventType_personas                                                                          smithy.SchemaExtensions
-	e_EventType2                                                                                 smithy.SchemaExtensions
-	eEventTypeActionability                                                                      smithy.SchemaExtensions
-	eEventTypeActionability_ACTION_REQUIRED                                                      smithy.SchemaExtensions
-	eEventTypeActionability_ACTION_MAY_BE_REQUIRED                                               smithy.SchemaExtensions
-	eEventTypeActionability_INFORMATIONAL                                                        smithy.SchemaExtensions
-	e_EventTypeActionabilityList                                                                 smithy.SchemaExtensions
-	e_EventTypeActionabilityList_member                                                          smithy.SchemaExtensions
-	eeventTypeCategory                                                                           smithy.SchemaExtensions
-	eeventTypeCategory_ISSUE                                                                     smithy.SchemaExtensions
-	eeventTypeCategory_ACCOUNT_NOTIFICATION                                                      smithy.SchemaExtensions
-	eeventTypeCategory_SCHEDULED_CHANGE                                                          smithy.SchemaExtensions
-	eeventTypeCategory_INVESTIGATION                                                             smithy.SchemaExtensions
-	e_EventTypeCategoryList                                                                      smithy.SchemaExtensions
-	e_EventTypeCategoryList_member                                                               smithy.SchemaExtensions
-	e_eventTypeCategoryList2                                                                     smithy.SchemaExtensions
-	e_eventTypeCategoryList2_member                                                              smithy.SchemaExtensions
-	e_eventTypeCode                                                                              smithy.SchemaExtensions
-	e_EventTypeCodeList                                                                          smithy.SchemaExtensions
-	e_EventTypeCodeList_member                                                                   smithy.SchemaExtensions
-	eEventTypeFilter                                                                             smithy.SchemaExtensions
-	eEventTypeFilter_eventTypeCodes                                                              smithy.SchemaExtensions
-	eEventTypeFilter_services                                                                    smithy.SchemaExtensions
-	eEventTypeFilter_eventTypeCategories                                                         smithy.SchemaExtensions
-	eEventTypeFilter_actionabilities                                                             smithy.SchemaExtensions
-	eEventTypeFilter_personas                                                                    smithy.SchemaExtensions
-	e_EventTypeList                                                                              smithy.SchemaExtensions
-	e_EventTypeList_member                                                                       smithy.SchemaExtensions
-	e_eventTypeList2                                                                             smithy.SchemaExtensions
-	e_eventTypeList2_member                                                                      smithy.SchemaExtensions
-	eEventTypePersona                                                                            smithy.SchemaExtensions
-	eEventTypePersona_OPERATIONS                                                                 smithy.SchemaExtensions
-	eEventTypePersona_SECURITY                                                                   smithy.SchemaExtensions
-	eEventTypePersona_BILLING                                                                    smithy.SchemaExtensions
-	e_EventTypePersonaList                                                                       smithy.SchemaExtensions
-	e_EventTypePersonaList_member                                                                smithy.SchemaExtensions
-	e_healthServiceAccessStatusForOrganization                                                   smithy.SchemaExtensions
-	e_ImpactRiskList                                                                             smithy.SchemaExtensions
-	e_ImpactRiskList_member                                                                      smithy.SchemaExtensions
-	eInvalidPaginationToken                                                                      smithy.SchemaExtensions
-	eInvalidPaginationToken_message                                                              smithy.SchemaExtensions
-	eLifecycleEvent                                                                              smithy.SchemaExtensions
-	eLifecycleEvent_lifecycleEventType                                                           smithy.SchemaExtensions
-	eLifecycleEvent_date                                                                         smithy.SchemaExtensions
-	eLifecycleEvent_regions                                                                      smithy.SchemaExtensions
-	eLifecycleEvent_impactRisks                                                                  smithy.SchemaExtensions
-	eLifecycleEvent_description                                                                  smithy.SchemaExtensions
-	e_LifecycleEventList                                                                         smithy.SchemaExtensions
-	e_LifecycleEventList_member                                                                  smithy.SchemaExtensions
-	e_LifecycleMaxResults                                                                        smithy.SchemaExtensions
-	e_locale                                                                                     smithy.SchemaExtensions
-	e_maxResults                                                                                 smithy.SchemaExtensions
-	e_maxResultsLowerRange                                                                       smithy.SchemaExtensions
-	e_metadataKey                                                                                smithy.SchemaExtensions
-	e_metadataValue                                                                              smithy.SchemaExtensions
-	e_nextToken                                                                                  smithy.SchemaExtensions
-	e_OrganizationAccountIdsList                                                                 smithy.SchemaExtensions
-	e_OrganizationAccountIdsList_member                                                          smithy.SchemaExtensions
-	eOrganizationAffectedEntitiesErrorItem                                                       smithy.SchemaExtensions
-	eOrganizationAffectedEntitiesErrorItem_awsAccountId                                          smithy.SchemaExtensions
-	eOrganizationAffectedEntitiesErrorItem_eventArn                                              smithy.SchemaExtensions
-	eOrganizationAffectedEntitiesErrorItem_errorName                                             smithy.SchemaExtensions
-	eOrganizationAffectedEntitiesErrorItem_errorMessage                                          smithy.SchemaExtensions
-	e_OrganizationEntityAccountFiltersList                                                       smithy.SchemaExtensions
-	e_OrganizationEntityAccountFiltersList_member                                                smithy.SchemaExtensions
-	eOrganizationEntityAggregate                                                                 smithy.SchemaExtensions
-	eOrganizationEntityAggregate_eventArn                                                        smithy.SchemaExtensions
-	eOrganizationEntityAggregate_count                                                           smithy.SchemaExtensions
-	eOrganizationEntityAggregate_statuses                                                        smithy.SchemaExtensions
-	eOrganizationEntityAggregate_accounts                                                        smithy.SchemaExtensions
-	eOrganizationEntityAggregateFilter                                                           smithy.SchemaExtensions
-	eOrganizationEntityAggregateFilter_tags                                                      smithy.SchemaExtensions
-	e_OrganizationEntityAggregatesList                                                           smithy.SchemaExtensions
-	e_OrganizationEntityAggregatesList_member                                                    smithy.SchemaExtensions
-	e_OrganizationEntityAggregateTagFilter                                                       smithy.SchemaExtensions
-	e_OrganizationEntityAggregateTagFilter_key                                                   smithy.SchemaExtensions
-	e_OrganizationEntityAggregateTagFilter_value                                                 smithy.SchemaExtensions
-	e_OrganizationEntityAggregateTagValueList                                                    smithy.SchemaExtensions
-	e_OrganizationEntityAggregateTagValueList_member                                             smithy.SchemaExtensions
-	e_OrganizationEntityFiltersList                                                              smithy.SchemaExtensions
-	e_OrganizationEntityFiltersList_member                                                       smithy.SchemaExtensions
-	eOrganizationEvent                                                                           smithy.SchemaExtensions
-	eOrganizationEvent_arn                                                                       smithy.SchemaExtensions
-	eOrganizationEvent_service                                                                   smithy.SchemaExtensions
-	eOrganizationEvent_eventTypeCode                                                             smithy.SchemaExtensions
-	eOrganizationEvent_eventTypeCategory                                                         smithy.SchemaExtensions
-	eOrganizationEvent_eventScopeCode                                                            smithy.SchemaExtensions
-	eOrganizationEvent_region                                                                    smithy.SchemaExtensions
-	eOrganizationEvent_startTime                                                                 smithy.SchemaExtensions
-	eOrganizationEvent_endTime                                                                   smithy.SchemaExtensions
-	eOrganizationEvent_lastUpdatedTime                                                           smithy.SchemaExtensions
-	eOrganizationEvent_statusCode                                                                smithy.SchemaExtensions
-	eOrganizationEvent_actionability                                                             smithy.SchemaExtensions
-	eOrganizationEvent_personas                                                                  smithy.SchemaExtensions
-	e_OrganizationEventArnsList                                                                  smithy.SchemaExtensions
-	e_OrganizationEventArnsList_member                                                           smithy.SchemaExtensions
-	e_OrganizationEventDetailFiltersList                                                         smithy.SchemaExtensions
-	e_OrganizationEventDetailFiltersList_member                                                  smithy.SchemaExtensions
-	eOrganizationEventDetails                                                                    smithy.SchemaExtensions
-	eOrganizationEventDetails_awsAccountId                                                       smithy.SchemaExtensions
-	eOrganizationEventDetails_event                                                              smithy.SchemaExtensions
-	eOrganizationEventDetails_eventDescription                                                   smithy.SchemaExtensions
-	eOrganizationEventDetails_eventMetadata                                                      smithy.SchemaExtensions
-	eOrganizationEventDetailsErrorItem                                                           smithy.SchemaExtensions
-	eOrganizationEventDetailsErrorItem_awsAccountId                                              smithy.SchemaExtensions
-	eOrganizationEventDetailsErrorItem_eventArn                                                  smithy.SchemaExtensions
-	eOrganizationEventDetailsErrorItem_errorName                                                 smithy.SchemaExtensions
-	eOrganizationEventDetailsErrorItem_errorMessage                                              smithy.SchemaExtensions
-	eOrganizationEventFilter                                                                     smithy.SchemaExtensions
-	eOrganizationEventFilter_actionabilities                                                     smithy.SchemaExtensions
-	eOrganizationEventFilter_eventTypeCodes                                                      smithy.SchemaExtensions
-	eOrganizationEventFilter_awsAccountIds                                                       smithy.SchemaExtensions
-	eOrganizationEventFilter_services                                                            smithy.SchemaExtensions
-	eOrganizationEventFilter_regions                                                             smithy.SchemaExtensions
-	eOrganizationEventFilter_startTime                                                           smithy.SchemaExtensions
-	eOrganizationEventFilter_endTime                                                             smithy.SchemaExtensions
-	eOrganizationEventFilter_lastUpdatedTime                                                     smithy.SchemaExtensions
-	eOrganizationEventFilter_entityArns                                                          smithy.SchemaExtensions
-	eOrganizationEventFilter_entityValues                                                        smithy.SchemaExtensions
-	eOrganizationEventFilter_eventTypeCategories                                                 smithy.SchemaExtensions
-	eOrganizationEventFilter_eventStatusCodes                                                    smithy.SchemaExtensions
-	eOrganizationEventFilter_personas                                                            smithy.SchemaExtensions
-	eOrganizationEventFilter_tags                                                                smithy.SchemaExtensions
-	e_OrganizationEventList                                                                      smithy.SchemaExtensions
-	e_OrganizationEventList_member                                                               smithy.SchemaExtensions
-	e_OrganizationEventTagFilter                                                                 smithy.SchemaExtensions
-	e_OrganizationEventTagFilter_key                                                             smithy.SchemaExtensions
-	e_OrganizationEventTagFilter_value                                                           smithy.SchemaExtensions
-	e_OrganizationEventTagValueList                                                              smithy.SchemaExtensions
-	e_OrganizationEventTagValueList_member                                                       smithy.SchemaExtensions
-	eOrganizationTag                                                                             smithy.SchemaExtensions
-	eOrganizationTag_key                                                                         smithy.SchemaExtensions
-	eOrganizationTag_value                                                                       smithy.SchemaExtensions
-	eOrganizationTag_type                                                                        smithy.SchemaExtensions
-	eOrganizationTagKey                                                                          smithy.SchemaExtensions
-	eOrganizationTagKey_key                                                                      smithy.SchemaExtensions
-	eOrganizationTagKey_enabledForEventBridge                                                    smithy.SchemaExtensions
-	eOrganizationTagKey_status                                                                   smithy.SchemaExtensions
-	e_OrganizationTagKey2                                                                        smithy.SchemaExtensions
-	e_OrganizationTagKeyList                                                                     smithy.SchemaExtensions
-	e_OrganizationTagKeyList_member                                                              smithy.SchemaExtensions
-	e_OrganizationTagList                                                                        smithy.SchemaExtensions
-	e_OrganizationTagList_member                                                                 smithy.SchemaExtensions
-	eOrganizationTagType                                                                         smithy.SchemaExtensions
-	eOrganizationTagType_ORGANIZATION_RESOURCE_TAG                                               smithy.SchemaExtensions
-	eOrganizationTagType_ORGANIZATION_ACCOUNT_TAG                                                smithy.SchemaExtensions
-	e_OrganizationTagTypeFilter                                                                  smithy.SchemaExtensions
-	e_OrganizationTagTypeFilter_member                                                           smithy.SchemaExtensions
-	e_region                                                                                     smithy.SchemaExtensions
-	e_regionList                                                                                 smithy.SchemaExtensions
-	e_regionList_member                                                                          smithy.SchemaExtensions
-	eResourceTagKey                                                                              smithy.SchemaExtensions
-	eResourceTagKey_key                                                                          smithy.SchemaExtensions
-	eResourceTagKey_enabledForEventBridge                                                        smithy.SchemaExtensions
-	eResourceTagKey_status                                                                       smithy.SchemaExtensions
-	e_ResourceTagKey2                                                                            smithy.SchemaExtensions
-	e_ResourceTagKeyList                                                                         smithy.SchemaExtensions
-	e_ResourceTagKeyList_member                                                                  smithy.SchemaExtensions
-	e_ResourceTagSet                                                                             smithy.SchemaExtensions
-	e_ResourceTagSet_key                                                                         smithy.SchemaExtensions
-	e_ResourceTagSet_value                                                                       smithy.SchemaExtensions
-	e_ResourceTagValue                                                                           smithy.SchemaExtensions
-	e_service                                                                                    smithy.SchemaExtensions
-	eServiceLifecycle                                                                            smithy.SchemaExtensions
-	eServiceLifecycle_service                                                                    smithy.SchemaExtensions
-	eServiceLifecycle_version                                                                    smithy.SchemaExtensions
-	eServiceLifecycle_title                                                                      smithy.SchemaExtensions
-	eServiceLifecycle_recommendedVersion                                                         smithy.SchemaExtensions
-	eServiceLifecycle_lifecycleEvents                                                            smithy.SchemaExtensions
-	eServiceLifecycleFilter                                                                      smithy.SchemaExtensions
-	eServiceLifecycleFilter_service                                                              smithy.SchemaExtensions
-	e_ServiceLifecycleList                                                                       smithy.SchemaExtensions
-	e_ServiceLifecycleList_member                                                                smithy.SchemaExtensions
-	e_serviceList                                                                                smithy.SchemaExtensions
-	e_serviceList_member                                                                         smithy.SchemaExtensions
-	e_string                                                                                     smithy.SchemaExtensions
-	e_TagFilterKey                                                                               smithy.SchemaExtensions
-	e_TagFilterValue                                                                             smithy.SchemaExtensions
-	e_tagKey                                                                                     smithy.SchemaExtensions
-	eTagKeyForOrganization                                                                       smithy.SchemaExtensions
-	eTagKeyForOrganization_key                                                                   smithy.SchemaExtensions
-	eTagKeyForOrganization_enabledForEventBridge                                                 smithy.SchemaExtensions
-	eTagKeyStatus                                                                                smithy.SchemaExtensions
-	eTagKeyStatus_PENDING                                                                        smithy.SchemaExtensions
-	eTagKeyStatus_ACTIVE                                                                         smithy.SchemaExtensions
-	eTagsOnboardingStatus                                                                        smithy.SchemaExtensions
-	eTagsOnboardingStatus_ENABLED                                                                smithy.SchemaExtensions
-	eTagsOnboardingStatus_DISABLED                                                               smithy.SchemaExtensions
-	eTagsOnboardingStatusForOrganization                                                         smithy.SchemaExtensions
-	eTagsOnboardingStatusForOrganization_ENABLED                                                 smithy.SchemaExtensions
-	eTagsOnboardingStatusForOrganization_DISABLED                                                smithy.SchemaExtensions
-	e_tagValue                                                                                   smithy.SchemaExtensions
-	e_timestamp                                                                                  smithy.SchemaExtensions
-	eUnsupportedLocale                                                                           smithy.SchemaExtensions
-	eUnsupportedLocale_message                                                                   smithy.SchemaExtensions
-	eConfigureTagsForOrganizationRequest                                                         smithy.SchemaExtensions
-	eConfigureTagsForOrganizationRequest_tagKeys                                                 smithy.SchemaExtensions
-	eConfigureTagsForOrganizationResponse                                                        smithy.SchemaExtensions
-	eConfigureTagsForOrganizationResponse_configuredTagKeys                                      smithy.SchemaExtensions
-	eConfigureTagsRequest                                                                        smithy.SchemaExtensions
-	eConfigureTagsRequest_tagKeys                                                                smithy.SchemaExtensions
-	eConfigureTagsResponse                                                                       smithy.SchemaExtensions
-	eConfigureTagsResponse_configuredTagKeys                                                     smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationRequest                                              smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationRequest_eventArn                                     smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationRequest_nextToken                                    smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationRequest_maxResults                                   smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationRequest_filter                                       smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationResponse                                             smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationResponse_affectedAccounts                            smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities                     smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationResponse_eventScopeCode                              smithy.SchemaExtensions
-	eDescribeAffectedAccountsForOrganizationResponse_nextToken                                   smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationRequest                                              smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters                    smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationRequest_locale                                       smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationRequest_nextToken                                    smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationRequest_maxResults                                   smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters             smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationResponse                                             smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationResponse_entities                                    smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationResponse_failedSet                                   smithy.SchemaExtensions
-	eDescribeAffectedEntitiesForOrganizationResponse_nextToken                                   smithy.SchemaExtensions
-	eDescribeAffectedEntitiesRequest                                                             smithy.SchemaExtensions
-	eDescribeAffectedEntitiesRequest_filter                                                      smithy.SchemaExtensions
-	eDescribeAffectedEntitiesRequest_locale                                                      smithy.SchemaExtensions
-	eDescribeAffectedEntitiesRequest_nextToken                                                   smithy.SchemaExtensions
-	eDescribeAffectedEntitiesRequest_maxResults                                                  smithy.SchemaExtensions
-	eDescribeAffectedEntitiesResponse                                                            smithy.SchemaExtensions
-	eDescribeAffectedEntitiesResponse_entities                                                   smithy.SchemaExtensions
-	eDescribeAffectedEntitiesResponse_nextToken                                                  smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganizationRequest                                              smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganizationRequest_eventArns                                    smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganizationRequest_awsAccountIds                                smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganizationRequest_filter                                       smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganizationResponse                                             smithy.SchemaExtensions
-	eDescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates                smithy.SchemaExtensions
-	eDescribeEntityAggregatesRequest                                                             smithy.SchemaExtensions
-	eDescribeEntityAggregatesRequest_eventArns                                                   smithy.SchemaExtensions
-	eDescribeEntityAggregatesRequest_filter                                                      smithy.SchemaExtensions
-	eDescribeEntityAggregatesResponse                                                            smithy.SchemaExtensions
-	eDescribeEntityAggregatesResponse_entityAggregates                                           smithy.SchemaExtensions
-	eDescribeEventAggregatesRequest                                                              smithy.SchemaExtensions
-	eDescribeEventAggregatesRequest_filter                                                       smithy.SchemaExtensions
-	eDescribeEventAggregatesRequest_aggregateField                                               smithy.SchemaExtensions
-	eDescribeEventAggregatesRequest_maxResults                                                   smithy.SchemaExtensions
-	eDescribeEventAggregatesRequest_nextToken                                                    smithy.SchemaExtensions
-	eDescribeEventAggregatesResponse                                                             smithy.SchemaExtensions
-	eDescribeEventAggregatesResponse_eventAggregates                                             smithy.SchemaExtensions
-	eDescribeEventAggregatesResponse_nextToken                                                   smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganizationRequest                                                  smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters                   smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganizationRequest_locale                                           smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganizationResponse                                                 smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganizationResponse_successfulSet                                   smithy.SchemaExtensions
-	eDescribeEventDetailsForOrganizationResponse_failedSet                                       smithy.SchemaExtensions
-	eDescribeEventDetailsRequest                                                                 smithy.SchemaExtensions
-	eDescribeEventDetailsRequest_eventArns                                                       smithy.SchemaExtensions
-	eDescribeEventDetailsRequest_locale                                                          smithy.SchemaExtensions
-	eDescribeEventDetailsResponse                                                                smithy.SchemaExtensions
-	eDescribeEventDetailsResponse_successfulSet                                                  smithy.SchemaExtensions
-	eDescribeEventDetailsResponse_failedSet                                                      smithy.SchemaExtensions
-	eDescribeEventsForOrganizationRequest                                                        smithy.SchemaExtensions
-	eDescribeEventsForOrganizationRequest_filter                                                 smithy.SchemaExtensions
-	eDescribeEventsForOrganizationRequest_nextToken                                              smithy.SchemaExtensions
-	eDescribeEventsForOrganizationRequest_maxResults                                             smithy.SchemaExtensions
-	eDescribeEventsForOrganizationRequest_locale                                                 smithy.SchemaExtensions
-	eDescribeEventsForOrganizationResponse                                                       smithy.SchemaExtensions
-	eDescribeEventsForOrganizationResponse_events                                                smithy.SchemaExtensions
-	eDescribeEventsForOrganizationResponse_nextToken                                             smithy.SchemaExtensions
-	eDescribeEventsRequest                                                                       smithy.SchemaExtensions
-	eDescribeEventsRequest_filter                                                                smithy.SchemaExtensions
-	eDescribeEventsRequest_nextToken                                                             smithy.SchemaExtensions
-	eDescribeEventsRequest_maxResults                                                            smithy.SchemaExtensions
-	eDescribeEventsRequest_locale                                                                smithy.SchemaExtensions
-	eDescribeEventsResponse                                                                      smithy.SchemaExtensions
-	eDescribeEventsResponse_events                                                               smithy.SchemaExtensions
-	eDescribeEventsResponse_nextToken                                                            smithy.SchemaExtensions
-	eDescribeEventTypesRequest                                                                   smithy.SchemaExtensions
-	eDescribeEventTypesRequest_filter                                                            smithy.SchemaExtensions
-	eDescribeEventTypesRequest_locale                                                            smithy.SchemaExtensions
-	eDescribeEventTypesRequest_nextToken                                                         smithy.SchemaExtensions
-	eDescribeEventTypesRequest_maxResults                                                        smithy.SchemaExtensions
-	eDescribeEventTypesResponse                                                                  smithy.SchemaExtensions
-	eDescribeEventTypesResponse_eventTypes                                                       smithy.SchemaExtensions
-	eDescribeEventTypesResponse_nextToken                                                        smithy.SchemaExtensions
-	eDescribeHealthServiceStatusForOrganizationResponse                                          smithy.SchemaExtensions
-	eDescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization smithy.SchemaExtensions
-	eDescribeServiceLifecycleRequest                                                             smithy.SchemaExtensions
-	eDescribeServiceLifecycleRequest_filter                                                      smithy.SchemaExtensions
-	eDescribeServiceLifecycleRequest_nextToken                                                   smithy.SchemaExtensions
-	eDescribeServiceLifecycleRequest_maxResults                                                  smithy.SchemaExtensions
-	eDescribeServiceLifecycleResponse                                                            smithy.SchemaExtensions
-	eDescribeServiceLifecycleResponse_serviceLifecycles                                          smithy.SchemaExtensions
-	eDescribeServiceLifecycleResponse_nextToken                                                  smithy.SchemaExtensions
-	eDescribeTagKeysForOrganizationResponse                                                      smithy.SchemaExtensions
-	eDescribeTagKeysForOrganizationResponse_keys                                                 smithy.SchemaExtensions
-	eDescribeTagKeysResponse                                                                     smithy.SchemaExtensions
-	eDescribeTagKeysResponse_keys                                                                smithy.SchemaExtensions
-	eDescribeTagsForOrganizationRequest                                                          smithy.SchemaExtensions
-	eDescribeTagsForOrganizationRequest_filter                                                   smithy.SchemaExtensions
-	eDescribeTagsForOrganizationRequest_nextToken                                                smithy.SchemaExtensions
-	eDescribeTagsForOrganizationRequest_maxResults                                               smithy.SchemaExtensions
-	eDescribeTagsForOrganizationResponse                                                         smithy.SchemaExtensions
-	eDescribeTagsForOrganizationResponse_tags                                                    smithy.SchemaExtensions
-	eDescribeTagsForOrganizationResponse_nextToken                                               smithy.SchemaExtensions
-	eDescribeTagsRequest                                                                         smithy.SchemaExtensions
-	eDescribeTagsRequest_nextToken                                                               smithy.SchemaExtensions
-	eDescribeTagsRequest_maxResults                                                              smithy.SchemaExtensions
-	eDescribeTagsOnboardingStatusForOrganizationResponse                                         smithy.SchemaExtensions
-	eDescribeTagsOnboardingStatusForOrganizationResponse_status                                  smithy.SchemaExtensions
-	eDescribeTagsOnboardingStatusResponse                                                        smithy.SchemaExtensions
-	eDescribeTagsOnboardingStatusResponse_status                                                 smithy.SchemaExtensions
-	eDescribeTagsResponse                                                                        smithy.SchemaExtensions
-	eDescribeTagsResponse_tags                                                                   smithy.SchemaExtensions
-	eDescribeTagsResponse_nextToken                                                              smithy.SchemaExtensions
+const ns = "com.amazonaws.health"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iConfigureTags                                       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTags"}
-	iConfigureTagsForOrganization                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsForOrganization"}
-	iDescribeAffectedAccountsForOrganization             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedAccountsForOrganization"}
-	iDescribeAffectedEntities                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntities"}
-	iDescribeAffectedEntitiesForOrganization             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesForOrganization"}
-	iDescribeEntityAggregates                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregates"}
-	iDescribeEntityAggregatesForOrganization             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesForOrganization"}
-	iDescribeEventAggregates                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventAggregates"}
-	iDescribeEventDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetails"}
-	iDescribeEventDetailsForOrganization                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsForOrganization"}
-	iDescribeEvents                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEvents"}
-	iDescribeEventsForOrganization                       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsForOrganization"}
-	iDescribeEventTypes                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventTypes"}
-	iDescribeHealthServiceStatusForOrganization          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeHealthServiceStatusForOrganization"}
-	iDescribeServiceLifecycle                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeServiceLifecycle"}
-	iDescribeTagKeys                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagKeys"}
-	iDescribeTagKeysForOrganization                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagKeysForOrganization"}
-	iDescribeTags                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTags"}
-	iDescribeTagsForOrganization                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsForOrganization"}
-	iDescribeTagsOnboardingStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsOnboardingStatus"}
-	iDescribeTagsOnboardingStatusForOrganization         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsOnboardingStatusForOrganization"}
-	iDisableHealthServiceAccessForOrganization           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DisableHealthServiceAccessForOrganization"}
-	iDisableTags                                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DisableTags"}
-	iDisableTagsForOrganization                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DisableTagsForOrganization"}
-	iEnableHealthServiceAccessForOrganization            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EnableHealthServiceAccessForOrganization"}
-	iEnableTags                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EnableTags"}
-	iEnableTagsForOrganization                           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EnableTagsForOrganization"}
-	i_AWSHealth_20160804                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AWSHealth_20160804"}
-	iAccountEntity                                       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountEntity"}
-	iAccountEntityAggregate                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountEntityAggregate"}
-	i_AccountEntityAggregatesList                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountEntityAggregatesList"}
-	i_accountId                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "accountId"}
-	iAccountTag                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountTag"}
-	i_AccountTagKey                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountTagKey"}
-	i_AccountTagList                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountTagList"}
-	i_AccountTagSet                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountTagSet"}
-	iAccountTagType                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountTagType"}
-	i_AccountTagValue                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AccountTagValue"}
-	i_AffectedAccountEntityList                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedAccountEntityList"}
-	iAffectedAccountFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedAccountFilter"}
-	i_AffectedAccountsForOrganizationTagFilter           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedAccountsForOrganizationTagFilter"}
-	i_AffectedAccountsForOrganizationTagValueList        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedAccountsForOrganizationTagValueList"}
-	i_affectedAccountsList                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "affectedAccountsList"}
-	i_AffectedEntitiesForOrganizationTagFilter           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedEntitiesForOrganizationTagFilter"}
-	i_AffectedEntitiesForOrganizationTagValueList        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedEntitiesForOrganizationTagValueList"}
-	iAffectedEntity                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "AffectedEntity"}
-	i_aggregateValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "aggregateValue"}
-	i_availabilityZone                                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "availabilityZone"}
-	i_availabilityZones                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "availabilityZones"}
-	i_awsAccountIdsList                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "awsAccountIdsList"}
-	i_Boolean                                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "Boolean"}
-	iConcurrentModificationException                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConcurrentModificationException"}
-	i_ConfigureTagsForOrganizationResponseTagKeyList     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsForOrganizationResponseTagKeyList"}
-	i_ConfigureTagsForOrganizationTagKeyList             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsForOrganizationTagKeyList"}
-	i_ConfigureTagsRequestTagKeyList                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsRequestTagKeyList"}
-	i_ConfigureTagsResourceTagKeyList                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsResourceTagKeyList"}
-	iConfigureTagsTagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsTagKey"}
-	i_count                                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "count"}
-	iDateTimeRange                                       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DateTimeRange"}
-	i_dateTimeRangeList                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "dateTimeRangeList"}
-	i_DescribeAffectedEntitiesForOrganizationFailedSet   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesForOrganizationFailedSet"}
-	i_DescribeAffectedEntitiesTagFilter                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesTagFilter"}
-	i_DescribeAffectedEntitiesTagValueList               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesTagValueList"}
-	i_DescribeEntityAggregatesTagFilter                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesTagFilter"}
-	i_DescribeEntityAggregatesTagValueList               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesTagValueList"}
-	i_DescribeEventDetailsFailedSet                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsFailedSet"}
-	i_DescribeEventDetailsForOrganizationFailedSet       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsForOrganizationFailedSet"}
-	i_DescribeEventDetailsForOrganizationSuccessfulSet   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsForOrganizationSuccessfulSet"}
-	i_DescribeEventDetailsSuccessfulSet                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsSuccessfulSet"}
-	i_DescribeEventsTagFilter                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsTagFilter"}
-	i_DescribeEventsTagValueList                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsTagValueList"}
-	iDescribeTagsForOrganizationFilter                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsForOrganizationFilter"}
-	iEntityAccountFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EntityAccountFilter"}
-	iEntityAggregate                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EntityAggregate"}
-	iEntityAggregateFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EntityAggregateFilter"}
-	i_EntityAggregateList                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EntityAggregateList"}
-	i_entityArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityArn"}
-	i_entityArnList                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityArnList"}
-	iEntityFilter                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EntityFilter"}
-	i_EntityList                                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EntityList"}
-	i_entityMetadata                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityMetadata"}
-	i_entityMetadataKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityMetadataKey"}
-	i_entityMetadataValue                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityMetadataValue"}
-	ientityStatusCode                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityStatusCode"}
-	i_entityStatusCodeList                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityStatusCodeList"}
-	i_entityStatuses                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityStatuses"}
-	i_entityUrl                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityUrl"}
-	i_entityValue                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityValue"}
-	i_entityValueList                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "entityValueList"}
-	iEvent                                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "Event"}
-	iEventAccountFilter                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventAccountFilter"}
-	iEventActionability                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventActionability"}
-	i_EventActionabilityList                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventActionabilityList"}
-	iEventAggregate                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventAggregate"}
-	ieventAggregateField                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventAggregateField"}
-	i_EventAggregateList                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventAggregateList"}
-	i_eventArn                                           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventArn"}
-	i_eventArnList                                       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventArnList"}
-	i_EventArnsList                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventArnsList"}
-	iEventDescription                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventDescription"}
-	i_EventDescription2                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventDescription2"}
-	iEventDetails                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventDetails"}
-	iEventDetailsErrorItem                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventDetailsErrorItem"}
-	iEventFilter                                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventFilter"}
-	i_EventList                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventList"}
-	i_eventMetadata                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventMetadata"}
-	iEventPersona                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventPersona"}
-	i_EventPersonaList                                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventPersonaList"}
-	ieventScopeCode                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventScopeCode"}
-	ieventStatusCode                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventStatusCode"}
-	i_eventStatusCodeList                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventStatusCodeList"}
-	iEventType                                           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventType"}
-	i_EventType2                                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventType2"}
-	iEventTypeActionability                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypeActionability"}
-	i_EventTypeActionabilityList                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypeActionabilityList"}
-	ieventTypeCategory                                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventTypeCategory"}
-	i_EventTypeCategoryList                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypeCategoryList"}
-	i_eventTypeCategoryList2                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventTypeCategoryList2"}
-	i_eventTypeCode                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventTypeCode"}
-	i_EventTypeCodeList                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypeCodeList"}
-	iEventTypeFilter                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypeFilter"}
-	i_EventTypeList                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypeList"}
-	i_eventTypeList2                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "eventTypeList2"}
-	iEventTypePersona                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypePersona"}
-	i_EventTypePersonaList                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "EventTypePersonaList"}
-	i_healthServiceAccessStatusForOrganization           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "healthServiceAccessStatusForOrganization"}
-	i_ImpactRiskList                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ImpactRiskList"}
-	iInvalidPaginationToken                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "InvalidPaginationToken"}
-	iLifecycleEvent                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "LifecycleEvent"}
-	i_LifecycleEventList                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "LifecycleEventList"}
-	i_LifecycleMaxResults                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "LifecycleMaxResults"}
-	i_locale                                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "locale"}
-	i_maxResults                                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "maxResults"}
-	i_maxResultsLowerRange                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "maxResultsLowerRange"}
-	i_metadataKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "metadataKey"}
-	i_metadataValue                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "metadataValue"}
-	i_nextToken                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "nextToken"}
-	i_OrganizationAccountIdsList                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationAccountIdsList"}
-	iOrganizationAffectedEntitiesErrorItem               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationAffectedEntitiesErrorItem"}
-	i_OrganizationEntityAccountFiltersList               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityAccountFiltersList"}
-	iOrganizationEntityAggregate                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityAggregate"}
-	iOrganizationEntityAggregateFilter                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityAggregateFilter"}
-	i_OrganizationEntityAggregatesList                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityAggregatesList"}
-	i_OrganizationEntityAggregateTagFilter               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityAggregateTagFilter"}
-	i_OrganizationEntityAggregateTagValueList            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityAggregateTagValueList"}
-	i_OrganizationEntityFiltersList                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEntityFiltersList"}
-	iOrganizationEvent                                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEvent"}
-	i_OrganizationEventArnsList                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventArnsList"}
-	i_OrganizationEventDetailFiltersList                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventDetailFiltersList"}
-	iOrganizationEventDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventDetails"}
-	iOrganizationEventDetailsErrorItem                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventDetailsErrorItem"}
-	iOrganizationEventFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventFilter"}
-	i_OrganizationEventList                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventList"}
-	i_OrganizationEventTagFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventTagFilter"}
-	i_OrganizationEventTagValueList                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationEventTagValueList"}
-	iOrganizationTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTag"}
-	iOrganizationTagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTagKey"}
-	i_OrganizationTagKey2                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTagKey2"}
-	i_OrganizationTagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTagKeyList"}
-	i_OrganizationTagList                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTagList"}
-	iOrganizationTagType                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTagType"}
-	i_OrganizationTagTypeFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "OrganizationTagTypeFilter"}
-	i_region                                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "region"}
-	i_regionList                                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "regionList"}
-	iResourceTagKey                                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ResourceTagKey"}
-	i_ResourceTagKey2                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ResourceTagKey2"}
-	i_ResourceTagKeyList                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ResourceTagKeyList"}
-	i_ResourceTagSet                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ResourceTagSet"}
-	i_ResourceTagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ResourceTagValue"}
-	i_service                                            = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "service"}
-	iServiceLifecycle                                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ServiceLifecycle"}
-	iServiceLifecycleFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ServiceLifecycleFilter"}
-	i_ServiceLifecycleList                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ServiceLifecycleList"}
-	i_serviceList                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "serviceList"}
-	i_string                                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "string"}
-	i_TagFilterKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "TagFilterKey"}
-	i_TagFilterValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "TagFilterValue"}
-	i_tagKey                                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "tagKey"}
-	iTagKeyForOrganization                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "TagKeyForOrganization"}
-	iTagKeyStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "TagKeyStatus"}
-	iTagsOnboardingStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "TagsOnboardingStatus"}
-	iTagsOnboardingStatusForOrganization                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "TagsOnboardingStatusForOrganization"}
-	i_tagValue                                           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "tagValue"}
-	i_timestamp                                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "timestamp"}
-	iUnsupportedLocale                                   = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "UnsupportedLocale"}
-	iConfigureTagsForOrganizationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsForOrganizationRequest"}
-	iConfigureTagsForOrganizationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsForOrganizationResponse"}
-	iConfigureTagsRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsRequest"}
-	iConfigureTagsResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "ConfigureTagsResponse"}
-	iDescribeAffectedAccountsForOrganizationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedAccountsForOrganizationRequest"}
-	iDescribeAffectedAccountsForOrganizationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedAccountsForOrganizationResponse"}
-	iDescribeAffectedEntitiesForOrganizationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesForOrganizationRequest"}
-	iDescribeAffectedEntitiesForOrganizationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesForOrganizationResponse"}
-	iDescribeAffectedEntitiesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesRequest"}
-	iDescribeAffectedEntitiesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeAffectedEntitiesResponse"}
-	iDescribeEntityAggregatesForOrganizationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesForOrganizationRequest"}
-	iDescribeEntityAggregatesForOrganizationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesForOrganizationResponse"}
-	iDescribeEntityAggregatesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesRequest"}
-	iDescribeEntityAggregatesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEntityAggregatesResponse"}
-	iDescribeEventAggregatesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventAggregatesRequest"}
-	iDescribeEventAggregatesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventAggregatesResponse"}
-	iDescribeEventDetailsForOrganizationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsForOrganizationRequest"}
-	iDescribeEventDetailsForOrganizationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsForOrganizationResponse"}
-	iDescribeEventDetailsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsRequest"}
-	iDescribeEventDetailsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventDetailsResponse"}
-	iDescribeEventsForOrganizationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsForOrganizationRequest"}
-	iDescribeEventsForOrganizationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsForOrganizationResponse"}
-	iDescribeEventsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsRequest"}
-	iDescribeEventsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventsResponse"}
-	iDescribeEventTypesRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventTypesRequest"}
-	iDescribeEventTypesResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeEventTypesResponse"}
-	iDescribeHealthServiceStatusForOrganizationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeHealthServiceStatusForOrganizationResponse"}
-	iDescribeServiceLifecycleRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeServiceLifecycleRequest"}
-	iDescribeServiceLifecycleResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeServiceLifecycleResponse"}
-	iDescribeTagKeysForOrganizationResponse              = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagKeysForOrganizationResponse"}
-	iDescribeTagKeysResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagKeysResponse"}
-	iDescribeTagsForOrganizationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsForOrganizationRequest"}
-	iDescribeTagsForOrganizationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsForOrganizationResponse"}
-	iDescribeTagsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsRequest"}
-	iDescribeTagsOnboardingStatusForOrganizationResponse = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsOnboardingStatusForOrganizationResponse"}
-	iDescribeTagsOnboardingStatusResponse                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsOnboardingStatusResponse"}
-	iDescribeTagsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.health", Name: "DescribeTagsResponse"}
-	pUnit                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccountEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountEntity_accountId, &sAccountEntity_accountTags}}
-var mAccountEntityAggregate = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountEntityAggregate_accountId, &sAccountEntityAggregate_count, &sAccountEntityAggregate_statuses}}
-var m_AccountEntityAggregatesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountEntityAggregatesList_member}}
-var mAccountTag = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountTag_key, &sAccountTag_value, &sAccountTag_type}}
-var m_AccountTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountTagList_member}}
-var m_AccountTagSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountTagSet_key, &s_AccountTagSet_value}}
-var mAccountTagType = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountTagType_ACCOUNT_RESOURCE_TAG}}
-var m_AffectedAccountEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AffectedAccountEntityList_member}}
-var mAffectedAccountFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAffectedAccountFilter_eventArn, &sAffectedAccountFilter_tags}}
-var m_AffectedAccountsForOrganizationTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_AffectedAccountsForOrganizationTagFilter_key, &s_AffectedAccountsForOrganizationTagFilter_value}}
-var m_AffectedAccountsForOrganizationTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AffectedAccountsForOrganizationTagValueList_member}}
-var m_affectedAccountsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_affectedAccountsList_member}}
-var m_AffectedEntitiesForOrganizationTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_AffectedEntitiesForOrganizationTagFilter_key, &s_AffectedEntitiesForOrganizationTagFilter_value}}
-var m_AffectedEntitiesForOrganizationTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AffectedEntitiesForOrganizationTagValueList_member}}
-var mAffectedEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sAffectedEntity_entityArn, &sAffectedEntity_eventArn, &sAffectedEntity_entityValue, &sAffectedEntity_entityUrl, &sAffectedEntity_awsAccountId, &sAffectedEntity_lastUpdatedTime, &sAffectedEntity_statusCode, &sAffectedEntity_resourceTags, &sAffectedEntity_accountTags, &sAffectedEntity_entityMetadata}, Hash: &hAffectedEntity}
-var m_availabilityZones = smithy.SchemaMembers{List: []*smithy.Schema{&s_availabilityZones_member}}
-var m_awsAccountIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_awsAccountIdsList_member}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_message}}
-var m_ConfigureTagsForOrganizationResponseTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigureTagsForOrganizationResponseTagKeyList_member}}
-var m_ConfigureTagsForOrganizationTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigureTagsForOrganizationTagKeyList_member}}
-var m_ConfigureTagsRequestTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigureTagsRequestTagKeyList_member}}
-var m_ConfigureTagsResourceTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigureTagsResourceTagKeyList_member}}
-var mConfigureTagsTagKey = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureTagsTagKey_key, &sConfigureTagsTagKey_enabledForEventBridge}}
-var mDateTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sDateTimeRange_from, &sDateTimeRange_to}}
-var m_dateTimeRangeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_dateTimeRangeList_member}}
-var m_DescribeAffectedEntitiesForOrganizationFailedSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeAffectedEntitiesForOrganizationFailedSet_member}}
-var m_DescribeAffectedEntitiesTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeAffectedEntitiesTagFilter_key, &s_DescribeAffectedEntitiesTagFilter_value}}
-var m_DescribeAffectedEntitiesTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeAffectedEntitiesTagValueList_member}}
-var m_DescribeEntityAggregatesTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEntityAggregatesTagFilter_key, &s_DescribeEntityAggregatesTagFilter_value}}
-var m_DescribeEntityAggregatesTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEntityAggregatesTagValueList_member}}
-var m_DescribeEventDetailsFailedSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEventDetailsFailedSet_member}}
-var m_DescribeEventDetailsForOrganizationFailedSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEventDetailsForOrganizationFailedSet_member}}
-var m_DescribeEventDetailsForOrganizationSuccessfulSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEventDetailsForOrganizationSuccessfulSet_member}}
-var m_DescribeEventDetailsSuccessfulSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEventDetailsSuccessfulSet_member}}
-var m_DescribeEventsTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEventsTagFilter_key, &s_DescribeEventsTagFilter_value}}
-var m_DescribeEventsTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeEventsTagValueList_member}}
-var mDescribeTagsForOrganizationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsForOrganizationFilter_tagTypes}}
-var mEntityAccountFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityAccountFilter_eventArn, &sEntityAccountFilter_awsAccountId, &sEntityAccountFilter_statusCodes, &sEntityAccountFilter_tags}}
-var mEntityAggregate = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityAggregate_eventArn, &sEntityAggregate_count, &sEntityAggregate_statuses}}
-var mEntityAggregateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityAggregateFilter_tags}}
-var m_EntityAggregateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityAggregateList_member}}
-var m_entityArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_entityArnList_member}}
-var mEntityFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityFilter_eventArns, &sEntityFilter_entityArns, &sEntityFilter_entityValues, &sEntityFilter_lastUpdatedTimes, &sEntityFilter_tags, &sEntityFilter_statusCodes}}
-var m_EntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityList_member}}
-var m_entityMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_entityMetadata_key, &s_entityMetadata_value}}
-var mentityStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sentityStatusCode_IMPAIRED, &sentityStatusCode_UNIMPAIRED, &sentityStatusCode_UNKNOWN, &sentityStatusCode_PENDING, &sentityStatusCode_RESOLVED}}
-var m_entityStatusCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_entityStatusCodeList_member}}
-var m_entityStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_entityStatuses_key, &s_entityStatuses_value}}
-var m_entityValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_entityValueList_member}}
-var mEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEvent_arn, &sEvent_service, &sEvent_eventTypeCode, &sEvent_eventTypeCategory, &sEvent_region, &sEvent_availabilityZone, &sEvent_startTime, &sEvent_endTime, &sEvent_lastUpdatedTime, &sEvent_statusCode, &sEvent_eventScopeCode, &sEvent_actionability, &sEvent_personas}, Hash: &hEvent}
-var mEventAccountFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEventAccountFilter_eventArn, &sEventAccountFilter_awsAccountId}}
-var mEventActionability = smithy.SchemaMembers{List: []*smithy.Schema{&sEventActionability_ACTION_REQUIRED, &sEventActionability_ACTION_MAY_BE_REQUIRED, &sEventActionability_INFORMATIONAL}}
-var m_EventActionabilityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventActionabilityList_member}}
-var mEventAggregate = smithy.SchemaMembers{List: []*smithy.Schema{&sEventAggregate_aggregateValue, &sEventAggregate_count}}
-var meventAggregateField = smithy.SchemaMembers{List: []*smithy.Schema{&seventAggregateField_EventTypeCategory}}
-var m_EventAggregateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventAggregateList_member}}
-var m_eventArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_eventArnList_member}}
-var m_EventArnsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventArnsList_member}}
-var mEventDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDescription_latestDescription}}
-var mEventDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDetails_event, &sEventDetails_eventDescription, &sEventDetails_eventMetadata}}
-var mEventDetailsErrorItem = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDetailsErrorItem_eventArn, &sEventDetailsErrorItem_errorName, &sEventDetailsErrorItem_errorMessage}}
-var mEventFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEventFilter_actionabilities, &sEventFilter_eventArns, &sEventFilter_eventTypeCodes, &sEventFilter_services, &sEventFilter_regions, &sEventFilter_availabilityZones, &sEventFilter_startTimes, &sEventFilter_endTimes, &sEventFilter_lastUpdatedTimes, &sEventFilter_entityArns, &sEventFilter_entityValues, &sEventFilter_eventTypeCategories, &sEventFilter_tags, &sEventFilter_eventStatusCodes, &sEventFilter_personas}, Hash: &hEventFilter}
-var m_EventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventList_member}}
-var m_eventMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_eventMetadata_key, &s_eventMetadata_value}}
-var mEventPersona = smithy.SchemaMembers{List: []*smithy.Schema{&sEventPersona_OPERATIONS, &sEventPersona_SECURITY, &sEventPersona_BILLING}}
-var m_EventPersonaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventPersonaList_member}}
-var meventScopeCode = smithy.SchemaMembers{List: []*smithy.Schema{&seventScopeCode_PUBLIC, &seventScopeCode_ACCOUNT_SPECIFIC, &seventScopeCode_NONE}}
-var meventStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&seventStatusCode_OPEN, &seventStatusCode_CLOSED, &seventStatusCode_UPCOMING}}
-var m_eventStatusCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_eventStatusCodeList_member}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_service, &sEventType_code, &sEventType_category, &sEventType_actionability, &sEventType_personas}}
-var mEventTypeActionability = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTypeActionability_ACTION_REQUIRED, &sEventTypeActionability_ACTION_MAY_BE_REQUIRED, &sEventTypeActionability_INFORMATIONAL}}
-var m_EventTypeActionabilityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeActionabilityList_member}}
-var meventTypeCategory = smithy.SchemaMembers{List: []*smithy.Schema{&seventTypeCategory_ISSUE, &seventTypeCategory_ACCOUNT_NOTIFICATION, &seventTypeCategory_SCHEDULED_CHANGE, &seventTypeCategory_INVESTIGATION}}
-var m_EventTypeCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeCategoryList_member}}
-var m_eventTypeCategoryList2 = smithy.SchemaMembers{List: []*smithy.Schema{&s_eventTypeCategoryList2_member}}
-var m_EventTypeCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeCodeList_member}}
-var mEventTypeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTypeFilter_eventTypeCodes, &sEventTypeFilter_services, &sEventTypeFilter_eventTypeCategories, &sEventTypeFilter_actionabilities, &sEventTypeFilter_personas}}
-var m_EventTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeList_member}}
-var m_eventTypeList2 = smithy.SchemaMembers{List: []*smithy.Schema{&s_eventTypeList2_member}}
-var mEventTypePersona = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTypePersona_OPERATIONS, &sEventTypePersona_SECURITY, &sEventTypePersona_BILLING}}
-var m_EventTypePersonaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypePersonaList_member}}
-var m_ImpactRiskList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImpactRiskList_member}}
-var mInvalidPaginationToken = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPaginationToken_message}}
-var mLifecycleEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecycleEvent_lifecycleEventType, &sLifecycleEvent_date, &sLifecycleEvent_regions, &sLifecycleEvent_impactRisks, &sLifecycleEvent_description}}
-var m_LifecycleEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecycleEventList_member}}
-var m_OrganizationAccountIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationAccountIdsList_member}}
-var mOrganizationAffectedEntitiesErrorItem = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationAffectedEntitiesErrorItem_awsAccountId, &sOrganizationAffectedEntitiesErrorItem_eventArn, &sOrganizationAffectedEntitiesErrorItem_errorName, &sOrganizationAffectedEntitiesErrorItem_errorMessage}}
-var m_OrganizationEntityAccountFiltersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEntityAccountFiltersList_member}}
-var mOrganizationEntityAggregate = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationEntityAggregate_eventArn, &sOrganizationEntityAggregate_count, &sOrganizationEntityAggregate_statuses, &sOrganizationEntityAggregate_accounts}}
-var mOrganizationEntityAggregateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationEntityAggregateFilter_tags}}
-var m_OrganizationEntityAggregatesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEntityAggregatesList_member}}
-var m_OrganizationEntityAggregateTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEntityAggregateTagFilter_key, &s_OrganizationEntityAggregateTagFilter_value}}
-var m_OrganizationEntityAggregateTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEntityAggregateTagValueList_member}}
-var m_OrganizationEntityFiltersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEntityFiltersList_member}}
-var mOrganizationEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationEvent_arn, &sOrganizationEvent_service, &sOrganizationEvent_eventTypeCode, &sOrganizationEvent_eventTypeCategory, &sOrganizationEvent_eventScopeCode, &sOrganizationEvent_region, &sOrganizationEvent_startTime, &sOrganizationEvent_endTime, &sOrganizationEvent_lastUpdatedTime, &sOrganizationEvent_statusCode, &sOrganizationEvent_actionability, &sOrganizationEvent_personas}, Hash: &hOrganizationEvent}
-var m_OrganizationEventArnsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEventArnsList_member}}
-var m_OrganizationEventDetailFiltersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEventDetailFiltersList_member}}
-var mOrganizationEventDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationEventDetails_awsAccountId, &sOrganizationEventDetails_event, &sOrganizationEventDetails_eventDescription, &sOrganizationEventDetails_eventMetadata}}
-var mOrganizationEventDetailsErrorItem = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationEventDetailsErrorItem_awsAccountId, &sOrganizationEventDetailsErrorItem_eventArn, &sOrganizationEventDetailsErrorItem_errorName, &sOrganizationEventDetailsErrorItem_errorMessage}}
-var mOrganizationEventFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationEventFilter_actionabilities, &sOrganizationEventFilter_eventTypeCodes, &sOrganizationEventFilter_awsAccountIds, &sOrganizationEventFilter_services, &sOrganizationEventFilter_regions, &sOrganizationEventFilter_startTime, &sOrganizationEventFilter_endTime, &sOrganizationEventFilter_lastUpdatedTime, &sOrganizationEventFilter_entityArns, &sOrganizationEventFilter_entityValues, &sOrganizationEventFilter_eventTypeCategories, &sOrganizationEventFilter_eventStatusCodes, &sOrganizationEventFilter_personas, &sOrganizationEventFilter_tags}, Hash: &hOrganizationEventFilter}
-var m_OrganizationEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEventList_member}}
-var m_OrganizationEventTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEventTagFilter_key, &s_OrganizationEventTagFilter_value}}
-var m_OrganizationEventTagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationEventTagValueList_member}}
-var mOrganizationTag = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationTag_key, &sOrganizationTag_value, &sOrganizationTag_type}}
-var mOrganizationTagKey = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationTagKey_key, &sOrganizationTagKey_enabledForEventBridge, &sOrganizationTagKey_status}}
-var m_OrganizationTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationTagKeyList_member}}
-var m_OrganizationTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationTagList_member}}
-var mOrganizationTagType = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationTagType_ORGANIZATION_RESOURCE_TAG, &sOrganizationTagType_ORGANIZATION_ACCOUNT_TAG}}
-var m_OrganizationTagTypeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationTagTypeFilter_member}}
-var m_regionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_regionList_member}}
-var mResourceTagKey = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTagKey_key, &sResourceTagKey_enabledForEventBridge, &sResourceTagKey_status}}
-var m_ResourceTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTagKeyList_member}}
-var m_ResourceTagSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTagSet_key, &s_ResourceTagSet_value}}
-var mServiceLifecycle = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceLifecycle_service, &sServiceLifecycle_version, &sServiceLifecycle_title, &sServiceLifecycle_recommendedVersion, &sServiceLifecycle_lifecycleEvents}}
-var mServiceLifecycleFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceLifecycleFilter_service}}
-var m_ServiceLifecycleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceLifecycleList_member}}
-var m_serviceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_serviceList_member}}
-var mTagKeyForOrganization = smithy.SchemaMembers{List: []*smithy.Schema{&sTagKeyForOrganization_key, &sTagKeyForOrganization_enabledForEventBridge}}
-var mTagKeyStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTagKeyStatus_PENDING, &sTagKeyStatus_ACTIVE}}
-var mTagsOnboardingStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTagsOnboardingStatus_ENABLED, &sTagsOnboardingStatus_DISABLED}}
-var mTagsOnboardingStatusForOrganization = smithy.SchemaMembers{List: []*smithy.Schema{&sTagsOnboardingStatusForOrganization_ENABLED, &sTagsOnboardingStatusForOrganization_DISABLED}}
-var mUnsupportedLocale = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedLocale_message}}
-var mConfigureTagsForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureTagsForOrganizationRequest_tagKeys}}
-var mConfigureTagsForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureTagsForOrganizationResponse_configuredTagKeys}}
-var mConfigureTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureTagsRequest_tagKeys}}
-var mConfigureTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureTagsResponse_configuredTagKeys}}
-var mDescribeAffectedAccountsForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAffectedAccountsForOrganizationRequest_eventArn, &sDescribeAffectedAccountsForOrganizationRequest_nextToken, &sDescribeAffectedAccountsForOrganizationRequest_maxResults, &sDescribeAffectedAccountsForOrganizationRequest_filter}}
-var mDescribeAffectedAccountsForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAffectedAccountsForOrganizationResponse_affectedAccounts, &sDescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities, &sDescribeAffectedAccountsForOrganizationResponse_eventScopeCode, &sDescribeAffectedAccountsForOrganizationResponse_nextToken}}
-var mDescribeAffectedEntitiesForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters, &sDescribeAffectedEntitiesForOrganizationRequest_locale, &sDescribeAffectedEntitiesForOrganizationRequest_nextToken, &sDescribeAffectedEntitiesForOrganizationRequest_maxResults, &sDescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters}}
-var mDescribeAffectedEntitiesForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAffectedEntitiesForOrganizationResponse_entities, &sDescribeAffectedEntitiesForOrganizationResponse_failedSet, &sDescribeAffectedEntitiesForOrganizationResponse_nextToken}}
-var mDescribeAffectedEntitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAffectedEntitiesRequest_filter, &sDescribeAffectedEntitiesRequest_locale, &sDescribeAffectedEntitiesRequest_nextToken, &sDescribeAffectedEntitiesRequest_maxResults}}
-var mDescribeAffectedEntitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAffectedEntitiesResponse_entities, &sDescribeAffectedEntitiesResponse_nextToken}}
-var mDescribeEntityAggregatesForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEntityAggregatesForOrganizationRequest_eventArns, &sDescribeEntityAggregatesForOrganizationRequest_awsAccountIds, &sDescribeEntityAggregatesForOrganizationRequest_filter}}
-var mDescribeEntityAggregatesForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates}}
-var mDescribeEntityAggregatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEntityAggregatesRequest_eventArns, &sDescribeEntityAggregatesRequest_filter}}
-var mDescribeEntityAggregatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEntityAggregatesResponse_entityAggregates}}
-var mDescribeEventAggregatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventAggregatesRequest_filter, &sDescribeEventAggregatesRequest_aggregateField, &sDescribeEventAggregatesRequest_maxResults, &sDescribeEventAggregatesRequest_nextToken}}
-var mDescribeEventAggregatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventAggregatesResponse_eventAggregates, &sDescribeEventAggregatesResponse_nextToken}}
-var mDescribeEventDetailsForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters, &sDescribeEventDetailsForOrganizationRequest_locale}}
-var mDescribeEventDetailsForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventDetailsForOrganizationResponse_successfulSet, &sDescribeEventDetailsForOrganizationResponse_failedSet}}
-var mDescribeEventDetailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventDetailsRequest_eventArns, &sDescribeEventDetailsRequest_locale}}
-var mDescribeEventDetailsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventDetailsResponse_successfulSet, &sDescribeEventDetailsResponse_failedSet}}
-var mDescribeEventsForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventsForOrganizationRequest_filter, &sDescribeEventsForOrganizationRequest_nextToken, &sDescribeEventsForOrganizationRequest_maxResults, &sDescribeEventsForOrganizationRequest_locale}}
-var mDescribeEventsForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventsForOrganizationResponse_events, &sDescribeEventsForOrganizationResponse_nextToken}}
-var mDescribeEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventsRequest_filter, &sDescribeEventsRequest_nextToken, &sDescribeEventsRequest_maxResults, &sDescribeEventsRequest_locale}}
-var mDescribeEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventsResponse_events, &sDescribeEventsResponse_nextToken}}
-var mDescribeEventTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventTypesRequest_filter, &sDescribeEventTypesRequest_locale, &sDescribeEventTypesRequest_nextToken, &sDescribeEventTypesRequest_maxResults}}
-var mDescribeEventTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventTypesResponse_eventTypes, &sDescribeEventTypesResponse_nextToken}}
-var mDescribeHealthServiceStatusForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization}}
-var mDescribeServiceLifecycleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceLifecycleRequest_filter, &sDescribeServiceLifecycleRequest_nextToken, &sDescribeServiceLifecycleRequest_maxResults}}
-var mDescribeServiceLifecycleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceLifecycleResponse_serviceLifecycles, &sDescribeServiceLifecycleResponse_nextToken}}
-var mDescribeTagKeysForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagKeysForOrganizationResponse_keys}}
-var mDescribeTagKeysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagKeysResponse_keys}}
-var mDescribeTagsForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsForOrganizationRequest_filter, &sDescribeTagsForOrganizationRequest_nextToken, &sDescribeTagsForOrganizationRequest_maxResults}}
-var mDescribeTagsForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsForOrganizationResponse_tags, &sDescribeTagsForOrganizationResponse_nextToken}}
-var mDescribeTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsRequest_nextToken, &sDescribeTagsRequest_maxResults}}
-var mDescribeTagsOnboardingStatusForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsOnboardingStatusForOrganizationResponse_status}}
-var mDescribeTagsOnboardingStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsOnboardingStatusResponse_status}}
-var mDescribeTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsResponse_tags, &sDescribeTagsResponse_nextToken}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAffectedEntity = smithy.MemberHash{Seed: 2, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ejDHY,
+	eHoHr,
+	epYlN,
+	e1H37,
+	eY8VH,
+	esgbQ,
+	e9Vn4,
+	eV2P2,
+	eWycj,
+	eMpmJ,
+	eWtj3,
+	enIZR,
+	egSFV,
+	eC0u2,
+	eMwtE,
+	eYyuq,
+	ebk1f,
+	eQSk7,
+	e98Hc,
+	eROgA,
+	eQqfY,
+	ePEwZ,
+	emnPX,
+	eaSFD,
+	eLLN2,
+	e8wfB,
+	ep4aX,
+	eg25s,
+	eePWW, e2jt5, eShNm,
+	eam7c, eu4sp, e8C4Q, eFmxM,
+	eYjAK, eOv3B,
+	e7D8I,
+	e9J8v, eVGrm, e5sAJ, eKdCe,
+	ePwPL,
+	eHywR, ehqCL,
+	eEvLb, e4ez9, e8kxb,
+	e4myP, eA1M7,
+	eNyam,
+	eFgvY, evkPr,
+	eblHp, eo6Xf, eFFoJ,
+	eTcAt, eGZQY, eNcxb,
+	evVKj, e1Kz6,
+	eUbm6, eG1So,
+	eZpsh, e5TER, e2Ywt,
+	eobUq, e7YTf,
+	e3Rml, emiuV, e5dTc, em7KK, exfcG, echFi, ePaDT, eZmIN, e4YtL, eywbv, ei5fa,
+	eMTQ9,
+	eDHqS,
+	evfmk, emuub,
+	ernb2, eXsM5,
+	eQ92R,
+	eXhbY, eUGpQ,
+	eeLne, etWxT,
+	eVDol, eg6o0,
+	eDm9B, e6gwZ,
+	e6Kq7, efeRr,
+	eY2NQ, em9J2, e3enu,
+	exQbc,
+	eN6Y0, ek7Bi, e6mG7,
+	eD5Qs, ezsst,
+	e00OM, ehSNN,
+	eBGey, eEUvB, exGMg,
+	eYuq5, e576B,
+	eEplb, eajut, ePekR,
+	e2j3q, e4Wit,
+	ekr52, ewZf8,
+	eeoAW, eM8tS,
+	ewQji, eAqhd,
+	eZaxF, eglwq,
+	eY6R2, eSJcB, ecdQV,
+	eh073, e6Qt5,
+	eWO6O, e9CVY,
+	eLJKT, eyj5u, eFk9W, eT3qi, eTeZv,
+	eNJfP, e52RU, e3AIX, eiQCo,
+	eJCOc, ey5vf,
+	eV2cv, eoSZ4,
+	eWN6Y,
+	eIUJB, eQtcR,
+	efR9N, efeUS, eWoal, eN8AQ, eJE5W, eHfmj, eK5iz,
+	eaSC6, eSsdZ,
+	eDqv4, eeHfa, e1RmW,
+	e0LLV,
+	eNPrX,
+	ejOCB, e5Tgb, eWZP1, emIGj, eYoYE, eYYI9,
+	eJUDX, eDrUK,
+	eVNVv, eJnK2, eGtgO,
+	ene9y,
+	eao3u,
+	eQp81, eE77C,
+	eo44t, eczcs, e0bih, eLeGw, e6PsA, eNAn4, eBlmZ, eV4fq, e5SU1, eGKoT, eZvpa, er6f2, e1HeO, e51oP,
+	eooPw, ejQm9, eyzIK,
+	eCh4X, eTzJd, ebDzC, e1FL2,
+	eEmJL, evhPu,
+	eZf7L, eDiLH, eHjow,
+	eQvUR, eFguz,
+	e7VIY, e2n6J,
+	eqK6S,
+	ejCp6, eLDXK,
+	eQJxE, eDOhi,
+	eZD3R, ewj6x,
+	e1hG5,
+	efPtJ, ettIz, edcrG, eWqty,
+	eu8tH, eLjMF, eeCAM, eInNn,
+	evYJd, eOlrD, ecqfn, eykOk, eKBHQ, eHI8r, epqVM, e0Obi, eJk0p, ezPsf, edehx, epDk2, ex23Z, eRo9S, eiXfg, exTqr,
+	erinv, eBhAA,
+	eNT3L, enSln, eZmaQ,
+	e9XpN, enX6f, etZIa, eDW75,
+	eRCkJ, e7p2U,
+	e2pqM, eJnq1, eNJRA, eAZzm,
+	ekFxL, eFivh, eYagD, eHfEM,
+	eF1rc, eCEpQ,
+	eTc7z, eVfa0, eWSUf, e6Ov3, eIPzA, ekGlp,
+	egt0k,
+	e3j3Q, egLxD, erUbC, ecyDn,
+	ednVQ, eKw2a,
+	eYDYP, eYn03, eEqbC, e9GuG, eo3BU,
+	e86Ch, eK5fz,
+	e13nu, e2IJo,
+	eMUSI,
+	eGAts, eRCJu,
+	expeI, ePDKJ, epds0, eyY5Z, eIFzr, ey5D6,
+	eRZSi, evZoK,
+	efZc0, exLrW,
+	elObV, evyZG, e8kJO, eHAeq,
+	esixT, eXtSU,
+	eIL7E,
+	er7yc, eP4vc,
+	eQWMU, etnHf,
+	eH4lH, e7KLg, ebiQf, eEayG, e9sR3, eG1Rs,
+	eaqPI, eSIVF,
+	eVZxG,
+	esfMb,
+	eeo3v,
+	eiZEd,
+	enjns,
+	eh4GQ,
+	e0qW6,
+	ehTRp, eY2vJ,
+	eIV9h, eLKAc, eQ8fk, e8a1l, e71cg,
+	ePimK, eJ3r2,
+	e1z6B, eBDFs, eg6E1, el51l, e2Jtz,
+	e8Lo7, eXEl6,
+	ekLhS, eoGgt,
+	ez7sl, euiIw, e3ER2,
+	e644y, enzfb,
+	eoXGa, eZOaA,
+	eOsbS, efXMs, eItZt, ebXCn, enC3I, eGQwS, egpX4, erUtr, e1DqN, emfOu, er5nw, e4L5r, e1Zgi,
+	eZV7S, eIAkG,
+	eEzJF, eAPfp,
+	eTRee, eLWNX, eygm8, eD7II, eEM1g,
+	etqNx, eKwU7, eRPcJ, e3SF2, e9qix,
+	etkBY, eeAu2, epSRm, eUvrT, e2UMc, ehoiM, eo2rU, eCrBX, e5vhT, eRzOH, eIYYg, eyC1Z, e4RXL, exjsg, egLBU,
+	eupgs, eaRh9,
+	eG3rs, eIVGX, eCUx1,
+	eH6k9, eWvqP,
+	eahny, eBwUP, eHFnv, eZY9H,
+	etyoh, eNMC5, euYEG, eHp71,
+	eh1S7,
+	eTpRM, e4oyF,
+	e0UvA, eWJ27,
+	ekcXb, eaIb5, eekCz,
+	eTVEU, e0Eod,
+	eWQlm,
+	ezNAp, eyV2R,
+	eCTDO, efVzO, eHLyB, ekrI2,
+	ewvEY,
+	e48pr, eMfZI,
+	euWRQ, eJgKW, en316,
+	erQWS,
+	eTHj5,
+	ePxFO, eVdNm, eTY3W, er74A, eimgM, efXWs,
+	eK9LH, eZG3p,
+	ek6JK, e903C,
+	eYSpu, eKPsF,
+	e3cUl,
+	evYvn,
+	eNa3I,
+	ej4TH,
+	eFJfq, eV38e, eUnqB,
+	ejDuD, eLyuX, ejuZx,
+	eZkYU, eZz1I, eOsEJ,
+	eKQVX, e1w05, eV2d4,
+	eqYzj,
+	eZrIO,
+	eqX2L, evJgb,
+	eZP6Y, ePa2S,
+	eOnCg, eydad,
+	evyry, eMesr,
+	eaANw, exyjO,
+	eF7Q0, es5v1, e5xns, eGi9a, ezm63,
+	e9pWP, erM4V, eHzQT, eAHy6, ecwT7,
+	eQ8Rg, ejig8, ejLpL, eYa24, eMMkW, etLFo,
+	eSDD5, ej55W, eAEoz, eJmB9,
+	eELUR, e4Pw7, eRd78, ehKrh, ez9zz,
+	eagxK, e7cVp, eIrjQ,
+	eVXnu, evXlN, eH7h3, ely6u,
+	ehf7K, eRxzs,
+	eQSit, eYG1b, ei1CU,
+	eUvD5, ecGLI,
+	ewNCB, eSvig, ehOra, eX0I6, eG1pk,
+	eqXZW, e8KKG, eqwZx,
+	eeVO2, eKdL0, eCEeA,
+	ex3VP, eqEXz, epbXX,
+	exGmW, eB3VA, eAYvQ,
+	eyoF4, ePk48, e3t7Z,
+	e5HBZ, eReEp, e6lcR, ek98z, epi9E,
+	eeVNo, e47eF, eUTNX,
+	eeVeg, edZSv, ecIHU, eKSdf, eTI99,
+	eEFFy, e5aPN, eVwt5,
+	enVoi, eaMYn, eEFo1, esVbq, eaMWI,
+	enWkd, eifP6, ehMjI,
+	ejcgI, eperV,
+	eymDx, eIKWy, eCe7r, eME86,
+	eOCsM, ena7R, elUGJ,
+	eysta, eiC0s,
+	e3Qw5, eDUty,
+	eN4dN, ejoLi, e0MIH, eD2gV,
+	eOQqc, e3a6E, ehD3F,
+	eV2qK, eDMWR, ewdD4,
+	ec6tb, eMKBs,
+	eeFN9, eH3zo,
+	eF2bW, eL9KZ, eY877 smithy.SchemaExtensions
+
+var ijDHY = n("ConfigureTags")
+var iHoHr = n("ConfigureTagsForOrganization")
+var ipYlN = n("DescribeAffectedAccountsForOrganization")
+var i1H37 = n("DescribeAffectedEntities")
+var iY8VH = n("DescribeAffectedEntitiesForOrganization")
+var isgbQ = n("DescribeEntityAggregates")
+var i9Vn4 = n("DescribeEntityAggregatesForOrganization")
+var iV2P2 = n("DescribeEventAggregates")
+var iWycj = n("DescribeEventDetails")
+var iMpmJ = n("DescribeEventDetailsForOrganization")
+var iWtj3 = n("DescribeEvents")
+var inIZR = n("DescribeEventsForOrganization")
+var igSFV = n("DescribeEventTypes")
+var iC0u2 = n("DescribeHealthServiceStatusForOrganization")
+var iMwtE = n("DescribeServiceLifecycle")
+var iYyuq = n("DescribeTagKeys")
+var ibk1f = n("DescribeTagKeysForOrganization")
+var iQSk7 = n("DescribeTags")
+var i98Hc = n("DescribeTagsForOrganization")
+var iROgA = n("DescribeTagsOnboardingStatus")
+var iQqfY = n("DescribeTagsOnboardingStatusForOrganization")
+var iPEwZ = n("DisableHealthServiceAccessForOrganization")
+var imnPX = n("DisableTags")
+var iaSFD = n("DisableTagsForOrganization")
+var iLLN2 = n("EnableHealthServiceAccessForOrganization")
+var i8wfB = n("EnableTags")
+var ip4aX = n("EnableTagsForOrganization")
+var ig25s = n("AWSHealth_20160804")
+var iePWW = n("AccountEntity")
+var iam7c = n("AccountEntityAggregate")
+var iYjAK = n("AccountEntityAggregatesList")
+var i7D8I = n("accountId")
+var i9J8v = n("AccountTag")
+var iPwPL = n("AccountTagKey")
+var iHywR = n("AccountTagList")
+var iEvLb = n("AccountTagSet")
+var i4myP = n("AccountTagType")
+var iNyam = n("AccountTagValue")
+var iFgvY = n("AffectedAccountEntityList")
+var iblHp = n("AffectedAccountFilter")
+var iTcAt = n("AffectedAccountsForOrganizationTagFilter")
+var ivVKj = n("AffectedAccountsForOrganizationTagValueList")
+var iUbm6 = n("affectedAccountsList")
+var iZpsh = n("AffectedEntitiesForOrganizationTagFilter")
+var iobUq = n("AffectedEntitiesForOrganizationTagValueList")
+var i3Rml = n("AffectedEntity")
+var iMTQ9 = n("aggregateValue")
+var iDHqS = n("availabilityZone")
+var ivfmk = n("availabilityZones")
+var irnb2 = n("awsAccountIdsList")
+var iQ92R = n("Boolean")
+var iXhbY = n("ConcurrentModificationException")
+var ieLne = n("ConfigureTagsForOrganizationResponseTagKeyList")
+var iVDol = n("ConfigureTagsForOrganizationTagKeyList")
+var iDm9B = n("ConfigureTagsRequestTagKeyList")
+var i6Kq7 = n("ConfigureTagsResourceTagKeyList")
+var iY2NQ = n("ConfigureTagsTagKey")
+var ixQbc = n("count")
+var iN6Y0 = n("DateTimeRange")
+var iD5Qs = n("dateTimeRangeList")
+var i00OM = n("DescribeAffectedEntitiesForOrganizationFailedSet")
+var iBGey = n("DescribeAffectedEntitiesTagFilter")
+var iYuq5 = n("DescribeAffectedEntitiesTagValueList")
+var iEplb = n("DescribeEntityAggregatesTagFilter")
+var i2j3q = n("DescribeEntityAggregatesTagValueList")
+var ikr52 = n("DescribeEventDetailsFailedSet")
+var ieoAW = n("DescribeEventDetailsForOrganizationFailedSet")
+var iwQji = n("DescribeEventDetailsForOrganizationSuccessfulSet")
+var iZaxF = n("DescribeEventDetailsSuccessfulSet")
+var iY6R2 = n("DescribeEventsTagFilter")
+var ih073 = n("DescribeEventsTagValueList")
+var iWO6O = n("DescribeTagsForOrganizationFilter")
+var iLJKT = n("EntityAccountFilter")
+var iNJfP = n("EntityAggregate")
+var iJCOc = n("EntityAggregateFilter")
+var iV2cv = n("EntityAggregateList")
+var iWN6Y = n("entityArn")
+var iIUJB = n("entityArnList")
+var ifR9N = n("EntityFilter")
+var iaSC6 = n("EntityList")
+var iDqv4 = n("entityMetadata")
+var i0LLV = n("entityMetadataKey")
+var iNPrX = n("entityMetadataValue")
+var ijOCB = n("entityStatusCode")
+var iJUDX = n("entityStatusCodeList")
+var iVNVv = n("entityStatuses")
+var ine9y = n("entityUrl")
+var iao3u = n("entityValue")
+var iQp81 = n("entityValueList")
+var io44t = n("Event")
+var iooPw = n("EventAccountFilter")
+var iCh4X = n("EventActionability")
+var iEmJL = n("EventActionabilityList")
+var iZf7L = n("EventAggregate")
+var iQvUR = n("eventAggregateField")
+var i7VIY = n("EventAggregateList")
+var iqK6S = n("eventArn")
+var ijCp6 = n("eventArnList")
+var iQJxE = n("EventArnsList")
+var iZD3R = n("EventDescription")
+var i1hG5 = n("EventDescription2")
+var ifPtJ = n("EventDetails")
+var iu8tH = n("EventDetailsErrorItem")
+var ivYJd = n("EventFilter")
+var irinv = n("EventList")
+var iNT3L = n("eventMetadata")
+var i9XpN = n("EventPersona")
+var iRCkJ = n("EventPersonaList")
+var i2pqM = n("eventScopeCode")
+var ikFxL = n("eventStatusCode")
+var iF1rc = n("eventStatusCodeList")
+var iTc7z = n("EventType")
+var igt0k = n("EventType2")
+var i3j3Q = n("EventTypeActionability")
+var idnVQ = n("EventTypeActionabilityList")
+var iYDYP = n("eventTypeCategory")
+var i86Ch = n("EventTypeCategoryList")
+var i13nu = n("eventTypeCategoryList2")
+var iMUSI = n("eventTypeCode")
+var iGAts = n("EventTypeCodeList")
+var ixpeI = n("EventTypeFilter")
+var iRZSi = n("EventTypeList")
+var ifZc0 = n("eventTypeList2")
+var ilObV = n("EventTypePersona")
+var isixT = n("EventTypePersonaList")
+var iIL7E = n("healthServiceAccessStatusForOrganization")
+var ir7yc = n("ImpactRiskList")
+var iQWMU = n("InvalidPaginationToken")
+var iH4lH = n("LifecycleEvent")
+var iaqPI = n("LifecycleEventList")
+var iVZxG = n("LifecycleMaxResults")
+var isfMb = n("locale")
+var ieo3v = n("maxResults")
+var iiZEd = n("maxResultsLowerRange")
+var injns = n("metadataKey")
+var ih4GQ = n("metadataValue")
+var i0qW6 = n("nextToken")
+var ihTRp = n("OrganizationAccountIdsList")
+var iIV9h = n("OrganizationAffectedEntitiesErrorItem")
+var iPimK = n("OrganizationEntityAccountFiltersList")
+var i1z6B = n("OrganizationEntityAggregate")
+var i8Lo7 = n("OrganizationEntityAggregateFilter")
+var ikLhS = n("OrganizationEntityAggregatesList")
+var iz7sl = n("OrganizationEntityAggregateTagFilter")
+var i644y = n("OrganizationEntityAggregateTagValueList")
+var ioXGa = n("OrganizationEntityFiltersList")
+var iOsbS = n("OrganizationEvent")
+var iZV7S = n("OrganizationEventArnsList")
+var iEzJF = n("OrganizationEventDetailFiltersList")
+var iTRee = n("OrganizationEventDetails")
+var itqNx = n("OrganizationEventDetailsErrorItem")
+var itkBY = n("OrganizationEventFilter")
+var iupgs = n("OrganizationEventList")
+var iG3rs = n("OrganizationEventTagFilter")
+var iH6k9 = n("OrganizationEventTagValueList")
+var iahny = n("OrganizationTag")
+var ityoh = n("OrganizationTagKey")
+var ih1S7 = n("OrganizationTagKey2")
+var iTpRM = n("OrganizationTagKeyList")
+var i0UvA = n("OrganizationTagList")
+var ikcXb = n("OrganizationTagType")
+var iTVEU = n("OrganizationTagTypeFilter")
+var iWQlm = n("region")
+var izNAp = n("regionList")
+var iCTDO = n("ResourceTagKey")
+var iwvEY = n("ResourceTagKey2")
+var i48pr = n("ResourceTagKeyList")
+var iuWRQ = n("ResourceTagSet")
+var irQWS = n("ResourceTagValue")
+var iTHj5 = n("service")
+var iPxFO = n("ServiceLifecycle")
+var iK9LH = n("ServiceLifecycleFilter")
+var ik6JK = n("ServiceLifecycleList")
+var iYSpu = n("serviceList")
+var i3cUl = n("string")
+var ivYvn = n("TagFilterKey")
+var iNa3I = n("TagFilterValue")
+var ij4TH = n("tagKey")
+var iFJfq = n("TagKeyForOrganization")
+var ijDuD = n("TagKeyStatus")
+var iZkYU = n("TagsOnboardingStatus")
+var iKQVX = n("TagsOnboardingStatusForOrganization")
+var iqYzj = n("tagValue")
+var iZrIO = n("timestamp")
+var iqX2L = n("UnsupportedLocale")
+var iZP6Y = n("ConfigureTagsForOrganizationRequest")
+var iOnCg = n("ConfigureTagsForOrganizationResponse")
+var ivyry = n("ConfigureTagsRequest")
+var iaANw = n("ConfigureTagsResponse")
+var iF7Q0 = n("DescribeAffectedAccountsForOrganizationRequest")
+var i9pWP = n("DescribeAffectedAccountsForOrganizationResponse")
+var iQ8Rg = n("DescribeAffectedEntitiesForOrganizationRequest")
+var iSDD5 = n("DescribeAffectedEntitiesForOrganizationResponse")
+var iELUR = n("DescribeAffectedEntitiesRequest")
+var iagxK = n("DescribeAffectedEntitiesResponse")
+var iVXnu = n("DescribeEntityAggregatesForOrganizationRequest")
+var ihf7K = n("DescribeEntityAggregatesForOrganizationResponse")
+var iQSit = n("DescribeEntityAggregatesRequest")
+var iUvD5 = n("DescribeEntityAggregatesResponse")
+var iwNCB = n("DescribeEventAggregatesRequest")
+var iqXZW = n("DescribeEventAggregatesResponse")
+var ieVO2 = n("DescribeEventDetailsForOrganizationRequest")
+var ix3VP = n("DescribeEventDetailsForOrganizationResponse")
+var ixGmW = n("DescribeEventDetailsRequest")
+var iyoF4 = n("DescribeEventDetailsResponse")
+var i5HBZ = n("DescribeEventsForOrganizationRequest")
+var ieVNo = n("DescribeEventsForOrganizationResponse")
+var ieVeg = n("DescribeEventsRequest")
+var iEFFy = n("DescribeEventsResponse")
+var inVoi = n("DescribeEventTypesRequest")
+var inWkd = n("DescribeEventTypesResponse")
+var ijcgI = n("DescribeHealthServiceStatusForOrganizationResponse")
+var iymDx = n("DescribeServiceLifecycleRequest")
+var iOCsM = n("DescribeServiceLifecycleResponse")
+var iysta = n("DescribeTagKeysForOrganizationResponse")
+var i3Qw5 = n("DescribeTagKeysResponse")
+var iN4dN = n("DescribeTagsForOrganizationRequest")
+var iOQqc = n("DescribeTagsForOrganizationResponse")
+var iV2qK = n("DescribeTagsRequest")
+var ic6tb = n("DescribeTagsOnboardingStatusForOrganizationResponse")
+var ieFN9 = n("DescribeTagsOnboardingStatusResponse")
+var iF2bW = n("DescribeTagsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var mePWW = l(&s2jt5, &sShNm)
+var mam7c = l(&su4sp, &s8C4Q, &sFmxM)
+var mYjAK = l(&sOv3B)
+var m9J8v = l(&sVGrm, &s5sAJ, &sKdCe)
+var mHywR = l(&shqCL)
+var mEvLb = l(&s4ez9, &s8kxb)
+var m4myP = l(&sA1M7)
+var mFgvY = l(&svkPr)
+var mblHp = l(&so6Xf, &sFFoJ)
+var mTcAt = l(&sGZQY, &sNcxb)
+var mvVKj = l(&s1Kz6)
+var mUbm6 = l(&sG1So)
+var mZpsh = l(&s5TER, &s2Ywt)
+var mobUq = l(&s7YTf)
+var m3Rml = lh(&h3Rml, &smiuV, &s5dTc, &sm7KK, &sxfcG, &schFi, &sPaDT, &sZmIN, &s4YtL, &sywbv, &si5fa)
+var mvfmk = l(&smuub)
+var mrnb2 = l(&sXsM5)
+var mXhbY = l(&sUGpQ)
+var meLne = l(&stWxT)
+var mVDol = l(&sg6o0)
+var mDm9B = l(&s6gwZ)
+var m6Kq7 = l(&sfeRr)
+var mY2NQ = l(&sm9J2, &s3enu)
+var mN6Y0 = l(&sk7Bi, &s6mG7)
+var mD5Qs = l(&szsst)
+var m00OM = l(&shSNN)
+var mBGey = l(&sEUvB, &sxGMg)
+var mYuq5 = l(&s576B)
+var mEplb = l(&sajut, &sPekR)
+var m2j3q = l(&s4Wit)
+var mkr52 = l(&swZf8)
+var meoAW = l(&sM8tS)
+var mwQji = l(&sAqhd)
+var mZaxF = l(&sglwq)
+var mY6R2 = l(&sSJcB, &scdQV)
+var mh073 = l(&s6Qt5)
+var mWO6O = l(&s9CVY)
+var mLJKT = l(&syj5u, &sFk9W, &sT3qi, &sTeZv)
+var mNJfP = l(&s52RU, &s3AIX, &siQCo)
+var mJCOc = l(&sy5vf)
+var mV2cv = l(&soSZ4)
+var mIUJB = l(&sQtcR)
+var mfR9N = l(&sfeUS, &sWoal, &sN8AQ, &sJE5W, &sHfmj, &sK5iz)
+var maSC6 = l(&sSsdZ)
+var mDqv4 = l(&seHfa, &s1RmW)
+var mjOCB = l(&s5Tgb, &sWZP1, &smIGj, &sYoYE, &sYYI9)
+var mJUDX = l(&sDrUK)
+var mVNVv = l(&sJnK2, &sGtgO)
+var mQp81 = l(&sE77C)
+var mo44t = lh(&ho44t, &sczcs, &s0bih, &sLeGw, &s6PsA, &sNAn4, &sBlmZ, &sV4fq, &s5SU1, &sGKoT, &sZvpa, &sr6f2, &s1HeO, &s51oP)
+var mooPw = l(&sjQm9, &syzIK)
+var mCh4X = l(&sTzJd, &sbDzC, &s1FL2)
+var mEmJL = l(&svhPu)
+var mZf7L = l(&sDiLH, &sHjow)
+var mQvUR = l(&sFguz)
+var m7VIY = l(&s2n6J)
+var mjCp6 = l(&sLDXK)
+var mQJxE = l(&sDOhi)
+var mZD3R = l(&swj6x)
+var mfPtJ = l(&sttIz, &sdcrG, &sWqty)
+var mu8tH = l(&sLjMF, &seCAM, &sInNn)
+var mvYJd = lh(&hvYJd, &sOlrD, &scqfn, &sykOk, &sKBHQ, &sHI8r, &spqVM, &s0Obi, &sJk0p, &szPsf, &sdehx, &spDk2, &sx23Z, &sRo9S, &siXfg, &sxTqr)
+var mrinv = l(&sBhAA)
+var mNT3L = l(&snSln, &sZmaQ)
+var m9XpN = l(&snX6f, &stZIa, &sDW75)
+var mRCkJ = l(&s7p2U)
+var m2pqM = l(&sJnq1, &sNJRA, &sAZzm)
+var mkFxL = l(&sFivh, &sYagD, &sHfEM)
+var mF1rc = l(&sCEpQ)
+var mTc7z = l(&sVfa0, &sWSUf, &s6Ov3, &sIPzA, &skGlp)
+var m3j3Q = l(&sgLxD, &srUbC, &scyDn)
+var mdnVQ = l(&sKw2a)
+var mYDYP = l(&sYn03, &sEqbC, &s9GuG, &so3BU)
+var m86Ch = l(&sK5fz)
+var m13nu = l(&s2IJo)
+var mGAts = l(&sRCJu)
+var mxpeI = l(&sPDKJ, &spds0, &syY5Z, &sIFzr, &sy5D6)
+var mRZSi = l(&svZoK)
+var mfZc0 = l(&sxLrW)
+var mlObV = l(&svyZG, &s8kJO, &sHAeq)
+var msixT = l(&sXtSU)
+var mr7yc = l(&sP4vc)
+var mQWMU = l(&stnHf)
+var mH4lH = l(&s7KLg, &sbiQf, &sEayG, &s9sR3, &sG1Rs)
+var maqPI = l(&sSIVF)
+var mhTRp = l(&sY2vJ)
+var mIV9h = l(&sLKAc, &sQ8fk, &s8a1l, &s71cg)
+var mPimK = l(&sJ3r2)
+var m1z6B = l(&sBDFs, &sg6E1, &sl51l, &s2Jtz)
+var m8Lo7 = l(&sXEl6)
+var mkLhS = l(&soGgt)
+var mz7sl = l(&suiIw, &s3ER2)
+var m644y = l(&snzfb)
+var moXGa = l(&sZOaA)
+var mOsbS = lh(&hOsbS, &sfXMs, &sItZt, &sbXCn, &snC3I, &sGQwS, &sgpX4, &srUtr, &s1DqN, &smfOu, &sr5nw, &s4L5r, &s1Zgi)
+var mZV7S = l(&sIAkG)
+var mEzJF = l(&sAPfp)
+var mTRee = l(&sLWNX, &sygm8, &sD7II, &sEM1g)
+var mtqNx = l(&sKwU7, &sRPcJ, &s3SF2, &s9qix)
+var mtkBY = lh(&htkBY, &seAu2, &spSRm, &sUvrT, &s2UMc, &shoiM, &so2rU, &sCrBX, &s5vhT, &sRzOH, &sIYYg, &syC1Z, &s4RXL, &sxjsg, &sgLBU)
+var mupgs = l(&saRh9)
+var mG3rs = l(&sIVGX, &sCUx1)
+var mH6k9 = l(&sWvqP)
+var mahny = l(&sBwUP, &sHFnv, &sZY9H)
+var mtyoh = l(&sNMC5, &suYEG, &sHp71)
+var mTpRM = l(&s4oyF)
+var m0UvA = l(&sWJ27)
+var mkcXb = l(&saIb5, &sekCz)
+var mTVEU = l(&s0Eod)
+var mzNAp = l(&syV2R)
+var mCTDO = l(&sfVzO, &sHLyB, &skrI2)
+var m48pr = l(&sMfZI)
+var muWRQ = l(&sJgKW, &sn316)
+var mPxFO = l(&sVdNm, &sTY3W, &sr74A, &simgM, &sfXWs)
+var mK9LH = l(&sZG3p)
+var mk6JK = l(&s903C)
+var mYSpu = l(&sKPsF)
+var mFJfq = l(&sV38e, &sUnqB)
+var mjDuD = l(&sLyuX, &sjuZx)
+var mZkYU = l(&sZz1I, &sOsEJ)
+var mKQVX = l(&s1w05, &sV2d4)
+var mqX2L = l(&svJgb)
+var mZP6Y = l(&sPa2S)
+var mOnCg = l(&sydad)
+var mvyry = l(&sMesr)
+var maANw = l(&sxyjO)
+var mF7Q0 = l(&ss5v1, &s5xns, &sGi9a, &szm63)
+var m9pWP = l(&srM4V, &sHzQT, &sAHy6, &scwT7)
+var mQ8Rg = l(&sjig8, &sjLpL, &sYa24, &sMMkW, &stLFo)
+var mSDD5 = l(&sj55W, &sAEoz, &sJmB9)
+var mELUR = l(&s4Pw7, &sRd78, &shKrh, &sz9zz)
+var magxK = l(&s7cVp, &sIrjQ)
+var mVXnu = l(&svXlN, &sH7h3, &sly6u)
+var mhf7K = l(&sRxzs)
+var mQSit = l(&sYG1b, &si1CU)
+var mUvD5 = l(&scGLI)
+var mwNCB = l(&sSvig, &shOra, &sX0I6, &sG1pk)
+var mqXZW = l(&s8KKG, &sqwZx)
+var meVO2 = l(&sKdL0, &sCEeA)
+var mx3VP = l(&sqEXz, &spbXX)
+var mxGmW = l(&sB3VA, &sAYvQ)
+var myoF4 = l(&sPk48, &s3t7Z)
+var m5HBZ = l(&sReEp, &s6lcR, &sk98z, &spi9E)
+var meVNo = l(&s47eF, &sUTNX)
+var meVeg = l(&sdZSv, &scIHU, &sKSdf, &sTI99)
+var mEFFy = l(&s5aPN, &sVwt5)
+var mnVoi = l(&saMYn, &sEFo1, &ssVbq, &saMWI)
+var mnWkd = l(&sifP6, &shMjI)
+var mjcgI = l(&sperV)
+var mymDx = l(&sIKWy, &sCe7r, &sME86)
+var mOCsM = l(&sna7R, &slUGJ)
+var mysta = l(&siC0s)
+var m3Qw5 = l(&sDUty)
+var mN4dN = l(&sjoLi, &s0MIH, &sD2gV)
+var mOQqc = l(&s3a6E, &shD3F)
+var mV2qK = l(&sDMWR, &swdD4)
+var mc6tb = l(&sMKBs)
+var meFN9 = l(&sH3zo)
+var mF2bW = l(&sL9KZ, &sY877)
+
+var h3Rml = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 6, 8, 0, 0, 0, 0, 5, 0, 0, 1, 7, 3, 9, 0, 10, 4, 0, 0, 0, 0, 2, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hEvent = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var ho44t = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 2, 0, 0, 0, 1, 7, 8, 4, 0, 0, 13, 0, 0, 0, 0, 6, 0, 0, 3, 5, 9,
 	10, 0, 0, 12, 11, 0, 0, 0,
 }}
-var hEventFilter = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hvYJd = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 10, 2, 0, 0, 0, 13, 0, 0, 0, 0, 0, 11, 6, 3, 0, 4, 0, 15, 14, 0, 7, 0, 0,
 	5, 12, 8, 9, 1, 0, 0, 0,
 }}
-var hOrganizationEvent = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hOsbS = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 2, 0, 0, 0, 1, 7, 8, 4, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9,
 	10, 0, 0, 11, 5, 0, 0, 0,
 }}
-var hOrganizationEventFilter = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var htkBY = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 2, 8, 0, 3, 5, 10, 0, 0, 1, 9, 0, 0, 13, 0, 0, 14, 0, 0, 0, 0, 4, 0, 11,
 	0, 0, 6, 0, 0, 12, 0, 7,
 }}
 
-var sConfigureTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTags, Type: smithy.ShapeTypeOperation, Ext: &eConfigureTags})
-var sConfigureTagsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTagsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eConfigureTagsForOrganization})
-var sDescribeAffectedAccountsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedAccountsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAffectedAccountsForOrganization})
-var sDescribeAffectedEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedEntities, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAffectedEntities})
-var sDescribeAffectedEntitiesForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedEntitiesForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAffectedEntitiesForOrganization})
-var sDescribeEntityAggregates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityAggregates, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEntityAggregates})
-var sDescribeEntityAggregatesForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityAggregatesForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEntityAggregatesForOrganization})
-var sDescribeEventAggregates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventAggregates, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventAggregates})
-var sDescribeEventDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventDetails, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventDetails})
-var sDescribeEventDetailsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventDetailsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventDetailsForOrganization})
-var sDescribeEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEvents, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEvents})
-var sDescribeEventsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventsForOrganization})
-var sDescribeEventTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTypes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventTypes})
-var sDescribeHealthServiceStatusForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHealthServiceStatusForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeHealthServiceStatusForOrganization})
-var sDescribeServiceLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceLifecycle, Type: smithy.ShapeTypeOperation, Ext: &eDescribeServiceLifecycle})
-var sDescribeTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagKeys, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTagKeys})
-var sDescribeTagKeysForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagKeysForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTagKeysForOrganization})
-var sDescribeTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTags, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTags})
-var sDescribeTagsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTagsForOrganization})
-var sDescribeTagsOnboardingStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsOnboardingStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTagsOnboardingStatus})
-var sDescribeTagsOnboardingStatusForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsOnboardingStatusForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTagsOnboardingStatusForOrganization})
-var sDisableHealthServiceAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableHealthServiceAccessForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDisableHealthServiceAccessForOrganization})
-var sDisableTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableTags, Type: smithy.ShapeTypeOperation, Ext: &eDisableTags})
-var sDisableTagsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableTagsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDisableTagsForOrganization})
-var sEnableHealthServiceAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableHealthServiceAccessForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eEnableHealthServiceAccessForOrganization})
-var sEnableTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableTags, Type: smithy.ShapeTypeOperation, Ext: &eEnableTags})
-var sEnableTagsForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableTagsForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eEnableTagsForOrganization})
-var s_AWSHealth_20160804 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSHealth_20160804, Type: smithy.ShapeTypeService, Ext: &e_AWSHealth_20160804})
-var sAccountEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountEntity, Members: &mAccountEntity, Type: smithy.ShapeTypeStructure, Ext: &eAccountEntity})
-var sAccountEntity_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eAccountEntity_accountId})
-var sAccountEntity_accountTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountTags", ID: &i_AccountTagSet, Members: &m_AccountTagSet, Type: smithy.ShapeTypeMap, Ext: &eAccountEntity_accountTags})
-var sAccountEntityAggregate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountEntityAggregate, Members: &mAccountEntityAggregate, Type: smithy.ShapeTypeStructure, Ext: &eAccountEntityAggregate})
-var sAccountEntityAggregate_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eAccountEntityAggregate_accountId})
-var sAccountEntityAggregate_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_count, Type: smithy.ShapeTypeInteger, Ext: &eAccountEntityAggregate_count})
-var sAccountEntityAggregate_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_entityStatuses, Members: &m_entityStatuses, Type: smithy.ShapeTypeMap, Ext: &eAccountEntityAggregate_statuses})
-var s_AccountEntityAggregatesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountEntityAggregatesList, Members: &m_AccountEntityAggregatesList, Type: smithy.ShapeTypeList, Ext: &e_AccountEntityAggregatesList})
-var s_AccountEntityAggregatesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountEntityAggregate, Members: &mAccountEntityAggregate, Type: smithy.ShapeTypeStructure, Ext: &e_AccountEntityAggregatesList_member})
-var s_accountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &e_accountId})
-var sAccountTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountTag, Members: &mAccountTag, Type: smithy.ShapeTypeStructure, Ext: &eAccountTag})
-var sAccountTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_tagKey, Type: smithy.ShapeTypeString, Ext: &eAccountTag_key})
-var sAccountTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_tagValue, Type: smithy.ShapeTypeString, Ext: &eAccountTag_value})
-var sAccountTag_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iAccountTagType, Members: &mAccountTagType, Type: smithy.ShapeTypeEnum, Ext: &eAccountTag_type})
-var s_AccountTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountTagKey, Type: smithy.ShapeTypeString, Ext: &e_AccountTagKey})
-var s_AccountTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountTagList, Members: &m_AccountTagList, Type: smithy.ShapeTypeList, Ext: &e_AccountTagList})
-var s_AccountTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountTag, Members: &mAccountTag, Type: smithy.ShapeTypeStructure, Ext: &e_AccountTagList_member})
-var s_AccountTagSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountTagSet, Members: &m_AccountTagSet, Type: smithy.ShapeTypeMap, Ext: &e_AccountTagSet})
-var s_AccountTagSet_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AccountTagKey, Type: smithy.ShapeTypeString, Ext: &e_AccountTagSet_key})
-var s_AccountTagSet_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AccountTagValue, Type: smithy.ShapeTypeString, Ext: &e_AccountTagSet_value})
-var sAccountTagType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountTagType, Members: &mAccountTagType, Type: smithy.ShapeTypeEnum, Ext: &eAccountTagType})
-var sAccountTagType_ACCOUNT_RESOURCE_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_RESOURCE_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountTagType_ACCOUNT_RESOURCE_TAG})
-var s_AccountTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountTagValue, Type: smithy.ShapeTypeString, Ext: &e_AccountTagValue})
-var s_AffectedAccountEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AffectedAccountEntityList, Members: &m_AffectedAccountEntityList, Type: smithy.ShapeTypeList, Ext: &e_AffectedAccountEntityList})
-var s_AffectedAccountEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountEntity, Members: &mAccountEntity, Type: smithy.ShapeTypeStructure, Ext: &e_AffectedAccountEntityList_member})
-var sAffectedAccountFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAffectedAccountFilter, Members: &mAffectedAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &eAffectedAccountFilter})
-var sAffectedAccountFilter_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eAffectedAccountFilter_eventArn})
-var sAffectedAccountFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_AffectedAccountsForOrganizationTagFilter, Members: &m_AffectedAccountsForOrganizationTagFilter, Type: smithy.ShapeTypeMap, Ext: &eAffectedAccountFilter_tags})
-var s_AffectedAccountsForOrganizationTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AffectedAccountsForOrganizationTagFilter, Members: &m_AffectedAccountsForOrganizationTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_AffectedAccountsForOrganizationTagFilter})
-var s_AffectedAccountsForOrganizationTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_AffectedAccountsForOrganizationTagFilter_key})
-var s_AffectedAccountsForOrganizationTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AffectedAccountsForOrganizationTagValueList, Members: &m_AffectedAccountsForOrganizationTagValueList, Type: smithy.ShapeTypeList, Ext: &e_AffectedAccountsForOrganizationTagFilter_value})
-var s_AffectedAccountsForOrganizationTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AffectedAccountsForOrganizationTagValueList, Members: &m_AffectedAccountsForOrganizationTagValueList, Type: smithy.ShapeTypeList, Ext: &e_AffectedAccountsForOrganizationTagValueList})
-var s_AffectedAccountsForOrganizationTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_AffectedAccountsForOrganizationTagValueList_member})
-var s_affectedAccountsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_affectedAccountsList, Members: &m_affectedAccountsList, Type: smithy.ShapeTypeList, Ext: &e_affectedAccountsList})
-var s_affectedAccountsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &e_affectedAccountsList_member})
-var s_AffectedEntitiesForOrganizationTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AffectedEntitiesForOrganizationTagFilter, Members: &m_AffectedEntitiesForOrganizationTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_AffectedEntitiesForOrganizationTagFilter})
-var s_AffectedEntitiesForOrganizationTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_AffectedEntitiesForOrganizationTagFilter_key})
-var s_AffectedEntitiesForOrganizationTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AffectedEntitiesForOrganizationTagValueList, Members: &m_AffectedEntitiesForOrganizationTagValueList, Type: smithy.ShapeTypeList, Ext: &e_AffectedEntitiesForOrganizationTagFilter_value})
-var s_AffectedEntitiesForOrganizationTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AffectedEntitiesForOrganizationTagValueList, Members: &m_AffectedEntitiesForOrganizationTagValueList, Type: smithy.ShapeTypeList, Ext: &e_AffectedEntitiesForOrganizationTagValueList})
-var s_AffectedEntitiesForOrganizationTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_AffectedEntitiesForOrganizationTagValueList_member})
-var sAffectedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAffectedEntity, Members: &mAffectedEntity, Type: smithy.ShapeTypeStructure, Ext: &eAffectedEntity})
-var sAffectedEntity_entityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityArn", ID: &i_entityArn, Type: smithy.ShapeTypeString, Ext: &eAffectedEntity_entityArn})
-var sAffectedEntity_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eAffectedEntity_eventArn})
-var sAffectedEntity_entityValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityValue", ID: &i_entityValue, Type: smithy.ShapeTypeString, Ext: &eAffectedEntity_entityValue})
-var sAffectedEntity_entityUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityUrl", ID: &i_entityUrl, Type: smithy.ShapeTypeString, Ext: &eAffectedEntity_entityUrl})
-var sAffectedEntity_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eAffectedEntity_awsAccountId})
-var sAffectedEntity_lastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAffectedEntity_lastUpdatedTime})
-var sAffectedEntity_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &ientityStatusCode, Members: &mentityStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eAffectedEntity_statusCode})
-var sAffectedEntity_resourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTags", ID: &i_ResourceTagSet, Members: &m_ResourceTagSet, Type: smithy.ShapeTypeMap, Ext: &eAffectedEntity_resourceTags})
-var sAffectedEntity_accountTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountTags", ID: &i_AccountTagSet, Members: &m_AccountTagSet, Type: smithy.ShapeTypeMap, Ext: &eAffectedEntity_accountTags})
-var sAffectedEntity_entityMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityMetadata", ID: &i_entityMetadata, Members: &m_entityMetadata, Type: smithy.ShapeTypeMap, Ext: &eAffectedEntity_entityMetadata})
-var s_aggregateValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_aggregateValue, Type: smithy.ShapeTypeString, Ext: &e_aggregateValue})
-var s_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_availabilityZone, Type: smithy.ShapeTypeString, Ext: &e_availabilityZone})
-var s_availabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_availabilityZones, Members: &m_availabilityZones, Type: smithy.ShapeTypeList, Ext: &e_availabilityZones})
-var s_availabilityZones_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_availabilityZone, Type: smithy.ShapeTypeString, Ext: &e_availabilityZones_member})
-var s_awsAccountIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_awsAccountIdsList, Members: &m_awsAccountIdsList, Type: smithy.ShapeTypeList, Ext: &e_awsAccountIdsList})
-var s_awsAccountIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &e_awsAccountIdsList_member})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_message})
-var s_ConfigureTagsForOrganizationResponseTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigureTagsForOrganizationResponseTagKeyList, Members: &m_ConfigureTagsForOrganizationResponseTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_ConfigureTagsForOrganizationResponseTagKeyList})
-var s_ConfigureTagsForOrganizationResponseTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationTagKey, Members: &mOrganizationTagKey, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigureTagsForOrganizationResponseTagKeyList_member})
-var s_ConfigureTagsForOrganizationTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigureTagsForOrganizationTagKeyList, Members: &m_ConfigureTagsForOrganizationTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_ConfigureTagsForOrganizationTagKeyList})
-var s_ConfigureTagsForOrganizationTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagKeyForOrganization, Members: &mTagKeyForOrganization, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigureTagsForOrganizationTagKeyList_member})
-var s_ConfigureTagsRequestTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigureTagsRequestTagKeyList, Members: &m_ConfigureTagsRequestTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_ConfigureTagsRequestTagKeyList})
-var s_ConfigureTagsRequestTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfigureTagsTagKey, Members: &mConfigureTagsTagKey, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigureTagsRequestTagKeyList_member})
-var s_ConfigureTagsResourceTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigureTagsResourceTagKeyList, Members: &m_ConfigureTagsResourceTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_ConfigureTagsResourceTagKeyList})
-var s_ConfigureTagsResourceTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTagKey, Members: &mResourceTagKey, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigureTagsResourceTagKeyList_member})
-var sConfigureTagsTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTagsTagKey, Members: &mConfigureTagsTagKey, Type: smithy.ShapeTypeStructure, Ext: &eConfigureTagsTagKey})
-var sConfigureTagsTagKey_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceTagKey2, Type: smithy.ShapeTypeString, Ext: &eConfigureTagsTagKey_key})
-var sConfigureTagsTagKey_enabledForEventBridge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledForEventBridge", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eConfigureTagsTagKey_enabledForEventBridge})
-var s_count = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_count, Type: smithy.ShapeTypeInteger, Ext: &e_count})
-var sDateTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDateTimeRange, Members: &mDateTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eDateTimeRange})
-var sDateTimeRange_from = smithy.NewStaticSchema(smithy.StaticSchema{Member: "from", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDateTimeRange_from})
-var sDateTimeRange_to = smithy.NewStaticSchema(smithy.StaticSchema{Member: "to", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDateTimeRange_to})
-var s_dateTimeRangeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_dateTimeRangeList, Members: &m_dateTimeRangeList, Type: smithy.ShapeTypeList, Ext: &e_dateTimeRangeList})
-var s_dateTimeRangeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDateTimeRange, Members: &mDateTimeRange, Type: smithy.ShapeTypeStructure, Ext: &e_dateTimeRangeList_member})
-var s_DescribeAffectedEntitiesForOrganizationFailedSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeAffectedEntitiesForOrganizationFailedSet, Members: &m_DescribeAffectedEntitiesForOrganizationFailedSet, Type: smithy.ShapeTypeList, Ext: &e_DescribeAffectedEntitiesForOrganizationFailedSet})
-var s_DescribeAffectedEntitiesForOrganizationFailedSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationAffectedEntitiesErrorItem, Members: &mOrganizationAffectedEntitiesErrorItem, Type: smithy.ShapeTypeStructure, Ext: &e_DescribeAffectedEntitiesForOrganizationFailedSet_member})
-var s_DescribeAffectedEntitiesTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeAffectedEntitiesTagFilter, Members: &m_DescribeAffectedEntitiesTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_DescribeAffectedEntitiesTagFilter})
-var s_DescribeAffectedEntitiesTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_DescribeAffectedEntitiesTagFilter_key})
-var s_DescribeAffectedEntitiesTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DescribeAffectedEntitiesTagValueList, Members: &m_DescribeAffectedEntitiesTagValueList, Type: smithy.ShapeTypeList, Ext: &e_DescribeAffectedEntitiesTagFilter_value})
-var s_DescribeAffectedEntitiesTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeAffectedEntitiesTagValueList, Members: &m_DescribeAffectedEntitiesTagValueList, Type: smithy.ShapeTypeList, Ext: &e_DescribeAffectedEntitiesTagValueList})
-var s_DescribeAffectedEntitiesTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_DescribeAffectedEntitiesTagValueList_member})
-var s_DescribeEntityAggregatesTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEntityAggregatesTagFilter, Members: &m_DescribeEntityAggregatesTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_DescribeEntityAggregatesTagFilter})
-var s_DescribeEntityAggregatesTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_DescribeEntityAggregatesTagFilter_key})
-var s_DescribeEntityAggregatesTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DescribeEntityAggregatesTagValueList, Members: &m_DescribeEntityAggregatesTagValueList, Type: smithy.ShapeTypeList, Ext: &e_DescribeEntityAggregatesTagFilter_value})
-var s_DescribeEntityAggregatesTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEntityAggregatesTagValueList, Members: &m_DescribeEntityAggregatesTagValueList, Type: smithy.ShapeTypeList, Ext: &e_DescribeEntityAggregatesTagValueList})
-var s_DescribeEntityAggregatesTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_DescribeEntityAggregatesTagValueList_member})
-var s_DescribeEventDetailsFailedSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEventDetailsFailedSet, Members: &m_DescribeEventDetailsFailedSet, Type: smithy.ShapeTypeList, Ext: &e_DescribeEventDetailsFailedSet})
-var s_DescribeEventDetailsFailedSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventDetailsErrorItem, Members: &mEventDetailsErrorItem, Type: smithy.ShapeTypeStructure, Ext: &e_DescribeEventDetailsFailedSet_member})
-var s_DescribeEventDetailsForOrganizationFailedSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEventDetailsForOrganizationFailedSet, Members: &m_DescribeEventDetailsForOrganizationFailedSet, Type: smithy.ShapeTypeList, Ext: &e_DescribeEventDetailsForOrganizationFailedSet})
-var s_DescribeEventDetailsForOrganizationFailedSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationEventDetailsErrorItem, Members: &mOrganizationEventDetailsErrorItem, Type: smithy.ShapeTypeStructure, Ext: &e_DescribeEventDetailsForOrganizationFailedSet_member})
-var s_DescribeEventDetailsForOrganizationSuccessfulSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEventDetailsForOrganizationSuccessfulSet, Members: &m_DescribeEventDetailsForOrganizationSuccessfulSet, Type: smithy.ShapeTypeList, Ext: &e_DescribeEventDetailsForOrganizationSuccessfulSet})
-var s_DescribeEventDetailsForOrganizationSuccessfulSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationEventDetails, Members: &mOrganizationEventDetails, Type: smithy.ShapeTypeStructure, Ext: &e_DescribeEventDetailsForOrganizationSuccessfulSet_member})
-var s_DescribeEventDetailsSuccessfulSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEventDetailsSuccessfulSet, Members: &m_DescribeEventDetailsSuccessfulSet, Type: smithy.ShapeTypeList, Ext: &e_DescribeEventDetailsSuccessfulSet})
-var s_DescribeEventDetailsSuccessfulSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventDetails, Members: &mEventDetails, Type: smithy.ShapeTypeStructure, Ext: &e_DescribeEventDetailsSuccessfulSet_member})
-var s_DescribeEventsTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEventsTagFilter, Members: &m_DescribeEventsTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_DescribeEventsTagFilter})
-var s_DescribeEventsTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_DescribeEventsTagFilter_key})
-var s_DescribeEventsTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DescribeEventsTagValueList, Members: &m_DescribeEventsTagValueList, Type: smithy.ShapeTypeList, Ext: &e_DescribeEventsTagFilter_value})
-var s_DescribeEventsTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeEventsTagValueList, Members: &m_DescribeEventsTagValueList, Type: smithy.ShapeTypeList, Ext: &e_DescribeEventsTagValueList})
-var s_DescribeEventsTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_DescribeEventsTagValueList_member})
-var sDescribeTagsForOrganizationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsForOrganizationFilter, Members: &mDescribeTagsForOrganizationFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsForOrganizationFilter})
-var sDescribeTagsForOrganizationFilter_tagTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagTypes", ID: &i_OrganizationTagTypeFilter, Members: &m_OrganizationTagTypeFilter, Type: smithy.ShapeTypeList, Ext: &eDescribeTagsForOrganizationFilter_tagTypes})
-var sEntityAccountFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityAccountFilter, Members: &mEntityAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &eEntityAccountFilter})
-var sEntityAccountFilter_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eEntityAccountFilter_eventArn})
-var sEntityAccountFilter_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eEntityAccountFilter_awsAccountId})
-var sEntityAccountFilter_statusCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCodes", ID: &i_entityStatusCodeList, Members: &m_entityStatusCodeList, Type: smithy.ShapeTypeList, Ext: &eEntityAccountFilter_statusCodes})
-var sEntityAccountFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_AffectedEntitiesForOrganizationTagFilter, Members: &m_AffectedEntitiesForOrganizationTagFilter, Type: smithy.ShapeTypeMap, Ext: &eEntityAccountFilter_tags})
-var sEntityAggregate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityAggregate, Members: &mEntityAggregate, Type: smithy.ShapeTypeStructure, Ext: &eEntityAggregate})
-var sEntityAggregate_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eEntityAggregate_eventArn})
-var sEntityAggregate_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_count, Type: smithy.ShapeTypeInteger, Ext: &eEntityAggregate_count})
-var sEntityAggregate_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_entityStatuses, Members: &m_entityStatuses, Type: smithy.ShapeTypeMap, Ext: &eEntityAggregate_statuses})
-var sEntityAggregateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityAggregateFilter, Members: &mEntityAggregateFilter, Type: smithy.ShapeTypeStructure, Ext: &eEntityAggregateFilter})
-var sEntityAggregateFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_DescribeEntityAggregatesTagFilter, Members: &m_DescribeEntityAggregatesTagFilter, Type: smithy.ShapeTypeMap, Ext: &eEntityAggregateFilter_tags})
-var s_EntityAggregateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityAggregateList, Members: &m_EntityAggregateList, Type: smithy.ShapeTypeList, Ext: &e_EntityAggregateList})
-var s_EntityAggregateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityAggregate, Members: &mEntityAggregate, Type: smithy.ShapeTypeStructure, Ext: &e_EntityAggregateList_member})
-var s_entityArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityArn, Type: smithy.ShapeTypeString, Ext: &e_entityArn})
-var s_entityArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityArnList, Members: &m_entityArnList, Type: smithy.ShapeTypeList, Ext: &e_entityArnList})
-var s_entityArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_entityArn, Type: smithy.ShapeTypeString, Ext: &e_entityArnList_member})
-var sEntityFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityFilter, Members: &mEntityFilter, Type: smithy.ShapeTypeStructure, Ext: &eEntityFilter})
-var sEntityFilter_eventArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArns", ID: &i_eventArnList, Members: &m_eventArnList, Type: smithy.ShapeTypeList, Ext: &eEntityFilter_eventArns})
-var sEntityFilter_entityArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityArns", ID: &i_entityArnList, Members: &m_entityArnList, Type: smithy.ShapeTypeList, Ext: &eEntityFilter_entityArns})
-var sEntityFilter_entityValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityValues", ID: &i_entityValueList, Members: &m_entityValueList, Type: smithy.ShapeTypeList, Ext: &eEntityFilter_entityValues})
-var sEntityFilter_lastUpdatedTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTimes", ID: &i_dateTimeRangeList, Members: &m_dateTimeRangeList, Type: smithy.ShapeTypeList, Ext: &eEntityFilter_lastUpdatedTimes})
-var sEntityFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_DescribeAffectedEntitiesTagFilter, Members: &m_DescribeAffectedEntitiesTagFilter, Type: smithy.ShapeTypeMap, Ext: &eEntityFilter_tags})
-var sEntityFilter_statusCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCodes", ID: &i_entityStatusCodeList, Members: &m_entityStatusCodeList, Type: smithy.ShapeTypeList, Ext: &eEntityFilter_statusCodes})
-var s_EntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityList, Members: &m_EntityList, Type: smithy.ShapeTypeList, Ext: &e_EntityList})
-var s_EntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAffectedEntity, Members: &mAffectedEntity, Type: smithy.ShapeTypeStructure, Ext: &e_EntityList_member})
-var s_entityMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityMetadata, Members: &m_entityMetadata, Type: smithy.ShapeTypeMap, Ext: &e_entityMetadata})
-var s_entityMetadata_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_entityMetadataKey, Type: smithy.ShapeTypeString, Ext: &e_entityMetadata_key})
-var s_entityMetadata_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_entityMetadataValue, Type: smithy.ShapeTypeString, Ext: &e_entityMetadata_value})
-var s_entityMetadataKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityMetadataKey, Type: smithy.ShapeTypeString, Ext: &e_entityMetadataKey})
-var s_entityMetadataValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityMetadataValue, Type: smithy.ShapeTypeString, Ext: &e_entityMetadataValue})
-var sentityStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &ientityStatusCode, Members: &mentityStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eentityStatusCode})
-var sentityStatusCode_IMPAIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPAIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eentityStatusCode_IMPAIRED})
-var sentityStatusCode_UNIMPAIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNIMPAIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eentityStatusCode_UNIMPAIRED})
-var sentityStatusCode_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eentityStatusCode_UNKNOWN})
-var sentityStatusCode_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eentityStatusCode_PENDING})
-var sentityStatusCode_RESOLVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOLVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eentityStatusCode_RESOLVED})
-var s_entityStatusCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityStatusCodeList, Members: &m_entityStatusCodeList, Type: smithy.ShapeTypeList, Ext: &e_entityStatusCodeList})
-var s_entityStatusCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &ientityStatusCode, Members: &mentityStatusCode, Type: smithy.ShapeTypeEnum, Ext: &e_entityStatusCodeList_member})
-var s_entityStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityStatuses, Members: &m_entityStatuses, Type: smithy.ShapeTypeMap, Ext: &e_entityStatuses})
-var s_entityStatuses_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &ientityStatusCode, Members: &mentityStatusCode, Type: smithy.ShapeTypeEnum, Ext: &e_entityStatuses_key})
-var s_entityStatuses_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_count, Type: smithy.ShapeTypeInteger, Ext: &e_entityStatuses_value})
-var s_entityUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityUrl, Type: smithy.ShapeTypeString, Ext: &e_entityUrl})
-var s_entityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityValue, Type: smithy.ShapeTypeString, Ext: &e_entityValue})
-var s_entityValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_entityValueList, Members: &m_entityValueList, Type: smithy.ShapeTypeList, Ext: &e_entityValueList})
-var s_entityValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_entityValue, Type: smithy.ShapeTypeString, Ext: &e_entityValueList_member})
-var sEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvent})
-var sEvent_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eEvent_arn})
-var sEvent_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_service, Type: smithy.ShapeTypeString, Ext: &eEvent_service})
-var sEvent_eventTypeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCode", ID: &i_eventTypeCode, Type: smithy.ShapeTypeString, Ext: &eEvent_eventTypeCode})
-var sEvent_eventTypeCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCategory", ID: &ieventTypeCategory, Members: &meventTypeCategory, Type: smithy.ShapeTypeEnum, Ext: &eEvent_eventTypeCategory})
-var sEvent_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &eEvent_region})
-var sEvent_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZone", ID: &i_availabilityZone, Type: smithy.ShapeTypeString, Ext: &eEvent_availabilityZone})
-var sEvent_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_startTime})
-var sEvent_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_endTime})
-var sEvent_lastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_lastUpdatedTime})
-var sEvent_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &ieventStatusCode, Members: &meventStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eEvent_statusCode})
-var sEvent_eventScopeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventScopeCode", ID: &ieventScopeCode, Members: &meventScopeCode, Type: smithy.ShapeTypeEnum, Ext: &eEvent_eventScopeCode})
-var sEvent_actionability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionability", ID: &iEventActionability, Members: &mEventActionability, Type: smithy.ShapeTypeEnum, Ext: &eEvent_actionability})
-var sEvent_personas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personas", ID: &i_EventPersonaList, Members: &m_EventPersonaList, Type: smithy.ShapeTypeList, Ext: &eEvent_personas})
-var sEventAccountFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventAccountFilter, Members: &mEventAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &eEventAccountFilter})
-var sEventAccountFilter_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eEventAccountFilter_eventArn})
-var sEventAccountFilter_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eEventAccountFilter_awsAccountId})
-var sEventActionability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventActionability, Members: &mEventActionability, Type: smithy.ShapeTypeEnum, Ext: &eEventActionability})
-var sEventActionability_ACTION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventActionability_ACTION_REQUIRED})
-var sEventActionability_ACTION_MAY_BE_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_MAY_BE_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventActionability_ACTION_MAY_BE_REQUIRED})
-var sEventActionability_INFORMATIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFORMATIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventActionability_INFORMATIONAL})
-var s_EventActionabilityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventActionabilityList, Members: &m_EventActionabilityList, Type: smithy.ShapeTypeList, Ext: &e_EventActionabilityList})
-var s_EventActionabilityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventActionability, Members: &mEventActionability, Type: smithy.ShapeTypeEnum, Ext: &e_EventActionabilityList_member})
-var sEventAggregate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventAggregate, Members: &mEventAggregate, Type: smithy.ShapeTypeStructure, Ext: &eEventAggregate})
-var sEventAggregate_aggregateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateValue", ID: &i_aggregateValue, Type: smithy.ShapeTypeString, Ext: &eEventAggregate_aggregateValue})
-var sEventAggregate_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_count, Type: smithy.ShapeTypeInteger, Ext: &eEventAggregate_count})
-var seventAggregateField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &ieventAggregateField, Members: &meventAggregateField, Type: smithy.ShapeTypeEnum, Ext: &eeventAggregateField})
-var seventAggregateField_EventTypeCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypeCategory", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventAggregateField_EventTypeCategory})
-var s_EventAggregateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventAggregateList, Members: &m_EventAggregateList, Type: smithy.ShapeTypeList, Ext: &e_EventAggregateList})
-var s_EventAggregateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventAggregate, Members: &mEventAggregate, Type: smithy.ShapeTypeStructure, Ext: &e_EventAggregateList_member})
-var s_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &e_eventArn})
-var s_eventArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventArnList, Members: &m_eventArnList, Type: smithy.ShapeTypeList, Ext: &e_eventArnList})
-var s_eventArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &e_eventArnList_member})
-var s_EventArnsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventArnsList, Members: &m_EventArnsList, Type: smithy.ShapeTypeList, Ext: &e_EventArnsList})
-var s_EventArnsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &e_EventArnsList_member})
-var sEventDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDescription, Members: &mEventDescription, Type: smithy.ShapeTypeStructure, Ext: &eEventDescription})
-var sEventDescription_latestDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestDescription", ID: &i_EventDescription2, Type: smithy.ShapeTypeString, Ext: &eEventDescription_latestDescription})
-var s_EventDescription2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDescription2, Type: smithy.ShapeTypeString, Ext: &e_EventDescription2})
-var sEventDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDetails, Members: &mEventDetails, Type: smithy.ShapeTypeStructure, Ext: &eEventDetails})
-var sEventDetails_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEventDetails_event})
-var sEventDetails_eventDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDescription", ID: &iEventDescription, Members: &mEventDescription, Type: smithy.ShapeTypeStructure, Ext: &eEventDetails_eventDescription})
-var sEventDetails_eventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventMetadata", ID: &i_eventMetadata, Members: &m_eventMetadata, Type: smithy.ShapeTypeMap, Ext: &eEventDetails_eventMetadata})
-var sEventDetailsErrorItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDetailsErrorItem, Members: &mEventDetailsErrorItem, Type: smithy.ShapeTypeStructure, Ext: &eEventDetailsErrorItem})
-var sEventDetailsErrorItem_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eEventDetailsErrorItem_eventArn})
-var sEventDetailsErrorItem_errorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eEventDetailsErrorItem_errorName})
-var sEventDetailsErrorItem_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eEventDetailsErrorItem_errorMessage})
-var sEventFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventFilter, Members: &mEventFilter, Type: smithy.ShapeTypeStructure, Ext: &eEventFilter})
-var sEventFilter_actionabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionabilities", ID: &i_EventActionabilityList, Members: &m_EventActionabilityList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_actionabilities})
-var sEventFilter_eventArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArns", ID: &i_eventArnList, Members: &m_eventArnList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_eventArns})
-var sEventFilter_eventTypeCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCodes", ID: &i_eventTypeList2, Members: &m_eventTypeList2, Type: smithy.ShapeTypeList, Ext: &eEventFilter_eventTypeCodes})
-var sEventFilter_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_serviceList, Members: &m_serviceList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_services})
-var sEventFilter_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_regionList, Members: &m_regionList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_regions})
-var sEventFilter_availabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZones", ID: &i_availabilityZones, Members: &m_availabilityZones, Type: smithy.ShapeTypeList, Ext: &eEventFilter_availabilityZones})
-var sEventFilter_startTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimes", ID: &i_dateTimeRangeList, Members: &m_dateTimeRangeList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_startTimes})
-var sEventFilter_endTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTimes", ID: &i_dateTimeRangeList, Members: &m_dateTimeRangeList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_endTimes})
-var sEventFilter_lastUpdatedTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTimes", ID: &i_dateTimeRangeList, Members: &m_dateTimeRangeList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_lastUpdatedTimes})
-var sEventFilter_entityArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityArns", ID: &i_entityArnList, Members: &m_entityArnList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_entityArns})
-var sEventFilter_entityValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityValues", ID: &i_entityValueList, Members: &m_entityValueList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_entityValues})
-var sEventFilter_eventTypeCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCategories", ID: &i_eventTypeCategoryList2, Members: &m_eventTypeCategoryList2, Type: smithy.ShapeTypeList, Ext: &eEventFilter_eventTypeCategories})
-var sEventFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_DescribeEventsTagFilter, Members: &m_DescribeEventsTagFilter, Type: smithy.ShapeTypeMap, Ext: &eEventFilter_tags})
-var sEventFilter_eventStatusCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatusCodes", ID: &i_eventStatusCodeList, Members: &m_eventStatusCodeList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_eventStatusCodes})
-var sEventFilter_personas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personas", ID: &i_EventPersonaList, Members: &m_EventPersonaList, Type: smithy.ShapeTypeList, Ext: &eEventFilter_personas})
-var s_EventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventList, Members: &m_EventList, Type: smithy.ShapeTypeList, Ext: &e_EventList})
-var s_EventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &e_EventList_member})
-var s_eventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventMetadata, Members: &m_eventMetadata, Type: smithy.ShapeTypeMap, Ext: &e_eventMetadata})
-var s_eventMetadata_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_metadataKey, Type: smithy.ShapeTypeString, Ext: &e_eventMetadata_key})
-var s_eventMetadata_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_metadataValue, Type: smithy.ShapeTypeString, Ext: &e_eventMetadata_value})
-var sEventPersona = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventPersona, Members: &mEventPersona, Type: smithy.ShapeTypeEnum, Ext: &eEventPersona})
-var sEventPersona_OPERATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventPersona_OPERATIONS})
-var sEventPersona_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventPersona_SECURITY})
-var sEventPersona_BILLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BILLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventPersona_BILLING})
-var s_EventPersonaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventPersonaList, Members: &m_EventPersonaList, Type: smithy.ShapeTypeList, Ext: &e_EventPersonaList})
-var s_EventPersonaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventPersona, Members: &mEventPersona, Type: smithy.ShapeTypeEnum, Ext: &e_EventPersonaList_member})
-var seventScopeCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &ieventScopeCode, Members: &meventScopeCode, Type: smithy.ShapeTypeEnum, Ext: &eeventScopeCode})
-var seventScopeCode_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventScopeCode_PUBLIC})
-var seventScopeCode_ACCOUNT_SPECIFIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_SPECIFIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventScopeCode_ACCOUNT_SPECIFIC})
-var seventScopeCode_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventScopeCode_NONE})
-var seventStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &ieventStatusCode, Members: &meventStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eeventStatusCode})
-var seventStatusCode_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventStatusCode_OPEN})
-var seventStatusCode_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventStatusCode_CLOSED})
-var seventStatusCode_UPCOMING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPCOMING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventStatusCode_UPCOMING})
-var s_eventStatusCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventStatusCodeList, Members: &m_eventStatusCodeList, Type: smithy.ShapeTypeList, Ext: &e_eventStatusCodeList})
-var s_eventStatusCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &ieventStatusCode, Members: &meventStatusCode, Type: smithy.ShapeTypeEnum, Ext: &e_eventStatusCodeList_member})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeStructure, Ext: &eEventType})
-var sEventType_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_service, Type: smithy.ShapeTypeString, Ext: &eEventType_service})
-var sEventType_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_eventTypeCode, Type: smithy.ShapeTypeString, Ext: &eEventType_code})
-var sEventType_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &ieventTypeCategory, Members: &meventTypeCategory, Type: smithy.ShapeTypeEnum, Ext: &eEventType_category})
-var sEventType_actionability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionability", ID: &iEventTypeActionability, Members: &mEventTypeActionability, Type: smithy.ShapeTypeEnum, Ext: &eEventType_actionability})
-var sEventType_personas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personas", ID: &i_EventTypePersonaList, Members: &m_EventTypePersonaList, Type: smithy.ShapeTypeList, Ext: &eEventType_personas})
-var s_EventType2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventType2, Type: smithy.ShapeTypeString, Ext: &e_EventType2})
-var sEventTypeActionability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTypeActionability, Members: &mEventTypeActionability, Type: smithy.ShapeTypeEnum, Ext: &eEventTypeActionability})
-var sEventTypeActionability_ACTION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypeActionability_ACTION_REQUIRED})
-var sEventTypeActionability_ACTION_MAY_BE_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_MAY_BE_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypeActionability_ACTION_MAY_BE_REQUIRED})
-var sEventTypeActionability_INFORMATIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFORMATIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypeActionability_INFORMATIONAL})
-var s_EventTypeActionabilityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeActionabilityList, Members: &m_EventTypeActionabilityList, Type: smithy.ShapeTypeList, Ext: &e_EventTypeActionabilityList})
-var s_EventTypeActionabilityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventTypeActionability, Members: &mEventTypeActionability, Type: smithy.ShapeTypeEnum, Ext: &e_EventTypeActionabilityList_member})
-var seventTypeCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &ieventTypeCategory, Members: &meventTypeCategory, Type: smithy.ShapeTypeEnum, Ext: &eeventTypeCategory})
-var seventTypeCategory_ISSUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventTypeCategory_ISSUE})
-var seventTypeCategory_ACCOUNT_NOTIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_NOTIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventTypeCategory_ACCOUNT_NOTIFICATION})
-var seventTypeCategory_SCHEDULED_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULED_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventTypeCategory_SCHEDULED_CHANGE})
-var seventTypeCategory_INVESTIGATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVESTIGATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eeventTypeCategory_INVESTIGATION})
-var s_EventTypeCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeCategoryList, Members: &m_EventTypeCategoryList, Type: smithy.ShapeTypeList, Ext: &e_EventTypeCategoryList})
-var s_EventTypeCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &ieventTypeCategory, Members: &meventTypeCategory, Type: smithy.ShapeTypeEnum, Ext: &e_EventTypeCategoryList_member})
-var s_eventTypeCategoryList2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventTypeCategoryList2, Members: &m_eventTypeCategoryList2, Type: smithy.ShapeTypeList, Ext: &e_eventTypeCategoryList2})
-var s_eventTypeCategoryList2_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &ieventTypeCategory, Members: &meventTypeCategory, Type: smithy.ShapeTypeEnum, Ext: &e_eventTypeCategoryList2_member})
-var s_eventTypeCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventTypeCode, Type: smithy.ShapeTypeString, Ext: &e_eventTypeCode})
-var s_EventTypeCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeCodeList, Members: &m_EventTypeCodeList, Type: smithy.ShapeTypeList, Ext: &e_EventTypeCodeList})
-var s_EventTypeCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_eventTypeCode, Type: smithy.ShapeTypeString, Ext: &e_EventTypeCodeList_member})
-var sEventTypeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTypeFilter, Members: &mEventTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eEventTypeFilter})
-var sEventTypeFilter_eventTypeCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCodes", ID: &i_EventTypeCodeList, Members: &m_EventTypeCodeList, Type: smithy.ShapeTypeList, Ext: &eEventTypeFilter_eventTypeCodes})
-var sEventTypeFilter_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_serviceList, Members: &m_serviceList, Type: smithy.ShapeTypeList, Ext: &eEventTypeFilter_services})
-var sEventTypeFilter_eventTypeCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCategories", ID: &i_EventTypeCategoryList, Members: &m_EventTypeCategoryList, Type: smithy.ShapeTypeList, Ext: &eEventTypeFilter_eventTypeCategories})
-var sEventTypeFilter_actionabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionabilities", ID: &i_EventTypeActionabilityList, Members: &m_EventTypeActionabilityList, Type: smithy.ShapeTypeList, Ext: &eEventTypeFilter_actionabilities})
-var sEventTypeFilter_personas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personas", ID: &i_EventTypePersonaList, Members: &m_EventTypePersonaList, Type: smithy.ShapeTypeList, Ext: &eEventTypeFilter_personas})
-var s_EventTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeList, Members: &m_EventTypeList, Type: smithy.ShapeTypeList, Ext: &e_EventTypeList})
-var s_EventTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeStructure, Ext: &e_EventTypeList_member})
-var s_eventTypeList2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_eventTypeList2, Members: &m_eventTypeList2, Type: smithy.ShapeTypeList, Ext: &e_eventTypeList2})
-var s_eventTypeList2_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventType2, Type: smithy.ShapeTypeString, Ext: &e_eventTypeList2_member})
-var sEventTypePersona = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTypePersona, Members: &mEventTypePersona, Type: smithy.ShapeTypeEnum, Ext: &eEventTypePersona})
-var sEventTypePersona_OPERATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypePersona_OPERATIONS})
-var sEventTypePersona_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypePersona_SECURITY})
-var sEventTypePersona_BILLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BILLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypePersona_BILLING})
-var s_EventTypePersonaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypePersonaList, Members: &m_EventTypePersonaList, Type: smithy.ShapeTypeList, Ext: &e_EventTypePersonaList})
-var s_EventTypePersonaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventTypePersona, Members: &mEventTypePersona, Type: smithy.ShapeTypeEnum, Ext: &e_EventTypePersonaList_member})
-var s_healthServiceAccessStatusForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_healthServiceAccessStatusForOrganization, Type: smithy.ShapeTypeString, Ext: &e_healthServiceAccessStatusForOrganization})
-var s_ImpactRiskList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpactRiskList, Members: &m_ImpactRiskList, Type: smithy.ShapeTypeList, Ext: &e_ImpactRiskList})
-var s_ImpactRiskList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_ImpactRiskList_member})
-var sInvalidPaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPaginationToken, Members: &mInvalidPaginationToken, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPaginationToken})
-var sInvalidPaginationToken_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidPaginationToken_message})
-var sLifecycleEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecycleEvent, Members: &mLifecycleEvent, Type: smithy.ShapeTypeStructure, Ext: &eLifecycleEvent})
-var sLifecycleEvent_lifecycleEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleEventType", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eLifecycleEvent_lifecycleEventType})
-var sLifecycleEvent_date = smithy.NewStaticSchema(smithy.StaticSchema{Member: "date", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLifecycleEvent_date})
-var sLifecycleEvent_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_regionList, Members: &m_regionList, Type: smithy.ShapeTypeList, Ext: &eLifecycleEvent_regions})
-var sLifecycleEvent_impactRisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impactRisks", ID: &i_ImpactRiskList, Members: &m_ImpactRiskList, Type: smithy.ShapeTypeList, Ext: &eLifecycleEvent_impactRisks})
-var sLifecycleEvent_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eLifecycleEvent_description})
-var s_LifecycleEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecycleEventList, Members: &m_LifecycleEventList, Type: smithy.ShapeTypeList, Ext: &e_LifecycleEventList})
-var s_LifecycleEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecycleEvent, Members: &mLifecycleEvent, Type: smithy.ShapeTypeStructure, Ext: &e_LifecycleEventList_member})
-var s_LifecycleMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecycleMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_LifecycleMaxResults})
-var s_locale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &e_locale})
-var s_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_maxResults, Type: smithy.ShapeTypeInteger, Ext: &e_maxResults})
-var s_maxResultsLowerRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &e_maxResultsLowerRange})
-var s_metadataKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_metadataKey, Type: smithy.ShapeTypeString, Ext: &e_metadataKey})
-var s_metadataValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_metadataValue, Type: smithy.ShapeTypeString, Ext: &e_metadataValue})
-var s_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &e_nextToken})
-var s_OrganizationAccountIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationAccountIdsList, Members: &m_OrganizationAccountIdsList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationAccountIdsList})
-var s_OrganizationAccountIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationAccountIdsList_member})
-var sOrganizationAffectedEntitiesErrorItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationAffectedEntitiesErrorItem, Members: &mOrganizationAffectedEntitiesErrorItem, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationAffectedEntitiesErrorItem})
-var sOrganizationAffectedEntitiesErrorItem_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eOrganizationAffectedEntitiesErrorItem_awsAccountId})
-var sOrganizationAffectedEntitiesErrorItem_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationAffectedEntitiesErrorItem_eventArn})
-var sOrganizationAffectedEntitiesErrorItem_errorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eOrganizationAffectedEntitiesErrorItem_errorName})
-var sOrganizationAffectedEntitiesErrorItem_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eOrganizationAffectedEntitiesErrorItem_errorMessage})
-var s_OrganizationEntityAccountFiltersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEntityAccountFiltersList, Members: &m_OrganizationEntityAccountFiltersList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEntityAccountFiltersList})
-var s_OrganizationEntityAccountFiltersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityAccountFilter, Members: &mEntityAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationEntityAccountFiltersList_member})
-var sOrganizationEntityAggregate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationEntityAggregate, Members: &mOrganizationEntityAggregate, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEntityAggregate})
-var sOrganizationEntityAggregate_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationEntityAggregate_eventArn})
-var sOrganizationEntityAggregate_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_count, Type: smithy.ShapeTypeInteger, Ext: &eOrganizationEntityAggregate_count})
-var sOrganizationEntityAggregate_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_entityStatuses, Members: &m_entityStatuses, Type: smithy.ShapeTypeMap, Ext: &eOrganizationEntityAggregate_statuses})
-var sOrganizationEntityAggregate_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_AccountEntityAggregatesList, Members: &m_AccountEntityAggregatesList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEntityAggregate_accounts})
-var sOrganizationEntityAggregateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationEntityAggregateFilter, Members: &mOrganizationEntityAggregateFilter, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEntityAggregateFilter})
-var sOrganizationEntityAggregateFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_OrganizationEntityAggregateTagFilter, Members: &m_OrganizationEntityAggregateTagFilter, Type: smithy.ShapeTypeMap, Ext: &eOrganizationEntityAggregateFilter_tags})
-var s_OrganizationEntityAggregatesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEntityAggregatesList, Members: &m_OrganizationEntityAggregatesList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEntityAggregatesList})
-var s_OrganizationEntityAggregatesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationEntityAggregate, Members: &mOrganizationEntityAggregate, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationEntityAggregatesList_member})
-var s_OrganizationEntityAggregateTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEntityAggregateTagFilter, Members: &m_OrganizationEntityAggregateTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_OrganizationEntityAggregateTagFilter})
-var s_OrganizationEntityAggregateTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_OrganizationEntityAggregateTagFilter_key})
-var s_OrganizationEntityAggregateTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_OrganizationEntityAggregateTagValueList, Members: &m_OrganizationEntityAggregateTagValueList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEntityAggregateTagFilter_value})
-var s_OrganizationEntityAggregateTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEntityAggregateTagValueList, Members: &m_OrganizationEntityAggregateTagValueList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEntityAggregateTagValueList})
-var s_OrganizationEntityAggregateTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_OrganizationEntityAggregateTagValueList_member})
-var s_OrganizationEntityFiltersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEntityFiltersList, Members: &m_OrganizationEntityFiltersList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEntityFiltersList})
-var s_OrganizationEntityFiltersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventAccountFilter, Members: &mEventAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationEntityFiltersList_member})
-var sOrganizationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationEvent, Members: &mOrganizationEvent, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEvent})
-var sOrganizationEvent_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationEvent_arn})
-var sOrganizationEvent_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_service, Type: smithy.ShapeTypeString, Ext: &eOrganizationEvent_service})
-var sOrganizationEvent_eventTypeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCode", ID: &i_eventTypeCode, Type: smithy.ShapeTypeString, Ext: &eOrganizationEvent_eventTypeCode})
-var sOrganizationEvent_eventTypeCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCategory", ID: &ieventTypeCategory, Members: &meventTypeCategory, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationEvent_eventTypeCategory})
-var sOrganizationEvent_eventScopeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventScopeCode", ID: &ieventScopeCode, Members: &meventScopeCode, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationEvent_eventScopeCode})
-var sOrganizationEvent_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &eOrganizationEvent_region})
-var sOrganizationEvent_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationEvent_startTime})
-var sOrganizationEvent_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationEvent_endTime})
-var sOrganizationEvent_lastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTime", ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationEvent_lastUpdatedTime})
-var sOrganizationEvent_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &ieventStatusCode, Members: &meventStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationEvent_statusCode})
-var sOrganizationEvent_actionability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionability", ID: &iEventActionability, Members: &mEventActionability, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationEvent_actionability})
-var sOrganizationEvent_personas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personas", ID: &i_EventPersonaList, Members: &m_EventPersonaList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEvent_personas})
-var s_OrganizationEventArnsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEventArnsList, Members: &m_OrganizationEventArnsList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEventArnsList})
-var s_OrganizationEventArnsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &e_OrganizationEventArnsList_member})
-var s_OrganizationEventDetailFiltersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEventDetailFiltersList, Members: &m_OrganizationEventDetailFiltersList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEventDetailFiltersList})
-var s_OrganizationEventDetailFiltersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventAccountFilter, Members: &mEventAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationEventDetailFiltersList_member})
-var sOrganizationEventDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationEventDetails, Members: &mOrganizationEventDetails, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventDetails})
-var sOrganizationEventDetails_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eOrganizationEventDetails_awsAccountId})
-var sOrganizationEventDetails_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventDetails_event})
-var sOrganizationEventDetails_eventDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDescription", ID: &iEventDescription, Members: &mEventDescription, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventDetails_eventDescription})
-var sOrganizationEventDetails_eventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventMetadata", ID: &i_eventMetadata, Members: &m_eventMetadata, Type: smithy.ShapeTypeMap, Ext: &eOrganizationEventDetails_eventMetadata})
-var sOrganizationEventDetailsErrorItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationEventDetailsErrorItem, Members: &mOrganizationEventDetailsErrorItem, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventDetailsErrorItem})
-var sOrganizationEventDetailsErrorItem_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_accountId, Type: smithy.ShapeTypeString, Ext: &eOrganizationEventDetailsErrorItem_awsAccountId})
-var sOrganizationEventDetailsErrorItem_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationEventDetailsErrorItem_eventArn})
-var sOrganizationEventDetailsErrorItem_errorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eOrganizationEventDetailsErrorItem_errorName})
-var sOrganizationEventDetailsErrorItem_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eOrganizationEventDetailsErrorItem_errorMessage})
-var sOrganizationEventFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationEventFilter, Members: &mOrganizationEventFilter, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventFilter})
-var sOrganizationEventFilter_actionabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionabilities", ID: &i_EventActionabilityList, Members: &m_EventActionabilityList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_actionabilities})
-var sOrganizationEventFilter_eventTypeCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCodes", ID: &i_eventTypeList2, Members: &m_eventTypeList2, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_eventTypeCodes})
-var sOrganizationEventFilter_awsAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountIds", ID: &i_awsAccountIdsList, Members: &m_awsAccountIdsList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_awsAccountIds})
-var sOrganizationEventFilter_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_serviceList, Members: &m_serviceList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_services})
-var sOrganizationEventFilter_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_regionList, Members: &m_regionList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_regions})
-var sOrganizationEventFilter_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &iDateTimeRange, Members: &mDateTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventFilter_startTime})
-var sOrganizationEventFilter_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &iDateTimeRange, Members: &mDateTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventFilter_endTime})
-var sOrganizationEventFilter_lastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTime", ID: &iDateTimeRange, Members: &mDateTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationEventFilter_lastUpdatedTime})
-var sOrganizationEventFilter_entityArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityArns", ID: &i_entityArnList, Members: &m_entityArnList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_entityArns})
-var sOrganizationEventFilter_entityValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityValues", ID: &i_entityValueList, Members: &m_entityValueList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_entityValues})
-var sOrganizationEventFilter_eventTypeCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeCategories", ID: &i_eventTypeCategoryList2, Members: &m_eventTypeCategoryList2, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_eventTypeCategories})
-var sOrganizationEventFilter_eventStatusCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatusCodes", ID: &i_eventStatusCodeList, Members: &m_eventStatusCodeList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_eventStatusCodes})
-var sOrganizationEventFilter_personas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "personas", ID: &i_EventPersonaList, Members: &m_EventPersonaList, Type: smithy.ShapeTypeList, Ext: &eOrganizationEventFilter_personas})
-var sOrganizationEventFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_OrganizationEventTagFilter, Members: &m_OrganizationEventTagFilter, Type: smithy.ShapeTypeMap, Ext: &eOrganizationEventFilter_tags})
-var s_OrganizationEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEventList, Members: &m_OrganizationEventList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEventList})
-var s_OrganizationEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationEvent, Members: &mOrganizationEvent, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationEventList_member})
-var s_OrganizationEventTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEventTagFilter, Members: &m_OrganizationEventTagFilter, Type: smithy.ShapeTypeMap, Ext: &e_OrganizationEventTagFilter})
-var s_OrganizationEventTagFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_OrganizationEventTagFilter_key})
-var s_OrganizationEventTagFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_OrganizationEventTagValueList, Members: &m_OrganizationEventTagValueList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEventTagFilter_value})
-var s_OrganizationEventTagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationEventTagValueList, Members: &m_OrganizationEventTagValueList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationEventTagValueList})
-var s_OrganizationEventTagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_OrganizationEventTagValueList_member})
-var sOrganizationTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationTag, Members: &mOrganizationTag, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationTag})
-var sOrganizationTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_tagKey, Type: smithy.ShapeTypeString, Ext: &eOrganizationTag_key})
-var sOrganizationTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_tagValue, Type: smithy.ShapeTypeString, Ext: &eOrganizationTag_value})
-var sOrganizationTag_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iOrganizationTagType, Members: &mOrganizationTagType, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationTag_type})
-var sOrganizationTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationTagKey, Members: &mOrganizationTagKey, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationTagKey})
-var sOrganizationTagKey_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_OrganizationTagKey2, Type: smithy.ShapeTypeString, Ext: &eOrganizationTagKey_key})
-var sOrganizationTagKey_enabledForEventBridge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledForEventBridge", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eOrganizationTagKey_enabledForEventBridge})
-var sOrganizationTagKey_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTagKeyStatus, Members: &mTagKeyStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationTagKey_status})
-var s_OrganizationTagKey2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationTagKey2, Type: smithy.ShapeTypeString, Ext: &e_OrganizationTagKey2})
-var s_OrganizationTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationTagKeyList, Members: &m_OrganizationTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationTagKeyList})
-var s_OrganizationTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationTagKey, Members: &mOrganizationTagKey, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationTagKeyList_member})
-var s_OrganizationTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationTagList, Members: &m_OrganizationTagList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationTagList})
-var s_OrganizationTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationTag, Members: &mOrganizationTag, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationTagList_member})
-var sOrganizationTagType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationTagType, Members: &mOrganizationTagType, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationTagType})
-var sOrganizationTagType_ORGANIZATION_RESOURCE_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_RESOURCE_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationTagType_ORGANIZATION_RESOURCE_TAG})
-var sOrganizationTagType_ORGANIZATION_ACCOUNT_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_ACCOUNT_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationTagType_ORGANIZATION_ACCOUNT_TAG})
-var s_OrganizationTagTypeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationTagTypeFilter, Members: &m_OrganizationTagTypeFilter, Type: smithy.ShapeTypeList, Ext: &e_OrganizationTagTypeFilter})
-var s_OrganizationTagTypeFilter_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationTagType, Members: &mOrganizationTagType, Type: smithy.ShapeTypeEnum, Ext: &e_OrganizationTagTypeFilter_member})
-var s_region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_region, Type: smithy.ShapeTypeString, Ext: &e_region})
-var s_regionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_regionList, Members: &m_regionList, Type: smithy.ShapeTypeList, Ext: &e_regionList})
-var s_regionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_region, Type: smithy.ShapeTypeString, Ext: &e_regionList_member})
-var sResourceTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTagKey, Members: &mResourceTagKey, Type: smithy.ShapeTypeStructure, Ext: &eResourceTagKey})
-var sResourceTagKey_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceTagKey2, Type: smithy.ShapeTypeString, Ext: &eResourceTagKey_key})
-var sResourceTagKey_enabledForEventBridge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledForEventBridge", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceTagKey_enabledForEventBridge})
-var sResourceTagKey_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTagKeyStatus, Members: &mTagKeyStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceTagKey_status})
-var s_ResourceTagKey2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagKey2, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagKey2})
-var s_ResourceTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagKeyList, Members: &m_ResourceTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTagKeyList})
-var s_ResourceTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTagKey, Members: &mResourceTagKey, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTagKeyList_member})
-var s_ResourceTagSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagSet, Members: &m_ResourceTagSet, Type: smithy.ShapeTypeMap, Ext: &e_ResourceTagSet})
-var s_ResourceTagSet_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceTagKey2, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagSet_key})
-var s_ResourceTagSet_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ResourceTagValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagSet_value})
-var s_ResourceTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagValue})
-var s_service = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_service, Type: smithy.ShapeTypeString, Ext: &e_service})
-var sServiceLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceLifecycle, Members: &mServiceLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eServiceLifecycle})
-var sServiceLifecycle_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_service, Type: smithy.ShapeTypeString, Ext: &eServiceLifecycle_service})
-var sServiceLifecycle_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceLifecycle_version})
-var sServiceLifecycle_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceLifecycle_title})
-var sServiceLifecycle_recommendedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedVersion", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceLifecycle_recommendedVersion})
-var sServiceLifecycle_lifecycleEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleEvents", ID: &i_LifecycleEventList, Members: &m_LifecycleEventList, Type: smithy.ShapeTypeList, Ext: &eServiceLifecycle_lifecycleEvents})
-var sServiceLifecycleFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceLifecycleFilter, Members: &mServiceLifecycleFilter, Type: smithy.ShapeTypeStructure, Ext: &eServiceLifecycleFilter})
-var sServiceLifecycleFilter_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_service, Type: smithy.ShapeTypeString, Ext: &eServiceLifecycleFilter_service})
-var s_ServiceLifecycleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceLifecycleList, Members: &m_ServiceLifecycleList, Type: smithy.ShapeTypeList, Ext: &e_ServiceLifecycleList})
-var s_ServiceLifecycleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceLifecycle, Members: &mServiceLifecycle, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceLifecycleList_member})
-var s_serviceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_serviceList, Members: &m_serviceList, Type: smithy.ShapeTypeList, Ext: &e_serviceList})
-var s_serviceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_service, Type: smithy.ShapeTypeString, Ext: &e_serviceList_member})
-var s_string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_string})
-var s_TagFilterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagFilterKey, Type: smithy.ShapeTypeString, Ext: &e_TagFilterKey})
-var s_TagFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagFilterValue, Type: smithy.ShapeTypeString, Ext: &e_TagFilterValue})
-var s_tagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_tagKey, Type: smithy.ShapeTypeString, Ext: &e_tagKey})
-var sTagKeyForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagKeyForOrganization, Members: &mTagKeyForOrganization, Type: smithy.ShapeTypeStructure, Ext: &eTagKeyForOrganization})
-var sTagKeyForOrganization_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_OrganizationTagKey2, Type: smithy.ShapeTypeString, Ext: &eTagKeyForOrganization_key})
-var sTagKeyForOrganization_enabledForEventBridge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabledForEventBridge", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTagKeyForOrganization_enabledForEventBridge})
-var sTagKeyStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagKeyStatus, Members: &mTagKeyStatus, Type: smithy.ShapeTypeEnum, Ext: &eTagKeyStatus})
-var sTagKeyStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagKeyStatus_PENDING})
-var sTagKeyStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagKeyStatus_ACTIVE})
-var sTagsOnboardingStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagsOnboardingStatus, Members: &mTagsOnboardingStatus, Type: smithy.ShapeTypeEnum, Ext: &eTagsOnboardingStatus})
-var sTagsOnboardingStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagsOnboardingStatus_ENABLED})
-var sTagsOnboardingStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagsOnboardingStatus_DISABLED})
-var sTagsOnboardingStatusForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagsOnboardingStatusForOrganization, Members: &mTagsOnboardingStatusForOrganization, Type: smithy.ShapeTypeEnum, Ext: &eTagsOnboardingStatusForOrganization})
-var sTagsOnboardingStatusForOrganization_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagsOnboardingStatusForOrganization_ENABLED})
-var sTagsOnboardingStatusForOrganization_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagsOnboardingStatusForOrganization_DISABLED})
-var s_tagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_tagValue, Type: smithy.ShapeTypeString, Ext: &e_tagValue})
-var s_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_timestamp})
-var sUnsupportedLocale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedLocale, Members: &mUnsupportedLocale, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedLocale})
-var sUnsupportedLocale_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eUnsupportedLocale_message})
-var sConfigureTagsForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTagsForOrganizationRequest, Members: &mConfigureTagsForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eConfigureTagsForOrganizationRequest})
-var sConfigureTagsForOrganizationRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_ConfigureTagsForOrganizationTagKeyList, Members: &m_ConfigureTagsForOrganizationTagKeyList, Type: smithy.ShapeTypeList, Ext: &eConfigureTagsForOrganizationRequest_tagKeys})
-var sConfigureTagsForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTagsForOrganizationResponse, Members: &mConfigureTagsForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eConfigureTagsForOrganizationResponse})
-var sConfigureTagsForOrganizationResponse_configuredTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuredTagKeys", ID: &i_ConfigureTagsForOrganizationResponseTagKeyList, Members: &m_ConfigureTagsForOrganizationResponseTagKeyList, Type: smithy.ShapeTypeList, Ext: &eConfigureTagsForOrganizationResponse_configuredTagKeys})
-var sConfigureTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTagsRequest, Members: &mConfigureTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eConfigureTagsRequest})
-var sConfigureTagsRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_ConfigureTagsRequestTagKeyList, Members: &m_ConfigureTagsRequestTagKeyList, Type: smithy.ShapeTypeList, Ext: &eConfigureTagsRequest_tagKeys})
-var sConfigureTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureTagsResponse, Members: &mConfigureTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eConfigureTagsResponse})
-var sConfigureTagsResponse_configuredTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuredTagKeys", ID: &i_ConfigureTagsResourceTagKeyList, Members: &m_ConfigureTagsResourceTagKeyList, Type: smithy.ShapeTypeList, Ext: &eConfigureTagsResponse_configuredTagKeys})
-var sDescribeAffectedAccountsForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedAccountsForOrganizationRequest, Members: &mDescribeAffectedAccountsForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedAccountsForOrganizationRequest})
-var sDescribeAffectedAccountsForOrganizationRequest_eventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArn", ID: &i_eventArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedAccountsForOrganizationRequest_eventArn})
-var sDescribeAffectedAccountsForOrganizationRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedAccountsForOrganizationRequest_nextToken})
-var sDescribeAffectedAccountsForOrganizationRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAffectedAccountsForOrganizationRequest_maxResults})
-var sDescribeAffectedAccountsForOrganizationRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iAffectedAccountFilter, Members: &mAffectedAccountFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedAccountsForOrganizationRequest_filter})
-var sDescribeAffectedAccountsForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedAccountsForOrganizationResponse, Members: &mDescribeAffectedAccountsForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedAccountsForOrganizationResponse})
-var sDescribeAffectedAccountsForOrganizationResponse_affectedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "affectedAccounts", ID: &i_affectedAccountsList, Members: &m_affectedAccountsList, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedAccountsForOrganizationResponse_affectedAccounts})
-var sDescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "affectedAccountEntities", ID: &i_AffectedAccountEntityList, Members: &m_AffectedAccountEntityList, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities})
-var sDescribeAffectedAccountsForOrganizationResponse_eventScopeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventScopeCode", ID: &ieventScopeCode, Members: &meventScopeCode, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAffectedAccountsForOrganizationResponse_eventScopeCode})
-var sDescribeAffectedAccountsForOrganizationResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedAccountsForOrganizationResponse_nextToken})
-var sDescribeAffectedEntitiesForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedEntitiesForOrganizationRequest, Members: &mDescribeAffectedEntitiesForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedEntitiesForOrganizationRequest})
-var sDescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationEntityFilters", ID: &i_OrganizationEntityFiltersList, Members: &m_OrganizationEntityFiltersList, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters})
-var sDescribeAffectedEntitiesForOrganizationRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedEntitiesForOrganizationRequest_locale})
-var sDescribeAffectedEntitiesForOrganizationRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedEntitiesForOrganizationRequest_nextToken})
-var sDescribeAffectedEntitiesForOrganizationRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAffectedEntitiesForOrganizationRequest_maxResults})
-var sDescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationEntityAccountFilters", ID: &i_OrganizationEntityAccountFiltersList, Members: &m_OrganizationEntityAccountFiltersList, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters})
-var sDescribeAffectedEntitiesForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedEntitiesForOrganizationResponse, Members: &mDescribeAffectedEntitiesForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedEntitiesForOrganizationResponse})
-var sDescribeAffectedEntitiesForOrganizationResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_EntityList, Members: &m_EntityList, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedEntitiesForOrganizationResponse_entities})
-var sDescribeAffectedEntitiesForOrganizationResponse_failedSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedSet", ID: &i_DescribeAffectedEntitiesForOrganizationFailedSet, Members: &m_DescribeAffectedEntitiesForOrganizationFailedSet, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedEntitiesForOrganizationResponse_failedSet})
-var sDescribeAffectedEntitiesForOrganizationResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedEntitiesForOrganizationResponse_nextToken})
-var sDescribeAffectedEntitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedEntitiesRequest, Members: &mDescribeAffectedEntitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedEntitiesRequest})
-var sDescribeAffectedEntitiesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEntityFilter, Members: &mEntityFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedEntitiesRequest_filter})
-var sDescribeAffectedEntitiesRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedEntitiesRequest_locale})
-var sDescribeAffectedEntitiesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedEntitiesRequest_nextToken})
-var sDescribeAffectedEntitiesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAffectedEntitiesRequest_maxResults})
-var sDescribeAffectedEntitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAffectedEntitiesResponse, Members: &mDescribeAffectedEntitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAffectedEntitiesResponse})
-var sDescribeAffectedEntitiesResponse_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_EntityList, Members: &m_EntityList, Type: smithy.ShapeTypeList, Ext: &eDescribeAffectedEntitiesResponse_entities})
-var sDescribeAffectedEntitiesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeAffectedEntitiesResponse_nextToken})
-var sDescribeEntityAggregatesForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityAggregatesForOrganizationRequest, Members: &mDescribeEntityAggregatesForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityAggregatesForOrganizationRequest})
-var sDescribeEntityAggregatesForOrganizationRequest_eventArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArns", ID: &i_OrganizationEventArnsList, Members: &m_OrganizationEventArnsList, Type: smithy.ShapeTypeList, Ext: &eDescribeEntityAggregatesForOrganizationRequest_eventArns})
-var sDescribeEntityAggregatesForOrganizationRequest_awsAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountIds", ID: &i_OrganizationAccountIdsList, Members: &m_OrganizationAccountIdsList, Type: smithy.ShapeTypeList, Ext: &eDescribeEntityAggregatesForOrganizationRequest_awsAccountIds})
-var sDescribeEntityAggregatesForOrganizationRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iOrganizationEntityAggregateFilter, Members: &mOrganizationEntityAggregateFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityAggregatesForOrganizationRequest_filter})
-var sDescribeEntityAggregatesForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityAggregatesForOrganizationResponse, Members: &mDescribeEntityAggregatesForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityAggregatesForOrganizationResponse})
-var sDescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationEntityAggregates", ID: &i_OrganizationEntityAggregatesList, Members: &m_OrganizationEntityAggregatesList, Type: smithy.ShapeTypeList, Ext: &eDescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates})
-var sDescribeEntityAggregatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityAggregatesRequest, Members: &mDescribeEntityAggregatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityAggregatesRequest})
-var sDescribeEntityAggregatesRequest_eventArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArns", ID: &i_EventArnsList, Members: &m_EventArnsList, Type: smithy.ShapeTypeList, Ext: &eDescribeEntityAggregatesRequest_eventArns})
-var sDescribeEntityAggregatesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEntityAggregateFilter, Members: &mEntityAggregateFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityAggregatesRequest_filter})
-var sDescribeEntityAggregatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityAggregatesResponse, Members: &mDescribeEntityAggregatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityAggregatesResponse})
-var sDescribeEntityAggregatesResponse_entityAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityAggregates", ID: &i_EntityAggregateList, Members: &m_EntityAggregateList, Type: smithy.ShapeTypeList, Ext: &eDescribeEntityAggregatesResponse_entityAggregates})
-var sDescribeEventAggregatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventAggregatesRequest, Members: &mDescribeEventAggregatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventAggregatesRequest})
-var sDescribeEventAggregatesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEventFilter, Members: &mEventFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventAggregatesRequest_filter})
-var sDescribeEventAggregatesRequest_aggregateField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateField", ID: &ieventAggregateField, Members: &meventAggregateField, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEventAggregatesRequest_aggregateField})
-var sDescribeEventAggregatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEventAggregatesRequest_maxResults})
-var sDescribeEventAggregatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventAggregatesRequest_nextToken})
-var sDescribeEventAggregatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventAggregatesResponse, Members: &mDescribeEventAggregatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventAggregatesResponse})
-var sDescribeEventAggregatesResponse_eventAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventAggregates", ID: &i_EventAggregateList, Members: &m_EventAggregateList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventAggregatesResponse_eventAggregates})
-var sDescribeEventAggregatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventAggregatesResponse_nextToken})
-var sDescribeEventDetailsForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventDetailsForOrganizationRequest, Members: &mDescribeEventDetailsForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventDetailsForOrganizationRequest})
-var sDescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationEventDetailFilters", ID: &i_OrganizationEventDetailFiltersList, Members: &m_OrganizationEventDetailFiltersList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters})
-var sDescribeEventDetailsForOrganizationRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeEventDetailsForOrganizationRequest_locale})
-var sDescribeEventDetailsForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventDetailsForOrganizationResponse, Members: &mDescribeEventDetailsForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventDetailsForOrganizationResponse})
-var sDescribeEventDetailsForOrganizationResponse_successfulSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulSet", ID: &i_DescribeEventDetailsForOrganizationSuccessfulSet, Members: &m_DescribeEventDetailsForOrganizationSuccessfulSet, Type: smithy.ShapeTypeList, Ext: &eDescribeEventDetailsForOrganizationResponse_successfulSet})
-var sDescribeEventDetailsForOrganizationResponse_failedSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedSet", ID: &i_DescribeEventDetailsForOrganizationFailedSet, Members: &m_DescribeEventDetailsForOrganizationFailedSet, Type: smithy.ShapeTypeList, Ext: &eDescribeEventDetailsForOrganizationResponse_failedSet})
-var sDescribeEventDetailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventDetailsRequest, Members: &mDescribeEventDetailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventDetailsRequest})
-var sDescribeEventDetailsRequest_eventArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventArns", ID: &i_eventArnList, Members: &m_eventArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventDetailsRequest_eventArns})
-var sDescribeEventDetailsRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeEventDetailsRequest_locale})
-var sDescribeEventDetailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventDetailsResponse, Members: &mDescribeEventDetailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventDetailsResponse})
-var sDescribeEventDetailsResponse_successfulSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulSet", ID: &i_DescribeEventDetailsSuccessfulSet, Members: &m_DescribeEventDetailsSuccessfulSet, Type: smithy.ShapeTypeList, Ext: &eDescribeEventDetailsResponse_successfulSet})
-var sDescribeEventDetailsResponse_failedSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedSet", ID: &i_DescribeEventDetailsFailedSet, Members: &m_DescribeEventDetailsFailedSet, Type: smithy.ShapeTypeList, Ext: &eDescribeEventDetailsResponse_failedSet})
-var sDescribeEventsForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsForOrganizationRequest, Members: &mDescribeEventsForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsForOrganizationRequest})
-var sDescribeEventsForOrganizationRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iOrganizationEventFilter, Members: &mOrganizationEventFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsForOrganizationRequest_filter})
-var sDescribeEventsForOrganizationRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsForOrganizationRequest_nextToken})
-var sDescribeEventsForOrganizationRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEventsForOrganizationRequest_maxResults})
-var sDescribeEventsForOrganizationRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsForOrganizationRequest_locale})
-var sDescribeEventsForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsForOrganizationResponse, Members: &mDescribeEventsForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsForOrganizationResponse})
-var sDescribeEventsForOrganizationResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_OrganizationEventList, Members: &m_OrganizationEventList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventsForOrganizationResponse_events})
-var sDescribeEventsForOrganizationResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsForOrganizationResponse_nextToken})
-var sDescribeEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsRequest, Members: &mDescribeEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsRequest})
-var sDescribeEventsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEventFilter, Members: &mEventFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsRequest_filter})
-var sDescribeEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsRequest_nextToken})
-var sDescribeEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEventsRequest_maxResults})
-var sDescribeEventsRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsRequest_locale})
-var sDescribeEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsResponse, Members: &mDescribeEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsResponse})
-var sDescribeEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_EventList, Members: &m_EventList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventsResponse_events})
-var sDescribeEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsResponse_nextToken})
-var sDescribeEventTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTypesRequest, Members: &mDescribeEventTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTypesRequest})
-var sDescribeEventTypesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEventTypeFilter, Members: &mEventTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTypesRequest_filter})
-var sDescribeEventTypesRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_locale, Type: smithy.ShapeTypeString, Ext: &eDescribeEventTypesRequest_locale})
-var sDescribeEventTypesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventTypesRequest_nextToken})
-var sDescribeEventTypesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEventTypesRequest_maxResults})
-var sDescribeEventTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTypesResponse, Members: &mDescribeEventTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTypesResponse})
-var sDescribeEventTypesResponse_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_EventTypeList, Members: &m_EventTypeList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventTypesResponse_eventTypes})
-var sDescribeEventTypesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeEventTypesResponse_nextToken})
-var sDescribeHealthServiceStatusForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHealthServiceStatusForOrganizationResponse, Members: &mDescribeHealthServiceStatusForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHealthServiceStatusForOrganizationResponse})
-var sDescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthServiceAccessStatusForOrganization", ID: &i_healthServiceAccessStatusForOrganization, Type: smithy.ShapeTypeString, Ext: &eDescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization})
-var sDescribeServiceLifecycleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceLifecycleRequest, Members: &mDescribeServiceLifecycleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceLifecycleRequest})
-var sDescribeServiceLifecycleRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iServiceLifecycleFilter, Members: &mServiceLifecycleFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceLifecycleRequest_filter})
-var sDescribeServiceLifecycleRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeServiceLifecycleRequest_nextToken})
-var sDescribeServiceLifecycleRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_LifecycleMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeServiceLifecycleRequest_maxResults})
-var sDescribeServiceLifecycleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceLifecycleResponse, Members: &mDescribeServiceLifecycleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceLifecycleResponse})
-var sDescribeServiceLifecycleResponse_serviceLifecycles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceLifecycles", ID: &i_ServiceLifecycleList, Members: &m_ServiceLifecycleList, Type: smithy.ShapeTypeList, Ext: &eDescribeServiceLifecycleResponse_serviceLifecycles})
-var sDescribeServiceLifecycleResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeServiceLifecycleResponse_nextToken})
-var sDescribeTagKeysForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagKeysForOrganizationResponse, Members: &mDescribeTagKeysForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagKeysForOrganizationResponse})
-var sDescribeTagKeysForOrganizationResponse_keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keys", ID: &i_OrganizationTagKeyList, Members: &m_OrganizationTagKeyList, Type: smithy.ShapeTypeList, Ext: &eDescribeTagKeysForOrganizationResponse_keys})
-var sDescribeTagKeysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagKeysResponse, Members: &mDescribeTagKeysResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagKeysResponse})
-var sDescribeTagKeysResponse_keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keys", ID: &i_ResourceTagKeyList, Members: &m_ResourceTagKeyList, Type: smithy.ShapeTypeList, Ext: &eDescribeTagKeysResponse_keys})
-var sDescribeTagsForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsForOrganizationRequest, Members: &mDescribeTagsForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsForOrganizationRequest})
-var sDescribeTagsForOrganizationRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iDescribeTagsForOrganizationFilter, Members: &mDescribeTagsForOrganizationFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsForOrganizationRequest_filter})
-var sDescribeTagsForOrganizationRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeTagsForOrganizationRequest_nextToken})
-var sDescribeTagsForOrganizationRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTagsForOrganizationRequest_maxResults})
-var sDescribeTagsForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsForOrganizationResponse, Members: &mDescribeTagsForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsForOrganizationResponse})
-var sDescribeTagsForOrganizationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_OrganizationTagList, Members: &m_OrganizationTagList, Type: smithy.ShapeTypeList, Ext: &eDescribeTagsForOrganizationResponse_tags})
-var sDescribeTagsForOrganizationResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeTagsForOrganizationResponse_nextToken})
-var sDescribeTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsRequest, Members: &mDescribeTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsRequest})
-var sDescribeTagsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeTagsRequest_nextToken})
-var sDescribeTagsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResultsLowerRange, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTagsRequest_maxResults})
-var sDescribeTagsOnboardingStatusForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsOnboardingStatusForOrganizationResponse, Members: &mDescribeTagsOnboardingStatusForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsOnboardingStatusForOrganizationResponse})
-var sDescribeTagsOnboardingStatusForOrganizationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTagsOnboardingStatusForOrganization, Members: &mTagsOnboardingStatusForOrganization, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTagsOnboardingStatusForOrganizationResponse_status})
-var sDescribeTagsOnboardingStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsOnboardingStatusResponse, Members: &mDescribeTagsOnboardingStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsOnboardingStatusResponse})
-var sDescribeTagsOnboardingStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTagsOnboardingStatus, Members: &mTagsOnboardingStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTagsOnboardingStatusResponse_status})
-var sDescribeTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsResponse, Members: &mDescribeTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsResponse})
-var sDescribeTagsResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_AccountTagList, Members: &m_AccountTagList, Type: smithy.ShapeTypeList, Ext: &eDescribeTagsResponse_tags})
-var sDescribeTagsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeTagsResponse_nextToken})
-
-var ConfigureTags = &sConfigureTags
-
-var ConfigureTagsForOrganization = &sConfigureTagsForOrganization
-
-var DescribeAffectedAccountsForOrganization = &sDescribeAffectedAccountsForOrganization
-
-var DescribeAffectedEntities = &sDescribeAffectedEntities
-
-var DescribeAffectedEntitiesForOrganization = &sDescribeAffectedEntitiesForOrganization
-
-var DescribeEntityAggregates = &sDescribeEntityAggregates
-
-var DescribeEntityAggregatesForOrganization = &sDescribeEntityAggregatesForOrganization
-
-var DescribeEventAggregates = &sDescribeEventAggregates
-
-var DescribeEventDetails = &sDescribeEventDetails
-
-var DescribeEventDetailsForOrganization = &sDescribeEventDetailsForOrganization
-
-var DescribeEvents = &sDescribeEvents
-
-var DescribeEventsForOrganization = &sDescribeEventsForOrganization
-
-var DescribeEventTypes = &sDescribeEventTypes
-
-var DescribeHealthServiceStatusForOrganization = &sDescribeHealthServiceStatusForOrganization
-
-var DescribeServiceLifecycle = &sDescribeServiceLifecycle
-
-var DescribeTagKeys = &sDescribeTagKeys
-
-var DescribeTagKeysForOrganization = &sDescribeTagKeysForOrganization
-
-var DescribeTags = &sDescribeTags
-
-var DescribeTagsForOrganization = &sDescribeTagsForOrganization
-
-var DescribeTagsOnboardingStatus = &sDescribeTagsOnboardingStatus
-
-var DescribeTagsOnboardingStatusForOrganization = &sDescribeTagsOnboardingStatusForOrganization
-
-var DisableHealthServiceAccessForOrganization = &sDisableHealthServiceAccessForOrganization
-
-var DisableTags = &sDisableTags
-
-var DisableTagsForOrganization = &sDisableTagsForOrganization
-
-var EnableHealthServiceAccessForOrganization = &sEnableHealthServiceAccessForOrganization
-
-var EnableTags = &sEnableTags
-
-var EnableTagsForOrganization = &sEnableTagsForOrganization
-
-var _AWSHealth_20160804 = &s_AWSHealth_20160804
-
-var AccountEntity = &sAccountEntity
-var AccountEntity_accountId = &sAccountEntity_accountId
-var AccountEntity_accountTags = &sAccountEntity_accountTags
-
-var AccountEntityAggregate = &sAccountEntityAggregate
-var AccountEntityAggregate_accountId = &sAccountEntityAggregate_accountId
-var AccountEntityAggregate_count = &sAccountEntityAggregate_count
-var AccountEntityAggregate_statuses = &sAccountEntityAggregate_statuses
-
-var _AccountEntityAggregatesList = &s_AccountEntityAggregatesList
-var _AccountEntityAggregatesList_member = &s_AccountEntityAggregatesList_member
-
-var _accountId = &s_accountId
-
-var AccountTag = &sAccountTag
-var AccountTag_key = &sAccountTag_key
-var AccountTag_value = &sAccountTag_value
-var AccountTag_type = &sAccountTag_type
-
-var _AccountTagKey = &s_AccountTagKey
-
-var _AccountTagList = &s_AccountTagList
-var _AccountTagList_member = &s_AccountTagList_member
-
-var _AccountTagSet = &s_AccountTagSet
-var _AccountTagSet_key = &s_AccountTagSet_key
-var _AccountTagSet_value = &s_AccountTagSet_value
-
-var AccountTagType = &sAccountTagType
-var AccountTagType_ACCOUNT_RESOURCE_TAG = &sAccountTagType_ACCOUNT_RESOURCE_TAG
-
-var _AccountTagValue = &s_AccountTagValue
-
-var _AffectedAccountEntityList = &s_AffectedAccountEntityList
-var _AffectedAccountEntityList_member = &s_AffectedAccountEntityList_member
-
-var AffectedAccountFilter = &sAffectedAccountFilter
-var AffectedAccountFilter_eventArn = &sAffectedAccountFilter_eventArn
-var AffectedAccountFilter_tags = &sAffectedAccountFilter_tags
-
-var _AffectedAccountsForOrganizationTagFilter = &s_AffectedAccountsForOrganizationTagFilter
-var _AffectedAccountsForOrganizationTagFilter_key = &s_AffectedAccountsForOrganizationTagFilter_key
-var _AffectedAccountsForOrganizationTagFilter_value = &s_AffectedAccountsForOrganizationTagFilter_value
-
-var _AffectedAccountsForOrganizationTagValueList = &s_AffectedAccountsForOrganizationTagValueList
-var _AffectedAccountsForOrganizationTagValueList_member = &s_AffectedAccountsForOrganizationTagValueList_member
-
-var _affectedAccountsList = &s_affectedAccountsList
-var _affectedAccountsList_member = &s_affectedAccountsList_member
-
-var _AffectedEntitiesForOrganizationTagFilter = &s_AffectedEntitiesForOrganizationTagFilter
-var _AffectedEntitiesForOrganizationTagFilter_key = &s_AffectedEntitiesForOrganizationTagFilter_key
-var _AffectedEntitiesForOrganizationTagFilter_value = &s_AffectedEntitiesForOrganizationTagFilter_value
-
-var _AffectedEntitiesForOrganizationTagValueList = &s_AffectedEntitiesForOrganizationTagValueList
-var _AffectedEntitiesForOrganizationTagValueList_member = &s_AffectedEntitiesForOrganizationTagValueList_member
-
-var AffectedEntity = &sAffectedEntity
-var AffectedEntity_entityArn = &sAffectedEntity_entityArn
-var AffectedEntity_eventArn = &sAffectedEntity_eventArn
-var AffectedEntity_entityValue = &sAffectedEntity_entityValue
-var AffectedEntity_entityUrl = &sAffectedEntity_entityUrl
-var AffectedEntity_awsAccountId = &sAffectedEntity_awsAccountId
-var AffectedEntity_lastUpdatedTime = &sAffectedEntity_lastUpdatedTime
-var AffectedEntity_statusCode = &sAffectedEntity_statusCode
-var AffectedEntity_resourceTags = &sAffectedEntity_resourceTags
-var AffectedEntity_accountTags = &sAffectedEntity_accountTags
-var AffectedEntity_entityMetadata = &sAffectedEntity_entityMetadata
-
-var _aggregateValue = &s_aggregateValue
-
-var _availabilityZone = &s_availabilityZone
-
-var _availabilityZones = &s_availabilityZones
-var _availabilityZones_member = &s_availabilityZones_member
-
-var _awsAccountIdsList = &s_awsAccountIdsList
-var _awsAccountIdsList_member = &s_awsAccountIdsList_member
-
-var _Boolean = &s_Boolean
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_message = &sConcurrentModificationException_message
-
-var _ConfigureTagsForOrganizationResponseTagKeyList = &s_ConfigureTagsForOrganizationResponseTagKeyList
-var _ConfigureTagsForOrganizationResponseTagKeyList_member = &s_ConfigureTagsForOrganizationResponseTagKeyList_member
-
-var _ConfigureTagsForOrganizationTagKeyList = &s_ConfigureTagsForOrganizationTagKeyList
-var _ConfigureTagsForOrganizationTagKeyList_member = &s_ConfigureTagsForOrganizationTagKeyList_member
-
-var _ConfigureTagsRequestTagKeyList = &s_ConfigureTagsRequestTagKeyList
-var _ConfigureTagsRequestTagKeyList_member = &s_ConfigureTagsRequestTagKeyList_member
-
-var _ConfigureTagsResourceTagKeyList = &s_ConfigureTagsResourceTagKeyList
-var _ConfigureTagsResourceTagKeyList_member = &s_ConfigureTagsResourceTagKeyList_member
-
-var ConfigureTagsTagKey = &sConfigureTagsTagKey
-var ConfigureTagsTagKey_key = &sConfigureTagsTagKey_key
-var ConfigureTagsTagKey_enabledForEventBridge = &sConfigureTagsTagKey_enabledForEventBridge
-
-var _count = &s_count
-
-var DateTimeRange = &sDateTimeRange
-var DateTimeRange_from = &sDateTimeRange_from
-var DateTimeRange_to = &sDateTimeRange_to
-
-var _dateTimeRangeList = &s_dateTimeRangeList
-var _dateTimeRangeList_member = &s_dateTimeRangeList_member
-
-var _DescribeAffectedEntitiesForOrganizationFailedSet = &s_DescribeAffectedEntitiesForOrganizationFailedSet
-var _DescribeAffectedEntitiesForOrganizationFailedSet_member = &s_DescribeAffectedEntitiesForOrganizationFailedSet_member
-
-var _DescribeAffectedEntitiesTagFilter = &s_DescribeAffectedEntitiesTagFilter
-var _DescribeAffectedEntitiesTagFilter_key = &s_DescribeAffectedEntitiesTagFilter_key
-var _DescribeAffectedEntitiesTagFilter_value = &s_DescribeAffectedEntitiesTagFilter_value
-
-var _DescribeAffectedEntitiesTagValueList = &s_DescribeAffectedEntitiesTagValueList
-var _DescribeAffectedEntitiesTagValueList_member = &s_DescribeAffectedEntitiesTagValueList_member
-
-var _DescribeEntityAggregatesTagFilter = &s_DescribeEntityAggregatesTagFilter
-var _DescribeEntityAggregatesTagFilter_key = &s_DescribeEntityAggregatesTagFilter_key
-var _DescribeEntityAggregatesTagFilter_value = &s_DescribeEntityAggregatesTagFilter_value
-
-var _DescribeEntityAggregatesTagValueList = &s_DescribeEntityAggregatesTagValueList
-var _DescribeEntityAggregatesTagValueList_member = &s_DescribeEntityAggregatesTagValueList_member
-
-var _DescribeEventDetailsFailedSet = &s_DescribeEventDetailsFailedSet
-var _DescribeEventDetailsFailedSet_member = &s_DescribeEventDetailsFailedSet_member
-
-var _DescribeEventDetailsForOrganizationFailedSet = &s_DescribeEventDetailsForOrganizationFailedSet
-var _DescribeEventDetailsForOrganizationFailedSet_member = &s_DescribeEventDetailsForOrganizationFailedSet_member
-
-var _DescribeEventDetailsForOrganizationSuccessfulSet = &s_DescribeEventDetailsForOrganizationSuccessfulSet
-var _DescribeEventDetailsForOrganizationSuccessfulSet_member = &s_DescribeEventDetailsForOrganizationSuccessfulSet_member
-
-var _DescribeEventDetailsSuccessfulSet = &s_DescribeEventDetailsSuccessfulSet
-var _DescribeEventDetailsSuccessfulSet_member = &s_DescribeEventDetailsSuccessfulSet_member
-
-var _DescribeEventsTagFilter = &s_DescribeEventsTagFilter
-var _DescribeEventsTagFilter_key = &s_DescribeEventsTagFilter_key
-var _DescribeEventsTagFilter_value = &s_DescribeEventsTagFilter_value
-
-var _DescribeEventsTagValueList = &s_DescribeEventsTagValueList
-var _DescribeEventsTagValueList_member = &s_DescribeEventsTagValueList_member
-
-var DescribeTagsForOrganizationFilter = &sDescribeTagsForOrganizationFilter
-var DescribeTagsForOrganizationFilter_tagTypes = &sDescribeTagsForOrganizationFilter_tagTypes
-
-var EntityAccountFilter = &sEntityAccountFilter
-var EntityAccountFilter_eventArn = &sEntityAccountFilter_eventArn
-var EntityAccountFilter_awsAccountId = &sEntityAccountFilter_awsAccountId
-var EntityAccountFilter_statusCodes = &sEntityAccountFilter_statusCodes
-var EntityAccountFilter_tags = &sEntityAccountFilter_tags
-
-var EntityAggregate = &sEntityAggregate
-var EntityAggregate_eventArn = &sEntityAggregate_eventArn
-var EntityAggregate_count = &sEntityAggregate_count
-var EntityAggregate_statuses = &sEntityAggregate_statuses
-
-var EntityAggregateFilter = &sEntityAggregateFilter
-var EntityAggregateFilter_tags = &sEntityAggregateFilter_tags
-
-var _EntityAggregateList = &s_EntityAggregateList
-var _EntityAggregateList_member = &s_EntityAggregateList_member
-
-var _entityArn = &s_entityArn
-
-var _entityArnList = &s_entityArnList
-var _entityArnList_member = &s_entityArnList_member
-
-var EntityFilter = &sEntityFilter
-var EntityFilter_eventArns = &sEntityFilter_eventArns
-var EntityFilter_entityArns = &sEntityFilter_entityArns
-var EntityFilter_entityValues = &sEntityFilter_entityValues
-var EntityFilter_lastUpdatedTimes = &sEntityFilter_lastUpdatedTimes
-var EntityFilter_tags = &sEntityFilter_tags
-var EntityFilter_statusCodes = &sEntityFilter_statusCodes
-
-var _EntityList = &s_EntityList
-var _EntityList_member = &s_EntityList_member
-
-var _entityMetadata = &s_entityMetadata
-var _entityMetadata_key = &s_entityMetadata_key
-var _entityMetadata_value = &s_entityMetadata_value
-
-var _entityMetadataKey = &s_entityMetadataKey
-
-var _entityMetadataValue = &s_entityMetadataValue
-
-var entityStatusCode = &sentityStatusCode
-var entityStatusCode_IMPAIRED = &sentityStatusCode_IMPAIRED
-var entityStatusCode_UNIMPAIRED = &sentityStatusCode_UNIMPAIRED
-var entityStatusCode_UNKNOWN = &sentityStatusCode_UNKNOWN
-var entityStatusCode_PENDING = &sentityStatusCode_PENDING
-var entityStatusCode_RESOLVED = &sentityStatusCode_RESOLVED
-
-var _entityStatusCodeList = &s_entityStatusCodeList
-var _entityStatusCodeList_member = &s_entityStatusCodeList_member
-
-var _entityStatuses = &s_entityStatuses
-var _entityStatuses_key = &s_entityStatuses_key
-var _entityStatuses_value = &s_entityStatuses_value
-
-var _entityUrl = &s_entityUrl
-
-var _entityValue = &s_entityValue
-
-var _entityValueList = &s_entityValueList
-var _entityValueList_member = &s_entityValueList_member
-
-var Event = &sEvent
-var Event_arn = &sEvent_arn
-var Event_service = &sEvent_service
-var Event_eventTypeCode = &sEvent_eventTypeCode
-var Event_eventTypeCategory = &sEvent_eventTypeCategory
-var Event_region = &sEvent_region
-var Event_availabilityZone = &sEvent_availabilityZone
-var Event_startTime = &sEvent_startTime
-var Event_endTime = &sEvent_endTime
-var Event_lastUpdatedTime = &sEvent_lastUpdatedTime
-var Event_statusCode = &sEvent_statusCode
-var Event_eventScopeCode = &sEvent_eventScopeCode
-var Event_actionability = &sEvent_actionability
-var Event_personas = &sEvent_personas
-
-var EventAccountFilter = &sEventAccountFilter
-var EventAccountFilter_eventArn = &sEventAccountFilter_eventArn
-var EventAccountFilter_awsAccountId = &sEventAccountFilter_awsAccountId
-
-var EventActionability = &sEventActionability
-var EventActionability_ACTION_REQUIRED = &sEventActionability_ACTION_REQUIRED
-var EventActionability_ACTION_MAY_BE_REQUIRED = &sEventActionability_ACTION_MAY_BE_REQUIRED
-var EventActionability_INFORMATIONAL = &sEventActionability_INFORMATIONAL
-
-var _EventActionabilityList = &s_EventActionabilityList
-var _EventActionabilityList_member = &s_EventActionabilityList_member
-
-var EventAggregate = &sEventAggregate
-var EventAggregate_aggregateValue = &sEventAggregate_aggregateValue
-var EventAggregate_count = &sEventAggregate_count
-
-var eventAggregateField = &seventAggregateField
-var eventAggregateField_EventTypeCategory = &seventAggregateField_EventTypeCategory
-
-var _EventAggregateList = &s_EventAggregateList
-var _EventAggregateList_member = &s_EventAggregateList_member
-
-var _eventArn = &s_eventArn
-
-var _eventArnList = &s_eventArnList
-var _eventArnList_member = &s_eventArnList_member
-
-var _EventArnsList = &s_EventArnsList
-var _EventArnsList_member = &s_EventArnsList_member
-
-var EventDescription = &sEventDescription
-var EventDescription_latestDescription = &sEventDescription_latestDescription
-
-var _EventDescription2 = &s_EventDescription2
-
-var EventDetails = &sEventDetails
-var EventDetails_event = &sEventDetails_event
-var EventDetails_eventDescription = &sEventDetails_eventDescription
-var EventDetails_eventMetadata = &sEventDetails_eventMetadata
-
-var EventDetailsErrorItem = &sEventDetailsErrorItem
-var EventDetailsErrorItem_eventArn = &sEventDetailsErrorItem_eventArn
-var EventDetailsErrorItem_errorName = &sEventDetailsErrorItem_errorName
-var EventDetailsErrorItem_errorMessage = &sEventDetailsErrorItem_errorMessage
-
-var EventFilter = &sEventFilter
-var EventFilter_actionabilities = &sEventFilter_actionabilities
-var EventFilter_eventArns = &sEventFilter_eventArns
-var EventFilter_eventTypeCodes = &sEventFilter_eventTypeCodes
-var EventFilter_services = &sEventFilter_services
-var EventFilter_regions = &sEventFilter_regions
-var EventFilter_availabilityZones = &sEventFilter_availabilityZones
-var EventFilter_startTimes = &sEventFilter_startTimes
-var EventFilter_endTimes = &sEventFilter_endTimes
-var EventFilter_lastUpdatedTimes = &sEventFilter_lastUpdatedTimes
-var EventFilter_entityArns = &sEventFilter_entityArns
-var EventFilter_entityValues = &sEventFilter_entityValues
-var EventFilter_eventTypeCategories = &sEventFilter_eventTypeCategories
-var EventFilter_tags = &sEventFilter_tags
-var EventFilter_eventStatusCodes = &sEventFilter_eventStatusCodes
-var EventFilter_personas = &sEventFilter_personas
-
-var _EventList = &s_EventList
-var _EventList_member = &s_EventList_member
-
-var _eventMetadata = &s_eventMetadata
-var _eventMetadata_key = &s_eventMetadata_key
-var _eventMetadata_value = &s_eventMetadata_value
-
-var EventPersona = &sEventPersona
-var EventPersona_OPERATIONS = &sEventPersona_OPERATIONS
-var EventPersona_SECURITY = &sEventPersona_SECURITY
-var EventPersona_BILLING = &sEventPersona_BILLING
-
-var _EventPersonaList = &s_EventPersonaList
-var _EventPersonaList_member = &s_EventPersonaList_member
-
-var eventScopeCode = &seventScopeCode
-var eventScopeCode_PUBLIC = &seventScopeCode_PUBLIC
-var eventScopeCode_ACCOUNT_SPECIFIC = &seventScopeCode_ACCOUNT_SPECIFIC
-var eventScopeCode_NONE = &seventScopeCode_NONE
-
-var eventStatusCode = &seventStatusCode
-var eventStatusCode_OPEN = &seventStatusCode_OPEN
-var eventStatusCode_CLOSED = &seventStatusCode_CLOSED
-var eventStatusCode_UPCOMING = &seventStatusCode_UPCOMING
-
-var _eventStatusCodeList = &s_eventStatusCodeList
-var _eventStatusCodeList_member = &s_eventStatusCodeList_member
-
-var EventType = &sEventType
-var EventType_service = &sEventType_service
-var EventType_code = &sEventType_code
-var EventType_category = &sEventType_category
-var EventType_actionability = &sEventType_actionability
-var EventType_personas = &sEventType_personas
-
-var _EventType2 = &s_EventType2
-
-var EventTypeActionability = &sEventTypeActionability
-var EventTypeActionability_ACTION_REQUIRED = &sEventTypeActionability_ACTION_REQUIRED
-var EventTypeActionability_ACTION_MAY_BE_REQUIRED = &sEventTypeActionability_ACTION_MAY_BE_REQUIRED
-var EventTypeActionability_INFORMATIONAL = &sEventTypeActionability_INFORMATIONAL
-
-var _EventTypeActionabilityList = &s_EventTypeActionabilityList
-var _EventTypeActionabilityList_member = &s_EventTypeActionabilityList_member
-
-var eventTypeCategory = &seventTypeCategory
-var eventTypeCategory_ISSUE = &seventTypeCategory_ISSUE
-var eventTypeCategory_ACCOUNT_NOTIFICATION = &seventTypeCategory_ACCOUNT_NOTIFICATION
-var eventTypeCategory_SCHEDULED_CHANGE = &seventTypeCategory_SCHEDULED_CHANGE
-var eventTypeCategory_INVESTIGATION = &seventTypeCategory_INVESTIGATION
-
-var _EventTypeCategoryList = &s_EventTypeCategoryList
-var _EventTypeCategoryList_member = &s_EventTypeCategoryList_member
-
-var _eventTypeCategoryList2 = &s_eventTypeCategoryList2
-var _eventTypeCategoryList2_member = &s_eventTypeCategoryList2_member
-
-var _eventTypeCode = &s_eventTypeCode
-
-var _EventTypeCodeList = &s_EventTypeCodeList
-var _EventTypeCodeList_member = &s_EventTypeCodeList_member
-
-var EventTypeFilter = &sEventTypeFilter
-var EventTypeFilter_eventTypeCodes = &sEventTypeFilter_eventTypeCodes
-var EventTypeFilter_services = &sEventTypeFilter_services
-var EventTypeFilter_eventTypeCategories = &sEventTypeFilter_eventTypeCategories
-var EventTypeFilter_actionabilities = &sEventTypeFilter_actionabilities
-var EventTypeFilter_personas = &sEventTypeFilter_personas
-
-var _EventTypeList = &s_EventTypeList
-var _EventTypeList_member = &s_EventTypeList_member
-
-var _eventTypeList2 = &s_eventTypeList2
-var _eventTypeList2_member = &s_eventTypeList2_member
-
-var EventTypePersona = &sEventTypePersona
-var EventTypePersona_OPERATIONS = &sEventTypePersona_OPERATIONS
-var EventTypePersona_SECURITY = &sEventTypePersona_SECURITY
-var EventTypePersona_BILLING = &sEventTypePersona_BILLING
-
-var _EventTypePersonaList = &s_EventTypePersonaList
-var _EventTypePersonaList_member = &s_EventTypePersonaList_member
-
-var _healthServiceAccessStatusForOrganization = &s_healthServiceAccessStatusForOrganization
-
-var _ImpactRiskList = &s_ImpactRiskList
-var _ImpactRiskList_member = &s_ImpactRiskList_member
-
-var InvalidPaginationToken = &sInvalidPaginationToken
-var InvalidPaginationToken_message = &sInvalidPaginationToken_message
-
-var LifecycleEvent = &sLifecycleEvent
-var LifecycleEvent_lifecycleEventType = &sLifecycleEvent_lifecycleEventType
-var LifecycleEvent_date = &sLifecycleEvent_date
-var LifecycleEvent_regions = &sLifecycleEvent_regions
-var LifecycleEvent_impactRisks = &sLifecycleEvent_impactRisks
-var LifecycleEvent_description = &sLifecycleEvent_description
-
-var _LifecycleEventList = &s_LifecycleEventList
-var _LifecycleEventList_member = &s_LifecycleEventList_member
-
-var _LifecycleMaxResults = &s_LifecycleMaxResults
-
-var _locale = &s_locale
-
-var _maxResults = &s_maxResults
-
-var _maxResultsLowerRange = &s_maxResultsLowerRange
-
-var _metadataKey = &s_metadataKey
-
-var _metadataValue = &s_metadataValue
-
-var _nextToken = &s_nextToken
-
-var _OrganizationAccountIdsList = &s_OrganizationAccountIdsList
-var _OrganizationAccountIdsList_member = &s_OrganizationAccountIdsList_member
-
-var OrganizationAffectedEntitiesErrorItem = &sOrganizationAffectedEntitiesErrorItem
-var OrganizationAffectedEntitiesErrorItem_awsAccountId = &sOrganizationAffectedEntitiesErrorItem_awsAccountId
-var OrganizationAffectedEntitiesErrorItem_eventArn = &sOrganizationAffectedEntitiesErrorItem_eventArn
-var OrganizationAffectedEntitiesErrorItem_errorName = &sOrganizationAffectedEntitiesErrorItem_errorName
-var OrganizationAffectedEntitiesErrorItem_errorMessage = &sOrganizationAffectedEntitiesErrorItem_errorMessage
-
-var _OrganizationEntityAccountFiltersList = &s_OrganizationEntityAccountFiltersList
-var _OrganizationEntityAccountFiltersList_member = &s_OrganizationEntityAccountFiltersList_member
-
-var OrganizationEntityAggregate = &sOrganizationEntityAggregate
-var OrganizationEntityAggregate_eventArn = &sOrganizationEntityAggregate_eventArn
-var OrganizationEntityAggregate_count = &sOrganizationEntityAggregate_count
-var OrganizationEntityAggregate_statuses = &sOrganizationEntityAggregate_statuses
-var OrganizationEntityAggregate_accounts = &sOrganizationEntityAggregate_accounts
-
-var OrganizationEntityAggregateFilter = &sOrganizationEntityAggregateFilter
-var OrganizationEntityAggregateFilter_tags = &sOrganizationEntityAggregateFilter_tags
-
-var _OrganizationEntityAggregatesList = &s_OrganizationEntityAggregatesList
-var _OrganizationEntityAggregatesList_member = &s_OrganizationEntityAggregatesList_member
-
-var _OrganizationEntityAggregateTagFilter = &s_OrganizationEntityAggregateTagFilter
-var _OrganizationEntityAggregateTagFilter_key = &s_OrganizationEntityAggregateTagFilter_key
-var _OrganizationEntityAggregateTagFilter_value = &s_OrganizationEntityAggregateTagFilter_value
-
-var _OrganizationEntityAggregateTagValueList = &s_OrganizationEntityAggregateTagValueList
-var _OrganizationEntityAggregateTagValueList_member = &s_OrganizationEntityAggregateTagValueList_member
-
-var _OrganizationEntityFiltersList = &s_OrganizationEntityFiltersList
-var _OrganizationEntityFiltersList_member = &s_OrganizationEntityFiltersList_member
-
-var OrganizationEvent = &sOrganizationEvent
-var OrganizationEvent_arn = &sOrganizationEvent_arn
-var OrganizationEvent_service = &sOrganizationEvent_service
-var OrganizationEvent_eventTypeCode = &sOrganizationEvent_eventTypeCode
-var OrganizationEvent_eventTypeCategory = &sOrganizationEvent_eventTypeCategory
-var OrganizationEvent_eventScopeCode = &sOrganizationEvent_eventScopeCode
-var OrganizationEvent_region = &sOrganizationEvent_region
-var OrganizationEvent_startTime = &sOrganizationEvent_startTime
-var OrganizationEvent_endTime = &sOrganizationEvent_endTime
-var OrganizationEvent_lastUpdatedTime = &sOrganizationEvent_lastUpdatedTime
-var OrganizationEvent_statusCode = &sOrganizationEvent_statusCode
-var OrganizationEvent_actionability = &sOrganizationEvent_actionability
-var OrganizationEvent_personas = &sOrganizationEvent_personas
-
-var _OrganizationEventArnsList = &s_OrganizationEventArnsList
-var _OrganizationEventArnsList_member = &s_OrganizationEventArnsList_member
-
-var _OrganizationEventDetailFiltersList = &s_OrganizationEventDetailFiltersList
-var _OrganizationEventDetailFiltersList_member = &s_OrganizationEventDetailFiltersList_member
-
-var OrganizationEventDetails = &sOrganizationEventDetails
-var OrganizationEventDetails_awsAccountId = &sOrganizationEventDetails_awsAccountId
-var OrganizationEventDetails_event = &sOrganizationEventDetails_event
-var OrganizationEventDetails_eventDescription = &sOrganizationEventDetails_eventDescription
-var OrganizationEventDetails_eventMetadata = &sOrganizationEventDetails_eventMetadata
-
-var OrganizationEventDetailsErrorItem = &sOrganizationEventDetailsErrorItem
-var OrganizationEventDetailsErrorItem_awsAccountId = &sOrganizationEventDetailsErrorItem_awsAccountId
-var OrganizationEventDetailsErrorItem_eventArn = &sOrganizationEventDetailsErrorItem_eventArn
-var OrganizationEventDetailsErrorItem_errorName = &sOrganizationEventDetailsErrorItem_errorName
-var OrganizationEventDetailsErrorItem_errorMessage = &sOrganizationEventDetailsErrorItem_errorMessage
-
-var OrganizationEventFilter = &sOrganizationEventFilter
-var OrganizationEventFilter_actionabilities = &sOrganizationEventFilter_actionabilities
-var OrganizationEventFilter_eventTypeCodes = &sOrganizationEventFilter_eventTypeCodes
-var OrganizationEventFilter_awsAccountIds = &sOrganizationEventFilter_awsAccountIds
-var OrganizationEventFilter_services = &sOrganizationEventFilter_services
-var OrganizationEventFilter_regions = &sOrganizationEventFilter_regions
-var OrganizationEventFilter_startTime = &sOrganizationEventFilter_startTime
-var OrganizationEventFilter_endTime = &sOrganizationEventFilter_endTime
-var OrganizationEventFilter_lastUpdatedTime = &sOrganizationEventFilter_lastUpdatedTime
-var OrganizationEventFilter_entityArns = &sOrganizationEventFilter_entityArns
-var OrganizationEventFilter_entityValues = &sOrganizationEventFilter_entityValues
-var OrganizationEventFilter_eventTypeCategories = &sOrganizationEventFilter_eventTypeCategories
-var OrganizationEventFilter_eventStatusCodes = &sOrganizationEventFilter_eventStatusCodes
-var OrganizationEventFilter_personas = &sOrganizationEventFilter_personas
-var OrganizationEventFilter_tags = &sOrganizationEventFilter_tags
-
-var _OrganizationEventList = &s_OrganizationEventList
-var _OrganizationEventList_member = &s_OrganizationEventList_member
-
-var _OrganizationEventTagFilter = &s_OrganizationEventTagFilter
-var _OrganizationEventTagFilter_key = &s_OrganizationEventTagFilter_key
-var _OrganizationEventTagFilter_value = &s_OrganizationEventTagFilter_value
-
-var _OrganizationEventTagValueList = &s_OrganizationEventTagValueList
-var _OrganizationEventTagValueList_member = &s_OrganizationEventTagValueList_member
-
-var OrganizationTag = &sOrganizationTag
-var OrganizationTag_key = &sOrganizationTag_key
-var OrganizationTag_value = &sOrganizationTag_value
-var OrganizationTag_type = &sOrganizationTag_type
-
-var OrganizationTagKey = &sOrganizationTagKey
-var OrganizationTagKey_key = &sOrganizationTagKey_key
-var OrganizationTagKey_enabledForEventBridge = &sOrganizationTagKey_enabledForEventBridge
-var OrganizationTagKey_status = &sOrganizationTagKey_status
-
-var _OrganizationTagKey2 = &s_OrganizationTagKey2
-
-var _OrganizationTagKeyList = &s_OrganizationTagKeyList
-var _OrganizationTagKeyList_member = &s_OrganizationTagKeyList_member
-
-var _OrganizationTagList = &s_OrganizationTagList
-var _OrganizationTagList_member = &s_OrganizationTagList_member
-
-var OrganizationTagType = &sOrganizationTagType
-var OrganizationTagType_ORGANIZATION_RESOURCE_TAG = &sOrganizationTagType_ORGANIZATION_RESOURCE_TAG
-var OrganizationTagType_ORGANIZATION_ACCOUNT_TAG = &sOrganizationTagType_ORGANIZATION_ACCOUNT_TAG
-
-var _OrganizationTagTypeFilter = &s_OrganizationTagTypeFilter
-var _OrganizationTagTypeFilter_member = &s_OrganizationTagTypeFilter_member
-
-var _region = &s_region
-
-var _regionList = &s_regionList
-var _regionList_member = &s_regionList_member
-
-var ResourceTagKey = &sResourceTagKey
-var ResourceTagKey_key = &sResourceTagKey_key
-var ResourceTagKey_enabledForEventBridge = &sResourceTagKey_enabledForEventBridge
-var ResourceTagKey_status = &sResourceTagKey_status
-
-var _ResourceTagKey2 = &s_ResourceTagKey2
-
-var _ResourceTagKeyList = &s_ResourceTagKeyList
-var _ResourceTagKeyList_member = &s_ResourceTagKeyList_member
-
-var _ResourceTagSet = &s_ResourceTagSet
-var _ResourceTagSet_key = &s_ResourceTagSet_key
-var _ResourceTagSet_value = &s_ResourceTagSet_value
-
-var _ResourceTagValue = &s_ResourceTagValue
-
-var _service = &s_service
-
-var ServiceLifecycle = &sServiceLifecycle
-var ServiceLifecycle_service = &sServiceLifecycle_service
-var ServiceLifecycle_version = &sServiceLifecycle_version
-var ServiceLifecycle_title = &sServiceLifecycle_title
-var ServiceLifecycle_recommendedVersion = &sServiceLifecycle_recommendedVersion
-var ServiceLifecycle_lifecycleEvents = &sServiceLifecycle_lifecycleEvents
-
-var ServiceLifecycleFilter = &sServiceLifecycleFilter
-var ServiceLifecycleFilter_service = &sServiceLifecycleFilter_service
-
-var _ServiceLifecycleList = &s_ServiceLifecycleList
-var _ServiceLifecycleList_member = &s_ServiceLifecycleList_member
-
-var _serviceList = &s_serviceList
-var _serviceList_member = &s_serviceList_member
-
-var _string = &s_string
-
-var _TagFilterKey = &s_TagFilterKey
-
-var _TagFilterValue = &s_TagFilterValue
-
-var _tagKey = &s_tagKey
-
-var TagKeyForOrganization = &sTagKeyForOrganization
-var TagKeyForOrganization_key = &sTagKeyForOrganization_key
-var TagKeyForOrganization_enabledForEventBridge = &sTagKeyForOrganization_enabledForEventBridge
-
-var TagKeyStatus = &sTagKeyStatus
-var TagKeyStatus_PENDING = &sTagKeyStatus_PENDING
-var TagKeyStatus_ACTIVE = &sTagKeyStatus_ACTIVE
-
-var TagsOnboardingStatus = &sTagsOnboardingStatus
-var TagsOnboardingStatus_ENABLED = &sTagsOnboardingStatus_ENABLED
-var TagsOnboardingStatus_DISABLED = &sTagsOnboardingStatus_DISABLED
-
-var TagsOnboardingStatusForOrganization = &sTagsOnboardingStatusForOrganization
-var TagsOnboardingStatusForOrganization_ENABLED = &sTagsOnboardingStatusForOrganization_ENABLED
-var TagsOnboardingStatusForOrganization_DISABLED = &sTagsOnboardingStatusForOrganization_DISABLED
-
-var _tagValue = &s_tagValue
-
-var _timestamp = &s_timestamp
-
-var UnsupportedLocale = &sUnsupportedLocale
-var UnsupportedLocale_message = &sUnsupportedLocale_message
-
-var ConfigureTagsForOrganizationRequest = &sConfigureTagsForOrganizationRequest
-var ConfigureTagsForOrganizationRequest_tagKeys = &sConfigureTagsForOrganizationRequest_tagKeys
-
-var ConfigureTagsForOrganizationResponse = &sConfigureTagsForOrganizationResponse
-var ConfigureTagsForOrganizationResponse_configuredTagKeys = &sConfigureTagsForOrganizationResponse_configuredTagKeys
-
-var ConfigureTagsRequest = &sConfigureTagsRequest
-var ConfigureTagsRequest_tagKeys = &sConfigureTagsRequest_tagKeys
-
-var ConfigureTagsResponse = &sConfigureTagsResponse
-var ConfigureTagsResponse_configuredTagKeys = &sConfigureTagsResponse_configuredTagKeys
-
-var DescribeAffectedAccountsForOrganizationRequest = &sDescribeAffectedAccountsForOrganizationRequest
-var DescribeAffectedAccountsForOrganizationRequest_eventArn = &sDescribeAffectedAccountsForOrganizationRequest_eventArn
-var DescribeAffectedAccountsForOrganizationRequest_nextToken = &sDescribeAffectedAccountsForOrganizationRequest_nextToken
-var DescribeAffectedAccountsForOrganizationRequest_maxResults = &sDescribeAffectedAccountsForOrganizationRequest_maxResults
-var DescribeAffectedAccountsForOrganizationRequest_filter = &sDescribeAffectedAccountsForOrganizationRequest_filter
-
-var DescribeAffectedAccountsForOrganizationResponse = &sDescribeAffectedAccountsForOrganizationResponse
-var DescribeAffectedAccountsForOrganizationResponse_affectedAccounts = &sDescribeAffectedAccountsForOrganizationResponse_affectedAccounts
-var DescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities = &sDescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities
-var DescribeAffectedAccountsForOrganizationResponse_eventScopeCode = &sDescribeAffectedAccountsForOrganizationResponse_eventScopeCode
-var DescribeAffectedAccountsForOrganizationResponse_nextToken = &sDescribeAffectedAccountsForOrganizationResponse_nextToken
-
-var DescribeAffectedEntitiesForOrganizationRequest = &sDescribeAffectedEntitiesForOrganizationRequest
-var DescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters = &sDescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters
-var DescribeAffectedEntitiesForOrganizationRequest_locale = &sDescribeAffectedEntitiesForOrganizationRequest_locale
-var DescribeAffectedEntitiesForOrganizationRequest_nextToken = &sDescribeAffectedEntitiesForOrganizationRequest_nextToken
-var DescribeAffectedEntitiesForOrganizationRequest_maxResults = &sDescribeAffectedEntitiesForOrganizationRequest_maxResults
-var DescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters = &sDescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters
-
-var DescribeAffectedEntitiesForOrganizationResponse = &sDescribeAffectedEntitiesForOrganizationResponse
-var DescribeAffectedEntitiesForOrganizationResponse_entities = &sDescribeAffectedEntitiesForOrganizationResponse_entities
-var DescribeAffectedEntitiesForOrganizationResponse_failedSet = &sDescribeAffectedEntitiesForOrganizationResponse_failedSet
-var DescribeAffectedEntitiesForOrganizationResponse_nextToken = &sDescribeAffectedEntitiesForOrganizationResponse_nextToken
-
-var DescribeAffectedEntitiesRequest = &sDescribeAffectedEntitiesRequest
-var DescribeAffectedEntitiesRequest_filter = &sDescribeAffectedEntitiesRequest_filter
-var DescribeAffectedEntitiesRequest_locale = &sDescribeAffectedEntitiesRequest_locale
-var DescribeAffectedEntitiesRequest_nextToken = &sDescribeAffectedEntitiesRequest_nextToken
-var DescribeAffectedEntitiesRequest_maxResults = &sDescribeAffectedEntitiesRequest_maxResults
-
-var DescribeAffectedEntitiesResponse = &sDescribeAffectedEntitiesResponse
-var DescribeAffectedEntitiesResponse_entities = &sDescribeAffectedEntitiesResponse_entities
-var DescribeAffectedEntitiesResponse_nextToken = &sDescribeAffectedEntitiesResponse_nextToken
-
-var DescribeEntityAggregatesForOrganizationRequest = &sDescribeEntityAggregatesForOrganizationRequest
-var DescribeEntityAggregatesForOrganizationRequest_eventArns = &sDescribeEntityAggregatesForOrganizationRequest_eventArns
-var DescribeEntityAggregatesForOrganizationRequest_awsAccountIds = &sDescribeEntityAggregatesForOrganizationRequest_awsAccountIds
-var DescribeEntityAggregatesForOrganizationRequest_filter = &sDescribeEntityAggregatesForOrganizationRequest_filter
-
-var DescribeEntityAggregatesForOrganizationResponse = &sDescribeEntityAggregatesForOrganizationResponse
-var DescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates = &sDescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates
-
-var DescribeEntityAggregatesRequest = &sDescribeEntityAggregatesRequest
-var DescribeEntityAggregatesRequest_eventArns = &sDescribeEntityAggregatesRequest_eventArns
-var DescribeEntityAggregatesRequest_filter = &sDescribeEntityAggregatesRequest_filter
-
-var DescribeEntityAggregatesResponse = &sDescribeEntityAggregatesResponse
-var DescribeEntityAggregatesResponse_entityAggregates = &sDescribeEntityAggregatesResponse_entityAggregates
-
-var DescribeEventAggregatesRequest = &sDescribeEventAggregatesRequest
-var DescribeEventAggregatesRequest_filter = &sDescribeEventAggregatesRequest_filter
-var DescribeEventAggregatesRequest_aggregateField = &sDescribeEventAggregatesRequest_aggregateField
-var DescribeEventAggregatesRequest_maxResults = &sDescribeEventAggregatesRequest_maxResults
-var DescribeEventAggregatesRequest_nextToken = &sDescribeEventAggregatesRequest_nextToken
-
-var DescribeEventAggregatesResponse = &sDescribeEventAggregatesResponse
-var DescribeEventAggregatesResponse_eventAggregates = &sDescribeEventAggregatesResponse_eventAggregates
-var DescribeEventAggregatesResponse_nextToken = &sDescribeEventAggregatesResponse_nextToken
-
-var DescribeEventDetailsForOrganizationRequest = &sDescribeEventDetailsForOrganizationRequest
-var DescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters = &sDescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters
-var DescribeEventDetailsForOrganizationRequest_locale = &sDescribeEventDetailsForOrganizationRequest_locale
-
-var DescribeEventDetailsForOrganizationResponse = &sDescribeEventDetailsForOrganizationResponse
-var DescribeEventDetailsForOrganizationResponse_successfulSet = &sDescribeEventDetailsForOrganizationResponse_successfulSet
-var DescribeEventDetailsForOrganizationResponse_failedSet = &sDescribeEventDetailsForOrganizationResponse_failedSet
-
-var DescribeEventDetailsRequest = &sDescribeEventDetailsRequest
-var DescribeEventDetailsRequest_eventArns = &sDescribeEventDetailsRequest_eventArns
-var DescribeEventDetailsRequest_locale = &sDescribeEventDetailsRequest_locale
-
-var DescribeEventDetailsResponse = &sDescribeEventDetailsResponse
-var DescribeEventDetailsResponse_successfulSet = &sDescribeEventDetailsResponse_successfulSet
-var DescribeEventDetailsResponse_failedSet = &sDescribeEventDetailsResponse_failedSet
-
-var DescribeEventsForOrganizationRequest = &sDescribeEventsForOrganizationRequest
-var DescribeEventsForOrganizationRequest_filter = &sDescribeEventsForOrganizationRequest_filter
-var DescribeEventsForOrganizationRequest_nextToken = &sDescribeEventsForOrganizationRequest_nextToken
-var DescribeEventsForOrganizationRequest_maxResults = &sDescribeEventsForOrganizationRequest_maxResults
-var DescribeEventsForOrganizationRequest_locale = &sDescribeEventsForOrganizationRequest_locale
-
-var DescribeEventsForOrganizationResponse = &sDescribeEventsForOrganizationResponse
-var DescribeEventsForOrganizationResponse_events = &sDescribeEventsForOrganizationResponse_events
-var DescribeEventsForOrganizationResponse_nextToken = &sDescribeEventsForOrganizationResponse_nextToken
-
-var DescribeEventsRequest = &sDescribeEventsRequest
-var DescribeEventsRequest_filter = &sDescribeEventsRequest_filter
-var DescribeEventsRequest_nextToken = &sDescribeEventsRequest_nextToken
-var DescribeEventsRequest_maxResults = &sDescribeEventsRequest_maxResults
-var DescribeEventsRequest_locale = &sDescribeEventsRequest_locale
-
-var DescribeEventsResponse = &sDescribeEventsResponse
-var DescribeEventsResponse_events = &sDescribeEventsResponse_events
-var DescribeEventsResponse_nextToken = &sDescribeEventsResponse_nextToken
-
-var DescribeEventTypesRequest = &sDescribeEventTypesRequest
-var DescribeEventTypesRequest_filter = &sDescribeEventTypesRequest_filter
-var DescribeEventTypesRequest_locale = &sDescribeEventTypesRequest_locale
-var DescribeEventTypesRequest_nextToken = &sDescribeEventTypesRequest_nextToken
-var DescribeEventTypesRequest_maxResults = &sDescribeEventTypesRequest_maxResults
-
-var DescribeEventTypesResponse = &sDescribeEventTypesResponse
-var DescribeEventTypesResponse_eventTypes = &sDescribeEventTypesResponse_eventTypes
-var DescribeEventTypesResponse_nextToken = &sDescribeEventTypesResponse_nextToken
-
-var DescribeHealthServiceStatusForOrganizationResponse = &sDescribeHealthServiceStatusForOrganizationResponse
-var DescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization = &sDescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization
-
-var DescribeServiceLifecycleRequest = &sDescribeServiceLifecycleRequest
-var DescribeServiceLifecycleRequest_filter = &sDescribeServiceLifecycleRequest_filter
-var DescribeServiceLifecycleRequest_nextToken = &sDescribeServiceLifecycleRequest_nextToken
-var DescribeServiceLifecycleRequest_maxResults = &sDescribeServiceLifecycleRequest_maxResults
-
-var DescribeServiceLifecycleResponse = &sDescribeServiceLifecycleResponse
-var DescribeServiceLifecycleResponse_serviceLifecycles = &sDescribeServiceLifecycleResponse_serviceLifecycles
-var DescribeServiceLifecycleResponse_nextToken = &sDescribeServiceLifecycleResponse_nextToken
-
-var DescribeTagKeysForOrganizationResponse = &sDescribeTagKeysForOrganizationResponse
-var DescribeTagKeysForOrganizationResponse_keys = &sDescribeTagKeysForOrganizationResponse_keys
-
-var DescribeTagKeysResponse = &sDescribeTagKeysResponse
-var DescribeTagKeysResponse_keys = &sDescribeTagKeysResponse_keys
-
-var DescribeTagsForOrganizationRequest = &sDescribeTagsForOrganizationRequest
-var DescribeTagsForOrganizationRequest_filter = &sDescribeTagsForOrganizationRequest_filter
-var DescribeTagsForOrganizationRequest_nextToken = &sDescribeTagsForOrganizationRequest_nextToken
-var DescribeTagsForOrganizationRequest_maxResults = &sDescribeTagsForOrganizationRequest_maxResults
-
-var DescribeTagsForOrganizationResponse = &sDescribeTagsForOrganizationResponse
-var DescribeTagsForOrganizationResponse_tags = &sDescribeTagsForOrganizationResponse_tags
-var DescribeTagsForOrganizationResponse_nextToken = &sDescribeTagsForOrganizationResponse_nextToken
-
-var DescribeTagsRequest = &sDescribeTagsRequest
-var DescribeTagsRequest_nextToken = &sDescribeTagsRequest_nextToken
-var DescribeTagsRequest_maxResults = &sDescribeTagsRequest_maxResults
-
-var DescribeTagsOnboardingStatusForOrganizationResponse = &sDescribeTagsOnboardingStatusForOrganizationResponse
-var DescribeTagsOnboardingStatusForOrganizationResponse_status = &sDescribeTagsOnboardingStatusForOrganizationResponse_status
-
-var DescribeTagsOnboardingStatusResponse = &sDescribeTagsOnboardingStatusResponse
-var DescribeTagsOnboardingStatusResponse_status = &sDescribeTagsOnboardingStatusResponse_status
-
-var DescribeTagsResponse = &sDescribeTagsResponse
-var DescribeTagsResponse_tags = &sDescribeTagsResponse_tags
-var DescribeTagsResponse_nextToken = &sDescribeTagsResponse_nextToken
-
-var AWSHealth_20160804 = &smithy.ServiceSchema{Schema: &s_AWSHealth_20160804, Version: "2016-08-04"}
+var sjDHY = s(&ijDHY, nil, nil, kO, &ejDHY)
+var sHoHr = s(&iHoHr, nil, nil, kO, &eHoHr)
+var spYlN = s(&ipYlN, nil, nil, kO, &epYlN)
+var s1H37 = s(&i1H37, nil, nil, kO, &e1H37)
+var sY8VH = s(&iY8VH, nil, nil, kO, &eY8VH)
+var ssgbQ = s(&isgbQ, nil, nil, kO, &esgbQ)
+var s9Vn4 = s(&i9Vn4, nil, nil, kO, &e9Vn4)
+var sV2P2 = s(&iV2P2, nil, nil, kO, &eV2P2)
+var sWycj = s(&iWycj, nil, nil, kO, &eWycj)
+var sMpmJ = s(&iMpmJ, nil, nil, kO, &eMpmJ)
+var sWtj3 = s(&iWtj3, nil, nil, kO, &eWtj3)
+var snIZR = s(&inIZR, nil, nil, kO, &enIZR)
+var sgSFV = s(&igSFV, nil, nil, kO, &egSFV)
+var sC0u2 = s(&iC0u2, nil, nil, kO, &eC0u2)
+var sMwtE = s(&iMwtE, nil, nil, kO, &eMwtE)
+var sYyuq = s(&iYyuq, nil, nil, kO, &eYyuq)
+var sbk1f = s(&ibk1f, nil, nil, kO, &ebk1f)
+var sQSk7 = s(&iQSk7, nil, nil, kO, &eQSk7)
+var s98Hc = s(&i98Hc, nil, nil, kO, &e98Hc)
+var sROgA = s(&iROgA, nil, nil, kO, &eROgA)
+var sQqfY = s(&iQqfY, nil, nil, kO, &eQqfY)
+var sPEwZ = s(&iPEwZ, nil, nil, kO, &ePEwZ)
+var smnPX = s(&imnPX, nil, nil, kO, &emnPX)
+var saSFD = s(&iaSFD, nil, nil, kO, &eaSFD)
+var sLLN2 = s(&iLLN2, nil, nil, kO, &eLLN2)
+var s8wfB = s(&i8wfB, nil, nil, kO, &e8wfB)
+var sp4aX = s(&ip4aX, nil, nil, kO, &ep4aX)
+var sg25s = s(&ig25s, nil, nil, kV, &eg25s)
+var sePWW = s(&iePWW, &mePWW, nil, kT, &eePWW)
+var s2jt5 = f("accountId", &i7D8I, nil, nil, ks, &e2jt5)
+var sShNm = f("accountTags", &iEvLb, &mEvLb, nil, kM, &eShNm)
+var sam7c = s(&iam7c, &mam7c, nil, kT, &eam7c)
+var su4sp = f("accountId", &iqK6S, nil, nil, ks, &eu4sp)
+var s8C4Q = f("count", &ixQbc, nil, nil, ki, &e8C4Q)
+var sFmxM = f("statuses", &iVNVv, &mVNVv, nil, kM, &eFmxM)
+var sYjAK = s(&iYjAK, &mYjAK, nil, kL, &eYjAK)
+var sOv3B = f("member", &iam7c, &mam7c, nil, kT, &eOv3B)
+var s7D8I = s(&i7D8I, nil, nil, ks, &e7D8I)
+var s9J8v = s(&i9J8v, &m9J8v, nil, kT, &e9J8v)
+var sVGrm = f("key", &ij4TH, nil, nil, ks, &eVGrm)
+var s5sAJ = f("value", &iqYzj, nil, nil, ks, &e5sAJ)
+var sKdCe = f("type", &i4myP, &m4myP, nil, ke, &eKdCe)
+var sPwPL = s(&iPwPL, nil, nil, ks, &ePwPL)
+var sHywR = s(&iHywR, &mHywR, nil, kL, &eHywR)
+var shqCL = f("member", &i9J8v, &m9J8v, nil, kT, &ehqCL)
+var sEvLb = s(&iEvLb, &mEvLb, nil, kM, &eEvLb)
+var s4ez9 = f("key", &iPwPL, nil, nil, ks, &e4ez9)
+var s8kxb = f("value", &iNyam, nil, nil, ks, &e8kxb)
+var s4myP = s(&i4myP, &m4myP, nil, ke, &e4myP)
+var sA1M7 = f("ACCOUNT_RESOURCE_TAG", &pUnit, nil, nil, kT, &eA1M7)
+var sNyam = s(&iNyam, nil, nil, ks, &eNyam)
+var sFgvY = s(&iFgvY, &mFgvY, nil, kL, &eFgvY)
+var svkPr = f("member", &iePWW, &mePWW, nil, kT, &evkPr)
+var sblHp = s(&iblHp, &mblHp, nil, kT, &eblHp)
+var so6Xf = f("eventArn", &iqK6S, nil, nil, ks, &eo6Xf)
+var sFFoJ = f("tags", &iTcAt, &mTcAt, nil, kM, &eFFoJ)
+var sTcAt = s(&iTcAt, &mTcAt, nil, kM, &eTcAt)
+var sGZQY = f("key", &ivYvn, nil, nil, ks, &eGZQY)
+var sNcxb = f("value", &ivVKj, &mvVKj, nil, kL, &eNcxb)
+var svVKj = s(&ivVKj, &mvVKj, nil, kL, &evVKj)
+var s1Kz6 = f("member", &iNa3I, nil, nil, ks, &e1Kz6)
+var sUbm6 = s(&iUbm6, &mUbm6, nil, kL, &eUbm6)
+var sG1So = f("member", &i7D8I, nil, nil, ks, &eG1So)
+var sZpsh = s(&iZpsh, &mZpsh, nil, kM, &eZpsh)
+var s5TER = f("key", &ivYvn, nil, nil, ks, &e5TER)
+var s2Ywt = f("value", &iobUq, &mobUq, nil, kL, &e2Ywt)
+var sobUq = s(&iobUq, &mobUq, nil, kL, &eobUq)
+var s7YTf = f("member", &iNa3I, nil, nil, ks, &e7YTf)
+var s3Rml = s(&i3Rml, &m3Rml, nil, kT, &e3Rml)
+var smiuV = f("entityArn", &iWN6Y, nil, nil, ks, &emiuV)
+var s5dTc = f("eventArn", &iqK6S, nil, nil, ks, &e5dTc)
+var sm7KK = f("entityValue", &iao3u, nil, nil, ks, &em7KK)
+var sxfcG = f("entityUrl", &ine9y, nil, nil, ks, &exfcG)
+var schFi = f("awsAccountId", &i7D8I, nil, nil, ks, &echFi)
+var sPaDT = f("lastUpdatedTime", &iZrIO, nil, nil, kt, &ePaDT)
+var sZmIN = f("statusCode", &ijOCB, &mjOCB, nil, ke, &eZmIN)
+var s4YtL = f("resourceTags", &iuWRQ, &muWRQ, nil, kM, &e4YtL)
+var sywbv = f("accountTags", &iEvLb, &mEvLb, nil, kM, &eywbv)
+var si5fa = f("entityMetadata", &iDqv4, &mDqv4, nil, kM, &ei5fa)
+var sMTQ9 = s(&iMTQ9, nil, nil, ks, &eMTQ9)
+var sDHqS = s(&iDHqS, nil, nil, ks, &eDHqS)
+var svfmk = s(&ivfmk, &mvfmk, nil, kL, &evfmk)
+var smuub = f("member", &iDHqS, nil, nil, ks, &emuub)
+var srnb2 = s(&irnb2, &mrnb2, nil, kL, &ernb2)
+var sXsM5 = f("member", &i7D8I, nil, nil, ks, &eXsM5)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sXhbY = s(&iXhbY, &mXhbY, &t1, kT, &eXhbY)
+var sUGpQ = f("message", &i3cUl, nil, nil, ks, &eUGpQ)
+var seLne = s(&ieLne, &meLne, nil, kL, &eeLne)
+var stWxT = f("member", &ityoh, &mtyoh, nil, kT, &etWxT)
+var sVDol = s(&iVDol, &mVDol, nil, kL, &eVDol)
+var sg6o0 = f("member", &iFJfq, &mFJfq, nil, kT, &eg6o0)
+var sDm9B = s(&iDm9B, &mDm9B, nil, kL, &eDm9B)
+var s6gwZ = f("member", &iY2NQ, &mY2NQ, nil, kT, &e6gwZ)
+var s6Kq7 = s(&i6Kq7, &m6Kq7, nil, kL, &e6Kq7)
+var sfeRr = f("member", &iCTDO, &mCTDO, nil, kT, &efeRr)
+var sY2NQ = s(&iY2NQ, &mY2NQ, nil, kT, &eY2NQ)
+var sm9J2 = f("key", &iwvEY, nil, nil, ks, &em9J2)
+var s3enu = f("enabledForEventBridge", &iQ92R, nil, nil, kz, &e3enu)
+var sxQbc = s(&ixQbc, nil, nil, ki, &exQbc)
+var sN6Y0 = s(&iN6Y0, &mN6Y0, nil, kT, &eN6Y0)
+var sk7Bi = f("from", &iZrIO, nil, nil, kt, &ek7Bi)
+var s6mG7 = f("to", &iZrIO, nil, nil, kt, &e6mG7)
+var sD5Qs = s(&iD5Qs, &mD5Qs, nil, kL, &eD5Qs)
+var szsst = f("member", &iN6Y0, &mN6Y0, nil, kT, &ezsst)
+var s00OM = s(&i00OM, &m00OM, nil, kL, &e00OM)
+var shSNN = f("member", &iIV9h, &mIV9h, nil, kT, &ehSNN)
+var sBGey = s(&iBGey, &mBGey, nil, kM, &eBGey)
+var sEUvB = f("key", &ivYvn, nil, nil, ks, &eEUvB)
+var sxGMg = f("value", &iYuq5, &mYuq5, nil, kL, &exGMg)
+var sYuq5 = s(&iYuq5, &mYuq5, nil, kL, &eYuq5)
+var s576B = f("member", &iNa3I, nil, nil, ks, &e576B)
+var sEplb = s(&iEplb, &mEplb, nil, kM, &eEplb)
+var sajut = f("key", &ivYvn, nil, nil, ks, &eajut)
+var sPekR = f("value", &i2j3q, &m2j3q, nil, kL, &ePekR)
+var s2j3q = s(&i2j3q, &m2j3q, nil, kL, &e2j3q)
+var s4Wit = f("member", &iNa3I, nil, nil, ks, &e4Wit)
+var skr52 = s(&ikr52, &mkr52, nil, kL, &ekr52)
+var swZf8 = f("member", &iu8tH, &mu8tH, nil, kT, &ewZf8)
+var seoAW = s(&ieoAW, &meoAW, nil, kL, &eeoAW)
+var sM8tS = f("member", &itqNx, &mtqNx, nil, kT, &eM8tS)
+var swQji = s(&iwQji, &mwQji, nil, kL, &ewQji)
+var sAqhd = f("member", &iTRee, &mTRee, nil, kT, &eAqhd)
+var sZaxF = s(&iZaxF, &mZaxF, nil, kL, &eZaxF)
+var sglwq = f("member", &ifPtJ, &mfPtJ, nil, kT, &eglwq)
+var sY6R2 = s(&iY6R2, &mY6R2, nil, kM, &eY6R2)
+var sSJcB = f("key", &ivYvn, nil, nil, ks, &eSJcB)
+var scdQV = f("value", &ih073, &mh073, nil, kL, &ecdQV)
+var sh073 = s(&ih073, &mh073, nil, kL, &eh073)
+var s6Qt5 = f("member", &iNa3I, nil, nil, ks, &e6Qt5)
+var sWO6O = s(&iWO6O, &mWO6O, nil, kT, &eWO6O)
+var s9CVY = f("tagTypes", &iTVEU, &mTVEU, nil, kL, &e9CVY)
+var sLJKT = s(&iLJKT, &mLJKT, nil, kT, &eLJKT)
+var syj5u = f("eventArn", &iqK6S, nil, nil, ks, &eyj5u)
+var sFk9W = f("awsAccountId", &i7D8I, nil, nil, ks, &eFk9W)
+var sT3qi = f("statusCodes", &iJUDX, &mJUDX, nil, kL, &eT3qi)
+var sTeZv = f("tags", &iZpsh, &mZpsh, nil, kM, &eTeZv)
+var sNJfP = s(&iNJfP, &mNJfP, nil, kT, &eNJfP)
+var s52RU = f("eventArn", &iqK6S, nil, nil, ks, &e52RU)
+var s3AIX = f("count", &ixQbc, nil, nil, ki, &e3AIX)
+var siQCo = f("statuses", &iVNVv, &mVNVv, nil, kM, &eiQCo)
+var sJCOc = s(&iJCOc, &mJCOc, nil, kT, &eJCOc)
+var sy5vf = f("tags", &iEplb, &mEplb, nil, kM, &ey5vf)
+var sV2cv = s(&iV2cv, &mV2cv, nil, kL, &eV2cv)
+var soSZ4 = f("member", &iNJfP, &mNJfP, nil, kT, &eoSZ4)
+var sWN6Y = s(&iWN6Y, nil, nil, ks, &eWN6Y)
+var sIUJB = s(&iIUJB, &mIUJB, nil, kL, &eIUJB)
+var sQtcR = f("member", &iWN6Y, nil, nil, ks, &eQtcR)
+var sfR9N = s(&ifR9N, &mfR9N, nil, kT, &efR9N)
+var sfeUS = f("eventArns", &ijCp6, &mjCp6, nil, kL, &efeUS)
+var sWoal = f("entityArns", &iIUJB, &mIUJB, nil, kL, &eWoal)
+var sN8AQ = f("entityValues", &iQp81, &mQp81, nil, kL, &eN8AQ)
+var sJE5W = f("lastUpdatedTimes", &iD5Qs, &mD5Qs, nil, kL, &eJE5W)
+var sHfmj = f("tags", &iBGey, &mBGey, nil, kM, &eHfmj)
+var sK5iz = f("statusCodes", &iJUDX, &mJUDX, nil, kL, &eK5iz)
+var saSC6 = s(&iaSC6, &maSC6, nil, kL, &eaSC6)
+var sSsdZ = f("member", &i3Rml, &m3Rml, nil, kT, &eSsdZ)
+var sDqv4 = s(&iDqv4, &mDqv4, nil, kM, &eDqv4)
+var seHfa = f("key", &i0LLV, nil, nil, ks, &eeHfa)
+var s1RmW = f("value", &iNPrX, nil, nil, ks, &e1RmW)
+var s0LLV = s(&i0LLV, nil, nil, ks, &e0LLV)
+var sNPrX = s(&iNPrX, nil, nil, ks, &eNPrX)
+var sjOCB = s(&ijOCB, &mjOCB, nil, ke, &ejOCB)
+var s5Tgb = f("IMPAIRED", &pUnit, nil, nil, kT, &e5Tgb)
+var sWZP1 = f("UNIMPAIRED", &pUnit, nil, nil, kT, &eWZP1)
+var smIGj = f("UNKNOWN", &pUnit, nil, nil, kT, &emIGj)
+var sYoYE = f("PENDING", &pUnit, nil, nil, kT, &eYoYE)
+var sYYI9 = f("RESOLVED", &pUnit, nil, nil, kT, &eYYI9)
+var sJUDX = s(&iJUDX, &mJUDX, nil, kL, &eJUDX)
+var sDrUK = f("member", &ijOCB, &mjOCB, nil, ke, &eDrUK)
+var sVNVv = s(&iVNVv, &mVNVv, nil, kM, &eVNVv)
+var sJnK2 = f("key", &ijOCB, &mjOCB, nil, ke, &eJnK2)
+var sGtgO = f("value", &ixQbc, nil, nil, ki, &eGtgO)
+var sne9y = s(&ine9y, nil, nil, ks, &ene9y)
+var sao3u = s(&iao3u, nil, nil, ks, &eao3u)
+var sQp81 = s(&iQp81, &mQp81, nil, kL, &eQp81)
+var sE77C = f("member", &iao3u, nil, nil, ks, &eE77C)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var sczcs = f("arn", &iqK6S, nil, nil, ks, &eczcs)
+var s0bih = f("service", &iTHj5, nil, nil, ks, &e0bih)
+var sLeGw = f("eventTypeCode", &iMUSI, nil, nil, ks, &eLeGw)
+var s6PsA = f("eventTypeCategory", &iYDYP, &mYDYP, nil, ke, &e6PsA)
+var sNAn4 = f("region", &iWQlm, nil, nil, ks, &eNAn4)
+var sBlmZ = f("availabilityZone", &iDHqS, nil, nil, ks, &eBlmZ)
+var sV4fq = f("startTime", &iZrIO, nil, nil, kt, &eV4fq)
+var s5SU1 = f("endTime", &iZrIO, nil, nil, kt, &e5SU1)
+var sGKoT = f("lastUpdatedTime", &iZrIO, nil, nil, kt, &eGKoT)
+var sZvpa = f("statusCode", &ikFxL, &mkFxL, nil, ke, &eZvpa)
+var sr6f2 = f("eventScopeCode", &i2pqM, &m2pqM, nil, ke, &er6f2)
+var s1HeO = f("actionability", &iCh4X, &mCh4X, nil, ke, &e1HeO)
+var s51oP = f("personas", &iRCkJ, &mRCkJ, nil, kL, &e51oP)
+var sooPw = s(&iooPw, &mooPw, nil, kT, &eooPw)
+var sjQm9 = f("eventArn", &iqK6S, nil, nil, ks, &ejQm9)
+var syzIK = f("awsAccountId", &i7D8I, nil, nil, ks, &eyzIK)
+var sCh4X = s(&iCh4X, &mCh4X, nil, ke, &eCh4X)
+var sTzJd = f("ACTION_REQUIRED", &pUnit, nil, nil, kT, &eTzJd)
+var sbDzC = f("ACTION_MAY_BE_REQUIRED", &pUnit, nil, nil, kT, &ebDzC)
+var s1FL2 = f("INFORMATIONAL", &pUnit, nil, nil, kT, &e1FL2)
+var sEmJL = s(&iEmJL, &mEmJL, nil, kL, &eEmJL)
+var svhPu = f("member", &iCh4X, &mCh4X, nil, ke, &evhPu)
+var sZf7L = s(&iZf7L, &mZf7L, nil, kT, &eZf7L)
+var sDiLH = f("aggregateValue", &iMTQ9, nil, nil, ks, &eDiLH)
+var sHjow = f("count", &ixQbc, nil, nil, ki, &eHjow)
+var sQvUR = s(&iQvUR, &mQvUR, nil, ke, &eQvUR)
+var sFguz = f("EventTypeCategory", &pUnit, nil, nil, kT, &eFguz)
+var s7VIY = s(&i7VIY, &m7VIY, nil, kL, &e7VIY)
+var s2n6J = f("member", &iZf7L, &mZf7L, nil, kT, &e2n6J)
+var sqK6S = s(&iqK6S, nil, nil, ks, &eqK6S)
+var sjCp6 = s(&ijCp6, &mjCp6, nil, kL, &ejCp6)
+var sLDXK = f("member", &iqK6S, nil, nil, ks, &eLDXK)
+var sQJxE = s(&iQJxE, &mQJxE, nil, kL, &eQJxE)
+var sDOhi = f("member", &iqK6S, nil, nil, ks, &eDOhi)
+var sZD3R = s(&iZD3R, &mZD3R, nil, kT, &eZD3R)
+var swj6x = f("latestDescription", &i1hG5, nil, nil, ks, &ewj6x)
+var s1hG5 = s(&i1hG5, nil, nil, ks, &e1hG5)
+var sfPtJ = s(&ifPtJ, &mfPtJ, nil, kT, &efPtJ)
+var sttIz = f("event", &io44t, &mo44t, nil, kT, &ettIz)
+var sdcrG = f("eventDescription", &iZD3R, &mZD3R, nil, kT, &edcrG)
+var sWqty = f("eventMetadata", &iNT3L, &mNT3L, nil, kM, &eWqty)
+var su8tH = s(&iu8tH, &mu8tH, nil, kT, &eu8tH)
+var sLjMF = f("eventArn", &iqK6S, nil, nil, ks, &eLjMF)
+var seCAM = f("errorName", &i3cUl, nil, nil, ks, &eeCAM)
+var sInNn = f("errorMessage", &i3cUl, nil, nil, ks, &eInNn)
+var svYJd = s(&ivYJd, &mvYJd, nil, kT, &evYJd)
+var sOlrD = f("actionabilities", &iEmJL, &mEmJL, nil, kL, &eOlrD)
+var scqfn = f("eventArns", &ijCp6, &mjCp6, nil, kL, &ecqfn)
+var sykOk = f("eventTypeCodes", &ifZc0, &mfZc0, nil, kL, &eykOk)
+var sKBHQ = f("services", &iYSpu, &mYSpu, nil, kL, &eKBHQ)
+var sHI8r = f("regions", &izNAp, &mzNAp, nil, kL, &eHI8r)
+var spqVM = f("availabilityZones", &ivfmk, &mvfmk, nil, kL, &epqVM)
+var s0Obi = f("startTimes", &iD5Qs, &mD5Qs, nil, kL, &e0Obi)
+var sJk0p = f("endTimes", &iD5Qs, &mD5Qs, nil, kL, &eJk0p)
+var szPsf = f("lastUpdatedTimes", &iD5Qs, &mD5Qs, nil, kL, &ezPsf)
+var sdehx = f("entityArns", &iIUJB, &mIUJB, nil, kL, &edehx)
+var spDk2 = f("entityValues", &iQp81, &mQp81, nil, kL, &epDk2)
+var sx23Z = f("eventTypeCategories", &i13nu, &m13nu, nil, kL, &ex23Z)
+var sRo9S = f("tags", &iY6R2, &mY6R2, nil, kM, &eRo9S)
+var siXfg = f("eventStatusCodes", &iF1rc, &mF1rc, nil, kL, &eiXfg)
+var sxTqr = f("personas", &iRCkJ, &mRCkJ, nil, kL, &exTqr)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, nil, kT, &eBhAA)
+var sNT3L = s(&iNT3L, &mNT3L, nil, kM, &eNT3L)
+var snSln = f("key", &injns, nil, nil, ks, &enSln)
+var sZmaQ = f("value", &ih4GQ, nil, nil, ks, &eZmaQ)
+var s9XpN = s(&i9XpN, &m9XpN, nil, ke, &e9XpN)
+var snX6f = f("OPERATIONS", &pUnit, nil, nil, kT, &enX6f)
+var stZIa = f("SECURITY", &pUnit, nil, nil, kT, &etZIa)
+var sDW75 = f("BILLING", &pUnit, nil, nil, kT, &eDW75)
+var sRCkJ = s(&iRCkJ, &mRCkJ, nil, kL, &eRCkJ)
+var s7p2U = f("member", &i9XpN, &m9XpN, nil, ke, &e7p2U)
+var s2pqM = s(&i2pqM, &m2pqM, nil, ke, &e2pqM)
+var sJnq1 = f("PUBLIC", &pUnit, nil, nil, kT, &eJnq1)
+var sNJRA = f("ACCOUNT_SPECIFIC", &pUnit, nil, nil, kT, &eNJRA)
+var sAZzm = f("NONE", &pUnit, nil, nil, kT, &eAZzm)
+var skFxL = s(&ikFxL, &mkFxL, nil, ke, &ekFxL)
+var sFivh = f("OPEN", &pUnit, nil, nil, kT, &eFivh)
+var sYagD = f("CLOSED", &pUnit, nil, nil, kT, &eYagD)
+var sHfEM = f("UPCOMING", &pUnit, nil, nil, kT, &eHfEM)
+var sF1rc = s(&iF1rc, &mF1rc, nil, kL, &eF1rc)
+var sCEpQ = f("member", &ikFxL, &mkFxL, nil, ke, &eCEpQ)
+var sTc7z = s(&iTc7z, &mTc7z, nil, kT, &eTc7z)
+var sVfa0 = f("service", &iTHj5, nil, nil, ks, &eVfa0)
+var sWSUf = f("code", &iMUSI, nil, nil, ks, &eWSUf)
+var s6Ov3 = f("category", &iYDYP, &mYDYP, nil, ke, &e6Ov3)
+var sIPzA = f("actionability", &i3j3Q, &m3j3Q, nil, ke, &eIPzA)
+var skGlp = f("personas", &isixT, &msixT, nil, kL, &ekGlp)
+var sgt0k = s(&igt0k, nil, nil, ks, &egt0k)
+var s3j3Q = s(&i3j3Q, &m3j3Q, nil, ke, &e3j3Q)
+var sgLxD = f("ACTION_REQUIRED", &pUnit, nil, nil, kT, &egLxD)
+var srUbC = f("ACTION_MAY_BE_REQUIRED", &pUnit, nil, nil, kT, &erUbC)
+var scyDn = f("INFORMATIONAL", &pUnit, nil, nil, kT, &ecyDn)
+var sdnVQ = s(&idnVQ, &mdnVQ, nil, kL, &ednVQ)
+var sKw2a = f("member", &i3j3Q, &m3j3Q, nil, ke, &eKw2a)
+var sYDYP = s(&iYDYP, &mYDYP, nil, ke, &eYDYP)
+var sYn03 = f("ISSUE", &pUnit, nil, nil, kT, &eYn03)
+var sEqbC = f("ACCOUNT_NOTIFICATION", &pUnit, nil, nil, kT, &eEqbC)
+var s9GuG = f("SCHEDULED_CHANGE", &pUnit, nil, nil, kT, &e9GuG)
+var so3BU = f("INVESTIGATION", &pUnit, nil, nil, kT, &eo3BU)
+var s86Ch = s(&i86Ch, &m86Ch, nil, kL, &e86Ch)
+var sK5fz = f("member", &iYDYP, &mYDYP, nil, ke, &eK5fz)
+var s13nu = s(&i13nu, &m13nu, nil, kL, &e13nu)
+var s2IJo = f("member", &iYDYP, &mYDYP, nil, ke, &e2IJo)
+var sMUSI = s(&iMUSI, nil, nil, ks, &eMUSI)
+var sGAts = s(&iGAts, &mGAts, nil, kL, &eGAts)
+var sRCJu = f("member", &iMUSI, nil, nil, ks, &eRCJu)
+var sxpeI = s(&ixpeI, &mxpeI, nil, kT, &expeI)
+var sPDKJ = f("eventTypeCodes", &iGAts, &mGAts, nil, kL, &ePDKJ)
+var spds0 = f("services", &iYSpu, &mYSpu, nil, kL, &epds0)
+var syY5Z = f("eventTypeCategories", &i86Ch, &m86Ch, nil, kL, &eyY5Z)
+var sIFzr = f("actionabilities", &idnVQ, &mdnVQ, nil, kL, &eIFzr)
+var sy5D6 = f("personas", &isixT, &msixT, nil, kL, &ey5D6)
+var sRZSi = s(&iRZSi, &mRZSi, nil, kL, &eRZSi)
+var svZoK = f("member", &iTc7z, &mTc7z, nil, kT, &evZoK)
+var sfZc0 = s(&ifZc0, &mfZc0, nil, kL, &efZc0)
+var sxLrW = f("member", &igt0k, nil, nil, ks, &exLrW)
+var slObV = s(&ilObV, &mlObV, nil, ke, &elObV)
+var svyZG = f("OPERATIONS", &pUnit, nil, nil, kT, &evyZG)
+var s8kJO = f("SECURITY", &pUnit, nil, nil, kT, &e8kJO)
+var sHAeq = f("BILLING", &pUnit, nil, nil, kT, &eHAeq)
+var ssixT = s(&isixT, &msixT, nil, kL, &esixT)
+var sXtSU = f("member", &ilObV, &mlObV, nil, ke, &eXtSU)
+var sIL7E = s(&iIL7E, nil, nil, ks, &eIL7E)
+var sr7yc = s(&ir7yc, &mr7yc, nil, kL, &er7yc)
+var sP4vc = f("member", &i3cUl, nil, nil, ks, &eP4vc)
+var sQWMU = s(&iQWMU, &mQWMU, &t1, kT, &eQWMU)
+var stnHf = f("message", &i3cUl, nil, nil, ks, &etnHf)
+var sH4lH = s(&iH4lH, &mH4lH, nil, kT, &eH4lH)
+var s7KLg = f("lifecycleEventType", &i3cUl, nil, nil, ks, &e7KLg)
+var sbiQf = f("date", &iZrIO, nil, nil, kt, &ebiQf)
+var sEayG = f("regions", &izNAp, &mzNAp, nil, kL, &eEayG)
+var s9sR3 = f("impactRisks", &ir7yc, &mr7yc, nil, kL, &e9sR3)
+var sG1Rs = f("description", &i3cUl, nil, nil, ks, &eG1Rs)
+var saqPI = s(&iaqPI, &maqPI, nil, kL, &eaqPI)
+var sSIVF = f("member", &iH4lH, &mH4lH, nil, kT, &eSIVF)
+var sVZxG = s(&iVZxG, nil, nil, ki, &eVZxG)
+var ssfMb = s(&isfMb, nil, nil, ks, &esfMb)
+var seo3v = s(&ieo3v, nil, nil, ki, &eeo3v)
+var siZEd = s(&iiZEd, nil, nil, ki, &eiZEd)
+var snjns = s(&injns, nil, nil, ks, &enjns)
+var sh4GQ = s(&ih4GQ, nil, nil, ks, &eh4GQ)
+var s0qW6 = s(&i0qW6, nil, nil, ks, &e0qW6)
+var shTRp = s(&ihTRp, &mhTRp, nil, kL, &ehTRp)
+var sY2vJ = f("member", &i7D8I, nil, nil, ks, &eY2vJ)
+var sIV9h = s(&iIV9h, &mIV9h, nil, kT, &eIV9h)
+var sLKAc = f("awsAccountId", &i7D8I, nil, nil, ks, &eLKAc)
+var sQ8fk = f("eventArn", &iqK6S, nil, nil, ks, &eQ8fk)
+var s8a1l = f("errorName", &i3cUl, nil, nil, ks, &e8a1l)
+var s71cg = f("errorMessage", &i3cUl, nil, nil, ks, &e71cg)
+var sPimK = s(&iPimK, &mPimK, nil, kL, &ePimK)
+var sJ3r2 = f("member", &iLJKT, &mLJKT, nil, kT, &eJ3r2)
+var s1z6B = s(&i1z6B, &m1z6B, nil, kT, &e1z6B)
+var sBDFs = f("eventArn", &iqK6S, nil, nil, ks, &eBDFs)
+var sg6E1 = f("count", &ixQbc, nil, nil, ki, &eg6E1)
+var sl51l = f("statuses", &iVNVv, &mVNVv, nil, kM, &el51l)
+var s2Jtz = f("accounts", &iYjAK, &mYjAK, nil, kL, &e2Jtz)
+var s8Lo7 = s(&i8Lo7, &m8Lo7, nil, kT, &e8Lo7)
+var sXEl6 = f("tags", &iz7sl, &mz7sl, nil, kM, &eXEl6)
+var skLhS = s(&ikLhS, &mkLhS, nil, kL, &ekLhS)
+var soGgt = f("member", &i1z6B, &m1z6B, nil, kT, &eoGgt)
+var sz7sl = s(&iz7sl, &mz7sl, nil, kM, &ez7sl)
+var suiIw = f("key", &ivYvn, nil, nil, ks, &euiIw)
+var s3ER2 = f("value", &i644y, &m644y, nil, kL, &e3ER2)
+var s644y = s(&i644y, &m644y, nil, kL, &e644y)
+var snzfb = f("member", &iNa3I, nil, nil, ks, &enzfb)
+var soXGa = s(&ioXGa, &moXGa, nil, kL, &eoXGa)
+var sZOaA = f("member", &iooPw, &mooPw, nil, kT, &eZOaA)
+var sOsbS = s(&iOsbS, &mOsbS, nil, kT, &eOsbS)
+var sfXMs = f("arn", &iqK6S, nil, nil, ks, &efXMs)
+var sItZt = f("service", &iTHj5, nil, nil, ks, &eItZt)
+var sbXCn = f("eventTypeCode", &iMUSI, nil, nil, ks, &ebXCn)
+var snC3I = f("eventTypeCategory", &iYDYP, &mYDYP, nil, ke, &enC3I)
+var sGQwS = f("eventScopeCode", &i2pqM, &m2pqM, nil, ke, &eGQwS)
+var sgpX4 = f("region", &iWQlm, nil, nil, ks, &egpX4)
+var srUtr = f("startTime", &iZrIO, nil, nil, kt, &erUtr)
+var s1DqN = f("endTime", &iZrIO, nil, nil, kt, &e1DqN)
+var smfOu = f("lastUpdatedTime", &iZrIO, nil, nil, kt, &emfOu)
+var sr5nw = f("statusCode", &ikFxL, &mkFxL, nil, ke, &er5nw)
+var s4L5r = f("actionability", &iCh4X, &mCh4X, nil, ke, &e4L5r)
+var s1Zgi = f("personas", &iRCkJ, &mRCkJ, nil, kL, &e1Zgi)
+var sZV7S = s(&iZV7S, &mZV7S, nil, kL, &eZV7S)
+var sIAkG = f("member", &iqK6S, nil, nil, ks, &eIAkG)
+var sEzJF = s(&iEzJF, &mEzJF, nil, kL, &eEzJF)
+var sAPfp = f("member", &iooPw, &mooPw, nil, kT, &eAPfp)
+var sTRee = s(&iTRee, &mTRee, nil, kT, &eTRee)
+var sLWNX = f("awsAccountId", &i7D8I, nil, nil, ks, &eLWNX)
+var sygm8 = f("event", &io44t, &mo44t, nil, kT, &eygm8)
+var sD7II = f("eventDescription", &iZD3R, &mZD3R, nil, kT, &eD7II)
+var sEM1g = f("eventMetadata", &iNT3L, &mNT3L, nil, kM, &eEM1g)
+var stqNx = s(&itqNx, &mtqNx, nil, kT, &etqNx)
+var sKwU7 = f("awsAccountId", &i7D8I, nil, nil, ks, &eKwU7)
+var sRPcJ = f("eventArn", &iqK6S, nil, nil, ks, &eRPcJ)
+var s3SF2 = f("errorName", &i3cUl, nil, nil, ks, &e3SF2)
+var s9qix = f("errorMessage", &i3cUl, nil, nil, ks, &e9qix)
+var stkBY = s(&itkBY, &mtkBY, nil, kT, &etkBY)
+var seAu2 = f("actionabilities", &iEmJL, &mEmJL, nil, kL, &eeAu2)
+var spSRm = f("eventTypeCodes", &ifZc0, &mfZc0, nil, kL, &epSRm)
+var sUvrT = f("awsAccountIds", &irnb2, &mrnb2, nil, kL, &eUvrT)
+var s2UMc = f("services", &iYSpu, &mYSpu, nil, kL, &e2UMc)
+var shoiM = f("regions", &izNAp, &mzNAp, nil, kL, &ehoiM)
+var so2rU = f("startTime", &iN6Y0, &mN6Y0, nil, kT, &eo2rU)
+var sCrBX = f("endTime", &iN6Y0, &mN6Y0, nil, kT, &eCrBX)
+var s5vhT = f("lastUpdatedTime", &iN6Y0, &mN6Y0, nil, kT, &e5vhT)
+var sRzOH = f("entityArns", &iIUJB, &mIUJB, nil, kL, &eRzOH)
+var sIYYg = f("entityValues", &iQp81, &mQp81, nil, kL, &eIYYg)
+var syC1Z = f("eventTypeCategories", &i13nu, &m13nu, nil, kL, &eyC1Z)
+var s4RXL = f("eventStatusCodes", &iF1rc, &mF1rc, nil, kL, &e4RXL)
+var sxjsg = f("personas", &iRCkJ, &mRCkJ, nil, kL, &exjsg)
+var sgLBU = f("tags", &iG3rs, &mG3rs, nil, kM, &egLBU)
+var supgs = s(&iupgs, &mupgs, nil, kL, &eupgs)
+var saRh9 = f("member", &iOsbS, &mOsbS, nil, kT, &eaRh9)
+var sG3rs = s(&iG3rs, &mG3rs, nil, kM, &eG3rs)
+var sIVGX = f("key", &ivYvn, nil, nil, ks, &eIVGX)
+var sCUx1 = f("value", &iH6k9, &mH6k9, nil, kL, &eCUx1)
+var sH6k9 = s(&iH6k9, &mH6k9, nil, kL, &eH6k9)
+var sWvqP = f("member", &iNa3I, nil, nil, ks, &eWvqP)
+var sahny = s(&iahny, &mahny, nil, kT, &eahny)
+var sBwUP = f("key", &ij4TH, nil, nil, ks, &eBwUP)
+var sHFnv = f("value", &iqYzj, nil, nil, ks, &eHFnv)
+var sZY9H = f("type", &ikcXb, &mkcXb, nil, ke, &eZY9H)
+var styoh = s(&ityoh, &mtyoh, nil, kT, &etyoh)
+var sNMC5 = f("key", &ih1S7, nil, nil, ks, &eNMC5)
+var suYEG = f("enabledForEventBridge", &iQ92R, nil, nil, kz, &euYEG)
+var sHp71 = f("status", &ijDuD, &mjDuD, nil, ke, &eHp71)
+var sh1S7 = s(&ih1S7, nil, nil, ks, &eh1S7)
+var sTpRM = s(&iTpRM, &mTpRM, nil, kL, &eTpRM)
+var s4oyF = f("member", &ityoh, &mtyoh, nil, kT, &e4oyF)
+var s0UvA = s(&i0UvA, &m0UvA, nil, kL, &e0UvA)
+var sWJ27 = f("member", &iahny, &mahny, nil, kT, &eWJ27)
+var skcXb = s(&ikcXb, &mkcXb, nil, ke, &ekcXb)
+var saIb5 = f("ORGANIZATION_RESOURCE_TAG", &pUnit, nil, nil, kT, &eaIb5)
+var sekCz = f("ORGANIZATION_ACCOUNT_TAG", &pUnit, nil, nil, kT, &eekCz)
+var sTVEU = s(&iTVEU, &mTVEU, nil, kL, &eTVEU)
+var s0Eod = f("member", &ikcXb, &mkcXb, nil, ke, &e0Eod)
+var sWQlm = s(&iWQlm, nil, nil, ks, &eWQlm)
+var szNAp = s(&izNAp, &mzNAp, nil, kL, &ezNAp)
+var syV2R = f("member", &iWQlm, nil, nil, ks, &eyV2R)
+var sCTDO = s(&iCTDO, &mCTDO, nil, kT, &eCTDO)
+var sfVzO = f("key", &iwvEY, nil, nil, ks, &efVzO)
+var sHLyB = f("enabledForEventBridge", &iQ92R, nil, nil, kz, &eHLyB)
+var skrI2 = f("status", &ijDuD, &mjDuD, nil, ke, &ekrI2)
+var swvEY = s(&iwvEY, nil, nil, ks, &ewvEY)
+var s48pr = s(&i48pr, &m48pr, nil, kL, &e48pr)
+var sMfZI = f("member", &iCTDO, &mCTDO, nil, kT, &eMfZI)
+var suWRQ = s(&iuWRQ, &muWRQ, nil, kM, &euWRQ)
+var sJgKW = f("key", &iwvEY, nil, nil, ks, &eJgKW)
+var sn316 = f("value", &irQWS, nil, nil, ks, &en316)
+var srQWS = s(&irQWS, nil, nil, ks, &erQWS)
+var sTHj5 = s(&iTHj5, nil, nil, ks, &eTHj5)
+var sPxFO = s(&iPxFO, &mPxFO, nil, kT, &ePxFO)
+var sVdNm = f("service", &iTHj5, nil, nil, ks, &eVdNm)
+var sTY3W = f("version", &i3cUl, nil, nil, ks, &eTY3W)
+var sr74A = f("title", &i3cUl, nil, nil, ks, &er74A)
+var simgM = f("recommendedVersion", &i3cUl, nil, nil, ks, &eimgM)
+var sfXWs = f("lifecycleEvents", &iaqPI, &maqPI, nil, kL, &efXWs)
+var sK9LH = s(&iK9LH, &mK9LH, nil, kT, &eK9LH)
+var sZG3p = f("service", &iTHj5, nil, nil, ks, &eZG3p)
+var sk6JK = s(&ik6JK, &mk6JK, nil, kL, &ek6JK)
+var s903C = f("member", &iPxFO, &mPxFO, nil, kT, &e903C)
+var sYSpu = s(&iYSpu, &mYSpu, nil, kL, &eYSpu)
+var sKPsF = f("member", &iTHj5, nil, nil, ks, &eKPsF)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var svYvn = s(&ivYvn, nil, nil, ks, &evYvn)
+var sNa3I = s(&iNa3I, nil, nil, ks, &eNa3I)
+var sj4TH = s(&ij4TH, nil, nil, ks, &ej4TH)
+var sFJfq = s(&iFJfq, &mFJfq, nil, kT, &eFJfq)
+var sV38e = f("key", &ih1S7, nil, nil, ks, &eV38e)
+var sUnqB = f("enabledForEventBridge", &iQ92R, nil, nil, kz, &eUnqB)
+var sjDuD = s(&ijDuD, &mjDuD, nil, ke, &ejDuD)
+var sLyuX = f("PENDING", &pUnit, nil, nil, kT, &eLyuX)
+var sjuZx = f("ACTIVE", &pUnit, nil, nil, kT, &ejuZx)
+var sZkYU = s(&iZkYU, &mZkYU, nil, ke, &eZkYU)
+var sZz1I = f("ENABLED", &pUnit, nil, nil, kT, &eZz1I)
+var sOsEJ = f("DISABLED", &pUnit, nil, nil, kT, &eOsEJ)
+var sKQVX = s(&iKQVX, &mKQVX, nil, ke, &eKQVX)
+var s1w05 = f("ENABLED", &pUnit, nil, nil, kT, &e1w05)
+var sV2d4 = f("DISABLED", &pUnit, nil, nil, kT, &eV2d4)
+var sqYzj = s(&iqYzj, nil, nil, ks, &eqYzj)
+var sZrIO = s(&iZrIO, nil, nil, kt, &eZrIO)
+var sqX2L = s(&iqX2L, &mqX2L, &t1, kT, &eqX2L)
+var svJgb = f("message", &i3cUl, nil, nil, ks, &evJgb)
+var sZP6Y = s(&iZP6Y, &mZP6Y, nil, kT, &eZP6Y)
+var sPa2S = f("tagKeys", &iVDol, &mVDol, nil, kL, &ePa2S)
+var sOnCg = s(&iOnCg, &mOnCg, nil, kT, &eOnCg)
+var sydad = f("configuredTagKeys", &ieLne, &meLne, nil, kL, &eydad)
+var svyry = s(&ivyry, &mvyry, nil, kT, &evyry)
+var sMesr = f("tagKeys", &iDm9B, &mDm9B, nil, kL, &eMesr)
+var saANw = s(&iaANw, &maANw, nil, kT, &eaANw)
+var sxyjO = f("configuredTagKeys", &i6Kq7, &m6Kq7, nil, kL, &exyjO)
+var sF7Q0 = s(&iF7Q0, &mF7Q0, nil, kT, &eF7Q0)
+var ss5v1 = f("eventArn", &iqK6S, nil, nil, ks, &es5v1)
+var s5xns = f("nextToken", &i0qW6, nil, nil, ks, &e5xns)
+var sGi9a = f("maxResults", &ieo3v, nil, nil, ki, &eGi9a)
+var szm63 = f("filter", &iblHp, &mblHp, nil, kT, &ezm63)
+var s9pWP = s(&i9pWP, &m9pWP, nil, kT, &e9pWP)
+var srM4V = f("affectedAccounts", &iUbm6, &mUbm6, nil, kL, &erM4V)
+var sHzQT = f("affectedAccountEntities", &iFgvY, &mFgvY, nil, kL, &eHzQT)
+var sAHy6 = f("eventScopeCode", &i2pqM, &m2pqM, nil, ke, &eAHy6)
+var scwT7 = f("nextToken", &i0qW6, nil, nil, ks, &ecwT7)
+var sQ8Rg = s(&iQ8Rg, &mQ8Rg, nil, kT, &eQ8Rg)
+var sjig8 = f("organizationEntityFilters", &ioXGa, &moXGa, nil, kL, &ejig8)
+var sjLpL = f("locale", &isfMb, nil, nil, ks, &ejLpL)
+var sYa24 = f("nextToken", &i0qW6, nil, nil, ks, &eYa24)
+var sMMkW = f("maxResults", &iiZEd, nil, nil, ki, &eMMkW)
+var stLFo = f("organizationEntityAccountFilters", &iPimK, &mPimK, nil, kL, &etLFo)
+var sSDD5 = s(&iSDD5, &mSDD5, nil, kT, &eSDD5)
+var sj55W = f("entities", &iaSC6, &maSC6, nil, kL, &ej55W)
+var sAEoz = f("failedSet", &i00OM, &m00OM, nil, kL, &eAEoz)
+var sJmB9 = f("nextToken", &i0qW6, nil, nil, ks, &eJmB9)
+var sELUR = s(&iELUR, &mELUR, nil, kT, &eELUR)
+var s4Pw7 = f("filter", &ifR9N, &mfR9N, nil, kT, &e4Pw7)
+var sRd78 = f("locale", &isfMb, nil, nil, ks, &eRd78)
+var shKrh = f("nextToken", &i0qW6, nil, nil, ks, &ehKrh)
+var sz9zz = f("maxResults", &iiZEd, nil, nil, ki, &ez9zz)
+var sagxK = s(&iagxK, &magxK, nil, kT, &eagxK)
+var s7cVp = f("entities", &iaSC6, &maSC6, nil, kL, &e7cVp)
+var sIrjQ = f("nextToken", &i0qW6, nil, nil, ks, &eIrjQ)
+var sVXnu = s(&iVXnu, &mVXnu, nil, kT, &eVXnu)
+var svXlN = f("eventArns", &iZV7S, &mZV7S, nil, kL, &evXlN)
+var sH7h3 = f("awsAccountIds", &ihTRp, &mhTRp, nil, kL, &eH7h3)
+var sly6u = f("filter", &i8Lo7, &m8Lo7, nil, kT, &ely6u)
+var shf7K = s(&ihf7K, &mhf7K, nil, kT, &ehf7K)
+var sRxzs = f("organizationEntityAggregates", &ikLhS, &mkLhS, nil, kL, &eRxzs)
+var sQSit = s(&iQSit, &mQSit, nil, kT, &eQSit)
+var sYG1b = f("eventArns", &iQJxE, &mQJxE, nil, kL, &eYG1b)
+var si1CU = f("filter", &iJCOc, &mJCOc, nil, kT, &ei1CU)
+var sUvD5 = s(&iUvD5, &mUvD5, nil, kT, &eUvD5)
+var scGLI = f("entityAggregates", &iV2cv, &mV2cv, nil, kL, &ecGLI)
+var swNCB = s(&iwNCB, &mwNCB, nil, kT, &ewNCB)
+var sSvig = f("filter", &ivYJd, &mvYJd, nil, kT, &eSvig)
+var shOra = f("aggregateField", &iQvUR, &mQvUR, nil, ke, &ehOra)
+var sX0I6 = f("maxResults", &ieo3v, nil, nil, ki, &eX0I6)
+var sG1pk = f("nextToken", &i0qW6, nil, nil, ks, &eG1pk)
+var sqXZW = s(&iqXZW, &mqXZW, nil, kT, &eqXZW)
+var s8KKG = f("eventAggregates", &i7VIY, &m7VIY, nil, kL, &e8KKG)
+var sqwZx = f("nextToken", &i0qW6, nil, nil, ks, &eqwZx)
+var seVO2 = s(&ieVO2, &meVO2, nil, kT, &eeVO2)
+var sKdL0 = f("organizationEventDetailFilters", &iEzJF, &mEzJF, nil, kL, &eKdL0)
+var sCEeA = f("locale", &isfMb, nil, nil, ks, &eCEeA)
+var sx3VP = s(&ix3VP, &mx3VP, nil, kT, &ex3VP)
+var sqEXz = f("successfulSet", &iwQji, &mwQji, nil, kL, &eqEXz)
+var spbXX = f("failedSet", &ieoAW, &meoAW, nil, kL, &epbXX)
+var sxGmW = s(&ixGmW, &mxGmW, nil, kT, &exGmW)
+var sB3VA = f("eventArns", &ijCp6, &mjCp6, nil, kL, &eB3VA)
+var sAYvQ = f("locale", &isfMb, nil, nil, ks, &eAYvQ)
+var syoF4 = s(&iyoF4, &myoF4, nil, kT, &eyoF4)
+var sPk48 = f("successfulSet", &iZaxF, &mZaxF, nil, kL, &ePk48)
+var s3t7Z = f("failedSet", &ikr52, &mkr52, nil, kL, &e3t7Z)
+var s5HBZ = s(&i5HBZ, &m5HBZ, nil, kT, &e5HBZ)
+var sReEp = f("filter", &itkBY, &mtkBY, nil, kT, &eReEp)
+var s6lcR = f("nextToken", &i0qW6, nil, nil, ks, &e6lcR)
+var sk98z = f("maxResults", &iiZEd, nil, nil, ki, &ek98z)
+var spi9E = f("locale", &isfMb, nil, nil, ks, &epi9E)
+var seVNo = s(&ieVNo, &meVNo, nil, kT, &eeVNo)
+var s47eF = f("events", &iupgs, &mupgs, nil, kL, &e47eF)
+var sUTNX = f("nextToken", &i0qW6, nil, nil, ks, &eUTNX)
+var seVeg = s(&ieVeg, &meVeg, nil, kT, &eeVeg)
+var sdZSv = f("filter", &ivYJd, &mvYJd, nil, kT, &edZSv)
+var scIHU = f("nextToken", &i0qW6, nil, nil, ks, &ecIHU)
+var sKSdf = f("maxResults", &iiZEd, nil, nil, ki, &eKSdf)
+var sTI99 = f("locale", &isfMb, nil, nil, ks, &eTI99)
+var sEFFy = s(&iEFFy, &mEFFy, nil, kT, &eEFFy)
+var s5aPN = f("events", &irinv, &mrinv, nil, kL, &e5aPN)
+var sVwt5 = f("nextToken", &i0qW6, nil, nil, ks, &eVwt5)
+var snVoi = s(&inVoi, &mnVoi, nil, kT, &enVoi)
+var saMYn = f("filter", &ixpeI, &mxpeI, nil, kT, &eaMYn)
+var sEFo1 = f("locale", &isfMb, nil, nil, ks, &eEFo1)
+var ssVbq = f("nextToken", &i0qW6, nil, nil, ks, &esVbq)
+var saMWI = f("maxResults", &ieo3v, nil, nil, ki, &eaMWI)
+var snWkd = s(&inWkd, &mnWkd, nil, kT, &enWkd)
+var sifP6 = f("eventTypes", &iRZSi, &mRZSi, nil, kL, &eifP6)
+var shMjI = f("nextToken", &i0qW6, nil, nil, ks, &ehMjI)
+var sjcgI = s(&ijcgI, &mjcgI, nil, kT, &ejcgI)
+var sperV = f("healthServiceAccessStatusForOrganization", &iIL7E, nil, nil, ks, &eperV)
+var symDx = s(&iymDx, &mymDx, nil, kT, &eymDx)
+var sIKWy = f("filter", &iK9LH, &mK9LH, nil, kT, &eIKWy)
+var sCe7r = f("nextToken", &i0qW6, nil, nil, ks, &eCe7r)
+var sME86 = f("maxResults", &iVZxG, nil, nil, ki, &eME86)
+var sOCsM = s(&iOCsM, &mOCsM, nil, kT, &eOCsM)
+var sna7R = f("serviceLifecycles", &ik6JK, &mk6JK, nil, kL, &ena7R)
+var slUGJ = f("nextToken", &i0qW6, nil, nil, ks, &elUGJ)
+var systa = s(&iysta, &mysta, nil, kT, &eysta)
+var siC0s = f("keys", &iTpRM, &mTpRM, nil, kL, &eiC0s)
+var s3Qw5 = s(&i3Qw5, &m3Qw5, nil, kT, &e3Qw5)
+var sDUty = f("keys", &i48pr, &m48pr, nil, kL, &eDUty)
+var sN4dN = s(&iN4dN, &mN4dN, nil, kT, &eN4dN)
+var sjoLi = f("filter", &iWO6O, &mWO6O, nil, kT, &ejoLi)
+var s0MIH = f("nextToken", &i0qW6, nil, nil, ks, &e0MIH)
+var sD2gV = f("maxResults", &iiZEd, nil, nil, ki, &eD2gV)
+var sOQqc = s(&iOQqc, &mOQqc, nil, kT, &eOQqc)
+var s3a6E = f("tags", &i0UvA, &m0UvA, nil, kL, &e3a6E)
+var shD3F = f("nextToken", &i0qW6, nil, nil, ks, &ehD3F)
+var sV2qK = s(&iV2qK, &mV2qK, nil, kT, &eV2qK)
+var sDMWR = f("nextToken", &i0qW6, nil, nil, ks, &eDMWR)
+var swdD4 = f("maxResults", &iiZEd, nil, nil, ki, &ewdD4)
+var sc6tb = s(&ic6tb, &mc6tb, nil, kT, &ec6tb)
+var sMKBs = f("status", &iKQVX, &mKQVX, nil, ke, &eMKBs)
+var seFN9 = s(&ieFN9, &meFN9, nil, kT, &eeFN9)
+var sH3zo = f("status", &iZkYU, &mZkYU, nil, ke, &eH3zo)
+var sF2bW = s(&iF2bW, &mF2bW, nil, kT, &eF2bW)
+var sL9KZ = f("tags", &iHywR, &mHywR, nil, kL, &eL9KZ)
+var sY877 = f("nextToken", &i0qW6, nil, nil, ks, &eY877)
+
+var ConfigureTags = &sjDHY
+
+var ConfigureTagsForOrganization = &sHoHr
+
+var DescribeAffectedAccountsForOrganization = &spYlN
+
+var DescribeAffectedEntities = &s1H37
+
+var DescribeAffectedEntitiesForOrganization = &sY8VH
+
+var DescribeEntityAggregates = &ssgbQ
+
+var DescribeEntityAggregatesForOrganization = &s9Vn4
+
+var DescribeEventAggregates = &sV2P2
+
+var DescribeEventDetails = &sWycj
+
+var DescribeEventDetailsForOrganization = &sMpmJ
+
+var DescribeEvents = &sWtj3
+
+var DescribeEventsForOrganization = &snIZR
+
+var DescribeEventTypes = &sgSFV
+
+var DescribeHealthServiceStatusForOrganization = &sC0u2
+
+var DescribeServiceLifecycle = &sMwtE
+
+var DescribeTagKeys = &sYyuq
+
+var DescribeTagKeysForOrganization = &sbk1f
+
+var DescribeTags = &sQSk7
+
+var DescribeTagsForOrganization = &s98Hc
+
+var DescribeTagsOnboardingStatus = &sROgA
+
+var DescribeTagsOnboardingStatusForOrganization = &sQqfY
+
+var DisableHealthServiceAccessForOrganization = &sPEwZ
+
+var DisableTags = &smnPX
+
+var DisableTagsForOrganization = &saSFD
+
+var EnableHealthServiceAccessForOrganization = &sLLN2
+
+var EnableTags = &s8wfB
+
+var EnableTagsForOrganization = &sp4aX
+
+var _AWSHealth_20160804 = &sg25s
+
+var AccountEntity = &sePWW
+var AccountEntity_accountId = &s2jt5
+var AccountEntity_accountTags = &sShNm
+
+var AccountEntityAggregate = &sam7c
+var AccountEntityAggregate_accountId = &su4sp
+var AccountEntityAggregate_count = &s8C4Q
+var AccountEntityAggregate_statuses = &sFmxM
+
+var _AccountEntityAggregatesList = &sYjAK
+var _AccountEntityAggregatesList_member = &sOv3B
+
+var _accountId = &s7D8I
+
+var AccountTag = &s9J8v
+var AccountTag_key = &sVGrm
+var AccountTag_value = &s5sAJ
+var AccountTag_type = &sKdCe
+
+var _AccountTagKey = &sPwPL
+
+var _AccountTagList = &sHywR
+var _AccountTagList_member = &shqCL
+
+var _AccountTagSet = &sEvLb
+var _AccountTagSet_key = &s4ez9
+var _AccountTagSet_value = &s8kxb
+
+var AccountTagType = &s4myP
+var AccountTagType_ACCOUNT_RESOURCE_TAG = &sA1M7
+
+var _AccountTagValue = &sNyam
+
+var _AffectedAccountEntityList = &sFgvY
+var _AffectedAccountEntityList_member = &svkPr
+
+var AffectedAccountFilter = &sblHp
+var AffectedAccountFilter_eventArn = &so6Xf
+var AffectedAccountFilter_tags = &sFFoJ
+
+var _AffectedAccountsForOrganizationTagFilter = &sTcAt
+var _AffectedAccountsForOrganizationTagFilter_key = &sGZQY
+var _AffectedAccountsForOrganizationTagFilter_value = &sNcxb
+
+var _AffectedAccountsForOrganizationTagValueList = &svVKj
+var _AffectedAccountsForOrganizationTagValueList_member = &s1Kz6
+
+var _affectedAccountsList = &sUbm6
+var _affectedAccountsList_member = &sG1So
+
+var _AffectedEntitiesForOrganizationTagFilter = &sZpsh
+var _AffectedEntitiesForOrganizationTagFilter_key = &s5TER
+var _AffectedEntitiesForOrganizationTagFilter_value = &s2Ywt
+
+var _AffectedEntitiesForOrganizationTagValueList = &sobUq
+var _AffectedEntitiesForOrganizationTagValueList_member = &s7YTf
+
+var AffectedEntity = &s3Rml
+var AffectedEntity_entityArn = &smiuV
+var AffectedEntity_eventArn = &s5dTc
+var AffectedEntity_entityValue = &sm7KK
+var AffectedEntity_entityUrl = &sxfcG
+var AffectedEntity_awsAccountId = &schFi
+var AffectedEntity_lastUpdatedTime = &sPaDT
+var AffectedEntity_statusCode = &sZmIN
+var AffectedEntity_resourceTags = &s4YtL
+var AffectedEntity_accountTags = &sywbv
+var AffectedEntity_entityMetadata = &si5fa
+
+var _aggregateValue = &sMTQ9
+
+var _availabilityZone = &sDHqS
+
+var _availabilityZones = &svfmk
+var _availabilityZones_member = &smuub
+
+var _awsAccountIdsList = &srnb2
+var _awsAccountIdsList_member = &sXsM5
+
+var _Boolean = &sQ92R
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var _ConfigureTagsForOrganizationResponseTagKeyList = &seLne
+var _ConfigureTagsForOrganizationResponseTagKeyList_member = &stWxT
+
+var _ConfigureTagsForOrganizationTagKeyList = &sVDol
+var _ConfigureTagsForOrganizationTagKeyList_member = &sg6o0
+
+var _ConfigureTagsRequestTagKeyList = &sDm9B
+var _ConfigureTagsRequestTagKeyList_member = &s6gwZ
+
+var _ConfigureTagsResourceTagKeyList = &s6Kq7
+var _ConfigureTagsResourceTagKeyList_member = &sfeRr
+
+var ConfigureTagsTagKey = &sY2NQ
+var ConfigureTagsTagKey_key = &sm9J2
+var ConfigureTagsTagKey_enabledForEventBridge = &s3enu
+
+var _count = &sxQbc
+
+var DateTimeRange = &sN6Y0
+var DateTimeRange_from = &sk7Bi
+var DateTimeRange_to = &s6mG7
+
+var _dateTimeRangeList = &sD5Qs
+var _dateTimeRangeList_member = &szsst
+
+var _DescribeAffectedEntitiesForOrganizationFailedSet = &s00OM
+var _DescribeAffectedEntitiesForOrganizationFailedSet_member = &shSNN
+
+var _DescribeAffectedEntitiesTagFilter = &sBGey
+var _DescribeAffectedEntitiesTagFilter_key = &sEUvB
+var _DescribeAffectedEntitiesTagFilter_value = &sxGMg
+
+var _DescribeAffectedEntitiesTagValueList = &sYuq5
+var _DescribeAffectedEntitiesTagValueList_member = &s576B
+
+var _DescribeEntityAggregatesTagFilter = &sEplb
+var _DescribeEntityAggregatesTagFilter_key = &sajut
+var _DescribeEntityAggregatesTagFilter_value = &sPekR
+
+var _DescribeEntityAggregatesTagValueList = &s2j3q
+var _DescribeEntityAggregatesTagValueList_member = &s4Wit
+
+var _DescribeEventDetailsFailedSet = &skr52
+var _DescribeEventDetailsFailedSet_member = &swZf8
+
+var _DescribeEventDetailsForOrganizationFailedSet = &seoAW
+var _DescribeEventDetailsForOrganizationFailedSet_member = &sM8tS
+
+var _DescribeEventDetailsForOrganizationSuccessfulSet = &swQji
+var _DescribeEventDetailsForOrganizationSuccessfulSet_member = &sAqhd
+
+var _DescribeEventDetailsSuccessfulSet = &sZaxF
+var _DescribeEventDetailsSuccessfulSet_member = &sglwq
+
+var _DescribeEventsTagFilter = &sY6R2
+var _DescribeEventsTagFilter_key = &sSJcB
+var _DescribeEventsTagFilter_value = &scdQV
+
+var _DescribeEventsTagValueList = &sh073
+var _DescribeEventsTagValueList_member = &s6Qt5
+
+var DescribeTagsForOrganizationFilter = &sWO6O
+var DescribeTagsForOrganizationFilter_tagTypes = &s9CVY
+
+var EntityAccountFilter = &sLJKT
+var EntityAccountFilter_eventArn = &syj5u
+var EntityAccountFilter_awsAccountId = &sFk9W
+var EntityAccountFilter_statusCodes = &sT3qi
+var EntityAccountFilter_tags = &sTeZv
+
+var EntityAggregate = &sNJfP
+var EntityAggregate_eventArn = &s52RU
+var EntityAggregate_count = &s3AIX
+var EntityAggregate_statuses = &siQCo
+
+var EntityAggregateFilter = &sJCOc
+var EntityAggregateFilter_tags = &sy5vf
+
+var _EntityAggregateList = &sV2cv
+var _EntityAggregateList_member = &soSZ4
+
+var _entityArn = &sWN6Y
+
+var _entityArnList = &sIUJB
+var _entityArnList_member = &sQtcR
+
+var EntityFilter = &sfR9N
+var EntityFilter_eventArns = &sfeUS
+var EntityFilter_entityArns = &sWoal
+var EntityFilter_entityValues = &sN8AQ
+var EntityFilter_lastUpdatedTimes = &sJE5W
+var EntityFilter_tags = &sHfmj
+var EntityFilter_statusCodes = &sK5iz
+
+var _EntityList = &saSC6
+var _EntityList_member = &sSsdZ
+
+var _entityMetadata = &sDqv4
+var _entityMetadata_key = &seHfa
+var _entityMetadata_value = &s1RmW
+
+var _entityMetadataKey = &s0LLV
+
+var _entityMetadataValue = &sNPrX
+
+var entityStatusCode = &sjOCB
+var entityStatusCode_IMPAIRED = &s5Tgb
+var entityStatusCode_UNIMPAIRED = &sWZP1
+var entityStatusCode_UNKNOWN = &smIGj
+var entityStatusCode_PENDING = &sYoYE
+var entityStatusCode_RESOLVED = &sYYI9
+
+var _entityStatusCodeList = &sJUDX
+var _entityStatusCodeList_member = &sDrUK
+
+var _entityStatuses = &sVNVv
+var _entityStatuses_key = &sJnK2
+var _entityStatuses_value = &sGtgO
+
+var _entityUrl = &sne9y
+
+var _entityValue = &sao3u
+
+var _entityValueList = &sQp81
+var _entityValueList_member = &sE77C
+
+var Event = &so44t
+var Event_arn = &sczcs
+var Event_service = &s0bih
+var Event_eventTypeCode = &sLeGw
+var Event_eventTypeCategory = &s6PsA
+var Event_region = &sNAn4
+var Event_availabilityZone = &sBlmZ
+var Event_startTime = &sV4fq
+var Event_endTime = &s5SU1
+var Event_lastUpdatedTime = &sGKoT
+var Event_statusCode = &sZvpa
+var Event_eventScopeCode = &sr6f2
+var Event_actionability = &s1HeO
+var Event_personas = &s51oP
+
+var EventAccountFilter = &sooPw
+var EventAccountFilter_eventArn = &sjQm9
+var EventAccountFilter_awsAccountId = &syzIK
+
+var EventActionability = &sCh4X
+var EventActionability_ACTION_REQUIRED = &sTzJd
+var EventActionability_ACTION_MAY_BE_REQUIRED = &sbDzC
+var EventActionability_INFORMATIONAL = &s1FL2
+
+var _EventActionabilityList = &sEmJL
+var _EventActionabilityList_member = &svhPu
+
+var EventAggregate = &sZf7L
+var EventAggregate_aggregateValue = &sDiLH
+var EventAggregate_count = &sHjow
+
+var eventAggregateField = &sQvUR
+var eventAggregateField_EventTypeCategory = &sFguz
+
+var _EventAggregateList = &s7VIY
+var _EventAggregateList_member = &s2n6J
+
+var _eventArn = &sqK6S
+
+var _eventArnList = &sjCp6
+var _eventArnList_member = &sLDXK
+
+var _EventArnsList = &sQJxE
+var _EventArnsList_member = &sDOhi
+
+var EventDescription = &sZD3R
+var EventDescription_latestDescription = &swj6x
+
+var _EventDescription2 = &s1hG5
+
+var EventDetails = &sfPtJ
+var EventDetails_event = &sttIz
+var EventDetails_eventDescription = &sdcrG
+var EventDetails_eventMetadata = &sWqty
+
+var EventDetailsErrorItem = &su8tH
+var EventDetailsErrorItem_eventArn = &sLjMF
+var EventDetailsErrorItem_errorName = &seCAM
+var EventDetailsErrorItem_errorMessage = &sInNn
+
+var EventFilter = &svYJd
+var EventFilter_actionabilities = &sOlrD
+var EventFilter_eventArns = &scqfn
+var EventFilter_eventTypeCodes = &sykOk
+var EventFilter_services = &sKBHQ
+var EventFilter_regions = &sHI8r
+var EventFilter_availabilityZones = &spqVM
+var EventFilter_startTimes = &s0Obi
+var EventFilter_endTimes = &sJk0p
+var EventFilter_lastUpdatedTimes = &szPsf
+var EventFilter_entityArns = &sdehx
+var EventFilter_entityValues = &spDk2
+var EventFilter_eventTypeCategories = &sx23Z
+var EventFilter_tags = &sRo9S
+var EventFilter_eventStatusCodes = &siXfg
+var EventFilter_personas = &sxTqr
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var _eventMetadata = &sNT3L
+var _eventMetadata_key = &snSln
+var _eventMetadata_value = &sZmaQ
+
+var EventPersona = &s9XpN
+var EventPersona_OPERATIONS = &snX6f
+var EventPersona_SECURITY = &stZIa
+var EventPersona_BILLING = &sDW75
+
+var _EventPersonaList = &sRCkJ
+var _EventPersonaList_member = &s7p2U
+
+var eventScopeCode = &s2pqM
+var eventScopeCode_PUBLIC = &sJnq1
+var eventScopeCode_ACCOUNT_SPECIFIC = &sNJRA
+var eventScopeCode_NONE = &sAZzm
+
+var eventStatusCode = &skFxL
+var eventStatusCode_OPEN = &sFivh
+var eventStatusCode_CLOSED = &sYagD
+var eventStatusCode_UPCOMING = &sHfEM
+
+var _eventStatusCodeList = &sF1rc
+var _eventStatusCodeList_member = &sCEpQ
+
+var EventType = &sTc7z
+var EventType_service = &sVfa0
+var EventType_code = &sWSUf
+var EventType_category = &s6Ov3
+var EventType_actionability = &sIPzA
+var EventType_personas = &skGlp
+
+var _EventType2 = &sgt0k
+
+var EventTypeActionability = &s3j3Q
+var EventTypeActionability_ACTION_REQUIRED = &sgLxD
+var EventTypeActionability_ACTION_MAY_BE_REQUIRED = &srUbC
+var EventTypeActionability_INFORMATIONAL = &scyDn
+
+var _EventTypeActionabilityList = &sdnVQ
+var _EventTypeActionabilityList_member = &sKw2a
+
+var eventTypeCategory = &sYDYP
+var eventTypeCategory_ISSUE = &sYn03
+var eventTypeCategory_ACCOUNT_NOTIFICATION = &sEqbC
+var eventTypeCategory_SCHEDULED_CHANGE = &s9GuG
+var eventTypeCategory_INVESTIGATION = &so3BU
+
+var _EventTypeCategoryList = &s86Ch
+var _EventTypeCategoryList_member = &sK5fz
+
+var _eventTypeCategoryList2 = &s13nu
+var _eventTypeCategoryList2_member = &s2IJo
+
+var _eventTypeCode = &sMUSI
+
+var _EventTypeCodeList = &sGAts
+var _EventTypeCodeList_member = &sRCJu
+
+var EventTypeFilter = &sxpeI
+var EventTypeFilter_eventTypeCodes = &sPDKJ
+var EventTypeFilter_services = &spds0
+var EventTypeFilter_eventTypeCategories = &syY5Z
+var EventTypeFilter_actionabilities = &sIFzr
+var EventTypeFilter_personas = &sy5D6
+
+var _EventTypeList = &sRZSi
+var _EventTypeList_member = &svZoK
+
+var _eventTypeList2 = &sfZc0
+var _eventTypeList2_member = &sxLrW
+
+var EventTypePersona = &slObV
+var EventTypePersona_OPERATIONS = &svyZG
+var EventTypePersona_SECURITY = &s8kJO
+var EventTypePersona_BILLING = &sHAeq
+
+var _EventTypePersonaList = &ssixT
+var _EventTypePersonaList_member = &sXtSU
+
+var _healthServiceAccessStatusForOrganization = &sIL7E
+
+var _ImpactRiskList = &sr7yc
+var _ImpactRiskList_member = &sP4vc
+
+var InvalidPaginationToken = &sQWMU
+var InvalidPaginationToken_message = &stnHf
+
+var LifecycleEvent = &sH4lH
+var LifecycleEvent_lifecycleEventType = &s7KLg
+var LifecycleEvent_date = &sbiQf
+var LifecycleEvent_regions = &sEayG
+var LifecycleEvent_impactRisks = &s9sR3
+var LifecycleEvent_description = &sG1Rs
+
+var _LifecycleEventList = &saqPI
+var _LifecycleEventList_member = &sSIVF
+
+var _LifecycleMaxResults = &sVZxG
+
+var _locale = &ssfMb
+
+var _maxResults = &seo3v
+
+var _maxResultsLowerRange = &siZEd
+
+var _metadataKey = &snjns
+
+var _metadataValue = &sh4GQ
+
+var _nextToken = &s0qW6
+
+var _OrganizationAccountIdsList = &shTRp
+var _OrganizationAccountIdsList_member = &sY2vJ
+
+var OrganizationAffectedEntitiesErrorItem = &sIV9h
+var OrganizationAffectedEntitiesErrorItem_awsAccountId = &sLKAc
+var OrganizationAffectedEntitiesErrorItem_eventArn = &sQ8fk
+var OrganizationAffectedEntitiesErrorItem_errorName = &s8a1l
+var OrganizationAffectedEntitiesErrorItem_errorMessage = &s71cg
+
+var _OrganizationEntityAccountFiltersList = &sPimK
+var _OrganizationEntityAccountFiltersList_member = &sJ3r2
+
+var OrganizationEntityAggregate = &s1z6B
+var OrganizationEntityAggregate_eventArn = &sBDFs
+var OrganizationEntityAggregate_count = &sg6E1
+var OrganizationEntityAggregate_statuses = &sl51l
+var OrganizationEntityAggregate_accounts = &s2Jtz
+
+var OrganizationEntityAggregateFilter = &s8Lo7
+var OrganizationEntityAggregateFilter_tags = &sXEl6
+
+var _OrganizationEntityAggregatesList = &skLhS
+var _OrganizationEntityAggregatesList_member = &soGgt
+
+var _OrganizationEntityAggregateTagFilter = &sz7sl
+var _OrganizationEntityAggregateTagFilter_key = &suiIw
+var _OrganizationEntityAggregateTagFilter_value = &s3ER2
+
+var _OrganizationEntityAggregateTagValueList = &s644y
+var _OrganizationEntityAggregateTagValueList_member = &snzfb
+
+var _OrganizationEntityFiltersList = &soXGa
+var _OrganizationEntityFiltersList_member = &sZOaA
+
+var OrganizationEvent = &sOsbS
+var OrganizationEvent_arn = &sfXMs
+var OrganizationEvent_service = &sItZt
+var OrganizationEvent_eventTypeCode = &sbXCn
+var OrganizationEvent_eventTypeCategory = &snC3I
+var OrganizationEvent_eventScopeCode = &sGQwS
+var OrganizationEvent_region = &sgpX4
+var OrganizationEvent_startTime = &srUtr
+var OrganizationEvent_endTime = &s1DqN
+var OrganizationEvent_lastUpdatedTime = &smfOu
+var OrganizationEvent_statusCode = &sr5nw
+var OrganizationEvent_actionability = &s4L5r
+var OrganizationEvent_personas = &s1Zgi
+
+var _OrganizationEventArnsList = &sZV7S
+var _OrganizationEventArnsList_member = &sIAkG
+
+var _OrganizationEventDetailFiltersList = &sEzJF
+var _OrganizationEventDetailFiltersList_member = &sAPfp
+
+var OrganizationEventDetails = &sTRee
+var OrganizationEventDetails_awsAccountId = &sLWNX
+var OrganizationEventDetails_event = &sygm8
+var OrganizationEventDetails_eventDescription = &sD7II
+var OrganizationEventDetails_eventMetadata = &sEM1g
+
+var OrganizationEventDetailsErrorItem = &stqNx
+var OrganizationEventDetailsErrorItem_awsAccountId = &sKwU7
+var OrganizationEventDetailsErrorItem_eventArn = &sRPcJ
+var OrganizationEventDetailsErrorItem_errorName = &s3SF2
+var OrganizationEventDetailsErrorItem_errorMessage = &s9qix
+
+var OrganizationEventFilter = &stkBY
+var OrganizationEventFilter_actionabilities = &seAu2
+var OrganizationEventFilter_eventTypeCodes = &spSRm
+var OrganizationEventFilter_awsAccountIds = &sUvrT
+var OrganizationEventFilter_services = &s2UMc
+var OrganizationEventFilter_regions = &shoiM
+var OrganizationEventFilter_startTime = &so2rU
+var OrganizationEventFilter_endTime = &sCrBX
+var OrganizationEventFilter_lastUpdatedTime = &s5vhT
+var OrganizationEventFilter_entityArns = &sRzOH
+var OrganizationEventFilter_entityValues = &sIYYg
+var OrganizationEventFilter_eventTypeCategories = &syC1Z
+var OrganizationEventFilter_eventStatusCodes = &s4RXL
+var OrganizationEventFilter_personas = &sxjsg
+var OrganizationEventFilter_tags = &sgLBU
+
+var _OrganizationEventList = &supgs
+var _OrganizationEventList_member = &saRh9
+
+var _OrganizationEventTagFilter = &sG3rs
+var _OrganizationEventTagFilter_key = &sIVGX
+var _OrganizationEventTagFilter_value = &sCUx1
+
+var _OrganizationEventTagValueList = &sH6k9
+var _OrganizationEventTagValueList_member = &sWvqP
+
+var OrganizationTag = &sahny
+var OrganizationTag_key = &sBwUP
+var OrganizationTag_value = &sHFnv
+var OrganizationTag_type = &sZY9H
+
+var OrganizationTagKey = &styoh
+var OrganizationTagKey_key = &sNMC5
+var OrganizationTagKey_enabledForEventBridge = &suYEG
+var OrganizationTagKey_status = &sHp71
+
+var _OrganizationTagKey2 = &sh1S7
+
+var _OrganizationTagKeyList = &sTpRM
+var _OrganizationTagKeyList_member = &s4oyF
+
+var _OrganizationTagList = &s0UvA
+var _OrganizationTagList_member = &sWJ27
+
+var OrganizationTagType = &skcXb
+var OrganizationTagType_ORGANIZATION_RESOURCE_TAG = &saIb5
+var OrganizationTagType_ORGANIZATION_ACCOUNT_TAG = &sekCz
+
+var _OrganizationTagTypeFilter = &sTVEU
+var _OrganizationTagTypeFilter_member = &s0Eod
+
+var _region = &sWQlm
+
+var _regionList = &szNAp
+var _regionList_member = &syV2R
+
+var ResourceTagKey = &sCTDO
+var ResourceTagKey_key = &sfVzO
+var ResourceTagKey_enabledForEventBridge = &sHLyB
+var ResourceTagKey_status = &skrI2
+
+var _ResourceTagKey2 = &swvEY
+
+var _ResourceTagKeyList = &s48pr
+var _ResourceTagKeyList_member = &sMfZI
+
+var _ResourceTagSet = &suWRQ
+var _ResourceTagSet_key = &sJgKW
+var _ResourceTagSet_value = &sn316
+
+var _ResourceTagValue = &srQWS
+
+var _service = &sTHj5
+
+var ServiceLifecycle = &sPxFO
+var ServiceLifecycle_service = &sVdNm
+var ServiceLifecycle_version = &sTY3W
+var ServiceLifecycle_title = &sr74A
+var ServiceLifecycle_recommendedVersion = &simgM
+var ServiceLifecycle_lifecycleEvents = &sfXWs
+
+var ServiceLifecycleFilter = &sK9LH
+var ServiceLifecycleFilter_service = &sZG3p
+
+var _ServiceLifecycleList = &sk6JK
+var _ServiceLifecycleList_member = &s903C
+
+var _serviceList = &sYSpu
+var _serviceList_member = &sKPsF
+
+var _string = &s3cUl
+
+var _TagFilterKey = &svYvn
+
+var _TagFilterValue = &sNa3I
+
+var _tagKey = &sj4TH
+
+var TagKeyForOrganization = &sFJfq
+var TagKeyForOrganization_key = &sV38e
+var TagKeyForOrganization_enabledForEventBridge = &sUnqB
+
+var TagKeyStatus = &sjDuD
+var TagKeyStatus_PENDING = &sLyuX
+var TagKeyStatus_ACTIVE = &sjuZx
+
+var TagsOnboardingStatus = &sZkYU
+var TagsOnboardingStatus_ENABLED = &sZz1I
+var TagsOnboardingStatus_DISABLED = &sOsEJ
+
+var TagsOnboardingStatusForOrganization = &sKQVX
+var TagsOnboardingStatusForOrganization_ENABLED = &s1w05
+var TagsOnboardingStatusForOrganization_DISABLED = &sV2d4
+
+var _tagValue = &sqYzj
+
+var _timestamp = &sZrIO
+
+var UnsupportedLocale = &sqX2L
+var UnsupportedLocale_message = &svJgb
+
+var ConfigureTagsForOrganizationRequest = &sZP6Y
+var ConfigureTagsForOrganizationRequest_tagKeys = &sPa2S
+
+var ConfigureTagsForOrganizationResponse = &sOnCg
+var ConfigureTagsForOrganizationResponse_configuredTagKeys = &sydad
+
+var ConfigureTagsRequest = &svyry
+var ConfigureTagsRequest_tagKeys = &sMesr
+
+var ConfigureTagsResponse = &saANw
+var ConfigureTagsResponse_configuredTagKeys = &sxyjO
+
+var DescribeAffectedAccountsForOrganizationRequest = &sF7Q0
+var DescribeAffectedAccountsForOrganizationRequest_eventArn = &ss5v1
+var DescribeAffectedAccountsForOrganizationRequest_nextToken = &s5xns
+var DescribeAffectedAccountsForOrganizationRequest_maxResults = &sGi9a
+var DescribeAffectedAccountsForOrganizationRequest_filter = &szm63
+
+var DescribeAffectedAccountsForOrganizationResponse = &s9pWP
+var DescribeAffectedAccountsForOrganizationResponse_affectedAccounts = &srM4V
+var DescribeAffectedAccountsForOrganizationResponse_affectedAccountEntities = &sHzQT
+var DescribeAffectedAccountsForOrganizationResponse_eventScopeCode = &sAHy6
+var DescribeAffectedAccountsForOrganizationResponse_nextToken = &scwT7
+
+var DescribeAffectedEntitiesForOrganizationRequest = &sQ8Rg
+var DescribeAffectedEntitiesForOrganizationRequest_organizationEntityFilters = &sjig8
+var DescribeAffectedEntitiesForOrganizationRequest_locale = &sjLpL
+var DescribeAffectedEntitiesForOrganizationRequest_nextToken = &sYa24
+var DescribeAffectedEntitiesForOrganizationRequest_maxResults = &sMMkW
+var DescribeAffectedEntitiesForOrganizationRequest_organizationEntityAccountFilters = &stLFo
+
+var DescribeAffectedEntitiesForOrganizationResponse = &sSDD5
+var DescribeAffectedEntitiesForOrganizationResponse_entities = &sj55W
+var DescribeAffectedEntitiesForOrganizationResponse_failedSet = &sAEoz
+var DescribeAffectedEntitiesForOrganizationResponse_nextToken = &sJmB9
+
+var DescribeAffectedEntitiesRequest = &sELUR
+var DescribeAffectedEntitiesRequest_filter = &s4Pw7
+var DescribeAffectedEntitiesRequest_locale = &sRd78
+var DescribeAffectedEntitiesRequest_nextToken = &shKrh
+var DescribeAffectedEntitiesRequest_maxResults = &sz9zz
+
+var DescribeAffectedEntitiesResponse = &sagxK
+var DescribeAffectedEntitiesResponse_entities = &s7cVp
+var DescribeAffectedEntitiesResponse_nextToken = &sIrjQ
+
+var DescribeEntityAggregatesForOrganizationRequest = &sVXnu
+var DescribeEntityAggregatesForOrganizationRequest_eventArns = &svXlN
+var DescribeEntityAggregatesForOrganizationRequest_awsAccountIds = &sH7h3
+var DescribeEntityAggregatesForOrganizationRequest_filter = &sly6u
+
+var DescribeEntityAggregatesForOrganizationResponse = &shf7K
+var DescribeEntityAggregatesForOrganizationResponse_organizationEntityAggregates = &sRxzs
+
+var DescribeEntityAggregatesRequest = &sQSit
+var DescribeEntityAggregatesRequest_eventArns = &sYG1b
+var DescribeEntityAggregatesRequest_filter = &si1CU
+
+var DescribeEntityAggregatesResponse = &sUvD5
+var DescribeEntityAggregatesResponse_entityAggregates = &scGLI
+
+var DescribeEventAggregatesRequest = &swNCB
+var DescribeEventAggregatesRequest_filter = &sSvig
+var DescribeEventAggregatesRequest_aggregateField = &shOra
+var DescribeEventAggregatesRequest_maxResults = &sX0I6
+var DescribeEventAggregatesRequest_nextToken = &sG1pk
+
+var DescribeEventAggregatesResponse = &sqXZW
+var DescribeEventAggregatesResponse_eventAggregates = &s8KKG
+var DescribeEventAggregatesResponse_nextToken = &sqwZx
+
+var DescribeEventDetailsForOrganizationRequest = &seVO2
+var DescribeEventDetailsForOrganizationRequest_organizationEventDetailFilters = &sKdL0
+var DescribeEventDetailsForOrganizationRequest_locale = &sCEeA
+
+var DescribeEventDetailsForOrganizationResponse = &sx3VP
+var DescribeEventDetailsForOrganizationResponse_successfulSet = &sqEXz
+var DescribeEventDetailsForOrganizationResponse_failedSet = &spbXX
+
+var DescribeEventDetailsRequest = &sxGmW
+var DescribeEventDetailsRequest_eventArns = &sB3VA
+var DescribeEventDetailsRequest_locale = &sAYvQ
+
+var DescribeEventDetailsResponse = &syoF4
+var DescribeEventDetailsResponse_successfulSet = &sPk48
+var DescribeEventDetailsResponse_failedSet = &s3t7Z
+
+var DescribeEventsForOrganizationRequest = &s5HBZ
+var DescribeEventsForOrganizationRequest_filter = &sReEp
+var DescribeEventsForOrganizationRequest_nextToken = &s6lcR
+var DescribeEventsForOrganizationRequest_maxResults = &sk98z
+var DescribeEventsForOrganizationRequest_locale = &spi9E
+
+var DescribeEventsForOrganizationResponse = &seVNo
+var DescribeEventsForOrganizationResponse_events = &s47eF
+var DescribeEventsForOrganizationResponse_nextToken = &sUTNX
+
+var DescribeEventsRequest = &seVeg
+var DescribeEventsRequest_filter = &sdZSv
+var DescribeEventsRequest_nextToken = &scIHU
+var DescribeEventsRequest_maxResults = &sKSdf
+var DescribeEventsRequest_locale = &sTI99
+
+var DescribeEventsResponse = &sEFFy
+var DescribeEventsResponse_events = &s5aPN
+var DescribeEventsResponse_nextToken = &sVwt5
+
+var DescribeEventTypesRequest = &snVoi
+var DescribeEventTypesRequest_filter = &saMYn
+var DescribeEventTypesRequest_locale = &sEFo1
+var DescribeEventTypesRequest_nextToken = &ssVbq
+var DescribeEventTypesRequest_maxResults = &saMWI
+
+var DescribeEventTypesResponse = &snWkd
+var DescribeEventTypesResponse_eventTypes = &sifP6
+var DescribeEventTypesResponse_nextToken = &shMjI
+
+var DescribeHealthServiceStatusForOrganizationResponse = &sjcgI
+var DescribeHealthServiceStatusForOrganizationResponse_healthServiceAccessStatusForOrganization = &sperV
+
+var DescribeServiceLifecycleRequest = &symDx
+var DescribeServiceLifecycleRequest_filter = &sIKWy
+var DescribeServiceLifecycleRequest_nextToken = &sCe7r
+var DescribeServiceLifecycleRequest_maxResults = &sME86
+
+var DescribeServiceLifecycleResponse = &sOCsM
+var DescribeServiceLifecycleResponse_serviceLifecycles = &sna7R
+var DescribeServiceLifecycleResponse_nextToken = &slUGJ
+
+var DescribeTagKeysForOrganizationResponse = &systa
+var DescribeTagKeysForOrganizationResponse_keys = &siC0s
+
+var DescribeTagKeysResponse = &s3Qw5
+var DescribeTagKeysResponse_keys = &sDUty
+
+var DescribeTagsForOrganizationRequest = &sN4dN
+var DescribeTagsForOrganizationRequest_filter = &sjoLi
+var DescribeTagsForOrganizationRequest_nextToken = &s0MIH
+var DescribeTagsForOrganizationRequest_maxResults = &sD2gV
+
+var DescribeTagsForOrganizationResponse = &sOQqc
+var DescribeTagsForOrganizationResponse_tags = &s3a6E
+var DescribeTagsForOrganizationResponse_nextToken = &shD3F
+
+var DescribeTagsRequest = &sV2qK
+var DescribeTagsRequest_nextToken = &sDMWR
+var DescribeTagsRequest_maxResults = &swdD4
+
+var DescribeTagsOnboardingStatusForOrganizationResponse = &sc6tb
+var DescribeTagsOnboardingStatusForOrganizationResponse_status = &sMKBs
+
+var DescribeTagsOnboardingStatusResponse = &seFN9
+var DescribeTagsOnboardingStatusResponse_status = &sH3zo
+
+var DescribeTagsResponse = &sF2bW
+var DescribeTagsResponse_tags = &sL9KZ
+var DescribeTagsResponse_nextToken = &sY877
+
+var AWSHealth_20160804 = &smithy.ServiceSchema{Schema: &sg25s, Version: "2016-08-04"}

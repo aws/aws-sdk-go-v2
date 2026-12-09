@@ -7,532 +7,499 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateDataSubscription                                  smithy.SchemaExtensions
-	eDeleteDataSubscription                                  smithy.SchemaExtensions
-	eGetBuyerDashboard                                       smithy.SchemaExtensions
-	eGetDataSubscription                                     smithy.SchemaExtensions
-	eListDataSubscriptions                                   smithy.SchemaExtensions
-	eListTagsForResource                                     smithy.SchemaExtensions
-	eTagResource                                             smithy.SchemaExtensions
-	eUntagResource                                           smithy.SchemaExtensions
-	e_AWSMarketplaceReporting                                smithy.SchemaExtensions
-	eAccessDeniedException                                   smithy.SchemaExtensions
-	eAccessDeniedException_message                           smithy.SchemaExtensions
-	eBadRequestException                                     smithy.SchemaExtensions
-	eBadRequestException_message                             smithy.SchemaExtensions
-	e_ClientToken                                            smithy.SchemaExtensions
-	eConflictException                                       smithy.SchemaExtensions
-	eConflictException_message                               smithy.SchemaExtensions
-	e_DashboardIdentifier                                    smithy.SchemaExtensions
-	e_DataSubscriptionIdentifier                             smithy.SchemaExtensions
-	eDataSubscriptionSummary                                 smithy.SchemaExtensions
-	eDataSubscriptionSummary_dataSubscriptionIdentifier      smithy.SchemaExtensions
-	eDataSubscriptionSummary_datasetIdentifier               smithy.SchemaExtensions
-	e_DataSubscriptionSummaryList                            smithy.SchemaExtensions
-	e_DataSubscriptionSummaryList_member                     smithy.SchemaExtensions
-	eDeliveryMethod                                          smithy.SchemaExtensions
-	eDeliveryMethod_S3                                       smithy.SchemaExtensions
-	eDeliveryStatus                                          smithy.SchemaExtensions
-	eDeliveryStatus_INITIATED                                smithy.SchemaExtensions
-	eDeliveryStatus_PENDING                                  smithy.SchemaExtensions
-	eDeliveryStatus_CREATED                                  smithy.SchemaExtensions
-	eDeliveryStatus_CREATE_FAILED                            smithy.SchemaExtensions
-	eDeliveryStatus_DELETED                                  smithy.SchemaExtensions
-	eDeliveryStatus_DELETE_FAILED                            smithy.SchemaExtensions
-	e_DeliveryStatusMessage                                  smithy.SchemaExtensions
-	e_EmbeddingDomain                                        smithy.SchemaExtensions
-	e_EmbeddingDomains                                       smithy.SchemaExtensions
-	e_EmbeddingDomains_member                                smithy.SchemaExtensions
-	eIdempotentParameterMismatchException                    smithy.SchemaExtensions
-	eIdempotentParameterMismatchException_message            smithy.SchemaExtensions
-	eInternalServerException                                 smithy.SchemaExtensions
-	eInternalServerException_message                         smithy.SchemaExtensions
-	eKmsKeyAccessException                                   smithy.SchemaExtensions
-	eKmsKeyAccessException_message                           smithy.SchemaExtensions
-	e_KmsKeyArn                                              smithy.SchemaExtensions
-	e_NextToken                                              smithy.SchemaExtensions
-	eResourceNotFoundException                               smithy.SchemaExtensions
-	eResourceNotFoundException_message                       smithy.SchemaExtensions
-	eS3AccessException                                       smithy.SchemaExtensions
-	eS3AccessException_message                               smithy.SchemaExtensions
-	e_S3BucketArn                                            smithy.SchemaExtensions
-	e_SellerDatasetIdentifier                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                   smithy.SchemaExtensions
-	e_TagKey                                                 smithy.SchemaExtensions
-	e_TagKeyList                                             smithy.SchemaExtensions
-	e_TagKeyList_member                                      smithy.SchemaExtensions
-	e_TagMap                                                 smithy.SchemaExtensions
-	e_TagMap_key                                             smithy.SchemaExtensions
-	e_TagMap_value                                           smithy.SchemaExtensions
-	e_TagValue                                               smithy.SchemaExtensions
-	eThrottlingException                                     smithy.SchemaExtensions
-	eThrottlingException_message                             smithy.SchemaExtensions
-	eUnauthorizedException                                   smithy.SchemaExtensions
-	eUnauthorizedException_message                           smithy.SchemaExtensions
-	eCreateDataSubscriptionInput                             smithy.SchemaExtensions
-	eCreateDataSubscriptionInput_datasetIdentifier           smithy.SchemaExtensions
-	eCreateDataSubscriptionInput_deliveryMethod              smithy.SchemaExtensions
-	eCreateDataSubscriptionInput_s3Arn                       smithy.SchemaExtensions
-	eCreateDataSubscriptionInput_kmsKeyArn                   smithy.SchemaExtensions
-	eCreateDataSubscriptionInput_clientToken                 smithy.SchemaExtensions
-	eCreateDataSubscriptionInput_tags                        smithy.SchemaExtensions
-	eCreateDataSubscriptionOutput                            smithy.SchemaExtensions
-	eCreateDataSubscriptionOutput_dataSubscriptionIdentifier smithy.SchemaExtensions
-	eDeleteDataSubscriptionInput                             smithy.SchemaExtensions
-	eDeleteDataSubscriptionInput_dataSubscriptionIdentifier  smithy.SchemaExtensions
-	eDeleteDataSubscriptionOutput                            smithy.SchemaExtensions
-	eGetBuyerDashboardInput                                  smithy.SchemaExtensions
-	eGetBuyerDashboardInput_dashboardIdentifier              smithy.SchemaExtensions
-	eGetBuyerDashboardInput_embeddingDomains                 smithy.SchemaExtensions
-	eGetBuyerDashboardOutput                                 smithy.SchemaExtensions
-	eGetBuyerDashboardOutput_embedUrl                        smithy.SchemaExtensions
-	eGetBuyerDashboardOutput_dashboardIdentifier             smithy.SchemaExtensions
-	eGetBuyerDashboardOutput_embeddingDomains                smithy.SchemaExtensions
-	eGetDataSubscriptionInput                                smithy.SchemaExtensions
-	eGetDataSubscriptionInput_dataSubscriptionIdentifier     smithy.SchemaExtensions
-	eGetDataSubscriptionOutput                               smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_dataSubscriptionIdentifier    smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_datasetIdentifier             smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_deliveryMethod                smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_s3Arn                         smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_kmsKeyArn                     smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_createTimestamp               smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_deliveryCompleteness          smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_deliveryStatus                smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_deliveryStatusMessage         smithy.SchemaExtensions
-	eGetDataSubscriptionOutput_deleteTimestamp               smithy.SchemaExtensions
-	eListDataSubscriptionsInput                              smithy.SchemaExtensions
-	eListDataSubscriptionsInput_maxResults                   smithy.SchemaExtensions
-	eListDataSubscriptionsInput_nextToken                    smithy.SchemaExtensions
-	eListDataSubscriptionsOutput                             smithy.SchemaExtensions
-	eListDataSubscriptionsOutput_dataSubscriptions           smithy.SchemaExtensions
-	eListDataSubscriptionsOutput_nextToken                   smithy.SchemaExtensions
-	eListTagsForResourceInput                                smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                    smithy.SchemaExtensions
-	eListTagsForResourceOutput                               smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                          smithy.SchemaExtensions
-	eTagResourceInput                                        smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                            smithy.SchemaExtensions
-	eTagResourceInput_tags                                   smithy.SchemaExtensions
-	eTagResourceOutput                                       smithy.SchemaExtensions
-	eUntagResourceInput                                      smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                          smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                              smithy.SchemaExtensions
-	eUntagResourceOutput                                     smithy.SchemaExtensions
+const ns = "com.amazonaws.marketplacereporting"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateDataSubscription               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "CreateDataSubscription"}
-	iDeleteDataSubscription               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DeleteDataSubscription"}
-	iGetBuyerDashboard                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "GetBuyerDashboard"}
-	iGetDataSubscription                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "GetDataSubscription"}
-	iListDataSubscriptions                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ListDataSubscriptions"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ListTagsForResource"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagResource"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "UntagResource"}
-	i_AWSMarketplaceReporting             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "AWSMarketplaceReporting"}
-	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "AccessDeniedException"}
-	iBadRequestException                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "BadRequestException"}
-	i_ClientToken                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ClientToken"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ConflictException"}
-	i_DashboardIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DashboardIdentifier"}
-	i_DataSubscriptionIdentifier          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DataSubscriptionIdentifier"}
-	iDataSubscriptionSummary              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DataSubscriptionSummary"}
-	i_DataSubscriptionSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DataSubscriptionSummaryList"}
-	iDeliveryMethod                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DeliveryMethod"}
-	iDeliveryStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DeliveryStatus"}
-	i_DeliveryStatusMessage               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DeliveryStatusMessage"}
-	i_EmbeddingDomain                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "EmbeddingDomain"}
-	i_EmbeddingDomains                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "EmbeddingDomains"}
-	iIdempotentParameterMismatchException = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "IdempotentParameterMismatchException"}
-	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "InternalServerException"}
-	iKmsKeyAccessException                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "KmsKeyAccessException"}
-	i_KmsKeyArn                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "KmsKeyArn"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "NextToken"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ResourceNotFoundException"}
-	iS3AccessException                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "S3AccessException"}
-	i_S3BucketArn                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "S3BucketArn"}
-	i_SellerDatasetIdentifier             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "SellerDatasetIdentifier"}
-	iServiceQuotaExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ServiceQuotaExceededException"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagKeyList"}
-	i_TagMap                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagMap"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagValue"}
-	iThrottlingException                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ThrottlingException"}
-	iUnauthorizedException                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "UnauthorizedException"}
-	iCreateDataSubscriptionInput          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "CreateDataSubscriptionInput"}
-	iCreateDataSubscriptionOutput         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "CreateDataSubscriptionOutput"}
-	iDeleteDataSubscriptionInput          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DeleteDataSubscriptionInput"}
-	iDeleteDataSubscriptionOutput         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "DeleteDataSubscriptionOutput"}
-	iGetBuyerDashboardInput               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "GetBuyerDashboardInput"}
-	iGetBuyerDashboardOutput              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "GetBuyerDashboardOutput"}
-	iGetDataSubscriptionInput             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "GetDataSubscriptionInput"}
-	iGetDataSubscriptionOutput            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "GetDataSubscriptionOutput"}
-	iListDataSubscriptionsInput           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ListDataSubscriptionsInput"}
-	iListDataSubscriptionsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ListDataSubscriptionsOutput"}
-	iListTagsForResourceInput             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "ListTagsForResourceOutput"}
-	iTagResourceInput                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagResourceInput"}
-	iTagResourceOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "TagResourceOutput"}
-	iUntagResourceInput                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "UntagResourceInput"}
-	iUntagResourceOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacereporting", Name: "UntagResourceOutput"}
-	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eDW0O,
+	edRW0,
+	eUwUA,
+	eR9rW,
+	eR2Sa,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eX1xd,
+	erhKV, eeVOu,
+	efMKj, e1v8B,
+	eMQq9,
+	erXRE, eXdI4,
+	e4sV0,
+	edE6J,
+	eSST4, ezB9X, eQj8Q,
+	eHyhB, eczTG,
+	eZkuf, eGlxp,
+	eFh5V, eLWm4, ePhsI, edNuG, eVCtA, eXbfA, eoJNC,
+	eCN8J,
+	ezT4F,
+	epawm, ebhh5,
+	e8CHn, eXQ8v,
+	ew1MU, eFXmQ,
+	eWjdR, eqtoW,
+	eNyb9,
+	eEW8R,
+	evunP, ezfzD,
+	e0lRz, e3VUD,
+	eNCdc,
+	e8Lcl,
+	e0a0b, eqpX5,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eZNCy, e0Bcp,
+	eVlMk, eaFPi, eByuy, ePZqx, eFjEn, eQCek, eIN5J,
+	e4bgI, ejblx,
+	el3ch, eIXcu,
+	e7cmn,
+	e0B7w, eoBv0, ewlm3,
+	eKB1L, e0N72, evZVI, eN1IP,
+	eGsJw, eEKWv,
+	e9iRz, eh7KG, eMaSN, e7lAZ, eL6Vc, eW9pa, ecw8y, eBmRf, eQxI2, eT9Oa, ecVut,
+	e4Yiu, eqUew, eB5pu,
+	ezstw, ePQVX, eYM7P,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6 smithy.SchemaExtensions
+
+var iDW0O = n("CreateDataSubscription")
+var idRW0 = n("DeleteDataSubscription")
+var iUwUA = n("GetBuyerDashboard")
+var iR9rW = n("GetDataSubscription")
+var iR2Sa = n("ListDataSubscriptions")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iX1xd = n("AWSMarketplaceReporting")
+var irhKV = n("AccessDeniedException")
+var ifMKj = n("BadRequestException")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var i4sV0 = n("DashboardIdentifier")
+var idE6J = n("DataSubscriptionIdentifier")
+var iSST4 = n("DataSubscriptionSummary")
+var iHyhB = n("DataSubscriptionSummaryList")
+var iZkuf = n("DeliveryMethod")
+var iFh5V = n("DeliveryStatus")
+var iCN8J = n("DeliveryStatusMessage")
+var izT4F = n("EmbeddingDomain")
+var ipawm = n("EmbeddingDomains")
+var i8CHn = n("IdempotentParameterMismatchException")
+var iw1MU = n("InternalServerException")
+var iWjdR = n("KmsKeyAccessException")
+var iNyb9 = n("KmsKeyArn")
+var iEW8R = n("NextToken")
+var ivunP = n("ResourceNotFoundException")
+var i0lRz = n("S3AccessException")
+var iNCdc = n("S3BucketArn")
+var i8Lcl = n("SellerDatasetIdentifier")
+var i0a0b = n("ServiceQuotaExceededException")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iZNCy = n("UnauthorizedException")
+var iVlMk = n("CreateDataSubscriptionInput")
+var i4bgI = n("CreateDataSubscriptionOutput")
+var il3ch = n("DeleteDataSubscriptionInput")
+var i7cmn = n("DeleteDataSubscriptionOutput")
+var i0B7w = n("GetBuyerDashboardInput")
+var iKB1L = n("GetBuyerDashboardOutput")
+var iGsJw = n("GetDataSubscriptionInput")
+var i9iRz = n("GetDataSubscriptionOutput")
+var i4Yiu = n("ListDataSubscriptionsInput")
+var izstw = n("ListDataSubscriptionsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createDataSubscription",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteDataSubscription",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getBuyerDashboard",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getDataSubscription",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listDataSubscriptions",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/untagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDataSubscriptionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSubscriptionSummary_dataSubscriptionIdentifier, &sDataSubscriptionSummary_datasetIdentifier}}
-var m_DataSubscriptionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSubscriptionSummaryList_member}}
-var mDeliveryMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryMethod_S3}}
-var mDeliveryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStatus_INITIATED, &sDeliveryStatus_PENDING, &sDeliveryStatus_CREATED, &sDeliveryStatus_CREATE_FAILED, &sDeliveryStatus_DELETED, &sDeliveryStatus_DELETE_FAILED}}
-var m_EmbeddingDomains = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmbeddingDomains_member}}
-var mIdempotentParameterMismatchException = smithy.SchemaMembers{List: []*smithy.Schema{&sIdempotentParameterMismatchException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mKmsKeyAccessException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyAccessException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3AccessException = smithy.SchemaMembers{List: []*smithy.Schema{&sS3AccessException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mCreateDataSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSubscriptionInput_datasetIdentifier, &sCreateDataSubscriptionInput_deliveryMethod, &sCreateDataSubscriptionInput_s3Arn, &sCreateDataSubscriptionInput_kmsKeyArn, &sCreateDataSubscriptionInput_clientToken, &sCreateDataSubscriptionInput_tags}}
-var mCreateDataSubscriptionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSubscriptionOutput_dataSubscriptionIdentifier}}
-var mDeleteDataSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataSubscriptionInput_dataSubscriptionIdentifier}}
-var mGetBuyerDashboardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuyerDashboardInput_dashboardIdentifier, &sGetBuyerDashboardInput_embeddingDomains}}
-var mGetBuyerDashboardOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuyerDashboardOutput_embedUrl, &sGetBuyerDashboardOutput_dashboardIdentifier, &sGetBuyerDashboardOutput_embeddingDomains}}
-var mGetDataSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSubscriptionInput_dataSubscriptionIdentifier}}
-var mGetDataSubscriptionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSubscriptionOutput_dataSubscriptionIdentifier, &sGetDataSubscriptionOutput_datasetIdentifier, &sGetDataSubscriptionOutput_deliveryMethod, &sGetDataSubscriptionOutput_s3Arn, &sGetDataSubscriptionOutput_kmsKeyArn, &sGetDataSubscriptionOutput_createTimestamp, &sGetDataSubscriptionOutput_deliveryCompleteness, &sGetDataSubscriptionOutput_deliveryStatus, &sGetDataSubscriptionOutput_deliveryStatusMessage, &sGetDataSubscriptionOutput_deleteTimestamp}, Hash: &hGetDataSubscriptionOutput}
-var mListDataSubscriptionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSubscriptionsInput_maxResults, &sListDataSubscriptionsInput_nextToken}}
-var mListDataSubscriptionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSubscriptionsOutput_dataSubscriptions, &sListDataSubscriptionsOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
+var mrhKV = l(&seVOu)
+var mfMKj = l(&s1v8B)
+var mrXRE = l(&sXdI4)
+var mSST4 = l(&szB9X, &sQj8Q)
+var mHyhB = l(&sczTG)
+var mZkuf = l(&sGlxp)
+var mFh5V = l(&sLWm4, &sPhsI, &sdNuG, &sVCtA, &sXbfA, &soJNC)
+var mpawm = l(&sbhh5)
+var m8CHn = l(&sXQ8v)
+var mw1MU = l(&sFXmQ)
+var mWjdR = l(&sqtoW)
+var mvunP = l(&szfzD)
+var m0lRz = l(&s3VUD)
+var m0a0b = l(&sqpX5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mZNCy = l(&s0Bcp)
+var mVlMk = l(&saFPi, &sByuy, &sPZqx, &sFjEn, &sQCek, &sIN5J)
+var m4bgI = l(&sjblx)
+var ml3ch = l(&sIXcu)
+var m0B7w = l(&soBv0, &swlm3)
+var mKB1L = l(&s0N72, &svZVI, &sN1IP)
+var mGsJw = l(&sEKWv)
+var m9iRz = lh(&h9iRz, &sh7KG, &sMaSN, &s7lAZ, &sL6Vc, &sW9pa, &scw8y, &sBmRf, &sQxI2, &sT9Oa, &scVut)
+var m4Yiu = l(&sqUew, &sB5pu)
+var mzstw = l(&sPQVX, &sYM7P)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
 
-var hGetDataSubscriptionOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h9iRz = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 0, 10, 0, 0, 0, 7, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 3,
 	0, 5, 1, 4, 9, 0, 0, 0,
 }}
 
-var sCreateDataSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSubscription, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSubscription})
-var sDeleteDataSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSubscription, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataSubscription})
-var sGetBuyerDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuyerDashboard, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetBuyerDashboard})
-var sGetDataSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSubscription, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetDataSubscription})
-var sListDataSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSubscriptions, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListDataSubscriptions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSMarketplaceReporting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMarketplaceReporting, Type: smithy.ShapeTypeService, Ext: &e_AWSMarketplaceReporting})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_DashboardIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DashboardIdentifier})
-var s_DataSubscriptionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DataSubscriptionIdentifier})
-var sDataSubscriptionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSubscriptionSummary, Members: &mDataSubscriptionSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataSubscriptionSummary})
-var sDataSubscriptionSummary_dataSubscriptionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSubscriptionIdentifier", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eDataSubscriptionSummary_dataSubscriptionIdentifier})
-var sDataSubscriptionSummary_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_SellerDatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eDataSubscriptionSummary_datasetIdentifier})
-var s_DataSubscriptionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSubscriptionSummaryList, Members: &m_DataSubscriptionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DataSubscriptionSummaryList})
-var s_DataSubscriptionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSubscriptionSummary, Members: &mDataSubscriptionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataSubscriptionSummaryList_member})
-var sDeliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryMethod, Members: &mDeliveryMethod, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryMethod})
-var sDeliveryMethod_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryMethod_S3})
-var sDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStatus})
-var sDeliveryStatus_INITIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_INITIATED})
-var sDeliveryStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_PENDING})
-var sDeliveryStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_CREATED})
-var sDeliveryStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_CREATE_FAILED})
-var sDeliveryStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_DELETED})
-var sDeliveryStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_DELETE_FAILED})
-var s_DeliveryStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStatusMessage, Type: smithy.ShapeTypeString, Ext: &e_DeliveryStatusMessage})
-var s_EmbeddingDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmbeddingDomain, Type: smithy.ShapeTypeString, Ext: &e_EmbeddingDomain})
-var s_EmbeddingDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmbeddingDomains, Members: &m_EmbeddingDomains, Type: smithy.ShapeTypeList, Ext: &e_EmbeddingDomains})
-var s_EmbeddingDomains_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EmbeddingDomain, Type: smithy.ShapeTypeString, Ext: &e_EmbeddingDomains_member})
-var sIdempotentParameterMismatchException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdempotentParameterMismatchException, Members: &mIdempotentParameterMismatchException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eIdempotentParameterMismatchException})
-var sIdempotentParameterMismatchException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIdempotentParameterMismatchException_message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sKmsKeyAccessException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyAccessException, Members: &mKmsKeyAccessException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyAccessException})
-var sKmsKeyAccessException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKmsKeyAccessException_message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sS3AccessException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3AccessException, Members: &mS3AccessException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eS3AccessException})
-var sS3AccessException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3AccessException_message})
-var s_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &e_S3BucketArn})
-var s_SellerDatasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SellerDatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &e_SellerDatasetIdentifier})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sCreateDataSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSubscriptionInput, Members: &mCreateDataSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSubscriptionInput})
-var sCreateDataSubscriptionInput_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_SellerDatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateDataSubscriptionInput_datasetIdentifier})
-var sCreateDataSubscriptionInput_deliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryMethod", ID: &iDeliveryMethod, Members: &mDeliveryMethod, Type: smithy.ShapeTypeEnum, Ext: &eCreateDataSubscriptionInput_deliveryMethod})
-var sCreateDataSubscriptionInput_s3Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Arn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateDataSubscriptionInput_s3Arn})
-var sCreateDataSubscriptionInput_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateDataSubscriptionInput_kmsKeyArn})
-var sCreateDataSubscriptionInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDataSubscriptionInput_clientToken})
-var sCreateDataSubscriptionInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDataSubscriptionInput_tags})
-var sCreateDataSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSubscriptionOutput, Members: &mCreateDataSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSubscriptionOutput})
-var sCreateDataSubscriptionOutput_dataSubscriptionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSubscriptionIdentifier", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateDataSubscriptionOutput_dataSubscriptionIdentifier})
-var sDeleteDataSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSubscriptionInput, Members: &mDeleteDataSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataSubscriptionInput})
-var sDeleteDataSubscriptionInput_dataSubscriptionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSubscriptionIdentifier", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteDataSubscriptionInput_dataSubscriptionIdentifier})
-var sDeleteDataSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataSubscriptionOutput})
-var sGetBuyerDashboardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuyerDashboardInput, Members: &mGetBuyerDashboardInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBuyerDashboardInput})
-var sGetBuyerDashboardInput_dashboardIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dashboardIdentifier", ID: &i_DashboardIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetBuyerDashboardInput_dashboardIdentifier})
-var sGetBuyerDashboardInput_embeddingDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "embeddingDomains", ID: &i_EmbeddingDomains, Members: &m_EmbeddingDomains, Type: smithy.ShapeTypeList, Ext: &eGetBuyerDashboardInput_embeddingDomains})
-var sGetBuyerDashboardOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuyerDashboardOutput, Members: &mGetBuyerDashboardOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBuyerDashboardOutput})
-var sGetBuyerDashboardOutput_embedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "embedUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBuyerDashboardOutput_embedUrl})
-var sGetBuyerDashboardOutput_dashboardIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dashboardIdentifier", ID: &i_DashboardIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetBuyerDashboardOutput_dashboardIdentifier})
-var sGetBuyerDashboardOutput_embeddingDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "embeddingDomains", ID: &i_EmbeddingDomains, Members: &m_EmbeddingDomains, Type: smithy.ShapeTypeList, Ext: &eGetBuyerDashboardOutput_embeddingDomains})
-var sGetDataSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSubscriptionInput, Members: &mGetDataSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSubscriptionInput})
-var sGetDataSubscriptionInput_dataSubscriptionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSubscriptionIdentifier", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDataSubscriptionInput_dataSubscriptionIdentifier})
-var sGetDataSubscriptionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSubscriptionOutput, Members: &mGetDataSubscriptionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSubscriptionOutput})
-var sGetDataSubscriptionOutput_dataSubscriptionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSubscriptionIdentifier", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDataSubscriptionOutput_dataSubscriptionIdentifier})
-var sGetDataSubscriptionOutput_datasetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetIdentifier", ID: &i_SellerDatasetIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDataSubscriptionOutput_datasetIdentifier})
-var sGetDataSubscriptionOutput_deliveryMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryMethod", ID: &iDeliveryMethod, Members: &mDeliveryMethod, Type: smithy.ShapeTypeEnum, Ext: &eGetDataSubscriptionOutput_deliveryMethod})
-var sGetDataSubscriptionOutput_s3Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Arn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eGetDataSubscriptionOutput_s3Arn})
-var sGetDataSubscriptionOutput_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetDataSubscriptionOutput_kmsKeyArn})
-var sGetDataSubscriptionOutput_createTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSubscriptionOutput_createTimestamp})
-var sGetDataSubscriptionOutput_deliveryCompleteness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryCompleteness", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSubscriptionOutput_deliveryCompleteness})
-var sGetDataSubscriptionOutput_deliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryStatus", ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDataSubscriptionOutput_deliveryStatus})
-var sGetDataSubscriptionOutput_deliveryStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryStatusMessage", ID: &i_DeliveryStatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetDataSubscriptionOutput_deliveryStatusMessage})
-var sGetDataSubscriptionOutput_deleteTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSubscriptionOutput_deleteTimestamp})
-var sListDataSubscriptionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSubscriptionsInput, Members: &mListDataSubscriptionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDataSubscriptionsInput})
-var sListDataSubscriptionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListDataSubscriptionsInput_maxResults})
-var sListDataSubscriptionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSubscriptionsInput_nextToken})
-var sListDataSubscriptionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSubscriptionsOutput, Members: &mListDataSubscriptionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDataSubscriptionsOutput})
-var sListDataSubscriptionsOutput_dataSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSubscriptions", ID: &i_DataSubscriptionSummaryList, Members: &m_DataSubscriptionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDataSubscriptionsOutput_dataSubscriptions})
-var sListDataSubscriptionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSubscriptionsOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_DataSubscriptionIdentifier, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
+var sDW0O = s(&iDW0O, nil, &t1, kO, &eDW0O)
+var sdRW0 = s(&idRW0, nil, &t2, kO, &edRW0)
+var sUwUA = s(&iUwUA, nil, &t3, kO, &eUwUA)
+var sR9rW = s(&iR9rW, nil, &t4, kO, &eR9rW)
+var sR2Sa = s(&iR2Sa, nil, &t5, kO, &eR2Sa)
+var sM9Sf = s(&iM9Sf, nil, &t6, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t7, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t8, kO, &edZFM)
+var sX1xd = s(&iX1xd, nil, nil, kV, &eX1xd)
+var srhKV = s(&irhKV, &mrhKV, &t9, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sfMKj = s(&ifMKj, &mfMKj, &t10, kT, &efMKj)
+var s1v8B = f("message", &pString, nil, nil, ks, &e1v8B)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t11, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var s4sV0 = s(&i4sV0, nil, nil, ks, &e4sV0)
+var sdE6J = s(&idE6J, nil, nil, ks, &edE6J)
+var sSST4 = s(&iSST4, &mSST4, nil, kT, &eSST4)
+var szB9X = f("dataSubscriptionIdentifier", &idE6J, nil, nil, ks, &ezB9X)
+var sQj8Q = f("datasetIdentifier", &i8Lcl, nil, nil, ks, &eQj8Q)
+var sHyhB = s(&iHyhB, &mHyhB, nil, kL, &eHyhB)
+var sczTG = f("member", &iSST4, &mSST4, nil, kT, &eczTG)
+var sZkuf = s(&iZkuf, &mZkuf, nil, ke, &eZkuf)
+var sGlxp = f("S3", &pUnit, nil, nil, kT, &eGlxp)
+var sFh5V = s(&iFh5V, &mFh5V, nil, ke, &eFh5V)
+var sLWm4 = f("INITIATED", &pUnit, nil, nil, kT, &eLWm4)
+var sPhsI = f("PENDING", &pUnit, nil, nil, kT, &ePhsI)
+var sdNuG = f("CREATED", &pUnit, nil, nil, kT, &edNuG)
+var sVCtA = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eVCtA)
+var sXbfA = f("DELETED", &pUnit, nil, nil, kT, &eXbfA)
+var soJNC = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eoJNC)
+var sCN8J = s(&iCN8J, nil, nil, ks, &eCN8J)
+var szT4F = s(&izT4F, nil, nil, ks, &ezT4F)
+var spawm = s(&ipawm, &mpawm, nil, kL, &epawm)
+var sbhh5 = f("member", &izT4F, nil, nil, ks, &ebhh5)
+var s8CHn = s(&i8CHn, &m8CHn, &t11, kT, &e8CHn)
+var sXQ8v = f("message", &pString, nil, nil, ks, &eXQ8v)
+var sw1MU = s(&iw1MU, &mw1MU, &t12, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sWjdR = s(&iWjdR, &mWjdR, &t10, kT, &eWjdR)
+var sqtoW = f("message", &pString, nil, nil, ks, &eqtoW)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var svunP = s(&ivunP, &mvunP, &t13, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s0lRz = s(&i0lRz, &m0lRz, &t10, kT, &e0lRz)
+var s3VUD = f("message", &pString, nil, nil, ks, &e3VUD)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var s8Lcl = s(&i8Lcl, nil, nil, ks, &e8Lcl)
+var s0a0b = s(&i0a0b, &m0a0b, &t14, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t15, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sZNCy = s(&iZNCy, &mZNCy, &t16, kT, &eZNCy)
+var s0Bcp = f("message", &pString, nil, nil, ks, &e0Bcp)
+var sVlMk = s(&iVlMk, &mVlMk, nil, kT, &eVlMk)
+var saFPi = f("datasetIdentifier", &i8Lcl, nil, nil, ks, &eaFPi)
+var sByuy = f("deliveryMethod", &iZkuf, &mZkuf, nil, ke, &eByuy)
+var sPZqx = f("s3Arn", &iNCdc, nil, nil, ks, &ePZqx)
+var sFjEn = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eFjEn)
+var sQCek = f("clientToken", &iMQq9, nil, nil, ks, &eQCek)
+var sIN5J = f("tags", &i3suJ, &m3suJ, nil, kM, &eIN5J)
+var s4bgI = s(&i4bgI, &m4bgI, nil, kT, &e4bgI)
+var sjblx = f("dataSubscriptionIdentifier", &idE6J, nil, nil, ks, &ejblx)
+var sl3ch = s(&il3ch, &ml3ch, nil, kT, &el3ch)
+var sIXcu = f("dataSubscriptionIdentifier", &idE6J, nil, nil, ks, &eIXcu)
+var s7cmn = s(&i7cmn, nil, nil, kT, &e7cmn)
+var s0B7w = s(&i0B7w, &m0B7w, nil, kT, &e0B7w)
+var soBv0 = f("dashboardIdentifier", &i4sV0, nil, nil, ks, &eoBv0)
+var swlm3 = f("embeddingDomains", &ipawm, &mpawm, nil, kL, &ewlm3)
+var sKB1L = s(&iKB1L, &mKB1L, nil, kT, &eKB1L)
+var s0N72 = f("embedUrl", &pString, nil, nil, ks, &e0N72)
+var svZVI = f("dashboardIdentifier", &i4sV0, nil, nil, ks, &evZVI)
+var sN1IP = f("embeddingDomains", &ipawm, &mpawm, nil, kL, &eN1IP)
+var sGsJw = s(&iGsJw, &mGsJw, nil, kT, &eGsJw)
+var sEKWv = f("dataSubscriptionIdentifier", &idE6J, nil, nil, ks, &eEKWv)
+var s9iRz = s(&i9iRz, &m9iRz, nil, kT, &e9iRz)
+var sh7KG = f("dataSubscriptionIdentifier", &idE6J, nil, nil, ks, &eh7KG)
+var sMaSN = f("datasetIdentifier", &i8Lcl, nil, nil, ks, &eMaSN)
+var s7lAZ = f("deliveryMethod", &iZkuf, &mZkuf, nil, ke, &e7lAZ)
+var sL6Vc = f("s3Arn", &iNCdc, nil, nil, ks, &eL6Vc)
+var sW9pa = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eW9pa)
+var scw8y = f("createTimestamp", &pTimestamp, nil, nil, kt, &ecw8y)
+var sBmRf = f("deliveryCompleteness", &pTimestamp, nil, nil, kt, &eBmRf)
+var sQxI2 = f("deliveryStatus", &iFh5V, &mFh5V, nil, ke, &eQxI2)
+var sT9Oa = f("deliveryStatusMessage", &iCN8J, nil, nil, ks, &eT9Oa)
+var scVut = f("deleteTimestamp", &pTimestamp, nil, nil, kt, &ecVut)
+var s4Yiu = s(&i4Yiu, &m4Yiu, nil, kT, &e4Yiu)
+var sqUew = f("maxResults", &pInteger, nil, nil, ki, &eqUew)
+var sB5pu = f("nextToken", &iEW8R, nil, nil, ks, &eB5pu)
+var szstw = s(&izstw, &mzstw, nil, kT, &ezstw)
+var sPQVX = f("dataSubscriptions", &iHyhB, &mHyhB, nil, kL, &ePQVX)
+var sYM7P = f("nextToken", &iEW8R, nil, nil, ks, &eYM7P)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &idE6J, nil, nil, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &idE6J, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &idE6J, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
 
-var CreateDataSubscription = &sCreateDataSubscription
+var CreateDataSubscription = &sDW0O
 
-var DeleteDataSubscription = &sDeleteDataSubscription
+var DeleteDataSubscription = &sdRW0
 
-var GetBuyerDashboard = &sGetBuyerDashboard
+var GetBuyerDashboard = &sUwUA
 
-var GetDataSubscription = &sGetDataSubscription
+var GetDataSubscription = &sR9rW
 
-var ListDataSubscriptions = &sListDataSubscriptions
+var ListDataSubscriptions = &sR2Sa
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var _AWSMarketplaceReporting = &s_AWSMarketplaceReporting
+var _AWSMarketplaceReporting = &sX1xd
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
 
-var _ClientToken = &s_ClientToken
+var _ClientToken = &sMQq9
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
 
-var _DashboardIdentifier = &s_DashboardIdentifier
+var _DashboardIdentifier = &s4sV0
 
-var _DataSubscriptionIdentifier = &s_DataSubscriptionIdentifier
+var _DataSubscriptionIdentifier = &sdE6J
 
-var DataSubscriptionSummary = &sDataSubscriptionSummary
-var DataSubscriptionSummary_dataSubscriptionIdentifier = &sDataSubscriptionSummary_dataSubscriptionIdentifier
-var DataSubscriptionSummary_datasetIdentifier = &sDataSubscriptionSummary_datasetIdentifier
+var DataSubscriptionSummary = &sSST4
+var DataSubscriptionSummary_dataSubscriptionIdentifier = &szB9X
+var DataSubscriptionSummary_datasetIdentifier = &sQj8Q
 
-var _DataSubscriptionSummaryList = &s_DataSubscriptionSummaryList
-var _DataSubscriptionSummaryList_member = &s_DataSubscriptionSummaryList_member
+var _DataSubscriptionSummaryList = &sHyhB
+var _DataSubscriptionSummaryList_member = &sczTG
 
-var DeliveryMethod = &sDeliveryMethod
-var DeliveryMethod_S3 = &sDeliveryMethod_S3
+var DeliveryMethod = &sZkuf
+var DeliveryMethod_S3 = &sGlxp
 
-var DeliveryStatus = &sDeliveryStatus
-var DeliveryStatus_INITIATED = &sDeliveryStatus_INITIATED
-var DeliveryStatus_PENDING = &sDeliveryStatus_PENDING
-var DeliveryStatus_CREATED = &sDeliveryStatus_CREATED
-var DeliveryStatus_CREATE_FAILED = &sDeliveryStatus_CREATE_FAILED
-var DeliveryStatus_DELETED = &sDeliveryStatus_DELETED
-var DeliveryStatus_DELETE_FAILED = &sDeliveryStatus_DELETE_FAILED
+var DeliveryStatus = &sFh5V
+var DeliveryStatus_INITIATED = &sLWm4
+var DeliveryStatus_PENDING = &sPhsI
+var DeliveryStatus_CREATED = &sdNuG
+var DeliveryStatus_CREATE_FAILED = &sVCtA
+var DeliveryStatus_DELETED = &sXbfA
+var DeliveryStatus_DELETE_FAILED = &soJNC
 
-var _DeliveryStatusMessage = &s_DeliveryStatusMessage
+var _DeliveryStatusMessage = &sCN8J
 
-var _EmbeddingDomain = &s_EmbeddingDomain
+var _EmbeddingDomain = &szT4F
 
-var _EmbeddingDomains = &s_EmbeddingDomains
-var _EmbeddingDomains_member = &s_EmbeddingDomains_member
+var _EmbeddingDomains = &spawm
+var _EmbeddingDomains_member = &sbhh5
 
-var IdempotentParameterMismatchException = &sIdempotentParameterMismatchException
-var IdempotentParameterMismatchException_message = &sIdempotentParameterMismatchException_message
+var IdempotentParameterMismatchException = &s8CHn
+var IdempotentParameterMismatchException_message = &sXQ8v
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var KmsKeyAccessException = &sKmsKeyAccessException
-var KmsKeyAccessException_message = &sKmsKeyAccessException_message
+var KmsKeyAccessException = &sWjdR
+var KmsKeyAccessException_message = &sqtoW
 
-var _KmsKeyArn = &s_KmsKeyArn
+var _KmsKeyArn = &sNyb9
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var S3AccessException = &sS3AccessException
-var S3AccessException_message = &sS3AccessException_message
+var S3AccessException = &s0lRz
+var S3AccessException_message = &s3VUD
 
-var _S3BucketArn = &s_S3BucketArn
+var _S3BucketArn = &sNCdc
 
-var _SellerDatasetIdentifier = &s_SellerDatasetIdentifier
+var _SellerDatasetIdentifier = &s8Lcl
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
 
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
 
-var CreateDataSubscriptionInput = &sCreateDataSubscriptionInput
-var CreateDataSubscriptionInput_datasetIdentifier = &sCreateDataSubscriptionInput_datasetIdentifier
-var CreateDataSubscriptionInput_deliveryMethod = &sCreateDataSubscriptionInput_deliveryMethod
-var CreateDataSubscriptionInput_s3Arn = &sCreateDataSubscriptionInput_s3Arn
-var CreateDataSubscriptionInput_kmsKeyArn = &sCreateDataSubscriptionInput_kmsKeyArn
-var CreateDataSubscriptionInput_clientToken = &sCreateDataSubscriptionInput_clientToken
-var CreateDataSubscriptionInput_tags = &sCreateDataSubscriptionInput_tags
+var CreateDataSubscriptionInput = &sVlMk
+var CreateDataSubscriptionInput_datasetIdentifier = &saFPi
+var CreateDataSubscriptionInput_deliveryMethod = &sByuy
+var CreateDataSubscriptionInput_s3Arn = &sPZqx
+var CreateDataSubscriptionInput_kmsKeyArn = &sFjEn
+var CreateDataSubscriptionInput_clientToken = &sQCek
+var CreateDataSubscriptionInput_tags = &sIN5J
 
-var CreateDataSubscriptionOutput = &sCreateDataSubscriptionOutput
-var CreateDataSubscriptionOutput_dataSubscriptionIdentifier = &sCreateDataSubscriptionOutput_dataSubscriptionIdentifier
+var CreateDataSubscriptionOutput = &s4bgI
+var CreateDataSubscriptionOutput_dataSubscriptionIdentifier = &sjblx
 
-var DeleteDataSubscriptionInput = &sDeleteDataSubscriptionInput
-var DeleteDataSubscriptionInput_dataSubscriptionIdentifier = &sDeleteDataSubscriptionInput_dataSubscriptionIdentifier
+var DeleteDataSubscriptionInput = &sl3ch
+var DeleteDataSubscriptionInput_dataSubscriptionIdentifier = &sIXcu
 
-var DeleteDataSubscriptionOutput = &sDeleteDataSubscriptionOutput
+var DeleteDataSubscriptionOutput = &s7cmn
 
-var GetBuyerDashboardInput = &sGetBuyerDashboardInput
-var GetBuyerDashboardInput_dashboardIdentifier = &sGetBuyerDashboardInput_dashboardIdentifier
-var GetBuyerDashboardInput_embeddingDomains = &sGetBuyerDashboardInput_embeddingDomains
+var GetBuyerDashboardInput = &s0B7w
+var GetBuyerDashboardInput_dashboardIdentifier = &soBv0
+var GetBuyerDashboardInput_embeddingDomains = &swlm3
 
-var GetBuyerDashboardOutput = &sGetBuyerDashboardOutput
-var GetBuyerDashboardOutput_embedUrl = &sGetBuyerDashboardOutput_embedUrl
-var GetBuyerDashboardOutput_dashboardIdentifier = &sGetBuyerDashboardOutput_dashboardIdentifier
-var GetBuyerDashboardOutput_embeddingDomains = &sGetBuyerDashboardOutput_embeddingDomains
+var GetBuyerDashboardOutput = &sKB1L
+var GetBuyerDashboardOutput_embedUrl = &s0N72
+var GetBuyerDashboardOutput_dashboardIdentifier = &svZVI
+var GetBuyerDashboardOutput_embeddingDomains = &sN1IP
 
-var GetDataSubscriptionInput = &sGetDataSubscriptionInput
-var GetDataSubscriptionInput_dataSubscriptionIdentifier = &sGetDataSubscriptionInput_dataSubscriptionIdentifier
+var GetDataSubscriptionInput = &sGsJw
+var GetDataSubscriptionInput_dataSubscriptionIdentifier = &sEKWv
 
-var GetDataSubscriptionOutput = &sGetDataSubscriptionOutput
-var GetDataSubscriptionOutput_dataSubscriptionIdentifier = &sGetDataSubscriptionOutput_dataSubscriptionIdentifier
-var GetDataSubscriptionOutput_datasetIdentifier = &sGetDataSubscriptionOutput_datasetIdentifier
-var GetDataSubscriptionOutput_deliveryMethod = &sGetDataSubscriptionOutput_deliveryMethod
-var GetDataSubscriptionOutput_s3Arn = &sGetDataSubscriptionOutput_s3Arn
-var GetDataSubscriptionOutput_kmsKeyArn = &sGetDataSubscriptionOutput_kmsKeyArn
-var GetDataSubscriptionOutput_createTimestamp = &sGetDataSubscriptionOutput_createTimestamp
-var GetDataSubscriptionOutput_deliveryCompleteness = &sGetDataSubscriptionOutput_deliveryCompleteness
-var GetDataSubscriptionOutput_deliveryStatus = &sGetDataSubscriptionOutput_deliveryStatus
-var GetDataSubscriptionOutput_deliveryStatusMessage = &sGetDataSubscriptionOutput_deliveryStatusMessage
-var GetDataSubscriptionOutput_deleteTimestamp = &sGetDataSubscriptionOutput_deleteTimestamp
+var GetDataSubscriptionOutput = &s9iRz
+var GetDataSubscriptionOutput_dataSubscriptionIdentifier = &sh7KG
+var GetDataSubscriptionOutput_datasetIdentifier = &sMaSN
+var GetDataSubscriptionOutput_deliveryMethod = &s7lAZ
+var GetDataSubscriptionOutput_s3Arn = &sL6Vc
+var GetDataSubscriptionOutput_kmsKeyArn = &sW9pa
+var GetDataSubscriptionOutput_createTimestamp = &scw8y
+var GetDataSubscriptionOutput_deliveryCompleteness = &sBmRf
+var GetDataSubscriptionOutput_deliveryStatus = &sQxI2
+var GetDataSubscriptionOutput_deliveryStatusMessage = &sT9Oa
+var GetDataSubscriptionOutput_deleteTimestamp = &scVut
 
-var ListDataSubscriptionsInput = &sListDataSubscriptionsInput
-var ListDataSubscriptionsInput_maxResults = &sListDataSubscriptionsInput_maxResults
-var ListDataSubscriptionsInput_nextToken = &sListDataSubscriptionsInput_nextToken
+var ListDataSubscriptionsInput = &s4Yiu
+var ListDataSubscriptionsInput_maxResults = &sqUew
+var ListDataSubscriptionsInput_nextToken = &sB5pu
 
-var ListDataSubscriptionsOutput = &sListDataSubscriptionsOutput
-var ListDataSubscriptionsOutput_dataSubscriptions = &sListDataSubscriptionsOutput_dataSubscriptions
-var ListDataSubscriptionsOutput_nextToken = &sListDataSubscriptionsOutput_nextToken
+var ListDataSubscriptionsOutput = &szstw
+var ListDataSubscriptionsOutput_dataSubscriptions = &sPQVX
+var ListDataSubscriptionsOutput_nextToken = &sYM7P
 
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
 
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
 
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
 
-var TagResourceOutput = &sTagResourceOutput
+var TagResourceOutput = &sSplO
 
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
 
-var UntagResourceOutput = &sUntagResourceOutput
+var UntagResourceOutput = &sXYR6
 
-var AWSMarketplaceReporting = &smithy.ServiceSchema{Schema: &s_AWSMarketplaceReporting, Version: "2018-05-10"}
+var AWSMarketplaceReporting = &smithy.ServiceSchema{Schema: &sX1xd, Version: "2018-05-10"}

@@ -7,4219 +7,3585 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddNotificationChannel                                                                 smithy.SchemaExtensions
-	eDeleteInsight                                                                          smithy.SchemaExtensions
-	eDescribeAccountHealth                                                                  smithy.SchemaExtensions
-	eDescribeAccountOverview                                                                smithy.SchemaExtensions
-	eDescribeAnomaly                                                                        smithy.SchemaExtensions
-	eDescribeEventSourcesConfig                                                             smithy.SchemaExtensions
-	eDescribeFeedback                                                                       smithy.SchemaExtensions
-	eDescribeInsight                                                                        smithy.SchemaExtensions
-	eDescribeOrganizationHealth                                                             smithy.SchemaExtensions
-	eDescribeOrganizationOverview                                                           smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealth                                           smithy.SchemaExtensions
-	eDescribeResourceCollectionHealth                                                       smithy.SchemaExtensions
-	eDescribeServiceIntegration                                                             smithy.SchemaExtensions
-	eGetCostEstimation                                                                      smithy.SchemaExtensions
-	eGetResourceCollection                                                                  smithy.SchemaExtensions
-	eListAnomaliesForInsight                                                                smithy.SchemaExtensions
-	eListAnomalousLogGroups                                                                 smithy.SchemaExtensions
-	eListEvents                                                                             smithy.SchemaExtensions
-	eListInsights                                                                           smithy.SchemaExtensions
-	eListMonitoredResources                                                                 smithy.SchemaExtensions
-	eListNotificationChannels                                                               smithy.SchemaExtensions
-	eListOrganizationInsights                                                               smithy.SchemaExtensions
-	eListRecommendations                                                                    smithy.SchemaExtensions
-	ePutFeedback                                                                            smithy.SchemaExtensions
-	eRemoveNotificationChannel                                                              smithy.SchemaExtensions
-	eSearchInsights                                                                         smithy.SchemaExtensions
-	eSearchOrganizationInsights                                                             smithy.SchemaExtensions
-	eStartCostEstimation                                                                    smithy.SchemaExtensions
-	eUpdateEventSourcesConfig                                                               smithy.SchemaExtensions
-	eUpdateResourceCollection                                                               smithy.SchemaExtensions
-	eUpdateServiceIntegration                                                               smithy.SchemaExtensions
-	e_CapstoneControlPlaneService                                                           smithy.SchemaExtensions
-	eAccessDeniedException                                                                  smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                          smithy.SchemaExtensions
-	eAccountHealth                                                                          smithy.SchemaExtensions
-	eAccountHealth_AccountId                                                                smithy.SchemaExtensions
-	eAccountHealth_Insight                                                                  smithy.SchemaExtensions
-	e_AccountHealths                                                                        smithy.SchemaExtensions
-	e_AccountHealths_member                                                                 smithy.SchemaExtensions
-	e_AccountIdList                                                                         smithy.SchemaExtensions
-	e_AccountIdList_member                                                                  smithy.SchemaExtensions
-	eAccountInsightHealth                                                                   smithy.SchemaExtensions
-	eAccountInsightHealth_OpenProactiveInsights                                             smithy.SchemaExtensions
-	eAccountInsightHealth_OpenReactiveInsights                                              smithy.SchemaExtensions
-	eAmazonCodeGuruProfilerIntegration                                                      smithy.SchemaExtensions
-	eAmazonCodeGuruProfilerIntegration_Status                                               smithy.SchemaExtensions
-	e_AnalyzedResourceCount                                                                 smithy.SchemaExtensions
-	eAnomalousLogGroup                                                                      smithy.SchemaExtensions
-	eAnomalousLogGroup_LogGroupName                                                         smithy.SchemaExtensions
-	eAnomalousLogGroup_ImpactStartTime                                                      smithy.SchemaExtensions
-	eAnomalousLogGroup_ImpactEndTime                                                        smithy.SchemaExtensions
-	eAnomalousLogGroup_NumberOfLogLinesScanned                                              smithy.SchemaExtensions
-	eAnomalousLogGroup_LogAnomalyShowcases                                                  smithy.SchemaExtensions
-	e_AnomalousLogGroups                                                                    smithy.SchemaExtensions
-	e_AnomalousLogGroups_member                                                             smithy.SchemaExtensions
-	e_AnomalyDescription                                                                    smithy.SchemaExtensions
-	e_AnomalyId                                                                             smithy.SchemaExtensions
-	e_AnomalyLimit                                                                          smithy.SchemaExtensions
-	e_AnomalyName                                                                           smithy.SchemaExtensions
-	eAnomalyReportedTimeRange                                                               smithy.SchemaExtensions
-	eAnomalyReportedTimeRange_OpenTime                                                      smithy.SchemaExtensions
-	eAnomalyReportedTimeRange_CloseTime                                                     smithy.SchemaExtensions
-	eAnomalyResource                                                                        smithy.SchemaExtensions
-	eAnomalyResource_Name                                                                   smithy.SchemaExtensions
-	eAnomalyResource_Type                                                                   smithy.SchemaExtensions
-	e_AnomalyResources                                                                      smithy.SchemaExtensions
-	e_AnomalyResources_member                                                               smithy.SchemaExtensions
-	eAnomalySeverity                                                                        smithy.SchemaExtensions
-	eAnomalySeverity_LOW                                                                    smithy.SchemaExtensions
-	eAnomalySeverity_MEDIUM                                                                 smithy.SchemaExtensions
-	eAnomalySeverity_HIGH                                                                   smithy.SchemaExtensions
-	e_AnomalySource                                                                         smithy.SchemaExtensions
-	eAnomalySourceDetails                                                                   smithy.SchemaExtensions
-	eAnomalySourceDetails_CloudWatchMetrics                                                 smithy.SchemaExtensions
-	eAnomalySourceDetails_PerformanceInsightsMetrics                                        smithy.SchemaExtensions
-	eAnomalySourceMetadata                                                                  smithy.SchemaExtensions
-	eAnomalySourceMetadata_Source                                                           smithy.SchemaExtensions
-	eAnomalySourceMetadata_SourceResourceName                                               smithy.SchemaExtensions
-	eAnomalySourceMetadata_SourceResourceType                                               smithy.SchemaExtensions
-	eAnomalyStatus                                                                          smithy.SchemaExtensions
-	eAnomalyStatus_ONGOING                                                                  smithy.SchemaExtensions
-	eAnomalyStatus_CLOSED                                                                   smithy.SchemaExtensions
-	eAnomalyTimeRange                                                                       smithy.SchemaExtensions
-	eAnomalyTimeRange_StartTime                                                             smithy.SchemaExtensions
-	eAnomalyTimeRange_EndTime                                                               smithy.SchemaExtensions
-	eAnomalyType                                                                            smithy.SchemaExtensions
-	eAnomalyType_CAUSAL                                                                     smithy.SchemaExtensions
-	eAnomalyType_CONTEXTUAL                                                                 smithy.SchemaExtensions
-	e_AppBoundaryKey                                                                        smithy.SchemaExtensions
-	e_AssociatedResourceArns                                                                smithy.SchemaExtensions
-	e_AssociatedResourceArns_member                                                         smithy.SchemaExtensions
-	e_AwsAccountId                                                                          smithy.SchemaExtensions
-	e_Channels                                                                              smithy.SchemaExtensions
-	e_Channels_member                                                                       smithy.SchemaExtensions
-	e_ClientToken                                                                           smithy.SchemaExtensions
-	eCloudFormationCollection                                                               smithy.SchemaExtensions
-	eCloudFormationCollection_StackNames                                                    smithy.SchemaExtensions
-	eCloudFormationCollectionFilter                                                         smithy.SchemaExtensions
-	eCloudFormationCollectionFilter_StackNames                                              smithy.SchemaExtensions
-	eCloudFormationCostEstimationResourceCollectionFilter                                   smithy.SchemaExtensions
-	eCloudFormationCostEstimationResourceCollectionFilter_StackNames                        smithy.SchemaExtensions
-	eCloudFormationHealth                                                                   smithy.SchemaExtensions
-	eCloudFormationHealth_StackName                                                         smithy.SchemaExtensions
-	eCloudFormationHealth_Insight                                                           smithy.SchemaExtensions
-	eCloudFormationHealth_AnalyzedResourceCount                                             smithy.SchemaExtensions
-	e_CloudFormationHealths                                                                 smithy.SchemaExtensions
-	e_CloudFormationHealths_member                                                          smithy.SchemaExtensions
-	eCloudWatchMetricDataStatusCode                                                         smithy.SchemaExtensions
-	eCloudWatchMetricDataStatusCode_COMPLETE                                                smithy.SchemaExtensions
-	eCloudWatchMetricDataStatusCode_INTERNAL_ERROR                                          smithy.SchemaExtensions
-	eCloudWatchMetricDataStatusCode_PARTIAL_DATA                                            smithy.SchemaExtensions
-	eCloudWatchMetricsDataSummary                                                           smithy.SchemaExtensions
-	eCloudWatchMetricsDataSummary_TimestampMetricValuePairList                              smithy.SchemaExtensions
-	eCloudWatchMetricsDataSummary_StatusCode                                                smithy.SchemaExtensions
-	eCloudWatchMetricsDetail                                                                smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_MetricName                                                     smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_Namespace                                                      smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_Dimensions                                                     smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_Stat                                                           smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_Unit                                                           smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_Period                                                         smithy.SchemaExtensions
-	eCloudWatchMetricsDetail_MetricDataSummary                                              smithy.SchemaExtensions
-	e_CloudWatchMetricsDetails                                                              smithy.SchemaExtensions
-	e_CloudWatchMetricsDetails_member                                                       smithy.SchemaExtensions
-	eCloudWatchMetricsDimension                                                             smithy.SchemaExtensions
-	eCloudWatchMetricsDimension_Name                                                        smithy.SchemaExtensions
-	eCloudWatchMetricsDimension_Value                                                       smithy.SchemaExtensions
-	e_CloudWatchMetricsDimensionName                                                        smithy.SchemaExtensions
-	e_CloudWatchMetricsDimensions                                                           smithy.SchemaExtensions
-	e_CloudWatchMetricsDimensions_member                                                    smithy.SchemaExtensions
-	e_CloudWatchMetricsDimensionValue                                                       smithy.SchemaExtensions
-	e_CloudWatchMetricsMetricName                                                           smithy.SchemaExtensions
-	e_CloudWatchMetricsNamespace                                                            smithy.SchemaExtensions
-	e_CloudWatchMetricsPeriod                                                               smithy.SchemaExtensions
-	eCloudWatchMetricsStat                                                                  smithy.SchemaExtensions
-	eCloudWatchMetricsStat_SUM                                                              smithy.SchemaExtensions
-	eCloudWatchMetricsStat_AVERAGE                                                          smithy.SchemaExtensions
-	eCloudWatchMetricsStat_SAMPLE_COUNT                                                     smithy.SchemaExtensions
-	eCloudWatchMetricsStat_MINIMUM                                                          smithy.SchemaExtensions
-	eCloudWatchMetricsStat_MAXIMUM                                                          smithy.SchemaExtensions
-	eCloudWatchMetricsStat_P99                                                              smithy.SchemaExtensions
-	eCloudWatchMetricsStat_P90                                                              smithy.SchemaExtensions
-	eCloudWatchMetricsStat_P50                                                              smithy.SchemaExtensions
-	e_CloudWatchMetricsUnit                                                                 smithy.SchemaExtensions
-	eConflictException                                                                      smithy.SchemaExtensions
-	eConflictException_Message                                                              smithy.SchemaExtensions
-	eConflictException_ResourceId                                                           smithy.SchemaExtensions
-	eConflictException_ResourceType                                                         smithy.SchemaExtensions
-	e_Cost                                                                                  smithy.SchemaExtensions
-	eCostEstimationResourceCollectionFilter                                                 smithy.SchemaExtensions
-	eCostEstimationResourceCollectionFilter_CloudFormation                                  smithy.SchemaExtensions
-	eCostEstimationResourceCollectionFilter_Tags                                            smithy.SchemaExtensions
-	e_CostEstimationServiceResourceCount                                                    smithy.SchemaExtensions
-	eCostEstimationServiceResourceState                                                     smithy.SchemaExtensions
-	eCostEstimationServiceResourceState_ACTIVE                                              smithy.SchemaExtensions
-	eCostEstimationServiceResourceState_INACTIVE                                            smithy.SchemaExtensions
-	e_CostEstimationStackNames                                                              smithy.SchemaExtensions
-	e_CostEstimationStackNames_member                                                       smithy.SchemaExtensions
-	eCostEstimationStatus                                                                   smithy.SchemaExtensions
-	eCostEstimationStatus_ONGOING                                                           smithy.SchemaExtensions
-	eCostEstimationStatus_COMPLETED                                                         smithy.SchemaExtensions
-	e_CostEstimationTagValues                                                               smithy.SchemaExtensions
-	e_CostEstimationTagValues_member                                                        smithy.SchemaExtensions
-	eCostEstimationTimeRange                                                                smithy.SchemaExtensions
-	eCostEstimationTimeRange_StartTime                                                      smithy.SchemaExtensions
-	eCostEstimationTimeRange_EndTime                                                        smithy.SchemaExtensions
-	eEndTimeRange                                                                           smithy.SchemaExtensions
-	eEndTimeRange_FromTime                                                                  smithy.SchemaExtensions
-	eEndTimeRange_ToTime                                                                    smithy.SchemaExtensions
-	e_ErrorMessageString                                                                    smithy.SchemaExtensions
-	e_ErrorNameString                                                                       smithy.SchemaExtensions
-	e_ErrorQuotaCodeString                                                                  smithy.SchemaExtensions
-	e_ErrorServiceCodeString                                                                smithy.SchemaExtensions
-	eEvent                                                                                  smithy.SchemaExtensions
-	eEvent_ResourceCollection                                                               smithy.SchemaExtensions
-	eEvent_Id                                                                               smithy.SchemaExtensions
-	eEvent_Time                                                                             smithy.SchemaExtensions
-	eEvent_EventSource                                                                      smithy.SchemaExtensions
-	eEvent_Name                                                                             smithy.SchemaExtensions
-	eEvent_DataSource                                                                       smithy.SchemaExtensions
-	eEvent_EventClass                                                                       smithy.SchemaExtensions
-	eEvent_Resources                                                                        smithy.SchemaExtensions
-	eEventClass                                                                             smithy.SchemaExtensions
-	eEventClass_INFRASTRUCTURE                                                              smithy.SchemaExtensions
-	eEventClass_DEPLOYMENT                                                                  smithy.SchemaExtensions
-	eEventClass_SECURITY_CHANGE                                                             smithy.SchemaExtensions
-	eEventClass_CONFIG_CHANGE                                                               smithy.SchemaExtensions
-	eEventClass_SCHEMA_CHANGE                                                               smithy.SchemaExtensions
-	eEventDataSource                                                                        smithy.SchemaExtensions
-	eEventDataSource_AWS_CLOUD_TRAIL                                                        smithy.SchemaExtensions
-	eEventDataSource_AWS_CODE_DEPLOY                                                        smithy.SchemaExtensions
-	e_EventId                                                                               smithy.SchemaExtensions
-	e_EventName                                                                             smithy.SchemaExtensions
-	eEventResource                                                                          smithy.SchemaExtensions
-	eEventResource_Type                                                                     smithy.SchemaExtensions
-	eEventResource_Name                                                                     smithy.SchemaExtensions
-	eEventResource_Arn                                                                      smithy.SchemaExtensions
-	e_EventResourceArn                                                                      smithy.SchemaExtensions
-	e_EventResourceName                                                                     smithy.SchemaExtensions
-	e_EventResources                                                                        smithy.SchemaExtensions
-	e_EventResources_member                                                                 smithy.SchemaExtensions
-	e_EventResourceType                                                                     smithy.SchemaExtensions
-	e_Events                                                                                smithy.SchemaExtensions
-	e_Events_member                                                                         smithy.SchemaExtensions
-	e_EventSource                                                                           smithy.SchemaExtensions
-	eEventSourceOptInStatus                                                                 smithy.SchemaExtensions
-	eEventSourceOptInStatus_ENABLED                                                         smithy.SchemaExtensions
-	eEventSourceOptInStatus_DISABLED                                                        smithy.SchemaExtensions
-	eEventSourcesConfig                                                                     smithy.SchemaExtensions
-	eEventSourcesConfig_AmazonCodeGuruProfiler                                              smithy.SchemaExtensions
-	eEventTimeRange                                                                         smithy.SchemaExtensions
-	eEventTimeRange_FromTime                                                                smithy.SchemaExtensions
-	eEventTimeRange_ToTime                                                                  smithy.SchemaExtensions
-	e_Explanation                                                                           smithy.SchemaExtensions
-	e_InsightDescription                                                                    smithy.SchemaExtensions
-	eInsightFeedback                                                                        smithy.SchemaExtensions
-	eInsightFeedback_Id                                                                     smithy.SchemaExtensions
-	eInsightFeedback_Feedback                                                               smithy.SchemaExtensions
-	eInsightFeedbackOption                                                                  smithy.SchemaExtensions
-	eInsightFeedbackOption_VALID_COLLECTION                                                 smithy.SchemaExtensions
-	eInsightFeedbackOption_RECOMMENDATION_USEFUL                                            smithy.SchemaExtensions
-	eInsightFeedbackOption_ALERT_TOO_SENSITIVE                                              smithy.SchemaExtensions
-	eInsightFeedbackOption_DATA_NOISY_ANOMALY                                               smithy.SchemaExtensions
-	eInsightFeedbackOption_DATA_INCORRECT                                                   smithy.SchemaExtensions
-	eInsightHealth                                                                          smithy.SchemaExtensions
-	eInsightHealth_OpenProactiveInsights                                                    smithy.SchemaExtensions
-	eInsightHealth_OpenReactiveInsights                                                     smithy.SchemaExtensions
-	eInsightHealth_MeanTimeToRecoverInMilliseconds                                          smithy.SchemaExtensions
-	e_InsightId                                                                             smithy.SchemaExtensions
-	e_InsightName                                                                           smithy.SchemaExtensions
-	e_InsightSeverities                                                                     smithy.SchemaExtensions
-	e_InsightSeverities_member                                                              smithy.SchemaExtensions
-	eInsightSeverity                                                                        smithy.SchemaExtensions
-	eInsightSeverity_LOW                                                                    smithy.SchemaExtensions
-	eInsightSeverity_MEDIUM                                                                 smithy.SchemaExtensions
-	eInsightSeverity_HIGH                                                                   smithy.SchemaExtensions
-	eInsightStatus                                                                          smithy.SchemaExtensions
-	eInsightStatus_ONGOING                                                                  smithy.SchemaExtensions
-	eInsightStatus_CLOSED                                                                   smithy.SchemaExtensions
-	e_InsightStatuses                                                                       smithy.SchemaExtensions
-	e_InsightStatuses_member                                                                smithy.SchemaExtensions
-	eInsightTimeRange                                                                       smithy.SchemaExtensions
-	eInsightTimeRange_StartTime                                                             smithy.SchemaExtensions
-	eInsightTimeRange_EndTime                                                               smithy.SchemaExtensions
-	eInsightType                                                                            smithy.SchemaExtensions
-	eInsightType_REACTIVE                                                                   smithy.SchemaExtensions
-	eInsightType_PROACTIVE                                                                  smithy.SchemaExtensions
-	eInternalServerException                                                                smithy.SchemaExtensions
-	eInternalServerException_Message                                                        smithy.SchemaExtensions
-	eInternalServerException_RetryAfterSeconds                                              smithy.SchemaExtensions
-	e_KMSKeyId                                                                              smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegration                                                     smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegration_KMSKeyId                                            smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegration_OptInStatus                                         smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegration_Type                                                smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegrationConfig                                               smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegrationConfig_KMSKeyId                                      smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegrationConfig_OptInStatus                                   smithy.SchemaExtensions
-	eKMSServerSideEncryptionIntegrationConfig_Type                                          smithy.SchemaExtensions
-	eListAnomaliesForInsightFilters                                                         smithy.SchemaExtensions
-	eListAnomaliesForInsightFilters_ServiceCollection                                       smithy.SchemaExtensions
-	e_ListAnomaliesForInsightMaxResults                                                     smithy.SchemaExtensions
-	e_ListAnomalousLogGroupsMaxResults                                                      smithy.SchemaExtensions
-	eListEventsFilters                                                                      smithy.SchemaExtensions
-	eListEventsFilters_InsightId                                                            smithy.SchemaExtensions
-	eListEventsFilters_EventTimeRange                                                       smithy.SchemaExtensions
-	eListEventsFilters_EventClass                                                           smithy.SchemaExtensions
-	eListEventsFilters_EventSource                                                          smithy.SchemaExtensions
-	eListEventsFilters_DataSource                                                           smithy.SchemaExtensions
-	eListEventsFilters_ResourceCollection                                                   smithy.SchemaExtensions
-	e_ListEventsMaxResults                                                                  smithy.SchemaExtensions
-	e_ListInsightsAccountIdList                                                             smithy.SchemaExtensions
-	e_ListInsightsAccountIdList_member                                                      smithy.SchemaExtensions
-	eListInsightsAnyStatusFilter                                                            smithy.SchemaExtensions
-	eListInsightsAnyStatusFilter_Type                                                       smithy.SchemaExtensions
-	eListInsightsAnyStatusFilter_StartTimeRange                                             smithy.SchemaExtensions
-	eListInsightsClosedStatusFilter                                                         smithy.SchemaExtensions
-	eListInsightsClosedStatusFilter_Type                                                    smithy.SchemaExtensions
-	eListInsightsClosedStatusFilter_EndTimeRange                                            smithy.SchemaExtensions
-	e_ListInsightsMaxResults                                                                smithy.SchemaExtensions
-	eListInsightsOngoingStatusFilter                                                        smithy.SchemaExtensions
-	eListInsightsOngoingStatusFilter_Type                                                   smithy.SchemaExtensions
-	e_ListInsightsOrganizationalUnitIdList                                                  smithy.SchemaExtensions
-	e_ListInsightsOrganizationalUnitIdList_member                                           smithy.SchemaExtensions
-	eListInsightsStatusFilter                                                               smithy.SchemaExtensions
-	eListInsightsStatusFilter_Ongoing                                                       smithy.SchemaExtensions
-	eListInsightsStatusFilter_Closed                                                        smithy.SchemaExtensions
-	eListInsightsStatusFilter_Any                                                           smithy.SchemaExtensions
-	eListMonitoredResourcesFilters                                                          smithy.SchemaExtensions
-	eListMonitoredResourcesFilters_ResourcePermission                                       smithy.SchemaExtensions
-	eListMonitoredResourcesFilters_ResourceTypeFilters                                      smithy.SchemaExtensions
-	e_ListMonitoredResourcesMaxResults                                                      smithy.SchemaExtensions
-	eLocale                                                                                 smithy.SchemaExtensions
-	eLocale_DE_DE                                                                           smithy.SchemaExtensions
-	eLocale_EN_US                                                                           smithy.SchemaExtensions
-	eLocale_EN_GB                                                                           smithy.SchemaExtensions
-	eLocale_ES_ES                                                                           smithy.SchemaExtensions
-	eLocale_FR_FR                                                                           smithy.SchemaExtensions
-	eLocale_IT_IT                                                                           smithy.SchemaExtensions
-	eLocale_JA_JP                                                                           smithy.SchemaExtensions
-	eLocale_KO_KR                                                                           smithy.SchemaExtensions
-	eLocale_PT_BR                                                                           smithy.SchemaExtensions
-	eLocale_ZH_CN                                                                           smithy.SchemaExtensions
-	eLocale_ZH_TW                                                                           smithy.SchemaExtensions
-	eLogAnomalyClass                                                                        smithy.SchemaExtensions
-	eLogAnomalyClass_LogStreamName                                                          smithy.SchemaExtensions
-	eLogAnomalyClass_LogAnomalyType                                                         smithy.SchemaExtensions
-	eLogAnomalyClass_LogAnomalyToken                                                        smithy.SchemaExtensions
-	eLogAnomalyClass_LogEventId                                                             smithy.SchemaExtensions
-	eLogAnomalyClass_Explanation                                                            smithy.SchemaExtensions
-	eLogAnomalyClass_NumberOfLogLinesOccurrences                                            smithy.SchemaExtensions
-	eLogAnomalyClass_LogEventTimestamp                                                      smithy.SchemaExtensions
-	e_LogAnomalyClasses                                                                     smithy.SchemaExtensions
-	e_LogAnomalyClasses_member                                                              smithy.SchemaExtensions
-	eLogAnomalyShowcase                                                                     smithy.SchemaExtensions
-	eLogAnomalyShowcase_LogAnomalyClasses                                                   smithy.SchemaExtensions
-	e_LogAnomalyShowcases                                                                   smithy.SchemaExtensions
-	e_LogAnomalyShowcases_member                                                            smithy.SchemaExtensions
-	e_LogAnomalyToken                                                                       smithy.SchemaExtensions
-	eLogAnomalyType                                                                         smithy.SchemaExtensions
-	eLogAnomalyType_KEYWORD                                                                 smithy.SchemaExtensions
-	eLogAnomalyType_KEYWORD_TOKEN                                                           smithy.SchemaExtensions
-	eLogAnomalyType_FORMAT                                                                  smithy.SchemaExtensions
-	eLogAnomalyType_HTTP_CODE                                                               smithy.SchemaExtensions
-	eLogAnomalyType_BLOCK_FORMAT                                                            smithy.SchemaExtensions
-	eLogAnomalyType_NUMERICAL_POINT                                                         smithy.SchemaExtensions
-	eLogAnomalyType_NUMERICAL_NAN                                                           smithy.SchemaExtensions
-	eLogAnomalyType_NEW_FIELD_NAME                                                          smithy.SchemaExtensions
-	e_LogEventId                                                                            smithy.SchemaExtensions
-	e_LogGroupName                                                                          smithy.SchemaExtensions
-	eLogsAnomalyDetectionIntegration                                                        smithy.SchemaExtensions
-	eLogsAnomalyDetectionIntegration_OptInStatus                                            smithy.SchemaExtensions
-	eLogsAnomalyDetectionIntegrationConfig                                                  smithy.SchemaExtensions
-	eLogsAnomalyDetectionIntegrationConfig_OptInStatus                                      smithy.SchemaExtensions
-	e_LogStreamName                                                                         smithy.SchemaExtensions
-	e_MeanTimeToRecoverInMilliseconds                                                       smithy.SchemaExtensions
-	e_MetricValue                                                                           smithy.SchemaExtensions
-	eMonitoredResourceIdentifier                                                            smithy.SchemaExtensions
-	eMonitoredResourceIdentifier_MonitoredResourceName                                      smithy.SchemaExtensions
-	eMonitoredResourceIdentifier_Type                                                       smithy.SchemaExtensions
-	eMonitoredResourceIdentifier_ResourcePermission                                         smithy.SchemaExtensions
-	eMonitoredResourceIdentifier_LastUpdated                                                smithy.SchemaExtensions
-	eMonitoredResourceIdentifier_ResourceCollection                                         smithy.SchemaExtensions
-	e_MonitoredResourceIdentifiers                                                          smithy.SchemaExtensions
-	e_MonitoredResourceIdentifiers_member                                                   smithy.SchemaExtensions
-	e_MonitoredResourceName                                                                 smithy.SchemaExtensions
-	eNotificationChannel                                                                    smithy.SchemaExtensions
-	eNotificationChannel_Id                                                                 smithy.SchemaExtensions
-	eNotificationChannel_Config                                                             smithy.SchemaExtensions
-	eNotificationChannelConfig                                                              smithy.SchemaExtensions
-	eNotificationChannelConfig_Sns                                                          smithy.SchemaExtensions
-	eNotificationChannelConfig_Filters                                                      smithy.SchemaExtensions
-	e_NotificationChannelId                                                                 smithy.SchemaExtensions
-	eNotificationFilterConfig                                                               smithy.SchemaExtensions
-	eNotificationFilterConfig_Severities                                                    smithy.SchemaExtensions
-	eNotificationFilterConfig_MessageTypes                                                  smithy.SchemaExtensions
-	eNotificationMessageType                                                                smithy.SchemaExtensions
-	eNotificationMessageType_NEW_INSIGHT                                                    smithy.SchemaExtensions
-	eNotificationMessageType_CLOSED_INSIGHT                                                 smithy.SchemaExtensions
-	eNotificationMessageType_NEW_ASSOCIATION                                                smithy.SchemaExtensions
-	eNotificationMessageType_SEVERITY_UPGRADED                                              smithy.SchemaExtensions
-	eNotificationMessageType_NEW_RECOMMENDATION                                             smithy.SchemaExtensions
-	e_NotificationMessageTypes                                                              smithy.SchemaExtensions
-	e_NotificationMessageTypes_member                                                       smithy.SchemaExtensions
-	e_NumberOfLogLinesOccurrences                                                           smithy.SchemaExtensions
-	e_NumberOfLogLinesScanned                                                               smithy.SchemaExtensions
-	e_NumMetricsAnalyzed                                                                    smithy.SchemaExtensions
-	e_NumOpenProactiveInsights                                                              smithy.SchemaExtensions
-	e_NumOpenReactiveInsights                                                               smithy.SchemaExtensions
-	e_NumProactiveInsights                                                                  smithy.SchemaExtensions
-	e_NumReactiveInsights                                                                   smithy.SchemaExtensions
-	eOpsCenterIntegration                                                                   smithy.SchemaExtensions
-	eOpsCenterIntegration_OptInStatus                                                       smithy.SchemaExtensions
-	eOpsCenterIntegrationConfig                                                             smithy.SchemaExtensions
-	eOpsCenterIntegrationConfig_OptInStatus                                                 smithy.SchemaExtensions
-	eOptInStatus                                                                            smithy.SchemaExtensions
-	eOptInStatus_ENABLED                                                                    smithy.SchemaExtensions
-	eOptInStatus_DISABLED                                                                   smithy.SchemaExtensions
-	e_OrganizationalUnitId                                                                  smithy.SchemaExtensions
-	e_OrganizationalUnitIdList                                                              smithy.SchemaExtensions
-	e_OrganizationalUnitIdList_member                                                       smithy.SchemaExtensions
-	e_OrganizationResourceCollectionMaxResults                                              smithy.SchemaExtensions
-	eOrganizationResourceCollectionType                                                     smithy.SchemaExtensions
-	eOrganizationResourceCollectionType_AWS_CLOUD_FORMATION                                 smithy.SchemaExtensions
-	eOrganizationResourceCollectionType_AWS_SERVICE                                         smithy.SchemaExtensions
-	eOrganizationResourceCollectionType_AWS_ACCOUNT                                         smithy.SchemaExtensions
-	eOrganizationResourceCollectionType_AWS_TAGS                                            smithy.SchemaExtensions
-	e_PerformanceInsightsMetricDimension                                                    smithy.SchemaExtensions
-	ePerformanceInsightsMetricDimensionGroup                                                smithy.SchemaExtensions
-	ePerformanceInsightsMetricDimensionGroup_Group                                          smithy.SchemaExtensions
-	ePerformanceInsightsMetricDimensionGroup_Dimensions                                     smithy.SchemaExtensions
-	ePerformanceInsightsMetricDimensionGroup_Limit                                          smithy.SchemaExtensions
-	e_PerformanceInsightsMetricDimensions                                                   smithy.SchemaExtensions
-	e_PerformanceInsightsMetricDimensions_member                                            smithy.SchemaExtensions
-	e_PerformanceInsightsMetricDisplayName                                                  smithy.SchemaExtensions
-	e_PerformanceInsightsMetricFilterKey                                                    smithy.SchemaExtensions
-	e_PerformanceInsightsMetricFilterMap                                                    smithy.SchemaExtensions
-	e_PerformanceInsightsMetricFilterMap_key                                                smithy.SchemaExtensions
-	e_PerformanceInsightsMetricFilterMap_value                                              smithy.SchemaExtensions
-	e_PerformanceInsightsMetricFilterValue                                                  smithy.SchemaExtensions
-	e_PerformanceInsightsMetricGroup                                                        smithy.SchemaExtensions
-	e_PerformanceInsightsMetricLimitInteger                                                 smithy.SchemaExtensions
-	e_PerformanceInsightsMetricName                                                         smithy.SchemaExtensions
-	ePerformanceInsightsMetricQuery                                                         smithy.SchemaExtensions
-	ePerformanceInsightsMetricQuery_Metric                                                  smithy.SchemaExtensions
-	ePerformanceInsightsMetricQuery_GroupBy                                                 smithy.SchemaExtensions
-	ePerformanceInsightsMetricQuery_Filter                                                  smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail                                                       smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail_MetricDisplayName                                     smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail_Unit                                                  smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail_MetricQuery                                           smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail_ReferenceData                                         smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail_StatsAtAnomaly                                        smithy.SchemaExtensions
-	ePerformanceInsightsMetricsDetail_StatsAtBaseline                                       smithy.SchemaExtensions
-	e_PerformanceInsightsMetricsDetails                                                     smithy.SchemaExtensions
-	e_PerformanceInsightsMetricsDetails_member                                              smithy.SchemaExtensions
-	e_PerformanceInsightsMetricUnit                                                         smithy.SchemaExtensions
-	ePerformanceInsightsReferenceComparisonValues                                           smithy.SchemaExtensions
-	ePerformanceInsightsReferenceComparisonValues_ReferenceScalar                           smithy.SchemaExtensions
-	ePerformanceInsightsReferenceComparisonValues_ReferenceMetric                           smithy.SchemaExtensions
-	ePerformanceInsightsReferenceData                                                       smithy.SchemaExtensions
-	ePerformanceInsightsReferenceData_Name                                                  smithy.SchemaExtensions
-	ePerformanceInsightsReferenceData_ComparisonValues                                      smithy.SchemaExtensions
-	e_PerformanceInsightsReferenceDataList                                                  smithy.SchemaExtensions
-	e_PerformanceInsightsReferenceDataList_member                                           smithy.SchemaExtensions
-	ePerformanceInsightsReferenceMetric                                                     smithy.SchemaExtensions
-	ePerformanceInsightsReferenceMetric_MetricQuery                                         smithy.SchemaExtensions
-	e_PerformanceInsightsReferenceName                                                      smithy.SchemaExtensions
-	ePerformanceInsightsReferenceScalar                                                     smithy.SchemaExtensions
-	ePerformanceInsightsReferenceScalar_Value                                               smithy.SchemaExtensions
-	ePerformanceInsightsStat                                                                smithy.SchemaExtensions
-	ePerformanceInsightsStat_Type                                                           smithy.SchemaExtensions
-	ePerformanceInsightsStat_Value                                                          smithy.SchemaExtensions
-	e_PerformanceInsightsStats                                                              smithy.SchemaExtensions
-	e_PerformanceInsightsStats_member                                                       smithy.SchemaExtensions
-	e_PerformanceInsightsStatType                                                           smithy.SchemaExtensions
-	e_PerformanceInsightsValueDouble                                                        smithy.SchemaExtensions
-	ePredictionTimeRange                                                                    smithy.SchemaExtensions
-	ePredictionTimeRange_StartTime                                                          smithy.SchemaExtensions
-	ePredictionTimeRange_EndTime                                                            smithy.SchemaExtensions
-	e_ProactiveAnomalies                                                                    smithy.SchemaExtensions
-	e_ProactiveAnomalies_member                                                             smithy.SchemaExtensions
-	eProactiveAnomaly                                                                       smithy.SchemaExtensions
-	eProactiveAnomaly_Id                                                                    smithy.SchemaExtensions
-	eProactiveAnomaly_Severity                                                              smithy.SchemaExtensions
-	eProactiveAnomaly_Status                                                                smithy.SchemaExtensions
-	eProactiveAnomaly_UpdateTime                                                            smithy.SchemaExtensions
-	eProactiveAnomaly_AnomalyTimeRange                                                      smithy.SchemaExtensions
-	eProactiveAnomaly_AnomalyReportedTimeRange                                              smithy.SchemaExtensions
-	eProactiveAnomaly_PredictionTimeRange                                                   smithy.SchemaExtensions
-	eProactiveAnomaly_SourceDetails                                                         smithy.SchemaExtensions
-	eProactiveAnomaly_AssociatedInsightId                                                   smithy.SchemaExtensions
-	eProactiveAnomaly_ResourceCollection                                                    smithy.SchemaExtensions
-	eProactiveAnomaly_Limit                                                                 smithy.SchemaExtensions
-	eProactiveAnomaly_SourceMetadata                                                        smithy.SchemaExtensions
-	eProactiveAnomaly_AnomalyResources                                                      smithy.SchemaExtensions
-	eProactiveAnomaly_Description                                                           smithy.SchemaExtensions
-	eProactiveAnomalySummary                                                                smithy.SchemaExtensions
-	eProactiveAnomalySummary_Id                                                             smithy.SchemaExtensions
-	eProactiveAnomalySummary_Severity                                                       smithy.SchemaExtensions
-	eProactiveAnomalySummary_Status                                                         smithy.SchemaExtensions
-	eProactiveAnomalySummary_UpdateTime                                                     smithy.SchemaExtensions
-	eProactiveAnomalySummary_AnomalyTimeRange                                               smithy.SchemaExtensions
-	eProactiveAnomalySummary_AnomalyReportedTimeRange                                       smithy.SchemaExtensions
-	eProactiveAnomalySummary_PredictionTimeRange                                            smithy.SchemaExtensions
-	eProactiveAnomalySummary_SourceDetails                                                  smithy.SchemaExtensions
-	eProactiveAnomalySummary_AssociatedInsightId                                            smithy.SchemaExtensions
-	eProactiveAnomalySummary_ResourceCollection                                             smithy.SchemaExtensions
-	eProactiveAnomalySummary_Limit                                                          smithy.SchemaExtensions
-	eProactiveAnomalySummary_SourceMetadata                                                 smithy.SchemaExtensions
-	eProactiveAnomalySummary_AnomalyResources                                               smithy.SchemaExtensions
-	eProactiveAnomalySummary_Description                                                    smithy.SchemaExtensions
-	eProactiveInsight                                                                       smithy.SchemaExtensions
-	eProactiveInsight_Id                                                                    smithy.SchemaExtensions
-	eProactiveInsight_Name                                                                  smithy.SchemaExtensions
-	eProactiveInsight_Severity                                                              smithy.SchemaExtensions
-	eProactiveInsight_Status                                                                smithy.SchemaExtensions
-	eProactiveInsight_InsightTimeRange                                                      smithy.SchemaExtensions
-	eProactiveInsight_PredictionTimeRange                                                   smithy.SchemaExtensions
-	eProactiveInsight_ResourceCollection                                                    smithy.SchemaExtensions
-	eProactiveInsight_SsmOpsItemId                                                          smithy.SchemaExtensions
-	eProactiveInsight_Description                                                           smithy.SchemaExtensions
-	e_ProactiveInsights                                                                     smithy.SchemaExtensions
-	e_ProactiveInsights_member                                                              smithy.SchemaExtensions
-	eProactiveInsightSummary                                                                smithy.SchemaExtensions
-	eProactiveInsightSummary_Id                                                             smithy.SchemaExtensions
-	eProactiveInsightSummary_Name                                                           smithy.SchemaExtensions
-	eProactiveInsightSummary_Severity                                                       smithy.SchemaExtensions
-	eProactiveInsightSummary_Status                                                         smithy.SchemaExtensions
-	eProactiveInsightSummary_InsightTimeRange                                               smithy.SchemaExtensions
-	eProactiveInsightSummary_PredictionTimeRange                                            smithy.SchemaExtensions
-	eProactiveInsightSummary_ResourceCollection                                             smithy.SchemaExtensions
-	eProactiveInsightSummary_ServiceCollection                                              smithy.SchemaExtensions
-	eProactiveInsightSummary_AssociatedResourceArns                                         smithy.SchemaExtensions
-	e_ProactiveOrganizationInsights                                                         smithy.SchemaExtensions
-	e_ProactiveOrganizationInsights_member                                                  smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary                                                    smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_Id                                                 smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_AccountId                                          smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_OrganizationalUnitId                               smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_Name                                               smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_Severity                                           smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_Status                                             smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_InsightTimeRange                                   smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_PredictionTimeRange                                smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_ResourceCollection                                 smithy.SchemaExtensions
-	eProactiveOrganizationInsightSummary_ServiceCollection                                  smithy.SchemaExtensions
-	e_ReactiveAnomalies                                                                     smithy.SchemaExtensions
-	e_ReactiveAnomalies_member                                                              smithy.SchemaExtensions
-	eReactiveAnomaly                                                                        smithy.SchemaExtensions
-	eReactiveAnomaly_Id                                                                     smithy.SchemaExtensions
-	eReactiveAnomaly_Severity                                                               smithy.SchemaExtensions
-	eReactiveAnomaly_Status                                                                 smithy.SchemaExtensions
-	eReactiveAnomaly_AnomalyTimeRange                                                       smithy.SchemaExtensions
-	eReactiveAnomaly_AnomalyReportedTimeRange                                               smithy.SchemaExtensions
-	eReactiveAnomaly_SourceDetails                                                          smithy.SchemaExtensions
-	eReactiveAnomaly_AssociatedInsightId                                                    smithy.SchemaExtensions
-	eReactiveAnomaly_ResourceCollection                                                     smithy.SchemaExtensions
-	eReactiveAnomaly_Type                                                                   smithy.SchemaExtensions
-	eReactiveAnomaly_Name                                                                   smithy.SchemaExtensions
-	eReactiveAnomaly_Description                                                            smithy.SchemaExtensions
-	eReactiveAnomaly_CausalAnomalyId                                                        smithy.SchemaExtensions
-	eReactiveAnomaly_AnomalyResources                                                       smithy.SchemaExtensions
-	eReactiveAnomalySummary                                                                 smithy.SchemaExtensions
-	eReactiveAnomalySummary_Id                                                              smithy.SchemaExtensions
-	eReactiveAnomalySummary_Severity                                                        smithy.SchemaExtensions
-	eReactiveAnomalySummary_Status                                                          smithy.SchemaExtensions
-	eReactiveAnomalySummary_AnomalyTimeRange                                                smithy.SchemaExtensions
-	eReactiveAnomalySummary_AnomalyReportedTimeRange                                        smithy.SchemaExtensions
-	eReactiveAnomalySummary_SourceDetails                                                   smithy.SchemaExtensions
-	eReactiveAnomalySummary_AssociatedInsightId                                             smithy.SchemaExtensions
-	eReactiveAnomalySummary_ResourceCollection                                              smithy.SchemaExtensions
-	eReactiveAnomalySummary_Type                                                            smithy.SchemaExtensions
-	eReactiveAnomalySummary_Name                                                            smithy.SchemaExtensions
-	eReactiveAnomalySummary_Description                                                     smithy.SchemaExtensions
-	eReactiveAnomalySummary_CausalAnomalyId                                                 smithy.SchemaExtensions
-	eReactiveAnomalySummary_AnomalyResources                                                smithy.SchemaExtensions
-	eReactiveInsight                                                                        smithy.SchemaExtensions
-	eReactiveInsight_Id                                                                     smithy.SchemaExtensions
-	eReactiveInsight_Name                                                                   smithy.SchemaExtensions
-	eReactiveInsight_Severity                                                               smithy.SchemaExtensions
-	eReactiveInsight_Status                                                                 smithy.SchemaExtensions
-	eReactiveInsight_InsightTimeRange                                                       smithy.SchemaExtensions
-	eReactiveInsight_ResourceCollection                                                     smithy.SchemaExtensions
-	eReactiveInsight_SsmOpsItemId                                                           smithy.SchemaExtensions
-	eReactiveInsight_Description                                                            smithy.SchemaExtensions
-	e_ReactiveInsights                                                                      smithy.SchemaExtensions
-	e_ReactiveInsights_member                                                               smithy.SchemaExtensions
-	eReactiveInsightSummary                                                                 smithy.SchemaExtensions
-	eReactiveInsightSummary_Id                                                              smithy.SchemaExtensions
-	eReactiveInsightSummary_Name                                                            smithy.SchemaExtensions
-	eReactiveInsightSummary_Severity                                                        smithy.SchemaExtensions
-	eReactiveInsightSummary_Status                                                          smithy.SchemaExtensions
-	eReactiveInsightSummary_InsightTimeRange                                                smithy.SchemaExtensions
-	eReactiveInsightSummary_ResourceCollection                                              smithy.SchemaExtensions
-	eReactiveInsightSummary_ServiceCollection                                               smithy.SchemaExtensions
-	eReactiveInsightSummary_AssociatedResourceArns                                          smithy.SchemaExtensions
-	e_ReactiveOrganizationInsights                                                          smithy.SchemaExtensions
-	e_ReactiveOrganizationInsights_member                                                   smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary                                                     smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_Id                                                  smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_AccountId                                           smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_OrganizationalUnitId                                smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_Name                                                smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_Severity                                            smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_Status                                              smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_InsightTimeRange                                    smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_ResourceCollection                                  smithy.SchemaExtensions
-	eReactiveOrganizationInsightSummary_ServiceCollection                                   smithy.SchemaExtensions
-	eRecommendation                                                                         smithy.SchemaExtensions
-	eRecommendation_Description                                                             smithy.SchemaExtensions
-	eRecommendation_Link                                                                    smithy.SchemaExtensions
-	eRecommendation_Name                                                                    smithy.SchemaExtensions
-	eRecommendation_Reason                                                                  smithy.SchemaExtensions
-	eRecommendation_RelatedEvents                                                           smithy.SchemaExtensions
-	eRecommendation_RelatedAnomalies                                                        smithy.SchemaExtensions
-	eRecommendation_Category                                                                smithy.SchemaExtensions
-	e_RecommendationCategory                                                                smithy.SchemaExtensions
-	e_RecommendationDescription                                                             smithy.SchemaExtensions
-	e_RecommendationLink                                                                    smithy.SchemaExtensions
-	e_RecommendationName                                                                    smithy.SchemaExtensions
-	e_RecommendationReason                                                                  smithy.SchemaExtensions
-	e_RecommendationRelatedAnomalies                                                        smithy.SchemaExtensions
-	e_RecommendationRelatedAnomalies_member                                                 smithy.SchemaExtensions
-	eRecommendationRelatedAnomaly                                                           smithy.SchemaExtensions
-	eRecommendationRelatedAnomaly_Resources                                                 smithy.SchemaExtensions
-	eRecommendationRelatedAnomaly_SourceDetails                                             smithy.SchemaExtensions
-	eRecommendationRelatedAnomaly_AnomalyId                                                 smithy.SchemaExtensions
-	eRecommendationRelatedAnomalyResource                                                   smithy.SchemaExtensions
-	eRecommendationRelatedAnomalyResource_Name                                              smithy.SchemaExtensions
-	eRecommendationRelatedAnomalyResource_Type                                              smithy.SchemaExtensions
-	e_RecommendationRelatedAnomalyResourceName                                              smithy.SchemaExtensions
-	e_RecommendationRelatedAnomalyResources                                                 smithy.SchemaExtensions
-	e_RecommendationRelatedAnomalyResources_member                                          smithy.SchemaExtensions
-	e_RecommendationRelatedAnomalyResourceType                                              smithy.SchemaExtensions
-	eRecommendationRelatedAnomalySourceDetail                                               smithy.SchemaExtensions
-	eRecommendationRelatedAnomalySourceDetail_CloudWatchMetrics                             smithy.SchemaExtensions
-	eRecommendationRelatedCloudWatchMetricsSourceDetail                                     smithy.SchemaExtensions
-	eRecommendationRelatedCloudWatchMetricsSourceDetail_MetricName                          smithy.SchemaExtensions
-	eRecommendationRelatedCloudWatchMetricsSourceDetail_Namespace                           smithy.SchemaExtensions
-	e_RecommendationRelatedCloudWatchMetricsSourceDetails                                   smithy.SchemaExtensions
-	e_RecommendationRelatedCloudWatchMetricsSourceDetails_member                            smithy.SchemaExtensions
-	e_RecommendationRelatedCloudWatchMetricsSourceMetricName                                smithy.SchemaExtensions
-	e_RecommendationRelatedCloudWatchMetricsSourceNamespace                                 smithy.SchemaExtensions
-	eRecommendationRelatedEvent                                                             smithy.SchemaExtensions
-	eRecommendationRelatedEvent_Name                                                        smithy.SchemaExtensions
-	eRecommendationRelatedEvent_Resources                                                   smithy.SchemaExtensions
-	e_RecommendationRelatedEventName                                                        smithy.SchemaExtensions
-	eRecommendationRelatedEventResource                                                     smithy.SchemaExtensions
-	eRecommendationRelatedEventResource_Name                                                smithy.SchemaExtensions
-	eRecommendationRelatedEventResource_Type                                                smithy.SchemaExtensions
-	e_RecommendationRelatedEventResourceName                                                smithy.SchemaExtensions
-	e_RecommendationRelatedEventResources                                                   smithy.SchemaExtensions
-	e_RecommendationRelatedEventResources_member                                            smithy.SchemaExtensions
-	e_RecommendationRelatedEventResourceType                                                smithy.SchemaExtensions
-	e_RecommendationRelatedEvents                                                           smithy.SchemaExtensions
-	e_RecommendationRelatedEvents_member                                                    smithy.SchemaExtensions
-	e_Recommendations                                                                       smithy.SchemaExtensions
-	e_Recommendations_member                                                                smithy.SchemaExtensions
-	e_RelatedAnomalySourceDetails                                                           smithy.SchemaExtensions
-	e_RelatedAnomalySourceDetails_member                                                    smithy.SchemaExtensions
-	e_ResourceArn                                                                           smithy.SchemaExtensions
-	eResourceCollection                                                                     smithy.SchemaExtensions
-	eResourceCollection_CloudFormation                                                      smithy.SchemaExtensions
-	eResourceCollection_Tags                                                                smithy.SchemaExtensions
-	eResourceCollectionFilter                                                               smithy.SchemaExtensions
-	eResourceCollectionFilter_CloudFormation                                                smithy.SchemaExtensions
-	eResourceCollectionFilter_Tags                                                          smithy.SchemaExtensions
-	eResourceCollectionType                                                                 smithy.SchemaExtensions
-	eResourceCollectionType_AWS_CLOUD_FORMATION                                             smithy.SchemaExtensions
-	eResourceCollectionType_AWS_SERVICE                                                     smithy.SchemaExtensions
-	eResourceCollectionType_AWS_TAGS                                                        smithy.SchemaExtensions
-	e_ResourceHours                                                                         smithy.SchemaExtensions
-	e_ResourceIdString                                                                      smithy.SchemaExtensions
-	e_ResourceIdType                                                                        smithy.SchemaExtensions
-	e_ResourceName                                                                          smithy.SchemaExtensions
-	eResourceNotFoundException                                                              smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                                      smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                                                   smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                                                 smithy.SchemaExtensions
-	eResourcePermission                                                                     smithy.SchemaExtensions
-	eResourcePermission_FULL_PERMISSION                                                     smithy.SchemaExtensions
-	eResourcePermission_MISSING_PERMISSION                                                  smithy.SchemaExtensions
-	e_ResourceType                                                                          smithy.SchemaExtensions
-	eResourceTypeFilter                                                                     smithy.SchemaExtensions
-	eResourceTypeFilter_LOG_GROUPS                                                          smithy.SchemaExtensions
-	eResourceTypeFilter_CLOUDFRONT_DISTRIBUTION                                             smithy.SchemaExtensions
-	eResourceTypeFilter_DYNAMODB_TABLE                                                      smithy.SchemaExtensions
-	eResourceTypeFilter_EC2_NAT_GATEWAY                                                     smithy.SchemaExtensions
-	eResourceTypeFilter_ECS_CLUSTER                                                         smithy.SchemaExtensions
-	eResourceTypeFilter_ECS_SERVICE                                                         smithy.SchemaExtensions
-	eResourceTypeFilter_EKS_CLUSTER                                                         smithy.SchemaExtensions
-	eResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT                                       smithy.SchemaExtensions
-	eResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER                                 smithy.SchemaExtensions
-	eResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER                             smithy.SchemaExtensions
-	eResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP                              smithy.SchemaExtensions
-	eResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER                                           smithy.SchemaExtensions
-	eResourceTypeFilter_ELASTICSEARCH_DOMAIN                                                smithy.SchemaExtensions
-	eResourceTypeFilter_KINESIS_STREAM                                                      smithy.SchemaExtensions
-	eResourceTypeFilter_LAMBDA_FUNCTION                                                     smithy.SchemaExtensions
-	eResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN                                          smithy.SchemaExtensions
-	eResourceTypeFilter_RDS_DB_INSTANCE                                                     smithy.SchemaExtensions
-	eResourceTypeFilter_RDS_DB_CLUSTER                                                      smithy.SchemaExtensions
-	eResourceTypeFilter_REDSHIFT_CLUSTER                                                    smithy.SchemaExtensions
-	eResourceTypeFilter_ROUTE53_HOSTED_ZONE                                                 smithy.SchemaExtensions
-	eResourceTypeFilter_ROUTE53_HEALTH_CHECK                                                smithy.SchemaExtensions
-	eResourceTypeFilter_S3_BUCKET                                                           smithy.SchemaExtensions
-	eResourceTypeFilter_SAGEMAKER_ENDPOINT                                                  smithy.SchemaExtensions
-	eResourceTypeFilter_SNS_TOPIC                                                           smithy.SchemaExtensions
-	eResourceTypeFilter_SQS_QUEUE                                                           smithy.SchemaExtensions
-	eResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY                                             smithy.SchemaExtensions
-	eResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE                                        smithy.SchemaExtensions
-	e_ResourceTypeFilters                                                                   smithy.SchemaExtensions
-	e_ResourceTypeFilters_member                                                            smithy.SchemaExtensions
-	e_RetryAfterSeconds                                                                     smithy.SchemaExtensions
-	e_SearchInsightsAccountIdList                                                           smithy.SchemaExtensions
-	e_SearchInsightsAccountIdList_member                                                    smithy.SchemaExtensions
-	eSearchInsightsFilters                                                                  smithy.SchemaExtensions
-	eSearchInsightsFilters_Severities                                                       smithy.SchemaExtensions
-	eSearchInsightsFilters_Statuses                                                         smithy.SchemaExtensions
-	eSearchInsightsFilters_ResourceCollection                                               smithy.SchemaExtensions
-	eSearchInsightsFilters_ServiceCollection                                                smithy.SchemaExtensions
-	e_SearchInsightsMaxResults                                                              smithy.SchemaExtensions
-	eSearchOrganizationInsightsFilters                                                      smithy.SchemaExtensions
-	eSearchOrganizationInsightsFilters_Severities                                           smithy.SchemaExtensions
-	eSearchOrganizationInsightsFilters_Statuses                                             smithy.SchemaExtensions
-	eSearchOrganizationInsightsFilters_ResourceCollection                                   smithy.SchemaExtensions
-	eSearchOrganizationInsightsFilters_ServiceCollection                                    smithy.SchemaExtensions
-	e_SearchOrganizationInsightsMaxResults                                                  smithy.SchemaExtensions
-	eServerSideEncryptionType                                                               smithy.SchemaExtensions
-	eServerSideEncryptionType_CUSTOMER_MANAGED_KEY                                          smithy.SchemaExtensions
-	eServerSideEncryptionType_AWS_OWNED_KMS_KEY                                             smithy.SchemaExtensions
-	eServiceCollection                                                                      smithy.SchemaExtensions
-	eServiceCollection_ServiceNames                                                         smithy.SchemaExtensions
-	eServiceHealth                                                                          smithy.SchemaExtensions
-	eServiceHealth_ServiceName                                                              smithy.SchemaExtensions
-	eServiceHealth_Insight                                                                  smithy.SchemaExtensions
-	eServiceHealth_AnalyzedResourceCount                                                    smithy.SchemaExtensions
-	e_ServiceHealths                                                                        smithy.SchemaExtensions
-	e_ServiceHealths_member                                                                 smithy.SchemaExtensions
-	eServiceInsightHealth                                                                   smithy.SchemaExtensions
-	eServiceInsightHealth_OpenProactiveInsights                                             smithy.SchemaExtensions
-	eServiceInsightHealth_OpenReactiveInsights                                              smithy.SchemaExtensions
-	eServiceIntegrationConfig                                                               smithy.SchemaExtensions
-	eServiceIntegrationConfig_OpsCenter                                                     smithy.SchemaExtensions
-	eServiceIntegrationConfig_LogsAnomalyDetection                                          smithy.SchemaExtensions
-	eServiceIntegrationConfig_KMSServerSideEncryption                                       smithy.SchemaExtensions
-	eServiceName                                                                            smithy.SchemaExtensions
-	eServiceName_API_GATEWAY                                                                smithy.SchemaExtensions
-	eServiceName_APPLICATION_ELB                                                            smithy.SchemaExtensions
-	eServiceName_AUTO_SCALING_GROUP                                                         smithy.SchemaExtensions
-	eServiceName_CLOUD_FRONT                                                                smithy.SchemaExtensions
-	eServiceName_DYNAMO_DB                                                                  smithy.SchemaExtensions
-	eServiceName_EC2                                                                        smithy.SchemaExtensions
-	eServiceName_ECS                                                                        smithy.SchemaExtensions
-	eServiceName_EKS                                                                        smithy.SchemaExtensions
-	eServiceName_ELASTIC_BEANSTALK                                                          smithy.SchemaExtensions
-	eServiceName_ELASTI_CACHE                                                               smithy.SchemaExtensions
-	eServiceName_ELB                                                                        smithy.SchemaExtensions
-	eServiceName_ES                                                                         smithy.SchemaExtensions
-	eServiceName_KINESIS                                                                    smithy.SchemaExtensions
-	eServiceName_LAMBDA                                                                     smithy.SchemaExtensions
-	eServiceName_NAT_GATEWAY                                                                smithy.SchemaExtensions
-	eServiceName_NETWORK_ELB                                                                smithy.SchemaExtensions
-	eServiceName_RDS                                                                        smithy.SchemaExtensions
-	eServiceName_REDSHIFT                                                                   smithy.SchemaExtensions
-	eServiceName_ROUTE_53                                                                   smithy.SchemaExtensions
-	eServiceName_S3                                                                         smithy.SchemaExtensions
-	eServiceName_SAGE_MAKER                                                                 smithy.SchemaExtensions
-	eServiceName_SNS                                                                        smithy.SchemaExtensions
-	eServiceName_SQS                                                                        smithy.SchemaExtensions
-	eServiceName_STEP_FUNCTIONS                                                             smithy.SchemaExtensions
-	eServiceName_SWF                                                                        smithy.SchemaExtensions
-	e_ServiceNames                                                                          smithy.SchemaExtensions
-	e_ServiceNames_member                                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                                  smithy.SchemaExtensions
-	eServiceResourceCost                                                                    smithy.SchemaExtensions
-	eServiceResourceCost_Type                                                               smithy.SchemaExtensions
-	eServiceResourceCost_State                                                              smithy.SchemaExtensions
-	eServiceResourceCost_Count                                                              smithy.SchemaExtensions
-	eServiceResourceCost_UnitCost                                                           smithy.SchemaExtensions
-	eServiceResourceCost_Cost                                                               smithy.SchemaExtensions
-	e_ServiceResourceCosts                                                                  smithy.SchemaExtensions
-	e_ServiceResourceCosts_member                                                           smithy.SchemaExtensions
-	eSnsChannelConfig                                                                       smithy.SchemaExtensions
-	eSnsChannelConfig_TopicArn                                                              smithy.SchemaExtensions
-	e_SsmOpsItemId                                                                          smithy.SchemaExtensions
-	e_StackName                                                                             smithy.SchemaExtensions
-	e_StackNames                                                                            smithy.SchemaExtensions
-	e_StackNames_member                                                                     smithy.SchemaExtensions
-	eStartTimeRange                                                                         smithy.SchemaExtensions
-	eStartTimeRange_FromTime                                                                smithy.SchemaExtensions
-	eStartTimeRange_ToTime                                                                  smithy.SchemaExtensions
-	eTagCollection                                                                          smithy.SchemaExtensions
-	eTagCollection_AppBoundaryKey                                                           smithy.SchemaExtensions
-	eTagCollection_TagValues                                                                smithy.SchemaExtensions
-	eTagCollectionFilter                                                                    smithy.SchemaExtensions
-	eTagCollectionFilter_AppBoundaryKey                                                     smithy.SchemaExtensions
-	eTagCollectionFilter_TagValues                                                          smithy.SchemaExtensions
-	e_TagCollectionFilters                                                                  smithy.SchemaExtensions
-	e_TagCollectionFilters_member                                                           smithy.SchemaExtensions
-	e_TagCollections                                                                        smithy.SchemaExtensions
-	e_TagCollections_member                                                                 smithy.SchemaExtensions
-	eTagCostEstimationResourceCollectionFilter                                              smithy.SchemaExtensions
-	eTagCostEstimationResourceCollectionFilter_AppBoundaryKey                               smithy.SchemaExtensions
-	eTagCostEstimationResourceCollectionFilter_TagValues                                    smithy.SchemaExtensions
-	e_TagCostEstimationResourceCollectionFilters                                            smithy.SchemaExtensions
-	e_TagCostEstimationResourceCollectionFilters_member                                     smithy.SchemaExtensions
-	eTagHealth                                                                              smithy.SchemaExtensions
-	eTagHealth_AppBoundaryKey                                                               smithy.SchemaExtensions
-	eTagHealth_TagValue                                                                     smithy.SchemaExtensions
-	eTagHealth_Insight                                                                      smithy.SchemaExtensions
-	eTagHealth_AnalyzedResourceCount                                                        smithy.SchemaExtensions
-	e_TagHealths                                                                            smithy.SchemaExtensions
-	e_TagHealths_member                                                                     smithy.SchemaExtensions
-	e_TagValue                                                                              smithy.SchemaExtensions
-	e_TagValues                                                                             smithy.SchemaExtensions
-	e_TagValues_member                                                                      smithy.SchemaExtensions
-	eThrottlingException                                                                    smithy.SchemaExtensions
-	eThrottlingException_Message                                                            smithy.SchemaExtensions
-	eThrottlingException_QuotaCode                                                          smithy.SchemaExtensions
-	eThrottlingException_ServiceCode                                                        smithy.SchemaExtensions
-	eThrottlingException_RetryAfterSeconds                                                  smithy.SchemaExtensions
-	e_Timestamp                                                                             smithy.SchemaExtensions
-	eTimestampMetricValuePair                                                               smithy.SchemaExtensions
-	eTimestampMetricValuePair_Timestamp                                                     smithy.SchemaExtensions
-	eTimestampMetricValuePair_MetricValue                                                   smithy.SchemaExtensions
-	e_TimestampMetricValuePairList                                                          smithy.SchemaExtensions
-	e_TimestampMetricValuePairList_member                                                   smithy.SchemaExtensions
-	e_TopicArn                                                                              smithy.SchemaExtensions
-	eUpdateCloudFormationCollectionFilter                                                   smithy.SchemaExtensions
-	eUpdateCloudFormationCollectionFilter_StackNames                                        smithy.SchemaExtensions
-	eUpdateResourceCollectionAction                                                         smithy.SchemaExtensions
-	eUpdateResourceCollectionAction_ADD                                                     smithy.SchemaExtensions
-	eUpdateResourceCollectionAction_REMOVE                                                  smithy.SchemaExtensions
-	eUpdateResourceCollectionFilter                                                         smithy.SchemaExtensions
-	eUpdateResourceCollectionFilter_CloudFormation                                          smithy.SchemaExtensions
-	eUpdateResourceCollectionFilter_Tags                                                    smithy.SchemaExtensions
-	eUpdateServiceIntegrationConfig                                                         smithy.SchemaExtensions
-	eUpdateServiceIntegrationConfig_OpsCenter                                               smithy.SchemaExtensions
-	eUpdateServiceIntegrationConfig_LogsAnomalyDetection                                    smithy.SchemaExtensions
-	eUpdateServiceIntegrationConfig_KMSServerSideEncryption                                 smithy.SchemaExtensions
-	e_UpdateStackNames                                                                      smithy.SchemaExtensions
-	e_UpdateStackNames_member                                                               smithy.SchemaExtensions
-	eUpdateTagCollectionFilter                                                              smithy.SchemaExtensions
-	eUpdateTagCollectionFilter_AppBoundaryKey                                               smithy.SchemaExtensions
-	eUpdateTagCollectionFilter_TagValues                                                    smithy.SchemaExtensions
-	e_UpdateTagCollectionFilters                                                            smithy.SchemaExtensions
-	e_UpdateTagCollectionFilters_member                                                     smithy.SchemaExtensions
-	e_UpdateTagValues                                                                       smithy.SchemaExtensions
-	e_UpdateTagValues_member                                                                smithy.SchemaExtensions
-	e_UuidNextToken                                                                         smithy.SchemaExtensions
-	eValidationException                                                                    smithy.SchemaExtensions
-	eValidationException_Message                                                            smithy.SchemaExtensions
-	eValidationException_Reason                                                             smithy.SchemaExtensions
-	eValidationException_Fields                                                             smithy.SchemaExtensions
-	eValidationExceptionField                                                               smithy.SchemaExtensions
-	eValidationExceptionField_Name                                                          smithy.SchemaExtensions
-	eValidationExceptionField_Message                                                       smithy.SchemaExtensions
-	e_ValidationExceptionFields                                                             smithy.SchemaExtensions
-	e_ValidationExceptionFields_member                                                      smithy.SchemaExtensions
-	eValidationExceptionReason                                                              smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                                            smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                                                 smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                                      smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                                        smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PARAMETER_COMBINATION                                smithy.SchemaExtensions
-	eValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE                    smithy.SchemaExtensions
-	eAddNotificationChannelRequest                                                          smithy.SchemaExtensions
-	eAddNotificationChannelRequest_Config                                                   smithy.SchemaExtensions
-	eAddNotificationChannelResponse                                                         smithy.SchemaExtensions
-	eAddNotificationChannelResponse_Id                                                      smithy.SchemaExtensions
-	eDeleteInsightRequest                                                                   smithy.SchemaExtensions
-	eDeleteInsightRequest_Id                                                                smithy.SchemaExtensions
-	eDeleteInsightResponse                                                                  smithy.SchemaExtensions
-	eDescribeAccountHealthRequest                                                           smithy.SchemaExtensions
-	eDescribeAccountHealthResponse                                                          smithy.SchemaExtensions
-	eDescribeAccountHealthResponse_OpenReactiveInsights                                     smithy.SchemaExtensions
-	eDescribeAccountHealthResponse_OpenProactiveInsights                                    smithy.SchemaExtensions
-	eDescribeAccountHealthResponse_MetricsAnalyzed                                          smithy.SchemaExtensions
-	eDescribeAccountHealthResponse_ResourceHours                                            smithy.SchemaExtensions
-	eDescribeAccountHealthResponse_AnalyzedResourceCount                                    smithy.SchemaExtensions
-	eDescribeAccountOverviewRequest                                                         smithy.SchemaExtensions
-	eDescribeAccountOverviewRequest_FromTime                                                smithy.SchemaExtensions
-	eDescribeAccountOverviewRequest_ToTime                                                  smithy.SchemaExtensions
-	eDescribeAccountOverviewResponse                                                        smithy.SchemaExtensions
-	eDescribeAccountOverviewResponse_ReactiveInsights                                       smithy.SchemaExtensions
-	eDescribeAccountOverviewResponse_ProactiveInsights                                      smithy.SchemaExtensions
-	eDescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds                        smithy.SchemaExtensions
-	eDescribeAnomalyRequest                                                                 smithy.SchemaExtensions
-	eDescribeAnomalyRequest_Id                                                              smithy.SchemaExtensions
-	eDescribeAnomalyRequest_AccountId                                                       smithy.SchemaExtensions
-	eDescribeAnomalyResponse                                                                smithy.SchemaExtensions
-	eDescribeAnomalyResponse_ProactiveAnomaly                                               smithy.SchemaExtensions
-	eDescribeAnomalyResponse_ReactiveAnomaly                                                smithy.SchemaExtensions
-	eDescribeEventSourcesConfigRequest                                                      smithy.SchemaExtensions
-	eDescribeEventSourcesConfigResponse                                                     smithy.SchemaExtensions
-	eDescribeEventSourcesConfigResponse_EventSources                                        smithy.SchemaExtensions
-	eDescribeFeedbackRequest                                                                smithy.SchemaExtensions
-	eDescribeFeedbackRequest_InsightId                                                      smithy.SchemaExtensions
-	eDescribeFeedbackResponse                                                               smithy.SchemaExtensions
-	eDescribeFeedbackResponse_InsightFeedback                                               smithy.SchemaExtensions
-	eDescribeInsightRequest                                                                 smithy.SchemaExtensions
-	eDescribeInsightRequest_Id                                                              smithy.SchemaExtensions
-	eDescribeInsightRequest_AccountId                                                       smithy.SchemaExtensions
-	eDescribeInsightResponse                                                                smithy.SchemaExtensions
-	eDescribeInsightResponse_ProactiveInsight                                               smithy.SchemaExtensions
-	eDescribeInsightResponse_ReactiveInsight                                                smithy.SchemaExtensions
-	eDescribeOrganizationHealthRequest                                                      smithy.SchemaExtensions
-	eDescribeOrganizationHealthRequest_AccountIds                                           smithy.SchemaExtensions
-	eDescribeOrganizationHealthRequest_OrganizationalUnitIds                                smithy.SchemaExtensions
-	eDescribeOrganizationHealthResponse                                                     smithy.SchemaExtensions
-	eDescribeOrganizationHealthResponse_OpenReactiveInsights                                smithy.SchemaExtensions
-	eDescribeOrganizationHealthResponse_OpenProactiveInsights                               smithy.SchemaExtensions
-	eDescribeOrganizationHealthResponse_MetricsAnalyzed                                     smithy.SchemaExtensions
-	eDescribeOrganizationHealthResponse_ResourceHours                                       smithy.SchemaExtensions
-	eDescribeOrganizationOverviewRequest                                                    smithy.SchemaExtensions
-	eDescribeOrganizationOverviewRequest_FromTime                                           smithy.SchemaExtensions
-	eDescribeOrganizationOverviewRequest_ToTime                                             smithy.SchemaExtensions
-	eDescribeOrganizationOverviewRequest_AccountIds                                         smithy.SchemaExtensions
-	eDescribeOrganizationOverviewRequest_OrganizationalUnitIds                              smithy.SchemaExtensions
-	eDescribeOrganizationOverviewResponse                                                   smithy.SchemaExtensions
-	eDescribeOrganizationOverviewResponse_ReactiveInsights                                  smithy.SchemaExtensions
-	eDescribeOrganizationOverviewResponse_ProactiveInsights                                 smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthRequest                                    smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthRequest_AccountIds                         smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds              smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthRequest_NextToken                          smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthRequest_MaxResults                         smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthResponse                                   smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthResponse_CloudFormation                    smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthResponse_Service                           smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthResponse_Account                           smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthResponse_NextToken                         smithy.SchemaExtensions
-	eDescribeOrganizationResourceCollectionHealthResponse_Tags                              smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthRequest                                                smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthRequest_ResourceCollectionType                         smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthRequest_NextToken                                      smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthResponse                                               smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthResponse_CloudFormation                                smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthResponse_Service                                       smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthResponse_NextToken                                     smithy.SchemaExtensions
-	eDescribeResourceCollectionHealthResponse_Tags                                          smithy.SchemaExtensions
-	eDescribeServiceIntegrationRequest                                                      smithy.SchemaExtensions
-	eDescribeServiceIntegrationResponse                                                     smithy.SchemaExtensions
-	eDescribeServiceIntegrationResponse_ServiceIntegration                                  smithy.SchemaExtensions
-	eGetCostEstimationRequest                                                               smithy.SchemaExtensions
-	eGetCostEstimationRequest_NextToken                                                     smithy.SchemaExtensions
-	eGetCostEstimationResponse                                                              smithy.SchemaExtensions
-	eGetCostEstimationResponse_ResourceCollection                                           smithy.SchemaExtensions
-	eGetCostEstimationResponse_Status                                                       smithy.SchemaExtensions
-	eGetCostEstimationResponse_Costs                                                        smithy.SchemaExtensions
-	eGetCostEstimationResponse_TimeRange                                                    smithy.SchemaExtensions
-	eGetCostEstimationResponse_TotalCost                                                    smithy.SchemaExtensions
-	eGetCostEstimationResponse_NextToken                                                    smithy.SchemaExtensions
-	eGetResourceCollectionRequest                                                           smithy.SchemaExtensions
-	eGetResourceCollectionRequest_ResourceCollectionType                                    smithy.SchemaExtensions
-	eGetResourceCollectionRequest_NextToken                                                 smithy.SchemaExtensions
-	eGetResourceCollectionResponse                                                          smithy.SchemaExtensions
-	eGetResourceCollectionResponse_ResourceCollection                                       smithy.SchemaExtensions
-	eGetResourceCollectionResponse_NextToken                                                smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest                                                         smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest_InsightId                                               smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest_StartTimeRange                                          smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest_MaxResults                                              smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest_NextToken                                               smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest_AccountId                                               smithy.SchemaExtensions
-	eListAnomaliesForInsightRequest_Filters                                                 smithy.SchemaExtensions
-	eListAnomaliesForInsightResponse                                                        smithy.SchemaExtensions
-	eListAnomaliesForInsightResponse_ProactiveAnomalies                                     smithy.SchemaExtensions
-	eListAnomaliesForInsightResponse_ReactiveAnomalies                                      smithy.SchemaExtensions
-	eListAnomaliesForInsightResponse_NextToken                                              smithy.SchemaExtensions
-	eListAnomalousLogGroupsRequest                                                          smithy.SchemaExtensions
-	eListAnomalousLogGroupsRequest_InsightId                                                smithy.SchemaExtensions
-	eListAnomalousLogGroupsRequest_MaxResults                                               smithy.SchemaExtensions
-	eListAnomalousLogGroupsRequest_NextToken                                                smithy.SchemaExtensions
-	eListAnomalousLogGroupsResponse                                                         smithy.SchemaExtensions
-	eListAnomalousLogGroupsResponse_InsightId                                               smithy.SchemaExtensions
-	eListAnomalousLogGroupsResponse_AnomalousLogGroups                                      smithy.SchemaExtensions
-	eListAnomalousLogGroupsResponse_NextToken                                               smithy.SchemaExtensions
-	eListEventsRequest                                                                      smithy.SchemaExtensions
-	eListEventsRequest_Filters                                                              smithy.SchemaExtensions
-	eListEventsRequest_MaxResults                                                           smithy.SchemaExtensions
-	eListEventsRequest_NextToken                                                            smithy.SchemaExtensions
-	eListEventsRequest_AccountId                                                            smithy.SchemaExtensions
-	eListEventsResponse                                                                     smithy.SchemaExtensions
-	eListEventsResponse_Events                                                              smithy.SchemaExtensions
-	eListEventsResponse_NextToken                                                           smithy.SchemaExtensions
-	eListInsightsRequest                                                                    smithy.SchemaExtensions
-	eListInsightsRequest_StatusFilter                                                       smithy.SchemaExtensions
-	eListInsightsRequest_MaxResults                                                         smithy.SchemaExtensions
-	eListInsightsRequest_NextToken                                                          smithy.SchemaExtensions
-	eListInsightsResponse                                                                   smithy.SchemaExtensions
-	eListInsightsResponse_ProactiveInsights                                                 smithy.SchemaExtensions
-	eListInsightsResponse_ReactiveInsights                                                  smithy.SchemaExtensions
-	eListInsightsResponse_NextToken                                                         smithy.SchemaExtensions
-	eListMonitoredResourcesRequest                                                          smithy.SchemaExtensions
-	eListMonitoredResourcesRequest_Filters                                                  smithy.SchemaExtensions
-	eListMonitoredResourcesRequest_MaxResults                                               smithy.SchemaExtensions
-	eListMonitoredResourcesRequest_NextToken                                                smithy.SchemaExtensions
-	eListMonitoredResourcesResponse                                                         smithy.SchemaExtensions
-	eListMonitoredResourcesResponse_MonitoredResourceIdentifiers                            smithy.SchemaExtensions
-	eListMonitoredResourcesResponse_NextToken                                               smithy.SchemaExtensions
-	eListNotificationChannelsRequest                                                        smithy.SchemaExtensions
-	eListNotificationChannelsRequest_NextToken                                              smithy.SchemaExtensions
-	eListNotificationChannelsResponse                                                       smithy.SchemaExtensions
-	eListNotificationChannelsResponse_Channels                                              smithy.SchemaExtensions
-	eListNotificationChannelsResponse_NextToken                                             smithy.SchemaExtensions
-	eListOrganizationInsightsRequest                                                        smithy.SchemaExtensions
-	eListOrganizationInsightsRequest_StatusFilter                                           smithy.SchemaExtensions
-	eListOrganizationInsightsRequest_MaxResults                                             smithy.SchemaExtensions
-	eListOrganizationInsightsRequest_AccountIds                                             smithy.SchemaExtensions
-	eListOrganizationInsightsRequest_OrganizationalUnitIds                                  smithy.SchemaExtensions
-	eListOrganizationInsightsRequest_NextToken                                              smithy.SchemaExtensions
-	eListOrganizationInsightsResponse                                                       smithy.SchemaExtensions
-	eListOrganizationInsightsResponse_ProactiveInsights                                     smithy.SchemaExtensions
-	eListOrganizationInsightsResponse_ReactiveInsights                                      smithy.SchemaExtensions
-	eListOrganizationInsightsResponse_NextToken                                             smithy.SchemaExtensions
-	eListRecommendationsRequest                                                             smithy.SchemaExtensions
-	eListRecommendationsRequest_InsightId                                                   smithy.SchemaExtensions
-	eListRecommendationsRequest_NextToken                                                   smithy.SchemaExtensions
-	eListRecommendationsRequest_Locale                                                      smithy.SchemaExtensions
-	eListRecommendationsRequest_AccountId                                                   smithy.SchemaExtensions
-	eListRecommendationsResponse                                                            smithy.SchemaExtensions
-	eListRecommendationsResponse_Recommendations                                            smithy.SchemaExtensions
-	eListRecommendationsResponse_NextToken                                                  smithy.SchemaExtensions
-	ePutFeedbackRequest                                                                     smithy.SchemaExtensions
-	ePutFeedbackRequest_InsightFeedback                                                     smithy.SchemaExtensions
-	ePutFeedbackResponse                                                                    smithy.SchemaExtensions
-	eRemoveNotificationChannelRequest                                                       smithy.SchemaExtensions
-	eRemoveNotificationChannelRequest_Id                                                    smithy.SchemaExtensions
-	eRemoveNotificationChannelResponse                                                      smithy.SchemaExtensions
-	eSearchInsightsRequest                                                                  smithy.SchemaExtensions
-	eSearchInsightsRequest_StartTimeRange                                                   smithy.SchemaExtensions
-	eSearchInsightsRequest_Filters                                                          smithy.SchemaExtensions
-	eSearchInsightsRequest_MaxResults                                                       smithy.SchemaExtensions
-	eSearchInsightsRequest_NextToken                                                        smithy.SchemaExtensions
-	eSearchInsightsRequest_Type                                                             smithy.SchemaExtensions
-	eSearchInsightsResponse                                                                 smithy.SchemaExtensions
-	eSearchInsightsResponse_ProactiveInsights                                               smithy.SchemaExtensions
-	eSearchInsightsResponse_ReactiveInsights                                                smithy.SchemaExtensions
-	eSearchInsightsResponse_NextToken                                                       smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest                                                      smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest_AccountIds                                           smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest_StartTimeRange                                       smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest_Filters                                              smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest_MaxResults                                           smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest_NextToken                                            smithy.SchemaExtensions
-	eSearchOrganizationInsightsRequest_Type                                                 smithy.SchemaExtensions
-	eSearchOrganizationInsightsResponse                                                     smithy.SchemaExtensions
-	eSearchOrganizationInsightsResponse_ProactiveInsights                                   smithy.SchemaExtensions
-	eSearchOrganizationInsightsResponse_ReactiveInsights                                    smithy.SchemaExtensions
-	eSearchOrganizationInsightsResponse_NextToken                                           smithy.SchemaExtensions
-	eStartCostEstimationRequest                                                             smithy.SchemaExtensions
-	eStartCostEstimationRequest_ResourceCollection                                          smithy.SchemaExtensions
-	eStartCostEstimationRequest_ClientToken                                                 smithy.SchemaExtensions
-	eStartCostEstimationResponse                                                            smithy.SchemaExtensions
-	eUpdateEventSourcesConfigRequest                                                        smithy.SchemaExtensions
-	eUpdateEventSourcesConfigRequest_EventSources                                           smithy.SchemaExtensions
-	eUpdateEventSourcesConfigResponse                                                       smithy.SchemaExtensions
-	eUpdateResourceCollectionRequest                                                        smithy.SchemaExtensions
-	eUpdateResourceCollectionRequest_Action                                                 smithy.SchemaExtensions
-	eUpdateResourceCollectionRequest_ResourceCollection                                     smithy.SchemaExtensions
-	eUpdateResourceCollectionResponse                                                       smithy.SchemaExtensions
-	eUpdateServiceIntegrationRequest                                                        smithy.SchemaExtensions
-	eUpdateServiceIntegrationRequest_ServiceIntegration                                     smithy.SchemaExtensions
-	eUpdateServiceIntegrationResponse                                                       smithy.SchemaExtensions
+const ns = "com.amazonaws.devopsguru"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddNotificationChannel                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AddNotificationChannel"}
-	iDeleteInsight                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DeleteInsight"}
-	iDescribeAccountHealth                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAccountHealth"}
-	iDescribeAccountOverview                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAccountOverview"}
-	iDescribeAnomaly                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAnomaly"}
-	iDescribeEventSourcesConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeEventSourcesConfig"}
-	iDescribeFeedback                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeFeedback"}
-	iDescribeInsight                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeInsight"}
-	iDescribeOrganizationHealth                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationHealth"}
-	iDescribeOrganizationOverview                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationOverview"}
-	iDescribeOrganizationResourceCollectionHealth            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationResourceCollectionHealth"}
-	iDescribeResourceCollectionHealth                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeResourceCollectionHealth"}
-	iDescribeServiceIntegration                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeServiceIntegration"}
-	iGetCostEstimation                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "GetCostEstimation"}
-	iGetResourceCollection                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "GetResourceCollection"}
-	iListAnomaliesForInsight                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomaliesForInsight"}
-	iListAnomalousLogGroups                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomalousLogGroups"}
-	iListEvents                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListEvents"}
-	iListInsights                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsights"}
-	iListMonitoredResources                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListMonitoredResources"}
-	iListNotificationChannels                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListNotificationChannels"}
-	iListOrganizationInsights                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListOrganizationInsights"}
-	iListRecommendations                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListRecommendations"}
-	iPutFeedback                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PutFeedback"}
-	iRemoveNotificationChannel                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RemoveNotificationChannel"}
-	iSearchInsights                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchInsights"}
-	iSearchOrganizationInsights                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchOrganizationInsights"}
-	iStartCostEstimation                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "StartCostEstimation"}
-	iUpdateEventSourcesConfig                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateEventSourcesConfig"}
-	iUpdateResourceCollection                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateResourceCollection"}
-	iUpdateServiceIntegration                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateServiceIntegration"}
-	i_CapstoneControlPlaneService                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CapstoneControlPlaneService"}
-	iAccessDeniedException                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AccessDeniedException"}
-	iAccountHealth                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AccountHealth"}
-	i_AccountHealths                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AccountHealths"}
-	i_AccountIdList                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AccountIdList"}
-	iAccountInsightHealth                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AccountInsightHealth"}
-	iAmazonCodeGuruProfilerIntegration                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AmazonCodeGuruProfilerIntegration"}
-	i_AnalyzedResourceCount                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnalyzedResourceCount"}
-	iAnomalousLogGroup                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalousLogGroup"}
-	i_AnomalousLogGroups                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalousLogGroups"}
-	i_AnomalyDescription                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyDescription"}
-	i_AnomalyId                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyId"}
-	i_AnomalyLimit                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyLimit"}
-	i_AnomalyName                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyName"}
-	iAnomalyReportedTimeRange                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyReportedTimeRange"}
-	iAnomalyResource                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyResource"}
-	i_AnomalyResources                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyResources"}
-	iAnomalySeverity                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalySeverity"}
-	i_AnomalySource                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalySource"}
-	iAnomalySourceDetails                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalySourceDetails"}
-	iAnomalySourceMetadata                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalySourceMetadata"}
-	iAnomalyStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyStatus"}
-	iAnomalyTimeRange                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyTimeRange"}
-	iAnomalyType                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AnomalyType"}
-	i_AppBoundaryKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AppBoundaryKey"}
-	i_AssociatedResourceArns                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AssociatedResourceArns"}
-	i_AwsAccountId                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AwsAccountId"}
-	i_Channels                                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Channels"}
-	i_ClientToken                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ClientToken"}
-	iCloudFormationCollection                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudFormationCollection"}
-	iCloudFormationCollectionFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudFormationCollectionFilter"}
-	iCloudFormationCostEstimationResourceCollectionFilter    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudFormationCostEstimationResourceCollectionFilter"}
-	iCloudFormationHealth                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudFormationHealth"}
-	i_CloudFormationHealths                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudFormationHealths"}
-	iCloudWatchMetricDataStatusCode                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricDataStatusCode"}
-	iCloudWatchMetricsDataSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDataSummary"}
-	iCloudWatchMetricsDetail                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDetail"}
-	i_CloudWatchMetricsDetails                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDetails"}
-	iCloudWatchMetricsDimension                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDimension"}
-	i_CloudWatchMetricsDimensionName                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDimensionName"}
-	i_CloudWatchMetricsDimensions                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDimensions"}
-	i_CloudWatchMetricsDimensionValue                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsDimensionValue"}
-	i_CloudWatchMetricsMetricName                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsMetricName"}
-	i_CloudWatchMetricsNamespace                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsNamespace"}
-	i_CloudWatchMetricsPeriod                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsPeriod"}
-	iCloudWatchMetricsStat                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsStat"}
-	i_CloudWatchMetricsUnit                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CloudWatchMetricsUnit"}
-	iConflictException                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ConflictException"}
-	i_Cost                                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Cost"}
-	iCostEstimationResourceCollectionFilter                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationResourceCollectionFilter"}
-	i_CostEstimationServiceResourceCount                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationServiceResourceCount"}
-	iCostEstimationServiceResourceState                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationServiceResourceState"}
-	i_CostEstimationStackNames                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationStackNames"}
-	iCostEstimationStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationStatus"}
-	i_CostEstimationTagValues                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationTagValues"}
-	iCostEstimationTimeRange                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "CostEstimationTimeRange"}
-	iEndTimeRange                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EndTimeRange"}
-	i_ErrorMessageString                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ErrorMessageString"}
-	i_ErrorNameString                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ErrorNameString"}
-	i_ErrorQuotaCodeString                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ErrorQuotaCodeString"}
-	i_ErrorServiceCodeString                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ErrorServiceCodeString"}
-	iEvent                                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Event"}
-	iEventClass                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventClass"}
-	iEventDataSource                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventDataSource"}
-	i_EventId                                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventId"}
-	i_EventName                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventName"}
-	iEventResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventResource"}
-	i_EventResourceArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventResourceArn"}
-	i_EventResourceName                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventResourceName"}
-	i_EventResources                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventResources"}
-	i_EventResourceType                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventResourceType"}
-	i_Events                                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Events"}
-	i_EventSource                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventSource"}
-	iEventSourceOptInStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventSourceOptInStatus"}
-	iEventSourcesConfig                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventSourcesConfig"}
-	iEventTimeRange                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "EventTimeRange"}
-	i_Explanation                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Explanation"}
-	i_InsightDescription                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightDescription"}
-	iInsightFeedback                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightFeedback"}
-	iInsightFeedbackOption                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightFeedbackOption"}
-	iInsightHealth                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightHealth"}
-	i_InsightId                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightId"}
-	i_InsightName                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightName"}
-	i_InsightSeverities                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightSeverities"}
-	iInsightSeverity                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightSeverity"}
-	iInsightStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightStatus"}
-	i_InsightStatuses                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightStatuses"}
-	iInsightTimeRange                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightTimeRange"}
-	iInsightType                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InsightType"}
-	iInternalServerException                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "InternalServerException"}
-	i_KMSKeyId                                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "KMSKeyId"}
-	iKMSServerSideEncryptionIntegration                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "KMSServerSideEncryptionIntegration"}
-	iKMSServerSideEncryptionIntegrationConfig                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "KMSServerSideEncryptionIntegrationConfig"}
-	iListAnomaliesForInsightFilters                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomaliesForInsightFilters"}
-	i_ListAnomaliesForInsightMaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomaliesForInsightMaxResults"}
-	i_ListAnomalousLogGroupsMaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomalousLogGroupsMaxResults"}
-	iListEventsFilters                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListEventsFilters"}
-	i_ListEventsMaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListEventsMaxResults"}
-	i_ListInsightsAccountIdList                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsAccountIdList"}
-	iListInsightsAnyStatusFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsAnyStatusFilter"}
-	iListInsightsClosedStatusFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsClosedStatusFilter"}
-	i_ListInsightsMaxResults                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsMaxResults"}
-	iListInsightsOngoingStatusFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsOngoingStatusFilter"}
-	i_ListInsightsOrganizationalUnitIdList                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsOrganizationalUnitIdList"}
-	iListInsightsStatusFilter                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsStatusFilter"}
-	iListMonitoredResourcesFilters                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListMonitoredResourcesFilters"}
-	i_ListMonitoredResourcesMaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListMonitoredResourcesMaxResults"}
-	iLocale                                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Locale"}
-	iLogAnomalyClass                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogAnomalyClass"}
-	i_LogAnomalyClasses                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogAnomalyClasses"}
-	iLogAnomalyShowcase                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogAnomalyShowcase"}
-	i_LogAnomalyShowcases                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogAnomalyShowcases"}
-	i_LogAnomalyToken                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogAnomalyToken"}
-	iLogAnomalyType                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogAnomalyType"}
-	i_LogEventId                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogEventId"}
-	i_LogGroupName                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogGroupName"}
-	iLogsAnomalyDetectionIntegration                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogsAnomalyDetectionIntegration"}
-	iLogsAnomalyDetectionIntegrationConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogsAnomalyDetectionIntegrationConfig"}
-	i_LogStreamName                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "LogStreamName"}
-	i_MeanTimeToRecoverInMilliseconds                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "MeanTimeToRecoverInMilliseconds"}
-	i_MetricValue                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "MetricValue"}
-	iMonitoredResourceIdentifier                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "MonitoredResourceIdentifier"}
-	i_MonitoredResourceIdentifiers                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "MonitoredResourceIdentifiers"}
-	i_MonitoredResourceName                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "MonitoredResourceName"}
-	iNotificationChannel                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NotificationChannel"}
-	iNotificationChannelConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NotificationChannelConfig"}
-	i_NotificationChannelId                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NotificationChannelId"}
-	iNotificationFilterConfig                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NotificationFilterConfig"}
-	iNotificationMessageType                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NotificationMessageType"}
-	i_NotificationMessageTypes                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NotificationMessageTypes"}
-	i_NumberOfLogLinesOccurrences                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumberOfLogLinesOccurrences"}
-	i_NumberOfLogLinesScanned                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumberOfLogLinesScanned"}
-	i_NumMetricsAnalyzed                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumMetricsAnalyzed"}
-	i_NumOpenProactiveInsights                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumOpenProactiveInsights"}
-	i_NumOpenReactiveInsights                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumOpenReactiveInsights"}
-	i_NumProactiveInsights                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumProactiveInsights"}
-	i_NumReactiveInsights                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "NumReactiveInsights"}
-	iOpsCenterIntegration                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OpsCenterIntegration"}
-	iOpsCenterIntegrationConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OpsCenterIntegrationConfig"}
-	iOptInStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OptInStatus"}
-	i_OrganizationalUnitId                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OrganizationalUnitId"}
-	i_OrganizationalUnitIdList                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OrganizationalUnitIdList"}
-	i_OrganizationResourceCollectionMaxResults               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OrganizationResourceCollectionMaxResults"}
-	iOrganizationResourceCollectionType                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "OrganizationResourceCollectionType"}
-	i_PerformanceInsightsMetricDimension                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricDimension"}
-	iPerformanceInsightsMetricDimensionGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricDimensionGroup"}
-	i_PerformanceInsightsMetricDimensions                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricDimensions"}
-	i_PerformanceInsightsMetricDisplayName                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricDisplayName"}
-	i_PerformanceInsightsMetricFilterKey                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricFilterKey"}
-	i_PerformanceInsightsMetricFilterMap                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricFilterMap"}
-	i_PerformanceInsightsMetricFilterValue                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricFilterValue"}
-	i_PerformanceInsightsMetricGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricGroup"}
-	i_PerformanceInsightsMetricLimitInteger                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricLimitInteger"}
-	i_PerformanceInsightsMetricName                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricName"}
-	iPerformanceInsightsMetricQuery                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricQuery"}
-	iPerformanceInsightsMetricsDetail                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricsDetail"}
-	i_PerformanceInsightsMetricsDetails                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricsDetails"}
-	i_PerformanceInsightsMetricUnit                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsMetricUnit"}
-	iPerformanceInsightsReferenceComparisonValues            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsReferenceComparisonValues"}
-	iPerformanceInsightsReferenceData                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsReferenceData"}
-	i_PerformanceInsightsReferenceDataList                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsReferenceDataList"}
-	iPerformanceInsightsReferenceMetric                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsReferenceMetric"}
-	i_PerformanceInsightsReferenceName                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsReferenceName"}
-	iPerformanceInsightsReferenceScalar                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsReferenceScalar"}
-	iPerformanceInsightsStat                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsStat"}
-	i_PerformanceInsightsStats                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsStats"}
-	i_PerformanceInsightsStatType                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsStatType"}
-	i_PerformanceInsightsValueDouble                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PerformanceInsightsValueDouble"}
-	iPredictionTimeRange                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PredictionTimeRange"}
-	i_ProactiveAnomalies                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveAnomalies"}
-	iProactiveAnomaly                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveAnomaly"}
-	iProactiveAnomalySummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveAnomalySummary"}
-	iProactiveInsight                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveInsight"}
-	i_ProactiveInsights                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveInsights"}
-	iProactiveInsightSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveInsightSummary"}
-	i_ProactiveOrganizationInsights                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveOrganizationInsights"}
-	iProactiveOrganizationInsightSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ProactiveOrganizationInsightSummary"}
-	i_ReactiveAnomalies                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveAnomalies"}
-	iReactiveAnomaly                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveAnomaly"}
-	iReactiveAnomalySummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveAnomalySummary"}
-	iReactiveInsight                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveInsight"}
-	i_ReactiveInsights                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveInsights"}
-	iReactiveInsightSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveInsightSummary"}
-	i_ReactiveOrganizationInsights                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveOrganizationInsights"}
-	iReactiveOrganizationInsightSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ReactiveOrganizationInsightSummary"}
-	iRecommendation                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Recommendation"}
-	i_RecommendationCategory                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationCategory"}
-	i_RecommendationDescription                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationDescription"}
-	i_RecommendationLink                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationLink"}
-	i_RecommendationName                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationName"}
-	i_RecommendationReason                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationReason"}
-	i_RecommendationRelatedAnomalies                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomalies"}
-	iRecommendationRelatedAnomaly                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomaly"}
-	iRecommendationRelatedAnomalyResource                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomalyResource"}
-	i_RecommendationRelatedAnomalyResourceName               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomalyResourceName"}
-	i_RecommendationRelatedAnomalyResources                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomalyResources"}
-	i_RecommendationRelatedAnomalyResourceType               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomalyResourceType"}
-	iRecommendationRelatedAnomalySourceDetail                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedAnomalySourceDetail"}
-	iRecommendationRelatedCloudWatchMetricsSourceDetail      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedCloudWatchMetricsSourceDetail"}
-	i_RecommendationRelatedCloudWatchMetricsSourceDetails    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedCloudWatchMetricsSourceDetails"}
-	i_RecommendationRelatedCloudWatchMetricsSourceMetricName = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedCloudWatchMetricsSourceMetricName"}
-	i_RecommendationRelatedCloudWatchMetricsSourceNamespace  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedCloudWatchMetricsSourceNamespace"}
-	iRecommendationRelatedEvent                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEvent"}
-	i_RecommendationRelatedEventName                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEventName"}
-	iRecommendationRelatedEventResource                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEventResource"}
-	i_RecommendationRelatedEventResourceName                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEventResourceName"}
-	i_RecommendationRelatedEventResources                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEventResources"}
-	i_RecommendationRelatedEventResourceType                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEventResourceType"}
-	i_RecommendationRelatedEvents                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RecommendationRelatedEvents"}
-	i_Recommendations                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Recommendations"}
-	i_RelatedAnomalySourceDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RelatedAnomalySourceDetails"}
-	i_ResourceArn                                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceArn"}
-	iResourceCollection                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceCollection"}
-	iResourceCollectionFilter                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceCollectionFilter"}
-	iResourceCollectionType                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceCollectionType"}
-	i_ResourceHours                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceHours"}
-	i_ResourceIdString                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceIdString"}
-	i_ResourceIdType                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceIdType"}
-	i_ResourceName                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceName"}
-	iResourceNotFoundException                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceNotFoundException"}
-	iResourcePermission                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourcePermission"}
-	i_ResourceType                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceType"}
-	iResourceTypeFilter                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceTypeFilter"}
-	i_ResourceTypeFilters                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ResourceTypeFilters"}
-	i_RetryAfterSeconds                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RetryAfterSeconds"}
-	i_SearchInsightsAccountIdList                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchInsightsAccountIdList"}
-	iSearchInsightsFilters                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchInsightsFilters"}
-	i_SearchInsightsMaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchInsightsMaxResults"}
-	iSearchOrganizationInsightsFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchOrganizationInsightsFilters"}
-	i_SearchOrganizationInsightsMaxResults                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchOrganizationInsightsMaxResults"}
-	iServerSideEncryptionType                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServerSideEncryptionType"}
-	iServiceCollection                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceCollection"}
-	iServiceHealth                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceHealth"}
-	i_ServiceHealths                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceHealths"}
-	iServiceInsightHealth                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceInsightHealth"}
-	iServiceIntegrationConfig                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceIntegrationConfig"}
-	iServiceName                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceName"}
-	i_ServiceNames                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceNames"}
-	iServiceQuotaExceededException                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceQuotaExceededException"}
-	iServiceResourceCost                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceResourceCost"}
-	i_ServiceResourceCosts                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ServiceResourceCosts"}
-	iSnsChannelConfig                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SnsChannelConfig"}
-	i_SsmOpsItemId                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SsmOpsItemId"}
-	i_StackName                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "StackName"}
-	i_StackNames                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "StackNames"}
-	iStartTimeRange                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "StartTimeRange"}
-	iTagCollection                                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagCollection"}
-	iTagCollectionFilter                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagCollectionFilter"}
-	i_TagCollectionFilters                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagCollectionFilters"}
-	i_TagCollections                                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagCollections"}
-	iTagCostEstimationResourceCollectionFilter               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagCostEstimationResourceCollectionFilter"}
-	i_TagCostEstimationResourceCollectionFilters             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagCostEstimationResourceCollectionFilters"}
-	iTagHealth                                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagHealth"}
-	i_TagHealths                                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagHealths"}
-	i_TagValue                                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagValue"}
-	i_TagValues                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TagValues"}
-	iThrottlingException                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ThrottlingException"}
-	i_Timestamp                                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "Timestamp"}
-	iTimestampMetricValuePair                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TimestampMetricValuePair"}
-	i_TimestampMetricValuePairList                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TimestampMetricValuePairList"}
-	i_TopicArn                                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "TopicArn"}
-	iUpdateCloudFormationCollectionFilter                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateCloudFormationCollectionFilter"}
-	iUpdateResourceCollectionAction                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateResourceCollectionAction"}
-	iUpdateResourceCollectionFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateResourceCollectionFilter"}
-	iUpdateServiceIntegrationConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateServiceIntegrationConfig"}
-	i_UpdateStackNames                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateStackNames"}
-	iUpdateTagCollectionFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateTagCollectionFilter"}
-	i_UpdateTagCollectionFilters                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateTagCollectionFilters"}
-	i_UpdateTagValues                                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateTagValues"}
-	i_UuidNextToken                                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UuidNextToken"}
-	iValidationException                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ValidationException"}
-	iValidationExceptionField                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFields                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ValidationExceptionFields"}
-	iValidationExceptionReason                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ValidationExceptionReason"}
-	iAddNotificationChannelRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AddNotificationChannelRequest"}
-	iAddNotificationChannelResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "AddNotificationChannelResponse"}
-	iDeleteInsightRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DeleteInsightRequest"}
-	iDeleteInsightResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DeleteInsightResponse"}
-	iDescribeAccountHealthRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAccountHealthRequest"}
-	iDescribeAccountHealthResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAccountHealthResponse"}
-	iDescribeAccountOverviewRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAccountOverviewRequest"}
-	iDescribeAccountOverviewResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAccountOverviewResponse"}
-	iDescribeAnomalyRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAnomalyRequest"}
-	iDescribeAnomalyResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeAnomalyResponse"}
-	iDescribeEventSourcesConfigRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeEventSourcesConfigRequest"}
-	iDescribeEventSourcesConfigResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeEventSourcesConfigResponse"}
-	iDescribeFeedbackRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeFeedbackRequest"}
-	iDescribeFeedbackResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeFeedbackResponse"}
-	iDescribeInsightRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeInsightRequest"}
-	iDescribeInsightResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeInsightResponse"}
-	iDescribeOrganizationHealthRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationHealthRequest"}
-	iDescribeOrganizationHealthResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationHealthResponse"}
-	iDescribeOrganizationOverviewRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationOverviewRequest"}
-	iDescribeOrganizationOverviewResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationOverviewResponse"}
-	iDescribeOrganizationResourceCollectionHealthRequest     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationResourceCollectionHealthRequest"}
-	iDescribeOrganizationResourceCollectionHealthResponse    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeOrganizationResourceCollectionHealthResponse"}
-	iDescribeResourceCollectionHealthRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeResourceCollectionHealthRequest"}
-	iDescribeResourceCollectionHealthResponse                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeResourceCollectionHealthResponse"}
-	iDescribeServiceIntegrationRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeServiceIntegrationRequest"}
-	iDescribeServiceIntegrationResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "DescribeServiceIntegrationResponse"}
-	iGetCostEstimationRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "GetCostEstimationRequest"}
-	iGetCostEstimationResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "GetCostEstimationResponse"}
-	iGetResourceCollectionRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "GetResourceCollectionRequest"}
-	iGetResourceCollectionResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "GetResourceCollectionResponse"}
-	iListAnomaliesForInsightRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomaliesForInsightRequest"}
-	iListAnomaliesForInsightResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomaliesForInsightResponse"}
-	iListAnomalousLogGroupsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomalousLogGroupsRequest"}
-	iListAnomalousLogGroupsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListAnomalousLogGroupsResponse"}
-	iListEventsRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListEventsRequest"}
-	iListEventsResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListEventsResponse"}
-	iListInsightsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsRequest"}
-	iListInsightsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListInsightsResponse"}
-	iListMonitoredResourcesRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListMonitoredResourcesRequest"}
-	iListMonitoredResourcesResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListMonitoredResourcesResponse"}
-	iListNotificationChannelsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListNotificationChannelsRequest"}
-	iListNotificationChannelsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListNotificationChannelsResponse"}
-	iListOrganizationInsightsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListOrganizationInsightsRequest"}
-	iListOrganizationInsightsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListOrganizationInsightsResponse"}
-	iListRecommendationsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListRecommendationsRequest"}
-	iListRecommendationsResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "ListRecommendationsResponse"}
-	iPutFeedbackRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PutFeedbackRequest"}
-	iPutFeedbackResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "PutFeedbackResponse"}
-	iRemoveNotificationChannelRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RemoveNotificationChannelRequest"}
-	iRemoveNotificationChannelResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "RemoveNotificationChannelResponse"}
-	iSearchInsightsRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchInsightsRequest"}
-	iSearchInsightsResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchInsightsResponse"}
-	iSearchOrganizationInsightsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchOrganizationInsightsRequest"}
-	iSearchOrganizationInsightsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "SearchOrganizationInsightsResponse"}
-	iStartCostEstimationRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "StartCostEstimationRequest"}
-	iStartCostEstimationResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "StartCostEstimationResponse"}
-	iUpdateEventSourcesConfigRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateEventSourcesConfigRequest"}
-	iUpdateEventSourcesConfigResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateEventSourcesConfigResponse"}
-	iUpdateResourceCollectionRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateResourceCollectionRequest"}
-	iUpdateResourceCollectionResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateResourceCollectionResponse"}
-	iUpdateServiceIntegrationRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateServiceIntegrationRequest"}
-	iUpdateServiceIntegrationResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.devopsguru", Name: "UpdateServiceIntegrationResponse"}
-	pUnit                                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var epw6g,
+	eJh6i,
+	ePxPe,
+	eIumn,
+	eeEuq,
+	ewDSw,
+	e0rFQ,
+	erBkt,
+	ehEDx,
+	eOwp3,
+	eEBeU,
+	eYZ4z,
+	ecXlR,
+	eruMd,
+	eV7I1,
+	evJ6U,
+	exe63,
+	eF2TR,
+	eqKL1,
+	eYXmN,
+	eJjnL,
+	ev95s,
+	eMRc5,
+	eIVgl,
+	eSc1g,
+	efgub,
+	e23p8,
+	eGHE9,
+	eZqzT,
+	eHGnF,
+	eRGD2,
+	eXnjS,
+	erhKV, exSnA,
+	exqG2, eOoBC, eEZSu,
+	eFj5P, eetEA,
+	ee5n1, e9Uku,
+	eYOBw, e5YrT, eQAwk,
+	eDdCR, eSfEq,
+	eYfc4,
+	eCHEZ, epKaU, eTMmD, etvDI, e7sWJ, eiFYm,
+	eSRNx, ezoxd,
+	eey3p,
+	eGqkD,
+	efOOE,
+	eUuoq,
+	e876S, eX095, evqLL,
+	epFGF, efGTQ, eCeMY,
+	ev2fU, eqgeC,
+	elSTr, ewyvX, ee55d, ewNOJ,
+	eW5SQ,
+	el49F, e5wBE, eQQPN,
+	eKjdG, eBws2, eU1bm, exJAV,
+	enIC8, e4KCR, eDg0n,
+	ec4o1, e7G8z, ewmAX,
+	eIBjH, eBYdB, euWMi,
+	e0L2T,
+	e2mze, eMi03,
+	e4vtH,
+	eR0QY, eBnMm,
+	eMQq9,
+	ebOpt, ezptU,
+	eupao, eeQo4,
+	eAGjY, eiKRo,
+	elTrd, eDn33, efUPf, e4u5B,
+	etT7g, eCIzb,
+	eeCF9, eBsD8, ek2ii, el8Ck,
+	eTMcd, eXDSN, eXRgx,
+	eU9eb, emvCq, ejkO1, eiEGL, eeF2O, eJRN9, eeLCI, eus82,
+	ekYeC, ekeNk,
+	efKQM, euQ1u, ejIS5,
+	e64jY,
+	eWqRz, ekzG2,
+	epjBU,
+	eixqY,
+	eQQTt,
+	eBuCb,
+	enmC5, ebsrt, eVKxd, eFI4F, e83KH, eoRnb, eM1S4, ezArN, e4Dv6,
+	eQrng,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	eBbwy,
+	e6fn2, epLl9, e3KMd,
+	eIeDv,
+	eY43B, eNBEY, e5s4S,
+	eMl6R, e81uE,
+	ekuX7, e9kFv, eV0zL,
+	ejZ9y, eJvgQ,
+	emqVe, eKgAo, eOEKE,
+	eNCjX, ei7ww, eDmnt,
+	eQh9f,
+	ehzbE,
+	eI3wb,
+	eNij3,
+	eo44t, eRfyC, eKlGb, eSTla, e5skQ, eut1L, eLmi2, eEeQj, enMmE,
+	eB59d, eXkes, eZFiD, eGftt, ebZTD, e1owg,
+	eluDD, eVfFt, esGDl,
+	eHUnT,
+	e4AmB,
+	e12Er, eebf8, e0F4v, exCTc,
+	emkU2,
+	etVrM,
+	eom9C, eqbIa,
+	eOBa9,
+	ezw7a, ew92U,
+	eRTRU,
+	e0FQG, eSjxG, erSjD,
+	eBo8i, eROhu,
+	eHIrK, emE3W, eMAZ3,
+	eVTso,
+	eFJGZ,
+	eOc0L, ePcC6, e5huO,
+	eW4T8, eA2bA, eGcSg, eaLfi, ehTA9, emylu,
+	e9p3s, eJYLS, enzGh, eCrQc,
+	eokXf,
+	eKiqU,
+	e2ebi, eT71T,
+	eZRyn, erjYq, eyCr6, eORmT,
+	e7vIh, ej7to, eT1dj,
+	esyJu, eZcxu,
+	eVARh, eOaev, ex34Z,
+	eryLN, ezgUP, ep68K,
+	ew1MU, evx6u, e0cRp,
+	eB9xG,
+	eLWlL, eLMqU, eqYK8, e3lLl,
+	emppi, eAxdm, euhuG, erj1j,
+	eTRfC, eQ9CZ,
+	ecLEC,
+	exl6U,
+	eCfHV, ewdY7, eiJ83, el4Vl, ejXD5, eKG3n, ebZ9H,
+	ekdGN,
+	e5py4, eKQUf,
+	eJtZn, ebNft, eguqm,
+	eED3S, eKASo, eOZzp,
+	eKqx7,
+	eqgOY, eEDSy,
+	eqx7R, eM95E,
+	e4hgi, eVUre, eXOed, e3jGg,
+	eoibC, e3ZED, eZxQG,
+	e5zxs,
+	e41er, efPTc, eU6uh, eCYDC, eX9Sd, eptbV, e0ZUl, eF11i, ekKgV, eut0G, eLFUM, e9PLN,
+	eI5ld, eGgWV, eAwYX, esiME, eFNoB, eIfGr, eSFqL, e05xi,
+	eLOW3, eoLXs,
+	eB4mZ, ek591,
+	eT7fj, eNgCG,
+	eJ0kk,
+	e6u6l, eY492, e6csY, equ7B, eqzBb, euKTA, eCcGg, ex5Z9, ehVyG,
+	encXC,
+	eVpG3,
+	egyF4, eCAzK,
+	eqHeo, eBqyD,
+	esFAF,
+	eyNcJ,
+	eIRbA,
+	ePGfN, eVEaj, eq3fh, eSDWA, ebRhS, efP40,
+	etIW2, e0zOD,
+	eM3F3,
+	eCnIN, eOyRw, ePAgx,
+	eluK1, enhZI, ecZM6,
+	eYiTI,
+	eKkHU, eOmbl, eGsvy,
+	e99hv, eD9s9, ePupi, eosXL, ecjoM, eD9OF,
+	e9jEq, e8PEL,
+	ezq8C,
+	evlB0,
+	ed8dT,
+	eIdhD,
+	ecImE,
+	eFCUX,
+	eAF77,
+	eVT0f, eTz6F,
+	ebTW8, ezqD6,
+	enfFK, eHPti, edzy0,
+	e7sZe,
+	eKc4p, ebevF,
+	eOQwu,
+	e31YT, ejGZe, e465p, eZz0p, e1JKx,
+	e2B1n,
+	eL1ii, eMBdQ, eNmk3, eKdSf,
+	eyofT, eEjrA,
+	ez4OD,
+	enODa,
+	efgCO, e7yaR, eUzBV,
+	eGnXo,
+	el6lj,
+	eSXWr,
+	eRz6r,
+	eTH3r, ePMmJ, esR0u, eoSFC,
+	eJhGW, eNH4R, euULd, e5Ifs, eIYeJ, ejI3i, epIl3,
+	erHbN, euS5V,
+	eEq1x,
+	e6lCI, etq7D, eDkgm,
+	eswRG, ef3Wc, eEuAy,
+	eAKv7, eaf9z,
+	e0wTX, eezVD,
+	eflaK,
+	efFNJ, eahAl,
+	eUZVQ, e5fIM, eN5hQ,
+	efi0q, eCDut,
+	exsZu,
+	edOKV,
+	e8SiN, elwgM, enKgX,
+	e1jev, eCzqK,
+	eV4DA, egY7f, e43C7, eBgIv, exj65, eCMk0, elTAm, eohbp, eNiTH, eD04j, eqJmt, es4tT, e79W0, eFIPM, eqCdT,
+	eenmW, e1lXu, eRQhe, engXv, eKwV4, eUEDh, ekntp, eSP4U, eZgRY, eJO1l, e3vtK, eXQdf, eScyL, eNBwv, ezSvw,
+	ewpic, egTyJ, e8HNu, emrkQ, eLXZI, e5zhT, enzH8, eanw9, eF2fd, epScL,
+	edwjr, e32pT,
+	e2Unu, ePeKN, eIeZl, eW9Dn, eHq9C, eY5hR, eR7oT, e9PyH, eyK5o, eRO1V,
+	eZ9YR, eUpgR,
+	ebEGD, eelRO, eqqG7, eepca, enaQv, e0UXR, e4R5B, edNa0, etoEF, eqfIR, emPWv,
+	eUe8z, eteyr,
+	e1ZJe, eo2Co, etrlw, e6ppg, eep06, ea1KR, e5Gd1, eWYre, exUpR, ejxfX, eFwz7, eyLKM, eJHyo, eft35,
+	eAZl8, eNjPP, e86AL, e20oh, eOAv5, eu39J, eGC99, eEJCV, ei1iA, ewJUf, eqzP4, etSGw, e4ljS, er3zq,
+	egpKf, emivp, eyIIn, e2roo, eFtR2, eizB6, eNmBc, eN94M, eLTwq,
+	eR10z, eciNS,
+	eZxHo, eeWeY, e0991, e3nJk, eC2CA, eisBx, e26cW, eGFA6, eaF8Y,
+	e7RGT, eEREc,
+	ebQCK, eQq1L, eW97a, eou1i, eA7Av, eP3oF, eDnQe, e041h, eopyz, eVAVY,
+	eQRQl, eWWFx, e9mOp, eC5Wl, eSFju, ew6FM, ezlKB, eBXqo,
+	eAXaW,
+	eoqVq,
+	eDhmb,
+	eyqup,
+	eB2I8,
+	eQ20q, ecjsG,
+	e8dr0, epwGc, efasn, etM1s,
+	e7Yph, ewvQD, ewRQK,
+	ewR3r,
+	eIGvV, elGBB,
+	eLZaW,
+	e5twL, e99rX,
+	ePdH6, ei9Iw, eFk9s,
+	e2bIJ, eGPku,
+	eF1qg,
+	eOfP8,
+	eRRYY, e07Eo, e4G7y,
+	eXUC9,
+	eyEJT, eaAq8, e4hKv,
+	eGpFt,
+	eASW5, eLocM,
+	e8oOB,
+	eSt8J, esVJH,
+	e1Hws, eLMYZ,
+	e2gxW, e9jFm,
+	eL3Ec,
+	ejxC0, e6xgK, eZS7Q,
+	eKm2c, euP19, eMoNv,
+	eYZkW, eiDns, e7fOO, e3UKp,
+	ehacv,
+	edZFA,
+	eOzJw,
+	eSKtp,
+	evunP, eYgrR, ePVt0, ezgDS,
+	eWlFb, e9tYM, eFsHY,
+	egfo9,
+	exJmr, eFxTy, ealVr, ef5Ym, eLmMs, ezDMC, e59AQ, eSzMM, ePHs7, eIGUW, e3Jih, eJLm1, eNg4I, eDqnG, eZNvd, e1zN0, e83YO, evZNQ, eCMhk, eO66R, evplb, eUYIh, eiyLc, ej0xa, edGpL, ecrcx, ewEQ4, ekYX9,
+	eCDIq, e1zui,
+	eidPf,
+	eh6Bd, erEzU,
+	eLF7V, eXSib, e5rNb, eFtEi, e1afI,
+	eJN23,
+	e4MVp, e4Qnt, eDYzG, ep93E, ei0pk,
+	e4f5E,
+	eJy2k, ePJwJ, egCb7,
+	eLUrC, e1kTb,
+	eGNBx, eA6NN, enK7g, eoULR,
+	e8HDS, eQe6b,
+	e02DC, eLaYs, e9URD,
+	eBmhT, eQHff, exBEY, exyJ0,
+	ejTkv, eXxWO, emoJU, eAKkR, e0bOP, ebZwX, elwg5, eIiPR, egobO, eWfkB, eF4iN, e45we, ehGSC, ejte7, eJJsu, epnZB, ei9st, eRffE, e9Ywc, e2GGt, eKKbh, eafB6, embli, es2Y6, eVUF7, eLK5I,
+	egQMm, einOo,
+	e0a0b, eCqnO,
+	el0gH, eg1fk, eZcnd, ePe3L, eES01, e4DvF,
+	e509P, eyffq,
+	eoXCr, eOHfx,
+	eMCBg,
+	erQMd,
+	erweO, eeZ0I,
+	eFy2g, eqDRs, eB4AZ,
+	eWm5i, emdY7, eZ6Bn,
+	eXujT, eT1qb, egZIe,
+	eQbgl, eAT9R,
+	eyp5o, eRGVz,
+	epMrv, edH8G, eG4sn,
+	eaLxn, eO11q,
+	e6A7z, ei0My, e458V, ecHlV, eeBYy,
+	elOyN, eRabH,
+	eH8rv,
+	evlfW, en2zU,
+	eOkKV, emGb8, esNRa, eh3rv, eYM1G,
+	enIVj,
+	eac5d, eTiu1, eKg3x,
+	eST9C, ebK3t,
+	eOgSO,
+	eWdO5, eSXus,
+	eGDgG, eVfz5, e1ATV,
+	eQRO4, eOQi4, e5kJP,
+	eE0DI, eItpe, eAUEN, eSuty,
+	ecyYw, eSFqS,
+	ecLEN, ehPBn, eqrSz,
+	ewcK3, eVp2X,
+	ei109, ewHB1,
+	easKR,
+	eOfYK, ed9Ix, eD5fK, ePlHw,
+	eaupK, eOabi, eDjRF,
+	eZSIT, ecTtF,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct, eUmPd, eX0HZ,
+	eDYIt, e4mVT,
+	eAZWu, eKnhq,
+	eOewd, ev8ZC,
+	e6KDs,
+	eIw4j,
+	eXIjR, eYBoh, ebSpU, ecunn, eQXQO, eHvjj,
+	eAgFx, e1If0, es3pa,
+	e3KwK, ePU4J, eitzK, e2Uon,
+	evbyF, elMPf, elIDw,
+	e7dql, eA411, ewm95,
+	en0da,
+	euojA, e5v2a,
+	eRuiJ, eeAm0,
+	ezfYN, eMzWe,
+	eJsmI, eQ4Ut, e7G3X,
+	ecVmU, egomf, eKezL,
+	erqXd, eoS10, eMA6U,
+	eA9Ij, egXPC, e8w0E, eJdbI, e8hd6,
+	eCRTG, eAANS, evebW, eyCBv, ekm6N,
+	eZXjB, epnCV, ejAn2,
+	eb1J6, eNUmx, eBWV5, e64Il, eipLx, eyzGz,
+	eKj94, eWqOo, eFLyr, e99JI, eoFJo, eSLg4,
+	eei8U, ePOo5, e99fw,
+	er9Kw, eNQgn, eKALy, eqOS4, eImgt,
+	eXABI,
+	ed6Rt, e21nq,
+	eB1wF, eueUp,
+	eVm8K, ehlWM, ebpEG, euZef, eDQsG, exzYM, edM0r,
+	ennZo, emp4w, eiDkw,
+	e38GC, e4a9t, ejeZH,
+	eGS5t, eesnq, exaUS, eWzo0, eVQed, eXpLE, eJDh9,
+	eKqQf, egqE7, eVDqs, eUQwF,
+	eFrIA, efCS2, edK34, eXVzd,
+	eFEO4, eQS60, eb966, e4LbJ,
+	e3bYG, e0TIZ, eF9FV, e8MAH, eW9c7,
+	ehuFl, eHePd, ehYFS,
+	eGc5k, eyUT0, eP9DU, er2oV,
+	eu0yw, eZwCv, ePsuR, e98Y8,
+	ebJeD, eMT01, eCRnR, eJx8w,
+	e8bPh, e0WVt, eGY7C,
+	eZdZq, ehliS,
+	eC53x, eUlHM, e2CN7,
+	eFT8r, esWVr, erl3w, e3Uyg, efufk, eiWNT,
+	et0L1, eZRRY, eYsJV, eGbWQ,
+	eH7b7, ejp3b, eCS0U, ervNw, eXWUS,
+	end0R, eElsL, eBMuk,
+	egVmi, egooc,
+	evEIU,
+	eLhbh, ecWBC,
+	eOoMK,
+	eYfM7, egnqf, eGtE9, efg2u, e81md, ehGzP,
+	eDe9D, e9fZh, enG2p, ew7Wk,
+	eUu61, elc8O, eemkW, emyZg, emeFy, eyLcL, e5NRk,
+	eDkks, eQRYl, eTi13, e4pyD,
+	eD0nt, e9m84, ejuaG,
+	e6EXw,
+	e7Mpt, e4WkC,
+	ehT63,
+	e9G6m, eyyYo, eZnt0,
+	eTAnV,
+	evqY1, eT6qm,
+	eCXcv smithy.SchemaExtensions
+
+var ipw6g = n("AddNotificationChannel")
+var iJh6i = n("DeleteInsight")
+var iPxPe = n("DescribeAccountHealth")
+var iIumn = n("DescribeAccountOverview")
+var ieEuq = n("DescribeAnomaly")
+var iwDSw = n("DescribeEventSourcesConfig")
+var i0rFQ = n("DescribeFeedback")
+var irBkt = n("DescribeInsight")
+var ihEDx = n("DescribeOrganizationHealth")
+var iOwp3 = n("DescribeOrganizationOverview")
+var iEBeU = n("DescribeOrganizationResourceCollectionHealth")
+var iYZ4z = n("DescribeResourceCollectionHealth")
+var icXlR = n("DescribeServiceIntegration")
+var iruMd = n("GetCostEstimation")
+var iV7I1 = n("GetResourceCollection")
+var ivJ6U = n("ListAnomaliesForInsight")
+var ixe63 = n("ListAnomalousLogGroups")
+var iF2TR = n("ListEvents")
+var iqKL1 = n("ListInsights")
+var iYXmN = n("ListMonitoredResources")
+var iJjnL = n("ListNotificationChannels")
+var iv95s = n("ListOrganizationInsights")
+var iMRc5 = n("ListRecommendations")
+var iIVgl = n("PutFeedback")
+var iSc1g = n("RemoveNotificationChannel")
+var ifgub = n("SearchInsights")
+var i23p8 = n("SearchOrganizationInsights")
+var iGHE9 = n("StartCostEstimation")
+var iZqzT = n("UpdateEventSourcesConfig")
+var iHGnF = n("UpdateResourceCollection")
+var iRGD2 = n("UpdateServiceIntegration")
+var iXnjS = n("CapstoneControlPlaneService")
+var irhKV = n("AccessDeniedException")
+var ixqG2 = n("AccountHealth")
+var iFj5P = n("AccountHealths")
+var ie5n1 = n("AccountIdList")
+var iYOBw = n("AccountInsightHealth")
+var iDdCR = n("AmazonCodeGuruProfilerIntegration")
+var iYfc4 = n("AnalyzedResourceCount")
+var iCHEZ = n("AnomalousLogGroup")
+var iSRNx = n("AnomalousLogGroups")
+var iey3p = n("AnomalyDescription")
+var iGqkD = n("AnomalyId")
+var ifOOE = n("AnomalyLimit")
+var iUuoq = n("AnomalyName")
+var i876S = n("AnomalyReportedTimeRange")
+var ipFGF = n("AnomalyResource")
+var iv2fU = n("AnomalyResources")
+var ilSTr = n("AnomalySeverity")
+var iW5SQ = n("AnomalySource")
+var il49F = n("AnomalySourceDetails")
+var iKjdG = n("AnomalySourceMetadata")
+var inIC8 = n("AnomalyStatus")
+var ic4o1 = n("AnomalyTimeRange")
+var iIBjH = n("AnomalyType")
+var i0L2T = n("AppBoundaryKey")
+var i2mze = n("AssociatedResourceArns")
+var i4vtH = n("AwsAccountId")
+var iR0QY = n("Channels")
+var iMQq9 = n("ClientToken")
+var ibOpt = n("CloudFormationCollection")
+var iupao = n("CloudFormationCollectionFilter")
+var iAGjY = n("CloudFormationCostEstimationResourceCollectionFilter")
+var ilTrd = n("CloudFormationHealth")
+var itT7g = n("CloudFormationHealths")
+var ieCF9 = n("CloudWatchMetricDataStatusCode")
+var iTMcd = n("CloudWatchMetricsDataSummary")
+var iU9eb = n("CloudWatchMetricsDetail")
+var ikYeC = n("CloudWatchMetricsDetails")
+var ifKQM = n("CloudWatchMetricsDimension")
+var i64jY = n("CloudWatchMetricsDimensionName")
+var iWqRz = n("CloudWatchMetricsDimensions")
+var ipjBU = n("CloudWatchMetricsDimensionValue")
+var iixqY = n("CloudWatchMetricsMetricName")
+var iQQTt = n("CloudWatchMetricsNamespace")
+var iBuCb = n("CloudWatchMetricsPeriod")
+var inmC5 = n("CloudWatchMetricsStat")
+var iQrng = n("CloudWatchMetricsUnit")
+var irXRE = n("ConflictException")
+var iBbwy = n("Cost")
+var i6fn2 = n("CostEstimationResourceCollectionFilter")
+var iIeDv = n("CostEstimationServiceResourceCount")
+var iY43B = n("CostEstimationServiceResourceState")
+var iMl6R = n("CostEstimationStackNames")
+var ikuX7 = n("CostEstimationStatus")
+var ijZ9y = n("CostEstimationTagValues")
+var imqVe = n("CostEstimationTimeRange")
+var iNCjX = n("EndTimeRange")
+var iQh9f = n("ErrorMessageString")
+var ihzbE = n("ErrorNameString")
+var iI3wb = n("ErrorQuotaCodeString")
+var iNij3 = n("ErrorServiceCodeString")
+var io44t = n("Event")
+var iB59d = n("EventClass")
+var iluDD = n("EventDataSource")
+var iHUnT = n("EventId")
+var i4AmB = n("EventName")
+var i12Er = n("EventResource")
+var imkU2 = n("EventResourceArn")
+var itVrM = n("EventResourceName")
+var iom9C = n("EventResources")
+var iOBa9 = n("EventResourceType")
+var izw7a = n("Events")
+var iRTRU = n("EventSource")
+var i0FQG = n("EventSourceOptInStatus")
+var iBo8i = n("EventSourcesConfig")
+var iHIrK = n("EventTimeRange")
+var iVTso = n("Explanation")
+var iFJGZ = n("InsightDescription")
+var iOc0L = n("InsightFeedback")
+var iW4T8 = n("InsightFeedbackOption")
+var i9p3s = n("InsightHealth")
+var iokXf = n("InsightId")
+var iKiqU = n("InsightName")
+var i2ebi = n("InsightSeverities")
+var iZRyn = n("InsightSeverity")
+var i7vIh = n("InsightStatus")
+var isyJu = n("InsightStatuses")
+var iVARh = n("InsightTimeRange")
+var iryLN = n("InsightType")
+var iw1MU = n("InternalServerException")
+var iB9xG = n("KMSKeyId")
+var iLWlL = n("KMSServerSideEncryptionIntegration")
+var imppi = n("KMSServerSideEncryptionIntegrationConfig")
+var iTRfC = n("ListAnomaliesForInsightFilters")
+var icLEC = n("ListAnomaliesForInsightMaxResults")
+var ixl6U = n("ListAnomalousLogGroupsMaxResults")
+var iCfHV = n("ListEventsFilters")
+var ikdGN = n("ListEventsMaxResults")
+var i5py4 = n("ListInsightsAccountIdList")
+var iJtZn = n("ListInsightsAnyStatusFilter")
+var iED3S = n("ListInsightsClosedStatusFilter")
+var iKqx7 = n("ListInsightsMaxResults")
+var iqgOY = n("ListInsightsOngoingStatusFilter")
+var iqx7R = n("ListInsightsOrganizationalUnitIdList")
+var i4hgi = n("ListInsightsStatusFilter")
+var ioibC = n("ListMonitoredResourcesFilters")
+var i5zxs = n("ListMonitoredResourcesMaxResults")
+var i41er = n("Locale")
+var iI5ld = n("LogAnomalyClass")
+var iLOW3 = n("LogAnomalyClasses")
+var iB4mZ = n("LogAnomalyShowcase")
+var iT7fj = n("LogAnomalyShowcases")
+var iJ0kk = n("LogAnomalyToken")
+var i6u6l = n("LogAnomalyType")
+var incXC = n("LogEventId")
+var iVpG3 = n("LogGroupName")
+var igyF4 = n("LogsAnomalyDetectionIntegration")
+var iqHeo = n("LogsAnomalyDetectionIntegrationConfig")
+var isFAF = n("LogStreamName")
+var iyNcJ = n("MeanTimeToRecoverInMilliseconds")
+var iIRbA = n("MetricValue")
+var iPGfN = n("MonitoredResourceIdentifier")
+var itIW2 = n("MonitoredResourceIdentifiers")
+var iM3F3 = n("MonitoredResourceName")
+var iCnIN = n("NotificationChannel")
+var iluK1 = n("NotificationChannelConfig")
+var iYiTI = n("NotificationChannelId")
+var iKkHU = n("NotificationFilterConfig")
+var i99hv = n("NotificationMessageType")
+var i9jEq = n("NotificationMessageTypes")
+var izq8C = n("NumberOfLogLinesOccurrences")
+var ivlB0 = n("NumberOfLogLinesScanned")
+var id8dT = n("NumMetricsAnalyzed")
+var iIdhD = n("NumOpenProactiveInsights")
+var icImE = n("NumOpenReactiveInsights")
+var iFCUX = n("NumProactiveInsights")
+var iAF77 = n("NumReactiveInsights")
+var iVT0f = n("OpsCenterIntegration")
+var ibTW8 = n("OpsCenterIntegrationConfig")
+var infFK = n("OptInStatus")
+var i7sZe = n("OrganizationalUnitId")
+var iKc4p = n("OrganizationalUnitIdList")
+var iOQwu = n("OrganizationResourceCollectionMaxResults")
+var i31YT = n("OrganizationResourceCollectionType")
+var i2B1n = n("PerformanceInsightsMetricDimension")
+var iL1ii = n("PerformanceInsightsMetricDimensionGroup")
+var iyofT = n("PerformanceInsightsMetricDimensions")
+var iz4OD = n("PerformanceInsightsMetricDisplayName")
+var inODa = n("PerformanceInsightsMetricFilterKey")
+var ifgCO = n("PerformanceInsightsMetricFilterMap")
+var iGnXo = n("PerformanceInsightsMetricFilterValue")
+var il6lj = n("PerformanceInsightsMetricGroup")
+var iSXWr = n("PerformanceInsightsMetricLimitInteger")
+var iRz6r = n("PerformanceInsightsMetricName")
+var iTH3r = n("PerformanceInsightsMetricQuery")
+var iJhGW = n("PerformanceInsightsMetricsDetail")
+var irHbN = n("PerformanceInsightsMetricsDetails")
+var iEq1x = n("PerformanceInsightsMetricUnit")
+var i6lCI = n("PerformanceInsightsReferenceComparisonValues")
+var iswRG = n("PerformanceInsightsReferenceData")
+var iAKv7 = n("PerformanceInsightsReferenceDataList")
+var i0wTX = n("PerformanceInsightsReferenceMetric")
+var iflaK = n("PerformanceInsightsReferenceName")
+var ifFNJ = n("PerformanceInsightsReferenceScalar")
+var iUZVQ = n("PerformanceInsightsStat")
+var ifi0q = n("PerformanceInsightsStats")
+var ixsZu = n("PerformanceInsightsStatType")
+var idOKV = n("PerformanceInsightsValueDouble")
+var i8SiN = n("PredictionTimeRange")
+var i1jev = n("ProactiveAnomalies")
+var iV4DA = n("ProactiveAnomaly")
+var ienmW = n("ProactiveAnomalySummary")
+var iwpic = n("ProactiveInsight")
+var idwjr = n("ProactiveInsights")
+var i2Unu = n("ProactiveInsightSummary")
+var iZ9YR = n("ProactiveOrganizationInsights")
+var ibEGD = n("ProactiveOrganizationInsightSummary")
+var iUe8z = n("ReactiveAnomalies")
+var i1ZJe = n("ReactiveAnomaly")
+var iAZl8 = n("ReactiveAnomalySummary")
+var igpKf = n("ReactiveInsight")
+var iR10z = n("ReactiveInsights")
+var iZxHo = n("ReactiveInsightSummary")
+var i7RGT = n("ReactiveOrganizationInsights")
+var ibQCK = n("ReactiveOrganizationInsightSummary")
+var iQRQl = n("Recommendation")
+var iAXaW = n("RecommendationCategory")
+var ioqVq = n("RecommendationDescription")
+var iDhmb = n("RecommendationLink")
+var iyqup = n("RecommendationName")
+var iB2I8 = n("RecommendationReason")
+var iQ20q = n("RecommendationRelatedAnomalies")
+var i8dr0 = n("RecommendationRelatedAnomaly")
+var i7Yph = n("RecommendationRelatedAnomalyResource")
+var iwR3r = n("RecommendationRelatedAnomalyResourceName")
+var iIGvV = n("RecommendationRelatedAnomalyResources")
+var iLZaW = n("RecommendationRelatedAnomalyResourceType")
+var i5twL = n("RecommendationRelatedAnomalySourceDetail")
+var iPdH6 = n("RecommendationRelatedCloudWatchMetricsSourceDetail")
+var i2bIJ = n("RecommendationRelatedCloudWatchMetricsSourceDetails")
+var iF1qg = n("RecommendationRelatedCloudWatchMetricsSourceMetricName")
+var iOfP8 = n("RecommendationRelatedCloudWatchMetricsSourceNamespace")
+var iRRYY = n("RecommendationRelatedEvent")
+var iXUC9 = n("RecommendationRelatedEventName")
+var iyEJT = n("RecommendationRelatedEventResource")
+var iGpFt = n("RecommendationRelatedEventResourceName")
+var iASW5 = n("RecommendationRelatedEventResources")
+var i8oOB = n("RecommendationRelatedEventResourceType")
+var iSt8J = n("RecommendationRelatedEvents")
+var i1Hws = n("Recommendations")
+var i2gxW = n("RelatedAnomalySourceDetails")
+var iL3Ec = n("ResourceArn")
+var ijxC0 = n("ResourceCollection")
+var iKm2c = n("ResourceCollectionFilter")
+var iYZkW = n("ResourceCollectionType")
+var ihacv = n("ResourceHours")
+var idZFA = n("ResourceIdString")
+var iOzJw = n("ResourceIdType")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iWlFb = n("ResourcePermission")
+var igfo9 = n("ResourceType")
+var ixJmr = n("ResourceTypeFilter")
+var iCDIq = n("ResourceTypeFilters")
+var iidPf = n("RetryAfterSeconds")
+var ih6Bd = n("SearchInsightsAccountIdList")
+var iLF7V = n("SearchInsightsFilters")
+var iJN23 = n("SearchInsightsMaxResults")
+var i4MVp = n("SearchOrganizationInsightsFilters")
+var i4f5E = n("SearchOrganizationInsightsMaxResults")
+var iJy2k = n("ServerSideEncryptionType")
+var iLUrC = n("ServiceCollection")
+var iGNBx = n("ServiceHealth")
+var i8HDS = n("ServiceHealths")
+var i02DC = n("ServiceInsightHealth")
+var iBmhT = n("ServiceIntegrationConfig")
+var ijTkv = n("ServiceName")
+var igQMm = n("ServiceNames")
+var i0a0b = n("ServiceQuotaExceededException")
+var il0gH = n("ServiceResourceCost")
+var i509P = n("ServiceResourceCosts")
+var ioXCr = n("SnsChannelConfig")
+var iMCBg = n("SsmOpsItemId")
+var irQMd = n("StackName")
+var irweO = n("StackNames")
+var iFy2g = n("StartTimeRange")
+var iWm5i = n("TagCollection")
+var iXujT = n("TagCollectionFilter")
+var iQbgl = n("TagCollectionFilters")
+var iyp5o = n("TagCollections")
+var ipMrv = n("TagCostEstimationResourceCollectionFilter")
+var iaLxn = n("TagCostEstimationResourceCollectionFilters")
+var i6A7z = n("TagHealth")
+var ilOyN = n("TagHealths")
+var iH8rv = n("TagValue")
+var ivlfW = n("TagValues")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iac5d = n("TimestampMetricValuePair")
+var iST9C = n("TimestampMetricValuePairList")
+var iOgSO = n("TopicArn")
+var iWdO5 = n("UpdateCloudFormationCollectionFilter")
+var iGDgG = n("UpdateResourceCollectionAction")
+var iQRO4 = n("UpdateResourceCollectionFilter")
+var iE0DI = n("UpdateServiceIntegrationConfig")
+var icyYw = n("UpdateStackNames")
+var icLEN = n("UpdateTagCollectionFilter")
+var iwcK3 = n("UpdateTagCollectionFilters")
+var ii109 = n("UpdateTagValues")
+var iasKR = n("UuidNextToken")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iZSIT = n("ValidationExceptionFields")
+var iKUWJ = n("ValidationExceptionReason")
+var iDYIt = n("AddNotificationChannelRequest")
+var iAZWu = n("AddNotificationChannelResponse")
+var iOewd = n("DeleteInsightRequest")
+var i6KDs = n("DeleteInsightResponse")
+var iIw4j = n("DescribeAccountHealthRequest")
+var iXIjR = n("DescribeAccountHealthResponse")
+var iAgFx = n("DescribeAccountOverviewRequest")
+var i3KwK = n("DescribeAccountOverviewResponse")
+var ivbyF = n("DescribeAnomalyRequest")
+var i7dql = n("DescribeAnomalyResponse")
+var in0da = n("DescribeEventSourcesConfigRequest")
+var iuojA = n("DescribeEventSourcesConfigResponse")
+var iRuiJ = n("DescribeFeedbackRequest")
+var izfYN = n("DescribeFeedbackResponse")
+var iJsmI = n("DescribeInsightRequest")
+var icVmU = n("DescribeInsightResponse")
+var irqXd = n("DescribeOrganizationHealthRequest")
+var iA9Ij = n("DescribeOrganizationHealthResponse")
+var iCRTG = n("DescribeOrganizationOverviewRequest")
+var iZXjB = n("DescribeOrganizationOverviewResponse")
+var ib1J6 = n("DescribeOrganizationResourceCollectionHealthRequest")
+var iKj94 = n("DescribeOrganizationResourceCollectionHealthResponse")
+var iei8U = n("DescribeResourceCollectionHealthRequest")
+var ir9Kw = n("DescribeResourceCollectionHealthResponse")
+var iXABI = n("DescribeServiceIntegrationRequest")
+var id6Rt = n("DescribeServiceIntegrationResponse")
+var iB1wF = n("GetCostEstimationRequest")
+var iVm8K = n("GetCostEstimationResponse")
+var innZo = n("GetResourceCollectionRequest")
+var i38GC = n("GetResourceCollectionResponse")
+var iGS5t = n("ListAnomaliesForInsightRequest")
+var iKqQf = n("ListAnomaliesForInsightResponse")
+var iFrIA = n("ListAnomalousLogGroupsRequest")
+var iFEO4 = n("ListAnomalousLogGroupsResponse")
+var i3bYG = n("ListEventsRequest")
+var ihuFl = n("ListEventsResponse")
+var iGc5k = n("ListInsightsRequest")
+var iu0yw = n("ListInsightsResponse")
+var ibJeD = n("ListMonitoredResourcesRequest")
+var i8bPh = n("ListMonitoredResourcesResponse")
+var iZdZq = n("ListNotificationChannelsRequest")
+var iC53x = n("ListNotificationChannelsResponse")
+var iFT8r = n("ListOrganizationInsightsRequest")
+var it0L1 = n("ListOrganizationInsightsResponse")
+var iH7b7 = n("ListRecommendationsRequest")
+var ind0R = n("ListRecommendationsResponse")
+var igVmi = n("PutFeedbackRequest")
+var ivEIU = n("PutFeedbackResponse")
+var iLhbh = n("RemoveNotificationChannelRequest")
+var iOoMK = n("RemoveNotificationChannelResponse")
+var iYfM7 = n("SearchInsightsRequest")
+var iDe9D = n("SearchInsightsResponse")
+var iUu61 = n("SearchOrganizationInsightsRequest")
+var iDkks = n("SearchOrganizationInsightsResponse")
+var iD0nt = n("StartCostEstimationRequest")
+var i6EXw = n("StartCostEstimationResponse")
+var i7Mpt = n("UpdateEventSourcesConfigRequest")
+var ihT63 = n("UpdateEventSourcesConfigResponse")
+var i9G6m = n("UpdateResourceCollectionRequest")
+var iTAnV = n("UpdateResourceCollectionResponse")
+var ivqY1 = n("UpdateServiceIntegrationRequest")
+var iCXcv = n("UpdateServiceIntegrationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/channels",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/insights/{Id}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/accounts/health",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/overview",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/anomalies/{Id}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/event-sources",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/feedback",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/insights/{Id}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/organization/health",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/organization/overview",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/organization/health/resource-collection",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/accounts/health/resource-collection/{ResourceCollectionType}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/service-integrations",
-	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cost-estimation",
+	URI:  "/service-integrations",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-collections/{ResourceCollectionType}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/anomalies/insight/{InsightId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-log-anomalies",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/events",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/insights",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/monitoredResources",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/organization/insights",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/recommendations",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/feedback",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{Id}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/insights/search",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/organization/insights/search",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/cost-estimation",
 	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-collections/{ResourceCollectionType}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/anomalies/insight/{InsightId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-log-anomalies",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/events",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/insights",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/monitoredResources",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/organization/insights",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/feedback",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/insights/search",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/organization/insights/search",
+	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/event-sources",
+	URI:  "/cost-estimation",
 	Code: 200}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/resource-collections",
+	URI:  "/event-sources",
 	Code: 200}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/resource-collections",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/service-integrations",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AccountId"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AccountId"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccountHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountHealth_AccountId, &sAccountHealth_Insight}}
-var m_AccountHealths = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountHealths_member}}
-var m_AccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdList_member}}
-var mAccountInsightHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountInsightHealth_OpenProactiveInsights, &sAccountInsightHealth_OpenReactiveInsights}}
-var mAmazonCodeGuruProfilerIntegration = smithy.SchemaMembers{List: []*smithy.Schema{&sAmazonCodeGuruProfilerIntegration_Status}}
-var mAnomalousLogGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalousLogGroup_LogGroupName, &sAnomalousLogGroup_ImpactStartTime, &sAnomalousLogGroup_ImpactEndTime, &sAnomalousLogGroup_NumberOfLogLinesScanned, &sAnomalousLogGroup_LogAnomalyShowcases}}
-var m_AnomalousLogGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalousLogGroups_member}}
-var mAnomalyReportedTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyReportedTimeRange_OpenTime, &sAnomalyReportedTimeRange_CloseTime}}
-var mAnomalyResource = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyResource_Name, &sAnomalyResource_Type}}
-var m_AnomalyResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalyResources_member}}
-var mAnomalySeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalySeverity_LOW, &sAnomalySeverity_MEDIUM, &sAnomalySeverity_HIGH}}
-var mAnomalySourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalySourceDetails_CloudWatchMetrics, &sAnomalySourceDetails_PerformanceInsightsMetrics}}
-var mAnomalySourceMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalySourceMetadata_Source, &sAnomalySourceMetadata_SourceResourceName, &sAnomalySourceMetadata_SourceResourceType}}
-var mAnomalyStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyStatus_ONGOING, &sAnomalyStatus_CLOSED}}
-var mAnomalyTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyTimeRange_StartTime, &sAnomalyTimeRange_EndTime}}
-var mAnomalyType = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyType_CAUSAL, &sAnomalyType_CONTEXTUAL}}
-var m_AssociatedResourceArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedResourceArns_member}}
-var m_Channels = smithy.SchemaMembers{List: []*smithy.Schema{&s_Channels_member}}
-var mCloudFormationCollection = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudFormationCollection_StackNames}}
-var mCloudFormationCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudFormationCollectionFilter_StackNames}}
-var mCloudFormationCostEstimationResourceCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudFormationCostEstimationResourceCollectionFilter_StackNames}}
-var mCloudFormationHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudFormationHealth_StackName, &sCloudFormationHealth_Insight, &sCloudFormationHealth_AnalyzedResourceCount}}
-var m_CloudFormationHealths = smithy.SchemaMembers{List: []*smithy.Schema{&s_CloudFormationHealths_member}}
-var mCloudWatchMetricDataStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchMetricDataStatusCode_COMPLETE, &sCloudWatchMetricDataStatusCode_INTERNAL_ERROR, &sCloudWatchMetricDataStatusCode_PARTIAL_DATA}}
-var mCloudWatchMetricsDataSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchMetricsDataSummary_TimestampMetricValuePairList, &sCloudWatchMetricsDataSummary_StatusCode}}
-var mCloudWatchMetricsDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchMetricsDetail_MetricName, &sCloudWatchMetricsDetail_Namespace, &sCloudWatchMetricsDetail_Dimensions, &sCloudWatchMetricsDetail_Stat, &sCloudWatchMetricsDetail_Unit, &sCloudWatchMetricsDetail_Period, &sCloudWatchMetricsDetail_MetricDataSummary}}
-var m_CloudWatchMetricsDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_CloudWatchMetricsDetails_member}}
-var mCloudWatchMetricsDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchMetricsDimension_Name, &sCloudWatchMetricsDimension_Value}}
-var m_CloudWatchMetricsDimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_CloudWatchMetricsDimensions_member}}
-var mCloudWatchMetricsStat = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchMetricsStat_SUM, &sCloudWatchMetricsStat_AVERAGE, &sCloudWatchMetricsStat_SAMPLE_COUNT, &sCloudWatchMetricsStat_MINIMUM, &sCloudWatchMetricsStat_MAXIMUM, &sCloudWatchMetricsStat_P99, &sCloudWatchMetricsStat_P90, &sCloudWatchMetricsStat_P50}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType}}
-var mCostEstimationResourceCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCostEstimationResourceCollectionFilter_CloudFormation, &sCostEstimationResourceCollectionFilter_Tags}}
-var mCostEstimationServiceResourceState = smithy.SchemaMembers{List: []*smithy.Schema{&sCostEstimationServiceResourceState_ACTIVE, &sCostEstimationServiceResourceState_INACTIVE}}
-var m_CostEstimationStackNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_CostEstimationStackNames_member}}
-var mCostEstimationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCostEstimationStatus_ONGOING, &sCostEstimationStatus_COMPLETED}}
-var m_CostEstimationTagValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_CostEstimationTagValues_member}}
-var mCostEstimationTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sCostEstimationTimeRange_StartTime, &sCostEstimationTimeRange_EndTime}}
-var mEndTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sEndTimeRange_FromTime, &sEndTimeRange_ToTime}}
-var mEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEvent_ResourceCollection, &sEvent_Id, &sEvent_Time, &sEvent_EventSource, &sEvent_Name, &sEvent_DataSource, &sEvent_EventClass, &sEvent_Resources}}
-var mEventClass = smithy.SchemaMembers{List: []*smithy.Schema{&sEventClass_INFRASTRUCTURE, &sEventClass_DEPLOYMENT, &sEventClass_SECURITY_CHANGE, &sEventClass_CONFIG_CHANGE, &sEventClass_SCHEMA_CHANGE}}
-var mEventDataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataSource_AWS_CLOUD_TRAIL, &sEventDataSource_AWS_CODE_DEPLOY}}
-var mEventResource = smithy.SchemaMembers{List: []*smithy.Schema{&sEventResource_Type, &sEventResource_Name, &sEventResource_Arn}}
-var m_EventResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventResources_member}}
-var m_Events = smithy.SchemaMembers{List: []*smithy.Schema{&s_Events_member}}
-var mEventSourceOptInStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSourceOptInStatus_ENABLED, &sEventSourceOptInStatus_DISABLED}}
-var mEventSourcesConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSourcesConfig_AmazonCodeGuruProfiler}}
-var mEventTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTimeRange_FromTime, &sEventTimeRange_ToTime}}
-var mInsightFeedback = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightFeedback_Id, &sInsightFeedback_Feedback}}
-var mInsightFeedbackOption = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightFeedbackOption_VALID_COLLECTION, &sInsightFeedbackOption_RECOMMENDATION_USEFUL, &sInsightFeedbackOption_ALERT_TOO_SENSITIVE, &sInsightFeedbackOption_DATA_NOISY_ANOMALY, &sInsightFeedbackOption_DATA_INCORRECT}}
-var mInsightHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightHealth_OpenProactiveInsights, &sInsightHealth_OpenReactiveInsights, &sInsightHealth_MeanTimeToRecoverInMilliseconds}}
-var m_InsightSeverities = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightSeverities_member}}
-var mInsightSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightSeverity_LOW, &sInsightSeverity_MEDIUM, &sInsightSeverity_HIGH}}
-var mInsightStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightStatus_ONGOING, &sInsightStatus_CLOSED}}
-var m_InsightStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightStatuses_member}}
-var mInsightTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightTimeRange_StartTime, &sInsightTimeRange_EndTime}}
-var mInsightType = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightType_REACTIVE, &sInsightType_PROACTIVE}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_RetryAfterSeconds}}
-var mKMSServerSideEncryptionIntegration = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSServerSideEncryptionIntegration_KMSKeyId, &sKMSServerSideEncryptionIntegration_OptInStatus, &sKMSServerSideEncryptionIntegration_Type}}
-var mKMSServerSideEncryptionIntegrationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSServerSideEncryptionIntegrationConfig_KMSKeyId, &sKMSServerSideEncryptionIntegrationConfig_OptInStatus, &sKMSServerSideEncryptionIntegrationConfig_Type}}
-var mListAnomaliesForInsightFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomaliesForInsightFilters_ServiceCollection}}
-var mListEventsFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventsFilters_InsightId, &sListEventsFilters_EventTimeRange, &sListEventsFilters_EventClass, &sListEventsFilters_EventSource, &sListEventsFilters_DataSource, &sListEventsFilters_ResourceCollection}}
-var m_ListInsightsAccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListInsightsAccountIdList_member}}
-var mListInsightsAnyStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsAnyStatusFilter_Type, &sListInsightsAnyStatusFilter_StartTimeRange}}
-var mListInsightsClosedStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsClosedStatusFilter_Type, &sListInsightsClosedStatusFilter_EndTimeRange}}
-var mListInsightsOngoingStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsOngoingStatusFilter_Type}}
-var m_ListInsightsOrganizationalUnitIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListInsightsOrganizationalUnitIdList_member}}
-var mListInsightsStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsStatusFilter_Ongoing, &sListInsightsStatusFilter_Closed, &sListInsightsStatusFilter_Any}}
-var mListMonitoredResourcesFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitoredResourcesFilters_ResourcePermission, &sListMonitoredResourcesFilters_ResourceTypeFilters}}
-var mLocale = smithy.SchemaMembers{List: []*smithy.Schema{&sLocale_DE_DE, &sLocale_EN_US, &sLocale_EN_GB, &sLocale_ES_ES, &sLocale_FR_FR, &sLocale_IT_IT, &sLocale_JA_JP, &sLocale_KO_KR, &sLocale_PT_BR, &sLocale_ZH_CN, &sLocale_ZH_TW}, Hash: &hLocale}
-var mLogAnomalyClass = smithy.SchemaMembers{List: []*smithy.Schema{&sLogAnomalyClass_LogStreamName, &sLogAnomalyClass_LogAnomalyType, &sLogAnomalyClass_LogAnomalyToken, &sLogAnomalyClass_LogEventId, &sLogAnomalyClass_Explanation, &sLogAnomalyClass_NumberOfLogLinesOccurrences, &sLogAnomalyClass_LogEventTimestamp}}
-var m_LogAnomalyClasses = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogAnomalyClasses_member}}
-var mLogAnomalyShowcase = smithy.SchemaMembers{List: []*smithy.Schema{&sLogAnomalyShowcase_LogAnomalyClasses}}
-var m_LogAnomalyShowcases = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogAnomalyShowcases_member}}
-var mLogAnomalyType = smithy.SchemaMembers{List: []*smithy.Schema{&sLogAnomalyType_KEYWORD, &sLogAnomalyType_KEYWORD_TOKEN, &sLogAnomalyType_FORMAT, &sLogAnomalyType_HTTP_CODE, &sLogAnomalyType_BLOCK_FORMAT, &sLogAnomalyType_NUMERICAL_POINT, &sLogAnomalyType_NUMERICAL_NAN, &sLogAnomalyType_NEW_FIELD_NAME}}
-var mLogsAnomalyDetectionIntegration = smithy.SchemaMembers{List: []*smithy.Schema{&sLogsAnomalyDetectionIntegration_OptInStatus}}
-var mLogsAnomalyDetectionIntegrationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLogsAnomalyDetectionIntegrationConfig_OptInStatus}}
-var mMonitoredResourceIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitoredResourceIdentifier_MonitoredResourceName, &sMonitoredResourceIdentifier_Type, &sMonitoredResourceIdentifier_ResourcePermission, &sMonitoredResourceIdentifier_LastUpdated, &sMonitoredResourceIdentifier_ResourceCollection}}
-var m_MonitoredResourceIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitoredResourceIdentifiers_member}}
-var mNotificationChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationChannel_Id, &sNotificationChannel_Config}}
-var mNotificationChannelConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationChannelConfig_Sns, &sNotificationChannelConfig_Filters}}
-var mNotificationFilterConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationFilterConfig_Severities, &sNotificationFilterConfig_MessageTypes}}
-var mNotificationMessageType = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationMessageType_NEW_INSIGHT, &sNotificationMessageType_CLOSED_INSIGHT, &sNotificationMessageType_NEW_ASSOCIATION, &sNotificationMessageType_SEVERITY_UPGRADED, &sNotificationMessageType_NEW_RECOMMENDATION}}
-var m_NotificationMessageTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationMessageTypes_member}}
-var mOpsCenterIntegration = smithy.SchemaMembers{List: []*smithy.Schema{&sOpsCenterIntegration_OptInStatus}}
-var mOpsCenterIntegrationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOpsCenterIntegrationConfig_OptInStatus}}
-var mOptInStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOptInStatus_ENABLED, &sOptInStatus_DISABLED}}
-var m_OrganizationalUnitIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitIdList_member}}
-var mOrganizationResourceCollectionType = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationResourceCollectionType_AWS_CLOUD_FORMATION, &sOrganizationResourceCollectionType_AWS_SERVICE, &sOrganizationResourceCollectionType_AWS_ACCOUNT, &sOrganizationResourceCollectionType_AWS_TAGS}}
-var mPerformanceInsightsMetricDimensionGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsMetricDimensionGroup_Group, &sPerformanceInsightsMetricDimensionGroup_Dimensions, &sPerformanceInsightsMetricDimensionGroup_Limit}}
-var m_PerformanceInsightsMetricDimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceInsightsMetricDimensions_member}}
-var m_PerformanceInsightsMetricFilterMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceInsightsMetricFilterMap_key, &s_PerformanceInsightsMetricFilterMap_value}}
-var mPerformanceInsightsMetricQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsMetricQuery_Metric, &sPerformanceInsightsMetricQuery_GroupBy, &sPerformanceInsightsMetricQuery_Filter}}
-var mPerformanceInsightsMetricsDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsMetricsDetail_MetricDisplayName, &sPerformanceInsightsMetricsDetail_Unit, &sPerformanceInsightsMetricsDetail_MetricQuery, &sPerformanceInsightsMetricsDetail_ReferenceData, &sPerformanceInsightsMetricsDetail_StatsAtAnomaly, &sPerformanceInsightsMetricsDetail_StatsAtBaseline}}
-var m_PerformanceInsightsMetricsDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceInsightsMetricsDetails_member}}
-var mPerformanceInsightsReferenceComparisonValues = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsReferenceComparisonValues_ReferenceScalar, &sPerformanceInsightsReferenceComparisonValues_ReferenceMetric}}
-var mPerformanceInsightsReferenceData = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsReferenceData_Name, &sPerformanceInsightsReferenceData_ComparisonValues}}
-var m_PerformanceInsightsReferenceDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceInsightsReferenceDataList_member}}
-var mPerformanceInsightsReferenceMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsReferenceMetric_MetricQuery}}
-var mPerformanceInsightsReferenceScalar = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsReferenceScalar_Value}}
-var mPerformanceInsightsStat = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceInsightsStat_Type, &sPerformanceInsightsStat_Value}}
-var m_PerformanceInsightsStats = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceInsightsStats_member}}
-var mPredictionTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictionTimeRange_StartTime, &sPredictionTimeRange_EndTime}}
-var m_ProactiveAnomalies = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProactiveAnomalies_member}}
-var mProactiveAnomaly = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveAnomaly_Id, &sProactiveAnomaly_Severity, &sProactiveAnomaly_Status, &sProactiveAnomaly_UpdateTime, &sProactiveAnomaly_AnomalyTimeRange, &sProactiveAnomaly_AnomalyReportedTimeRange, &sProactiveAnomaly_PredictionTimeRange, &sProactiveAnomaly_SourceDetails, &sProactiveAnomaly_AssociatedInsightId, &sProactiveAnomaly_ResourceCollection, &sProactiveAnomaly_Limit, &sProactiveAnomaly_SourceMetadata, &sProactiveAnomaly_AnomalyResources, &sProactiveAnomaly_Description}, Hash: &hProactiveAnomaly}
-var mProactiveAnomalySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveAnomalySummary_Id, &sProactiveAnomalySummary_Severity, &sProactiveAnomalySummary_Status, &sProactiveAnomalySummary_UpdateTime, &sProactiveAnomalySummary_AnomalyTimeRange, &sProactiveAnomalySummary_AnomalyReportedTimeRange, &sProactiveAnomalySummary_PredictionTimeRange, &sProactiveAnomalySummary_SourceDetails, &sProactiveAnomalySummary_AssociatedInsightId, &sProactiveAnomalySummary_ResourceCollection, &sProactiveAnomalySummary_Limit, &sProactiveAnomalySummary_SourceMetadata, &sProactiveAnomalySummary_AnomalyResources, &sProactiveAnomalySummary_Description}, Hash: &hProactiveAnomalySummary}
-var mProactiveInsight = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveInsight_Id, &sProactiveInsight_Name, &sProactiveInsight_Severity, &sProactiveInsight_Status, &sProactiveInsight_InsightTimeRange, &sProactiveInsight_PredictionTimeRange, &sProactiveInsight_ResourceCollection, &sProactiveInsight_SsmOpsItemId, &sProactiveInsight_Description}, Hash: &hProactiveInsight}
-var m_ProactiveInsights = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProactiveInsights_member}}
-var mProactiveInsightSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveInsightSummary_Id, &sProactiveInsightSummary_Name, &sProactiveInsightSummary_Severity, &sProactiveInsightSummary_Status, &sProactiveInsightSummary_InsightTimeRange, &sProactiveInsightSummary_PredictionTimeRange, &sProactiveInsightSummary_ResourceCollection, &sProactiveInsightSummary_ServiceCollection, &sProactiveInsightSummary_AssociatedResourceArns}, Hash: &hProactiveInsightSummary}
-var m_ProactiveOrganizationInsights = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProactiveOrganizationInsights_member}}
-var mProactiveOrganizationInsightSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveOrganizationInsightSummary_Id, &sProactiveOrganizationInsightSummary_AccountId, &sProactiveOrganizationInsightSummary_OrganizationalUnitId, &sProactiveOrganizationInsightSummary_Name, &sProactiveOrganizationInsightSummary_Severity, &sProactiveOrganizationInsightSummary_Status, &sProactiveOrganizationInsightSummary_InsightTimeRange, &sProactiveOrganizationInsightSummary_PredictionTimeRange, &sProactiveOrganizationInsightSummary_ResourceCollection, &sProactiveOrganizationInsightSummary_ServiceCollection}, Hash: &hProactiveOrganizationInsightSummary}
-var m_ReactiveAnomalies = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReactiveAnomalies_member}}
-var mReactiveAnomaly = smithy.SchemaMembers{List: []*smithy.Schema{&sReactiveAnomaly_Id, &sReactiveAnomaly_Severity, &sReactiveAnomaly_Status, &sReactiveAnomaly_AnomalyTimeRange, &sReactiveAnomaly_AnomalyReportedTimeRange, &sReactiveAnomaly_SourceDetails, &sReactiveAnomaly_AssociatedInsightId, &sReactiveAnomaly_ResourceCollection, &sReactiveAnomaly_Type, &sReactiveAnomaly_Name, &sReactiveAnomaly_Description, &sReactiveAnomaly_CausalAnomalyId, &sReactiveAnomaly_AnomalyResources}, Hash: &hReactiveAnomaly}
-var mReactiveAnomalySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReactiveAnomalySummary_Id, &sReactiveAnomalySummary_Severity, &sReactiveAnomalySummary_Status, &sReactiveAnomalySummary_AnomalyTimeRange, &sReactiveAnomalySummary_AnomalyReportedTimeRange, &sReactiveAnomalySummary_SourceDetails, &sReactiveAnomalySummary_AssociatedInsightId, &sReactiveAnomalySummary_ResourceCollection, &sReactiveAnomalySummary_Type, &sReactiveAnomalySummary_Name, &sReactiveAnomalySummary_Description, &sReactiveAnomalySummary_CausalAnomalyId, &sReactiveAnomalySummary_AnomalyResources}, Hash: &hReactiveAnomalySummary}
-var mReactiveInsight = smithy.SchemaMembers{List: []*smithy.Schema{&sReactiveInsight_Id, &sReactiveInsight_Name, &sReactiveInsight_Severity, &sReactiveInsight_Status, &sReactiveInsight_InsightTimeRange, &sReactiveInsight_ResourceCollection, &sReactiveInsight_SsmOpsItemId, &sReactiveInsight_Description}}
-var m_ReactiveInsights = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReactiveInsights_member}}
-var mReactiveInsightSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReactiveInsightSummary_Id, &sReactiveInsightSummary_Name, &sReactiveInsightSummary_Severity, &sReactiveInsightSummary_Status, &sReactiveInsightSummary_InsightTimeRange, &sReactiveInsightSummary_ResourceCollection, &sReactiveInsightSummary_ServiceCollection, &sReactiveInsightSummary_AssociatedResourceArns}}
-var m_ReactiveOrganizationInsights = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReactiveOrganizationInsights_member}}
-var mReactiveOrganizationInsightSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReactiveOrganizationInsightSummary_Id, &sReactiveOrganizationInsightSummary_AccountId, &sReactiveOrganizationInsightSummary_OrganizationalUnitId, &sReactiveOrganizationInsightSummary_Name, &sReactiveOrganizationInsightSummary_Severity, &sReactiveOrganizationInsightSummary_Status, &sReactiveOrganizationInsightSummary_InsightTimeRange, &sReactiveOrganizationInsightSummary_ResourceCollection, &sReactiveOrganizationInsightSummary_ServiceCollection}, Hash: &hReactiveOrganizationInsightSummary}
-var mRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendation_Description, &sRecommendation_Link, &sRecommendation_Name, &sRecommendation_Reason, &sRecommendation_RelatedEvents, &sRecommendation_RelatedAnomalies, &sRecommendation_Category}}
-var m_RecommendationRelatedAnomalies = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationRelatedAnomalies_member}}
-var mRecommendationRelatedAnomaly = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationRelatedAnomaly_Resources, &sRecommendationRelatedAnomaly_SourceDetails, &sRecommendationRelatedAnomaly_AnomalyId}}
-var mRecommendationRelatedAnomalyResource = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationRelatedAnomalyResource_Name, &sRecommendationRelatedAnomalyResource_Type}}
-var m_RecommendationRelatedAnomalyResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationRelatedAnomalyResources_member}}
-var mRecommendationRelatedAnomalySourceDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationRelatedAnomalySourceDetail_CloudWatchMetrics}}
-var mRecommendationRelatedCloudWatchMetricsSourceDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationRelatedCloudWatchMetricsSourceDetail_MetricName, &sRecommendationRelatedCloudWatchMetricsSourceDetail_Namespace}}
-var m_RecommendationRelatedCloudWatchMetricsSourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationRelatedCloudWatchMetricsSourceDetails_member}}
-var mRecommendationRelatedEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationRelatedEvent_Name, &sRecommendationRelatedEvent_Resources}}
-var mRecommendationRelatedEventResource = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationRelatedEventResource_Name, &sRecommendationRelatedEventResource_Type}}
-var m_RecommendationRelatedEventResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationRelatedEventResources_member}}
-var m_RecommendationRelatedEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationRelatedEvents_member}}
-var m_Recommendations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Recommendations_member}}
-var m_RelatedAnomalySourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelatedAnomalySourceDetails_member}}
-var mResourceCollection = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCollection_CloudFormation, &sResourceCollection_Tags}}
-var mResourceCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCollectionFilter_CloudFormation, &sResourceCollectionFilter_Tags}}
-var mResourceCollectionType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCollectionType_AWS_CLOUD_FORMATION, &sResourceCollectionType_AWS_SERVICE, &sResourceCollectionType_AWS_TAGS}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var mResourcePermission = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePermission_FULL_PERMISSION, &sResourcePermission_MISSING_PERMISSION}}
-var mResourceTypeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTypeFilter_LOG_GROUPS, &sResourceTypeFilter_CLOUDFRONT_DISTRIBUTION, &sResourceTypeFilter_DYNAMODB_TABLE, &sResourceTypeFilter_EC2_NAT_GATEWAY, &sResourceTypeFilter_ECS_CLUSTER, &sResourceTypeFilter_ECS_SERVICE, &sResourceTypeFilter_EKS_CLUSTER, &sResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT, &sResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER, &sResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER, &sResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP, &sResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER, &sResourceTypeFilter_ELASTICSEARCH_DOMAIN, &sResourceTypeFilter_KINESIS_STREAM, &sResourceTypeFilter_LAMBDA_FUNCTION, &sResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN, &sResourceTypeFilter_RDS_DB_INSTANCE, &sResourceTypeFilter_RDS_DB_CLUSTER, &sResourceTypeFilter_REDSHIFT_CLUSTER, &sResourceTypeFilter_ROUTE53_HOSTED_ZONE, &sResourceTypeFilter_ROUTE53_HEALTH_CHECK, &sResourceTypeFilter_S3_BUCKET, &sResourceTypeFilter_SAGEMAKER_ENDPOINT, &sResourceTypeFilter_SNS_TOPIC, &sResourceTypeFilter_SQS_QUEUE, &sResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY, &sResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE}, Hash: &hResourceTypeFilter}
-var m_ResourceTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeFilters_member}}
-var m_SearchInsightsAccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchInsightsAccountIdList_member}}
-var mSearchInsightsFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchInsightsFilters_Severities, &sSearchInsightsFilters_Statuses, &sSearchInsightsFilters_ResourceCollection, &sSearchInsightsFilters_ServiceCollection}}
-var mSearchOrganizationInsightsFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchOrganizationInsightsFilters_Severities, &sSearchOrganizationInsightsFilters_Statuses, &sSearchOrganizationInsightsFilters_ResourceCollection, &sSearchOrganizationInsightsFilters_ServiceCollection}}
-var mServerSideEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sServerSideEncryptionType_CUSTOMER_MANAGED_KEY, &sServerSideEncryptionType_AWS_OWNED_KMS_KEY}}
-var mServiceCollection = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceCollection_ServiceNames}}
-var mServiceHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceHealth_ServiceName, &sServiceHealth_Insight, &sServiceHealth_AnalyzedResourceCount}}
-var m_ServiceHealths = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceHealths_member}}
-var mServiceInsightHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceInsightHealth_OpenProactiveInsights, &sServiceInsightHealth_OpenReactiveInsights}}
-var mServiceIntegrationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceIntegrationConfig_OpsCenter, &sServiceIntegrationConfig_LogsAnomalyDetection, &sServiceIntegrationConfig_KMSServerSideEncryption}}
-var mServiceName = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceName_API_GATEWAY, &sServiceName_APPLICATION_ELB, &sServiceName_AUTO_SCALING_GROUP, &sServiceName_CLOUD_FRONT, &sServiceName_DYNAMO_DB, &sServiceName_EC2, &sServiceName_ECS, &sServiceName_EKS, &sServiceName_ELASTIC_BEANSTALK, &sServiceName_ELASTI_CACHE, &sServiceName_ELB, &sServiceName_ES, &sServiceName_KINESIS, &sServiceName_LAMBDA, &sServiceName_NAT_GATEWAY, &sServiceName_NETWORK_ELB, &sServiceName_RDS, &sServiceName_REDSHIFT, &sServiceName_ROUTE_53, &sServiceName_S3, &sServiceName_SAGE_MAKER, &sServiceName_SNS, &sServiceName_SQS, &sServiceName_STEP_FUNCTIONS, &sServiceName_SWF}, Hash: &hServiceName}
-var m_ServiceNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceNames_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mServiceResourceCost = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceResourceCost_Type, &sServiceResourceCost_State, &sServiceResourceCost_Count, &sServiceResourceCost_UnitCost, &sServiceResourceCost_Cost}}
-var m_ServiceResourceCosts = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceResourceCosts_member}}
-var mSnsChannelConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsChannelConfig_TopicArn}}
-var m_StackNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_StackNames_member}}
-var mStartTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTimeRange_FromTime, &sStartTimeRange_ToTime}}
-var mTagCollection = smithy.SchemaMembers{List: []*smithy.Schema{&sTagCollection_AppBoundaryKey, &sTagCollection_TagValues}}
-var mTagCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTagCollectionFilter_AppBoundaryKey, &sTagCollectionFilter_TagValues}}
-var m_TagCollectionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagCollectionFilters_member}}
-var m_TagCollections = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagCollections_member}}
-var mTagCostEstimationResourceCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTagCostEstimationResourceCollectionFilter_AppBoundaryKey, &sTagCostEstimationResourceCollectionFilter_TagValues}}
-var m_TagCostEstimationResourceCollectionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagCostEstimationResourceCollectionFilters_member}}
-var mTagHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sTagHealth_AppBoundaryKey, &sTagHealth_TagValue, &sTagHealth_Insight, &sTagHealth_AnalyzedResourceCount}}
-var m_TagHealths = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagHealths_member}}
-var m_TagValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagValues_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_QuotaCode, &sThrottlingException_ServiceCode, &sThrottlingException_RetryAfterSeconds}}
-var mTimestampMetricValuePair = smithy.SchemaMembers{List: []*smithy.Schema{&sTimestampMetricValuePair_Timestamp, &sTimestampMetricValuePair_MetricValue}}
-var m_TimestampMetricValuePairList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TimestampMetricValuePairList_member}}
-var mUpdateCloudFormationCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCloudFormationCollectionFilter_StackNames}}
-var mUpdateResourceCollectionAction = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceCollectionAction_ADD, &sUpdateResourceCollectionAction_REMOVE}}
-var mUpdateResourceCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceCollectionFilter_CloudFormation, &sUpdateResourceCollectionFilter_Tags}}
-var mUpdateServiceIntegrationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceIntegrationConfig_OpsCenter, &sUpdateServiceIntegrationConfig_LogsAnomalyDetection, &sUpdateServiceIntegrationConfig_KMSServerSideEncryption}}
-var m_UpdateStackNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateStackNames_member}}
-var mUpdateTagCollectionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTagCollectionFilter_AppBoundaryKey, &sUpdateTagCollectionFilter_TagValues}}
-var m_UpdateTagCollectionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateTagCollectionFilters_member}}
-var m_UpdateTagValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateTagValues_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_Fields}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message}}
-var m_ValidationExceptionFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFields_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER, &sValidationExceptionReason_INVALID_PARAMETER_COMBINATION, &sValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE}}
-var mAddNotificationChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddNotificationChannelRequest_Config}}
-var mAddNotificationChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAddNotificationChannelResponse_Id}}
-var mDeleteInsightRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInsightRequest_Id}}
-var mDescribeAccountHealthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountHealthResponse_OpenReactiveInsights, &sDescribeAccountHealthResponse_OpenProactiveInsights, &sDescribeAccountHealthResponse_MetricsAnalyzed, &sDescribeAccountHealthResponse_ResourceHours, &sDescribeAccountHealthResponse_AnalyzedResourceCount}}
-var mDescribeAccountOverviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountOverviewRequest_FromTime, &sDescribeAccountOverviewRequest_ToTime}}
-var mDescribeAccountOverviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountOverviewResponse_ReactiveInsights, &sDescribeAccountOverviewResponse_ProactiveInsights, &sDescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds}}
-var mDescribeAnomalyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnomalyRequest_Id, &sDescribeAnomalyRequest_AccountId}}
-var mDescribeAnomalyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnomalyResponse_ProactiveAnomaly, &sDescribeAnomalyResponse_ReactiveAnomaly}}
-var mDescribeEventSourcesConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventSourcesConfigResponse_EventSources}}
-var mDescribeFeedbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFeedbackRequest_InsightId}}
-var mDescribeFeedbackResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFeedbackResponse_InsightFeedback}}
-var mDescribeInsightRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInsightRequest_Id, &sDescribeInsightRequest_AccountId}}
-var mDescribeInsightResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInsightResponse_ProactiveInsight, &sDescribeInsightResponse_ReactiveInsight}}
-var mDescribeOrganizationHealthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationHealthRequest_AccountIds, &sDescribeOrganizationHealthRequest_OrganizationalUnitIds}}
-var mDescribeOrganizationHealthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationHealthResponse_OpenReactiveInsights, &sDescribeOrganizationHealthResponse_OpenProactiveInsights, &sDescribeOrganizationHealthResponse_MetricsAnalyzed, &sDescribeOrganizationHealthResponse_ResourceHours}}
-var mDescribeOrganizationOverviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationOverviewRequest_FromTime, &sDescribeOrganizationOverviewRequest_ToTime, &sDescribeOrganizationOverviewRequest_AccountIds, &sDescribeOrganizationOverviewRequest_OrganizationalUnitIds}}
-var mDescribeOrganizationOverviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationOverviewResponse_ReactiveInsights, &sDescribeOrganizationOverviewResponse_ProactiveInsights}}
-var mDescribeOrganizationResourceCollectionHealthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType, &sDescribeOrganizationResourceCollectionHealthRequest_AccountIds, &sDescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds, &sDescribeOrganizationResourceCollectionHealthRequest_NextToken, &sDescribeOrganizationResourceCollectionHealthRequest_MaxResults}}
-var mDescribeOrganizationResourceCollectionHealthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationResourceCollectionHealthResponse_CloudFormation, &sDescribeOrganizationResourceCollectionHealthResponse_Service, &sDescribeOrganizationResourceCollectionHealthResponse_Account, &sDescribeOrganizationResourceCollectionHealthResponse_NextToken, &sDescribeOrganizationResourceCollectionHealthResponse_Tags}}
-var mDescribeResourceCollectionHealthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourceCollectionHealthRequest_ResourceCollectionType, &sDescribeResourceCollectionHealthRequest_NextToken}}
-var mDescribeResourceCollectionHealthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourceCollectionHealthResponse_CloudFormation, &sDescribeResourceCollectionHealthResponse_Service, &sDescribeResourceCollectionHealthResponse_NextToken, &sDescribeResourceCollectionHealthResponse_Tags}}
-var mDescribeServiceIntegrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceIntegrationResponse_ServiceIntegration}}
-var mGetCostEstimationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCostEstimationRequest_NextToken}}
-var mGetCostEstimationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCostEstimationResponse_ResourceCollection, &sGetCostEstimationResponse_Status, &sGetCostEstimationResponse_Costs, &sGetCostEstimationResponse_TimeRange, &sGetCostEstimationResponse_TotalCost, &sGetCostEstimationResponse_NextToken}}
-var mGetResourceCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceCollectionRequest_ResourceCollectionType, &sGetResourceCollectionRequest_NextToken}}
-var mGetResourceCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceCollectionResponse_ResourceCollection, &sGetResourceCollectionResponse_NextToken}}
-var mListAnomaliesForInsightRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomaliesForInsightRequest_InsightId, &sListAnomaliesForInsightRequest_StartTimeRange, &sListAnomaliesForInsightRequest_MaxResults, &sListAnomaliesForInsightRequest_NextToken, &sListAnomaliesForInsightRequest_AccountId, &sListAnomaliesForInsightRequest_Filters}}
-var mListAnomaliesForInsightResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomaliesForInsightResponse_ProactiveAnomalies, &sListAnomaliesForInsightResponse_ReactiveAnomalies, &sListAnomaliesForInsightResponse_NextToken}}
-var mListAnomalousLogGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomalousLogGroupsRequest_InsightId, &sListAnomalousLogGroupsRequest_MaxResults, &sListAnomalousLogGroupsRequest_NextToken}}
-var mListAnomalousLogGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomalousLogGroupsResponse_InsightId, &sListAnomalousLogGroupsResponse_AnomalousLogGroups, &sListAnomalousLogGroupsResponse_NextToken}}
-var mListEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventsRequest_Filters, &sListEventsRequest_MaxResults, &sListEventsRequest_NextToken, &sListEventsRequest_AccountId}}
-var mListEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventsResponse_Events, &sListEventsResponse_NextToken}}
-var mListInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsRequest_StatusFilter, &sListInsightsRequest_MaxResults, &sListInsightsRequest_NextToken}}
-var mListInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsResponse_ProactiveInsights, &sListInsightsResponse_ReactiveInsights, &sListInsightsResponse_NextToken}}
-var mListMonitoredResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitoredResourcesRequest_Filters, &sListMonitoredResourcesRequest_MaxResults, &sListMonitoredResourcesRequest_NextToken}}
-var mListMonitoredResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitoredResourcesResponse_MonitoredResourceIdentifiers, &sListMonitoredResourcesResponse_NextToken}}
-var mListNotificationChannelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationChannelsRequest_NextToken}}
-var mListNotificationChannelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationChannelsResponse_Channels, &sListNotificationChannelsResponse_NextToken}}
-var mListOrganizationInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationInsightsRequest_StatusFilter, &sListOrganizationInsightsRequest_MaxResults, &sListOrganizationInsightsRequest_AccountIds, &sListOrganizationInsightsRequest_OrganizationalUnitIds, &sListOrganizationInsightsRequest_NextToken}}
-var mListOrganizationInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationInsightsResponse_ProactiveInsights, &sListOrganizationInsightsResponse_ReactiveInsights, &sListOrganizationInsightsResponse_NextToken}}
-var mListRecommendationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsRequest_InsightId, &sListRecommendationsRequest_NextToken, &sListRecommendationsRequest_Locale, &sListRecommendationsRequest_AccountId}}
-var mListRecommendationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsResponse_Recommendations, &sListRecommendationsResponse_NextToken}}
-var mPutFeedbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutFeedbackRequest_InsightFeedback}}
-var mRemoveNotificationChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveNotificationChannelRequest_Id}}
-var mSearchInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchInsightsRequest_StartTimeRange, &sSearchInsightsRequest_Filters, &sSearchInsightsRequest_MaxResults, &sSearchInsightsRequest_NextToken, &sSearchInsightsRequest_Type}}
-var mSearchInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchInsightsResponse_ProactiveInsights, &sSearchInsightsResponse_ReactiveInsights, &sSearchInsightsResponse_NextToken}}
-var mSearchOrganizationInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchOrganizationInsightsRequest_AccountIds, &sSearchOrganizationInsightsRequest_StartTimeRange, &sSearchOrganizationInsightsRequest_Filters, &sSearchOrganizationInsightsRequest_MaxResults, &sSearchOrganizationInsightsRequest_NextToken, &sSearchOrganizationInsightsRequest_Type}}
-var mSearchOrganizationInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchOrganizationInsightsResponse_ProactiveInsights, &sSearchOrganizationInsightsResponse_ReactiveInsights, &sSearchOrganizationInsightsResponse_NextToken}}
-var mStartCostEstimationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCostEstimationRequest_ResourceCollection, &sStartCostEstimationRequest_ClientToken}}
-var mUpdateEventSourcesConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventSourcesConfigRequest_EventSources}}
-var mUpdateResourceCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceCollectionRequest_Action, &sUpdateResourceCollectionRequest_ResourceCollection}}
-var mUpdateServiceIntegrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceIntegrationRequest_ServiceIntegration}}
+var mrhKV = l(&sxSnA)
+var mxqG2 = l(&sOoBC, &sEZSu)
+var mFj5P = l(&setEA)
+var me5n1 = l(&s9Uku)
+var mYOBw = l(&s5YrT, &sQAwk)
+var mDdCR = l(&sSfEq)
+var mCHEZ = l(&spKaU, &sTMmD, &stvDI, &s7sWJ, &siFYm)
+var mSRNx = l(&szoxd)
+var m876S = l(&sX095, &svqLL)
+var mpFGF = l(&sfGTQ, &sCeMY)
+var mv2fU = l(&sqgeC)
+var mlSTr = l(&swyvX, &se55d, &swNOJ)
+var ml49F = l(&s5wBE, &sQQPN)
+var mKjdG = l(&sBws2, &sU1bm, &sxJAV)
+var mnIC8 = l(&s4KCR, &sDg0n)
+var mc4o1 = l(&s7G8z, &swmAX)
+var mIBjH = l(&sBYdB, &suWMi)
+var m2mze = l(&sMi03)
+var mR0QY = l(&sBnMm)
+var mbOpt = l(&szptU)
+var mupao = l(&seQo4)
+var mAGjY = l(&siKRo)
+var mlTrd = l(&sDn33, &sfUPf, &s4u5B)
+var mtT7g = l(&sCIzb)
+var meCF9 = l(&sBsD8, &sk2ii, &sl8Ck)
+var mTMcd = l(&sXDSN, &sXRgx)
+var mU9eb = l(&smvCq, &sjkO1, &siEGL, &seF2O, &sJRN9, &seLCI, &sus82)
+var mkYeC = l(&skeNk)
+var mfKQM = l(&suQ1u, &sjIS5)
+var mWqRz = l(&skzG2)
+var mnmC5 = l(&sbsrt, &sVKxd, &sFI4F, &s83KH, &soRnb, &sM1S4, &szArN, &s4Dv6)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var m6fn2 = l(&spLl9, &s3KMd)
+var mY43B = l(&sNBEY, &s5s4S)
+var mMl6R = l(&s81uE)
+var mkuX7 = l(&s9kFv, &sV0zL)
+var mjZ9y = l(&sJvgQ)
+var mmqVe = l(&sKgAo, &sOEKE)
+var mNCjX = l(&si7ww, &sDmnt)
+var mo44t = l(&sRfyC, &sKlGb, &sSTla, &s5skQ, &sut1L, &sLmi2, &sEeQj, &snMmE)
+var mB59d = l(&sXkes, &sZFiD, &sGftt, &sbZTD, &s1owg)
+var mluDD = l(&sVfFt, &ssGDl)
+var m12Er = l(&sebf8, &s0F4v, &sxCTc)
+var mom9C = l(&sqbIa)
+var mzw7a = l(&sw92U)
+var m0FQG = l(&sSjxG, &srSjD)
+var mBo8i = l(&sROhu)
+var mHIrK = l(&smE3W, &sMAZ3)
+var mOc0L = l(&sPcC6, &s5huO)
+var mW4T8 = l(&sA2bA, &sGcSg, &saLfi, &shTA9, &smylu)
+var m9p3s = l(&sJYLS, &snzGh, &sCrQc)
+var m2ebi = l(&sT71T)
+var mZRyn = l(&srjYq, &syCr6, &sORmT)
+var m7vIh = l(&sj7to, &sT1dj)
+var msyJu = l(&sZcxu)
+var mVARh = l(&sOaev, &sx34Z)
+var mryLN = l(&szgUP, &sp68K)
+var mw1MU = l(&svx6u, &s0cRp)
+var mLWlL = l(&sLMqU, &sqYK8, &s3lLl)
+var mmppi = l(&sAxdm, &suhuG, &srj1j)
+var mTRfC = l(&sQ9CZ)
+var mCfHV = l(&swdY7, &siJ83, &sl4Vl, &sjXD5, &sKG3n, &sbZ9H)
+var m5py4 = l(&sKQUf)
+var mJtZn = l(&sbNft, &sguqm)
+var mED3S = l(&sKASo, &sOZzp)
+var mqgOY = l(&sEDSy)
+var mqx7R = l(&sM95E)
+var m4hgi = l(&sVUre, &sXOed, &s3jGg)
+var moibC = l(&s3ZED, &sZxQG)
+var m41er = lh(&h41er, &sfPTc, &sU6uh, &sCYDC, &sX9Sd, &sptbV, &s0ZUl, &sF11i, &skKgV, &sut0G, &sLFUM, &s9PLN)
+var mI5ld = l(&sGgWV, &sAwYX, &ssiME, &sFNoB, &sIfGr, &sSFqL, &s05xi)
+var mLOW3 = l(&soLXs)
+var mB4mZ = l(&sk591)
+var mT7fj = l(&sNgCG)
+var m6u6l = l(&sY492, &s6csY, &squ7B, &sqzBb, &suKTA, &sCcGg, &sx5Z9, &shVyG)
+var mgyF4 = l(&sCAzK)
+var mqHeo = l(&sBqyD)
+var mPGfN = l(&sVEaj, &sq3fh, &sSDWA, &sbRhS, &sfP40)
+var mtIW2 = l(&s0zOD)
+var mCnIN = l(&sOyRw, &sPAgx)
+var mluK1 = l(&snhZI, &scZM6)
+var mKkHU = l(&sOmbl, &sGsvy)
+var m99hv = l(&sD9s9, &sPupi, &sosXL, &scjoM, &sD9OF)
+var m9jEq = l(&s8PEL)
+var mVT0f = l(&sTz6F)
+var mbTW8 = l(&szqD6)
+var mnfFK = l(&sHPti, &sdzy0)
+var mKc4p = l(&sbevF)
+var m31YT = l(&sjGZe, &s465p, &sZz0p, &s1JKx)
+var mL1ii = l(&sMBdQ, &sNmk3, &sKdSf)
+var myofT = l(&sEjrA)
+var mfgCO = l(&s7yaR, &sUzBV)
+var mTH3r = l(&sPMmJ, &ssR0u, &soSFC)
+var mJhGW = l(&sNH4R, &suULd, &s5Ifs, &sIYeJ, &sjI3i, &spIl3)
+var mrHbN = l(&suS5V)
+var m6lCI = l(&stq7D, &sDkgm)
+var mswRG = l(&sf3Wc, &sEuAy)
+var mAKv7 = l(&saf9z)
+var m0wTX = l(&sezVD)
+var mfFNJ = l(&sahAl)
+var mUZVQ = l(&s5fIM, &sN5hQ)
+var mfi0q = l(&sCDut)
+var m8SiN = l(&slwgM, &snKgX)
+var m1jev = l(&sCzqK)
+var mV4DA = lh(&hV4DA, &sgY7f, &s43C7, &sBgIv, &sxj65, &sCMk0, &slTAm, &sohbp, &sNiTH, &sD04j, &sqJmt, &ss4tT, &s79W0, &sFIPM, &sqCdT)
+var menmW = lh(&henmW, &s1lXu, &sRQhe, &sngXv, &sKwV4, &sUEDh, &skntp, &sSP4U, &sZgRY, &sJO1l, &s3vtK, &sXQdf, &sScyL, &sNBwv, &szSvw)
+var mwpic = lh(&hwpic, &sgTyJ, &s8HNu, &smrkQ, &sLXZI, &s5zhT, &snzH8, &sanw9, &sF2fd, &spScL)
+var mdwjr = l(&s32pT)
+var m2Unu = lh(&h2Unu, &sPeKN, &sIeZl, &sW9Dn, &sHq9C, &sY5hR, &sR7oT, &s9PyH, &syK5o, &sRO1V)
+var mZ9YR = l(&sUpgR)
+var mbEGD = lh(&hbEGD, &selRO, &sqqG7, &sepca, &snaQv, &s0UXR, &s4R5B, &sdNa0, &stoEF, &sqfIR, &smPWv)
+var mUe8z = l(&steyr)
+var m1ZJe = lh(&h1ZJe, &so2Co, &strlw, &s6ppg, &sep06, &sa1KR, &s5Gd1, &sWYre, &sxUpR, &sjxfX, &sFwz7, &syLKM, &sJHyo, &sft35)
+var mAZl8 = lh(&hAZl8, &sNjPP, &s86AL, &s20oh, &sOAv5, &su39J, &sGC99, &sEJCV, &si1iA, &swJUf, &sqzP4, &stSGw, &s4ljS, &sr3zq)
+var mgpKf = l(&smivp, &syIIn, &s2roo, &sFtR2, &sizB6, &sNmBc, &sN94M, &sLTwq)
+var mR10z = l(&sciNS)
+var mZxHo = l(&seWeY, &s0991, &s3nJk, &sC2CA, &sisBx, &s26cW, &sGFA6, &saF8Y)
+var m7RGT = l(&sEREc)
+var mbQCK = lh(&hbQCK, &sQq1L, &sW97a, &sou1i, &sA7Av, &sP3oF, &sDnQe, &s041h, &sopyz, &sVAVY)
+var mQRQl = l(&sWWFx, &s9mOp, &sC5Wl, &sSFju, &sw6FM, &szlKB, &sBXqo)
+var mQ20q = l(&scjsG)
+var m8dr0 = l(&spwGc, &sfasn, &stM1s)
+var m7Yph = l(&swvQD, &swRQK)
+var mIGvV = l(&slGBB)
+var m5twL = l(&s99rX)
+var mPdH6 = l(&si9Iw, &sFk9s)
+var m2bIJ = l(&sGPku)
+var mRRYY = l(&s07Eo, &s4G7y)
+var myEJT = l(&saAq8, &s4hKv)
+var mASW5 = l(&sLocM)
+var mSt8J = l(&ssVJH)
+var m1Hws = l(&sLMYZ)
+var m2gxW = l(&s9jFm)
+var mjxC0 = l(&s6xgK, &sZS7Q)
+var mKm2c = l(&suP19, &sMoNv)
+var mYZkW = l(&siDns, &s7fOO, &s3UKp)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mWlFb = l(&s9tYM, &sFsHY)
+var mxJmr = lh(&hxJmr, &sFxTy, &salVr, &sf5Ym, &sLmMs, &szDMC, &s59AQ, &sSzMM, &sPHs7, &sIGUW, &s3Jih, &sJLm1, &sNg4I, &sDqnG, &sZNvd, &s1zN0, &s83YO, &svZNQ, &sCMhk, &sO66R, &svplb, &sUYIh, &siyLc, &sj0xa, &sdGpL, &scrcx, &swEQ4, &skYX9)
+var mCDIq = l(&s1zui)
+var mh6Bd = l(&srEzU)
+var mLF7V = l(&sXSib, &s5rNb, &sFtEi, &s1afI)
+var m4MVp = l(&s4Qnt, &sDYzG, &sp93E, &si0pk)
+var mJy2k = l(&sPJwJ, &sgCb7)
+var mLUrC = l(&s1kTb)
+var mGNBx = l(&sA6NN, &snK7g, &soULR)
+var m8HDS = l(&sQe6b)
+var m02DC = l(&sLaYs, &s9URD)
+var mBmhT = l(&sQHff, &sxBEY, &sxyJ0)
+var mjTkv = lh(&hjTkv, &sXxWO, &smoJU, &sAKkR, &s0bOP, &sbZwX, &slwg5, &sIiPR, &sgobO, &sWfkB, &sF4iN, &s45we, &shGSC, &sjte7, &sJJsu, &spnZB, &si9st, &sRffE, &s9Ywc, &s2GGt, &sKKbh, &safB6, &smbli, &ss2Y6, &sVUF7, &sLK5I)
+var mgQMm = l(&sinOo)
+var m0a0b = l(&sCqnO)
+var ml0gH = l(&sg1fk, &sZcnd, &sPe3L, &sES01, &s4DvF)
+var m509P = l(&syffq)
+var moXCr = l(&sOHfx)
+var mrweO = l(&seZ0I)
+var mFy2g = l(&sqDRs, &sB4AZ)
+var mWm5i = l(&smdY7, &sZ6Bn)
+var mXujT = l(&sT1qb, &sgZIe)
+var mQbgl = l(&sAT9R)
+var myp5o = l(&sRGVz)
+var mpMrv = l(&sdH8G, &sG4sn)
+var maLxn = l(&sO11q)
+var m6A7z = l(&si0My, &s458V, &scHlV, &seBYy)
+var mlOyN = l(&sRabH)
+var mvlfW = l(&sn2zU)
+var mOkKV = l(&smGb8, &ssNRa, &sh3rv, &sYM1G)
+var mac5d = l(&sTiu1, &sKg3x)
+var mST9C = l(&sbK3t)
+var mWdO5 = l(&sSXus)
+var mGDgG = l(&sVfz5, &s1ATV)
+var mQRO4 = l(&sOQi4, &s5kJP)
+var mE0DI = l(&sItpe, &sAUEN, &sSuty)
+var mcyYw = l(&sSFqS)
+var mcLEN = l(&shPBn, &sqrSz)
+var mwcK3 = l(&sVp2X)
+var mi109 = l(&swHB1)
+var mOfYK = l(&sd9Ix, &sD5fK, &sPlHw)
+var maupK = l(&sOabi, &sDjRF)
+var mZSIT = l(&scTtF)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct, &sUmPd, &sX0HZ)
+var mDYIt = l(&s4mVT)
+var mAZWu = l(&sKnhq)
+var mOewd = l(&sv8ZC)
+var mXIjR = l(&sYBoh, &sbSpU, &scunn, &sQXQO, &sHvjj)
+var mAgFx = l(&s1If0, &ss3pa)
+var m3KwK = l(&sPU4J, &sitzK, &s2Uon)
+var mvbyF = l(&slMPf, &slIDw)
+var m7dql = l(&sA411, &swm95)
+var muojA = l(&s5v2a)
+var mRuiJ = l(&seAm0)
+var mzfYN = l(&sMzWe)
+var mJsmI = l(&sQ4Ut, &s7G3X)
+var mcVmU = l(&sgomf, &sKezL)
+var mrqXd = l(&soS10, &sMA6U)
+var mA9Ij = l(&sgXPC, &s8w0E, &sJdbI, &s8hd6)
+var mCRTG = l(&sAANS, &svebW, &syCBv, &skm6N)
+var mZXjB = l(&spnCV, &sjAn2)
+var mb1J6 = l(&sNUmx, &sBWV5, &s64Il, &sipLx, &syzGz)
+var mKj94 = l(&sWqOo, &sFLyr, &s99JI, &soFJo, &sSLg4)
+var mei8U = l(&sPOo5, &s99fw)
+var mr9Kw = l(&sNQgn, &sKALy, &sqOS4, &sImgt)
+var md6Rt = l(&s21nq)
+var mB1wF = l(&sueUp)
+var mVm8K = l(&shlWM, &sbpEG, &suZef, &sDQsG, &sxzYM, &sdM0r)
+var mnnZo = l(&smp4w, &siDkw)
+var m38GC = l(&s4a9t, &sjeZH)
+var mGS5t = l(&sesnq, &sxaUS, &sWzo0, &sVQed, &sXpLE, &sJDh9)
+var mKqQf = l(&sgqE7, &sVDqs, &sUQwF)
+var mFrIA = l(&sfCS2, &sdK34, &sXVzd)
+var mFEO4 = l(&sQS60, &sb966, &s4LbJ)
+var m3bYG = l(&s0TIZ, &sF9FV, &s8MAH, &sW9c7)
+var mhuFl = l(&sHePd, &shYFS)
+var mGc5k = l(&syUT0, &sP9DU, &sr2oV)
+var mu0yw = l(&sZwCv, &sPsuR, &s98Y8)
+var mbJeD = l(&sMT01, &sCRnR, &sJx8w)
+var m8bPh = l(&s0WVt, &sGY7C)
+var mZdZq = l(&shliS)
+var mC53x = l(&sUlHM, &s2CN7)
+var mFT8r = l(&ssWVr, &srl3w, &s3Uyg, &sfufk, &siWNT)
+var mt0L1 = l(&sZRRY, &sYsJV, &sGbWQ)
+var mH7b7 = l(&sjp3b, &sCS0U, &srvNw, &sXWUS)
+var mnd0R = l(&sElsL, &sBMuk)
+var mgVmi = l(&sgooc)
+var mLhbh = l(&scWBC)
+var mYfM7 = l(&sgnqf, &sGtE9, &sfg2u, &s81md, &shGzP)
+var mDe9D = l(&s9fZh, &snG2p, &sw7Wk)
+var mUu61 = l(&slc8O, &semkW, &smyZg, &smeFy, &syLcL, &s5NRk)
+var mDkks = l(&sQRYl, &sTi13, &s4pyD)
+var mD0nt = l(&s9m84, &sjuaG)
+var m7Mpt = l(&s4WkC)
+var m9G6m = l(&syyYo, &sZnt0)
+var mvqY1 = l(&sT6qm)
 
-var hLocale = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h41er = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 9, 10, 0, 0, 0, 0, 0, 8, 0, 4, 0, 5, 3, 11,
 	6, 0, 0, 0, 0, 0, 7, 0,
 }}
-var hProactiveAnomaly = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hV4DA = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	1, 0, 0, 11, 0, 0, 4, 0, 0, 0, 14, 0, 6, 7, 0, 0, 0, 12, 0, 10, 0, 5, 0, 13,
 	9, 0, 2, 0, 8, 0, 0, 3,
 }}
-var hProactiveAnomalySummary = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var henmW = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	1, 0, 0, 11, 0, 0, 4, 0, 0, 0, 14, 0, 6, 7, 0, 0, 0, 12, 0, 10, 0, 5, 0, 13,
 	9, 0, 2, 0, 8, 0, 0, 3,
 }}
-var hProactiveInsight = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hwpic = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 0, 7, 0, 0, 0, 0, 1, 2, 0, 0, 0, 8, 0, 6, 0, 0, 5,
 	4, 0, 0, 3, 0, 0, 0, 0,
 }}
-var hProactiveInsightSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h2Unu = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 6, 8, 0, 4, 0, 3, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0,
 	0, 0, 9, 0, 0, 7, 0, 0,
 }}
-var hProactiveOrganizationInsightSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hbEGD = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 0, 0, 0, 0, 0, 0, 0, 9, 3, 0, 0, 0, 1, 4, 0, 0, 10, 0, 0, 8, 0, 0, 7,
 	6, 0, 0, 5, 0, 0, 0, 0,
 }}
-var hReactiveAnomaly = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h1ZJe = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 1, 10, 0, 0, 3, 2, 6, 0, 0, 0, 0, 0, 8, 0, 0, 9, 0, 0, 12, 0, 0,
 	0, 0, 4, 0, 5, 13, 7, 11,
 }}
-var hReactiveAnomalySummary = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hAZl8 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 1, 10, 0, 0, 3, 2, 6, 0, 0, 0, 0, 0, 8, 0, 0, 9, 0, 0, 12, 0, 0,
 	0, 0, 4, 0, 5, 13, 7, 11,
 }}
-var hReactiveOrganizationInsightSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hbQCK = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 0, 0, 0, 0, 0, 0, 0, 8, 3, 0, 0, 0, 1, 4, 0, 0, 9, 0, 0, 0, 0, 0, 7,
 	6, 0, 0, 5, 0, 0, 0, 0,
 }}
-var hResourceTypeFilter = smithy.MemberHash{Seed: 611, Slots: []uint16{
+var hxJmr = smithy.MemberHash{Seed: 611, Slots: []uint16{
 	19, 26, 20, 0, 0, 0, 0, 0, 0, 7, 0, 12, 0, 18, 0, 27, 0, 0, 16, 15, 3, 0, 17, 0,
 	5, 0, 14, 0, 0, 25, 13, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 4, 0, 0,
 	8, 0, 22, 0, 1, 11, 0, 0, 0, 23, 0, 2, 6, 10, 0, 21,
 }}
-var hServiceName = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hjTkv = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	7, 0, 0, 18, 0, 19, 0, 0, 0, 0, 0, 13, 16, 23, 0, 0, 0, 10, 0, 0, 17, 12, 0, 0,
 	0, 3, 25, 1, 21, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 8, 6, 0,
 	22, 5, 0, 0, 9, 24, 20, 14, 0, 0, 15, 0, 0, 0, 2, 0,
 }}
 
-var sAddNotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddNotificationChannel, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAddNotificationChannel})
-var sDeleteInsight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInsight, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInsight})
-var sDescribeAccountHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountHealth, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAccountHealth})
-var sDescribeAccountOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountOverview, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAccountOverview})
-var sDescribeAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomaly, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAnomaly})
-var sDescribeEventSourcesConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventSourcesConfig, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventSourcesConfig})
-var sDescribeFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFeedback, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFeedback})
-var sDescribeInsight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInsight, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInsight})
-var sDescribeOrganizationHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationHealth, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDescribeOrganizationHealth})
-var sDescribeOrganizationOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationOverview, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDescribeOrganizationOverview})
-var sDescribeOrganizationResourceCollectionHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationResourceCollectionHealth, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDescribeOrganizationResourceCollectionHealth})
-var sDescribeResourceCollectionHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourceCollectionHealth, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResourceCollectionHealth})
-var sDescribeServiceIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceIntegration, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDescribeServiceIntegration})
-var sGetCostEstimation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCostEstimation, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetCostEstimation})
-var sGetResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceCollection, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceCollection})
-var sListAnomaliesForInsight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomaliesForInsight, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListAnomaliesForInsight})
-var sListAnomalousLogGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomalousLogGroups, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListAnomalousLogGroups})
-var sListEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEvents, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListEvents})
-var sListInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsights, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListInsights})
-var sListMonitoredResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitoredResources, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListMonitoredResources})
-var sListNotificationChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationChannels, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListNotificationChannels})
-var sListOrganizationInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationInsights, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizationInsights})
-var sListRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendations, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendations})
-var sPutFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutFeedback, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &ePutFeedback})
-var sRemoveNotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveNotificationChannel, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eRemoveNotificationChannel})
-var sSearchInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInsights, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eSearchInsights})
-var sSearchOrganizationInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchOrganizationInsights, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eSearchOrganizationInsights})
-var sStartCostEstimation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCostEstimation, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eStartCostEstimation})
-var sUpdateEventSourcesConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventSourcesConfig, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEventSourcesConfig})
-var sUpdateResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceCollection, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResourceCollection})
-var sUpdateServiceIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceIntegration, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceIntegration})
-var s_CapstoneControlPlaneService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapstoneControlPlaneService, Type: smithy.ShapeTypeService, Ext: &e_CapstoneControlPlaneService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccountHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountHealth, Members: &mAccountHealth, Type: smithy.ShapeTypeStructure, Ext: &eAccountHealth})
-var sAccountHealth_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eAccountHealth_AccountId})
-var sAccountHealth_Insight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Insight", ID: &iAccountInsightHealth, Members: &mAccountInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eAccountHealth_Insight})
-var s_AccountHealths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountHealths, Members: &m_AccountHealths, Type: smithy.ShapeTypeList, Ext: &e_AccountHealths})
-var s_AccountHealths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountHealth, Members: &mAccountHealth, Type: smithy.ShapeTypeStructure, Ext: &e_AccountHealths_member})
-var s_AccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdList})
-var s_AccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIdList_member})
-var sAccountInsightHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountInsightHealth, Members: &mAccountInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eAccountInsightHealth})
-var sAccountInsightHealth_OpenProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenProactiveInsights", ID: &i_NumOpenProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eAccountInsightHealth_OpenProactiveInsights})
-var sAccountInsightHealth_OpenReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenReactiveInsights", ID: &i_NumOpenReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eAccountInsightHealth_OpenReactiveInsights})
-var sAmazonCodeGuruProfilerIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmazonCodeGuruProfilerIntegration, Members: &mAmazonCodeGuruProfilerIntegration, Type: smithy.ShapeTypeStructure, Ext: &eAmazonCodeGuruProfilerIntegration})
-var sAmazonCodeGuruProfilerIntegration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEventSourceOptInStatus, Members: &mEventSourceOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eAmazonCodeGuruProfilerIntegration_Status})
-var s_AnalyzedResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzedResourceCount, Type: smithy.ShapeTypeLong, Ext: &e_AnalyzedResourceCount})
-var sAnomalousLogGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalousLogGroup, Members: &mAnomalousLogGroup, Type: smithy.ShapeTypeStructure, Ext: &eAnomalousLogGroup})
-var sAnomalousLogGroup_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eAnomalousLogGroup_LogGroupName})
-var sAnomalousLogGroup_ImpactStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpactStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalousLogGroup_ImpactStartTime})
-var sAnomalousLogGroup_ImpactEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpactEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalousLogGroup_ImpactEndTime})
-var sAnomalousLogGroup_NumberOfLogLinesScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfLogLinesScanned", ID: &i_NumberOfLogLinesScanned, Type: smithy.ShapeTypeInteger, Ext: &eAnomalousLogGroup_NumberOfLogLinesScanned})
-var sAnomalousLogGroup_LogAnomalyShowcases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogAnomalyShowcases", ID: &i_LogAnomalyShowcases, Members: &m_LogAnomalyShowcases, Type: smithy.ShapeTypeList, Ext: &eAnomalousLogGroup_LogAnomalyShowcases})
-var s_AnomalousLogGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalousLogGroups, Members: &m_AnomalousLogGroups, Type: smithy.ShapeTypeList, Ext: &e_AnomalousLogGroups})
-var s_AnomalousLogGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnomalousLogGroup, Members: &mAnomalousLogGroup, Type: smithy.ShapeTypeStructure, Ext: &e_AnomalousLogGroups_member})
-var s_AnomalyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDescription, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDescription})
-var s_AnomalyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &e_AnomalyId})
-var s_AnomalyLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyLimit, Type: smithy.ShapeTypeDouble, Ext: &e_AnomalyLimit})
-var s_AnomalyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyName, Type: smithy.ShapeTypeString, Ext: &e_AnomalyName})
-var sAnomalyReportedTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyReportedTimeRange, Members: &mAnomalyReportedTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyReportedTimeRange})
-var sAnomalyReportedTimeRange_OpenTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyReportedTimeRange_OpenTime})
-var sAnomalyReportedTimeRange_CloseTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloseTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyReportedTimeRange_CloseTime})
-var sAnomalyResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyResource, Members: &mAnomalyResource, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyResource})
-var sAnomalyResource_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eAnomalyResource_Name})
-var sAnomalyResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eAnomalyResource_Type})
-var s_AnomalyResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyResources, Members: &m_AnomalyResources, Type: smithy.ShapeTypeList, Ext: &e_AnomalyResources})
-var s_AnomalyResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnomalyResource, Members: &mAnomalyResource, Type: smithy.ShapeTypeStructure, Ext: &e_AnomalyResources_member})
-var sAnomalySeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalySeverity, Members: &mAnomalySeverity, Type: smithy.ShapeTypeEnum, Ext: &eAnomalySeverity})
-var sAnomalySeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalySeverity_LOW})
-var sAnomalySeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalySeverity_MEDIUM})
-var sAnomalySeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalySeverity_HIGH})
-var s_AnomalySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalySource, Type: smithy.ShapeTypeString, Ext: &e_AnomalySource})
-var sAnomalySourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalySourceDetails, Members: &mAnomalySourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eAnomalySourceDetails})
-var sAnomalySourceDetails_CloudWatchMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchMetrics", ID: &i_CloudWatchMetricsDetails, Members: &m_CloudWatchMetricsDetails, Type: smithy.ShapeTypeList, Ext: &eAnomalySourceDetails_CloudWatchMetrics})
-var sAnomalySourceDetails_PerformanceInsightsMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceInsightsMetrics", ID: &i_PerformanceInsightsMetricsDetails, Members: &m_PerformanceInsightsMetricsDetails, Type: smithy.ShapeTypeList, Ext: &eAnomalySourceDetails_PerformanceInsightsMetrics})
-var sAnomalySourceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalySourceMetadata, Members: &mAnomalySourceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAnomalySourceMetadata})
-var sAnomalySourceMetadata_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_AnomalySource, Type: smithy.ShapeTypeString, Ext: &eAnomalySourceMetadata_Source})
-var sAnomalySourceMetadata_SourceResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceResourceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eAnomalySourceMetadata_SourceResourceName})
-var sAnomalySourceMetadata_SourceResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceResourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eAnomalySourceMetadata_SourceResourceType})
-var sAnomalyStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyStatus, Members: &mAnomalyStatus, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyStatus})
-var sAnomalyStatus_ONGOING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONGOING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyStatus_ONGOING})
-var sAnomalyStatus_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyStatus_CLOSED})
-var sAnomalyTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyTimeRange, Members: &mAnomalyTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyTimeRange})
-var sAnomalyTimeRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyTimeRange_StartTime})
-var sAnomalyTimeRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyTimeRange_EndTime})
-var sAnomalyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyType, Members: &mAnomalyType, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyType})
-var sAnomalyType_CAUSAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAUSAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyType_CAUSAL})
-var sAnomalyType_CONTEXTUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTEXTUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyType_CONTEXTUAL})
-var s_AppBoundaryKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppBoundaryKey, Type: smithy.ShapeTypeString, Ext: &e_AppBoundaryKey})
-var s_AssociatedResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResourceArns, Members: &m_AssociatedResourceArns, Type: smithy.ShapeTypeList, Ext: &e_AssociatedResourceArns})
-var s_AssociatedResourceArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_AssociatedResourceArns_member})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_Channels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &e_Channels})
-var s_Channels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &e_Channels_member})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCloudFormationCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudFormationCollection, Members: &mCloudFormationCollection, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationCollection})
-var sCloudFormationCollection_StackNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StackNames", ID: &i_StackNames, Members: &m_StackNames, Type: smithy.ShapeTypeList, Ext: &eCloudFormationCollection_StackNames})
-var sCloudFormationCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudFormationCollectionFilter, Members: &mCloudFormationCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationCollectionFilter})
-var sCloudFormationCollectionFilter_StackNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StackNames", ID: &i_StackNames, Members: &m_StackNames, Type: smithy.ShapeTypeList, Ext: &eCloudFormationCollectionFilter_StackNames})
-var sCloudFormationCostEstimationResourceCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudFormationCostEstimationResourceCollectionFilter, Members: &mCloudFormationCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationCostEstimationResourceCollectionFilter})
-var sCloudFormationCostEstimationResourceCollectionFilter_StackNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StackNames", ID: &i_CostEstimationStackNames, Members: &m_CostEstimationStackNames, Type: smithy.ShapeTypeList, Ext: &eCloudFormationCostEstimationResourceCollectionFilter_StackNames})
-var sCloudFormationHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudFormationHealth, Members: &mCloudFormationHealth, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationHealth})
-var sCloudFormationHealth_StackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StackName", ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &eCloudFormationHealth_StackName})
-var sCloudFormationHealth_Insight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Insight", ID: &iInsightHealth, Members: &mInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationHealth_Insight})
-var sCloudFormationHealth_AnalyzedResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzedResourceCount", ID: &i_AnalyzedResourceCount, Type: smithy.ShapeTypeLong, Ext: &eCloudFormationHealth_AnalyzedResourceCount})
-var s_CloudFormationHealths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudFormationHealths, Members: &m_CloudFormationHealths, Type: smithy.ShapeTypeList, Ext: &e_CloudFormationHealths})
-var s_CloudFormationHealths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCloudFormationHealth, Members: &mCloudFormationHealth, Type: smithy.ShapeTypeStructure, Ext: &e_CloudFormationHealths_member})
-var sCloudWatchMetricDataStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchMetricDataStatusCode, Members: &mCloudWatchMetricDataStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eCloudWatchMetricDataStatusCode})
-var sCloudWatchMetricDataStatusCode_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricDataStatusCode_COMPLETE})
-var sCloudWatchMetricDataStatusCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricDataStatusCode_INTERNAL_ERROR})
-var sCloudWatchMetricDataStatusCode_PARTIAL_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricDataStatusCode_PARTIAL_DATA})
-var sCloudWatchMetricsDataSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchMetricsDataSummary, Members: &mCloudWatchMetricsDataSummary, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsDataSummary})
-var sCloudWatchMetricsDataSummary_TimestampMetricValuePairList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampMetricValuePairList", ID: &i_TimestampMetricValuePairList, Members: &m_TimestampMetricValuePairList, Type: smithy.ShapeTypeList, Ext: &eCloudWatchMetricsDataSummary_TimestampMetricValuePairList})
-var sCloudWatchMetricsDataSummary_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iCloudWatchMetricDataStatusCode, Members: &mCloudWatchMetricDataStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eCloudWatchMetricsDataSummary_StatusCode})
-var sCloudWatchMetricsDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchMetricsDetail, Members: &mCloudWatchMetricsDetail, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsDetail})
-var sCloudWatchMetricsDetail_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_CloudWatchMetricsMetricName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchMetricsDetail_MetricName})
-var sCloudWatchMetricsDetail_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_CloudWatchMetricsNamespace, Type: smithy.ShapeTypeString, Ext: &eCloudWatchMetricsDetail_Namespace})
-var sCloudWatchMetricsDetail_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_CloudWatchMetricsDimensions, Members: &m_CloudWatchMetricsDimensions, Type: smithy.ShapeTypeList, Ext: &eCloudWatchMetricsDetail_Dimensions})
-var sCloudWatchMetricsDetail_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &iCloudWatchMetricsStat, Members: &mCloudWatchMetricsStat, Type: smithy.ShapeTypeEnum, Ext: &eCloudWatchMetricsDetail_Stat})
-var sCloudWatchMetricsDetail_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_CloudWatchMetricsUnit, Type: smithy.ShapeTypeString, Ext: &eCloudWatchMetricsDetail_Unit})
-var sCloudWatchMetricsDetail_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_CloudWatchMetricsPeriod, Type: smithy.ShapeTypeInteger, Ext: &eCloudWatchMetricsDetail_Period})
-var sCloudWatchMetricsDetail_MetricDataSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDataSummary", ID: &iCloudWatchMetricsDataSummary, Members: &mCloudWatchMetricsDataSummary, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsDetail_MetricDataSummary})
-var s_CloudWatchMetricsDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsDetails, Members: &m_CloudWatchMetricsDetails, Type: smithy.ShapeTypeList, Ext: &e_CloudWatchMetricsDetails})
-var s_CloudWatchMetricsDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCloudWatchMetricsDetail, Members: &mCloudWatchMetricsDetail, Type: smithy.ShapeTypeStructure, Ext: &e_CloudWatchMetricsDetails_member})
-var sCloudWatchMetricsDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchMetricsDimension, Members: &mCloudWatchMetricsDimension, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsDimension})
-var sCloudWatchMetricsDimension_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CloudWatchMetricsDimensionName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchMetricsDimension_Name})
-var sCloudWatchMetricsDimension_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_CloudWatchMetricsDimensionValue, Type: smithy.ShapeTypeString, Ext: &eCloudWatchMetricsDimension_Value})
-var s_CloudWatchMetricsDimensionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsDimensionName, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchMetricsDimensionName})
-var s_CloudWatchMetricsDimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsDimensions, Members: &m_CloudWatchMetricsDimensions, Type: smithy.ShapeTypeList, Ext: &e_CloudWatchMetricsDimensions})
-var s_CloudWatchMetricsDimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCloudWatchMetricsDimension, Members: &mCloudWatchMetricsDimension, Type: smithy.ShapeTypeStructure, Ext: &e_CloudWatchMetricsDimensions_member})
-var s_CloudWatchMetricsDimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsDimensionValue, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchMetricsDimensionValue})
-var s_CloudWatchMetricsMetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsMetricName, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchMetricsMetricName})
-var s_CloudWatchMetricsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsNamespace, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchMetricsNamespace})
-var s_CloudWatchMetricsPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_CloudWatchMetricsPeriod})
-var sCloudWatchMetricsStat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchMetricsStat, Members: &mCloudWatchMetricsStat, Type: smithy.ShapeTypeEnum, Ext: &eCloudWatchMetricsStat})
-var sCloudWatchMetricsStat_SUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_SUM})
-var sCloudWatchMetricsStat_AVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_AVERAGE})
-var sCloudWatchMetricsStat_SAMPLE_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMPLE_COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_SAMPLE_COUNT})
-var sCloudWatchMetricsStat_MINIMUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINIMUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_MINIMUM})
-var sCloudWatchMetricsStat_MAXIMUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAXIMUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_MAXIMUM})
-var sCloudWatchMetricsStat_P99 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "P99", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_P99})
-var sCloudWatchMetricsStat_P90 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "P90", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_P90})
-var sCloudWatchMetricsStat_P50 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "P50", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchMetricsStat_P50})
-var s_CloudWatchMetricsUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchMetricsUnit, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchMetricsUnit})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
-var s_Cost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Cost, Type: smithy.ShapeTypeDouble, Ext: &e_Cost})
-var sCostEstimationResourceCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostEstimationResourceCollectionFilter, Members: &mCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationResourceCollectionFilter})
-var sCostEstimationResourceCollectionFilter_CloudFormation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormation", ID: &iCloudFormationCostEstimationResourceCollectionFilter, Members: &mCloudFormationCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationResourceCollectionFilter_CloudFormation})
-var sCostEstimationResourceCollectionFilter_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagCostEstimationResourceCollectionFilters, Members: &m_TagCostEstimationResourceCollectionFilters, Type: smithy.ShapeTypeList, Ext: &eCostEstimationResourceCollectionFilter_Tags})
-var s_CostEstimationServiceResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostEstimationServiceResourceCount, Type: smithy.ShapeTypeInteger, Ext: &e_CostEstimationServiceResourceCount})
-var sCostEstimationServiceResourceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostEstimationServiceResourceState, Members: &mCostEstimationServiceResourceState, Type: smithy.ShapeTypeEnum, Ext: &eCostEstimationServiceResourceState})
-var sCostEstimationServiceResourceState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationServiceResourceState_ACTIVE})
-var sCostEstimationServiceResourceState_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationServiceResourceState_INACTIVE})
-var s_CostEstimationStackNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostEstimationStackNames, Members: &m_CostEstimationStackNames, Type: smithy.ShapeTypeList, Ext: &e_CostEstimationStackNames})
-var s_CostEstimationStackNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &e_CostEstimationStackNames_member})
-var sCostEstimationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostEstimationStatus, Members: &mCostEstimationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCostEstimationStatus})
-var sCostEstimationStatus_ONGOING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONGOING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationStatus_ONGOING})
-var sCostEstimationStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationStatus_COMPLETED})
-var s_CostEstimationTagValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostEstimationTagValues, Members: &m_CostEstimationTagValues, Type: smithy.ShapeTypeList, Ext: &e_CostEstimationTagValues})
-var s_CostEstimationTagValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_CostEstimationTagValues_member})
-var sCostEstimationTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostEstimationTimeRange, Members: &mCostEstimationTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eCostEstimationTimeRange})
-var sCostEstimationTimeRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCostEstimationTimeRange_StartTime})
-var sCostEstimationTimeRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCostEstimationTimeRange_EndTime})
-var sEndTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndTimeRange, Members: &mEndTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eEndTimeRange})
-var sEndTimeRange_FromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEndTimeRange_FromTime})
-var sEndTimeRange_ToTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEndTimeRange_ToTime})
-var s_ErrorMessageString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessageString})
-var s_ErrorNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorNameString, Type: smithy.ShapeTypeString, Ext: &e_ErrorNameString})
-var s_ErrorQuotaCodeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorQuotaCodeString, Type: smithy.ShapeTypeString, Ext: &e_ErrorQuotaCodeString})
-var s_ErrorServiceCodeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorServiceCodeString, Type: smithy.ShapeTypeString, Ext: &e_ErrorServiceCodeString})
-var sEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvent})
-var sEvent_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eEvent_ResourceCollection})
-var sEvent_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eEvent_Id})
-var sEvent_Time = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Time", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_Time})
-var sEvent_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSource", ID: &i_EventSource, Type: smithy.ShapeTypeString, Ext: &eEvent_EventSource})
-var sEvent_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &eEvent_Name})
-var sEvent_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &iEventDataSource, Members: &mEventDataSource, Type: smithy.ShapeTypeEnum, Ext: &eEvent_DataSource})
-var sEvent_EventClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventClass", ID: &iEventClass, Members: &mEventClass, Type: smithy.ShapeTypeEnum, Ext: &eEvent_EventClass})
-var sEvent_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_EventResources, Members: &m_EventResources, Type: smithy.ShapeTypeList, Ext: &eEvent_Resources})
-var sEventClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventClass, Members: &mEventClass, Type: smithy.ShapeTypeEnum, Ext: &eEventClass})
-var sEventClass_INFRASTRUCTURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFRASTRUCTURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventClass_INFRASTRUCTURE})
-var sEventClass_DEPLOYMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventClass_DEPLOYMENT})
-var sEventClass_SECURITY_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventClass_SECURITY_CHANGE})
-var sEventClass_CONFIG_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIG_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventClass_CONFIG_CHANGE})
-var sEventClass_SCHEMA_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEMA_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventClass_SCHEMA_CHANGE})
-var sEventDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataSource, Members: &mEventDataSource, Type: smithy.ShapeTypeEnum, Ext: &eEventDataSource})
-var sEventDataSource_AWS_CLOUD_TRAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUD_TRAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataSource_AWS_CLOUD_TRAIL})
-var sEventDataSource_AWS_CODE_DEPLOY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CODE_DEPLOY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataSource_AWS_CODE_DEPLOY})
-var s_EventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &e_EventId})
-var s_EventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &e_EventName})
-var sEventResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventResource, Members: &mEventResource, Type: smithy.ShapeTypeStructure, Ext: &eEventResource})
-var sEventResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_EventResourceType, Type: smithy.ShapeTypeString, Ext: &eEventResource_Type})
-var sEventResource_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventResourceName, Type: smithy.ShapeTypeString, Ext: &eEventResource_Name})
-var sEventResource_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EventResourceArn, Type: smithy.ShapeTypeString, Ext: &eEventResource_Arn})
-var s_EventResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventResourceArn, Type: smithy.ShapeTypeString, Ext: &e_EventResourceArn})
-var s_EventResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventResourceName, Type: smithy.ShapeTypeString, Ext: &e_EventResourceName})
-var s_EventResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventResources, Members: &m_EventResources, Type: smithy.ShapeTypeList, Ext: &e_EventResources})
-var s_EventResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventResource, Members: &mEventResource, Type: smithy.ShapeTypeStructure, Ext: &e_EventResources_member})
-var s_EventResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventResourceType, Type: smithy.ShapeTypeString, Ext: &e_EventResourceType})
-var s_Events = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Events, Members: &m_Events, Type: smithy.ShapeTypeList, Ext: &e_Events})
-var s_Events_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &e_Events_member})
-var s_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventSource, Type: smithy.ShapeTypeString, Ext: &e_EventSource})
-var sEventSourceOptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSourceOptInStatus, Members: &mEventSourceOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eEventSourceOptInStatus})
-var sEventSourceOptInStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventSourceOptInStatus_ENABLED})
-var sEventSourceOptInStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventSourceOptInStatus_DISABLED})
-var sEventSourcesConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSourcesConfig, Members: &mEventSourcesConfig, Type: smithy.ShapeTypeStructure, Ext: &eEventSourcesConfig})
-var sEventSourcesConfig_AmazonCodeGuruProfiler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonCodeGuruProfiler", ID: &iAmazonCodeGuruProfilerIntegration, Members: &mAmazonCodeGuruProfilerIntegration, Type: smithy.ShapeTypeStructure, Ext: &eEventSourcesConfig_AmazonCodeGuruProfiler})
-var sEventTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTimeRange, Members: &mEventTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eEventTimeRange})
-var sEventTimeRange_FromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTimeRange_FromTime})
-var sEventTimeRange_ToTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTimeRange_ToTime})
-var s_Explanation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Explanation, Type: smithy.ShapeTypeString, Ext: &e_Explanation})
-var s_InsightDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightDescription, Type: smithy.ShapeTypeString, Ext: &e_InsightDescription})
-var sInsightFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightFeedback, Members: &mInsightFeedback, Type: smithy.ShapeTypeStructure, Ext: &eInsightFeedback})
-var sInsightFeedback_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eInsightFeedback_Id})
-var sInsightFeedback_Feedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Feedback", ID: &iInsightFeedbackOption, Members: &mInsightFeedbackOption, Type: smithy.ShapeTypeEnum, Ext: &eInsightFeedback_Feedback})
-var sInsightFeedbackOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightFeedbackOption, Members: &mInsightFeedbackOption, Type: smithy.ShapeTypeEnum, Ext: &eInsightFeedbackOption})
-var sInsightFeedbackOption_VALID_COLLECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALID_COLLECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightFeedbackOption_VALID_COLLECTION})
-var sInsightFeedbackOption_RECOMMENDATION_USEFUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECOMMENDATION_USEFUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightFeedbackOption_RECOMMENDATION_USEFUL})
-var sInsightFeedbackOption_ALERT_TOO_SENSITIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALERT_TOO_SENSITIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightFeedbackOption_ALERT_TOO_SENSITIVE})
-var sInsightFeedbackOption_DATA_NOISY_ANOMALY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_NOISY_ANOMALY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightFeedbackOption_DATA_NOISY_ANOMALY})
-var sInsightFeedbackOption_DATA_INCORRECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_INCORRECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightFeedbackOption_DATA_INCORRECT})
-var sInsightHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightHealth, Members: &mInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eInsightHealth})
-var sInsightHealth_OpenProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenProactiveInsights", ID: &i_NumOpenProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eInsightHealth_OpenProactiveInsights})
-var sInsightHealth_OpenReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenReactiveInsights", ID: &i_NumOpenReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eInsightHealth_OpenReactiveInsights})
-var sInsightHealth_MeanTimeToRecoverInMilliseconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeanTimeToRecoverInMilliseconds", ID: &i_MeanTimeToRecoverInMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eInsightHealth_MeanTimeToRecoverInMilliseconds})
-var s_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &e_InsightId})
-var s_InsightName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &e_InsightName})
-var s_InsightSeverities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightSeverities, Members: &m_InsightSeverities, Type: smithy.ShapeTypeList, Ext: &e_InsightSeverities})
-var s_InsightSeverities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &e_InsightSeverities_member})
-var sInsightSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eInsightSeverity})
-var sInsightSeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightSeverity_LOW})
-var sInsightSeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightSeverity_MEDIUM})
-var sInsightSeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightSeverity_HIGH})
-var sInsightStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eInsightStatus})
-var sInsightStatus_ONGOING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONGOING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightStatus_ONGOING})
-var sInsightStatus_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightStatus_CLOSED})
-var s_InsightStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightStatuses, Members: &m_InsightStatuses, Type: smithy.ShapeTypeList, Ext: &e_InsightStatuses})
-var s_InsightStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &e_InsightStatuses_member})
-var sInsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eInsightTimeRange})
-var sInsightTimeRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInsightTimeRange_StartTime})
-var sInsightTimeRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInsightTimeRange_EndTime})
-var sInsightType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eInsightType})
-var sInsightType_REACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightType_REACTIVE})
-var sInsightType_PROACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightType_PROACTIVE})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInternalServerException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_RetryAfterSeconds})
-var s_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &e_KMSKeyId})
-var sKMSServerSideEncryptionIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSServerSideEncryptionIntegration, Members: &mKMSServerSideEncryptionIntegration, Type: smithy.ShapeTypeStructure, Ext: &eKMSServerSideEncryptionIntegration})
-var sKMSServerSideEncryptionIntegration_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eKMSServerSideEncryptionIntegration_KMSKeyId})
-var sKMSServerSideEncryptionIntegration_OptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptInStatus", ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eKMSServerSideEncryptionIntegration_OptInStatus})
-var sKMSServerSideEncryptionIntegration_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iServerSideEncryptionType, Members: &mServerSideEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eKMSServerSideEncryptionIntegration_Type})
-var sKMSServerSideEncryptionIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSServerSideEncryptionIntegrationConfig, Members: &mKMSServerSideEncryptionIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eKMSServerSideEncryptionIntegrationConfig})
-var sKMSServerSideEncryptionIntegrationConfig_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eKMSServerSideEncryptionIntegrationConfig_KMSKeyId})
-var sKMSServerSideEncryptionIntegrationConfig_OptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptInStatus", ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eKMSServerSideEncryptionIntegrationConfig_OptInStatus})
-var sKMSServerSideEncryptionIntegrationConfig_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iServerSideEncryptionType, Members: &mServerSideEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eKMSServerSideEncryptionIntegrationConfig_Type})
-var sListAnomaliesForInsightFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomaliesForInsightFilters, Members: &mListAnomaliesForInsightFilters, Type: smithy.ShapeTypeStructure, Ext: &eListAnomaliesForInsightFilters})
-var sListAnomaliesForInsightFilters_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eListAnomaliesForInsightFilters_ServiceCollection})
-var s_ListAnomaliesForInsightMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListAnomaliesForInsightMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListAnomaliesForInsightMaxResults})
-var s_ListAnomalousLogGroupsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListAnomalousLogGroupsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListAnomalousLogGroupsMaxResults})
-var sListEventsFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventsFilters, Members: &mListEventsFilters, Type: smithy.ShapeTypeStructure, Ext: &eListEventsFilters})
-var sListEventsFilters_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eListEventsFilters_InsightId})
-var sListEventsFilters_EventTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTimeRange", ID: &iEventTimeRange, Members: &mEventTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListEventsFilters_EventTimeRange})
-var sListEventsFilters_EventClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventClass", ID: &iEventClass, Members: &mEventClass, Type: smithy.ShapeTypeEnum, Ext: &eListEventsFilters_EventClass})
-var sListEventsFilters_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSource", ID: &i_EventSource, Type: smithy.ShapeTypeString, Ext: &eListEventsFilters_EventSource})
-var sListEventsFilters_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &iEventDataSource, Members: &mEventDataSource, Type: smithy.ShapeTypeEnum, Ext: &eListEventsFilters_DataSource})
-var sListEventsFilters_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eListEventsFilters_ResourceCollection})
-var s_ListEventsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEventsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListEventsMaxResults})
-var s_ListInsightsAccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInsightsAccountIdList, Members: &m_ListInsightsAccountIdList, Type: smithy.ShapeTypeList, Ext: &e_ListInsightsAccountIdList})
-var s_ListInsightsAccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_ListInsightsAccountIdList_member})
-var sListInsightsAnyStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsAnyStatusFilter, Members: &mListInsightsAnyStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsAnyStatusFilter})
-var sListInsightsAnyStatusFilter_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsAnyStatusFilter_Type})
-var sListInsightsAnyStatusFilter_StartTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimeRange", ID: &iStartTimeRange, Members: &mStartTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsAnyStatusFilter_StartTimeRange})
-var sListInsightsClosedStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsClosedStatusFilter, Members: &mListInsightsClosedStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsClosedStatusFilter})
-var sListInsightsClosedStatusFilter_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsClosedStatusFilter_Type})
-var sListInsightsClosedStatusFilter_EndTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimeRange", ID: &iEndTimeRange, Members: &mEndTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsClosedStatusFilter_EndTimeRange})
-var s_ListInsightsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListInsightsMaxResults})
-var sListInsightsOngoingStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsOngoingStatusFilter, Members: &mListInsightsOngoingStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsOngoingStatusFilter})
-var sListInsightsOngoingStatusFilter_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsOngoingStatusFilter_Type})
-var s_ListInsightsOrganizationalUnitIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInsightsOrganizationalUnitIdList, Members: &m_ListInsightsOrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &e_ListInsightsOrganizationalUnitIdList})
-var s_ListInsightsOrganizationalUnitIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_ListInsightsOrganizationalUnitIdList_member})
-var sListInsightsStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsStatusFilter, Members: &mListInsightsStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsStatusFilter})
-var sListInsightsStatusFilter_Ongoing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ongoing", ID: &iListInsightsOngoingStatusFilter, Members: &mListInsightsOngoingStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsStatusFilter_Ongoing})
-var sListInsightsStatusFilter_Closed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Closed", ID: &iListInsightsClosedStatusFilter, Members: &mListInsightsClosedStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsStatusFilter_Closed})
-var sListInsightsStatusFilter_Any = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Any", ID: &iListInsightsAnyStatusFilter, Members: &mListInsightsAnyStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsStatusFilter_Any})
-var sListMonitoredResourcesFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitoredResourcesFilters, Members: &mListMonitoredResourcesFilters, Type: smithy.ShapeTypeStructure, Ext: &eListMonitoredResourcesFilters})
-var sListMonitoredResourcesFilters_ResourcePermission = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePermission", ID: &iResourcePermission, Members: &mResourcePermission, Type: smithy.ShapeTypeEnum, Ext: &eListMonitoredResourcesFilters_ResourcePermission})
-var sListMonitoredResourcesFilters_ResourceTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypeFilters", ID: &i_ResourceTypeFilters, Members: &m_ResourceTypeFilters, Type: smithy.ShapeTypeList, Ext: &eListMonitoredResourcesFilters_ResourceTypeFilters})
-var s_ListMonitoredResourcesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListMonitoredResourcesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListMonitoredResourcesMaxResults})
-var sLocale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eLocale})
-var sLocale_DE_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_DE_DE})
-var sLocale_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_EN_US})
-var sLocale_EN_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_EN_GB})
-var sLocale_ES_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_ES_ES})
-var sLocale_FR_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_FR_FR})
-var sLocale_IT_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_IT_IT})
-var sLocale_JA_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_JA_JP})
-var sLocale_KO_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO_KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_KO_KR})
-var sLocale_PT_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_PT_BR})
-var sLocale_ZH_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_ZH_CN})
-var sLocale_ZH_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_ZH_TW})
-var sLogAnomalyClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogAnomalyClass, Members: &mLogAnomalyClass, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyClass})
-var sLogAnomalyClass_LogStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogStreamName", ID: &i_LogStreamName, Type: smithy.ShapeTypeString, Ext: &eLogAnomalyClass_LogStreamName})
-var sLogAnomalyClass_LogAnomalyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogAnomalyType", ID: &iLogAnomalyType, Members: &mLogAnomalyType, Type: smithy.ShapeTypeEnum, Ext: &eLogAnomalyClass_LogAnomalyType})
-var sLogAnomalyClass_LogAnomalyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogAnomalyToken", ID: &i_LogAnomalyToken, Type: smithy.ShapeTypeString, Ext: &eLogAnomalyClass_LogAnomalyToken})
-var sLogAnomalyClass_LogEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogEventId", ID: &i_LogEventId, Type: smithy.ShapeTypeString, Ext: &eLogAnomalyClass_LogEventId})
-var sLogAnomalyClass_Explanation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Explanation", ID: &i_Explanation, Type: smithy.ShapeTypeString, Ext: &eLogAnomalyClass_Explanation})
-var sLogAnomalyClass_NumberOfLogLinesOccurrences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfLogLinesOccurrences", ID: &i_NumberOfLogLinesOccurrences, Type: smithy.ShapeTypeInteger, Ext: &eLogAnomalyClass_NumberOfLogLinesOccurrences})
-var sLogAnomalyClass_LogEventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogEventTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLogAnomalyClass_LogEventTimestamp})
-var s_LogAnomalyClasses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogAnomalyClasses, Members: &m_LogAnomalyClasses, Type: smithy.ShapeTypeList, Ext: &e_LogAnomalyClasses})
-var s_LogAnomalyClasses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogAnomalyClass, Members: &mLogAnomalyClass, Type: smithy.ShapeTypeStructure, Ext: &e_LogAnomalyClasses_member})
-var sLogAnomalyShowcase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogAnomalyShowcase, Members: &mLogAnomalyShowcase, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyShowcase})
-var sLogAnomalyShowcase_LogAnomalyClasses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogAnomalyClasses", ID: &i_LogAnomalyClasses, Members: &m_LogAnomalyClasses, Type: smithy.ShapeTypeList, Ext: &eLogAnomalyShowcase_LogAnomalyClasses})
-var s_LogAnomalyShowcases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogAnomalyShowcases, Members: &m_LogAnomalyShowcases, Type: smithy.ShapeTypeList, Ext: &e_LogAnomalyShowcases})
-var s_LogAnomalyShowcases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogAnomalyShowcase, Members: &mLogAnomalyShowcase, Type: smithy.ShapeTypeStructure, Ext: &e_LogAnomalyShowcases_member})
-var s_LogAnomalyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogAnomalyToken, Type: smithy.ShapeTypeString, Ext: &e_LogAnomalyToken})
-var sLogAnomalyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogAnomalyType, Members: &mLogAnomalyType, Type: smithy.ShapeTypeEnum, Ext: &eLogAnomalyType})
-var sLogAnomalyType_KEYWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEYWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_KEYWORD})
-var sLogAnomalyType_KEYWORD_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEYWORD_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_KEYWORD_TOKEN})
-var sLogAnomalyType_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_FORMAT})
-var sLogAnomalyType_HTTP_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_HTTP_CODE})
-var sLogAnomalyType_BLOCK_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_BLOCK_FORMAT})
-var sLogAnomalyType_NUMERICAL_POINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMERICAL_POINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_NUMERICAL_POINT})
-var sLogAnomalyType_NUMERICAL_NAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMERICAL_NAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_NUMERICAL_NAN})
-var sLogAnomalyType_NEW_FIELD_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW_FIELD_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogAnomalyType_NEW_FIELD_NAME})
-var s_LogEventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogEventId, Type: smithy.ShapeTypeString, Ext: &e_LogEventId})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var sLogsAnomalyDetectionIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogsAnomalyDetectionIntegration, Members: &mLogsAnomalyDetectionIntegration, Type: smithy.ShapeTypeStructure, Ext: &eLogsAnomalyDetectionIntegration})
-var sLogsAnomalyDetectionIntegration_OptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptInStatus", ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eLogsAnomalyDetectionIntegration_OptInStatus})
-var sLogsAnomalyDetectionIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogsAnomalyDetectionIntegrationConfig, Members: &mLogsAnomalyDetectionIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eLogsAnomalyDetectionIntegrationConfig})
-var sLogsAnomalyDetectionIntegrationConfig_OptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptInStatus", ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eLogsAnomalyDetectionIntegrationConfig_OptInStatus})
-var s_LogStreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogStreamName, Type: smithy.ShapeTypeString, Ext: &e_LogStreamName})
-var s_MeanTimeToRecoverInMilliseconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MeanTimeToRecoverInMilliseconds, Type: smithy.ShapeTypeLong, Ext: &e_MeanTimeToRecoverInMilliseconds})
-var s_MetricValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricValue, Type: smithy.ShapeTypeDouble, Ext: &e_MetricValue})
-var sMonitoredResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitoredResourceIdentifier, Members: &mMonitoredResourceIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eMonitoredResourceIdentifier})
-var sMonitoredResourceIdentifier_MonitoredResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitoredResourceName", ID: &i_MonitoredResourceName, Type: smithy.ShapeTypeString, Ext: &eMonitoredResourceIdentifier_MonitoredResourceName})
-var sMonitoredResourceIdentifier_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eMonitoredResourceIdentifier_Type})
-var sMonitoredResourceIdentifier_ResourcePermission = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePermission", ID: &iResourcePermission, Members: &mResourcePermission, Type: smithy.ShapeTypeEnum, Ext: &eMonitoredResourceIdentifier_ResourcePermission})
-var sMonitoredResourceIdentifier_LastUpdated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMonitoredResourceIdentifier_LastUpdated})
-var sMonitoredResourceIdentifier_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eMonitoredResourceIdentifier_ResourceCollection})
-var s_MonitoredResourceIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitoredResourceIdentifiers, Members: &m_MonitoredResourceIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_MonitoredResourceIdentifiers})
-var s_MonitoredResourceIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitoredResourceIdentifier, Members: &mMonitoredResourceIdentifier, Type: smithy.ShapeTypeStructure, Ext: &e_MonitoredResourceIdentifiers_member})
-var s_MonitoredResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitoredResourceName, Type: smithy.ShapeTypeString, Ext: &e_MonitoredResourceName})
-var sNotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &eNotificationChannel})
-var sNotificationChannel_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NotificationChannelId, Type: smithy.ShapeTypeString, Ext: &eNotificationChannel_Id})
-var sNotificationChannel_Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Config", ID: &iNotificationChannelConfig, Members: &mNotificationChannelConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationChannel_Config})
-var sNotificationChannelConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationChannelConfig, Members: &mNotificationChannelConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationChannelConfig})
-var sNotificationChannelConfig_Sns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sns", ID: &iSnsChannelConfig, Members: &mSnsChannelConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationChannelConfig_Sns})
-var sNotificationChannelConfig_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iNotificationFilterConfig, Members: &mNotificationFilterConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationChannelConfig_Filters})
-var s_NotificationChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationChannelId, Type: smithy.ShapeTypeString, Ext: &e_NotificationChannelId})
-var sNotificationFilterConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationFilterConfig, Members: &mNotificationFilterConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationFilterConfig})
-var sNotificationFilterConfig_Severities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severities", ID: &i_InsightSeverities, Members: &m_InsightSeverities, Type: smithy.ShapeTypeList, Ext: &eNotificationFilterConfig_Severities})
-var sNotificationFilterConfig_MessageTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageTypes", ID: &i_NotificationMessageTypes, Members: &m_NotificationMessageTypes, Type: smithy.ShapeTypeList, Ext: &eNotificationFilterConfig_MessageTypes})
-var sNotificationMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationMessageType, Members: &mNotificationMessageType, Type: smithy.ShapeTypeEnum, Ext: &eNotificationMessageType})
-var sNotificationMessageType_NEW_INSIGHT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW_INSIGHT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationMessageType_NEW_INSIGHT})
-var sNotificationMessageType_CLOSED_INSIGHT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED_INSIGHT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationMessageType_CLOSED_INSIGHT})
-var sNotificationMessageType_NEW_ASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW_ASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationMessageType_NEW_ASSOCIATION})
-var sNotificationMessageType_SEVERITY_UPGRADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEVERITY_UPGRADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationMessageType_SEVERITY_UPGRADED})
-var sNotificationMessageType_NEW_RECOMMENDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW_RECOMMENDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationMessageType_NEW_RECOMMENDATION})
-var s_NotificationMessageTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationMessageTypes, Members: &m_NotificationMessageTypes, Type: smithy.ShapeTypeList, Ext: &e_NotificationMessageTypes})
-var s_NotificationMessageTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationMessageType, Members: &mNotificationMessageType, Type: smithy.ShapeTypeEnum, Ext: &e_NotificationMessageTypes_member})
-var s_NumberOfLogLinesOccurrences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfLogLinesOccurrences, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfLogLinesOccurrences})
-var s_NumberOfLogLinesScanned = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfLogLinesScanned, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfLogLinesScanned})
-var s_NumMetricsAnalyzed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumMetricsAnalyzed, Type: smithy.ShapeTypeInteger, Ext: &e_NumMetricsAnalyzed})
-var s_NumOpenProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumOpenProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &e_NumOpenProactiveInsights})
-var s_NumOpenReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumOpenReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &e_NumOpenReactiveInsights})
-var s_NumProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &e_NumProactiveInsights})
-var s_NumReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &e_NumReactiveInsights})
-var sOpsCenterIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpsCenterIntegration, Members: &mOpsCenterIntegration, Type: smithy.ShapeTypeStructure, Ext: &eOpsCenterIntegration})
-var sOpsCenterIntegration_OptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptInStatus", ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eOpsCenterIntegration_OptInStatus})
-var sOpsCenterIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpsCenterIntegrationConfig, Members: &mOpsCenterIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eOpsCenterIntegrationConfig})
-var sOpsCenterIntegrationConfig_OptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptInStatus", ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eOpsCenterIntegrationConfig_OptInStatus})
-var sOptInStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptInStatus, Members: &mOptInStatus, Type: smithy.ShapeTypeEnum, Ext: &eOptInStatus})
-var sOptInStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOptInStatus_ENABLED})
-var sOptInStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOptInStatus_DISABLED})
-var s_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitId})
-var s_OrganizationalUnitIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitIdList})
-var s_OrganizationalUnitIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitIdList_member})
-var s_OrganizationResourceCollectionMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationResourceCollectionMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_OrganizationResourceCollectionMaxResults})
-var sOrganizationResourceCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationResourceCollectionType, Members: &mOrganizationResourceCollectionType, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationResourceCollectionType})
-var sOrganizationResourceCollectionType_AWS_CLOUD_FORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUD_FORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationResourceCollectionType_AWS_CLOUD_FORMATION})
-var sOrganizationResourceCollectionType_AWS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationResourceCollectionType_AWS_SERVICE})
-var sOrganizationResourceCollectionType_AWS_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationResourceCollectionType_AWS_ACCOUNT})
-var sOrganizationResourceCollectionType_AWS_TAGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_TAGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationResourceCollectionType_AWS_TAGS})
-var s_PerformanceInsightsMetricDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricDimension, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricDimension})
-var sPerformanceInsightsMetricDimensionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsMetricDimensionGroup, Members: &mPerformanceInsightsMetricDimensionGroup, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsMetricDimensionGroup})
-var sPerformanceInsightsMetricDimensionGroup_Group = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Group", ID: &i_PerformanceInsightsMetricGroup, Type: smithy.ShapeTypeString, Ext: &ePerformanceInsightsMetricDimensionGroup_Group})
-var sPerformanceInsightsMetricDimensionGroup_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_PerformanceInsightsMetricDimensions, Members: &m_PerformanceInsightsMetricDimensions, Type: smithy.ShapeTypeList, Ext: &ePerformanceInsightsMetricDimensionGroup_Dimensions})
-var sPerformanceInsightsMetricDimensionGroup_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PerformanceInsightsMetricLimitInteger, Type: smithy.ShapeTypeInteger, Ext: &ePerformanceInsightsMetricDimensionGroup_Limit})
-var s_PerformanceInsightsMetricDimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricDimensions, Members: &m_PerformanceInsightsMetricDimensions, Type: smithy.ShapeTypeList, Ext: &e_PerformanceInsightsMetricDimensions})
-var s_PerformanceInsightsMetricDimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PerformanceInsightsMetricDimension, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricDimensions_member})
-var s_PerformanceInsightsMetricDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricDisplayName, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricDisplayName})
-var s_PerformanceInsightsMetricFilterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricFilterKey, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricFilterKey})
-var s_PerformanceInsightsMetricFilterMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricFilterMap, Members: &m_PerformanceInsightsMetricFilterMap, Type: smithy.ShapeTypeMap, Ext: &e_PerformanceInsightsMetricFilterMap})
-var s_PerformanceInsightsMetricFilterMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PerformanceInsightsMetricFilterKey, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricFilterMap_key})
-var s_PerformanceInsightsMetricFilterMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PerformanceInsightsMetricFilterValue, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricFilterMap_value})
-var s_PerformanceInsightsMetricFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricFilterValue, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricFilterValue})
-var s_PerformanceInsightsMetricGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricGroup, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricGroup})
-var s_PerformanceInsightsMetricLimitInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricLimitInteger, Type: smithy.ShapeTypeInteger, Ext: &e_PerformanceInsightsMetricLimitInteger})
-var s_PerformanceInsightsMetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricName, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricName})
-var sPerformanceInsightsMetricQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsMetricQuery, Members: &mPerformanceInsightsMetricQuery, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsMetricQuery})
-var sPerformanceInsightsMetricQuery_Metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metric", ID: &i_PerformanceInsightsMetricName, Type: smithy.ShapeTypeString, Ext: &ePerformanceInsightsMetricQuery_Metric})
-var sPerformanceInsightsMetricQuery_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupBy", ID: &iPerformanceInsightsMetricDimensionGroup, Members: &mPerformanceInsightsMetricDimensionGroup, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsMetricQuery_GroupBy})
-var sPerformanceInsightsMetricQuery_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &i_PerformanceInsightsMetricFilterMap, Members: &m_PerformanceInsightsMetricFilterMap, Type: smithy.ShapeTypeMap, Ext: &ePerformanceInsightsMetricQuery_Filter})
-var sPerformanceInsightsMetricsDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsMetricsDetail, Members: &mPerformanceInsightsMetricsDetail, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsMetricsDetail})
-var sPerformanceInsightsMetricsDetail_MetricDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDisplayName", ID: &i_PerformanceInsightsMetricDisplayName, Type: smithy.ShapeTypeString, Ext: &ePerformanceInsightsMetricsDetail_MetricDisplayName})
-var sPerformanceInsightsMetricsDetail_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_PerformanceInsightsMetricUnit, Type: smithy.ShapeTypeString, Ext: &ePerformanceInsightsMetricsDetail_Unit})
-var sPerformanceInsightsMetricsDetail_MetricQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricQuery", ID: &iPerformanceInsightsMetricQuery, Members: &mPerformanceInsightsMetricQuery, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsMetricsDetail_MetricQuery})
-var sPerformanceInsightsMetricsDetail_ReferenceData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReferenceData", ID: &i_PerformanceInsightsReferenceDataList, Members: &m_PerformanceInsightsReferenceDataList, Type: smithy.ShapeTypeList, Ext: &ePerformanceInsightsMetricsDetail_ReferenceData})
-var sPerformanceInsightsMetricsDetail_StatsAtAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatsAtAnomaly", ID: &i_PerformanceInsightsStats, Members: &m_PerformanceInsightsStats, Type: smithy.ShapeTypeList, Ext: &ePerformanceInsightsMetricsDetail_StatsAtAnomaly})
-var sPerformanceInsightsMetricsDetail_StatsAtBaseline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatsAtBaseline", ID: &i_PerformanceInsightsStats, Members: &m_PerformanceInsightsStats, Type: smithy.ShapeTypeList, Ext: &ePerformanceInsightsMetricsDetail_StatsAtBaseline})
-var s_PerformanceInsightsMetricsDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricsDetails, Members: &m_PerformanceInsightsMetricsDetails, Type: smithy.ShapeTypeList, Ext: &e_PerformanceInsightsMetricsDetails})
-var s_PerformanceInsightsMetricsDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPerformanceInsightsMetricsDetail, Members: &mPerformanceInsightsMetricsDetail, Type: smithy.ShapeTypeStructure, Ext: &e_PerformanceInsightsMetricsDetails_member})
-var s_PerformanceInsightsMetricUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsMetricUnit, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsMetricUnit})
-var sPerformanceInsightsReferenceComparisonValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsReferenceComparisonValues, Members: &mPerformanceInsightsReferenceComparisonValues, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceComparisonValues})
-var sPerformanceInsightsReferenceComparisonValues_ReferenceScalar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReferenceScalar", ID: &iPerformanceInsightsReferenceScalar, Members: &mPerformanceInsightsReferenceScalar, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceComparisonValues_ReferenceScalar})
-var sPerformanceInsightsReferenceComparisonValues_ReferenceMetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReferenceMetric", ID: &iPerformanceInsightsReferenceMetric, Members: &mPerformanceInsightsReferenceMetric, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceComparisonValues_ReferenceMetric})
-var sPerformanceInsightsReferenceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsReferenceData, Members: &mPerformanceInsightsReferenceData, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceData})
-var sPerformanceInsightsReferenceData_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PerformanceInsightsReferenceName, Type: smithy.ShapeTypeString, Ext: &ePerformanceInsightsReferenceData_Name})
-var sPerformanceInsightsReferenceData_ComparisonValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonValues", ID: &iPerformanceInsightsReferenceComparisonValues, Members: &mPerformanceInsightsReferenceComparisonValues, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceData_ComparisonValues})
-var s_PerformanceInsightsReferenceDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsReferenceDataList, Members: &m_PerformanceInsightsReferenceDataList, Type: smithy.ShapeTypeList, Ext: &e_PerformanceInsightsReferenceDataList})
-var s_PerformanceInsightsReferenceDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPerformanceInsightsReferenceData, Members: &mPerformanceInsightsReferenceData, Type: smithy.ShapeTypeStructure, Ext: &e_PerformanceInsightsReferenceDataList_member})
-var sPerformanceInsightsReferenceMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsReferenceMetric, Members: &mPerformanceInsightsReferenceMetric, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceMetric})
-var sPerformanceInsightsReferenceMetric_MetricQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricQuery", ID: &iPerformanceInsightsMetricQuery, Members: &mPerformanceInsightsMetricQuery, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceMetric_MetricQuery})
-var s_PerformanceInsightsReferenceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsReferenceName, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsReferenceName})
-var sPerformanceInsightsReferenceScalar = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsReferenceScalar, Members: &mPerformanceInsightsReferenceScalar, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsReferenceScalar})
-var sPerformanceInsightsReferenceScalar_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_PerformanceInsightsValueDouble, Type: smithy.ShapeTypeDouble, Ext: &ePerformanceInsightsReferenceScalar_Value})
-var sPerformanceInsightsStat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceInsightsStat, Members: &mPerformanceInsightsStat, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceInsightsStat})
-var sPerformanceInsightsStat_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_PerformanceInsightsStatType, Type: smithy.ShapeTypeString, Ext: &ePerformanceInsightsStat_Type})
-var sPerformanceInsightsStat_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_PerformanceInsightsValueDouble, Type: smithy.ShapeTypeDouble, Ext: &ePerformanceInsightsStat_Value})
-var s_PerformanceInsightsStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsStats, Members: &m_PerformanceInsightsStats, Type: smithy.ShapeTypeList, Ext: &e_PerformanceInsightsStats})
-var s_PerformanceInsightsStats_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPerformanceInsightsStat, Members: &mPerformanceInsightsStat, Type: smithy.ShapeTypeStructure, Ext: &e_PerformanceInsightsStats_member})
-var s_PerformanceInsightsStatType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsStatType, Type: smithy.ShapeTypeString, Ext: &e_PerformanceInsightsStatType})
-var s_PerformanceInsightsValueDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceInsightsValueDouble, Type: smithy.ShapeTypeDouble, Ext: &e_PerformanceInsightsValueDouble})
-var sPredictionTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictionTimeRange, Members: &mPredictionTimeRange, Type: smithy.ShapeTypeStructure, Ext: &ePredictionTimeRange})
-var sPredictionTimeRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePredictionTimeRange_StartTime})
-var sPredictionTimeRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePredictionTimeRange_EndTime})
-var s_ProactiveAnomalies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProactiveAnomalies, Members: &m_ProactiveAnomalies, Type: smithy.ShapeTypeList, Ext: &e_ProactiveAnomalies})
-var s_ProactiveAnomalies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProactiveAnomalySummary, Members: &mProactiveAnomalySummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProactiveAnomalies_member})
-var sProactiveAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveAnomaly, Members: &mProactiveAnomaly, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly})
-var sProactiveAnomaly_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eProactiveAnomaly_Id})
-var sProactiveAnomaly_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iAnomalySeverity, Members: &mAnomalySeverity, Type: smithy.ShapeTypeEnum, Ext: &eProactiveAnomaly_Severity})
-var sProactiveAnomaly_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAnomalyStatus, Members: &mAnomalyStatus, Type: smithy.ShapeTypeEnum, Ext: &eProactiveAnomaly_Status})
-var sProactiveAnomaly_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProactiveAnomaly_UpdateTime})
-var sProactiveAnomaly_AnomalyTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyTimeRange", ID: &iAnomalyTimeRange, Members: &mAnomalyTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly_AnomalyTimeRange})
-var sProactiveAnomaly_AnomalyReportedTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyReportedTimeRange", ID: &iAnomalyReportedTimeRange, Members: &mAnomalyReportedTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly_AnomalyReportedTimeRange})
-var sProactiveAnomaly_PredictionTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictionTimeRange", ID: &iPredictionTimeRange, Members: &mPredictionTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly_PredictionTimeRange})
-var sProactiveAnomaly_SourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDetails", ID: &iAnomalySourceDetails, Members: &mAnomalySourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly_SourceDetails})
-var sProactiveAnomaly_AssociatedInsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedInsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eProactiveAnomaly_AssociatedInsightId})
-var sProactiveAnomaly_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly_ResourceCollection})
-var sProactiveAnomaly_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_AnomalyLimit, Type: smithy.ShapeTypeDouble, Ext: &eProactiveAnomaly_Limit})
-var sProactiveAnomaly_SourceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceMetadata", ID: &iAnomalySourceMetadata, Members: &mAnomalySourceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomaly_SourceMetadata})
-var sProactiveAnomaly_AnomalyResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyResources", ID: &i_AnomalyResources, Members: &m_AnomalyResources, Type: smithy.ShapeTypeList, Ext: &eProactiveAnomaly_AnomalyResources})
-var sProactiveAnomaly_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AnomalyDescription, Type: smithy.ShapeTypeString, Ext: &eProactiveAnomaly_Description})
-var sProactiveAnomalySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveAnomalySummary, Members: &mProactiveAnomalySummary, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary})
-var sProactiveAnomalySummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eProactiveAnomalySummary_Id})
-var sProactiveAnomalySummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iAnomalySeverity, Members: &mAnomalySeverity, Type: smithy.ShapeTypeEnum, Ext: &eProactiveAnomalySummary_Severity})
-var sProactiveAnomalySummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAnomalyStatus, Members: &mAnomalyStatus, Type: smithy.ShapeTypeEnum, Ext: &eProactiveAnomalySummary_Status})
-var sProactiveAnomalySummary_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProactiveAnomalySummary_UpdateTime})
-var sProactiveAnomalySummary_AnomalyTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyTimeRange", ID: &iAnomalyTimeRange, Members: &mAnomalyTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary_AnomalyTimeRange})
-var sProactiveAnomalySummary_AnomalyReportedTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyReportedTimeRange", ID: &iAnomalyReportedTimeRange, Members: &mAnomalyReportedTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary_AnomalyReportedTimeRange})
-var sProactiveAnomalySummary_PredictionTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictionTimeRange", ID: &iPredictionTimeRange, Members: &mPredictionTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary_PredictionTimeRange})
-var sProactiveAnomalySummary_SourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDetails", ID: &iAnomalySourceDetails, Members: &mAnomalySourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary_SourceDetails})
-var sProactiveAnomalySummary_AssociatedInsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedInsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eProactiveAnomalySummary_AssociatedInsightId})
-var sProactiveAnomalySummary_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary_ResourceCollection})
-var sProactiveAnomalySummary_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_AnomalyLimit, Type: smithy.ShapeTypeDouble, Ext: &eProactiveAnomalySummary_Limit})
-var sProactiveAnomalySummary_SourceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceMetadata", ID: &iAnomalySourceMetadata, Members: &mAnomalySourceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eProactiveAnomalySummary_SourceMetadata})
-var sProactiveAnomalySummary_AnomalyResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyResources", ID: &i_AnomalyResources, Members: &m_AnomalyResources, Type: smithy.ShapeTypeList, Ext: &eProactiveAnomalySummary_AnomalyResources})
-var sProactiveAnomalySummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AnomalyDescription, Type: smithy.ShapeTypeString, Ext: &eProactiveAnomalySummary_Description})
-var sProactiveInsight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveInsight, Members: &mProactiveInsight, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsight})
-var sProactiveInsight_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eProactiveInsight_Id})
-var sProactiveInsight_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &eProactiveInsight_Name})
-var sProactiveInsight_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eProactiveInsight_Severity})
-var sProactiveInsight_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eProactiveInsight_Status})
-var sProactiveInsight_InsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightTimeRange", ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsight_InsightTimeRange})
-var sProactiveInsight_PredictionTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictionTimeRange", ID: &iPredictionTimeRange, Members: &mPredictionTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsight_PredictionTimeRange})
-var sProactiveInsight_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsight_ResourceCollection})
-var sProactiveInsight_SsmOpsItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SsmOpsItemId", ID: &i_SsmOpsItemId, Type: smithy.ShapeTypeString, Ext: &eProactiveInsight_SsmOpsItemId})
-var sProactiveInsight_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_InsightDescription, Type: smithy.ShapeTypeString, Ext: &eProactiveInsight_Description})
-var s_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProactiveInsights, Members: &m_ProactiveInsights, Type: smithy.ShapeTypeList, Ext: &e_ProactiveInsights})
-var s_ProactiveInsights_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProactiveInsightSummary, Members: &mProactiveInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProactiveInsights_member})
-var sProactiveInsightSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveInsightSummary, Members: &mProactiveInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsightSummary})
-var sProactiveInsightSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eProactiveInsightSummary_Id})
-var sProactiveInsightSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &eProactiveInsightSummary_Name})
-var sProactiveInsightSummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eProactiveInsightSummary_Severity})
-var sProactiveInsightSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eProactiveInsightSummary_Status})
-var sProactiveInsightSummary_InsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightTimeRange", ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsightSummary_InsightTimeRange})
-var sProactiveInsightSummary_PredictionTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictionTimeRange", ID: &iPredictionTimeRange, Members: &mPredictionTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsightSummary_PredictionTimeRange})
-var sProactiveInsightSummary_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsightSummary_ResourceCollection})
-var sProactiveInsightSummary_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveInsightSummary_ServiceCollection})
-var sProactiveInsightSummary_AssociatedResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResourceArns", ID: &i_AssociatedResourceArns, Members: &m_AssociatedResourceArns, Type: smithy.ShapeTypeList, Ext: &eProactiveInsightSummary_AssociatedResourceArns})
-var s_ProactiveOrganizationInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProactiveOrganizationInsights, Members: &m_ProactiveOrganizationInsights, Type: smithy.ShapeTypeList, Ext: &e_ProactiveOrganizationInsights})
-var s_ProactiveOrganizationInsights_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProactiveOrganizationInsightSummary, Members: &mProactiveOrganizationInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProactiveOrganizationInsights_member})
-var sProactiveOrganizationInsightSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveOrganizationInsightSummary, Members: &mProactiveOrganizationInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &eProactiveOrganizationInsightSummary})
-var sProactiveOrganizationInsightSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eProactiveOrganizationInsightSummary_Id})
-var sProactiveOrganizationInsightSummary_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eProactiveOrganizationInsightSummary_AccountId})
-var sProactiveOrganizationInsightSummary_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eProactiveOrganizationInsightSummary_OrganizationalUnitId})
-var sProactiveOrganizationInsightSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &eProactiveOrganizationInsightSummary_Name})
-var sProactiveOrganizationInsightSummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eProactiveOrganizationInsightSummary_Severity})
-var sProactiveOrganizationInsightSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eProactiveOrganizationInsightSummary_Status})
-var sProactiveOrganizationInsightSummary_InsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightTimeRange", ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveOrganizationInsightSummary_InsightTimeRange})
-var sProactiveOrganizationInsightSummary_PredictionTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictionTimeRange", ID: &iPredictionTimeRange, Members: &mPredictionTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eProactiveOrganizationInsightSummary_PredictionTimeRange})
-var sProactiveOrganizationInsightSummary_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveOrganizationInsightSummary_ResourceCollection})
-var sProactiveOrganizationInsightSummary_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eProactiveOrganizationInsightSummary_ServiceCollection})
-var s_ReactiveAnomalies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReactiveAnomalies, Members: &m_ReactiveAnomalies, Type: smithy.ShapeTypeList, Ext: &e_ReactiveAnomalies})
-var s_ReactiveAnomalies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReactiveAnomalySummary, Members: &mReactiveAnomalySummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReactiveAnomalies_member})
-var sReactiveAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReactiveAnomaly, Members: &mReactiveAnomaly, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomaly})
-var sReactiveAnomaly_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomaly_Id})
-var sReactiveAnomaly_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iAnomalySeverity, Members: &mAnomalySeverity, Type: smithy.ShapeTypeEnum, Ext: &eReactiveAnomaly_Severity})
-var sReactiveAnomaly_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAnomalyStatus, Members: &mAnomalyStatus, Type: smithy.ShapeTypeEnum, Ext: &eReactiveAnomaly_Status})
-var sReactiveAnomaly_AnomalyTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyTimeRange", ID: &iAnomalyTimeRange, Members: &mAnomalyTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomaly_AnomalyTimeRange})
-var sReactiveAnomaly_AnomalyReportedTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyReportedTimeRange", ID: &iAnomalyReportedTimeRange, Members: &mAnomalyReportedTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomaly_AnomalyReportedTimeRange})
-var sReactiveAnomaly_SourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDetails", ID: &iAnomalySourceDetails, Members: &mAnomalySourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomaly_SourceDetails})
-var sReactiveAnomaly_AssociatedInsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedInsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomaly_AssociatedInsightId})
-var sReactiveAnomaly_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomaly_ResourceCollection})
-var sReactiveAnomaly_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAnomalyType, Members: &mAnomalyType, Type: smithy.ShapeTypeEnum, Ext: &eReactiveAnomaly_Type})
-var sReactiveAnomaly_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AnomalyName, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomaly_Name})
-var sReactiveAnomaly_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AnomalyDescription, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomaly_Description})
-var sReactiveAnomaly_CausalAnomalyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CausalAnomalyId", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomaly_CausalAnomalyId})
-var sReactiveAnomaly_AnomalyResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyResources", ID: &i_AnomalyResources, Members: &m_AnomalyResources, Type: smithy.ShapeTypeList, Ext: &eReactiveAnomaly_AnomalyResources})
-var sReactiveAnomalySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReactiveAnomalySummary, Members: &mReactiveAnomalySummary, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomalySummary})
-var sReactiveAnomalySummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomalySummary_Id})
-var sReactiveAnomalySummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iAnomalySeverity, Members: &mAnomalySeverity, Type: smithy.ShapeTypeEnum, Ext: &eReactiveAnomalySummary_Severity})
-var sReactiveAnomalySummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAnomalyStatus, Members: &mAnomalyStatus, Type: smithy.ShapeTypeEnum, Ext: &eReactiveAnomalySummary_Status})
-var sReactiveAnomalySummary_AnomalyTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyTimeRange", ID: &iAnomalyTimeRange, Members: &mAnomalyTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomalySummary_AnomalyTimeRange})
-var sReactiveAnomalySummary_AnomalyReportedTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyReportedTimeRange", ID: &iAnomalyReportedTimeRange, Members: &mAnomalyReportedTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomalySummary_AnomalyReportedTimeRange})
-var sReactiveAnomalySummary_SourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDetails", ID: &iAnomalySourceDetails, Members: &mAnomalySourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomalySummary_SourceDetails})
-var sReactiveAnomalySummary_AssociatedInsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedInsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomalySummary_AssociatedInsightId})
-var sReactiveAnomalySummary_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveAnomalySummary_ResourceCollection})
-var sReactiveAnomalySummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAnomalyType, Members: &mAnomalyType, Type: smithy.ShapeTypeEnum, Ext: &eReactiveAnomalySummary_Type})
-var sReactiveAnomalySummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AnomalyName, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomalySummary_Name})
-var sReactiveAnomalySummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AnomalyDescription, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomalySummary_Description})
-var sReactiveAnomalySummary_CausalAnomalyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CausalAnomalyId", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eReactiveAnomalySummary_CausalAnomalyId})
-var sReactiveAnomalySummary_AnomalyResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyResources", ID: &i_AnomalyResources, Members: &m_AnomalyResources, Type: smithy.ShapeTypeList, Ext: &eReactiveAnomalySummary_AnomalyResources})
-var sReactiveInsight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReactiveInsight, Members: &mReactiveInsight, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsight})
-var sReactiveInsight_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eReactiveInsight_Id})
-var sReactiveInsight_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &eReactiveInsight_Name})
-var sReactiveInsight_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eReactiveInsight_Severity})
-var sReactiveInsight_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eReactiveInsight_Status})
-var sReactiveInsight_InsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightTimeRange", ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsight_InsightTimeRange})
-var sReactiveInsight_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsight_ResourceCollection})
-var sReactiveInsight_SsmOpsItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SsmOpsItemId", ID: &i_SsmOpsItemId, Type: smithy.ShapeTypeString, Ext: &eReactiveInsight_SsmOpsItemId})
-var sReactiveInsight_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_InsightDescription, Type: smithy.ShapeTypeString, Ext: &eReactiveInsight_Description})
-var s_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReactiveInsights, Members: &m_ReactiveInsights, Type: smithy.ShapeTypeList, Ext: &e_ReactiveInsights})
-var s_ReactiveInsights_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReactiveInsightSummary, Members: &mReactiveInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReactiveInsights_member})
-var sReactiveInsightSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReactiveInsightSummary, Members: &mReactiveInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsightSummary})
-var sReactiveInsightSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eReactiveInsightSummary_Id})
-var sReactiveInsightSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &eReactiveInsightSummary_Name})
-var sReactiveInsightSummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eReactiveInsightSummary_Severity})
-var sReactiveInsightSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eReactiveInsightSummary_Status})
-var sReactiveInsightSummary_InsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightTimeRange", ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsightSummary_InsightTimeRange})
-var sReactiveInsightSummary_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsightSummary_ResourceCollection})
-var sReactiveInsightSummary_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveInsightSummary_ServiceCollection})
-var sReactiveInsightSummary_AssociatedResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResourceArns", ID: &i_AssociatedResourceArns, Members: &m_AssociatedResourceArns, Type: smithy.ShapeTypeList, Ext: &eReactiveInsightSummary_AssociatedResourceArns})
-var s_ReactiveOrganizationInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReactiveOrganizationInsights, Members: &m_ReactiveOrganizationInsights, Type: smithy.ShapeTypeList, Ext: &e_ReactiveOrganizationInsights})
-var s_ReactiveOrganizationInsights_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReactiveOrganizationInsightSummary, Members: &mReactiveOrganizationInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReactiveOrganizationInsights_member})
-var sReactiveOrganizationInsightSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReactiveOrganizationInsightSummary, Members: &mReactiveOrganizationInsightSummary, Type: smithy.ShapeTypeStructure, Ext: &eReactiveOrganizationInsightSummary})
-var sReactiveOrganizationInsightSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eReactiveOrganizationInsightSummary_Id})
-var sReactiveOrganizationInsightSummary_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eReactiveOrganizationInsightSummary_AccountId})
-var sReactiveOrganizationInsightSummary_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eReactiveOrganizationInsightSummary_OrganizationalUnitId})
-var sReactiveOrganizationInsightSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_InsightName, Type: smithy.ShapeTypeString, Ext: &eReactiveOrganizationInsightSummary_Name})
-var sReactiveOrganizationInsightSummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iInsightSeverity, Members: &mInsightSeverity, Type: smithy.ShapeTypeEnum, Ext: &eReactiveOrganizationInsightSummary_Severity})
-var sReactiveOrganizationInsightSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInsightStatus, Members: &mInsightStatus, Type: smithy.ShapeTypeEnum, Ext: &eReactiveOrganizationInsightSummary_Status})
-var sReactiveOrganizationInsightSummary_InsightTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightTimeRange", ID: &iInsightTimeRange, Members: &mInsightTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eReactiveOrganizationInsightSummary_InsightTimeRange})
-var sReactiveOrganizationInsightSummary_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveOrganizationInsightSummary_ResourceCollection})
-var sReactiveOrganizationInsightSummary_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eReactiveOrganizationInsightSummary_ServiceCollection})
-var sRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation})
-var sRecommendation_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RecommendationDescription, Type: smithy.ShapeTypeString, Ext: &eRecommendation_Description})
-var sRecommendation_Link = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Link", ID: &i_RecommendationLink, Type: smithy.ShapeTypeString, Ext: &eRecommendation_Link})
-var sRecommendation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RecommendationName, Type: smithy.ShapeTypeString, Ext: &eRecommendation_Name})
-var sRecommendation_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_RecommendationReason, Type: smithy.ShapeTypeString, Ext: &eRecommendation_Reason})
-var sRecommendation_RelatedEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelatedEvents", ID: &i_RecommendationRelatedEvents, Members: &m_RecommendationRelatedEvents, Type: smithy.ShapeTypeList, Ext: &eRecommendation_RelatedEvents})
-var sRecommendation_RelatedAnomalies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelatedAnomalies", ID: &i_RecommendationRelatedAnomalies, Members: &m_RecommendationRelatedAnomalies, Type: smithy.ShapeTypeList, Ext: &eRecommendation_RelatedAnomalies})
-var sRecommendation_Category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Category", ID: &i_RecommendationCategory, Type: smithy.ShapeTypeString, Ext: &eRecommendation_Category})
-var s_RecommendationCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationCategory, Type: smithy.ShapeTypeString, Ext: &e_RecommendationCategory})
-var s_RecommendationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationDescription, Type: smithy.ShapeTypeString, Ext: &e_RecommendationDescription})
-var s_RecommendationLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationLink, Type: smithy.ShapeTypeString, Ext: &e_RecommendationLink})
-var s_RecommendationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationName, Type: smithy.ShapeTypeString, Ext: &e_RecommendationName})
-var s_RecommendationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationReason, Type: smithy.ShapeTypeString, Ext: &e_RecommendationReason})
-var s_RecommendationRelatedAnomalies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedAnomalies, Members: &m_RecommendationRelatedAnomalies, Type: smithy.ShapeTypeList, Ext: &e_RecommendationRelatedAnomalies})
-var s_RecommendationRelatedAnomalies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationRelatedAnomaly, Members: &mRecommendationRelatedAnomaly, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationRelatedAnomalies_member})
-var sRecommendationRelatedAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationRelatedAnomaly, Members: &mRecommendationRelatedAnomaly, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationRelatedAnomaly})
-var sRecommendationRelatedAnomaly_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_RecommendationRelatedAnomalyResources, Members: &m_RecommendationRelatedAnomalyResources, Type: smithy.ShapeTypeList, Ext: &eRecommendationRelatedAnomaly_Resources})
-var sRecommendationRelatedAnomaly_SourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDetails", ID: &i_RelatedAnomalySourceDetails, Members: &m_RelatedAnomalySourceDetails, Type: smithy.ShapeTypeList, Ext: &eRecommendationRelatedAnomaly_SourceDetails})
-var sRecommendationRelatedAnomaly_AnomalyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalyId", ID: &i_AnomalyId, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedAnomaly_AnomalyId})
-var sRecommendationRelatedAnomalyResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationRelatedAnomalyResource, Members: &mRecommendationRelatedAnomalyResource, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationRelatedAnomalyResource})
-var sRecommendationRelatedAnomalyResource_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RecommendationRelatedAnomalyResourceName, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedAnomalyResource_Name})
-var sRecommendationRelatedAnomalyResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_RecommendationRelatedAnomalyResourceType, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedAnomalyResource_Type})
-var s_RecommendationRelatedAnomalyResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedAnomalyResourceName, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedAnomalyResourceName})
-var s_RecommendationRelatedAnomalyResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedAnomalyResources, Members: &m_RecommendationRelatedAnomalyResources, Type: smithy.ShapeTypeList, Ext: &e_RecommendationRelatedAnomalyResources})
-var s_RecommendationRelatedAnomalyResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationRelatedAnomalyResource, Members: &mRecommendationRelatedAnomalyResource, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationRelatedAnomalyResources_member})
-var s_RecommendationRelatedAnomalyResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedAnomalyResourceType, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedAnomalyResourceType})
-var sRecommendationRelatedAnomalySourceDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationRelatedAnomalySourceDetail, Members: &mRecommendationRelatedAnomalySourceDetail, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationRelatedAnomalySourceDetail})
-var sRecommendationRelatedAnomalySourceDetail_CloudWatchMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchMetrics", ID: &i_RecommendationRelatedCloudWatchMetricsSourceDetails, Members: &m_RecommendationRelatedCloudWatchMetricsSourceDetails, Type: smithy.ShapeTypeList, Ext: &eRecommendationRelatedAnomalySourceDetail_CloudWatchMetrics})
-var sRecommendationRelatedCloudWatchMetricsSourceDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationRelatedCloudWatchMetricsSourceDetail, Members: &mRecommendationRelatedCloudWatchMetricsSourceDetail, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationRelatedCloudWatchMetricsSourceDetail})
-var sRecommendationRelatedCloudWatchMetricsSourceDetail_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_RecommendationRelatedCloudWatchMetricsSourceMetricName, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedCloudWatchMetricsSourceDetail_MetricName})
-var sRecommendationRelatedCloudWatchMetricsSourceDetail_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_RecommendationRelatedCloudWatchMetricsSourceNamespace, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedCloudWatchMetricsSourceDetail_Namespace})
-var s_RecommendationRelatedCloudWatchMetricsSourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedCloudWatchMetricsSourceDetails, Members: &m_RecommendationRelatedCloudWatchMetricsSourceDetails, Type: smithy.ShapeTypeList, Ext: &e_RecommendationRelatedCloudWatchMetricsSourceDetails})
-var s_RecommendationRelatedCloudWatchMetricsSourceDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationRelatedCloudWatchMetricsSourceDetail, Members: &mRecommendationRelatedCloudWatchMetricsSourceDetail, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationRelatedCloudWatchMetricsSourceDetails_member})
-var s_RecommendationRelatedCloudWatchMetricsSourceMetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedCloudWatchMetricsSourceMetricName, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedCloudWatchMetricsSourceMetricName})
-var s_RecommendationRelatedCloudWatchMetricsSourceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedCloudWatchMetricsSourceNamespace, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedCloudWatchMetricsSourceNamespace})
-var sRecommendationRelatedEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationRelatedEvent, Members: &mRecommendationRelatedEvent, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationRelatedEvent})
-var sRecommendationRelatedEvent_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RecommendationRelatedEventName, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedEvent_Name})
-var sRecommendationRelatedEvent_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_RecommendationRelatedEventResources, Members: &m_RecommendationRelatedEventResources, Type: smithy.ShapeTypeList, Ext: &eRecommendationRelatedEvent_Resources})
-var s_RecommendationRelatedEventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedEventName, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedEventName})
-var sRecommendationRelatedEventResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationRelatedEventResource, Members: &mRecommendationRelatedEventResource, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationRelatedEventResource})
-var sRecommendationRelatedEventResource_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RecommendationRelatedEventResourceName, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedEventResource_Name})
-var sRecommendationRelatedEventResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_RecommendationRelatedEventResourceType, Type: smithy.ShapeTypeString, Ext: &eRecommendationRelatedEventResource_Type})
-var s_RecommendationRelatedEventResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedEventResourceName, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedEventResourceName})
-var s_RecommendationRelatedEventResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedEventResources, Members: &m_RecommendationRelatedEventResources, Type: smithy.ShapeTypeList, Ext: &e_RecommendationRelatedEventResources})
-var s_RecommendationRelatedEventResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationRelatedEventResource, Members: &mRecommendationRelatedEventResource, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationRelatedEventResources_member})
-var s_RecommendationRelatedEventResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedEventResourceType, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRelatedEventResourceType})
-var s_RecommendationRelatedEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRelatedEvents, Members: &m_RecommendationRelatedEvents, Type: smithy.ShapeTypeList, Ext: &e_RecommendationRelatedEvents})
-var s_RecommendationRelatedEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationRelatedEvent, Members: &mRecommendationRelatedEvent, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationRelatedEvents_member})
-var s_Recommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Recommendations, Members: &m_Recommendations, Type: smithy.ShapeTypeList, Ext: &e_Recommendations})
-var s_Recommendations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &e_Recommendations_member})
-var s_RelatedAnomalySourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelatedAnomalySourceDetails, Members: &m_RelatedAnomalySourceDetails, Type: smithy.ShapeTypeList, Ext: &e_RelatedAnomalySourceDetails})
-var s_RelatedAnomalySourceDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationRelatedAnomalySourceDetail, Members: &mRecommendationRelatedAnomalySourceDetail, Type: smithy.ShapeTypeStructure, Ext: &e_RelatedAnomalySourceDetails_member})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollection})
-var sResourceCollection_CloudFormation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormation", ID: &iCloudFormationCollection, Members: &mCloudFormationCollection, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollection_CloudFormation})
-var sResourceCollection_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagCollections, Members: &m_TagCollections, Type: smithy.ShapeTypeList, Ext: &eResourceCollection_Tags})
-var sResourceCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCollectionFilter, Members: &mResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollectionFilter})
-var sResourceCollectionFilter_CloudFormation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormation", ID: &iCloudFormationCollectionFilter, Members: &mCloudFormationCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollectionFilter_CloudFormation})
-var sResourceCollectionFilter_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagCollectionFilters, Members: &m_TagCollectionFilters, Type: smithy.ShapeTypeList, Ext: &eResourceCollectionFilter_Tags})
-var sResourceCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCollectionType, Members: &mResourceCollectionType, Type: smithy.ShapeTypeEnum, Ext: &eResourceCollectionType})
-var sResourceCollectionType_AWS_CLOUD_FORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUD_FORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollectionType_AWS_CLOUD_FORMATION})
-var sResourceCollectionType_AWS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollectionType_AWS_SERVICE})
-var sResourceCollectionType_AWS_TAGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_TAGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceCollectionType_AWS_TAGS})
-var s_ResourceHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceHours, Type: smithy.ShapeTypeLong, Ext: &e_ResourceHours})
-var s_ResourceIdString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdString, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdString})
-var s_ResourceIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdType})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceIdString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceIdType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var sResourcePermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePermission, Members: &mResourcePermission, Type: smithy.ShapeTypeEnum, Ext: &eResourcePermission})
-var sResourcePermission_FULL_PERMISSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_PERMISSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourcePermission_FULL_PERMISSION})
-var sResourcePermission_MISSING_PERMISSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_PERMISSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourcePermission_MISSING_PERMISSION})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var sResourceTypeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTypeFilter, Members: &mResourceTypeFilter, Type: smithy.ShapeTypeEnum, Ext: &eResourceTypeFilter})
-var sResourceTypeFilter_LOG_GROUPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOG_GROUPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_LOG_GROUPS})
-var sResourceTypeFilter_CLOUDFRONT_DISTRIBUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFRONT_DISTRIBUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_CLOUDFRONT_DISTRIBUTION})
-var sResourceTypeFilter_DYNAMODB_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMODB_TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_DYNAMODB_TABLE})
-var sResourceTypeFilter_EC2_NAT_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_NAT_GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_EC2_NAT_GATEWAY})
-var sResourceTypeFilter_ECS_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECS_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ECS_CLUSTER})
-var sResourceTypeFilter_ECS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ECS_SERVICE})
-var sResourceTypeFilter_EKS_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EKS_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_EKS_CLUSTER})
-var sResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTIC_BEANSTALK_ENVIRONMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT})
-var sResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTIC_LOAD_BALANCER_LOAD_BALANCER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER})
-var sResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER})
-var sResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP})
-var sResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTICACHE_CACHE_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER})
-var sResourceTypeFilter_ELASTICSEARCH_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTICSEARCH_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ELASTICSEARCH_DOMAIN})
-var sResourceTypeFilter_KINESIS_STREAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KINESIS_STREAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_KINESIS_STREAM})
-var sResourceTypeFilter_LAMBDA_FUNCTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_FUNCTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_LAMBDA_FUNCTION})
-var sResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_SEARCH_SERVICE_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN})
-var sResourceTypeFilter_RDS_DB_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS_DB_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_RDS_DB_INSTANCE})
-var sResourceTypeFilter_RDS_DB_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS_DB_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_RDS_DB_CLUSTER})
-var sResourceTypeFilter_REDSHIFT_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDSHIFT_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_REDSHIFT_CLUSTER})
-var sResourceTypeFilter_ROUTE53_HOSTED_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUTE53_HOSTED_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ROUTE53_HOSTED_ZONE})
-var sResourceTypeFilter_ROUTE53_HEALTH_CHECK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUTE53_HEALTH_CHECK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_ROUTE53_HEALTH_CHECK})
-var sResourceTypeFilter_S3_BUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_BUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_S3_BUCKET})
-var sResourceTypeFilter_SAGEMAKER_ENDPOINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER_ENDPOINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_SAGEMAKER_ENDPOINT})
-var sResourceTypeFilter_SNS_TOPIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNS_TOPIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_SNS_TOPIC})
-var sResourceTypeFilter_SQS_QUEUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQS_QUEUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_SQS_QUEUE})
-var sResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STEP_FUNCTIONS_ACTIVITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY})
-var sResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STEP_FUNCTIONS_STATE_MACHINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE})
-var s_ResourceTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeFilters, Members: &m_ResourceTypeFilters, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypeFilters})
-var s_ResourceTypeFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTypeFilter, Members: &mResourceTypeFilter, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceTypeFilters_member})
-var s_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAfterSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAfterSeconds})
-var s_SearchInsightsAccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchInsightsAccountIdList, Members: &m_SearchInsightsAccountIdList, Type: smithy.ShapeTypeList, Ext: &e_SearchInsightsAccountIdList})
-var s_SearchInsightsAccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_SearchInsightsAccountIdList_member})
-var sSearchInsightsFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInsightsFilters, Members: &mSearchInsightsFilters, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsFilters})
-var sSearchInsightsFilters_Severities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severities", ID: &i_InsightSeverities, Members: &m_InsightSeverities, Type: smithy.ShapeTypeList, Ext: &eSearchInsightsFilters_Severities})
-var sSearchInsightsFilters_Statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statuses", ID: &i_InsightStatuses, Members: &m_InsightStatuses, Type: smithy.ShapeTypeList, Ext: &eSearchInsightsFilters_Statuses})
-var sSearchInsightsFilters_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsFilters_ResourceCollection})
-var sSearchInsightsFilters_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsFilters_ServiceCollection})
-var s_SearchInsightsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_SearchInsightsMaxResults})
-var sSearchOrganizationInsightsFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchOrganizationInsightsFilters, Members: &mSearchOrganizationInsightsFilters, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsFilters})
-var sSearchOrganizationInsightsFilters_Severities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severities", ID: &i_InsightSeverities, Members: &m_InsightSeverities, Type: smithy.ShapeTypeList, Ext: &eSearchOrganizationInsightsFilters_Severities})
-var sSearchOrganizationInsightsFilters_Statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statuses", ID: &i_InsightStatuses, Members: &m_InsightStatuses, Type: smithy.ShapeTypeList, Ext: &eSearchOrganizationInsightsFilters_Statuses})
-var sSearchOrganizationInsightsFilters_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollection, Members: &mResourceCollection, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsFilters_ResourceCollection})
-var sSearchOrganizationInsightsFilters_ServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCollection", ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsFilters_ServiceCollection})
-var s_SearchOrganizationInsightsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchOrganizationInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_SearchOrganizationInsightsMaxResults})
-var sServerSideEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerSideEncryptionType, Members: &mServerSideEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eServerSideEncryptionType})
-var sServerSideEncryptionType_CUSTOMER_MANAGED_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_MANAGED_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerSideEncryptionType_CUSTOMER_MANAGED_KEY})
-var sServerSideEncryptionType_AWS_OWNED_KMS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_OWNED_KMS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerSideEncryptionType_AWS_OWNED_KMS_KEY})
-var sServiceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceCollection, Members: &mServiceCollection, Type: smithy.ShapeTypeStructure, Ext: &eServiceCollection})
-var sServiceCollection_ServiceNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceNames", ID: &i_ServiceNames, Members: &m_ServiceNames, Type: smithy.ShapeTypeList, Ext: &eServiceCollection_ServiceNames})
-var sServiceHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceHealth, Members: &mServiceHealth, Type: smithy.ShapeTypeStructure, Ext: &eServiceHealth})
-var sServiceHealth_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &iServiceName, Members: &mServiceName, Type: smithy.ShapeTypeEnum, Ext: &eServiceHealth_ServiceName})
-var sServiceHealth_Insight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Insight", ID: &iServiceInsightHealth, Members: &mServiceInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eServiceHealth_Insight})
-var sServiceHealth_AnalyzedResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzedResourceCount", ID: &i_AnalyzedResourceCount, Type: smithy.ShapeTypeLong, Ext: &eServiceHealth_AnalyzedResourceCount})
-var s_ServiceHealths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceHealths, Members: &m_ServiceHealths, Type: smithy.ShapeTypeList, Ext: &e_ServiceHealths})
-var s_ServiceHealths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceHealth, Members: &mServiceHealth, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceHealths_member})
-var sServiceInsightHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceInsightHealth, Members: &mServiceInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eServiceInsightHealth})
-var sServiceInsightHealth_OpenProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenProactiveInsights", ID: &i_NumOpenProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eServiceInsightHealth_OpenProactiveInsights})
-var sServiceInsightHealth_OpenReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenReactiveInsights", ID: &i_NumOpenReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eServiceInsightHealth_OpenReactiveInsights})
-var sServiceIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceIntegrationConfig, Members: &mServiceIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceIntegrationConfig})
-var sServiceIntegrationConfig_OpsCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpsCenter", ID: &iOpsCenterIntegration, Members: &mOpsCenterIntegration, Type: smithy.ShapeTypeStructure, Ext: &eServiceIntegrationConfig_OpsCenter})
-var sServiceIntegrationConfig_LogsAnomalyDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogsAnomalyDetection", ID: &iLogsAnomalyDetectionIntegration, Members: &mLogsAnomalyDetectionIntegration, Type: smithy.ShapeTypeStructure, Ext: &eServiceIntegrationConfig_LogsAnomalyDetection})
-var sServiceIntegrationConfig_KMSServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSServerSideEncryption", ID: &iKMSServerSideEncryptionIntegration, Members: &mKMSServerSideEncryptionIntegration, Type: smithy.ShapeTypeStructure, Ext: &eServiceIntegrationConfig_KMSServerSideEncryption})
-var sServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceName, Members: &mServiceName, Type: smithy.ShapeTypeEnum, Ext: &eServiceName})
-var sServiceName_API_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_API_GATEWAY})
-var sServiceName_APPLICATION_ELB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION_ELB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_APPLICATION_ELB})
-var sServiceName_AUTO_SCALING_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTO_SCALING_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_AUTO_SCALING_GROUP})
-var sServiceName_CLOUD_FRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUD_FRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_CLOUD_FRONT})
-var sServiceName_DYNAMO_DB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMO_DB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_DYNAMO_DB})
-var sServiceName_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_EC2})
-var sServiceName_ECS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_ECS})
-var sServiceName_EKS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EKS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_EKS})
-var sServiceName_ELASTIC_BEANSTALK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTIC_BEANSTALK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_ELASTIC_BEANSTALK})
-var sServiceName_ELASTI_CACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTI_CACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_ELASTI_CACHE})
-var sServiceName_ELB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_ELB})
-var sServiceName_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_ES})
-var sServiceName_KINESIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KINESIS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_KINESIS})
-var sServiceName_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_LAMBDA})
-var sServiceName_NAT_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAT_GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_NAT_GATEWAY})
-var sServiceName_NETWORK_ELB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_ELB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_NETWORK_ELB})
-var sServiceName_RDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_RDS})
-var sServiceName_REDSHIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDSHIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_REDSHIFT})
-var sServiceName_ROUTE_53 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUTE_53", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_ROUTE_53})
-var sServiceName_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_S3})
-var sServiceName_SAGE_MAKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGE_MAKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_SAGE_MAKER})
-var sServiceName_SNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_SNS})
-var sServiceName_SQS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_SQS})
-var sServiceName_STEP_FUNCTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STEP_FUNCTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_STEP_FUNCTIONS})
-var sServiceName_SWF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SWF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceName_SWF})
-var s_ServiceNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceNames, Members: &m_ServiceNames, Type: smithy.ShapeTypeList, Ext: &e_ServiceNames})
-var s_ServiceNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceName, Members: &mServiceName, Type: smithy.ShapeTypeEnum, Ext: &e_ServiceNames_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceResourceCost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceResourceCost, Members: &mServiceResourceCost, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourceCost})
-var sServiceResourceCost_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eServiceResourceCost_Type})
-var sServiceResourceCost_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCostEstimationServiceResourceState, Members: &mCostEstimationServiceResourceState, Type: smithy.ShapeTypeEnum, Ext: &eServiceResourceCost_State})
-var sServiceResourceCost_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_CostEstimationServiceResourceCount, Type: smithy.ShapeTypeInteger, Ext: &eServiceResourceCost_Count})
-var sServiceResourceCost_UnitCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnitCost", ID: &i_Cost, Type: smithy.ShapeTypeDouble, Ext: &eServiceResourceCost_UnitCost})
-var sServiceResourceCost_Cost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cost", ID: &i_Cost, Type: smithy.ShapeTypeDouble, Ext: &eServiceResourceCost_Cost})
-var s_ServiceResourceCosts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceResourceCosts, Members: &m_ServiceResourceCosts, Type: smithy.ShapeTypeList, Ext: &e_ServiceResourceCosts})
-var s_ServiceResourceCosts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceResourceCost, Members: &mServiceResourceCost, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceResourceCosts_member})
-var sSnsChannelConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsChannelConfig, Members: &mSnsChannelConfig, Type: smithy.ShapeTypeStructure, Ext: &eSnsChannelConfig})
-var sSnsChannelConfig_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_TopicArn, Type: smithy.ShapeTypeString, Ext: &eSnsChannelConfig_TopicArn})
-var s_SsmOpsItemId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmOpsItemId, Type: smithy.ShapeTypeString, Ext: &e_SsmOpsItemId})
-var s_StackName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &e_StackName})
-var s_StackNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StackNames, Members: &m_StackNames, Type: smithy.ShapeTypeList, Ext: &e_StackNames})
-var s_StackNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &e_StackNames_member})
-var sStartTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTimeRange, Members: &mStartTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eStartTimeRange})
-var sStartTimeRange_FromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartTimeRange_FromTime})
-var sStartTimeRange_ToTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartTimeRange_ToTime})
-var sTagCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagCollection, Members: &mTagCollection, Type: smithy.ShapeTypeStructure, Ext: &eTagCollection})
-var sTagCollection_AppBoundaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppBoundaryKey", ID: &i_AppBoundaryKey, Type: smithy.ShapeTypeString, Ext: &eTagCollection_AppBoundaryKey})
-var sTagCollection_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValues", ID: &i_TagValues, Members: &m_TagValues, Type: smithy.ShapeTypeList, Ext: &eTagCollection_TagValues})
-var sTagCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagCollectionFilter, Members: &mTagCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eTagCollectionFilter})
-var sTagCollectionFilter_AppBoundaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppBoundaryKey", ID: &i_AppBoundaryKey, Type: smithy.ShapeTypeString, Ext: &eTagCollectionFilter_AppBoundaryKey})
-var sTagCollectionFilter_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValues", ID: &i_TagValues, Members: &m_TagValues, Type: smithy.ShapeTypeList, Ext: &eTagCollectionFilter_TagValues})
-var s_TagCollectionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagCollectionFilters, Members: &m_TagCollectionFilters, Type: smithy.ShapeTypeList, Ext: &e_TagCollectionFilters})
-var s_TagCollectionFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagCollectionFilter, Members: &mTagCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_TagCollectionFilters_member})
-var s_TagCollections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagCollections, Members: &m_TagCollections, Type: smithy.ShapeTypeList, Ext: &e_TagCollections})
-var s_TagCollections_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagCollection, Members: &mTagCollection, Type: smithy.ShapeTypeStructure, Ext: &e_TagCollections_member})
-var sTagCostEstimationResourceCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagCostEstimationResourceCollectionFilter, Members: &mTagCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eTagCostEstimationResourceCollectionFilter})
-var sTagCostEstimationResourceCollectionFilter_AppBoundaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppBoundaryKey", ID: &i_AppBoundaryKey, Type: smithy.ShapeTypeString, Ext: &eTagCostEstimationResourceCollectionFilter_AppBoundaryKey})
-var sTagCostEstimationResourceCollectionFilter_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValues", ID: &i_CostEstimationTagValues, Members: &m_CostEstimationTagValues, Type: smithy.ShapeTypeList, Ext: &eTagCostEstimationResourceCollectionFilter_TagValues})
-var s_TagCostEstimationResourceCollectionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagCostEstimationResourceCollectionFilters, Members: &m_TagCostEstimationResourceCollectionFilters, Type: smithy.ShapeTypeList, Ext: &e_TagCostEstimationResourceCollectionFilters})
-var s_TagCostEstimationResourceCollectionFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagCostEstimationResourceCollectionFilter, Members: &mTagCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_TagCostEstimationResourceCollectionFilters_member})
-var sTagHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagHealth, Members: &mTagHealth, Type: smithy.ShapeTypeStructure, Ext: &eTagHealth})
-var sTagHealth_AppBoundaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppBoundaryKey", ID: &i_AppBoundaryKey, Type: smithy.ShapeTypeString, Ext: &eTagHealth_AppBoundaryKey})
-var sTagHealth_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValue", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTagHealth_TagValue})
-var sTagHealth_Insight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Insight", ID: &iInsightHealth, Members: &mInsightHealth, Type: smithy.ShapeTypeStructure, Ext: &eTagHealth_Insight})
-var sTagHealth_AnalyzedResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzedResourceCount", ID: &i_AnalyzedResourceCount, Type: smithy.ShapeTypeLong, Ext: &eTagHealth_AnalyzedResourceCount})
-var s_TagHealths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagHealths, Members: &m_TagHealths, Type: smithy.ShapeTypeList, Ext: &e_TagHealths})
-var s_TagHealths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagHealth, Members: &mTagHealth, Type: smithy.ShapeTypeStructure, Ext: &e_TagHealths_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValues, Members: &m_TagValues, Type: smithy.ShapeTypeList, Ext: &e_TagValues})
-var s_TagValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValues_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &i_ErrorQuotaCodeString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_QuotaCode})
-var sThrottlingException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_ErrorServiceCodeString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ServiceCode})
-var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTimestampMetricValuePair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimestampMetricValuePair, Members: &mTimestampMetricValuePair, Type: smithy.ShapeTypeStructure, Ext: &eTimestampMetricValuePair})
-var sTimestampMetricValuePair_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimestampMetricValuePair_Timestamp})
-var sTimestampMetricValuePair_MetricValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricValue", ID: &i_MetricValue, Type: smithy.ShapeTypeDouble, Ext: &eTimestampMetricValuePair_MetricValue})
-var s_TimestampMetricValuePairList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimestampMetricValuePairList, Members: &m_TimestampMetricValuePairList, Type: smithy.ShapeTypeList, Ext: &e_TimestampMetricValuePairList})
-var s_TimestampMetricValuePairList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTimestampMetricValuePair, Members: &mTimestampMetricValuePair, Type: smithy.ShapeTypeStructure, Ext: &e_TimestampMetricValuePairList_member})
-var s_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicArn, Type: smithy.ShapeTypeString, Ext: &e_TopicArn})
-var sUpdateCloudFormationCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCloudFormationCollectionFilter, Members: &mUpdateCloudFormationCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCloudFormationCollectionFilter})
-var sUpdateCloudFormationCollectionFilter_StackNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StackNames", ID: &i_UpdateStackNames, Members: &m_UpdateStackNames, Type: smithy.ShapeTypeList, Ext: &eUpdateCloudFormationCollectionFilter_StackNames})
-var sUpdateResourceCollectionAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceCollectionAction, Members: &mUpdateResourceCollectionAction, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResourceCollectionAction})
-var sUpdateResourceCollectionAction_ADD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionAction_ADD})
-var sUpdateResourceCollectionAction_REMOVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionAction_REMOVE})
-var sUpdateResourceCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceCollectionFilter, Members: &mUpdateResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionFilter})
-var sUpdateResourceCollectionFilter_CloudFormation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormation", ID: &iUpdateCloudFormationCollectionFilter, Members: &mUpdateCloudFormationCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionFilter_CloudFormation})
-var sUpdateResourceCollectionFilter_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_UpdateTagCollectionFilters, Members: &m_UpdateTagCollectionFilters, Type: smithy.ShapeTypeList, Ext: &eUpdateResourceCollectionFilter_Tags})
-var sUpdateServiceIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceIntegrationConfig, Members: &mUpdateServiceIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationConfig})
-var sUpdateServiceIntegrationConfig_OpsCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpsCenter", ID: &iOpsCenterIntegrationConfig, Members: &mOpsCenterIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationConfig_OpsCenter})
-var sUpdateServiceIntegrationConfig_LogsAnomalyDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogsAnomalyDetection", ID: &iLogsAnomalyDetectionIntegrationConfig, Members: &mLogsAnomalyDetectionIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationConfig_LogsAnomalyDetection})
-var sUpdateServiceIntegrationConfig_KMSServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSServerSideEncryption", ID: &iKMSServerSideEncryptionIntegrationConfig, Members: &mKMSServerSideEncryptionIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationConfig_KMSServerSideEncryption})
-var s_UpdateStackNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateStackNames, Members: &m_UpdateStackNames, Type: smithy.ShapeTypeList, Ext: &e_UpdateStackNames})
-var s_UpdateStackNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &e_UpdateStackNames_member})
-var sUpdateTagCollectionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTagCollectionFilter, Members: &mUpdateTagCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTagCollectionFilter})
-var sUpdateTagCollectionFilter_AppBoundaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppBoundaryKey", ID: &i_AppBoundaryKey, Type: smithy.ShapeTypeString, Ext: &eUpdateTagCollectionFilter_AppBoundaryKey})
-var sUpdateTagCollectionFilter_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValues", ID: &i_UpdateTagValues, Members: &m_UpdateTagValues, Type: smithy.ShapeTypeList, Ext: &eUpdateTagCollectionFilter_TagValues})
-var s_UpdateTagCollectionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateTagCollectionFilters, Members: &m_UpdateTagCollectionFilters, Type: smithy.ShapeTypeList, Ext: &e_UpdateTagCollectionFilters})
-var s_UpdateTagCollectionFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateTagCollectionFilter, Members: &mUpdateTagCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateTagCollectionFilters_member})
-var s_UpdateTagValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateTagValues, Members: &m_UpdateTagValues, Type: smithy.ShapeTypeList, Ext: &e_UpdateTagValues})
-var s_UpdateTagValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_UpdateTagValues_member})
-var s_UuidNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &e_UuidNextToken})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_ValidationExceptionFields, Members: &m_ValidationExceptionFields, Type: smithy.ShapeTypeList, Ext: &eValidationException_Fields})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ErrorNameString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessageString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var s_ValidationExceptionFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFields, Members: &m_ValidationExceptionFields, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFields})
-var s_ValidationExceptionFields_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFields_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sValidationExceptionReason_INVALID_PARAMETER_COMBINATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PARAMETER_COMBINATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PARAMETER_COMBINATION})
-var sValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARAMETER_INCONSISTENT_WITH_SERVICE_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE})
-var sAddNotificationChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddNotificationChannelRequest, Members: &mAddNotificationChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddNotificationChannelRequest})
-var sAddNotificationChannelRequest_Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Config", ID: &iNotificationChannelConfig, Members: &mNotificationChannelConfig, Type: smithy.ShapeTypeStructure, Ext: &eAddNotificationChannelRequest_Config})
-var sAddNotificationChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddNotificationChannelResponse, Members: &mAddNotificationChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddNotificationChannelResponse})
-var sAddNotificationChannelResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NotificationChannelId, Type: smithy.ShapeTypeString, Ext: &eAddNotificationChannelResponse_Id})
-var sDeleteInsightRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInsightRequest, Members: &mDeleteInsightRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInsightRequest})
-var sDeleteInsightRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteInsightRequest_Id})
-var sDeleteInsightResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInsightResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInsightResponse})
-var sDescribeAccountHealthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountHealthRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountHealthRequest})
-var sDescribeAccountHealthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountHealthResponse, Members: &mDescribeAccountHealthResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountHealthResponse})
-var sDescribeAccountHealthResponse_OpenReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenReactiveInsights", ID: &i_NumOpenReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccountHealthResponse_OpenReactiveInsights})
-var sDescribeAccountHealthResponse_OpenProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenProactiveInsights", ID: &i_NumOpenProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccountHealthResponse_OpenProactiveInsights})
-var sDescribeAccountHealthResponse_MetricsAnalyzed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricsAnalyzed", ID: &i_NumMetricsAnalyzed, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccountHealthResponse_MetricsAnalyzed})
-var sDescribeAccountHealthResponse_ResourceHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceHours", ID: &i_ResourceHours, Type: smithy.ShapeTypeLong, Ext: &eDescribeAccountHealthResponse_ResourceHours})
-var sDescribeAccountHealthResponse_AnalyzedResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzedResourceCount", ID: &i_AnalyzedResourceCount, Type: smithy.ShapeTypeLong, Ext: &eDescribeAccountHealthResponse_AnalyzedResourceCount})
-var sDescribeAccountOverviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountOverviewRequest, Members: &mDescribeAccountOverviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountOverviewRequest})
-var sDescribeAccountOverviewRequest_FromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAccountOverviewRequest_FromTime})
-var sDescribeAccountOverviewRequest_ToTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAccountOverviewRequest_ToTime})
-var sDescribeAccountOverviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountOverviewResponse, Members: &mDescribeAccountOverviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountOverviewResponse})
-var sDescribeAccountOverviewResponse_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsights", ID: &i_NumReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccountOverviewResponse_ReactiveInsights})
-var sDescribeAccountOverviewResponse_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsights", ID: &i_NumProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccountOverviewResponse_ProactiveInsights})
-var sDescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeanTimeToRecoverInMilliseconds", ID: &i_MeanTimeToRecoverInMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eDescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds})
-var sDescribeAnomalyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyRequest, Members: &mDescribeAnomalyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyRequest})
-var sDescribeAnomalyRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AnomalyId, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyRequest_Id})
-var sDescribeAnomalyRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyRequest_AccountId})
-var sDescribeAnomalyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyResponse, Members: &mDescribeAnomalyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyResponse})
-var sDescribeAnomalyResponse_ProactiveAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveAnomaly", ID: &iProactiveAnomaly, Members: &mProactiveAnomaly, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyResponse_ProactiveAnomaly})
-var sDescribeAnomalyResponse_ReactiveAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveAnomaly", ID: &iReactiveAnomaly, Members: &mReactiveAnomaly, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyResponse_ReactiveAnomaly})
-var sDescribeEventSourcesConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventSourcesConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventSourcesConfigRequest})
-var sDescribeEventSourcesConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventSourcesConfigResponse, Members: &mDescribeEventSourcesConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventSourcesConfigResponse})
-var sDescribeEventSourcesConfigResponse_EventSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSources", ID: &iEventSourcesConfig, Members: &mEventSourcesConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventSourcesConfigResponse_EventSources})
-var sDescribeFeedbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFeedbackRequest, Members: &mDescribeFeedbackRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFeedbackRequest})
-var sDescribeFeedbackRequest_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eDescribeFeedbackRequest_InsightId})
-var sDescribeFeedbackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFeedbackResponse, Members: &mDescribeFeedbackResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFeedbackResponse})
-var sDescribeFeedbackResponse_InsightFeedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightFeedback", ID: &iInsightFeedback, Members: &mInsightFeedback, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFeedbackResponse_InsightFeedback})
-var sDescribeInsightRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInsightRequest, Members: &mDescribeInsightRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInsightRequest})
-var sDescribeInsightRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_InsightId, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeInsightRequest_Id})
-var sDescribeInsightRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDescribeInsightRequest_AccountId})
-var sDescribeInsightResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInsightResponse, Members: &mDescribeInsightResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInsightResponse})
-var sDescribeInsightResponse_ProactiveInsight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsight", ID: &iProactiveInsight, Members: &mProactiveInsight, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInsightResponse_ProactiveInsight})
-var sDescribeInsightResponse_ReactiveInsight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsight", ID: &iReactiveInsight, Members: &mReactiveInsight, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInsightResponse_ReactiveInsight})
-var sDescribeOrganizationHealthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationHealthRequest, Members: &mDescribeOrganizationHealthRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationHealthRequest})
-var sDescribeOrganizationHealthRequest_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationHealthRequest_AccountIds})
-var sDescribeOrganizationHealthRequest_OrganizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitIds", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationHealthRequest_OrganizationalUnitIds})
-var sDescribeOrganizationHealthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationHealthResponse, Members: &mDescribeOrganizationHealthResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationHealthResponse})
-var sDescribeOrganizationHealthResponse_OpenReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenReactiveInsights", ID: &i_NumOpenReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeOrganizationHealthResponse_OpenReactiveInsights})
-var sDescribeOrganizationHealthResponse_OpenProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenProactiveInsights", ID: &i_NumOpenProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeOrganizationHealthResponse_OpenProactiveInsights})
-var sDescribeOrganizationHealthResponse_MetricsAnalyzed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricsAnalyzed", ID: &i_NumMetricsAnalyzed, Type: smithy.ShapeTypeInteger, Ext: &eDescribeOrganizationHealthResponse_MetricsAnalyzed})
-var sDescribeOrganizationHealthResponse_ResourceHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceHours", ID: &i_ResourceHours, Type: smithy.ShapeTypeLong, Ext: &eDescribeOrganizationHealthResponse_ResourceHours})
-var sDescribeOrganizationOverviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationOverviewRequest, Members: &mDescribeOrganizationOverviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationOverviewRequest})
-var sDescribeOrganizationOverviewRequest_FromTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeOrganizationOverviewRequest_FromTime})
-var sDescribeOrganizationOverviewRequest_ToTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeOrganizationOverviewRequest_ToTime})
-var sDescribeOrganizationOverviewRequest_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationOverviewRequest_AccountIds})
-var sDescribeOrganizationOverviewRequest_OrganizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitIds", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationOverviewRequest_OrganizationalUnitIds})
-var sDescribeOrganizationOverviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationOverviewResponse, Members: &mDescribeOrganizationOverviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationOverviewResponse})
-var sDescribeOrganizationOverviewResponse_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsights", ID: &i_NumReactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeOrganizationOverviewResponse_ReactiveInsights})
-var sDescribeOrganizationOverviewResponse_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsights", ID: &i_NumProactiveInsights, Type: smithy.ShapeTypeInteger, Ext: &eDescribeOrganizationOverviewResponse_ProactiveInsights})
-var sDescribeOrganizationResourceCollectionHealthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationResourceCollectionHealthRequest, Members: &mDescribeOrganizationResourceCollectionHealthRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationResourceCollectionHealthRequest})
-var sDescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationResourceCollectionType", ID: &iOrganizationResourceCollectionType, Members: &mOrganizationResourceCollectionType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType})
-var sDescribeOrganizationResourceCollectionHealthRequest_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationResourceCollectionHealthRequest_AccountIds})
-var sDescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitIds", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds})
-var sDescribeOrganizationResourceCollectionHealthRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResourceCollectionHealthRequest_NextToken})
-var sDescribeOrganizationResourceCollectionHealthRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_OrganizationResourceCollectionMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeOrganizationResourceCollectionHealthRequest_MaxResults})
-var sDescribeOrganizationResourceCollectionHealthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationResourceCollectionHealthResponse, Members: &mDescribeOrganizationResourceCollectionHealthResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationResourceCollectionHealthResponse})
-var sDescribeOrganizationResourceCollectionHealthResponse_CloudFormation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormation", ID: &i_CloudFormationHealths, Members: &m_CloudFormationHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationResourceCollectionHealthResponse_CloudFormation})
-var sDescribeOrganizationResourceCollectionHealthResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &i_ServiceHealths, Members: &m_ServiceHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationResourceCollectionHealthResponse_Service})
-var sDescribeOrganizationResourceCollectionHealthResponse_Account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Account", ID: &i_AccountHealths, Members: &m_AccountHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationResourceCollectionHealthResponse_Account})
-var sDescribeOrganizationResourceCollectionHealthResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResourceCollectionHealthResponse_NextToken})
-var sDescribeOrganizationResourceCollectionHealthResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagHealths, Members: &m_TagHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeOrganizationResourceCollectionHealthResponse_Tags})
-var sDescribeResourceCollectionHealthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourceCollectionHealthRequest, Members: &mDescribeResourceCollectionHealthRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourceCollectionHealthRequest})
-var sDescribeResourceCollectionHealthRequest_ResourceCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollectionType", ID: &iResourceCollectionType, Members: &mResourceCollectionType, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eDescribeResourceCollectionHealthRequest_ResourceCollectionType})
-var sDescribeResourceCollectionHealthRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceCollectionHealthRequest_NextToken})
-var sDescribeResourceCollectionHealthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourceCollectionHealthResponse, Members: &mDescribeResourceCollectionHealthResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourceCollectionHealthResponse})
-var sDescribeResourceCollectionHealthResponse_CloudFormation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormation", ID: &i_CloudFormationHealths, Members: &m_CloudFormationHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeResourceCollectionHealthResponse_CloudFormation})
-var sDescribeResourceCollectionHealthResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &i_ServiceHealths, Members: &m_ServiceHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeResourceCollectionHealthResponse_Service})
-var sDescribeResourceCollectionHealthResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceCollectionHealthResponse_NextToken})
-var sDescribeResourceCollectionHealthResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagHealths, Members: &m_TagHealths, Type: smithy.ShapeTypeList, Ext: &eDescribeResourceCollectionHealthResponse_Tags})
-var sDescribeServiceIntegrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceIntegrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceIntegrationRequest})
-var sDescribeServiceIntegrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceIntegrationResponse, Members: &mDescribeServiceIntegrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceIntegrationResponse})
-var sDescribeServiceIntegrationResponse_ServiceIntegration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceIntegration", ID: &iServiceIntegrationConfig, Members: &mServiceIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceIntegrationResponse_ServiceIntegration})
-var sGetCostEstimationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCostEstimationRequest, Members: &mGetCostEstimationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCostEstimationRequest})
-var sGetCostEstimationRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetCostEstimationRequest_NextToken})
-var sGetCostEstimationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCostEstimationResponse, Members: &mGetCostEstimationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCostEstimationResponse})
-var sGetCostEstimationResponse_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iCostEstimationResourceCollectionFilter, Members: &mCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eGetCostEstimationResponse_ResourceCollection})
-var sGetCostEstimationResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCostEstimationStatus, Members: &mCostEstimationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetCostEstimationResponse_Status})
-var sGetCostEstimationResponse_Costs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Costs", ID: &i_ServiceResourceCosts, Members: &m_ServiceResourceCosts, Type: smithy.ShapeTypeList, Ext: &eGetCostEstimationResponse_Costs})
-var sGetCostEstimationResponse_TimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRange", ID: &iCostEstimationTimeRange, Members: &mCostEstimationTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eGetCostEstimationResponse_TimeRange})
-var sGetCostEstimationResponse_TotalCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCost", ID: &i_Cost, Type: smithy.ShapeTypeDouble, Ext: &eGetCostEstimationResponse_TotalCost})
-var sGetCostEstimationResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eGetCostEstimationResponse_NextToken})
-var sGetResourceCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceCollectionRequest, Members: &mGetResourceCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceCollectionRequest})
-var sGetResourceCollectionRequest_ResourceCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollectionType", ID: &iResourceCollectionType, Members: &mResourceCollectionType, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceCollectionRequest_ResourceCollectionType})
-var sGetResourceCollectionRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetResourceCollectionRequest_NextToken})
-var sGetResourceCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceCollectionResponse, Members: &mGetResourceCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceCollectionResponse})
-var sGetResourceCollectionResponse_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iResourceCollectionFilter, Members: &mResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceCollectionResponse_ResourceCollection})
-var sGetResourceCollectionResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eGetResourceCollectionResponse_NextToken})
-var sListAnomaliesForInsightRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomaliesForInsightRequest, Members: &mListAnomaliesForInsightRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAnomaliesForInsightRequest})
-var sListAnomaliesForInsightRequest_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightId", ID: &i_InsightId, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListAnomaliesForInsightRequest_InsightId})
-var sListAnomaliesForInsightRequest_StartTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimeRange", ID: &iStartTimeRange, Members: &mStartTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListAnomaliesForInsightRequest_StartTimeRange})
-var sListAnomaliesForInsightRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListAnomaliesForInsightMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAnomaliesForInsightRequest_MaxResults})
-var sListAnomaliesForInsightRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListAnomaliesForInsightRequest_NextToken})
-var sListAnomaliesForInsightRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eListAnomaliesForInsightRequest_AccountId})
-var sListAnomaliesForInsightRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListAnomaliesForInsightFilters, Members: &mListAnomaliesForInsightFilters, Type: smithy.ShapeTypeStructure, Ext: &eListAnomaliesForInsightRequest_Filters})
-var sListAnomaliesForInsightResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomaliesForInsightResponse, Members: &mListAnomaliesForInsightResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAnomaliesForInsightResponse})
-var sListAnomaliesForInsightResponse_ProactiveAnomalies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveAnomalies", ID: &i_ProactiveAnomalies, Members: &m_ProactiveAnomalies, Type: smithy.ShapeTypeList, Ext: &eListAnomaliesForInsightResponse_ProactiveAnomalies})
-var sListAnomaliesForInsightResponse_ReactiveAnomalies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveAnomalies", ID: &i_ReactiveAnomalies, Members: &m_ReactiveAnomalies, Type: smithy.ShapeTypeList, Ext: &eListAnomaliesForInsightResponse_ReactiveAnomalies})
-var sListAnomaliesForInsightResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListAnomaliesForInsightResponse_NextToken})
-var sListAnomalousLogGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomalousLogGroupsRequest, Members: &mListAnomalousLogGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAnomalousLogGroupsRequest})
-var sListAnomalousLogGroupsRequest_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eListAnomalousLogGroupsRequest_InsightId})
-var sListAnomalousLogGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListAnomalousLogGroupsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAnomalousLogGroupsRequest_MaxResults})
-var sListAnomalousLogGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListAnomalousLogGroupsRequest_NextToken})
-var sListAnomalousLogGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomalousLogGroupsResponse, Members: &mListAnomalousLogGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAnomalousLogGroupsResponse})
-var sListAnomalousLogGroupsResponse_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eListAnomalousLogGroupsResponse_InsightId})
-var sListAnomalousLogGroupsResponse_AnomalousLogGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnomalousLogGroups", ID: &i_AnomalousLogGroups, Members: &m_AnomalousLogGroups, Type: smithy.ShapeTypeList, Ext: &eListAnomalousLogGroupsResponse_AnomalousLogGroups})
-var sListAnomalousLogGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListAnomalousLogGroupsResponse_NextToken})
-var sListEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventsRequest, Members: &mListEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventsRequest})
-var sListEventsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListEventsFilters, Members: &mListEventsFilters, Type: smithy.ShapeTypeStructure, Ext: &eListEventsRequest_Filters})
-var sListEventsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListEventsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEventsRequest_MaxResults})
-var sListEventsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListEventsRequest_NextToken})
-var sListEventsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eListEventsRequest_AccountId})
-var sListEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventsResponse, Members: &mListEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEventsResponse})
-var sListEventsResponse_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_Events, Members: &m_Events, Type: smithy.ShapeTypeList, Ext: &eListEventsResponse_Events})
-var sListEventsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListEventsResponse_NextToken})
-var sListInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsRequest, Members: &mListInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsRequest})
-var sListInsightsRequest_StatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFilter", ID: &iListInsightsStatusFilter, Members: &mListInsightsStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsRequest_StatusFilter})
-var sListInsightsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInsightsRequest_MaxResults})
-var sListInsightsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListInsightsRequest_NextToken})
-var sListInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsResponse, Members: &mListInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsResponse})
-var sListInsightsResponse_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsights", ID: &i_ProactiveInsights, Members: &m_ProactiveInsights, Type: smithy.ShapeTypeList, Ext: &eListInsightsResponse_ProactiveInsights})
-var sListInsightsResponse_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsights", ID: &i_ReactiveInsights, Members: &m_ReactiveInsights, Type: smithy.ShapeTypeList, Ext: &eListInsightsResponse_ReactiveInsights})
-var sListInsightsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListInsightsResponse_NextToken})
-var sListMonitoredResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitoredResourcesRequest, Members: &mListMonitoredResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMonitoredResourcesRequest})
-var sListMonitoredResourcesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListMonitoredResourcesFilters, Members: &mListMonitoredResourcesFilters, Type: smithy.ShapeTypeStructure, Ext: &eListMonitoredResourcesRequest_Filters})
-var sListMonitoredResourcesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListMonitoredResourcesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMonitoredResourcesRequest_MaxResults})
-var sListMonitoredResourcesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListMonitoredResourcesRequest_NextToken})
-var sListMonitoredResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitoredResourcesResponse, Members: &mListMonitoredResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMonitoredResourcesResponse})
-var sListMonitoredResourcesResponse_MonitoredResourceIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitoredResourceIdentifiers", ID: &i_MonitoredResourceIdentifiers, Members: &m_MonitoredResourceIdentifiers, Type: smithy.ShapeTypeList, Ext: &eListMonitoredResourcesResponse_MonitoredResourceIdentifiers})
-var sListMonitoredResourcesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListMonitoredResourcesResponse_NextToken})
-var sListNotificationChannelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationChannelsRequest, Members: &mListNotificationChannelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationChannelsRequest})
-var sListNotificationChannelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationChannelsRequest_NextToken})
-var sListNotificationChannelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationChannelsResponse, Members: &mListNotificationChannelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationChannelsResponse})
-var sListNotificationChannelsResponse_Channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Channels", ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &eListNotificationChannelsResponse_Channels})
-var sListNotificationChannelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationChannelsResponse_NextToken})
-var sListOrganizationInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationInsightsRequest, Members: &mListOrganizationInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationInsightsRequest})
-var sListOrganizationInsightsRequest_StatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFilter", ID: &iListInsightsStatusFilter, Members: &mListInsightsStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationInsightsRequest_StatusFilter})
-var sListOrganizationInsightsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationInsightsRequest_MaxResults})
-var sListOrganizationInsightsRequest_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_ListInsightsAccountIdList, Members: &m_ListInsightsAccountIdList, Type: smithy.ShapeTypeList, Ext: &eListOrganizationInsightsRequest_AccountIds})
-var sListOrganizationInsightsRequest_OrganizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitIds", ID: &i_ListInsightsOrganizationalUnitIdList, Members: &m_ListInsightsOrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eListOrganizationInsightsRequest_OrganizationalUnitIds})
-var sListOrganizationInsightsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationInsightsRequest_NextToken})
-var sListOrganizationInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationInsightsResponse, Members: &mListOrganizationInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationInsightsResponse})
-var sListOrganizationInsightsResponse_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsights", ID: &i_ProactiveOrganizationInsights, Members: &m_ProactiveOrganizationInsights, Type: smithy.ShapeTypeList, Ext: &eListOrganizationInsightsResponse_ProactiveInsights})
-var sListOrganizationInsightsResponse_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsights", ID: &i_ReactiveOrganizationInsights, Members: &m_ReactiveOrganizationInsights, Type: smithy.ShapeTypeList, Ext: &eListOrganizationInsightsResponse_ReactiveInsights})
-var sListOrganizationInsightsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationInsightsResponse_NextToken})
-var sListRecommendationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsRequest, Members: &mListRecommendationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsRequest})
-var sListRecommendationsRequest_InsightId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightId", ID: &i_InsightId, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_InsightId})
-var sListRecommendationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_NextToken})
-var sListRecommendationsRequest_Locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsRequest_Locale})
-var sListRecommendationsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_AccountId})
-var sListRecommendationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsResponse, Members: &mListRecommendationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsResponse})
-var sListRecommendationsResponse_Recommendations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recommendations", ID: &i_Recommendations, Members: &m_Recommendations, Type: smithy.ShapeTypeList, Ext: &eListRecommendationsResponse_Recommendations})
-var sListRecommendationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsResponse_NextToken})
-var sPutFeedbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutFeedbackRequest, Members: &mPutFeedbackRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutFeedbackRequest})
-var sPutFeedbackRequest_InsightFeedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightFeedback", ID: &iInsightFeedback, Members: &mInsightFeedback, Type: smithy.ShapeTypeStructure, Ext: &ePutFeedbackRequest_InsightFeedback})
-var sPutFeedbackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutFeedbackResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutFeedbackResponse})
-var sRemoveNotificationChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveNotificationChannelRequest, Members: &mRemoveNotificationChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveNotificationChannelRequest})
-var sRemoveNotificationChannelRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NotificationChannelId, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRemoveNotificationChannelRequest_Id})
-var sRemoveNotificationChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveNotificationChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveNotificationChannelResponse})
-var sSearchInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInsightsRequest, Members: &mSearchInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsRequest})
-var sSearchInsightsRequest_StartTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimeRange", ID: &iStartTimeRange, Members: &mStartTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsRequest_StartTimeRange})
-var sSearchInsightsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iSearchInsightsFilters, Members: &mSearchInsightsFilters, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsRequest_Filters})
-var sSearchInsightsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_SearchInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchInsightsRequest_MaxResults})
-var sSearchInsightsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eSearchInsightsRequest_NextToken})
-var sSearchInsightsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eSearchInsightsRequest_Type})
-var sSearchInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInsightsResponse, Members: &mSearchInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchInsightsResponse})
-var sSearchInsightsResponse_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsights", ID: &i_ProactiveInsights, Members: &m_ProactiveInsights, Type: smithy.ShapeTypeList, Ext: &eSearchInsightsResponse_ProactiveInsights})
-var sSearchInsightsResponse_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsights", ID: &i_ReactiveInsights, Members: &m_ReactiveInsights, Type: smithy.ShapeTypeList, Ext: &eSearchInsightsResponse_ReactiveInsights})
-var sSearchInsightsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eSearchInsightsResponse_NextToken})
-var sSearchOrganizationInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchOrganizationInsightsRequest, Members: &mSearchOrganizationInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsRequest})
-var sSearchOrganizationInsightsRequest_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_SearchInsightsAccountIdList, Members: &m_SearchInsightsAccountIdList, Type: smithy.ShapeTypeList, Ext: &eSearchOrganizationInsightsRequest_AccountIds})
-var sSearchOrganizationInsightsRequest_StartTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimeRange", ID: &iStartTimeRange, Members: &mStartTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsRequest_StartTimeRange})
-var sSearchOrganizationInsightsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iSearchOrganizationInsightsFilters, Members: &mSearchOrganizationInsightsFilters, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsRequest_Filters})
-var sSearchOrganizationInsightsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_SearchOrganizationInsightsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchOrganizationInsightsRequest_MaxResults})
-var sSearchOrganizationInsightsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eSearchOrganizationInsightsRequest_NextToken})
-var sSearchOrganizationInsightsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eSearchOrganizationInsightsRequest_Type})
-var sSearchOrganizationInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchOrganizationInsightsResponse, Members: &mSearchOrganizationInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchOrganizationInsightsResponse})
-var sSearchOrganizationInsightsResponse_ProactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveInsights", ID: &i_ProactiveInsights, Members: &m_ProactiveInsights, Type: smithy.ShapeTypeList, Ext: &eSearchOrganizationInsightsResponse_ProactiveInsights})
-var sSearchOrganizationInsightsResponse_ReactiveInsights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReactiveInsights", ID: &i_ReactiveInsights, Members: &m_ReactiveInsights, Type: smithy.ShapeTypeList, Ext: &eSearchOrganizationInsightsResponse_ReactiveInsights})
-var sSearchOrganizationInsightsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_UuidNextToken, Type: smithy.ShapeTypeString, Ext: &eSearchOrganizationInsightsResponse_NextToken})
-var sStartCostEstimationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCostEstimationRequest, Members: &mStartCostEstimationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCostEstimationRequest})
-var sStartCostEstimationRequest_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iCostEstimationResourceCollectionFilter, Members: &mCostEstimationResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eStartCostEstimationRequest_ResourceCollection})
-var sStartCostEstimationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartCostEstimationRequest_ClientToken})
-var sStartCostEstimationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCostEstimationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartCostEstimationResponse})
-var sUpdateEventSourcesConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventSourcesConfigRequest, Members: &mUpdateEventSourcesConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventSourcesConfigRequest})
-var sUpdateEventSourcesConfigRequest_EventSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSources", ID: &iEventSourcesConfig, Members: &mEventSourcesConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventSourcesConfigRequest_EventSources})
-var sUpdateEventSourcesConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventSourcesConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventSourcesConfigResponse})
-var sUpdateResourceCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceCollectionRequest, Members: &mUpdateResourceCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionRequest})
-var sUpdateResourceCollectionRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iUpdateResourceCollectionAction, Members: &mUpdateResourceCollectionAction, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResourceCollectionRequest_Action})
-var sUpdateResourceCollectionRequest_ResourceCollection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceCollection", ID: &iUpdateResourceCollectionFilter, Members: &mUpdateResourceCollectionFilter, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionRequest_ResourceCollection})
-var sUpdateResourceCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceCollectionResponse})
-var sUpdateServiceIntegrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceIntegrationRequest, Members: &mUpdateServiceIntegrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationRequest})
-var sUpdateServiceIntegrationRequest_ServiceIntegration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceIntegration", ID: &iUpdateServiceIntegrationConfig, Members: &mUpdateServiceIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationRequest_ServiceIntegration})
-var sUpdateServiceIntegrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceIntegrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceIntegrationResponse})
-
-var AddNotificationChannel = &sAddNotificationChannel
-
-var DeleteInsight = &sDeleteInsight
-
-var DescribeAccountHealth = &sDescribeAccountHealth
-
-var DescribeAccountOverview = &sDescribeAccountOverview
-
-var DescribeAnomaly = &sDescribeAnomaly
-
-var DescribeEventSourcesConfig = &sDescribeEventSourcesConfig
-
-var DescribeFeedback = &sDescribeFeedback
-
-var DescribeInsight = &sDescribeInsight
-
-var DescribeOrganizationHealth = &sDescribeOrganizationHealth
-
-var DescribeOrganizationOverview = &sDescribeOrganizationOverview
-
-var DescribeOrganizationResourceCollectionHealth = &sDescribeOrganizationResourceCollectionHealth
-
-var DescribeResourceCollectionHealth = &sDescribeResourceCollectionHealth
-
-var DescribeServiceIntegration = &sDescribeServiceIntegration
-
-var GetCostEstimation = &sGetCostEstimation
-
-var GetResourceCollection = &sGetResourceCollection
-
-var ListAnomaliesForInsight = &sListAnomaliesForInsight
-
-var ListAnomalousLogGroups = &sListAnomalousLogGroups
-
-var ListEvents = &sListEvents
-
-var ListInsights = &sListInsights
-
-var ListMonitoredResources = &sListMonitoredResources
-
-var ListNotificationChannels = &sListNotificationChannels
-
-var ListOrganizationInsights = &sListOrganizationInsights
-
-var ListRecommendations = &sListRecommendations
-
-var PutFeedback = &sPutFeedback
-
-var RemoveNotificationChannel = &sRemoveNotificationChannel
-
-var SearchInsights = &sSearchInsights
-
-var SearchOrganizationInsights = &sSearchOrganizationInsights
-
-var StartCostEstimation = &sStartCostEstimation
-
-var UpdateEventSourcesConfig = &sUpdateEventSourcesConfig
-
-var UpdateResourceCollection = &sUpdateResourceCollection
-
-var UpdateServiceIntegration = &sUpdateServiceIntegration
-
-var _CapstoneControlPlaneService = &s_CapstoneControlPlaneService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AccountHealth = &sAccountHealth
-var AccountHealth_AccountId = &sAccountHealth_AccountId
-var AccountHealth_Insight = &sAccountHealth_Insight
-
-var _AccountHealths = &s_AccountHealths
-var _AccountHealths_member = &s_AccountHealths_member
-
-var _AccountIdList = &s_AccountIdList
-var _AccountIdList_member = &s_AccountIdList_member
-
-var AccountInsightHealth = &sAccountInsightHealth
-var AccountInsightHealth_OpenProactiveInsights = &sAccountInsightHealth_OpenProactiveInsights
-var AccountInsightHealth_OpenReactiveInsights = &sAccountInsightHealth_OpenReactiveInsights
-
-var AmazonCodeGuruProfilerIntegration = &sAmazonCodeGuruProfilerIntegration
-var AmazonCodeGuruProfilerIntegration_Status = &sAmazonCodeGuruProfilerIntegration_Status
-
-var _AnalyzedResourceCount = &s_AnalyzedResourceCount
-
-var AnomalousLogGroup = &sAnomalousLogGroup
-var AnomalousLogGroup_LogGroupName = &sAnomalousLogGroup_LogGroupName
-var AnomalousLogGroup_ImpactStartTime = &sAnomalousLogGroup_ImpactStartTime
-var AnomalousLogGroup_ImpactEndTime = &sAnomalousLogGroup_ImpactEndTime
-var AnomalousLogGroup_NumberOfLogLinesScanned = &sAnomalousLogGroup_NumberOfLogLinesScanned
-var AnomalousLogGroup_LogAnomalyShowcases = &sAnomalousLogGroup_LogAnomalyShowcases
-
-var _AnomalousLogGroups = &s_AnomalousLogGroups
-var _AnomalousLogGroups_member = &s_AnomalousLogGroups_member
-
-var _AnomalyDescription = &s_AnomalyDescription
-
-var _AnomalyId = &s_AnomalyId
-
-var _AnomalyLimit = &s_AnomalyLimit
-
-var _AnomalyName = &s_AnomalyName
-
-var AnomalyReportedTimeRange = &sAnomalyReportedTimeRange
-var AnomalyReportedTimeRange_OpenTime = &sAnomalyReportedTimeRange_OpenTime
-var AnomalyReportedTimeRange_CloseTime = &sAnomalyReportedTimeRange_CloseTime
-
-var AnomalyResource = &sAnomalyResource
-var AnomalyResource_Name = &sAnomalyResource_Name
-var AnomalyResource_Type = &sAnomalyResource_Type
-
-var _AnomalyResources = &s_AnomalyResources
-var _AnomalyResources_member = &s_AnomalyResources_member
-
-var AnomalySeverity = &sAnomalySeverity
-var AnomalySeverity_LOW = &sAnomalySeverity_LOW
-var AnomalySeverity_MEDIUM = &sAnomalySeverity_MEDIUM
-var AnomalySeverity_HIGH = &sAnomalySeverity_HIGH
-
-var _AnomalySource = &s_AnomalySource
-
-var AnomalySourceDetails = &sAnomalySourceDetails
-var AnomalySourceDetails_CloudWatchMetrics = &sAnomalySourceDetails_CloudWatchMetrics
-var AnomalySourceDetails_PerformanceInsightsMetrics = &sAnomalySourceDetails_PerformanceInsightsMetrics
-
-var AnomalySourceMetadata = &sAnomalySourceMetadata
-var AnomalySourceMetadata_Source = &sAnomalySourceMetadata_Source
-var AnomalySourceMetadata_SourceResourceName = &sAnomalySourceMetadata_SourceResourceName
-var AnomalySourceMetadata_SourceResourceType = &sAnomalySourceMetadata_SourceResourceType
-
-var AnomalyStatus = &sAnomalyStatus
-var AnomalyStatus_ONGOING = &sAnomalyStatus_ONGOING
-var AnomalyStatus_CLOSED = &sAnomalyStatus_CLOSED
-
-var AnomalyTimeRange = &sAnomalyTimeRange
-var AnomalyTimeRange_StartTime = &sAnomalyTimeRange_StartTime
-var AnomalyTimeRange_EndTime = &sAnomalyTimeRange_EndTime
-
-var AnomalyType = &sAnomalyType
-var AnomalyType_CAUSAL = &sAnomalyType_CAUSAL
-var AnomalyType_CONTEXTUAL = &sAnomalyType_CONTEXTUAL
-
-var _AppBoundaryKey = &s_AppBoundaryKey
-
-var _AssociatedResourceArns = &s_AssociatedResourceArns
-var _AssociatedResourceArns_member = &s_AssociatedResourceArns_member
-
-var _AwsAccountId = &s_AwsAccountId
-
-var _Channels = &s_Channels
-var _Channels_member = &s_Channels_member
-
-var _ClientToken = &s_ClientToken
-
-var CloudFormationCollection = &sCloudFormationCollection
-var CloudFormationCollection_StackNames = &sCloudFormationCollection_StackNames
-
-var CloudFormationCollectionFilter = &sCloudFormationCollectionFilter
-var CloudFormationCollectionFilter_StackNames = &sCloudFormationCollectionFilter_StackNames
-
-var CloudFormationCostEstimationResourceCollectionFilter = &sCloudFormationCostEstimationResourceCollectionFilter
-var CloudFormationCostEstimationResourceCollectionFilter_StackNames = &sCloudFormationCostEstimationResourceCollectionFilter_StackNames
-
-var CloudFormationHealth = &sCloudFormationHealth
-var CloudFormationHealth_StackName = &sCloudFormationHealth_StackName
-var CloudFormationHealth_Insight = &sCloudFormationHealth_Insight
-var CloudFormationHealth_AnalyzedResourceCount = &sCloudFormationHealth_AnalyzedResourceCount
-
-var _CloudFormationHealths = &s_CloudFormationHealths
-var _CloudFormationHealths_member = &s_CloudFormationHealths_member
-
-var CloudWatchMetricDataStatusCode = &sCloudWatchMetricDataStatusCode
-var CloudWatchMetricDataStatusCode_COMPLETE = &sCloudWatchMetricDataStatusCode_COMPLETE
-var CloudWatchMetricDataStatusCode_INTERNAL_ERROR = &sCloudWatchMetricDataStatusCode_INTERNAL_ERROR
-var CloudWatchMetricDataStatusCode_PARTIAL_DATA = &sCloudWatchMetricDataStatusCode_PARTIAL_DATA
-
-var CloudWatchMetricsDataSummary = &sCloudWatchMetricsDataSummary
-var CloudWatchMetricsDataSummary_TimestampMetricValuePairList = &sCloudWatchMetricsDataSummary_TimestampMetricValuePairList
-var CloudWatchMetricsDataSummary_StatusCode = &sCloudWatchMetricsDataSummary_StatusCode
-
-var CloudWatchMetricsDetail = &sCloudWatchMetricsDetail
-var CloudWatchMetricsDetail_MetricName = &sCloudWatchMetricsDetail_MetricName
-var CloudWatchMetricsDetail_Namespace = &sCloudWatchMetricsDetail_Namespace
-var CloudWatchMetricsDetail_Dimensions = &sCloudWatchMetricsDetail_Dimensions
-var CloudWatchMetricsDetail_Stat = &sCloudWatchMetricsDetail_Stat
-var CloudWatchMetricsDetail_Unit = &sCloudWatchMetricsDetail_Unit
-var CloudWatchMetricsDetail_Period = &sCloudWatchMetricsDetail_Period
-var CloudWatchMetricsDetail_MetricDataSummary = &sCloudWatchMetricsDetail_MetricDataSummary
-
-var _CloudWatchMetricsDetails = &s_CloudWatchMetricsDetails
-var _CloudWatchMetricsDetails_member = &s_CloudWatchMetricsDetails_member
-
-var CloudWatchMetricsDimension = &sCloudWatchMetricsDimension
-var CloudWatchMetricsDimension_Name = &sCloudWatchMetricsDimension_Name
-var CloudWatchMetricsDimension_Value = &sCloudWatchMetricsDimension_Value
-
-var _CloudWatchMetricsDimensionName = &s_CloudWatchMetricsDimensionName
-
-var _CloudWatchMetricsDimensions = &s_CloudWatchMetricsDimensions
-var _CloudWatchMetricsDimensions_member = &s_CloudWatchMetricsDimensions_member
-
-var _CloudWatchMetricsDimensionValue = &s_CloudWatchMetricsDimensionValue
-
-var _CloudWatchMetricsMetricName = &s_CloudWatchMetricsMetricName
-
-var _CloudWatchMetricsNamespace = &s_CloudWatchMetricsNamespace
-
-var _CloudWatchMetricsPeriod = &s_CloudWatchMetricsPeriod
-
-var CloudWatchMetricsStat = &sCloudWatchMetricsStat
-var CloudWatchMetricsStat_SUM = &sCloudWatchMetricsStat_SUM
-var CloudWatchMetricsStat_AVERAGE = &sCloudWatchMetricsStat_AVERAGE
-var CloudWatchMetricsStat_SAMPLE_COUNT = &sCloudWatchMetricsStat_SAMPLE_COUNT
-var CloudWatchMetricsStat_MINIMUM = &sCloudWatchMetricsStat_MINIMUM
-var CloudWatchMetricsStat_MAXIMUM = &sCloudWatchMetricsStat_MAXIMUM
-var CloudWatchMetricsStat_P99 = &sCloudWatchMetricsStat_P99
-var CloudWatchMetricsStat_P90 = &sCloudWatchMetricsStat_P90
-var CloudWatchMetricsStat_P50 = &sCloudWatchMetricsStat_P50
-
-var _CloudWatchMetricsUnit = &s_CloudWatchMetricsUnit
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-var ConflictException_ResourceType = &sConflictException_ResourceType
-
-var _Cost = &s_Cost
-
-var CostEstimationResourceCollectionFilter = &sCostEstimationResourceCollectionFilter
-var CostEstimationResourceCollectionFilter_CloudFormation = &sCostEstimationResourceCollectionFilter_CloudFormation
-var CostEstimationResourceCollectionFilter_Tags = &sCostEstimationResourceCollectionFilter_Tags
-
-var _CostEstimationServiceResourceCount = &s_CostEstimationServiceResourceCount
-
-var CostEstimationServiceResourceState = &sCostEstimationServiceResourceState
-var CostEstimationServiceResourceState_ACTIVE = &sCostEstimationServiceResourceState_ACTIVE
-var CostEstimationServiceResourceState_INACTIVE = &sCostEstimationServiceResourceState_INACTIVE
-
-var _CostEstimationStackNames = &s_CostEstimationStackNames
-var _CostEstimationStackNames_member = &s_CostEstimationStackNames_member
-
-var CostEstimationStatus = &sCostEstimationStatus
-var CostEstimationStatus_ONGOING = &sCostEstimationStatus_ONGOING
-var CostEstimationStatus_COMPLETED = &sCostEstimationStatus_COMPLETED
-
-var _CostEstimationTagValues = &s_CostEstimationTagValues
-var _CostEstimationTagValues_member = &s_CostEstimationTagValues_member
-
-var CostEstimationTimeRange = &sCostEstimationTimeRange
-var CostEstimationTimeRange_StartTime = &sCostEstimationTimeRange_StartTime
-var CostEstimationTimeRange_EndTime = &sCostEstimationTimeRange_EndTime
-
-var EndTimeRange = &sEndTimeRange
-var EndTimeRange_FromTime = &sEndTimeRange_FromTime
-var EndTimeRange_ToTime = &sEndTimeRange_ToTime
-
-var _ErrorMessageString = &s_ErrorMessageString
-
-var _ErrorNameString = &s_ErrorNameString
-
-var _ErrorQuotaCodeString = &s_ErrorQuotaCodeString
-
-var _ErrorServiceCodeString = &s_ErrorServiceCodeString
-
-var Event = &sEvent
-var Event_ResourceCollection = &sEvent_ResourceCollection
-var Event_Id = &sEvent_Id
-var Event_Time = &sEvent_Time
-var Event_EventSource = &sEvent_EventSource
-var Event_Name = &sEvent_Name
-var Event_DataSource = &sEvent_DataSource
-var Event_EventClass = &sEvent_EventClass
-var Event_Resources = &sEvent_Resources
-
-var EventClass = &sEventClass
-var EventClass_INFRASTRUCTURE = &sEventClass_INFRASTRUCTURE
-var EventClass_DEPLOYMENT = &sEventClass_DEPLOYMENT
-var EventClass_SECURITY_CHANGE = &sEventClass_SECURITY_CHANGE
-var EventClass_CONFIG_CHANGE = &sEventClass_CONFIG_CHANGE
-var EventClass_SCHEMA_CHANGE = &sEventClass_SCHEMA_CHANGE
-
-var EventDataSource = &sEventDataSource
-var EventDataSource_AWS_CLOUD_TRAIL = &sEventDataSource_AWS_CLOUD_TRAIL
-var EventDataSource_AWS_CODE_DEPLOY = &sEventDataSource_AWS_CODE_DEPLOY
-
-var _EventId = &s_EventId
-
-var _EventName = &s_EventName
-
-var EventResource = &sEventResource
-var EventResource_Type = &sEventResource_Type
-var EventResource_Name = &sEventResource_Name
-var EventResource_Arn = &sEventResource_Arn
-
-var _EventResourceArn = &s_EventResourceArn
-
-var _EventResourceName = &s_EventResourceName
-
-var _EventResources = &s_EventResources
-var _EventResources_member = &s_EventResources_member
-
-var _EventResourceType = &s_EventResourceType
-
-var _Events = &s_Events
-var _Events_member = &s_Events_member
-
-var _EventSource = &s_EventSource
-
-var EventSourceOptInStatus = &sEventSourceOptInStatus
-var EventSourceOptInStatus_ENABLED = &sEventSourceOptInStatus_ENABLED
-var EventSourceOptInStatus_DISABLED = &sEventSourceOptInStatus_DISABLED
-
-var EventSourcesConfig = &sEventSourcesConfig
-var EventSourcesConfig_AmazonCodeGuruProfiler = &sEventSourcesConfig_AmazonCodeGuruProfiler
-
-var EventTimeRange = &sEventTimeRange
-var EventTimeRange_FromTime = &sEventTimeRange_FromTime
-var EventTimeRange_ToTime = &sEventTimeRange_ToTime
-
-var _Explanation = &s_Explanation
-
-var _InsightDescription = &s_InsightDescription
-
-var InsightFeedback = &sInsightFeedback
-var InsightFeedback_Id = &sInsightFeedback_Id
-var InsightFeedback_Feedback = &sInsightFeedback_Feedback
-
-var InsightFeedbackOption = &sInsightFeedbackOption
-var InsightFeedbackOption_VALID_COLLECTION = &sInsightFeedbackOption_VALID_COLLECTION
-var InsightFeedbackOption_RECOMMENDATION_USEFUL = &sInsightFeedbackOption_RECOMMENDATION_USEFUL
-var InsightFeedbackOption_ALERT_TOO_SENSITIVE = &sInsightFeedbackOption_ALERT_TOO_SENSITIVE
-var InsightFeedbackOption_DATA_NOISY_ANOMALY = &sInsightFeedbackOption_DATA_NOISY_ANOMALY
-var InsightFeedbackOption_DATA_INCORRECT = &sInsightFeedbackOption_DATA_INCORRECT
-
-var InsightHealth = &sInsightHealth
-var InsightHealth_OpenProactiveInsights = &sInsightHealth_OpenProactiveInsights
-var InsightHealth_OpenReactiveInsights = &sInsightHealth_OpenReactiveInsights
-var InsightHealth_MeanTimeToRecoverInMilliseconds = &sInsightHealth_MeanTimeToRecoverInMilliseconds
-
-var _InsightId = &s_InsightId
-
-var _InsightName = &s_InsightName
-
-var _InsightSeverities = &s_InsightSeverities
-var _InsightSeverities_member = &s_InsightSeverities_member
-
-var InsightSeverity = &sInsightSeverity
-var InsightSeverity_LOW = &sInsightSeverity_LOW
-var InsightSeverity_MEDIUM = &sInsightSeverity_MEDIUM
-var InsightSeverity_HIGH = &sInsightSeverity_HIGH
-
-var InsightStatus = &sInsightStatus
-var InsightStatus_ONGOING = &sInsightStatus_ONGOING
-var InsightStatus_CLOSED = &sInsightStatus_CLOSED
-
-var _InsightStatuses = &s_InsightStatuses
-var _InsightStatuses_member = &s_InsightStatuses_member
-
-var InsightTimeRange = &sInsightTimeRange
-var InsightTimeRange_StartTime = &sInsightTimeRange_StartTime
-var InsightTimeRange_EndTime = &sInsightTimeRange_EndTime
-
-var InsightType = &sInsightType
-var InsightType_REACTIVE = &sInsightType_REACTIVE
-var InsightType_PROACTIVE = &sInsightType_PROACTIVE
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-var InternalServerException_RetryAfterSeconds = &sInternalServerException_RetryAfterSeconds
-
-var _KMSKeyId = &s_KMSKeyId
-
-var KMSServerSideEncryptionIntegration = &sKMSServerSideEncryptionIntegration
-var KMSServerSideEncryptionIntegration_KMSKeyId = &sKMSServerSideEncryptionIntegration_KMSKeyId
-var KMSServerSideEncryptionIntegration_OptInStatus = &sKMSServerSideEncryptionIntegration_OptInStatus
-var KMSServerSideEncryptionIntegration_Type = &sKMSServerSideEncryptionIntegration_Type
-
-var KMSServerSideEncryptionIntegrationConfig = &sKMSServerSideEncryptionIntegrationConfig
-var KMSServerSideEncryptionIntegrationConfig_KMSKeyId = &sKMSServerSideEncryptionIntegrationConfig_KMSKeyId
-var KMSServerSideEncryptionIntegrationConfig_OptInStatus = &sKMSServerSideEncryptionIntegrationConfig_OptInStatus
-var KMSServerSideEncryptionIntegrationConfig_Type = &sKMSServerSideEncryptionIntegrationConfig_Type
-
-var ListAnomaliesForInsightFilters = &sListAnomaliesForInsightFilters
-var ListAnomaliesForInsightFilters_ServiceCollection = &sListAnomaliesForInsightFilters_ServiceCollection
-
-var _ListAnomaliesForInsightMaxResults = &s_ListAnomaliesForInsightMaxResults
-
-var _ListAnomalousLogGroupsMaxResults = &s_ListAnomalousLogGroupsMaxResults
-
-var ListEventsFilters = &sListEventsFilters
-var ListEventsFilters_InsightId = &sListEventsFilters_InsightId
-var ListEventsFilters_EventTimeRange = &sListEventsFilters_EventTimeRange
-var ListEventsFilters_EventClass = &sListEventsFilters_EventClass
-var ListEventsFilters_EventSource = &sListEventsFilters_EventSource
-var ListEventsFilters_DataSource = &sListEventsFilters_DataSource
-var ListEventsFilters_ResourceCollection = &sListEventsFilters_ResourceCollection
-
-var _ListEventsMaxResults = &s_ListEventsMaxResults
-
-var _ListInsightsAccountIdList = &s_ListInsightsAccountIdList
-var _ListInsightsAccountIdList_member = &s_ListInsightsAccountIdList_member
-
-var ListInsightsAnyStatusFilter = &sListInsightsAnyStatusFilter
-var ListInsightsAnyStatusFilter_Type = &sListInsightsAnyStatusFilter_Type
-var ListInsightsAnyStatusFilter_StartTimeRange = &sListInsightsAnyStatusFilter_StartTimeRange
-
-var ListInsightsClosedStatusFilter = &sListInsightsClosedStatusFilter
-var ListInsightsClosedStatusFilter_Type = &sListInsightsClosedStatusFilter_Type
-var ListInsightsClosedStatusFilter_EndTimeRange = &sListInsightsClosedStatusFilter_EndTimeRange
-
-var _ListInsightsMaxResults = &s_ListInsightsMaxResults
-
-var ListInsightsOngoingStatusFilter = &sListInsightsOngoingStatusFilter
-var ListInsightsOngoingStatusFilter_Type = &sListInsightsOngoingStatusFilter_Type
-
-var _ListInsightsOrganizationalUnitIdList = &s_ListInsightsOrganizationalUnitIdList
-var _ListInsightsOrganizationalUnitIdList_member = &s_ListInsightsOrganizationalUnitIdList_member
-
-var ListInsightsStatusFilter = &sListInsightsStatusFilter
-var ListInsightsStatusFilter_Ongoing = &sListInsightsStatusFilter_Ongoing
-var ListInsightsStatusFilter_Closed = &sListInsightsStatusFilter_Closed
-var ListInsightsStatusFilter_Any = &sListInsightsStatusFilter_Any
-
-var ListMonitoredResourcesFilters = &sListMonitoredResourcesFilters
-var ListMonitoredResourcesFilters_ResourcePermission = &sListMonitoredResourcesFilters_ResourcePermission
-var ListMonitoredResourcesFilters_ResourceTypeFilters = &sListMonitoredResourcesFilters_ResourceTypeFilters
-
-var _ListMonitoredResourcesMaxResults = &s_ListMonitoredResourcesMaxResults
-
-var Locale = &sLocale
-var Locale_DE_DE = &sLocale_DE_DE
-var Locale_EN_US = &sLocale_EN_US
-var Locale_EN_GB = &sLocale_EN_GB
-var Locale_ES_ES = &sLocale_ES_ES
-var Locale_FR_FR = &sLocale_FR_FR
-var Locale_IT_IT = &sLocale_IT_IT
-var Locale_JA_JP = &sLocale_JA_JP
-var Locale_KO_KR = &sLocale_KO_KR
-var Locale_PT_BR = &sLocale_PT_BR
-var Locale_ZH_CN = &sLocale_ZH_CN
-var Locale_ZH_TW = &sLocale_ZH_TW
-
-var LogAnomalyClass = &sLogAnomalyClass
-var LogAnomalyClass_LogStreamName = &sLogAnomalyClass_LogStreamName
-var LogAnomalyClass_LogAnomalyType = &sLogAnomalyClass_LogAnomalyType
-var LogAnomalyClass_LogAnomalyToken = &sLogAnomalyClass_LogAnomalyToken
-var LogAnomalyClass_LogEventId = &sLogAnomalyClass_LogEventId
-var LogAnomalyClass_Explanation = &sLogAnomalyClass_Explanation
-var LogAnomalyClass_NumberOfLogLinesOccurrences = &sLogAnomalyClass_NumberOfLogLinesOccurrences
-var LogAnomalyClass_LogEventTimestamp = &sLogAnomalyClass_LogEventTimestamp
-
-var _LogAnomalyClasses = &s_LogAnomalyClasses
-var _LogAnomalyClasses_member = &s_LogAnomalyClasses_member
-
-var LogAnomalyShowcase = &sLogAnomalyShowcase
-var LogAnomalyShowcase_LogAnomalyClasses = &sLogAnomalyShowcase_LogAnomalyClasses
-
-var _LogAnomalyShowcases = &s_LogAnomalyShowcases
-var _LogAnomalyShowcases_member = &s_LogAnomalyShowcases_member
-
-var _LogAnomalyToken = &s_LogAnomalyToken
-
-var LogAnomalyType = &sLogAnomalyType
-var LogAnomalyType_KEYWORD = &sLogAnomalyType_KEYWORD
-var LogAnomalyType_KEYWORD_TOKEN = &sLogAnomalyType_KEYWORD_TOKEN
-var LogAnomalyType_FORMAT = &sLogAnomalyType_FORMAT
-var LogAnomalyType_HTTP_CODE = &sLogAnomalyType_HTTP_CODE
-var LogAnomalyType_BLOCK_FORMAT = &sLogAnomalyType_BLOCK_FORMAT
-var LogAnomalyType_NUMERICAL_POINT = &sLogAnomalyType_NUMERICAL_POINT
-var LogAnomalyType_NUMERICAL_NAN = &sLogAnomalyType_NUMERICAL_NAN
-var LogAnomalyType_NEW_FIELD_NAME = &sLogAnomalyType_NEW_FIELD_NAME
-
-var _LogEventId = &s_LogEventId
-
-var _LogGroupName = &s_LogGroupName
-
-var LogsAnomalyDetectionIntegration = &sLogsAnomalyDetectionIntegration
-var LogsAnomalyDetectionIntegration_OptInStatus = &sLogsAnomalyDetectionIntegration_OptInStatus
-
-var LogsAnomalyDetectionIntegrationConfig = &sLogsAnomalyDetectionIntegrationConfig
-var LogsAnomalyDetectionIntegrationConfig_OptInStatus = &sLogsAnomalyDetectionIntegrationConfig_OptInStatus
-
-var _LogStreamName = &s_LogStreamName
-
-var _MeanTimeToRecoverInMilliseconds = &s_MeanTimeToRecoverInMilliseconds
-
-var _MetricValue = &s_MetricValue
-
-var MonitoredResourceIdentifier = &sMonitoredResourceIdentifier
-var MonitoredResourceIdentifier_MonitoredResourceName = &sMonitoredResourceIdentifier_MonitoredResourceName
-var MonitoredResourceIdentifier_Type = &sMonitoredResourceIdentifier_Type
-var MonitoredResourceIdentifier_ResourcePermission = &sMonitoredResourceIdentifier_ResourcePermission
-var MonitoredResourceIdentifier_LastUpdated = &sMonitoredResourceIdentifier_LastUpdated
-var MonitoredResourceIdentifier_ResourceCollection = &sMonitoredResourceIdentifier_ResourceCollection
-
-var _MonitoredResourceIdentifiers = &s_MonitoredResourceIdentifiers
-var _MonitoredResourceIdentifiers_member = &s_MonitoredResourceIdentifiers_member
-
-var _MonitoredResourceName = &s_MonitoredResourceName
-
-var NotificationChannel = &sNotificationChannel
-var NotificationChannel_Id = &sNotificationChannel_Id
-var NotificationChannel_Config = &sNotificationChannel_Config
-
-var NotificationChannelConfig = &sNotificationChannelConfig
-var NotificationChannelConfig_Sns = &sNotificationChannelConfig_Sns
-var NotificationChannelConfig_Filters = &sNotificationChannelConfig_Filters
-
-var _NotificationChannelId = &s_NotificationChannelId
-
-var NotificationFilterConfig = &sNotificationFilterConfig
-var NotificationFilterConfig_Severities = &sNotificationFilterConfig_Severities
-var NotificationFilterConfig_MessageTypes = &sNotificationFilterConfig_MessageTypes
-
-var NotificationMessageType = &sNotificationMessageType
-var NotificationMessageType_NEW_INSIGHT = &sNotificationMessageType_NEW_INSIGHT
-var NotificationMessageType_CLOSED_INSIGHT = &sNotificationMessageType_CLOSED_INSIGHT
-var NotificationMessageType_NEW_ASSOCIATION = &sNotificationMessageType_NEW_ASSOCIATION
-var NotificationMessageType_SEVERITY_UPGRADED = &sNotificationMessageType_SEVERITY_UPGRADED
-var NotificationMessageType_NEW_RECOMMENDATION = &sNotificationMessageType_NEW_RECOMMENDATION
-
-var _NotificationMessageTypes = &s_NotificationMessageTypes
-var _NotificationMessageTypes_member = &s_NotificationMessageTypes_member
-
-var _NumberOfLogLinesOccurrences = &s_NumberOfLogLinesOccurrences
-
-var _NumberOfLogLinesScanned = &s_NumberOfLogLinesScanned
-
-var _NumMetricsAnalyzed = &s_NumMetricsAnalyzed
-
-var _NumOpenProactiveInsights = &s_NumOpenProactiveInsights
-
-var _NumOpenReactiveInsights = &s_NumOpenReactiveInsights
-
-var _NumProactiveInsights = &s_NumProactiveInsights
-
-var _NumReactiveInsights = &s_NumReactiveInsights
-
-var OpsCenterIntegration = &sOpsCenterIntegration
-var OpsCenterIntegration_OptInStatus = &sOpsCenterIntegration_OptInStatus
-
-var OpsCenterIntegrationConfig = &sOpsCenterIntegrationConfig
-var OpsCenterIntegrationConfig_OptInStatus = &sOpsCenterIntegrationConfig_OptInStatus
-
-var OptInStatus = &sOptInStatus
-var OptInStatus_ENABLED = &sOptInStatus_ENABLED
-var OptInStatus_DISABLED = &sOptInStatus_DISABLED
-
-var _OrganizationalUnitId = &s_OrganizationalUnitId
-
-var _OrganizationalUnitIdList = &s_OrganizationalUnitIdList
-var _OrganizationalUnitIdList_member = &s_OrganizationalUnitIdList_member
-
-var _OrganizationResourceCollectionMaxResults = &s_OrganizationResourceCollectionMaxResults
-
-var OrganizationResourceCollectionType = &sOrganizationResourceCollectionType
-var OrganizationResourceCollectionType_AWS_CLOUD_FORMATION = &sOrganizationResourceCollectionType_AWS_CLOUD_FORMATION
-var OrganizationResourceCollectionType_AWS_SERVICE = &sOrganizationResourceCollectionType_AWS_SERVICE
-var OrganizationResourceCollectionType_AWS_ACCOUNT = &sOrganizationResourceCollectionType_AWS_ACCOUNT
-var OrganizationResourceCollectionType_AWS_TAGS = &sOrganizationResourceCollectionType_AWS_TAGS
-
-var _PerformanceInsightsMetricDimension = &s_PerformanceInsightsMetricDimension
-
-var PerformanceInsightsMetricDimensionGroup = &sPerformanceInsightsMetricDimensionGroup
-var PerformanceInsightsMetricDimensionGroup_Group = &sPerformanceInsightsMetricDimensionGroup_Group
-var PerformanceInsightsMetricDimensionGroup_Dimensions = &sPerformanceInsightsMetricDimensionGroup_Dimensions
-var PerformanceInsightsMetricDimensionGroup_Limit = &sPerformanceInsightsMetricDimensionGroup_Limit
-
-var _PerformanceInsightsMetricDimensions = &s_PerformanceInsightsMetricDimensions
-var _PerformanceInsightsMetricDimensions_member = &s_PerformanceInsightsMetricDimensions_member
-
-var _PerformanceInsightsMetricDisplayName = &s_PerformanceInsightsMetricDisplayName
-
-var _PerformanceInsightsMetricFilterKey = &s_PerformanceInsightsMetricFilterKey
-
-var _PerformanceInsightsMetricFilterMap = &s_PerformanceInsightsMetricFilterMap
-var _PerformanceInsightsMetricFilterMap_key = &s_PerformanceInsightsMetricFilterMap_key
-var _PerformanceInsightsMetricFilterMap_value = &s_PerformanceInsightsMetricFilterMap_value
-
-var _PerformanceInsightsMetricFilterValue = &s_PerformanceInsightsMetricFilterValue
-
-var _PerformanceInsightsMetricGroup = &s_PerformanceInsightsMetricGroup
-
-var _PerformanceInsightsMetricLimitInteger = &s_PerformanceInsightsMetricLimitInteger
-
-var _PerformanceInsightsMetricName = &s_PerformanceInsightsMetricName
-
-var PerformanceInsightsMetricQuery = &sPerformanceInsightsMetricQuery
-var PerformanceInsightsMetricQuery_Metric = &sPerformanceInsightsMetricQuery_Metric
-var PerformanceInsightsMetricQuery_GroupBy = &sPerformanceInsightsMetricQuery_GroupBy
-var PerformanceInsightsMetricQuery_Filter = &sPerformanceInsightsMetricQuery_Filter
-
-var PerformanceInsightsMetricsDetail = &sPerformanceInsightsMetricsDetail
-var PerformanceInsightsMetricsDetail_MetricDisplayName = &sPerformanceInsightsMetricsDetail_MetricDisplayName
-var PerformanceInsightsMetricsDetail_Unit = &sPerformanceInsightsMetricsDetail_Unit
-var PerformanceInsightsMetricsDetail_MetricQuery = &sPerformanceInsightsMetricsDetail_MetricQuery
-var PerformanceInsightsMetricsDetail_ReferenceData = &sPerformanceInsightsMetricsDetail_ReferenceData
-var PerformanceInsightsMetricsDetail_StatsAtAnomaly = &sPerformanceInsightsMetricsDetail_StatsAtAnomaly
-var PerformanceInsightsMetricsDetail_StatsAtBaseline = &sPerformanceInsightsMetricsDetail_StatsAtBaseline
-
-var _PerformanceInsightsMetricsDetails = &s_PerformanceInsightsMetricsDetails
-var _PerformanceInsightsMetricsDetails_member = &s_PerformanceInsightsMetricsDetails_member
-
-var _PerformanceInsightsMetricUnit = &s_PerformanceInsightsMetricUnit
-
-var PerformanceInsightsReferenceComparisonValues = &sPerformanceInsightsReferenceComparisonValues
-var PerformanceInsightsReferenceComparisonValues_ReferenceScalar = &sPerformanceInsightsReferenceComparisonValues_ReferenceScalar
-var PerformanceInsightsReferenceComparisonValues_ReferenceMetric = &sPerformanceInsightsReferenceComparisonValues_ReferenceMetric
-
-var PerformanceInsightsReferenceData = &sPerformanceInsightsReferenceData
-var PerformanceInsightsReferenceData_Name = &sPerformanceInsightsReferenceData_Name
-var PerformanceInsightsReferenceData_ComparisonValues = &sPerformanceInsightsReferenceData_ComparisonValues
-
-var _PerformanceInsightsReferenceDataList = &s_PerformanceInsightsReferenceDataList
-var _PerformanceInsightsReferenceDataList_member = &s_PerformanceInsightsReferenceDataList_member
-
-var PerformanceInsightsReferenceMetric = &sPerformanceInsightsReferenceMetric
-var PerformanceInsightsReferenceMetric_MetricQuery = &sPerformanceInsightsReferenceMetric_MetricQuery
-
-var _PerformanceInsightsReferenceName = &s_PerformanceInsightsReferenceName
-
-var PerformanceInsightsReferenceScalar = &sPerformanceInsightsReferenceScalar
-var PerformanceInsightsReferenceScalar_Value = &sPerformanceInsightsReferenceScalar_Value
-
-var PerformanceInsightsStat = &sPerformanceInsightsStat
-var PerformanceInsightsStat_Type = &sPerformanceInsightsStat_Type
-var PerformanceInsightsStat_Value = &sPerformanceInsightsStat_Value
-
-var _PerformanceInsightsStats = &s_PerformanceInsightsStats
-var _PerformanceInsightsStats_member = &s_PerformanceInsightsStats_member
-
-var _PerformanceInsightsStatType = &s_PerformanceInsightsStatType
-
-var _PerformanceInsightsValueDouble = &s_PerformanceInsightsValueDouble
-
-var PredictionTimeRange = &sPredictionTimeRange
-var PredictionTimeRange_StartTime = &sPredictionTimeRange_StartTime
-var PredictionTimeRange_EndTime = &sPredictionTimeRange_EndTime
-
-var _ProactiveAnomalies = &s_ProactiveAnomalies
-var _ProactiveAnomalies_member = &s_ProactiveAnomalies_member
-
-var ProactiveAnomaly = &sProactiveAnomaly
-var ProactiveAnomaly_Id = &sProactiveAnomaly_Id
-var ProactiveAnomaly_Severity = &sProactiveAnomaly_Severity
-var ProactiveAnomaly_Status = &sProactiveAnomaly_Status
-var ProactiveAnomaly_UpdateTime = &sProactiveAnomaly_UpdateTime
-var ProactiveAnomaly_AnomalyTimeRange = &sProactiveAnomaly_AnomalyTimeRange
-var ProactiveAnomaly_AnomalyReportedTimeRange = &sProactiveAnomaly_AnomalyReportedTimeRange
-var ProactiveAnomaly_PredictionTimeRange = &sProactiveAnomaly_PredictionTimeRange
-var ProactiveAnomaly_SourceDetails = &sProactiveAnomaly_SourceDetails
-var ProactiveAnomaly_AssociatedInsightId = &sProactiveAnomaly_AssociatedInsightId
-var ProactiveAnomaly_ResourceCollection = &sProactiveAnomaly_ResourceCollection
-var ProactiveAnomaly_Limit = &sProactiveAnomaly_Limit
-var ProactiveAnomaly_SourceMetadata = &sProactiveAnomaly_SourceMetadata
-var ProactiveAnomaly_AnomalyResources = &sProactiveAnomaly_AnomalyResources
-var ProactiveAnomaly_Description = &sProactiveAnomaly_Description
-
-var ProactiveAnomalySummary = &sProactiveAnomalySummary
-var ProactiveAnomalySummary_Id = &sProactiveAnomalySummary_Id
-var ProactiveAnomalySummary_Severity = &sProactiveAnomalySummary_Severity
-var ProactiveAnomalySummary_Status = &sProactiveAnomalySummary_Status
-var ProactiveAnomalySummary_UpdateTime = &sProactiveAnomalySummary_UpdateTime
-var ProactiveAnomalySummary_AnomalyTimeRange = &sProactiveAnomalySummary_AnomalyTimeRange
-var ProactiveAnomalySummary_AnomalyReportedTimeRange = &sProactiveAnomalySummary_AnomalyReportedTimeRange
-var ProactiveAnomalySummary_PredictionTimeRange = &sProactiveAnomalySummary_PredictionTimeRange
-var ProactiveAnomalySummary_SourceDetails = &sProactiveAnomalySummary_SourceDetails
-var ProactiveAnomalySummary_AssociatedInsightId = &sProactiveAnomalySummary_AssociatedInsightId
-var ProactiveAnomalySummary_ResourceCollection = &sProactiveAnomalySummary_ResourceCollection
-var ProactiveAnomalySummary_Limit = &sProactiveAnomalySummary_Limit
-var ProactiveAnomalySummary_SourceMetadata = &sProactiveAnomalySummary_SourceMetadata
-var ProactiveAnomalySummary_AnomalyResources = &sProactiveAnomalySummary_AnomalyResources
-var ProactiveAnomalySummary_Description = &sProactiveAnomalySummary_Description
-
-var ProactiveInsight = &sProactiveInsight
-var ProactiveInsight_Id = &sProactiveInsight_Id
-var ProactiveInsight_Name = &sProactiveInsight_Name
-var ProactiveInsight_Severity = &sProactiveInsight_Severity
-var ProactiveInsight_Status = &sProactiveInsight_Status
-var ProactiveInsight_InsightTimeRange = &sProactiveInsight_InsightTimeRange
-var ProactiveInsight_PredictionTimeRange = &sProactiveInsight_PredictionTimeRange
-var ProactiveInsight_ResourceCollection = &sProactiveInsight_ResourceCollection
-var ProactiveInsight_SsmOpsItemId = &sProactiveInsight_SsmOpsItemId
-var ProactiveInsight_Description = &sProactiveInsight_Description
-
-var _ProactiveInsights = &s_ProactiveInsights
-var _ProactiveInsights_member = &s_ProactiveInsights_member
-
-var ProactiveInsightSummary = &sProactiveInsightSummary
-var ProactiveInsightSummary_Id = &sProactiveInsightSummary_Id
-var ProactiveInsightSummary_Name = &sProactiveInsightSummary_Name
-var ProactiveInsightSummary_Severity = &sProactiveInsightSummary_Severity
-var ProactiveInsightSummary_Status = &sProactiveInsightSummary_Status
-var ProactiveInsightSummary_InsightTimeRange = &sProactiveInsightSummary_InsightTimeRange
-var ProactiveInsightSummary_PredictionTimeRange = &sProactiveInsightSummary_PredictionTimeRange
-var ProactiveInsightSummary_ResourceCollection = &sProactiveInsightSummary_ResourceCollection
-var ProactiveInsightSummary_ServiceCollection = &sProactiveInsightSummary_ServiceCollection
-var ProactiveInsightSummary_AssociatedResourceArns = &sProactiveInsightSummary_AssociatedResourceArns
-
-var _ProactiveOrganizationInsights = &s_ProactiveOrganizationInsights
-var _ProactiveOrganizationInsights_member = &s_ProactiveOrganizationInsights_member
-
-var ProactiveOrganizationInsightSummary = &sProactiveOrganizationInsightSummary
-var ProactiveOrganizationInsightSummary_Id = &sProactiveOrganizationInsightSummary_Id
-var ProactiveOrganizationInsightSummary_AccountId = &sProactiveOrganizationInsightSummary_AccountId
-var ProactiveOrganizationInsightSummary_OrganizationalUnitId = &sProactiveOrganizationInsightSummary_OrganizationalUnitId
-var ProactiveOrganizationInsightSummary_Name = &sProactiveOrganizationInsightSummary_Name
-var ProactiveOrganizationInsightSummary_Severity = &sProactiveOrganizationInsightSummary_Severity
-var ProactiveOrganizationInsightSummary_Status = &sProactiveOrganizationInsightSummary_Status
-var ProactiveOrganizationInsightSummary_InsightTimeRange = &sProactiveOrganizationInsightSummary_InsightTimeRange
-var ProactiveOrganizationInsightSummary_PredictionTimeRange = &sProactiveOrganizationInsightSummary_PredictionTimeRange
-var ProactiveOrganizationInsightSummary_ResourceCollection = &sProactiveOrganizationInsightSummary_ResourceCollection
-var ProactiveOrganizationInsightSummary_ServiceCollection = &sProactiveOrganizationInsightSummary_ServiceCollection
-
-var _ReactiveAnomalies = &s_ReactiveAnomalies
-var _ReactiveAnomalies_member = &s_ReactiveAnomalies_member
-
-var ReactiveAnomaly = &sReactiveAnomaly
-var ReactiveAnomaly_Id = &sReactiveAnomaly_Id
-var ReactiveAnomaly_Severity = &sReactiveAnomaly_Severity
-var ReactiveAnomaly_Status = &sReactiveAnomaly_Status
-var ReactiveAnomaly_AnomalyTimeRange = &sReactiveAnomaly_AnomalyTimeRange
-var ReactiveAnomaly_AnomalyReportedTimeRange = &sReactiveAnomaly_AnomalyReportedTimeRange
-var ReactiveAnomaly_SourceDetails = &sReactiveAnomaly_SourceDetails
-var ReactiveAnomaly_AssociatedInsightId = &sReactiveAnomaly_AssociatedInsightId
-var ReactiveAnomaly_ResourceCollection = &sReactiveAnomaly_ResourceCollection
-var ReactiveAnomaly_Type = &sReactiveAnomaly_Type
-var ReactiveAnomaly_Name = &sReactiveAnomaly_Name
-var ReactiveAnomaly_Description = &sReactiveAnomaly_Description
-var ReactiveAnomaly_CausalAnomalyId = &sReactiveAnomaly_CausalAnomalyId
-var ReactiveAnomaly_AnomalyResources = &sReactiveAnomaly_AnomalyResources
-
-var ReactiveAnomalySummary = &sReactiveAnomalySummary
-var ReactiveAnomalySummary_Id = &sReactiveAnomalySummary_Id
-var ReactiveAnomalySummary_Severity = &sReactiveAnomalySummary_Severity
-var ReactiveAnomalySummary_Status = &sReactiveAnomalySummary_Status
-var ReactiveAnomalySummary_AnomalyTimeRange = &sReactiveAnomalySummary_AnomalyTimeRange
-var ReactiveAnomalySummary_AnomalyReportedTimeRange = &sReactiveAnomalySummary_AnomalyReportedTimeRange
-var ReactiveAnomalySummary_SourceDetails = &sReactiveAnomalySummary_SourceDetails
-var ReactiveAnomalySummary_AssociatedInsightId = &sReactiveAnomalySummary_AssociatedInsightId
-var ReactiveAnomalySummary_ResourceCollection = &sReactiveAnomalySummary_ResourceCollection
-var ReactiveAnomalySummary_Type = &sReactiveAnomalySummary_Type
-var ReactiveAnomalySummary_Name = &sReactiveAnomalySummary_Name
-var ReactiveAnomalySummary_Description = &sReactiveAnomalySummary_Description
-var ReactiveAnomalySummary_CausalAnomalyId = &sReactiveAnomalySummary_CausalAnomalyId
-var ReactiveAnomalySummary_AnomalyResources = &sReactiveAnomalySummary_AnomalyResources
-
-var ReactiveInsight = &sReactiveInsight
-var ReactiveInsight_Id = &sReactiveInsight_Id
-var ReactiveInsight_Name = &sReactiveInsight_Name
-var ReactiveInsight_Severity = &sReactiveInsight_Severity
-var ReactiveInsight_Status = &sReactiveInsight_Status
-var ReactiveInsight_InsightTimeRange = &sReactiveInsight_InsightTimeRange
-var ReactiveInsight_ResourceCollection = &sReactiveInsight_ResourceCollection
-var ReactiveInsight_SsmOpsItemId = &sReactiveInsight_SsmOpsItemId
-var ReactiveInsight_Description = &sReactiveInsight_Description
-
-var _ReactiveInsights = &s_ReactiveInsights
-var _ReactiveInsights_member = &s_ReactiveInsights_member
-
-var ReactiveInsightSummary = &sReactiveInsightSummary
-var ReactiveInsightSummary_Id = &sReactiveInsightSummary_Id
-var ReactiveInsightSummary_Name = &sReactiveInsightSummary_Name
-var ReactiveInsightSummary_Severity = &sReactiveInsightSummary_Severity
-var ReactiveInsightSummary_Status = &sReactiveInsightSummary_Status
-var ReactiveInsightSummary_InsightTimeRange = &sReactiveInsightSummary_InsightTimeRange
-var ReactiveInsightSummary_ResourceCollection = &sReactiveInsightSummary_ResourceCollection
-var ReactiveInsightSummary_ServiceCollection = &sReactiveInsightSummary_ServiceCollection
-var ReactiveInsightSummary_AssociatedResourceArns = &sReactiveInsightSummary_AssociatedResourceArns
-
-var _ReactiveOrganizationInsights = &s_ReactiveOrganizationInsights
-var _ReactiveOrganizationInsights_member = &s_ReactiveOrganizationInsights_member
-
-var ReactiveOrganizationInsightSummary = &sReactiveOrganizationInsightSummary
-var ReactiveOrganizationInsightSummary_Id = &sReactiveOrganizationInsightSummary_Id
-var ReactiveOrganizationInsightSummary_AccountId = &sReactiveOrganizationInsightSummary_AccountId
-var ReactiveOrganizationInsightSummary_OrganizationalUnitId = &sReactiveOrganizationInsightSummary_OrganizationalUnitId
-var ReactiveOrganizationInsightSummary_Name = &sReactiveOrganizationInsightSummary_Name
-var ReactiveOrganizationInsightSummary_Severity = &sReactiveOrganizationInsightSummary_Severity
-var ReactiveOrganizationInsightSummary_Status = &sReactiveOrganizationInsightSummary_Status
-var ReactiveOrganizationInsightSummary_InsightTimeRange = &sReactiveOrganizationInsightSummary_InsightTimeRange
-var ReactiveOrganizationInsightSummary_ResourceCollection = &sReactiveOrganizationInsightSummary_ResourceCollection
-var ReactiveOrganizationInsightSummary_ServiceCollection = &sReactiveOrganizationInsightSummary_ServiceCollection
-
-var Recommendation = &sRecommendation
-var Recommendation_Description = &sRecommendation_Description
-var Recommendation_Link = &sRecommendation_Link
-var Recommendation_Name = &sRecommendation_Name
-var Recommendation_Reason = &sRecommendation_Reason
-var Recommendation_RelatedEvents = &sRecommendation_RelatedEvents
-var Recommendation_RelatedAnomalies = &sRecommendation_RelatedAnomalies
-var Recommendation_Category = &sRecommendation_Category
-
-var _RecommendationCategory = &s_RecommendationCategory
-
-var _RecommendationDescription = &s_RecommendationDescription
-
-var _RecommendationLink = &s_RecommendationLink
-
-var _RecommendationName = &s_RecommendationName
-
-var _RecommendationReason = &s_RecommendationReason
-
-var _RecommendationRelatedAnomalies = &s_RecommendationRelatedAnomalies
-var _RecommendationRelatedAnomalies_member = &s_RecommendationRelatedAnomalies_member
-
-var RecommendationRelatedAnomaly = &sRecommendationRelatedAnomaly
-var RecommendationRelatedAnomaly_Resources = &sRecommendationRelatedAnomaly_Resources
-var RecommendationRelatedAnomaly_SourceDetails = &sRecommendationRelatedAnomaly_SourceDetails
-var RecommendationRelatedAnomaly_AnomalyId = &sRecommendationRelatedAnomaly_AnomalyId
-
-var RecommendationRelatedAnomalyResource = &sRecommendationRelatedAnomalyResource
-var RecommendationRelatedAnomalyResource_Name = &sRecommendationRelatedAnomalyResource_Name
-var RecommendationRelatedAnomalyResource_Type = &sRecommendationRelatedAnomalyResource_Type
-
-var _RecommendationRelatedAnomalyResourceName = &s_RecommendationRelatedAnomalyResourceName
-
-var _RecommendationRelatedAnomalyResources = &s_RecommendationRelatedAnomalyResources
-var _RecommendationRelatedAnomalyResources_member = &s_RecommendationRelatedAnomalyResources_member
-
-var _RecommendationRelatedAnomalyResourceType = &s_RecommendationRelatedAnomalyResourceType
-
-var RecommendationRelatedAnomalySourceDetail = &sRecommendationRelatedAnomalySourceDetail
-var RecommendationRelatedAnomalySourceDetail_CloudWatchMetrics = &sRecommendationRelatedAnomalySourceDetail_CloudWatchMetrics
-
-var RecommendationRelatedCloudWatchMetricsSourceDetail = &sRecommendationRelatedCloudWatchMetricsSourceDetail
-var RecommendationRelatedCloudWatchMetricsSourceDetail_MetricName = &sRecommendationRelatedCloudWatchMetricsSourceDetail_MetricName
-var RecommendationRelatedCloudWatchMetricsSourceDetail_Namespace = &sRecommendationRelatedCloudWatchMetricsSourceDetail_Namespace
-
-var _RecommendationRelatedCloudWatchMetricsSourceDetails = &s_RecommendationRelatedCloudWatchMetricsSourceDetails
-var _RecommendationRelatedCloudWatchMetricsSourceDetails_member = &s_RecommendationRelatedCloudWatchMetricsSourceDetails_member
-
-var _RecommendationRelatedCloudWatchMetricsSourceMetricName = &s_RecommendationRelatedCloudWatchMetricsSourceMetricName
-
-var _RecommendationRelatedCloudWatchMetricsSourceNamespace = &s_RecommendationRelatedCloudWatchMetricsSourceNamespace
-
-var RecommendationRelatedEvent = &sRecommendationRelatedEvent
-var RecommendationRelatedEvent_Name = &sRecommendationRelatedEvent_Name
-var RecommendationRelatedEvent_Resources = &sRecommendationRelatedEvent_Resources
-
-var _RecommendationRelatedEventName = &s_RecommendationRelatedEventName
-
-var RecommendationRelatedEventResource = &sRecommendationRelatedEventResource
-var RecommendationRelatedEventResource_Name = &sRecommendationRelatedEventResource_Name
-var RecommendationRelatedEventResource_Type = &sRecommendationRelatedEventResource_Type
-
-var _RecommendationRelatedEventResourceName = &s_RecommendationRelatedEventResourceName
-
-var _RecommendationRelatedEventResources = &s_RecommendationRelatedEventResources
-var _RecommendationRelatedEventResources_member = &s_RecommendationRelatedEventResources_member
-
-var _RecommendationRelatedEventResourceType = &s_RecommendationRelatedEventResourceType
-
-var _RecommendationRelatedEvents = &s_RecommendationRelatedEvents
-var _RecommendationRelatedEvents_member = &s_RecommendationRelatedEvents_member
-
-var _Recommendations = &s_Recommendations
-var _Recommendations_member = &s_Recommendations_member
-
-var _RelatedAnomalySourceDetails = &s_RelatedAnomalySourceDetails
-var _RelatedAnomalySourceDetails_member = &s_RelatedAnomalySourceDetails_member
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceCollection = &sResourceCollection
-var ResourceCollection_CloudFormation = &sResourceCollection_CloudFormation
-var ResourceCollection_Tags = &sResourceCollection_Tags
-
-var ResourceCollectionFilter = &sResourceCollectionFilter
-var ResourceCollectionFilter_CloudFormation = &sResourceCollectionFilter_CloudFormation
-var ResourceCollectionFilter_Tags = &sResourceCollectionFilter_Tags
-
-var ResourceCollectionType = &sResourceCollectionType
-var ResourceCollectionType_AWS_CLOUD_FORMATION = &sResourceCollectionType_AWS_CLOUD_FORMATION
-var ResourceCollectionType_AWS_SERVICE = &sResourceCollectionType_AWS_SERVICE
-var ResourceCollectionType_AWS_TAGS = &sResourceCollectionType_AWS_TAGS
-
-var _ResourceHours = &s_ResourceHours
-
-var _ResourceIdString = &s_ResourceIdString
-
-var _ResourceIdType = &s_ResourceIdType
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var ResourcePermission = &sResourcePermission
-var ResourcePermission_FULL_PERMISSION = &sResourcePermission_FULL_PERMISSION
-var ResourcePermission_MISSING_PERMISSION = &sResourcePermission_MISSING_PERMISSION
-
-var _ResourceType = &s_ResourceType
-
-var ResourceTypeFilter = &sResourceTypeFilter
-var ResourceTypeFilter_LOG_GROUPS = &sResourceTypeFilter_LOG_GROUPS
-var ResourceTypeFilter_CLOUDFRONT_DISTRIBUTION = &sResourceTypeFilter_CLOUDFRONT_DISTRIBUTION
-var ResourceTypeFilter_DYNAMODB_TABLE = &sResourceTypeFilter_DYNAMODB_TABLE
-var ResourceTypeFilter_EC2_NAT_GATEWAY = &sResourceTypeFilter_EC2_NAT_GATEWAY
-var ResourceTypeFilter_ECS_CLUSTER = &sResourceTypeFilter_ECS_CLUSTER
-var ResourceTypeFilter_ECS_SERVICE = &sResourceTypeFilter_ECS_SERVICE
-var ResourceTypeFilter_EKS_CLUSTER = &sResourceTypeFilter_EKS_CLUSTER
-var ResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT = &sResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT
-var ResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER = &sResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER
-var ResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER = &sResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER
-var ResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP = &sResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP
-var ResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER = &sResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER
-var ResourceTypeFilter_ELASTICSEARCH_DOMAIN = &sResourceTypeFilter_ELASTICSEARCH_DOMAIN
-var ResourceTypeFilter_KINESIS_STREAM = &sResourceTypeFilter_KINESIS_STREAM
-var ResourceTypeFilter_LAMBDA_FUNCTION = &sResourceTypeFilter_LAMBDA_FUNCTION
-var ResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN = &sResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN
-var ResourceTypeFilter_RDS_DB_INSTANCE = &sResourceTypeFilter_RDS_DB_INSTANCE
-var ResourceTypeFilter_RDS_DB_CLUSTER = &sResourceTypeFilter_RDS_DB_CLUSTER
-var ResourceTypeFilter_REDSHIFT_CLUSTER = &sResourceTypeFilter_REDSHIFT_CLUSTER
-var ResourceTypeFilter_ROUTE53_HOSTED_ZONE = &sResourceTypeFilter_ROUTE53_HOSTED_ZONE
-var ResourceTypeFilter_ROUTE53_HEALTH_CHECK = &sResourceTypeFilter_ROUTE53_HEALTH_CHECK
-var ResourceTypeFilter_S3_BUCKET = &sResourceTypeFilter_S3_BUCKET
-var ResourceTypeFilter_SAGEMAKER_ENDPOINT = &sResourceTypeFilter_SAGEMAKER_ENDPOINT
-var ResourceTypeFilter_SNS_TOPIC = &sResourceTypeFilter_SNS_TOPIC
-var ResourceTypeFilter_SQS_QUEUE = &sResourceTypeFilter_SQS_QUEUE
-var ResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY = &sResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY
-var ResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE = &sResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE
-
-var _ResourceTypeFilters = &s_ResourceTypeFilters
-var _ResourceTypeFilters_member = &s_ResourceTypeFilters_member
-
-var _RetryAfterSeconds = &s_RetryAfterSeconds
-
-var _SearchInsightsAccountIdList = &s_SearchInsightsAccountIdList
-var _SearchInsightsAccountIdList_member = &s_SearchInsightsAccountIdList_member
-
-var SearchInsightsFilters = &sSearchInsightsFilters
-var SearchInsightsFilters_Severities = &sSearchInsightsFilters_Severities
-var SearchInsightsFilters_Statuses = &sSearchInsightsFilters_Statuses
-var SearchInsightsFilters_ResourceCollection = &sSearchInsightsFilters_ResourceCollection
-var SearchInsightsFilters_ServiceCollection = &sSearchInsightsFilters_ServiceCollection
-
-var _SearchInsightsMaxResults = &s_SearchInsightsMaxResults
-
-var SearchOrganizationInsightsFilters = &sSearchOrganizationInsightsFilters
-var SearchOrganizationInsightsFilters_Severities = &sSearchOrganizationInsightsFilters_Severities
-var SearchOrganizationInsightsFilters_Statuses = &sSearchOrganizationInsightsFilters_Statuses
-var SearchOrganizationInsightsFilters_ResourceCollection = &sSearchOrganizationInsightsFilters_ResourceCollection
-var SearchOrganizationInsightsFilters_ServiceCollection = &sSearchOrganizationInsightsFilters_ServiceCollection
-
-var _SearchOrganizationInsightsMaxResults = &s_SearchOrganizationInsightsMaxResults
-
-var ServerSideEncryptionType = &sServerSideEncryptionType
-var ServerSideEncryptionType_CUSTOMER_MANAGED_KEY = &sServerSideEncryptionType_CUSTOMER_MANAGED_KEY
-var ServerSideEncryptionType_AWS_OWNED_KMS_KEY = &sServerSideEncryptionType_AWS_OWNED_KMS_KEY
-
-var ServiceCollection = &sServiceCollection
-var ServiceCollection_ServiceNames = &sServiceCollection_ServiceNames
-
-var ServiceHealth = &sServiceHealth
-var ServiceHealth_ServiceName = &sServiceHealth_ServiceName
-var ServiceHealth_Insight = &sServiceHealth_Insight
-var ServiceHealth_AnalyzedResourceCount = &sServiceHealth_AnalyzedResourceCount
-
-var _ServiceHealths = &s_ServiceHealths
-var _ServiceHealths_member = &s_ServiceHealths_member
-
-var ServiceInsightHealth = &sServiceInsightHealth
-var ServiceInsightHealth_OpenProactiveInsights = &sServiceInsightHealth_OpenProactiveInsights
-var ServiceInsightHealth_OpenReactiveInsights = &sServiceInsightHealth_OpenReactiveInsights
-
-var ServiceIntegrationConfig = &sServiceIntegrationConfig
-var ServiceIntegrationConfig_OpsCenter = &sServiceIntegrationConfig_OpsCenter
-var ServiceIntegrationConfig_LogsAnomalyDetection = &sServiceIntegrationConfig_LogsAnomalyDetection
-var ServiceIntegrationConfig_KMSServerSideEncryption = &sServiceIntegrationConfig_KMSServerSideEncryption
-
-var ServiceName = &sServiceName
-var ServiceName_API_GATEWAY = &sServiceName_API_GATEWAY
-var ServiceName_APPLICATION_ELB = &sServiceName_APPLICATION_ELB
-var ServiceName_AUTO_SCALING_GROUP = &sServiceName_AUTO_SCALING_GROUP
-var ServiceName_CLOUD_FRONT = &sServiceName_CLOUD_FRONT
-var ServiceName_DYNAMO_DB = &sServiceName_DYNAMO_DB
-var ServiceName_EC2 = &sServiceName_EC2
-var ServiceName_ECS = &sServiceName_ECS
-var ServiceName_EKS = &sServiceName_EKS
-var ServiceName_ELASTIC_BEANSTALK = &sServiceName_ELASTIC_BEANSTALK
-var ServiceName_ELASTI_CACHE = &sServiceName_ELASTI_CACHE
-var ServiceName_ELB = &sServiceName_ELB
-var ServiceName_ES = &sServiceName_ES
-var ServiceName_KINESIS = &sServiceName_KINESIS
-var ServiceName_LAMBDA = &sServiceName_LAMBDA
-var ServiceName_NAT_GATEWAY = &sServiceName_NAT_GATEWAY
-var ServiceName_NETWORK_ELB = &sServiceName_NETWORK_ELB
-var ServiceName_RDS = &sServiceName_RDS
-var ServiceName_REDSHIFT = &sServiceName_REDSHIFT
-var ServiceName_ROUTE_53 = &sServiceName_ROUTE_53
-var ServiceName_S3 = &sServiceName_S3
-var ServiceName_SAGE_MAKER = &sServiceName_SAGE_MAKER
-var ServiceName_SNS = &sServiceName_SNS
-var ServiceName_SQS = &sServiceName_SQS
-var ServiceName_STEP_FUNCTIONS = &sServiceName_STEP_FUNCTIONS
-var ServiceName_SWF = &sServiceName_SWF
-
-var _ServiceNames = &s_ServiceNames
-var _ServiceNames_member = &s_ServiceNames_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var ServiceResourceCost = &sServiceResourceCost
-var ServiceResourceCost_Type = &sServiceResourceCost_Type
-var ServiceResourceCost_State = &sServiceResourceCost_State
-var ServiceResourceCost_Count = &sServiceResourceCost_Count
-var ServiceResourceCost_UnitCost = &sServiceResourceCost_UnitCost
-var ServiceResourceCost_Cost = &sServiceResourceCost_Cost
-
-var _ServiceResourceCosts = &s_ServiceResourceCosts
-var _ServiceResourceCosts_member = &s_ServiceResourceCosts_member
-
-var SnsChannelConfig = &sSnsChannelConfig
-var SnsChannelConfig_TopicArn = &sSnsChannelConfig_TopicArn
-
-var _SsmOpsItemId = &s_SsmOpsItemId
-
-var _StackName = &s_StackName
-
-var _StackNames = &s_StackNames
-var _StackNames_member = &s_StackNames_member
-
-var StartTimeRange = &sStartTimeRange
-var StartTimeRange_FromTime = &sStartTimeRange_FromTime
-var StartTimeRange_ToTime = &sStartTimeRange_ToTime
-
-var TagCollection = &sTagCollection
-var TagCollection_AppBoundaryKey = &sTagCollection_AppBoundaryKey
-var TagCollection_TagValues = &sTagCollection_TagValues
-
-var TagCollectionFilter = &sTagCollectionFilter
-var TagCollectionFilter_AppBoundaryKey = &sTagCollectionFilter_AppBoundaryKey
-var TagCollectionFilter_TagValues = &sTagCollectionFilter_TagValues
-
-var _TagCollectionFilters = &s_TagCollectionFilters
-var _TagCollectionFilters_member = &s_TagCollectionFilters_member
-
-var _TagCollections = &s_TagCollections
-var _TagCollections_member = &s_TagCollections_member
-
-var TagCostEstimationResourceCollectionFilter = &sTagCostEstimationResourceCollectionFilter
-var TagCostEstimationResourceCollectionFilter_AppBoundaryKey = &sTagCostEstimationResourceCollectionFilter_AppBoundaryKey
-var TagCostEstimationResourceCollectionFilter_TagValues = &sTagCostEstimationResourceCollectionFilter_TagValues
-
-var _TagCostEstimationResourceCollectionFilters = &s_TagCostEstimationResourceCollectionFilters
-var _TagCostEstimationResourceCollectionFilters_member = &s_TagCostEstimationResourceCollectionFilters_member
-
-var TagHealth = &sTagHealth
-var TagHealth_AppBoundaryKey = &sTagHealth_AppBoundaryKey
-var TagHealth_TagValue = &sTagHealth_TagValue
-var TagHealth_Insight = &sTagHealth_Insight
-var TagHealth_AnalyzedResourceCount = &sTagHealth_AnalyzedResourceCount
-
-var _TagHealths = &s_TagHealths
-var _TagHealths_member = &s_TagHealths_member
-
-var _TagValue = &s_TagValue
-
-var _TagValues = &s_TagValues
-var _TagValues_member = &s_TagValues_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_QuotaCode = &sThrottlingException_QuotaCode
-var ThrottlingException_ServiceCode = &sThrottlingException_ServiceCode
-var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var TimestampMetricValuePair = &sTimestampMetricValuePair
-var TimestampMetricValuePair_Timestamp = &sTimestampMetricValuePair_Timestamp
-var TimestampMetricValuePair_MetricValue = &sTimestampMetricValuePair_MetricValue
-
-var _TimestampMetricValuePairList = &s_TimestampMetricValuePairList
-var _TimestampMetricValuePairList_member = &s_TimestampMetricValuePairList_member
-
-var _TopicArn = &s_TopicArn
-
-var UpdateCloudFormationCollectionFilter = &sUpdateCloudFormationCollectionFilter
-var UpdateCloudFormationCollectionFilter_StackNames = &sUpdateCloudFormationCollectionFilter_StackNames
-
-var UpdateResourceCollectionAction = &sUpdateResourceCollectionAction
-var UpdateResourceCollectionAction_ADD = &sUpdateResourceCollectionAction_ADD
-var UpdateResourceCollectionAction_REMOVE = &sUpdateResourceCollectionAction_REMOVE
-
-var UpdateResourceCollectionFilter = &sUpdateResourceCollectionFilter
-var UpdateResourceCollectionFilter_CloudFormation = &sUpdateResourceCollectionFilter_CloudFormation
-var UpdateResourceCollectionFilter_Tags = &sUpdateResourceCollectionFilter_Tags
-
-var UpdateServiceIntegrationConfig = &sUpdateServiceIntegrationConfig
-var UpdateServiceIntegrationConfig_OpsCenter = &sUpdateServiceIntegrationConfig_OpsCenter
-var UpdateServiceIntegrationConfig_LogsAnomalyDetection = &sUpdateServiceIntegrationConfig_LogsAnomalyDetection
-var UpdateServiceIntegrationConfig_KMSServerSideEncryption = &sUpdateServiceIntegrationConfig_KMSServerSideEncryption
-
-var _UpdateStackNames = &s_UpdateStackNames
-var _UpdateStackNames_member = &s_UpdateStackNames_member
-
-var UpdateTagCollectionFilter = &sUpdateTagCollectionFilter
-var UpdateTagCollectionFilter_AppBoundaryKey = &sUpdateTagCollectionFilter_AppBoundaryKey
-var UpdateTagCollectionFilter_TagValues = &sUpdateTagCollectionFilter_TagValues
-
-var _UpdateTagCollectionFilters = &s_UpdateTagCollectionFilters
-var _UpdateTagCollectionFilters_member = &s_UpdateTagCollectionFilters_member
-
-var _UpdateTagValues = &s_UpdateTagValues
-var _UpdateTagValues_member = &s_UpdateTagValues_member
-
-var _UuidNextToken = &s_UuidNextToken
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_Fields = &sValidationException_Fields
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-
-var _ValidationExceptionFields = &s_ValidationExceptionFields
-var _ValidationExceptionFields_member = &s_ValidationExceptionFields_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-var ValidationExceptionReason_INVALID_PARAMETER_COMBINATION = &sValidationExceptionReason_INVALID_PARAMETER_COMBINATION
-var ValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE = &sValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE
-
-var AddNotificationChannelRequest = &sAddNotificationChannelRequest
-var AddNotificationChannelRequest_Config = &sAddNotificationChannelRequest_Config
-
-var AddNotificationChannelResponse = &sAddNotificationChannelResponse
-var AddNotificationChannelResponse_Id = &sAddNotificationChannelResponse_Id
-
-var DeleteInsightRequest = &sDeleteInsightRequest
-var DeleteInsightRequest_Id = &sDeleteInsightRequest_Id
-
-var DeleteInsightResponse = &sDeleteInsightResponse
-
-var DescribeAccountHealthRequest = &sDescribeAccountHealthRequest
-
-var DescribeAccountHealthResponse = &sDescribeAccountHealthResponse
-var DescribeAccountHealthResponse_OpenReactiveInsights = &sDescribeAccountHealthResponse_OpenReactiveInsights
-var DescribeAccountHealthResponse_OpenProactiveInsights = &sDescribeAccountHealthResponse_OpenProactiveInsights
-var DescribeAccountHealthResponse_MetricsAnalyzed = &sDescribeAccountHealthResponse_MetricsAnalyzed
-var DescribeAccountHealthResponse_ResourceHours = &sDescribeAccountHealthResponse_ResourceHours
-var DescribeAccountHealthResponse_AnalyzedResourceCount = &sDescribeAccountHealthResponse_AnalyzedResourceCount
-
-var DescribeAccountOverviewRequest = &sDescribeAccountOverviewRequest
-var DescribeAccountOverviewRequest_FromTime = &sDescribeAccountOverviewRequest_FromTime
-var DescribeAccountOverviewRequest_ToTime = &sDescribeAccountOverviewRequest_ToTime
-
-var DescribeAccountOverviewResponse = &sDescribeAccountOverviewResponse
-var DescribeAccountOverviewResponse_ReactiveInsights = &sDescribeAccountOverviewResponse_ReactiveInsights
-var DescribeAccountOverviewResponse_ProactiveInsights = &sDescribeAccountOverviewResponse_ProactiveInsights
-var DescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds = &sDescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds
-
-var DescribeAnomalyRequest = &sDescribeAnomalyRequest
-var DescribeAnomalyRequest_Id = &sDescribeAnomalyRequest_Id
-var DescribeAnomalyRequest_AccountId = &sDescribeAnomalyRequest_AccountId
-
-var DescribeAnomalyResponse = &sDescribeAnomalyResponse
-var DescribeAnomalyResponse_ProactiveAnomaly = &sDescribeAnomalyResponse_ProactiveAnomaly
-var DescribeAnomalyResponse_ReactiveAnomaly = &sDescribeAnomalyResponse_ReactiveAnomaly
-
-var DescribeEventSourcesConfigRequest = &sDescribeEventSourcesConfigRequest
-
-var DescribeEventSourcesConfigResponse = &sDescribeEventSourcesConfigResponse
-var DescribeEventSourcesConfigResponse_EventSources = &sDescribeEventSourcesConfigResponse_EventSources
-
-var DescribeFeedbackRequest = &sDescribeFeedbackRequest
-var DescribeFeedbackRequest_InsightId = &sDescribeFeedbackRequest_InsightId
-
-var DescribeFeedbackResponse = &sDescribeFeedbackResponse
-var DescribeFeedbackResponse_InsightFeedback = &sDescribeFeedbackResponse_InsightFeedback
-
-var DescribeInsightRequest = &sDescribeInsightRequest
-var DescribeInsightRequest_Id = &sDescribeInsightRequest_Id
-var DescribeInsightRequest_AccountId = &sDescribeInsightRequest_AccountId
-
-var DescribeInsightResponse = &sDescribeInsightResponse
-var DescribeInsightResponse_ProactiveInsight = &sDescribeInsightResponse_ProactiveInsight
-var DescribeInsightResponse_ReactiveInsight = &sDescribeInsightResponse_ReactiveInsight
-
-var DescribeOrganizationHealthRequest = &sDescribeOrganizationHealthRequest
-var DescribeOrganizationHealthRequest_AccountIds = &sDescribeOrganizationHealthRequest_AccountIds
-var DescribeOrganizationHealthRequest_OrganizationalUnitIds = &sDescribeOrganizationHealthRequest_OrganizationalUnitIds
-
-var DescribeOrganizationHealthResponse = &sDescribeOrganizationHealthResponse
-var DescribeOrganizationHealthResponse_OpenReactiveInsights = &sDescribeOrganizationHealthResponse_OpenReactiveInsights
-var DescribeOrganizationHealthResponse_OpenProactiveInsights = &sDescribeOrganizationHealthResponse_OpenProactiveInsights
-var DescribeOrganizationHealthResponse_MetricsAnalyzed = &sDescribeOrganizationHealthResponse_MetricsAnalyzed
-var DescribeOrganizationHealthResponse_ResourceHours = &sDescribeOrganizationHealthResponse_ResourceHours
-
-var DescribeOrganizationOverviewRequest = &sDescribeOrganizationOverviewRequest
-var DescribeOrganizationOverviewRequest_FromTime = &sDescribeOrganizationOverviewRequest_FromTime
-var DescribeOrganizationOverviewRequest_ToTime = &sDescribeOrganizationOverviewRequest_ToTime
-var DescribeOrganizationOverviewRequest_AccountIds = &sDescribeOrganizationOverviewRequest_AccountIds
-var DescribeOrganizationOverviewRequest_OrganizationalUnitIds = &sDescribeOrganizationOverviewRequest_OrganizationalUnitIds
-
-var DescribeOrganizationOverviewResponse = &sDescribeOrganizationOverviewResponse
-var DescribeOrganizationOverviewResponse_ReactiveInsights = &sDescribeOrganizationOverviewResponse_ReactiveInsights
-var DescribeOrganizationOverviewResponse_ProactiveInsights = &sDescribeOrganizationOverviewResponse_ProactiveInsights
-
-var DescribeOrganizationResourceCollectionHealthRequest = &sDescribeOrganizationResourceCollectionHealthRequest
-var DescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType = &sDescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType
-var DescribeOrganizationResourceCollectionHealthRequest_AccountIds = &sDescribeOrganizationResourceCollectionHealthRequest_AccountIds
-var DescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds = &sDescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds
-var DescribeOrganizationResourceCollectionHealthRequest_NextToken = &sDescribeOrganizationResourceCollectionHealthRequest_NextToken
-var DescribeOrganizationResourceCollectionHealthRequest_MaxResults = &sDescribeOrganizationResourceCollectionHealthRequest_MaxResults
-
-var DescribeOrganizationResourceCollectionHealthResponse = &sDescribeOrganizationResourceCollectionHealthResponse
-var DescribeOrganizationResourceCollectionHealthResponse_CloudFormation = &sDescribeOrganizationResourceCollectionHealthResponse_CloudFormation
-var DescribeOrganizationResourceCollectionHealthResponse_Service = &sDescribeOrganizationResourceCollectionHealthResponse_Service
-var DescribeOrganizationResourceCollectionHealthResponse_Account = &sDescribeOrganizationResourceCollectionHealthResponse_Account
-var DescribeOrganizationResourceCollectionHealthResponse_NextToken = &sDescribeOrganizationResourceCollectionHealthResponse_NextToken
-var DescribeOrganizationResourceCollectionHealthResponse_Tags = &sDescribeOrganizationResourceCollectionHealthResponse_Tags
-
-var DescribeResourceCollectionHealthRequest = &sDescribeResourceCollectionHealthRequest
-var DescribeResourceCollectionHealthRequest_ResourceCollectionType = &sDescribeResourceCollectionHealthRequest_ResourceCollectionType
-var DescribeResourceCollectionHealthRequest_NextToken = &sDescribeResourceCollectionHealthRequest_NextToken
-
-var DescribeResourceCollectionHealthResponse = &sDescribeResourceCollectionHealthResponse
-var DescribeResourceCollectionHealthResponse_CloudFormation = &sDescribeResourceCollectionHealthResponse_CloudFormation
-var DescribeResourceCollectionHealthResponse_Service = &sDescribeResourceCollectionHealthResponse_Service
-var DescribeResourceCollectionHealthResponse_NextToken = &sDescribeResourceCollectionHealthResponse_NextToken
-var DescribeResourceCollectionHealthResponse_Tags = &sDescribeResourceCollectionHealthResponse_Tags
-
-var DescribeServiceIntegrationRequest = &sDescribeServiceIntegrationRequest
-
-var DescribeServiceIntegrationResponse = &sDescribeServiceIntegrationResponse
-var DescribeServiceIntegrationResponse_ServiceIntegration = &sDescribeServiceIntegrationResponse_ServiceIntegration
-
-var GetCostEstimationRequest = &sGetCostEstimationRequest
-var GetCostEstimationRequest_NextToken = &sGetCostEstimationRequest_NextToken
-
-var GetCostEstimationResponse = &sGetCostEstimationResponse
-var GetCostEstimationResponse_ResourceCollection = &sGetCostEstimationResponse_ResourceCollection
-var GetCostEstimationResponse_Status = &sGetCostEstimationResponse_Status
-var GetCostEstimationResponse_Costs = &sGetCostEstimationResponse_Costs
-var GetCostEstimationResponse_TimeRange = &sGetCostEstimationResponse_TimeRange
-var GetCostEstimationResponse_TotalCost = &sGetCostEstimationResponse_TotalCost
-var GetCostEstimationResponse_NextToken = &sGetCostEstimationResponse_NextToken
-
-var GetResourceCollectionRequest = &sGetResourceCollectionRequest
-var GetResourceCollectionRequest_ResourceCollectionType = &sGetResourceCollectionRequest_ResourceCollectionType
-var GetResourceCollectionRequest_NextToken = &sGetResourceCollectionRequest_NextToken
-
-var GetResourceCollectionResponse = &sGetResourceCollectionResponse
-var GetResourceCollectionResponse_ResourceCollection = &sGetResourceCollectionResponse_ResourceCollection
-var GetResourceCollectionResponse_NextToken = &sGetResourceCollectionResponse_NextToken
-
-var ListAnomaliesForInsightRequest = &sListAnomaliesForInsightRequest
-var ListAnomaliesForInsightRequest_InsightId = &sListAnomaliesForInsightRequest_InsightId
-var ListAnomaliesForInsightRequest_StartTimeRange = &sListAnomaliesForInsightRequest_StartTimeRange
-var ListAnomaliesForInsightRequest_MaxResults = &sListAnomaliesForInsightRequest_MaxResults
-var ListAnomaliesForInsightRequest_NextToken = &sListAnomaliesForInsightRequest_NextToken
-var ListAnomaliesForInsightRequest_AccountId = &sListAnomaliesForInsightRequest_AccountId
-var ListAnomaliesForInsightRequest_Filters = &sListAnomaliesForInsightRequest_Filters
-
-var ListAnomaliesForInsightResponse = &sListAnomaliesForInsightResponse
-var ListAnomaliesForInsightResponse_ProactiveAnomalies = &sListAnomaliesForInsightResponse_ProactiveAnomalies
-var ListAnomaliesForInsightResponse_ReactiveAnomalies = &sListAnomaliesForInsightResponse_ReactiveAnomalies
-var ListAnomaliesForInsightResponse_NextToken = &sListAnomaliesForInsightResponse_NextToken
-
-var ListAnomalousLogGroupsRequest = &sListAnomalousLogGroupsRequest
-var ListAnomalousLogGroupsRequest_InsightId = &sListAnomalousLogGroupsRequest_InsightId
-var ListAnomalousLogGroupsRequest_MaxResults = &sListAnomalousLogGroupsRequest_MaxResults
-var ListAnomalousLogGroupsRequest_NextToken = &sListAnomalousLogGroupsRequest_NextToken
-
-var ListAnomalousLogGroupsResponse = &sListAnomalousLogGroupsResponse
-var ListAnomalousLogGroupsResponse_InsightId = &sListAnomalousLogGroupsResponse_InsightId
-var ListAnomalousLogGroupsResponse_AnomalousLogGroups = &sListAnomalousLogGroupsResponse_AnomalousLogGroups
-var ListAnomalousLogGroupsResponse_NextToken = &sListAnomalousLogGroupsResponse_NextToken
-
-var ListEventsRequest = &sListEventsRequest
-var ListEventsRequest_Filters = &sListEventsRequest_Filters
-var ListEventsRequest_MaxResults = &sListEventsRequest_MaxResults
-var ListEventsRequest_NextToken = &sListEventsRequest_NextToken
-var ListEventsRequest_AccountId = &sListEventsRequest_AccountId
-
-var ListEventsResponse = &sListEventsResponse
-var ListEventsResponse_Events = &sListEventsResponse_Events
-var ListEventsResponse_NextToken = &sListEventsResponse_NextToken
-
-var ListInsightsRequest = &sListInsightsRequest
-var ListInsightsRequest_StatusFilter = &sListInsightsRequest_StatusFilter
-var ListInsightsRequest_MaxResults = &sListInsightsRequest_MaxResults
-var ListInsightsRequest_NextToken = &sListInsightsRequest_NextToken
-
-var ListInsightsResponse = &sListInsightsResponse
-var ListInsightsResponse_ProactiveInsights = &sListInsightsResponse_ProactiveInsights
-var ListInsightsResponse_ReactiveInsights = &sListInsightsResponse_ReactiveInsights
-var ListInsightsResponse_NextToken = &sListInsightsResponse_NextToken
-
-var ListMonitoredResourcesRequest = &sListMonitoredResourcesRequest
-var ListMonitoredResourcesRequest_Filters = &sListMonitoredResourcesRequest_Filters
-var ListMonitoredResourcesRequest_MaxResults = &sListMonitoredResourcesRequest_MaxResults
-var ListMonitoredResourcesRequest_NextToken = &sListMonitoredResourcesRequest_NextToken
-
-var ListMonitoredResourcesResponse = &sListMonitoredResourcesResponse
-var ListMonitoredResourcesResponse_MonitoredResourceIdentifiers = &sListMonitoredResourcesResponse_MonitoredResourceIdentifiers
-var ListMonitoredResourcesResponse_NextToken = &sListMonitoredResourcesResponse_NextToken
-
-var ListNotificationChannelsRequest = &sListNotificationChannelsRequest
-var ListNotificationChannelsRequest_NextToken = &sListNotificationChannelsRequest_NextToken
-
-var ListNotificationChannelsResponse = &sListNotificationChannelsResponse
-var ListNotificationChannelsResponse_Channels = &sListNotificationChannelsResponse_Channels
-var ListNotificationChannelsResponse_NextToken = &sListNotificationChannelsResponse_NextToken
-
-var ListOrganizationInsightsRequest = &sListOrganizationInsightsRequest
-var ListOrganizationInsightsRequest_StatusFilter = &sListOrganizationInsightsRequest_StatusFilter
-var ListOrganizationInsightsRequest_MaxResults = &sListOrganizationInsightsRequest_MaxResults
-var ListOrganizationInsightsRequest_AccountIds = &sListOrganizationInsightsRequest_AccountIds
-var ListOrganizationInsightsRequest_OrganizationalUnitIds = &sListOrganizationInsightsRequest_OrganizationalUnitIds
-var ListOrganizationInsightsRequest_NextToken = &sListOrganizationInsightsRequest_NextToken
-
-var ListOrganizationInsightsResponse = &sListOrganizationInsightsResponse
-var ListOrganizationInsightsResponse_ProactiveInsights = &sListOrganizationInsightsResponse_ProactiveInsights
-var ListOrganizationInsightsResponse_ReactiveInsights = &sListOrganizationInsightsResponse_ReactiveInsights
-var ListOrganizationInsightsResponse_NextToken = &sListOrganizationInsightsResponse_NextToken
-
-var ListRecommendationsRequest = &sListRecommendationsRequest
-var ListRecommendationsRequest_InsightId = &sListRecommendationsRequest_InsightId
-var ListRecommendationsRequest_NextToken = &sListRecommendationsRequest_NextToken
-var ListRecommendationsRequest_Locale = &sListRecommendationsRequest_Locale
-var ListRecommendationsRequest_AccountId = &sListRecommendationsRequest_AccountId
-
-var ListRecommendationsResponse = &sListRecommendationsResponse
-var ListRecommendationsResponse_Recommendations = &sListRecommendationsResponse_Recommendations
-var ListRecommendationsResponse_NextToken = &sListRecommendationsResponse_NextToken
-
-var PutFeedbackRequest = &sPutFeedbackRequest
-var PutFeedbackRequest_InsightFeedback = &sPutFeedbackRequest_InsightFeedback
-
-var PutFeedbackResponse = &sPutFeedbackResponse
-
-var RemoveNotificationChannelRequest = &sRemoveNotificationChannelRequest
-var RemoveNotificationChannelRequest_Id = &sRemoveNotificationChannelRequest_Id
-
-var RemoveNotificationChannelResponse = &sRemoveNotificationChannelResponse
-
-var SearchInsightsRequest = &sSearchInsightsRequest
-var SearchInsightsRequest_StartTimeRange = &sSearchInsightsRequest_StartTimeRange
-var SearchInsightsRequest_Filters = &sSearchInsightsRequest_Filters
-var SearchInsightsRequest_MaxResults = &sSearchInsightsRequest_MaxResults
-var SearchInsightsRequest_NextToken = &sSearchInsightsRequest_NextToken
-var SearchInsightsRequest_Type = &sSearchInsightsRequest_Type
-
-var SearchInsightsResponse = &sSearchInsightsResponse
-var SearchInsightsResponse_ProactiveInsights = &sSearchInsightsResponse_ProactiveInsights
-var SearchInsightsResponse_ReactiveInsights = &sSearchInsightsResponse_ReactiveInsights
-var SearchInsightsResponse_NextToken = &sSearchInsightsResponse_NextToken
-
-var SearchOrganizationInsightsRequest = &sSearchOrganizationInsightsRequest
-var SearchOrganizationInsightsRequest_AccountIds = &sSearchOrganizationInsightsRequest_AccountIds
-var SearchOrganizationInsightsRequest_StartTimeRange = &sSearchOrganizationInsightsRequest_StartTimeRange
-var SearchOrganizationInsightsRequest_Filters = &sSearchOrganizationInsightsRequest_Filters
-var SearchOrganizationInsightsRequest_MaxResults = &sSearchOrganizationInsightsRequest_MaxResults
-var SearchOrganizationInsightsRequest_NextToken = &sSearchOrganizationInsightsRequest_NextToken
-var SearchOrganizationInsightsRequest_Type = &sSearchOrganizationInsightsRequest_Type
-
-var SearchOrganizationInsightsResponse = &sSearchOrganizationInsightsResponse
-var SearchOrganizationInsightsResponse_ProactiveInsights = &sSearchOrganizationInsightsResponse_ProactiveInsights
-var SearchOrganizationInsightsResponse_ReactiveInsights = &sSearchOrganizationInsightsResponse_ReactiveInsights
-var SearchOrganizationInsightsResponse_NextToken = &sSearchOrganizationInsightsResponse_NextToken
-
-var StartCostEstimationRequest = &sStartCostEstimationRequest
-var StartCostEstimationRequest_ResourceCollection = &sStartCostEstimationRequest_ResourceCollection
-var StartCostEstimationRequest_ClientToken = &sStartCostEstimationRequest_ClientToken
-
-var StartCostEstimationResponse = &sStartCostEstimationResponse
-
-var UpdateEventSourcesConfigRequest = &sUpdateEventSourcesConfigRequest
-var UpdateEventSourcesConfigRequest_EventSources = &sUpdateEventSourcesConfigRequest_EventSources
-
-var UpdateEventSourcesConfigResponse = &sUpdateEventSourcesConfigResponse
-
-var UpdateResourceCollectionRequest = &sUpdateResourceCollectionRequest
-var UpdateResourceCollectionRequest_Action = &sUpdateResourceCollectionRequest_Action
-var UpdateResourceCollectionRequest_ResourceCollection = &sUpdateResourceCollectionRequest_ResourceCollection
-
-var UpdateResourceCollectionResponse = &sUpdateResourceCollectionResponse
-
-var UpdateServiceIntegrationRequest = &sUpdateServiceIntegrationRequest
-var UpdateServiceIntegrationRequest_ServiceIntegration = &sUpdateServiceIntegrationRequest_ServiceIntegration
-
-var UpdateServiceIntegrationResponse = &sUpdateServiceIntegrationResponse
-
-var CapstoneControlPlaneService = &smithy.ServiceSchema{Schema: &s_CapstoneControlPlaneService, Version: "2020-12-01"}
+var spw6g = s(&ipw6g, nil, &t1, kO, &epw6g)
+var sJh6i = s(&iJh6i, nil, &t2, kO, &eJh6i)
+var sPxPe = s(&iPxPe, nil, &t3, kO, &ePxPe)
+var sIumn = s(&iIumn, nil, &t4, kO, &eIumn)
+var seEuq = s(&ieEuq, nil, &t5, kO, &eeEuq)
+var swDSw = s(&iwDSw, nil, &t6, kO, &ewDSw)
+var s0rFQ = s(&i0rFQ, nil, &t7, kO, &e0rFQ)
+var srBkt = s(&irBkt, nil, &t8, kO, &erBkt)
+var shEDx = s(&ihEDx, nil, &t9, kO, &ehEDx)
+var sOwp3 = s(&iOwp3, nil, &t10, kO, &eOwp3)
+var sEBeU = s(&iEBeU, nil, &t11, kO, &eEBeU)
+var sYZ4z = s(&iYZ4z, nil, &t12, kO, &eYZ4z)
+var scXlR = s(&icXlR, nil, &t13, kO, &ecXlR)
+var sruMd = s(&iruMd, nil, &t14, kO, &eruMd)
+var sV7I1 = s(&iV7I1, nil, &t15, kO, &eV7I1)
+var svJ6U = s(&ivJ6U, nil, &t16, kO, &evJ6U)
+var sxe63 = s(&ixe63, nil, &t17, kO, &exe63)
+var sF2TR = s(&iF2TR, nil, &t18, kO, &eF2TR)
+var sqKL1 = s(&iqKL1, nil, &t19, kO, &eqKL1)
+var sYXmN = s(&iYXmN, nil, &t20, kO, &eYXmN)
+var sJjnL = s(&iJjnL, nil, &t21, kO, &eJjnL)
+var sv95s = s(&iv95s, nil, &t22, kO, &ev95s)
+var sMRc5 = s(&iMRc5, nil, &t23, kO, &eMRc5)
+var sIVgl = s(&iIVgl, nil, &t24, kO, &eIVgl)
+var sSc1g = s(&iSc1g, nil, &t25, kO, &eSc1g)
+var sfgub = s(&ifgub, nil, &t26, kO, &efgub)
+var s23p8 = s(&i23p8, nil, &t27, kO, &e23p8)
+var sGHE9 = s(&iGHE9, nil, &t28, kO, &eGHE9)
+var sZqzT = s(&iZqzT, nil, &t29, kO, &eZqzT)
+var sHGnF = s(&iHGnF, nil, &t30, kO, &eHGnF)
+var sRGD2 = s(&iRGD2, nil, &t31, kO, &eRGD2)
+var sXnjS = s(&iXnjS, nil, nil, kV, &eXnjS)
+var srhKV = s(&irhKV, &mrhKV, &t32, kT, &erhKV)
+var sxSnA = f("Message", &iQh9f, nil, nil, ks, &exSnA)
+var sxqG2 = s(&ixqG2, &mxqG2, nil, kT, &exqG2)
+var sOoBC = f("AccountId", &i4vtH, nil, nil, ks, &eOoBC)
+var sEZSu = f("Insight", &iYOBw, &mYOBw, nil, kT, &eEZSu)
+var sFj5P = s(&iFj5P, &mFj5P, nil, kL, &eFj5P)
+var setEA = f("member", &ixqG2, &mxqG2, nil, kT, &eetEA)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &i4vtH, nil, nil, ks, &e9Uku)
+var sYOBw = s(&iYOBw, &mYOBw, nil, kT, &eYOBw)
+var s5YrT = f("OpenProactiveInsights", &iIdhD, nil, nil, ki, &e5YrT)
+var sQAwk = f("OpenReactiveInsights", &icImE, nil, nil, ki, &eQAwk)
+var sDdCR = s(&iDdCR, &mDdCR, nil, kT, &eDdCR)
+var sSfEq = f("Status", &i0FQG, &m0FQG, nil, ke, &eSfEq)
+var sYfc4 = s(&iYfc4, nil, nil, kl, &eYfc4)
+var sCHEZ = s(&iCHEZ, &mCHEZ, nil, kT, &eCHEZ)
+var spKaU = f("LogGroupName", &iVpG3, nil, nil, ks, &epKaU)
+var sTMmD = f("ImpactStartTime", &inIVj, nil, nil, kt, &eTMmD)
+var stvDI = f("ImpactEndTime", &inIVj, nil, nil, kt, &etvDI)
+var s7sWJ = f("NumberOfLogLinesScanned", &ivlB0, nil, nil, ki, &e7sWJ)
+var siFYm = f("LogAnomalyShowcases", &iT7fj, &mT7fj, nil, kL, &eiFYm)
+var sSRNx = s(&iSRNx, &mSRNx, nil, kL, &eSRNx)
+var szoxd = f("member", &iCHEZ, &mCHEZ, nil, kT, &ezoxd)
+var sey3p = s(&iey3p, nil, nil, ks, &eey3p)
+var sGqkD = s(&iGqkD, nil, nil, ks, &eGqkD)
+var sfOOE = s(&ifOOE, nil, nil, kx, &efOOE)
+var sUuoq = s(&iUuoq, nil, nil, ks, &eUuoq)
+var s876S = s(&i876S, &m876S, nil, kT, &e876S)
+var sX095 = f("OpenTime", &inIVj, nil, nil, kt, &eX095)
+var svqLL = f("CloseTime", &inIVj, nil, nil, kt, &evqLL)
+var spFGF = s(&ipFGF, &mpFGF, nil, kT, &epFGF)
+var sfGTQ = f("Name", &iSKtp, nil, nil, ks, &efGTQ)
+var sCeMY = f("Type", &igfo9, nil, nil, ks, &eCeMY)
+var sv2fU = s(&iv2fU, &mv2fU, nil, kL, &ev2fU)
+var sqgeC = f("member", &ipFGF, &mpFGF, nil, kT, &eqgeC)
+var slSTr = s(&ilSTr, &mlSTr, nil, ke, &elSTr)
+var swyvX = f("LOW", &pUnit, nil, nil, kT, &ewyvX)
+var se55d = f("MEDIUM", &pUnit, nil, nil, kT, &ee55d)
+var swNOJ = f("HIGH", &pUnit, nil, nil, kT, &ewNOJ)
+var sW5SQ = s(&iW5SQ, nil, nil, ks, &eW5SQ)
+var sl49F = s(&il49F, &ml49F, nil, kT, &el49F)
+var s5wBE = f("CloudWatchMetrics", &ikYeC, &mkYeC, nil, kL, &e5wBE)
+var sQQPN = f("PerformanceInsightsMetrics", &irHbN, &mrHbN, nil, kL, &eQQPN)
+var sKjdG = s(&iKjdG, &mKjdG, nil, kT, &eKjdG)
+var sBws2 = f("Source", &iW5SQ, nil, nil, ks, &eBws2)
+var sU1bm = f("SourceResourceName", &iSKtp, nil, nil, ks, &eU1bm)
+var sxJAV = f("SourceResourceType", &igfo9, nil, nil, ks, &exJAV)
+var snIC8 = s(&inIC8, &mnIC8, nil, ke, &enIC8)
+var s4KCR = f("ONGOING", &pUnit, nil, nil, kT, &e4KCR)
+var sDg0n = f("CLOSED", &pUnit, nil, nil, kT, &eDg0n)
+var sc4o1 = s(&ic4o1, &mc4o1, nil, kT, &ec4o1)
+var s7G8z = f("StartTime", &inIVj, nil, nil, kt, &e7G8z)
+var swmAX = f("EndTime", &inIVj, nil, nil, kt, &ewmAX)
+var sIBjH = s(&iIBjH, &mIBjH, nil, ke, &eIBjH)
+var sBYdB = f("CAUSAL", &pUnit, nil, nil, kT, &eBYdB)
+var suWMi = f("CONTEXTUAL", &pUnit, nil, nil, kT, &euWMi)
+var s0L2T = s(&i0L2T, nil, nil, ks, &e0L2T)
+var s2mze = s(&i2mze, &m2mze, nil, kL, &e2mze)
+var sMi03 = f("member", &iL3Ec, nil, nil, ks, &eMi03)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sR0QY = s(&iR0QY, &mR0QY, nil, kL, &eR0QY)
+var sBnMm = f("member", &iCnIN, &mCnIN, nil, kT, &eBnMm)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sbOpt = s(&ibOpt, &mbOpt, nil, kT, &ebOpt)
+var szptU = f("StackNames", &irweO, &mrweO, nil, kL, &ezptU)
+var supao = s(&iupao, &mupao, nil, kT, &eupao)
+var seQo4 = f("StackNames", &irweO, &mrweO, nil, kL, &eeQo4)
+var sAGjY = s(&iAGjY, &mAGjY, nil, kT, &eAGjY)
+var siKRo = f("StackNames", &iMl6R, &mMl6R, nil, kL, &eiKRo)
+var slTrd = s(&ilTrd, &mlTrd, nil, kT, &elTrd)
+var sDn33 = f("StackName", &irQMd, nil, nil, ks, &eDn33)
+var sfUPf = f("Insight", &i9p3s, &m9p3s, nil, kT, &efUPf)
+var s4u5B = f("AnalyzedResourceCount", &iYfc4, nil, nil, kl, &e4u5B)
+var stT7g = s(&itT7g, &mtT7g, nil, kL, &etT7g)
+var sCIzb = f("member", &ilTrd, &mlTrd, nil, kT, &eCIzb)
+var seCF9 = s(&ieCF9, &meCF9, nil, ke, &eeCF9)
+var sBsD8 = f("COMPLETE", &pUnit, nil, nil, kT, &eBsD8)
+var sk2ii = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ek2ii)
+var sl8Ck = f("PARTIAL_DATA", &pUnit, nil, nil, kT, &el8Ck)
+var sTMcd = s(&iTMcd, &mTMcd, nil, kT, &eTMcd)
+var sXDSN = f("TimestampMetricValuePairList", &iST9C, &mST9C, nil, kL, &eXDSN)
+var sXRgx = f("StatusCode", &ieCF9, &meCF9, nil, ke, &eXRgx)
+var sU9eb = s(&iU9eb, &mU9eb, nil, kT, &eU9eb)
+var smvCq = f("MetricName", &iixqY, nil, nil, ks, &emvCq)
+var sjkO1 = f("Namespace", &iQQTt, nil, nil, ks, &ejkO1)
+var siEGL = f("Dimensions", &iWqRz, &mWqRz, nil, kL, &eiEGL)
+var seF2O = f("Stat", &inmC5, &mnmC5, nil, ke, &eeF2O)
+var sJRN9 = f("Unit", &iQrng, nil, nil, ks, &eJRN9)
+var seLCI = f("Period", &iBuCb, nil, nil, ki, &eeLCI)
+var sus82 = f("MetricDataSummary", &iTMcd, &mTMcd, nil, kT, &eus82)
+var skYeC = s(&ikYeC, &mkYeC, nil, kL, &ekYeC)
+var skeNk = f("member", &iU9eb, &mU9eb, nil, kT, &ekeNk)
+var sfKQM = s(&ifKQM, &mfKQM, nil, kT, &efKQM)
+var suQ1u = f("Name", &i64jY, nil, nil, ks, &euQ1u)
+var sjIS5 = f("Value", &ipjBU, nil, nil, ks, &ejIS5)
+var s64jY = s(&i64jY, nil, nil, ks, &e64jY)
+var sWqRz = s(&iWqRz, &mWqRz, nil, kL, &eWqRz)
+var skzG2 = f("member", &ifKQM, &mfKQM, nil, kT, &ekzG2)
+var spjBU = s(&ipjBU, nil, nil, ks, &epjBU)
+var sixqY = s(&iixqY, nil, nil, ks, &eixqY)
+var sQQTt = s(&iQQTt, nil, nil, ks, &eQQTt)
+var sBuCb = s(&iBuCb, nil, nil, ki, &eBuCb)
+var snmC5 = s(&inmC5, &mnmC5, nil, ke, &enmC5)
+var sbsrt = f("SUM", &pUnit, nil, nil, kT, &ebsrt)
+var sVKxd = f("AVERAGE", &pUnit, nil, nil, kT, &eVKxd)
+var sFI4F = f("SAMPLE_COUNT", &pUnit, nil, nil, kT, &eFI4F)
+var s83KH = f("MINIMUM", &pUnit, nil, nil, kT, &e83KH)
+var soRnb = f("MAXIMUM", &pUnit, nil, nil, kT, &eoRnb)
+var sM1S4 = f("P99", &pUnit, nil, nil, kT, &eM1S4)
+var szArN = f("P90", &pUnit, nil, nil, kT, &ezArN)
+var s4Dv6 = f("P50", &pUnit, nil, nil, kT, &e4Dv6)
+var sQrng = s(&iQrng, nil, nil, ks, &eQrng)
+var srXRE = s(&irXRE, &mrXRE, &t33, kT, &erXRE)
+var sNc7w = f("Message", &iQh9f, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &idZFA, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &iOzJw, nil, nil, ks, &eYDjQ)
+var sBbwy = s(&iBbwy, nil, nil, kx, &eBbwy)
+var s6fn2 = s(&i6fn2, &m6fn2, nil, kT, &e6fn2)
+var spLl9 = f("CloudFormation", &iAGjY, &mAGjY, nil, kT, &epLl9)
+var s3KMd = f("Tags", &iaLxn, &maLxn, nil, kL, &e3KMd)
+var sIeDv = s(&iIeDv, nil, nil, ki, &eIeDv)
+var sY43B = s(&iY43B, &mY43B, nil, ke, &eY43B)
+var sNBEY = f("ACTIVE", &pUnit, nil, nil, kT, &eNBEY)
+var s5s4S = f("INACTIVE", &pUnit, nil, nil, kT, &e5s4S)
+var sMl6R = s(&iMl6R, &mMl6R, nil, kL, &eMl6R)
+var s81uE = f("member", &irQMd, nil, nil, ks, &e81uE)
+var skuX7 = s(&ikuX7, &mkuX7, nil, ke, &ekuX7)
+var s9kFv = f("ONGOING", &pUnit, nil, nil, kT, &e9kFv)
+var sV0zL = f("COMPLETED", &pUnit, nil, nil, kT, &eV0zL)
+var sjZ9y = s(&ijZ9y, &mjZ9y, nil, kL, &ejZ9y)
+var sJvgQ = f("member", &iH8rv, nil, nil, ks, &eJvgQ)
+var smqVe = s(&imqVe, &mmqVe, nil, kT, &emqVe)
+var sKgAo = f("StartTime", &inIVj, nil, nil, kt, &eKgAo)
+var sOEKE = f("EndTime", &inIVj, nil, nil, kt, &eOEKE)
+var sNCjX = s(&iNCjX, &mNCjX, nil, kT, &eNCjX)
+var si7ww = f("FromTime", &inIVj, nil, nil, kt, &ei7ww)
+var sDmnt = f("ToTime", &inIVj, nil, nil, kt, &eDmnt)
+var sQh9f = s(&iQh9f, nil, nil, ks, &eQh9f)
+var shzbE = s(&ihzbE, nil, nil, ks, &ehzbE)
+var sI3wb = s(&iI3wb, nil, nil, ks, &eI3wb)
+var sNij3 = s(&iNij3, nil, nil, ks, &eNij3)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var sRfyC = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eRfyC)
+var sKlGb = f("Id", &iHUnT, nil, nil, ks, &eKlGb)
+var sSTla = f("Time", &inIVj, nil, nil, kt, &eSTla)
+var s5skQ = f("EventSource", &iRTRU, nil, nil, ks, &e5skQ)
+var sut1L = f("Name", &i4AmB, nil, nil, ks, &eut1L)
+var sLmi2 = f("DataSource", &iluDD, &mluDD, nil, ke, &eLmi2)
+var sEeQj = f("EventClass", &iB59d, &mB59d, nil, ke, &eEeQj)
+var snMmE = f("Resources", &iom9C, &mom9C, nil, kL, &enMmE)
+var sB59d = s(&iB59d, &mB59d, nil, ke, &eB59d)
+var sXkes = f("INFRASTRUCTURE", &pUnit, nil, nil, kT, &eXkes)
+var sZFiD = f("DEPLOYMENT", &pUnit, nil, nil, kT, &eZFiD)
+var sGftt = f("SECURITY_CHANGE", &pUnit, nil, nil, kT, &eGftt)
+var sbZTD = f("CONFIG_CHANGE", &pUnit, nil, nil, kT, &ebZTD)
+var s1owg = f("SCHEMA_CHANGE", &pUnit, nil, nil, kT, &e1owg)
+var sluDD = s(&iluDD, &mluDD, nil, ke, &eluDD)
+var sVfFt = f("AWS_CLOUD_TRAIL", &pUnit, nil, nil, kT, &eVfFt)
+var ssGDl = f("AWS_CODE_DEPLOY", &pUnit, nil, nil, kT, &esGDl)
+var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var s12Er = s(&i12Er, &m12Er, nil, kT, &e12Er)
+var sebf8 = f("Type", &iOBa9, nil, nil, ks, &eebf8)
+var s0F4v = f("Name", &itVrM, nil, nil, ks, &e0F4v)
+var sxCTc = f("Arn", &imkU2, nil, nil, ks, &exCTc)
+var smkU2 = s(&imkU2, nil, nil, ks, &emkU2)
+var stVrM = s(&itVrM, nil, nil, ks, &etVrM)
+var som9C = s(&iom9C, &mom9C, nil, kL, &eom9C)
+var sqbIa = f("member", &i12Er, &m12Er, nil, kT, &eqbIa)
+var sOBa9 = s(&iOBa9, nil, nil, ks, &eOBa9)
+var szw7a = s(&izw7a, &mzw7a, nil, kL, &ezw7a)
+var sw92U = f("member", &io44t, &mo44t, nil, kT, &ew92U)
+var sRTRU = s(&iRTRU, nil, nil, ks, &eRTRU)
+var s0FQG = s(&i0FQG, &m0FQG, nil, ke, &e0FQG)
+var sSjxG = f("ENABLED", &pUnit, nil, nil, kT, &eSjxG)
+var srSjD = f("DISABLED", &pUnit, nil, nil, kT, &erSjD)
+var sBo8i = s(&iBo8i, &mBo8i, nil, kT, &eBo8i)
+var sROhu = f("AmazonCodeGuruProfiler", &iDdCR, &mDdCR, nil, kT, &eROhu)
+var sHIrK = s(&iHIrK, &mHIrK, nil, kT, &eHIrK)
+var smE3W = f("FromTime", &inIVj, nil, nil, kt, &emE3W)
+var sMAZ3 = f("ToTime", &inIVj, nil, nil, kt, &eMAZ3)
+var sVTso = s(&iVTso, nil, nil, ks, &eVTso)
+var sFJGZ = s(&iFJGZ, nil, nil, ks, &eFJGZ)
+var sOc0L = s(&iOc0L, &mOc0L, nil, kT, &eOc0L)
+var sPcC6 = f("Id", &iokXf, nil, nil, ks, &ePcC6)
+var s5huO = f("Feedback", &iW4T8, &mW4T8, nil, ke, &e5huO)
+var sW4T8 = s(&iW4T8, &mW4T8, nil, ke, &eW4T8)
+var sA2bA = f("VALID_COLLECTION", &pUnit, nil, nil, kT, &eA2bA)
+var sGcSg = f("RECOMMENDATION_USEFUL", &pUnit, nil, nil, kT, &eGcSg)
+var saLfi = f("ALERT_TOO_SENSITIVE", &pUnit, nil, nil, kT, &eaLfi)
+var shTA9 = f("DATA_NOISY_ANOMALY", &pUnit, nil, nil, kT, &ehTA9)
+var smylu = f("DATA_INCORRECT", &pUnit, nil, nil, kT, &emylu)
+var s9p3s = s(&i9p3s, &m9p3s, nil, kT, &e9p3s)
+var sJYLS = f("OpenProactiveInsights", &iIdhD, nil, nil, ki, &eJYLS)
+var snzGh = f("OpenReactiveInsights", &icImE, nil, nil, ki, &enzGh)
+var sCrQc = f("MeanTimeToRecoverInMilliseconds", &iyNcJ, nil, nil, kl, &eCrQc)
+var sokXf = s(&iokXf, nil, nil, ks, &eokXf)
+var sKiqU = s(&iKiqU, nil, nil, ks, &eKiqU)
+var s2ebi = s(&i2ebi, &m2ebi, nil, kL, &e2ebi)
+var sT71T = f("member", &iZRyn, &mZRyn, nil, ke, &eT71T)
+var sZRyn = s(&iZRyn, &mZRyn, nil, ke, &eZRyn)
+var srjYq = f("LOW", &pUnit, nil, nil, kT, &erjYq)
+var syCr6 = f("MEDIUM", &pUnit, nil, nil, kT, &eyCr6)
+var sORmT = f("HIGH", &pUnit, nil, nil, kT, &eORmT)
+var s7vIh = s(&i7vIh, &m7vIh, nil, ke, &e7vIh)
+var sj7to = f("ONGOING", &pUnit, nil, nil, kT, &ej7to)
+var sT1dj = f("CLOSED", &pUnit, nil, nil, kT, &eT1dj)
+var ssyJu = s(&isyJu, &msyJu, nil, kL, &esyJu)
+var sZcxu = f("member", &i7vIh, &m7vIh, nil, ke, &eZcxu)
+var sVARh = s(&iVARh, &mVARh, nil, kT, &eVARh)
+var sOaev = f("StartTime", &inIVj, nil, nil, kt, &eOaev)
+var sx34Z = f("EndTime", &inIVj, nil, nil, kt, &ex34Z)
+var sryLN = s(&iryLN, &mryLN, nil, ke, &eryLN)
+var szgUP = f("REACTIVE", &pUnit, nil, nil, kT, &ezgUP)
+var sp68K = f("PROACTIVE", &pUnit, nil, nil, kT, &ep68K)
+var sw1MU = s(&iw1MU, &mw1MU, &t34, kT, &ew1MU)
+var svx6u = f("Message", &iQh9f, nil, nil, ks, &evx6u)
+var s0cRp = f("RetryAfterSeconds", &iidPf, nil, &t35, ki, &e0cRp)
+var sB9xG = s(&iB9xG, nil, nil, ks, &eB9xG)
+var sLWlL = s(&iLWlL, &mLWlL, nil, kT, &eLWlL)
+var sLMqU = f("KMSKeyId", &iB9xG, nil, nil, ks, &eLMqU)
+var sqYK8 = f("OptInStatus", &infFK, &mnfFK, nil, ke, &eqYK8)
+var s3lLl = f("Type", &iJy2k, &mJy2k, nil, ke, &e3lLl)
+var smppi = s(&imppi, &mmppi, nil, kT, &emppi)
+var sAxdm = f("KMSKeyId", &iB9xG, nil, nil, ks, &eAxdm)
+var suhuG = f("OptInStatus", &infFK, &mnfFK, nil, ke, &euhuG)
+var srj1j = f("Type", &iJy2k, &mJy2k, nil, ke, &erj1j)
+var sTRfC = s(&iTRfC, &mTRfC, nil, kT, &eTRfC)
+var sQ9CZ = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &eQ9CZ)
+var scLEC = s(&icLEC, nil, nil, ki, &ecLEC)
+var sxl6U = s(&ixl6U, nil, nil, ki, &exl6U)
+var sCfHV = s(&iCfHV, &mCfHV, nil, kT, &eCfHV)
+var swdY7 = f("InsightId", &iokXf, nil, nil, ks, &ewdY7)
+var siJ83 = f("EventTimeRange", &iHIrK, &mHIrK, nil, kT, &eiJ83)
+var sl4Vl = f("EventClass", &iB59d, &mB59d, nil, ke, &el4Vl)
+var sjXD5 = f("EventSource", &iRTRU, nil, nil, ks, &ejXD5)
+var sKG3n = f("DataSource", &iluDD, &mluDD, nil, ke, &eKG3n)
+var sbZ9H = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &ebZ9H)
+var skdGN = s(&ikdGN, nil, nil, ki, &ekdGN)
+var s5py4 = s(&i5py4, &m5py4, nil, kL, &e5py4)
+var sKQUf = f("member", &i4vtH, nil, nil, ks, &eKQUf)
+var sJtZn = s(&iJtZn, &mJtZn, nil, kT, &eJtZn)
+var sbNft = f("Type", &iryLN, &mryLN, nil, ke, &ebNft)
+var sguqm = f("StartTimeRange", &iFy2g, &mFy2g, nil, kT, &eguqm)
+var sED3S = s(&iED3S, &mED3S, nil, kT, &eED3S)
+var sKASo = f("Type", &iryLN, &mryLN, nil, ke, &eKASo)
+var sOZzp = f("EndTimeRange", &iNCjX, &mNCjX, nil, kT, &eOZzp)
+var sKqx7 = s(&iKqx7, nil, nil, ki, &eKqx7)
+var sqgOY = s(&iqgOY, &mqgOY, nil, kT, &eqgOY)
+var sEDSy = f("Type", &iryLN, &mryLN, nil, ke, &eEDSy)
+var sqx7R = s(&iqx7R, &mqx7R, nil, kL, &eqx7R)
+var sM95E = f("member", &i7sZe, nil, nil, ks, &eM95E)
+var s4hgi = s(&i4hgi, &m4hgi, nil, kT, &e4hgi)
+var sVUre = f("Ongoing", &iqgOY, &mqgOY, nil, kT, &eVUre)
+var sXOed = f("Closed", &iED3S, &mED3S, nil, kT, &eXOed)
+var s3jGg = f("Any", &iJtZn, &mJtZn, nil, kT, &e3jGg)
+var soibC = s(&ioibC, &moibC, nil, kT, &eoibC)
+var s3ZED = f("ResourcePermission", &iWlFb, &mWlFb, nil, ke, &e3ZED)
+var sZxQG = f("ResourceTypeFilters", &iCDIq, &mCDIq, nil, kL, &eZxQG)
+var s5zxs = s(&i5zxs, nil, nil, ki, &e5zxs)
+var s41er = s(&i41er, &m41er, nil, ke, &e41er)
+var sfPTc = f("DE_DE", &pUnit, nil, nil, kT, &efPTc)
+var sU6uh = f("EN_US", &pUnit, nil, nil, kT, &eU6uh)
+var sCYDC = f("EN_GB", &pUnit, nil, nil, kT, &eCYDC)
+var sX9Sd = f("ES_ES", &pUnit, nil, nil, kT, &eX9Sd)
+var sptbV = f("FR_FR", &pUnit, nil, nil, kT, &eptbV)
+var s0ZUl = f("IT_IT", &pUnit, nil, nil, kT, &e0ZUl)
+var sF11i = f("JA_JP", &pUnit, nil, nil, kT, &eF11i)
+var skKgV = f("KO_KR", &pUnit, nil, nil, kT, &ekKgV)
+var sut0G = f("PT_BR", &pUnit, nil, nil, kT, &eut0G)
+var sLFUM = f("ZH_CN", &pUnit, nil, nil, kT, &eLFUM)
+var s9PLN = f("ZH_TW", &pUnit, nil, nil, kT, &e9PLN)
+var sI5ld = s(&iI5ld, &mI5ld, nil, kT, &eI5ld)
+var sGgWV = f("LogStreamName", &isFAF, nil, nil, ks, &eGgWV)
+var sAwYX = f("LogAnomalyType", &i6u6l, &m6u6l, nil, ke, &eAwYX)
+var ssiME = f("LogAnomalyToken", &iJ0kk, nil, nil, ks, &esiME)
+var sFNoB = f("LogEventId", &incXC, nil, nil, ks, &eFNoB)
+var sIfGr = f("Explanation", &iVTso, nil, nil, ks, &eIfGr)
+var sSFqL = f("NumberOfLogLinesOccurrences", &izq8C, nil, nil, ki, &eSFqL)
+var s05xi = f("LogEventTimestamp", &inIVj, nil, nil, kt, &e05xi)
+var sLOW3 = s(&iLOW3, &mLOW3, nil, kL, &eLOW3)
+var soLXs = f("member", &iI5ld, &mI5ld, nil, kT, &eoLXs)
+var sB4mZ = s(&iB4mZ, &mB4mZ, nil, kT, &eB4mZ)
+var sk591 = f("LogAnomalyClasses", &iLOW3, &mLOW3, nil, kL, &ek591)
+var sT7fj = s(&iT7fj, &mT7fj, nil, kL, &eT7fj)
+var sNgCG = f("member", &iB4mZ, &mB4mZ, nil, kT, &eNgCG)
+var sJ0kk = s(&iJ0kk, nil, nil, ks, &eJ0kk)
+var s6u6l = s(&i6u6l, &m6u6l, nil, ke, &e6u6l)
+var sY492 = f("KEYWORD", &pUnit, nil, nil, kT, &eY492)
+var s6csY = f("KEYWORD_TOKEN", &pUnit, nil, nil, kT, &e6csY)
+var squ7B = f("FORMAT", &pUnit, nil, nil, kT, &equ7B)
+var sqzBb = f("HTTP_CODE", &pUnit, nil, nil, kT, &eqzBb)
+var suKTA = f("BLOCK_FORMAT", &pUnit, nil, nil, kT, &euKTA)
+var sCcGg = f("NUMERICAL_POINT", &pUnit, nil, nil, kT, &eCcGg)
+var sx5Z9 = f("NUMERICAL_NAN", &pUnit, nil, nil, kT, &ex5Z9)
+var shVyG = f("NEW_FIELD_NAME", &pUnit, nil, nil, kT, &ehVyG)
+var sncXC = s(&incXC, nil, nil, ks, &encXC)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sgyF4 = s(&igyF4, &mgyF4, nil, kT, &egyF4)
+var sCAzK = f("OptInStatus", &infFK, &mnfFK, nil, ke, &eCAzK)
+var sqHeo = s(&iqHeo, &mqHeo, nil, kT, &eqHeo)
+var sBqyD = f("OptInStatus", &infFK, &mnfFK, nil, ke, &eBqyD)
+var ssFAF = s(&isFAF, nil, nil, ks, &esFAF)
+var syNcJ = s(&iyNcJ, nil, nil, kl, &eyNcJ)
+var sIRbA = s(&iIRbA, nil, nil, kx, &eIRbA)
+var sPGfN = s(&iPGfN, &mPGfN, nil, kT, &ePGfN)
+var sVEaj = f("MonitoredResourceName", &iM3F3, nil, nil, ks, &eVEaj)
+var sq3fh = f("Type", &igfo9, nil, nil, ks, &eq3fh)
+var sSDWA = f("ResourcePermission", &iWlFb, &mWlFb, nil, ke, &eSDWA)
+var sbRhS = f("LastUpdated", &inIVj, nil, nil, kt, &ebRhS)
+var sfP40 = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &efP40)
+var stIW2 = s(&itIW2, &mtIW2, nil, kL, &etIW2)
+var s0zOD = f("member", &iPGfN, &mPGfN, nil, kT, &e0zOD)
+var sM3F3 = s(&iM3F3, nil, nil, ks, &eM3F3)
+var sCnIN = s(&iCnIN, &mCnIN, nil, kT, &eCnIN)
+var sOyRw = f("Id", &iYiTI, nil, nil, ks, &eOyRw)
+var sPAgx = f("Config", &iluK1, &mluK1, nil, kT, &ePAgx)
+var sluK1 = s(&iluK1, &mluK1, nil, kT, &eluK1)
+var snhZI = f("Sns", &ioXCr, &moXCr, nil, kT, &enhZI)
+var scZM6 = f("Filters", &iKkHU, &mKkHU, nil, kT, &ecZM6)
+var sYiTI = s(&iYiTI, nil, nil, ks, &eYiTI)
+var sKkHU = s(&iKkHU, &mKkHU, nil, kT, &eKkHU)
+var sOmbl = f("Severities", &i2ebi, &m2ebi, nil, kL, &eOmbl)
+var sGsvy = f("MessageTypes", &i9jEq, &m9jEq, nil, kL, &eGsvy)
+var s99hv = s(&i99hv, &m99hv, nil, ke, &e99hv)
+var sD9s9 = f("NEW_INSIGHT", &pUnit, nil, nil, kT, &eD9s9)
+var sPupi = f("CLOSED_INSIGHT", &pUnit, nil, nil, kT, &ePupi)
+var sosXL = f("NEW_ASSOCIATION", &pUnit, nil, nil, kT, &eosXL)
+var scjoM = f("SEVERITY_UPGRADED", &pUnit, nil, nil, kT, &ecjoM)
+var sD9OF = f("NEW_RECOMMENDATION", &pUnit, nil, nil, kT, &eD9OF)
+var s9jEq = s(&i9jEq, &m9jEq, nil, kL, &e9jEq)
+var s8PEL = f("member", &i99hv, &m99hv, nil, ke, &e8PEL)
+var szq8C = s(&izq8C, nil, nil, ki, &ezq8C)
+var svlB0 = s(&ivlB0, nil, nil, ki, &evlB0)
+var sd8dT = s(&id8dT, nil, nil, ki, &ed8dT)
+var sIdhD = s(&iIdhD, nil, nil, ki, &eIdhD)
+var scImE = s(&icImE, nil, nil, ki, &ecImE)
+var sFCUX = s(&iFCUX, nil, nil, ki, &eFCUX)
+var sAF77 = s(&iAF77, nil, nil, ki, &eAF77)
+var sVT0f = s(&iVT0f, &mVT0f, nil, kT, &eVT0f)
+var sTz6F = f("OptInStatus", &infFK, &mnfFK, nil, ke, &eTz6F)
+var sbTW8 = s(&ibTW8, &mbTW8, nil, kT, &ebTW8)
+var szqD6 = f("OptInStatus", &infFK, &mnfFK, nil, ke, &ezqD6)
+var snfFK = s(&infFK, &mnfFK, nil, ke, &enfFK)
+var sHPti = f("ENABLED", &pUnit, nil, nil, kT, &eHPti)
+var sdzy0 = f("DISABLED", &pUnit, nil, nil, kT, &edzy0)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
+var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var sOQwu = s(&iOQwu, nil, nil, ki, &eOQwu)
+var s31YT = s(&i31YT, &m31YT, nil, ke, &e31YT)
+var sjGZe = f("AWS_CLOUD_FORMATION", &pUnit, nil, nil, kT, &ejGZe)
+var s465p = f("AWS_SERVICE", &pUnit, nil, nil, kT, &e465p)
+var sZz0p = f("AWS_ACCOUNT", &pUnit, nil, nil, kT, &eZz0p)
+var s1JKx = f("AWS_TAGS", &pUnit, nil, nil, kT, &e1JKx)
+var s2B1n = s(&i2B1n, nil, nil, ks, &e2B1n)
+var sL1ii = s(&iL1ii, &mL1ii, nil, kT, &eL1ii)
+var sMBdQ = f("Group", &il6lj, nil, nil, ks, &eMBdQ)
+var sNmk3 = f("Dimensions", &iyofT, &myofT, nil, kL, &eNmk3)
+var sKdSf = f("Limit", &iSXWr, nil, nil, ki, &eKdSf)
+var syofT = s(&iyofT, &myofT, nil, kL, &eyofT)
+var sEjrA = f("member", &i2B1n, nil, nil, ks, &eEjrA)
+var sz4OD = s(&iz4OD, nil, nil, ks, &ez4OD)
+var snODa = s(&inODa, nil, nil, ks, &enODa)
+var sfgCO = s(&ifgCO, &mfgCO, nil, kM, &efgCO)
+var s7yaR = f("key", &inODa, nil, nil, ks, &e7yaR)
+var sUzBV = f("value", &iGnXo, nil, nil, ks, &eUzBV)
+var sGnXo = s(&iGnXo, nil, nil, ks, &eGnXo)
+var sl6lj = s(&il6lj, nil, nil, ks, &el6lj)
+var sSXWr = s(&iSXWr, nil, nil, ki, &eSXWr)
+var sRz6r = s(&iRz6r, nil, nil, ks, &eRz6r)
+var sTH3r = s(&iTH3r, &mTH3r, nil, kT, &eTH3r)
+var sPMmJ = f("Metric", &iRz6r, nil, nil, ks, &ePMmJ)
+var ssR0u = f("GroupBy", &iL1ii, &mL1ii, nil, kT, &esR0u)
+var soSFC = f("Filter", &ifgCO, &mfgCO, nil, kM, &eoSFC)
+var sJhGW = s(&iJhGW, &mJhGW, nil, kT, &eJhGW)
+var sNH4R = f("MetricDisplayName", &iz4OD, nil, nil, ks, &eNH4R)
+var suULd = f("Unit", &iEq1x, nil, nil, ks, &euULd)
+var s5Ifs = f("MetricQuery", &iTH3r, &mTH3r, nil, kT, &e5Ifs)
+var sIYeJ = f("ReferenceData", &iAKv7, &mAKv7, nil, kL, &eIYeJ)
+var sjI3i = f("StatsAtAnomaly", &ifi0q, &mfi0q, nil, kL, &ejI3i)
+var spIl3 = f("StatsAtBaseline", &ifi0q, &mfi0q, nil, kL, &epIl3)
+var srHbN = s(&irHbN, &mrHbN, nil, kL, &erHbN)
+var suS5V = f("member", &iJhGW, &mJhGW, nil, kT, &euS5V)
+var sEq1x = s(&iEq1x, nil, nil, ks, &eEq1x)
+var s6lCI = s(&i6lCI, &m6lCI, nil, kT, &e6lCI)
+var stq7D = f("ReferenceScalar", &ifFNJ, &mfFNJ, nil, kT, &etq7D)
+var sDkgm = f("ReferenceMetric", &i0wTX, &m0wTX, nil, kT, &eDkgm)
+var sswRG = s(&iswRG, &mswRG, nil, kT, &eswRG)
+var sf3Wc = f("Name", &iflaK, nil, nil, ks, &ef3Wc)
+var sEuAy = f("ComparisonValues", &i6lCI, &m6lCI, nil, kT, &eEuAy)
+var sAKv7 = s(&iAKv7, &mAKv7, nil, kL, &eAKv7)
+var saf9z = f("member", &iswRG, &mswRG, nil, kT, &eaf9z)
+var s0wTX = s(&i0wTX, &m0wTX, nil, kT, &e0wTX)
+var sezVD = f("MetricQuery", &iTH3r, &mTH3r, nil, kT, &eezVD)
+var sflaK = s(&iflaK, nil, nil, ks, &eflaK)
+var sfFNJ = s(&ifFNJ, &mfFNJ, nil, kT, &efFNJ)
+var sahAl = f("Value", &idOKV, nil, nil, kx, &eahAl)
+var sUZVQ = s(&iUZVQ, &mUZVQ, nil, kT, &eUZVQ)
+var s5fIM = f("Type", &ixsZu, nil, nil, ks, &e5fIM)
+var sN5hQ = f("Value", &idOKV, nil, nil, kx, &eN5hQ)
+var sfi0q = s(&ifi0q, &mfi0q, nil, kL, &efi0q)
+var sCDut = f("member", &iUZVQ, &mUZVQ, nil, kT, &eCDut)
+var sxsZu = s(&ixsZu, nil, nil, ks, &exsZu)
+var sdOKV = s(&idOKV, nil, nil, kx, &edOKV)
+var s8SiN = s(&i8SiN, &m8SiN, nil, kT, &e8SiN)
+var slwgM = f("StartTime", &inIVj, nil, nil, kt, &elwgM)
+var snKgX = f("EndTime", &inIVj, nil, nil, kt, &enKgX)
+var s1jev = s(&i1jev, &m1jev, nil, kL, &e1jev)
+var sCzqK = f("member", &ienmW, &menmW, nil, kT, &eCzqK)
+var sV4DA = s(&iV4DA, &mV4DA, nil, kT, &eV4DA)
+var sgY7f = f("Id", &iGqkD, nil, nil, ks, &egY7f)
+var s43C7 = f("Severity", &ilSTr, &mlSTr, nil, ke, &e43C7)
+var sBgIv = f("Status", &inIC8, &mnIC8, nil, ke, &eBgIv)
+var sxj65 = f("UpdateTime", &inIVj, nil, nil, kt, &exj65)
+var sCMk0 = f("AnomalyTimeRange", &ic4o1, &mc4o1, nil, kT, &eCMk0)
+var slTAm = f("AnomalyReportedTimeRange", &i876S, &m876S, nil, kT, &elTAm)
+var sohbp = f("PredictionTimeRange", &i8SiN, &m8SiN, nil, kT, &eohbp)
+var sNiTH = f("SourceDetails", &il49F, &ml49F, nil, kT, &eNiTH)
+var sD04j = f("AssociatedInsightId", &iokXf, nil, nil, ks, &eD04j)
+var sqJmt = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eqJmt)
+var ss4tT = f("Limit", &ifOOE, nil, nil, kx, &es4tT)
+var s79W0 = f("SourceMetadata", &iKjdG, &mKjdG, nil, kT, &e79W0)
+var sFIPM = f("AnomalyResources", &iv2fU, &mv2fU, nil, kL, &eFIPM)
+var sqCdT = f("Description", &iey3p, nil, nil, ks, &eqCdT)
+var senmW = s(&ienmW, &menmW, nil, kT, &eenmW)
+var s1lXu = f("Id", &iGqkD, nil, nil, ks, &e1lXu)
+var sRQhe = f("Severity", &ilSTr, &mlSTr, nil, ke, &eRQhe)
+var sngXv = f("Status", &inIC8, &mnIC8, nil, ke, &engXv)
+var sKwV4 = f("UpdateTime", &inIVj, nil, nil, kt, &eKwV4)
+var sUEDh = f("AnomalyTimeRange", &ic4o1, &mc4o1, nil, kT, &eUEDh)
+var skntp = f("AnomalyReportedTimeRange", &i876S, &m876S, nil, kT, &ekntp)
+var sSP4U = f("PredictionTimeRange", &i8SiN, &m8SiN, nil, kT, &eSP4U)
+var sZgRY = f("SourceDetails", &il49F, &ml49F, nil, kT, &eZgRY)
+var sJO1l = f("AssociatedInsightId", &iokXf, nil, nil, ks, &eJO1l)
+var s3vtK = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &e3vtK)
+var sXQdf = f("Limit", &ifOOE, nil, nil, kx, &eXQdf)
+var sScyL = f("SourceMetadata", &iKjdG, &mKjdG, nil, kT, &eScyL)
+var sNBwv = f("AnomalyResources", &iv2fU, &mv2fU, nil, kL, &eNBwv)
+var szSvw = f("Description", &iey3p, nil, nil, ks, &ezSvw)
+var swpic = s(&iwpic, &mwpic, nil, kT, &ewpic)
+var sgTyJ = f("Id", &iokXf, nil, nil, ks, &egTyJ)
+var s8HNu = f("Name", &iKiqU, nil, nil, ks, &e8HNu)
+var smrkQ = f("Severity", &iZRyn, &mZRyn, nil, ke, &emrkQ)
+var sLXZI = f("Status", &i7vIh, &m7vIh, nil, ke, &eLXZI)
+var s5zhT = f("InsightTimeRange", &iVARh, &mVARh, nil, kT, &e5zhT)
+var snzH8 = f("PredictionTimeRange", &i8SiN, &m8SiN, nil, kT, &enzH8)
+var sanw9 = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eanw9)
+var sF2fd = f("SsmOpsItemId", &iMCBg, nil, nil, ks, &eF2fd)
+var spScL = f("Description", &iFJGZ, nil, nil, ks, &epScL)
+var sdwjr = s(&idwjr, &mdwjr, nil, kL, &edwjr)
+var s32pT = f("member", &i2Unu, &m2Unu, nil, kT, &e32pT)
+var s2Unu = s(&i2Unu, &m2Unu, nil, kT, &e2Unu)
+var sPeKN = f("Id", &iokXf, nil, nil, ks, &ePeKN)
+var sIeZl = f("Name", &iKiqU, nil, nil, ks, &eIeZl)
+var sW9Dn = f("Severity", &iZRyn, &mZRyn, nil, ke, &eW9Dn)
+var sHq9C = f("Status", &i7vIh, &m7vIh, nil, ke, &eHq9C)
+var sY5hR = f("InsightTimeRange", &iVARh, &mVARh, nil, kT, &eY5hR)
+var sR7oT = f("PredictionTimeRange", &i8SiN, &m8SiN, nil, kT, &eR7oT)
+var s9PyH = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &e9PyH)
+var syK5o = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &eyK5o)
+var sRO1V = f("AssociatedResourceArns", &i2mze, &m2mze, nil, kL, &eRO1V)
+var sZ9YR = s(&iZ9YR, &mZ9YR, nil, kL, &eZ9YR)
+var sUpgR = f("member", &ibEGD, &mbEGD, nil, kT, &eUpgR)
+var sbEGD = s(&ibEGD, &mbEGD, nil, kT, &ebEGD)
+var selRO = f("Id", &iokXf, nil, nil, ks, &eelRO)
+var sqqG7 = f("AccountId", &i4vtH, nil, nil, ks, &eqqG7)
+var sepca = f("OrganizationalUnitId", &i7sZe, nil, nil, ks, &eepca)
+var snaQv = f("Name", &iKiqU, nil, nil, ks, &enaQv)
+var s0UXR = f("Severity", &iZRyn, &mZRyn, nil, ke, &e0UXR)
+var s4R5B = f("Status", &i7vIh, &m7vIh, nil, ke, &e4R5B)
+var sdNa0 = f("InsightTimeRange", &iVARh, &mVARh, nil, kT, &edNa0)
+var stoEF = f("PredictionTimeRange", &i8SiN, &m8SiN, nil, kT, &etoEF)
+var sqfIR = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eqfIR)
+var smPWv = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &emPWv)
+var sUe8z = s(&iUe8z, &mUe8z, nil, kL, &eUe8z)
+var steyr = f("member", &iAZl8, &mAZl8, nil, kT, &eteyr)
+var s1ZJe = s(&i1ZJe, &m1ZJe, nil, kT, &e1ZJe)
+var so2Co = f("Id", &iGqkD, nil, nil, ks, &eo2Co)
+var strlw = f("Severity", &ilSTr, &mlSTr, nil, ke, &etrlw)
+var s6ppg = f("Status", &inIC8, &mnIC8, nil, ke, &e6ppg)
+var sep06 = f("AnomalyTimeRange", &ic4o1, &mc4o1, nil, kT, &eep06)
+var sa1KR = f("AnomalyReportedTimeRange", &i876S, &m876S, nil, kT, &ea1KR)
+var s5Gd1 = f("SourceDetails", &il49F, &ml49F, nil, kT, &e5Gd1)
+var sWYre = f("AssociatedInsightId", &iokXf, nil, nil, ks, &eWYre)
+var sxUpR = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &exUpR)
+var sjxfX = f("Type", &iIBjH, &mIBjH, nil, ke, &ejxfX)
+var sFwz7 = f("Name", &iUuoq, nil, nil, ks, &eFwz7)
+var syLKM = f("Description", &iey3p, nil, nil, ks, &eyLKM)
+var sJHyo = f("CausalAnomalyId", &iGqkD, nil, nil, ks, &eJHyo)
+var sft35 = f("AnomalyResources", &iv2fU, &mv2fU, nil, kL, &eft35)
+var sAZl8 = s(&iAZl8, &mAZl8, nil, kT, &eAZl8)
+var sNjPP = f("Id", &iGqkD, nil, nil, ks, &eNjPP)
+var s86AL = f("Severity", &ilSTr, &mlSTr, nil, ke, &e86AL)
+var s20oh = f("Status", &inIC8, &mnIC8, nil, ke, &e20oh)
+var sOAv5 = f("AnomalyTimeRange", &ic4o1, &mc4o1, nil, kT, &eOAv5)
+var su39J = f("AnomalyReportedTimeRange", &i876S, &m876S, nil, kT, &eu39J)
+var sGC99 = f("SourceDetails", &il49F, &ml49F, nil, kT, &eGC99)
+var sEJCV = f("AssociatedInsightId", &iokXf, nil, nil, ks, &eEJCV)
+var si1iA = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &ei1iA)
+var swJUf = f("Type", &iIBjH, &mIBjH, nil, ke, &ewJUf)
+var sqzP4 = f("Name", &iUuoq, nil, nil, ks, &eqzP4)
+var stSGw = f("Description", &iey3p, nil, nil, ks, &etSGw)
+var s4ljS = f("CausalAnomalyId", &iGqkD, nil, nil, ks, &e4ljS)
+var sr3zq = f("AnomalyResources", &iv2fU, &mv2fU, nil, kL, &er3zq)
+var sgpKf = s(&igpKf, &mgpKf, nil, kT, &egpKf)
+var smivp = f("Id", &iokXf, nil, nil, ks, &emivp)
+var syIIn = f("Name", &iKiqU, nil, nil, ks, &eyIIn)
+var s2roo = f("Severity", &iZRyn, &mZRyn, nil, ke, &e2roo)
+var sFtR2 = f("Status", &i7vIh, &m7vIh, nil, ke, &eFtR2)
+var sizB6 = f("InsightTimeRange", &iVARh, &mVARh, nil, kT, &eizB6)
+var sNmBc = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eNmBc)
+var sN94M = f("SsmOpsItemId", &iMCBg, nil, nil, ks, &eN94M)
+var sLTwq = f("Description", &iFJGZ, nil, nil, ks, &eLTwq)
+var sR10z = s(&iR10z, &mR10z, nil, kL, &eR10z)
+var sciNS = f("member", &iZxHo, &mZxHo, nil, kT, &eciNS)
+var sZxHo = s(&iZxHo, &mZxHo, nil, kT, &eZxHo)
+var seWeY = f("Id", &iokXf, nil, nil, ks, &eeWeY)
+var s0991 = f("Name", &iKiqU, nil, nil, ks, &e0991)
+var s3nJk = f("Severity", &iZRyn, &mZRyn, nil, ke, &e3nJk)
+var sC2CA = f("Status", &i7vIh, &m7vIh, nil, ke, &eC2CA)
+var sisBx = f("InsightTimeRange", &iVARh, &mVARh, nil, kT, &eisBx)
+var s26cW = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &e26cW)
+var sGFA6 = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &eGFA6)
+var saF8Y = f("AssociatedResourceArns", &i2mze, &m2mze, nil, kL, &eaF8Y)
+var s7RGT = s(&i7RGT, &m7RGT, nil, kL, &e7RGT)
+var sEREc = f("member", &ibQCK, &mbQCK, nil, kT, &eEREc)
+var sbQCK = s(&ibQCK, &mbQCK, nil, kT, &ebQCK)
+var sQq1L = f("Id", &iokXf, nil, nil, ks, &eQq1L)
+var sW97a = f("AccountId", &i4vtH, nil, nil, ks, &eW97a)
+var sou1i = f("OrganizationalUnitId", &i7sZe, nil, nil, ks, &eou1i)
+var sA7Av = f("Name", &iKiqU, nil, nil, ks, &eA7Av)
+var sP3oF = f("Severity", &iZRyn, &mZRyn, nil, ke, &eP3oF)
+var sDnQe = f("Status", &i7vIh, &m7vIh, nil, ke, &eDnQe)
+var s041h = f("InsightTimeRange", &iVARh, &mVARh, nil, kT, &e041h)
+var sopyz = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eopyz)
+var sVAVY = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &eVAVY)
+var sQRQl = s(&iQRQl, &mQRQl, nil, kT, &eQRQl)
+var sWWFx = f("Description", &ioqVq, nil, nil, ks, &eWWFx)
+var s9mOp = f("Link", &iDhmb, nil, nil, ks, &e9mOp)
+var sC5Wl = f("Name", &iyqup, nil, nil, ks, &eC5Wl)
+var sSFju = f("Reason", &iB2I8, nil, nil, ks, &eSFju)
+var sw6FM = f("RelatedEvents", &iSt8J, &mSt8J, nil, kL, &ew6FM)
+var szlKB = f("RelatedAnomalies", &iQ20q, &mQ20q, nil, kL, &ezlKB)
+var sBXqo = f("Category", &iAXaW, nil, nil, ks, &eBXqo)
+var sAXaW = s(&iAXaW, nil, nil, ks, &eAXaW)
+var soqVq = s(&ioqVq, nil, nil, ks, &eoqVq)
+var sDhmb = s(&iDhmb, nil, nil, ks, &eDhmb)
+var syqup = s(&iyqup, nil, nil, ks, &eyqup)
+var sB2I8 = s(&iB2I8, nil, nil, ks, &eB2I8)
+var sQ20q = s(&iQ20q, &mQ20q, nil, kL, &eQ20q)
+var scjsG = f("member", &i8dr0, &m8dr0, nil, kT, &ecjsG)
+var s8dr0 = s(&i8dr0, &m8dr0, nil, kT, &e8dr0)
+var spwGc = f("Resources", &iIGvV, &mIGvV, nil, kL, &epwGc)
+var sfasn = f("SourceDetails", &i2gxW, &m2gxW, nil, kL, &efasn)
+var stM1s = f("AnomalyId", &iGqkD, nil, nil, ks, &etM1s)
+var s7Yph = s(&i7Yph, &m7Yph, nil, kT, &e7Yph)
+var swvQD = f("Name", &iwR3r, nil, nil, ks, &ewvQD)
+var swRQK = f("Type", &iLZaW, nil, nil, ks, &ewRQK)
+var swR3r = s(&iwR3r, nil, nil, ks, &ewR3r)
+var sIGvV = s(&iIGvV, &mIGvV, nil, kL, &eIGvV)
+var slGBB = f("member", &i7Yph, &m7Yph, nil, kT, &elGBB)
+var sLZaW = s(&iLZaW, nil, nil, ks, &eLZaW)
+var s5twL = s(&i5twL, &m5twL, nil, kT, &e5twL)
+var s99rX = f("CloudWatchMetrics", &i2bIJ, &m2bIJ, nil, kL, &e99rX)
+var sPdH6 = s(&iPdH6, &mPdH6, nil, kT, &ePdH6)
+var si9Iw = f("MetricName", &iF1qg, nil, nil, ks, &ei9Iw)
+var sFk9s = f("Namespace", &iOfP8, nil, nil, ks, &eFk9s)
+var s2bIJ = s(&i2bIJ, &m2bIJ, nil, kL, &e2bIJ)
+var sGPku = f("member", &iPdH6, &mPdH6, nil, kT, &eGPku)
+var sF1qg = s(&iF1qg, nil, nil, ks, &eF1qg)
+var sOfP8 = s(&iOfP8, nil, nil, ks, &eOfP8)
+var sRRYY = s(&iRRYY, &mRRYY, nil, kT, &eRRYY)
+var s07Eo = f("Name", &iXUC9, nil, nil, ks, &e07Eo)
+var s4G7y = f("Resources", &iASW5, &mASW5, nil, kL, &e4G7y)
+var sXUC9 = s(&iXUC9, nil, nil, ks, &eXUC9)
+var syEJT = s(&iyEJT, &myEJT, nil, kT, &eyEJT)
+var saAq8 = f("Name", &iGpFt, nil, nil, ks, &eaAq8)
+var s4hKv = f("Type", &i8oOB, nil, nil, ks, &e4hKv)
+var sGpFt = s(&iGpFt, nil, nil, ks, &eGpFt)
+var sASW5 = s(&iASW5, &mASW5, nil, kL, &eASW5)
+var sLocM = f("member", &iyEJT, &myEJT, nil, kT, &eLocM)
+var s8oOB = s(&i8oOB, nil, nil, ks, &e8oOB)
+var sSt8J = s(&iSt8J, &mSt8J, nil, kL, &eSt8J)
+var ssVJH = f("member", &iRRYY, &mRRYY, nil, kT, &esVJH)
+var s1Hws = s(&i1Hws, &m1Hws, nil, kL, &e1Hws)
+var sLMYZ = f("member", &iQRQl, &mQRQl, nil, kT, &eLMYZ)
+var s2gxW = s(&i2gxW, &m2gxW, nil, kL, &e2gxW)
+var s9jFm = f("member", &i5twL, &m5twL, nil, kT, &e9jFm)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sjxC0 = s(&ijxC0, &mjxC0, nil, kT, &ejxC0)
+var s6xgK = f("CloudFormation", &ibOpt, &mbOpt, nil, kT, &e6xgK)
+var sZS7Q = f("Tags", &iyp5o, &myp5o, nil, kL, &eZS7Q)
+var sKm2c = s(&iKm2c, &mKm2c, nil, kT, &eKm2c)
+var suP19 = f("CloudFormation", &iupao, &mupao, nil, kT, &euP19)
+var sMoNv = f("Tags", &iQbgl, &mQbgl, nil, kL, &eMoNv)
+var sYZkW = s(&iYZkW, &mYZkW, nil, ke, &eYZkW)
+var siDns = f("AWS_CLOUD_FORMATION", &pUnit, nil, nil, kT, &eiDns)
+var s7fOO = f("AWS_SERVICE", &pUnit, nil, nil, kT, &e7fOO)
+var s3UKp = f("AWS_TAGS", &pUnit, nil, nil, kT, &e3UKp)
+var shacv = s(&ihacv, nil, nil, kl, &ehacv)
+var sdZFA = s(&idZFA, nil, nil, ks, &edZFA)
+var sOzJw = s(&iOzJw, nil, nil, ks, &eOzJw)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t36, kT, &evunP)
+var sYgrR = f("Message", &iQh9f, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &idZFA, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &iOzJw, nil, nil, ks, &ezgDS)
+var sWlFb = s(&iWlFb, &mWlFb, nil, ke, &eWlFb)
+var s9tYM = f("FULL_PERMISSION", &pUnit, nil, nil, kT, &e9tYM)
+var sFsHY = f("MISSING_PERMISSION", &pUnit, nil, nil, kT, &eFsHY)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sxJmr = s(&ixJmr, &mxJmr, nil, ke, &exJmr)
+var sFxTy = f("LOG_GROUPS", &pUnit, nil, nil, kT, &eFxTy)
+var salVr = f("CLOUDFRONT_DISTRIBUTION", &pUnit, nil, nil, kT, &ealVr)
+var sf5Ym = f("DYNAMODB_TABLE", &pUnit, nil, nil, kT, &ef5Ym)
+var sLmMs = f("EC2_NAT_GATEWAY", &pUnit, nil, nil, kT, &eLmMs)
+var szDMC = f("ECS_CLUSTER", &pUnit, nil, nil, kT, &ezDMC)
+var s59AQ = f("ECS_SERVICE", &pUnit, nil, nil, kT, &e59AQ)
+var sSzMM = f("EKS_CLUSTER", &pUnit, nil, nil, kT, &eSzMM)
+var sPHs7 = f("ELASTIC_BEANSTALK_ENVIRONMENT", &pUnit, nil, nil, kT, &ePHs7)
+var sIGUW = f("ELASTIC_LOAD_BALANCER_LOAD_BALANCER", &pUnit, nil, nil, kT, &eIGUW)
+var s3Jih = f("ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER", &pUnit, nil, nil, kT, &e3Jih)
+var sJLm1 = f("ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP", &pUnit, nil, nil, kT, &eJLm1)
+var sNg4I = f("ELASTICACHE_CACHE_CLUSTER", &pUnit, nil, nil, kT, &eNg4I)
+var sDqnG = f("ELASTICSEARCH_DOMAIN", &pUnit, nil, nil, kT, &eDqnG)
+var sZNvd = f("KINESIS_STREAM", &pUnit, nil, nil, kT, &eZNvd)
+var s1zN0 = f("LAMBDA_FUNCTION", &pUnit, nil, nil, kT, &e1zN0)
+var s83YO = f("OPEN_SEARCH_SERVICE_DOMAIN", &pUnit, nil, nil, kT, &e83YO)
+var svZNQ = f("RDS_DB_INSTANCE", &pUnit, nil, nil, kT, &evZNQ)
+var sCMhk = f("RDS_DB_CLUSTER", &pUnit, nil, nil, kT, &eCMhk)
+var sO66R = f("REDSHIFT_CLUSTER", &pUnit, nil, nil, kT, &eO66R)
+var svplb = f("ROUTE53_HOSTED_ZONE", &pUnit, nil, nil, kT, &evplb)
+var sUYIh = f("ROUTE53_HEALTH_CHECK", &pUnit, nil, nil, kT, &eUYIh)
+var siyLc = f("S3_BUCKET", &pUnit, nil, nil, kT, &eiyLc)
+var sj0xa = f("SAGEMAKER_ENDPOINT", &pUnit, nil, nil, kT, &ej0xa)
+var sdGpL = f("SNS_TOPIC", &pUnit, nil, nil, kT, &edGpL)
+var scrcx = f("SQS_QUEUE", &pUnit, nil, nil, kT, &ecrcx)
+var swEQ4 = f("STEP_FUNCTIONS_ACTIVITY", &pUnit, nil, nil, kT, &ewEQ4)
+var skYX9 = f("STEP_FUNCTIONS_STATE_MACHINE", &pUnit, nil, nil, kT, &ekYX9)
+var sCDIq = s(&iCDIq, &mCDIq, nil, kL, &eCDIq)
+var s1zui = f("member", &ixJmr, &mxJmr, nil, ke, &e1zui)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sh6Bd = s(&ih6Bd, &mh6Bd, nil, kL, &eh6Bd)
+var srEzU = f("member", &i4vtH, nil, nil, ks, &erEzU)
+var sLF7V = s(&iLF7V, &mLF7V, nil, kT, &eLF7V)
+var sXSib = f("Severities", &i2ebi, &m2ebi, nil, kL, &eXSib)
+var s5rNb = f("Statuses", &isyJu, &msyJu, nil, kL, &e5rNb)
+var sFtEi = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &eFtEi)
+var s1afI = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &e1afI)
+var sJN23 = s(&iJN23, nil, nil, ki, &eJN23)
+var s4MVp = s(&i4MVp, &m4MVp, nil, kT, &e4MVp)
+var s4Qnt = f("Severities", &i2ebi, &m2ebi, nil, kL, &e4Qnt)
+var sDYzG = f("Statuses", &isyJu, &msyJu, nil, kL, &eDYzG)
+var sp93E = f("ResourceCollection", &ijxC0, &mjxC0, nil, kT, &ep93E)
+var si0pk = f("ServiceCollection", &iLUrC, &mLUrC, nil, kT, &ei0pk)
+var s4f5E = s(&i4f5E, nil, nil, ki, &e4f5E)
+var sJy2k = s(&iJy2k, &mJy2k, nil, ke, &eJy2k)
+var sPJwJ = f("CUSTOMER_MANAGED_KEY", &pUnit, nil, nil, kT, &ePJwJ)
+var sgCb7 = f("AWS_OWNED_KMS_KEY", &pUnit, nil, nil, kT, &egCb7)
+var sLUrC = s(&iLUrC, &mLUrC, nil, kT, &eLUrC)
+var s1kTb = f("ServiceNames", &igQMm, &mgQMm, nil, kL, &e1kTb)
+var sGNBx = s(&iGNBx, &mGNBx, nil, kT, &eGNBx)
+var sA6NN = f("ServiceName", &ijTkv, &mjTkv, nil, ke, &eA6NN)
+var snK7g = f("Insight", &i02DC, &m02DC, nil, kT, &enK7g)
+var soULR = f("AnalyzedResourceCount", &iYfc4, nil, nil, kl, &eoULR)
+var s8HDS = s(&i8HDS, &m8HDS, nil, kL, &e8HDS)
+var sQe6b = f("member", &iGNBx, &mGNBx, nil, kT, &eQe6b)
+var s02DC = s(&i02DC, &m02DC, nil, kT, &e02DC)
+var sLaYs = f("OpenProactiveInsights", &iIdhD, nil, nil, ki, &eLaYs)
+var s9URD = f("OpenReactiveInsights", &icImE, nil, nil, ki, &e9URD)
+var sBmhT = s(&iBmhT, &mBmhT, nil, kT, &eBmhT)
+var sQHff = f("OpsCenter", &iVT0f, &mVT0f, nil, kT, &eQHff)
+var sxBEY = f("LogsAnomalyDetection", &igyF4, &mgyF4, nil, kT, &exBEY)
+var sxyJ0 = f("KMSServerSideEncryption", &iLWlL, &mLWlL, nil, kT, &exyJ0)
+var sjTkv = s(&ijTkv, &mjTkv, nil, ke, &ejTkv)
+var sXxWO = f("API_GATEWAY", &pUnit, nil, nil, kT, &eXxWO)
+var smoJU = f("APPLICATION_ELB", &pUnit, nil, nil, kT, &emoJU)
+var sAKkR = f("AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &eAKkR)
+var s0bOP = f("CLOUD_FRONT", &pUnit, nil, nil, kT, &e0bOP)
+var sbZwX = f("DYNAMO_DB", &pUnit, nil, nil, kT, &ebZwX)
+var slwg5 = f("EC2", &pUnit, nil, nil, kT, &elwg5)
+var sIiPR = f("ECS", &pUnit, nil, nil, kT, &eIiPR)
+var sgobO = f("EKS", &pUnit, nil, nil, kT, &egobO)
+var sWfkB = f("ELASTIC_BEANSTALK", &pUnit, nil, nil, kT, &eWfkB)
+var sF4iN = f("ELASTI_CACHE", &pUnit, nil, nil, kT, &eF4iN)
+var s45we = f("ELB", &pUnit, nil, nil, kT, &e45we)
+var shGSC = f("ES", &pUnit, nil, nil, kT, &ehGSC)
+var sjte7 = f("KINESIS", &pUnit, nil, nil, kT, &ejte7)
+var sJJsu = f("LAMBDA", &pUnit, nil, nil, kT, &eJJsu)
+var spnZB = f("NAT_GATEWAY", &pUnit, nil, nil, kT, &epnZB)
+var si9st = f("NETWORK_ELB", &pUnit, nil, nil, kT, &ei9st)
+var sRffE = f("RDS", &pUnit, nil, nil, kT, &eRffE)
+var s9Ywc = f("REDSHIFT", &pUnit, nil, nil, kT, &e9Ywc)
+var s2GGt = f("ROUTE_53", &pUnit, nil, nil, kT, &e2GGt)
+var sKKbh = f("S3", &pUnit, nil, nil, kT, &eKKbh)
+var safB6 = f("SAGE_MAKER", &pUnit, nil, nil, kT, &eafB6)
+var smbli = f("SNS", &pUnit, nil, nil, kT, &embli)
+var ss2Y6 = f("SQS", &pUnit, nil, nil, kT, &es2Y6)
+var sVUF7 = f("STEP_FUNCTIONS", &pUnit, nil, nil, kT, &eVUF7)
+var sLK5I = f("SWF", &pUnit, nil, nil, kT, &eLK5I)
+var sgQMm = s(&igQMm, &mgQMm, nil, kL, &egQMm)
+var sinOo = f("member", &ijTkv, &mjTkv, nil, ke, &einOo)
+var s0a0b = s(&i0a0b, &m0a0b, &t37, kT, &e0a0b)
+var sCqnO = f("Message", &iQh9f, nil, nil, ks, &eCqnO)
+var sl0gH = s(&il0gH, &ml0gH, nil, kT, &el0gH)
+var sg1fk = f("Type", &igfo9, nil, nil, ks, &eg1fk)
+var sZcnd = f("State", &iY43B, &mY43B, nil, ke, &eZcnd)
+var sPe3L = f("Count", &iIeDv, nil, nil, ki, &ePe3L)
+var sES01 = f("UnitCost", &iBbwy, nil, nil, kx, &eES01)
+var s4DvF = f("Cost", &iBbwy, nil, nil, kx, &e4DvF)
+var s509P = s(&i509P, &m509P, nil, kL, &e509P)
+var syffq = f("member", &il0gH, &ml0gH, nil, kT, &eyffq)
+var soXCr = s(&ioXCr, &moXCr, nil, kT, &eoXCr)
+var sOHfx = f("TopicArn", &iOgSO, nil, nil, ks, &eOHfx)
+var sMCBg = s(&iMCBg, nil, nil, ks, &eMCBg)
+var srQMd = s(&irQMd, nil, nil, ks, &erQMd)
+var srweO = s(&irweO, &mrweO, nil, kL, &erweO)
+var seZ0I = f("member", &irQMd, nil, nil, ks, &eeZ0I)
+var sFy2g = s(&iFy2g, &mFy2g, nil, kT, &eFy2g)
+var sqDRs = f("FromTime", &inIVj, nil, nil, kt, &eqDRs)
+var sB4AZ = f("ToTime", &inIVj, nil, nil, kt, &eB4AZ)
+var sWm5i = s(&iWm5i, &mWm5i, nil, kT, &eWm5i)
+var smdY7 = f("AppBoundaryKey", &i0L2T, nil, nil, ks, &emdY7)
+var sZ6Bn = f("TagValues", &ivlfW, &mvlfW, nil, kL, &eZ6Bn)
+var sXujT = s(&iXujT, &mXujT, nil, kT, &eXujT)
+var sT1qb = f("AppBoundaryKey", &i0L2T, nil, nil, ks, &eT1qb)
+var sgZIe = f("TagValues", &ivlfW, &mvlfW, nil, kL, &egZIe)
+var sQbgl = s(&iQbgl, &mQbgl, nil, kL, &eQbgl)
+var sAT9R = f("member", &iXujT, &mXujT, nil, kT, &eAT9R)
+var syp5o = s(&iyp5o, &myp5o, nil, kL, &eyp5o)
+var sRGVz = f("member", &iWm5i, &mWm5i, nil, kT, &eRGVz)
+var spMrv = s(&ipMrv, &mpMrv, nil, kT, &epMrv)
+var sdH8G = f("AppBoundaryKey", &i0L2T, nil, nil, ks, &edH8G)
+var sG4sn = f("TagValues", &ijZ9y, &mjZ9y, nil, kL, &eG4sn)
+var saLxn = s(&iaLxn, &maLxn, nil, kL, &eaLxn)
+var sO11q = f("member", &ipMrv, &mpMrv, nil, kT, &eO11q)
+var s6A7z = s(&i6A7z, &m6A7z, nil, kT, &e6A7z)
+var si0My = f("AppBoundaryKey", &i0L2T, nil, nil, ks, &ei0My)
+var s458V = f("TagValue", &iH8rv, nil, nil, ks, &e458V)
+var scHlV = f("Insight", &i9p3s, &m9p3s, nil, kT, &ecHlV)
+var seBYy = f("AnalyzedResourceCount", &iYfc4, nil, nil, kl, &eeBYy)
+var slOyN = s(&ilOyN, &mlOyN, nil, kL, &elOyN)
+var sRabH = f("member", &i6A7z, &m6A7z, nil, kT, &eRabH)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var svlfW = s(&ivlfW, &mvlfW, nil, kL, &evlfW)
+var sn2zU = f("member", &iH8rv, nil, nil, ks, &en2zU)
+var sOkKV = s(&iOkKV, &mOkKV, &t38, kT, &eOkKV)
+var smGb8 = f("Message", &iQh9f, nil, nil, ks, &emGb8)
+var ssNRa = f("QuotaCode", &iI3wb, nil, nil, ks, &esNRa)
+var sh3rv = f("ServiceCode", &iNij3, nil, nil, ks, &eh3rv)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t35, ki, &eYM1G)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sac5d = s(&iac5d, &mac5d, nil, kT, &eac5d)
+var sTiu1 = f("Timestamp", &inIVj, nil, nil, kt, &eTiu1)
+var sKg3x = f("MetricValue", &iIRbA, nil, nil, kx, &eKg3x)
+var sST9C = s(&iST9C, &mST9C, nil, kL, &eST9C)
+var sbK3t = f("member", &iac5d, &mac5d, nil, kT, &ebK3t)
+var sOgSO = s(&iOgSO, nil, nil, ks, &eOgSO)
+var sWdO5 = s(&iWdO5, &mWdO5, nil, kT, &eWdO5)
+var sSXus = f("StackNames", &icyYw, &mcyYw, nil, kL, &eSXus)
+var sGDgG = s(&iGDgG, &mGDgG, nil, ke, &eGDgG)
+var sVfz5 = f("ADD", &pUnit, nil, nil, kT, &eVfz5)
+var s1ATV = f("REMOVE", &pUnit, nil, nil, kT, &e1ATV)
+var sQRO4 = s(&iQRO4, &mQRO4, nil, kT, &eQRO4)
+var sOQi4 = f("CloudFormation", &iWdO5, &mWdO5, nil, kT, &eOQi4)
+var s5kJP = f("Tags", &iwcK3, &mwcK3, nil, kL, &e5kJP)
+var sE0DI = s(&iE0DI, &mE0DI, nil, kT, &eE0DI)
+var sItpe = f("OpsCenter", &ibTW8, &mbTW8, nil, kT, &eItpe)
+var sAUEN = f("LogsAnomalyDetection", &iqHeo, &mqHeo, nil, kT, &eAUEN)
+var sSuty = f("KMSServerSideEncryption", &imppi, &mmppi, nil, kT, &eSuty)
+var scyYw = s(&icyYw, &mcyYw, nil, kL, &ecyYw)
+var sSFqS = f("member", &irQMd, nil, nil, ks, &eSFqS)
+var scLEN = s(&icLEN, &mcLEN, nil, kT, &ecLEN)
+var shPBn = f("AppBoundaryKey", &i0L2T, nil, nil, ks, &ehPBn)
+var sqrSz = f("TagValues", &ii109, &mi109, nil, kL, &eqrSz)
+var swcK3 = s(&iwcK3, &mwcK3, nil, kL, &ewcK3)
+var sVp2X = f("member", &icLEN, &mcLEN, nil, kT, &eVp2X)
+var si109 = s(&ii109, &mi109, nil, kL, &ei109)
+var swHB1 = f("member", &iH8rv, nil, nil, ks, &ewHB1)
+var sasKR = s(&iasKR, nil, nil, ks, &easKR)
+var sOfYK = s(&iOfYK, &mOfYK, &t39, kT, &eOfYK)
+var sd9Ix = f("Message", &iQh9f, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sPlHw = f("Fields", &iZSIT, &mZSIT, nil, kL, &ePlHw)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &ihzbE, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &iQh9f, nil, nil, ks, &eDjRF)
+var sZSIT = s(&iZSIT, &mZSIT, nil, kL, &eZSIT)
+var scTtF = f("member", &iaupK, &maupK, nil, kT, &ecTtF)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sUmPd = f("INVALID_PARAMETER_COMBINATION", &pUnit, nil, nil, kT, &eUmPd)
+var sX0HZ = f("PARAMETER_INCONSISTENT_WITH_SERVICE_STATE", &pUnit, nil, nil, kT, &eX0HZ)
+var sDYIt = s(&iDYIt, &mDYIt, nil, kT, &eDYIt)
+var s4mVT = f("Config", &iluK1, &mluK1, nil, kT, &e4mVT)
+var sAZWu = s(&iAZWu, &mAZWu, nil, kT, &eAZWu)
+var sKnhq = f("Id", &iYiTI, nil, nil, ks, &eKnhq)
+var sOewd = s(&iOewd, &mOewd, nil, kT, &eOewd)
+var sv8ZC = f("Id", &iokXf, nil, &t40, ks, &ev8ZC)
+var s6KDs = s(&i6KDs, nil, nil, kT, &e6KDs)
+var sIw4j = s(&iIw4j, nil, nil, kT, &eIw4j)
+var sXIjR = s(&iXIjR, &mXIjR, nil, kT, &eXIjR)
+var sYBoh = f("OpenReactiveInsights", &icImE, nil, nil, ki, &eYBoh)
+var sbSpU = f("OpenProactiveInsights", &iIdhD, nil, nil, ki, &ebSpU)
+var scunn = f("MetricsAnalyzed", &id8dT, nil, nil, ki, &ecunn)
+var sQXQO = f("ResourceHours", &ihacv, nil, nil, kl, &eQXQO)
+var sHvjj = f("AnalyzedResourceCount", &iYfc4, nil, nil, kl, &eHvjj)
+var sAgFx = s(&iAgFx, &mAgFx, nil, kT, &eAgFx)
+var s1If0 = f("FromTime", &inIVj, nil, nil, kt, &e1If0)
+var ss3pa = f("ToTime", &inIVj, nil, nil, kt, &es3pa)
+var s3KwK = s(&i3KwK, &m3KwK, nil, kT, &e3KwK)
+var sPU4J = f("ReactiveInsights", &iAF77, nil, nil, ki, &ePU4J)
+var sitzK = f("ProactiveInsights", &iFCUX, nil, nil, ki, &eitzK)
+var s2Uon = f("MeanTimeToRecoverInMilliseconds", &iyNcJ, nil, nil, kl, &e2Uon)
+var svbyF = s(&ivbyF, &mvbyF, nil, kT, &evbyF)
+var slMPf = f("Id", &iGqkD, nil, &t40, ks, &elMPf)
+var slIDw = f("AccountId", &i4vtH, nil, &t41, ks, &elIDw)
+var s7dql = s(&i7dql, &m7dql, nil, kT, &e7dql)
+var sA411 = f("ProactiveAnomaly", &iV4DA, &mV4DA, nil, kT, &eA411)
+var swm95 = f("ReactiveAnomaly", &i1ZJe, &m1ZJe, nil, kT, &ewm95)
+var sn0da = s(&in0da, nil, nil, kT, &en0da)
+var suojA = s(&iuojA, &muojA, nil, kT, &euojA)
+var s5v2a = f("EventSources", &iBo8i, &mBo8i, nil, kT, &e5v2a)
+var sRuiJ = s(&iRuiJ, &mRuiJ, nil, kT, &eRuiJ)
+var seAm0 = f("InsightId", &iokXf, nil, nil, ks, &eeAm0)
+var szfYN = s(&izfYN, &mzfYN, nil, kT, &ezfYN)
+var sMzWe = f("InsightFeedback", &iOc0L, &mOc0L, nil, kT, &eMzWe)
+var sJsmI = s(&iJsmI, &mJsmI, nil, kT, &eJsmI)
+var sQ4Ut = f("Id", &iokXf, nil, &t40, ks, &eQ4Ut)
+var s7G3X = f("AccountId", &i4vtH, nil, &t41, ks, &e7G3X)
+var scVmU = s(&icVmU, &mcVmU, nil, kT, &ecVmU)
+var sgomf = f("ProactiveInsight", &iwpic, &mwpic, nil, kT, &egomf)
+var sKezL = f("ReactiveInsight", &igpKf, &mgpKf, nil, kT, &eKezL)
+var srqXd = s(&irqXd, &mrqXd, nil, kT, &erqXd)
+var soS10 = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eoS10)
+var sMA6U = f("OrganizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &eMA6U)
+var sA9Ij = s(&iA9Ij, &mA9Ij, nil, kT, &eA9Ij)
+var sgXPC = f("OpenReactiveInsights", &icImE, nil, nil, ki, &egXPC)
+var s8w0E = f("OpenProactiveInsights", &iIdhD, nil, nil, ki, &e8w0E)
+var sJdbI = f("MetricsAnalyzed", &id8dT, nil, nil, ki, &eJdbI)
+var s8hd6 = f("ResourceHours", &ihacv, nil, nil, kl, &e8hd6)
+var sCRTG = s(&iCRTG, &mCRTG, nil, kT, &eCRTG)
+var sAANS = f("FromTime", &inIVj, nil, nil, kt, &eAANS)
+var svebW = f("ToTime", &inIVj, nil, nil, kt, &evebW)
+var syCBv = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eyCBv)
+var skm6N = f("OrganizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &ekm6N)
+var sZXjB = s(&iZXjB, &mZXjB, nil, kT, &eZXjB)
+var spnCV = f("ReactiveInsights", &iAF77, nil, nil, ki, &epnCV)
+var sjAn2 = f("ProactiveInsights", &iFCUX, nil, nil, ki, &ejAn2)
+var sb1J6 = s(&ib1J6, &mb1J6, nil, kT, &eb1J6)
+var sNUmx = f("OrganizationResourceCollectionType", &i31YT, &m31YT, nil, ke, &eNUmx)
+var sBWV5 = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eBWV5)
+var s64Il = f("OrganizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &e64Il)
+var sipLx = f("NextToken", &iasKR, nil, nil, ks, &eipLx)
+var syzGz = f("MaxResults", &iOQwu, nil, nil, ki, &eyzGz)
+var sKj94 = s(&iKj94, &mKj94, nil, kT, &eKj94)
+var sWqOo = f("CloudFormation", &itT7g, &mtT7g, nil, kL, &eWqOo)
+var sFLyr = f("Service", &i8HDS, &m8HDS, nil, kL, &eFLyr)
+var s99JI = f("Account", &iFj5P, &mFj5P, nil, kL, &e99JI)
+var soFJo = f("NextToken", &iasKR, nil, nil, ks, &eoFJo)
+var sSLg4 = f("Tags", &ilOyN, &mlOyN, nil, kL, &eSLg4)
+var sei8U = s(&iei8U, &mei8U, nil, kT, &eei8U)
+var sPOo5 = f("ResourceCollectionType", &iYZkW, &mYZkW, &t40, ke, &ePOo5)
+var s99fw = f("NextToken", &iasKR, nil, &t42, ks, &e99fw)
+var sr9Kw = s(&ir9Kw, &mr9Kw, nil, kT, &er9Kw)
+var sNQgn = f("CloudFormation", &itT7g, &mtT7g, nil, kL, &eNQgn)
+var sKALy = f("Service", &i8HDS, &m8HDS, nil, kL, &eKALy)
+var sqOS4 = f("NextToken", &iasKR, nil, nil, ks, &eqOS4)
+var sImgt = f("Tags", &ilOyN, &mlOyN, nil, kL, &eImgt)
+var sXABI = s(&iXABI, nil, nil, kT, &eXABI)
+var sd6Rt = s(&id6Rt, &md6Rt, nil, kT, &ed6Rt)
+var s21nq = f("ServiceIntegration", &iBmhT, &mBmhT, nil, kT, &e21nq)
+var sB1wF = s(&iB1wF, &mB1wF, nil, kT, &eB1wF)
+var sueUp = f("NextToken", &iasKR, nil, &t42, ks, &eueUp)
+var sVm8K = s(&iVm8K, &mVm8K, nil, kT, &eVm8K)
+var shlWM = f("ResourceCollection", &i6fn2, &m6fn2, nil, kT, &ehlWM)
+var sbpEG = f("Status", &ikuX7, &mkuX7, nil, ke, &ebpEG)
+var suZef = f("Costs", &i509P, &m509P, nil, kL, &euZef)
+var sDQsG = f("TimeRange", &imqVe, &mmqVe, nil, kT, &eDQsG)
+var sxzYM = f("TotalCost", &iBbwy, nil, nil, kx, &exzYM)
+var sdM0r = f("NextToken", &iasKR, nil, nil, ks, &edM0r)
+var snnZo = s(&innZo, &mnnZo, nil, kT, &ennZo)
+var smp4w = f("ResourceCollectionType", &iYZkW, &mYZkW, &t40, ke, &emp4w)
+var siDkw = f("NextToken", &iasKR, nil, &t42, ks, &eiDkw)
+var s38GC = s(&i38GC, &m38GC, nil, kT, &e38GC)
+var s4a9t = f("ResourceCollection", &iKm2c, &mKm2c, nil, kT, &e4a9t)
+var sjeZH = f("NextToken", &iasKR, nil, nil, ks, &ejeZH)
+var sGS5t = s(&iGS5t, &mGS5t, nil, kT, &eGS5t)
+var sesnq = f("InsightId", &iokXf, nil, &t40, ks, &eesnq)
+var sxaUS = f("StartTimeRange", &iFy2g, &mFy2g, nil, kT, &exaUS)
+var sWzo0 = f("MaxResults", &icLEC, nil, nil, ki, &eWzo0)
+var sVQed = f("NextToken", &iasKR, nil, nil, ks, &eVQed)
+var sXpLE = f("AccountId", &i4vtH, nil, nil, ks, &eXpLE)
+var sJDh9 = f("Filters", &iTRfC, &mTRfC, nil, kT, &eJDh9)
+var sKqQf = s(&iKqQf, &mKqQf, nil, kT, &eKqQf)
+var sgqE7 = f("ProactiveAnomalies", &i1jev, &m1jev, nil, kL, &egqE7)
+var sVDqs = f("ReactiveAnomalies", &iUe8z, &mUe8z, nil, kL, &eVDqs)
+var sUQwF = f("NextToken", &iasKR, nil, nil, ks, &eUQwF)
+var sFrIA = s(&iFrIA, &mFrIA, nil, kT, &eFrIA)
+var sfCS2 = f("InsightId", &iokXf, nil, nil, ks, &efCS2)
+var sdK34 = f("MaxResults", &ixl6U, nil, nil, ki, &edK34)
+var sXVzd = f("NextToken", &iasKR, nil, nil, ks, &eXVzd)
+var sFEO4 = s(&iFEO4, &mFEO4, nil, kT, &eFEO4)
+var sQS60 = f("InsightId", &iokXf, nil, nil, ks, &eQS60)
+var sb966 = f("AnomalousLogGroups", &iSRNx, &mSRNx, nil, kL, &eb966)
+var s4LbJ = f("NextToken", &iasKR, nil, nil, ks, &e4LbJ)
+var s3bYG = s(&i3bYG, &m3bYG, nil, kT, &e3bYG)
+var s0TIZ = f("Filters", &iCfHV, &mCfHV, nil, kT, &e0TIZ)
+var sF9FV = f("MaxResults", &ikdGN, nil, nil, ki, &eF9FV)
+var s8MAH = f("NextToken", &iasKR, nil, nil, ks, &e8MAH)
+var sW9c7 = f("AccountId", &i4vtH, nil, nil, ks, &eW9c7)
+var shuFl = s(&ihuFl, &mhuFl, nil, kT, &ehuFl)
+var sHePd = f("Events", &izw7a, &mzw7a, nil, kL, &eHePd)
+var shYFS = f("NextToken", &iasKR, nil, nil, ks, &ehYFS)
+var sGc5k = s(&iGc5k, &mGc5k, nil, kT, &eGc5k)
+var syUT0 = f("StatusFilter", &i4hgi, &m4hgi, nil, kT, &eyUT0)
+var sP9DU = f("MaxResults", &iKqx7, nil, nil, ki, &eP9DU)
+var sr2oV = f("NextToken", &iasKR, nil, nil, ks, &er2oV)
+var su0yw = s(&iu0yw, &mu0yw, nil, kT, &eu0yw)
+var sZwCv = f("ProactiveInsights", &idwjr, &mdwjr, nil, kL, &eZwCv)
+var sPsuR = f("ReactiveInsights", &iR10z, &mR10z, nil, kL, &ePsuR)
+var s98Y8 = f("NextToken", &iasKR, nil, nil, ks, &e98Y8)
+var sbJeD = s(&ibJeD, &mbJeD, nil, kT, &ebJeD)
+var sMT01 = f("Filters", &ioibC, &moibC, nil, kT, &eMT01)
+var sCRnR = f("MaxResults", &i5zxs, nil, nil, ki, &eCRnR)
+var sJx8w = f("NextToken", &iasKR, nil, nil, ks, &eJx8w)
+var s8bPh = s(&i8bPh, &m8bPh, nil, kT, &e8bPh)
+var s0WVt = f("MonitoredResourceIdentifiers", &itIW2, &mtIW2, nil, kL, &e0WVt)
+var sGY7C = f("NextToken", &iasKR, nil, nil, ks, &eGY7C)
+var sZdZq = s(&iZdZq, &mZdZq, nil, kT, &eZdZq)
+var shliS = f("NextToken", &iasKR, nil, nil, ks, &ehliS)
+var sC53x = s(&iC53x, &mC53x, nil, kT, &eC53x)
+var sUlHM = f("Channels", &iR0QY, &mR0QY, nil, kL, &eUlHM)
+var s2CN7 = f("NextToken", &iasKR, nil, nil, ks, &e2CN7)
+var sFT8r = s(&iFT8r, &mFT8r, nil, kT, &eFT8r)
+var ssWVr = f("StatusFilter", &i4hgi, &m4hgi, nil, kT, &esWVr)
+var srl3w = f("MaxResults", &iKqx7, nil, nil, ki, &erl3w)
+var s3Uyg = f("AccountIds", &i5py4, &m5py4, nil, kL, &e3Uyg)
+var sfufk = f("OrganizationalUnitIds", &iqx7R, &mqx7R, nil, kL, &efufk)
+var siWNT = f("NextToken", &iasKR, nil, nil, ks, &eiWNT)
+var st0L1 = s(&it0L1, &mt0L1, nil, kT, &et0L1)
+var sZRRY = f("ProactiveInsights", &iZ9YR, &mZ9YR, nil, kL, &eZRRY)
+var sYsJV = f("ReactiveInsights", &i7RGT, &m7RGT, nil, kL, &eYsJV)
+var sGbWQ = f("NextToken", &iasKR, nil, nil, ks, &eGbWQ)
+var sH7b7 = s(&iH7b7, &mH7b7, nil, kT, &eH7b7)
+var sjp3b = f("InsightId", &iokXf, nil, nil, ks, &ejp3b)
+var sCS0U = f("NextToken", &iasKR, nil, nil, ks, &eCS0U)
+var srvNw = f("Locale", &i41er, &m41er, nil, ke, &ervNw)
+var sXWUS = f("AccountId", &i4vtH, nil, nil, ks, &eXWUS)
+var snd0R = s(&ind0R, &mnd0R, nil, kT, &end0R)
+var sElsL = f("Recommendations", &i1Hws, &m1Hws, nil, kL, &eElsL)
+var sBMuk = f("NextToken", &iasKR, nil, nil, ks, &eBMuk)
+var sgVmi = s(&igVmi, &mgVmi, nil, kT, &egVmi)
+var sgooc = f("InsightFeedback", &iOc0L, &mOc0L, nil, kT, &egooc)
+var svEIU = s(&ivEIU, nil, nil, kT, &evEIU)
+var sLhbh = s(&iLhbh, &mLhbh, nil, kT, &eLhbh)
+var scWBC = f("Id", &iYiTI, nil, &t40, ks, &ecWBC)
+var sOoMK = s(&iOoMK, nil, nil, kT, &eOoMK)
+var sYfM7 = s(&iYfM7, &mYfM7, nil, kT, &eYfM7)
+var sgnqf = f("StartTimeRange", &iFy2g, &mFy2g, nil, kT, &egnqf)
+var sGtE9 = f("Filters", &iLF7V, &mLF7V, nil, kT, &eGtE9)
+var sfg2u = f("MaxResults", &iJN23, nil, nil, ki, &efg2u)
+var s81md = f("NextToken", &iasKR, nil, nil, ks, &e81md)
+var shGzP = f("Type", &iryLN, &mryLN, nil, ke, &ehGzP)
+var sDe9D = s(&iDe9D, &mDe9D, nil, kT, &eDe9D)
+var s9fZh = f("ProactiveInsights", &idwjr, &mdwjr, nil, kL, &e9fZh)
+var snG2p = f("ReactiveInsights", &iR10z, &mR10z, nil, kL, &enG2p)
+var sw7Wk = f("NextToken", &iasKR, nil, nil, ks, &ew7Wk)
+var sUu61 = s(&iUu61, &mUu61, nil, kT, &eUu61)
+var slc8O = f("AccountIds", &ih6Bd, &mh6Bd, nil, kL, &elc8O)
+var semkW = f("StartTimeRange", &iFy2g, &mFy2g, nil, kT, &eemkW)
+var smyZg = f("Filters", &i4MVp, &m4MVp, nil, kT, &emyZg)
+var smeFy = f("MaxResults", &i4f5E, nil, nil, ki, &emeFy)
+var syLcL = f("NextToken", &iasKR, nil, nil, ks, &eyLcL)
+var s5NRk = f("Type", &iryLN, &mryLN, nil, ke, &e5NRk)
+var sDkks = s(&iDkks, &mDkks, nil, kT, &eDkks)
+var sQRYl = f("ProactiveInsights", &idwjr, &mdwjr, nil, kL, &eQRYl)
+var sTi13 = f("ReactiveInsights", &iR10z, &mR10z, nil, kL, &eTi13)
+var s4pyD = f("NextToken", &iasKR, nil, nil, ks, &e4pyD)
+var sD0nt = s(&iD0nt, &mD0nt, nil, kT, &eD0nt)
+var s9m84 = f("ResourceCollection", &i6fn2, &m6fn2, nil, kT, &e9m84)
+var sjuaG = f("ClientToken", &iMQq9, nil, nil, ks, &ejuaG)
+var s6EXw = s(&i6EXw, nil, nil, kT, &e6EXw)
+var s7Mpt = s(&i7Mpt, &m7Mpt, nil, kT, &e7Mpt)
+var s4WkC = f("EventSources", &iBo8i, &mBo8i, nil, kT, &e4WkC)
+var shT63 = s(&ihT63, nil, nil, kT, &ehT63)
+var s9G6m = s(&i9G6m, &m9G6m, nil, kT, &e9G6m)
+var syyYo = f("Action", &iGDgG, &mGDgG, nil, ke, &eyyYo)
+var sZnt0 = f("ResourceCollection", &iQRO4, &mQRO4, nil, kT, &eZnt0)
+var sTAnV = s(&iTAnV, nil, nil, kT, &eTAnV)
+var svqY1 = s(&ivqY1, &mvqY1, nil, kT, &evqY1)
+var sT6qm = f("ServiceIntegration", &iE0DI, &mE0DI, nil, kT, &eT6qm)
+var sCXcv = s(&iCXcv, nil, nil, kT, &eCXcv)
+
+var AddNotificationChannel = &spw6g
+
+var DeleteInsight = &sJh6i
+
+var DescribeAccountHealth = &sPxPe
+
+var DescribeAccountOverview = &sIumn
+
+var DescribeAnomaly = &seEuq
+
+var DescribeEventSourcesConfig = &swDSw
+
+var DescribeFeedback = &s0rFQ
+
+var DescribeInsight = &srBkt
+
+var DescribeOrganizationHealth = &shEDx
+
+var DescribeOrganizationOverview = &sOwp3
+
+var DescribeOrganizationResourceCollectionHealth = &sEBeU
+
+var DescribeResourceCollectionHealth = &sYZ4z
+
+var DescribeServiceIntegration = &scXlR
+
+var GetCostEstimation = &sruMd
+
+var GetResourceCollection = &sV7I1
+
+var ListAnomaliesForInsight = &svJ6U
+
+var ListAnomalousLogGroups = &sxe63
+
+var ListEvents = &sF2TR
+
+var ListInsights = &sqKL1
+
+var ListMonitoredResources = &sYXmN
+
+var ListNotificationChannels = &sJjnL
+
+var ListOrganizationInsights = &sv95s
+
+var ListRecommendations = &sMRc5
+
+var PutFeedback = &sIVgl
+
+var RemoveNotificationChannel = &sSc1g
+
+var SearchInsights = &sfgub
+
+var SearchOrganizationInsights = &s23p8
+
+var StartCostEstimation = &sGHE9
+
+var UpdateEventSourcesConfig = &sZqzT
+
+var UpdateResourceCollection = &sHGnF
+
+var UpdateServiceIntegration = &sRGD2
+
+var _CapstoneControlPlaneService = &sXnjS
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AccountHealth = &sxqG2
+var AccountHealth_AccountId = &sOoBC
+var AccountHealth_Insight = &sEZSu
+
+var _AccountHealths = &sFj5P
+var _AccountHealths_member = &setEA
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var AccountInsightHealth = &sYOBw
+var AccountInsightHealth_OpenProactiveInsights = &s5YrT
+var AccountInsightHealth_OpenReactiveInsights = &sQAwk
+
+var AmazonCodeGuruProfilerIntegration = &sDdCR
+var AmazonCodeGuruProfilerIntegration_Status = &sSfEq
+
+var _AnalyzedResourceCount = &sYfc4
+
+var AnomalousLogGroup = &sCHEZ
+var AnomalousLogGroup_LogGroupName = &spKaU
+var AnomalousLogGroup_ImpactStartTime = &sTMmD
+var AnomalousLogGroup_ImpactEndTime = &stvDI
+var AnomalousLogGroup_NumberOfLogLinesScanned = &s7sWJ
+var AnomalousLogGroup_LogAnomalyShowcases = &siFYm
+
+var _AnomalousLogGroups = &sSRNx
+var _AnomalousLogGroups_member = &szoxd
+
+var _AnomalyDescription = &sey3p
+
+var _AnomalyId = &sGqkD
+
+var _AnomalyLimit = &sfOOE
+
+var _AnomalyName = &sUuoq
+
+var AnomalyReportedTimeRange = &s876S
+var AnomalyReportedTimeRange_OpenTime = &sX095
+var AnomalyReportedTimeRange_CloseTime = &svqLL
+
+var AnomalyResource = &spFGF
+var AnomalyResource_Name = &sfGTQ
+var AnomalyResource_Type = &sCeMY
+
+var _AnomalyResources = &sv2fU
+var _AnomalyResources_member = &sqgeC
+
+var AnomalySeverity = &slSTr
+var AnomalySeverity_LOW = &swyvX
+var AnomalySeverity_MEDIUM = &se55d
+var AnomalySeverity_HIGH = &swNOJ
+
+var _AnomalySource = &sW5SQ
+
+var AnomalySourceDetails = &sl49F
+var AnomalySourceDetails_CloudWatchMetrics = &s5wBE
+var AnomalySourceDetails_PerformanceInsightsMetrics = &sQQPN
+
+var AnomalySourceMetadata = &sKjdG
+var AnomalySourceMetadata_Source = &sBws2
+var AnomalySourceMetadata_SourceResourceName = &sU1bm
+var AnomalySourceMetadata_SourceResourceType = &sxJAV
+
+var AnomalyStatus = &snIC8
+var AnomalyStatus_ONGOING = &s4KCR
+var AnomalyStatus_CLOSED = &sDg0n
+
+var AnomalyTimeRange = &sc4o1
+var AnomalyTimeRange_StartTime = &s7G8z
+var AnomalyTimeRange_EndTime = &swmAX
+
+var AnomalyType = &sIBjH
+var AnomalyType_CAUSAL = &sBYdB
+var AnomalyType_CONTEXTUAL = &suWMi
+
+var _AppBoundaryKey = &s0L2T
+
+var _AssociatedResourceArns = &s2mze
+var _AssociatedResourceArns_member = &sMi03
+
+var _AwsAccountId = &s4vtH
+
+var _Channels = &sR0QY
+var _Channels_member = &sBnMm
+
+var _ClientToken = &sMQq9
+
+var CloudFormationCollection = &sbOpt
+var CloudFormationCollection_StackNames = &szptU
+
+var CloudFormationCollectionFilter = &supao
+var CloudFormationCollectionFilter_StackNames = &seQo4
+
+var CloudFormationCostEstimationResourceCollectionFilter = &sAGjY
+var CloudFormationCostEstimationResourceCollectionFilter_StackNames = &siKRo
+
+var CloudFormationHealth = &slTrd
+var CloudFormationHealth_StackName = &sDn33
+var CloudFormationHealth_Insight = &sfUPf
+var CloudFormationHealth_AnalyzedResourceCount = &s4u5B
+
+var _CloudFormationHealths = &stT7g
+var _CloudFormationHealths_member = &sCIzb
+
+var CloudWatchMetricDataStatusCode = &seCF9
+var CloudWatchMetricDataStatusCode_COMPLETE = &sBsD8
+var CloudWatchMetricDataStatusCode_INTERNAL_ERROR = &sk2ii
+var CloudWatchMetricDataStatusCode_PARTIAL_DATA = &sl8Ck
+
+var CloudWatchMetricsDataSummary = &sTMcd
+var CloudWatchMetricsDataSummary_TimestampMetricValuePairList = &sXDSN
+var CloudWatchMetricsDataSummary_StatusCode = &sXRgx
+
+var CloudWatchMetricsDetail = &sU9eb
+var CloudWatchMetricsDetail_MetricName = &smvCq
+var CloudWatchMetricsDetail_Namespace = &sjkO1
+var CloudWatchMetricsDetail_Dimensions = &siEGL
+var CloudWatchMetricsDetail_Stat = &seF2O
+var CloudWatchMetricsDetail_Unit = &sJRN9
+var CloudWatchMetricsDetail_Period = &seLCI
+var CloudWatchMetricsDetail_MetricDataSummary = &sus82
+
+var _CloudWatchMetricsDetails = &skYeC
+var _CloudWatchMetricsDetails_member = &skeNk
+
+var CloudWatchMetricsDimension = &sfKQM
+var CloudWatchMetricsDimension_Name = &suQ1u
+var CloudWatchMetricsDimension_Value = &sjIS5
+
+var _CloudWatchMetricsDimensionName = &s64jY
+
+var _CloudWatchMetricsDimensions = &sWqRz
+var _CloudWatchMetricsDimensions_member = &skzG2
+
+var _CloudWatchMetricsDimensionValue = &spjBU
+
+var _CloudWatchMetricsMetricName = &sixqY
+
+var _CloudWatchMetricsNamespace = &sQQTt
+
+var _CloudWatchMetricsPeriod = &sBuCb
+
+var CloudWatchMetricsStat = &snmC5
+var CloudWatchMetricsStat_SUM = &sbsrt
+var CloudWatchMetricsStat_AVERAGE = &sVKxd
+var CloudWatchMetricsStat_SAMPLE_COUNT = &sFI4F
+var CloudWatchMetricsStat_MINIMUM = &s83KH
+var CloudWatchMetricsStat_MAXIMUM = &soRnb
+var CloudWatchMetricsStat_P99 = &sM1S4
+var CloudWatchMetricsStat_P90 = &szArN
+var CloudWatchMetricsStat_P50 = &s4Dv6
+
+var _CloudWatchMetricsUnit = &sQrng
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var _Cost = &sBbwy
+
+var CostEstimationResourceCollectionFilter = &s6fn2
+var CostEstimationResourceCollectionFilter_CloudFormation = &spLl9
+var CostEstimationResourceCollectionFilter_Tags = &s3KMd
+
+var _CostEstimationServiceResourceCount = &sIeDv
+
+var CostEstimationServiceResourceState = &sY43B
+var CostEstimationServiceResourceState_ACTIVE = &sNBEY
+var CostEstimationServiceResourceState_INACTIVE = &s5s4S
+
+var _CostEstimationStackNames = &sMl6R
+var _CostEstimationStackNames_member = &s81uE
+
+var CostEstimationStatus = &skuX7
+var CostEstimationStatus_ONGOING = &s9kFv
+var CostEstimationStatus_COMPLETED = &sV0zL
+
+var _CostEstimationTagValues = &sjZ9y
+var _CostEstimationTagValues_member = &sJvgQ
+
+var CostEstimationTimeRange = &smqVe
+var CostEstimationTimeRange_StartTime = &sKgAo
+var CostEstimationTimeRange_EndTime = &sOEKE
+
+var EndTimeRange = &sNCjX
+var EndTimeRange_FromTime = &si7ww
+var EndTimeRange_ToTime = &sDmnt
+
+var _ErrorMessageString = &sQh9f
+
+var _ErrorNameString = &shzbE
+
+var _ErrorQuotaCodeString = &sI3wb
+
+var _ErrorServiceCodeString = &sNij3
+
+var Event = &so44t
+var Event_ResourceCollection = &sRfyC
+var Event_Id = &sKlGb
+var Event_Time = &sSTla
+var Event_EventSource = &s5skQ
+var Event_Name = &sut1L
+var Event_DataSource = &sLmi2
+var Event_EventClass = &sEeQj
+var Event_Resources = &snMmE
+
+var EventClass = &sB59d
+var EventClass_INFRASTRUCTURE = &sXkes
+var EventClass_DEPLOYMENT = &sZFiD
+var EventClass_SECURITY_CHANGE = &sGftt
+var EventClass_CONFIG_CHANGE = &sbZTD
+var EventClass_SCHEMA_CHANGE = &s1owg
+
+var EventDataSource = &sluDD
+var EventDataSource_AWS_CLOUD_TRAIL = &sVfFt
+var EventDataSource_AWS_CODE_DEPLOY = &ssGDl
+
+var _EventId = &sHUnT
+
+var _EventName = &s4AmB
+
+var EventResource = &s12Er
+var EventResource_Type = &sebf8
+var EventResource_Name = &s0F4v
+var EventResource_Arn = &sxCTc
+
+var _EventResourceArn = &smkU2
+
+var _EventResourceName = &stVrM
+
+var _EventResources = &som9C
+var _EventResources_member = &sqbIa
+
+var _EventResourceType = &sOBa9
+
+var _Events = &szw7a
+var _Events_member = &sw92U
+
+var _EventSource = &sRTRU
+
+var EventSourceOptInStatus = &s0FQG
+var EventSourceOptInStatus_ENABLED = &sSjxG
+var EventSourceOptInStatus_DISABLED = &srSjD
+
+var EventSourcesConfig = &sBo8i
+var EventSourcesConfig_AmazonCodeGuruProfiler = &sROhu
+
+var EventTimeRange = &sHIrK
+var EventTimeRange_FromTime = &smE3W
+var EventTimeRange_ToTime = &sMAZ3
+
+var _Explanation = &sVTso
+
+var _InsightDescription = &sFJGZ
+
+var InsightFeedback = &sOc0L
+var InsightFeedback_Id = &sPcC6
+var InsightFeedback_Feedback = &s5huO
+
+var InsightFeedbackOption = &sW4T8
+var InsightFeedbackOption_VALID_COLLECTION = &sA2bA
+var InsightFeedbackOption_RECOMMENDATION_USEFUL = &sGcSg
+var InsightFeedbackOption_ALERT_TOO_SENSITIVE = &saLfi
+var InsightFeedbackOption_DATA_NOISY_ANOMALY = &shTA9
+var InsightFeedbackOption_DATA_INCORRECT = &smylu
+
+var InsightHealth = &s9p3s
+var InsightHealth_OpenProactiveInsights = &sJYLS
+var InsightHealth_OpenReactiveInsights = &snzGh
+var InsightHealth_MeanTimeToRecoverInMilliseconds = &sCrQc
+
+var _InsightId = &sokXf
+
+var _InsightName = &sKiqU
+
+var _InsightSeverities = &s2ebi
+var _InsightSeverities_member = &sT71T
+
+var InsightSeverity = &sZRyn
+var InsightSeverity_LOW = &srjYq
+var InsightSeverity_MEDIUM = &syCr6
+var InsightSeverity_HIGH = &sORmT
+
+var InsightStatus = &s7vIh
+var InsightStatus_ONGOING = &sj7to
+var InsightStatus_CLOSED = &sT1dj
+
+var _InsightStatuses = &ssyJu
+var _InsightStatuses_member = &sZcxu
+
+var InsightTimeRange = &sVARh
+var InsightTimeRange_StartTime = &sOaev
+var InsightTimeRange_EndTime = &sx34Z
+
+var InsightType = &sryLN
+var InsightType_REACTIVE = &szgUP
+var InsightType_PROACTIVE = &sp68K
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RetryAfterSeconds = &s0cRp
+
+var _KMSKeyId = &sB9xG
+
+var KMSServerSideEncryptionIntegration = &sLWlL
+var KMSServerSideEncryptionIntegration_KMSKeyId = &sLMqU
+var KMSServerSideEncryptionIntegration_OptInStatus = &sqYK8
+var KMSServerSideEncryptionIntegration_Type = &s3lLl
+
+var KMSServerSideEncryptionIntegrationConfig = &smppi
+var KMSServerSideEncryptionIntegrationConfig_KMSKeyId = &sAxdm
+var KMSServerSideEncryptionIntegrationConfig_OptInStatus = &suhuG
+var KMSServerSideEncryptionIntegrationConfig_Type = &srj1j
+
+var ListAnomaliesForInsightFilters = &sTRfC
+var ListAnomaliesForInsightFilters_ServiceCollection = &sQ9CZ
+
+var _ListAnomaliesForInsightMaxResults = &scLEC
+
+var _ListAnomalousLogGroupsMaxResults = &sxl6U
+
+var ListEventsFilters = &sCfHV
+var ListEventsFilters_InsightId = &swdY7
+var ListEventsFilters_EventTimeRange = &siJ83
+var ListEventsFilters_EventClass = &sl4Vl
+var ListEventsFilters_EventSource = &sjXD5
+var ListEventsFilters_DataSource = &sKG3n
+var ListEventsFilters_ResourceCollection = &sbZ9H
+
+var _ListEventsMaxResults = &skdGN
+
+var _ListInsightsAccountIdList = &s5py4
+var _ListInsightsAccountIdList_member = &sKQUf
+
+var ListInsightsAnyStatusFilter = &sJtZn
+var ListInsightsAnyStatusFilter_Type = &sbNft
+var ListInsightsAnyStatusFilter_StartTimeRange = &sguqm
+
+var ListInsightsClosedStatusFilter = &sED3S
+var ListInsightsClosedStatusFilter_Type = &sKASo
+var ListInsightsClosedStatusFilter_EndTimeRange = &sOZzp
+
+var _ListInsightsMaxResults = &sKqx7
+
+var ListInsightsOngoingStatusFilter = &sqgOY
+var ListInsightsOngoingStatusFilter_Type = &sEDSy
+
+var _ListInsightsOrganizationalUnitIdList = &sqx7R
+var _ListInsightsOrganizationalUnitIdList_member = &sM95E
+
+var ListInsightsStatusFilter = &s4hgi
+var ListInsightsStatusFilter_Ongoing = &sVUre
+var ListInsightsStatusFilter_Closed = &sXOed
+var ListInsightsStatusFilter_Any = &s3jGg
+
+var ListMonitoredResourcesFilters = &soibC
+var ListMonitoredResourcesFilters_ResourcePermission = &s3ZED
+var ListMonitoredResourcesFilters_ResourceTypeFilters = &sZxQG
+
+var _ListMonitoredResourcesMaxResults = &s5zxs
+
+var Locale = &s41er
+var Locale_DE_DE = &sfPTc
+var Locale_EN_US = &sU6uh
+var Locale_EN_GB = &sCYDC
+var Locale_ES_ES = &sX9Sd
+var Locale_FR_FR = &sptbV
+var Locale_IT_IT = &s0ZUl
+var Locale_JA_JP = &sF11i
+var Locale_KO_KR = &skKgV
+var Locale_PT_BR = &sut0G
+var Locale_ZH_CN = &sLFUM
+var Locale_ZH_TW = &s9PLN
+
+var LogAnomalyClass = &sI5ld
+var LogAnomalyClass_LogStreamName = &sGgWV
+var LogAnomalyClass_LogAnomalyType = &sAwYX
+var LogAnomalyClass_LogAnomalyToken = &ssiME
+var LogAnomalyClass_LogEventId = &sFNoB
+var LogAnomalyClass_Explanation = &sIfGr
+var LogAnomalyClass_NumberOfLogLinesOccurrences = &sSFqL
+var LogAnomalyClass_LogEventTimestamp = &s05xi
+
+var _LogAnomalyClasses = &sLOW3
+var _LogAnomalyClasses_member = &soLXs
+
+var LogAnomalyShowcase = &sB4mZ
+var LogAnomalyShowcase_LogAnomalyClasses = &sk591
+
+var _LogAnomalyShowcases = &sT7fj
+var _LogAnomalyShowcases_member = &sNgCG
+
+var _LogAnomalyToken = &sJ0kk
+
+var LogAnomalyType = &s6u6l
+var LogAnomalyType_KEYWORD = &sY492
+var LogAnomalyType_KEYWORD_TOKEN = &s6csY
+var LogAnomalyType_FORMAT = &squ7B
+var LogAnomalyType_HTTP_CODE = &sqzBb
+var LogAnomalyType_BLOCK_FORMAT = &suKTA
+var LogAnomalyType_NUMERICAL_POINT = &sCcGg
+var LogAnomalyType_NUMERICAL_NAN = &sx5Z9
+var LogAnomalyType_NEW_FIELD_NAME = &shVyG
+
+var _LogEventId = &sncXC
+
+var _LogGroupName = &sVpG3
+
+var LogsAnomalyDetectionIntegration = &sgyF4
+var LogsAnomalyDetectionIntegration_OptInStatus = &sCAzK
+
+var LogsAnomalyDetectionIntegrationConfig = &sqHeo
+var LogsAnomalyDetectionIntegrationConfig_OptInStatus = &sBqyD
+
+var _LogStreamName = &ssFAF
+
+var _MeanTimeToRecoverInMilliseconds = &syNcJ
+
+var _MetricValue = &sIRbA
+
+var MonitoredResourceIdentifier = &sPGfN
+var MonitoredResourceIdentifier_MonitoredResourceName = &sVEaj
+var MonitoredResourceIdentifier_Type = &sq3fh
+var MonitoredResourceIdentifier_ResourcePermission = &sSDWA
+var MonitoredResourceIdentifier_LastUpdated = &sbRhS
+var MonitoredResourceIdentifier_ResourceCollection = &sfP40
+
+var _MonitoredResourceIdentifiers = &stIW2
+var _MonitoredResourceIdentifiers_member = &s0zOD
+
+var _MonitoredResourceName = &sM3F3
+
+var NotificationChannel = &sCnIN
+var NotificationChannel_Id = &sOyRw
+var NotificationChannel_Config = &sPAgx
+
+var NotificationChannelConfig = &sluK1
+var NotificationChannelConfig_Sns = &snhZI
+var NotificationChannelConfig_Filters = &scZM6
+
+var _NotificationChannelId = &sYiTI
+
+var NotificationFilterConfig = &sKkHU
+var NotificationFilterConfig_Severities = &sOmbl
+var NotificationFilterConfig_MessageTypes = &sGsvy
+
+var NotificationMessageType = &s99hv
+var NotificationMessageType_NEW_INSIGHT = &sD9s9
+var NotificationMessageType_CLOSED_INSIGHT = &sPupi
+var NotificationMessageType_NEW_ASSOCIATION = &sosXL
+var NotificationMessageType_SEVERITY_UPGRADED = &scjoM
+var NotificationMessageType_NEW_RECOMMENDATION = &sD9OF
+
+var _NotificationMessageTypes = &s9jEq
+var _NotificationMessageTypes_member = &s8PEL
+
+var _NumberOfLogLinesOccurrences = &szq8C
+
+var _NumberOfLogLinesScanned = &svlB0
+
+var _NumMetricsAnalyzed = &sd8dT
+
+var _NumOpenProactiveInsights = &sIdhD
+
+var _NumOpenReactiveInsights = &scImE
+
+var _NumProactiveInsights = &sFCUX
+
+var _NumReactiveInsights = &sAF77
+
+var OpsCenterIntegration = &sVT0f
+var OpsCenterIntegration_OptInStatus = &sTz6F
+
+var OpsCenterIntegrationConfig = &sbTW8
+var OpsCenterIntegrationConfig_OptInStatus = &szqD6
+
+var OptInStatus = &snfFK
+var OptInStatus_ENABLED = &sHPti
+var OptInStatus_DISABLED = &sdzy0
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitIdList = &sKc4p
+var _OrganizationalUnitIdList_member = &sbevF
+
+var _OrganizationResourceCollectionMaxResults = &sOQwu
+
+var OrganizationResourceCollectionType = &s31YT
+var OrganizationResourceCollectionType_AWS_CLOUD_FORMATION = &sjGZe
+var OrganizationResourceCollectionType_AWS_SERVICE = &s465p
+var OrganizationResourceCollectionType_AWS_ACCOUNT = &sZz0p
+var OrganizationResourceCollectionType_AWS_TAGS = &s1JKx
+
+var _PerformanceInsightsMetricDimension = &s2B1n
+
+var PerformanceInsightsMetricDimensionGroup = &sL1ii
+var PerformanceInsightsMetricDimensionGroup_Group = &sMBdQ
+var PerformanceInsightsMetricDimensionGroup_Dimensions = &sNmk3
+var PerformanceInsightsMetricDimensionGroup_Limit = &sKdSf
+
+var _PerformanceInsightsMetricDimensions = &syofT
+var _PerformanceInsightsMetricDimensions_member = &sEjrA
+
+var _PerformanceInsightsMetricDisplayName = &sz4OD
+
+var _PerformanceInsightsMetricFilterKey = &snODa
+
+var _PerformanceInsightsMetricFilterMap = &sfgCO
+var _PerformanceInsightsMetricFilterMap_key = &s7yaR
+var _PerformanceInsightsMetricFilterMap_value = &sUzBV
+
+var _PerformanceInsightsMetricFilterValue = &sGnXo
+
+var _PerformanceInsightsMetricGroup = &sl6lj
+
+var _PerformanceInsightsMetricLimitInteger = &sSXWr
+
+var _PerformanceInsightsMetricName = &sRz6r
+
+var PerformanceInsightsMetricQuery = &sTH3r
+var PerformanceInsightsMetricQuery_Metric = &sPMmJ
+var PerformanceInsightsMetricQuery_GroupBy = &ssR0u
+var PerformanceInsightsMetricQuery_Filter = &soSFC
+
+var PerformanceInsightsMetricsDetail = &sJhGW
+var PerformanceInsightsMetricsDetail_MetricDisplayName = &sNH4R
+var PerformanceInsightsMetricsDetail_Unit = &suULd
+var PerformanceInsightsMetricsDetail_MetricQuery = &s5Ifs
+var PerformanceInsightsMetricsDetail_ReferenceData = &sIYeJ
+var PerformanceInsightsMetricsDetail_StatsAtAnomaly = &sjI3i
+var PerformanceInsightsMetricsDetail_StatsAtBaseline = &spIl3
+
+var _PerformanceInsightsMetricsDetails = &srHbN
+var _PerformanceInsightsMetricsDetails_member = &suS5V
+
+var _PerformanceInsightsMetricUnit = &sEq1x
+
+var PerformanceInsightsReferenceComparisonValues = &s6lCI
+var PerformanceInsightsReferenceComparisonValues_ReferenceScalar = &stq7D
+var PerformanceInsightsReferenceComparisonValues_ReferenceMetric = &sDkgm
+
+var PerformanceInsightsReferenceData = &sswRG
+var PerformanceInsightsReferenceData_Name = &sf3Wc
+var PerformanceInsightsReferenceData_ComparisonValues = &sEuAy
+
+var _PerformanceInsightsReferenceDataList = &sAKv7
+var _PerformanceInsightsReferenceDataList_member = &saf9z
+
+var PerformanceInsightsReferenceMetric = &s0wTX
+var PerformanceInsightsReferenceMetric_MetricQuery = &sezVD
+
+var _PerformanceInsightsReferenceName = &sflaK
+
+var PerformanceInsightsReferenceScalar = &sfFNJ
+var PerformanceInsightsReferenceScalar_Value = &sahAl
+
+var PerformanceInsightsStat = &sUZVQ
+var PerformanceInsightsStat_Type = &s5fIM
+var PerformanceInsightsStat_Value = &sN5hQ
+
+var _PerformanceInsightsStats = &sfi0q
+var _PerformanceInsightsStats_member = &sCDut
+
+var _PerformanceInsightsStatType = &sxsZu
+
+var _PerformanceInsightsValueDouble = &sdOKV
+
+var PredictionTimeRange = &s8SiN
+var PredictionTimeRange_StartTime = &slwgM
+var PredictionTimeRange_EndTime = &snKgX
+
+var _ProactiveAnomalies = &s1jev
+var _ProactiveAnomalies_member = &sCzqK
+
+var ProactiveAnomaly = &sV4DA
+var ProactiveAnomaly_Id = &sgY7f
+var ProactiveAnomaly_Severity = &s43C7
+var ProactiveAnomaly_Status = &sBgIv
+var ProactiveAnomaly_UpdateTime = &sxj65
+var ProactiveAnomaly_AnomalyTimeRange = &sCMk0
+var ProactiveAnomaly_AnomalyReportedTimeRange = &slTAm
+var ProactiveAnomaly_PredictionTimeRange = &sohbp
+var ProactiveAnomaly_SourceDetails = &sNiTH
+var ProactiveAnomaly_AssociatedInsightId = &sD04j
+var ProactiveAnomaly_ResourceCollection = &sqJmt
+var ProactiveAnomaly_Limit = &ss4tT
+var ProactiveAnomaly_SourceMetadata = &s79W0
+var ProactiveAnomaly_AnomalyResources = &sFIPM
+var ProactiveAnomaly_Description = &sqCdT
+
+var ProactiveAnomalySummary = &senmW
+var ProactiveAnomalySummary_Id = &s1lXu
+var ProactiveAnomalySummary_Severity = &sRQhe
+var ProactiveAnomalySummary_Status = &sngXv
+var ProactiveAnomalySummary_UpdateTime = &sKwV4
+var ProactiveAnomalySummary_AnomalyTimeRange = &sUEDh
+var ProactiveAnomalySummary_AnomalyReportedTimeRange = &skntp
+var ProactiveAnomalySummary_PredictionTimeRange = &sSP4U
+var ProactiveAnomalySummary_SourceDetails = &sZgRY
+var ProactiveAnomalySummary_AssociatedInsightId = &sJO1l
+var ProactiveAnomalySummary_ResourceCollection = &s3vtK
+var ProactiveAnomalySummary_Limit = &sXQdf
+var ProactiveAnomalySummary_SourceMetadata = &sScyL
+var ProactiveAnomalySummary_AnomalyResources = &sNBwv
+var ProactiveAnomalySummary_Description = &szSvw
+
+var ProactiveInsight = &swpic
+var ProactiveInsight_Id = &sgTyJ
+var ProactiveInsight_Name = &s8HNu
+var ProactiveInsight_Severity = &smrkQ
+var ProactiveInsight_Status = &sLXZI
+var ProactiveInsight_InsightTimeRange = &s5zhT
+var ProactiveInsight_PredictionTimeRange = &snzH8
+var ProactiveInsight_ResourceCollection = &sanw9
+var ProactiveInsight_SsmOpsItemId = &sF2fd
+var ProactiveInsight_Description = &spScL
+
+var _ProactiveInsights = &sdwjr
+var _ProactiveInsights_member = &s32pT
+
+var ProactiveInsightSummary = &s2Unu
+var ProactiveInsightSummary_Id = &sPeKN
+var ProactiveInsightSummary_Name = &sIeZl
+var ProactiveInsightSummary_Severity = &sW9Dn
+var ProactiveInsightSummary_Status = &sHq9C
+var ProactiveInsightSummary_InsightTimeRange = &sY5hR
+var ProactiveInsightSummary_PredictionTimeRange = &sR7oT
+var ProactiveInsightSummary_ResourceCollection = &s9PyH
+var ProactiveInsightSummary_ServiceCollection = &syK5o
+var ProactiveInsightSummary_AssociatedResourceArns = &sRO1V
+
+var _ProactiveOrganizationInsights = &sZ9YR
+var _ProactiveOrganizationInsights_member = &sUpgR
+
+var ProactiveOrganizationInsightSummary = &sbEGD
+var ProactiveOrganizationInsightSummary_Id = &selRO
+var ProactiveOrganizationInsightSummary_AccountId = &sqqG7
+var ProactiveOrganizationInsightSummary_OrganizationalUnitId = &sepca
+var ProactiveOrganizationInsightSummary_Name = &snaQv
+var ProactiveOrganizationInsightSummary_Severity = &s0UXR
+var ProactiveOrganizationInsightSummary_Status = &s4R5B
+var ProactiveOrganizationInsightSummary_InsightTimeRange = &sdNa0
+var ProactiveOrganizationInsightSummary_PredictionTimeRange = &stoEF
+var ProactiveOrganizationInsightSummary_ResourceCollection = &sqfIR
+var ProactiveOrganizationInsightSummary_ServiceCollection = &smPWv
+
+var _ReactiveAnomalies = &sUe8z
+var _ReactiveAnomalies_member = &steyr
+
+var ReactiveAnomaly = &s1ZJe
+var ReactiveAnomaly_Id = &so2Co
+var ReactiveAnomaly_Severity = &strlw
+var ReactiveAnomaly_Status = &s6ppg
+var ReactiveAnomaly_AnomalyTimeRange = &sep06
+var ReactiveAnomaly_AnomalyReportedTimeRange = &sa1KR
+var ReactiveAnomaly_SourceDetails = &s5Gd1
+var ReactiveAnomaly_AssociatedInsightId = &sWYre
+var ReactiveAnomaly_ResourceCollection = &sxUpR
+var ReactiveAnomaly_Type = &sjxfX
+var ReactiveAnomaly_Name = &sFwz7
+var ReactiveAnomaly_Description = &syLKM
+var ReactiveAnomaly_CausalAnomalyId = &sJHyo
+var ReactiveAnomaly_AnomalyResources = &sft35
+
+var ReactiveAnomalySummary = &sAZl8
+var ReactiveAnomalySummary_Id = &sNjPP
+var ReactiveAnomalySummary_Severity = &s86AL
+var ReactiveAnomalySummary_Status = &s20oh
+var ReactiveAnomalySummary_AnomalyTimeRange = &sOAv5
+var ReactiveAnomalySummary_AnomalyReportedTimeRange = &su39J
+var ReactiveAnomalySummary_SourceDetails = &sGC99
+var ReactiveAnomalySummary_AssociatedInsightId = &sEJCV
+var ReactiveAnomalySummary_ResourceCollection = &si1iA
+var ReactiveAnomalySummary_Type = &swJUf
+var ReactiveAnomalySummary_Name = &sqzP4
+var ReactiveAnomalySummary_Description = &stSGw
+var ReactiveAnomalySummary_CausalAnomalyId = &s4ljS
+var ReactiveAnomalySummary_AnomalyResources = &sr3zq
+
+var ReactiveInsight = &sgpKf
+var ReactiveInsight_Id = &smivp
+var ReactiveInsight_Name = &syIIn
+var ReactiveInsight_Severity = &s2roo
+var ReactiveInsight_Status = &sFtR2
+var ReactiveInsight_InsightTimeRange = &sizB6
+var ReactiveInsight_ResourceCollection = &sNmBc
+var ReactiveInsight_SsmOpsItemId = &sN94M
+var ReactiveInsight_Description = &sLTwq
+
+var _ReactiveInsights = &sR10z
+var _ReactiveInsights_member = &sciNS
+
+var ReactiveInsightSummary = &sZxHo
+var ReactiveInsightSummary_Id = &seWeY
+var ReactiveInsightSummary_Name = &s0991
+var ReactiveInsightSummary_Severity = &s3nJk
+var ReactiveInsightSummary_Status = &sC2CA
+var ReactiveInsightSummary_InsightTimeRange = &sisBx
+var ReactiveInsightSummary_ResourceCollection = &s26cW
+var ReactiveInsightSummary_ServiceCollection = &sGFA6
+var ReactiveInsightSummary_AssociatedResourceArns = &saF8Y
+
+var _ReactiveOrganizationInsights = &s7RGT
+var _ReactiveOrganizationInsights_member = &sEREc
+
+var ReactiveOrganizationInsightSummary = &sbQCK
+var ReactiveOrganizationInsightSummary_Id = &sQq1L
+var ReactiveOrganizationInsightSummary_AccountId = &sW97a
+var ReactiveOrganizationInsightSummary_OrganizationalUnitId = &sou1i
+var ReactiveOrganizationInsightSummary_Name = &sA7Av
+var ReactiveOrganizationInsightSummary_Severity = &sP3oF
+var ReactiveOrganizationInsightSummary_Status = &sDnQe
+var ReactiveOrganizationInsightSummary_InsightTimeRange = &s041h
+var ReactiveOrganizationInsightSummary_ResourceCollection = &sopyz
+var ReactiveOrganizationInsightSummary_ServiceCollection = &sVAVY
+
+var Recommendation = &sQRQl
+var Recommendation_Description = &sWWFx
+var Recommendation_Link = &s9mOp
+var Recommendation_Name = &sC5Wl
+var Recommendation_Reason = &sSFju
+var Recommendation_RelatedEvents = &sw6FM
+var Recommendation_RelatedAnomalies = &szlKB
+var Recommendation_Category = &sBXqo
+
+var _RecommendationCategory = &sAXaW
+
+var _RecommendationDescription = &soqVq
+
+var _RecommendationLink = &sDhmb
+
+var _RecommendationName = &syqup
+
+var _RecommendationReason = &sB2I8
+
+var _RecommendationRelatedAnomalies = &sQ20q
+var _RecommendationRelatedAnomalies_member = &scjsG
+
+var RecommendationRelatedAnomaly = &s8dr0
+var RecommendationRelatedAnomaly_Resources = &spwGc
+var RecommendationRelatedAnomaly_SourceDetails = &sfasn
+var RecommendationRelatedAnomaly_AnomalyId = &stM1s
+
+var RecommendationRelatedAnomalyResource = &s7Yph
+var RecommendationRelatedAnomalyResource_Name = &swvQD
+var RecommendationRelatedAnomalyResource_Type = &swRQK
+
+var _RecommendationRelatedAnomalyResourceName = &swR3r
+
+var _RecommendationRelatedAnomalyResources = &sIGvV
+var _RecommendationRelatedAnomalyResources_member = &slGBB
+
+var _RecommendationRelatedAnomalyResourceType = &sLZaW
+
+var RecommendationRelatedAnomalySourceDetail = &s5twL
+var RecommendationRelatedAnomalySourceDetail_CloudWatchMetrics = &s99rX
+
+var RecommendationRelatedCloudWatchMetricsSourceDetail = &sPdH6
+var RecommendationRelatedCloudWatchMetricsSourceDetail_MetricName = &si9Iw
+var RecommendationRelatedCloudWatchMetricsSourceDetail_Namespace = &sFk9s
+
+var _RecommendationRelatedCloudWatchMetricsSourceDetails = &s2bIJ
+var _RecommendationRelatedCloudWatchMetricsSourceDetails_member = &sGPku
+
+var _RecommendationRelatedCloudWatchMetricsSourceMetricName = &sF1qg
+
+var _RecommendationRelatedCloudWatchMetricsSourceNamespace = &sOfP8
+
+var RecommendationRelatedEvent = &sRRYY
+var RecommendationRelatedEvent_Name = &s07Eo
+var RecommendationRelatedEvent_Resources = &s4G7y
+
+var _RecommendationRelatedEventName = &sXUC9
+
+var RecommendationRelatedEventResource = &syEJT
+var RecommendationRelatedEventResource_Name = &saAq8
+var RecommendationRelatedEventResource_Type = &s4hKv
+
+var _RecommendationRelatedEventResourceName = &sGpFt
+
+var _RecommendationRelatedEventResources = &sASW5
+var _RecommendationRelatedEventResources_member = &sLocM
+
+var _RecommendationRelatedEventResourceType = &s8oOB
+
+var _RecommendationRelatedEvents = &sSt8J
+var _RecommendationRelatedEvents_member = &ssVJH
+
+var _Recommendations = &s1Hws
+var _Recommendations_member = &sLMYZ
+
+var _RelatedAnomalySourceDetails = &s2gxW
+var _RelatedAnomalySourceDetails_member = &s9jFm
+
+var _ResourceArn = &sL3Ec
+
+var ResourceCollection = &sjxC0
+var ResourceCollection_CloudFormation = &s6xgK
+var ResourceCollection_Tags = &sZS7Q
+
+var ResourceCollectionFilter = &sKm2c
+var ResourceCollectionFilter_CloudFormation = &suP19
+var ResourceCollectionFilter_Tags = &sMoNv
+
+var ResourceCollectionType = &sYZkW
+var ResourceCollectionType_AWS_CLOUD_FORMATION = &siDns
+var ResourceCollectionType_AWS_SERVICE = &s7fOO
+var ResourceCollectionType_AWS_TAGS = &s3UKp
+
+var _ResourceHours = &shacv
+
+var _ResourceIdString = &sdZFA
+
+var _ResourceIdType = &sOzJw
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var ResourcePermission = &sWlFb
+var ResourcePermission_FULL_PERMISSION = &s9tYM
+var ResourcePermission_MISSING_PERMISSION = &sFsHY
+
+var _ResourceType = &sgfo9
+
+var ResourceTypeFilter = &sxJmr
+var ResourceTypeFilter_LOG_GROUPS = &sFxTy
+var ResourceTypeFilter_CLOUDFRONT_DISTRIBUTION = &salVr
+var ResourceTypeFilter_DYNAMODB_TABLE = &sf5Ym
+var ResourceTypeFilter_EC2_NAT_GATEWAY = &sLmMs
+var ResourceTypeFilter_ECS_CLUSTER = &szDMC
+var ResourceTypeFilter_ECS_SERVICE = &s59AQ
+var ResourceTypeFilter_EKS_CLUSTER = &sSzMM
+var ResourceTypeFilter_ELASTIC_BEANSTALK_ENVIRONMENT = &sPHs7
+var ResourceTypeFilter_ELASTIC_LOAD_BALANCER_LOAD_BALANCER = &sIGUW
+var ResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER = &s3Jih
+var ResourceTypeFilter_ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP = &sJLm1
+var ResourceTypeFilter_ELASTICACHE_CACHE_CLUSTER = &sNg4I
+var ResourceTypeFilter_ELASTICSEARCH_DOMAIN = &sDqnG
+var ResourceTypeFilter_KINESIS_STREAM = &sZNvd
+var ResourceTypeFilter_LAMBDA_FUNCTION = &s1zN0
+var ResourceTypeFilter_OPEN_SEARCH_SERVICE_DOMAIN = &s83YO
+var ResourceTypeFilter_RDS_DB_INSTANCE = &svZNQ
+var ResourceTypeFilter_RDS_DB_CLUSTER = &sCMhk
+var ResourceTypeFilter_REDSHIFT_CLUSTER = &sO66R
+var ResourceTypeFilter_ROUTE53_HOSTED_ZONE = &svplb
+var ResourceTypeFilter_ROUTE53_HEALTH_CHECK = &sUYIh
+var ResourceTypeFilter_S3_BUCKET = &siyLc
+var ResourceTypeFilter_SAGEMAKER_ENDPOINT = &sj0xa
+var ResourceTypeFilter_SNS_TOPIC = &sdGpL
+var ResourceTypeFilter_SQS_QUEUE = &scrcx
+var ResourceTypeFilter_STEP_FUNCTIONS_ACTIVITY = &swEQ4
+var ResourceTypeFilter_STEP_FUNCTIONS_STATE_MACHINE = &skYX9
+
+var _ResourceTypeFilters = &sCDIq
+var _ResourceTypeFilters_member = &s1zui
+
+var _RetryAfterSeconds = &sidPf
+
+var _SearchInsightsAccountIdList = &sh6Bd
+var _SearchInsightsAccountIdList_member = &srEzU
+
+var SearchInsightsFilters = &sLF7V
+var SearchInsightsFilters_Severities = &sXSib
+var SearchInsightsFilters_Statuses = &s5rNb
+var SearchInsightsFilters_ResourceCollection = &sFtEi
+var SearchInsightsFilters_ServiceCollection = &s1afI
+
+var _SearchInsightsMaxResults = &sJN23
+
+var SearchOrganizationInsightsFilters = &s4MVp
+var SearchOrganizationInsightsFilters_Severities = &s4Qnt
+var SearchOrganizationInsightsFilters_Statuses = &sDYzG
+var SearchOrganizationInsightsFilters_ResourceCollection = &sp93E
+var SearchOrganizationInsightsFilters_ServiceCollection = &si0pk
+
+var _SearchOrganizationInsightsMaxResults = &s4f5E
+
+var ServerSideEncryptionType = &sJy2k
+var ServerSideEncryptionType_CUSTOMER_MANAGED_KEY = &sPJwJ
+var ServerSideEncryptionType_AWS_OWNED_KMS_KEY = &sgCb7
+
+var ServiceCollection = &sLUrC
+var ServiceCollection_ServiceNames = &s1kTb
+
+var ServiceHealth = &sGNBx
+var ServiceHealth_ServiceName = &sA6NN
+var ServiceHealth_Insight = &snK7g
+var ServiceHealth_AnalyzedResourceCount = &soULR
+
+var _ServiceHealths = &s8HDS
+var _ServiceHealths_member = &sQe6b
+
+var ServiceInsightHealth = &s02DC
+var ServiceInsightHealth_OpenProactiveInsights = &sLaYs
+var ServiceInsightHealth_OpenReactiveInsights = &s9URD
+
+var ServiceIntegrationConfig = &sBmhT
+var ServiceIntegrationConfig_OpsCenter = &sQHff
+var ServiceIntegrationConfig_LogsAnomalyDetection = &sxBEY
+var ServiceIntegrationConfig_KMSServerSideEncryption = &sxyJ0
+
+var ServiceName = &sjTkv
+var ServiceName_API_GATEWAY = &sXxWO
+var ServiceName_APPLICATION_ELB = &smoJU
+var ServiceName_AUTO_SCALING_GROUP = &sAKkR
+var ServiceName_CLOUD_FRONT = &s0bOP
+var ServiceName_DYNAMO_DB = &sbZwX
+var ServiceName_EC2 = &slwg5
+var ServiceName_ECS = &sIiPR
+var ServiceName_EKS = &sgobO
+var ServiceName_ELASTIC_BEANSTALK = &sWfkB
+var ServiceName_ELASTI_CACHE = &sF4iN
+var ServiceName_ELB = &s45we
+var ServiceName_ES = &shGSC
+var ServiceName_KINESIS = &sjte7
+var ServiceName_LAMBDA = &sJJsu
+var ServiceName_NAT_GATEWAY = &spnZB
+var ServiceName_NETWORK_ELB = &si9st
+var ServiceName_RDS = &sRffE
+var ServiceName_REDSHIFT = &s9Ywc
+var ServiceName_ROUTE_53 = &s2GGt
+var ServiceName_S3 = &sKKbh
+var ServiceName_SAGE_MAKER = &safB6
+var ServiceName_SNS = &smbli
+var ServiceName_SQS = &ss2Y6
+var ServiceName_STEP_FUNCTIONS = &sVUF7
+var ServiceName_SWF = &sLK5I
+
+var _ServiceNames = &sgQMm
+var _ServiceNames_member = &sinOo
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ServiceResourceCost = &sl0gH
+var ServiceResourceCost_Type = &sg1fk
+var ServiceResourceCost_State = &sZcnd
+var ServiceResourceCost_Count = &sPe3L
+var ServiceResourceCost_UnitCost = &sES01
+var ServiceResourceCost_Cost = &s4DvF
+
+var _ServiceResourceCosts = &s509P
+var _ServiceResourceCosts_member = &syffq
+
+var SnsChannelConfig = &soXCr
+var SnsChannelConfig_TopicArn = &sOHfx
+
+var _SsmOpsItemId = &sMCBg
+
+var _StackName = &srQMd
+
+var _StackNames = &srweO
+var _StackNames_member = &seZ0I
+
+var StartTimeRange = &sFy2g
+var StartTimeRange_FromTime = &sqDRs
+var StartTimeRange_ToTime = &sB4AZ
+
+var TagCollection = &sWm5i
+var TagCollection_AppBoundaryKey = &smdY7
+var TagCollection_TagValues = &sZ6Bn
+
+var TagCollectionFilter = &sXujT
+var TagCollectionFilter_AppBoundaryKey = &sT1qb
+var TagCollectionFilter_TagValues = &sgZIe
+
+var _TagCollectionFilters = &sQbgl
+var _TagCollectionFilters_member = &sAT9R
+
+var _TagCollections = &syp5o
+var _TagCollections_member = &sRGVz
+
+var TagCostEstimationResourceCollectionFilter = &spMrv
+var TagCostEstimationResourceCollectionFilter_AppBoundaryKey = &sdH8G
+var TagCostEstimationResourceCollectionFilter_TagValues = &sG4sn
+
+var _TagCostEstimationResourceCollectionFilters = &saLxn
+var _TagCostEstimationResourceCollectionFilters_member = &sO11q
+
+var TagHealth = &s6A7z
+var TagHealth_AppBoundaryKey = &si0My
+var TagHealth_TagValue = &s458V
+var TagHealth_Insight = &scHlV
+var TagHealth_AnalyzedResourceCount = &seBYy
+
+var _TagHealths = &slOyN
+var _TagHealths_member = &sRabH
+
+var _TagValue = &sH8rv
+
+var _TagValues = &svlfW
+var _TagValues_member = &sn2zU
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_QuotaCode = &ssNRa
+var ThrottlingException_ServiceCode = &sh3rv
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var _Timestamp = &snIVj
+
+var TimestampMetricValuePair = &sac5d
+var TimestampMetricValuePair_Timestamp = &sTiu1
+var TimestampMetricValuePair_MetricValue = &sKg3x
+
+var _TimestampMetricValuePairList = &sST9C
+var _TimestampMetricValuePairList_member = &sbK3t
+
+var _TopicArn = &sOgSO
+
+var UpdateCloudFormationCollectionFilter = &sWdO5
+var UpdateCloudFormationCollectionFilter_StackNames = &sSXus
+
+var UpdateResourceCollectionAction = &sGDgG
+var UpdateResourceCollectionAction_ADD = &sVfz5
+var UpdateResourceCollectionAction_REMOVE = &s1ATV
+
+var UpdateResourceCollectionFilter = &sQRO4
+var UpdateResourceCollectionFilter_CloudFormation = &sOQi4
+var UpdateResourceCollectionFilter_Tags = &s5kJP
+
+var UpdateServiceIntegrationConfig = &sE0DI
+var UpdateServiceIntegrationConfig_OpsCenter = &sItpe
+var UpdateServiceIntegrationConfig_LogsAnomalyDetection = &sAUEN
+var UpdateServiceIntegrationConfig_KMSServerSideEncryption = &sSuty
+
+var _UpdateStackNames = &scyYw
+var _UpdateStackNames_member = &sSFqS
+
+var UpdateTagCollectionFilter = &scLEN
+var UpdateTagCollectionFilter_AppBoundaryKey = &shPBn
+var UpdateTagCollectionFilter_TagValues = &sqrSz
+
+var _UpdateTagCollectionFilters = &swcK3
+var _UpdateTagCollectionFilters_member = &sVp2X
+
+var _UpdateTagValues = &si109
+var _UpdateTagValues_member = &swHB1
+
+var _UuidNextToken = &sasKR
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_Fields = &sPlHw
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFields = &sZSIT
+var _ValidationExceptionFields_member = &scTtF
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_INVALID_PARAMETER_COMBINATION = &sUmPd
+var ValidationExceptionReason_PARAMETER_INCONSISTENT_WITH_SERVICE_STATE = &sX0HZ
+
+var AddNotificationChannelRequest = &sDYIt
+var AddNotificationChannelRequest_Config = &s4mVT
+
+var AddNotificationChannelResponse = &sAZWu
+var AddNotificationChannelResponse_Id = &sKnhq
+
+var DeleteInsightRequest = &sOewd
+var DeleteInsightRequest_Id = &sv8ZC
+
+var DeleteInsightResponse = &s6KDs
+
+var DescribeAccountHealthRequest = &sIw4j
+
+var DescribeAccountHealthResponse = &sXIjR
+var DescribeAccountHealthResponse_OpenReactiveInsights = &sYBoh
+var DescribeAccountHealthResponse_OpenProactiveInsights = &sbSpU
+var DescribeAccountHealthResponse_MetricsAnalyzed = &scunn
+var DescribeAccountHealthResponse_ResourceHours = &sQXQO
+var DescribeAccountHealthResponse_AnalyzedResourceCount = &sHvjj
+
+var DescribeAccountOverviewRequest = &sAgFx
+var DescribeAccountOverviewRequest_FromTime = &s1If0
+var DescribeAccountOverviewRequest_ToTime = &ss3pa
+
+var DescribeAccountOverviewResponse = &s3KwK
+var DescribeAccountOverviewResponse_ReactiveInsights = &sPU4J
+var DescribeAccountOverviewResponse_ProactiveInsights = &sitzK
+var DescribeAccountOverviewResponse_MeanTimeToRecoverInMilliseconds = &s2Uon
+
+var DescribeAnomalyRequest = &svbyF
+var DescribeAnomalyRequest_Id = &slMPf
+var DescribeAnomalyRequest_AccountId = &slIDw
+
+var DescribeAnomalyResponse = &s7dql
+var DescribeAnomalyResponse_ProactiveAnomaly = &sA411
+var DescribeAnomalyResponse_ReactiveAnomaly = &swm95
+
+var DescribeEventSourcesConfigRequest = &sn0da
+
+var DescribeEventSourcesConfigResponse = &suojA
+var DescribeEventSourcesConfigResponse_EventSources = &s5v2a
+
+var DescribeFeedbackRequest = &sRuiJ
+var DescribeFeedbackRequest_InsightId = &seAm0
+
+var DescribeFeedbackResponse = &szfYN
+var DescribeFeedbackResponse_InsightFeedback = &sMzWe
+
+var DescribeInsightRequest = &sJsmI
+var DescribeInsightRequest_Id = &sQ4Ut
+var DescribeInsightRequest_AccountId = &s7G3X
+
+var DescribeInsightResponse = &scVmU
+var DescribeInsightResponse_ProactiveInsight = &sgomf
+var DescribeInsightResponse_ReactiveInsight = &sKezL
+
+var DescribeOrganizationHealthRequest = &srqXd
+var DescribeOrganizationHealthRequest_AccountIds = &soS10
+var DescribeOrganizationHealthRequest_OrganizationalUnitIds = &sMA6U
+
+var DescribeOrganizationHealthResponse = &sA9Ij
+var DescribeOrganizationHealthResponse_OpenReactiveInsights = &sgXPC
+var DescribeOrganizationHealthResponse_OpenProactiveInsights = &s8w0E
+var DescribeOrganizationHealthResponse_MetricsAnalyzed = &sJdbI
+var DescribeOrganizationHealthResponse_ResourceHours = &s8hd6
+
+var DescribeOrganizationOverviewRequest = &sCRTG
+var DescribeOrganizationOverviewRequest_FromTime = &sAANS
+var DescribeOrganizationOverviewRequest_ToTime = &svebW
+var DescribeOrganizationOverviewRequest_AccountIds = &syCBv
+var DescribeOrganizationOverviewRequest_OrganizationalUnitIds = &skm6N
+
+var DescribeOrganizationOverviewResponse = &sZXjB
+var DescribeOrganizationOverviewResponse_ReactiveInsights = &spnCV
+var DescribeOrganizationOverviewResponse_ProactiveInsights = &sjAn2
+
+var DescribeOrganizationResourceCollectionHealthRequest = &sb1J6
+var DescribeOrganizationResourceCollectionHealthRequest_OrganizationResourceCollectionType = &sNUmx
+var DescribeOrganizationResourceCollectionHealthRequest_AccountIds = &sBWV5
+var DescribeOrganizationResourceCollectionHealthRequest_OrganizationalUnitIds = &s64Il
+var DescribeOrganizationResourceCollectionHealthRequest_NextToken = &sipLx
+var DescribeOrganizationResourceCollectionHealthRequest_MaxResults = &syzGz
+
+var DescribeOrganizationResourceCollectionHealthResponse = &sKj94
+var DescribeOrganizationResourceCollectionHealthResponse_CloudFormation = &sWqOo
+var DescribeOrganizationResourceCollectionHealthResponse_Service = &sFLyr
+var DescribeOrganizationResourceCollectionHealthResponse_Account = &s99JI
+var DescribeOrganizationResourceCollectionHealthResponse_NextToken = &soFJo
+var DescribeOrganizationResourceCollectionHealthResponse_Tags = &sSLg4
+
+var DescribeResourceCollectionHealthRequest = &sei8U
+var DescribeResourceCollectionHealthRequest_ResourceCollectionType = &sPOo5
+var DescribeResourceCollectionHealthRequest_NextToken = &s99fw
+
+var DescribeResourceCollectionHealthResponse = &sr9Kw
+var DescribeResourceCollectionHealthResponse_CloudFormation = &sNQgn
+var DescribeResourceCollectionHealthResponse_Service = &sKALy
+var DescribeResourceCollectionHealthResponse_NextToken = &sqOS4
+var DescribeResourceCollectionHealthResponse_Tags = &sImgt
+
+var DescribeServiceIntegrationRequest = &sXABI
+
+var DescribeServiceIntegrationResponse = &sd6Rt
+var DescribeServiceIntegrationResponse_ServiceIntegration = &s21nq
+
+var GetCostEstimationRequest = &sB1wF
+var GetCostEstimationRequest_NextToken = &sueUp
+
+var GetCostEstimationResponse = &sVm8K
+var GetCostEstimationResponse_ResourceCollection = &shlWM
+var GetCostEstimationResponse_Status = &sbpEG
+var GetCostEstimationResponse_Costs = &suZef
+var GetCostEstimationResponse_TimeRange = &sDQsG
+var GetCostEstimationResponse_TotalCost = &sxzYM
+var GetCostEstimationResponse_NextToken = &sdM0r
+
+var GetResourceCollectionRequest = &snnZo
+var GetResourceCollectionRequest_ResourceCollectionType = &smp4w
+var GetResourceCollectionRequest_NextToken = &siDkw
+
+var GetResourceCollectionResponse = &s38GC
+var GetResourceCollectionResponse_ResourceCollection = &s4a9t
+var GetResourceCollectionResponse_NextToken = &sjeZH
+
+var ListAnomaliesForInsightRequest = &sGS5t
+var ListAnomaliesForInsightRequest_InsightId = &sesnq
+var ListAnomaliesForInsightRequest_StartTimeRange = &sxaUS
+var ListAnomaliesForInsightRequest_MaxResults = &sWzo0
+var ListAnomaliesForInsightRequest_NextToken = &sVQed
+var ListAnomaliesForInsightRequest_AccountId = &sXpLE
+var ListAnomaliesForInsightRequest_Filters = &sJDh9
+
+var ListAnomaliesForInsightResponse = &sKqQf
+var ListAnomaliesForInsightResponse_ProactiveAnomalies = &sgqE7
+var ListAnomaliesForInsightResponse_ReactiveAnomalies = &sVDqs
+var ListAnomaliesForInsightResponse_NextToken = &sUQwF
+
+var ListAnomalousLogGroupsRequest = &sFrIA
+var ListAnomalousLogGroupsRequest_InsightId = &sfCS2
+var ListAnomalousLogGroupsRequest_MaxResults = &sdK34
+var ListAnomalousLogGroupsRequest_NextToken = &sXVzd
+
+var ListAnomalousLogGroupsResponse = &sFEO4
+var ListAnomalousLogGroupsResponse_InsightId = &sQS60
+var ListAnomalousLogGroupsResponse_AnomalousLogGroups = &sb966
+var ListAnomalousLogGroupsResponse_NextToken = &s4LbJ
+
+var ListEventsRequest = &s3bYG
+var ListEventsRequest_Filters = &s0TIZ
+var ListEventsRequest_MaxResults = &sF9FV
+var ListEventsRequest_NextToken = &s8MAH
+var ListEventsRequest_AccountId = &sW9c7
+
+var ListEventsResponse = &shuFl
+var ListEventsResponse_Events = &sHePd
+var ListEventsResponse_NextToken = &shYFS
+
+var ListInsightsRequest = &sGc5k
+var ListInsightsRequest_StatusFilter = &syUT0
+var ListInsightsRequest_MaxResults = &sP9DU
+var ListInsightsRequest_NextToken = &sr2oV
+
+var ListInsightsResponse = &su0yw
+var ListInsightsResponse_ProactiveInsights = &sZwCv
+var ListInsightsResponse_ReactiveInsights = &sPsuR
+var ListInsightsResponse_NextToken = &s98Y8
+
+var ListMonitoredResourcesRequest = &sbJeD
+var ListMonitoredResourcesRequest_Filters = &sMT01
+var ListMonitoredResourcesRequest_MaxResults = &sCRnR
+var ListMonitoredResourcesRequest_NextToken = &sJx8w
+
+var ListMonitoredResourcesResponse = &s8bPh
+var ListMonitoredResourcesResponse_MonitoredResourceIdentifiers = &s0WVt
+var ListMonitoredResourcesResponse_NextToken = &sGY7C
+
+var ListNotificationChannelsRequest = &sZdZq
+var ListNotificationChannelsRequest_NextToken = &shliS
+
+var ListNotificationChannelsResponse = &sC53x
+var ListNotificationChannelsResponse_Channels = &sUlHM
+var ListNotificationChannelsResponse_NextToken = &s2CN7
+
+var ListOrganizationInsightsRequest = &sFT8r
+var ListOrganizationInsightsRequest_StatusFilter = &ssWVr
+var ListOrganizationInsightsRequest_MaxResults = &srl3w
+var ListOrganizationInsightsRequest_AccountIds = &s3Uyg
+var ListOrganizationInsightsRequest_OrganizationalUnitIds = &sfufk
+var ListOrganizationInsightsRequest_NextToken = &siWNT
+
+var ListOrganizationInsightsResponse = &st0L1
+var ListOrganizationInsightsResponse_ProactiveInsights = &sZRRY
+var ListOrganizationInsightsResponse_ReactiveInsights = &sYsJV
+var ListOrganizationInsightsResponse_NextToken = &sGbWQ
+
+var ListRecommendationsRequest = &sH7b7
+var ListRecommendationsRequest_InsightId = &sjp3b
+var ListRecommendationsRequest_NextToken = &sCS0U
+var ListRecommendationsRequest_Locale = &srvNw
+var ListRecommendationsRequest_AccountId = &sXWUS
+
+var ListRecommendationsResponse = &snd0R
+var ListRecommendationsResponse_Recommendations = &sElsL
+var ListRecommendationsResponse_NextToken = &sBMuk
+
+var PutFeedbackRequest = &sgVmi
+var PutFeedbackRequest_InsightFeedback = &sgooc
+
+var PutFeedbackResponse = &svEIU
+
+var RemoveNotificationChannelRequest = &sLhbh
+var RemoveNotificationChannelRequest_Id = &scWBC
+
+var RemoveNotificationChannelResponse = &sOoMK
+
+var SearchInsightsRequest = &sYfM7
+var SearchInsightsRequest_StartTimeRange = &sgnqf
+var SearchInsightsRequest_Filters = &sGtE9
+var SearchInsightsRequest_MaxResults = &sfg2u
+var SearchInsightsRequest_NextToken = &s81md
+var SearchInsightsRequest_Type = &shGzP
+
+var SearchInsightsResponse = &sDe9D
+var SearchInsightsResponse_ProactiveInsights = &s9fZh
+var SearchInsightsResponse_ReactiveInsights = &snG2p
+var SearchInsightsResponse_NextToken = &sw7Wk
+
+var SearchOrganizationInsightsRequest = &sUu61
+var SearchOrganizationInsightsRequest_AccountIds = &slc8O
+var SearchOrganizationInsightsRequest_StartTimeRange = &semkW
+var SearchOrganizationInsightsRequest_Filters = &smyZg
+var SearchOrganizationInsightsRequest_MaxResults = &smeFy
+var SearchOrganizationInsightsRequest_NextToken = &syLcL
+var SearchOrganizationInsightsRequest_Type = &s5NRk
+
+var SearchOrganizationInsightsResponse = &sDkks
+var SearchOrganizationInsightsResponse_ProactiveInsights = &sQRYl
+var SearchOrganizationInsightsResponse_ReactiveInsights = &sTi13
+var SearchOrganizationInsightsResponse_NextToken = &s4pyD
+
+var StartCostEstimationRequest = &sD0nt
+var StartCostEstimationRequest_ResourceCollection = &s9m84
+var StartCostEstimationRequest_ClientToken = &sjuaG
+
+var StartCostEstimationResponse = &s6EXw
+
+var UpdateEventSourcesConfigRequest = &s7Mpt
+var UpdateEventSourcesConfigRequest_EventSources = &s4WkC
+
+var UpdateEventSourcesConfigResponse = &shT63
+
+var UpdateResourceCollectionRequest = &s9G6m
+var UpdateResourceCollectionRequest_Action = &syyYo
+var UpdateResourceCollectionRequest_ResourceCollection = &sZnt0
+
+var UpdateResourceCollectionResponse = &sTAnV
+
+var UpdateServiceIntegrationRequest = &svqY1
+var UpdateServiceIntegrationRequest_ServiceIntegration = &sT6qm
+
+var UpdateServiceIntegrationResponse = &sCXcv
+
+var CapstoneControlPlaneService = &smithy.ServiceSchema{Schema: &sXnjS, Version: "2020-12-01"}

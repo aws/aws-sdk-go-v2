@@ -7,556 +7,516 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCloseTunnel                                            smithy.SchemaExtensions
-	eDescribeTunnel                                         smithy.SchemaExtensions
-	eListTagsForResource                                    smithy.SchemaExtensions
-	eListTunnels                                            smithy.SchemaExtensions
-	eOpenTunnel                                             smithy.SchemaExtensions
-	eRotateTunnelAccessToken                                smithy.SchemaExtensions
-	eTagResource                                            smithy.SchemaExtensions
-	eUntagResource                                          smithy.SchemaExtensions
-	e_IoTSecuredTunneling                                   smithy.SchemaExtensions
-	e_AmazonResourceName                                    smithy.SchemaExtensions
-	e_ClientAccessToken                                     smithy.SchemaExtensions
-	eClientMode                                             smithy.SchemaExtensions
-	eClientMode_SOURCE                                      smithy.SchemaExtensions
-	eClientMode_DESTINATION                                 smithy.SchemaExtensions
-	eClientMode_ALL                                         smithy.SchemaExtensions
-	eConnectionState                                        smithy.SchemaExtensions
-	eConnectionState_status                                 smithy.SchemaExtensions
-	eConnectionState_lastUpdatedAt                          smithy.SchemaExtensions
-	eConnectionStatus                                       smithy.SchemaExtensions
-	eConnectionStatus_CONNECTED                             smithy.SchemaExtensions
-	eConnectionStatus_DISCONNECTED                          smithy.SchemaExtensions
-	e_DateType                                              smithy.SchemaExtensions
-	e_DeleteFlag                                            smithy.SchemaExtensions
-	e_Description                                           smithy.SchemaExtensions
-	eDestinationConfig                                      smithy.SchemaExtensions
-	eDestinationConfig_thingName                            smithy.SchemaExtensions
-	eDestinationConfig_services                             smithy.SchemaExtensions
-	e_ErrorMessage                                          smithy.SchemaExtensions
-	eLimitExceededException                                 smithy.SchemaExtensions
-	eLimitExceededException_message                         smithy.SchemaExtensions
-	e_MaxResults                                            smithy.SchemaExtensions
-	e_NextToken                                             smithy.SchemaExtensions
-	eResourceNotFoundException                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                      smithy.SchemaExtensions
-	e_Service                                               smithy.SchemaExtensions
-	e_ServiceList                                           smithy.SchemaExtensions
-	e_ServiceList_member                                    smithy.SchemaExtensions
-	eTag                                                    smithy.SchemaExtensions
-	eTag_key                                                smithy.SchemaExtensions
-	eTag_value                                              smithy.SchemaExtensions
-	e_TagKey                                                smithy.SchemaExtensions
-	e_TagKeyList                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                     smithy.SchemaExtensions
-	e_TagList                                               smithy.SchemaExtensions
-	e_TagList_member                                        smithy.SchemaExtensions
-	e_TagValue                                              smithy.SchemaExtensions
-	e_ThingName                                             smithy.SchemaExtensions
-	eTimeoutConfig                                          smithy.SchemaExtensions
-	eTimeoutConfig_maxLifetimeTimeoutMinutes                smithy.SchemaExtensions
-	e_TimeoutInMin                                          smithy.SchemaExtensions
-	eTunnel                                                 smithy.SchemaExtensions
-	eTunnel_tunnelId                                        smithy.SchemaExtensions
-	eTunnel_tunnelArn                                       smithy.SchemaExtensions
-	eTunnel_status                                          smithy.SchemaExtensions
-	eTunnel_sourceConnectionState                           smithy.SchemaExtensions
-	eTunnel_destinationConnectionState                      smithy.SchemaExtensions
-	eTunnel_description                                     smithy.SchemaExtensions
-	eTunnel_destinationConfig                               smithy.SchemaExtensions
-	eTunnel_timeoutConfig                                   smithy.SchemaExtensions
-	eTunnel_tags                                            smithy.SchemaExtensions
-	eTunnel_createdAt                                       smithy.SchemaExtensions
-	eTunnel_lastUpdatedAt                                   smithy.SchemaExtensions
-	e_TunnelArn                                             smithy.SchemaExtensions
-	e_TunnelId                                              smithy.SchemaExtensions
-	eTunnelStatus                                           smithy.SchemaExtensions
-	eTunnelStatus_OPEN                                      smithy.SchemaExtensions
-	eTunnelStatus_CLOSED                                    smithy.SchemaExtensions
-	eTunnelSummary                                          smithy.SchemaExtensions
-	eTunnelSummary_tunnelId                                 smithy.SchemaExtensions
-	eTunnelSummary_tunnelArn                                smithy.SchemaExtensions
-	eTunnelSummary_status                                   smithy.SchemaExtensions
-	eTunnelSummary_description                              smithy.SchemaExtensions
-	eTunnelSummary_createdAt                                smithy.SchemaExtensions
-	eTunnelSummary_lastUpdatedAt                            smithy.SchemaExtensions
-	e_TunnelSummaryList                                     smithy.SchemaExtensions
-	e_TunnelSummaryList_member                              smithy.SchemaExtensions
-	eCloseTunnelRequest                                     smithy.SchemaExtensions
-	eCloseTunnelRequest_tunnelId                            smithy.SchemaExtensions
-	eCloseTunnelRequest_delete                              smithy.SchemaExtensions
-	eCloseTunnelResponse                                    smithy.SchemaExtensions
-	eDescribeTunnelRequest                                  smithy.SchemaExtensions
-	eDescribeTunnelRequest_tunnelId                         smithy.SchemaExtensions
-	eDescribeTunnelResponse                                 smithy.SchemaExtensions
-	eDescribeTunnelResponse_tunnel                          smithy.SchemaExtensions
-	eListTagsForResourceRequest                             smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                 smithy.SchemaExtensions
-	eListTagsForResourceResponse                            smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                       smithy.SchemaExtensions
-	eListTunnelsRequest                                     smithy.SchemaExtensions
-	eListTunnelsRequest_thingName                           smithy.SchemaExtensions
-	eListTunnelsRequest_maxResults                          smithy.SchemaExtensions
-	eListTunnelsRequest_nextToken                           smithy.SchemaExtensions
-	eListTunnelsResponse                                    smithy.SchemaExtensions
-	eListTunnelsResponse_tunnelSummaries                    smithy.SchemaExtensions
-	eListTunnelsResponse_nextToken                          smithy.SchemaExtensions
-	eOpenTunnelRequest                                      smithy.SchemaExtensions
-	eOpenTunnelRequest_description                          smithy.SchemaExtensions
-	eOpenTunnelRequest_tags                                 smithy.SchemaExtensions
-	eOpenTunnelRequest_destinationConfig                    smithy.SchemaExtensions
-	eOpenTunnelRequest_timeoutConfig                        smithy.SchemaExtensions
-	eOpenTunnelResponse                                     smithy.SchemaExtensions
-	eOpenTunnelResponse_tunnelId                            smithy.SchemaExtensions
-	eOpenTunnelResponse_tunnelArn                           smithy.SchemaExtensions
-	eOpenTunnelResponse_sourceAccessToken                   smithy.SchemaExtensions
-	eOpenTunnelResponse_destinationAccessToken              smithy.SchemaExtensions
-	eRotateTunnelAccessTokenRequest                         smithy.SchemaExtensions
-	eRotateTunnelAccessTokenRequest_tunnelId                smithy.SchemaExtensions
-	eRotateTunnelAccessTokenRequest_clientMode              smithy.SchemaExtensions
-	eRotateTunnelAccessTokenRequest_destinationConfig       smithy.SchemaExtensions
-	eRotateTunnelAccessTokenResponse                        smithy.SchemaExtensions
-	eRotateTunnelAccessTokenResponse_tunnelArn              smithy.SchemaExtensions
-	eRotateTunnelAccessTokenResponse_sourceAccessToken      smithy.SchemaExtensions
-	eRotateTunnelAccessTokenResponse_destinationAccessToken smithy.SchemaExtensions
-	eTagResourceRequest                                     smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eTagResourceRequest_tags                                smithy.SchemaExtensions
-	eTagResourceResponse                                    smithy.SchemaExtensions
-	eUntagResourceRequest                                   smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                           smithy.SchemaExtensions
-	eUntagResourceResponse                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.iotsecuretunneling"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCloseTunnel                     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "CloseTunnel"}
-	iDescribeTunnel                  = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "DescribeTunnel"}
-	iListTagsForResource             = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ListTagsForResource"}
-	iListTunnels                     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ListTunnels"}
-	iOpenTunnel                      = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "OpenTunnel"}
-	iRotateTunnelAccessToken         = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "RotateTunnelAccessToken"}
-	iTagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagResource"}
-	iUntagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "UntagResource"}
-	i_IoTSecuredTunneling            = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "IoTSecuredTunneling"}
-	i_AmazonResourceName             = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "AmazonResourceName"}
-	i_ClientAccessToken              = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ClientAccessToken"}
-	iClientMode                      = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ClientMode"}
-	iConnectionState                 = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ConnectionState"}
-	iConnectionStatus                = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ConnectionStatus"}
-	i_DateType                       = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "DateType"}
-	i_DeleteFlag                     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "DeleteFlag"}
-	i_Description                    = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "Description"}
-	iDestinationConfig               = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "DestinationConfig"}
-	i_ErrorMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ErrorMessage"}
-	iLimitExceededException          = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "LimitExceededException"}
-	i_MaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "MaxResults"}
-	i_NextToken                      = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "NextToken"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ResourceNotFoundException"}
-	i_Service                        = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "Service"}
-	i_ServiceList                    = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ServiceList"}
-	iTag                             = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "Tag"}
-	i_TagKey                         = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagKey"}
-	i_TagKeyList                     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagKeyList"}
-	i_TagList                        = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagList"}
-	i_TagValue                       = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagValue"}
-	i_ThingName                      = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ThingName"}
-	iTimeoutConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TimeoutConfig"}
-	i_TimeoutInMin                   = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TimeoutInMin"}
-	iTunnel                          = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "Tunnel"}
-	i_TunnelArn                      = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TunnelArn"}
-	i_TunnelId                       = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TunnelId"}
-	iTunnelStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TunnelStatus"}
-	iTunnelSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TunnelSummary"}
-	i_TunnelSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TunnelSummaryList"}
-	iCloseTunnelRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "CloseTunnelRequest"}
-	iCloseTunnelResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "CloseTunnelResponse"}
-	iDescribeTunnelRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "DescribeTunnelRequest"}
-	iDescribeTunnelResponse          = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "DescribeTunnelResponse"}
-	iListTagsForResourceRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ListTagsForResourceResponse"}
-	iListTunnelsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ListTunnelsRequest"}
-	iListTunnelsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "ListTunnelsResponse"}
-	iOpenTunnelRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "OpenTunnelRequest"}
-	iOpenTunnelResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "OpenTunnelResponse"}
-	iRotateTunnelAccessTokenRequest  = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "RotateTunnelAccessTokenRequest"}
-	iRotateTunnelAccessTokenResponse = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "RotateTunnelAccessTokenResponse"}
-	iTagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagResourceRequest"}
-	iTagResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "TagResourceResponse"}
-	iUntagResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "UntagResourceRequest"}
-	iUntagResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.iotsecuretunneling", Name: "UntagResourceResponse"}
-	pUnit                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tunnels/{tunnelId}",
-	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eD3Ja,
+	eBC87,
+	eM9Sf,
+	eFvaP,
+	eh7jS,
+	eAxo2,
+	eTF9d,
+	edZFM,
+	eg6la,
+	e5dau,
+	emSPD,
+	eVprj, eplTX, ej0Hn, e9N5W,
+	eJCVz, e6Uny, euLyY,
+	eKKyN, e0gZ8, eP9CF,
+	erPZ3,
+	eF2Z1,
+	eaKgY,
+	eAnBx, eZY5S, e6ztP,
+	euPT3,
+	eeC8n, ejZ9s,
+	eXYwW,
+	eEW8R,
+	evunP, ezfzD,
+	eOT2R,
+	e8Byh, eWS9x,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eThOM,
+	ezcZA, ekuXg,
+	evSd6,
+	e2m7V, e43eB, eZbBq, e9XvC, e3U1B, eIV6n, eN1Z0, erMmo, eqXbW, exVBa, egRHc, ekqeU,
+	ep9a1,
+	epdGR,
+	ekE1W, e0AkC, eEA0L,
+	eXjdf, egZho, eBUz1, e2UOV, eE4Fz, eno5Y, eDEwx,
+	eSWRK, eqIhA,
+	ek0sv, ewI45, e9wAD,
+	ezn6v,
+	ejl8m, eegv6,
+	ejYbW, ejwqI,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	erPbO, eKioS, esmox, eIhc5,
+	ea4jG, emc1u, ekE2c,
+	eN4Pa, elmI7, ejKlT, eAmq9, ecGIp,
+	eYXqV, eFxo8, eGTB9, eu1kX, epjVW,
+	e1tUX, e6zUs, eLDtk, ew8vI,
+	eBUDj, ebDCp, efrfc, ecIcb,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var iD3Ja = n("CloseTunnel")
+var iBC87 = n("DescribeTunnel")
+var iM9Sf = n("ListTagsForResource")
+var iFvaP = n("ListTunnels")
+var ih7jS = n("OpenTunnel")
+var iAxo2 = n("RotateTunnelAccessToken")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ig6la = n("IoTSecuredTunneling")
+var i5dau = n("AmazonResourceName")
+var imSPD = n("ClientAccessToken")
+var iVprj = n("ClientMode")
+var iJCVz = n("ConnectionState")
+var iKKyN = n("ConnectionStatus")
+var irPZ3 = n("DateType")
+var iF2Z1 = n("DeleteFlag")
+var iaKgY = n("Description")
+var iAnBx = n("DestinationConfig")
+var iuPT3 = n("ErrorMessage")
+var ieC8n = n("LimitExceededException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var ivunP = n("ResourceNotFoundException")
+var iOT2R = n("Service")
+var i8Byh = n("ServiceList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iThOM = n("ThingName")
+var izcZA = n("TimeoutConfig")
+var ivSd6 = n("TimeoutInMin")
+var i2m7V = n("Tunnel")
+var ip9a1 = n("TunnelArn")
+var ipdGR = n("TunnelId")
+var ikE1W = n("TunnelStatus")
+var iXjdf = n("TunnelSummary")
+var iSWRK = n("TunnelSummaryList")
+var ik0sv = n("CloseTunnelRequest")
+var izn6v = n("CloseTunnelResponse")
+var ijl8m = n("DescribeTunnelRequest")
+var ijYbW = n("DescribeTunnelResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var irPbO = n("ListTunnelsRequest")
+var ia4jG = n("ListTunnelsResponse")
+var iN4Pa = n("OpenTunnelRequest")
+var iYXqV = n("OpenTunnelResponse")
+var i1tUX = n("RotateTunnelAccessTokenRequest")
+var iBUDj = n("RotateTunnelAccessTokenResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tunnels/{tunnelId}",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
+	URI:  "/tunnels/{tunnelId}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tunnels",
+	URI:  "/tags",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tunnels",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tunnel/{tunnelId}/rotate",
+	URI:  "/tunnels",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags",
+	URI:  "/tunnel/{tunnelId}/rotate",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/untag",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceededException",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceededException",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "delete"}}, DirectMask: 0x10}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "thingName"}}, DirectMask: 0x10}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "delete"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "thingName"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
 
-var mClientMode = smithy.SchemaMembers{List: []*smithy.Schema{&sClientMode_SOURCE, &sClientMode_DESTINATION, &sClientMode_ALL}}
-var mConnectionState = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionState_status, &sConnectionState_lastUpdatedAt}}
-var mConnectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionStatus_CONNECTED, &sConnectionStatus_DISCONNECTED}}
-var mDestinationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationConfig_thingName, &sDestinationConfig_services}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_ServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTimeoutConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeoutConfig_maxLifetimeTimeoutMinutes}}
-var mTunnel = smithy.SchemaMembers{List: []*smithy.Schema{&sTunnel_tunnelId, &sTunnel_tunnelArn, &sTunnel_status, &sTunnel_sourceConnectionState, &sTunnel_destinationConnectionState, &sTunnel_description, &sTunnel_destinationConfig, &sTunnel_timeoutConfig, &sTunnel_tags, &sTunnel_createdAt, &sTunnel_lastUpdatedAt}, Hash: &hTunnel}
-var mTunnelStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTunnelStatus_OPEN, &sTunnelStatus_CLOSED}}
-var mTunnelSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTunnelSummary_tunnelId, &sTunnelSummary_tunnelArn, &sTunnelSummary_status, &sTunnelSummary_description, &sTunnelSummary_createdAt, &sTunnelSummary_lastUpdatedAt}}
-var m_TunnelSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TunnelSummaryList_member}}
-var mCloseTunnelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCloseTunnelRequest_tunnelId, &sCloseTunnelRequest_delete}}
-var mDescribeTunnelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTunnelRequest_tunnelId}}
-var mDescribeTunnelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTunnelResponse_tunnel}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListTunnelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTunnelsRequest_thingName, &sListTunnelsRequest_maxResults, &sListTunnelsRequest_nextToken}}
-var mListTunnelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTunnelsResponse_tunnelSummaries, &sListTunnelsResponse_nextToken}}
-var mOpenTunnelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenTunnelRequest_description, &sOpenTunnelRequest_tags, &sOpenTunnelRequest_destinationConfig, &sOpenTunnelRequest_timeoutConfig}}
-var mOpenTunnelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenTunnelResponse_tunnelId, &sOpenTunnelResponse_tunnelArn, &sOpenTunnelResponse_sourceAccessToken, &sOpenTunnelResponse_destinationAccessToken}}
-var mRotateTunnelAccessTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRotateTunnelAccessTokenRequest_tunnelId, &sRotateTunnelAccessTokenRequest_clientMode, &sRotateTunnelAccessTokenRequest_destinationConfig}}
-var mRotateTunnelAccessTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRotateTunnelAccessTokenResponse_tunnelArn, &sRotateTunnelAccessTokenResponse_sourceAccessToken, &sRotateTunnelAccessTokenResponse_destinationAccessToken}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
+var mVprj = l(&splTX, &sj0Hn, &s9N5W)
+var mJCVz = l(&s6Uny, &suLyY)
+var mKKyN = l(&s0gZ8, &sP9CF)
+var mAnBx = l(&sZY5S, &s6ztP)
+var meC8n = l(&sjZ9s)
+var mvunP = l(&szfzD)
+var m8Byh = l(&sWS9x)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mzcZA = l(&skuXg)
+var m2m7V = lh(&h2m7V, &s43eB, &sZbBq, &s9XvC, &s3U1B, &sIV6n, &sN1Z0, &srMmo, &sqXbW, &sxVBa, &sgRHc, &skqeU)
+var mkE1W = l(&s0AkC, &sEA0L)
+var mXjdf = l(&sgZho, &sBUz1, &s2UOV, &sE4Fz, &sno5Y, &sDEwx)
+var mSWRK = l(&sqIhA)
+var mk0sv = l(&swI45, &s9wAD)
+var mjl8m = l(&segv6)
+var mjYbW = l(&sjwqI)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mrPbO = l(&sKioS, &ssmox, &sIhc5)
+var ma4jG = l(&smc1u, &skE2c)
+var mN4Pa = l(&slmI7, &sjKlT, &sAmq9, &scGIp)
+var mYXqV = l(&sFxo8, &sGTB9, &su1kX, &spjVW)
+var m1tUX = l(&s6zUs, &sLDtk, &sw8vI)
+var mBUDj = l(&sbDCp, &sfrfc, &scIcb)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
 
-var hTunnel = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h2m7V = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	6, 11, 0, 0, 3, 9, 0, 0, 4, 1, 0, 0, 0, 0, 0, 2, 10, 0, 0, 0, 0, 0, 0, 0,
 	7, 5, 0, 0, 8, 0, 0, 0,
 }}
 
-var sCloseTunnel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseTunnel, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCloseTunnel})
-var sDescribeTunnel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTunnel, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTunnel})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTunnels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTunnels, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListTunnels})
-var sOpenTunnel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenTunnel, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eOpenTunnel})
-var sRotateTunnelAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotateTunnelAccessToken, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eRotateTunnelAccessToken})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_IoTSecuredTunneling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IoTSecuredTunneling, Type: smithy.ShapeTypeService, Ext: &e_IoTSecuredTunneling})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_ClientAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientAccessToken, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_ClientAccessToken})
-var sClientMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientMode, Members: &mClientMode, Type: smithy.ShapeTypeEnum, Ext: &eClientMode})
-var sClientMode_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientMode_SOURCE})
-var sClientMode_DESTINATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESTINATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientMode_DESTINATION})
-var sClientMode_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientMode_ALL})
-var sConnectionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeStructure, Ext: &eConnectionState})
-var sConnectionState_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iConnectionStatus, Members: &mConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnectionState_status})
-var sConnectionState_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eConnectionState_lastUpdatedAt})
-var sConnectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionStatus, Members: &mConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnectionStatus})
-var sConnectionStatus_CONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStatus_CONNECTED})
-var sConnectionStatus_DISCONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStatus_DISCONNECTED})
-var s_DateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateType})
-var s_DeleteFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteFlag, Type: smithy.ShapeTypeBoolean, Ext: &e_DeleteFlag})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDestinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationConfig, Members: &mDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfig})
-var sDestinationConfig_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &eDestinationConfig_thingName})
-var sDestinationConfig_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eDestinationConfig_services})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_Service = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &e_Service})
-var s_ServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &e_ServiceList})
-var s_ServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &e_ServiceList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_ThingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &e_ThingName})
-var sTimeoutConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeoutConfig, Members: &mTimeoutConfig, Type: smithy.ShapeTypeStructure, Ext: &eTimeoutConfig})
-var sTimeoutConfig_maxLifetimeTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxLifetimeTimeoutMinutes", ID: &i_TimeoutInMin, Type: smithy.ShapeTypeInteger, Ext: &eTimeoutConfig_maxLifetimeTimeoutMinutes})
-var s_TimeoutInMin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeoutInMin, Type: smithy.ShapeTypeInteger, Ext: &e_TimeoutInMin})
-var sTunnel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTunnel, Members: &mTunnel, Type: smithy.ShapeTypeStructure, Ext: &eTunnel})
-var sTunnel_tunnelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelId", ID: &i_TunnelId, Type: smithy.ShapeTypeString, Ext: &eTunnel_tunnelId})
-var sTunnel_tunnelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelArn", ID: &i_TunnelArn, Type: smithy.ShapeTypeString, Ext: &eTunnel_tunnelArn})
-var sTunnel_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTunnelStatus, Members: &mTunnelStatus, Type: smithy.ShapeTypeEnum, Ext: &eTunnel_status})
-var sTunnel_sourceConnectionState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceConnectionState", ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeStructure, Ext: &eTunnel_sourceConnectionState})
-var sTunnel_destinationConnectionState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConnectionState", ID: &iConnectionState, Members: &mConnectionState, Type: smithy.ShapeTypeStructure, Ext: &eTunnel_destinationConnectionState})
-var sTunnel_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eTunnel_description})
-var sTunnel_destinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfig", ID: &iDestinationConfig, Members: &mDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eTunnel_destinationConfig})
-var sTunnel_timeoutConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutConfig", ID: &iTimeoutConfig, Members: &mTimeoutConfig, Type: smithy.ShapeTypeStructure, Ext: &eTunnel_timeoutConfig})
-var sTunnel_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTunnel_tags})
-var sTunnel_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eTunnel_createdAt})
-var sTunnel_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eTunnel_lastUpdatedAt})
-var s_TunnelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TunnelArn, Type: smithy.ShapeTypeString, Ext: &e_TunnelArn})
-var s_TunnelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TunnelId, Type: smithy.ShapeTypeString, Ext: &e_TunnelId})
-var sTunnelStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTunnelStatus, Members: &mTunnelStatus, Type: smithy.ShapeTypeEnum, Ext: &eTunnelStatus})
-var sTunnelStatus_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTunnelStatus_OPEN})
-var sTunnelStatus_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTunnelStatus_CLOSED})
-var sTunnelSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTunnelSummary, Members: &mTunnelSummary, Type: smithy.ShapeTypeStructure, Ext: &eTunnelSummary})
-var sTunnelSummary_tunnelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelId", ID: &i_TunnelId, Type: smithy.ShapeTypeString, Ext: &eTunnelSummary_tunnelId})
-var sTunnelSummary_tunnelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelArn", ID: &i_TunnelArn, Type: smithy.ShapeTypeString, Ext: &eTunnelSummary_tunnelArn})
-var sTunnelSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTunnelStatus, Members: &mTunnelStatus, Type: smithy.ShapeTypeEnum, Ext: &eTunnelSummary_status})
-var sTunnelSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eTunnelSummary_description})
-var sTunnelSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eTunnelSummary_createdAt})
-var sTunnelSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eTunnelSummary_lastUpdatedAt})
-var s_TunnelSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TunnelSummaryList, Members: &m_TunnelSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TunnelSummaryList})
-var s_TunnelSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTunnelSummary, Members: &mTunnelSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TunnelSummaryList_member})
-var sCloseTunnelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseTunnelRequest, Members: &mCloseTunnelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCloseTunnelRequest})
-var sCloseTunnelRequest_tunnelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelId", ID: &i_TunnelId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eCloseTunnelRequest_tunnelId})
-var sCloseTunnelRequest_delete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "delete", ID: &i_DeleteFlag, Traits: &t12, Type: smithy.ShapeTypeBoolean, Ext: &eCloseTunnelRequest_delete})
-var sCloseTunnelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseTunnelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCloseTunnelResponse})
-var sDescribeTunnelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTunnelRequest, Members: &mDescribeTunnelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTunnelRequest})
-var sDescribeTunnelRequest_tunnelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelId", ID: &i_TunnelId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eDescribeTunnelRequest_tunnelId})
-var sDescribeTunnelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTunnelResponse, Members: &mDescribeTunnelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTunnelResponse})
-var sDescribeTunnelResponse_tunnel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnel", ID: &iTunnel, Members: &mTunnel, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTunnelResponse_tunnel})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sListTunnelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTunnelsRequest, Members: &mListTunnelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTunnelsRequest})
-var sListTunnelsRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eListTunnelsRequest_thingName})
-var sListTunnelsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t15, Type: smithy.ShapeTypeInteger, Ext: &eListTunnelsRequest_maxResults})
-var sListTunnelsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eListTunnelsRequest_nextToken})
-var sListTunnelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTunnelsResponse, Members: &mListTunnelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTunnelsResponse})
-var sListTunnelsResponse_tunnelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelSummaries", ID: &i_TunnelSummaryList, Members: &m_TunnelSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTunnelsResponse_tunnelSummaries})
-var sListTunnelsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTunnelsResponse_nextToken})
-var sOpenTunnelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenTunnelRequest, Members: &mOpenTunnelRequest, Type: smithy.ShapeTypeStructure, Ext: &eOpenTunnelRequest})
-var sOpenTunnelRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eOpenTunnelRequest_description})
-var sOpenTunnelRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eOpenTunnelRequest_tags})
-var sOpenTunnelRequest_destinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfig", ID: &iDestinationConfig, Members: &mDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eOpenTunnelRequest_destinationConfig})
-var sOpenTunnelRequest_timeoutConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutConfig", ID: &iTimeoutConfig, Members: &mTimeoutConfig, Type: smithy.ShapeTypeStructure, Ext: &eOpenTunnelRequest_timeoutConfig})
-var sOpenTunnelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenTunnelResponse, Members: &mOpenTunnelResponse, Type: smithy.ShapeTypeStructure, Ext: &eOpenTunnelResponse})
-var sOpenTunnelResponse_tunnelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelId", ID: &i_TunnelId, Type: smithy.ShapeTypeString, Ext: &eOpenTunnelResponse_tunnelId})
-var sOpenTunnelResponse_tunnelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelArn", ID: &i_TunnelArn, Type: smithy.ShapeTypeString, Ext: &eOpenTunnelResponse_tunnelArn})
-var sOpenTunnelResponse_sourceAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceAccessToken", ID: &i_ClientAccessToken, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eOpenTunnelResponse_sourceAccessToken})
-var sOpenTunnelResponse_destinationAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationAccessToken", ID: &i_ClientAccessToken, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eOpenTunnelResponse_destinationAccessToken})
-var sRotateTunnelAccessTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotateTunnelAccessTokenRequest, Members: &mRotateTunnelAccessTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eRotateTunnelAccessTokenRequest})
-var sRotateTunnelAccessTokenRequest_tunnelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelId", ID: &i_TunnelId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eRotateTunnelAccessTokenRequest_tunnelId})
-var sRotateTunnelAccessTokenRequest_clientMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientMode", ID: &iClientMode, Members: &mClientMode, Type: smithy.ShapeTypeEnum, Ext: &eRotateTunnelAccessTokenRequest_clientMode})
-var sRotateTunnelAccessTokenRequest_destinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfig", ID: &iDestinationConfig, Members: &mDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eRotateTunnelAccessTokenRequest_destinationConfig})
-var sRotateTunnelAccessTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotateTunnelAccessTokenResponse, Members: &mRotateTunnelAccessTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eRotateTunnelAccessTokenResponse})
-var sRotateTunnelAccessTokenResponse_tunnelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunnelArn", ID: &i_TunnelArn, Type: smithy.ShapeTypeString, Ext: &eRotateTunnelAccessTokenResponse_tunnelArn})
-var sRotateTunnelAccessTokenResponse_sourceAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceAccessToken", ID: &i_ClientAccessToken, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eRotateTunnelAccessTokenResponse_sourceAccessToken})
-var sRotateTunnelAccessTokenResponse_destinationAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationAccessToken", ID: &i_ClientAccessToken, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eRotateTunnelAccessTokenResponse_destinationAccessToken})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var sD3Ja = s(&iD3Ja, nil, &t1, kO, &eD3Ja)
+var sBC87 = s(&iBC87, nil, &t2, kO, &eBC87)
+var sM9Sf = s(&iM9Sf, nil, &t3, kO, &eM9Sf)
+var sFvaP = s(&iFvaP, nil, &t4, kO, &eFvaP)
+var sh7jS = s(&ih7jS, nil, &t5, kO, &eh7jS)
+var sAxo2 = s(&iAxo2, nil, &t6, kO, &eAxo2)
+var sTF9d = s(&iTF9d, nil, &t7, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t8, kO, &edZFM)
+var sg6la = s(&ig6la, nil, nil, kV, &eg6la)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var smSPD = s(&imSPD, nil, &t9, ks, &emSPD)
+var sVprj = s(&iVprj, &mVprj, nil, ke, &eVprj)
+var splTX = f("SOURCE", &pUnit, nil, nil, kT, &eplTX)
+var sj0Hn = f("DESTINATION", &pUnit, nil, nil, kT, &ej0Hn)
+var s9N5W = f("ALL", &pUnit, nil, nil, kT, &e9N5W)
+var sJCVz = s(&iJCVz, &mJCVz, nil, kT, &eJCVz)
+var s6Uny = f("status", &iKKyN, &mKKyN, nil, ke, &e6Uny)
+var suLyY = f("lastUpdatedAt", &irPZ3, nil, nil, kt, &euLyY)
+var sKKyN = s(&iKKyN, &mKKyN, nil, ke, &eKKyN)
+var s0gZ8 = f("CONNECTED", &pUnit, nil, nil, kT, &e0gZ8)
+var sP9CF = f("DISCONNECTED", &pUnit, nil, nil, kT, &eP9CF)
+var srPZ3 = s(&irPZ3, nil, nil, kt, &erPZ3)
+var sF2Z1 = s(&iF2Z1, nil, nil, kz, &eF2Z1)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sAnBx = s(&iAnBx, &mAnBx, nil, kT, &eAnBx)
+var sZY5S = f("thingName", &iThOM, nil, nil, ks, &eZY5S)
+var s6ztP = f("services", &i8Byh, &m8Byh, nil, kL, &e6ztP)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var seC8n = s(&ieC8n, &meC8n, &t10, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var svunP = s(&ivunP, &mvunP, &t11, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sOT2R = s(&iOT2R, nil, nil, ks, &eOT2R)
+var s8Byh = s(&i8Byh, &m8Byh, nil, kL, &e8Byh)
+var sWS9x = f("member", &iOT2R, nil, nil, ks, &eWS9x)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sThOM = s(&iThOM, nil, nil, ks, &eThOM)
+var szcZA = s(&izcZA, &mzcZA, nil, kT, &ezcZA)
+var skuXg = f("maxLifetimeTimeoutMinutes", &ivSd6, nil, nil, ki, &ekuXg)
+var svSd6 = s(&ivSd6, nil, nil, ki, &evSd6)
+var s2m7V = s(&i2m7V, &m2m7V, nil, kT, &e2m7V)
+var s43eB = f("tunnelId", &ipdGR, nil, nil, ks, &e43eB)
+var sZbBq = f("tunnelArn", &ip9a1, nil, nil, ks, &eZbBq)
+var s9XvC = f("status", &ikE1W, &mkE1W, nil, ke, &e9XvC)
+var s3U1B = f("sourceConnectionState", &iJCVz, &mJCVz, nil, kT, &e3U1B)
+var sIV6n = f("destinationConnectionState", &iJCVz, &mJCVz, nil, kT, &eIV6n)
+var sN1Z0 = f("description", &iaKgY, nil, nil, ks, &eN1Z0)
+var srMmo = f("destinationConfig", &iAnBx, &mAnBx, nil, kT, &erMmo)
+var sqXbW = f("timeoutConfig", &izcZA, &mzcZA, nil, kT, &eqXbW)
+var sxVBa = f("tags", &ivT8A, &mvT8A, nil, kL, &exVBa)
+var sgRHc = f("createdAt", &irPZ3, nil, nil, kt, &egRHc)
+var skqeU = f("lastUpdatedAt", &irPZ3, nil, nil, kt, &ekqeU)
+var sp9a1 = s(&ip9a1, nil, nil, ks, &ep9a1)
+var spdGR = s(&ipdGR, nil, nil, ks, &epdGR)
+var skE1W = s(&ikE1W, &mkE1W, nil, ke, &ekE1W)
+var s0AkC = f("OPEN", &pUnit, nil, nil, kT, &e0AkC)
+var sEA0L = f("CLOSED", &pUnit, nil, nil, kT, &eEA0L)
+var sXjdf = s(&iXjdf, &mXjdf, nil, kT, &eXjdf)
+var sgZho = f("tunnelId", &ipdGR, nil, nil, ks, &egZho)
+var sBUz1 = f("tunnelArn", &ip9a1, nil, nil, ks, &eBUz1)
+var s2UOV = f("status", &ikE1W, &mkE1W, nil, ke, &e2UOV)
+var sE4Fz = f("description", &iaKgY, nil, nil, ks, &eE4Fz)
+var sno5Y = f("createdAt", &irPZ3, nil, nil, kt, &eno5Y)
+var sDEwx = f("lastUpdatedAt", &irPZ3, nil, nil, kt, &eDEwx)
+var sSWRK = s(&iSWRK, &mSWRK, nil, kL, &eSWRK)
+var sqIhA = f("member", &iXjdf, &mXjdf, nil, kT, &eqIhA)
+var sk0sv = s(&ik0sv, &mk0sv, nil, kT, &ek0sv)
+var swI45 = f("tunnelId", &ipdGR, nil, &t12, ks, &ewI45)
+var s9wAD = f("delete", &iF2Z1, nil, &t13, kz, &e9wAD)
+var szn6v = s(&izn6v, nil, nil, kT, &ezn6v)
+var sjl8m = s(&ijl8m, &mjl8m, nil, kT, &ejl8m)
+var segv6 = f("tunnelId", &ipdGR, nil, &t12, ks, &eegv6)
+var sjYbW = s(&ijYbW, &mjYbW, nil, kT, &ejYbW)
+var sjwqI = f("tunnel", &i2m7V, &m2m7V, nil, kT, &ejwqI)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &i5dau, nil, &t14, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var srPbO = s(&irPbO, &mrPbO, nil, kT, &erPbO)
+var sKioS = f("thingName", &iThOM, nil, &t15, ks, &eKioS)
+var ssmox = f("maxResults", &iXYwW, nil, &t16, ki, &esmox)
+var sIhc5 = f("nextToken", &iEW8R, nil, &t17, ks, &eIhc5)
+var sa4jG = s(&ia4jG, &ma4jG, nil, kT, &ea4jG)
+var smc1u = f("tunnelSummaries", &iSWRK, &mSWRK, nil, kL, &emc1u)
+var skE2c = f("nextToken", &iEW8R, nil, nil, ks, &ekE2c)
+var sN4Pa = s(&iN4Pa, &mN4Pa, nil, kT, &eN4Pa)
+var slmI7 = f("description", &iaKgY, nil, nil, ks, &elmI7)
+var sjKlT = f("tags", &ivT8A, &mvT8A, nil, kL, &ejKlT)
+var sAmq9 = f("destinationConfig", &iAnBx, &mAnBx, nil, kT, &eAmq9)
+var scGIp = f("timeoutConfig", &izcZA, &mzcZA, nil, kT, &ecGIp)
+var sYXqV = s(&iYXqV, &mYXqV, nil, kT, &eYXqV)
+var sFxo8 = f("tunnelId", &ipdGR, nil, nil, ks, &eFxo8)
+var sGTB9 = f("tunnelArn", &ip9a1, nil, nil, ks, &eGTB9)
+var su1kX = f("sourceAccessToken", &imSPD, nil, &t18, ks, &eu1kX)
+var spjVW = f("destinationAccessToken", &imSPD, nil, &t18, ks, &epjVW)
+var s1tUX = s(&i1tUX, &m1tUX, nil, kT, &e1tUX)
+var s6zUs = f("tunnelId", &ipdGR, nil, &t12, ks, &e6zUs)
+var sLDtk = f("clientMode", &iVprj, &mVprj, nil, ke, &eLDtk)
+var sw8vI = f("destinationConfig", &iAnBx, &mAnBx, nil, kT, &ew8vI)
+var sBUDj = s(&iBUDj, &mBUDj, nil, kT, &eBUDj)
+var sbDCp = f("tunnelArn", &ip9a1, nil, nil, ks, &ebDCp)
+var sfrfc = f("sourceAccessToken", &imSPD, nil, &t18, ks, &efrfc)
+var scIcb = f("destinationAccessToken", &imSPD, nil, &t18, ks, &ecIcb)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &i5dau, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &i5dau, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 
-var CloseTunnel = &sCloseTunnel
+var CloseTunnel = &sD3Ja
 
-var DescribeTunnel = &sDescribeTunnel
+var DescribeTunnel = &sBC87
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var ListTunnels = &sListTunnels
+var ListTunnels = &sFvaP
 
-var OpenTunnel = &sOpenTunnel
+var OpenTunnel = &sh7jS
 
-var RotateTunnelAccessToken = &sRotateTunnelAccessToken
+var RotateTunnelAccessToken = &sAxo2
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var _IoTSecuredTunneling = &s_IoTSecuredTunneling
+var _IoTSecuredTunneling = &sg6la
 
-var _AmazonResourceName = &s_AmazonResourceName
+var _AmazonResourceName = &s5dau
 
-var _ClientAccessToken = &s_ClientAccessToken
+var _ClientAccessToken = &smSPD
 
-var ClientMode = &sClientMode
-var ClientMode_SOURCE = &sClientMode_SOURCE
-var ClientMode_DESTINATION = &sClientMode_DESTINATION
-var ClientMode_ALL = &sClientMode_ALL
+var ClientMode = &sVprj
+var ClientMode_SOURCE = &splTX
+var ClientMode_DESTINATION = &sj0Hn
+var ClientMode_ALL = &s9N5W
 
-var ConnectionState = &sConnectionState
-var ConnectionState_status = &sConnectionState_status
-var ConnectionState_lastUpdatedAt = &sConnectionState_lastUpdatedAt
+var ConnectionState = &sJCVz
+var ConnectionState_status = &s6Uny
+var ConnectionState_lastUpdatedAt = &suLyY
 
-var ConnectionStatus = &sConnectionStatus
-var ConnectionStatus_CONNECTED = &sConnectionStatus_CONNECTED
-var ConnectionStatus_DISCONNECTED = &sConnectionStatus_DISCONNECTED
+var ConnectionStatus = &sKKyN
+var ConnectionStatus_CONNECTED = &s0gZ8
+var ConnectionStatus_DISCONNECTED = &sP9CF
 
-var _DateType = &s_DateType
+var _DateType = &srPZ3
 
-var _DeleteFlag = &s_DeleteFlag
+var _DeleteFlag = &sF2Z1
 
-var _Description = &s_Description
+var _Description = &saKgY
 
-var DestinationConfig = &sDestinationConfig
-var DestinationConfig_thingName = &sDestinationConfig_thingName
-var DestinationConfig_services = &sDestinationConfig_services
+var DestinationConfig = &sAnBx
+var DestinationConfig_thingName = &sZY5S
+var DestinationConfig_services = &s6ztP
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var _Service = &s_Service
+var _Service = &sOT2R
 
-var _ServiceList = &s_ServiceList
-var _ServiceList_member = &s_ServiceList_member
+var _ServiceList = &s8Byh
+var _ServiceList_member = &sWS9x
 
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
 
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
+var _TagList = &svT8A
+var _TagList_member = &suvtv
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var _ThingName = &s_ThingName
+var _ThingName = &sThOM
 
-var TimeoutConfig = &sTimeoutConfig
-var TimeoutConfig_maxLifetimeTimeoutMinutes = &sTimeoutConfig_maxLifetimeTimeoutMinutes
+var TimeoutConfig = &szcZA
+var TimeoutConfig_maxLifetimeTimeoutMinutes = &skuXg
 
-var _TimeoutInMin = &s_TimeoutInMin
+var _TimeoutInMin = &svSd6
 
-var Tunnel = &sTunnel
-var Tunnel_tunnelId = &sTunnel_tunnelId
-var Tunnel_tunnelArn = &sTunnel_tunnelArn
-var Tunnel_status = &sTunnel_status
-var Tunnel_sourceConnectionState = &sTunnel_sourceConnectionState
-var Tunnel_destinationConnectionState = &sTunnel_destinationConnectionState
-var Tunnel_description = &sTunnel_description
-var Tunnel_destinationConfig = &sTunnel_destinationConfig
-var Tunnel_timeoutConfig = &sTunnel_timeoutConfig
-var Tunnel_tags = &sTunnel_tags
-var Tunnel_createdAt = &sTunnel_createdAt
-var Tunnel_lastUpdatedAt = &sTunnel_lastUpdatedAt
+var Tunnel = &s2m7V
+var Tunnel_tunnelId = &s43eB
+var Tunnel_tunnelArn = &sZbBq
+var Tunnel_status = &s9XvC
+var Tunnel_sourceConnectionState = &s3U1B
+var Tunnel_destinationConnectionState = &sIV6n
+var Tunnel_description = &sN1Z0
+var Tunnel_destinationConfig = &srMmo
+var Tunnel_timeoutConfig = &sqXbW
+var Tunnel_tags = &sxVBa
+var Tunnel_createdAt = &sgRHc
+var Tunnel_lastUpdatedAt = &skqeU
 
-var _TunnelArn = &s_TunnelArn
+var _TunnelArn = &sp9a1
 
-var _TunnelId = &s_TunnelId
+var _TunnelId = &spdGR
 
-var TunnelStatus = &sTunnelStatus
-var TunnelStatus_OPEN = &sTunnelStatus_OPEN
-var TunnelStatus_CLOSED = &sTunnelStatus_CLOSED
+var TunnelStatus = &skE1W
+var TunnelStatus_OPEN = &s0AkC
+var TunnelStatus_CLOSED = &sEA0L
 
-var TunnelSummary = &sTunnelSummary
-var TunnelSummary_tunnelId = &sTunnelSummary_tunnelId
-var TunnelSummary_tunnelArn = &sTunnelSummary_tunnelArn
-var TunnelSummary_status = &sTunnelSummary_status
-var TunnelSummary_description = &sTunnelSummary_description
-var TunnelSummary_createdAt = &sTunnelSummary_createdAt
-var TunnelSummary_lastUpdatedAt = &sTunnelSummary_lastUpdatedAt
+var TunnelSummary = &sXjdf
+var TunnelSummary_tunnelId = &sgZho
+var TunnelSummary_tunnelArn = &sBUz1
+var TunnelSummary_status = &s2UOV
+var TunnelSummary_description = &sE4Fz
+var TunnelSummary_createdAt = &sno5Y
+var TunnelSummary_lastUpdatedAt = &sDEwx
 
-var _TunnelSummaryList = &s_TunnelSummaryList
-var _TunnelSummaryList_member = &s_TunnelSummaryList_member
+var _TunnelSummaryList = &sSWRK
+var _TunnelSummaryList_member = &sqIhA
 
-var CloseTunnelRequest = &sCloseTunnelRequest
-var CloseTunnelRequest_tunnelId = &sCloseTunnelRequest_tunnelId
-var CloseTunnelRequest_delete = &sCloseTunnelRequest_delete
+var CloseTunnelRequest = &sk0sv
+var CloseTunnelRequest_tunnelId = &swI45
+var CloseTunnelRequest_delete = &s9wAD
 
-var CloseTunnelResponse = &sCloseTunnelResponse
+var CloseTunnelResponse = &szn6v
 
-var DescribeTunnelRequest = &sDescribeTunnelRequest
-var DescribeTunnelRequest_tunnelId = &sDescribeTunnelRequest_tunnelId
+var DescribeTunnelRequest = &sjl8m
+var DescribeTunnelRequest_tunnelId = &segv6
 
-var DescribeTunnelResponse = &sDescribeTunnelResponse
-var DescribeTunnelResponse_tunnel = &sDescribeTunnelResponse_tunnel
+var DescribeTunnelResponse = &sjYbW
+var DescribeTunnelResponse_tunnel = &sjwqI
 
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
 
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
 
-var ListTunnelsRequest = &sListTunnelsRequest
-var ListTunnelsRequest_thingName = &sListTunnelsRequest_thingName
-var ListTunnelsRequest_maxResults = &sListTunnelsRequest_maxResults
-var ListTunnelsRequest_nextToken = &sListTunnelsRequest_nextToken
+var ListTunnelsRequest = &srPbO
+var ListTunnelsRequest_thingName = &sKioS
+var ListTunnelsRequest_maxResults = &ssmox
+var ListTunnelsRequest_nextToken = &sIhc5
 
-var ListTunnelsResponse = &sListTunnelsResponse
-var ListTunnelsResponse_tunnelSummaries = &sListTunnelsResponse_tunnelSummaries
-var ListTunnelsResponse_nextToken = &sListTunnelsResponse_nextToken
+var ListTunnelsResponse = &sa4jG
+var ListTunnelsResponse_tunnelSummaries = &smc1u
+var ListTunnelsResponse_nextToken = &skE2c
 
-var OpenTunnelRequest = &sOpenTunnelRequest
-var OpenTunnelRequest_description = &sOpenTunnelRequest_description
-var OpenTunnelRequest_tags = &sOpenTunnelRequest_tags
-var OpenTunnelRequest_destinationConfig = &sOpenTunnelRequest_destinationConfig
-var OpenTunnelRequest_timeoutConfig = &sOpenTunnelRequest_timeoutConfig
+var OpenTunnelRequest = &sN4Pa
+var OpenTunnelRequest_description = &slmI7
+var OpenTunnelRequest_tags = &sjKlT
+var OpenTunnelRequest_destinationConfig = &sAmq9
+var OpenTunnelRequest_timeoutConfig = &scGIp
 
-var OpenTunnelResponse = &sOpenTunnelResponse
-var OpenTunnelResponse_tunnelId = &sOpenTunnelResponse_tunnelId
-var OpenTunnelResponse_tunnelArn = &sOpenTunnelResponse_tunnelArn
-var OpenTunnelResponse_sourceAccessToken = &sOpenTunnelResponse_sourceAccessToken
-var OpenTunnelResponse_destinationAccessToken = &sOpenTunnelResponse_destinationAccessToken
+var OpenTunnelResponse = &sYXqV
+var OpenTunnelResponse_tunnelId = &sFxo8
+var OpenTunnelResponse_tunnelArn = &sGTB9
+var OpenTunnelResponse_sourceAccessToken = &su1kX
+var OpenTunnelResponse_destinationAccessToken = &spjVW
 
-var RotateTunnelAccessTokenRequest = &sRotateTunnelAccessTokenRequest
-var RotateTunnelAccessTokenRequest_tunnelId = &sRotateTunnelAccessTokenRequest_tunnelId
-var RotateTunnelAccessTokenRequest_clientMode = &sRotateTunnelAccessTokenRequest_clientMode
-var RotateTunnelAccessTokenRequest_destinationConfig = &sRotateTunnelAccessTokenRequest_destinationConfig
+var RotateTunnelAccessTokenRequest = &s1tUX
+var RotateTunnelAccessTokenRequest_tunnelId = &s6zUs
+var RotateTunnelAccessTokenRequest_clientMode = &sLDtk
+var RotateTunnelAccessTokenRequest_destinationConfig = &sw8vI
 
-var RotateTunnelAccessTokenResponse = &sRotateTunnelAccessTokenResponse
-var RotateTunnelAccessTokenResponse_tunnelArn = &sRotateTunnelAccessTokenResponse_tunnelArn
-var RotateTunnelAccessTokenResponse_sourceAccessToken = &sRotateTunnelAccessTokenResponse_sourceAccessToken
-var RotateTunnelAccessTokenResponse_destinationAccessToken = &sRotateTunnelAccessTokenResponse_destinationAccessToken
+var RotateTunnelAccessTokenResponse = &sBUDj
+var RotateTunnelAccessTokenResponse_tunnelArn = &sbDCp
+var RotateTunnelAccessTokenResponse_sourceAccessToken = &sfrfc
+var RotateTunnelAccessTokenResponse_destinationAccessToken = &scIcb
 
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
 
-var TagResourceResponse = &sTagResourceResponse
+var TagResourceResponse = &suaLD
 
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
 
-var UntagResourceResponse = &sUntagResourceResponse
+var UntagResourceResponse = &sR4oi
 
-var IoTSecuredTunneling = &smithy.ServiceSchema{Schema: &s_IoTSecuredTunneling, Version: "2018-10-05"}
+var IoTSecuredTunneling = &smithy.ServiceSchema{Schema: &sg6la, Version: "2018-10-05"}

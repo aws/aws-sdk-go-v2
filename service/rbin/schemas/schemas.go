@@ -7,843 +7,740 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateRule                                                 smithy.SchemaExtensions
-	eDeleteRule                                                 smithy.SchemaExtensions
-	eGetRule                                                    smithy.SchemaExtensions
-	eListRules                                                  smithy.SchemaExtensions
-	eListTagsForResource                                        smithy.SchemaExtensions
-	eLockRule                                                   smithy.SchemaExtensions
-	eTagResource                                                smithy.SchemaExtensions
-	eUnlockRule                                                 smithy.SchemaExtensions
-	eUntagResource                                              smithy.SchemaExtensions
-	eUpdateRule                                                 smithy.SchemaExtensions
-	e_AmazonRecycleBin                                          smithy.SchemaExtensions
-	eConflictException                                          smithy.SchemaExtensions
-	eConflictException_Message                                  smithy.SchemaExtensions
-	eConflictException_Reason                                   smithy.SchemaExtensions
-	eConflictExceptionReason                                    smithy.SchemaExtensions
-	eConflictExceptionReason_INVALID_RULE_STATE                 smithy.SchemaExtensions
-	e_Description                                               smithy.SchemaExtensions
-	e_ErrorMessage                                              smithy.SchemaExtensions
-	e_ExcludeResourceTags                                       smithy.SchemaExtensions
-	e_ExcludeResourceTags_member                                smithy.SchemaExtensions
-	eInternalServerException                                    smithy.SchemaExtensions
-	eInternalServerException_Message                            smithy.SchemaExtensions
-	eLockConfiguration                                          smithy.SchemaExtensions
-	eLockConfiguration_UnlockDelay                              smithy.SchemaExtensions
-	eLockState                                                  smithy.SchemaExtensions
-	eLockState_LOCKED                                           smithy.SchemaExtensions
-	eLockState_PENDING_UNLOCK                                   smithy.SchemaExtensions
-	eLockState_UNLOCKED                                         smithy.SchemaExtensions
-	e_MaxResults                                                smithy.SchemaExtensions
-	e_NextToken                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                  smithy.SchemaExtensions
-	eResourceNotFoundException_Message                          smithy.SchemaExtensions
-	eResourceNotFoundException_Reason                           smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason                            smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_RULE_NOT_FOUND             smithy.SchemaExtensions
-	eResourceTag                                                smithy.SchemaExtensions
-	eResourceTag_ResourceTagKey                                 smithy.SchemaExtensions
-	eResourceTag_ResourceTagValue                               smithy.SchemaExtensions
-	e_ResourceTagKey                                            smithy.SchemaExtensions
-	e_ResourceTags                                              smithy.SchemaExtensions
-	e_ResourceTags_member                                       smithy.SchemaExtensions
-	e_ResourceTagValue                                          smithy.SchemaExtensions
-	eResourceType                                               smithy.SchemaExtensions
-	eResourceType_EBS_SNAPSHOT                                  smithy.SchemaExtensions
-	eResourceType_EC2_IMAGE                                     smithy.SchemaExtensions
-	eResourceType_EBS_VOLUME                                    smithy.SchemaExtensions
-	eRetentionPeriod                                            smithy.SchemaExtensions
-	eRetentionPeriod_RetentionPeriodValue                       smithy.SchemaExtensions
-	eRetentionPeriod_RetentionPeriodUnit                        smithy.SchemaExtensions
-	eRetentionPeriodUnit                                        smithy.SchemaExtensions
-	eRetentionPeriodUnit_DAYS                                   smithy.SchemaExtensions
-	e_RetentionPeriodValue                                      smithy.SchemaExtensions
-	e_RuleArn                                                   smithy.SchemaExtensions
-	e_RuleIdentifier                                            smithy.SchemaExtensions
-	eRuleStatus                                                 smithy.SchemaExtensions
-	eRuleStatus_PENDING                                         smithy.SchemaExtensions
-	eRuleStatus_AVAILABLE                                       smithy.SchemaExtensions
-	eRuleSummary                                                smithy.SchemaExtensions
-	eRuleSummary_Identifier                                     smithy.SchemaExtensions
-	eRuleSummary_Description                                    smithy.SchemaExtensions
-	eRuleSummary_RetentionPeriod                                smithy.SchemaExtensions
-	eRuleSummary_LockState                                      smithy.SchemaExtensions
-	eRuleSummary_RuleArn                                        smithy.SchemaExtensions
-	e_RuleSummaryList                                           smithy.SchemaExtensions
-	e_RuleSummaryList_member                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_Reason                       smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason                        smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED smithy.SchemaExtensions
-	eTag                                                        smithy.SchemaExtensions
-	eTag_Key                                                    smithy.SchemaExtensions
-	eTag_Value                                                  smithy.SchemaExtensions
-	e_TagKey                                                    smithy.SchemaExtensions
-	e_TagKeyList                                                smithy.SchemaExtensions
-	e_TagKeyList_member                                         smithy.SchemaExtensions
-	e_TagList                                                   smithy.SchemaExtensions
-	e_TagList_member                                            smithy.SchemaExtensions
-	e_TagValue                                                  smithy.SchemaExtensions
-	e_TimeStamp                                                 smithy.SchemaExtensions
-	eUnlockDelay                                                smithy.SchemaExtensions
-	eUnlockDelay_UnlockDelayValue                               smithy.SchemaExtensions
-	eUnlockDelay_UnlockDelayUnit                                smithy.SchemaExtensions
-	eUnlockDelayUnit                                            smithy.SchemaExtensions
-	eUnlockDelayUnit_DAYS                                       smithy.SchemaExtensions
-	e_UnlockDelayValue                                          smithy.SchemaExtensions
-	eValidationException                                        smithy.SchemaExtensions
-	eValidationException_Message                                smithy.SchemaExtensions
-	eValidationException_Reason                                 smithy.SchemaExtensions
-	eValidationExceptionReason                                  smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PAGE_TOKEN               smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PARAMETER_VALUE          smithy.SchemaExtensions
-	eCreateRuleRequest                                          smithy.SchemaExtensions
-	eCreateRuleRequest_RetentionPeriod                          smithy.SchemaExtensions
-	eCreateRuleRequest_Description                              smithy.SchemaExtensions
-	eCreateRuleRequest_Tags                                     smithy.SchemaExtensions
-	eCreateRuleRequest_ResourceType                             smithy.SchemaExtensions
-	eCreateRuleRequest_ResourceTags                             smithy.SchemaExtensions
-	eCreateRuleRequest_LockConfiguration                        smithy.SchemaExtensions
-	eCreateRuleRequest_ExcludeResourceTags                      smithy.SchemaExtensions
-	eCreateRuleResponse                                         smithy.SchemaExtensions
-	eCreateRuleResponse_Identifier                              smithy.SchemaExtensions
-	eCreateRuleResponse_RetentionPeriod                         smithy.SchemaExtensions
-	eCreateRuleResponse_Description                             smithy.SchemaExtensions
-	eCreateRuleResponse_Tags                                    smithy.SchemaExtensions
-	eCreateRuleResponse_ResourceType                            smithy.SchemaExtensions
-	eCreateRuleResponse_ResourceTags                            smithy.SchemaExtensions
-	eCreateRuleResponse_Status                                  smithy.SchemaExtensions
-	eCreateRuleResponse_LockConfiguration                       smithy.SchemaExtensions
-	eCreateRuleResponse_LockState                               smithy.SchemaExtensions
-	eCreateRuleResponse_RuleArn                                 smithy.SchemaExtensions
-	eCreateRuleResponse_ExcludeResourceTags                     smithy.SchemaExtensions
-	eDeleteRuleRequest                                          smithy.SchemaExtensions
-	eDeleteRuleRequest_Identifier                               smithy.SchemaExtensions
-	eDeleteRuleResponse                                         smithy.SchemaExtensions
-	eGetRuleRequest                                             smithy.SchemaExtensions
-	eGetRuleRequest_Identifier                                  smithy.SchemaExtensions
-	eGetRuleResponse                                            smithy.SchemaExtensions
-	eGetRuleResponse_Identifier                                 smithy.SchemaExtensions
-	eGetRuleResponse_Description                                smithy.SchemaExtensions
-	eGetRuleResponse_ResourceType                               smithy.SchemaExtensions
-	eGetRuleResponse_RetentionPeriod                            smithy.SchemaExtensions
-	eGetRuleResponse_ResourceTags                               smithy.SchemaExtensions
-	eGetRuleResponse_Status                                     smithy.SchemaExtensions
-	eGetRuleResponse_LockConfiguration                          smithy.SchemaExtensions
-	eGetRuleResponse_LockState                                  smithy.SchemaExtensions
-	eGetRuleResponse_LockEndTime                                smithy.SchemaExtensions
-	eGetRuleResponse_RuleArn                                    smithy.SchemaExtensions
-	eGetRuleResponse_ExcludeResourceTags                        smithy.SchemaExtensions
-	eListRulesRequest                                           smithy.SchemaExtensions
-	eListRulesRequest_MaxResults                                smithy.SchemaExtensions
-	eListRulesRequest_NextToken                                 smithy.SchemaExtensions
-	eListRulesRequest_ResourceType                              smithy.SchemaExtensions
-	eListRulesRequest_ResourceTags                              smithy.SchemaExtensions
-	eListRulesRequest_LockState                                 smithy.SchemaExtensions
-	eListRulesRequest_ExcludeResourceTags                       smithy.SchemaExtensions
-	eListRulesResponse                                          smithy.SchemaExtensions
-	eListRulesResponse_Rules                                    smithy.SchemaExtensions
-	eListRulesResponse_NextToken                                smithy.SchemaExtensions
-	eListTagsForResourceRequest                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                                smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                           smithy.SchemaExtensions
-	eLockRuleRequest                                            smithy.SchemaExtensions
-	eLockRuleRequest_Identifier                                 smithy.SchemaExtensions
-	eLockRuleRequest_LockConfiguration                          smithy.SchemaExtensions
-	eLockRuleResponse                                           smithy.SchemaExtensions
-	eLockRuleResponse_Identifier                                smithy.SchemaExtensions
-	eLockRuleResponse_Description                               smithy.SchemaExtensions
-	eLockRuleResponse_ResourceType                              smithy.SchemaExtensions
-	eLockRuleResponse_RetentionPeriod                           smithy.SchemaExtensions
-	eLockRuleResponse_ResourceTags                              smithy.SchemaExtensions
-	eLockRuleResponse_Status                                    smithy.SchemaExtensions
-	eLockRuleResponse_LockConfiguration                         smithy.SchemaExtensions
-	eLockRuleResponse_LockState                                 smithy.SchemaExtensions
-	eLockRuleResponse_RuleArn                                   smithy.SchemaExtensions
-	eLockRuleResponse_ExcludeResourceTags                       smithy.SchemaExtensions
-	eTagResourceRequest                                         smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                             smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                    smithy.SchemaExtensions
-	eTagResourceResponse                                        smithy.SchemaExtensions
-	eUnlockRuleRequest                                          smithy.SchemaExtensions
-	eUnlockRuleRequest_Identifier                               smithy.SchemaExtensions
-	eUnlockRuleResponse                                         smithy.SchemaExtensions
-	eUnlockRuleResponse_Identifier                              smithy.SchemaExtensions
-	eUnlockRuleResponse_Description                             smithy.SchemaExtensions
-	eUnlockRuleResponse_ResourceType                            smithy.SchemaExtensions
-	eUnlockRuleResponse_RetentionPeriod                         smithy.SchemaExtensions
-	eUnlockRuleResponse_ResourceTags                            smithy.SchemaExtensions
-	eUnlockRuleResponse_Status                                  smithy.SchemaExtensions
-	eUnlockRuleResponse_LockConfiguration                       smithy.SchemaExtensions
-	eUnlockRuleResponse_LockState                               smithy.SchemaExtensions
-	eUnlockRuleResponse_LockEndTime                             smithy.SchemaExtensions
-	eUnlockRuleResponse_RuleArn                                 smithy.SchemaExtensions
-	eUnlockRuleResponse_ExcludeResourceTags                     smithy.SchemaExtensions
-	eUntagResourceRequest                                       smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                           smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                               smithy.SchemaExtensions
-	eUntagResourceResponse                                      smithy.SchemaExtensions
-	eUpdateRuleRequest                                          smithy.SchemaExtensions
-	eUpdateRuleRequest_Identifier                               smithy.SchemaExtensions
-	eUpdateRuleRequest_RetentionPeriod                          smithy.SchemaExtensions
-	eUpdateRuleRequest_Description                              smithy.SchemaExtensions
-	eUpdateRuleRequest_ResourceType                             smithy.SchemaExtensions
-	eUpdateRuleRequest_ResourceTags                             smithy.SchemaExtensions
-	eUpdateRuleRequest_ExcludeResourceTags                      smithy.SchemaExtensions
-	eUpdateRuleResponse                                         smithy.SchemaExtensions
-	eUpdateRuleResponse_Identifier                              smithy.SchemaExtensions
-	eUpdateRuleResponse_RetentionPeriod                         smithy.SchemaExtensions
-	eUpdateRuleResponse_Description                             smithy.SchemaExtensions
-	eUpdateRuleResponse_ResourceType                            smithy.SchemaExtensions
-	eUpdateRuleResponse_ResourceTags                            smithy.SchemaExtensions
-	eUpdateRuleResponse_Status                                  smithy.SchemaExtensions
-	eUpdateRuleResponse_LockState                               smithy.SchemaExtensions
-	eUpdateRuleResponse_LockEndTime                             smithy.SchemaExtensions
-	eUpdateRuleResponse_RuleArn                                 smithy.SchemaExtensions
-	eUpdateRuleResponse_ExcludeResourceTags                     smithy.SchemaExtensions
+const ns = "com.amazonaws.rbin"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateRule                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "CreateRule"}
-	iDeleteRule                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "DeleteRule"}
-	iGetRule                             = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "GetRule"}
-	iListRules                           = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ListRules"}
-	iListTagsForResource                 = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ListTagsForResource"}
-	iLockRule                            = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "LockRule"}
-	iTagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagResource"}
-	iUnlockRule                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UnlockRule"}
-	iUntagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UntagResource"}
-	iUpdateRule                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UpdateRule"}
-	i_AmazonRecycleBin                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "AmazonRecycleBin"}
-	iConflictException                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ConflictException"}
-	iConflictExceptionReason             = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ConflictExceptionReason"}
-	i_Description                        = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "Description"}
-	i_ErrorMessage                       = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ErrorMessage"}
-	i_ExcludeResourceTags                = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ExcludeResourceTags"}
-	iInternalServerException             = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "InternalServerException"}
-	iLockConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "LockConfiguration"}
-	iLockState                           = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "LockState"}
-	i_MaxResults                         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "MaxResults"}
-	i_NextToken                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "NextToken"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceNotFoundException"}
-	iResourceNotFoundExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceNotFoundExceptionReason"}
-	iResourceTag                         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceTag"}
-	i_ResourceTagKey                     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceTagKey"}
-	i_ResourceTags                       = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceTags"}
-	i_ResourceTagValue                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceTagValue"}
-	iResourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ResourceType"}
-	iRetentionPeriod                     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RetentionPeriod"}
-	iRetentionPeriodUnit                 = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RetentionPeriodUnit"}
-	i_RetentionPeriodValue               = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RetentionPeriodValue"}
-	i_RuleArn                            = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RuleArn"}
-	i_RuleIdentifier                     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RuleIdentifier"}
-	iRuleStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RuleStatus"}
-	iRuleSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RuleSummary"}
-	i_RuleSummaryList                    = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "RuleSummaryList"}
-	iServiceQuotaExceededException       = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ServiceQuotaExceededException"}
-	iServiceQuotaExceededExceptionReason = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ServiceQuotaExceededExceptionReason"}
-	iTag                                 = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "Tag"}
-	i_TagKey                             = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagKey"}
-	i_TagKeyList                         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagKeyList"}
-	i_TagList                            = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagList"}
-	i_TagValue                           = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagValue"}
-	i_TimeStamp                          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TimeStamp"}
-	iUnlockDelay                         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UnlockDelay"}
-	iUnlockDelayUnit                     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UnlockDelayUnit"}
-	i_UnlockDelayValue                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UnlockDelayValue"}
-	iValidationException                 = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ValidationException"}
-	iValidationExceptionReason           = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ValidationExceptionReason"}
-	iCreateRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "CreateRuleRequest"}
-	iCreateRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "CreateRuleResponse"}
-	iDeleteRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "DeleteRuleRequest"}
-	iDeleteRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "DeleteRuleResponse"}
-	iGetRuleRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "GetRuleRequest"}
-	iGetRuleResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "GetRuleResponse"}
-	iListRulesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ListRulesRequest"}
-	iListRulesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ListRulesResponse"}
-	iListTagsForResourceRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse         = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "ListTagsForResourceResponse"}
-	iLockRuleRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "LockRuleRequest"}
-	iLockRuleResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "LockRuleResponse"}
-	iTagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagResourceRequest"}
-	iTagResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "TagResourceResponse"}
-	iUnlockRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UnlockRuleRequest"}
-	iUnlockRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UnlockRuleResponse"}
-	iUntagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UntagResourceRequest"}
-	iUntagResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UntagResourceResponse"}
-	iUpdateRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UpdateRuleRequest"}
-	iUpdateRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rbin", Name: "UpdateRuleResponse"}
-	pUnit                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ebkne,
+	elJYD,
+	elBfn,
+	eFPIb,
+	eM9Sf,
+	e4SeT,
+	eTF9d,
+	enejC,
+	edZFM,
+	eHjA7,
+	eoofr,
+	erXRE, eNc7w, eQodh,
+	ee7bz, ebBIh,
+	eaKgY,
+	euPT3,
+	eEtH5, egRMy,
+	ew1MU, evx6u,
+	eJcld, eauoP,
+	esWY3, eWgfM, ekwmx, eA0jU,
+	eXYwW,
+	eEW8R,
+	evunP, eYgrR, eaJTV,
+	e0P8m, ej8p7,
+	eNQTa, efX9e, eELmP,
+	exzWH,
+	e7kR6, eflvx,
+	erQWS,
+	e7i0o, ea8nb, euJam, e17oL,
+	egxzN, eIBcX, eZJxU,
+	ebyLN, e3C18,
+	ezDsB,
+	eT5Y6,
+	elcnI,
+	eW48l, exytt, epkil,
+	e0uSj, eKnXR, eeCvE, eiT0E, ezLXg, eWVD6,
+	eSXzu, eeRq2,
+	e0a0b, eCqnO, egyed,
+	eVm8P, eOpf3,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	ePtMB,
+	eGOC8, eD73j, eg8Po,
+	e8eFD, ewte2,
+	eUIY4,
+	eOfYK, ed9Ix, eD5fK,
+	eKUWJ, egzA0, ebvKf,
+	euM6h, eqwvF, eRbTy, elrfL, e1e3X, e3zZm, eDn9e, eNtvO,
+	eW76V, eMdwW, eW48q, eqSuU, e684j, e4hQD, eCggL, edLF3, eNWMh, eTd1a, eyimi, eKLwq,
+	efekd, ewLje,
+	esf9E,
+	eHnlU, ehWdU,
+	eN6fF, e3EvH, eSdJO, ehRmd, eOZdx, eIwK7, egszx, eat8w, eEAX3, e9wpE, e9S0Z, ezdB4,
+	en7j3, ePMfq, eAbTY, eIXC3, eipql, e8PEI, eDqaB,
+	eAQpE, ePWBm, e0HMa,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eFTJ8, eu2B4, enbPo,
+	eH8LK, er7kG, e61j9, eGjPv, enFt3, eqSUG, eajcT, eKzOZ, emAlA, eYyNn, etMID,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	elhnR, emckk,
+	et6FF, eN8yG, ejNm7, epDR4, e52Dz, eFcy9, ep5u5, erkdB, e8XUW, e8fFE, ePE8d, ez5tX,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eMEfN, eSNGy, eEwfK, eWfL5, eqWNL, evuAc, eheL3,
+	eI8F1, eAWF8, eYDI0, e1M9E, eEiIZ, e1tb5, eqfIW, ewDoo, eUDAF, eoC9z, edted smithy.SchemaExtensions
+
+var ibkne = n("CreateRule")
+var ilJYD = n("DeleteRule")
+var ilBfn = n("GetRule")
+var iFPIb = n("ListRules")
+var iM9Sf = n("ListTagsForResource")
+var i4SeT = n("LockRule")
+var iTF9d = n("TagResource")
+var inejC = n("UnlockRule")
+var idZFM = n("UntagResource")
+var iHjA7 = n("UpdateRule")
+var ioofr = n("AmazonRecycleBin")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var iaKgY = n("Description")
+var iuPT3 = n("ErrorMessage")
+var iEtH5 = n("ExcludeResourceTags")
+var iw1MU = n("InternalServerException")
+var iJcld = n("LockConfiguration")
+var isWY3 = n("LockState")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var ivunP = n("ResourceNotFoundException")
+var i0P8m = n("ResourceNotFoundExceptionReason")
+var iNQTa = n("ResourceTag")
+var ixzWH = n("ResourceTagKey")
+var i7kR6 = n("ResourceTags")
+var irQWS = n("ResourceTagValue")
+var i7i0o = n("ResourceType")
+var igxzN = n("RetentionPeriod")
+var ibyLN = n("RetentionPeriodUnit")
+var izDsB = n("RetentionPeriodValue")
+var iT5Y6 = n("RuleArn")
+var ilcnI = n("RuleIdentifier")
+var iW48l = n("RuleStatus")
+var i0uSj = n("RuleSummary")
+var iSXzu = n("RuleSummaryList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iVm8P = n("ServiceQuotaExceededExceptionReason")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iPtMB = n("TimeStamp")
+var iGOC8 = n("UnlockDelay")
+var i8eFD = n("UnlockDelayUnit")
+var iUIY4 = n("UnlockDelayValue")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var iuM6h = n("CreateRuleRequest")
+var iW76V = n("CreateRuleResponse")
+var ifekd = n("DeleteRuleRequest")
+var isf9E = n("DeleteRuleResponse")
+var iHnlU = n("GetRuleRequest")
+var iN6fF = n("GetRuleResponse")
+var in7j3 = n("ListRulesRequest")
+var iAQpE = n("ListRulesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iFTJ8 = n("LockRuleRequest")
+var iH8LK = n("LockRuleResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var ilhnR = n("UnlockRuleRequest")
+var it6FF = n("UnlockRuleResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iMEfN = n("UpdateRuleRequest")
+var iI8F1 = n("UpdateRuleResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/rules",
 	Code: 201}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/rules/{Identifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/rules/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-rules",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/rules/{Identifier}/lock",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}",
 	Code: 201}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/rules/{Identifier}/unlock",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/rules/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_Reason}}
-var mConflictExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictExceptionReason_INVALID_RULE_STATE}}
-var m_ExcludeResourceTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludeResourceTags_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mLockConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLockConfiguration_UnlockDelay}}
-var mLockState = smithy.SchemaMembers{List: []*smithy.Schema{&sLockState_LOCKED, &sLockState_PENDING_UNLOCK, &sLockState_UNLOCKED}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_Reason}}
-var mResourceNotFoundExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundExceptionReason_RULE_NOT_FOUND}}
-var mResourceTag = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTag_ResourceTagKey, &sResourceTag_ResourceTagValue}}
-var m_ResourceTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTags_member}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_EBS_SNAPSHOT, &sResourceType_EC2_IMAGE, &sResourceType_EBS_VOLUME}}
-var mRetentionPeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionPeriod_RetentionPeriodValue, &sRetentionPeriod_RetentionPeriodUnit}}
-var mRetentionPeriodUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionPeriodUnit_DAYS}}
-var mRuleStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleStatus_PENDING, &sRuleStatus_AVAILABLE}}
-var mRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleSummary_Identifier, &sRuleSummary_Description, &sRuleSummary_RetentionPeriod, &sRuleSummary_LockState, &sRuleSummary_RuleArn}}
-var m_RuleSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleSummaryList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_Reason}}
-var mServiceQuotaExceededExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mUnlockDelay = smithy.SchemaMembers{List: []*smithy.Schema{&sUnlockDelay_UnlockDelayValue, &sUnlockDelay_UnlockDelayUnit}}
-var mUnlockDelayUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sUnlockDelayUnit_DAYS}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_INVALID_PAGE_TOKEN, &sValidationExceptionReason_INVALID_PARAMETER_VALUE}}
-var mCreateRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleRequest_RetentionPeriod, &sCreateRuleRequest_Description, &sCreateRuleRequest_Tags, &sCreateRuleRequest_ResourceType, &sCreateRuleRequest_ResourceTags, &sCreateRuleRequest_LockConfiguration, &sCreateRuleRequest_ExcludeResourceTags}}
-var mCreateRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleResponse_Identifier, &sCreateRuleResponse_RetentionPeriod, &sCreateRuleResponse_Description, &sCreateRuleResponse_Tags, &sCreateRuleResponse_ResourceType, &sCreateRuleResponse_ResourceTags, &sCreateRuleResponse_Status, &sCreateRuleResponse_LockConfiguration, &sCreateRuleResponse_LockState, &sCreateRuleResponse_RuleArn, &sCreateRuleResponse_ExcludeResourceTags}, Hash: &hCreateRuleResponse}
-var mDeleteRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleRequest_Identifier}}
-var mGetRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleRequest_Identifier}}
-var mGetRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleResponse_Identifier, &sGetRuleResponse_Description, &sGetRuleResponse_ResourceType, &sGetRuleResponse_RetentionPeriod, &sGetRuleResponse_ResourceTags, &sGetRuleResponse_Status, &sGetRuleResponse_LockConfiguration, &sGetRuleResponse_LockState, &sGetRuleResponse_LockEndTime, &sGetRuleResponse_RuleArn, &sGetRuleResponse_ExcludeResourceTags}, Hash: &hGetRuleResponse}
-var mListRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesRequest_MaxResults, &sListRulesRequest_NextToken, &sListRulesRequest_ResourceType, &sListRulesRequest_ResourceTags, &sListRulesRequest_LockState, &sListRulesRequest_ExcludeResourceTags}}
-var mListRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesResponse_Rules, &sListRulesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mLockRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLockRuleRequest_Identifier, &sLockRuleRequest_LockConfiguration}}
-var mLockRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sLockRuleResponse_Identifier, &sLockRuleResponse_Description, &sLockRuleResponse_ResourceType, &sLockRuleResponse_RetentionPeriod, &sLockRuleResponse_ResourceTags, &sLockRuleResponse_Status, &sLockRuleResponse_LockConfiguration, &sLockRuleResponse_LockState, &sLockRuleResponse_RuleArn, &sLockRuleResponse_ExcludeResourceTags}, Hash: &hLockRuleResponse}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUnlockRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUnlockRuleRequest_Identifier}}
-var mUnlockRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUnlockRuleResponse_Identifier, &sUnlockRuleResponse_Description, &sUnlockRuleResponse_ResourceType, &sUnlockRuleResponse_RetentionPeriod, &sUnlockRuleResponse_ResourceTags, &sUnlockRuleResponse_Status, &sUnlockRuleResponse_LockConfiguration, &sUnlockRuleResponse_LockState, &sUnlockRuleResponse_LockEndTime, &sUnlockRuleResponse_RuleArn, &sUnlockRuleResponse_ExcludeResourceTags}, Hash: &hUnlockRuleResponse}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleRequest_Identifier, &sUpdateRuleRequest_RetentionPeriod, &sUpdateRuleRequest_Description, &sUpdateRuleRequest_ResourceType, &sUpdateRuleRequest_ResourceTags, &sUpdateRuleRequest_ExcludeResourceTags}}
-var mUpdateRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleResponse_Identifier, &sUpdateRuleResponse_RetentionPeriod, &sUpdateRuleResponse_Description, &sUpdateRuleResponse_ResourceType, &sUpdateRuleResponse_ResourceTags, &sUpdateRuleResponse_Status, &sUpdateRuleResponse_LockState, &sUpdateRuleResponse_LockEndTime, &sUpdateRuleResponse_RuleArn, &sUpdateRuleResponse_ExcludeResourceTags}, Hash: &hUpdateRuleResponse}
+var mrXRE = l(&sNc7w, &sQodh)
+var me7bz = l(&sbBIh)
+var mEtH5 = l(&sgRMy)
+var mw1MU = l(&svx6u)
+var mJcld = l(&sauoP)
+var msWY3 = l(&sWgfM, &skwmx, &sA0jU)
+var mvunP = l(&sYgrR, &saJTV)
+var m0P8m = l(&sj8p7)
+var mNQTa = l(&sfX9e, &sELmP)
+var m7kR6 = l(&sflvx)
+var m7i0o = l(&sa8nb, &suJam, &s17oL)
+var mgxzN = l(&sIBcX, &sZJxU)
+var mbyLN = l(&s3C18)
+var mW48l = l(&sxytt, &spkil)
+var m0uSj = l(&sKnXR, &seCvE, &siT0E, &szLXg, &sWVD6)
+var mSXzu = l(&seRq2)
+var m0a0b = l(&sCqnO, &sgyed)
+var mVm8P = l(&sOpf3)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mGOC8 = l(&sD73j, &sg8Po)
+var m8eFD = l(&swte2)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = l(&sgzA0, &sbvKf)
+var muM6h = l(&sqwvF, &sRbTy, &slrfL, &s1e3X, &s3zZm, &sDn9e, &sNtvO)
+var mW76V = lh(&hW76V, &sMdwW, &sW48q, &sqSuU, &s684j, &s4hQD, &sCggL, &sdLF3, &sNWMh, &sTd1a, &syimi, &sKLwq)
+var mfekd = l(&swLje)
+var mHnlU = l(&shWdU)
+var mN6fF = lh(&hN6fF, &s3EvH, &sSdJO, &shRmd, &sOZdx, &sIwK7, &sgszx, &sat8w, &sEAX3, &s9wpE, &s9S0Z, &szdB4)
+var mn7j3 = l(&sPMfq, &sAbTY, &sIXC3, &sipql, &s8PEI, &sDqaB)
+var mAQpE = l(&sPWBm, &s0HMa)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mFTJ8 = l(&su2B4, &snbPo)
+var mH8LK = lh(&hH8LK, &sr7kG, &s61j9, &sGjPv, &snFt3, &sqSUG, &sajcT, &sKzOZ, &smAlA, &sYyNn, &stMID)
+var mHpCO = l(&sRXzc, &seLaW)
+var mlhnR = l(&smckk)
+var mt6FF = lh(&ht6FF, &sN8yG, &sjNm7, &spDR4, &s52Dz, &sFcy9, &sp5u5, &srkdB, &s8XUW, &s8fFE, &sPE8d, &sz5tX)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mMEfN = l(&sSNGy, &sEwfK, &sWfL5, &sqWNL, &svuAc, &sheL3)
+var mI8F1 = lh(&hI8F1, &sAWF8, &sYDI0, &s1M9E, &sEiIZ, &s1tb5, &sqfIW, &swDoo, &sUDAF, &soC9z, &sdted)
 
-var hCreateRuleResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hW76V = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 2, 0, 9, 3, 0, 1, 0, 0, 0, 0, 4, 0, 0, 0, 0, 5, 0, 11, 0, 0, 0,
 	7, 0, 10, 0, 0, 8, 0, 6,
 }}
-var hGetRuleResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hN6fF = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 4, 0, 8, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 11, 0, 0, 0,
 	6, 0, 10, 0, 0, 7, 0, 5,
 }}
-var hLockRuleResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hH8LK = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 4, 0, 8, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 10, 0, 0, 0,
 	6, 0, 9, 0, 0, 7, 0, 5,
 }}
-var hUnlockRuleResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var ht6FF = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 4, 0, 8, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 11, 0, 0, 0,
 	6, 0, 10, 0, 0, 7, 0, 5,
 }}
-var hUpdateRuleResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hI8F1 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 2, 0, 7, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 10, 0, 0, 0,
 	6, 0, 9, 0, 0, 0, 0, 5,
 }}
 
-var sCreateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRule, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateRule})
-var sDeleteRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRule, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRule})
-var sGetRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRule, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetRule})
-var sListRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRules, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListRules})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sLockRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLockRule, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eLockRule})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUnlockRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnlockRule, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eUnlockRule})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRule, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRule})
-var s_AmazonRecycleBin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonRecycleBin, Type: smithy.ShapeTypeService, Ext: &e_AmazonRecycleBin})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_Reason})
-var sConflictExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictExceptionReason, Members: &mConflictExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConflictExceptionReason})
-var sConflictExceptionReason_INVALID_RULE_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_RULE_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionReason_INVALID_RULE_STATE})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &e_ExcludeResourceTags})
-var s_ExcludeResourceTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &e_ExcludeResourceTags_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sLockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLockConfiguration})
-var sLockConfiguration_UnlockDelay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnlockDelay", ID: &iUnlockDelay, Members: &mUnlockDelay, Type: smithy.ShapeTypeStructure, Ext: &eLockConfiguration_UnlockDelay})
-var sLockState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eLockState})
-var sLockState_LOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLockState_LOCKED})
-var sLockState_PENDING_UNLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_UNLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLockState_PENDING_UNLOCK})
-var sLockState_UNLOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNLOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLockState_UNLOCKED})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_Reason})
-var sResourceNotFoundExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundExceptionReason})
-var sResourceNotFoundExceptionReason_RULE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RULE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_RULE_NOT_FOUND})
-var sResourceTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &eResourceTag})
-var sResourceTag_ResourceTagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTagKey", ID: &i_ResourceTagKey, Type: smithy.ShapeTypeString, Ext: &eResourceTag_ResourceTagKey})
-var sResourceTag_ResourceTagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTagValue", ID: &i_ResourceTagValue, Type: smithy.ShapeTypeString, Ext: &eResourceTag_ResourceTagValue})
-var s_ResourceTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagKey, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagKey})
-var s_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &e_ResourceTags})
-var s_ResourceTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTags_member})
-var s_ResourceTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagValue})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_EBS_SNAPSHOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBS_SNAPSHOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EBS_SNAPSHOT})
-var sResourceType_EC2_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EC2_IMAGE})
-var sResourceType_EBS_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBS_VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EBS_VOLUME})
-var sRetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod})
-var sRetentionPeriod_RetentionPeriodValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriodValue", ID: &i_RetentionPeriodValue, Type: smithy.ShapeTypeInteger, Ext: &eRetentionPeriod_RetentionPeriodValue})
-var sRetentionPeriod_RetentionPeriodUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriodUnit", ID: &iRetentionPeriodUnit, Members: &mRetentionPeriodUnit, Type: smithy.ShapeTypeEnum, Ext: &eRetentionPeriod_RetentionPeriodUnit})
-var sRetentionPeriodUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionPeriodUnit, Members: &mRetentionPeriodUnit, Type: smithy.ShapeTypeEnum, Ext: &eRetentionPeriodUnit})
-var sRetentionPeriodUnit_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriodUnit_DAYS})
-var s_RetentionPeriodValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetentionPeriodValue, Type: smithy.ShapeTypeInteger, Ext: &e_RetentionPeriodValue})
-var s_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &e_RuleArn})
-var s_RuleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RuleIdentifier})
-var sRuleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eRuleStatus})
-var sRuleStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_PENDING})
-var sRuleStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_AVAILABLE})
-var sRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleSummary, Members: &mRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eRuleSummary})
-var sRuleSummary_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_Identifier})
-var sRuleSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_Description})
-var sRuleSummary_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eRuleSummary_RetentionPeriod})
-var sRuleSummary_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eRuleSummary_LockState})
-var sRuleSummary_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_RuleArn})
-var s_RuleSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSummaryList, Members: &m_RuleSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RuleSummaryList})
-var s_RuleSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleSummary, Members: &mRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RuleSummaryList_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iServiceQuotaExceededExceptionReason, Members: &mServiceQuotaExceededExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_Reason})
-var sServiceQuotaExceededExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededExceptionReason, Members: &mServiceQuotaExceededExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededExceptionReason})
-var sServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimeStamp})
-var sUnlockDelay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnlockDelay, Members: &mUnlockDelay, Type: smithy.ShapeTypeStructure, Ext: &eUnlockDelay})
-var sUnlockDelay_UnlockDelayValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnlockDelayValue", ID: &i_UnlockDelayValue, Type: smithy.ShapeTypeInteger, Ext: &eUnlockDelay_UnlockDelayValue})
-var sUnlockDelay_UnlockDelayUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnlockDelayUnit", ID: &iUnlockDelayUnit, Members: &mUnlockDelayUnit, Type: smithy.ShapeTypeEnum, Ext: &eUnlockDelay_UnlockDelayUnit})
-var sUnlockDelayUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnlockDelayUnit, Members: &mUnlockDelayUnit, Type: smithy.ShapeTypeEnum, Ext: &eUnlockDelayUnit})
-var sUnlockDelayUnit_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnlockDelayUnit_DAYS})
-var s_UnlockDelayValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnlockDelayValue, Type: smithy.ShapeTypeInteger, Ext: &e_UnlockDelayValue})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_INVALID_PAGE_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGE_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PAGE_TOKEN})
-var sValidationExceptionReason_INVALID_PARAMETER_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PARAMETER_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PARAMETER_VALUE})
-var sCreateRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleRequest, Members: &mCreateRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleRequest})
-var sCreateRuleRequest_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleRequest_RetentionPeriod})
-var sCreateRuleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateRuleRequest_Description})
-var sCreateRuleRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRuleRequest_Tags})
-var sCreateRuleRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleRequest_ResourceType})
-var sCreateRuleRequest_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eCreateRuleRequest_ResourceTags})
-var sCreateRuleRequest_LockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockConfiguration", ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleRequest_LockConfiguration})
-var sCreateRuleRequest_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eCreateRuleRequest_ExcludeResourceTags})
-var sCreateRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleResponse, Members: &mCreateRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleResponse})
-var sCreateRuleResponse_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateRuleResponse_Identifier})
-var sCreateRuleResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleResponse_RetentionPeriod})
-var sCreateRuleResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateRuleResponse_Description})
-var sCreateRuleResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRuleResponse_Tags})
-var sCreateRuleResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleResponse_ResourceType})
-var sCreateRuleResponse_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eCreateRuleResponse_ResourceTags})
-var sCreateRuleResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleResponse_Status})
-var sCreateRuleResponse_LockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockConfiguration", ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleResponse_LockConfiguration})
-var sCreateRuleResponse_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleResponse_LockState})
-var sCreateRuleResponse_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuleResponse_RuleArn})
-var sCreateRuleResponse_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eCreateRuleResponse_ExcludeResourceTags})
-var sDeleteRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleRequest, Members: &mDeleteRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleRequest})
-var sDeleteRuleRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleRequest_Identifier})
-var sDeleteRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleResponse})
-var sGetRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleRequest, Members: &mGetRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleRequest})
-var sGetRuleRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetRuleRequest_Identifier})
-var sGetRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleResponse, Members: &mGetRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleResponse})
-var sGetRuleResponse_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRuleResponse_Identifier})
-var sGetRuleResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetRuleResponse_Description})
-var sGetRuleResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eGetRuleResponse_ResourceType})
-var sGetRuleResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleResponse_RetentionPeriod})
-var sGetRuleResponse_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eGetRuleResponse_ResourceTags})
-var sGetRuleResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetRuleResponse_Status})
-var sGetRuleResponse_LockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockConfiguration", ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleResponse_LockConfiguration})
-var sGetRuleResponse_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eGetRuleResponse_LockState})
-var sGetRuleResponse_LockEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockEndTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRuleResponse_LockEndTime})
-var sGetRuleResponse_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eGetRuleResponse_RuleArn})
-var sGetRuleResponse_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eGetRuleResponse_ExcludeResourceTags})
-var sListRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesRequest, Members: &mListRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRulesRequest})
-var sListRulesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRulesRequest_MaxResults})
-var sListRulesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRulesRequest_NextToken})
-var sListRulesRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eListRulesRequest_ResourceType})
-var sListRulesRequest_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eListRulesRequest_ResourceTags})
-var sListRulesRequest_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eListRulesRequest_LockState})
-var sListRulesRequest_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eListRulesRequest_ExcludeResourceTags})
-var sListRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesResponse, Members: &mListRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRulesResponse})
-var sListRulesResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleSummaryList, Members: &m_RuleSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRulesResponse_Rules})
-var sListRulesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRulesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_RuleArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sLockRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLockRuleRequest, Members: &mLockRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eLockRuleRequest})
-var sLockRuleRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eLockRuleRequest_Identifier})
-var sLockRuleRequest_LockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockConfiguration", ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLockRuleRequest_LockConfiguration})
-var sLockRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLockRuleResponse, Members: &mLockRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eLockRuleResponse})
-var sLockRuleResponse_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eLockRuleResponse_Identifier})
-var sLockRuleResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eLockRuleResponse_Description})
-var sLockRuleResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eLockRuleResponse_ResourceType})
-var sLockRuleResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eLockRuleResponse_RetentionPeriod})
-var sLockRuleResponse_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eLockRuleResponse_ResourceTags})
-var sLockRuleResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eLockRuleResponse_Status})
-var sLockRuleResponse_LockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockConfiguration", ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLockRuleResponse_LockConfiguration})
-var sLockRuleResponse_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eLockRuleResponse_LockState})
-var sLockRuleResponse_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eLockRuleResponse_RuleArn})
-var sLockRuleResponse_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eLockRuleResponse_ExcludeResourceTags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_RuleArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUnlockRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnlockRuleRequest, Members: &mUnlockRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUnlockRuleRequest})
-var sUnlockRuleRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eUnlockRuleRequest_Identifier})
-var sUnlockRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnlockRuleResponse, Members: &mUnlockRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUnlockRuleResponse})
-var sUnlockRuleResponse_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eUnlockRuleResponse_Identifier})
-var sUnlockRuleResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUnlockRuleResponse_Description})
-var sUnlockRuleResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eUnlockRuleResponse_ResourceType})
-var sUnlockRuleResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eUnlockRuleResponse_RetentionPeriod})
-var sUnlockRuleResponse_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eUnlockRuleResponse_ResourceTags})
-var sUnlockRuleResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eUnlockRuleResponse_Status})
-var sUnlockRuleResponse_LockConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockConfiguration", ID: &iLockConfiguration, Members: &mLockConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUnlockRuleResponse_LockConfiguration})
-var sUnlockRuleResponse_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eUnlockRuleResponse_LockState})
-var sUnlockRuleResponse_LockEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockEndTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUnlockRuleResponse_LockEndTime})
-var sUnlockRuleResponse_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eUnlockRuleResponse_RuleArn})
-var sUnlockRuleResponse_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eUnlockRuleResponse_ExcludeResourceTags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_RuleArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t16, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleRequest, Members: &mUpdateRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleRequest})
-var sUpdateRuleRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleRequest_Identifier})
-var sUpdateRuleRequest_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleRequest_RetentionPeriod})
-var sUpdateRuleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleRequest_Description})
-var sUpdateRuleRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleRequest_ResourceType})
-var sUpdateRuleRequest_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleRequest_ResourceTags})
-var sUpdateRuleRequest_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleRequest_ExcludeResourceTags})
-var sUpdateRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleResponse, Members: &mUpdateRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleResponse})
-var sUpdateRuleResponse_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleResponse_Identifier})
-var sUpdateRuleResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleResponse_RetentionPeriod})
-var sUpdateRuleResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleResponse_Description})
-var sUpdateRuleResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleResponse_ResourceType})
-var sUpdateRuleResponse_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleResponse_ResourceTags})
-var sUpdateRuleResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleResponse_Status})
-var sUpdateRuleResponse_LockState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockState", ID: &iLockState, Members: &mLockState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleResponse_LockState})
-var sUpdateRuleResponse_LockEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LockEndTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRuleResponse_LockEndTime})
-var sUpdateRuleResponse_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleResponse_RuleArn})
-var sUpdateRuleResponse_ExcludeResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeResourceTags", ID: &i_ExcludeResourceTags, Members: &m_ExcludeResourceTags, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleResponse_ExcludeResourceTags})
-
-var CreateRule = &sCreateRule
-
-var DeleteRule = &sDeleteRule
-
-var GetRule = &sGetRule
-
-var ListRules = &sListRules
-
-var ListTagsForResource = &sListTagsForResource
-
-var LockRule = &sLockRule
-
-var TagResource = &sTagResource
-
-var UnlockRule = &sUnlockRule
-
-var UntagResource = &sUntagResource
-
-var UpdateRule = &sUpdateRule
-
-var _AmazonRecycleBin = &s_AmazonRecycleBin
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_Reason = &sConflictException_Reason
-
-var ConflictExceptionReason = &sConflictExceptionReason
-var ConflictExceptionReason_INVALID_RULE_STATE = &sConflictExceptionReason_INVALID_RULE_STATE
-
-var _Description = &s_Description
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ExcludeResourceTags = &s_ExcludeResourceTags
-var _ExcludeResourceTags_member = &s_ExcludeResourceTags_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var LockConfiguration = &sLockConfiguration
-var LockConfiguration_UnlockDelay = &sLockConfiguration_UnlockDelay
-
-var LockState = &sLockState
-var LockState_LOCKED = &sLockState_LOCKED
-var LockState_PENDING_UNLOCK = &sLockState_PENDING_UNLOCK
-var LockState_UNLOCKED = &sLockState_UNLOCKED
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_Reason = &sResourceNotFoundException_Reason
-
-var ResourceNotFoundExceptionReason = &sResourceNotFoundExceptionReason
-var ResourceNotFoundExceptionReason_RULE_NOT_FOUND = &sResourceNotFoundExceptionReason_RULE_NOT_FOUND
-
-var ResourceTag = &sResourceTag
-var ResourceTag_ResourceTagKey = &sResourceTag_ResourceTagKey
-var ResourceTag_ResourceTagValue = &sResourceTag_ResourceTagValue
-
-var _ResourceTagKey = &s_ResourceTagKey
-
-var _ResourceTags = &s_ResourceTags
-var _ResourceTags_member = &s_ResourceTags_member
-
-var _ResourceTagValue = &s_ResourceTagValue
-
-var ResourceType = &sResourceType
-var ResourceType_EBS_SNAPSHOT = &sResourceType_EBS_SNAPSHOT
-var ResourceType_EC2_IMAGE = &sResourceType_EC2_IMAGE
-var ResourceType_EBS_VOLUME = &sResourceType_EBS_VOLUME
-
-var RetentionPeriod = &sRetentionPeriod
-var RetentionPeriod_RetentionPeriodValue = &sRetentionPeriod_RetentionPeriodValue
-var RetentionPeriod_RetentionPeriodUnit = &sRetentionPeriod_RetentionPeriodUnit
-
-var RetentionPeriodUnit = &sRetentionPeriodUnit
-var RetentionPeriodUnit_DAYS = &sRetentionPeriodUnit_DAYS
-
-var _RetentionPeriodValue = &s_RetentionPeriodValue
-
-var _RuleArn = &s_RuleArn
-
-var _RuleIdentifier = &s_RuleIdentifier
-
-var RuleStatus = &sRuleStatus
-var RuleStatus_PENDING = &sRuleStatus_PENDING
-var RuleStatus_AVAILABLE = &sRuleStatus_AVAILABLE
-
-var RuleSummary = &sRuleSummary
-var RuleSummary_Identifier = &sRuleSummary_Identifier
-var RuleSummary_Description = &sRuleSummary_Description
-var RuleSummary_RetentionPeriod = &sRuleSummary_RetentionPeriod
-var RuleSummary_LockState = &sRuleSummary_LockState
-var RuleSummary_RuleArn = &sRuleSummary_RuleArn
-
-var _RuleSummaryList = &s_RuleSummaryList
-var _RuleSummaryList_member = &s_RuleSummaryList_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_Reason = &sServiceQuotaExceededException_Reason
-
-var ServiceQuotaExceededExceptionReason = &sServiceQuotaExceededExceptionReason
-var ServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED = &sServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TimeStamp = &s_TimeStamp
-
-var UnlockDelay = &sUnlockDelay
-var UnlockDelay_UnlockDelayValue = &sUnlockDelay_UnlockDelayValue
-var UnlockDelay_UnlockDelayUnit = &sUnlockDelay_UnlockDelayUnit
-
-var UnlockDelayUnit = &sUnlockDelayUnit
-var UnlockDelayUnit_DAYS = &sUnlockDelayUnit_DAYS
-
-var _UnlockDelayValue = &s_UnlockDelayValue
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_INVALID_PAGE_TOKEN = &sValidationExceptionReason_INVALID_PAGE_TOKEN
-var ValidationExceptionReason_INVALID_PARAMETER_VALUE = &sValidationExceptionReason_INVALID_PARAMETER_VALUE
-
-var CreateRuleRequest = &sCreateRuleRequest
-var CreateRuleRequest_RetentionPeriod = &sCreateRuleRequest_RetentionPeriod
-var CreateRuleRequest_Description = &sCreateRuleRequest_Description
-var CreateRuleRequest_Tags = &sCreateRuleRequest_Tags
-var CreateRuleRequest_ResourceType = &sCreateRuleRequest_ResourceType
-var CreateRuleRequest_ResourceTags = &sCreateRuleRequest_ResourceTags
-var CreateRuleRequest_LockConfiguration = &sCreateRuleRequest_LockConfiguration
-var CreateRuleRequest_ExcludeResourceTags = &sCreateRuleRequest_ExcludeResourceTags
-
-var CreateRuleResponse = &sCreateRuleResponse
-var CreateRuleResponse_Identifier = &sCreateRuleResponse_Identifier
-var CreateRuleResponse_RetentionPeriod = &sCreateRuleResponse_RetentionPeriod
-var CreateRuleResponse_Description = &sCreateRuleResponse_Description
-var CreateRuleResponse_Tags = &sCreateRuleResponse_Tags
-var CreateRuleResponse_ResourceType = &sCreateRuleResponse_ResourceType
-var CreateRuleResponse_ResourceTags = &sCreateRuleResponse_ResourceTags
-var CreateRuleResponse_Status = &sCreateRuleResponse_Status
-var CreateRuleResponse_LockConfiguration = &sCreateRuleResponse_LockConfiguration
-var CreateRuleResponse_LockState = &sCreateRuleResponse_LockState
-var CreateRuleResponse_RuleArn = &sCreateRuleResponse_RuleArn
-var CreateRuleResponse_ExcludeResourceTags = &sCreateRuleResponse_ExcludeResourceTags
-
-var DeleteRuleRequest = &sDeleteRuleRequest
-var DeleteRuleRequest_Identifier = &sDeleteRuleRequest_Identifier
-
-var DeleteRuleResponse = &sDeleteRuleResponse
-
-var GetRuleRequest = &sGetRuleRequest
-var GetRuleRequest_Identifier = &sGetRuleRequest_Identifier
-
-var GetRuleResponse = &sGetRuleResponse
-var GetRuleResponse_Identifier = &sGetRuleResponse_Identifier
-var GetRuleResponse_Description = &sGetRuleResponse_Description
-var GetRuleResponse_ResourceType = &sGetRuleResponse_ResourceType
-var GetRuleResponse_RetentionPeriod = &sGetRuleResponse_RetentionPeriod
-var GetRuleResponse_ResourceTags = &sGetRuleResponse_ResourceTags
-var GetRuleResponse_Status = &sGetRuleResponse_Status
-var GetRuleResponse_LockConfiguration = &sGetRuleResponse_LockConfiguration
-var GetRuleResponse_LockState = &sGetRuleResponse_LockState
-var GetRuleResponse_LockEndTime = &sGetRuleResponse_LockEndTime
-var GetRuleResponse_RuleArn = &sGetRuleResponse_RuleArn
-var GetRuleResponse_ExcludeResourceTags = &sGetRuleResponse_ExcludeResourceTags
-
-var ListRulesRequest = &sListRulesRequest
-var ListRulesRequest_MaxResults = &sListRulesRequest_MaxResults
-var ListRulesRequest_NextToken = &sListRulesRequest_NextToken
-var ListRulesRequest_ResourceType = &sListRulesRequest_ResourceType
-var ListRulesRequest_ResourceTags = &sListRulesRequest_ResourceTags
-var ListRulesRequest_LockState = &sListRulesRequest_LockState
-var ListRulesRequest_ExcludeResourceTags = &sListRulesRequest_ExcludeResourceTags
-
-var ListRulesResponse = &sListRulesResponse
-var ListRulesResponse_Rules = &sListRulesResponse_Rules
-var ListRulesResponse_NextToken = &sListRulesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var LockRuleRequest = &sLockRuleRequest
-var LockRuleRequest_Identifier = &sLockRuleRequest_Identifier
-var LockRuleRequest_LockConfiguration = &sLockRuleRequest_LockConfiguration
-
-var LockRuleResponse = &sLockRuleResponse
-var LockRuleResponse_Identifier = &sLockRuleResponse_Identifier
-var LockRuleResponse_Description = &sLockRuleResponse_Description
-var LockRuleResponse_ResourceType = &sLockRuleResponse_ResourceType
-var LockRuleResponse_RetentionPeriod = &sLockRuleResponse_RetentionPeriod
-var LockRuleResponse_ResourceTags = &sLockRuleResponse_ResourceTags
-var LockRuleResponse_Status = &sLockRuleResponse_Status
-var LockRuleResponse_LockConfiguration = &sLockRuleResponse_LockConfiguration
-var LockRuleResponse_LockState = &sLockRuleResponse_LockState
-var LockRuleResponse_RuleArn = &sLockRuleResponse_RuleArn
-var LockRuleResponse_ExcludeResourceTags = &sLockRuleResponse_ExcludeResourceTags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UnlockRuleRequest = &sUnlockRuleRequest
-var UnlockRuleRequest_Identifier = &sUnlockRuleRequest_Identifier
-
-var UnlockRuleResponse = &sUnlockRuleResponse
-var UnlockRuleResponse_Identifier = &sUnlockRuleResponse_Identifier
-var UnlockRuleResponse_Description = &sUnlockRuleResponse_Description
-var UnlockRuleResponse_ResourceType = &sUnlockRuleResponse_ResourceType
-var UnlockRuleResponse_RetentionPeriod = &sUnlockRuleResponse_RetentionPeriod
-var UnlockRuleResponse_ResourceTags = &sUnlockRuleResponse_ResourceTags
-var UnlockRuleResponse_Status = &sUnlockRuleResponse_Status
-var UnlockRuleResponse_LockConfiguration = &sUnlockRuleResponse_LockConfiguration
-var UnlockRuleResponse_LockState = &sUnlockRuleResponse_LockState
-var UnlockRuleResponse_LockEndTime = &sUnlockRuleResponse_LockEndTime
-var UnlockRuleResponse_RuleArn = &sUnlockRuleResponse_RuleArn
-var UnlockRuleResponse_ExcludeResourceTags = &sUnlockRuleResponse_ExcludeResourceTags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateRuleRequest = &sUpdateRuleRequest
-var UpdateRuleRequest_Identifier = &sUpdateRuleRequest_Identifier
-var UpdateRuleRequest_RetentionPeriod = &sUpdateRuleRequest_RetentionPeriod
-var UpdateRuleRequest_Description = &sUpdateRuleRequest_Description
-var UpdateRuleRequest_ResourceType = &sUpdateRuleRequest_ResourceType
-var UpdateRuleRequest_ResourceTags = &sUpdateRuleRequest_ResourceTags
-var UpdateRuleRequest_ExcludeResourceTags = &sUpdateRuleRequest_ExcludeResourceTags
-
-var UpdateRuleResponse = &sUpdateRuleResponse
-var UpdateRuleResponse_Identifier = &sUpdateRuleResponse_Identifier
-var UpdateRuleResponse_RetentionPeriod = &sUpdateRuleResponse_RetentionPeriod
-var UpdateRuleResponse_Description = &sUpdateRuleResponse_Description
-var UpdateRuleResponse_ResourceType = &sUpdateRuleResponse_ResourceType
-var UpdateRuleResponse_ResourceTags = &sUpdateRuleResponse_ResourceTags
-var UpdateRuleResponse_Status = &sUpdateRuleResponse_Status
-var UpdateRuleResponse_LockState = &sUpdateRuleResponse_LockState
-var UpdateRuleResponse_LockEndTime = &sUpdateRuleResponse_LockEndTime
-var UpdateRuleResponse_RuleArn = &sUpdateRuleResponse_RuleArn
-var UpdateRuleResponse_ExcludeResourceTags = &sUpdateRuleResponse_ExcludeResourceTags
-
-var AmazonRecycleBin = &smithy.ServiceSchema{Schema: &s_AmazonRecycleBin, Version: "2021-06-15"}
+var sbkne = s(&ibkne, nil, &t1, kO, &ebkne)
+var slJYD = s(&ilJYD, nil, &t2, kO, &elJYD)
+var slBfn = s(&ilBfn, nil, &t3, kO, &elBfn)
+var sFPIb = s(&iFPIb, nil, &t4, kO, &eFPIb)
+var sM9Sf = s(&iM9Sf, nil, &t5, kO, &eM9Sf)
+var s4SeT = s(&i4SeT, nil, &t6, kO, &e4SeT)
+var sTF9d = s(&iTF9d, nil, &t7, kO, &eTF9d)
+var snejC = s(&inejC, nil, &t8, kO, &enejC)
+var sdZFM = s(&idZFM, nil, &t9, kO, &edZFM)
+var sHjA7 = s(&iHjA7, nil, &t10, kO, &eHjA7)
+var soofr = s(&ioofr, nil, nil, kV, &eoofr)
+var srXRE = s(&irXRE, &mrXRE, &t11, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sQodh = f("Reason", &ie7bz, &me7bz, nil, ke, &eQodh)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sbBIh = f("INVALID_RULE_STATE", &pUnit, nil, nil, kT, &ebBIh)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sEtH5 = s(&iEtH5, &mEtH5, nil, kL, &eEtH5)
+var sgRMy = f("member", &iNQTa, &mNQTa, nil, kT, &egRMy)
+var sw1MU = s(&iw1MU, &mw1MU, &t12, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sJcld = s(&iJcld, &mJcld, nil, kT, &eJcld)
+var sauoP = f("UnlockDelay", &iGOC8, &mGOC8, nil, kT, &eauoP)
+var ssWY3 = s(&isWY3, &msWY3, nil, ke, &esWY3)
+var sWgfM = f("LOCKED", &pUnit, nil, nil, kT, &eWgfM)
+var skwmx = f("PENDING_UNLOCK", &pUnit, nil, nil, kT, &ekwmx)
+var sA0jU = f("UNLOCKED", &pUnit, nil, nil, kT, &eA0jU)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var svunP = s(&ivunP, &mvunP, &t13, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var saJTV = f("Reason", &i0P8m, &m0P8m, nil, ke, &eaJTV)
+var s0P8m = s(&i0P8m, &m0P8m, nil, ke, &e0P8m)
+var sj8p7 = f("RULE_NOT_FOUND", &pUnit, nil, nil, kT, &ej8p7)
+var sNQTa = s(&iNQTa, &mNQTa, nil, kT, &eNQTa)
+var sfX9e = f("ResourceTagKey", &ixzWH, nil, nil, ks, &efX9e)
+var sELmP = f("ResourceTagValue", &irQWS, nil, nil, ks, &eELmP)
+var sxzWH = s(&ixzWH, nil, nil, ks, &exzWH)
+var s7kR6 = s(&i7kR6, &m7kR6, nil, kL, &e7kR6)
+var sflvx = f("member", &iNQTa, &mNQTa, nil, kT, &eflvx)
+var srQWS = s(&irQWS, nil, nil, ks, &erQWS)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sa8nb = f("EBS_SNAPSHOT", &pUnit, nil, nil, kT, &ea8nb)
+var suJam = f("EC2_IMAGE", &pUnit, nil, nil, kT, &euJam)
+var s17oL = f("EBS_VOLUME", &pUnit, nil, nil, kT, &e17oL)
+var sgxzN = s(&igxzN, &mgxzN, nil, kT, &egxzN)
+var sIBcX = f("RetentionPeriodValue", &izDsB, nil, nil, ki, &eIBcX)
+var sZJxU = f("RetentionPeriodUnit", &ibyLN, &mbyLN, nil, ke, &eZJxU)
+var sbyLN = s(&ibyLN, &mbyLN, nil, ke, &ebyLN)
+var s3C18 = f("DAYS", &pUnit, nil, nil, kT, &e3C18)
+var szDsB = s(&izDsB, nil, nil, ki, &ezDsB)
+var sT5Y6 = s(&iT5Y6, nil, nil, ks, &eT5Y6)
+var slcnI = s(&ilcnI, nil, nil, ks, &elcnI)
+var sW48l = s(&iW48l, &mW48l, nil, ke, &eW48l)
+var sxytt = f("PENDING", &pUnit, nil, nil, kT, &exytt)
+var spkil = f("AVAILABLE", &pUnit, nil, nil, kT, &epkil)
+var s0uSj = s(&i0uSj, &m0uSj, nil, kT, &e0uSj)
+var sKnXR = f("Identifier", &ilcnI, nil, nil, ks, &eKnXR)
+var seCvE = f("Description", &iaKgY, nil, nil, ks, &eeCvE)
+var siT0E = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &eiT0E)
+var szLXg = f("LockState", &isWY3, &msWY3, nil, ke, &ezLXg)
+var sWVD6 = f("RuleArn", &iT5Y6, nil, nil, ks, &eWVD6)
+var sSXzu = s(&iSXzu, &mSXzu, nil, kL, &eSXzu)
+var seRq2 = f("member", &i0uSj, &m0uSj, nil, kT, &eeRq2)
+var s0a0b = s(&i0a0b, &m0a0b, &t14, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var sgyed = f("Reason", &iVm8P, &mVm8P, nil, ke, &egyed)
+var sVm8P = s(&iVm8P, &mVm8P, nil, ke, &eVm8P)
+var sOpf3 = f("SERVICE_QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &eOpf3)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var sGOC8 = s(&iGOC8, &mGOC8, nil, kT, &eGOC8)
+var sD73j = f("UnlockDelayValue", &iUIY4, nil, nil, ki, &eD73j)
+var sg8Po = f("UnlockDelayUnit", &i8eFD, &m8eFD, nil, ke, &eg8Po)
+var s8eFD = s(&i8eFD, &m8eFD, nil, ke, &e8eFD)
+var swte2 = f("DAYS", &pUnit, nil, nil, kT, &ewte2)
+var sUIY4 = s(&iUIY4, nil, nil, ki, &eUIY4)
+var sOfYK = s(&iOfYK, &mOfYK, &t15, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sgzA0 = f("INVALID_PAGE_TOKEN", &pUnit, nil, nil, kT, &egzA0)
+var sbvKf = f("INVALID_PARAMETER_VALUE", &pUnit, nil, nil, kT, &ebvKf)
+var suM6h = s(&iuM6h, &muM6h, nil, kT, &euM6h)
+var sqwvF = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &eqwvF)
+var sRbTy = f("Description", &iaKgY, nil, nil, ks, &eRbTy)
+var slrfL = f("Tags", &ivT8A, &mvT8A, nil, kL, &elrfL)
+var s1e3X = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &e1e3X)
+var s3zZm = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &e3zZm)
+var sDn9e = f("LockConfiguration", &iJcld, &mJcld, nil, kT, &eDn9e)
+var sNtvO = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &eNtvO)
+var sW76V = s(&iW76V, &mW76V, nil, kT, &eW76V)
+var sMdwW = f("Identifier", &ilcnI, nil, nil, ks, &eMdwW)
+var sW48q = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &eW48q)
+var sqSuU = f("Description", &iaKgY, nil, nil, ks, &eqSuU)
+var s684j = f("Tags", &ivT8A, &mvT8A, nil, kL, &e684j)
+var s4hQD = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &e4hQD)
+var sCggL = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &eCggL)
+var sdLF3 = f("Status", &iW48l, &mW48l, nil, ke, &edLF3)
+var sNWMh = f("LockConfiguration", &iJcld, &mJcld, nil, kT, &eNWMh)
+var sTd1a = f("LockState", &isWY3, &msWY3, nil, ke, &eTd1a)
+var syimi = f("RuleArn", &iT5Y6, nil, nil, ks, &eyimi)
+var sKLwq = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &eKLwq)
+var sfekd = s(&ifekd, &mfekd, nil, kT, &efekd)
+var swLje = f("Identifier", &ilcnI, nil, &t16, ks, &ewLje)
+var ssf9E = s(&isf9E, nil, nil, kT, &esf9E)
+var sHnlU = s(&iHnlU, &mHnlU, nil, kT, &eHnlU)
+var shWdU = f("Identifier", &ilcnI, nil, &t16, ks, &ehWdU)
+var sN6fF = s(&iN6fF, &mN6fF, nil, kT, &eN6fF)
+var s3EvH = f("Identifier", &ilcnI, nil, nil, ks, &e3EvH)
+var sSdJO = f("Description", &iaKgY, nil, nil, ks, &eSdJO)
+var shRmd = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &ehRmd)
+var sOZdx = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &eOZdx)
+var sIwK7 = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &eIwK7)
+var sgszx = f("Status", &iW48l, &mW48l, nil, ke, &egszx)
+var sat8w = f("LockConfiguration", &iJcld, &mJcld, nil, kT, &eat8w)
+var sEAX3 = f("LockState", &isWY3, &msWY3, nil, ke, &eEAX3)
+var s9wpE = f("LockEndTime", &iPtMB, nil, nil, kt, &e9wpE)
+var s9S0Z = f("RuleArn", &iT5Y6, nil, nil, ks, &e9S0Z)
+var szdB4 = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &ezdB4)
+var sn7j3 = s(&in7j3, &mn7j3, nil, kT, &en7j3)
+var sPMfq = f("MaxResults", &iXYwW, nil, nil, ki, &ePMfq)
+var sAbTY = f("NextToken", &iEW8R, nil, nil, ks, &eAbTY)
+var sIXC3 = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eIXC3)
+var sipql = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &eipql)
+var s8PEI = f("LockState", &isWY3, &msWY3, nil, ke, &e8PEI)
+var sDqaB = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &eDqaB)
+var sAQpE = s(&iAQpE, &mAQpE, nil, kT, &eAQpE)
+var sPWBm = f("Rules", &iSXzu, &mSXzu, nil, kL, &ePWBm)
+var s0HMa = f("NextToken", &iEW8R, nil, nil, ks, &e0HMa)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iT5Y6, nil, &t16, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sFTJ8 = s(&iFTJ8, &mFTJ8, nil, kT, &eFTJ8)
+var su2B4 = f("Identifier", &ilcnI, nil, &t16, ks, &eu2B4)
+var snbPo = f("LockConfiguration", &iJcld, &mJcld, nil, kT, &enbPo)
+var sH8LK = s(&iH8LK, &mH8LK, nil, kT, &eH8LK)
+var sr7kG = f("Identifier", &ilcnI, nil, nil, ks, &er7kG)
+var s61j9 = f("Description", &iaKgY, nil, nil, ks, &e61j9)
+var sGjPv = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eGjPv)
+var snFt3 = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &enFt3)
+var sqSUG = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &eqSUG)
+var sajcT = f("Status", &iW48l, &mW48l, nil, ke, &eajcT)
+var sKzOZ = f("LockConfiguration", &iJcld, &mJcld, nil, kT, &eKzOZ)
+var smAlA = f("LockState", &isWY3, &msWY3, nil, ke, &emAlA)
+var sYyNn = f("RuleArn", &iT5Y6, nil, nil, ks, &eYyNn)
+var stMID = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &etMID)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iT5Y6, nil, &t16, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var slhnR = s(&ilhnR, &mlhnR, nil, kT, &elhnR)
+var smckk = f("Identifier", &ilcnI, nil, &t16, ks, &emckk)
+var st6FF = s(&it6FF, &mt6FF, nil, kT, &et6FF)
+var sN8yG = f("Identifier", &ilcnI, nil, nil, ks, &eN8yG)
+var sjNm7 = f("Description", &iaKgY, nil, nil, ks, &ejNm7)
+var spDR4 = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &epDR4)
+var s52Dz = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &e52Dz)
+var sFcy9 = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &eFcy9)
+var sp5u5 = f("Status", &iW48l, &mW48l, nil, ke, &ep5u5)
+var srkdB = f("LockConfiguration", &iJcld, &mJcld, nil, kT, &erkdB)
+var s8XUW = f("LockState", &isWY3, &msWY3, nil, ke, &e8XUW)
+var s8fFE = f("LockEndTime", &iPtMB, nil, nil, kt, &e8fFE)
+var sPE8d = f("RuleArn", &iT5Y6, nil, nil, ks, &ePE8d)
+var sz5tX = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &ez5tX)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iT5Y6, nil, &t16, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t17, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sMEfN = s(&iMEfN, &mMEfN, nil, kT, &eMEfN)
+var sSNGy = f("Identifier", &ilcnI, nil, &t16, ks, &eSNGy)
+var sEwfK = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &eEwfK)
+var sWfL5 = f("Description", &iaKgY, nil, nil, ks, &eWfL5)
+var sqWNL = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eqWNL)
+var svuAc = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &evuAc)
+var sheL3 = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &eheL3)
+var sI8F1 = s(&iI8F1, &mI8F1, nil, kT, &eI8F1)
+var sAWF8 = f("Identifier", &ilcnI, nil, nil, ks, &eAWF8)
+var sYDI0 = f("RetentionPeriod", &igxzN, &mgxzN, nil, kT, &eYDI0)
+var s1M9E = f("Description", &iaKgY, nil, nil, ks, &e1M9E)
+var sEiIZ = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eEiIZ)
+var s1tb5 = f("ResourceTags", &i7kR6, &m7kR6, nil, kL, &e1tb5)
+var sqfIW = f("Status", &iW48l, &mW48l, nil, ke, &eqfIW)
+var swDoo = f("LockState", &isWY3, &msWY3, nil, ke, &ewDoo)
+var sUDAF = f("LockEndTime", &iPtMB, nil, nil, kt, &eUDAF)
+var soC9z = f("RuleArn", &iT5Y6, nil, nil, ks, &eoC9z)
+var sdted = f("ExcludeResourceTags", &iEtH5, &mEtH5, nil, kL, &edted)
+
+var CreateRule = &sbkne
+
+var DeleteRule = &slJYD
+
+var GetRule = &slBfn
+
+var ListRules = &sFPIb
+
+var ListTagsForResource = &sM9Sf
+
+var LockRule = &s4SeT
+
+var TagResource = &sTF9d
+
+var UnlockRule = &snejC
+
+var UntagResource = &sdZFM
+
+var UpdateRule = &sHjA7
+
+var _AmazonRecycleBin = &soofr
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_Reason = &sQodh
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_INVALID_RULE_STATE = &sbBIh
+
+var _Description = &saKgY
+
+var _ErrorMessage = &suPT3
+
+var _ExcludeResourceTags = &sEtH5
+var _ExcludeResourceTags_member = &sgRMy
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var LockConfiguration = &sJcld
+var LockConfiguration_UnlockDelay = &sauoP
+
+var LockState = &ssWY3
+var LockState_LOCKED = &sWgfM
+var LockState_PENDING_UNLOCK = &skwmx
+var LockState_UNLOCKED = &sA0jU
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Reason = &saJTV
+
+var ResourceNotFoundExceptionReason = &s0P8m
+var ResourceNotFoundExceptionReason_RULE_NOT_FOUND = &sj8p7
+
+var ResourceTag = &sNQTa
+var ResourceTag_ResourceTagKey = &sfX9e
+var ResourceTag_ResourceTagValue = &sELmP
+
+var _ResourceTagKey = &sxzWH
+
+var _ResourceTags = &s7kR6
+var _ResourceTags_member = &sflvx
+
+var _ResourceTagValue = &srQWS
+
+var ResourceType = &s7i0o
+var ResourceType_EBS_SNAPSHOT = &sa8nb
+var ResourceType_EC2_IMAGE = &suJam
+var ResourceType_EBS_VOLUME = &s17oL
+
+var RetentionPeriod = &sgxzN
+var RetentionPeriod_RetentionPeriodValue = &sIBcX
+var RetentionPeriod_RetentionPeriodUnit = &sZJxU
+
+var RetentionPeriodUnit = &sbyLN
+var RetentionPeriodUnit_DAYS = &s3C18
+
+var _RetentionPeriodValue = &szDsB
+
+var _RuleArn = &sT5Y6
+
+var _RuleIdentifier = &slcnI
+
+var RuleStatus = &sW48l
+var RuleStatus_PENDING = &sxytt
+var RuleStatus_AVAILABLE = &spkil
+
+var RuleSummary = &s0uSj
+var RuleSummary_Identifier = &sKnXR
+var RuleSummary_Description = &seCvE
+var RuleSummary_RetentionPeriod = &siT0E
+var RuleSummary_LockState = &szLXg
+var RuleSummary_RuleArn = &sWVD6
+
+var _RuleSummaryList = &sSXzu
+var _RuleSummaryList_member = &seRq2
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_Reason = &sgyed
+
+var ServiceQuotaExceededExceptionReason = &sVm8P
+var ServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED = &sOpf3
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TimeStamp = &sPtMB
+
+var UnlockDelay = &sGOC8
+var UnlockDelay_UnlockDelayValue = &sD73j
+var UnlockDelay_UnlockDelayUnit = &sg8Po
+
+var UnlockDelayUnit = &s8eFD
+var UnlockDelayUnit_DAYS = &swte2
+
+var _UnlockDelayValue = &sUIY4
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_INVALID_PAGE_TOKEN = &sgzA0
+var ValidationExceptionReason_INVALID_PARAMETER_VALUE = &sbvKf
+
+var CreateRuleRequest = &suM6h
+var CreateRuleRequest_RetentionPeriod = &sqwvF
+var CreateRuleRequest_Description = &sRbTy
+var CreateRuleRequest_Tags = &slrfL
+var CreateRuleRequest_ResourceType = &s1e3X
+var CreateRuleRequest_ResourceTags = &s3zZm
+var CreateRuleRequest_LockConfiguration = &sDn9e
+var CreateRuleRequest_ExcludeResourceTags = &sNtvO
+
+var CreateRuleResponse = &sW76V
+var CreateRuleResponse_Identifier = &sMdwW
+var CreateRuleResponse_RetentionPeriod = &sW48q
+var CreateRuleResponse_Description = &sqSuU
+var CreateRuleResponse_Tags = &s684j
+var CreateRuleResponse_ResourceType = &s4hQD
+var CreateRuleResponse_ResourceTags = &sCggL
+var CreateRuleResponse_Status = &sdLF3
+var CreateRuleResponse_LockConfiguration = &sNWMh
+var CreateRuleResponse_LockState = &sTd1a
+var CreateRuleResponse_RuleArn = &syimi
+var CreateRuleResponse_ExcludeResourceTags = &sKLwq
+
+var DeleteRuleRequest = &sfekd
+var DeleteRuleRequest_Identifier = &swLje
+
+var DeleteRuleResponse = &ssf9E
+
+var GetRuleRequest = &sHnlU
+var GetRuleRequest_Identifier = &shWdU
+
+var GetRuleResponse = &sN6fF
+var GetRuleResponse_Identifier = &s3EvH
+var GetRuleResponse_Description = &sSdJO
+var GetRuleResponse_ResourceType = &shRmd
+var GetRuleResponse_RetentionPeriod = &sOZdx
+var GetRuleResponse_ResourceTags = &sIwK7
+var GetRuleResponse_Status = &sgszx
+var GetRuleResponse_LockConfiguration = &sat8w
+var GetRuleResponse_LockState = &sEAX3
+var GetRuleResponse_LockEndTime = &s9wpE
+var GetRuleResponse_RuleArn = &s9S0Z
+var GetRuleResponse_ExcludeResourceTags = &szdB4
+
+var ListRulesRequest = &sn7j3
+var ListRulesRequest_MaxResults = &sPMfq
+var ListRulesRequest_NextToken = &sAbTY
+var ListRulesRequest_ResourceType = &sIXC3
+var ListRulesRequest_ResourceTags = &sipql
+var ListRulesRequest_LockState = &s8PEI
+var ListRulesRequest_ExcludeResourceTags = &sDqaB
+
+var ListRulesResponse = &sAQpE
+var ListRulesResponse_Rules = &sPWBm
+var ListRulesResponse_NextToken = &s0HMa
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var LockRuleRequest = &sFTJ8
+var LockRuleRequest_Identifier = &su2B4
+var LockRuleRequest_LockConfiguration = &snbPo
+
+var LockRuleResponse = &sH8LK
+var LockRuleResponse_Identifier = &sr7kG
+var LockRuleResponse_Description = &s61j9
+var LockRuleResponse_ResourceType = &sGjPv
+var LockRuleResponse_RetentionPeriod = &snFt3
+var LockRuleResponse_ResourceTags = &sqSUG
+var LockRuleResponse_Status = &sajcT
+var LockRuleResponse_LockConfiguration = &sKzOZ
+var LockRuleResponse_LockState = &smAlA
+var LockRuleResponse_RuleArn = &sYyNn
+var LockRuleResponse_ExcludeResourceTags = &stMID
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UnlockRuleRequest = &slhnR
+var UnlockRuleRequest_Identifier = &smckk
+
+var UnlockRuleResponse = &st6FF
+var UnlockRuleResponse_Identifier = &sN8yG
+var UnlockRuleResponse_Description = &sjNm7
+var UnlockRuleResponse_ResourceType = &spDR4
+var UnlockRuleResponse_RetentionPeriod = &s52Dz
+var UnlockRuleResponse_ResourceTags = &sFcy9
+var UnlockRuleResponse_Status = &sp5u5
+var UnlockRuleResponse_LockConfiguration = &srkdB
+var UnlockRuleResponse_LockState = &s8XUW
+var UnlockRuleResponse_LockEndTime = &s8fFE
+var UnlockRuleResponse_RuleArn = &sPE8d
+var UnlockRuleResponse_ExcludeResourceTags = &sz5tX
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateRuleRequest = &sMEfN
+var UpdateRuleRequest_Identifier = &sSNGy
+var UpdateRuleRequest_RetentionPeriod = &sEwfK
+var UpdateRuleRequest_Description = &sWfL5
+var UpdateRuleRequest_ResourceType = &sqWNL
+var UpdateRuleRequest_ResourceTags = &svuAc
+var UpdateRuleRequest_ExcludeResourceTags = &sheL3
+
+var UpdateRuleResponse = &sI8F1
+var UpdateRuleResponse_Identifier = &sAWF8
+var UpdateRuleResponse_RetentionPeriod = &sYDI0
+var UpdateRuleResponse_Description = &s1M9E
+var UpdateRuleResponse_ResourceType = &sEiIZ
+var UpdateRuleResponse_ResourceTags = &s1tb5
+var UpdateRuleResponse_Status = &sqfIW
+var UpdateRuleResponse_LockState = &swDoo
+var UpdateRuleResponse_LockEndTime = &sUDAF
+var UpdateRuleResponse_RuleArn = &soC9z
+var UpdateRuleResponse_ExcludeResourceTags = &sdted
+
+var AmazonRecycleBin = &smithy.ServiceSchema{Schema: &soofr, Version: "2021-06-15"}

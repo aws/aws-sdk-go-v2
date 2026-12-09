@@ -7,2872 +7,2518 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateWhatsAppBusinessAccount                                                  smithy.SchemaExtensions
-	eCreateWhatsAppDataset                                                             smithy.SchemaExtensions
-	eCreateWhatsAppFlow                                                                smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplate                                                     smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibrary                                          smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateMedia                                                smithy.SchemaExtensions
-	eDeleteWhatsAppFlow                                                                smithy.SchemaExtensions
-	eDeleteWhatsAppMessageMedia                                                        smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplate                                                     smithy.SchemaExtensions
-	eDeprecateWhatsAppFlow                                                             smithy.SchemaExtensions
-	eDisassociateWhatsAppBusinessAccount                                               smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccount                                                  smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumber                                       smithy.SchemaExtensions
-	eGetWhatsAppBusinessPublicKey                                                      smithy.SchemaExtensions
-	eGetWhatsAppCallPermission                                                         smithy.SchemaExtensions
-	eGetWhatsAppFlow                                                                   smithy.SchemaExtensions
-	eGetWhatsAppFlowPreview                                                            smithy.SchemaExtensions
-	eGetWhatsAppMessageMedia                                                           smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplate                                                        smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccounts                                                smithy.SchemaExtensions
-	eListTagsForResource                                                               smithy.SchemaExtensions
-	eListWhatsAppFlowAssets                                                            smithy.SchemaExtensions
-	eListWhatsAppFlows                                                                 smithy.SchemaExtensions
-	eListWhatsAppMessageTemplates                                                      smithy.SchemaExtensions
-	eListWhatsAppTemplateLibrary                                                       smithy.SchemaExtensions
-	ePostWhatsAppMessageMedia                                                          smithy.SchemaExtensions
-	ePublishWhatsAppFlow                                                               smithy.SchemaExtensions
-	ePutWhatsAppBusinessAccountEventDestinations                                       smithy.SchemaExtensions
-	ePutWhatsAppBusinessPublicKey                                                      smithy.SchemaExtensions
-	eSendWhatsAppCallEvent                                                             smithy.SchemaExtensions
-	eSendWhatsAppConversionEvent                                                       smithy.SchemaExtensions
-	eSendWhatsAppMessage                                                               smithy.SchemaExtensions
-	eTagResource                                                                       smithy.SchemaExtensions
-	eUntagResource                                                                     smithy.SchemaExtensions
-	eUpdateLinkedWhatsAppBusinessAccountPhoneNumber                                    smithy.SchemaExtensions
-	eUpdateWhatsAppFlow                                                                smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssets                                                          smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplate                                                     smithy.SchemaExtensions
-	e_SocialMessaging                                                                  smithy.SchemaExtensions
-	eAccessDeniedByMetaException                                                       smithy.SchemaExtensions
-	eAccessDeniedByMetaException_message                                               smithy.SchemaExtensions
-	eAccessDeniedException                                                             smithy.SchemaExtensions
-	eAccessDeniedException_message                                                     smithy.SchemaExtensions
-	e_AddContactNumber                                                                 smithy.SchemaExtensions
-	e_AddLearnMoreLink                                                                 smithy.SchemaExtensions
-	e_AddSecurityRecommendation                                                        smithy.SchemaExtensions
-	e_AddTrackPackageLink                                                              smithy.SchemaExtensions
-	e_Arn                                                                              smithy.SchemaExtensions
-	e_AssociateInProgressToken                                                         smithy.SchemaExtensions
-	e_BusinessPublicKeyPem                                                             smithy.SchemaExtensions
-	e_BusinessPublicKeySignatureStatus                                                 smithy.SchemaExtensions
-	e_ButtonType                                                                       smithy.SchemaExtensions
-	e_CodeExpirationMinutes                                                            smithy.SchemaExtensions
-	eConflictException                                                                 smithy.SchemaExtensions
-	eConflictException_message                                                         smithy.SchemaExtensions
-	e_DeleteAllLanguages                                                               smithy.SchemaExtensions
-	eDependencyException                                                               smithy.SchemaExtensions
-	eDependencyException_message                                                       smithy.SchemaExtensions
-	e_DirectSendEnforcementStatus                                                      smithy.SchemaExtensions
-	e_DirectSendEnforcementStatusExpiresAt                                             smithy.SchemaExtensions
-	e_ErrorMessage                                                                     smithy.SchemaExtensions
-	e_EventDestinationArn                                                              smithy.SchemaExtensions
-	e_Filter                                                                           smithy.SchemaExtensions
-	e_Filter_key                                                                       smithy.SchemaExtensions
-	e_Filter_value                                                                     smithy.SchemaExtensions
-	e_Headers                                                                          smithy.SchemaExtensions
-	e_Headers_key                                                                      smithy.SchemaExtensions
-	e_Headers_value                                                                    smithy.SchemaExtensions
-	e_IanaTimezone                                                                     smithy.SchemaExtensions
-	eInternalServiceException                                                          smithy.SchemaExtensions
-	eInternalServiceException_message                                                  smithy.SchemaExtensions
-	eInvalidParametersException                                                        smithy.SchemaExtensions
-	eInvalidParametersException_message                                                smithy.SchemaExtensions
-	e_Iso8601Duration                                                                  smithy.SchemaExtensions
-	e_IsoCountryCode                                                                   smithy.SchemaExtensions
-	e_KmsKeyArn                                                                        smithy.SchemaExtensions
-	eLibraryTemplateBodyInputs                                                         smithy.SchemaExtensions
-	eLibraryTemplateBodyInputs_addContactNumber                                        smithy.SchemaExtensions
-	eLibraryTemplateBodyInputs_addLearnMoreLink                                        smithy.SchemaExtensions
-	eLibraryTemplateBodyInputs_addSecurityRecommendation                               smithy.SchemaExtensions
-	eLibraryTemplateBodyInputs_addTrackPackageLink                                     smithy.SchemaExtensions
-	eLibraryTemplateBodyInputs_codeExpirationMinutes                                   smithy.SchemaExtensions
-	eLibraryTemplateButtonInput                                                        smithy.SchemaExtensions
-	eLibraryTemplateButtonInput_type                                                   smithy.SchemaExtensions
-	eLibraryTemplateButtonInput_phoneNumber                                            smithy.SchemaExtensions
-	eLibraryTemplateButtonInput_url                                                    smithy.SchemaExtensions
-	eLibraryTemplateButtonInput_otpType                                                smithy.SchemaExtensions
-	eLibraryTemplateButtonInput_zeroTapTermsAccepted                                   smithy.SchemaExtensions
-	eLibraryTemplateButtonInput_supportedApps                                          smithy.SchemaExtensions
-	eLibraryTemplateButtonList                                                         smithy.SchemaExtensions
-	eLibraryTemplateButtonList_type                                                    smithy.SchemaExtensions
-	eLibraryTemplateButtonList_text                                                    smithy.SchemaExtensions
-	eLibraryTemplateButtonList_phoneNumber                                             smithy.SchemaExtensions
-	eLibraryTemplateButtonList_url                                                     smithy.SchemaExtensions
-	eLibraryTemplateButtonList_otpType                                                 smithy.SchemaExtensions
-	eLibraryTemplateButtonList_zeroTapTermsAccepted                                    smithy.SchemaExtensions
-	eLibraryTemplateButtonList_supportedApps                                           smithy.SchemaExtensions
-	eLimitExceededException                                                            smithy.SchemaExtensions
-	eLimitExceededException_message                                                    smithy.SchemaExtensions
-	e_LinkedAccountWithIncompleteSetup                                                 smithy.SchemaExtensions
-	e_LinkedAccountWithIncompleteSetup_key                                             smithy.SchemaExtensions
-	e_LinkedAccountWithIncompleteSetup_value                                           smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount                                                     smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_arn                                                 smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_id                                                  smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_wabaId                                              smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_registrationStatus                                  smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_linkDate                                            smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_wabaName                                            smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_eventDestinations                                   smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus                   smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_directSendEnforcementStatus                         smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt                smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_datasetId                                           smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccount_phoneNumbers                                        smithy.SchemaExtensions
-	e_LinkedWhatsAppBusinessAccountArn                                                 smithy.SchemaExtensions
-	e_LinkedWhatsAppBusinessAccountId                                                  smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountIdMetaData                                           smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountIdMetaData_accountName                               smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountIdMetaData_registrationStatus                        smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers          smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountIdMetaData_wabaId                                    smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary                                              smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_arn                                          smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_id                                           smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_wabaId                                       smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_registrationStatus                           smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_linkDate                                     smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_wabaName                                     smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_eventDestinations                            smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus            smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus                  smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt         smithy.SchemaExtensions
-	eLinkedWhatsAppBusinessAccountSummary_datasetId                                    smithy.SchemaExtensions
-	e_LinkedWhatsAppBusinessAccountSummaryList                                         smithy.SchemaExtensions
-	e_LinkedWhatsAppBusinessAccountSummaryList_member                                  smithy.SchemaExtensions
-	e_LinkedWhatsAppPhoneNumberArn                                                     smithy.SchemaExtensions
-	e_MaxResults                                                                       smithy.SchemaExtensions
-	e_MetaFlowApplicationId                                                            smithy.SchemaExtensions
-	eMetaFlowApplicationInfo                                                           smithy.SchemaExtensions
-	eMetaFlowApplicationInfo_link                                                      smithy.SchemaExtensions
-	eMetaFlowApplicationInfo_name                                                      smithy.SchemaExtensions
-	eMetaFlowApplicationInfo_id                                                        smithy.SchemaExtensions
-	e_MetaFlowApplicationLink                                                          smithy.SchemaExtensions
-	e_MetaFlowApplicationName                                                          smithy.SchemaExtensions
-	eMetaFlowAsset                                                                     smithy.SchemaExtensions
-	eMetaFlowAsset_name                                                                smithy.SchemaExtensions
-	eMetaFlowAsset_assetType                                                           smithy.SchemaExtensions
-	eMetaFlowAsset_downloadUrl                                                         smithy.SchemaExtensions
-	e_MetaFlowAssetDownloadUrl                                                         smithy.SchemaExtensions
-	e_MetaFlowAssetList                                                                smithy.SchemaExtensions
-	e_MetaFlowAssetList_member                                                         smithy.SchemaExtensions
-	e_MetaFlowAssetName                                                                smithy.SchemaExtensions
-	e_MetaFlowAssetType                                                                smithy.SchemaExtensions
-	eMetaFlowCategory                                                                  smithy.SchemaExtensions
-	eMetaFlowCategory_SIGN_UP                                                          smithy.SchemaExtensions
-	eMetaFlowCategory_SIGN_IN                                                          smithy.SchemaExtensions
-	eMetaFlowCategory_APPOINTMENT_BOOKING                                              smithy.SchemaExtensions
-	eMetaFlowCategory_LEAD_GENERATION                                                  smithy.SchemaExtensions
-	eMetaFlowCategory_SHOPPING                                                         smithy.SchemaExtensions
-	eMetaFlowCategory_CONTACT_US                                                       smithy.SchemaExtensions
-	eMetaFlowCategory_CUSTOMER_SUPPORT                                                 smithy.SchemaExtensions
-	eMetaFlowCategory_SURVEY                                                           smithy.SchemaExtensions
-	eMetaFlowCategory_OTHER                                                            smithy.SchemaExtensions
-	e_MetaFlowCategoryList                                                             smithy.SchemaExtensions
-	e_MetaFlowCategoryList_member                                                      smithy.SchemaExtensions
-	e_MetaFlowDataApiVersion                                                           smithy.SchemaExtensions
-	e_MetaFlowEndpointUri                                                              smithy.SchemaExtensions
-	eMetaFlowHealthEntity                                                              smithy.SchemaExtensions
-	eMetaFlowHealthEntity_entityType                                                   smithy.SchemaExtensions
-	eMetaFlowHealthEntity_id                                                           smithy.SchemaExtensions
-	eMetaFlowHealthEntity_canSendMessage                                               smithy.SchemaExtensions
-	e_MetaFlowHealthEntityList                                                         smithy.SchemaExtensions
-	e_MetaFlowHealthEntityList_member                                                  smithy.SchemaExtensions
-	e_MetaFlowHealthEntityType                                                         smithy.SchemaExtensions
-	eMetaFlowHealthStatus                                                              smithy.SchemaExtensions
-	eMetaFlowHealthStatus_canSendMessage                                               smithy.SchemaExtensions
-	eMetaFlowHealthStatus_entities                                                     smithy.SchemaExtensions
-	e_MetaFlowHealthStatusAvailability                                                 smithy.SchemaExtensions
-	e_MetaFlowId                                                                       smithy.SchemaExtensions
-	e_MetaFlowJsonBlob                                                                 smithy.SchemaExtensions
-	e_MetaFlowJsonVersion                                                              smithy.SchemaExtensions
-	e_MetaFlowName                                                                     smithy.SchemaExtensions
-	eMetaFlowPreviewInfo                                                               smithy.SchemaExtensions
-	eMetaFlowPreviewInfo_previewUrl                                                    smithy.SchemaExtensions
-	eMetaFlowPreviewInfo_expiresAt                                                     smithy.SchemaExtensions
-	e_MetaFlowPreviewUrl                                                               smithy.SchemaExtensions
-	e_MetaFlowStatus                                                                   smithy.SchemaExtensions
-	eMetaFlowSummary                                                                   smithy.SchemaExtensions
-	eMetaFlowSummary_flowId                                                            smithy.SchemaExtensions
-	eMetaFlowSummary_flowName                                                          smithy.SchemaExtensions
-	eMetaFlowSummary_flowStatus                                                        smithy.SchemaExtensions
-	eMetaFlowSummary_flowCategories                                                    smithy.SchemaExtensions
-	eMetaFlowSummary_validationErrors                                                  smithy.SchemaExtensions
-	e_MetaFlowSummaryList                                                              smithy.SchemaExtensions
-	e_MetaFlowSummaryList_member                                                       smithy.SchemaExtensions
-	e_MetaFlowTimestamp                                                                smithy.SchemaExtensions
-	e_MetaFlowValidationError                                                          smithy.SchemaExtensions
-	e_MetaFlowWabaCurrency                                                             smithy.SchemaExtensions
-	e_MetaFlowWabaTemplateNamespace                                                    smithy.SchemaExtensions
-	e_MetaFlowWabaTimezoneId                                                           smithy.SchemaExtensions
-	eMetaFlowWhatsAppBusinessAccountInfo                                               smithy.SchemaExtensions
-	eMetaFlowWhatsAppBusinessAccountInfo_id                                            smithy.SchemaExtensions
-	eMetaFlowWhatsAppBusinessAccountInfo_name                                          smithy.SchemaExtensions
-	eMetaFlowWhatsAppBusinessAccountInfo_currency                                      smithy.SchemaExtensions
-	eMetaFlowWhatsAppBusinessAccountInfo_timezoneId                                    smithy.SchemaExtensions
-	eMetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace                      smithy.SchemaExtensions
-	e_MetaIndustries                                                                   smithy.SchemaExtensions
-	e_MetaIndustries_member                                                            smithy.SchemaExtensions
-	e_MetaIndustry                                                                     smithy.SchemaExtensions
-	eMetaLibraryTemplate                                                               smithy.SchemaExtensions
-	eMetaLibraryTemplate_templateName                                                  smithy.SchemaExtensions
-	eMetaLibraryTemplate_libraryTemplateName                                           smithy.SchemaExtensions
-	eMetaLibraryTemplate_templateCategory                                              smithy.SchemaExtensions
-	eMetaLibraryTemplate_templateLanguage                                              smithy.SchemaExtensions
-	eMetaLibraryTemplate_libraryTemplateButtonInputs                                   smithy.SchemaExtensions
-	eMetaLibraryTemplate_libraryTemplateBodyInputs                                     smithy.SchemaExtensions
-	e_MetaLibraryTemplateButtonInputs                                                  smithy.SchemaExtensions
-	e_MetaLibraryTemplateButtonInputs_member                                           smithy.SchemaExtensions
-	e_MetaLibraryTemplateButtonList                                                    smithy.SchemaExtensions
-	e_MetaLibraryTemplateButtonList_member                                             smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition                                                     smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateName                                        smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateLanguage                                    smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateCategory                                    smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateTopic                                       smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateUseCase                                     smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateIndustry                                    smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateHeader                                      smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateBody                                        smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateButtons                                     smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateId                                          smithy.SchemaExtensions
-	eMetaLibraryTemplateDefinition_templateBodyExampleParams                           smithy.SchemaExtensions
-	e_MetaLibraryTemplatesList                                                         smithy.SchemaExtensions
-	e_MetaLibraryTemplatesList_member                                                  smithy.SchemaExtensions
-	e_MetaParameterFormat                                                              smithy.SchemaExtensions
-	e_MetaTemplate                                                                     smithy.SchemaExtensions
-	e_MetaTemplateBody                                                                 smithy.SchemaExtensions
-	e_MetaTemplateBodyExampleParams                                                    smithy.SchemaExtensions
-	e_MetaTemplateBodyExampleParams_member                                             smithy.SchemaExtensions
-	e_MetaTemplateCategory                                                             smithy.SchemaExtensions
-	e_MetaTemplateComponents                                                           smithy.SchemaExtensions
-	e_MetaTemplateCtaLinkTrackingOptedOut                                              smithy.SchemaExtensions
-	e_MetaTemplateDefinition                                                           smithy.SchemaExtensions
-	e_MetaTemplateHeader                                                               smithy.SchemaExtensions
-	e_MetaTemplateId                                                                   smithy.SchemaExtensions
-	e_MetaTemplateLanguage                                                             smithy.SchemaExtensions
-	e_MetaTemplateName                                                                 smithy.SchemaExtensions
-	e_MetaTemplateQualityScore                                                         smithy.SchemaExtensions
-	e_MetaTemplateSource                                                               smithy.SchemaExtensions
-	e_MetaTemplateStatus                                                               smithy.SchemaExtensions
-	e_MetaTemplateTopic                                                                smithy.SchemaExtensions
-	e_MetaTemplateUseCase                                                              smithy.SchemaExtensions
-	e_MetaText                                                                         smithy.SchemaExtensions
-	e_MetaUrl                                                                          smithy.SchemaExtensions
-	e_MetaUrlWithSuffixExample                                                         smithy.SchemaExtensions
-	e_MetaUrlWithSuffixExample_key                                                     smithy.SchemaExtensions
-	e_MetaUrlWithSuffixExample_value                                                   smithy.SchemaExtensions
-	e_NextToken                                                                        smithy.SchemaExtensions
-	e_OtpType                                                                          smithy.SchemaExtensions
-	e_PhoneNumber                                                                      smithy.SchemaExtensions
-	eRegistrationStatus                                                                smithy.SchemaExtensions
-	eRegistrationStatus_COMPLETE                                                       smithy.SchemaExtensions
-	eRegistrationStatus_INCOMPLETE                                                     smithy.SchemaExtensions
-	eResourceNotFoundException                                                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                 smithy.SchemaExtensions
-	e_RoleArn                                                                          smithy.SchemaExtensions
-	eS3File                                                                            smithy.SchemaExtensions
-	eS3File_bucketName                                                                 smithy.SchemaExtensions
-	eS3File_key                                                                        smithy.SchemaExtensions
-	eS3PresignedUrl                                                                    smithy.SchemaExtensions
-	eS3PresignedUrl_url                                                                smithy.SchemaExtensions
-	eS3PresignedUrl_headers                                                            smithy.SchemaExtensions
-	e_StringList                                                                       smithy.SchemaExtensions
-	e_StringList_member                                                                smithy.SchemaExtensions
-	e_SupportedApp                                                                     smithy.SchemaExtensions
-	e_SupportedApp_key                                                                 smithy.SchemaExtensions
-	e_SupportedApp_value                                                               smithy.SchemaExtensions
-	e_SupportedApps                                                                    smithy.SchemaExtensions
-	e_SupportedApps_member                                                             smithy.SchemaExtensions
-	eTag                                                                               smithy.SchemaExtensions
-	eTag_key                                                                           smithy.SchemaExtensions
-	eTag_value                                                                         smithy.SchemaExtensions
-	e_TagList                                                                          smithy.SchemaExtensions
-	e_TagList_member                                                                   smithy.SchemaExtensions
-	eTemplateSummary                                                                   smithy.SchemaExtensions
-	eTemplateSummary_templateName                                                      smithy.SchemaExtensions
-	eTemplateSummary_metaTemplateId                                                    smithy.SchemaExtensions
-	eTemplateSummary_templateStatus                                                    smithy.SchemaExtensions
-	eTemplateSummary_templateQualityScore                                              smithy.SchemaExtensions
-	eTemplateSummary_templateLanguage                                                  smithy.SchemaExtensions
-	eTemplateSummary_templateCategory                                                  smithy.SchemaExtensions
-	eTemplateSummary_templateSource                                                    smithy.SchemaExtensions
-	eTemplateSummary_correctCategory                                                   smithy.SchemaExtensions
-	e_TemplateSummaryList                                                              smithy.SchemaExtensions
-	e_TemplateSummaryList_member                                                       smithy.SchemaExtensions
-	eThrottledRequestException                                                         smithy.SchemaExtensions
-	eThrottledRequestException_message                                                 smithy.SchemaExtensions
-	e_TwoFactorPin                                                                     smithy.SchemaExtensions
-	e_ValidationErrorList                                                              smithy.SchemaExtensions
-	e_ValidationErrorList_member                                                       smithy.SchemaExtensions
-	eValidationException                                                               smithy.SchemaExtensions
-	eValidationException_message                                                       smithy.SchemaExtensions
-	eWabaPhoneNumberSetupFinalization                                                  smithy.SchemaExtensions
-	eWabaPhoneNumberSetupFinalization_id                                               smithy.SchemaExtensions
-	eWabaPhoneNumberSetupFinalization_twoFactorPin                                     smithy.SchemaExtensions
-	eWabaPhoneNumberSetupFinalization_dataLocalizationRegion                           smithy.SchemaExtensions
-	eWabaPhoneNumberSetupFinalization_tags                                             smithy.SchemaExtensions
-	e_WabaPhoneNumberSetupFinalizationList                                             smithy.SchemaExtensions
-	e_WabaPhoneNumberSetupFinalizationList_member                                      smithy.SchemaExtensions
-	eWabaSetupFinalization                                                             smithy.SchemaExtensions
-	eWabaSetupFinalization_id                                                          smithy.SchemaExtensions
-	eWabaSetupFinalization_eventDestinations                                           smithy.SchemaExtensions
-	eWabaSetupFinalization_tags                                                        smithy.SchemaExtensions
-	eWhatsAppBusinessAccountEventDestination                                           smithy.SchemaExtensions
-	eWhatsAppBusinessAccountEventDestination_eventDestinationArn                       smithy.SchemaExtensions
-	eWhatsAppBusinessAccountEventDestination_roleArn                                   smithy.SchemaExtensions
-	e_WhatsAppBusinessAccountEventDestinations                                         smithy.SchemaExtensions
-	e_WhatsAppBusinessAccountEventDestinations_member                                  smithy.SchemaExtensions
-	e_WhatsAppBusinessAccountId                                                        smithy.SchemaExtensions
-	e_WhatsAppBusinessAccountLinkDate                                                  smithy.SchemaExtensions
-	e_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus                         smithy.SchemaExtensions
-	e_WhatsAppBusinessAccountName                                                      smithy.SchemaExtensions
-	e_WhatsAppBusinessScopedUserId                                                     smithy.SchemaExtensions
-	e_WhatsAppCallbackPermissionStatus                                                 smithy.SchemaExtensions
-	e_WhatsAppCallEventBlob                                                            smithy.SchemaExtensions
-	eWhatsAppCallHours                                                                 smithy.SchemaExtensions
-	eWhatsAppCallHours_enabled                                                         smithy.SchemaExtensions
-	eWhatsAppCallHours_timezone                                                        smithy.SchemaExtensions
-	eWhatsAppCallHours_weeklyOperatingHours                                            smithy.SchemaExtensions
-	eWhatsAppCallHours_holidaySchedule                                                 smithy.SchemaExtensions
-	e_WhatsAppCallIconVisibility                                                       smithy.SchemaExtensions
-	eWhatsAppCallPermission                                                            smithy.SchemaExtensions
-	eWhatsAppCallPermission_status                                                     smithy.SchemaExtensions
-	eWhatsAppCallPermission_expirationTime                                             smithy.SchemaExtensions
-	eWhatsAppCallPermissionAction                                                      smithy.SchemaExtensions
-	eWhatsAppCallPermissionAction_actionName                                           smithy.SchemaExtensions
-	eWhatsAppCallPermissionAction_canPerformAction                                     smithy.SchemaExtensions
-	eWhatsAppCallPermissionAction_limits                                               smithy.SchemaExtensions
-	e_WhatsAppCallPermissionActionList                                                 smithy.SchemaExtensions
-	e_WhatsAppCallPermissionActionList_member                                          smithy.SchemaExtensions
-	e_WhatsAppCallPermissionActionName                                                 smithy.SchemaExtensions
-	eWhatsAppCallPermissionLimit                                                       smithy.SchemaExtensions
-	eWhatsAppCallPermissionLimit_timePeriod                                            smithy.SchemaExtensions
-	eWhatsAppCallPermissionLimit_maxAllowed                                            smithy.SchemaExtensions
-	eWhatsAppCallPermissionLimit_currentUsage                                          smithy.SchemaExtensions
-	eWhatsAppCallPermissionLimit_limitExpirationTime                                   smithy.SchemaExtensions
-	e_WhatsAppCallPermissionLimitList                                                  smithy.SchemaExtensions
-	e_WhatsAppCallPermissionLimitList_member                                           smithy.SchemaExtensions
-	e_WhatsAppCallPermissionStatus                                                     smithy.SchemaExtensions
-	eWhatsAppCallSettings                                                              smithy.SchemaExtensions
-	eWhatsAppCallSettings_callEnabled                                                  smithy.SchemaExtensions
-	eWhatsAppCallSettings_callHours                                                    smithy.SchemaExtensions
-	eWhatsAppCallSettings_callIconVisibility                                           smithy.SchemaExtensions
-	eWhatsAppCallSettings_callbackPermissionStatus                                     smithy.SchemaExtensions
-	e_WhatsAppConversionEventBlob                                                      smithy.SchemaExtensions
-	e_WhatsAppDatasetId                                                                smithy.SchemaExtensions
-	e_WhatsAppDate                                                                     smithy.SchemaExtensions
-	eWhatsAppDayOfWeek                                                                 smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_MONDAY                                                          smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_TUESDAY                                                         smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_WEDNESDAY                                                       smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_THURSDAY                                                        smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_FRIDAY                                                          smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_SATURDAY                                                        smithy.SchemaExtensions
-	eWhatsAppDayOfWeek_SUNDAY                                                          smithy.SchemaExtensions
-	e_WhatsAppDestinationPhoneNumber                                                   smithy.SchemaExtensions
-	e_WhatsAppDisplayPhoneNumber                                                       smithy.SchemaExtensions
-	eWhatsAppHolidayScheduleEntry                                                      smithy.SchemaExtensions
-	eWhatsAppHolidayScheduleEntry_date                                                 smithy.SchemaExtensions
-	eWhatsAppHolidayScheduleEntry_startTime                                            smithy.SchemaExtensions
-	eWhatsAppHolidayScheduleEntry_endTime                                              smithy.SchemaExtensions
-	e_WhatsAppHolidayScheduleList                                                      smithy.SchemaExtensions
-	e_WhatsAppHolidayScheduleList_member                                               smithy.SchemaExtensions
-	e_WhatsAppMediaId                                                                  smithy.SchemaExtensions
-	e_WhatsAppMessageBlob                                                              smithy.SchemaExtensions
-	e_WhatsAppPhoneNumber                                                              smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail                                                         smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_arn                                                     smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_phoneNumber                                             smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_phoneNumberId                                           smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_metaPhoneNumberId                                       smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_displayPhoneNumberName                                  smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_displayPhoneNumber                                      smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_qualityRating                                           smithy.SchemaExtensions
-	eWhatsAppPhoneNumberDetail_dataLocalizationRegion                                  smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberDetailList                                                    smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberDetailList_member                                             smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberId                                                            smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberName                                                          smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberQualityRating                                                 smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary                                                        smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_arn                                                    smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_phoneNumber                                            smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_phoneNumberId                                          smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_metaPhoneNumberId                                      smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_displayPhoneNumberName                                 smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_displayPhoneNumber                                     smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_qualityRating                                          smithy.SchemaExtensions
-	eWhatsAppPhoneNumberSummary_dataLocalizationRegion                                 smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberSummaryList                                                   smithy.SchemaExtensions
-	e_WhatsAppPhoneNumberSummaryList_member                                            smithy.SchemaExtensions
-	eWhatsAppSetupFinalization                                                         smithy.SchemaExtensions
-	eWhatsAppSetupFinalization_associateInProgressToken                                smithy.SchemaExtensions
-	eWhatsAppSetupFinalization_phoneNumbers                                            smithy.SchemaExtensions
-	eWhatsAppSetupFinalization_phoneNumberParent                                       smithy.SchemaExtensions
-	eWhatsAppSetupFinalization_waba                                                    smithy.SchemaExtensions
-	eWhatsAppSignupCallback                                                            smithy.SchemaExtensions
-	eWhatsAppSignupCallback_accessToken                                                smithy.SchemaExtensions
-	eWhatsAppSignupCallback_callbackUrl                                                smithy.SchemaExtensions
-	eWhatsAppSignupCallbackResult                                                      smithy.SchemaExtensions
-	eWhatsAppSignupCallbackResult_associateInProgressToken                             smithy.SchemaExtensions
-	eWhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup                    smithy.SchemaExtensions
-	eWhatsAppTimeOfDay                                                                 smithy.SchemaExtensions
-	eWhatsAppTimeOfDay_hours                                                           smithy.SchemaExtensions
-	eWhatsAppTimeOfDay_minutes                                                         smithy.SchemaExtensions
-	eWhatsAppWeeklyOperatingHoursEntry                                                 smithy.SchemaExtensions
-	eWhatsAppWeeklyOperatingHoursEntry_dayOfWeek                                       smithy.SchemaExtensions
-	eWhatsAppWeeklyOperatingHoursEntry_openTime                                        smithy.SchemaExtensions
-	eWhatsAppWeeklyOperatingHoursEntry_closeTime                                       smithy.SchemaExtensions
-	e_WhatsAppWeeklyOperatingHoursList                                                 smithy.SchemaExtensions
-	e_WhatsAppWeeklyOperatingHoursList_member                                          smithy.SchemaExtensions
-	e_ZeroTapTermsAccepted                                                             smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountInput                                             smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountInput_signupCallback                              smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountInput_setupFinalization                           smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountOutput                                            smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountOutput_signupCallbackResult                       smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountOutput_statusCode                                 smithy.SchemaExtensions
-	eAssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId            smithy.SchemaExtensions
-	eCreateWhatsAppDatasetInput                                                        smithy.SchemaExtensions
-	eCreateWhatsAppDatasetInput_id                                                     smithy.SchemaExtensions
-	eCreateWhatsAppDatasetOutput                                                       smithy.SchemaExtensions
-	eCreateWhatsAppDatasetOutput_datasetId                                             smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput                                                           smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_id                                                        smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_flowName                                                  smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_categories                                                smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_flowJson                                                  smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_publish                                                   smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_cloneFlowId                                               smithy.SchemaExtensions
-	eCreateWhatsAppFlowInput_endpointUri                                               smithy.SchemaExtensions
-	eCreateWhatsAppFlowOutput                                                          smithy.SchemaExtensions
-	eCreateWhatsAppFlowOutput_flowId                                                   smithy.SchemaExtensions
-	eCreateWhatsAppFlowOutput_validationErrors                                         smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryInput                                     smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate                 smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryInput_id                                  smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryOutput                                    smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId                     smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus                     smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateFromLibraryOutput_category                           smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateInput                                                smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateInput_templateDefinition                             smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateInput_id                                             smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateMediaInput                                           smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateMediaInput_id                                        smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateMediaInput_sourceS3File                              smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateMediaOutput                                          smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle                         smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateOutput                                               smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateOutput_metaTemplateId                                smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateOutput_templateStatus                                smithy.SchemaExtensions
-	eCreateWhatsAppMessageTemplateOutput_category                                      smithy.SchemaExtensions
-	eDeleteWhatsAppFlowInput                                                           smithy.SchemaExtensions
-	eDeleteWhatsAppFlowInput_id                                                        smithy.SchemaExtensions
-	eDeleteWhatsAppFlowInput_flowId                                                    smithy.SchemaExtensions
-	eDeleteWhatsAppFlowOutput                                                          smithy.SchemaExtensions
-	eDeleteWhatsAppMessageMediaInput                                                   smithy.SchemaExtensions
-	eDeleteWhatsAppMessageMediaInput_mediaId                                           smithy.SchemaExtensions
-	eDeleteWhatsAppMessageMediaInput_originationPhoneNumberId                          smithy.SchemaExtensions
-	eDeleteWhatsAppMessageMediaOutput                                                  smithy.SchemaExtensions
-	eDeleteWhatsAppMessageMediaOutput_success                                          smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplateInput                                                smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplateInput_metaTemplateId                                 smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplateInput_deleteAllLanguages                             smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplateInput_id                                             smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplateInput_templateName                                   smithy.SchemaExtensions
-	eDeleteWhatsAppMessageTemplateOutput                                               smithy.SchemaExtensions
-	eDeprecateWhatsAppFlowInput                                                        smithy.SchemaExtensions
-	eDeprecateWhatsAppFlowInput_id                                                     smithy.SchemaExtensions
-	eDeprecateWhatsAppFlowInput_flowId                                                 smithy.SchemaExtensions
-	eDeprecateWhatsAppFlowOutput                                                       smithy.SchemaExtensions
-	eDisassociateWhatsAppBusinessAccountInput                                          smithy.SchemaExtensions
-	eDisassociateWhatsAppBusinessAccountInput_id                                       smithy.SchemaExtensions
-	eDisassociateWhatsAppBusinessAccountOutput                                         smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountInput                                             smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountInput_id                                          smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountOutput                                            smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountOutput_account                                    smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumberInput                                  smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumberInput_id                               smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput                                 smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber                     smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId smithy.SchemaExtensions
-	eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings                    smithy.SchemaExtensions
-	eGetWhatsAppBusinessPublicKeyInput                                                 smithy.SchemaExtensions
-	eGetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId                        smithy.SchemaExtensions
-	eGetWhatsAppBusinessPublicKeyOutput                                                smithy.SchemaExtensions
-	eGetWhatsAppBusinessPublicKeyOutput_businessPublicKey                              smithy.SchemaExtensions
-	eGetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus               smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionInput                                                    smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionInput_originationPhoneNumberId                           smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionInput_destinationPhoneNumber                             smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionInput_endUserBsuid                                       smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionOutput                                                   smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionOutput_permission                                        smithy.SchemaExtensions
-	eGetWhatsAppCallPermissionOutput_actions                                           smithy.SchemaExtensions
-	eGetWhatsAppFlowInput                                                              smithy.SchemaExtensions
-	eGetWhatsAppFlowInput_id                                                           smithy.SchemaExtensions
-	eGetWhatsAppFlowInput_flowId                                                       smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput                                                             smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_flowId                                                      smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_flowName                                                    smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_flowStatus                                                  smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_categories                                                  smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_validationErrors                                            smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_jsonVersion                                                 smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_dataApiVersion                                              smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_endpointUri                                                 smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_preview                                                     smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_whatsAppBusinessAccount                                     smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_application                                                 smithy.SchemaExtensions
-	eGetWhatsAppFlowOutput_healthStatus                                                smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewInput                                                       smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewInput_id                                                    smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewInput_flowId                                                smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewInput_invalidate                                            smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewOutput                                                      smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewOutput_flowId                                               smithy.SchemaExtensions
-	eGetWhatsAppFlowPreviewOutput_preview                                              smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaInput                                                      smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaInput_mediaId                                              smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaInput_originationPhoneNumberId                             smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaInput_metadataOnly                                         smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaInput_destinationS3PresignedUrl                            smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaInput_destinationS3File                                    smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaOutput                                                     smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaOutput_mimeType                                            smithy.SchemaExtensions
-	eGetWhatsAppMessageMediaOutput_fileSize                                            smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateInput                                                   smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateInput_metaTemplateId                                    smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateInput_id                                                smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateInput_templateName                                      smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateInput_templateLanguageCode                              smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateOutput                                                  smithy.SchemaExtensions
-	eGetWhatsAppMessageTemplateOutput_template                                         smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccountsInput                                           smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccountsInput_nextToken                                 smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccountsInput_maxResults                                smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccountsOutput                                          smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts                           smithy.SchemaExtensions
-	eListLinkedWhatsAppBusinessAccountsOutput_nextToken                                smithy.SchemaExtensions
-	eListTagsForResourceInput                                                          smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                              smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                         smithy.SchemaExtensions
-	eListTagsForResourceOutput_statusCode                                              smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                                    smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsInput                                                       smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsInput_id                                                    smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsInput_flowId                                                smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsInput_nextToken                                             smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsInput_maxResults                                            smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsOutput                                                      smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsOutput_flowAssets                                           smithy.SchemaExtensions
-	eListWhatsAppFlowAssetsOutput_nextToken                                            smithy.SchemaExtensions
-	eListWhatsAppFlowsInput                                                            smithy.SchemaExtensions
-	eListWhatsAppFlowsInput_id                                                         smithy.SchemaExtensions
-	eListWhatsAppFlowsInput_nextToken                                                  smithy.SchemaExtensions
-	eListWhatsAppFlowsInput_maxResults                                                 smithy.SchemaExtensions
-	eListWhatsAppFlowsOutput                                                           smithy.SchemaExtensions
-	eListWhatsAppFlowsOutput_flows                                                     smithy.SchemaExtensions
-	eListWhatsAppFlowsOutput_nextToken                                                 smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesInput                                                 smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesInput_id                                              smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesInput_nextToken                                       smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesInput_maxResults                                      smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesOutput                                                smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesOutput_templates                                      smithy.SchemaExtensions
-	eListWhatsAppMessageTemplatesOutput_nextToken                                      smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryInput                                                  smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryInput_nextToken                                        smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryInput_maxResults                                       smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryInput_id                                               smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryInput_filters                                          smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryOutput                                                 smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryOutput_metaLibraryTemplates                            smithy.SchemaExtensions
-	eListWhatsAppTemplateLibraryOutput_nextToken                                       smithy.SchemaExtensions
-	ePostWhatsAppMessageMediaInput                                                     smithy.SchemaExtensions
-	ePostWhatsAppMessageMediaInput_originationPhoneNumberId                            smithy.SchemaExtensions
-	ePostWhatsAppMessageMediaInput_sourceS3PresignedUrl                                smithy.SchemaExtensions
-	ePostWhatsAppMessageMediaInput_sourceS3File                                        smithy.SchemaExtensions
-	ePostWhatsAppMessageMediaOutput                                                    smithy.SchemaExtensions
-	ePostWhatsAppMessageMediaOutput_mediaId                                            smithy.SchemaExtensions
-	ePublishWhatsAppFlowInput                                                          smithy.SchemaExtensions
-	ePublishWhatsAppFlowInput_id                                                       smithy.SchemaExtensions
-	ePublishWhatsAppFlowInput_flowId                                                   smithy.SchemaExtensions
-	ePublishWhatsAppFlowOutput                                                         smithy.SchemaExtensions
-	ePutWhatsAppBusinessAccountEventDestinationsInput                                  smithy.SchemaExtensions
-	ePutWhatsAppBusinessAccountEventDestinationsInput_id                               smithy.SchemaExtensions
-	ePutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations                smithy.SchemaExtensions
-	ePutWhatsAppBusinessAccountEventDestinationsOutput                                 smithy.SchemaExtensions
-	ePutWhatsAppBusinessPublicKeyInput                                                 smithy.SchemaExtensions
-	ePutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId                        smithy.SchemaExtensions
-	ePutWhatsAppBusinessPublicKeyInput_businessPublicKey                               smithy.SchemaExtensions
-	ePutWhatsAppBusinessPublicKeyInput_kmsKeyArn                                       smithy.SchemaExtensions
-	ePutWhatsAppBusinessPublicKeyOutput                                                smithy.SchemaExtensions
-	eSendWhatsAppCallEventInput                                                        smithy.SchemaExtensions
-	eSendWhatsAppCallEventInput_originationPhoneNumberId                               smithy.SchemaExtensions
-	eSendWhatsAppCallEventInput_metaApiVersion                                         smithy.SchemaExtensions
-	eSendWhatsAppCallEventInput_callEvent                                              smithy.SchemaExtensions
-	eSendWhatsAppCallEventOutput                                                       smithy.SchemaExtensions
-	eSendWhatsAppCallEventOutput_callId                                                smithy.SchemaExtensions
-	eSendWhatsAppConversionEventInput                                                  smithy.SchemaExtensions
-	eSendWhatsAppConversionEventInput_id                                               smithy.SchemaExtensions
-	eSendWhatsAppConversionEventInput_datasetId                                        smithy.SchemaExtensions
-	eSendWhatsAppConversionEventInput_eventData                                        smithy.SchemaExtensions
-	eSendWhatsAppConversionEventOutput                                                 smithy.SchemaExtensions
-	eSendWhatsAppConversionEventOutput_requestId                                       smithy.SchemaExtensions
-	eSendWhatsAppMessageInput                                                          smithy.SchemaExtensions
-	eSendWhatsAppMessageInput_originationPhoneNumberId                                 smithy.SchemaExtensions
-	eSendWhatsAppMessageInput_message                                                  smithy.SchemaExtensions
-	eSendWhatsAppMessageInput_metaApiVersion                                           smithy.SchemaExtensions
-	eSendWhatsAppMessageOutput                                                         smithy.SchemaExtensions
-	eSendWhatsAppMessageOutput_messageId                                               smithy.SchemaExtensions
-	eTagResourceInput                                                                  smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                                      smithy.SchemaExtensions
-	eTagResourceInput_tags                                                             smithy.SchemaExtensions
-	eTagResourceOutput                                                                 smithy.SchemaExtensions
-	eTagResourceOutput_statusCode                                                      smithy.SchemaExtensions
-	eUntagResourceInput                                                                smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                                    smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                                        smithy.SchemaExtensions
-	eUntagResourceOutput                                                               smithy.SchemaExtensions
-	eUntagResourceOutput_statusCode                                                    smithy.SchemaExtensions
-	eUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput                               smithy.SchemaExtensions
-	eUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id                            smithy.SchemaExtensions
-	eUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings                  smithy.SchemaExtensions
-	eUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput                              smithy.SchemaExtensions
-	eUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId                smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssetsInput                                                     smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssetsInput_id                                                  smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssetsInput_flowId                                              smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssetsInput_flowJson                                            smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssetsOutput                                                    smithy.SchemaExtensions
-	eUpdateWhatsAppFlowAssetsOutput_validationErrors                                   smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput                                                           smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput_id                                                        smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput_flowId                                                    smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput_flowName                                                  smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput_categories                                                smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput_endpointUri                                               smithy.SchemaExtensions
-	eUpdateWhatsAppFlowInput_metaAppId                                                 smithy.SchemaExtensions
-	eUpdateWhatsAppFlowOutput                                                          smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput                                                smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_id                                             smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_metaTemplateId                                 smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_templateName                                   smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_templateLanguageCode                           smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_parameterFormat                                smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_templateCategory                               smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_templateComponents                             smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut                     smithy.SchemaExtensions
-	eUpdateWhatsAppMessageTemplateOutput                                               smithy.SchemaExtensions
+const ns = "com.amazonaws.socialmessaging"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateWhatsAppBusinessAccount                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AssociateWhatsAppBusinessAccount"}
-	iCreateWhatsAppDataset                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppDataset"}
-	iCreateWhatsAppFlow                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppFlow"}
-	iCreateWhatsAppMessageTemplate                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplate"}
-	iCreateWhatsAppMessageTemplateFromLibrary                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateFromLibrary"}
-	iCreateWhatsAppMessageTemplateMedia                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateMedia"}
-	iDeleteWhatsAppFlow                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppFlow"}
-	iDeleteWhatsAppMessageMedia                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppMessageMedia"}
-	iDeleteWhatsAppMessageTemplate                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppMessageTemplate"}
-	iDeprecateWhatsAppFlow                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeprecateWhatsAppFlow"}
-	iDisassociateWhatsAppBusinessAccount                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DisassociateWhatsAppBusinessAccount"}
-	iGetLinkedWhatsAppBusinessAccount                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetLinkedWhatsAppBusinessAccount"}
-	iGetLinkedWhatsAppBusinessAccountPhoneNumber               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetLinkedWhatsAppBusinessAccountPhoneNumber"}
-	iGetWhatsAppBusinessPublicKey                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppBusinessPublicKey"}
-	iGetWhatsAppCallPermission                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppCallPermission"}
-	iGetWhatsAppFlow                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppFlow"}
-	iGetWhatsAppFlowPreview                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppFlowPreview"}
-	iGetWhatsAppMessageMedia                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppMessageMedia"}
-	iGetWhatsAppMessageTemplate                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppMessageTemplate"}
-	iListLinkedWhatsAppBusinessAccounts                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListLinkedWhatsAppBusinessAccounts"}
-	iListTagsForResource                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListTagsForResource"}
-	iListWhatsAppFlowAssets                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppFlowAssets"}
-	iListWhatsAppFlows                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppFlows"}
-	iListWhatsAppMessageTemplates                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppMessageTemplates"}
-	iListWhatsAppTemplateLibrary                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppTemplateLibrary"}
-	iPostWhatsAppMessageMedia                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PostWhatsAppMessageMedia"}
-	iPublishWhatsAppFlow                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PublishWhatsAppFlow"}
-	iPutWhatsAppBusinessAccountEventDestinations               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PutWhatsAppBusinessAccountEventDestinations"}
-	iPutWhatsAppBusinessPublicKey                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PutWhatsAppBusinessPublicKey"}
-	iSendWhatsAppCallEvent                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppCallEvent"}
-	iSendWhatsAppConversionEvent                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppConversionEvent"}
-	iSendWhatsAppMessage                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppMessage"}
-	iTagResource                                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TagResource"}
-	iUntagResource                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UntagResource"}
-	iUpdateLinkedWhatsAppBusinessAccountPhoneNumber            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateLinkedWhatsAppBusinessAccountPhoneNumber"}
-	iUpdateWhatsAppFlow                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppFlow"}
-	iUpdateWhatsAppFlowAssets                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppFlowAssets"}
-	iUpdateWhatsAppMessageTemplate                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppMessageTemplate"}
-	i_SocialMessaging                                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SocialMessaging"}
-	iAccessDeniedByMetaException                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AccessDeniedByMetaException"}
-	iAccessDeniedException                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AccessDeniedException"}
-	i_AddContactNumber                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AddContactNumber"}
-	i_AddLearnMoreLink                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AddLearnMoreLink"}
-	i_AddSecurityRecommendation                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AddSecurityRecommendation"}
-	i_AddTrackPackageLink                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AddTrackPackageLink"}
-	i_Arn                                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "Arn"}
-	i_AssociateInProgressToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AssociateInProgressToken"}
-	i_BusinessPublicKeyPem                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "BusinessPublicKeyPem"}
-	i_BusinessPublicKeySignatureStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "BusinessPublicKeySignatureStatus"}
-	i_ButtonType                                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ButtonType"}
-	i_CodeExpirationMinutes                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CodeExpirationMinutes"}
-	iConflictException                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ConflictException"}
-	i_DeleteAllLanguages                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteAllLanguages"}
-	iDependencyException                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DependencyException"}
-	i_DirectSendEnforcementStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DirectSendEnforcementStatus"}
-	i_DirectSendEnforcementStatusExpiresAt                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DirectSendEnforcementStatusExpiresAt"}
-	i_ErrorMessage                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ErrorMessage"}
-	i_EventDestinationArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "EventDestinationArn"}
-	i_Filter                                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "Filter"}
-	i_Headers                                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "Headers"}
-	i_IanaTimezone                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "IanaTimezone"}
-	iInternalServiceException                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "InternalServiceException"}
-	iInvalidParametersException                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "InvalidParametersException"}
-	i_Iso8601Duration                                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "Iso8601Duration"}
-	i_IsoCountryCode                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "IsoCountryCode"}
-	i_KmsKeyArn                                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "KmsKeyArn"}
-	iLibraryTemplateBodyInputs                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LibraryTemplateBodyInputs"}
-	iLibraryTemplateButtonInput                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LibraryTemplateButtonInput"}
-	iLibraryTemplateButtonList                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LibraryTemplateButtonList"}
-	iLimitExceededException                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LimitExceededException"}
-	i_LinkedAccountWithIncompleteSetup                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedAccountWithIncompleteSetup"}
-	iLinkedWhatsAppBusinessAccount                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppBusinessAccount"}
-	i_LinkedWhatsAppBusinessAccountArn                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppBusinessAccountArn"}
-	i_LinkedWhatsAppBusinessAccountId                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppBusinessAccountId"}
-	iLinkedWhatsAppBusinessAccountIdMetaData                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppBusinessAccountIdMetaData"}
-	iLinkedWhatsAppBusinessAccountSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppBusinessAccountSummary"}
-	i_LinkedWhatsAppBusinessAccountSummaryList                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppBusinessAccountSummaryList"}
-	i_LinkedWhatsAppPhoneNumberArn                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "LinkedWhatsAppPhoneNumberArn"}
-	i_MaxResults                                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MaxResults"}
-	i_MetaFlowApplicationId                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowApplicationId"}
-	iMetaFlowApplicationInfo                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowApplicationInfo"}
-	i_MetaFlowApplicationLink                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowApplicationLink"}
-	i_MetaFlowApplicationName                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowApplicationName"}
-	iMetaFlowAsset                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowAsset"}
-	i_MetaFlowAssetDownloadUrl                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowAssetDownloadUrl"}
-	i_MetaFlowAssetList                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowAssetList"}
-	i_MetaFlowAssetName                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowAssetName"}
-	i_MetaFlowAssetType                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowAssetType"}
-	iMetaFlowCategory                                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowCategory"}
-	i_MetaFlowCategoryList                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowCategoryList"}
-	i_MetaFlowDataApiVersion                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowDataApiVersion"}
-	i_MetaFlowEndpointUri                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowEndpointUri"}
-	iMetaFlowHealthEntity                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowHealthEntity"}
-	i_MetaFlowHealthEntityList                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowHealthEntityList"}
-	i_MetaFlowHealthEntityType                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowHealthEntityType"}
-	iMetaFlowHealthStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowHealthStatus"}
-	i_MetaFlowHealthStatusAvailability                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowHealthStatusAvailability"}
-	i_MetaFlowId                                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowId"}
-	i_MetaFlowJsonBlob                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowJsonBlob"}
-	i_MetaFlowJsonVersion                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowJsonVersion"}
-	i_MetaFlowName                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowName"}
-	iMetaFlowPreviewInfo                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowPreviewInfo"}
-	i_MetaFlowPreviewUrl                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowPreviewUrl"}
-	i_MetaFlowStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowStatus"}
-	iMetaFlowSummary                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowSummary"}
-	i_MetaFlowSummaryList                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowSummaryList"}
-	i_MetaFlowTimestamp                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowTimestamp"}
-	i_MetaFlowValidationError                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowValidationError"}
-	i_MetaFlowWabaCurrency                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowWabaCurrency"}
-	i_MetaFlowWabaTemplateNamespace                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowWabaTemplateNamespace"}
-	i_MetaFlowWabaTimezoneId                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowWabaTimezoneId"}
-	iMetaFlowWhatsAppBusinessAccountInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaFlowWhatsAppBusinessAccountInfo"}
-	i_MetaIndustries                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaIndustries"}
-	i_MetaIndustry                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaIndustry"}
-	iMetaLibraryTemplate                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaLibraryTemplate"}
-	i_MetaLibraryTemplateButtonInputs                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaLibraryTemplateButtonInputs"}
-	i_MetaLibraryTemplateButtonList                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaLibraryTemplateButtonList"}
-	iMetaLibraryTemplateDefinition                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaLibraryTemplateDefinition"}
-	i_MetaLibraryTemplatesList                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaLibraryTemplatesList"}
-	i_MetaParameterFormat                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaParameterFormat"}
-	i_MetaTemplate                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplate"}
-	i_MetaTemplateBody                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateBody"}
-	i_MetaTemplateBodyExampleParams                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateBodyExampleParams"}
-	i_MetaTemplateCategory                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateCategory"}
-	i_MetaTemplateComponents                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateComponents"}
-	i_MetaTemplateCtaLinkTrackingOptedOut                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateCtaLinkTrackingOptedOut"}
-	i_MetaTemplateDefinition                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateDefinition"}
-	i_MetaTemplateHeader                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateHeader"}
-	i_MetaTemplateId                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateId"}
-	i_MetaTemplateLanguage                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateLanguage"}
-	i_MetaTemplateName                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateName"}
-	i_MetaTemplateQualityScore                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateQualityScore"}
-	i_MetaTemplateSource                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateSource"}
-	i_MetaTemplateStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateStatus"}
-	i_MetaTemplateTopic                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateTopic"}
-	i_MetaTemplateUseCase                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaTemplateUseCase"}
-	i_MetaText                                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaText"}
-	i_MetaUrl                                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaUrl"}
-	i_MetaUrlWithSuffixExample                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "MetaUrlWithSuffixExample"}
-	i_NextToken                                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "NextToken"}
-	i_OtpType                                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "OtpType"}
-	i_PhoneNumber                                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PhoneNumber"}
-	iRegistrationStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "RegistrationStatus"}
-	iResourceNotFoundException                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ResourceNotFoundException"}
-	i_RoleArn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "RoleArn"}
-	iS3File                                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "S3File"}
-	iS3PresignedUrl                                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "S3PresignedUrl"}
-	i_StringList                                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "StringList"}
-	i_SupportedApp                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SupportedApp"}
-	i_SupportedApps                                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SupportedApps"}
-	iTag                                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "Tag"}
-	i_TagList                                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TagList"}
-	iTemplateSummary                                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TemplateSummary"}
-	i_TemplateSummaryList                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TemplateSummaryList"}
-	iThrottledRequestException                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ThrottledRequestException"}
-	i_TwoFactorPin                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TwoFactorPin"}
-	i_ValidationErrorList                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ValidationErrorList"}
-	iValidationException                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ValidationException"}
-	iWabaPhoneNumberSetupFinalization                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WabaPhoneNumberSetupFinalization"}
-	i_WabaPhoneNumberSetupFinalizationList                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WabaPhoneNumberSetupFinalizationList"}
-	iWabaSetupFinalization                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WabaSetupFinalization"}
-	iWhatsAppBusinessAccountEventDestination                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessAccountEventDestination"}
-	i_WhatsAppBusinessAccountEventDestinations                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessAccountEventDestinations"}
-	i_WhatsAppBusinessAccountId                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessAccountId"}
-	i_WhatsAppBusinessAccountLinkDate                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessAccountLinkDate"}
-	i_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessAccountMarketingMessagesOnboardingStatus"}
-	i_WhatsAppBusinessAccountName                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessAccountName"}
-	i_WhatsAppBusinessScopedUserId                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppBusinessScopedUserId"}
-	i_WhatsAppCallbackPermissionStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallbackPermissionStatus"}
-	i_WhatsAppCallEventBlob                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallEventBlob"}
-	iWhatsAppCallHours                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallHours"}
-	i_WhatsAppCallIconVisibility                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallIconVisibility"}
-	iWhatsAppCallPermission                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermission"}
-	iWhatsAppCallPermissionAction                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermissionAction"}
-	i_WhatsAppCallPermissionActionList                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermissionActionList"}
-	i_WhatsAppCallPermissionActionName                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermissionActionName"}
-	iWhatsAppCallPermissionLimit                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermissionLimit"}
-	i_WhatsAppCallPermissionLimitList                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermissionLimitList"}
-	i_WhatsAppCallPermissionStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallPermissionStatus"}
-	iWhatsAppCallSettings                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppCallSettings"}
-	i_WhatsAppConversionEventBlob                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppConversionEventBlob"}
-	i_WhatsAppDatasetId                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppDatasetId"}
-	i_WhatsAppDate                                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppDate"}
-	iWhatsAppDayOfWeek                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppDayOfWeek"}
-	i_WhatsAppDestinationPhoneNumber                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppDestinationPhoneNumber"}
-	i_WhatsAppDisplayPhoneNumber                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppDisplayPhoneNumber"}
-	iWhatsAppHolidayScheduleEntry                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppHolidayScheduleEntry"}
-	i_WhatsAppHolidayScheduleList                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppHolidayScheduleList"}
-	i_WhatsAppMediaId                                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppMediaId"}
-	i_WhatsAppMessageBlob                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppMessageBlob"}
-	i_WhatsAppPhoneNumber                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumber"}
-	iWhatsAppPhoneNumberDetail                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberDetail"}
-	i_WhatsAppPhoneNumberDetailList                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberDetailList"}
-	i_WhatsAppPhoneNumberId                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberId"}
-	i_WhatsAppPhoneNumberName                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberName"}
-	i_WhatsAppPhoneNumberQualityRating                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberQualityRating"}
-	iWhatsAppPhoneNumberSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberSummary"}
-	i_WhatsAppPhoneNumberSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppPhoneNumberSummaryList"}
-	iWhatsAppSetupFinalization                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppSetupFinalization"}
-	iWhatsAppSignupCallback                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppSignupCallback"}
-	iWhatsAppSignupCallbackResult                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppSignupCallbackResult"}
-	iWhatsAppTimeOfDay                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppTimeOfDay"}
-	iWhatsAppWeeklyOperatingHoursEntry                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppWeeklyOperatingHoursEntry"}
-	i_WhatsAppWeeklyOperatingHoursList                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "WhatsAppWeeklyOperatingHoursList"}
-	i_ZeroTapTermsAccepted                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ZeroTapTermsAccepted"}
-	iAssociateWhatsAppBusinessAccountInput                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AssociateWhatsAppBusinessAccountInput"}
-	iAssociateWhatsAppBusinessAccountOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "AssociateWhatsAppBusinessAccountOutput"}
-	iCreateWhatsAppDatasetInput                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppDatasetInput"}
-	iCreateWhatsAppDatasetOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppDatasetOutput"}
-	iCreateWhatsAppFlowInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppFlowInput"}
-	iCreateWhatsAppFlowOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppFlowOutput"}
-	iCreateWhatsAppMessageTemplateFromLibraryInput             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateFromLibraryInput"}
-	iCreateWhatsAppMessageTemplateFromLibraryOutput            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateFromLibraryOutput"}
-	iCreateWhatsAppMessageTemplateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateInput"}
-	iCreateWhatsAppMessageTemplateMediaInput                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateMediaInput"}
-	iCreateWhatsAppMessageTemplateMediaOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateMediaOutput"}
-	iCreateWhatsAppMessageTemplateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "CreateWhatsAppMessageTemplateOutput"}
-	iDeleteWhatsAppFlowInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppFlowInput"}
-	iDeleteWhatsAppFlowOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppFlowOutput"}
-	iDeleteWhatsAppMessageMediaInput                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppMessageMediaInput"}
-	iDeleteWhatsAppMessageMediaOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppMessageMediaOutput"}
-	iDeleteWhatsAppMessageTemplateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppMessageTemplateInput"}
-	iDeleteWhatsAppMessageTemplateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeleteWhatsAppMessageTemplateOutput"}
-	iDeprecateWhatsAppFlowInput                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeprecateWhatsAppFlowInput"}
-	iDeprecateWhatsAppFlowOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DeprecateWhatsAppFlowOutput"}
-	iDisassociateWhatsAppBusinessAccountInput                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DisassociateWhatsAppBusinessAccountInput"}
-	iDisassociateWhatsAppBusinessAccountOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "DisassociateWhatsAppBusinessAccountOutput"}
-	iGetLinkedWhatsAppBusinessAccountInput                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetLinkedWhatsAppBusinessAccountInput"}
-	iGetLinkedWhatsAppBusinessAccountOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetLinkedWhatsAppBusinessAccountOutput"}
-	iGetLinkedWhatsAppBusinessAccountPhoneNumberInput          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetLinkedWhatsAppBusinessAccountPhoneNumberInput"}
-	iGetLinkedWhatsAppBusinessAccountPhoneNumberOutput         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetLinkedWhatsAppBusinessAccountPhoneNumberOutput"}
-	iGetWhatsAppBusinessPublicKeyInput                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppBusinessPublicKeyInput"}
-	iGetWhatsAppBusinessPublicKeyOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppBusinessPublicKeyOutput"}
-	iGetWhatsAppCallPermissionInput                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppCallPermissionInput"}
-	iGetWhatsAppCallPermissionOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppCallPermissionOutput"}
-	iGetWhatsAppFlowInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppFlowInput"}
-	iGetWhatsAppFlowOutput                                     = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppFlowOutput"}
-	iGetWhatsAppFlowPreviewInput                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppFlowPreviewInput"}
-	iGetWhatsAppFlowPreviewOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppFlowPreviewOutput"}
-	iGetWhatsAppMessageMediaInput                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppMessageMediaInput"}
-	iGetWhatsAppMessageMediaOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppMessageMediaOutput"}
-	iGetWhatsAppMessageTemplateInput                           = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppMessageTemplateInput"}
-	iGetWhatsAppMessageTemplateOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "GetWhatsAppMessageTemplateOutput"}
-	iListLinkedWhatsAppBusinessAccountsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListLinkedWhatsAppBusinessAccountsInput"}
-	iListLinkedWhatsAppBusinessAccountsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListLinkedWhatsAppBusinessAccountsOutput"}
-	iListTagsForResourceInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListTagsForResourceOutput"}
-	iListWhatsAppFlowAssetsInput                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppFlowAssetsInput"}
-	iListWhatsAppFlowAssetsOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppFlowAssetsOutput"}
-	iListWhatsAppFlowsInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppFlowsInput"}
-	iListWhatsAppFlowsOutput                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppFlowsOutput"}
-	iListWhatsAppMessageTemplatesInput                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppMessageTemplatesInput"}
-	iListWhatsAppMessageTemplatesOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppMessageTemplatesOutput"}
-	iListWhatsAppTemplateLibraryInput                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppTemplateLibraryInput"}
-	iListWhatsAppTemplateLibraryOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "ListWhatsAppTemplateLibraryOutput"}
-	iPostWhatsAppMessageMediaInput                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PostWhatsAppMessageMediaInput"}
-	iPostWhatsAppMessageMediaOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PostWhatsAppMessageMediaOutput"}
-	iPublishWhatsAppFlowInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PublishWhatsAppFlowInput"}
-	iPublishWhatsAppFlowOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PublishWhatsAppFlowOutput"}
-	iPutWhatsAppBusinessAccountEventDestinationsInput          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PutWhatsAppBusinessAccountEventDestinationsInput"}
-	iPutWhatsAppBusinessAccountEventDestinationsOutput         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PutWhatsAppBusinessAccountEventDestinationsOutput"}
-	iPutWhatsAppBusinessPublicKeyInput                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PutWhatsAppBusinessPublicKeyInput"}
-	iPutWhatsAppBusinessPublicKeyOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "PutWhatsAppBusinessPublicKeyOutput"}
-	iSendWhatsAppCallEventInput                                = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppCallEventInput"}
-	iSendWhatsAppCallEventOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppCallEventOutput"}
-	iSendWhatsAppConversionEventInput                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppConversionEventInput"}
-	iSendWhatsAppConversionEventOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppConversionEventOutput"}
-	iSendWhatsAppMessageInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppMessageInput"}
-	iSendWhatsAppMessageOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "SendWhatsAppMessageOutput"}
-	iTagResourceInput                                          = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TagResourceInput"}
-	iTagResourceOutput                                         = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "TagResourceOutput"}
-	iUntagResourceInput                                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UntagResourceInput"}
-	iUntagResourceOutput                                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UntagResourceOutput"}
-	iUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput"}
-	iUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput      = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput"}
-	iUpdateWhatsAppFlowAssetsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppFlowAssetsInput"}
-	iUpdateWhatsAppFlowAssetsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppFlowAssetsOutput"}
-	iUpdateWhatsAppFlowInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppFlowInput"}
-	iUpdateWhatsAppFlowOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppFlowOutput"}
-	iUpdateWhatsAppMessageTemplateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppMessageTemplateInput"}
-	iUpdateWhatsAppMessageTemplateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.socialmessaging", Name: "UpdateWhatsAppMessageTemplateOutput"}
-	pString                                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pTimestamp                                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ejuKl,
+	egE4Q,
+	eykGb,
+	eOoem,
+	eGKCk,
+	e9TSf,
+	eWIOK,
+	ecbSa,
+	ehkNn,
+	euQaH,
+	eC7Fo,
+	eapLg,
+	etWX4,
+	eQnIl,
+	eu97x,
+	e193U,
+	eAOQ2,
+	ek36p,
+	e5vwn,
+	e3gdn,
+	eM9Sf,
+	eDwMd,
+	eWOW7,
+	eHl7d,
+	eT6UH,
+	eEyA5,
+	eEZyz,
+	enHS6,
+	e2vJM,
+	eN3u0,
+	eMaaE,
+	ecuCq,
+	eTF9d,
+	edZFM,
+	epr7f,
+	eKpVp,
+	eOFS1,
+	ec3dX,
+	eciX1,
+	e1C0M, eulJs,
+	erhKV, eeVOu,
+	ebHYi,
+	ehqml,
+	ep3ox,
+	evzry,
+	ec9eP,
+	egdZO,
+	eiYqf,
+	ejEu3,
+	eUcST,
+	efk0T,
+	erXRE, eXdI4,
+	eYSpV,
+	eM3K2, em9zd,
+	exZMX,
+	e70fx,
+	euPT3,
+	eN0M6,
+	ekJJW, erKBm, eI3ef,
+	e84Xt, ezdw3, eDBKA,
+	ej4GD,
+	eyoPS, eBxeM,
+	ejq93, eSDrr,
+	eiiD4,
+	e5sVj,
+	eNyb9,
+	espbA, eZtNt, e2QrY, ehAf5, eY1dV, ea27T,
+	eqvGX, eVjD1, ePYNB, eJRbL, ehbOF, eXdJb, eKzOW,
+	eWGRb, eJVc1, eKeSW, eoFOG, eyWWj, eNqSl, eGas5, eTg6D,
+	eeC8n, ejZ9s,
+	e6C6r, efpjA, edBI1,
+	eCwkF, e7GH7, eIHAY, e3HMI, eAWhq, eMRYy, elGT0, eLyrB, eP5PD, eiWcR, eSZVs, eG3AN, eJw5z,
+	eWd5x,
+	e52D1,
+	eYp8T, ejD0j, eYt8W, eBv4E, e4WwC,
+	ex3OA, euswt, ejuGa, eAGND, eIrAM, ehsoT, ed2Fa, ev6IV, eQDnJ, enz4C, e0D28, e5Qje,
+	ehO43, eBFJs,
+	eZKst,
+	eXYwW,
+	epXEH,
+	epFZJ, edMnz, exZ2U, eS8pX,
+	e51yV,
+	e8G3w,
+	eLXMN, eZfRx, ebavT, eqr1L,
+	eKpf3,
+	egXt0, ePPRd,
+	ekVhA,
+	euaqu,
+	ePB2Q, eMaRn, eWK2I, eOfyI, eZBk3, eYX6q, ea2Os, edi7h, e4VtY, eKwmq,
+	e8N6N, eDFpU,
+	ejG2a,
+	egoLq,
+	eAQwC, e95KT, e3g7c, eovnP,
+	eIQr1, eNXaS,
+	e1Cr7,
+	exTKV, eRZrc, eqaSX,
+	euJPc,
+	eoJx3,
+	eQiE1,
+	eppi8,
+	eHQvB,
+	eAQ2p, eBZrQ, eIz0j,
+	ev4RF,
+	eoTi9,
+	e4KzL, e3vQV, eJ2h7, eQU4y, eotka, eSnz2,
+	exTdh, erKVs,
+	enwff,
+	eweYh,
+	etduX,
+	ebuU2,
+	eNdE0,
+	eLKI8, eT0VP, eao2P, e9LjK, enpfd, eKfd5,
+	eeUGm, eMcB8,
+	ejJtK,
+	emJW2, eZp8C, efxAQ, evn0F, e7WM0, eKz7X, egbsL,
+	ecSJW, efOpU,
+	eLQc6, eCVvr,
+	ep4Hd, eso2N, ek572, eRxY0, ed6QY, e3ZUz, eKlTe, ezPk7, eTT3D, eLt9f, ezo53, el35T,
+	eovvk, eLjkq,
+	eeGKk,
+	e8gWk,
+	eHN4p,
+	eQ7zm, e2LZz,
+	e9S1b,
+	e76MX,
+	eLdLG,
+	eUofP,
+	eAyXD,
+	eFtrJ,
+	ep7qi,
+	eDuWI,
+	eRtZM,
+	eGAiK,
+	ea2VC,
+	e04iH,
+	e4kst,
+	eI3Jo,
+	e5TYP,
+	etXWy, efnub, eHKen,
+	eEW8R,
+	eyU8S,
+	eKrWq,
+	ebhVw, eXXsT, e6RAU,
+	evunP, ezfzD,
+	eRsV6,
+	et9dF, eAMLR, epnkA,
+	en0Dk, eVHeg, ebox1,
+	e8AwC, eC1Gl,
+	eqgob, e9E5Y, eGaQY,
+	eU74R, exiZs,
+	e40B7, e0SLl, eLq6I,
+	evT8A, euvtv,
+	e9t5S, eW6n1, e0gvx, etZdx, eXNzO, eUfMJ, ej8N5, evRWg, euqSb,
+	efOWT, edrgl,
+	e3e7q, ebm8A,
+	ewRkI,
+	e9OkL, eDtqy,
+	eOfYK, eCVAt,
+	e9mGt, e9NNH, e7uwl, elt0W, esJw4,
+	exw1c, esM0m,
+	eiX4G, epKkW, e1vV5, eBNVp,
+	erBMx, evUsn, e341w,
+	eUDEk, ezLJy,
+	e3LOc,
+	eaErD,
+	epFNR,
+	eEJg5,
+	e0ZPj,
+	ewjEg,
+	edk3e,
+	eOxHL, eAn8T, eKZAK, ey4vr, eGMa2,
+	erqeF,
+	ep5nx, e8frA, eDwdz,
+	eVSCM, eE8nl, eFZEm, eLK0H,
+	enhaS, ebhng,
+	eUHp1,
+	eLV9l, ecMfc, efrhp, ercLM, eGJWb,
+	e11Qs, ed74W,
+	ei4d9,
+	eKvvp, eWIrT, e6mJA, eHlef, eVxMj,
+	edKIY,
+	e7sW3,
+	eMuUC,
+	eSr8F, eTcaf, eCfGn, eGBeF, eaYBn, eHZox, ezrWM, eaBx6,
+	egCOm,
+	eFREl,
+	eEzXN, e7WR5, e4u74, eKH40,
+	eEOL1, e0ohu,
+	e29e6,
+	e7mLG,
+	e4P8d,
+	eVswH, evTKN, enl8A, eKgV4, esgpm, euNxg, eesah, ewaei, edtRy,
+	eLPbF, ejoEV,
+	egayJ,
+	eCGlz,
+	eTtRK,
+	eXNzy, eNfKM, et0JD, ePJV2, eOQ1q, epr7q, eowAp, e9E9p, exgXn,
+	ewRyI, eb2QJ,
+	eekP4, efdre, eYrFi, eNmHO, e03xU,
+	eTxP6, eK6N1, ePifq,
+	eHuIA, ewwTZ, eyzYv,
+	eAp1W, eSZAe, eiA35,
+	e1kcG, eIX2J, e3FKu, eafL6,
+	edjjH, ebGYW,
+	etMuE,
+	e0NVh, e0KH2, evBF3,
+	eMO9J, eqXjN, e6AhP, er8S0,
+	esUNJ, e78Mp,
+	eN0OP, eoIDt,
+	ehD7u, epJIH, eyZZR, e4UJ6, eQlqi, elhuh, ePO2u, edJ4S,
+	efGY9, eYYxY, ezPLk,
+	ebLCw, eR4mr, edRZ2,
+	ex19Z, egGmD, eLgbU, eyFSe,
+	eTiu4, eguxo, eS7IX,
+	erQRA, eAIfC, eX5W9,
+	e0Sc0, eUobi,
+	eI6cB, e4dst, eCZ3o, eFH8L,
+	eAQM9, ecxiY, eFW9W,
+	eqMKE,
+	ec4th, eluFW, eIm8D,
+	er66Y, eSIgW,
+	eNd2r, e1L5B, e0hrj, eVNSN, edpyj,
+	eSvn1,
+	ek8hQ, epYvV, eie0P,
+	eVAsv,
+	eYZvV, eiUUE,
+	eSzNg,
+	ehSh4, euOnS,
+	ewRoB, elVEy,
+	eV3Zm, euk0U,
+	eJ0gS, eF3C0, ecXtP, ehP2U,
+	e5L4m, eVNuP,
+	eOuAC, eswww, eHYMF,
+	eg13e, eH9fE, ePPBf, e6s0C,
+	eZjNx, eCrhG, evQvy,
+	e9iwC, eio9X, eRTjg,
+	eFzIS, e7uFz, exWeJ, efVrg, es66m, e56PI, ewQQ3, exBkJ, e6rYk, eBFP6, e1tii, eSO7C, e7qvP,
+	eGKjr, ezb3Y, ebJr7, eBXJ0,
+	ejwF1, eCIJW, e8tI5,
+	ePWak, eH5tu, eKtvV, euDCa, e1YMA, eBfpd,
+	e1Dnk, e52Q9, eRkbj,
+	e3S9O, ebx7i, eBKr2, eH4c2, etz6Z,
+	e1mKv, eJR9n,
+	eaz9S, ezJOx, eOTjB,
+	eVFwF, eOBFD, eY3ZI,
+	eICp0, ebcjk,
+	e1Zyj, eDnCz, e1hHY,
+	eBOXF, eJ1Zd, elc48, ecyNC, ekq7c,
+	eKgjn, efYem, e9b7B,
+	eS3Iz, ep2Wu, eYWhX, ehxiq,
+	ebqne, ep8J2, eNj7l,
+	epcBq, eeBks, ebqt2, etufQ,
+	eYkrd, eJsh0, e7Q0b,
+	e1CXm, e3rlq, e0Rsp, etSjy, evmbg,
+	en3JI, eajtt, enbL3,
+	ear4Y, edFBu, eH4FQ, eAE6G,
+	eodqF, ef3lO,
+	eSYt1, e2Lsn, ennmL,
+	e0FxY,
+	ehIoo, emVpN, eqkXf,
+	eQa0V,
+	e3eD3, ebZY1, eACEd, e7Nzs,
+	eEDFO,
+	euvC0, eQaXi, ePLoD, eM30Y,
+	enB2C, eW8hw,
+	e54hu, ePjzz, epiJo, eRSii,
+	eAq8d, eB3wJ,
+	etKiZ, eLAHE, ePggK, eioFU,
+	ekeTI, ea7bM,
+	eC116, esAPj, eYvO8,
+	eSplO, es5lm,
+	esgWv, era5Z, etH3x,
+	eXYR6, ePQXQ,
+	eugME, efp80, e1sJd,
+	eeaP8, eelKC,
+	e4dWz, eJBGD, eqas3, eWIBD,
+	eOV9W, eOAto,
+	etZfm, emnWa, e1euW, eAfa1, eUZT5, eoVeN, eWA4P,
+	eYlqP,
+	eFlBD, edNyl, eqzSW, eFnyv, eXwKZ, eld8g, ebQta, eTykf, eB6GA,
+	euqQO smithy.SchemaExtensions
+
+var ijuKl = n("AssociateWhatsAppBusinessAccount")
+var igE4Q = n("CreateWhatsAppDataset")
+var iykGb = n("CreateWhatsAppFlow")
+var iOoem = n("CreateWhatsAppMessageTemplate")
+var iGKCk = n("CreateWhatsAppMessageTemplateFromLibrary")
+var i9TSf = n("CreateWhatsAppMessageTemplateMedia")
+var iWIOK = n("DeleteWhatsAppFlow")
+var icbSa = n("DeleteWhatsAppMessageMedia")
+var ihkNn = n("DeleteWhatsAppMessageTemplate")
+var iuQaH = n("DeprecateWhatsAppFlow")
+var iC7Fo = n("DisassociateWhatsAppBusinessAccount")
+var iapLg = n("GetLinkedWhatsAppBusinessAccount")
+var itWX4 = n("GetLinkedWhatsAppBusinessAccountPhoneNumber")
+var iQnIl = n("GetWhatsAppBusinessPublicKey")
+var iu97x = n("GetWhatsAppCallPermission")
+var i193U = n("GetWhatsAppFlow")
+var iAOQ2 = n("GetWhatsAppFlowPreview")
+var ik36p = n("GetWhatsAppMessageMedia")
+var i5vwn = n("GetWhatsAppMessageTemplate")
+var i3gdn = n("ListLinkedWhatsAppBusinessAccounts")
+var iM9Sf = n("ListTagsForResource")
+var iDwMd = n("ListWhatsAppFlowAssets")
+var iWOW7 = n("ListWhatsAppFlows")
+var iHl7d = n("ListWhatsAppMessageTemplates")
+var iT6UH = n("ListWhatsAppTemplateLibrary")
+var iEyA5 = n("PostWhatsAppMessageMedia")
+var iEZyz = n("PublishWhatsAppFlow")
+var inHS6 = n("PutWhatsAppBusinessAccountEventDestinations")
+var i2vJM = n("PutWhatsAppBusinessPublicKey")
+var iN3u0 = n("SendWhatsAppCallEvent")
+var iMaaE = n("SendWhatsAppConversionEvent")
+var icuCq = n("SendWhatsAppMessage")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ipr7f = n("UpdateLinkedWhatsAppBusinessAccountPhoneNumber")
+var iKpVp = n("UpdateWhatsAppFlow")
+var iOFS1 = n("UpdateWhatsAppFlowAssets")
+var ic3dX = n("UpdateWhatsAppMessageTemplate")
+var iciX1 = n("SocialMessaging")
+var i1C0M = n("AccessDeniedByMetaException")
+var irhKV = n("AccessDeniedException")
+var ibHYi = n("AddContactNumber")
+var ihqml = n("AddLearnMoreLink")
+var ip3ox = n("AddSecurityRecommendation")
+var ivzry = n("AddTrackPackageLink")
+var ic9eP = n("Arn")
+var igdZO = n("AssociateInProgressToken")
+var iiYqf = n("BusinessPublicKeyPem")
+var ijEu3 = n("BusinessPublicKeySignatureStatus")
+var iUcST = n("ButtonType")
+var ifk0T = n("CodeExpirationMinutes")
+var irXRE = n("ConflictException")
+var iYSpV = n("DeleteAllLanguages")
+var iM3K2 = n("DependencyException")
+var ixZMX = n("DirectSendEnforcementStatus")
+var i70fx = n("DirectSendEnforcementStatusExpiresAt")
+var iuPT3 = n("ErrorMessage")
+var iN0M6 = n("EventDestinationArn")
+var ikJJW = n("Filter")
+var i84Xt = n("Headers")
+var ij4GD = n("IanaTimezone")
+var iyoPS = n("InternalServiceException")
+var ijq93 = n("InvalidParametersException")
+var iiiD4 = n("Iso8601Duration")
+var i5sVj = n("IsoCountryCode")
+var iNyb9 = n("KmsKeyArn")
+var ispbA = n("LibraryTemplateBodyInputs")
+var iqvGX = n("LibraryTemplateButtonInput")
+var iWGRb = n("LibraryTemplateButtonList")
+var ieC8n = n("LimitExceededException")
+var i6C6r = n("LinkedAccountWithIncompleteSetup")
+var iCwkF = n("LinkedWhatsAppBusinessAccount")
+var iWd5x = n("LinkedWhatsAppBusinessAccountArn")
+var i52D1 = n("LinkedWhatsAppBusinessAccountId")
+var iYp8T = n("LinkedWhatsAppBusinessAccountIdMetaData")
+var ix3OA = n("LinkedWhatsAppBusinessAccountSummary")
+var ihO43 = n("LinkedWhatsAppBusinessAccountSummaryList")
+var iZKst = n("LinkedWhatsAppPhoneNumberArn")
+var iXYwW = n("MaxResults")
+var ipXEH = n("MetaFlowApplicationId")
+var ipFZJ = n("MetaFlowApplicationInfo")
+var i51yV = n("MetaFlowApplicationLink")
+var i8G3w = n("MetaFlowApplicationName")
+var iLXMN = n("MetaFlowAsset")
+var iKpf3 = n("MetaFlowAssetDownloadUrl")
+var igXt0 = n("MetaFlowAssetList")
+var ikVhA = n("MetaFlowAssetName")
+var iuaqu = n("MetaFlowAssetType")
+var iPB2Q = n("MetaFlowCategory")
+var i8N6N = n("MetaFlowCategoryList")
+var ijG2a = n("MetaFlowDataApiVersion")
+var igoLq = n("MetaFlowEndpointUri")
+var iAQwC = n("MetaFlowHealthEntity")
+var iIQr1 = n("MetaFlowHealthEntityList")
+var i1Cr7 = n("MetaFlowHealthEntityType")
+var ixTKV = n("MetaFlowHealthStatus")
+var iuJPc = n("MetaFlowHealthStatusAvailability")
+var ioJx3 = n("MetaFlowId")
+var iQiE1 = n("MetaFlowJsonBlob")
+var ippi8 = n("MetaFlowJsonVersion")
+var iHQvB = n("MetaFlowName")
+var iAQ2p = n("MetaFlowPreviewInfo")
+var iv4RF = n("MetaFlowPreviewUrl")
+var ioTi9 = n("MetaFlowStatus")
+var i4KzL = n("MetaFlowSummary")
+var ixTdh = n("MetaFlowSummaryList")
+var inwff = n("MetaFlowTimestamp")
+var iweYh = n("MetaFlowValidationError")
+var itduX = n("MetaFlowWabaCurrency")
+var ibuU2 = n("MetaFlowWabaTemplateNamespace")
+var iNdE0 = n("MetaFlowWabaTimezoneId")
+var iLKI8 = n("MetaFlowWhatsAppBusinessAccountInfo")
+var ieUGm = n("MetaIndustries")
+var ijJtK = n("MetaIndustry")
+var imJW2 = n("MetaLibraryTemplate")
+var icSJW = n("MetaLibraryTemplateButtonInputs")
+var iLQc6 = n("MetaLibraryTemplateButtonList")
+var ip4Hd = n("MetaLibraryTemplateDefinition")
+var iovvk = n("MetaLibraryTemplatesList")
+var ieGKk = n("MetaParameterFormat")
+var i8gWk = n("MetaTemplate")
+var iHN4p = n("MetaTemplateBody")
+var iQ7zm = n("MetaTemplateBodyExampleParams")
+var i9S1b = n("MetaTemplateCategory")
+var i76MX = n("MetaTemplateComponents")
+var iLdLG = n("MetaTemplateCtaLinkTrackingOptedOut")
+var iUofP = n("MetaTemplateDefinition")
+var iAyXD = n("MetaTemplateHeader")
+var iFtrJ = n("MetaTemplateId")
+var ip7qi = n("MetaTemplateLanguage")
+var iDuWI = n("MetaTemplateName")
+var iRtZM = n("MetaTemplateQualityScore")
+var iGAiK = n("MetaTemplateSource")
+var ia2VC = n("MetaTemplateStatus")
+var i04iH = n("MetaTemplateTopic")
+var i4kst = n("MetaTemplateUseCase")
+var iI3Jo = n("MetaText")
+var i5TYP = n("MetaUrl")
+var itXWy = n("MetaUrlWithSuffixExample")
+var iEW8R = n("NextToken")
+var iyU8S = n("OtpType")
+var iKrWq = n("PhoneNumber")
+var ibhVw = n("RegistrationStatus")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var it9dF = n("S3File")
+var in0Dk = n("S3PresignedUrl")
+var i8AwC = n("StringList")
+var iqgob = n("SupportedApp")
+var iU74R = n("SupportedApps")
+var i40B7 = n("Tag")
+var ivT8A = n("TagList")
+var i9t5S = n("TemplateSummary")
+var ifOWT = n("TemplateSummaryList")
+var i3e7q = n("ThrottledRequestException")
+var iwRkI = n("TwoFactorPin")
+var i9OkL = n("ValidationErrorList")
+var iOfYK = n("ValidationException")
+var i9mGt = n("WabaPhoneNumberSetupFinalization")
+var ixw1c = n("WabaPhoneNumberSetupFinalizationList")
+var iiX4G = n("WabaSetupFinalization")
+var irBMx = n("WhatsAppBusinessAccountEventDestination")
+var iUDEk = n("WhatsAppBusinessAccountEventDestinations")
+var i3LOc = n("WhatsAppBusinessAccountId")
+var iaErD = n("WhatsAppBusinessAccountLinkDate")
+var ipFNR = n("WhatsAppBusinessAccountMarketingMessagesOnboardingStatus")
+var iEJg5 = n("WhatsAppBusinessAccountName")
+var i0ZPj = n("WhatsAppBusinessScopedUserId")
+var iwjEg = n("WhatsAppCallbackPermissionStatus")
+var idk3e = n("WhatsAppCallEventBlob")
+var iOxHL = n("WhatsAppCallHours")
+var irqeF = n("WhatsAppCallIconVisibility")
+var ip5nx = n("WhatsAppCallPermission")
+var iVSCM = n("WhatsAppCallPermissionAction")
+var inhaS = n("WhatsAppCallPermissionActionList")
+var iUHp1 = n("WhatsAppCallPermissionActionName")
+var iLV9l = n("WhatsAppCallPermissionLimit")
+var i11Qs = n("WhatsAppCallPermissionLimitList")
+var ii4d9 = n("WhatsAppCallPermissionStatus")
+var iKvvp = n("WhatsAppCallSettings")
+var idKIY = n("WhatsAppConversionEventBlob")
+var i7sW3 = n("WhatsAppDatasetId")
+var iMuUC = n("WhatsAppDate")
+var iSr8F = n("WhatsAppDayOfWeek")
+var igCOm = n("WhatsAppDestinationPhoneNumber")
+var iFREl = n("WhatsAppDisplayPhoneNumber")
+var iEzXN = n("WhatsAppHolidayScheduleEntry")
+var iEOL1 = n("WhatsAppHolidayScheduleList")
+var i29e6 = n("WhatsAppMediaId")
+var i7mLG = n("WhatsAppMessageBlob")
+var i4P8d = n("WhatsAppPhoneNumber")
+var iVswH = n("WhatsAppPhoneNumberDetail")
+var iLPbF = n("WhatsAppPhoneNumberDetailList")
+var igayJ = n("WhatsAppPhoneNumberId")
+var iCGlz = n("WhatsAppPhoneNumberName")
+var iTtRK = n("WhatsAppPhoneNumberQualityRating")
+var iXNzy = n("WhatsAppPhoneNumberSummary")
+var iwRyI = n("WhatsAppPhoneNumberSummaryList")
+var iekP4 = n("WhatsAppSetupFinalization")
+var iTxP6 = n("WhatsAppSignupCallback")
+var iHuIA = n("WhatsAppSignupCallbackResult")
+var iAp1W = n("WhatsAppTimeOfDay")
+var i1kcG = n("WhatsAppWeeklyOperatingHoursEntry")
+var idjjH = n("WhatsAppWeeklyOperatingHoursList")
+var itMuE = n("ZeroTapTermsAccepted")
+var i0NVh = n("AssociateWhatsAppBusinessAccountInput")
+var iMO9J = n("AssociateWhatsAppBusinessAccountOutput")
+var isUNJ = n("CreateWhatsAppDatasetInput")
+var iN0OP = n("CreateWhatsAppDatasetOutput")
+var ihD7u = n("CreateWhatsAppFlowInput")
+var ifGY9 = n("CreateWhatsAppFlowOutput")
+var ibLCw = n("CreateWhatsAppMessageTemplateFromLibraryInput")
+var ix19Z = n("CreateWhatsAppMessageTemplateFromLibraryOutput")
+var iTiu4 = n("CreateWhatsAppMessageTemplateInput")
+var irQRA = n("CreateWhatsAppMessageTemplateMediaInput")
+var i0Sc0 = n("CreateWhatsAppMessageTemplateMediaOutput")
+var iI6cB = n("CreateWhatsAppMessageTemplateOutput")
+var iAQM9 = n("DeleteWhatsAppFlowInput")
+var iqMKE = n("DeleteWhatsAppFlowOutput")
+var ic4th = n("DeleteWhatsAppMessageMediaInput")
+var ir66Y = n("DeleteWhatsAppMessageMediaOutput")
+var iNd2r = n("DeleteWhatsAppMessageTemplateInput")
+var iSvn1 = n("DeleteWhatsAppMessageTemplateOutput")
+var ik8hQ = n("DeprecateWhatsAppFlowInput")
+var iVAsv = n("DeprecateWhatsAppFlowOutput")
+var iYZvV = n("DisassociateWhatsAppBusinessAccountInput")
+var iSzNg = n("DisassociateWhatsAppBusinessAccountOutput")
+var ihSh4 = n("GetLinkedWhatsAppBusinessAccountInput")
+var iwRoB = n("GetLinkedWhatsAppBusinessAccountOutput")
+var iV3Zm = n("GetLinkedWhatsAppBusinessAccountPhoneNumberInput")
+var iJ0gS = n("GetLinkedWhatsAppBusinessAccountPhoneNumberOutput")
+var i5L4m = n("GetWhatsAppBusinessPublicKeyInput")
+var iOuAC = n("GetWhatsAppBusinessPublicKeyOutput")
+var ig13e = n("GetWhatsAppCallPermissionInput")
+var iZjNx = n("GetWhatsAppCallPermissionOutput")
+var i9iwC = n("GetWhatsAppFlowInput")
+var iFzIS = n("GetWhatsAppFlowOutput")
+var iGKjr = n("GetWhatsAppFlowPreviewInput")
+var ijwF1 = n("GetWhatsAppFlowPreviewOutput")
+var iPWak = n("GetWhatsAppMessageMediaInput")
+var i1Dnk = n("GetWhatsAppMessageMediaOutput")
+var i3S9O = n("GetWhatsAppMessageTemplateInput")
+var i1mKv = n("GetWhatsAppMessageTemplateOutput")
+var iaz9S = n("ListLinkedWhatsAppBusinessAccountsInput")
+var iVFwF = n("ListLinkedWhatsAppBusinessAccountsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iBOXF = n("ListWhatsAppFlowAssetsInput")
+var iKgjn = n("ListWhatsAppFlowAssetsOutput")
+var iS3Iz = n("ListWhatsAppFlowsInput")
+var ibqne = n("ListWhatsAppFlowsOutput")
+var ipcBq = n("ListWhatsAppMessageTemplatesInput")
+var iYkrd = n("ListWhatsAppMessageTemplatesOutput")
+var i1CXm = n("ListWhatsAppTemplateLibraryInput")
+var in3JI = n("ListWhatsAppTemplateLibraryOutput")
+var iar4Y = n("PostWhatsAppMessageMediaInput")
+var iodqF = n("PostWhatsAppMessageMediaOutput")
+var iSYt1 = n("PublishWhatsAppFlowInput")
+var i0FxY = n("PublishWhatsAppFlowOutput")
+var ihIoo = n("PutWhatsAppBusinessAccountEventDestinationsInput")
+var iQa0V = n("PutWhatsAppBusinessAccountEventDestinationsOutput")
+var i3eD3 = n("PutWhatsAppBusinessPublicKeyInput")
+var iEDFO = n("PutWhatsAppBusinessPublicKeyOutput")
+var iuvC0 = n("SendWhatsAppCallEventInput")
+var inB2C = n("SendWhatsAppCallEventOutput")
+var i54hu = n("SendWhatsAppConversionEventInput")
+var iAq8d = n("SendWhatsAppConversionEventOutput")
+var itKiZ = n("SendWhatsAppMessageInput")
+var ikeTI = n("SendWhatsAppMessageOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iugME = n("UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput")
+var ieaP8 = n("UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput")
+var i4dWz = n("UpdateWhatsAppFlowAssetsInput")
+var iOV9W = n("UpdateWhatsAppFlowAssetsOutput")
+var itZfm = n("UpdateWhatsAppFlowInput")
+var iYlqP = n("UpdateWhatsAppFlowOutput")
+var iFlBD = n("UpdateWhatsAppMessageTemplateInput")
+var iuqQO = n("UpdateWhatsAppMessageTemplateOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/signup",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/waba/dataset",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/flow/create",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/template/put",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/template/create",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/template/media",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/whatsapp/flow",
-	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/whatsapp/media",
+	URI:  "/v1/whatsapp/flow",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/whatsapp/template",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/flow/deprecate",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/whatsapp/waba/disassociate",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/waba/details",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/waba/phone/details",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/business-public-key",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/call/permission/get",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/flow",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/flow/preview",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/media/get",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/template",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/waba/list",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/list",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/flow/assets",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/flow/list",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/template/list",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/template/library",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/media",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/flow/publish",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/whatsapp/waba/eventdestinations",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/whatsapp/business-public-key",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/call/event",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/waba/dataset/events",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/send",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/tag-resource",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/untag-resource",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/whatsapp/waba/phone",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/flow/update",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/whatsapp/flow/assets/update",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/whatsapp/template",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "id"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "flowId"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mediaId"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originationPhoneNumberId"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "metaTemplateId"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deleteAllTemplates"}}, DirectMask: 0x10}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateName"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "invalidate"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateLanguageCode"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/flow/deprecate",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/whatsapp/waba/disassociate",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/waba/details",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/waba/phone/details",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/business-public-key",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/call/permission/get",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/flow",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/flow/preview",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/media/get",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/template",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/waba/list",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/tags/list",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/flow/assets",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/flow/list",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/template/list",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/template/library",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/media",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/flow/publish",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/whatsapp/waba/eventdestinations",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/whatsapp/business-public-key",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/call/event",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/waba/dataset/events",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/send",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/tag-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/untag-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/whatsapp/waba/phone",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/flow/update",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/flow/assets/update",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/template",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "id"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "flowId"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mediaId"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originationPhoneNumberId"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "metaTemplateId"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deleteAllTemplates"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateName"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "invalidate"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateLanguageCode"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
 
-var mAccessDeniedByMetaException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedByMetaException_message}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sDependencyException_message}}
-var m_Filter = smithy.SchemaMembers{List: []*smithy.Schema{&s_Filter_key, &s_Filter_value}}
-var m_Headers = smithy.SchemaMembers{List: []*smithy.Schema{&s_Headers_key, &s_Headers_value}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_message}}
-var mInvalidParametersException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParametersException_message}}
-var mLibraryTemplateBodyInputs = smithy.SchemaMembers{List: []*smithy.Schema{&sLibraryTemplateBodyInputs_addContactNumber, &sLibraryTemplateBodyInputs_addLearnMoreLink, &sLibraryTemplateBodyInputs_addSecurityRecommendation, &sLibraryTemplateBodyInputs_addTrackPackageLink, &sLibraryTemplateBodyInputs_codeExpirationMinutes}}
-var mLibraryTemplateButtonInput = smithy.SchemaMembers{List: []*smithy.Schema{&sLibraryTemplateButtonInput_type, &sLibraryTemplateButtonInput_phoneNumber, &sLibraryTemplateButtonInput_url, &sLibraryTemplateButtonInput_otpType, &sLibraryTemplateButtonInput_zeroTapTermsAccepted, &sLibraryTemplateButtonInput_supportedApps}}
-var mLibraryTemplateButtonList = smithy.SchemaMembers{List: []*smithy.Schema{&sLibraryTemplateButtonList_type, &sLibraryTemplateButtonList_text, &sLibraryTemplateButtonList_phoneNumber, &sLibraryTemplateButtonList_url, &sLibraryTemplateButtonList_otpType, &sLibraryTemplateButtonList_zeroTapTermsAccepted, &sLibraryTemplateButtonList_supportedApps}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var m_LinkedAccountWithIncompleteSetup = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinkedAccountWithIncompleteSetup_key, &s_LinkedAccountWithIncompleteSetup_value}}
-var mLinkedWhatsAppBusinessAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkedWhatsAppBusinessAccount_arn, &sLinkedWhatsAppBusinessAccount_id, &sLinkedWhatsAppBusinessAccount_wabaId, &sLinkedWhatsAppBusinessAccount_registrationStatus, &sLinkedWhatsAppBusinessAccount_linkDate, &sLinkedWhatsAppBusinessAccount_wabaName, &sLinkedWhatsAppBusinessAccount_eventDestinations, &sLinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus, &sLinkedWhatsAppBusinessAccount_directSendEnforcementStatus, &sLinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt, &sLinkedWhatsAppBusinessAccount_datasetId, &sLinkedWhatsAppBusinessAccount_phoneNumbers}, Hash: &hLinkedWhatsAppBusinessAccount}
-var mLinkedWhatsAppBusinessAccountIdMetaData = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkedWhatsAppBusinessAccountIdMetaData_accountName, &sLinkedWhatsAppBusinessAccountIdMetaData_registrationStatus, &sLinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers, &sLinkedWhatsAppBusinessAccountIdMetaData_wabaId}}
-var mLinkedWhatsAppBusinessAccountSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkedWhatsAppBusinessAccountSummary_arn, &sLinkedWhatsAppBusinessAccountSummary_id, &sLinkedWhatsAppBusinessAccountSummary_wabaId, &sLinkedWhatsAppBusinessAccountSummary_registrationStatus, &sLinkedWhatsAppBusinessAccountSummary_linkDate, &sLinkedWhatsAppBusinessAccountSummary_wabaName, &sLinkedWhatsAppBusinessAccountSummary_eventDestinations, &sLinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus, &sLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus, &sLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt, &sLinkedWhatsAppBusinessAccountSummary_datasetId}, Hash: &hLinkedWhatsAppBusinessAccountSummary}
-var m_LinkedWhatsAppBusinessAccountSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinkedWhatsAppBusinessAccountSummaryList_member}}
-var mMetaFlowApplicationInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowApplicationInfo_link, &sMetaFlowApplicationInfo_name, &sMetaFlowApplicationInfo_id}}
-var mMetaFlowAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowAsset_name, &sMetaFlowAsset_assetType, &sMetaFlowAsset_downloadUrl}}
-var m_MetaFlowAssetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaFlowAssetList_member}}
-var mMetaFlowCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowCategory_SIGN_UP, &sMetaFlowCategory_SIGN_IN, &sMetaFlowCategory_APPOINTMENT_BOOKING, &sMetaFlowCategory_LEAD_GENERATION, &sMetaFlowCategory_SHOPPING, &sMetaFlowCategory_CONTACT_US, &sMetaFlowCategory_CUSTOMER_SUPPORT, &sMetaFlowCategory_SURVEY, &sMetaFlowCategory_OTHER}, Hash: &hMetaFlowCategory}
-var m_MetaFlowCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaFlowCategoryList_member}}
-var mMetaFlowHealthEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowHealthEntity_entityType, &sMetaFlowHealthEntity_id, &sMetaFlowHealthEntity_canSendMessage}}
-var m_MetaFlowHealthEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaFlowHealthEntityList_member}}
-var mMetaFlowHealthStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowHealthStatus_canSendMessage, &sMetaFlowHealthStatus_entities}}
-var mMetaFlowPreviewInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowPreviewInfo_previewUrl, &sMetaFlowPreviewInfo_expiresAt}}
-var mMetaFlowSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowSummary_flowId, &sMetaFlowSummary_flowName, &sMetaFlowSummary_flowStatus, &sMetaFlowSummary_flowCategories, &sMetaFlowSummary_validationErrors}}
-var m_MetaFlowSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaFlowSummaryList_member}}
-var mMetaFlowWhatsAppBusinessAccountInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaFlowWhatsAppBusinessAccountInfo_id, &sMetaFlowWhatsAppBusinessAccountInfo_name, &sMetaFlowWhatsAppBusinessAccountInfo_currency, &sMetaFlowWhatsAppBusinessAccountInfo_timezoneId, &sMetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace}}
-var m_MetaIndustries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaIndustries_member}}
-var mMetaLibraryTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaLibraryTemplate_templateName, &sMetaLibraryTemplate_libraryTemplateName, &sMetaLibraryTemplate_templateCategory, &sMetaLibraryTemplate_templateLanguage, &sMetaLibraryTemplate_libraryTemplateButtonInputs, &sMetaLibraryTemplate_libraryTemplateBodyInputs}}
-var m_MetaLibraryTemplateButtonInputs = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaLibraryTemplateButtonInputs_member}}
-var m_MetaLibraryTemplateButtonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaLibraryTemplateButtonList_member}}
-var mMetaLibraryTemplateDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sMetaLibraryTemplateDefinition_templateName, &sMetaLibraryTemplateDefinition_templateLanguage, &sMetaLibraryTemplateDefinition_templateCategory, &sMetaLibraryTemplateDefinition_templateTopic, &sMetaLibraryTemplateDefinition_templateUseCase, &sMetaLibraryTemplateDefinition_templateIndustry, &sMetaLibraryTemplateDefinition_templateHeader, &sMetaLibraryTemplateDefinition_templateBody, &sMetaLibraryTemplateDefinition_templateButtons, &sMetaLibraryTemplateDefinition_templateId, &sMetaLibraryTemplateDefinition_templateBodyExampleParams}, Hash: &hMetaLibraryTemplateDefinition}
-var m_MetaLibraryTemplatesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaLibraryTemplatesList_member}}
-var m_MetaTemplateBodyExampleParams = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaTemplateBodyExampleParams_member}}
-var m_MetaUrlWithSuffixExample = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaUrlWithSuffixExample_key, &s_MetaUrlWithSuffixExample_value}}
-var mRegistrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistrationStatus_COMPLETE, &sRegistrationStatus_INCOMPLETE}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3File = smithy.SchemaMembers{List: []*smithy.Schema{&sS3File_bucketName, &sS3File_key}}
-var mS3PresignedUrl = smithy.SchemaMembers{List: []*smithy.Schema{&sS3PresignedUrl_url, &sS3PresignedUrl_headers}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_SupportedApp = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedApp_key, &s_SupportedApp_value}}
-var m_SupportedApps = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedApps_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateSummary_templateName, &sTemplateSummary_metaTemplateId, &sTemplateSummary_templateStatus, &sTemplateSummary_templateQualityScore, &sTemplateSummary_templateLanguage, &sTemplateSummary_templateCategory, &sTemplateSummary_templateSource, &sTemplateSummary_correctCategory}}
-var m_TemplateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TemplateSummaryList_member}}
-var mThrottledRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottledRequestException_message}}
-var m_ValidationErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationErrorList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mWabaPhoneNumberSetupFinalization = smithy.SchemaMembers{List: []*smithy.Schema{&sWabaPhoneNumberSetupFinalization_id, &sWabaPhoneNumberSetupFinalization_twoFactorPin, &sWabaPhoneNumberSetupFinalization_dataLocalizationRegion, &sWabaPhoneNumberSetupFinalization_tags}}
-var m_WabaPhoneNumberSetupFinalizationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WabaPhoneNumberSetupFinalizationList_member}}
-var mWabaSetupFinalization = smithy.SchemaMembers{List: []*smithy.Schema{&sWabaSetupFinalization_id, &sWabaSetupFinalization_eventDestinations, &sWabaSetupFinalization_tags}}
-var mWhatsAppBusinessAccountEventDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppBusinessAccountEventDestination_eventDestinationArn, &sWhatsAppBusinessAccountEventDestination_roleArn}}
-var m_WhatsAppBusinessAccountEventDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppBusinessAccountEventDestinations_member}}
-var mWhatsAppCallHours = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppCallHours_enabled, &sWhatsAppCallHours_timezone, &sWhatsAppCallHours_weeklyOperatingHours, &sWhatsAppCallHours_holidaySchedule}}
-var mWhatsAppCallPermission = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppCallPermission_status, &sWhatsAppCallPermission_expirationTime}}
-var mWhatsAppCallPermissionAction = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppCallPermissionAction_actionName, &sWhatsAppCallPermissionAction_canPerformAction, &sWhatsAppCallPermissionAction_limits}}
-var m_WhatsAppCallPermissionActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppCallPermissionActionList_member}}
-var mWhatsAppCallPermissionLimit = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppCallPermissionLimit_timePeriod, &sWhatsAppCallPermissionLimit_maxAllowed, &sWhatsAppCallPermissionLimit_currentUsage, &sWhatsAppCallPermissionLimit_limitExpirationTime}}
-var m_WhatsAppCallPermissionLimitList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppCallPermissionLimitList_member}}
-var mWhatsAppCallSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppCallSettings_callEnabled, &sWhatsAppCallSettings_callHours, &sWhatsAppCallSettings_callIconVisibility, &sWhatsAppCallSettings_callbackPermissionStatus}}
-var mWhatsAppDayOfWeek = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppDayOfWeek_MONDAY, &sWhatsAppDayOfWeek_TUESDAY, &sWhatsAppDayOfWeek_WEDNESDAY, &sWhatsAppDayOfWeek_THURSDAY, &sWhatsAppDayOfWeek_FRIDAY, &sWhatsAppDayOfWeek_SATURDAY, &sWhatsAppDayOfWeek_SUNDAY}}
-var mWhatsAppHolidayScheduleEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppHolidayScheduleEntry_date, &sWhatsAppHolidayScheduleEntry_startTime, &sWhatsAppHolidayScheduleEntry_endTime}}
-var m_WhatsAppHolidayScheduleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppHolidayScheduleList_member}}
-var mWhatsAppPhoneNumberDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppPhoneNumberDetail_arn, &sWhatsAppPhoneNumberDetail_phoneNumber, &sWhatsAppPhoneNumberDetail_phoneNumberId, &sWhatsAppPhoneNumberDetail_metaPhoneNumberId, &sWhatsAppPhoneNumberDetail_displayPhoneNumberName, &sWhatsAppPhoneNumberDetail_displayPhoneNumber, &sWhatsAppPhoneNumberDetail_qualityRating, &sWhatsAppPhoneNumberDetail_dataLocalizationRegion}}
-var m_WhatsAppPhoneNumberDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppPhoneNumberDetailList_member}}
-var mWhatsAppPhoneNumberSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppPhoneNumberSummary_arn, &sWhatsAppPhoneNumberSummary_phoneNumber, &sWhatsAppPhoneNumberSummary_phoneNumberId, &sWhatsAppPhoneNumberSummary_metaPhoneNumberId, &sWhatsAppPhoneNumberSummary_displayPhoneNumberName, &sWhatsAppPhoneNumberSummary_displayPhoneNumber, &sWhatsAppPhoneNumberSummary_qualityRating, &sWhatsAppPhoneNumberSummary_dataLocalizationRegion}}
-var m_WhatsAppPhoneNumberSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppPhoneNumberSummaryList_member}}
-var mWhatsAppSetupFinalization = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppSetupFinalization_associateInProgressToken, &sWhatsAppSetupFinalization_phoneNumbers, &sWhatsAppSetupFinalization_phoneNumberParent, &sWhatsAppSetupFinalization_waba}}
-var mWhatsAppSignupCallback = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppSignupCallback_accessToken, &sWhatsAppSignupCallback_callbackUrl}}
-var mWhatsAppSignupCallbackResult = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppSignupCallbackResult_associateInProgressToken, &sWhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup}}
-var mWhatsAppTimeOfDay = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppTimeOfDay_hours, &sWhatsAppTimeOfDay_minutes}}
-var mWhatsAppWeeklyOperatingHoursEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sWhatsAppWeeklyOperatingHoursEntry_dayOfWeek, &sWhatsAppWeeklyOperatingHoursEntry_openTime, &sWhatsAppWeeklyOperatingHoursEntry_closeTime}}
-var m_WhatsAppWeeklyOperatingHoursList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WhatsAppWeeklyOperatingHoursList_member}}
-var mAssociateWhatsAppBusinessAccountInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateWhatsAppBusinessAccountInput_signupCallback, &sAssociateWhatsAppBusinessAccountInput_setupFinalization}}
-var mAssociateWhatsAppBusinessAccountOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateWhatsAppBusinessAccountOutput_signupCallbackResult, &sAssociateWhatsAppBusinessAccountOutput_statusCode, &sAssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId}}
-var mCreateWhatsAppDatasetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppDatasetInput_id}}
-var mCreateWhatsAppDatasetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppDatasetOutput_datasetId}}
-var mCreateWhatsAppFlowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppFlowInput_id, &sCreateWhatsAppFlowInput_flowName, &sCreateWhatsAppFlowInput_categories, &sCreateWhatsAppFlowInput_flowJson, &sCreateWhatsAppFlowInput_publish, &sCreateWhatsAppFlowInput_cloneFlowId, &sCreateWhatsAppFlowInput_endpointUri}}
-var mCreateWhatsAppFlowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppFlowOutput_flowId, &sCreateWhatsAppFlowOutput_validationErrors}}
-var mCreateWhatsAppMessageTemplateFromLibraryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate, &sCreateWhatsAppMessageTemplateFromLibraryInput_id}}
-var mCreateWhatsAppMessageTemplateFromLibraryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId, &sCreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus, &sCreateWhatsAppMessageTemplateFromLibraryOutput_category}}
-var mCreateWhatsAppMessageTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppMessageTemplateInput_templateDefinition, &sCreateWhatsAppMessageTemplateInput_id}}
-var mCreateWhatsAppMessageTemplateMediaInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppMessageTemplateMediaInput_id, &sCreateWhatsAppMessageTemplateMediaInput_sourceS3File}}
-var mCreateWhatsAppMessageTemplateMediaOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle}}
-var mCreateWhatsAppMessageTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWhatsAppMessageTemplateOutput_metaTemplateId, &sCreateWhatsAppMessageTemplateOutput_templateStatus, &sCreateWhatsAppMessageTemplateOutput_category}}
-var mDeleteWhatsAppFlowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWhatsAppFlowInput_id, &sDeleteWhatsAppFlowInput_flowId}}
-var mDeleteWhatsAppMessageMediaInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWhatsAppMessageMediaInput_mediaId, &sDeleteWhatsAppMessageMediaInput_originationPhoneNumberId}}
-var mDeleteWhatsAppMessageMediaOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWhatsAppMessageMediaOutput_success}}
-var mDeleteWhatsAppMessageTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWhatsAppMessageTemplateInput_metaTemplateId, &sDeleteWhatsAppMessageTemplateInput_deleteAllLanguages, &sDeleteWhatsAppMessageTemplateInput_id, &sDeleteWhatsAppMessageTemplateInput_templateName}}
-var mDeprecateWhatsAppFlowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateWhatsAppFlowInput_id, &sDeprecateWhatsAppFlowInput_flowId}}
-var mDisassociateWhatsAppBusinessAccountInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateWhatsAppBusinessAccountInput_id}}
-var mGetLinkedWhatsAppBusinessAccountInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkedWhatsAppBusinessAccountInput_id}}
-var mGetLinkedWhatsAppBusinessAccountOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkedWhatsAppBusinessAccountOutput_account}}
-var mGetLinkedWhatsAppBusinessAccountPhoneNumberInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkedWhatsAppBusinessAccountPhoneNumberInput_id}}
-var mGetLinkedWhatsAppBusinessAccountPhoneNumberOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber, &sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId, &sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings}}
-var mGetWhatsAppBusinessPublicKeyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId}}
-var mGetWhatsAppBusinessPublicKeyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppBusinessPublicKeyOutput_businessPublicKey, &sGetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus}}
-var mGetWhatsAppCallPermissionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppCallPermissionInput_originationPhoneNumberId, &sGetWhatsAppCallPermissionInput_destinationPhoneNumber, &sGetWhatsAppCallPermissionInput_endUserBsuid}}
-var mGetWhatsAppCallPermissionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppCallPermissionOutput_permission, &sGetWhatsAppCallPermissionOutput_actions}}
-var mGetWhatsAppFlowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppFlowInput_id, &sGetWhatsAppFlowInput_flowId}}
-var mGetWhatsAppFlowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppFlowOutput_flowId, &sGetWhatsAppFlowOutput_flowName, &sGetWhatsAppFlowOutput_flowStatus, &sGetWhatsAppFlowOutput_categories, &sGetWhatsAppFlowOutput_validationErrors, &sGetWhatsAppFlowOutput_jsonVersion, &sGetWhatsAppFlowOutput_dataApiVersion, &sGetWhatsAppFlowOutput_endpointUri, &sGetWhatsAppFlowOutput_preview, &sGetWhatsAppFlowOutput_whatsAppBusinessAccount, &sGetWhatsAppFlowOutput_application, &sGetWhatsAppFlowOutput_healthStatus}, Hash: &hGetWhatsAppFlowOutput}
-var mGetWhatsAppFlowPreviewInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppFlowPreviewInput_id, &sGetWhatsAppFlowPreviewInput_flowId, &sGetWhatsAppFlowPreviewInput_invalidate}}
-var mGetWhatsAppFlowPreviewOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppFlowPreviewOutput_flowId, &sGetWhatsAppFlowPreviewOutput_preview}}
-var mGetWhatsAppMessageMediaInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppMessageMediaInput_mediaId, &sGetWhatsAppMessageMediaInput_originationPhoneNumberId, &sGetWhatsAppMessageMediaInput_metadataOnly, &sGetWhatsAppMessageMediaInput_destinationS3PresignedUrl, &sGetWhatsAppMessageMediaInput_destinationS3File}}
-var mGetWhatsAppMessageMediaOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppMessageMediaOutput_mimeType, &sGetWhatsAppMessageMediaOutput_fileSize}}
-var mGetWhatsAppMessageTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppMessageTemplateInput_metaTemplateId, &sGetWhatsAppMessageTemplateInput_id, &sGetWhatsAppMessageTemplateInput_templateName, &sGetWhatsAppMessageTemplateInput_templateLanguageCode}}
-var mGetWhatsAppMessageTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWhatsAppMessageTemplateOutput_template}}
-var mListLinkedWhatsAppBusinessAccountsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinkedWhatsAppBusinessAccountsInput_nextToken, &sListLinkedWhatsAppBusinessAccountsInput_maxResults}}
-var mListLinkedWhatsAppBusinessAccountsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts, &sListLinkedWhatsAppBusinessAccountsOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_statusCode, &sListTagsForResourceOutput_tags}}
-var mListWhatsAppFlowAssetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppFlowAssetsInput_id, &sListWhatsAppFlowAssetsInput_flowId, &sListWhatsAppFlowAssetsInput_nextToken, &sListWhatsAppFlowAssetsInput_maxResults}}
-var mListWhatsAppFlowAssetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppFlowAssetsOutput_flowAssets, &sListWhatsAppFlowAssetsOutput_nextToken}}
-var mListWhatsAppFlowsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppFlowsInput_id, &sListWhatsAppFlowsInput_nextToken, &sListWhatsAppFlowsInput_maxResults}}
-var mListWhatsAppFlowsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppFlowsOutput_flows, &sListWhatsAppFlowsOutput_nextToken}}
-var mListWhatsAppMessageTemplatesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppMessageTemplatesInput_id, &sListWhatsAppMessageTemplatesInput_nextToken, &sListWhatsAppMessageTemplatesInput_maxResults}}
-var mListWhatsAppMessageTemplatesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppMessageTemplatesOutput_templates, &sListWhatsAppMessageTemplatesOutput_nextToken}}
-var mListWhatsAppTemplateLibraryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppTemplateLibraryInput_nextToken, &sListWhatsAppTemplateLibraryInput_maxResults, &sListWhatsAppTemplateLibraryInput_id, &sListWhatsAppTemplateLibraryInput_filters}}
-var mListWhatsAppTemplateLibraryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWhatsAppTemplateLibraryOutput_metaLibraryTemplates, &sListWhatsAppTemplateLibraryOutput_nextToken}}
-var mPostWhatsAppMessageMediaInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPostWhatsAppMessageMediaInput_originationPhoneNumberId, &sPostWhatsAppMessageMediaInput_sourceS3PresignedUrl, &sPostWhatsAppMessageMediaInput_sourceS3File}}
-var mPostWhatsAppMessageMediaOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPostWhatsAppMessageMediaOutput_mediaId}}
-var mPublishWhatsAppFlowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishWhatsAppFlowInput_id, &sPublishWhatsAppFlowInput_flowId}}
-var mPutWhatsAppBusinessAccountEventDestinationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutWhatsAppBusinessAccountEventDestinationsInput_id, &sPutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations}}
-var mPutWhatsAppBusinessPublicKeyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId, &sPutWhatsAppBusinessPublicKeyInput_businessPublicKey, &sPutWhatsAppBusinessPublicKeyInput_kmsKeyArn}}
-var mSendWhatsAppCallEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendWhatsAppCallEventInput_originationPhoneNumberId, &sSendWhatsAppCallEventInput_metaApiVersion, &sSendWhatsAppCallEventInput_callEvent}}
-var mSendWhatsAppCallEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendWhatsAppCallEventOutput_callId}}
-var mSendWhatsAppConversionEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendWhatsAppConversionEventInput_id, &sSendWhatsAppConversionEventInput_datasetId, &sSendWhatsAppConversionEventInput_eventData}}
-var mSendWhatsAppConversionEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendWhatsAppConversionEventOutput_requestId}}
-var mSendWhatsAppMessageInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendWhatsAppMessageInput_originationPhoneNumberId, &sSendWhatsAppMessageInput_message, &sSendWhatsAppMessageInput_metaApiVersion}}
-var mSendWhatsAppMessageOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSendWhatsAppMessageOutput_messageId}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mTagResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceOutput_statusCode}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUntagResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceOutput_statusCode}}
-var mUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id, &sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings}}
-var mUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId}}
-var mUpdateWhatsAppFlowAssetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWhatsAppFlowAssetsInput_id, &sUpdateWhatsAppFlowAssetsInput_flowId, &sUpdateWhatsAppFlowAssetsInput_flowJson}}
-var mUpdateWhatsAppFlowAssetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWhatsAppFlowAssetsOutput_validationErrors}}
-var mUpdateWhatsAppFlowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWhatsAppFlowInput_id, &sUpdateWhatsAppFlowInput_flowId, &sUpdateWhatsAppFlowInput_flowName, &sUpdateWhatsAppFlowInput_categories, &sUpdateWhatsAppFlowInput_endpointUri, &sUpdateWhatsAppFlowInput_metaAppId}}
-var mUpdateWhatsAppMessageTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWhatsAppMessageTemplateInput_id, &sUpdateWhatsAppMessageTemplateInput_metaTemplateId, &sUpdateWhatsAppMessageTemplateInput_templateName, &sUpdateWhatsAppMessageTemplateInput_templateLanguageCode, &sUpdateWhatsAppMessageTemplateInput_parameterFormat, &sUpdateWhatsAppMessageTemplateInput_templateCategory, &sUpdateWhatsAppMessageTemplateInput_templateComponents, &sUpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut}}
+var m1C0M = l(&sulJs)
+var mrhKV = l(&seVOu)
+var mrXRE = l(&sXdI4)
+var mM3K2 = l(&sm9zd)
+var mkJJW = l(&srKBm, &sI3ef)
+var m84Xt = l(&szdw3, &sDBKA)
+var myoPS = l(&sBxeM)
+var mjq93 = l(&sSDrr)
+var mspbA = l(&sZtNt, &s2QrY, &shAf5, &sY1dV, &sa27T)
+var mqvGX = l(&sVjD1, &sPYNB, &sJRbL, &shbOF, &sXdJb, &sKzOW)
+var mWGRb = l(&sJVc1, &sKeSW, &soFOG, &syWWj, &sNqSl, &sGas5, &sTg6D)
+var meC8n = l(&sjZ9s)
+var m6C6r = l(&sfpjA, &sdBI1)
+var mCwkF = lh(&hCwkF, &s7GH7, &sIHAY, &s3HMI, &sAWhq, &sMRYy, &slGT0, &sLyrB, &sP5PD, &siWcR, &sSZVs, &sG3AN, &sJw5z)
+var mYp8T = l(&sjD0j, &sYt8W, &sBv4E, &s4WwC)
+var mx3OA = lh(&hx3OA, &suswt, &sjuGa, &sAGND, &sIrAM, &shsoT, &sd2Fa, &sv6IV, &sQDnJ, &snz4C, &s0D28, &s5Qje)
+var mhO43 = l(&sBFJs)
+var mpFZJ = l(&sdMnz, &sxZ2U, &sS8pX)
+var mLXMN = l(&sZfRx, &sbavT, &sqr1L)
+var mgXt0 = l(&sPPRd)
+var mPB2Q = lh(&hPB2Q, &sMaRn, &sWK2I, &sOfyI, &sZBk3, &sYX6q, &sa2Os, &sdi7h, &s4VtY, &sKwmq)
+var m8N6N = l(&sDFpU)
+var mAQwC = l(&s95KT, &s3g7c, &sovnP)
+var mIQr1 = l(&sNXaS)
+var mxTKV = l(&sRZrc, &sqaSX)
+var mAQ2p = l(&sBZrQ, &sIz0j)
+var m4KzL = l(&s3vQV, &sJ2h7, &sQU4y, &sotka, &sSnz2)
+var mxTdh = l(&srKVs)
+var mLKI8 = l(&sT0VP, &sao2P, &s9LjK, &snpfd, &sKfd5)
+var meUGm = l(&sMcB8)
+var mmJW2 = l(&sZp8C, &sfxAQ, &svn0F, &s7WM0, &sKz7X, &sgbsL)
+var mcSJW = l(&sfOpU)
+var mLQc6 = l(&sCVvr)
+var mp4Hd = lh(&hp4Hd, &sso2N, &sk572, &sRxY0, &sd6QY, &s3ZUz, &sKlTe, &szPk7, &sTT3D, &sLt9f, &szo53, &sl35T)
+var movvk = l(&sLjkq)
+var mQ7zm = l(&s2LZz)
+var mtXWy = l(&sfnub, &sHKen)
+var mbhVw = l(&sXXsT, &s6RAU)
+var mvunP = l(&szfzD)
+var mt9dF = l(&sAMLR, &spnkA)
+var mn0Dk = l(&sVHeg, &sbox1)
+var m8AwC = l(&sC1Gl)
+var mqgob = l(&s9E5Y, &sGaQY)
+var mU74R = l(&sxiZs)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mvT8A = l(&suvtv)
+var m9t5S = l(&sW6n1, &s0gvx, &stZdx, &sXNzO, &sUfMJ, &sj8N5, &svRWg, &suqSb)
+var mfOWT = l(&sdrgl)
+var m3e7q = l(&sbm8A)
+var m9OkL = l(&sDtqy)
+var mOfYK = l(&sCVAt)
+var m9mGt = l(&s9NNH, &s7uwl, &slt0W, &ssJw4)
+var mxw1c = l(&ssM0m)
+var miX4G = l(&spKkW, &s1vV5, &sBNVp)
+var mrBMx = l(&svUsn, &s341w)
+var mUDEk = l(&szLJy)
+var mOxHL = l(&sAn8T, &sKZAK, &sy4vr, &sGMa2)
+var mp5nx = l(&s8frA, &sDwdz)
+var mVSCM = l(&sE8nl, &sFZEm, &sLK0H)
+var mnhaS = l(&sbhng)
+var mLV9l = l(&scMfc, &sfrhp, &srcLM, &sGJWb)
+var m11Qs = l(&sd74W)
+var mKvvp = l(&sWIrT, &s6mJA, &sHlef, &sVxMj)
+var mSr8F = l(&sTcaf, &sCfGn, &sGBeF, &saYBn, &sHZox, &szrWM, &saBx6)
+var mEzXN = l(&s7WR5, &s4u74, &sKH40)
+var mEOL1 = l(&s0ohu)
+var mVswH = l(&svTKN, &snl8A, &sKgV4, &ssgpm, &suNxg, &sesah, &swaei, &sdtRy)
+var mLPbF = l(&sjoEV)
+var mXNzy = l(&sNfKM, &st0JD, &sPJV2, &sOQ1q, &spr7q, &sowAp, &s9E9p, &sxgXn)
+var mwRyI = l(&sb2QJ)
+var mekP4 = l(&sfdre, &sYrFi, &sNmHO, &s03xU)
+var mTxP6 = l(&sK6N1, &sPifq)
+var mHuIA = l(&swwTZ, &syzYv)
+var mAp1W = l(&sSZAe, &siA35)
+var m1kcG = l(&sIX2J, &s3FKu, &safL6)
+var mdjjH = l(&sbGYW)
+var m0NVh = l(&s0KH2, &svBF3)
+var mMO9J = l(&sqXjN, &s6AhP, &sr8S0)
+var msUNJ = l(&s78Mp)
+var mN0OP = l(&soIDt)
+var mhD7u = l(&spJIH, &syZZR, &s4UJ6, &sQlqi, &slhuh, &sPO2u, &sdJ4S)
+var mfGY9 = l(&sYYxY, &szPLk)
+var mbLCw = l(&sR4mr, &sdRZ2)
+var mx19Z = l(&sgGmD, &sLgbU, &syFSe)
+var mTiu4 = l(&sguxo, &sS7IX)
+var mrQRA = l(&sAIfC, &sX5W9)
+var m0Sc0 = l(&sUobi)
+var mI6cB = l(&s4dst, &sCZ3o, &sFH8L)
+var mAQM9 = l(&scxiY, &sFW9W)
+var mc4th = l(&sluFW, &sIm8D)
+var mr66Y = l(&sSIgW)
+var mNd2r = l(&s1L5B, &s0hrj, &sVNSN, &sdpyj)
+var mk8hQ = l(&spYvV, &sie0P)
+var mYZvV = l(&siUUE)
+var mhSh4 = l(&suOnS)
+var mwRoB = l(&slVEy)
+var mV3Zm = l(&suk0U)
+var mJ0gS = l(&sF3C0, &scXtP, &shP2U)
+var m5L4m = l(&sVNuP)
+var mOuAC = l(&sswww, &sHYMF)
+var mg13e = l(&sH9fE, &sPPBf, &s6s0C)
+var mZjNx = l(&sCrhG, &svQvy)
+var m9iwC = l(&sio9X, &sRTjg)
+var mFzIS = lh(&hFzIS, &s7uFz, &sxWeJ, &sfVrg, &ss66m, &s56PI, &swQQ3, &sxBkJ, &s6rYk, &sBFP6, &s1tii, &sSO7C, &s7qvP)
+var mGKjr = l(&szb3Y, &sbJr7, &sBXJ0)
+var mjwF1 = l(&sCIJW, &s8tI5)
+var mPWak = l(&sH5tu, &sKtvV, &suDCa, &s1YMA, &sBfpd)
+var m1Dnk = l(&s52Q9, &sRkbj)
+var m3S9O = l(&sbx7i, &sBKr2, &sH4c2, &stz6Z)
+var m1mKv = l(&sJR9n)
+var maz9S = l(&szJOx, &sOTjB)
+var mVFwF = l(&sOBFD, &sY3ZI)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&sDnCz, &s1hHY)
+var mBOXF = l(&sJ1Zd, &slc48, &scyNC, &skq7c)
+var mKgjn = l(&sfYem, &s9b7B)
+var mS3Iz = l(&sp2Wu, &sYWhX, &shxiq)
+var mbqne = l(&sp8J2, &sNj7l)
+var mpcBq = l(&seBks, &sbqt2, &stufQ)
+var mYkrd = l(&sJsh0, &s7Q0b)
+var m1CXm = l(&s3rlq, &s0Rsp, &stSjy, &svmbg)
+var mn3JI = l(&sajtt, &snbL3)
+var mar4Y = l(&sdFBu, &sH4FQ, &sAE6G)
+var modqF = l(&sf3lO)
+var mSYt1 = l(&s2Lsn, &snnmL)
+var mhIoo = l(&smVpN, &sqkXf)
+var m3eD3 = l(&sbZY1, &sACEd, &s7Nzs)
+var muvC0 = l(&sQaXi, &sPLoD, &sM30Y)
+var mnB2C = l(&sW8hw)
+var m54hu = l(&sPjzz, &spiJo, &sRSii)
+var mAq8d = l(&sB3wJ)
+var mtKiZ = l(&sLAHE, &sPggK, &sioFU)
+var mkeTI = l(&sa7bM)
+var mC116 = l(&ssAPj, &sYvO8)
+var mSplO = l(&ss5lm)
+var msgWv = l(&sra5Z, &stH3x)
+var mXYR6 = l(&sPQXQ)
+var mugME = l(&sfp80, &s1sJd)
+var meaP8 = l(&selKC)
+var m4dWz = l(&sJBGD, &sqas3, &sWIBD)
+var mOV9W = l(&sOAto)
+var mtZfm = l(&smnWa, &s1euW, &sAfa1, &sUZT5, &soVeN, &sWA4P)
+var mFlBD = l(&sdNyl, &sqzSW, &sFnyv, &sXwKZ, &sld8g, &sbQta, &sTykf, &sB6GA)
 
-var hLinkedWhatsAppBusinessAccount = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hCwkF = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	9, 1, 0, 0, 0, 0, 0, 10, 11, 5, 0, 0, 0, 0, 0, 8, 0, 0, 4, 6, 2, 7, 0, 0,
 	0, 0, 0, 0, 12, 0, 0, 3,
 }}
-var hLinkedWhatsAppBusinessAccountSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hx3OA = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	9, 1, 0, 0, 0, 0, 0, 10, 11, 5, 0, 0, 0, 0, 0, 8, 0, 0, 4, 6, 2, 7, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 3,
 }}
-var hMetaFlowCategory = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hPB2Q = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 7, 2, 0, 0, 0, 0, 5, 0, 0, 0, 3, 0, 9, 0, 1, 0, 0, 4, 0, 0, 0, 6, 0,
 	0, 8, 0, 0, 0, 0, 0, 0,
 }}
-var hMetaLibraryTemplateDefinition = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hp4Hd = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 4, 2, 0, 8, 0, 0, 0, 0, 0, 0, 5, 3, 6, 1, 0, 0, 0, 0, 0, 0, 7, 0,
 	0, 0, 0, 10, 0, 0, 11, 9,
 }}
-var hGetWhatsAppFlowOutput = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hFzIS = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	8, 0, 5, 9, 0, 3, 11, 0, 0, 0, 0, 0, 1, 0, 0, 4, 7, 0, 6, 0, 0, 12, 0, 0,
 	0, 0, 0, 0, 0, 2, 0, 10,
 }}
 
-var sAssociateWhatsAppBusinessAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateWhatsAppBusinessAccount, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateWhatsAppBusinessAccount})
-var sCreateWhatsAppDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppDataset, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateWhatsAppDataset})
-var sCreateWhatsAppFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppFlow, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateWhatsAppFlow})
-var sCreateWhatsAppMessageTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplate, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateWhatsAppMessageTemplate})
-var sCreateWhatsAppMessageTemplateFromLibrary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateFromLibrary, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateWhatsAppMessageTemplateFromLibrary})
-var sCreateWhatsAppMessageTemplateMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateMedia, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateWhatsAppMessageTemplateMedia})
-var sDeleteWhatsAppFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppFlow, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWhatsAppFlow})
-var sDeleteWhatsAppMessageMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppMessageMedia, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWhatsAppMessageMedia})
-var sDeleteWhatsAppMessageTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppMessageTemplate, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWhatsAppMessageTemplate})
-var sDeprecateWhatsAppFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateWhatsAppFlow, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeprecateWhatsAppFlow})
-var sDisassociateWhatsAppBusinessAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateWhatsAppBusinessAccount, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateWhatsAppBusinessAccount})
-var sGetLinkedWhatsAppBusinessAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkedWhatsAppBusinessAccount, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetLinkedWhatsAppBusinessAccount})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkedWhatsAppBusinessAccountPhoneNumber, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumber})
-var sGetWhatsAppBusinessPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppBusinessPublicKey, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetWhatsAppBusinessPublicKey})
-var sGetWhatsAppCallPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppCallPermission, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetWhatsAppCallPermission})
-var sGetWhatsAppFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppFlow, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetWhatsAppFlow})
-var sGetWhatsAppFlowPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppFlowPreview, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetWhatsAppFlowPreview})
-var sGetWhatsAppMessageMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppMessageMedia, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetWhatsAppMessageMedia})
-var sGetWhatsAppMessageTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppMessageTemplate, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetWhatsAppMessageTemplate})
-var sListLinkedWhatsAppBusinessAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinkedWhatsAppBusinessAccounts, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListLinkedWhatsAppBusinessAccounts})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWhatsAppFlowAssets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppFlowAssets, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListWhatsAppFlowAssets})
-var sListWhatsAppFlows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppFlows, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListWhatsAppFlows})
-var sListWhatsAppMessageTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppMessageTemplates, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListWhatsAppMessageTemplates})
-var sListWhatsAppTemplateLibrary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppTemplateLibrary, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListWhatsAppTemplateLibrary})
-var sPostWhatsAppMessageMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostWhatsAppMessageMedia, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &ePostWhatsAppMessageMedia})
-var sPublishWhatsAppFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishWhatsAppFlow, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &ePublishWhatsAppFlow})
-var sPutWhatsAppBusinessAccountEventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWhatsAppBusinessAccountEventDestinations, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &ePutWhatsAppBusinessAccountEventDestinations})
-var sPutWhatsAppBusinessPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWhatsAppBusinessPublicKey, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &ePutWhatsAppBusinessPublicKey})
-var sSendWhatsAppCallEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppCallEvent, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eSendWhatsAppCallEvent})
-var sSendWhatsAppConversionEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppConversionEvent, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eSendWhatsAppConversionEvent})
-var sSendWhatsAppMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppMessage, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eSendWhatsAppMessage})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLinkedWhatsAppBusinessAccountPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkedWhatsAppBusinessAccountPhoneNumber, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLinkedWhatsAppBusinessAccountPhoneNumber})
-var sUpdateWhatsAppFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppFlow, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWhatsAppFlow})
-var sUpdateWhatsAppFlowAssets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppFlowAssets, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWhatsAppFlowAssets})
-var sUpdateWhatsAppMessageTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppMessageTemplate, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWhatsAppMessageTemplate})
-var s_SocialMessaging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SocialMessaging, Type: smithy.ShapeTypeService, Ext: &e_SocialMessaging})
-var sAccessDeniedByMetaException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedByMetaException, Members: &mAccessDeniedByMetaException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedByMetaException})
-var sAccessDeniedByMetaException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedByMetaException_message})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AddContactNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddContactNumber, Type: smithy.ShapeTypeBoolean, Ext: &e_AddContactNumber})
-var s_AddLearnMoreLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddLearnMoreLink, Type: smithy.ShapeTypeBoolean, Ext: &e_AddLearnMoreLink})
-var s_AddSecurityRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddSecurityRecommendation, Type: smithy.ShapeTypeBoolean, Ext: &e_AddSecurityRecommendation})
-var s_AddTrackPackageLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddTrackPackageLink, Type: smithy.ShapeTypeBoolean, Ext: &e_AddTrackPackageLink})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AssociateInProgressToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociateInProgressToken, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &e_AssociateInProgressToken})
-var s_BusinessPublicKeyPem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessPublicKeyPem, Type: smithy.ShapeTypeString, Ext: &e_BusinessPublicKeyPem})
-var s_BusinessPublicKeySignatureStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessPublicKeySignatureStatus, Type: smithy.ShapeTypeString, Ext: &e_BusinessPublicKeySignatureStatus})
-var s_ButtonType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ButtonType, Type: smithy.ShapeTypeString, Ext: &e_ButtonType})
-var s_CodeExpirationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeExpirationMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_CodeExpirationMinutes})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_DeleteAllLanguages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteAllLanguages, Type: smithy.ShapeTypeBoolean, Ext: &e_DeleteAllLanguages})
-var sDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependencyException, Members: &mDependencyException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eDependencyException})
-var sDependencyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDependencyException_message})
-var s_DirectSendEnforcementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectSendEnforcementStatus, Type: smithy.ShapeTypeString, Ext: &e_DirectSendEnforcementStatus})
-var s_DirectSendEnforcementStatusExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectSendEnforcementStatusExpiresAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_DirectSendEnforcementStatusExpiresAt})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_EventDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDestinationArn, Type: smithy.ShapeTypeString, Ext: &e_EventDestinationArn})
-var s_Filter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filter, Members: &m_Filter, Type: smithy.ShapeTypeMap, Ext: &e_Filter})
-var s_Filter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Filter_key})
-var s_Filter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Filter_value})
-var s_Headers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Headers, Members: &m_Headers, Type: smithy.ShapeTypeMap, Ext: &e_Headers})
-var s_Headers_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Headers_key})
-var s_Headers_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Headers_value})
-var s_IanaTimezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IanaTimezone, Type: smithy.ShapeTypeString, Ext: &e_IanaTimezone})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_message})
-var sInvalidParametersException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParametersException, Members: &mInvalidParametersException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParametersException})
-var sInvalidParametersException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParametersException_message})
-var s_Iso8601Duration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso8601Duration, Type: smithy.ShapeTypeString, Ext: &e_Iso8601Duration})
-var s_IsoCountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsoCountryCode, Type: smithy.ShapeTypeString, Ext: &e_IsoCountryCode})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sLibraryTemplateBodyInputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLibraryTemplateBodyInputs, Members: &mLibraryTemplateBodyInputs, Type: smithy.ShapeTypeStructure, Ext: &eLibraryTemplateBodyInputs})
-var sLibraryTemplateBodyInputs_addContactNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addContactNumber", ID: &i_AddContactNumber, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryTemplateBodyInputs_addContactNumber})
-var sLibraryTemplateBodyInputs_addLearnMoreLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addLearnMoreLink", ID: &i_AddLearnMoreLink, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryTemplateBodyInputs_addLearnMoreLink})
-var sLibraryTemplateBodyInputs_addSecurityRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addSecurityRecommendation", ID: &i_AddSecurityRecommendation, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryTemplateBodyInputs_addSecurityRecommendation})
-var sLibraryTemplateBodyInputs_addTrackPackageLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addTrackPackageLink", ID: &i_AddTrackPackageLink, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryTemplateBodyInputs_addTrackPackageLink})
-var sLibraryTemplateBodyInputs_codeExpirationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeExpirationMinutes", ID: &i_CodeExpirationMinutes, Type: smithy.ShapeTypeInteger, Ext: &eLibraryTemplateBodyInputs_codeExpirationMinutes})
-var sLibraryTemplateButtonInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLibraryTemplateButtonInput, Members: &mLibraryTemplateButtonInput, Type: smithy.ShapeTypeStructure, Ext: &eLibraryTemplateButtonInput})
-var sLibraryTemplateButtonInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ButtonType, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonInput_type})
-var sLibraryTemplateButtonInput_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonInput_phoneNumber})
-var sLibraryTemplateButtonInput_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_MetaUrlWithSuffixExample, Members: &m_MetaUrlWithSuffixExample, Type: smithy.ShapeTypeMap, Ext: &eLibraryTemplateButtonInput_url})
-var sLibraryTemplateButtonInput_otpType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "otpType", ID: &i_OtpType, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonInput_otpType})
-var sLibraryTemplateButtonInput_zeroTapTermsAccepted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroTapTermsAccepted", ID: &i_ZeroTapTermsAccepted, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryTemplateButtonInput_zeroTapTermsAccepted})
-var sLibraryTemplateButtonInput_supportedApps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedApps", ID: &i_SupportedApps, Members: &m_SupportedApps, Type: smithy.ShapeTypeList, Ext: &eLibraryTemplateButtonInput_supportedApps})
-var sLibraryTemplateButtonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLibraryTemplateButtonList, Members: &mLibraryTemplateButtonList, Type: smithy.ShapeTypeStructure, Ext: &eLibraryTemplateButtonList})
-var sLibraryTemplateButtonList_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ButtonType, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonList_type})
-var sLibraryTemplateButtonList_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_MetaText, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonList_text})
-var sLibraryTemplateButtonList_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonList_phoneNumber})
-var sLibraryTemplateButtonList_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_MetaUrl, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonList_url})
-var sLibraryTemplateButtonList_otpType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "otpType", ID: &i_OtpType, Type: smithy.ShapeTypeString, Ext: &eLibraryTemplateButtonList_otpType})
-var sLibraryTemplateButtonList_zeroTapTermsAccepted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroTapTermsAccepted", ID: &i_ZeroTapTermsAccepted, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryTemplateButtonList_zeroTapTermsAccepted})
-var sLibraryTemplateButtonList_supportedApps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedApps", ID: &i_SupportedApps, Members: &m_SupportedApps, Type: smithy.ShapeTypeList, Ext: &eLibraryTemplateButtonList_supportedApps})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_LinkedAccountWithIncompleteSetup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkedAccountWithIncompleteSetup, Members: &m_LinkedAccountWithIncompleteSetup, Type: smithy.ShapeTypeMap, Ext: &e_LinkedAccountWithIncompleteSetup})
-var s_LinkedAccountWithIncompleteSetup_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_WhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &e_LinkedAccountWithIncompleteSetup_key})
-var s_LinkedAccountWithIncompleteSetup_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iLinkedWhatsAppBusinessAccountIdMetaData, Members: &mLinkedWhatsAppBusinessAccountIdMetaData, Type: smithy.ShapeTypeStructure, Ext: &e_LinkedAccountWithIncompleteSetup_value})
-var sLinkedWhatsAppBusinessAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkedWhatsAppBusinessAccount, Members: &mLinkedWhatsAppBusinessAccount, Type: smithy.ShapeTypeStructure, Ext: &eLinkedWhatsAppBusinessAccount})
-var sLinkedWhatsAppBusinessAccount_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LinkedWhatsAppBusinessAccountArn, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_arn})
-var sLinkedWhatsAppBusinessAccount_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_id})
-var sLinkedWhatsAppBusinessAccount_wabaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wabaId", ID: &i_WhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_wabaId})
-var sLinkedWhatsAppBusinessAccount_registrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLinkedWhatsAppBusinessAccount_registrationStatus})
-var sLinkedWhatsAppBusinessAccount_linkDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkDate", ID: &i_WhatsAppBusinessAccountLinkDate, Type: smithy.ShapeTypeTimestamp, Ext: &eLinkedWhatsAppBusinessAccount_linkDate})
-var sLinkedWhatsAppBusinessAccount_wabaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wabaName", ID: &i_WhatsAppBusinessAccountName, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_wabaName})
-var sLinkedWhatsAppBusinessAccount_eventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDestinations", ID: &i_WhatsAppBusinessAccountEventDestinations, Members: &m_WhatsAppBusinessAccountEventDestinations, Type: smithy.ShapeTypeList, Ext: &eLinkedWhatsAppBusinessAccount_eventDestinations})
-var sLinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marketingMessagesOnboardingStatus", ID: &i_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus})
-var sLinkedWhatsAppBusinessAccount_directSendEnforcementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directSendEnforcementStatus", ID: &i_DirectSendEnforcementStatus, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_directSendEnforcementStatus})
-var sLinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directSendEnforcementStatusExpiresAt", ID: &i_DirectSendEnforcementStatusExpiresAt, Type: smithy.ShapeTypeTimestamp, Ext: &eLinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt})
-var sLinkedWhatsAppBusinessAccount_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_WhatsAppDatasetId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccount_datasetId})
-var sLinkedWhatsAppBusinessAccount_phoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumbers", ID: &i_WhatsAppPhoneNumberSummaryList, Members: &m_WhatsAppPhoneNumberSummaryList, Type: smithy.ShapeTypeList, Ext: &eLinkedWhatsAppBusinessAccount_phoneNumbers})
-var s_LinkedWhatsAppBusinessAccountArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkedWhatsAppBusinessAccountArn, Type: smithy.ShapeTypeString, Ext: &e_LinkedWhatsAppBusinessAccountArn})
-var s_LinkedWhatsAppBusinessAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &e_LinkedWhatsAppBusinessAccountId})
-var sLinkedWhatsAppBusinessAccountIdMetaData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkedWhatsAppBusinessAccountIdMetaData, Members: &mLinkedWhatsAppBusinessAccountIdMetaData, Type: smithy.ShapeTypeStructure, Ext: &eLinkedWhatsAppBusinessAccountIdMetaData})
-var sLinkedWhatsAppBusinessAccountIdMetaData_accountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountName", ID: &i_WhatsAppBusinessAccountName, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountIdMetaData_accountName})
-var sLinkedWhatsAppBusinessAccountIdMetaData_registrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLinkedWhatsAppBusinessAccountIdMetaData_registrationStatus})
-var sLinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unregisteredWhatsAppPhoneNumbers", ID: &i_WhatsAppPhoneNumberDetailList, Members: &m_WhatsAppPhoneNumberDetailList, Type: smithy.ShapeTypeList, Ext: &eLinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers})
-var sLinkedWhatsAppBusinessAccountIdMetaData_wabaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wabaId", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountIdMetaData_wabaId})
-var sLinkedWhatsAppBusinessAccountSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkedWhatsAppBusinessAccountSummary, Members: &mLinkedWhatsAppBusinessAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &eLinkedWhatsAppBusinessAccountSummary})
-var sLinkedWhatsAppBusinessAccountSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LinkedWhatsAppBusinessAccountArn, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_arn})
-var sLinkedWhatsAppBusinessAccountSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_id})
-var sLinkedWhatsAppBusinessAccountSummary_wabaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wabaId", ID: &i_WhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_wabaId})
-var sLinkedWhatsAppBusinessAccountSummary_registrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLinkedWhatsAppBusinessAccountSummary_registrationStatus})
-var sLinkedWhatsAppBusinessAccountSummary_linkDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkDate", ID: &i_WhatsAppBusinessAccountLinkDate, Type: smithy.ShapeTypeTimestamp, Ext: &eLinkedWhatsAppBusinessAccountSummary_linkDate})
-var sLinkedWhatsAppBusinessAccountSummary_wabaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wabaName", ID: &i_WhatsAppBusinessAccountName, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_wabaName})
-var sLinkedWhatsAppBusinessAccountSummary_eventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDestinations", ID: &i_WhatsAppBusinessAccountEventDestinations, Members: &m_WhatsAppBusinessAccountEventDestinations, Type: smithy.ShapeTypeList, Ext: &eLinkedWhatsAppBusinessAccountSummary_eventDestinations})
-var sLinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marketingMessagesOnboardingStatus", ID: &i_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus})
-var sLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directSendEnforcementStatus", ID: &i_DirectSendEnforcementStatus, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus})
-var sLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directSendEnforcementStatusExpiresAt", ID: &i_DirectSendEnforcementStatusExpiresAt, Type: smithy.ShapeTypeTimestamp, Ext: &eLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt})
-var sLinkedWhatsAppBusinessAccountSummary_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_WhatsAppDatasetId, Type: smithy.ShapeTypeString, Ext: &eLinkedWhatsAppBusinessAccountSummary_datasetId})
-var s_LinkedWhatsAppBusinessAccountSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkedWhatsAppBusinessAccountSummaryList, Members: &m_LinkedWhatsAppBusinessAccountSummaryList, Type: smithy.ShapeTypeList, Ext: &e_LinkedWhatsAppBusinessAccountSummaryList})
-var s_LinkedWhatsAppBusinessAccountSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLinkedWhatsAppBusinessAccountSummary, Members: &mLinkedWhatsAppBusinessAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LinkedWhatsAppBusinessAccountSummaryList_member})
-var s_LinkedWhatsAppPhoneNumberArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkedWhatsAppPhoneNumberArn, Type: smithy.ShapeTypeString, Ext: &e_LinkedWhatsAppPhoneNumberArn})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MetaFlowApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowApplicationId, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowApplicationId})
-var sMetaFlowApplicationInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowApplicationInfo, Members: &mMetaFlowApplicationInfo, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowApplicationInfo})
-var sMetaFlowApplicationInfo_link = smithy.NewStaticSchema(smithy.StaticSchema{Member: "link", ID: &i_MetaFlowApplicationLink, Type: smithy.ShapeTypeString, Ext: &eMetaFlowApplicationInfo_link})
-var sMetaFlowApplicationInfo_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_MetaFlowApplicationName, Type: smithy.ShapeTypeString, Ext: &eMetaFlowApplicationInfo_name})
-var sMetaFlowApplicationInfo_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_MetaFlowApplicationId, Type: smithy.ShapeTypeString, Ext: &eMetaFlowApplicationInfo_id})
-var s_MetaFlowApplicationLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowApplicationLink, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowApplicationLink})
-var s_MetaFlowApplicationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowApplicationName, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowApplicationName})
-var sMetaFlowAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowAsset, Members: &mMetaFlowAsset, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowAsset})
-var sMetaFlowAsset_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_MetaFlowAssetName, Type: smithy.ShapeTypeString, Ext: &eMetaFlowAsset_name})
-var sMetaFlowAsset_assetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetType", ID: &i_MetaFlowAssetType, Type: smithy.ShapeTypeString, Ext: &eMetaFlowAsset_assetType})
-var sMetaFlowAsset_downloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downloadUrl", ID: &i_MetaFlowAssetDownloadUrl, Type: smithy.ShapeTypeString, Ext: &eMetaFlowAsset_downloadUrl})
-var s_MetaFlowAssetDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowAssetDownloadUrl, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowAssetDownloadUrl})
-var s_MetaFlowAssetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowAssetList, Members: &m_MetaFlowAssetList, Type: smithy.ShapeTypeList, Ext: &e_MetaFlowAssetList})
-var s_MetaFlowAssetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetaFlowAsset, Members: &mMetaFlowAsset, Type: smithy.ShapeTypeStructure, Ext: &e_MetaFlowAssetList_member})
-var s_MetaFlowAssetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowAssetName, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowAssetName})
-var s_MetaFlowAssetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowAssetType, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowAssetType})
-var sMetaFlowCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowCategory, Members: &mMetaFlowCategory, Type: smithy.ShapeTypeEnum, Ext: &eMetaFlowCategory})
-var sMetaFlowCategory_SIGN_UP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGN_UP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_SIGN_UP})
-var sMetaFlowCategory_SIGN_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGN_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_SIGN_IN})
-var sMetaFlowCategory_APPOINTMENT_BOOKING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPOINTMENT_BOOKING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_APPOINTMENT_BOOKING})
-var sMetaFlowCategory_LEAD_GENERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEAD_GENERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_LEAD_GENERATION})
-var sMetaFlowCategory_SHOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_SHOPPING})
-var sMetaFlowCategory_CONTACT_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTACT_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_CONTACT_US})
-var sMetaFlowCategory_CUSTOMER_SUPPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_SUPPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_CUSTOMER_SUPPORT})
-var sMetaFlowCategory_SURVEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SURVEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_SURVEY})
-var sMetaFlowCategory_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowCategory_OTHER})
-var s_MetaFlowCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowCategoryList, Members: &m_MetaFlowCategoryList, Type: smithy.ShapeTypeList, Ext: &e_MetaFlowCategoryList})
-var s_MetaFlowCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetaFlowCategory, Members: &mMetaFlowCategory, Type: smithy.ShapeTypeEnum, Ext: &e_MetaFlowCategoryList_member})
-var s_MetaFlowDataApiVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowDataApiVersion, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowDataApiVersion})
-var s_MetaFlowEndpointUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowEndpointUri, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowEndpointUri})
-var sMetaFlowHealthEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowHealthEntity, Members: &mMetaFlowHealthEntity, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowHealthEntity})
-var sMetaFlowHealthEntity_entityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityType", ID: &i_MetaFlowHealthEntityType, Type: smithy.ShapeTypeString, Ext: &eMetaFlowHealthEntity_entityType})
-var sMetaFlowHealthEntity_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetaFlowHealthEntity_id})
-var sMetaFlowHealthEntity_canSendMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canSendMessage", ID: &i_MetaFlowHealthStatusAvailability, Type: smithy.ShapeTypeString, Ext: &eMetaFlowHealthEntity_canSendMessage})
-var s_MetaFlowHealthEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowHealthEntityList, Members: &m_MetaFlowHealthEntityList, Type: smithy.ShapeTypeList, Ext: &e_MetaFlowHealthEntityList})
-var s_MetaFlowHealthEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetaFlowHealthEntity, Members: &mMetaFlowHealthEntity, Type: smithy.ShapeTypeStructure, Ext: &e_MetaFlowHealthEntityList_member})
-var s_MetaFlowHealthEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowHealthEntityType, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowHealthEntityType})
-var sMetaFlowHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowHealthStatus, Members: &mMetaFlowHealthStatus, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowHealthStatus})
-var sMetaFlowHealthStatus_canSendMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canSendMessage", ID: &i_MetaFlowHealthStatusAvailability, Type: smithy.ShapeTypeString, Ext: &eMetaFlowHealthStatus_canSendMessage})
-var sMetaFlowHealthStatus_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_MetaFlowHealthEntityList, Members: &m_MetaFlowHealthEntityList, Type: smithy.ShapeTypeList, Ext: &eMetaFlowHealthStatus_entities})
-var s_MetaFlowHealthStatusAvailability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowHealthStatusAvailability, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowHealthStatusAvailability})
-var s_MetaFlowId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowId})
-var s_MetaFlowJsonBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowJsonBlob, Type: smithy.ShapeTypeBlob, Ext: &e_MetaFlowJsonBlob})
-var s_MetaFlowJsonVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowJsonVersion, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowJsonVersion})
-var s_MetaFlowName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowName, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowName})
-var sMetaFlowPreviewInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowPreviewInfo, Members: &mMetaFlowPreviewInfo, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowPreviewInfo})
-var sMetaFlowPreviewInfo_previewUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previewUrl", ID: &i_MetaFlowPreviewUrl, Type: smithy.ShapeTypeString, Ext: &eMetaFlowPreviewInfo_previewUrl})
-var sMetaFlowPreviewInfo_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_MetaFlowTimestamp, Type: smithy.ShapeTypeString, Ext: &eMetaFlowPreviewInfo_expiresAt})
-var s_MetaFlowPreviewUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowPreviewUrl, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowPreviewUrl})
-var s_MetaFlowStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowStatus, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowStatus})
-var sMetaFlowSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowSummary, Members: &mMetaFlowSummary, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowSummary})
-var sMetaFlowSummary_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eMetaFlowSummary_flowId})
-var sMetaFlowSummary_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_MetaFlowName, Type: smithy.ShapeTypeString, Ext: &eMetaFlowSummary_flowName})
-var sMetaFlowSummary_flowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowStatus", ID: &i_MetaFlowStatus, Type: smithy.ShapeTypeString, Ext: &eMetaFlowSummary_flowStatus})
-var sMetaFlowSummary_flowCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowCategories", ID: &i_MetaFlowCategoryList, Members: &m_MetaFlowCategoryList, Type: smithy.ShapeTypeList, Ext: &eMetaFlowSummary_flowCategories})
-var sMetaFlowSummary_validationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationErrors", ID: &i_ValidationErrorList, Members: &m_ValidationErrorList, Type: smithy.ShapeTypeList, Ext: &eMetaFlowSummary_validationErrors})
-var s_MetaFlowSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowSummaryList, Members: &m_MetaFlowSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MetaFlowSummaryList})
-var s_MetaFlowSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetaFlowSummary, Members: &mMetaFlowSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MetaFlowSummaryList_member})
-var s_MetaFlowTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowTimestamp, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowTimestamp})
-var s_MetaFlowValidationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowValidationError, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowValidationError})
-var s_MetaFlowWabaCurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowWabaCurrency, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowWabaCurrency})
-var s_MetaFlowWabaTemplateNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowWabaTemplateNamespace, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowWabaTemplateNamespace})
-var s_MetaFlowWabaTimezoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaFlowWabaTimezoneId, Type: smithy.ShapeTypeString, Ext: &e_MetaFlowWabaTimezoneId})
-var sMetaFlowWhatsAppBusinessAccountInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaFlowWhatsAppBusinessAccountInfo, Members: &mMetaFlowWhatsAppBusinessAccountInfo, Type: smithy.ShapeTypeStructure, Ext: &eMetaFlowWhatsAppBusinessAccountInfo})
-var sMetaFlowWhatsAppBusinessAccountInfo_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eMetaFlowWhatsAppBusinessAccountInfo_id})
-var sMetaFlowWhatsAppBusinessAccountInfo_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_WhatsAppBusinessAccountName, Type: smithy.ShapeTypeString, Ext: &eMetaFlowWhatsAppBusinessAccountInfo_name})
-var sMetaFlowWhatsAppBusinessAccountInfo_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &i_MetaFlowWabaCurrency, Type: smithy.ShapeTypeString, Ext: &eMetaFlowWhatsAppBusinessAccountInfo_currency})
-var sMetaFlowWhatsAppBusinessAccountInfo_timezoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timezoneId", ID: &i_MetaFlowWabaTimezoneId, Type: smithy.ShapeTypeString, Ext: &eMetaFlowWhatsAppBusinessAccountInfo_timezoneId})
-var sMetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageTemplateNamespace", ID: &i_MetaFlowWabaTemplateNamespace, Type: smithy.ShapeTypeString, Ext: &eMetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace})
-var s_MetaIndustries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaIndustries, Members: &m_MetaIndustries, Type: smithy.ShapeTypeList, Ext: &e_MetaIndustries})
-var s_MetaIndustries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetaIndustry, Type: smithy.ShapeTypeString, Ext: &e_MetaIndustries_member})
-var s_MetaIndustry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaIndustry, Type: smithy.ShapeTypeString, Ext: &e_MetaIndustry})
-var sMetaLibraryTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaLibraryTemplate, Members: &mMetaLibraryTemplate, Type: smithy.ShapeTypeStructure, Ext: &eMetaLibraryTemplate})
-var sMetaLibraryTemplate_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_MetaTemplateName, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplate_templateName})
-var sMetaLibraryTemplate_libraryTemplateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryTemplateName", ID: &i_MetaTemplateName, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplate_libraryTemplateName})
-var sMetaLibraryTemplate_templateCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateCategory", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplate_templateCategory})
-var sMetaLibraryTemplate_templateLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateLanguage", ID: &i_MetaTemplateLanguage, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplate_templateLanguage})
-var sMetaLibraryTemplate_libraryTemplateButtonInputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryTemplateButtonInputs", ID: &i_MetaLibraryTemplateButtonInputs, Members: &m_MetaLibraryTemplateButtonInputs, Type: smithy.ShapeTypeList, Ext: &eMetaLibraryTemplate_libraryTemplateButtonInputs})
-var sMetaLibraryTemplate_libraryTemplateBodyInputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryTemplateBodyInputs", ID: &iLibraryTemplateBodyInputs, Members: &mLibraryTemplateBodyInputs, Type: smithy.ShapeTypeStructure, Ext: &eMetaLibraryTemplate_libraryTemplateBodyInputs})
-var s_MetaLibraryTemplateButtonInputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaLibraryTemplateButtonInputs, Members: &m_MetaLibraryTemplateButtonInputs, Type: smithy.ShapeTypeList, Ext: &e_MetaLibraryTemplateButtonInputs})
-var s_MetaLibraryTemplateButtonInputs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLibraryTemplateButtonInput, Members: &mLibraryTemplateButtonInput, Type: smithy.ShapeTypeStructure, Ext: &e_MetaLibraryTemplateButtonInputs_member})
-var s_MetaLibraryTemplateButtonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaLibraryTemplateButtonList, Members: &m_MetaLibraryTemplateButtonList, Type: smithy.ShapeTypeList, Ext: &e_MetaLibraryTemplateButtonList})
-var s_MetaLibraryTemplateButtonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLibraryTemplateButtonList, Members: &mLibraryTemplateButtonList, Type: smithy.ShapeTypeStructure, Ext: &e_MetaLibraryTemplateButtonList_member})
-var sMetaLibraryTemplateDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetaLibraryTemplateDefinition, Members: &mMetaLibraryTemplateDefinition, Type: smithy.ShapeTypeStructure, Ext: &eMetaLibraryTemplateDefinition})
-var sMetaLibraryTemplateDefinition_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_MetaTemplateName, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateName})
-var sMetaLibraryTemplateDefinition_templateLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateLanguage", ID: &i_MetaTemplateLanguage, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateLanguage})
-var sMetaLibraryTemplateDefinition_templateCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateCategory", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateCategory})
-var sMetaLibraryTemplateDefinition_templateTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateTopic", ID: &i_MetaTemplateTopic, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateTopic})
-var sMetaLibraryTemplateDefinition_templateUseCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateUseCase", ID: &i_MetaTemplateUseCase, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateUseCase})
-var sMetaLibraryTemplateDefinition_templateIndustry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIndustry", ID: &i_MetaIndustries, Members: &m_MetaIndustries, Type: smithy.ShapeTypeList, Ext: &eMetaLibraryTemplateDefinition_templateIndustry})
-var sMetaLibraryTemplateDefinition_templateHeader = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateHeader", ID: &i_MetaTemplateHeader, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateHeader})
-var sMetaLibraryTemplateDefinition_templateBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateBody", ID: &i_MetaTemplateBody, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateBody})
-var sMetaLibraryTemplateDefinition_templateButtons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateButtons", ID: &i_MetaLibraryTemplateButtonList, Members: &m_MetaLibraryTemplateButtonList, Type: smithy.ShapeTypeList, Ext: &eMetaLibraryTemplateDefinition_templateButtons})
-var sMetaLibraryTemplateDefinition_templateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateId", ID: &i_MetaTemplateId, Type: smithy.ShapeTypeString, Ext: &eMetaLibraryTemplateDefinition_templateId})
-var sMetaLibraryTemplateDefinition_templateBodyExampleParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateBodyExampleParams", ID: &i_MetaTemplateBodyExampleParams, Members: &m_MetaTemplateBodyExampleParams, Type: smithy.ShapeTypeList, Ext: &eMetaLibraryTemplateDefinition_templateBodyExampleParams})
-var s_MetaLibraryTemplatesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaLibraryTemplatesList, Members: &m_MetaLibraryTemplatesList, Type: smithy.ShapeTypeList, Ext: &e_MetaLibraryTemplatesList})
-var s_MetaLibraryTemplatesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetaLibraryTemplateDefinition, Members: &mMetaLibraryTemplateDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_MetaLibraryTemplatesList_member})
-var s_MetaParameterFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaParameterFormat, Type: smithy.ShapeTypeString, Ext: &e_MetaParameterFormat})
-var s_MetaTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplate, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplate})
-var s_MetaTemplateBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateBody, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateBody})
-var s_MetaTemplateBodyExampleParams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateBodyExampleParams, Members: &m_MetaTemplateBodyExampleParams, Type: smithy.ShapeTypeList, Ext: &e_MetaTemplateBodyExampleParams})
-var s_MetaTemplateBodyExampleParams_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateBodyExampleParams_member})
-var s_MetaTemplateCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateCategory})
-var s_MetaTemplateComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateComponents, Type: smithy.ShapeTypeBlob, Ext: &e_MetaTemplateComponents})
-var s_MetaTemplateCtaLinkTrackingOptedOut = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateCtaLinkTrackingOptedOut, Type: smithy.ShapeTypeBoolean, Ext: &e_MetaTemplateCtaLinkTrackingOptedOut})
-var s_MetaTemplateDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateDefinition, Type: smithy.ShapeTypeBlob, Ext: &e_MetaTemplateDefinition})
-var s_MetaTemplateHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateHeader, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateHeader})
-var s_MetaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateId, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateId})
-var s_MetaTemplateLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateLanguage, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateLanguage})
-var s_MetaTemplateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateName, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateName})
-var s_MetaTemplateQualityScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateQualityScore, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateQualityScore})
-var s_MetaTemplateSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateSource, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateSource})
-var s_MetaTemplateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateStatus, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateStatus})
-var s_MetaTemplateTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateTopic, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateTopic})
-var s_MetaTemplateUseCase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaTemplateUseCase, Type: smithy.ShapeTypeString, Ext: &e_MetaTemplateUseCase})
-var s_MetaText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaText, Type: smithy.ShapeTypeString, Ext: &e_MetaText})
-var s_MetaUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaUrl, Type: smithy.ShapeTypeString, Ext: &e_MetaUrl})
-var s_MetaUrlWithSuffixExample = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaUrlWithSuffixExample, Members: &m_MetaUrlWithSuffixExample, Type: smithy.ShapeTypeMap, Ext: &e_MetaUrlWithSuffixExample})
-var s_MetaUrlWithSuffixExample_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_MetaUrlWithSuffixExample_key})
-var s_MetaUrlWithSuffixExample_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_MetaUrlWithSuffixExample_value})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OtpType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtpType, Type: smithy.ShapeTypeString, Ext: &e_OtpType})
-var s_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumber})
-var sRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegistrationStatus})
-var sRegistrationStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_COMPLETE})
-var sRegistrationStatus_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_INCOMPLETE})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sS3File = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3File, Members: &mS3File, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eS3File})
-var sS3File_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3File_bucketName})
-var sS3File_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3File_key})
-var sS3PresignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3PresignedUrl, Members: &mS3PresignedUrl, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eS3PresignedUrl})
-var sS3PresignedUrl_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3PresignedUrl_url})
-var sS3PresignedUrl_headers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "headers", ID: &i_Headers, Members: &m_Headers, Type: smithy.ShapeTypeMap, Ext: &eS3PresignedUrl_headers})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_SupportedApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedApp, Members: &m_SupportedApp, Type: smithy.ShapeTypeMap, Ext: &e_SupportedApp})
-var s_SupportedApp_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SupportedApp_key})
-var s_SupportedApp_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SupportedApp_value})
-var s_SupportedApps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedApps, Members: &m_SupportedApps, Type: smithy.ShapeTypeList, Ext: &e_SupportedApps})
-var s_SupportedApps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SupportedApp, Members: &m_SupportedApp, Type: smithy.ShapeTypeMap, Ext: &e_SupportedApps_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateSummary, Members: &mTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eTemplateSummary})
-var sTemplateSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_MetaTemplateName, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateName})
-var sTemplateSummary_metaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaTemplateId", ID: &i_MetaTemplateId, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_metaTemplateId})
-var sTemplateSummary_templateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateStatus", ID: &i_MetaTemplateStatus, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateStatus})
-var sTemplateSummary_templateQualityScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateQualityScore", ID: &i_MetaTemplateQualityScore, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateQualityScore})
-var sTemplateSummary_templateLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateLanguage", ID: &i_MetaTemplateLanguage, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateLanguage})
-var sTemplateSummary_templateCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateCategory", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateCategory})
-var sTemplateSummary_templateSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateSource", ID: &i_MetaTemplateSource, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateSource})
-var sTemplateSummary_correctCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correctCategory", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_correctCategory})
-var s_TemplateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateSummaryList, Members: &m_TemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TemplateSummaryList})
-var s_TemplateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTemplateSummary, Members: &mTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TemplateSummaryList_member})
-var sThrottledRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottledRequestException, Members: &mThrottledRequestException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eThrottledRequestException})
-var sThrottledRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottledRequestException_message})
-var s_TwoFactorPin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TwoFactorPin, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &e_TwoFactorPin})
-var s_ValidationErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationErrorList, Members: &m_ValidationErrorList, Type: smithy.ShapeTypeList, Ext: &e_ValidationErrorList})
-var s_ValidationErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetaFlowValidationError, Type: smithy.ShapeTypeString, Ext: &e_ValidationErrorList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sWabaPhoneNumberSetupFinalization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWabaPhoneNumberSetupFinalization, Members: &mWabaPhoneNumberSetupFinalization, Type: smithy.ShapeTypeStructure, Ext: &eWabaPhoneNumberSetupFinalization})
-var sWabaPhoneNumberSetupFinalization_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WhatsAppPhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWabaPhoneNumberSetupFinalization_id})
-var sWabaPhoneNumberSetupFinalization_twoFactorPin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "twoFactorPin", ID: &i_TwoFactorPin, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eWabaPhoneNumberSetupFinalization_twoFactorPin})
-var sWabaPhoneNumberSetupFinalization_dataLocalizationRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLocalizationRegion", ID: &i_IsoCountryCode, Type: smithy.ShapeTypeString, Ext: &eWabaPhoneNumberSetupFinalization_dataLocalizationRegion})
-var sWabaPhoneNumberSetupFinalization_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eWabaPhoneNumberSetupFinalization_tags})
-var s_WabaPhoneNumberSetupFinalizationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WabaPhoneNumberSetupFinalizationList, Members: &m_WabaPhoneNumberSetupFinalizationList, Type: smithy.ShapeTypeList, Ext: &e_WabaPhoneNumberSetupFinalizationList})
-var s_WabaPhoneNumberSetupFinalizationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWabaPhoneNumberSetupFinalization, Members: &mWabaPhoneNumberSetupFinalization, Type: smithy.ShapeTypeStructure, Ext: &e_WabaPhoneNumberSetupFinalizationList_member})
-var sWabaSetupFinalization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWabaSetupFinalization, Members: &mWabaSetupFinalization, Type: smithy.ShapeTypeStructure, Ext: &eWabaSetupFinalization})
-var sWabaSetupFinalization_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eWabaSetupFinalization_id})
-var sWabaSetupFinalization_eventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDestinations", ID: &i_WhatsAppBusinessAccountEventDestinations, Members: &m_WhatsAppBusinessAccountEventDestinations, Type: smithy.ShapeTypeList, Ext: &eWabaSetupFinalization_eventDestinations})
-var sWabaSetupFinalization_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eWabaSetupFinalization_tags})
-var sWhatsAppBusinessAccountEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppBusinessAccountEventDestination, Members: &mWhatsAppBusinessAccountEventDestination, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppBusinessAccountEventDestination})
-var sWhatsAppBusinessAccountEventDestination_eventDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDestinationArn", ID: &i_EventDestinationArn, Type: smithy.ShapeTypeString, Ext: &eWhatsAppBusinessAccountEventDestination_eventDestinationArn})
-var sWhatsAppBusinessAccountEventDestination_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eWhatsAppBusinessAccountEventDestination_roleArn})
-var s_WhatsAppBusinessAccountEventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppBusinessAccountEventDestinations, Members: &m_WhatsAppBusinessAccountEventDestinations, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppBusinessAccountEventDestinations})
-var s_WhatsAppBusinessAccountEventDestinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppBusinessAccountEventDestination, Members: &mWhatsAppBusinessAccountEventDestination, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppBusinessAccountEventDestinations_member})
-var s_WhatsAppBusinessAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppBusinessAccountId})
-var s_WhatsAppBusinessAccountLinkDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppBusinessAccountLinkDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_WhatsAppBusinessAccountLinkDate})
-var s_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus})
-var s_WhatsAppBusinessAccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppBusinessAccountName, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppBusinessAccountName})
-var s_WhatsAppBusinessScopedUserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppBusinessScopedUserId, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppBusinessScopedUserId})
-var s_WhatsAppCallbackPermissionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallbackPermissionStatus, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppCallbackPermissionStatus})
-var s_WhatsAppCallEventBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallEventBlob, Traits: &t39, Type: smithy.ShapeTypeBlob, Ext: &e_WhatsAppCallEventBlob})
-var sWhatsAppCallHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppCallHours, Members: &mWhatsAppCallHours, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppCallHours})
-var sWhatsAppCallHours_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWhatsAppCallHours_enabled})
-var sWhatsAppCallHours_timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timezone", ID: &i_IanaTimezone, Type: smithy.ShapeTypeString, Ext: &eWhatsAppCallHours_timezone})
-var sWhatsAppCallHours_weeklyOperatingHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weeklyOperatingHours", ID: &i_WhatsAppWeeklyOperatingHoursList, Members: &m_WhatsAppWeeklyOperatingHoursList, Type: smithy.ShapeTypeList, Ext: &eWhatsAppCallHours_weeklyOperatingHours})
-var sWhatsAppCallHours_holidaySchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "holidaySchedule", ID: &i_WhatsAppHolidayScheduleList, Members: &m_WhatsAppHolidayScheduleList, Type: smithy.ShapeTypeList, Ext: &eWhatsAppCallHours_holidaySchedule})
-var s_WhatsAppCallIconVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallIconVisibility, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppCallIconVisibility})
-var sWhatsAppCallPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppCallPermission, Members: &mWhatsAppCallPermission, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppCallPermission})
-var sWhatsAppCallPermission_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_WhatsAppCallPermissionStatus, Type: smithy.ShapeTypeString, Ext: &eWhatsAppCallPermission_status})
-var sWhatsAppCallPermission_expirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWhatsAppCallPermission_expirationTime})
-var sWhatsAppCallPermissionAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppCallPermissionAction, Members: &mWhatsAppCallPermissionAction, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppCallPermissionAction})
-var sWhatsAppCallPermissionAction_actionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionName", ID: &i_WhatsAppCallPermissionActionName, Type: smithy.ShapeTypeString, Ext: &eWhatsAppCallPermissionAction_actionName})
-var sWhatsAppCallPermissionAction_canPerformAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canPerformAction", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWhatsAppCallPermissionAction_canPerformAction})
-var sWhatsAppCallPermissionAction_limits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limits", ID: &i_WhatsAppCallPermissionLimitList, Members: &m_WhatsAppCallPermissionLimitList, Type: smithy.ShapeTypeList, Ext: &eWhatsAppCallPermissionAction_limits})
-var s_WhatsAppCallPermissionActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallPermissionActionList, Members: &m_WhatsAppCallPermissionActionList, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppCallPermissionActionList})
-var s_WhatsAppCallPermissionActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppCallPermissionAction, Members: &mWhatsAppCallPermissionAction, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppCallPermissionActionList_member})
-var s_WhatsAppCallPermissionActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallPermissionActionName, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppCallPermissionActionName})
-var sWhatsAppCallPermissionLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppCallPermissionLimit, Members: &mWhatsAppCallPermissionLimit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppCallPermissionLimit})
-var sWhatsAppCallPermissionLimit_timePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timePeriod", ID: &i_Iso8601Duration, Type: smithy.ShapeTypeString, Ext: &eWhatsAppCallPermissionLimit_timePeriod})
-var sWhatsAppCallPermissionLimit_maxAllowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxAllowed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWhatsAppCallPermissionLimit_maxAllowed})
-var sWhatsAppCallPermissionLimit_currentUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentUsage", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWhatsAppCallPermissionLimit_currentUsage})
-var sWhatsAppCallPermissionLimit_limitExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limitExpirationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWhatsAppCallPermissionLimit_limitExpirationTime})
-var s_WhatsAppCallPermissionLimitList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallPermissionLimitList, Members: &m_WhatsAppCallPermissionLimitList, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppCallPermissionLimitList})
-var s_WhatsAppCallPermissionLimitList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppCallPermissionLimit, Members: &mWhatsAppCallPermissionLimit, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppCallPermissionLimitList_member})
-var s_WhatsAppCallPermissionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppCallPermissionStatus, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppCallPermissionStatus})
-var sWhatsAppCallSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppCallSettings, Members: &mWhatsAppCallSettings, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppCallSettings})
-var sWhatsAppCallSettings_callEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWhatsAppCallSettings_callEnabled})
-var sWhatsAppCallSettings_callHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callHours", ID: &iWhatsAppCallHours, Members: &mWhatsAppCallHours, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppCallSettings_callHours})
-var sWhatsAppCallSettings_callIconVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callIconVisibility", ID: &i_WhatsAppCallIconVisibility, Type: smithy.ShapeTypeString, Ext: &eWhatsAppCallSettings_callIconVisibility})
-var sWhatsAppCallSettings_callbackPermissionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callbackPermissionStatus", ID: &i_WhatsAppCallbackPermissionStatus, Type: smithy.ShapeTypeString, Ext: &eWhatsAppCallSettings_callbackPermissionStatus})
-var s_WhatsAppConversionEventBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppConversionEventBlob, Traits: &t39, Type: smithy.ShapeTypeBlob, Ext: &e_WhatsAppConversionEventBlob})
-var s_WhatsAppDatasetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppDatasetId, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppDatasetId})
-var s_WhatsAppDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppDate, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppDate})
-var sWhatsAppDayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppDayOfWeek, Members: &mWhatsAppDayOfWeek, Type: smithy.ShapeTypeEnum, Ext: &eWhatsAppDayOfWeek})
-var sWhatsAppDayOfWeek_MONDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_MONDAY})
-var sWhatsAppDayOfWeek_TUESDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TUESDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_TUESDAY})
-var sWhatsAppDayOfWeek_WEDNESDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEDNESDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_WEDNESDAY})
-var sWhatsAppDayOfWeek_THURSDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THURSDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_THURSDAY})
-var sWhatsAppDayOfWeek_FRIDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRIDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_FRIDAY})
-var sWhatsAppDayOfWeek_SATURDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SATURDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_SATURDAY})
-var sWhatsAppDayOfWeek_SUNDAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUNDAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppDayOfWeek_SUNDAY})
-var s_WhatsAppDestinationPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppDestinationPhoneNumber, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppDestinationPhoneNumber})
-var s_WhatsAppDisplayPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppDisplayPhoneNumber, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppDisplayPhoneNumber})
-var sWhatsAppHolidayScheduleEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppHolidayScheduleEntry, Members: &mWhatsAppHolidayScheduleEntry, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppHolidayScheduleEntry})
-var sWhatsAppHolidayScheduleEntry_date = smithy.NewStaticSchema(smithy.StaticSchema{Member: "date", ID: &i_WhatsAppDate, Type: smithy.ShapeTypeString, Ext: &eWhatsAppHolidayScheduleEntry_date})
-var sWhatsAppHolidayScheduleEntry_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &iWhatsAppTimeOfDay, Members: &mWhatsAppTimeOfDay, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppHolidayScheduleEntry_startTime})
-var sWhatsAppHolidayScheduleEntry_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &iWhatsAppTimeOfDay, Members: &mWhatsAppTimeOfDay, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppHolidayScheduleEntry_endTime})
-var s_WhatsAppHolidayScheduleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppHolidayScheduleList, Members: &m_WhatsAppHolidayScheduleList, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppHolidayScheduleList})
-var s_WhatsAppHolidayScheduleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppHolidayScheduleEntry, Members: &mWhatsAppHolidayScheduleEntry, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppHolidayScheduleList_member})
-var s_WhatsAppMediaId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppMediaId, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppMediaId})
-var s_WhatsAppMessageBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppMessageBlob, Traits: &t39, Type: smithy.ShapeTypeBlob, Ext: &e_WhatsAppMessageBlob})
-var s_WhatsAppPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppPhoneNumber, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppPhoneNumber})
-var sWhatsAppPhoneNumberDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppPhoneNumberDetail, Members: &mWhatsAppPhoneNumberDetail, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppPhoneNumberDetail})
-var sWhatsAppPhoneNumberDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LinkedWhatsAppPhoneNumberArn, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_arn})
-var sWhatsAppPhoneNumberDetail_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_phoneNumber})
-var sWhatsAppPhoneNumberDetail_phoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_phoneNumberId})
-var sWhatsAppPhoneNumberDetail_metaPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaPhoneNumberId", ID: &i_WhatsAppPhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_metaPhoneNumberId})
-var sWhatsAppPhoneNumberDetail_displayPhoneNumberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayPhoneNumberName", ID: &i_WhatsAppPhoneNumberName, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_displayPhoneNumberName})
-var sWhatsAppPhoneNumberDetail_displayPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayPhoneNumber", ID: &i_WhatsAppDisplayPhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_displayPhoneNumber})
-var sWhatsAppPhoneNumberDetail_qualityRating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qualityRating", ID: &i_WhatsAppPhoneNumberQualityRating, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_qualityRating})
-var sWhatsAppPhoneNumberDetail_dataLocalizationRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLocalizationRegion", ID: &i_IsoCountryCode, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberDetail_dataLocalizationRegion})
-var s_WhatsAppPhoneNumberDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppPhoneNumberDetailList, Members: &m_WhatsAppPhoneNumberDetailList, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppPhoneNumberDetailList})
-var s_WhatsAppPhoneNumberDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppPhoneNumberDetail, Members: &mWhatsAppPhoneNumberDetail, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppPhoneNumberDetailList_member})
-var s_WhatsAppPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppPhoneNumberId})
-var s_WhatsAppPhoneNumberName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppPhoneNumberName, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppPhoneNumberName})
-var s_WhatsAppPhoneNumberQualityRating = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppPhoneNumberQualityRating, Type: smithy.ShapeTypeString, Ext: &e_WhatsAppPhoneNumberQualityRating})
-var sWhatsAppPhoneNumberSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppPhoneNumberSummary, Members: &mWhatsAppPhoneNumberSummary, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppPhoneNumberSummary})
-var sWhatsAppPhoneNumberSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LinkedWhatsAppPhoneNumberArn, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_arn})
-var sWhatsAppPhoneNumberSummary_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_phoneNumber})
-var sWhatsAppPhoneNumberSummary_phoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_phoneNumberId})
-var sWhatsAppPhoneNumberSummary_metaPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaPhoneNumberId", ID: &i_WhatsAppPhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_metaPhoneNumberId})
-var sWhatsAppPhoneNumberSummary_displayPhoneNumberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayPhoneNumberName", ID: &i_WhatsAppPhoneNumberName, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_displayPhoneNumberName})
-var sWhatsAppPhoneNumberSummary_displayPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayPhoneNumber", ID: &i_WhatsAppDisplayPhoneNumber, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_displayPhoneNumber})
-var sWhatsAppPhoneNumberSummary_qualityRating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qualityRating", ID: &i_WhatsAppPhoneNumberQualityRating, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_qualityRating})
-var sWhatsAppPhoneNumberSummary_dataLocalizationRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLocalizationRegion", ID: &i_IsoCountryCode, Type: smithy.ShapeTypeString, Ext: &eWhatsAppPhoneNumberSummary_dataLocalizationRegion})
-var s_WhatsAppPhoneNumberSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppPhoneNumberSummaryList, Members: &m_WhatsAppPhoneNumberSummaryList, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppPhoneNumberSummaryList})
-var s_WhatsAppPhoneNumberSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppPhoneNumberSummary, Members: &mWhatsAppPhoneNumberSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppPhoneNumberSummaryList_member})
-var sWhatsAppSetupFinalization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppSetupFinalization, Members: &mWhatsAppSetupFinalization, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppSetupFinalization})
-var sWhatsAppSetupFinalization_associateInProgressToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateInProgressToken", ID: &i_AssociateInProgressToken, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eWhatsAppSetupFinalization_associateInProgressToken})
-var sWhatsAppSetupFinalization_phoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumbers", ID: &i_WabaPhoneNumberSetupFinalizationList, Members: &m_WabaPhoneNumberSetupFinalizationList, Type: smithy.ShapeTypeList, Ext: &eWhatsAppSetupFinalization_phoneNumbers})
-var sWhatsAppSetupFinalization_phoneNumberParent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumberParent", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eWhatsAppSetupFinalization_phoneNumberParent})
-var sWhatsAppSetupFinalization_waba = smithy.NewStaticSchema(smithy.StaticSchema{Member: "waba", ID: &iWabaSetupFinalization, Members: &mWabaSetupFinalization, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppSetupFinalization_waba})
-var sWhatsAppSignupCallback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppSignupCallback, Members: &mWhatsAppSignupCallback, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppSignupCallback})
-var sWhatsAppSignupCallback_accessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWhatsAppSignupCallback_accessToken})
-var sWhatsAppSignupCallback_callbackUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callbackUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWhatsAppSignupCallback_callbackUrl})
-var sWhatsAppSignupCallbackResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppSignupCallbackResult, Members: &mWhatsAppSignupCallbackResult, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppSignupCallbackResult})
-var sWhatsAppSignupCallbackResult_associateInProgressToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateInProgressToken", ID: &i_AssociateInProgressToken, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eWhatsAppSignupCallbackResult_associateInProgressToken})
-var sWhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkedAccountsWithIncompleteSetup", ID: &i_LinkedAccountWithIncompleteSetup, Members: &m_LinkedAccountWithIncompleteSetup, Type: smithy.ShapeTypeMap, Ext: &eWhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup})
-var sWhatsAppTimeOfDay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppTimeOfDay, Members: &mWhatsAppTimeOfDay, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppTimeOfDay})
-var sWhatsAppTimeOfDay_hours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hours", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWhatsAppTimeOfDay_hours})
-var sWhatsAppTimeOfDay_minutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWhatsAppTimeOfDay_minutes})
-var sWhatsAppWeeklyOperatingHoursEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWhatsAppWeeklyOperatingHoursEntry, Members: &mWhatsAppWeeklyOperatingHoursEntry, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppWeeklyOperatingHoursEntry})
-var sWhatsAppWeeklyOperatingHoursEntry_dayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dayOfWeek", ID: &iWhatsAppDayOfWeek, Members: &mWhatsAppDayOfWeek, Type: smithy.ShapeTypeEnum, Ext: &eWhatsAppWeeklyOperatingHoursEntry_dayOfWeek})
-var sWhatsAppWeeklyOperatingHoursEntry_openTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openTime", ID: &iWhatsAppTimeOfDay, Members: &mWhatsAppTimeOfDay, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppWeeklyOperatingHoursEntry_openTime})
-var sWhatsAppWeeklyOperatingHoursEntry_closeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeTime", ID: &iWhatsAppTimeOfDay, Members: &mWhatsAppTimeOfDay, Type: smithy.ShapeTypeStructure, Ext: &eWhatsAppWeeklyOperatingHoursEntry_closeTime})
-var s_WhatsAppWeeklyOperatingHoursList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WhatsAppWeeklyOperatingHoursList, Members: &m_WhatsAppWeeklyOperatingHoursList, Type: smithy.ShapeTypeList, Ext: &e_WhatsAppWeeklyOperatingHoursList})
-var s_WhatsAppWeeklyOperatingHoursList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWhatsAppWeeklyOperatingHoursEntry, Members: &mWhatsAppWeeklyOperatingHoursEntry, Type: smithy.ShapeTypeStructure, Ext: &e_WhatsAppWeeklyOperatingHoursList_member})
-var s_ZeroTapTermsAccepted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZeroTapTermsAccepted, Type: smithy.ShapeTypeBoolean, Ext: &e_ZeroTapTermsAccepted})
-var sAssociateWhatsAppBusinessAccountInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateWhatsAppBusinessAccountInput, Members: &mAssociateWhatsAppBusinessAccountInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateWhatsAppBusinessAccountInput})
-var sAssociateWhatsAppBusinessAccountInput_signupCallback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signupCallback", ID: &iWhatsAppSignupCallback, Members: &mWhatsAppSignupCallback, Type: smithy.ShapeTypeStructure, Ext: &eAssociateWhatsAppBusinessAccountInput_signupCallback})
-var sAssociateWhatsAppBusinessAccountInput_setupFinalization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "setupFinalization", ID: &iWhatsAppSetupFinalization, Members: &mWhatsAppSetupFinalization, Type: smithy.ShapeTypeStructure, Ext: &eAssociateWhatsAppBusinessAccountInput_setupFinalization})
-var sAssociateWhatsAppBusinessAccountOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateWhatsAppBusinessAccountOutput, Members: &mAssociateWhatsAppBusinessAccountOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateWhatsAppBusinessAccountOutput})
-var sAssociateWhatsAppBusinessAccountOutput_signupCallbackResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signupCallbackResult", ID: &iWhatsAppSignupCallbackResult, Members: &mWhatsAppSignupCallbackResult, Type: smithy.ShapeTypeStructure, Ext: &eAssociateWhatsAppBusinessAccountOutput_signupCallbackResult})
-var sAssociateWhatsAppBusinessAccountOutput_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAssociateWhatsAppBusinessAccountOutput_statusCode})
-var sAssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkedWhatsAppBusinessAccountId", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eAssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId})
-var sCreateWhatsAppDatasetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppDatasetInput, Members: &mCreateWhatsAppDatasetInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppDatasetInput})
-var sCreateWhatsAppDatasetInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppDatasetInput_id})
-var sCreateWhatsAppDatasetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppDatasetOutput, Members: &mCreateWhatsAppDatasetOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppDatasetOutput})
-var sCreateWhatsAppDatasetOutput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_WhatsAppDatasetId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppDatasetOutput_datasetId})
-var sCreateWhatsAppFlowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppFlowInput, Members: &mCreateWhatsAppFlowInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppFlowInput})
-var sCreateWhatsAppFlowInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppFlowInput_id})
-var sCreateWhatsAppFlowInput_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_MetaFlowName, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppFlowInput_flowName})
-var sCreateWhatsAppFlowInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_MetaFlowCategoryList, Members: &m_MetaFlowCategoryList, Type: smithy.ShapeTypeList, Ext: &eCreateWhatsAppFlowInput_categories})
-var sCreateWhatsAppFlowInput_flowJson = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowJson", ID: &i_MetaFlowJsonBlob, Type: smithy.ShapeTypeBlob, Ext: &eCreateWhatsAppFlowInput_flowJson})
-var sCreateWhatsAppFlowInput_publish = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publish", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateWhatsAppFlowInput_publish})
-var sCreateWhatsAppFlowInput_cloneFlowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloneFlowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppFlowInput_cloneFlowId})
-var sCreateWhatsAppFlowInput_endpointUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointUri", ID: &i_MetaFlowEndpointUri, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppFlowInput_endpointUri})
-var sCreateWhatsAppFlowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppFlowOutput, Members: &mCreateWhatsAppFlowOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppFlowOutput})
-var sCreateWhatsAppFlowOutput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppFlowOutput_flowId})
-var sCreateWhatsAppFlowOutput_validationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationErrors", ID: &i_ValidationErrorList, Members: &m_ValidationErrorList, Type: smithy.ShapeTypeList, Ext: &eCreateWhatsAppFlowOutput_validationErrors})
-var sCreateWhatsAppMessageTemplateFromLibraryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateFromLibraryInput, Members: &mCreateWhatsAppMessageTemplateFromLibraryInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateFromLibraryInput})
-var sCreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaLibraryTemplate", ID: &iMetaLibraryTemplate, Members: &mMetaLibraryTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate})
-var sCreateWhatsAppMessageTemplateFromLibraryInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateFromLibraryInput_id})
-var sCreateWhatsAppMessageTemplateFromLibraryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateFromLibraryOutput, Members: &mCreateWhatsAppMessageTemplateFromLibraryOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateFromLibraryOutput})
-var sCreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaTemplateId", ID: &i_MetaTemplateId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId})
-var sCreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus})
-var sCreateWhatsAppMessageTemplateFromLibraryOutput_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateFromLibraryOutput_category})
-var sCreateWhatsAppMessageTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateInput, Members: &mCreateWhatsAppMessageTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateInput})
-var sCreateWhatsAppMessageTemplateInput_templateDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDefinition", ID: &i_MetaTemplateDefinition, Type: smithy.ShapeTypeBlob, Ext: &eCreateWhatsAppMessageTemplateInput_templateDefinition})
-var sCreateWhatsAppMessageTemplateInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateInput_id})
-var sCreateWhatsAppMessageTemplateMediaInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateMediaInput, Members: &mCreateWhatsAppMessageTemplateMediaInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateMediaInput})
-var sCreateWhatsAppMessageTemplateMediaInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateMediaInput_id})
-var sCreateWhatsAppMessageTemplateMediaInput_sourceS3File = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceS3File", ID: &iS3File, Members: &mS3File, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateMediaInput_sourceS3File})
-var sCreateWhatsAppMessageTemplateMediaOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateMediaOutput, Members: &mCreateWhatsAppMessageTemplateMediaOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateMediaOutput})
-var sCreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaHeaderHandle", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle})
-var sCreateWhatsAppMessageTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWhatsAppMessageTemplateOutput, Members: &mCreateWhatsAppMessageTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWhatsAppMessageTemplateOutput})
-var sCreateWhatsAppMessageTemplateOutput_metaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaTemplateId", ID: &i_MetaTemplateId, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateOutput_metaTemplateId})
-var sCreateWhatsAppMessageTemplateOutput_templateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateOutput_templateStatus})
-var sCreateWhatsAppMessageTemplateOutput_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eCreateWhatsAppMessageTemplateOutput_category})
-var sDeleteWhatsAppFlowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppFlowInput, Members: &mDeleteWhatsAppFlowInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWhatsAppFlowInput})
-var sDeleteWhatsAppFlowInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppFlowInput_id})
-var sDeleteWhatsAppFlowInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppFlowInput_flowId})
-var sDeleteWhatsAppFlowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppFlowOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWhatsAppFlowOutput})
-var sDeleteWhatsAppMessageMediaInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppMessageMediaInput, Members: &mDeleteWhatsAppMessageMediaInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWhatsAppMessageMediaInput})
-var sDeleteWhatsAppMessageMediaInput_mediaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaId", ID: &i_WhatsAppMediaId, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppMessageMediaInput_mediaId})
-var sDeleteWhatsAppMessageMediaInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppMessageMediaInput_originationPhoneNumberId})
-var sDeleteWhatsAppMessageMediaOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppMessageMediaOutput, Members: &mDeleteWhatsAppMessageMediaOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWhatsAppMessageMediaOutput})
-var sDeleteWhatsAppMessageMediaOutput_success = smithy.NewStaticSchema(smithy.StaticSchema{Member: "success", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteWhatsAppMessageMediaOutput_success})
-var sDeleteWhatsAppMessageTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppMessageTemplateInput, Members: &mDeleteWhatsAppMessageTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWhatsAppMessageTemplateInput})
-var sDeleteWhatsAppMessageTemplateInput_metaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaTemplateId", ID: &i_MetaTemplateId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppMessageTemplateInput_metaTemplateId})
-var sDeleteWhatsAppMessageTemplateInput_deleteAllLanguages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteAllLanguages", ID: &i_DeleteAllLanguages, Traits: &t52, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteWhatsAppMessageTemplateInput_deleteAllLanguages})
-var sDeleteWhatsAppMessageTemplateInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppMessageTemplateInput_id})
-var sDeleteWhatsAppMessageTemplateInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_MetaTemplateName, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteWhatsAppMessageTemplateInput_templateName})
-var sDeleteWhatsAppMessageTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWhatsAppMessageTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWhatsAppMessageTemplateOutput})
-var sDeprecateWhatsAppFlowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateWhatsAppFlowInput, Members: &mDeprecateWhatsAppFlowInput, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateWhatsAppFlowInput})
-var sDeprecateWhatsAppFlowInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eDeprecateWhatsAppFlowInput_id})
-var sDeprecateWhatsAppFlowInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eDeprecateWhatsAppFlowInput_flowId})
-var sDeprecateWhatsAppFlowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateWhatsAppFlowOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateWhatsAppFlowOutput})
-var sDisassociateWhatsAppBusinessAccountInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateWhatsAppBusinessAccountInput, Members: &mDisassociateWhatsAppBusinessAccountInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateWhatsAppBusinessAccountInput})
-var sDisassociateWhatsAppBusinessAccountInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDisassociateWhatsAppBusinessAccountInput_id})
-var sDisassociateWhatsAppBusinessAccountOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateWhatsAppBusinessAccountOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateWhatsAppBusinessAccountOutput})
-var sGetLinkedWhatsAppBusinessAccountInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkedWhatsAppBusinessAccountInput, Members: &mGetLinkedWhatsAppBusinessAccountInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountInput})
-var sGetLinkedWhatsAppBusinessAccountInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetLinkedWhatsAppBusinessAccountInput_id})
-var sGetLinkedWhatsAppBusinessAccountOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkedWhatsAppBusinessAccountOutput, Members: &mGetLinkedWhatsAppBusinessAccountOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountOutput})
-var sGetLinkedWhatsAppBusinessAccountOutput_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &iLinkedWhatsAppBusinessAccount, Members: &mLinkedWhatsAppBusinessAccount, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountOutput_account})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumberInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkedWhatsAppBusinessAccountPhoneNumberInput, Members: &mGetLinkedWhatsAppBusinessAccountPhoneNumberInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumberInput})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumberInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WhatsAppPhoneNumberId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumberInput_id})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkedWhatsAppBusinessAccountPhoneNumberOutput, Members: &mGetLinkedWhatsAppBusinessAccountPhoneNumberOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &iWhatsAppPhoneNumberDetail, Members: &mWhatsAppPhoneNumberDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkedWhatsAppBusinessAccountId", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId})
-var sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callSettings", ID: &iWhatsAppCallSettings, Members: &mWhatsAppCallSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings})
-var sGetWhatsAppBusinessPublicKeyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppBusinessPublicKeyInput, Members: &mGetWhatsAppBusinessPublicKeyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppBusinessPublicKeyInput})
-var sGetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId})
-var sGetWhatsAppBusinessPublicKeyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppBusinessPublicKeyOutput, Members: &mGetWhatsAppBusinessPublicKeyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppBusinessPublicKeyOutput})
-var sGetWhatsAppBusinessPublicKeyOutput_businessPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessPublicKey", ID: &i_BusinessPublicKeyPem, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppBusinessPublicKeyOutput_businessPublicKey})
-var sGetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessPublicKeySignatureStatus", ID: &i_BusinessPublicKeySignatureStatus, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus})
-var sGetWhatsAppCallPermissionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppCallPermissionInput, Members: &mGetWhatsAppCallPermissionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppCallPermissionInput})
-var sGetWhatsAppCallPermissionInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppCallPermissionInput_originationPhoneNumberId})
-var sGetWhatsAppCallPermissionInput_destinationPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPhoneNumber", ID: &i_WhatsAppDestinationPhoneNumber, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppCallPermissionInput_destinationPhoneNumber})
-var sGetWhatsAppCallPermissionInput_endUserBsuid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endUserBsuid", ID: &i_WhatsAppBusinessScopedUserId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppCallPermissionInput_endUserBsuid})
-var sGetWhatsAppCallPermissionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppCallPermissionOutput, Members: &mGetWhatsAppCallPermissionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppCallPermissionOutput})
-var sGetWhatsAppCallPermissionOutput_permission = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permission", ID: &iWhatsAppCallPermission, Members: &mWhatsAppCallPermission, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppCallPermissionOutput_permission})
-var sGetWhatsAppCallPermissionOutput_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_WhatsAppCallPermissionActionList, Members: &m_WhatsAppCallPermissionActionList, Type: smithy.ShapeTypeList, Ext: &eGetWhatsAppCallPermissionOutput_actions})
-var sGetWhatsAppFlowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppFlowInput, Members: &mGetWhatsAppFlowInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowInput})
-var sGetWhatsAppFlowInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowInput_id})
-var sGetWhatsAppFlowInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowInput_flowId})
-var sGetWhatsAppFlowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppFlowOutput, Members: &mGetWhatsAppFlowOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowOutput})
-var sGetWhatsAppFlowOutput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowOutput_flowId})
-var sGetWhatsAppFlowOutput_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_MetaFlowName, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowOutput_flowName})
-var sGetWhatsAppFlowOutput_flowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowStatus", ID: &i_MetaFlowStatus, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowOutput_flowStatus})
-var sGetWhatsAppFlowOutput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_MetaFlowCategoryList, Members: &m_MetaFlowCategoryList, Type: smithy.ShapeTypeList, Ext: &eGetWhatsAppFlowOutput_categories})
-var sGetWhatsAppFlowOutput_validationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationErrors", ID: &i_ValidationErrorList, Members: &m_ValidationErrorList, Type: smithy.ShapeTypeList, Ext: &eGetWhatsAppFlowOutput_validationErrors})
-var sGetWhatsAppFlowOutput_jsonVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jsonVersion", ID: &i_MetaFlowJsonVersion, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowOutput_jsonVersion})
-var sGetWhatsAppFlowOutput_dataApiVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataApiVersion", ID: &i_MetaFlowDataApiVersion, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowOutput_dataApiVersion})
-var sGetWhatsAppFlowOutput_endpointUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointUri", ID: &i_MetaFlowEndpointUri, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowOutput_endpointUri})
-var sGetWhatsAppFlowOutput_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &iMetaFlowPreviewInfo, Members: &mMetaFlowPreviewInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowOutput_preview})
-var sGetWhatsAppFlowOutput_whatsAppBusinessAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "whatsAppBusinessAccount", ID: &iMetaFlowWhatsAppBusinessAccountInfo, Members: &mMetaFlowWhatsAppBusinessAccountInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowOutput_whatsAppBusinessAccount})
-var sGetWhatsAppFlowOutput_application = smithy.NewStaticSchema(smithy.StaticSchema{Member: "application", ID: &iMetaFlowApplicationInfo, Members: &mMetaFlowApplicationInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowOutput_application})
-var sGetWhatsAppFlowOutput_healthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthStatus", ID: &iMetaFlowHealthStatus, Members: &mMetaFlowHealthStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowOutput_healthStatus})
-var sGetWhatsAppFlowPreviewInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppFlowPreviewInput, Members: &mGetWhatsAppFlowPreviewInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowPreviewInput})
-var sGetWhatsAppFlowPreviewInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowPreviewInput_id})
-var sGetWhatsAppFlowPreviewInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowPreviewInput_flowId})
-var sGetWhatsAppFlowPreviewInput_invalidate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invalidate", ID: &pBoolean, Traits: &t54, Type: smithy.ShapeTypeBoolean, Ext: &eGetWhatsAppFlowPreviewInput_invalidate})
-var sGetWhatsAppFlowPreviewOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppFlowPreviewOutput, Members: &mGetWhatsAppFlowPreviewOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowPreviewOutput})
-var sGetWhatsAppFlowPreviewOutput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppFlowPreviewOutput_flowId})
-var sGetWhatsAppFlowPreviewOutput_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &iMetaFlowPreviewInfo, Members: &mMetaFlowPreviewInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppFlowPreviewOutput_preview})
-var sGetWhatsAppMessageMediaInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppMessageMediaInput, Members: &mGetWhatsAppMessageMediaInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppMessageMediaInput})
-var sGetWhatsAppMessageMediaInput_mediaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaId", ID: &i_WhatsAppMediaId, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageMediaInput_mediaId})
-var sGetWhatsAppMessageMediaInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageMediaInput_originationPhoneNumberId})
-var sGetWhatsAppMessageMediaInput_metadataOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataOnly", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetWhatsAppMessageMediaInput_metadataOnly})
-var sGetWhatsAppMessageMediaInput_destinationS3PresignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3PresignedUrl", ID: &iS3PresignedUrl, Members: &mS3PresignedUrl, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppMessageMediaInput_destinationS3PresignedUrl})
-var sGetWhatsAppMessageMediaInput_destinationS3File = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3File", ID: &iS3File, Members: &mS3File, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppMessageMediaInput_destinationS3File})
-var sGetWhatsAppMessageMediaOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppMessageMediaOutput, Members: &mGetWhatsAppMessageMediaOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppMessageMediaOutput})
-var sGetWhatsAppMessageMediaOutput_mimeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mimeType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageMediaOutput_mimeType})
-var sGetWhatsAppMessageMediaOutput_fileSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetWhatsAppMessageMediaOutput_fileSize})
-var sGetWhatsAppMessageTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppMessageTemplateInput, Members: &mGetWhatsAppMessageTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppMessageTemplateInput})
-var sGetWhatsAppMessageTemplateInput_metaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaTemplateId", ID: &i_MetaTemplateId, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageTemplateInput_metaTemplateId})
-var sGetWhatsAppMessageTemplateInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageTemplateInput_id})
-var sGetWhatsAppMessageTemplateInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_MetaTemplateName, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageTemplateInput_templateName})
-var sGetWhatsAppMessageTemplateInput_templateLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateLanguageCode", ID: &i_MetaTemplateLanguage, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageTemplateInput_templateLanguageCode})
-var sGetWhatsAppMessageTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWhatsAppMessageTemplateOutput, Members: &mGetWhatsAppMessageTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWhatsAppMessageTemplateOutput})
-var sGetWhatsAppMessageTemplateOutput_template = smithy.NewStaticSchema(smithy.StaticSchema{Member: "template", ID: &i_MetaTemplate, Type: smithy.ShapeTypeString, Ext: &eGetWhatsAppMessageTemplateOutput_template})
-var sListLinkedWhatsAppBusinessAccountsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinkedWhatsAppBusinessAccountsInput, Members: &mListLinkedWhatsAppBusinessAccountsInput, Type: smithy.ShapeTypeStructure, Ext: &eListLinkedWhatsAppBusinessAccountsInput})
-var sListLinkedWhatsAppBusinessAccountsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListLinkedWhatsAppBusinessAccountsInput_nextToken})
-var sListLinkedWhatsAppBusinessAccountsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListLinkedWhatsAppBusinessAccountsInput_maxResults})
-var sListLinkedWhatsAppBusinessAccountsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinkedWhatsAppBusinessAccountsOutput, Members: &mListLinkedWhatsAppBusinessAccountsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLinkedWhatsAppBusinessAccountsOutput})
-var sListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkedAccounts", ID: &i_LinkedWhatsAppBusinessAccountSummaryList, Members: &m_LinkedWhatsAppBusinessAccountSummaryList, Type: smithy.ShapeTypeList, Ext: &eListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts})
-var sListLinkedWhatsAppBusinessAccountsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLinkedWhatsAppBusinessAccountsOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceOutput_statusCode})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_tags})
-var sListWhatsAppFlowAssetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppFlowAssetsInput, Members: &mListWhatsAppFlowAssetsInput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppFlowAssetsInput})
-var sListWhatsAppFlowAssetsInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowAssetsInput_id})
-var sListWhatsAppFlowAssetsInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowAssetsInput_flowId})
-var sListWhatsAppFlowAssetsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowAssetsInput_nextToken})
-var sListWhatsAppFlowAssetsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListWhatsAppFlowAssetsInput_maxResults})
-var sListWhatsAppFlowAssetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppFlowAssetsOutput, Members: &mListWhatsAppFlowAssetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppFlowAssetsOutput})
-var sListWhatsAppFlowAssetsOutput_flowAssets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowAssets", ID: &i_MetaFlowAssetList, Members: &m_MetaFlowAssetList, Type: smithy.ShapeTypeList, Ext: &eListWhatsAppFlowAssetsOutput_flowAssets})
-var sListWhatsAppFlowAssetsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowAssetsOutput_nextToken})
-var sListWhatsAppFlowsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppFlowsInput, Members: &mListWhatsAppFlowsInput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppFlowsInput})
-var sListWhatsAppFlowsInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowsInput_id})
-var sListWhatsAppFlowsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowsInput_nextToken})
-var sListWhatsAppFlowsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListWhatsAppFlowsInput_maxResults})
-var sListWhatsAppFlowsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppFlowsOutput, Members: &mListWhatsAppFlowsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppFlowsOutput})
-var sListWhatsAppFlowsOutput_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_MetaFlowSummaryList, Members: &m_MetaFlowSummaryList, Type: smithy.ShapeTypeList, Ext: &eListWhatsAppFlowsOutput_flows})
-var sListWhatsAppFlowsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppFlowsOutput_nextToken})
-var sListWhatsAppMessageTemplatesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppMessageTemplatesInput, Members: &mListWhatsAppMessageTemplatesInput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppMessageTemplatesInput})
-var sListWhatsAppMessageTemplatesInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppMessageTemplatesInput_id})
-var sListWhatsAppMessageTemplatesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppMessageTemplatesInput_nextToken})
-var sListWhatsAppMessageTemplatesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListWhatsAppMessageTemplatesInput_maxResults})
-var sListWhatsAppMessageTemplatesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppMessageTemplatesOutput, Members: &mListWhatsAppMessageTemplatesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppMessageTemplatesOutput})
-var sListWhatsAppMessageTemplatesOutput_templates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templates", ID: &i_TemplateSummaryList, Members: &m_TemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListWhatsAppMessageTemplatesOutput_templates})
-var sListWhatsAppMessageTemplatesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppMessageTemplatesOutput_nextToken})
-var sListWhatsAppTemplateLibraryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppTemplateLibraryInput, Members: &mListWhatsAppTemplateLibraryInput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppTemplateLibraryInput})
-var sListWhatsAppTemplateLibraryInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppTemplateLibraryInput_nextToken})
-var sListWhatsAppTemplateLibraryInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListWhatsAppTemplateLibraryInput_maxResults})
-var sListWhatsAppTemplateLibraryInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppTemplateLibraryInput_id})
-var sListWhatsAppTemplateLibraryInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_Filter, Members: &m_Filter, Type: smithy.ShapeTypeMap, Ext: &eListWhatsAppTemplateLibraryInput_filters})
-var sListWhatsAppTemplateLibraryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWhatsAppTemplateLibraryOutput, Members: &mListWhatsAppTemplateLibraryOutput, Type: smithy.ShapeTypeStructure, Ext: &eListWhatsAppTemplateLibraryOutput})
-var sListWhatsAppTemplateLibraryOutput_metaLibraryTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaLibraryTemplates", ID: &i_MetaLibraryTemplatesList, Members: &m_MetaLibraryTemplatesList, Type: smithy.ShapeTypeList, Ext: &eListWhatsAppTemplateLibraryOutput_metaLibraryTemplates})
-var sListWhatsAppTemplateLibraryOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWhatsAppTemplateLibraryOutput_nextToken})
-var sPostWhatsAppMessageMediaInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostWhatsAppMessageMediaInput, Members: &mPostWhatsAppMessageMediaInput, Type: smithy.ShapeTypeStructure, Ext: &ePostWhatsAppMessageMediaInput})
-var sPostWhatsAppMessageMediaInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &ePostWhatsAppMessageMediaInput_originationPhoneNumberId})
-var sPostWhatsAppMessageMediaInput_sourceS3PresignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceS3PresignedUrl", ID: &iS3PresignedUrl, Members: &mS3PresignedUrl, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &ePostWhatsAppMessageMediaInput_sourceS3PresignedUrl})
-var sPostWhatsAppMessageMediaInput_sourceS3File = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceS3File", ID: &iS3File, Members: &mS3File, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &ePostWhatsAppMessageMediaInput_sourceS3File})
-var sPostWhatsAppMessageMediaOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostWhatsAppMessageMediaOutput, Members: &mPostWhatsAppMessageMediaOutput, Type: smithy.ShapeTypeStructure, Ext: &ePostWhatsAppMessageMediaOutput})
-var sPostWhatsAppMessageMediaOutput_mediaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaId", ID: &i_WhatsAppMediaId, Type: smithy.ShapeTypeString, Ext: &ePostWhatsAppMessageMediaOutput_mediaId})
-var sPublishWhatsAppFlowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishWhatsAppFlowInput, Members: &mPublishWhatsAppFlowInput, Type: smithy.ShapeTypeStructure, Ext: &ePublishWhatsAppFlowInput})
-var sPublishWhatsAppFlowInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &ePublishWhatsAppFlowInput_id})
-var sPublishWhatsAppFlowInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &ePublishWhatsAppFlowInput_flowId})
-var sPublishWhatsAppFlowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishWhatsAppFlowOutput, Type: smithy.ShapeTypeStructure, Ext: &ePublishWhatsAppFlowOutput})
-var sPutWhatsAppBusinessAccountEventDestinationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWhatsAppBusinessAccountEventDestinationsInput, Members: &mPutWhatsAppBusinessAccountEventDestinationsInput, Type: smithy.ShapeTypeStructure, Ext: &ePutWhatsAppBusinessAccountEventDestinationsInput})
-var sPutWhatsAppBusinessAccountEventDestinationsInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &ePutWhatsAppBusinessAccountEventDestinationsInput_id})
-var sPutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDestinations", ID: &i_WhatsAppBusinessAccountEventDestinations, Members: &m_WhatsAppBusinessAccountEventDestinations, Type: smithy.ShapeTypeList, Ext: &ePutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations})
-var sPutWhatsAppBusinessAccountEventDestinationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWhatsAppBusinessAccountEventDestinationsOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutWhatsAppBusinessAccountEventDestinationsOutput})
-var sPutWhatsAppBusinessPublicKeyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWhatsAppBusinessPublicKeyInput, Members: &mPutWhatsAppBusinessPublicKeyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutWhatsAppBusinessPublicKeyInput})
-var sPutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &ePutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId})
-var sPutWhatsAppBusinessPublicKeyInput_businessPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessPublicKey", ID: &i_BusinessPublicKeyPem, Type: smithy.ShapeTypeString, Ext: &ePutWhatsAppBusinessPublicKeyInput_businessPublicKey})
-var sPutWhatsAppBusinessPublicKeyInput_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &ePutWhatsAppBusinessPublicKeyInput_kmsKeyArn})
-var sPutWhatsAppBusinessPublicKeyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWhatsAppBusinessPublicKeyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutWhatsAppBusinessPublicKeyOutput})
-var sSendWhatsAppCallEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppCallEventInput, Members: &mSendWhatsAppCallEventInput, Type: smithy.ShapeTypeStructure, Ext: &eSendWhatsAppCallEventInput})
-var sSendWhatsAppCallEventInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppCallEventInput_originationPhoneNumberId})
-var sSendWhatsAppCallEventInput_metaApiVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaApiVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppCallEventInput_metaApiVersion})
-var sSendWhatsAppCallEventInput_callEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callEvent", ID: &i_WhatsAppCallEventBlob, Traits: &t46, Type: smithy.ShapeTypeBlob, Ext: &eSendWhatsAppCallEventInput_callEvent})
-var sSendWhatsAppCallEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppCallEventOutput, Members: &mSendWhatsAppCallEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eSendWhatsAppCallEventOutput})
-var sSendWhatsAppCallEventOutput_callId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppCallEventOutput_callId})
-var sSendWhatsAppConversionEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppConversionEventInput, Members: &mSendWhatsAppConversionEventInput, Type: smithy.ShapeTypeStructure, Ext: &eSendWhatsAppConversionEventInput})
-var sSendWhatsAppConversionEventInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppConversionEventInput_id})
-var sSendWhatsAppConversionEventInput_datasetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetId", ID: &i_WhatsAppDatasetId, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppConversionEventInput_datasetId})
-var sSendWhatsAppConversionEventInput_eventData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventData", ID: &i_WhatsAppConversionEventBlob, Traits: &t46, Type: smithy.ShapeTypeBlob, Ext: &eSendWhatsAppConversionEventInput_eventData})
-var sSendWhatsAppConversionEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppConversionEventOutput, Members: &mSendWhatsAppConversionEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eSendWhatsAppConversionEventOutput})
-var sSendWhatsAppConversionEventOutput_requestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppConversionEventOutput_requestId})
-var sSendWhatsAppMessageInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppMessageInput, Members: &mSendWhatsAppMessageInput, Type: smithy.ShapeTypeStructure, Ext: &eSendWhatsAppMessageInput})
-var sSendWhatsAppMessageInput_originationPhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originationPhoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppMessageInput_originationPhoneNumberId})
-var sSendWhatsAppMessageInput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_WhatsAppMessageBlob, Traits: &t46, Type: smithy.ShapeTypeBlob, Ext: &eSendWhatsAppMessageInput_message})
-var sSendWhatsAppMessageInput_metaApiVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaApiVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppMessageInput_metaApiVersion})
-var sSendWhatsAppMessageOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendWhatsAppMessageOutput, Members: &mSendWhatsAppMessageOutput, Type: smithy.ShapeTypeStructure, Ext: &eSendWhatsAppMessageOutput})
-var sSendWhatsAppMessageOutput_messageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSendWhatsAppMessageOutput_messageId})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Members: &mTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sTagResourceOutput_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTagResourceOutput_statusCode})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Members: &mUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUntagResourceOutput_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUntagResourceOutput_statusCode})
-var sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput, Members: &mUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput})
-var sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_WhatsAppPhoneNumberId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id})
-var sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callSettings", ID: &iWhatsAppCallSettings, Members: &mWhatsAppCallSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings})
-var sUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput, Members: &mUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput})
-var sUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumberId", ID: &i_WhatsAppPhoneNumberId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId})
-var sUpdateWhatsAppFlowAssetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppFlowAssetsInput, Members: &mUpdateWhatsAppFlowAssetsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppFlowAssetsInput})
-var sUpdateWhatsAppFlowAssetsInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowAssetsInput_id})
-var sUpdateWhatsAppFlowAssetsInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowAssetsInput_flowId})
-var sUpdateWhatsAppFlowAssetsInput_flowJson = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowJson", ID: &i_MetaFlowJsonBlob, Type: smithy.ShapeTypeBlob, Ext: &eUpdateWhatsAppFlowAssetsInput_flowJson})
-var sUpdateWhatsAppFlowAssetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppFlowAssetsOutput, Members: &mUpdateWhatsAppFlowAssetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppFlowAssetsOutput})
-var sUpdateWhatsAppFlowAssetsOutput_validationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationErrors", ID: &i_ValidationErrorList, Members: &m_ValidationErrorList, Type: smithy.ShapeTypeList, Ext: &eUpdateWhatsAppFlowAssetsOutput_validationErrors})
-var sUpdateWhatsAppFlowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppFlowInput, Members: &mUpdateWhatsAppFlowInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppFlowInput})
-var sUpdateWhatsAppFlowInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowInput_id})
-var sUpdateWhatsAppFlowInput_flowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowId", ID: &i_MetaFlowId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowInput_flowId})
-var sUpdateWhatsAppFlowInput_flowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowName", ID: &i_MetaFlowName, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowInput_flowName})
-var sUpdateWhatsAppFlowInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_MetaFlowCategoryList, Members: &m_MetaFlowCategoryList, Type: smithy.ShapeTypeList, Ext: &eUpdateWhatsAppFlowInput_categories})
-var sUpdateWhatsAppFlowInput_endpointUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointUri", ID: &i_MetaFlowEndpointUri, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowInput_endpointUri})
-var sUpdateWhatsAppFlowInput_metaAppId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaAppId", ID: &i_MetaFlowApplicationId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppFlowInput_metaAppId})
-var sUpdateWhatsAppFlowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppFlowOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppFlowOutput})
-var sUpdateWhatsAppMessageTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppMessageTemplateInput, Members: &mUpdateWhatsAppMessageTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppMessageTemplateInput})
-var sUpdateWhatsAppMessageTemplateInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LinkedWhatsAppBusinessAccountId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppMessageTemplateInput_id})
-var sUpdateWhatsAppMessageTemplateInput_metaTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaTemplateId", ID: &i_MetaTemplateId, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppMessageTemplateInput_metaTemplateId})
-var sUpdateWhatsAppMessageTemplateInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_MetaTemplateName, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppMessageTemplateInput_templateName})
-var sUpdateWhatsAppMessageTemplateInput_templateLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateLanguageCode", ID: &i_MetaTemplateLanguage, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppMessageTemplateInput_templateLanguageCode})
-var sUpdateWhatsAppMessageTemplateInput_parameterFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterFormat", ID: &i_MetaParameterFormat, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppMessageTemplateInput_parameterFormat})
-var sUpdateWhatsAppMessageTemplateInput_templateCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateCategory", ID: &i_MetaTemplateCategory, Type: smithy.ShapeTypeString, Ext: &eUpdateWhatsAppMessageTemplateInput_templateCategory})
-var sUpdateWhatsAppMessageTemplateInput_templateComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateComponents", ID: &i_MetaTemplateComponents, Type: smithy.ShapeTypeBlob, Ext: &eUpdateWhatsAppMessageTemplateInput_templateComponents})
-var sUpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ctaUrlLinkTrackingOptedOut", ID: &i_MetaTemplateCtaLinkTrackingOptedOut, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut})
-var sUpdateWhatsAppMessageTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWhatsAppMessageTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWhatsAppMessageTemplateOutput})
-
-var AssociateWhatsAppBusinessAccount = &sAssociateWhatsAppBusinessAccount
-
-var CreateWhatsAppDataset = &sCreateWhatsAppDataset
-
-var CreateWhatsAppFlow = &sCreateWhatsAppFlow
-
-var CreateWhatsAppMessageTemplate = &sCreateWhatsAppMessageTemplate
-
-var CreateWhatsAppMessageTemplateFromLibrary = &sCreateWhatsAppMessageTemplateFromLibrary
-
-var CreateWhatsAppMessageTemplateMedia = &sCreateWhatsAppMessageTemplateMedia
-
-var DeleteWhatsAppFlow = &sDeleteWhatsAppFlow
-
-var DeleteWhatsAppMessageMedia = &sDeleteWhatsAppMessageMedia
-
-var DeleteWhatsAppMessageTemplate = &sDeleteWhatsAppMessageTemplate
-
-var DeprecateWhatsAppFlow = &sDeprecateWhatsAppFlow
-
-var DisassociateWhatsAppBusinessAccount = &sDisassociateWhatsAppBusinessAccount
-
-var GetLinkedWhatsAppBusinessAccount = &sGetLinkedWhatsAppBusinessAccount
-
-var GetLinkedWhatsAppBusinessAccountPhoneNumber = &sGetLinkedWhatsAppBusinessAccountPhoneNumber
-
-var GetWhatsAppBusinessPublicKey = &sGetWhatsAppBusinessPublicKey
-
-var GetWhatsAppCallPermission = &sGetWhatsAppCallPermission
-
-var GetWhatsAppFlow = &sGetWhatsAppFlow
-
-var GetWhatsAppFlowPreview = &sGetWhatsAppFlowPreview
-
-var GetWhatsAppMessageMedia = &sGetWhatsAppMessageMedia
-
-var GetWhatsAppMessageTemplate = &sGetWhatsAppMessageTemplate
-
-var ListLinkedWhatsAppBusinessAccounts = &sListLinkedWhatsAppBusinessAccounts
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListWhatsAppFlowAssets = &sListWhatsAppFlowAssets
-
-var ListWhatsAppFlows = &sListWhatsAppFlows
-
-var ListWhatsAppMessageTemplates = &sListWhatsAppMessageTemplates
-
-var ListWhatsAppTemplateLibrary = &sListWhatsAppTemplateLibrary
-
-var PostWhatsAppMessageMedia = &sPostWhatsAppMessageMedia
-
-var PublishWhatsAppFlow = &sPublishWhatsAppFlow
-
-var PutWhatsAppBusinessAccountEventDestinations = &sPutWhatsAppBusinessAccountEventDestinations
-
-var PutWhatsAppBusinessPublicKey = &sPutWhatsAppBusinessPublicKey
-
-var SendWhatsAppCallEvent = &sSendWhatsAppCallEvent
-
-var SendWhatsAppConversionEvent = &sSendWhatsAppConversionEvent
-
-var SendWhatsAppMessage = &sSendWhatsAppMessage
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateLinkedWhatsAppBusinessAccountPhoneNumber = &sUpdateLinkedWhatsAppBusinessAccountPhoneNumber
-
-var UpdateWhatsAppFlow = &sUpdateWhatsAppFlow
-
-var UpdateWhatsAppFlowAssets = &sUpdateWhatsAppFlowAssets
-
-var UpdateWhatsAppMessageTemplate = &sUpdateWhatsAppMessageTemplate
-
-var _SocialMessaging = &s_SocialMessaging
-
-var AccessDeniedByMetaException = &sAccessDeniedByMetaException
-var AccessDeniedByMetaException_message = &sAccessDeniedByMetaException_message
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AddContactNumber = &s_AddContactNumber
-
-var _AddLearnMoreLink = &s_AddLearnMoreLink
-
-var _AddSecurityRecommendation = &s_AddSecurityRecommendation
-
-var _AddTrackPackageLink = &s_AddTrackPackageLink
-
-var _Arn = &s_Arn
-
-var _AssociateInProgressToken = &s_AssociateInProgressToken
-
-var _BusinessPublicKeyPem = &s_BusinessPublicKeyPem
-
-var _BusinessPublicKeySignatureStatus = &s_BusinessPublicKeySignatureStatus
-
-var _ButtonType = &s_ButtonType
-
-var _CodeExpirationMinutes = &s_CodeExpirationMinutes
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _DeleteAllLanguages = &s_DeleteAllLanguages
-
-var DependencyException = &sDependencyException
-var DependencyException_message = &sDependencyException_message
-
-var _DirectSendEnforcementStatus = &s_DirectSendEnforcementStatus
-
-var _DirectSendEnforcementStatusExpiresAt = &s_DirectSendEnforcementStatusExpiresAt
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _EventDestinationArn = &s_EventDestinationArn
-
-var _Filter = &s_Filter
-var _Filter_key = &s_Filter_key
-var _Filter_value = &s_Filter_value
-
-var _Headers = &s_Headers
-var _Headers_key = &s_Headers_key
-var _Headers_value = &s_Headers_value
-
-var _IanaTimezone = &s_IanaTimezone
-
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_message = &sInternalServiceException_message
-
-var InvalidParametersException = &sInvalidParametersException
-var InvalidParametersException_message = &sInvalidParametersException_message
-
-var _Iso8601Duration = &s_Iso8601Duration
-
-var _IsoCountryCode = &s_IsoCountryCode
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var LibraryTemplateBodyInputs = &sLibraryTemplateBodyInputs
-var LibraryTemplateBodyInputs_addContactNumber = &sLibraryTemplateBodyInputs_addContactNumber
-var LibraryTemplateBodyInputs_addLearnMoreLink = &sLibraryTemplateBodyInputs_addLearnMoreLink
-var LibraryTemplateBodyInputs_addSecurityRecommendation = &sLibraryTemplateBodyInputs_addSecurityRecommendation
-var LibraryTemplateBodyInputs_addTrackPackageLink = &sLibraryTemplateBodyInputs_addTrackPackageLink
-var LibraryTemplateBodyInputs_codeExpirationMinutes = &sLibraryTemplateBodyInputs_codeExpirationMinutes
-
-var LibraryTemplateButtonInput = &sLibraryTemplateButtonInput
-var LibraryTemplateButtonInput_type = &sLibraryTemplateButtonInput_type
-var LibraryTemplateButtonInput_phoneNumber = &sLibraryTemplateButtonInput_phoneNumber
-var LibraryTemplateButtonInput_url = &sLibraryTemplateButtonInput_url
-var LibraryTemplateButtonInput_otpType = &sLibraryTemplateButtonInput_otpType
-var LibraryTemplateButtonInput_zeroTapTermsAccepted = &sLibraryTemplateButtonInput_zeroTapTermsAccepted
-var LibraryTemplateButtonInput_supportedApps = &sLibraryTemplateButtonInput_supportedApps
-
-var LibraryTemplateButtonList = &sLibraryTemplateButtonList
-var LibraryTemplateButtonList_type = &sLibraryTemplateButtonList_type
-var LibraryTemplateButtonList_text = &sLibraryTemplateButtonList_text
-var LibraryTemplateButtonList_phoneNumber = &sLibraryTemplateButtonList_phoneNumber
-var LibraryTemplateButtonList_url = &sLibraryTemplateButtonList_url
-var LibraryTemplateButtonList_otpType = &sLibraryTemplateButtonList_otpType
-var LibraryTemplateButtonList_zeroTapTermsAccepted = &sLibraryTemplateButtonList_zeroTapTermsAccepted
-var LibraryTemplateButtonList_supportedApps = &sLibraryTemplateButtonList_supportedApps
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _LinkedAccountWithIncompleteSetup = &s_LinkedAccountWithIncompleteSetup
-var _LinkedAccountWithIncompleteSetup_key = &s_LinkedAccountWithIncompleteSetup_key
-var _LinkedAccountWithIncompleteSetup_value = &s_LinkedAccountWithIncompleteSetup_value
-
-var LinkedWhatsAppBusinessAccount = &sLinkedWhatsAppBusinessAccount
-var LinkedWhatsAppBusinessAccount_arn = &sLinkedWhatsAppBusinessAccount_arn
-var LinkedWhatsAppBusinessAccount_id = &sLinkedWhatsAppBusinessAccount_id
-var LinkedWhatsAppBusinessAccount_wabaId = &sLinkedWhatsAppBusinessAccount_wabaId
-var LinkedWhatsAppBusinessAccount_registrationStatus = &sLinkedWhatsAppBusinessAccount_registrationStatus
-var LinkedWhatsAppBusinessAccount_linkDate = &sLinkedWhatsAppBusinessAccount_linkDate
-var LinkedWhatsAppBusinessAccount_wabaName = &sLinkedWhatsAppBusinessAccount_wabaName
-var LinkedWhatsAppBusinessAccount_eventDestinations = &sLinkedWhatsAppBusinessAccount_eventDestinations
-var LinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus = &sLinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus
-var LinkedWhatsAppBusinessAccount_directSendEnforcementStatus = &sLinkedWhatsAppBusinessAccount_directSendEnforcementStatus
-var LinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt = &sLinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt
-var LinkedWhatsAppBusinessAccount_datasetId = &sLinkedWhatsAppBusinessAccount_datasetId
-var LinkedWhatsAppBusinessAccount_phoneNumbers = &sLinkedWhatsAppBusinessAccount_phoneNumbers
-
-var _LinkedWhatsAppBusinessAccountArn = &s_LinkedWhatsAppBusinessAccountArn
-
-var _LinkedWhatsAppBusinessAccountId = &s_LinkedWhatsAppBusinessAccountId
-
-var LinkedWhatsAppBusinessAccountIdMetaData = &sLinkedWhatsAppBusinessAccountIdMetaData
-var LinkedWhatsAppBusinessAccountIdMetaData_accountName = &sLinkedWhatsAppBusinessAccountIdMetaData_accountName
-var LinkedWhatsAppBusinessAccountIdMetaData_registrationStatus = &sLinkedWhatsAppBusinessAccountIdMetaData_registrationStatus
-var LinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers = &sLinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers
-var LinkedWhatsAppBusinessAccountIdMetaData_wabaId = &sLinkedWhatsAppBusinessAccountIdMetaData_wabaId
-
-var LinkedWhatsAppBusinessAccountSummary = &sLinkedWhatsAppBusinessAccountSummary
-var LinkedWhatsAppBusinessAccountSummary_arn = &sLinkedWhatsAppBusinessAccountSummary_arn
-var LinkedWhatsAppBusinessAccountSummary_id = &sLinkedWhatsAppBusinessAccountSummary_id
-var LinkedWhatsAppBusinessAccountSummary_wabaId = &sLinkedWhatsAppBusinessAccountSummary_wabaId
-var LinkedWhatsAppBusinessAccountSummary_registrationStatus = &sLinkedWhatsAppBusinessAccountSummary_registrationStatus
-var LinkedWhatsAppBusinessAccountSummary_linkDate = &sLinkedWhatsAppBusinessAccountSummary_linkDate
-var LinkedWhatsAppBusinessAccountSummary_wabaName = &sLinkedWhatsAppBusinessAccountSummary_wabaName
-var LinkedWhatsAppBusinessAccountSummary_eventDestinations = &sLinkedWhatsAppBusinessAccountSummary_eventDestinations
-var LinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus = &sLinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus
-var LinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus = &sLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus
-var LinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt = &sLinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt
-var LinkedWhatsAppBusinessAccountSummary_datasetId = &sLinkedWhatsAppBusinessAccountSummary_datasetId
-
-var _LinkedWhatsAppBusinessAccountSummaryList = &s_LinkedWhatsAppBusinessAccountSummaryList
-var _LinkedWhatsAppBusinessAccountSummaryList_member = &s_LinkedWhatsAppBusinessAccountSummaryList_member
-
-var _LinkedWhatsAppPhoneNumberArn = &s_LinkedWhatsAppPhoneNumberArn
-
-var _MaxResults = &s_MaxResults
-
-var _MetaFlowApplicationId = &s_MetaFlowApplicationId
-
-var MetaFlowApplicationInfo = &sMetaFlowApplicationInfo
-var MetaFlowApplicationInfo_link = &sMetaFlowApplicationInfo_link
-var MetaFlowApplicationInfo_name = &sMetaFlowApplicationInfo_name
-var MetaFlowApplicationInfo_id = &sMetaFlowApplicationInfo_id
-
-var _MetaFlowApplicationLink = &s_MetaFlowApplicationLink
-
-var _MetaFlowApplicationName = &s_MetaFlowApplicationName
-
-var MetaFlowAsset = &sMetaFlowAsset
-var MetaFlowAsset_name = &sMetaFlowAsset_name
-var MetaFlowAsset_assetType = &sMetaFlowAsset_assetType
-var MetaFlowAsset_downloadUrl = &sMetaFlowAsset_downloadUrl
-
-var _MetaFlowAssetDownloadUrl = &s_MetaFlowAssetDownloadUrl
-
-var _MetaFlowAssetList = &s_MetaFlowAssetList
-var _MetaFlowAssetList_member = &s_MetaFlowAssetList_member
-
-var _MetaFlowAssetName = &s_MetaFlowAssetName
-
-var _MetaFlowAssetType = &s_MetaFlowAssetType
-
-var MetaFlowCategory = &sMetaFlowCategory
-var MetaFlowCategory_SIGN_UP = &sMetaFlowCategory_SIGN_UP
-var MetaFlowCategory_SIGN_IN = &sMetaFlowCategory_SIGN_IN
-var MetaFlowCategory_APPOINTMENT_BOOKING = &sMetaFlowCategory_APPOINTMENT_BOOKING
-var MetaFlowCategory_LEAD_GENERATION = &sMetaFlowCategory_LEAD_GENERATION
-var MetaFlowCategory_SHOPPING = &sMetaFlowCategory_SHOPPING
-var MetaFlowCategory_CONTACT_US = &sMetaFlowCategory_CONTACT_US
-var MetaFlowCategory_CUSTOMER_SUPPORT = &sMetaFlowCategory_CUSTOMER_SUPPORT
-var MetaFlowCategory_SURVEY = &sMetaFlowCategory_SURVEY
-var MetaFlowCategory_OTHER = &sMetaFlowCategory_OTHER
-
-var _MetaFlowCategoryList = &s_MetaFlowCategoryList
-var _MetaFlowCategoryList_member = &s_MetaFlowCategoryList_member
-
-var _MetaFlowDataApiVersion = &s_MetaFlowDataApiVersion
-
-var _MetaFlowEndpointUri = &s_MetaFlowEndpointUri
-
-var MetaFlowHealthEntity = &sMetaFlowHealthEntity
-var MetaFlowHealthEntity_entityType = &sMetaFlowHealthEntity_entityType
-var MetaFlowHealthEntity_id = &sMetaFlowHealthEntity_id
-var MetaFlowHealthEntity_canSendMessage = &sMetaFlowHealthEntity_canSendMessage
-
-var _MetaFlowHealthEntityList = &s_MetaFlowHealthEntityList
-var _MetaFlowHealthEntityList_member = &s_MetaFlowHealthEntityList_member
-
-var _MetaFlowHealthEntityType = &s_MetaFlowHealthEntityType
-
-var MetaFlowHealthStatus = &sMetaFlowHealthStatus
-var MetaFlowHealthStatus_canSendMessage = &sMetaFlowHealthStatus_canSendMessage
-var MetaFlowHealthStatus_entities = &sMetaFlowHealthStatus_entities
-
-var _MetaFlowHealthStatusAvailability = &s_MetaFlowHealthStatusAvailability
-
-var _MetaFlowId = &s_MetaFlowId
-
-var _MetaFlowJsonBlob = &s_MetaFlowJsonBlob
-
-var _MetaFlowJsonVersion = &s_MetaFlowJsonVersion
-
-var _MetaFlowName = &s_MetaFlowName
-
-var MetaFlowPreviewInfo = &sMetaFlowPreviewInfo
-var MetaFlowPreviewInfo_previewUrl = &sMetaFlowPreviewInfo_previewUrl
-var MetaFlowPreviewInfo_expiresAt = &sMetaFlowPreviewInfo_expiresAt
-
-var _MetaFlowPreviewUrl = &s_MetaFlowPreviewUrl
-
-var _MetaFlowStatus = &s_MetaFlowStatus
-
-var MetaFlowSummary = &sMetaFlowSummary
-var MetaFlowSummary_flowId = &sMetaFlowSummary_flowId
-var MetaFlowSummary_flowName = &sMetaFlowSummary_flowName
-var MetaFlowSummary_flowStatus = &sMetaFlowSummary_flowStatus
-var MetaFlowSummary_flowCategories = &sMetaFlowSummary_flowCategories
-var MetaFlowSummary_validationErrors = &sMetaFlowSummary_validationErrors
-
-var _MetaFlowSummaryList = &s_MetaFlowSummaryList
-var _MetaFlowSummaryList_member = &s_MetaFlowSummaryList_member
-
-var _MetaFlowTimestamp = &s_MetaFlowTimestamp
-
-var _MetaFlowValidationError = &s_MetaFlowValidationError
-
-var _MetaFlowWabaCurrency = &s_MetaFlowWabaCurrency
-
-var _MetaFlowWabaTemplateNamespace = &s_MetaFlowWabaTemplateNamespace
-
-var _MetaFlowWabaTimezoneId = &s_MetaFlowWabaTimezoneId
-
-var MetaFlowWhatsAppBusinessAccountInfo = &sMetaFlowWhatsAppBusinessAccountInfo
-var MetaFlowWhatsAppBusinessAccountInfo_id = &sMetaFlowWhatsAppBusinessAccountInfo_id
-var MetaFlowWhatsAppBusinessAccountInfo_name = &sMetaFlowWhatsAppBusinessAccountInfo_name
-var MetaFlowWhatsAppBusinessAccountInfo_currency = &sMetaFlowWhatsAppBusinessAccountInfo_currency
-var MetaFlowWhatsAppBusinessAccountInfo_timezoneId = &sMetaFlowWhatsAppBusinessAccountInfo_timezoneId
-var MetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace = &sMetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace
-
-var _MetaIndustries = &s_MetaIndustries
-var _MetaIndustries_member = &s_MetaIndustries_member
-
-var _MetaIndustry = &s_MetaIndustry
-
-var MetaLibraryTemplate = &sMetaLibraryTemplate
-var MetaLibraryTemplate_templateName = &sMetaLibraryTemplate_templateName
-var MetaLibraryTemplate_libraryTemplateName = &sMetaLibraryTemplate_libraryTemplateName
-var MetaLibraryTemplate_templateCategory = &sMetaLibraryTemplate_templateCategory
-var MetaLibraryTemplate_templateLanguage = &sMetaLibraryTemplate_templateLanguage
-var MetaLibraryTemplate_libraryTemplateButtonInputs = &sMetaLibraryTemplate_libraryTemplateButtonInputs
-var MetaLibraryTemplate_libraryTemplateBodyInputs = &sMetaLibraryTemplate_libraryTemplateBodyInputs
-
-var _MetaLibraryTemplateButtonInputs = &s_MetaLibraryTemplateButtonInputs
-var _MetaLibraryTemplateButtonInputs_member = &s_MetaLibraryTemplateButtonInputs_member
-
-var _MetaLibraryTemplateButtonList = &s_MetaLibraryTemplateButtonList
-var _MetaLibraryTemplateButtonList_member = &s_MetaLibraryTemplateButtonList_member
-
-var MetaLibraryTemplateDefinition = &sMetaLibraryTemplateDefinition
-var MetaLibraryTemplateDefinition_templateName = &sMetaLibraryTemplateDefinition_templateName
-var MetaLibraryTemplateDefinition_templateLanguage = &sMetaLibraryTemplateDefinition_templateLanguage
-var MetaLibraryTemplateDefinition_templateCategory = &sMetaLibraryTemplateDefinition_templateCategory
-var MetaLibraryTemplateDefinition_templateTopic = &sMetaLibraryTemplateDefinition_templateTopic
-var MetaLibraryTemplateDefinition_templateUseCase = &sMetaLibraryTemplateDefinition_templateUseCase
-var MetaLibraryTemplateDefinition_templateIndustry = &sMetaLibraryTemplateDefinition_templateIndustry
-var MetaLibraryTemplateDefinition_templateHeader = &sMetaLibraryTemplateDefinition_templateHeader
-var MetaLibraryTemplateDefinition_templateBody = &sMetaLibraryTemplateDefinition_templateBody
-var MetaLibraryTemplateDefinition_templateButtons = &sMetaLibraryTemplateDefinition_templateButtons
-var MetaLibraryTemplateDefinition_templateId = &sMetaLibraryTemplateDefinition_templateId
-var MetaLibraryTemplateDefinition_templateBodyExampleParams = &sMetaLibraryTemplateDefinition_templateBodyExampleParams
-
-var _MetaLibraryTemplatesList = &s_MetaLibraryTemplatesList
-var _MetaLibraryTemplatesList_member = &s_MetaLibraryTemplatesList_member
-
-var _MetaParameterFormat = &s_MetaParameterFormat
-
-var _MetaTemplate = &s_MetaTemplate
-
-var _MetaTemplateBody = &s_MetaTemplateBody
-
-var _MetaTemplateBodyExampleParams = &s_MetaTemplateBodyExampleParams
-var _MetaTemplateBodyExampleParams_member = &s_MetaTemplateBodyExampleParams_member
-
-var _MetaTemplateCategory = &s_MetaTemplateCategory
-
-var _MetaTemplateComponents = &s_MetaTemplateComponents
-
-var _MetaTemplateCtaLinkTrackingOptedOut = &s_MetaTemplateCtaLinkTrackingOptedOut
-
-var _MetaTemplateDefinition = &s_MetaTemplateDefinition
-
-var _MetaTemplateHeader = &s_MetaTemplateHeader
-
-var _MetaTemplateId = &s_MetaTemplateId
-
-var _MetaTemplateLanguage = &s_MetaTemplateLanguage
-
-var _MetaTemplateName = &s_MetaTemplateName
-
-var _MetaTemplateQualityScore = &s_MetaTemplateQualityScore
-
-var _MetaTemplateSource = &s_MetaTemplateSource
-
-var _MetaTemplateStatus = &s_MetaTemplateStatus
-
-var _MetaTemplateTopic = &s_MetaTemplateTopic
-
-var _MetaTemplateUseCase = &s_MetaTemplateUseCase
-
-var _MetaText = &s_MetaText
-
-var _MetaUrl = &s_MetaUrl
-
-var _MetaUrlWithSuffixExample = &s_MetaUrlWithSuffixExample
-var _MetaUrlWithSuffixExample_key = &s_MetaUrlWithSuffixExample_key
-var _MetaUrlWithSuffixExample_value = &s_MetaUrlWithSuffixExample_value
-
-var _NextToken = &s_NextToken
-
-var _OtpType = &s_OtpType
-
-var _PhoneNumber = &s_PhoneNumber
-
-var RegistrationStatus = &sRegistrationStatus
-var RegistrationStatus_COMPLETE = &sRegistrationStatus_COMPLETE
-var RegistrationStatus_INCOMPLETE = &sRegistrationStatus_INCOMPLETE
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var S3File = &sS3File
-var S3File_bucketName = &sS3File_bucketName
-var S3File_key = &sS3File_key
-
-var S3PresignedUrl = &sS3PresignedUrl
-var S3PresignedUrl_url = &sS3PresignedUrl_url
-var S3PresignedUrl_headers = &sS3PresignedUrl_headers
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _SupportedApp = &s_SupportedApp
-var _SupportedApp_key = &s_SupportedApp_key
-var _SupportedApp_value = &s_SupportedApp_value
-
-var _SupportedApps = &s_SupportedApps
-var _SupportedApps_member = &s_SupportedApps_member
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TemplateSummary = &sTemplateSummary
-var TemplateSummary_templateName = &sTemplateSummary_templateName
-var TemplateSummary_metaTemplateId = &sTemplateSummary_metaTemplateId
-var TemplateSummary_templateStatus = &sTemplateSummary_templateStatus
-var TemplateSummary_templateQualityScore = &sTemplateSummary_templateQualityScore
-var TemplateSummary_templateLanguage = &sTemplateSummary_templateLanguage
-var TemplateSummary_templateCategory = &sTemplateSummary_templateCategory
-var TemplateSummary_templateSource = &sTemplateSummary_templateSource
-var TemplateSummary_correctCategory = &sTemplateSummary_correctCategory
-
-var _TemplateSummaryList = &s_TemplateSummaryList
-var _TemplateSummaryList_member = &s_TemplateSummaryList_member
-
-var ThrottledRequestException = &sThrottledRequestException
-var ThrottledRequestException_message = &sThrottledRequestException_message
-
-var _TwoFactorPin = &s_TwoFactorPin
-
-var _ValidationErrorList = &s_ValidationErrorList
-var _ValidationErrorList_member = &s_ValidationErrorList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var WabaPhoneNumberSetupFinalization = &sWabaPhoneNumberSetupFinalization
-var WabaPhoneNumberSetupFinalization_id = &sWabaPhoneNumberSetupFinalization_id
-var WabaPhoneNumberSetupFinalization_twoFactorPin = &sWabaPhoneNumberSetupFinalization_twoFactorPin
-var WabaPhoneNumberSetupFinalization_dataLocalizationRegion = &sWabaPhoneNumberSetupFinalization_dataLocalizationRegion
-var WabaPhoneNumberSetupFinalization_tags = &sWabaPhoneNumberSetupFinalization_tags
-
-var _WabaPhoneNumberSetupFinalizationList = &s_WabaPhoneNumberSetupFinalizationList
-var _WabaPhoneNumberSetupFinalizationList_member = &s_WabaPhoneNumberSetupFinalizationList_member
-
-var WabaSetupFinalization = &sWabaSetupFinalization
-var WabaSetupFinalization_id = &sWabaSetupFinalization_id
-var WabaSetupFinalization_eventDestinations = &sWabaSetupFinalization_eventDestinations
-var WabaSetupFinalization_tags = &sWabaSetupFinalization_tags
-
-var WhatsAppBusinessAccountEventDestination = &sWhatsAppBusinessAccountEventDestination
-var WhatsAppBusinessAccountEventDestination_eventDestinationArn = &sWhatsAppBusinessAccountEventDestination_eventDestinationArn
-var WhatsAppBusinessAccountEventDestination_roleArn = &sWhatsAppBusinessAccountEventDestination_roleArn
-
-var _WhatsAppBusinessAccountEventDestinations = &s_WhatsAppBusinessAccountEventDestinations
-var _WhatsAppBusinessAccountEventDestinations_member = &s_WhatsAppBusinessAccountEventDestinations_member
-
-var _WhatsAppBusinessAccountId = &s_WhatsAppBusinessAccountId
-
-var _WhatsAppBusinessAccountLinkDate = &s_WhatsAppBusinessAccountLinkDate
-
-var _WhatsAppBusinessAccountMarketingMessagesOnboardingStatus = &s_WhatsAppBusinessAccountMarketingMessagesOnboardingStatus
-
-var _WhatsAppBusinessAccountName = &s_WhatsAppBusinessAccountName
-
-var _WhatsAppBusinessScopedUserId = &s_WhatsAppBusinessScopedUserId
-
-var _WhatsAppCallbackPermissionStatus = &s_WhatsAppCallbackPermissionStatus
-
-var _WhatsAppCallEventBlob = &s_WhatsAppCallEventBlob
-
-var WhatsAppCallHours = &sWhatsAppCallHours
-var WhatsAppCallHours_enabled = &sWhatsAppCallHours_enabled
-var WhatsAppCallHours_timezone = &sWhatsAppCallHours_timezone
-var WhatsAppCallHours_weeklyOperatingHours = &sWhatsAppCallHours_weeklyOperatingHours
-var WhatsAppCallHours_holidaySchedule = &sWhatsAppCallHours_holidaySchedule
-
-var _WhatsAppCallIconVisibility = &s_WhatsAppCallIconVisibility
-
-var WhatsAppCallPermission = &sWhatsAppCallPermission
-var WhatsAppCallPermission_status = &sWhatsAppCallPermission_status
-var WhatsAppCallPermission_expirationTime = &sWhatsAppCallPermission_expirationTime
-
-var WhatsAppCallPermissionAction = &sWhatsAppCallPermissionAction
-var WhatsAppCallPermissionAction_actionName = &sWhatsAppCallPermissionAction_actionName
-var WhatsAppCallPermissionAction_canPerformAction = &sWhatsAppCallPermissionAction_canPerformAction
-var WhatsAppCallPermissionAction_limits = &sWhatsAppCallPermissionAction_limits
-
-var _WhatsAppCallPermissionActionList = &s_WhatsAppCallPermissionActionList
-var _WhatsAppCallPermissionActionList_member = &s_WhatsAppCallPermissionActionList_member
-
-var _WhatsAppCallPermissionActionName = &s_WhatsAppCallPermissionActionName
-
-var WhatsAppCallPermissionLimit = &sWhatsAppCallPermissionLimit
-var WhatsAppCallPermissionLimit_timePeriod = &sWhatsAppCallPermissionLimit_timePeriod
-var WhatsAppCallPermissionLimit_maxAllowed = &sWhatsAppCallPermissionLimit_maxAllowed
-var WhatsAppCallPermissionLimit_currentUsage = &sWhatsAppCallPermissionLimit_currentUsage
-var WhatsAppCallPermissionLimit_limitExpirationTime = &sWhatsAppCallPermissionLimit_limitExpirationTime
-
-var _WhatsAppCallPermissionLimitList = &s_WhatsAppCallPermissionLimitList
-var _WhatsAppCallPermissionLimitList_member = &s_WhatsAppCallPermissionLimitList_member
-
-var _WhatsAppCallPermissionStatus = &s_WhatsAppCallPermissionStatus
-
-var WhatsAppCallSettings = &sWhatsAppCallSettings
-var WhatsAppCallSettings_callEnabled = &sWhatsAppCallSettings_callEnabled
-var WhatsAppCallSettings_callHours = &sWhatsAppCallSettings_callHours
-var WhatsAppCallSettings_callIconVisibility = &sWhatsAppCallSettings_callIconVisibility
-var WhatsAppCallSettings_callbackPermissionStatus = &sWhatsAppCallSettings_callbackPermissionStatus
-
-var _WhatsAppConversionEventBlob = &s_WhatsAppConversionEventBlob
-
-var _WhatsAppDatasetId = &s_WhatsAppDatasetId
-
-var _WhatsAppDate = &s_WhatsAppDate
-
-var WhatsAppDayOfWeek = &sWhatsAppDayOfWeek
-var WhatsAppDayOfWeek_MONDAY = &sWhatsAppDayOfWeek_MONDAY
-var WhatsAppDayOfWeek_TUESDAY = &sWhatsAppDayOfWeek_TUESDAY
-var WhatsAppDayOfWeek_WEDNESDAY = &sWhatsAppDayOfWeek_WEDNESDAY
-var WhatsAppDayOfWeek_THURSDAY = &sWhatsAppDayOfWeek_THURSDAY
-var WhatsAppDayOfWeek_FRIDAY = &sWhatsAppDayOfWeek_FRIDAY
-var WhatsAppDayOfWeek_SATURDAY = &sWhatsAppDayOfWeek_SATURDAY
-var WhatsAppDayOfWeek_SUNDAY = &sWhatsAppDayOfWeek_SUNDAY
-
-var _WhatsAppDestinationPhoneNumber = &s_WhatsAppDestinationPhoneNumber
-
-var _WhatsAppDisplayPhoneNumber = &s_WhatsAppDisplayPhoneNumber
-
-var WhatsAppHolidayScheduleEntry = &sWhatsAppHolidayScheduleEntry
-var WhatsAppHolidayScheduleEntry_date = &sWhatsAppHolidayScheduleEntry_date
-var WhatsAppHolidayScheduleEntry_startTime = &sWhatsAppHolidayScheduleEntry_startTime
-var WhatsAppHolidayScheduleEntry_endTime = &sWhatsAppHolidayScheduleEntry_endTime
-
-var _WhatsAppHolidayScheduleList = &s_WhatsAppHolidayScheduleList
-var _WhatsAppHolidayScheduleList_member = &s_WhatsAppHolidayScheduleList_member
-
-var _WhatsAppMediaId = &s_WhatsAppMediaId
-
-var _WhatsAppMessageBlob = &s_WhatsAppMessageBlob
-
-var _WhatsAppPhoneNumber = &s_WhatsAppPhoneNumber
-
-var WhatsAppPhoneNumberDetail = &sWhatsAppPhoneNumberDetail
-var WhatsAppPhoneNumberDetail_arn = &sWhatsAppPhoneNumberDetail_arn
-var WhatsAppPhoneNumberDetail_phoneNumber = &sWhatsAppPhoneNumberDetail_phoneNumber
-var WhatsAppPhoneNumberDetail_phoneNumberId = &sWhatsAppPhoneNumberDetail_phoneNumberId
-var WhatsAppPhoneNumberDetail_metaPhoneNumberId = &sWhatsAppPhoneNumberDetail_metaPhoneNumberId
-var WhatsAppPhoneNumberDetail_displayPhoneNumberName = &sWhatsAppPhoneNumberDetail_displayPhoneNumberName
-var WhatsAppPhoneNumberDetail_displayPhoneNumber = &sWhatsAppPhoneNumberDetail_displayPhoneNumber
-var WhatsAppPhoneNumberDetail_qualityRating = &sWhatsAppPhoneNumberDetail_qualityRating
-var WhatsAppPhoneNumberDetail_dataLocalizationRegion = &sWhatsAppPhoneNumberDetail_dataLocalizationRegion
-
-var _WhatsAppPhoneNumberDetailList = &s_WhatsAppPhoneNumberDetailList
-var _WhatsAppPhoneNumberDetailList_member = &s_WhatsAppPhoneNumberDetailList_member
-
-var _WhatsAppPhoneNumberId = &s_WhatsAppPhoneNumberId
-
-var _WhatsAppPhoneNumberName = &s_WhatsAppPhoneNumberName
-
-var _WhatsAppPhoneNumberQualityRating = &s_WhatsAppPhoneNumberQualityRating
-
-var WhatsAppPhoneNumberSummary = &sWhatsAppPhoneNumberSummary
-var WhatsAppPhoneNumberSummary_arn = &sWhatsAppPhoneNumberSummary_arn
-var WhatsAppPhoneNumberSummary_phoneNumber = &sWhatsAppPhoneNumberSummary_phoneNumber
-var WhatsAppPhoneNumberSummary_phoneNumberId = &sWhatsAppPhoneNumberSummary_phoneNumberId
-var WhatsAppPhoneNumberSummary_metaPhoneNumberId = &sWhatsAppPhoneNumberSummary_metaPhoneNumberId
-var WhatsAppPhoneNumberSummary_displayPhoneNumberName = &sWhatsAppPhoneNumberSummary_displayPhoneNumberName
-var WhatsAppPhoneNumberSummary_displayPhoneNumber = &sWhatsAppPhoneNumberSummary_displayPhoneNumber
-var WhatsAppPhoneNumberSummary_qualityRating = &sWhatsAppPhoneNumberSummary_qualityRating
-var WhatsAppPhoneNumberSummary_dataLocalizationRegion = &sWhatsAppPhoneNumberSummary_dataLocalizationRegion
-
-var _WhatsAppPhoneNumberSummaryList = &s_WhatsAppPhoneNumberSummaryList
-var _WhatsAppPhoneNumberSummaryList_member = &s_WhatsAppPhoneNumberSummaryList_member
-
-var WhatsAppSetupFinalization = &sWhatsAppSetupFinalization
-var WhatsAppSetupFinalization_associateInProgressToken = &sWhatsAppSetupFinalization_associateInProgressToken
-var WhatsAppSetupFinalization_phoneNumbers = &sWhatsAppSetupFinalization_phoneNumbers
-var WhatsAppSetupFinalization_phoneNumberParent = &sWhatsAppSetupFinalization_phoneNumberParent
-var WhatsAppSetupFinalization_waba = &sWhatsAppSetupFinalization_waba
-
-var WhatsAppSignupCallback = &sWhatsAppSignupCallback
-var WhatsAppSignupCallback_accessToken = &sWhatsAppSignupCallback_accessToken
-var WhatsAppSignupCallback_callbackUrl = &sWhatsAppSignupCallback_callbackUrl
-
-var WhatsAppSignupCallbackResult = &sWhatsAppSignupCallbackResult
-var WhatsAppSignupCallbackResult_associateInProgressToken = &sWhatsAppSignupCallbackResult_associateInProgressToken
-var WhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup = &sWhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup
-
-var WhatsAppTimeOfDay = &sWhatsAppTimeOfDay
-var WhatsAppTimeOfDay_hours = &sWhatsAppTimeOfDay_hours
-var WhatsAppTimeOfDay_minutes = &sWhatsAppTimeOfDay_minutes
-
-var WhatsAppWeeklyOperatingHoursEntry = &sWhatsAppWeeklyOperatingHoursEntry
-var WhatsAppWeeklyOperatingHoursEntry_dayOfWeek = &sWhatsAppWeeklyOperatingHoursEntry_dayOfWeek
-var WhatsAppWeeklyOperatingHoursEntry_openTime = &sWhatsAppWeeklyOperatingHoursEntry_openTime
-var WhatsAppWeeklyOperatingHoursEntry_closeTime = &sWhatsAppWeeklyOperatingHoursEntry_closeTime
-
-var _WhatsAppWeeklyOperatingHoursList = &s_WhatsAppWeeklyOperatingHoursList
-var _WhatsAppWeeklyOperatingHoursList_member = &s_WhatsAppWeeklyOperatingHoursList_member
-
-var _ZeroTapTermsAccepted = &s_ZeroTapTermsAccepted
-
-var AssociateWhatsAppBusinessAccountInput = &sAssociateWhatsAppBusinessAccountInput
-var AssociateWhatsAppBusinessAccountInput_signupCallback = &sAssociateWhatsAppBusinessAccountInput_signupCallback
-var AssociateWhatsAppBusinessAccountInput_setupFinalization = &sAssociateWhatsAppBusinessAccountInput_setupFinalization
-
-var AssociateWhatsAppBusinessAccountOutput = &sAssociateWhatsAppBusinessAccountOutput
-var AssociateWhatsAppBusinessAccountOutput_signupCallbackResult = &sAssociateWhatsAppBusinessAccountOutput_signupCallbackResult
-var AssociateWhatsAppBusinessAccountOutput_statusCode = &sAssociateWhatsAppBusinessAccountOutput_statusCode
-var AssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId = &sAssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId
-
-var CreateWhatsAppDatasetInput = &sCreateWhatsAppDatasetInput
-var CreateWhatsAppDatasetInput_id = &sCreateWhatsAppDatasetInput_id
-
-var CreateWhatsAppDatasetOutput = &sCreateWhatsAppDatasetOutput
-var CreateWhatsAppDatasetOutput_datasetId = &sCreateWhatsAppDatasetOutput_datasetId
-
-var CreateWhatsAppFlowInput = &sCreateWhatsAppFlowInput
-var CreateWhatsAppFlowInput_id = &sCreateWhatsAppFlowInput_id
-var CreateWhatsAppFlowInput_flowName = &sCreateWhatsAppFlowInput_flowName
-var CreateWhatsAppFlowInput_categories = &sCreateWhatsAppFlowInput_categories
-var CreateWhatsAppFlowInput_flowJson = &sCreateWhatsAppFlowInput_flowJson
-var CreateWhatsAppFlowInput_publish = &sCreateWhatsAppFlowInput_publish
-var CreateWhatsAppFlowInput_cloneFlowId = &sCreateWhatsAppFlowInput_cloneFlowId
-var CreateWhatsAppFlowInput_endpointUri = &sCreateWhatsAppFlowInput_endpointUri
-
-var CreateWhatsAppFlowOutput = &sCreateWhatsAppFlowOutput
-var CreateWhatsAppFlowOutput_flowId = &sCreateWhatsAppFlowOutput_flowId
-var CreateWhatsAppFlowOutput_validationErrors = &sCreateWhatsAppFlowOutput_validationErrors
-
-var CreateWhatsAppMessageTemplateFromLibraryInput = &sCreateWhatsAppMessageTemplateFromLibraryInput
-var CreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate = &sCreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate
-var CreateWhatsAppMessageTemplateFromLibraryInput_id = &sCreateWhatsAppMessageTemplateFromLibraryInput_id
-
-var CreateWhatsAppMessageTemplateFromLibraryOutput = &sCreateWhatsAppMessageTemplateFromLibraryOutput
-var CreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId = &sCreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId
-var CreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus = &sCreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus
-var CreateWhatsAppMessageTemplateFromLibraryOutput_category = &sCreateWhatsAppMessageTemplateFromLibraryOutput_category
-
-var CreateWhatsAppMessageTemplateInput = &sCreateWhatsAppMessageTemplateInput
-var CreateWhatsAppMessageTemplateInput_templateDefinition = &sCreateWhatsAppMessageTemplateInput_templateDefinition
-var CreateWhatsAppMessageTemplateInput_id = &sCreateWhatsAppMessageTemplateInput_id
-
-var CreateWhatsAppMessageTemplateMediaInput = &sCreateWhatsAppMessageTemplateMediaInput
-var CreateWhatsAppMessageTemplateMediaInput_id = &sCreateWhatsAppMessageTemplateMediaInput_id
-var CreateWhatsAppMessageTemplateMediaInput_sourceS3File = &sCreateWhatsAppMessageTemplateMediaInput_sourceS3File
-
-var CreateWhatsAppMessageTemplateMediaOutput = &sCreateWhatsAppMessageTemplateMediaOutput
-var CreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle = &sCreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle
-
-var CreateWhatsAppMessageTemplateOutput = &sCreateWhatsAppMessageTemplateOutput
-var CreateWhatsAppMessageTemplateOutput_metaTemplateId = &sCreateWhatsAppMessageTemplateOutput_metaTemplateId
-var CreateWhatsAppMessageTemplateOutput_templateStatus = &sCreateWhatsAppMessageTemplateOutput_templateStatus
-var CreateWhatsAppMessageTemplateOutput_category = &sCreateWhatsAppMessageTemplateOutput_category
-
-var DeleteWhatsAppFlowInput = &sDeleteWhatsAppFlowInput
-var DeleteWhatsAppFlowInput_id = &sDeleteWhatsAppFlowInput_id
-var DeleteWhatsAppFlowInput_flowId = &sDeleteWhatsAppFlowInput_flowId
-
-var DeleteWhatsAppFlowOutput = &sDeleteWhatsAppFlowOutput
-
-var DeleteWhatsAppMessageMediaInput = &sDeleteWhatsAppMessageMediaInput
-var DeleteWhatsAppMessageMediaInput_mediaId = &sDeleteWhatsAppMessageMediaInput_mediaId
-var DeleteWhatsAppMessageMediaInput_originationPhoneNumberId = &sDeleteWhatsAppMessageMediaInput_originationPhoneNumberId
-
-var DeleteWhatsAppMessageMediaOutput = &sDeleteWhatsAppMessageMediaOutput
-var DeleteWhatsAppMessageMediaOutput_success = &sDeleteWhatsAppMessageMediaOutput_success
-
-var DeleteWhatsAppMessageTemplateInput = &sDeleteWhatsAppMessageTemplateInput
-var DeleteWhatsAppMessageTemplateInput_metaTemplateId = &sDeleteWhatsAppMessageTemplateInput_metaTemplateId
-var DeleteWhatsAppMessageTemplateInput_deleteAllLanguages = &sDeleteWhatsAppMessageTemplateInput_deleteAllLanguages
-var DeleteWhatsAppMessageTemplateInput_id = &sDeleteWhatsAppMessageTemplateInput_id
-var DeleteWhatsAppMessageTemplateInput_templateName = &sDeleteWhatsAppMessageTemplateInput_templateName
-
-var DeleteWhatsAppMessageTemplateOutput = &sDeleteWhatsAppMessageTemplateOutput
-
-var DeprecateWhatsAppFlowInput = &sDeprecateWhatsAppFlowInput
-var DeprecateWhatsAppFlowInput_id = &sDeprecateWhatsAppFlowInput_id
-var DeprecateWhatsAppFlowInput_flowId = &sDeprecateWhatsAppFlowInput_flowId
-
-var DeprecateWhatsAppFlowOutput = &sDeprecateWhatsAppFlowOutput
-
-var DisassociateWhatsAppBusinessAccountInput = &sDisassociateWhatsAppBusinessAccountInput
-var DisassociateWhatsAppBusinessAccountInput_id = &sDisassociateWhatsAppBusinessAccountInput_id
-
-var DisassociateWhatsAppBusinessAccountOutput = &sDisassociateWhatsAppBusinessAccountOutput
-
-var GetLinkedWhatsAppBusinessAccountInput = &sGetLinkedWhatsAppBusinessAccountInput
-var GetLinkedWhatsAppBusinessAccountInput_id = &sGetLinkedWhatsAppBusinessAccountInput_id
-
-var GetLinkedWhatsAppBusinessAccountOutput = &sGetLinkedWhatsAppBusinessAccountOutput
-var GetLinkedWhatsAppBusinessAccountOutput_account = &sGetLinkedWhatsAppBusinessAccountOutput_account
-
-var GetLinkedWhatsAppBusinessAccountPhoneNumberInput = &sGetLinkedWhatsAppBusinessAccountPhoneNumberInput
-var GetLinkedWhatsAppBusinessAccountPhoneNumberInput_id = &sGetLinkedWhatsAppBusinessAccountPhoneNumberInput_id
-
-var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput = &sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput
-var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber = &sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber
-var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId = &sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId
-var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings = &sGetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings
-
-var GetWhatsAppBusinessPublicKeyInput = &sGetWhatsAppBusinessPublicKeyInput
-var GetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId = &sGetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId
-
-var GetWhatsAppBusinessPublicKeyOutput = &sGetWhatsAppBusinessPublicKeyOutput
-var GetWhatsAppBusinessPublicKeyOutput_businessPublicKey = &sGetWhatsAppBusinessPublicKeyOutput_businessPublicKey
-var GetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus = &sGetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus
-
-var GetWhatsAppCallPermissionInput = &sGetWhatsAppCallPermissionInput
-var GetWhatsAppCallPermissionInput_originationPhoneNumberId = &sGetWhatsAppCallPermissionInput_originationPhoneNumberId
-var GetWhatsAppCallPermissionInput_destinationPhoneNumber = &sGetWhatsAppCallPermissionInput_destinationPhoneNumber
-var GetWhatsAppCallPermissionInput_endUserBsuid = &sGetWhatsAppCallPermissionInput_endUserBsuid
-
-var GetWhatsAppCallPermissionOutput = &sGetWhatsAppCallPermissionOutput
-var GetWhatsAppCallPermissionOutput_permission = &sGetWhatsAppCallPermissionOutput_permission
-var GetWhatsAppCallPermissionOutput_actions = &sGetWhatsAppCallPermissionOutput_actions
-
-var GetWhatsAppFlowInput = &sGetWhatsAppFlowInput
-var GetWhatsAppFlowInput_id = &sGetWhatsAppFlowInput_id
-var GetWhatsAppFlowInput_flowId = &sGetWhatsAppFlowInput_flowId
-
-var GetWhatsAppFlowOutput = &sGetWhatsAppFlowOutput
-var GetWhatsAppFlowOutput_flowId = &sGetWhatsAppFlowOutput_flowId
-var GetWhatsAppFlowOutput_flowName = &sGetWhatsAppFlowOutput_flowName
-var GetWhatsAppFlowOutput_flowStatus = &sGetWhatsAppFlowOutput_flowStatus
-var GetWhatsAppFlowOutput_categories = &sGetWhatsAppFlowOutput_categories
-var GetWhatsAppFlowOutput_validationErrors = &sGetWhatsAppFlowOutput_validationErrors
-var GetWhatsAppFlowOutput_jsonVersion = &sGetWhatsAppFlowOutput_jsonVersion
-var GetWhatsAppFlowOutput_dataApiVersion = &sGetWhatsAppFlowOutput_dataApiVersion
-var GetWhatsAppFlowOutput_endpointUri = &sGetWhatsAppFlowOutput_endpointUri
-var GetWhatsAppFlowOutput_preview = &sGetWhatsAppFlowOutput_preview
-var GetWhatsAppFlowOutput_whatsAppBusinessAccount = &sGetWhatsAppFlowOutput_whatsAppBusinessAccount
-var GetWhatsAppFlowOutput_application = &sGetWhatsAppFlowOutput_application
-var GetWhatsAppFlowOutput_healthStatus = &sGetWhatsAppFlowOutput_healthStatus
-
-var GetWhatsAppFlowPreviewInput = &sGetWhatsAppFlowPreviewInput
-var GetWhatsAppFlowPreviewInput_id = &sGetWhatsAppFlowPreviewInput_id
-var GetWhatsAppFlowPreviewInput_flowId = &sGetWhatsAppFlowPreviewInput_flowId
-var GetWhatsAppFlowPreviewInput_invalidate = &sGetWhatsAppFlowPreviewInput_invalidate
-
-var GetWhatsAppFlowPreviewOutput = &sGetWhatsAppFlowPreviewOutput
-var GetWhatsAppFlowPreviewOutput_flowId = &sGetWhatsAppFlowPreviewOutput_flowId
-var GetWhatsAppFlowPreviewOutput_preview = &sGetWhatsAppFlowPreviewOutput_preview
-
-var GetWhatsAppMessageMediaInput = &sGetWhatsAppMessageMediaInput
-var GetWhatsAppMessageMediaInput_mediaId = &sGetWhatsAppMessageMediaInput_mediaId
-var GetWhatsAppMessageMediaInput_originationPhoneNumberId = &sGetWhatsAppMessageMediaInput_originationPhoneNumberId
-var GetWhatsAppMessageMediaInput_metadataOnly = &sGetWhatsAppMessageMediaInput_metadataOnly
-var GetWhatsAppMessageMediaInput_destinationS3PresignedUrl = &sGetWhatsAppMessageMediaInput_destinationS3PresignedUrl
-var GetWhatsAppMessageMediaInput_destinationS3File = &sGetWhatsAppMessageMediaInput_destinationS3File
-
-var GetWhatsAppMessageMediaOutput = &sGetWhatsAppMessageMediaOutput
-var GetWhatsAppMessageMediaOutput_mimeType = &sGetWhatsAppMessageMediaOutput_mimeType
-var GetWhatsAppMessageMediaOutput_fileSize = &sGetWhatsAppMessageMediaOutput_fileSize
-
-var GetWhatsAppMessageTemplateInput = &sGetWhatsAppMessageTemplateInput
-var GetWhatsAppMessageTemplateInput_metaTemplateId = &sGetWhatsAppMessageTemplateInput_metaTemplateId
-var GetWhatsAppMessageTemplateInput_id = &sGetWhatsAppMessageTemplateInput_id
-var GetWhatsAppMessageTemplateInput_templateName = &sGetWhatsAppMessageTemplateInput_templateName
-var GetWhatsAppMessageTemplateInput_templateLanguageCode = &sGetWhatsAppMessageTemplateInput_templateLanguageCode
-
-var GetWhatsAppMessageTemplateOutput = &sGetWhatsAppMessageTemplateOutput
-var GetWhatsAppMessageTemplateOutput_template = &sGetWhatsAppMessageTemplateOutput_template
-
-var ListLinkedWhatsAppBusinessAccountsInput = &sListLinkedWhatsAppBusinessAccountsInput
-var ListLinkedWhatsAppBusinessAccountsInput_nextToken = &sListLinkedWhatsAppBusinessAccountsInput_nextToken
-var ListLinkedWhatsAppBusinessAccountsInput_maxResults = &sListLinkedWhatsAppBusinessAccountsInput_maxResults
-
-var ListLinkedWhatsAppBusinessAccountsOutput = &sListLinkedWhatsAppBusinessAccountsOutput
-var ListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts = &sListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts
-var ListLinkedWhatsAppBusinessAccountsOutput_nextToken = &sListLinkedWhatsAppBusinessAccountsOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_statusCode = &sListTagsForResourceOutput_statusCode
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var ListWhatsAppFlowAssetsInput = &sListWhatsAppFlowAssetsInput
-var ListWhatsAppFlowAssetsInput_id = &sListWhatsAppFlowAssetsInput_id
-var ListWhatsAppFlowAssetsInput_flowId = &sListWhatsAppFlowAssetsInput_flowId
-var ListWhatsAppFlowAssetsInput_nextToken = &sListWhatsAppFlowAssetsInput_nextToken
-var ListWhatsAppFlowAssetsInput_maxResults = &sListWhatsAppFlowAssetsInput_maxResults
-
-var ListWhatsAppFlowAssetsOutput = &sListWhatsAppFlowAssetsOutput
-var ListWhatsAppFlowAssetsOutput_flowAssets = &sListWhatsAppFlowAssetsOutput_flowAssets
-var ListWhatsAppFlowAssetsOutput_nextToken = &sListWhatsAppFlowAssetsOutput_nextToken
-
-var ListWhatsAppFlowsInput = &sListWhatsAppFlowsInput
-var ListWhatsAppFlowsInput_id = &sListWhatsAppFlowsInput_id
-var ListWhatsAppFlowsInput_nextToken = &sListWhatsAppFlowsInput_nextToken
-var ListWhatsAppFlowsInput_maxResults = &sListWhatsAppFlowsInput_maxResults
-
-var ListWhatsAppFlowsOutput = &sListWhatsAppFlowsOutput
-var ListWhatsAppFlowsOutput_flows = &sListWhatsAppFlowsOutput_flows
-var ListWhatsAppFlowsOutput_nextToken = &sListWhatsAppFlowsOutput_nextToken
-
-var ListWhatsAppMessageTemplatesInput = &sListWhatsAppMessageTemplatesInput
-var ListWhatsAppMessageTemplatesInput_id = &sListWhatsAppMessageTemplatesInput_id
-var ListWhatsAppMessageTemplatesInput_nextToken = &sListWhatsAppMessageTemplatesInput_nextToken
-var ListWhatsAppMessageTemplatesInput_maxResults = &sListWhatsAppMessageTemplatesInput_maxResults
-
-var ListWhatsAppMessageTemplatesOutput = &sListWhatsAppMessageTemplatesOutput
-var ListWhatsAppMessageTemplatesOutput_templates = &sListWhatsAppMessageTemplatesOutput_templates
-var ListWhatsAppMessageTemplatesOutput_nextToken = &sListWhatsAppMessageTemplatesOutput_nextToken
-
-var ListWhatsAppTemplateLibraryInput = &sListWhatsAppTemplateLibraryInput
-var ListWhatsAppTemplateLibraryInput_nextToken = &sListWhatsAppTemplateLibraryInput_nextToken
-var ListWhatsAppTemplateLibraryInput_maxResults = &sListWhatsAppTemplateLibraryInput_maxResults
-var ListWhatsAppTemplateLibraryInput_id = &sListWhatsAppTemplateLibraryInput_id
-var ListWhatsAppTemplateLibraryInput_filters = &sListWhatsAppTemplateLibraryInput_filters
-
-var ListWhatsAppTemplateLibraryOutput = &sListWhatsAppTemplateLibraryOutput
-var ListWhatsAppTemplateLibraryOutput_metaLibraryTemplates = &sListWhatsAppTemplateLibraryOutput_metaLibraryTemplates
-var ListWhatsAppTemplateLibraryOutput_nextToken = &sListWhatsAppTemplateLibraryOutput_nextToken
-
-var PostWhatsAppMessageMediaInput = &sPostWhatsAppMessageMediaInput
-var PostWhatsAppMessageMediaInput_originationPhoneNumberId = &sPostWhatsAppMessageMediaInput_originationPhoneNumberId
-var PostWhatsAppMessageMediaInput_sourceS3PresignedUrl = &sPostWhatsAppMessageMediaInput_sourceS3PresignedUrl
-var PostWhatsAppMessageMediaInput_sourceS3File = &sPostWhatsAppMessageMediaInput_sourceS3File
-
-var PostWhatsAppMessageMediaOutput = &sPostWhatsAppMessageMediaOutput
-var PostWhatsAppMessageMediaOutput_mediaId = &sPostWhatsAppMessageMediaOutput_mediaId
-
-var PublishWhatsAppFlowInput = &sPublishWhatsAppFlowInput
-var PublishWhatsAppFlowInput_id = &sPublishWhatsAppFlowInput_id
-var PublishWhatsAppFlowInput_flowId = &sPublishWhatsAppFlowInput_flowId
-
-var PublishWhatsAppFlowOutput = &sPublishWhatsAppFlowOutput
-
-var PutWhatsAppBusinessAccountEventDestinationsInput = &sPutWhatsAppBusinessAccountEventDestinationsInput
-var PutWhatsAppBusinessAccountEventDestinationsInput_id = &sPutWhatsAppBusinessAccountEventDestinationsInput_id
-var PutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations = &sPutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations
-
-var PutWhatsAppBusinessAccountEventDestinationsOutput = &sPutWhatsAppBusinessAccountEventDestinationsOutput
-
-var PutWhatsAppBusinessPublicKeyInput = &sPutWhatsAppBusinessPublicKeyInput
-var PutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId = &sPutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId
-var PutWhatsAppBusinessPublicKeyInput_businessPublicKey = &sPutWhatsAppBusinessPublicKeyInput_businessPublicKey
-var PutWhatsAppBusinessPublicKeyInput_kmsKeyArn = &sPutWhatsAppBusinessPublicKeyInput_kmsKeyArn
-
-var PutWhatsAppBusinessPublicKeyOutput = &sPutWhatsAppBusinessPublicKeyOutput
-
-var SendWhatsAppCallEventInput = &sSendWhatsAppCallEventInput
-var SendWhatsAppCallEventInput_originationPhoneNumberId = &sSendWhatsAppCallEventInput_originationPhoneNumberId
-var SendWhatsAppCallEventInput_metaApiVersion = &sSendWhatsAppCallEventInput_metaApiVersion
-var SendWhatsAppCallEventInput_callEvent = &sSendWhatsAppCallEventInput_callEvent
-
-var SendWhatsAppCallEventOutput = &sSendWhatsAppCallEventOutput
-var SendWhatsAppCallEventOutput_callId = &sSendWhatsAppCallEventOutput_callId
-
-var SendWhatsAppConversionEventInput = &sSendWhatsAppConversionEventInput
-var SendWhatsAppConversionEventInput_id = &sSendWhatsAppConversionEventInput_id
-var SendWhatsAppConversionEventInput_datasetId = &sSendWhatsAppConversionEventInput_datasetId
-var SendWhatsAppConversionEventInput_eventData = &sSendWhatsAppConversionEventInput_eventData
-
-var SendWhatsAppConversionEventOutput = &sSendWhatsAppConversionEventOutput
-var SendWhatsAppConversionEventOutput_requestId = &sSendWhatsAppConversionEventOutput_requestId
-
-var SendWhatsAppMessageInput = &sSendWhatsAppMessageInput
-var SendWhatsAppMessageInput_originationPhoneNumberId = &sSendWhatsAppMessageInput_originationPhoneNumberId
-var SendWhatsAppMessageInput_message = &sSendWhatsAppMessageInput_message
-var SendWhatsAppMessageInput_metaApiVersion = &sSendWhatsAppMessageInput_metaApiVersion
-
-var SendWhatsAppMessageOutput = &sSendWhatsAppMessageOutput
-var SendWhatsAppMessageOutput_messageId = &sSendWhatsAppMessageOutput_messageId
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-var TagResourceOutput_statusCode = &sTagResourceOutput_statusCode
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-var UntagResourceOutput_statusCode = &sUntagResourceOutput_statusCode
-
-var UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput = &sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput
-var UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id = &sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id
-var UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings = &sUpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings
-
-var UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput = &sUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput
-var UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId = &sUpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId
-
-var UpdateWhatsAppFlowAssetsInput = &sUpdateWhatsAppFlowAssetsInput
-var UpdateWhatsAppFlowAssetsInput_id = &sUpdateWhatsAppFlowAssetsInput_id
-var UpdateWhatsAppFlowAssetsInput_flowId = &sUpdateWhatsAppFlowAssetsInput_flowId
-var UpdateWhatsAppFlowAssetsInput_flowJson = &sUpdateWhatsAppFlowAssetsInput_flowJson
-
-var UpdateWhatsAppFlowAssetsOutput = &sUpdateWhatsAppFlowAssetsOutput
-var UpdateWhatsAppFlowAssetsOutput_validationErrors = &sUpdateWhatsAppFlowAssetsOutput_validationErrors
-
-var UpdateWhatsAppFlowInput = &sUpdateWhatsAppFlowInput
-var UpdateWhatsAppFlowInput_id = &sUpdateWhatsAppFlowInput_id
-var UpdateWhatsAppFlowInput_flowId = &sUpdateWhatsAppFlowInput_flowId
-var UpdateWhatsAppFlowInput_flowName = &sUpdateWhatsAppFlowInput_flowName
-var UpdateWhatsAppFlowInput_categories = &sUpdateWhatsAppFlowInput_categories
-var UpdateWhatsAppFlowInput_endpointUri = &sUpdateWhatsAppFlowInput_endpointUri
-var UpdateWhatsAppFlowInput_metaAppId = &sUpdateWhatsAppFlowInput_metaAppId
-
-var UpdateWhatsAppFlowOutput = &sUpdateWhatsAppFlowOutput
-
-var UpdateWhatsAppMessageTemplateInput = &sUpdateWhatsAppMessageTemplateInput
-var UpdateWhatsAppMessageTemplateInput_id = &sUpdateWhatsAppMessageTemplateInput_id
-var UpdateWhatsAppMessageTemplateInput_metaTemplateId = &sUpdateWhatsAppMessageTemplateInput_metaTemplateId
-var UpdateWhatsAppMessageTemplateInput_templateName = &sUpdateWhatsAppMessageTemplateInput_templateName
-var UpdateWhatsAppMessageTemplateInput_templateLanguageCode = &sUpdateWhatsAppMessageTemplateInput_templateLanguageCode
-var UpdateWhatsAppMessageTemplateInput_parameterFormat = &sUpdateWhatsAppMessageTemplateInput_parameterFormat
-var UpdateWhatsAppMessageTemplateInput_templateCategory = &sUpdateWhatsAppMessageTemplateInput_templateCategory
-var UpdateWhatsAppMessageTemplateInput_templateComponents = &sUpdateWhatsAppMessageTemplateInput_templateComponents
-var UpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut = &sUpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut
-
-var UpdateWhatsAppMessageTemplateOutput = &sUpdateWhatsAppMessageTemplateOutput
-
-var SocialMessaging = &smithy.ServiceSchema{Schema: &s_SocialMessaging, Version: "2024-01-01"}
+var sjuKl = s(&ijuKl, nil, &t1, kO, &ejuKl)
+var sgE4Q = s(&igE4Q, nil, &t2, kO, &egE4Q)
+var sykGb = s(&iykGb, nil, &t3, kO, &eykGb)
+var sOoem = s(&iOoem, nil, &t4, kO, &eOoem)
+var sGKCk = s(&iGKCk, nil, &t5, kO, &eGKCk)
+var s9TSf = s(&i9TSf, nil, &t6, kO, &e9TSf)
+var sWIOK = s(&iWIOK, nil, &t7, kO, &eWIOK)
+var scbSa = s(&icbSa, nil, &t8, kO, &ecbSa)
+var shkNn = s(&ihkNn, nil, &t9, kO, &ehkNn)
+var suQaH = s(&iuQaH, nil, &t10, kO, &euQaH)
+var sC7Fo = s(&iC7Fo, nil, &t11, kO, &eC7Fo)
+var sapLg = s(&iapLg, nil, &t12, kO, &eapLg)
+var stWX4 = s(&itWX4, nil, &t13, kO, &etWX4)
+var sQnIl = s(&iQnIl, nil, &t14, kO, &eQnIl)
+var su97x = s(&iu97x, nil, &t15, kO, &eu97x)
+var s193U = s(&i193U, nil, &t16, kO, &e193U)
+var sAOQ2 = s(&iAOQ2, nil, &t17, kO, &eAOQ2)
+var sk36p = s(&ik36p, nil, &t18, kO, &ek36p)
+var s5vwn = s(&i5vwn, nil, &t19, kO, &e5vwn)
+var s3gdn = s(&i3gdn, nil, &t20, kO, &e3gdn)
+var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
+var sDwMd = s(&iDwMd, nil, &t22, kO, &eDwMd)
+var sWOW7 = s(&iWOW7, nil, &t23, kO, &eWOW7)
+var sHl7d = s(&iHl7d, nil, &t24, kO, &eHl7d)
+var sT6UH = s(&iT6UH, nil, &t25, kO, &eT6UH)
+var sEyA5 = s(&iEyA5, nil, &t26, kO, &eEyA5)
+var sEZyz = s(&iEZyz, nil, &t27, kO, &eEZyz)
+var snHS6 = s(&inHS6, nil, &t28, kO, &enHS6)
+var s2vJM = s(&i2vJM, nil, &t29, kO, &e2vJM)
+var sN3u0 = s(&iN3u0, nil, &t30, kO, &eN3u0)
+var sMaaE = s(&iMaaE, nil, &t31, kO, &eMaaE)
+var scuCq = s(&icuCq, nil, &t32, kO, &ecuCq)
+var sTF9d = s(&iTF9d, nil, &t33, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t34, kO, &edZFM)
+var spr7f = s(&ipr7f, nil, &t35, kO, &epr7f)
+var sKpVp = s(&iKpVp, nil, &t36, kO, &eKpVp)
+var sOFS1 = s(&iOFS1, nil, &t37, kO, &eOFS1)
+var sc3dX = s(&ic3dX, nil, &t38, kO, &ec3dX)
+var sciX1 = s(&iciX1, nil, nil, kV, &eciX1)
+var s1C0M = s(&i1C0M, &m1C0M, &t39, kT, &e1C0M)
+var sulJs = f("message", &iuPT3, nil, nil, ks, &eulJs)
+var srhKV = s(&irhKV, &mrhKV, &t39, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sbHYi = s(&ibHYi, nil, nil, kz, &ebHYi)
+var shqml = s(&ihqml, nil, nil, kz, &ehqml)
+var sp3ox = s(&ip3ox, nil, nil, kz, &ep3ox)
+var svzry = s(&ivzry, nil, nil, kz, &evzry)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sgdZO = s(&igdZO, nil, &t40, ks, &egdZO)
+var siYqf = s(&iiYqf, nil, nil, ks, &eiYqf)
+var sjEu3 = s(&ijEu3, nil, nil, ks, &ejEu3)
+var sUcST = s(&iUcST, nil, nil, ks, &eUcST)
+var sfk0T = s(&ifk0T, nil, nil, ki, &efk0T)
+var srXRE = s(&irXRE, &mrXRE, &t41, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var sYSpV = s(&iYSpV, nil, nil, kz, &eYSpV)
+var sM3K2 = s(&iM3K2, &mM3K2, &t42, kT, &eM3K2)
+var sm9zd = f("message", &iuPT3, nil, nil, ks, &em9zd)
+var sxZMX = s(&ixZMX, nil, nil, ks, &exZMX)
+var s70fx = s(&i70fx, nil, nil, kt, &e70fx)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sN0M6 = s(&iN0M6, nil, nil, ks, &eN0M6)
+var skJJW = s(&ikJJW, &mkJJW, nil, kM, &ekJJW)
+var srKBm = f("key", &pString, nil, nil, ks, &erKBm)
+var sI3ef = f("value", &pString, nil, nil, ks, &eI3ef)
+var s84Xt = s(&i84Xt, &m84Xt, nil, kM, &e84Xt)
+var szdw3 = f("key", &pString, nil, nil, ks, &ezdw3)
+var sDBKA = f("value", &pString, nil, nil, ks, &eDBKA)
+var sj4GD = s(&ij4GD, nil, nil, ks, &ej4GD)
+var syoPS = s(&iyoPS, &myoPS, &t43, kT, &eyoPS)
+var sBxeM = f("message", &iuPT3, nil, nil, ks, &eBxeM)
+var sjq93 = s(&ijq93, &mjq93, &t44, kT, &ejq93)
+var sSDrr = f("message", &iuPT3, nil, nil, ks, &eSDrr)
+var siiD4 = s(&iiiD4, nil, nil, ks, &eiiD4)
+var s5sVj = s(&i5sVj, nil, nil, ks, &e5sVj)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sspbA = s(&ispbA, &mspbA, nil, kT, &espbA)
+var sZtNt = f("addContactNumber", &ibHYi, nil, nil, kz, &eZtNt)
+var s2QrY = f("addLearnMoreLink", &ihqml, nil, nil, kz, &e2QrY)
+var shAf5 = f("addSecurityRecommendation", &ip3ox, nil, nil, kz, &ehAf5)
+var sY1dV = f("addTrackPackageLink", &ivzry, nil, nil, kz, &eY1dV)
+var sa27T = f("codeExpirationMinutes", &ifk0T, nil, nil, ki, &ea27T)
+var sqvGX = s(&iqvGX, &mqvGX, nil, kT, &eqvGX)
+var sVjD1 = f("type", &iUcST, nil, nil, ks, &eVjD1)
+var sPYNB = f("phoneNumber", &iKrWq, nil, nil, ks, &ePYNB)
+var sJRbL = f("url", &itXWy, &mtXWy, nil, kM, &eJRbL)
+var shbOF = f("otpType", &iyU8S, nil, nil, ks, &ehbOF)
+var sXdJb = f("zeroTapTermsAccepted", &itMuE, nil, nil, kz, &eXdJb)
+var sKzOW = f("supportedApps", &iU74R, &mU74R, nil, kL, &eKzOW)
+var sWGRb = s(&iWGRb, &mWGRb, nil, kT, &eWGRb)
+var sJVc1 = f("type", &iUcST, nil, nil, ks, &eJVc1)
+var sKeSW = f("text", &iI3Jo, nil, nil, ks, &eKeSW)
+var soFOG = f("phoneNumber", &iKrWq, nil, nil, ks, &eoFOG)
+var syWWj = f("url", &i5TYP, nil, nil, ks, &eyWWj)
+var sNqSl = f("otpType", &iyU8S, nil, nil, ks, &eNqSl)
+var sGas5 = f("zeroTapTermsAccepted", &itMuE, nil, nil, kz, &eGas5)
+var sTg6D = f("supportedApps", &iU74R, &mU74R, nil, kL, &eTg6D)
+var seC8n = s(&ieC8n, &meC8n, &t44, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var s6C6r = s(&i6C6r, &m6C6r, nil, kM, &e6C6r)
+var sfpjA = f("key", &i3LOc, nil, nil, ks, &efpjA)
+var sdBI1 = f("value", &iYp8T, &mYp8T, nil, kT, &edBI1)
+var sCwkF = s(&iCwkF, &mCwkF, nil, kT, &eCwkF)
+var s7GH7 = f("arn", &iWd5x, nil, nil, ks, &e7GH7)
+var sIHAY = f("id", &i52D1, nil, nil, ks, &eIHAY)
+var s3HMI = f("wabaId", &i3LOc, nil, nil, ks, &e3HMI)
+var sAWhq = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eAWhq)
+var sMRYy = f("linkDate", &iaErD, nil, nil, kt, &eMRYy)
+var slGT0 = f("wabaName", &iEJg5, nil, nil, ks, &elGT0)
+var sLyrB = f("eventDestinations", &iUDEk, &mUDEk, nil, kL, &eLyrB)
+var sP5PD = f("marketingMessagesOnboardingStatus", &ipFNR, nil, nil, ks, &eP5PD)
+var siWcR = f("directSendEnforcementStatus", &ixZMX, nil, nil, ks, &eiWcR)
+var sSZVs = f("directSendEnforcementStatusExpiresAt", &i70fx, nil, nil, kt, &eSZVs)
+var sG3AN = f("datasetId", &i7sW3, nil, nil, ks, &eG3AN)
+var sJw5z = f("phoneNumbers", &iwRyI, &mwRyI, nil, kL, &eJw5z)
+var sWd5x = s(&iWd5x, nil, nil, ks, &eWd5x)
+var s52D1 = s(&i52D1, nil, nil, ks, &e52D1)
+var sYp8T = s(&iYp8T, &mYp8T, nil, kT, &eYp8T)
+var sjD0j = f("accountName", &iEJg5, nil, nil, ks, &ejD0j)
+var sYt8W = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eYt8W)
+var sBv4E = f("unregisteredWhatsAppPhoneNumbers", &iLPbF, &mLPbF, nil, kL, &eBv4E)
+var s4WwC = f("wabaId", &i52D1, nil, nil, ks, &e4WwC)
+var sx3OA = s(&ix3OA, &mx3OA, nil, kT, &ex3OA)
+var suswt = f("arn", &iWd5x, nil, nil, ks, &euswt)
+var sjuGa = f("id", &i52D1, nil, nil, ks, &ejuGa)
+var sAGND = f("wabaId", &i3LOc, nil, nil, ks, &eAGND)
+var sIrAM = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eIrAM)
+var shsoT = f("linkDate", &iaErD, nil, nil, kt, &ehsoT)
+var sd2Fa = f("wabaName", &iEJg5, nil, nil, ks, &ed2Fa)
+var sv6IV = f("eventDestinations", &iUDEk, &mUDEk, nil, kL, &ev6IV)
+var sQDnJ = f("marketingMessagesOnboardingStatus", &ipFNR, nil, nil, ks, &eQDnJ)
+var snz4C = f("directSendEnforcementStatus", &ixZMX, nil, nil, ks, &enz4C)
+var s0D28 = f("directSendEnforcementStatusExpiresAt", &i70fx, nil, nil, kt, &e0D28)
+var s5Qje = f("datasetId", &i7sW3, nil, nil, ks, &e5Qje)
+var shO43 = s(&ihO43, &mhO43, nil, kL, &ehO43)
+var sBFJs = f("member", &ix3OA, &mx3OA, nil, kT, &eBFJs)
+var sZKst = s(&iZKst, nil, nil, ks, &eZKst)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var spXEH = s(&ipXEH, nil, nil, ks, &epXEH)
+var spFZJ = s(&ipFZJ, &mpFZJ, nil, kT, &epFZJ)
+var sdMnz = f("link", &i51yV, nil, nil, ks, &edMnz)
+var sxZ2U = f("name", &i8G3w, nil, nil, ks, &exZ2U)
+var sS8pX = f("id", &ipXEH, nil, nil, ks, &eS8pX)
+var s51yV = s(&i51yV, nil, nil, ks, &e51yV)
+var s8G3w = s(&i8G3w, nil, nil, ks, &e8G3w)
+var sLXMN = s(&iLXMN, &mLXMN, nil, kT, &eLXMN)
+var sZfRx = f("name", &ikVhA, nil, nil, ks, &eZfRx)
+var sbavT = f("assetType", &iuaqu, nil, nil, ks, &ebavT)
+var sqr1L = f("downloadUrl", &iKpf3, nil, nil, ks, &eqr1L)
+var sKpf3 = s(&iKpf3, nil, nil, ks, &eKpf3)
+var sgXt0 = s(&igXt0, &mgXt0, nil, kL, &egXt0)
+var sPPRd = f("member", &iLXMN, &mLXMN, nil, kT, &ePPRd)
+var skVhA = s(&ikVhA, nil, nil, ks, &ekVhA)
+var suaqu = s(&iuaqu, nil, nil, ks, &euaqu)
+var sPB2Q = s(&iPB2Q, &mPB2Q, nil, ke, &ePB2Q)
+var sMaRn = f("SIGN_UP", &pUnit, nil, nil, kT, &eMaRn)
+var sWK2I = f("SIGN_IN", &pUnit, nil, nil, kT, &eWK2I)
+var sOfyI = f("APPOINTMENT_BOOKING", &pUnit, nil, nil, kT, &eOfyI)
+var sZBk3 = f("LEAD_GENERATION", &pUnit, nil, nil, kT, &eZBk3)
+var sYX6q = f("SHOPPING", &pUnit, nil, nil, kT, &eYX6q)
+var sa2Os = f("CONTACT_US", &pUnit, nil, nil, kT, &ea2Os)
+var sdi7h = f("CUSTOMER_SUPPORT", &pUnit, nil, nil, kT, &edi7h)
+var s4VtY = f("SURVEY", &pUnit, nil, nil, kT, &e4VtY)
+var sKwmq = f("OTHER", &pUnit, nil, nil, kT, &eKwmq)
+var s8N6N = s(&i8N6N, &m8N6N, nil, kL, &e8N6N)
+var sDFpU = f("member", &iPB2Q, &mPB2Q, nil, ke, &eDFpU)
+var sjG2a = s(&ijG2a, nil, nil, ks, &ejG2a)
+var sgoLq = s(&igoLq, nil, nil, ks, &egoLq)
+var sAQwC = s(&iAQwC, &mAQwC, nil, kT, &eAQwC)
+var s95KT = f("entityType", &i1Cr7, nil, nil, ks, &e95KT)
+var s3g7c = f("id", &pString, nil, nil, ks, &e3g7c)
+var sovnP = f("canSendMessage", &iuJPc, nil, nil, ks, &eovnP)
+var sIQr1 = s(&iIQr1, &mIQr1, nil, kL, &eIQr1)
+var sNXaS = f("member", &iAQwC, &mAQwC, nil, kT, &eNXaS)
+var s1Cr7 = s(&i1Cr7, nil, nil, ks, &e1Cr7)
+var sxTKV = s(&ixTKV, &mxTKV, nil, kT, &exTKV)
+var sRZrc = f("canSendMessage", &iuJPc, nil, nil, ks, &eRZrc)
+var sqaSX = f("entities", &iIQr1, &mIQr1, nil, kL, &eqaSX)
+var suJPc = s(&iuJPc, nil, nil, ks, &euJPc)
+var soJx3 = s(&ioJx3, nil, nil, ks, &eoJx3)
+var sQiE1 = s(&iQiE1, nil, nil, kb, &eQiE1)
+var sppi8 = s(&ippi8, nil, nil, ks, &eppi8)
+var sHQvB = s(&iHQvB, nil, nil, ks, &eHQvB)
+var sAQ2p = s(&iAQ2p, &mAQ2p, nil, kT, &eAQ2p)
+var sBZrQ = f("previewUrl", &iv4RF, nil, nil, ks, &eBZrQ)
+var sIz0j = f("expiresAt", &inwff, nil, nil, ks, &eIz0j)
+var sv4RF = s(&iv4RF, nil, nil, ks, &ev4RF)
+var soTi9 = s(&ioTi9, nil, nil, ks, &eoTi9)
+var s4KzL = s(&i4KzL, &m4KzL, nil, kT, &e4KzL)
+var s3vQV = f("flowId", &ioJx3, nil, nil, ks, &e3vQV)
+var sJ2h7 = f("flowName", &iHQvB, nil, nil, ks, &eJ2h7)
+var sQU4y = f("flowStatus", &ioTi9, nil, nil, ks, &eQU4y)
+var sotka = f("flowCategories", &i8N6N, &m8N6N, nil, kL, &eotka)
+var sSnz2 = f("validationErrors", &i9OkL, &m9OkL, nil, kL, &eSnz2)
+var sxTdh = s(&ixTdh, &mxTdh, nil, kL, &exTdh)
+var srKVs = f("member", &i4KzL, &m4KzL, nil, kT, &erKVs)
+var snwff = s(&inwff, nil, nil, ks, &enwff)
+var sweYh = s(&iweYh, nil, nil, ks, &eweYh)
+var stduX = s(&itduX, nil, nil, ks, &etduX)
+var sbuU2 = s(&ibuU2, nil, nil, ks, &ebuU2)
+var sNdE0 = s(&iNdE0, nil, nil, ks, &eNdE0)
+var sLKI8 = s(&iLKI8, &mLKI8, nil, kT, &eLKI8)
+var sT0VP = f("id", &i3LOc, nil, nil, ks, &eT0VP)
+var sao2P = f("name", &iEJg5, nil, nil, ks, &eao2P)
+var s9LjK = f("currency", &itduX, nil, nil, ks, &e9LjK)
+var snpfd = f("timezoneId", &iNdE0, nil, nil, ks, &enpfd)
+var sKfd5 = f("messageTemplateNamespace", &ibuU2, nil, nil, ks, &eKfd5)
+var seUGm = s(&ieUGm, &meUGm, nil, kL, &eeUGm)
+var sMcB8 = f("member", &ijJtK, nil, nil, ks, &eMcB8)
+var sjJtK = s(&ijJtK, nil, nil, ks, &ejJtK)
+var smJW2 = s(&imJW2, &mmJW2, nil, kT, &emJW2)
+var sZp8C = f("templateName", &iDuWI, nil, nil, ks, &eZp8C)
+var sfxAQ = f("libraryTemplateName", &iDuWI, nil, nil, ks, &efxAQ)
+var svn0F = f("templateCategory", &i9S1b, nil, nil, ks, &evn0F)
+var s7WM0 = f("templateLanguage", &ip7qi, nil, nil, ks, &e7WM0)
+var sKz7X = f("libraryTemplateButtonInputs", &icSJW, &mcSJW, nil, kL, &eKz7X)
+var sgbsL = f("libraryTemplateBodyInputs", &ispbA, &mspbA, nil, kT, &egbsL)
+var scSJW = s(&icSJW, &mcSJW, nil, kL, &ecSJW)
+var sfOpU = f("member", &iqvGX, &mqvGX, nil, kT, &efOpU)
+var sLQc6 = s(&iLQc6, &mLQc6, nil, kL, &eLQc6)
+var sCVvr = f("member", &iWGRb, &mWGRb, nil, kT, &eCVvr)
+var sp4Hd = s(&ip4Hd, &mp4Hd, nil, kT, &ep4Hd)
+var sso2N = f("templateName", &iDuWI, nil, nil, ks, &eso2N)
+var sk572 = f("templateLanguage", &ip7qi, nil, nil, ks, &ek572)
+var sRxY0 = f("templateCategory", &i9S1b, nil, nil, ks, &eRxY0)
+var sd6QY = f("templateTopic", &i04iH, nil, nil, ks, &ed6QY)
+var s3ZUz = f("templateUseCase", &i4kst, nil, nil, ks, &e3ZUz)
+var sKlTe = f("templateIndustry", &ieUGm, &meUGm, nil, kL, &eKlTe)
+var szPk7 = f("templateHeader", &iAyXD, nil, nil, ks, &ezPk7)
+var sTT3D = f("templateBody", &iHN4p, nil, nil, ks, &eTT3D)
+var sLt9f = f("templateButtons", &iLQc6, &mLQc6, nil, kL, &eLt9f)
+var szo53 = f("templateId", &iFtrJ, nil, nil, ks, &ezo53)
+var sl35T = f("templateBodyExampleParams", &iQ7zm, &mQ7zm, nil, kL, &el35T)
+var sovvk = s(&iovvk, &movvk, nil, kL, &eovvk)
+var sLjkq = f("member", &ip4Hd, &mp4Hd, nil, kT, &eLjkq)
+var seGKk = s(&ieGKk, nil, nil, ks, &eeGKk)
+var s8gWk = s(&i8gWk, nil, nil, ks, &e8gWk)
+var sHN4p = s(&iHN4p, nil, nil, ks, &eHN4p)
+var sQ7zm = s(&iQ7zm, &mQ7zm, nil, kL, &eQ7zm)
+var s2LZz = f("member", &pString, nil, nil, ks, &e2LZz)
+var s9S1b = s(&i9S1b, nil, nil, ks, &e9S1b)
+var s76MX = s(&i76MX, nil, nil, kb, &e76MX)
+var sLdLG = s(&iLdLG, nil, nil, kz, &eLdLG)
+var sUofP = s(&iUofP, nil, nil, kb, &eUofP)
+var sAyXD = s(&iAyXD, nil, nil, ks, &eAyXD)
+var sFtrJ = s(&iFtrJ, nil, nil, ks, &eFtrJ)
+var sp7qi = s(&ip7qi, nil, nil, ks, &ep7qi)
+var sDuWI = s(&iDuWI, nil, nil, ks, &eDuWI)
+var sRtZM = s(&iRtZM, nil, nil, ks, &eRtZM)
+var sGAiK = s(&iGAiK, nil, nil, ks, &eGAiK)
+var sa2VC = s(&ia2VC, nil, nil, ks, &ea2VC)
+var s04iH = s(&i04iH, nil, nil, ks, &e04iH)
+var s4kst = s(&i4kst, nil, nil, ks, &e4kst)
+var sI3Jo = s(&iI3Jo, nil, nil, ks, &eI3Jo)
+var s5TYP = s(&i5TYP, nil, nil, ks, &e5TYP)
+var stXWy = s(&itXWy, &mtXWy, nil, kM, &etXWy)
+var sfnub = f("key", &pString, nil, nil, ks, &efnub)
+var sHKen = f("value", &pString, nil, nil, ks, &eHKen)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var syU8S = s(&iyU8S, nil, nil, ks, &eyU8S)
+var sKrWq = s(&iKrWq, nil, nil, ks, &eKrWq)
+var sbhVw = s(&ibhVw, &mbhVw, nil, ke, &ebhVw)
+var sXXsT = f("COMPLETE", &pUnit, nil, nil, kT, &eXXsT)
+var s6RAU = f("INCOMPLETE", &pUnit, nil, nil, kT, &e6RAU)
+var svunP = s(&ivunP, &mvunP, &t45, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var st9dF = s(&it9dF, &mt9dF, &t40, kT, &et9dF)
+var sAMLR = f("bucketName", &pString, nil, nil, ks, &eAMLR)
+var spnkA = f("key", &pString, nil, nil, ks, &epnkA)
+var sn0Dk = s(&in0Dk, &mn0Dk, &t40, kT, &en0Dk)
+var sVHeg = f("url", &pString, nil, nil, ks, &eVHeg)
+var sbox1 = f("headers", &i84Xt, &m84Xt, nil, kM, &ebox1)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sqgob = s(&iqgob, &mqgob, nil, kM, &eqgob)
+var s9E5Y = f("key", &pString, nil, nil, ks, &e9E5Y)
+var sGaQY = f("value", &pString, nil, nil, ks, &eGaQY)
+var sU74R = s(&iU74R, &mU74R, nil, kL, &eU74R)
+var sxiZs = f("member", &iqgob, &mqgob, nil, kM, &exiZs)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &pString, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &pString, nil, nil, ks, &eLq6I)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s9t5S = s(&i9t5S, &m9t5S, nil, kT, &e9t5S)
+var sW6n1 = f("templateName", &iDuWI, nil, nil, ks, &eW6n1)
+var s0gvx = f("metaTemplateId", &iFtrJ, nil, nil, ks, &e0gvx)
+var stZdx = f("templateStatus", &ia2VC, nil, nil, ks, &etZdx)
+var sXNzO = f("templateQualityScore", &iRtZM, nil, nil, ks, &eXNzO)
+var sUfMJ = f("templateLanguage", &ip7qi, nil, nil, ks, &eUfMJ)
+var sj8N5 = f("templateCategory", &i9S1b, nil, nil, ks, &ej8N5)
+var svRWg = f("templateSource", &iGAiK, nil, nil, ks, &evRWg)
+var suqSb = f("correctCategory", &i9S1b, nil, nil, ks, &euqSb)
+var sfOWT = s(&ifOWT, &mfOWT, nil, kL, &efOWT)
+var sdrgl = f("member", &i9t5S, &m9t5S, nil, kT, &edrgl)
+var s3e7q = s(&i3e7q, &m3e7q, &t46, kT, &e3e7q)
+var sbm8A = f("message", &iuPT3, nil, nil, ks, &ebm8A)
+var swRkI = s(&iwRkI, nil, &t40, ks, &ewRkI)
+var s9OkL = s(&i9OkL, &m9OkL, nil, kL, &e9OkL)
+var sDtqy = f("member", &iweYh, nil, nil, ks, &eDtqy)
+var sOfYK = s(&iOfYK, &mOfYK, &t44, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var s9mGt = s(&i9mGt, &m9mGt, nil, kT, &e9mGt)
+var s9NNH = f("id", &i4P8d, nil, nil, ks, &e9NNH)
+var s7uwl = f("twoFactorPin", &iwRkI, nil, &t47, ks, &e7uwl)
+var slt0W = f("dataLocalizationRegion", &i5sVj, nil, nil, ks, &elt0W)
+var ssJw4 = f("tags", &ivT8A, &mvT8A, nil, kL, &esJw4)
+var sxw1c = s(&ixw1c, &mxw1c, nil, kL, &exw1c)
+var ssM0m = f("member", &i9mGt, &m9mGt, nil, kT, &esM0m)
+var siX4G = s(&iiX4G, &miX4G, nil, kT, &eiX4G)
+var spKkW = f("id", &i3LOc, nil, nil, ks, &epKkW)
+var s1vV5 = f("eventDestinations", &iUDEk, &mUDEk, nil, kL, &e1vV5)
+var sBNVp = f("tags", &ivT8A, &mvT8A, nil, kL, &eBNVp)
+var srBMx = s(&irBMx, &mrBMx, nil, kT, &erBMx)
+var svUsn = f("eventDestinationArn", &iN0M6, nil, nil, ks, &evUsn)
+var s341w = f("roleArn", &iRsV6, nil, nil, ks, &e341w)
+var sUDEk = s(&iUDEk, &mUDEk, nil, kL, &eUDEk)
+var szLJy = f("member", &irBMx, &mrBMx, nil, kT, &ezLJy)
+var s3LOc = s(&i3LOc, nil, nil, ks, &e3LOc)
+var saErD = s(&iaErD, nil, nil, kt, &eaErD)
+var spFNR = s(&ipFNR, nil, nil, ks, &epFNR)
+var sEJg5 = s(&iEJg5, nil, nil, ks, &eEJg5)
+var s0ZPj = s(&i0ZPj, nil, &t40, ks, &e0ZPj)
+var swjEg = s(&iwjEg, nil, nil, ks, &ewjEg)
+var sdk3e = s(&idk3e, nil, &t40, kb, &edk3e)
+var sOxHL = s(&iOxHL, &mOxHL, nil, kT, &eOxHL)
+var sAn8T = f("enabled", &pBoolean, nil, nil, kz, &eAn8T)
+var sKZAK = f("timezone", &ij4GD, nil, nil, ks, &eKZAK)
+var sy4vr = f("weeklyOperatingHours", &idjjH, &mdjjH, nil, kL, &ey4vr)
+var sGMa2 = f("holidaySchedule", &iEOL1, &mEOL1, nil, kL, &eGMa2)
+var srqeF = s(&irqeF, nil, nil, ks, &erqeF)
+var sp5nx = s(&ip5nx, &mp5nx, nil, kT, &ep5nx)
+var s8frA = f("status", &ii4d9, nil, nil, ks, &e8frA)
+var sDwdz = f("expirationTime", &pTimestamp, nil, nil, kt, &eDwdz)
+var sVSCM = s(&iVSCM, &mVSCM, nil, kT, &eVSCM)
+var sE8nl = f("actionName", &iUHp1, nil, nil, ks, &eE8nl)
+var sFZEm = f("canPerformAction", &pBoolean, nil, nil, kz, &eFZEm)
+var sLK0H = f("limits", &i11Qs, &m11Qs, nil, kL, &eLK0H)
+var snhaS = s(&inhaS, &mnhaS, nil, kL, &enhaS)
+var sbhng = f("member", &iVSCM, &mVSCM, nil, kT, &ebhng)
+var sUHp1 = s(&iUHp1, nil, nil, ks, &eUHp1)
+var sLV9l = s(&iLV9l, &mLV9l, nil, kT, &eLV9l)
+var scMfc = f("timePeriod", &iiiD4, nil, nil, ks, &ecMfc)
+var sfrhp = f("maxAllowed", &pInteger, nil, nil, ki, &efrhp)
+var srcLM = f("currentUsage", &pInteger, nil, nil, ki, &ercLM)
+var sGJWb = f("limitExpirationTime", &pTimestamp, nil, nil, kt, &eGJWb)
+var s11Qs = s(&i11Qs, &m11Qs, nil, kL, &e11Qs)
+var sd74W = f("member", &iLV9l, &mLV9l, nil, kT, &ed74W)
+var si4d9 = s(&ii4d9, nil, nil, ks, &ei4d9)
+var sKvvp = s(&iKvvp, &mKvvp, nil, kT, &eKvvp)
+var sWIrT = f("callEnabled", &pBoolean, nil, nil, kz, &eWIrT)
+var s6mJA = f("callHours", &iOxHL, &mOxHL, nil, kT, &e6mJA)
+var sHlef = f("callIconVisibility", &irqeF, nil, nil, ks, &eHlef)
+var sVxMj = f("callbackPermissionStatus", &iwjEg, nil, nil, ks, &eVxMj)
+var sdKIY = s(&idKIY, nil, &t40, kb, &edKIY)
+var s7sW3 = s(&i7sW3, nil, nil, ks, &e7sW3)
+var sMuUC = s(&iMuUC, nil, nil, ks, &eMuUC)
+var sSr8F = s(&iSr8F, &mSr8F, nil, ke, &eSr8F)
+var sTcaf = f("MONDAY", &pUnit, nil, nil, kT, &eTcaf)
+var sCfGn = f("TUESDAY", &pUnit, nil, nil, kT, &eCfGn)
+var sGBeF = f("WEDNESDAY", &pUnit, nil, nil, kT, &eGBeF)
+var saYBn = f("THURSDAY", &pUnit, nil, nil, kT, &eaYBn)
+var sHZox = f("FRIDAY", &pUnit, nil, nil, kT, &eHZox)
+var szrWM = f("SATURDAY", &pUnit, nil, nil, kT, &ezrWM)
+var saBx6 = f("SUNDAY", &pUnit, nil, nil, kT, &eaBx6)
+var sgCOm = s(&igCOm, nil, &t40, ks, &egCOm)
+var sFREl = s(&iFREl, nil, nil, ks, &eFREl)
+var sEzXN = s(&iEzXN, &mEzXN, nil, kT, &eEzXN)
+var s7WR5 = f("date", &iMuUC, nil, nil, ks, &e7WR5)
+var s4u74 = f("startTime", &iAp1W, &mAp1W, nil, kT, &e4u74)
+var sKH40 = f("endTime", &iAp1W, &mAp1W, nil, kT, &eKH40)
+var sEOL1 = s(&iEOL1, &mEOL1, nil, kL, &eEOL1)
+var s0ohu = f("member", &iEzXN, &mEzXN, nil, kT, &e0ohu)
+var s29e6 = s(&i29e6, nil, nil, ks, &e29e6)
+var s7mLG = s(&i7mLG, nil, &t40, kb, &e7mLG)
+var s4P8d = s(&i4P8d, nil, nil, ks, &e4P8d)
+var sVswH = s(&iVswH, &mVswH, nil, kT, &eVswH)
+var svTKN = f("arn", &iZKst, nil, nil, ks, &evTKN)
+var snl8A = f("phoneNumber", &iKrWq, nil, nil, ks, &enl8A)
+var sKgV4 = f("phoneNumberId", &igayJ, nil, nil, ks, &eKgV4)
+var ssgpm = f("metaPhoneNumberId", &i4P8d, nil, nil, ks, &esgpm)
+var suNxg = f("displayPhoneNumberName", &iCGlz, nil, nil, ks, &euNxg)
+var sesah = f("displayPhoneNumber", &iFREl, nil, nil, ks, &eesah)
+var swaei = f("qualityRating", &iTtRK, nil, nil, ks, &ewaei)
+var sdtRy = f("dataLocalizationRegion", &i5sVj, nil, nil, ks, &edtRy)
+var sLPbF = s(&iLPbF, &mLPbF, nil, kL, &eLPbF)
+var sjoEV = f("member", &iVswH, &mVswH, nil, kT, &ejoEV)
+var sgayJ = s(&igayJ, nil, nil, ks, &egayJ)
+var sCGlz = s(&iCGlz, nil, nil, ks, &eCGlz)
+var sTtRK = s(&iTtRK, nil, nil, ks, &eTtRK)
+var sXNzy = s(&iXNzy, &mXNzy, nil, kT, &eXNzy)
+var sNfKM = f("arn", &iZKst, nil, nil, ks, &eNfKM)
+var st0JD = f("phoneNumber", &iKrWq, nil, nil, ks, &et0JD)
+var sPJV2 = f("phoneNumberId", &igayJ, nil, nil, ks, &ePJV2)
+var sOQ1q = f("metaPhoneNumberId", &i4P8d, nil, nil, ks, &eOQ1q)
+var spr7q = f("displayPhoneNumberName", &iCGlz, nil, nil, ks, &epr7q)
+var sowAp = f("displayPhoneNumber", &iFREl, nil, nil, ks, &eowAp)
+var s9E9p = f("qualityRating", &iTtRK, nil, nil, ks, &e9E9p)
+var sxgXn = f("dataLocalizationRegion", &i5sVj, nil, nil, ks, &exgXn)
+var swRyI = s(&iwRyI, &mwRyI, nil, kL, &ewRyI)
+var sb2QJ = f("member", &iXNzy, &mXNzy, nil, kT, &eb2QJ)
+var sekP4 = s(&iekP4, &mekP4, nil, kT, &eekP4)
+var sfdre = f("associateInProgressToken", &igdZO, nil, &t47, ks, &efdre)
+var sYrFi = f("phoneNumbers", &ixw1c, &mxw1c, nil, kL, &eYrFi)
+var sNmHO = f("phoneNumberParent", &i52D1, nil, nil, ks, &eNmHO)
+var s03xU = f("waba", &iiX4G, &miX4G, nil, kT, &e03xU)
+var sTxP6 = s(&iTxP6, &mTxP6, nil, kT, &eTxP6)
+var sK6N1 = f("accessToken", &pString, nil, nil, ks, &eK6N1)
+var sPifq = f("callbackUrl", &pString, nil, nil, ks, &ePifq)
+var sHuIA = s(&iHuIA, &mHuIA, nil, kT, &eHuIA)
+var swwTZ = f("associateInProgressToken", &igdZO, nil, &t47, ks, &ewwTZ)
+var syzYv = f("linkedAccountsWithIncompleteSetup", &i6C6r, &m6C6r, nil, kM, &eyzYv)
+var sAp1W = s(&iAp1W, &mAp1W, nil, kT, &eAp1W)
+var sSZAe = f("hours", &pInteger, nil, nil, ki, &eSZAe)
+var siA35 = f("minutes", &pInteger, nil, nil, ki, &eiA35)
+var s1kcG = s(&i1kcG, &m1kcG, nil, kT, &e1kcG)
+var sIX2J = f("dayOfWeek", &iSr8F, &mSr8F, nil, ke, &eIX2J)
+var s3FKu = f("openTime", &iAp1W, &mAp1W, nil, kT, &e3FKu)
+var safL6 = f("closeTime", &iAp1W, &mAp1W, nil, kT, &eafL6)
+var sdjjH = s(&idjjH, &mdjjH, nil, kL, &edjjH)
+var sbGYW = f("member", &i1kcG, &m1kcG, nil, kT, &ebGYW)
+var stMuE = s(&itMuE, nil, nil, kz, &etMuE)
+var s0NVh = s(&i0NVh, &m0NVh, nil, kT, &e0NVh)
+var s0KH2 = f("signupCallback", &iTxP6, &mTxP6, nil, kT, &e0KH2)
+var svBF3 = f("setupFinalization", &iekP4, &mekP4, nil, kT, &evBF3)
+var sMO9J = s(&iMO9J, &mMO9J, nil, kT, &eMO9J)
+var sqXjN = f("signupCallbackResult", &iHuIA, &mHuIA, nil, kT, &eqXjN)
+var s6AhP = f("statusCode", &pInteger, nil, nil, ki, &e6AhP)
+var sr8S0 = f("linkedWhatsAppBusinessAccountId", &i52D1, nil, nil, ks, &er8S0)
+var ssUNJ = s(&isUNJ, &msUNJ, nil, kT, &esUNJ)
+var s78Mp = f("id", &i52D1, nil, nil, ks, &e78Mp)
+var sN0OP = s(&iN0OP, &mN0OP, nil, kT, &eN0OP)
+var soIDt = f("datasetId", &i7sW3, nil, nil, ks, &eoIDt)
+var shD7u = s(&ihD7u, &mhD7u, nil, kT, &ehD7u)
+var spJIH = f("id", &i52D1, nil, nil, ks, &epJIH)
+var syZZR = f("flowName", &iHQvB, nil, nil, ks, &eyZZR)
+var s4UJ6 = f("categories", &i8N6N, &m8N6N, nil, kL, &e4UJ6)
+var sQlqi = f("flowJson", &iQiE1, nil, nil, kb, &eQlqi)
+var slhuh = f("publish", &pBoolean, nil, nil, kz, &elhuh)
+var sPO2u = f("cloneFlowId", &ioJx3, nil, nil, ks, &ePO2u)
+var sdJ4S = f("endpointUri", &igoLq, nil, nil, ks, &edJ4S)
+var sfGY9 = s(&ifGY9, &mfGY9, nil, kT, &efGY9)
+var sYYxY = f("flowId", &ioJx3, nil, nil, ks, &eYYxY)
+var szPLk = f("validationErrors", &i9OkL, &m9OkL, nil, kL, &ezPLk)
+var sbLCw = s(&ibLCw, &mbLCw, nil, kT, &ebLCw)
+var sR4mr = f("metaLibraryTemplate", &imJW2, &mmJW2, nil, kT, &eR4mr)
+var sdRZ2 = f("id", &i52D1, nil, nil, ks, &edRZ2)
+var sx19Z = s(&ix19Z, &mx19Z, nil, kT, &ex19Z)
+var sgGmD = f("metaTemplateId", &iFtrJ, nil, nil, ks, &egGmD)
+var sLgbU = f("templateStatus", &pString, nil, nil, ks, &eLgbU)
+var syFSe = f("category", &i9S1b, nil, nil, ks, &eyFSe)
+var sTiu4 = s(&iTiu4, &mTiu4, nil, kT, &eTiu4)
+var sguxo = f("templateDefinition", &iUofP, nil, nil, kb, &eguxo)
+var sS7IX = f("id", &i52D1, nil, nil, ks, &eS7IX)
+var srQRA = s(&irQRA, &mrQRA, nil, kT, &erQRA)
+var sAIfC = f("id", &i52D1, nil, nil, ks, &eAIfC)
+var sX5W9 = f("sourceS3File", &it9dF, &mt9dF, &t47, kT, &eX5W9)
+var s0Sc0 = s(&i0Sc0, &m0Sc0, nil, kT, &e0Sc0)
+var sUobi = f("metaHeaderHandle", &pString, nil, nil, ks, &eUobi)
+var sI6cB = s(&iI6cB, &mI6cB, nil, kT, &eI6cB)
+var s4dst = f("metaTemplateId", &iFtrJ, nil, nil, ks, &e4dst)
+var sCZ3o = f("templateStatus", &pString, nil, nil, ks, &eCZ3o)
+var sFH8L = f("category", &i9S1b, nil, nil, ks, &eFH8L)
+var sAQM9 = s(&iAQM9, &mAQM9, nil, kT, &eAQM9)
+var scxiY = f("id", &i52D1, nil, &t48, ks, &ecxiY)
+var sFW9W = f("flowId", &ioJx3, nil, &t49, ks, &eFW9W)
+var sqMKE = s(&iqMKE, nil, nil, kT, &eqMKE)
+var sc4th = s(&ic4th, &mc4th, nil, kT, &ec4th)
+var sluFW = f("mediaId", &i29e6, nil, &t50, ks, &eluFW)
+var sIm8D = f("originationPhoneNumberId", &igayJ, nil, &t51, ks, &eIm8D)
+var sr66Y = s(&ir66Y, &mr66Y, nil, kT, &er66Y)
+var sSIgW = f("success", &pBoolean, nil, nil, kz, &eSIgW)
+var sNd2r = s(&iNd2r, &mNd2r, nil, kT, &eNd2r)
+var s1L5B = f("metaTemplateId", &iFtrJ, nil, &t52, ks, &e1L5B)
+var s0hrj = f("deleteAllLanguages", &iYSpV, nil, &t53, kz, &e0hrj)
+var sVNSN = f("id", &i52D1, nil, &t48, ks, &eVNSN)
+var sdpyj = f("templateName", &iDuWI, nil, &t54, ks, &edpyj)
+var sSvn1 = s(&iSvn1, nil, nil, kT, &eSvn1)
+var sk8hQ = s(&ik8hQ, &mk8hQ, nil, kT, &ek8hQ)
+var spYvV = f("id", &i52D1, nil, nil, ks, &epYvV)
+var sie0P = f("flowId", &ioJx3, nil, nil, ks, &eie0P)
+var sVAsv = s(&iVAsv, nil, nil, kT, &eVAsv)
+var sYZvV = s(&iYZvV, &mYZvV, nil, kT, &eYZvV)
+var siUUE = f("id", &i52D1, nil, &t48, ks, &eiUUE)
+var sSzNg = s(&iSzNg, nil, nil, kT, &eSzNg)
+var shSh4 = s(&ihSh4, &mhSh4, nil, kT, &ehSh4)
+var suOnS = f("id", &i52D1, nil, &t48, ks, &euOnS)
+var swRoB = s(&iwRoB, &mwRoB, nil, kT, &ewRoB)
+var slVEy = f("account", &iCwkF, &mCwkF, nil, kT, &elVEy)
+var sV3Zm = s(&iV3Zm, &mV3Zm, nil, kT, &eV3Zm)
+var suk0U = f("id", &igayJ, nil, &t48, ks, &euk0U)
+var sJ0gS = s(&iJ0gS, &mJ0gS, nil, kT, &eJ0gS)
+var sF3C0 = f("phoneNumber", &iVswH, &mVswH, nil, kT, &eF3C0)
+var scXtP = f("linkedWhatsAppBusinessAccountId", &i52D1, nil, nil, ks, &ecXtP)
+var shP2U = f("callSettings", &iKvvp, &mKvvp, nil, kT, &ehP2U)
+var s5L4m = s(&i5L4m, &m5L4m, nil, kT, &e5L4m)
+var sVNuP = f("originationPhoneNumberId", &igayJ, nil, &t51, ks, &eVNuP)
+var sOuAC = s(&iOuAC, &mOuAC, nil, kT, &eOuAC)
+var sswww = f("businessPublicKey", &iiYqf, nil, nil, ks, &eswww)
+var sHYMF = f("businessPublicKeySignatureStatus", &ijEu3, nil, nil, ks, &eHYMF)
+var sg13e = s(&ig13e, &mg13e, nil, kT, &eg13e)
+var sH9fE = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eH9fE)
+var sPPBf = f("destinationPhoneNumber", &igCOm, nil, &t47, ks, &ePPBf)
+var s6s0C = f("endUserBsuid", &i0ZPj, nil, &t47, ks, &e6s0C)
+var sZjNx = s(&iZjNx, &mZjNx, nil, kT, &eZjNx)
+var sCrhG = f("permission", &ip5nx, &mp5nx, nil, kT, &eCrhG)
+var svQvy = f("actions", &inhaS, &mnhaS, nil, kL, &evQvy)
+var s9iwC = s(&i9iwC, &m9iwC, nil, kT, &e9iwC)
+var sio9X = f("id", &i52D1, nil, &t48, ks, &eio9X)
+var sRTjg = f("flowId", &ioJx3, nil, &t49, ks, &eRTjg)
+var sFzIS = s(&iFzIS, &mFzIS, nil, kT, &eFzIS)
+var s7uFz = f("flowId", &ioJx3, nil, nil, ks, &e7uFz)
+var sxWeJ = f("flowName", &iHQvB, nil, nil, ks, &exWeJ)
+var sfVrg = f("flowStatus", &ioTi9, nil, nil, ks, &efVrg)
+var ss66m = f("categories", &i8N6N, &m8N6N, nil, kL, &es66m)
+var s56PI = f("validationErrors", &i9OkL, &m9OkL, nil, kL, &e56PI)
+var swQQ3 = f("jsonVersion", &ippi8, nil, nil, ks, &ewQQ3)
+var sxBkJ = f("dataApiVersion", &ijG2a, nil, nil, ks, &exBkJ)
+var s6rYk = f("endpointUri", &igoLq, nil, nil, ks, &e6rYk)
+var sBFP6 = f("preview", &iAQ2p, &mAQ2p, nil, kT, &eBFP6)
+var s1tii = f("whatsAppBusinessAccount", &iLKI8, &mLKI8, nil, kT, &e1tii)
+var sSO7C = f("application", &ipFZJ, &mpFZJ, nil, kT, &eSO7C)
+var s7qvP = f("healthStatus", &ixTKV, &mxTKV, nil, kT, &e7qvP)
+var sGKjr = s(&iGKjr, &mGKjr, nil, kT, &eGKjr)
+var szb3Y = f("id", &i52D1, nil, &t48, ks, &ezb3Y)
+var sbJr7 = f("flowId", &ioJx3, nil, &t49, ks, &ebJr7)
+var sBXJ0 = f("invalidate", &pBoolean, nil, &t55, kz, &eBXJ0)
+var sjwF1 = s(&ijwF1, &mjwF1, nil, kT, &ejwF1)
+var sCIJW = f("flowId", &ioJx3, nil, nil, ks, &eCIJW)
+var s8tI5 = f("preview", &iAQ2p, &mAQ2p, nil, kT, &e8tI5)
+var sPWak = s(&iPWak, &mPWak, nil, kT, &ePWak)
+var sH5tu = f("mediaId", &i29e6, nil, nil, ks, &eH5tu)
+var sKtvV = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eKtvV)
+var suDCa = f("metadataOnly", &pBoolean, nil, nil, kz, &euDCa)
+var s1YMA = f("destinationS3PresignedUrl", &in0Dk, &mn0Dk, &t47, kT, &e1YMA)
+var sBfpd = f("destinationS3File", &it9dF, &mt9dF, &t47, kT, &eBfpd)
+var s1Dnk = s(&i1Dnk, &m1Dnk, nil, kT, &e1Dnk)
+var s52Q9 = f("mimeType", &pString, nil, nil, ks, &e52Q9)
+var sRkbj = f("fileSize", &pLong, nil, nil, kl, &eRkbj)
+var s3S9O = s(&i3S9O, &m3S9O, nil, kT, &e3S9O)
+var sbx7i = f("metaTemplateId", &iFtrJ, nil, &t52, ks, &ebx7i)
+var sBKr2 = f("id", &i52D1, nil, &t48, ks, &eBKr2)
+var sH4c2 = f("templateName", &iDuWI, nil, &t54, ks, &eH4c2)
+var stz6Z = f("templateLanguageCode", &ip7qi, nil, &t56, ks, &etz6Z)
+var s1mKv = s(&i1mKv, &m1mKv, nil, kT, &e1mKv)
+var sJR9n = f("template", &i8gWk, nil, nil, ks, &eJR9n)
+var saz9S = s(&iaz9S, &maz9S, nil, kT, &eaz9S)
+var szJOx = f("nextToken", &iEW8R, nil, &t57, ks, &ezJOx)
+var sOTjB = f("maxResults", &iXYwW, nil, &t58, ki, &eOTjB)
+var sVFwF = s(&iVFwF, &mVFwF, nil, kT, &eVFwF)
+var sOBFD = f("linkedAccounts", &ihO43, &mhO43, nil, kL, &eOBFD)
+var sY3ZI = f("nextToken", &iEW8R, nil, nil, ks, &eY3ZI)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t59, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var sDnCz = f("statusCode", &pInteger, nil, nil, ki, &eDnCz)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var sBOXF = s(&iBOXF, &mBOXF, nil, kT, &eBOXF)
+var sJ1Zd = f("id", &i52D1, nil, &t48, ks, &eJ1Zd)
+var slc48 = f("flowId", &ioJx3, nil, &t49, ks, &elc48)
+var scyNC = f("nextToken", &iEW8R, nil, &t57, ks, &ecyNC)
+var skq7c = f("maxResults", &iXYwW, nil, &t58, ki, &ekq7c)
+var sKgjn = s(&iKgjn, &mKgjn, nil, kT, &eKgjn)
+var sfYem = f("flowAssets", &igXt0, &mgXt0, nil, kL, &efYem)
+var s9b7B = f("nextToken", &iEW8R, nil, nil, ks, &e9b7B)
+var sS3Iz = s(&iS3Iz, &mS3Iz, nil, kT, &eS3Iz)
+var sp2Wu = f("id", &i52D1, nil, &t48, ks, &ep2Wu)
+var sYWhX = f("nextToken", &iEW8R, nil, &t57, ks, &eYWhX)
+var shxiq = f("maxResults", &iXYwW, nil, &t58, ki, &ehxiq)
+var sbqne = s(&ibqne, &mbqne, nil, kT, &ebqne)
+var sp8J2 = f("flows", &ixTdh, &mxTdh, nil, kL, &ep8J2)
+var sNj7l = f("nextToken", &iEW8R, nil, nil, ks, &eNj7l)
+var spcBq = s(&ipcBq, &mpcBq, nil, kT, &epcBq)
+var seBks = f("id", &i52D1, nil, &t48, ks, &eeBks)
+var sbqt2 = f("nextToken", &iEW8R, nil, &t57, ks, &ebqt2)
+var stufQ = f("maxResults", &iXYwW, nil, &t58, ki, &etufQ)
+var sYkrd = s(&iYkrd, &mYkrd, nil, kT, &eYkrd)
+var sJsh0 = f("templates", &ifOWT, &mfOWT, nil, kL, &eJsh0)
+var s7Q0b = f("nextToken", &iEW8R, nil, nil, ks, &e7Q0b)
+var s1CXm = s(&i1CXm, &m1CXm, nil, kT, &e1CXm)
+var s3rlq = f("nextToken", &iEW8R, nil, nil, ks, &e3rlq)
+var s0Rsp = f("maxResults", &iXYwW, nil, nil, ki, &e0Rsp)
+var stSjy = f("id", &i52D1, nil, &t48, ks, &etSjy)
+var svmbg = f("filters", &ikJJW, &mkJJW, nil, kM, &evmbg)
+var sn3JI = s(&in3JI, &mn3JI, nil, kT, &en3JI)
+var sajtt = f("metaLibraryTemplates", &iovvk, &movvk, nil, kL, &eajtt)
+var snbL3 = f("nextToken", &iEW8R, nil, nil, ks, &enbL3)
+var sar4Y = s(&iar4Y, &mar4Y, nil, kT, &ear4Y)
+var sdFBu = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &edFBu)
+var sH4FQ = f("sourceS3PresignedUrl", &in0Dk, &mn0Dk, &t47, kT, &eH4FQ)
+var sAE6G = f("sourceS3File", &it9dF, &mt9dF, &t47, kT, &eAE6G)
+var sodqF = s(&iodqF, &modqF, nil, kT, &eodqF)
+var sf3lO = f("mediaId", &i29e6, nil, nil, ks, &ef3lO)
+var sSYt1 = s(&iSYt1, &mSYt1, nil, kT, &eSYt1)
+var s2Lsn = f("id", &i52D1, nil, nil, ks, &e2Lsn)
+var snnmL = f("flowId", &ioJx3, nil, nil, ks, &ennmL)
+var s0FxY = s(&i0FxY, nil, nil, kT, &e0FxY)
+var shIoo = s(&ihIoo, &mhIoo, nil, kT, &ehIoo)
+var smVpN = f("id", &i52D1, nil, nil, ks, &emVpN)
+var sqkXf = f("eventDestinations", &iUDEk, &mUDEk, nil, kL, &eqkXf)
+var sQa0V = s(&iQa0V, nil, nil, kT, &eQa0V)
+var s3eD3 = s(&i3eD3, &m3eD3, nil, kT, &e3eD3)
+var sbZY1 = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &ebZY1)
+var sACEd = f("businessPublicKey", &iiYqf, nil, nil, ks, &eACEd)
+var s7Nzs = f("kmsKeyArn", &iNyb9, nil, nil, ks, &e7Nzs)
+var sEDFO = s(&iEDFO, nil, nil, kT, &eEDFO)
+var suvC0 = s(&iuvC0, &muvC0, nil, kT, &euvC0)
+var sQaXi = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eQaXi)
+var sPLoD = f("metaApiVersion", &pString, nil, nil, ks, &ePLoD)
+var sM30Y = f("callEvent", &idk3e, nil, &t47, kb, &eM30Y)
+var snB2C = s(&inB2C, &mnB2C, nil, kT, &enB2C)
+var sW8hw = f("callId", &pString, nil, nil, ks, &eW8hw)
+var s54hu = s(&i54hu, &m54hu, nil, kT, &e54hu)
+var sPjzz = f("id", &i52D1, nil, nil, ks, &ePjzz)
+var spiJo = f("datasetId", &i7sW3, nil, nil, ks, &epiJo)
+var sRSii = f("eventData", &idKIY, nil, &t47, kb, &eRSii)
+var sAq8d = s(&iAq8d, &mAq8d, nil, kT, &eAq8d)
+var sB3wJ = f("requestId", &pString, nil, nil, ks, &eB3wJ)
+var stKiZ = s(&itKiZ, &mtKiZ, nil, kT, &etKiZ)
+var sLAHE = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eLAHE)
+var sPggK = f("message", &i7mLG, nil, &t47, kb, &ePggK)
+var sioFU = f("metaApiVersion", &pString, nil, nil, ks, &eioFU)
+var skeTI = s(&ikeTI, &mkeTI, nil, kT, &ekeTI)
+var sa7bM = f("messageId", &pString, nil, nil, ks, &ea7bM)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var sSplO = s(&iSplO, &mSplO, nil, kT, &eSplO)
+var ss5lm = f("statusCode", &pInteger, nil, nil, ki, &es5lm)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &i8AwC, &m8AwC, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, &mXYR6, nil, kT, &eXYR6)
+var sPQXQ = f("statusCode", &pInteger, nil, nil, ki, &ePQXQ)
+var sugME = s(&iugME, &mugME, nil, kT, &eugME)
+var sfp80 = f("id", &igayJ, nil, &t48, ks, &efp80)
+var s1sJd = f("callSettings", &iKvvp, &mKvvp, nil, kT, &e1sJd)
+var seaP8 = s(&ieaP8, &meaP8, nil, kT, &eeaP8)
+var selKC = f("phoneNumberId", &igayJ, nil, nil, ks, &eelKC)
+var s4dWz = s(&i4dWz, &m4dWz, nil, kT, &e4dWz)
+var sJBGD = f("id", &i52D1, nil, nil, ks, &eJBGD)
+var sqas3 = f("flowId", &ioJx3, nil, nil, ks, &eqas3)
+var sWIBD = f("flowJson", &iQiE1, nil, nil, kb, &eWIBD)
+var sOV9W = s(&iOV9W, &mOV9W, nil, kT, &eOV9W)
+var sOAto = f("validationErrors", &i9OkL, &m9OkL, nil, kL, &eOAto)
+var stZfm = s(&itZfm, &mtZfm, nil, kT, &etZfm)
+var smnWa = f("id", &i52D1, nil, nil, ks, &emnWa)
+var s1euW = f("flowId", &ioJx3, nil, nil, ks, &e1euW)
+var sAfa1 = f("flowName", &iHQvB, nil, nil, ks, &eAfa1)
+var sUZT5 = f("categories", &i8N6N, &m8N6N, nil, kL, &eUZT5)
+var soVeN = f("endpointUri", &igoLq, nil, nil, ks, &eoVeN)
+var sWA4P = f("metaAppId", &ipXEH, nil, nil, ks, &eWA4P)
+var sYlqP = s(&iYlqP, nil, nil, kT, &eYlqP)
+var sFlBD = s(&iFlBD, &mFlBD, nil, kT, &eFlBD)
+var sdNyl = f("id", &i52D1, nil, nil, ks, &edNyl)
+var sqzSW = f("metaTemplateId", &iFtrJ, nil, nil, ks, &eqzSW)
+var sFnyv = f("templateName", &iDuWI, nil, nil, ks, &eFnyv)
+var sXwKZ = f("templateLanguageCode", &ip7qi, nil, nil, ks, &eXwKZ)
+var sld8g = f("parameterFormat", &ieGKk, nil, nil, ks, &eld8g)
+var sbQta = f("templateCategory", &i9S1b, nil, nil, ks, &ebQta)
+var sTykf = f("templateComponents", &i76MX, nil, nil, kb, &eTykf)
+var sB6GA = f("ctaUrlLinkTrackingOptedOut", &iLdLG, nil, nil, kz, &eB6GA)
+var suqQO = s(&iuqQO, nil, nil, kT, &euqQO)
+
+var AssociateWhatsAppBusinessAccount = &sjuKl
+
+var CreateWhatsAppDataset = &sgE4Q
+
+var CreateWhatsAppFlow = &sykGb
+
+var CreateWhatsAppMessageTemplate = &sOoem
+
+var CreateWhatsAppMessageTemplateFromLibrary = &sGKCk
+
+var CreateWhatsAppMessageTemplateMedia = &s9TSf
+
+var DeleteWhatsAppFlow = &sWIOK
+
+var DeleteWhatsAppMessageMedia = &scbSa
+
+var DeleteWhatsAppMessageTemplate = &shkNn
+
+var DeprecateWhatsAppFlow = &suQaH
+
+var DisassociateWhatsAppBusinessAccount = &sC7Fo
+
+var GetLinkedWhatsAppBusinessAccount = &sapLg
+
+var GetLinkedWhatsAppBusinessAccountPhoneNumber = &stWX4
+
+var GetWhatsAppBusinessPublicKey = &sQnIl
+
+var GetWhatsAppCallPermission = &su97x
+
+var GetWhatsAppFlow = &s193U
+
+var GetWhatsAppFlowPreview = &sAOQ2
+
+var GetWhatsAppMessageMedia = &sk36p
+
+var GetWhatsAppMessageTemplate = &s5vwn
+
+var ListLinkedWhatsAppBusinessAccounts = &s3gdn
+
+var ListTagsForResource = &sM9Sf
+
+var ListWhatsAppFlowAssets = &sDwMd
+
+var ListWhatsAppFlows = &sWOW7
+
+var ListWhatsAppMessageTemplates = &sHl7d
+
+var ListWhatsAppTemplateLibrary = &sT6UH
+
+var PostWhatsAppMessageMedia = &sEyA5
+
+var PublishWhatsAppFlow = &sEZyz
+
+var PutWhatsAppBusinessAccountEventDestinations = &snHS6
+
+var PutWhatsAppBusinessPublicKey = &s2vJM
+
+var SendWhatsAppCallEvent = &sN3u0
+
+var SendWhatsAppConversionEvent = &sMaaE
+
+var SendWhatsAppMessage = &scuCq
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLinkedWhatsAppBusinessAccountPhoneNumber = &spr7f
+
+var UpdateWhatsAppFlow = &sKpVp
+
+var UpdateWhatsAppFlowAssets = &sOFS1
+
+var UpdateWhatsAppMessageTemplate = &sc3dX
+
+var _SocialMessaging = &sciX1
+
+var AccessDeniedByMetaException = &s1C0M
+var AccessDeniedByMetaException_message = &sulJs
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AddContactNumber = &sbHYi
+
+var _AddLearnMoreLink = &shqml
+
+var _AddSecurityRecommendation = &sp3ox
+
+var _AddTrackPackageLink = &svzry
+
+var _Arn = &sc9eP
+
+var _AssociateInProgressToken = &sgdZO
+
+var _BusinessPublicKeyPem = &siYqf
+
+var _BusinessPublicKeySignatureStatus = &sjEu3
+
+var _ButtonType = &sUcST
+
+var _CodeExpirationMinutes = &sfk0T
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _DeleteAllLanguages = &sYSpV
+
+var DependencyException = &sM3K2
+var DependencyException_message = &sm9zd
+
+var _DirectSendEnforcementStatus = &sxZMX
+
+var _DirectSendEnforcementStatusExpiresAt = &s70fx
+
+var _ErrorMessage = &suPT3
+
+var _EventDestinationArn = &sN0M6
+
+var _Filter = &skJJW
+var _Filter_key = &srKBm
+var _Filter_value = &sI3ef
+
+var _Headers = &s84Xt
+var _Headers_key = &szdw3
+var _Headers_value = &sDBKA
+
+var _IanaTimezone = &sj4GD
+
+var InternalServiceException = &syoPS
+var InternalServiceException_message = &sBxeM
+
+var InvalidParametersException = &sjq93
+var InvalidParametersException_message = &sSDrr
+
+var _Iso8601Duration = &siiD4
+
+var _IsoCountryCode = &s5sVj
+
+var _KmsKeyArn = &sNyb9
+
+var LibraryTemplateBodyInputs = &sspbA
+var LibraryTemplateBodyInputs_addContactNumber = &sZtNt
+var LibraryTemplateBodyInputs_addLearnMoreLink = &s2QrY
+var LibraryTemplateBodyInputs_addSecurityRecommendation = &shAf5
+var LibraryTemplateBodyInputs_addTrackPackageLink = &sY1dV
+var LibraryTemplateBodyInputs_codeExpirationMinutes = &sa27T
+
+var LibraryTemplateButtonInput = &sqvGX
+var LibraryTemplateButtonInput_type = &sVjD1
+var LibraryTemplateButtonInput_phoneNumber = &sPYNB
+var LibraryTemplateButtonInput_url = &sJRbL
+var LibraryTemplateButtonInput_otpType = &shbOF
+var LibraryTemplateButtonInput_zeroTapTermsAccepted = &sXdJb
+var LibraryTemplateButtonInput_supportedApps = &sKzOW
+
+var LibraryTemplateButtonList = &sWGRb
+var LibraryTemplateButtonList_type = &sJVc1
+var LibraryTemplateButtonList_text = &sKeSW
+var LibraryTemplateButtonList_phoneNumber = &soFOG
+var LibraryTemplateButtonList_url = &syWWj
+var LibraryTemplateButtonList_otpType = &sNqSl
+var LibraryTemplateButtonList_zeroTapTermsAccepted = &sGas5
+var LibraryTemplateButtonList_supportedApps = &sTg6D
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LinkedAccountWithIncompleteSetup = &s6C6r
+var _LinkedAccountWithIncompleteSetup_key = &sfpjA
+var _LinkedAccountWithIncompleteSetup_value = &sdBI1
+
+var LinkedWhatsAppBusinessAccount = &sCwkF
+var LinkedWhatsAppBusinessAccount_arn = &s7GH7
+var LinkedWhatsAppBusinessAccount_id = &sIHAY
+var LinkedWhatsAppBusinessAccount_wabaId = &s3HMI
+var LinkedWhatsAppBusinessAccount_registrationStatus = &sAWhq
+var LinkedWhatsAppBusinessAccount_linkDate = &sMRYy
+var LinkedWhatsAppBusinessAccount_wabaName = &slGT0
+var LinkedWhatsAppBusinessAccount_eventDestinations = &sLyrB
+var LinkedWhatsAppBusinessAccount_marketingMessagesOnboardingStatus = &sP5PD
+var LinkedWhatsAppBusinessAccount_directSendEnforcementStatus = &siWcR
+var LinkedWhatsAppBusinessAccount_directSendEnforcementStatusExpiresAt = &sSZVs
+var LinkedWhatsAppBusinessAccount_datasetId = &sG3AN
+var LinkedWhatsAppBusinessAccount_phoneNumbers = &sJw5z
+
+var _LinkedWhatsAppBusinessAccountArn = &sWd5x
+
+var _LinkedWhatsAppBusinessAccountId = &s52D1
+
+var LinkedWhatsAppBusinessAccountIdMetaData = &sYp8T
+var LinkedWhatsAppBusinessAccountIdMetaData_accountName = &sjD0j
+var LinkedWhatsAppBusinessAccountIdMetaData_registrationStatus = &sYt8W
+var LinkedWhatsAppBusinessAccountIdMetaData_unregisteredWhatsAppPhoneNumbers = &sBv4E
+var LinkedWhatsAppBusinessAccountIdMetaData_wabaId = &s4WwC
+
+var LinkedWhatsAppBusinessAccountSummary = &sx3OA
+var LinkedWhatsAppBusinessAccountSummary_arn = &suswt
+var LinkedWhatsAppBusinessAccountSummary_id = &sjuGa
+var LinkedWhatsAppBusinessAccountSummary_wabaId = &sAGND
+var LinkedWhatsAppBusinessAccountSummary_registrationStatus = &sIrAM
+var LinkedWhatsAppBusinessAccountSummary_linkDate = &shsoT
+var LinkedWhatsAppBusinessAccountSummary_wabaName = &sd2Fa
+var LinkedWhatsAppBusinessAccountSummary_eventDestinations = &sv6IV
+var LinkedWhatsAppBusinessAccountSummary_marketingMessagesOnboardingStatus = &sQDnJ
+var LinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatus = &snz4C
+var LinkedWhatsAppBusinessAccountSummary_directSendEnforcementStatusExpiresAt = &s0D28
+var LinkedWhatsAppBusinessAccountSummary_datasetId = &s5Qje
+
+var _LinkedWhatsAppBusinessAccountSummaryList = &shO43
+var _LinkedWhatsAppBusinessAccountSummaryList_member = &sBFJs
+
+var _LinkedWhatsAppPhoneNumberArn = &sZKst
+
+var _MaxResults = &sXYwW
+
+var _MetaFlowApplicationId = &spXEH
+
+var MetaFlowApplicationInfo = &spFZJ
+var MetaFlowApplicationInfo_link = &sdMnz
+var MetaFlowApplicationInfo_name = &sxZ2U
+var MetaFlowApplicationInfo_id = &sS8pX
+
+var _MetaFlowApplicationLink = &s51yV
+
+var _MetaFlowApplicationName = &s8G3w
+
+var MetaFlowAsset = &sLXMN
+var MetaFlowAsset_name = &sZfRx
+var MetaFlowAsset_assetType = &sbavT
+var MetaFlowAsset_downloadUrl = &sqr1L
+
+var _MetaFlowAssetDownloadUrl = &sKpf3
+
+var _MetaFlowAssetList = &sgXt0
+var _MetaFlowAssetList_member = &sPPRd
+
+var _MetaFlowAssetName = &skVhA
+
+var _MetaFlowAssetType = &suaqu
+
+var MetaFlowCategory = &sPB2Q
+var MetaFlowCategory_SIGN_UP = &sMaRn
+var MetaFlowCategory_SIGN_IN = &sWK2I
+var MetaFlowCategory_APPOINTMENT_BOOKING = &sOfyI
+var MetaFlowCategory_LEAD_GENERATION = &sZBk3
+var MetaFlowCategory_SHOPPING = &sYX6q
+var MetaFlowCategory_CONTACT_US = &sa2Os
+var MetaFlowCategory_CUSTOMER_SUPPORT = &sdi7h
+var MetaFlowCategory_SURVEY = &s4VtY
+var MetaFlowCategory_OTHER = &sKwmq
+
+var _MetaFlowCategoryList = &s8N6N
+var _MetaFlowCategoryList_member = &sDFpU
+
+var _MetaFlowDataApiVersion = &sjG2a
+
+var _MetaFlowEndpointUri = &sgoLq
+
+var MetaFlowHealthEntity = &sAQwC
+var MetaFlowHealthEntity_entityType = &s95KT
+var MetaFlowHealthEntity_id = &s3g7c
+var MetaFlowHealthEntity_canSendMessage = &sovnP
+
+var _MetaFlowHealthEntityList = &sIQr1
+var _MetaFlowHealthEntityList_member = &sNXaS
+
+var _MetaFlowHealthEntityType = &s1Cr7
+
+var MetaFlowHealthStatus = &sxTKV
+var MetaFlowHealthStatus_canSendMessage = &sRZrc
+var MetaFlowHealthStatus_entities = &sqaSX
+
+var _MetaFlowHealthStatusAvailability = &suJPc
+
+var _MetaFlowId = &soJx3
+
+var _MetaFlowJsonBlob = &sQiE1
+
+var _MetaFlowJsonVersion = &sppi8
+
+var _MetaFlowName = &sHQvB
+
+var MetaFlowPreviewInfo = &sAQ2p
+var MetaFlowPreviewInfo_previewUrl = &sBZrQ
+var MetaFlowPreviewInfo_expiresAt = &sIz0j
+
+var _MetaFlowPreviewUrl = &sv4RF
+
+var _MetaFlowStatus = &soTi9
+
+var MetaFlowSummary = &s4KzL
+var MetaFlowSummary_flowId = &s3vQV
+var MetaFlowSummary_flowName = &sJ2h7
+var MetaFlowSummary_flowStatus = &sQU4y
+var MetaFlowSummary_flowCategories = &sotka
+var MetaFlowSummary_validationErrors = &sSnz2
+
+var _MetaFlowSummaryList = &sxTdh
+var _MetaFlowSummaryList_member = &srKVs
+
+var _MetaFlowTimestamp = &snwff
+
+var _MetaFlowValidationError = &sweYh
+
+var _MetaFlowWabaCurrency = &stduX
+
+var _MetaFlowWabaTemplateNamespace = &sbuU2
+
+var _MetaFlowWabaTimezoneId = &sNdE0
+
+var MetaFlowWhatsAppBusinessAccountInfo = &sLKI8
+var MetaFlowWhatsAppBusinessAccountInfo_id = &sT0VP
+var MetaFlowWhatsAppBusinessAccountInfo_name = &sao2P
+var MetaFlowWhatsAppBusinessAccountInfo_currency = &s9LjK
+var MetaFlowWhatsAppBusinessAccountInfo_timezoneId = &snpfd
+var MetaFlowWhatsAppBusinessAccountInfo_messageTemplateNamespace = &sKfd5
+
+var _MetaIndustries = &seUGm
+var _MetaIndustries_member = &sMcB8
+
+var _MetaIndustry = &sjJtK
+
+var MetaLibraryTemplate = &smJW2
+var MetaLibraryTemplate_templateName = &sZp8C
+var MetaLibraryTemplate_libraryTemplateName = &sfxAQ
+var MetaLibraryTemplate_templateCategory = &svn0F
+var MetaLibraryTemplate_templateLanguage = &s7WM0
+var MetaLibraryTemplate_libraryTemplateButtonInputs = &sKz7X
+var MetaLibraryTemplate_libraryTemplateBodyInputs = &sgbsL
+
+var _MetaLibraryTemplateButtonInputs = &scSJW
+var _MetaLibraryTemplateButtonInputs_member = &sfOpU
+
+var _MetaLibraryTemplateButtonList = &sLQc6
+var _MetaLibraryTemplateButtonList_member = &sCVvr
+
+var MetaLibraryTemplateDefinition = &sp4Hd
+var MetaLibraryTemplateDefinition_templateName = &sso2N
+var MetaLibraryTemplateDefinition_templateLanguage = &sk572
+var MetaLibraryTemplateDefinition_templateCategory = &sRxY0
+var MetaLibraryTemplateDefinition_templateTopic = &sd6QY
+var MetaLibraryTemplateDefinition_templateUseCase = &s3ZUz
+var MetaLibraryTemplateDefinition_templateIndustry = &sKlTe
+var MetaLibraryTemplateDefinition_templateHeader = &szPk7
+var MetaLibraryTemplateDefinition_templateBody = &sTT3D
+var MetaLibraryTemplateDefinition_templateButtons = &sLt9f
+var MetaLibraryTemplateDefinition_templateId = &szo53
+var MetaLibraryTemplateDefinition_templateBodyExampleParams = &sl35T
+
+var _MetaLibraryTemplatesList = &sovvk
+var _MetaLibraryTemplatesList_member = &sLjkq
+
+var _MetaParameterFormat = &seGKk
+
+var _MetaTemplate = &s8gWk
+
+var _MetaTemplateBody = &sHN4p
+
+var _MetaTemplateBodyExampleParams = &sQ7zm
+var _MetaTemplateBodyExampleParams_member = &s2LZz
+
+var _MetaTemplateCategory = &s9S1b
+
+var _MetaTemplateComponents = &s76MX
+
+var _MetaTemplateCtaLinkTrackingOptedOut = &sLdLG
+
+var _MetaTemplateDefinition = &sUofP
+
+var _MetaTemplateHeader = &sAyXD
+
+var _MetaTemplateId = &sFtrJ
+
+var _MetaTemplateLanguage = &sp7qi
+
+var _MetaTemplateName = &sDuWI
+
+var _MetaTemplateQualityScore = &sRtZM
+
+var _MetaTemplateSource = &sGAiK
+
+var _MetaTemplateStatus = &sa2VC
+
+var _MetaTemplateTopic = &s04iH
+
+var _MetaTemplateUseCase = &s4kst
+
+var _MetaText = &sI3Jo
+
+var _MetaUrl = &s5TYP
+
+var _MetaUrlWithSuffixExample = &stXWy
+var _MetaUrlWithSuffixExample_key = &sfnub
+var _MetaUrlWithSuffixExample_value = &sHKen
+
+var _NextToken = &sEW8R
+
+var _OtpType = &syU8S
+
+var _PhoneNumber = &sKrWq
+
+var RegistrationStatus = &sbhVw
+var RegistrationStatus_COMPLETE = &sXXsT
+var RegistrationStatus_INCOMPLETE = &s6RAU
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var S3File = &st9dF
+var S3File_bucketName = &sAMLR
+var S3File_key = &spnkA
+
+var S3PresignedUrl = &sn0Dk
+var S3PresignedUrl_url = &sVHeg
+var S3PresignedUrl_headers = &sbox1
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SupportedApp = &sqgob
+var _SupportedApp_key = &s9E5Y
+var _SupportedApp_value = &sGaQY
+
+var _SupportedApps = &sU74R
+var _SupportedApps_member = &sxiZs
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TemplateSummary = &s9t5S
+var TemplateSummary_templateName = &sW6n1
+var TemplateSummary_metaTemplateId = &s0gvx
+var TemplateSummary_templateStatus = &stZdx
+var TemplateSummary_templateQualityScore = &sXNzO
+var TemplateSummary_templateLanguage = &sUfMJ
+var TemplateSummary_templateCategory = &sj8N5
+var TemplateSummary_templateSource = &svRWg
+var TemplateSummary_correctCategory = &suqSb
+
+var _TemplateSummaryList = &sfOWT
+var _TemplateSummaryList_member = &sdrgl
+
+var ThrottledRequestException = &s3e7q
+var ThrottledRequestException_message = &sbm8A
+
+var _TwoFactorPin = &swRkI
+
+var _ValidationErrorList = &s9OkL
+var _ValidationErrorList_member = &sDtqy
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var WabaPhoneNumberSetupFinalization = &s9mGt
+var WabaPhoneNumberSetupFinalization_id = &s9NNH
+var WabaPhoneNumberSetupFinalization_twoFactorPin = &s7uwl
+var WabaPhoneNumberSetupFinalization_dataLocalizationRegion = &slt0W
+var WabaPhoneNumberSetupFinalization_tags = &ssJw4
+
+var _WabaPhoneNumberSetupFinalizationList = &sxw1c
+var _WabaPhoneNumberSetupFinalizationList_member = &ssM0m
+
+var WabaSetupFinalization = &siX4G
+var WabaSetupFinalization_id = &spKkW
+var WabaSetupFinalization_eventDestinations = &s1vV5
+var WabaSetupFinalization_tags = &sBNVp
+
+var WhatsAppBusinessAccountEventDestination = &srBMx
+var WhatsAppBusinessAccountEventDestination_eventDestinationArn = &svUsn
+var WhatsAppBusinessAccountEventDestination_roleArn = &s341w
+
+var _WhatsAppBusinessAccountEventDestinations = &sUDEk
+var _WhatsAppBusinessAccountEventDestinations_member = &szLJy
+
+var _WhatsAppBusinessAccountId = &s3LOc
+
+var _WhatsAppBusinessAccountLinkDate = &saErD
+
+var _WhatsAppBusinessAccountMarketingMessagesOnboardingStatus = &spFNR
+
+var _WhatsAppBusinessAccountName = &sEJg5
+
+var _WhatsAppBusinessScopedUserId = &s0ZPj
+
+var _WhatsAppCallbackPermissionStatus = &swjEg
+
+var _WhatsAppCallEventBlob = &sdk3e
+
+var WhatsAppCallHours = &sOxHL
+var WhatsAppCallHours_enabled = &sAn8T
+var WhatsAppCallHours_timezone = &sKZAK
+var WhatsAppCallHours_weeklyOperatingHours = &sy4vr
+var WhatsAppCallHours_holidaySchedule = &sGMa2
+
+var _WhatsAppCallIconVisibility = &srqeF
+
+var WhatsAppCallPermission = &sp5nx
+var WhatsAppCallPermission_status = &s8frA
+var WhatsAppCallPermission_expirationTime = &sDwdz
+
+var WhatsAppCallPermissionAction = &sVSCM
+var WhatsAppCallPermissionAction_actionName = &sE8nl
+var WhatsAppCallPermissionAction_canPerformAction = &sFZEm
+var WhatsAppCallPermissionAction_limits = &sLK0H
+
+var _WhatsAppCallPermissionActionList = &snhaS
+var _WhatsAppCallPermissionActionList_member = &sbhng
+
+var _WhatsAppCallPermissionActionName = &sUHp1
+
+var WhatsAppCallPermissionLimit = &sLV9l
+var WhatsAppCallPermissionLimit_timePeriod = &scMfc
+var WhatsAppCallPermissionLimit_maxAllowed = &sfrhp
+var WhatsAppCallPermissionLimit_currentUsage = &srcLM
+var WhatsAppCallPermissionLimit_limitExpirationTime = &sGJWb
+
+var _WhatsAppCallPermissionLimitList = &s11Qs
+var _WhatsAppCallPermissionLimitList_member = &sd74W
+
+var _WhatsAppCallPermissionStatus = &si4d9
+
+var WhatsAppCallSettings = &sKvvp
+var WhatsAppCallSettings_callEnabled = &sWIrT
+var WhatsAppCallSettings_callHours = &s6mJA
+var WhatsAppCallSettings_callIconVisibility = &sHlef
+var WhatsAppCallSettings_callbackPermissionStatus = &sVxMj
+
+var _WhatsAppConversionEventBlob = &sdKIY
+
+var _WhatsAppDatasetId = &s7sW3
+
+var _WhatsAppDate = &sMuUC
+
+var WhatsAppDayOfWeek = &sSr8F
+var WhatsAppDayOfWeek_MONDAY = &sTcaf
+var WhatsAppDayOfWeek_TUESDAY = &sCfGn
+var WhatsAppDayOfWeek_WEDNESDAY = &sGBeF
+var WhatsAppDayOfWeek_THURSDAY = &saYBn
+var WhatsAppDayOfWeek_FRIDAY = &sHZox
+var WhatsAppDayOfWeek_SATURDAY = &szrWM
+var WhatsAppDayOfWeek_SUNDAY = &saBx6
+
+var _WhatsAppDestinationPhoneNumber = &sgCOm
+
+var _WhatsAppDisplayPhoneNumber = &sFREl
+
+var WhatsAppHolidayScheduleEntry = &sEzXN
+var WhatsAppHolidayScheduleEntry_date = &s7WR5
+var WhatsAppHolidayScheduleEntry_startTime = &s4u74
+var WhatsAppHolidayScheduleEntry_endTime = &sKH40
+
+var _WhatsAppHolidayScheduleList = &sEOL1
+var _WhatsAppHolidayScheduleList_member = &s0ohu
+
+var _WhatsAppMediaId = &s29e6
+
+var _WhatsAppMessageBlob = &s7mLG
+
+var _WhatsAppPhoneNumber = &s4P8d
+
+var WhatsAppPhoneNumberDetail = &sVswH
+var WhatsAppPhoneNumberDetail_arn = &svTKN
+var WhatsAppPhoneNumberDetail_phoneNumber = &snl8A
+var WhatsAppPhoneNumberDetail_phoneNumberId = &sKgV4
+var WhatsAppPhoneNumberDetail_metaPhoneNumberId = &ssgpm
+var WhatsAppPhoneNumberDetail_displayPhoneNumberName = &suNxg
+var WhatsAppPhoneNumberDetail_displayPhoneNumber = &sesah
+var WhatsAppPhoneNumberDetail_qualityRating = &swaei
+var WhatsAppPhoneNumberDetail_dataLocalizationRegion = &sdtRy
+
+var _WhatsAppPhoneNumberDetailList = &sLPbF
+var _WhatsAppPhoneNumberDetailList_member = &sjoEV
+
+var _WhatsAppPhoneNumberId = &sgayJ
+
+var _WhatsAppPhoneNumberName = &sCGlz
+
+var _WhatsAppPhoneNumberQualityRating = &sTtRK
+
+var WhatsAppPhoneNumberSummary = &sXNzy
+var WhatsAppPhoneNumberSummary_arn = &sNfKM
+var WhatsAppPhoneNumberSummary_phoneNumber = &st0JD
+var WhatsAppPhoneNumberSummary_phoneNumberId = &sPJV2
+var WhatsAppPhoneNumberSummary_metaPhoneNumberId = &sOQ1q
+var WhatsAppPhoneNumberSummary_displayPhoneNumberName = &spr7q
+var WhatsAppPhoneNumberSummary_displayPhoneNumber = &sowAp
+var WhatsAppPhoneNumberSummary_qualityRating = &s9E9p
+var WhatsAppPhoneNumberSummary_dataLocalizationRegion = &sxgXn
+
+var _WhatsAppPhoneNumberSummaryList = &swRyI
+var _WhatsAppPhoneNumberSummaryList_member = &sb2QJ
+
+var WhatsAppSetupFinalization = &sekP4
+var WhatsAppSetupFinalization_associateInProgressToken = &sfdre
+var WhatsAppSetupFinalization_phoneNumbers = &sYrFi
+var WhatsAppSetupFinalization_phoneNumberParent = &sNmHO
+var WhatsAppSetupFinalization_waba = &s03xU
+
+var WhatsAppSignupCallback = &sTxP6
+var WhatsAppSignupCallback_accessToken = &sK6N1
+var WhatsAppSignupCallback_callbackUrl = &sPifq
+
+var WhatsAppSignupCallbackResult = &sHuIA
+var WhatsAppSignupCallbackResult_associateInProgressToken = &swwTZ
+var WhatsAppSignupCallbackResult_linkedAccountsWithIncompleteSetup = &syzYv
+
+var WhatsAppTimeOfDay = &sAp1W
+var WhatsAppTimeOfDay_hours = &sSZAe
+var WhatsAppTimeOfDay_minutes = &siA35
+
+var WhatsAppWeeklyOperatingHoursEntry = &s1kcG
+var WhatsAppWeeklyOperatingHoursEntry_dayOfWeek = &sIX2J
+var WhatsAppWeeklyOperatingHoursEntry_openTime = &s3FKu
+var WhatsAppWeeklyOperatingHoursEntry_closeTime = &safL6
+
+var _WhatsAppWeeklyOperatingHoursList = &sdjjH
+var _WhatsAppWeeklyOperatingHoursList_member = &sbGYW
+
+var _ZeroTapTermsAccepted = &stMuE
+
+var AssociateWhatsAppBusinessAccountInput = &s0NVh
+var AssociateWhatsAppBusinessAccountInput_signupCallback = &s0KH2
+var AssociateWhatsAppBusinessAccountInput_setupFinalization = &svBF3
+
+var AssociateWhatsAppBusinessAccountOutput = &sMO9J
+var AssociateWhatsAppBusinessAccountOutput_signupCallbackResult = &sqXjN
+var AssociateWhatsAppBusinessAccountOutput_statusCode = &s6AhP
+var AssociateWhatsAppBusinessAccountOutput_linkedWhatsAppBusinessAccountId = &sr8S0
+
+var CreateWhatsAppDatasetInput = &ssUNJ
+var CreateWhatsAppDatasetInput_id = &s78Mp
+
+var CreateWhatsAppDatasetOutput = &sN0OP
+var CreateWhatsAppDatasetOutput_datasetId = &soIDt
+
+var CreateWhatsAppFlowInput = &shD7u
+var CreateWhatsAppFlowInput_id = &spJIH
+var CreateWhatsAppFlowInput_flowName = &syZZR
+var CreateWhatsAppFlowInput_categories = &s4UJ6
+var CreateWhatsAppFlowInput_flowJson = &sQlqi
+var CreateWhatsAppFlowInput_publish = &slhuh
+var CreateWhatsAppFlowInput_cloneFlowId = &sPO2u
+var CreateWhatsAppFlowInput_endpointUri = &sdJ4S
+
+var CreateWhatsAppFlowOutput = &sfGY9
+var CreateWhatsAppFlowOutput_flowId = &sYYxY
+var CreateWhatsAppFlowOutput_validationErrors = &szPLk
+
+var CreateWhatsAppMessageTemplateFromLibraryInput = &sbLCw
+var CreateWhatsAppMessageTemplateFromLibraryInput_metaLibraryTemplate = &sR4mr
+var CreateWhatsAppMessageTemplateFromLibraryInput_id = &sdRZ2
+
+var CreateWhatsAppMessageTemplateFromLibraryOutput = &sx19Z
+var CreateWhatsAppMessageTemplateFromLibraryOutput_metaTemplateId = &sgGmD
+var CreateWhatsAppMessageTemplateFromLibraryOutput_templateStatus = &sLgbU
+var CreateWhatsAppMessageTemplateFromLibraryOutput_category = &syFSe
+
+var CreateWhatsAppMessageTemplateInput = &sTiu4
+var CreateWhatsAppMessageTemplateInput_templateDefinition = &sguxo
+var CreateWhatsAppMessageTemplateInput_id = &sS7IX
+
+var CreateWhatsAppMessageTemplateMediaInput = &srQRA
+var CreateWhatsAppMessageTemplateMediaInput_id = &sAIfC
+var CreateWhatsAppMessageTemplateMediaInput_sourceS3File = &sX5W9
+
+var CreateWhatsAppMessageTemplateMediaOutput = &s0Sc0
+var CreateWhatsAppMessageTemplateMediaOutput_metaHeaderHandle = &sUobi
+
+var CreateWhatsAppMessageTemplateOutput = &sI6cB
+var CreateWhatsAppMessageTemplateOutput_metaTemplateId = &s4dst
+var CreateWhatsAppMessageTemplateOutput_templateStatus = &sCZ3o
+var CreateWhatsAppMessageTemplateOutput_category = &sFH8L
+
+var DeleteWhatsAppFlowInput = &sAQM9
+var DeleteWhatsAppFlowInput_id = &scxiY
+var DeleteWhatsAppFlowInput_flowId = &sFW9W
+
+var DeleteWhatsAppFlowOutput = &sqMKE
+
+var DeleteWhatsAppMessageMediaInput = &sc4th
+var DeleteWhatsAppMessageMediaInput_mediaId = &sluFW
+var DeleteWhatsAppMessageMediaInput_originationPhoneNumberId = &sIm8D
+
+var DeleteWhatsAppMessageMediaOutput = &sr66Y
+var DeleteWhatsAppMessageMediaOutput_success = &sSIgW
+
+var DeleteWhatsAppMessageTemplateInput = &sNd2r
+var DeleteWhatsAppMessageTemplateInput_metaTemplateId = &s1L5B
+var DeleteWhatsAppMessageTemplateInput_deleteAllLanguages = &s0hrj
+var DeleteWhatsAppMessageTemplateInput_id = &sVNSN
+var DeleteWhatsAppMessageTemplateInput_templateName = &sdpyj
+
+var DeleteWhatsAppMessageTemplateOutput = &sSvn1
+
+var DeprecateWhatsAppFlowInput = &sk8hQ
+var DeprecateWhatsAppFlowInput_id = &spYvV
+var DeprecateWhatsAppFlowInput_flowId = &sie0P
+
+var DeprecateWhatsAppFlowOutput = &sVAsv
+
+var DisassociateWhatsAppBusinessAccountInput = &sYZvV
+var DisassociateWhatsAppBusinessAccountInput_id = &siUUE
+
+var DisassociateWhatsAppBusinessAccountOutput = &sSzNg
+
+var GetLinkedWhatsAppBusinessAccountInput = &shSh4
+var GetLinkedWhatsAppBusinessAccountInput_id = &suOnS
+
+var GetLinkedWhatsAppBusinessAccountOutput = &swRoB
+var GetLinkedWhatsAppBusinessAccountOutput_account = &slVEy
+
+var GetLinkedWhatsAppBusinessAccountPhoneNumberInput = &sV3Zm
+var GetLinkedWhatsAppBusinessAccountPhoneNumberInput_id = &suk0U
+
+var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput = &sJ0gS
+var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumber = &sF3C0
+var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput_linkedWhatsAppBusinessAccountId = &scXtP
+var GetLinkedWhatsAppBusinessAccountPhoneNumberOutput_callSettings = &shP2U
+
+var GetWhatsAppBusinessPublicKeyInput = &s5L4m
+var GetWhatsAppBusinessPublicKeyInput_originationPhoneNumberId = &sVNuP
+
+var GetWhatsAppBusinessPublicKeyOutput = &sOuAC
+var GetWhatsAppBusinessPublicKeyOutput_businessPublicKey = &sswww
+var GetWhatsAppBusinessPublicKeyOutput_businessPublicKeySignatureStatus = &sHYMF
+
+var GetWhatsAppCallPermissionInput = &sg13e
+var GetWhatsAppCallPermissionInput_originationPhoneNumberId = &sH9fE
+var GetWhatsAppCallPermissionInput_destinationPhoneNumber = &sPPBf
+var GetWhatsAppCallPermissionInput_endUserBsuid = &s6s0C
+
+var GetWhatsAppCallPermissionOutput = &sZjNx
+var GetWhatsAppCallPermissionOutput_permission = &sCrhG
+var GetWhatsAppCallPermissionOutput_actions = &svQvy
+
+var GetWhatsAppFlowInput = &s9iwC
+var GetWhatsAppFlowInput_id = &sio9X
+var GetWhatsAppFlowInput_flowId = &sRTjg
+
+var GetWhatsAppFlowOutput = &sFzIS
+var GetWhatsAppFlowOutput_flowId = &s7uFz
+var GetWhatsAppFlowOutput_flowName = &sxWeJ
+var GetWhatsAppFlowOutput_flowStatus = &sfVrg
+var GetWhatsAppFlowOutput_categories = &ss66m
+var GetWhatsAppFlowOutput_validationErrors = &s56PI
+var GetWhatsAppFlowOutput_jsonVersion = &swQQ3
+var GetWhatsAppFlowOutput_dataApiVersion = &sxBkJ
+var GetWhatsAppFlowOutput_endpointUri = &s6rYk
+var GetWhatsAppFlowOutput_preview = &sBFP6
+var GetWhatsAppFlowOutput_whatsAppBusinessAccount = &s1tii
+var GetWhatsAppFlowOutput_application = &sSO7C
+var GetWhatsAppFlowOutput_healthStatus = &s7qvP
+
+var GetWhatsAppFlowPreviewInput = &sGKjr
+var GetWhatsAppFlowPreviewInput_id = &szb3Y
+var GetWhatsAppFlowPreviewInput_flowId = &sbJr7
+var GetWhatsAppFlowPreviewInput_invalidate = &sBXJ0
+
+var GetWhatsAppFlowPreviewOutput = &sjwF1
+var GetWhatsAppFlowPreviewOutput_flowId = &sCIJW
+var GetWhatsAppFlowPreviewOutput_preview = &s8tI5
+
+var GetWhatsAppMessageMediaInput = &sPWak
+var GetWhatsAppMessageMediaInput_mediaId = &sH5tu
+var GetWhatsAppMessageMediaInput_originationPhoneNumberId = &sKtvV
+var GetWhatsAppMessageMediaInput_metadataOnly = &suDCa
+var GetWhatsAppMessageMediaInput_destinationS3PresignedUrl = &s1YMA
+var GetWhatsAppMessageMediaInput_destinationS3File = &sBfpd
+
+var GetWhatsAppMessageMediaOutput = &s1Dnk
+var GetWhatsAppMessageMediaOutput_mimeType = &s52Q9
+var GetWhatsAppMessageMediaOutput_fileSize = &sRkbj
+
+var GetWhatsAppMessageTemplateInput = &s3S9O
+var GetWhatsAppMessageTemplateInput_metaTemplateId = &sbx7i
+var GetWhatsAppMessageTemplateInput_id = &sBKr2
+var GetWhatsAppMessageTemplateInput_templateName = &sH4c2
+var GetWhatsAppMessageTemplateInput_templateLanguageCode = &stz6Z
+
+var GetWhatsAppMessageTemplateOutput = &s1mKv
+var GetWhatsAppMessageTemplateOutput_template = &sJR9n
+
+var ListLinkedWhatsAppBusinessAccountsInput = &saz9S
+var ListLinkedWhatsAppBusinessAccountsInput_nextToken = &szJOx
+var ListLinkedWhatsAppBusinessAccountsInput_maxResults = &sOTjB
+
+var ListLinkedWhatsAppBusinessAccountsOutput = &sVFwF
+var ListLinkedWhatsAppBusinessAccountsOutput_linkedAccounts = &sOBFD
+var ListLinkedWhatsAppBusinessAccountsOutput_nextToken = &sY3ZI
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_statusCode = &sDnCz
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ListWhatsAppFlowAssetsInput = &sBOXF
+var ListWhatsAppFlowAssetsInput_id = &sJ1Zd
+var ListWhatsAppFlowAssetsInput_flowId = &slc48
+var ListWhatsAppFlowAssetsInput_nextToken = &scyNC
+var ListWhatsAppFlowAssetsInput_maxResults = &skq7c
+
+var ListWhatsAppFlowAssetsOutput = &sKgjn
+var ListWhatsAppFlowAssetsOutput_flowAssets = &sfYem
+var ListWhatsAppFlowAssetsOutput_nextToken = &s9b7B
+
+var ListWhatsAppFlowsInput = &sS3Iz
+var ListWhatsAppFlowsInput_id = &sp2Wu
+var ListWhatsAppFlowsInput_nextToken = &sYWhX
+var ListWhatsAppFlowsInput_maxResults = &shxiq
+
+var ListWhatsAppFlowsOutput = &sbqne
+var ListWhatsAppFlowsOutput_flows = &sp8J2
+var ListWhatsAppFlowsOutput_nextToken = &sNj7l
+
+var ListWhatsAppMessageTemplatesInput = &spcBq
+var ListWhatsAppMessageTemplatesInput_id = &seBks
+var ListWhatsAppMessageTemplatesInput_nextToken = &sbqt2
+var ListWhatsAppMessageTemplatesInput_maxResults = &stufQ
+
+var ListWhatsAppMessageTemplatesOutput = &sYkrd
+var ListWhatsAppMessageTemplatesOutput_templates = &sJsh0
+var ListWhatsAppMessageTemplatesOutput_nextToken = &s7Q0b
+
+var ListWhatsAppTemplateLibraryInput = &s1CXm
+var ListWhatsAppTemplateLibraryInput_nextToken = &s3rlq
+var ListWhatsAppTemplateLibraryInput_maxResults = &s0Rsp
+var ListWhatsAppTemplateLibraryInput_id = &stSjy
+var ListWhatsAppTemplateLibraryInput_filters = &svmbg
+
+var ListWhatsAppTemplateLibraryOutput = &sn3JI
+var ListWhatsAppTemplateLibraryOutput_metaLibraryTemplates = &sajtt
+var ListWhatsAppTemplateLibraryOutput_nextToken = &snbL3
+
+var PostWhatsAppMessageMediaInput = &sar4Y
+var PostWhatsAppMessageMediaInput_originationPhoneNumberId = &sdFBu
+var PostWhatsAppMessageMediaInput_sourceS3PresignedUrl = &sH4FQ
+var PostWhatsAppMessageMediaInput_sourceS3File = &sAE6G
+
+var PostWhatsAppMessageMediaOutput = &sodqF
+var PostWhatsAppMessageMediaOutput_mediaId = &sf3lO
+
+var PublishWhatsAppFlowInput = &sSYt1
+var PublishWhatsAppFlowInput_id = &s2Lsn
+var PublishWhatsAppFlowInput_flowId = &snnmL
+
+var PublishWhatsAppFlowOutput = &s0FxY
+
+var PutWhatsAppBusinessAccountEventDestinationsInput = &shIoo
+var PutWhatsAppBusinessAccountEventDestinationsInput_id = &smVpN
+var PutWhatsAppBusinessAccountEventDestinationsInput_eventDestinations = &sqkXf
+
+var PutWhatsAppBusinessAccountEventDestinationsOutput = &sQa0V
+
+var PutWhatsAppBusinessPublicKeyInput = &s3eD3
+var PutWhatsAppBusinessPublicKeyInput_originationPhoneNumberId = &sbZY1
+var PutWhatsAppBusinessPublicKeyInput_businessPublicKey = &sACEd
+var PutWhatsAppBusinessPublicKeyInput_kmsKeyArn = &s7Nzs
+
+var PutWhatsAppBusinessPublicKeyOutput = &sEDFO
+
+var SendWhatsAppCallEventInput = &suvC0
+var SendWhatsAppCallEventInput_originationPhoneNumberId = &sQaXi
+var SendWhatsAppCallEventInput_metaApiVersion = &sPLoD
+var SendWhatsAppCallEventInput_callEvent = &sM30Y
+
+var SendWhatsAppCallEventOutput = &snB2C
+var SendWhatsAppCallEventOutput_callId = &sW8hw
+
+var SendWhatsAppConversionEventInput = &s54hu
+var SendWhatsAppConversionEventInput_id = &sPjzz
+var SendWhatsAppConversionEventInput_datasetId = &spiJo
+var SendWhatsAppConversionEventInput_eventData = &sRSii
+
+var SendWhatsAppConversionEventOutput = &sAq8d
+var SendWhatsAppConversionEventOutput_requestId = &sB3wJ
+
+var SendWhatsAppMessageInput = &stKiZ
+var SendWhatsAppMessageInput_originationPhoneNumberId = &sLAHE
+var SendWhatsAppMessageInput_message = &sPggK
+var SendWhatsAppMessageInput_metaApiVersion = &sioFU
+
+var SendWhatsAppMessageOutput = &skeTI
+var SendWhatsAppMessageOutput_messageId = &sa7bM
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+var TagResourceOutput_statusCode = &ss5lm
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+var UntagResourceOutput_statusCode = &sPQXQ
+
+var UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput = &sugME
+var UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_id = &sfp80
+var UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput_callSettings = &s1sJd
+
+var UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput = &seaP8
+var UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput_phoneNumberId = &selKC
+
+var UpdateWhatsAppFlowAssetsInput = &s4dWz
+var UpdateWhatsAppFlowAssetsInput_id = &sJBGD
+var UpdateWhatsAppFlowAssetsInput_flowId = &sqas3
+var UpdateWhatsAppFlowAssetsInput_flowJson = &sWIBD
+
+var UpdateWhatsAppFlowAssetsOutput = &sOV9W
+var UpdateWhatsAppFlowAssetsOutput_validationErrors = &sOAto
+
+var UpdateWhatsAppFlowInput = &stZfm
+var UpdateWhatsAppFlowInput_id = &smnWa
+var UpdateWhatsAppFlowInput_flowId = &s1euW
+var UpdateWhatsAppFlowInput_flowName = &sAfa1
+var UpdateWhatsAppFlowInput_categories = &sUZT5
+var UpdateWhatsAppFlowInput_endpointUri = &soVeN
+var UpdateWhatsAppFlowInput_metaAppId = &sWA4P
+
+var UpdateWhatsAppFlowOutput = &sYlqP
+
+var UpdateWhatsAppMessageTemplateInput = &sFlBD
+var UpdateWhatsAppMessageTemplateInput_id = &sdNyl
+var UpdateWhatsAppMessageTemplateInput_metaTemplateId = &sqzSW
+var UpdateWhatsAppMessageTemplateInput_templateName = &sFnyv
+var UpdateWhatsAppMessageTemplateInput_templateLanguageCode = &sXwKZ
+var UpdateWhatsAppMessageTemplateInput_parameterFormat = &sld8g
+var UpdateWhatsAppMessageTemplateInput_templateCategory = &sbQta
+var UpdateWhatsAppMessageTemplateInput_templateComponents = &sTykf
+var UpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut = &sB6GA
+
+var UpdateWhatsAppMessageTemplateOutput = &suqQO
+
+var SocialMessaging = &smithy.ServiceSchema{Schema: &sciX1, Version: "2024-01-01"}

@@ -7,2696 +7,2238 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddStreamGroupLocations                                        smithy.SchemaExtensions
-	eAssociateApplications                                          smithy.SchemaExtensions
-	eCreateApplication                                              smithy.SchemaExtensions
-	eCreateStreamGroup                                              smithy.SchemaExtensions
-	eCreateStreamSessionAdminShell                                  smithy.SchemaExtensions
-	eCreateStreamSessionConnection                                  smithy.SchemaExtensions
-	eCreateStreamUrl                                                smithy.SchemaExtensions
-	eDeleteApplication                                              smithy.SchemaExtensions
-	eDeleteStreamGroup                                              smithy.SchemaExtensions
-	eDisassociateApplications                                       smithy.SchemaExtensions
-	eExportStreamSessionFiles                                       smithy.SchemaExtensions
-	eGetApplication                                                 smithy.SchemaExtensions
-	eGetStreamGroup                                                 smithy.SchemaExtensions
-	eGetStreamSession                                               smithy.SchemaExtensions
-	eGetStreamUrl                                                   smithy.SchemaExtensions
-	eListApplications                                               smithy.SchemaExtensions
-	eListApplicationShaderCaches                                    smithy.SchemaExtensions
-	eListStreamGroups                                               smithy.SchemaExtensions
-	eListStreamSessions                                             smithy.SchemaExtensions
-	eListStreamSessionsByAccount                                    smithy.SchemaExtensions
-	eListStreamUrls                                                 smithy.SchemaExtensions
-	eListTagsForResource                                            smithy.SchemaExtensions
-	eRemoveStreamGroupLocations                                     smithy.SchemaExtensions
-	eRevokeStreamUrl                                                smithy.SchemaExtensions
-	eStartStreamSession                                             smithy.SchemaExtensions
-	eTagResource                                                    smithy.SchemaExtensions
-	eTerminateStreamSession                                         smithy.SchemaExtensions
-	eUntagResource                                                  smithy.SchemaExtensions
-	eUpdateApplication                                              smithy.SchemaExtensions
-	eUpdateStreamGroup                                              smithy.SchemaExtensions
-	e_GameLiftStreams                                               smithy.SchemaExtensions
-	eAccessDeniedException                                          smithy.SchemaExtensions
-	eAccessDeniedException_Message                                  smithy.SchemaExtensions
-	e_AlwaysOnCapacity                                              smithy.SchemaExtensions
-	e_ApplicationLogOutputUri                                       smithy.SchemaExtensions
-	e_ApplicationSourceUri                                          smithy.SchemaExtensions
-	eApplicationStatus                                              smithy.SchemaExtensions
-	eApplicationStatus_INITIALIZED                                  smithy.SchemaExtensions
-	eApplicationStatus_PROCESSING                                   smithy.SchemaExtensions
-	eApplicationStatus_READY                                        smithy.SchemaExtensions
-	eApplicationStatus_DELETING                                     smithy.SchemaExtensions
-	eApplicationStatus_ERROR                                        smithy.SchemaExtensions
-	eApplicationStatusReason                                        smithy.SchemaExtensions
-	eApplicationStatusReason_INTERNAL_ERROR                         smithy.SchemaExtensions
-	eApplicationStatusReason_ACCESS_DENIED                          smithy.SchemaExtensions
-	eApplicationStatusReason_SOURCE_MODIFIED                        smithy.SchemaExtensions
-	eApplicationSummary                                             smithy.SchemaExtensions
-	eApplicationSummary_Arn                                         smithy.SchemaExtensions
-	eApplicationSummary_Id                                          smithy.SchemaExtensions
-	eApplicationSummary_Description                                 smithy.SchemaExtensions
-	eApplicationSummary_Status                                      smithy.SchemaExtensions
-	eApplicationSummary_CreatedAt                                   smithy.SchemaExtensions
-	eApplicationSummary_LastUpdatedAt                               smithy.SchemaExtensions
-	eApplicationSummary_RuntimeEnvironment                          smithy.SchemaExtensions
-	e_ApplicationSummaryList                                        smithy.SchemaExtensions
-	e_ApplicationSummaryList_member                                 smithy.SchemaExtensions
-	e_Arn                                                           smithy.SchemaExtensions
-	e_ArnList                                                       smithy.SchemaExtensions
-	e_ArnList_member                                                smithy.SchemaExtensions
-	e_CapacityValue                                                 smithy.SchemaExtensions
-	e_ClientToken                                                   smithy.SchemaExtensions
-	eConflictException                                              smithy.SchemaExtensions
-	eConflictException_Message                                      smithy.SchemaExtensions
-	e_ConnectionTimeoutSeconds                                      smithy.SchemaExtensions
-	eDefaultApplication                                             smithy.SchemaExtensions
-	eDefaultApplication_Id                                          smithy.SchemaExtensions
-	eDefaultApplication_Arn                                         smithy.SchemaExtensions
-	e_Description                                                   smithy.SchemaExtensions
-	eDisplayConfiguration                                           smithy.SchemaExtensions
-	eDisplayConfiguration_Resolution                                smithy.SchemaExtensions
-	e_EnvironmentVariables                                          smithy.SchemaExtensions
-	e_EnvironmentVariables_key                                      smithy.SchemaExtensions
-	e_EnvironmentVariables_value                                    smithy.SchemaExtensions
-	e_ExecutablePath                                                smithy.SchemaExtensions
-	eExportFilesMetadata                                            smithy.SchemaExtensions
-	eExportFilesMetadata_Status                                     smithy.SchemaExtensions
-	eExportFilesMetadata_StatusReason                               smithy.SchemaExtensions
-	eExportFilesMetadata_OutputUri                                  smithy.SchemaExtensions
-	e_ExportFilesReason                                             smithy.SchemaExtensions
-	eExportFilesStatus                                              smithy.SchemaExtensions
-	eExportFilesStatus_SUCCEEDED                                    smithy.SchemaExtensions
-	eExportFilesStatus_FAILED                                       smithy.SchemaExtensions
-	eExportFilesStatus_PENDING                                      smithy.SchemaExtensions
-	e_FileLocationUri                                               smithy.SchemaExtensions
-	e_FilePath                                                      smithy.SchemaExtensions
-	e_FilePaths                                                     smithy.SchemaExtensions
-	e_FilePaths_member                                              smithy.SchemaExtensions
-	e_GameLaunchArgList                                             smithy.SchemaExtensions
-	e_GameLaunchArgList_member                                      smithy.SchemaExtensions
-	e_IamRoleArn                                                    smithy.SchemaExtensions
-	e_Id                                                            smithy.SchemaExtensions
-	e_Identifier                                                    smithy.SchemaExtensions
-	e_Identifiers                                                   smithy.SchemaExtensions
-	e_Identifiers_member                                            smithy.SchemaExtensions
-	eInternalServerException                                        smithy.SchemaExtensions
-	eInternalServerException_Message                                smithy.SchemaExtensions
-	e_Ipv4CidrBlock                                                 smithy.SchemaExtensions
-	e_Ipv4CidrBlockList                                             smithy.SchemaExtensions
-	e_Ipv4CidrBlockList_member                                      smithy.SchemaExtensions
-	eLocationConfiguration                                          smithy.SchemaExtensions
-	eLocationConfiguration_LocationName                             smithy.SchemaExtensions
-	eLocationConfiguration_AlwaysOnCapacity                         smithy.SchemaExtensions
-	eLocationConfiguration_OnDemandCapacity                         smithy.SchemaExtensions
-	eLocationConfiguration_TargetIdleCapacity                       smithy.SchemaExtensions
-	eLocationConfiguration_MaximumCapacity                          smithy.SchemaExtensions
-	eLocationConfiguration_VpcTransitConfiguration                  smithy.SchemaExtensions
-	e_LocationConfigurations                                        smithy.SchemaExtensions
-	e_LocationConfigurations_member                                 smithy.SchemaExtensions
-	e_LocationList                                                  smithy.SchemaExtensions
-	e_LocationList_member                                           smithy.SchemaExtensions
-	e_LocationName                                                  smithy.SchemaExtensions
-	e_LocationsList                                                 smithy.SchemaExtensions
-	e_LocationsList_member                                          smithy.SchemaExtensions
-	eLocationState                                                  smithy.SchemaExtensions
-	eLocationState_LocationName                                     smithy.SchemaExtensions
-	eLocationState_Status                                           smithy.SchemaExtensions
-	eLocationState_AlwaysOnCapacity                                 smithy.SchemaExtensions
-	eLocationState_OnDemandCapacity                                 smithy.SchemaExtensions
-	eLocationState_TargetIdleCapacity                               smithy.SchemaExtensions
-	eLocationState_MaximumCapacity                                  smithy.SchemaExtensions
-	eLocationState_RequestedCapacity                                smithy.SchemaExtensions
-	eLocationState_AllocatedCapacity                                smithy.SchemaExtensions
-	eLocationState_IdleCapacity                                     smithy.SchemaExtensions
-	eLocationState_InternalVpcIpv4CidrBlock                         smithy.SchemaExtensions
-	eLocationState_VpcTransitConfiguration                          smithy.SchemaExtensions
-	e_LocationStates                                                smithy.SchemaExtensions
-	e_LocationStates_member                                         smithy.SchemaExtensions
-	e_MaximumCapacity                                               smithy.SchemaExtensions
-	e_MaxResults                                                    smithy.SchemaExtensions
-	e_NextToken                                                     smithy.SchemaExtensions
-	e_OnDemandCapacity                                              smithy.SchemaExtensions
-	e_OutputUri                                                     smithy.SchemaExtensions
-	ePerformanceStatsConfiguration                                  smithy.SchemaExtensions
-	ePerformanceStatsConfiguration_SharedWithClient                 smithy.SchemaExtensions
-	eProtocol                                                       smithy.SchemaExtensions
-	eProtocol_WEBRTC                                                smithy.SchemaExtensions
-	e_RemainingUses                                                 smithy.SchemaExtensions
-	eReplicationStatus                                              smithy.SchemaExtensions
-	eReplicationStatus_Location                                     smithy.SchemaExtensions
-	eReplicationStatus_Status                                       smithy.SchemaExtensions
-	e_ReplicationStatuses                                           smithy.SchemaExtensions
-	e_ReplicationStatuses_member                                    smithy.SchemaExtensions
-	eReplicationStatusType                                          smithy.SchemaExtensions
-	eReplicationStatusType_REPLICATING                              smithy.SchemaExtensions
-	eReplicationStatusType_COMPLETED                                smithy.SchemaExtensions
-	eResolution                                                     smithy.SchemaExtensions
-	eResolution_Width                                               smithy.SchemaExtensions
-	eResolution_Height                                              smithy.SchemaExtensions
-	e_ResolutionHeight                                              smithy.SchemaExtensions
-	e_ResolutionWidth                                               smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message                              smithy.SchemaExtensions
-	eRevocationMode                                                 smithy.SchemaExtensions
-	eRevocationMode_REVOKE_URL                                      smithy.SchemaExtensions
-	eRevocationMode_REVOKE_AND_TERMINATE_SESSIONS                   smithy.SchemaExtensions
-	eRuntimeEnvironment                                             smithy.SchemaExtensions
-	eRuntimeEnvironment_Type                                        smithy.SchemaExtensions
-	eRuntimeEnvironment_Version                                     smithy.SchemaExtensions
-	eRuntimeEnvironmentType                                         smithy.SchemaExtensions
-	eRuntimeEnvironmentType_PROTON                                  smithy.SchemaExtensions
-	eRuntimeEnvironmentType_WINDOWS                                 smithy.SchemaExtensions
-	eRuntimeEnvironmentType_UBUNTU                                  smithy.SchemaExtensions
-	e_RuntimeEnvironmentVersion                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                          smithy.SchemaExtensions
-	e_SessionId                                                     smithy.SchemaExtensions
-	e_SessionLengthSeconds                                          smithy.SchemaExtensions
-	eShaderCacheStatus                                              smithy.SchemaExtensions
-	eShaderCacheStatus_INITIALIZED                                  smithy.SchemaExtensions
-	eShaderCacheStatus_PROCESSING                                   smithy.SchemaExtensions
-	eShaderCacheStatus_READY                                        smithy.SchemaExtensions
-	eShaderCacheStatus_DELETING                                     smithy.SchemaExtensions
-	eShaderCacheStatus_ERROR                                        smithy.SchemaExtensions
-	eShaderCacheSummary                                             smithy.SchemaExtensions
-	eShaderCacheSummary_Identifier                                  smithy.SchemaExtensions
-	eShaderCacheSummary_ApplicationArn                              smithy.SchemaExtensions
-	eShaderCacheSummary_Status                                      smithy.SchemaExtensions
-	eShaderCacheSummary_LastUpdatedAt                               smithy.SchemaExtensions
-	eShaderCacheSummary_StorageBytes                                smithy.SchemaExtensions
-	eShaderCacheSummary_AssociatedStreamGroups                      smithy.SchemaExtensions
-	e_ShaderCacheSummaryList                                        smithy.SchemaExtensions
-	e_ShaderCacheSummaryList_member                                 smithy.SchemaExtensions
-	e_SignalRequest                                                 smithy.SchemaExtensions
-	e_SignalResponse                                                smithy.SchemaExtensions
-	eStreamClass                                                    smithy.SchemaExtensions
-	eStreamClass_gen4n_high                                         smithy.SchemaExtensions
-	eStreamClass_gen4n_ultra                                        smithy.SchemaExtensions
-	eStreamClass_gen4n_win2022                                      smithy.SchemaExtensions
-	eStreamClass_gen5n_high                                         smithy.SchemaExtensions
-	eStreamClass_gen5n_ultra                                        smithy.SchemaExtensions
-	eStreamClass_gen5n_win2022                                      smithy.SchemaExtensions
-	eStreamClass_gen6n_small                                        smithy.SchemaExtensions
-	eStreamClass_gen6n_medium                                       smithy.SchemaExtensions
-	eStreamClass_gen6n_high                                         smithy.SchemaExtensions
-	eStreamClass_gen6n_ultra                                        smithy.SchemaExtensions
-	eStreamClass_gen6n_ultra_win2022                                smithy.SchemaExtensions
-	eStreamClass_gen6n_pro                                          smithy.SchemaExtensions
-	eStreamClass_gen6n_pro_win2022                                  smithy.SchemaExtensions
-	eStreamClass_gen6n_small_win2022                                smithy.SchemaExtensions
-	eStreamClass_gen6n_medium_win2022                               smithy.SchemaExtensions
-	eStreamClass_gen6e_pro                                          smithy.SchemaExtensions
-	eStreamClass_gen6e_pro_win2022                                  smithy.SchemaExtensions
-	eStreamGroupLocationStatus                                      smithy.SchemaExtensions
-	eStreamGroupLocationStatus_ACTIVATING                           smithy.SchemaExtensions
-	eStreamGroupLocationStatus_ACTIVE                               smithy.SchemaExtensions
-	eStreamGroupLocationStatus_ERROR                                smithy.SchemaExtensions
-	eStreamGroupLocationStatus_REMOVING                             smithy.SchemaExtensions
-	eStreamGroupStatus                                              smithy.SchemaExtensions
-	eStreamGroupStatus_ACTIVATING                                   smithy.SchemaExtensions
-	eStreamGroupStatus_UPDATING_LOCATIONS                           smithy.SchemaExtensions
-	eStreamGroupStatus_ACTIVE                                       smithy.SchemaExtensions
-	eStreamGroupStatus_ACTIVE_WITH_ERRORS                           smithy.SchemaExtensions
-	eStreamGroupStatus_ERROR                                        smithy.SchemaExtensions
-	eStreamGroupStatus_DELETING                                     smithy.SchemaExtensions
-	eStreamGroupStatus_EXPIRED                                      smithy.SchemaExtensions
-	eStreamGroupStatusReason                                        smithy.SchemaExtensions
-	eStreamGroupStatusReason_INTERNAL_ERROR                         smithy.SchemaExtensions
-	eStreamGroupStatusReason_NO_AVAILABLE_INSTANCES                 smithy.SchemaExtensions
-	eStreamGroupSummary                                             smithy.SchemaExtensions
-	eStreamGroupSummary_Arn                                         smithy.SchemaExtensions
-	eStreamGroupSummary_Id                                          smithy.SchemaExtensions
-	eStreamGroupSummary_Description                                 smithy.SchemaExtensions
-	eStreamGroupSummary_DefaultApplication                          smithy.SchemaExtensions
-	eStreamGroupSummary_StreamClass                                 smithy.SchemaExtensions
-	eStreamGroupSummary_Status                                      smithy.SchemaExtensions
-	eStreamGroupSummary_CreatedAt                                   smithy.SchemaExtensions
-	eStreamGroupSummary_LastUpdatedAt                               smithy.SchemaExtensions
-	eStreamGroupSummary_ExpiresAt                                   smithy.SchemaExtensions
-	e_StreamGroupSummaryList                                        smithy.SchemaExtensions
-	e_StreamGroupSummaryList_member                                 smithy.SchemaExtensions
-	eStreamSessionAccessNotReadyException                           smithy.SchemaExtensions
-	eStreamSessionAccessNotReadyException_Message                   smithy.SchemaExtensions
-	eStreamSessionStatus                                            smithy.SchemaExtensions
-	eStreamSessionStatus_ACTIVATING                                 smithy.SchemaExtensions
-	eStreamSessionStatus_ACTIVE                                     smithy.SchemaExtensions
-	eStreamSessionStatus_CONNECTED                                  smithy.SchemaExtensions
-	eStreamSessionStatus_PENDING_CLIENT_RECONNECTION                smithy.SchemaExtensions
-	eStreamSessionStatus_RECONNECTING                               smithy.SchemaExtensions
-	eStreamSessionStatus_TERMINATING                                smithy.SchemaExtensions
-	eStreamSessionStatus_TERMINATED                                 smithy.SchemaExtensions
-	eStreamSessionStatus_ERROR                                      smithy.SchemaExtensions
-	eStreamSessionStatusReason                                      smithy.SchemaExtensions
-	eStreamSessionStatusReason_INTERNAL_ERROR                       smithy.SchemaExtensions
-	eStreamSessionStatusReason_INVALID_SIGNAL_REQUEST               smithy.SchemaExtensions
-	eStreamSessionStatusReason_PLACEMENT_TIMEOUT                    smithy.SchemaExtensions
-	eStreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR         smithy.SchemaExtensions
-	eStreamSessionStatusReason_ASSUME_ROLE_FAILED                   smithy.SchemaExtensions
-	eStreamSessionStatusReason_APPLICATION_EXIT                     smithy.SchemaExtensions
-	eStreamSessionStatusReason_CONNECTION_TIMEOUT                   smithy.SchemaExtensions
-	eStreamSessionStatusReason_RECONNECTION_TIMEOUT                 smithy.SchemaExtensions
-	eStreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT           smithy.SchemaExtensions
-	eStreamSessionStatusReason_IDLE_TIMEOUT                         smithy.SchemaExtensions
-	eStreamSessionStatusReason_API_TERMINATED                       smithy.SchemaExtensions
-	e_StreamSessionStreamUrl                                        smithy.SchemaExtensions
-	eStreamSessionSummary                                           smithy.SchemaExtensions
-	eStreamSessionSummary_Arn                                       smithy.SchemaExtensions
-	eStreamSessionSummary_UserId                                    smithy.SchemaExtensions
-	eStreamSessionSummary_Status                                    smithy.SchemaExtensions
-	eStreamSessionSummary_StatusReason                              smithy.SchemaExtensions
-	eStreamSessionSummary_Protocol                                  smithy.SchemaExtensions
-	eStreamSessionSummary_LastUpdatedAt                             smithy.SchemaExtensions
-	eStreamSessionSummary_CreatedAt                                 smithy.SchemaExtensions
-	eStreamSessionSummary_ApplicationArn                            smithy.SchemaExtensions
-	eStreamSessionSummary_ExportFilesMetadata                       smithy.SchemaExtensions
-	eStreamSessionSummary_Location                                  smithy.SchemaExtensions
-	eStreamSessionSummary_RoleArn                                   smithy.SchemaExtensions
-	e_StreamSessionSummaryList                                      smithy.SchemaExtensions
-	e_StreamSessionSummaryList_member                               smithy.SchemaExtensions
-	e_StreamUrl                                                     smithy.SchemaExtensions
-	eStreamUrlStatus                                                smithy.SchemaExtensions
-	eStreamUrlStatus_ACTIVE                                         smithy.SchemaExtensions
-	eStreamUrlStatus_EXPIRED                                        smithy.SchemaExtensions
-	eStreamUrlStatus_REVOKED                                        smithy.SchemaExtensions
-	eStreamUrlStatus_LIMIT_REACHED                                  smithy.SchemaExtensions
-	eStreamUrlStatusReason                                          smithy.SchemaExtensions
-	eStreamUrlStatusReason_USER_REVOKED                             smithy.SchemaExtensions
-	eStreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS         smithy.SchemaExtensions
-	eStreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED          smithy.SchemaExtensions
-	eStreamUrlStatusReason_STREAM_GROUP_DELETED                     smithy.SchemaExtensions
-	eStreamUrlStatusReason_APPLICATION_DELETED                      smithy.SchemaExtensions
-	eStreamUrlSummary                                               smithy.SchemaExtensions
-	eStreamUrlSummary_Arn                                           smithy.SchemaExtensions
-	eStreamUrlSummary_StreamUrlId                                   smithy.SchemaExtensions
-	eStreamUrlSummary_StreamUrl                                     smithy.SchemaExtensions
-	eStreamUrlSummary_Status                                        smithy.SchemaExtensions
-	eStreamUrlSummary_StatusReason                                  smithy.SchemaExtensions
-	eStreamUrlSummary_ExpiresAt                                     smithy.SchemaExtensions
-	eStreamUrlSummary_CreatedAt                                     smithy.SchemaExtensions
-	eStreamUrlSummary_UsageLimit                                    smithy.SchemaExtensions
-	eStreamUrlSummary_RemainingUses                                 smithy.SchemaExtensions
-	eStreamUrlSummary_StreamGroupArn                                smithy.SchemaExtensions
-	eStreamUrlSummary_ApplicationArn                                smithy.SchemaExtensions
-	eStreamUrlSummary_SessionLengthSeconds                          smithy.SchemaExtensions
-	eStreamUrlSummary_Description                                   smithy.SchemaExtensions
-	e_StreamUrlSummaryList                                          smithy.SchemaExtensions
-	e_StreamUrlSummaryList_member                                   smithy.SchemaExtensions
-	e_TagKey                                                        smithy.SchemaExtensions
-	e_TagKeyList                                                    smithy.SchemaExtensions
-	e_TagKeyList_member                                             smithy.SchemaExtensions
-	e_Tags                                                          smithy.SchemaExtensions
-	e_Tags_key                                                      smithy.SchemaExtensions
-	e_Tags_value                                                    smithy.SchemaExtensions
-	e_TagValue                                                      smithy.SchemaExtensions
-	e_TargetIdleCapacity                                            smithy.SchemaExtensions
-	eThrottlingException                                            smithy.SchemaExtensions
-	eThrottlingException_Message                                    smithy.SchemaExtensions
-	e_TokenValue                                                    smithy.SchemaExtensions
-	e_UrlExpiresAfterMinutes                                        smithy.SchemaExtensions
-	e_UsageLimit                                                    smithy.SchemaExtensions
-	e_UserId                                                        smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_Message                                    smithy.SchemaExtensions
-	e_VpcId                                                         smithy.SchemaExtensions
-	eVpcTransitConfiguration                                        smithy.SchemaExtensions
-	eVpcTransitConfiguration_VpcId                                  smithy.SchemaExtensions
-	eVpcTransitConfiguration_Ipv4CidrBlocks                         smithy.SchemaExtensions
-	eVpcTransitConfigurationResponse                                smithy.SchemaExtensions
-	eVpcTransitConfigurationResponse_VpcId                          smithy.SchemaExtensions
-	eVpcTransitConfigurationResponse_Ipv4CidrBlocks                 smithy.SchemaExtensions
-	eVpcTransitConfigurationResponse_TransitGatewayId               smithy.SchemaExtensions
-	eVpcTransitConfigurationResponse_TransitGatewayResourceShareArn smithy.SchemaExtensions
-	e_WebSdkProtocolUrl                                             smithy.SchemaExtensions
-	eAddStreamGroupLocationsInput                                   smithy.SchemaExtensions
-	eAddStreamGroupLocationsInput_Identifier                        smithy.SchemaExtensions
-	eAddStreamGroupLocationsInput_LocationConfigurations            smithy.SchemaExtensions
-	eAddStreamGroupLocationsOutput                                  smithy.SchemaExtensions
-	eAddStreamGroupLocationsOutput_Identifier                       smithy.SchemaExtensions
-	eAddStreamGroupLocationsOutput_Locations                        smithy.SchemaExtensions
-	eAssociateApplicationsInput                                     smithy.SchemaExtensions
-	eAssociateApplicationsInput_Identifier                          smithy.SchemaExtensions
-	eAssociateApplicationsInput_ApplicationIdentifiers              smithy.SchemaExtensions
-	eAssociateApplicationsOutput                                    smithy.SchemaExtensions
-	eAssociateApplicationsOutput_Arn                                smithy.SchemaExtensions
-	eAssociateApplicationsOutput_ApplicationArns                    smithy.SchemaExtensions
-	eCreateApplicationInput                                         smithy.SchemaExtensions
-	eCreateApplicationInput_Description                             smithy.SchemaExtensions
-	eCreateApplicationInput_RuntimeEnvironment                      smithy.SchemaExtensions
-	eCreateApplicationInput_ExecutablePath                          smithy.SchemaExtensions
-	eCreateApplicationInput_ApplicationSourceUri                    smithy.SchemaExtensions
-	eCreateApplicationInput_ApplicationLogPaths                     smithy.SchemaExtensions
-	eCreateApplicationInput_ApplicationLogOutputUri                 smithy.SchemaExtensions
-	eCreateApplicationInput_Tags                                    smithy.SchemaExtensions
-	eCreateApplicationInput_ClientToken                             smithy.SchemaExtensions
-	eCreateApplicationOutput                                        smithy.SchemaExtensions
-	eCreateApplicationOutput_Arn                                    smithy.SchemaExtensions
-	eCreateApplicationOutput_Description                            smithy.SchemaExtensions
-	eCreateApplicationOutput_RuntimeEnvironment                     smithy.SchemaExtensions
-	eCreateApplicationOutput_ExecutablePath                         smithy.SchemaExtensions
-	eCreateApplicationOutput_ApplicationLogPaths                    smithy.SchemaExtensions
-	eCreateApplicationOutput_ApplicationLogOutputUri                smithy.SchemaExtensions
-	eCreateApplicationOutput_ApplicationSourceUri                   smithy.SchemaExtensions
-	eCreateApplicationOutput_Id                                     smithy.SchemaExtensions
-	eCreateApplicationOutput_Status                                 smithy.SchemaExtensions
-	eCreateApplicationOutput_StatusReason                           smithy.SchemaExtensions
-	eCreateApplicationOutput_ReplicationStatuses                    smithy.SchemaExtensions
-	eCreateApplicationOutput_CreatedAt                              smithy.SchemaExtensions
-	eCreateApplicationOutput_LastUpdatedAt                          smithy.SchemaExtensions
-	eCreateApplicationOutput_AssociatedStreamGroups                 smithy.SchemaExtensions
-	eCreateStreamGroupInput                                         smithy.SchemaExtensions
-	eCreateStreamGroupInput_Description                             smithy.SchemaExtensions
-	eCreateStreamGroupInput_StreamClass                             smithy.SchemaExtensions
-	eCreateStreamGroupInput_DefaultApplicationIdentifier            smithy.SchemaExtensions
-	eCreateStreamGroupInput_LocationConfigurations                  smithy.SchemaExtensions
-	eCreateStreamGroupInput_Tags                                    smithy.SchemaExtensions
-	eCreateStreamGroupInput_ClientToken                             smithy.SchemaExtensions
-	eCreateStreamGroupOutput                                        smithy.SchemaExtensions
-	eCreateStreamGroupOutput_Arn                                    smithy.SchemaExtensions
-	eCreateStreamGroupOutput_Description                            smithy.SchemaExtensions
-	eCreateStreamGroupOutput_DefaultApplication                     smithy.SchemaExtensions
-	eCreateStreamGroupOutput_LocationStates                         smithy.SchemaExtensions
-	eCreateStreamGroupOutput_StreamClass                            smithy.SchemaExtensions
-	eCreateStreamGroupOutput_Id                                     smithy.SchemaExtensions
-	eCreateStreamGroupOutput_Status                                 smithy.SchemaExtensions
-	eCreateStreamGroupOutput_StatusReason                           smithy.SchemaExtensions
-	eCreateStreamGroupOutput_LastUpdatedAt                          smithy.SchemaExtensions
-	eCreateStreamGroupOutput_CreatedAt                              smithy.SchemaExtensions
-	eCreateStreamGroupOutput_ExpiresAt                              smithy.SchemaExtensions
-	eCreateStreamGroupOutput_AssociatedApplications                 smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellInput                             smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellInput_Identifier                  smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellInput_StreamSessionIdentifier     smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellOutput                            smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellOutput_SessionId                  smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellOutput_StreamUrl                  smithy.SchemaExtensions
-	eCreateStreamSessionAdminShellOutput_TokenValue                 smithy.SchemaExtensions
-	eCreateStreamSessionConnectionInput                             smithy.SchemaExtensions
-	eCreateStreamSessionConnectionInput_ClientToken                 smithy.SchemaExtensions
-	eCreateStreamSessionConnectionInput_Identifier                  smithy.SchemaExtensions
-	eCreateStreamSessionConnectionInput_StreamSessionIdentifier     smithy.SchemaExtensions
-	eCreateStreamSessionConnectionInput_SignalRequest               smithy.SchemaExtensions
-	eCreateStreamSessionConnectionOutput                            smithy.SchemaExtensions
-	eCreateStreamSessionConnectionOutput_SignalResponse             smithy.SchemaExtensions
-	eCreateStreamUrlInput                                           smithy.SchemaExtensions
-	eCreateStreamUrlInput_Identifier                                smithy.SchemaExtensions
-	eCreateStreamUrlInput_ApplicationIdentifier                     smithy.SchemaExtensions
-	eCreateStreamUrlInput_Protocol                                  smithy.SchemaExtensions
-	eCreateStreamUrlInput_UrlExpiresAfterMinutes                    smithy.SchemaExtensions
-	eCreateStreamUrlInput_UsageLimit                                smithy.SchemaExtensions
-	eCreateStreamUrlInput_Description                               smithy.SchemaExtensions
-	eCreateStreamUrlInput_Locations                                 smithy.SchemaExtensions
-	eCreateStreamUrlInput_SessionLengthSeconds                      smithy.SchemaExtensions
-	eCreateStreamUrlInput_AdditionalLaunchArgs                      smithy.SchemaExtensions
-	eCreateStreamUrlInput_AdditionalEnvironmentVariables            smithy.SchemaExtensions
-	eCreateStreamUrlInput_RoleArn                                   smithy.SchemaExtensions
-	eCreateStreamUrlInput_DisplayConfiguration                      smithy.SchemaExtensions
-	eCreateStreamUrlInput_ClientToken                               smithy.SchemaExtensions
-	eCreateStreamUrlOutput                                          smithy.SchemaExtensions
-	eCreateStreamUrlOutput_Arn                                      smithy.SchemaExtensions
-	eCreateStreamUrlOutput_StreamUrlId                              smithy.SchemaExtensions
-	eCreateStreamUrlOutput_StreamUrl                                smithy.SchemaExtensions
-	eCreateStreamUrlOutput_Status                                   smithy.SchemaExtensions
-	eCreateStreamUrlOutput_StatusReason                             smithy.SchemaExtensions
-	eCreateStreamUrlOutput_ExpiresAt                                smithy.SchemaExtensions
-	eCreateStreamUrlOutput_CreatedAt                                smithy.SchemaExtensions
-	eCreateStreamUrlOutput_UsageLimit                               smithy.SchemaExtensions
-	eCreateStreamUrlOutput_RemainingUses                            smithy.SchemaExtensions
-	eCreateStreamUrlOutput_StreamGroupArn                           smithy.SchemaExtensions
-	eCreateStreamUrlOutput_ApplicationArn                           smithy.SchemaExtensions
-	eCreateStreamUrlOutput_Protocol                                 smithy.SchemaExtensions
-	eCreateStreamUrlOutput_Locations                                smithy.SchemaExtensions
-	eCreateStreamUrlOutput_SessionLengthSeconds                     smithy.SchemaExtensions
-	eCreateStreamUrlOutput_Description                              smithy.SchemaExtensions
-	eCreateStreamUrlOutput_AdditionalLaunchArgs                     smithy.SchemaExtensions
-	eCreateStreamUrlOutput_AdditionalEnvironmentVariables           smithy.SchemaExtensions
-	eCreateStreamUrlOutput_RoleArn                                  smithy.SchemaExtensions
-	eCreateStreamUrlOutput_DisplayConfiguration                     smithy.SchemaExtensions
-	eDeleteApplicationInput                                         smithy.SchemaExtensions
-	eDeleteApplicationInput_Identifier                              smithy.SchemaExtensions
-	eDeleteStreamGroupInput                                         smithy.SchemaExtensions
-	eDeleteStreamGroupInput_Identifier                              smithy.SchemaExtensions
-	eDisassociateApplicationsInput                                  smithy.SchemaExtensions
-	eDisassociateApplicationsInput_Identifier                       smithy.SchemaExtensions
-	eDisassociateApplicationsInput_ApplicationIdentifiers           smithy.SchemaExtensions
-	eDisassociateApplicationsOutput                                 smithy.SchemaExtensions
-	eDisassociateApplicationsOutput_Arn                             smithy.SchemaExtensions
-	eDisassociateApplicationsOutput_ApplicationArns                 smithy.SchemaExtensions
-	eExportStreamSessionFilesInput                                  smithy.SchemaExtensions
-	eExportStreamSessionFilesInput_Identifier                       smithy.SchemaExtensions
-	eExportStreamSessionFilesInput_StreamSessionIdentifier          smithy.SchemaExtensions
-	eExportStreamSessionFilesInput_OutputUri                        smithy.SchemaExtensions
-	eExportStreamSessionFilesOutput                                 smithy.SchemaExtensions
-	eGetApplicationInput                                            smithy.SchemaExtensions
-	eGetApplicationInput_Identifier                                 smithy.SchemaExtensions
-	eGetApplicationOutput                                           smithy.SchemaExtensions
-	eGetApplicationOutput_Arn                                       smithy.SchemaExtensions
-	eGetApplicationOutput_Description                               smithy.SchemaExtensions
-	eGetApplicationOutput_RuntimeEnvironment                        smithy.SchemaExtensions
-	eGetApplicationOutput_ExecutablePath                            smithy.SchemaExtensions
-	eGetApplicationOutput_ApplicationLogPaths                       smithy.SchemaExtensions
-	eGetApplicationOutput_ApplicationLogOutputUri                   smithy.SchemaExtensions
-	eGetApplicationOutput_ApplicationSourceUri                      smithy.SchemaExtensions
-	eGetApplicationOutput_Id                                        smithy.SchemaExtensions
-	eGetApplicationOutput_Status                                    smithy.SchemaExtensions
-	eGetApplicationOutput_StatusReason                              smithy.SchemaExtensions
-	eGetApplicationOutput_ReplicationStatuses                       smithy.SchemaExtensions
-	eGetApplicationOutput_CreatedAt                                 smithy.SchemaExtensions
-	eGetApplicationOutput_LastUpdatedAt                             smithy.SchemaExtensions
-	eGetApplicationOutput_AssociatedStreamGroups                    smithy.SchemaExtensions
-	eGetStreamGroupInput                                            smithy.SchemaExtensions
-	eGetStreamGroupInput_Identifier                                 smithy.SchemaExtensions
-	eGetStreamGroupOutput                                           smithy.SchemaExtensions
-	eGetStreamGroupOutput_Arn                                       smithy.SchemaExtensions
-	eGetStreamGroupOutput_Description                               smithy.SchemaExtensions
-	eGetStreamGroupOutput_DefaultApplication                        smithy.SchemaExtensions
-	eGetStreamGroupOutput_LocationStates                            smithy.SchemaExtensions
-	eGetStreamGroupOutput_StreamClass                               smithy.SchemaExtensions
-	eGetStreamGroupOutput_Id                                        smithy.SchemaExtensions
-	eGetStreamGroupOutput_Status                                    smithy.SchemaExtensions
-	eGetStreamGroupOutput_StatusReason                              smithy.SchemaExtensions
-	eGetStreamGroupOutput_LastUpdatedAt                             smithy.SchemaExtensions
-	eGetStreamGroupOutput_CreatedAt                                 smithy.SchemaExtensions
-	eGetStreamGroupOutput_ExpiresAt                                 smithy.SchemaExtensions
-	eGetStreamGroupOutput_AssociatedApplications                    smithy.SchemaExtensions
-	eGetStreamSessionInput                                          smithy.SchemaExtensions
-	eGetStreamSessionInput_Identifier                               smithy.SchemaExtensions
-	eGetStreamSessionInput_StreamSessionIdentifier                  smithy.SchemaExtensions
-	eGetStreamSessionOutput                                         smithy.SchemaExtensions
-	eGetStreamSessionOutput_Arn                                     smithy.SchemaExtensions
-	eGetStreamSessionOutput_Description                             smithy.SchemaExtensions
-	eGetStreamSessionOutput_StreamGroupId                           smithy.SchemaExtensions
-	eGetStreamSessionOutput_UserId                                  smithy.SchemaExtensions
-	eGetStreamSessionOutput_Status                                  smithy.SchemaExtensions
-	eGetStreamSessionOutput_StatusReason                            smithy.SchemaExtensions
-	eGetStreamSessionOutput_Protocol                                smithy.SchemaExtensions
-	eGetStreamSessionOutput_Location                                smithy.SchemaExtensions
-	eGetStreamSessionOutput_SignalRequest                           smithy.SchemaExtensions
-	eGetStreamSessionOutput_SignalResponse                          smithy.SchemaExtensions
-	eGetStreamSessionOutput_ConnectionTimeoutSeconds                smithy.SchemaExtensions
-	eGetStreamSessionOutput_SessionLengthSeconds                    smithy.SchemaExtensions
-	eGetStreamSessionOutput_AdditionalLaunchArgs                    smithy.SchemaExtensions
-	eGetStreamSessionOutput_AdditionalEnvironmentVariables          smithy.SchemaExtensions
-	eGetStreamSessionOutput_PerformanceStatsConfiguration           smithy.SchemaExtensions
-	eGetStreamSessionOutput_LogFileLocationUri                      smithy.SchemaExtensions
-	eGetStreamSessionOutput_WebSdkProtocolUrl                       smithy.SchemaExtensions
-	eGetStreamSessionOutput_LastUpdatedAt                           smithy.SchemaExtensions
-	eGetStreamSessionOutput_CreatedAt                               smithy.SchemaExtensions
-	eGetStreamSessionOutput_ApplicationArn                          smithy.SchemaExtensions
-	eGetStreamSessionOutput_ExportFilesMetadata                     smithy.SchemaExtensions
-	eGetStreamSessionOutput_RoleArn                                 smithy.SchemaExtensions
-	eGetStreamSessionOutput_DisplayConfiguration                    smithy.SchemaExtensions
-	eGetStreamSessionOutput_ApplicationStartedAt                    smithy.SchemaExtensions
-	eGetStreamSessionOutput_StreamingStartedAt                      smithy.SchemaExtensions
-	eGetStreamSessionOutput_StreamingEndedAt                        smithy.SchemaExtensions
-	eGetStreamUrlInput                                              smithy.SchemaExtensions
-	eGetStreamUrlInput_Identifier                                   smithy.SchemaExtensions
-	eGetStreamUrlInput_StreamUrlIdentifier                          smithy.SchemaExtensions
-	eGetStreamUrlOutput                                             smithy.SchemaExtensions
-	eGetStreamUrlOutput_Arn                                         smithy.SchemaExtensions
-	eGetStreamUrlOutput_StreamUrlId                                 smithy.SchemaExtensions
-	eGetStreamUrlOutput_StreamUrl                                   smithy.SchemaExtensions
-	eGetStreamUrlOutput_Status                                      smithy.SchemaExtensions
-	eGetStreamUrlOutput_StatusReason                                smithy.SchemaExtensions
-	eGetStreamUrlOutput_ExpiresAt                                   smithy.SchemaExtensions
-	eGetStreamUrlOutput_CreatedAt                                   smithy.SchemaExtensions
-	eGetStreamUrlOutput_UsageLimit                                  smithy.SchemaExtensions
-	eGetStreamUrlOutput_RemainingUses                               smithy.SchemaExtensions
-	eGetStreamUrlOutput_StreamGroupArn                              smithy.SchemaExtensions
-	eGetStreamUrlOutput_ApplicationArn                              smithy.SchemaExtensions
-	eGetStreamUrlOutput_Protocol                                    smithy.SchemaExtensions
-	eGetStreamUrlOutput_Locations                                   smithy.SchemaExtensions
-	eGetStreamUrlOutput_SessionLengthSeconds                        smithy.SchemaExtensions
-	eGetStreamUrlOutput_Description                                 smithy.SchemaExtensions
-	eGetStreamUrlOutput_AdditionalLaunchArgs                        smithy.SchemaExtensions
-	eGetStreamUrlOutput_AdditionalEnvironmentVariables              smithy.SchemaExtensions
-	eGetStreamUrlOutput_RoleArn                                     smithy.SchemaExtensions
-	eGetStreamUrlOutput_DisplayConfiguration                        smithy.SchemaExtensions
-	eGetStreamUrlOutput_StreamSessions                              smithy.SchemaExtensions
-	eListApplicationShaderCachesInput                               smithy.SchemaExtensions
-	eListApplicationShaderCachesInput_Identifier                    smithy.SchemaExtensions
-	eListApplicationShaderCachesOutput                              smithy.SchemaExtensions
-	eListApplicationShaderCachesOutput_Items                        smithy.SchemaExtensions
-	eListApplicationsInput                                          smithy.SchemaExtensions
-	eListApplicationsInput_NextToken                                smithy.SchemaExtensions
-	eListApplicationsInput_MaxResults                               smithy.SchemaExtensions
-	eListApplicationsOutput                                         smithy.SchemaExtensions
-	eListApplicationsOutput_Items                                   smithy.SchemaExtensions
-	eListApplicationsOutput_NextToken                               smithy.SchemaExtensions
-	eListStreamGroupsInput                                          smithy.SchemaExtensions
-	eListStreamGroupsInput_NextToken                                smithy.SchemaExtensions
-	eListStreamGroupsInput_MaxResults                               smithy.SchemaExtensions
-	eListStreamGroupsOutput                                         smithy.SchemaExtensions
-	eListStreamGroupsOutput_Items                                   smithy.SchemaExtensions
-	eListStreamGroupsOutput_NextToken                               smithy.SchemaExtensions
-	eListStreamSessionsByAccountInput                               smithy.SchemaExtensions
-	eListStreamSessionsByAccountInput_Status                        smithy.SchemaExtensions
-	eListStreamSessionsByAccountInput_ExportFilesStatus             smithy.SchemaExtensions
-	eListStreamSessionsByAccountInput_NextToken                     smithy.SchemaExtensions
-	eListStreamSessionsByAccountInput_MaxResults                    smithy.SchemaExtensions
-	eListStreamSessionsByAccountOutput                              smithy.SchemaExtensions
-	eListStreamSessionsByAccountOutput_Items                        smithy.SchemaExtensions
-	eListStreamSessionsByAccountOutput_NextToken                    smithy.SchemaExtensions
-	eListStreamSessionsInput                                        smithy.SchemaExtensions
-	eListStreamSessionsInput_Status                                 smithy.SchemaExtensions
-	eListStreamSessionsInput_ExportFilesStatus                      smithy.SchemaExtensions
-	eListStreamSessionsInput_NextToken                              smithy.SchemaExtensions
-	eListStreamSessionsInput_MaxResults                             smithy.SchemaExtensions
-	eListStreamSessionsInput_Identifier                             smithy.SchemaExtensions
-	eListStreamSessionsOutput                                       smithy.SchemaExtensions
-	eListStreamSessionsOutput_Items                                 smithy.SchemaExtensions
-	eListStreamSessionsOutput_NextToken                             smithy.SchemaExtensions
-	eListStreamUrlsInput                                            smithy.SchemaExtensions
-	eListStreamUrlsInput_Status                                     smithy.SchemaExtensions
-	eListStreamUrlsInput_StreamGroupIdentifier                      smithy.SchemaExtensions
-	eListStreamUrlsInput_NextToken                                  smithy.SchemaExtensions
-	eListStreamUrlsInput_MaxResults                                 smithy.SchemaExtensions
-	eListStreamUrlsOutput                                           smithy.SchemaExtensions
-	eListStreamUrlsOutput_Items                                     smithy.SchemaExtensions
-	eListStreamUrlsOutput_NextToken                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                               smithy.SchemaExtensions
-	eRemoveStreamGroupLocationsInput                                smithy.SchemaExtensions
-	eRemoveStreamGroupLocationsInput_Identifier                     smithy.SchemaExtensions
-	eRemoveStreamGroupLocationsInput_Locations                      smithy.SchemaExtensions
-	eRevokeStreamUrlInput                                           smithy.SchemaExtensions
-	eRevokeStreamUrlInput_Identifier                                smithy.SchemaExtensions
-	eRevokeStreamUrlInput_StreamUrlIdentifier                       smithy.SchemaExtensions
-	eRevokeStreamUrlInput_RevocationMode                            smithy.SchemaExtensions
-	eStartStreamSessionInput                                        smithy.SchemaExtensions
-	eStartStreamSessionInput_ClientToken                            smithy.SchemaExtensions
-	eStartStreamSessionInput_Description                            smithy.SchemaExtensions
-	eStartStreamSessionInput_Identifier                             smithy.SchemaExtensions
-	eStartStreamSessionInput_Protocol                               smithy.SchemaExtensions
-	eStartStreamSessionInput_SignalRequest                          smithy.SchemaExtensions
-	eStartStreamSessionInput_ApplicationIdentifier                  smithy.SchemaExtensions
-	eStartStreamSessionInput_UserId                                 smithy.SchemaExtensions
-	eStartStreamSessionInput_Locations                              smithy.SchemaExtensions
-	eStartStreamSessionInput_ConnectionTimeoutSeconds               smithy.SchemaExtensions
-	eStartStreamSessionInput_SessionLengthSeconds                   smithy.SchemaExtensions
-	eStartStreamSessionInput_AdditionalLaunchArgs                   smithy.SchemaExtensions
-	eStartStreamSessionInput_AdditionalEnvironmentVariables         smithy.SchemaExtensions
-	eStartStreamSessionInput_PerformanceStatsConfiguration          smithy.SchemaExtensions
-	eStartStreamSessionInput_RoleArn                                smithy.SchemaExtensions
-	eStartStreamSessionInput_DisplayConfiguration                   smithy.SchemaExtensions
-	eStartStreamSessionOutput                                       smithy.SchemaExtensions
-	eStartStreamSessionOutput_Arn                                   smithy.SchemaExtensions
-	eStartStreamSessionOutput_Description                           smithy.SchemaExtensions
-	eStartStreamSessionOutput_StreamGroupId                         smithy.SchemaExtensions
-	eStartStreamSessionOutput_UserId                                smithy.SchemaExtensions
-	eStartStreamSessionOutput_Status                                smithy.SchemaExtensions
-	eStartStreamSessionOutput_StatusReason                          smithy.SchemaExtensions
-	eStartStreamSessionOutput_Protocol                              smithy.SchemaExtensions
-	eStartStreamSessionOutput_Location                              smithy.SchemaExtensions
-	eStartStreamSessionOutput_SignalRequest                         smithy.SchemaExtensions
-	eStartStreamSessionOutput_SignalResponse                        smithy.SchemaExtensions
-	eStartStreamSessionOutput_ConnectionTimeoutSeconds              smithy.SchemaExtensions
-	eStartStreamSessionOutput_SessionLengthSeconds                  smithy.SchemaExtensions
-	eStartStreamSessionOutput_AdditionalLaunchArgs                  smithy.SchemaExtensions
-	eStartStreamSessionOutput_AdditionalEnvironmentVariables        smithy.SchemaExtensions
-	eStartStreamSessionOutput_PerformanceStatsConfiguration         smithy.SchemaExtensions
-	eStartStreamSessionOutput_LogFileLocationUri                    smithy.SchemaExtensions
-	eStartStreamSessionOutput_WebSdkProtocolUrl                     smithy.SchemaExtensions
-	eStartStreamSessionOutput_LastUpdatedAt                         smithy.SchemaExtensions
-	eStartStreamSessionOutput_CreatedAt                             smithy.SchemaExtensions
-	eStartStreamSessionOutput_ApplicationArn                        smithy.SchemaExtensions
-	eStartStreamSessionOutput_ExportFilesMetadata                   smithy.SchemaExtensions
-	eStartStreamSessionOutput_RoleArn                               smithy.SchemaExtensions
-	eStartStreamSessionOutput_DisplayConfiguration                  smithy.SchemaExtensions
-	eStartStreamSessionOutput_ApplicationStartedAt                  smithy.SchemaExtensions
-	eStartStreamSessionOutput_StreamingStartedAt                    smithy.SchemaExtensions
-	eStartStreamSessionOutput_StreamingEndedAt                      smithy.SchemaExtensions
-	eTagResourceRequest                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                        smithy.SchemaExtensions
-	eTagResourceResponse                                            smithy.SchemaExtensions
-	eTerminateStreamSessionInput                                    smithy.SchemaExtensions
-	eTerminateStreamSessionInput_Identifier                         smithy.SchemaExtensions
-	eTerminateStreamSessionInput_StreamSessionIdentifier            smithy.SchemaExtensions
-	eUntagResourceRequest                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                          smithy.SchemaExtensions
-	eUpdateApplicationInput                                         smithy.SchemaExtensions
-	eUpdateApplicationInput_Identifier                              smithy.SchemaExtensions
-	eUpdateApplicationInput_Description                             smithy.SchemaExtensions
-	eUpdateApplicationInput_ApplicationLogPaths                     smithy.SchemaExtensions
-	eUpdateApplicationInput_ApplicationLogOutputUri                 smithy.SchemaExtensions
-	eUpdateApplicationOutput                                        smithy.SchemaExtensions
-	eUpdateApplicationOutput_Arn                                    smithy.SchemaExtensions
-	eUpdateApplicationOutput_Description                            smithy.SchemaExtensions
-	eUpdateApplicationOutput_RuntimeEnvironment                     smithy.SchemaExtensions
-	eUpdateApplicationOutput_ExecutablePath                         smithy.SchemaExtensions
-	eUpdateApplicationOutput_ApplicationLogPaths                    smithy.SchemaExtensions
-	eUpdateApplicationOutput_ApplicationLogOutputUri                smithy.SchemaExtensions
-	eUpdateApplicationOutput_ApplicationSourceUri                   smithy.SchemaExtensions
-	eUpdateApplicationOutput_Id                                     smithy.SchemaExtensions
-	eUpdateApplicationOutput_Status                                 smithy.SchemaExtensions
-	eUpdateApplicationOutput_StatusReason                           smithy.SchemaExtensions
-	eUpdateApplicationOutput_ReplicationStatuses                    smithy.SchemaExtensions
-	eUpdateApplicationOutput_CreatedAt                              smithy.SchemaExtensions
-	eUpdateApplicationOutput_LastUpdatedAt                          smithy.SchemaExtensions
-	eUpdateApplicationOutput_AssociatedStreamGroups                 smithy.SchemaExtensions
-	eUpdateStreamGroupInput                                         smithy.SchemaExtensions
-	eUpdateStreamGroupInput_Identifier                              smithy.SchemaExtensions
-	eUpdateStreamGroupInput_LocationConfigurations                  smithy.SchemaExtensions
-	eUpdateStreamGroupInput_Description                             smithy.SchemaExtensions
-	eUpdateStreamGroupInput_DefaultApplicationIdentifier            smithy.SchemaExtensions
-	eUpdateStreamGroupOutput                                        smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_Arn                                    smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_Description                            smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_DefaultApplication                     smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_LocationStates                         smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_StreamClass                            smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_Id                                     smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_Status                                 smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_StatusReason                           smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_LastUpdatedAt                          smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_CreatedAt                              smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_ExpiresAt                              smithy.SchemaExtensions
-	eUpdateStreamGroupOutput_AssociatedApplications                 smithy.SchemaExtensions
+const ns = "com.amazonaws.gameliftstreams"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddStreamGroupLocations              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AddStreamGroupLocations"}
-	iAssociateApplications                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AssociateApplications"}
-	iCreateApplication                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateApplication"}
-	iCreateStreamGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamGroup"}
-	iCreateStreamSessionAdminShell        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamSessionAdminShell"}
-	iCreateStreamSessionConnection        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamSessionConnection"}
-	iCreateStreamUrl                      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamUrl"}
-	iDeleteApplication                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DeleteApplication"}
-	iDeleteStreamGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DeleteStreamGroup"}
-	iDisassociateApplications             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DisassociateApplications"}
-	iExportStreamSessionFiles             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExportStreamSessionFiles"}
-	iGetApplication                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetApplication"}
-	iGetStreamGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamGroup"}
-	iGetStreamSession                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamSession"}
-	iGetStreamUrl                         = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamUrl"}
-	iListApplications                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListApplications"}
-	iListApplicationShaderCaches          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListApplicationShaderCaches"}
-	iListStreamGroups                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamGroups"}
-	iListStreamSessions                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamSessions"}
-	iListStreamSessionsByAccount          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamSessionsByAccount"}
-	iListStreamUrls                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamUrls"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListTagsForResource"}
-	iRemoveStreamGroupLocations           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RemoveStreamGroupLocations"}
-	iRevokeStreamUrl                      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RevokeStreamUrl"}
-	iStartStreamSession                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StartStreamSession"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TagResource"}
-	iTerminateStreamSession               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TerminateStreamSession"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UntagResource"}
-	iUpdateApplication                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UpdateApplication"}
-	iUpdateStreamGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UpdateStreamGroup"}
-	i_GameLiftStreams                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GameLiftStreams"}
-	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AccessDeniedException"}
-	i_AlwaysOnCapacity                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AlwaysOnCapacity"}
-	i_ApplicationLogOutputUri             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ApplicationLogOutputUri"}
-	i_ApplicationSourceUri                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ApplicationSourceUri"}
-	iApplicationStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ApplicationStatus"}
-	iApplicationStatusReason              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ApplicationStatusReason"}
-	iApplicationSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ApplicationSummary"}
-	i_ApplicationSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ApplicationSummaryList"}
-	i_Arn                                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Arn"}
-	i_ArnList                             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ArnList"}
-	i_CapacityValue                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CapacityValue"}
-	i_ClientToken                         = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ClientToken"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ConflictException"}
-	i_ConnectionTimeoutSeconds            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ConnectionTimeoutSeconds"}
-	iDefaultApplication                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DefaultApplication"}
-	i_Description                         = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Description"}
-	iDisplayConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DisplayConfiguration"}
-	i_EnvironmentVariables                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "EnvironmentVariables"}
-	i_ExecutablePath                      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExecutablePath"}
-	iExportFilesMetadata                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExportFilesMetadata"}
-	i_ExportFilesReason                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExportFilesReason"}
-	iExportFilesStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExportFilesStatus"}
-	i_FileLocationUri                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "FileLocationUri"}
-	i_FilePath                            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "FilePath"}
-	i_FilePaths                           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "FilePaths"}
-	i_GameLaunchArgList                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GameLaunchArgList"}
-	i_IamRoleArn                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "IamRoleArn"}
-	i_Id                                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Id"}
-	i_Identifier                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Identifier"}
-	i_Identifiers                         = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Identifiers"}
-	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "InternalServerException"}
-	i_Ipv4CidrBlock                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Ipv4CidrBlock"}
-	i_Ipv4CidrBlockList                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Ipv4CidrBlockList"}
-	iLocationConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationConfiguration"}
-	i_LocationConfigurations              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationConfigurations"}
-	i_LocationList                        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationList"}
-	i_LocationName                        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationName"}
-	i_LocationsList                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationsList"}
-	iLocationState                        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationState"}
-	i_LocationStates                      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "LocationStates"}
-	i_MaximumCapacity                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "MaximumCapacity"}
-	i_MaxResults                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "MaxResults"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "NextToken"}
-	i_OnDemandCapacity                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "OnDemandCapacity"}
-	i_OutputUri                           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "OutputUri"}
-	iPerformanceStatsConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "PerformanceStatsConfiguration"}
-	iProtocol                             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Protocol"}
-	i_RemainingUses                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RemainingUses"}
-	iReplicationStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ReplicationStatus"}
-	i_ReplicationStatuses                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ReplicationStatuses"}
-	iReplicationStatusType                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ReplicationStatusType"}
-	iResolution                           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Resolution"}
-	i_ResolutionHeight                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ResolutionHeight"}
-	i_ResolutionWidth                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ResolutionWidth"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ResourceNotFoundException"}
-	iRevocationMode                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RevocationMode"}
-	iRuntimeEnvironment                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RuntimeEnvironment"}
-	iRuntimeEnvironmentType               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RuntimeEnvironmentType"}
-	i_RuntimeEnvironmentVersion           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RuntimeEnvironmentVersion"}
-	iServiceQuotaExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ServiceQuotaExceededException"}
-	i_SessionId                           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "SessionId"}
-	i_SessionLengthSeconds                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "SessionLengthSeconds"}
-	iShaderCacheStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ShaderCacheStatus"}
-	iShaderCacheSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ShaderCacheSummary"}
-	i_ShaderCacheSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ShaderCacheSummaryList"}
-	i_SignalRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "SignalRequest"}
-	i_SignalResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "SignalResponse"}
-	iStreamClass                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamClass"}
-	iStreamGroupLocationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamGroupLocationStatus"}
-	iStreamGroupStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamGroupStatus"}
-	iStreamGroupStatusReason              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamGroupStatusReason"}
-	iStreamGroupSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamGroupSummary"}
-	i_StreamGroupSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamGroupSummaryList"}
-	iStreamSessionAccessNotReadyException = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamSessionAccessNotReadyException"}
-	iStreamSessionStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamSessionStatus"}
-	iStreamSessionStatusReason            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamSessionStatusReason"}
-	i_StreamSessionStreamUrl              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamSessionStreamUrl"}
-	iStreamSessionSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamSessionSummary"}
-	i_StreamSessionSummaryList            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamSessionSummaryList"}
-	i_StreamUrl                           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamUrl"}
-	iStreamUrlStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamUrlStatus"}
-	iStreamUrlStatusReason                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamUrlStatusReason"}
-	iStreamUrlSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamUrlSummary"}
-	i_StreamUrlSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StreamUrlSummaryList"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TagKeyList"}
-	i_Tags                                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "Tags"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TagValue"}
-	i_TargetIdleCapacity                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TargetIdleCapacity"}
-	iThrottlingException                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ThrottlingException"}
-	i_TokenValue                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TokenValue"}
-	i_UrlExpiresAfterMinutes              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UrlExpiresAfterMinutes"}
-	i_UsageLimit                          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UsageLimit"}
-	i_UserId                              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UserId"}
-	iValidationException                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ValidationException"}
-	i_VpcId                               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "VpcId"}
-	iVpcTransitConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "VpcTransitConfiguration"}
-	iVpcTransitConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "VpcTransitConfigurationResponse"}
-	i_WebSdkProtocolUrl                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "WebSdkProtocolUrl"}
-	iAddStreamGroupLocationsInput         = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AddStreamGroupLocationsInput"}
-	iAddStreamGroupLocationsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AddStreamGroupLocationsOutput"}
-	iAssociateApplicationsInput           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AssociateApplicationsInput"}
-	iAssociateApplicationsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "AssociateApplicationsOutput"}
-	iCreateApplicationInput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateApplicationInput"}
-	iCreateApplicationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateApplicationOutput"}
-	iCreateStreamGroupInput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamGroupInput"}
-	iCreateStreamGroupOutput              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamGroupOutput"}
-	iCreateStreamSessionAdminShellInput   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamSessionAdminShellInput"}
-	iCreateStreamSessionAdminShellOutput  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamSessionAdminShellOutput"}
-	iCreateStreamSessionConnectionInput   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamSessionConnectionInput"}
-	iCreateStreamSessionConnectionOutput  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamSessionConnectionOutput"}
-	iCreateStreamUrlInput                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamUrlInput"}
-	iCreateStreamUrlOutput                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "CreateStreamUrlOutput"}
-	iDeleteApplicationInput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DeleteApplicationInput"}
-	iDeleteStreamGroupInput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DeleteStreamGroupInput"}
-	iDisassociateApplicationsInput        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DisassociateApplicationsInput"}
-	iDisassociateApplicationsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "DisassociateApplicationsOutput"}
-	iExportStreamSessionFilesInput        = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExportStreamSessionFilesInput"}
-	iExportStreamSessionFilesOutput       = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ExportStreamSessionFilesOutput"}
-	iGetApplicationInput                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetApplicationInput"}
-	iGetApplicationOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetApplicationOutput"}
-	iGetStreamGroupInput                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamGroupInput"}
-	iGetStreamGroupOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamGroupOutput"}
-	iGetStreamSessionInput                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamSessionInput"}
-	iGetStreamSessionOutput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamSessionOutput"}
-	iGetStreamUrlInput                    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamUrlInput"}
-	iGetStreamUrlOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "GetStreamUrlOutput"}
-	iListApplicationShaderCachesInput     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListApplicationShaderCachesInput"}
-	iListApplicationShaderCachesOutput    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListApplicationShaderCachesOutput"}
-	iListApplicationsInput                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListApplicationsInput"}
-	iListApplicationsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListApplicationsOutput"}
-	iListStreamGroupsInput                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamGroupsInput"}
-	iListStreamGroupsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamGroupsOutput"}
-	iListStreamSessionsByAccountInput     = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamSessionsByAccountInput"}
-	iListStreamSessionsByAccountOutput    = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamSessionsByAccountOutput"}
-	iListStreamSessionsInput              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamSessionsInput"}
-	iListStreamSessionsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamSessionsOutput"}
-	iListStreamUrlsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamUrlsInput"}
-	iListStreamUrlsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListStreamUrlsOutput"}
-	iListTagsForResourceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "ListTagsForResourceResponse"}
-	iRemoveStreamGroupLocationsInput      = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RemoveStreamGroupLocationsInput"}
-	iRevokeStreamUrlInput                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "RevokeStreamUrlInput"}
-	iStartStreamSessionInput              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StartStreamSessionInput"}
-	iStartStreamSessionOutput             = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "StartStreamSessionOutput"}
-	iTagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TagResourceRequest"}
-	iTagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TagResourceResponse"}
-	iTerminateStreamSessionInput          = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "TerminateStreamSessionInput"}
-	iUntagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UntagResourceResponse"}
-	iUpdateApplicationInput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UpdateApplicationInput"}
-	iUpdateApplicationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UpdateApplicationOutput"}
-	iUpdateStreamGroupInput               = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UpdateStreamGroupInput"}
-	iUpdateStreamGroupOutput              = smithy.ShapeName{Namespace: "com.amazonaws.gameliftstreams", Name: "UpdateStreamGroupOutput"}
-	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pLong                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/streamgroups/{Identifier}/locations",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e53bT,
+	erjt3,
+	e3gdN,
+	esRFn,
+	eLfJ5,
+	eiQPO,
+	eXRyV,
+	eE6nC,
+	epBuQ,
+	exOaU,
+	en6c2,
+	e6YBE,
+	e25aR,
+	eGr6D,
+	e1hyl,
+	evyQH,
+	e18ht,
+	eGe7V,
+	e5xRe,
+	e36X2,
+	er3f0,
+	eM9Sf,
+	eojwr,
+	e01hr,
+	eWK2P,
+	eTF9d,
+	ezp2F,
+	edZFM,
+	emJVB,
+	eEPTq,
+	esPvU,
+	erhKV, exSnA,
+	eucDE,
+	e3Shu,
+	ehgFb,
+	eU6g2, exH7k, efXJN, edi7s, ecHWa, e6VXJ,
+	eNk7X, eKBaT, eKvwK, emcu3,
+	ennph, eAUst, egu6s, eGBsC, eHak8, e4ni9, enAmB, eGHSW,
+	eUavB, eGyij,
+	ec9eP,
+	ez0F0, eJcM8,
+	eS6RY,
+	eMQq9,
+	erXRE, eNc7w,
+	eTqMt,
+	eXCyM, eLZPR, eAGi7,
+	eaKgY,
+	eMRbF, eveai,
+	efwZK, elIut, eXpMg,
+	e8zAo,
+	eleGo, eBaBn, e2y9M, e3EBZ,
+	eHc1q,
+	eqxRu, eCA94, eai8i, e2FoS,
+	ewNGZ,
+	evDVM,
+	e33Tl, eJvh8,
+	e53AV, edw5f,
+	eXW48,
+	etlYD,
+	egsCd,
+	em8bX, eOL1A,
+	ew1MU, evx6u,
+	eHgU6,
+	ek6hQ, eEqKv,
+	ejjN4, e0d3S, eXxHU, e0Drw, ekQCg, eqdtL, e93Xl,
+	eeCfi, e0a7g,
+	evnSc, eOI8p,
+	eoxeE,
+	e8Rjn, eXPfn,
+	ebdez, eH1ce, eWKYW, e40VW, eFmZ6, eKf2T, eZBDq, e8ecp, ePDAS, eggAa, em6V6, eA4xe,
+	epryR, eAgoC,
+	eqgxS,
+	eXYwW,
+	eEW8R,
+	eXNJ8,
+	ePmjH,
+	eLXg1, ep2XD,
+	efxsP, ewSVS,
+	eWkT4,
+	enHC0, ePnE9, epdrb,
+	ererW, eZg31,
+	e5GFV, e1H38, eVkZ9,
+	ebp7G, e61b8, ewIPK,
+	efjeb,
+	eqmKG,
+	evunP, eYgrR,
+	eWjJm, eqC5L, elfRT,
+	ebNkD, eTRcv, eKVfy,
+	eCYDM, e6ZZy, eKIYs, e5dbv,
+	eqecB,
+	e0a0b, eCqnO,
+	em8VT,
+	ewM1P,
+	eAJf6, etQGa, eNGek, eL7EL, e5Okr, eQJ74,
+	e1s05, e9tjI, e2hMl, e86Fp, eqrJw, eARWY, ehaZV,
+	eNTkK, eOG07,
+	esn0b,
+	efojB,
+	eDpzI, e630S, eLiks, eD5aV, exbT7, eQj4r, evSse, ecwb3, ekPZ5, et9dr, e7xRa, emELi, eOerV, e3MbC, eqARi, e5Ma6, evD7f, ekt06,
+	eRtsK, eHFAG, e4N17, eH4ZD, e30A4,
+	eEDxS, e4ag5, eGFyZ, eS1iI, eNOkz, el9QE, e8GNX, etORl,
+	eeCaF, e7153, eRHug,
+	eAOGU, eTJjY, efM5c, eHVUL, eboQm, eD7V7, e9ewD, ek9Ta, eiUs8, eRdi6,
+	e9qLb, eN7jY,
+	eBzYj, eFx1T,
+	er62K, ehVXM, eyzfT, e1C9v, ehhS4, e20ZM, ecN5m, en4fI, e07ii,
+	e6I1r, e93dV, eBpls, e59Bj, e214Q, eeVAz, euelZ, eMFTp, epKve, ec1Yg, eALm9, e6jAX,
+	eu4Kj,
+	emYpt, eNm4P, epbVC, eAk5K, eE1P7, ecmXa, eoESf, eAxmn, eLO0m, eu9PO, ebwgt, eBlBH,
+	eN6EO, eBJiS,
+	ehbju,
+	ewMRH, eEoY9, eiram, eeukU, e2hpL,
+	eYFyt, ebNkJ, eeGNs, e2FW7, eGfI9, e6C0Z,
+	eah5S, eM2qL, ePjEl, epmNi, evP9X, enHsf, eUYlL, eynP0, ecqU4, eABrw, exwzD, eqahw, erEzf, eHPH3,
+	eccWL, eVgvm,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	exPDH,
+	eOkKV, emGb8,
+	ehLou,
+	e5AJH,
+	eEhCp,
+	eS4SE,
+	eOfYK, ed9Ix,
+	ebhaQ,
+	e01VN, emmId, eM3IR,
+	en9Oi, eFBhz, erndz, eUrNU, esygQ,
+	e2h84,
+	eWQIu, e6Kol, eCd7p,
+	eFDmP, eMlQP, egJzr,
+	e8ZDQ, ex4rP, eLoGW,
+	e9PGL, ekkwt, e8fCW,
+	eInCT, ebtaL, eQ6mh, eYYz0, eiKbr, eVkYS, ekq2q, eXH2j, ejk9a,
+	ea9kL, elAR4, ec9C6, eaXkF, ecEUA, e8QOV, ejiuD, efu9R, eKBaY, eVnip, eTITA, eZHvI, eCmBd, e1PlT, eCzSZ,
+	etyeA, esrJB, eWONC, eB7zn, ebpuW, ebk17, eBdM1,
+	e8n3B, eMbQH, ejnZq, e9xCk, eAxJl, ezXHS, ek19X, e609w, eLbLO, eMBfp, eIaeT, eo6zT, eNfG4,
+	epjTU, eMbdY, e1Ejw,
+	eSRpd, ekvRw, ecxGJ, eZGwM,
+	eCrBX, eFkNn, eNzmd, edYsT, eiPNy,
+	eEGP4, eoqo4,
+	edX4d, eFUdT, eQtyX, eFrCv, eiCtx, euPUC, edBaS, erEq3, eJWqz, eV7DO, ekDSI, eg8Vv, eMAPp, eBydZ,
+	e3hFX, etTzS, eyne7, e6GkW, eiLfI, ew0cd, edvx9, eAf0E, eNwth, eAa6L, ecfG4, eICRg, eHzoq, eEnXo, eerIP, eBSIs, e9ogj, ecrd3, e2K2P, e2a7o,
+	eyeFg, eBBqc,
+	evpMI, eMu98,
+	e38BH, ejXEb, exDk3,
+	evh3o, eae5U, eU3aT,
+	es3So, eZH2J, eRloq, eF0kd,
+	ee2Kj,
+	eC1yU, ejmlz,
+	eWKuD, eZSqI, eRNJU, eC4oB, e22Zk, eickC, esBHh, eIrPj, eMQsE, efHZp, eAB5Y, e4yTk, eGNS6, e8q2l, e23zm,
+	exnIA, eFw1a,
+	esAdN, eUAb1, eoJjU, e92An, eJqAX, eom37, ebX95, eTQ9u, eIsFG, ejXZq, eVF36, eLACP, eXD41,
+	eH7PG, eBVP5, e4PBD,
+	eSVaK, e8lQl, egbkP, emAPW, ecYRu, eMpQI, ecw1T, eXvCH, eNsxq, ejKIO, ep6CB, ea6xk, ekrc5, efjV2, e61w4, esMW9, erSIJ, e7DE1, e68aa, e2zRB, eKId4, evMwy, elS3W, e85Xw, eB8jz, euNNi, eARTB,
+	eB7st, eUTWR, edRNR,
+	el6AV, ekkYB, e9UMU, ejKMj, e4ZlC, ed2pm, eoPm5, elvA1, eaEoW, eoNRm, egK8I, eYiKx, etbsb, e7ZWy, eFe0n, eJROt, eFNAy, eQrX0, elubV, exzC3, eGE8w,
+	elCKo, ebDaK,
+	efy0f, em6xs,
+	emHq4, epJyO, eeUFF,
+	eP2GZ, eLoxc, ekHBc,
+	efTgS, eWHMM, e5ir3,
+	eYqlj, ezZ9J, eV8bs,
+	eYcy6, eqM6c, eSAn0, e3Pvc, e36py,
+	eXZK6, eGWOM, esG5O,
+	eIe1T, evb7H, eWsrY, eNKKL, ei85s, enyjK,
+	eh0Kr, eVdZR, e6Q3E,
+	e5ofz, ezUp1, eGPzA, efu7b, eJ8zb,
+	eJWJy, en4Ag, esRzV,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eC5s3, ewNor, eNqyW,
+	eqTT4, ejbIn, eBkXX, eW0i9,
+	elkCd, exK4G, eW0JM, ee8B6, ecSVo, eUtAh, etEU3, eo6pm, eCUd8, eR1LV, eZ7DE, edX3p, eb5bC, etTco, eyHYP, eQEjh,
+	enr2U, e0DFh, eTbPy, eJJdB, ep2k1, e8hwb, eLF72, eelzN, eVaMo, eksjk, eMz7E, euWNZ, efT48, e86Ng, eMyOo, eZUgW, eCjGX, eMrWL, e8nge, ergf9, eecWJ, e0OkF, eLqZ2, eMJt1, e2KP0, eFfUf, er8Hd,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eBvMM, ejyNO, eimdX,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	e8HhM, enXQB, euueE, eBEDq, eUCmg,
+	eBrxy, etWCW, ebQdL, eiDcs, eM5Zn, ef4i2, ezF9Q, e2K6g, eXcB1, eeb5y, eXmbF, eN3ZL, eeSmE, eM9HC, eZLw9,
+	eVtJC, en1rt, ehuwD, ecfO0, e7DCD,
+	eZYrj, eLf3c, eKrgk, eWww8, eEV6f, e6gLt, ex3fy, etAQ4, egO6k, eW8aO, edFUH, eh9FK, enhdq smithy.SchemaExtensions
+
+var i53bT = n("AddStreamGroupLocations")
+var irjt3 = n("AssociateApplications")
+var i3gdN = n("CreateApplication")
+var isRFn = n("CreateStreamGroup")
+var iLfJ5 = n("CreateStreamSessionAdminShell")
+var iiQPO = n("CreateStreamSessionConnection")
+var iXRyV = n("CreateStreamUrl")
+var iE6nC = n("DeleteApplication")
+var ipBuQ = n("DeleteStreamGroup")
+var ixOaU = n("DisassociateApplications")
+var in6c2 = n("ExportStreamSessionFiles")
+var i6YBE = n("GetApplication")
+var i25aR = n("GetStreamGroup")
+var iGr6D = n("GetStreamSession")
+var i1hyl = n("GetStreamUrl")
+var ivyQH = n("ListApplications")
+var i18ht = n("ListApplicationShaderCaches")
+var iGe7V = n("ListStreamGroups")
+var i5xRe = n("ListStreamSessions")
+var i36X2 = n("ListStreamSessionsByAccount")
+var ir3f0 = n("ListStreamUrls")
+var iM9Sf = n("ListTagsForResource")
+var iojwr = n("RemoveStreamGroupLocations")
+var i01hr = n("RevokeStreamUrl")
+var iWK2P = n("StartStreamSession")
+var iTF9d = n("TagResource")
+var izp2F = n("TerminateStreamSession")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var iEPTq = n("UpdateStreamGroup")
+var isPvU = n("GameLiftStreams")
+var irhKV = n("AccessDeniedException")
+var iucDE = n("AlwaysOnCapacity")
+var i3Shu = n("ApplicationLogOutputUri")
+var ihgFb = n("ApplicationSourceUri")
+var iU6g2 = n("ApplicationStatus")
+var iNk7X = n("ApplicationStatusReason")
+var innph = n("ApplicationSummary")
+var iUavB = n("ApplicationSummaryList")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var iS6RY = n("CapacityValue")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iTqMt = n("ConnectionTimeoutSeconds")
+var iXCyM = n("DefaultApplication")
+var iaKgY = n("Description")
+var iMRbF = n("DisplayConfiguration")
+var ifwZK = n("EnvironmentVariables")
+var i8zAo = n("ExecutablePath")
+var ileGo = n("ExportFilesMetadata")
+var iHc1q = n("ExportFilesReason")
+var iqxRu = n("ExportFilesStatus")
+var iwNGZ = n("FileLocationUri")
+var ivDVM = n("FilePath")
+var i33Tl = n("FilePaths")
+var i53AV = n("GameLaunchArgList")
+var iXW48 = n("IamRoleArn")
+var itlYD = n("Id")
+var igsCd = n("Identifier")
+var im8bX = n("Identifiers")
+var iw1MU = n("InternalServerException")
+var iHgU6 = n("Ipv4CidrBlock")
+var ik6hQ = n("Ipv4CidrBlockList")
+var ijjN4 = n("LocationConfiguration")
+var ieCfi = n("LocationConfigurations")
+var ivnSc = n("LocationList")
+var ioxeE = n("LocationName")
+var i8Rjn = n("LocationsList")
+var ibdez = n("LocationState")
+var ipryR = n("LocationStates")
+var iqgxS = n("MaximumCapacity")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iXNJ8 = n("OnDemandCapacity")
+var iPmjH = n("OutputUri")
+var iLXg1 = n("PerformanceStatsConfiguration")
+var ifxsP = n("Protocol")
+var iWkT4 = n("RemainingUses")
+var inHC0 = n("ReplicationStatus")
+var irerW = n("ReplicationStatuses")
+var i5GFV = n("ReplicationStatusType")
+var ibp7G = n("Resolution")
+var ifjeb = n("ResolutionHeight")
+var iqmKG = n("ResolutionWidth")
+var ivunP = n("ResourceNotFoundException")
+var iWjJm = n("RevocationMode")
+var ibNkD = n("RuntimeEnvironment")
+var iCYDM = n("RuntimeEnvironmentType")
+var iqecB = n("RuntimeEnvironmentVersion")
+var i0a0b = n("ServiceQuotaExceededException")
+var im8VT = n("SessionId")
+var iwM1P = n("SessionLengthSeconds")
+var iAJf6 = n("ShaderCacheStatus")
+var i1s05 = n("ShaderCacheSummary")
+var iNTkK = n("ShaderCacheSummaryList")
+var isn0b = n("SignalRequest")
+var ifojB = n("SignalResponse")
+var iDpzI = n("StreamClass")
+var iRtsK = n("StreamGroupLocationStatus")
+var iEDxS = n("StreamGroupStatus")
+var ieCaF = n("StreamGroupStatusReason")
+var iAOGU = n("StreamGroupSummary")
+var i9qLb = n("StreamGroupSummaryList")
+var iBzYj = n("StreamSessionAccessNotReadyException")
+var ir62K = n("StreamSessionStatus")
+var i6I1r = n("StreamSessionStatusReason")
+var iu4Kj = n("StreamSessionStreamUrl")
+var imYpt = n("StreamSessionSummary")
+var iN6EO = n("StreamSessionSummaryList")
+var ihbju = n("StreamUrl")
+var iwMRH = n("StreamUrlStatus")
+var iYFyt = n("StreamUrlStatusReason")
+var iah5S = n("StreamUrlSummary")
+var iccWL = n("StreamUrlSummaryList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var ixPDH = n("TargetIdleCapacity")
+var iOkKV = n("ThrottlingException")
+var ihLou = n("TokenValue")
+var i5AJH = n("UrlExpiresAfterMinutes")
+var iEhCp = n("UsageLimit")
+var iS4SE = n("UserId")
+var iOfYK = n("ValidationException")
+var ibhaQ = n("VpcId")
+var i01VN = n("VpcTransitConfiguration")
+var in9Oi = n("VpcTransitConfigurationResponse")
+var i2h84 = n("WebSdkProtocolUrl")
+var iWQIu = n("AddStreamGroupLocationsInput")
+var iFDmP = n("AddStreamGroupLocationsOutput")
+var i8ZDQ = n("AssociateApplicationsInput")
+var i9PGL = n("AssociateApplicationsOutput")
+var iInCT = n("CreateApplicationInput")
+var ia9kL = n("CreateApplicationOutput")
+var ityeA = n("CreateStreamGroupInput")
+var i8n3B = n("CreateStreamGroupOutput")
+var ipjTU = n("CreateStreamSessionAdminShellInput")
+var iSRpd = n("CreateStreamSessionAdminShellOutput")
+var iCrBX = n("CreateStreamSessionConnectionInput")
+var iEGP4 = n("CreateStreamSessionConnectionOutput")
+var idX4d = n("CreateStreamUrlInput")
+var i3hFX = n("CreateStreamUrlOutput")
+var iyeFg = n("DeleteApplicationInput")
+var ivpMI = n("DeleteStreamGroupInput")
+var i38BH = n("DisassociateApplicationsInput")
+var ivh3o = n("DisassociateApplicationsOutput")
+var is3So = n("ExportStreamSessionFilesInput")
+var ie2Kj = n("ExportStreamSessionFilesOutput")
+var iC1yU = n("GetApplicationInput")
+var iWKuD = n("GetApplicationOutput")
+var ixnIA = n("GetStreamGroupInput")
+var isAdN = n("GetStreamGroupOutput")
+var iH7PG = n("GetStreamSessionInput")
+var iSVaK = n("GetStreamSessionOutput")
+var iB7st = n("GetStreamUrlInput")
+var il6AV = n("GetStreamUrlOutput")
+var ilCKo = n("ListApplicationShaderCachesInput")
+var ify0f = n("ListApplicationShaderCachesOutput")
+var imHq4 = n("ListApplicationsInput")
+var iP2GZ = n("ListApplicationsOutput")
+var ifTgS = n("ListStreamGroupsInput")
+var iYqlj = n("ListStreamGroupsOutput")
+var iYcy6 = n("ListStreamSessionsByAccountInput")
+var iXZK6 = n("ListStreamSessionsByAccountOutput")
+var iIe1T = n("ListStreamSessionsInput")
+var ih0Kr = n("ListStreamSessionsOutput")
+var i5ofz = n("ListStreamUrlsInput")
+var iJWJy = n("ListStreamUrlsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iC5s3 = n("RemoveStreamGroupLocationsInput")
+var iqTT4 = n("RevokeStreamUrlInput")
+var ilkCd = n("StartStreamSessionInput")
+var inr2U = n("StartStreamSessionOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iBvMM = n("TerminateStreamSessionInput")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i8HhM = n("UpdateApplicationInput")
+var iBrxy = n("UpdateApplicationOutput")
+var iVtJC = n("UpdateStreamGroupInput")
+var iZYrj = n("UpdateStreamGroupOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pLong = p("Long")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/streamgroups/{Identifier}/associations",
+	URI:  "/streamgroups/{Identifier}/locations",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications",
-	Code: 201}}, DirectMask: 0x2}
+	URI:  "/streamgroups/{Identifier}/associations",
+	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/streamgroups",
+	URI:  "/applications",
 	Code: 201}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/streamgroups",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}/access",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}/connections",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/streamgroups/{Identifier}/streamurls",
 	Code: 201}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/applications/{Identifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/streamgroups/{Identifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/streamgroups/{Identifier}/disassociations",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}/exportfiles",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamgroups/{Identifier}",
+	URI:  "/applications/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamgroups/{Identifier}/streamurls/{StreamUrlIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{Identifier}/shadercaches",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamgroups",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamgroups/{Identifier}/streamsessions",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamsessions",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/streamurls",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/streamgroups/{Identifier}/locations",
-	Code: 204}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/streamgroups/{Identifier}/streamurls/{StreamUrlIdentifier}/revoke",
-	Code: 204}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/streamgroups/{Identifier}/streamsessions",
-	Code: 201}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}",
-	Code: 204}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/streamgroups/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExportFilesStatus"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StreamGroupIdentifier"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "locations"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/streamgroups/{Identifier}/streamurls/{StreamUrlIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{Identifier}/shadercaches",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/streamgroups",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/streamgroups/{Identifier}/streamsessions",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/streamsessions",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/streamurls",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/streamgroups/{Identifier}/locations",
+	Code: 204}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/streamgroups/{Identifier}/streamurls/{StreamUrlIdentifier}/revoke",
+	Code: 204}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/streamgroups/{Identifier}/streamsessions",
+	Code: 201}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/streamgroups/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExportFilesStatus"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StreamGroupIdentifier"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "locations"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mApplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationStatus_INITIALIZED, &sApplicationStatus_PROCESSING, &sApplicationStatus_READY, &sApplicationStatus_DELETING, &sApplicationStatus_ERROR}}
-var mApplicationStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationStatusReason_INTERNAL_ERROR, &sApplicationStatusReason_ACCESS_DENIED, &sApplicationStatusReason_SOURCE_MODIFIED}}
-var mApplicationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationSummary_Arn, &sApplicationSummary_Id, &sApplicationSummary_Description, &sApplicationSummary_Status, &sApplicationSummary_CreatedAt, &sApplicationSummary_LastUpdatedAt, &sApplicationSummary_RuntimeEnvironment}}
-var m_ApplicationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationSummaryList_member}}
-var m_ArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArnList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mDefaultApplication = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultApplication_Id, &sDefaultApplication_Arn}}
-var mDisplayConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDisplayConfiguration_Resolution}}
-var m_EnvironmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentVariables_key, &s_EnvironmentVariables_value}}
-var mExportFilesMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sExportFilesMetadata_Status, &sExportFilesMetadata_StatusReason, &sExportFilesMetadata_OutputUri}}
-var mExportFilesStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExportFilesStatus_SUCCEEDED, &sExportFilesStatus_FAILED, &sExportFilesStatus_PENDING}}
-var m_FilePaths = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilePaths_member}}
-var m_GameLaunchArgList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GameLaunchArgList_member}}
-var m_Identifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_Identifiers_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var m_Ipv4CidrBlockList = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv4CidrBlockList_member}}
-var mLocationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLocationConfiguration_LocationName, &sLocationConfiguration_AlwaysOnCapacity, &sLocationConfiguration_OnDemandCapacity, &sLocationConfiguration_TargetIdleCapacity, &sLocationConfiguration_MaximumCapacity, &sLocationConfiguration_VpcTransitConfiguration}}
-var m_LocationConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationConfigurations_member}}
-var m_LocationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationList_member}}
-var m_LocationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationsList_member}}
-var mLocationState = smithy.SchemaMembers{List: []*smithy.Schema{&sLocationState_LocationName, &sLocationState_Status, &sLocationState_AlwaysOnCapacity, &sLocationState_OnDemandCapacity, &sLocationState_TargetIdleCapacity, &sLocationState_MaximumCapacity, &sLocationState_RequestedCapacity, &sLocationState_AllocatedCapacity, &sLocationState_IdleCapacity, &sLocationState_InternalVpcIpv4CidrBlock, &sLocationState_VpcTransitConfiguration}, Hash: &hLocationState}
-var m_LocationStates = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocationStates_member}}
-var mPerformanceStatsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceStatsConfiguration_SharedWithClient}}
-var mProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sProtocol_WEBRTC}}
-var mReplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationStatus_Location, &sReplicationStatus_Status}}
-var m_ReplicationStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationStatuses_member}}
-var mReplicationStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationStatusType_REPLICATING, &sReplicationStatusType_COMPLETED}}
-var mResolution = smithy.SchemaMembers{List: []*smithy.Schema{&sResolution_Width, &sResolution_Height}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRevocationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sRevocationMode_REVOKE_URL, &sRevocationMode_REVOKE_AND_TERMINATE_SESSIONS}}
-var mRuntimeEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeEnvironment_Type, &sRuntimeEnvironment_Version}}
-var mRuntimeEnvironmentType = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeEnvironmentType_PROTON, &sRuntimeEnvironmentType_WINDOWS, &sRuntimeEnvironmentType_UBUNTU}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mShaderCacheStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sShaderCacheStatus_INITIALIZED, &sShaderCacheStatus_PROCESSING, &sShaderCacheStatus_READY, &sShaderCacheStatus_DELETING, &sShaderCacheStatus_ERROR}}
-var mShaderCacheSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sShaderCacheSummary_Identifier, &sShaderCacheSummary_ApplicationArn, &sShaderCacheSummary_Status, &sShaderCacheSummary_LastUpdatedAt, &sShaderCacheSummary_StorageBytes, &sShaderCacheSummary_AssociatedStreamGroups}}
-var m_ShaderCacheSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ShaderCacheSummaryList_member}}
-var mStreamClass = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamClass_gen4n_high, &sStreamClass_gen4n_ultra, &sStreamClass_gen4n_win2022, &sStreamClass_gen5n_high, &sStreamClass_gen5n_ultra, &sStreamClass_gen5n_win2022, &sStreamClass_gen6n_small, &sStreamClass_gen6n_medium, &sStreamClass_gen6n_high, &sStreamClass_gen6n_ultra, &sStreamClass_gen6n_ultra_win2022, &sStreamClass_gen6n_pro, &sStreamClass_gen6n_pro_win2022, &sStreamClass_gen6n_small_win2022, &sStreamClass_gen6n_medium_win2022, &sStreamClass_gen6e_pro, &sStreamClass_gen6e_pro_win2022}, Hash: &hStreamClass}
-var mStreamGroupLocationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamGroupLocationStatus_ACTIVATING, &sStreamGroupLocationStatus_ACTIVE, &sStreamGroupLocationStatus_ERROR, &sStreamGroupLocationStatus_REMOVING}}
-var mStreamGroupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamGroupStatus_ACTIVATING, &sStreamGroupStatus_UPDATING_LOCATIONS, &sStreamGroupStatus_ACTIVE, &sStreamGroupStatus_ACTIVE_WITH_ERRORS, &sStreamGroupStatus_ERROR, &sStreamGroupStatus_DELETING, &sStreamGroupStatus_EXPIRED}}
-var mStreamGroupStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamGroupStatusReason_INTERNAL_ERROR, &sStreamGroupStatusReason_NO_AVAILABLE_INSTANCES}}
-var mStreamGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamGroupSummary_Arn, &sStreamGroupSummary_Id, &sStreamGroupSummary_Description, &sStreamGroupSummary_DefaultApplication, &sStreamGroupSummary_StreamClass, &sStreamGroupSummary_Status, &sStreamGroupSummary_CreatedAt, &sStreamGroupSummary_LastUpdatedAt, &sStreamGroupSummary_ExpiresAt}, Hash: &hStreamGroupSummary}
-var m_StreamGroupSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamGroupSummaryList_member}}
-var mStreamSessionAccessNotReadyException = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSessionAccessNotReadyException_Message}}
-var mStreamSessionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSessionStatus_ACTIVATING, &sStreamSessionStatus_ACTIVE, &sStreamSessionStatus_CONNECTED, &sStreamSessionStatus_PENDING_CLIENT_RECONNECTION, &sStreamSessionStatus_RECONNECTING, &sStreamSessionStatus_TERMINATING, &sStreamSessionStatus_TERMINATED, &sStreamSessionStatus_ERROR}}
-var mStreamSessionStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSessionStatusReason_INTERNAL_ERROR, &sStreamSessionStatusReason_INVALID_SIGNAL_REQUEST, &sStreamSessionStatusReason_PLACEMENT_TIMEOUT, &sStreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR, &sStreamSessionStatusReason_ASSUME_ROLE_FAILED, &sStreamSessionStatusReason_APPLICATION_EXIT, &sStreamSessionStatusReason_CONNECTION_TIMEOUT, &sStreamSessionStatusReason_RECONNECTION_TIMEOUT, &sStreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT, &sStreamSessionStatusReason_IDLE_TIMEOUT, &sStreamSessionStatusReason_API_TERMINATED}, Hash: &hStreamSessionStatusReason}
-var mStreamSessionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSessionSummary_Arn, &sStreamSessionSummary_UserId, &sStreamSessionSummary_Status, &sStreamSessionSummary_StatusReason, &sStreamSessionSummary_Protocol, &sStreamSessionSummary_LastUpdatedAt, &sStreamSessionSummary_CreatedAt, &sStreamSessionSummary_ApplicationArn, &sStreamSessionSummary_ExportFilesMetadata, &sStreamSessionSummary_Location, &sStreamSessionSummary_RoleArn}, Hash: &hStreamSessionSummary}
-var m_StreamSessionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamSessionSummaryList_member}}
-var mStreamUrlStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamUrlStatus_ACTIVE, &sStreamUrlStatus_EXPIRED, &sStreamUrlStatus_REVOKED, &sStreamUrlStatus_LIMIT_REACHED}}
-var mStreamUrlStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamUrlStatusReason_USER_REVOKED, &sStreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS, &sStreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED, &sStreamUrlStatusReason_STREAM_GROUP_DELETED, &sStreamUrlStatusReason_APPLICATION_DELETED}}
-var mStreamUrlSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamUrlSummary_Arn, &sStreamUrlSummary_StreamUrlId, &sStreamUrlSummary_StreamUrl, &sStreamUrlSummary_Status, &sStreamUrlSummary_StatusReason, &sStreamUrlSummary_ExpiresAt, &sStreamUrlSummary_CreatedAt, &sStreamUrlSummary_UsageLimit, &sStreamUrlSummary_RemainingUses, &sStreamUrlSummary_StreamGroupArn, &sStreamUrlSummary_ApplicationArn, &sStreamUrlSummary_SessionLengthSeconds, &sStreamUrlSummary_Description}, Hash: &hStreamUrlSummary}
-var m_StreamUrlSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamUrlSummaryList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mVpcTransitConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcTransitConfiguration_VpcId, &sVpcTransitConfiguration_Ipv4CidrBlocks}}
-var mVpcTransitConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcTransitConfigurationResponse_VpcId, &sVpcTransitConfigurationResponse_Ipv4CidrBlocks, &sVpcTransitConfigurationResponse_TransitGatewayId, &sVpcTransitConfigurationResponse_TransitGatewayResourceShareArn}}
-var mAddStreamGroupLocationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddStreamGroupLocationsInput_Identifier, &sAddStreamGroupLocationsInput_LocationConfigurations}}
-var mAddStreamGroupLocationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddStreamGroupLocationsOutput_Identifier, &sAddStreamGroupLocationsOutput_Locations}}
-var mAssociateApplicationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateApplicationsInput_Identifier, &sAssociateApplicationsInput_ApplicationIdentifiers}}
-var mAssociateApplicationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateApplicationsOutput_Arn, &sAssociateApplicationsOutput_ApplicationArns}}
-var mCreateApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationInput_Description, &sCreateApplicationInput_RuntimeEnvironment, &sCreateApplicationInput_ExecutablePath, &sCreateApplicationInput_ApplicationSourceUri, &sCreateApplicationInput_ApplicationLogPaths, &sCreateApplicationInput_ApplicationLogOutputUri, &sCreateApplicationInput_Tags, &sCreateApplicationInput_ClientToken}}
-var mCreateApplicationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationOutput_Arn, &sCreateApplicationOutput_Description, &sCreateApplicationOutput_RuntimeEnvironment, &sCreateApplicationOutput_ExecutablePath, &sCreateApplicationOutput_ApplicationLogPaths, &sCreateApplicationOutput_ApplicationLogOutputUri, &sCreateApplicationOutput_ApplicationSourceUri, &sCreateApplicationOutput_Id, &sCreateApplicationOutput_Status, &sCreateApplicationOutput_StatusReason, &sCreateApplicationOutput_ReplicationStatuses, &sCreateApplicationOutput_CreatedAt, &sCreateApplicationOutput_LastUpdatedAt, &sCreateApplicationOutput_AssociatedStreamGroups}, Hash: &hCreateApplicationOutput}
-var mCreateStreamGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamGroupInput_Description, &sCreateStreamGroupInput_StreamClass, &sCreateStreamGroupInput_DefaultApplicationIdentifier, &sCreateStreamGroupInput_LocationConfigurations, &sCreateStreamGroupInput_Tags, &sCreateStreamGroupInput_ClientToken}}
-var mCreateStreamGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamGroupOutput_Arn, &sCreateStreamGroupOutput_Description, &sCreateStreamGroupOutput_DefaultApplication, &sCreateStreamGroupOutput_LocationStates, &sCreateStreamGroupOutput_StreamClass, &sCreateStreamGroupOutput_Id, &sCreateStreamGroupOutput_Status, &sCreateStreamGroupOutput_StatusReason, &sCreateStreamGroupOutput_LastUpdatedAt, &sCreateStreamGroupOutput_CreatedAt, &sCreateStreamGroupOutput_ExpiresAt, &sCreateStreamGroupOutput_AssociatedApplications}, Hash: &hCreateStreamGroupOutput}
-var mCreateStreamSessionAdminShellInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamSessionAdminShellInput_Identifier, &sCreateStreamSessionAdminShellInput_StreamSessionIdentifier}}
-var mCreateStreamSessionAdminShellOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamSessionAdminShellOutput_SessionId, &sCreateStreamSessionAdminShellOutput_StreamUrl, &sCreateStreamSessionAdminShellOutput_TokenValue}}
-var mCreateStreamSessionConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamSessionConnectionInput_ClientToken, &sCreateStreamSessionConnectionInput_Identifier, &sCreateStreamSessionConnectionInput_StreamSessionIdentifier, &sCreateStreamSessionConnectionInput_SignalRequest}}
-var mCreateStreamSessionConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamSessionConnectionOutput_SignalResponse}}
-var mCreateStreamUrlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamUrlInput_Identifier, &sCreateStreamUrlInput_ApplicationIdentifier, &sCreateStreamUrlInput_Protocol, &sCreateStreamUrlInput_UrlExpiresAfterMinutes, &sCreateStreamUrlInput_UsageLimit, &sCreateStreamUrlInput_Description, &sCreateStreamUrlInput_Locations, &sCreateStreamUrlInput_SessionLengthSeconds, &sCreateStreamUrlInput_AdditionalLaunchArgs, &sCreateStreamUrlInput_AdditionalEnvironmentVariables, &sCreateStreamUrlInput_RoleArn, &sCreateStreamUrlInput_DisplayConfiguration, &sCreateStreamUrlInput_ClientToken}, Hash: &hCreateStreamUrlInput}
-var mCreateStreamUrlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamUrlOutput_Arn, &sCreateStreamUrlOutput_StreamUrlId, &sCreateStreamUrlOutput_StreamUrl, &sCreateStreamUrlOutput_Status, &sCreateStreamUrlOutput_StatusReason, &sCreateStreamUrlOutput_ExpiresAt, &sCreateStreamUrlOutput_CreatedAt, &sCreateStreamUrlOutput_UsageLimit, &sCreateStreamUrlOutput_RemainingUses, &sCreateStreamUrlOutput_StreamGroupArn, &sCreateStreamUrlOutput_ApplicationArn, &sCreateStreamUrlOutput_Protocol, &sCreateStreamUrlOutput_Locations, &sCreateStreamUrlOutput_SessionLengthSeconds, &sCreateStreamUrlOutput_Description, &sCreateStreamUrlOutput_AdditionalLaunchArgs, &sCreateStreamUrlOutput_AdditionalEnvironmentVariables, &sCreateStreamUrlOutput_RoleArn, &sCreateStreamUrlOutput_DisplayConfiguration}, Hash: &hCreateStreamUrlOutput}
-var mDeleteApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationInput_Identifier}}
-var mDeleteStreamGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteStreamGroupInput_Identifier}}
-var mDisassociateApplicationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateApplicationsInput_Identifier, &sDisassociateApplicationsInput_ApplicationIdentifiers}}
-var mDisassociateApplicationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateApplicationsOutput_Arn, &sDisassociateApplicationsOutput_ApplicationArns}}
-var mExportStreamSessionFilesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportStreamSessionFilesInput_Identifier, &sExportStreamSessionFilesInput_StreamSessionIdentifier, &sExportStreamSessionFilesInput_OutputUri}}
-var mGetApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationInput_Identifier}}
-var mGetApplicationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationOutput_Arn, &sGetApplicationOutput_Description, &sGetApplicationOutput_RuntimeEnvironment, &sGetApplicationOutput_ExecutablePath, &sGetApplicationOutput_ApplicationLogPaths, &sGetApplicationOutput_ApplicationLogOutputUri, &sGetApplicationOutput_ApplicationSourceUri, &sGetApplicationOutput_Id, &sGetApplicationOutput_Status, &sGetApplicationOutput_StatusReason, &sGetApplicationOutput_ReplicationStatuses, &sGetApplicationOutput_CreatedAt, &sGetApplicationOutput_LastUpdatedAt, &sGetApplicationOutput_AssociatedStreamGroups}, Hash: &hGetApplicationOutput}
-var mGetStreamGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamGroupInput_Identifier}}
-var mGetStreamGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamGroupOutput_Arn, &sGetStreamGroupOutput_Description, &sGetStreamGroupOutput_DefaultApplication, &sGetStreamGroupOutput_LocationStates, &sGetStreamGroupOutput_StreamClass, &sGetStreamGroupOutput_Id, &sGetStreamGroupOutput_Status, &sGetStreamGroupOutput_StatusReason, &sGetStreamGroupOutput_LastUpdatedAt, &sGetStreamGroupOutput_CreatedAt, &sGetStreamGroupOutput_ExpiresAt, &sGetStreamGroupOutput_AssociatedApplications}, Hash: &hGetStreamGroupOutput}
-var mGetStreamSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamSessionInput_Identifier, &sGetStreamSessionInput_StreamSessionIdentifier}}
-var mGetStreamSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamSessionOutput_Arn, &sGetStreamSessionOutput_Description, &sGetStreamSessionOutput_StreamGroupId, &sGetStreamSessionOutput_UserId, &sGetStreamSessionOutput_Status, &sGetStreamSessionOutput_StatusReason, &sGetStreamSessionOutput_Protocol, &sGetStreamSessionOutput_Location, &sGetStreamSessionOutput_SignalRequest, &sGetStreamSessionOutput_SignalResponse, &sGetStreamSessionOutput_ConnectionTimeoutSeconds, &sGetStreamSessionOutput_SessionLengthSeconds, &sGetStreamSessionOutput_AdditionalLaunchArgs, &sGetStreamSessionOutput_AdditionalEnvironmentVariables, &sGetStreamSessionOutput_PerformanceStatsConfiguration, &sGetStreamSessionOutput_LogFileLocationUri, &sGetStreamSessionOutput_WebSdkProtocolUrl, &sGetStreamSessionOutput_LastUpdatedAt, &sGetStreamSessionOutput_CreatedAt, &sGetStreamSessionOutput_ApplicationArn, &sGetStreamSessionOutput_ExportFilesMetadata, &sGetStreamSessionOutput_RoleArn, &sGetStreamSessionOutput_DisplayConfiguration, &sGetStreamSessionOutput_ApplicationStartedAt, &sGetStreamSessionOutput_StreamingStartedAt, &sGetStreamSessionOutput_StreamingEndedAt}, Hash: &hGetStreamSessionOutput}
-var mGetStreamUrlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamUrlInput_Identifier, &sGetStreamUrlInput_StreamUrlIdentifier}}
-var mGetStreamUrlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamUrlOutput_Arn, &sGetStreamUrlOutput_StreamUrlId, &sGetStreamUrlOutput_StreamUrl, &sGetStreamUrlOutput_Status, &sGetStreamUrlOutput_StatusReason, &sGetStreamUrlOutput_ExpiresAt, &sGetStreamUrlOutput_CreatedAt, &sGetStreamUrlOutput_UsageLimit, &sGetStreamUrlOutput_RemainingUses, &sGetStreamUrlOutput_StreamGroupArn, &sGetStreamUrlOutput_ApplicationArn, &sGetStreamUrlOutput_Protocol, &sGetStreamUrlOutput_Locations, &sGetStreamUrlOutput_SessionLengthSeconds, &sGetStreamUrlOutput_Description, &sGetStreamUrlOutput_AdditionalLaunchArgs, &sGetStreamUrlOutput_AdditionalEnvironmentVariables, &sGetStreamUrlOutput_RoleArn, &sGetStreamUrlOutput_DisplayConfiguration, &sGetStreamUrlOutput_StreamSessions}, Hash: &hGetStreamUrlOutput}
-var mListApplicationShaderCachesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationShaderCachesInput_Identifier}}
-var mListApplicationShaderCachesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationShaderCachesOutput_Items}}
-var mListApplicationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsInput_NextToken, &sListApplicationsInput_MaxResults}}
-var mListApplicationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsOutput_Items, &sListApplicationsOutput_NextToken}}
-var mListStreamGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamGroupsInput_NextToken, &sListStreamGroupsInput_MaxResults}}
-var mListStreamGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamGroupsOutput_Items, &sListStreamGroupsOutput_NextToken}}
-var mListStreamSessionsByAccountInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamSessionsByAccountInput_Status, &sListStreamSessionsByAccountInput_ExportFilesStatus, &sListStreamSessionsByAccountInput_NextToken, &sListStreamSessionsByAccountInput_MaxResults}}
-var mListStreamSessionsByAccountOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamSessionsByAccountOutput_Items, &sListStreamSessionsByAccountOutput_NextToken}}
-var mListStreamSessionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamSessionsInput_Status, &sListStreamSessionsInput_ExportFilesStatus, &sListStreamSessionsInput_NextToken, &sListStreamSessionsInput_MaxResults, &sListStreamSessionsInput_Identifier}}
-var mListStreamSessionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamSessionsOutput_Items, &sListStreamSessionsOutput_NextToken}}
-var mListStreamUrlsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamUrlsInput_Status, &sListStreamUrlsInput_StreamGroupIdentifier, &sListStreamUrlsInput_NextToken, &sListStreamUrlsInput_MaxResults}}
-var mListStreamUrlsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamUrlsOutput_Items, &sListStreamUrlsOutput_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mRemoveStreamGroupLocationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveStreamGroupLocationsInput_Identifier, &sRemoveStreamGroupLocationsInput_Locations}}
-var mRevokeStreamUrlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeStreamUrlInput_Identifier, &sRevokeStreamUrlInput_StreamUrlIdentifier, &sRevokeStreamUrlInput_RevocationMode}}
-var mStartStreamSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartStreamSessionInput_ClientToken, &sStartStreamSessionInput_Description, &sStartStreamSessionInput_Identifier, &sStartStreamSessionInput_Protocol, &sStartStreamSessionInput_SignalRequest, &sStartStreamSessionInput_ApplicationIdentifier, &sStartStreamSessionInput_UserId, &sStartStreamSessionInput_Locations, &sStartStreamSessionInput_ConnectionTimeoutSeconds, &sStartStreamSessionInput_SessionLengthSeconds, &sStartStreamSessionInput_AdditionalLaunchArgs, &sStartStreamSessionInput_AdditionalEnvironmentVariables, &sStartStreamSessionInput_PerformanceStatsConfiguration, &sStartStreamSessionInput_RoleArn, &sStartStreamSessionInput_DisplayConfiguration}, Hash: &hStartStreamSessionInput}
-var mStartStreamSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartStreamSessionOutput_Arn, &sStartStreamSessionOutput_Description, &sStartStreamSessionOutput_StreamGroupId, &sStartStreamSessionOutput_UserId, &sStartStreamSessionOutput_Status, &sStartStreamSessionOutput_StatusReason, &sStartStreamSessionOutput_Protocol, &sStartStreamSessionOutput_Location, &sStartStreamSessionOutput_SignalRequest, &sStartStreamSessionOutput_SignalResponse, &sStartStreamSessionOutput_ConnectionTimeoutSeconds, &sStartStreamSessionOutput_SessionLengthSeconds, &sStartStreamSessionOutput_AdditionalLaunchArgs, &sStartStreamSessionOutput_AdditionalEnvironmentVariables, &sStartStreamSessionOutput_PerformanceStatsConfiguration, &sStartStreamSessionOutput_LogFileLocationUri, &sStartStreamSessionOutput_WebSdkProtocolUrl, &sStartStreamSessionOutput_LastUpdatedAt, &sStartStreamSessionOutput_CreatedAt, &sStartStreamSessionOutput_ApplicationArn, &sStartStreamSessionOutput_ExportFilesMetadata, &sStartStreamSessionOutput_RoleArn, &sStartStreamSessionOutput_DisplayConfiguration, &sStartStreamSessionOutput_ApplicationStartedAt, &sStartStreamSessionOutput_StreamingStartedAt, &sStartStreamSessionOutput_StreamingEndedAt}, Hash: &hStartStreamSessionOutput}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mTerminateStreamSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateStreamSessionInput_Identifier, &sTerminateStreamSessionInput_StreamSessionIdentifier}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationInput_Identifier, &sUpdateApplicationInput_Description, &sUpdateApplicationInput_ApplicationLogPaths, &sUpdateApplicationInput_ApplicationLogOutputUri}}
-var mUpdateApplicationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationOutput_Arn, &sUpdateApplicationOutput_Description, &sUpdateApplicationOutput_RuntimeEnvironment, &sUpdateApplicationOutput_ExecutablePath, &sUpdateApplicationOutput_ApplicationLogPaths, &sUpdateApplicationOutput_ApplicationLogOutputUri, &sUpdateApplicationOutput_ApplicationSourceUri, &sUpdateApplicationOutput_Id, &sUpdateApplicationOutput_Status, &sUpdateApplicationOutput_StatusReason, &sUpdateApplicationOutput_ReplicationStatuses, &sUpdateApplicationOutput_CreatedAt, &sUpdateApplicationOutput_LastUpdatedAt, &sUpdateApplicationOutput_AssociatedStreamGroups}, Hash: &hUpdateApplicationOutput}
-var mUpdateStreamGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStreamGroupInput_Identifier, &sUpdateStreamGroupInput_LocationConfigurations, &sUpdateStreamGroupInput_Description, &sUpdateStreamGroupInput_DefaultApplicationIdentifier}}
-var mUpdateStreamGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStreamGroupOutput_Arn, &sUpdateStreamGroupOutput_Description, &sUpdateStreamGroupOutput_DefaultApplication, &sUpdateStreamGroupOutput_LocationStates, &sUpdateStreamGroupOutput_StreamClass, &sUpdateStreamGroupOutput_Id, &sUpdateStreamGroupOutput_Status, &sUpdateStreamGroupOutput_StatusReason, &sUpdateStreamGroupOutput_LastUpdatedAt, &sUpdateStreamGroupOutput_CreatedAt, &sUpdateStreamGroupOutput_ExpiresAt, &sUpdateStreamGroupOutput_AssociatedApplications}, Hash: &hUpdateStreamGroupOutput}
+var mrhKV = l(&sxSnA)
+var mU6g2 = l(&sxH7k, &sfXJN, &sdi7s, &scHWa, &s6VXJ)
+var mNk7X = l(&sKBaT, &sKvwK, &smcu3)
+var mnnph = l(&sAUst, &sgu6s, &sGBsC, &sHak8, &s4ni9, &snAmB, &sGHSW)
+var mUavB = l(&sGyij)
+var mz0F0 = l(&sJcM8)
+var mrXRE = l(&sNc7w)
+var mXCyM = l(&sLZPR, &sAGi7)
+var mMRbF = l(&sveai)
+var mfwZK = l(&slIut, &sXpMg)
+var mleGo = l(&sBaBn, &s2y9M, &s3EBZ)
+var mqxRu = l(&sCA94, &sai8i, &s2FoS)
+var m33Tl = l(&sJvh8)
+var m53AV = l(&sdw5f)
+var mm8bX = l(&sOL1A)
+var mw1MU = l(&svx6u)
+var mk6hQ = l(&sEqKv)
+var mjjN4 = l(&s0d3S, &sXxHU, &s0Drw, &skQCg, &sqdtL, &s93Xl)
+var meCfi = l(&s0a7g)
+var mvnSc = l(&sOI8p)
+var m8Rjn = l(&sXPfn)
+var mbdez = lh(&hbdez, &sH1ce, &sWKYW, &s40VW, &sFmZ6, &sKf2T, &sZBDq, &s8ecp, &sPDAS, &sggAa, &sm6V6, &sA4xe)
+var mpryR = l(&sAgoC)
+var mLXg1 = l(&sp2XD)
+var mfxsP = l(&swSVS)
+var mnHC0 = l(&sPnE9, &spdrb)
+var mrerW = l(&sZg31)
+var m5GFV = l(&s1H38, &sVkZ9)
+var mbp7G = l(&s61b8, &swIPK)
+var mvunP = l(&sYgrR)
+var mWjJm = l(&sqC5L, &slfRT)
+var mbNkD = l(&sTRcv, &sKVfy)
+var mCYDM = l(&s6ZZy, &sKIYs, &s5dbv)
+var m0a0b = l(&sCqnO)
+var mAJf6 = l(&stQGa, &sNGek, &sL7EL, &s5Okr, &sQJ74)
+var m1s05 = l(&s9tjI, &s2hMl, &s86Fp, &sqrJw, &sARWY, &shaZV)
+var mNTkK = l(&sOG07)
+var mDpzI = lh(&hDpzI, &s630S, &sLiks, &sD5aV, &sxbT7, &sQj4r, &svSse, &scwb3, &skPZ5, &st9dr, &s7xRa, &smELi, &sOerV, &s3MbC, &sqARi, &s5Ma6, &svD7f, &skt06)
+var mRtsK = l(&sHFAG, &s4N17, &sH4ZD, &s30A4)
+var mEDxS = l(&s4ag5, &sGFyZ, &sS1iI, &sNOkz, &sl9QE, &s8GNX, &stORl)
+var meCaF = l(&s7153, &sRHug)
+var mAOGU = lh(&hAOGU, &sTJjY, &sfM5c, &sHVUL, &sboQm, &sD7V7, &s9ewD, &sk9Ta, &siUs8, &sRdi6)
+var m9qLb = l(&sN7jY)
+var mBzYj = l(&sFx1T)
+var mr62K = l(&shVXM, &syzfT, &s1C9v, &shhS4, &s20ZM, &scN5m, &sn4fI, &s07ii)
+var m6I1r = lh(&h6I1r, &s93dV, &sBpls, &s59Bj, &s214Q, &seVAz, &suelZ, &sMFTp, &spKve, &sc1Yg, &sALm9, &s6jAX)
+var mmYpt = lh(&hmYpt, &sNm4P, &spbVC, &sAk5K, &sE1P7, &scmXa, &soESf, &sAxmn, &sLO0m, &su9PO, &sbwgt, &sBlBH)
+var mN6EO = l(&sBJiS)
+var mwMRH = l(&sEoY9, &siram, &seukU, &s2hpL)
+var mYFyt = l(&sbNkJ, &seGNs, &s2FW7, &sGfI9, &s6C0Z)
+var mah5S = lh(&hah5S, &sM2qL, &sPjEl, &spmNi, &svP9X, &snHsf, &sUYlL, &synP0, &scqU4, &sABrw, &sxwzD, &sqahw, &srEzf, &sHPH3)
+var mccWL = l(&sVgvm)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var m01VN = l(&smmId, &sM3IR)
+var mn9Oi = l(&sFBhz, &srndz, &sUrNU, &ssygQ)
+var mWQIu = l(&s6Kol, &sCd7p)
+var mFDmP = l(&sMlQP, &sgJzr)
+var m8ZDQ = l(&sx4rP, &sLoGW)
+var m9PGL = l(&skkwt, &s8fCW)
+var mInCT = l(&sbtaL, &sQ6mh, &sYYz0, &siKbr, &sVkYS, &skq2q, &sXH2j, &sjk9a)
+var ma9kL = lh(&ha9kL, &slAR4, &sc9C6, &saXkF, &scEUA, &s8QOV, &sjiuD, &sfu9R, &sKBaY, &sVnip, &sTITA, &sZHvI, &sCmBd, &s1PlT, &sCzSZ)
+var mtyeA = l(&ssrJB, &sWONC, &sB7zn, &sbpuW, &sbk17, &sBdM1)
+var m8n3B = lh(&h8n3B, &sMbQH, &sjnZq, &s9xCk, &sAxJl, &szXHS, &sk19X, &s609w, &sLbLO, &sMBfp, &sIaeT, &so6zT, &sNfG4)
+var mpjTU = l(&sMbdY, &s1Ejw)
+var mSRpd = l(&skvRw, &scxGJ, &sZGwM)
+var mCrBX = l(&sFkNn, &sNzmd, &sdYsT, &siPNy)
+var mEGP4 = l(&soqo4)
+var mdX4d = lh(&hdX4d, &sFUdT, &sQtyX, &sFrCv, &siCtx, &suPUC, &sdBaS, &srEq3, &sJWqz, &sV7DO, &skDSI, &sg8Vv, &sMAPp, &sBydZ)
+var m3hFX = lh(&h3hFX, &stTzS, &syne7, &s6GkW, &siLfI, &sw0cd, &sdvx9, &sAf0E, &sNwth, &sAa6L, &scfG4, &sICRg, &sHzoq, &sEnXo, &serIP, &sBSIs, &s9ogj, &scrd3, &s2K2P, &s2a7o)
+var myeFg = l(&sBBqc)
+var mvpMI = l(&sMu98)
+var m38BH = l(&sjXEb, &sxDk3)
+var mvh3o = l(&sae5U, &sU3aT)
+var ms3So = l(&sZH2J, &sRloq, &sF0kd)
+var mC1yU = l(&sjmlz)
+var mWKuD = lh(&hWKuD, &sZSqI, &sRNJU, &sC4oB, &s22Zk, &sickC, &ssBHh, &sIrPj, &sMQsE, &sfHZp, &sAB5Y, &s4yTk, &sGNS6, &s8q2l, &s23zm)
+var mxnIA = l(&sFw1a)
+var msAdN = lh(&hsAdN, &sUAb1, &soJjU, &s92An, &sJqAX, &som37, &sbX95, &sTQ9u, &sIsFG, &sjXZq, &sVF36, &sLACP, &sXD41)
+var mH7PG = l(&sBVP5, &s4PBD)
+var mSVaK = lh(&hSVaK, &s8lQl, &sgbkP, &smAPW, &scYRu, &sMpQI, &scw1T, &sXvCH, &sNsxq, &sjKIO, &sp6CB, &sa6xk, &skrc5, &sfjV2, &s61w4, &ssMW9, &srSIJ, &s7DE1, &s68aa, &s2zRB, &sKId4, &svMwy, &slS3W, &s85Xw, &sB8jz, &suNNi, &sARTB)
+var mB7st = l(&sUTWR, &sdRNR)
+var ml6AV = lh(&hl6AV, &skkYB, &s9UMU, &sjKMj, &s4ZlC, &sd2pm, &soPm5, &slvA1, &saEoW, &soNRm, &sgK8I, &sYiKx, &stbsb, &s7ZWy, &sFe0n, &sJROt, &sFNAy, &sQrX0, &slubV, &sxzC3, &sGE8w)
+var mlCKo = l(&sbDaK)
+var mfy0f = l(&sm6xs)
+var mmHq4 = l(&spJyO, &seUFF)
+var mP2GZ = l(&sLoxc, &skHBc)
+var mfTgS = l(&sWHMM, &s5ir3)
+var mYqlj = l(&szZ9J, &sV8bs)
+var mYcy6 = l(&sqM6c, &sSAn0, &s3Pvc, &s36py)
+var mXZK6 = l(&sGWOM, &ssG5O)
+var mIe1T = l(&svb7H, &sWsrY, &sNKKL, &si85s, &snyjK)
+var mh0Kr = l(&sVdZR, &s6Q3E)
+var m5ofz = l(&szUp1, &sGPzA, &sfu7b, &sJ8zb)
+var mJWJy = l(&sn4Ag, &ssRzV)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mC5s3 = l(&swNor, &sNqyW)
+var mqTT4 = l(&sjbIn, &sBkXX, &sW0i9)
+var mlkCd = lh(&hlkCd, &sxK4G, &sW0JM, &se8B6, &scSVo, &sUtAh, &stEU3, &so6pm, &sCUd8, &sR1LV, &sZ7DE, &sdX3p, &sb5bC, &stTco, &syHYP, &sQEjh)
+var mnr2U = lh(&hnr2U, &s0DFh, &sTbPy, &sJJdB, &sp2k1, &s8hwb, &sLF72, &selzN, &sVaMo, &sksjk, &sMz7E, &suWNZ, &sfT48, &s86Ng, &sMyOo, &sZUgW, &sCjGX, &sMrWL, &s8nge, &srgf9, &secWJ, &s0OkF, &sLqZ2, &sMJt1, &s2KP0, &sFfUf, &sr8Hd)
+var mHpCO = l(&sRXzc, &seLaW)
+var mBvMM = l(&sjyNO, &simdX)
+var mHL0K = l(&stqNI, &sK3Vp)
+var m8HhM = l(&snXQB, &suueE, &sBEDq, &sUCmg)
+var mBrxy = lh(&hBrxy, &stWCW, &sbQdL, &siDcs, &sM5Zn, &sf4i2, &szF9Q, &s2K6g, &sXcB1, &seb5y, &sXmbF, &sN3ZL, &seSmE, &sM9HC, &sZLw9)
+var mVtJC = l(&sn1rt, &shuwD, &scfO0, &s7DCD)
+var mZYrj = lh(&hZYrj, &sLf3c, &sKrgk, &sWww8, &sEV6f, &s6gLt, &sx3fy, &stAQ4, &sgO6k, &sW8aO, &sdFUH, &sh9FK, &snhdq)
 
-var hLocationState = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hbdez = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 8, 0, 1, 2, 4, 0, 5, 0, 3, 0, 0, 0, 6,
 	7, 0, 0, 9, 11, 0, 0, 0,
 }}
-var hStreamClass = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hDpzI = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	4, 6, 10, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 13, 0, 0, 0, 0, 15, 11, 3, 0, 16, 7, 0, 17, 14, 0, 0, 0, 5, 0, 8,
 	0, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hStreamGroupSummary = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hAOGU = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	7, 2, 0, 8, 0, 0, 0, 0, 0, 0, 9, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 6, 0, 5,
 	0, 0, 0, 0, 0, 4, 0, 1,
 }}
-var hStreamSessionStatusReason = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h6I1r = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	11, 0, 0, 0, 0, 0, 0, 10, 5, 0, 0, 0, 0, 2, 4, 0, 0, 7, 0, 0, 0, 0, 0, 0,
 	3, 8, 1, 0, 9, 6, 0, 0,
 }}
-var hStreamSessionSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hmYpt = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 10, 7, 0, 5, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 1, 0, 0,
 	4, 9, 6, 0, 0, 3, 0, 8,
 }}
-var hStreamUrlSummary = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hah5S = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	13, 0, 0, 0, 0, 7, 11, 0, 0, 0, 10, 0, 0, 2, 0, 0, 1, 4, 9, 3, 5, 0, 0, 0,
 	12, 0, 6, 8, 0, 0, 0, 0,
 }}
-var hCreateApplicationOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var ha9kL = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 8, 14, 0, 0, 9, 0, 4, 0, 0, 12, 7, 5, 11, 10, 1, 13, 0, 0, 0, 3, 6,
 	0, 0, 0, 0, 0, 0, 0, 2,
 }}
-var hCreateStreamGroupOutput = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var h8n3B = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 9, 0, 4, 0, 0, 0, 1, 0, 0, 0, 5, 6, 8, 7, 0, 0, 2, 0, 0, 0, 12, 0, 0,
 	0, 0, 3, 0, 10, 0, 11, 0,
 }}
-var hCreateStreamUrlInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hdX4d = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	9, 0, 0, 0, 12, 3, 6, 8, 1, 0, 0, 5, 0, 11, 0, 4, 10, 0, 0, 0, 7, 0, 13, 0,
 	0, 0, 2, 0, 0, 0, 0, 0,
 }}
-var hCreateStreamUrlOutput = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var h3hFX = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	2, 9, 0, 0, 10, 0, 0, 0, 0, 0, 0, 17, 0, 0, 6, 0, 0, 0, 12, 0, 0, 11, 0, 0,
 	0, 5, 4, 0, 0, 15, 0, 18, 0, 0, 0, 16, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0,
 	0, 19, 0, 0, 0, 13, 1, 0, 3, 0, 8, 0, 0, 0, 0, 0,
 }}
-var hGetApplicationOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hWKuD = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 8, 14, 0, 0, 9, 0, 4, 0, 0, 12, 7, 5, 11, 10, 1, 13, 0, 0, 0, 3, 6,
 	0, 0, 0, 0, 0, 0, 0, 2,
 }}
-var hGetStreamGroupOutput = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hsAdN = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 9, 0, 4, 0, 0, 0, 1, 0, 0, 0, 5, 6, 8, 7, 0, 0, 2, 0, 0, 0, 12, 0, 0,
 	0, 0, 3, 0, 10, 0, 11, 0,
 }}
-var hGetStreamSessionOutput = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hSVaK = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	0, 16, 0, 13, 15, 0, 0, 0, 24, 4, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 25, 8, 11, 0,
 	0, 9, 5, 2, 0, 0, 0, 0, 0, 17, 0, 26, 3, 12, 7, 19, 23, 18, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 14, 20, 6, 0, 0, 0, 0, 0, 22, 0, 21, 0,
 }}
-var hGetStreamUrlOutput = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hl6AV = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	2, 9, 0, 0, 10, 0, 0, 0, 0, 0, 0, 17, 0, 20, 6, 0, 0, 0, 12, 0, 0, 11, 0, 0,
 	0, 5, 4, 0, 0, 15, 0, 18, 0, 0, 0, 16, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0,
 	0, 19, 0, 0, 0, 13, 1, 0, 3, 0, 8, 0, 0, 0, 0, 0,
 }}
-var hStartStreamSessionInput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hlkCd = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 5, 0, 6, 11, 4, 0, 1, 0, 0, 2, 8, 0, 0, 14, 0, 12, 0, 10, 0, 0, 0, 0,
 	0, 9, 0, 0, 15, 7, 13, 3,
 }}
-var hStartStreamSessionOutput = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hnr2U = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	0, 16, 0, 13, 15, 0, 0, 0, 24, 4, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 25, 8, 11, 0,
 	0, 9, 5, 2, 0, 0, 0, 0, 0, 17, 0, 26, 3, 12, 7, 19, 23, 18, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 14, 20, 6, 0, 0, 0, 0, 0, 22, 0, 21, 0,
 }}
-var hUpdateApplicationOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hBrxy = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 8, 14, 0, 0, 9, 0, 4, 0, 0, 12, 7, 5, 11, 10, 1, 13, 0, 0, 0, 3, 6,
 	0, 0, 0, 0, 0, 0, 0, 2,
 }}
-var hUpdateStreamGroupOutput = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hZYrj = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 9, 0, 4, 0, 0, 0, 1, 0, 0, 0, 5, 6, 8, 7, 0, 0, 2, 0, 0, 0, 12, 0, 0,
 	0, 0, 3, 0, 10, 0, 11, 0,
 }}
 
-var sAddStreamGroupLocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddStreamGroupLocations, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAddStreamGroupLocations})
-var sAssociateApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateApplications, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateApplications})
-var sCreateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplication, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplication})
-var sCreateStreamGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamGroup, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateStreamGroup})
-var sCreateStreamSessionAdminShell = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamSessionAdminShell, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateStreamSessionAdminShell})
-var sCreateStreamSessionConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamSessionConnection, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateStreamSessionConnection})
-var sCreateStreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamUrl, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateStreamUrl})
-var sDeleteApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplication, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplication})
-var sDeleteStreamGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStreamGroup, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteStreamGroup})
-var sDisassociateApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateApplications, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateApplications})
-var sExportStreamSessionFiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportStreamSessionFiles, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eExportStreamSessionFiles})
-var sGetApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplication, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetApplication})
-var sGetStreamGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamGroup, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetStreamGroup})
-var sGetStreamSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamSession, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetStreamSession})
-var sGetStreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamUrl, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetStreamUrl})
-var sListApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplications, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListApplications})
-var sListApplicationShaderCaches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationShaderCaches, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationShaderCaches})
-var sListStreamGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamGroups, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListStreamGroups})
-var sListStreamSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessions, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListStreamSessions})
-var sListStreamSessionsByAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsByAccount, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListStreamSessionsByAccount})
-var sListStreamUrls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamUrls, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListStreamUrls})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRemoveStreamGroupLocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveStreamGroupLocations, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eRemoveStreamGroupLocations})
-var sRevokeStreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeStreamUrl, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eRevokeStreamUrl})
-var sStartStreamSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartStreamSession, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eStartStreamSession})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateStreamSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateStreamSession, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eTerminateStreamSession})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplication, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApplication})
-var sUpdateStreamGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamGroup, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateStreamGroup})
-var s_GameLiftStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GameLiftStreams, Type: smithy.ShapeTypeService, Ext: &e_GameLiftStreams})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AlwaysOnCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlwaysOnCapacity, Type: smithy.ShapeTypeInteger, Ext: &e_AlwaysOnCapacity})
-var s_ApplicationLogOutputUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationLogOutputUri, Type: smithy.ShapeTypeString, Ext: &e_ApplicationLogOutputUri})
-var s_ApplicationSourceUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationSourceUri, Type: smithy.ShapeTypeString, Ext: &e_ApplicationSourceUri})
-var sApplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplicationStatus})
-var sApplicationStatus_INITIALIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_INITIALIZED})
-var sApplicationStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_PROCESSING})
-var sApplicationStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_READY})
-var sApplicationStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_DELETING})
-var sApplicationStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_ERROR})
-var sApplicationStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationStatusReason, Members: &mApplicationStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eApplicationStatusReason})
-var sApplicationStatusReason_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatusReason_INTERNAL_ERROR})
-var sApplicationStatusReason_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatusReason_ACCESS_DENIED})
-var sApplicationStatusReason_SOURCE_MODIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_MODIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatusReason_SOURCE_MODIFIED})
-var sApplicationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary})
-var sApplicationSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_Arn})
-var sApplicationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_Id})
-var sApplicationSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_Description})
-var sApplicationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplicationSummary_Status})
-var sApplicationSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_CreatedAt})
-var sApplicationSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_LastUpdatedAt})
-var sApplicationSummary_RuntimeEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironment", ID: &iRuntimeEnvironment, Members: &mRuntimeEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary_RuntimeEnvironment})
-var s_ApplicationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationSummaryList, Members: &m_ApplicationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationSummaryList})
-var s_ApplicationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationSummaryList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_ArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &e_ArnList})
-var s_ArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_ArnList_member})
-var s_CapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &e_CapacityValue})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_ConnectionTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionTimeoutSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_ConnectionTimeoutSeconds})
-var sDefaultApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultApplication, Members: &mDefaultApplication, Type: smithy.ShapeTypeStructure, Ext: &eDefaultApplication})
-var sDefaultApplication_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDefaultApplication_Id})
-var sDefaultApplication_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDefaultApplication_Arn})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDisplayConfiguration})
-var sDisplayConfiguration_Resolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resolution", ID: &iResolution, Members: &mResolution, Type: smithy.ShapeTypeStructure, Ext: &eDisplayConfiguration_Resolution})
-var s_EnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &e_EnvironmentVariables})
-var s_EnvironmentVariables_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariables_key})
-var s_EnvironmentVariables_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariables_value})
-var s_ExecutablePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutablePath, Type: smithy.ShapeTypeString, Ext: &e_ExecutablePath})
-var sExportFilesMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportFilesMetadata, Members: &mExportFilesMetadata, Type: smithy.ShapeTypeStructure, Ext: &eExportFilesMetadata})
-var sExportFilesMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iExportFilesStatus, Members: &mExportFilesStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportFilesMetadata_Status})
-var sExportFilesMetadata_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_ExportFilesReason, Type: smithy.ShapeTypeString, Ext: &eExportFilesMetadata_StatusReason})
-var sExportFilesMetadata_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputUri", ID: &i_OutputUri, Type: smithy.ShapeTypeString, Ext: &eExportFilesMetadata_OutputUri})
-var s_ExportFilesReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportFilesReason, Type: smithy.ShapeTypeString, Ext: &e_ExportFilesReason})
-var sExportFilesStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportFilesStatus, Members: &mExportFilesStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportFilesStatus})
-var sExportFilesStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportFilesStatus_SUCCEEDED})
-var sExportFilesStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportFilesStatus_FAILED})
-var sExportFilesStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportFilesStatus_PENDING})
-var s_FileLocationUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileLocationUri, Type: smithy.ShapeTypeString, Ext: &e_FileLocationUri})
-var s_FilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilePath, Type: smithy.ShapeTypeString, Ext: &e_FilePath})
-var s_FilePaths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilePaths, Members: &m_FilePaths, Type: smithy.ShapeTypeList, Ext: &e_FilePaths})
-var s_FilePaths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilePath, Type: smithy.ShapeTypeString, Ext: &e_FilePaths_member})
-var s_GameLaunchArgList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &e_GameLaunchArgList})
-var s_GameLaunchArgList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_GameLaunchArgList_member})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_Id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_Id})
-var s_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_Identifier})
-var s_Identifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifiers, Members: &m_Identifiers, Type: smithy.ShapeTypeList, Ext: &e_Identifiers})
-var s_Identifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_Identifiers_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_Ipv4CidrBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4CidrBlock, Type: smithy.ShapeTypeString, Ext: &e_Ipv4CidrBlock})
-var s_Ipv4CidrBlockList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4CidrBlockList, Members: &m_Ipv4CidrBlockList, Type: smithy.ShapeTypeList, Ext: &e_Ipv4CidrBlockList})
-var s_Ipv4CidrBlockList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ipv4CidrBlock, Type: smithy.ShapeTypeString, Ext: &e_Ipv4CidrBlockList_member})
-var sLocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocationConfiguration, Members: &mLocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLocationConfiguration})
-var sLocationConfiguration_LocationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationName", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &eLocationConfiguration_LocationName})
-var sLocationConfiguration_AlwaysOnCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlwaysOnCapacity", ID: &i_AlwaysOnCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationConfiguration_AlwaysOnCapacity})
-var sLocationConfiguration_OnDemandCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnDemandCapacity", ID: &i_OnDemandCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationConfiguration_OnDemandCapacity})
-var sLocationConfiguration_TargetIdleCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetIdleCapacity", ID: &i_TargetIdleCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationConfiguration_TargetIdleCapacity})
-var sLocationConfiguration_MaximumCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumCapacity", ID: &i_MaximumCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationConfiguration_MaximumCapacity})
-var sLocationConfiguration_VpcTransitConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcTransitConfiguration", ID: &iVpcTransitConfiguration, Members: &mVpcTransitConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLocationConfiguration_VpcTransitConfiguration})
-var s_LocationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationConfigurations, Members: &m_LocationConfigurations, Type: smithy.ShapeTypeList, Ext: &e_LocationConfigurations})
-var s_LocationConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocationConfiguration, Members: &mLocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_LocationConfigurations_member})
-var s_LocationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &e_LocationList})
-var s_LocationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &e_LocationList_member})
-var s_LocationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &e_LocationName})
-var s_LocationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationsList, Members: &m_LocationsList, Type: smithy.ShapeTypeList, Ext: &e_LocationsList})
-var s_LocationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_LocationsList_member})
-var sLocationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocationState, Members: &mLocationState, Type: smithy.ShapeTypeStructure, Ext: &eLocationState})
-var sLocationState_LocationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationName", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &eLocationState_LocationName})
-var sLocationState_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamGroupLocationStatus, Members: &mStreamGroupLocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eLocationState_Status})
-var sLocationState_AlwaysOnCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlwaysOnCapacity", ID: &i_AlwaysOnCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_AlwaysOnCapacity})
-var sLocationState_OnDemandCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnDemandCapacity", ID: &i_OnDemandCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_OnDemandCapacity})
-var sLocationState_TargetIdleCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetIdleCapacity", ID: &i_TargetIdleCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_TargetIdleCapacity})
-var sLocationState_MaximumCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumCapacity", ID: &i_MaximumCapacity, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_MaximumCapacity})
-var sLocationState_RequestedCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedCapacity", ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_RequestedCapacity})
-var sLocationState_AllocatedCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocatedCapacity", ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_AllocatedCapacity})
-var sLocationState_IdleCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdleCapacity", ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eLocationState_IdleCapacity})
-var sLocationState_InternalVpcIpv4CidrBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalVpcIpv4CidrBlock", ID: &i_Ipv4CidrBlock, Type: smithy.ShapeTypeString, Ext: &eLocationState_InternalVpcIpv4CidrBlock})
-var sLocationState_VpcTransitConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcTransitConfiguration", ID: &iVpcTransitConfigurationResponse, Members: &mVpcTransitConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eLocationState_VpcTransitConfiguration})
-var s_LocationStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationStates, Members: &m_LocationStates, Type: smithy.ShapeTypeList, Ext: &e_LocationStates})
-var s_LocationStates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocationState, Members: &mLocationState, Type: smithy.ShapeTypeStructure, Ext: &e_LocationStates_member})
-var s_MaximumCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumCapacity, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumCapacity})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OnDemandCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OnDemandCapacity, Type: smithy.ShapeTypeInteger, Ext: &e_OnDemandCapacity})
-var s_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputUri, Type: smithy.ShapeTypeString, Ext: &e_OutputUri})
-var sPerformanceStatsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceStatsConfiguration, Members: &mPerformanceStatsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceStatsConfiguration})
-var sPerformanceStatsConfiguration_SharedWithClient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedWithClient", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePerformanceStatsConfiguration_SharedWithClient})
-var sProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eProtocol})
-var sProtocol_WEBRTC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBRTC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_WEBRTC})
-var s_RemainingUses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemainingUses, Type: smithy.ShapeTypeInteger, Ext: &e_RemainingUses})
-var sReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationStatus, Members: &mReplicationStatus, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatus})
-var sReplicationStatus_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &eReplicationStatus_Location})
-var sReplicationStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iReplicationStatusType, Members: &mReplicationStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReplicationStatus_Status})
-var s_ReplicationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationStatuses, Members: &m_ReplicationStatuses, Type: smithy.ShapeTypeList, Ext: &e_ReplicationStatuses})
-var s_ReplicationStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationStatus, Members: &mReplicationStatus, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationStatuses_member})
-var sReplicationStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationStatusType, Members: &mReplicationStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReplicationStatusType})
-var sReplicationStatusType_REPLICATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatusType_REPLICATING})
-var sReplicationStatusType_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatusType_COMPLETED})
-var sResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolution, Members: &mResolution, Type: smithy.ShapeTypeStructure, Ext: &eResolution})
-var sResolution_Width = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Width", ID: &i_ResolutionWidth, Type: smithy.ShapeTypeInteger, Ext: &eResolution_Width})
-var sResolution_Height = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Height", ID: &i_ResolutionHeight, Type: smithy.ShapeTypeInteger, Ext: &eResolution_Height})
-var s_ResolutionHeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResolutionHeight, Type: smithy.ShapeTypeInteger, Ext: &e_ResolutionHeight})
-var s_ResolutionWidth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResolutionWidth, Type: smithy.ShapeTypeInteger, Ext: &e_ResolutionWidth})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sRevocationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevocationMode, Members: &mRevocationMode, Type: smithy.ShapeTypeEnum, Ext: &eRevocationMode})
-var sRevocationMode_REVOKE_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKE_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationMode_REVOKE_URL})
-var sRevocationMode_REVOKE_AND_TERMINATE_SESSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKE_AND_TERMINATE_SESSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationMode_REVOKE_AND_TERMINATE_SESSIONS})
-var sRuntimeEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeEnvironment, Members: &mRuntimeEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeEnvironment})
-var sRuntimeEnvironment_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRuntimeEnvironmentType, Members: &mRuntimeEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeEnvironment_Type})
-var sRuntimeEnvironment_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_RuntimeEnvironmentVersion, Type: smithy.ShapeTypeString, Ext: &eRuntimeEnvironment_Version})
-var sRuntimeEnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeEnvironmentType, Members: &mRuntimeEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeEnvironmentType})
-var sRuntimeEnvironmentType_PROTON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROTON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeEnvironmentType_PROTON})
-var sRuntimeEnvironmentType_WINDOWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeEnvironmentType_WINDOWS})
-var sRuntimeEnvironmentType_UBUNTU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UBUNTU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeEnvironmentType_UBUNTU})
-var s_RuntimeEnvironmentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentVersion, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentVersion})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &e_SessionId})
-var s_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SessionLengthSeconds})
-var sShaderCacheStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShaderCacheStatus, Members: &mShaderCacheStatus, Type: smithy.ShapeTypeEnum, Ext: &eShaderCacheStatus})
-var sShaderCacheStatus_INITIALIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShaderCacheStatus_INITIALIZED})
-var sShaderCacheStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShaderCacheStatus_PROCESSING})
-var sShaderCacheStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShaderCacheStatus_READY})
-var sShaderCacheStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShaderCacheStatus_DELETING})
-var sShaderCacheStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShaderCacheStatus_ERROR})
-var sShaderCacheSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShaderCacheSummary, Members: &mShaderCacheSummary, Type: smithy.ShapeTypeStructure, Ext: &eShaderCacheSummary})
-var sShaderCacheSummary_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eShaderCacheSummary_Identifier})
-var sShaderCacheSummary_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eShaderCacheSummary_ApplicationArn})
-var sShaderCacheSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iShaderCacheStatus, Members: &mShaderCacheStatus, Type: smithy.ShapeTypeEnum, Ext: &eShaderCacheSummary_Status})
-var sShaderCacheSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eShaderCacheSummary_LastUpdatedAt})
-var sShaderCacheSummary_StorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eShaderCacheSummary_StorageBytes})
-var sShaderCacheSummary_AssociatedStreamGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedStreamGroups", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eShaderCacheSummary_AssociatedStreamGroups})
-var s_ShaderCacheSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShaderCacheSummaryList, Members: &m_ShaderCacheSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ShaderCacheSummaryList})
-var s_ShaderCacheSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iShaderCacheSummary, Members: &mShaderCacheSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ShaderCacheSummaryList_member})
-var s_SignalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignalRequest, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_SignalRequest})
-var s_SignalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignalResponse, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_SignalResponse})
-var sStreamClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamClass, Members: &mStreamClass, Type: smithy.ShapeTypeEnum, Ext: &eStreamClass})
-var sStreamClass_gen4n_high = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen4n_high", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen4n_high})
-var sStreamClass_gen4n_ultra = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen4n_ultra", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen4n_ultra})
-var sStreamClass_gen4n_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen4n_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen4n_win2022})
-var sStreamClass_gen5n_high = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen5n_high", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen5n_high})
-var sStreamClass_gen5n_ultra = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen5n_ultra", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen5n_ultra})
-var sStreamClass_gen5n_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen5n_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen5n_win2022})
-var sStreamClass_gen6n_small = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_small", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_small})
-var sStreamClass_gen6n_medium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_medium", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_medium})
-var sStreamClass_gen6n_high = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_high", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_high})
-var sStreamClass_gen6n_ultra = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_ultra", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_ultra})
-var sStreamClass_gen6n_ultra_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_ultra_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_ultra_win2022})
-var sStreamClass_gen6n_pro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_pro", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_pro})
-var sStreamClass_gen6n_pro_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_pro_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_pro_win2022})
-var sStreamClass_gen6n_small_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_small_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_small_win2022})
-var sStreamClass_gen6n_medium_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6n_medium_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6n_medium_win2022})
-var sStreamClass_gen6e_pro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6e_pro", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6e_pro})
-var sStreamClass_gen6e_pro_win2022 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen6e_pro_win2022", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamClass_gen6e_pro_win2022})
-var sStreamGroupLocationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamGroupLocationStatus, Members: &mStreamGroupLocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamGroupLocationStatus})
-var sStreamGroupLocationStatus_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupLocationStatus_ACTIVATING})
-var sStreamGroupLocationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupLocationStatus_ACTIVE})
-var sStreamGroupLocationStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupLocationStatus_ERROR})
-var sStreamGroupLocationStatus_REMOVING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupLocationStatus_REMOVING})
-var sStreamGroupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamGroupStatus, Members: &mStreamGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamGroupStatus})
-var sStreamGroupStatus_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_ACTIVATING})
-var sStreamGroupStatus_UPDATING_LOCATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING_LOCATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_UPDATING_LOCATIONS})
-var sStreamGroupStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_ACTIVE})
-var sStreamGroupStatus_ACTIVE_WITH_ERRORS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE_WITH_ERRORS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_ACTIVE_WITH_ERRORS})
-var sStreamGroupStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_ERROR})
-var sStreamGroupStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_DELETING})
-var sStreamGroupStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatus_EXPIRED})
-var sStreamGroupStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamGroupStatusReason, Members: &mStreamGroupStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStreamGroupStatusReason})
-var sStreamGroupStatusReason_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatusReason_INTERNAL_ERROR})
-var sStreamGroupStatusReason_NO_AVAILABLE_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_AVAILABLE_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupStatusReason_NO_AVAILABLE_INSTANCES})
-var sStreamGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamGroupSummary, Members: &mStreamGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupSummary})
-var sStreamGroupSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eStreamGroupSummary_Arn})
-var sStreamGroupSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eStreamGroupSummary_Id})
-var sStreamGroupSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStreamGroupSummary_Description})
-var sStreamGroupSummary_DefaultApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultApplication", ID: &iDefaultApplication, Members: &mDefaultApplication, Type: smithy.ShapeTypeStructure, Ext: &eStreamGroupSummary_DefaultApplication})
-var sStreamGroupSummary_StreamClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamClass", ID: &iStreamClass, Members: &mStreamClass, Type: smithy.ShapeTypeEnum, Ext: &eStreamGroupSummary_StreamClass})
-var sStreamGroupSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamGroupStatus, Members: &mStreamGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamGroupSummary_Status})
-var sStreamGroupSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamGroupSummary_CreatedAt})
-var sStreamGroupSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamGroupSummary_LastUpdatedAt})
-var sStreamGroupSummary_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamGroupSummary_ExpiresAt})
-var s_StreamGroupSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamGroupSummaryList, Members: &m_StreamGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &e_StreamGroupSummaryList})
-var s_StreamGroupSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamGroupSummary, Members: &mStreamGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_StreamGroupSummaryList_member})
-var sStreamSessionAccessNotReadyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSessionAccessNotReadyException, Members: &mStreamSessionAccessNotReadyException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionAccessNotReadyException})
-var sStreamSessionAccessNotReadyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStreamSessionAccessNotReadyException_Message})
-var sStreamSessionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSessionStatus, Members: &mStreamSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamSessionStatus})
-var sStreamSessionStatus_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_ACTIVATING})
-var sStreamSessionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_ACTIVE})
-var sStreamSessionStatus_CONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_CONNECTED})
-var sStreamSessionStatus_PENDING_CLIENT_RECONNECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CLIENT_RECONNECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_PENDING_CLIENT_RECONNECTION})
-var sStreamSessionStatus_RECONNECTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECONNECTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_RECONNECTING})
-var sStreamSessionStatus_TERMINATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_TERMINATING})
-var sStreamSessionStatus_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_TERMINATED})
-var sStreamSessionStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatus_ERROR})
-var sStreamSessionStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSessionStatusReason, Members: &mStreamSessionStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStreamSessionStatusReason})
-var sStreamSessionStatusReason_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_INTERNAL_ERROR})
-var sStreamSessionStatusReason_INVALID_SIGNAL_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SIGNAL_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_INVALID_SIGNAL_REQUEST})
-var sStreamSessionStatusReason_PLACEMENT_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLACEMENT_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_PLACEMENT_TIMEOUT})
-var sStreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APP_LOG_S3_DESTINATION_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR})
-var sStreamSessionStatusReason_ASSUME_ROLE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSUME_ROLE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_ASSUME_ROLE_FAILED})
-var sStreamSessionStatusReason_APPLICATION_EXIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION_EXIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_APPLICATION_EXIT})
-var sStreamSessionStatusReason_CONNECTION_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTION_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_CONNECTION_TIMEOUT})
-var sStreamSessionStatusReason_RECONNECTION_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECONNECTION_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_RECONNECTION_TIMEOUT})
-var sStreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_SESSION_LENGTH_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT})
-var sStreamSessionStatusReason_IDLE_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDLE_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_IDLE_TIMEOUT})
-var sStreamSessionStatusReason_API_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionStatusReason_API_TERMINATED})
-var s_StreamSessionStreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamSessionStreamUrl, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_StreamSessionStreamUrl})
-var sStreamSessionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSessionSummary, Members: &mStreamSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionSummary})
-var sStreamSessionSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStreamSessionSummary_Arn})
-var sStreamSessionSummary_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eStreamSessionSummary_UserId})
-var sStreamSessionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamSessionStatus, Members: &mStreamSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamSessionSummary_Status})
-var sStreamSessionSummary_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamSessionStatusReason, Members: &mStreamSessionStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStreamSessionSummary_StatusReason})
-var sStreamSessionSummary_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eStreamSessionSummary_Protocol})
-var sStreamSessionSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSessionSummary_LastUpdatedAt})
-var sStreamSessionSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSessionSummary_CreatedAt})
-var sStreamSessionSummary_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStreamSessionSummary_ApplicationArn})
-var sStreamSessionSummary_ExportFilesMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportFilesMetadata", ID: &iExportFilesMetadata, Members: &mExportFilesMetadata, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionSummary_ExportFilesMetadata})
-var sStreamSessionSummary_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &eStreamSessionSummary_Location})
-var sStreamSessionSummary_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStreamSessionSummary_RoleArn})
-var s_StreamSessionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamSessionSummaryList, Members: &m_StreamSessionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_StreamSessionSummaryList})
-var s_StreamSessionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamSessionSummary, Members: &mStreamSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_StreamSessionSummaryList_member})
-var s_StreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamUrl, Type: smithy.ShapeTypeString, Ext: &e_StreamUrl})
-var sStreamUrlStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamUrlStatus, Members: &mStreamUrlStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamUrlStatus})
-var sStreamUrlStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatus_ACTIVE})
-var sStreamUrlStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatus_EXPIRED})
-var sStreamUrlStatus_REVOKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatus_REVOKED})
-var sStreamUrlStatus_LIMIT_REACHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIMIT_REACHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatus_LIMIT_REACHED})
-var sStreamUrlStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamUrlStatusReason, Members: &mStreamUrlStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStreamUrlStatusReason})
-var sStreamUrlStatusReason_USER_REVOKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_REVOKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatusReason_USER_REVOKED})
-var sStreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED_AND_TERMINATING_SESSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS})
-var sStreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED_AND_SESSIONS_TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED})
-var sStreamUrlStatusReason_STREAM_GROUP_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREAM_GROUP_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatusReason_STREAM_GROUP_DELETED})
-var sStreamUrlStatusReason_APPLICATION_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlStatusReason_APPLICATION_DELETED})
-var sStreamUrlSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamUrlSummary, Members: &mStreamUrlSummary, Type: smithy.ShapeTypeStructure, Ext: &eStreamUrlSummary})
-var sStreamUrlSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStreamUrlSummary_Arn})
-var sStreamUrlSummary_StreamUrlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrlId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eStreamUrlSummary_StreamUrlId})
-var sStreamUrlSummary_StreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrl", ID: &i_StreamSessionStreamUrl, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStreamUrlSummary_StreamUrl})
-var sStreamUrlSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamUrlStatus, Members: &mStreamUrlStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamUrlSummary_Status})
-var sStreamUrlSummary_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamUrlStatusReason, Members: &mStreamUrlStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStreamUrlSummary_StatusReason})
-var sStreamUrlSummary_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamUrlSummary_ExpiresAt})
-var sStreamUrlSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamUrlSummary_CreatedAt})
-var sStreamUrlSummary_UsageLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageLimit", ID: &i_UsageLimit, Type: smithy.ShapeTypeInteger, Ext: &eStreamUrlSummary_UsageLimit})
-var sStreamUrlSummary_RemainingUses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemainingUses", ID: &i_RemainingUses, Type: smithy.ShapeTypeInteger, Ext: &eStreamUrlSummary_RemainingUses})
-var sStreamUrlSummary_StreamGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStreamUrlSummary_StreamGroupArn})
-var sStreamUrlSummary_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStreamUrlSummary_ApplicationArn})
-var sStreamUrlSummary_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eStreamUrlSummary_SessionLengthSeconds})
-var sStreamUrlSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStreamUrlSummary_Description})
-var s_StreamUrlSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamUrlSummaryList, Members: &m_StreamUrlSummaryList, Type: smithy.ShapeTypeList, Ext: &e_StreamUrlSummaryList})
-var s_StreamUrlSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamUrlSummary, Members: &mStreamUrlSummary, Type: smithy.ShapeTypeStructure, Ext: &e_StreamUrlSummaryList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetIdleCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetIdleCapacity, Type: smithy.ShapeTypeInteger, Ext: &e_TargetIdleCapacity})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_TokenValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenValue, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &e_TokenValue})
-var s_UrlExpiresAfterMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UrlExpiresAfterMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_UrlExpiresAfterMinutes})
-var s_UsageLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageLimit, Type: smithy.ShapeTypeInteger, Ext: &e_UsageLimit})
-var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sVpcTransitConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcTransitConfiguration, Members: &mVpcTransitConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVpcTransitConfiguration})
-var sVpcTransitConfiguration_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eVpcTransitConfiguration_VpcId})
-var sVpcTransitConfiguration_Ipv4CidrBlocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4CidrBlocks", ID: &i_Ipv4CidrBlockList, Members: &m_Ipv4CidrBlockList, Type: smithy.ShapeTypeList, Ext: &eVpcTransitConfiguration_Ipv4CidrBlocks})
-var sVpcTransitConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcTransitConfigurationResponse, Members: &mVpcTransitConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eVpcTransitConfigurationResponse})
-var sVpcTransitConfigurationResponse_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eVpcTransitConfigurationResponse_VpcId})
-var sVpcTransitConfigurationResponse_Ipv4CidrBlocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4CidrBlocks", ID: &i_Ipv4CidrBlockList, Members: &m_Ipv4CidrBlockList, Type: smithy.ShapeTypeList, Ext: &eVpcTransitConfigurationResponse_Ipv4CidrBlocks})
-var sVpcTransitConfigurationResponse_TransitGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransitGatewayId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVpcTransitConfigurationResponse_TransitGatewayId})
-var sVpcTransitConfigurationResponse_TransitGatewayResourceShareArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransitGatewayResourceShareArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVpcTransitConfigurationResponse_TransitGatewayResourceShareArn})
-var s_WebSdkProtocolUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebSdkProtocolUrl, Type: smithy.ShapeTypeString, Ext: &e_WebSdkProtocolUrl})
-var sAddStreamGroupLocationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddStreamGroupLocationsInput, Members: &mAddStreamGroupLocationsInput, Type: smithy.ShapeTypeStructure, Ext: &eAddStreamGroupLocationsInput})
-var sAddStreamGroupLocationsInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAddStreamGroupLocationsInput_Identifier})
-var sAddStreamGroupLocationsInput_LocationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationConfigurations", ID: &i_LocationConfigurations, Members: &m_LocationConfigurations, Type: smithy.ShapeTypeList, Ext: &eAddStreamGroupLocationsInput_LocationConfigurations})
-var sAddStreamGroupLocationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddStreamGroupLocationsOutput, Members: &mAddStreamGroupLocationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddStreamGroupLocationsOutput})
-var sAddStreamGroupLocationsOutput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eAddStreamGroupLocationsOutput_Identifier})
-var sAddStreamGroupLocationsOutput_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationStates, Members: &m_LocationStates, Type: smithy.ShapeTypeList, Ext: &eAddStreamGroupLocationsOutput_Locations})
-var sAssociateApplicationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateApplicationsInput, Members: &mAssociateApplicationsInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateApplicationsInput})
-var sAssociateApplicationsInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAssociateApplicationsInput_Identifier})
-var sAssociateApplicationsInput_ApplicationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifiers", ID: &i_Identifiers, Members: &m_Identifiers, Type: smithy.ShapeTypeList, Ext: &eAssociateApplicationsInput_ApplicationIdentifiers})
-var sAssociateApplicationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateApplicationsOutput, Members: &mAssociateApplicationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateApplicationsOutput})
-var sAssociateApplicationsOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssociateApplicationsOutput_Arn})
-var sAssociateApplicationsOutput_ApplicationArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArns", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eAssociateApplicationsOutput_ApplicationArns})
-var sCreateApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationInput, Members: &mCreateApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationInput})
-var sCreateApplicationInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationInput_Description})
-var sCreateApplicationInput_RuntimeEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironment", ID: &iRuntimeEnvironment, Members: &mRuntimeEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationInput_RuntimeEnvironment})
-var sCreateApplicationInput_ExecutablePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutablePath", ID: &i_ExecutablePath, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationInput_ExecutablePath})
-var sCreateApplicationInput_ApplicationSourceUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSourceUri", ID: &i_ApplicationSourceUri, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationInput_ApplicationSourceUri})
-var sCreateApplicationInput_ApplicationLogPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogPaths", ID: &i_FilePaths, Members: &m_FilePaths, Type: smithy.ShapeTypeList, Ext: &eCreateApplicationInput_ApplicationLogPaths})
-var sCreateApplicationInput_ApplicationLogOutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogOutputUri", ID: &i_ApplicationLogOutputUri, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationInput_ApplicationLogOutputUri})
-var sCreateApplicationInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationInput_Tags})
-var sCreateApplicationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationInput_ClientToken})
-var sCreateApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationOutput, Members: &mCreateApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationOutput})
-var sCreateApplicationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationOutput_Arn})
-var sCreateApplicationOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationOutput_Description})
-var sCreateApplicationOutput_RuntimeEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironment", ID: &iRuntimeEnvironment, Members: &mRuntimeEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationOutput_RuntimeEnvironment})
-var sCreateApplicationOutput_ExecutablePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutablePath", ID: &i_ExecutablePath, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationOutput_ExecutablePath})
-var sCreateApplicationOutput_ApplicationLogPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogPaths", ID: &i_FilePaths, Members: &m_FilePaths, Type: smithy.ShapeTypeList, Ext: &eCreateApplicationOutput_ApplicationLogPaths})
-var sCreateApplicationOutput_ApplicationLogOutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogOutputUri", ID: &i_ApplicationLogOutputUri, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationOutput_ApplicationLogOutputUri})
-var sCreateApplicationOutput_ApplicationSourceUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSourceUri", ID: &i_ApplicationSourceUri, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationOutput_ApplicationSourceUri})
-var sCreateApplicationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationOutput_Id})
-var sCreateApplicationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateApplicationOutput_Status})
-var sCreateApplicationOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iApplicationStatusReason, Members: &mApplicationStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eCreateApplicationOutput_StatusReason})
-var sCreateApplicationOutput_ReplicationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationStatuses", ID: &i_ReplicationStatuses, Members: &m_ReplicationStatuses, Type: smithy.ShapeTypeList, Ext: &eCreateApplicationOutput_ReplicationStatuses})
-var sCreateApplicationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApplicationOutput_CreatedAt})
-var sCreateApplicationOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApplicationOutput_LastUpdatedAt})
-var sCreateApplicationOutput_AssociatedStreamGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedStreamGroups", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eCreateApplicationOutput_AssociatedStreamGroups})
-var sCreateStreamGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamGroupInput, Members: &mCreateStreamGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamGroupInput})
-var sCreateStreamGroupInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateStreamGroupInput_Description})
-var sCreateStreamGroupInput_StreamClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamClass", ID: &iStreamClass, Members: &mStreamClass, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamGroupInput_StreamClass})
-var sCreateStreamGroupInput_DefaultApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultApplicationIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateStreamGroupInput_DefaultApplicationIdentifier})
-var sCreateStreamGroupInput_LocationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationConfigurations", ID: &i_LocationConfigurations, Members: &m_LocationConfigurations, Type: smithy.ShapeTypeList, Ext: &eCreateStreamGroupInput_LocationConfigurations})
-var sCreateStreamGroupInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateStreamGroupInput_Tags})
-var sCreateStreamGroupInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateStreamGroupInput_ClientToken})
-var sCreateStreamGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamGroupOutput, Members: &mCreateStreamGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamGroupOutput})
-var sCreateStreamGroupOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateStreamGroupOutput_Arn})
-var sCreateStreamGroupOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateStreamGroupOutput_Description})
-var sCreateStreamGroupOutput_DefaultApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultApplication", ID: &iDefaultApplication, Members: &mDefaultApplication, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamGroupOutput_DefaultApplication})
-var sCreateStreamGroupOutput_LocationStates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationStates", ID: &i_LocationStates, Members: &m_LocationStates, Type: smithy.ShapeTypeList, Ext: &eCreateStreamGroupOutput_LocationStates})
-var sCreateStreamGroupOutput_StreamClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamClass", ID: &iStreamClass, Members: &mStreamClass, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamGroupOutput_StreamClass})
-var sCreateStreamGroupOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateStreamGroupOutput_Id})
-var sCreateStreamGroupOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamGroupStatus, Members: &mStreamGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamGroupOutput_Status})
-var sCreateStreamGroupOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamGroupStatusReason, Members: &mStreamGroupStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamGroupOutput_StatusReason})
-var sCreateStreamGroupOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateStreamGroupOutput_LastUpdatedAt})
-var sCreateStreamGroupOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateStreamGroupOutput_CreatedAt})
-var sCreateStreamGroupOutput_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateStreamGroupOutput_ExpiresAt})
-var sCreateStreamGroupOutput_AssociatedApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedApplications", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eCreateStreamGroupOutput_AssociatedApplications})
-var sCreateStreamSessionAdminShellInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamSessionAdminShellInput, Members: &mCreateStreamSessionAdminShellInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamSessionAdminShellInput})
-var sCreateStreamSessionAdminShellInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionAdminShellInput_Identifier})
-var sCreateStreamSessionAdminShellInput_StreamSessionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamSessionIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionAdminShellInput_StreamSessionIdentifier})
-var sCreateStreamSessionAdminShellOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamSessionAdminShellOutput, Members: &mCreateStreamSessionAdminShellOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamSessionAdminShellOutput})
-var sCreateStreamSessionAdminShellOutput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionAdminShellOutput_SessionId})
-var sCreateStreamSessionAdminShellOutput_StreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrl", ID: &i_StreamUrl, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionAdminShellOutput_StreamUrl})
-var sCreateStreamSessionAdminShellOutput_TokenValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TokenValue", ID: &i_TokenValue, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionAdminShellOutput_TokenValue})
-var sCreateStreamSessionConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamSessionConnectionInput, Members: &mCreateStreamSessionConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamSessionConnectionInput})
-var sCreateStreamSessionConnectionInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionConnectionInput_ClientToken})
-var sCreateStreamSessionConnectionInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionConnectionInput_Identifier})
-var sCreateStreamSessionConnectionInput_StreamSessionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamSessionIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionConnectionInput_StreamSessionIdentifier})
-var sCreateStreamSessionConnectionInput_SignalRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalRequest", ID: &i_SignalRequest, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionConnectionInput_SignalRequest})
-var sCreateStreamSessionConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamSessionConnectionOutput, Members: &mCreateStreamSessionConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamSessionConnectionOutput})
-var sCreateStreamSessionConnectionOutput_SignalResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalResponse", ID: &i_SignalResponse, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateStreamSessionConnectionOutput_SignalResponse})
-var sCreateStreamUrlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamUrlInput, Members: &mCreateStreamUrlInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamUrlInput})
-var sCreateStreamUrlInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlInput_Identifier})
-var sCreateStreamUrlInput_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlInput_ApplicationIdentifier})
-var sCreateStreamUrlInput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamUrlInput_Protocol})
-var sCreateStreamUrlInput_UrlExpiresAfterMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlExpiresAfterMinutes", ID: &i_UrlExpiresAfterMinutes, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamUrlInput_UrlExpiresAfterMinutes})
-var sCreateStreamUrlInput_UsageLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageLimit", ID: &i_UsageLimit, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamUrlInput_UsageLimit})
-var sCreateStreamUrlInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlInput_Description})
-var sCreateStreamUrlInput_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &eCreateStreamUrlInput_Locations})
-var sCreateStreamUrlInput_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamUrlInput_SessionLengthSeconds})
-var sCreateStreamUrlInput_AdditionalLaunchArgs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLaunchArgs", ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &eCreateStreamUrlInput_AdditionalLaunchArgs})
-var sCreateStreamUrlInput_AdditionalEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalEnvironmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eCreateStreamUrlInput_AdditionalEnvironmentVariables})
-var sCreateStreamUrlInput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlInput_RoleArn})
-var sCreateStreamUrlInput_DisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayConfiguration", ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamUrlInput_DisplayConfiguration})
-var sCreateStreamUrlInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlInput_ClientToken})
-var sCreateStreamUrlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamUrlOutput, Members: &mCreateStreamUrlOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamUrlOutput})
-var sCreateStreamUrlOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_Arn})
-var sCreateStreamUrlOutput_StreamUrlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrlId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_StreamUrlId})
-var sCreateStreamUrlOutput_StreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrl", ID: &i_StreamSessionStreamUrl, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_StreamUrl})
-var sCreateStreamUrlOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamUrlStatus, Members: &mStreamUrlStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamUrlOutput_Status})
-var sCreateStreamUrlOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamUrlStatusReason, Members: &mStreamUrlStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamUrlOutput_StatusReason})
-var sCreateStreamUrlOutput_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateStreamUrlOutput_ExpiresAt})
-var sCreateStreamUrlOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateStreamUrlOutput_CreatedAt})
-var sCreateStreamUrlOutput_UsageLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageLimit", ID: &i_UsageLimit, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamUrlOutput_UsageLimit})
-var sCreateStreamUrlOutput_RemainingUses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemainingUses", ID: &i_RemainingUses, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamUrlOutput_RemainingUses})
-var sCreateStreamUrlOutput_StreamGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_StreamGroupArn})
-var sCreateStreamUrlOutput_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_ApplicationArn})
-var sCreateStreamUrlOutput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateStreamUrlOutput_Protocol})
-var sCreateStreamUrlOutput_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &eCreateStreamUrlOutput_Locations})
-var sCreateStreamUrlOutput_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamUrlOutput_SessionLengthSeconds})
-var sCreateStreamUrlOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_Description})
-var sCreateStreamUrlOutput_AdditionalLaunchArgs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLaunchArgs", ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &eCreateStreamUrlOutput_AdditionalLaunchArgs})
-var sCreateStreamUrlOutput_AdditionalEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalEnvironmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eCreateStreamUrlOutput_AdditionalEnvironmentVariables})
-var sCreateStreamUrlOutput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCreateStreamUrlOutput_RoleArn})
-var sCreateStreamUrlOutput_DisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayConfiguration", ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamUrlOutput_DisplayConfiguration})
-var sDeleteApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationInput, Members: &mDeleteApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationInput})
-var sDeleteApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationInput_Identifier})
-var sDeleteStreamGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStreamGroupInput, Members: &mDeleteStreamGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteStreamGroupInput})
-var sDeleteStreamGroupInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteStreamGroupInput_Identifier})
-var sDisassociateApplicationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateApplicationsInput, Members: &mDisassociateApplicationsInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateApplicationsInput})
-var sDisassociateApplicationsInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDisassociateApplicationsInput_Identifier})
-var sDisassociateApplicationsInput_ApplicationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifiers", ID: &i_Identifiers, Members: &m_Identifiers, Type: smithy.ShapeTypeList, Ext: &eDisassociateApplicationsInput_ApplicationIdentifiers})
-var sDisassociateApplicationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateApplicationsOutput, Members: &mDisassociateApplicationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateApplicationsOutput})
-var sDisassociateApplicationsOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDisassociateApplicationsOutput_Arn})
-var sDisassociateApplicationsOutput_ApplicationArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArns", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eDisassociateApplicationsOutput_ApplicationArns})
-var sExportStreamSessionFilesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportStreamSessionFilesInput, Members: &mExportStreamSessionFilesInput, Type: smithy.ShapeTypeStructure, Ext: &eExportStreamSessionFilesInput})
-var sExportStreamSessionFilesInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eExportStreamSessionFilesInput_Identifier})
-var sExportStreamSessionFilesInput_StreamSessionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamSessionIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eExportStreamSessionFilesInput_StreamSessionIdentifier})
-var sExportStreamSessionFilesInput_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputUri", ID: &i_OutputUri, Type: smithy.ShapeTypeString, Ext: &eExportStreamSessionFilesInput_OutputUri})
-var sExportStreamSessionFilesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportStreamSessionFilesOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportStreamSessionFilesOutput})
-var sGetApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationInput, Members: &mGetApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationInput})
-var sGetApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetApplicationInput_Identifier})
-var sGetApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationOutput, Members: &mGetApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationOutput})
-var sGetApplicationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetApplicationOutput_Arn})
-var sGetApplicationOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetApplicationOutput_Description})
-var sGetApplicationOutput_RuntimeEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironment", ID: &iRuntimeEnvironment, Members: &mRuntimeEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationOutput_RuntimeEnvironment})
-var sGetApplicationOutput_ExecutablePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutablePath", ID: &i_ExecutablePath, Type: smithy.ShapeTypeString, Ext: &eGetApplicationOutput_ExecutablePath})
-var sGetApplicationOutput_ApplicationLogPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogPaths", ID: &i_FilePaths, Members: &m_FilePaths, Type: smithy.ShapeTypeList, Ext: &eGetApplicationOutput_ApplicationLogPaths})
-var sGetApplicationOutput_ApplicationLogOutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogOutputUri", ID: &i_ApplicationLogOutputUri, Type: smithy.ShapeTypeString, Ext: &eGetApplicationOutput_ApplicationLogOutputUri})
-var sGetApplicationOutput_ApplicationSourceUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSourceUri", ID: &i_ApplicationSourceUri, Type: smithy.ShapeTypeString, Ext: &eGetApplicationOutput_ApplicationSourceUri})
-var sGetApplicationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetApplicationOutput_Id})
-var sGetApplicationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApplicationOutput_Status})
-var sGetApplicationOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iApplicationStatusReason, Members: &mApplicationStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eGetApplicationOutput_StatusReason})
-var sGetApplicationOutput_ReplicationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationStatuses", ID: &i_ReplicationStatuses, Members: &m_ReplicationStatuses, Type: smithy.ShapeTypeList, Ext: &eGetApplicationOutput_ReplicationStatuses})
-var sGetApplicationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationOutput_CreatedAt})
-var sGetApplicationOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationOutput_LastUpdatedAt})
-var sGetApplicationOutput_AssociatedStreamGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedStreamGroups", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eGetApplicationOutput_AssociatedStreamGroups})
-var sGetStreamGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamGroupInput, Members: &mGetStreamGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamGroupInput})
-var sGetStreamGroupInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetStreamGroupInput_Identifier})
-var sGetStreamGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamGroupOutput, Members: &mGetStreamGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamGroupOutput})
-var sGetStreamGroupOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetStreamGroupOutput_Arn})
-var sGetStreamGroupOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetStreamGroupOutput_Description})
-var sGetStreamGroupOutput_DefaultApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultApplication", ID: &iDefaultApplication, Members: &mDefaultApplication, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamGroupOutput_DefaultApplication})
-var sGetStreamGroupOutput_LocationStates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationStates", ID: &i_LocationStates, Members: &m_LocationStates, Type: smithy.ShapeTypeList, Ext: &eGetStreamGroupOutput_LocationStates})
-var sGetStreamGroupOutput_StreamClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamClass", ID: &iStreamClass, Members: &mStreamClass, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamGroupOutput_StreamClass})
-var sGetStreamGroupOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetStreamGroupOutput_Id})
-var sGetStreamGroupOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamGroupStatus, Members: &mStreamGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamGroupOutput_Status})
-var sGetStreamGroupOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamGroupStatusReason, Members: &mStreamGroupStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamGroupOutput_StatusReason})
-var sGetStreamGroupOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamGroupOutput_LastUpdatedAt})
-var sGetStreamGroupOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamGroupOutput_CreatedAt})
-var sGetStreamGroupOutput_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamGroupOutput_ExpiresAt})
-var sGetStreamGroupOutput_AssociatedApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedApplications", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eGetStreamGroupOutput_AssociatedApplications})
-var sGetStreamSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamSessionInput, Members: &mGetStreamSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionInput})
-var sGetStreamSessionInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionInput_Identifier})
-var sGetStreamSessionInput_StreamSessionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamSessionIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionInput_StreamSessionIdentifier})
-var sGetStreamSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamSessionOutput, Members: &mGetStreamSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionOutput})
-var sGetStreamSessionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_Arn})
-var sGetStreamSessionOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_Description})
-var sGetStreamSessionOutput_StreamGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamGroupId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_StreamGroupId})
-var sGetStreamSessionOutput_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_UserId})
-var sGetStreamSessionOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamSessionStatus, Members: &mStreamSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamSessionOutput_Status})
-var sGetStreamSessionOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamSessionStatusReason, Members: &mStreamSessionStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamSessionOutput_StatusReason})
-var sGetStreamSessionOutput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamSessionOutput_Protocol})
-var sGetStreamSessionOutput_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_Location})
-var sGetStreamSessionOutput_SignalRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalRequest", ID: &i_SignalRequest, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_SignalRequest})
-var sGetStreamSessionOutput_SignalResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalResponse", ID: &i_SignalResponse, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_SignalResponse})
-var sGetStreamSessionOutput_ConnectionTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionTimeoutSeconds", ID: &i_ConnectionTimeoutSeconds, Type: smithy.ShapeTypeInteger, Ext: &eGetStreamSessionOutput_ConnectionTimeoutSeconds})
-var sGetStreamSessionOutput_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eGetStreamSessionOutput_SessionLengthSeconds})
-var sGetStreamSessionOutput_AdditionalLaunchArgs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLaunchArgs", ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &eGetStreamSessionOutput_AdditionalLaunchArgs})
-var sGetStreamSessionOutput_AdditionalEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalEnvironmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eGetStreamSessionOutput_AdditionalEnvironmentVariables})
-var sGetStreamSessionOutput_PerformanceStatsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceStatsConfiguration", ID: &iPerformanceStatsConfiguration, Members: &mPerformanceStatsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionOutput_PerformanceStatsConfiguration})
-var sGetStreamSessionOutput_LogFileLocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogFileLocationUri", ID: &i_FileLocationUri, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_LogFileLocationUri})
-var sGetStreamSessionOutput_WebSdkProtocolUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebSdkProtocolUrl", ID: &i_WebSdkProtocolUrl, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_WebSdkProtocolUrl})
-var sGetStreamSessionOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamSessionOutput_LastUpdatedAt})
-var sGetStreamSessionOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamSessionOutput_CreatedAt})
-var sGetStreamSessionOutput_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_ApplicationArn})
-var sGetStreamSessionOutput_ExportFilesMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportFilesMetadata", ID: &iExportFilesMetadata, Members: &mExportFilesMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionOutput_ExportFilesMetadata})
-var sGetStreamSessionOutput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionOutput_RoleArn})
-var sGetStreamSessionOutput_DisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayConfiguration", ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionOutput_DisplayConfiguration})
-var sGetStreamSessionOutput_ApplicationStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamSessionOutput_ApplicationStartedAt})
-var sGetStreamSessionOutput_StreamingStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamSessionOutput_StreamingStartedAt})
-var sGetStreamSessionOutput_StreamingEndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingEndedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamSessionOutput_StreamingEndedAt})
-var sGetStreamUrlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamUrlInput, Members: &mGetStreamUrlInput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamUrlInput})
-var sGetStreamUrlInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlInput_Identifier})
-var sGetStreamUrlInput_StreamUrlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrlIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlInput_StreamUrlIdentifier})
-var sGetStreamUrlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamUrlOutput, Members: &mGetStreamUrlOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamUrlOutput})
-var sGetStreamUrlOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_Arn})
-var sGetStreamUrlOutput_StreamUrlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrlId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_StreamUrlId})
-var sGetStreamUrlOutput_StreamUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrl", ID: &i_StreamSessionStreamUrl, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_StreamUrl})
-var sGetStreamUrlOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamUrlStatus, Members: &mStreamUrlStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamUrlOutput_Status})
-var sGetStreamUrlOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamUrlStatusReason, Members: &mStreamUrlStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamUrlOutput_StatusReason})
-var sGetStreamUrlOutput_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamUrlOutput_ExpiresAt})
-var sGetStreamUrlOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetStreamUrlOutput_CreatedAt})
-var sGetStreamUrlOutput_UsageLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageLimit", ID: &i_UsageLimit, Type: smithy.ShapeTypeInteger, Ext: &eGetStreamUrlOutput_UsageLimit})
-var sGetStreamUrlOutput_RemainingUses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemainingUses", ID: &i_RemainingUses, Type: smithy.ShapeTypeInteger, Ext: &eGetStreamUrlOutput_RemainingUses})
-var sGetStreamUrlOutput_StreamGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_StreamGroupArn})
-var sGetStreamUrlOutput_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_ApplicationArn})
-var sGetStreamUrlOutput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eGetStreamUrlOutput_Protocol})
-var sGetStreamUrlOutput_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &eGetStreamUrlOutput_Locations})
-var sGetStreamUrlOutput_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eGetStreamUrlOutput_SessionLengthSeconds})
-var sGetStreamUrlOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_Description})
-var sGetStreamUrlOutput_AdditionalLaunchArgs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLaunchArgs", ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &eGetStreamUrlOutput_AdditionalLaunchArgs})
-var sGetStreamUrlOutput_AdditionalEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalEnvironmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eGetStreamUrlOutput_AdditionalEnvironmentVariables})
-var sGetStreamUrlOutput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetStreamUrlOutput_RoleArn})
-var sGetStreamUrlOutput_DisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayConfiguration", ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamUrlOutput_DisplayConfiguration})
-var sGetStreamUrlOutput_StreamSessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamSessions", ID: &i_StreamSessionSummaryList, Members: &m_StreamSessionSummaryList, Type: smithy.ShapeTypeList, Ext: &eGetStreamUrlOutput_StreamSessions})
-var sListApplicationShaderCachesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationShaderCachesInput, Members: &mListApplicationShaderCachesInput, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationShaderCachesInput})
-var sListApplicationShaderCachesInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListApplicationShaderCachesInput_Identifier})
-var sListApplicationShaderCachesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationShaderCachesOutput, Members: &mListApplicationShaderCachesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationShaderCachesOutput})
-var sListApplicationShaderCachesOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ShaderCacheSummaryList, Members: &m_ShaderCacheSummaryList, Type: smithy.ShapeTypeList, Ext: &eListApplicationShaderCachesOutput_Items})
-var sListApplicationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsInput, Members: &mListApplicationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsInput})
-var sListApplicationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListApplicationsInput_NextToken})
-var sListApplicationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t41, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationsInput_MaxResults})
-var sListApplicationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsOutput, Members: &mListApplicationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsOutput})
-var sListApplicationsOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ApplicationSummaryList, Members: &m_ApplicationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListApplicationsOutput_Items})
-var sListApplicationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApplicationsOutput_NextToken})
-var sListStreamGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamGroupsInput, Members: &mListStreamGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamGroupsInput})
-var sListStreamGroupsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListStreamGroupsInput_NextToken})
-var sListStreamGroupsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t41, Type: smithy.ShapeTypeInteger, Ext: &eListStreamGroupsInput_MaxResults})
-var sListStreamGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamGroupsOutput, Members: &mListStreamGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamGroupsOutput})
-var sListStreamGroupsOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_StreamGroupSummaryList, Members: &m_StreamGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListStreamGroupsOutput_Items})
-var sListStreamGroupsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListStreamGroupsOutput_NextToken})
-var sListStreamSessionsByAccountInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsByAccountInput, Members: &mListStreamSessionsByAccountInput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamSessionsByAccountInput})
-var sListStreamSessionsByAccountInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamSessionStatus, Members: &mStreamSessionStatus, Traits: &t42, Type: smithy.ShapeTypeEnum, Ext: &eListStreamSessionsByAccountInput_Status})
-var sListStreamSessionsByAccountInput_ExportFilesStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportFilesStatus", ID: &iExportFilesStatus, Members: &mExportFilesStatus, Traits: &t43, Type: smithy.ShapeTypeEnum, Ext: &eListStreamSessionsByAccountInput_ExportFilesStatus})
-var sListStreamSessionsByAccountInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsByAccountInput_NextToken})
-var sListStreamSessionsByAccountInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t41, Type: smithy.ShapeTypeInteger, Ext: &eListStreamSessionsByAccountInput_MaxResults})
-var sListStreamSessionsByAccountOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsByAccountOutput, Members: &mListStreamSessionsByAccountOutput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamSessionsByAccountOutput})
-var sListStreamSessionsByAccountOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_StreamSessionSummaryList, Members: &m_StreamSessionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListStreamSessionsByAccountOutput_Items})
-var sListStreamSessionsByAccountOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsByAccountOutput_NextToken})
-var sListStreamSessionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsInput, Members: &mListStreamSessionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamSessionsInput})
-var sListStreamSessionsInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamSessionStatus, Members: &mStreamSessionStatus, Traits: &t42, Type: smithy.ShapeTypeEnum, Ext: &eListStreamSessionsInput_Status})
-var sListStreamSessionsInput_ExportFilesStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportFilesStatus", ID: &iExportFilesStatus, Members: &mExportFilesStatus, Traits: &t43, Type: smithy.ShapeTypeEnum, Ext: &eListStreamSessionsInput_ExportFilesStatus})
-var sListStreamSessionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsInput_NextToken})
-var sListStreamSessionsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t41, Type: smithy.ShapeTypeInteger, Ext: &eListStreamSessionsInput_MaxResults})
-var sListStreamSessionsInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsInput_Identifier})
-var sListStreamSessionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsOutput, Members: &mListStreamSessionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamSessionsOutput})
-var sListStreamSessionsOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_StreamSessionSummaryList, Members: &m_StreamSessionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListStreamSessionsOutput_Items})
-var sListStreamSessionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsOutput_NextToken})
-var sListStreamUrlsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamUrlsInput, Members: &mListStreamUrlsInput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamUrlsInput})
-var sListStreamUrlsInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamUrlStatus, Members: &mStreamUrlStatus, Traits: &t42, Type: smithy.ShapeTypeEnum, Ext: &eListStreamUrlsInput_Status})
-var sListStreamUrlsInput_StreamGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamGroupIdentifier", ID: &i_Identifier, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListStreamUrlsInput_StreamGroupIdentifier})
-var sListStreamUrlsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListStreamUrlsInput_NextToken})
-var sListStreamUrlsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t41, Type: smithy.ShapeTypeInteger, Ext: &eListStreamUrlsInput_MaxResults})
-var sListStreamUrlsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamUrlsOutput, Members: &mListStreamUrlsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamUrlsOutput})
-var sListStreamUrlsOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_StreamUrlSummaryList, Members: &m_StreamUrlSummaryList, Type: smithy.ShapeTypeList, Ext: &eListStreamUrlsOutput_Items})
-var sListStreamUrlsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListStreamUrlsOutput_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sRemoveStreamGroupLocationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveStreamGroupLocationsInput, Members: &mRemoveStreamGroupLocationsInput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveStreamGroupLocationsInput})
-var sRemoveStreamGroupLocationsInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRemoveStreamGroupLocationsInput_Identifier})
-var sRemoveStreamGroupLocationsInput_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationsList, Members: &m_LocationsList, Traits: &t45, Type: smithy.ShapeTypeList, Ext: &eRemoveStreamGroupLocationsInput_Locations})
-var sRevokeStreamUrlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeStreamUrlInput, Members: &mRevokeStreamUrlInput, Type: smithy.ShapeTypeStructure, Ext: &eRevokeStreamUrlInput})
-var sRevokeStreamUrlInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRevokeStreamUrlInput_Identifier})
-var sRevokeStreamUrlInput_StreamUrlIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamUrlIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRevokeStreamUrlInput_StreamUrlIdentifier})
-var sRevokeStreamUrlInput_RevocationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationMode", ID: &iRevocationMode, Members: &mRevocationMode, Type: smithy.ShapeTypeEnum, Ext: &eRevokeStreamUrlInput_RevocationMode})
-var sStartStreamSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartStreamSessionInput, Members: &mStartStreamSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionInput})
-var sStartStreamSessionInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_ClientToken})
-var sStartStreamSessionInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_Description})
-var sStartStreamSessionInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_Identifier})
-var sStartStreamSessionInput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eStartStreamSessionInput_Protocol})
-var sStartStreamSessionInput_SignalRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalRequest", ID: &i_SignalRequest, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_SignalRequest})
-var sStartStreamSessionInput_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_ApplicationIdentifier})
-var sStartStreamSessionInput_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_UserId})
-var sStartStreamSessionInput_Locations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locations", ID: &i_LocationList, Members: &m_LocationList, Type: smithy.ShapeTypeList, Ext: &eStartStreamSessionInput_Locations})
-var sStartStreamSessionInput_ConnectionTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionTimeoutSeconds", ID: &i_ConnectionTimeoutSeconds, Type: smithy.ShapeTypeInteger, Ext: &eStartStreamSessionInput_ConnectionTimeoutSeconds})
-var sStartStreamSessionInput_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eStartStreamSessionInput_SessionLengthSeconds})
-var sStartStreamSessionInput_AdditionalLaunchArgs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLaunchArgs", ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &eStartStreamSessionInput_AdditionalLaunchArgs})
-var sStartStreamSessionInput_AdditionalEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalEnvironmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eStartStreamSessionInput_AdditionalEnvironmentVariables})
-var sStartStreamSessionInput_PerformanceStatsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceStatsConfiguration", ID: &iPerformanceStatsConfiguration, Members: &mPerformanceStatsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionInput_PerformanceStatsConfiguration})
-var sStartStreamSessionInput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionInput_RoleArn})
-var sStartStreamSessionInput_DisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayConfiguration", ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionInput_DisplayConfiguration})
-var sStartStreamSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartStreamSessionOutput, Members: &mStartStreamSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionOutput})
-var sStartStreamSessionOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_Arn})
-var sStartStreamSessionOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_Description})
-var sStartStreamSessionOutput_StreamGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamGroupId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_StreamGroupId})
-var sStartStreamSessionOutput_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_UserId})
-var sStartStreamSessionOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamSessionStatus, Members: &mStreamSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartStreamSessionOutput_Status})
-var sStartStreamSessionOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamSessionStatusReason, Members: &mStreamSessionStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStartStreamSessionOutput_StatusReason})
-var sStartStreamSessionOutput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eStartStreamSessionOutput_Protocol})
-var sStartStreamSessionOutput_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_LocationName, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_Location})
-var sStartStreamSessionOutput_SignalRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalRequest", ID: &i_SignalRequest, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_SignalRequest})
-var sStartStreamSessionOutput_SignalResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalResponse", ID: &i_SignalResponse, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_SignalResponse})
-var sStartStreamSessionOutput_ConnectionTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionTimeoutSeconds", ID: &i_ConnectionTimeoutSeconds, Type: smithy.ShapeTypeInteger, Ext: &eStartStreamSessionOutput_ConnectionTimeoutSeconds})
-var sStartStreamSessionOutput_SessionLengthSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionLengthSeconds", ID: &i_SessionLengthSeconds, Type: smithy.ShapeTypeInteger, Ext: &eStartStreamSessionOutput_SessionLengthSeconds})
-var sStartStreamSessionOutput_AdditionalLaunchArgs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalLaunchArgs", ID: &i_GameLaunchArgList, Members: &m_GameLaunchArgList, Type: smithy.ShapeTypeList, Ext: &eStartStreamSessionOutput_AdditionalLaunchArgs})
-var sStartStreamSessionOutput_AdditionalEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalEnvironmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eStartStreamSessionOutput_AdditionalEnvironmentVariables})
-var sStartStreamSessionOutput_PerformanceStatsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceStatsConfiguration", ID: &iPerformanceStatsConfiguration, Members: &mPerformanceStatsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionOutput_PerformanceStatsConfiguration})
-var sStartStreamSessionOutput_LogFileLocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogFileLocationUri", ID: &i_FileLocationUri, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_LogFileLocationUri})
-var sStartStreamSessionOutput_WebSdkProtocolUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebSdkProtocolUrl", ID: &i_WebSdkProtocolUrl, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_WebSdkProtocolUrl})
-var sStartStreamSessionOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartStreamSessionOutput_LastUpdatedAt})
-var sStartStreamSessionOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartStreamSessionOutput_CreatedAt})
-var sStartStreamSessionOutput_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_ApplicationArn})
-var sStartStreamSessionOutput_ExportFilesMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportFilesMetadata", ID: &iExportFilesMetadata, Members: &mExportFilesMetadata, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionOutput_ExportFilesMetadata})
-var sStartStreamSessionOutput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eStartStreamSessionOutput_RoleArn})
-var sStartStreamSessionOutput_DisplayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayConfiguration", ID: &iDisplayConfiguration, Members: &mDisplayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartStreamSessionOutput_DisplayConfiguration})
-var sStartStreamSessionOutput_ApplicationStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartStreamSessionOutput_ApplicationStartedAt})
-var sStartStreamSessionOutput_StreamingStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartStreamSessionOutput_StreamingStartedAt})
-var sStartStreamSessionOutput_StreamingEndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingEndedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartStreamSessionOutput_StreamingEndedAt})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sTerminateStreamSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateStreamSessionInput, Members: &mTerminateStreamSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eTerminateStreamSessionInput})
-var sTerminateStreamSessionInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eTerminateStreamSessionInput_Identifier})
-var sTerminateStreamSessionInput_StreamSessionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamSessionIdentifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eTerminateStreamSessionInput_StreamSessionIdentifier})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t46, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationInput, Members: &mUpdateApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationInput})
-var sUpdateApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationInput_Identifier})
-var sUpdateApplicationInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationInput_Description})
-var sUpdateApplicationInput_ApplicationLogPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogPaths", ID: &i_FilePaths, Members: &m_FilePaths, Type: smithy.ShapeTypeList, Ext: &eUpdateApplicationInput_ApplicationLogPaths})
-var sUpdateApplicationInput_ApplicationLogOutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogOutputUri", ID: &i_ApplicationLogOutputUri, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationInput_ApplicationLogOutputUri})
-var sUpdateApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationOutput, Members: &mUpdateApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationOutput})
-var sUpdateApplicationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationOutput_Arn})
-var sUpdateApplicationOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationOutput_Description})
-var sUpdateApplicationOutput_RuntimeEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironment", ID: &iRuntimeEnvironment, Members: &mRuntimeEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationOutput_RuntimeEnvironment})
-var sUpdateApplicationOutput_ExecutablePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutablePath", ID: &i_ExecutablePath, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationOutput_ExecutablePath})
-var sUpdateApplicationOutput_ApplicationLogPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogPaths", ID: &i_FilePaths, Members: &m_FilePaths, Type: smithy.ShapeTypeList, Ext: &eUpdateApplicationOutput_ApplicationLogPaths})
-var sUpdateApplicationOutput_ApplicationLogOutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLogOutputUri", ID: &i_ApplicationLogOutputUri, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationOutput_ApplicationLogOutputUri})
-var sUpdateApplicationOutput_ApplicationSourceUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSourceUri", ID: &i_ApplicationSourceUri, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationOutput_ApplicationSourceUri})
-var sUpdateApplicationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationOutput_Id})
-var sUpdateApplicationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateApplicationOutput_Status})
-var sUpdateApplicationOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iApplicationStatusReason, Members: &mApplicationStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eUpdateApplicationOutput_StatusReason})
-var sUpdateApplicationOutput_ReplicationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationStatuses", ID: &i_ReplicationStatuses, Members: &m_ReplicationStatuses, Type: smithy.ShapeTypeList, Ext: &eUpdateApplicationOutput_ReplicationStatuses})
-var sUpdateApplicationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateApplicationOutput_CreatedAt})
-var sUpdateApplicationOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateApplicationOutput_LastUpdatedAt})
-var sUpdateApplicationOutput_AssociatedStreamGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedStreamGroups", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateApplicationOutput_AssociatedStreamGroups})
-var sUpdateStreamGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamGroupInput, Members: &mUpdateStreamGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamGroupInput})
-var sUpdateStreamGroupInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_Identifier, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamGroupInput_Identifier})
-var sUpdateStreamGroupInput_LocationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationConfigurations", ID: &i_LocationConfigurations, Members: &m_LocationConfigurations, Type: smithy.ShapeTypeList, Ext: &eUpdateStreamGroupInput_LocationConfigurations})
-var sUpdateStreamGroupInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamGroupInput_Description})
-var sUpdateStreamGroupInput_DefaultApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultApplicationIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamGroupInput_DefaultApplicationIdentifier})
-var sUpdateStreamGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamGroupOutput, Members: &mUpdateStreamGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamGroupOutput})
-var sUpdateStreamGroupOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamGroupOutput_Arn})
-var sUpdateStreamGroupOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamGroupOutput_Description})
-var sUpdateStreamGroupOutput_DefaultApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultApplication", ID: &iDefaultApplication, Members: &mDefaultApplication, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamGroupOutput_DefaultApplication})
-var sUpdateStreamGroupOutput_LocationStates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationStates", ID: &i_LocationStates, Members: &m_LocationStates, Type: smithy.ShapeTypeList, Ext: &eUpdateStreamGroupOutput_LocationStates})
-var sUpdateStreamGroupOutput_StreamClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamClass", ID: &iStreamClass, Members: &mStreamClass, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStreamGroupOutput_StreamClass})
-var sUpdateStreamGroupOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamGroupOutput_Id})
-var sUpdateStreamGroupOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStreamGroupStatus, Members: &mStreamGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStreamGroupOutput_Status})
-var sUpdateStreamGroupOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iStreamGroupStatusReason, Members: &mStreamGroupStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStreamGroupOutput_StatusReason})
-var sUpdateStreamGroupOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateStreamGroupOutput_LastUpdatedAt})
-var sUpdateStreamGroupOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateStreamGroupOutput_CreatedAt})
-var sUpdateStreamGroupOutput_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateStreamGroupOutput_ExpiresAt})
-var sUpdateStreamGroupOutput_AssociatedApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedApplications", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateStreamGroupOutput_AssociatedApplications})
-
-var AddStreamGroupLocations = &sAddStreamGroupLocations
-
-var AssociateApplications = &sAssociateApplications
-
-var CreateApplication = &sCreateApplication
-
-var CreateStreamGroup = &sCreateStreamGroup
-
-var CreateStreamSessionAdminShell = &sCreateStreamSessionAdminShell
-
-var CreateStreamSessionConnection = &sCreateStreamSessionConnection
-
-var CreateStreamUrl = &sCreateStreamUrl
-
-var DeleteApplication = &sDeleteApplication
-
-var DeleteStreamGroup = &sDeleteStreamGroup
-
-var DisassociateApplications = &sDisassociateApplications
-
-var ExportStreamSessionFiles = &sExportStreamSessionFiles
-
-var GetApplication = &sGetApplication
-
-var GetStreamGroup = &sGetStreamGroup
-
-var GetStreamSession = &sGetStreamSession
-
-var GetStreamUrl = &sGetStreamUrl
-
-var ListApplications = &sListApplications
-
-var ListApplicationShaderCaches = &sListApplicationShaderCaches
-
-var ListStreamGroups = &sListStreamGroups
-
-var ListStreamSessions = &sListStreamSessions
-
-var ListStreamSessionsByAccount = &sListStreamSessionsByAccount
-
-var ListStreamUrls = &sListStreamUrls
-
-var ListTagsForResource = &sListTagsForResource
-
-var RemoveStreamGroupLocations = &sRemoveStreamGroupLocations
-
-var RevokeStreamUrl = &sRevokeStreamUrl
-
-var StartStreamSession = &sStartStreamSession
-
-var TagResource = &sTagResource
-
-var TerminateStreamSession = &sTerminateStreamSession
-
-var UntagResource = &sUntagResource
-
-var UpdateApplication = &sUpdateApplication
-
-var UpdateStreamGroup = &sUpdateStreamGroup
-
-var _GameLiftStreams = &s_GameLiftStreams
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AlwaysOnCapacity = &s_AlwaysOnCapacity
-
-var _ApplicationLogOutputUri = &s_ApplicationLogOutputUri
-
-var _ApplicationSourceUri = &s_ApplicationSourceUri
-
-var ApplicationStatus = &sApplicationStatus
-var ApplicationStatus_INITIALIZED = &sApplicationStatus_INITIALIZED
-var ApplicationStatus_PROCESSING = &sApplicationStatus_PROCESSING
-var ApplicationStatus_READY = &sApplicationStatus_READY
-var ApplicationStatus_DELETING = &sApplicationStatus_DELETING
-var ApplicationStatus_ERROR = &sApplicationStatus_ERROR
-
-var ApplicationStatusReason = &sApplicationStatusReason
-var ApplicationStatusReason_INTERNAL_ERROR = &sApplicationStatusReason_INTERNAL_ERROR
-var ApplicationStatusReason_ACCESS_DENIED = &sApplicationStatusReason_ACCESS_DENIED
-var ApplicationStatusReason_SOURCE_MODIFIED = &sApplicationStatusReason_SOURCE_MODIFIED
-
-var ApplicationSummary = &sApplicationSummary
-var ApplicationSummary_Arn = &sApplicationSummary_Arn
-var ApplicationSummary_Id = &sApplicationSummary_Id
-var ApplicationSummary_Description = &sApplicationSummary_Description
-var ApplicationSummary_Status = &sApplicationSummary_Status
-var ApplicationSummary_CreatedAt = &sApplicationSummary_CreatedAt
-var ApplicationSummary_LastUpdatedAt = &sApplicationSummary_LastUpdatedAt
-var ApplicationSummary_RuntimeEnvironment = &sApplicationSummary_RuntimeEnvironment
-
-var _ApplicationSummaryList = &s_ApplicationSummaryList
-var _ApplicationSummaryList_member = &s_ApplicationSummaryList_member
-
-var _Arn = &s_Arn
-
-var _ArnList = &s_ArnList
-var _ArnList_member = &s_ArnList_member
-
-var _CapacityValue = &s_CapacityValue
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _ConnectionTimeoutSeconds = &s_ConnectionTimeoutSeconds
-
-var DefaultApplication = &sDefaultApplication
-var DefaultApplication_Id = &sDefaultApplication_Id
-var DefaultApplication_Arn = &sDefaultApplication_Arn
-
-var _Description = &s_Description
-
-var DisplayConfiguration = &sDisplayConfiguration
-var DisplayConfiguration_Resolution = &sDisplayConfiguration_Resolution
-
-var _EnvironmentVariables = &s_EnvironmentVariables
-var _EnvironmentVariables_key = &s_EnvironmentVariables_key
-var _EnvironmentVariables_value = &s_EnvironmentVariables_value
-
-var _ExecutablePath = &s_ExecutablePath
-
-var ExportFilesMetadata = &sExportFilesMetadata
-var ExportFilesMetadata_Status = &sExportFilesMetadata_Status
-var ExportFilesMetadata_StatusReason = &sExportFilesMetadata_StatusReason
-var ExportFilesMetadata_OutputUri = &sExportFilesMetadata_OutputUri
-
-var _ExportFilesReason = &s_ExportFilesReason
-
-var ExportFilesStatus = &sExportFilesStatus
-var ExportFilesStatus_SUCCEEDED = &sExportFilesStatus_SUCCEEDED
-var ExportFilesStatus_FAILED = &sExportFilesStatus_FAILED
-var ExportFilesStatus_PENDING = &sExportFilesStatus_PENDING
-
-var _FileLocationUri = &s_FileLocationUri
-
-var _FilePath = &s_FilePath
-
-var _FilePaths = &s_FilePaths
-var _FilePaths_member = &s_FilePaths_member
-
-var _GameLaunchArgList = &s_GameLaunchArgList
-var _GameLaunchArgList_member = &s_GameLaunchArgList_member
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _Id = &s_Id
-
-var _Identifier = &s_Identifier
-
-var _Identifiers = &s_Identifiers
-var _Identifiers_member = &s_Identifiers_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _Ipv4CidrBlock = &s_Ipv4CidrBlock
-
-var _Ipv4CidrBlockList = &s_Ipv4CidrBlockList
-var _Ipv4CidrBlockList_member = &s_Ipv4CidrBlockList_member
-
-var LocationConfiguration = &sLocationConfiguration
-var LocationConfiguration_LocationName = &sLocationConfiguration_LocationName
-var LocationConfiguration_AlwaysOnCapacity = &sLocationConfiguration_AlwaysOnCapacity
-var LocationConfiguration_OnDemandCapacity = &sLocationConfiguration_OnDemandCapacity
-var LocationConfiguration_TargetIdleCapacity = &sLocationConfiguration_TargetIdleCapacity
-var LocationConfiguration_MaximumCapacity = &sLocationConfiguration_MaximumCapacity
-var LocationConfiguration_VpcTransitConfiguration = &sLocationConfiguration_VpcTransitConfiguration
-
-var _LocationConfigurations = &s_LocationConfigurations
-var _LocationConfigurations_member = &s_LocationConfigurations_member
-
-var _LocationList = &s_LocationList
-var _LocationList_member = &s_LocationList_member
-
-var _LocationName = &s_LocationName
-
-var _LocationsList = &s_LocationsList
-var _LocationsList_member = &s_LocationsList_member
-
-var LocationState = &sLocationState
-var LocationState_LocationName = &sLocationState_LocationName
-var LocationState_Status = &sLocationState_Status
-var LocationState_AlwaysOnCapacity = &sLocationState_AlwaysOnCapacity
-var LocationState_OnDemandCapacity = &sLocationState_OnDemandCapacity
-var LocationState_TargetIdleCapacity = &sLocationState_TargetIdleCapacity
-var LocationState_MaximumCapacity = &sLocationState_MaximumCapacity
-var LocationState_RequestedCapacity = &sLocationState_RequestedCapacity
-var LocationState_AllocatedCapacity = &sLocationState_AllocatedCapacity
-var LocationState_IdleCapacity = &sLocationState_IdleCapacity
-var LocationState_InternalVpcIpv4CidrBlock = &sLocationState_InternalVpcIpv4CidrBlock
-var LocationState_VpcTransitConfiguration = &sLocationState_VpcTransitConfiguration
-
-var _LocationStates = &s_LocationStates
-var _LocationStates_member = &s_LocationStates_member
-
-var _MaximumCapacity = &s_MaximumCapacity
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var _OnDemandCapacity = &s_OnDemandCapacity
-
-var _OutputUri = &s_OutputUri
-
-var PerformanceStatsConfiguration = &sPerformanceStatsConfiguration
-var PerformanceStatsConfiguration_SharedWithClient = &sPerformanceStatsConfiguration_SharedWithClient
-
-var Protocol = &sProtocol
-var Protocol_WEBRTC = &sProtocol_WEBRTC
-
-var _RemainingUses = &s_RemainingUses
-
-var ReplicationStatus = &sReplicationStatus
-var ReplicationStatus_Location = &sReplicationStatus_Location
-var ReplicationStatus_Status = &sReplicationStatus_Status
-
-var _ReplicationStatuses = &s_ReplicationStatuses
-var _ReplicationStatuses_member = &s_ReplicationStatuses_member
-
-var ReplicationStatusType = &sReplicationStatusType
-var ReplicationStatusType_REPLICATING = &sReplicationStatusType_REPLICATING
-var ReplicationStatusType_COMPLETED = &sReplicationStatusType_COMPLETED
-
-var Resolution = &sResolution
-var Resolution_Width = &sResolution_Width
-var Resolution_Height = &sResolution_Height
-
-var _ResolutionHeight = &s_ResolutionHeight
-
-var _ResolutionWidth = &s_ResolutionWidth
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var RevocationMode = &sRevocationMode
-var RevocationMode_REVOKE_URL = &sRevocationMode_REVOKE_URL
-var RevocationMode_REVOKE_AND_TERMINATE_SESSIONS = &sRevocationMode_REVOKE_AND_TERMINATE_SESSIONS
-
-var RuntimeEnvironment = &sRuntimeEnvironment
-var RuntimeEnvironment_Type = &sRuntimeEnvironment_Type
-var RuntimeEnvironment_Version = &sRuntimeEnvironment_Version
-
-var RuntimeEnvironmentType = &sRuntimeEnvironmentType
-var RuntimeEnvironmentType_PROTON = &sRuntimeEnvironmentType_PROTON
-var RuntimeEnvironmentType_WINDOWS = &sRuntimeEnvironmentType_WINDOWS
-var RuntimeEnvironmentType_UBUNTU = &sRuntimeEnvironmentType_UBUNTU
-
-var _RuntimeEnvironmentVersion = &s_RuntimeEnvironmentVersion
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _SessionId = &s_SessionId
-
-var _SessionLengthSeconds = &s_SessionLengthSeconds
-
-var ShaderCacheStatus = &sShaderCacheStatus
-var ShaderCacheStatus_INITIALIZED = &sShaderCacheStatus_INITIALIZED
-var ShaderCacheStatus_PROCESSING = &sShaderCacheStatus_PROCESSING
-var ShaderCacheStatus_READY = &sShaderCacheStatus_READY
-var ShaderCacheStatus_DELETING = &sShaderCacheStatus_DELETING
-var ShaderCacheStatus_ERROR = &sShaderCacheStatus_ERROR
-
-var ShaderCacheSummary = &sShaderCacheSummary
-var ShaderCacheSummary_Identifier = &sShaderCacheSummary_Identifier
-var ShaderCacheSummary_ApplicationArn = &sShaderCacheSummary_ApplicationArn
-var ShaderCacheSummary_Status = &sShaderCacheSummary_Status
-var ShaderCacheSummary_LastUpdatedAt = &sShaderCacheSummary_LastUpdatedAt
-var ShaderCacheSummary_StorageBytes = &sShaderCacheSummary_StorageBytes
-var ShaderCacheSummary_AssociatedStreamGroups = &sShaderCacheSummary_AssociatedStreamGroups
-
-var _ShaderCacheSummaryList = &s_ShaderCacheSummaryList
-var _ShaderCacheSummaryList_member = &s_ShaderCacheSummaryList_member
-
-var _SignalRequest = &s_SignalRequest
-
-var _SignalResponse = &s_SignalResponse
-
-var StreamClass = &sStreamClass
-var StreamClass_gen4n_high = &sStreamClass_gen4n_high
-var StreamClass_gen4n_ultra = &sStreamClass_gen4n_ultra
-var StreamClass_gen4n_win2022 = &sStreamClass_gen4n_win2022
-var StreamClass_gen5n_high = &sStreamClass_gen5n_high
-var StreamClass_gen5n_ultra = &sStreamClass_gen5n_ultra
-var StreamClass_gen5n_win2022 = &sStreamClass_gen5n_win2022
-var StreamClass_gen6n_small = &sStreamClass_gen6n_small
-var StreamClass_gen6n_medium = &sStreamClass_gen6n_medium
-var StreamClass_gen6n_high = &sStreamClass_gen6n_high
-var StreamClass_gen6n_ultra = &sStreamClass_gen6n_ultra
-var StreamClass_gen6n_ultra_win2022 = &sStreamClass_gen6n_ultra_win2022
-var StreamClass_gen6n_pro = &sStreamClass_gen6n_pro
-var StreamClass_gen6n_pro_win2022 = &sStreamClass_gen6n_pro_win2022
-var StreamClass_gen6n_small_win2022 = &sStreamClass_gen6n_small_win2022
-var StreamClass_gen6n_medium_win2022 = &sStreamClass_gen6n_medium_win2022
-var StreamClass_gen6e_pro = &sStreamClass_gen6e_pro
-var StreamClass_gen6e_pro_win2022 = &sStreamClass_gen6e_pro_win2022
-
-var StreamGroupLocationStatus = &sStreamGroupLocationStatus
-var StreamGroupLocationStatus_ACTIVATING = &sStreamGroupLocationStatus_ACTIVATING
-var StreamGroupLocationStatus_ACTIVE = &sStreamGroupLocationStatus_ACTIVE
-var StreamGroupLocationStatus_ERROR = &sStreamGroupLocationStatus_ERROR
-var StreamGroupLocationStatus_REMOVING = &sStreamGroupLocationStatus_REMOVING
-
-var StreamGroupStatus = &sStreamGroupStatus
-var StreamGroupStatus_ACTIVATING = &sStreamGroupStatus_ACTIVATING
-var StreamGroupStatus_UPDATING_LOCATIONS = &sStreamGroupStatus_UPDATING_LOCATIONS
-var StreamGroupStatus_ACTIVE = &sStreamGroupStatus_ACTIVE
-var StreamGroupStatus_ACTIVE_WITH_ERRORS = &sStreamGroupStatus_ACTIVE_WITH_ERRORS
-var StreamGroupStatus_ERROR = &sStreamGroupStatus_ERROR
-var StreamGroupStatus_DELETING = &sStreamGroupStatus_DELETING
-var StreamGroupStatus_EXPIRED = &sStreamGroupStatus_EXPIRED
-
-var StreamGroupStatusReason = &sStreamGroupStatusReason
-var StreamGroupStatusReason_INTERNAL_ERROR = &sStreamGroupStatusReason_INTERNAL_ERROR
-var StreamGroupStatusReason_NO_AVAILABLE_INSTANCES = &sStreamGroupStatusReason_NO_AVAILABLE_INSTANCES
-
-var StreamGroupSummary = &sStreamGroupSummary
-var StreamGroupSummary_Arn = &sStreamGroupSummary_Arn
-var StreamGroupSummary_Id = &sStreamGroupSummary_Id
-var StreamGroupSummary_Description = &sStreamGroupSummary_Description
-var StreamGroupSummary_DefaultApplication = &sStreamGroupSummary_DefaultApplication
-var StreamGroupSummary_StreamClass = &sStreamGroupSummary_StreamClass
-var StreamGroupSummary_Status = &sStreamGroupSummary_Status
-var StreamGroupSummary_CreatedAt = &sStreamGroupSummary_CreatedAt
-var StreamGroupSummary_LastUpdatedAt = &sStreamGroupSummary_LastUpdatedAt
-var StreamGroupSummary_ExpiresAt = &sStreamGroupSummary_ExpiresAt
-
-var _StreamGroupSummaryList = &s_StreamGroupSummaryList
-var _StreamGroupSummaryList_member = &s_StreamGroupSummaryList_member
-
-var StreamSessionAccessNotReadyException = &sStreamSessionAccessNotReadyException
-var StreamSessionAccessNotReadyException_Message = &sStreamSessionAccessNotReadyException_Message
-
-var StreamSessionStatus = &sStreamSessionStatus
-var StreamSessionStatus_ACTIVATING = &sStreamSessionStatus_ACTIVATING
-var StreamSessionStatus_ACTIVE = &sStreamSessionStatus_ACTIVE
-var StreamSessionStatus_CONNECTED = &sStreamSessionStatus_CONNECTED
-var StreamSessionStatus_PENDING_CLIENT_RECONNECTION = &sStreamSessionStatus_PENDING_CLIENT_RECONNECTION
-var StreamSessionStatus_RECONNECTING = &sStreamSessionStatus_RECONNECTING
-var StreamSessionStatus_TERMINATING = &sStreamSessionStatus_TERMINATING
-var StreamSessionStatus_TERMINATED = &sStreamSessionStatus_TERMINATED
-var StreamSessionStatus_ERROR = &sStreamSessionStatus_ERROR
-
-var StreamSessionStatusReason = &sStreamSessionStatusReason
-var StreamSessionStatusReason_INTERNAL_ERROR = &sStreamSessionStatusReason_INTERNAL_ERROR
-var StreamSessionStatusReason_INVALID_SIGNAL_REQUEST = &sStreamSessionStatusReason_INVALID_SIGNAL_REQUEST
-var StreamSessionStatusReason_PLACEMENT_TIMEOUT = &sStreamSessionStatusReason_PLACEMENT_TIMEOUT
-var StreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR = &sStreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR
-var StreamSessionStatusReason_ASSUME_ROLE_FAILED = &sStreamSessionStatusReason_ASSUME_ROLE_FAILED
-var StreamSessionStatusReason_APPLICATION_EXIT = &sStreamSessionStatusReason_APPLICATION_EXIT
-var StreamSessionStatusReason_CONNECTION_TIMEOUT = &sStreamSessionStatusReason_CONNECTION_TIMEOUT
-var StreamSessionStatusReason_RECONNECTION_TIMEOUT = &sStreamSessionStatusReason_RECONNECTION_TIMEOUT
-var StreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT = &sStreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT
-var StreamSessionStatusReason_IDLE_TIMEOUT = &sStreamSessionStatusReason_IDLE_TIMEOUT
-var StreamSessionStatusReason_API_TERMINATED = &sStreamSessionStatusReason_API_TERMINATED
-
-var _StreamSessionStreamUrl = &s_StreamSessionStreamUrl
-
-var StreamSessionSummary = &sStreamSessionSummary
-var StreamSessionSummary_Arn = &sStreamSessionSummary_Arn
-var StreamSessionSummary_UserId = &sStreamSessionSummary_UserId
-var StreamSessionSummary_Status = &sStreamSessionSummary_Status
-var StreamSessionSummary_StatusReason = &sStreamSessionSummary_StatusReason
-var StreamSessionSummary_Protocol = &sStreamSessionSummary_Protocol
-var StreamSessionSummary_LastUpdatedAt = &sStreamSessionSummary_LastUpdatedAt
-var StreamSessionSummary_CreatedAt = &sStreamSessionSummary_CreatedAt
-var StreamSessionSummary_ApplicationArn = &sStreamSessionSummary_ApplicationArn
-var StreamSessionSummary_ExportFilesMetadata = &sStreamSessionSummary_ExportFilesMetadata
-var StreamSessionSummary_Location = &sStreamSessionSummary_Location
-var StreamSessionSummary_RoleArn = &sStreamSessionSummary_RoleArn
-
-var _StreamSessionSummaryList = &s_StreamSessionSummaryList
-var _StreamSessionSummaryList_member = &s_StreamSessionSummaryList_member
-
-var _StreamUrl = &s_StreamUrl
-
-var StreamUrlStatus = &sStreamUrlStatus
-var StreamUrlStatus_ACTIVE = &sStreamUrlStatus_ACTIVE
-var StreamUrlStatus_EXPIRED = &sStreamUrlStatus_EXPIRED
-var StreamUrlStatus_REVOKED = &sStreamUrlStatus_REVOKED
-var StreamUrlStatus_LIMIT_REACHED = &sStreamUrlStatus_LIMIT_REACHED
-
-var StreamUrlStatusReason = &sStreamUrlStatusReason
-var StreamUrlStatusReason_USER_REVOKED = &sStreamUrlStatusReason_USER_REVOKED
-var StreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS = &sStreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS
-var StreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED = &sStreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED
-var StreamUrlStatusReason_STREAM_GROUP_DELETED = &sStreamUrlStatusReason_STREAM_GROUP_DELETED
-var StreamUrlStatusReason_APPLICATION_DELETED = &sStreamUrlStatusReason_APPLICATION_DELETED
-
-var StreamUrlSummary = &sStreamUrlSummary
-var StreamUrlSummary_Arn = &sStreamUrlSummary_Arn
-var StreamUrlSummary_StreamUrlId = &sStreamUrlSummary_StreamUrlId
-var StreamUrlSummary_StreamUrl = &sStreamUrlSummary_StreamUrl
-var StreamUrlSummary_Status = &sStreamUrlSummary_Status
-var StreamUrlSummary_StatusReason = &sStreamUrlSummary_StatusReason
-var StreamUrlSummary_ExpiresAt = &sStreamUrlSummary_ExpiresAt
-var StreamUrlSummary_CreatedAt = &sStreamUrlSummary_CreatedAt
-var StreamUrlSummary_UsageLimit = &sStreamUrlSummary_UsageLimit
-var StreamUrlSummary_RemainingUses = &sStreamUrlSummary_RemainingUses
-var StreamUrlSummary_StreamGroupArn = &sStreamUrlSummary_StreamGroupArn
-var StreamUrlSummary_ApplicationArn = &sStreamUrlSummary_ApplicationArn
-var StreamUrlSummary_SessionLengthSeconds = &sStreamUrlSummary_SessionLengthSeconds
-var StreamUrlSummary_Description = &sStreamUrlSummary_Description
-
-var _StreamUrlSummaryList = &s_StreamUrlSummaryList
-var _StreamUrlSummaryList_member = &s_StreamUrlSummaryList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var _TargetIdleCapacity = &s_TargetIdleCapacity
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _TokenValue = &s_TokenValue
-
-var _UrlExpiresAfterMinutes = &s_UrlExpiresAfterMinutes
-
-var _UsageLimit = &s_UsageLimit
-
-var _UserId = &s_UserId
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _VpcId = &s_VpcId
-
-var VpcTransitConfiguration = &sVpcTransitConfiguration
-var VpcTransitConfiguration_VpcId = &sVpcTransitConfiguration_VpcId
-var VpcTransitConfiguration_Ipv4CidrBlocks = &sVpcTransitConfiguration_Ipv4CidrBlocks
-
-var VpcTransitConfigurationResponse = &sVpcTransitConfigurationResponse
-var VpcTransitConfigurationResponse_VpcId = &sVpcTransitConfigurationResponse_VpcId
-var VpcTransitConfigurationResponse_Ipv4CidrBlocks = &sVpcTransitConfigurationResponse_Ipv4CidrBlocks
-var VpcTransitConfigurationResponse_TransitGatewayId = &sVpcTransitConfigurationResponse_TransitGatewayId
-var VpcTransitConfigurationResponse_TransitGatewayResourceShareArn = &sVpcTransitConfigurationResponse_TransitGatewayResourceShareArn
-
-var _WebSdkProtocolUrl = &s_WebSdkProtocolUrl
-
-var AddStreamGroupLocationsInput = &sAddStreamGroupLocationsInput
-var AddStreamGroupLocationsInput_Identifier = &sAddStreamGroupLocationsInput_Identifier
-var AddStreamGroupLocationsInput_LocationConfigurations = &sAddStreamGroupLocationsInput_LocationConfigurations
-
-var AddStreamGroupLocationsOutput = &sAddStreamGroupLocationsOutput
-var AddStreamGroupLocationsOutput_Identifier = &sAddStreamGroupLocationsOutput_Identifier
-var AddStreamGroupLocationsOutput_Locations = &sAddStreamGroupLocationsOutput_Locations
-
-var AssociateApplicationsInput = &sAssociateApplicationsInput
-var AssociateApplicationsInput_Identifier = &sAssociateApplicationsInput_Identifier
-var AssociateApplicationsInput_ApplicationIdentifiers = &sAssociateApplicationsInput_ApplicationIdentifiers
-
-var AssociateApplicationsOutput = &sAssociateApplicationsOutput
-var AssociateApplicationsOutput_Arn = &sAssociateApplicationsOutput_Arn
-var AssociateApplicationsOutput_ApplicationArns = &sAssociateApplicationsOutput_ApplicationArns
-
-var CreateApplicationInput = &sCreateApplicationInput
-var CreateApplicationInput_Description = &sCreateApplicationInput_Description
-var CreateApplicationInput_RuntimeEnvironment = &sCreateApplicationInput_RuntimeEnvironment
-var CreateApplicationInput_ExecutablePath = &sCreateApplicationInput_ExecutablePath
-var CreateApplicationInput_ApplicationSourceUri = &sCreateApplicationInput_ApplicationSourceUri
-var CreateApplicationInput_ApplicationLogPaths = &sCreateApplicationInput_ApplicationLogPaths
-var CreateApplicationInput_ApplicationLogOutputUri = &sCreateApplicationInput_ApplicationLogOutputUri
-var CreateApplicationInput_Tags = &sCreateApplicationInput_Tags
-var CreateApplicationInput_ClientToken = &sCreateApplicationInput_ClientToken
-
-var CreateApplicationOutput = &sCreateApplicationOutput
-var CreateApplicationOutput_Arn = &sCreateApplicationOutput_Arn
-var CreateApplicationOutput_Description = &sCreateApplicationOutput_Description
-var CreateApplicationOutput_RuntimeEnvironment = &sCreateApplicationOutput_RuntimeEnvironment
-var CreateApplicationOutput_ExecutablePath = &sCreateApplicationOutput_ExecutablePath
-var CreateApplicationOutput_ApplicationLogPaths = &sCreateApplicationOutput_ApplicationLogPaths
-var CreateApplicationOutput_ApplicationLogOutputUri = &sCreateApplicationOutput_ApplicationLogOutputUri
-var CreateApplicationOutput_ApplicationSourceUri = &sCreateApplicationOutput_ApplicationSourceUri
-var CreateApplicationOutput_Id = &sCreateApplicationOutput_Id
-var CreateApplicationOutput_Status = &sCreateApplicationOutput_Status
-var CreateApplicationOutput_StatusReason = &sCreateApplicationOutput_StatusReason
-var CreateApplicationOutput_ReplicationStatuses = &sCreateApplicationOutput_ReplicationStatuses
-var CreateApplicationOutput_CreatedAt = &sCreateApplicationOutput_CreatedAt
-var CreateApplicationOutput_LastUpdatedAt = &sCreateApplicationOutput_LastUpdatedAt
-var CreateApplicationOutput_AssociatedStreamGroups = &sCreateApplicationOutput_AssociatedStreamGroups
-
-var CreateStreamGroupInput = &sCreateStreamGroupInput
-var CreateStreamGroupInput_Description = &sCreateStreamGroupInput_Description
-var CreateStreamGroupInput_StreamClass = &sCreateStreamGroupInput_StreamClass
-var CreateStreamGroupInput_DefaultApplicationIdentifier = &sCreateStreamGroupInput_DefaultApplicationIdentifier
-var CreateStreamGroupInput_LocationConfigurations = &sCreateStreamGroupInput_LocationConfigurations
-var CreateStreamGroupInput_Tags = &sCreateStreamGroupInput_Tags
-var CreateStreamGroupInput_ClientToken = &sCreateStreamGroupInput_ClientToken
-
-var CreateStreamGroupOutput = &sCreateStreamGroupOutput
-var CreateStreamGroupOutput_Arn = &sCreateStreamGroupOutput_Arn
-var CreateStreamGroupOutput_Description = &sCreateStreamGroupOutput_Description
-var CreateStreamGroupOutput_DefaultApplication = &sCreateStreamGroupOutput_DefaultApplication
-var CreateStreamGroupOutput_LocationStates = &sCreateStreamGroupOutput_LocationStates
-var CreateStreamGroupOutput_StreamClass = &sCreateStreamGroupOutput_StreamClass
-var CreateStreamGroupOutput_Id = &sCreateStreamGroupOutput_Id
-var CreateStreamGroupOutput_Status = &sCreateStreamGroupOutput_Status
-var CreateStreamGroupOutput_StatusReason = &sCreateStreamGroupOutput_StatusReason
-var CreateStreamGroupOutput_LastUpdatedAt = &sCreateStreamGroupOutput_LastUpdatedAt
-var CreateStreamGroupOutput_CreatedAt = &sCreateStreamGroupOutput_CreatedAt
-var CreateStreamGroupOutput_ExpiresAt = &sCreateStreamGroupOutput_ExpiresAt
-var CreateStreamGroupOutput_AssociatedApplications = &sCreateStreamGroupOutput_AssociatedApplications
-
-var CreateStreamSessionAdminShellInput = &sCreateStreamSessionAdminShellInput
-var CreateStreamSessionAdminShellInput_Identifier = &sCreateStreamSessionAdminShellInput_Identifier
-var CreateStreamSessionAdminShellInput_StreamSessionIdentifier = &sCreateStreamSessionAdminShellInput_StreamSessionIdentifier
-
-var CreateStreamSessionAdminShellOutput = &sCreateStreamSessionAdminShellOutput
-var CreateStreamSessionAdminShellOutput_SessionId = &sCreateStreamSessionAdminShellOutput_SessionId
-var CreateStreamSessionAdminShellOutput_StreamUrl = &sCreateStreamSessionAdminShellOutput_StreamUrl
-var CreateStreamSessionAdminShellOutput_TokenValue = &sCreateStreamSessionAdminShellOutput_TokenValue
-
-var CreateStreamSessionConnectionInput = &sCreateStreamSessionConnectionInput
-var CreateStreamSessionConnectionInput_ClientToken = &sCreateStreamSessionConnectionInput_ClientToken
-var CreateStreamSessionConnectionInput_Identifier = &sCreateStreamSessionConnectionInput_Identifier
-var CreateStreamSessionConnectionInput_StreamSessionIdentifier = &sCreateStreamSessionConnectionInput_StreamSessionIdentifier
-var CreateStreamSessionConnectionInput_SignalRequest = &sCreateStreamSessionConnectionInput_SignalRequest
-
-var CreateStreamSessionConnectionOutput = &sCreateStreamSessionConnectionOutput
-var CreateStreamSessionConnectionOutput_SignalResponse = &sCreateStreamSessionConnectionOutput_SignalResponse
-
-var CreateStreamUrlInput = &sCreateStreamUrlInput
-var CreateStreamUrlInput_Identifier = &sCreateStreamUrlInput_Identifier
-var CreateStreamUrlInput_ApplicationIdentifier = &sCreateStreamUrlInput_ApplicationIdentifier
-var CreateStreamUrlInput_Protocol = &sCreateStreamUrlInput_Protocol
-var CreateStreamUrlInput_UrlExpiresAfterMinutes = &sCreateStreamUrlInput_UrlExpiresAfterMinutes
-var CreateStreamUrlInput_UsageLimit = &sCreateStreamUrlInput_UsageLimit
-var CreateStreamUrlInput_Description = &sCreateStreamUrlInput_Description
-var CreateStreamUrlInput_Locations = &sCreateStreamUrlInput_Locations
-var CreateStreamUrlInput_SessionLengthSeconds = &sCreateStreamUrlInput_SessionLengthSeconds
-var CreateStreamUrlInput_AdditionalLaunchArgs = &sCreateStreamUrlInput_AdditionalLaunchArgs
-var CreateStreamUrlInput_AdditionalEnvironmentVariables = &sCreateStreamUrlInput_AdditionalEnvironmentVariables
-var CreateStreamUrlInput_RoleArn = &sCreateStreamUrlInput_RoleArn
-var CreateStreamUrlInput_DisplayConfiguration = &sCreateStreamUrlInput_DisplayConfiguration
-var CreateStreamUrlInput_ClientToken = &sCreateStreamUrlInput_ClientToken
-
-var CreateStreamUrlOutput = &sCreateStreamUrlOutput
-var CreateStreamUrlOutput_Arn = &sCreateStreamUrlOutput_Arn
-var CreateStreamUrlOutput_StreamUrlId = &sCreateStreamUrlOutput_StreamUrlId
-var CreateStreamUrlOutput_StreamUrl = &sCreateStreamUrlOutput_StreamUrl
-var CreateStreamUrlOutput_Status = &sCreateStreamUrlOutput_Status
-var CreateStreamUrlOutput_StatusReason = &sCreateStreamUrlOutput_StatusReason
-var CreateStreamUrlOutput_ExpiresAt = &sCreateStreamUrlOutput_ExpiresAt
-var CreateStreamUrlOutput_CreatedAt = &sCreateStreamUrlOutput_CreatedAt
-var CreateStreamUrlOutput_UsageLimit = &sCreateStreamUrlOutput_UsageLimit
-var CreateStreamUrlOutput_RemainingUses = &sCreateStreamUrlOutput_RemainingUses
-var CreateStreamUrlOutput_StreamGroupArn = &sCreateStreamUrlOutput_StreamGroupArn
-var CreateStreamUrlOutput_ApplicationArn = &sCreateStreamUrlOutput_ApplicationArn
-var CreateStreamUrlOutput_Protocol = &sCreateStreamUrlOutput_Protocol
-var CreateStreamUrlOutput_Locations = &sCreateStreamUrlOutput_Locations
-var CreateStreamUrlOutput_SessionLengthSeconds = &sCreateStreamUrlOutput_SessionLengthSeconds
-var CreateStreamUrlOutput_Description = &sCreateStreamUrlOutput_Description
-var CreateStreamUrlOutput_AdditionalLaunchArgs = &sCreateStreamUrlOutput_AdditionalLaunchArgs
-var CreateStreamUrlOutput_AdditionalEnvironmentVariables = &sCreateStreamUrlOutput_AdditionalEnvironmentVariables
-var CreateStreamUrlOutput_RoleArn = &sCreateStreamUrlOutput_RoleArn
-var CreateStreamUrlOutput_DisplayConfiguration = &sCreateStreamUrlOutput_DisplayConfiguration
-
-var DeleteApplicationInput = &sDeleteApplicationInput
-var DeleteApplicationInput_Identifier = &sDeleteApplicationInput_Identifier
-
-var DeleteStreamGroupInput = &sDeleteStreamGroupInput
-var DeleteStreamGroupInput_Identifier = &sDeleteStreamGroupInput_Identifier
-
-var DisassociateApplicationsInput = &sDisassociateApplicationsInput
-var DisassociateApplicationsInput_Identifier = &sDisassociateApplicationsInput_Identifier
-var DisassociateApplicationsInput_ApplicationIdentifiers = &sDisassociateApplicationsInput_ApplicationIdentifiers
-
-var DisassociateApplicationsOutput = &sDisassociateApplicationsOutput
-var DisassociateApplicationsOutput_Arn = &sDisassociateApplicationsOutput_Arn
-var DisassociateApplicationsOutput_ApplicationArns = &sDisassociateApplicationsOutput_ApplicationArns
-
-var ExportStreamSessionFilesInput = &sExportStreamSessionFilesInput
-var ExportStreamSessionFilesInput_Identifier = &sExportStreamSessionFilesInput_Identifier
-var ExportStreamSessionFilesInput_StreamSessionIdentifier = &sExportStreamSessionFilesInput_StreamSessionIdentifier
-var ExportStreamSessionFilesInput_OutputUri = &sExportStreamSessionFilesInput_OutputUri
-
-var ExportStreamSessionFilesOutput = &sExportStreamSessionFilesOutput
-
-var GetApplicationInput = &sGetApplicationInput
-var GetApplicationInput_Identifier = &sGetApplicationInput_Identifier
-
-var GetApplicationOutput = &sGetApplicationOutput
-var GetApplicationOutput_Arn = &sGetApplicationOutput_Arn
-var GetApplicationOutput_Description = &sGetApplicationOutput_Description
-var GetApplicationOutput_RuntimeEnvironment = &sGetApplicationOutput_RuntimeEnvironment
-var GetApplicationOutput_ExecutablePath = &sGetApplicationOutput_ExecutablePath
-var GetApplicationOutput_ApplicationLogPaths = &sGetApplicationOutput_ApplicationLogPaths
-var GetApplicationOutput_ApplicationLogOutputUri = &sGetApplicationOutput_ApplicationLogOutputUri
-var GetApplicationOutput_ApplicationSourceUri = &sGetApplicationOutput_ApplicationSourceUri
-var GetApplicationOutput_Id = &sGetApplicationOutput_Id
-var GetApplicationOutput_Status = &sGetApplicationOutput_Status
-var GetApplicationOutput_StatusReason = &sGetApplicationOutput_StatusReason
-var GetApplicationOutput_ReplicationStatuses = &sGetApplicationOutput_ReplicationStatuses
-var GetApplicationOutput_CreatedAt = &sGetApplicationOutput_CreatedAt
-var GetApplicationOutput_LastUpdatedAt = &sGetApplicationOutput_LastUpdatedAt
-var GetApplicationOutput_AssociatedStreamGroups = &sGetApplicationOutput_AssociatedStreamGroups
-
-var GetStreamGroupInput = &sGetStreamGroupInput
-var GetStreamGroupInput_Identifier = &sGetStreamGroupInput_Identifier
-
-var GetStreamGroupOutput = &sGetStreamGroupOutput
-var GetStreamGroupOutput_Arn = &sGetStreamGroupOutput_Arn
-var GetStreamGroupOutput_Description = &sGetStreamGroupOutput_Description
-var GetStreamGroupOutput_DefaultApplication = &sGetStreamGroupOutput_DefaultApplication
-var GetStreamGroupOutput_LocationStates = &sGetStreamGroupOutput_LocationStates
-var GetStreamGroupOutput_StreamClass = &sGetStreamGroupOutput_StreamClass
-var GetStreamGroupOutput_Id = &sGetStreamGroupOutput_Id
-var GetStreamGroupOutput_Status = &sGetStreamGroupOutput_Status
-var GetStreamGroupOutput_StatusReason = &sGetStreamGroupOutput_StatusReason
-var GetStreamGroupOutput_LastUpdatedAt = &sGetStreamGroupOutput_LastUpdatedAt
-var GetStreamGroupOutput_CreatedAt = &sGetStreamGroupOutput_CreatedAt
-var GetStreamGroupOutput_ExpiresAt = &sGetStreamGroupOutput_ExpiresAt
-var GetStreamGroupOutput_AssociatedApplications = &sGetStreamGroupOutput_AssociatedApplications
-
-var GetStreamSessionInput = &sGetStreamSessionInput
-var GetStreamSessionInput_Identifier = &sGetStreamSessionInput_Identifier
-var GetStreamSessionInput_StreamSessionIdentifier = &sGetStreamSessionInput_StreamSessionIdentifier
-
-var GetStreamSessionOutput = &sGetStreamSessionOutput
-var GetStreamSessionOutput_Arn = &sGetStreamSessionOutput_Arn
-var GetStreamSessionOutput_Description = &sGetStreamSessionOutput_Description
-var GetStreamSessionOutput_StreamGroupId = &sGetStreamSessionOutput_StreamGroupId
-var GetStreamSessionOutput_UserId = &sGetStreamSessionOutput_UserId
-var GetStreamSessionOutput_Status = &sGetStreamSessionOutput_Status
-var GetStreamSessionOutput_StatusReason = &sGetStreamSessionOutput_StatusReason
-var GetStreamSessionOutput_Protocol = &sGetStreamSessionOutput_Protocol
-var GetStreamSessionOutput_Location = &sGetStreamSessionOutput_Location
-var GetStreamSessionOutput_SignalRequest = &sGetStreamSessionOutput_SignalRequest
-var GetStreamSessionOutput_SignalResponse = &sGetStreamSessionOutput_SignalResponse
-var GetStreamSessionOutput_ConnectionTimeoutSeconds = &sGetStreamSessionOutput_ConnectionTimeoutSeconds
-var GetStreamSessionOutput_SessionLengthSeconds = &sGetStreamSessionOutput_SessionLengthSeconds
-var GetStreamSessionOutput_AdditionalLaunchArgs = &sGetStreamSessionOutput_AdditionalLaunchArgs
-var GetStreamSessionOutput_AdditionalEnvironmentVariables = &sGetStreamSessionOutput_AdditionalEnvironmentVariables
-var GetStreamSessionOutput_PerformanceStatsConfiguration = &sGetStreamSessionOutput_PerformanceStatsConfiguration
-var GetStreamSessionOutput_LogFileLocationUri = &sGetStreamSessionOutput_LogFileLocationUri
-var GetStreamSessionOutput_WebSdkProtocolUrl = &sGetStreamSessionOutput_WebSdkProtocolUrl
-var GetStreamSessionOutput_LastUpdatedAt = &sGetStreamSessionOutput_LastUpdatedAt
-var GetStreamSessionOutput_CreatedAt = &sGetStreamSessionOutput_CreatedAt
-var GetStreamSessionOutput_ApplicationArn = &sGetStreamSessionOutput_ApplicationArn
-var GetStreamSessionOutput_ExportFilesMetadata = &sGetStreamSessionOutput_ExportFilesMetadata
-var GetStreamSessionOutput_RoleArn = &sGetStreamSessionOutput_RoleArn
-var GetStreamSessionOutput_DisplayConfiguration = &sGetStreamSessionOutput_DisplayConfiguration
-var GetStreamSessionOutput_ApplicationStartedAt = &sGetStreamSessionOutput_ApplicationStartedAt
-var GetStreamSessionOutput_StreamingStartedAt = &sGetStreamSessionOutput_StreamingStartedAt
-var GetStreamSessionOutput_StreamingEndedAt = &sGetStreamSessionOutput_StreamingEndedAt
-
-var GetStreamUrlInput = &sGetStreamUrlInput
-var GetStreamUrlInput_Identifier = &sGetStreamUrlInput_Identifier
-var GetStreamUrlInput_StreamUrlIdentifier = &sGetStreamUrlInput_StreamUrlIdentifier
-
-var GetStreamUrlOutput = &sGetStreamUrlOutput
-var GetStreamUrlOutput_Arn = &sGetStreamUrlOutput_Arn
-var GetStreamUrlOutput_StreamUrlId = &sGetStreamUrlOutput_StreamUrlId
-var GetStreamUrlOutput_StreamUrl = &sGetStreamUrlOutput_StreamUrl
-var GetStreamUrlOutput_Status = &sGetStreamUrlOutput_Status
-var GetStreamUrlOutput_StatusReason = &sGetStreamUrlOutput_StatusReason
-var GetStreamUrlOutput_ExpiresAt = &sGetStreamUrlOutput_ExpiresAt
-var GetStreamUrlOutput_CreatedAt = &sGetStreamUrlOutput_CreatedAt
-var GetStreamUrlOutput_UsageLimit = &sGetStreamUrlOutput_UsageLimit
-var GetStreamUrlOutput_RemainingUses = &sGetStreamUrlOutput_RemainingUses
-var GetStreamUrlOutput_StreamGroupArn = &sGetStreamUrlOutput_StreamGroupArn
-var GetStreamUrlOutput_ApplicationArn = &sGetStreamUrlOutput_ApplicationArn
-var GetStreamUrlOutput_Protocol = &sGetStreamUrlOutput_Protocol
-var GetStreamUrlOutput_Locations = &sGetStreamUrlOutput_Locations
-var GetStreamUrlOutput_SessionLengthSeconds = &sGetStreamUrlOutput_SessionLengthSeconds
-var GetStreamUrlOutput_Description = &sGetStreamUrlOutput_Description
-var GetStreamUrlOutput_AdditionalLaunchArgs = &sGetStreamUrlOutput_AdditionalLaunchArgs
-var GetStreamUrlOutput_AdditionalEnvironmentVariables = &sGetStreamUrlOutput_AdditionalEnvironmentVariables
-var GetStreamUrlOutput_RoleArn = &sGetStreamUrlOutput_RoleArn
-var GetStreamUrlOutput_DisplayConfiguration = &sGetStreamUrlOutput_DisplayConfiguration
-var GetStreamUrlOutput_StreamSessions = &sGetStreamUrlOutput_StreamSessions
-
-var ListApplicationShaderCachesInput = &sListApplicationShaderCachesInput
-var ListApplicationShaderCachesInput_Identifier = &sListApplicationShaderCachesInput_Identifier
-
-var ListApplicationShaderCachesOutput = &sListApplicationShaderCachesOutput
-var ListApplicationShaderCachesOutput_Items = &sListApplicationShaderCachesOutput_Items
-
-var ListApplicationsInput = &sListApplicationsInput
-var ListApplicationsInput_NextToken = &sListApplicationsInput_NextToken
-var ListApplicationsInput_MaxResults = &sListApplicationsInput_MaxResults
-
-var ListApplicationsOutput = &sListApplicationsOutput
-var ListApplicationsOutput_Items = &sListApplicationsOutput_Items
-var ListApplicationsOutput_NextToken = &sListApplicationsOutput_NextToken
-
-var ListStreamGroupsInput = &sListStreamGroupsInput
-var ListStreamGroupsInput_NextToken = &sListStreamGroupsInput_NextToken
-var ListStreamGroupsInput_MaxResults = &sListStreamGroupsInput_MaxResults
-
-var ListStreamGroupsOutput = &sListStreamGroupsOutput
-var ListStreamGroupsOutput_Items = &sListStreamGroupsOutput_Items
-var ListStreamGroupsOutput_NextToken = &sListStreamGroupsOutput_NextToken
-
-var ListStreamSessionsByAccountInput = &sListStreamSessionsByAccountInput
-var ListStreamSessionsByAccountInput_Status = &sListStreamSessionsByAccountInput_Status
-var ListStreamSessionsByAccountInput_ExportFilesStatus = &sListStreamSessionsByAccountInput_ExportFilesStatus
-var ListStreamSessionsByAccountInput_NextToken = &sListStreamSessionsByAccountInput_NextToken
-var ListStreamSessionsByAccountInput_MaxResults = &sListStreamSessionsByAccountInput_MaxResults
-
-var ListStreamSessionsByAccountOutput = &sListStreamSessionsByAccountOutput
-var ListStreamSessionsByAccountOutput_Items = &sListStreamSessionsByAccountOutput_Items
-var ListStreamSessionsByAccountOutput_NextToken = &sListStreamSessionsByAccountOutput_NextToken
-
-var ListStreamSessionsInput = &sListStreamSessionsInput
-var ListStreamSessionsInput_Status = &sListStreamSessionsInput_Status
-var ListStreamSessionsInput_ExportFilesStatus = &sListStreamSessionsInput_ExportFilesStatus
-var ListStreamSessionsInput_NextToken = &sListStreamSessionsInput_NextToken
-var ListStreamSessionsInput_MaxResults = &sListStreamSessionsInput_MaxResults
-var ListStreamSessionsInput_Identifier = &sListStreamSessionsInput_Identifier
-
-var ListStreamSessionsOutput = &sListStreamSessionsOutput
-var ListStreamSessionsOutput_Items = &sListStreamSessionsOutput_Items
-var ListStreamSessionsOutput_NextToken = &sListStreamSessionsOutput_NextToken
-
-var ListStreamUrlsInput = &sListStreamUrlsInput
-var ListStreamUrlsInput_Status = &sListStreamUrlsInput_Status
-var ListStreamUrlsInput_StreamGroupIdentifier = &sListStreamUrlsInput_StreamGroupIdentifier
-var ListStreamUrlsInput_NextToken = &sListStreamUrlsInput_NextToken
-var ListStreamUrlsInput_MaxResults = &sListStreamUrlsInput_MaxResults
-
-var ListStreamUrlsOutput = &sListStreamUrlsOutput
-var ListStreamUrlsOutput_Items = &sListStreamUrlsOutput_Items
-var ListStreamUrlsOutput_NextToken = &sListStreamUrlsOutput_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var RemoveStreamGroupLocationsInput = &sRemoveStreamGroupLocationsInput
-var RemoveStreamGroupLocationsInput_Identifier = &sRemoveStreamGroupLocationsInput_Identifier
-var RemoveStreamGroupLocationsInput_Locations = &sRemoveStreamGroupLocationsInput_Locations
-
-var RevokeStreamUrlInput = &sRevokeStreamUrlInput
-var RevokeStreamUrlInput_Identifier = &sRevokeStreamUrlInput_Identifier
-var RevokeStreamUrlInput_StreamUrlIdentifier = &sRevokeStreamUrlInput_StreamUrlIdentifier
-var RevokeStreamUrlInput_RevocationMode = &sRevokeStreamUrlInput_RevocationMode
-
-var StartStreamSessionInput = &sStartStreamSessionInput
-var StartStreamSessionInput_ClientToken = &sStartStreamSessionInput_ClientToken
-var StartStreamSessionInput_Description = &sStartStreamSessionInput_Description
-var StartStreamSessionInput_Identifier = &sStartStreamSessionInput_Identifier
-var StartStreamSessionInput_Protocol = &sStartStreamSessionInput_Protocol
-var StartStreamSessionInput_SignalRequest = &sStartStreamSessionInput_SignalRequest
-var StartStreamSessionInput_ApplicationIdentifier = &sStartStreamSessionInput_ApplicationIdentifier
-var StartStreamSessionInput_UserId = &sStartStreamSessionInput_UserId
-var StartStreamSessionInput_Locations = &sStartStreamSessionInput_Locations
-var StartStreamSessionInput_ConnectionTimeoutSeconds = &sStartStreamSessionInput_ConnectionTimeoutSeconds
-var StartStreamSessionInput_SessionLengthSeconds = &sStartStreamSessionInput_SessionLengthSeconds
-var StartStreamSessionInput_AdditionalLaunchArgs = &sStartStreamSessionInput_AdditionalLaunchArgs
-var StartStreamSessionInput_AdditionalEnvironmentVariables = &sStartStreamSessionInput_AdditionalEnvironmentVariables
-var StartStreamSessionInput_PerformanceStatsConfiguration = &sStartStreamSessionInput_PerformanceStatsConfiguration
-var StartStreamSessionInput_RoleArn = &sStartStreamSessionInput_RoleArn
-var StartStreamSessionInput_DisplayConfiguration = &sStartStreamSessionInput_DisplayConfiguration
-
-var StartStreamSessionOutput = &sStartStreamSessionOutput
-var StartStreamSessionOutput_Arn = &sStartStreamSessionOutput_Arn
-var StartStreamSessionOutput_Description = &sStartStreamSessionOutput_Description
-var StartStreamSessionOutput_StreamGroupId = &sStartStreamSessionOutput_StreamGroupId
-var StartStreamSessionOutput_UserId = &sStartStreamSessionOutput_UserId
-var StartStreamSessionOutput_Status = &sStartStreamSessionOutput_Status
-var StartStreamSessionOutput_StatusReason = &sStartStreamSessionOutput_StatusReason
-var StartStreamSessionOutput_Protocol = &sStartStreamSessionOutput_Protocol
-var StartStreamSessionOutput_Location = &sStartStreamSessionOutput_Location
-var StartStreamSessionOutput_SignalRequest = &sStartStreamSessionOutput_SignalRequest
-var StartStreamSessionOutput_SignalResponse = &sStartStreamSessionOutput_SignalResponse
-var StartStreamSessionOutput_ConnectionTimeoutSeconds = &sStartStreamSessionOutput_ConnectionTimeoutSeconds
-var StartStreamSessionOutput_SessionLengthSeconds = &sStartStreamSessionOutput_SessionLengthSeconds
-var StartStreamSessionOutput_AdditionalLaunchArgs = &sStartStreamSessionOutput_AdditionalLaunchArgs
-var StartStreamSessionOutput_AdditionalEnvironmentVariables = &sStartStreamSessionOutput_AdditionalEnvironmentVariables
-var StartStreamSessionOutput_PerformanceStatsConfiguration = &sStartStreamSessionOutput_PerformanceStatsConfiguration
-var StartStreamSessionOutput_LogFileLocationUri = &sStartStreamSessionOutput_LogFileLocationUri
-var StartStreamSessionOutput_WebSdkProtocolUrl = &sStartStreamSessionOutput_WebSdkProtocolUrl
-var StartStreamSessionOutput_LastUpdatedAt = &sStartStreamSessionOutput_LastUpdatedAt
-var StartStreamSessionOutput_CreatedAt = &sStartStreamSessionOutput_CreatedAt
-var StartStreamSessionOutput_ApplicationArn = &sStartStreamSessionOutput_ApplicationArn
-var StartStreamSessionOutput_ExportFilesMetadata = &sStartStreamSessionOutput_ExportFilesMetadata
-var StartStreamSessionOutput_RoleArn = &sStartStreamSessionOutput_RoleArn
-var StartStreamSessionOutput_DisplayConfiguration = &sStartStreamSessionOutput_DisplayConfiguration
-var StartStreamSessionOutput_ApplicationStartedAt = &sStartStreamSessionOutput_ApplicationStartedAt
-var StartStreamSessionOutput_StreamingStartedAt = &sStartStreamSessionOutput_StreamingStartedAt
-var StartStreamSessionOutput_StreamingEndedAt = &sStartStreamSessionOutput_StreamingEndedAt
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var TerminateStreamSessionInput = &sTerminateStreamSessionInput
-var TerminateStreamSessionInput_Identifier = &sTerminateStreamSessionInput_Identifier
-var TerminateStreamSessionInput_StreamSessionIdentifier = &sTerminateStreamSessionInput_StreamSessionIdentifier
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateApplicationInput = &sUpdateApplicationInput
-var UpdateApplicationInput_Identifier = &sUpdateApplicationInput_Identifier
-var UpdateApplicationInput_Description = &sUpdateApplicationInput_Description
-var UpdateApplicationInput_ApplicationLogPaths = &sUpdateApplicationInput_ApplicationLogPaths
-var UpdateApplicationInput_ApplicationLogOutputUri = &sUpdateApplicationInput_ApplicationLogOutputUri
-
-var UpdateApplicationOutput = &sUpdateApplicationOutput
-var UpdateApplicationOutput_Arn = &sUpdateApplicationOutput_Arn
-var UpdateApplicationOutput_Description = &sUpdateApplicationOutput_Description
-var UpdateApplicationOutput_RuntimeEnvironment = &sUpdateApplicationOutput_RuntimeEnvironment
-var UpdateApplicationOutput_ExecutablePath = &sUpdateApplicationOutput_ExecutablePath
-var UpdateApplicationOutput_ApplicationLogPaths = &sUpdateApplicationOutput_ApplicationLogPaths
-var UpdateApplicationOutput_ApplicationLogOutputUri = &sUpdateApplicationOutput_ApplicationLogOutputUri
-var UpdateApplicationOutput_ApplicationSourceUri = &sUpdateApplicationOutput_ApplicationSourceUri
-var UpdateApplicationOutput_Id = &sUpdateApplicationOutput_Id
-var UpdateApplicationOutput_Status = &sUpdateApplicationOutput_Status
-var UpdateApplicationOutput_StatusReason = &sUpdateApplicationOutput_StatusReason
-var UpdateApplicationOutput_ReplicationStatuses = &sUpdateApplicationOutput_ReplicationStatuses
-var UpdateApplicationOutput_CreatedAt = &sUpdateApplicationOutput_CreatedAt
-var UpdateApplicationOutput_LastUpdatedAt = &sUpdateApplicationOutput_LastUpdatedAt
-var UpdateApplicationOutput_AssociatedStreamGroups = &sUpdateApplicationOutput_AssociatedStreamGroups
-
-var UpdateStreamGroupInput = &sUpdateStreamGroupInput
-var UpdateStreamGroupInput_Identifier = &sUpdateStreamGroupInput_Identifier
-var UpdateStreamGroupInput_LocationConfigurations = &sUpdateStreamGroupInput_LocationConfigurations
-var UpdateStreamGroupInput_Description = &sUpdateStreamGroupInput_Description
-var UpdateStreamGroupInput_DefaultApplicationIdentifier = &sUpdateStreamGroupInput_DefaultApplicationIdentifier
-
-var UpdateStreamGroupOutput = &sUpdateStreamGroupOutput
-var UpdateStreamGroupOutput_Arn = &sUpdateStreamGroupOutput_Arn
-var UpdateStreamGroupOutput_Description = &sUpdateStreamGroupOutput_Description
-var UpdateStreamGroupOutput_DefaultApplication = &sUpdateStreamGroupOutput_DefaultApplication
-var UpdateStreamGroupOutput_LocationStates = &sUpdateStreamGroupOutput_LocationStates
-var UpdateStreamGroupOutput_StreamClass = &sUpdateStreamGroupOutput_StreamClass
-var UpdateStreamGroupOutput_Id = &sUpdateStreamGroupOutput_Id
-var UpdateStreamGroupOutput_Status = &sUpdateStreamGroupOutput_Status
-var UpdateStreamGroupOutput_StatusReason = &sUpdateStreamGroupOutput_StatusReason
-var UpdateStreamGroupOutput_LastUpdatedAt = &sUpdateStreamGroupOutput_LastUpdatedAt
-var UpdateStreamGroupOutput_CreatedAt = &sUpdateStreamGroupOutput_CreatedAt
-var UpdateStreamGroupOutput_ExpiresAt = &sUpdateStreamGroupOutput_ExpiresAt
-var UpdateStreamGroupOutput_AssociatedApplications = &sUpdateStreamGroupOutput_AssociatedApplications
-
-var GameLiftStreams = &smithy.ServiceSchema{Schema: &s_GameLiftStreams, Version: "2018-05-10"}
+var s53bT = s(&i53bT, nil, &t1, kO, &e53bT)
+var srjt3 = s(&irjt3, nil, &t2, kO, &erjt3)
+var s3gdN = s(&i3gdN, nil, &t3, kO, &e3gdN)
+var ssRFn = s(&isRFn, nil, &t4, kO, &esRFn)
+var sLfJ5 = s(&iLfJ5, nil, &t5, kO, &eLfJ5)
+var siQPO = s(&iiQPO, nil, &t6, kO, &eiQPO)
+var sXRyV = s(&iXRyV, nil, &t7, kO, &eXRyV)
+var sE6nC = s(&iE6nC, nil, &t8, kO, &eE6nC)
+var spBuQ = s(&ipBuQ, nil, &t9, kO, &epBuQ)
+var sxOaU = s(&ixOaU, nil, &t10, kO, &exOaU)
+var sn6c2 = s(&in6c2, nil, &t11, kO, &en6c2)
+var s6YBE = s(&i6YBE, nil, &t12, kO, &e6YBE)
+var s25aR = s(&i25aR, nil, &t13, kO, &e25aR)
+var sGr6D = s(&iGr6D, nil, &t14, kO, &eGr6D)
+var s1hyl = s(&i1hyl, nil, &t15, kO, &e1hyl)
+var svyQH = s(&ivyQH, nil, &t16, kO, &evyQH)
+var s18ht = s(&i18ht, nil, &t17, kO, &e18ht)
+var sGe7V = s(&iGe7V, nil, &t18, kO, &eGe7V)
+var s5xRe = s(&i5xRe, nil, &t19, kO, &e5xRe)
+var s36X2 = s(&i36X2, nil, &t20, kO, &e36X2)
+var sr3f0 = s(&ir3f0, nil, &t21, kO, &er3f0)
+var sM9Sf = s(&iM9Sf, nil, &t22, kO, &eM9Sf)
+var sojwr = s(&iojwr, nil, &t23, kO, &eojwr)
+var s01hr = s(&i01hr, nil, &t24, kO, &e01hr)
+var sWK2P = s(&iWK2P, nil, &t25, kO, &eWK2P)
+var sTF9d = s(&iTF9d, nil, &t26, kO, &eTF9d)
+var szp2F = s(&izp2F, nil, &t27, kO, &ezp2F)
+var sdZFM = s(&idZFM, nil, &t28, kO, &edZFM)
+var smJVB = s(&imJVB, nil, &t29, kO, &emJVB)
+var sEPTq = s(&iEPTq, nil, &t30, kO, &eEPTq)
+var ssPvU = s(&isPvU, nil, nil, kV, &esPvU)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sucDE = s(&iucDE, nil, nil, ki, &eucDE)
+var s3Shu = s(&i3Shu, nil, nil, ks, &e3Shu)
+var shgFb = s(&ihgFb, nil, nil, ks, &ehgFb)
+var sU6g2 = s(&iU6g2, &mU6g2, nil, ke, &eU6g2)
+var sxH7k = f("INITIALIZED", &pUnit, nil, nil, kT, &exH7k)
+var sfXJN = f("PROCESSING", &pUnit, nil, nil, kT, &efXJN)
+var sdi7s = f("READY", &pUnit, nil, nil, kT, &edi7s)
+var scHWa = f("DELETING", &pUnit, nil, nil, kT, &ecHWa)
+var s6VXJ = f("ERROR", &pUnit, nil, nil, kT, &e6VXJ)
+var sNk7X = s(&iNk7X, &mNk7X, nil, ke, &eNk7X)
+var sKBaT = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eKBaT)
+var sKvwK = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eKvwK)
+var smcu3 = f("SOURCE_MODIFIED", &pUnit, nil, nil, kT, &emcu3)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var sAUst = f("Arn", &igsCd, nil, nil, ks, &eAUst)
+var sgu6s = f("Id", &itlYD, nil, nil, ks, &egu6s)
+var sGBsC = f("Description", &iaKgY, nil, nil, ks, &eGBsC)
+var sHak8 = f("Status", &iU6g2, &mU6g2, nil, ke, &eHak8)
+var s4ni9 = f("CreatedAt", &pTimestamp, nil, nil, kt, &e4ni9)
+var snAmB = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &enAmB)
+var sGHSW = f("RuntimeEnvironment", &ibNkD, &mbNkD, nil, kT, &eGHSW)
+var sUavB = s(&iUavB, &mUavB, nil, kL, &eUavB)
+var sGyij = f("member", &innph, &mnnph, nil, kT, &eGyij)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var sS6RY = s(&iS6RY, nil, nil, ki, &eS6RY)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t32, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sTqMt = s(&iTqMt, nil, nil, ki, &eTqMt)
+var sXCyM = s(&iXCyM, &mXCyM, nil, kT, &eXCyM)
+var sLZPR = f("Id", &itlYD, nil, nil, ks, &eLZPR)
+var sAGi7 = f("Arn", &ic9eP, nil, nil, ks, &eAGi7)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sMRbF = s(&iMRbF, &mMRbF, nil, kT, &eMRbF)
+var sveai = f("Resolution", &ibp7G, &mbp7G, nil, kT, &eveai)
+var sfwZK = s(&ifwZK, &mfwZK, nil, kM, &efwZK)
+var slIut = f("key", &pString, nil, nil, ks, &elIut)
+var sXpMg = f("value", &pString, nil, nil, ks, &eXpMg)
+var s8zAo = s(&i8zAo, nil, nil, ks, &e8zAo)
+var sleGo = s(&ileGo, &mleGo, nil, kT, &eleGo)
+var sBaBn = f("Status", &iqxRu, &mqxRu, nil, ke, &eBaBn)
+var s2y9M = f("StatusReason", &iHc1q, nil, nil, ks, &e2y9M)
+var s3EBZ = f("OutputUri", &iPmjH, nil, nil, ks, &e3EBZ)
+var sHc1q = s(&iHc1q, nil, nil, ks, &eHc1q)
+var sqxRu = s(&iqxRu, &mqxRu, nil, ke, &eqxRu)
+var sCA94 = f("SUCCEEDED", &pUnit, nil, nil, kT, &eCA94)
+var sai8i = f("FAILED", &pUnit, nil, nil, kT, &eai8i)
+var s2FoS = f("PENDING", &pUnit, nil, nil, kT, &e2FoS)
+var swNGZ = s(&iwNGZ, nil, nil, ks, &ewNGZ)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var s33Tl = s(&i33Tl, &m33Tl, nil, kL, &e33Tl)
+var sJvh8 = f("member", &ivDVM, nil, nil, ks, &eJvh8)
+var s53AV = s(&i53AV, &m53AV, nil, kL, &e53AV)
+var sdw5f = f("member", &pString, nil, nil, ks, &edw5f)
+var sXW48 = s(&iXW48, nil, &t33, ks, &eXW48)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var sm8bX = s(&im8bX, &mm8bX, nil, kL, &em8bX)
+var sOL1A = f("member", &igsCd, nil, nil, ks, &eOL1A)
+var sw1MU = s(&iw1MU, &mw1MU, &t34, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sHgU6 = s(&iHgU6, nil, nil, ks, &eHgU6)
+var sk6hQ = s(&ik6hQ, &mk6hQ, nil, kL, &ek6hQ)
+var sEqKv = f("member", &iHgU6, nil, nil, ks, &eEqKv)
+var sjjN4 = s(&ijjN4, &mjjN4, nil, kT, &ejjN4)
+var s0d3S = f("LocationName", &ioxeE, nil, nil, ks, &e0d3S)
+var sXxHU = f("AlwaysOnCapacity", &iucDE, nil, nil, ki, &eXxHU)
+var s0Drw = f("OnDemandCapacity", &iXNJ8, nil, nil, ki, &e0Drw)
+var skQCg = f("TargetIdleCapacity", &ixPDH, nil, nil, ki, &ekQCg)
+var sqdtL = f("MaximumCapacity", &iqgxS, nil, nil, ki, &eqdtL)
+var s93Xl = f("VpcTransitConfiguration", &i01VN, &m01VN, nil, kT, &e93Xl)
+var seCfi = s(&ieCfi, &meCfi, nil, kL, &eeCfi)
+var s0a7g = f("member", &ijjN4, &mjjN4, nil, kT, &e0a7g)
+var svnSc = s(&ivnSc, &mvnSc, nil, kL, &evnSc)
+var sOI8p = f("member", &ioxeE, nil, nil, ks, &eOI8p)
+var soxeE = s(&ioxeE, nil, nil, ks, &eoxeE)
+var s8Rjn = s(&i8Rjn, &m8Rjn, nil, kL, &e8Rjn)
+var sXPfn = f("member", &pString, nil, nil, ks, &eXPfn)
+var sbdez = s(&ibdez, &mbdez, nil, kT, &ebdez)
+var sH1ce = f("LocationName", &ioxeE, nil, nil, ks, &eH1ce)
+var sWKYW = f("Status", &iRtsK, &mRtsK, nil, ke, &eWKYW)
+var s40VW = f("AlwaysOnCapacity", &iucDE, nil, nil, ki, &e40VW)
+var sFmZ6 = f("OnDemandCapacity", &iXNJ8, nil, nil, ki, &eFmZ6)
+var sKf2T = f("TargetIdleCapacity", &ixPDH, nil, nil, ki, &eKf2T)
+var sZBDq = f("MaximumCapacity", &iqgxS, nil, nil, ki, &eZBDq)
+var s8ecp = f("RequestedCapacity", &iS6RY, nil, nil, ki, &e8ecp)
+var sPDAS = f("AllocatedCapacity", &iS6RY, nil, nil, ki, &ePDAS)
+var sggAa = f("IdleCapacity", &iS6RY, nil, nil, ki, &eggAa)
+var sm6V6 = f("InternalVpcIpv4CidrBlock", &iHgU6, nil, nil, ks, &em6V6)
+var sA4xe = f("VpcTransitConfiguration", &in9Oi, &mn9Oi, nil, kT, &eA4xe)
+var spryR = s(&ipryR, &mpryR, nil, kL, &epryR)
+var sAgoC = f("member", &ibdez, &mbdez, nil, kT, &eAgoC)
+var sqgxS = s(&iqgxS, nil, nil, ki, &eqgxS)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sXNJ8 = s(&iXNJ8, nil, nil, ki, &eXNJ8)
+var sPmjH = s(&iPmjH, nil, nil, ks, &ePmjH)
+var sLXg1 = s(&iLXg1, &mLXg1, nil, kT, &eLXg1)
+var sp2XD = f("SharedWithClient", &pBoolean, nil, nil, kz, &ep2XD)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var swSVS = f("WEBRTC", &pUnit, nil, nil, kT, &ewSVS)
+var sWkT4 = s(&iWkT4, nil, nil, ki, &eWkT4)
+var snHC0 = s(&inHC0, &mnHC0, nil, kT, &enHC0)
+var sPnE9 = f("Location", &ioxeE, nil, nil, ks, &ePnE9)
+var spdrb = f("Status", &i5GFV, &m5GFV, nil, ke, &epdrb)
+var srerW = s(&irerW, &mrerW, nil, kL, &ererW)
+var sZg31 = f("member", &inHC0, &mnHC0, nil, kT, &eZg31)
+var s5GFV = s(&i5GFV, &m5GFV, nil, ke, &e5GFV)
+var s1H38 = f("REPLICATING", &pUnit, nil, nil, kT, &e1H38)
+var sVkZ9 = f("COMPLETED", &pUnit, nil, nil, kT, &eVkZ9)
+var sbp7G = s(&ibp7G, &mbp7G, nil, kT, &ebp7G)
+var s61b8 = f("Width", &iqmKG, nil, nil, ki, &e61b8)
+var swIPK = f("Height", &ifjeb, nil, nil, ki, &ewIPK)
+var sfjeb = s(&ifjeb, nil, nil, ki, &efjeb)
+var sqmKG = s(&iqmKG, nil, nil, ki, &eqmKG)
+var svunP = s(&ivunP, &mvunP, &t35, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sWjJm = s(&iWjJm, &mWjJm, nil, ke, &eWjJm)
+var sqC5L = f("REVOKE_URL", &pUnit, nil, nil, kT, &eqC5L)
+var slfRT = f("REVOKE_AND_TERMINATE_SESSIONS", &pUnit, nil, nil, kT, &elfRT)
+var sbNkD = s(&ibNkD, &mbNkD, nil, kT, &ebNkD)
+var sTRcv = f("Type", &iCYDM, &mCYDM, nil, ke, &eTRcv)
+var sKVfy = f("Version", &iqecB, nil, nil, ks, &eKVfy)
+var sCYDM = s(&iCYDM, &mCYDM, nil, ke, &eCYDM)
+var s6ZZy = f("PROTON", &pUnit, nil, nil, kT, &e6ZZy)
+var sKIYs = f("WINDOWS", &pUnit, nil, nil, kT, &eKIYs)
+var s5dbv = f("UBUNTU", &pUnit, nil, nil, kT, &e5dbv)
+var sqecB = s(&iqecB, nil, nil, ks, &eqecB)
+var s0a0b = s(&i0a0b, &m0a0b, &t36, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var swM1P = s(&iwM1P, nil, nil, ki, &ewM1P)
+var sAJf6 = s(&iAJf6, &mAJf6, nil, ke, &eAJf6)
+var stQGa = f("INITIALIZED", &pUnit, nil, nil, kT, &etQGa)
+var sNGek = f("PROCESSING", &pUnit, nil, nil, kT, &eNGek)
+var sL7EL = f("READY", &pUnit, nil, nil, kT, &eL7EL)
+var s5Okr = f("DELETING", &pUnit, nil, nil, kT, &e5Okr)
+var sQJ74 = f("ERROR", &pUnit, nil, nil, kT, &eQJ74)
+var s1s05 = s(&i1s05, &m1s05, nil, kT, &e1s05)
+var s9tjI = f("Identifier", &igsCd, nil, nil, ks, &e9tjI)
+var s2hMl = f("ApplicationArn", &ic9eP, nil, nil, ks, &e2hMl)
+var s86Fp = f("Status", &iAJf6, &mAJf6, nil, ke, &e86Fp)
+var sqrJw = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &eqrJw)
+var sARWY = f("StorageBytes", &pLong, nil, nil, kl, &eARWY)
+var shaZV = f("AssociatedStreamGroups", &iz0F0, &mz0F0, nil, kL, &ehaZV)
+var sNTkK = s(&iNTkK, &mNTkK, nil, kL, &eNTkK)
+var sOG07 = f("member", &i1s05, &m1s05, nil, kT, &eOG07)
+var ssn0b = s(&isn0b, nil, &t33, ks, &esn0b)
+var sfojB = s(&ifojB, nil, &t33, ks, &efojB)
+var sDpzI = s(&iDpzI, &mDpzI, nil, ke, &eDpzI)
+var s630S = f("gen4n_high", &pUnit, nil, nil, kT, &e630S)
+var sLiks = f("gen4n_ultra", &pUnit, nil, nil, kT, &eLiks)
+var sD5aV = f("gen4n_win2022", &pUnit, nil, nil, kT, &eD5aV)
+var sxbT7 = f("gen5n_high", &pUnit, nil, nil, kT, &exbT7)
+var sQj4r = f("gen5n_ultra", &pUnit, nil, nil, kT, &eQj4r)
+var svSse = f("gen5n_win2022", &pUnit, nil, nil, kT, &evSse)
+var scwb3 = f("gen6n_small", &pUnit, nil, nil, kT, &ecwb3)
+var skPZ5 = f("gen6n_medium", &pUnit, nil, nil, kT, &ekPZ5)
+var st9dr = f("gen6n_high", &pUnit, nil, nil, kT, &et9dr)
+var s7xRa = f("gen6n_ultra", &pUnit, nil, nil, kT, &e7xRa)
+var smELi = f("gen6n_ultra_win2022", &pUnit, nil, nil, kT, &emELi)
+var sOerV = f("gen6n_pro", &pUnit, nil, nil, kT, &eOerV)
+var s3MbC = f("gen6n_pro_win2022", &pUnit, nil, nil, kT, &e3MbC)
+var sqARi = f("gen6n_small_win2022", &pUnit, nil, nil, kT, &eqARi)
+var s5Ma6 = f("gen6n_medium_win2022", &pUnit, nil, nil, kT, &e5Ma6)
+var svD7f = f("gen6e_pro", &pUnit, nil, nil, kT, &evD7f)
+var skt06 = f("gen6e_pro_win2022", &pUnit, nil, nil, kT, &ekt06)
+var sRtsK = s(&iRtsK, &mRtsK, nil, ke, &eRtsK)
+var sHFAG = f("ACTIVATING", &pUnit, nil, nil, kT, &eHFAG)
+var s4N17 = f("ACTIVE", &pUnit, nil, nil, kT, &e4N17)
+var sH4ZD = f("ERROR", &pUnit, nil, nil, kT, &eH4ZD)
+var s30A4 = f("REMOVING", &pUnit, nil, nil, kT, &e30A4)
+var sEDxS = s(&iEDxS, &mEDxS, nil, ke, &eEDxS)
+var s4ag5 = f("ACTIVATING", &pUnit, nil, nil, kT, &e4ag5)
+var sGFyZ = f("UPDATING_LOCATIONS", &pUnit, nil, nil, kT, &eGFyZ)
+var sS1iI = f("ACTIVE", &pUnit, nil, nil, kT, &eS1iI)
+var sNOkz = f("ACTIVE_WITH_ERRORS", &pUnit, nil, nil, kT, &eNOkz)
+var sl9QE = f("ERROR", &pUnit, nil, nil, kT, &el9QE)
+var s8GNX = f("DELETING", &pUnit, nil, nil, kT, &e8GNX)
+var stORl = f("EXPIRED", &pUnit, nil, nil, kT, &etORl)
+var seCaF = s(&ieCaF, &meCaF, nil, ke, &eeCaF)
+var s7153 = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e7153)
+var sRHug = f("NO_AVAILABLE_INSTANCES", &pUnit, nil, nil, kT, &eRHug)
+var sAOGU = s(&iAOGU, &mAOGU, nil, kT, &eAOGU)
+var sTJjY = f("Arn", &igsCd, nil, nil, ks, &eTJjY)
+var sfM5c = f("Id", &itlYD, nil, nil, ks, &efM5c)
+var sHVUL = f("Description", &iaKgY, nil, nil, ks, &eHVUL)
+var sboQm = f("DefaultApplication", &iXCyM, &mXCyM, nil, kT, &eboQm)
+var sD7V7 = f("StreamClass", &iDpzI, &mDpzI, nil, ke, &eD7V7)
+var s9ewD = f("Status", &iEDxS, &mEDxS, nil, ke, &e9ewD)
+var sk9Ta = f("CreatedAt", &pTimestamp, nil, nil, kt, &ek9Ta)
+var siUs8 = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &eiUs8)
+var sRdi6 = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eRdi6)
+var s9qLb = s(&i9qLb, &m9qLb, nil, kL, &e9qLb)
+var sN7jY = f("member", &iAOGU, &mAOGU, nil, kT, &eN7jY)
+var sBzYj = s(&iBzYj, &mBzYj, &t32, kT, &eBzYj)
+var sFx1T = f("Message", &pString, nil, nil, ks, &eFx1T)
+var sr62K = s(&ir62K, &mr62K, nil, ke, &er62K)
+var shVXM = f("ACTIVATING", &pUnit, nil, nil, kT, &ehVXM)
+var syzfT = f("ACTIVE", &pUnit, nil, nil, kT, &eyzfT)
+var s1C9v = f("CONNECTED", &pUnit, nil, nil, kT, &e1C9v)
+var shhS4 = f("PENDING_CLIENT_RECONNECTION", &pUnit, nil, nil, kT, &ehhS4)
+var s20ZM = f("RECONNECTING", &pUnit, nil, nil, kT, &e20ZM)
+var scN5m = f("TERMINATING", &pUnit, nil, nil, kT, &ecN5m)
+var sn4fI = f("TERMINATED", &pUnit, nil, nil, kT, &en4fI)
+var s07ii = f("ERROR", &pUnit, nil, nil, kT, &e07ii)
+var s6I1r = s(&i6I1r, &m6I1r, nil, ke, &e6I1r)
+var s93dV = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e93dV)
+var sBpls = f("INVALID_SIGNAL_REQUEST", &pUnit, nil, nil, kT, &eBpls)
+var s59Bj = f("PLACEMENT_TIMEOUT", &pUnit, nil, nil, kT, &e59Bj)
+var s214Q = f("APP_LOG_S3_DESTINATION_ERROR", &pUnit, nil, nil, kT, &e214Q)
+var seVAz = f("ASSUME_ROLE_FAILED", &pUnit, nil, nil, kT, &eeVAz)
+var suelZ = f("APPLICATION_EXIT", &pUnit, nil, nil, kT, &euelZ)
+var sMFTp = f("CONNECTION_TIMEOUT", &pUnit, nil, nil, kT, &eMFTp)
+var spKve = f("RECONNECTION_TIMEOUT", &pUnit, nil, nil, kT, &epKve)
+var sc1Yg = f("MAX_SESSION_LENGTH_TIMEOUT", &pUnit, nil, nil, kT, &ec1Yg)
+var sALm9 = f("IDLE_TIMEOUT", &pUnit, nil, nil, kT, &eALm9)
+var s6jAX = f("API_TERMINATED", &pUnit, nil, nil, kT, &e6jAX)
+var su4Kj = s(&iu4Kj, nil, &t33, ks, &eu4Kj)
+var smYpt = s(&imYpt, &mmYpt, nil, kT, &emYpt)
+var sNm4P = f("Arn", &ic9eP, nil, nil, ks, &eNm4P)
+var spbVC = f("UserId", &iS4SE, nil, nil, ks, &epbVC)
+var sAk5K = f("Status", &ir62K, &mr62K, nil, ke, &eAk5K)
+var sE1P7 = f("StatusReason", &i6I1r, &m6I1r, nil, ke, &eE1P7)
+var scmXa = f("Protocol", &ifxsP, &mfxsP, nil, ke, &ecmXa)
+var soESf = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &eoESf)
+var sAxmn = f("CreatedAt", &pTimestamp, nil, nil, kt, &eAxmn)
+var sLO0m = f("ApplicationArn", &ic9eP, nil, nil, ks, &eLO0m)
+var su9PO = f("ExportFilesMetadata", &ileGo, &mleGo, nil, kT, &eu9PO)
+var sbwgt = f("Location", &ioxeE, nil, nil, ks, &ebwgt)
+var sBlBH = f("RoleArn", &iXW48, nil, &t37, ks, &eBlBH)
+var sN6EO = s(&iN6EO, &mN6EO, nil, kL, &eN6EO)
+var sBJiS = f("member", &imYpt, &mmYpt, nil, kT, &eBJiS)
+var shbju = s(&ihbju, nil, nil, ks, &ehbju)
+var swMRH = s(&iwMRH, &mwMRH, nil, ke, &ewMRH)
+var sEoY9 = f("ACTIVE", &pUnit, nil, nil, kT, &eEoY9)
+var siram = f("EXPIRED", &pUnit, nil, nil, kT, &eiram)
+var seukU = f("REVOKED", &pUnit, nil, nil, kT, &eeukU)
+var s2hpL = f("LIMIT_REACHED", &pUnit, nil, nil, kT, &e2hpL)
+var sYFyt = s(&iYFyt, &mYFyt, nil, ke, &eYFyt)
+var sbNkJ = f("USER_REVOKED", &pUnit, nil, nil, kT, &ebNkJ)
+var seGNs = f("REVOKED_AND_TERMINATING_SESSIONS", &pUnit, nil, nil, kT, &eeGNs)
+var s2FW7 = f("REVOKED_AND_SESSIONS_TERMINATED", &pUnit, nil, nil, kT, &e2FW7)
+var sGfI9 = f("STREAM_GROUP_DELETED", &pUnit, nil, nil, kT, &eGfI9)
+var s6C0Z = f("APPLICATION_DELETED", &pUnit, nil, nil, kT, &e6C0Z)
+var sah5S = s(&iah5S, &mah5S, nil, kT, &eah5S)
+var sM2qL = f("Arn", &ic9eP, nil, nil, ks, &eM2qL)
+var sPjEl = f("StreamUrlId", &itlYD, nil, nil, ks, &ePjEl)
+var spmNi = f("StreamUrl", &iu4Kj, nil, &t37, ks, &epmNi)
+var svP9X = f("Status", &iwMRH, &mwMRH, nil, ke, &evP9X)
+var snHsf = f("StatusReason", &iYFyt, &mYFyt, nil, ke, &enHsf)
+var sUYlL = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eUYlL)
+var synP0 = f("CreatedAt", &pTimestamp, nil, nil, kt, &eynP0)
+var scqU4 = f("UsageLimit", &iEhCp, nil, nil, ki, &ecqU4)
+var sABrw = f("RemainingUses", &iWkT4, nil, nil, ki, &eABrw)
+var sxwzD = f("StreamGroupArn", &ic9eP, nil, nil, ks, &exwzD)
+var sqahw = f("ApplicationArn", &ic9eP, nil, nil, ks, &eqahw)
+var srEzf = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &erEzf)
+var sHPH3 = f("Description", &iaKgY, nil, nil, ks, &eHPH3)
+var sccWL = s(&iccWL, &mccWL, nil, kL, &eccWL)
+var sVgvm = f("member", &iah5S, &mah5S, nil, kT, &eVgvm)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sxPDH = s(&ixPDH, nil, nil, ki, &exPDH)
+var sOkKV = s(&iOkKV, &mOkKV, &t38, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var shLou = s(&ihLou, nil, &t33, ks, &ehLou)
+var s5AJH = s(&i5AJH, nil, nil, ki, &e5AJH)
+var sEhCp = s(&iEhCp, nil, nil, ki, &eEhCp)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sOfYK = s(&iOfYK, &mOfYK, &t39, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var s01VN = s(&i01VN, &m01VN, nil, kT, &e01VN)
+var smmId = f("VpcId", &ibhaQ, nil, nil, ks, &emmId)
+var sM3IR = f("Ipv4CidrBlocks", &ik6hQ, &mk6hQ, nil, kL, &eM3IR)
+var sn9Oi = s(&in9Oi, &mn9Oi, nil, kT, &en9Oi)
+var sFBhz = f("VpcId", &ibhaQ, nil, nil, ks, &eFBhz)
+var srndz = f("Ipv4CidrBlocks", &ik6hQ, &mk6hQ, nil, kL, &erndz)
+var sUrNU = f("TransitGatewayId", &pString, nil, nil, ks, &eUrNU)
+var ssygQ = f("TransitGatewayResourceShareArn", &pString, nil, nil, ks, &esygQ)
+var s2h84 = s(&i2h84, nil, nil, ks, &e2h84)
+var sWQIu = s(&iWQIu, &mWQIu, nil, kT, &eWQIu)
+var s6Kol = f("Identifier", &igsCd, nil, &t40, ks, &e6Kol)
+var sCd7p = f("LocationConfigurations", &ieCfi, &meCfi, nil, kL, &eCd7p)
+var sFDmP = s(&iFDmP, &mFDmP, nil, kT, &eFDmP)
+var sMlQP = f("Identifier", &igsCd, nil, nil, ks, &eMlQP)
+var sgJzr = f("Locations", &ipryR, &mpryR, nil, kL, &egJzr)
+var s8ZDQ = s(&i8ZDQ, &m8ZDQ, nil, kT, &e8ZDQ)
+var sx4rP = f("Identifier", &igsCd, nil, &t40, ks, &ex4rP)
+var sLoGW = f("ApplicationIdentifiers", &im8bX, &mm8bX, nil, kL, &eLoGW)
+var s9PGL = s(&i9PGL, &m9PGL, nil, kT, &e9PGL)
+var skkwt = f("Arn", &ic9eP, nil, nil, ks, &ekkwt)
+var s8fCW = f("ApplicationArns", &iz0F0, &mz0F0, nil, kL, &e8fCW)
+var sInCT = s(&iInCT, &mInCT, nil, kT, &eInCT)
+var sbtaL = f("Description", &iaKgY, nil, nil, ks, &ebtaL)
+var sQ6mh = f("RuntimeEnvironment", &ibNkD, &mbNkD, nil, kT, &eQ6mh)
+var sYYz0 = f("ExecutablePath", &i8zAo, nil, nil, ks, &eYYz0)
+var siKbr = f("ApplicationSourceUri", &ihgFb, nil, nil, ks, &eiKbr)
+var sVkYS = f("ApplicationLogPaths", &i33Tl, &m33Tl, nil, kL, &eVkYS)
+var skq2q = f("ApplicationLogOutputUri", &i3Shu, nil, nil, ks, &ekq2q)
+var sXH2j = f("Tags", &ioKcR, &moKcR, nil, kM, &eXH2j)
+var sjk9a = f("ClientToken", &iMQq9, nil, nil, ks, &ejk9a)
+var sa9kL = s(&ia9kL, &ma9kL, nil, kT, &ea9kL)
+var slAR4 = f("Arn", &igsCd, nil, nil, ks, &elAR4)
+var sc9C6 = f("Description", &iaKgY, nil, nil, ks, &ec9C6)
+var saXkF = f("RuntimeEnvironment", &ibNkD, &mbNkD, nil, kT, &eaXkF)
+var scEUA = f("ExecutablePath", &i8zAo, nil, nil, ks, &ecEUA)
+var s8QOV = f("ApplicationLogPaths", &i33Tl, &m33Tl, nil, kL, &e8QOV)
+var sjiuD = f("ApplicationLogOutputUri", &i3Shu, nil, nil, ks, &ejiuD)
+var sfu9R = f("ApplicationSourceUri", &ihgFb, nil, nil, ks, &efu9R)
+var sKBaY = f("Id", &itlYD, nil, nil, ks, &eKBaY)
+var sVnip = f("Status", &iU6g2, &mU6g2, nil, ke, &eVnip)
+var sTITA = f("StatusReason", &iNk7X, &mNk7X, nil, ke, &eTITA)
+var sZHvI = f("ReplicationStatuses", &irerW, &mrerW, nil, kL, &eZHvI)
+var sCmBd = f("CreatedAt", &pTimestamp, nil, nil, kt, &eCmBd)
+var s1PlT = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &e1PlT)
+var sCzSZ = f("AssociatedStreamGroups", &iz0F0, &mz0F0, nil, kL, &eCzSZ)
+var styeA = s(&ityeA, &mtyeA, nil, kT, &etyeA)
+var ssrJB = f("Description", &iaKgY, nil, nil, ks, &esrJB)
+var sWONC = f("StreamClass", &iDpzI, &mDpzI, nil, ke, &eWONC)
+var sB7zn = f("DefaultApplicationIdentifier", &igsCd, nil, nil, ks, &eB7zn)
+var sbpuW = f("LocationConfigurations", &ieCfi, &meCfi, nil, kL, &ebpuW)
+var sbk17 = f("Tags", &ioKcR, &moKcR, nil, kM, &ebk17)
+var sBdM1 = f("ClientToken", &iMQq9, nil, nil, ks, &eBdM1)
+var s8n3B = s(&i8n3B, &m8n3B, nil, kT, &e8n3B)
+var sMbQH = f("Arn", &igsCd, nil, nil, ks, &eMbQH)
+var sjnZq = f("Description", &iaKgY, nil, nil, ks, &ejnZq)
+var s9xCk = f("DefaultApplication", &iXCyM, &mXCyM, nil, kT, &e9xCk)
+var sAxJl = f("LocationStates", &ipryR, &mpryR, nil, kL, &eAxJl)
+var szXHS = f("StreamClass", &iDpzI, &mDpzI, nil, ke, &ezXHS)
+var sk19X = f("Id", &itlYD, nil, nil, ks, &ek19X)
+var s609w = f("Status", &iEDxS, &mEDxS, nil, ke, &e609w)
+var sLbLO = f("StatusReason", &ieCaF, &meCaF, nil, ke, &eLbLO)
+var sMBfp = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &eMBfp)
+var sIaeT = f("CreatedAt", &pTimestamp, nil, nil, kt, &eIaeT)
+var so6zT = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eo6zT)
+var sNfG4 = f("AssociatedApplications", &iz0F0, &mz0F0, nil, kL, &eNfG4)
+var spjTU = s(&ipjTU, &mpjTU, nil, kT, &epjTU)
+var sMbdY = f("Identifier", &igsCd, nil, &t40, ks, &eMbdY)
+var s1Ejw = f("StreamSessionIdentifier", &igsCd, nil, &t40, ks, &e1Ejw)
+var sSRpd = s(&iSRpd, &mSRpd, nil, kT, &eSRpd)
+var skvRw = f("SessionId", &im8VT, nil, nil, ks, &ekvRw)
+var scxGJ = f("StreamUrl", &ihbju, nil, nil, ks, &ecxGJ)
+var sZGwM = f("TokenValue", &ihLou, nil, &t37, ks, &eZGwM)
+var sCrBX = s(&iCrBX, &mCrBX, nil, kT, &eCrBX)
+var sFkNn = f("ClientToken", &iMQq9, nil, nil, ks, &eFkNn)
+var sNzmd = f("Identifier", &igsCd, nil, &t40, ks, &eNzmd)
+var sdYsT = f("StreamSessionIdentifier", &igsCd, nil, &t40, ks, &edYsT)
+var siPNy = f("SignalRequest", &isn0b, nil, &t37, ks, &eiPNy)
+var sEGP4 = s(&iEGP4, &mEGP4, nil, kT, &eEGP4)
+var soqo4 = f("SignalResponse", &ifojB, nil, &t37, ks, &eoqo4)
+var sdX4d = s(&idX4d, &mdX4d, nil, kT, &edX4d)
+var sFUdT = f("Identifier", &igsCd, nil, &t40, ks, &eFUdT)
+var sQtyX = f("ApplicationIdentifier", &igsCd, nil, nil, ks, &eQtyX)
+var sFrCv = f("Protocol", &ifxsP, &mfxsP, nil, ke, &eFrCv)
+var siCtx = f("UrlExpiresAfterMinutes", &i5AJH, nil, nil, ki, &eiCtx)
+var suPUC = f("UsageLimit", &iEhCp, nil, nil, ki, &euPUC)
+var sdBaS = f("Description", &iaKgY, nil, nil, ks, &edBaS)
+var srEq3 = f("Locations", &ivnSc, &mvnSc, nil, kL, &erEq3)
+var sJWqz = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &eJWqz)
+var sV7DO = f("AdditionalLaunchArgs", &i53AV, &m53AV, nil, kL, &eV7DO)
+var skDSI = f("AdditionalEnvironmentVariables", &ifwZK, &mfwZK, nil, kM, &ekDSI)
+var sg8Vv = f("RoleArn", &iXW48, nil, &t37, ks, &eg8Vv)
+var sMAPp = f("DisplayConfiguration", &iMRbF, &mMRbF, nil, kT, &eMAPp)
+var sBydZ = f("ClientToken", &iMQq9, nil, nil, ks, &eBydZ)
+var s3hFX = s(&i3hFX, &m3hFX, nil, kT, &e3hFX)
+var stTzS = f("Arn", &ic9eP, nil, nil, ks, &etTzS)
+var syne7 = f("StreamUrlId", &itlYD, nil, nil, ks, &eyne7)
+var s6GkW = f("StreamUrl", &iu4Kj, nil, &t37, ks, &e6GkW)
+var siLfI = f("Status", &iwMRH, &mwMRH, nil, ke, &eiLfI)
+var sw0cd = f("StatusReason", &iYFyt, &mYFyt, nil, ke, &ew0cd)
+var sdvx9 = f("ExpiresAt", &pTimestamp, nil, nil, kt, &edvx9)
+var sAf0E = f("CreatedAt", &pTimestamp, nil, nil, kt, &eAf0E)
+var sNwth = f("UsageLimit", &iEhCp, nil, nil, ki, &eNwth)
+var sAa6L = f("RemainingUses", &iWkT4, nil, nil, ki, &eAa6L)
+var scfG4 = f("StreamGroupArn", &ic9eP, nil, nil, ks, &ecfG4)
+var sICRg = f("ApplicationArn", &ic9eP, nil, nil, ks, &eICRg)
+var sHzoq = f("Protocol", &ifxsP, &mfxsP, nil, ke, &eHzoq)
+var sEnXo = f("Locations", &ivnSc, &mvnSc, nil, kL, &eEnXo)
+var serIP = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &eerIP)
+var sBSIs = f("Description", &iaKgY, nil, nil, ks, &eBSIs)
+var s9ogj = f("AdditionalLaunchArgs", &i53AV, &m53AV, nil, kL, &e9ogj)
+var scrd3 = f("AdditionalEnvironmentVariables", &ifwZK, &mfwZK, nil, kM, &ecrd3)
+var s2K2P = f("RoleArn", &iXW48, nil, &t37, ks, &e2K2P)
+var s2a7o = f("DisplayConfiguration", &iMRbF, &mMRbF, nil, kT, &e2a7o)
+var syeFg = s(&iyeFg, &myeFg, nil, kT, &eyeFg)
+var sBBqc = f("Identifier", &igsCd, nil, &t40, ks, &eBBqc)
+var svpMI = s(&ivpMI, &mvpMI, nil, kT, &evpMI)
+var sMu98 = f("Identifier", &igsCd, nil, &t40, ks, &eMu98)
+var s38BH = s(&i38BH, &m38BH, nil, kT, &e38BH)
+var sjXEb = f("Identifier", &igsCd, nil, &t40, ks, &ejXEb)
+var sxDk3 = f("ApplicationIdentifiers", &im8bX, &mm8bX, nil, kL, &exDk3)
+var svh3o = s(&ivh3o, &mvh3o, nil, kT, &evh3o)
+var sae5U = f("Arn", &ic9eP, nil, nil, ks, &eae5U)
+var sU3aT = f("ApplicationArns", &iz0F0, &mz0F0, nil, kL, &eU3aT)
+var ss3So = s(&is3So, &ms3So, nil, kT, &es3So)
+var sZH2J = f("Identifier", &igsCd, nil, &t40, ks, &eZH2J)
+var sRloq = f("StreamSessionIdentifier", &igsCd, nil, &t40, ks, &eRloq)
+var sF0kd = f("OutputUri", &iPmjH, nil, nil, ks, &eF0kd)
+var se2Kj = s(&ie2Kj, nil, nil, kT, &ee2Kj)
+var sC1yU = s(&iC1yU, &mC1yU, nil, kT, &eC1yU)
+var sjmlz = f("Identifier", &igsCd, nil, &t40, ks, &ejmlz)
+var sWKuD = s(&iWKuD, &mWKuD, nil, kT, &eWKuD)
+var sZSqI = f("Arn", &igsCd, nil, nil, ks, &eZSqI)
+var sRNJU = f("Description", &iaKgY, nil, nil, ks, &eRNJU)
+var sC4oB = f("RuntimeEnvironment", &ibNkD, &mbNkD, nil, kT, &eC4oB)
+var s22Zk = f("ExecutablePath", &i8zAo, nil, nil, ks, &e22Zk)
+var sickC = f("ApplicationLogPaths", &i33Tl, &m33Tl, nil, kL, &eickC)
+var ssBHh = f("ApplicationLogOutputUri", &i3Shu, nil, nil, ks, &esBHh)
+var sIrPj = f("ApplicationSourceUri", &ihgFb, nil, nil, ks, &eIrPj)
+var sMQsE = f("Id", &itlYD, nil, nil, ks, &eMQsE)
+var sfHZp = f("Status", &iU6g2, &mU6g2, nil, ke, &efHZp)
+var sAB5Y = f("StatusReason", &iNk7X, &mNk7X, nil, ke, &eAB5Y)
+var s4yTk = f("ReplicationStatuses", &irerW, &mrerW, nil, kL, &e4yTk)
+var sGNS6 = f("CreatedAt", &pTimestamp, nil, nil, kt, &eGNS6)
+var s8q2l = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &e8q2l)
+var s23zm = f("AssociatedStreamGroups", &iz0F0, &mz0F0, nil, kL, &e23zm)
+var sxnIA = s(&ixnIA, &mxnIA, nil, kT, &exnIA)
+var sFw1a = f("Identifier", &igsCd, nil, &t40, ks, &eFw1a)
+var ssAdN = s(&isAdN, &msAdN, nil, kT, &esAdN)
+var sUAb1 = f("Arn", &igsCd, nil, nil, ks, &eUAb1)
+var soJjU = f("Description", &iaKgY, nil, nil, ks, &eoJjU)
+var s92An = f("DefaultApplication", &iXCyM, &mXCyM, nil, kT, &e92An)
+var sJqAX = f("LocationStates", &ipryR, &mpryR, nil, kL, &eJqAX)
+var som37 = f("StreamClass", &iDpzI, &mDpzI, nil, ke, &eom37)
+var sbX95 = f("Id", &itlYD, nil, nil, ks, &ebX95)
+var sTQ9u = f("Status", &iEDxS, &mEDxS, nil, ke, &eTQ9u)
+var sIsFG = f("StatusReason", &ieCaF, &meCaF, nil, ke, &eIsFG)
+var sjXZq = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &ejXZq)
+var sVF36 = f("CreatedAt", &pTimestamp, nil, nil, kt, &eVF36)
+var sLACP = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eLACP)
+var sXD41 = f("AssociatedApplications", &iz0F0, &mz0F0, nil, kL, &eXD41)
+var sH7PG = s(&iH7PG, &mH7PG, nil, kT, &eH7PG)
+var sBVP5 = f("Identifier", &igsCd, nil, &t40, ks, &eBVP5)
+var s4PBD = f("StreamSessionIdentifier", &igsCd, nil, &t40, ks, &e4PBD)
+var sSVaK = s(&iSVaK, &mSVaK, nil, kT, &eSVaK)
+var s8lQl = f("Arn", &ic9eP, nil, nil, ks, &e8lQl)
+var sgbkP = f("Description", &iaKgY, nil, nil, ks, &egbkP)
+var smAPW = f("StreamGroupId", &itlYD, nil, nil, ks, &emAPW)
+var scYRu = f("UserId", &iS4SE, nil, nil, ks, &ecYRu)
+var sMpQI = f("Status", &ir62K, &mr62K, nil, ke, &eMpQI)
+var scw1T = f("StatusReason", &i6I1r, &m6I1r, nil, ke, &ecw1T)
+var sXvCH = f("Protocol", &ifxsP, &mfxsP, nil, ke, &eXvCH)
+var sNsxq = f("Location", &ioxeE, nil, nil, ks, &eNsxq)
+var sjKIO = f("SignalRequest", &isn0b, nil, &t37, ks, &ejKIO)
+var sp6CB = f("SignalResponse", &ifojB, nil, &t37, ks, &ep6CB)
+var sa6xk = f("ConnectionTimeoutSeconds", &iTqMt, nil, nil, ki, &ea6xk)
+var skrc5 = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &ekrc5)
+var sfjV2 = f("AdditionalLaunchArgs", &i53AV, &m53AV, nil, kL, &efjV2)
+var s61w4 = f("AdditionalEnvironmentVariables", &ifwZK, &mfwZK, nil, kM, &e61w4)
+var ssMW9 = f("PerformanceStatsConfiguration", &iLXg1, &mLXg1, nil, kT, &esMW9)
+var srSIJ = f("LogFileLocationUri", &iwNGZ, nil, nil, ks, &erSIJ)
+var s7DE1 = f("WebSdkProtocolUrl", &i2h84, nil, nil, ks, &e7DE1)
+var s68aa = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &e68aa)
+var s2zRB = f("CreatedAt", &pTimestamp, nil, nil, kt, &e2zRB)
+var sKId4 = f("ApplicationArn", &ic9eP, nil, nil, ks, &eKId4)
+var svMwy = f("ExportFilesMetadata", &ileGo, &mleGo, nil, kT, &evMwy)
+var slS3W = f("RoleArn", &iXW48, nil, &t37, ks, &elS3W)
+var s85Xw = f("DisplayConfiguration", &iMRbF, &mMRbF, nil, kT, &e85Xw)
+var sB8jz = f("ApplicationStartedAt", &pTimestamp, nil, nil, kt, &eB8jz)
+var suNNi = f("StreamingStartedAt", &pTimestamp, nil, nil, kt, &euNNi)
+var sARTB = f("StreamingEndedAt", &pTimestamp, nil, nil, kt, &eARTB)
+var sB7st = s(&iB7st, &mB7st, nil, kT, &eB7st)
+var sUTWR = f("Identifier", &igsCd, nil, &t40, ks, &eUTWR)
+var sdRNR = f("StreamUrlIdentifier", &igsCd, nil, &t40, ks, &edRNR)
+var sl6AV = s(&il6AV, &ml6AV, nil, kT, &el6AV)
+var skkYB = f("Arn", &ic9eP, nil, nil, ks, &ekkYB)
+var s9UMU = f("StreamUrlId", &itlYD, nil, nil, ks, &e9UMU)
+var sjKMj = f("StreamUrl", &iu4Kj, nil, &t37, ks, &ejKMj)
+var s4ZlC = f("Status", &iwMRH, &mwMRH, nil, ke, &e4ZlC)
+var sd2pm = f("StatusReason", &iYFyt, &mYFyt, nil, ke, &ed2pm)
+var soPm5 = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eoPm5)
+var slvA1 = f("CreatedAt", &pTimestamp, nil, nil, kt, &elvA1)
+var saEoW = f("UsageLimit", &iEhCp, nil, nil, ki, &eaEoW)
+var soNRm = f("RemainingUses", &iWkT4, nil, nil, ki, &eoNRm)
+var sgK8I = f("StreamGroupArn", &ic9eP, nil, nil, ks, &egK8I)
+var sYiKx = f("ApplicationArn", &ic9eP, nil, nil, ks, &eYiKx)
+var stbsb = f("Protocol", &ifxsP, &mfxsP, nil, ke, &etbsb)
+var s7ZWy = f("Locations", &ivnSc, &mvnSc, nil, kL, &e7ZWy)
+var sFe0n = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &eFe0n)
+var sJROt = f("Description", &iaKgY, nil, nil, ks, &eJROt)
+var sFNAy = f("AdditionalLaunchArgs", &i53AV, &m53AV, nil, kL, &eFNAy)
+var sQrX0 = f("AdditionalEnvironmentVariables", &ifwZK, &mfwZK, nil, kM, &eQrX0)
+var slubV = f("RoleArn", &iXW48, nil, &t37, ks, &elubV)
+var sxzC3 = f("DisplayConfiguration", &iMRbF, &mMRbF, nil, kT, &exzC3)
+var sGE8w = f("StreamSessions", &iN6EO, &mN6EO, nil, kL, &eGE8w)
+var slCKo = s(&ilCKo, &mlCKo, nil, kT, &elCKo)
+var sbDaK = f("Identifier", &igsCd, nil, &t40, ks, &ebDaK)
+var sfy0f = s(&ify0f, &mfy0f, nil, kT, &efy0f)
+var sm6xs = f("Items", &iNTkK, &mNTkK, nil, kL, &em6xs)
+var smHq4 = s(&imHq4, &mmHq4, nil, kT, &emHq4)
+var spJyO = f("NextToken", &iEW8R, nil, &t41, ks, &epJyO)
+var seUFF = f("MaxResults", &iXYwW, nil, &t42, ki, &eeUFF)
+var sP2GZ = s(&iP2GZ, &mP2GZ, nil, kT, &eP2GZ)
+var sLoxc = f("Items", &iUavB, &mUavB, nil, kL, &eLoxc)
+var skHBc = f("NextToken", &iEW8R, nil, nil, ks, &ekHBc)
+var sfTgS = s(&ifTgS, &mfTgS, nil, kT, &efTgS)
+var sWHMM = f("NextToken", &iEW8R, nil, &t41, ks, &eWHMM)
+var s5ir3 = f("MaxResults", &iXYwW, nil, &t42, ki, &e5ir3)
+var sYqlj = s(&iYqlj, &mYqlj, nil, kT, &eYqlj)
+var szZ9J = f("Items", &i9qLb, &m9qLb, nil, kL, &ezZ9J)
+var sV8bs = f("NextToken", &iEW8R, nil, nil, ks, &eV8bs)
+var sYcy6 = s(&iYcy6, &mYcy6, nil, kT, &eYcy6)
+var sqM6c = f("Status", &ir62K, &mr62K, &t43, ke, &eqM6c)
+var sSAn0 = f("ExportFilesStatus", &iqxRu, &mqxRu, &t44, ke, &eSAn0)
+var s3Pvc = f("NextToken", &iEW8R, nil, &t41, ks, &e3Pvc)
+var s36py = f("MaxResults", &iXYwW, nil, &t42, ki, &e36py)
+var sXZK6 = s(&iXZK6, &mXZK6, nil, kT, &eXZK6)
+var sGWOM = f("Items", &iN6EO, &mN6EO, nil, kL, &eGWOM)
+var ssG5O = f("NextToken", &iEW8R, nil, nil, ks, &esG5O)
+var sIe1T = s(&iIe1T, &mIe1T, nil, kT, &eIe1T)
+var svb7H = f("Status", &ir62K, &mr62K, &t43, ke, &evb7H)
+var sWsrY = f("ExportFilesStatus", &iqxRu, &mqxRu, &t44, ke, &eWsrY)
+var sNKKL = f("NextToken", &iEW8R, nil, &t41, ks, &eNKKL)
+var si85s = f("MaxResults", &iXYwW, nil, &t42, ki, &ei85s)
+var snyjK = f("Identifier", &igsCd, nil, &t40, ks, &enyjK)
+var sh0Kr = s(&ih0Kr, &mh0Kr, nil, kT, &eh0Kr)
+var sVdZR = f("Items", &iN6EO, &mN6EO, nil, kL, &eVdZR)
+var s6Q3E = f("NextToken", &iEW8R, nil, nil, ks, &e6Q3E)
+var s5ofz = s(&i5ofz, &m5ofz, nil, kT, &e5ofz)
+var szUp1 = f("Status", &iwMRH, &mwMRH, &t43, ke, &ezUp1)
+var sGPzA = f("StreamGroupIdentifier", &igsCd, nil, &t45, ks, &eGPzA)
+var sfu7b = f("NextToken", &iEW8R, nil, &t41, ks, &efu7b)
+var sJ8zb = f("MaxResults", &iXYwW, nil, &t42, ki, &eJ8zb)
+var sJWJy = s(&iJWJy, &mJWJy, nil, kT, &eJWJy)
+var sn4Ag = f("Items", &iccWL, &mccWL, nil, kL, &en4Ag)
+var ssRzV = f("NextToken", &iEW8R, nil, nil, ks, &esRzV)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t40, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kM, &eXaSM)
+var sC5s3 = s(&iC5s3, &mC5s3, nil, kT, &eC5s3)
+var swNor = f("Identifier", &igsCd, nil, &t40, ks, &ewNor)
+var sNqyW = f("Locations", &i8Rjn, &m8Rjn, &t46, kL, &eNqyW)
+var sqTT4 = s(&iqTT4, &mqTT4, nil, kT, &eqTT4)
+var sjbIn = f("Identifier", &igsCd, nil, &t40, ks, &ejbIn)
+var sBkXX = f("StreamUrlIdentifier", &igsCd, nil, &t40, ks, &eBkXX)
+var sW0i9 = f("RevocationMode", &iWjJm, &mWjJm, nil, ke, &eW0i9)
+var slkCd = s(&ilkCd, &mlkCd, nil, kT, &elkCd)
+var sxK4G = f("ClientToken", &iMQq9, nil, nil, ks, &exK4G)
+var sW0JM = f("Description", &iaKgY, nil, nil, ks, &eW0JM)
+var se8B6 = f("Identifier", &igsCd, nil, &t40, ks, &ee8B6)
+var scSVo = f("Protocol", &ifxsP, &mfxsP, nil, ke, &ecSVo)
+var sUtAh = f("SignalRequest", &isn0b, nil, &t37, ks, &eUtAh)
+var stEU3 = f("ApplicationIdentifier", &igsCd, nil, nil, ks, &etEU3)
+var so6pm = f("UserId", &iS4SE, nil, nil, ks, &eo6pm)
+var sCUd8 = f("Locations", &ivnSc, &mvnSc, nil, kL, &eCUd8)
+var sR1LV = f("ConnectionTimeoutSeconds", &iTqMt, nil, nil, ki, &eR1LV)
+var sZ7DE = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &eZ7DE)
+var sdX3p = f("AdditionalLaunchArgs", &i53AV, &m53AV, nil, kL, &edX3p)
+var sb5bC = f("AdditionalEnvironmentVariables", &ifwZK, &mfwZK, nil, kM, &eb5bC)
+var stTco = f("PerformanceStatsConfiguration", &iLXg1, &mLXg1, nil, kT, &etTco)
+var syHYP = f("RoleArn", &iXW48, nil, &t37, ks, &eyHYP)
+var sQEjh = f("DisplayConfiguration", &iMRbF, &mMRbF, nil, kT, &eQEjh)
+var snr2U = s(&inr2U, &mnr2U, nil, kT, &enr2U)
+var s0DFh = f("Arn", &ic9eP, nil, nil, ks, &e0DFh)
+var sTbPy = f("Description", &iaKgY, nil, nil, ks, &eTbPy)
+var sJJdB = f("StreamGroupId", &itlYD, nil, nil, ks, &eJJdB)
+var sp2k1 = f("UserId", &iS4SE, nil, nil, ks, &ep2k1)
+var s8hwb = f("Status", &ir62K, &mr62K, nil, ke, &e8hwb)
+var sLF72 = f("StatusReason", &i6I1r, &m6I1r, nil, ke, &eLF72)
+var selzN = f("Protocol", &ifxsP, &mfxsP, nil, ke, &eelzN)
+var sVaMo = f("Location", &ioxeE, nil, nil, ks, &eVaMo)
+var sksjk = f("SignalRequest", &isn0b, nil, &t37, ks, &eksjk)
+var sMz7E = f("SignalResponse", &ifojB, nil, &t37, ks, &eMz7E)
+var suWNZ = f("ConnectionTimeoutSeconds", &iTqMt, nil, nil, ki, &euWNZ)
+var sfT48 = f("SessionLengthSeconds", &iwM1P, nil, nil, ki, &efT48)
+var s86Ng = f("AdditionalLaunchArgs", &i53AV, &m53AV, nil, kL, &e86Ng)
+var sMyOo = f("AdditionalEnvironmentVariables", &ifwZK, &mfwZK, nil, kM, &eMyOo)
+var sZUgW = f("PerformanceStatsConfiguration", &iLXg1, &mLXg1, nil, kT, &eZUgW)
+var sCjGX = f("LogFileLocationUri", &iwNGZ, nil, nil, ks, &eCjGX)
+var sMrWL = f("WebSdkProtocolUrl", &i2h84, nil, nil, ks, &eMrWL)
+var s8nge = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &e8nge)
+var srgf9 = f("CreatedAt", &pTimestamp, nil, nil, kt, &ergf9)
+var secWJ = f("ApplicationArn", &ic9eP, nil, nil, ks, &eecWJ)
+var s0OkF = f("ExportFilesMetadata", &ileGo, &mleGo, nil, kT, &e0OkF)
+var sLqZ2 = f("RoleArn", &iXW48, nil, &t37, ks, &eLqZ2)
+var sMJt1 = f("DisplayConfiguration", &iMRbF, &mMRbF, nil, kT, &eMJt1)
+var s2KP0 = f("ApplicationStartedAt", &pTimestamp, nil, nil, kt, &e2KP0)
+var sFfUf = f("StreamingStartedAt", &pTimestamp, nil, nil, kt, &eFfUf)
+var sr8Hd = f("StreamingEndedAt", &pTimestamp, nil, nil, kt, &er8Hd)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t40, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sBvMM = s(&iBvMM, &mBvMM, nil, kT, &eBvMM)
+var sjyNO = f("Identifier", &igsCd, nil, &t40, ks, &ejyNO)
+var simdX = f("StreamSessionIdentifier", &igsCd, nil, &t40, ks, &eimdX)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t40, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t47, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s8HhM = s(&i8HhM, &m8HhM, nil, kT, &e8HhM)
+var snXQB = f("Identifier", &igsCd, nil, &t40, ks, &enXQB)
+var suueE = f("Description", &iaKgY, nil, nil, ks, &euueE)
+var sBEDq = f("ApplicationLogPaths", &i33Tl, &m33Tl, nil, kL, &eBEDq)
+var sUCmg = f("ApplicationLogOutputUri", &i3Shu, nil, nil, ks, &eUCmg)
+var sBrxy = s(&iBrxy, &mBrxy, nil, kT, &eBrxy)
+var stWCW = f("Arn", &igsCd, nil, nil, ks, &etWCW)
+var sbQdL = f("Description", &iaKgY, nil, nil, ks, &ebQdL)
+var siDcs = f("RuntimeEnvironment", &ibNkD, &mbNkD, nil, kT, &eiDcs)
+var sM5Zn = f("ExecutablePath", &i8zAo, nil, nil, ks, &eM5Zn)
+var sf4i2 = f("ApplicationLogPaths", &i33Tl, &m33Tl, nil, kL, &ef4i2)
+var szF9Q = f("ApplicationLogOutputUri", &i3Shu, nil, nil, ks, &ezF9Q)
+var s2K6g = f("ApplicationSourceUri", &ihgFb, nil, nil, ks, &e2K6g)
+var sXcB1 = f("Id", &itlYD, nil, nil, ks, &eXcB1)
+var seb5y = f("Status", &iU6g2, &mU6g2, nil, ke, &eeb5y)
+var sXmbF = f("StatusReason", &iNk7X, &mNk7X, nil, ke, &eXmbF)
+var sN3ZL = f("ReplicationStatuses", &irerW, &mrerW, nil, kL, &eN3ZL)
+var seSmE = f("CreatedAt", &pTimestamp, nil, nil, kt, &eeSmE)
+var sM9HC = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &eM9HC)
+var sZLw9 = f("AssociatedStreamGroups", &iz0F0, &mz0F0, nil, kL, &eZLw9)
+var sVtJC = s(&iVtJC, &mVtJC, nil, kT, &eVtJC)
+var sn1rt = f("Identifier", &igsCd, nil, &t40, ks, &en1rt)
+var shuwD = f("LocationConfigurations", &ieCfi, &meCfi, nil, kL, &ehuwD)
+var scfO0 = f("Description", &iaKgY, nil, nil, ks, &ecfO0)
+var s7DCD = f("DefaultApplicationIdentifier", &igsCd, nil, nil, ks, &e7DCD)
+var sZYrj = s(&iZYrj, &mZYrj, nil, kT, &eZYrj)
+var sLf3c = f("Arn", &igsCd, nil, nil, ks, &eLf3c)
+var sKrgk = f("Description", &iaKgY, nil, nil, ks, &eKrgk)
+var sWww8 = f("DefaultApplication", &iXCyM, &mXCyM, nil, kT, &eWww8)
+var sEV6f = f("LocationStates", &ipryR, &mpryR, nil, kL, &eEV6f)
+var s6gLt = f("StreamClass", &iDpzI, &mDpzI, nil, ke, &e6gLt)
+var sx3fy = f("Id", &itlYD, nil, nil, ks, &ex3fy)
+var stAQ4 = f("Status", &iEDxS, &mEDxS, nil, ke, &etAQ4)
+var sgO6k = f("StatusReason", &ieCaF, &meCaF, nil, ke, &egO6k)
+var sW8aO = f("LastUpdatedAt", &pTimestamp, nil, nil, kt, &eW8aO)
+var sdFUH = f("CreatedAt", &pTimestamp, nil, nil, kt, &edFUH)
+var sh9FK = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eh9FK)
+var snhdq = f("AssociatedApplications", &iz0F0, &mz0F0, nil, kL, &enhdq)
+
+var AddStreamGroupLocations = &s53bT
+
+var AssociateApplications = &srjt3
+
+var CreateApplication = &s3gdN
+
+var CreateStreamGroup = &ssRFn
+
+var CreateStreamSessionAdminShell = &sLfJ5
+
+var CreateStreamSessionConnection = &siQPO
+
+var CreateStreamUrl = &sXRyV
+
+var DeleteApplication = &sE6nC
+
+var DeleteStreamGroup = &spBuQ
+
+var DisassociateApplications = &sxOaU
+
+var ExportStreamSessionFiles = &sn6c2
+
+var GetApplication = &s6YBE
+
+var GetStreamGroup = &s25aR
+
+var GetStreamSession = &sGr6D
+
+var GetStreamUrl = &s1hyl
+
+var ListApplications = &svyQH
+
+var ListApplicationShaderCaches = &s18ht
+
+var ListStreamGroups = &sGe7V
+
+var ListStreamSessions = &s5xRe
+
+var ListStreamSessionsByAccount = &s36X2
+
+var ListStreamUrls = &sr3f0
+
+var ListTagsForResource = &sM9Sf
+
+var RemoveStreamGroupLocations = &sojwr
+
+var RevokeStreamUrl = &s01hr
+
+var StartStreamSession = &sWK2P
+
+var TagResource = &sTF9d
+
+var TerminateStreamSession = &szp2F
+
+var UntagResource = &sdZFM
+
+var UpdateApplication = &smJVB
+
+var UpdateStreamGroup = &sEPTq
+
+var _GameLiftStreams = &ssPvU
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AlwaysOnCapacity = &sucDE
+
+var _ApplicationLogOutputUri = &s3Shu
+
+var _ApplicationSourceUri = &shgFb
+
+var ApplicationStatus = &sU6g2
+var ApplicationStatus_INITIALIZED = &sxH7k
+var ApplicationStatus_PROCESSING = &sfXJN
+var ApplicationStatus_READY = &sdi7s
+var ApplicationStatus_DELETING = &scHWa
+var ApplicationStatus_ERROR = &s6VXJ
+
+var ApplicationStatusReason = &sNk7X
+var ApplicationStatusReason_INTERNAL_ERROR = &sKBaT
+var ApplicationStatusReason_ACCESS_DENIED = &sKvwK
+var ApplicationStatusReason_SOURCE_MODIFIED = &smcu3
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_Arn = &sAUst
+var ApplicationSummary_Id = &sgu6s
+var ApplicationSummary_Description = &sGBsC
+var ApplicationSummary_Status = &sHak8
+var ApplicationSummary_CreatedAt = &s4ni9
+var ApplicationSummary_LastUpdatedAt = &snAmB
+var ApplicationSummary_RuntimeEnvironment = &sGHSW
+
+var _ApplicationSummaryList = &sUavB
+var _ApplicationSummaryList_member = &sGyij
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var _CapacityValue = &sS6RY
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ConnectionTimeoutSeconds = &sTqMt
+
+var DefaultApplication = &sXCyM
+var DefaultApplication_Id = &sLZPR
+var DefaultApplication_Arn = &sAGi7
+
+var _Description = &saKgY
+
+var DisplayConfiguration = &sMRbF
+var DisplayConfiguration_Resolution = &sveai
+
+var _EnvironmentVariables = &sfwZK
+var _EnvironmentVariables_key = &slIut
+var _EnvironmentVariables_value = &sXpMg
+
+var _ExecutablePath = &s8zAo
+
+var ExportFilesMetadata = &sleGo
+var ExportFilesMetadata_Status = &sBaBn
+var ExportFilesMetadata_StatusReason = &s2y9M
+var ExportFilesMetadata_OutputUri = &s3EBZ
+
+var _ExportFilesReason = &sHc1q
+
+var ExportFilesStatus = &sqxRu
+var ExportFilesStatus_SUCCEEDED = &sCA94
+var ExportFilesStatus_FAILED = &sai8i
+var ExportFilesStatus_PENDING = &s2FoS
+
+var _FileLocationUri = &swNGZ
+
+var _FilePath = &svDVM
+
+var _FilePaths = &s33Tl
+var _FilePaths_member = &sJvh8
+
+var _GameLaunchArgList = &s53AV
+var _GameLaunchArgList_member = &sdw5f
+
+var _IamRoleArn = &sXW48
+
+var _Id = &stlYD
+
+var _Identifier = &sgsCd
+
+var _Identifiers = &sm8bX
+var _Identifiers_member = &sOL1A
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _Ipv4CidrBlock = &sHgU6
+
+var _Ipv4CidrBlockList = &sk6hQ
+var _Ipv4CidrBlockList_member = &sEqKv
+
+var LocationConfiguration = &sjjN4
+var LocationConfiguration_LocationName = &s0d3S
+var LocationConfiguration_AlwaysOnCapacity = &sXxHU
+var LocationConfiguration_OnDemandCapacity = &s0Drw
+var LocationConfiguration_TargetIdleCapacity = &skQCg
+var LocationConfiguration_MaximumCapacity = &sqdtL
+var LocationConfiguration_VpcTransitConfiguration = &s93Xl
+
+var _LocationConfigurations = &seCfi
+var _LocationConfigurations_member = &s0a7g
+
+var _LocationList = &svnSc
+var _LocationList_member = &sOI8p
+
+var _LocationName = &soxeE
+
+var _LocationsList = &s8Rjn
+var _LocationsList_member = &sXPfn
+
+var LocationState = &sbdez
+var LocationState_LocationName = &sH1ce
+var LocationState_Status = &sWKYW
+var LocationState_AlwaysOnCapacity = &s40VW
+var LocationState_OnDemandCapacity = &sFmZ6
+var LocationState_TargetIdleCapacity = &sKf2T
+var LocationState_MaximumCapacity = &sZBDq
+var LocationState_RequestedCapacity = &s8ecp
+var LocationState_AllocatedCapacity = &sPDAS
+var LocationState_IdleCapacity = &sggAa
+var LocationState_InternalVpcIpv4CidrBlock = &sm6V6
+var LocationState_VpcTransitConfiguration = &sA4xe
+
+var _LocationStates = &spryR
+var _LocationStates_member = &sAgoC
+
+var _MaximumCapacity = &sqgxS
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var _OnDemandCapacity = &sXNJ8
+
+var _OutputUri = &sPmjH
+
+var PerformanceStatsConfiguration = &sLXg1
+var PerformanceStatsConfiguration_SharedWithClient = &sp2XD
+
+var Protocol = &sfxsP
+var Protocol_WEBRTC = &swSVS
+
+var _RemainingUses = &sWkT4
+
+var ReplicationStatus = &snHC0
+var ReplicationStatus_Location = &sPnE9
+var ReplicationStatus_Status = &spdrb
+
+var _ReplicationStatuses = &srerW
+var _ReplicationStatuses_member = &sZg31
+
+var ReplicationStatusType = &s5GFV
+var ReplicationStatusType_REPLICATING = &s1H38
+var ReplicationStatusType_COMPLETED = &sVkZ9
+
+var Resolution = &sbp7G
+var Resolution_Width = &s61b8
+var Resolution_Height = &swIPK
+
+var _ResolutionHeight = &sfjeb
+
+var _ResolutionWidth = &sqmKG
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RevocationMode = &sWjJm
+var RevocationMode_REVOKE_URL = &sqC5L
+var RevocationMode_REVOKE_AND_TERMINATE_SESSIONS = &slfRT
+
+var RuntimeEnvironment = &sbNkD
+var RuntimeEnvironment_Type = &sTRcv
+var RuntimeEnvironment_Version = &sKVfy
+
+var RuntimeEnvironmentType = &sCYDM
+var RuntimeEnvironmentType_PROTON = &s6ZZy
+var RuntimeEnvironmentType_WINDOWS = &sKIYs
+var RuntimeEnvironmentType_UBUNTU = &s5dbv
+
+var _RuntimeEnvironmentVersion = &sqecB
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SessionId = &sm8VT
+
+var _SessionLengthSeconds = &swM1P
+
+var ShaderCacheStatus = &sAJf6
+var ShaderCacheStatus_INITIALIZED = &stQGa
+var ShaderCacheStatus_PROCESSING = &sNGek
+var ShaderCacheStatus_READY = &sL7EL
+var ShaderCacheStatus_DELETING = &s5Okr
+var ShaderCacheStatus_ERROR = &sQJ74
+
+var ShaderCacheSummary = &s1s05
+var ShaderCacheSummary_Identifier = &s9tjI
+var ShaderCacheSummary_ApplicationArn = &s2hMl
+var ShaderCacheSummary_Status = &s86Fp
+var ShaderCacheSummary_LastUpdatedAt = &sqrJw
+var ShaderCacheSummary_StorageBytes = &sARWY
+var ShaderCacheSummary_AssociatedStreamGroups = &shaZV
+
+var _ShaderCacheSummaryList = &sNTkK
+var _ShaderCacheSummaryList_member = &sOG07
+
+var _SignalRequest = &ssn0b
+
+var _SignalResponse = &sfojB
+
+var StreamClass = &sDpzI
+var StreamClass_gen4n_high = &s630S
+var StreamClass_gen4n_ultra = &sLiks
+var StreamClass_gen4n_win2022 = &sD5aV
+var StreamClass_gen5n_high = &sxbT7
+var StreamClass_gen5n_ultra = &sQj4r
+var StreamClass_gen5n_win2022 = &svSse
+var StreamClass_gen6n_small = &scwb3
+var StreamClass_gen6n_medium = &skPZ5
+var StreamClass_gen6n_high = &st9dr
+var StreamClass_gen6n_ultra = &s7xRa
+var StreamClass_gen6n_ultra_win2022 = &smELi
+var StreamClass_gen6n_pro = &sOerV
+var StreamClass_gen6n_pro_win2022 = &s3MbC
+var StreamClass_gen6n_small_win2022 = &sqARi
+var StreamClass_gen6n_medium_win2022 = &s5Ma6
+var StreamClass_gen6e_pro = &svD7f
+var StreamClass_gen6e_pro_win2022 = &skt06
+
+var StreamGroupLocationStatus = &sRtsK
+var StreamGroupLocationStatus_ACTIVATING = &sHFAG
+var StreamGroupLocationStatus_ACTIVE = &s4N17
+var StreamGroupLocationStatus_ERROR = &sH4ZD
+var StreamGroupLocationStatus_REMOVING = &s30A4
+
+var StreamGroupStatus = &sEDxS
+var StreamGroupStatus_ACTIVATING = &s4ag5
+var StreamGroupStatus_UPDATING_LOCATIONS = &sGFyZ
+var StreamGroupStatus_ACTIVE = &sS1iI
+var StreamGroupStatus_ACTIVE_WITH_ERRORS = &sNOkz
+var StreamGroupStatus_ERROR = &sl9QE
+var StreamGroupStatus_DELETING = &s8GNX
+var StreamGroupStatus_EXPIRED = &stORl
+
+var StreamGroupStatusReason = &seCaF
+var StreamGroupStatusReason_INTERNAL_ERROR = &s7153
+var StreamGroupStatusReason_NO_AVAILABLE_INSTANCES = &sRHug
+
+var StreamGroupSummary = &sAOGU
+var StreamGroupSummary_Arn = &sTJjY
+var StreamGroupSummary_Id = &sfM5c
+var StreamGroupSummary_Description = &sHVUL
+var StreamGroupSummary_DefaultApplication = &sboQm
+var StreamGroupSummary_StreamClass = &sD7V7
+var StreamGroupSummary_Status = &s9ewD
+var StreamGroupSummary_CreatedAt = &sk9Ta
+var StreamGroupSummary_LastUpdatedAt = &siUs8
+var StreamGroupSummary_ExpiresAt = &sRdi6
+
+var _StreamGroupSummaryList = &s9qLb
+var _StreamGroupSummaryList_member = &sN7jY
+
+var StreamSessionAccessNotReadyException = &sBzYj
+var StreamSessionAccessNotReadyException_Message = &sFx1T
+
+var StreamSessionStatus = &sr62K
+var StreamSessionStatus_ACTIVATING = &shVXM
+var StreamSessionStatus_ACTIVE = &syzfT
+var StreamSessionStatus_CONNECTED = &s1C9v
+var StreamSessionStatus_PENDING_CLIENT_RECONNECTION = &shhS4
+var StreamSessionStatus_RECONNECTING = &s20ZM
+var StreamSessionStatus_TERMINATING = &scN5m
+var StreamSessionStatus_TERMINATED = &sn4fI
+var StreamSessionStatus_ERROR = &s07ii
+
+var StreamSessionStatusReason = &s6I1r
+var StreamSessionStatusReason_INTERNAL_ERROR = &s93dV
+var StreamSessionStatusReason_INVALID_SIGNAL_REQUEST = &sBpls
+var StreamSessionStatusReason_PLACEMENT_TIMEOUT = &s59Bj
+var StreamSessionStatusReason_APP_LOG_S3_DESTINATION_ERROR = &s214Q
+var StreamSessionStatusReason_ASSUME_ROLE_FAILED = &seVAz
+var StreamSessionStatusReason_APPLICATION_EXIT = &suelZ
+var StreamSessionStatusReason_CONNECTION_TIMEOUT = &sMFTp
+var StreamSessionStatusReason_RECONNECTION_TIMEOUT = &spKve
+var StreamSessionStatusReason_MAX_SESSION_LENGTH_TIMEOUT = &sc1Yg
+var StreamSessionStatusReason_IDLE_TIMEOUT = &sALm9
+var StreamSessionStatusReason_API_TERMINATED = &s6jAX
+
+var _StreamSessionStreamUrl = &su4Kj
+
+var StreamSessionSummary = &smYpt
+var StreamSessionSummary_Arn = &sNm4P
+var StreamSessionSummary_UserId = &spbVC
+var StreamSessionSummary_Status = &sAk5K
+var StreamSessionSummary_StatusReason = &sE1P7
+var StreamSessionSummary_Protocol = &scmXa
+var StreamSessionSummary_LastUpdatedAt = &soESf
+var StreamSessionSummary_CreatedAt = &sAxmn
+var StreamSessionSummary_ApplicationArn = &sLO0m
+var StreamSessionSummary_ExportFilesMetadata = &su9PO
+var StreamSessionSummary_Location = &sbwgt
+var StreamSessionSummary_RoleArn = &sBlBH
+
+var _StreamSessionSummaryList = &sN6EO
+var _StreamSessionSummaryList_member = &sBJiS
+
+var _StreamUrl = &shbju
+
+var StreamUrlStatus = &swMRH
+var StreamUrlStatus_ACTIVE = &sEoY9
+var StreamUrlStatus_EXPIRED = &siram
+var StreamUrlStatus_REVOKED = &seukU
+var StreamUrlStatus_LIMIT_REACHED = &s2hpL
+
+var StreamUrlStatusReason = &sYFyt
+var StreamUrlStatusReason_USER_REVOKED = &sbNkJ
+var StreamUrlStatusReason_REVOKED_AND_TERMINATING_SESSIONS = &seGNs
+var StreamUrlStatusReason_REVOKED_AND_SESSIONS_TERMINATED = &s2FW7
+var StreamUrlStatusReason_STREAM_GROUP_DELETED = &sGfI9
+var StreamUrlStatusReason_APPLICATION_DELETED = &s6C0Z
+
+var StreamUrlSummary = &sah5S
+var StreamUrlSummary_Arn = &sM2qL
+var StreamUrlSummary_StreamUrlId = &sPjEl
+var StreamUrlSummary_StreamUrl = &spmNi
+var StreamUrlSummary_Status = &svP9X
+var StreamUrlSummary_StatusReason = &snHsf
+var StreamUrlSummary_ExpiresAt = &sUYlL
+var StreamUrlSummary_CreatedAt = &synP0
+var StreamUrlSummary_UsageLimit = &scqU4
+var StreamUrlSummary_RemainingUses = &sABrw
+var StreamUrlSummary_StreamGroupArn = &sxwzD
+var StreamUrlSummary_ApplicationArn = &sqahw
+var StreamUrlSummary_SessionLengthSeconds = &srEzf
+var StreamUrlSummary_Description = &sHPH3
+
+var _StreamUrlSummaryList = &sccWL
+var _StreamUrlSummaryList_member = &sVgvm
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var _TargetIdleCapacity = &sxPDH
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TokenValue = &shLou
+
+var _UrlExpiresAfterMinutes = &s5AJH
+
+var _UsageLimit = &sEhCp
+
+var _UserId = &sS4SE
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _VpcId = &sbhaQ
+
+var VpcTransitConfiguration = &s01VN
+var VpcTransitConfiguration_VpcId = &smmId
+var VpcTransitConfiguration_Ipv4CidrBlocks = &sM3IR
+
+var VpcTransitConfigurationResponse = &sn9Oi
+var VpcTransitConfigurationResponse_VpcId = &sFBhz
+var VpcTransitConfigurationResponse_Ipv4CidrBlocks = &srndz
+var VpcTransitConfigurationResponse_TransitGatewayId = &sUrNU
+var VpcTransitConfigurationResponse_TransitGatewayResourceShareArn = &ssygQ
+
+var _WebSdkProtocolUrl = &s2h84
+
+var AddStreamGroupLocationsInput = &sWQIu
+var AddStreamGroupLocationsInput_Identifier = &s6Kol
+var AddStreamGroupLocationsInput_LocationConfigurations = &sCd7p
+
+var AddStreamGroupLocationsOutput = &sFDmP
+var AddStreamGroupLocationsOutput_Identifier = &sMlQP
+var AddStreamGroupLocationsOutput_Locations = &sgJzr
+
+var AssociateApplicationsInput = &s8ZDQ
+var AssociateApplicationsInput_Identifier = &sx4rP
+var AssociateApplicationsInput_ApplicationIdentifiers = &sLoGW
+
+var AssociateApplicationsOutput = &s9PGL
+var AssociateApplicationsOutput_Arn = &skkwt
+var AssociateApplicationsOutput_ApplicationArns = &s8fCW
+
+var CreateApplicationInput = &sInCT
+var CreateApplicationInput_Description = &sbtaL
+var CreateApplicationInput_RuntimeEnvironment = &sQ6mh
+var CreateApplicationInput_ExecutablePath = &sYYz0
+var CreateApplicationInput_ApplicationSourceUri = &siKbr
+var CreateApplicationInput_ApplicationLogPaths = &sVkYS
+var CreateApplicationInput_ApplicationLogOutputUri = &skq2q
+var CreateApplicationInput_Tags = &sXH2j
+var CreateApplicationInput_ClientToken = &sjk9a
+
+var CreateApplicationOutput = &sa9kL
+var CreateApplicationOutput_Arn = &slAR4
+var CreateApplicationOutput_Description = &sc9C6
+var CreateApplicationOutput_RuntimeEnvironment = &saXkF
+var CreateApplicationOutput_ExecutablePath = &scEUA
+var CreateApplicationOutput_ApplicationLogPaths = &s8QOV
+var CreateApplicationOutput_ApplicationLogOutputUri = &sjiuD
+var CreateApplicationOutput_ApplicationSourceUri = &sfu9R
+var CreateApplicationOutput_Id = &sKBaY
+var CreateApplicationOutput_Status = &sVnip
+var CreateApplicationOutput_StatusReason = &sTITA
+var CreateApplicationOutput_ReplicationStatuses = &sZHvI
+var CreateApplicationOutput_CreatedAt = &sCmBd
+var CreateApplicationOutput_LastUpdatedAt = &s1PlT
+var CreateApplicationOutput_AssociatedStreamGroups = &sCzSZ
+
+var CreateStreamGroupInput = &styeA
+var CreateStreamGroupInput_Description = &ssrJB
+var CreateStreamGroupInput_StreamClass = &sWONC
+var CreateStreamGroupInput_DefaultApplicationIdentifier = &sB7zn
+var CreateStreamGroupInput_LocationConfigurations = &sbpuW
+var CreateStreamGroupInput_Tags = &sbk17
+var CreateStreamGroupInput_ClientToken = &sBdM1
+
+var CreateStreamGroupOutput = &s8n3B
+var CreateStreamGroupOutput_Arn = &sMbQH
+var CreateStreamGroupOutput_Description = &sjnZq
+var CreateStreamGroupOutput_DefaultApplication = &s9xCk
+var CreateStreamGroupOutput_LocationStates = &sAxJl
+var CreateStreamGroupOutput_StreamClass = &szXHS
+var CreateStreamGroupOutput_Id = &sk19X
+var CreateStreamGroupOutput_Status = &s609w
+var CreateStreamGroupOutput_StatusReason = &sLbLO
+var CreateStreamGroupOutput_LastUpdatedAt = &sMBfp
+var CreateStreamGroupOutput_CreatedAt = &sIaeT
+var CreateStreamGroupOutput_ExpiresAt = &so6zT
+var CreateStreamGroupOutput_AssociatedApplications = &sNfG4
+
+var CreateStreamSessionAdminShellInput = &spjTU
+var CreateStreamSessionAdminShellInput_Identifier = &sMbdY
+var CreateStreamSessionAdminShellInput_StreamSessionIdentifier = &s1Ejw
+
+var CreateStreamSessionAdminShellOutput = &sSRpd
+var CreateStreamSessionAdminShellOutput_SessionId = &skvRw
+var CreateStreamSessionAdminShellOutput_StreamUrl = &scxGJ
+var CreateStreamSessionAdminShellOutput_TokenValue = &sZGwM
+
+var CreateStreamSessionConnectionInput = &sCrBX
+var CreateStreamSessionConnectionInput_ClientToken = &sFkNn
+var CreateStreamSessionConnectionInput_Identifier = &sNzmd
+var CreateStreamSessionConnectionInput_StreamSessionIdentifier = &sdYsT
+var CreateStreamSessionConnectionInput_SignalRequest = &siPNy
+
+var CreateStreamSessionConnectionOutput = &sEGP4
+var CreateStreamSessionConnectionOutput_SignalResponse = &soqo4
+
+var CreateStreamUrlInput = &sdX4d
+var CreateStreamUrlInput_Identifier = &sFUdT
+var CreateStreamUrlInput_ApplicationIdentifier = &sQtyX
+var CreateStreamUrlInput_Protocol = &sFrCv
+var CreateStreamUrlInput_UrlExpiresAfterMinutes = &siCtx
+var CreateStreamUrlInput_UsageLimit = &suPUC
+var CreateStreamUrlInput_Description = &sdBaS
+var CreateStreamUrlInput_Locations = &srEq3
+var CreateStreamUrlInput_SessionLengthSeconds = &sJWqz
+var CreateStreamUrlInput_AdditionalLaunchArgs = &sV7DO
+var CreateStreamUrlInput_AdditionalEnvironmentVariables = &skDSI
+var CreateStreamUrlInput_RoleArn = &sg8Vv
+var CreateStreamUrlInput_DisplayConfiguration = &sMAPp
+var CreateStreamUrlInput_ClientToken = &sBydZ
+
+var CreateStreamUrlOutput = &s3hFX
+var CreateStreamUrlOutput_Arn = &stTzS
+var CreateStreamUrlOutput_StreamUrlId = &syne7
+var CreateStreamUrlOutput_StreamUrl = &s6GkW
+var CreateStreamUrlOutput_Status = &siLfI
+var CreateStreamUrlOutput_StatusReason = &sw0cd
+var CreateStreamUrlOutput_ExpiresAt = &sdvx9
+var CreateStreamUrlOutput_CreatedAt = &sAf0E
+var CreateStreamUrlOutput_UsageLimit = &sNwth
+var CreateStreamUrlOutput_RemainingUses = &sAa6L
+var CreateStreamUrlOutput_StreamGroupArn = &scfG4
+var CreateStreamUrlOutput_ApplicationArn = &sICRg
+var CreateStreamUrlOutput_Protocol = &sHzoq
+var CreateStreamUrlOutput_Locations = &sEnXo
+var CreateStreamUrlOutput_SessionLengthSeconds = &serIP
+var CreateStreamUrlOutput_Description = &sBSIs
+var CreateStreamUrlOutput_AdditionalLaunchArgs = &s9ogj
+var CreateStreamUrlOutput_AdditionalEnvironmentVariables = &scrd3
+var CreateStreamUrlOutput_RoleArn = &s2K2P
+var CreateStreamUrlOutput_DisplayConfiguration = &s2a7o
+
+var DeleteApplicationInput = &syeFg
+var DeleteApplicationInput_Identifier = &sBBqc
+
+var DeleteStreamGroupInput = &svpMI
+var DeleteStreamGroupInput_Identifier = &sMu98
+
+var DisassociateApplicationsInput = &s38BH
+var DisassociateApplicationsInput_Identifier = &sjXEb
+var DisassociateApplicationsInput_ApplicationIdentifiers = &sxDk3
+
+var DisassociateApplicationsOutput = &svh3o
+var DisassociateApplicationsOutput_Arn = &sae5U
+var DisassociateApplicationsOutput_ApplicationArns = &sU3aT
+
+var ExportStreamSessionFilesInput = &ss3So
+var ExportStreamSessionFilesInput_Identifier = &sZH2J
+var ExportStreamSessionFilesInput_StreamSessionIdentifier = &sRloq
+var ExportStreamSessionFilesInput_OutputUri = &sF0kd
+
+var ExportStreamSessionFilesOutput = &se2Kj
+
+var GetApplicationInput = &sC1yU
+var GetApplicationInput_Identifier = &sjmlz
+
+var GetApplicationOutput = &sWKuD
+var GetApplicationOutput_Arn = &sZSqI
+var GetApplicationOutput_Description = &sRNJU
+var GetApplicationOutput_RuntimeEnvironment = &sC4oB
+var GetApplicationOutput_ExecutablePath = &s22Zk
+var GetApplicationOutput_ApplicationLogPaths = &sickC
+var GetApplicationOutput_ApplicationLogOutputUri = &ssBHh
+var GetApplicationOutput_ApplicationSourceUri = &sIrPj
+var GetApplicationOutput_Id = &sMQsE
+var GetApplicationOutput_Status = &sfHZp
+var GetApplicationOutput_StatusReason = &sAB5Y
+var GetApplicationOutput_ReplicationStatuses = &s4yTk
+var GetApplicationOutput_CreatedAt = &sGNS6
+var GetApplicationOutput_LastUpdatedAt = &s8q2l
+var GetApplicationOutput_AssociatedStreamGroups = &s23zm
+
+var GetStreamGroupInput = &sxnIA
+var GetStreamGroupInput_Identifier = &sFw1a
+
+var GetStreamGroupOutput = &ssAdN
+var GetStreamGroupOutput_Arn = &sUAb1
+var GetStreamGroupOutput_Description = &soJjU
+var GetStreamGroupOutput_DefaultApplication = &s92An
+var GetStreamGroupOutput_LocationStates = &sJqAX
+var GetStreamGroupOutput_StreamClass = &som37
+var GetStreamGroupOutput_Id = &sbX95
+var GetStreamGroupOutput_Status = &sTQ9u
+var GetStreamGroupOutput_StatusReason = &sIsFG
+var GetStreamGroupOutput_LastUpdatedAt = &sjXZq
+var GetStreamGroupOutput_CreatedAt = &sVF36
+var GetStreamGroupOutput_ExpiresAt = &sLACP
+var GetStreamGroupOutput_AssociatedApplications = &sXD41
+
+var GetStreamSessionInput = &sH7PG
+var GetStreamSessionInput_Identifier = &sBVP5
+var GetStreamSessionInput_StreamSessionIdentifier = &s4PBD
+
+var GetStreamSessionOutput = &sSVaK
+var GetStreamSessionOutput_Arn = &s8lQl
+var GetStreamSessionOutput_Description = &sgbkP
+var GetStreamSessionOutput_StreamGroupId = &smAPW
+var GetStreamSessionOutput_UserId = &scYRu
+var GetStreamSessionOutput_Status = &sMpQI
+var GetStreamSessionOutput_StatusReason = &scw1T
+var GetStreamSessionOutput_Protocol = &sXvCH
+var GetStreamSessionOutput_Location = &sNsxq
+var GetStreamSessionOutput_SignalRequest = &sjKIO
+var GetStreamSessionOutput_SignalResponse = &sp6CB
+var GetStreamSessionOutput_ConnectionTimeoutSeconds = &sa6xk
+var GetStreamSessionOutput_SessionLengthSeconds = &skrc5
+var GetStreamSessionOutput_AdditionalLaunchArgs = &sfjV2
+var GetStreamSessionOutput_AdditionalEnvironmentVariables = &s61w4
+var GetStreamSessionOutput_PerformanceStatsConfiguration = &ssMW9
+var GetStreamSessionOutput_LogFileLocationUri = &srSIJ
+var GetStreamSessionOutput_WebSdkProtocolUrl = &s7DE1
+var GetStreamSessionOutput_LastUpdatedAt = &s68aa
+var GetStreamSessionOutput_CreatedAt = &s2zRB
+var GetStreamSessionOutput_ApplicationArn = &sKId4
+var GetStreamSessionOutput_ExportFilesMetadata = &svMwy
+var GetStreamSessionOutput_RoleArn = &slS3W
+var GetStreamSessionOutput_DisplayConfiguration = &s85Xw
+var GetStreamSessionOutput_ApplicationStartedAt = &sB8jz
+var GetStreamSessionOutput_StreamingStartedAt = &suNNi
+var GetStreamSessionOutput_StreamingEndedAt = &sARTB
+
+var GetStreamUrlInput = &sB7st
+var GetStreamUrlInput_Identifier = &sUTWR
+var GetStreamUrlInput_StreamUrlIdentifier = &sdRNR
+
+var GetStreamUrlOutput = &sl6AV
+var GetStreamUrlOutput_Arn = &skkYB
+var GetStreamUrlOutput_StreamUrlId = &s9UMU
+var GetStreamUrlOutput_StreamUrl = &sjKMj
+var GetStreamUrlOutput_Status = &s4ZlC
+var GetStreamUrlOutput_StatusReason = &sd2pm
+var GetStreamUrlOutput_ExpiresAt = &soPm5
+var GetStreamUrlOutput_CreatedAt = &slvA1
+var GetStreamUrlOutput_UsageLimit = &saEoW
+var GetStreamUrlOutput_RemainingUses = &soNRm
+var GetStreamUrlOutput_StreamGroupArn = &sgK8I
+var GetStreamUrlOutput_ApplicationArn = &sYiKx
+var GetStreamUrlOutput_Protocol = &stbsb
+var GetStreamUrlOutput_Locations = &s7ZWy
+var GetStreamUrlOutput_SessionLengthSeconds = &sFe0n
+var GetStreamUrlOutput_Description = &sJROt
+var GetStreamUrlOutput_AdditionalLaunchArgs = &sFNAy
+var GetStreamUrlOutput_AdditionalEnvironmentVariables = &sQrX0
+var GetStreamUrlOutput_RoleArn = &slubV
+var GetStreamUrlOutput_DisplayConfiguration = &sxzC3
+var GetStreamUrlOutput_StreamSessions = &sGE8w
+
+var ListApplicationShaderCachesInput = &slCKo
+var ListApplicationShaderCachesInput_Identifier = &sbDaK
+
+var ListApplicationShaderCachesOutput = &sfy0f
+var ListApplicationShaderCachesOutput_Items = &sm6xs
+
+var ListApplicationsInput = &smHq4
+var ListApplicationsInput_NextToken = &spJyO
+var ListApplicationsInput_MaxResults = &seUFF
+
+var ListApplicationsOutput = &sP2GZ
+var ListApplicationsOutput_Items = &sLoxc
+var ListApplicationsOutput_NextToken = &skHBc
+
+var ListStreamGroupsInput = &sfTgS
+var ListStreamGroupsInput_NextToken = &sWHMM
+var ListStreamGroupsInput_MaxResults = &s5ir3
+
+var ListStreamGroupsOutput = &sYqlj
+var ListStreamGroupsOutput_Items = &szZ9J
+var ListStreamGroupsOutput_NextToken = &sV8bs
+
+var ListStreamSessionsByAccountInput = &sYcy6
+var ListStreamSessionsByAccountInput_Status = &sqM6c
+var ListStreamSessionsByAccountInput_ExportFilesStatus = &sSAn0
+var ListStreamSessionsByAccountInput_NextToken = &s3Pvc
+var ListStreamSessionsByAccountInput_MaxResults = &s36py
+
+var ListStreamSessionsByAccountOutput = &sXZK6
+var ListStreamSessionsByAccountOutput_Items = &sGWOM
+var ListStreamSessionsByAccountOutput_NextToken = &ssG5O
+
+var ListStreamSessionsInput = &sIe1T
+var ListStreamSessionsInput_Status = &svb7H
+var ListStreamSessionsInput_ExportFilesStatus = &sWsrY
+var ListStreamSessionsInput_NextToken = &sNKKL
+var ListStreamSessionsInput_MaxResults = &si85s
+var ListStreamSessionsInput_Identifier = &snyjK
+
+var ListStreamSessionsOutput = &sh0Kr
+var ListStreamSessionsOutput_Items = &sVdZR
+var ListStreamSessionsOutput_NextToken = &s6Q3E
+
+var ListStreamUrlsInput = &s5ofz
+var ListStreamUrlsInput_Status = &szUp1
+var ListStreamUrlsInput_StreamGroupIdentifier = &sGPzA
+var ListStreamUrlsInput_NextToken = &sfu7b
+var ListStreamUrlsInput_MaxResults = &sJ8zb
+
+var ListStreamUrlsOutput = &sJWJy
+var ListStreamUrlsOutput_Items = &sn4Ag
+var ListStreamUrlsOutput_NextToken = &ssRzV
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var RemoveStreamGroupLocationsInput = &sC5s3
+var RemoveStreamGroupLocationsInput_Identifier = &swNor
+var RemoveStreamGroupLocationsInput_Locations = &sNqyW
+
+var RevokeStreamUrlInput = &sqTT4
+var RevokeStreamUrlInput_Identifier = &sjbIn
+var RevokeStreamUrlInput_StreamUrlIdentifier = &sBkXX
+var RevokeStreamUrlInput_RevocationMode = &sW0i9
+
+var StartStreamSessionInput = &slkCd
+var StartStreamSessionInput_ClientToken = &sxK4G
+var StartStreamSessionInput_Description = &sW0JM
+var StartStreamSessionInput_Identifier = &se8B6
+var StartStreamSessionInput_Protocol = &scSVo
+var StartStreamSessionInput_SignalRequest = &sUtAh
+var StartStreamSessionInput_ApplicationIdentifier = &stEU3
+var StartStreamSessionInput_UserId = &so6pm
+var StartStreamSessionInput_Locations = &sCUd8
+var StartStreamSessionInput_ConnectionTimeoutSeconds = &sR1LV
+var StartStreamSessionInput_SessionLengthSeconds = &sZ7DE
+var StartStreamSessionInput_AdditionalLaunchArgs = &sdX3p
+var StartStreamSessionInput_AdditionalEnvironmentVariables = &sb5bC
+var StartStreamSessionInput_PerformanceStatsConfiguration = &stTco
+var StartStreamSessionInput_RoleArn = &syHYP
+var StartStreamSessionInput_DisplayConfiguration = &sQEjh
+
+var StartStreamSessionOutput = &snr2U
+var StartStreamSessionOutput_Arn = &s0DFh
+var StartStreamSessionOutput_Description = &sTbPy
+var StartStreamSessionOutput_StreamGroupId = &sJJdB
+var StartStreamSessionOutput_UserId = &sp2k1
+var StartStreamSessionOutput_Status = &s8hwb
+var StartStreamSessionOutput_StatusReason = &sLF72
+var StartStreamSessionOutput_Protocol = &selzN
+var StartStreamSessionOutput_Location = &sVaMo
+var StartStreamSessionOutput_SignalRequest = &sksjk
+var StartStreamSessionOutput_SignalResponse = &sMz7E
+var StartStreamSessionOutput_ConnectionTimeoutSeconds = &suWNZ
+var StartStreamSessionOutput_SessionLengthSeconds = &sfT48
+var StartStreamSessionOutput_AdditionalLaunchArgs = &s86Ng
+var StartStreamSessionOutput_AdditionalEnvironmentVariables = &sMyOo
+var StartStreamSessionOutput_PerformanceStatsConfiguration = &sZUgW
+var StartStreamSessionOutput_LogFileLocationUri = &sCjGX
+var StartStreamSessionOutput_WebSdkProtocolUrl = &sMrWL
+var StartStreamSessionOutput_LastUpdatedAt = &s8nge
+var StartStreamSessionOutput_CreatedAt = &srgf9
+var StartStreamSessionOutput_ApplicationArn = &secWJ
+var StartStreamSessionOutput_ExportFilesMetadata = &s0OkF
+var StartStreamSessionOutput_RoleArn = &sLqZ2
+var StartStreamSessionOutput_DisplayConfiguration = &sMJt1
+var StartStreamSessionOutput_ApplicationStartedAt = &s2KP0
+var StartStreamSessionOutput_StreamingStartedAt = &sFfUf
+var StartStreamSessionOutput_StreamingEndedAt = &sr8Hd
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var TerminateStreamSessionInput = &sBvMM
+var TerminateStreamSessionInput_Identifier = &sjyNO
+var TerminateStreamSessionInput_StreamSessionIdentifier = &simdX
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationInput = &s8HhM
+var UpdateApplicationInput_Identifier = &snXQB
+var UpdateApplicationInput_Description = &suueE
+var UpdateApplicationInput_ApplicationLogPaths = &sBEDq
+var UpdateApplicationInput_ApplicationLogOutputUri = &sUCmg
+
+var UpdateApplicationOutput = &sBrxy
+var UpdateApplicationOutput_Arn = &stWCW
+var UpdateApplicationOutput_Description = &sbQdL
+var UpdateApplicationOutput_RuntimeEnvironment = &siDcs
+var UpdateApplicationOutput_ExecutablePath = &sM5Zn
+var UpdateApplicationOutput_ApplicationLogPaths = &sf4i2
+var UpdateApplicationOutput_ApplicationLogOutputUri = &szF9Q
+var UpdateApplicationOutput_ApplicationSourceUri = &s2K6g
+var UpdateApplicationOutput_Id = &sXcB1
+var UpdateApplicationOutput_Status = &seb5y
+var UpdateApplicationOutput_StatusReason = &sXmbF
+var UpdateApplicationOutput_ReplicationStatuses = &sN3ZL
+var UpdateApplicationOutput_CreatedAt = &seSmE
+var UpdateApplicationOutput_LastUpdatedAt = &sM9HC
+var UpdateApplicationOutput_AssociatedStreamGroups = &sZLw9
+
+var UpdateStreamGroupInput = &sVtJC
+var UpdateStreamGroupInput_Identifier = &sn1rt
+var UpdateStreamGroupInput_LocationConfigurations = &shuwD
+var UpdateStreamGroupInput_Description = &scfO0
+var UpdateStreamGroupInput_DefaultApplicationIdentifier = &s7DCD
+
+var UpdateStreamGroupOutput = &sZYrj
+var UpdateStreamGroupOutput_Arn = &sLf3c
+var UpdateStreamGroupOutput_Description = &sKrgk
+var UpdateStreamGroupOutput_DefaultApplication = &sWww8
+var UpdateStreamGroupOutput_LocationStates = &sEV6f
+var UpdateStreamGroupOutput_StreamClass = &s6gLt
+var UpdateStreamGroupOutput_Id = &sx3fy
+var UpdateStreamGroupOutput_Status = &stAQ4
+var UpdateStreamGroupOutput_StatusReason = &sgO6k
+var UpdateStreamGroupOutput_LastUpdatedAt = &sW8aO
+var UpdateStreamGroupOutput_CreatedAt = &sdFUH
+var UpdateStreamGroupOutput_ExpiresAt = &sh9FK
+var UpdateStreamGroupOutput_AssociatedApplications = &snhdq
+
+var GameLiftStreams = &smithy.ServiceSchema{Schema: &ssPvU, Version: "2018-05-10"}

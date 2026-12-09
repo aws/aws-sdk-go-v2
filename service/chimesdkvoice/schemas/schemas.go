@@ -7,4886 +7,4238 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociatePhoneNumbersWithVoiceConnector                                                          smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroup                                                     smithy.SchemaExtensions
-	eBatchDeletePhoneNumber                                                                           smithy.SchemaExtensions
-	eBatchUpdatePhoneNumber                                                                           smithy.SchemaExtensions
-	eCreatePhoneNumberOrder                                                                           smithy.SchemaExtensions
-	eCreateProxySession                                                                               smithy.SchemaExtensions
-	eCreateSipMediaApplication                                                                        smithy.SchemaExtensions
-	eCreateSipMediaApplicationCall                                                                    smithy.SchemaExtensions
-	eCreateSipRule                                                                                    smithy.SchemaExtensions
-	eCreateVoiceConnector                                                                             smithy.SchemaExtensions
-	eCreateVoiceConnectorGroup                                                                        smithy.SchemaExtensions
-	eCreateVoiceProfile                                                                               smithy.SchemaExtensions
-	eCreateVoiceProfileDomain                                                                         smithy.SchemaExtensions
-	eDeletePhoneNumber                                                                                smithy.SchemaExtensions
-	eDeleteProxySession                                                                               smithy.SchemaExtensions
-	eDeleteSipMediaApplication                                                                        smithy.SchemaExtensions
-	eDeleteSipRule                                                                                    smithy.SchemaExtensions
-	eDeleteVoiceConnector                                                                             smithy.SchemaExtensions
-	eDeleteVoiceConnectorEmergencyCallingConfiguration                                                smithy.SchemaExtensions
-	eDeleteVoiceConnectorExternalSystemsConfiguration                                                 smithy.SchemaExtensions
-	eDeleteVoiceConnectorGroup                                                                        smithy.SchemaExtensions
-	eDeleteVoiceConnectorOrigination                                                                  smithy.SchemaExtensions
-	eDeleteVoiceConnectorProxy                                                                        smithy.SchemaExtensions
-	eDeleteVoiceConnectorStreamingConfiguration                                                       smithy.SchemaExtensions
-	eDeleteVoiceConnectorTermination                                                                  smithy.SchemaExtensions
-	eDeleteVoiceConnectorTerminationCredentials                                                       smithy.SchemaExtensions
-	eDeleteVoiceProfile                                                                               smithy.SchemaExtensions
-	eDeleteVoiceProfileDomain                                                                         smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnector                                                       smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorGroup                                                  smithy.SchemaExtensions
-	eGetGlobalSettings                                                                                smithy.SchemaExtensions
-	eGetPhoneNumber                                                                                   smithy.SchemaExtensions
-	eGetPhoneNumberOrder                                                                              smithy.SchemaExtensions
-	eGetPhoneNumberSettings                                                                           smithy.SchemaExtensions
-	eGetProxySession                                                                                  smithy.SchemaExtensions
-	eGetSipMediaApplication                                                                           smithy.SchemaExtensions
-	eGetSipMediaApplicationAlexaSkillConfiguration                                                    smithy.SchemaExtensions
-	eGetSipMediaApplicationLoggingConfiguration                                                       smithy.SchemaExtensions
-	eGetSipRule                                                                                       smithy.SchemaExtensions
-	eGetSpeakerSearchTask                                                                             smithy.SchemaExtensions
-	eGetVoiceConnector                                                                                smithy.SchemaExtensions
-	eGetVoiceConnectorEmergencyCallingConfiguration                                                   smithy.SchemaExtensions
-	eGetVoiceConnectorExternalSystemsConfiguration                                                    smithy.SchemaExtensions
-	eGetVoiceConnectorGroup                                                                           smithy.SchemaExtensions
-	eGetVoiceConnectorLoggingConfiguration                                                            smithy.SchemaExtensions
-	eGetVoiceConnectorOrigination                                                                     smithy.SchemaExtensions
-	eGetVoiceConnectorProxy                                                                           smithy.SchemaExtensions
-	eGetVoiceConnectorStreamingConfiguration                                                          smithy.SchemaExtensions
-	eGetVoiceConnectorTermination                                                                     smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationHealth                                                               smithy.SchemaExtensions
-	eGetVoiceProfile                                                                                  smithy.SchemaExtensions
-	eGetVoiceProfileDomain                                                                            smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTask                                                                         smithy.SchemaExtensions
-	eListAvailableVoiceConnectorRegions                                                               smithy.SchemaExtensions
-	eListPhoneNumberOrders                                                                            smithy.SchemaExtensions
-	eListPhoneNumbers                                                                                 smithy.SchemaExtensions
-	eListProxySessions                                                                                smithy.SchemaExtensions
-	eListSipMediaApplications                                                                         smithy.SchemaExtensions
-	eListSipRules                                                                                     smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountries                                                                smithy.SchemaExtensions
-	eListTagsForResource                                                                              smithy.SchemaExtensions
-	eListVoiceConnectorGroups                                                                         smithy.SchemaExtensions
-	eListVoiceConnectors                                                                              smithy.SchemaExtensions
-	eListVoiceConnectorTerminationCredentials                                                         smithy.SchemaExtensions
-	eListVoiceProfileDomains                                                                          smithy.SchemaExtensions
-	eListVoiceProfiles                                                                                smithy.SchemaExtensions
-	ePutSipMediaApplicationAlexaSkillConfiguration                                                    smithy.SchemaExtensions
-	ePutSipMediaApplicationLoggingConfiguration                                                       smithy.SchemaExtensions
-	ePutVoiceConnectorEmergencyCallingConfiguration                                                   smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfiguration                                                    smithy.SchemaExtensions
-	ePutVoiceConnectorLoggingConfiguration                                                            smithy.SchemaExtensions
-	ePutVoiceConnectorOrigination                                                                     smithy.SchemaExtensions
-	ePutVoiceConnectorProxy                                                                           smithy.SchemaExtensions
-	ePutVoiceConnectorStreamingConfiguration                                                          smithy.SchemaExtensions
-	ePutVoiceConnectorTermination                                                                     smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationCredentials                                                          smithy.SchemaExtensions
-	eRestorePhoneNumber                                                                               smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbers                                                                      smithy.SchemaExtensions
-	eStartSpeakerSearchTask                                                                           smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTask                                                                       smithy.SchemaExtensions
-	eStopSpeakerSearchTask                                                                            smithy.SchemaExtensions
-	eStopVoiceToneAnalysisTask                                                                        smithy.SchemaExtensions
-	eTagResource                                                                                      smithy.SchemaExtensions
-	eUntagResource                                                                                    smithy.SchemaExtensions
-	eUpdateGlobalSettings                                                                             smithy.SchemaExtensions
-	eUpdatePhoneNumber                                                                                smithy.SchemaExtensions
-	eUpdatePhoneNumberSettings                                                                        smithy.SchemaExtensions
-	eUpdateProxySession                                                                               smithy.SchemaExtensions
-	eUpdateSipMediaApplication                                                                        smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCall                                                                    smithy.SchemaExtensions
-	eUpdateSipRule                                                                                    smithy.SchemaExtensions
-	eUpdateVoiceConnector                                                                             smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroup                                                                        smithy.SchemaExtensions
-	eUpdateVoiceProfile                                                                               smithy.SchemaExtensions
-	eUpdateVoiceProfileDomain                                                                         smithy.SchemaExtensions
-	eValidateE911Address                                                                              smithy.SchemaExtensions
-	e_ChimeSDKTelephonyService                                                                        smithy.SchemaExtensions
-	eAccessDeniedException                                                                            smithy.SchemaExtensions
-	eAccessDeniedException_Code                                                                       smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                                    smithy.SchemaExtensions
-	eAddress                                                                                          smithy.SchemaExtensions
-	eAddress_streetName                                                                               smithy.SchemaExtensions
-	eAddress_streetSuffix                                                                             smithy.SchemaExtensions
-	eAddress_postDirectional                                                                          smithy.SchemaExtensions
-	eAddress_preDirectional                                                                           smithy.SchemaExtensions
-	eAddress_streetNumber                                                                             smithy.SchemaExtensions
-	eAddress_city                                                                                     smithy.SchemaExtensions
-	eAddress_state                                                                                    smithy.SchemaExtensions
-	eAddress_postalCode                                                                               smithy.SchemaExtensions
-	eAddress_postalCodePlus4                                                                          smithy.SchemaExtensions
-	eAddress_country                                                                                  smithy.SchemaExtensions
-	e_AlexaSkillId                                                                                    smithy.SchemaExtensions
-	e_AlexaSkillIdList                                                                                smithy.SchemaExtensions
-	e_AlexaSkillIdList_member                                                                         smithy.SchemaExtensions
-	eAlexaSkillStatus                                                                                 smithy.SchemaExtensions
-	eAlexaSkillStatus_ACTIVE                                                                          smithy.SchemaExtensions
-	eAlexaSkillStatus_INACTIVE                                                                        smithy.SchemaExtensions
-	e_Alpha2CountryCode                                                                               smithy.SchemaExtensions
-	e_AreaCode                                                                                        smithy.SchemaExtensions
-	e_Arn                                                                                             smithy.SchemaExtensions
-	eBadRequestException                                                                              smithy.SchemaExtensions
-	eBadRequestException_Code                                                                         smithy.SchemaExtensions
-	eBadRequestException_Message                                                                      smithy.SchemaExtensions
-	e_Boolean                                                                                         smithy.SchemaExtensions
-	eCallDetails                                                                                      smithy.SchemaExtensions
-	eCallDetails_VoiceConnectorId                                                                     smithy.SchemaExtensions
-	eCallDetails_TransactionId                                                                        smithy.SchemaExtensions
-	eCallDetails_IsCaller                                                                             smithy.SchemaExtensions
-	eCallDistributionType                                                                             smithy.SchemaExtensions
-	eCallDistributionType_PriorityWeightedDistribution                                                smithy.SchemaExtensions
-	eCallDistributionType_LoadBalancedDistribution                                                    smithy.SchemaExtensions
-	e_CallingName                                                                                     smithy.SchemaExtensions
-	eCallingNameStatus                                                                                smithy.SchemaExtensions
-	eCallingNameStatus_Unassigned                                                                     smithy.SchemaExtensions
-	eCallingNameStatus_UpdateInProgress                                                               smithy.SchemaExtensions
-	eCallingNameStatus_UpdateSucceeded                                                                smithy.SchemaExtensions
-	eCallingNameStatus_UpdateFailed                                                                   smithy.SchemaExtensions
-	e_CallingRegion                                                                                   smithy.SchemaExtensions
-	e_CallingRegionList                                                                               smithy.SchemaExtensions
-	e_CallingRegionList_member                                                                        smithy.SchemaExtensions
-	eCallLegType                                                                                      smithy.SchemaExtensions
-	eCallLegType_CALLER                                                                               smithy.SchemaExtensions
-	eCallLegType_CALLEE                                                                               smithy.SchemaExtensions
-	eCandidateAddress                                                                                 smithy.SchemaExtensions
-	eCandidateAddress_streetInfo                                                                      smithy.SchemaExtensions
-	eCandidateAddress_streetNumber                                                                    smithy.SchemaExtensions
-	eCandidateAddress_city                                                                            smithy.SchemaExtensions
-	eCandidateAddress_state                                                                           smithy.SchemaExtensions
-	eCandidateAddress_postalCode                                                                      smithy.SchemaExtensions
-	eCandidateAddress_postalCodePlus4                                                                 smithy.SchemaExtensions
-	eCandidateAddress_country                                                                         smithy.SchemaExtensions
-	e_CandidateAddressList                                                                            smithy.SchemaExtensions
-	e_CandidateAddressList_member                                                                     smithy.SchemaExtensions
-	eCapability                                                                                       smithy.SchemaExtensions
-	eCapability_Voice                                                                                 smithy.SchemaExtensions
-	eCapability_SMS                                                                                   smithy.SchemaExtensions
-	e_CapabilityList                                                                                  smithy.SchemaExtensions
-	e_CapabilityList_member                                                                           smithy.SchemaExtensions
-	e_ClientRequestId                                                                                 smithy.SchemaExtensions
-	e_ConfidenceScore                                                                                 smithy.SchemaExtensions
-	eConflictException                                                                                smithy.SchemaExtensions
-	eConflictException_Code                                                                           smithy.SchemaExtensions
-	eConflictException_Message                                                                        smithy.SchemaExtensions
-	eContactCenterSystemType                                                                          smithy.SchemaExtensions
-	eContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES                                               smithy.SchemaExtensions
-	eContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE                                             smithy.SchemaExtensions
-	eContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER                                                smithy.SchemaExtensions
-	eContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE                                  smithy.SchemaExtensions
-	e_ContactCenterSystemTypeList                                                                     smithy.SchemaExtensions
-	e_ContactCenterSystemTypeList_member                                                              smithy.SchemaExtensions
-	e_Country                                                                                         smithy.SchemaExtensions
-	e_CountryList                                                                                     smithy.SchemaExtensions
-	e_CountryList_member                                                                              smithy.SchemaExtensions
-	e_CpsLimit                                                                                        smithy.SchemaExtensions
-	eCredential                                                                                       smithy.SchemaExtensions
-	eCredential_Username                                                                              smithy.SchemaExtensions
-	eCredential_Password                                                                              smithy.SchemaExtensions
-	e_CredentialList                                                                                  smithy.SchemaExtensions
-	e_CredentialList_member                                                                           smithy.SchemaExtensions
-	e_DataRetentionInHours                                                                            smithy.SchemaExtensions
-	eDNISEmergencyCallingConfiguration                                                                smithy.SchemaExtensions
-	eDNISEmergencyCallingConfiguration_EmergencyPhoneNumber                                           smithy.SchemaExtensions
-	eDNISEmergencyCallingConfiguration_TestPhoneNumber                                                smithy.SchemaExtensions
-	eDNISEmergencyCallingConfiguration_CallingCountry                                                 smithy.SchemaExtensions
-	e_DNISEmergencyCallingConfigurationList                                                           smithy.SchemaExtensions
-	e_DNISEmergencyCallingConfigurationList_member                                                    smithy.SchemaExtensions
-	e_E164PhoneNumber                                                                                 smithy.SchemaExtensions
-	e_E164PhoneNumberList                                                                             smithy.SchemaExtensions
-	e_E164PhoneNumberList_member                                                                      smithy.SchemaExtensions
-	eEmergencyCallingConfiguration                                                                    smithy.SchemaExtensions
-	eEmergencyCallingConfiguration_DNIS                                                               smithy.SchemaExtensions
-	eErrorCode                                                                                        smithy.SchemaExtensions
-	eErrorCode_BadRequest                                                                             smithy.SchemaExtensions
-	eErrorCode_Conflict                                                                               smithy.SchemaExtensions
-	eErrorCode_Forbidden                                                                              smithy.SchemaExtensions
-	eErrorCode_NotFound                                                                               smithy.SchemaExtensions
-	eErrorCode_PreconditionFailed                                                                     smithy.SchemaExtensions
-	eErrorCode_ResourceLimitExceeded                                                                  smithy.SchemaExtensions
-	eErrorCode_ServiceFailure                                                                         smithy.SchemaExtensions
-	eErrorCode_AccessDenied                                                                           smithy.SchemaExtensions
-	eErrorCode_ServiceUnavailable                                                                     smithy.SchemaExtensions
-	eErrorCode_Throttled                                                                              smithy.SchemaExtensions
-	eErrorCode_Throttling                                                                             smithy.SchemaExtensions
-	eErrorCode_Unauthorized                                                                           smithy.SchemaExtensions
-	eErrorCode_Unprocessable                                                                          smithy.SchemaExtensions
-	eErrorCode_VoiceConnectorGroupAssociationsExist                                                   smithy.SchemaExtensions
-	eErrorCode_PhoneNumberAssociationsExist                                                           smithy.SchemaExtensions
-	eErrorCode_Gone                                                                                   smithy.SchemaExtensions
-	eErrorCode_Validation                                                                             smithy.SchemaExtensions
-	eExternalSystemsConfiguration                                                                     smithy.SchemaExtensions
-	eExternalSystemsConfiguration_SessionBorderControllerTypes                                        smithy.SchemaExtensions
-	eExternalSystemsConfiguration_ContactCenterSystemTypes                                            smithy.SchemaExtensions
-	eForbiddenException                                                                               smithy.SchemaExtensions
-	eForbiddenException_Code                                                                          smithy.SchemaExtensions
-	eForbiddenException_Message                                                                       smithy.SchemaExtensions
-	e_FunctionArn                                                                                     smithy.SchemaExtensions
-	eGeoMatchLevel                                                                                    smithy.SchemaExtensions
-	eGeoMatchLevel_Country                                                                            smithy.SchemaExtensions
-	eGeoMatchLevel_AreaCode                                                                           smithy.SchemaExtensions
-	eGeoMatchParams                                                                                   smithy.SchemaExtensions
-	eGeoMatchParams_Country                                                                           smithy.SchemaExtensions
-	eGeoMatchParams_AreaCode                                                                          smithy.SchemaExtensions
-	eGoneException                                                                                    smithy.SchemaExtensions
-	eGoneException_Code                                                                               smithy.SchemaExtensions
-	eGoneException_Message                                                                            smithy.SchemaExtensions
-	e_GuidString                                                                                      smithy.SchemaExtensions
-	e_Integer                                                                                         smithy.SchemaExtensions
-	e_Iso8601Timestamp                                                                                smithy.SchemaExtensions
-	eLanguageCode                                                                                     smithy.SchemaExtensions
-	eLanguageCode_EN_US                                                                               smithy.SchemaExtensions
-	eLoggingConfiguration                                                                             smithy.SchemaExtensions
-	eLoggingConfiguration_EnableSIPLogs                                                               smithy.SchemaExtensions
-	eLoggingConfiguration_EnableMediaMetricLogs                                                       smithy.SchemaExtensions
-	eMediaInsightsConfiguration                                                                       smithy.SchemaExtensions
-	eMediaInsightsConfiguration_Disabled                                                              smithy.SchemaExtensions
-	eMediaInsightsConfiguration_ConfigurationArn                                                      smithy.SchemaExtensions
-	eNetworkType                                                                                      smithy.SchemaExtensions
-	eNetworkType_IPV4_ONLY                                                                            smithy.SchemaExtensions
-	eNetworkType_DUAL_STACK                                                                           smithy.SchemaExtensions
-	e_NextTokenString                                                                                 smithy.SchemaExtensions
-	e_NonEmptyString                                                                                  smithy.SchemaExtensions
-	e_NonEmptyString128                                                                               smithy.SchemaExtensions
-	e_NonEmptyString256                                                                               smithy.SchemaExtensions
-	e_NonEmptyStringList                                                                              smithy.SchemaExtensions
-	e_NonEmptyStringList_member                                                                       smithy.SchemaExtensions
-	eNotFoundException                                                                                smithy.SchemaExtensions
-	eNotFoundException_Code                                                                           smithy.SchemaExtensions
-	eNotFoundException_Message                                                                        smithy.SchemaExtensions
-	eNotificationTarget                                                                               smithy.SchemaExtensions
-	eNotificationTarget_EventBridge                                                                   smithy.SchemaExtensions
-	eNotificationTarget_SNS                                                                           smithy.SchemaExtensions
-	eNotificationTarget_SQS                                                                           smithy.SchemaExtensions
-	e_NullableBoolean                                                                                 smithy.SchemaExtensions
-	eNumberSelectionBehavior                                                                          smithy.SchemaExtensions
-	eNumberSelectionBehavior_PreferSticky                                                             smithy.SchemaExtensions
-	eNumberSelectionBehavior_AvoidSticky                                                              smithy.SchemaExtensions
-	eOrderedPhoneNumber                                                                               smithy.SchemaExtensions
-	eOrderedPhoneNumber_E164PhoneNumber                                                               smithy.SchemaExtensions
-	eOrderedPhoneNumber_Status                                                                        smithy.SchemaExtensions
-	e_OrderedPhoneNumberList                                                                          smithy.SchemaExtensions
-	e_OrderedPhoneNumberList_member                                                                   smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus                                                                         smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus_Processing                                                              smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus_Acquired                                                                smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus_Failed                                                                  smithy.SchemaExtensions
-	eOrigination                                                                                      smithy.SchemaExtensions
-	eOrigination_Routes                                                                               smithy.SchemaExtensions
-	eOrigination_Disabled                                                                             smithy.SchemaExtensions
-	eOriginationRoute                                                                                 smithy.SchemaExtensions
-	eOriginationRoute_Host                                                                            smithy.SchemaExtensions
-	eOriginationRoute_Port                                                                            smithy.SchemaExtensions
-	eOriginationRoute_Protocol                                                                        smithy.SchemaExtensions
-	eOriginationRoute_Priority                                                                        smithy.SchemaExtensions
-	eOriginationRoute_Weight                                                                          smithy.SchemaExtensions
-	e_OriginationRouteList                                                                            smithy.SchemaExtensions
-	e_OriginationRouteList_member                                                                     smithy.SchemaExtensions
-	e_OriginationRoutePriority                                                                        smithy.SchemaExtensions
-	eOriginationRouteProtocol                                                                         smithy.SchemaExtensions
-	eOriginationRouteProtocol_TCP                                                                     smithy.SchemaExtensions
-	eOriginationRouteProtocol_UDP                                                                     smithy.SchemaExtensions
-	e_OriginationRouteWeight                                                                          smithy.SchemaExtensions
-	eParticipant                                                                                      smithy.SchemaExtensions
-	eParticipant_PhoneNumber                                                                          smithy.SchemaExtensions
-	eParticipant_ProxyPhoneNumber                                                                     smithy.SchemaExtensions
-	e_ParticipantPhoneNumberList                                                                      smithy.SchemaExtensions
-	e_ParticipantPhoneNumberList_member                                                               smithy.SchemaExtensions
-	e_Participants                                                                                    smithy.SchemaExtensions
-	e_Participants_member                                                                             smithy.SchemaExtensions
-	ePhoneNumber                                                                                      smithy.SchemaExtensions
-	ePhoneNumber_PhoneNumberId                                                                        smithy.SchemaExtensions
-	ePhoneNumber_E164PhoneNumber                                                                      smithy.SchemaExtensions
-	ePhoneNumber_PhoneNumberArn                                                                       smithy.SchemaExtensions
-	ePhoneNumber_Country                                                                              smithy.SchemaExtensions
-	ePhoneNumber_Type                                                                                 smithy.SchemaExtensions
-	ePhoneNumber_ProductType                                                                          smithy.SchemaExtensions
-	ePhoneNumber_Status                                                                               smithy.SchemaExtensions
-	ePhoneNumber_Capabilities                                                                         smithy.SchemaExtensions
-	ePhoneNumber_Associations                                                                         smithy.SchemaExtensions
-	ePhoneNumber_CallingName                                                                          smithy.SchemaExtensions
-	ePhoneNumber_CallingNameStatus                                                                    smithy.SchemaExtensions
-	ePhoneNumber_CreatedTimestamp                                                                     smithy.SchemaExtensions
-	ePhoneNumber_UpdatedTimestamp                                                                     smithy.SchemaExtensions
-	ePhoneNumber_DeletionTimestamp                                                                    smithy.SchemaExtensions
-	ePhoneNumber_OrderId                                                                              smithy.SchemaExtensions
-	ePhoneNumber_Name                                                                                 smithy.SchemaExtensions
-	ePhoneNumberAssociation                                                                           smithy.SchemaExtensions
-	ePhoneNumberAssociation_Value                                                                     smithy.SchemaExtensions
-	ePhoneNumberAssociation_Name                                                                      smithy.SchemaExtensions
-	ePhoneNumberAssociation_AssociatedTimestamp                                                       smithy.SchemaExtensions
-	e_PhoneNumberAssociationList                                                                      smithy.SchemaExtensions
-	e_PhoneNumberAssociationList_member                                                               smithy.SchemaExtensions
-	ePhoneNumberAssociationName                                                                       smithy.SchemaExtensions
-	ePhoneNumberAssociationName_VoiceConnectorId                                                      smithy.SchemaExtensions
-	ePhoneNumberAssociationName_VoiceConnectorGroupId                                                 smithy.SchemaExtensions
-	ePhoneNumberAssociationName_SipRuleId                                                             smithy.SchemaExtensions
-	ePhoneNumberCapabilities                                                                          smithy.SchemaExtensions
-	ePhoneNumberCapabilities_InboundCall                                                              smithy.SchemaExtensions
-	ePhoneNumberCapabilities_OutboundCall                                                             smithy.SchemaExtensions
-	ePhoneNumberCapabilities_InboundSMS                                                               smithy.SchemaExtensions
-	ePhoneNumberCapabilities_OutboundSMS                                                              smithy.SchemaExtensions
-	ePhoneNumberCapabilities_InboundMMS                                                               smithy.SchemaExtensions
-	ePhoneNumberCapabilities_OutboundMMS                                                              smithy.SchemaExtensions
-	e_PhoneNumberCountriesList                                                                        smithy.SchemaExtensions
-	e_PhoneNumberCountriesList_member                                                                 smithy.SchemaExtensions
-	ePhoneNumberCountry                                                                               smithy.SchemaExtensions
-	ePhoneNumberCountry_CountryCode                                                                   smithy.SchemaExtensions
-	ePhoneNumberCountry_SupportedPhoneNumberTypes                                                     smithy.SchemaExtensions
-	ePhoneNumberError                                                                                 smithy.SchemaExtensions
-	ePhoneNumberError_PhoneNumberId                                                                   smithy.SchemaExtensions
-	ePhoneNumberError_ErrorCode                                                                       smithy.SchemaExtensions
-	ePhoneNumberError_ErrorMessage                                                                    smithy.SchemaExtensions
-	e_PhoneNumberErrorList                                                                            smithy.SchemaExtensions
-	e_PhoneNumberErrorList_member                                                                     smithy.SchemaExtensions
-	e_PhoneNumberList                                                                                 smithy.SchemaExtensions
-	e_PhoneNumberList_member                                                                          smithy.SchemaExtensions
-	e_PhoneNumberMaxResults                                                                           smithy.SchemaExtensions
-	e_PhoneNumberName                                                                                 smithy.SchemaExtensions
-	ePhoneNumberOrder                                                                                 smithy.SchemaExtensions
-	ePhoneNumberOrder_PhoneNumberOrderId                                                              smithy.SchemaExtensions
-	ePhoneNumberOrder_ProductType                                                                     smithy.SchemaExtensions
-	ePhoneNumberOrder_Status                                                                          smithy.SchemaExtensions
-	ePhoneNumberOrder_OrderType                                                                       smithy.SchemaExtensions
-	ePhoneNumberOrder_OrderedPhoneNumbers                                                             smithy.SchemaExtensions
-	ePhoneNumberOrder_CreatedTimestamp                                                                smithy.SchemaExtensions
-	ePhoneNumberOrder_UpdatedTimestamp                                                                smithy.SchemaExtensions
-	ePhoneNumberOrder_FocDate                                                                         smithy.SchemaExtensions
-	e_PhoneNumberOrderList                                                                            smithy.SchemaExtensions
-	e_PhoneNumberOrderList_member                                                                     smithy.SchemaExtensions
-	ePhoneNumberOrderStatus                                                                           smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Processing                                                                smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Successful                                                                smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Failed                                                                    smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Partial                                                                   smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_PendingDocuments                                                          smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Submitted                                                                 smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_FOC                                                                       smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_ChangeRequested                                                           smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Exception                                                                 smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_CancelRequested                                                           smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Cancelled                                                                 smithy.SchemaExtensions
-	ePhoneNumberOrderType                                                                             smithy.SchemaExtensions
-	ePhoneNumberOrderType_New                                                                         smithy.SchemaExtensions
-	ePhoneNumberOrderType_Porting                                                                     smithy.SchemaExtensions
-	ePhoneNumberProductType                                                                           smithy.SchemaExtensions
-	ePhoneNumberProductType_VoiceConnector                                                            smithy.SchemaExtensions
-	ePhoneNumberProductType_SipMediaApplicationDialIn                                                 smithy.SchemaExtensions
-	ePhoneNumberStatus                                                                                smithy.SchemaExtensions
-	ePhoneNumberStatus_Cancelled                                                                      smithy.SchemaExtensions
-	ePhoneNumberStatus_PortinCancelRequested                                                          smithy.SchemaExtensions
-	ePhoneNumberStatus_PortinInProgress                                                               smithy.SchemaExtensions
-	ePhoneNumberStatus_AcquireInProgress                                                              smithy.SchemaExtensions
-	ePhoneNumberStatus_AcquireFailed                                                                  smithy.SchemaExtensions
-	ePhoneNumberStatus_Unassigned                                                                     smithy.SchemaExtensions
-	ePhoneNumberStatus_Assigned                                                                       smithy.SchemaExtensions
-	ePhoneNumberStatus_ReleaseInProgress                                                              smithy.SchemaExtensions
-	ePhoneNumberStatus_DeleteInProgress                                                               smithy.SchemaExtensions
-	ePhoneNumberStatus_ReleaseFailed                                                                  smithy.SchemaExtensions
-	ePhoneNumberStatus_DeleteFailed                                                                   smithy.SchemaExtensions
-	ePhoneNumberType                                                                                  smithy.SchemaExtensions
-	ePhoneNumberType_Local                                                                            smithy.SchemaExtensions
-	ePhoneNumberType_TollFree                                                                         smithy.SchemaExtensions
-	e_PhoneNumberTypeList                                                                             smithy.SchemaExtensions
-	e_PhoneNumberTypeList_member                                                                      smithy.SchemaExtensions
-	e_Port                                                                                            smithy.SchemaExtensions
-	e_PositiveInteger                                                                                 smithy.SchemaExtensions
-	eProxy                                                                                            smithy.SchemaExtensions
-	eProxy_DefaultSessionExpiryMinutes                                                                smithy.SchemaExtensions
-	eProxy_Disabled                                                                                   smithy.SchemaExtensions
-	eProxy_FallBackPhoneNumber                                                                        smithy.SchemaExtensions
-	eProxy_PhoneNumberCountries                                                                       smithy.SchemaExtensions
-	eProxySession                                                                                     smithy.SchemaExtensions
-	eProxySession_VoiceConnectorId                                                                    smithy.SchemaExtensions
-	eProxySession_ProxySessionId                                                                      smithy.SchemaExtensions
-	eProxySession_Name                                                                                smithy.SchemaExtensions
-	eProxySession_Status                                                                              smithy.SchemaExtensions
-	eProxySession_ExpiryMinutes                                                                       smithy.SchemaExtensions
-	eProxySession_Capabilities                                                                        smithy.SchemaExtensions
-	eProxySession_CreatedTimestamp                                                                    smithy.SchemaExtensions
-	eProxySession_UpdatedTimestamp                                                                    smithy.SchemaExtensions
-	eProxySession_EndedTimestamp                                                                      smithy.SchemaExtensions
-	eProxySession_Participants                                                                        smithy.SchemaExtensions
-	eProxySession_NumberSelectionBehavior                                                             smithy.SchemaExtensions
-	eProxySession_GeoMatchLevel                                                                       smithy.SchemaExtensions
-	eProxySession_GeoMatchParams                                                                      smithy.SchemaExtensions
-	e_ProxySessionNameString                                                                          smithy.SchemaExtensions
-	e_ProxySessions                                                                                   smithy.SchemaExtensions
-	e_ProxySessions_member                                                                            smithy.SchemaExtensions
-	eProxySessionStatus                                                                               smithy.SchemaExtensions
-	eProxySessionStatus_Open                                                                          smithy.SchemaExtensions
-	eProxySessionStatus_InProgress                                                                    smithy.SchemaExtensions
-	eProxySessionStatus_Closed                                                                        smithy.SchemaExtensions
-	eResourceLimitExceededException                                                                   smithy.SchemaExtensions
-	eResourceLimitExceededException_Code                                                              smithy.SchemaExtensions
-	eResourceLimitExceededException_Message                                                           smithy.SchemaExtensions
-	e_ResultMax                                                                                       smithy.SchemaExtensions
-	e_S3BucketName                                                                                    smithy.SchemaExtensions
-	e_SensitiveNonEmptyString                                                                         smithy.SchemaExtensions
-	e_SensitiveString                                                                                 smithy.SchemaExtensions
-	e_SensitiveStringList                                                                             smithy.SchemaExtensions
-	e_SensitiveStringList_member                                                                      smithy.SchemaExtensions
-	eServerSideEncryptionConfiguration                                                                smithy.SchemaExtensions
-	eServerSideEncryptionConfiguration_KmsKeyArn                                                      smithy.SchemaExtensions
-	eServiceFailureException                                                                          smithy.SchemaExtensions
-	eServiceFailureException_Code                                                                     smithy.SchemaExtensions
-	eServiceFailureException_Message                                                                  smithy.SchemaExtensions
-	eServiceUnavailableException                                                                      smithy.SchemaExtensions
-	eServiceUnavailableException_Code                                                                 smithy.SchemaExtensions
-	eServiceUnavailableException_Message                                                              smithy.SchemaExtensions
-	eSessionBorderControllerType                                                                      smithy.SchemaExtensions
-	eSessionBorderControllerType_RIBBON_SBC                                                           smithy.SchemaExtensions
-	eSessionBorderControllerType_ORACLE_ACME_PACKET_SBC                                               smithy.SchemaExtensions
-	eSessionBorderControllerType_AVAYA_SBCE                                                           smithy.SchemaExtensions
-	eSessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT                                         smithy.SchemaExtensions
-	eSessionBorderControllerType_AUDIOCODES_MEDIANT_SBC                                               smithy.SchemaExtensions
-	e_SessionBorderControllerTypeList                                                                 smithy.SchemaExtensions
-	e_SessionBorderControllerTypeList_member                                                          smithy.SchemaExtensions
-	e_SipApplicationPriority                                                                          smithy.SchemaExtensions
-	e_SipHeadersMap                                                                                   smithy.SchemaExtensions
-	e_SipHeadersMap_key                                                                               smithy.SchemaExtensions
-	e_SipHeadersMap_value                                                                             smithy.SchemaExtensions
-	eSipMediaApplication                                                                              smithy.SchemaExtensions
-	eSipMediaApplication_SipMediaApplicationId                                                        smithy.SchemaExtensions
-	eSipMediaApplication_AwsRegion                                                                    smithy.SchemaExtensions
-	eSipMediaApplication_Name                                                                         smithy.SchemaExtensions
-	eSipMediaApplication_Endpoints                                                                    smithy.SchemaExtensions
-	eSipMediaApplication_CreatedTimestamp                                                             smithy.SchemaExtensions
-	eSipMediaApplication_UpdatedTimestamp                                                             smithy.SchemaExtensions
-	eSipMediaApplication_SipMediaApplicationArn                                                       smithy.SchemaExtensions
-	eSipMediaApplicationAlexaSkillConfiguration                                                       smithy.SchemaExtensions
-	eSipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus                                      smithy.SchemaExtensions
-	eSipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds                                         smithy.SchemaExtensions
-	eSipMediaApplicationCall                                                                          smithy.SchemaExtensions
-	eSipMediaApplicationCall_TransactionId                                                            smithy.SchemaExtensions
-	eSipMediaApplicationEndpoint                                                                      smithy.SchemaExtensions
-	eSipMediaApplicationEndpoint_LambdaArn                                                            smithy.SchemaExtensions
-	e_SipMediaApplicationEndpointList                                                                 smithy.SchemaExtensions
-	e_SipMediaApplicationEndpointList_member                                                          smithy.SchemaExtensions
-	e_SipMediaApplicationList                                                                         smithy.SchemaExtensions
-	e_SipMediaApplicationList_member                                                                  smithy.SchemaExtensions
-	eSipMediaApplicationLoggingConfiguration                                                          smithy.SchemaExtensions
-	eSipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs                     smithy.SchemaExtensions
-	e_SipMediaApplicationName                                                                         smithy.SchemaExtensions
-	eSipRule                                                                                          smithy.SchemaExtensions
-	eSipRule_SipRuleId                                                                                smithy.SchemaExtensions
-	eSipRule_Name                                                                                     smithy.SchemaExtensions
-	eSipRule_Disabled                                                                                 smithy.SchemaExtensions
-	eSipRule_TriggerType                                                                              smithy.SchemaExtensions
-	eSipRule_TriggerValue                                                                             smithy.SchemaExtensions
-	eSipRule_TargetApplications                                                                       smithy.SchemaExtensions
-	eSipRule_CreatedTimestamp                                                                         smithy.SchemaExtensions
-	eSipRule_UpdatedTimestamp                                                                         smithy.SchemaExtensions
-	e_SipRuleList                                                                                     smithy.SchemaExtensions
-	e_SipRuleList_member                                                                              smithy.SchemaExtensions
-	e_SipRuleName                                                                                     smithy.SchemaExtensions
-	eSipRuleTargetApplication                                                                         smithy.SchemaExtensions
-	eSipRuleTargetApplication_SipMediaApplicationId                                                   smithy.SchemaExtensions
-	eSipRuleTargetApplication_Priority                                                                smithy.SchemaExtensions
-	eSipRuleTargetApplication_AwsRegion                                                               smithy.SchemaExtensions
-	e_SipRuleTargetApplicationList                                                                    smithy.SchemaExtensions
-	e_SipRuleTargetApplicationList_member                                                             smithy.SchemaExtensions
-	eSipRuleTriggerType                                                                               smithy.SchemaExtensions
-	eSipRuleTriggerType_ToPhoneNumber                                                                 smithy.SchemaExtensions
-	eSipRuleTriggerType_RequestUriHostname                                                            smithy.SchemaExtensions
-	e_SMACreateCallArgumentsMap                                                                       smithy.SchemaExtensions
-	e_SMACreateCallArgumentsMap_key                                                                   smithy.SchemaExtensions
-	e_SMACreateCallArgumentsMap_value                                                                 smithy.SchemaExtensions
-	e_SMAUpdateCallArgumentsMap                                                                       smithy.SchemaExtensions
-	e_SMAUpdateCallArgumentsMap_key                                                                   smithy.SchemaExtensions
-	e_SMAUpdateCallArgumentsMap_value                                                                 smithy.SchemaExtensions
-	eSpeakerSearchDetails                                                                             smithy.SchemaExtensions
-	eSpeakerSearchDetails_Results                                                                     smithy.SchemaExtensions
-	eSpeakerSearchDetails_VoiceprintGenerationStatus                                                  smithy.SchemaExtensions
-	eSpeakerSearchResult                                                                              smithy.SchemaExtensions
-	eSpeakerSearchResult_ConfidenceScore                                                              smithy.SchemaExtensions
-	eSpeakerSearchResult_VoiceProfileId                                                               smithy.SchemaExtensions
-	e_SpeakerSearchResultList                                                                         smithy.SchemaExtensions
-	e_SpeakerSearchResultList_member                                                                  smithy.SchemaExtensions
-	eSpeakerSearchTask                                                                                smithy.SchemaExtensions
-	eSpeakerSearchTask_SpeakerSearchTaskId                                                            smithy.SchemaExtensions
-	eSpeakerSearchTask_SpeakerSearchTaskStatus                                                        smithy.SchemaExtensions
-	eSpeakerSearchTask_CallDetails                                                                    smithy.SchemaExtensions
-	eSpeakerSearchTask_SpeakerSearchDetails                                                           smithy.SchemaExtensions
-	eSpeakerSearchTask_CreatedTimestamp                                                               smithy.SchemaExtensions
-	eSpeakerSearchTask_UpdatedTimestamp                                                               smithy.SchemaExtensions
-	eSpeakerSearchTask_StartedTimestamp                                                               smithy.SchemaExtensions
-	eSpeakerSearchTask_StatusMessage                                                                  smithy.SchemaExtensions
-	eStreamingConfiguration                                                                           smithy.SchemaExtensions
-	eStreamingConfiguration_DataRetentionInHours                                                      smithy.SchemaExtensions
-	eStreamingConfiguration_Disabled                                                                  smithy.SchemaExtensions
-	eStreamingConfiguration_StreamingNotificationTargets                                              smithy.SchemaExtensions
-	eStreamingConfiguration_MediaInsightsConfiguration                                                smithy.SchemaExtensions
-	eStreamingNotificationTarget                                                                      smithy.SchemaExtensions
-	eStreamingNotificationTarget_NotificationTarget                                                   smithy.SchemaExtensions
-	e_StreamingNotificationTargetList                                                                 smithy.SchemaExtensions
-	e_StreamingNotificationTargetList_member                                                          smithy.SchemaExtensions
-	e_String                                                                                          smithy.SchemaExtensions
-	e_String128                                                                                       smithy.SchemaExtensions
-	e_StringList                                                                                      smithy.SchemaExtensions
-	e_StringList_member                                                                               smithy.SchemaExtensions
-	eTag                                                                                              smithy.SchemaExtensions
-	eTag_Key                                                                                          smithy.SchemaExtensions
-	eTag_Value                                                                                        smithy.SchemaExtensions
-	e_TagKey                                                                                          smithy.SchemaExtensions
-	e_TagKeyList                                                                                      smithy.SchemaExtensions
-	e_TagKeyList_member                                                                               smithy.SchemaExtensions
-	e_TagList                                                                                         smithy.SchemaExtensions
-	e_TagList_member                                                                                  smithy.SchemaExtensions
-	e_TagValue                                                                                        smithy.SchemaExtensions
-	eTermination                                                                                      smithy.SchemaExtensions
-	eTermination_CpsLimit                                                                             smithy.SchemaExtensions
-	eTermination_DefaultPhoneNumber                                                                   smithy.SchemaExtensions
-	eTermination_CallingRegions                                                                       smithy.SchemaExtensions
-	eTermination_CidrAllowedList                                                                      smithy.SchemaExtensions
-	eTermination_Disabled                                                                             smithy.SchemaExtensions
-	eTerminationHealth                                                                                smithy.SchemaExtensions
-	eTerminationHealth_Timestamp                                                                      smithy.SchemaExtensions
-	eTerminationHealth_Source                                                                         smithy.SchemaExtensions
-	eThrottledClientException                                                                         smithy.SchemaExtensions
-	eThrottledClientException_Code                                                                    smithy.SchemaExtensions
-	eThrottledClientException_Message                                                                 smithy.SchemaExtensions
-	e_TollFreePrefix                                                                                  smithy.SchemaExtensions
-	eUnauthorizedClientException                                                                      smithy.SchemaExtensions
-	eUnauthorizedClientException_Code                                                                 smithy.SchemaExtensions
-	eUnauthorizedClientException_Message                                                              smithy.SchemaExtensions
-	eUnprocessableEntityException                                                                     smithy.SchemaExtensions
-	eUnprocessableEntityException_Code                                                                smithy.SchemaExtensions
-	eUnprocessableEntityException_Message                                                             smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem                                                                     smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_PhoneNumberId                                                       smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_ProductType                                                         smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_CallingName                                                         smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_Name                                                                smithy.SchemaExtensions
-	e_UpdatePhoneNumberRequestItemList                                                                smithy.SchemaExtensions
-	e_UpdatePhoneNumberRequestItemList_member                                                         smithy.SchemaExtensions
-	e_ValidationResult                                                                                smithy.SchemaExtensions
-	eVoiceConnector                                                                                   smithy.SchemaExtensions
-	eVoiceConnector_VoiceConnectorId                                                                  smithy.SchemaExtensions
-	eVoiceConnector_AwsRegion                                                                         smithy.SchemaExtensions
-	eVoiceConnector_Name                                                                              smithy.SchemaExtensions
-	eVoiceConnector_OutboundHostName                                                                  smithy.SchemaExtensions
-	eVoiceConnector_RequireEncryption                                                                 smithy.SchemaExtensions
-	eVoiceConnector_CreatedTimestamp                                                                  smithy.SchemaExtensions
-	eVoiceConnector_UpdatedTimestamp                                                                  smithy.SchemaExtensions
-	eVoiceConnector_VoiceConnectorArn                                                                 smithy.SchemaExtensions
-	eVoiceConnector_IntegrationType                                                                   smithy.SchemaExtensions
-	eVoiceConnector_NetworkType                                                                       smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion                                                                          smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_US_EAST_1                                                                smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_US_WEST_2                                                                smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_CA_CENTRAL_1                                                             smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_EU_CENTRAL_1                                                             smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_EU_WEST_1                                                                smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_EU_WEST_2                                                                smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_AP_NORTHEAST_2                                                           smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_AP_NORTHEAST_1                                                           smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_AP_SOUTHEAST_1                                                           smithy.SchemaExtensions
-	eVoiceConnectorAwsRegion_AP_SOUTHEAST_2                                                           smithy.SchemaExtensions
-	e_VoiceConnectorAwsRegionList                                                                     smithy.SchemaExtensions
-	e_VoiceConnectorAwsRegionList_member                                                              smithy.SchemaExtensions
-	eVoiceConnectorGroup                                                                              smithy.SchemaExtensions
-	eVoiceConnectorGroup_VoiceConnectorGroupId                                                        smithy.SchemaExtensions
-	eVoiceConnectorGroup_Name                                                                         smithy.SchemaExtensions
-	eVoiceConnectorGroup_VoiceConnectorItems                                                          smithy.SchemaExtensions
-	eVoiceConnectorGroup_CreatedTimestamp                                                             smithy.SchemaExtensions
-	eVoiceConnectorGroup_UpdatedTimestamp                                                             smithy.SchemaExtensions
-	eVoiceConnectorGroup_VoiceConnectorGroupArn                                                       smithy.SchemaExtensions
-	eVoiceConnectorGroup_CallDistributionType                                                         smithy.SchemaExtensions
-	e_VoiceConnectorGroupList                                                                         smithy.SchemaExtensions
-	e_VoiceConnectorGroupList_member                                                                  smithy.SchemaExtensions
-	e_VoiceConnectorGroupName                                                                         smithy.SchemaExtensions
-	e_VoiceConnectorId                                                                                smithy.SchemaExtensions
-	eVoiceConnectorIntegrationType                                                                    smithy.SchemaExtensions
-	eVoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR                                    smithy.SchemaExtensions
-	eVoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR                                        smithy.SchemaExtensions
-	eVoiceConnectorItem                                                                               smithy.SchemaExtensions
-	eVoiceConnectorItem_VoiceConnectorId                                                              smithy.SchemaExtensions
-	eVoiceConnectorItem_Priority                                                                      smithy.SchemaExtensions
-	e_VoiceConnectorItemList                                                                          smithy.SchemaExtensions
-	e_VoiceConnectorItemList_member                                                                   smithy.SchemaExtensions
-	e_VoiceConnectorItemPriority                                                                      smithy.SchemaExtensions
-	e_VoiceConnectorList                                                                              smithy.SchemaExtensions
-	e_VoiceConnectorList_member                                                                       smithy.SchemaExtensions
-	e_VoiceConnectorName                                                                              smithy.SchemaExtensions
-	eVoiceConnectorSettings                                                                           smithy.SchemaExtensions
-	eVoiceConnectorSettings_CdrBucket                                                                 smithy.SchemaExtensions
-	eVoiceProfile                                                                                     smithy.SchemaExtensions
-	eVoiceProfile_VoiceProfileId                                                                      smithy.SchemaExtensions
-	eVoiceProfile_VoiceProfileArn                                                                     smithy.SchemaExtensions
-	eVoiceProfile_VoiceProfileDomainId                                                                smithy.SchemaExtensions
-	eVoiceProfile_CreatedTimestamp                                                                    smithy.SchemaExtensions
-	eVoiceProfile_UpdatedTimestamp                                                                    smithy.SchemaExtensions
-	eVoiceProfile_ExpirationTimestamp                                                                 smithy.SchemaExtensions
-	eVoiceProfileDomain                                                                               smithy.SchemaExtensions
-	eVoiceProfileDomain_VoiceProfileDomainId                                                          smithy.SchemaExtensions
-	eVoiceProfileDomain_VoiceProfileDomainArn                                                         smithy.SchemaExtensions
-	eVoiceProfileDomain_Name                                                                          smithy.SchemaExtensions
-	eVoiceProfileDomain_Description                                                                   smithy.SchemaExtensions
-	eVoiceProfileDomain_ServerSideEncryptionConfiguration                                             smithy.SchemaExtensions
-	eVoiceProfileDomain_CreatedTimestamp                                                              smithy.SchemaExtensions
-	eVoiceProfileDomain_UpdatedTimestamp                                                              smithy.SchemaExtensions
-	e_VoiceProfileDomainDescription                                                                   smithy.SchemaExtensions
-	e_VoiceProfileDomainName                                                                          smithy.SchemaExtensions
-	eVoiceProfileDomainSummary                                                                        smithy.SchemaExtensions
-	eVoiceProfileDomainSummary_VoiceProfileDomainId                                                   smithy.SchemaExtensions
-	eVoiceProfileDomainSummary_VoiceProfileDomainArn                                                  smithy.SchemaExtensions
-	eVoiceProfileDomainSummary_Name                                                                   smithy.SchemaExtensions
-	eVoiceProfileDomainSummary_Description                                                            smithy.SchemaExtensions
-	eVoiceProfileDomainSummary_CreatedTimestamp                                                       smithy.SchemaExtensions
-	eVoiceProfileDomainSummary_UpdatedTimestamp                                                       smithy.SchemaExtensions
-	e_VoiceProfileDomainSummaryList                                                                   smithy.SchemaExtensions
-	e_VoiceProfileDomainSummaryList_member                                                            smithy.SchemaExtensions
-	eVoiceProfileSummary                                                                              smithy.SchemaExtensions
-	eVoiceProfileSummary_VoiceProfileId                                                               smithy.SchemaExtensions
-	eVoiceProfileSummary_VoiceProfileArn                                                              smithy.SchemaExtensions
-	eVoiceProfileSummary_VoiceProfileDomainId                                                         smithy.SchemaExtensions
-	eVoiceProfileSummary_CreatedTimestamp                                                             smithy.SchemaExtensions
-	eVoiceProfileSummary_UpdatedTimestamp                                                             smithy.SchemaExtensions
-	eVoiceProfileSummary_ExpirationTimestamp                                                          smithy.SchemaExtensions
-	e_VoiceProfileSummaryList                                                                         smithy.SchemaExtensions
-	e_VoiceProfileSummaryList_member                                                                  smithy.SchemaExtensions
-	eVoiceToneAnalysisTask                                                                            smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_VoiceToneAnalysisTaskId                                                    smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus                                                smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_CallDetails                                                                smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_CreatedTimestamp                                                           smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_UpdatedTimestamp                                                           smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_StartedTimestamp                                                           smithy.SchemaExtensions
-	eVoiceToneAnalysisTask_StatusMessage                                                              smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroupRequest                                              smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId                        smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers                             smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate                               smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroupResponse                                             smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors                           smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorRequest                                                   smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId                                  smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers                                  smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate                                    smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorResponse                                                  smithy.SchemaExtensions
-	eAssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors                                smithy.SchemaExtensions
-	eBatchDeletePhoneNumberRequest                                                                    smithy.SchemaExtensions
-	eBatchDeletePhoneNumberRequest_PhoneNumberIds                                                     smithy.SchemaExtensions
-	eBatchDeletePhoneNumberResponse                                                                   smithy.SchemaExtensions
-	eBatchDeletePhoneNumberResponse_PhoneNumberErrors                                                 smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberRequest                                                                    smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems                                      smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberResponse                                                                   smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberResponse_PhoneNumberErrors                                                 smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest                                                                    smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest_ProductType                                                        smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest_E164PhoneNumbers                                                   smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest_Name                                                               smithy.SchemaExtensions
-	eCreatePhoneNumberOrderResponse                                                                   smithy.SchemaExtensions
-	eCreatePhoneNumberOrderResponse_PhoneNumberOrder                                                  smithy.SchemaExtensions
-	eCreateProxySessionRequest                                                                        smithy.SchemaExtensions
-	eCreateProxySessionRequest_VoiceConnectorId                                                       smithy.SchemaExtensions
-	eCreateProxySessionRequest_ParticipantPhoneNumbers                                                smithy.SchemaExtensions
-	eCreateProxySessionRequest_Name                                                                   smithy.SchemaExtensions
-	eCreateProxySessionRequest_ExpiryMinutes                                                          smithy.SchemaExtensions
-	eCreateProxySessionRequest_Capabilities                                                           smithy.SchemaExtensions
-	eCreateProxySessionRequest_NumberSelectionBehavior                                                smithy.SchemaExtensions
-	eCreateProxySessionRequest_GeoMatchLevel                                                          smithy.SchemaExtensions
-	eCreateProxySessionRequest_GeoMatchParams                                                         smithy.SchemaExtensions
-	eCreateProxySessionResponse                                                                       smithy.SchemaExtensions
-	eCreateProxySessionResponse_ProxySession                                                          smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallRequest                                                             smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallRequest_FromPhoneNumber                                             smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallRequest_ToPhoneNumber                                               smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallRequest_SipMediaApplicationId                                       smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallRequest_SipHeaders                                                  smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallRequest_ArgumentsMap                                                smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallResponse                                                            smithy.SchemaExtensions
-	eCreateSipMediaApplicationCallResponse_SipMediaApplicationCall                                    smithy.SchemaExtensions
-	eCreateSipMediaApplicationRequest                                                                 smithy.SchemaExtensions
-	eCreateSipMediaApplicationRequest_AwsRegion                                                       smithy.SchemaExtensions
-	eCreateSipMediaApplicationRequest_Name                                                            smithy.SchemaExtensions
-	eCreateSipMediaApplicationRequest_Endpoints                                                       smithy.SchemaExtensions
-	eCreateSipMediaApplicationRequest_Tags                                                            smithy.SchemaExtensions
-	eCreateSipMediaApplicationResponse                                                                smithy.SchemaExtensions
-	eCreateSipMediaApplicationResponse_SipMediaApplication                                            smithy.SchemaExtensions
-	eCreateSipRuleRequest                                                                             smithy.SchemaExtensions
-	eCreateSipRuleRequest_Name                                                                        smithy.SchemaExtensions
-	eCreateSipRuleRequest_TriggerType                                                                 smithy.SchemaExtensions
-	eCreateSipRuleRequest_TriggerValue                                                                smithy.SchemaExtensions
-	eCreateSipRuleRequest_Disabled                                                                    smithy.SchemaExtensions
-	eCreateSipRuleRequest_TargetApplications                                                          smithy.SchemaExtensions
-	eCreateSipRuleResponse                                                                            smithy.SchemaExtensions
-	eCreateSipRuleResponse_SipRule                                                                    smithy.SchemaExtensions
-	eCreateVoiceConnectorGroupRequest                                                                 smithy.SchemaExtensions
-	eCreateVoiceConnectorGroupRequest_Name                                                            smithy.SchemaExtensions
-	eCreateVoiceConnectorGroupRequest_VoiceConnectorItems                                             smithy.SchemaExtensions
-	eCreateVoiceConnectorGroupRequest_CallDistributionType                                            smithy.SchemaExtensions
-	eCreateVoiceConnectorGroupResponse                                                                smithy.SchemaExtensions
-	eCreateVoiceConnectorGroupResponse_VoiceConnectorGroup                                            smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest                                                                      smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest_Name                                                                 smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest_AwsRegion                                                            smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest_RequireEncryption                                                    smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest_Tags                                                                 smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest_IntegrationType                                                      smithy.SchemaExtensions
-	eCreateVoiceConnectorRequest_NetworkType                                                          smithy.SchemaExtensions
-	eCreateVoiceConnectorResponse                                                                     smithy.SchemaExtensions
-	eCreateVoiceConnectorResponse_VoiceConnector                                                      smithy.SchemaExtensions
-	eCreateVoiceProfileDomainRequest                                                                  smithy.SchemaExtensions
-	eCreateVoiceProfileDomainRequest_Name                                                             smithy.SchemaExtensions
-	eCreateVoiceProfileDomainRequest_Description                                                      smithy.SchemaExtensions
-	eCreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration                                smithy.SchemaExtensions
-	eCreateVoiceProfileDomainRequest_ClientRequestToken                                               smithy.SchemaExtensions
-	eCreateVoiceProfileDomainRequest_Tags                                                             smithy.SchemaExtensions
-	eCreateVoiceProfileDomainResponse                                                                 smithy.SchemaExtensions
-	eCreateVoiceProfileDomainResponse_VoiceProfileDomain                                              smithy.SchemaExtensions
-	eCreateVoiceProfileRequest                                                                        smithy.SchemaExtensions
-	eCreateVoiceProfileRequest_SpeakerSearchTaskId                                                    smithy.SchemaExtensions
-	eCreateVoiceProfileResponse                                                                       smithy.SchemaExtensions
-	eCreateVoiceProfileResponse_VoiceProfile                                                          smithy.SchemaExtensions
-	eDeletePhoneNumberRequest                                                                         smithy.SchemaExtensions
-	eDeletePhoneNumberRequest_PhoneNumberId                                                           smithy.SchemaExtensions
-	eDeleteProxySessionRequest                                                                        smithy.SchemaExtensions
-	eDeleteProxySessionRequest_VoiceConnectorId                                                       smithy.SchemaExtensions
-	eDeleteProxySessionRequest_ProxySessionId                                                         smithy.SchemaExtensions
-	eDeleteSipMediaApplicationRequest                                                                 smithy.SchemaExtensions
-	eDeleteSipMediaApplicationRequest_SipMediaApplicationId                                           smithy.SchemaExtensions
-	eDeleteSipRuleRequest                                                                             smithy.SchemaExtensions
-	eDeleteSipRuleRequest_SipRuleId                                                                   smithy.SchemaExtensions
-	eDeleteVoiceConnectorEmergencyCallingConfigurationRequest                                         smithy.SchemaExtensions
-	eDeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId                        smithy.SchemaExtensions
-	eDeleteVoiceConnectorExternalSystemsConfigurationRequest                                          smithy.SchemaExtensions
-	eDeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId                         smithy.SchemaExtensions
-	eDeleteVoiceConnectorGroupRequest                                                                 smithy.SchemaExtensions
-	eDeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId                                           smithy.SchemaExtensions
-	eDeleteVoiceConnectorRequest                                                                      smithy.SchemaExtensions
-	eDeleteVoiceConnectorRequest_VoiceConnectorId                                                     smithy.SchemaExtensions
-	eDeleteVoiceConnectorOriginationRequest                                                           smithy.SchemaExtensions
-	eDeleteVoiceConnectorOriginationRequest_VoiceConnectorId                                          smithy.SchemaExtensions
-	eDeleteVoiceConnectorProxyRequest                                                                 smithy.SchemaExtensions
-	eDeleteVoiceConnectorProxyRequest_VoiceConnectorId                                                smithy.SchemaExtensions
-	eDeleteVoiceConnectorStreamingConfigurationRequest                                                smithy.SchemaExtensions
-	eDeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId                               smithy.SchemaExtensions
-	eDeleteVoiceConnectorTerminationCredentialsRequest                                                smithy.SchemaExtensions
-	eDeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId                               smithy.SchemaExtensions
-	eDeleteVoiceConnectorTerminationCredentialsRequest_Usernames                                      smithy.SchemaExtensions
-	eDeleteVoiceConnectorTerminationRequest                                                           smithy.SchemaExtensions
-	eDeleteVoiceConnectorTerminationRequest_VoiceConnectorId                                          smithy.SchemaExtensions
-	eDeleteVoiceProfileDomainRequest                                                                  smithy.SchemaExtensions
-	eDeleteVoiceProfileDomainRequest_VoiceProfileDomainId                                             smithy.SchemaExtensions
-	eDeleteVoiceProfileRequest                                                                        smithy.SchemaExtensions
-	eDeleteVoiceProfileRequest_VoiceProfileId                                                         smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorGroupRequest                                           smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId                     smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers                          smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorGroupResponse                                          smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors                        smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorRequest                                                smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId                               smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers                               smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorResponse                                               smithy.SchemaExtensions
-	eDisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors                             smithy.SchemaExtensions
-	eGetGlobalSettingsResponse                                                                        smithy.SchemaExtensions
-	eGetGlobalSettingsResponse_VoiceConnector                                                         smithy.SchemaExtensions
-	eGetPhoneNumberRequest                                                                            smithy.SchemaExtensions
-	eGetPhoneNumberRequest_PhoneNumberId                                                              smithy.SchemaExtensions
-	eGetPhoneNumberOrderRequest                                                                       smithy.SchemaExtensions
-	eGetPhoneNumberOrderRequest_PhoneNumberOrderId                                                    smithy.SchemaExtensions
-	eGetPhoneNumberOrderResponse                                                                      smithy.SchemaExtensions
-	eGetPhoneNumberOrderResponse_PhoneNumberOrder                                                     smithy.SchemaExtensions
-	eGetPhoneNumberResponse                                                                           smithy.SchemaExtensions
-	eGetPhoneNumberResponse_PhoneNumber                                                               smithy.SchemaExtensions
-	eGetPhoneNumberSettingsResponse                                                                   smithy.SchemaExtensions
-	eGetPhoneNumberSettingsResponse_CallingName                                                       smithy.SchemaExtensions
-	eGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp                                       smithy.SchemaExtensions
-	eGetProxySessionRequest                                                                           smithy.SchemaExtensions
-	eGetProxySessionRequest_VoiceConnectorId                                                          smithy.SchemaExtensions
-	eGetProxySessionRequest_ProxySessionId                                                            smithy.SchemaExtensions
-	eGetProxySessionResponse                                                                          smithy.SchemaExtensions
-	eGetProxySessionResponse_ProxySession                                                             smithy.SchemaExtensions
-	eGetSipMediaApplicationAlexaSkillConfigurationRequest                                             smithy.SchemaExtensions
-	eGetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId                       smithy.SchemaExtensions
-	eGetSipMediaApplicationAlexaSkillConfigurationResponse                                            smithy.SchemaExtensions
-	eGetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration smithy.SchemaExtensions
-	eGetSipMediaApplicationRequest                                                                    smithy.SchemaExtensions
-	eGetSipMediaApplicationRequest_SipMediaApplicationId                                              smithy.SchemaExtensions
-	eGetSipMediaApplicationLoggingConfigurationRequest                                                smithy.SchemaExtensions
-	eGetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId                          smithy.SchemaExtensions
-	eGetSipMediaApplicationLoggingConfigurationResponse                                               smithy.SchemaExtensions
-	eGetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration       smithy.SchemaExtensions
-	eGetSipMediaApplicationResponse                                                                   smithy.SchemaExtensions
-	eGetSipMediaApplicationResponse_SipMediaApplication                                               smithy.SchemaExtensions
-	eGetSipRuleRequest                                                                                smithy.SchemaExtensions
-	eGetSipRuleRequest_SipRuleId                                                                      smithy.SchemaExtensions
-	eGetSipRuleResponse                                                                               smithy.SchemaExtensions
-	eGetSipRuleResponse_SipRule                                                                       smithy.SchemaExtensions
-	eGetSpeakerSearchTaskRequest                                                                      smithy.SchemaExtensions
-	eGetSpeakerSearchTaskRequest_VoiceConnectorId                                                     smithy.SchemaExtensions
-	eGetSpeakerSearchTaskRequest_SpeakerSearchTaskId                                                  smithy.SchemaExtensions
-	eGetSpeakerSearchTaskResponse                                                                     smithy.SchemaExtensions
-	eGetSpeakerSearchTaskResponse_SpeakerSearchTask                                                   smithy.SchemaExtensions
-	eGetVoiceConnectorEmergencyCallingConfigurationRequest                                            smithy.SchemaExtensions
-	eGetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId                           smithy.SchemaExtensions
-	eGetVoiceConnectorEmergencyCallingConfigurationResponse                                           smithy.SchemaExtensions
-	eGetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration             smithy.SchemaExtensions
-	eGetVoiceConnectorExternalSystemsConfigurationRequest                                             smithy.SchemaExtensions
-	eGetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId                            smithy.SchemaExtensions
-	eGetVoiceConnectorExternalSystemsConfigurationResponse                                            smithy.SchemaExtensions
-	eGetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration               smithy.SchemaExtensions
-	eGetVoiceConnectorGroupRequest                                                                    smithy.SchemaExtensions
-	eGetVoiceConnectorGroupRequest_VoiceConnectorGroupId                                              smithy.SchemaExtensions
-	eGetVoiceConnectorGroupResponse                                                                   smithy.SchemaExtensions
-	eGetVoiceConnectorGroupResponse_VoiceConnectorGroup                                               smithy.SchemaExtensions
-	eGetVoiceConnectorRequest                                                                         smithy.SchemaExtensions
-	eGetVoiceConnectorRequest_VoiceConnectorId                                                        smithy.SchemaExtensions
-	eGetVoiceConnectorLoggingConfigurationRequest                                                     smithy.SchemaExtensions
-	eGetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId                                    smithy.SchemaExtensions
-	eGetVoiceConnectorLoggingConfigurationResponse                                                    smithy.SchemaExtensions
-	eGetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration                               smithy.SchemaExtensions
-	eGetVoiceConnectorOriginationRequest                                                              smithy.SchemaExtensions
-	eGetVoiceConnectorOriginationRequest_VoiceConnectorId                                             smithy.SchemaExtensions
-	eGetVoiceConnectorOriginationResponse                                                             smithy.SchemaExtensions
-	eGetVoiceConnectorOriginationResponse_Origination                                                 smithy.SchemaExtensions
-	eGetVoiceConnectorResponse                                                                        smithy.SchemaExtensions
-	eGetVoiceConnectorResponse_VoiceConnector                                                         smithy.SchemaExtensions
-	eGetVoiceConnectorProxyRequest                                                                    smithy.SchemaExtensions
-	eGetVoiceConnectorProxyRequest_VoiceConnectorId                                                   smithy.SchemaExtensions
-	eGetVoiceConnectorProxyResponse                                                                   smithy.SchemaExtensions
-	eGetVoiceConnectorProxyResponse_Proxy                                                             smithy.SchemaExtensions
-	eGetVoiceConnectorStreamingConfigurationRequest                                                   smithy.SchemaExtensions
-	eGetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId                                  smithy.SchemaExtensions
-	eGetVoiceConnectorStreamingConfigurationResponse                                                  smithy.SchemaExtensions
-	eGetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration                           smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationHealthRequest                                                        smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationHealthRequest_VoiceConnectorId                                       smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationHealthResponse                                                       smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationHealthResponse_TerminationHealth                                     smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationRequest                                                              smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationRequest_VoiceConnectorId                                             smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationResponse                                                             smithy.SchemaExtensions
-	eGetVoiceConnectorTerminationResponse_Termination                                                 smithy.SchemaExtensions
-	eGetVoiceProfileDomainRequest                                                                     smithy.SchemaExtensions
-	eGetVoiceProfileDomainRequest_VoiceProfileDomainId                                                smithy.SchemaExtensions
-	eGetVoiceProfileDomainResponse                                                                    smithy.SchemaExtensions
-	eGetVoiceProfileDomainResponse_VoiceProfileDomain                                                 smithy.SchemaExtensions
-	eGetVoiceProfileRequest                                                                           smithy.SchemaExtensions
-	eGetVoiceProfileRequest_VoiceProfileId                                                            smithy.SchemaExtensions
-	eGetVoiceProfileResponse                                                                          smithy.SchemaExtensions
-	eGetVoiceProfileResponse_VoiceProfile                                                             smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTaskRequest                                                                  smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTaskRequest_VoiceConnectorId                                                 smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId                                          smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTaskRequest_IsCaller                                                         smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTaskResponse                                                                 smithy.SchemaExtensions
-	eGetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask                                           smithy.SchemaExtensions
-	eListAvailableVoiceConnectorRegionsResponse                                                       smithy.SchemaExtensions
-	eListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions                                 smithy.SchemaExtensions
-	eListPhoneNumberOrdersRequest                                                                     smithy.SchemaExtensions
-	eListPhoneNumberOrdersRequest_NextToken                                                           smithy.SchemaExtensions
-	eListPhoneNumberOrdersRequest_MaxResults                                                          smithy.SchemaExtensions
-	eListPhoneNumberOrdersResponse                                                                    smithy.SchemaExtensions
-	eListPhoneNumberOrdersResponse_PhoneNumberOrders                                                  smithy.SchemaExtensions
-	eListPhoneNumberOrdersResponse_NextToken                                                          smithy.SchemaExtensions
-	eListPhoneNumbersRequest                                                                          smithy.SchemaExtensions
-	eListPhoneNumbersRequest_Status                                                                   smithy.SchemaExtensions
-	eListPhoneNumbersRequest_ProductType                                                              smithy.SchemaExtensions
-	eListPhoneNumbersRequest_FilterName                                                               smithy.SchemaExtensions
-	eListPhoneNumbersRequest_FilterValue                                                              smithy.SchemaExtensions
-	eListPhoneNumbersRequest_MaxResults                                                               smithy.SchemaExtensions
-	eListPhoneNumbersRequest_NextToken                                                                smithy.SchemaExtensions
-	eListPhoneNumbersResponse                                                                         smithy.SchemaExtensions
-	eListPhoneNumbersResponse_PhoneNumbers                                                            smithy.SchemaExtensions
-	eListPhoneNumbersResponse_NextToken                                                               smithy.SchemaExtensions
-	eListProxySessionsRequest                                                                         smithy.SchemaExtensions
-	eListProxySessionsRequest_VoiceConnectorId                                                        smithy.SchemaExtensions
-	eListProxySessionsRequest_Status                                                                  smithy.SchemaExtensions
-	eListProxySessionsRequest_NextToken                                                               smithy.SchemaExtensions
-	eListProxySessionsRequest_MaxResults                                                              smithy.SchemaExtensions
-	eListProxySessionsResponse                                                                        smithy.SchemaExtensions
-	eListProxySessionsResponse_ProxySessions                                                          smithy.SchemaExtensions
-	eListProxySessionsResponse_NextToken                                                              smithy.SchemaExtensions
-	eListSipMediaApplicationsRequest                                                                  smithy.SchemaExtensions
-	eListSipMediaApplicationsRequest_MaxResults                                                       smithy.SchemaExtensions
-	eListSipMediaApplicationsRequest_NextToken                                                        smithy.SchemaExtensions
-	eListSipMediaApplicationsResponse                                                                 smithy.SchemaExtensions
-	eListSipMediaApplicationsResponse_SipMediaApplications                                            smithy.SchemaExtensions
-	eListSipMediaApplicationsResponse_NextToken                                                       smithy.SchemaExtensions
-	eListSipRulesRequest                                                                              smithy.SchemaExtensions
-	eListSipRulesRequest_SipMediaApplicationId                                                        smithy.SchemaExtensions
-	eListSipRulesRequest_MaxResults                                                                   smithy.SchemaExtensions
-	eListSipRulesRequest_NextToken                                                                    smithy.SchemaExtensions
-	eListSipRulesResponse                                                                             smithy.SchemaExtensions
-	eListSipRulesResponse_SipRules                                                                    smithy.SchemaExtensions
-	eListSipRulesResponse_NextToken                                                                   smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesRequest                                                         smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesRequest_ProductType                                             smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesResponse                                                        smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                                      smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                                                 smithy.SchemaExtensions
-	eListVoiceConnectorGroupsRequest                                                                  smithy.SchemaExtensions
-	eListVoiceConnectorGroupsRequest_NextToken                                                        smithy.SchemaExtensions
-	eListVoiceConnectorGroupsRequest_MaxResults                                                       smithy.SchemaExtensions
-	eListVoiceConnectorGroupsResponse                                                                 smithy.SchemaExtensions
-	eListVoiceConnectorGroupsResponse_VoiceConnectorGroups                                            smithy.SchemaExtensions
-	eListVoiceConnectorGroupsResponse_NextToken                                                       smithy.SchemaExtensions
-	eListVoiceConnectorsRequest                                                                       smithy.SchemaExtensions
-	eListVoiceConnectorsRequest_NextToken                                                             smithy.SchemaExtensions
-	eListVoiceConnectorsRequest_MaxResults                                                            smithy.SchemaExtensions
-	eListVoiceConnectorsResponse                                                                      smithy.SchemaExtensions
-	eListVoiceConnectorsResponse_VoiceConnectors                                                      smithy.SchemaExtensions
-	eListVoiceConnectorsResponse_NextToken                                                            smithy.SchemaExtensions
-	eListVoiceConnectorTerminationCredentialsRequest                                                  smithy.SchemaExtensions
-	eListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId                                 smithy.SchemaExtensions
-	eListVoiceConnectorTerminationCredentialsResponse                                                 smithy.SchemaExtensions
-	eListVoiceConnectorTerminationCredentialsResponse_Usernames                                       smithy.SchemaExtensions
-	eListVoiceProfileDomainsRequest                                                                   smithy.SchemaExtensions
-	eListVoiceProfileDomainsRequest_NextToken                                                         smithy.SchemaExtensions
-	eListVoiceProfileDomainsRequest_MaxResults                                                        smithy.SchemaExtensions
-	eListVoiceProfileDomainsResponse                                                                  smithy.SchemaExtensions
-	eListVoiceProfileDomainsResponse_VoiceProfileDomains                                              smithy.SchemaExtensions
-	eListVoiceProfileDomainsResponse_NextToken                                                        smithy.SchemaExtensions
-	eListVoiceProfilesRequest                                                                         smithy.SchemaExtensions
-	eListVoiceProfilesRequest_VoiceProfileDomainId                                                    smithy.SchemaExtensions
-	eListVoiceProfilesRequest_NextToken                                                               smithy.SchemaExtensions
-	eListVoiceProfilesRequest_MaxResults                                                              smithy.SchemaExtensions
-	eListVoiceProfilesResponse                                                                        smithy.SchemaExtensions
-	eListVoiceProfilesResponse_VoiceProfiles                                                          smithy.SchemaExtensions
-	eListVoiceProfilesResponse_NextToken                                                              smithy.SchemaExtensions
-	ePutSipMediaApplicationAlexaSkillConfigurationRequest                                             smithy.SchemaExtensions
-	ePutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId                       smithy.SchemaExtensions
-	ePutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration  smithy.SchemaExtensions
-	ePutSipMediaApplicationAlexaSkillConfigurationResponse                                            smithy.SchemaExtensions
-	ePutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration smithy.SchemaExtensions
-	ePutSipMediaApplicationLoggingConfigurationRequest                                                smithy.SchemaExtensions
-	ePutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId                          smithy.SchemaExtensions
-	ePutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration        smithy.SchemaExtensions
-	ePutSipMediaApplicationLoggingConfigurationResponse                                               smithy.SchemaExtensions
-	ePutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration       smithy.SchemaExtensions
-	ePutVoiceConnectorEmergencyCallingConfigurationRequest                                            smithy.SchemaExtensions
-	ePutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId                           smithy.SchemaExtensions
-	ePutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration              smithy.SchemaExtensions
-	ePutVoiceConnectorEmergencyCallingConfigurationResponse                                           smithy.SchemaExtensions
-	ePutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration             smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfigurationRequest                                             smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId                            smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes                smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes                    smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfigurationResponse                                            smithy.SchemaExtensions
-	ePutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration               smithy.SchemaExtensions
-	ePutVoiceConnectorLoggingConfigurationRequest                                                     smithy.SchemaExtensions
-	ePutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId                                    smithy.SchemaExtensions
-	ePutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration                                smithy.SchemaExtensions
-	ePutVoiceConnectorLoggingConfigurationResponse                                                    smithy.SchemaExtensions
-	ePutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration                               smithy.SchemaExtensions
-	ePutVoiceConnectorOriginationRequest                                                              smithy.SchemaExtensions
-	ePutVoiceConnectorOriginationRequest_VoiceConnectorId                                             smithy.SchemaExtensions
-	ePutVoiceConnectorOriginationRequest_Origination                                                  smithy.SchemaExtensions
-	ePutVoiceConnectorOriginationResponse                                                             smithy.SchemaExtensions
-	ePutVoiceConnectorOriginationResponse_Origination                                                 smithy.SchemaExtensions
-	ePutVoiceConnectorProxyRequest                                                                    smithy.SchemaExtensions
-	ePutVoiceConnectorProxyRequest_VoiceConnectorId                                                   smithy.SchemaExtensions
-	ePutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes                                        smithy.SchemaExtensions
-	ePutVoiceConnectorProxyRequest_PhoneNumberPoolCountries                                           smithy.SchemaExtensions
-	ePutVoiceConnectorProxyRequest_FallBackPhoneNumber                                                smithy.SchemaExtensions
-	ePutVoiceConnectorProxyRequest_Disabled                                                           smithy.SchemaExtensions
-	ePutVoiceConnectorProxyResponse                                                                   smithy.SchemaExtensions
-	ePutVoiceConnectorProxyResponse_Proxy                                                             smithy.SchemaExtensions
-	ePutVoiceConnectorStreamingConfigurationRequest                                                   smithy.SchemaExtensions
-	ePutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId                                  smithy.SchemaExtensions
-	ePutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration                            smithy.SchemaExtensions
-	ePutVoiceConnectorStreamingConfigurationResponse                                                  smithy.SchemaExtensions
-	ePutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration                           smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationCredentialsRequest                                                   smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId                                  smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationCredentialsRequest_Credentials                                       smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationRequest                                                              smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationRequest_VoiceConnectorId                                             smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationRequest_Termination                                                  smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationResponse                                                             smithy.SchemaExtensions
-	ePutVoiceConnectorTerminationResponse_Termination                                                 smithy.SchemaExtensions
-	eRestorePhoneNumberRequest                                                                        smithy.SchemaExtensions
-	eRestorePhoneNumberRequest_PhoneNumberId                                                          smithy.SchemaExtensions
-	eRestorePhoneNumberResponse                                                                       smithy.SchemaExtensions
-	eRestorePhoneNumberResponse_PhoneNumber                                                           smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest                                                               smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_AreaCode                                                      smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_City                                                          smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_Country                                                       smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_State                                                         smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_TollFreePrefix                                                smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_PhoneNumberType                                               smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_MaxResults                                                    smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_NextToken                                                     smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersResponse                                                              smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersResponse_E164PhoneNumbers                                             smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersResponse_NextToken                                                    smithy.SchemaExtensions
-	eStartSpeakerSearchTaskRequest                                                                    smithy.SchemaExtensions
-	eStartSpeakerSearchTaskRequest_VoiceConnectorId                                                   smithy.SchemaExtensions
-	eStartSpeakerSearchTaskRequest_TransactionId                                                      smithy.SchemaExtensions
-	eStartSpeakerSearchTaskRequest_VoiceProfileDomainId                                               smithy.SchemaExtensions
-	eStartSpeakerSearchTaskRequest_ClientRequestToken                                                 smithy.SchemaExtensions
-	eStartSpeakerSearchTaskRequest_CallLeg                                                            smithy.SchemaExtensions
-	eStartSpeakerSearchTaskResponse                                                                   smithy.SchemaExtensions
-	eStartSpeakerSearchTaskResponse_SpeakerSearchTask                                                 smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskRequest                                                                smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskRequest_VoiceConnectorId                                               smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskRequest_TransactionId                                                  smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskRequest_LanguageCode                                                   smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskRequest_ClientRequestToken                                             smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskResponse                                                               smithy.SchemaExtensions
-	eStartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask                                         smithy.SchemaExtensions
-	eStopSpeakerSearchTaskRequest                                                                     smithy.SchemaExtensions
-	eStopSpeakerSearchTaskRequest_VoiceConnectorId                                                    smithy.SchemaExtensions
-	eStopSpeakerSearchTaskRequest_SpeakerSearchTaskId                                                 smithy.SchemaExtensions
-	eStopVoiceToneAnalysisTaskRequest                                                                 smithy.SchemaExtensions
-	eStopVoiceToneAnalysisTaskRequest_VoiceConnectorId                                                smithy.SchemaExtensions
-	eStopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId                                         smithy.SchemaExtensions
-	eTagResourceRequest                                                                               smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                                                                   smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                                          smithy.SchemaExtensions
-	eUntagResourceRequest                                                                             smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                                                                 smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                                     smithy.SchemaExtensions
-	eUpdateGlobalSettingsRequest                                                                      smithy.SchemaExtensions
-	eUpdateGlobalSettingsRequest_VoiceConnector                                                       smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest                                                                         smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_PhoneNumberId                                                           smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_ProductType                                                             smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_CallingName                                                             smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_Name                                                                    smithy.SchemaExtensions
-	eUpdatePhoneNumberResponse                                                                        smithy.SchemaExtensions
-	eUpdatePhoneNumberResponse_PhoneNumber                                                            smithy.SchemaExtensions
-	eUpdatePhoneNumberSettingsRequest                                                                 smithy.SchemaExtensions
-	eUpdatePhoneNumberSettingsRequest_CallingName                                                     smithy.SchemaExtensions
-	eUpdateProxySessionRequest                                                                        smithy.SchemaExtensions
-	eUpdateProxySessionRequest_VoiceConnectorId                                                       smithy.SchemaExtensions
-	eUpdateProxySessionRequest_ProxySessionId                                                         smithy.SchemaExtensions
-	eUpdateProxySessionRequest_Capabilities                                                           smithy.SchemaExtensions
-	eUpdateProxySessionRequest_ExpiryMinutes                                                          smithy.SchemaExtensions
-	eUpdateProxySessionResponse                                                                       smithy.SchemaExtensions
-	eUpdateProxySessionResponse_ProxySession                                                          smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCallRequest                                                             smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCallRequest_SipMediaApplicationId                                       smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCallRequest_TransactionId                                               smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCallRequest_Arguments                                                   smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCallResponse                                                            smithy.SchemaExtensions
-	eUpdateSipMediaApplicationCallResponse_SipMediaApplicationCall                                    smithy.SchemaExtensions
-	eUpdateSipMediaApplicationRequest                                                                 smithy.SchemaExtensions
-	eUpdateSipMediaApplicationRequest_SipMediaApplicationId                                           smithy.SchemaExtensions
-	eUpdateSipMediaApplicationRequest_Name                                                            smithy.SchemaExtensions
-	eUpdateSipMediaApplicationRequest_Endpoints                                                       smithy.SchemaExtensions
-	eUpdateSipMediaApplicationResponse                                                                smithy.SchemaExtensions
-	eUpdateSipMediaApplicationResponse_SipMediaApplication                                            smithy.SchemaExtensions
-	eUpdateSipRuleRequest                                                                             smithy.SchemaExtensions
-	eUpdateSipRuleRequest_SipRuleId                                                                   smithy.SchemaExtensions
-	eUpdateSipRuleRequest_Name                                                                        smithy.SchemaExtensions
-	eUpdateSipRuleRequest_Disabled                                                                    smithy.SchemaExtensions
-	eUpdateSipRuleRequest_TargetApplications                                                          smithy.SchemaExtensions
-	eUpdateSipRuleResponse                                                                            smithy.SchemaExtensions
-	eUpdateSipRuleResponse_SipRule                                                                    smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupRequest                                                                 smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId                                           smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupRequest_Name                                                            smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupRequest_VoiceConnectorItems                                             smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupRequest_CallDistributionType                                            smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupResponse                                                                smithy.SchemaExtensions
-	eUpdateVoiceConnectorGroupResponse_VoiceConnectorGroup                                            smithy.SchemaExtensions
-	eUpdateVoiceConnectorRequest                                                                      smithy.SchemaExtensions
-	eUpdateVoiceConnectorRequest_VoiceConnectorId                                                     smithy.SchemaExtensions
-	eUpdateVoiceConnectorRequest_Name                                                                 smithy.SchemaExtensions
-	eUpdateVoiceConnectorRequest_RequireEncryption                                                    smithy.SchemaExtensions
-	eUpdateVoiceConnectorResponse                                                                     smithy.SchemaExtensions
-	eUpdateVoiceConnectorResponse_VoiceConnector                                                      smithy.SchemaExtensions
-	eUpdateVoiceProfileDomainRequest                                                                  smithy.SchemaExtensions
-	eUpdateVoiceProfileDomainRequest_VoiceProfileDomainId                                             smithy.SchemaExtensions
-	eUpdateVoiceProfileDomainRequest_Name                                                             smithy.SchemaExtensions
-	eUpdateVoiceProfileDomainRequest_Description                                                      smithy.SchemaExtensions
-	eUpdateVoiceProfileDomainResponse                                                                 smithy.SchemaExtensions
-	eUpdateVoiceProfileDomainResponse_VoiceProfileDomain                                              smithy.SchemaExtensions
-	eUpdateVoiceProfileRequest                                                                        smithy.SchemaExtensions
-	eUpdateVoiceProfileRequest_VoiceProfileId                                                         smithy.SchemaExtensions
-	eUpdateVoiceProfileRequest_SpeakerSearchTaskId                                                    smithy.SchemaExtensions
-	eUpdateVoiceProfileResponse                                                                       smithy.SchemaExtensions
-	eUpdateVoiceProfileResponse_VoiceProfile                                                          smithy.SchemaExtensions
-	eValidateE911AddressRequest                                                                       smithy.SchemaExtensions
-	eValidateE911AddressRequest_AwsAccountId                                                          smithy.SchemaExtensions
-	eValidateE911AddressRequest_StreetNumber                                                          smithy.SchemaExtensions
-	eValidateE911AddressRequest_StreetInfo                                                            smithy.SchemaExtensions
-	eValidateE911AddressRequest_City                                                                  smithy.SchemaExtensions
-	eValidateE911AddressRequest_State                                                                 smithy.SchemaExtensions
-	eValidateE911AddressRequest_Country                                                               smithy.SchemaExtensions
-	eValidateE911AddressRequest_PostalCode                                                            smithy.SchemaExtensions
-	eValidateE911AddressResponse                                                                      smithy.SchemaExtensions
-	eValidateE911AddressResponse_ValidationResult                                                     smithy.SchemaExtensions
-	eValidateE911AddressResponse_AddressExternalId                                                    smithy.SchemaExtensions
-	eValidateE911AddressResponse_Address                                                              smithy.SchemaExtensions
-	eValidateE911AddressResponse_CandidateAddressList                                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.chimesdkvoice"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociatePhoneNumbersWithVoiceConnector                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AssociatePhoneNumbersWithVoiceConnector"}
-	iAssociatePhoneNumbersWithVoiceConnectorGroup             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AssociatePhoneNumbersWithVoiceConnectorGroup"}
-	iBatchDeletePhoneNumber                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BatchDeletePhoneNumber"}
-	iBatchUpdatePhoneNumber                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BatchUpdatePhoneNumber"}
-	iCreatePhoneNumberOrder                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreatePhoneNumberOrder"}
-	iCreateProxySession                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateProxySession"}
-	iCreateSipMediaApplication                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipMediaApplication"}
-	iCreateSipMediaApplicationCall                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipMediaApplicationCall"}
-	iCreateSipRule                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipRule"}
-	iCreateVoiceConnector                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceConnector"}
-	iCreateVoiceConnectorGroup                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceConnectorGroup"}
-	iCreateVoiceProfile                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceProfile"}
-	iCreateVoiceProfileDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceProfileDomain"}
-	iDeletePhoneNumber                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeletePhoneNumber"}
-	iDeleteProxySession                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteProxySession"}
-	iDeleteSipMediaApplication                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteSipMediaApplication"}
-	iDeleteSipRule                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteSipRule"}
-	iDeleteVoiceConnector                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnector"}
-	iDeleteVoiceConnectorEmergencyCallingConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorEmergencyCallingConfiguration"}
-	iDeleteVoiceConnectorExternalSystemsConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorExternalSystemsConfiguration"}
-	iDeleteVoiceConnectorGroup                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorGroup"}
-	iDeleteVoiceConnectorOrigination                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorOrigination"}
-	iDeleteVoiceConnectorProxy                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorProxy"}
-	iDeleteVoiceConnectorStreamingConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorStreamingConfiguration"}
-	iDeleteVoiceConnectorTermination                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorTermination"}
-	iDeleteVoiceConnectorTerminationCredentials               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorTerminationCredentials"}
-	iDeleteVoiceProfile                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceProfile"}
-	iDeleteVoiceProfileDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceProfileDomain"}
-	iDisassociatePhoneNumbersFromVoiceConnector               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DisassociatePhoneNumbersFromVoiceConnector"}
-	iDisassociatePhoneNumbersFromVoiceConnectorGroup          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DisassociatePhoneNumbersFromVoiceConnectorGroup"}
-	iGetGlobalSettings                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetGlobalSettings"}
-	iGetPhoneNumber                                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumber"}
-	iGetPhoneNumberOrder                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberOrder"}
-	iGetPhoneNumberSettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberSettings"}
-	iGetProxySession                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetProxySession"}
-	iGetSipMediaApplication                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplication"}
-	iGetSipMediaApplicationAlexaSkillConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationAlexaSkillConfiguration"}
-	iGetSipMediaApplicationLoggingConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationLoggingConfiguration"}
-	iGetSipRule                                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipRule"}
-	iGetSpeakerSearchTask                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSpeakerSearchTask"}
-	iGetVoiceConnector                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnector"}
-	iGetVoiceConnectorEmergencyCallingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorEmergencyCallingConfiguration"}
-	iGetVoiceConnectorExternalSystemsConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorExternalSystemsConfiguration"}
-	iGetVoiceConnectorGroup                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorGroup"}
-	iGetVoiceConnectorLoggingConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorLoggingConfiguration"}
-	iGetVoiceConnectorOrigination                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorOrigination"}
-	iGetVoiceConnectorProxy                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorProxy"}
-	iGetVoiceConnectorStreamingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorStreamingConfiguration"}
-	iGetVoiceConnectorTermination                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorTermination"}
-	iGetVoiceConnectorTerminationHealth                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorTerminationHealth"}
-	iGetVoiceProfile                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceProfile"}
-	iGetVoiceProfileDomain                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceProfileDomain"}
-	iGetVoiceToneAnalysisTask                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceToneAnalysisTask"}
-	iListAvailableVoiceConnectorRegions                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListAvailableVoiceConnectorRegions"}
-	iListPhoneNumberOrders                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListPhoneNumberOrders"}
-	iListPhoneNumbers                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListPhoneNumbers"}
-	iListProxySessions                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListProxySessions"}
-	iListSipMediaApplications                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSipMediaApplications"}
-	iListSipRules                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSipRules"}
-	iListSupportedPhoneNumberCountries                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSupportedPhoneNumberCountries"}
-	iListTagsForResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListTagsForResource"}
-	iListVoiceConnectorGroups                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorGroups"}
-	iListVoiceConnectors                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectors"}
-	iListVoiceConnectorTerminationCredentials                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorTerminationCredentials"}
-	iListVoiceProfileDomains                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceProfileDomains"}
-	iListVoiceProfiles                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceProfiles"}
-	iPutSipMediaApplicationAlexaSkillConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutSipMediaApplicationAlexaSkillConfiguration"}
-	iPutSipMediaApplicationLoggingConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutSipMediaApplicationLoggingConfiguration"}
-	iPutVoiceConnectorEmergencyCallingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorEmergencyCallingConfiguration"}
-	iPutVoiceConnectorExternalSystemsConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorExternalSystemsConfiguration"}
-	iPutVoiceConnectorLoggingConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorLoggingConfiguration"}
-	iPutVoiceConnectorOrigination                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorOrigination"}
-	iPutVoiceConnectorProxy                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorProxy"}
-	iPutVoiceConnectorStreamingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorStreamingConfiguration"}
-	iPutVoiceConnectorTermination                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorTermination"}
-	iPutVoiceConnectorTerminationCredentials                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorTerminationCredentials"}
-	iRestorePhoneNumber                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "RestorePhoneNumber"}
-	iSearchAvailablePhoneNumbers                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SearchAvailablePhoneNumbers"}
-	iStartSpeakerSearchTask                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StartSpeakerSearchTask"}
-	iStartVoiceToneAnalysisTask                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StartVoiceToneAnalysisTask"}
-	iStopSpeakerSearchTask                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StopSpeakerSearchTask"}
-	iStopVoiceToneAnalysisTask                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StopVoiceToneAnalysisTask"}
-	iTagResource                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TagResource"}
-	iUntagResource                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UntagResource"}
-	iUpdateGlobalSettings                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateGlobalSettings"}
-	iUpdatePhoneNumber                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumber"}
-	iUpdatePhoneNumberSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumberSettings"}
-	iUpdateProxySession                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateProxySession"}
-	iUpdateSipMediaApplication                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipMediaApplication"}
-	iUpdateSipMediaApplicationCall                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipMediaApplicationCall"}
-	iUpdateSipRule                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipRule"}
-	iUpdateVoiceConnector                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceConnector"}
-	iUpdateVoiceConnectorGroup                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceConnectorGroup"}
-	iUpdateVoiceProfile                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceProfile"}
-	iUpdateVoiceProfileDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceProfileDomain"}
-	iValidateE911Address                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ValidateE911Address"}
-	i_ChimeSDKTelephonyService                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ChimeSDKTelephonyService"}
-	iAccessDeniedException                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AccessDeniedException"}
-	iAddress                                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Address"}
-	i_AlexaSkillId                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AlexaSkillId"}
-	i_AlexaSkillIdList                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AlexaSkillIdList"}
-	iAlexaSkillStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AlexaSkillStatus"}
-	i_Alpha2CountryCode                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Alpha2CountryCode"}
-	i_AreaCode                                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AreaCode"}
-	i_Arn                                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Arn"}
-	iBadRequestException                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BadRequestException"}
-	i_Boolean                                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Boolean"}
-	iCallDetails                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallDetails"}
-	iCallDistributionType                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallDistributionType"}
-	i_CallingName                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallingName"}
-	iCallingNameStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallingNameStatus"}
-	i_CallingRegion                                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallingRegion"}
-	i_CallingRegionList                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallingRegionList"}
-	iCallLegType                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CallLegType"}
-	iCandidateAddress                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CandidateAddress"}
-	i_CandidateAddressList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CandidateAddressList"}
-	iCapability                                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Capability"}
-	i_CapabilityList                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CapabilityList"}
-	i_ClientRequestId                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ClientRequestId"}
-	i_ConfidenceScore                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ConfidenceScore"}
-	iConflictException                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ConflictException"}
-	iContactCenterSystemType                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ContactCenterSystemType"}
-	i_ContactCenterSystemTypeList                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ContactCenterSystemTypeList"}
-	i_Country                                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Country"}
-	i_CountryList                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CountryList"}
-	i_CpsLimit                                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CpsLimit"}
-	iCredential                                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Credential"}
-	i_CredentialList                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CredentialList"}
-	i_DataRetentionInHours                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DataRetentionInHours"}
-	iDNISEmergencyCallingConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DNISEmergencyCallingConfiguration"}
-	i_DNISEmergencyCallingConfigurationList                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DNISEmergencyCallingConfigurationList"}
-	i_E164PhoneNumber                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "E164PhoneNumber"}
-	i_E164PhoneNumberList                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "E164PhoneNumberList"}
-	iEmergencyCallingConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "EmergencyCallingConfiguration"}
-	iErrorCode                                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ErrorCode"}
-	iExternalSystemsConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ExternalSystemsConfiguration"}
-	iForbiddenException                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ForbiddenException"}
-	i_FunctionArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "FunctionArn"}
-	iGeoMatchLevel                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GeoMatchLevel"}
-	iGeoMatchParams                                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GeoMatchParams"}
-	iGoneException                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GoneException"}
-	i_GuidString                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GuidString"}
-	i_Integer                                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Integer"}
-	i_Iso8601Timestamp                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Iso8601Timestamp"}
-	iLanguageCode                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "LanguageCode"}
-	iLoggingConfiguration                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "LoggingConfiguration"}
-	iMediaInsightsConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "MediaInsightsConfiguration"}
-	iNetworkType                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NetworkType"}
-	i_NextTokenString                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NextTokenString"}
-	i_NonEmptyString                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NonEmptyString"}
-	i_NonEmptyString128                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NonEmptyString128"}
-	i_NonEmptyString256                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NonEmptyString256"}
-	i_NonEmptyStringList                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NonEmptyStringList"}
-	iNotFoundException                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NotFoundException"}
-	iNotificationTarget                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NotificationTarget"}
-	i_NullableBoolean                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NullableBoolean"}
-	iNumberSelectionBehavior                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "NumberSelectionBehavior"}
-	iOrderedPhoneNumber                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OrderedPhoneNumber"}
-	i_OrderedPhoneNumberList                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OrderedPhoneNumberList"}
-	iOrderedPhoneNumberStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OrderedPhoneNumberStatus"}
-	iOrigination                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Origination"}
-	iOriginationRoute                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OriginationRoute"}
-	i_OriginationRouteList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OriginationRouteList"}
-	i_OriginationRoutePriority                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OriginationRoutePriority"}
-	iOriginationRouteProtocol                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OriginationRouteProtocol"}
-	i_OriginationRouteWeight                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "OriginationRouteWeight"}
-	iParticipant                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Participant"}
-	i_ParticipantPhoneNumberList                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ParticipantPhoneNumberList"}
-	i_Participants                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Participants"}
-	iPhoneNumber                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumber"}
-	iPhoneNumberAssociation                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberAssociation"}
-	i_PhoneNumberAssociationList                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberAssociationList"}
-	iPhoneNumberAssociationName                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberAssociationName"}
-	iPhoneNumberCapabilities                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberCapabilities"}
-	i_PhoneNumberCountriesList                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberCountriesList"}
-	iPhoneNumberCountry                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberCountry"}
-	iPhoneNumberError                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberError"}
-	i_PhoneNumberErrorList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberErrorList"}
-	i_PhoneNumberList                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberList"}
-	i_PhoneNumberMaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberMaxResults"}
-	i_PhoneNumberName                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberName"}
-	iPhoneNumberOrder                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberOrder"}
-	i_PhoneNumberOrderList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberOrderList"}
-	iPhoneNumberOrderStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberOrderStatus"}
-	iPhoneNumberOrderType                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberOrderType"}
-	iPhoneNumberProductType                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberProductType"}
-	iPhoneNumberStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberStatus"}
-	iPhoneNumberType                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberType"}
-	i_PhoneNumberTypeList                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PhoneNumberTypeList"}
-	i_Port                                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Port"}
-	i_PositiveInteger                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PositiveInteger"}
-	iProxy                                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Proxy"}
-	iProxySession                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ProxySession"}
-	i_ProxySessionNameString                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ProxySessionNameString"}
-	i_ProxySessions                                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ProxySessions"}
-	iProxySessionStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ProxySessionStatus"}
-	iResourceLimitExceededException                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ResourceLimitExceededException"}
-	i_ResultMax                                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ResultMax"}
-	i_S3BucketName                                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "S3BucketName"}
-	i_SensitiveNonEmptyString                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SensitiveNonEmptyString"}
-	i_SensitiveString                                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SensitiveString"}
-	i_SensitiveStringList                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SensitiveStringList"}
-	iServerSideEncryptionConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ServerSideEncryptionConfiguration"}
-	iServiceFailureException                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ServiceFailureException"}
-	iServiceUnavailableException                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ServiceUnavailableException"}
-	iSessionBorderControllerType                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SessionBorderControllerType"}
-	i_SessionBorderControllerTypeList                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SessionBorderControllerTypeList"}
-	i_SipApplicationPriority                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipApplicationPriority"}
-	i_SipHeadersMap                                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipHeadersMap"}
-	iSipMediaApplication                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplication"}
-	iSipMediaApplicationAlexaSkillConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationAlexaSkillConfiguration"}
-	iSipMediaApplicationCall                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationCall"}
-	iSipMediaApplicationEndpoint                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationEndpoint"}
-	i_SipMediaApplicationEndpointList                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationEndpointList"}
-	i_SipMediaApplicationList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationList"}
-	iSipMediaApplicationLoggingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationLoggingConfiguration"}
-	i_SipMediaApplicationName                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipMediaApplicationName"}
-	iSipRule                                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipRule"}
-	i_SipRuleList                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipRuleList"}
-	i_SipRuleName                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipRuleName"}
-	iSipRuleTargetApplication                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipRuleTargetApplication"}
-	i_SipRuleTargetApplicationList                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipRuleTargetApplicationList"}
-	iSipRuleTriggerType                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SipRuleTriggerType"}
-	i_SMACreateCallArgumentsMap                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SMACreateCallArgumentsMap"}
-	i_SMAUpdateCallArgumentsMap                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SMAUpdateCallArgumentsMap"}
-	iSpeakerSearchDetails                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SpeakerSearchDetails"}
-	iSpeakerSearchResult                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SpeakerSearchResult"}
-	i_SpeakerSearchResultList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SpeakerSearchResultList"}
-	iSpeakerSearchTask                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SpeakerSearchTask"}
-	iStreamingConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StreamingConfiguration"}
-	iStreamingNotificationTarget                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StreamingNotificationTarget"}
-	i_StreamingNotificationTargetList                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StreamingNotificationTargetList"}
-	i_String                                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "String"}
-	i_String128                                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "String128"}
-	i_StringList                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StringList"}
-	iTag                                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Tag"}
-	i_TagKey                                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TagKey"}
-	i_TagKeyList                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TagKeyList"}
-	i_TagList                                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TagList"}
-	i_TagValue                                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TagValue"}
-	iTermination                                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "Termination"}
-	iTerminationHealth                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TerminationHealth"}
-	iThrottledClientException                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ThrottledClientException"}
-	i_TollFreePrefix                                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TollFreePrefix"}
-	iUnauthorizedClientException                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UnauthorizedClientException"}
-	iUnprocessableEntityException                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UnprocessableEntityException"}
-	iUpdatePhoneNumberRequestItem                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumberRequestItem"}
-	i_UpdatePhoneNumberRequestItemList                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumberRequestItemList"}
-	i_ValidationResult                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ValidationResult"}
-	iVoiceConnector                                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnector"}
-	iVoiceConnectorAwsRegion                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorAwsRegion"}
-	i_VoiceConnectorAwsRegionList                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorAwsRegionList"}
-	iVoiceConnectorGroup                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorGroup"}
-	i_VoiceConnectorGroupList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorGroupList"}
-	i_VoiceConnectorGroupName                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorGroupName"}
-	i_VoiceConnectorId                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorId"}
-	iVoiceConnectorIntegrationType                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorIntegrationType"}
-	iVoiceConnectorItem                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorItem"}
-	i_VoiceConnectorItemList                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorItemList"}
-	i_VoiceConnectorItemPriority                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorItemPriority"}
-	i_VoiceConnectorList                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorList"}
-	i_VoiceConnectorName                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorName"}
-	iVoiceConnectorSettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceConnectorSettings"}
-	iVoiceProfile                                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfile"}
-	iVoiceProfileDomain                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileDomain"}
-	i_VoiceProfileDomainDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileDomainDescription"}
-	i_VoiceProfileDomainName                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileDomainName"}
-	iVoiceProfileDomainSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileDomainSummary"}
-	i_VoiceProfileDomainSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileDomainSummaryList"}
-	iVoiceProfileSummary                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileSummary"}
-	i_VoiceProfileSummaryList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceProfileSummaryList"}
-	iVoiceToneAnalysisTask                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "VoiceToneAnalysisTask"}
-	iAssociatePhoneNumbersWithVoiceConnectorGroupRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AssociatePhoneNumbersWithVoiceConnectorGroupRequest"}
-	iAssociatePhoneNumbersWithVoiceConnectorGroupResponse     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AssociatePhoneNumbersWithVoiceConnectorGroupResponse"}
-	iAssociatePhoneNumbersWithVoiceConnectorRequest           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AssociatePhoneNumbersWithVoiceConnectorRequest"}
-	iAssociatePhoneNumbersWithVoiceConnectorResponse          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "AssociatePhoneNumbersWithVoiceConnectorResponse"}
-	iBatchDeletePhoneNumberRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BatchDeletePhoneNumberRequest"}
-	iBatchDeletePhoneNumberResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BatchDeletePhoneNumberResponse"}
-	iBatchUpdatePhoneNumberRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BatchUpdatePhoneNumberRequest"}
-	iBatchUpdatePhoneNumberResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "BatchUpdatePhoneNumberResponse"}
-	iCreatePhoneNumberOrderRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreatePhoneNumberOrderRequest"}
-	iCreatePhoneNumberOrderResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreatePhoneNumberOrderResponse"}
-	iCreateProxySessionRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateProxySessionRequest"}
-	iCreateProxySessionResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateProxySessionResponse"}
-	iCreateSipMediaApplicationCallRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipMediaApplicationCallRequest"}
-	iCreateSipMediaApplicationCallResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipMediaApplicationCallResponse"}
-	iCreateSipMediaApplicationRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipMediaApplicationRequest"}
-	iCreateSipMediaApplicationResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipMediaApplicationResponse"}
-	iCreateSipRuleRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipRuleRequest"}
-	iCreateSipRuleResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateSipRuleResponse"}
-	iCreateVoiceConnectorGroupRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceConnectorGroupRequest"}
-	iCreateVoiceConnectorGroupResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceConnectorGroupResponse"}
-	iCreateVoiceConnectorRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceConnectorRequest"}
-	iCreateVoiceConnectorResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceConnectorResponse"}
-	iCreateVoiceProfileDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceProfileDomainRequest"}
-	iCreateVoiceProfileDomainResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceProfileDomainResponse"}
-	iCreateVoiceProfileRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceProfileRequest"}
-	iCreateVoiceProfileResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "CreateVoiceProfileResponse"}
-	iDeletePhoneNumberRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeletePhoneNumberRequest"}
-	iDeleteProxySessionRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteProxySessionRequest"}
-	iDeleteSipMediaApplicationRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteSipMediaApplicationRequest"}
-	iDeleteSipRuleRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteSipRuleRequest"}
-	iDeleteVoiceConnectorEmergencyCallingConfigurationRequest = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorEmergencyCallingConfigurationRequest"}
-	iDeleteVoiceConnectorExternalSystemsConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorExternalSystemsConfigurationRequest"}
-	iDeleteVoiceConnectorGroupRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorGroupRequest"}
-	iDeleteVoiceConnectorRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorRequest"}
-	iDeleteVoiceConnectorOriginationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorOriginationRequest"}
-	iDeleteVoiceConnectorProxyRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorProxyRequest"}
-	iDeleteVoiceConnectorStreamingConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorStreamingConfigurationRequest"}
-	iDeleteVoiceConnectorTerminationCredentialsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorTerminationCredentialsRequest"}
-	iDeleteVoiceConnectorTerminationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceConnectorTerminationRequest"}
-	iDeleteVoiceProfileDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceProfileDomainRequest"}
-	iDeleteVoiceProfileRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DeleteVoiceProfileRequest"}
-	iDisassociatePhoneNumbersFromVoiceConnectorGroupRequest   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DisassociatePhoneNumbersFromVoiceConnectorGroupRequest"}
-	iDisassociatePhoneNumbersFromVoiceConnectorGroupResponse  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DisassociatePhoneNumbersFromVoiceConnectorGroupResponse"}
-	iDisassociatePhoneNumbersFromVoiceConnectorRequest        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DisassociatePhoneNumbersFromVoiceConnectorRequest"}
-	iDisassociatePhoneNumbersFromVoiceConnectorResponse       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "DisassociatePhoneNumbersFromVoiceConnectorResponse"}
-	iGetGlobalSettingsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetGlobalSettingsResponse"}
-	iGetPhoneNumberRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberRequest"}
-	iGetPhoneNumberOrderRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberOrderRequest"}
-	iGetPhoneNumberOrderResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberOrderResponse"}
-	iGetPhoneNumberResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberResponse"}
-	iGetPhoneNumberSettingsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetPhoneNumberSettingsResponse"}
-	iGetProxySessionRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetProxySessionRequest"}
-	iGetProxySessionResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetProxySessionResponse"}
-	iGetSipMediaApplicationAlexaSkillConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationAlexaSkillConfigurationRequest"}
-	iGetSipMediaApplicationAlexaSkillConfigurationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationAlexaSkillConfigurationResponse"}
-	iGetSipMediaApplicationRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationRequest"}
-	iGetSipMediaApplicationLoggingConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationLoggingConfigurationRequest"}
-	iGetSipMediaApplicationLoggingConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationLoggingConfigurationResponse"}
-	iGetSipMediaApplicationResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipMediaApplicationResponse"}
-	iGetSipRuleRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipRuleRequest"}
-	iGetSipRuleResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSipRuleResponse"}
-	iGetSpeakerSearchTaskRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSpeakerSearchTaskRequest"}
-	iGetSpeakerSearchTaskResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetSpeakerSearchTaskResponse"}
-	iGetVoiceConnectorEmergencyCallingConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorEmergencyCallingConfigurationRequest"}
-	iGetVoiceConnectorEmergencyCallingConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorEmergencyCallingConfigurationResponse"}
-	iGetVoiceConnectorExternalSystemsConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorExternalSystemsConfigurationRequest"}
-	iGetVoiceConnectorExternalSystemsConfigurationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorExternalSystemsConfigurationResponse"}
-	iGetVoiceConnectorGroupRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorGroupRequest"}
-	iGetVoiceConnectorGroupResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorGroupResponse"}
-	iGetVoiceConnectorRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorRequest"}
-	iGetVoiceConnectorLoggingConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorLoggingConfigurationRequest"}
-	iGetVoiceConnectorLoggingConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorLoggingConfigurationResponse"}
-	iGetVoiceConnectorOriginationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorOriginationRequest"}
-	iGetVoiceConnectorOriginationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorOriginationResponse"}
-	iGetVoiceConnectorResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorResponse"}
-	iGetVoiceConnectorProxyRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorProxyRequest"}
-	iGetVoiceConnectorProxyResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorProxyResponse"}
-	iGetVoiceConnectorStreamingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorStreamingConfigurationRequest"}
-	iGetVoiceConnectorStreamingConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorStreamingConfigurationResponse"}
-	iGetVoiceConnectorTerminationHealthRequest                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorTerminationHealthRequest"}
-	iGetVoiceConnectorTerminationHealthResponse               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorTerminationHealthResponse"}
-	iGetVoiceConnectorTerminationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorTerminationRequest"}
-	iGetVoiceConnectorTerminationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceConnectorTerminationResponse"}
-	iGetVoiceProfileDomainRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceProfileDomainRequest"}
-	iGetVoiceProfileDomainResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceProfileDomainResponse"}
-	iGetVoiceProfileRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceProfileRequest"}
-	iGetVoiceProfileResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceProfileResponse"}
-	iGetVoiceToneAnalysisTaskRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceToneAnalysisTaskRequest"}
-	iGetVoiceToneAnalysisTaskResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "GetVoiceToneAnalysisTaskResponse"}
-	iListAvailableVoiceConnectorRegionsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListAvailableVoiceConnectorRegionsResponse"}
-	iListPhoneNumberOrdersRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListPhoneNumberOrdersRequest"}
-	iListPhoneNumberOrdersResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListPhoneNumberOrdersResponse"}
-	iListPhoneNumbersRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListPhoneNumbersRequest"}
-	iListPhoneNumbersResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListPhoneNumbersResponse"}
-	iListProxySessionsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListProxySessionsRequest"}
-	iListProxySessionsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListProxySessionsResponse"}
-	iListSipMediaApplicationsRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSipMediaApplicationsRequest"}
-	iListSipMediaApplicationsResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSipMediaApplicationsResponse"}
-	iListSipRulesRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSipRulesRequest"}
-	iListSipRulesResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSipRulesResponse"}
-	iListSupportedPhoneNumberCountriesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSupportedPhoneNumberCountriesRequest"}
-	iListSupportedPhoneNumberCountriesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListSupportedPhoneNumberCountriesResponse"}
-	iListTagsForResourceRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListTagsForResourceResponse"}
-	iListVoiceConnectorGroupsRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorGroupsRequest"}
-	iListVoiceConnectorGroupsResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorGroupsResponse"}
-	iListVoiceConnectorsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorsRequest"}
-	iListVoiceConnectorsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorsResponse"}
-	iListVoiceConnectorTerminationCredentialsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorTerminationCredentialsRequest"}
-	iListVoiceConnectorTerminationCredentialsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceConnectorTerminationCredentialsResponse"}
-	iListVoiceProfileDomainsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceProfileDomainsRequest"}
-	iListVoiceProfileDomainsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceProfileDomainsResponse"}
-	iListVoiceProfilesRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceProfilesRequest"}
-	iListVoiceProfilesResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ListVoiceProfilesResponse"}
-	iPutSipMediaApplicationAlexaSkillConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutSipMediaApplicationAlexaSkillConfigurationRequest"}
-	iPutSipMediaApplicationAlexaSkillConfigurationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutSipMediaApplicationAlexaSkillConfigurationResponse"}
-	iPutSipMediaApplicationLoggingConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutSipMediaApplicationLoggingConfigurationRequest"}
-	iPutSipMediaApplicationLoggingConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutSipMediaApplicationLoggingConfigurationResponse"}
-	iPutVoiceConnectorEmergencyCallingConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorEmergencyCallingConfigurationRequest"}
-	iPutVoiceConnectorEmergencyCallingConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorEmergencyCallingConfigurationResponse"}
-	iPutVoiceConnectorExternalSystemsConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorExternalSystemsConfigurationRequest"}
-	iPutVoiceConnectorExternalSystemsConfigurationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorExternalSystemsConfigurationResponse"}
-	iPutVoiceConnectorLoggingConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorLoggingConfigurationRequest"}
-	iPutVoiceConnectorLoggingConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorLoggingConfigurationResponse"}
-	iPutVoiceConnectorOriginationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorOriginationRequest"}
-	iPutVoiceConnectorOriginationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorOriginationResponse"}
-	iPutVoiceConnectorProxyRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorProxyRequest"}
-	iPutVoiceConnectorProxyResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorProxyResponse"}
-	iPutVoiceConnectorStreamingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorStreamingConfigurationRequest"}
-	iPutVoiceConnectorStreamingConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorStreamingConfigurationResponse"}
-	iPutVoiceConnectorTerminationCredentialsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorTerminationCredentialsRequest"}
-	iPutVoiceConnectorTerminationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorTerminationRequest"}
-	iPutVoiceConnectorTerminationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "PutVoiceConnectorTerminationResponse"}
-	iRestorePhoneNumberRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "RestorePhoneNumberRequest"}
-	iRestorePhoneNumberResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "RestorePhoneNumberResponse"}
-	iSearchAvailablePhoneNumbersRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SearchAvailablePhoneNumbersRequest"}
-	iSearchAvailablePhoneNumbersResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "SearchAvailablePhoneNumbersResponse"}
-	iStartSpeakerSearchTaskRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StartSpeakerSearchTaskRequest"}
-	iStartSpeakerSearchTaskResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StartSpeakerSearchTaskResponse"}
-	iStartVoiceToneAnalysisTaskRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StartVoiceToneAnalysisTaskRequest"}
-	iStartVoiceToneAnalysisTaskResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StartVoiceToneAnalysisTaskResponse"}
-	iStopSpeakerSearchTaskRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StopSpeakerSearchTaskRequest"}
-	iStopVoiceToneAnalysisTaskRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "StopVoiceToneAnalysisTaskRequest"}
-	iTagResourceRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "TagResourceRequest"}
-	iUntagResourceRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UntagResourceRequest"}
-	iUpdateGlobalSettingsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateGlobalSettingsRequest"}
-	iUpdatePhoneNumberRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumberRequest"}
-	iUpdatePhoneNumberResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumberResponse"}
-	iUpdatePhoneNumberSettingsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdatePhoneNumberSettingsRequest"}
-	iUpdateProxySessionRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateProxySessionRequest"}
-	iUpdateProxySessionResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateProxySessionResponse"}
-	iUpdateSipMediaApplicationCallRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipMediaApplicationCallRequest"}
-	iUpdateSipMediaApplicationCallResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipMediaApplicationCallResponse"}
-	iUpdateSipMediaApplicationRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipMediaApplicationRequest"}
-	iUpdateSipMediaApplicationResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipMediaApplicationResponse"}
-	iUpdateSipRuleRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipRuleRequest"}
-	iUpdateSipRuleResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateSipRuleResponse"}
-	iUpdateVoiceConnectorGroupRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceConnectorGroupRequest"}
-	iUpdateVoiceConnectorGroupResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceConnectorGroupResponse"}
-	iUpdateVoiceConnectorRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceConnectorRequest"}
-	iUpdateVoiceConnectorResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceConnectorResponse"}
-	iUpdateVoiceProfileDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceProfileDomainRequest"}
-	iUpdateVoiceProfileDomainResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceProfileDomainResponse"}
-	iUpdateVoiceProfileRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceProfileRequest"}
-	iUpdateVoiceProfileResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "UpdateVoiceProfileResponse"}
-	iValidateE911AddressRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ValidateE911AddressRequest"}
-	iValidateE911AddressResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.chimesdkvoice", Name: "ValidateE911AddressResponse"}
-	pUnit                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eaAQj,
+	ekyJ1,
+	e9mH2,
+	eihm7,
+	e9fbd,
+	e6xQ8,
+	ezXvT,
+	eKXC6,
+	eiSo4,
+	eSCJi,
+	e4kL2,
+	eOUba,
+	eW1x6,
+	e8LMT,
+	esssD,
+	ePRBX,
+	eT4Fd,
+	ew2WM,
+	ea4LJ,
+	eX8Pv,
+	e8nGF,
+	eLUwv,
+	eR1sV,
+	e0A4H,
+	eSfHc,
+	eDk7v,
+	ewkZB,
+	eBxAU,
+	e49nm,
+	ejXcI,
+	eWtDa,
+	ebYxL,
+	eeKqz,
+	e1OnW,
+	eYg8h,
+	eRrL8,
+	euj4r,
+	eaJs9,
+	ejFd6,
+	eZvYl,
+	epCZl,
+	ekyD1,
+	eoKVk,
+	ep3zC,
+	e2tA4,
+	egGUr,
+	eEiVp,
+	eM7HR,
+	eKky1,
+	eWMEu,
+	eZrPX,
+	ew4sy,
+	eB0BM,
+	eQpiQ,
+	eqZ2B,
+	eQTTq,
+	eMoqD,
+	edCVa,
+	eujj9,
+	eWuSY,
+	eM9Sf,
+	etPYF,
+	egDuD,
+	eVRFv,
+	eQY1w,
+	e1iUn,
+	ev796,
+	eoJk6,
+	etLtt,
+	ef1XA,
+	eCHcz,
+	eHWyV,
+	e1Qxu,
+	etIu7,
+	erj1j,
+	eKpL1,
+	e61V7,
+	ev8Vi,
+	ecyXV,
+	egM7c,
+	eYv5U,
+	eN38o,
+	eTF9d,
+	edZFM,
+	erYJH,
+	eEKYz,
+	eBMk9,
+	e2C29,
+	eTeUi,
+	e7pSp,
+	eHjkq,
+	ef7NJ,
+	eZA1m,
+	e7qjv,
+	epq2L,
+	e9Egh,
+	eKhx1,
+	erhKV, e9HDR, exSnA,
+	eghYo, ehZsD, eqJ8o, ePxCQ, eilcw, ec4J4, e9lZB, eglTo, eluvN, eLPFk, eIUDr,
+	eBjvn,
+	egAsA, eFitP,
+	eu12l, eNx24, enYfC,
+	e0Ti5,
+	eHZJw,
+	ec9eP,
+	efMKj, ej1zz, eAEtf,
+	eQ92R,
+	eIbGc, eMGoi, eYHGV, efp8Q,
+	eRqJw, eyIDR, epkD5,
+	eDeCh,
+	endHr, ep9DI, eKe91, eLDJx, e89xa,
+	e1zWN,
+	ePxTu, eN5Eg,
+	e3piQ, eSY9i, e5rrO,
+	ejEe2, eEoKs, eKYhC, eCU5r, eElmQ, e5Pcq, eXXfb, emJbd,
+	eTZph, eZJ4P,
+	enL28, ePzeU, e0bjb,
+	eThpl, ebB2v,
+	eehuo,
+	ebYTg,
+	erXRE, ec5iI, eNc7w,
+	eOtXA, e3eDQ, eo2G0, ey1qB, eEUBX,
+	edHw8, ejcbD,
+	e06jb,
+	euHoR, eNG3B,
+	eDJj2,
+	eLNh1, evZo2, ejMns,
+	ekh3m, eV9dn,
+	eaj3O,
+	ez646, elIlD, eMrve, eiiOw,
+	eHlpN, ed7my,
+	e2xuB,
+	eQQMZ, eQJ8B,
+	e1Q4x, eIazf,
+	eqfQd, emEX4, eLPuM, eC1GH, eRC3z, etBIt, egsN3, ekQwl, ewWiL, ezvx5, eq8Ab, efbtG, esHkg, eYrOI, e5QDY, e9Mqg, e1pIh, e75wG,
+	e8sUw, eQ5dw, e2qfy,
+	ejwP3, eGhqy, eoMT2,
+	eU4ni,
+	eD9So, eAmlh, eSglS,
+	elFGZ, edpnk, eaQVP,
+	ezDyw, euH06, eRMus,
+	eyMuy,
+	eaffA,
+	eerLV,
+	eKspc, elWvq,
+	eNNZy, eziQG, eyJcf,
+	e7vcx, epm81, ee9bY,
+	eK960, e9mrd, eqmZy,
+	eRQnM,
+	e5PaG,
+	eCMIa,
+	e2xu3,
+	esEGq, ewjyp,
+	eoXX2, eOIS2, eXmQ2,
+	e0ujZ, eYsth, e75PV, e1RF6,
+	eZMQT,
+	eI3Tv, eERO3, eCVcs,
+	eS5uL, eOa3U, eincu,
+	eUdh3, engTK,
+	e5oNU, eFeuN, eQ6df, eAs74,
+	exJUh, ewNvl, ePST3,
+	e1HT6, eis1N, eCCuN, eLTFr, ept8e, eroSA,
+	e6OUZ, ewJm2,
+	eaM1D,
+	eUOad, enU1o, em6SY,
+	eocMh,
+	eoWpd, eUQdm, e8OMS,
+	eUJ9z, eDF4R,
+	ee8Vt, eVLzr,
+	eW119, eCUSH, euez6, emBzI, eFkl4, ebyaI, eaOqz, ejBEm, eJwXc, eezL0, ewXVV, e70O5, eLq6C, eZDSQ, ekZRf, evcCb, eIMVX,
+	eczKz, eUGRD, edCez, eTDcw,
+	evJQ8, eRZyJ,
+	e1uK8, eOhyO, ewWxF, eWEvh,
+	eap52, e5tLM, eJMAp, eeC9i, eGeRa, ep4UK, ePJF7,
+	ekNMW, eGkxN,
+	eW4nO, eKk5Z, eiaUL,
+	e4oqo, eLw0p, eyaAH, eSqLi,
+	ezaEw, eHgMm,
+	eM3BN, eQhkg,
+	emI1l,
+	efwOk,
+	eg92S, e3P1G, eAP12, eACkf, eb7kR, eh3iZ, e0eIi, e4y02, eNWlC,
+	eEoTm, epdn3,
+	eAR5W, eH55o, ea2uT, ep5PS, eH92M, ea4TK, eI31d, eLvOm, eBiTE, emTjv, er8Ab, eC4QU,
+	eGkLx, exSbf, eOwTB,
+	efHm8, edoMW, evfn8,
+	ehq20, ekUHO, eSFIO, ehCAl, eSnWj, eMuJA, ekFPp, evzD2, ef95i, er8kh, eaTZT, eeVO9,
+	ejmIy, eIfMd, ergiR,
+	emPdU, e0cea,
+	eG7Zg,
+	e3j1L,
+	eZpEQ, eCv6G, ezivr, eqreo, ed8Qe,
+	eNDVe, eHpRB, eVifn, eKq2m, eHuHR, e4qyA, ePmMh, exORR, emTno, eZlLA, eboVN, eVgg2, e7v9U, e9IFq,
+	emq4Q,
+	eKtGF, e1WbS,
+	exBJL, eLrC8, eB2bF, eVp9y,
+	ervnm, ercDH, eEM4s,
+	eV0Re,
+	eoY9E,
+	e2oqC,
+	eoSOf,
+	eagXf, e2W9c,
+	el1hN, ec9PK,
+	eIBXE, eipMz, eakln,
+	eywKk, eiIOT, edz7I,
+	ehutQ, ekfT4, eVh7G, ecggy, eHZfR, eQK6y,
+	eNdYs, eFKi5,
+	eKTDt,
+	ealqr, e3Xsu, eLLdO,
+	eL3Lm, eN1D1, eR5jQ, eC6qH, eBLgA, efQxI, eB2sw, ez9tc,
+	ewgYs, eBNOH, eNS3q,
+	ePA4h, eIJAH,
+	eCSVu, eDXOq,
+	eNCgh, eESjH,
+	erAJf, e4WfI,
+	e6w1j, ef6ch,
+	e3Iex,
+	echPo, eabWQ, esTGL, e6uzC, eDUek, eUF2K, eR1yI, eKub0, eVkMT,
+	euoAJ, esQot,
+	eAs6P,
+	eUjmc, ePLZ3, ef3ev, eHoak,
+	eoxr2, eytYn,
+	e6IzM, eSDAH, eX4nn,
+	ejYfe, exWgr, e4QSI,
+	e5h2m, e9C1b, eu4CD,
+	evG5Y, eOWah, eagyX,
+	ebzeV, em2Tq, e9SQT,
+	ewff2, e7nbw,
+	eq32r, eny7o, e8qQY, esopr, eda1c, ehya6, eYROY, eI2fP, eR9Np,
+	edVr8, ew5nK, eZMDo, eeKmO, eVEf5,
+	edaHY, eTc2L,
+	eSAY8, eEnq6,
+	eLdlk,
+	eSLE9,
+	e8AwC, eC1Gl,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eYyjI, eRIev, ezLJA, enBNj, e2OYy, eMIjY,
+	e9cya, emOk1, edc94,
+	ea63L, eaAx9, eUpUB,
+	eW0gs,
+	eQAZw, e9xDa, eTxLh,
+	eiLZG, ePPhs, e5WXG,
+	e1mSe, etxTc, e4nRj, efTfK, e0DLa,
+	eAM7p, e9YHU,
+	e4Pw7,
+	eorG5, ee9Lg, ebQ3c, eYRyJ, ezDb8, eAwSm, e2MNR, eqWUk, eVwH6, euVtL, eQz8K,
+	e92rO, egKBu, eBBsR, ejhFv, ezcM4, edu2B, egM3S, eerBJ, epEdp, e8lxQ, eKhPS,
+	e61Ba, elmjY,
+	e2sZU, eUR1A, egK3L, ebCmU, euRoS, ebOlA, eTBVZ, eprjW,
+	egNOK, e3Tfu,
+	egv9P,
+	eQe5X,
+	ebjsk, e34NX, eMPTi,
+	eOJH4, e88Z6, eCAHQ,
+	em8Ol, eOrfa,
+	ecYYQ,
+	eLuZO, eYWv9,
+	eZrYn,
+	eg37I, exRU7,
+	eiY0P, eRjz9, ed6Xi, eBswg, eKqhD, eyEmq, e4VtQ,
+	ewmCB, eOqU9, eAKOO, etCs5, e9PXk, ecfix, eHXTw, ezBSL,
+	e8yf8,
+	euTq0,
+	em4Db, ePO7N, ekWWB, e7Bq7, eJexN, emyOn, eQDDV,
+	eLw6h, e1pX1,
+	e7EEx, eQkc4, eBhbP, ej3Qq, e3Mqk, eCpuO, eovIi,
+	e7ntg, eaEy8,
+	eAgEx, eDXnL, e0EOB, eV8kb, eJdF7, eoduV, eQL7D, esmJO,
+	ehMfW, eNvZ1, eVIxe, eMWxq,
+	ejBxQ, eY8jO,
+	eiOoz, eZdNt, eqqdT, eQEaD,
+	eTO3U, e9yXx,
+	ehjIp, eDOnu,
+	eDk5u, eUZRK,
+	euIVk, eiu19,
+	ePiA2, e4YPv,
+	eKwVL, enjpX, eAVRy, esMi8,
+	ereDr, eyu9p,
+	eCbp3, e9vd2, efTt0, ediXf, ezQmB, ei3HM, eKJ9C, eTOyy, eLM8k,
+	eSDoA, eYyUB,
+	ej8oE, e3uux, eOMt2, emyeV, eQHdZ, ebUMR,
+	ekI0b, ex0a8,
+	eSrm9, epZqm, eD37X, eeR2Z, ecTpv,
+	eWzhy, eHHqL,
+	e6EU5, eEaS5, eoQh8, eKWFB, eJzjP, eubHZ,
+	eLXp4, erbNV,
+	eJ98F, e13cV, eIuTE, ekANd,
+	eP50A, eig6M,
+	eihny, eSdMn, eyXCE, eTqwY, eIyYF, e7KQ2, eOh7r,
+	evhk6, ey6ya,
+	ehUZ7, euoMa, e0d2o, eiNUs, eeicS, eHzm6,
+	emzdw, ec0qw,
+	e1BwR, ekMGL,
+	eW5CP, e69ui,
+	empYK, eVX93,
+	eUqli, eHPWS, eNoyM,
+	ebMZK, eyQ0Z,
+	ezsPt, ePiVD,
+	eqBHY, egER7,
+	euQmp, eqvP2,
+	eQ5IT, eW2ES,
+	entYS, ehvET,
+	eROzU, eKgz7,
+	eAfiY, ec8Jy,
+	eQCfT, eBO3e,
+	e8LcH, exqKg, eqJPW,
+	eU4nj, eSMJ2,
+	e6TZw, eAxu6,
+	eXzw4, e8wB9,
+	ervox, e1Xsc, eSR98,
+	eTWoD, eVc0G,
+	eSFIX, e5zH6, emTG8,
+	e8sjd, e0aQ5,
+	eani0, eokbD,
+	e3GV1, eTSvp,
+	e3nGu, ega8D,
+	e8HTB, e656Z,
+	eNx5B, ehcnG,
+	eqTWM, eBt5N, eBq6S,
+	eiWHy, ewtZh, eU4pl,
+	eqECP, e42Tm,
+	eVhEk, eMr5C,
+	eX4PJ, e8Eer,
+	eeJoS, eH807,
+	eS92X, ee0Aw,
+	e61oA, euG86,
+	eVf5l, eiz5b,
+	eufkt, ezPB9,
+	eGoMY, eAjpS,
+	ezRbL, eu7EZ, eXw0m,
+	eiCXX, ePjma,
+	erUYV, eftGY,
+	ep57L, eOSDg,
+	eh9qq, eR517,
+	enTwu, e8lTf,
+	eki4x, eTXOP,
+	efCja, ePtmk,
+	esjZB, eHHNj,
+	eBCUM, ebhfp,
+	eWouR, eQot2,
+	e0jPG, emglQ,
+	eakeF, eNWmB,
+	eFtdV, ehd2j,
+	eC9vU, e92zC,
+	eKvSZ, ei6rh,
+	ezoRL, eS4et,
+	eYKhN, eyjT8,
+	eTTyP, eXSnG,
+	esIEW, eMyrA,
+	eZdpm, eNRXF,
+	eCw5w, eZwZY,
+	eVgji, enTxF,
+	eoat1, egygt,
+	eiQr3, e5vYL,
+	e6qWx, e4Mgf,
+	edkHU, euRWI, eMhcu, eM69k,
+	eO9mq, eMsVn,
+	eKlme, eqCuJ,
+	e9Kpi, eVFYM, eGDRV,
+	ez9PR, ePm9P, eqXmv,
+	eSemQ, ef0TV, ehStH, eeV0e, e7LoP, e6sOG, eRPo3,
+	exlmv, ee097, edWhR,
+	efjvv, eSVPS, eAl7a, egOVr, eoBMZ,
+	euBx6, eh4ru, eU1vq,
+	eKZKh, erR9f, elaHt,
+	euiht, ep0fs, evskB,
+	efFmS, eOTp0, eO8mh, eumNF,
+	eFc2O, eQv2P, eChea,
+	eVxU9, euTjB,
+	ekSSY, ec8SN,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	esTMq, eopvF, eRlaQ,
+	exvnN, euTQE, edVvP,
+	eDK0y, eNNVI, eFrZm,
+	evnpN, e0Z00, esVdg,
+	eI5UB, e52xw,
+	eCOUh, e3DRz,
+	eOJNY, e8Eiq, e3QSd,
+	enLOG, efrNo, etXeY,
+	eS4Ah, ePNut, ee0Op, eY2Nj,
+	ej5lO, e523N, ecmEK,
+	eHmL4, eZkgQ, eB1cg,
+	e5Yfy, e26TZ,
+	eMRIp, eBmsO, e65aL,
+	ebvbG, eOh4O,
+	e0d9y, eEVqT, e9zw0,
+	eB7KG, eZlJg,
+	eFnFO, eF3so, eEsil, etGOP,
+	ecKUS, ePxXY,
+	e9NmL, ehTeu, eS1OL,
+	eUUbG, eSwPA,
+	eyntR, ean01, eGXFp,
+	e5C69, ejHd5,
+	eaOgX, eRofQ, esopB, evXZS, eHAk8, ejndm,
+	exqA2, e4IzJ,
+	e8vMT, e33BT, ebO6k,
+	e7PqX, eY7OB,
+	e0HLW, eZhxU, ebhTc,
+	eUypt, eR2vi, eT6fr,
+	epSnT, e2NfM,
+	e69Ip, eOvkp,
+	ekQYz, efXfO,
+	e1tN9, ej14i, enRxq, e3XY3, eL9t0, eI8N5, eBsQM, eTtPE, eU2ve,
+	eJJyI, el62B, eY27O,
+	egipb, eZ5TF, exH88, et0sQ, exGZ9, eRlJc,
+	eJuae, ecEca,
+	eA1dG, eU8Rf, ep6Gj, eJUJA, eFiPO,
+	eYmsy, elBkE,
+	efcpA, ePdqE, eltQW,
+	eTkST, eJpBj, eILpG,
+	eHpCO, edysU, eeLaW,
+	eHL0K, eELzD, eK3Vp,
+	edbyT, e4jAK,
+	eGUDL, e7kl5, edaaO, esU2i, edHHW,
+	eq6fG, e8I4Z,
+	eHPMV, e5HiE,
+	eNEGd, eToN4, eyAhM, eSx3A, e3H2A,
+	ej6tS, elvEX,
+	ebUg9, evw3t, eRGwU, ejxM0,
+	eGP9a, e7brQ,
+	eBjhY, eZAye, eztY1, eWJwL,
+	eDKoX, edr23,
+	eN3vJ, eEtGo, eb5Dv, eJnEu, e2UyP,
+	ey7IC, e1ldG,
+	eg819, ee7iN, eV4R7, eowEP, e32eJ,
+	e94MO, ez1Yc,
+	erIHn, eEShB, ehf0f, ex7XL,
+	edyU5, eib71,
+	eTXxQ, eRD5s, eQdmT, etTGG,
+	eia6j, ec95k,
+	esrBK, egdaQ, eFAeO,
+	eLcOH, eENMS,
+	ejjo8, eCvXX, eKwSl, eOu26, eXsCl, e84tp, evbMZ, eJNcU,
+	efxr0, epkCH, erR2o, eShuF, e84Hb smithy.SchemaExtensions
+
+var iaAQj = n("AssociatePhoneNumbersWithVoiceConnector")
+var ikyJ1 = n("AssociatePhoneNumbersWithVoiceConnectorGroup")
+var i9mH2 = n("BatchDeletePhoneNumber")
+var iihm7 = n("BatchUpdatePhoneNumber")
+var i9fbd = n("CreatePhoneNumberOrder")
+var i6xQ8 = n("CreateProxySession")
+var izXvT = n("CreateSipMediaApplication")
+var iKXC6 = n("CreateSipMediaApplicationCall")
+var iiSo4 = n("CreateSipRule")
+var iSCJi = n("CreateVoiceConnector")
+var i4kL2 = n("CreateVoiceConnectorGroup")
+var iOUba = n("CreateVoiceProfile")
+var iW1x6 = n("CreateVoiceProfileDomain")
+var i8LMT = n("DeletePhoneNumber")
+var isssD = n("DeleteProxySession")
+var iPRBX = n("DeleteSipMediaApplication")
+var iT4Fd = n("DeleteSipRule")
+var iw2WM = n("DeleteVoiceConnector")
+var ia4LJ = n("DeleteVoiceConnectorEmergencyCallingConfiguration")
+var iX8Pv = n("DeleteVoiceConnectorExternalSystemsConfiguration")
+var i8nGF = n("DeleteVoiceConnectorGroup")
+var iLUwv = n("DeleteVoiceConnectorOrigination")
+var iR1sV = n("DeleteVoiceConnectorProxy")
+var i0A4H = n("DeleteVoiceConnectorStreamingConfiguration")
+var iSfHc = n("DeleteVoiceConnectorTermination")
+var iDk7v = n("DeleteVoiceConnectorTerminationCredentials")
+var iwkZB = n("DeleteVoiceProfile")
+var iBxAU = n("DeleteVoiceProfileDomain")
+var i49nm = n("DisassociatePhoneNumbersFromVoiceConnector")
+var ijXcI = n("DisassociatePhoneNumbersFromVoiceConnectorGroup")
+var iWtDa = n("GetGlobalSettings")
+var ibYxL = n("GetPhoneNumber")
+var ieKqz = n("GetPhoneNumberOrder")
+var i1OnW = n("GetPhoneNumberSettings")
+var iYg8h = n("GetProxySession")
+var iRrL8 = n("GetSipMediaApplication")
+var iuj4r = n("GetSipMediaApplicationAlexaSkillConfiguration")
+var iaJs9 = n("GetSipMediaApplicationLoggingConfiguration")
+var ijFd6 = n("GetSipRule")
+var iZvYl = n("GetSpeakerSearchTask")
+var ipCZl = n("GetVoiceConnector")
+var ikyD1 = n("GetVoiceConnectorEmergencyCallingConfiguration")
+var ioKVk = n("GetVoiceConnectorExternalSystemsConfiguration")
+var ip3zC = n("GetVoiceConnectorGroup")
+var i2tA4 = n("GetVoiceConnectorLoggingConfiguration")
+var igGUr = n("GetVoiceConnectorOrigination")
+var iEiVp = n("GetVoiceConnectorProxy")
+var iM7HR = n("GetVoiceConnectorStreamingConfiguration")
+var iKky1 = n("GetVoiceConnectorTermination")
+var iWMEu = n("GetVoiceConnectorTerminationHealth")
+var iZrPX = n("GetVoiceProfile")
+var iw4sy = n("GetVoiceProfileDomain")
+var iB0BM = n("GetVoiceToneAnalysisTask")
+var iQpiQ = n("ListAvailableVoiceConnectorRegions")
+var iqZ2B = n("ListPhoneNumberOrders")
+var iQTTq = n("ListPhoneNumbers")
+var iMoqD = n("ListProxySessions")
+var idCVa = n("ListSipMediaApplications")
+var iujj9 = n("ListSipRules")
+var iWuSY = n("ListSupportedPhoneNumberCountries")
+var iM9Sf = n("ListTagsForResource")
+var itPYF = n("ListVoiceConnectorGroups")
+var igDuD = n("ListVoiceConnectors")
+var iVRFv = n("ListVoiceConnectorTerminationCredentials")
+var iQY1w = n("ListVoiceProfileDomains")
+var i1iUn = n("ListVoiceProfiles")
+var iv796 = n("PutSipMediaApplicationAlexaSkillConfiguration")
+var ioJk6 = n("PutSipMediaApplicationLoggingConfiguration")
+var itLtt = n("PutVoiceConnectorEmergencyCallingConfiguration")
+var if1XA = n("PutVoiceConnectorExternalSystemsConfiguration")
+var iCHcz = n("PutVoiceConnectorLoggingConfiguration")
+var iHWyV = n("PutVoiceConnectorOrigination")
+var i1Qxu = n("PutVoiceConnectorProxy")
+var itIu7 = n("PutVoiceConnectorStreamingConfiguration")
+var irj1j = n("PutVoiceConnectorTermination")
+var iKpL1 = n("PutVoiceConnectorTerminationCredentials")
+var i61V7 = n("RestorePhoneNumber")
+var iv8Vi = n("SearchAvailablePhoneNumbers")
+var icyXV = n("StartSpeakerSearchTask")
+var igM7c = n("StartVoiceToneAnalysisTask")
+var iYv5U = n("StopSpeakerSearchTask")
+var iN38o = n("StopVoiceToneAnalysisTask")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var irYJH = n("UpdateGlobalSettings")
+var iEKYz = n("UpdatePhoneNumber")
+var iBMk9 = n("UpdatePhoneNumberSettings")
+var i2C29 = n("UpdateProxySession")
+var iTeUi = n("UpdateSipMediaApplication")
+var i7pSp = n("UpdateSipMediaApplicationCall")
+var iHjkq = n("UpdateSipRule")
+var if7NJ = n("UpdateVoiceConnector")
+var iZA1m = n("UpdateVoiceConnectorGroup")
+var i7qjv = n("UpdateVoiceProfile")
+var ipq2L = n("UpdateVoiceProfileDomain")
+var i9Egh = n("ValidateE911Address")
+var iKhx1 = n("ChimeSDKTelephonyService")
+var irhKV = n("AccessDeniedException")
+var ighYo = n("Address")
+var iBjvn = n("AlexaSkillId")
+var igAsA = n("AlexaSkillIdList")
+var iu12l = n("AlexaSkillStatus")
+var i0Ti5 = n("Alpha2CountryCode")
+var iHZJw = n("AreaCode")
+var ic9eP = n("Arn")
+var ifMKj = n("BadRequestException")
+var iQ92R = n("Boolean")
+var iIbGc = n("CallDetails")
+var iRqJw = n("CallDistributionType")
+var iDeCh = n("CallingName")
+var indHr = n("CallingNameStatus")
+var i1zWN = n("CallingRegion")
+var iPxTu = n("CallingRegionList")
+var i3piQ = n("CallLegType")
+var ijEe2 = n("CandidateAddress")
+var iTZph = n("CandidateAddressList")
+var inL28 = n("Capability")
+var iThpl = n("CapabilityList")
+var iehuo = n("ClientRequestId")
+var ibYTg = n("ConfidenceScore")
+var irXRE = n("ConflictException")
+var iOtXA = n("ContactCenterSystemType")
+var idHw8 = n("ContactCenterSystemTypeList")
+var i06jb = n("Country")
+var iuHoR = n("CountryList")
+var iDJj2 = n("CpsLimit")
+var iLNh1 = n("Credential")
+var ikh3m = n("CredentialList")
+var iaj3O = n("DataRetentionInHours")
+var iz646 = n("DNISEmergencyCallingConfiguration")
+var iHlpN = n("DNISEmergencyCallingConfigurationList")
+var i2xuB = n("E164PhoneNumber")
+var iQQMZ = n("E164PhoneNumberList")
+var i1Q4x = n("EmergencyCallingConfiguration")
+var iqfQd = n("ErrorCode")
+var i8sUw = n("ExternalSystemsConfiguration")
+var ijwP3 = n("ForbiddenException")
+var iU4ni = n("FunctionArn")
+var iD9So = n("GeoMatchLevel")
+var ilFGZ = n("GeoMatchParams")
+var izDyw = n("GoneException")
+var iyMuy = n("GuidString")
+var iaffA = n("Integer")
+var ierLV = n("Iso8601Timestamp")
+var iKspc = n("LanguageCode")
+var iNNZy = n("LoggingConfiguration")
+var i7vcx = n("MediaInsightsConfiguration")
+var iK960 = n("NetworkType")
+var iRQnM = n("NextTokenString")
+var i5PaG = n("NonEmptyString")
+var iCMIa = n("NonEmptyString128")
+var i2xu3 = n("NonEmptyString256")
+var isEGq = n("NonEmptyStringList")
+var ioXX2 = n("NotFoundException")
+var i0ujZ = n("NotificationTarget")
+var iZMQT = n("NullableBoolean")
+var iI3Tv = n("NumberSelectionBehavior")
+var iS5uL = n("OrderedPhoneNumber")
+var iUdh3 = n("OrderedPhoneNumberList")
+var i5oNU = n("OrderedPhoneNumberStatus")
+var ixJUh = n("Origination")
+var i1HT6 = n("OriginationRoute")
+var i6OUZ = n("OriginationRouteList")
+var iaM1D = n("OriginationRoutePriority")
+var iUOad = n("OriginationRouteProtocol")
+var iocMh = n("OriginationRouteWeight")
+var ioWpd = n("Participant")
+var iUJ9z = n("ParticipantPhoneNumberList")
+var ie8Vt = n("Participants")
+var iW119 = n("PhoneNumber")
+var iczKz = n("PhoneNumberAssociation")
+var ivJQ8 = n("PhoneNumberAssociationList")
+var i1uK8 = n("PhoneNumberAssociationName")
+var iap52 = n("PhoneNumberCapabilities")
+var ikNMW = n("PhoneNumberCountriesList")
+var iW4nO = n("PhoneNumberCountry")
+var i4oqo = n("PhoneNumberError")
+var izaEw = n("PhoneNumberErrorList")
+var iM3BN = n("PhoneNumberList")
+var imI1l = n("PhoneNumberMaxResults")
+var ifwOk = n("PhoneNumberName")
+var ig92S = n("PhoneNumberOrder")
+var iEoTm = n("PhoneNumberOrderList")
+var iAR5W = n("PhoneNumberOrderStatus")
+var iGkLx = n("PhoneNumberOrderType")
+var ifHm8 = n("PhoneNumberProductType")
+var ihq20 = n("PhoneNumberStatus")
+var ijmIy = n("PhoneNumberType")
+var imPdU = n("PhoneNumberTypeList")
+var iG7Zg = n("Port")
+var i3j1L = n("PositiveInteger")
+var iZpEQ = n("Proxy")
+var iNDVe = n("ProxySession")
+var imq4Q = n("ProxySessionNameString")
+var iKtGF = n("ProxySessions")
+var ixBJL = n("ProxySessionStatus")
+var irvnm = n("ResourceLimitExceededException")
+var iV0Re = n("ResultMax")
+var ioY9E = n("S3BucketName")
+var i2oqC = n("SensitiveNonEmptyString")
+var ioSOf = n("SensitiveString")
+var iagXf = n("SensitiveStringList")
+var il1hN = n("ServerSideEncryptionConfiguration")
+var iIBXE = n("ServiceFailureException")
+var iywKk = n("ServiceUnavailableException")
+var ihutQ = n("SessionBorderControllerType")
+var iNdYs = n("SessionBorderControllerTypeList")
+var iKTDt = n("SipApplicationPriority")
+var ialqr = n("SipHeadersMap")
+var iL3Lm = n("SipMediaApplication")
+var iwgYs = n("SipMediaApplicationAlexaSkillConfiguration")
+var iPA4h = n("SipMediaApplicationCall")
+var iCSVu = n("SipMediaApplicationEndpoint")
+var iNCgh = n("SipMediaApplicationEndpointList")
+var irAJf = n("SipMediaApplicationList")
+var i6w1j = n("SipMediaApplicationLoggingConfiguration")
+var i3Iex = n("SipMediaApplicationName")
+var ichPo = n("SipRule")
+var iuoAJ = n("SipRuleList")
+var iAs6P = n("SipRuleName")
+var iUjmc = n("SipRuleTargetApplication")
+var ioxr2 = n("SipRuleTargetApplicationList")
+var i6IzM = n("SipRuleTriggerType")
+var ijYfe = n("SMACreateCallArgumentsMap")
+var i5h2m = n("SMAUpdateCallArgumentsMap")
+var ivG5Y = n("SpeakerSearchDetails")
+var ibzeV = n("SpeakerSearchResult")
+var iwff2 = n("SpeakerSearchResultList")
+var iq32r = n("SpeakerSearchTask")
+var idVr8 = n("StreamingConfiguration")
+var idaHY = n("StreamingNotificationTarget")
+var iSAY8 = n("StreamingNotificationTargetList")
+var iLdlk = n("String")
+var iSLE9 = n("String128")
+var i8AwC = n("StringList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iYyjI = n("Termination")
+var i9cya = n("TerminationHealth")
+var ia63L = n("ThrottledClientException")
+var iW0gs = n("TollFreePrefix")
+var iQAZw = n("UnauthorizedClientException")
+var iiLZG = n("UnprocessableEntityException")
+var i1mSe = n("UpdatePhoneNumberRequestItem")
+var iAM7p = n("UpdatePhoneNumberRequestItemList")
+var i4Pw7 = n("ValidationResult")
+var iorG5 = n("VoiceConnector")
+var i92rO = n("VoiceConnectorAwsRegion")
+var i61Ba = n("VoiceConnectorAwsRegionList")
+var i2sZU = n("VoiceConnectorGroup")
+var igNOK = n("VoiceConnectorGroupList")
+var igv9P = n("VoiceConnectorGroupName")
+var iQe5X = n("VoiceConnectorId")
+var ibjsk = n("VoiceConnectorIntegrationType")
+var iOJH4 = n("VoiceConnectorItem")
+var im8Ol = n("VoiceConnectorItemList")
+var icYYQ = n("VoiceConnectorItemPriority")
+var iLuZO = n("VoiceConnectorList")
+var iZrYn = n("VoiceConnectorName")
+var ig37I = n("VoiceConnectorSettings")
+var iiY0P = n("VoiceProfile")
+var iwmCB = n("VoiceProfileDomain")
+var i8yf8 = n("VoiceProfileDomainDescription")
+var iuTq0 = n("VoiceProfileDomainName")
+var im4Db = n("VoiceProfileDomainSummary")
+var iLw6h = n("VoiceProfileDomainSummaryList")
+var i7EEx = n("VoiceProfileSummary")
+var i7ntg = n("VoiceProfileSummaryList")
+var iAgEx = n("VoiceToneAnalysisTask")
+var ihMfW = n("AssociatePhoneNumbersWithVoiceConnectorGroupRequest")
+var ijBxQ = n("AssociatePhoneNumbersWithVoiceConnectorGroupResponse")
+var iiOoz = n("AssociatePhoneNumbersWithVoiceConnectorRequest")
+var iTO3U = n("AssociatePhoneNumbersWithVoiceConnectorResponse")
+var ihjIp = n("BatchDeletePhoneNumberRequest")
+var iDk5u = n("BatchDeletePhoneNumberResponse")
+var iuIVk = n("BatchUpdatePhoneNumberRequest")
+var iPiA2 = n("BatchUpdatePhoneNumberResponse")
+var iKwVL = n("CreatePhoneNumberOrderRequest")
+var ireDr = n("CreatePhoneNumberOrderResponse")
+var iCbp3 = n("CreateProxySessionRequest")
+var iSDoA = n("CreateProxySessionResponse")
+var ij8oE = n("CreateSipMediaApplicationCallRequest")
+var ikI0b = n("CreateSipMediaApplicationCallResponse")
+var iSrm9 = n("CreateSipMediaApplicationRequest")
+var iWzhy = n("CreateSipMediaApplicationResponse")
+var i6EU5 = n("CreateSipRuleRequest")
+var iLXp4 = n("CreateSipRuleResponse")
+var iJ98F = n("CreateVoiceConnectorGroupRequest")
+var iP50A = n("CreateVoiceConnectorGroupResponse")
+var iihny = n("CreateVoiceConnectorRequest")
+var ivhk6 = n("CreateVoiceConnectorResponse")
+var ihUZ7 = n("CreateVoiceProfileDomainRequest")
+var imzdw = n("CreateVoiceProfileDomainResponse")
+var i1BwR = n("CreateVoiceProfileRequest")
+var iW5CP = n("CreateVoiceProfileResponse")
+var impYK = n("DeletePhoneNumberRequest")
+var iUqli = n("DeleteProxySessionRequest")
+var ibMZK = n("DeleteSipMediaApplicationRequest")
+var izsPt = n("DeleteSipRuleRequest")
+var iqBHY = n("DeleteVoiceConnectorEmergencyCallingConfigurationRequest")
+var iuQmp = n("DeleteVoiceConnectorExternalSystemsConfigurationRequest")
+var iQ5IT = n("DeleteVoiceConnectorGroupRequest")
+var intYS = n("DeleteVoiceConnectorRequest")
+var iROzU = n("DeleteVoiceConnectorOriginationRequest")
+var iAfiY = n("DeleteVoiceConnectorProxyRequest")
+var iQCfT = n("DeleteVoiceConnectorStreamingConfigurationRequest")
+var i8LcH = n("DeleteVoiceConnectorTerminationCredentialsRequest")
+var iU4nj = n("DeleteVoiceConnectorTerminationRequest")
+var i6TZw = n("DeleteVoiceProfileDomainRequest")
+var iXzw4 = n("DeleteVoiceProfileRequest")
+var irvox = n("DisassociatePhoneNumbersFromVoiceConnectorGroupRequest")
+var iTWoD = n("DisassociatePhoneNumbersFromVoiceConnectorGroupResponse")
+var iSFIX = n("DisassociatePhoneNumbersFromVoiceConnectorRequest")
+var i8sjd = n("DisassociatePhoneNumbersFromVoiceConnectorResponse")
+var iani0 = n("GetGlobalSettingsResponse")
+var i3GV1 = n("GetPhoneNumberRequest")
+var i3nGu = n("GetPhoneNumberOrderRequest")
+var i8HTB = n("GetPhoneNumberOrderResponse")
+var iNx5B = n("GetPhoneNumberResponse")
+var iqTWM = n("GetPhoneNumberSettingsResponse")
+var iiWHy = n("GetProxySessionRequest")
+var iqECP = n("GetProxySessionResponse")
+var iVhEk = n("GetSipMediaApplicationAlexaSkillConfigurationRequest")
+var iX4PJ = n("GetSipMediaApplicationAlexaSkillConfigurationResponse")
+var ieJoS = n("GetSipMediaApplicationRequest")
+var iS92X = n("GetSipMediaApplicationLoggingConfigurationRequest")
+var i61oA = n("GetSipMediaApplicationLoggingConfigurationResponse")
+var iVf5l = n("GetSipMediaApplicationResponse")
+var iufkt = n("GetSipRuleRequest")
+var iGoMY = n("GetSipRuleResponse")
+var izRbL = n("GetSpeakerSearchTaskRequest")
+var iiCXX = n("GetSpeakerSearchTaskResponse")
+var irUYV = n("GetVoiceConnectorEmergencyCallingConfigurationRequest")
+var ip57L = n("GetVoiceConnectorEmergencyCallingConfigurationResponse")
+var ih9qq = n("GetVoiceConnectorExternalSystemsConfigurationRequest")
+var inTwu = n("GetVoiceConnectorExternalSystemsConfigurationResponse")
+var iki4x = n("GetVoiceConnectorGroupRequest")
+var ifCja = n("GetVoiceConnectorGroupResponse")
+var isjZB = n("GetVoiceConnectorRequest")
+var iBCUM = n("GetVoiceConnectorLoggingConfigurationRequest")
+var iWouR = n("GetVoiceConnectorLoggingConfigurationResponse")
+var i0jPG = n("GetVoiceConnectorOriginationRequest")
+var iakeF = n("GetVoiceConnectorOriginationResponse")
+var iFtdV = n("GetVoiceConnectorResponse")
+var iC9vU = n("GetVoiceConnectorProxyRequest")
+var iKvSZ = n("GetVoiceConnectorProxyResponse")
+var izoRL = n("GetVoiceConnectorStreamingConfigurationRequest")
+var iYKhN = n("GetVoiceConnectorStreamingConfigurationResponse")
+var iTTyP = n("GetVoiceConnectorTerminationHealthRequest")
+var isIEW = n("GetVoiceConnectorTerminationHealthResponse")
+var iZdpm = n("GetVoiceConnectorTerminationRequest")
+var iCw5w = n("GetVoiceConnectorTerminationResponse")
+var iVgji = n("GetVoiceProfileDomainRequest")
+var ioat1 = n("GetVoiceProfileDomainResponse")
+var iiQr3 = n("GetVoiceProfileRequest")
+var i6qWx = n("GetVoiceProfileResponse")
+var idkHU = n("GetVoiceToneAnalysisTaskRequest")
+var iO9mq = n("GetVoiceToneAnalysisTaskResponse")
+var iKlme = n("ListAvailableVoiceConnectorRegionsResponse")
+var i9Kpi = n("ListPhoneNumberOrdersRequest")
+var iz9PR = n("ListPhoneNumberOrdersResponse")
+var iSemQ = n("ListPhoneNumbersRequest")
+var ixlmv = n("ListPhoneNumbersResponse")
+var ifjvv = n("ListProxySessionsRequest")
+var iuBx6 = n("ListProxySessionsResponse")
+var iKZKh = n("ListSipMediaApplicationsRequest")
+var iuiht = n("ListSipMediaApplicationsResponse")
+var ifFmS = n("ListSipRulesRequest")
+var iFc2O = n("ListSipRulesResponse")
+var iVxU9 = n("ListSupportedPhoneNumberCountriesRequest")
+var ikSSY = n("ListSupportedPhoneNumberCountriesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var isTMq = n("ListVoiceConnectorGroupsRequest")
+var ixvnN = n("ListVoiceConnectorGroupsResponse")
+var iDK0y = n("ListVoiceConnectorsRequest")
+var ivnpN = n("ListVoiceConnectorsResponse")
+var iI5UB = n("ListVoiceConnectorTerminationCredentialsRequest")
+var iCOUh = n("ListVoiceConnectorTerminationCredentialsResponse")
+var iOJNY = n("ListVoiceProfileDomainsRequest")
+var inLOG = n("ListVoiceProfileDomainsResponse")
+var iS4Ah = n("ListVoiceProfilesRequest")
+var ij5lO = n("ListVoiceProfilesResponse")
+var iHmL4 = n("PutSipMediaApplicationAlexaSkillConfigurationRequest")
+var i5Yfy = n("PutSipMediaApplicationAlexaSkillConfigurationResponse")
+var iMRIp = n("PutSipMediaApplicationLoggingConfigurationRequest")
+var ibvbG = n("PutSipMediaApplicationLoggingConfigurationResponse")
+var i0d9y = n("PutVoiceConnectorEmergencyCallingConfigurationRequest")
+var iB7KG = n("PutVoiceConnectorEmergencyCallingConfigurationResponse")
+var iFnFO = n("PutVoiceConnectorExternalSystemsConfigurationRequest")
+var icKUS = n("PutVoiceConnectorExternalSystemsConfigurationResponse")
+var i9NmL = n("PutVoiceConnectorLoggingConfigurationRequest")
+var iUUbG = n("PutVoiceConnectorLoggingConfigurationResponse")
+var iyntR = n("PutVoiceConnectorOriginationRequest")
+var i5C69 = n("PutVoiceConnectorOriginationResponse")
+var iaOgX = n("PutVoiceConnectorProxyRequest")
+var ixqA2 = n("PutVoiceConnectorProxyResponse")
+var i8vMT = n("PutVoiceConnectorStreamingConfigurationRequest")
+var i7PqX = n("PutVoiceConnectorStreamingConfigurationResponse")
+var i0HLW = n("PutVoiceConnectorTerminationCredentialsRequest")
+var iUypt = n("PutVoiceConnectorTerminationRequest")
+var ipSnT = n("PutVoiceConnectorTerminationResponse")
+var i69Ip = n("RestorePhoneNumberRequest")
+var ikQYz = n("RestorePhoneNumberResponse")
+var i1tN9 = n("SearchAvailablePhoneNumbersRequest")
+var iJJyI = n("SearchAvailablePhoneNumbersResponse")
+var igipb = n("StartSpeakerSearchTaskRequest")
+var iJuae = n("StartSpeakerSearchTaskResponse")
+var iA1dG = n("StartVoiceToneAnalysisTaskRequest")
+var iYmsy = n("StartVoiceToneAnalysisTaskResponse")
+var ifcpA = n("StopSpeakerSearchTaskRequest")
+var iTkST = n("StopVoiceToneAnalysisTaskRequest")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var idbyT = n("UpdateGlobalSettingsRequest")
+var iGUDL = n("UpdatePhoneNumberRequest")
+var iq6fG = n("UpdatePhoneNumberResponse")
+var iHPMV = n("UpdatePhoneNumberSettingsRequest")
+var iNEGd = n("UpdateProxySessionRequest")
+var ij6tS = n("UpdateProxySessionResponse")
+var ibUg9 = n("UpdateSipMediaApplicationCallRequest")
+var iGP9a = n("UpdateSipMediaApplicationCallResponse")
+var iBjhY = n("UpdateSipMediaApplicationRequest")
+var iDKoX = n("UpdateSipMediaApplicationResponse")
+var iN3vJ = n("UpdateSipRuleRequest")
+var iy7IC = n("UpdateSipRuleResponse")
+var ig819 = n("UpdateVoiceConnectorGroupRequest")
+var i94MO = n("UpdateVoiceConnectorGroupResponse")
+var irIHn = n("UpdateVoiceConnectorRequest")
+var idyU5 = n("UpdateVoiceConnectorResponse")
+var iTXxQ = n("UpdateVoiceProfileDomainRequest")
+var iia6j = n("UpdateVoiceProfileDomainResponse")
+var isrBK = n("UpdateVoiceProfileRequest")
+var iLcOH = n("UpdateVoiceProfileResponse")
+var ijjo8 = n("ValidateE911AddressRequest")
+var ifxr0 = n("ValidateE911AddressResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/voice-connectors/{VoiceConnectorId}?operation=associate-phone-numbers",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}?operation=associate-phone-numbers",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/phone-numbers?operation=batch-delete",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/phone-numbers?operation=batch-update",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/phone-number-orders",
-	Code: 201}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions",
+	URI:  "/phone-number-orders",
 	Code: 201}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sip-media-applications",
+	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions",
 	Code: 201}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}/calls",
+	URI:  "/sip-media-applications",
 	Code: 201}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sip-rules",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}/calls",
 	Code: 201}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors",
+	URI:  "/sip-rules",
 	Code: 201}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connector-groups",
+	URI:  "/voice-connectors",
 	Code: 201}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-profiles",
+	URI:  "/voice-connector-groups",
 	Code: 201}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-profiles",
+	Code: 201}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/voice-profile-domains",
 	Code: 201}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/phone-numbers/{PhoneNumberId}",
-	Code: 204}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}",
+	URI:  "/phone-numbers/{PhoneNumberId}",
 	Code: 204}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}",
+	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}",
 	Code: 204}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/sip-rules/{SipRuleId}",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}",
 	Code: 204}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}",
+	URI:  "/sip-rules/{SipRuleId}",
 	Code: 204}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration",
+	URI:  "/voice-connectors/{VoiceConnectorId}",
 	Code: 204}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}/external-systems-configuration",
+	URI:  "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration",
 	Code: 204}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}",
+	URI:  "/voice-connectors/{VoiceConnectorId}/external-systems-configuration",
 	Code: 204}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}/origination",
+	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}",
 	Code: 204}}, DirectMask: 0x2}
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy",
+	URI:  "/voice-connectors/{VoiceConnectorId}/origination",
 	Code: 204}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/voice-connectors/{VoiceConnectorId}/streaming-configuration",
+	URI:  "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy",
 	Code: 204}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/voice-connectors/{VoiceConnectorId}/streaming-configuration",
+	Code: 204}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/voice-connectors/{VoiceConnectorId}/termination",
 	Code: 204}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/voice-connectors/{VoiceConnectorId}/termination/credentials?operation=delete",
 	Code: 204}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/voice-profiles/{VoiceProfileId}",
 	Code: 204}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/voice-profile-domains/{VoiceProfileDomainId}",
 	Code: 204}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/voice-connectors/{VoiceConnectorId}?operation=disassociate-phone-numbers",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}?operation=disassociate-phone-numbers",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/settings",
-	Code: 200}}, DirectMask: 0x2}
 var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-numbers/{PhoneNumberId}",
+	URI:  "/settings",
 	Code: 200}}, DirectMask: 0x2}
 var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-number-orders/{PhoneNumberOrderId}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/settings/phone-number",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}/logging-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sip-rules/{SipRuleId}",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/external-systems-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/logging-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/origination",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/streaming-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/termination",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/termination/health",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-profiles/{VoiceProfileId}",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-profile-domains/{VoiceProfileDomainId}",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connector-regions",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-number-orders",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-numbers",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sip-media-applications",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sip-rules",
-	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-number-countries",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connector-groups",
-	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-connectors/{VoiceConnectorId}/termination/credentials",
-	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-profile-domains",
-	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/voice-profiles",
-	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}/logging-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/external-systems-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/logging-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/origination",
-	Code: 200}}, DirectMask: 0x2}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy",
-	Code: 200}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/streaming-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/voice-connectors/{VoiceConnectorId}/termination",
-	Code: 200}}, DirectMask: 0x2}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors/{VoiceConnectorId}/termination/credentials?operation=put",
-	Code: 204}}, DirectMask: 0x2}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/phone-numbers/{PhoneNumberId}?operation=restore",
-	Code: 200}}, DirectMask: 0x2}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/search?type=phone-numbers",
-	Code: 200}}, DirectMask: 0x2}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks",
-	Code: 201}}, DirectMask: 0x2}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks",
-	Code: 201}}, DirectMask: 0x2}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}?operation=stop",
-	Code: 204}}, DirectMask: 0x2}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}?operation=stop",
-	Code: 204}}, DirectMask: 0x2}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=tag-resource",
-	Code: 204}}, DirectMask: 0x2}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=untag-resource",
-	Code: 204}}, DirectMask: 0x2}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/settings",
-	Code: 204}}, DirectMask: 0x2}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/phone-numbers/{PhoneNumberId}",
 	Code: 200}}, DirectMask: 0x2}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-number-orders/{PhoneNumberOrderId}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/settings/phone-number",
-	Code: 204}}, DirectMask: 0x2}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}",
-	Code: 201}}, DirectMask: 0x2}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/sip-media-applications/{SipMediaApplicationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sip-media-applications/{SipMediaApplicationId}/calls/{TransactionId}",
-	Code: 202}}, DirectMask: 0x2}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}/logging-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/sip-rules/{SipRuleId}",
-	Code: 202}}, DirectMask: 0x2}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/voice-connectors/{VoiceConnectorId}",
 	Code: 200}}, DirectMask: 0x2}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/external-systems-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}",
-	Code: 202}}, DirectMask: 0x2}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/logging-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/origination",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/streaming-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/termination",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/termination/health",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/voice-profiles/{VoiceProfileId}",
 	Code: 200}}, DirectMask: 0x2}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/voice-profile-domains/{VoiceProfileDomainId}",
 	Code: 200}}, DirectMask: 0x2}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connector-regions",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-number-orders",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-numbers",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sip-media-applications",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sip-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-number-countries",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connector-groups",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-connectors/{VoiceConnectorId}/termination/credentials",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-profile-domains",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/voice-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}/logging-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/external-systems-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/logging-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/origination",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/streaming-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}/termination",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-connectors/{VoiceConnectorId}/termination/credentials?operation=put",
+	Code: 204}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/phone-numbers/{PhoneNumberId}?operation=restore",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/search?type=phone-numbers",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks",
+	Code: 201}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks",
+	Code: 201}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}?operation=stop",
+	Code: 204}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}?operation=stop",
+	Code: 204}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=tag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=untag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/settings",
+	Code: 204}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/phone-numbers/{PhoneNumberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/settings/phone-number",
+	Code: 204}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}",
+	Code: 201}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sip-media-applications/{SipMediaApplicationId}/calls/{TransactionId}",
+	Code: 202}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sip-rules/{SipRuleId}",
+	Code: 202}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connectors/{VoiceConnectorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-connector-groups/{VoiceConnectorGroupId}",
+	Code: 202}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-profiles/{VoiceProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/voice-profile-domains/{VoiceProfileDomainId}",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/emergency-calling/address",
 	Code: 202}}, DirectMask: 0x2}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "CandidateAddress"}}, DirectMask: 0x8}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "isCaller"}}, DirectMask: 0x10}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
-var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "product-type"}}, DirectMask: 0x10}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-name"}}, DirectMask: 0x10}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-value"}}, DirectMask: 0x10}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sip-media-application"}}, DirectMask: 0x10}
-var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "voice-profile-domain-id"}}, DirectMask: 0x10}
-var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "area-code"}}, DirectMask: 0x10}
-var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "city"}}, DirectMask: 0x10}
-var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "country"}}, DirectMask: 0x10}
-var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
-var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "toll-free-prefix"}}, DirectMask: 0x10}
-var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "phone-number-type"}}, DirectMask: 0x10}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "CandidateAddress"}}, DirectMask: 0x8}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "isCaller"}}, DirectMask: 0x10}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "product-type"}}, DirectMask: 0x10}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-name"}}, DirectMask: 0x10}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-value"}}, DirectMask: 0x10}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sip-media-application"}}, DirectMask: 0x10}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "voice-profile-domain-id"}}, DirectMask: 0x10}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "area-code"}}, DirectMask: 0x10}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "city"}}, DirectMask: 0x10}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "country"}}, DirectMask: 0x10}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "toll-free-prefix"}}, DirectMask: 0x10}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "phone-number-type"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Code, &sAccessDeniedException_Message}}
-var mAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sAddress_streetName, &sAddress_streetSuffix, &sAddress_postDirectional, &sAddress_preDirectional, &sAddress_streetNumber, &sAddress_city, &sAddress_state, &sAddress_postalCode, &sAddress_postalCodePlus4, &sAddress_country}, Hash: &hAddress}
-var m_AlexaSkillIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlexaSkillIdList_member}}
-var mAlexaSkillStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAlexaSkillStatus_ACTIVE, &sAlexaSkillStatus_INACTIVE}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_Code, &sBadRequestException_Message}}
-var mCallDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCallDetails_VoiceConnectorId, &sCallDetails_TransactionId, &sCallDetails_IsCaller}}
-var mCallDistributionType = smithy.SchemaMembers{List: []*smithy.Schema{&sCallDistributionType_PriorityWeightedDistribution, &sCallDistributionType_LoadBalancedDistribution}}
-var mCallingNameStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCallingNameStatus_Unassigned, &sCallingNameStatus_UpdateInProgress, &sCallingNameStatus_UpdateSucceeded, &sCallingNameStatus_UpdateFailed}}
-var m_CallingRegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CallingRegionList_member}}
-var mCallLegType = smithy.SchemaMembers{List: []*smithy.Schema{&sCallLegType_CALLER, &sCallLegType_CALLEE}}
-var mCandidateAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sCandidateAddress_streetInfo, &sCandidateAddress_streetNumber, &sCandidateAddress_city, &sCandidateAddress_state, &sCandidateAddress_postalCode, &sCandidateAddress_postalCodePlus4, &sCandidateAddress_country}}
-var m_CandidateAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CandidateAddressList_member}}
-var mCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sCapability_Voice, &sCapability_SMS}}
-var m_CapabilityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Code, &sConflictException_Message}}
-var mContactCenterSystemType = smithy.SchemaMembers{List: []*smithy.Schema{&sContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES, &sContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE, &sContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER, &sContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE}}
-var m_ContactCenterSystemTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContactCenterSystemTypeList_member}}
-var m_CountryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CountryList_member}}
-var mCredential = smithy.SchemaMembers{List: []*smithy.Schema{&sCredential_Username, &sCredential_Password}}
-var m_CredentialList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CredentialList_member}}
-var mDNISEmergencyCallingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDNISEmergencyCallingConfiguration_EmergencyPhoneNumber, &sDNISEmergencyCallingConfiguration_TestPhoneNumber, &sDNISEmergencyCallingConfiguration_CallingCountry}}
-var m_DNISEmergencyCallingConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DNISEmergencyCallingConfigurationList_member}}
-var m_E164PhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_E164PhoneNumberList_member}}
-var mEmergencyCallingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEmergencyCallingConfiguration_DNIS}}
-var mErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCode_BadRequest, &sErrorCode_Conflict, &sErrorCode_Forbidden, &sErrorCode_NotFound, &sErrorCode_PreconditionFailed, &sErrorCode_ResourceLimitExceeded, &sErrorCode_ServiceFailure, &sErrorCode_AccessDenied, &sErrorCode_ServiceUnavailable, &sErrorCode_Throttled, &sErrorCode_Throttling, &sErrorCode_Unauthorized, &sErrorCode_Unprocessable, &sErrorCode_VoiceConnectorGroupAssociationsExist, &sErrorCode_PhoneNumberAssociationsExist, &sErrorCode_Gone, &sErrorCode_Validation}, Hash: &hErrorCode}
-var mExternalSystemsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalSystemsConfiguration_SessionBorderControllerTypes, &sExternalSystemsConfiguration_ContactCenterSystemTypes}}
-var mForbiddenException = smithy.SchemaMembers{List: []*smithy.Schema{&sForbiddenException_Code, &sForbiddenException_Message}}
-var mGeoMatchLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchLevel_Country, &sGeoMatchLevel_AreaCode}}
-var mGeoMatchParams = smithy.SchemaMembers{List: []*smithy.Schema{&sGeoMatchParams_Country, &sGeoMatchParams_AreaCode}}
-var mGoneException = smithy.SchemaMembers{List: []*smithy.Schema{&sGoneException_Code, &sGoneException_Message}}
-var mLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCode_EN_US}}
-var mLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfiguration_EnableSIPLogs, &sLoggingConfiguration_EnableMediaMetricLogs}}
-var mMediaInsightsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaInsightsConfiguration_Disabled, &sMediaInsightsConfiguration_ConfigurationArn}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_IPV4_ONLY, &sNetworkType_DUAL_STACK}}
-var m_NonEmptyStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NonEmptyStringList_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Code, &sNotFoundException_Message}}
-var mNotificationTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationTarget_EventBridge, &sNotificationTarget_SNS, &sNotificationTarget_SQS}}
-var mNumberSelectionBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sNumberSelectionBehavior_PreferSticky, &sNumberSelectionBehavior_AvoidSticky}}
-var mOrderedPhoneNumber = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderedPhoneNumber_E164PhoneNumber, &sOrderedPhoneNumber_Status}}
-var m_OrderedPhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrderedPhoneNumberList_member}}
-var mOrderedPhoneNumberStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderedPhoneNumberStatus_Processing, &sOrderedPhoneNumberStatus_Acquired, &sOrderedPhoneNumberStatus_Failed}}
-var mOrigination = smithy.SchemaMembers{List: []*smithy.Schema{&sOrigination_Routes, &sOrigination_Disabled}}
-var mOriginationRoute = smithy.SchemaMembers{List: []*smithy.Schema{&sOriginationRoute_Host, &sOriginationRoute_Port, &sOriginationRoute_Protocol, &sOriginationRoute_Priority, &sOriginationRoute_Weight}}
-var m_OriginationRouteList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OriginationRouteList_member}}
-var mOriginationRouteProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sOriginationRouteProtocol_TCP, &sOriginationRouteProtocol_UDP}}
-var mParticipant = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipant_PhoneNumber, &sParticipant_ProxyPhoneNumber}}
-var m_ParticipantPhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParticipantPhoneNumberList_member}}
-var m_Participants = smithy.SchemaMembers{List: []*smithy.Schema{&s_Participants_member}}
-var mPhoneNumber = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumber_PhoneNumberId, &sPhoneNumber_E164PhoneNumber, &sPhoneNumber_PhoneNumberArn, &sPhoneNumber_Country, &sPhoneNumber_Type, &sPhoneNumber_ProductType, &sPhoneNumber_Status, &sPhoneNumber_Capabilities, &sPhoneNumber_Associations, &sPhoneNumber_CallingName, &sPhoneNumber_CallingNameStatus, &sPhoneNumber_CreatedTimestamp, &sPhoneNumber_UpdatedTimestamp, &sPhoneNumber_DeletionTimestamp, &sPhoneNumber_OrderId, &sPhoneNumber_Name}, Hash: &hPhoneNumber}
-var mPhoneNumberAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberAssociation_Value, &sPhoneNumberAssociation_Name, &sPhoneNumberAssociation_AssociatedTimestamp}}
-var m_PhoneNumberAssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberAssociationList_member}}
-var mPhoneNumberAssociationName = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberAssociationName_VoiceConnectorId, &sPhoneNumberAssociationName_VoiceConnectorGroupId, &sPhoneNumberAssociationName_SipRuleId}}
-var mPhoneNumberCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberCapabilities_InboundCall, &sPhoneNumberCapabilities_OutboundCall, &sPhoneNumberCapabilities_InboundSMS, &sPhoneNumberCapabilities_OutboundSMS, &sPhoneNumberCapabilities_InboundMMS, &sPhoneNumberCapabilities_OutboundMMS}}
-var m_PhoneNumberCountriesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberCountriesList_member}}
-var mPhoneNumberCountry = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberCountry_CountryCode, &sPhoneNumberCountry_SupportedPhoneNumberTypes}}
-var mPhoneNumberError = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberError_PhoneNumberId, &sPhoneNumberError_ErrorCode, &sPhoneNumberError_ErrorMessage}}
-var m_PhoneNumberErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberErrorList_member}}
-var m_PhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberList_member}}
-var mPhoneNumberOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberOrder_PhoneNumberOrderId, &sPhoneNumberOrder_ProductType, &sPhoneNumberOrder_Status, &sPhoneNumberOrder_OrderType, &sPhoneNumberOrder_OrderedPhoneNumbers, &sPhoneNumberOrder_CreatedTimestamp, &sPhoneNumberOrder_UpdatedTimestamp, &sPhoneNumberOrder_FocDate}}
-var m_PhoneNumberOrderList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberOrderList_member}}
-var mPhoneNumberOrderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberOrderStatus_Processing, &sPhoneNumberOrderStatus_Successful, &sPhoneNumberOrderStatus_Failed, &sPhoneNumberOrderStatus_Partial, &sPhoneNumberOrderStatus_PendingDocuments, &sPhoneNumberOrderStatus_Submitted, &sPhoneNumberOrderStatus_FOC, &sPhoneNumberOrderStatus_ChangeRequested, &sPhoneNumberOrderStatus_Exception, &sPhoneNumberOrderStatus_CancelRequested, &sPhoneNumberOrderStatus_Cancelled}, Hash: &hPhoneNumberOrderStatus}
-var mPhoneNumberOrderType = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberOrderType_New, &sPhoneNumberOrderType_Porting}}
-var mPhoneNumberProductType = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberProductType_VoiceConnector, &sPhoneNumberProductType_SipMediaApplicationDialIn}}
-var mPhoneNumberStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberStatus_Cancelled, &sPhoneNumberStatus_PortinCancelRequested, &sPhoneNumberStatus_PortinInProgress, &sPhoneNumberStatus_AcquireInProgress, &sPhoneNumberStatus_AcquireFailed, &sPhoneNumberStatus_Unassigned, &sPhoneNumberStatus_Assigned, &sPhoneNumberStatus_ReleaseInProgress, &sPhoneNumberStatus_DeleteInProgress, &sPhoneNumberStatus_ReleaseFailed, &sPhoneNumberStatus_DeleteFailed}, Hash: &hPhoneNumberStatus}
-var mPhoneNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberType_Local, &sPhoneNumberType_TollFree}}
-var m_PhoneNumberTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberTypeList_member}}
-var mProxy = smithy.SchemaMembers{List: []*smithy.Schema{&sProxy_DefaultSessionExpiryMinutes, &sProxy_Disabled, &sProxy_FallBackPhoneNumber, &sProxy_PhoneNumberCountries}}
-var mProxySession = smithy.SchemaMembers{List: []*smithy.Schema{&sProxySession_VoiceConnectorId, &sProxySession_ProxySessionId, &sProxySession_Name, &sProxySession_Status, &sProxySession_ExpiryMinutes, &sProxySession_Capabilities, &sProxySession_CreatedTimestamp, &sProxySession_UpdatedTimestamp, &sProxySession_EndedTimestamp, &sProxySession_Participants, &sProxySession_NumberSelectionBehavior, &sProxySession_GeoMatchLevel, &sProxySession_GeoMatchParams}, Hash: &hProxySession}
-var m_ProxySessions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxySessions_member}}
-var mProxySessionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProxySessionStatus_Open, &sProxySessionStatus_InProgress, &sProxySessionStatus_Closed}}
-var mResourceLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceLimitExceededException_Code, &sResourceLimitExceededException_Message}}
-var m_SensitiveStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SensitiveStringList_member}}
-var mServerSideEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sServerSideEncryptionConfiguration_KmsKeyArn}}
-var mServiceFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceFailureException_Code, &sServiceFailureException_Message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Code, &sServiceUnavailableException_Message}}
-var mSessionBorderControllerType = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionBorderControllerType_RIBBON_SBC, &sSessionBorderControllerType_ORACLE_ACME_PACKET_SBC, &sSessionBorderControllerType_AVAYA_SBCE, &sSessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT, &sSessionBorderControllerType_AUDIOCODES_MEDIANT_SBC}}
-var m_SessionBorderControllerTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionBorderControllerTypeList_member}}
-var m_SipHeadersMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SipHeadersMap_key, &s_SipHeadersMap_value}}
-var mSipMediaApplication = smithy.SchemaMembers{List: []*smithy.Schema{&sSipMediaApplication_SipMediaApplicationId, &sSipMediaApplication_AwsRegion, &sSipMediaApplication_Name, &sSipMediaApplication_Endpoints, &sSipMediaApplication_CreatedTimestamp, &sSipMediaApplication_UpdatedTimestamp, &sSipMediaApplication_SipMediaApplicationArn}}
-var mSipMediaApplicationAlexaSkillConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus, &sSipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds}}
-var mSipMediaApplicationCall = smithy.SchemaMembers{List: []*smithy.Schema{&sSipMediaApplicationCall_TransactionId}}
-var mSipMediaApplicationEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sSipMediaApplicationEndpoint_LambdaArn}}
-var m_SipMediaApplicationEndpointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SipMediaApplicationEndpointList_member}}
-var m_SipMediaApplicationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SipMediaApplicationList_member}}
-var mSipMediaApplicationLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs}}
-var mSipRule = smithy.SchemaMembers{List: []*smithy.Schema{&sSipRule_SipRuleId, &sSipRule_Name, &sSipRule_Disabled, &sSipRule_TriggerType, &sSipRule_TriggerValue, &sSipRule_TargetApplications, &sSipRule_CreatedTimestamp, &sSipRule_UpdatedTimestamp}}
-var m_SipRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SipRuleList_member}}
-var mSipRuleTargetApplication = smithy.SchemaMembers{List: []*smithy.Schema{&sSipRuleTargetApplication_SipMediaApplicationId, &sSipRuleTargetApplication_Priority, &sSipRuleTargetApplication_AwsRegion}}
-var m_SipRuleTargetApplicationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SipRuleTargetApplicationList_member}}
-var mSipRuleTriggerType = smithy.SchemaMembers{List: []*smithy.Schema{&sSipRuleTriggerType_ToPhoneNumber, &sSipRuleTriggerType_RequestUriHostname}}
-var m_SMACreateCallArgumentsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SMACreateCallArgumentsMap_key, &s_SMACreateCallArgumentsMap_value}}
-var m_SMAUpdateCallArgumentsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SMAUpdateCallArgumentsMap_key, &s_SMAUpdateCallArgumentsMap_value}}
-var mSpeakerSearchDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sSpeakerSearchDetails_Results, &sSpeakerSearchDetails_VoiceprintGenerationStatus}}
-var mSpeakerSearchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSpeakerSearchResult_ConfidenceScore, &sSpeakerSearchResult_VoiceProfileId}}
-var m_SpeakerSearchResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpeakerSearchResultList_member}}
-var mSpeakerSearchTask = smithy.SchemaMembers{List: []*smithy.Schema{&sSpeakerSearchTask_SpeakerSearchTaskId, &sSpeakerSearchTask_SpeakerSearchTaskStatus, &sSpeakerSearchTask_CallDetails, &sSpeakerSearchTask_SpeakerSearchDetails, &sSpeakerSearchTask_CreatedTimestamp, &sSpeakerSearchTask_UpdatedTimestamp, &sSpeakerSearchTask_StartedTimestamp, &sSpeakerSearchTask_StatusMessage}}
-var mStreamingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamingConfiguration_DataRetentionInHours, &sStreamingConfiguration_Disabled, &sStreamingConfiguration_StreamingNotificationTargets, &sStreamingConfiguration_MediaInsightsConfiguration}}
-var mStreamingNotificationTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamingNotificationTarget_NotificationTarget}}
-var m_StreamingNotificationTargetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamingNotificationTargetList_member}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTermination = smithy.SchemaMembers{List: []*smithy.Schema{&sTermination_CpsLimit, &sTermination_DefaultPhoneNumber, &sTermination_CallingRegions, &sTermination_CidrAllowedList, &sTermination_Disabled}}
-var mTerminationHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminationHealth_Timestamp, &sTerminationHealth_Source}}
-var mThrottledClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottledClientException_Code, &sThrottledClientException_Message}}
-var mUnauthorizedClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedClientException_Code, &sUnauthorizedClientException_Message}}
-var mUnprocessableEntityException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnprocessableEntityException_Code, &sUnprocessableEntityException_Message}}
-var mUpdatePhoneNumberRequestItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberRequestItem_PhoneNumberId, &sUpdatePhoneNumberRequestItem_ProductType, &sUpdatePhoneNumberRequestItem_CallingName, &sUpdatePhoneNumberRequestItem_Name}}
-var m_UpdatePhoneNumberRequestItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdatePhoneNumberRequestItemList_member}}
-var mVoiceConnector = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnector_VoiceConnectorId, &sVoiceConnector_AwsRegion, &sVoiceConnector_Name, &sVoiceConnector_OutboundHostName, &sVoiceConnector_RequireEncryption, &sVoiceConnector_CreatedTimestamp, &sVoiceConnector_UpdatedTimestamp, &sVoiceConnector_VoiceConnectorArn, &sVoiceConnector_IntegrationType, &sVoiceConnector_NetworkType}, Hash: &hVoiceConnector}
-var mVoiceConnectorAwsRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnectorAwsRegion_US_EAST_1, &sVoiceConnectorAwsRegion_US_WEST_2, &sVoiceConnectorAwsRegion_CA_CENTRAL_1, &sVoiceConnectorAwsRegion_EU_CENTRAL_1, &sVoiceConnectorAwsRegion_EU_WEST_1, &sVoiceConnectorAwsRegion_EU_WEST_2, &sVoiceConnectorAwsRegion_AP_NORTHEAST_2, &sVoiceConnectorAwsRegion_AP_NORTHEAST_1, &sVoiceConnectorAwsRegion_AP_SOUTHEAST_1, &sVoiceConnectorAwsRegion_AP_SOUTHEAST_2}, Hash: &hVoiceConnectorAwsRegion}
-var m_VoiceConnectorAwsRegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceConnectorAwsRegionList_member}}
-var mVoiceConnectorGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnectorGroup_VoiceConnectorGroupId, &sVoiceConnectorGroup_Name, &sVoiceConnectorGroup_VoiceConnectorItems, &sVoiceConnectorGroup_CreatedTimestamp, &sVoiceConnectorGroup_UpdatedTimestamp, &sVoiceConnectorGroup_VoiceConnectorGroupArn, &sVoiceConnectorGroup_CallDistributionType}}
-var m_VoiceConnectorGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceConnectorGroupList_member}}
-var mVoiceConnectorIntegrationType = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR, &sVoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR}}
-var mVoiceConnectorItem = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnectorItem_VoiceConnectorId, &sVoiceConnectorItem_Priority}}
-var m_VoiceConnectorItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceConnectorItemList_member}}
-var m_VoiceConnectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceConnectorList_member}}
-var mVoiceConnectorSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnectorSettings_CdrBucket}}
-var mVoiceProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceProfile_VoiceProfileId, &sVoiceProfile_VoiceProfileArn, &sVoiceProfile_VoiceProfileDomainId, &sVoiceProfile_CreatedTimestamp, &sVoiceProfile_UpdatedTimestamp, &sVoiceProfile_ExpirationTimestamp}}
-var mVoiceProfileDomain = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceProfileDomain_VoiceProfileDomainId, &sVoiceProfileDomain_VoiceProfileDomainArn, &sVoiceProfileDomain_Name, &sVoiceProfileDomain_Description, &sVoiceProfileDomain_ServerSideEncryptionConfiguration, &sVoiceProfileDomain_CreatedTimestamp, &sVoiceProfileDomain_UpdatedTimestamp}}
-var mVoiceProfileDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceProfileDomainSummary_VoiceProfileDomainId, &sVoiceProfileDomainSummary_VoiceProfileDomainArn, &sVoiceProfileDomainSummary_Name, &sVoiceProfileDomainSummary_Description, &sVoiceProfileDomainSummary_CreatedTimestamp, &sVoiceProfileDomainSummary_UpdatedTimestamp}}
-var m_VoiceProfileDomainSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceProfileDomainSummaryList_member}}
-var mVoiceProfileSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceProfileSummary_VoiceProfileId, &sVoiceProfileSummary_VoiceProfileArn, &sVoiceProfileSummary_VoiceProfileDomainId, &sVoiceProfileSummary_CreatedTimestamp, &sVoiceProfileSummary_UpdatedTimestamp, &sVoiceProfileSummary_ExpirationTimestamp}}
-var m_VoiceProfileSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VoiceProfileSummaryList_member}}
-var mVoiceToneAnalysisTask = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceToneAnalysisTask_VoiceToneAnalysisTaskId, &sVoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus, &sVoiceToneAnalysisTask_CallDetails, &sVoiceToneAnalysisTask_CreatedTimestamp, &sVoiceToneAnalysisTask_UpdatedTimestamp, &sVoiceToneAnalysisTask_StartedTimestamp, &sVoiceToneAnalysisTask_StatusMessage}}
-var mAssociatePhoneNumbersWithVoiceConnectorGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId, &sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers, &sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate}}
-var mAssociatePhoneNumbersWithVoiceConnectorGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors}}
-var mAssociatePhoneNumbersWithVoiceConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId, &sAssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers, &sAssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate}}
-var mAssociatePhoneNumbersWithVoiceConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors}}
-var mBatchDeletePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeletePhoneNumberRequest_PhoneNumberIds}}
-var mBatchDeletePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeletePhoneNumberResponse_PhoneNumberErrors}}
-var mBatchUpdatePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems}}
-var mBatchUpdatePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdatePhoneNumberResponse_PhoneNumberErrors}}
-var mCreatePhoneNumberOrderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePhoneNumberOrderRequest_ProductType, &sCreatePhoneNumberOrderRequest_E164PhoneNumbers, &sCreatePhoneNumberOrderRequest_Name}}
-var mCreatePhoneNumberOrderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePhoneNumberOrderResponse_PhoneNumberOrder}}
-var mCreateProxySessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProxySessionRequest_VoiceConnectorId, &sCreateProxySessionRequest_ParticipantPhoneNumbers, &sCreateProxySessionRequest_Name, &sCreateProxySessionRequest_ExpiryMinutes, &sCreateProxySessionRequest_Capabilities, &sCreateProxySessionRequest_NumberSelectionBehavior, &sCreateProxySessionRequest_GeoMatchLevel, &sCreateProxySessionRequest_GeoMatchParams}}
-var mCreateProxySessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProxySessionResponse_ProxySession}}
-var mCreateSipMediaApplicationCallRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSipMediaApplicationCallRequest_FromPhoneNumber, &sCreateSipMediaApplicationCallRequest_ToPhoneNumber, &sCreateSipMediaApplicationCallRequest_SipMediaApplicationId, &sCreateSipMediaApplicationCallRequest_SipHeaders, &sCreateSipMediaApplicationCallRequest_ArgumentsMap}}
-var mCreateSipMediaApplicationCallResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSipMediaApplicationCallResponse_SipMediaApplicationCall}}
-var mCreateSipMediaApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSipMediaApplicationRequest_AwsRegion, &sCreateSipMediaApplicationRequest_Name, &sCreateSipMediaApplicationRequest_Endpoints, &sCreateSipMediaApplicationRequest_Tags}}
-var mCreateSipMediaApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSipMediaApplicationResponse_SipMediaApplication}}
-var mCreateSipRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSipRuleRequest_Name, &sCreateSipRuleRequest_TriggerType, &sCreateSipRuleRequest_TriggerValue, &sCreateSipRuleRequest_Disabled, &sCreateSipRuleRequest_TargetApplications}}
-var mCreateSipRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSipRuleResponse_SipRule}}
-var mCreateVoiceConnectorGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceConnectorGroupRequest_Name, &sCreateVoiceConnectorGroupRequest_VoiceConnectorItems, &sCreateVoiceConnectorGroupRequest_CallDistributionType}}
-var mCreateVoiceConnectorGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceConnectorGroupResponse_VoiceConnectorGroup}}
-var mCreateVoiceConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceConnectorRequest_Name, &sCreateVoiceConnectorRequest_AwsRegion, &sCreateVoiceConnectorRequest_RequireEncryption, &sCreateVoiceConnectorRequest_Tags, &sCreateVoiceConnectorRequest_IntegrationType, &sCreateVoiceConnectorRequest_NetworkType}}
-var mCreateVoiceConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceConnectorResponse_VoiceConnector}}
-var mCreateVoiceProfileDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceProfileDomainRequest_Name, &sCreateVoiceProfileDomainRequest_Description, &sCreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration, &sCreateVoiceProfileDomainRequest_ClientRequestToken, &sCreateVoiceProfileDomainRequest_Tags}}
-var mCreateVoiceProfileDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceProfileDomainResponse_VoiceProfileDomain}}
-var mCreateVoiceProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceProfileRequest_SpeakerSearchTaskId}}
-var mCreateVoiceProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVoiceProfileResponse_VoiceProfile}}
-var mDeletePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePhoneNumberRequest_PhoneNumberId}}
-var mDeleteProxySessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProxySessionRequest_VoiceConnectorId, &sDeleteProxySessionRequest_ProxySessionId}}
-var mDeleteSipMediaApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSipMediaApplicationRequest_SipMediaApplicationId}}
-var mDeleteSipRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSipRuleRequest_SipRuleId}}
-var mDeleteVoiceConnectorEmergencyCallingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId}}
-var mDeleteVoiceConnectorExternalSystemsConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId}}
-var mDeleteVoiceConnectorGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId}}
-var mDeleteVoiceConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorRequest_VoiceConnectorId}}
-var mDeleteVoiceConnectorOriginationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorOriginationRequest_VoiceConnectorId}}
-var mDeleteVoiceConnectorProxyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorProxyRequest_VoiceConnectorId}}
-var mDeleteVoiceConnectorStreamingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId}}
-var mDeleteVoiceConnectorTerminationCredentialsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId, &sDeleteVoiceConnectorTerminationCredentialsRequest_Usernames}}
-var mDeleteVoiceConnectorTerminationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceConnectorTerminationRequest_VoiceConnectorId}}
-var mDeleteVoiceProfileDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceProfileDomainRequest_VoiceProfileDomainId}}
-var mDeleteVoiceProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVoiceProfileRequest_VoiceProfileId}}
-var mDisassociatePhoneNumbersFromVoiceConnectorGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId, &sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers}}
-var mDisassociatePhoneNumbersFromVoiceConnectorGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors}}
-var mDisassociatePhoneNumbersFromVoiceConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId, &sDisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers}}
-var mDisassociatePhoneNumbersFromVoiceConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors}}
-var mGetGlobalSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGlobalSettingsResponse_VoiceConnector}}
-var mGetPhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberRequest_PhoneNumberId}}
-var mGetPhoneNumberOrderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberOrderRequest_PhoneNumberOrderId}}
-var mGetPhoneNumberOrderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberOrderResponse_PhoneNumberOrder}}
-var mGetPhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberResponse_PhoneNumber}}
-var mGetPhoneNumberSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberSettingsResponse_CallingName, &sGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp}}
-var mGetProxySessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxySessionRequest_VoiceConnectorId, &sGetProxySessionRequest_ProxySessionId}}
-var mGetProxySessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxySessionResponse_ProxySession}}
-var mGetSipMediaApplicationAlexaSkillConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId}}
-var mGetSipMediaApplicationAlexaSkillConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration}}
-var mGetSipMediaApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipMediaApplicationRequest_SipMediaApplicationId}}
-var mGetSipMediaApplicationLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId}}
-var mGetSipMediaApplicationLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration}}
-var mGetSipMediaApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipMediaApplicationResponse_SipMediaApplication}}
-var mGetSipRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipRuleRequest_SipRuleId}}
-var mGetSipRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSipRuleResponse_SipRule}}
-var mGetSpeakerSearchTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpeakerSearchTaskRequest_VoiceConnectorId, &sGetSpeakerSearchTaskRequest_SpeakerSearchTaskId}}
-var mGetSpeakerSearchTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpeakerSearchTaskResponse_SpeakerSearchTask}}
-var mGetVoiceConnectorEmergencyCallingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId}}
-var mGetVoiceConnectorEmergencyCallingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration}}
-var mGetVoiceConnectorExternalSystemsConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId}}
-var mGetVoiceConnectorExternalSystemsConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration}}
-var mGetVoiceConnectorGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorGroupRequest_VoiceConnectorGroupId}}
-var mGetVoiceConnectorGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorGroupResponse_VoiceConnectorGroup}}
-var mGetVoiceConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorRequest_VoiceConnectorId}}
-var mGetVoiceConnectorLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId}}
-var mGetVoiceConnectorLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration}}
-var mGetVoiceConnectorOriginationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorOriginationRequest_VoiceConnectorId}}
-var mGetVoiceConnectorOriginationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorOriginationResponse_Origination}}
-var mGetVoiceConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorResponse_VoiceConnector}}
-var mGetVoiceConnectorProxyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorProxyRequest_VoiceConnectorId}}
-var mGetVoiceConnectorProxyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorProxyResponse_Proxy}}
-var mGetVoiceConnectorStreamingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId}}
-var mGetVoiceConnectorStreamingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration}}
-var mGetVoiceConnectorTerminationHealthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorTerminationHealthRequest_VoiceConnectorId}}
-var mGetVoiceConnectorTerminationHealthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorTerminationHealthResponse_TerminationHealth}}
-var mGetVoiceConnectorTerminationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorTerminationRequest_VoiceConnectorId}}
-var mGetVoiceConnectorTerminationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceConnectorTerminationResponse_Termination}}
-var mGetVoiceProfileDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceProfileDomainRequest_VoiceProfileDomainId}}
-var mGetVoiceProfileDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceProfileDomainResponse_VoiceProfileDomain}}
-var mGetVoiceProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceProfileRequest_VoiceProfileId}}
-var mGetVoiceProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceProfileResponse_VoiceProfile}}
-var mGetVoiceToneAnalysisTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceToneAnalysisTaskRequest_VoiceConnectorId, &sGetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId, &sGetVoiceToneAnalysisTaskRequest_IsCaller}}
-var mGetVoiceToneAnalysisTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask}}
-var mListAvailableVoiceConnectorRegionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions}}
-var mListPhoneNumberOrdersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumberOrdersRequest_NextToken, &sListPhoneNumberOrdersRequest_MaxResults}}
-var mListPhoneNumberOrdersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumberOrdersResponse_PhoneNumberOrders, &sListPhoneNumberOrdersResponse_NextToken}}
-var mListPhoneNumbersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumbersRequest_Status, &sListPhoneNumbersRequest_ProductType, &sListPhoneNumbersRequest_FilterName, &sListPhoneNumbersRequest_FilterValue, &sListPhoneNumbersRequest_MaxResults, &sListPhoneNumbersRequest_NextToken}}
-var mListPhoneNumbersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumbersResponse_PhoneNumbers, &sListPhoneNumbersResponse_NextToken}}
-var mListProxySessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxySessionsRequest_VoiceConnectorId, &sListProxySessionsRequest_Status, &sListProxySessionsRequest_NextToken, &sListProxySessionsRequest_MaxResults}}
-var mListProxySessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxySessionsResponse_ProxySessions, &sListProxySessionsResponse_NextToken}}
-var mListSipMediaApplicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSipMediaApplicationsRequest_MaxResults, &sListSipMediaApplicationsRequest_NextToken}}
-var mListSipMediaApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSipMediaApplicationsResponse_SipMediaApplications, &sListSipMediaApplicationsResponse_NextToken}}
-var mListSipRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSipRulesRequest_SipMediaApplicationId, &sListSipRulesRequest_MaxResults, &sListSipRulesRequest_NextToken}}
-var mListSipRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSipRulesResponse_SipRules, &sListSipRulesResponse_NextToken}}
-var mListSupportedPhoneNumberCountriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportedPhoneNumberCountriesRequest_ProductType}}
-var mListSupportedPhoneNumberCountriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListVoiceConnectorGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceConnectorGroupsRequest_NextToken, &sListVoiceConnectorGroupsRequest_MaxResults}}
-var mListVoiceConnectorGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceConnectorGroupsResponse_VoiceConnectorGroups, &sListVoiceConnectorGroupsResponse_NextToken}}
-var mListVoiceConnectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceConnectorsRequest_NextToken, &sListVoiceConnectorsRequest_MaxResults}}
-var mListVoiceConnectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceConnectorsResponse_VoiceConnectors, &sListVoiceConnectorsResponse_NextToken}}
-var mListVoiceConnectorTerminationCredentialsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId}}
-var mListVoiceConnectorTerminationCredentialsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceConnectorTerminationCredentialsResponse_Usernames}}
-var mListVoiceProfileDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceProfileDomainsRequest_NextToken, &sListVoiceProfileDomainsRequest_MaxResults}}
-var mListVoiceProfileDomainsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceProfileDomainsResponse_VoiceProfileDomains, &sListVoiceProfileDomainsResponse_NextToken}}
-var mListVoiceProfilesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceProfilesRequest_VoiceProfileDomainId, &sListVoiceProfilesRequest_NextToken, &sListVoiceProfilesRequest_MaxResults}}
-var mListVoiceProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVoiceProfilesResponse_VoiceProfiles, &sListVoiceProfilesResponse_NextToken}}
-var mPutSipMediaApplicationAlexaSkillConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId, &sPutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration}}
-var mPutSipMediaApplicationAlexaSkillConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration}}
-var mPutSipMediaApplicationLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId, &sPutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration}}
-var mPutSipMediaApplicationLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration}}
-var mPutVoiceConnectorEmergencyCallingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId, &sPutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration}}
-var mPutVoiceConnectorEmergencyCallingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration}}
-var mPutVoiceConnectorExternalSystemsConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId, &sPutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes, &sPutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes}}
-var mPutVoiceConnectorExternalSystemsConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration}}
-var mPutVoiceConnectorLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId, &sPutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration}}
-var mPutVoiceConnectorLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration}}
-var mPutVoiceConnectorOriginationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorOriginationRequest_VoiceConnectorId, &sPutVoiceConnectorOriginationRequest_Origination}}
-var mPutVoiceConnectorOriginationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorOriginationResponse_Origination}}
-var mPutVoiceConnectorProxyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorProxyRequest_VoiceConnectorId, &sPutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes, &sPutVoiceConnectorProxyRequest_PhoneNumberPoolCountries, &sPutVoiceConnectorProxyRequest_FallBackPhoneNumber, &sPutVoiceConnectorProxyRequest_Disabled}}
-var mPutVoiceConnectorProxyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorProxyResponse_Proxy}}
-var mPutVoiceConnectorStreamingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId, &sPutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration}}
-var mPutVoiceConnectorStreamingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration}}
-var mPutVoiceConnectorTerminationCredentialsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId, &sPutVoiceConnectorTerminationCredentialsRequest_Credentials}}
-var mPutVoiceConnectorTerminationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorTerminationRequest_VoiceConnectorId, &sPutVoiceConnectorTerminationRequest_Termination}}
-var mPutVoiceConnectorTerminationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVoiceConnectorTerminationResponse_Termination}}
-var mRestorePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestorePhoneNumberRequest_PhoneNumberId}}
-var mRestorePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestorePhoneNumberResponse_PhoneNumber}}
-var mSearchAvailablePhoneNumbersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchAvailablePhoneNumbersRequest_AreaCode, &sSearchAvailablePhoneNumbersRequest_City, &sSearchAvailablePhoneNumbersRequest_Country, &sSearchAvailablePhoneNumbersRequest_State, &sSearchAvailablePhoneNumbersRequest_TollFreePrefix, &sSearchAvailablePhoneNumbersRequest_PhoneNumberType, &sSearchAvailablePhoneNumbersRequest_MaxResults, &sSearchAvailablePhoneNumbersRequest_NextToken}}
-var mSearchAvailablePhoneNumbersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchAvailablePhoneNumbersResponse_E164PhoneNumbers, &sSearchAvailablePhoneNumbersResponse_NextToken}}
-var mStartSpeakerSearchTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeakerSearchTaskRequest_VoiceConnectorId, &sStartSpeakerSearchTaskRequest_TransactionId, &sStartSpeakerSearchTaskRequest_VoiceProfileDomainId, &sStartSpeakerSearchTaskRequest_ClientRequestToken, &sStartSpeakerSearchTaskRequest_CallLeg}}
-var mStartSpeakerSearchTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSpeakerSearchTaskResponse_SpeakerSearchTask}}
-var mStartVoiceToneAnalysisTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartVoiceToneAnalysisTaskRequest_VoiceConnectorId, &sStartVoiceToneAnalysisTaskRequest_TransactionId, &sStartVoiceToneAnalysisTaskRequest_LanguageCode, &sStartVoiceToneAnalysisTaskRequest_ClientRequestToken}}
-var mStartVoiceToneAnalysisTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask}}
-var mStopSpeakerSearchTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSpeakerSearchTaskRequest_VoiceConnectorId, &sStopSpeakerSearchTaskRequest_SpeakerSearchTaskId}}
-var mStopVoiceToneAnalysisTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopVoiceToneAnalysisTaskRequest_VoiceConnectorId, &sStopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateGlobalSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGlobalSettingsRequest_VoiceConnector}}
-var mUpdatePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberRequest_PhoneNumberId, &sUpdatePhoneNumberRequest_ProductType, &sUpdatePhoneNumberRequest_CallingName, &sUpdatePhoneNumberRequest_Name}}
-var mUpdatePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberResponse_PhoneNumber}}
-var mUpdatePhoneNumberSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberSettingsRequest_CallingName}}
-var mUpdateProxySessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxySessionRequest_VoiceConnectorId, &sUpdateProxySessionRequest_ProxySessionId, &sUpdateProxySessionRequest_Capabilities, &sUpdateProxySessionRequest_ExpiryMinutes}}
-var mUpdateProxySessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxySessionResponse_ProxySession}}
-var mUpdateSipMediaApplicationCallRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSipMediaApplicationCallRequest_SipMediaApplicationId, &sUpdateSipMediaApplicationCallRequest_TransactionId, &sUpdateSipMediaApplicationCallRequest_Arguments}}
-var mUpdateSipMediaApplicationCallResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSipMediaApplicationCallResponse_SipMediaApplicationCall}}
-var mUpdateSipMediaApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSipMediaApplicationRequest_SipMediaApplicationId, &sUpdateSipMediaApplicationRequest_Name, &sUpdateSipMediaApplicationRequest_Endpoints}}
-var mUpdateSipMediaApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSipMediaApplicationResponse_SipMediaApplication}}
-var mUpdateSipRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSipRuleRequest_SipRuleId, &sUpdateSipRuleRequest_Name, &sUpdateSipRuleRequest_Disabled, &sUpdateSipRuleRequest_TargetApplications}}
-var mUpdateSipRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSipRuleResponse_SipRule}}
-var mUpdateVoiceConnectorGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId, &sUpdateVoiceConnectorGroupRequest_Name, &sUpdateVoiceConnectorGroupRequest_VoiceConnectorItems, &sUpdateVoiceConnectorGroupRequest_CallDistributionType}}
-var mUpdateVoiceConnectorGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceConnectorGroupResponse_VoiceConnectorGroup}}
-var mUpdateVoiceConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceConnectorRequest_VoiceConnectorId, &sUpdateVoiceConnectorRequest_Name, &sUpdateVoiceConnectorRequest_RequireEncryption}}
-var mUpdateVoiceConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceConnectorResponse_VoiceConnector}}
-var mUpdateVoiceProfileDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceProfileDomainRequest_VoiceProfileDomainId, &sUpdateVoiceProfileDomainRequest_Name, &sUpdateVoiceProfileDomainRequest_Description}}
-var mUpdateVoiceProfileDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceProfileDomainResponse_VoiceProfileDomain}}
-var mUpdateVoiceProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceProfileRequest_VoiceProfileId, &sUpdateVoiceProfileRequest_SpeakerSearchTaskId}}
-var mUpdateVoiceProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVoiceProfileResponse_VoiceProfile}}
-var mValidateE911AddressRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sValidateE911AddressRequest_AwsAccountId, &sValidateE911AddressRequest_StreetNumber, &sValidateE911AddressRequest_StreetInfo, &sValidateE911AddressRequest_City, &sValidateE911AddressRequest_State, &sValidateE911AddressRequest_Country, &sValidateE911AddressRequest_PostalCode}}
-var mValidateE911AddressResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sValidateE911AddressResponse_ValidationResult, &sValidateE911AddressResponse_AddressExternalId, &sValidateE911AddressResponse_Address, &sValidateE911AddressResponse_CandidateAddressList}}
+var mrhKV = l(&s9HDR, &sxSnA)
+var mghYo = lh(&hghYo, &shZsD, &sqJ8o, &sPxCQ, &silcw, &sc4J4, &s9lZB, &sglTo, &sluvN, &sLPFk, &sIUDr)
+var mgAsA = l(&sFitP)
+var mu12l = l(&sNx24, &snYfC)
+var mfMKj = l(&sj1zz, &sAEtf)
+var mIbGc = l(&sMGoi, &sYHGV, &sfp8Q)
+var mRqJw = l(&syIDR, &spkD5)
+var mndHr = l(&sp9DI, &sKe91, &sLDJx, &s89xa)
+var mPxTu = l(&sN5Eg)
+var m3piQ = l(&sSY9i, &s5rrO)
+var mjEe2 = l(&sEoKs, &sKYhC, &sCU5r, &sElmQ, &s5Pcq, &sXXfb, &smJbd)
+var mTZph = l(&sZJ4P)
+var mnL28 = l(&sPzeU, &s0bjb)
+var mThpl = l(&sbB2v)
+var mrXRE = l(&sc5iI, &sNc7w)
+var mOtXA = l(&s3eDQ, &so2G0, &sy1qB, &sEUBX)
+var mdHw8 = l(&sjcbD)
+var muHoR = l(&sNG3B)
+var mLNh1 = l(&svZo2, &sjMns)
+var mkh3m = l(&sV9dn)
+var mz646 = l(&slIlD, &sMrve, &siiOw)
+var mHlpN = l(&sd7my)
+var mQQMZ = l(&sQJ8B)
+var m1Q4x = l(&sIazf)
+var mqfQd = lh(&hqfQd, &smEX4, &sLPuM, &sC1GH, &sRC3z, &stBIt, &sgsN3, &skQwl, &swWiL, &szvx5, &sq8Ab, &sfbtG, &ssHkg, &sYrOI, &s5QDY, &s9Mqg, &s1pIh, &s75wG)
+var m8sUw = l(&sQ5dw, &s2qfy)
+var mjwP3 = l(&sGhqy, &soMT2)
+var mD9So = l(&sAmlh, &sSglS)
+var mlFGZ = l(&sdpnk, &saQVP)
+var mzDyw = l(&suH06, &sRMus)
+var mKspc = l(&slWvq)
+var mNNZy = l(&sziQG, &syJcf)
+var m7vcx = l(&spm81, &se9bY)
+var mK960 = l(&s9mrd, &sqmZy)
+var msEGq = l(&swjyp)
+var moXX2 = l(&sOIS2, &sXmQ2)
+var m0ujZ = l(&sYsth, &s75PV, &s1RF6)
+var mI3Tv = l(&sERO3, &sCVcs)
+var mS5uL = l(&sOa3U, &sincu)
+var mUdh3 = l(&sngTK)
+var m5oNU = l(&sFeuN, &sQ6df, &sAs74)
+var mxJUh = l(&swNvl, &sPST3)
+var m1HT6 = l(&sis1N, &sCCuN, &sLTFr, &spt8e, &sroSA)
+var m6OUZ = l(&swJm2)
+var mUOad = l(&snU1o, &sm6SY)
+var moWpd = l(&sUQdm, &s8OMS)
+var mUJ9z = l(&sDF4R)
+var me8Vt = l(&sVLzr)
+var mW119 = lh(&hW119, &sCUSH, &suez6, &smBzI, &sFkl4, &sbyaI, &saOqz, &sjBEm, &sJwXc, &sezL0, &swXVV, &s70O5, &sLq6C, &sZDSQ, &skZRf, &svcCb, &sIMVX)
+var mczKz = l(&sUGRD, &sdCez, &sTDcw)
+var mvJQ8 = l(&sRZyJ)
+var m1uK8 = l(&sOhyO, &swWxF, &sWEvh)
+var map52 = l(&s5tLM, &sJMAp, &seC9i, &sGeRa, &sp4UK, &sPJF7)
+var mkNMW = l(&sGkxN)
+var mW4nO = l(&sKk5Z, &siaUL)
+var m4oqo = l(&sLw0p, &syaAH, &sSqLi)
+var mzaEw = l(&sHgMm)
+var mM3BN = l(&sQhkg)
+var mg92S = l(&s3P1G, &sAP12, &sACkf, &sb7kR, &sh3iZ, &s0eIi, &s4y02, &sNWlC)
+var mEoTm = l(&spdn3)
+var mAR5W = lh(&hAR5W, &sH55o, &sa2uT, &sp5PS, &sH92M, &sa4TK, &sI31d, &sLvOm, &sBiTE, &smTjv, &sr8Ab, &sC4QU)
+var mGkLx = l(&sxSbf, &sOwTB)
+var mfHm8 = l(&sdoMW, &svfn8)
+var mhq20 = lh(&hhq20, &skUHO, &sSFIO, &shCAl, &sSnWj, &sMuJA, &skFPp, &svzD2, &sf95i, &sr8kh, &saTZT, &seVO9)
+var mjmIy = l(&sIfMd, &srgiR)
+var mmPdU = l(&s0cea)
+var mZpEQ = l(&sCv6G, &szivr, &sqreo, &sd8Qe)
+var mNDVe = lh(&hNDVe, &sHpRB, &sVifn, &sKq2m, &sHuHR, &s4qyA, &sPmMh, &sxORR, &smTno, &sZlLA, &sboVN, &sVgg2, &s7v9U, &s9IFq)
+var mKtGF = l(&s1WbS)
+var mxBJL = l(&sLrC8, &sB2bF, &sVp9y)
+var mrvnm = l(&srcDH, &sEM4s)
+var magXf = l(&s2W9c)
+var ml1hN = l(&sc9PK)
+var mIBXE = l(&sipMz, &sakln)
+var mywKk = l(&siIOT, &sdz7I)
+var mhutQ = l(&skfT4, &sVh7G, &scggy, &sHZfR, &sQK6y)
+var mNdYs = l(&sFKi5)
+var malqr = l(&s3Xsu, &sLLdO)
+var mL3Lm = l(&sN1D1, &sR5jQ, &sC6qH, &sBLgA, &sfQxI, &sB2sw, &sz9tc)
+var mwgYs = l(&sBNOH, &sNS3q)
+var mPA4h = l(&sIJAH)
+var mCSVu = l(&sDXOq)
+var mNCgh = l(&sESjH)
+var mrAJf = l(&s4WfI)
+var m6w1j = l(&sf6ch)
+var mchPo = l(&sabWQ, &ssTGL, &s6uzC, &sDUek, &sUF2K, &sR1yI, &sKub0, &sVkMT)
+var muoAJ = l(&ssQot)
+var mUjmc = l(&sPLZ3, &sf3ev, &sHoak)
+var moxr2 = l(&sytYn)
+var m6IzM = l(&sSDAH, &sX4nn)
+var mjYfe = l(&sxWgr, &s4QSI)
+var m5h2m = l(&s9C1b, &su4CD)
+var mvG5Y = l(&sOWah, &sagyX)
+var mbzeV = l(&sm2Tq, &s9SQT)
+var mwff2 = l(&s7nbw)
+var mq32r = l(&sny7o, &s8qQY, &ssopr, &sda1c, &shya6, &sYROY, &sI2fP, &sR9Np)
+var mdVr8 = l(&sw5nK, &sZMDo, &seKmO, &sVEf5)
+var mdaHY = l(&sTc2L)
+var mSAY8 = l(&sEnq6)
+var m8AwC = l(&sC1Gl)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mYyjI = l(&sRIev, &szLJA, &snBNj, &s2OYy, &sMIjY)
+var m9cya = l(&smOk1, &sdc94)
+var ma63L = l(&saAx9, &sUpUB)
+var mQAZw = l(&s9xDa, &sTxLh)
+var miLZG = l(&sPPhs, &s5WXG)
+var m1mSe = l(&stxTc, &s4nRj, &sfTfK, &s0DLa)
+var mAM7p = l(&s9YHU)
+var morG5 = lh(&horG5, &se9Lg, &sbQ3c, &sYRyJ, &szDb8, &sAwSm, &s2MNR, &sqWUk, &sVwH6, &suVtL, &sQz8K)
+var m92rO = lh(&h92rO, &sgKBu, &sBBsR, &sjhFv, &szcM4, &sdu2B, &sgM3S, &serBJ, &spEdp, &s8lxQ, &sKhPS)
+var m61Ba = l(&slmjY)
+var m2sZU = l(&sUR1A, &sgK3L, &sbCmU, &suRoS, &sbOlA, &sTBVZ, &sprjW)
+var mgNOK = l(&s3Tfu)
+var mbjsk = l(&s34NX, &sMPTi)
+var mOJH4 = l(&s88Z6, &sCAHQ)
+var mm8Ol = l(&sOrfa)
+var mLuZO = l(&sYWv9)
+var mg37I = l(&sxRU7)
+var miY0P = l(&sRjz9, &sd6Xi, &sBswg, &sKqhD, &syEmq, &s4VtQ)
+var mwmCB = l(&sOqU9, &sAKOO, &stCs5, &s9PXk, &scfix, &sHXTw, &szBSL)
+var mm4Db = l(&sPO7N, &skWWB, &s7Bq7, &sJexN, &smyOn, &sQDDV)
+var mLw6h = l(&s1pX1)
+var m7EEx = l(&sQkc4, &sBhbP, &sj3Qq, &s3Mqk, &sCpuO, &sovIi)
+var m7ntg = l(&saEy8)
+var mAgEx = l(&sDXnL, &s0EOB, &sV8kb, &sJdF7, &soduV, &sQL7D, &ssmJO)
+var mhMfW = l(&sNvZ1, &sVIxe, &sMWxq)
+var mjBxQ = l(&sY8jO)
+var miOoz = l(&sZdNt, &sqqdT, &sQEaD)
+var mTO3U = l(&s9yXx)
+var mhjIp = l(&sDOnu)
+var mDk5u = l(&sUZRK)
+var muIVk = l(&siu19)
+var mPiA2 = l(&s4YPv)
+var mKwVL = l(&snjpX, &sAVRy, &ssMi8)
+var mreDr = l(&syu9p)
+var mCbp3 = l(&s9vd2, &sfTt0, &sdiXf, &szQmB, &si3HM, &sKJ9C, &sTOyy, &sLM8k)
+var mSDoA = l(&sYyUB)
+var mj8oE = l(&s3uux, &sOMt2, &smyeV, &sQHdZ, &sbUMR)
+var mkI0b = l(&sx0a8)
+var mSrm9 = l(&spZqm, &sD37X, &seR2Z, &scTpv)
+var mWzhy = l(&sHHqL)
+var m6EU5 = l(&sEaS5, &soQh8, &sKWFB, &sJzjP, &subHZ)
+var mLXp4 = l(&srbNV)
+var mJ98F = l(&s13cV, &sIuTE, &skANd)
+var mP50A = l(&sig6M)
+var mihny = l(&sSdMn, &syXCE, &sTqwY, &sIyYF, &s7KQ2, &sOh7r)
+var mvhk6 = l(&sy6ya)
+var mhUZ7 = l(&suoMa, &s0d2o, &siNUs, &seicS, &sHzm6)
+var mmzdw = l(&sc0qw)
+var m1BwR = l(&skMGL)
+var mW5CP = l(&s69ui)
+var mmpYK = l(&sVX93)
+var mUqli = l(&sHPWS, &sNoyM)
+var mbMZK = l(&syQ0Z)
+var mzsPt = l(&sPiVD)
+var mqBHY = l(&sgER7)
+var muQmp = l(&sqvP2)
+var mQ5IT = l(&sW2ES)
+var mntYS = l(&shvET)
+var mROzU = l(&sKgz7)
+var mAfiY = l(&sc8Jy)
+var mQCfT = l(&sBO3e)
+var m8LcH = l(&sxqKg, &sqJPW)
+var mU4nj = l(&sSMJ2)
+var m6TZw = l(&sAxu6)
+var mXzw4 = l(&s8wB9)
+var mrvox = l(&s1Xsc, &sSR98)
+var mTWoD = l(&sVc0G)
+var mSFIX = l(&s5zH6, &smTG8)
+var m8sjd = l(&s0aQ5)
+var mani0 = l(&sokbD)
+var m3GV1 = l(&sTSvp)
+var m3nGu = l(&sga8D)
+var m8HTB = l(&s656Z)
+var mNx5B = l(&shcnG)
+var mqTWM = l(&sBt5N, &sBq6S)
+var miWHy = l(&swtZh, &sU4pl)
+var mqECP = l(&s42Tm)
+var mVhEk = l(&sMr5C)
+var mX4PJ = l(&s8Eer)
+var meJoS = l(&sH807)
+var mS92X = l(&se0Aw)
+var m61oA = l(&suG86)
+var mVf5l = l(&siz5b)
+var mufkt = l(&szPB9)
+var mGoMY = l(&sAjpS)
+var mzRbL = l(&su7EZ, &sXw0m)
+var miCXX = l(&sPjma)
+var mrUYV = l(&sftGY)
+var mp57L = l(&sOSDg)
+var mh9qq = l(&sR517)
+var mnTwu = l(&s8lTf)
+var mki4x = l(&sTXOP)
+var mfCja = l(&sPtmk)
+var msjZB = l(&sHHNj)
+var mBCUM = l(&sbhfp)
+var mWouR = l(&sQot2)
+var m0jPG = l(&smglQ)
+var makeF = l(&sNWmB)
+var mFtdV = l(&shd2j)
+var mC9vU = l(&s92zC)
+var mKvSZ = l(&si6rh)
+var mzoRL = l(&sS4et)
+var mYKhN = l(&syjT8)
+var mTTyP = l(&sXSnG)
+var msIEW = l(&sMyrA)
+var mZdpm = l(&sNRXF)
+var mCw5w = l(&sZwZY)
+var mVgji = l(&snTxF)
+var moat1 = l(&sgygt)
+var miQr3 = l(&s5vYL)
+var m6qWx = l(&s4Mgf)
+var mdkHU = l(&suRWI, &sMhcu, &sM69k)
+var mO9mq = l(&sMsVn)
+var mKlme = l(&sqCuJ)
+var m9Kpi = l(&sVFYM, &sGDRV)
+var mz9PR = l(&sPm9P, &sqXmv)
+var mSemQ = l(&sf0TV, &shStH, &seV0e, &s7LoP, &s6sOG, &sRPo3)
+var mxlmv = l(&se097, &sdWhR)
+var mfjvv = l(&sSVPS, &sAl7a, &sgOVr, &soBMZ)
+var muBx6 = l(&sh4ru, &sU1vq)
+var mKZKh = l(&srR9f, &slaHt)
+var muiht = l(&sp0fs, &svskB)
+var mfFmS = l(&sOTp0, &sO8mh, &sumNF)
+var mFc2O = l(&sQv2P, &sChea)
+var mVxU9 = l(&suTjB)
+var mkSSY = l(&sc8SN)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var msTMq = l(&sopvF, &sRlaQ)
+var mxvnN = l(&suTQE, &sdVvP)
+var mDK0y = l(&sNNVI, &sFrZm)
+var mvnpN = l(&s0Z00, &ssVdg)
+var mI5UB = l(&s52xw)
+var mCOUh = l(&s3DRz)
+var mOJNY = l(&s8Eiq, &s3QSd)
+var mnLOG = l(&sfrNo, &stXeY)
+var mS4Ah = l(&sPNut, &se0Op, &sY2Nj)
+var mj5lO = l(&s523N, &scmEK)
+var mHmL4 = l(&sZkgQ, &sB1cg)
+var m5Yfy = l(&s26TZ)
+var mMRIp = l(&sBmsO, &s65aL)
+var mbvbG = l(&sOh4O)
+var m0d9y = l(&sEVqT, &s9zw0)
+var mB7KG = l(&sZlJg)
+var mFnFO = l(&sF3so, &sEsil, &stGOP)
+var mcKUS = l(&sPxXY)
+var m9NmL = l(&shTeu, &sS1OL)
+var mUUbG = l(&sSwPA)
+var myntR = l(&san01, &sGXFp)
+var m5C69 = l(&sjHd5)
+var maOgX = l(&sRofQ, &ssopB, &svXZS, &sHAk8, &sjndm)
+var mxqA2 = l(&s4IzJ)
+var m8vMT = l(&s33BT, &sbO6k)
+var m7PqX = l(&sY7OB)
+var m0HLW = l(&sZhxU, &sbhTc)
+var mUypt = l(&sR2vi, &sT6fr)
+var mpSnT = l(&s2NfM)
+var m69Ip = l(&sOvkp)
+var mkQYz = l(&sfXfO)
+var m1tN9 = l(&sj14i, &snRxq, &s3XY3, &sL9t0, &sI8N5, &sBsQM, &sTtPE, &sU2ve)
+var mJJyI = l(&sl62B, &sY27O)
+var mgipb = l(&sZ5TF, &sxH88, &st0sQ, &sxGZ9, &sRlJc)
+var mJuae = l(&scEca)
+var mA1dG = l(&sU8Rf, &sp6Gj, &sJUJA, &sFiPO)
+var mYmsy = l(&slBkE)
+var mfcpA = l(&sPdqE, &sltQW)
+var mTkST = l(&sJpBj, &sILpG)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mdbyT = l(&s4jAK)
+var mGUDL = l(&s7kl5, &sdaaO, &ssU2i, &sdHHW)
+var mq6fG = l(&s8I4Z)
+var mHPMV = l(&s5HiE)
+var mNEGd = l(&sToN4, &syAhM, &sSx3A, &s3H2A)
+var mj6tS = l(&slvEX)
+var mbUg9 = l(&svw3t, &sRGwU, &sjxM0)
+var mGP9a = l(&s7brQ)
+var mBjhY = l(&sZAye, &sztY1, &sWJwL)
+var mDKoX = l(&sdr23)
+var mN3vJ = l(&sEtGo, &sb5Dv, &sJnEu, &s2UyP)
+var my7IC = l(&s1ldG)
+var mg819 = l(&se7iN, &sV4R7, &sowEP, &s32eJ)
+var m94MO = l(&sz1Yc)
+var mrIHn = l(&sEShB, &shf0f, &sx7XL)
+var mdyU5 = l(&sib71)
+var mTXxQ = l(&sRD5s, &sQdmT, &stTGG)
+var mia6j = l(&sc95k)
+var msrBK = l(&sgdaQ, &sFAeO)
+var mLcOH = l(&sENMS)
+var mjjo8 = l(&sCvXX, &sKwSl, &sOu26, &sXsCl, &s84tp, &svbMZ, &sJNcU)
+var mfxr0 = l(&spkCH, &srR2o, &sShuF, &s84Hb)
 
-var hAddress = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hghYo = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 5, 7, 0, 8, 2, 0, 0, 0, 0, 9, 0, 0, 6,
 	0, 0, 0, 0, 0, 10, 0, 4,
 }}
-var hErrorCode = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hqfQd = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 16, 11, 8, 0, 0, 15, 0, 3, 0, 7,
 	0, 0, 0, 6, 13, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 9, 0, 5, 0, 0,
 	0, 0, 0, 10, 0, 0, 14, 0, 0, 0, 0, 0, 0, 4, 0, 0,
 }}
-var hPhoneNumber = smithy.MemberHash{Seed: 33, Slots: []uint16{
+var hW119 = smithy.MemberHash{Seed: 33, Slots: []uint16{
 	0, 7, 0, 0, 0, 13, 14, 0, 0, 0, 9, 5, 8, 15, 11, 0, 0, 0, 0, 2, 0, 3, 6, 16,
 	12, 4, 0, 0, 10, 0, 0, 1,
 }}
-var hPhoneNumberOrderStatus = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hAR5W = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 11, 5, 4, 0, 0, 8, 7, 0, 3, 9, 0, 2, 0, 6, 0, 1, 0, 0, 0, 0, 0, 0,
 	10, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hPhoneNumberStatus = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hhq20 = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 0, 3, 4, 0, 0, 7, 0, 0, 5, 1, 0, 0, 0, 0, 0, 0, 0, 9, 0, 8, 0, 0,
 	6, 10, 0, 0, 0, 0, 11, 2,
 }}
-var hProxySession = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hNDVe = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 5, 0, 0, 11, 0, 0, 0, 8, 10, 0, 6, 0, 3, 1, 0, 0, 13, 0, 9, 0, 0, 12,
 	4, 0, 0, 0, 0, 2, 7, 0,
 }}
-var hVoiceConnector = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var horG5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 2, 3, 7, 0, 0, 5, 0, 0, 0, 0, 0, 4, 10, 0, 0, 1, 0, 9, 0, 8, 0, 6,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hVoiceConnectorAwsRegion = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h92rO = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 1, 0, 0, 5, 8, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 7, 0, 0, 0, 10, 0, 2, 6,
 	9, 4, 0, 0, 0, 0, 0, 0,
 }}
 
-var sAssociatePhoneNumbersWithVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumbersWithVoiceConnector, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociatePhoneNumbersWithVoiceConnector})
-var sAssociatePhoneNumbersWithVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumbersWithVoiceConnectorGroup, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroup})
-var sBatchDeletePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeletePhoneNumber, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeletePhoneNumber})
-var sBatchUpdatePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdatePhoneNumber, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eBatchUpdatePhoneNumber})
-var sCreatePhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePhoneNumberOrder, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreatePhoneNumberOrder})
-var sCreateProxySession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProxySession, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateProxySession})
-var sCreateSipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipMediaApplication, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateSipMediaApplication})
-var sCreateSipMediaApplicationCall = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipMediaApplicationCall, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateSipMediaApplicationCall})
-var sCreateSipRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipRule, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateSipRule})
-var sCreateVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceConnector, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreateVoiceConnector})
-var sCreateVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceConnectorGroup, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateVoiceConnectorGroup})
-var sCreateVoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceProfile, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eCreateVoiceProfile})
-var sCreateVoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceProfileDomain, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eCreateVoiceProfileDomain})
-var sDeletePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePhoneNumber, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeletePhoneNumber})
-var sDeleteProxySession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProxySession, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProxySession})
-var sDeleteSipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSipMediaApplication, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSipMediaApplication})
-var sDeleteSipRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSipRule, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSipRule})
-var sDeleteVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnector, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnector})
-var sDeleteVoiceConnectorEmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorEmergencyCallingConfiguration, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorEmergencyCallingConfiguration})
-var sDeleteVoiceConnectorExternalSystemsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorExternalSystemsConfiguration, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorExternalSystemsConfiguration})
-var sDeleteVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorGroup, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorGroup})
-var sDeleteVoiceConnectorOrigination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorOrigination, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorOrigination})
-var sDeleteVoiceConnectorProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorProxy, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorProxy})
-var sDeleteVoiceConnectorStreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorStreamingConfiguration, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorStreamingConfiguration})
-var sDeleteVoiceConnectorTermination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorTermination, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorTermination})
-var sDeleteVoiceConnectorTerminationCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorTerminationCredentials, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceConnectorTerminationCredentials})
-var sDeleteVoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceProfile, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceProfile})
-var sDeleteVoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceProfileDomain, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVoiceProfileDomain})
-var sDisassociatePhoneNumbersFromVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumbersFromVoiceConnector, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eDisassociatePhoneNumbersFromVoiceConnector})
-var sDisassociatePhoneNumbersFromVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumbersFromVoiceConnectorGroup, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorGroup})
-var sGetGlobalSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlobalSettings, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetGlobalSettings})
-var sGetPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumber, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetPhoneNumber})
-var sGetPhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberOrder, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetPhoneNumberOrder})
-var sGetPhoneNumberSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberSettings, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetPhoneNumberSettings})
-var sGetProxySession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxySession, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eGetProxySession})
-var sGetSipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplication, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eGetSipMediaApplication})
-var sGetSipMediaApplicationAlexaSkillConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationAlexaSkillConfiguration, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eGetSipMediaApplicationAlexaSkillConfiguration})
-var sGetSipMediaApplicationLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationLoggingConfiguration, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eGetSipMediaApplicationLoggingConfiguration})
-var sGetSipRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipRule, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eGetSipRule})
-var sGetSpeakerSearchTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpeakerSearchTask, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eGetSpeakerSearchTask})
-var sGetVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnector, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnector})
-var sGetVoiceConnectorEmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorEmergencyCallingConfiguration, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorEmergencyCallingConfiguration})
-var sGetVoiceConnectorExternalSystemsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorExternalSystemsConfiguration, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorExternalSystemsConfiguration})
-var sGetVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorGroup, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorGroup})
-var sGetVoiceConnectorLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorLoggingConfiguration, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorLoggingConfiguration})
-var sGetVoiceConnectorOrigination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorOrigination, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorOrigination})
-var sGetVoiceConnectorProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorProxy, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorProxy})
-var sGetVoiceConnectorStreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorStreamingConfiguration, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorStreamingConfiguration})
-var sGetVoiceConnectorTermination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorTermination, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorTermination})
-var sGetVoiceConnectorTerminationHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorTerminationHealth, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceConnectorTerminationHealth})
-var sGetVoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceProfile, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceProfile})
-var sGetVoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceProfileDomain, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceProfileDomain})
-var sGetVoiceToneAnalysisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceToneAnalysisTask, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eGetVoiceToneAnalysisTask})
-var sListAvailableVoiceConnectorRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableVoiceConnectorRegions, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eListAvailableVoiceConnectorRegions})
-var sListPhoneNumberOrders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumberOrders, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eListPhoneNumberOrders})
-var sListPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbers, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eListPhoneNumbers})
-var sListProxySessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxySessions, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eListProxySessions})
-var sListSipMediaApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSipMediaApplications, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eListSipMediaApplications})
-var sListSipRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSipRules, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eListSipRules})
-var sListSupportedPhoneNumberCountries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportedPhoneNumberCountries, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eListSupportedPhoneNumberCountries})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVoiceConnectorGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorGroups, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eListVoiceConnectorGroups})
-var sListVoiceConnectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectors, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eListVoiceConnectors})
-var sListVoiceConnectorTerminationCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorTerminationCredentials, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eListVoiceConnectorTerminationCredentials})
-var sListVoiceProfileDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceProfileDomains, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &eListVoiceProfileDomains})
-var sListVoiceProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceProfiles, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &eListVoiceProfiles})
-var sPutSipMediaApplicationAlexaSkillConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSipMediaApplicationAlexaSkillConfiguration, Traits: &t66, Type: smithy.ShapeTypeOperation, Ext: &ePutSipMediaApplicationAlexaSkillConfiguration})
-var sPutSipMediaApplicationLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSipMediaApplicationLoggingConfiguration, Traits: &t67, Type: smithy.ShapeTypeOperation, Ext: &ePutSipMediaApplicationLoggingConfiguration})
-var sPutVoiceConnectorEmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorEmergencyCallingConfiguration, Traits: &t68, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorEmergencyCallingConfiguration})
-var sPutVoiceConnectorExternalSystemsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorExternalSystemsConfiguration, Traits: &t69, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorExternalSystemsConfiguration})
-var sPutVoiceConnectorLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorLoggingConfiguration, Traits: &t70, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorLoggingConfiguration})
-var sPutVoiceConnectorOrigination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorOrigination, Traits: &t71, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorOrigination})
-var sPutVoiceConnectorProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorProxy, Traits: &t72, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorProxy})
-var sPutVoiceConnectorStreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorStreamingConfiguration, Traits: &t73, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorStreamingConfiguration})
-var sPutVoiceConnectorTermination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorTermination, Traits: &t74, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorTermination})
-var sPutVoiceConnectorTerminationCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorTerminationCredentials, Traits: &t75, Type: smithy.ShapeTypeOperation, Ext: &ePutVoiceConnectorTerminationCredentials})
-var sRestorePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestorePhoneNumber, Traits: &t76, Type: smithy.ShapeTypeOperation, Ext: &eRestorePhoneNumber})
-var sSearchAvailablePhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchAvailablePhoneNumbers, Traits: &t77, Type: smithy.ShapeTypeOperation, Ext: &eSearchAvailablePhoneNumbers})
-var sStartSpeakerSearchTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeakerSearchTask, Traits: &t78, Type: smithy.ShapeTypeOperation, Ext: &eStartSpeakerSearchTask})
-var sStartVoiceToneAnalysisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVoiceToneAnalysisTask, Traits: &t79, Type: smithy.ShapeTypeOperation, Ext: &eStartVoiceToneAnalysisTask})
-var sStopSpeakerSearchTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSpeakerSearchTask, Traits: &t80, Type: smithy.ShapeTypeOperation, Ext: &eStopSpeakerSearchTask})
-var sStopVoiceToneAnalysisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopVoiceToneAnalysisTask, Traits: &t81, Type: smithy.ShapeTypeOperation, Ext: &eStopVoiceToneAnalysisTask})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t82, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t83, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateGlobalSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGlobalSettings, Traits: &t84, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGlobalSettings})
-var sUpdatePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumber, Traits: &t85, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePhoneNumber})
-var sUpdatePhoneNumberSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberSettings, Traits: &t86, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePhoneNumberSettings})
-var sUpdateProxySession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxySession, Traits: &t87, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProxySession})
-var sUpdateSipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipMediaApplication, Traits: &t88, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSipMediaApplication})
-var sUpdateSipMediaApplicationCall = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipMediaApplicationCall, Traits: &t89, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSipMediaApplicationCall})
-var sUpdateSipRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipRule, Traits: &t90, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSipRule})
-var sUpdateVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceConnector, Traits: &t91, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVoiceConnector})
-var sUpdateVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceConnectorGroup, Traits: &t92, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVoiceConnectorGroup})
-var sUpdateVoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceProfile, Traits: &t93, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVoiceProfile})
-var sUpdateVoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceProfileDomain, Traits: &t94, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVoiceProfileDomain})
-var sValidateE911Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateE911Address, Traits: &t95, Type: smithy.ShapeTypeOperation, Ext: &eValidateE911Address})
-var s_ChimeSDKTelephonyService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChimeSDKTelephonyService, Type: smithy.ShapeTypeService, Ext: &e_ChimeSDKTelephonyService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t96, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Code})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eAddress})
-var sAddress_streetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streetName", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_streetName})
-var sAddress_streetSuffix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streetSuffix", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_streetSuffix})
-var sAddress_postDirectional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postDirectional", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_postDirectional})
-var sAddress_preDirectional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preDirectional", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_preDirectional})
-var sAddress_streetNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streetNumber", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_streetNumber})
-var sAddress_city = smithy.NewStaticSchema(smithy.StaticSchema{Member: "city", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_city})
-var sAddress_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_state})
-var sAddress_postalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCode", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_postalCode})
-var sAddress_postalCodePlus4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCodePlus4", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_postalCodePlus4})
-var sAddress_country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "country", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eAddress_country})
-var s_AlexaSkillId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlexaSkillId, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_AlexaSkillId})
-var s_AlexaSkillIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlexaSkillIdList, Members: &m_AlexaSkillIdList, Type: smithy.ShapeTypeList, Ext: &e_AlexaSkillIdList})
-var s_AlexaSkillIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AlexaSkillId, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_AlexaSkillIdList_member})
-var sAlexaSkillStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlexaSkillStatus, Members: &mAlexaSkillStatus, Type: smithy.ShapeTypeEnum, Ext: &eAlexaSkillStatus})
-var sAlexaSkillStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlexaSkillStatus_ACTIVE})
-var sAlexaSkillStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlexaSkillStatus_INACTIVE})
-var s_Alpha2CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &e_Alpha2CountryCode})
-var s_AreaCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AreaCode, Type: smithy.ShapeTypeString, Ext: &e_AreaCode})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t99, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBadRequestException_Code})
-var sBadRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_Message})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sCallDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallDetails, Members: &mCallDetails, Type: smithy.ShapeTypeStructure, Ext: &eCallDetails})
-var sCallDetails_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Type: smithy.ShapeTypeString, Ext: &eCallDetails_VoiceConnectorId})
-var sCallDetails_TransactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eCallDetails_TransactionId})
-var sCallDetails_IsCaller = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsCaller", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCallDetails_IsCaller})
-var sCallDistributionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallDistributionType, Members: &mCallDistributionType, Type: smithy.ShapeTypeEnum, Ext: &eCallDistributionType})
-var sCallDistributionType_PriorityWeightedDistribution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriorityWeightedDistribution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallDistributionType_PriorityWeightedDistribution})
-var sCallDistributionType_LoadBalancedDistribution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancedDistribution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallDistributionType_LoadBalancedDistribution})
-var s_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallingName, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_CallingName})
-var sCallingNameStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallingNameStatus, Members: &mCallingNameStatus, Type: smithy.ShapeTypeEnum, Ext: &eCallingNameStatus})
-var sCallingNameStatus_Unassigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unassigned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_Unassigned})
-var sCallingNameStatus_UpdateInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_UpdateInProgress})
-var sCallingNameStatus_UpdateSucceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSucceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_UpdateSucceeded})
-var sCallingNameStatus_UpdateFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_UpdateFailed})
-var s_CallingRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallingRegion, Type: smithy.ShapeTypeString, Ext: &e_CallingRegion})
-var s_CallingRegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallingRegionList, Members: &m_CallingRegionList, Type: smithy.ShapeTypeList, Ext: &e_CallingRegionList})
-var s_CallingRegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CallingRegion, Type: smithy.ShapeTypeString, Ext: &e_CallingRegionList_member})
-var sCallLegType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallLegType, Members: &mCallLegType, Type: smithy.ShapeTypeEnum, Ext: &eCallLegType})
-var sCallLegType_CALLER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CALLER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallLegType_CALLER})
-var sCallLegType_CALLEE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CALLEE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallLegType_CALLEE})
-var sCandidateAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCandidateAddress, Members: &mCandidateAddress, Type: smithy.ShapeTypeStructure, Ext: &eCandidateAddress})
-var sCandidateAddress_streetInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streetInfo", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_streetInfo})
-var sCandidateAddress_streetNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streetNumber", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_streetNumber})
-var sCandidateAddress_city = smithy.NewStaticSchema(smithy.StaticSchema{Member: "city", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_city})
-var sCandidateAddress_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_state})
-var sCandidateAddress_postalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCode", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_postalCode})
-var sCandidateAddress_postalCodePlus4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCodePlus4", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_postalCodePlus4})
-var sCandidateAddress_country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "country", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCandidateAddress_country})
-var s_CandidateAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CandidateAddressList, Members: &m_CandidateAddressList, Type: smithy.ShapeTypeList, Ext: &e_CandidateAddressList})
-var s_CandidateAddressList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCandidateAddress, Members: &mCandidateAddress, Traits: &t100, Type: smithy.ShapeTypeStructure, Ext: &e_CandidateAddressList_member})
-var sCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapability, Members: &mCapability, Type: smithy.ShapeTypeEnum, Ext: &eCapability})
-var sCapability_Voice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Voice", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapability_Voice})
-var sCapability_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapability_SMS})
-var s_CapabilityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &e_CapabilityList})
-var s_CapabilityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapability, Members: &mCapability, Type: smithy.ShapeTypeEnum, Ext: &e_CapabilityList_member})
-var s_ClientRequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestId, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestId})
-var s_ConfidenceScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfidenceScore, Type: smithy.ShapeTypeFloat, Ext: &e_ConfidenceScore})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t101, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_Code})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sContactCenterSystemType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactCenterSystemType, Members: &mContactCenterSystemType, Type: smithy.ShapeTypeEnum, Ext: &eContactCenterSystemType})
-var sContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENESYS_ENGAGE_ON_PREMISES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES})
-var sContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAYA_AURA_CALL_CENTER_ELITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE})
-var sContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAYA_AURA_CONTACT_CENTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER})
-var sContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE})
-var s_ContactCenterSystemTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactCenterSystemTypeList, Members: &m_ContactCenterSystemTypeList, Type: smithy.ShapeTypeList, Ext: &e_ContactCenterSystemTypeList})
-var s_ContactCenterSystemTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContactCenterSystemType, Members: &mContactCenterSystemType, Type: smithy.ShapeTypeEnum, Ext: &e_ContactCenterSystemTypeList_member})
-var s_Country = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Country, Type: smithy.ShapeTypeString, Ext: &e_Country})
-var s_CountryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryList, Members: &m_CountryList, Type: smithy.ShapeTypeList, Ext: &e_CountryList})
-var s_CountryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Country, Type: smithy.ShapeTypeString, Ext: &e_CountryList_member})
-var s_CpsLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CpsLimit, Type: smithy.ShapeTypeInteger, Ext: &e_CpsLimit})
-var sCredential = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredential, Members: &mCredential, Type: smithy.ShapeTypeStructure, Ext: &eCredential})
-var sCredential_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCredential_Username})
-var sCredential_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCredential_Password})
-var s_CredentialList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialList, Members: &m_CredentialList, Type: smithy.ShapeTypeList, Ext: &e_CredentialList})
-var s_CredentialList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCredential, Members: &mCredential, Type: smithy.ShapeTypeStructure, Ext: &e_CredentialList_member})
-var s_DataRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &e_DataRetentionInHours})
-var sDNISEmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDNISEmergencyCallingConfiguration, Members: &mDNISEmergencyCallingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDNISEmergencyCallingConfiguration})
-var sDNISEmergencyCallingConfiguration_EmergencyPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eDNISEmergencyCallingConfiguration_EmergencyPhoneNumber})
-var sDNISEmergencyCallingConfiguration_TestPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TestPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eDNISEmergencyCallingConfiguration_TestPhoneNumber})
-var sDNISEmergencyCallingConfiguration_CallingCountry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingCountry", ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &eDNISEmergencyCallingConfiguration_CallingCountry})
-var s_DNISEmergencyCallingConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DNISEmergencyCallingConfigurationList, Members: &m_DNISEmergencyCallingConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_DNISEmergencyCallingConfigurationList})
-var s_DNISEmergencyCallingConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDNISEmergencyCallingConfiguration, Members: &mDNISEmergencyCallingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_DNISEmergencyCallingConfigurationList_member})
-var s_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_E164PhoneNumber, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_E164PhoneNumber})
-var s_E164PhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_E164PhoneNumberList})
-var s_E164PhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_E164PhoneNumberList_member})
-var sEmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmergencyCallingConfiguration, Members: &mEmergencyCallingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEmergencyCallingConfiguration})
-var sEmergencyCallingConfiguration_DNIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNIS", ID: &i_DNISEmergencyCallingConfigurationList, Members: &m_DNISEmergencyCallingConfigurationList, Type: smithy.ShapeTypeList, Ext: &eEmergencyCallingConfiguration_DNIS})
-var sErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorCode})
-var sErrorCode_BadRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BadRequest", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_BadRequest})
-var sErrorCode_Conflict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Conflict", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Conflict})
-var sErrorCode_Forbidden = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Forbidden", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Forbidden})
-var sErrorCode_NotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_NotFound})
-var sErrorCode_PreconditionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreconditionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_PreconditionFailed})
-var sErrorCode_ResourceLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ResourceLimitExceeded})
-var sErrorCode_ServiceFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ServiceFailure})
-var sErrorCode_AccessDenied = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessDenied", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_AccessDenied})
-var sErrorCode_ServiceUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceUnavailable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ServiceUnavailable})
-var sErrorCode_Throttled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throttled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Throttled})
-var sErrorCode_Throttling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throttling", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Throttling})
-var sErrorCode_Unauthorized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unauthorized", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Unauthorized})
-var sErrorCode_Unprocessable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unprocessable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Unprocessable})
-var sErrorCode_VoiceConnectorGroupAssociationsExist = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupAssociationsExist", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VoiceConnectorGroupAssociationsExist})
-var sErrorCode_PhoneNumberAssociationsExist = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberAssociationsExist", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_PhoneNumberAssociationsExist})
-var sErrorCode_Gone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gone", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Gone})
-var sErrorCode_Validation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Validation", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Validation})
-var sExternalSystemsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalSystemsConfiguration, Members: &mExternalSystemsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExternalSystemsConfiguration})
-var sExternalSystemsConfiguration_SessionBorderControllerTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionBorderControllerTypes", ID: &i_SessionBorderControllerTypeList, Members: &m_SessionBorderControllerTypeList, Type: smithy.ShapeTypeList, Ext: &eExternalSystemsConfiguration_SessionBorderControllerTypes})
-var sExternalSystemsConfiguration_ContactCenterSystemTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactCenterSystemTypes", ID: &i_ContactCenterSystemTypeList, Members: &m_ContactCenterSystemTypeList, Type: smithy.ShapeTypeList, Ext: &eExternalSystemsConfiguration_ContactCenterSystemTypes})
-var sForbiddenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForbiddenException, Members: &mForbiddenException, Traits: &t96, Type: smithy.ShapeTypeStructure, Ext: &eForbiddenException})
-var sForbiddenException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eForbiddenException_Code})
-var sForbiddenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eForbiddenException_Message})
-var s_FunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionArn, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_FunctionArn})
-var sGeoMatchLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchLevel, Members: &mGeoMatchLevel, Type: smithy.ShapeTypeEnum, Ext: &eGeoMatchLevel})
-var sGeoMatchLevel_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchLevel_Country})
-var sGeoMatchLevel_AreaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaCode", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchLevel_AreaCode})
-var sGeoMatchParams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeoMatchParams, Members: &mGeoMatchParams, Type: smithy.ShapeTypeStructure, Ext: &eGeoMatchParams})
-var sGeoMatchParams_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_Country, Type: smithy.ShapeTypeString, Ext: &eGeoMatchParams_Country})
-var sGeoMatchParams_AreaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaCode", ID: &i_AreaCode, Type: smithy.ShapeTypeString, Ext: &eGeoMatchParams_AreaCode})
-var sGoneException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGoneException, Members: &mGoneException, Traits: &t102, Type: smithy.ShapeTypeStructure, Ext: &eGoneException})
-var sGoneException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eGoneException_Code})
-var sGoneException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGoneException_Message})
-var s_GuidString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &e_GuidString})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var s_Iso8601Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso8601Timestamp, Traits: &t103, Type: smithy.ShapeTypeTimestamp, Ext: &e_Iso8601Timestamp})
-var sLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCode})
-var sLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_US})
-var sLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration})
-var sLoggingConfiguration_EnableSIPLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableSIPLogs", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLoggingConfiguration_EnableSIPLogs})
-var sLoggingConfiguration_EnableMediaMetricLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableMediaMetricLogs", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLoggingConfiguration_EnableMediaMetricLogs})
-var sMediaInsightsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaInsightsConfiguration, Members: &mMediaInsightsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMediaInsightsConfiguration})
-var sMediaInsightsConfiguration_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMediaInsightsConfiguration_Disabled})
-var sMediaInsightsConfiguration_ConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationArn", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eMediaInsightsConfiguration_ConfigurationArn})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_IPV4_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4_ONLY})
-var sNetworkType_DUAL_STACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL_STACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_DUAL_STACK})
-var s_NextTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextTokenString, Type: smithy.ShapeTypeString, Ext: &e_NextTokenString})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonEmptyString128 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString128, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString128})
-var s_NonEmptyString256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString256})
-var s_NonEmptyStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &e_NonEmptyStringList})
-var s_NonEmptyStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyStringList_member})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t104, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eNotFoundException_Code})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var sNotificationTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationTarget, Members: &mNotificationTarget, Type: smithy.ShapeTypeEnum, Ext: &eNotificationTarget})
-var sNotificationTarget_EventBridge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridge", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationTarget_EventBridge})
-var sNotificationTarget_SNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationTarget_SNS})
-var sNotificationTarget_SQS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationTarget_SQS})
-var s_NullableBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_NullableBoolean})
-var sNumberSelectionBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNumberSelectionBehavior, Members: &mNumberSelectionBehavior, Type: smithy.ShapeTypeEnum, Ext: &eNumberSelectionBehavior})
-var sNumberSelectionBehavior_PreferSticky = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreferSticky", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNumberSelectionBehavior_PreferSticky})
-var sNumberSelectionBehavior_AvoidSticky = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvoidSticky", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNumberSelectionBehavior_AvoidSticky})
-var sOrderedPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderedPhoneNumber, Members: &mOrderedPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumber})
-var sOrderedPhoneNumber_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eOrderedPhoneNumber_E164PhoneNumber})
-var sOrderedPhoneNumber_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOrderedPhoneNumberStatus, Members: &mOrderedPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrderedPhoneNumber_Status})
-var s_OrderedPhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrderedPhoneNumberList, Members: &m_OrderedPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_OrderedPhoneNumberList})
-var s_OrderedPhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrderedPhoneNumber, Members: &mOrderedPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &e_OrderedPhoneNumberList_member})
-var sOrderedPhoneNumberStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderedPhoneNumberStatus, Members: &mOrderedPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrderedPhoneNumberStatus})
-var sOrderedPhoneNumberStatus_Processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumberStatus_Processing})
-var sOrderedPhoneNumberStatus_Acquired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Acquired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumberStatus_Acquired})
-var sOrderedPhoneNumberStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumberStatus_Failed})
-var sOrigination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrigination, Members: &mOrigination, Type: smithy.ShapeTypeStructure, Ext: &eOrigination})
-var sOrigination_Routes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Routes", ID: &i_OriginationRouteList, Members: &m_OriginationRouteList, Type: smithy.ShapeTypeList, Ext: &eOrigination_Routes})
-var sOrigination_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eOrigination_Disabled})
-var sOriginationRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOriginationRoute, Members: &mOriginationRoute, Type: smithy.ShapeTypeStructure, Ext: &eOriginationRoute})
-var sOriginationRoute_Host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Host", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOriginationRoute_Host})
-var sOriginationRoute_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eOriginationRoute_Port})
-var sOriginationRoute_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iOriginationRouteProtocol, Members: &mOriginationRouteProtocol, Type: smithy.ShapeTypeEnum, Ext: &eOriginationRoute_Protocol})
-var sOriginationRoute_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_OriginationRoutePriority, Type: smithy.ShapeTypeInteger, Ext: &eOriginationRoute_Priority})
-var sOriginationRoute_Weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Weight", ID: &i_OriginationRouteWeight, Type: smithy.ShapeTypeInteger, Ext: &eOriginationRoute_Weight})
-var s_OriginationRouteList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginationRouteList, Members: &m_OriginationRouteList, Type: smithy.ShapeTypeList, Ext: &e_OriginationRouteList})
-var s_OriginationRouteList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOriginationRoute, Members: &mOriginationRoute, Type: smithy.ShapeTypeStructure, Ext: &e_OriginationRouteList_member})
-var s_OriginationRoutePriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginationRoutePriority, Type: smithy.ShapeTypeInteger, Ext: &e_OriginationRoutePriority})
-var sOriginationRouteProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOriginationRouteProtocol, Members: &mOriginationRouteProtocol, Type: smithy.ShapeTypeEnum, Ext: &eOriginationRouteProtocol})
-var sOriginationRouteProtocol_TCP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TCP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOriginationRouteProtocol_TCP})
-var sOriginationRouteProtocol_UDP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UDP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOriginationRouteProtocol_UDP})
-var s_OriginationRouteWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginationRouteWeight, Type: smithy.ShapeTypeInteger, Ext: &e_OriginationRouteWeight})
-var sParticipant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipant, Members: &mParticipant, Type: smithy.ShapeTypeStructure, Ext: &eParticipant})
-var sParticipant_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eParticipant_PhoneNumber})
-var sParticipant_ProxyPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eParticipant_ProxyPhoneNumber})
-var s_ParticipantPhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParticipantPhoneNumberList, Members: &m_ParticipantPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_ParticipantPhoneNumberList})
-var s_ParticipantPhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_ParticipantPhoneNumberList_member})
-var s_Participants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Participants, Members: &m_Participants, Type: smithy.ShapeTypeList, Ext: &e_Participants})
-var s_Participants_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParticipant, Members: &mParticipant, Type: smithy.ShapeTypeStructure, Ext: &e_Participants_member})
-var sPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumber})
-var sPhoneNumber_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_PhoneNumberId})
-var sPhoneNumber_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_E164PhoneNumber})
-var sPhoneNumber_PhoneNumberArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_PhoneNumberArn})
-var sPhoneNumber_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_Country})
-var sPhoneNumber_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPhoneNumberType, Members: &mPhoneNumberType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_Type})
-var sPhoneNumber_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_ProductType})
-var sPhoneNumber_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPhoneNumberStatus, Members: &mPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_Status})
-var sPhoneNumber_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &iPhoneNumberCapabilities, Members: &mPhoneNumberCapabilities, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumber_Capabilities})
-var sPhoneNumber_Associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Associations", ID: &i_PhoneNumberAssociationList, Members: &m_PhoneNumberAssociationList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumber_Associations})
-var sPhoneNumber_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_CallingName})
-var sPhoneNumber_CallingNameStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingNameStatus", ID: &iCallingNameStatus, Members: &mCallingNameStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_CallingNameStatus})
-var sPhoneNumber_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumber_CreatedTimestamp})
-var sPhoneNumber_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumber_UpdatedTimestamp})
-var sPhoneNumber_DeletionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumber_DeletionTimestamp})
-var sPhoneNumber_OrderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderId", ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_OrderId})
-var sPhoneNumber_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PhoneNumberName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_Name})
-var sPhoneNumberAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberAssociation, Members: &mPhoneNumberAssociation, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociation})
-var sPhoneNumberAssociation_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberAssociation_Value})
-var sPhoneNumberAssociation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iPhoneNumberAssociationName, Members: &mPhoneNumberAssociationName, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberAssociation_Name})
-var sPhoneNumberAssociation_AssociatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberAssociation_AssociatedTimestamp})
-var s_PhoneNumberAssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberAssociationList, Members: &m_PhoneNumberAssociationList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberAssociationList})
-var s_PhoneNumberAssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberAssociation, Members: &mPhoneNumberAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberAssociationList_member})
-var sPhoneNumberAssociationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberAssociationName, Members: &mPhoneNumberAssociationName, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberAssociationName})
-var sPhoneNumberAssociationName_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_VoiceConnectorId})
-var sPhoneNumberAssociationName_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_VoiceConnectorGroupId})
-var sPhoneNumberAssociationName_SipRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRuleId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_SipRuleId})
-var sPhoneNumberCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberCapabilities, Members: &mPhoneNumberCapabilities, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberCapabilities})
-var sPhoneNumberCapabilities_InboundCall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundCall", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_InboundCall})
-var sPhoneNumberCapabilities_OutboundCall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundCall", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_OutboundCall})
-var sPhoneNumberCapabilities_InboundSMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundSMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_InboundSMS})
-var sPhoneNumberCapabilities_OutboundSMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundSMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_OutboundSMS})
-var sPhoneNumberCapabilities_InboundMMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundMMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_InboundMMS})
-var sPhoneNumberCapabilities_OutboundMMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundMMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_OutboundMMS})
-var s_PhoneNumberCountriesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberCountriesList, Members: &m_PhoneNumberCountriesList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberCountriesList})
-var s_PhoneNumberCountriesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberCountry, Members: &mPhoneNumberCountry, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberCountriesList_member})
-var sPhoneNumberCountry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberCountry, Members: &mPhoneNumberCountry, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberCountry})
-var sPhoneNumberCountry_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CountryCode", ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberCountry_CountryCode})
-var sPhoneNumberCountry_SupportedPhoneNumberTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedPhoneNumberTypes", ID: &i_PhoneNumberTypeList, Members: &m_PhoneNumberTypeList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumberCountry_SupportedPhoneNumberTypes})
-var sPhoneNumberError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberError, Members: &mPhoneNumberError, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberError})
-var sPhoneNumberError_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberError_PhoneNumberId})
-var sPhoneNumberError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberError_ErrorCode})
-var sPhoneNumberError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberError_ErrorMessage})
-var s_PhoneNumberErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberErrorList})
-var s_PhoneNumberErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberError, Members: &mPhoneNumberError, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberErrorList_member})
-var s_PhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberList, Members: &m_PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberList})
-var s_PhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberList_member})
-var s_PhoneNumberMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_PhoneNumberMaxResults})
-var s_PhoneNumberName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberName, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumberName})
-var sPhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrder})
-var sPhoneNumberOrder_PhoneNumberOrderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrderId", ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberOrder_PhoneNumberOrderId})
-var sPhoneNumberOrder_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrder_ProductType})
-var sPhoneNumberOrder_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPhoneNumberOrderStatus, Members: &mPhoneNumberOrderStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrder_Status})
-var sPhoneNumberOrder_OrderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderType", ID: &iPhoneNumberOrderType, Members: &mPhoneNumberOrderType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrder_OrderType})
-var sPhoneNumberOrder_OrderedPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderedPhoneNumbers", ID: &i_OrderedPhoneNumberList, Members: &m_OrderedPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumberOrder_OrderedPhoneNumbers})
-var sPhoneNumberOrder_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberOrder_CreatedTimestamp})
-var sPhoneNumberOrder_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberOrder_UpdatedTimestamp})
-var sPhoneNumberOrder_FocDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FocDate", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberOrder_FocDate})
-var s_PhoneNumberOrderList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberOrderList, Members: &m_PhoneNumberOrderList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberOrderList})
-var s_PhoneNumberOrderList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberOrderList_member})
-var sPhoneNumberOrderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberOrderStatus, Members: &mPhoneNumberOrderStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrderStatus})
-var sPhoneNumberOrderStatus_Processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Processing})
-var sPhoneNumberOrderStatus_Successful = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Successful", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Successful})
-var sPhoneNumberOrderStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Failed})
-var sPhoneNumberOrderStatus_Partial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Partial", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Partial})
-var sPhoneNumberOrderStatus_PendingDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDocuments", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_PendingDocuments})
-var sPhoneNumberOrderStatus_Submitted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Submitted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Submitted})
-var sPhoneNumberOrderStatus_FOC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_FOC})
-var sPhoneNumberOrderStatus_ChangeRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeRequested", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_ChangeRequested})
-var sPhoneNumberOrderStatus_Exception = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exception", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Exception})
-var sPhoneNumberOrderStatus_CancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CancelRequested", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_CancelRequested})
-var sPhoneNumberOrderStatus_Cancelled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cancelled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Cancelled})
-var sPhoneNumberOrderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberOrderType, Members: &mPhoneNumberOrderType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrderType})
-var sPhoneNumberOrderType_New = smithy.NewStaticSchema(smithy.StaticSchema{Member: "New", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderType_New})
-var sPhoneNumberOrderType_Porting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Porting", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderType_Porting})
-var sPhoneNumberProductType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberProductType})
-var sPhoneNumberProductType_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberProductType_VoiceConnector})
-var sPhoneNumberProductType_SipMediaApplicationDialIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationDialIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberProductType_SipMediaApplicationDialIn})
-var sPhoneNumberStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberStatus, Members: &mPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberStatus})
-var sPhoneNumberStatus_Cancelled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cancelled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_Cancelled})
-var sPhoneNumberStatus_PortinCancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PortinCancelRequested", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_PortinCancelRequested})
-var sPhoneNumberStatus_PortinInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PortinInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_PortinInProgress})
-var sPhoneNumberStatus_AcquireInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcquireInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_AcquireInProgress})
-var sPhoneNumberStatus_AcquireFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcquireFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_AcquireFailed})
-var sPhoneNumberStatus_Unassigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unassigned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_Unassigned})
-var sPhoneNumberStatus_Assigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assigned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_Assigned})
-var sPhoneNumberStatus_ReleaseInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_ReleaseInProgress})
-var sPhoneNumberStatus_DeleteInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_DeleteInProgress})
-var sPhoneNumberStatus_ReleaseFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_ReleaseFailed})
-var sPhoneNumberStatus_DeleteFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_DeleteFailed})
-var sPhoneNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberType, Members: &mPhoneNumberType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberType})
-var sPhoneNumberType_Local = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Local", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberType_Local})
-var sPhoneNumberType_TollFree = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TollFree", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberType_TollFree})
-var s_PhoneNumberTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberTypeList, Members: &m_PhoneNumberTypeList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberTypeList})
-var s_PhoneNumberTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberType, Members: &mPhoneNumberType, Type: smithy.ShapeTypeEnum, Ext: &e_PhoneNumberTypeList_member})
-var s_Port = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &e_Port})
-var s_PositiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &e_PositiveInteger})
-var sProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxy, Members: &mProxy, Type: smithy.ShapeTypeStructure, Ext: &eProxy})
-var sProxy_DefaultSessionExpiryMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultSessionExpiryMinutes", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eProxy_DefaultSessionExpiryMinutes})
-var sProxy_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eProxy_Disabled})
-var sProxy_FallBackPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FallBackPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eProxy_FallBackPhoneNumber})
-var sProxy_PhoneNumberCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberCountries", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eProxy_PhoneNumberCountries})
-var sProxySession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxySession, Members: &mProxySession, Type: smithy.ShapeTypeStructure, Ext: &eProxySession})
-var sProxySession_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Type: smithy.ShapeTypeString, Ext: &eProxySession_VoiceConnectorId})
-var sProxySession_ProxySessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySessionId", ID: &i_NonEmptyString128, Type: smithy.ShapeTypeString, Ext: &eProxySession_ProxySessionId})
-var sProxySession_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &eProxySession_Name})
-var sProxySession_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProxySessionStatus, Members: &mProxySessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxySession_Status})
-var sProxySession_ExpiryMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryMinutes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eProxySession_ExpiryMinutes})
-var sProxySession_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eProxySession_Capabilities})
-var sProxySession_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eProxySession_CreatedTimestamp})
-var sProxySession_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eProxySession_UpdatedTimestamp})
-var sProxySession_EndedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eProxySession_EndedTimestamp})
-var sProxySession_Participants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Participants", ID: &i_Participants, Members: &m_Participants, Type: smithy.ShapeTypeList, Ext: &eProxySession_Participants})
-var sProxySession_NumberSelectionBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberSelectionBehavior", ID: &iNumberSelectionBehavior, Members: &mNumberSelectionBehavior, Type: smithy.ShapeTypeEnum, Ext: &eProxySession_NumberSelectionBehavior})
-var sProxySession_GeoMatchLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchLevel", ID: &iGeoMatchLevel, Members: &mGeoMatchLevel, Type: smithy.ShapeTypeEnum, Ext: &eProxySession_GeoMatchLevel})
-var sProxySession_GeoMatchParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchParams", ID: &iGeoMatchParams, Members: &mGeoMatchParams, Type: smithy.ShapeTypeStructure, Ext: &eProxySession_GeoMatchParams})
-var s_ProxySessionNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxySessionNameString, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_ProxySessionNameString})
-var s_ProxySessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxySessions, Members: &m_ProxySessions, Type: smithy.ShapeTypeList, Ext: &e_ProxySessions})
-var s_ProxySessions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProxySession, Members: &mProxySession, Type: smithy.ShapeTypeStructure, Ext: &e_ProxySessions_member})
-var sProxySessionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxySessionStatus, Members: &mProxySessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxySessionStatus})
-var sProxySessionStatus_Open = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Open", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxySessionStatus_Open})
-var sProxySessionStatus_InProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxySessionStatus_InProgress})
-var sProxySessionStatus_Closed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Closed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxySessionStatus_Closed})
-var sResourceLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceLimitExceededException, Members: &mResourceLimitExceededException, Traits: &t99, Type: smithy.ShapeTypeStructure, Ext: &eResourceLimitExceededException})
-var sResourceLimitExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eResourceLimitExceededException_Code})
-var sResourceLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceLimitExceededException_Message})
-var s_ResultMax = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultMax, Type: smithy.ShapeTypeInteger, Ext: &e_ResultMax})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_SensitiveNonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveNonEmptyString, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_SensitiveNonEmptyString})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var s_SensitiveStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveStringList, Members: &m_SensitiveStringList, Type: smithy.ShapeTypeList, Ext: &e_SensitiveStringList})
-var s_SensitiveStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SensitiveStringList_member})
-var sServerSideEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerSideEncryptionConfiguration, Members: &mServerSideEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eServerSideEncryptionConfiguration})
-var sServerSideEncryptionConfiguration_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eServerSideEncryptionConfiguration_KmsKeyArn})
-var sServiceFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceFailureException, Members: &mServiceFailureException, Traits: &t106, Type: smithy.ShapeTypeStructure, Ext: &eServiceFailureException})
-var sServiceFailureException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceFailureException_Code})
-var sServiceFailureException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceFailureException_Message})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t107, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceUnavailableException_Code})
-var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
-var sSessionBorderControllerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionBorderControllerType, Members: &mSessionBorderControllerType, Type: smithy.ShapeTypeEnum, Ext: &eSessionBorderControllerType})
-var sSessionBorderControllerType_RIBBON_SBC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RIBBON_SBC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionBorderControllerType_RIBBON_SBC})
-var sSessionBorderControllerType_ORACLE_ACME_PACKET_SBC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORACLE_ACME_PACKET_SBC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionBorderControllerType_ORACLE_ACME_PACKET_SBC})
-var sSessionBorderControllerType_AVAYA_SBCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAYA_SBCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionBorderControllerType_AVAYA_SBCE})
-var sSessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CISCO_UNIFIED_BORDER_ELEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT})
-var sSessionBorderControllerType_AUDIOCODES_MEDIANT_SBC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIOCODES_MEDIANT_SBC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionBorderControllerType_AUDIOCODES_MEDIANT_SBC})
-var s_SessionBorderControllerTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionBorderControllerTypeList, Members: &m_SessionBorderControllerTypeList, Type: smithy.ShapeTypeList, Ext: &e_SessionBorderControllerTypeList})
-var s_SessionBorderControllerTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSessionBorderControllerType, Members: &mSessionBorderControllerType, Type: smithy.ShapeTypeEnum, Ext: &e_SessionBorderControllerTypeList_member})
-var s_SipApplicationPriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipApplicationPriority, Type: smithy.ShapeTypeInteger, Ext: &e_SipApplicationPriority})
-var s_SipHeadersMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipHeadersMap, Members: &m_SipHeadersMap, Type: smithy.ShapeTypeMap, Ext: &e_SipHeadersMap})
-var s_SipHeadersMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SipHeadersMap_key})
-var s_SipHeadersMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SipHeadersMap_value})
-var sSipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipMediaApplication, Members: &mSipMediaApplication, Type: smithy.ShapeTypeStructure, Ext: &eSipMediaApplication})
-var sSipMediaApplication_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSipMediaApplication_SipMediaApplicationId})
-var sSipMediaApplication_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsRegion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSipMediaApplication_AwsRegion})
-var sSipMediaApplication_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SipMediaApplicationName, Type: smithy.ShapeTypeString, Ext: &eSipMediaApplication_Name})
-var sSipMediaApplication_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_SipMediaApplicationEndpointList, Members: &m_SipMediaApplicationEndpointList, Type: smithy.ShapeTypeList, Ext: &eSipMediaApplication_Endpoints})
-var sSipMediaApplication_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSipMediaApplication_CreatedTimestamp})
-var sSipMediaApplication_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSipMediaApplication_UpdatedTimestamp})
-var sSipMediaApplication_SipMediaApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSipMediaApplication_SipMediaApplicationArn})
-var sSipMediaApplicationAlexaSkillConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipMediaApplicationAlexaSkillConfiguration, Members: &mSipMediaApplicationAlexaSkillConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSipMediaApplicationAlexaSkillConfiguration})
-var sSipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlexaSkillStatus", ID: &iAlexaSkillStatus, Members: &mAlexaSkillStatus, Type: smithy.ShapeTypeEnum, Ext: &eSipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus})
-var sSipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlexaSkillIds", ID: &i_AlexaSkillIdList, Members: &m_AlexaSkillIdList, Type: smithy.ShapeTypeList, Ext: &eSipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds})
-var sSipMediaApplicationCall = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipMediaApplicationCall, Members: &mSipMediaApplicationCall, Type: smithy.ShapeTypeStructure, Ext: &eSipMediaApplicationCall})
-var sSipMediaApplicationCall_TransactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionId", ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &eSipMediaApplicationCall_TransactionId})
-var sSipMediaApplicationEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipMediaApplicationEndpoint, Members: &mSipMediaApplicationEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eSipMediaApplicationEndpoint})
-var sSipMediaApplicationEndpoint_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaArn", ID: &i_FunctionArn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eSipMediaApplicationEndpoint_LambdaArn})
-var s_SipMediaApplicationEndpointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipMediaApplicationEndpointList, Members: &m_SipMediaApplicationEndpointList, Type: smithy.ShapeTypeList, Ext: &e_SipMediaApplicationEndpointList})
-var s_SipMediaApplicationEndpointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSipMediaApplicationEndpoint, Members: &mSipMediaApplicationEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_SipMediaApplicationEndpointList_member})
-var s_SipMediaApplicationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipMediaApplicationList, Members: &m_SipMediaApplicationList, Type: smithy.ShapeTypeList, Ext: &e_SipMediaApplicationList})
-var s_SipMediaApplicationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSipMediaApplication, Members: &mSipMediaApplication, Type: smithy.ShapeTypeStructure, Ext: &e_SipMediaApplicationList_member})
-var sSipMediaApplicationLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipMediaApplicationLoggingConfiguration, Members: &mSipMediaApplicationLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSipMediaApplicationLoggingConfiguration})
-var sSipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableSipMediaApplicationMessageLogs", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs})
-var s_SipMediaApplicationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipMediaApplicationName, Type: smithy.ShapeTypeString, Ext: &e_SipMediaApplicationName})
-var sSipRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipRule, Members: &mSipRule, Type: smithy.ShapeTypeStructure, Ext: &eSipRule})
-var sSipRule_SipRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRuleId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSipRule_SipRuleId})
-var sSipRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SipRuleName, Type: smithy.ShapeTypeString, Ext: &eSipRule_Name})
-var sSipRule_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSipRule_Disabled})
-var sSipRule_TriggerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TriggerType", ID: &iSipRuleTriggerType, Members: &mSipRuleTriggerType, Type: smithy.ShapeTypeEnum, Ext: &eSipRule_TriggerType})
-var sSipRule_TriggerValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TriggerValue", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSipRule_TriggerValue})
-var sSipRule_TargetApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetApplications", ID: &i_SipRuleTargetApplicationList, Members: &m_SipRuleTargetApplicationList, Type: smithy.ShapeTypeList, Ext: &eSipRule_TargetApplications})
-var sSipRule_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSipRule_CreatedTimestamp})
-var sSipRule_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSipRule_UpdatedTimestamp})
-var s_SipRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipRuleList, Members: &m_SipRuleList, Type: smithy.ShapeTypeList, Ext: &e_SipRuleList})
-var s_SipRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSipRule, Members: &mSipRule, Type: smithy.ShapeTypeStructure, Ext: &e_SipRuleList_member})
-var s_SipRuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipRuleName, Type: smithy.ShapeTypeString, Ext: &e_SipRuleName})
-var sSipRuleTargetApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipRuleTargetApplication, Members: &mSipRuleTargetApplication, Type: smithy.ShapeTypeStructure, Ext: &eSipRuleTargetApplication})
-var sSipRuleTargetApplication_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSipRuleTargetApplication_SipMediaApplicationId})
-var sSipRuleTargetApplication_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_SipApplicationPriority, Type: smithy.ShapeTypeInteger, Ext: &eSipRuleTargetApplication_Priority})
-var sSipRuleTargetApplication_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsRegion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSipRuleTargetApplication_AwsRegion})
-var s_SipRuleTargetApplicationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SipRuleTargetApplicationList, Members: &m_SipRuleTargetApplicationList, Type: smithy.ShapeTypeList, Ext: &e_SipRuleTargetApplicationList})
-var s_SipRuleTargetApplicationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSipRuleTargetApplication, Members: &mSipRuleTargetApplication, Type: smithy.ShapeTypeStructure, Ext: &e_SipRuleTargetApplicationList_member})
-var sSipRuleTriggerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSipRuleTriggerType, Members: &mSipRuleTriggerType, Type: smithy.ShapeTypeEnum, Ext: &eSipRuleTriggerType})
-var sSipRuleTriggerType_ToPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToPhoneNumber", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSipRuleTriggerType_ToPhoneNumber})
-var sSipRuleTriggerType_RequestUriHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestUriHostname", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSipRuleTriggerType_RequestUriHostname})
-var s_SMACreateCallArgumentsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMACreateCallArgumentsMap, Members: &m_SMACreateCallArgumentsMap, Type: smithy.ShapeTypeMap, Ext: &e_SMACreateCallArgumentsMap})
-var s_SMACreateCallArgumentsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SMACreateCallArgumentsMap_key})
-var s_SMACreateCallArgumentsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SMACreateCallArgumentsMap_value})
-var s_SMAUpdateCallArgumentsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMAUpdateCallArgumentsMap, Members: &m_SMAUpdateCallArgumentsMap, Type: smithy.ShapeTypeMap, Ext: &e_SMAUpdateCallArgumentsMap})
-var s_SMAUpdateCallArgumentsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SMAUpdateCallArgumentsMap_key})
-var s_SMAUpdateCallArgumentsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SensitiveString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_SMAUpdateCallArgumentsMap_value})
-var sSpeakerSearchDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpeakerSearchDetails, Members: &mSpeakerSearchDetails, Type: smithy.ShapeTypeStructure, Ext: &eSpeakerSearchDetails})
-var sSpeakerSearchDetails_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_SpeakerSearchResultList, Members: &m_SpeakerSearchResultList, Type: smithy.ShapeTypeList, Ext: &eSpeakerSearchDetails_Results})
-var sSpeakerSearchDetails_VoiceprintGenerationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceprintGenerationStatus", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eSpeakerSearchDetails_VoiceprintGenerationStatus})
-var sSpeakerSearchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpeakerSearchResult, Members: &mSpeakerSearchResult, Type: smithy.ShapeTypeStructure, Ext: &eSpeakerSearchResult})
-var sSpeakerSearchResult_ConfidenceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfidenceScore", ID: &i_ConfidenceScore, Type: smithy.ShapeTypeFloat, Ext: &eSpeakerSearchResult_ConfidenceScore})
-var sSpeakerSearchResult_VoiceProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eSpeakerSearchResult_VoiceProfileId})
-var s_SpeakerSearchResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpeakerSearchResultList, Members: &m_SpeakerSearchResultList, Type: smithy.ShapeTypeList, Ext: &e_SpeakerSearchResultList})
-var s_SpeakerSearchResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpeakerSearchResult, Members: &mSpeakerSearchResult, Type: smithy.ShapeTypeStructure, Ext: &e_SpeakerSearchResultList_member})
-var sSpeakerSearchTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpeakerSearchTask, Members: &mSpeakerSearchTask, Type: smithy.ShapeTypeStructure, Ext: &eSpeakerSearchTask})
-var sSpeakerSearchTask_SpeakerSearchTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTaskId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eSpeakerSearchTask_SpeakerSearchTaskId})
-var sSpeakerSearchTask_SpeakerSearchTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTaskStatus", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSpeakerSearchTask_SpeakerSearchTaskStatus})
-var sSpeakerSearchTask_CallDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallDetails", ID: &iCallDetails, Members: &mCallDetails, Type: smithy.ShapeTypeStructure, Ext: &eSpeakerSearchTask_CallDetails})
-var sSpeakerSearchTask_SpeakerSearchDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchDetails", ID: &iSpeakerSearchDetails, Members: &mSpeakerSearchDetails, Type: smithy.ShapeTypeStructure, Ext: &eSpeakerSearchTask_SpeakerSearchDetails})
-var sSpeakerSearchTask_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSpeakerSearchTask_CreatedTimestamp})
-var sSpeakerSearchTask_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSpeakerSearchTask_UpdatedTimestamp})
-var sSpeakerSearchTask_StartedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eSpeakerSearchTask_StartedTimestamp})
-var sSpeakerSearchTask_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSpeakerSearchTask_StatusMessage})
-var sStreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamingConfiguration, Members: &mStreamingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStreamingConfiguration})
-var sStreamingConfiguration_DataRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRetentionInHours", ID: &i_DataRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &eStreamingConfiguration_DataRetentionInHours})
-var sStreamingConfiguration_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStreamingConfiguration_Disabled})
-var sStreamingConfiguration_StreamingNotificationTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingNotificationTargets", ID: &i_StreamingNotificationTargetList, Members: &m_StreamingNotificationTargetList, Type: smithy.ShapeTypeList, Ext: &eStreamingConfiguration_StreamingNotificationTargets})
-var sStreamingConfiguration_MediaInsightsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaInsightsConfiguration", ID: &iMediaInsightsConfiguration, Members: &mMediaInsightsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStreamingConfiguration_MediaInsightsConfiguration})
-var sStreamingNotificationTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamingNotificationTarget, Members: &mStreamingNotificationTarget, Type: smithy.ShapeTypeStructure, Ext: &eStreamingNotificationTarget})
-var sStreamingNotificationTarget_NotificationTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationTarget", ID: &iNotificationTarget, Members: &mNotificationTarget, Type: smithy.ShapeTypeEnum, Ext: &eStreamingNotificationTarget_NotificationTarget})
-var s_StreamingNotificationTargetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamingNotificationTargetList, Members: &m_StreamingNotificationTargetList, Type: smithy.ShapeTypeList, Ext: &e_StreamingNotificationTargetList})
-var s_StreamingNotificationTargetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamingNotificationTarget, Members: &mStreamingNotificationTarget, Type: smithy.ShapeTypeStructure, Ext: &e_StreamingNotificationTargetList_member})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_String128 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &e_String128})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTermination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTermination, Members: &mTermination, Type: smithy.ShapeTypeStructure, Ext: &eTermination})
-var sTermination_CpsLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CpsLimit", ID: &i_CpsLimit, Type: smithy.ShapeTypeInteger, Ext: &eTermination_CpsLimit})
-var sTermination_DefaultPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eTermination_DefaultPhoneNumber})
-var sTermination_CallingRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingRegions", ID: &i_CallingRegionList, Members: &m_CallingRegionList, Type: smithy.ShapeTypeList, Ext: &eTermination_CallingRegions})
-var sTermination_CidrAllowedList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrAllowedList", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eTermination_CidrAllowedList})
-var sTermination_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTermination_Disabled})
-var sTerminationHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminationHealth, Members: &mTerminationHealth, Type: smithy.ShapeTypeStructure, Ext: &eTerminationHealth})
-var sTerminationHealth_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eTerminationHealth_Timestamp})
-var sTerminationHealth_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTerminationHealth_Source})
-var sThrottledClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottledClientException, Members: &mThrottledClientException, Traits: &t108, Type: smithy.ShapeTypeStructure, Ext: &eThrottledClientException})
-var sThrottledClientException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eThrottledClientException_Code})
-var sThrottledClientException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottledClientException_Message})
-var s_TollFreePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TollFreePrefix, Type: smithy.ShapeTypeString, Ext: &e_TollFreePrefix})
-var sUnauthorizedClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedClientException, Members: &mUnauthorizedClientException, Traits: &t109, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedClientException})
-var sUnauthorizedClientException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eUnauthorizedClientException_Code})
-var sUnauthorizedClientException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedClientException_Message})
-var sUnprocessableEntityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnprocessableEntityException, Members: &mUnprocessableEntityException, Traits: &t110, Type: smithy.ShapeTypeStructure, Ext: &eUnprocessableEntityException})
-var sUnprocessableEntityException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eUnprocessableEntityException_Code})
-var sUnprocessableEntityException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnprocessableEntityException_Message})
-var sUpdatePhoneNumberRequestItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberRequestItem, Members: &mUpdatePhoneNumberRequestItem, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberRequestItem})
-var sUpdatePhoneNumberRequestItem_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequestItem_PhoneNumberId})
-var sUpdatePhoneNumberRequestItem_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePhoneNumberRequestItem_ProductType})
-var sUpdatePhoneNumberRequestItem_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequestItem_CallingName})
-var sUpdatePhoneNumberRequestItem_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PhoneNumberName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequestItem_Name})
-var s_UpdatePhoneNumberRequestItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdatePhoneNumberRequestItemList, Members: &m_UpdatePhoneNumberRequestItemList, Type: smithy.ShapeTypeList, Ext: &e_UpdatePhoneNumberRequestItemList})
-var s_UpdatePhoneNumberRequestItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdatePhoneNumberRequestItem, Members: &mUpdatePhoneNumberRequestItem, Type: smithy.ShapeTypeStructure, Ext: &e_UpdatePhoneNumberRequestItemList_member})
-var s_ValidationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationResult, Type: smithy.ShapeTypeInteger, Ext: &e_ValidationResult})
-var sVoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnector, Members: &mVoiceConnector, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnector})
-var sVoiceConnector_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Type: smithy.ShapeTypeString, Ext: &eVoiceConnector_VoiceConnectorId})
-var sVoiceConnector_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsRegion", ID: &iVoiceConnectorAwsRegion, Members: &mVoiceConnectorAwsRegion, Type: smithy.ShapeTypeEnum, Ext: &eVoiceConnector_AwsRegion})
-var sVoiceConnector_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceConnectorName, Type: smithy.ShapeTypeString, Ext: &eVoiceConnector_Name})
-var sVoiceConnector_OutboundHostName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundHostName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVoiceConnector_OutboundHostName})
-var sVoiceConnector_RequireEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequireEncryption", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eVoiceConnector_RequireEncryption})
-var sVoiceConnector_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceConnector_CreatedTimestamp})
-var sVoiceConnector_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceConnector_UpdatedTimestamp})
-var sVoiceConnector_VoiceConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eVoiceConnector_VoiceConnectorArn})
-var sVoiceConnector_IntegrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegrationType", ID: &iVoiceConnectorIntegrationType, Members: &mVoiceConnectorIntegrationType, Type: smithy.ShapeTypeEnum, Ext: &eVoiceConnector_IntegrationType})
-var sVoiceConnector_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eVoiceConnector_NetworkType})
-var sVoiceConnectorAwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnectorAwsRegion, Members: &mVoiceConnectorAwsRegion, Type: smithy.ShapeTypeEnum, Ext: &eVoiceConnectorAwsRegion})
-var sVoiceConnectorAwsRegion_US_EAST_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_EAST_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_US_EAST_1})
-var sVoiceConnectorAwsRegion_US_WEST_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_WEST_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_US_WEST_2})
-var sVoiceConnectorAwsRegion_CA_CENTRAL_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_CENTRAL_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_CA_CENTRAL_1})
-var sVoiceConnectorAwsRegion_EU_CENTRAL_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_CENTRAL_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_EU_CENTRAL_1})
-var sVoiceConnectorAwsRegion_EU_WEST_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_WEST_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_EU_WEST_1})
-var sVoiceConnectorAwsRegion_EU_WEST_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_WEST_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_EU_WEST_2})
-var sVoiceConnectorAwsRegion_AP_NORTHEAST_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AP_NORTHEAST_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_AP_NORTHEAST_2})
-var sVoiceConnectorAwsRegion_AP_NORTHEAST_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AP_NORTHEAST_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_AP_NORTHEAST_1})
-var sVoiceConnectorAwsRegion_AP_SOUTHEAST_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AP_SOUTHEAST_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_AP_SOUTHEAST_1})
-var sVoiceConnectorAwsRegion_AP_SOUTHEAST_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AP_SOUTHEAST_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorAwsRegion_AP_SOUTHEAST_2})
-var s_VoiceConnectorAwsRegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorAwsRegionList, Members: &m_VoiceConnectorAwsRegionList, Type: smithy.ShapeTypeList, Ext: &e_VoiceConnectorAwsRegionList})
-var s_VoiceConnectorAwsRegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoiceConnectorAwsRegion, Members: &mVoiceConnectorAwsRegion, Type: smithy.ShapeTypeEnum, Ext: &e_VoiceConnectorAwsRegionList_member})
-var sVoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnectorGroup, Members: &mVoiceConnectorGroup, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorGroup})
-var sVoiceConnectorGroup_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eVoiceConnectorGroup_VoiceConnectorGroupId})
-var sVoiceConnectorGroup_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceConnectorGroupName, Type: smithy.ShapeTypeString, Ext: &eVoiceConnectorGroup_Name})
-var sVoiceConnectorGroup_VoiceConnectorItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorItems", ID: &i_VoiceConnectorItemList, Members: &m_VoiceConnectorItemList, Type: smithy.ShapeTypeList, Ext: &eVoiceConnectorGroup_VoiceConnectorItems})
-var sVoiceConnectorGroup_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceConnectorGroup_CreatedTimestamp})
-var sVoiceConnectorGroup_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceConnectorGroup_UpdatedTimestamp})
-var sVoiceConnectorGroup_VoiceConnectorGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eVoiceConnectorGroup_VoiceConnectorGroupArn})
-var sVoiceConnectorGroup_CallDistributionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallDistributionType", ID: &iCallDistributionType, Members: &mCallDistributionType, Type: smithy.ShapeTypeEnum, Ext: &eVoiceConnectorGroup_CallDistributionType})
-var s_VoiceConnectorGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorGroupList, Members: &m_VoiceConnectorGroupList, Type: smithy.ShapeTypeList, Ext: &e_VoiceConnectorGroupList})
-var s_VoiceConnectorGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoiceConnectorGroup, Members: &mVoiceConnectorGroup, Type: smithy.ShapeTypeStructure, Ext: &e_VoiceConnectorGroupList_member})
-var s_VoiceConnectorGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorGroupName, Type: smithy.ShapeTypeString, Ext: &e_VoiceConnectorGroupName})
-var s_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorId, Type: smithy.ShapeTypeString, Ext: &e_VoiceConnectorId})
-var sVoiceConnectorIntegrationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnectorIntegrationType, Members: &mVoiceConnectorIntegrationType, Type: smithy.ShapeTypeEnum, Ext: &eVoiceConnectorIntegrationType})
-var sVoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECT_CALL_TRANSFER_CONNECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR})
-var sVoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECT_ANALYTICS_CONNECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR})
-var sVoiceConnectorItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnectorItem, Members: &mVoiceConnectorItem, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorItem})
-var sVoiceConnectorItem_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Type: smithy.ShapeTypeString, Ext: &eVoiceConnectorItem_VoiceConnectorId})
-var sVoiceConnectorItem_Priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Priority", ID: &i_VoiceConnectorItemPriority, Type: smithy.ShapeTypeInteger, Ext: &eVoiceConnectorItem_Priority})
-var s_VoiceConnectorItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorItemList, Members: &m_VoiceConnectorItemList, Type: smithy.ShapeTypeList, Ext: &e_VoiceConnectorItemList})
-var s_VoiceConnectorItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoiceConnectorItem, Members: &mVoiceConnectorItem, Type: smithy.ShapeTypeStructure, Ext: &e_VoiceConnectorItemList_member})
-var s_VoiceConnectorItemPriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorItemPriority, Type: smithy.ShapeTypeInteger, Ext: &e_VoiceConnectorItemPriority})
-var s_VoiceConnectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorList, Members: &m_VoiceConnectorList, Type: smithy.ShapeTypeList, Ext: &e_VoiceConnectorList})
-var s_VoiceConnectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoiceConnector, Members: &mVoiceConnector, Type: smithy.ShapeTypeStructure, Ext: &e_VoiceConnectorList_member})
-var s_VoiceConnectorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceConnectorName, Type: smithy.ShapeTypeString, Ext: &e_VoiceConnectorName})
-var sVoiceConnectorSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnectorSettings, Members: &mVoiceConnectorSettings, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorSettings})
-var sVoiceConnectorSettings_CdrBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CdrBucket", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eVoiceConnectorSettings_CdrBucket})
-var sVoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceProfile, Members: &mVoiceProfile, Type: smithy.ShapeTypeStructure, Ext: &eVoiceProfile})
-var sVoiceProfile_VoiceProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceProfile_VoiceProfileId})
-var sVoiceProfile_VoiceProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileArn", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eVoiceProfile_VoiceProfileArn})
-var sVoiceProfile_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceProfile_VoiceProfileDomainId})
-var sVoiceProfile_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfile_CreatedTimestamp})
-var sVoiceProfile_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfile_UpdatedTimestamp})
-var sVoiceProfile_ExpirationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfile_ExpirationTimestamp})
-var sVoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceProfileDomain, Members: &mVoiceProfileDomain, Type: smithy.ShapeTypeStructure, Ext: &eVoiceProfileDomain})
-var sVoiceProfileDomain_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomain_VoiceProfileDomainId})
-var sVoiceProfileDomain_VoiceProfileDomainArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainArn", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomain_VoiceProfileDomainArn})
-var sVoiceProfileDomain_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceProfileDomainName, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomain_Name})
-var sVoiceProfileDomain_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_VoiceProfileDomainDescription, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomain_Description})
-var sVoiceProfileDomain_ServerSideEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryptionConfiguration", ID: &iServerSideEncryptionConfiguration, Members: &mServerSideEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVoiceProfileDomain_ServerSideEncryptionConfiguration})
-var sVoiceProfileDomain_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileDomain_CreatedTimestamp})
-var sVoiceProfileDomain_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileDomain_UpdatedTimestamp})
-var s_VoiceProfileDomainDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceProfileDomainDescription, Type: smithy.ShapeTypeString, Ext: &e_VoiceProfileDomainDescription})
-var s_VoiceProfileDomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceProfileDomainName, Type: smithy.ShapeTypeString, Ext: &e_VoiceProfileDomainName})
-var sVoiceProfileDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceProfileDomainSummary, Members: &mVoiceProfileDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eVoiceProfileDomainSummary})
-var sVoiceProfileDomainSummary_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomainSummary_VoiceProfileDomainId})
-var sVoiceProfileDomainSummary_VoiceProfileDomainArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainArn", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomainSummary_VoiceProfileDomainArn})
-var sVoiceProfileDomainSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceProfileDomainName, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomainSummary_Name})
-var sVoiceProfileDomainSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_VoiceProfileDomainDescription, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileDomainSummary_Description})
-var sVoiceProfileDomainSummary_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileDomainSummary_CreatedTimestamp})
-var sVoiceProfileDomainSummary_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileDomainSummary_UpdatedTimestamp})
-var s_VoiceProfileDomainSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceProfileDomainSummaryList, Members: &m_VoiceProfileDomainSummaryList, Type: smithy.ShapeTypeList, Ext: &e_VoiceProfileDomainSummaryList})
-var s_VoiceProfileDomainSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoiceProfileDomainSummary, Members: &mVoiceProfileDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &e_VoiceProfileDomainSummaryList_member})
-var sVoiceProfileSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceProfileSummary, Members: &mVoiceProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &eVoiceProfileSummary})
-var sVoiceProfileSummary_VoiceProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileSummary_VoiceProfileId})
-var sVoiceProfileSummary_VoiceProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileArn", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileSummary_VoiceProfileArn})
-var sVoiceProfileSummary_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceProfileSummary_VoiceProfileDomainId})
-var sVoiceProfileSummary_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileSummary_CreatedTimestamp})
-var sVoiceProfileSummary_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileSummary_UpdatedTimestamp})
-var sVoiceProfileSummary_ExpirationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceProfileSummary_ExpirationTimestamp})
-var s_VoiceProfileSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VoiceProfileSummaryList, Members: &m_VoiceProfileSummaryList, Type: smithy.ShapeTypeList, Ext: &e_VoiceProfileSummaryList})
-var s_VoiceProfileSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVoiceProfileSummary, Members: &mVoiceProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &e_VoiceProfileSummaryList_member})
-var sVoiceToneAnalysisTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceToneAnalysisTask, Members: &mVoiceToneAnalysisTask, Type: smithy.ShapeTypeStructure, Ext: &eVoiceToneAnalysisTask})
-var sVoiceToneAnalysisTask_VoiceToneAnalysisTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceToneAnalysisTaskId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eVoiceToneAnalysisTask_VoiceToneAnalysisTaskId})
-var sVoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceToneAnalysisTaskStatus", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eVoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus})
-var sVoiceToneAnalysisTask_CallDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallDetails", ID: &iCallDetails, Members: &mCallDetails, Type: smithy.ShapeTypeStructure, Ext: &eVoiceToneAnalysisTask_CallDetails})
-var sVoiceToneAnalysisTask_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceToneAnalysisTask_CreatedTimestamp})
-var sVoiceToneAnalysisTask_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceToneAnalysisTask_UpdatedTimestamp})
-var sVoiceToneAnalysisTask_StartedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eVoiceToneAnalysisTask_StartedTimestamp})
-var sVoiceToneAnalysisTask_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVoiceToneAnalysisTask_StatusMessage})
-var sAssociatePhoneNumbersWithVoiceConnectorGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumbersWithVoiceConnectorGroupRequest, Members: &mAssociatePhoneNumbersWithVoiceConnectorGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroupRequest})
-var sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId})
-var sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers})
-var sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceAssociate", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate})
-var sAssociatePhoneNumbersWithVoiceConnectorGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumbersWithVoiceConnectorGroupResponse, Members: &mAssociatePhoneNumbersWithVoiceConnectorGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroupResponse})
-var sAssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eAssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors})
-var sAssociatePhoneNumbersWithVoiceConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumbersWithVoiceConnectorRequest, Members: &mAssociatePhoneNumbersWithVoiceConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociatePhoneNumbersWithVoiceConnectorRequest})
-var sAssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eAssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId})
-var sAssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eAssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers})
-var sAssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceAssociate", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate})
-var sAssociatePhoneNumbersWithVoiceConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumbersWithVoiceConnectorResponse, Members: &mAssociatePhoneNumbersWithVoiceConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociatePhoneNumbersWithVoiceConnectorResponse})
-var sAssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eAssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors})
-var sBatchDeletePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeletePhoneNumberRequest, Members: &mBatchDeletePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeletePhoneNumberRequest})
-var sBatchDeletePhoneNumberRequest_PhoneNumberIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberIds", ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &eBatchDeletePhoneNumberRequest_PhoneNumberIds})
-var sBatchDeletePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeletePhoneNumberResponse, Members: &mBatchDeletePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeletePhoneNumberResponse})
-var sBatchDeletePhoneNumberResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchDeletePhoneNumberResponse_PhoneNumberErrors})
-var sBatchUpdatePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdatePhoneNumberRequest, Members: &mBatchUpdatePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdatePhoneNumberRequest})
-var sBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatePhoneNumberRequestItems", ID: &i_UpdatePhoneNumberRequestItemList, Members: &m_UpdatePhoneNumberRequestItemList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems})
-var sBatchUpdatePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdatePhoneNumberResponse, Members: &mBatchUpdatePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdatePhoneNumberResponse})
-var sBatchUpdatePhoneNumberResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdatePhoneNumberResponse_PhoneNumberErrors})
-var sCreatePhoneNumberOrderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePhoneNumberOrderRequest, Members: &mCreatePhoneNumberOrderRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePhoneNumberOrderRequest})
-var sCreatePhoneNumberOrderRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePhoneNumberOrderRequest_ProductType})
-var sCreatePhoneNumberOrderRequest_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eCreatePhoneNumberOrderRequest_E164PhoneNumbers})
-var sCreatePhoneNumberOrderRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PhoneNumberName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCreatePhoneNumberOrderRequest_Name})
-var sCreatePhoneNumberOrderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePhoneNumberOrderResponse, Members: &mCreatePhoneNumberOrderResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePhoneNumberOrderResponse})
-var sCreatePhoneNumberOrderResponse_PhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrder", ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &eCreatePhoneNumberOrderResponse_PhoneNumberOrder})
-var sCreateProxySessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProxySessionRequest, Members: &mCreateProxySessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxySessionRequest})
-var sCreateProxySessionRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eCreateProxySessionRequest_VoiceConnectorId})
-var sCreateProxySessionRequest_ParticipantPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantPhoneNumbers", ID: &i_ParticipantPhoneNumberList, Members: &m_ParticipantPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eCreateProxySessionRequest_ParticipantPhoneNumbers})
-var sCreateProxySessionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProxySessionNameString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCreateProxySessionRequest_Name})
-var sCreateProxySessionRequest_ExpiryMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryMinutes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateProxySessionRequest_ExpiryMinutes})
-var sCreateProxySessionRequest_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eCreateProxySessionRequest_Capabilities})
-var sCreateProxySessionRequest_NumberSelectionBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberSelectionBehavior", ID: &iNumberSelectionBehavior, Members: &mNumberSelectionBehavior, Type: smithy.ShapeTypeEnum, Ext: &eCreateProxySessionRequest_NumberSelectionBehavior})
-var sCreateProxySessionRequest_GeoMatchLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchLevel", ID: &iGeoMatchLevel, Members: &mGeoMatchLevel, Type: smithy.ShapeTypeEnum, Ext: &eCreateProxySessionRequest_GeoMatchLevel})
-var sCreateProxySessionRequest_GeoMatchParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoMatchParams", ID: &iGeoMatchParams, Members: &mGeoMatchParams, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxySessionRequest_GeoMatchParams})
-var sCreateProxySessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProxySessionResponse, Members: &mCreateProxySessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxySessionResponse})
-var sCreateProxySessionResponse_ProxySession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySession", ID: &iProxySession, Members: &mProxySession, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxySessionResponse_ProxySession})
-var sCreateSipMediaApplicationCallRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipMediaApplicationCallRequest, Members: &mCreateSipMediaApplicationCallRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipMediaApplicationCallRequest})
-var sCreateSipMediaApplicationCallRequest_FromPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCreateSipMediaApplicationCallRequest_FromPhoneNumber})
-var sCreateSipMediaApplicationCallRequest_ToPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eCreateSipMediaApplicationCallRequest_ToPhoneNumber})
-var sCreateSipMediaApplicationCallRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eCreateSipMediaApplicationCallRequest_SipMediaApplicationId})
-var sCreateSipMediaApplicationCallRequest_SipHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipHeaders", ID: &i_SipHeadersMap, Members: &m_SipHeadersMap, Type: smithy.ShapeTypeMap, Ext: &eCreateSipMediaApplicationCallRequest_SipHeaders})
-var sCreateSipMediaApplicationCallRequest_ArgumentsMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArgumentsMap", ID: &i_SMACreateCallArgumentsMap, Members: &m_SMACreateCallArgumentsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateSipMediaApplicationCallRequest_ArgumentsMap})
-var sCreateSipMediaApplicationCallResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipMediaApplicationCallResponse, Members: &mCreateSipMediaApplicationCallResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipMediaApplicationCallResponse})
-var sCreateSipMediaApplicationCallResponse_SipMediaApplicationCall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationCall", ID: &iSipMediaApplicationCall, Members: &mSipMediaApplicationCall, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipMediaApplicationCallResponse_SipMediaApplicationCall})
-var sCreateSipMediaApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipMediaApplicationRequest, Members: &mCreateSipMediaApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipMediaApplicationRequest})
-var sCreateSipMediaApplicationRequest_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsRegion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateSipMediaApplicationRequest_AwsRegion})
-var sCreateSipMediaApplicationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SipMediaApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateSipMediaApplicationRequest_Name})
-var sCreateSipMediaApplicationRequest_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_SipMediaApplicationEndpointList, Members: &m_SipMediaApplicationEndpointList, Type: smithy.ShapeTypeList, Ext: &eCreateSipMediaApplicationRequest_Endpoints})
-var sCreateSipMediaApplicationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateSipMediaApplicationRequest_Tags})
-var sCreateSipMediaApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipMediaApplicationResponse, Members: &mCreateSipMediaApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipMediaApplicationResponse})
-var sCreateSipMediaApplicationResponse_SipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplication", ID: &iSipMediaApplication, Members: &mSipMediaApplication, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipMediaApplicationResponse_SipMediaApplication})
-var sCreateSipRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipRuleRequest, Members: &mCreateSipRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipRuleRequest})
-var sCreateSipRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SipRuleName, Type: smithy.ShapeTypeString, Ext: &eCreateSipRuleRequest_Name})
-var sCreateSipRuleRequest_TriggerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TriggerType", ID: &iSipRuleTriggerType, Members: &mSipRuleTriggerType, Type: smithy.ShapeTypeEnum, Ext: &eCreateSipRuleRequest_TriggerType})
-var sCreateSipRuleRequest_TriggerValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TriggerValue", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateSipRuleRequest_TriggerValue})
-var sCreateSipRuleRequest_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSipRuleRequest_Disabled})
-var sCreateSipRuleRequest_TargetApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetApplications", ID: &i_SipRuleTargetApplicationList, Members: &m_SipRuleTargetApplicationList, Type: smithy.ShapeTypeList, Ext: &eCreateSipRuleRequest_TargetApplications})
-var sCreateSipRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSipRuleResponse, Members: &mCreateSipRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipRuleResponse})
-var sCreateSipRuleResponse_SipRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRule", ID: &iSipRule, Members: &mSipRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateSipRuleResponse_SipRule})
-var sCreateVoiceConnectorGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceConnectorGroupRequest, Members: &mCreateVoiceConnectorGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceConnectorGroupRequest})
-var sCreateVoiceConnectorGroupRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceConnectorGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceConnectorGroupRequest_Name})
-var sCreateVoiceConnectorGroupRequest_VoiceConnectorItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorItems", ID: &i_VoiceConnectorItemList, Members: &m_VoiceConnectorItemList, Type: smithy.ShapeTypeList, Ext: &eCreateVoiceConnectorGroupRequest_VoiceConnectorItems})
-var sCreateVoiceConnectorGroupRequest_CallDistributionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallDistributionType", ID: &iCallDistributionType, Members: &mCallDistributionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateVoiceConnectorGroupRequest_CallDistributionType})
-var sCreateVoiceConnectorGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceConnectorGroupResponse, Members: &mCreateVoiceConnectorGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceConnectorGroupResponse})
-var sCreateVoiceConnectorGroupResponse_VoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroup", ID: &iVoiceConnectorGroup, Members: &mVoiceConnectorGroup, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceConnectorGroupResponse_VoiceConnectorGroup})
-var sCreateVoiceConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceConnectorRequest, Members: &mCreateVoiceConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceConnectorRequest})
-var sCreateVoiceConnectorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceConnectorName, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceConnectorRequest_Name})
-var sCreateVoiceConnectorRequest_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsRegion", ID: &iVoiceConnectorAwsRegion, Members: &mVoiceConnectorAwsRegion, Type: smithy.ShapeTypeEnum, Ext: &eCreateVoiceConnectorRequest_AwsRegion})
-var sCreateVoiceConnectorRequest_RequireEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequireEncryption", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateVoiceConnectorRequest_RequireEncryption})
-var sCreateVoiceConnectorRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateVoiceConnectorRequest_Tags})
-var sCreateVoiceConnectorRequest_IntegrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegrationType", ID: &iVoiceConnectorIntegrationType, Members: &mVoiceConnectorIntegrationType, Type: smithy.ShapeTypeEnum, Ext: &eCreateVoiceConnectorRequest_IntegrationType})
-var sCreateVoiceConnectorRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateVoiceConnectorRequest_NetworkType})
-var sCreateVoiceConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceConnectorResponse, Members: &mCreateVoiceConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceConnectorResponse})
-var sCreateVoiceConnectorResponse_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnector, Members: &mVoiceConnector, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceConnectorResponse_VoiceConnector})
-var sCreateVoiceProfileDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceProfileDomainRequest, Members: &mCreateVoiceProfileDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileDomainRequest})
-var sCreateVoiceProfileDomainRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceProfileDomainName, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceProfileDomainRequest_Name})
-var sCreateVoiceProfileDomainRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_VoiceProfileDomainDescription, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceProfileDomainRequest_Description})
-var sCreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryptionConfiguration", ID: &iServerSideEncryptionConfiguration, Members: &mServerSideEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration})
-var sCreateVoiceProfileDomainRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestId, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceProfileDomainRequest_ClientRequestToken})
-var sCreateVoiceProfileDomainRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateVoiceProfileDomainRequest_Tags})
-var sCreateVoiceProfileDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceProfileDomainResponse, Members: &mCreateVoiceProfileDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileDomainResponse})
-var sCreateVoiceProfileDomainResponse_VoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomain", ID: &iVoiceProfileDomain, Members: &mVoiceProfileDomain, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileDomainResponse_VoiceProfileDomain})
-var sCreateVoiceProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceProfileRequest, Members: &mCreateVoiceProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileRequest})
-var sCreateVoiceProfileRequest_SpeakerSearchTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTaskId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eCreateVoiceProfileRequest_SpeakerSearchTaskId})
-var sCreateVoiceProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVoiceProfileResponse, Members: &mCreateVoiceProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileResponse})
-var sCreateVoiceProfileResponse_VoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfile", ID: &iVoiceProfile, Members: &mVoiceProfile, Type: smithy.ShapeTypeStructure, Ext: &eCreateVoiceProfileResponse_VoiceProfile})
-var sDeletePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePhoneNumberRequest, Members: &mDeletePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePhoneNumberRequest})
-var sDeletePhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t112, Type: smithy.ShapeTypeString, Ext: &eDeletePhoneNumberRequest_PhoneNumberId})
-var sDeleteProxySessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProxySessionRequest, Members: &mDeleteProxySessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProxySessionRequest})
-var sDeleteProxySessionRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteProxySessionRequest_VoiceConnectorId})
-var sDeleteProxySessionRequest_ProxySessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySessionId", ID: &i_NonEmptyString128, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteProxySessionRequest_ProxySessionId})
-var sDeleteSipMediaApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSipMediaApplicationRequest, Members: &mDeleteSipMediaApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSipMediaApplicationRequest})
-var sDeleteSipMediaApplicationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteSipMediaApplicationRequest_SipMediaApplicationId})
-var sDeleteSipRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSipRuleRequest, Members: &mDeleteSipRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSipRuleRequest})
-var sDeleteSipRuleRequest_SipRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRuleId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteSipRuleRequest_SipRuleId})
-var sDeleteVoiceConnectorEmergencyCallingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorEmergencyCallingConfigurationRequest, Members: &mDeleteVoiceConnectorEmergencyCallingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorEmergencyCallingConfigurationRequest})
-var sDeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorExternalSystemsConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorExternalSystemsConfigurationRequest, Members: &mDeleteVoiceConnectorExternalSystemsConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorExternalSystemsConfigurationRequest})
-var sDeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorGroupRequest, Members: &mDeleteVoiceConnectorGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorGroupRequest})
-var sDeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId})
-var sDeleteVoiceConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorRequest, Members: &mDeleteVoiceConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorRequest})
-var sDeleteVoiceConnectorRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorOriginationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorOriginationRequest, Members: &mDeleteVoiceConnectorOriginationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorOriginationRequest})
-var sDeleteVoiceConnectorOriginationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorOriginationRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorProxyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorProxyRequest, Members: &mDeleteVoiceConnectorProxyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorProxyRequest})
-var sDeleteVoiceConnectorProxyRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorProxyRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorStreamingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorStreamingConfigurationRequest, Members: &mDeleteVoiceConnectorStreamingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorStreamingConfigurationRequest})
-var sDeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorTerminationCredentialsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorTerminationCredentialsRequest, Members: &mDeleteVoiceConnectorTerminationCredentialsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorTerminationCredentialsRequest})
-var sDeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId})
-var sDeleteVoiceConnectorTerminationCredentialsRequest_Usernames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Usernames", ID: &i_SensitiveStringList, Members: &m_SensitiveStringList, Type: smithy.ShapeTypeList, Ext: &eDeleteVoiceConnectorTerminationCredentialsRequest_Usernames})
-var sDeleteVoiceConnectorTerminationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceConnectorTerminationRequest, Members: &mDeleteVoiceConnectorTerminationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceConnectorTerminationRequest})
-var sDeleteVoiceConnectorTerminationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceConnectorTerminationRequest_VoiceConnectorId})
-var sDeleteVoiceProfileDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceProfileDomainRequest, Members: &mDeleteVoiceProfileDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceProfileDomainRequest})
-var sDeleteVoiceProfileDomainRequest_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceProfileDomainRequest_VoiceProfileDomainId})
-var sDeleteVoiceProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVoiceProfileRequest, Members: &mDeleteVoiceProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVoiceProfileRequest})
-var sDeleteVoiceProfileRequest_VoiceProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDeleteVoiceProfileRequest_VoiceProfileId})
-var sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumbersFromVoiceConnectorGroupRequest, Members: &mDisassociatePhoneNumbersFromVoiceConnectorGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorGroupRequest})
-var sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId})
-var sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers})
-var sDisassociatePhoneNumbersFromVoiceConnectorGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumbersFromVoiceConnectorGroupResponse, Members: &mDisassociatePhoneNumbersFromVoiceConnectorGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorGroupResponse})
-var sDisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors})
-var sDisassociatePhoneNumbersFromVoiceConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumbersFromVoiceConnectorRequest, Members: &mDisassociatePhoneNumbersFromVoiceConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorRequest})
-var sDisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId})
-var sDisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers})
-var sDisassociatePhoneNumbersFromVoiceConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumbersFromVoiceConnectorResponse, Members: &mDisassociatePhoneNumbersFromVoiceConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorResponse})
-var sDisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eDisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors})
-var sGetGlobalSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlobalSettingsResponse, Members: &mGetGlobalSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGlobalSettingsResponse})
-var sGetGlobalSettingsResponse_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnectorSettings, Members: &mVoiceConnectorSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetGlobalSettingsResponse_VoiceConnector})
-var sGetPhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberRequest, Members: &mGetPhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberRequest})
-var sGetPhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t112, Type: smithy.ShapeTypeString, Ext: &eGetPhoneNumberRequest_PhoneNumberId})
-var sGetPhoneNumberOrderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberOrderRequest, Members: &mGetPhoneNumberOrderRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberOrderRequest})
-var sGetPhoneNumberOrderRequest_PhoneNumberOrderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrderId", ID: &i_GuidString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetPhoneNumberOrderRequest_PhoneNumberOrderId})
-var sGetPhoneNumberOrderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberOrderResponse, Members: &mGetPhoneNumberOrderResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberOrderResponse})
-var sGetPhoneNumberOrderResponse_PhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrder", ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberOrderResponse_PhoneNumberOrder})
-var sGetPhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberResponse, Members: &mGetPhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberResponse})
-var sGetPhoneNumberResponse_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberResponse_PhoneNumber})
-var sGetPhoneNumberSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberSettingsResponse, Members: &mGetPhoneNumberSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberSettingsResponse})
-var sGetPhoneNumberSettingsResponse_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eGetPhoneNumberSettingsResponse_CallingName})
-var sGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingNameUpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t105, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp})
-var sGetProxySessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxySessionRequest, Members: &mGetProxySessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProxySessionRequest})
-var sGetProxySessionRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetProxySessionRequest_VoiceConnectorId})
-var sGetProxySessionRequest_ProxySessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySessionId", ID: &i_NonEmptyString128, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetProxySessionRequest_ProxySessionId})
-var sGetProxySessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxySessionResponse, Members: &mGetProxySessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProxySessionResponse})
-var sGetProxySessionResponse_ProxySession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySession", ID: &iProxySession, Members: &mProxySession, Type: smithy.ShapeTypeStructure, Ext: &eGetProxySessionResponse_ProxySession})
-var sGetSipMediaApplicationAlexaSkillConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationAlexaSkillConfigurationRequest, Members: &mGetSipMediaApplicationAlexaSkillConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationAlexaSkillConfigurationRequest})
-var sGetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId})
-var sGetSipMediaApplicationAlexaSkillConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationAlexaSkillConfigurationResponse, Members: &mGetSipMediaApplicationAlexaSkillConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationAlexaSkillConfigurationResponse})
-var sGetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationAlexaSkillConfiguration", ID: &iSipMediaApplicationAlexaSkillConfiguration, Members: &mSipMediaApplicationAlexaSkillConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration})
-var sGetSipMediaApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationRequest, Members: &mGetSipMediaApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationRequest})
-var sGetSipMediaApplicationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetSipMediaApplicationRequest_SipMediaApplicationId})
-var sGetSipMediaApplicationLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationLoggingConfigurationRequest, Members: &mGetSipMediaApplicationLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationLoggingConfigurationRequest})
-var sGetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId})
-var sGetSipMediaApplicationLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationLoggingConfigurationResponse, Members: &mGetSipMediaApplicationLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationLoggingConfigurationResponse})
-var sGetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationLoggingConfiguration", ID: &iSipMediaApplicationLoggingConfiguration, Members: &mSipMediaApplicationLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration})
-var sGetSipMediaApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipMediaApplicationResponse, Members: &mGetSipMediaApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationResponse})
-var sGetSipMediaApplicationResponse_SipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplication", ID: &iSipMediaApplication, Members: &mSipMediaApplication, Type: smithy.ShapeTypeStructure, Ext: &eGetSipMediaApplicationResponse_SipMediaApplication})
-var sGetSipRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipRuleRequest, Members: &mGetSipRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSipRuleRequest})
-var sGetSipRuleRequest_SipRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRuleId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetSipRuleRequest_SipRuleId})
-var sGetSipRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSipRuleResponse, Members: &mGetSipRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSipRuleResponse})
-var sGetSipRuleResponse_SipRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRule", ID: &iSipRule, Members: &mSipRule, Type: smithy.ShapeTypeStructure, Ext: &eGetSipRuleResponse_SipRule})
-var sGetSpeakerSearchTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpeakerSearchTaskRequest, Members: &mGetSpeakerSearchTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSpeakerSearchTaskRequest})
-var sGetSpeakerSearchTaskRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetSpeakerSearchTaskRequest_VoiceConnectorId})
-var sGetSpeakerSearchTaskRequest_SpeakerSearchTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTaskId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetSpeakerSearchTaskRequest_SpeakerSearchTaskId})
-var sGetSpeakerSearchTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpeakerSearchTaskResponse, Members: &mGetSpeakerSearchTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSpeakerSearchTaskResponse})
-var sGetSpeakerSearchTaskResponse_SpeakerSearchTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTask", ID: &iSpeakerSearchTask, Members: &mSpeakerSearchTask, Type: smithy.ShapeTypeStructure, Ext: &eGetSpeakerSearchTaskResponse_SpeakerSearchTask})
-var sGetVoiceConnectorEmergencyCallingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorEmergencyCallingConfigurationRequest, Members: &mGetVoiceConnectorEmergencyCallingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorEmergencyCallingConfigurationRequest})
-var sGetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId})
-var sGetVoiceConnectorEmergencyCallingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorEmergencyCallingConfigurationResponse, Members: &mGetVoiceConnectorEmergencyCallingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorEmergencyCallingConfigurationResponse})
-var sGetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyCallingConfiguration", ID: &iEmergencyCallingConfiguration, Members: &mEmergencyCallingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration})
-var sGetVoiceConnectorExternalSystemsConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorExternalSystemsConfigurationRequest, Members: &mGetVoiceConnectorExternalSystemsConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorExternalSystemsConfigurationRequest})
-var sGetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId})
-var sGetVoiceConnectorExternalSystemsConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorExternalSystemsConfigurationResponse, Members: &mGetVoiceConnectorExternalSystemsConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorExternalSystemsConfigurationResponse})
-var sGetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalSystemsConfiguration", ID: &iExternalSystemsConfiguration, Members: &mExternalSystemsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration})
-var sGetVoiceConnectorGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorGroupRequest, Members: &mGetVoiceConnectorGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorGroupRequest})
-var sGetVoiceConnectorGroupRequest_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorGroupRequest_VoiceConnectorGroupId})
-var sGetVoiceConnectorGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorGroupResponse, Members: &mGetVoiceConnectorGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorGroupResponse})
-var sGetVoiceConnectorGroupResponse_VoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroup", ID: &iVoiceConnectorGroup, Members: &mVoiceConnectorGroup, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorGroupResponse_VoiceConnectorGroup})
-var sGetVoiceConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorRequest, Members: &mGetVoiceConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorRequest})
-var sGetVoiceConnectorRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorRequest_VoiceConnectorId})
-var sGetVoiceConnectorLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorLoggingConfigurationRequest, Members: &mGetVoiceConnectorLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorLoggingConfigurationRequest})
-var sGetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId})
-var sGetVoiceConnectorLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorLoggingConfigurationResponse, Members: &mGetVoiceConnectorLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorLoggingConfigurationResponse})
-var sGetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration})
-var sGetVoiceConnectorOriginationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorOriginationRequest, Members: &mGetVoiceConnectorOriginationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorOriginationRequest})
-var sGetVoiceConnectorOriginationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorOriginationRequest_VoiceConnectorId})
-var sGetVoiceConnectorOriginationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorOriginationResponse, Members: &mGetVoiceConnectorOriginationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorOriginationResponse})
-var sGetVoiceConnectorOriginationResponse_Origination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origination", ID: &iOrigination, Members: &mOrigination, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorOriginationResponse_Origination})
-var sGetVoiceConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorResponse, Members: &mGetVoiceConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorResponse})
-var sGetVoiceConnectorResponse_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnector, Members: &mVoiceConnector, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorResponse_VoiceConnector})
-var sGetVoiceConnectorProxyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorProxyRequest, Members: &mGetVoiceConnectorProxyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorProxyRequest})
-var sGetVoiceConnectorProxyRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorProxyRequest_VoiceConnectorId})
-var sGetVoiceConnectorProxyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorProxyResponse, Members: &mGetVoiceConnectorProxyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorProxyResponse})
-var sGetVoiceConnectorProxyResponse_Proxy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Proxy", ID: &iProxy, Members: &mProxy, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorProxyResponse_Proxy})
-var sGetVoiceConnectorStreamingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorStreamingConfigurationRequest, Members: &mGetVoiceConnectorStreamingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorStreamingConfigurationRequest})
-var sGetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId})
-var sGetVoiceConnectorStreamingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorStreamingConfigurationResponse, Members: &mGetVoiceConnectorStreamingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorStreamingConfigurationResponse})
-var sGetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingConfiguration", ID: &iStreamingConfiguration, Members: &mStreamingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration})
-var sGetVoiceConnectorTerminationHealthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorTerminationHealthRequest, Members: &mGetVoiceConnectorTerminationHealthRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorTerminationHealthRequest})
-var sGetVoiceConnectorTerminationHealthRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorTerminationHealthRequest_VoiceConnectorId})
-var sGetVoiceConnectorTerminationHealthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorTerminationHealthResponse, Members: &mGetVoiceConnectorTerminationHealthResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorTerminationHealthResponse})
-var sGetVoiceConnectorTerminationHealthResponse_TerminationHealth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationHealth", ID: &iTerminationHealth, Members: &mTerminationHealth, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorTerminationHealthResponse_TerminationHealth})
-var sGetVoiceConnectorTerminationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorTerminationRequest, Members: &mGetVoiceConnectorTerminationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorTerminationRequest})
-var sGetVoiceConnectorTerminationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceConnectorTerminationRequest_VoiceConnectorId})
-var sGetVoiceConnectorTerminationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceConnectorTerminationResponse, Members: &mGetVoiceConnectorTerminationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorTerminationResponse})
-var sGetVoiceConnectorTerminationResponse_Termination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Termination", ID: &iTermination, Members: &mTermination, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceConnectorTerminationResponse_Termination})
-var sGetVoiceProfileDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceProfileDomainRequest, Members: &mGetVoiceProfileDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceProfileDomainRequest})
-var sGetVoiceProfileDomainRequest_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceProfileDomainRequest_VoiceProfileDomainId})
-var sGetVoiceProfileDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceProfileDomainResponse, Members: &mGetVoiceProfileDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceProfileDomainResponse})
-var sGetVoiceProfileDomainResponse_VoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomain", ID: &iVoiceProfileDomain, Members: &mVoiceProfileDomain, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceProfileDomainResponse_VoiceProfileDomain})
-var sGetVoiceProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceProfileRequest, Members: &mGetVoiceProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceProfileRequest})
-var sGetVoiceProfileRequest_VoiceProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceProfileRequest_VoiceProfileId})
-var sGetVoiceProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceProfileResponse, Members: &mGetVoiceProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceProfileResponse})
-var sGetVoiceProfileResponse_VoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfile", ID: &iVoiceProfile, Members: &mVoiceProfile, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceProfileResponse_VoiceProfile})
-var sGetVoiceToneAnalysisTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceToneAnalysisTaskRequest, Members: &mGetVoiceToneAnalysisTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceToneAnalysisTaskRequest})
-var sGetVoiceToneAnalysisTaskRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceToneAnalysisTaskRequest_VoiceConnectorId})
-var sGetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceToneAnalysisTaskId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eGetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId})
-var sGetVoiceToneAnalysisTaskRequest_IsCaller = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsCaller", ID: &i_Boolean, Traits: &t113, Type: smithy.ShapeTypeBoolean, Ext: &eGetVoiceToneAnalysisTaskRequest_IsCaller})
-var sGetVoiceToneAnalysisTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVoiceToneAnalysisTaskResponse, Members: &mGetVoiceToneAnalysisTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceToneAnalysisTaskResponse})
-var sGetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceToneAnalysisTask", ID: &iVoiceToneAnalysisTask, Members: &mVoiceToneAnalysisTask, Type: smithy.ShapeTypeStructure, Ext: &eGetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask})
-var sListAvailableVoiceConnectorRegionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableVoiceConnectorRegionsResponse, Members: &mListAvailableVoiceConnectorRegionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAvailableVoiceConnectorRegionsResponse})
-var sListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorRegions", ID: &i_VoiceConnectorAwsRegionList, Members: &m_VoiceConnectorAwsRegionList, Type: smithy.ShapeTypeList, Ext: &eListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions})
-var sListPhoneNumberOrdersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumberOrdersRequest, Members: &mListPhoneNumberOrdersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumberOrdersRequest})
-var sListPhoneNumberOrdersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumberOrdersRequest_NextToken})
-var sListPhoneNumberOrdersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListPhoneNumberOrdersRequest_MaxResults})
-var sListPhoneNumberOrdersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumberOrdersResponse, Members: &mListPhoneNumberOrdersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumberOrdersResponse})
-var sListPhoneNumberOrdersResponse_PhoneNumberOrders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrders", ID: &i_PhoneNumberOrderList, Members: &m_PhoneNumberOrderList, Type: smithy.ShapeTypeList, Ext: &eListPhoneNumberOrdersResponse_PhoneNumberOrders})
-var sListPhoneNumberOrdersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumberOrdersResponse_NextToken})
-var sListPhoneNumbersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersRequest, Members: &mListPhoneNumbersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumbersRequest})
-var sListPhoneNumbersRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_String, Traits: &t116, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersRequest_Status})
-var sListPhoneNumbersRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Traits: &t117, Type: smithy.ShapeTypeEnum, Ext: &eListPhoneNumbersRequest_ProductType})
-var sListPhoneNumbersRequest_FilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterName", ID: &iPhoneNumberAssociationName, Members: &mPhoneNumberAssociationName, Traits: &t118, Type: smithy.ShapeTypeEnum, Ext: &eListPhoneNumbersRequest_FilterName})
-var sListPhoneNumbersRequest_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterValue", ID: &i_String, Traits: &t119, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersRequest_FilterValue})
-var sListPhoneNumbersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListPhoneNumbersRequest_MaxResults})
-var sListPhoneNumbersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersRequest_NextToken})
-var sListPhoneNumbersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersResponse, Members: &mListPhoneNumbersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumbersResponse})
-var sListPhoneNumbersResponse_PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumbers", ID: &i_PhoneNumberList, Members: &m_PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eListPhoneNumbersResponse_PhoneNumbers})
-var sListPhoneNumbersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersResponse_NextToken})
-var sListProxySessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxySessionsRequest, Members: &mListProxySessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProxySessionsRequest})
-var sListProxySessionsRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eListProxySessionsRequest_VoiceConnectorId})
-var sListProxySessionsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProxySessionStatus, Members: &mProxySessionStatus, Traits: &t116, Type: smithy.ShapeTypeEnum, Ext: &eListProxySessionsRequest_Status})
-var sListProxySessionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListProxySessionsRequest_NextToken})
-var sListProxySessionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListProxySessionsRequest_MaxResults})
-var sListProxySessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxySessionsResponse, Members: &mListProxySessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProxySessionsResponse})
-var sListProxySessionsResponse_ProxySessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySessions", ID: &i_ProxySessions, Members: &m_ProxySessions, Type: smithy.ShapeTypeList, Ext: &eListProxySessionsResponse_ProxySessions})
-var sListProxySessionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Type: smithy.ShapeTypeString, Ext: &eListProxySessionsResponse_NextToken})
-var sListSipMediaApplicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSipMediaApplicationsRequest, Members: &mListSipMediaApplicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSipMediaApplicationsRequest})
-var sListSipMediaApplicationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListSipMediaApplicationsRequest_MaxResults})
-var sListSipMediaApplicationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListSipMediaApplicationsRequest_NextToken})
-var sListSipMediaApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSipMediaApplicationsResponse, Members: &mListSipMediaApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSipMediaApplicationsResponse})
-var sListSipMediaApplicationsResponse_SipMediaApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplications", ID: &i_SipMediaApplicationList, Members: &m_SipMediaApplicationList, Type: smithy.ShapeTypeList, Ext: &eListSipMediaApplicationsResponse_SipMediaApplications})
-var sListSipMediaApplicationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Type: smithy.ShapeTypeString, Ext: &eListSipMediaApplicationsResponse_NextToken})
-var sListSipRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSipRulesRequest, Members: &mListSipRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSipRulesRequest})
-var sListSipRulesRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t120, Type: smithy.ShapeTypeString, Ext: &eListSipRulesRequest_SipMediaApplicationId})
-var sListSipRulesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListSipRulesRequest_MaxResults})
-var sListSipRulesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListSipRulesRequest_NextToken})
-var sListSipRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSipRulesResponse, Members: &mListSipRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSipRulesResponse})
-var sListSipRulesResponse_SipRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRules", ID: &i_SipRuleList, Members: &m_SipRuleList, Type: smithy.ShapeTypeList, Ext: &eListSipRulesResponse_SipRules})
-var sListSipRulesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Type: smithy.ShapeTypeString, Ext: &eListSipRulesResponse_NextToken})
-var sListSupportedPhoneNumberCountriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportedPhoneNumberCountriesRequest, Members: &mListSupportedPhoneNumberCountriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSupportedPhoneNumberCountriesRequest})
-var sListSupportedPhoneNumberCountriesRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Traits: &t117, Type: smithy.ShapeTypeEnum, Ext: &eListSupportedPhoneNumberCountriesRequest_ProductType})
-var sListSupportedPhoneNumberCountriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportedPhoneNumberCountriesResponse, Members: &mListSupportedPhoneNumberCountriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSupportedPhoneNumberCountriesResponse})
-var sListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberCountries", ID: &i_PhoneNumberCountriesList, Members: &m_PhoneNumberCountriesList, Type: smithy.ShapeTypeList, Ext: &eListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_Arn, Traits: &t121, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListVoiceConnectorGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorGroupsRequest, Members: &mListVoiceConnectorGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceConnectorGroupsRequest})
-var sListVoiceConnectorGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListVoiceConnectorGroupsRequest_NextToken})
-var sListVoiceConnectorGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListVoiceConnectorGroupsRequest_MaxResults})
-var sListVoiceConnectorGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorGroupsResponse, Members: &mListVoiceConnectorGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceConnectorGroupsResponse})
-var sListVoiceConnectorGroupsResponse_VoiceConnectorGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroups", ID: &i_VoiceConnectorGroupList, Members: &m_VoiceConnectorGroupList, Type: smithy.ShapeTypeList, Ext: &eListVoiceConnectorGroupsResponse_VoiceConnectorGroups})
-var sListVoiceConnectorGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListVoiceConnectorGroupsResponse_NextToken})
-var sListVoiceConnectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorsRequest, Members: &mListVoiceConnectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceConnectorsRequest})
-var sListVoiceConnectorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListVoiceConnectorsRequest_NextToken})
-var sListVoiceConnectorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListVoiceConnectorsRequest_MaxResults})
-var sListVoiceConnectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorsResponse, Members: &mListVoiceConnectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceConnectorsResponse})
-var sListVoiceConnectorsResponse_VoiceConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectors", ID: &i_VoiceConnectorList, Members: &m_VoiceConnectorList, Type: smithy.ShapeTypeList, Ext: &eListVoiceConnectorsResponse_VoiceConnectors})
-var sListVoiceConnectorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListVoiceConnectorsResponse_NextToken})
-var sListVoiceConnectorTerminationCredentialsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorTerminationCredentialsRequest, Members: &mListVoiceConnectorTerminationCredentialsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceConnectorTerminationCredentialsRequest})
-var sListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId})
-var sListVoiceConnectorTerminationCredentialsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceConnectorTerminationCredentialsResponse, Members: &mListVoiceConnectorTerminationCredentialsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceConnectorTerminationCredentialsResponse})
-var sListVoiceConnectorTerminationCredentialsResponse_Usernames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Usernames", ID: &i_SensitiveStringList, Members: &m_SensitiveStringList, Type: smithy.ShapeTypeList, Ext: &eListVoiceConnectorTerminationCredentialsResponse_Usernames})
-var sListVoiceProfileDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceProfileDomainsRequest, Members: &mListVoiceProfileDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceProfileDomainsRequest})
-var sListVoiceProfileDomainsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListVoiceProfileDomainsRequest_NextToken})
-var sListVoiceProfileDomainsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListVoiceProfileDomainsRequest_MaxResults})
-var sListVoiceProfileDomainsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceProfileDomainsResponse, Members: &mListVoiceProfileDomainsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceProfileDomainsResponse})
-var sListVoiceProfileDomainsResponse_VoiceProfileDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomains", ID: &i_VoiceProfileDomainSummaryList, Members: &m_VoiceProfileDomainSummaryList, Type: smithy.ShapeTypeList, Ext: &eListVoiceProfileDomainsResponse_VoiceProfileDomains})
-var sListVoiceProfileDomainsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListVoiceProfileDomainsResponse_NextToken})
-var sListVoiceProfilesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceProfilesRequest, Members: &mListVoiceProfilesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceProfilesRequest})
-var sListVoiceProfilesRequest_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Traits: &t122, Type: smithy.ShapeTypeString, Ext: &eListVoiceProfilesRequest_VoiceProfileDomainId})
-var sListVoiceProfilesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListVoiceProfilesRequest_NextToken})
-var sListVoiceProfilesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eListVoiceProfilesRequest_MaxResults})
-var sListVoiceProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVoiceProfilesResponse, Members: &mListVoiceProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVoiceProfilesResponse})
-var sListVoiceProfilesResponse_VoiceProfiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfiles", ID: &i_VoiceProfileSummaryList, Members: &m_VoiceProfileSummaryList, Type: smithy.ShapeTypeList, Ext: &eListVoiceProfilesResponse_VoiceProfiles})
-var sListVoiceProfilesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListVoiceProfilesResponse_NextToken})
-var sPutSipMediaApplicationAlexaSkillConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSipMediaApplicationAlexaSkillConfigurationRequest, Members: &mPutSipMediaApplicationAlexaSkillConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationAlexaSkillConfigurationRequest})
-var sPutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId})
-var sPutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationAlexaSkillConfiguration", ID: &iSipMediaApplicationAlexaSkillConfiguration, Members: &mSipMediaApplicationAlexaSkillConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration})
-var sPutSipMediaApplicationAlexaSkillConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSipMediaApplicationAlexaSkillConfigurationResponse, Members: &mPutSipMediaApplicationAlexaSkillConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationAlexaSkillConfigurationResponse})
-var sPutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationAlexaSkillConfiguration", ID: &iSipMediaApplicationAlexaSkillConfiguration, Members: &mSipMediaApplicationAlexaSkillConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration})
-var sPutSipMediaApplicationLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSipMediaApplicationLoggingConfigurationRequest, Members: &mPutSipMediaApplicationLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationLoggingConfigurationRequest})
-var sPutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId})
-var sPutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationLoggingConfiguration", ID: &iSipMediaApplicationLoggingConfiguration, Members: &mSipMediaApplicationLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration})
-var sPutSipMediaApplicationLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSipMediaApplicationLoggingConfigurationResponse, Members: &mPutSipMediaApplicationLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationLoggingConfigurationResponse})
-var sPutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationLoggingConfiguration", ID: &iSipMediaApplicationLoggingConfiguration, Members: &mSipMediaApplicationLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration})
-var sPutVoiceConnectorEmergencyCallingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorEmergencyCallingConfigurationRequest, Members: &mPutVoiceConnectorEmergencyCallingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorEmergencyCallingConfigurationRequest})
-var sPutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId})
-var sPutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyCallingConfiguration", ID: &iEmergencyCallingConfiguration, Members: &mEmergencyCallingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration})
-var sPutVoiceConnectorEmergencyCallingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorEmergencyCallingConfigurationResponse, Members: &mPutVoiceConnectorEmergencyCallingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorEmergencyCallingConfigurationResponse})
-var sPutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyCallingConfiguration", ID: &iEmergencyCallingConfiguration, Members: &mEmergencyCallingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration})
-var sPutVoiceConnectorExternalSystemsConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorExternalSystemsConfigurationRequest, Members: &mPutVoiceConnectorExternalSystemsConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorExternalSystemsConfigurationRequest})
-var sPutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId})
-var sPutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionBorderControllerTypes", ID: &i_SessionBorderControllerTypeList, Members: &m_SessionBorderControllerTypeList, Type: smithy.ShapeTypeList, Ext: &ePutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes})
-var sPutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactCenterSystemTypes", ID: &i_ContactCenterSystemTypeList, Members: &m_ContactCenterSystemTypeList, Type: smithy.ShapeTypeList, Ext: &ePutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes})
-var sPutVoiceConnectorExternalSystemsConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorExternalSystemsConfigurationResponse, Members: &mPutVoiceConnectorExternalSystemsConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorExternalSystemsConfigurationResponse})
-var sPutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalSystemsConfiguration", ID: &iExternalSystemsConfiguration, Members: &mExternalSystemsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration})
-var sPutVoiceConnectorLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorLoggingConfigurationRequest, Members: &mPutVoiceConnectorLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorLoggingConfigurationRequest})
-var sPutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId})
-var sPutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration})
-var sPutVoiceConnectorLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorLoggingConfigurationResponse, Members: &mPutVoiceConnectorLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorLoggingConfigurationResponse})
-var sPutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration})
-var sPutVoiceConnectorOriginationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorOriginationRequest, Members: &mPutVoiceConnectorOriginationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorOriginationRequest})
-var sPutVoiceConnectorOriginationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorOriginationRequest_VoiceConnectorId})
-var sPutVoiceConnectorOriginationRequest_Origination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origination", ID: &iOrigination, Members: &mOrigination, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorOriginationRequest_Origination})
-var sPutVoiceConnectorOriginationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorOriginationResponse, Members: &mPutVoiceConnectorOriginationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorOriginationResponse})
-var sPutVoiceConnectorOriginationResponse_Origination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origination", ID: &iOrigination, Members: &mOrigination, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorOriginationResponse_Origination})
-var sPutVoiceConnectorProxyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorProxyRequest, Members: &mPutVoiceConnectorProxyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorProxyRequest})
-var sPutVoiceConnectorProxyRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorProxyRequest_VoiceConnectorId})
-var sPutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultSessionExpiryMinutes", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &ePutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes})
-var sPutVoiceConnectorProxyRequest_PhoneNumberPoolCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberPoolCountries", ID: &i_CountryList, Members: &m_CountryList, Type: smithy.ShapeTypeList, Ext: &ePutVoiceConnectorProxyRequest_PhoneNumberPoolCountries})
-var sPutVoiceConnectorProxyRequest_FallBackPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FallBackPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorProxyRequest_FallBackPhoneNumber})
-var sPutVoiceConnectorProxyRequest_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutVoiceConnectorProxyRequest_Disabled})
-var sPutVoiceConnectorProxyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorProxyResponse, Members: &mPutVoiceConnectorProxyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorProxyResponse})
-var sPutVoiceConnectorProxyResponse_Proxy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Proxy", ID: &iProxy, Members: &mProxy, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorProxyResponse_Proxy})
-var sPutVoiceConnectorStreamingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorStreamingConfigurationRequest, Members: &mPutVoiceConnectorStreamingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorStreamingConfigurationRequest})
-var sPutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId})
-var sPutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingConfiguration", ID: &iStreamingConfiguration, Members: &mStreamingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration})
-var sPutVoiceConnectorStreamingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorStreamingConfigurationResponse, Members: &mPutVoiceConnectorStreamingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorStreamingConfigurationResponse})
-var sPutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingConfiguration", ID: &iStreamingConfiguration, Members: &mStreamingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration})
-var sPutVoiceConnectorTerminationCredentialsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorTerminationCredentialsRequest, Members: &mPutVoiceConnectorTerminationCredentialsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorTerminationCredentialsRequest})
-var sPutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId})
-var sPutVoiceConnectorTerminationCredentialsRequest_Credentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Credentials", ID: &i_CredentialList, Members: &m_CredentialList, Type: smithy.ShapeTypeList, Ext: &ePutVoiceConnectorTerminationCredentialsRequest_Credentials})
-var sPutVoiceConnectorTerminationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorTerminationRequest, Members: &mPutVoiceConnectorTerminationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorTerminationRequest})
-var sPutVoiceConnectorTerminationRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &ePutVoiceConnectorTerminationRequest_VoiceConnectorId})
-var sPutVoiceConnectorTerminationRequest_Termination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Termination", ID: &iTermination, Members: &mTermination, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorTerminationRequest_Termination})
-var sPutVoiceConnectorTerminationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVoiceConnectorTerminationResponse, Members: &mPutVoiceConnectorTerminationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorTerminationResponse})
-var sPutVoiceConnectorTerminationResponse_Termination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Termination", ID: &iTermination, Members: &mTermination, Type: smithy.ShapeTypeStructure, Ext: &ePutVoiceConnectorTerminationResponse_Termination})
-var sRestorePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestorePhoneNumberRequest, Members: &mRestorePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestorePhoneNumberRequest})
-var sRestorePhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t112, Type: smithy.ShapeTypeString, Ext: &eRestorePhoneNumberRequest_PhoneNumberId})
-var sRestorePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestorePhoneNumberResponse, Members: &mRestorePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestorePhoneNumberResponse})
-var sRestorePhoneNumberResponse_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eRestorePhoneNumberResponse_PhoneNumber})
-var sSearchAvailablePhoneNumbersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchAvailablePhoneNumbersRequest, Members: &mSearchAvailablePhoneNumbersRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchAvailablePhoneNumbersRequest})
-var sSearchAvailablePhoneNumbersRequest_AreaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaCode", ID: &i_String, Traits: &t123, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_AreaCode})
-var sSearchAvailablePhoneNumbersRequest_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_String, Traits: &t124, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_City})
-var sSearchAvailablePhoneNumbersRequest_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_Alpha2CountryCode, Traits: &t125, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_Country})
-var sSearchAvailablePhoneNumbersRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Traits: &t126, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_State})
-var sSearchAvailablePhoneNumbersRequest_TollFreePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TollFreePrefix", ID: &i_TollFreePrefix, Traits: &t127, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_TollFreePrefix})
-var sSearchAvailablePhoneNumbersRequest_PhoneNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberType", ID: &iPhoneNumberType, Members: &mPhoneNumberType, Traits: &t128, Type: smithy.ShapeTypeEnum, Ext: &eSearchAvailablePhoneNumbersRequest_PhoneNumberType})
-var sSearchAvailablePhoneNumbersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PhoneNumberMaxResults, Traits: &t115, Type: smithy.ShapeTypeInteger, Ext: &eSearchAvailablePhoneNumbersRequest_MaxResults})
-var sSearchAvailablePhoneNumbersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_NextToken})
-var sSearchAvailablePhoneNumbersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchAvailablePhoneNumbersResponse, Members: &mSearchAvailablePhoneNumbersResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchAvailablePhoneNumbersResponse})
-var sSearchAvailablePhoneNumbersResponse_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eSearchAvailablePhoneNumbersResponse_E164PhoneNumbers})
-var sSearchAvailablePhoneNumbersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersResponse_NextToken})
-var sStartSpeakerSearchTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeakerSearchTaskRequest, Members: &mStartSpeakerSearchTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeakerSearchTaskRequest})
-var sStartSpeakerSearchTaskRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eStartSpeakerSearchTaskRequest_VoiceConnectorId})
-var sStartSpeakerSearchTaskRequest_TransactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eStartSpeakerSearchTaskRequest_TransactionId})
-var sStartSpeakerSearchTaskRequest_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eStartSpeakerSearchTaskRequest_VoiceProfileDomainId})
-var sStartSpeakerSearchTaskRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestId, Type: smithy.ShapeTypeString, Ext: &eStartSpeakerSearchTaskRequest_ClientRequestToken})
-var sStartSpeakerSearchTaskRequest_CallLeg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallLeg", ID: &iCallLegType, Members: &mCallLegType, Type: smithy.ShapeTypeEnum, Ext: &eStartSpeakerSearchTaskRequest_CallLeg})
-var sStartSpeakerSearchTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSpeakerSearchTaskResponse, Members: &mStartSpeakerSearchTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeakerSearchTaskResponse})
-var sStartSpeakerSearchTaskResponse_SpeakerSearchTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTask", ID: &iSpeakerSearchTask, Members: &mSpeakerSearchTask, Type: smithy.ShapeTypeStructure, Ext: &eStartSpeakerSearchTaskResponse_SpeakerSearchTask})
-var sStartVoiceToneAnalysisTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVoiceToneAnalysisTaskRequest, Members: &mStartVoiceToneAnalysisTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartVoiceToneAnalysisTaskRequest})
-var sStartVoiceToneAnalysisTaskRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eStartVoiceToneAnalysisTaskRequest_VoiceConnectorId})
-var sStartVoiceToneAnalysisTaskRequest_TransactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eStartVoiceToneAnalysisTaskRequest_TransactionId})
-var sStartVoiceToneAnalysisTaskRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eStartVoiceToneAnalysisTaskRequest_LanguageCode})
-var sStartVoiceToneAnalysisTaskRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestId, Type: smithy.ShapeTypeString, Ext: &eStartVoiceToneAnalysisTaskRequest_ClientRequestToken})
-var sStartVoiceToneAnalysisTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartVoiceToneAnalysisTaskResponse, Members: &mStartVoiceToneAnalysisTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartVoiceToneAnalysisTaskResponse})
-var sStartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceToneAnalysisTask", ID: &iVoiceToneAnalysisTask, Members: &mVoiceToneAnalysisTask, Type: smithy.ShapeTypeStructure, Ext: &eStartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask})
-var sStopSpeakerSearchTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSpeakerSearchTaskRequest, Members: &mStopSpeakerSearchTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopSpeakerSearchTaskRequest})
-var sStopSpeakerSearchTaskRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eStopSpeakerSearchTaskRequest_VoiceConnectorId})
-var sStopSpeakerSearchTaskRequest_SpeakerSearchTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTaskId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eStopSpeakerSearchTaskRequest_SpeakerSearchTaskId})
-var sStopVoiceToneAnalysisTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopVoiceToneAnalysisTaskRequest, Members: &mStopVoiceToneAnalysisTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopVoiceToneAnalysisTaskRequest})
-var sStopVoiceToneAnalysisTaskRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eStopVoiceToneAnalysisTaskRequest_VoiceConnectorId})
-var sStopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceToneAnalysisTaskId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eStopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_Arn, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateGlobalSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGlobalSettingsRequest, Members: &mUpdateGlobalSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGlobalSettingsRequest})
-var sUpdateGlobalSettingsRequest_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnectorSettings, Members: &mVoiceConnectorSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGlobalSettingsRequest_VoiceConnector})
-var sUpdatePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberRequest, Members: &mUpdatePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberRequest})
-var sUpdatePhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_SensitiveNonEmptyString, Traits: &t112, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequest_PhoneNumberId})
-var sUpdatePhoneNumberRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePhoneNumberRequest_ProductType})
-var sUpdatePhoneNumberRequest_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequest_CallingName})
-var sUpdatePhoneNumberRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PhoneNumberName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequest_Name})
-var sUpdatePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberResponse, Members: &mUpdatePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberResponse})
-var sUpdatePhoneNumberResponse_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberResponse_PhoneNumber})
-var sUpdatePhoneNumberSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberSettingsRequest, Members: &mUpdatePhoneNumberSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberSettingsRequest})
-var sUpdatePhoneNumberSettingsRequest_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberSettingsRequest_CallingName})
-var sUpdateProxySessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxySessionRequest, Members: &mUpdateProxySessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxySessionRequest})
-var sUpdateProxySessionRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateProxySessionRequest_VoiceConnectorId})
-var sUpdateProxySessionRequest_ProxySessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySessionId", ID: &i_NonEmptyString128, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateProxySessionRequest_ProxySessionId})
-var sUpdateProxySessionRequest_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &i_CapabilityList, Members: &m_CapabilityList, Type: smithy.ShapeTypeList, Ext: &eUpdateProxySessionRequest_Capabilities})
-var sUpdateProxySessionRequest_ExpiryMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryMinutes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProxySessionRequest_ExpiryMinutes})
-var sUpdateProxySessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxySessionResponse, Members: &mUpdateProxySessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxySessionResponse})
-var sUpdateProxySessionResponse_ProxySession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxySession", ID: &iProxySession, Members: &mProxySession, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxySessionResponse_ProxySession})
-var sUpdateSipMediaApplicationCallRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipMediaApplicationCallRequest, Members: &mUpdateSipMediaApplicationCallRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipMediaApplicationCallRequest})
-var sUpdateSipMediaApplicationCallRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateSipMediaApplicationCallRequest_SipMediaApplicationId})
-var sUpdateSipMediaApplicationCallRequest_TransactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateSipMediaApplicationCallRequest_TransactionId})
-var sUpdateSipMediaApplicationCallRequest_Arguments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arguments", ID: &i_SMAUpdateCallArgumentsMap, Members: &m_SMAUpdateCallArgumentsMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateSipMediaApplicationCallRequest_Arguments})
-var sUpdateSipMediaApplicationCallResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipMediaApplicationCallResponse, Members: &mUpdateSipMediaApplicationCallResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipMediaApplicationCallResponse})
-var sUpdateSipMediaApplicationCallResponse_SipMediaApplicationCall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationCall", ID: &iSipMediaApplicationCall, Members: &mSipMediaApplicationCall, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipMediaApplicationCallResponse_SipMediaApplicationCall})
-var sUpdateSipMediaApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipMediaApplicationRequest, Members: &mUpdateSipMediaApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipMediaApplicationRequest})
-var sUpdateSipMediaApplicationRequest_SipMediaApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateSipMediaApplicationRequest_SipMediaApplicationId})
-var sUpdateSipMediaApplicationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SipMediaApplicationName, Type: smithy.ShapeTypeString, Ext: &eUpdateSipMediaApplicationRequest_Name})
-var sUpdateSipMediaApplicationRequest_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_SipMediaApplicationEndpointList, Members: &m_SipMediaApplicationEndpointList, Type: smithy.ShapeTypeList, Ext: &eUpdateSipMediaApplicationRequest_Endpoints})
-var sUpdateSipMediaApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipMediaApplicationResponse, Members: &mUpdateSipMediaApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipMediaApplicationResponse})
-var sUpdateSipMediaApplicationResponse_SipMediaApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplication", ID: &iSipMediaApplication, Members: &mSipMediaApplication, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipMediaApplicationResponse_SipMediaApplication})
-var sUpdateSipRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipRuleRequest, Members: &mUpdateSipRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipRuleRequest})
-var sUpdateSipRuleRequest_SipRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRuleId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateSipRuleRequest_SipRuleId})
-var sUpdateSipRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SipRuleName, Type: smithy.ShapeTypeString, Ext: &eUpdateSipRuleRequest_Name})
-var sUpdateSipRuleRequest_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSipRuleRequest_Disabled})
-var sUpdateSipRuleRequest_TargetApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetApplications", ID: &i_SipRuleTargetApplicationList, Members: &m_SipRuleTargetApplicationList, Type: smithy.ShapeTypeList, Ext: &eUpdateSipRuleRequest_TargetApplications})
-var sUpdateSipRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSipRuleResponse, Members: &mUpdateSipRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipRuleResponse})
-var sUpdateSipRuleResponse_SipRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRule", ID: &iSipRule, Members: &mSipRule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSipRuleResponse_SipRule})
-var sUpdateVoiceConnectorGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceConnectorGroupRequest, Members: &mUpdateVoiceConnectorGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceConnectorGroupRequest})
-var sUpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &i_NonEmptyString, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId})
-var sUpdateVoiceConnectorGroupRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceConnectorGroupName, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceConnectorGroupRequest_Name})
-var sUpdateVoiceConnectorGroupRequest_VoiceConnectorItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorItems", ID: &i_VoiceConnectorItemList, Members: &m_VoiceConnectorItemList, Type: smithy.ShapeTypeList, Ext: &eUpdateVoiceConnectorGroupRequest_VoiceConnectorItems})
-var sUpdateVoiceConnectorGroupRequest_CallDistributionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallDistributionType", ID: &iCallDistributionType, Members: &mCallDistributionType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateVoiceConnectorGroupRequest_CallDistributionType})
-var sUpdateVoiceConnectorGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceConnectorGroupResponse, Members: &mUpdateVoiceConnectorGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceConnectorGroupResponse})
-var sUpdateVoiceConnectorGroupResponse_VoiceConnectorGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroup", ID: &iVoiceConnectorGroup, Members: &mVoiceConnectorGroup, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceConnectorGroupResponse_VoiceConnectorGroup})
-var sUpdateVoiceConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceConnectorRequest, Members: &mUpdateVoiceConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceConnectorRequest})
-var sUpdateVoiceConnectorRequest_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &i_VoiceConnectorId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceConnectorRequest_VoiceConnectorId})
-var sUpdateVoiceConnectorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceConnectorName, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceConnectorRequest_Name})
-var sUpdateVoiceConnectorRequest_RequireEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequireEncryption", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateVoiceConnectorRequest_RequireEncryption})
-var sUpdateVoiceConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceConnectorResponse, Members: &mUpdateVoiceConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceConnectorResponse})
-var sUpdateVoiceConnectorResponse_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnector, Members: &mVoiceConnector, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceConnectorResponse_VoiceConnector})
-var sUpdateVoiceProfileDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceProfileDomainRequest, Members: &mUpdateVoiceProfileDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceProfileDomainRequest})
-var sUpdateVoiceProfileDomainRequest_VoiceProfileDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomainId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceProfileDomainRequest_VoiceProfileDomainId})
-var sUpdateVoiceProfileDomainRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_VoiceProfileDomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceProfileDomainRequest_Name})
-var sUpdateVoiceProfileDomainRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_VoiceProfileDomainDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceProfileDomainRequest_Description})
-var sUpdateVoiceProfileDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceProfileDomainResponse, Members: &mUpdateVoiceProfileDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceProfileDomainResponse})
-var sUpdateVoiceProfileDomainResponse_VoiceProfileDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileDomain", ID: &iVoiceProfileDomain, Members: &mVoiceProfileDomain, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceProfileDomainResponse_VoiceProfileDomain})
-var sUpdateVoiceProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceProfileRequest, Members: &mUpdateVoiceProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceProfileRequest})
-var sUpdateVoiceProfileRequest_VoiceProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfileId", ID: &i_NonEmptyString256, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceProfileRequest_VoiceProfileId})
-var sUpdateVoiceProfileRequest_SpeakerSearchTaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerSearchTaskId", ID: &i_NonEmptyString256, Type: smithy.ShapeTypeString, Ext: &eUpdateVoiceProfileRequest_SpeakerSearchTaskId})
-var sUpdateVoiceProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVoiceProfileResponse, Members: &mUpdateVoiceProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceProfileResponse})
-var sUpdateVoiceProfileResponse_VoiceProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceProfile", ID: &iVoiceProfile, Members: &mVoiceProfile, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVoiceProfileResponse_VoiceProfile})
-var sValidateE911AddressRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateE911AddressRequest, Members: &mValidateE911AddressRequest, Type: smithy.ShapeTypeStructure, Ext: &eValidateE911AddressRequest})
-var sValidateE911AddressRequest_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsAccountId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_AwsAccountId})
-var sValidateE911AddressRequest_StreetNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreetNumber", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_StreetNumber})
-var sValidateE911AddressRequest_StreetInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreetInfo", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_StreetInfo})
-var sValidateE911AddressRequest_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_City})
-var sValidateE911AddressRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_State})
-var sValidateE911AddressRequest_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_Country})
-var sValidateE911AddressRequest_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_SensitiveNonEmptyString, Traits: &t97, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressRequest_PostalCode})
-var sValidateE911AddressResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateE911AddressResponse, Members: &mValidateE911AddressResponse, Type: smithy.ShapeTypeStructure, Ext: &eValidateE911AddressResponse})
-var sValidateE911AddressResponse_ValidationResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationResult", ID: &i_ValidationResult, Type: smithy.ShapeTypeInteger, Ext: &eValidateE911AddressResponse_ValidationResult})
-var sValidateE911AddressResponse_AddressExternalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressExternalId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidateE911AddressResponse_AddressExternalId})
-var sValidateE911AddressResponse_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eValidateE911AddressResponse_Address})
-var sValidateE911AddressResponse_CandidateAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CandidateAddressList", ID: &i_CandidateAddressList, Members: &m_CandidateAddressList, Type: smithy.ShapeTypeList, Ext: &eValidateE911AddressResponse_CandidateAddressList})
-
-var AssociatePhoneNumbersWithVoiceConnector = &sAssociatePhoneNumbersWithVoiceConnector
-
-var AssociatePhoneNumbersWithVoiceConnectorGroup = &sAssociatePhoneNumbersWithVoiceConnectorGroup
-
-var BatchDeletePhoneNumber = &sBatchDeletePhoneNumber
-
-var BatchUpdatePhoneNumber = &sBatchUpdatePhoneNumber
-
-var CreatePhoneNumberOrder = &sCreatePhoneNumberOrder
-
-var CreateProxySession = &sCreateProxySession
-
-var CreateSipMediaApplication = &sCreateSipMediaApplication
-
-var CreateSipMediaApplicationCall = &sCreateSipMediaApplicationCall
-
-var CreateSipRule = &sCreateSipRule
-
-var CreateVoiceConnector = &sCreateVoiceConnector
-
-var CreateVoiceConnectorGroup = &sCreateVoiceConnectorGroup
-
-var CreateVoiceProfile = &sCreateVoiceProfile
-
-var CreateVoiceProfileDomain = &sCreateVoiceProfileDomain
-
-var DeletePhoneNumber = &sDeletePhoneNumber
-
-var DeleteProxySession = &sDeleteProxySession
-
-var DeleteSipMediaApplication = &sDeleteSipMediaApplication
-
-var DeleteSipRule = &sDeleteSipRule
-
-var DeleteVoiceConnector = &sDeleteVoiceConnector
-
-var DeleteVoiceConnectorEmergencyCallingConfiguration = &sDeleteVoiceConnectorEmergencyCallingConfiguration
-
-var DeleteVoiceConnectorExternalSystemsConfiguration = &sDeleteVoiceConnectorExternalSystemsConfiguration
-
-var DeleteVoiceConnectorGroup = &sDeleteVoiceConnectorGroup
-
-var DeleteVoiceConnectorOrigination = &sDeleteVoiceConnectorOrigination
-
-var DeleteVoiceConnectorProxy = &sDeleteVoiceConnectorProxy
-
-var DeleteVoiceConnectorStreamingConfiguration = &sDeleteVoiceConnectorStreamingConfiguration
-
-var DeleteVoiceConnectorTermination = &sDeleteVoiceConnectorTermination
-
-var DeleteVoiceConnectorTerminationCredentials = &sDeleteVoiceConnectorTerminationCredentials
-
-var DeleteVoiceProfile = &sDeleteVoiceProfile
-
-var DeleteVoiceProfileDomain = &sDeleteVoiceProfileDomain
-
-var DisassociatePhoneNumbersFromVoiceConnector = &sDisassociatePhoneNumbersFromVoiceConnector
-
-var DisassociatePhoneNumbersFromVoiceConnectorGroup = &sDisassociatePhoneNumbersFromVoiceConnectorGroup
-
-var GetGlobalSettings = &sGetGlobalSettings
-
-var GetPhoneNumber = &sGetPhoneNumber
-
-var GetPhoneNumberOrder = &sGetPhoneNumberOrder
-
-var GetPhoneNumberSettings = &sGetPhoneNumberSettings
-
-var GetProxySession = &sGetProxySession
-
-var GetSipMediaApplication = &sGetSipMediaApplication
-
-var GetSipMediaApplicationAlexaSkillConfiguration = &sGetSipMediaApplicationAlexaSkillConfiguration
-
-var GetSipMediaApplicationLoggingConfiguration = &sGetSipMediaApplicationLoggingConfiguration
-
-var GetSipRule = &sGetSipRule
-
-var GetSpeakerSearchTask = &sGetSpeakerSearchTask
-
-var GetVoiceConnector = &sGetVoiceConnector
-
-var GetVoiceConnectorEmergencyCallingConfiguration = &sGetVoiceConnectorEmergencyCallingConfiguration
-
-var GetVoiceConnectorExternalSystemsConfiguration = &sGetVoiceConnectorExternalSystemsConfiguration
-
-var GetVoiceConnectorGroup = &sGetVoiceConnectorGroup
-
-var GetVoiceConnectorLoggingConfiguration = &sGetVoiceConnectorLoggingConfiguration
-
-var GetVoiceConnectorOrigination = &sGetVoiceConnectorOrigination
-
-var GetVoiceConnectorProxy = &sGetVoiceConnectorProxy
-
-var GetVoiceConnectorStreamingConfiguration = &sGetVoiceConnectorStreamingConfiguration
-
-var GetVoiceConnectorTermination = &sGetVoiceConnectorTermination
-
-var GetVoiceConnectorTerminationHealth = &sGetVoiceConnectorTerminationHealth
-
-var GetVoiceProfile = &sGetVoiceProfile
-
-var GetVoiceProfileDomain = &sGetVoiceProfileDomain
-
-var GetVoiceToneAnalysisTask = &sGetVoiceToneAnalysisTask
-
-var ListAvailableVoiceConnectorRegions = &sListAvailableVoiceConnectorRegions
-
-var ListPhoneNumberOrders = &sListPhoneNumberOrders
-
-var ListPhoneNumbers = &sListPhoneNumbers
-
-var ListProxySessions = &sListProxySessions
-
-var ListSipMediaApplications = &sListSipMediaApplications
-
-var ListSipRules = &sListSipRules
-
-var ListSupportedPhoneNumberCountries = &sListSupportedPhoneNumberCountries
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVoiceConnectorGroups = &sListVoiceConnectorGroups
-
-var ListVoiceConnectors = &sListVoiceConnectors
-
-var ListVoiceConnectorTerminationCredentials = &sListVoiceConnectorTerminationCredentials
-
-var ListVoiceProfileDomains = &sListVoiceProfileDomains
-
-var ListVoiceProfiles = &sListVoiceProfiles
-
-var PutSipMediaApplicationAlexaSkillConfiguration = &sPutSipMediaApplicationAlexaSkillConfiguration
-
-var PutSipMediaApplicationLoggingConfiguration = &sPutSipMediaApplicationLoggingConfiguration
-
-var PutVoiceConnectorEmergencyCallingConfiguration = &sPutVoiceConnectorEmergencyCallingConfiguration
-
-var PutVoiceConnectorExternalSystemsConfiguration = &sPutVoiceConnectorExternalSystemsConfiguration
-
-var PutVoiceConnectorLoggingConfiguration = &sPutVoiceConnectorLoggingConfiguration
-
-var PutVoiceConnectorOrigination = &sPutVoiceConnectorOrigination
-
-var PutVoiceConnectorProxy = &sPutVoiceConnectorProxy
-
-var PutVoiceConnectorStreamingConfiguration = &sPutVoiceConnectorStreamingConfiguration
-
-var PutVoiceConnectorTermination = &sPutVoiceConnectorTermination
-
-var PutVoiceConnectorTerminationCredentials = &sPutVoiceConnectorTerminationCredentials
-
-var RestorePhoneNumber = &sRestorePhoneNumber
-
-var SearchAvailablePhoneNumbers = &sSearchAvailablePhoneNumbers
-
-var StartSpeakerSearchTask = &sStartSpeakerSearchTask
-
-var StartVoiceToneAnalysisTask = &sStartVoiceToneAnalysisTask
-
-var StopSpeakerSearchTask = &sStopSpeakerSearchTask
-
-var StopVoiceToneAnalysisTask = &sStopVoiceToneAnalysisTask
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateGlobalSettings = &sUpdateGlobalSettings
-
-var UpdatePhoneNumber = &sUpdatePhoneNumber
-
-var UpdatePhoneNumberSettings = &sUpdatePhoneNumberSettings
-
-var UpdateProxySession = &sUpdateProxySession
-
-var UpdateSipMediaApplication = &sUpdateSipMediaApplication
-
-var UpdateSipMediaApplicationCall = &sUpdateSipMediaApplicationCall
-
-var UpdateSipRule = &sUpdateSipRule
-
-var UpdateVoiceConnector = &sUpdateVoiceConnector
-
-var UpdateVoiceConnectorGroup = &sUpdateVoiceConnectorGroup
-
-var UpdateVoiceProfile = &sUpdateVoiceProfile
-
-var UpdateVoiceProfileDomain = &sUpdateVoiceProfileDomain
-
-var ValidateE911Address = &sValidateE911Address
-
-var _ChimeSDKTelephonyService = &s_ChimeSDKTelephonyService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Code = &sAccessDeniedException_Code
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var Address = &sAddress
-var Address_streetName = &sAddress_streetName
-var Address_streetSuffix = &sAddress_streetSuffix
-var Address_postDirectional = &sAddress_postDirectional
-var Address_preDirectional = &sAddress_preDirectional
-var Address_streetNumber = &sAddress_streetNumber
-var Address_city = &sAddress_city
-var Address_state = &sAddress_state
-var Address_postalCode = &sAddress_postalCode
-var Address_postalCodePlus4 = &sAddress_postalCodePlus4
-var Address_country = &sAddress_country
-
-var _AlexaSkillId = &s_AlexaSkillId
-
-var _AlexaSkillIdList = &s_AlexaSkillIdList
-var _AlexaSkillIdList_member = &s_AlexaSkillIdList_member
-
-var AlexaSkillStatus = &sAlexaSkillStatus
-var AlexaSkillStatus_ACTIVE = &sAlexaSkillStatus_ACTIVE
-var AlexaSkillStatus_INACTIVE = &sAlexaSkillStatus_INACTIVE
-
-var _Alpha2CountryCode = &s_Alpha2CountryCode
-
-var _AreaCode = &s_AreaCode
-
-var _Arn = &s_Arn
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_Code = &sBadRequestException_Code
-var BadRequestException_Message = &sBadRequestException_Message
-
-var _Boolean = &s_Boolean
-
-var CallDetails = &sCallDetails
-var CallDetails_VoiceConnectorId = &sCallDetails_VoiceConnectorId
-var CallDetails_TransactionId = &sCallDetails_TransactionId
-var CallDetails_IsCaller = &sCallDetails_IsCaller
-
-var CallDistributionType = &sCallDistributionType
-var CallDistributionType_PriorityWeightedDistribution = &sCallDistributionType_PriorityWeightedDistribution
-var CallDistributionType_LoadBalancedDistribution = &sCallDistributionType_LoadBalancedDistribution
-
-var _CallingName = &s_CallingName
-
-var CallingNameStatus = &sCallingNameStatus
-var CallingNameStatus_Unassigned = &sCallingNameStatus_Unassigned
-var CallingNameStatus_UpdateInProgress = &sCallingNameStatus_UpdateInProgress
-var CallingNameStatus_UpdateSucceeded = &sCallingNameStatus_UpdateSucceeded
-var CallingNameStatus_UpdateFailed = &sCallingNameStatus_UpdateFailed
-
-var _CallingRegion = &s_CallingRegion
-
-var _CallingRegionList = &s_CallingRegionList
-var _CallingRegionList_member = &s_CallingRegionList_member
-
-var CallLegType = &sCallLegType
-var CallLegType_CALLER = &sCallLegType_CALLER
-var CallLegType_CALLEE = &sCallLegType_CALLEE
-
-var CandidateAddress = &sCandidateAddress
-var CandidateAddress_streetInfo = &sCandidateAddress_streetInfo
-var CandidateAddress_streetNumber = &sCandidateAddress_streetNumber
-var CandidateAddress_city = &sCandidateAddress_city
-var CandidateAddress_state = &sCandidateAddress_state
-var CandidateAddress_postalCode = &sCandidateAddress_postalCode
-var CandidateAddress_postalCodePlus4 = &sCandidateAddress_postalCodePlus4
-var CandidateAddress_country = &sCandidateAddress_country
-
-var _CandidateAddressList = &s_CandidateAddressList
-var _CandidateAddressList_member = &s_CandidateAddressList_member
-
-var Capability = &sCapability
-var Capability_Voice = &sCapability_Voice
-var Capability_SMS = &sCapability_SMS
-
-var _CapabilityList = &s_CapabilityList
-var _CapabilityList_member = &s_CapabilityList_member
-
-var _ClientRequestId = &s_ClientRequestId
-
-var _ConfidenceScore = &s_ConfidenceScore
-
-var ConflictException = &sConflictException
-var ConflictException_Code = &sConflictException_Code
-var ConflictException_Message = &sConflictException_Message
-
-var ContactCenterSystemType = &sContactCenterSystemType
-var ContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES = &sContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES
-var ContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE = &sContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE
-var ContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER = &sContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER
-var ContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE = &sContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE
-
-var _ContactCenterSystemTypeList = &s_ContactCenterSystemTypeList
-var _ContactCenterSystemTypeList_member = &s_ContactCenterSystemTypeList_member
-
-var _Country = &s_Country
-
-var _CountryList = &s_CountryList
-var _CountryList_member = &s_CountryList_member
-
-var _CpsLimit = &s_CpsLimit
-
-var Credential = &sCredential
-var Credential_Username = &sCredential_Username
-var Credential_Password = &sCredential_Password
-
-var _CredentialList = &s_CredentialList
-var _CredentialList_member = &s_CredentialList_member
-
-var _DataRetentionInHours = &s_DataRetentionInHours
-
-var DNISEmergencyCallingConfiguration = &sDNISEmergencyCallingConfiguration
-var DNISEmergencyCallingConfiguration_EmergencyPhoneNumber = &sDNISEmergencyCallingConfiguration_EmergencyPhoneNumber
-var DNISEmergencyCallingConfiguration_TestPhoneNumber = &sDNISEmergencyCallingConfiguration_TestPhoneNumber
-var DNISEmergencyCallingConfiguration_CallingCountry = &sDNISEmergencyCallingConfiguration_CallingCountry
-
-var _DNISEmergencyCallingConfigurationList = &s_DNISEmergencyCallingConfigurationList
-var _DNISEmergencyCallingConfigurationList_member = &s_DNISEmergencyCallingConfigurationList_member
-
-var _E164PhoneNumber = &s_E164PhoneNumber
-
-var _E164PhoneNumberList = &s_E164PhoneNumberList
-var _E164PhoneNumberList_member = &s_E164PhoneNumberList_member
-
-var EmergencyCallingConfiguration = &sEmergencyCallingConfiguration
-var EmergencyCallingConfiguration_DNIS = &sEmergencyCallingConfiguration_DNIS
-
-var ErrorCode = &sErrorCode
-var ErrorCode_BadRequest = &sErrorCode_BadRequest
-var ErrorCode_Conflict = &sErrorCode_Conflict
-var ErrorCode_Forbidden = &sErrorCode_Forbidden
-var ErrorCode_NotFound = &sErrorCode_NotFound
-var ErrorCode_PreconditionFailed = &sErrorCode_PreconditionFailed
-var ErrorCode_ResourceLimitExceeded = &sErrorCode_ResourceLimitExceeded
-var ErrorCode_ServiceFailure = &sErrorCode_ServiceFailure
-var ErrorCode_AccessDenied = &sErrorCode_AccessDenied
-var ErrorCode_ServiceUnavailable = &sErrorCode_ServiceUnavailable
-var ErrorCode_Throttled = &sErrorCode_Throttled
-var ErrorCode_Throttling = &sErrorCode_Throttling
-var ErrorCode_Unauthorized = &sErrorCode_Unauthorized
-var ErrorCode_Unprocessable = &sErrorCode_Unprocessable
-var ErrorCode_VoiceConnectorGroupAssociationsExist = &sErrorCode_VoiceConnectorGroupAssociationsExist
-var ErrorCode_PhoneNumberAssociationsExist = &sErrorCode_PhoneNumberAssociationsExist
-var ErrorCode_Gone = &sErrorCode_Gone
-var ErrorCode_Validation = &sErrorCode_Validation
-
-var ExternalSystemsConfiguration = &sExternalSystemsConfiguration
-var ExternalSystemsConfiguration_SessionBorderControllerTypes = &sExternalSystemsConfiguration_SessionBorderControllerTypes
-var ExternalSystemsConfiguration_ContactCenterSystemTypes = &sExternalSystemsConfiguration_ContactCenterSystemTypes
-
-var ForbiddenException = &sForbiddenException
-var ForbiddenException_Code = &sForbiddenException_Code
-var ForbiddenException_Message = &sForbiddenException_Message
-
-var _FunctionArn = &s_FunctionArn
-
-var GeoMatchLevel = &sGeoMatchLevel
-var GeoMatchLevel_Country = &sGeoMatchLevel_Country
-var GeoMatchLevel_AreaCode = &sGeoMatchLevel_AreaCode
-
-var GeoMatchParams = &sGeoMatchParams
-var GeoMatchParams_Country = &sGeoMatchParams_Country
-var GeoMatchParams_AreaCode = &sGeoMatchParams_AreaCode
-
-var GoneException = &sGoneException
-var GoneException_Code = &sGoneException_Code
-var GoneException_Message = &sGoneException_Message
-
-var _GuidString = &s_GuidString
-
-var _Integer = &s_Integer
-
-var _Iso8601Timestamp = &s_Iso8601Timestamp
-
-var LanguageCode = &sLanguageCode
-var LanguageCode_EN_US = &sLanguageCode_EN_US
-
-var LoggingConfiguration = &sLoggingConfiguration
-var LoggingConfiguration_EnableSIPLogs = &sLoggingConfiguration_EnableSIPLogs
-var LoggingConfiguration_EnableMediaMetricLogs = &sLoggingConfiguration_EnableMediaMetricLogs
-
-var MediaInsightsConfiguration = &sMediaInsightsConfiguration
-var MediaInsightsConfiguration_Disabled = &sMediaInsightsConfiguration_Disabled
-var MediaInsightsConfiguration_ConfigurationArn = &sMediaInsightsConfiguration_ConfigurationArn
-
-var NetworkType = &sNetworkType
-var NetworkType_IPV4_ONLY = &sNetworkType_IPV4_ONLY
-var NetworkType_DUAL_STACK = &sNetworkType_DUAL_STACK
-
-var _NextTokenString = &s_NextTokenString
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonEmptyString128 = &s_NonEmptyString128
-
-var _NonEmptyString256 = &s_NonEmptyString256
-
-var _NonEmptyStringList = &s_NonEmptyStringList
-var _NonEmptyStringList_member = &s_NonEmptyStringList_member
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_Code = &sNotFoundException_Code
-var NotFoundException_Message = &sNotFoundException_Message
-
-var NotificationTarget = &sNotificationTarget
-var NotificationTarget_EventBridge = &sNotificationTarget_EventBridge
-var NotificationTarget_SNS = &sNotificationTarget_SNS
-var NotificationTarget_SQS = &sNotificationTarget_SQS
-
-var _NullableBoolean = &s_NullableBoolean
-
-var NumberSelectionBehavior = &sNumberSelectionBehavior
-var NumberSelectionBehavior_PreferSticky = &sNumberSelectionBehavior_PreferSticky
-var NumberSelectionBehavior_AvoidSticky = &sNumberSelectionBehavior_AvoidSticky
-
-var OrderedPhoneNumber = &sOrderedPhoneNumber
-var OrderedPhoneNumber_E164PhoneNumber = &sOrderedPhoneNumber_E164PhoneNumber
-var OrderedPhoneNumber_Status = &sOrderedPhoneNumber_Status
-
-var _OrderedPhoneNumberList = &s_OrderedPhoneNumberList
-var _OrderedPhoneNumberList_member = &s_OrderedPhoneNumberList_member
-
-var OrderedPhoneNumberStatus = &sOrderedPhoneNumberStatus
-var OrderedPhoneNumberStatus_Processing = &sOrderedPhoneNumberStatus_Processing
-var OrderedPhoneNumberStatus_Acquired = &sOrderedPhoneNumberStatus_Acquired
-var OrderedPhoneNumberStatus_Failed = &sOrderedPhoneNumberStatus_Failed
-
-var Origination = &sOrigination
-var Origination_Routes = &sOrigination_Routes
-var Origination_Disabled = &sOrigination_Disabled
-
-var OriginationRoute = &sOriginationRoute
-var OriginationRoute_Host = &sOriginationRoute_Host
-var OriginationRoute_Port = &sOriginationRoute_Port
-var OriginationRoute_Protocol = &sOriginationRoute_Protocol
-var OriginationRoute_Priority = &sOriginationRoute_Priority
-var OriginationRoute_Weight = &sOriginationRoute_Weight
-
-var _OriginationRouteList = &s_OriginationRouteList
-var _OriginationRouteList_member = &s_OriginationRouteList_member
-
-var _OriginationRoutePriority = &s_OriginationRoutePriority
-
-var OriginationRouteProtocol = &sOriginationRouteProtocol
-var OriginationRouteProtocol_TCP = &sOriginationRouteProtocol_TCP
-var OriginationRouteProtocol_UDP = &sOriginationRouteProtocol_UDP
-
-var _OriginationRouteWeight = &s_OriginationRouteWeight
-
-var Participant = &sParticipant
-var Participant_PhoneNumber = &sParticipant_PhoneNumber
-var Participant_ProxyPhoneNumber = &sParticipant_ProxyPhoneNumber
-
-var _ParticipantPhoneNumberList = &s_ParticipantPhoneNumberList
-var _ParticipantPhoneNumberList_member = &s_ParticipantPhoneNumberList_member
-
-var _Participants = &s_Participants
-var _Participants_member = &s_Participants_member
-
-var PhoneNumber = &sPhoneNumber
-var PhoneNumber_PhoneNumberId = &sPhoneNumber_PhoneNumberId
-var PhoneNumber_E164PhoneNumber = &sPhoneNumber_E164PhoneNumber
-var PhoneNumber_PhoneNumberArn = &sPhoneNumber_PhoneNumberArn
-var PhoneNumber_Country = &sPhoneNumber_Country
-var PhoneNumber_Type = &sPhoneNumber_Type
-var PhoneNumber_ProductType = &sPhoneNumber_ProductType
-var PhoneNumber_Status = &sPhoneNumber_Status
-var PhoneNumber_Capabilities = &sPhoneNumber_Capabilities
-var PhoneNumber_Associations = &sPhoneNumber_Associations
-var PhoneNumber_CallingName = &sPhoneNumber_CallingName
-var PhoneNumber_CallingNameStatus = &sPhoneNumber_CallingNameStatus
-var PhoneNumber_CreatedTimestamp = &sPhoneNumber_CreatedTimestamp
-var PhoneNumber_UpdatedTimestamp = &sPhoneNumber_UpdatedTimestamp
-var PhoneNumber_DeletionTimestamp = &sPhoneNumber_DeletionTimestamp
-var PhoneNumber_OrderId = &sPhoneNumber_OrderId
-var PhoneNumber_Name = &sPhoneNumber_Name
-
-var PhoneNumberAssociation = &sPhoneNumberAssociation
-var PhoneNumberAssociation_Value = &sPhoneNumberAssociation_Value
-var PhoneNumberAssociation_Name = &sPhoneNumberAssociation_Name
-var PhoneNumberAssociation_AssociatedTimestamp = &sPhoneNumberAssociation_AssociatedTimestamp
-
-var _PhoneNumberAssociationList = &s_PhoneNumberAssociationList
-var _PhoneNumberAssociationList_member = &s_PhoneNumberAssociationList_member
-
-var PhoneNumberAssociationName = &sPhoneNumberAssociationName
-var PhoneNumberAssociationName_VoiceConnectorId = &sPhoneNumberAssociationName_VoiceConnectorId
-var PhoneNumberAssociationName_VoiceConnectorGroupId = &sPhoneNumberAssociationName_VoiceConnectorGroupId
-var PhoneNumberAssociationName_SipRuleId = &sPhoneNumberAssociationName_SipRuleId
-
-var PhoneNumberCapabilities = &sPhoneNumberCapabilities
-var PhoneNumberCapabilities_InboundCall = &sPhoneNumberCapabilities_InboundCall
-var PhoneNumberCapabilities_OutboundCall = &sPhoneNumberCapabilities_OutboundCall
-var PhoneNumberCapabilities_InboundSMS = &sPhoneNumberCapabilities_InboundSMS
-var PhoneNumberCapabilities_OutboundSMS = &sPhoneNumberCapabilities_OutboundSMS
-var PhoneNumberCapabilities_InboundMMS = &sPhoneNumberCapabilities_InboundMMS
-var PhoneNumberCapabilities_OutboundMMS = &sPhoneNumberCapabilities_OutboundMMS
-
-var _PhoneNumberCountriesList = &s_PhoneNumberCountriesList
-var _PhoneNumberCountriesList_member = &s_PhoneNumberCountriesList_member
-
-var PhoneNumberCountry = &sPhoneNumberCountry
-var PhoneNumberCountry_CountryCode = &sPhoneNumberCountry_CountryCode
-var PhoneNumberCountry_SupportedPhoneNumberTypes = &sPhoneNumberCountry_SupportedPhoneNumberTypes
-
-var PhoneNumberError = &sPhoneNumberError
-var PhoneNumberError_PhoneNumberId = &sPhoneNumberError_PhoneNumberId
-var PhoneNumberError_ErrorCode = &sPhoneNumberError_ErrorCode
-var PhoneNumberError_ErrorMessage = &sPhoneNumberError_ErrorMessage
-
-var _PhoneNumberErrorList = &s_PhoneNumberErrorList
-var _PhoneNumberErrorList_member = &s_PhoneNumberErrorList_member
-
-var _PhoneNumberList = &s_PhoneNumberList
-var _PhoneNumberList_member = &s_PhoneNumberList_member
-
-var _PhoneNumberMaxResults = &s_PhoneNumberMaxResults
-
-var _PhoneNumberName = &s_PhoneNumberName
-
-var PhoneNumberOrder = &sPhoneNumberOrder
-var PhoneNumberOrder_PhoneNumberOrderId = &sPhoneNumberOrder_PhoneNumberOrderId
-var PhoneNumberOrder_ProductType = &sPhoneNumberOrder_ProductType
-var PhoneNumberOrder_Status = &sPhoneNumberOrder_Status
-var PhoneNumberOrder_OrderType = &sPhoneNumberOrder_OrderType
-var PhoneNumberOrder_OrderedPhoneNumbers = &sPhoneNumberOrder_OrderedPhoneNumbers
-var PhoneNumberOrder_CreatedTimestamp = &sPhoneNumberOrder_CreatedTimestamp
-var PhoneNumberOrder_UpdatedTimestamp = &sPhoneNumberOrder_UpdatedTimestamp
-var PhoneNumberOrder_FocDate = &sPhoneNumberOrder_FocDate
-
-var _PhoneNumberOrderList = &s_PhoneNumberOrderList
-var _PhoneNumberOrderList_member = &s_PhoneNumberOrderList_member
-
-var PhoneNumberOrderStatus = &sPhoneNumberOrderStatus
-var PhoneNumberOrderStatus_Processing = &sPhoneNumberOrderStatus_Processing
-var PhoneNumberOrderStatus_Successful = &sPhoneNumberOrderStatus_Successful
-var PhoneNumberOrderStatus_Failed = &sPhoneNumberOrderStatus_Failed
-var PhoneNumberOrderStatus_Partial = &sPhoneNumberOrderStatus_Partial
-var PhoneNumberOrderStatus_PendingDocuments = &sPhoneNumberOrderStatus_PendingDocuments
-var PhoneNumberOrderStatus_Submitted = &sPhoneNumberOrderStatus_Submitted
-var PhoneNumberOrderStatus_FOC = &sPhoneNumberOrderStatus_FOC
-var PhoneNumberOrderStatus_ChangeRequested = &sPhoneNumberOrderStatus_ChangeRequested
-var PhoneNumberOrderStatus_Exception = &sPhoneNumberOrderStatus_Exception
-var PhoneNumberOrderStatus_CancelRequested = &sPhoneNumberOrderStatus_CancelRequested
-var PhoneNumberOrderStatus_Cancelled = &sPhoneNumberOrderStatus_Cancelled
-
-var PhoneNumberOrderType = &sPhoneNumberOrderType
-var PhoneNumberOrderType_New = &sPhoneNumberOrderType_New
-var PhoneNumberOrderType_Porting = &sPhoneNumberOrderType_Porting
-
-var PhoneNumberProductType = &sPhoneNumberProductType
-var PhoneNumberProductType_VoiceConnector = &sPhoneNumberProductType_VoiceConnector
-var PhoneNumberProductType_SipMediaApplicationDialIn = &sPhoneNumberProductType_SipMediaApplicationDialIn
-
-var PhoneNumberStatus = &sPhoneNumberStatus
-var PhoneNumberStatus_Cancelled = &sPhoneNumberStatus_Cancelled
-var PhoneNumberStatus_PortinCancelRequested = &sPhoneNumberStatus_PortinCancelRequested
-var PhoneNumberStatus_PortinInProgress = &sPhoneNumberStatus_PortinInProgress
-var PhoneNumberStatus_AcquireInProgress = &sPhoneNumberStatus_AcquireInProgress
-var PhoneNumberStatus_AcquireFailed = &sPhoneNumberStatus_AcquireFailed
-var PhoneNumberStatus_Unassigned = &sPhoneNumberStatus_Unassigned
-var PhoneNumberStatus_Assigned = &sPhoneNumberStatus_Assigned
-var PhoneNumberStatus_ReleaseInProgress = &sPhoneNumberStatus_ReleaseInProgress
-var PhoneNumberStatus_DeleteInProgress = &sPhoneNumberStatus_DeleteInProgress
-var PhoneNumberStatus_ReleaseFailed = &sPhoneNumberStatus_ReleaseFailed
-var PhoneNumberStatus_DeleteFailed = &sPhoneNumberStatus_DeleteFailed
-
-var PhoneNumberType = &sPhoneNumberType
-var PhoneNumberType_Local = &sPhoneNumberType_Local
-var PhoneNumberType_TollFree = &sPhoneNumberType_TollFree
-
-var _PhoneNumberTypeList = &s_PhoneNumberTypeList
-var _PhoneNumberTypeList_member = &s_PhoneNumberTypeList_member
-
-var _Port = &s_Port
-
-var _PositiveInteger = &s_PositiveInteger
-
-var Proxy = &sProxy
-var Proxy_DefaultSessionExpiryMinutes = &sProxy_DefaultSessionExpiryMinutes
-var Proxy_Disabled = &sProxy_Disabled
-var Proxy_FallBackPhoneNumber = &sProxy_FallBackPhoneNumber
-var Proxy_PhoneNumberCountries = &sProxy_PhoneNumberCountries
-
-var ProxySession = &sProxySession
-var ProxySession_VoiceConnectorId = &sProxySession_VoiceConnectorId
-var ProxySession_ProxySessionId = &sProxySession_ProxySessionId
-var ProxySession_Name = &sProxySession_Name
-var ProxySession_Status = &sProxySession_Status
-var ProxySession_ExpiryMinutes = &sProxySession_ExpiryMinutes
-var ProxySession_Capabilities = &sProxySession_Capabilities
-var ProxySession_CreatedTimestamp = &sProxySession_CreatedTimestamp
-var ProxySession_UpdatedTimestamp = &sProxySession_UpdatedTimestamp
-var ProxySession_EndedTimestamp = &sProxySession_EndedTimestamp
-var ProxySession_Participants = &sProxySession_Participants
-var ProxySession_NumberSelectionBehavior = &sProxySession_NumberSelectionBehavior
-var ProxySession_GeoMatchLevel = &sProxySession_GeoMatchLevel
-var ProxySession_GeoMatchParams = &sProxySession_GeoMatchParams
-
-var _ProxySessionNameString = &s_ProxySessionNameString
-
-var _ProxySessions = &s_ProxySessions
-var _ProxySessions_member = &s_ProxySessions_member
-
-var ProxySessionStatus = &sProxySessionStatus
-var ProxySessionStatus_Open = &sProxySessionStatus_Open
-var ProxySessionStatus_InProgress = &sProxySessionStatus_InProgress
-var ProxySessionStatus_Closed = &sProxySessionStatus_Closed
-
-var ResourceLimitExceededException = &sResourceLimitExceededException
-var ResourceLimitExceededException_Code = &sResourceLimitExceededException_Code
-var ResourceLimitExceededException_Message = &sResourceLimitExceededException_Message
-
-var _ResultMax = &s_ResultMax
-
-var _S3BucketName = &s_S3BucketName
-
-var _SensitiveNonEmptyString = &s_SensitiveNonEmptyString
-
-var _SensitiveString = &s_SensitiveString
-
-var _SensitiveStringList = &s_SensitiveStringList
-var _SensitiveStringList_member = &s_SensitiveStringList_member
-
-var ServerSideEncryptionConfiguration = &sServerSideEncryptionConfiguration
-var ServerSideEncryptionConfiguration_KmsKeyArn = &sServerSideEncryptionConfiguration_KmsKeyArn
-
-var ServiceFailureException = &sServiceFailureException
-var ServiceFailureException_Code = &sServiceFailureException_Code
-var ServiceFailureException_Message = &sServiceFailureException_Message
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_Code = &sServiceUnavailableException_Code
-var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
-
-var SessionBorderControllerType = &sSessionBorderControllerType
-var SessionBorderControllerType_RIBBON_SBC = &sSessionBorderControllerType_RIBBON_SBC
-var SessionBorderControllerType_ORACLE_ACME_PACKET_SBC = &sSessionBorderControllerType_ORACLE_ACME_PACKET_SBC
-var SessionBorderControllerType_AVAYA_SBCE = &sSessionBorderControllerType_AVAYA_SBCE
-var SessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT = &sSessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT
-var SessionBorderControllerType_AUDIOCODES_MEDIANT_SBC = &sSessionBorderControllerType_AUDIOCODES_MEDIANT_SBC
-
-var _SessionBorderControllerTypeList = &s_SessionBorderControllerTypeList
-var _SessionBorderControllerTypeList_member = &s_SessionBorderControllerTypeList_member
-
-var _SipApplicationPriority = &s_SipApplicationPriority
-
-var _SipHeadersMap = &s_SipHeadersMap
-var _SipHeadersMap_key = &s_SipHeadersMap_key
-var _SipHeadersMap_value = &s_SipHeadersMap_value
-
-var SipMediaApplication = &sSipMediaApplication
-var SipMediaApplication_SipMediaApplicationId = &sSipMediaApplication_SipMediaApplicationId
-var SipMediaApplication_AwsRegion = &sSipMediaApplication_AwsRegion
-var SipMediaApplication_Name = &sSipMediaApplication_Name
-var SipMediaApplication_Endpoints = &sSipMediaApplication_Endpoints
-var SipMediaApplication_CreatedTimestamp = &sSipMediaApplication_CreatedTimestamp
-var SipMediaApplication_UpdatedTimestamp = &sSipMediaApplication_UpdatedTimestamp
-var SipMediaApplication_SipMediaApplicationArn = &sSipMediaApplication_SipMediaApplicationArn
-
-var SipMediaApplicationAlexaSkillConfiguration = &sSipMediaApplicationAlexaSkillConfiguration
-var SipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus = &sSipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus
-var SipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds = &sSipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds
-
-var SipMediaApplicationCall = &sSipMediaApplicationCall
-var SipMediaApplicationCall_TransactionId = &sSipMediaApplicationCall_TransactionId
-
-var SipMediaApplicationEndpoint = &sSipMediaApplicationEndpoint
-var SipMediaApplicationEndpoint_LambdaArn = &sSipMediaApplicationEndpoint_LambdaArn
-
-var _SipMediaApplicationEndpointList = &s_SipMediaApplicationEndpointList
-var _SipMediaApplicationEndpointList_member = &s_SipMediaApplicationEndpointList_member
-
-var _SipMediaApplicationList = &s_SipMediaApplicationList
-var _SipMediaApplicationList_member = &s_SipMediaApplicationList_member
-
-var SipMediaApplicationLoggingConfiguration = &sSipMediaApplicationLoggingConfiguration
-var SipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs = &sSipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs
-
-var _SipMediaApplicationName = &s_SipMediaApplicationName
-
-var SipRule = &sSipRule
-var SipRule_SipRuleId = &sSipRule_SipRuleId
-var SipRule_Name = &sSipRule_Name
-var SipRule_Disabled = &sSipRule_Disabled
-var SipRule_TriggerType = &sSipRule_TriggerType
-var SipRule_TriggerValue = &sSipRule_TriggerValue
-var SipRule_TargetApplications = &sSipRule_TargetApplications
-var SipRule_CreatedTimestamp = &sSipRule_CreatedTimestamp
-var SipRule_UpdatedTimestamp = &sSipRule_UpdatedTimestamp
-
-var _SipRuleList = &s_SipRuleList
-var _SipRuleList_member = &s_SipRuleList_member
-
-var _SipRuleName = &s_SipRuleName
-
-var SipRuleTargetApplication = &sSipRuleTargetApplication
-var SipRuleTargetApplication_SipMediaApplicationId = &sSipRuleTargetApplication_SipMediaApplicationId
-var SipRuleTargetApplication_Priority = &sSipRuleTargetApplication_Priority
-var SipRuleTargetApplication_AwsRegion = &sSipRuleTargetApplication_AwsRegion
-
-var _SipRuleTargetApplicationList = &s_SipRuleTargetApplicationList
-var _SipRuleTargetApplicationList_member = &s_SipRuleTargetApplicationList_member
-
-var SipRuleTriggerType = &sSipRuleTriggerType
-var SipRuleTriggerType_ToPhoneNumber = &sSipRuleTriggerType_ToPhoneNumber
-var SipRuleTriggerType_RequestUriHostname = &sSipRuleTriggerType_RequestUriHostname
-
-var _SMACreateCallArgumentsMap = &s_SMACreateCallArgumentsMap
-var _SMACreateCallArgumentsMap_key = &s_SMACreateCallArgumentsMap_key
-var _SMACreateCallArgumentsMap_value = &s_SMACreateCallArgumentsMap_value
-
-var _SMAUpdateCallArgumentsMap = &s_SMAUpdateCallArgumentsMap
-var _SMAUpdateCallArgumentsMap_key = &s_SMAUpdateCallArgumentsMap_key
-var _SMAUpdateCallArgumentsMap_value = &s_SMAUpdateCallArgumentsMap_value
-
-var SpeakerSearchDetails = &sSpeakerSearchDetails
-var SpeakerSearchDetails_Results = &sSpeakerSearchDetails_Results
-var SpeakerSearchDetails_VoiceprintGenerationStatus = &sSpeakerSearchDetails_VoiceprintGenerationStatus
-
-var SpeakerSearchResult = &sSpeakerSearchResult
-var SpeakerSearchResult_ConfidenceScore = &sSpeakerSearchResult_ConfidenceScore
-var SpeakerSearchResult_VoiceProfileId = &sSpeakerSearchResult_VoiceProfileId
-
-var _SpeakerSearchResultList = &s_SpeakerSearchResultList
-var _SpeakerSearchResultList_member = &s_SpeakerSearchResultList_member
-
-var SpeakerSearchTask = &sSpeakerSearchTask
-var SpeakerSearchTask_SpeakerSearchTaskId = &sSpeakerSearchTask_SpeakerSearchTaskId
-var SpeakerSearchTask_SpeakerSearchTaskStatus = &sSpeakerSearchTask_SpeakerSearchTaskStatus
-var SpeakerSearchTask_CallDetails = &sSpeakerSearchTask_CallDetails
-var SpeakerSearchTask_SpeakerSearchDetails = &sSpeakerSearchTask_SpeakerSearchDetails
-var SpeakerSearchTask_CreatedTimestamp = &sSpeakerSearchTask_CreatedTimestamp
-var SpeakerSearchTask_UpdatedTimestamp = &sSpeakerSearchTask_UpdatedTimestamp
-var SpeakerSearchTask_StartedTimestamp = &sSpeakerSearchTask_StartedTimestamp
-var SpeakerSearchTask_StatusMessage = &sSpeakerSearchTask_StatusMessage
-
-var StreamingConfiguration = &sStreamingConfiguration
-var StreamingConfiguration_DataRetentionInHours = &sStreamingConfiguration_DataRetentionInHours
-var StreamingConfiguration_Disabled = &sStreamingConfiguration_Disabled
-var StreamingConfiguration_StreamingNotificationTargets = &sStreamingConfiguration_StreamingNotificationTargets
-var StreamingConfiguration_MediaInsightsConfiguration = &sStreamingConfiguration_MediaInsightsConfiguration
-
-var StreamingNotificationTarget = &sStreamingNotificationTarget
-var StreamingNotificationTarget_NotificationTarget = &sStreamingNotificationTarget_NotificationTarget
-
-var _StreamingNotificationTargetList = &s_StreamingNotificationTargetList
-var _StreamingNotificationTargetList_member = &s_StreamingNotificationTargetList_member
-
-var _String = &s_String
-
-var _String128 = &s_String128
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var Termination = &sTermination
-var Termination_CpsLimit = &sTermination_CpsLimit
-var Termination_DefaultPhoneNumber = &sTermination_DefaultPhoneNumber
-var Termination_CallingRegions = &sTermination_CallingRegions
-var Termination_CidrAllowedList = &sTermination_CidrAllowedList
-var Termination_Disabled = &sTermination_Disabled
-
-var TerminationHealth = &sTerminationHealth
-var TerminationHealth_Timestamp = &sTerminationHealth_Timestamp
-var TerminationHealth_Source = &sTerminationHealth_Source
-
-var ThrottledClientException = &sThrottledClientException
-var ThrottledClientException_Code = &sThrottledClientException_Code
-var ThrottledClientException_Message = &sThrottledClientException_Message
-
-var _TollFreePrefix = &s_TollFreePrefix
-
-var UnauthorizedClientException = &sUnauthorizedClientException
-var UnauthorizedClientException_Code = &sUnauthorizedClientException_Code
-var UnauthorizedClientException_Message = &sUnauthorizedClientException_Message
-
-var UnprocessableEntityException = &sUnprocessableEntityException
-var UnprocessableEntityException_Code = &sUnprocessableEntityException_Code
-var UnprocessableEntityException_Message = &sUnprocessableEntityException_Message
-
-var UpdatePhoneNumberRequestItem = &sUpdatePhoneNumberRequestItem
-var UpdatePhoneNumberRequestItem_PhoneNumberId = &sUpdatePhoneNumberRequestItem_PhoneNumberId
-var UpdatePhoneNumberRequestItem_ProductType = &sUpdatePhoneNumberRequestItem_ProductType
-var UpdatePhoneNumberRequestItem_CallingName = &sUpdatePhoneNumberRequestItem_CallingName
-var UpdatePhoneNumberRequestItem_Name = &sUpdatePhoneNumberRequestItem_Name
-
-var _UpdatePhoneNumberRequestItemList = &s_UpdatePhoneNumberRequestItemList
-var _UpdatePhoneNumberRequestItemList_member = &s_UpdatePhoneNumberRequestItemList_member
-
-var _ValidationResult = &s_ValidationResult
-
-var VoiceConnector = &sVoiceConnector
-var VoiceConnector_VoiceConnectorId = &sVoiceConnector_VoiceConnectorId
-var VoiceConnector_AwsRegion = &sVoiceConnector_AwsRegion
-var VoiceConnector_Name = &sVoiceConnector_Name
-var VoiceConnector_OutboundHostName = &sVoiceConnector_OutboundHostName
-var VoiceConnector_RequireEncryption = &sVoiceConnector_RequireEncryption
-var VoiceConnector_CreatedTimestamp = &sVoiceConnector_CreatedTimestamp
-var VoiceConnector_UpdatedTimestamp = &sVoiceConnector_UpdatedTimestamp
-var VoiceConnector_VoiceConnectorArn = &sVoiceConnector_VoiceConnectorArn
-var VoiceConnector_IntegrationType = &sVoiceConnector_IntegrationType
-var VoiceConnector_NetworkType = &sVoiceConnector_NetworkType
-
-var VoiceConnectorAwsRegion = &sVoiceConnectorAwsRegion
-var VoiceConnectorAwsRegion_US_EAST_1 = &sVoiceConnectorAwsRegion_US_EAST_1
-var VoiceConnectorAwsRegion_US_WEST_2 = &sVoiceConnectorAwsRegion_US_WEST_2
-var VoiceConnectorAwsRegion_CA_CENTRAL_1 = &sVoiceConnectorAwsRegion_CA_CENTRAL_1
-var VoiceConnectorAwsRegion_EU_CENTRAL_1 = &sVoiceConnectorAwsRegion_EU_CENTRAL_1
-var VoiceConnectorAwsRegion_EU_WEST_1 = &sVoiceConnectorAwsRegion_EU_WEST_1
-var VoiceConnectorAwsRegion_EU_WEST_2 = &sVoiceConnectorAwsRegion_EU_WEST_2
-var VoiceConnectorAwsRegion_AP_NORTHEAST_2 = &sVoiceConnectorAwsRegion_AP_NORTHEAST_2
-var VoiceConnectorAwsRegion_AP_NORTHEAST_1 = &sVoiceConnectorAwsRegion_AP_NORTHEAST_1
-var VoiceConnectorAwsRegion_AP_SOUTHEAST_1 = &sVoiceConnectorAwsRegion_AP_SOUTHEAST_1
-var VoiceConnectorAwsRegion_AP_SOUTHEAST_2 = &sVoiceConnectorAwsRegion_AP_SOUTHEAST_2
-
-var _VoiceConnectorAwsRegionList = &s_VoiceConnectorAwsRegionList
-var _VoiceConnectorAwsRegionList_member = &s_VoiceConnectorAwsRegionList_member
-
-var VoiceConnectorGroup = &sVoiceConnectorGroup
-var VoiceConnectorGroup_VoiceConnectorGroupId = &sVoiceConnectorGroup_VoiceConnectorGroupId
-var VoiceConnectorGroup_Name = &sVoiceConnectorGroup_Name
-var VoiceConnectorGroup_VoiceConnectorItems = &sVoiceConnectorGroup_VoiceConnectorItems
-var VoiceConnectorGroup_CreatedTimestamp = &sVoiceConnectorGroup_CreatedTimestamp
-var VoiceConnectorGroup_UpdatedTimestamp = &sVoiceConnectorGroup_UpdatedTimestamp
-var VoiceConnectorGroup_VoiceConnectorGroupArn = &sVoiceConnectorGroup_VoiceConnectorGroupArn
-var VoiceConnectorGroup_CallDistributionType = &sVoiceConnectorGroup_CallDistributionType
-
-var _VoiceConnectorGroupList = &s_VoiceConnectorGroupList
-var _VoiceConnectorGroupList_member = &s_VoiceConnectorGroupList_member
-
-var _VoiceConnectorGroupName = &s_VoiceConnectorGroupName
-
-var _VoiceConnectorId = &s_VoiceConnectorId
-
-var VoiceConnectorIntegrationType = &sVoiceConnectorIntegrationType
-var VoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR = &sVoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR
-var VoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR = &sVoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR
-
-var VoiceConnectorItem = &sVoiceConnectorItem
-var VoiceConnectorItem_VoiceConnectorId = &sVoiceConnectorItem_VoiceConnectorId
-var VoiceConnectorItem_Priority = &sVoiceConnectorItem_Priority
-
-var _VoiceConnectorItemList = &s_VoiceConnectorItemList
-var _VoiceConnectorItemList_member = &s_VoiceConnectorItemList_member
-
-var _VoiceConnectorItemPriority = &s_VoiceConnectorItemPriority
-
-var _VoiceConnectorList = &s_VoiceConnectorList
-var _VoiceConnectorList_member = &s_VoiceConnectorList_member
-
-var _VoiceConnectorName = &s_VoiceConnectorName
-
-var VoiceConnectorSettings = &sVoiceConnectorSettings
-var VoiceConnectorSettings_CdrBucket = &sVoiceConnectorSettings_CdrBucket
-
-var VoiceProfile = &sVoiceProfile
-var VoiceProfile_VoiceProfileId = &sVoiceProfile_VoiceProfileId
-var VoiceProfile_VoiceProfileArn = &sVoiceProfile_VoiceProfileArn
-var VoiceProfile_VoiceProfileDomainId = &sVoiceProfile_VoiceProfileDomainId
-var VoiceProfile_CreatedTimestamp = &sVoiceProfile_CreatedTimestamp
-var VoiceProfile_UpdatedTimestamp = &sVoiceProfile_UpdatedTimestamp
-var VoiceProfile_ExpirationTimestamp = &sVoiceProfile_ExpirationTimestamp
-
-var VoiceProfileDomain = &sVoiceProfileDomain
-var VoiceProfileDomain_VoiceProfileDomainId = &sVoiceProfileDomain_VoiceProfileDomainId
-var VoiceProfileDomain_VoiceProfileDomainArn = &sVoiceProfileDomain_VoiceProfileDomainArn
-var VoiceProfileDomain_Name = &sVoiceProfileDomain_Name
-var VoiceProfileDomain_Description = &sVoiceProfileDomain_Description
-var VoiceProfileDomain_ServerSideEncryptionConfiguration = &sVoiceProfileDomain_ServerSideEncryptionConfiguration
-var VoiceProfileDomain_CreatedTimestamp = &sVoiceProfileDomain_CreatedTimestamp
-var VoiceProfileDomain_UpdatedTimestamp = &sVoiceProfileDomain_UpdatedTimestamp
-
-var _VoiceProfileDomainDescription = &s_VoiceProfileDomainDescription
-
-var _VoiceProfileDomainName = &s_VoiceProfileDomainName
-
-var VoiceProfileDomainSummary = &sVoiceProfileDomainSummary
-var VoiceProfileDomainSummary_VoiceProfileDomainId = &sVoiceProfileDomainSummary_VoiceProfileDomainId
-var VoiceProfileDomainSummary_VoiceProfileDomainArn = &sVoiceProfileDomainSummary_VoiceProfileDomainArn
-var VoiceProfileDomainSummary_Name = &sVoiceProfileDomainSummary_Name
-var VoiceProfileDomainSummary_Description = &sVoiceProfileDomainSummary_Description
-var VoiceProfileDomainSummary_CreatedTimestamp = &sVoiceProfileDomainSummary_CreatedTimestamp
-var VoiceProfileDomainSummary_UpdatedTimestamp = &sVoiceProfileDomainSummary_UpdatedTimestamp
-
-var _VoiceProfileDomainSummaryList = &s_VoiceProfileDomainSummaryList
-var _VoiceProfileDomainSummaryList_member = &s_VoiceProfileDomainSummaryList_member
-
-var VoiceProfileSummary = &sVoiceProfileSummary
-var VoiceProfileSummary_VoiceProfileId = &sVoiceProfileSummary_VoiceProfileId
-var VoiceProfileSummary_VoiceProfileArn = &sVoiceProfileSummary_VoiceProfileArn
-var VoiceProfileSummary_VoiceProfileDomainId = &sVoiceProfileSummary_VoiceProfileDomainId
-var VoiceProfileSummary_CreatedTimestamp = &sVoiceProfileSummary_CreatedTimestamp
-var VoiceProfileSummary_UpdatedTimestamp = &sVoiceProfileSummary_UpdatedTimestamp
-var VoiceProfileSummary_ExpirationTimestamp = &sVoiceProfileSummary_ExpirationTimestamp
-
-var _VoiceProfileSummaryList = &s_VoiceProfileSummaryList
-var _VoiceProfileSummaryList_member = &s_VoiceProfileSummaryList_member
-
-var VoiceToneAnalysisTask = &sVoiceToneAnalysisTask
-var VoiceToneAnalysisTask_VoiceToneAnalysisTaskId = &sVoiceToneAnalysisTask_VoiceToneAnalysisTaskId
-var VoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus = &sVoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus
-var VoiceToneAnalysisTask_CallDetails = &sVoiceToneAnalysisTask_CallDetails
-var VoiceToneAnalysisTask_CreatedTimestamp = &sVoiceToneAnalysisTask_CreatedTimestamp
-var VoiceToneAnalysisTask_UpdatedTimestamp = &sVoiceToneAnalysisTask_UpdatedTimestamp
-var VoiceToneAnalysisTask_StartedTimestamp = &sVoiceToneAnalysisTask_StartedTimestamp
-var VoiceToneAnalysisTask_StatusMessage = &sVoiceToneAnalysisTask_StatusMessage
-
-var AssociatePhoneNumbersWithVoiceConnectorGroupRequest = &sAssociatePhoneNumbersWithVoiceConnectorGroupRequest
-var AssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId
-var AssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers = &sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers
-var AssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate = &sAssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate
-
-var AssociatePhoneNumbersWithVoiceConnectorGroupResponse = &sAssociatePhoneNumbersWithVoiceConnectorGroupResponse
-var AssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors = &sAssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors
-
-var AssociatePhoneNumbersWithVoiceConnectorRequest = &sAssociatePhoneNumbersWithVoiceConnectorRequest
-var AssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId = &sAssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId
-var AssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers = &sAssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers
-var AssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate = &sAssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate
-
-var AssociatePhoneNumbersWithVoiceConnectorResponse = &sAssociatePhoneNumbersWithVoiceConnectorResponse
-var AssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors = &sAssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors
-
-var BatchDeletePhoneNumberRequest = &sBatchDeletePhoneNumberRequest
-var BatchDeletePhoneNumberRequest_PhoneNumberIds = &sBatchDeletePhoneNumberRequest_PhoneNumberIds
-
-var BatchDeletePhoneNumberResponse = &sBatchDeletePhoneNumberResponse
-var BatchDeletePhoneNumberResponse_PhoneNumberErrors = &sBatchDeletePhoneNumberResponse_PhoneNumberErrors
-
-var BatchUpdatePhoneNumberRequest = &sBatchUpdatePhoneNumberRequest
-var BatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems = &sBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems
-
-var BatchUpdatePhoneNumberResponse = &sBatchUpdatePhoneNumberResponse
-var BatchUpdatePhoneNumberResponse_PhoneNumberErrors = &sBatchUpdatePhoneNumberResponse_PhoneNumberErrors
-
-var CreatePhoneNumberOrderRequest = &sCreatePhoneNumberOrderRequest
-var CreatePhoneNumberOrderRequest_ProductType = &sCreatePhoneNumberOrderRequest_ProductType
-var CreatePhoneNumberOrderRequest_E164PhoneNumbers = &sCreatePhoneNumberOrderRequest_E164PhoneNumbers
-var CreatePhoneNumberOrderRequest_Name = &sCreatePhoneNumberOrderRequest_Name
-
-var CreatePhoneNumberOrderResponse = &sCreatePhoneNumberOrderResponse
-var CreatePhoneNumberOrderResponse_PhoneNumberOrder = &sCreatePhoneNumberOrderResponse_PhoneNumberOrder
-
-var CreateProxySessionRequest = &sCreateProxySessionRequest
-var CreateProxySessionRequest_VoiceConnectorId = &sCreateProxySessionRequest_VoiceConnectorId
-var CreateProxySessionRequest_ParticipantPhoneNumbers = &sCreateProxySessionRequest_ParticipantPhoneNumbers
-var CreateProxySessionRequest_Name = &sCreateProxySessionRequest_Name
-var CreateProxySessionRequest_ExpiryMinutes = &sCreateProxySessionRequest_ExpiryMinutes
-var CreateProxySessionRequest_Capabilities = &sCreateProxySessionRequest_Capabilities
-var CreateProxySessionRequest_NumberSelectionBehavior = &sCreateProxySessionRequest_NumberSelectionBehavior
-var CreateProxySessionRequest_GeoMatchLevel = &sCreateProxySessionRequest_GeoMatchLevel
-var CreateProxySessionRequest_GeoMatchParams = &sCreateProxySessionRequest_GeoMatchParams
-
-var CreateProxySessionResponse = &sCreateProxySessionResponse
-var CreateProxySessionResponse_ProxySession = &sCreateProxySessionResponse_ProxySession
-
-var CreateSipMediaApplicationCallRequest = &sCreateSipMediaApplicationCallRequest
-var CreateSipMediaApplicationCallRequest_FromPhoneNumber = &sCreateSipMediaApplicationCallRequest_FromPhoneNumber
-var CreateSipMediaApplicationCallRequest_ToPhoneNumber = &sCreateSipMediaApplicationCallRequest_ToPhoneNumber
-var CreateSipMediaApplicationCallRequest_SipMediaApplicationId = &sCreateSipMediaApplicationCallRequest_SipMediaApplicationId
-var CreateSipMediaApplicationCallRequest_SipHeaders = &sCreateSipMediaApplicationCallRequest_SipHeaders
-var CreateSipMediaApplicationCallRequest_ArgumentsMap = &sCreateSipMediaApplicationCallRequest_ArgumentsMap
-
-var CreateSipMediaApplicationCallResponse = &sCreateSipMediaApplicationCallResponse
-var CreateSipMediaApplicationCallResponse_SipMediaApplicationCall = &sCreateSipMediaApplicationCallResponse_SipMediaApplicationCall
-
-var CreateSipMediaApplicationRequest = &sCreateSipMediaApplicationRequest
-var CreateSipMediaApplicationRequest_AwsRegion = &sCreateSipMediaApplicationRequest_AwsRegion
-var CreateSipMediaApplicationRequest_Name = &sCreateSipMediaApplicationRequest_Name
-var CreateSipMediaApplicationRequest_Endpoints = &sCreateSipMediaApplicationRequest_Endpoints
-var CreateSipMediaApplicationRequest_Tags = &sCreateSipMediaApplicationRequest_Tags
-
-var CreateSipMediaApplicationResponse = &sCreateSipMediaApplicationResponse
-var CreateSipMediaApplicationResponse_SipMediaApplication = &sCreateSipMediaApplicationResponse_SipMediaApplication
-
-var CreateSipRuleRequest = &sCreateSipRuleRequest
-var CreateSipRuleRequest_Name = &sCreateSipRuleRequest_Name
-var CreateSipRuleRequest_TriggerType = &sCreateSipRuleRequest_TriggerType
-var CreateSipRuleRequest_TriggerValue = &sCreateSipRuleRequest_TriggerValue
-var CreateSipRuleRequest_Disabled = &sCreateSipRuleRequest_Disabled
-var CreateSipRuleRequest_TargetApplications = &sCreateSipRuleRequest_TargetApplications
-
-var CreateSipRuleResponse = &sCreateSipRuleResponse
-var CreateSipRuleResponse_SipRule = &sCreateSipRuleResponse_SipRule
-
-var CreateVoiceConnectorGroupRequest = &sCreateVoiceConnectorGroupRequest
-var CreateVoiceConnectorGroupRequest_Name = &sCreateVoiceConnectorGroupRequest_Name
-var CreateVoiceConnectorGroupRequest_VoiceConnectorItems = &sCreateVoiceConnectorGroupRequest_VoiceConnectorItems
-var CreateVoiceConnectorGroupRequest_CallDistributionType = &sCreateVoiceConnectorGroupRequest_CallDistributionType
-
-var CreateVoiceConnectorGroupResponse = &sCreateVoiceConnectorGroupResponse
-var CreateVoiceConnectorGroupResponse_VoiceConnectorGroup = &sCreateVoiceConnectorGroupResponse_VoiceConnectorGroup
-
-var CreateVoiceConnectorRequest = &sCreateVoiceConnectorRequest
-var CreateVoiceConnectorRequest_Name = &sCreateVoiceConnectorRequest_Name
-var CreateVoiceConnectorRequest_AwsRegion = &sCreateVoiceConnectorRequest_AwsRegion
-var CreateVoiceConnectorRequest_RequireEncryption = &sCreateVoiceConnectorRequest_RequireEncryption
-var CreateVoiceConnectorRequest_Tags = &sCreateVoiceConnectorRequest_Tags
-var CreateVoiceConnectorRequest_IntegrationType = &sCreateVoiceConnectorRequest_IntegrationType
-var CreateVoiceConnectorRequest_NetworkType = &sCreateVoiceConnectorRequest_NetworkType
-
-var CreateVoiceConnectorResponse = &sCreateVoiceConnectorResponse
-var CreateVoiceConnectorResponse_VoiceConnector = &sCreateVoiceConnectorResponse_VoiceConnector
-
-var CreateVoiceProfileDomainRequest = &sCreateVoiceProfileDomainRequest
-var CreateVoiceProfileDomainRequest_Name = &sCreateVoiceProfileDomainRequest_Name
-var CreateVoiceProfileDomainRequest_Description = &sCreateVoiceProfileDomainRequest_Description
-var CreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration = &sCreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration
-var CreateVoiceProfileDomainRequest_ClientRequestToken = &sCreateVoiceProfileDomainRequest_ClientRequestToken
-var CreateVoiceProfileDomainRequest_Tags = &sCreateVoiceProfileDomainRequest_Tags
-
-var CreateVoiceProfileDomainResponse = &sCreateVoiceProfileDomainResponse
-var CreateVoiceProfileDomainResponse_VoiceProfileDomain = &sCreateVoiceProfileDomainResponse_VoiceProfileDomain
-
-var CreateVoiceProfileRequest = &sCreateVoiceProfileRequest
-var CreateVoiceProfileRequest_SpeakerSearchTaskId = &sCreateVoiceProfileRequest_SpeakerSearchTaskId
-
-var CreateVoiceProfileResponse = &sCreateVoiceProfileResponse
-var CreateVoiceProfileResponse_VoiceProfile = &sCreateVoiceProfileResponse_VoiceProfile
-
-var DeletePhoneNumberRequest = &sDeletePhoneNumberRequest
-var DeletePhoneNumberRequest_PhoneNumberId = &sDeletePhoneNumberRequest_PhoneNumberId
-
-var DeleteProxySessionRequest = &sDeleteProxySessionRequest
-var DeleteProxySessionRequest_VoiceConnectorId = &sDeleteProxySessionRequest_VoiceConnectorId
-var DeleteProxySessionRequest_ProxySessionId = &sDeleteProxySessionRequest_ProxySessionId
-
-var DeleteSipMediaApplicationRequest = &sDeleteSipMediaApplicationRequest
-var DeleteSipMediaApplicationRequest_SipMediaApplicationId = &sDeleteSipMediaApplicationRequest_SipMediaApplicationId
-
-var DeleteSipRuleRequest = &sDeleteSipRuleRequest
-var DeleteSipRuleRequest_SipRuleId = &sDeleteSipRuleRequest_SipRuleId
-
-var DeleteVoiceConnectorEmergencyCallingConfigurationRequest = &sDeleteVoiceConnectorEmergencyCallingConfigurationRequest
-var DeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = &sDeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId
-
-var DeleteVoiceConnectorExternalSystemsConfigurationRequest = &sDeleteVoiceConnectorExternalSystemsConfigurationRequest
-var DeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = &sDeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId
-
-var DeleteVoiceConnectorGroupRequest = &sDeleteVoiceConnectorGroupRequest
-var DeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sDeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId
-
-var DeleteVoiceConnectorRequest = &sDeleteVoiceConnectorRequest
-var DeleteVoiceConnectorRequest_VoiceConnectorId = &sDeleteVoiceConnectorRequest_VoiceConnectorId
-
-var DeleteVoiceConnectorOriginationRequest = &sDeleteVoiceConnectorOriginationRequest
-var DeleteVoiceConnectorOriginationRequest_VoiceConnectorId = &sDeleteVoiceConnectorOriginationRequest_VoiceConnectorId
-
-var DeleteVoiceConnectorProxyRequest = &sDeleteVoiceConnectorProxyRequest
-var DeleteVoiceConnectorProxyRequest_VoiceConnectorId = &sDeleteVoiceConnectorProxyRequest_VoiceConnectorId
-
-var DeleteVoiceConnectorStreamingConfigurationRequest = &sDeleteVoiceConnectorStreamingConfigurationRequest
-var DeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = &sDeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId
-
-var DeleteVoiceConnectorTerminationCredentialsRequest = &sDeleteVoiceConnectorTerminationCredentialsRequest
-var DeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = &sDeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId
-var DeleteVoiceConnectorTerminationCredentialsRequest_Usernames = &sDeleteVoiceConnectorTerminationCredentialsRequest_Usernames
-
-var DeleteVoiceConnectorTerminationRequest = &sDeleteVoiceConnectorTerminationRequest
-var DeleteVoiceConnectorTerminationRequest_VoiceConnectorId = &sDeleteVoiceConnectorTerminationRequest_VoiceConnectorId
-
-var DeleteVoiceProfileDomainRequest = &sDeleteVoiceProfileDomainRequest
-var DeleteVoiceProfileDomainRequest_VoiceProfileDomainId = &sDeleteVoiceProfileDomainRequest_VoiceProfileDomainId
-
-var DeleteVoiceProfileRequest = &sDeleteVoiceProfileRequest
-var DeleteVoiceProfileRequest_VoiceProfileId = &sDeleteVoiceProfileRequest_VoiceProfileId
-
-var DisassociatePhoneNumbersFromVoiceConnectorGroupRequest = &sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest
-var DisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId
-var DisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers = &sDisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers
-
-var DisassociatePhoneNumbersFromVoiceConnectorGroupResponse = &sDisassociatePhoneNumbersFromVoiceConnectorGroupResponse
-var DisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors = &sDisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors
-
-var DisassociatePhoneNumbersFromVoiceConnectorRequest = &sDisassociatePhoneNumbersFromVoiceConnectorRequest
-var DisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId = &sDisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId
-var DisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers = &sDisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers
-
-var DisassociatePhoneNumbersFromVoiceConnectorResponse = &sDisassociatePhoneNumbersFromVoiceConnectorResponse
-var DisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors = &sDisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors
-
-var GetGlobalSettingsResponse = &sGetGlobalSettingsResponse
-var GetGlobalSettingsResponse_VoiceConnector = &sGetGlobalSettingsResponse_VoiceConnector
-
-var GetPhoneNumberRequest = &sGetPhoneNumberRequest
-var GetPhoneNumberRequest_PhoneNumberId = &sGetPhoneNumberRequest_PhoneNumberId
-
-var GetPhoneNumberOrderRequest = &sGetPhoneNumberOrderRequest
-var GetPhoneNumberOrderRequest_PhoneNumberOrderId = &sGetPhoneNumberOrderRequest_PhoneNumberOrderId
-
-var GetPhoneNumberOrderResponse = &sGetPhoneNumberOrderResponse
-var GetPhoneNumberOrderResponse_PhoneNumberOrder = &sGetPhoneNumberOrderResponse_PhoneNumberOrder
-
-var GetPhoneNumberResponse = &sGetPhoneNumberResponse
-var GetPhoneNumberResponse_PhoneNumber = &sGetPhoneNumberResponse_PhoneNumber
-
-var GetPhoneNumberSettingsResponse = &sGetPhoneNumberSettingsResponse
-var GetPhoneNumberSettingsResponse_CallingName = &sGetPhoneNumberSettingsResponse_CallingName
-var GetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp = &sGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp
-
-var GetProxySessionRequest = &sGetProxySessionRequest
-var GetProxySessionRequest_VoiceConnectorId = &sGetProxySessionRequest_VoiceConnectorId
-var GetProxySessionRequest_ProxySessionId = &sGetProxySessionRequest_ProxySessionId
-
-var GetProxySessionResponse = &sGetProxySessionResponse
-var GetProxySessionResponse_ProxySession = &sGetProxySessionResponse_ProxySession
-
-var GetSipMediaApplicationAlexaSkillConfigurationRequest = &sGetSipMediaApplicationAlexaSkillConfigurationRequest
-var GetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId = &sGetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId
-
-var GetSipMediaApplicationAlexaSkillConfigurationResponse = &sGetSipMediaApplicationAlexaSkillConfigurationResponse
-var GetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration = &sGetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration
-
-var GetSipMediaApplicationRequest = &sGetSipMediaApplicationRequest
-var GetSipMediaApplicationRequest_SipMediaApplicationId = &sGetSipMediaApplicationRequest_SipMediaApplicationId
-
-var GetSipMediaApplicationLoggingConfigurationRequest = &sGetSipMediaApplicationLoggingConfigurationRequest
-var GetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId = &sGetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId
-
-var GetSipMediaApplicationLoggingConfigurationResponse = &sGetSipMediaApplicationLoggingConfigurationResponse
-var GetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration = &sGetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration
-
-var GetSipMediaApplicationResponse = &sGetSipMediaApplicationResponse
-var GetSipMediaApplicationResponse_SipMediaApplication = &sGetSipMediaApplicationResponse_SipMediaApplication
-
-var GetSipRuleRequest = &sGetSipRuleRequest
-var GetSipRuleRequest_SipRuleId = &sGetSipRuleRequest_SipRuleId
-
-var GetSipRuleResponse = &sGetSipRuleResponse
-var GetSipRuleResponse_SipRule = &sGetSipRuleResponse_SipRule
-
-var GetSpeakerSearchTaskRequest = &sGetSpeakerSearchTaskRequest
-var GetSpeakerSearchTaskRequest_VoiceConnectorId = &sGetSpeakerSearchTaskRequest_VoiceConnectorId
-var GetSpeakerSearchTaskRequest_SpeakerSearchTaskId = &sGetSpeakerSearchTaskRequest_SpeakerSearchTaskId
-
-var GetSpeakerSearchTaskResponse = &sGetSpeakerSearchTaskResponse
-var GetSpeakerSearchTaskResponse_SpeakerSearchTask = &sGetSpeakerSearchTaskResponse_SpeakerSearchTask
-
-var GetVoiceConnectorEmergencyCallingConfigurationRequest = &sGetVoiceConnectorEmergencyCallingConfigurationRequest
-var GetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = &sGetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId
-
-var GetVoiceConnectorEmergencyCallingConfigurationResponse = &sGetVoiceConnectorEmergencyCallingConfigurationResponse
-var GetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration = &sGetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration
-
-var GetVoiceConnectorExternalSystemsConfigurationRequest = &sGetVoiceConnectorExternalSystemsConfigurationRequest
-var GetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = &sGetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId
-
-var GetVoiceConnectorExternalSystemsConfigurationResponse = &sGetVoiceConnectorExternalSystemsConfigurationResponse
-var GetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration = &sGetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration
-
-var GetVoiceConnectorGroupRequest = &sGetVoiceConnectorGroupRequest
-var GetVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sGetVoiceConnectorGroupRequest_VoiceConnectorGroupId
-
-var GetVoiceConnectorGroupResponse = &sGetVoiceConnectorGroupResponse
-var GetVoiceConnectorGroupResponse_VoiceConnectorGroup = &sGetVoiceConnectorGroupResponse_VoiceConnectorGroup
-
-var GetVoiceConnectorRequest = &sGetVoiceConnectorRequest
-var GetVoiceConnectorRequest_VoiceConnectorId = &sGetVoiceConnectorRequest_VoiceConnectorId
-
-var GetVoiceConnectorLoggingConfigurationRequest = &sGetVoiceConnectorLoggingConfigurationRequest
-var GetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId = &sGetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId
-
-var GetVoiceConnectorLoggingConfigurationResponse = &sGetVoiceConnectorLoggingConfigurationResponse
-var GetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration = &sGetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration
-
-var GetVoiceConnectorOriginationRequest = &sGetVoiceConnectorOriginationRequest
-var GetVoiceConnectorOriginationRequest_VoiceConnectorId = &sGetVoiceConnectorOriginationRequest_VoiceConnectorId
-
-var GetVoiceConnectorOriginationResponse = &sGetVoiceConnectorOriginationResponse
-var GetVoiceConnectorOriginationResponse_Origination = &sGetVoiceConnectorOriginationResponse_Origination
-
-var GetVoiceConnectorResponse = &sGetVoiceConnectorResponse
-var GetVoiceConnectorResponse_VoiceConnector = &sGetVoiceConnectorResponse_VoiceConnector
-
-var GetVoiceConnectorProxyRequest = &sGetVoiceConnectorProxyRequest
-var GetVoiceConnectorProxyRequest_VoiceConnectorId = &sGetVoiceConnectorProxyRequest_VoiceConnectorId
-
-var GetVoiceConnectorProxyResponse = &sGetVoiceConnectorProxyResponse
-var GetVoiceConnectorProxyResponse_Proxy = &sGetVoiceConnectorProxyResponse_Proxy
-
-var GetVoiceConnectorStreamingConfigurationRequest = &sGetVoiceConnectorStreamingConfigurationRequest
-var GetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = &sGetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId
-
-var GetVoiceConnectorStreamingConfigurationResponse = &sGetVoiceConnectorStreamingConfigurationResponse
-var GetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration = &sGetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration
-
-var GetVoiceConnectorTerminationHealthRequest = &sGetVoiceConnectorTerminationHealthRequest
-var GetVoiceConnectorTerminationHealthRequest_VoiceConnectorId = &sGetVoiceConnectorTerminationHealthRequest_VoiceConnectorId
-
-var GetVoiceConnectorTerminationHealthResponse = &sGetVoiceConnectorTerminationHealthResponse
-var GetVoiceConnectorTerminationHealthResponse_TerminationHealth = &sGetVoiceConnectorTerminationHealthResponse_TerminationHealth
-
-var GetVoiceConnectorTerminationRequest = &sGetVoiceConnectorTerminationRequest
-var GetVoiceConnectorTerminationRequest_VoiceConnectorId = &sGetVoiceConnectorTerminationRequest_VoiceConnectorId
-
-var GetVoiceConnectorTerminationResponse = &sGetVoiceConnectorTerminationResponse
-var GetVoiceConnectorTerminationResponse_Termination = &sGetVoiceConnectorTerminationResponse_Termination
-
-var GetVoiceProfileDomainRequest = &sGetVoiceProfileDomainRequest
-var GetVoiceProfileDomainRequest_VoiceProfileDomainId = &sGetVoiceProfileDomainRequest_VoiceProfileDomainId
-
-var GetVoiceProfileDomainResponse = &sGetVoiceProfileDomainResponse
-var GetVoiceProfileDomainResponse_VoiceProfileDomain = &sGetVoiceProfileDomainResponse_VoiceProfileDomain
-
-var GetVoiceProfileRequest = &sGetVoiceProfileRequest
-var GetVoiceProfileRequest_VoiceProfileId = &sGetVoiceProfileRequest_VoiceProfileId
-
-var GetVoiceProfileResponse = &sGetVoiceProfileResponse
-var GetVoiceProfileResponse_VoiceProfile = &sGetVoiceProfileResponse_VoiceProfile
-
-var GetVoiceToneAnalysisTaskRequest = &sGetVoiceToneAnalysisTaskRequest
-var GetVoiceToneAnalysisTaskRequest_VoiceConnectorId = &sGetVoiceToneAnalysisTaskRequest_VoiceConnectorId
-var GetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = &sGetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId
-var GetVoiceToneAnalysisTaskRequest_IsCaller = &sGetVoiceToneAnalysisTaskRequest_IsCaller
-
-var GetVoiceToneAnalysisTaskResponse = &sGetVoiceToneAnalysisTaskResponse
-var GetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = &sGetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask
-
-var ListAvailableVoiceConnectorRegionsResponse = &sListAvailableVoiceConnectorRegionsResponse
-var ListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions = &sListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions
-
-var ListPhoneNumberOrdersRequest = &sListPhoneNumberOrdersRequest
-var ListPhoneNumberOrdersRequest_NextToken = &sListPhoneNumberOrdersRequest_NextToken
-var ListPhoneNumberOrdersRequest_MaxResults = &sListPhoneNumberOrdersRequest_MaxResults
-
-var ListPhoneNumberOrdersResponse = &sListPhoneNumberOrdersResponse
-var ListPhoneNumberOrdersResponse_PhoneNumberOrders = &sListPhoneNumberOrdersResponse_PhoneNumberOrders
-var ListPhoneNumberOrdersResponse_NextToken = &sListPhoneNumberOrdersResponse_NextToken
-
-var ListPhoneNumbersRequest = &sListPhoneNumbersRequest
-var ListPhoneNumbersRequest_Status = &sListPhoneNumbersRequest_Status
-var ListPhoneNumbersRequest_ProductType = &sListPhoneNumbersRequest_ProductType
-var ListPhoneNumbersRequest_FilterName = &sListPhoneNumbersRequest_FilterName
-var ListPhoneNumbersRequest_FilterValue = &sListPhoneNumbersRequest_FilterValue
-var ListPhoneNumbersRequest_MaxResults = &sListPhoneNumbersRequest_MaxResults
-var ListPhoneNumbersRequest_NextToken = &sListPhoneNumbersRequest_NextToken
-
-var ListPhoneNumbersResponse = &sListPhoneNumbersResponse
-var ListPhoneNumbersResponse_PhoneNumbers = &sListPhoneNumbersResponse_PhoneNumbers
-var ListPhoneNumbersResponse_NextToken = &sListPhoneNumbersResponse_NextToken
-
-var ListProxySessionsRequest = &sListProxySessionsRequest
-var ListProxySessionsRequest_VoiceConnectorId = &sListProxySessionsRequest_VoiceConnectorId
-var ListProxySessionsRequest_Status = &sListProxySessionsRequest_Status
-var ListProxySessionsRequest_NextToken = &sListProxySessionsRequest_NextToken
-var ListProxySessionsRequest_MaxResults = &sListProxySessionsRequest_MaxResults
-
-var ListProxySessionsResponse = &sListProxySessionsResponse
-var ListProxySessionsResponse_ProxySessions = &sListProxySessionsResponse_ProxySessions
-var ListProxySessionsResponse_NextToken = &sListProxySessionsResponse_NextToken
-
-var ListSipMediaApplicationsRequest = &sListSipMediaApplicationsRequest
-var ListSipMediaApplicationsRequest_MaxResults = &sListSipMediaApplicationsRequest_MaxResults
-var ListSipMediaApplicationsRequest_NextToken = &sListSipMediaApplicationsRequest_NextToken
-
-var ListSipMediaApplicationsResponse = &sListSipMediaApplicationsResponse
-var ListSipMediaApplicationsResponse_SipMediaApplications = &sListSipMediaApplicationsResponse_SipMediaApplications
-var ListSipMediaApplicationsResponse_NextToken = &sListSipMediaApplicationsResponse_NextToken
-
-var ListSipRulesRequest = &sListSipRulesRequest
-var ListSipRulesRequest_SipMediaApplicationId = &sListSipRulesRequest_SipMediaApplicationId
-var ListSipRulesRequest_MaxResults = &sListSipRulesRequest_MaxResults
-var ListSipRulesRequest_NextToken = &sListSipRulesRequest_NextToken
-
-var ListSipRulesResponse = &sListSipRulesResponse
-var ListSipRulesResponse_SipRules = &sListSipRulesResponse_SipRules
-var ListSipRulesResponse_NextToken = &sListSipRulesResponse_NextToken
-
-var ListSupportedPhoneNumberCountriesRequest = &sListSupportedPhoneNumberCountriesRequest
-var ListSupportedPhoneNumberCountriesRequest_ProductType = &sListSupportedPhoneNumberCountriesRequest_ProductType
-
-var ListSupportedPhoneNumberCountriesResponse = &sListSupportedPhoneNumberCountriesResponse
-var ListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries = &sListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListVoiceConnectorGroupsRequest = &sListVoiceConnectorGroupsRequest
-var ListVoiceConnectorGroupsRequest_NextToken = &sListVoiceConnectorGroupsRequest_NextToken
-var ListVoiceConnectorGroupsRequest_MaxResults = &sListVoiceConnectorGroupsRequest_MaxResults
-
-var ListVoiceConnectorGroupsResponse = &sListVoiceConnectorGroupsResponse
-var ListVoiceConnectorGroupsResponse_VoiceConnectorGroups = &sListVoiceConnectorGroupsResponse_VoiceConnectorGroups
-var ListVoiceConnectorGroupsResponse_NextToken = &sListVoiceConnectorGroupsResponse_NextToken
-
-var ListVoiceConnectorsRequest = &sListVoiceConnectorsRequest
-var ListVoiceConnectorsRequest_NextToken = &sListVoiceConnectorsRequest_NextToken
-var ListVoiceConnectorsRequest_MaxResults = &sListVoiceConnectorsRequest_MaxResults
-
-var ListVoiceConnectorsResponse = &sListVoiceConnectorsResponse
-var ListVoiceConnectorsResponse_VoiceConnectors = &sListVoiceConnectorsResponse_VoiceConnectors
-var ListVoiceConnectorsResponse_NextToken = &sListVoiceConnectorsResponse_NextToken
-
-var ListVoiceConnectorTerminationCredentialsRequest = &sListVoiceConnectorTerminationCredentialsRequest
-var ListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = &sListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId
-
-var ListVoiceConnectorTerminationCredentialsResponse = &sListVoiceConnectorTerminationCredentialsResponse
-var ListVoiceConnectorTerminationCredentialsResponse_Usernames = &sListVoiceConnectorTerminationCredentialsResponse_Usernames
-
-var ListVoiceProfileDomainsRequest = &sListVoiceProfileDomainsRequest
-var ListVoiceProfileDomainsRequest_NextToken = &sListVoiceProfileDomainsRequest_NextToken
-var ListVoiceProfileDomainsRequest_MaxResults = &sListVoiceProfileDomainsRequest_MaxResults
-
-var ListVoiceProfileDomainsResponse = &sListVoiceProfileDomainsResponse
-var ListVoiceProfileDomainsResponse_VoiceProfileDomains = &sListVoiceProfileDomainsResponse_VoiceProfileDomains
-var ListVoiceProfileDomainsResponse_NextToken = &sListVoiceProfileDomainsResponse_NextToken
-
-var ListVoiceProfilesRequest = &sListVoiceProfilesRequest
-var ListVoiceProfilesRequest_VoiceProfileDomainId = &sListVoiceProfilesRequest_VoiceProfileDomainId
-var ListVoiceProfilesRequest_NextToken = &sListVoiceProfilesRequest_NextToken
-var ListVoiceProfilesRequest_MaxResults = &sListVoiceProfilesRequest_MaxResults
-
-var ListVoiceProfilesResponse = &sListVoiceProfilesResponse
-var ListVoiceProfilesResponse_VoiceProfiles = &sListVoiceProfilesResponse_VoiceProfiles
-var ListVoiceProfilesResponse_NextToken = &sListVoiceProfilesResponse_NextToken
-
-var PutSipMediaApplicationAlexaSkillConfigurationRequest = &sPutSipMediaApplicationAlexaSkillConfigurationRequest
-var PutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId = &sPutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId
-var PutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration = &sPutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration
-
-var PutSipMediaApplicationAlexaSkillConfigurationResponse = &sPutSipMediaApplicationAlexaSkillConfigurationResponse
-var PutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration = &sPutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration
-
-var PutSipMediaApplicationLoggingConfigurationRequest = &sPutSipMediaApplicationLoggingConfigurationRequest
-var PutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId = &sPutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId
-var PutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration = &sPutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration
-
-var PutSipMediaApplicationLoggingConfigurationResponse = &sPutSipMediaApplicationLoggingConfigurationResponse
-var PutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration = &sPutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration
-
-var PutVoiceConnectorEmergencyCallingConfigurationRequest = &sPutVoiceConnectorEmergencyCallingConfigurationRequest
-var PutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = &sPutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId
-var PutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration = &sPutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration
-
-var PutVoiceConnectorEmergencyCallingConfigurationResponse = &sPutVoiceConnectorEmergencyCallingConfigurationResponse
-var PutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration = &sPutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration
-
-var PutVoiceConnectorExternalSystemsConfigurationRequest = &sPutVoiceConnectorExternalSystemsConfigurationRequest
-var PutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = &sPutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId
-var PutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes = &sPutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes
-var PutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes = &sPutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes
-
-var PutVoiceConnectorExternalSystemsConfigurationResponse = &sPutVoiceConnectorExternalSystemsConfigurationResponse
-var PutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration = &sPutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration
-
-var PutVoiceConnectorLoggingConfigurationRequest = &sPutVoiceConnectorLoggingConfigurationRequest
-var PutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId = &sPutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId
-var PutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration = &sPutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration
-
-var PutVoiceConnectorLoggingConfigurationResponse = &sPutVoiceConnectorLoggingConfigurationResponse
-var PutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration = &sPutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration
-
-var PutVoiceConnectorOriginationRequest = &sPutVoiceConnectorOriginationRequest
-var PutVoiceConnectorOriginationRequest_VoiceConnectorId = &sPutVoiceConnectorOriginationRequest_VoiceConnectorId
-var PutVoiceConnectorOriginationRequest_Origination = &sPutVoiceConnectorOriginationRequest_Origination
-
-var PutVoiceConnectorOriginationResponse = &sPutVoiceConnectorOriginationResponse
-var PutVoiceConnectorOriginationResponse_Origination = &sPutVoiceConnectorOriginationResponse_Origination
-
-var PutVoiceConnectorProxyRequest = &sPutVoiceConnectorProxyRequest
-var PutVoiceConnectorProxyRequest_VoiceConnectorId = &sPutVoiceConnectorProxyRequest_VoiceConnectorId
-var PutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes = &sPutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes
-var PutVoiceConnectorProxyRequest_PhoneNumberPoolCountries = &sPutVoiceConnectorProxyRequest_PhoneNumberPoolCountries
-var PutVoiceConnectorProxyRequest_FallBackPhoneNumber = &sPutVoiceConnectorProxyRequest_FallBackPhoneNumber
-var PutVoiceConnectorProxyRequest_Disabled = &sPutVoiceConnectorProxyRequest_Disabled
-
-var PutVoiceConnectorProxyResponse = &sPutVoiceConnectorProxyResponse
-var PutVoiceConnectorProxyResponse_Proxy = &sPutVoiceConnectorProxyResponse_Proxy
-
-var PutVoiceConnectorStreamingConfigurationRequest = &sPutVoiceConnectorStreamingConfigurationRequest
-var PutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = &sPutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId
-var PutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration = &sPutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration
-
-var PutVoiceConnectorStreamingConfigurationResponse = &sPutVoiceConnectorStreamingConfigurationResponse
-var PutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration = &sPutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration
-
-var PutVoiceConnectorTerminationCredentialsRequest = &sPutVoiceConnectorTerminationCredentialsRequest
-var PutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = &sPutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId
-var PutVoiceConnectorTerminationCredentialsRequest_Credentials = &sPutVoiceConnectorTerminationCredentialsRequest_Credentials
-
-var PutVoiceConnectorTerminationRequest = &sPutVoiceConnectorTerminationRequest
-var PutVoiceConnectorTerminationRequest_VoiceConnectorId = &sPutVoiceConnectorTerminationRequest_VoiceConnectorId
-var PutVoiceConnectorTerminationRequest_Termination = &sPutVoiceConnectorTerminationRequest_Termination
-
-var PutVoiceConnectorTerminationResponse = &sPutVoiceConnectorTerminationResponse
-var PutVoiceConnectorTerminationResponse_Termination = &sPutVoiceConnectorTerminationResponse_Termination
-
-var RestorePhoneNumberRequest = &sRestorePhoneNumberRequest
-var RestorePhoneNumberRequest_PhoneNumberId = &sRestorePhoneNumberRequest_PhoneNumberId
-
-var RestorePhoneNumberResponse = &sRestorePhoneNumberResponse
-var RestorePhoneNumberResponse_PhoneNumber = &sRestorePhoneNumberResponse_PhoneNumber
-
-var SearchAvailablePhoneNumbersRequest = &sSearchAvailablePhoneNumbersRequest
-var SearchAvailablePhoneNumbersRequest_AreaCode = &sSearchAvailablePhoneNumbersRequest_AreaCode
-var SearchAvailablePhoneNumbersRequest_City = &sSearchAvailablePhoneNumbersRequest_City
-var SearchAvailablePhoneNumbersRequest_Country = &sSearchAvailablePhoneNumbersRequest_Country
-var SearchAvailablePhoneNumbersRequest_State = &sSearchAvailablePhoneNumbersRequest_State
-var SearchAvailablePhoneNumbersRequest_TollFreePrefix = &sSearchAvailablePhoneNumbersRequest_TollFreePrefix
-var SearchAvailablePhoneNumbersRequest_PhoneNumberType = &sSearchAvailablePhoneNumbersRequest_PhoneNumberType
-var SearchAvailablePhoneNumbersRequest_MaxResults = &sSearchAvailablePhoneNumbersRequest_MaxResults
-var SearchAvailablePhoneNumbersRequest_NextToken = &sSearchAvailablePhoneNumbersRequest_NextToken
-
-var SearchAvailablePhoneNumbersResponse = &sSearchAvailablePhoneNumbersResponse
-var SearchAvailablePhoneNumbersResponse_E164PhoneNumbers = &sSearchAvailablePhoneNumbersResponse_E164PhoneNumbers
-var SearchAvailablePhoneNumbersResponse_NextToken = &sSearchAvailablePhoneNumbersResponse_NextToken
-
-var StartSpeakerSearchTaskRequest = &sStartSpeakerSearchTaskRequest
-var StartSpeakerSearchTaskRequest_VoiceConnectorId = &sStartSpeakerSearchTaskRequest_VoiceConnectorId
-var StartSpeakerSearchTaskRequest_TransactionId = &sStartSpeakerSearchTaskRequest_TransactionId
-var StartSpeakerSearchTaskRequest_VoiceProfileDomainId = &sStartSpeakerSearchTaskRequest_VoiceProfileDomainId
-var StartSpeakerSearchTaskRequest_ClientRequestToken = &sStartSpeakerSearchTaskRequest_ClientRequestToken
-var StartSpeakerSearchTaskRequest_CallLeg = &sStartSpeakerSearchTaskRequest_CallLeg
-
-var StartSpeakerSearchTaskResponse = &sStartSpeakerSearchTaskResponse
-var StartSpeakerSearchTaskResponse_SpeakerSearchTask = &sStartSpeakerSearchTaskResponse_SpeakerSearchTask
-
-var StartVoiceToneAnalysisTaskRequest = &sStartVoiceToneAnalysisTaskRequest
-var StartVoiceToneAnalysisTaskRequest_VoiceConnectorId = &sStartVoiceToneAnalysisTaskRequest_VoiceConnectorId
-var StartVoiceToneAnalysisTaskRequest_TransactionId = &sStartVoiceToneAnalysisTaskRequest_TransactionId
-var StartVoiceToneAnalysisTaskRequest_LanguageCode = &sStartVoiceToneAnalysisTaskRequest_LanguageCode
-var StartVoiceToneAnalysisTaskRequest_ClientRequestToken = &sStartVoiceToneAnalysisTaskRequest_ClientRequestToken
-
-var StartVoiceToneAnalysisTaskResponse = &sStartVoiceToneAnalysisTaskResponse
-var StartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = &sStartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask
-
-var StopSpeakerSearchTaskRequest = &sStopSpeakerSearchTaskRequest
-var StopSpeakerSearchTaskRequest_VoiceConnectorId = &sStopSpeakerSearchTaskRequest_VoiceConnectorId
-var StopSpeakerSearchTaskRequest_SpeakerSearchTaskId = &sStopSpeakerSearchTaskRequest_SpeakerSearchTaskId
-
-var StopVoiceToneAnalysisTaskRequest = &sStopVoiceToneAnalysisTaskRequest
-var StopVoiceToneAnalysisTaskRequest_VoiceConnectorId = &sStopVoiceToneAnalysisTaskRequest_VoiceConnectorId
-var StopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = &sStopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateGlobalSettingsRequest = &sUpdateGlobalSettingsRequest
-var UpdateGlobalSettingsRequest_VoiceConnector = &sUpdateGlobalSettingsRequest_VoiceConnector
-
-var UpdatePhoneNumberRequest = &sUpdatePhoneNumberRequest
-var UpdatePhoneNumberRequest_PhoneNumberId = &sUpdatePhoneNumberRequest_PhoneNumberId
-var UpdatePhoneNumberRequest_ProductType = &sUpdatePhoneNumberRequest_ProductType
-var UpdatePhoneNumberRequest_CallingName = &sUpdatePhoneNumberRequest_CallingName
-var UpdatePhoneNumberRequest_Name = &sUpdatePhoneNumberRequest_Name
-
-var UpdatePhoneNumberResponse = &sUpdatePhoneNumberResponse
-var UpdatePhoneNumberResponse_PhoneNumber = &sUpdatePhoneNumberResponse_PhoneNumber
-
-var UpdatePhoneNumberSettingsRequest = &sUpdatePhoneNumberSettingsRequest
-var UpdatePhoneNumberSettingsRequest_CallingName = &sUpdatePhoneNumberSettingsRequest_CallingName
-
-var UpdateProxySessionRequest = &sUpdateProxySessionRequest
-var UpdateProxySessionRequest_VoiceConnectorId = &sUpdateProxySessionRequest_VoiceConnectorId
-var UpdateProxySessionRequest_ProxySessionId = &sUpdateProxySessionRequest_ProxySessionId
-var UpdateProxySessionRequest_Capabilities = &sUpdateProxySessionRequest_Capabilities
-var UpdateProxySessionRequest_ExpiryMinutes = &sUpdateProxySessionRequest_ExpiryMinutes
-
-var UpdateProxySessionResponse = &sUpdateProxySessionResponse
-var UpdateProxySessionResponse_ProxySession = &sUpdateProxySessionResponse_ProxySession
-
-var UpdateSipMediaApplicationCallRequest = &sUpdateSipMediaApplicationCallRequest
-var UpdateSipMediaApplicationCallRequest_SipMediaApplicationId = &sUpdateSipMediaApplicationCallRequest_SipMediaApplicationId
-var UpdateSipMediaApplicationCallRequest_TransactionId = &sUpdateSipMediaApplicationCallRequest_TransactionId
-var UpdateSipMediaApplicationCallRequest_Arguments = &sUpdateSipMediaApplicationCallRequest_Arguments
-
-var UpdateSipMediaApplicationCallResponse = &sUpdateSipMediaApplicationCallResponse
-var UpdateSipMediaApplicationCallResponse_SipMediaApplicationCall = &sUpdateSipMediaApplicationCallResponse_SipMediaApplicationCall
-
-var UpdateSipMediaApplicationRequest = &sUpdateSipMediaApplicationRequest
-var UpdateSipMediaApplicationRequest_SipMediaApplicationId = &sUpdateSipMediaApplicationRequest_SipMediaApplicationId
-var UpdateSipMediaApplicationRequest_Name = &sUpdateSipMediaApplicationRequest_Name
-var UpdateSipMediaApplicationRequest_Endpoints = &sUpdateSipMediaApplicationRequest_Endpoints
-
-var UpdateSipMediaApplicationResponse = &sUpdateSipMediaApplicationResponse
-var UpdateSipMediaApplicationResponse_SipMediaApplication = &sUpdateSipMediaApplicationResponse_SipMediaApplication
-
-var UpdateSipRuleRequest = &sUpdateSipRuleRequest
-var UpdateSipRuleRequest_SipRuleId = &sUpdateSipRuleRequest_SipRuleId
-var UpdateSipRuleRequest_Name = &sUpdateSipRuleRequest_Name
-var UpdateSipRuleRequest_Disabled = &sUpdateSipRuleRequest_Disabled
-var UpdateSipRuleRequest_TargetApplications = &sUpdateSipRuleRequest_TargetApplications
-
-var UpdateSipRuleResponse = &sUpdateSipRuleResponse
-var UpdateSipRuleResponse_SipRule = &sUpdateSipRuleResponse_SipRule
-
-var UpdateVoiceConnectorGroupRequest = &sUpdateVoiceConnectorGroupRequest
-var UpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sUpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId
-var UpdateVoiceConnectorGroupRequest_Name = &sUpdateVoiceConnectorGroupRequest_Name
-var UpdateVoiceConnectorGroupRequest_VoiceConnectorItems = &sUpdateVoiceConnectorGroupRequest_VoiceConnectorItems
-var UpdateVoiceConnectorGroupRequest_CallDistributionType = &sUpdateVoiceConnectorGroupRequest_CallDistributionType
-
-var UpdateVoiceConnectorGroupResponse = &sUpdateVoiceConnectorGroupResponse
-var UpdateVoiceConnectorGroupResponse_VoiceConnectorGroup = &sUpdateVoiceConnectorGroupResponse_VoiceConnectorGroup
-
-var UpdateVoiceConnectorRequest = &sUpdateVoiceConnectorRequest
-var UpdateVoiceConnectorRequest_VoiceConnectorId = &sUpdateVoiceConnectorRequest_VoiceConnectorId
-var UpdateVoiceConnectorRequest_Name = &sUpdateVoiceConnectorRequest_Name
-var UpdateVoiceConnectorRequest_RequireEncryption = &sUpdateVoiceConnectorRequest_RequireEncryption
-
-var UpdateVoiceConnectorResponse = &sUpdateVoiceConnectorResponse
-var UpdateVoiceConnectorResponse_VoiceConnector = &sUpdateVoiceConnectorResponse_VoiceConnector
-
-var UpdateVoiceProfileDomainRequest = &sUpdateVoiceProfileDomainRequest
-var UpdateVoiceProfileDomainRequest_VoiceProfileDomainId = &sUpdateVoiceProfileDomainRequest_VoiceProfileDomainId
-var UpdateVoiceProfileDomainRequest_Name = &sUpdateVoiceProfileDomainRequest_Name
-var UpdateVoiceProfileDomainRequest_Description = &sUpdateVoiceProfileDomainRequest_Description
-
-var UpdateVoiceProfileDomainResponse = &sUpdateVoiceProfileDomainResponse
-var UpdateVoiceProfileDomainResponse_VoiceProfileDomain = &sUpdateVoiceProfileDomainResponse_VoiceProfileDomain
-
-var UpdateVoiceProfileRequest = &sUpdateVoiceProfileRequest
-var UpdateVoiceProfileRequest_VoiceProfileId = &sUpdateVoiceProfileRequest_VoiceProfileId
-var UpdateVoiceProfileRequest_SpeakerSearchTaskId = &sUpdateVoiceProfileRequest_SpeakerSearchTaskId
-
-var UpdateVoiceProfileResponse = &sUpdateVoiceProfileResponse
-var UpdateVoiceProfileResponse_VoiceProfile = &sUpdateVoiceProfileResponse_VoiceProfile
-
-var ValidateE911AddressRequest = &sValidateE911AddressRequest
-var ValidateE911AddressRequest_AwsAccountId = &sValidateE911AddressRequest_AwsAccountId
-var ValidateE911AddressRequest_StreetNumber = &sValidateE911AddressRequest_StreetNumber
-var ValidateE911AddressRequest_StreetInfo = &sValidateE911AddressRequest_StreetInfo
-var ValidateE911AddressRequest_City = &sValidateE911AddressRequest_City
-var ValidateE911AddressRequest_State = &sValidateE911AddressRequest_State
-var ValidateE911AddressRequest_Country = &sValidateE911AddressRequest_Country
-var ValidateE911AddressRequest_PostalCode = &sValidateE911AddressRequest_PostalCode
-
-var ValidateE911AddressResponse = &sValidateE911AddressResponse
-var ValidateE911AddressResponse_ValidationResult = &sValidateE911AddressResponse_ValidationResult
-var ValidateE911AddressResponse_AddressExternalId = &sValidateE911AddressResponse_AddressExternalId
-var ValidateE911AddressResponse_Address = &sValidateE911AddressResponse_Address
-var ValidateE911AddressResponse_CandidateAddressList = &sValidateE911AddressResponse_CandidateAddressList
-
-var ChimeSDKTelephonyService = &smithy.ServiceSchema{Schema: &s_ChimeSDKTelephonyService, Version: "2022-08-03"}
+var saAQj = s(&iaAQj, nil, &t1, kO, &eaAQj)
+var skyJ1 = s(&ikyJ1, nil, &t2, kO, &ekyJ1)
+var s9mH2 = s(&i9mH2, nil, &t3, kO, &e9mH2)
+var sihm7 = s(&iihm7, nil, &t4, kO, &eihm7)
+var s9fbd = s(&i9fbd, nil, &t5, kO, &e9fbd)
+var s6xQ8 = s(&i6xQ8, nil, &t6, kO, &e6xQ8)
+var szXvT = s(&izXvT, nil, &t7, kO, &ezXvT)
+var sKXC6 = s(&iKXC6, nil, &t8, kO, &eKXC6)
+var siSo4 = s(&iiSo4, nil, &t9, kO, &eiSo4)
+var sSCJi = s(&iSCJi, nil, &t10, kO, &eSCJi)
+var s4kL2 = s(&i4kL2, nil, &t11, kO, &e4kL2)
+var sOUba = s(&iOUba, nil, &t12, kO, &eOUba)
+var sW1x6 = s(&iW1x6, nil, &t13, kO, &eW1x6)
+var s8LMT = s(&i8LMT, nil, &t14, kO, &e8LMT)
+var ssssD = s(&isssD, nil, &t15, kO, &esssD)
+var sPRBX = s(&iPRBX, nil, &t16, kO, &ePRBX)
+var sT4Fd = s(&iT4Fd, nil, &t17, kO, &eT4Fd)
+var sw2WM = s(&iw2WM, nil, &t18, kO, &ew2WM)
+var sa4LJ = s(&ia4LJ, nil, &t19, kO, &ea4LJ)
+var sX8Pv = s(&iX8Pv, nil, &t20, kO, &eX8Pv)
+var s8nGF = s(&i8nGF, nil, &t21, kO, &e8nGF)
+var sLUwv = s(&iLUwv, nil, &t22, kO, &eLUwv)
+var sR1sV = s(&iR1sV, nil, &t23, kO, &eR1sV)
+var s0A4H = s(&i0A4H, nil, &t24, kO, &e0A4H)
+var sSfHc = s(&iSfHc, nil, &t25, kO, &eSfHc)
+var sDk7v = s(&iDk7v, nil, &t26, kO, &eDk7v)
+var swkZB = s(&iwkZB, nil, &t27, kO, &ewkZB)
+var sBxAU = s(&iBxAU, nil, &t28, kO, &eBxAU)
+var s49nm = s(&i49nm, nil, &t29, kO, &e49nm)
+var sjXcI = s(&ijXcI, nil, &t30, kO, &ejXcI)
+var sWtDa = s(&iWtDa, nil, &t31, kO, &eWtDa)
+var sbYxL = s(&ibYxL, nil, &t32, kO, &ebYxL)
+var seKqz = s(&ieKqz, nil, &t33, kO, &eeKqz)
+var s1OnW = s(&i1OnW, nil, &t34, kO, &e1OnW)
+var sYg8h = s(&iYg8h, nil, &t35, kO, &eYg8h)
+var sRrL8 = s(&iRrL8, nil, &t36, kO, &eRrL8)
+var suj4r = s(&iuj4r, nil, &t37, kO, &euj4r)
+var saJs9 = s(&iaJs9, nil, &t38, kO, &eaJs9)
+var sjFd6 = s(&ijFd6, nil, &t39, kO, &ejFd6)
+var sZvYl = s(&iZvYl, nil, &t40, kO, &eZvYl)
+var spCZl = s(&ipCZl, nil, &t41, kO, &epCZl)
+var skyD1 = s(&ikyD1, nil, &t42, kO, &ekyD1)
+var soKVk = s(&ioKVk, nil, &t43, kO, &eoKVk)
+var sp3zC = s(&ip3zC, nil, &t44, kO, &ep3zC)
+var s2tA4 = s(&i2tA4, nil, &t45, kO, &e2tA4)
+var sgGUr = s(&igGUr, nil, &t46, kO, &egGUr)
+var sEiVp = s(&iEiVp, nil, &t47, kO, &eEiVp)
+var sM7HR = s(&iM7HR, nil, &t48, kO, &eM7HR)
+var sKky1 = s(&iKky1, nil, &t49, kO, &eKky1)
+var sWMEu = s(&iWMEu, nil, &t50, kO, &eWMEu)
+var sZrPX = s(&iZrPX, nil, &t51, kO, &eZrPX)
+var sw4sy = s(&iw4sy, nil, &t52, kO, &ew4sy)
+var sB0BM = s(&iB0BM, nil, &t53, kO, &eB0BM)
+var sQpiQ = s(&iQpiQ, nil, &t54, kO, &eQpiQ)
+var sqZ2B = s(&iqZ2B, nil, &t55, kO, &eqZ2B)
+var sQTTq = s(&iQTTq, nil, &t56, kO, &eQTTq)
+var sMoqD = s(&iMoqD, nil, &t57, kO, &eMoqD)
+var sdCVa = s(&idCVa, nil, &t58, kO, &edCVa)
+var sujj9 = s(&iujj9, nil, &t59, kO, &eujj9)
+var sWuSY = s(&iWuSY, nil, &t60, kO, &eWuSY)
+var sM9Sf = s(&iM9Sf, nil, &t61, kO, &eM9Sf)
+var stPYF = s(&itPYF, nil, &t62, kO, &etPYF)
+var sgDuD = s(&igDuD, nil, &t63, kO, &egDuD)
+var sVRFv = s(&iVRFv, nil, &t64, kO, &eVRFv)
+var sQY1w = s(&iQY1w, nil, &t65, kO, &eQY1w)
+var s1iUn = s(&i1iUn, nil, &t66, kO, &e1iUn)
+var sv796 = s(&iv796, nil, &t67, kO, &ev796)
+var soJk6 = s(&ioJk6, nil, &t68, kO, &eoJk6)
+var stLtt = s(&itLtt, nil, &t69, kO, &etLtt)
+var sf1XA = s(&if1XA, nil, &t70, kO, &ef1XA)
+var sCHcz = s(&iCHcz, nil, &t71, kO, &eCHcz)
+var sHWyV = s(&iHWyV, nil, &t72, kO, &eHWyV)
+var s1Qxu = s(&i1Qxu, nil, &t73, kO, &e1Qxu)
+var stIu7 = s(&itIu7, nil, &t74, kO, &etIu7)
+var srj1j = s(&irj1j, nil, &t75, kO, &erj1j)
+var sKpL1 = s(&iKpL1, nil, &t76, kO, &eKpL1)
+var s61V7 = s(&i61V7, nil, &t77, kO, &e61V7)
+var sv8Vi = s(&iv8Vi, nil, &t78, kO, &ev8Vi)
+var scyXV = s(&icyXV, nil, &t79, kO, &ecyXV)
+var sgM7c = s(&igM7c, nil, &t80, kO, &egM7c)
+var sYv5U = s(&iYv5U, nil, &t81, kO, &eYv5U)
+var sN38o = s(&iN38o, nil, &t82, kO, &eN38o)
+var sTF9d = s(&iTF9d, nil, &t83, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t84, kO, &edZFM)
+var srYJH = s(&irYJH, nil, &t85, kO, &erYJH)
+var sEKYz = s(&iEKYz, nil, &t86, kO, &eEKYz)
+var sBMk9 = s(&iBMk9, nil, &t87, kO, &eBMk9)
+var s2C29 = s(&i2C29, nil, &t88, kO, &e2C29)
+var sTeUi = s(&iTeUi, nil, &t89, kO, &eTeUi)
+var s7pSp = s(&i7pSp, nil, &t90, kO, &e7pSp)
+var sHjkq = s(&iHjkq, nil, &t91, kO, &eHjkq)
+var sf7NJ = s(&if7NJ, nil, &t92, kO, &ef7NJ)
+var sZA1m = s(&iZA1m, nil, &t93, kO, &eZA1m)
+var s7qjv = s(&i7qjv, nil, &t94, kO, &e7qjv)
+var spq2L = s(&ipq2L, nil, &t95, kO, &epq2L)
+var s9Egh = s(&i9Egh, nil, &t96, kO, &e9Egh)
+var sKhx1 = s(&iKhx1, nil, nil, kV, &eKhx1)
+var srhKV = s(&irhKV, &mrhKV, &t97, kT, &erhKV)
+var s9HDR = f("Code", &iqfQd, &mqfQd, nil, ke, &e9HDR)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var sghYo = s(&ighYo, &mghYo, nil, kT, &eghYo)
+var shZsD = f("streetName", &i2oqC, nil, &t98, ks, &ehZsD)
+var sqJ8o = f("streetSuffix", &i2oqC, nil, &t98, ks, &eqJ8o)
+var sPxCQ = f("postDirectional", &i2oqC, nil, &t98, ks, &ePxCQ)
+var silcw = f("preDirectional", &i2oqC, nil, &t98, ks, &eilcw)
+var sc4J4 = f("streetNumber", &i2oqC, nil, &t98, ks, &ec4J4)
+var s9lZB = f("city", &i2oqC, nil, &t98, ks, &e9lZB)
+var sglTo = f("state", &i2oqC, nil, &t98, ks, &eglTo)
+var sluvN = f("postalCode", &i2oqC, nil, &t98, ks, &eluvN)
+var sLPFk = f("postalCodePlus4", &i2oqC, nil, &t98, ks, &eLPFk)
+var sIUDr = f("country", &i2oqC, nil, &t98, ks, &eIUDr)
+var sBjvn = s(&iBjvn, nil, &t99, ks, &eBjvn)
+var sgAsA = s(&igAsA, &mgAsA, nil, kL, &egAsA)
+var sFitP = f("member", &iBjvn, nil, &t98, ks, &eFitP)
+var su12l = s(&iu12l, &mu12l, nil, ke, &eu12l)
+var sNx24 = f("ACTIVE", &pUnit, nil, nil, kT, &eNx24)
+var snYfC = f("INACTIVE", &pUnit, nil, nil, kT, &enYfC)
+var s0Ti5 = s(&i0Ti5, nil, nil, ks, &e0Ti5)
+var sHZJw = s(&iHZJw, nil, nil, ks, &eHZJw)
+var sc9eP = s(&ic9eP, nil, &t99, ks, &ec9eP)
+var sfMKj = s(&ifMKj, &mfMKj, &t100, kT, &efMKj)
+var sj1zz = f("Code", &iqfQd, &mqfQd, nil, ke, &ej1zz)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sIbGc = s(&iIbGc, &mIbGc, nil, kT, &eIbGc)
+var sMGoi = f("VoiceConnectorId", &iQe5X, nil, nil, ks, &eMGoi)
+var sYHGV = f("TransactionId", &i2xu3, nil, nil, ks, &eYHGV)
+var sfp8Q = f("IsCaller", &iQ92R, nil, nil, kz, &efp8Q)
+var sRqJw = s(&iRqJw, &mRqJw, nil, ke, &eRqJw)
+var syIDR = f("PriorityWeightedDistribution", &pUnit, nil, nil, kT, &eyIDR)
+var spkD5 = f("LoadBalancedDistribution", &pUnit, nil, nil, kT, &epkD5)
+var sDeCh = s(&iDeCh, nil, &t99, ks, &eDeCh)
+var sndHr = s(&indHr, &mndHr, nil, ke, &endHr)
+var sp9DI = f("Unassigned", &pUnit, nil, nil, kT, &ep9DI)
+var sKe91 = f("UpdateInProgress", &pUnit, nil, nil, kT, &eKe91)
+var sLDJx = f("UpdateSucceeded", &pUnit, nil, nil, kT, &eLDJx)
+var s89xa = f("UpdateFailed", &pUnit, nil, nil, kT, &e89xa)
+var s1zWN = s(&i1zWN, nil, nil, ks, &e1zWN)
+var sPxTu = s(&iPxTu, &mPxTu, nil, kL, &ePxTu)
+var sN5Eg = f("member", &i1zWN, nil, nil, ks, &eN5Eg)
+var s3piQ = s(&i3piQ, &m3piQ, nil, ke, &e3piQ)
+var sSY9i = f("CALLER", &pUnit, nil, nil, kT, &eSY9i)
+var s5rrO = f("CALLEE", &pUnit, nil, nil, kT, &e5rrO)
+var sjEe2 = s(&ijEe2, &mjEe2, nil, kT, &ejEe2)
+var sEoKs = f("streetInfo", &i2oqC, nil, &t98, ks, &eEoKs)
+var sKYhC = f("streetNumber", &i2oqC, nil, &t98, ks, &eKYhC)
+var sCU5r = f("city", &i2oqC, nil, &t98, ks, &eCU5r)
+var sElmQ = f("state", &i2oqC, nil, &t98, ks, &eElmQ)
+var s5Pcq = f("postalCode", &i2oqC, nil, &t98, ks, &e5Pcq)
+var sXXfb = f("postalCodePlus4", &i2oqC, nil, &t98, ks, &eXXfb)
+var smJbd = f("country", &i2oqC, nil, &t98, ks, &emJbd)
+var sTZph = s(&iTZph, &mTZph, nil, kL, &eTZph)
+var sZJ4P = f("member", &ijEe2, &mjEe2, &t101, kT, &eZJ4P)
+var snL28 = s(&inL28, &mnL28, nil, ke, &enL28)
+var sPzeU = f("Voice", &pUnit, nil, nil, kT, &ePzeU)
+var s0bjb = f("SMS", &pUnit, nil, nil, kT, &e0bjb)
+var sThpl = s(&iThpl, &mThpl, nil, kL, &eThpl)
+var sbB2v = f("member", &inL28, &mnL28, nil, ke, &ebB2v)
+var sehuo = s(&iehuo, nil, nil, ks, &eehuo)
+var sbYTg = s(&ibYTg, nil, nil, kf, &ebYTg)
+var srXRE = s(&irXRE, &mrXRE, &t102, kT, &erXRE)
+var sc5iI = f("Code", &iqfQd, &mqfQd, nil, ke, &ec5iI)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sOtXA = s(&iOtXA, &mOtXA, nil, ke, &eOtXA)
+var s3eDQ = f("GENESYS_ENGAGE_ON_PREMISES", &pUnit, nil, nil, kT, &e3eDQ)
+var so2G0 = f("AVAYA_AURA_CALL_CENTER_ELITE", &pUnit, nil, nil, kT, &eo2G0)
+var sy1qB = f("AVAYA_AURA_CONTACT_CENTER", &pUnit, nil, nil, kT, &ey1qB)
+var sEUBX = f("CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE", &pUnit, nil, nil, kT, &eEUBX)
+var sdHw8 = s(&idHw8, &mdHw8, nil, kL, &edHw8)
+var sjcbD = f("member", &iOtXA, &mOtXA, nil, ke, &ejcbD)
+var s06jb = s(&i06jb, nil, nil, ks, &e06jb)
+var suHoR = s(&iuHoR, &muHoR, nil, kL, &euHoR)
+var sNG3B = f("member", &i06jb, nil, nil, ks, &eNG3B)
+var sDJj2 = s(&iDJj2, nil, nil, ki, &eDJj2)
+var sLNh1 = s(&iLNh1, &mLNh1, nil, kT, &eLNh1)
+var svZo2 = f("Username", &ioSOf, nil, &t98, ks, &evZo2)
+var sjMns = f("Password", &ioSOf, nil, &t98, ks, &ejMns)
+var skh3m = s(&ikh3m, &mkh3m, nil, kL, &ekh3m)
+var sV9dn = f("member", &iLNh1, &mLNh1, nil, kT, &eV9dn)
+var saj3O = s(&iaj3O, nil, nil, ki, &eaj3O)
+var sz646 = s(&iz646, &mz646, nil, kT, &ez646)
+var slIlD = f("EmergencyPhoneNumber", &i2xuB, nil, &t98, ks, &elIlD)
+var sMrve = f("TestPhoneNumber", &i2xuB, nil, &t98, ks, &eMrve)
+var siiOw = f("CallingCountry", &i0Ti5, nil, nil, ks, &eiiOw)
+var sHlpN = s(&iHlpN, &mHlpN, nil, kL, &eHlpN)
+var sd7my = f("member", &iz646, &mz646, nil, kT, &ed7my)
+var s2xuB = s(&i2xuB, nil, &t99, ks, &e2xuB)
+var sQQMZ = s(&iQQMZ, &mQQMZ, nil, kL, &eQQMZ)
+var sQJ8B = f("member", &i2xuB, nil, &t98, ks, &eQJ8B)
+var s1Q4x = s(&i1Q4x, &m1Q4x, nil, kT, &e1Q4x)
+var sIazf = f("DNIS", &iHlpN, &mHlpN, nil, kL, &eIazf)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var smEX4 = f("BadRequest", &pUnit, nil, nil, kT, &emEX4)
+var sLPuM = f("Conflict", &pUnit, nil, nil, kT, &eLPuM)
+var sC1GH = f("Forbidden", &pUnit, nil, nil, kT, &eC1GH)
+var sRC3z = f("NotFound", &pUnit, nil, nil, kT, &eRC3z)
+var stBIt = f("PreconditionFailed", &pUnit, nil, nil, kT, &etBIt)
+var sgsN3 = f("ResourceLimitExceeded", &pUnit, nil, nil, kT, &egsN3)
+var skQwl = f("ServiceFailure", &pUnit, nil, nil, kT, &ekQwl)
+var swWiL = f("AccessDenied", &pUnit, nil, nil, kT, &ewWiL)
+var szvx5 = f("ServiceUnavailable", &pUnit, nil, nil, kT, &ezvx5)
+var sq8Ab = f("Throttled", &pUnit, nil, nil, kT, &eq8Ab)
+var sfbtG = f("Throttling", &pUnit, nil, nil, kT, &efbtG)
+var ssHkg = f("Unauthorized", &pUnit, nil, nil, kT, &esHkg)
+var sYrOI = f("Unprocessable", &pUnit, nil, nil, kT, &eYrOI)
+var s5QDY = f("VoiceConnectorGroupAssociationsExist", &pUnit, nil, nil, kT, &e5QDY)
+var s9Mqg = f("PhoneNumberAssociationsExist", &pUnit, nil, nil, kT, &e9Mqg)
+var s1pIh = f("Gone", &pUnit, nil, nil, kT, &e1pIh)
+var s75wG = f("Validation", &pUnit, nil, nil, kT, &e75wG)
+var s8sUw = s(&i8sUw, &m8sUw, nil, kT, &e8sUw)
+var sQ5dw = f("SessionBorderControllerTypes", &iNdYs, &mNdYs, nil, kL, &eQ5dw)
+var s2qfy = f("ContactCenterSystemTypes", &idHw8, &mdHw8, nil, kL, &e2qfy)
+var sjwP3 = s(&ijwP3, &mjwP3, &t97, kT, &ejwP3)
+var sGhqy = f("Code", &iqfQd, &mqfQd, nil, ke, &eGhqy)
+var soMT2 = f("Message", &iLdlk, nil, nil, ks, &eoMT2)
+var sU4ni = s(&iU4ni, nil, &t99, ks, &eU4ni)
+var sD9So = s(&iD9So, &mD9So, nil, ke, &eD9So)
+var sAmlh = f("Country", &pUnit, nil, nil, kT, &eAmlh)
+var sSglS = f("AreaCode", &pUnit, nil, nil, kT, &eSglS)
+var slFGZ = s(&ilFGZ, &mlFGZ, nil, kT, &elFGZ)
+var sdpnk = f("Country", &i06jb, nil, nil, ks, &edpnk)
+var saQVP = f("AreaCode", &iHZJw, nil, nil, ks, &eaQVP)
+var szDyw = s(&izDyw, &mzDyw, &t103, kT, &ezDyw)
+var suH06 = f("Code", &iqfQd, &mqfQd, nil, ke, &euH06)
+var sRMus = f("Message", &iLdlk, nil, nil, ks, &eRMus)
+var syMuy = s(&iyMuy, nil, nil, ks, &eyMuy)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var serLV = s(&ierLV, nil, &t104, kt, &eerLV)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var slWvq = f("EN_US", &pUnit, nil, nil, kT, &elWvq)
+var sNNZy = s(&iNNZy, &mNNZy, nil, kT, &eNNZy)
+var sziQG = f("EnableSIPLogs", &iQ92R, nil, nil, kz, &eziQG)
+var syJcf = f("EnableMediaMetricLogs", &iQ92R, nil, nil, kz, &eyJcf)
+var s7vcx = s(&i7vcx, &m7vcx, nil, kT, &e7vcx)
+var spm81 = f("Disabled", &iQ92R, nil, nil, kz, &epm81)
+var se9bY = f("ConfigurationArn", &ic9eP, nil, &t98, ks, &ee9bY)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var s9mrd = f("IPV4_ONLY", &pUnit, nil, nil, kT, &e9mrd)
+var sqmZy = f("DUAL_STACK", &pUnit, nil, nil, kT, &eqmZy)
+var sRQnM = s(&iRQnM, nil, nil, ks, &eRQnM)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sCMIa = s(&iCMIa, nil, nil, ks, &eCMIa)
+var s2xu3 = s(&i2xu3, nil, nil, ks, &e2xu3)
+var ssEGq = s(&isEGq, &msEGq, nil, kL, &esEGq)
+var swjyp = f("member", &iLdlk, nil, nil, ks, &ewjyp)
+var soXX2 = s(&ioXX2, &moXX2, &t105, kT, &eoXX2)
+var sOIS2 = f("Code", &iqfQd, &mqfQd, nil, ke, &eOIS2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var s0ujZ = s(&i0ujZ, &m0ujZ, nil, ke, &e0ujZ)
+var sYsth = f("EventBridge", &pUnit, nil, nil, kT, &eYsth)
+var s75PV = f("SNS", &pUnit, nil, nil, kT, &e75PV)
+var s1RF6 = f("SQS", &pUnit, nil, nil, kT, &e1RF6)
+var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
+var sI3Tv = s(&iI3Tv, &mI3Tv, nil, ke, &eI3Tv)
+var sERO3 = f("PreferSticky", &pUnit, nil, nil, kT, &eERO3)
+var sCVcs = f("AvoidSticky", &pUnit, nil, nil, kT, &eCVcs)
+var sS5uL = s(&iS5uL, &mS5uL, nil, kT, &eS5uL)
+var sOa3U = f("E164PhoneNumber", &i2xuB, nil, &t98, ks, &eOa3U)
+var sincu = f("Status", &i5oNU, &m5oNU, nil, ke, &eincu)
+var sUdh3 = s(&iUdh3, &mUdh3, nil, kL, &eUdh3)
+var sngTK = f("member", &iS5uL, &mS5uL, nil, kT, &engTK)
+var s5oNU = s(&i5oNU, &m5oNU, nil, ke, &e5oNU)
+var sFeuN = f("Processing", &pUnit, nil, nil, kT, &eFeuN)
+var sQ6df = f("Acquired", &pUnit, nil, nil, kT, &eQ6df)
+var sAs74 = f("Failed", &pUnit, nil, nil, kT, &eAs74)
+var sxJUh = s(&ixJUh, &mxJUh, nil, kT, &exJUh)
+var swNvl = f("Routes", &i6OUZ, &m6OUZ, nil, kL, &ewNvl)
+var sPST3 = f("Disabled", &iQ92R, nil, nil, kz, &ePST3)
+var s1HT6 = s(&i1HT6, &m1HT6, nil, kT, &e1HT6)
+var sis1N = f("Host", &iLdlk, nil, nil, ks, &eis1N)
+var sCCuN = f("Port", &iG7Zg, nil, nil, ki, &eCCuN)
+var sLTFr = f("Protocol", &iUOad, &mUOad, nil, ke, &eLTFr)
+var spt8e = f("Priority", &iaM1D, nil, nil, ki, &ept8e)
+var sroSA = f("Weight", &iocMh, nil, nil, ki, &eroSA)
+var s6OUZ = s(&i6OUZ, &m6OUZ, nil, kL, &e6OUZ)
+var swJm2 = f("member", &i1HT6, &m1HT6, nil, kT, &ewJm2)
+var saM1D = s(&iaM1D, nil, nil, ki, &eaM1D)
+var sUOad = s(&iUOad, &mUOad, nil, ke, &eUOad)
+var snU1o = f("TCP", &pUnit, nil, nil, kT, &enU1o)
+var sm6SY = f("UDP", &pUnit, nil, nil, kT, &em6SY)
+var socMh = s(&iocMh, nil, nil, ki, &eocMh)
+var soWpd = s(&ioWpd, &moWpd, nil, kT, &eoWpd)
+var sUQdm = f("PhoneNumber", &i2xuB, nil, &t98, ks, &eUQdm)
+var s8OMS = f("ProxyPhoneNumber", &i2xuB, nil, &t98, ks, &e8OMS)
+var sUJ9z = s(&iUJ9z, &mUJ9z, nil, kL, &eUJ9z)
+var sDF4R = f("member", &i2xuB, nil, &t98, ks, &eDF4R)
+var se8Vt = s(&ie8Vt, &me8Vt, nil, kL, &ee8Vt)
+var sVLzr = f("member", &ioWpd, &moWpd, nil, kT, &eVLzr)
+var sW119 = s(&iW119, &mW119, nil, kT, &eW119)
+var sCUSH = f("PhoneNumberId", &i2oqC, nil, &t98, ks, &eCUSH)
+var suez6 = f("E164PhoneNumber", &i2xuB, nil, &t98, ks, &euez6)
+var smBzI = f("PhoneNumberArn", &i5PaG, nil, nil, ks, &emBzI)
+var sFkl4 = f("Country", &i0Ti5, nil, nil, ks, &eFkl4)
+var sbyaI = f("Type", &ijmIy, &mjmIy, nil, ke, &ebyaI)
+var saOqz = f("ProductType", &ifHm8, &mfHm8, nil, ke, &eaOqz)
+var sjBEm = f("Status", &ihq20, &mhq20, nil, ke, &ejBEm)
+var sJwXc = f("Capabilities", &iap52, &map52, nil, kT, &eJwXc)
+var sezL0 = f("Associations", &ivJQ8, &mvJQ8, nil, kL, &eezL0)
+var swXVV = f("CallingName", &iDeCh, nil, &t98, ks, &ewXVV)
+var s70O5 = f("CallingNameStatus", &indHr, &mndHr, nil, ke, &e70O5)
+var sLq6C = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &eLq6C)
+var sZDSQ = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eZDSQ)
+var skZRf = f("DeletionTimestamp", &ierLV, nil, &t106, kt, &ekZRf)
+var svcCb = f("OrderId", &iyMuy, nil, nil, ks, &evcCb)
+var sIMVX = f("Name", &ifwOk, nil, &t98, ks, &eIMVX)
+var sczKz = s(&iczKz, &mczKz, nil, kT, &eczKz)
+var sUGRD = f("Value", &iLdlk, nil, nil, ks, &eUGRD)
+var sdCez = f("Name", &i1uK8, &m1uK8, nil, ke, &edCez)
+var sTDcw = f("AssociatedTimestamp", &ierLV, nil, &t106, kt, &eTDcw)
+var svJQ8 = s(&ivJQ8, &mvJQ8, nil, kL, &evJQ8)
+var sRZyJ = f("member", &iczKz, &mczKz, nil, kT, &eRZyJ)
+var s1uK8 = s(&i1uK8, &m1uK8, nil, ke, &e1uK8)
+var sOhyO = f("VoiceConnectorId", &pUnit, nil, nil, kT, &eOhyO)
+var swWxF = f("VoiceConnectorGroupId", &pUnit, nil, nil, kT, &ewWxF)
+var sWEvh = f("SipRuleId", &pUnit, nil, nil, kT, &eWEvh)
+var sap52 = s(&iap52, &map52, nil, kT, &eap52)
+var s5tLM = f("InboundCall", &iZMQT, nil, nil, kz, &e5tLM)
+var sJMAp = f("OutboundCall", &iZMQT, nil, nil, kz, &eJMAp)
+var seC9i = f("InboundSMS", &iZMQT, nil, nil, kz, &eeC9i)
+var sGeRa = f("OutboundSMS", &iZMQT, nil, nil, kz, &eGeRa)
+var sp4UK = f("InboundMMS", &iZMQT, nil, nil, kz, &ep4UK)
+var sPJF7 = f("OutboundMMS", &iZMQT, nil, nil, kz, &ePJF7)
+var skNMW = s(&ikNMW, &mkNMW, nil, kL, &ekNMW)
+var sGkxN = f("member", &iW4nO, &mW4nO, nil, kT, &eGkxN)
+var sW4nO = s(&iW4nO, &mW4nO, nil, kT, &eW4nO)
+var sKk5Z = f("CountryCode", &i0Ti5, nil, nil, ks, &eKk5Z)
+var siaUL = f("SupportedPhoneNumberTypes", &imPdU, &mmPdU, nil, kL, &eiaUL)
+var s4oqo = s(&i4oqo, &m4oqo, nil, kT, &e4oqo)
+var sLw0p = f("PhoneNumberId", &i2oqC, nil, &t98, ks, &eLw0p)
+var syaAH = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eyaAH)
+var sSqLi = f("ErrorMessage", &iLdlk, nil, nil, ks, &eSqLi)
+var szaEw = s(&izaEw, &mzaEw, nil, kL, &ezaEw)
+var sHgMm = f("member", &i4oqo, &m4oqo, nil, kT, &eHgMm)
+var sM3BN = s(&iM3BN, &mM3BN, nil, kL, &eM3BN)
+var sQhkg = f("member", &iW119, &mW119, nil, kT, &eQhkg)
+var smI1l = s(&imI1l, nil, nil, ki, &emI1l)
+var sfwOk = s(&ifwOk, nil, &t99, ks, &efwOk)
+var sg92S = s(&ig92S, &mg92S, nil, kT, &eg92S)
+var s3P1G = f("PhoneNumberOrderId", &iyMuy, nil, nil, ks, &e3P1G)
+var sAP12 = f("ProductType", &ifHm8, &mfHm8, nil, ke, &eAP12)
+var sACkf = f("Status", &iAR5W, &mAR5W, nil, ke, &eACkf)
+var sb7kR = f("OrderType", &iGkLx, &mGkLx, nil, ke, &eb7kR)
+var sh3iZ = f("OrderedPhoneNumbers", &iUdh3, &mUdh3, nil, kL, &eh3iZ)
+var s0eIi = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &e0eIi)
+var s4y02 = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &e4y02)
+var sNWlC = f("FocDate", &iLdlk, nil, nil, ks, &eNWlC)
+var sEoTm = s(&iEoTm, &mEoTm, nil, kL, &eEoTm)
+var spdn3 = f("member", &ig92S, &mg92S, nil, kT, &epdn3)
+var sAR5W = s(&iAR5W, &mAR5W, nil, ke, &eAR5W)
+var sH55o = f("Processing", &pUnit, nil, nil, kT, &eH55o)
+var sa2uT = f("Successful", &pUnit, nil, nil, kT, &ea2uT)
+var sp5PS = f("Failed", &pUnit, nil, nil, kT, &ep5PS)
+var sH92M = f("Partial", &pUnit, nil, nil, kT, &eH92M)
+var sa4TK = f("PendingDocuments", &pUnit, nil, nil, kT, &ea4TK)
+var sI31d = f("Submitted", &pUnit, nil, nil, kT, &eI31d)
+var sLvOm = f("FOC", &pUnit, nil, nil, kT, &eLvOm)
+var sBiTE = f("ChangeRequested", &pUnit, nil, nil, kT, &eBiTE)
+var smTjv = f("Exception", &pUnit, nil, nil, kT, &emTjv)
+var sr8Ab = f("CancelRequested", &pUnit, nil, nil, kT, &er8Ab)
+var sC4QU = f("Cancelled", &pUnit, nil, nil, kT, &eC4QU)
+var sGkLx = s(&iGkLx, &mGkLx, nil, ke, &eGkLx)
+var sxSbf = f("New", &pUnit, nil, nil, kT, &exSbf)
+var sOwTB = f("Porting", &pUnit, nil, nil, kT, &eOwTB)
+var sfHm8 = s(&ifHm8, &mfHm8, nil, ke, &efHm8)
+var sdoMW = f("VoiceConnector", &pUnit, nil, nil, kT, &edoMW)
+var svfn8 = f("SipMediaApplicationDialIn", &pUnit, nil, nil, kT, &evfn8)
+var shq20 = s(&ihq20, &mhq20, nil, ke, &ehq20)
+var skUHO = f("Cancelled", &pUnit, nil, nil, kT, &ekUHO)
+var sSFIO = f("PortinCancelRequested", &pUnit, nil, nil, kT, &eSFIO)
+var shCAl = f("PortinInProgress", &pUnit, nil, nil, kT, &ehCAl)
+var sSnWj = f("AcquireInProgress", &pUnit, nil, nil, kT, &eSnWj)
+var sMuJA = f("AcquireFailed", &pUnit, nil, nil, kT, &eMuJA)
+var skFPp = f("Unassigned", &pUnit, nil, nil, kT, &ekFPp)
+var svzD2 = f("Assigned", &pUnit, nil, nil, kT, &evzD2)
+var sf95i = f("ReleaseInProgress", &pUnit, nil, nil, kT, &ef95i)
+var sr8kh = f("DeleteInProgress", &pUnit, nil, nil, kT, &er8kh)
+var saTZT = f("ReleaseFailed", &pUnit, nil, nil, kT, &eaTZT)
+var seVO9 = f("DeleteFailed", &pUnit, nil, nil, kT, &eeVO9)
+var sjmIy = s(&ijmIy, &mjmIy, nil, ke, &ejmIy)
+var sIfMd = f("Local", &pUnit, nil, nil, kT, &eIfMd)
+var srgiR = f("TollFree", &pUnit, nil, nil, kT, &ergiR)
+var smPdU = s(&imPdU, &mmPdU, nil, kL, &emPdU)
+var s0cea = f("member", &ijmIy, &mjmIy, nil, ke, &e0cea)
+var sG7Zg = s(&iG7Zg, nil, nil, ki, &eG7Zg)
+var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
+var sZpEQ = s(&iZpEQ, &mZpEQ, nil, kT, &eZpEQ)
+var sCv6G = f("DefaultSessionExpiryMinutes", &iaffA, nil, nil, ki, &eCv6G)
+var szivr = f("Disabled", &iQ92R, nil, nil, kz, &ezivr)
+var sqreo = f("FallBackPhoneNumber", &i2xuB, nil, &t98, ks, &eqreo)
+var sd8Qe = f("PhoneNumberCountries", &i8AwC, &m8AwC, nil, kL, &ed8Qe)
+var sNDVe = s(&iNDVe, &mNDVe, nil, kT, &eNDVe)
+var sHpRB = f("VoiceConnectorId", &iQe5X, nil, nil, ks, &eHpRB)
+var sVifn = f("ProxySessionId", &iCMIa, nil, nil, ks, &eVifn)
+var sKq2m = f("Name", &iSLE9, nil, nil, ks, &eKq2m)
+var sHuHR = f("Status", &ixBJL, &mxBJL, nil, ke, &eHuHR)
+var s4qyA = f("ExpiryMinutes", &i3j1L, nil, nil, ki, &e4qyA)
+var sPmMh = f("Capabilities", &iThpl, &mThpl, nil, kL, &ePmMh)
+var sxORR = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &exORR)
+var smTno = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &emTno)
+var sZlLA = f("EndedTimestamp", &ierLV, nil, &t106, kt, &eZlLA)
+var sboVN = f("Participants", &ie8Vt, &me8Vt, nil, kL, &eboVN)
+var sVgg2 = f("NumberSelectionBehavior", &iI3Tv, &mI3Tv, nil, ke, &eVgg2)
+var s7v9U = f("GeoMatchLevel", &iD9So, &mD9So, nil, ke, &e7v9U)
+var s9IFq = f("GeoMatchParams", &ilFGZ, &mlFGZ, nil, kT, &e9IFq)
+var smq4Q = s(&imq4Q, nil, &t99, ks, &emq4Q)
+var sKtGF = s(&iKtGF, &mKtGF, nil, kL, &eKtGF)
+var s1WbS = f("member", &iNDVe, &mNDVe, nil, kT, &e1WbS)
+var sxBJL = s(&ixBJL, &mxBJL, nil, ke, &exBJL)
+var sLrC8 = f("Open", &pUnit, nil, nil, kT, &eLrC8)
+var sB2bF = f("InProgress", &pUnit, nil, nil, kT, &eB2bF)
+var sVp9y = f("Closed", &pUnit, nil, nil, kT, &eVp9y)
+var srvnm = s(&irvnm, &mrvnm, &t100, kT, &ervnm)
+var srcDH = f("Code", &iqfQd, &mqfQd, nil, ke, &ercDH)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var sV0Re = s(&iV0Re, nil, nil, ki, &eV0Re)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var s2oqC = s(&i2oqC, nil, &t99, ks, &e2oqC)
+var soSOf = s(&ioSOf, nil, &t99, ks, &eoSOf)
+var sagXf = s(&iagXf, &magXf, nil, kL, &eagXf)
+var s2W9c = f("member", &ioSOf, nil, &t98, ks, &e2W9c)
+var sl1hN = s(&il1hN, &ml1hN, nil, kT, &el1hN)
+var sc9PK = f("KmsKeyArn", &ic9eP, nil, &t98, ks, &ec9PK)
+var sIBXE = s(&iIBXE, &mIBXE, &t107, kT, &eIBXE)
+var sipMz = f("Code", &iqfQd, &mqfQd, nil, ke, &eipMz)
+var sakln = f("Message", &iLdlk, nil, nil, ks, &eakln)
+var sywKk = s(&iywKk, &mywKk, &t108, kT, &eywKk)
+var siIOT = f("Code", &iqfQd, &mqfQd, nil, ke, &eiIOT)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var shutQ = s(&ihutQ, &mhutQ, nil, ke, &ehutQ)
+var skfT4 = f("RIBBON_SBC", &pUnit, nil, nil, kT, &ekfT4)
+var sVh7G = f("ORACLE_ACME_PACKET_SBC", &pUnit, nil, nil, kT, &eVh7G)
+var scggy = f("AVAYA_SBCE", &pUnit, nil, nil, kT, &ecggy)
+var sHZfR = f("CISCO_UNIFIED_BORDER_ELEMENT", &pUnit, nil, nil, kT, &eHZfR)
+var sQK6y = f("AUDIOCODES_MEDIANT_SBC", &pUnit, nil, nil, kT, &eQK6y)
+var sNdYs = s(&iNdYs, &mNdYs, nil, kL, &eNdYs)
+var sFKi5 = f("member", &ihutQ, &mhutQ, nil, ke, &eFKi5)
+var sKTDt = s(&iKTDt, nil, nil, ki, &eKTDt)
+var salqr = s(&ialqr, &malqr, nil, kM, &ealqr)
+var s3Xsu = f("key", &ioSOf, nil, &t98, ks, &e3Xsu)
+var sLLdO = f("value", &ioSOf, nil, &t98, ks, &eLLdO)
+var sL3Lm = s(&iL3Lm, &mL3Lm, nil, kT, &eL3Lm)
+var sN1D1 = f("SipMediaApplicationId", &i5PaG, nil, nil, ks, &eN1D1)
+var sR5jQ = f("AwsRegion", &iLdlk, nil, nil, ks, &eR5jQ)
+var sC6qH = f("Name", &i3Iex, nil, nil, ks, &eC6qH)
+var sBLgA = f("Endpoints", &iNCgh, &mNCgh, nil, kL, &eBLgA)
+var sfQxI = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &efQxI)
+var sB2sw = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eB2sw)
+var sz9tc = f("SipMediaApplicationArn", &i5PaG, nil, nil, ks, &ez9tc)
+var swgYs = s(&iwgYs, &mwgYs, nil, kT, &ewgYs)
+var sBNOH = f("AlexaSkillStatus", &iu12l, &mu12l, nil, ke, &eBNOH)
+var sNS3q = f("AlexaSkillIds", &igAsA, &mgAsA, nil, kL, &eNS3q)
+var sPA4h = s(&iPA4h, &mPA4h, nil, kT, &ePA4h)
+var sIJAH = f("TransactionId", &iyMuy, nil, nil, ks, &eIJAH)
+var sCSVu = s(&iCSVu, &mCSVu, nil, kT, &eCSVu)
+var sDXOq = f("LambdaArn", &iU4ni, nil, &t98, ks, &eDXOq)
+var sNCgh = s(&iNCgh, &mNCgh, nil, kL, &eNCgh)
+var sESjH = f("member", &iCSVu, &mCSVu, nil, kT, &eESjH)
+var srAJf = s(&irAJf, &mrAJf, nil, kL, &erAJf)
+var s4WfI = f("member", &iL3Lm, &mL3Lm, nil, kT, &e4WfI)
+var s6w1j = s(&i6w1j, &m6w1j, nil, kT, &e6w1j)
+var sf6ch = f("EnableSipMediaApplicationMessageLogs", &iQ92R, nil, nil, kz, &ef6ch)
+var s3Iex = s(&i3Iex, nil, nil, ks, &e3Iex)
+var schPo = s(&ichPo, &mchPo, nil, kT, &echPo)
+var sabWQ = f("SipRuleId", &i5PaG, nil, nil, ks, &eabWQ)
+var ssTGL = f("Name", &iAs6P, nil, nil, ks, &esTGL)
+var s6uzC = f("Disabled", &iQ92R, nil, nil, kz, &e6uzC)
+var sDUek = f("TriggerType", &i6IzM, &m6IzM, nil, ke, &eDUek)
+var sUF2K = f("TriggerValue", &i5PaG, nil, nil, ks, &eUF2K)
+var sR1yI = f("TargetApplications", &ioxr2, &moxr2, nil, kL, &eR1yI)
+var sKub0 = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &eKub0)
+var sVkMT = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eVkMT)
+var suoAJ = s(&iuoAJ, &muoAJ, nil, kL, &euoAJ)
+var ssQot = f("member", &ichPo, &mchPo, nil, kT, &esQot)
+var sAs6P = s(&iAs6P, nil, nil, ks, &eAs6P)
+var sUjmc = s(&iUjmc, &mUjmc, nil, kT, &eUjmc)
+var sPLZ3 = f("SipMediaApplicationId", &i5PaG, nil, nil, ks, &ePLZ3)
+var sf3ev = f("Priority", &iKTDt, nil, nil, ki, &ef3ev)
+var sHoak = f("AwsRegion", &iLdlk, nil, nil, ks, &eHoak)
+var soxr2 = s(&ioxr2, &moxr2, nil, kL, &eoxr2)
+var sytYn = f("member", &iUjmc, &mUjmc, nil, kT, &eytYn)
+var s6IzM = s(&i6IzM, &m6IzM, nil, ke, &e6IzM)
+var sSDAH = f("ToPhoneNumber", &pUnit, nil, nil, kT, &eSDAH)
+var sX4nn = f("RequestUriHostname", &pUnit, nil, nil, kT, &eX4nn)
+var sjYfe = s(&ijYfe, &mjYfe, nil, kM, &ejYfe)
+var sxWgr = f("key", &ioSOf, nil, &t98, ks, &exWgr)
+var s4QSI = f("value", &ioSOf, nil, &t98, ks, &e4QSI)
+var s5h2m = s(&i5h2m, &m5h2m, nil, kM, &e5h2m)
+var s9C1b = f("key", &ioSOf, nil, &t98, ks, &e9C1b)
+var su4CD = f("value", &ioSOf, nil, &t98, ks, &eu4CD)
+var svG5Y = s(&ivG5Y, &mvG5Y, nil, kT, &evG5Y)
+var sOWah = f("Results", &iwff2, &mwff2, nil, kL, &eOWah)
+var sagyX = f("VoiceprintGenerationStatus", &i2xu3, nil, nil, ks, &eagyX)
+var sbzeV = s(&ibzeV, &mbzeV, nil, kT, &ebzeV)
+var sm2Tq = f("ConfidenceScore", &ibYTg, nil, nil, kf, &em2Tq)
+var s9SQT = f("VoiceProfileId", &i2xu3, nil, nil, ks, &e9SQT)
+var swff2 = s(&iwff2, &mwff2, nil, kL, &ewff2)
+var s7nbw = f("member", &ibzeV, &mbzeV, nil, kT, &e7nbw)
+var sq32r = s(&iq32r, &mq32r, nil, kT, &eq32r)
+var sny7o = f("SpeakerSearchTaskId", &i2xu3, nil, nil, ks, &eny7o)
+var s8qQY = f("SpeakerSearchTaskStatus", &i5PaG, nil, nil, ks, &e8qQY)
+var ssopr = f("CallDetails", &iIbGc, &mIbGc, nil, kT, &esopr)
+var sda1c = f("SpeakerSearchDetails", &ivG5Y, &mvG5Y, nil, kT, &eda1c)
+var shya6 = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &ehya6)
+var sYROY = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eYROY)
+var sI2fP = f("StartedTimestamp", &ierLV, nil, &t106, kt, &eI2fP)
+var sR9Np = f("StatusMessage", &iLdlk, nil, nil, ks, &eR9Np)
+var sdVr8 = s(&idVr8, &mdVr8, nil, kT, &edVr8)
+var sw5nK = f("DataRetentionInHours", &iaj3O, nil, nil, ki, &ew5nK)
+var sZMDo = f("Disabled", &iQ92R, nil, nil, kz, &eZMDo)
+var seKmO = f("StreamingNotificationTargets", &iSAY8, &mSAY8, nil, kL, &eeKmO)
+var sVEf5 = f("MediaInsightsConfiguration", &i7vcx, &m7vcx, nil, kT, &eVEf5)
+var sdaHY = s(&idaHY, &mdaHY, nil, kT, &edaHY)
+var sTc2L = f("NotificationTarget", &i0ujZ, &m0ujZ, nil, ke, &eTc2L)
+var sSAY8 = s(&iSAY8, &mSAY8, nil, kL, &eSAY8)
+var sEnq6 = f("member", &idaHY, &mdaHY, nil, kT, &eEnq6)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sSLE9 = s(&iSLE9, nil, nil, ks, &eSLE9)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, &t98, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, &t98, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, &t99, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t98, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, &t99, ks, &eH8rv)
+var sYyjI = s(&iYyjI, &mYyjI, nil, kT, &eYyjI)
+var sRIev = f("CpsLimit", &iDJj2, nil, nil, ki, &eRIev)
+var szLJA = f("DefaultPhoneNumber", &i2xuB, nil, &t98, ks, &ezLJA)
+var snBNj = f("CallingRegions", &iPxTu, &mPxTu, nil, kL, &enBNj)
+var s2OYy = f("CidrAllowedList", &i8AwC, &m8AwC, nil, kL, &e2OYy)
+var sMIjY = f("Disabled", &iQ92R, nil, nil, kz, &eMIjY)
+var s9cya = s(&i9cya, &m9cya, nil, kT, &e9cya)
+var smOk1 = f("Timestamp", &ierLV, nil, &t106, kt, &emOk1)
+var sdc94 = f("Source", &iLdlk, nil, nil, ks, &edc94)
+var sa63L = s(&ia63L, &ma63L, &t109, kT, &ea63L)
+var saAx9 = f("Code", &iqfQd, &mqfQd, nil, ke, &eaAx9)
+var sUpUB = f("Message", &iLdlk, nil, nil, ks, &eUpUB)
+var sW0gs = s(&iW0gs, nil, nil, ks, &eW0gs)
+var sQAZw = s(&iQAZw, &mQAZw, &t110, kT, &eQAZw)
+var s9xDa = f("Code", &iqfQd, &mqfQd, nil, ke, &e9xDa)
+var sTxLh = f("Message", &iLdlk, nil, nil, ks, &eTxLh)
+var siLZG = s(&iiLZG, &miLZG, &t111, kT, &eiLZG)
+var sPPhs = f("Code", &iqfQd, &mqfQd, nil, ke, &ePPhs)
+var s5WXG = f("Message", &iLdlk, nil, nil, ks, &e5WXG)
+var s1mSe = s(&i1mSe, &m1mSe, nil, kT, &e1mSe)
+var stxTc = f("PhoneNumberId", &i2oqC, nil, &t98, ks, &etxTc)
+var s4nRj = f("ProductType", &ifHm8, &mfHm8, nil, ke, &e4nRj)
+var sfTfK = f("CallingName", &iDeCh, nil, &t98, ks, &efTfK)
+var s0DLa = f("Name", &ifwOk, nil, &t98, ks, &e0DLa)
+var sAM7p = s(&iAM7p, &mAM7p, nil, kL, &eAM7p)
+var s9YHU = f("member", &i1mSe, &m1mSe, nil, kT, &e9YHU)
+var s4Pw7 = s(&i4Pw7, nil, nil, ki, &e4Pw7)
+var sorG5 = s(&iorG5, &morG5, nil, kT, &eorG5)
+var se9Lg = f("VoiceConnectorId", &iQe5X, nil, nil, ks, &ee9Lg)
+var sbQ3c = f("AwsRegion", &i92rO, &m92rO, nil, ke, &ebQ3c)
+var sYRyJ = f("Name", &iZrYn, nil, nil, ks, &eYRyJ)
+var szDb8 = f("OutboundHostName", &iLdlk, nil, nil, ks, &ezDb8)
+var sAwSm = f("RequireEncryption", &iQ92R, nil, nil, kz, &eAwSm)
+var s2MNR = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &e2MNR)
+var sqWUk = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eqWUk)
+var sVwH6 = f("VoiceConnectorArn", &i5PaG, nil, nil, ks, &eVwH6)
+var suVtL = f("IntegrationType", &ibjsk, &mbjsk, nil, ke, &euVtL)
+var sQz8K = f("NetworkType", &iK960, &mK960, nil, ke, &eQz8K)
+var s92rO = s(&i92rO, &m92rO, nil, ke, &e92rO)
+var sgKBu = f("US_EAST_1", &pUnit, nil, nil, kT, &egKBu)
+var sBBsR = f("US_WEST_2", &pUnit, nil, nil, kT, &eBBsR)
+var sjhFv = f("CA_CENTRAL_1", &pUnit, nil, nil, kT, &ejhFv)
+var szcM4 = f("EU_CENTRAL_1", &pUnit, nil, nil, kT, &ezcM4)
+var sdu2B = f("EU_WEST_1", &pUnit, nil, nil, kT, &edu2B)
+var sgM3S = f("EU_WEST_2", &pUnit, nil, nil, kT, &egM3S)
+var serBJ = f("AP_NORTHEAST_2", &pUnit, nil, nil, kT, &eerBJ)
+var spEdp = f("AP_NORTHEAST_1", &pUnit, nil, nil, kT, &epEdp)
+var s8lxQ = f("AP_SOUTHEAST_1", &pUnit, nil, nil, kT, &e8lxQ)
+var sKhPS = f("AP_SOUTHEAST_2", &pUnit, nil, nil, kT, &eKhPS)
+var s61Ba = s(&i61Ba, &m61Ba, nil, kL, &e61Ba)
+var slmjY = f("member", &i92rO, &m92rO, nil, ke, &elmjY)
+var s2sZU = s(&i2sZU, &m2sZU, nil, kT, &e2sZU)
+var sUR1A = f("VoiceConnectorGroupId", &i5PaG, nil, nil, ks, &eUR1A)
+var sgK3L = f("Name", &igv9P, nil, nil, ks, &egK3L)
+var sbCmU = f("VoiceConnectorItems", &im8Ol, &mm8Ol, nil, kL, &ebCmU)
+var suRoS = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &euRoS)
+var sbOlA = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &ebOlA)
+var sTBVZ = f("VoiceConnectorGroupArn", &i5PaG, nil, nil, ks, &eTBVZ)
+var sprjW = f("CallDistributionType", &iRqJw, &mRqJw, nil, ke, &eprjW)
+var sgNOK = s(&igNOK, &mgNOK, nil, kL, &egNOK)
+var s3Tfu = f("member", &i2sZU, &m2sZU, nil, kT, &e3Tfu)
+var sgv9P = s(&igv9P, nil, nil, ks, &egv9P)
+var sQe5X = s(&iQe5X, nil, nil, ks, &eQe5X)
+var sbjsk = s(&ibjsk, &mbjsk, nil, ke, &ebjsk)
+var s34NX = f("CONNECT_CALL_TRANSFER_CONNECTOR", &pUnit, nil, nil, kT, &e34NX)
+var sMPTi = f("CONNECT_ANALYTICS_CONNECTOR", &pUnit, nil, nil, kT, &eMPTi)
+var sOJH4 = s(&iOJH4, &mOJH4, nil, kT, &eOJH4)
+var s88Z6 = f("VoiceConnectorId", &iQe5X, nil, nil, ks, &e88Z6)
+var sCAHQ = f("Priority", &icYYQ, nil, nil, ki, &eCAHQ)
+var sm8Ol = s(&im8Ol, &mm8Ol, nil, kL, &em8Ol)
+var sOrfa = f("member", &iOJH4, &mOJH4, nil, kT, &eOrfa)
+var scYYQ = s(&icYYQ, nil, nil, ki, &ecYYQ)
+var sLuZO = s(&iLuZO, &mLuZO, nil, kL, &eLuZO)
+var sYWv9 = f("member", &iorG5, &morG5, nil, kT, &eYWv9)
+var sZrYn = s(&iZrYn, nil, nil, ks, &eZrYn)
+var sg37I = s(&ig37I, &mg37I, nil, kT, &eg37I)
+var sxRU7 = f("CdrBucket", &ioY9E, nil, nil, ks, &exRU7)
+var siY0P = s(&iiY0P, &miY0P, nil, kT, &eiY0P)
+var sRjz9 = f("VoiceProfileId", &i2xu3, nil, nil, ks, &eRjz9)
+var sd6Xi = f("VoiceProfileArn", &ic9eP, nil, &t98, ks, &ed6Xi)
+var sBswg = f("VoiceProfileDomainId", &i2xu3, nil, nil, ks, &eBswg)
+var sKqhD = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &eKqhD)
+var syEmq = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eyEmq)
+var s4VtQ = f("ExpirationTimestamp", &ierLV, nil, &t106, kt, &e4VtQ)
+var swmCB = s(&iwmCB, &mwmCB, nil, kT, &ewmCB)
+var sOqU9 = f("VoiceProfileDomainId", &i2xu3, nil, nil, ks, &eOqU9)
+var sAKOO = f("VoiceProfileDomainArn", &ic9eP, nil, &t98, ks, &eAKOO)
+var stCs5 = f("Name", &iuTq0, nil, nil, ks, &etCs5)
+var s9PXk = f("Description", &i8yf8, nil, nil, ks, &e9PXk)
+var scfix = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &ecfix)
+var sHXTw = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &eHXTw)
+var szBSL = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &ezBSL)
+var s8yf8 = s(&i8yf8, nil, nil, ks, &e8yf8)
+var suTq0 = s(&iuTq0, nil, nil, ks, &euTq0)
+var sm4Db = s(&im4Db, &mm4Db, nil, kT, &em4Db)
+var sPO7N = f("VoiceProfileDomainId", &i2xu3, nil, nil, ks, &ePO7N)
+var skWWB = f("VoiceProfileDomainArn", &ic9eP, nil, &t98, ks, &ekWWB)
+var s7Bq7 = f("Name", &iuTq0, nil, nil, ks, &e7Bq7)
+var sJexN = f("Description", &i8yf8, nil, nil, ks, &eJexN)
+var smyOn = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &emyOn)
+var sQDDV = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eQDDV)
+var sLw6h = s(&iLw6h, &mLw6h, nil, kL, &eLw6h)
+var s1pX1 = f("member", &im4Db, &mm4Db, nil, kT, &e1pX1)
+var s7EEx = s(&i7EEx, &m7EEx, nil, kT, &e7EEx)
+var sQkc4 = f("VoiceProfileId", &i2xu3, nil, nil, ks, &eQkc4)
+var sBhbP = f("VoiceProfileArn", &ic9eP, nil, &t98, ks, &eBhbP)
+var sj3Qq = f("VoiceProfileDomainId", &i2xu3, nil, nil, ks, &ej3Qq)
+var s3Mqk = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &e3Mqk)
+var sCpuO = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eCpuO)
+var sovIi = f("ExpirationTimestamp", &ierLV, nil, &t106, kt, &eovIi)
+var s7ntg = s(&i7ntg, &m7ntg, nil, kL, &e7ntg)
+var saEy8 = f("member", &i7EEx, &m7EEx, nil, kT, &eaEy8)
+var sAgEx = s(&iAgEx, &mAgEx, nil, kT, &eAgEx)
+var sDXnL = f("VoiceToneAnalysisTaskId", &i2xu3, nil, nil, ks, &eDXnL)
+var s0EOB = f("VoiceToneAnalysisTaskStatus", &i5PaG, nil, nil, ks, &e0EOB)
+var sV8kb = f("CallDetails", &iIbGc, &mIbGc, nil, kT, &eV8kb)
+var sJdF7 = f("CreatedTimestamp", &ierLV, nil, &t106, kt, &eJdF7)
+var soduV = f("UpdatedTimestamp", &ierLV, nil, &t106, kt, &eoduV)
+var sQL7D = f("StartedTimestamp", &ierLV, nil, &t106, kt, &eQL7D)
+var ssmJO = f("StatusMessage", &iLdlk, nil, nil, ks, &esmJO)
+var shMfW = s(&ihMfW, &mhMfW, nil, kT, &ehMfW)
+var sNvZ1 = f("VoiceConnectorGroupId", &i5PaG, nil, &t112, ks, &eNvZ1)
+var sVIxe = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &eVIxe)
+var sMWxq = f("ForceAssociate", &iZMQT, nil, nil, kz, &eMWxq)
+var sjBxQ = s(&ijBxQ, &mjBxQ, nil, kT, &ejBxQ)
+var sY8jO = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &eY8jO)
+var siOoz = s(&iiOoz, &miOoz, nil, kT, &eiOoz)
+var sZdNt = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eZdNt)
+var sqqdT = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &eqqdT)
+var sQEaD = f("ForceAssociate", &iZMQT, nil, nil, kz, &eQEaD)
+var sTO3U = s(&iTO3U, &mTO3U, nil, kT, &eTO3U)
+var s9yXx = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &e9yXx)
+var shjIp = s(&ihjIp, &mhjIp, nil, kT, &ehjIp)
+var sDOnu = f("PhoneNumberIds", &isEGq, &msEGq, nil, kL, &eDOnu)
+var sDk5u = s(&iDk5u, &mDk5u, nil, kT, &eDk5u)
+var sUZRK = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &eUZRK)
+var suIVk = s(&iuIVk, &muIVk, nil, kT, &euIVk)
+var siu19 = f("UpdatePhoneNumberRequestItems", &iAM7p, &mAM7p, nil, kL, &eiu19)
+var sPiA2 = s(&iPiA2, &mPiA2, nil, kT, &ePiA2)
+var s4YPv = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &e4YPv)
+var sKwVL = s(&iKwVL, &mKwVL, nil, kT, &eKwVL)
+var snjpX = f("ProductType", &ifHm8, &mfHm8, nil, ke, &enjpX)
+var sAVRy = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &eAVRy)
+var ssMi8 = f("Name", &ifwOk, nil, &t98, ks, &esMi8)
+var sreDr = s(&ireDr, &mreDr, nil, kT, &ereDr)
+var syu9p = f("PhoneNumberOrder", &ig92S, &mg92S, nil, kT, &eyu9p)
+var sCbp3 = s(&iCbp3, &mCbp3, nil, kT, &eCbp3)
+var s9vd2 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &e9vd2)
+var sfTt0 = f("ParticipantPhoneNumbers", &iUJ9z, &mUJ9z, nil, kL, &efTt0)
+var sdiXf = f("Name", &imq4Q, nil, &t98, ks, &ediXf)
+var szQmB = f("ExpiryMinutes", &i3j1L, nil, nil, ki, &ezQmB)
+var si3HM = f("Capabilities", &iThpl, &mThpl, nil, kL, &ei3HM)
+var sKJ9C = f("NumberSelectionBehavior", &iI3Tv, &mI3Tv, nil, ke, &eKJ9C)
+var sTOyy = f("GeoMatchLevel", &iD9So, &mD9So, nil, ke, &eTOyy)
+var sLM8k = f("GeoMatchParams", &ilFGZ, &mlFGZ, nil, kT, &eLM8k)
+var sSDoA = s(&iSDoA, &mSDoA, nil, kT, &eSDoA)
+var sYyUB = f("ProxySession", &iNDVe, &mNDVe, nil, kT, &eYyUB)
+var sj8oE = s(&ij8oE, &mj8oE, nil, kT, &ej8oE)
+var s3uux = f("FromPhoneNumber", &i2xuB, nil, &t98, ks, &e3uux)
+var sOMt2 = f("ToPhoneNumber", &i2xuB, nil, &t98, ks, &eOMt2)
+var smyeV = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &emyeV)
+var sQHdZ = f("SipHeaders", &ialqr, &malqr, nil, kM, &eQHdZ)
+var sbUMR = f("ArgumentsMap", &ijYfe, &mjYfe, nil, kM, &ebUMR)
+var skI0b = s(&ikI0b, &mkI0b, nil, kT, &ekI0b)
+var sx0a8 = f("SipMediaApplicationCall", &iPA4h, &mPA4h, nil, kT, &ex0a8)
+var sSrm9 = s(&iSrm9, &mSrm9, nil, kT, &eSrm9)
+var spZqm = f("AwsRegion", &iLdlk, nil, nil, ks, &epZqm)
+var sD37X = f("Name", &i3Iex, nil, nil, ks, &eD37X)
+var seR2Z = f("Endpoints", &iNCgh, &mNCgh, nil, kL, &eeR2Z)
+var scTpv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ecTpv)
+var sWzhy = s(&iWzhy, &mWzhy, nil, kT, &eWzhy)
+var sHHqL = f("SipMediaApplication", &iL3Lm, &mL3Lm, nil, kT, &eHHqL)
+var s6EU5 = s(&i6EU5, &m6EU5, nil, kT, &e6EU5)
+var sEaS5 = f("Name", &iAs6P, nil, nil, ks, &eEaS5)
+var soQh8 = f("TriggerType", &i6IzM, &m6IzM, nil, ke, &eoQh8)
+var sKWFB = f("TriggerValue", &i5PaG, nil, nil, ks, &eKWFB)
+var sJzjP = f("Disabled", &iZMQT, nil, nil, kz, &eJzjP)
+var subHZ = f("TargetApplications", &ioxr2, &moxr2, nil, kL, &eubHZ)
+var sLXp4 = s(&iLXp4, &mLXp4, nil, kT, &eLXp4)
+var srbNV = f("SipRule", &ichPo, &mchPo, nil, kT, &erbNV)
+var sJ98F = s(&iJ98F, &mJ98F, nil, kT, &eJ98F)
+var s13cV = f("Name", &igv9P, nil, nil, ks, &e13cV)
+var sIuTE = f("VoiceConnectorItems", &im8Ol, &mm8Ol, nil, kL, &eIuTE)
+var skANd = f("CallDistributionType", &iRqJw, &mRqJw, nil, ke, &ekANd)
+var sP50A = s(&iP50A, &mP50A, nil, kT, &eP50A)
+var sig6M = f("VoiceConnectorGroup", &i2sZU, &m2sZU, nil, kT, &eig6M)
+var sihny = s(&iihny, &mihny, nil, kT, &eihny)
+var sSdMn = f("Name", &iZrYn, nil, nil, ks, &eSdMn)
+var syXCE = f("AwsRegion", &i92rO, &m92rO, nil, ke, &eyXCE)
+var sTqwY = f("RequireEncryption", &iQ92R, nil, nil, kz, &eTqwY)
+var sIyYF = f("Tags", &ivT8A, &mvT8A, nil, kL, &eIyYF)
+var s7KQ2 = f("IntegrationType", &ibjsk, &mbjsk, nil, ke, &e7KQ2)
+var sOh7r = f("NetworkType", &iK960, &mK960, nil, ke, &eOh7r)
+var svhk6 = s(&ivhk6, &mvhk6, nil, kT, &evhk6)
+var sy6ya = f("VoiceConnector", &iorG5, &morG5, nil, kT, &ey6ya)
+var shUZ7 = s(&ihUZ7, &mhUZ7, nil, kT, &ehUZ7)
+var suoMa = f("Name", &iuTq0, nil, nil, ks, &euoMa)
+var s0d2o = f("Description", &i8yf8, nil, nil, ks, &e0d2o)
+var siNUs = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &eiNUs)
+var seicS = f("ClientRequestToken", &iehuo, nil, nil, ks, &eeicS)
+var sHzm6 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eHzm6)
+var smzdw = s(&imzdw, &mmzdw, nil, kT, &emzdw)
+var sc0qw = f("VoiceProfileDomain", &iwmCB, &mwmCB, nil, kT, &ec0qw)
+var s1BwR = s(&i1BwR, &m1BwR, nil, kT, &e1BwR)
+var skMGL = f("SpeakerSearchTaskId", &i2xu3, nil, nil, ks, &ekMGL)
+var sW5CP = s(&iW5CP, &mW5CP, nil, kT, &eW5CP)
+var s69ui = f("VoiceProfile", &iiY0P, &miY0P, nil, kT, &e69ui)
+var smpYK = s(&impYK, &mmpYK, nil, kT, &empYK)
+var sVX93 = f("PhoneNumberId", &i2oqC, nil, &t113, ks, &eVX93)
+var sUqli = s(&iUqli, &mUqli, nil, kT, &eUqli)
+var sHPWS = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eHPWS)
+var sNoyM = f("ProxySessionId", &iCMIa, nil, &t112, ks, &eNoyM)
+var sbMZK = s(&ibMZK, &mbMZK, nil, kT, &ebMZK)
+var syQ0Z = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &eyQ0Z)
+var szsPt = s(&izsPt, &mzsPt, nil, kT, &ezsPt)
+var sPiVD = f("SipRuleId", &i5PaG, nil, &t112, ks, &ePiVD)
+var sqBHY = s(&iqBHY, &mqBHY, nil, kT, &eqBHY)
+var sgER7 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &egER7)
+var suQmp = s(&iuQmp, &muQmp, nil, kT, &euQmp)
+var sqvP2 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eqvP2)
+var sQ5IT = s(&iQ5IT, &mQ5IT, nil, kT, &eQ5IT)
+var sW2ES = f("VoiceConnectorGroupId", &i5PaG, nil, &t112, ks, &eW2ES)
+var sntYS = s(&intYS, &mntYS, nil, kT, &entYS)
+var shvET = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ehvET)
+var sROzU = s(&iROzU, &mROzU, nil, kT, &eROzU)
+var sKgz7 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eKgz7)
+var sAfiY = s(&iAfiY, &mAfiY, nil, kT, &eAfiY)
+var sc8Jy = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ec8Jy)
+var sQCfT = s(&iQCfT, &mQCfT, nil, kT, &eQCfT)
+var sBO3e = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eBO3e)
+var s8LcH = s(&i8LcH, &m8LcH, nil, kT, &e8LcH)
+var sxqKg = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &exqKg)
+var sqJPW = f("Usernames", &iagXf, &magXf, nil, kL, &eqJPW)
+var sU4nj = s(&iU4nj, &mU4nj, nil, kT, &eU4nj)
+var sSMJ2 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eSMJ2)
+var s6TZw = s(&i6TZw, &m6TZw, nil, kT, &e6TZw)
+var sAxu6 = f("VoiceProfileDomainId", &i2xu3, nil, &t112, ks, &eAxu6)
+var sXzw4 = s(&iXzw4, &mXzw4, nil, kT, &eXzw4)
+var s8wB9 = f("VoiceProfileId", &i2xu3, nil, &t112, ks, &e8wB9)
+var srvox = s(&irvox, &mrvox, nil, kT, &ervox)
+var s1Xsc = f("VoiceConnectorGroupId", &i5PaG, nil, &t112, ks, &e1Xsc)
+var sSR98 = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &eSR98)
+var sTWoD = s(&iTWoD, &mTWoD, nil, kT, &eTWoD)
+var sVc0G = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &eVc0G)
+var sSFIX = s(&iSFIX, &mSFIX, nil, kT, &eSFIX)
+var s5zH6 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &e5zH6)
+var smTG8 = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &emTG8)
+var s8sjd = s(&i8sjd, &m8sjd, nil, kT, &e8sjd)
+var s0aQ5 = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &e0aQ5)
+var sani0 = s(&iani0, &mani0, nil, kT, &eani0)
+var sokbD = f("VoiceConnector", &ig37I, &mg37I, nil, kT, &eokbD)
+var s3GV1 = s(&i3GV1, &m3GV1, nil, kT, &e3GV1)
+var sTSvp = f("PhoneNumberId", &i2oqC, nil, &t113, ks, &eTSvp)
+var s3nGu = s(&i3nGu, &m3nGu, nil, kT, &e3nGu)
+var sga8D = f("PhoneNumberOrderId", &iyMuy, nil, &t112, ks, &ega8D)
+var s8HTB = s(&i8HTB, &m8HTB, nil, kT, &e8HTB)
+var s656Z = f("PhoneNumberOrder", &ig92S, &mg92S, nil, kT, &e656Z)
+var sNx5B = s(&iNx5B, &mNx5B, nil, kT, &eNx5B)
+var shcnG = f("PhoneNumber", &iW119, &mW119, nil, kT, &ehcnG)
+var sqTWM = s(&iqTWM, &mqTWM, nil, kT, &eqTWM)
+var sBt5N = f("CallingName", &iDeCh, nil, &t98, ks, &eBt5N)
+var sBq6S = f("CallingNameUpdatedTimestamp", &ierLV, nil, &t106, kt, &eBq6S)
+var siWHy = s(&iiWHy, &miWHy, nil, kT, &eiWHy)
+var swtZh = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ewtZh)
+var sU4pl = f("ProxySessionId", &iCMIa, nil, &t112, ks, &eU4pl)
+var sqECP = s(&iqECP, &mqECP, nil, kT, &eqECP)
+var s42Tm = f("ProxySession", &iNDVe, &mNDVe, nil, kT, &e42Tm)
+var sVhEk = s(&iVhEk, &mVhEk, nil, kT, &eVhEk)
+var sMr5C = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &eMr5C)
+var sX4PJ = s(&iX4PJ, &mX4PJ, nil, kT, &eX4PJ)
+var s8Eer = f("SipMediaApplicationAlexaSkillConfiguration", &iwgYs, &mwgYs, nil, kT, &e8Eer)
+var seJoS = s(&ieJoS, &meJoS, nil, kT, &eeJoS)
+var sH807 = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &eH807)
+var sS92X = s(&iS92X, &mS92X, nil, kT, &eS92X)
+var se0Aw = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &ee0Aw)
+var s61oA = s(&i61oA, &m61oA, nil, kT, &e61oA)
+var suG86 = f("SipMediaApplicationLoggingConfiguration", &i6w1j, &m6w1j, nil, kT, &euG86)
+var sVf5l = s(&iVf5l, &mVf5l, nil, kT, &eVf5l)
+var siz5b = f("SipMediaApplication", &iL3Lm, &mL3Lm, nil, kT, &eiz5b)
+var sufkt = s(&iufkt, &mufkt, nil, kT, &eufkt)
+var szPB9 = f("SipRuleId", &i5PaG, nil, &t112, ks, &ezPB9)
+var sGoMY = s(&iGoMY, &mGoMY, nil, kT, &eGoMY)
+var sAjpS = f("SipRule", &ichPo, &mchPo, nil, kT, &eAjpS)
+var szRbL = s(&izRbL, &mzRbL, nil, kT, &ezRbL)
+var su7EZ = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eu7EZ)
+var sXw0m = f("SpeakerSearchTaskId", &i2xu3, nil, &t112, ks, &eXw0m)
+var siCXX = s(&iiCXX, &miCXX, nil, kT, &eiCXX)
+var sPjma = f("SpeakerSearchTask", &iq32r, &mq32r, nil, kT, &ePjma)
+var srUYV = s(&irUYV, &mrUYV, nil, kT, &erUYV)
+var sftGY = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eftGY)
+var sp57L = s(&ip57L, &mp57L, nil, kT, &ep57L)
+var sOSDg = f("EmergencyCallingConfiguration", &i1Q4x, &m1Q4x, nil, kT, &eOSDg)
+var sh9qq = s(&ih9qq, &mh9qq, nil, kT, &eh9qq)
+var sR517 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eR517)
+var snTwu = s(&inTwu, &mnTwu, nil, kT, &enTwu)
+var s8lTf = f("ExternalSystemsConfiguration", &i8sUw, &m8sUw, nil, kT, &e8lTf)
+var ski4x = s(&iki4x, &mki4x, nil, kT, &eki4x)
+var sTXOP = f("VoiceConnectorGroupId", &i5PaG, nil, &t112, ks, &eTXOP)
+var sfCja = s(&ifCja, &mfCja, nil, kT, &efCja)
+var sPtmk = f("VoiceConnectorGroup", &i2sZU, &m2sZU, nil, kT, &ePtmk)
+var ssjZB = s(&isjZB, &msjZB, nil, kT, &esjZB)
+var sHHNj = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eHHNj)
+var sBCUM = s(&iBCUM, &mBCUM, nil, kT, &eBCUM)
+var sbhfp = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ebhfp)
+var sWouR = s(&iWouR, &mWouR, nil, kT, &eWouR)
+var sQot2 = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eQot2)
+var s0jPG = s(&i0jPG, &m0jPG, nil, kT, &e0jPG)
+var smglQ = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &emglQ)
+var sakeF = s(&iakeF, &makeF, nil, kT, &eakeF)
+var sNWmB = f("Origination", &ixJUh, &mxJUh, nil, kT, &eNWmB)
+var sFtdV = s(&iFtdV, &mFtdV, nil, kT, &eFtdV)
+var shd2j = f("VoiceConnector", &iorG5, &morG5, nil, kT, &ehd2j)
+var sC9vU = s(&iC9vU, &mC9vU, nil, kT, &eC9vU)
+var s92zC = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &e92zC)
+var sKvSZ = s(&iKvSZ, &mKvSZ, nil, kT, &eKvSZ)
+var si6rh = f("Proxy", &iZpEQ, &mZpEQ, nil, kT, &ei6rh)
+var szoRL = s(&izoRL, &mzoRL, nil, kT, &ezoRL)
+var sS4et = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eS4et)
+var sYKhN = s(&iYKhN, &mYKhN, nil, kT, &eYKhN)
+var syjT8 = f("StreamingConfiguration", &idVr8, &mdVr8, nil, kT, &eyjT8)
+var sTTyP = s(&iTTyP, &mTTyP, nil, kT, &eTTyP)
+var sXSnG = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eXSnG)
+var ssIEW = s(&isIEW, &msIEW, nil, kT, &esIEW)
+var sMyrA = f("TerminationHealth", &i9cya, &m9cya, nil, kT, &eMyrA)
+var sZdpm = s(&iZdpm, &mZdpm, nil, kT, &eZdpm)
+var sNRXF = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eNRXF)
+var sCw5w = s(&iCw5w, &mCw5w, nil, kT, &eCw5w)
+var sZwZY = f("Termination", &iYyjI, &mYyjI, nil, kT, &eZwZY)
+var sVgji = s(&iVgji, &mVgji, nil, kT, &eVgji)
+var snTxF = f("VoiceProfileDomainId", &i2xu3, nil, &t112, ks, &enTxF)
+var soat1 = s(&ioat1, &moat1, nil, kT, &eoat1)
+var sgygt = f("VoiceProfileDomain", &iwmCB, &mwmCB, nil, kT, &egygt)
+var siQr3 = s(&iiQr3, &miQr3, nil, kT, &eiQr3)
+var s5vYL = f("VoiceProfileId", &i2xu3, nil, &t112, ks, &e5vYL)
+var s6qWx = s(&i6qWx, &m6qWx, nil, kT, &e6qWx)
+var s4Mgf = f("VoiceProfile", &iiY0P, &miY0P, nil, kT, &e4Mgf)
+var sdkHU = s(&idkHU, &mdkHU, nil, kT, &edkHU)
+var suRWI = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &euRWI)
+var sMhcu = f("VoiceToneAnalysisTaskId", &i2xu3, nil, &t112, ks, &eMhcu)
+var sM69k = f("IsCaller", &iQ92R, nil, &t114, kz, &eM69k)
+var sO9mq = s(&iO9mq, &mO9mq, nil, kT, &eO9mq)
+var sMsVn = f("VoiceToneAnalysisTask", &iAgEx, &mAgEx, nil, kT, &eMsVn)
+var sKlme = s(&iKlme, &mKlme, nil, kT, &eKlme)
+var sqCuJ = f("VoiceConnectorRegions", &i61Ba, &m61Ba, nil, kL, &eqCuJ)
+var s9Kpi = s(&i9Kpi, &m9Kpi, nil, kT, &e9Kpi)
+var sVFYM = f("NextToken", &iRQnM, nil, &t115, ks, &eVFYM)
+var sGDRV = f("MaxResults", &iV0Re, nil, &t116, ki, &eGDRV)
+var sz9PR = s(&iz9PR, &mz9PR, nil, kT, &ez9PR)
+var sPm9P = f("PhoneNumberOrders", &iEoTm, &mEoTm, nil, kL, &ePm9P)
+var sqXmv = f("NextToken", &iLdlk, nil, nil, ks, &eqXmv)
+var sSemQ = s(&iSemQ, &mSemQ, nil, kT, &eSemQ)
+var sf0TV = f("Status", &iLdlk, nil, &t117, ks, &ef0TV)
+var shStH = f("ProductType", &ifHm8, &mfHm8, &t118, ke, &ehStH)
+var seV0e = f("FilterName", &i1uK8, &m1uK8, &t119, ke, &eeV0e)
+var s7LoP = f("FilterValue", &iLdlk, nil, &t120, ks, &e7LoP)
+var s6sOG = f("MaxResults", &iV0Re, nil, &t116, ki, &e6sOG)
+var sRPo3 = f("NextToken", &iLdlk, nil, &t115, ks, &eRPo3)
+var sxlmv = s(&ixlmv, &mxlmv, nil, kT, &exlmv)
+var se097 = f("PhoneNumbers", &iM3BN, &mM3BN, nil, kL, &ee097)
+var sdWhR = f("NextToken", &iLdlk, nil, nil, ks, &edWhR)
+var sfjvv = s(&ifjvv, &mfjvv, nil, kT, &efjvv)
+var sSVPS = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eSVPS)
+var sAl7a = f("Status", &ixBJL, &mxBJL, &t117, ke, &eAl7a)
+var sgOVr = f("NextToken", &iRQnM, nil, &t115, ks, &egOVr)
+var soBMZ = f("MaxResults", &iV0Re, nil, &t116, ki, &eoBMZ)
+var suBx6 = s(&iuBx6, &muBx6, nil, kT, &euBx6)
+var sh4ru = f("ProxySessions", &iKtGF, &mKtGF, nil, kL, &eh4ru)
+var sU1vq = f("NextToken", &iRQnM, nil, nil, ks, &eU1vq)
+var sKZKh = s(&iKZKh, &mKZKh, nil, kT, &eKZKh)
+var srR9f = f("MaxResults", &iV0Re, nil, &t116, ki, &erR9f)
+var slaHt = f("NextToken", &iRQnM, nil, &t115, ks, &elaHt)
+var suiht = s(&iuiht, &muiht, nil, kT, &euiht)
+var sp0fs = f("SipMediaApplications", &irAJf, &mrAJf, nil, kL, &ep0fs)
+var svskB = f("NextToken", &iRQnM, nil, nil, ks, &evskB)
+var sfFmS = s(&ifFmS, &mfFmS, nil, kT, &efFmS)
+var sOTp0 = f("SipMediaApplicationId", &i5PaG, nil, &t121, ks, &eOTp0)
+var sO8mh = f("MaxResults", &iV0Re, nil, &t116, ki, &eO8mh)
+var sumNF = f("NextToken", &iRQnM, nil, &t115, ks, &eumNF)
+var sFc2O = s(&iFc2O, &mFc2O, nil, kT, &eFc2O)
+var sQv2P = f("SipRules", &iuoAJ, &muoAJ, nil, kL, &eQv2P)
+var sChea = f("NextToken", &iRQnM, nil, nil, ks, &eChea)
+var sVxU9 = s(&iVxU9, &mVxU9, nil, kT, &eVxU9)
+var suTjB = f("ProductType", &ifHm8, &mfHm8, &t118, ke, &euTjB)
+var skSSY = s(&ikSSY, &mkSSY, nil, kT, &ekSSY)
+var sc8SN = f("PhoneNumberCountries", &ikNMW, &mkNMW, nil, kL, &ec8SN)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &ic9eP, nil, &t122, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var ssTMq = s(&isTMq, &msTMq, nil, kT, &esTMq)
+var sopvF = f("NextToken", &iLdlk, nil, &t115, ks, &eopvF)
+var sRlaQ = f("MaxResults", &iV0Re, nil, &t116, ki, &eRlaQ)
+var sxvnN = s(&ixvnN, &mxvnN, nil, kT, &exvnN)
+var suTQE = f("VoiceConnectorGroups", &igNOK, &mgNOK, nil, kL, &euTQE)
+var sdVvP = f("NextToken", &iLdlk, nil, nil, ks, &edVvP)
+var sDK0y = s(&iDK0y, &mDK0y, nil, kT, &eDK0y)
+var sNNVI = f("NextToken", &iLdlk, nil, &t115, ks, &eNNVI)
+var sFrZm = f("MaxResults", &iV0Re, nil, &t116, ki, &eFrZm)
+var svnpN = s(&ivnpN, &mvnpN, nil, kT, &evnpN)
+var s0Z00 = f("VoiceConnectors", &iLuZO, &mLuZO, nil, kL, &e0Z00)
+var ssVdg = f("NextToken", &iLdlk, nil, nil, ks, &esVdg)
+var sI5UB = s(&iI5UB, &mI5UB, nil, kT, &eI5UB)
+var s52xw = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &e52xw)
+var sCOUh = s(&iCOUh, &mCOUh, nil, kT, &eCOUh)
+var s3DRz = f("Usernames", &iagXf, &magXf, nil, kL, &e3DRz)
+var sOJNY = s(&iOJNY, &mOJNY, nil, kT, &eOJNY)
+var s8Eiq = f("NextToken", &iLdlk, nil, &t115, ks, &e8Eiq)
+var s3QSd = f("MaxResults", &iV0Re, nil, &t116, ki, &e3QSd)
+var snLOG = s(&inLOG, &mnLOG, nil, kT, &enLOG)
+var sfrNo = f("VoiceProfileDomains", &iLw6h, &mLw6h, nil, kL, &efrNo)
+var stXeY = f("NextToken", &iLdlk, nil, nil, ks, &etXeY)
+var sS4Ah = s(&iS4Ah, &mS4Ah, nil, kT, &eS4Ah)
+var sPNut = f("VoiceProfileDomainId", &i2xu3, nil, &t123, ks, &ePNut)
+var se0Op = f("NextToken", &iLdlk, nil, &t115, ks, &ee0Op)
+var sY2Nj = f("MaxResults", &iV0Re, nil, &t116, ki, &eY2Nj)
+var sj5lO = s(&ij5lO, &mj5lO, nil, kT, &ej5lO)
+var s523N = f("VoiceProfiles", &i7ntg, &m7ntg, nil, kL, &e523N)
+var scmEK = f("NextToken", &iLdlk, nil, nil, ks, &ecmEK)
+var sHmL4 = s(&iHmL4, &mHmL4, nil, kT, &eHmL4)
+var sZkgQ = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &eZkgQ)
+var sB1cg = f("SipMediaApplicationAlexaSkillConfiguration", &iwgYs, &mwgYs, nil, kT, &eB1cg)
+var s5Yfy = s(&i5Yfy, &m5Yfy, nil, kT, &e5Yfy)
+var s26TZ = f("SipMediaApplicationAlexaSkillConfiguration", &iwgYs, &mwgYs, nil, kT, &e26TZ)
+var sMRIp = s(&iMRIp, &mMRIp, nil, kT, &eMRIp)
+var sBmsO = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &eBmsO)
+var s65aL = f("SipMediaApplicationLoggingConfiguration", &i6w1j, &m6w1j, nil, kT, &e65aL)
+var sbvbG = s(&ibvbG, &mbvbG, nil, kT, &ebvbG)
+var sOh4O = f("SipMediaApplicationLoggingConfiguration", &i6w1j, &m6w1j, nil, kT, &eOh4O)
+var s0d9y = s(&i0d9y, &m0d9y, nil, kT, &e0d9y)
+var sEVqT = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eEVqT)
+var s9zw0 = f("EmergencyCallingConfiguration", &i1Q4x, &m1Q4x, nil, kT, &e9zw0)
+var sB7KG = s(&iB7KG, &mB7KG, nil, kT, &eB7KG)
+var sZlJg = f("EmergencyCallingConfiguration", &i1Q4x, &m1Q4x, nil, kT, &eZlJg)
+var sFnFO = s(&iFnFO, &mFnFO, nil, kT, &eFnFO)
+var sF3so = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eF3so)
+var sEsil = f("SessionBorderControllerTypes", &iNdYs, &mNdYs, nil, kL, &eEsil)
+var stGOP = f("ContactCenterSystemTypes", &idHw8, &mdHw8, nil, kL, &etGOP)
+var scKUS = s(&icKUS, &mcKUS, nil, kT, &ecKUS)
+var sPxXY = f("ExternalSystemsConfiguration", &i8sUw, &m8sUw, nil, kT, &ePxXY)
+var s9NmL = s(&i9NmL, &m9NmL, nil, kT, &e9NmL)
+var shTeu = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ehTeu)
+var sS1OL = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eS1OL)
+var sUUbG = s(&iUUbG, &mUUbG, nil, kT, &eUUbG)
+var sSwPA = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eSwPA)
+var syntR = s(&iyntR, &myntR, nil, kT, &eyntR)
+var san01 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ean01)
+var sGXFp = f("Origination", &ixJUh, &mxJUh, nil, kT, &eGXFp)
+var s5C69 = s(&i5C69, &m5C69, nil, kT, &e5C69)
+var sjHd5 = f("Origination", &ixJUh, &mxJUh, nil, kT, &ejHd5)
+var saOgX = s(&iaOgX, &maOgX, nil, kT, &eaOgX)
+var sRofQ = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eRofQ)
+var ssopB = f("DefaultSessionExpiryMinutes", &iaffA, nil, nil, ki, &esopB)
+var svXZS = f("PhoneNumberPoolCountries", &iuHoR, &muHoR, nil, kL, &evXZS)
+var sHAk8 = f("FallBackPhoneNumber", &i2xuB, nil, &t98, ks, &eHAk8)
+var sjndm = f("Disabled", &iQ92R, nil, nil, kz, &ejndm)
+var sxqA2 = s(&ixqA2, &mxqA2, nil, kT, &exqA2)
+var s4IzJ = f("Proxy", &iZpEQ, &mZpEQ, nil, kT, &e4IzJ)
+var s8vMT = s(&i8vMT, &m8vMT, nil, kT, &e8vMT)
+var s33BT = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &e33BT)
+var sbO6k = f("StreamingConfiguration", &idVr8, &mdVr8, nil, kT, &ebO6k)
+var s7PqX = s(&i7PqX, &m7PqX, nil, kT, &e7PqX)
+var sY7OB = f("StreamingConfiguration", &idVr8, &mdVr8, nil, kT, &eY7OB)
+var s0HLW = s(&i0HLW, &m0HLW, nil, kT, &e0HLW)
+var sZhxU = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eZhxU)
+var sbhTc = f("Credentials", &ikh3m, &mkh3m, nil, kL, &ebhTc)
+var sUypt = s(&iUypt, &mUypt, nil, kT, &eUypt)
+var sR2vi = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eR2vi)
+var sT6fr = f("Termination", &iYyjI, &mYyjI, nil, kT, &eT6fr)
+var spSnT = s(&ipSnT, &mpSnT, nil, kT, &epSnT)
+var s2NfM = f("Termination", &iYyjI, &mYyjI, nil, kT, &e2NfM)
+var s69Ip = s(&i69Ip, &m69Ip, nil, kT, &e69Ip)
+var sOvkp = f("PhoneNumberId", &i2oqC, nil, &t113, ks, &eOvkp)
+var skQYz = s(&ikQYz, &mkQYz, nil, kT, &ekQYz)
+var sfXfO = f("PhoneNumber", &iW119, &mW119, nil, kT, &efXfO)
+var s1tN9 = s(&i1tN9, &m1tN9, nil, kT, &e1tN9)
+var sj14i = f("AreaCode", &iLdlk, nil, &t124, ks, &ej14i)
+var snRxq = f("City", &iLdlk, nil, &t125, ks, &enRxq)
+var s3XY3 = f("Country", &i0Ti5, nil, &t126, ks, &e3XY3)
+var sL9t0 = f("State", &iLdlk, nil, &t127, ks, &eL9t0)
+var sI8N5 = f("TollFreePrefix", &iW0gs, nil, &t128, ks, &eI8N5)
+var sBsQM = f("PhoneNumberType", &ijmIy, &mjmIy, &t129, ke, &eBsQM)
+var sTtPE = f("MaxResults", &imI1l, nil, &t116, ki, &eTtPE)
+var sU2ve = f("NextToken", &iLdlk, nil, &t115, ks, &eU2ve)
+var sJJyI = s(&iJJyI, &mJJyI, nil, kT, &eJJyI)
+var sl62B = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &el62B)
+var sY27O = f("NextToken", &iLdlk, nil, nil, ks, &eY27O)
+var sgipb = s(&igipb, &mgipb, nil, kT, &egipb)
+var sZ5TF = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eZ5TF)
+var sxH88 = f("TransactionId", &i2xu3, nil, nil, ks, &exH88)
+var st0sQ = f("VoiceProfileDomainId", &i2xu3, nil, nil, ks, &et0sQ)
+var sxGZ9 = f("ClientRequestToken", &iehuo, nil, nil, ks, &exGZ9)
+var sRlJc = f("CallLeg", &i3piQ, &m3piQ, nil, ke, &eRlJc)
+var sJuae = s(&iJuae, &mJuae, nil, kT, &eJuae)
+var scEca = f("SpeakerSearchTask", &iq32r, &mq32r, nil, kT, &ecEca)
+var sA1dG = s(&iA1dG, &mA1dG, nil, kT, &eA1dG)
+var sU8Rf = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eU8Rf)
+var sp6Gj = f("TransactionId", &i2xu3, nil, nil, ks, &ep6Gj)
+var sJUJA = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eJUJA)
+var sFiPO = f("ClientRequestToken", &iehuo, nil, nil, ks, &eFiPO)
+var sYmsy = s(&iYmsy, &mYmsy, nil, kT, &eYmsy)
+var slBkE = f("VoiceToneAnalysisTask", &iAgEx, &mAgEx, nil, kT, &elBkE)
+var sfcpA = s(&ifcpA, &mfcpA, nil, kT, &efcpA)
+var sPdqE = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &ePdqE)
+var sltQW = f("SpeakerSearchTaskId", &i2xu3, nil, &t112, ks, &eltQW)
+var sTkST = s(&iTkST, &mTkST, nil, kT, &eTkST)
+var sJpBj = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eJpBj)
+var sILpG = f("VoiceToneAnalysisTaskId", &i2xu3, nil, &t112, ks, &eILpG)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &ic9eP, nil, &t98, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &ic9eP, nil, &t98, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sdbyT = s(&idbyT, &mdbyT, nil, kT, &edbyT)
+var s4jAK = f("VoiceConnector", &ig37I, &mg37I, nil, kT, &e4jAK)
+var sGUDL = s(&iGUDL, &mGUDL, nil, kT, &eGUDL)
+var s7kl5 = f("PhoneNumberId", &i2oqC, nil, &t113, ks, &e7kl5)
+var sdaaO = f("ProductType", &ifHm8, &mfHm8, nil, ke, &edaaO)
+var ssU2i = f("CallingName", &iDeCh, nil, &t98, ks, &esU2i)
+var sdHHW = f("Name", &ifwOk, nil, &t98, ks, &edHHW)
+var sq6fG = s(&iq6fG, &mq6fG, nil, kT, &eq6fG)
+var s8I4Z = f("PhoneNumber", &iW119, &mW119, nil, kT, &e8I4Z)
+var sHPMV = s(&iHPMV, &mHPMV, nil, kT, &eHPMV)
+var s5HiE = f("CallingName", &iDeCh, nil, &t98, ks, &e5HiE)
+var sNEGd = s(&iNEGd, &mNEGd, nil, kT, &eNEGd)
+var sToN4 = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eToN4)
+var syAhM = f("ProxySessionId", &iCMIa, nil, &t112, ks, &eyAhM)
+var sSx3A = f("Capabilities", &iThpl, &mThpl, nil, kL, &eSx3A)
+var s3H2A = f("ExpiryMinutes", &i3j1L, nil, nil, ki, &e3H2A)
+var sj6tS = s(&ij6tS, &mj6tS, nil, kT, &ej6tS)
+var slvEX = f("ProxySession", &iNDVe, &mNDVe, nil, kT, &elvEX)
+var sbUg9 = s(&ibUg9, &mbUg9, nil, kT, &ebUg9)
+var svw3t = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &evw3t)
+var sRGwU = f("TransactionId", &i5PaG, nil, &t112, ks, &eRGwU)
+var sjxM0 = f("Arguments", &i5h2m, &m5h2m, nil, kM, &ejxM0)
+var sGP9a = s(&iGP9a, &mGP9a, nil, kT, &eGP9a)
+var s7brQ = f("SipMediaApplicationCall", &iPA4h, &mPA4h, nil, kT, &e7brQ)
+var sBjhY = s(&iBjhY, &mBjhY, nil, kT, &eBjhY)
+var sZAye = f("SipMediaApplicationId", &i5PaG, nil, &t112, ks, &eZAye)
+var sztY1 = f("Name", &i3Iex, nil, nil, ks, &eztY1)
+var sWJwL = f("Endpoints", &iNCgh, &mNCgh, nil, kL, &eWJwL)
+var sDKoX = s(&iDKoX, &mDKoX, nil, kT, &eDKoX)
+var sdr23 = f("SipMediaApplication", &iL3Lm, &mL3Lm, nil, kT, &edr23)
+var sN3vJ = s(&iN3vJ, &mN3vJ, nil, kT, &eN3vJ)
+var sEtGo = f("SipRuleId", &i5PaG, nil, &t112, ks, &eEtGo)
+var sb5Dv = f("Name", &iAs6P, nil, nil, ks, &eb5Dv)
+var sJnEu = f("Disabled", &iZMQT, nil, nil, kz, &eJnEu)
+var s2UyP = f("TargetApplications", &ioxr2, &moxr2, nil, kL, &e2UyP)
+var sy7IC = s(&iy7IC, &my7IC, nil, kT, &ey7IC)
+var s1ldG = f("SipRule", &ichPo, &mchPo, nil, kT, &e1ldG)
+var sg819 = s(&ig819, &mg819, nil, kT, &eg819)
+var se7iN = f("VoiceConnectorGroupId", &i5PaG, nil, &t112, ks, &ee7iN)
+var sV4R7 = f("Name", &igv9P, nil, nil, ks, &eV4R7)
+var sowEP = f("VoiceConnectorItems", &im8Ol, &mm8Ol, nil, kL, &eowEP)
+var s32eJ = f("CallDistributionType", &iRqJw, &mRqJw, nil, ke, &e32eJ)
+var s94MO = s(&i94MO, &m94MO, nil, kT, &e94MO)
+var sz1Yc = f("VoiceConnectorGroup", &i2sZU, &m2sZU, nil, kT, &ez1Yc)
+var srIHn = s(&irIHn, &mrIHn, nil, kT, &erIHn)
+var sEShB = f("VoiceConnectorId", &iQe5X, nil, &t112, ks, &eEShB)
+var shf0f = f("Name", &iZrYn, nil, nil, ks, &ehf0f)
+var sx7XL = f("RequireEncryption", &iQ92R, nil, nil, kz, &ex7XL)
+var sdyU5 = s(&idyU5, &mdyU5, nil, kT, &edyU5)
+var sib71 = f("VoiceConnector", &iorG5, &morG5, nil, kT, &eib71)
+var sTXxQ = s(&iTXxQ, &mTXxQ, nil, kT, &eTXxQ)
+var sRD5s = f("VoiceProfileDomainId", &i2xu3, nil, &t112, ks, &eRD5s)
+var sQdmT = f("Name", &iuTq0, nil, nil, ks, &eQdmT)
+var stTGG = f("Description", &i8yf8, nil, nil, ks, &etTGG)
+var sia6j = s(&iia6j, &mia6j, nil, kT, &eia6j)
+var sc95k = f("VoiceProfileDomain", &iwmCB, &mwmCB, nil, kT, &ec95k)
+var ssrBK = s(&isrBK, &msrBK, nil, kT, &esrBK)
+var sgdaQ = f("VoiceProfileId", &i2xu3, nil, &t112, ks, &egdaQ)
+var sFAeO = f("SpeakerSearchTaskId", &i2xu3, nil, nil, ks, &eFAeO)
+var sLcOH = s(&iLcOH, &mLcOH, nil, kT, &eLcOH)
+var sENMS = f("VoiceProfile", &iiY0P, &miY0P, nil, kT, &eENMS)
+var sjjo8 = s(&ijjo8, &mjjo8, nil, kT, &ejjo8)
+var sCvXX = f("AwsAccountId", &i5PaG, nil, nil, ks, &eCvXX)
+var sKwSl = f("StreetNumber", &i2oqC, nil, &t98, ks, &eKwSl)
+var sOu26 = f("StreetInfo", &i2oqC, nil, &t98, ks, &eOu26)
+var sXsCl = f("City", &i2oqC, nil, &t98, ks, &eXsCl)
+var s84tp = f("State", &i2oqC, nil, &t98, ks, &e84tp)
+var svbMZ = f("Country", &i2oqC, nil, &t98, ks, &evbMZ)
+var sJNcU = f("PostalCode", &i2oqC, nil, &t98, ks, &eJNcU)
+var sfxr0 = s(&ifxr0, &mfxr0, nil, kT, &efxr0)
+var spkCH = f("ValidationResult", &i4Pw7, nil, nil, ki, &epkCH)
+var srR2o = f("AddressExternalId", &iLdlk, nil, nil, ks, &erR2o)
+var sShuF = f("Address", &ighYo, &mghYo, nil, kT, &eShuF)
+var s84Hb = f("CandidateAddressList", &iTZph, &mTZph, nil, kL, &e84Hb)
+
+var AssociatePhoneNumbersWithVoiceConnector = &saAQj
+
+var AssociatePhoneNumbersWithVoiceConnectorGroup = &skyJ1
+
+var BatchDeletePhoneNumber = &s9mH2
+
+var BatchUpdatePhoneNumber = &sihm7
+
+var CreatePhoneNumberOrder = &s9fbd
+
+var CreateProxySession = &s6xQ8
+
+var CreateSipMediaApplication = &szXvT
+
+var CreateSipMediaApplicationCall = &sKXC6
+
+var CreateSipRule = &siSo4
+
+var CreateVoiceConnector = &sSCJi
+
+var CreateVoiceConnectorGroup = &s4kL2
+
+var CreateVoiceProfile = &sOUba
+
+var CreateVoiceProfileDomain = &sW1x6
+
+var DeletePhoneNumber = &s8LMT
+
+var DeleteProxySession = &ssssD
+
+var DeleteSipMediaApplication = &sPRBX
+
+var DeleteSipRule = &sT4Fd
+
+var DeleteVoiceConnector = &sw2WM
+
+var DeleteVoiceConnectorEmergencyCallingConfiguration = &sa4LJ
+
+var DeleteVoiceConnectorExternalSystemsConfiguration = &sX8Pv
+
+var DeleteVoiceConnectorGroup = &s8nGF
+
+var DeleteVoiceConnectorOrigination = &sLUwv
+
+var DeleteVoiceConnectorProxy = &sR1sV
+
+var DeleteVoiceConnectorStreamingConfiguration = &s0A4H
+
+var DeleteVoiceConnectorTermination = &sSfHc
+
+var DeleteVoiceConnectorTerminationCredentials = &sDk7v
+
+var DeleteVoiceProfile = &swkZB
+
+var DeleteVoiceProfileDomain = &sBxAU
+
+var DisassociatePhoneNumbersFromVoiceConnector = &s49nm
+
+var DisassociatePhoneNumbersFromVoiceConnectorGroup = &sjXcI
+
+var GetGlobalSettings = &sWtDa
+
+var GetPhoneNumber = &sbYxL
+
+var GetPhoneNumberOrder = &seKqz
+
+var GetPhoneNumberSettings = &s1OnW
+
+var GetProxySession = &sYg8h
+
+var GetSipMediaApplication = &sRrL8
+
+var GetSipMediaApplicationAlexaSkillConfiguration = &suj4r
+
+var GetSipMediaApplicationLoggingConfiguration = &saJs9
+
+var GetSipRule = &sjFd6
+
+var GetSpeakerSearchTask = &sZvYl
+
+var GetVoiceConnector = &spCZl
+
+var GetVoiceConnectorEmergencyCallingConfiguration = &skyD1
+
+var GetVoiceConnectorExternalSystemsConfiguration = &soKVk
+
+var GetVoiceConnectorGroup = &sp3zC
+
+var GetVoiceConnectorLoggingConfiguration = &s2tA4
+
+var GetVoiceConnectorOrigination = &sgGUr
+
+var GetVoiceConnectorProxy = &sEiVp
+
+var GetVoiceConnectorStreamingConfiguration = &sM7HR
+
+var GetVoiceConnectorTermination = &sKky1
+
+var GetVoiceConnectorTerminationHealth = &sWMEu
+
+var GetVoiceProfile = &sZrPX
+
+var GetVoiceProfileDomain = &sw4sy
+
+var GetVoiceToneAnalysisTask = &sB0BM
+
+var ListAvailableVoiceConnectorRegions = &sQpiQ
+
+var ListPhoneNumberOrders = &sqZ2B
+
+var ListPhoneNumbers = &sQTTq
+
+var ListProxySessions = &sMoqD
+
+var ListSipMediaApplications = &sdCVa
+
+var ListSipRules = &sujj9
+
+var ListSupportedPhoneNumberCountries = &sWuSY
+
+var ListTagsForResource = &sM9Sf
+
+var ListVoiceConnectorGroups = &stPYF
+
+var ListVoiceConnectors = &sgDuD
+
+var ListVoiceConnectorTerminationCredentials = &sVRFv
+
+var ListVoiceProfileDomains = &sQY1w
+
+var ListVoiceProfiles = &s1iUn
+
+var PutSipMediaApplicationAlexaSkillConfiguration = &sv796
+
+var PutSipMediaApplicationLoggingConfiguration = &soJk6
+
+var PutVoiceConnectorEmergencyCallingConfiguration = &stLtt
+
+var PutVoiceConnectorExternalSystemsConfiguration = &sf1XA
+
+var PutVoiceConnectorLoggingConfiguration = &sCHcz
+
+var PutVoiceConnectorOrigination = &sHWyV
+
+var PutVoiceConnectorProxy = &s1Qxu
+
+var PutVoiceConnectorStreamingConfiguration = &stIu7
+
+var PutVoiceConnectorTermination = &srj1j
+
+var PutVoiceConnectorTerminationCredentials = &sKpL1
+
+var RestorePhoneNumber = &s61V7
+
+var SearchAvailablePhoneNumbers = &sv8Vi
+
+var StartSpeakerSearchTask = &scyXV
+
+var StartVoiceToneAnalysisTask = &sgM7c
+
+var StopSpeakerSearchTask = &sYv5U
+
+var StopVoiceToneAnalysisTask = &sN38o
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateGlobalSettings = &srYJH
+
+var UpdatePhoneNumber = &sEKYz
+
+var UpdatePhoneNumberSettings = &sBMk9
+
+var UpdateProxySession = &s2C29
+
+var UpdateSipMediaApplication = &sTeUi
+
+var UpdateSipMediaApplicationCall = &s7pSp
+
+var UpdateSipRule = &sHjkq
+
+var UpdateVoiceConnector = &sf7NJ
+
+var UpdateVoiceConnectorGroup = &sZA1m
+
+var UpdateVoiceProfile = &s7qjv
+
+var UpdateVoiceProfileDomain = &spq2L
+
+var ValidateE911Address = &s9Egh
+
+var _ChimeSDKTelephonyService = &sKhx1
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Code = &s9HDR
+var AccessDeniedException_Message = &sxSnA
+
+var Address = &sghYo
+var Address_streetName = &shZsD
+var Address_streetSuffix = &sqJ8o
+var Address_postDirectional = &sPxCQ
+var Address_preDirectional = &silcw
+var Address_streetNumber = &sc4J4
+var Address_city = &s9lZB
+var Address_state = &sglTo
+var Address_postalCode = &sluvN
+var Address_postalCodePlus4 = &sLPFk
+var Address_country = &sIUDr
+
+var _AlexaSkillId = &sBjvn
+
+var _AlexaSkillIdList = &sgAsA
+var _AlexaSkillIdList_member = &sFitP
+
+var AlexaSkillStatus = &su12l
+var AlexaSkillStatus_ACTIVE = &sNx24
+var AlexaSkillStatus_INACTIVE = &snYfC
+
+var _Alpha2CountryCode = &s0Ti5
+
+var _AreaCode = &sHZJw
+
+var _Arn = &sc9eP
+
+var BadRequestException = &sfMKj
+var BadRequestException_Code = &sj1zz
+var BadRequestException_Message = &sAEtf
+
+var _Boolean = &sQ92R
+
+var CallDetails = &sIbGc
+var CallDetails_VoiceConnectorId = &sMGoi
+var CallDetails_TransactionId = &sYHGV
+var CallDetails_IsCaller = &sfp8Q
+
+var CallDistributionType = &sRqJw
+var CallDistributionType_PriorityWeightedDistribution = &syIDR
+var CallDistributionType_LoadBalancedDistribution = &spkD5
+
+var _CallingName = &sDeCh
+
+var CallingNameStatus = &sndHr
+var CallingNameStatus_Unassigned = &sp9DI
+var CallingNameStatus_UpdateInProgress = &sKe91
+var CallingNameStatus_UpdateSucceeded = &sLDJx
+var CallingNameStatus_UpdateFailed = &s89xa
+
+var _CallingRegion = &s1zWN
+
+var _CallingRegionList = &sPxTu
+var _CallingRegionList_member = &sN5Eg
+
+var CallLegType = &s3piQ
+var CallLegType_CALLER = &sSY9i
+var CallLegType_CALLEE = &s5rrO
+
+var CandidateAddress = &sjEe2
+var CandidateAddress_streetInfo = &sEoKs
+var CandidateAddress_streetNumber = &sKYhC
+var CandidateAddress_city = &sCU5r
+var CandidateAddress_state = &sElmQ
+var CandidateAddress_postalCode = &s5Pcq
+var CandidateAddress_postalCodePlus4 = &sXXfb
+var CandidateAddress_country = &smJbd
+
+var _CandidateAddressList = &sTZph
+var _CandidateAddressList_member = &sZJ4P
+
+var Capability = &snL28
+var Capability_Voice = &sPzeU
+var Capability_SMS = &s0bjb
+
+var _CapabilityList = &sThpl
+var _CapabilityList_member = &sbB2v
+
+var _ClientRequestId = &sehuo
+
+var _ConfidenceScore = &sbYTg
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+
+var ContactCenterSystemType = &sOtXA
+var ContactCenterSystemType_GENESYS_ENGAGE_ON_PREMISES = &s3eDQ
+var ContactCenterSystemType_AVAYA_AURA_CALL_CENTER_ELITE = &so2G0
+var ContactCenterSystemType_AVAYA_AURA_CONTACT_CENTER = &sy1qB
+var ContactCenterSystemType_CISCO_UNIFIED_CONTACT_CENTER_ENTERPRISE = &sEUBX
+
+var _ContactCenterSystemTypeList = &sdHw8
+var _ContactCenterSystemTypeList_member = &sjcbD
+
+var _Country = &s06jb
+
+var _CountryList = &suHoR
+var _CountryList_member = &sNG3B
+
+var _CpsLimit = &sDJj2
+
+var Credential = &sLNh1
+var Credential_Username = &svZo2
+var Credential_Password = &sjMns
+
+var _CredentialList = &skh3m
+var _CredentialList_member = &sV9dn
+
+var _DataRetentionInHours = &saj3O
+
+var DNISEmergencyCallingConfiguration = &sz646
+var DNISEmergencyCallingConfiguration_EmergencyPhoneNumber = &slIlD
+var DNISEmergencyCallingConfiguration_TestPhoneNumber = &sMrve
+var DNISEmergencyCallingConfiguration_CallingCountry = &siiOw
+
+var _DNISEmergencyCallingConfigurationList = &sHlpN
+var _DNISEmergencyCallingConfigurationList_member = &sd7my
+
+var _E164PhoneNumber = &s2xuB
+
+var _E164PhoneNumberList = &sQQMZ
+var _E164PhoneNumberList_member = &sQJ8B
+
+var EmergencyCallingConfiguration = &s1Q4x
+var EmergencyCallingConfiguration_DNIS = &sIazf
+
+var ErrorCode = &sqfQd
+var ErrorCode_BadRequest = &smEX4
+var ErrorCode_Conflict = &sLPuM
+var ErrorCode_Forbidden = &sC1GH
+var ErrorCode_NotFound = &sRC3z
+var ErrorCode_PreconditionFailed = &stBIt
+var ErrorCode_ResourceLimitExceeded = &sgsN3
+var ErrorCode_ServiceFailure = &skQwl
+var ErrorCode_AccessDenied = &swWiL
+var ErrorCode_ServiceUnavailable = &szvx5
+var ErrorCode_Throttled = &sq8Ab
+var ErrorCode_Throttling = &sfbtG
+var ErrorCode_Unauthorized = &ssHkg
+var ErrorCode_Unprocessable = &sYrOI
+var ErrorCode_VoiceConnectorGroupAssociationsExist = &s5QDY
+var ErrorCode_PhoneNumberAssociationsExist = &s9Mqg
+var ErrorCode_Gone = &s1pIh
+var ErrorCode_Validation = &s75wG
+
+var ExternalSystemsConfiguration = &s8sUw
+var ExternalSystemsConfiguration_SessionBorderControllerTypes = &sQ5dw
+var ExternalSystemsConfiguration_ContactCenterSystemTypes = &s2qfy
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Code = &sGhqy
+var ForbiddenException_Message = &soMT2
+
+var _FunctionArn = &sU4ni
+
+var GeoMatchLevel = &sD9So
+var GeoMatchLevel_Country = &sAmlh
+var GeoMatchLevel_AreaCode = &sSglS
+
+var GeoMatchParams = &slFGZ
+var GeoMatchParams_Country = &sdpnk
+var GeoMatchParams_AreaCode = &saQVP
+
+var GoneException = &szDyw
+var GoneException_Code = &suH06
+var GoneException_Message = &sRMus
+
+var _GuidString = &syMuy
+
+var _Integer = &saffA
+
+var _Iso8601Timestamp = &serLV
+
+var LanguageCode = &sKspc
+var LanguageCode_EN_US = &slWvq
+
+var LoggingConfiguration = &sNNZy
+var LoggingConfiguration_EnableSIPLogs = &sziQG
+var LoggingConfiguration_EnableMediaMetricLogs = &syJcf
+
+var MediaInsightsConfiguration = &s7vcx
+var MediaInsightsConfiguration_Disabled = &spm81
+var MediaInsightsConfiguration_ConfigurationArn = &se9bY
+
+var NetworkType = &sK960
+var NetworkType_IPV4_ONLY = &s9mrd
+var NetworkType_DUAL_STACK = &sqmZy
+
+var _NextTokenString = &sRQnM
+
+var _NonEmptyString = &s5PaG
+
+var _NonEmptyString128 = &sCMIa
+
+var _NonEmptyString256 = &s2xu3
+
+var _NonEmptyStringList = &ssEGq
+var _NonEmptyStringList_member = &swjyp
+
+var NotFoundException = &soXX2
+var NotFoundException_Code = &sOIS2
+var NotFoundException_Message = &sXmQ2
+
+var NotificationTarget = &s0ujZ
+var NotificationTarget_EventBridge = &sYsth
+var NotificationTarget_SNS = &s75PV
+var NotificationTarget_SQS = &s1RF6
+
+var _NullableBoolean = &sZMQT
+
+var NumberSelectionBehavior = &sI3Tv
+var NumberSelectionBehavior_PreferSticky = &sERO3
+var NumberSelectionBehavior_AvoidSticky = &sCVcs
+
+var OrderedPhoneNumber = &sS5uL
+var OrderedPhoneNumber_E164PhoneNumber = &sOa3U
+var OrderedPhoneNumber_Status = &sincu
+
+var _OrderedPhoneNumberList = &sUdh3
+var _OrderedPhoneNumberList_member = &sngTK
+
+var OrderedPhoneNumberStatus = &s5oNU
+var OrderedPhoneNumberStatus_Processing = &sFeuN
+var OrderedPhoneNumberStatus_Acquired = &sQ6df
+var OrderedPhoneNumberStatus_Failed = &sAs74
+
+var Origination = &sxJUh
+var Origination_Routes = &swNvl
+var Origination_Disabled = &sPST3
+
+var OriginationRoute = &s1HT6
+var OriginationRoute_Host = &sis1N
+var OriginationRoute_Port = &sCCuN
+var OriginationRoute_Protocol = &sLTFr
+var OriginationRoute_Priority = &spt8e
+var OriginationRoute_Weight = &sroSA
+
+var _OriginationRouteList = &s6OUZ
+var _OriginationRouteList_member = &swJm2
+
+var _OriginationRoutePriority = &saM1D
+
+var OriginationRouteProtocol = &sUOad
+var OriginationRouteProtocol_TCP = &snU1o
+var OriginationRouteProtocol_UDP = &sm6SY
+
+var _OriginationRouteWeight = &socMh
+
+var Participant = &soWpd
+var Participant_PhoneNumber = &sUQdm
+var Participant_ProxyPhoneNumber = &s8OMS
+
+var _ParticipantPhoneNumberList = &sUJ9z
+var _ParticipantPhoneNumberList_member = &sDF4R
+
+var _Participants = &se8Vt
+var _Participants_member = &sVLzr
+
+var PhoneNumber = &sW119
+var PhoneNumber_PhoneNumberId = &sCUSH
+var PhoneNumber_E164PhoneNumber = &suez6
+var PhoneNumber_PhoneNumberArn = &smBzI
+var PhoneNumber_Country = &sFkl4
+var PhoneNumber_Type = &sbyaI
+var PhoneNumber_ProductType = &saOqz
+var PhoneNumber_Status = &sjBEm
+var PhoneNumber_Capabilities = &sJwXc
+var PhoneNumber_Associations = &sezL0
+var PhoneNumber_CallingName = &swXVV
+var PhoneNumber_CallingNameStatus = &s70O5
+var PhoneNumber_CreatedTimestamp = &sLq6C
+var PhoneNumber_UpdatedTimestamp = &sZDSQ
+var PhoneNumber_DeletionTimestamp = &skZRf
+var PhoneNumber_OrderId = &svcCb
+var PhoneNumber_Name = &sIMVX
+
+var PhoneNumberAssociation = &sczKz
+var PhoneNumberAssociation_Value = &sUGRD
+var PhoneNumberAssociation_Name = &sdCez
+var PhoneNumberAssociation_AssociatedTimestamp = &sTDcw
+
+var _PhoneNumberAssociationList = &svJQ8
+var _PhoneNumberAssociationList_member = &sRZyJ
+
+var PhoneNumberAssociationName = &s1uK8
+var PhoneNumberAssociationName_VoiceConnectorId = &sOhyO
+var PhoneNumberAssociationName_VoiceConnectorGroupId = &swWxF
+var PhoneNumberAssociationName_SipRuleId = &sWEvh
+
+var PhoneNumberCapabilities = &sap52
+var PhoneNumberCapabilities_InboundCall = &s5tLM
+var PhoneNumberCapabilities_OutboundCall = &sJMAp
+var PhoneNumberCapabilities_InboundSMS = &seC9i
+var PhoneNumberCapabilities_OutboundSMS = &sGeRa
+var PhoneNumberCapabilities_InboundMMS = &sp4UK
+var PhoneNumberCapabilities_OutboundMMS = &sPJF7
+
+var _PhoneNumberCountriesList = &skNMW
+var _PhoneNumberCountriesList_member = &sGkxN
+
+var PhoneNumberCountry = &sW4nO
+var PhoneNumberCountry_CountryCode = &sKk5Z
+var PhoneNumberCountry_SupportedPhoneNumberTypes = &siaUL
+
+var PhoneNumberError = &s4oqo
+var PhoneNumberError_PhoneNumberId = &sLw0p
+var PhoneNumberError_ErrorCode = &syaAH
+var PhoneNumberError_ErrorMessage = &sSqLi
+
+var _PhoneNumberErrorList = &szaEw
+var _PhoneNumberErrorList_member = &sHgMm
+
+var _PhoneNumberList = &sM3BN
+var _PhoneNumberList_member = &sQhkg
+
+var _PhoneNumberMaxResults = &smI1l
+
+var _PhoneNumberName = &sfwOk
+
+var PhoneNumberOrder = &sg92S
+var PhoneNumberOrder_PhoneNumberOrderId = &s3P1G
+var PhoneNumberOrder_ProductType = &sAP12
+var PhoneNumberOrder_Status = &sACkf
+var PhoneNumberOrder_OrderType = &sb7kR
+var PhoneNumberOrder_OrderedPhoneNumbers = &sh3iZ
+var PhoneNumberOrder_CreatedTimestamp = &s0eIi
+var PhoneNumberOrder_UpdatedTimestamp = &s4y02
+var PhoneNumberOrder_FocDate = &sNWlC
+
+var _PhoneNumberOrderList = &sEoTm
+var _PhoneNumberOrderList_member = &spdn3
+
+var PhoneNumberOrderStatus = &sAR5W
+var PhoneNumberOrderStatus_Processing = &sH55o
+var PhoneNumberOrderStatus_Successful = &sa2uT
+var PhoneNumberOrderStatus_Failed = &sp5PS
+var PhoneNumberOrderStatus_Partial = &sH92M
+var PhoneNumberOrderStatus_PendingDocuments = &sa4TK
+var PhoneNumberOrderStatus_Submitted = &sI31d
+var PhoneNumberOrderStatus_FOC = &sLvOm
+var PhoneNumberOrderStatus_ChangeRequested = &sBiTE
+var PhoneNumberOrderStatus_Exception = &smTjv
+var PhoneNumberOrderStatus_CancelRequested = &sr8Ab
+var PhoneNumberOrderStatus_Cancelled = &sC4QU
+
+var PhoneNumberOrderType = &sGkLx
+var PhoneNumberOrderType_New = &sxSbf
+var PhoneNumberOrderType_Porting = &sOwTB
+
+var PhoneNumberProductType = &sfHm8
+var PhoneNumberProductType_VoiceConnector = &sdoMW
+var PhoneNumberProductType_SipMediaApplicationDialIn = &svfn8
+
+var PhoneNumberStatus = &shq20
+var PhoneNumberStatus_Cancelled = &skUHO
+var PhoneNumberStatus_PortinCancelRequested = &sSFIO
+var PhoneNumberStatus_PortinInProgress = &shCAl
+var PhoneNumberStatus_AcquireInProgress = &sSnWj
+var PhoneNumberStatus_AcquireFailed = &sMuJA
+var PhoneNumberStatus_Unassigned = &skFPp
+var PhoneNumberStatus_Assigned = &svzD2
+var PhoneNumberStatus_ReleaseInProgress = &sf95i
+var PhoneNumberStatus_DeleteInProgress = &sr8kh
+var PhoneNumberStatus_ReleaseFailed = &saTZT
+var PhoneNumberStatus_DeleteFailed = &seVO9
+
+var PhoneNumberType = &sjmIy
+var PhoneNumberType_Local = &sIfMd
+var PhoneNumberType_TollFree = &srgiR
+
+var _PhoneNumberTypeList = &smPdU
+var _PhoneNumberTypeList_member = &s0cea
+
+var _Port = &sG7Zg
+
+var _PositiveInteger = &s3j1L
+
+var Proxy = &sZpEQ
+var Proxy_DefaultSessionExpiryMinutes = &sCv6G
+var Proxy_Disabled = &szivr
+var Proxy_FallBackPhoneNumber = &sqreo
+var Proxy_PhoneNumberCountries = &sd8Qe
+
+var ProxySession = &sNDVe
+var ProxySession_VoiceConnectorId = &sHpRB
+var ProxySession_ProxySessionId = &sVifn
+var ProxySession_Name = &sKq2m
+var ProxySession_Status = &sHuHR
+var ProxySession_ExpiryMinutes = &s4qyA
+var ProxySession_Capabilities = &sPmMh
+var ProxySession_CreatedTimestamp = &sxORR
+var ProxySession_UpdatedTimestamp = &smTno
+var ProxySession_EndedTimestamp = &sZlLA
+var ProxySession_Participants = &sboVN
+var ProxySession_NumberSelectionBehavior = &sVgg2
+var ProxySession_GeoMatchLevel = &s7v9U
+var ProxySession_GeoMatchParams = &s9IFq
+
+var _ProxySessionNameString = &smq4Q
+
+var _ProxySessions = &sKtGF
+var _ProxySessions_member = &s1WbS
+
+var ProxySessionStatus = &sxBJL
+var ProxySessionStatus_Open = &sLrC8
+var ProxySessionStatus_InProgress = &sB2bF
+var ProxySessionStatus_Closed = &sVp9y
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Code = &srcDH
+var ResourceLimitExceededException_Message = &sEM4s
+
+var _ResultMax = &sV0Re
+
+var _S3BucketName = &soY9E
+
+var _SensitiveNonEmptyString = &s2oqC
+
+var _SensitiveString = &soSOf
+
+var _SensitiveStringList = &sagXf
+var _SensitiveStringList_member = &s2W9c
+
+var ServerSideEncryptionConfiguration = &sl1hN
+var ServerSideEncryptionConfiguration_KmsKeyArn = &sc9PK
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_Code = &sipMz
+var ServiceFailureException_Message = &sakln
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+
+var SessionBorderControllerType = &shutQ
+var SessionBorderControllerType_RIBBON_SBC = &skfT4
+var SessionBorderControllerType_ORACLE_ACME_PACKET_SBC = &sVh7G
+var SessionBorderControllerType_AVAYA_SBCE = &scggy
+var SessionBorderControllerType_CISCO_UNIFIED_BORDER_ELEMENT = &sHZfR
+var SessionBorderControllerType_AUDIOCODES_MEDIANT_SBC = &sQK6y
+
+var _SessionBorderControllerTypeList = &sNdYs
+var _SessionBorderControllerTypeList_member = &sFKi5
+
+var _SipApplicationPriority = &sKTDt
+
+var _SipHeadersMap = &salqr
+var _SipHeadersMap_key = &s3Xsu
+var _SipHeadersMap_value = &sLLdO
+
+var SipMediaApplication = &sL3Lm
+var SipMediaApplication_SipMediaApplicationId = &sN1D1
+var SipMediaApplication_AwsRegion = &sR5jQ
+var SipMediaApplication_Name = &sC6qH
+var SipMediaApplication_Endpoints = &sBLgA
+var SipMediaApplication_CreatedTimestamp = &sfQxI
+var SipMediaApplication_UpdatedTimestamp = &sB2sw
+var SipMediaApplication_SipMediaApplicationArn = &sz9tc
+
+var SipMediaApplicationAlexaSkillConfiguration = &swgYs
+var SipMediaApplicationAlexaSkillConfiguration_AlexaSkillStatus = &sBNOH
+var SipMediaApplicationAlexaSkillConfiguration_AlexaSkillIds = &sNS3q
+
+var SipMediaApplicationCall = &sPA4h
+var SipMediaApplicationCall_TransactionId = &sIJAH
+
+var SipMediaApplicationEndpoint = &sCSVu
+var SipMediaApplicationEndpoint_LambdaArn = &sDXOq
+
+var _SipMediaApplicationEndpointList = &sNCgh
+var _SipMediaApplicationEndpointList_member = &sESjH
+
+var _SipMediaApplicationList = &srAJf
+var _SipMediaApplicationList_member = &s4WfI
+
+var SipMediaApplicationLoggingConfiguration = &s6w1j
+var SipMediaApplicationLoggingConfiguration_EnableSipMediaApplicationMessageLogs = &sf6ch
+
+var _SipMediaApplicationName = &s3Iex
+
+var SipRule = &schPo
+var SipRule_SipRuleId = &sabWQ
+var SipRule_Name = &ssTGL
+var SipRule_Disabled = &s6uzC
+var SipRule_TriggerType = &sDUek
+var SipRule_TriggerValue = &sUF2K
+var SipRule_TargetApplications = &sR1yI
+var SipRule_CreatedTimestamp = &sKub0
+var SipRule_UpdatedTimestamp = &sVkMT
+
+var _SipRuleList = &suoAJ
+var _SipRuleList_member = &ssQot
+
+var _SipRuleName = &sAs6P
+
+var SipRuleTargetApplication = &sUjmc
+var SipRuleTargetApplication_SipMediaApplicationId = &sPLZ3
+var SipRuleTargetApplication_Priority = &sf3ev
+var SipRuleTargetApplication_AwsRegion = &sHoak
+
+var _SipRuleTargetApplicationList = &soxr2
+var _SipRuleTargetApplicationList_member = &sytYn
+
+var SipRuleTriggerType = &s6IzM
+var SipRuleTriggerType_ToPhoneNumber = &sSDAH
+var SipRuleTriggerType_RequestUriHostname = &sX4nn
+
+var _SMACreateCallArgumentsMap = &sjYfe
+var _SMACreateCallArgumentsMap_key = &sxWgr
+var _SMACreateCallArgumentsMap_value = &s4QSI
+
+var _SMAUpdateCallArgumentsMap = &s5h2m
+var _SMAUpdateCallArgumentsMap_key = &s9C1b
+var _SMAUpdateCallArgumentsMap_value = &su4CD
+
+var SpeakerSearchDetails = &svG5Y
+var SpeakerSearchDetails_Results = &sOWah
+var SpeakerSearchDetails_VoiceprintGenerationStatus = &sagyX
+
+var SpeakerSearchResult = &sbzeV
+var SpeakerSearchResult_ConfidenceScore = &sm2Tq
+var SpeakerSearchResult_VoiceProfileId = &s9SQT
+
+var _SpeakerSearchResultList = &swff2
+var _SpeakerSearchResultList_member = &s7nbw
+
+var SpeakerSearchTask = &sq32r
+var SpeakerSearchTask_SpeakerSearchTaskId = &sny7o
+var SpeakerSearchTask_SpeakerSearchTaskStatus = &s8qQY
+var SpeakerSearchTask_CallDetails = &ssopr
+var SpeakerSearchTask_SpeakerSearchDetails = &sda1c
+var SpeakerSearchTask_CreatedTimestamp = &shya6
+var SpeakerSearchTask_UpdatedTimestamp = &sYROY
+var SpeakerSearchTask_StartedTimestamp = &sI2fP
+var SpeakerSearchTask_StatusMessage = &sR9Np
+
+var StreamingConfiguration = &sdVr8
+var StreamingConfiguration_DataRetentionInHours = &sw5nK
+var StreamingConfiguration_Disabled = &sZMDo
+var StreamingConfiguration_StreamingNotificationTargets = &seKmO
+var StreamingConfiguration_MediaInsightsConfiguration = &sVEf5
+
+var StreamingNotificationTarget = &sdaHY
+var StreamingNotificationTarget_NotificationTarget = &sTc2L
+
+var _StreamingNotificationTargetList = &sSAY8
+var _StreamingNotificationTargetList_member = &sEnq6
+
+var _String = &sLdlk
+
+var _String128 = &sSLE9
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var Termination = &sYyjI
+var Termination_CpsLimit = &sRIev
+var Termination_DefaultPhoneNumber = &szLJA
+var Termination_CallingRegions = &snBNj
+var Termination_CidrAllowedList = &s2OYy
+var Termination_Disabled = &sMIjY
+
+var TerminationHealth = &s9cya
+var TerminationHealth_Timestamp = &smOk1
+var TerminationHealth_Source = &sdc94
+
+var ThrottledClientException = &sa63L
+var ThrottledClientException_Code = &saAx9
+var ThrottledClientException_Message = &sUpUB
+
+var _TollFreePrefix = &sW0gs
+
+var UnauthorizedClientException = &sQAZw
+var UnauthorizedClientException_Code = &s9xDa
+var UnauthorizedClientException_Message = &sTxLh
+
+var UnprocessableEntityException = &siLZG
+var UnprocessableEntityException_Code = &sPPhs
+var UnprocessableEntityException_Message = &s5WXG
+
+var UpdatePhoneNumberRequestItem = &s1mSe
+var UpdatePhoneNumberRequestItem_PhoneNumberId = &stxTc
+var UpdatePhoneNumberRequestItem_ProductType = &s4nRj
+var UpdatePhoneNumberRequestItem_CallingName = &sfTfK
+var UpdatePhoneNumberRequestItem_Name = &s0DLa
+
+var _UpdatePhoneNumberRequestItemList = &sAM7p
+var _UpdatePhoneNumberRequestItemList_member = &s9YHU
+
+var _ValidationResult = &s4Pw7
+
+var VoiceConnector = &sorG5
+var VoiceConnector_VoiceConnectorId = &se9Lg
+var VoiceConnector_AwsRegion = &sbQ3c
+var VoiceConnector_Name = &sYRyJ
+var VoiceConnector_OutboundHostName = &szDb8
+var VoiceConnector_RequireEncryption = &sAwSm
+var VoiceConnector_CreatedTimestamp = &s2MNR
+var VoiceConnector_UpdatedTimestamp = &sqWUk
+var VoiceConnector_VoiceConnectorArn = &sVwH6
+var VoiceConnector_IntegrationType = &suVtL
+var VoiceConnector_NetworkType = &sQz8K
+
+var VoiceConnectorAwsRegion = &s92rO
+var VoiceConnectorAwsRegion_US_EAST_1 = &sgKBu
+var VoiceConnectorAwsRegion_US_WEST_2 = &sBBsR
+var VoiceConnectorAwsRegion_CA_CENTRAL_1 = &sjhFv
+var VoiceConnectorAwsRegion_EU_CENTRAL_1 = &szcM4
+var VoiceConnectorAwsRegion_EU_WEST_1 = &sdu2B
+var VoiceConnectorAwsRegion_EU_WEST_2 = &sgM3S
+var VoiceConnectorAwsRegion_AP_NORTHEAST_2 = &serBJ
+var VoiceConnectorAwsRegion_AP_NORTHEAST_1 = &spEdp
+var VoiceConnectorAwsRegion_AP_SOUTHEAST_1 = &s8lxQ
+var VoiceConnectorAwsRegion_AP_SOUTHEAST_2 = &sKhPS
+
+var _VoiceConnectorAwsRegionList = &s61Ba
+var _VoiceConnectorAwsRegionList_member = &slmjY
+
+var VoiceConnectorGroup = &s2sZU
+var VoiceConnectorGroup_VoiceConnectorGroupId = &sUR1A
+var VoiceConnectorGroup_Name = &sgK3L
+var VoiceConnectorGroup_VoiceConnectorItems = &sbCmU
+var VoiceConnectorGroup_CreatedTimestamp = &suRoS
+var VoiceConnectorGroup_UpdatedTimestamp = &sbOlA
+var VoiceConnectorGroup_VoiceConnectorGroupArn = &sTBVZ
+var VoiceConnectorGroup_CallDistributionType = &sprjW
+
+var _VoiceConnectorGroupList = &sgNOK
+var _VoiceConnectorGroupList_member = &s3Tfu
+
+var _VoiceConnectorGroupName = &sgv9P
+
+var _VoiceConnectorId = &sQe5X
+
+var VoiceConnectorIntegrationType = &sbjsk
+var VoiceConnectorIntegrationType_CONNECT_CALL_TRANSFER_CONNECTOR = &s34NX
+var VoiceConnectorIntegrationType_CONNECT_ANALYTICS_CONNECTOR = &sMPTi
+
+var VoiceConnectorItem = &sOJH4
+var VoiceConnectorItem_VoiceConnectorId = &s88Z6
+var VoiceConnectorItem_Priority = &sCAHQ
+
+var _VoiceConnectorItemList = &sm8Ol
+var _VoiceConnectorItemList_member = &sOrfa
+
+var _VoiceConnectorItemPriority = &scYYQ
+
+var _VoiceConnectorList = &sLuZO
+var _VoiceConnectorList_member = &sYWv9
+
+var _VoiceConnectorName = &sZrYn
+
+var VoiceConnectorSettings = &sg37I
+var VoiceConnectorSettings_CdrBucket = &sxRU7
+
+var VoiceProfile = &siY0P
+var VoiceProfile_VoiceProfileId = &sRjz9
+var VoiceProfile_VoiceProfileArn = &sd6Xi
+var VoiceProfile_VoiceProfileDomainId = &sBswg
+var VoiceProfile_CreatedTimestamp = &sKqhD
+var VoiceProfile_UpdatedTimestamp = &syEmq
+var VoiceProfile_ExpirationTimestamp = &s4VtQ
+
+var VoiceProfileDomain = &swmCB
+var VoiceProfileDomain_VoiceProfileDomainId = &sOqU9
+var VoiceProfileDomain_VoiceProfileDomainArn = &sAKOO
+var VoiceProfileDomain_Name = &stCs5
+var VoiceProfileDomain_Description = &s9PXk
+var VoiceProfileDomain_ServerSideEncryptionConfiguration = &scfix
+var VoiceProfileDomain_CreatedTimestamp = &sHXTw
+var VoiceProfileDomain_UpdatedTimestamp = &szBSL
+
+var _VoiceProfileDomainDescription = &s8yf8
+
+var _VoiceProfileDomainName = &suTq0
+
+var VoiceProfileDomainSummary = &sm4Db
+var VoiceProfileDomainSummary_VoiceProfileDomainId = &sPO7N
+var VoiceProfileDomainSummary_VoiceProfileDomainArn = &skWWB
+var VoiceProfileDomainSummary_Name = &s7Bq7
+var VoiceProfileDomainSummary_Description = &sJexN
+var VoiceProfileDomainSummary_CreatedTimestamp = &smyOn
+var VoiceProfileDomainSummary_UpdatedTimestamp = &sQDDV
+
+var _VoiceProfileDomainSummaryList = &sLw6h
+var _VoiceProfileDomainSummaryList_member = &s1pX1
+
+var VoiceProfileSummary = &s7EEx
+var VoiceProfileSummary_VoiceProfileId = &sQkc4
+var VoiceProfileSummary_VoiceProfileArn = &sBhbP
+var VoiceProfileSummary_VoiceProfileDomainId = &sj3Qq
+var VoiceProfileSummary_CreatedTimestamp = &s3Mqk
+var VoiceProfileSummary_UpdatedTimestamp = &sCpuO
+var VoiceProfileSummary_ExpirationTimestamp = &sovIi
+
+var _VoiceProfileSummaryList = &s7ntg
+var _VoiceProfileSummaryList_member = &saEy8
+
+var VoiceToneAnalysisTask = &sAgEx
+var VoiceToneAnalysisTask_VoiceToneAnalysisTaskId = &sDXnL
+var VoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus = &s0EOB
+var VoiceToneAnalysisTask_CallDetails = &sV8kb
+var VoiceToneAnalysisTask_CreatedTimestamp = &sJdF7
+var VoiceToneAnalysisTask_UpdatedTimestamp = &soduV
+var VoiceToneAnalysisTask_StartedTimestamp = &sQL7D
+var VoiceToneAnalysisTask_StatusMessage = &ssmJO
+
+var AssociatePhoneNumbersWithVoiceConnectorGroupRequest = &shMfW
+var AssociatePhoneNumbersWithVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sNvZ1
+var AssociatePhoneNumbersWithVoiceConnectorGroupRequest_E164PhoneNumbers = &sVIxe
+var AssociatePhoneNumbersWithVoiceConnectorGroupRequest_ForceAssociate = &sMWxq
+
+var AssociatePhoneNumbersWithVoiceConnectorGroupResponse = &sjBxQ
+var AssociatePhoneNumbersWithVoiceConnectorGroupResponse_PhoneNumberErrors = &sY8jO
+
+var AssociatePhoneNumbersWithVoiceConnectorRequest = &siOoz
+var AssociatePhoneNumbersWithVoiceConnectorRequest_VoiceConnectorId = &sZdNt
+var AssociatePhoneNumbersWithVoiceConnectorRequest_E164PhoneNumbers = &sqqdT
+var AssociatePhoneNumbersWithVoiceConnectorRequest_ForceAssociate = &sQEaD
+
+var AssociatePhoneNumbersWithVoiceConnectorResponse = &sTO3U
+var AssociatePhoneNumbersWithVoiceConnectorResponse_PhoneNumberErrors = &s9yXx
+
+var BatchDeletePhoneNumberRequest = &shjIp
+var BatchDeletePhoneNumberRequest_PhoneNumberIds = &sDOnu
+
+var BatchDeletePhoneNumberResponse = &sDk5u
+var BatchDeletePhoneNumberResponse_PhoneNumberErrors = &sUZRK
+
+var BatchUpdatePhoneNumberRequest = &suIVk
+var BatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems = &siu19
+
+var BatchUpdatePhoneNumberResponse = &sPiA2
+var BatchUpdatePhoneNumberResponse_PhoneNumberErrors = &s4YPv
+
+var CreatePhoneNumberOrderRequest = &sKwVL
+var CreatePhoneNumberOrderRequest_ProductType = &snjpX
+var CreatePhoneNumberOrderRequest_E164PhoneNumbers = &sAVRy
+var CreatePhoneNumberOrderRequest_Name = &ssMi8
+
+var CreatePhoneNumberOrderResponse = &sreDr
+var CreatePhoneNumberOrderResponse_PhoneNumberOrder = &syu9p
+
+var CreateProxySessionRequest = &sCbp3
+var CreateProxySessionRequest_VoiceConnectorId = &s9vd2
+var CreateProxySessionRequest_ParticipantPhoneNumbers = &sfTt0
+var CreateProxySessionRequest_Name = &sdiXf
+var CreateProxySessionRequest_ExpiryMinutes = &szQmB
+var CreateProxySessionRequest_Capabilities = &si3HM
+var CreateProxySessionRequest_NumberSelectionBehavior = &sKJ9C
+var CreateProxySessionRequest_GeoMatchLevel = &sTOyy
+var CreateProxySessionRequest_GeoMatchParams = &sLM8k
+
+var CreateProxySessionResponse = &sSDoA
+var CreateProxySessionResponse_ProxySession = &sYyUB
+
+var CreateSipMediaApplicationCallRequest = &sj8oE
+var CreateSipMediaApplicationCallRequest_FromPhoneNumber = &s3uux
+var CreateSipMediaApplicationCallRequest_ToPhoneNumber = &sOMt2
+var CreateSipMediaApplicationCallRequest_SipMediaApplicationId = &smyeV
+var CreateSipMediaApplicationCallRequest_SipHeaders = &sQHdZ
+var CreateSipMediaApplicationCallRequest_ArgumentsMap = &sbUMR
+
+var CreateSipMediaApplicationCallResponse = &skI0b
+var CreateSipMediaApplicationCallResponse_SipMediaApplicationCall = &sx0a8
+
+var CreateSipMediaApplicationRequest = &sSrm9
+var CreateSipMediaApplicationRequest_AwsRegion = &spZqm
+var CreateSipMediaApplicationRequest_Name = &sD37X
+var CreateSipMediaApplicationRequest_Endpoints = &seR2Z
+var CreateSipMediaApplicationRequest_Tags = &scTpv
+
+var CreateSipMediaApplicationResponse = &sWzhy
+var CreateSipMediaApplicationResponse_SipMediaApplication = &sHHqL
+
+var CreateSipRuleRequest = &s6EU5
+var CreateSipRuleRequest_Name = &sEaS5
+var CreateSipRuleRequest_TriggerType = &soQh8
+var CreateSipRuleRequest_TriggerValue = &sKWFB
+var CreateSipRuleRequest_Disabled = &sJzjP
+var CreateSipRuleRequest_TargetApplications = &subHZ
+
+var CreateSipRuleResponse = &sLXp4
+var CreateSipRuleResponse_SipRule = &srbNV
+
+var CreateVoiceConnectorGroupRequest = &sJ98F
+var CreateVoiceConnectorGroupRequest_Name = &s13cV
+var CreateVoiceConnectorGroupRequest_VoiceConnectorItems = &sIuTE
+var CreateVoiceConnectorGroupRequest_CallDistributionType = &skANd
+
+var CreateVoiceConnectorGroupResponse = &sP50A
+var CreateVoiceConnectorGroupResponse_VoiceConnectorGroup = &sig6M
+
+var CreateVoiceConnectorRequest = &sihny
+var CreateVoiceConnectorRequest_Name = &sSdMn
+var CreateVoiceConnectorRequest_AwsRegion = &syXCE
+var CreateVoiceConnectorRequest_RequireEncryption = &sTqwY
+var CreateVoiceConnectorRequest_Tags = &sIyYF
+var CreateVoiceConnectorRequest_IntegrationType = &s7KQ2
+var CreateVoiceConnectorRequest_NetworkType = &sOh7r
+
+var CreateVoiceConnectorResponse = &svhk6
+var CreateVoiceConnectorResponse_VoiceConnector = &sy6ya
+
+var CreateVoiceProfileDomainRequest = &shUZ7
+var CreateVoiceProfileDomainRequest_Name = &suoMa
+var CreateVoiceProfileDomainRequest_Description = &s0d2o
+var CreateVoiceProfileDomainRequest_ServerSideEncryptionConfiguration = &siNUs
+var CreateVoiceProfileDomainRequest_ClientRequestToken = &seicS
+var CreateVoiceProfileDomainRequest_Tags = &sHzm6
+
+var CreateVoiceProfileDomainResponse = &smzdw
+var CreateVoiceProfileDomainResponse_VoiceProfileDomain = &sc0qw
+
+var CreateVoiceProfileRequest = &s1BwR
+var CreateVoiceProfileRequest_SpeakerSearchTaskId = &skMGL
+
+var CreateVoiceProfileResponse = &sW5CP
+var CreateVoiceProfileResponse_VoiceProfile = &s69ui
+
+var DeletePhoneNumberRequest = &smpYK
+var DeletePhoneNumberRequest_PhoneNumberId = &sVX93
+
+var DeleteProxySessionRequest = &sUqli
+var DeleteProxySessionRequest_VoiceConnectorId = &sHPWS
+var DeleteProxySessionRequest_ProxySessionId = &sNoyM
+
+var DeleteSipMediaApplicationRequest = &sbMZK
+var DeleteSipMediaApplicationRequest_SipMediaApplicationId = &syQ0Z
+
+var DeleteSipRuleRequest = &szsPt
+var DeleteSipRuleRequest_SipRuleId = &sPiVD
+
+var DeleteVoiceConnectorEmergencyCallingConfigurationRequest = &sqBHY
+var DeleteVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = &sgER7
+
+var DeleteVoiceConnectorExternalSystemsConfigurationRequest = &suQmp
+var DeleteVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = &sqvP2
+
+var DeleteVoiceConnectorGroupRequest = &sQ5IT
+var DeleteVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sW2ES
+
+var DeleteVoiceConnectorRequest = &sntYS
+var DeleteVoiceConnectorRequest_VoiceConnectorId = &shvET
+
+var DeleteVoiceConnectorOriginationRequest = &sROzU
+var DeleteVoiceConnectorOriginationRequest_VoiceConnectorId = &sKgz7
+
+var DeleteVoiceConnectorProxyRequest = &sAfiY
+var DeleteVoiceConnectorProxyRequest_VoiceConnectorId = &sc8Jy
+
+var DeleteVoiceConnectorStreamingConfigurationRequest = &sQCfT
+var DeleteVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = &sBO3e
+
+var DeleteVoiceConnectorTerminationCredentialsRequest = &s8LcH
+var DeleteVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = &sxqKg
+var DeleteVoiceConnectorTerminationCredentialsRequest_Usernames = &sqJPW
+
+var DeleteVoiceConnectorTerminationRequest = &sU4nj
+var DeleteVoiceConnectorTerminationRequest_VoiceConnectorId = &sSMJ2
+
+var DeleteVoiceProfileDomainRequest = &s6TZw
+var DeleteVoiceProfileDomainRequest_VoiceProfileDomainId = &sAxu6
+
+var DeleteVoiceProfileRequest = &sXzw4
+var DeleteVoiceProfileRequest_VoiceProfileId = &s8wB9
+
+var DisassociatePhoneNumbersFromVoiceConnectorGroupRequest = &srvox
+var DisassociatePhoneNumbersFromVoiceConnectorGroupRequest_VoiceConnectorGroupId = &s1Xsc
+var DisassociatePhoneNumbersFromVoiceConnectorGroupRequest_E164PhoneNumbers = &sSR98
+
+var DisassociatePhoneNumbersFromVoiceConnectorGroupResponse = &sTWoD
+var DisassociatePhoneNumbersFromVoiceConnectorGroupResponse_PhoneNumberErrors = &sVc0G
+
+var DisassociatePhoneNumbersFromVoiceConnectorRequest = &sSFIX
+var DisassociatePhoneNumbersFromVoiceConnectorRequest_VoiceConnectorId = &s5zH6
+var DisassociatePhoneNumbersFromVoiceConnectorRequest_E164PhoneNumbers = &smTG8
+
+var DisassociatePhoneNumbersFromVoiceConnectorResponse = &s8sjd
+var DisassociatePhoneNumbersFromVoiceConnectorResponse_PhoneNumberErrors = &s0aQ5
+
+var GetGlobalSettingsResponse = &sani0
+var GetGlobalSettingsResponse_VoiceConnector = &sokbD
+
+var GetPhoneNumberRequest = &s3GV1
+var GetPhoneNumberRequest_PhoneNumberId = &sTSvp
+
+var GetPhoneNumberOrderRequest = &s3nGu
+var GetPhoneNumberOrderRequest_PhoneNumberOrderId = &sga8D
+
+var GetPhoneNumberOrderResponse = &s8HTB
+var GetPhoneNumberOrderResponse_PhoneNumberOrder = &s656Z
+
+var GetPhoneNumberResponse = &sNx5B
+var GetPhoneNumberResponse_PhoneNumber = &shcnG
+
+var GetPhoneNumberSettingsResponse = &sqTWM
+var GetPhoneNumberSettingsResponse_CallingName = &sBt5N
+var GetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp = &sBq6S
+
+var GetProxySessionRequest = &siWHy
+var GetProxySessionRequest_VoiceConnectorId = &swtZh
+var GetProxySessionRequest_ProxySessionId = &sU4pl
+
+var GetProxySessionResponse = &sqECP
+var GetProxySessionResponse_ProxySession = &s42Tm
+
+var GetSipMediaApplicationAlexaSkillConfigurationRequest = &sVhEk
+var GetSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId = &sMr5C
+
+var GetSipMediaApplicationAlexaSkillConfigurationResponse = &sX4PJ
+var GetSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration = &s8Eer
+
+var GetSipMediaApplicationRequest = &seJoS
+var GetSipMediaApplicationRequest_SipMediaApplicationId = &sH807
+
+var GetSipMediaApplicationLoggingConfigurationRequest = &sS92X
+var GetSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId = &se0Aw
+
+var GetSipMediaApplicationLoggingConfigurationResponse = &s61oA
+var GetSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration = &suG86
+
+var GetSipMediaApplicationResponse = &sVf5l
+var GetSipMediaApplicationResponse_SipMediaApplication = &siz5b
+
+var GetSipRuleRequest = &sufkt
+var GetSipRuleRequest_SipRuleId = &szPB9
+
+var GetSipRuleResponse = &sGoMY
+var GetSipRuleResponse_SipRule = &sAjpS
+
+var GetSpeakerSearchTaskRequest = &szRbL
+var GetSpeakerSearchTaskRequest_VoiceConnectorId = &su7EZ
+var GetSpeakerSearchTaskRequest_SpeakerSearchTaskId = &sXw0m
+
+var GetSpeakerSearchTaskResponse = &siCXX
+var GetSpeakerSearchTaskResponse_SpeakerSearchTask = &sPjma
+
+var GetVoiceConnectorEmergencyCallingConfigurationRequest = &srUYV
+var GetVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = &sftGY
+
+var GetVoiceConnectorEmergencyCallingConfigurationResponse = &sp57L
+var GetVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration = &sOSDg
+
+var GetVoiceConnectorExternalSystemsConfigurationRequest = &sh9qq
+var GetVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = &sR517
+
+var GetVoiceConnectorExternalSystemsConfigurationResponse = &snTwu
+var GetVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration = &s8lTf
+
+var GetVoiceConnectorGroupRequest = &ski4x
+var GetVoiceConnectorGroupRequest_VoiceConnectorGroupId = &sTXOP
+
+var GetVoiceConnectorGroupResponse = &sfCja
+var GetVoiceConnectorGroupResponse_VoiceConnectorGroup = &sPtmk
+
+var GetVoiceConnectorRequest = &ssjZB
+var GetVoiceConnectorRequest_VoiceConnectorId = &sHHNj
+
+var GetVoiceConnectorLoggingConfigurationRequest = &sBCUM
+var GetVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId = &sbhfp
+
+var GetVoiceConnectorLoggingConfigurationResponse = &sWouR
+var GetVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration = &sQot2
+
+var GetVoiceConnectorOriginationRequest = &s0jPG
+var GetVoiceConnectorOriginationRequest_VoiceConnectorId = &smglQ
+
+var GetVoiceConnectorOriginationResponse = &sakeF
+var GetVoiceConnectorOriginationResponse_Origination = &sNWmB
+
+var GetVoiceConnectorResponse = &sFtdV
+var GetVoiceConnectorResponse_VoiceConnector = &shd2j
+
+var GetVoiceConnectorProxyRequest = &sC9vU
+var GetVoiceConnectorProxyRequest_VoiceConnectorId = &s92zC
+
+var GetVoiceConnectorProxyResponse = &sKvSZ
+var GetVoiceConnectorProxyResponse_Proxy = &si6rh
+
+var GetVoiceConnectorStreamingConfigurationRequest = &szoRL
+var GetVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = &sS4et
+
+var GetVoiceConnectorStreamingConfigurationResponse = &sYKhN
+var GetVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration = &syjT8
+
+var GetVoiceConnectorTerminationHealthRequest = &sTTyP
+var GetVoiceConnectorTerminationHealthRequest_VoiceConnectorId = &sXSnG
+
+var GetVoiceConnectorTerminationHealthResponse = &ssIEW
+var GetVoiceConnectorTerminationHealthResponse_TerminationHealth = &sMyrA
+
+var GetVoiceConnectorTerminationRequest = &sZdpm
+var GetVoiceConnectorTerminationRequest_VoiceConnectorId = &sNRXF
+
+var GetVoiceConnectorTerminationResponse = &sCw5w
+var GetVoiceConnectorTerminationResponse_Termination = &sZwZY
+
+var GetVoiceProfileDomainRequest = &sVgji
+var GetVoiceProfileDomainRequest_VoiceProfileDomainId = &snTxF
+
+var GetVoiceProfileDomainResponse = &soat1
+var GetVoiceProfileDomainResponse_VoiceProfileDomain = &sgygt
+
+var GetVoiceProfileRequest = &siQr3
+var GetVoiceProfileRequest_VoiceProfileId = &s5vYL
+
+var GetVoiceProfileResponse = &s6qWx
+var GetVoiceProfileResponse_VoiceProfile = &s4Mgf
+
+var GetVoiceToneAnalysisTaskRequest = &sdkHU
+var GetVoiceToneAnalysisTaskRequest_VoiceConnectorId = &suRWI
+var GetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = &sMhcu
+var GetVoiceToneAnalysisTaskRequest_IsCaller = &sM69k
+
+var GetVoiceToneAnalysisTaskResponse = &sO9mq
+var GetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = &sMsVn
+
+var ListAvailableVoiceConnectorRegionsResponse = &sKlme
+var ListAvailableVoiceConnectorRegionsResponse_VoiceConnectorRegions = &sqCuJ
+
+var ListPhoneNumberOrdersRequest = &s9Kpi
+var ListPhoneNumberOrdersRequest_NextToken = &sVFYM
+var ListPhoneNumberOrdersRequest_MaxResults = &sGDRV
+
+var ListPhoneNumberOrdersResponse = &sz9PR
+var ListPhoneNumberOrdersResponse_PhoneNumberOrders = &sPm9P
+var ListPhoneNumberOrdersResponse_NextToken = &sqXmv
+
+var ListPhoneNumbersRequest = &sSemQ
+var ListPhoneNumbersRequest_Status = &sf0TV
+var ListPhoneNumbersRequest_ProductType = &shStH
+var ListPhoneNumbersRequest_FilterName = &seV0e
+var ListPhoneNumbersRequest_FilterValue = &s7LoP
+var ListPhoneNumbersRequest_MaxResults = &s6sOG
+var ListPhoneNumbersRequest_NextToken = &sRPo3
+
+var ListPhoneNumbersResponse = &sxlmv
+var ListPhoneNumbersResponse_PhoneNumbers = &se097
+var ListPhoneNumbersResponse_NextToken = &sdWhR
+
+var ListProxySessionsRequest = &sfjvv
+var ListProxySessionsRequest_VoiceConnectorId = &sSVPS
+var ListProxySessionsRequest_Status = &sAl7a
+var ListProxySessionsRequest_NextToken = &sgOVr
+var ListProxySessionsRequest_MaxResults = &soBMZ
+
+var ListProxySessionsResponse = &suBx6
+var ListProxySessionsResponse_ProxySessions = &sh4ru
+var ListProxySessionsResponse_NextToken = &sU1vq
+
+var ListSipMediaApplicationsRequest = &sKZKh
+var ListSipMediaApplicationsRequest_MaxResults = &srR9f
+var ListSipMediaApplicationsRequest_NextToken = &slaHt
+
+var ListSipMediaApplicationsResponse = &suiht
+var ListSipMediaApplicationsResponse_SipMediaApplications = &sp0fs
+var ListSipMediaApplicationsResponse_NextToken = &svskB
+
+var ListSipRulesRequest = &sfFmS
+var ListSipRulesRequest_SipMediaApplicationId = &sOTp0
+var ListSipRulesRequest_MaxResults = &sO8mh
+var ListSipRulesRequest_NextToken = &sumNF
+
+var ListSipRulesResponse = &sFc2O
+var ListSipRulesResponse_SipRules = &sQv2P
+var ListSipRulesResponse_NextToken = &sChea
+
+var ListSupportedPhoneNumberCountriesRequest = &sVxU9
+var ListSupportedPhoneNumberCountriesRequest_ProductType = &suTjB
+
+var ListSupportedPhoneNumberCountriesResponse = &skSSY
+var ListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries = &sc8SN
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListVoiceConnectorGroupsRequest = &ssTMq
+var ListVoiceConnectorGroupsRequest_NextToken = &sopvF
+var ListVoiceConnectorGroupsRequest_MaxResults = &sRlaQ
+
+var ListVoiceConnectorGroupsResponse = &sxvnN
+var ListVoiceConnectorGroupsResponse_VoiceConnectorGroups = &suTQE
+var ListVoiceConnectorGroupsResponse_NextToken = &sdVvP
+
+var ListVoiceConnectorsRequest = &sDK0y
+var ListVoiceConnectorsRequest_NextToken = &sNNVI
+var ListVoiceConnectorsRequest_MaxResults = &sFrZm
+
+var ListVoiceConnectorsResponse = &svnpN
+var ListVoiceConnectorsResponse_VoiceConnectors = &s0Z00
+var ListVoiceConnectorsResponse_NextToken = &ssVdg
+
+var ListVoiceConnectorTerminationCredentialsRequest = &sI5UB
+var ListVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = &s52xw
+
+var ListVoiceConnectorTerminationCredentialsResponse = &sCOUh
+var ListVoiceConnectorTerminationCredentialsResponse_Usernames = &s3DRz
+
+var ListVoiceProfileDomainsRequest = &sOJNY
+var ListVoiceProfileDomainsRequest_NextToken = &s8Eiq
+var ListVoiceProfileDomainsRequest_MaxResults = &s3QSd
+
+var ListVoiceProfileDomainsResponse = &snLOG
+var ListVoiceProfileDomainsResponse_VoiceProfileDomains = &sfrNo
+var ListVoiceProfileDomainsResponse_NextToken = &stXeY
+
+var ListVoiceProfilesRequest = &sS4Ah
+var ListVoiceProfilesRequest_VoiceProfileDomainId = &sPNut
+var ListVoiceProfilesRequest_NextToken = &se0Op
+var ListVoiceProfilesRequest_MaxResults = &sY2Nj
+
+var ListVoiceProfilesResponse = &sj5lO
+var ListVoiceProfilesResponse_VoiceProfiles = &s523N
+var ListVoiceProfilesResponse_NextToken = &scmEK
+
+var PutSipMediaApplicationAlexaSkillConfigurationRequest = &sHmL4
+var PutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationId = &sZkgQ
+var PutSipMediaApplicationAlexaSkillConfigurationRequest_SipMediaApplicationAlexaSkillConfiguration = &sB1cg
+
+var PutSipMediaApplicationAlexaSkillConfigurationResponse = &s5Yfy
+var PutSipMediaApplicationAlexaSkillConfigurationResponse_SipMediaApplicationAlexaSkillConfiguration = &s26TZ
+
+var PutSipMediaApplicationLoggingConfigurationRequest = &sMRIp
+var PutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationId = &sBmsO
+var PutSipMediaApplicationLoggingConfigurationRequest_SipMediaApplicationLoggingConfiguration = &s65aL
+
+var PutSipMediaApplicationLoggingConfigurationResponse = &sbvbG
+var PutSipMediaApplicationLoggingConfigurationResponse_SipMediaApplicationLoggingConfiguration = &sOh4O
+
+var PutVoiceConnectorEmergencyCallingConfigurationRequest = &s0d9y
+var PutVoiceConnectorEmergencyCallingConfigurationRequest_VoiceConnectorId = &sEVqT
+var PutVoiceConnectorEmergencyCallingConfigurationRequest_EmergencyCallingConfiguration = &s9zw0
+
+var PutVoiceConnectorEmergencyCallingConfigurationResponse = &sB7KG
+var PutVoiceConnectorEmergencyCallingConfigurationResponse_EmergencyCallingConfiguration = &sZlJg
+
+var PutVoiceConnectorExternalSystemsConfigurationRequest = &sFnFO
+var PutVoiceConnectorExternalSystemsConfigurationRequest_VoiceConnectorId = &sF3so
+var PutVoiceConnectorExternalSystemsConfigurationRequest_SessionBorderControllerTypes = &sEsil
+var PutVoiceConnectorExternalSystemsConfigurationRequest_ContactCenterSystemTypes = &stGOP
+
+var PutVoiceConnectorExternalSystemsConfigurationResponse = &scKUS
+var PutVoiceConnectorExternalSystemsConfigurationResponse_ExternalSystemsConfiguration = &sPxXY
+
+var PutVoiceConnectorLoggingConfigurationRequest = &s9NmL
+var PutVoiceConnectorLoggingConfigurationRequest_VoiceConnectorId = &shTeu
+var PutVoiceConnectorLoggingConfigurationRequest_LoggingConfiguration = &sS1OL
+
+var PutVoiceConnectorLoggingConfigurationResponse = &sUUbG
+var PutVoiceConnectorLoggingConfigurationResponse_LoggingConfiguration = &sSwPA
+
+var PutVoiceConnectorOriginationRequest = &syntR
+var PutVoiceConnectorOriginationRequest_VoiceConnectorId = &san01
+var PutVoiceConnectorOriginationRequest_Origination = &sGXFp
+
+var PutVoiceConnectorOriginationResponse = &s5C69
+var PutVoiceConnectorOriginationResponse_Origination = &sjHd5
+
+var PutVoiceConnectorProxyRequest = &saOgX
+var PutVoiceConnectorProxyRequest_VoiceConnectorId = &sRofQ
+var PutVoiceConnectorProxyRequest_DefaultSessionExpiryMinutes = &ssopB
+var PutVoiceConnectorProxyRequest_PhoneNumberPoolCountries = &svXZS
+var PutVoiceConnectorProxyRequest_FallBackPhoneNumber = &sHAk8
+var PutVoiceConnectorProxyRequest_Disabled = &sjndm
+
+var PutVoiceConnectorProxyResponse = &sxqA2
+var PutVoiceConnectorProxyResponse_Proxy = &s4IzJ
+
+var PutVoiceConnectorStreamingConfigurationRequest = &s8vMT
+var PutVoiceConnectorStreamingConfigurationRequest_VoiceConnectorId = &s33BT
+var PutVoiceConnectorStreamingConfigurationRequest_StreamingConfiguration = &sbO6k
+
+var PutVoiceConnectorStreamingConfigurationResponse = &s7PqX
+var PutVoiceConnectorStreamingConfigurationResponse_StreamingConfiguration = &sY7OB
+
+var PutVoiceConnectorTerminationCredentialsRequest = &s0HLW
+var PutVoiceConnectorTerminationCredentialsRequest_VoiceConnectorId = &sZhxU
+var PutVoiceConnectorTerminationCredentialsRequest_Credentials = &sbhTc
+
+var PutVoiceConnectorTerminationRequest = &sUypt
+var PutVoiceConnectorTerminationRequest_VoiceConnectorId = &sR2vi
+var PutVoiceConnectorTerminationRequest_Termination = &sT6fr
+
+var PutVoiceConnectorTerminationResponse = &spSnT
+var PutVoiceConnectorTerminationResponse_Termination = &s2NfM
+
+var RestorePhoneNumberRequest = &s69Ip
+var RestorePhoneNumberRequest_PhoneNumberId = &sOvkp
+
+var RestorePhoneNumberResponse = &skQYz
+var RestorePhoneNumberResponse_PhoneNumber = &sfXfO
+
+var SearchAvailablePhoneNumbersRequest = &s1tN9
+var SearchAvailablePhoneNumbersRequest_AreaCode = &sj14i
+var SearchAvailablePhoneNumbersRequest_City = &snRxq
+var SearchAvailablePhoneNumbersRequest_Country = &s3XY3
+var SearchAvailablePhoneNumbersRequest_State = &sL9t0
+var SearchAvailablePhoneNumbersRequest_TollFreePrefix = &sI8N5
+var SearchAvailablePhoneNumbersRequest_PhoneNumberType = &sBsQM
+var SearchAvailablePhoneNumbersRequest_MaxResults = &sTtPE
+var SearchAvailablePhoneNumbersRequest_NextToken = &sU2ve
+
+var SearchAvailablePhoneNumbersResponse = &sJJyI
+var SearchAvailablePhoneNumbersResponse_E164PhoneNumbers = &sl62B
+var SearchAvailablePhoneNumbersResponse_NextToken = &sY27O
+
+var StartSpeakerSearchTaskRequest = &sgipb
+var StartSpeakerSearchTaskRequest_VoiceConnectorId = &sZ5TF
+var StartSpeakerSearchTaskRequest_TransactionId = &sxH88
+var StartSpeakerSearchTaskRequest_VoiceProfileDomainId = &st0sQ
+var StartSpeakerSearchTaskRequest_ClientRequestToken = &sxGZ9
+var StartSpeakerSearchTaskRequest_CallLeg = &sRlJc
+
+var StartSpeakerSearchTaskResponse = &sJuae
+var StartSpeakerSearchTaskResponse_SpeakerSearchTask = &scEca
+
+var StartVoiceToneAnalysisTaskRequest = &sA1dG
+var StartVoiceToneAnalysisTaskRequest_VoiceConnectorId = &sU8Rf
+var StartVoiceToneAnalysisTaskRequest_TransactionId = &sp6Gj
+var StartVoiceToneAnalysisTaskRequest_LanguageCode = &sJUJA
+var StartVoiceToneAnalysisTaskRequest_ClientRequestToken = &sFiPO
+
+var StartVoiceToneAnalysisTaskResponse = &sYmsy
+var StartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = &slBkE
+
+var StopSpeakerSearchTaskRequest = &sfcpA
+var StopSpeakerSearchTaskRequest_VoiceConnectorId = &sPdqE
+var StopSpeakerSearchTaskRequest_SpeakerSearchTaskId = &sltQW
+
+var StopVoiceToneAnalysisTaskRequest = &sTkST
+var StopVoiceToneAnalysisTaskRequest_VoiceConnectorId = &sJpBj
+var StopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = &sILpG
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateGlobalSettingsRequest = &sdbyT
+var UpdateGlobalSettingsRequest_VoiceConnector = &s4jAK
+
+var UpdatePhoneNumberRequest = &sGUDL
+var UpdatePhoneNumberRequest_PhoneNumberId = &s7kl5
+var UpdatePhoneNumberRequest_ProductType = &sdaaO
+var UpdatePhoneNumberRequest_CallingName = &ssU2i
+var UpdatePhoneNumberRequest_Name = &sdHHW
+
+var UpdatePhoneNumberResponse = &sq6fG
+var UpdatePhoneNumberResponse_PhoneNumber = &s8I4Z
+
+var UpdatePhoneNumberSettingsRequest = &sHPMV
+var UpdatePhoneNumberSettingsRequest_CallingName = &s5HiE
+
+var UpdateProxySessionRequest = &sNEGd
+var UpdateProxySessionRequest_VoiceConnectorId = &sToN4
+var UpdateProxySessionRequest_ProxySessionId = &syAhM
+var UpdateProxySessionRequest_Capabilities = &sSx3A
+var UpdateProxySessionRequest_ExpiryMinutes = &s3H2A
+
+var UpdateProxySessionResponse = &sj6tS
+var UpdateProxySessionResponse_ProxySession = &slvEX
+
+var UpdateSipMediaApplicationCallRequest = &sbUg9
+var UpdateSipMediaApplicationCallRequest_SipMediaApplicationId = &svw3t
+var UpdateSipMediaApplicationCallRequest_TransactionId = &sRGwU
+var UpdateSipMediaApplicationCallRequest_Arguments = &sjxM0
+
+var UpdateSipMediaApplicationCallResponse = &sGP9a
+var UpdateSipMediaApplicationCallResponse_SipMediaApplicationCall = &s7brQ
+
+var UpdateSipMediaApplicationRequest = &sBjhY
+var UpdateSipMediaApplicationRequest_SipMediaApplicationId = &sZAye
+var UpdateSipMediaApplicationRequest_Name = &sztY1
+var UpdateSipMediaApplicationRequest_Endpoints = &sWJwL
+
+var UpdateSipMediaApplicationResponse = &sDKoX
+var UpdateSipMediaApplicationResponse_SipMediaApplication = &sdr23
+
+var UpdateSipRuleRequest = &sN3vJ
+var UpdateSipRuleRequest_SipRuleId = &sEtGo
+var UpdateSipRuleRequest_Name = &sb5Dv
+var UpdateSipRuleRequest_Disabled = &sJnEu
+var UpdateSipRuleRequest_TargetApplications = &s2UyP
+
+var UpdateSipRuleResponse = &sy7IC
+var UpdateSipRuleResponse_SipRule = &s1ldG
+
+var UpdateVoiceConnectorGroupRequest = &sg819
+var UpdateVoiceConnectorGroupRequest_VoiceConnectorGroupId = &se7iN
+var UpdateVoiceConnectorGroupRequest_Name = &sV4R7
+var UpdateVoiceConnectorGroupRequest_VoiceConnectorItems = &sowEP
+var UpdateVoiceConnectorGroupRequest_CallDistributionType = &s32eJ
+
+var UpdateVoiceConnectorGroupResponse = &s94MO
+var UpdateVoiceConnectorGroupResponse_VoiceConnectorGroup = &sz1Yc
+
+var UpdateVoiceConnectorRequest = &srIHn
+var UpdateVoiceConnectorRequest_VoiceConnectorId = &sEShB
+var UpdateVoiceConnectorRequest_Name = &shf0f
+var UpdateVoiceConnectorRequest_RequireEncryption = &sx7XL
+
+var UpdateVoiceConnectorResponse = &sdyU5
+var UpdateVoiceConnectorResponse_VoiceConnector = &sib71
+
+var UpdateVoiceProfileDomainRequest = &sTXxQ
+var UpdateVoiceProfileDomainRequest_VoiceProfileDomainId = &sRD5s
+var UpdateVoiceProfileDomainRequest_Name = &sQdmT
+var UpdateVoiceProfileDomainRequest_Description = &stTGG
+
+var UpdateVoiceProfileDomainResponse = &sia6j
+var UpdateVoiceProfileDomainResponse_VoiceProfileDomain = &sc95k
+
+var UpdateVoiceProfileRequest = &ssrBK
+var UpdateVoiceProfileRequest_VoiceProfileId = &sgdaQ
+var UpdateVoiceProfileRequest_SpeakerSearchTaskId = &sFAeO
+
+var UpdateVoiceProfileResponse = &sLcOH
+var UpdateVoiceProfileResponse_VoiceProfile = &sENMS
+
+var ValidateE911AddressRequest = &sjjo8
+var ValidateE911AddressRequest_AwsAccountId = &sCvXX
+var ValidateE911AddressRequest_StreetNumber = &sKwSl
+var ValidateE911AddressRequest_StreetInfo = &sOu26
+var ValidateE911AddressRequest_City = &sXsCl
+var ValidateE911AddressRequest_State = &s84tp
+var ValidateE911AddressRequest_Country = &svbMZ
+var ValidateE911AddressRequest_PostalCode = &sJNcU
+
+var ValidateE911AddressResponse = &sfxr0
+var ValidateE911AddressResponse_ValidationResult = &spkCH
+var ValidateE911AddressResponse_AddressExternalId = &srR2o
+var ValidateE911AddressResponse_Address = &sShuF
+var ValidateE911AddressResponse_CandidateAddressList = &s84Hb
+
+var ChimeSDKTelephonyService = &smithy.ServiceSchema{Schema: &sKhx1, Version: "2022-08-03"}

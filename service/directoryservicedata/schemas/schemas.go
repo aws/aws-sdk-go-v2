@@ -7,1318 +7,1122 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddGroupMember                                          smithy.SchemaExtensions
-	eCreateGroup                                             smithy.SchemaExtensions
-	eCreateUser                                              smithy.SchemaExtensions
-	eDeleteGroup                                             smithy.SchemaExtensions
-	eDeleteUser                                              smithy.SchemaExtensions
-	eDescribeGroup                                           smithy.SchemaExtensions
-	eDescribeUser                                            smithy.SchemaExtensions
-	eDisableUser                                             smithy.SchemaExtensions
-	eListGroupMembers                                        smithy.SchemaExtensions
-	eListGroups                                              smithy.SchemaExtensions
-	eListGroupsForMember                                     smithy.SchemaExtensions
-	eListUsers                                               smithy.SchemaExtensions
-	eRemoveGroupMember                                       smithy.SchemaExtensions
-	eSearchGroups                                            smithy.SchemaExtensions
-	eSearchUsers                                             smithy.SchemaExtensions
-	eUpdateGroup                                             smithy.SchemaExtensions
-	eUpdateUser                                              smithy.SchemaExtensions
-	e_DirectoryServiceData                                   smithy.SchemaExtensions
-	eAccessDeniedException                                   smithy.SchemaExtensions
-	eAccessDeniedException_Message                           smithy.SchemaExtensions
-	eAccessDeniedException_Reason                            smithy.SchemaExtensions
-	eAccessDeniedReason                                      smithy.SchemaExtensions
-	eAccessDeniedReason_IAM_AUTH                             smithy.SchemaExtensions
-	eAccessDeniedReason_DIRECTORY_AUTH                       smithy.SchemaExtensions
-	eAccessDeniedReason_DATA_DISABLED                        smithy.SchemaExtensions
-	e_Attributes                                             smithy.SchemaExtensions
-	e_Attributes_key                                         smithy.SchemaExtensions
-	e_Attributes_value                                       smithy.SchemaExtensions
-	eAttributeValue                                          smithy.SchemaExtensions
-	eAttributeValue_S                                        smithy.SchemaExtensions
-	eAttributeValue_N                                        smithy.SchemaExtensions
-	eAttributeValue_BOOL                                     smithy.SchemaExtensions
-	eAttributeValue_SS                                       smithy.SchemaExtensions
-	e_BooleanAttributeValue                                  smithy.SchemaExtensions
-	e_ClientToken                                            smithy.SchemaExtensions
-	eConflictException                                       smithy.SchemaExtensions
-	eConflictException_Message                               smithy.SchemaExtensions
-	e_DirectoryId                                            smithy.SchemaExtensions
-	eDirectoryUnavailableException                           smithy.SchemaExtensions
-	eDirectoryUnavailableException_Message                   smithy.SchemaExtensions
-	eDirectoryUnavailableException_Reason                    smithy.SchemaExtensions
-	eDirectoryUnavailableReason                              smithy.SchemaExtensions
-	eDirectoryUnavailableReason_INVALID_DIRECTORY_STATE      smithy.SchemaExtensions
-	eDirectoryUnavailableReason_DIRECTORY_TIMEOUT            smithy.SchemaExtensions
-	eDirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED smithy.SchemaExtensions
-	eDirectoryUnavailableReason_NO_DISK_SPACE                smithy.SchemaExtensions
-	eDirectoryUnavailableReason_TRUST_AUTH_FAILURE           smithy.SchemaExtensions
-	e_DistinguishedName                                      smithy.SchemaExtensions
-	e_EmailAddress                                           smithy.SchemaExtensions
-	e_ExceptionMessage                                       smithy.SchemaExtensions
-	e_GivenName                                              smithy.SchemaExtensions
-	eGroup                                                   smithy.SchemaExtensions
-	eGroup_SID                                               smithy.SchemaExtensions
-	eGroup_SAMAccountName                                    smithy.SchemaExtensions
-	eGroup_DistinguishedName                                 smithy.SchemaExtensions
-	eGroup_GroupType                                         smithy.SchemaExtensions
-	eGroup_GroupScope                                        smithy.SchemaExtensions
-	eGroup_OtherAttributes                                   smithy.SchemaExtensions
-	e_GroupList                                              smithy.SchemaExtensions
-	e_GroupList_member                                       smithy.SchemaExtensions
-	e_GroupName                                              smithy.SchemaExtensions
-	eGroupScope                                              smithy.SchemaExtensions
-	eGroupScope_DOMAIN_LOCAL                                 smithy.SchemaExtensions
-	eGroupScope_GLOBAL                                       smithy.SchemaExtensions
-	eGroupScope_UNIVERSAL                                    smithy.SchemaExtensions
-	eGroupScope_BUILTIN_LOCAL                                smithy.SchemaExtensions
-	eGroupSummary                                            smithy.SchemaExtensions
-	eGroupSummary_SID                                        smithy.SchemaExtensions
-	eGroupSummary_SAMAccountName                             smithy.SchemaExtensions
-	eGroupSummary_GroupType                                  smithy.SchemaExtensions
-	eGroupSummary_GroupScope                                 smithy.SchemaExtensions
-	e_GroupSummaryList                                       smithy.SchemaExtensions
-	e_GroupSummaryList_member                                smithy.SchemaExtensions
-	eGroupType                                               smithy.SchemaExtensions
-	eGroupType_DISTRIBUTION                                  smithy.SchemaExtensions
-	eGroupType_SECURITY                                      smithy.SchemaExtensions
-	eInternalServerException                                 smithy.SchemaExtensions
-	eInternalServerException_Message                         smithy.SchemaExtensions
-	e_LdapDisplayName                                        smithy.SchemaExtensions
-	e_LdapDisplayNameList                                    smithy.SchemaExtensions
-	e_LdapDisplayNameList_member                             smithy.SchemaExtensions
-	e_MaxResults                                             smithy.SchemaExtensions
-	eMember                                                  smithy.SchemaExtensions
-	eMember_SID                                              smithy.SchemaExtensions
-	eMember_SAMAccountName                                   smithy.SchemaExtensions
-	eMember_MemberType                                       smithy.SchemaExtensions
-	e_MemberList                                             smithy.SchemaExtensions
-	e_MemberList_member                                      smithy.SchemaExtensions
-	e_MemberName                                             smithy.SchemaExtensions
-	eMemberType                                              smithy.SchemaExtensions
-	eMemberType_USER                                         smithy.SchemaExtensions
-	eMemberType_GROUP                                        smithy.SchemaExtensions
-	eMemberType_COMPUTER                                     smithy.SchemaExtensions
-	e_NextToken                                              smithy.SchemaExtensions
-	e_NumberAttributeValue                                   smithy.SchemaExtensions
-	e_Realm                                                  smithy.SchemaExtensions
-	eResourceNotFoundException                               smithy.SchemaExtensions
-	eResourceNotFoundException_Message                       smithy.SchemaExtensions
-	e_SearchString                                           smithy.SchemaExtensions
-	e_SID                                                    smithy.SchemaExtensions
-	e_StringAttributeValue                                   smithy.SchemaExtensions
-	e_StringSetAttributeValue                                smithy.SchemaExtensions
-	e_StringSetAttributeValue_member                         smithy.SchemaExtensions
-	e_Surname                                                smithy.SchemaExtensions
-	eThrottlingException                                     smithy.SchemaExtensions
-	eThrottlingException_Message                             smithy.SchemaExtensions
-	eThrottlingException_RetryAfterSeconds                   smithy.SchemaExtensions
-	eUpdateType                                              smithy.SchemaExtensions
-	eUpdateType_ADD                                          smithy.SchemaExtensions
-	eUpdateType_REPLACE                                      smithy.SchemaExtensions
-	eUpdateType_REMOVE                                       smithy.SchemaExtensions
-	eUser                                                    smithy.SchemaExtensions
-	eUser_SID                                                smithy.SchemaExtensions
-	eUser_SAMAccountName                                     smithy.SchemaExtensions
-	eUser_DistinguishedName                                  smithy.SchemaExtensions
-	eUser_UserPrincipalName                                  smithy.SchemaExtensions
-	eUser_EmailAddress                                       smithy.SchemaExtensions
-	eUser_GivenName                                          smithy.SchemaExtensions
-	eUser_Surname                                            smithy.SchemaExtensions
-	eUser_Enabled                                            smithy.SchemaExtensions
-	eUser_OtherAttributes                                    smithy.SchemaExtensions
-	e_UserList                                               smithy.SchemaExtensions
-	e_UserList_member                                        smithy.SchemaExtensions
-	e_UserName                                               smithy.SchemaExtensions
-	e_UserPrincipalName                                      smithy.SchemaExtensions
-	eUserSummary                                             smithy.SchemaExtensions
-	eUserSummary_SID                                         smithy.SchemaExtensions
-	eUserSummary_SAMAccountName                              smithy.SchemaExtensions
-	eUserSummary_GivenName                                   smithy.SchemaExtensions
-	eUserSummary_Surname                                     smithy.SchemaExtensions
-	eUserSummary_Enabled                                     smithy.SchemaExtensions
-	e_UserSummaryList                                        smithy.SchemaExtensions
-	e_UserSummaryList_member                                 smithy.SchemaExtensions
-	eValidationException                                     smithy.SchemaExtensions
-	eValidationException_Message                             smithy.SchemaExtensions
-	eValidationException_Reason                              smithy.SchemaExtensions
-	eValidationExceptionReason                               smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_REALM                 smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_DIRECTORY_TYPE        smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_SECONDARY_REGION      smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_NEXT_TOKEN            smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ATTRIBUTE_VALUE       smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ATTRIBUTE_NAME        smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER    smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP   smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH  smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY  smithy.SchemaExtensions
-	eValidationExceptionReason_DUPLICATE_ATTRIBUTE           smithy.SchemaExtensions
-	eValidationExceptionReason_MISSING_ATTRIBUTE             smithy.SchemaExtensions
-	eValidationExceptionReason_ATTRIBUTE_EXISTS              smithy.SchemaExtensions
-	eValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED      smithy.SchemaExtensions
-	eValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION    smithy.SchemaExtensions
-	eAddGroupMemberRequest                                   smithy.SchemaExtensions
-	eAddGroupMemberRequest_DirectoryId                       smithy.SchemaExtensions
-	eAddGroupMemberRequest_GroupName                         smithy.SchemaExtensions
-	eAddGroupMemberRequest_MemberName                        smithy.SchemaExtensions
-	eAddGroupMemberRequest_MemberRealm                       smithy.SchemaExtensions
-	eAddGroupMemberRequest_ClientToken                       smithy.SchemaExtensions
-	eAddGroupMemberResult                                    smithy.SchemaExtensions
-	eCreateGroupRequest                                      smithy.SchemaExtensions
-	eCreateGroupRequest_DirectoryId                          smithy.SchemaExtensions
-	eCreateGroupRequest_SAMAccountName                       smithy.SchemaExtensions
-	eCreateGroupRequest_GroupType                            smithy.SchemaExtensions
-	eCreateGroupRequest_GroupScope                           smithy.SchemaExtensions
-	eCreateGroupRequest_OtherAttributes                      smithy.SchemaExtensions
-	eCreateGroupRequest_ClientToken                          smithy.SchemaExtensions
-	eCreateGroupResult                                       smithy.SchemaExtensions
-	eCreateGroupResult_DirectoryId                           smithy.SchemaExtensions
-	eCreateGroupResult_SAMAccountName                        smithy.SchemaExtensions
-	eCreateGroupResult_SID                                   smithy.SchemaExtensions
-	eCreateUserRequest                                       smithy.SchemaExtensions
-	eCreateUserRequest_DirectoryId                           smithy.SchemaExtensions
-	eCreateUserRequest_SAMAccountName                        smithy.SchemaExtensions
-	eCreateUserRequest_EmailAddress                          smithy.SchemaExtensions
-	eCreateUserRequest_GivenName                             smithy.SchemaExtensions
-	eCreateUserRequest_Surname                               smithy.SchemaExtensions
-	eCreateUserRequest_OtherAttributes                       smithy.SchemaExtensions
-	eCreateUserRequest_ClientToken                           smithy.SchemaExtensions
-	eCreateUserResult                                        smithy.SchemaExtensions
-	eCreateUserResult_DirectoryId                            smithy.SchemaExtensions
-	eCreateUserResult_SID                                    smithy.SchemaExtensions
-	eCreateUserResult_SAMAccountName                         smithy.SchemaExtensions
-	eDeleteGroupRequest                                      smithy.SchemaExtensions
-	eDeleteGroupRequest_DirectoryId                          smithy.SchemaExtensions
-	eDeleteGroupRequest_SAMAccountName                       smithy.SchemaExtensions
-	eDeleteGroupRequest_ClientToken                          smithy.SchemaExtensions
-	eDeleteGroupResult                                       smithy.SchemaExtensions
-	eDeleteUserRequest                                       smithy.SchemaExtensions
-	eDeleteUserRequest_DirectoryId                           smithy.SchemaExtensions
-	eDeleteUserRequest_SAMAccountName                        smithy.SchemaExtensions
-	eDeleteUserRequest_ClientToken                           smithy.SchemaExtensions
-	eDeleteUserResult                                        smithy.SchemaExtensions
-	eDescribeGroupRequest                                    smithy.SchemaExtensions
-	eDescribeGroupRequest_DirectoryId                        smithy.SchemaExtensions
-	eDescribeGroupRequest_Realm                              smithy.SchemaExtensions
-	eDescribeGroupRequest_SAMAccountName                     smithy.SchemaExtensions
-	eDescribeGroupRequest_OtherAttributes                    smithy.SchemaExtensions
-	eDescribeGroupResult                                     smithy.SchemaExtensions
-	eDescribeGroupResult_DirectoryId                         smithy.SchemaExtensions
-	eDescribeGroupResult_Realm                               smithy.SchemaExtensions
-	eDescribeGroupResult_SID                                 smithy.SchemaExtensions
-	eDescribeGroupResult_SAMAccountName                      smithy.SchemaExtensions
-	eDescribeGroupResult_DistinguishedName                   smithy.SchemaExtensions
-	eDescribeGroupResult_GroupType                           smithy.SchemaExtensions
-	eDescribeGroupResult_GroupScope                          smithy.SchemaExtensions
-	eDescribeGroupResult_OtherAttributes                     smithy.SchemaExtensions
-	eDescribeUserRequest                                     smithy.SchemaExtensions
-	eDescribeUserRequest_DirectoryId                         smithy.SchemaExtensions
-	eDescribeUserRequest_SAMAccountName                      smithy.SchemaExtensions
-	eDescribeUserRequest_OtherAttributes                     smithy.SchemaExtensions
-	eDescribeUserRequest_Realm                               smithy.SchemaExtensions
-	eDescribeUserResult                                      smithy.SchemaExtensions
-	eDescribeUserResult_DirectoryId                          smithy.SchemaExtensions
-	eDescribeUserResult_Realm                                smithy.SchemaExtensions
-	eDescribeUserResult_SID                                  smithy.SchemaExtensions
-	eDescribeUserResult_SAMAccountName                       smithy.SchemaExtensions
-	eDescribeUserResult_DistinguishedName                    smithy.SchemaExtensions
-	eDescribeUserResult_UserPrincipalName                    smithy.SchemaExtensions
-	eDescribeUserResult_EmailAddress                         smithy.SchemaExtensions
-	eDescribeUserResult_GivenName                            smithy.SchemaExtensions
-	eDescribeUserResult_Surname                              smithy.SchemaExtensions
-	eDescribeUserResult_Enabled                              smithy.SchemaExtensions
-	eDescribeUserResult_OtherAttributes                      smithy.SchemaExtensions
-	eDisableUserRequest                                      smithy.SchemaExtensions
-	eDisableUserRequest_DirectoryId                          smithy.SchemaExtensions
-	eDisableUserRequest_SAMAccountName                       smithy.SchemaExtensions
-	eDisableUserRequest_ClientToken                          smithy.SchemaExtensions
-	eDisableUserResult                                       smithy.SchemaExtensions
-	eListGroupMembersRequest                                 smithy.SchemaExtensions
-	eListGroupMembersRequest_DirectoryId                     smithy.SchemaExtensions
-	eListGroupMembersRequest_Realm                           smithy.SchemaExtensions
-	eListGroupMembersRequest_MemberRealm                     smithy.SchemaExtensions
-	eListGroupMembersRequest_SAMAccountName                  smithy.SchemaExtensions
-	eListGroupMembersRequest_NextToken                       smithy.SchemaExtensions
-	eListGroupMembersRequest_MaxResults                      smithy.SchemaExtensions
-	eListGroupMembersResult                                  smithy.SchemaExtensions
-	eListGroupMembersResult_DirectoryId                      smithy.SchemaExtensions
-	eListGroupMembersResult_Realm                            smithy.SchemaExtensions
-	eListGroupMembersResult_MemberRealm                      smithy.SchemaExtensions
-	eListGroupMembersResult_Members                          smithy.SchemaExtensions
-	eListGroupMembersResult_NextToken                        smithy.SchemaExtensions
-	eListGroupsForMemberRequest                              smithy.SchemaExtensions
-	eListGroupsForMemberRequest_DirectoryId                  smithy.SchemaExtensions
-	eListGroupsForMemberRequest_Realm                        smithy.SchemaExtensions
-	eListGroupsForMemberRequest_MemberRealm                  smithy.SchemaExtensions
-	eListGroupsForMemberRequest_SAMAccountName               smithy.SchemaExtensions
-	eListGroupsForMemberRequest_NextToken                    smithy.SchemaExtensions
-	eListGroupsForMemberRequest_MaxResults                   smithy.SchemaExtensions
-	eListGroupsForMemberResult                               smithy.SchemaExtensions
-	eListGroupsForMemberResult_DirectoryId                   smithy.SchemaExtensions
-	eListGroupsForMemberResult_Realm                         smithy.SchemaExtensions
-	eListGroupsForMemberResult_MemberRealm                   smithy.SchemaExtensions
-	eListGroupsForMemberResult_Groups                        smithy.SchemaExtensions
-	eListGroupsForMemberResult_NextToken                     smithy.SchemaExtensions
-	eListGroupsRequest                                       smithy.SchemaExtensions
-	eListGroupsRequest_DirectoryId                           smithy.SchemaExtensions
-	eListGroupsRequest_Realm                                 smithy.SchemaExtensions
-	eListGroupsRequest_NextToken                             smithy.SchemaExtensions
-	eListGroupsRequest_MaxResults                            smithy.SchemaExtensions
-	eListGroupsResult                                        smithy.SchemaExtensions
-	eListGroupsResult_DirectoryId                            smithy.SchemaExtensions
-	eListGroupsResult_Realm                                  smithy.SchemaExtensions
-	eListGroupsResult_Groups                                 smithy.SchemaExtensions
-	eListGroupsResult_NextToken                              smithy.SchemaExtensions
-	eListUsersRequest                                        smithy.SchemaExtensions
-	eListUsersRequest_DirectoryId                            smithy.SchemaExtensions
-	eListUsersRequest_Realm                                  smithy.SchemaExtensions
-	eListUsersRequest_NextToken                              smithy.SchemaExtensions
-	eListUsersRequest_MaxResults                             smithy.SchemaExtensions
-	eListUsersResult                                         smithy.SchemaExtensions
-	eListUsersResult_DirectoryId                             smithy.SchemaExtensions
-	eListUsersResult_Realm                                   smithy.SchemaExtensions
-	eListUsersResult_Users                                   smithy.SchemaExtensions
-	eListUsersResult_NextToken                               smithy.SchemaExtensions
-	eRemoveGroupMemberRequest                                smithy.SchemaExtensions
-	eRemoveGroupMemberRequest_DirectoryId                    smithy.SchemaExtensions
-	eRemoveGroupMemberRequest_GroupName                      smithy.SchemaExtensions
-	eRemoveGroupMemberRequest_MemberName                     smithy.SchemaExtensions
-	eRemoveGroupMemberRequest_MemberRealm                    smithy.SchemaExtensions
-	eRemoveGroupMemberRequest_ClientToken                    smithy.SchemaExtensions
-	eRemoveGroupMemberResult                                 smithy.SchemaExtensions
-	eSearchGroupsRequest                                     smithy.SchemaExtensions
-	eSearchGroupsRequest_DirectoryId                         smithy.SchemaExtensions
-	eSearchGroupsRequest_SearchString                        smithy.SchemaExtensions
-	eSearchGroupsRequest_SearchAttributes                    smithy.SchemaExtensions
-	eSearchGroupsRequest_Realm                               smithy.SchemaExtensions
-	eSearchGroupsRequest_NextToken                           smithy.SchemaExtensions
-	eSearchGroupsRequest_MaxResults                          smithy.SchemaExtensions
-	eSearchGroupsResult                                      smithy.SchemaExtensions
-	eSearchGroupsResult_DirectoryId                          smithy.SchemaExtensions
-	eSearchGroupsResult_Realm                                smithy.SchemaExtensions
-	eSearchGroupsResult_Groups                               smithy.SchemaExtensions
-	eSearchGroupsResult_NextToken                            smithy.SchemaExtensions
-	eSearchUsersRequest                                      smithy.SchemaExtensions
-	eSearchUsersRequest_DirectoryId                          smithy.SchemaExtensions
-	eSearchUsersRequest_Realm                                smithy.SchemaExtensions
-	eSearchUsersRequest_SearchString                         smithy.SchemaExtensions
-	eSearchUsersRequest_SearchAttributes                     smithy.SchemaExtensions
-	eSearchUsersRequest_NextToken                            smithy.SchemaExtensions
-	eSearchUsersRequest_MaxResults                           smithy.SchemaExtensions
-	eSearchUsersResult                                       smithy.SchemaExtensions
-	eSearchUsersResult_DirectoryId                           smithy.SchemaExtensions
-	eSearchUsersResult_Realm                                 smithy.SchemaExtensions
-	eSearchUsersResult_Users                                 smithy.SchemaExtensions
-	eSearchUsersResult_NextToken                             smithy.SchemaExtensions
-	eUpdateGroupRequest                                      smithy.SchemaExtensions
-	eUpdateGroupRequest_DirectoryId                          smithy.SchemaExtensions
-	eUpdateGroupRequest_SAMAccountName                       smithy.SchemaExtensions
-	eUpdateGroupRequest_GroupType                            smithy.SchemaExtensions
-	eUpdateGroupRequest_GroupScope                           smithy.SchemaExtensions
-	eUpdateGroupRequest_OtherAttributes                      smithy.SchemaExtensions
-	eUpdateGroupRequest_UpdateType                           smithy.SchemaExtensions
-	eUpdateGroupRequest_ClientToken                          smithy.SchemaExtensions
-	eUpdateGroupResult                                       smithy.SchemaExtensions
-	eUpdateUserRequest                                       smithy.SchemaExtensions
-	eUpdateUserRequest_DirectoryId                           smithy.SchemaExtensions
-	eUpdateUserRequest_SAMAccountName                        smithy.SchemaExtensions
-	eUpdateUserRequest_EmailAddress                          smithy.SchemaExtensions
-	eUpdateUserRequest_GivenName                             smithy.SchemaExtensions
-	eUpdateUserRequest_Surname                               smithy.SchemaExtensions
-	eUpdateUserRequest_OtherAttributes                       smithy.SchemaExtensions
-	eUpdateUserRequest_UpdateType                            smithy.SchemaExtensions
-	eUpdateUserRequest_ClientToken                           smithy.SchemaExtensions
-	eUpdateUserResult                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.directoryservicedata"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAddGroupMember                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "AddGroupMember"}
-	iCreateGroup                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "CreateGroup"}
-	iCreateUser                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "CreateUser"}
-	iDeleteGroup                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DeleteGroup"}
-	iDeleteUser                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DeleteUser"}
-	iDescribeGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DescribeGroup"}
-	iDescribeUser                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DescribeUser"}
-	iDisableUser                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DisableUser"}
-	iListGroupMembers              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupMembers"}
-	iListGroups                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroups"}
-	iListGroupsForMember           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupsForMember"}
-	iListUsers                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListUsers"}
-	iRemoveGroupMember             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "RemoveGroupMember"}
-	iSearchGroups                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchGroups"}
-	iSearchUsers                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchUsers"}
-	iUpdateGroup                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateGroup"}
-	iUpdateUser                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateUser"}
-	i_DirectoryServiceData         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DirectoryServiceData"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "AccessDeniedException"}
-	iAccessDeniedReason            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "AccessDeniedReason"}
-	i_Attributes                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "Attributes"}
-	iAttributeValue                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "AttributeValue"}
-	i_BooleanAttributeValue        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "BooleanAttributeValue"}
-	i_ClientToken                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ClientToken"}
-	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ConflictException"}
-	i_DirectoryId                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DirectoryId"}
-	iDirectoryUnavailableException = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DirectoryUnavailableException"}
-	iDirectoryUnavailableReason    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DirectoryUnavailableReason"}
-	i_DistinguishedName            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DistinguishedName"}
-	i_EmailAddress                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "EmailAddress"}
-	i_ExceptionMessage             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ExceptionMessage"}
-	i_GivenName                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GivenName"}
-	iGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "Group"}
-	i_GroupList                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GroupList"}
-	i_GroupName                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GroupName"}
-	iGroupScope                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GroupScope"}
-	iGroupSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GroupSummary"}
-	i_GroupSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GroupSummaryList"}
-	iGroupType                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "GroupType"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "InternalServerException"}
-	i_LdapDisplayName              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "LdapDisplayName"}
-	i_LdapDisplayNameList          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "LdapDisplayNameList"}
-	i_MaxResults                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "MaxResults"}
-	iMember                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "Member"}
-	i_MemberList                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "MemberList"}
-	i_MemberName                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "MemberName"}
-	iMemberType                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "MemberType"}
-	i_NextToken                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "NextToken"}
-	i_NumberAttributeValue         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "NumberAttributeValue"}
-	i_Realm                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "Realm"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ResourceNotFoundException"}
-	i_SearchString                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchString"}
-	i_SID                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SID"}
-	i_StringAttributeValue         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "StringAttributeValue"}
-	i_StringSetAttributeValue      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "StringSetAttributeValue"}
-	i_Surname                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "Surname"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ThrottlingException"}
-	iUpdateType                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateType"}
-	iUser                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "User"}
-	i_UserList                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UserList"}
-	i_UserName                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UserName"}
-	i_UserPrincipalName            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UserPrincipalName"}
-	iUserSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UserSummary"}
-	i_UserSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UserSummaryList"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ValidationException"}
-	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ValidationExceptionReason"}
-	iAddGroupMemberRequest         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "AddGroupMemberRequest"}
-	iAddGroupMemberResult          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "AddGroupMemberResult"}
-	iCreateGroupRequest            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "CreateGroupRequest"}
-	iCreateGroupResult             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "CreateGroupResult"}
-	iCreateUserRequest             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "CreateUserRequest"}
-	iCreateUserResult              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "CreateUserResult"}
-	iDeleteGroupRequest            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DeleteGroupRequest"}
-	iDeleteGroupResult             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DeleteGroupResult"}
-	iDeleteUserRequest             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DeleteUserRequest"}
-	iDeleteUserResult              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DeleteUserResult"}
-	iDescribeGroupRequest          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DescribeGroupRequest"}
-	iDescribeGroupResult           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DescribeGroupResult"}
-	iDescribeUserRequest           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DescribeUserRequest"}
-	iDescribeUserResult            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DescribeUserResult"}
-	iDisableUserRequest            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DisableUserRequest"}
-	iDisableUserResult             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "DisableUserResult"}
-	iListGroupMembersRequest       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupMembersRequest"}
-	iListGroupMembersResult        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupMembersResult"}
-	iListGroupsForMemberRequest    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupsForMemberRequest"}
-	iListGroupsForMemberResult     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupsForMemberResult"}
-	iListGroupsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupsRequest"}
-	iListGroupsResult              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListGroupsResult"}
-	iListUsersRequest              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListUsersRequest"}
-	iListUsersResult               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "ListUsersResult"}
-	iRemoveGroupMemberRequest      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "RemoveGroupMemberRequest"}
-	iRemoveGroupMemberResult       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "RemoveGroupMemberResult"}
-	iSearchGroupsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchGroupsRequest"}
-	iSearchGroupsResult            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchGroupsResult"}
-	iSearchUsersRequest            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchUsersRequest"}
-	iSearchUsersResult             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "SearchUsersResult"}
-	iUpdateGroupRequest            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateGroupRequest"}
-	iUpdateGroupResult             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateGroupResult"}
-	iUpdateUserRequest             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateUserRequest"}
-	iUpdateUserResult              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservicedata", Name: "UpdateUserResult"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ePXDU,
+	ePU5s,
+	easjA,
+	ebPfK,
+	eP3Ut,
+	eG3Qd,
+	ewxcZ,
+	etOPI,
+	eA1iQ,
+	eS8kT,
+	etUzE,
+	eTUME,
+	eem2L,
+	eUcOM,
+	eEhpC,
+	en7Qa,
+	eI4rJ,
+	e7S7A,
+	erhKV, exSnA, eSATV,
+	ekBVA, eZJNI, e2YYH, eT2KO,
+	eOwgy, e33l8, eIOXc,
+	eVNik, eZ7HO, eC0q3, e2kyu, e45t4,
+	e6AJu,
+	eMQq9,
+	erXRE, eNc7w,
+	ePvzt,
+	eKmvW, e3HxG, ePqpT,
+	eNiMx, e4YDv, ejRrA, eqSLe, e3jLO, erwhY,
+	e3U0N,
+	ejfig,
+	e9iqi,
+	ejT6D,
+	eNoon, ezpMT, eGtg3, efSwA, e84Xc, e01SY, eouqY,
+	eGGLC, eJTKe,
+	eqcZb,
+	e8K7q, ej4Ju, e3R0K, eLE0G, eM9Lk,
+	eZilx, ejSZQ, eopSg, euURY, esYTf,
+	ep399, ejxjq,
+	ecYXy, ejrwl, epVNu,
+	ew1MU, evx6u,
+	eKq2u,
+	ek5rG, ehD2t,
+	eXYwW,
+	eXYLH, e5nN5, eFtSv, eFdaU,
+	eZTCq, erij9,
+	eHRN4,
+	euztJ, eareX, ewcSy, eYHi4,
+	eEW8R,
+	eVY3s,
+	e4usT,
+	evunP, eYgrR,
+	eN4nk,
+	eBmi5,
+	ekobQ,
+	eEiFK, emYP7,
+	egn1j,
+	eOkKV, emGb8, eYM1G,
+	eIfkW, eO3Ye, eiM3J, ekgjA,
+	ev4Z4, eFmQ1, eMW8R, eCt7n, eoBuG, ePEyE, e5p9n, eIEbW, ejT0X, e8QAB,
+	ePeUI, eqH6q,
+	ec8tB,
+	ehKoc,
+	eZY7H, eKLpF, eVauo, eEP0P, erzf2, eVSaa,
+	e7Vzc, ecDbr,
+	eOfYK, ed9Ix, eD5fK,
+	eKUWJ, eaTXy, eZ9pQ, eryyI, ecy06, ejffy, eT7p9, ecWzj, eNnwz, ep8ez, eXHAq, eHrSg, ecGpg, eYXsh, eUxuQ, eFGWF,
+	e6BJ0, e1etk, e14UY, eTtKp, eQ3yd, ektUV,
+	eQAYs,
+	erbql, ebjFB, eXjdt, eTpgC, eB2NI, e1KVA, edBt6,
+	emnDz, ee5Zv, eruqQ, e8t4d,
+	e76RU, eptq1, eCWfH, e18xS, eJuRB, eQUwl, e5MFd, ehhXp,
+	et82x, ejXYK, evsfi, eQroJ,
+	e2WgV, edJti, eTLDV, efiHl,
+	eP8zX,
+	eVr6d, e6sXk, eWOQd, ezCX0,
+	eS2kC,
+	eHQ9N, eitwu, ep5gs, ejMZC, exzWH,
+	evNAh, esw45, eBYPL, eeqUv, el0cT, eKJD6, eVZQC, ehSko, eqxDp,
+	efXMS, elvXS, e3gJJ, efFmJ, eiMWy,
+	erJce, eES77, eVRQY, eZJVL, e0dVP, ec47Q, eskX9, eITpb, eA54O, e9xMQ, eHzr7, e2at9,
+	ezvVF, eDqiE, ejAVr, eUwH2,
+	eaYFy,
+	ewiXI, emLSM, eN4GW, e1HTR, eVtPs, evPxN, eaxkg,
+	eYT5m, eI0nP, e4S0P, eDEpH, eXCeM, ejzDd,
+	e0Enz, ef3Es, eFBHr, enzdj, exnMB, e973n, e4LMP,
+	eRuBM, etxg4, e8k83, e1xKs, esM5V, e9GI1,
+	elRfA, ejHKe, eWvm3, e7lZ6, eOPuV,
+	epjPR, e61uU, e4kTp, ePmIF, eA81D,
+	eSB9s, e0Pwy, eQlGY, eajtk, eCXLK,
+	ea7lf, exPv0, eDF67, e3roS, e59lb,
+	erCdL, e5t5q, eZh4b, eO9cs, e0tPn, ehLys,
+	eATQm,
+	e4IyV, ewB6v, eyZXz, eAd8t, end6C, etoKB, eV4S9,
+	eTUa8, ehvup, eGv0k, eLYSO, eTYxz,
+	eTZKQ, el4Bn, exOuD, eHpLx, eJSBu, eCYOJ, eVJ9t,
+	e0xFT, eGr0t, eNMiY, eMm0S, euLYe,
+	epjV1, e7kqg, enUy4, e15BZ, ecoV7, emp0D, eZhlP, ecnY4,
+	ejN9d,
+	e5WOX, e33gi, ecaeH, e2qdc, edtZu, e9DPy, e3ssD, eS1ER, ecoH4,
+	eP0V2 smithy.SchemaExtensions
+
+var iPXDU = n("AddGroupMember")
+var iPU5s = n("CreateGroup")
+var iasjA = n("CreateUser")
+var ibPfK = n("DeleteGroup")
+var iP3Ut = n("DeleteUser")
+var iG3Qd = n("DescribeGroup")
+var iwxcZ = n("DescribeUser")
+var itOPI = n("DisableUser")
+var iA1iQ = n("ListGroupMembers")
+var iS8kT = n("ListGroups")
+var itUzE = n("ListGroupsForMember")
+var iTUME = n("ListUsers")
+var iem2L = n("RemoveGroupMember")
+var iUcOM = n("SearchGroups")
+var iEhpC = n("SearchUsers")
+var in7Qa = n("UpdateGroup")
+var iI4rJ = n("UpdateUser")
+var i7S7A = n("DirectoryServiceData")
+var irhKV = n("AccessDeniedException")
+var ikBVA = n("AccessDeniedReason")
+var iOwgy = n("Attributes")
+var iVNik = n("AttributeValue")
+var i6AJu = n("BooleanAttributeValue")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iPvzt = n("DirectoryId")
+var iKmvW = n("DirectoryUnavailableException")
+var iNiMx = n("DirectoryUnavailableReason")
+var i3U0N = n("DistinguishedName")
+var ijfig = n("EmailAddress")
+var i9iqi = n("ExceptionMessage")
+var ijT6D = n("GivenName")
+var iNoon = n("Group")
+var iGGLC = n("GroupList")
+var iqcZb = n("GroupName")
+var i8K7q = n("GroupScope")
+var iZilx = n("GroupSummary")
+var ip399 = n("GroupSummaryList")
+var icYXy = n("GroupType")
+var iw1MU = n("InternalServerException")
+var iKq2u = n("LdapDisplayName")
+var ik5rG = n("LdapDisplayNameList")
+var iXYwW = n("MaxResults")
+var iXYLH = n("Member")
+var iZTCq = n("MemberList")
+var iHRN4 = n("MemberName")
+var iuztJ = n("MemberType")
+var iEW8R = n("NextToken")
+var iVY3s = n("NumberAttributeValue")
+var i4usT = n("Realm")
+var ivunP = n("ResourceNotFoundException")
+var iN4nk = n("SearchString")
+var iBmi5 = n("SID")
+var ikobQ = n("StringAttributeValue")
+var iEiFK = n("StringSetAttributeValue")
+var ign1j = n("Surname")
+var iOkKV = n("ThrottlingException")
+var iIfkW = n("UpdateType")
+var iv4Z4 = n("User")
+var iPeUI = n("UserList")
+var ic8tB = n("UserName")
+var ihKoc = n("UserPrincipalName")
+var iZY7H = n("UserSummary")
+var i7Vzc = n("UserSummaryList")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var i6BJ0 = n("AddGroupMemberRequest")
+var iQAYs = n("AddGroupMemberResult")
+var irbql = n("CreateGroupRequest")
+var imnDz = n("CreateGroupResult")
+var i76RU = n("CreateUserRequest")
+var it82x = n("CreateUserResult")
+var i2WgV = n("DeleteGroupRequest")
+var iP8zX = n("DeleteGroupResult")
+var iVr6d = n("DeleteUserRequest")
+var iS2kC = n("DeleteUserResult")
+var iHQ9N = n("DescribeGroupRequest")
+var ivNAh = n("DescribeGroupResult")
+var ifXMS = n("DescribeUserRequest")
+var irJce = n("DescribeUserResult")
+var izvVF = n("DisableUserRequest")
+var iaYFy = n("DisableUserResult")
+var iwiXI = n("ListGroupMembersRequest")
+var iYT5m = n("ListGroupMembersResult")
+var i0Enz = n("ListGroupsForMemberRequest")
+var iRuBM = n("ListGroupsForMemberResult")
+var ilRfA = n("ListGroupsRequest")
+var ipjPR = n("ListGroupsResult")
+var iSB9s = n("ListUsersRequest")
+var ia7lf = n("ListUsersResult")
+var irCdL = n("RemoveGroupMemberRequest")
+var iATQm = n("RemoveGroupMemberResult")
+var i4IyV = n("SearchGroupsRequest")
+var iTUa8 = n("SearchGroupsResult")
+var iTZKQ = n("SearchUsersRequest")
+var i0xFT = n("SearchUsersResult")
+var ipjV1 = n("UpdateGroupRequest")
+var ijN9d = n("UpdateGroupResult")
+var i5WOX = n("UpdateUserRequest")
+var iP0V2 = n("UpdateUserResult")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GroupMemberships/AddGroupMember",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Groups/CreateGroup",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/CreateUser",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Groups/DeleteGroup",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/DeleteUser",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Groups/DescribeGroup",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/DescribeUser",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/DisableUser",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GroupMemberships/ListGroupMembers",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Groups/ListGroups",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GroupMemberships/ListGroupsForMember",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/ListUsers",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GroupMemberships/RemoveGroupMember",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Groups/SearchGroups",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/SearchUsers",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Groups/UpdateGroup",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Users/UpdateUser",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://directoryservicedata.amazonaws.com/doc/2023-05-31/"}}, DirectMask: 0x8000}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DirectoryId"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://directoryservicedata.amazonaws.com/doc/2023-05-31/"}}, DirectMask: 0x8000}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DirectoryId"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_Reason}}
-var mAccessDeniedReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedReason_IAM_AUTH, &sAccessDeniedReason_DIRECTORY_AUTH, &sAccessDeniedReason_DATA_DISABLED}}
-var m_Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Attributes_key, &s_Attributes_value}}
-var mAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeValue_S, &sAttributeValue_N, &sAttributeValue_BOOL, &sAttributeValue_SS}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mDirectoryUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryUnavailableException_Message, &sDirectoryUnavailableException_Reason}}
-var mDirectoryUnavailableReason = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryUnavailableReason_INVALID_DIRECTORY_STATE, &sDirectoryUnavailableReason_DIRECTORY_TIMEOUT, &sDirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED, &sDirectoryUnavailableReason_NO_DISK_SPACE, &sDirectoryUnavailableReason_TRUST_AUTH_FAILURE}}
-var mGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sGroup_SID, &sGroup_SAMAccountName, &sGroup_DistinguishedName, &sGroup_GroupType, &sGroup_GroupScope, &sGroup_OtherAttributes}}
-var m_GroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupList_member}}
-var mGroupScope = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupScope_DOMAIN_LOCAL, &sGroupScope_GLOBAL, &sGroupScope_UNIVERSAL, &sGroupScope_BUILTIN_LOCAL}}
-var mGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupSummary_SID, &sGroupSummary_SAMAccountName, &sGroupSummary_GroupType, &sGroupSummary_GroupScope}}
-var m_GroupSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupSummaryList_member}}
-var mGroupType = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupType_DISTRIBUTION, &sGroupType_SECURITY}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var m_LdapDisplayNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LdapDisplayNameList_member}}
-var mMember = smithy.SchemaMembers{List: []*smithy.Schema{&sMember_SID, &sMember_SAMAccountName, &sMember_MemberType}}
-var m_MemberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemberList_member}}
-var mMemberType = smithy.SchemaMembers{List: []*smithy.Schema{&sMemberType_USER, &sMemberType_GROUP, &sMemberType_COMPUTER}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var m_StringSetAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringSetAttributeValue_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_RetryAfterSeconds}}
-var mUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateType_ADD, &sUpdateType_REPLACE, &sUpdateType_REMOVE}}
-var mUser = smithy.SchemaMembers{List: []*smithy.Schema{&sUser_SID, &sUser_SAMAccountName, &sUser_DistinguishedName, &sUser_UserPrincipalName, &sUser_EmailAddress, &sUser_GivenName, &sUser_Surname, &sUser_Enabled, &sUser_OtherAttributes}, Hash: &hUser}
-var m_UserList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserList_member}}
-var mUserSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sUserSummary_SID, &sUserSummary_SAMAccountName, &sUserSummary_GivenName, &sUserSummary_Surname, &sUserSummary_Enabled}}
-var m_UserSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserSummaryList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_INVALID_REALM, &sValidationExceptionReason_INVALID_DIRECTORY_TYPE, &sValidationExceptionReason_INVALID_SECONDARY_REGION, &sValidationExceptionReason_INVALID_NEXT_TOKEN, &sValidationExceptionReason_INVALID_ATTRIBUTE_VALUE, &sValidationExceptionReason_INVALID_ATTRIBUTE_NAME, &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER, &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP, &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH, &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY, &sValidationExceptionReason_DUPLICATE_ATTRIBUTE, &sValidationExceptionReason_MISSING_ATTRIBUTE, &sValidationExceptionReason_ATTRIBUTE_EXISTS, &sValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED, &sValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION}, Hash: &hValidationExceptionReason}
-var mAddGroupMemberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddGroupMemberRequest_DirectoryId, &sAddGroupMemberRequest_GroupName, &sAddGroupMemberRequest_MemberName, &sAddGroupMemberRequest_MemberRealm, &sAddGroupMemberRequest_ClientToken}}
-var mCreateGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGroupRequest_DirectoryId, &sCreateGroupRequest_SAMAccountName, &sCreateGroupRequest_GroupType, &sCreateGroupRequest_GroupScope, &sCreateGroupRequest_OtherAttributes, &sCreateGroupRequest_ClientToken}}
-var mCreateGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGroupResult_DirectoryId, &sCreateGroupResult_SAMAccountName, &sCreateGroupResult_SID}}
-var mCreateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserRequest_DirectoryId, &sCreateUserRequest_SAMAccountName, &sCreateUserRequest_EmailAddress, &sCreateUserRequest_GivenName, &sCreateUserRequest_Surname, &sCreateUserRequest_OtherAttributes, &sCreateUserRequest_ClientToken}}
-var mCreateUserResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserResult_DirectoryId, &sCreateUserResult_SID, &sCreateUserResult_SAMAccountName}}
-var mDeleteGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGroupRequest_DirectoryId, &sDeleteGroupRequest_SAMAccountName, &sDeleteGroupRequest_ClientToken}}
-var mDeleteUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUserRequest_DirectoryId, &sDeleteUserRequest_SAMAccountName, &sDeleteUserRequest_ClientToken}}
-var mDescribeGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGroupRequest_DirectoryId, &sDescribeGroupRequest_Realm, &sDescribeGroupRequest_SAMAccountName, &sDescribeGroupRequest_OtherAttributes}}
-var mDescribeGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGroupResult_DirectoryId, &sDescribeGroupResult_Realm, &sDescribeGroupResult_SID, &sDescribeGroupResult_SAMAccountName, &sDescribeGroupResult_DistinguishedName, &sDescribeGroupResult_GroupType, &sDescribeGroupResult_GroupScope, &sDescribeGroupResult_OtherAttributes}}
-var mDescribeUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUserRequest_DirectoryId, &sDescribeUserRequest_SAMAccountName, &sDescribeUserRequest_OtherAttributes, &sDescribeUserRequest_Realm}}
-var mDescribeUserResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUserResult_DirectoryId, &sDescribeUserResult_Realm, &sDescribeUserResult_SID, &sDescribeUserResult_SAMAccountName, &sDescribeUserResult_DistinguishedName, &sDescribeUserResult_UserPrincipalName, &sDescribeUserResult_EmailAddress, &sDescribeUserResult_GivenName, &sDescribeUserResult_Surname, &sDescribeUserResult_Enabled, &sDescribeUserResult_OtherAttributes}, Hash: &hDescribeUserResult}
-var mDisableUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableUserRequest_DirectoryId, &sDisableUserRequest_SAMAccountName, &sDisableUserRequest_ClientToken}}
-var mListGroupMembersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupMembersRequest_DirectoryId, &sListGroupMembersRequest_Realm, &sListGroupMembersRequest_MemberRealm, &sListGroupMembersRequest_SAMAccountName, &sListGroupMembersRequest_NextToken, &sListGroupMembersRequest_MaxResults}}
-var mListGroupMembersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupMembersResult_DirectoryId, &sListGroupMembersResult_Realm, &sListGroupMembersResult_MemberRealm, &sListGroupMembersResult_Members, &sListGroupMembersResult_NextToken}}
-var mListGroupsForMemberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsForMemberRequest_DirectoryId, &sListGroupsForMemberRequest_Realm, &sListGroupsForMemberRequest_MemberRealm, &sListGroupsForMemberRequest_SAMAccountName, &sListGroupsForMemberRequest_NextToken, &sListGroupsForMemberRequest_MaxResults}}
-var mListGroupsForMemberResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsForMemberResult_DirectoryId, &sListGroupsForMemberResult_Realm, &sListGroupsForMemberResult_MemberRealm, &sListGroupsForMemberResult_Groups, &sListGroupsForMemberResult_NextToken}}
-var mListGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsRequest_DirectoryId, &sListGroupsRequest_Realm, &sListGroupsRequest_NextToken, &sListGroupsRequest_MaxResults}}
-var mListGroupsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsResult_DirectoryId, &sListGroupsResult_Realm, &sListGroupsResult_Groups, &sListGroupsResult_NextToken}}
-var mListUsersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersRequest_DirectoryId, &sListUsersRequest_Realm, &sListUsersRequest_NextToken, &sListUsersRequest_MaxResults}}
-var mListUsersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersResult_DirectoryId, &sListUsersResult_Realm, &sListUsersResult_Users, &sListUsersResult_NextToken}}
-var mRemoveGroupMemberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveGroupMemberRequest_DirectoryId, &sRemoveGroupMemberRequest_GroupName, &sRemoveGroupMemberRequest_MemberName, &sRemoveGroupMemberRequest_MemberRealm, &sRemoveGroupMemberRequest_ClientToken}}
-var mSearchGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchGroupsRequest_DirectoryId, &sSearchGroupsRequest_SearchString, &sSearchGroupsRequest_SearchAttributes, &sSearchGroupsRequest_Realm, &sSearchGroupsRequest_NextToken, &sSearchGroupsRequest_MaxResults}}
-var mSearchGroupsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchGroupsResult_DirectoryId, &sSearchGroupsResult_Realm, &sSearchGroupsResult_Groups, &sSearchGroupsResult_NextToken}}
-var mSearchUsersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchUsersRequest_DirectoryId, &sSearchUsersRequest_Realm, &sSearchUsersRequest_SearchString, &sSearchUsersRequest_SearchAttributes, &sSearchUsersRequest_NextToken, &sSearchUsersRequest_MaxResults}}
-var mSearchUsersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchUsersResult_DirectoryId, &sSearchUsersResult_Realm, &sSearchUsersResult_Users, &sSearchUsersResult_NextToken}}
-var mUpdateGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGroupRequest_DirectoryId, &sUpdateGroupRequest_SAMAccountName, &sUpdateGroupRequest_GroupType, &sUpdateGroupRequest_GroupScope, &sUpdateGroupRequest_OtherAttributes, &sUpdateGroupRequest_UpdateType, &sUpdateGroupRequest_ClientToken}}
-var mUpdateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserRequest_DirectoryId, &sUpdateUserRequest_SAMAccountName, &sUpdateUserRequest_EmailAddress, &sUpdateUserRequest_GivenName, &sUpdateUserRequest_Surname, &sUpdateUserRequest_OtherAttributes, &sUpdateUserRequest_UpdateType, &sUpdateUserRequest_ClientToken}}
+var mrhKV = l(&sxSnA, &sSATV)
+var mkBVA = l(&sZJNI, &s2YYH, &sT2KO)
+var mOwgy = l(&s33l8, &sIOXc)
+var mVNik = l(&sZ7HO, &sC0q3, &s2kyu, &s45t4)
+var mrXRE = l(&sNc7w)
+var mKmvW = l(&s3HxG, &sPqpT)
+var mNiMx = l(&s4YDv, &sjRrA, &sqSLe, &s3jLO, &srwhY)
+var mNoon = l(&szpMT, &sGtg3, &sfSwA, &s84Xc, &s01SY, &souqY)
+var mGGLC = l(&sJTKe)
+var m8K7q = l(&sj4Ju, &s3R0K, &sLE0G, &sM9Lk)
+var mZilx = l(&sjSZQ, &sopSg, &suURY, &ssYTf)
+var mp399 = l(&sjxjq)
+var mcYXy = l(&sjrwl, &spVNu)
+var mw1MU = l(&svx6u)
+var mk5rG = l(&shD2t)
+var mXYLH = l(&s5nN5, &sFtSv, &sFdaU)
+var mZTCq = l(&srij9)
+var muztJ = l(&sareX, &swcSy, &sYHi4)
+var mvunP = l(&sYgrR)
+var mEiFK = l(&smYP7)
+var mOkKV = l(&smGb8, &sYM1G)
+var mIfkW = l(&sO3Ye, &siM3J, &skgjA)
+var mv4Z4 = lh(&hv4Z4, &sFmQ1, &sMW8R, &sCt7n, &soBuG, &sPEyE, &s5p9n, &sIEbW, &sjT0X, &s8QAB)
+var mPeUI = l(&sqH6q)
+var mZY7H = l(&sKLpF, &sVauo, &sEP0P, &srzf2, &sVSaa)
+var m7Vzc = l(&scDbr)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = lh(&hKUWJ, &saTXy, &sZ9pQ, &sryyI, &scy06, &sjffy, &sT7p9, &scWzj, &sNnwz, &sp8ez, &sXHAq, &sHrSg, &scGpg, &sYXsh, &sUxuQ, &sFGWF)
+var m6BJ0 = l(&s1etk, &s14UY, &sTtKp, &sQ3yd, &sktUV)
+var mrbql = l(&sbjFB, &sXjdt, &sTpgC, &sB2NI, &s1KVA, &sdBt6)
+var mmnDz = l(&se5Zv, &sruqQ, &s8t4d)
+var m76RU = l(&sptq1, &sCWfH, &s18xS, &sJuRB, &sQUwl, &s5MFd, &shhXp)
+var mt82x = l(&sjXYK, &svsfi, &sQroJ)
+var m2WgV = l(&sdJti, &sTLDV, &sfiHl)
+var mVr6d = l(&s6sXk, &sWOQd, &szCX0)
+var mHQ9N = l(&sitwu, &sp5gs, &sjMZC, &sxzWH)
+var mvNAh = l(&ssw45, &sBYPL, &seqUv, &sl0cT, &sKJD6, &sVZQC, &shSko, &sqxDp)
+var mfXMS = l(&slvXS, &s3gJJ, &sfFmJ, &siMWy)
+var mrJce = lh(&hrJce, &sES77, &sVRQY, &sZJVL, &s0dVP, &sc47Q, &sskX9, &sITpb, &sA54O, &s9xMQ, &sHzr7, &s2at9)
+var mzvVF = l(&sDqiE, &sjAVr, &sUwH2)
+var mwiXI = l(&smLSM, &sN4GW, &s1HTR, &sVtPs, &svPxN, &saxkg)
+var mYT5m = l(&sI0nP, &s4S0P, &sDEpH, &sXCeM, &sjzDd)
+var m0Enz = l(&sf3Es, &sFBHr, &snzdj, &sxnMB, &s973n, &s4LMP)
+var mRuBM = l(&stxg4, &s8k83, &s1xKs, &ssM5V, &s9GI1)
+var mlRfA = l(&sjHKe, &sWvm3, &s7lZ6, &sOPuV)
+var mpjPR = l(&s61uU, &s4kTp, &sPmIF, &sA81D)
+var mSB9s = l(&s0Pwy, &sQlGY, &sajtk, &sCXLK)
+var ma7lf = l(&sxPv0, &sDF67, &s3roS, &s59lb)
+var mrCdL = l(&s5t5q, &sZh4b, &sO9cs, &s0tPn, &shLys)
+var m4IyV = l(&swB6v, &syZXz, &sAd8t, &snd6C, &stoKB, &sV4S9)
+var mTUa8 = l(&shvup, &sGv0k, &sLYSO, &sTYxz)
+var mTZKQ = l(&sl4Bn, &sxOuD, &sHpLx, &sJSBu, &sCYOJ, &sVJ9t)
+var m0xFT = l(&sGr0t, &sNMiY, &sMm0S, &suLYe)
+var mpjV1 = l(&s7kqg, &snUy4, &s15BZ, &scoV7, &smp0D, &sZhlP, &scnY4)
+var m5WOX = l(&s33gi, &scaeH, &s2qdc, &sdtZu, &s9DPy, &s3ssD, &sS1ER, &scoH4)
 
-var hUser = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hv4Z4 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 8, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 9, 0, 7, 5,
 	6, 3, 0, 0, 0, 4, 0, 0,
 }}
-var hValidationExceptionReason = smithy.MemberHash{Seed: 68, Slots: []uint16{
+var hKUWJ = smithy.MemberHash{Seed: 68, Slots: []uint16{
 	2, 0, 0, 0, 0, 0, 14, 0, 13, 3, 0, 0, 4, 11, 10, 8, 0, 12, 5, 0, 0, 0, 0, 0,
 	0, 7, 6, 15, 0, 9, 0, 1,
 }}
-var hDescribeUserResult = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hrJce = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 10, 0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 1, 11, 0, 9, 7,
 	8, 5, 0, 0, 0, 6, 0, 0,
 }}
 
-var sAddGroupMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddGroupMember, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAddGroupMember})
-var sCreateGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGroup, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateGroup})
-var sCreateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUser, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateUser})
-var sDeleteGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGroup, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteGroup})
-var sDeleteUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUser, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteUser})
-var sDescribeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroup, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDescribeGroup})
-var sDescribeUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUser, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDescribeUser})
-var sDisableUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableUser, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDisableUser})
-var sListGroupMembers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupMembers, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListGroupMembers})
-var sListGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroups, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListGroups})
-var sListGroupsForMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForMember, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListGroupsForMember})
-var sListUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsers, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListUsers})
-var sRemoveGroupMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveGroupMember, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eRemoveGroupMember})
-var sSearchGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchGroups, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eSearchGroups})
-var sSearchUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchUsers, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eSearchUsers})
-var sUpdateGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGroup, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGroup})
-var sUpdateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUser, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUser})
-var s_DirectoryServiceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryServiceData, Traits: &t17, Type: smithy.ShapeTypeService, Ext: &e_DirectoryServiceData})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDeniedException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAccessDeniedReason, Members: &mAccessDeniedReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Reason})
-var sAccessDeniedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedReason, Members: &mAccessDeniedReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedReason})
-var sAccessDeniedReason_IAM_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_IAM_AUTH})
-var sAccessDeniedReason_DIRECTORY_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIRECTORY_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_DIRECTORY_AUTH})
-var sAccessDeniedReason_DATA_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_DATA_DISABLED})
-var s_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &e_Attributes})
-var s_Attributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LdapDisplayName, Type: smithy.ShapeTypeString, Ext: &e_Attributes_key})
-var s_Attributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iAttributeValue, Members: &mAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &e_Attributes_value})
-var sAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeValue, Members: &mAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eAttributeValue})
-var sAttributeValue_S = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S", ID: &i_StringAttributeValue, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eAttributeValue_S})
-var sAttributeValue_N = smithy.NewStaticSchema(smithy.StaticSchema{Member: "N", ID: &i_NumberAttributeValue, Traits: &t19, Type: smithy.ShapeTypeLong, Ext: &eAttributeValue_N})
-var sAttributeValue_BOOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOOL", ID: &i_BooleanAttributeValue, Traits: &t19, Type: smithy.ShapeTypeBoolean, Ext: &eAttributeValue_BOOL})
-var sAttributeValue_SS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SS", ID: &i_StringSetAttributeValue, Members: &m_StringSetAttributeValue, Traits: &t19, Type: smithy.ShapeTypeList, Ext: &eAttributeValue_SS})
-var s_BooleanAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanAttributeValue, Traits: &t20, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanAttributeValue})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &e_DirectoryId})
-var sDirectoryUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryUnavailableException, Members: &mDirectoryUnavailableException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableException})
-var sDirectoryUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryUnavailableException_Message})
-var sDirectoryUnavailableException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iDirectoryUnavailableReason, Members: &mDirectoryUnavailableReason, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryUnavailableException_Reason})
-var sDirectoryUnavailableReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryUnavailableReason, Members: &mDirectoryUnavailableReason, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryUnavailableReason})
-var sDirectoryUnavailableReason_INVALID_DIRECTORY_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_DIRECTORY_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableReason_INVALID_DIRECTORY_STATE})
-var sDirectoryUnavailableReason_DIRECTORY_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIRECTORY_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableReason_DIRECTORY_TIMEOUT})
-var sDirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIRECTORY_RESOURCES_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED})
-var sDirectoryUnavailableReason_NO_DISK_SPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_DISK_SPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableReason_NO_DISK_SPACE})
-var sDirectoryUnavailableReason_TRUST_AUTH_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUST_AUTH_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableReason_TRUST_AUTH_FAILURE})
-var s_DistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DistinguishedName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_DistinguishedName})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GivenName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_GivenName})
-var sGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroup, Members: &mGroup, Type: smithy.ShapeTypeStructure, Ext: &eGroup})
-var sGroup_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eGroup_SID})
-var sGroup_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eGroup_SAMAccountName})
-var sGroup_DistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistinguishedName", ID: &i_DistinguishedName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGroup_DistinguishedName})
-var sGroup_GroupType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupType", ID: &iGroupType, Members: &mGroupType, Type: smithy.ShapeTypeEnum, Ext: &eGroup_GroupType})
-var sGroup_GroupScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupScope", ID: &iGroupScope, Members: &mGroupScope, Type: smithy.ShapeTypeEnum, Ext: &eGroup_GroupScope})
-var sGroup_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eGroup_OtherAttributes})
-var s_GroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupList, Members: &m_GroupList, Type: smithy.ShapeTypeList, Ext: &e_GroupList})
-var s_GroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroup, Members: &mGroup, Type: smithy.ShapeTypeStructure, Ext: &e_GroupList_member})
-var s_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &e_GroupName})
-var sGroupScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupScope, Members: &mGroupScope, Type: smithy.ShapeTypeEnum, Ext: &eGroupScope})
-var sGroupScope_DOMAIN_LOCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_LOCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupScope_DOMAIN_LOCAL})
-var sGroupScope_GLOBAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLOBAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupScope_GLOBAL})
-var sGroupScope_UNIVERSAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNIVERSAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupScope_UNIVERSAL})
-var sGroupScope_BUILTIN_LOCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILTIN_LOCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupScope_BUILTIN_LOCAL})
-var sGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupSummary, Members: &mGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eGroupSummary})
-var sGroupSummary_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eGroupSummary_SID})
-var sGroupSummary_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eGroupSummary_SAMAccountName})
-var sGroupSummary_GroupType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupType", ID: &iGroupType, Members: &mGroupType, Type: smithy.ShapeTypeEnum, Ext: &eGroupSummary_GroupType})
-var sGroupSummary_GroupScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupScope", ID: &iGroupScope, Members: &mGroupScope, Type: smithy.ShapeTypeEnum, Ext: &eGroupSummary_GroupScope})
-var s_GroupSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupSummaryList, Members: &m_GroupSummaryList, Type: smithy.ShapeTypeList, Ext: &e_GroupSummaryList})
-var s_GroupSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroupSummary, Members: &mGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_GroupSummaryList_member})
-var sGroupType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupType, Members: &mGroupType, Type: smithy.ShapeTypeEnum, Ext: &eGroupType})
-var sGroupType_DISTRIBUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupType_DISTRIBUTION})
-var sGroupType_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupType_SECURITY})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_LdapDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LdapDisplayName, Type: smithy.ShapeTypeString, Ext: &e_LdapDisplayName})
-var s_LdapDisplayNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LdapDisplayNameList, Members: &m_LdapDisplayNameList, Type: smithy.ShapeTypeList, Ext: &e_LdapDisplayNameList})
-var s_LdapDisplayNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LdapDisplayName, Type: smithy.ShapeTypeString, Ext: &e_LdapDisplayNameList_member})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMember, Members: &mMember, Type: smithy.ShapeTypeStructure, Ext: &eMember})
-var sMember_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eMember_SID})
-var sMember_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_MemberName, Type: smithy.ShapeTypeString, Ext: &eMember_SAMAccountName})
-var sMember_MemberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberType", ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eMember_MemberType})
-var s_MemberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberList, Members: &m_MemberList, Type: smithy.ShapeTypeList, Ext: &e_MemberList})
-var s_MemberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMember, Members: &mMember, Type: smithy.ShapeTypeStructure, Ext: &e_MemberList_member})
-var s_MemberName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberName, Type: smithy.ShapeTypeString, Ext: &e_MemberName})
-var sMemberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eMemberType})
-var sMemberType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_USER})
-var sMemberType_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_GROUP})
-var sMemberType_COMPUTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPUTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_COMPUTER})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NumberAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberAttributeValue, Traits: &t20, Type: smithy.ShapeTypeLong, Ext: &e_NumberAttributeValue})
-var s_Realm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &e_Realm})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_SearchString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchString, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_SearchString})
-var s_SID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &e_SID})
-var s_StringAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringAttributeValue, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_StringAttributeValue})
-var s_StringSetAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringSetAttributeValue, Members: &m_StringSetAttributeValue, Traits: &t20, Type: smithy.ShapeTypeList, Ext: &e_StringSetAttributeValue})
-var s_StringSetAttributeValue_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StringAttributeValue, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_StringSetAttributeValue_member})
-var s_Surname = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Surname, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_Surname})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
-var sUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateType})
-var sUpdateType_ADD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_ADD})
-var sUpdateType_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_REPLACE})
-var sUpdateType_REMOVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_REMOVE})
-var sUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUser})
-var sUser_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eUser_SID})
-var sUser_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eUser_SAMAccountName})
-var sUser_DistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistinguishedName", ID: &i_DistinguishedName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUser_DistinguishedName})
-var sUser_UserPrincipalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserPrincipalName", ID: &i_UserPrincipalName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUser_UserPrincipalName})
-var sUser_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUser_EmailAddress})
-var sUser_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_GivenName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUser_GivenName})
-var sUser_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_Surname, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUser_Surname})
-var sUser_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUser_Enabled})
-var sUser_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eUser_OtherAttributes})
-var s_UserList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &e_UserList})
-var s_UserList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &e_UserList_member})
-var s_UserName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &e_UserName})
-var s_UserPrincipalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserPrincipalName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_UserPrincipalName})
-var sUserSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserSummary, Members: &mUserSummary, Type: smithy.ShapeTypeStructure, Ext: &eUserSummary})
-var sUserSummary_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eUserSummary_SID})
-var sUserSummary_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eUserSummary_SAMAccountName})
-var sUserSummary_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_GivenName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUserSummary_GivenName})
-var sUserSummary_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_Surname, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUserSummary_Surname})
-var sUserSummary_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUserSummary_Enabled})
-var s_UserSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserSummaryList, Members: &m_UserSummaryList, Type: smithy.ShapeTypeList, Ext: &e_UserSummaryList})
-var s_UserSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserSummary, Members: &mUserSummary, Type: smithy.ShapeTypeStructure, Ext: &e_UserSummaryList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_INVALID_REALM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_REALM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_REALM})
-var sValidationExceptionReason_INVALID_DIRECTORY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_DIRECTORY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_DIRECTORY_TYPE})
-var sValidationExceptionReason_INVALID_SECONDARY_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SECONDARY_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_SECONDARY_REGION})
-var sValidationExceptionReason_INVALID_NEXT_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_NEXT_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_NEXT_TOKEN})
-var sValidationExceptionReason_INVALID_ATTRIBUTE_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ATTRIBUTE_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ATTRIBUTE_VALUE})
-var sValidationExceptionReason_INVALID_ATTRIBUTE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ATTRIBUTE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ATTRIBUTE_NAME})
-var sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ATTRIBUTE_FOR_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER})
-var sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ATTRIBUTE_FOR_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP})
-var sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ATTRIBUTE_FOR_SEARCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH})
-var sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ATTRIBUTE_FOR_MODIFY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY})
-var sValidationExceptionReason_DUPLICATE_ATTRIBUTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_ATTRIBUTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_DUPLICATE_ATTRIBUTE})
-var sValidationExceptionReason_MISSING_ATTRIBUTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_ATTRIBUTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MISSING_ATTRIBUTE})
-var sValidationExceptionReason_ATTRIBUTE_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATTRIBUTE_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_ATTRIBUTE_EXISTS})
-var sValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAP_SIZE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED})
-var sValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAP_UNSUPPORTED_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION})
-var sAddGroupMemberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddGroupMemberRequest, Members: &mAddGroupMemberRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddGroupMemberRequest})
-var sAddGroupMemberRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eAddGroupMemberRequest_DirectoryId})
-var sAddGroupMemberRequest_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eAddGroupMemberRequest_GroupName})
-var sAddGroupMemberRequest_MemberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberName", ID: &i_MemberName, Type: smithy.ShapeTypeString, Ext: &eAddGroupMemberRequest_MemberName})
-var sAddGroupMemberRequest_MemberRealm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberRealm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eAddGroupMemberRequest_MemberRealm})
-var sAddGroupMemberRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eAddGroupMemberRequest_ClientToken})
-var sAddGroupMemberResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddGroupMemberResult, Type: smithy.ShapeTypeStructure, Ext: &eAddGroupMemberResult})
-var sCreateGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGroupRequest, Members: &mCreateGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateGroupRequest})
-var sCreateGroupRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eCreateGroupRequest_DirectoryId})
-var sCreateGroupRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eCreateGroupRequest_SAMAccountName})
-var sCreateGroupRequest_GroupType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupType", ID: &iGroupType, Members: &mGroupType, Type: smithy.ShapeTypeEnum, Ext: &eCreateGroupRequest_GroupType})
-var sCreateGroupRequest_GroupScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupScope", ID: &iGroupScope, Members: &mGroupScope, Type: smithy.ShapeTypeEnum, Ext: &eCreateGroupRequest_GroupScope})
-var sCreateGroupRequest_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eCreateGroupRequest_OtherAttributes})
-var sCreateGroupRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateGroupRequest_ClientToken})
-var sCreateGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGroupResult, Members: &mCreateGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateGroupResult})
-var sCreateGroupResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateGroupResult_DirectoryId})
-var sCreateGroupResult_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eCreateGroupResult_SAMAccountName})
-var sCreateGroupResult_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eCreateGroupResult_SID})
-var sCreateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserRequest, Members: &mCreateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserRequest})
-var sCreateUserRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_DirectoryId})
-var sCreateUserRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_SAMAccountName})
-var sCreateUserRequest_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_EmailAddress})
-var sCreateUserRequest_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_GivenName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_GivenName})
-var sCreateUserRequest_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_Surname, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Surname})
-var sCreateUserRequest_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eCreateUserRequest_OtherAttributes})
-var sCreateUserRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_ClientToken})
-var sCreateUserResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserResult, Members: &mCreateUserResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserResult})
-var sCreateUserResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateUserResult_DirectoryId})
-var sCreateUserResult_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eCreateUserResult_SID})
-var sCreateUserResult_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eCreateUserResult_SAMAccountName})
-var sDeleteGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGroupRequest, Members: &mDeleteGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGroupRequest})
-var sDeleteGroupRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDeleteGroupRequest_DirectoryId})
-var sDeleteGroupRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eDeleteGroupRequest_SAMAccountName})
-var sDeleteGroupRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteGroupRequest_ClientToken})
-var sDeleteGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGroupResult})
-var sDeleteUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUserRequest, Members: &mDeleteUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUserRequest})
-var sDeleteUserRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_DirectoryId})
-var sDeleteUserRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_SAMAccountName})
-var sDeleteUserRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_ClientToken})
-var sDeleteUserResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUserResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUserResult})
-var sDescribeGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroupRequest, Members: &mDescribeGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGroupRequest})
-var sDescribeGroupRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupRequest_DirectoryId})
-var sDescribeGroupRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupRequest_Realm})
-var sDescribeGroupRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupRequest_SAMAccountName})
-var sDescribeGroupRequest_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_LdapDisplayNameList, Members: &m_LdapDisplayNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeGroupRequest_OtherAttributes})
-var sDescribeGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroupResult, Members: &mDescribeGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGroupResult})
-var sDescribeGroupResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResult_DirectoryId})
-var sDescribeGroupResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResult_Realm})
-var sDescribeGroupResult_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResult_SID})
-var sDescribeGroupResult_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResult_SAMAccountName})
-var sDescribeGroupResult_DistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistinguishedName", ID: &i_DistinguishedName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResult_DistinguishedName})
-var sDescribeGroupResult_GroupType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupType", ID: &iGroupType, Members: &mGroupType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeGroupResult_GroupType})
-var sDescribeGroupResult_GroupScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupScope", ID: &iGroupScope, Members: &mGroupScope, Type: smithy.ShapeTypeEnum, Ext: &eDescribeGroupResult_GroupScope})
-var sDescribeGroupResult_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eDescribeGroupResult_OtherAttributes})
-var sDescribeUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUserRequest, Members: &mDescribeUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUserRequest})
-var sDescribeUserRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDescribeUserRequest_DirectoryId})
-var sDescribeUserRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDescribeUserRequest_SAMAccountName})
-var sDescribeUserRequest_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_LdapDisplayNameList, Members: &m_LdapDisplayNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeUserRequest_OtherAttributes})
-var sDescribeUserRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eDescribeUserRequest_Realm})
-var sDescribeUserResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUserResult, Members: &mDescribeUserResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUserResult})
-var sDescribeUserResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_DirectoryId})
-var sDescribeUserResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_Realm})
-var sDescribeUserResult_SID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SID", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_SID})
-var sDescribeUserResult_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_SAMAccountName})
-var sDescribeUserResult_DistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistinguishedName", ID: &i_DistinguishedName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_DistinguishedName})
-var sDescribeUserResult_UserPrincipalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserPrincipalName", ID: &i_UserPrincipalName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_UserPrincipalName})
-var sDescribeUserResult_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_EmailAddress})
-var sDescribeUserResult_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_GivenName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_GivenName})
-var sDescribeUserResult_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_Surname, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResult_Surname})
-var sDescribeUserResult_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeUserResult_Enabled})
-var sDescribeUserResult_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eDescribeUserResult_OtherAttributes})
-var sDisableUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableUserRequest, Members: &mDisableUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableUserRequest})
-var sDisableUserRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDisableUserRequest_DirectoryId})
-var sDisableUserRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDisableUserRequest_SAMAccountName})
-var sDisableUserRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDisableUserRequest_ClientToken})
-var sDisableUserResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableUserResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableUserResult})
-var sListGroupMembersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupMembersRequest, Members: &mListGroupMembersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGroupMembersRequest})
-var sListGroupMembersRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_DirectoryId})
-var sListGroupMembersRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_Realm})
-var sListGroupMembersRequest_MemberRealm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberRealm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_MemberRealm})
-var sListGroupMembersRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_SAMAccountName})
-var sListGroupMembersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_NextToken})
-var sListGroupMembersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGroupMembersRequest_MaxResults})
-var sListGroupMembersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupMembersResult, Members: &mListGroupMembersResult, Type: smithy.ShapeTypeStructure, Ext: &eListGroupMembersResult})
-var sListGroupMembersResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersResult_DirectoryId})
-var sListGroupMembersResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersResult_Realm})
-var sListGroupMembersResult_MemberRealm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberRealm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersResult_MemberRealm})
-var sListGroupMembersResult_Members = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Members", ID: &i_MemberList, Members: &m_MemberList, Type: smithy.ShapeTypeList, Ext: &eListGroupMembersResult_Members})
-var sListGroupMembersResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersResult_NextToken})
-var sListGroupsForMemberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForMemberRequest, Members: &mListGroupsForMemberRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsForMemberRequest})
-var sListGroupsForMemberRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberRequest_DirectoryId})
-var sListGroupsForMemberRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberRequest_Realm})
-var sListGroupsForMemberRequest_MemberRealm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberRealm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberRequest_MemberRealm})
-var sListGroupsForMemberRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_MemberName, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberRequest_SAMAccountName})
-var sListGroupsForMemberRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberRequest_NextToken})
-var sListGroupsForMemberRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGroupsForMemberRequest_MaxResults})
-var sListGroupsForMemberResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForMemberResult, Members: &mListGroupsForMemberResult, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsForMemberResult})
-var sListGroupsForMemberResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberResult_DirectoryId})
-var sListGroupsForMemberResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberResult_Realm})
-var sListGroupsForMemberResult_MemberRealm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberRealm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberResult_MemberRealm})
-var sListGroupsForMemberResult_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_GroupSummaryList, Members: &m_GroupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListGroupsForMemberResult_Groups})
-var sListGroupsForMemberResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListGroupsForMemberResult_NextToken})
-var sListGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsRequest, Members: &mListGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsRequest})
-var sListGroupsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eListGroupsRequest_DirectoryId})
-var sListGroupsRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupsRequest_Realm})
-var sListGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListGroupsRequest_NextToken})
-var sListGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGroupsRequest_MaxResults})
-var sListGroupsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsResult, Members: &mListGroupsResult, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsResult})
-var sListGroupsResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListGroupsResult_DirectoryId})
-var sListGroupsResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListGroupsResult_Realm})
-var sListGroupsResult_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_GroupSummaryList, Members: &m_GroupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListGroupsResult_Groups})
-var sListGroupsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListGroupsResult_NextToken})
-var sListUsersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersRequest, Members: &mListUsersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListUsersRequest})
-var sListUsersRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_DirectoryId})
-var sListUsersRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_Realm})
-var sListUsersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_NextToken})
-var sListUsersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListUsersRequest_MaxResults})
-var sListUsersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersResult, Members: &mListUsersResult, Type: smithy.ShapeTypeStructure, Ext: &eListUsersResult})
-var sListUsersResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListUsersResult_DirectoryId})
-var sListUsersResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eListUsersResult_Realm})
-var sListUsersResult_Users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Users", ID: &i_UserSummaryList, Members: &m_UserSummaryList, Type: smithy.ShapeTypeList, Ext: &eListUsersResult_Users})
-var sListUsersResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListUsersResult_NextToken})
-var sRemoveGroupMemberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveGroupMemberRequest, Members: &mRemoveGroupMemberRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveGroupMemberRequest})
-var sRemoveGroupMemberRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eRemoveGroupMemberRequest_DirectoryId})
-var sRemoveGroupMemberRequest_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eRemoveGroupMemberRequest_GroupName})
-var sRemoveGroupMemberRequest_MemberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberName", ID: &i_MemberName, Type: smithy.ShapeTypeString, Ext: &eRemoveGroupMemberRequest_MemberName})
-var sRemoveGroupMemberRequest_MemberRealm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberRealm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eRemoveGroupMemberRequest_MemberRealm})
-var sRemoveGroupMemberRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eRemoveGroupMemberRequest_ClientToken})
-var sRemoveGroupMemberResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveGroupMemberResult, Type: smithy.ShapeTypeStructure, Ext: &eRemoveGroupMemberResult})
-var sSearchGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchGroupsRequest, Members: &mSearchGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchGroupsRequest})
-var sSearchGroupsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsRequest_DirectoryId})
-var sSearchGroupsRequest_SearchString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchString", ID: &i_SearchString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsRequest_SearchString})
-var sSearchGroupsRequest_SearchAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchAttributes", ID: &i_LdapDisplayNameList, Members: &m_LdapDisplayNameList, Type: smithy.ShapeTypeList, Ext: &eSearchGroupsRequest_SearchAttributes})
-var sSearchGroupsRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsRequest_Realm})
-var sSearchGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsRequest_NextToken})
-var sSearchGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchGroupsRequest_MaxResults})
-var sSearchGroupsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchGroupsResult, Members: &mSearchGroupsResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchGroupsResult})
-var sSearchGroupsResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsResult_DirectoryId})
-var sSearchGroupsResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsResult_Realm})
-var sSearchGroupsResult_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_GroupList, Members: &m_GroupList, Type: smithy.ShapeTypeList, Ext: &eSearchGroupsResult_Groups})
-var sSearchGroupsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eSearchGroupsResult_NextToken})
-var sSearchUsersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchUsersRequest, Members: &mSearchUsersRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchUsersRequest})
-var sSearchUsersRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eSearchUsersRequest_DirectoryId})
-var sSearchUsersRequest_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eSearchUsersRequest_Realm})
-var sSearchUsersRequest_SearchString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchString", ID: &i_SearchString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eSearchUsersRequest_SearchString})
-var sSearchUsersRequest_SearchAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchAttributes", ID: &i_LdapDisplayNameList, Members: &m_LdapDisplayNameList, Type: smithy.ShapeTypeList, Ext: &eSearchUsersRequest_SearchAttributes})
-var sSearchUsersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eSearchUsersRequest_NextToken})
-var sSearchUsersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchUsersRequest_MaxResults})
-var sSearchUsersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchUsersResult, Members: &mSearchUsersResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchUsersResult})
-var sSearchUsersResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eSearchUsersResult_DirectoryId})
-var sSearchUsersResult_Realm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Realm", ID: &i_Realm, Type: smithy.ShapeTypeString, Ext: &eSearchUsersResult_Realm})
-var sSearchUsersResult_Users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Users", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eSearchUsersResult_Users})
-var sSearchUsersResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eSearchUsersResult_NextToken})
-var sUpdateGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGroupRequest, Members: &mUpdateGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGroupRequest})
-var sUpdateGroupRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUpdateGroupRequest_DirectoryId})
-var sUpdateGroupRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eUpdateGroupRequest_SAMAccountName})
-var sUpdateGroupRequest_GroupType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupType", ID: &iGroupType, Members: &mGroupType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateGroupRequest_GroupType})
-var sUpdateGroupRequest_GroupScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupScope", ID: &iGroupScope, Members: &mGroupScope, Type: smithy.ShapeTypeEnum, Ext: &eUpdateGroupRequest_GroupScope})
-var sUpdateGroupRequest_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eUpdateGroupRequest_OtherAttributes})
-var sUpdateGroupRequest_UpdateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateType", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateGroupRequest_UpdateType})
-var sUpdateGroupRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateGroupRequest_ClientToken})
-var sUpdateGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGroupResult})
-var sUpdateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserRequest, Members: &mUpdateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequest})
-var sUpdateUserRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_DirectoryId})
-var sUpdateUserRequest_SAMAccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMAccountName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_SAMAccountName})
-var sUpdateUserRequest_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_EmailAddress})
-var sUpdateUserRequest_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_GivenName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_GivenName})
-var sUpdateUserRequest_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_Surname, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Surname})
-var sUpdateUserRequest_OtherAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eUpdateUserRequest_OtherAttributes})
-var sUpdateUserRequest_UpdateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateType", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_UpdateType})
-var sUpdateUserRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_ClientToken})
-var sUpdateUserResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserResult})
-
-var AddGroupMember = &sAddGroupMember
-
-var CreateGroup = &sCreateGroup
-
-var CreateUser = &sCreateUser
-
-var DeleteGroup = &sDeleteGroup
-
-var DeleteUser = &sDeleteUser
-
-var DescribeGroup = &sDescribeGroup
-
-var DescribeUser = &sDescribeUser
-
-var DisableUser = &sDisableUser
-
-var ListGroupMembers = &sListGroupMembers
-
-var ListGroups = &sListGroups
-
-var ListGroupsForMember = &sListGroupsForMember
-
-var ListUsers = &sListUsers
-
-var RemoveGroupMember = &sRemoveGroupMember
-
-var SearchGroups = &sSearchGroups
-
-var SearchUsers = &sSearchUsers
-
-var UpdateGroup = &sUpdateGroup
-
-var UpdateUser = &sUpdateUser
-
-var _DirectoryServiceData = &s_DirectoryServiceData
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-var AccessDeniedException_Reason = &sAccessDeniedException_Reason
-
-var AccessDeniedReason = &sAccessDeniedReason
-var AccessDeniedReason_IAM_AUTH = &sAccessDeniedReason_IAM_AUTH
-var AccessDeniedReason_DIRECTORY_AUTH = &sAccessDeniedReason_DIRECTORY_AUTH
-var AccessDeniedReason_DATA_DISABLED = &sAccessDeniedReason_DATA_DISABLED
-
-var _Attributes = &s_Attributes
-var _Attributes_key = &s_Attributes_key
-var _Attributes_value = &s_Attributes_value
-
-var AttributeValue = &sAttributeValue
-var AttributeValue_S = &sAttributeValue_S
-var AttributeValue_N = &sAttributeValue_N
-var AttributeValue_BOOL = &sAttributeValue_BOOL
-var AttributeValue_SS = &sAttributeValue_SS
-
-var _BooleanAttributeValue = &s_BooleanAttributeValue
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _DirectoryId = &s_DirectoryId
-
-var DirectoryUnavailableException = &sDirectoryUnavailableException
-var DirectoryUnavailableException_Message = &sDirectoryUnavailableException_Message
-var DirectoryUnavailableException_Reason = &sDirectoryUnavailableException_Reason
-
-var DirectoryUnavailableReason = &sDirectoryUnavailableReason
-var DirectoryUnavailableReason_INVALID_DIRECTORY_STATE = &sDirectoryUnavailableReason_INVALID_DIRECTORY_STATE
-var DirectoryUnavailableReason_DIRECTORY_TIMEOUT = &sDirectoryUnavailableReason_DIRECTORY_TIMEOUT
-var DirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED = &sDirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED
-var DirectoryUnavailableReason_NO_DISK_SPACE = &sDirectoryUnavailableReason_NO_DISK_SPACE
-var DirectoryUnavailableReason_TRUST_AUTH_FAILURE = &sDirectoryUnavailableReason_TRUST_AUTH_FAILURE
-
-var _DistinguishedName = &s_DistinguishedName
-
-var _EmailAddress = &s_EmailAddress
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var _GivenName = &s_GivenName
-
-var Group = &sGroup
-var Group_SID = &sGroup_SID
-var Group_SAMAccountName = &sGroup_SAMAccountName
-var Group_DistinguishedName = &sGroup_DistinguishedName
-var Group_GroupType = &sGroup_GroupType
-var Group_GroupScope = &sGroup_GroupScope
-var Group_OtherAttributes = &sGroup_OtherAttributes
-
-var _GroupList = &s_GroupList
-var _GroupList_member = &s_GroupList_member
-
-var _GroupName = &s_GroupName
-
-var GroupScope = &sGroupScope
-var GroupScope_DOMAIN_LOCAL = &sGroupScope_DOMAIN_LOCAL
-var GroupScope_GLOBAL = &sGroupScope_GLOBAL
-var GroupScope_UNIVERSAL = &sGroupScope_UNIVERSAL
-var GroupScope_BUILTIN_LOCAL = &sGroupScope_BUILTIN_LOCAL
-
-var GroupSummary = &sGroupSummary
-var GroupSummary_SID = &sGroupSummary_SID
-var GroupSummary_SAMAccountName = &sGroupSummary_SAMAccountName
-var GroupSummary_GroupType = &sGroupSummary_GroupType
-var GroupSummary_GroupScope = &sGroupSummary_GroupScope
-
-var _GroupSummaryList = &s_GroupSummaryList
-var _GroupSummaryList_member = &s_GroupSummaryList_member
-
-var GroupType = &sGroupType
-var GroupType_DISTRIBUTION = &sGroupType_DISTRIBUTION
-var GroupType_SECURITY = &sGroupType_SECURITY
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _LdapDisplayName = &s_LdapDisplayName
-
-var _LdapDisplayNameList = &s_LdapDisplayNameList
-var _LdapDisplayNameList_member = &s_LdapDisplayNameList_member
-
-var _MaxResults = &s_MaxResults
-
-var Member = &sMember
-var Member_SID = &sMember_SID
-var Member_SAMAccountName = &sMember_SAMAccountName
-var Member_MemberType = &sMember_MemberType
-
-var _MemberList = &s_MemberList
-var _MemberList_member = &s_MemberList_member
-
-var _MemberName = &s_MemberName
-
-var MemberType = &sMemberType
-var MemberType_USER = &sMemberType_USER
-var MemberType_GROUP = &sMemberType_GROUP
-var MemberType_COMPUTER = &sMemberType_COMPUTER
-
-var _NextToken = &s_NextToken
-
-var _NumberAttributeValue = &s_NumberAttributeValue
-
-var _Realm = &s_Realm
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _SearchString = &s_SearchString
-
-var _SID = &s_SID
-
-var _StringAttributeValue = &s_StringAttributeValue
-
-var _StringSetAttributeValue = &s_StringSetAttributeValue
-var _StringSetAttributeValue_member = &s_StringSetAttributeValue_member
-
-var _Surname = &s_Surname
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
-
-var UpdateType = &sUpdateType
-var UpdateType_ADD = &sUpdateType_ADD
-var UpdateType_REPLACE = &sUpdateType_REPLACE
-var UpdateType_REMOVE = &sUpdateType_REMOVE
-
-var User = &sUser
-var User_SID = &sUser_SID
-var User_SAMAccountName = &sUser_SAMAccountName
-var User_DistinguishedName = &sUser_DistinguishedName
-var User_UserPrincipalName = &sUser_UserPrincipalName
-var User_EmailAddress = &sUser_EmailAddress
-var User_GivenName = &sUser_GivenName
-var User_Surname = &sUser_Surname
-var User_Enabled = &sUser_Enabled
-var User_OtherAttributes = &sUser_OtherAttributes
-
-var _UserList = &s_UserList
-var _UserList_member = &s_UserList_member
-
-var _UserName = &s_UserName
-
-var _UserPrincipalName = &s_UserPrincipalName
-
-var UserSummary = &sUserSummary
-var UserSummary_SID = &sUserSummary_SID
-var UserSummary_SAMAccountName = &sUserSummary_SAMAccountName
-var UserSummary_GivenName = &sUserSummary_GivenName
-var UserSummary_Surname = &sUserSummary_Surname
-var UserSummary_Enabled = &sUserSummary_Enabled
-
-var _UserSummaryList = &s_UserSummaryList
-var _UserSummaryList_member = &s_UserSummaryList_member
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_INVALID_REALM = &sValidationExceptionReason_INVALID_REALM
-var ValidationExceptionReason_INVALID_DIRECTORY_TYPE = &sValidationExceptionReason_INVALID_DIRECTORY_TYPE
-var ValidationExceptionReason_INVALID_SECONDARY_REGION = &sValidationExceptionReason_INVALID_SECONDARY_REGION
-var ValidationExceptionReason_INVALID_NEXT_TOKEN = &sValidationExceptionReason_INVALID_NEXT_TOKEN
-var ValidationExceptionReason_INVALID_ATTRIBUTE_VALUE = &sValidationExceptionReason_INVALID_ATTRIBUTE_VALUE
-var ValidationExceptionReason_INVALID_ATTRIBUTE_NAME = &sValidationExceptionReason_INVALID_ATTRIBUTE_NAME
-var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER = &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER
-var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP = &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP
-var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH = &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH
-var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY = &sValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY
-var ValidationExceptionReason_DUPLICATE_ATTRIBUTE = &sValidationExceptionReason_DUPLICATE_ATTRIBUTE
-var ValidationExceptionReason_MISSING_ATTRIBUTE = &sValidationExceptionReason_MISSING_ATTRIBUTE
-var ValidationExceptionReason_ATTRIBUTE_EXISTS = &sValidationExceptionReason_ATTRIBUTE_EXISTS
-var ValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED = &sValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED
-var ValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION = &sValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION
-
-var AddGroupMemberRequest = &sAddGroupMemberRequest
-var AddGroupMemberRequest_DirectoryId = &sAddGroupMemberRequest_DirectoryId
-var AddGroupMemberRequest_GroupName = &sAddGroupMemberRequest_GroupName
-var AddGroupMemberRequest_MemberName = &sAddGroupMemberRequest_MemberName
-var AddGroupMemberRequest_MemberRealm = &sAddGroupMemberRequest_MemberRealm
-var AddGroupMemberRequest_ClientToken = &sAddGroupMemberRequest_ClientToken
-
-var AddGroupMemberResult = &sAddGroupMemberResult
-
-var CreateGroupRequest = &sCreateGroupRequest
-var CreateGroupRequest_DirectoryId = &sCreateGroupRequest_DirectoryId
-var CreateGroupRequest_SAMAccountName = &sCreateGroupRequest_SAMAccountName
-var CreateGroupRequest_GroupType = &sCreateGroupRequest_GroupType
-var CreateGroupRequest_GroupScope = &sCreateGroupRequest_GroupScope
-var CreateGroupRequest_OtherAttributes = &sCreateGroupRequest_OtherAttributes
-var CreateGroupRequest_ClientToken = &sCreateGroupRequest_ClientToken
-
-var CreateGroupResult = &sCreateGroupResult
-var CreateGroupResult_DirectoryId = &sCreateGroupResult_DirectoryId
-var CreateGroupResult_SAMAccountName = &sCreateGroupResult_SAMAccountName
-var CreateGroupResult_SID = &sCreateGroupResult_SID
-
-var CreateUserRequest = &sCreateUserRequest
-var CreateUserRequest_DirectoryId = &sCreateUserRequest_DirectoryId
-var CreateUserRequest_SAMAccountName = &sCreateUserRequest_SAMAccountName
-var CreateUserRequest_EmailAddress = &sCreateUserRequest_EmailAddress
-var CreateUserRequest_GivenName = &sCreateUserRequest_GivenName
-var CreateUserRequest_Surname = &sCreateUserRequest_Surname
-var CreateUserRequest_OtherAttributes = &sCreateUserRequest_OtherAttributes
-var CreateUserRequest_ClientToken = &sCreateUserRequest_ClientToken
-
-var CreateUserResult = &sCreateUserResult
-var CreateUserResult_DirectoryId = &sCreateUserResult_DirectoryId
-var CreateUserResult_SID = &sCreateUserResult_SID
-var CreateUserResult_SAMAccountName = &sCreateUserResult_SAMAccountName
-
-var DeleteGroupRequest = &sDeleteGroupRequest
-var DeleteGroupRequest_DirectoryId = &sDeleteGroupRequest_DirectoryId
-var DeleteGroupRequest_SAMAccountName = &sDeleteGroupRequest_SAMAccountName
-var DeleteGroupRequest_ClientToken = &sDeleteGroupRequest_ClientToken
-
-var DeleteGroupResult = &sDeleteGroupResult
-
-var DeleteUserRequest = &sDeleteUserRequest
-var DeleteUserRequest_DirectoryId = &sDeleteUserRequest_DirectoryId
-var DeleteUserRequest_SAMAccountName = &sDeleteUserRequest_SAMAccountName
-var DeleteUserRequest_ClientToken = &sDeleteUserRequest_ClientToken
-
-var DeleteUserResult = &sDeleteUserResult
-
-var DescribeGroupRequest = &sDescribeGroupRequest
-var DescribeGroupRequest_DirectoryId = &sDescribeGroupRequest_DirectoryId
-var DescribeGroupRequest_Realm = &sDescribeGroupRequest_Realm
-var DescribeGroupRequest_SAMAccountName = &sDescribeGroupRequest_SAMAccountName
-var DescribeGroupRequest_OtherAttributes = &sDescribeGroupRequest_OtherAttributes
-
-var DescribeGroupResult = &sDescribeGroupResult
-var DescribeGroupResult_DirectoryId = &sDescribeGroupResult_DirectoryId
-var DescribeGroupResult_Realm = &sDescribeGroupResult_Realm
-var DescribeGroupResult_SID = &sDescribeGroupResult_SID
-var DescribeGroupResult_SAMAccountName = &sDescribeGroupResult_SAMAccountName
-var DescribeGroupResult_DistinguishedName = &sDescribeGroupResult_DistinguishedName
-var DescribeGroupResult_GroupType = &sDescribeGroupResult_GroupType
-var DescribeGroupResult_GroupScope = &sDescribeGroupResult_GroupScope
-var DescribeGroupResult_OtherAttributes = &sDescribeGroupResult_OtherAttributes
-
-var DescribeUserRequest = &sDescribeUserRequest
-var DescribeUserRequest_DirectoryId = &sDescribeUserRequest_DirectoryId
-var DescribeUserRequest_SAMAccountName = &sDescribeUserRequest_SAMAccountName
-var DescribeUserRequest_OtherAttributes = &sDescribeUserRequest_OtherAttributes
-var DescribeUserRequest_Realm = &sDescribeUserRequest_Realm
-
-var DescribeUserResult = &sDescribeUserResult
-var DescribeUserResult_DirectoryId = &sDescribeUserResult_DirectoryId
-var DescribeUserResult_Realm = &sDescribeUserResult_Realm
-var DescribeUserResult_SID = &sDescribeUserResult_SID
-var DescribeUserResult_SAMAccountName = &sDescribeUserResult_SAMAccountName
-var DescribeUserResult_DistinguishedName = &sDescribeUserResult_DistinguishedName
-var DescribeUserResult_UserPrincipalName = &sDescribeUserResult_UserPrincipalName
-var DescribeUserResult_EmailAddress = &sDescribeUserResult_EmailAddress
-var DescribeUserResult_GivenName = &sDescribeUserResult_GivenName
-var DescribeUserResult_Surname = &sDescribeUserResult_Surname
-var DescribeUserResult_Enabled = &sDescribeUserResult_Enabled
-var DescribeUserResult_OtherAttributes = &sDescribeUserResult_OtherAttributes
-
-var DisableUserRequest = &sDisableUserRequest
-var DisableUserRequest_DirectoryId = &sDisableUserRequest_DirectoryId
-var DisableUserRequest_SAMAccountName = &sDisableUserRequest_SAMAccountName
-var DisableUserRequest_ClientToken = &sDisableUserRequest_ClientToken
-
-var DisableUserResult = &sDisableUserResult
-
-var ListGroupMembersRequest = &sListGroupMembersRequest
-var ListGroupMembersRequest_DirectoryId = &sListGroupMembersRequest_DirectoryId
-var ListGroupMembersRequest_Realm = &sListGroupMembersRequest_Realm
-var ListGroupMembersRequest_MemberRealm = &sListGroupMembersRequest_MemberRealm
-var ListGroupMembersRequest_SAMAccountName = &sListGroupMembersRequest_SAMAccountName
-var ListGroupMembersRequest_NextToken = &sListGroupMembersRequest_NextToken
-var ListGroupMembersRequest_MaxResults = &sListGroupMembersRequest_MaxResults
-
-var ListGroupMembersResult = &sListGroupMembersResult
-var ListGroupMembersResult_DirectoryId = &sListGroupMembersResult_DirectoryId
-var ListGroupMembersResult_Realm = &sListGroupMembersResult_Realm
-var ListGroupMembersResult_MemberRealm = &sListGroupMembersResult_MemberRealm
-var ListGroupMembersResult_Members = &sListGroupMembersResult_Members
-var ListGroupMembersResult_NextToken = &sListGroupMembersResult_NextToken
-
-var ListGroupsForMemberRequest = &sListGroupsForMemberRequest
-var ListGroupsForMemberRequest_DirectoryId = &sListGroupsForMemberRequest_DirectoryId
-var ListGroupsForMemberRequest_Realm = &sListGroupsForMemberRequest_Realm
-var ListGroupsForMemberRequest_MemberRealm = &sListGroupsForMemberRequest_MemberRealm
-var ListGroupsForMemberRequest_SAMAccountName = &sListGroupsForMemberRequest_SAMAccountName
-var ListGroupsForMemberRequest_NextToken = &sListGroupsForMemberRequest_NextToken
-var ListGroupsForMemberRequest_MaxResults = &sListGroupsForMemberRequest_MaxResults
-
-var ListGroupsForMemberResult = &sListGroupsForMemberResult
-var ListGroupsForMemberResult_DirectoryId = &sListGroupsForMemberResult_DirectoryId
-var ListGroupsForMemberResult_Realm = &sListGroupsForMemberResult_Realm
-var ListGroupsForMemberResult_MemberRealm = &sListGroupsForMemberResult_MemberRealm
-var ListGroupsForMemberResult_Groups = &sListGroupsForMemberResult_Groups
-var ListGroupsForMemberResult_NextToken = &sListGroupsForMemberResult_NextToken
-
-var ListGroupsRequest = &sListGroupsRequest
-var ListGroupsRequest_DirectoryId = &sListGroupsRequest_DirectoryId
-var ListGroupsRequest_Realm = &sListGroupsRequest_Realm
-var ListGroupsRequest_NextToken = &sListGroupsRequest_NextToken
-var ListGroupsRequest_MaxResults = &sListGroupsRequest_MaxResults
-
-var ListGroupsResult = &sListGroupsResult
-var ListGroupsResult_DirectoryId = &sListGroupsResult_DirectoryId
-var ListGroupsResult_Realm = &sListGroupsResult_Realm
-var ListGroupsResult_Groups = &sListGroupsResult_Groups
-var ListGroupsResult_NextToken = &sListGroupsResult_NextToken
-
-var ListUsersRequest = &sListUsersRequest
-var ListUsersRequest_DirectoryId = &sListUsersRequest_DirectoryId
-var ListUsersRequest_Realm = &sListUsersRequest_Realm
-var ListUsersRequest_NextToken = &sListUsersRequest_NextToken
-var ListUsersRequest_MaxResults = &sListUsersRequest_MaxResults
-
-var ListUsersResult = &sListUsersResult
-var ListUsersResult_DirectoryId = &sListUsersResult_DirectoryId
-var ListUsersResult_Realm = &sListUsersResult_Realm
-var ListUsersResult_Users = &sListUsersResult_Users
-var ListUsersResult_NextToken = &sListUsersResult_NextToken
-
-var RemoveGroupMemberRequest = &sRemoveGroupMemberRequest
-var RemoveGroupMemberRequest_DirectoryId = &sRemoveGroupMemberRequest_DirectoryId
-var RemoveGroupMemberRequest_GroupName = &sRemoveGroupMemberRequest_GroupName
-var RemoveGroupMemberRequest_MemberName = &sRemoveGroupMemberRequest_MemberName
-var RemoveGroupMemberRequest_MemberRealm = &sRemoveGroupMemberRequest_MemberRealm
-var RemoveGroupMemberRequest_ClientToken = &sRemoveGroupMemberRequest_ClientToken
-
-var RemoveGroupMemberResult = &sRemoveGroupMemberResult
-
-var SearchGroupsRequest = &sSearchGroupsRequest
-var SearchGroupsRequest_DirectoryId = &sSearchGroupsRequest_DirectoryId
-var SearchGroupsRequest_SearchString = &sSearchGroupsRequest_SearchString
-var SearchGroupsRequest_SearchAttributes = &sSearchGroupsRequest_SearchAttributes
-var SearchGroupsRequest_Realm = &sSearchGroupsRequest_Realm
-var SearchGroupsRequest_NextToken = &sSearchGroupsRequest_NextToken
-var SearchGroupsRequest_MaxResults = &sSearchGroupsRequest_MaxResults
-
-var SearchGroupsResult = &sSearchGroupsResult
-var SearchGroupsResult_DirectoryId = &sSearchGroupsResult_DirectoryId
-var SearchGroupsResult_Realm = &sSearchGroupsResult_Realm
-var SearchGroupsResult_Groups = &sSearchGroupsResult_Groups
-var SearchGroupsResult_NextToken = &sSearchGroupsResult_NextToken
-
-var SearchUsersRequest = &sSearchUsersRequest
-var SearchUsersRequest_DirectoryId = &sSearchUsersRequest_DirectoryId
-var SearchUsersRequest_Realm = &sSearchUsersRequest_Realm
-var SearchUsersRequest_SearchString = &sSearchUsersRequest_SearchString
-var SearchUsersRequest_SearchAttributes = &sSearchUsersRequest_SearchAttributes
-var SearchUsersRequest_NextToken = &sSearchUsersRequest_NextToken
-var SearchUsersRequest_MaxResults = &sSearchUsersRequest_MaxResults
-
-var SearchUsersResult = &sSearchUsersResult
-var SearchUsersResult_DirectoryId = &sSearchUsersResult_DirectoryId
-var SearchUsersResult_Realm = &sSearchUsersResult_Realm
-var SearchUsersResult_Users = &sSearchUsersResult_Users
-var SearchUsersResult_NextToken = &sSearchUsersResult_NextToken
-
-var UpdateGroupRequest = &sUpdateGroupRequest
-var UpdateGroupRequest_DirectoryId = &sUpdateGroupRequest_DirectoryId
-var UpdateGroupRequest_SAMAccountName = &sUpdateGroupRequest_SAMAccountName
-var UpdateGroupRequest_GroupType = &sUpdateGroupRequest_GroupType
-var UpdateGroupRequest_GroupScope = &sUpdateGroupRequest_GroupScope
-var UpdateGroupRequest_OtherAttributes = &sUpdateGroupRequest_OtherAttributes
-var UpdateGroupRequest_UpdateType = &sUpdateGroupRequest_UpdateType
-var UpdateGroupRequest_ClientToken = &sUpdateGroupRequest_ClientToken
-
-var UpdateGroupResult = &sUpdateGroupResult
-
-var UpdateUserRequest = &sUpdateUserRequest
-var UpdateUserRequest_DirectoryId = &sUpdateUserRequest_DirectoryId
-var UpdateUserRequest_SAMAccountName = &sUpdateUserRequest_SAMAccountName
-var UpdateUserRequest_EmailAddress = &sUpdateUserRequest_EmailAddress
-var UpdateUserRequest_GivenName = &sUpdateUserRequest_GivenName
-var UpdateUserRequest_Surname = &sUpdateUserRequest_Surname
-var UpdateUserRequest_OtherAttributes = &sUpdateUserRequest_OtherAttributes
-var UpdateUserRequest_UpdateType = &sUpdateUserRequest_UpdateType
-var UpdateUserRequest_ClientToken = &sUpdateUserRequest_ClientToken
-
-var UpdateUserResult = &sUpdateUserResult
-
-var DirectoryServiceData = &smithy.ServiceSchema{Schema: &s_DirectoryServiceData, Version: "2023-05-31"}
+var sPXDU = s(&iPXDU, nil, &t1, kO, &ePXDU)
+var sPU5s = s(&iPU5s, nil, &t2, kO, &ePU5s)
+var sasjA = s(&iasjA, nil, &t3, kO, &easjA)
+var sbPfK = s(&ibPfK, nil, &t4, kO, &ebPfK)
+var sP3Ut = s(&iP3Ut, nil, &t5, kO, &eP3Ut)
+var sG3Qd = s(&iG3Qd, nil, &t6, kO, &eG3Qd)
+var swxcZ = s(&iwxcZ, nil, &t7, kO, &ewxcZ)
+var stOPI = s(&itOPI, nil, &t8, kO, &etOPI)
+var sA1iQ = s(&iA1iQ, nil, &t9, kO, &eA1iQ)
+var sS8kT = s(&iS8kT, nil, &t10, kO, &eS8kT)
+var stUzE = s(&itUzE, nil, &t11, kO, &etUzE)
+var sTUME = s(&iTUME, nil, &t12, kO, &eTUME)
+var sem2L = s(&iem2L, nil, &t13, kO, &eem2L)
+var sUcOM = s(&iUcOM, nil, &t14, kO, &eUcOM)
+var sEhpC = s(&iEhpC, nil, &t15, kO, &eEhpC)
+var sn7Qa = s(&in7Qa, nil, &t16, kO, &en7Qa)
+var sI4rJ = s(&iI4rJ, nil, &t17, kO, &eI4rJ)
+var s7S7A = s(&i7S7A, nil, &t18, kV, &e7S7A)
+var srhKV = s(&irhKV, &mrhKV, &t19, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sSATV = f("Reason", &ikBVA, &mkBVA, nil, ke, &eSATV)
+var skBVA = s(&ikBVA, &mkBVA, nil, ke, &ekBVA)
+var sZJNI = f("IAM_AUTH", &pUnit, nil, nil, kT, &eZJNI)
+var s2YYH = f("DIRECTORY_AUTH", &pUnit, nil, nil, kT, &e2YYH)
+var sT2KO = f("DATA_DISABLED", &pUnit, nil, nil, kT, &eT2KO)
+var sOwgy = s(&iOwgy, &mOwgy, nil, kM, &eOwgy)
+var s33l8 = f("key", &iKq2u, nil, nil, ks, &e33l8)
+var sIOXc = f("value", &iVNik, &mVNik, nil, kU, &eIOXc)
+var sVNik = s(&iVNik, &mVNik, nil, kU, &eVNik)
+var sZ7HO = f("S", &ikobQ, nil, &t20, ks, &eZ7HO)
+var sC0q3 = f("N", &iVY3s, nil, &t20, kl, &eC0q3)
+var s2kyu = f("BOOL", &i6AJu, nil, &t20, kz, &e2kyu)
+var s45t4 = f("SS", &iEiFK, &mEiFK, &t20, kL, &e45t4)
+var s6AJu = s(&i6AJu, nil, &t21, kz, &e6AJu)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t22, kT, &erXRE)
+var sNc7w = f("Message", &i9iqi, nil, nil, ks, &eNc7w)
+var sPvzt = s(&iPvzt, nil, nil, ks, &ePvzt)
+var sKmvW = s(&iKmvW, &mKmvW, &t23, kT, &eKmvW)
+var s3HxG = f("Message", &i9iqi, nil, nil, ks, &e3HxG)
+var sPqpT = f("Reason", &iNiMx, &mNiMx, nil, ke, &ePqpT)
+var sNiMx = s(&iNiMx, &mNiMx, nil, ke, &eNiMx)
+var s4YDv = f("INVALID_DIRECTORY_STATE", &pUnit, nil, nil, kT, &e4YDv)
+var sjRrA = f("DIRECTORY_TIMEOUT", &pUnit, nil, nil, kT, &ejRrA)
+var sqSLe = f("DIRECTORY_RESOURCES_EXCEEDED", &pUnit, nil, nil, kT, &eqSLe)
+var s3jLO = f("NO_DISK_SPACE", &pUnit, nil, nil, kT, &e3jLO)
+var srwhY = f("TRUST_AUTH_FAILURE", &pUnit, nil, nil, kT, &erwhY)
+var s3U0N = s(&i3U0N, nil, &t21, ks, &e3U0N)
+var sjfig = s(&ijfig, nil, &t21, ks, &ejfig)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sjT6D = s(&ijT6D, nil, &t21, ks, &ejT6D)
+var sNoon = s(&iNoon, &mNoon, nil, kT, &eNoon)
+var szpMT = f("SID", &iBmi5, nil, nil, ks, &ezpMT)
+var sGtg3 = f("SAMAccountName", &iqcZb, nil, nil, ks, &eGtg3)
+var sfSwA = f("DistinguishedName", &i3U0N, nil, &t20, ks, &efSwA)
+var s84Xc = f("GroupType", &icYXy, &mcYXy, nil, ke, &e84Xc)
+var s01SY = f("GroupScope", &i8K7q, &m8K7q, nil, ke, &e01SY)
+var souqY = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &eouqY)
+var sGGLC = s(&iGGLC, &mGGLC, nil, kL, &eGGLC)
+var sJTKe = f("member", &iNoon, &mNoon, nil, kT, &eJTKe)
+var sqcZb = s(&iqcZb, nil, nil, ks, &eqcZb)
+var s8K7q = s(&i8K7q, &m8K7q, nil, ke, &e8K7q)
+var sj4Ju = f("DOMAIN_LOCAL", &pUnit, nil, nil, kT, &ej4Ju)
+var s3R0K = f("GLOBAL", &pUnit, nil, nil, kT, &e3R0K)
+var sLE0G = f("UNIVERSAL", &pUnit, nil, nil, kT, &eLE0G)
+var sM9Lk = f("BUILTIN_LOCAL", &pUnit, nil, nil, kT, &eM9Lk)
+var sZilx = s(&iZilx, &mZilx, nil, kT, &eZilx)
+var sjSZQ = f("SID", &iBmi5, nil, nil, ks, &ejSZQ)
+var sopSg = f("SAMAccountName", &iqcZb, nil, nil, ks, &eopSg)
+var suURY = f("GroupType", &icYXy, &mcYXy, nil, ke, &euURY)
+var ssYTf = f("GroupScope", &i8K7q, &m8K7q, nil, ke, &esYTf)
+var sp399 = s(&ip399, &mp399, nil, kL, &ep399)
+var sjxjq = f("member", &iZilx, &mZilx, nil, kT, &ejxjq)
+var scYXy = s(&icYXy, &mcYXy, nil, ke, &ecYXy)
+var sjrwl = f("DISTRIBUTION", &pUnit, nil, nil, kT, &ejrwl)
+var spVNu = f("SECURITY", &pUnit, nil, nil, kT, &epVNu)
+var sw1MU = s(&iw1MU, &mw1MU, &t24, kT, &ew1MU)
+var svx6u = f("Message", &i9iqi, nil, nil, ks, &evx6u)
+var sKq2u = s(&iKq2u, nil, nil, ks, &eKq2u)
+var sk5rG = s(&ik5rG, &mk5rG, nil, kL, &ek5rG)
+var shD2t = f("member", &iKq2u, nil, nil, ks, &ehD2t)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sXYLH = s(&iXYLH, &mXYLH, nil, kT, &eXYLH)
+var s5nN5 = f("SID", &iBmi5, nil, nil, ks, &e5nN5)
+var sFtSv = f("SAMAccountName", &iHRN4, nil, nil, ks, &eFtSv)
+var sFdaU = f("MemberType", &iuztJ, &muztJ, nil, ke, &eFdaU)
+var sZTCq = s(&iZTCq, &mZTCq, nil, kL, &eZTCq)
+var srij9 = f("member", &iXYLH, &mXYLH, nil, kT, &erij9)
+var sHRN4 = s(&iHRN4, nil, nil, ks, &eHRN4)
+var suztJ = s(&iuztJ, &muztJ, nil, ke, &euztJ)
+var sareX = f("USER", &pUnit, nil, nil, kT, &eareX)
+var swcSy = f("GROUP", &pUnit, nil, nil, kT, &ewcSy)
+var sYHi4 = f("COMPUTER", &pUnit, nil, nil, kT, &eYHi4)
+var sEW8R = s(&iEW8R, nil, &t21, ks, &eEW8R)
+var sVY3s = s(&iVY3s, nil, &t21, kl, &eVY3s)
+var s4usT = s(&i4usT, nil, nil, ks, &e4usT)
+var svunP = s(&ivunP, &mvunP, &t25, kT, &evunP)
+var sYgrR = f("Message", &i9iqi, nil, nil, ks, &eYgrR)
+var sN4nk = s(&iN4nk, nil, &t21, ks, &eN4nk)
+var sBmi5 = s(&iBmi5, nil, nil, ks, &eBmi5)
+var skobQ = s(&ikobQ, nil, &t21, ks, &ekobQ)
+var sEiFK = s(&iEiFK, &mEiFK, &t21, kL, &eEiFK)
+var smYP7 = f("member", &ikobQ, nil, &t20, ks, &emYP7)
+var sgn1j = s(&ign1j, nil, &t21, ks, &egn1j)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var smGb8 = f("Message", &i9iqi, nil, nil, ks, &emGb8)
+var sYM1G = f("RetryAfterSeconds", &pInteger, nil, &t27, ki, &eYM1G)
+var sIfkW = s(&iIfkW, &mIfkW, nil, ke, &eIfkW)
+var sO3Ye = f("ADD", &pUnit, nil, nil, kT, &eO3Ye)
+var siM3J = f("REPLACE", &pUnit, nil, nil, kT, &eiM3J)
+var skgjA = f("REMOVE", &pUnit, nil, nil, kT, &ekgjA)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sFmQ1 = f("SID", &iBmi5, nil, nil, ks, &eFmQ1)
+var sMW8R = f("SAMAccountName", &ic8tB, nil, nil, ks, &eMW8R)
+var sCt7n = f("DistinguishedName", &i3U0N, nil, &t20, ks, &eCt7n)
+var soBuG = f("UserPrincipalName", &ihKoc, nil, &t20, ks, &eoBuG)
+var sPEyE = f("EmailAddress", &ijfig, nil, &t20, ks, &ePEyE)
+var s5p9n = f("GivenName", &ijT6D, nil, &t20, ks, &e5p9n)
+var sIEbW = f("Surname", &ign1j, nil, &t20, ks, &eIEbW)
+var sjT0X = f("Enabled", &pBoolean, nil, nil, kz, &ejT0X)
+var s8QAB = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &e8QAB)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &iv4Z4, &mv4Z4, nil, kT, &eqH6q)
+var sc8tB = s(&ic8tB, nil, nil, ks, &ec8tB)
+var shKoc = s(&ihKoc, nil, &t21, ks, &ehKoc)
+var sZY7H = s(&iZY7H, &mZY7H, nil, kT, &eZY7H)
+var sKLpF = f("SID", &iBmi5, nil, nil, ks, &eKLpF)
+var sVauo = f("SAMAccountName", &ic8tB, nil, nil, ks, &eVauo)
+var sEP0P = f("GivenName", &ijT6D, nil, &t20, ks, &eEP0P)
+var srzf2 = f("Surname", &ign1j, nil, &t20, ks, &erzf2)
+var sVSaa = f("Enabled", &pBoolean, nil, nil, kz, &eVSaa)
+var s7Vzc = s(&i7Vzc, &m7Vzc, nil, kL, &e7Vzc)
+var scDbr = f("member", &iZY7H, &mZY7H, nil, kT, &ecDbr)
+var sOfYK = s(&iOfYK, &mOfYK, &t23, kT, &eOfYK)
+var sd9Ix = f("Message", &i9iqi, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var saTXy = f("INVALID_REALM", &pUnit, nil, nil, kT, &eaTXy)
+var sZ9pQ = f("INVALID_DIRECTORY_TYPE", &pUnit, nil, nil, kT, &eZ9pQ)
+var sryyI = f("INVALID_SECONDARY_REGION", &pUnit, nil, nil, kT, &eryyI)
+var scy06 = f("INVALID_NEXT_TOKEN", &pUnit, nil, nil, kT, &ecy06)
+var sjffy = f("INVALID_ATTRIBUTE_VALUE", &pUnit, nil, nil, kT, &ejffy)
+var sT7p9 = f("INVALID_ATTRIBUTE_NAME", &pUnit, nil, nil, kT, &eT7p9)
+var scWzj = f("INVALID_ATTRIBUTE_FOR_USER", &pUnit, nil, nil, kT, &ecWzj)
+var sNnwz = f("INVALID_ATTRIBUTE_FOR_GROUP", &pUnit, nil, nil, kT, &eNnwz)
+var sp8ez = f("INVALID_ATTRIBUTE_FOR_SEARCH", &pUnit, nil, nil, kT, &ep8ez)
+var sXHAq = f("INVALID_ATTRIBUTE_FOR_MODIFY", &pUnit, nil, nil, kT, &eXHAq)
+var sHrSg = f("DUPLICATE_ATTRIBUTE", &pUnit, nil, nil, kT, &eHrSg)
+var scGpg = f("MISSING_ATTRIBUTE", &pUnit, nil, nil, kT, &ecGpg)
+var sYXsh = f("ATTRIBUTE_EXISTS", &pUnit, nil, nil, kT, &eYXsh)
+var sUxuQ = f("LDAP_SIZE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eUxuQ)
+var sFGWF = f("LDAP_UNSUPPORTED_OPERATION", &pUnit, nil, nil, kT, &eFGWF)
+var s6BJ0 = s(&i6BJ0, &m6BJ0, nil, kT, &e6BJ0)
+var s1etk = f("DirectoryId", &iPvzt, nil, &t28, ks, &e1etk)
+var s14UY = f("GroupName", &iqcZb, nil, nil, ks, &e14UY)
+var sTtKp = f("MemberName", &iHRN4, nil, nil, ks, &eTtKp)
+var sQ3yd = f("MemberRealm", &i4usT, nil, nil, ks, &eQ3yd)
+var sktUV = f("ClientToken", &iMQq9, nil, nil, ks, &ektUV)
+var sQAYs = s(&iQAYs, nil, nil, kT, &eQAYs)
+var srbql = s(&irbql, &mrbql, nil, kT, &erbql)
+var sbjFB = f("DirectoryId", &iPvzt, nil, &t28, ks, &ebjFB)
+var sXjdt = f("SAMAccountName", &iqcZb, nil, nil, ks, &eXjdt)
+var sTpgC = f("GroupType", &icYXy, &mcYXy, nil, ke, &eTpgC)
+var sB2NI = f("GroupScope", &i8K7q, &m8K7q, nil, ke, &eB2NI)
+var s1KVA = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &e1KVA)
+var sdBt6 = f("ClientToken", &iMQq9, nil, nil, ks, &edBt6)
+var smnDz = s(&imnDz, &mmnDz, nil, kT, &emnDz)
+var se5Zv = f("DirectoryId", &iPvzt, nil, nil, ks, &ee5Zv)
+var sruqQ = f("SAMAccountName", &iqcZb, nil, nil, ks, &eruqQ)
+var s8t4d = f("SID", &iBmi5, nil, nil, ks, &e8t4d)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var sptq1 = f("DirectoryId", &iPvzt, nil, &t28, ks, &eptq1)
+var sCWfH = f("SAMAccountName", &ic8tB, nil, nil, ks, &eCWfH)
+var s18xS = f("EmailAddress", &ijfig, nil, &t20, ks, &e18xS)
+var sJuRB = f("GivenName", &ijT6D, nil, &t20, ks, &eJuRB)
+var sQUwl = f("Surname", &ign1j, nil, &t20, ks, &eQUwl)
+var s5MFd = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &e5MFd)
+var shhXp = f("ClientToken", &iMQq9, nil, nil, ks, &ehhXp)
+var st82x = s(&it82x, &mt82x, nil, kT, &et82x)
+var sjXYK = f("DirectoryId", &iPvzt, nil, nil, ks, &ejXYK)
+var svsfi = f("SID", &iBmi5, nil, nil, ks, &evsfi)
+var sQroJ = f("SAMAccountName", &ic8tB, nil, nil, ks, &eQroJ)
+var s2WgV = s(&i2WgV, &m2WgV, nil, kT, &e2WgV)
+var sdJti = f("DirectoryId", &iPvzt, nil, &t28, ks, &edJti)
+var sTLDV = f("SAMAccountName", &iqcZb, nil, nil, ks, &eTLDV)
+var sfiHl = f("ClientToken", &iMQq9, nil, nil, ks, &efiHl)
+var sP8zX = s(&iP8zX, nil, nil, kT, &eP8zX)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var s6sXk = f("DirectoryId", &iPvzt, nil, &t28, ks, &e6sXk)
+var sWOQd = f("SAMAccountName", &ic8tB, nil, nil, ks, &eWOQd)
+var szCX0 = f("ClientToken", &iMQq9, nil, nil, ks, &ezCX0)
+var sS2kC = s(&iS2kC, nil, nil, kT, &eS2kC)
+var sHQ9N = s(&iHQ9N, &mHQ9N, nil, kT, &eHQ9N)
+var sitwu = f("DirectoryId", &iPvzt, nil, &t28, ks, &eitwu)
+var sp5gs = f("Realm", &i4usT, nil, nil, ks, &ep5gs)
+var sjMZC = f("SAMAccountName", &iqcZb, nil, nil, ks, &ejMZC)
+var sxzWH = f("OtherAttributes", &ik5rG, &mk5rG, nil, kL, &exzWH)
+var svNAh = s(&ivNAh, &mvNAh, nil, kT, &evNAh)
+var ssw45 = f("DirectoryId", &iPvzt, nil, nil, ks, &esw45)
+var sBYPL = f("Realm", &i4usT, nil, nil, ks, &eBYPL)
+var seqUv = f("SID", &iBmi5, nil, nil, ks, &eeqUv)
+var sl0cT = f("SAMAccountName", &iqcZb, nil, nil, ks, &el0cT)
+var sKJD6 = f("DistinguishedName", &i3U0N, nil, &t20, ks, &eKJD6)
+var sVZQC = f("GroupType", &icYXy, &mcYXy, nil, ke, &eVZQC)
+var shSko = f("GroupScope", &i8K7q, &m8K7q, nil, ke, &ehSko)
+var sqxDp = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &eqxDp)
+var sfXMS = s(&ifXMS, &mfXMS, nil, kT, &efXMS)
+var slvXS = f("DirectoryId", &iPvzt, nil, &t28, ks, &elvXS)
+var s3gJJ = f("SAMAccountName", &ic8tB, nil, nil, ks, &e3gJJ)
+var sfFmJ = f("OtherAttributes", &ik5rG, &mk5rG, nil, kL, &efFmJ)
+var siMWy = f("Realm", &i4usT, nil, nil, ks, &eiMWy)
+var srJce = s(&irJce, &mrJce, nil, kT, &erJce)
+var sES77 = f("DirectoryId", &iPvzt, nil, nil, ks, &eES77)
+var sVRQY = f("Realm", &i4usT, nil, nil, ks, &eVRQY)
+var sZJVL = f("SID", &iBmi5, nil, nil, ks, &eZJVL)
+var s0dVP = f("SAMAccountName", &ic8tB, nil, nil, ks, &e0dVP)
+var sc47Q = f("DistinguishedName", &i3U0N, nil, &t20, ks, &ec47Q)
+var sskX9 = f("UserPrincipalName", &ihKoc, nil, &t20, ks, &eskX9)
+var sITpb = f("EmailAddress", &ijfig, nil, &t20, ks, &eITpb)
+var sA54O = f("GivenName", &ijT6D, nil, &t20, ks, &eA54O)
+var s9xMQ = f("Surname", &ign1j, nil, &t20, ks, &e9xMQ)
+var sHzr7 = f("Enabled", &pBoolean, nil, nil, kz, &eHzr7)
+var s2at9 = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &e2at9)
+var szvVF = s(&izvVF, &mzvVF, nil, kT, &ezvVF)
+var sDqiE = f("DirectoryId", &iPvzt, nil, &t28, ks, &eDqiE)
+var sjAVr = f("SAMAccountName", &ic8tB, nil, nil, ks, &ejAVr)
+var sUwH2 = f("ClientToken", &iMQq9, nil, nil, ks, &eUwH2)
+var saYFy = s(&iaYFy, nil, nil, kT, &eaYFy)
+var swiXI = s(&iwiXI, &mwiXI, nil, kT, &ewiXI)
+var smLSM = f("DirectoryId", &iPvzt, nil, &t28, ks, &emLSM)
+var sN4GW = f("Realm", &i4usT, nil, nil, ks, &eN4GW)
+var s1HTR = f("MemberRealm", &i4usT, nil, nil, ks, &e1HTR)
+var sVtPs = f("SAMAccountName", &iqcZb, nil, nil, ks, &eVtPs)
+var svPxN = f("NextToken", &iEW8R, nil, &t20, ks, &evPxN)
+var saxkg = f("MaxResults", &iXYwW, nil, nil, ki, &eaxkg)
+var sYT5m = s(&iYT5m, &mYT5m, nil, kT, &eYT5m)
+var sI0nP = f("DirectoryId", &iPvzt, nil, nil, ks, &eI0nP)
+var s4S0P = f("Realm", &i4usT, nil, nil, ks, &e4S0P)
+var sDEpH = f("MemberRealm", &i4usT, nil, nil, ks, &eDEpH)
+var sXCeM = f("Members", &iZTCq, &mZTCq, nil, kL, &eXCeM)
+var sjzDd = f("NextToken", &iEW8R, nil, &t20, ks, &ejzDd)
+var s0Enz = s(&i0Enz, &m0Enz, nil, kT, &e0Enz)
+var sf3Es = f("DirectoryId", &iPvzt, nil, &t28, ks, &ef3Es)
+var sFBHr = f("Realm", &i4usT, nil, nil, ks, &eFBHr)
+var snzdj = f("MemberRealm", &i4usT, nil, nil, ks, &enzdj)
+var sxnMB = f("SAMAccountName", &iHRN4, nil, nil, ks, &exnMB)
+var s973n = f("NextToken", &iEW8R, nil, &t20, ks, &e973n)
+var s4LMP = f("MaxResults", &iXYwW, nil, nil, ki, &e4LMP)
+var sRuBM = s(&iRuBM, &mRuBM, nil, kT, &eRuBM)
+var stxg4 = f("DirectoryId", &iPvzt, nil, nil, ks, &etxg4)
+var s8k83 = f("Realm", &i4usT, nil, nil, ks, &e8k83)
+var s1xKs = f("MemberRealm", &i4usT, nil, nil, ks, &e1xKs)
+var ssM5V = f("Groups", &ip399, &mp399, nil, kL, &esM5V)
+var s9GI1 = f("NextToken", &iEW8R, nil, &t20, ks, &e9GI1)
+var slRfA = s(&ilRfA, &mlRfA, nil, kT, &elRfA)
+var sjHKe = f("DirectoryId", &iPvzt, nil, &t28, ks, &ejHKe)
+var sWvm3 = f("Realm", &i4usT, nil, nil, ks, &eWvm3)
+var s7lZ6 = f("NextToken", &iEW8R, nil, &t20, ks, &e7lZ6)
+var sOPuV = f("MaxResults", &iXYwW, nil, nil, ki, &eOPuV)
+var spjPR = s(&ipjPR, &mpjPR, nil, kT, &epjPR)
+var s61uU = f("DirectoryId", &iPvzt, nil, nil, ks, &e61uU)
+var s4kTp = f("Realm", &i4usT, nil, nil, ks, &e4kTp)
+var sPmIF = f("Groups", &ip399, &mp399, nil, kL, &ePmIF)
+var sA81D = f("NextToken", &iEW8R, nil, &t20, ks, &eA81D)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var s0Pwy = f("DirectoryId", &iPvzt, nil, &t28, ks, &e0Pwy)
+var sQlGY = f("Realm", &i4usT, nil, nil, ks, &eQlGY)
+var sajtk = f("NextToken", &iEW8R, nil, &t20, ks, &eajtk)
+var sCXLK = f("MaxResults", &iXYwW, nil, nil, ki, &eCXLK)
+var sa7lf = s(&ia7lf, &ma7lf, nil, kT, &ea7lf)
+var sxPv0 = f("DirectoryId", &iPvzt, nil, nil, ks, &exPv0)
+var sDF67 = f("Realm", &i4usT, nil, nil, ks, &eDF67)
+var s3roS = f("Users", &i7Vzc, &m7Vzc, nil, kL, &e3roS)
+var s59lb = f("NextToken", &iEW8R, nil, &t20, ks, &e59lb)
+var srCdL = s(&irCdL, &mrCdL, nil, kT, &erCdL)
+var s5t5q = f("DirectoryId", &iPvzt, nil, &t28, ks, &e5t5q)
+var sZh4b = f("GroupName", &iqcZb, nil, nil, ks, &eZh4b)
+var sO9cs = f("MemberName", &iHRN4, nil, nil, ks, &eO9cs)
+var s0tPn = f("MemberRealm", &i4usT, nil, nil, ks, &e0tPn)
+var shLys = f("ClientToken", &iMQq9, nil, nil, ks, &ehLys)
+var sATQm = s(&iATQm, nil, nil, kT, &eATQm)
+var s4IyV = s(&i4IyV, &m4IyV, nil, kT, &e4IyV)
+var swB6v = f("DirectoryId", &iPvzt, nil, &t28, ks, &ewB6v)
+var syZXz = f("SearchString", &iN4nk, nil, &t20, ks, &eyZXz)
+var sAd8t = f("SearchAttributes", &ik5rG, &mk5rG, nil, kL, &eAd8t)
+var snd6C = f("Realm", &i4usT, nil, nil, ks, &end6C)
+var stoKB = f("NextToken", &iEW8R, nil, &t20, ks, &etoKB)
+var sV4S9 = f("MaxResults", &iXYwW, nil, nil, ki, &eV4S9)
+var sTUa8 = s(&iTUa8, &mTUa8, nil, kT, &eTUa8)
+var shvup = f("DirectoryId", &iPvzt, nil, nil, ks, &ehvup)
+var sGv0k = f("Realm", &i4usT, nil, nil, ks, &eGv0k)
+var sLYSO = f("Groups", &iGGLC, &mGGLC, nil, kL, &eLYSO)
+var sTYxz = f("NextToken", &iEW8R, nil, &t20, ks, &eTYxz)
+var sTZKQ = s(&iTZKQ, &mTZKQ, nil, kT, &eTZKQ)
+var sl4Bn = f("DirectoryId", &iPvzt, nil, &t28, ks, &el4Bn)
+var sxOuD = f("Realm", &i4usT, nil, nil, ks, &exOuD)
+var sHpLx = f("SearchString", &iN4nk, nil, &t20, ks, &eHpLx)
+var sJSBu = f("SearchAttributes", &ik5rG, &mk5rG, nil, kL, &eJSBu)
+var sCYOJ = f("NextToken", &iEW8R, nil, &t20, ks, &eCYOJ)
+var sVJ9t = f("MaxResults", &iXYwW, nil, nil, ki, &eVJ9t)
+var s0xFT = s(&i0xFT, &m0xFT, nil, kT, &e0xFT)
+var sGr0t = f("DirectoryId", &iPvzt, nil, nil, ks, &eGr0t)
+var sNMiY = f("Realm", &i4usT, nil, nil, ks, &eNMiY)
+var sMm0S = f("Users", &iPeUI, &mPeUI, nil, kL, &eMm0S)
+var suLYe = f("NextToken", &iEW8R, nil, &t20, ks, &euLYe)
+var spjV1 = s(&ipjV1, &mpjV1, nil, kT, &epjV1)
+var s7kqg = f("DirectoryId", &iPvzt, nil, &t28, ks, &e7kqg)
+var snUy4 = f("SAMAccountName", &iqcZb, nil, nil, ks, &enUy4)
+var s15BZ = f("GroupType", &icYXy, &mcYXy, nil, ke, &e15BZ)
+var scoV7 = f("GroupScope", &i8K7q, &m8K7q, nil, ke, &ecoV7)
+var smp0D = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &emp0D)
+var sZhlP = f("UpdateType", &iIfkW, &mIfkW, nil, ke, &eZhlP)
+var scnY4 = f("ClientToken", &iMQq9, nil, nil, ks, &ecnY4)
+var sjN9d = s(&ijN9d, nil, nil, kT, &ejN9d)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var s33gi = f("DirectoryId", &iPvzt, nil, &t28, ks, &e33gi)
+var scaeH = f("SAMAccountName", &ic8tB, nil, nil, ks, &ecaeH)
+var s2qdc = f("EmailAddress", &ijfig, nil, &t20, ks, &e2qdc)
+var sdtZu = f("GivenName", &ijT6D, nil, &t20, ks, &edtZu)
+var s9DPy = f("Surname", &ign1j, nil, &t20, ks, &e9DPy)
+var s3ssD = f("OtherAttributes", &iOwgy, &mOwgy, nil, kM, &e3ssD)
+var sS1ER = f("UpdateType", &iIfkW, &mIfkW, nil, ke, &eS1ER)
+var scoH4 = f("ClientToken", &iMQq9, nil, nil, ks, &ecoH4)
+var sP0V2 = s(&iP0V2, nil, nil, kT, &eP0V2)
+
+var AddGroupMember = &sPXDU
+
+var CreateGroup = &sPU5s
+
+var CreateUser = &sasjA
+
+var DeleteGroup = &sbPfK
+
+var DeleteUser = &sP3Ut
+
+var DescribeGroup = &sG3Qd
+
+var DescribeUser = &swxcZ
+
+var DisableUser = &stOPI
+
+var ListGroupMembers = &sA1iQ
+
+var ListGroups = &sS8kT
+
+var ListGroupsForMember = &stUzE
+
+var ListUsers = &sTUME
+
+var RemoveGroupMember = &sem2L
+
+var SearchGroups = &sUcOM
+
+var SearchUsers = &sEhpC
+
+var UpdateGroup = &sn7Qa
+
+var UpdateUser = &sI4rJ
+
+var _DirectoryServiceData = &s7S7A
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_Reason = &sSATV
+
+var AccessDeniedReason = &skBVA
+var AccessDeniedReason_IAM_AUTH = &sZJNI
+var AccessDeniedReason_DIRECTORY_AUTH = &s2YYH
+var AccessDeniedReason_DATA_DISABLED = &sT2KO
+
+var _Attributes = &sOwgy
+var _Attributes_key = &s33l8
+var _Attributes_value = &sIOXc
+
+var AttributeValue = &sVNik
+var AttributeValue_S = &sZ7HO
+var AttributeValue_N = &sC0q3
+var AttributeValue_BOOL = &s2kyu
+var AttributeValue_SS = &s45t4
+
+var _BooleanAttributeValue = &s6AJu
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _DirectoryId = &sPvzt
+
+var DirectoryUnavailableException = &sKmvW
+var DirectoryUnavailableException_Message = &s3HxG
+var DirectoryUnavailableException_Reason = &sPqpT
+
+var DirectoryUnavailableReason = &sNiMx
+var DirectoryUnavailableReason_INVALID_DIRECTORY_STATE = &s4YDv
+var DirectoryUnavailableReason_DIRECTORY_TIMEOUT = &sjRrA
+var DirectoryUnavailableReason_DIRECTORY_RESOURCES_EXCEEDED = &sqSLe
+var DirectoryUnavailableReason_NO_DISK_SPACE = &s3jLO
+var DirectoryUnavailableReason_TRUST_AUTH_FAILURE = &srwhY
+
+var _DistinguishedName = &s3U0N
+
+var _EmailAddress = &sjfig
+
+var _ExceptionMessage = &s9iqi
+
+var _GivenName = &sjT6D
+
+var Group = &sNoon
+var Group_SID = &szpMT
+var Group_SAMAccountName = &sGtg3
+var Group_DistinguishedName = &sfSwA
+var Group_GroupType = &s84Xc
+var Group_GroupScope = &s01SY
+var Group_OtherAttributes = &souqY
+
+var _GroupList = &sGGLC
+var _GroupList_member = &sJTKe
+
+var _GroupName = &sqcZb
+
+var GroupScope = &s8K7q
+var GroupScope_DOMAIN_LOCAL = &sj4Ju
+var GroupScope_GLOBAL = &s3R0K
+var GroupScope_UNIVERSAL = &sLE0G
+var GroupScope_BUILTIN_LOCAL = &sM9Lk
+
+var GroupSummary = &sZilx
+var GroupSummary_SID = &sjSZQ
+var GroupSummary_SAMAccountName = &sopSg
+var GroupSummary_GroupType = &suURY
+var GroupSummary_GroupScope = &ssYTf
+
+var _GroupSummaryList = &sp399
+var _GroupSummaryList_member = &sjxjq
+
+var GroupType = &scYXy
+var GroupType_DISTRIBUTION = &sjrwl
+var GroupType_SECURITY = &spVNu
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _LdapDisplayName = &sKq2u
+
+var _LdapDisplayNameList = &sk5rG
+var _LdapDisplayNameList_member = &shD2t
+
+var _MaxResults = &sXYwW
+
+var Member = &sXYLH
+var Member_SID = &s5nN5
+var Member_SAMAccountName = &sFtSv
+var Member_MemberType = &sFdaU
+
+var _MemberList = &sZTCq
+var _MemberList_member = &srij9
+
+var _MemberName = &sHRN4
+
+var MemberType = &suztJ
+var MemberType_USER = &sareX
+var MemberType_GROUP = &swcSy
+var MemberType_COMPUTER = &sYHi4
+
+var _NextToken = &sEW8R
+
+var _NumberAttributeValue = &sVY3s
+
+var _Realm = &s4usT
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _SearchString = &sN4nk
+
+var _SID = &sBmi5
+
+var _StringAttributeValue = &skobQ
+
+var _StringSetAttributeValue = &sEiFK
+var _StringSetAttributeValue_member = &smYP7
+
+var _Surname = &sgn1j
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var UpdateType = &sIfkW
+var UpdateType_ADD = &sO3Ye
+var UpdateType_REPLACE = &siM3J
+var UpdateType_REMOVE = &skgjA
+
+var User = &sv4Z4
+var User_SID = &sFmQ1
+var User_SAMAccountName = &sMW8R
+var User_DistinguishedName = &sCt7n
+var User_UserPrincipalName = &soBuG
+var User_EmailAddress = &sPEyE
+var User_GivenName = &s5p9n
+var User_Surname = &sIEbW
+var User_Enabled = &sjT0X
+var User_OtherAttributes = &s8QAB
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var _UserName = &sc8tB
+
+var _UserPrincipalName = &shKoc
+
+var UserSummary = &sZY7H
+var UserSummary_SID = &sKLpF
+var UserSummary_SAMAccountName = &sVauo
+var UserSummary_GivenName = &sEP0P
+var UserSummary_Surname = &srzf2
+var UserSummary_Enabled = &sVSaa
+
+var _UserSummaryList = &s7Vzc
+var _UserSummaryList_member = &scDbr
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_INVALID_REALM = &saTXy
+var ValidationExceptionReason_INVALID_DIRECTORY_TYPE = &sZ9pQ
+var ValidationExceptionReason_INVALID_SECONDARY_REGION = &sryyI
+var ValidationExceptionReason_INVALID_NEXT_TOKEN = &scy06
+var ValidationExceptionReason_INVALID_ATTRIBUTE_VALUE = &sjffy
+var ValidationExceptionReason_INVALID_ATTRIBUTE_NAME = &sT7p9
+var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_USER = &scWzj
+var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_GROUP = &sNnwz
+var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_SEARCH = &sp8ez
+var ValidationExceptionReason_INVALID_ATTRIBUTE_FOR_MODIFY = &sXHAq
+var ValidationExceptionReason_DUPLICATE_ATTRIBUTE = &sHrSg
+var ValidationExceptionReason_MISSING_ATTRIBUTE = &scGpg
+var ValidationExceptionReason_ATTRIBUTE_EXISTS = &sYXsh
+var ValidationExceptionReason_LDAP_SIZE_LIMIT_EXCEEDED = &sUxuQ
+var ValidationExceptionReason_LDAP_UNSUPPORTED_OPERATION = &sFGWF
+
+var AddGroupMemberRequest = &s6BJ0
+var AddGroupMemberRequest_DirectoryId = &s1etk
+var AddGroupMemberRequest_GroupName = &s14UY
+var AddGroupMemberRequest_MemberName = &sTtKp
+var AddGroupMemberRequest_MemberRealm = &sQ3yd
+var AddGroupMemberRequest_ClientToken = &sktUV
+
+var AddGroupMemberResult = &sQAYs
+
+var CreateGroupRequest = &srbql
+var CreateGroupRequest_DirectoryId = &sbjFB
+var CreateGroupRequest_SAMAccountName = &sXjdt
+var CreateGroupRequest_GroupType = &sTpgC
+var CreateGroupRequest_GroupScope = &sB2NI
+var CreateGroupRequest_OtherAttributes = &s1KVA
+var CreateGroupRequest_ClientToken = &sdBt6
+
+var CreateGroupResult = &smnDz
+var CreateGroupResult_DirectoryId = &se5Zv
+var CreateGroupResult_SAMAccountName = &sruqQ
+var CreateGroupResult_SID = &s8t4d
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_DirectoryId = &sptq1
+var CreateUserRequest_SAMAccountName = &sCWfH
+var CreateUserRequest_EmailAddress = &s18xS
+var CreateUserRequest_GivenName = &sJuRB
+var CreateUserRequest_Surname = &sQUwl
+var CreateUserRequest_OtherAttributes = &s5MFd
+var CreateUserRequest_ClientToken = &shhXp
+
+var CreateUserResult = &st82x
+var CreateUserResult_DirectoryId = &sjXYK
+var CreateUserResult_SID = &svsfi
+var CreateUserResult_SAMAccountName = &sQroJ
+
+var DeleteGroupRequest = &s2WgV
+var DeleteGroupRequest_DirectoryId = &sdJti
+var DeleteGroupRequest_SAMAccountName = &sTLDV
+var DeleteGroupRequest_ClientToken = &sfiHl
+
+var DeleteGroupResult = &sP8zX
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_DirectoryId = &s6sXk
+var DeleteUserRequest_SAMAccountName = &sWOQd
+var DeleteUserRequest_ClientToken = &szCX0
+
+var DeleteUserResult = &sS2kC
+
+var DescribeGroupRequest = &sHQ9N
+var DescribeGroupRequest_DirectoryId = &sitwu
+var DescribeGroupRequest_Realm = &sp5gs
+var DescribeGroupRequest_SAMAccountName = &sjMZC
+var DescribeGroupRequest_OtherAttributes = &sxzWH
+
+var DescribeGroupResult = &svNAh
+var DescribeGroupResult_DirectoryId = &ssw45
+var DescribeGroupResult_Realm = &sBYPL
+var DescribeGroupResult_SID = &seqUv
+var DescribeGroupResult_SAMAccountName = &sl0cT
+var DescribeGroupResult_DistinguishedName = &sKJD6
+var DescribeGroupResult_GroupType = &sVZQC
+var DescribeGroupResult_GroupScope = &shSko
+var DescribeGroupResult_OtherAttributes = &sqxDp
+
+var DescribeUserRequest = &sfXMS
+var DescribeUserRequest_DirectoryId = &slvXS
+var DescribeUserRequest_SAMAccountName = &s3gJJ
+var DescribeUserRequest_OtherAttributes = &sfFmJ
+var DescribeUserRequest_Realm = &siMWy
+
+var DescribeUserResult = &srJce
+var DescribeUserResult_DirectoryId = &sES77
+var DescribeUserResult_Realm = &sVRQY
+var DescribeUserResult_SID = &sZJVL
+var DescribeUserResult_SAMAccountName = &s0dVP
+var DescribeUserResult_DistinguishedName = &sc47Q
+var DescribeUserResult_UserPrincipalName = &sskX9
+var DescribeUserResult_EmailAddress = &sITpb
+var DescribeUserResult_GivenName = &sA54O
+var DescribeUserResult_Surname = &s9xMQ
+var DescribeUserResult_Enabled = &sHzr7
+var DescribeUserResult_OtherAttributes = &s2at9
+
+var DisableUserRequest = &szvVF
+var DisableUserRequest_DirectoryId = &sDqiE
+var DisableUserRequest_SAMAccountName = &sjAVr
+var DisableUserRequest_ClientToken = &sUwH2
+
+var DisableUserResult = &saYFy
+
+var ListGroupMembersRequest = &swiXI
+var ListGroupMembersRequest_DirectoryId = &smLSM
+var ListGroupMembersRequest_Realm = &sN4GW
+var ListGroupMembersRequest_MemberRealm = &s1HTR
+var ListGroupMembersRequest_SAMAccountName = &sVtPs
+var ListGroupMembersRequest_NextToken = &svPxN
+var ListGroupMembersRequest_MaxResults = &saxkg
+
+var ListGroupMembersResult = &sYT5m
+var ListGroupMembersResult_DirectoryId = &sI0nP
+var ListGroupMembersResult_Realm = &s4S0P
+var ListGroupMembersResult_MemberRealm = &sDEpH
+var ListGroupMembersResult_Members = &sXCeM
+var ListGroupMembersResult_NextToken = &sjzDd
+
+var ListGroupsForMemberRequest = &s0Enz
+var ListGroupsForMemberRequest_DirectoryId = &sf3Es
+var ListGroupsForMemberRequest_Realm = &sFBHr
+var ListGroupsForMemberRequest_MemberRealm = &snzdj
+var ListGroupsForMemberRequest_SAMAccountName = &sxnMB
+var ListGroupsForMemberRequest_NextToken = &s973n
+var ListGroupsForMemberRequest_MaxResults = &s4LMP
+
+var ListGroupsForMemberResult = &sRuBM
+var ListGroupsForMemberResult_DirectoryId = &stxg4
+var ListGroupsForMemberResult_Realm = &s8k83
+var ListGroupsForMemberResult_MemberRealm = &s1xKs
+var ListGroupsForMemberResult_Groups = &ssM5V
+var ListGroupsForMemberResult_NextToken = &s9GI1
+
+var ListGroupsRequest = &slRfA
+var ListGroupsRequest_DirectoryId = &sjHKe
+var ListGroupsRequest_Realm = &sWvm3
+var ListGroupsRequest_NextToken = &s7lZ6
+var ListGroupsRequest_MaxResults = &sOPuV
+
+var ListGroupsResult = &spjPR
+var ListGroupsResult_DirectoryId = &s61uU
+var ListGroupsResult_Realm = &s4kTp
+var ListGroupsResult_Groups = &sPmIF
+var ListGroupsResult_NextToken = &sA81D
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_DirectoryId = &s0Pwy
+var ListUsersRequest_Realm = &sQlGY
+var ListUsersRequest_NextToken = &sajtk
+var ListUsersRequest_MaxResults = &sCXLK
+
+var ListUsersResult = &sa7lf
+var ListUsersResult_DirectoryId = &sxPv0
+var ListUsersResult_Realm = &sDF67
+var ListUsersResult_Users = &s3roS
+var ListUsersResult_NextToken = &s59lb
+
+var RemoveGroupMemberRequest = &srCdL
+var RemoveGroupMemberRequest_DirectoryId = &s5t5q
+var RemoveGroupMemberRequest_GroupName = &sZh4b
+var RemoveGroupMemberRequest_MemberName = &sO9cs
+var RemoveGroupMemberRequest_MemberRealm = &s0tPn
+var RemoveGroupMemberRequest_ClientToken = &shLys
+
+var RemoveGroupMemberResult = &sATQm
+
+var SearchGroupsRequest = &s4IyV
+var SearchGroupsRequest_DirectoryId = &swB6v
+var SearchGroupsRequest_SearchString = &syZXz
+var SearchGroupsRequest_SearchAttributes = &sAd8t
+var SearchGroupsRequest_Realm = &snd6C
+var SearchGroupsRequest_NextToken = &stoKB
+var SearchGroupsRequest_MaxResults = &sV4S9
+
+var SearchGroupsResult = &sTUa8
+var SearchGroupsResult_DirectoryId = &shvup
+var SearchGroupsResult_Realm = &sGv0k
+var SearchGroupsResult_Groups = &sLYSO
+var SearchGroupsResult_NextToken = &sTYxz
+
+var SearchUsersRequest = &sTZKQ
+var SearchUsersRequest_DirectoryId = &sl4Bn
+var SearchUsersRequest_Realm = &sxOuD
+var SearchUsersRequest_SearchString = &sHpLx
+var SearchUsersRequest_SearchAttributes = &sJSBu
+var SearchUsersRequest_NextToken = &sCYOJ
+var SearchUsersRequest_MaxResults = &sVJ9t
+
+var SearchUsersResult = &s0xFT
+var SearchUsersResult_DirectoryId = &sGr0t
+var SearchUsersResult_Realm = &sNMiY
+var SearchUsersResult_Users = &sMm0S
+var SearchUsersResult_NextToken = &suLYe
+
+var UpdateGroupRequest = &spjV1
+var UpdateGroupRequest_DirectoryId = &s7kqg
+var UpdateGroupRequest_SAMAccountName = &snUy4
+var UpdateGroupRequest_GroupType = &s15BZ
+var UpdateGroupRequest_GroupScope = &scoV7
+var UpdateGroupRequest_OtherAttributes = &smp0D
+var UpdateGroupRequest_UpdateType = &sZhlP
+var UpdateGroupRequest_ClientToken = &scnY4
+
+var UpdateGroupResult = &sjN9d
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_DirectoryId = &s33gi
+var UpdateUserRequest_SAMAccountName = &scaeH
+var UpdateUserRequest_EmailAddress = &s2qdc
+var UpdateUserRequest_GivenName = &sdtZu
+var UpdateUserRequest_Surname = &s9DPy
+var UpdateUserRequest_OtherAttributes = &s3ssD
+var UpdateUserRequest_UpdateType = &sS1ER
+var UpdateUserRequest_ClientToken = &scoH4
+
+var UpdateUserResult = &sP0V2
+
+var DirectoryServiceData = &smithy.ServiceSchema{Schema: &s7S7A, Version: "2023-05-31"}

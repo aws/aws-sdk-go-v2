@@ -7,681 +7,606 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eListRealtimeContactAnalysisSegments                                      smithy.SchemaExtensions
-	e_AmazonConnectContactLens                                                smithy.SchemaExtensions
-	eAccessDeniedException                                                    smithy.SchemaExtensions
-	eAccessDeniedException_Message                                            smithy.SchemaExtensions
-	eAutomatedInteractionSummary                                              smithy.SchemaExtensions
-	eAutomatedInteractionSummary_Content                                      smithy.SchemaExtensions
-	eAutomatedInteractionSummary_Status                                       smithy.SchemaExtensions
-	eAutomatedInteractionSummary_FailureCode                                  smithy.SchemaExtensions
-	e_AutomatedInteractionSummaryContent                                      smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode                                   smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED                    smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES          smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION    smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode_INTERNAL_ERROR                    smithy.SchemaExtensions
-	eAutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE                 smithy.SchemaExtensions
-	eAutomatedInteractionSummaryStatus                                        smithy.SchemaExtensions
-	eAutomatedInteractionSummaryStatus_FAILED                                 smithy.SchemaExtensions
-	eAutomatedInteractionSummaryStatus_COMPLETED                              smithy.SchemaExtensions
-	eCategories                                                               smithy.SchemaExtensions
-	eCategories_MatchedCategories                                             smithy.SchemaExtensions
-	eCategories_MatchedDetails                                                smithy.SchemaExtensions
-	eCategories_InteractionStage                                              smithy.SchemaExtensions
-	eCategoriesAttributeAndCondition                                          smithy.SchemaExtensions
-	eCategoriesAttributeAndCondition_TagConditions                            smithy.SchemaExtensions
-	eCategoriesAttributeFilter                                                smithy.SchemaExtensions
-	eCategoriesAttributeFilter_OrConditions                                   smithy.SchemaExtensions
-	eCategoriesAttributeFilter_AndCondition                                   smithy.SchemaExtensions
-	eCategoriesAttributeFilter_TagCondition                                   smithy.SchemaExtensions
-	e_CategoriesAttributeOrConditionList                                      smithy.SchemaExtensions
-	e_CategoriesAttributeOrConditionList_member                               smithy.SchemaExtensions
-	eCategoryDetails                                                          smithy.SchemaExtensions
-	eCategoryDetails_PointsOfInterest                                         smithy.SchemaExtensions
-	eCategoryDetails_RuleId                                                   smithy.SchemaExtensions
-	e_CategoryName                                                            smithy.SchemaExtensions
-	e_CharacterOffset                                                         smithy.SchemaExtensions
-	eCharacterOffsets                                                         smithy.SchemaExtensions
-	eCharacterOffsets_BeginOffsetChar                                         smithy.SchemaExtensions
-	eCharacterOffsets_EndOffsetChar                                           smithy.SchemaExtensions
-	e_ContactId                                                               smithy.SchemaExtensions
-	eExtractedInformation                                                     smithy.SchemaExtensions
-	eExtractedInformation_ExtractionDefinitionId                              smithy.SchemaExtensions
-	eExtractedInformation_ExtractionDefinitionName                            smithy.SchemaExtensions
-	eExtractedInformation_ExtractionDefinitionDisplayLabel                    smithy.SchemaExtensions
-	eExtractedInformation_ExtractedValues                                     smithy.SchemaExtensions
-	eExtractedInformation_FailureCode                                         smithy.SchemaExtensions
-	eExtractedInformation_InteractionStage                                    smithy.SchemaExtensions
-	e_ExtractedInformationContent                                             smithy.SchemaExtensions
-	eExtractedInformationFailureCode                                          smithy.SchemaExtensions
-	eExtractedInformationFailureCode_QUOTA_EXCEEDED                           smithy.SchemaExtensions
-	eExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT        smithy.SchemaExtensions
-	eExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES                 smithy.SchemaExtensions
-	eExtractedInformationFailureCode_INTERNAL_ERROR                           smithy.SchemaExtensions
-	eExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY                 smithy.SchemaExtensions
-	eExtractedInformationValue                                                smithy.SchemaExtensions
-	eExtractedInformationValue_Content                                        smithy.SchemaExtensions
-	eExtractedInformationValue_PointsOfInterest                               smithy.SchemaExtensions
-	e_ExtractedInformationValues                                              smithy.SchemaExtensions
-	e_ExtractedInformationValues_member                                       smithy.SchemaExtensions
-	e_ExtractionDefinitionDisplayLabel                                        smithy.SchemaExtensions
-	e_ExtractionDefinitionId                                                  smithy.SchemaExtensions
-	e_ExtractionDefinitionName                                                smithy.SchemaExtensions
-	eInputType                                                                smithy.SchemaExtensions
-	eInputType_DTMF                                                           smithy.SchemaExtensions
-	eInputType_VOICE                                                          smithy.SchemaExtensions
-	e_InstanceId                                                              smithy.SchemaExtensions
-	eInteractionStage                                                         smithy.SchemaExtensions
-	eInteractionStage_AUTOMATED_INTERACTION                                   smithy.SchemaExtensions
-	eInteractionStage_AGENT_INTERACTION                                       smithy.SchemaExtensions
-	eInteractionStage_AFTER_CONTACT_WORK                                      smithy.SchemaExtensions
-	eInternalServiceException                                                 smithy.SchemaExtensions
-	eInternalServiceException_Message                                         smithy.SchemaExtensions
-	eInvalidRequestException                                                  smithy.SchemaExtensions
-	eInvalidRequestException_Message                                          smithy.SchemaExtensions
-	eIssueDetected                                                            smithy.SchemaExtensions
-	eIssueDetected_CharacterOffsets                                           smithy.SchemaExtensions
-	e_IssuesDetected                                                          smithy.SchemaExtensions
-	e_IssuesDetected_member                                                   smithy.SchemaExtensions
-	e_LanguageCode                                                            smithy.SchemaExtensions
-	e_MatchedCategories                                                       smithy.SchemaExtensions
-	e_MatchedCategories_member                                                smithy.SchemaExtensions
-	e_MatchedDetails                                                          smithy.SchemaExtensions
-	e_MatchedDetails_key                                                      smithy.SchemaExtensions
-	e_MatchedDetails_value                                                    smithy.SchemaExtensions
-	e_MaxResults                                                              smithy.SchemaExtensions
-	e_Message                                                                 smithy.SchemaExtensions
-	e_NextToken                                                               smithy.SchemaExtensions
-	e_OffsetMillis                                                            smithy.SchemaExtensions
-	e_ParticipantId                                                           smithy.SchemaExtensions
-	e_ParticipantRole                                                         smithy.SchemaExtensions
-	ePointOfInterest                                                          smithy.SchemaExtensions
-	ePointOfInterest_BeginOffsetMillis                                        smithy.SchemaExtensions
-	ePointOfInterest_EndOffsetMillis                                          smithy.SchemaExtensions
-	e_PointsOfInterest                                                        smithy.SchemaExtensions
-	e_PointsOfInterest_member                                                 smithy.SchemaExtensions
-	ePostContactSummary                                                       smithy.SchemaExtensions
-	ePostContactSummary_Content                                               smithy.SchemaExtensions
-	ePostContactSummary_Status                                                smithy.SchemaExtensions
-	ePostContactSummary_FailureCode                                           smithy.SchemaExtensions
-	e_PostContactSummaryContent                                               smithy.SchemaExtensions
-	ePostContactSummaryFailureCode                                            smithy.SchemaExtensions
-	ePostContactSummaryFailureCode_QUOTA_EXCEEDED                             smithy.SchemaExtensions
-	ePostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT          smithy.SchemaExtensions
-	ePostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES                   smithy.SchemaExtensions
-	ePostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION             smithy.SchemaExtensions
-	ePostContactSummaryFailureCode_INTERNAL_ERROR                             smithy.SchemaExtensions
-	ePostContactSummaryFailureCode_CRIS_ONLY_FEATURE                          smithy.SchemaExtensions
-	ePostContactSummaryStatus                                                 smithy.SchemaExtensions
-	ePostContactSummaryStatus_FAILED                                          smithy.SchemaExtensions
-	ePostContactSummaryStatus_COMPLETED                                       smithy.SchemaExtensions
-	eRealtimeContactAnalysisSegment                                           smithy.SchemaExtensions
-	eRealtimeContactAnalysisSegment_Transcript                                smithy.SchemaExtensions
-	eRealtimeContactAnalysisSegment_Categories                                smithy.SchemaExtensions
-	eRealtimeContactAnalysisSegment_PostContactSummary                        smithy.SchemaExtensions
-	eRealtimeContactAnalysisSegment_ExtractedInformation                      smithy.SchemaExtensions
-	eRealtimeContactAnalysisSegment_AutomatedInteractionSummary               smithy.SchemaExtensions
-	e_RealtimeContactAnalysisSegments                                         smithy.SchemaExtensions
-	e_RealtimeContactAnalysisSegments_member                                  smithy.SchemaExtensions
-	eRealTimeContactAnalysisSegmentsFilter                                    smithy.SchemaExtensions
-	eRealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter          smithy.SchemaExtensions
-	eResourceNotFoundException                                                smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                        smithy.SchemaExtensions
-	e_RuleId                                                                  smithy.SchemaExtensions
-	eSentimentValue                                                           smithy.SchemaExtensions
-	eSentimentValue_POSITIVE                                                  smithy.SchemaExtensions
-	eSentimentValue_NEUTRAL                                                   smithy.SchemaExtensions
-	eSentimentValue_NEGATIVE                                                  smithy.SchemaExtensions
-	e_TagAndConditionList                                                     smithy.SchemaExtensions
-	e_TagAndConditionList_member                                              smithy.SchemaExtensions
-	eTagComparisonType                                                        smithy.SchemaExtensions
-	eTagComparisonType_EQUALS                                                 smithy.SchemaExtensions
-	eTagComparisonType_NOT_EQUALS                                             smithy.SchemaExtensions
-	eTagCondition                                                             smithy.SchemaExtensions
-	eTagCondition_TagKey                                                      smithy.SchemaExtensions
-	eTagCondition_TagValue                                                    smithy.SchemaExtensions
-	eTagCondition_ComparisonType                                              smithy.SchemaExtensions
-	e_TagKey                                                                  smithy.SchemaExtensions
-	e_TagValue                                                                smithy.SchemaExtensions
-	eThrottlingException                                                      smithy.SchemaExtensions
-	eThrottlingException_Message                                              smithy.SchemaExtensions
-	eTranscript                                                               smithy.SchemaExtensions
-	eTranscript_Id                                                            smithy.SchemaExtensions
-	eTranscript_ParticipantId                                                 smithy.SchemaExtensions
-	eTranscript_ParticipantRole                                               smithy.SchemaExtensions
-	eTranscript_Content                                                       smithy.SchemaExtensions
-	eTranscript_BeginOffsetMillis                                             smithy.SchemaExtensions
-	eTranscript_EndOffsetMillis                                               smithy.SchemaExtensions
-	eTranscript_Sentiment                                                     smithy.SchemaExtensions
-	eTranscript_IssuesDetected                                                smithy.SchemaExtensions
-	eTranscript_LanguageCode                                                  smithy.SchemaExtensions
-	eTranscript_InteractionStage                                              smithy.SchemaExtensions
-	eTranscript_InputType                                                     smithy.SchemaExtensions
-	e_TranscriptContent                                                       smithy.SchemaExtensions
-	e_TranscriptId                                                            smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsRequest                               smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsRequest_InstanceId                    smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsRequest_ContactId                     smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsRequest_MaxResults                    smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsRequest_NextToken                     smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsRequest_ListFilter                    smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsResponse                              smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsResponse_Segments                     smithy.SchemaExtensions
-	eListRealtimeContactAnalysisSegmentsResponse_NextToken                    smithy.SchemaExtensions
+const ns = "com.amazonaws.connectcontactlens"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iListRealtimeContactAnalysisSegments         = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ListRealtimeContactAnalysisSegments"}
-	i_AmazonConnectContactLens                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "AmazonConnectContactLens"}
-	iAccessDeniedException                       = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "AccessDeniedException"}
-	iAutomatedInteractionSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "AutomatedInteractionSummary"}
-	i_AutomatedInteractionSummaryContent         = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "AutomatedInteractionSummaryContent"}
-	iAutomatedInteractionSummaryFailureCode      = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "AutomatedInteractionSummaryFailureCode"}
-	iAutomatedInteractionSummaryStatus           = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "AutomatedInteractionSummaryStatus"}
-	iCategories                                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "Categories"}
-	iCategoriesAttributeAndCondition             = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CategoriesAttributeAndCondition"}
-	iCategoriesAttributeFilter                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CategoriesAttributeFilter"}
-	i_CategoriesAttributeOrConditionList         = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CategoriesAttributeOrConditionList"}
-	iCategoryDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CategoryDetails"}
-	i_CategoryName                               = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CategoryName"}
-	i_CharacterOffset                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CharacterOffset"}
-	iCharacterOffsets                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "CharacterOffsets"}
-	i_ContactId                                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ContactId"}
-	iExtractedInformation                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractedInformation"}
-	i_ExtractedInformationContent                = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractedInformationContent"}
-	iExtractedInformationFailureCode             = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractedInformationFailureCode"}
-	iExtractedInformationValue                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractedInformationValue"}
-	i_ExtractedInformationValues                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractedInformationValues"}
-	i_ExtractionDefinitionDisplayLabel           = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractionDefinitionDisplayLabel"}
-	i_ExtractionDefinitionId                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractionDefinitionId"}
-	i_ExtractionDefinitionName                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ExtractionDefinitionName"}
-	iInputType                                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "InputType"}
-	i_InstanceId                                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "InstanceId"}
-	iInteractionStage                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "InteractionStage"}
-	iInternalServiceException                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "InternalServiceException"}
-	iInvalidRequestException                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "InvalidRequestException"}
-	iIssueDetected                               = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "IssueDetected"}
-	i_IssuesDetected                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "IssuesDetected"}
-	i_LanguageCode                               = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "LanguageCode"}
-	i_MatchedCategories                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "MatchedCategories"}
-	i_MatchedDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "MatchedDetails"}
-	i_MaxResults                                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "MaxResults"}
-	i_Message                                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "Message"}
-	i_NextToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "NextToken"}
-	i_OffsetMillis                               = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "OffsetMillis"}
-	i_ParticipantId                              = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ParticipantId"}
-	i_ParticipantRole                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ParticipantRole"}
-	iPointOfInterest                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "PointOfInterest"}
-	i_PointsOfInterest                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "PointsOfInterest"}
-	iPostContactSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "PostContactSummary"}
-	i_PostContactSummaryContent                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "PostContactSummaryContent"}
-	iPostContactSummaryFailureCode               = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "PostContactSummaryFailureCode"}
-	iPostContactSummaryStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "PostContactSummaryStatus"}
-	iRealtimeContactAnalysisSegment              = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "RealtimeContactAnalysisSegment"}
-	i_RealtimeContactAnalysisSegments            = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "RealtimeContactAnalysisSegments"}
-	iRealTimeContactAnalysisSegmentsFilter       = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "RealTimeContactAnalysisSegmentsFilter"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ResourceNotFoundException"}
-	i_RuleId                                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "RuleId"}
-	iSentimentValue                              = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "SentimentValue"}
-	i_TagAndConditionList                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TagAndConditionList"}
-	iTagComparisonType                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TagComparisonType"}
-	iTagCondition                                = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TagCondition"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TagKey"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TagValue"}
-	iThrottlingException                         = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ThrottlingException"}
-	iTranscript                                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "Transcript"}
-	i_TranscriptContent                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TranscriptContent"}
-	i_TranscriptId                               = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "TranscriptId"}
-	iListRealtimeContactAnalysisSegmentsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ListRealtimeContactAnalysisSegmentsRequest"}
-	iListRealtimeContactAnalysisSegmentsResponse = smithy.ShapeName{Namespace: "com.amazonaws.connectcontactlens", Name: "ListRealtimeContactAnalysisSegmentsResponse"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e1ca8,
+	eESMr,
+	erhKV, exSnA,
+	egkpq, eXvIN, et5CK, e9n65,
+	e8TNN,
+	eFoWd, ePF0I, efS2D, e7OD4, evXrm, eLxVz, eXVSD,
+	eO2jZ, e9KIc, eUe7z,
+	e1GIa, eMTeO, eYlWR, eD9TP,
+	escPl, eR0Mo,
+	elq1J, ejgbx, etMR7, eB25r,
+	egt0T, eNIvP,
+	e89hR, eWMCO, emzFj,
+	e4d8M,
+	epVNg,
+	eGiN2, esaQK, ePn2e,
+	eHdif,
+	e5daX, euovE, eg87V, eKCDx, eFuep, erjI3, eSxlx,
+	eLkK1,
+	eRSvj, eRZP7, eHA0J, eYIaZ, eNc9a, eZ29i,
+	ewyVu, eZ5kh, eh3Xq,
+	e4nMm, ekHFu,
+	eRNY0,
+	enlD9,
+	ed4Fx,
+	eIbi4, eIWmq, eoW5t,
+	eIBhK,
+	egwRR, erpAj, eabrN, eihLm,
+	eyoPS, eJENV,
+	eZR0K, eiqIo,
+	euOrt, ebeha,
+	e9qfi, enBhb,
+	evN3g,
+	eQKpo, ecPPi,
+	ebed3, eIUFo, eQIzu,
+	eXYwW,
+	eJJJN,
+	eEW8R,
+	euIv4,
+	e6D9j,
+	ePsJ8,
+	eKA4r, eX4V3, eQdav,
+	ehglU, eHTVP,
+	eH3pj, effHH, eGvA5, eze1V,
+	eYa3K,
+	e1jgz, e3oFJ, euqlX, eGKr8, enUJ8, ehwbk, eNNqd,
+	eqWYc, eDLQK, egePU,
+	eoAeb, e0fcF, e6Tgr, eg9tA, eZkVj, eCgVq,
+	ee2oh, eKlSR,
+	eu7j1, e3Kam,
+	evunP, eYgrR,
+	e64TD,
+	eGXVN, etOWt, eisHP, eNPs0,
+	e3sRX, ep51f,
+	eBTeN, e0QvK, eJqVm,
+	eILGF, e4bdO, e6tyg, exAWp,
+	enU9A,
+	eH8rv,
+	eOkKV, emGb8,
+	ebYlq, e8bWv, enSn9, eyr4q, ebejB, e0VbI, eO6iH, eN46P, erEVe, eMeZx, eUDP1, eh8Z7,
+	eaw6Z,
+	eh6X6,
+	eNdNX, eCGoN, eaDCM, eatru, eDLMx, ejeKO,
+	edKAs, ec5g0, e0QDr smithy.SchemaExtensions
+
+var i1ca8 = n("ListRealtimeContactAnalysisSegments")
+var iESMr = n("AmazonConnectContactLens")
+var irhKV = n("AccessDeniedException")
+var igkpq = n("AutomatedInteractionSummary")
+var i8TNN = n("AutomatedInteractionSummaryContent")
+var iFoWd = n("AutomatedInteractionSummaryFailureCode")
+var iO2jZ = n("AutomatedInteractionSummaryStatus")
+var i1GIa = n("Categories")
+var iscPl = n("CategoriesAttributeAndCondition")
+var ilq1J = n("CategoriesAttributeFilter")
+var igt0T = n("CategoriesAttributeOrConditionList")
+var i89hR = n("CategoryDetails")
+var i4d8M = n("CategoryName")
+var ipVNg = n("CharacterOffset")
+var iGiN2 = n("CharacterOffsets")
+var iHdif = n("ContactId")
+var i5daX = n("ExtractedInformation")
+var iLkK1 = n("ExtractedInformationContent")
+var iRSvj = n("ExtractedInformationFailureCode")
+var iwyVu = n("ExtractedInformationValue")
+var i4nMm = n("ExtractedInformationValues")
+var iRNY0 = n("ExtractionDefinitionDisplayLabel")
+var inlD9 = n("ExtractionDefinitionId")
+var id4Fx = n("ExtractionDefinitionName")
+var iIbi4 = n("InputType")
+var iIBhK = n("InstanceId")
+var igwRR = n("InteractionStage")
+var iyoPS = n("InternalServiceException")
+var iZR0K = n("InvalidRequestException")
+var iuOrt = n("IssueDetected")
+var i9qfi = n("IssuesDetected")
+var ivN3g = n("LanguageCode")
+var iQKpo = n("MatchedCategories")
+var ibed3 = n("MatchedDetails")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iEW8R = n("NextToken")
+var iuIv4 = n("OffsetMillis")
+var i6D9j = n("ParticipantId")
+var iPsJ8 = n("ParticipantRole")
+var iKA4r = n("PointOfInterest")
+var ihglU = n("PointsOfInterest")
+var iH3pj = n("PostContactSummary")
+var iYa3K = n("PostContactSummaryContent")
+var i1jgz = n("PostContactSummaryFailureCode")
+var iqWYc = n("PostContactSummaryStatus")
+var ioAeb = n("RealtimeContactAnalysisSegment")
+var ie2oh = n("RealtimeContactAnalysisSegments")
+var iu7j1 = n("RealTimeContactAnalysisSegmentsFilter")
+var ivunP = n("ResourceNotFoundException")
+var i64TD = n("RuleId")
+var iGXVN = n("SentimentValue")
+var i3sRX = n("TagAndConditionList")
+var iBTeN = n("TagComparisonType")
+var iILGF = n("TagCondition")
+var inU9A = n("TagKey")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ibYlq = n("Transcript")
+var iaw6Z = n("TranscriptContent")
+var ih6X6 = n("TranscriptId")
+var iNdNX = n("ListRealtimeContactAnalysisSegmentsRequest")
+var idKAs = n("ListRealtimeContactAnalysisSegmentsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/realtime-contact-analysis/analysis-segments",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAutomatedInteractionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomatedInteractionSummary_Content, &sAutomatedInteractionSummary_Status, &sAutomatedInteractionSummary_FailureCode}}
-var mAutomatedInteractionSummaryFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED, &sAutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT, &sAutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES, &sAutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION, &sAutomatedInteractionSummaryFailureCode_INTERNAL_ERROR, &sAutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE}}
-var mAutomatedInteractionSummaryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomatedInteractionSummaryStatus_FAILED, &sAutomatedInteractionSummaryStatus_COMPLETED}}
-var mCategories = smithy.SchemaMembers{List: []*smithy.Schema{&sCategories_MatchedCategories, &sCategories_MatchedDetails, &sCategories_InteractionStage}}
-var mCategoriesAttributeAndCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoriesAttributeAndCondition_TagConditions}}
-var mCategoriesAttributeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoriesAttributeFilter_OrConditions, &sCategoriesAttributeFilter_AndCondition, &sCategoriesAttributeFilter_TagCondition}}
-var m_CategoriesAttributeOrConditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoriesAttributeOrConditionList_member}}
-var mCategoryDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoryDetails_PointsOfInterest, &sCategoryDetails_RuleId}}
-var mCharacterOffsets = smithy.SchemaMembers{List: []*smithy.Schema{&sCharacterOffsets_BeginOffsetChar, &sCharacterOffsets_EndOffsetChar}}
-var mExtractedInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sExtractedInformation_ExtractionDefinitionId, &sExtractedInformation_ExtractionDefinitionName, &sExtractedInformation_ExtractionDefinitionDisplayLabel, &sExtractedInformation_ExtractedValues, &sExtractedInformation_FailureCode, &sExtractedInformation_InteractionStage}}
-var mExtractedInformationFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sExtractedInformationFailureCode_QUOTA_EXCEEDED, &sExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT, &sExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES, &sExtractedInformationFailureCode_INTERNAL_ERROR, &sExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY}}
-var mExtractedInformationValue = smithy.SchemaMembers{List: []*smithy.Schema{&sExtractedInformationValue_Content, &sExtractedInformationValue_PointsOfInterest}}
-var m_ExtractedInformationValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtractedInformationValues_member}}
-var mInputType = smithy.SchemaMembers{List: []*smithy.Schema{&sInputType_DTMF, &sInputType_VOICE}}
-var mInteractionStage = smithy.SchemaMembers{List: []*smithy.Schema{&sInteractionStage_AUTOMATED_INTERACTION, &sInteractionStage_AGENT_INTERACTION, &sInteractionStage_AFTER_CONTACT_WORK}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_Message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_Message}}
-var mIssueDetected = smithy.SchemaMembers{List: []*smithy.Schema{&sIssueDetected_CharacterOffsets}}
-var m_IssuesDetected = smithy.SchemaMembers{List: []*smithy.Schema{&s_IssuesDetected_member}}
-var m_MatchedCategories = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchedCategories_member}}
-var m_MatchedDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchedDetails_key, &s_MatchedDetails_value}}
-var mPointOfInterest = smithy.SchemaMembers{List: []*smithy.Schema{&sPointOfInterest_BeginOffsetMillis, &sPointOfInterest_EndOffsetMillis}}
-var m_PointsOfInterest = smithy.SchemaMembers{List: []*smithy.Schema{&s_PointsOfInterest_member}}
-var mPostContactSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPostContactSummary_Content, &sPostContactSummary_Status, &sPostContactSummary_FailureCode}}
-var mPostContactSummaryFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sPostContactSummaryFailureCode_QUOTA_EXCEEDED, &sPostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT, &sPostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES, &sPostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION, &sPostContactSummaryFailureCode_INTERNAL_ERROR, &sPostContactSummaryFailureCode_CRIS_ONLY_FEATURE}}
-var mPostContactSummaryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPostContactSummaryStatus_FAILED, &sPostContactSummaryStatus_COMPLETED}}
-var mRealtimeContactAnalysisSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sRealtimeContactAnalysisSegment_Transcript, &sRealtimeContactAnalysisSegment_Categories, &sRealtimeContactAnalysisSegment_PostContactSummary, &sRealtimeContactAnalysisSegment_ExtractedInformation, &sRealtimeContactAnalysisSegment_AutomatedInteractionSummary}}
-var m_RealtimeContactAnalysisSegments = smithy.SchemaMembers{List: []*smithy.Schema{&s_RealtimeContactAnalysisSegments_member}}
-var mRealTimeContactAnalysisSegmentsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sRealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mSentimentValue = smithy.SchemaMembers{List: []*smithy.Schema{&sSentimentValue_POSITIVE, &sSentimentValue_NEUTRAL, &sSentimentValue_NEGATIVE}}
-var m_TagAndConditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagAndConditionList_member}}
-var mTagComparisonType = smithy.SchemaMembers{List: []*smithy.Schema{&sTagComparisonType_EQUALS, &sTagComparisonType_NOT_EQUALS}}
-var mTagCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sTagCondition_TagKey, &sTagCondition_TagValue, &sTagCondition_ComparisonType}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTranscript = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscript_Id, &sTranscript_ParticipantId, &sTranscript_ParticipantRole, &sTranscript_Content, &sTranscript_BeginOffsetMillis, &sTranscript_EndOffsetMillis, &sTranscript_Sentiment, &sTranscript_IssuesDetected, &sTranscript_LanguageCode, &sTranscript_InteractionStage, &sTranscript_InputType}, Hash: &hTranscript}
-var mListRealtimeContactAnalysisSegmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRealtimeContactAnalysisSegmentsRequest_InstanceId, &sListRealtimeContactAnalysisSegmentsRequest_ContactId, &sListRealtimeContactAnalysisSegmentsRequest_MaxResults, &sListRealtimeContactAnalysisSegmentsRequest_NextToken, &sListRealtimeContactAnalysisSegmentsRequest_ListFilter}}
-var mListRealtimeContactAnalysisSegmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRealtimeContactAnalysisSegmentsResponse_Segments, &sListRealtimeContactAnalysisSegmentsResponse_NextToken}}
+var mrhKV = l(&sxSnA)
+var mgkpq = l(&sXvIN, &st5CK, &s9n65)
+var mFoWd = l(&sPF0I, &sfS2D, &s7OD4, &svXrm, &sLxVz, &sXVSD)
+var mO2jZ = l(&s9KIc, &sUe7z)
+var m1GIa = l(&sMTeO, &sYlWR, &sD9TP)
+var mscPl = l(&sR0Mo)
+var mlq1J = l(&sjgbx, &stMR7, &sB25r)
+var mgt0T = l(&sNIvP)
+var m89hR = l(&sWMCO, &smzFj)
+var mGiN2 = l(&ssaQK, &sPn2e)
+var m5daX = l(&suovE, &sg87V, &sKCDx, &sFuep, &srjI3, &sSxlx)
+var mRSvj = l(&sRZP7, &sHA0J, &sYIaZ, &sNc9a, &sZ29i)
+var mwyVu = l(&sZ5kh, &sh3Xq)
+var m4nMm = l(&skHFu)
+var mIbi4 = l(&sIWmq, &soW5t)
+var mgwRR = l(&srpAj, &sabrN, &sihLm)
+var myoPS = l(&sJENV)
+var mZR0K = l(&siqIo)
+var muOrt = l(&sbeha)
+var m9qfi = l(&snBhb)
+var mQKpo = l(&scPPi)
+var mbed3 = l(&sIUFo, &sQIzu)
+var mKA4r = l(&sX4V3, &sQdav)
+var mhglU = l(&sHTVP)
+var mH3pj = l(&sffHH, &sGvA5, &sze1V)
+var m1jgz = l(&s3oFJ, &suqlX, &sGKr8, &snUJ8, &shwbk, &sNNqd)
+var mqWYc = l(&sDLQK, &sgePU)
+var moAeb = l(&s0fcF, &s6Tgr, &sg9tA, &sZkVj, &sCgVq)
+var me2oh = l(&sKlSR)
+var mu7j1 = l(&s3Kam)
+var mvunP = l(&sYgrR)
+var mGXVN = l(&stOWt, &sisHP, &sNPs0)
+var m3sRX = l(&sp51f)
+var mBTeN = l(&s0QvK, &sJqVm)
+var mILGF = l(&s4bdO, &s6tyg, &sxAWp)
+var mOkKV = l(&smGb8)
+var mbYlq = lh(&hbYlq, &s8bWv, &snSn9, &syr4q, &sbejB, &s0VbI, &sO6iH, &sN46P, &srEVe, &sMeZx, &sUDP1, &sh8Z7)
+var mNdNX = l(&sCGoN, &saDCM, &satru, &sDLMx, &sjeKO)
+var mdKAs = l(&sc5g0, &s0QDr)
 
-var hTranscript = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hbYlq = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 1, 0, 11, 3, 0, 0, 0, 7, 0, 0, 8, 0, 0, 10, 0, 0, 2, 0, 4, 0, 6,
 	0, 5, 0, 9, 0, 0, 0, 0,
 }}
 
-var sListRealtimeContactAnalysisSegments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRealtimeContactAnalysisSegments, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eListRealtimeContactAnalysisSegments})
-var s_AmazonConnectContactLens = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonConnectContactLens, Type: smithy.ShapeTypeService, Ext: &e_AmazonConnectContactLens})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAutomatedInteractionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomatedInteractionSummary, Members: &mAutomatedInteractionSummary, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummary})
-var sAutomatedInteractionSummary_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_AutomatedInteractionSummaryContent, Type: smithy.ShapeTypeString, Ext: &eAutomatedInteractionSummary_Content})
-var sAutomatedInteractionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAutomatedInteractionSummaryStatus, Members: &mAutomatedInteractionSummaryStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutomatedInteractionSummary_Status})
-var sAutomatedInteractionSummary_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureCode", ID: &iAutomatedInteractionSummaryFailureCode, Members: &mAutomatedInteractionSummaryFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eAutomatedInteractionSummary_FailureCode})
-var s_AutomatedInteractionSummaryContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutomatedInteractionSummaryContent, Type: smithy.ShapeTypeString, Ext: &e_AutomatedInteractionSummaryContent})
-var sAutomatedInteractionSummaryFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomatedInteractionSummaryFailureCode, Members: &mAutomatedInteractionSummaryFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eAutomatedInteractionSummaryFailureCode})
-var sAutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED})
-var sAutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_CONVERSATION_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT})
-var sAutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_SAFETY_GUIDELINES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES})
-var sAutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ANALYSIS_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION})
-var sAutomatedInteractionSummaryFailureCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryFailureCode_INTERNAL_ERROR})
-var sAutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRIS_ONLY_FEATURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE})
-var sAutomatedInteractionSummaryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomatedInteractionSummaryStatus, Members: &mAutomatedInteractionSummaryStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutomatedInteractionSummaryStatus})
-var sAutomatedInteractionSummaryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryStatus_FAILED})
-var sAutomatedInteractionSummaryStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedInteractionSummaryStatus_COMPLETED})
-var sCategories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategories, Members: &mCategories, Type: smithy.ShapeTypeStructure, Ext: &eCategories})
-var sCategories_MatchedCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchedCategories", ID: &i_MatchedCategories, Members: &m_MatchedCategories, Type: smithy.ShapeTypeList, Ext: &eCategories_MatchedCategories})
-var sCategories_MatchedDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchedDetails", ID: &i_MatchedDetails, Members: &m_MatchedDetails, Type: smithy.ShapeTypeMap, Ext: &eCategories_MatchedDetails})
-var sCategories_InteractionStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InteractionStage", ID: &iInteractionStage, Members: &mInteractionStage, Type: smithy.ShapeTypeEnum, Ext: &eCategories_InteractionStage})
-var sCategoriesAttributeAndCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoriesAttributeAndCondition, Members: &mCategoriesAttributeAndCondition, Type: smithy.ShapeTypeStructure, Ext: &eCategoriesAttributeAndCondition})
-var sCategoriesAttributeAndCondition_TagConditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagConditions", ID: &i_TagAndConditionList, Members: &m_TagAndConditionList, Type: smithy.ShapeTypeList, Ext: &eCategoriesAttributeAndCondition_TagConditions})
-var sCategoriesAttributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoriesAttributeFilter, Members: &mCategoriesAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eCategoriesAttributeFilter})
-var sCategoriesAttributeFilter_OrConditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrConditions", ID: &i_CategoriesAttributeOrConditionList, Members: &m_CategoriesAttributeOrConditionList, Type: smithy.ShapeTypeList, Ext: &eCategoriesAttributeFilter_OrConditions})
-var sCategoriesAttributeFilter_AndCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AndCondition", ID: &iCategoriesAttributeAndCondition, Members: &mCategoriesAttributeAndCondition, Type: smithy.ShapeTypeStructure, Ext: &eCategoriesAttributeFilter_AndCondition})
-var sCategoriesAttributeFilter_TagCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagCondition", ID: &iTagCondition, Members: &mTagCondition, Type: smithy.ShapeTypeStructure, Ext: &eCategoriesAttributeFilter_TagCondition})
-var s_CategoriesAttributeOrConditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoriesAttributeOrConditionList, Members: &m_CategoriesAttributeOrConditionList, Type: smithy.ShapeTypeList, Ext: &e_CategoriesAttributeOrConditionList})
-var s_CategoriesAttributeOrConditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategoriesAttributeAndCondition, Members: &mCategoriesAttributeAndCondition, Type: smithy.ShapeTypeStructure, Ext: &e_CategoriesAttributeOrConditionList_member})
-var sCategoryDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoryDetails, Members: &mCategoryDetails, Type: smithy.ShapeTypeStructure, Ext: &eCategoryDetails})
-var sCategoryDetails_PointsOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PointsOfInterest", ID: &i_PointsOfInterest, Members: &m_PointsOfInterest, Type: smithy.ShapeTypeList, Ext: &eCategoryDetails_PointsOfInterest})
-var sCategoryDetails_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eCategoryDetails_RuleId})
-var s_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &e_CategoryName})
-var s_CharacterOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CharacterOffset, Type: smithy.ShapeTypeInteger, Ext: &e_CharacterOffset})
-var sCharacterOffsets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCharacterOffsets, Members: &mCharacterOffsets, Type: smithy.ShapeTypeStructure, Ext: &eCharacterOffsets})
-var sCharacterOffsets_BeginOffsetChar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeginOffsetChar", ID: &i_CharacterOffset, Type: smithy.ShapeTypeInteger, Ext: &eCharacterOffsets_BeginOffsetChar})
-var sCharacterOffsets_EndOffsetChar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOffsetChar", ID: &i_CharacterOffset, Type: smithy.ShapeTypeInteger, Ext: &eCharacterOffsets_EndOffsetChar})
-var s_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactId, Type: smithy.ShapeTypeString, Ext: &e_ContactId})
-var sExtractedInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtractedInformation, Members: &mExtractedInformation, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformation})
-var sExtractedInformation_ExtractionDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractionDefinitionId", ID: &i_ExtractionDefinitionId, Type: smithy.ShapeTypeString, Ext: &eExtractedInformation_ExtractionDefinitionId})
-var sExtractedInformation_ExtractionDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractionDefinitionName", ID: &i_ExtractionDefinitionName, Type: smithy.ShapeTypeString, Ext: &eExtractedInformation_ExtractionDefinitionName})
-var sExtractedInformation_ExtractionDefinitionDisplayLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractionDefinitionDisplayLabel", ID: &i_ExtractionDefinitionDisplayLabel, Type: smithy.ShapeTypeString, Ext: &eExtractedInformation_ExtractionDefinitionDisplayLabel})
-var sExtractedInformation_ExtractedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractedValues", ID: &i_ExtractedInformationValues, Members: &m_ExtractedInformationValues, Type: smithy.ShapeTypeList, Ext: &eExtractedInformation_ExtractedValues})
-var sExtractedInformation_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureCode", ID: &iExtractedInformationFailureCode, Members: &mExtractedInformationFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eExtractedInformation_FailureCode})
-var sExtractedInformation_InteractionStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InteractionStage", ID: &iInteractionStage, Members: &mInteractionStage, Type: smithy.ShapeTypeEnum, Ext: &eExtractedInformation_InteractionStage})
-var s_ExtractedInformationContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractedInformationContent, Type: smithy.ShapeTypeString, Ext: &e_ExtractedInformationContent})
-var sExtractedInformationFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtractedInformationFailureCode, Members: &mExtractedInformationFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eExtractedInformationFailureCode})
-var sExtractedInformationFailureCode_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformationFailureCode_QUOTA_EXCEEDED})
-var sExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_CONVERSATION_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT})
-var sExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_SAFETY_GUIDELINES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES})
-var sExtractedInformationFailureCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformationFailureCode_INTERNAL_ERROR})
-var sExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_PACKAGE_FEATURE_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY})
-var sExtractedInformationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtractedInformationValue, Members: &mExtractedInformationValue, Type: smithy.ShapeTypeStructure, Ext: &eExtractedInformationValue})
-var sExtractedInformationValue_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_ExtractedInformationContent, Type: smithy.ShapeTypeString, Ext: &eExtractedInformationValue_Content})
-var sExtractedInformationValue_PointsOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PointsOfInterest", ID: &i_PointsOfInterest, Members: &m_PointsOfInterest, Type: smithy.ShapeTypeList, Ext: &eExtractedInformationValue_PointsOfInterest})
-var s_ExtractedInformationValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractedInformationValues, Members: &m_ExtractedInformationValues, Type: smithy.ShapeTypeList, Ext: &e_ExtractedInformationValues})
-var s_ExtractedInformationValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtractedInformationValue, Members: &mExtractedInformationValue, Type: smithy.ShapeTypeStructure, Ext: &e_ExtractedInformationValues_member})
-var s_ExtractionDefinitionDisplayLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionDefinitionDisplayLabel, Type: smithy.ShapeTypeString, Ext: &e_ExtractionDefinitionDisplayLabel})
-var s_ExtractionDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionDefinitionId, Type: smithy.ShapeTypeString, Ext: &e_ExtractionDefinitionId})
-var s_ExtractionDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionDefinitionName, Type: smithy.ShapeTypeString, Ext: &e_ExtractionDefinitionName})
-var sInputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eInputType})
-var sInputType_DTMF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DTMF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_DTMF})
-var sInputType_VOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_VOICE})
-var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
-var sInteractionStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInteractionStage, Members: &mInteractionStage, Type: smithy.ShapeTypeEnum, Ext: &eInteractionStage})
-var sInteractionStage_AUTOMATED_INTERACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATED_INTERACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInteractionStage_AUTOMATED_INTERACTION})
-var sInteractionStage_AGENT_INTERACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGENT_INTERACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInteractionStage_AGENT_INTERACTION})
-var sInteractionStage_AFTER_CONTACT_WORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFTER_CONTACT_WORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInteractionStage_AFTER_CONTACT_WORK})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_Message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Message})
-var sIssueDetected = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIssueDetected, Members: &mIssueDetected, Type: smithy.ShapeTypeStructure, Ext: &eIssueDetected})
-var sIssueDetected_CharacterOffsets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CharacterOffsets", ID: &iCharacterOffsets, Members: &mCharacterOffsets, Type: smithy.ShapeTypeStructure, Ext: &eIssueDetected_CharacterOffsets})
-var s_IssuesDetected = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IssuesDetected, Members: &m_IssuesDetected, Type: smithy.ShapeTypeList, Ext: &e_IssuesDetected})
-var s_IssuesDetected_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIssueDetected, Members: &mIssueDetected, Type: smithy.ShapeTypeStructure, Ext: &e_IssuesDetected_member})
-var s_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageCode, Type: smithy.ShapeTypeString, Ext: &e_LanguageCode})
-var s_MatchedCategories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchedCategories, Members: &m_MatchedCategories, Type: smithy.ShapeTypeList, Ext: &e_MatchedCategories})
-var s_MatchedCategories_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &e_MatchedCategories_member})
-var s_MatchedDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchedDetails, Members: &m_MatchedDetails, Type: smithy.ShapeTypeMap, Ext: &e_MatchedDetails})
-var s_MatchedDetails_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &e_MatchedDetails_key})
-var s_MatchedDetails_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCategoryDetails, Members: &mCategoryDetails, Type: smithy.ShapeTypeStructure, Ext: &e_MatchedDetails_value})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OffsetMillis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OffsetMillis, Type: smithy.ShapeTypeInteger, Ext: &e_OffsetMillis})
-var s_ParticipantId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParticipantId, Type: smithy.ShapeTypeString, Ext: &e_ParticipantId})
-var s_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParticipantRole, Type: smithy.ShapeTypeString, Ext: &e_ParticipantRole})
-var sPointOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPointOfInterest, Members: &mPointOfInterest, Type: smithy.ShapeTypeStructure, Ext: &ePointOfInterest})
-var sPointOfInterest_BeginOffsetMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeginOffsetMillis", ID: &i_OffsetMillis, Type: smithy.ShapeTypeInteger, Ext: &ePointOfInterest_BeginOffsetMillis})
-var sPointOfInterest_EndOffsetMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOffsetMillis", ID: &i_OffsetMillis, Type: smithy.ShapeTypeInteger, Ext: &ePointOfInterest_EndOffsetMillis})
-var s_PointsOfInterest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PointsOfInterest, Members: &m_PointsOfInterest, Type: smithy.ShapeTypeList, Ext: &e_PointsOfInterest})
-var s_PointsOfInterest_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPointOfInterest, Members: &mPointOfInterest, Type: smithy.ShapeTypeStructure, Ext: &e_PointsOfInterest_member})
-var sPostContactSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostContactSummary, Members: &mPostContactSummary, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummary})
-var sPostContactSummary_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_PostContactSummaryContent, Type: smithy.ShapeTypeString, Ext: &ePostContactSummary_Content})
-var sPostContactSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPostContactSummaryStatus, Members: &mPostContactSummaryStatus, Type: smithy.ShapeTypeEnum, Ext: &ePostContactSummary_Status})
-var sPostContactSummary_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureCode", ID: &iPostContactSummaryFailureCode, Members: &mPostContactSummaryFailureCode, Type: smithy.ShapeTypeEnum, Ext: &ePostContactSummary_FailureCode})
-var s_PostContactSummaryContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PostContactSummaryContent, Type: smithy.ShapeTypeString, Ext: &e_PostContactSummaryContent})
-var sPostContactSummaryFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostContactSummaryFailureCode, Members: &mPostContactSummaryFailureCode, Type: smithy.ShapeTypeEnum, Ext: &ePostContactSummaryFailureCode})
-var sPostContactSummaryFailureCode_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryFailureCode_QUOTA_EXCEEDED})
-var sPostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_CONVERSATION_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT})
-var sPostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_SAFETY_GUIDELINES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES})
-var sPostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ANALYSIS_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION})
-var sPostContactSummaryFailureCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryFailureCode_INTERNAL_ERROR})
-var sPostContactSummaryFailureCode_CRIS_ONLY_FEATURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRIS_ONLY_FEATURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryFailureCode_CRIS_ONLY_FEATURE})
-var sPostContactSummaryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostContactSummaryStatus, Members: &mPostContactSummaryStatus, Type: smithy.ShapeTypeEnum, Ext: &ePostContactSummaryStatus})
-var sPostContactSummaryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryStatus_FAILED})
-var sPostContactSummaryStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostContactSummaryStatus_COMPLETED})
-var sRealtimeContactAnalysisSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRealtimeContactAnalysisSegment, Members: &mRealtimeContactAnalysisSegment, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeContactAnalysisSegment})
-var sRealtimeContactAnalysisSegment_Transcript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transcript", ID: &iTranscript, Members: &mTranscript, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeContactAnalysisSegment_Transcript})
-var sRealtimeContactAnalysisSegment_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &iCategories, Members: &mCategories, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeContactAnalysisSegment_Categories})
-var sRealtimeContactAnalysisSegment_PostContactSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostContactSummary", ID: &iPostContactSummary, Members: &mPostContactSummary, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeContactAnalysisSegment_PostContactSummary})
-var sRealtimeContactAnalysisSegment_ExtractedInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractedInformation", ID: &iExtractedInformation, Members: &mExtractedInformation, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeContactAnalysisSegment_ExtractedInformation})
-var sRealtimeContactAnalysisSegment_AutomatedInteractionSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutomatedInteractionSummary", ID: &iAutomatedInteractionSummary, Members: &mAutomatedInteractionSummary, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeContactAnalysisSegment_AutomatedInteractionSummary})
-var s_RealtimeContactAnalysisSegments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RealtimeContactAnalysisSegments, Members: &m_RealtimeContactAnalysisSegments, Type: smithy.ShapeTypeList, Ext: &e_RealtimeContactAnalysisSegments})
-var s_RealtimeContactAnalysisSegments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRealtimeContactAnalysisSegment, Members: &mRealtimeContactAnalysisSegment, Type: smithy.ShapeTypeStructure, Ext: &e_RealtimeContactAnalysisSegments_member})
-var sRealTimeContactAnalysisSegmentsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRealTimeContactAnalysisSegmentsFilter, Members: &mRealTimeContactAnalysisSegmentsFilter, Type: smithy.ShapeTypeStructure, Ext: &eRealTimeContactAnalysisSegmentsFilter})
-var sRealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoriesAttributeFilter", ID: &iCategoriesAttributeFilter, Members: &mCategoriesAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eRealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &e_RuleId})
-var sSentimentValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSentimentValue, Members: &mSentimentValue, Type: smithy.ShapeTypeEnum, Ext: &eSentimentValue})
-var sSentimentValue_POSITIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POSITIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_POSITIVE})
-var sSentimentValue_NEUTRAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEUTRAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_NEUTRAL})
-var sSentimentValue_NEGATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEGATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_NEGATIVE})
-var s_TagAndConditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagAndConditionList, Members: &m_TagAndConditionList, Type: smithy.ShapeTypeList, Ext: &e_TagAndConditionList})
-var s_TagAndConditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagCondition, Members: &mTagCondition, Type: smithy.ShapeTypeStructure, Ext: &e_TagAndConditionList_member})
-var sTagComparisonType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagComparisonType, Members: &mTagComparisonType, Type: smithy.ShapeTypeEnum, Ext: &eTagComparisonType})
-var sTagComparisonType_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagComparisonType_EQUALS})
-var sTagComparisonType_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagComparisonType_NOT_EQUALS})
-var sTagCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagCondition, Members: &mTagCondition, Type: smithy.ShapeTypeStructure, Ext: &eTagCondition})
-var sTagCondition_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKey", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTagCondition_TagKey})
-var sTagCondition_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValue", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTagCondition_TagValue})
-var sTagCondition_ComparisonType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonType", ID: &iTagComparisonType, Members: &mTagComparisonType, Type: smithy.ShapeTypeEnum, Ext: &eTagCondition_ComparisonType})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTranscript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscript, Members: &mTranscript, Type: smithy.ShapeTypeStructure, Ext: &eTranscript})
-var sTranscript_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_TranscriptId, Type: smithy.ShapeTypeString, Ext: &eTranscript_Id})
-var sTranscript_ParticipantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantId", ID: &i_ParticipantId, Type: smithy.ShapeTypeString, Ext: &eTranscript_ParticipantId})
-var sTranscript_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantRole", ID: &i_ParticipantRole, Type: smithy.ShapeTypeString, Ext: &eTranscript_ParticipantRole})
-var sTranscript_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_TranscriptContent, Type: smithy.ShapeTypeString, Ext: &eTranscript_Content})
-var sTranscript_BeginOffsetMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeginOffsetMillis", ID: &i_OffsetMillis, Type: smithy.ShapeTypeInteger, Ext: &eTranscript_BeginOffsetMillis})
-var sTranscript_EndOffsetMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOffsetMillis", ID: &i_OffsetMillis, Type: smithy.ShapeTypeInteger, Ext: &eTranscript_EndOffsetMillis})
-var sTranscript_Sentiment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sentiment", ID: &iSentimentValue, Members: &mSentimentValue, Type: smithy.ShapeTypeEnum, Ext: &eTranscript_Sentiment})
-var sTranscript_IssuesDetected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuesDetected", ID: &i_IssuesDetected, Members: &m_IssuesDetected, Type: smithy.ShapeTypeList, Ext: &eTranscript_IssuesDetected})
-var sTranscript_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &i_LanguageCode, Type: smithy.ShapeTypeString, Ext: &eTranscript_LanguageCode})
-var sTranscript_InteractionStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InteractionStage", ID: &iInteractionStage, Members: &mInteractionStage, Type: smithy.ShapeTypeEnum, Ext: &eTranscript_InteractionStage})
-var sTranscript_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eTranscript_InputType})
-var s_TranscriptContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranscriptContent, Type: smithy.ShapeTypeString, Ext: &e_TranscriptContent})
-var s_TranscriptId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranscriptId, Type: smithy.ShapeTypeString, Ext: &e_TranscriptId})
-var sListRealtimeContactAnalysisSegmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRealtimeContactAnalysisSegmentsRequest, Members: &mListRealtimeContactAnalysisSegmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRealtimeContactAnalysisSegmentsRequest})
-var sListRealtimeContactAnalysisSegmentsRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eListRealtimeContactAnalysisSegmentsRequest_InstanceId})
-var sListRealtimeContactAnalysisSegmentsRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_ContactId, Type: smithy.ShapeTypeString, Ext: &eListRealtimeContactAnalysisSegmentsRequest_ContactId})
-var sListRealtimeContactAnalysisSegmentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRealtimeContactAnalysisSegmentsRequest_MaxResults})
-var sListRealtimeContactAnalysisSegmentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRealtimeContactAnalysisSegmentsRequest_NextToken})
-var sListRealtimeContactAnalysisSegmentsRequest_ListFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListFilter", ID: &iRealTimeContactAnalysisSegmentsFilter, Members: &mRealTimeContactAnalysisSegmentsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListRealtimeContactAnalysisSegmentsRequest_ListFilter})
-var sListRealtimeContactAnalysisSegmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRealtimeContactAnalysisSegmentsResponse, Members: &mListRealtimeContactAnalysisSegmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRealtimeContactAnalysisSegmentsResponse})
-var sListRealtimeContactAnalysisSegmentsResponse_Segments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Segments", ID: &i_RealtimeContactAnalysisSegments, Members: &m_RealtimeContactAnalysisSegments, Type: smithy.ShapeTypeList, Ext: &eListRealtimeContactAnalysisSegmentsResponse_Segments})
-var sListRealtimeContactAnalysisSegmentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRealtimeContactAnalysisSegmentsResponse_NextToken})
-
-var ListRealtimeContactAnalysisSegments = &sListRealtimeContactAnalysisSegments
-
-var _AmazonConnectContactLens = &s_AmazonConnectContactLens
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AutomatedInteractionSummary = &sAutomatedInteractionSummary
-var AutomatedInteractionSummary_Content = &sAutomatedInteractionSummary_Content
-var AutomatedInteractionSummary_Status = &sAutomatedInteractionSummary_Status
-var AutomatedInteractionSummary_FailureCode = &sAutomatedInteractionSummary_FailureCode
-
-var _AutomatedInteractionSummaryContent = &s_AutomatedInteractionSummaryContent
-
-var AutomatedInteractionSummaryFailureCode = &sAutomatedInteractionSummaryFailureCode
-var AutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED = &sAutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED
-var AutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sAutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT
-var AutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES = &sAutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES
-var AutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = &sAutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION
-var AutomatedInteractionSummaryFailureCode_INTERNAL_ERROR = &sAutomatedInteractionSummaryFailureCode_INTERNAL_ERROR
-var AutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE = &sAutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE
-
-var AutomatedInteractionSummaryStatus = &sAutomatedInteractionSummaryStatus
-var AutomatedInteractionSummaryStatus_FAILED = &sAutomatedInteractionSummaryStatus_FAILED
-var AutomatedInteractionSummaryStatus_COMPLETED = &sAutomatedInteractionSummaryStatus_COMPLETED
-
-var Categories = &sCategories
-var Categories_MatchedCategories = &sCategories_MatchedCategories
-var Categories_MatchedDetails = &sCategories_MatchedDetails
-var Categories_InteractionStage = &sCategories_InteractionStage
-
-var CategoriesAttributeAndCondition = &sCategoriesAttributeAndCondition
-var CategoriesAttributeAndCondition_TagConditions = &sCategoriesAttributeAndCondition_TagConditions
-
-var CategoriesAttributeFilter = &sCategoriesAttributeFilter
-var CategoriesAttributeFilter_OrConditions = &sCategoriesAttributeFilter_OrConditions
-var CategoriesAttributeFilter_AndCondition = &sCategoriesAttributeFilter_AndCondition
-var CategoriesAttributeFilter_TagCondition = &sCategoriesAttributeFilter_TagCondition
-
-var _CategoriesAttributeOrConditionList = &s_CategoriesAttributeOrConditionList
-var _CategoriesAttributeOrConditionList_member = &s_CategoriesAttributeOrConditionList_member
-
-var CategoryDetails = &sCategoryDetails
-var CategoryDetails_PointsOfInterest = &sCategoryDetails_PointsOfInterest
-var CategoryDetails_RuleId = &sCategoryDetails_RuleId
-
-var _CategoryName = &s_CategoryName
-
-var _CharacterOffset = &s_CharacterOffset
-
-var CharacterOffsets = &sCharacterOffsets
-var CharacterOffsets_BeginOffsetChar = &sCharacterOffsets_BeginOffsetChar
-var CharacterOffsets_EndOffsetChar = &sCharacterOffsets_EndOffsetChar
-
-var _ContactId = &s_ContactId
-
-var ExtractedInformation = &sExtractedInformation
-var ExtractedInformation_ExtractionDefinitionId = &sExtractedInformation_ExtractionDefinitionId
-var ExtractedInformation_ExtractionDefinitionName = &sExtractedInformation_ExtractionDefinitionName
-var ExtractedInformation_ExtractionDefinitionDisplayLabel = &sExtractedInformation_ExtractionDefinitionDisplayLabel
-var ExtractedInformation_ExtractedValues = &sExtractedInformation_ExtractedValues
-var ExtractedInformation_FailureCode = &sExtractedInformation_FailureCode
-var ExtractedInformation_InteractionStage = &sExtractedInformation_InteractionStage
-
-var _ExtractedInformationContent = &s_ExtractedInformationContent
-
-var ExtractedInformationFailureCode = &sExtractedInformationFailureCode
-var ExtractedInformationFailureCode_QUOTA_EXCEEDED = &sExtractedInformationFailureCode_QUOTA_EXCEEDED
-var ExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT
-var ExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES = &sExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES
-var ExtractedInformationFailureCode_INTERNAL_ERROR = &sExtractedInformationFailureCode_INTERNAL_ERROR
-var ExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY = &sExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY
-
-var ExtractedInformationValue = &sExtractedInformationValue
-var ExtractedInformationValue_Content = &sExtractedInformationValue_Content
-var ExtractedInformationValue_PointsOfInterest = &sExtractedInformationValue_PointsOfInterest
-
-var _ExtractedInformationValues = &s_ExtractedInformationValues
-var _ExtractedInformationValues_member = &s_ExtractedInformationValues_member
-
-var _ExtractionDefinitionDisplayLabel = &s_ExtractionDefinitionDisplayLabel
-
-var _ExtractionDefinitionId = &s_ExtractionDefinitionId
-
-var _ExtractionDefinitionName = &s_ExtractionDefinitionName
-
-var InputType = &sInputType
-var InputType_DTMF = &sInputType_DTMF
-var InputType_VOICE = &sInputType_VOICE
-
-var _InstanceId = &s_InstanceId
-
-var InteractionStage = &sInteractionStage
-var InteractionStage_AUTOMATED_INTERACTION = &sInteractionStage_AUTOMATED_INTERACTION
-var InteractionStage_AGENT_INTERACTION = &sInteractionStage_AGENT_INTERACTION
-var InteractionStage_AFTER_CONTACT_WORK = &sInteractionStage_AFTER_CONTACT_WORK
-
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_Message = &sInternalServiceException_Message
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_Message = &sInvalidRequestException_Message
-
-var IssueDetected = &sIssueDetected
-var IssueDetected_CharacterOffsets = &sIssueDetected_CharacterOffsets
-
-var _IssuesDetected = &s_IssuesDetected
-var _IssuesDetected_member = &s_IssuesDetected_member
-
-var _LanguageCode = &s_LanguageCode
-
-var _MatchedCategories = &s_MatchedCategories
-var _MatchedCategories_member = &s_MatchedCategories_member
-
-var _MatchedDetails = &s_MatchedDetails
-var _MatchedDetails_key = &s_MatchedDetails_key
-var _MatchedDetails_value = &s_MatchedDetails_value
-
-var _MaxResults = &s_MaxResults
-
-var _Message = &s_Message
-
-var _NextToken = &s_NextToken
-
-var _OffsetMillis = &s_OffsetMillis
-
-var _ParticipantId = &s_ParticipantId
-
-var _ParticipantRole = &s_ParticipantRole
-
-var PointOfInterest = &sPointOfInterest
-var PointOfInterest_BeginOffsetMillis = &sPointOfInterest_BeginOffsetMillis
-var PointOfInterest_EndOffsetMillis = &sPointOfInterest_EndOffsetMillis
-
-var _PointsOfInterest = &s_PointsOfInterest
-var _PointsOfInterest_member = &s_PointsOfInterest_member
-
-var PostContactSummary = &sPostContactSummary
-var PostContactSummary_Content = &sPostContactSummary_Content
-var PostContactSummary_Status = &sPostContactSummary_Status
-var PostContactSummary_FailureCode = &sPostContactSummary_FailureCode
-
-var _PostContactSummaryContent = &s_PostContactSummaryContent
-
-var PostContactSummaryFailureCode = &sPostContactSummaryFailureCode
-var PostContactSummaryFailureCode_QUOTA_EXCEEDED = &sPostContactSummaryFailureCode_QUOTA_EXCEEDED
-var PostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sPostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT
-var PostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES = &sPostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES
-var PostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = &sPostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION
-var PostContactSummaryFailureCode_INTERNAL_ERROR = &sPostContactSummaryFailureCode_INTERNAL_ERROR
-var PostContactSummaryFailureCode_CRIS_ONLY_FEATURE = &sPostContactSummaryFailureCode_CRIS_ONLY_FEATURE
-
-var PostContactSummaryStatus = &sPostContactSummaryStatus
-var PostContactSummaryStatus_FAILED = &sPostContactSummaryStatus_FAILED
-var PostContactSummaryStatus_COMPLETED = &sPostContactSummaryStatus_COMPLETED
-
-var RealtimeContactAnalysisSegment = &sRealtimeContactAnalysisSegment
-var RealtimeContactAnalysisSegment_Transcript = &sRealtimeContactAnalysisSegment_Transcript
-var RealtimeContactAnalysisSegment_Categories = &sRealtimeContactAnalysisSegment_Categories
-var RealtimeContactAnalysisSegment_PostContactSummary = &sRealtimeContactAnalysisSegment_PostContactSummary
-var RealtimeContactAnalysisSegment_ExtractedInformation = &sRealtimeContactAnalysisSegment_ExtractedInformation
-var RealtimeContactAnalysisSegment_AutomatedInteractionSummary = &sRealtimeContactAnalysisSegment_AutomatedInteractionSummary
-
-var _RealtimeContactAnalysisSegments = &s_RealtimeContactAnalysisSegments
-var _RealtimeContactAnalysisSegments_member = &s_RealtimeContactAnalysisSegments_member
-
-var RealTimeContactAnalysisSegmentsFilter = &sRealTimeContactAnalysisSegmentsFilter
-var RealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter = &sRealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _RuleId = &s_RuleId
-
-var SentimentValue = &sSentimentValue
-var SentimentValue_POSITIVE = &sSentimentValue_POSITIVE
-var SentimentValue_NEUTRAL = &sSentimentValue_NEUTRAL
-var SentimentValue_NEGATIVE = &sSentimentValue_NEGATIVE
-
-var _TagAndConditionList = &s_TagAndConditionList
-var _TagAndConditionList_member = &s_TagAndConditionList_member
-
-var TagComparisonType = &sTagComparisonType
-var TagComparisonType_EQUALS = &sTagComparisonType_EQUALS
-var TagComparisonType_NOT_EQUALS = &sTagComparisonType_NOT_EQUALS
-
-var TagCondition = &sTagCondition
-var TagCondition_TagKey = &sTagCondition_TagKey
-var TagCondition_TagValue = &sTagCondition_TagValue
-var TagCondition_ComparisonType = &sTagCondition_ComparisonType
-
-var _TagKey = &s_TagKey
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var Transcript = &sTranscript
-var Transcript_Id = &sTranscript_Id
-var Transcript_ParticipantId = &sTranscript_ParticipantId
-var Transcript_ParticipantRole = &sTranscript_ParticipantRole
-var Transcript_Content = &sTranscript_Content
-var Transcript_BeginOffsetMillis = &sTranscript_BeginOffsetMillis
-var Transcript_EndOffsetMillis = &sTranscript_EndOffsetMillis
-var Transcript_Sentiment = &sTranscript_Sentiment
-var Transcript_IssuesDetected = &sTranscript_IssuesDetected
-var Transcript_LanguageCode = &sTranscript_LanguageCode
-var Transcript_InteractionStage = &sTranscript_InteractionStage
-var Transcript_InputType = &sTranscript_InputType
-
-var _TranscriptContent = &s_TranscriptContent
-
-var _TranscriptId = &s_TranscriptId
-
-var ListRealtimeContactAnalysisSegmentsRequest = &sListRealtimeContactAnalysisSegmentsRequest
-var ListRealtimeContactAnalysisSegmentsRequest_InstanceId = &sListRealtimeContactAnalysisSegmentsRequest_InstanceId
-var ListRealtimeContactAnalysisSegmentsRequest_ContactId = &sListRealtimeContactAnalysisSegmentsRequest_ContactId
-var ListRealtimeContactAnalysisSegmentsRequest_MaxResults = &sListRealtimeContactAnalysisSegmentsRequest_MaxResults
-var ListRealtimeContactAnalysisSegmentsRequest_NextToken = &sListRealtimeContactAnalysisSegmentsRequest_NextToken
-var ListRealtimeContactAnalysisSegmentsRequest_ListFilter = &sListRealtimeContactAnalysisSegmentsRequest_ListFilter
-
-var ListRealtimeContactAnalysisSegmentsResponse = &sListRealtimeContactAnalysisSegmentsResponse
-var ListRealtimeContactAnalysisSegmentsResponse_Segments = &sListRealtimeContactAnalysisSegmentsResponse_Segments
-var ListRealtimeContactAnalysisSegmentsResponse_NextToken = &sListRealtimeContactAnalysisSegmentsResponse_NextToken
-
-var AmazonConnectContactLens = &smithy.ServiceSchema{Schema: &s_AmazonConnectContactLens, Version: "2020-08-21"}
+var s1ca8 = s(&i1ca8, nil, &t1, kO, &e1ca8)
+var sESMr = s(&iESMr, nil, nil, kV, &eESMr)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &iJJJN, nil, nil, ks, &exSnA)
+var sgkpq = s(&igkpq, &mgkpq, nil, kT, &egkpq)
+var sXvIN = f("Content", &i8TNN, nil, nil, ks, &eXvIN)
+var st5CK = f("Status", &iO2jZ, &mO2jZ, nil, ke, &et5CK)
+var s9n65 = f("FailureCode", &iFoWd, &mFoWd, nil, ke, &e9n65)
+var s8TNN = s(&i8TNN, nil, nil, ks, &e8TNN)
+var sFoWd = s(&iFoWd, &mFoWd, nil, ke, &eFoWd)
+var sPF0I = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &ePF0I)
+var sfS2D = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &efS2D)
+var s7OD4 = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &e7OD4)
+var svXrm = f("INVALID_ANALYSIS_CONFIGURATION", &pUnit, nil, nil, kT, &evXrm)
+var sLxVz = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eLxVz)
+var sXVSD = f("CRIS_ONLY_FEATURE", &pUnit, nil, nil, kT, &eXVSD)
+var sO2jZ = s(&iO2jZ, &mO2jZ, nil, ke, &eO2jZ)
+var s9KIc = f("FAILED", &pUnit, nil, nil, kT, &e9KIc)
+var sUe7z = f("COMPLETED", &pUnit, nil, nil, kT, &eUe7z)
+var s1GIa = s(&i1GIa, &m1GIa, nil, kT, &e1GIa)
+var sMTeO = f("MatchedCategories", &iQKpo, &mQKpo, nil, kL, &eMTeO)
+var sYlWR = f("MatchedDetails", &ibed3, &mbed3, nil, kM, &eYlWR)
+var sD9TP = f("InteractionStage", &igwRR, &mgwRR, nil, ke, &eD9TP)
+var sscPl = s(&iscPl, &mscPl, nil, kT, &escPl)
+var sR0Mo = f("TagConditions", &i3sRX, &m3sRX, nil, kL, &eR0Mo)
+var slq1J = s(&ilq1J, &mlq1J, nil, kT, &elq1J)
+var sjgbx = f("OrConditions", &igt0T, &mgt0T, nil, kL, &ejgbx)
+var stMR7 = f("AndCondition", &iscPl, &mscPl, nil, kT, &etMR7)
+var sB25r = f("TagCondition", &iILGF, &mILGF, nil, kT, &eB25r)
+var sgt0T = s(&igt0T, &mgt0T, nil, kL, &egt0T)
+var sNIvP = f("member", &iscPl, &mscPl, nil, kT, &eNIvP)
+var s89hR = s(&i89hR, &m89hR, nil, kT, &e89hR)
+var sWMCO = f("PointsOfInterest", &ihglU, &mhglU, nil, kL, &eWMCO)
+var smzFj = f("RuleId", &i64TD, nil, nil, ks, &emzFj)
+var s4d8M = s(&i4d8M, nil, nil, ks, &e4d8M)
+var spVNg = s(&ipVNg, nil, nil, ki, &epVNg)
+var sGiN2 = s(&iGiN2, &mGiN2, nil, kT, &eGiN2)
+var ssaQK = f("BeginOffsetChar", &ipVNg, nil, nil, ki, &esaQK)
+var sPn2e = f("EndOffsetChar", &ipVNg, nil, nil, ki, &ePn2e)
+var sHdif = s(&iHdif, nil, nil, ks, &eHdif)
+var s5daX = s(&i5daX, &m5daX, nil, kT, &e5daX)
+var suovE = f("ExtractionDefinitionId", &inlD9, nil, nil, ks, &euovE)
+var sg87V = f("ExtractionDefinitionName", &id4Fx, nil, nil, ks, &eg87V)
+var sKCDx = f("ExtractionDefinitionDisplayLabel", &iRNY0, nil, nil, ks, &eKCDx)
+var sFuep = f("ExtractedValues", &i4nMm, &m4nMm, nil, kL, &eFuep)
+var srjI3 = f("FailureCode", &iRSvj, &mRSvj, nil, ke, &erjI3)
+var sSxlx = f("InteractionStage", &igwRR, &mgwRR, nil, ke, &eSxlx)
+var sLkK1 = s(&iLkK1, nil, nil, ks, &eLkK1)
+var sRSvj = s(&iRSvj, &mRSvj, nil, ke, &eRSvj)
+var sRZP7 = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &eRZP7)
+var sHA0J = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &eHA0J)
+var sYIaZ = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &eYIaZ)
+var sNc9a = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNc9a)
+var sZ29i = f("MAX_PACKAGE_FEATURE_ONLY", &pUnit, nil, nil, kT, &eZ29i)
+var swyVu = s(&iwyVu, &mwyVu, nil, kT, &ewyVu)
+var sZ5kh = f("Content", &iLkK1, nil, nil, ks, &eZ5kh)
+var sh3Xq = f("PointsOfInterest", &ihglU, &mhglU, nil, kL, &eh3Xq)
+var s4nMm = s(&i4nMm, &m4nMm, nil, kL, &e4nMm)
+var skHFu = f("member", &iwyVu, &mwyVu, nil, kT, &ekHFu)
+var sRNY0 = s(&iRNY0, nil, nil, ks, &eRNY0)
+var snlD9 = s(&inlD9, nil, nil, ks, &enlD9)
+var sd4Fx = s(&id4Fx, nil, nil, ks, &ed4Fx)
+var sIbi4 = s(&iIbi4, &mIbi4, nil, ke, &eIbi4)
+var sIWmq = f("DTMF", &pUnit, nil, nil, kT, &eIWmq)
+var soW5t = f("VOICE", &pUnit, nil, nil, kT, &eoW5t)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sgwRR = s(&igwRR, &mgwRR, nil, ke, &egwRR)
+var srpAj = f("AUTOMATED_INTERACTION", &pUnit, nil, nil, kT, &erpAj)
+var sabrN = f("AGENT_INTERACTION", &pUnit, nil, nil, kT, &eabrN)
+var sihLm = f("AFTER_CONTACT_WORK", &pUnit, nil, nil, kT, &eihLm)
+var syoPS = s(&iyoPS, &myoPS, &t3, kT, &eyoPS)
+var sJENV = f("Message", &iJJJN, nil, nil, ks, &eJENV)
+var sZR0K = s(&iZR0K, &mZR0K, &t4, kT, &eZR0K)
+var siqIo = f("Message", &iJJJN, nil, nil, ks, &eiqIo)
+var suOrt = s(&iuOrt, &muOrt, nil, kT, &euOrt)
+var sbeha = f("CharacterOffsets", &iGiN2, &mGiN2, nil, kT, &ebeha)
+var s9qfi = s(&i9qfi, &m9qfi, nil, kL, &e9qfi)
+var snBhb = f("member", &iuOrt, &muOrt, nil, kT, &enBhb)
+var svN3g = s(&ivN3g, nil, nil, ks, &evN3g)
+var sQKpo = s(&iQKpo, &mQKpo, nil, kL, &eQKpo)
+var scPPi = f("member", &i4d8M, nil, nil, ks, &ecPPi)
+var sbed3 = s(&ibed3, &mbed3, nil, kM, &ebed3)
+var sIUFo = f("key", &i4d8M, nil, nil, ks, &eIUFo)
+var sQIzu = f("value", &i89hR, &m89hR, nil, kT, &eQIzu)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var suIv4 = s(&iuIv4, nil, nil, ki, &euIv4)
+var s6D9j = s(&i6D9j, nil, nil, ks, &e6D9j)
+var sPsJ8 = s(&iPsJ8, nil, nil, ks, &ePsJ8)
+var sKA4r = s(&iKA4r, &mKA4r, nil, kT, &eKA4r)
+var sX4V3 = f("BeginOffsetMillis", &iuIv4, nil, nil, ki, &eX4V3)
+var sQdav = f("EndOffsetMillis", &iuIv4, nil, nil, ki, &eQdav)
+var shglU = s(&ihglU, &mhglU, nil, kL, &ehglU)
+var sHTVP = f("member", &iKA4r, &mKA4r, nil, kT, &eHTVP)
+var sH3pj = s(&iH3pj, &mH3pj, nil, kT, &eH3pj)
+var sffHH = f("Content", &iYa3K, nil, nil, ks, &effHH)
+var sGvA5 = f("Status", &iqWYc, &mqWYc, nil, ke, &eGvA5)
+var sze1V = f("FailureCode", &i1jgz, &m1jgz, nil, ke, &eze1V)
+var sYa3K = s(&iYa3K, nil, nil, ks, &eYa3K)
+var s1jgz = s(&i1jgz, &m1jgz, nil, ke, &e1jgz)
+var s3oFJ = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &e3oFJ)
+var suqlX = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &euqlX)
+var sGKr8 = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &eGKr8)
+var snUJ8 = f("INVALID_ANALYSIS_CONFIGURATION", &pUnit, nil, nil, kT, &enUJ8)
+var shwbk = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ehwbk)
+var sNNqd = f("CRIS_ONLY_FEATURE", &pUnit, nil, nil, kT, &eNNqd)
+var sqWYc = s(&iqWYc, &mqWYc, nil, ke, &eqWYc)
+var sDLQK = f("FAILED", &pUnit, nil, nil, kT, &eDLQK)
+var sgePU = f("COMPLETED", &pUnit, nil, nil, kT, &egePU)
+var soAeb = s(&ioAeb, &moAeb, nil, kT, &eoAeb)
+var s0fcF = f("Transcript", &ibYlq, &mbYlq, nil, kT, &e0fcF)
+var s6Tgr = f("Categories", &i1GIa, &m1GIa, nil, kT, &e6Tgr)
+var sg9tA = f("PostContactSummary", &iH3pj, &mH3pj, nil, kT, &eg9tA)
+var sZkVj = f("ExtractedInformation", &i5daX, &m5daX, nil, kT, &eZkVj)
+var sCgVq = f("AutomatedInteractionSummary", &igkpq, &mgkpq, nil, kT, &eCgVq)
+var se2oh = s(&ie2oh, &me2oh, nil, kL, &ee2oh)
+var sKlSR = f("member", &ioAeb, &moAeb, nil, kT, &eKlSR)
+var su7j1 = s(&iu7j1, &mu7j1, nil, kT, &eu7j1)
+var s3Kam = f("CategoriesAttributeFilter", &ilq1J, &mlq1J, nil, kT, &e3Kam)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var sGXVN = s(&iGXVN, &mGXVN, nil, ke, &eGXVN)
+var stOWt = f("POSITIVE", &pUnit, nil, nil, kT, &etOWt)
+var sisHP = f("NEUTRAL", &pUnit, nil, nil, kT, &eisHP)
+var sNPs0 = f("NEGATIVE", &pUnit, nil, nil, kT, &eNPs0)
+var s3sRX = s(&i3sRX, &m3sRX, nil, kL, &e3sRX)
+var sp51f = f("member", &iILGF, &mILGF, nil, kT, &ep51f)
+var sBTeN = s(&iBTeN, &mBTeN, nil, ke, &eBTeN)
+var s0QvK = f("EQUALS", &pUnit, nil, nil, kT, &e0QvK)
+var sJqVm = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eJqVm)
+var sILGF = s(&iILGF, &mILGF, nil, kT, &eILGF)
+var s4bdO = f("TagKey", &inU9A, nil, nil, ks, &e4bdO)
+var s6tyg = f("TagValue", &iH8rv, nil, nil, ks, &e6tyg)
+var sxAWp = f("ComparisonType", &iBTeN, &mBTeN, nil, ke, &exAWp)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var smGb8 = f("Message", &iJJJN, nil, nil, ks, &emGb8)
+var sbYlq = s(&ibYlq, &mbYlq, nil, kT, &ebYlq)
+var s8bWv = f("Id", &ih6X6, nil, nil, ks, &e8bWv)
+var snSn9 = f("ParticipantId", &i6D9j, nil, nil, ks, &enSn9)
+var syr4q = f("ParticipantRole", &iPsJ8, nil, nil, ks, &eyr4q)
+var sbejB = f("Content", &iaw6Z, nil, nil, ks, &ebejB)
+var s0VbI = f("BeginOffsetMillis", &iuIv4, nil, nil, ki, &e0VbI)
+var sO6iH = f("EndOffsetMillis", &iuIv4, nil, nil, ki, &eO6iH)
+var sN46P = f("Sentiment", &iGXVN, &mGXVN, nil, ke, &eN46P)
+var srEVe = f("IssuesDetected", &i9qfi, &m9qfi, nil, kL, &erEVe)
+var sMeZx = f("LanguageCode", &ivN3g, nil, nil, ks, &eMeZx)
+var sUDP1 = f("InteractionStage", &igwRR, &mgwRR, nil, ke, &eUDP1)
+var sh8Z7 = f("InputType", &iIbi4, &mIbi4, nil, ke, &eh8Z7)
+var saw6Z = s(&iaw6Z, nil, nil, ks, &eaw6Z)
+var sh6X6 = s(&ih6X6, nil, nil, ks, &eh6X6)
+var sNdNX = s(&iNdNX, &mNdNX, nil, kT, &eNdNX)
+var sCGoN = f("InstanceId", &iIBhK, nil, nil, ks, &eCGoN)
+var saDCM = f("ContactId", &iHdif, nil, nil, ks, &eaDCM)
+var satru = f("MaxResults", &iXYwW, nil, nil, ki, &eatru)
+var sDLMx = f("NextToken", &iEW8R, nil, nil, ks, &eDLMx)
+var sjeKO = f("ListFilter", &iu7j1, &mu7j1, nil, kT, &ejeKO)
+var sdKAs = s(&idKAs, &mdKAs, nil, kT, &edKAs)
+var sc5g0 = f("Segments", &ie2oh, &me2oh, nil, kL, &ec5g0)
+var s0QDr = f("NextToken", &iEW8R, nil, nil, ks, &e0QDr)
+
+var ListRealtimeContactAnalysisSegments = &s1ca8
+
+var _AmazonConnectContactLens = &sESMr
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AutomatedInteractionSummary = &sgkpq
+var AutomatedInteractionSummary_Content = &sXvIN
+var AutomatedInteractionSummary_Status = &st5CK
+var AutomatedInteractionSummary_FailureCode = &s9n65
+
+var _AutomatedInteractionSummaryContent = &s8TNN
+
+var AutomatedInteractionSummaryFailureCode = &sFoWd
+var AutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED = &sPF0I
+var AutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sfS2D
+var AutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES = &s7OD4
+var AutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = &svXrm
+var AutomatedInteractionSummaryFailureCode_INTERNAL_ERROR = &sLxVz
+var AutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE = &sXVSD
+
+var AutomatedInteractionSummaryStatus = &sO2jZ
+var AutomatedInteractionSummaryStatus_FAILED = &s9KIc
+var AutomatedInteractionSummaryStatus_COMPLETED = &sUe7z
+
+var Categories = &s1GIa
+var Categories_MatchedCategories = &sMTeO
+var Categories_MatchedDetails = &sYlWR
+var Categories_InteractionStage = &sD9TP
+
+var CategoriesAttributeAndCondition = &sscPl
+var CategoriesAttributeAndCondition_TagConditions = &sR0Mo
+
+var CategoriesAttributeFilter = &slq1J
+var CategoriesAttributeFilter_OrConditions = &sjgbx
+var CategoriesAttributeFilter_AndCondition = &stMR7
+var CategoriesAttributeFilter_TagCondition = &sB25r
+
+var _CategoriesAttributeOrConditionList = &sgt0T
+var _CategoriesAttributeOrConditionList_member = &sNIvP
+
+var CategoryDetails = &s89hR
+var CategoryDetails_PointsOfInterest = &sWMCO
+var CategoryDetails_RuleId = &smzFj
+
+var _CategoryName = &s4d8M
+
+var _CharacterOffset = &spVNg
+
+var CharacterOffsets = &sGiN2
+var CharacterOffsets_BeginOffsetChar = &ssaQK
+var CharacterOffsets_EndOffsetChar = &sPn2e
+
+var _ContactId = &sHdif
+
+var ExtractedInformation = &s5daX
+var ExtractedInformation_ExtractionDefinitionId = &suovE
+var ExtractedInformation_ExtractionDefinitionName = &sg87V
+var ExtractedInformation_ExtractionDefinitionDisplayLabel = &sKCDx
+var ExtractedInformation_ExtractedValues = &sFuep
+var ExtractedInformation_FailureCode = &srjI3
+var ExtractedInformation_InteractionStage = &sSxlx
+
+var _ExtractedInformationContent = &sLkK1
+
+var ExtractedInformationFailureCode = &sRSvj
+var ExtractedInformationFailureCode_QUOTA_EXCEEDED = &sRZP7
+var ExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sHA0J
+var ExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES = &sYIaZ
+var ExtractedInformationFailureCode_INTERNAL_ERROR = &sNc9a
+var ExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY = &sZ29i
+
+var ExtractedInformationValue = &swyVu
+var ExtractedInformationValue_Content = &sZ5kh
+var ExtractedInformationValue_PointsOfInterest = &sh3Xq
+
+var _ExtractedInformationValues = &s4nMm
+var _ExtractedInformationValues_member = &skHFu
+
+var _ExtractionDefinitionDisplayLabel = &sRNY0
+
+var _ExtractionDefinitionId = &snlD9
+
+var _ExtractionDefinitionName = &sd4Fx
+
+var InputType = &sIbi4
+var InputType_DTMF = &sIWmq
+var InputType_VOICE = &soW5t
+
+var _InstanceId = &sIBhK
+
+var InteractionStage = &sgwRR
+var InteractionStage_AUTOMATED_INTERACTION = &srpAj
+var InteractionStage_AGENT_INTERACTION = &sabrN
+var InteractionStage_AFTER_CONTACT_WORK = &sihLm
+
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var IssueDetected = &suOrt
+var IssueDetected_CharacterOffsets = &sbeha
+
+var _IssuesDetected = &s9qfi
+var _IssuesDetected_member = &snBhb
+
+var _LanguageCode = &svN3g
+
+var _MatchedCategories = &sQKpo
+var _MatchedCategories_member = &scPPi
+
+var _MatchedDetails = &sbed3
+var _MatchedDetails_key = &sIUFo
+var _MatchedDetails_value = &sQIzu
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _NextToken = &sEW8R
+
+var _OffsetMillis = &suIv4
+
+var _ParticipantId = &s6D9j
+
+var _ParticipantRole = &sPsJ8
+
+var PointOfInterest = &sKA4r
+var PointOfInterest_BeginOffsetMillis = &sX4V3
+var PointOfInterest_EndOffsetMillis = &sQdav
+
+var _PointsOfInterest = &shglU
+var _PointsOfInterest_member = &sHTVP
+
+var PostContactSummary = &sH3pj
+var PostContactSummary_Content = &sffHH
+var PostContactSummary_Status = &sGvA5
+var PostContactSummary_FailureCode = &sze1V
+
+var _PostContactSummaryContent = &sYa3K
+
+var PostContactSummaryFailureCode = &s1jgz
+var PostContactSummaryFailureCode_QUOTA_EXCEEDED = &s3oFJ
+var PostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &suqlX
+var PostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES = &sGKr8
+var PostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = &snUJ8
+var PostContactSummaryFailureCode_INTERNAL_ERROR = &shwbk
+var PostContactSummaryFailureCode_CRIS_ONLY_FEATURE = &sNNqd
+
+var PostContactSummaryStatus = &sqWYc
+var PostContactSummaryStatus_FAILED = &sDLQK
+var PostContactSummaryStatus_COMPLETED = &sgePU
+
+var RealtimeContactAnalysisSegment = &soAeb
+var RealtimeContactAnalysisSegment_Transcript = &s0fcF
+var RealtimeContactAnalysisSegment_Categories = &s6Tgr
+var RealtimeContactAnalysisSegment_PostContactSummary = &sg9tA
+var RealtimeContactAnalysisSegment_ExtractedInformation = &sZkVj
+var RealtimeContactAnalysisSegment_AutomatedInteractionSummary = &sCgVq
+
+var _RealtimeContactAnalysisSegments = &se2oh
+var _RealtimeContactAnalysisSegments_member = &sKlSR
+
+var RealTimeContactAnalysisSegmentsFilter = &su7j1
+var RealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter = &s3Kam
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RuleId = &s64TD
+
+var SentimentValue = &sGXVN
+var SentimentValue_POSITIVE = &stOWt
+var SentimentValue_NEUTRAL = &sisHP
+var SentimentValue_NEGATIVE = &sNPs0
+
+var _TagAndConditionList = &s3sRX
+var _TagAndConditionList_member = &sp51f
+
+var TagComparisonType = &sBTeN
+var TagComparisonType_EQUALS = &s0QvK
+var TagComparisonType_NOT_EQUALS = &sJqVm
+
+var TagCondition = &sILGF
+var TagCondition_TagKey = &s4bdO
+var TagCondition_TagValue = &s6tyg
+var TagCondition_ComparisonType = &sxAWp
+
+var _TagKey = &snU9A
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var Transcript = &sbYlq
+var Transcript_Id = &s8bWv
+var Transcript_ParticipantId = &snSn9
+var Transcript_ParticipantRole = &syr4q
+var Transcript_Content = &sbejB
+var Transcript_BeginOffsetMillis = &s0VbI
+var Transcript_EndOffsetMillis = &sO6iH
+var Transcript_Sentiment = &sN46P
+var Transcript_IssuesDetected = &srEVe
+var Transcript_LanguageCode = &sMeZx
+var Transcript_InteractionStage = &sUDP1
+var Transcript_InputType = &sh8Z7
+
+var _TranscriptContent = &saw6Z
+
+var _TranscriptId = &sh6X6
+
+var ListRealtimeContactAnalysisSegmentsRequest = &sNdNX
+var ListRealtimeContactAnalysisSegmentsRequest_InstanceId = &sCGoN
+var ListRealtimeContactAnalysisSegmentsRequest_ContactId = &saDCM
+var ListRealtimeContactAnalysisSegmentsRequest_MaxResults = &satru
+var ListRealtimeContactAnalysisSegmentsRequest_NextToken = &sDLMx
+var ListRealtimeContactAnalysisSegmentsRequest_ListFilter = &sjeKO
+
+var ListRealtimeContactAnalysisSegmentsResponse = &sdKAs
+var ListRealtimeContactAnalysisSegmentsResponse_Segments = &sc5g0
+var ListRealtimeContactAnalysisSegmentsResponse_NextToken = &s0QDr
+
+var AmazonConnectContactLens = &smithy.ServiceSchema{Schema: &sESMr, Version: "2020-08-21"}

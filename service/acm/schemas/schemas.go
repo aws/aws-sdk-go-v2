@@ -7,2473 +7,1384 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddTagsToCertificate                                                          smithy.SchemaExtensions
-	eCreateAcmeDomainValidation                                                    smithy.SchemaExtensions
-	eCreateAcmeEndpoint                                                            smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBinding                                              smithy.SchemaExtensions
-	eDeleteAcmeDomainValidation                                                    smithy.SchemaExtensions
-	eDeleteAcmeEndpoint                                                            smithy.SchemaExtensions
-	eDeleteAcmeExternalAccountBinding                                              smithy.SchemaExtensions
-	eDeleteCertificate                                                             smithy.SchemaExtensions
-	eDeleteMemberCertificate                                                       smithy.SchemaExtensions
-	eDeleteMemberCertificateAuthority                                              smithy.SchemaExtensions
-	eDescribeAcmeAccount                                                           smithy.SchemaExtensions
-	eDescribeAcmeDomainValidation                                                  smithy.SchemaExtensions
-	eDescribeAcmeEndpoint                                                          smithy.SchemaExtensions
-	eDescribeAcmeExternalAccountBinding                                            smithy.SchemaExtensions
-	eDescribeCertificate                                                           smithy.SchemaExtensions
-	eExportCertificate                                                             smithy.SchemaExtensions
-	eGetAccountConfiguration                                                       smithy.SchemaExtensions
-	eGetAcmeExternalAccountBindingCredentials                                      smithy.SchemaExtensions
-	eGetCertificate                                                                smithy.SchemaExtensions
-	eGetInventoryConfiguration                                                     smithy.SchemaExtensions
-	eGetInventoryInsights                                                          smithy.SchemaExtensions
-	eImportCertificate                                                             smithy.SchemaExtensions
-	eListAcmeAccounts                                                              smithy.SchemaExtensions
-	eListAcmeDomainValidations                                                     smithy.SchemaExtensions
-	eListAcmeEndpoints                                                             smithy.SchemaExtensions
-	eListAcmeExternalAccountBindings                                               smithy.SchemaExtensions
-	eListCertificateDomainValidations                                              smithy.SchemaExtensions
-	eListCertificates                                                              smithy.SchemaExtensions
-	eListInventoryFindings                                                         smithy.SchemaExtensions
-	eListInventoryRelatedResources                                                 smithy.SchemaExtensions
-	eListInventoryUsages                                                           smithy.SchemaExtensions
-	eListTagsForCertificate                                                        smithy.SchemaExtensions
-	eListTagsForResource                                                           smithy.SchemaExtensions
-	ePutAccountConfiguration                                                       smithy.SchemaExtensions
-	ePutInventoryConfiguration                                                     smithy.SchemaExtensions
-	eRemoveTagsFromCertificate                                                     smithy.SchemaExtensions
-	eRenewCertificate                                                              smithy.SchemaExtensions
-	eRenewMemberCertificate                                                        smithy.SchemaExtensions
-	eRequestCertificate                                                            smithy.SchemaExtensions
-	eResendValidationEmail                                                         smithy.SchemaExtensions
-	eRestoreMemberCertificateAuthority                                             smithy.SchemaExtensions
-	eRevokeAcmeAccount                                                             smithy.SchemaExtensions
-	eRevokeAcmeExternalAccountBinding                                              smithy.SchemaExtensions
-	eRevokeCertificate                                                             smithy.SchemaExtensions
-	eRevokeMemberCertificate                                                       smithy.SchemaExtensions
-	eRevokeMemberIssuedCertificate                                                 smithy.SchemaExtensions
-	eSearchCertificates                                                            smithy.SchemaExtensions
-	eSearchInventory                                                               smithy.SchemaExtensions
-	eTagResource                                                                   smithy.SchemaExtensions
-	eUntagResource                                                                 smithy.SchemaExtensions
-	eUpdateAcmeDomainValidation                                                    smithy.SchemaExtensions
-	eUpdateAcmeEndpoint                                                            smithy.SchemaExtensions
-	eUpdateCertificateOptions                                                      smithy.SchemaExtensions
-	eUpdateMemberCertificateAuthority                                              smithy.SchemaExtensions
-	eUpdateMemberCertificateOptions                                                smithy.SchemaExtensions
-	e_CertificateManager                                                           smithy.SchemaExtensions
-	eAccessDeniedException                                                         smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                 smithy.SchemaExtensions
-	e_AccountId                                                                    smithy.SchemaExtensions
-	e_AccountIdList                                                                smithy.SchemaExtensions
-	e_AccountIdList_member                                                         smithy.SchemaExtensions
-	eAccountScope                                                                  smithy.SchemaExtensions
-	eAccountScope_Mode                                                             smithy.SchemaExtensions
-	eAccountScope_OrganizationalUnitIds                                            smithy.SchemaExtensions
-	eAccountScope_AccountIds                                                       smithy.SchemaExtensions
-	eAccountScopeMode                                                              smithy.SchemaExtensions
-	eAccountScopeMode_ALL_ACCOUNTS                                                 smithy.SchemaExtensions
-	eAccountScopeMode_INCLUDE                                                      smithy.SchemaExtensions
-	eAccountScopeMode_EXCLUDE                                                      smithy.SchemaExtensions
-	eAcmCertificateArnMatch                                                        smithy.SchemaExtensions
-	eAcmCertificateArnMatch_CURRENT                                                smithy.SchemaExtensions
-	eAcmCertificateArnMatch_ANY                                                    smithy.SchemaExtensions
-	eAcmCertificateArnPredicate                                                    smithy.SchemaExtensions
-	eAcmCertificateArnPredicate_Value                                              smithy.SchemaExtensions
-	eAcmCertificateArnPredicate_Match                                              smithy.SchemaExtensions
-	eAcmCertificateExport                                                          smithy.SchemaExtensions
-	eAcmCertificateExport_ENABLED                                                  smithy.SchemaExtensions
-	eAcmCertificateExport_DISABLED                                                 smithy.SchemaExtensions
-	eAcmCertificateKeyPairOrigin                                                   smithy.SchemaExtensions
-	eAcmCertificateKeyPairOrigin_AWS_MANAGED                                       smithy.SchemaExtensions
-	eAcmCertificateKeyPairOrigin_ACME                                              smithy.SchemaExtensions
-	eAcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED                                 smithy.SchemaExtensions
-	eAcmCertificateManagedBy                                                       smithy.SchemaExtensions
-	eAcmCertificateManagedBy_CLOUDFRONT                                            smithy.SchemaExtensions
-	eAcmCertificateMetadata                                                        smithy.SchemaExtensions
-	eAcmCertificateMetadata_CreatedAt                                              smithy.SchemaExtensions
-	eAcmCertificateMetadata_Exported                                               smithy.SchemaExtensions
-	eAcmCertificateMetadata_ImportedAt                                             smithy.SchemaExtensions
-	eAcmCertificateMetadata_InUse                                                  smithy.SchemaExtensions
-	eAcmCertificateMetadata_IssuedAt                                               smithy.SchemaExtensions
-	eAcmCertificateMetadata_RenewalEligibility                                     smithy.SchemaExtensions
-	eAcmCertificateMetadata_RevokedAt                                              smithy.SchemaExtensions
-	eAcmCertificateMetadata_Status                                                 smithy.SchemaExtensions
-	eAcmCertificateMetadata_RenewalStatus                                          smithy.SchemaExtensions
-	eAcmCertificateMetadata_Type                                                   smithy.SchemaExtensions
-	eAcmCertificateMetadata_ExportOption                                           smithy.SchemaExtensions
-	eAcmCertificateMetadata_ManagedBy                                              smithy.SchemaExtensions
-	eAcmCertificateMetadata_ValidationMethod                                       smithy.SchemaExtensions
-	eAcmCertificateMetadata_CertificateKeyPairOrigin                               smithy.SchemaExtensions
-	eAcmCertificateMetadata_AcmeEndpointArn                                        smithy.SchemaExtensions
-	eAcmCertificateMetadata_AcmeAccountId                                          smithy.SchemaExtensions
-	eAcmCertificateMetadata_CertificateUsage                                       smithy.SchemaExtensions
-	eAcmCertificateMetadata_RootHierarchyType                                      smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter                                                  smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_Status                                           smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_RenewalStatus                                    smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_Type                                             smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_InUse                                            smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_Exported                                         smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_ExportOption                                     smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_ManagedBy                                        smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_ValidationMethod                                 smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_CertificateKeyPairOrigin                         smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_AcmeEndpointArn                                  smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_AcmeAccountId                                    smithy.SchemaExtensions
-	eAcmCertificateMetadataFilter_RootHierarchyType                                smithy.SchemaExtensions
-	eAcmCertificateOptions                                                         smithy.SchemaExtensions
-	eAcmCertificateOptions_Export                                                  smithy.SchemaExtensions
-	eAcmCertificateOptions_ValidationMethod                                        smithy.SchemaExtensions
-	eAcmCertificateStatus                                                          smithy.SchemaExtensions
-	eAcmCertificateStatus_PENDING_VALIDATION                                       smithy.SchemaExtensions
-	eAcmCertificateStatus_ISSUED                                                   smithy.SchemaExtensions
-	eAcmCertificateStatus_INACTIVE                                                 smithy.SchemaExtensions
-	eAcmCertificateStatus_EXPIRED                                                  smithy.SchemaExtensions
-	eAcmCertificateStatus_VALIDATION_TIMED_OUT                                     smithy.SchemaExtensions
-	eAcmCertificateStatus_REVOKED                                                  smithy.SchemaExtensions
-	eAcmCertificateStatus_FAILED                                                   smithy.SchemaExtensions
-	eAcmCertificateType                                                            smithy.SchemaExtensions
-	eAcmCertificateType_IMPORTED                                                   smithy.SchemaExtensions
-	eAcmCertificateType_AMAZON_ISSUED                                              smithy.SchemaExtensions
-	eAcmCertificateType_PRIVATE                                                    smithy.SchemaExtensions
-	eAcmeAccount                                                                   smithy.SchemaExtensions
-	eAcmeAccount_AccountUrl                                                        smithy.SchemaExtensions
-	eAcmeAccount_PublicKeyThumbprint                                               smithy.SchemaExtensions
-	eAcmeAccount_Status                                                            smithy.SchemaExtensions
-	eAcmeAccount_CreatedAt                                                         smithy.SchemaExtensions
-	eAcmeAccount_AcmeExternalAccountBindingArn                                     smithy.SchemaExtensions
-	eAcmeAccount_Contacts                                                          smithy.SchemaExtensions
-	e_AcmeAccountId                                                                smithy.SchemaExtensions
-	e_AcmeAccountList                                                              smithy.SchemaExtensions
-	e_AcmeAccountList_member                                                       smithy.SchemaExtensions
-	eAcmeAccountStatus                                                             smithy.SchemaExtensions
-	eAcmeAccountStatus_VALID                                                       smithy.SchemaExtensions
-	eAcmeAccountStatus_DEACTIVATED                                                 smithy.SchemaExtensions
-	eAcmeAccountStatus_REVOKED                                                     smithy.SchemaExtensions
-	eAcmeAccountSummary                                                            smithy.SchemaExtensions
-	eAcmeAccountSummary_AccountUrl                                                 smithy.SchemaExtensions
-	eAcmeAccountSummary_PublicKeyThumbprint                                        smithy.SchemaExtensions
-	eAcmeAccountSummary_Status                                                     smithy.SchemaExtensions
-	eAcmeAccountSummary_CreatedAt                                                  smithy.SchemaExtensions
-	eAcmeAccountSummary_AcmeExternalAccountBindingArn                              smithy.SchemaExtensions
-	eAcmeAccountSummary_Contacts                                                   smithy.SchemaExtensions
-	eAcmeAuthorizationBehavior                                                     smithy.SchemaExtensions
-	eAcmeAuthorizationBehavior_PRE_APPROVED                                        smithy.SchemaExtensions
-	eAcmeContact                                                                   smithy.SchemaExtensions
-	eAcmeContact_REQUIRED                                                          smithy.SchemaExtensions
-	eAcmeContact_NOT_REQUIRED                                                      smithy.SchemaExtensions
-	eAcmeDomainValidation                                                          smithy.SchemaExtensions
-	eAcmeDomainValidation_AcmeDomainValidationArn                                  smithy.SchemaExtensions
-	eAcmeDomainValidation_AcmeEndpointArn                                          smithy.SchemaExtensions
-	eAcmeDomainValidation_DomainName                                               smithy.SchemaExtensions
-	eAcmeDomainValidation_PrevalidationType                                        smithy.SchemaExtensions
-	eAcmeDomainValidation_PrevalidationDetails                                     smithy.SchemaExtensions
-	eAcmeDomainValidation_Status                                                   smithy.SchemaExtensions
-	eAcmeDomainValidation_FailureDetails                                           smithy.SchemaExtensions
-	eAcmeDomainValidation_CreatedAt                                                smithy.SchemaExtensions
-	eAcmeDomainValidation_UpdatedAt                                                smithy.SchemaExtensions
-	e_AcmeDomainValidationArn                                                      smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason                                             smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_ACCESS_DENIED                               smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_DOMAIN_MISMATCH                             smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED                          smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE                         smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND                       smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_INTERNAL_FAILURE                            smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH                        smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN                       smithy.SchemaExtensions
-	eAcmeDomainValidationFailureReason_TIMED_OUT                                   smithy.SchemaExtensions
-	e_AcmeDomainValidationList                                                     smithy.SchemaExtensions
-	e_AcmeDomainValidationList_member                                              smithy.SchemaExtensions
-	eAcmeDomainValidationStatus                                                    smithy.SchemaExtensions
-	eAcmeDomainValidationStatus_VALIDATING                                         smithy.SchemaExtensions
-	eAcmeDomainValidationStatus_VALID                                              smithy.SchemaExtensions
-	eAcmeDomainValidationStatus_INVALID                                            smithy.SchemaExtensions
-	eAcmeDomainValidationStatus_DELETING                                           smithy.SchemaExtensions
-	eAcmeDomainValidationSummary                                                   smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_AcmeDomainValidationArn                           smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_AcmeEndpointArn                                   smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_DomainName                                        smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_PrevalidationType                                 smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_PrevalidationDetails                              smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_Status                                            smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_FailureDetails                                    smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_CreatedAt                                         smithy.SchemaExtensions
-	eAcmeDomainValidationSummary_UpdatedAt                                         smithy.SchemaExtensions
-	eAcmeEndpoint                                                                  smithy.SchemaExtensions
-	eAcmeEndpoint_AcmeEndpointArn                                                  smithy.SchemaExtensions
-	eAcmeEndpoint_EndpointUrl                                                      smithy.SchemaExtensions
-	eAcmeEndpoint_Status                                                           smithy.SchemaExtensions
-	eAcmeEndpoint_FailureReason                                                    smithy.SchemaExtensions
-	eAcmeEndpoint_AuthorizationBehavior                                            smithy.SchemaExtensions
-	eAcmeEndpoint_Contact                                                          smithy.SchemaExtensions
-	eAcmeEndpoint_CertificateAuthority                                             smithy.SchemaExtensions
-	eAcmeEndpoint_CertificateTags                                                  smithy.SchemaExtensions
-	eAcmeEndpoint_CreatedAt                                                        smithy.SchemaExtensions
-	eAcmeEndpoint_UpdatedAt                                                        smithy.SchemaExtensions
-	e_AcmeEndpointArn                                                              smithy.SchemaExtensions
-	e_AcmeEndpointList                                                             smithy.SchemaExtensions
-	e_AcmeEndpointList_member                                                      smithy.SchemaExtensions
-	eAcmeEndpointStatus                                                            smithy.SchemaExtensions
-	eAcmeEndpointStatus_CREATING                                                   smithy.SchemaExtensions
-	eAcmeEndpointStatus_ACTIVE                                                     smithy.SchemaExtensions
-	eAcmeEndpointStatus_DELETING                                                   smithy.SchemaExtensions
-	eAcmeEndpointStatus_FAILED                                                     smithy.SchemaExtensions
-	eAcmeEndpointSummary                                                           smithy.SchemaExtensions
-	eAcmeEndpointSummary_AcmeEndpointArn                                           smithy.SchemaExtensions
-	eAcmeEndpointSummary_EndpointUrl                                               smithy.SchemaExtensions
-	eAcmeEndpointSummary_Status                                                    smithy.SchemaExtensions
-	eAcmeEndpointSummary_FailureReason                                             smithy.SchemaExtensions
-	eAcmeEndpointSummary_AuthorizationBehavior                                     smithy.SchemaExtensions
-	eAcmeEndpointSummary_Contact                                                   smithy.SchemaExtensions
-	eAcmeEndpointSummary_CertificateAuthority                                      smithy.SchemaExtensions
-	eAcmeEndpointSummary_CertificateTags                                           smithy.SchemaExtensions
-	eAcmeEndpointSummary_CreatedAt                                                 smithy.SchemaExtensions
-	eAcmeEndpointSummary_UpdatedAt                                                 smithy.SchemaExtensions
-	eAcmeExternalAccountBinding                                                    smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_AcmeExternalAccountBindingArn                      smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_AcmeEndpointArn                                    smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_RoleArn                                            smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_ExpiresAt                                          smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_RevokedAt                                          smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_LastUsedAt                                         smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_CreatedAt                                          smithy.SchemaExtensions
-	eAcmeExternalAccountBinding_UpdatedAt                                          smithy.SchemaExtensions
-	e_AcmeExternalAccountBindingArn                                                smithy.SchemaExtensions
-	e_AcmeExternalAccountBindingList                                               smithy.SchemaExtensions
-	e_AcmeExternalAccountBindingList_member                                        smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary                                             smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn               smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_AcmeEndpointArn                             smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_RoleArn                                     smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_ExpiresAt                                   smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_RevokedAt                                   smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_LastUsedAt                                  smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_CreatedAt                                   smithy.SchemaExtensions
-	eAcmeExternalAccountBindingSummary_UpdatedAt                                   smithy.SchemaExtensions
-	eAcmFailureReason                                                              smithy.SchemaExtensions
-	eAcmFailureReason_NO_AVAILABLE_CONTACTS                                        smithy.SchemaExtensions
-	eAcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED                             smithy.SchemaExtensions
-	eAcmFailureReason_DOMAIN_NOT_ALLOWED                                           smithy.SchemaExtensions
-	eAcmFailureReason_INVALID_PUBLIC_DOMAIN                                        smithy.SchemaExtensions
-	eAcmFailureReason_DOMAIN_VALIDATION_DENIED                                     smithy.SchemaExtensions
-	eAcmFailureReason_CAA_ERROR                                                    smithy.SchemaExtensions
-	eAcmFailureReason_PCA_LIMIT_EXCEEDED                                           smithy.SchemaExtensions
-	eAcmFailureReason_PCA_INVALID_ARN                                              smithy.SchemaExtensions
-	eAcmFailureReason_PCA_INVALID_STATE                                            smithy.SchemaExtensions
-	eAcmFailureReason_PCA_REQUEST_FAILED                                           smithy.SchemaExtensions
-	eAcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION                              smithy.SchemaExtensions
-	eAcmFailureReason_PCA_RESOURCE_NOT_FOUND                                       smithy.SchemaExtensions
-	eAcmFailureReason_PCA_INVALID_ARGS                                             smithy.SchemaExtensions
-	eAcmFailureReason_PCA_INVALID_DURATION                                         smithy.SchemaExtensions
-	eAcmFailureReason_PCA_ACCESS_DENIED                                            smithy.SchemaExtensions
-	eAcmFailureReason_SLR_NOT_FOUND                                                smithy.SchemaExtensions
-	eAcmFailureReason_OTHER                                                        smithy.SchemaExtensions
-	eAcmMetadataCertificate                                                        smithy.SchemaExtensions
-	eAcmMetadataCertificate_UpdatedAt                                              smithy.SchemaExtensions
-	eAcmMetadataCertificate_DomainName                                             smithy.SchemaExtensions
-	eAcmMetadataCertificate_Serial                                                 smithy.SchemaExtensions
-	eAcmMetadataCertificate_NotAfter                                               smithy.SchemaExtensions
-	eAcmMetadataCertificate_Status                                                 smithy.SchemaExtensions
-	eAcmMetadataCertificate_Type                                                   smithy.SchemaExtensions
-	eAcmMetadataCertificate_InUseByCount                                           smithy.SchemaExtensions
-	eAcmMetadataCertificate_RenewalEligibility                                     smithy.SchemaExtensions
-	eAcmMetadataCertificate_RenewalSummary                                         smithy.SchemaExtensions
-	eAcmMetadataCertificate_Options                                                smithy.SchemaExtensions
-	eAcmMetadataCertificate_UpdateSummary                                          smithy.SchemaExtensions
-	eAcmMetadataCertificate_CertificateKeyPairOrigin                               smithy.SchemaExtensions
-	eAcmMetadataCertificate_ManagedBy                                              smithy.SchemaExtensions
-	eAcmMetadataCertificate_CreatedAt                                              smithy.SchemaExtensions
-	eAcmMetadataCertificate_IssuedAt                                               smithy.SchemaExtensions
-	eAcmMetadataCertificate_ImportedAt                                             smithy.SchemaExtensions
-	eAcmMetadataCertificate_RevokedAt                                              smithy.SchemaExtensions
-	eAcmMetadataCertificate_RevocationReason                                       smithy.SchemaExtensions
-	eAcmMetadataCertificate_CertificateAuthorityArn                                smithy.SchemaExtensions
-	eAcmMetadataCertificate_AcmeEndpointArn                                        smithy.SchemaExtensions
-	eAcmMetadataCertificate_AcmeAccountId                                          smithy.SchemaExtensions
-	eAcmMetadataCertificateExport                                                  smithy.SchemaExtensions
-	eAcmMetadataCertificateExport_ENABLED                                          smithy.SchemaExtensions
-	eAcmMetadataCertificateExport_DISABLED                                         smithy.SchemaExtensions
-	eAcmMetadataCertificateOptions                                                 smithy.SchemaExtensions
-	eAcmMetadataCertificateOptions_Export                                          smithy.SchemaExtensions
-	eAcmMetadataCertificateOptions_ValidationMethod                                smithy.SchemaExtensions
-	eAcmMetadataRevocationReason                                                   smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_UNSPECIFIED                                       smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_KEY_COMPROMISE                                    smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_CA_COMPROMISE                                     smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_AFFILIATION_CHANGED                               smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_SUPERCEDED                                        smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_SUPERSEDED                                        smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_CESSATION_OF_OPERATION                            smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_CERTIFICATE_HOLD                                  smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_REMOVE_FROM_CRL                                   smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN                               smithy.SchemaExtensions
-	eAcmMetadataRevocationReason_A_A_COMPROMISE                                    smithy.SchemaExtensions
-	eAcmMetadataValidationMethod                                                   smithy.SchemaExtensions
-	eAcmMetadataValidationMethod_EMAIL                                             smithy.SchemaExtensions
-	eAcmMetadataValidationMethod_DNS                                               smithy.SchemaExtensions
-	eAcmMetadataValidationMethod_HTTP                                              smithy.SchemaExtensions
-	eAcmRenewalEligibility                                                         smithy.SchemaExtensions
-	eAcmRenewalEligibility_ELIGIBLE                                                smithy.SchemaExtensions
-	eAcmRenewalEligibility_INELIGIBLE                                              smithy.SchemaExtensions
-	eAcmRenewalStatus                                                              smithy.SchemaExtensions
-	eAcmRenewalStatus_PENDING_AUTO_RENEWAL                                         smithy.SchemaExtensions
-	eAcmRenewalStatus_PENDING_VALIDATION                                           smithy.SchemaExtensions
-	eAcmRenewalStatus_SUCCESS                                                      smithy.SchemaExtensions
-	eAcmRenewalStatus_FAILED                                                       smithy.SchemaExtensions
-	eAcmRenewalSummary                                                             smithy.SchemaExtensions
-	eAcmRenewalSummary_RenewalStatus                                               smithy.SchemaExtensions
-	eAcmRenewalSummary_RenewalStatusReason                                         smithy.SchemaExtensions
-	eAcmRenewalSummary_UpdatedAt                                                   smithy.SchemaExtensions
-	eAcmRevocationReason                                                           smithy.SchemaExtensions
-	eAcmRevocationReason_UNSPECIFIED                                               smithy.SchemaExtensions
-	eAcmRevocationReason_KEY_COMPROMISE                                            smithy.SchemaExtensions
-	eAcmRevocationReason_CA_COMPROMISE                                             smithy.SchemaExtensions
-	eAcmRevocationReason_AFFILIATION_CHANGED                                       smithy.SchemaExtensions
-	eAcmRevocationReason_SUPERCEDED                                                smithy.SchemaExtensions
-	eAcmRevocationReason_SUPERSEDED                                                smithy.SchemaExtensions
-	eAcmRevocationReason_CESSATION_OF_OPERATION                                    smithy.SchemaExtensions
-	eAcmRevocationReason_CERTIFICATE_HOLD                                          smithy.SchemaExtensions
-	eAcmRevocationReason_REMOVE_FROM_CRL                                           smithy.SchemaExtensions
-	eAcmRevocationReason_PRIVILEGE_WITHDRAWN                                       smithy.SchemaExtensions
-	eAcmRevocationReason_A_A_COMPROMISE                                            smithy.SchemaExtensions
-	eAcmUpdateStatus                                                               smithy.SchemaExtensions
-	eAcmUpdateStatus_PENDING_DOMAIN_VALIDATION                                     smithy.SchemaExtensions
-	eAcmUpdateStatus_SUCCESS                                                       smithy.SchemaExtensions
-	eAcmUpdateStatus_FAILED                                                        smithy.SchemaExtensions
-	eAcmUpdateSummary                                                              smithy.SchemaExtensions
-	eAcmUpdateSummary_Status                                                       smithy.SchemaExtensions
-	eAcmUpdateSummary_Type                                                         smithy.SchemaExtensions
-	eAcmUpdateSummary_RequestedAt                                                  smithy.SchemaExtensions
-	eAcmUpdateSummary_UpdatedAt                                                    smithy.SchemaExtensions
-	eAcmUpdateType                                                                 smithy.SchemaExtensions
-	eAcmUpdateType_DOMAIN_VALIDATION_METHOD                                        smithy.SchemaExtensions
-	eAcmValidationMethod                                                           smithy.SchemaExtensions
-	eAcmValidationMethod_EMAIL                                                     smithy.SchemaExtensions
-	eAcmValidationMethod_DNS                                                       smithy.SchemaExtensions
-	eAcmValidationMethod_HTTP                                                      smithy.SchemaExtensions
-	eAgentAutomationDetail                                                         smithy.SchemaExtensions
-	eAgentAutomationDetail_CertificateArn                                          smithy.SchemaExtensions
-	eAgentDiscoveryDetail                                                          smithy.SchemaExtensions
-	eAgentDiscoveryDetail_Port                                                     smithy.SchemaExtensions
-	eAgentDiscoveryDetail_ServerName                                               smithy.SchemaExtensions
-	eAgentUsageDetail                                                              smithy.SchemaExtensions
-	eAgentUsageDetail_Discovery                                                    smithy.SchemaExtensions
-	eAgentUsageDetail_Automation                                                   smithy.SchemaExtensions
-	e_Arn                                                                          smithy.SchemaExtensions
-	e_AvailabilityErrorMessage                                                     smithy.SchemaExtensions
-	e_CertificateArn                                                               smithy.SchemaExtensions
-	eCertificateAuthority                                                          smithy.SchemaExtensions
-	eCertificateAuthority_PublicCertificateAuthority                               smithy.SchemaExtensions
-	e_CertificateBody                                                              smithy.SchemaExtensions
-	e_CertificateBodyBlob                                                          smithy.SchemaExtensions
-	e_CertificateChain                                                             smithy.SchemaExtensions
-	e_CertificateChainBlob                                                         smithy.SchemaExtensions
-	eCertificateDetail                                                             smithy.SchemaExtensions
-	eCertificateDetail_CertificateArn                                              smithy.SchemaExtensions
-	eCertificateDetail_DomainName                                                  smithy.SchemaExtensions
-	eCertificateDetail_SubjectAlternativeNames                                     smithy.SchemaExtensions
-	eCertificateDetail_ManagedBy                                                   smithy.SchemaExtensions
-	eCertificateDetail_DomainValidationOptions                                     smithy.SchemaExtensions
-	eCertificateDetail_Serial                                                      smithy.SchemaExtensions
-	eCertificateDetail_Subject                                                     smithy.SchemaExtensions
-	eCertificateDetail_Issuer                                                      smithy.SchemaExtensions
-	eCertificateDetail_CreatedAt                                                   smithy.SchemaExtensions
-	eCertificateDetail_IssuedAt                                                    smithy.SchemaExtensions
-	eCertificateDetail_ImportedAt                                                  smithy.SchemaExtensions
-	eCertificateDetail_Status                                                      smithy.SchemaExtensions
-	eCertificateDetail_RevokedAt                                                   smithy.SchemaExtensions
-	eCertificateDetail_RevocationReason                                            smithy.SchemaExtensions
-	eCertificateDetail_NotBefore                                                   smithy.SchemaExtensions
-	eCertificateDetail_NotAfter                                                    smithy.SchemaExtensions
-	eCertificateDetail_KeyAlgorithm                                                smithy.SchemaExtensions
-	eCertificateDetail_SignatureAlgorithm                                          smithy.SchemaExtensions
-	eCertificateDetail_InUseBy                                                     smithy.SchemaExtensions
-	eCertificateDetail_FailureReason                                               smithy.SchemaExtensions
-	eCertificateDetail_Type                                                        smithy.SchemaExtensions
-	eCertificateDetail_RenewalSummary                                              smithy.SchemaExtensions
-	eCertificateDetail_KeyUsages                                                   smithy.SchemaExtensions
-	eCertificateDetail_ExtendedKeyUsages                                           smithy.SchemaExtensions
-	eCertificateDetail_CertificateAuthorityArn                                     smithy.SchemaExtensions
-	eCertificateDetail_RenewalEligibility                                          smithy.SchemaExtensions
-	eCertificateDetail_Options                                                     smithy.SchemaExtensions
-	eCertificateDetail_UpdateSummary                                               smithy.SchemaExtensions
-	eCertificateDetail_CertificateKeyPairOrigin                                    smithy.SchemaExtensions
-	eCertificateDetail_AcmeEndpointArn                                             smithy.SchemaExtensions
-	eCertificateDetail_AcmeAccountId                                               smithy.SchemaExtensions
-	eCertificateDetail_CertificateUsage                                            smithy.SchemaExtensions
-	eCertificateDetail_RootHierarchyType                                           smithy.SchemaExtensions
-	eCertificateExport                                                             smithy.SchemaExtensions
-	eCertificateExport_ENABLED                                                     smithy.SchemaExtensions
-	eCertificateExport_DISABLED                                                    smithy.SchemaExtensions
-	eCertificateFilter                                                             smithy.SchemaExtensions
-	eCertificateFilter_CertificateArn                                              smithy.SchemaExtensions
-	eCertificateFilter_X509AttributeFilter                                         smithy.SchemaExtensions
-	eCertificateFilter_AcmCertificateMetadataFilter                                smithy.SchemaExtensions
-	eCertificateFilterStatement                                                    smithy.SchemaExtensions
-	eCertificateFilterStatement_And                                                smithy.SchemaExtensions
-	eCertificateFilterStatement_Or                                                 smithy.SchemaExtensions
-	eCertificateFilterStatement_Not                                                smithy.SchemaExtensions
-	eCertificateFilterStatement_Filter                                             smithy.SchemaExtensions
-	e_CertificateFilterStatementList                                               smithy.SchemaExtensions
-	e_CertificateFilterStatementList_member                                        smithy.SchemaExtensions
-	eCertificateHealthSeverity                                                     smithy.SchemaExtensions
-	eCertificateHealthSeverity_CRITICAL                                            smithy.SchemaExtensions
-	eCertificateHealthSeverity_HIGH                                                smithy.SchemaExtensions
-	eCertificateHealthSeverity_MEDIUM                                              smithy.SchemaExtensions
-	eCertificateHealthSeverity_LOW                                                 smithy.SchemaExtensions
-	eCertificateHealthSeverity_INFORMATIONAL                                       smithy.SchemaExtensions
-	eCertificateHealthSeverity_HEALTHY                                             smithy.SchemaExtensions
-	eCertificateHealthSeverity_NOT_APPLICABLE                                      smithy.SchemaExtensions
-	eCertificateHealthSeverity_NOT_EVALUATED                                       smithy.SchemaExtensions
-	eCertificateKeyPairOrigin                                                      smithy.SchemaExtensions
-	eCertificateKeyPairOrigin_AWS_MANAGED                                          smithy.SchemaExtensions
-	eCertificateKeyPairOrigin_ACME                                                 smithy.SchemaExtensions
-	eCertificateKeyPairOrigin_CUSTOMER_PROVIDED                                    smithy.SchemaExtensions
-	e_CertificateKeyPairOrigins                                                    smithy.SchemaExtensions
-	e_CertificateKeyPairOrigins_member                                             smithy.SchemaExtensions
-	eCertificateManagedBy                                                          smithy.SchemaExtensions
-	eCertificateManagedBy_CLOUDFRONT                                               smithy.SchemaExtensions
-	eCertificateMetadata                                                           smithy.SchemaExtensions
-	eCertificateMetadata_AcmCertificateMetadata                                    smithy.SchemaExtensions
-	eCertificateOptions                                                            smithy.SchemaExtensions
-	eCertificateOptions_CertificateTransparencyLoggingPreference                   smithy.SchemaExtensions
-	eCertificateOptions_Export                                                     smithy.SchemaExtensions
-	eCertificateOptions_ValidationMethod                                           smithy.SchemaExtensions
-	eCertificateSearchResult                                                       smithy.SchemaExtensions
-	eCertificateSearchResult_CertificateArn                                        smithy.SchemaExtensions
-	eCertificateSearchResult_X509Attributes                                        smithy.SchemaExtensions
-	eCertificateSearchResult_CertificateMetadata                                   smithy.SchemaExtensions
-	e_CertificateSearchResultList                                                  smithy.SchemaExtensions
-	e_CertificateSearchResultList_member                                           smithy.SchemaExtensions
-	e_CertificateSerialNumber                                                      smithy.SchemaExtensions
-	eCertificateStatus                                                             smithy.SchemaExtensions
-	eCertificateStatus_PENDING_VALIDATION                                          smithy.SchemaExtensions
-	eCertificateStatus_ISSUED                                                      smithy.SchemaExtensions
-	eCertificateStatus_INACTIVE                                                    smithy.SchemaExtensions
-	eCertificateStatus_EXPIRED                                                     smithy.SchemaExtensions
-	eCertificateStatus_VALIDATION_TIMED_OUT                                        smithy.SchemaExtensions
-	eCertificateStatus_REVOKED                                                     smithy.SchemaExtensions
-	eCertificateStatus_FAILED                                                      smithy.SchemaExtensions
-	e_CertificateStatuses                                                          smithy.SchemaExtensions
-	e_CertificateStatuses_member                                                   smithy.SchemaExtensions
-	eCertificateSummary                                                            smithy.SchemaExtensions
-	eCertificateSummary_CertificateArn                                             smithy.SchemaExtensions
-	eCertificateSummary_DomainName                                                 smithy.SchemaExtensions
-	eCertificateSummary_SubjectAlternativeNameSummaries                            smithy.SchemaExtensions
-	eCertificateSummary_HasAdditionalSubjectAlternativeNames                       smithy.SchemaExtensions
-	eCertificateSummary_Status                                                     smithy.SchemaExtensions
-	eCertificateSummary_Type                                                       smithy.SchemaExtensions
-	eCertificateSummary_KeyAlgorithm                                               smithy.SchemaExtensions
-	eCertificateSummary_KeyUsages                                                  smithy.SchemaExtensions
-	eCertificateSummary_ExtendedKeyUsages                                          smithy.SchemaExtensions
-	eCertificateSummary_ExportOption                                               smithy.SchemaExtensions
-	eCertificateSummary_InUse                                                      smithy.SchemaExtensions
-	eCertificateSummary_Exported                                                   smithy.SchemaExtensions
-	eCertificateSummary_RenewalEligibility                                         smithy.SchemaExtensions
-	eCertificateSummary_NotBefore                                                  smithy.SchemaExtensions
-	eCertificateSummary_NotAfter                                                   smithy.SchemaExtensions
-	eCertificateSummary_CreatedAt                                                  smithy.SchemaExtensions
-	eCertificateSummary_IssuedAt                                                   smithy.SchemaExtensions
-	eCertificateSummary_ImportedAt                                                 smithy.SchemaExtensions
-	eCertificateSummary_RevokedAt                                                  smithy.SchemaExtensions
-	eCertificateSummary_ManagedBy                                                  smithy.SchemaExtensions
-	eCertificateSummary_CertificateKeyPairOrigin                                   smithy.SchemaExtensions
-	eCertificateSummary_CertificateUsage                                           smithy.SchemaExtensions
-	eCertificateSummary_RootHierarchyType                                          smithy.SchemaExtensions
-	e_CertificateSummaryList                                                       smithy.SchemaExtensions
-	e_CertificateSummaryList_member                                                smithy.SchemaExtensions
-	eCertificateTransparencyLoggingPreference                                      smithy.SchemaExtensions
-	eCertificateTransparencyLoggingPreference_ENABLED                              smithy.SchemaExtensions
-	eCertificateTransparencyLoggingPreference_DISABLED                             smithy.SchemaExtensions
-	eCertificateType                                                               smithy.SchemaExtensions
-	eCertificateType_IMPORTED                                                      smithy.SchemaExtensions
-	eCertificateType_AMAZON_ISSUED                                                 smithy.SchemaExtensions
-	eCertificateType_PRIVATE                                                       smithy.SchemaExtensions
-	eCertificateUsage                                                              smithy.SchemaExtensions
-	eCertificateUsage_CLIENT_AND_SERVER_AUTH                                       smithy.SchemaExtensions
-	eCertificateUsage_CLIENT_AUTH_ONLY                                             smithy.SchemaExtensions
-	eCommonNameFilter                                                              smithy.SchemaExtensions
-	eCommonNameFilter_Value                                                        smithy.SchemaExtensions
-	eCommonNameFilter_ComparisonOperator                                           smithy.SchemaExtensions
-	eComparisonOperator                                                            smithy.SchemaExtensions
-	eComparisonOperator_CONTAINS                                                   smithy.SchemaExtensions
-	eComparisonOperator_EQUALS                                                     smithy.SchemaExtensions
-	eConflictException                                                             smithy.SchemaExtensions
-	eConflictException_message                                                     smithy.SchemaExtensions
-	e_ContactList                                                                  smithy.SchemaExtensions
-	e_ContactList_member                                                           smithy.SchemaExtensions
-	e_ContentHashIdentifier                                                        smithy.SchemaExtensions
-	e_CoralAvailabilityThrottledResource                                           smithy.SchemaExtensions
-	e_CoralAvailabilityThrottlingReason                                            smithy.SchemaExtensions
-	eCustomAttribute                                                               smithy.SchemaExtensions
-	eCustomAttribute_ObjectIdentifier                                              smithy.SchemaExtensions
-	eCustomAttribute_Value                                                         smithy.SchemaExtensions
-	e_CustomAttributeList                                                          smithy.SchemaExtensions
-	e_CustomAttributeList_member                                                   smithy.SchemaExtensions
-	eDistinguishedName                                                             smithy.SchemaExtensions
-	eDistinguishedName_CommonName                                                  smithy.SchemaExtensions
-	eDistinguishedName_DomainComponents                                            smithy.SchemaExtensions
-	eDistinguishedName_Country                                                     smithy.SchemaExtensions
-	eDistinguishedName_CustomAttributes                                            smithy.SchemaExtensions
-	eDistinguishedName_DistinguishedNameQualifier                                  smithy.SchemaExtensions
-	eDistinguishedName_GenerationQualifier                                         smithy.SchemaExtensions
-	eDistinguishedName_GivenName                                                   smithy.SchemaExtensions
-	eDistinguishedName_Initials                                                    smithy.SchemaExtensions
-	eDistinguishedName_Locality                                                    smithy.SchemaExtensions
-	eDistinguishedName_Organization                                                smithy.SchemaExtensions
-	eDistinguishedName_OrganizationalUnit                                          smithy.SchemaExtensions
-	eDistinguishedName_Pseudonym                                                   smithy.SchemaExtensions
-	eDistinguishedName_SerialNumber                                                smithy.SchemaExtensions
-	eDistinguishedName_State                                                       smithy.SchemaExtensions
-	eDistinguishedName_Surname                                                     smithy.SchemaExtensions
-	eDistinguishedName_Title                                                       smithy.SchemaExtensions
-	eDnsNameFilter                                                                 smithy.SchemaExtensions
-	eDnsNameFilter_Value                                                           smithy.SchemaExtensions
-	eDnsNameFilter_ComparisonOperator                                              smithy.SchemaExtensions
-	eDnsPrevalidationDetails                                                       smithy.SchemaExtensions
-	eDnsPrevalidationDetails_DomainScope                                           smithy.SchemaExtensions
-	eDnsPrevalidationDetails_HostedZoneId                                          smithy.SchemaExtensions
-	eDnsPrevalidationDetails_ResourceRecord                                        smithy.SchemaExtensions
-	eDnsPrevalidationOptions                                                       smithy.SchemaExtensions
-	eDnsPrevalidationOptions_DomainScope                                           smithy.SchemaExtensions
-	eDnsPrevalidationOptions_HostedZoneId                                          smithy.SchemaExtensions
-	eDnsValidationChallenge                                                        smithy.SchemaExtensions
-	eDnsValidationChallenge_ResourceRecord                                         smithy.SchemaExtensions
-	e_DomainComponentList                                                          smithy.SchemaExtensions
-	e_DomainComponentList_member                                                   smithy.SchemaExtensions
-	e_DomainList                                                                   smithy.SchemaExtensions
-	e_DomainList_member                                                            smithy.SchemaExtensions
-	eDomainMatch                                                                   smithy.SchemaExtensions
-	eDomainMatch_EQUALS                                                            smithy.SchemaExtensions
-	eDomainMatch_IN_DOMAIN                                                         smithy.SchemaExtensions
-	eDomainMatch_CONTAINS                                                          smithy.SchemaExtensions
-	e_DomainName                                                                   smithy.SchemaExtensions
-	e_DomainNameString                                                             smithy.SchemaExtensions
-	eDomainPredicate                                                               smithy.SchemaExtensions
-	eDomainPredicate_Value                                                         smithy.SchemaExtensions
-	eDomainPredicate_Match                                                         smithy.SchemaExtensions
-	eDomainScope                                                                   smithy.SchemaExtensions
-	eDomainScope_ExactDomain                                                       smithy.SchemaExtensions
-	eDomainScope_Subdomains                                                        smithy.SchemaExtensions
-	eDomainScope_Wildcards                                                         smithy.SchemaExtensions
-	eDomainScopeOption                                                             smithy.SchemaExtensions
-	eDomainScopeOption_ENABLED                                                     smithy.SchemaExtensions
-	eDomainScopeOption_DISABLED                                                    smithy.SchemaExtensions
-	eDomainStatus                                                                  smithy.SchemaExtensions
-	eDomainStatus_PENDING_VALIDATION                                               smithy.SchemaExtensions
-	eDomainStatus_SUCCESS                                                          smithy.SchemaExtensions
-	eDomainStatus_FAILED                                                           smithy.SchemaExtensions
-	eDomainValidation                                                              smithy.SchemaExtensions
-	eDomainValidation_DomainName                                                   smithy.SchemaExtensions
-	eDomainValidation_ValidationEmails                                             smithy.SchemaExtensions
-	eDomainValidation_ValidationDomain                                             smithy.SchemaExtensions
-	eDomainValidation_ValidationStatus                                             smithy.SchemaExtensions
-	eDomainValidation_ResourceRecord                                               smithy.SchemaExtensions
-	eDomainValidation_HttpRedirect                                                 smithy.SchemaExtensions
-	eDomainValidation_ValidationMethod                                             smithy.SchemaExtensions
-	e_DomainValidationList                                                         smithy.SchemaExtensions
-	e_DomainValidationList_member                                                  smithy.SchemaExtensions
-	eDomainValidationMethodUpdateSummary                                           smithy.SchemaExtensions
-	eDomainValidationMethodUpdateSummary_From                                      smithy.SchemaExtensions
-	eDomainValidationMethodUpdateSummary_To                                        smithy.SchemaExtensions
-	eDomainValidationOption                                                        smithy.SchemaExtensions
-	eDomainValidationOption_DomainName                                             smithy.SchemaExtensions
-	eDomainValidationOption_ValidationDomain                                       smithy.SchemaExtensions
-	e_DomainValidationOptionList                                                   smithy.SchemaExtensions
-	e_DomainValidationOptionList_member                                            smithy.SchemaExtensions
-	eDomainValidationSummary                                                       smithy.SchemaExtensions
-	eDomainValidationSummary_DomainName                                            smithy.SchemaExtensions
-	eDomainValidationSummary_ActiveValidationConfiguration                         smithy.SchemaExtensions
-	eDomainValidationSummary_RequestedValidationConfiguration                      smithy.SchemaExtensions
-	e_DomainValidationSummaryList                                                  smithy.SchemaExtensions
-	e_DomainValidationSummaryList_member                                           smithy.SchemaExtensions
-	eEmailValidationChallenge                                                      smithy.SchemaExtensions
-	eEmailValidationChallenge_ValidationEmails                                     smithy.SchemaExtensions
-	eEmailValidationChallenge_ValidationDomain                                     smithy.SchemaExtensions
-	eExpiration                                                                    smithy.SchemaExtensions
-	eExpiration_Value                                                              smithy.SchemaExtensions
-	eExpiration_Type                                                               smithy.SchemaExtensions
-	eExpiryEventsConfiguration                                                     smithy.SchemaExtensions
-	eExpiryEventsConfiguration_DaysBeforeExpiry                                    smithy.SchemaExtensions
-	eExtendedKeyUsage                                                              smithy.SchemaExtensions
-	eExtendedKeyUsage_Name                                                         smithy.SchemaExtensions
-	eExtendedKeyUsage_OID                                                          smithy.SchemaExtensions
-	e_ExtendedKeyUsageFilterList                                                   smithy.SchemaExtensions
-	e_ExtendedKeyUsageFilterList_member                                            smithy.SchemaExtensions
-	e_ExtendedKeyUsageList                                                         smithy.SchemaExtensions
-	e_ExtendedKeyUsageList_member                                                  smithy.SchemaExtensions
-	eExtendedKeyUsageName                                                          smithy.SchemaExtensions
-	eExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION                            smithy.SchemaExtensions
-	eExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION                            smithy.SchemaExtensions
-	eExtendedKeyUsageName_CODE_SIGNING                                             smithy.SchemaExtensions
-	eExtendedKeyUsageName_EMAIL_PROTECTION                                         smithy.SchemaExtensions
-	eExtendedKeyUsageName_TIME_STAMPING                                            smithy.SchemaExtensions
-	eExtendedKeyUsageName_OCSP_SIGNING                                             smithy.SchemaExtensions
-	eExtendedKeyUsageName_IPSEC_END_SYSTEM                                         smithy.SchemaExtensions
-	eExtendedKeyUsageName_IPSEC_TUNNEL                                             smithy.SchemaExtensions
-	eExtendedKeyUsageName_IPSEC_USER                                               smithy.SchemaExtensions
-	eExtendedKeyUsageName_ANY                                                      smithy.SchemaExtensions
-	eExtendedKeyUsageName_NONE                                                     smithy.SchemaExtensions
-	eExtendedKeyUsageName_CUSTOM                                                   smithy.SchemaExtensions
-	e_ExtendedKeyUsageNames                                                        smithy.SchemaExtensions
-	e_ExtendedKeyUsageNames_member                                                 smithy.SchemaExtensions
-	eFailureDetails                                                                smithy.SchemaExtensions
-	eFailureDetails_Reason                                                         smithy.SchemaExtensions
-	eFailureDetails_Message                                                        smithy.SchemaExtensions
-	eFailureReason                                                                 smithy.SchemaExtensions
-	eFailureReason_NO_AVAILABLE_CONTACTS                                           smithy.SchemaExtensions
-	eFailureReason_ADDITIONAL_VERIFICATION_REQUIRED                                smithy.SchemaExtensions
-	eFailureReason_DOMAIN_NOT_ALLOWED                                              smithy.SchemaExtensions
-	eFailureReason_INVALID_PUBLIC_DOMAIN                                           smithy.SchemaExtensions
-	eFailureReason_DOMAIN_VALIDATION_DENIED                                        smithy.SchemaExtensions
-	eFailureReason_CAA_ERROR                                                       smithy.SchemaExtensions
-	eFailureReason_PCA_LIMIT_EXCEEDED                                              smithy.SchemaExtensions
-	eFailureReason_PCA_INVALID_ARN                                                 smithy.SchemaExtensions
-	eFailureReason_PCA_INVALID_STATE                                               smithy.SchemaExtensions
-	eFailureReason_PCA_REQUEST_FAILED                                              smithy.SchemaExtensions
-	eFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION                                 smithy.SchemaExtensions
-	eFailureReason_PCA_RESOURCE_NOT_FOUND                                          smithy.SchemaExtensions
-	eFailureReason_PCA_INVALID_ARGS                                                smithy.SchemaExtensions
-	eFailureReason_PCA_INVALID_DURATION                                            smithy.SchemaExtensions
-	eFailureReason_PCA_ACCESS_DENIED                                               smithy.SchemaExtensions
-	eFailureReason_SLR_NOT_FOUND                                                   smithy.SchemaExtensions
-	eFailureReason_OTHER                                                           smithy.SchemaExtensions
-	eFilters                                                                       smithy.SchemaExtensions
-	eFilters_extendedKeyUsage                                                      smithy.SchemaExtensions
-	eFilters_keyUsage                                                              smithy.SchemaExtensions
-	eFilters_keyTypes                                                              smithy.SchemaExtensions
-	eFilters_exportOption                                                          smithy.SchemaExtensions
-	eFilters_managedBy                                                             smithy.SchemaExtensions
-	e_FilterString                                                                 smithy.SchemaExtensions
-	e_FindingCount                                                                 smithy.SchemaExtensions
-	eFindingCounts                                                                 smithy.SchemaExtensions
-	eFindingCounts_Critical                                                        smithy.SchemaExtensions
-	eFindingCounts_High                                                            smithy.SchemaExtensions
-	eFindingCounts_Medium                                                          smithy.SchemaExtensions
-	eFindingCounts_Low                                                             smithy.SchemaExtensions
-	eFindingCounts_Informational                                                   smithy.SchemaExtensions
-	e_FindingId                                                                    smithy.SchemaExtensions
-	eFindingReason                                                                 smithy.SchemaExtensions
-	eFindingReason_USAGE_NOT_OBSERVABLE                                            smithy.SchemaExtensions
-	eFindingReason_EXPIRED_NOT_IN_USE                                              smithy.SchemaExtensions
-	eFindingReason_NOT_IN_USE                                                      smithy.SchemaExtensions
-	eFindingRuleId                                                                 smithy.SchemaExtensions
-	eFindingRuleId_NO_VALID_CERTIFICATE                                            smithy.SchemaExtensions
-	eFindingRuleId_ACM_RENEWAL_OVERDUE                                             smithy.SchemaExtensions
-	eFindingRuleId_EXPIRING_SOON                                                   smithy.SchemaExtensions
-	eFindingRuleId_NO_USAGE_EVIDENCE                                               smithy.SchemaExtensions
-	eFindingRuleId_EXPIRED_CERTIFICATE_IN_USE                                      smithy.SchemaExtensions
-	eFindingScope                                                                  smithy.SchemaExtensions
-	eFindingScope_Series                                                           smithy.SchemaExtensions
-	eFindingSeverity                                                               smithy.SchemaExtensions
-	eFindingSeverity_CRITICAL                                                      smithy.SchemaExtensions
-	eFindingSeverity_HIGH                                                          smithy.SchemaExtensions
-	eFindingSeverity_MEDIUM                                                        smithy.SchemaExtensions
-	eFindingSeverity_LOW                                                           smithy.SchemaExtensions
-	eFindingSeverity_INFORMATIONAL                                                 smithy.SchemaExtensions
-	eGeneralName                                                                   smithy.SchemaExtensions
-	eGeneralName_DirectoryName                                                     smithy.SchemaExtensions
-	eGeneralName_DnsName                                                           smithy.SchemaExtensions
-	eGeneralName_IpAddress                                                         smithy.SchemaExtensions
-	eGeneralName_OtherName                                                         smithy.SchemaExtensions
-	eGeneralName_RegisteredId                                                      smithy.SchemaExtensions
-	eGeneralName_Rfc822Name                                                        smithy.SchemaExtensions
-	eGeneralName_UniformResourceIdentifier                                         smithy.SchemaExtensions
-	e_GeneralNameList                                                              smithy.SchemaExtensions
-	e_GeneralNameList_member                                                       smithy.SchemaExtensions
-	e_HostedZoneId                                                                 smithy.SchemaExtensions
-	eHttpRedirect                                                                  smithy.SchemaExtensions
-	eHttpRedirect_RedirectFrom                                                     smithy.SchemaExtensions
-	eHttpRedirect_RedirectTo                                                       smithy.SchemaExtensions
-	e_IdempotencyToken                                                             smithy.SchemaExtensions
-	e_IdentityIdentifierList                                                       smithy.SchemaExtensions
-	e_IdentityIdentifierList_member                                                smithy.SchemaExtensions
-	eInternalServerException                                                       smithy.SchemaExtensions
-	eInternalServerException_message                                               smithy.SchemaExtensions
-	e_InUseList                                                                    smithy.SchemaExtensions
-	e_InUseList_member                                                             smithy.SchemaExtensions
-	eInvalidArgsException                                                          smithy.SchemaExtensions
-	eInvalidArgsException_message                                                  smithy.SchemaExtensions
-	eInvalidArnException                                                           smithy.SchemaExtensions
-	eInvalidArnException_message                                                   smithy.SchemaExtensions
-	eInvalidDomainValidationOptionsException                                       smithy.SchemaExtensions
-	eInvalidDomainValidationOptionsException_message                               smithy.SchemaExtensions
-	eInvalidParameterException                                                     smithy.SchemaExtensions
-	eInvalidParameterException_message                                             smithy.SchemaExtensions
-	eInvalidStateException                                                         smithy.SchemaExtensions
-	eInvalidStateException_message                                                 smithy.SchemaExtensions
-	eInvalidTagException                                                           smithy.SchemaExtensions
-	eInvalidTagException_message                                                   smithy.SchemaExtensions
-	e_InventoryAccountId                                                           smithy.SchemaExtensions
-	e_InventoryAcmCertificateArn                                                   smithy.SchemaExtensions
-	e_InventoryAcmeAccountId                                                       smithy.SchemaExtensions
-	e_InventoryAcmeEndpointArn                                                     smithy.SchemaExtensions
-	eInventoryAggregate                                                            smithy.SchemaExtensions
-	eInventoryAggregate_EXPIRY_WINDOW                                              smithy.SchemaExtensions
-	eInventoryAggregate_ISSUANCE_TYPE                                              smithy.SchemaExtensions
-	eInventoryAggregate_REGION                                                     smithy.SchemaExtensions
-	eInventoryAggregate_IN_USE                                                     smithy.SchemaExtensions
-	eInventoryAggregate_KEY_ALGORITHM                                              smithy.SchemaExtensions
-	eInventoryAggregate_HIGHEST_FINDING_SEVERITY                                   smithy.SchemaExtensions
-	eInventoryAggregateGroup                                                       smithy.SchemaExtensions
-	eInventoryAggregateGroup_Value                                                 smithy.SchemaExtensions
-	eInventoryAggregateGroup_Count                                                 smithy.SchemaExtensions
-	eInventoryAggregateGroup_MinDays                                               smithy.SchemaExtensions
-	eInventoryAggregateGroup_MaxDays                                               smithy.SchemaExtensions
-	e_InventoryAggregateGroupList                                                  smithy.SchemaExtensions
-	e_InventoryAggregateGroupList_member                                           smithy.SchemaExtensions
-	eInventoryAggregateRequest                                                     smithy.SchemaExtensions
-	eInventoryAggregateRequest_ExpiryWindow                                        smithy.SchemaExtensions
-	eInventoryAggregateRequest_IssuanceType                                        smithy.SchemaExtensions
-	eInventoryAggregateRequest_Region                                              smithy.SchemaExtensions
-	eInventoryAggregateRequest_InUse                                               smithy.SchemaExtensions
-	eInventoryAggregateRequest_KeyAlgorithm                                        smithy.SchemaExtensions
-	eInventoryAggregateRequest_HighestFindingSeverity                              smithy.SchemaExtensions
-	e_InventoryAggregateRequestList                                                smithy.SchemaExtensions
-	e_InventoryAggregateRequestList_member                                         smithy.SchemaExtensions
-	eInventoryAggregateResult                                                      smithy.SchemaExtensions
-	eInventoryAggregateResult_Aggregate                                            smithy.SchemaExtensions
-	eInventoryAggregateResult_Status                                               smithy.SchemaExtensions
-	eInventoryAggregateResult_UpdatedAt                                            smithy.SchemaExtensions
-	eInventoryAggregateResult_Groups                                               smithy.SchemaExtensions
-	eInventoryAggregateResult_OtherCount                                           smithy.SchemaExtensions
-	eInventoryAggregateResult_CertificateTypeGroups                                smithy.SchemaExtensions
-	e_InventoryAggregateResultList                                                 smithy.SchemaExtensions
-	e_InventoryAggregateResultList_member                                          smithy.SchemaExtensions
-	eInventoryAggregateStatus                                                      smithy.SchemaExtensions
-	eInventoryAggregateStatus_COMPLETE                                             smithy.SchemaExtensions
-	eInventoryAggregateStatus_FAILED                                               smithy.SchemaExtensions
-	eInventoryAssociationStatus                                                    smithy.SchemaExtensions
-	eInventoryAssociationStatus_CURRENT                                            smithy.SchemaExtensions
-	eInventoryAssociationStatus_REPLACED                                           smithy.SchemaExtensions
-	e_InventoryBoolean                                                             smithy.SchemaExtensions
-	eInventoryCertificate                                                          smithy.SchemaExtensions
-	eInventoryCertificate_Identifier                                               smithy.SchemaExtensions
-	eInventoryCertificate_MaterialType                                             smithy.SchemaExtensions
-	eInventoryCertificate_Validity                                                 smithy.SchemaExtensions
-	eInventoryCertificate_Identity                                                 smithy.SchemaExtensions
-	eInventoryCertificate_UsageCount                                               smithy.SchemaExtensions
-	eInventoryCertificate_FindingCounts                                            smithy.SchemaExtensions
-	eInventoryCertificate_X509Details                                              smithy.SchemaExtensions
-	eInventoryCertificate_HighestFindingSeverity                                   smithy.SchemaExtensions
-	eInventoryCertificate_RelatedResourceCount                                     smithy.SchemaExtensions
-	e_InventoryCertificateAuthorityArn                                             smithy.SchemaExtensions
-	eInventoryCertificateIdentity                                                  smithy.SchemaExtensions
-	eInventoryCertificateIdentity_Subject                                          smithy.SchemaExtensions
-	eInventoryCertificateIdentity_Identifiers                                      smithy.SchemaExtensions
-	eInventoryCertificateIdentity_HasAdditionalIdentifiers                         smithy.SchemaExtensions
-	e_InventoryCertificateList                                                     smithy.SchemaExtensions
-	e_InventoryCertificateList_member                                              smithy.SchemaExtensions
-	eInventoryCertificateType                                                      smithy.SchemaExtensions
-	eInventoryCertificateType_PUBLIC_TLS                                           smithy.SchemaExtensions
-	eInventoryCertificateType_PRIVATE_TLS                                          smithy.SchemaExtensions
-	eInventoryCertificateType_ACME                                                 smithy.SchemaExtensions
-	eInventoryCertificateType_IMPORTED                                             smithy.SchemaExtensions
-	eInventoryCertificateType_OTHER                                                smithy.SchemaExtensions
-	eInventoryCertificateTypeGroup                                                 smithy.SchemaExtensions
-	eInventoryCertificateTypeGroup_CertificateType                                 smithy.SchemaExtensions
-	eInventoryCertificateTypeGroup_CertificateCount                                smithy.SchemaExtensions
-	eInventoryCertificateTypeGroup_Groups                                          smithy.SchemaExtensions
-	e_InventoryCertificateTypeGroupList                                            smithy.SchemaExtensions
-	e_InventoryCertificateTypeGroupList_member                                     smithy.SchemaExtensions
-	eInventoryConfiguration                                                        smithy.SchemaExtensions
-	eInventoryConfiguration_RegionalScope                                          smithy.SchemaExtensions
-	eInventoryConfiguration_AccountScope                                           smithy.SchemaExtensions
-	eInventoryConfiguration_DataRetentionDays                                      smithy.SchemaExtensions
-	eInventoryConfiguration_Status                                                 smithy.SchemaExtensions
-	eInventoryConfiguration_ProvisioningStatus                                     smithy.SchemaExtensions
-	eInventoryConfiguration_ProvisioningStatusReason                               smithy.SchemaExtensions
-	eInventoryConfiguration_HomeRegion                                             smithy.SchemaExtensions
-	eInventoryConfiguration_LifecycleManagement                                    smithy.SchemaExtensions
-	eInventoryConfiguration_ExpiryNotification                                     smithy.SchemaExtensions
-	eInventoryConfiguration_LastDeliveryStatus                                     smithy.SchemaExtensions
-	eInventoryConfiguration_InventoryTierConfiguration                             smithy.SchemaExtensions
-	e_InventoryDomainName                                                          smithy.SchemaExtensions
-	eInventoryExpiryNotification                                                   smithy.SchemaExtensions
-	eInventoryExpiryNotification_Enabled                                           smithy.SchemaExtensions
-	eInventoryExpiryNotification_Channel                                           smithy.SchemaExtensions
-	eInventoryExpiryNotification_TopicArn                                          smithy.SchemaExtensions
-	eInventoryExpiryNotification_LeadTimeDays                                      smithy.SchemaExtensions
-	eInventoryExpiryNotification_Frequency                                         smithy.SchemaExtensions
-	eInventoryExpiryWindowOptions                                                  smithy.SchemaExtensions
-	eInventoryFilterPredicate                                                      smithy.SchemaExtensions
-	eInventoryFilterPredicate_Identifier                                           smithy.SchemaExtensions
-	eInventoryFilterPredicate_MaterialType                                         smithy.SchemaExtensions
-	eInventoryFilterPredicate_AccountId                                            smithy.SchemaExtensions
-	eInventoryFilterPredicate_Region                                               smithy.SchemaExtensions
-	eInventoryFilterPredicate_IssuanceType                                         smithy.SchemaExtensions
-	eInventoryFilterPredicate_KeyAlgorithm                                         smithy.SchemaExtensions
-	eInventoryFilterPredicate_UsageStatus                                          smithy.SchemaExtensions
-	eInventoryFilterPredicate_Issuer                                               smithy.SchemaExtensions
-	eInventoryFilterPredicate_Domain                                               smithy.SchemaExtensions
-	eInventoryFilterPredicate_NotAfter                                             smithy.SchemaExtensions
-	eInventoryFilterPredicate_RelatedResourceType                                  smithy.SchemaExtensions
-	eInventoryFilterPredicate_HighestFindingSeverity                               smithy.SchemaExtensions
-	eInventoryFilterPredicate_AcmCertificateArn                                    smithy.SchemaExtensions
-	eInventoryFilterPredicate_PcaCertificateArn                                    smithy.SchemaExtensions
-	eInventoryFilterPredicate_PcaCertificateAuthorityArn                           smithy.SchemaExtensions
-	eInventoryFilterPredicate_IssuerWords                                          smithy.SchemaExtensions
-	eInventoryFilterPredicate_SignatureAlgorithm                                   smithy.SchemaExtensions
-	eInventoryFilterStatement                                                      smithy.SchemaExtensions
-	eInventoryFilterStatement_And                                                  smithy.SchemaExtensions
-	eInventoryFilterStatement_Or                                                   smithy.SchemaExtensions
-	eInventoryFilterStatement_Not                                                  smithy.SchemaExtensions
-	eInventoryFilterStatement_Filter                                               smithy.SchemaExtensions
-	e_InventoryFilterStatementList                                                 smithy.SchemaExtensions
-	e_InventoryFilterStatementList_member                                          smithy.SchemaExtensions
-	eInventoryFinding                                                              smithy.SchemaExtensions
-	eInventoryFinding_FindingId                                                    smithy.SchemaExtensions
-	eInventoryFinding_CertificateIdentifier                                        smithy.SchemaExtensions
-	eInventoryFinding_RuleId                                                       smithy.SchemaExtensions
-	eInventoryFinding_Severity                                                     smithy.SchemaExtensions
-	eInventoryFinding_Scope                                                        smithy.SchemaExtensions
-	eInventoryFinding_Reason                                                       smithy.SchemaExtensions
-	eInventoryFinding_Expected                                                     smithy.SchemaExtensions
-	eInventoryFinding_Actual                                                       smithy.SchemaExtensions
-	eInventoryFinding_Remediation                                                  smithy.SchemaExtensions
-	eInventoryFinding_EvaluatedAt                                                  smithy.SchemaExtensions
-	e_InventoryFindingList                                                         smithy.SchemaExtensions
-	e_InventoryFindingList_member                                                  smithy.SchemaExtensions
-	eInventoryHighestFindingSeverityGroupBy                                        smithy.SchemaExtensions
-	eInventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE                       smithy.SchemaExtensions
-	eInventoryHighestFindingSeverityOptions                                        smithy.SchemaExtensions
-	eInventoryHighestFindingSeverityOptions_GroupBy                                smithy.SchemaExtensions
-	eInventoryInUseOptions                                                         smithy.SchemaExtensions
-	eInventoryIssuanceTypeOptions                                                  smithy.SchemaExtensions
-	e_InventoryIssuerDn                                                            smithy.SchemaExtensions
-	eInventoryKeyAlgorithm                                                         smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_RSA_1024                                                smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_RSA_2048                                                smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_RSA_3072                                                smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_RSA_4096                                                smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_EC_PRIME256V1                                           smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_EC_SECP384R1                                            smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_EC_SECP521R1                                            smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_ED25519                                                 smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_ED448                                                   smithy.SchemaExtensions
-	eInventoryKeyAlgorithm_OTHER                                                   smithy.SchemaExtensions
-	eInventoryKeyAlgorithmOptions                                                  smithy.SchemaExtensions
-	eInventoryNotificationChannel                                                  smithy.SchemaExtensions
-	eInventoryNotificationChannel_SNS                                              smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatus                                           smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatus_Status                                    smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatus_UpdatedAt                                 smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatus_Message                                   smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatusCode                                       smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION                  smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatusCode_VERIFIED                              smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED                   smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatusCode_DELIVERED                             smithy.SchemaExtensions
-	eInventoryNotificationDeliveryStatusCode_DELIVERY_FAILED                       smithy.SchemaExtensions
-	eInventoryNotificationFrequency                                                smithy.SchemaExtensions
-	eInventoryNotificationFrequency_ONCE                                           smithy.SchemaExtensions
-	eInventoryNotificationFrequency_DAILY                                          smithy.SchemaExtensions
-	eInventoryNotificationFrequency_WEEKLY                                         smithy.SchemaExtensions
-	e_InventoryNotificationTopicArn                                                smithy.SchemaExtensions
-	e_InventoryRegion                                                              smithy.SchemaExtensions
-	eInventoryRegionOptions                                                        smithy.SchemaExtensions
-	eInventoryRelatedResource                                                      smithy.SchemaExtensions
-	eInventoryRelatedResource_ResourceType                                         smithy.SchemaExtensions
-	eInventoryRelatedResource_ResourceArn                                          smithy.SchemaExtensions
-	eInventoryRelatedResource_IssuanceType                                         smithy.SchemaExtensions
-	eInventoryRelatedResource_AssociationStatus                                    smithy.SchemaExtensions
-	eInventoryRelatedResource_Metadata                                             smithy.SchemaExtensions
-	e_InventoryRelatedResourceList                                                 smithy.SchemaExtensions
-	e_InventoryRelatedResourceList_member                                          smithy.SchemaExtensions
-	eInventoryRelatedResourceMetadata                                              smithy.SchemaExtensions
-	eInventoryRelatedResourceMetadata_AcmCertificate                               smithy.SchemaExtensions
-	eInventoryRelatedResourceMetadata_PcaCertificateAuthority                      smithy.SchemaExtensions
-	e_InventorySignatureAlgorithm                                                  smithy.SchemaExtensions
-	eInventorySortOrder                                                            smithy.SchemaExtensions
-	eInventorySortOrder_ASCENDING                                                  smithy.SchemaExtensions
-	eInventorySortOrder_DESCENDING                                                 smithy.SchemaExtensions
-	eInventoryStatus                                                               smithy.SchemaExtensions
-	eInventoryStatus_ENABLED                                                       smithy.SchemaExtensions
-	eInventoryStatus_DISABLED                                                      smithy.SchemaExtensions
-	eInventoryTier                                                                 smithy.SchemaExtensions
-	eInventoryTier_ESSENTIALS                                                      smithy.SchemaExtensions
-	eInventoryTier_PRO                                                             smithy.SchemaExtensions
-	eInventoryTierConfiguration                                                    smithy.SchemaExtensions
-	eInventoryTierConfiguration_Tier                                               smithy.SchemaExtensions
-	eInventoryTierConfiguration_Status                                             smithy.SchemaExtensions
-	eInventoryTierConfiguration_ScheduledChange                                    smithy.SchemaExtensions
-	eInventoryTierScheduledChange                                                  smithy.SchemaExtensions
-	eInventoryTierScheduledChange_Tier                                             smithy.SchemaExtensions
-	eInventoryTierScheduledChange_EffectiveAt                                      smithy.SchemaExtensions
-	eInventoryTierStatus                                                           smithy.SchemaExtensions
-	eInventoryTierStatus_PENDING                                                   smithy.SchemaExtensions
-	eInventoryTierStatus_ACTIVE                                                    smithy.SchemaExtensions
-	eInventoryTimeRange                                                            smithy.SchemaExtensions
-	eInventoryTimeRange_After                                                      smithy.SchemaExtensions
-	eInventoryTimeRange_Before                                                     smithy.SchemaExtensions
-	eInventoryUsage                                                                smithy.SchemaExtensions
-	eInventoryUsage_CertificateIdentifier                                          smithy.SchemaExtensions
-	eInventoryUsage_Target                                                         smithy.SchemaExtensions
-	eInventoryUsage_LastObservedAt                                                 smithy.SchemaExtensions
-	eInventoryUsage_AccountId                                                      smithy.SchemaExtensions
-	eInventoryUsage_Region                                                         smithy.SchemaExtensions
-	eInventoryUsage_AgentReported                                                  smithy.SchemaExtensions
-	e_InventoryUsageList                                                           smithy.SchemaExtensions
-	e_InventoryUsageList_member                                                    smithy.SchemaExtensions
-	eInventoryUsageStatus                                                          smithy.SchemaExtensions
-	eInventoryUsageStatus_IN_USE                                                   smithy.SchemaExtensions
-	eInventoryUsageStatus_NOT_IN_USE                                               smithy.SchemaExtensions
-	eInventoryX509Details                                                          smithy.SchemaExtensions
-	eInventoryX509Details_Issuer                                                   smithy.SchemaExtensions
-	eInventoryX509Details_SerialNumber                                             smithy.SchemaExtensions
-	eInventoryX509Details_NotBefore                                                smithy.SchemaExtensions
-	eInventoryX509Details_NotAfter                                                 smithy.SchemaExtensions
-	eInventoryX509Details_SubjectAlternativeNames                                  smithy.SchemaExtensions
-	eInventoryX509Details_KeyAlgorithm                                             smithy.SchemaExtensions
-	eInventoryX509Details_IssuanceType                                             smithy.SchemaExtensions
-	eInventoryX509Details_SignatureAlgorithm                                       smithy.SchemaExtensions
-	eInventoryX509Details_KeySizeBits                                              smithy.SchemaExtensions
-	eIssuanceType                                                                  smithy.SchemaExtensions
-	eIssuanceType_AMAZON_ISSUED                                                    smithy.SchemaExtensions
-	eIssuanceType_PRIVATE_CA_ISSUED                                                smithy.SchemaExtensions
-	eIssuanceType_IMPORTED                                                         smithy.SchemaExtensions
-	eIssuanceType_EXTERNAL                                                         smithy.SchemaExtensions
-	eIssuanceType_PRIVATE_CA_DIRECT                                                smithy.SchemaExtensions
-	eKeyAlgorithm                                                                  smithy.SchemaExtensions
-	eKeyAlgorithm_RSA_1024                                                         smithy.SchemaExtensions
-	eKeyAlgorithm_RSA_2048                                                         smithy.SchemaExtensions
-	eKeyAlgorithm_RSA_3072                                                         smithy.SchemaExtensions
-	eKeyAlgorithm_RSA_4096                                                         smithy.SchemaExtensions
-	eKeyAlgorithm_EC_prime256v1                                                    smithy.SchemaExtensions
-	eKeyAlgorithm_EC_secp384r1                                                     smithy.SchemaExtensions
-	eKeyAlgorithm_EC_secp521r1                                                     smithy.SchemaExtensions
-	e_KeyAlgorithmList                                                             smithy.SchemaExtensions
-	e_KeyAlgorithmList_member                                                      smithy.SchemaExtensions
-	e_KeySizeBits                                                                  smithy.SchemaExtensions
-	eKeyUsage                                                                      smithy.SchemaExtensions
-	eKeyUsage_Name                                                                 smithy.SchemaExtensions
-	e_KeyUsageFilterList                                                           smithy.SchemaExtensions
-	e_KeyUsageFilterList_member                                                    smithy.SchemaExtensions
-	e_KeyUsageList                                                                 smithy.SchemaExtensions
-	e_KeyUsageList_member                                                          smithy.SchemaExtensions
-	eKeyUsageName                                                                  smithy.SchemaExtensions
-	eKeyUsageName_DIGITAL_SIGNATURE                                                smithy.SchemaExtensions
-	eKeyUsageName_NON_REPUDATION                                                   smithy.SchemaExtensions
-	eKeyUsageName_KEY_ENCIPHERMENT                                                 smithy.SchemaExtensions
-	eKeyUsageName_DATA_ENCIPHERMENT                                                smithy.SchemaExtensions
-	eKeyUsageName_KEY_AGREEMENT                                                    smithy.SchemaExtensions
-	eKeyUsageName_CERTIFICATE_SIGNING                                              smithy.SchemaExtensions
-	eKeyUsageName_CRL_SIGNING                                                      smithy.SchemaExtensions
-	eKeyUsageName_ENCHIPER_ONLY                                                    smithy.SchemaExtensions
-	eKeyUsageName_DECIPHER_ONLY                                                    smithy.SchemaExtensions
-	eKeyUsageName_ANY                                                              smithy.SchemaExtensions
-	eKeyUsageName_CUSTOM                                                           smithy.SchemaExtensions
-	e_KeyUsageNames                                                                smithy.SchemaExtensions
-	e_KeyUsageNames_member                                                         smithy.SchemaExtensions
-	eLifecycleManagement                                                           smithy.SchemaExtensions
-	eLifecycleManagement_Status                                                    smithy.SchemaExtensions
-	eLifecycleManagementConfiguration                                              smithy.SchemaExtensions
-	eLifecycleManagementConfiguration_Status                                       smithy.SchemaExtensions
-	eLifecycleManagementConfiguration_ProvisioningStatus                           smithy.SchemaExtensions
-	eLifecycleManagementConfiguration_ProvisioningStatusReason                     smithy.SchemaExtensions
-	eLifecycleManagementStatus                                                     smithy.SchemaExtensions
-	eLifecycleManagementStatus_ENABLED                                             smithy.SchemaExtensions
-	eLifecycleManagementStatus_DISABLED                                            smithy.SchemaExtensions
-	eLimitExceededException                                                        smithy.SchemaExtensions
-	eLimitExceededException_message                                                smithy.SchemaExtensions
-	e_MacKey                                                                       smithy.SchemaExtensions
-	eMaterialType                                                                  smithy.SchemaExtensions
-	eMaterialType_X509_CERTIFICATE                                                 smithy.SchemaExtensions
-	e_MaxItems                                                                     smithy.SchemaExtensions
-	e_MemberCertificateArn                                                         smithy.SchemaExtensions
-	e_MemberCertificateAuthorityArn                                                smithy.SchemaExtensions
-	e_NextToken                                                                    smithy.SchemaExtensions
-	e_NullableBoolean                                                              smithy.SchemaExtensions
-	e_OrganizationalUnitId                                                         smithy.SchemaExtensions
-	e_OrganizationalUnitIdList                                                     smithy.SchemaExtensions
-	e_OrganizationalUnitIdList_member                                              smithy.SchemaExtensions
-	eOtherName                                                                     smithy.SchemaExtensions
-	eOtherName_ObjectIdentifier                                                    smithy.SchemaExtensions
-	eOtherName_Value                                                               smithy.SchemaExtensions
-	e_PassphraseBlob                                                               smithy.SchemaExtensions
-	e_PcaArn                                                                       smithy.SchemaExtensions
-	e_PositiveInteger                                                              smithy.SchemaExtensions
-	ePrevalidationDetails                                                          smithy.SchemaExtensions
-	ePrevalidationDetails_DnsPrevalidation                                         smithy.SchemaExtensions
-	ePrevalidationOptions                                                          smithy.SchemaExtensions
-	ePrevalidationOptions_DnsPrevalidation                                         smithy.SchemaExtensions
-	ePrevalidationType                                                             smithy.SchemaExtensions
-	ePrevalidationType_DNS_PREVALIDATION                                           smithy.SchemaExtensions
-	e_PrivateCaBoolean                                                             smithy.SchemaExtensions
-	e_PrivateCaCertificateArn                                                      smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityArnPredicate                                     smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityArnPredicate_Value                               smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityArnPredicate_Relationship                        smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityRelationship                                     smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityRelationship_ISSUED_BY                           smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE                      smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus                                           smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_CREATING                                  smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE                       smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_ACTIVE                                    smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_DELETED                                   smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_DISABLED                                  smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_EXPIRED                                   smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityStatus_FAILED                                    smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityType                                             smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityType_ROOT                                        smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityType_SUBORDINATE                                 smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityUsageMode                                        smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE                        smithy.SchemaExtensions
-	ePrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE                smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration                                                     smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_Enabled                                             smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_ExpirationInDays                                    smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_CustomCname                                         smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_S3ObjectAcl                                         smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration          smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_CrlType                                             smithy.SchemaExtensions
-	ePrivateCaCrlConfiguration_CustomPath                                          smithy.SchemaExtensions
-	ePrivateCaCrlDistributionPointExtensionConfiguration                           smithy.SchemaExtensions
-	ePrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension             smithy.SchemaExtensions
-	ePrivateCaCrlType                                                              smithy.SchemaExtensions
-	ePrivateCaCrlType_COMPLETE                                                     smithy.SchemaExtensions
-	ePrivateCaCrlType_PARTITIONED                                                  smithy.SchemaExtensions
-	ePrivateCaKeyStorageSecurityStandard                                           smithy.SchemaExtensions
-	ePrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER              smithy.SchemaExtensions
-	ePrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER              smithy.SchemaExtensions
-	ePrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER                    smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority                                         smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_UpdatedAt                               smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_Status                                  smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_Type                                    smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_UsageMode                               smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard              smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_Serial                                  smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_NotBefore                               smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_NotAfter                                smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_CreatedAt                               smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_LastStateChangeAt                       smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthority_RestorableUntil                         smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus                                   smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_CREATING                          smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE               smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_ACTIVE                            smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_DELETED                           smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_DISABLED                          smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_EXPIRED                           smithy.SchemaExtensions
-	ePrivateCaMetadataCertificateAuthorityStatus_FAILED                            smithy.SchemaExtensions
-	ePrivateCaOcspConfiguration                                                    smithy.SchemaExtensions
-	ePrivateCaOcspConfiguration_Enabled                                            smithy.SchemaExtensions
-	ePrivateCaOcspConfiguration_OcspCustomCname                                    smithy.SchemaExtensions
-	ePrivateCaRevocationConfiguration                                              smithy.SchemaExtensions
-	ePrivateCaRevocationConfiguration_CrlConfiguration                             smithy.SchemaExtensions
-	ePrivateCaRevocationConfiguration_OcspConfiguration                            smithy.SchemaExtensions
-	ePrivateCaRevocationReason                                                     smithy.SchemaExtensions
-	ePrivateCaRevocationReason_UNSPECIFIED                                         smithy.SchemaExtensions
-	ePrivateCaRevocationReason_KEY_COMPROMISE                                      smithy.SchemaExtensions
-	ePrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE                    smithy.SchemaExtensions
-	ePrivateCaRevocationReason_AFFILIATION_CHANGED                                 smithy.SchemaExtensions
-	ePrivateCaRevocationReason_SUPERSEDED                                          smithy.SchemaExtensions
-	ePrivateCaRevocationReason_CESSATION_OF_OPERATION                              smithy.SchemaExtensions
-	ePrivateCaRevocationReason_PRIVILEGE_WITHDRAWN                                 smithy.SchemaExtensions
-	ePrivateCaRevocationReason_A_A_COMPROMISE                                      smithy.SchemaExtensions
-	ePrivateCaS3ObjectAcl                                                          smithy.SchemaExtensions
-	ePrivateCaS3ObjectAcl_PUBLIC_READ                                              smithy.SchemaExtensions
-	ePrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL                                smithy.SchemaExtensions
-	e_PrivateKey                                                                   smithy.SchemaExtensions
-	e_PrivateKeyBlob                                                               smithy.SchemaExtensions
-	eProvisioningStatus                                                            smithy.SchemaExtensions
-	eProvisioningStatus_ENABLING                                                   smithy.SchemaExtensions
-	eProvisioningStatus_ENABLED                                                    smithy.SchemaExtensions
-	eProvisioningStatus_DISABLING                                                  smithy.SchemaExtensions
-	eProvisioningStatus_DISABLED                                                   smithy.SchemaExtensions
-	eProvisioningStatus_FAILED                                                     smithy.SchemaExtensions
-	eProvisioningStatusReason                                                      smithy.SchemaExtensions
-	eProvisioningStatusReason_Code                                                 smithy.SchemaExtensions
-	eProvisioningStatusReason_Message                                              smithy.SchemaExtensions
-	eProvisioningStatusReasonCode                                                  smithy.SchemaExtensions
-	eProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED                          smithy.SchemaExtensions
-	eProvisioningStatusReasonCode_INTERNAL_FAILURE                                 smithy.SchemaExtensions
-	ePublicCertificateAuthority                                                    smithy.SchemaExtensions
-	ePublicCertificateAuthority_AllowedKeyAlgorithms                               smithy.SchemaExtensions
-	ePublicKeyAlgorithm                                                            smithy.SchemaExtensions
-	ePublicKeyAlgorithm_RSA_2048                                                   smithy.SchemaExtensions
-	ePublicKeyAlgorithm_EC_PRIME256_V1                                             smithy.SchemaExtensions
-	ePublicKeyAlgorithm_EC_SECP384_R1                                              smithy.SchemaExtensions
-	e_PublicKeyAlgorithmList                                                       smithy.SchemaExtensions
-	e_PublicKeyAlgorithmList_member                                                smithy.SchemaExtensions
-	eRecordType                                                                    smithy.SchemaExtensions
-	eRecordType_CNAME                                                              smithy.SchemaExtensions
-	e_Region                                                                       smithy.SchemaExtensions
-	eRegionalScope                                                                 smithy.SchemaExtensions
-	eRegionalScope_Mode                                                            smithy.SchemaExtensions
-	eRegionalScope_Regions                                                         smithy.SchemaExtensions
-	eRegionalScopeMode                                                             smithy.SchemaExtensions
-	eRegionalScopeMode_ALL_REGIONS                                                 smithy.SchemaExtensions
-	eRegionalScopeMode_INCLUDE                                                     smithy.SchemaExtensions
-	eRegionalScopeMode_EXCLUDE                                                     smithy.SchemaExtensions
-	e_RegionList                                                                   smithy.SchemaExtensions
-	e_RegionList_member                                                            smithy.SchemaExtensions
-	eRelatedResourceType                                                           smithy.SchemaExtensions
-	eRelatedResourceType_ACM_CERTIFICATE                                           smithy.SchemaExtensions
-	eRelatedResourceType_PCA_CERTIFICATE                                           smithy.SchemaExtensions
-	eRelatedResourceType_PCA_CERTIFICATE_AUTHORITY                                 smithy.SchemaExtensions
-	eRenewalEligibility                                                            smithy.SchemaExtensions
-	eRenewalEligibility_ELIGIBLE                                                   smithy.SchemaExtensions
-	eRenewalEligibility_INELIGIBLE                                                 smithy.SchemaExtensions
-	eRenewalStatus                                                                 smithy.SchemaExtensions
-	eRenewalStatus_PENDING_AUTO_RENEWAL                                            smithy.SchemaExtensions
-	eRenewalStatus_PENDING_VALIDATION                                              smithy.SchemaExtensions
-	eRenewalStatus_SUCCESS                                                         smithy.SchemaExtensions
-	eRenewalStatus_FAILED                                                          smithy.SchemaExtensions
-	eRenewalSummary                                                                smithy.SchemaExtensions
-	eRenewalSummary_RenewalStatus                                                  smithy.SchemaExtensions
-	eRenewalSummary_DomainValidationOptions                                        smithy.SchemaExtensions
-	eRenewalSummary_RenewalStatusReason                                            smithy.SchemaExtensions
-	eRenewalSummary_UpdatedAt                                                      smithy.SchemaExtensions
-	eRequestInProgressException                                                    smithy.SchemaExtensions
-	eRequestInProgressException_message                                            smithy.SchemaExtensions
-	e_ResourceArn                                                                  smithy.SchemaExtensions
-	eResourceIdentifier                                                            smithy.SchemaExtensions
-	eResourceIdentifier_ResourceType                                               smithy.SchemaExtensions
-	eResourceIdentifier_Value                                                      smithy.SchemaExtensions
-	eResourceInUseException                                                        smithy.SchemaExtensions
-	eResourceInUseException_message                                                smithy.SchemaExtensions
-	eResourceNotFoundException                                                     smithy.SchemaExtensions
-	eResourceNotFoundException_message                                             smithy.SchemaExtensions
-	eResourceRecord                                                                smithy.SchemaExtensions
-	eResourceRecord_Name                                                           smithy.SchemaExtensions
-	eResourceRecord_Type                                                           smithy.SchemaExtensions
-	eResourceRecord_Value                                                          smithy.SchemaExtensions
-	eRevocationReason                                                              smithy.SchemaExtensions
-	eRevocationReason_UNSPECIFIED                                                  smithy.SchemaExtensions
-	eRevocationReason_KEY_COMPROMISE                                               smithy.SchemaExtensions
-	eRevocationReason_CA_COMPROMISE                                                smithy.SchemaExtensions
-	eRevocationReason_AFFILIATION_CHANGED                                          smithy.SchemaExtensions
-	eRevocationReason_SUPERCEDED                                                   smithy.SchemaExtensions
-	eRevocationReason_SUPERSEDED                                                   smithy.SchemaExtensions
-	eRevocationReason_CESSATION_OF_OPERATION                                       smithy.SchemaExtensions
-	eRevocationReason_CERTIFICATE_HOLD                                             smithy.SchemaExtensions
-	eRevocationReason_REMOVE_FROM_CRL                                              smithy.SchemaExtensions
-	eRevocationReason_PRIVILEGE_WITHDRAWN                                          smithy.SchemaExtensions
-	eRevocationReason_A_A_COMPROMISE                                               smithy.SchemaExtensions
-	e_RoleArn                                                                      smithy.SchemaExtensions
-	eRootHierarchyType                                                             smithy.SchemaExtensions
-	eRootHierarchyType_N2_AMAZON_MANAGED                                           smithy.SchemaExtensions
-	eRootHierarchyType_N2_SFG2_AMAZON_MANAGED                                      smithy.SchemaExtensions
-	e_RootHierarchyTypes                                                           smithy.SchemaExtensions
-	e_RootHierarchyTypes_member                                                    smithy.SchemaExtensions
-	eSearchCertificatesSortBy                                                      smithy.SchemaExtensions
-	eSearchCertificatesSortBy_CREATED_AT                                           smithy.SchemaExtensions
-	eSearchCertificatesSortBy_NOT_AFTER                                            smithy.SchemaExtensions
-	eSearchCertificatesSortBy_STATUS                                               smithy.SchemaExtensions
-	eSearchCertificatesSortBy_RENEWAL_STATUS                                       smithy.SchemaExtensions
-	eSearchCertificatesSortBy_EXPORTED                                             smithy.SchemaExtensions
-	eSearchCertificatesSortBy_IN_USE                                               smithy.SchemaExtensions
-	eSearchCertificatesSortBy_NOT_BEFORE                                           smithy.SchemaExtensions
-	eSearchCertificatesSortBy_KEY_ALGORITHM                                        smithy.SchemaExtensions
-	eSearchCertificatesSortBy_TYPE                                                 smithy.SchemaExtensions
-	eSearchCertificatesSortBy_CERTIFICATE_ARN                                      smithy.SchemaExtensions
-	eSearchCertificatesSortBy_COMMON_NAME                                          smithy.SchemaExtensions
-	eSearchCertificatesSortBy_REVOKED_AT                                           smithy.SchemaExtensions
-	eSearchCertificatesSortBy_RENEWAL_ELIGIBILITY                                  smithy.SchemaExtensions
-	eSearchCertificatesSortBy_ISSUED_AT                                            smithy.SchemaExtensions
-	eSearchCertificatesSortBy_MANAGED_BY                                           smithy.SchemaExtensions
-	eSearchCertificatesSortBy_EXPORT_OPTION                                        smithy.SchemaExtensions
-	eSearchCertificatesSortBy_VALIDATION_METHOD                                    smithy.SchemaExtensions
-	eSearchCertificatesSortBy_IMPORTED_AT                                          smithy.SchemaExtensions
-	eSearchCertificatesSortBy_ACME_ENDPOINT_ARN                                    smithy.SchemaExtensions
-	eSearchCertificatesSortBy_ACME_ACCOUNT_ID                                      smithy.SchemaExtensions
-	eSearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN                          smithy.SchemaExtensions
-	eSearchCertificatesSortOrder                                                   smithy.SchemaExtensions
-	eSearchCertificatesSortOrder_ASCENDING                                         smithy.SchemaExtensions
-	eSearchCertificatesSortOrder_DESCENDING                                        smithy.SchemaExtensions
-	e_SearchMaxResults                                                             smithy.SchemaExtensions
-	e_SerialNumber                                                                 smithy.SchemaExtensions
-	eSeriesFindingContext                                                          smithy.SchemaExtensions
-	eSeriesFindingContext_CertificateArn                                           smithy.SchemaExtensions
-	eSeriesFindingContext_AccountId                                                smithy.SchemaExtensions
-	eSeriesFindingContext_Region                                                   smithy.SchemaExtensions
-	e_ServiceErrorMessage                                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                         smithy.SchemaExtensions
-	eSortBy                                                                        smithy.SchemaExtensions
-	eSortBy_CREATED_AT                                                             smithy.SchemaExtensions
-	eSortField                                                                     smithy.SchemaExtensions
-	eSortField_NOT_AFTER                                                           smithy.SchemaExtensions
-	eSortField_NOT_BEFORE                                                          smithy.SchemaExtensions
-	eSortField_USAGE_COUNT                                                         smithy.SchemaExtensions
-	eSortField_SUBJECT                                                             smithy.SchemaExtensions
-	eSortField_HIGHEST_FINDING_SEVERITY                                            smithy.SchemaExtensions
-	eSortOrder                                                                     smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                                           smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                                          smithy.SchemaExtensions
-	e_String                                                                       smithy.SchemaExtensions
-	eSubjectAlternativeNameFilter                                                  smithy.SchemaExtensions
-	eSubjectAlternativeNameFilter_DnsName                                          smithy.SchemaExtensions
-	e_SubjectAlternativeNameList                                                   smithy.SchemaExtensions
-	e_SubjectAlternativeNameList_member                                            smithy.SchemaExtensions
-	eSubjectFilter                                                                 smithy.SchemaExtensions
-	eSubjectFilter_CommonName                                                      smithy.SchemaExtensions
-	eTag                                                                           smithy.SchemaExtensions
-	eTag_Key                                                                       smithy.SchemaExtensions
-	eTag_Value                                                                     smithy.SchemaExtensions
-	e_TagKey                                                                       smithy.SchemaExtensions
-	e_TagKeyList                                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                                            smithy.SchemaExtensions
-	e_TagList                                                                      smithy.SchemaExtensions
-	e_TagList_member                                                               smithy.SchemaExtensions
-	eTagPolicyException                                                            smithy.SchemaExtensions
-	eTagPolicyException_message                                                    smithy.SchemaExtensions
-	e_TagValue                                                                     smithy.SchemaExtensions
-	eThrottlingException                                                           smithy.SchemaExtensions
-	eThrottlingException_message                                                   smithy.SchemaExtensions
-	eThrottlingException_throttlingReasons                                         smithy.SchemaExtensions
-	eThrottlingReason                                                              smithy.SchemaExtensions
-	eThrottlingReason_reason                                                       smithy.SchemaExtensions
-	eThrottlingReason_resource                                                     smithy.SchemaExtensions
-	e_ThrottlingReasonList                                                         smithy.SchemaExtensions
-	e_ThrottlingReasonList_member                                                  smithy.SchemaExtensions
-	eTimestampRange                                                                smithy.SchemaExtensions
-	eTimestampRange_Start                                                          smithy.SchemaExtensions
-	eTimestampRange_End                                                            smithy.SchemaExtensions
-	eTimeType                                                                      smithy.SchemaExtensions
-	eTimeType_MINUTES                                                              smithy.SchemaExtensions
-	eTimeType_HOURS                                                                smithy.SchemaExtensions
-	eTimeType_DAYS                                                                 smithy.SchemaExtensions
-	eTooManyTagsException                                                          smithy.SchemaExtensions
-	eTooManyTagsException_message                                                  smithy.SchemaExtensions
-	eTotalCountRelation                                                            smithy.SchemaExtensions
-	eTotalCountRelation_EXACT                                                      smithy.SchemaExtensions
-	eTotalCountRelation_AT_LEAST                                                   smithy.SchemaExtensions
-	e_TStamp                                                                       smithy.SchemaExtensions
-	eUpdateStatus                                                                  smithy.SchemaExtensions
-	eUpdateStatus_PENDING_DOMAIN_VALIDATION                                        smithy.SchemaExtensions
-	eUpdateStatus_SUCCESS                                                          smithy.SchemaExtensions
-	eUpdateStatus_FAILED                                                           smithy.SchemaExtensions
-	eUpdateSummary                                                                 smithy.SchemaExtensions
-	eUpdateSummary_Status                                                          smithy.SchemaExtensions
-	eUpdateSummary_Type                                                            smithy.SchemaExtensions
-	eUpdateSummary_DomainValidationMethodUpdateSummary                             smithy.SchemaExtensions
-	eUpdateSummary_RequestedAt                                                     smithy.SchemaExtensions
-	eUpdateSummary_UpdatedAt                                                       smithy.SchemaExtensions
-	eUpdateType                                                                    smithy.SchemaExtensions
-	eUpdateType_DOMAIN_VALIDATION_METHOD                                           smithy.SchemaExtensions
-	eUsageTarget                                                                   smithy.SchemaExtensions
-	eUsageTarget_Arn                                                               smithy.SchemaExtensions
-	eUsageTarget_ResourceIdentifier                                                smithy.SchemaExtensions
-	eUsageTargetResourceType                                                       smithy.SchemaExtensions
-	eUsageTargetResourceType_HOST                                                  smithy.SchemaExtensions
-	eUsageTargetResourceType_EKS_POD                                               smithy.SchemaExtensions
-	eValidationChallenge                                                           smithy.SchemaExtensions
-	eValidationChallenge_EmailValidationChallenge                                  smithy.SchemaExtensions
-	eValidationChallenge_DnsValidationChallenge                                    smithy.SchemaExtensions
-	eValidationConfiguration                                                       smithy.SchemaExtensions
-	eValidationConfiguration_ValidationMethod                                      smithy.SchemaExtensions
-	eValidationConfiguration_ValidationChallenge                                   smithy.SchemaExtensions
-	eValidationConfiguration_ValidationStatus                                      smithy.SchemaExtensions
-	e_ValidationEmailList                                                          smithy.SchemaExtensions
-	e_ValidationEmailList_member                                                   smithy.SchemaExtensions
-	eValidationException                                                           smithy.SchemaExtensions
-	eValidationException_message                                                   smithy.SchemaExtensions
-	e_ValidationExceptionMessage                                                   smithy.SchemaExtensions
-	eValidationMethod                                                              smithy.SchemaExtensions
-	eValidationMethod_EMAIL                                                        smithy.SchemaExtensions
-	eValidationMethod_DNS                                                          smithy.SchemaExtensions
-	eValidationMethod_HTTP                                                         smithy.SchemaExtensions
-	eValidityWindow                                                                smithy.SchemaExtensions
-	eValidityWindow_NotBefore                                                      smithy.SchemaExtensions
-	eValidityWindow_NotAfter                                                       smithy.SchemaExtensions
-	eX509AttributeFilter                                                           smithy.SchemaExtensions
-	eX509AttributeFilter_Subject                                                   smithy.SchemaExtensions
-	eX509AttributeFilter_SubjectAlternativeName                                    smithy.SchemaExtensions
-	eX509AttributeFilter_ExtendedKeyUsage                                          smithy.SchemaExtensions
-	eX509AttributeFilter_KeyUsage                                                  smithy.SchemaExtensions
-	eX509AttributeFilter_KeyAlgorithm                                              smithy.SchemaExtensions
-	eX509AttributeFilter_SerialNumber                                              smithy.SchemaExtensions
-	eX509AttributeFilter_NotAfter                                                  smithy.SchemaExtensions
-	eX509AttributeFilter_NotBefore                                                 smithy.SchemaExtensions
-	eX509Attributes                                                                smithy.SchemaExtensions
-	eX509Attributes_Issuer                                                         smithy.SchemaExtensions
-	eX509Attributes_Subject                                                        smithy.SchemaExtensions
-	eX509Attributes_SubjectAlternativeNames                                        smithy.SchemaExtensions
-	eX509Attributes_ExtendedKeyUsages                                              smithy.SchemaExtensions
-	eX509Attributes_KeyAlgorithm                                                   smithy.SchemaExtensions
-	eX509Attributes_KeyUsages                                                      smithy.SchemaExtensions
-	eX509Attributes_SerialNumber                                                   smithy.SchemaExtensions
-	eX509Attributes_NotAfter                                                       smithy.SchemaExtensions
-	eX509Attributes_NotBefore                                                      smithy.SchemaExtensions
-	eAddTagsToCertificateRequest                                                   smithy.SchemaExtensions
-	eAddTagsToCertificateRequest_CertificateArn                                    smithy.SchemaExtensions
-	eAddTagsToCertificateRequest_Tags                                              smithy.SchemaExtensions
-	eCreateAcmeDomainValidationRequest                                             smithy.SchemaExtensions
-	eCreateAcmeDomainValidationRequest_IdempotencyToken                            smithy.SchemaExtensions
-	eCreateAcmeDomainValidationRequest_AcmeEndpointArn                             smithy.SchemaExtensions
-	eCreateAcmeDomainValidationRequest_DomainName                                  smithy.SchemaExtensions
-	eCreateAcmeDomainValidationRequest_PrevalidationOptions                        smithy.SchemaExtensions
-	eCreateAcmeDomainValidationRequest_Tags                                        smithy.SchemaExtensions
-	eCreateAcmeDomainValidationResponse                                            smithy.SchemaExtensions
-	eCreateAcmeDomainValidationResponse_AcmeDomainValidationArn                    smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest                                                     smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest_IdempotencyToken                                    smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest_AuthorizationBehavior                               smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest_Contact                                             smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest_CertificateAuthority                                smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest_Tags                                                smithy.SchemaExtensions
-	eCreateAcmeEndpointRequest_CertificateTags                                     smithy.SchemaExtensions
-	eCreateAcmeEndpointResponse                                                    smithy.SchemaExtensions
-	eCreateAcmeEndpointResponse_AcmeEndpointArn                                    smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingRequest                                       smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingRequest_IdempotencyToken                      smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingRequest_AcmeEndpointArn                       smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingRequest_RoleArn                               smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingRequest_Expiration                            smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingRequest_Tags                                  smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingResponse                                      smithy.SchemaExtensions
-	eCreateAcmeExternalAccountBindingResponse_ExternalAccountBinding               smithy.SchemaExtensions
-	eDeleteAcmeDomainValidationRequest                                             smithy.SchemaExtensions
-	eDeleteAcmeDomainValidationRequest_AcmeDomainValidationArn                     smithy.SchemaExtensions
-	eDeleteAcmeEndpointRequest                                                     smithy.SchemaExtensions
-	eDeleteAcmeEndpointRequest_AcmeEndpointArn                                     smithy.SchemaExtensions
-	eDeleteAcmeExternalAccountBindingRequest                                       smithy.SchemaExtensions
-	eDeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn         smithy.SchemaExtensions
-	eDeleteCertificateRequest                                                      smithy.SchemaExtensions
-	eDeleteCertificateRequest_CertificateArn                                       smithy.SchemaExtensions
-	eDeleteMemberCertificateAuthorityInput                                         smithy.SchemaExtensions
-	eDeleteMemberCertificateAuthorityInput_CertificateAuthorityArn                 smithy.SchemaExtensions
-	eDeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays             smithy.SchemaExtensions
-	eDeleteMemberCertificateAuthorityOutput                                        smithy.SchemaExtensions
-	eDeleteMemberCertificateInput                                                  smithy.SchemaExtensions
-	eDeleteMemberCertificateInput_CertificateArn                                   smithy.SchemaExtensions
-	eDeleteMemberCertificateOutput                                                 smithy.SchemaExtensions
-	eDescribeAcmeAccountRequest                                                    smithy.SchemaExtensions
-	eDescribeAcmeAccountRequest_AcmeEndpointArn                                    smithy.SchemaExtensions
-	eDescribeAcmeAccountRequest_AccountUrl                                         smithy.SchemaExtensions
-	eDescribeAcmeAccountResponse                                                   smithy.SchemaExtensions
-	eDescribeAcmeAccountResponse_AcmeAccount                                       smithy.SchemaExtensions
-	eDescribeAcmeDomainValidationRequest                                           smithy.SchemaExtensions
-	eDescribeAcmeDomainValidationRequest_AcmeDomainValidationArn                   smithy.SchemaExtensions
-	eDescribeAcmeDomainValidationResponse                                          smithy.SchemaExtensions
-	eDescribeAcmeDomainValidationResponse_AcmeDomainValidation                     smithy.SchemaExtensions
-	eDescribeAcmeEndpointRequest                                                   smithy.SchemaExtensions
-	eDescribeAcmeEndpointRequest_AcmeEndpointArn                                   smithy.SchemaExtensions
-	eDescribeAcmeEndpointResponse                                                  smithy.SchemaExtensions
-	eDescribeAcmeEndpointResponse_AcmeEndpoint                                     smithy.SchemaExtensions
-	eDescribeAcmeExternalAccountBindingRequest                                     smithy.SchemaExtensions
-	eDescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn       smithy.SchemaExtensions
-	eDescribeAcmeExternalAccountBindingResponse                                    smithy.SchemaExtensions
-	eDescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding             smithy.SchemaExtensions
-	eDescribeCertificateRequest                                                    smithy.SchemaExtensions
-	eDescribeCertificateRequest_CertificateArn                                     smithy.SchemaExtensions
-	eDescribeCertificateResponse                                                   smithy.SchemaExtensions
-	eDescribeCertificateResponse_Certificate                                       smithy.SchemaExtensions
-	eExportCertificateRequest                                                      smithy.SchemaExtensions
-	eExportCertificateRequest_CertificateArn                                       smithy.SchemaExtensions
-	eExportCertificateRequest_Passphrase                                           smithy.SchemaExtensions
-	eExportCertificateResponse                                                     smithy.SchemaExtensions
-	eExportCertificateResponse_Certificate                                         smithy.SchemaExtensions
-	eExportCertificateResponse_CertificateChain                                    smithy.SchemaExtensions
-	eExportCertificateResponse_PrivateKey                                          smithy.SchemaExtensions
-	eGetAccountConfigurationResponse                                               smithy.SchemaExtensions
-	eGetAccountConfigurationResponse_ExpiryEvents                                  smithy.SchemaExtensions
-	eGetAcmeExternalAccountBindingCredentialsRequest                               smithy.SchemaExtensions
-	eGetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn smithy.SchemaExtensions
-	eGetAcmeExternalAccountBindingCredentialsResponse                              smithy.SchemaExtensions
-	eGetAcmeExternalAccountBindingCredentialsResponse_KeyId                        smithy.SchemaExtensions
-	eGetAcmeExternalAccountBindingCredentialsResponse_MacKey                       smithy.SchemaExtensions
-	eGetCertificateRequest                                                         smithy.SchemaExtensions
-	eGetCertificateRequest_CertificateArn                                          smithy.SchemaExtensions
-	eGetCertificateResponse                                                        smithy.SchemaExtensions
-	eGetCertificateResponse_Certificate                                            smithy.SchemaExtensions
-	eGetCertificateResponse_CertificateChain                                       smithy.SchemaExtensions
-	eGetInventoryConfigurationInput                                                smithy.SchemaExtensions
-	eGetInventoryConfigurationOutput                                               smithy.SchemaExtensions
-	eGetInventoryConfigurationOutput_Configuration                                 smithy.SchemaExtensions
-	eGetInventoryInsightsInput                                                     smithy.SchemaExtensions
-	eGetInventoryInsightsInput_RequestedAggregates                                 smithy.SchemaExtensions
-	eGetInventoryInsightsOutput                                                    smithy.SchemaExtensions
-	eGetInventoryInsightsOutput_CertificateCount                                   smithy.SchemaExtensions
-	eGetInventoryInsightsOutput_UpdatedAt                                          smithy.SchemaExtensions
-	eGetInventoryInsightsOutput_Aggregates                                         smithy.SchemaExtensions
-	eImportCertificateRequest                                                      smithy.SchemaExtensions
-	eImportCertificateRequest_CertificateArn                                       smithy.SchemaExtensions
-	eImportCertificateRequest_Certificate                                          smithy.SchemaExtensions
-	eImportCertificateRequest_PrivateKey                                           smithy.SchemaExtensions
-	eImportCertificateRequest_CertificateChain                                     smithy.SchemaExtensions
-	eImportCertificateRequest_Tags                                                 smithy.SchemaExtensions
-	eImportCertificateResponse                                                     smithy.SchemaExtensions
-	eImportCertificateResponse_CertificateArn                                      smithy.SchemaExtensions
-	eListAcmeAccountsRequest                                                       smithy.SchemaExtensions
-	eListAcmeAccountsRequest_NextToken                                             smithy.SchemaExtensions
-	eListAcmeAccountsRequest_MaxResults                                            smithy.SchemaExtensions
-	eListAcmeAccountsRequest_AcmeEndpointArn                                       smithy.SchemaExtensions
-	eListAcmeAccountsResponse                                                      smithy.SchemaExtensions
-	eListAcmeAccountsResponse_AcmeAccounts                                         smithy.SchemaExtensions
-	eListAcmeAccountsResponse_NextToken                                            smithy.SchemaExtensions
-	eListAcmeDomainValidationsRequest                                              smithy.SchemaExtensions
-	eListAcmeDomainValidationsRequest_NextToken                                    smithy.SchemaExtensions
-	eListAcmeDomainValidationsRequest_MaxResults                                   smithy.SchemaExtensions
-	eListAcmeDomainValidationsRequest_AcmeEndpointArn                              smithy.SchemaExtensions
-	eListAcmeDomainValidationsResponse                                             smithy.SchemaExtensions
-	eListAcmeDomainValidationsResponse_AcmeDomainValidations                       smithy.SchemaExtensions
-	eListAcmeDomainValidationsResponse_NextToken                                   smithy.SchemaExtensions
-	eListAcmeEndpointsRequest                                                      smithy.SchemaExtensions
-	eListAcmeEndpointsRequest_NextToken                                            smithy.SchemaExtensions
-	eListAcmeEndpointsRequest_MaxResults                                           smithy.SchemaExtensions
-	eListAcmeEndpointsResponse                                                     smithy.SchemaExtensions
-	eListAcmeEndpointsResponse_AcmeEndpoints                                       smithy.SchemaExtensions
-	eListAcmeEndpointsResponse_NextToken                                           smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsRequest                                        smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsRequest_NextToken                              smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsRequest_MaxResults                             smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsRequest_AcmeEndpointArn                        smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsResponse                                       smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsResponse_ExternalAccountBindings               smithy.SchemaExtensions
-	eListAcmeExternalAccountBindingsResponse_NextToken                             smithy.SchemaExtensions
-	eListCertificateDomainValidationsRequest                                       smithy.SchemaExtensions
-	eListCertificateDomainValidationsRequest_CertificateArn                        smithy.SchemaExtensions
-	eListCertificateDomainValidationsRequest_NextToken                             smithy.SchemaExtensions
-	eListCertificateDomainValidationsRequest_MaxItems                              smithy.SchemaExtensions
-	eListCertificateDomainValidationsResponse                                      smithy.SchemaExtensions
-	eListCertificateDomainValidationsResponse_DomainValidationSummaryList          smithy.SchemaExtensions
-	eListCertificateDomainValidationsResponse_NextToken                            smithy.SchemaExtensions
-	eListCertificatesRequest                                                       smithy.SchemaExtensions
-	eListCertificatesRequest_CertificateStatuses                                   smithy.SchemaExtensions
-	eListCertificatesRequest_CertificateKeyPairOrigins                             smithy.SchemaExtensions
-	eListCertificatesRequest_RootHierarchyTypes                                    smithy.SchemaExtensions
-	eListCertificatesRequest_Includes                                              smithy.SchemaExtensions
-	eListCertificatesRequest_NextToken                                             smithy.SchemaExtensions
-	eListCertificatesRequest_MaxItems                                              smithy.SchemaExtensions
-	eListCertificatesRequest_SortBy                                                smithy.SchemaExtensions
-	eListCertificatesRequest_SortOrder                                             smithy.SchemaExtensions
-	eListCertificatesResponse                                                      smithy.SchemaExtensions
-	eListCertificatesResponse_NextToken                                            smithy.SchemaExtensions
-	eListCertificatesResponse_CertificateSummaryList                               smithy.SchemaExtensions
-	eListInventoryFindingsInput                                                    smithy.SchemaExtensions
-	eListInventoryFindingsInput_CertificateIdentifier                              smithy.SchemaExtensions
-	eListInventoryFindingsInput_Severity                                           smithy.SchemaExtensions
-	eListInventoryFindingsInput_MaxResults                                         smithy.SchemaExtensions
-	eListInventoryFindingsInput_NextToken                                          smithy.SchemaExtensions
-	eListInventoryFindingsOutput                                                   smithy.SchemaExtensions
-	eListInventoryFindingsOutput_Findings                                          smithy.SchemaExtensions
-	eListInventoryFindingsOutput_HighestFindingSeverity                            smithy.SchemaExtensions
-	eListInventoryFindingsOutput_NextToken                                         smithy.SchemaExtensions
-	eListInventoryFindingsOutput_TotalCount                                        smithy.SchemaExtensions
-	eListInventoryFindingsOutput_TotalCountRelation                                smithy.SchemaExtensions
-	eListInventoryRelatedResourcesInput                                            smithy.SchemaExtensions
-	eListInventoryRelatedResourcesInput_CertificateIdentifier                      smithy.SchemaExtensions
-	eListInventoryRelatedResourcesInput_MaxResults                                 smithy.SchemaExtensions
-	eListInventoryRelatedResourcesInput_NextToken                                  smithy.SchemaExtensions
-	eListInventoryRelatedResourcesOutput                                           smithy.SchemaExtensions
-	eListInventoryRelatedResourcesOutput_RelatedResources                          smithy.SchemaExtensions
-	eListInventoryRelatedResourcesOutput_NextToken                                 smithy.SchemaExtensions
-	eListInventoryRelatedResourcesOutput_TotalCount                                smithy.SchemaExtensions
-	eListInventoryRelatedResourcesOutput_TotalCountRelation                        smithy.SchemaExtensions
-	eListInventoryUsagesInput                                                      smithy.SchemaExtensions
-	eListInventoryUsagesInput_CertificateIdentifier                                smithy.SchemaExtensions
-	eListInventoryUsagesInput_MaxResults                                           smithy.SchemaExtensions
-	eListInventoryUsagesInput_NextToken                                            smithy.SchemaExtensions
-	eListInventoryUsagesOutput                                                     smithy.SchemaExtensions
-	eListInventoryUsagesOutput_Usages                                              smithy.SchemaExtensions
-	eListInventoryUsagesOutput_NextToken                                           smithy.SchemaExtensions
-	eListInventoryUsagesOutput_TotalCount                                          smithy.SchemaExtensions
-	eListInventoryUsagesOutput_TotalCountRelation                                  smithy.SchemaExtensions
-	eListTagsForCertificateRequest                                                 smithy.SchemaExtensions
-	eListTagsForCertificateRequest_CertificateArn                                  smithy.SchemaExtensions
-	eListTagsForCertificateResponse                                                smithy.SchemaExtensions
-	eListTagsForCertificateResponse_Tags                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                              smithy.SchemaExtensions
-	ePutAccountConfigurationRequest                                                smithy.SchemaExtensions
-	ePutAccountConfigurationRequest_ExpiryEvents                                   smithy.SchemaExtensions
-	ePutAccountConfigurationRequest_IdempotencyToken                               smithy.SchemaExtensions
-	ePutInventoryConfigurationInput                                                smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_RegionalScope                                  smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_AccountScope                                   smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_DataRetentionDays                              smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_Status                                         smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_LifecycleManagement                            smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_ExpiryNotification                             smithy.SchemaExtensions
-	ePutInventoryConfigurationInput_InventoryTier                                  smithy.SchemaExtensions
-	ePutInventoryConfigurationOutput                                               smithy.SchemaExtensions
-	ePutInventoryConfigurationOutput_Configuration                                 smithy.SchemaExtensions
-	eRemoveTagsFromCertificateRequest                                              smithy.SchemaExtensions
-	eRemoveTagsFromCertificateRequest_CertificateArn                               smithy.SchemaExtensions
-	eRemoveTagsFromCertificateRequest_Tags                                         smithy.SchemaExtensions
-	eRenewCertificateRequest                                                       smithy.SchemaExtensions
-	eRenewCertificateRequest_CertificateArn                                        smithy.SchemaExtensions
-	eRenewMemberCertificateInput                                                   smithy.SchemaExtensions
-	eRenewMemberCertificateInput_CertificateArn                                    smithy.SchemaExtensions
-	eRenewMemberCertificateOutput                                                  smithy.SchemaExtensions
-	eRequestCertificateRequest                                                     smithy.SchemaExtensions
-	eRequestCertificateRequest_DomainName                                          smithy.SchemaExtensions
-	eRequestCertificateRequest_ValidationMethod                                    smithy.SchemaExtensions
-	eRequestCertificateRequest_SubjectAlternativeNames                             smithy.SchemaExtensions
-	eRequestCertificateRequest_IdempotencyToken                                    smithy.SchemaExtensions
-	eRequestCertificateRequest_DomainValidationOptions                             smithy.SchemaExtensions
-	eRequestCertificateRequest_Options                                             smithy.SchemaExtensions
-	eRequestCertificateRequest_CertificateAuthorityArn                             smithy.SchemaExtensions
-	eRequestCertificateRequest_Tags                                                smithy.SchemaExtensions
-	eRequestCertificateRequest_KeyAlgorithm                                        smithy.SchemaExtensions
-	eRequestCertificateRequest_ManagedBy                                           smithy.SchemaExtensions
-	eRequestCertificateRequest_CertificateUsage                                    smithy.SchemaExtensions
-	eRequestCertificateRequest_RootHierarchyType                                   smithy.SchemaExtensions
-	eRequestCertificateResponse                                                    smithy.SchemaExtensions
-	eRequestCertificateResponse_CertificateArn                                     smithy.SchemaExtensions
-	eResendValidationEmailRequest                                                  smithy.SchemaExtensions
-	eResendValidationEmailRequest_CertificateArn                                   smithy.SchemaExtensions
-	eResendValidationEmailRequest_Domain                                           smithy.SchemaExtensions
-	eResendValidationEmailRequest_ValidationDomain                                 smithy.SchemaExtensions
-	eRestoreMemberCertificateAuthorityInput                                        smithy.SchemaExtensions
-	eRestoreMemberCertificateAuthorityInput_CertificateAuthorityArn                smithy.SchemaExtensions
-	eRestoreMemberCertificateAuthorityOutput                                       smithy.SchemaExtensions
-	eRevokeAcmeAccountRequest                                                      smithy.SchemaExtensions
-	eRevokeAcmeAccountRequest_AcmeEndpointArn                                      smithy.SchemaExtensions
-	eRevokeAcmeAccountRequest_AccountUrl                                           smithy.SchemaExtensions
-	eRevokeAcmeExternalAccountBindingRequest                                       smithy.SchemaExtensions
-	eRevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn         smithy.SchemaExtensions
-	eRevokeCertificateRequest                                                      smithy.SchemaExtensions
-	eRevokeCertificateRequest_CertificateArn                                       smithy.SchemaExtensions
-	eRevokeCertificateRequest_RevocationReason                                     smithy.SchemaExtensions
-	eRevokeCertificateResponse                                                     smithy.SchemaExtensions
-	eRevokeCertificateResponse_CertificateArn                                      smithy.SchemaExtensions
-	eRevokeMemberCertificateInput                                                  smithy.SchemaExtensions
-	eRevokeMemberCertificateInput_CertificateArn                                   smithy.SchemaExtensions
-	eRevokeMemberCertificateInput_RevocationReason                                 smithy.SchemaExtensions
-	eRevokeMemberCertificateOutput                                                 smithy.SchemaExtensions
-	eRevokeMemberCertificateOutput_CertificateArn                                  smithy.SchemaExtensions
-	eRevokeMemberIssuedCertificateInput                                            smithy.SchemaExtensions
-	eRevokeMemberIssuedCertificateInput_CertificateAuthorityArn                    smithy.SchemaExtensions
-	eRevokeMemberIssuedCertificateInput_CertificateSerial                          smithy.SchemaExtensions
-	eRevokeMemberIssuedCertificateInput_RevocationReason                           smithy.SchemaExtensions
-	eRevokeMemberIssuedCertificateOutput                                           smithy.SchemaExtensions
-	eSearchCertificatesRequest                                                     smithy.SchemaExtensions
-	eSearchCertificatesRequest_FilterStatement                                     smithy.SchemaExtensions
-	eSearchCertificatesRequest_MaxResults                                          smithy.SchemaExtensions
-	eSearchCertificatesRequest_NextToken                                           smithy.SchemaExtensions
-	eSearchCertificatesRequest_SortBy                                              smithy.SchemaExtensions
-	eSearchCertificatesRequest_SortOrder                                           smithy.SchemaExtensions
-	eSearchCertificatesResponse                                                    smithy.SchemaExtensions
-	eSearchCertificatesResponse_Results                                            smithy.SchemaExtensions
-	eSearchCertificatesResponse_NextToken                                          smithy.SchemaExtensions
-	eSearchInventoryInput                                                          smithy.SchemaExtensions
-	eSearchInventoryInput_Filter                                                   smithy.SchemaExtensions
-	eSearchInventoryInput_SortBy                                                   smithy.SchemaExtensions
-	eSearchInventoryInput_SortOrder                                                smithy.SchemaExtensions
-	eSearchInventoryInput_MaxResults                                               smithy.SchemaExtensions
-	eSearchInventoryInput_NextToken                                                smithy.SchemaExtensions
-	eSearchInventoryOutput                                                         smithy.SchemaExtensions
-	eSearchInventoryOutput_Certificates                                            smithy.SchemaExtensions
-	eSearchInventoryOutput_NextToken                                               smithy.SchemaExtensions
-	eSearchInventoryOutput_TotalCount                                              smithy.SchemaExtensions
-	eSearchInventoryOutput_TotalCountRelation                                      smithy.SchemaExtensions
-	eTagResourceRequest                                                            smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                                smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                       smithy.SchemaExtensions
-	eUntagResourceRequest                                                          smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                              smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                  smithy.SchemaExtensions
-	eUpdateAcmeDomainValidationRequest                                             smithy.SchemaExtensions
-	eUpdateAcmeDomainValidationRequest_AcmeDomainValidationArn                     smithy.SchemaExtensions
-	eUpdateAcmeDomainValidationRequest_PrevalidationOptions                        smithy.SchemaExtensions
-	eUpdateAcmeEndpointRequest                                                     smithy.SchemaExtensions
-	eUpdateAcmeEndpointRequest_AcmeEndpointArn                                     smithy.SchemaExtensions
-	eUpdateAcmeEndpointRequest_AuthorizationBehavior                               smithy.SchemaExtensions
-	eUpdateAcmeEndpointRequest_Contact                                             smithy.SchemaExtensions
-	eUpdateAcmeEndpointRequest_CertificateAuthority                                smithy.SchemaExtensions
-	eUpdateCertificateOptionsRequest                                               smithy.SchemaExtensions
-	eUpdateCertificateOptionsRequest_CertificateArn                                smithy.SchemaExtensions
-	eUpdateCertificateOptionsRequest_Options                                       smithy.SchemaExtensions
-	eUpdateMemberCertificateAuthorityInput                                         smithy.SchemaExtensions
-	eUpdateMemberCertificateAuthorityInput_CertificateAuthorityArn                 smithy.SchemaExtensions
-	eUpdateMemberCertificateAuthorityInput_Status                                  smithy.SchemaExtensions
-	eUpdateMemberCertificateAuthorityInput_RevocationConfiguration                 smithy.SchemaExtensions
-	eUpdateMemberCertificateAuthorityOutput                                        smithy.SchemaExtensions
-	eUpdateMemberCertificateOptionsInput                                           smithy.SchemaExtensions
-	eUpdateMemberCertificateOptionsInput_CertificateArn                            smithy.SchemaExtensions
-	eUpdateMemberCertificateOptionsInput_Options                                   smithy.SchemaExtensions
-	eUpdateMemberCertificateOptionsOutput                                          smithy.SchemaExtensions
+const ns = "com.amazonaws.acm"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAddTagsToCertificate                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AddTagsToCertificate"}
-	iCreateAcmeDomainValidation                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeDomainValidation"}
-	iCreateAcmeEndpoint                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeEndpoint"}
-	iCreateAcmeExternalAccountBinding                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeExternalAccountBinding"}
-	iDeleteAcmeDomainValidation                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteAcmeDomainValidation"}
-	iDeleteAcmeEndpoint                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteAcmeEndpoint"}
-	iDeleteAcmeExternalAccountBinding                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteAcmeExternalAccountBinding"}
-	iDeleteCertificate                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteCertificate"}
-	iDeleteMemberCertificate                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteMemberCertificate"}
-	iDeleteMemberCertificateAuthority                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteMemberCertificateAuthority"}
-	iDescribeAcmeAccount                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeAccount"}
-	iDescribeAcmeDomainValidation                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeDomainValidation"}
-	iDescribeAcmeEndpoint                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeEndpoint"}
-	iDescribeAcmeExternalAccountBinding                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeExternalAccountBinding"}
-	iDescribeCertificate                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeCertificate"}
-	iExportCertificate                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExportCertificate"}
-	iGetAccountConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetAccountConfiguration"}
-	iGetAcmeExternalAccountBindingCredentials            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetAcmeExternalAccountBindingCredentials"}
-	iGetCertificate                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetCertificate"}
-	iGetInventoryConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetInventoryConfiguration"}
-	iGetInventoryInsights                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetInventoryInsights"}
-	iImportCertificate                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ImportCertificate"}
-	iListAcmeAccounts                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeAccounts"}
-	iListAcmeDomainValidations                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeDomainValidations"}
-	iListAcmeEndpoints                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeEndpoints"}
-	iListAcmeExternalAccountBindings                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeExternalAccountBindings"}
-	iListCertificateDomainValidations                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListCertificateDomainValidations"}
-	iListCertificates                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListCertificates"}
-	iListInventoryFindings                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryFindings"}
-	iListInventoryRelatedResources                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryRelatedResources"}
-	iListInventoryUsages                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryUsages"}
-	iListTagsForCertificate                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListTagsForCertificate"}
-	iListTagsForResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListTagsForResource"}
-	iPutAccountConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PutAccountConfiguration"}
-	iPutInventoryConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PutInventoryConfiguration"}
-	iRemoveTagsFromCertificate                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RemoveTagsFromCertificate"}
-	iRenewCertificate                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewCertificate"}
-	iRenewMemberCertificate                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewMemberCertificate"}
-	iRequestCertificate                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RequestCertificate"}
-	iResendValidationEmail                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResendValidationEmail"}
-	iRestoreMemberCertificateAuthority                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RestoreMemberCertificateAuthority"}
-	iRevokeAcmeAccount                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeAcmeAccount"}
-	iRevokeAcmeExternalAccountBinding                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeAcmeExternalAccountBinding"}
-	iRevokeCertificate                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeCertificate"}
-	iRevokeMemberCertificate                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeMemberCertificate"}
-	iRevokeMemberIssuedCertificate                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeMemberIssuedCertificate"}
-	iSearchCertificates                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchCertificates"}
-	iSearchInventory                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchInventory"}
-	iTagResource                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagResource"}
-	iUntagResource                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UntagResource"}
-	iUpdateAcmeDomainValidation                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateAcmeDomainValidation"}
-	iUpdateAcmeEndpoint                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateAcmeEndpoint"}
-	iUpdateCertificateOptions                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateCertificateOptions"}
-	iUpdateMemberCertificateAuthority                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateMemberCertificateAuthority"}
-	iUpdateMemberCertificateOptions                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateMemberCertificateOptions"}
-	i_CertificateManager                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateManager"}
-	iAccessDeniedException                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AccessDeniedException"}
-	i_AccountId                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AccountId"}
-	i_AccountIdList                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AccountIdList"}
-	iAccountScope                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AccountScope"}
-	iAccountScopeMode                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AccountScopeMode"}
-	iAcmCertificateArnMatch                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateArnMatch"}
-	iAcmCertificateArnPredicate                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateArnPredicate"}
-	iAcmCertificateExport                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateExport"}
-	iAcmCertificateKeyPairOrigin                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateKeyPairOrigin"}
-	iAcmCertificateManagedBy                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateManagedBy"}
-	iAcmCertificateMetadata                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateMetadata"}
-	iAcmCertificateMetadataFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateMetadataFilter"}
-	iAcmCertificateOptions                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateOptions"}
-	iAcmCertificateStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateStatus"}
-	iAcmCertificateType                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmCertificateType"}
-	iAcmeAccount                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeAccount"}
-	i_AcmeAccountId                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeAccountId"}
-	i_AcmeAccountList                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeAccountList"}
-	iAcmeAccountStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeAccountStatus"}
-	iAcmeAccountSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeAccountSummary"}
-	iAcmeAuthorizationBehavior                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeAuthorizationBehavior"}
-	iAcmeContact                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeContact"}
-	iAcmeDomainValidation                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeDomainValidation"}
-	i_AcmeDomainValidationArn                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeDomainValidationArn"}
-	iAcmeDomainValidationFailureReason                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeDomainValidationFailureReason"}
-	i_AcmeDomainValidationList                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeDomainValidationList"}
-	iAcmeDomainValidationStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeDomainValidationStatus"}
-	iAcmeDomainValidationSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeDomainValidationSummary"}
-	iAcmeEndpoint                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeEndpoint"}
-	i_AcmeEndpointArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeEndpointArn"}
-	i_AcmeEndpointList                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeEndpointList"}
-	iAcmeEndpointStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeEndpointStatus"}
-	iAcmeEndpointSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeEndpointSummary"}
-	iAcmeExternalAccountBinding                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeExternalAccountBinding"}
-	i_AcmeExternalAccountBindingArn                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeExternalAccountBindingArn"}
-	i_AcmeExternalAccountBindingList                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeExternalAccountBindingList"}
-	iAcmeExternalAccountBindingSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmeExternalAccountBindingSummary"}
-	iAcmFailureReason                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmFailureReason"}
-	iAcmMetadataCertificate                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmMetadataCertificate"}
-	iAcmMetadataCertificateExport                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmMetadataCertificateExport"}
-	iAcmMetadataCertificateOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmMetadataCertificateOptions"}
-	iAcmMetadataRevocationReason                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmMetadataRevocationReason"}
-	iAcmMetadataValidationMethod                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmMetadataValidationMethod"}
-	iAcmRenewalEligibility                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmRenewalEligibility"}
-	iAcmRenewalStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmRenewalStatus"}
-	iAcmRenewalSummary                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmRenewalSummary"}
-	iAcmRevocationReason                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmRevocationReason"}
-	iAcmUpdateStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmUpdateStatus"}
-	iAcmUpdateSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmUpdateSummary"}
-	iAcmUpdateType                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmUpdateType"}
-	iAcmValidationMethod                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AcmValidationMethod"}
-	iAgentAutomationDetail                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AgentAutomationDetail"}
-	iAgentDiscoveryDetail                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AgentDiscoveryDetail"}
-	iAgentUsageDetail                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AgentUsageDetail"}
-	i_Arn                                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "Arn"}
-	i_AvailabilityErrorMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AvailabilityErrorMessage"}
-	i_CertificateArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateArn"}
-	iCertificateAuthority                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateAuthority"}
-	i_CertificateBody                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateBody"}
-	i_CertificateBodyBlob                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateBodyBlob"}
-	i_CertificateChain                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateChain"}
-	i_CertificateChainBlob                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateChainBlob"}
-	iCertificateDetail                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateDetail"}
-	iCertificateExport                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateExport"}
-	iCertificateFilter                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateFilter"}
-	iCertificateFilterStatement                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateFilterStatement"}
-	i_CertificateFilterStatementList                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateFilterStatementList"}
-	iCertificateHealthSeverity                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateHealthSeverity"}
-	iCertificateKeyPairOrigin                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateKeyPairOrigin"}
-	i_CertificateKeyPairOrigins                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateKeyPairOrigins"}
-	iCertificateManagedBy                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateManagedBy"}
-	iCertificateMetadata                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateMetadata"}
-	iCertificateOptions                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateOptions"}
-	iCertificateSearchResult                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateSearchResult"}
-	i_CertificateSearchResultList                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateSearchResultList"}
-	i_CertificateSerialNumber                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateSerialNumber"}
-	iCertificateStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateStatus"}
-	i_CertificateStatuses                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateStatuses"}
-	iCertificateSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateSummary"}
-	i_CertificateSummaryList                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateSummaryList"}
-	iCertificateTransparencyLoggingPreference            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateTransparencyLoggingPreference"}
-	iCertificateType                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateType"}
-	iCertificateUsage                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CertificateUsage"}
-	iCommonNameFilter                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CommonNameFilter"}
-	iComparisonOperator                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ComparisonOperator"}
-	iConflictException                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ConflictException"}
-	i_ContactList                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ContactList"}
-	i_ContentHashIdentifier                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ContentHashIdentifier"}
-	i_CoralAvailabilityThrottledResource                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CoralAvailabilityThrottledResource"}
-	i_CoralAvailabilityThrottlingReason                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CoralAvailabilityThrottlingReason"}
-	iCustomAttribute                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CustomAttribute"}
-	i_CustomAttributeList                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CustomAttributeList"}
-	iDistinguishedName                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DistinguishedName"}
-	iDnsNameFilter                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DnsNameFilter"}
-	iDnsPrevalidationDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DnsPrevalidationDetails"}
-	iDnsPrevalidationOptions                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DnsPrevalidationOptions"}
-	iDnsValidationChallenge                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DnsValidationChallenge"}
-	i_DomainComponentList                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainComponentList"}
-	i_DomainList                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainList"}
-	iDomainMatch                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainMatch"}
-	i_DomainName                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainName"}
-	i_DomainNameString                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainNameString"}
-	iDomainPredicate                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainPredicate"}
-	iDomainScope                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainScope"}
-	iDomainScopeOption                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainScopeOption"}
-	iDomainStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainStatus"}
-	iDomainValidation                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidation"}
-	i_DomainValidationList                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidationList"}
-	iDomainValidationMethodUpdateSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidationMethodUpdateSummary"}
-	iDomainValidationOption                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidationOption"}
-	i_DomainValidationOptionList                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidationOptionList"}
-	iDomainValidationSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidationSummary"}
-	i_DomainValidationSummaryList                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DomainValidationSummaryList"}
-	iEmailValidationChallenge                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "EmailValidationChallenge"}
-	iExpiration                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "Expiration"}
-	iExpiryEventsConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExpiryEventsConfiguration"}
-	iExtendedKeyUsage                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExtendedKeyUsage"}
-	i_ExtendedKeyUsageFilterList                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExtendedKeyUsageFilterList"}
-	i_ExtendedKeyUsageList                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExtendedKeyUsageList"}
-	iExtendedKeyUsageName                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExtendedKeyUsageName"}
-	i_ExtendedKeyUsageNames                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExtendedKeyUsageNames"}
-	iFailureDetails                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FailureDetails"}
-	iFailureReason                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FailureReason"}
-	iFilters                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "Filters"}
-	i_FilterString                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FilterString"}
-	i_FindingCount                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingCount"}
-	iFindingCounts                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingCounts"}
-	i_FindingId                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingId"}
-	iFindingReason                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingReason"}
-	iFindingRuleId                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingRuleId"}
-	iFindingScope                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingScope"}
-	iFindingSeverity                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "FindingSeverity"}
-	iGeneralName                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GeneralName"}
-	i_GeneralNameList                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GeneralNameList"}
-	i_HostedZoneId                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "HostedZoneId"}
-	iHttpRedirect                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "HttpRedirect"}
-	i_IdempotencyToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "IdempotencyToken"}
-	i_IdentityIdentifierList                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "IdentityIdentifierList"}
-	iInternalServerException                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InternalServerException"}
-	i_InUseList                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InUseList"}
-	iInvalidArgsException                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InvalidArgsException"}
-	iInvalidArnException                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InvalidArnException"}
-	iInvalidDomainValidationOptionsException             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InvalidDomainValidationOptionsException"}
-	iInvalidParameterException                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InvalidParameterException"}
-	iInvalidStateException                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InvalidStateException"}
-	iInvalidTagException                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InvalidTagException"}
-	i_InventoryAccountId                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAccountId"}
-	i_InventoryAcmCertificateArn                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAcmCertificateArn"}
-	i_InventoryAcmeAccountId                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAcmeAccountId"}
-	i_InventoryAcmeEndpointArn                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAcmeEndpointArn"}
-	iInventoryAggregate                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregate"}
-	iInventoryAggregateGroup                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateGroup"}
-	i_InventoryAggregateGroupList                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateGroupList"}
-	iInventoryAggregateRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateRequest"}
-	i_InventoryAggregateRequestList                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateRequestList"}
-	iInventoryAggregateResult                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateResult"}
-	i_InventoryAggregateResultList                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateResultList"}
-	iInventoryAggregateStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAggregateStatus"}
-	iInventoryAssociationStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryAssociationStatus"}
-	i_InventoryBoolean                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryBoolean"}
-	iInventoryCertificate                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificate"}
-	i_InventoryCertificateAuthorityArn                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificateAuthorityArn"}
-	iInventoryCertificateIdentity                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificateIdentity"}
-	i_InventoryCertificateList                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificateList"}
-	iInventoryCertificateType                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificateType"}
-	iInventoryCertificateTypeGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificateTypeGroup"}
-	i_InventoryCertificateTypeGroupList                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryCertificateTypeGroupList"}
-	iInventoryConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryConfiguration"}
-	i_InventoryDomainName                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryDomainName"}
-	iInventoryExpiryNotification                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryExpiryNotification"}
-	iInventoryExpiryWindowOptions                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryExpiryWindowOptions"}
-	iInventoryFilterPredicate                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryFilterPredicate"}
-	iInventoryFilterStatement                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryFilterStatement"}
-	i_InventoryFilterStatementList                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryFilterStatementList"}
-	iInventoryFinding                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryFinding"}
-	i_InventoryFindingList                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryFindingList"}
-	iInventoryHighestFindingSeverityGroupBy              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryHighestFindingSeverityGroupBy"}
-	iInventoryHighestFindingSeverityOptions              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryHighestFindingSeverityOptions"}
-	iInventoryInUseOptions                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryInUseOptions"}
-	iInventoryIssuanceTypeOptions                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryIssuanceTypeOptions"}
-	i_InventoryIssuerDn                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryIssuerDn"}
-	iInventoryKeyAlgorithm                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryKeyAlgorithm"}
-	iInventoryKeyAlgorithmOptions                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryKeyAlgorithmOptions"}
-	iInventoryNotificationChannel                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryNotificationChannel"}
-	iInventoryNotificationDeliveryStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryNotificationDeliveryStatus"}
-	iInventoryNotificationDeliveryStatusCode             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryNotificationDeliveryStatusCode"}
-	iInventoryNotificationFrequency                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryNotificationFrequency"}
-	i_InventoryNotificationTopicArn                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryNotificationTopicArn"}
-	i_InventoryRegion                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryRegion"}
-	iInventoryRegionOptions                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryRegionOptions"}
-	iInventoryRelatedResource                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryRelatedResource"}
-	i_InventoryRelatedResourceList                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryRelatedResourceList"}
-	iInventoryRelatedResourceMetadata                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryRelatedResourceMetadata"}
-	i_InventorySignatureAlgorithm                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventorySignatureAlgorithm"}
-	iInventorySortOrder                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventorySortOrder"}
-	iInventoryStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryStatus"}
-	iInventoryTier                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryTier"}
-	iInventoryTierConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryTierConfiguration"}
-	iInventoryTierScheduledChange                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryTierScheduledChange"}
-	iInventoryTierStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryTierStatus"}
-	iInventoryTimeRange                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryTimeRange"}
-	iInventoryUsage                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryUsage"}
-	i_InventoryUsageList                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryUsageList"}
-	iInventoryUsageStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryUsageStatus"}
-	iInventoryX509Details                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "InventoryX509Details"}
-	iIssuanceType                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "IssuanceType"}
-	iKeyAlgorithm                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyAlgorithm"}
-	i_KeyAlgorithmList                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyAlgorithmList"}
-	i_KeySizeBits                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeySizeBits"}
-	iKeyUsage                                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyUsage"}
-	i_KeyUsageFilterList                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyUsageFilterList"}
-	i_KeyUsageList                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyUsageList"}
-	iKeyUsageName                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyUsageName"}
-	i_KeyUsageNames                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "KeyUsageNames"}
-	iLifecycleManagement                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "LifecycleManagement"}
-	iLifecycleManagementConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "LifecycleManagementConfiguration"}
-	iLifecycleManagementStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "LifecycleManagementStatus"}
-	iLimitExceededException                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "LimitExceededException"}
-	i_MacKey                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "MacKey"}
-	iMaterialType                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "MaterialType"}
-	i_MaxItems                                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "MaxItems"}
-	i_MemberCertificateArn                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "MemberCertificateArn"}
-	i_MemberCertificateAuthorityArn                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "MemberCertificateAuthorityArn"}
-	i_NextToken                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "NextToken"}
-	i_NullableBoolean                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "NullableBoolean"}
-	i_OrganizationalUnitId                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "OrganizationalUnitId"}
-	i_OrganizationalUnitIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "OrganizationalUnitIdList"}
-	iOtherName                                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "OtherName"}
-	i_PassphraseBlob                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PassphraseBlob"}
-	i_PcaArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PcaArn"}
-	i_PositiveInteger                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PositiveInteger"}
-	iPrevalidationDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrevalidationDetails"}
-	iPrevalidationOptions                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrevalidationOptions"}
-	iPrevalidationType                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrevalidationType"}
-	i_PrivateCaBoolean                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaBoolean"}
-	i_PrivateCaCertificateArn                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCertificateArn"}
-	iPrivateCaCertificateAuthorityArnPredicate           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCertificateAuthorityArnPredicate"}
-	iPrivateCaCertificateAuthorityRelationship           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCertificateAuthorityRelationship"}
-	iPrivateCaCertificateAuthorityStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCertificateAuthorityStatus"}
-	iPrivateCaCertificateAuthorityType                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCertificateAuthorityType"}
-	iPrivateCaCertificateAuthorityUsageMode              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCertificateAuthorityUsageMode"}
-	iPrivateCaCrlConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCrlConfiguration"}
-	iPrivateCaCrlDistributionPointExtensionConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCrlDistributionPointExtensionConfiguration"}
-	iPrivateCaCrlType                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaCrlType"}
-	iPrivateCaKeyStorageSecurityStandard                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaKeyStorageSecurityStandard"}
-	iPrivateCaMetadataCertificateAuthority               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaMetadataCertificateAuthority"}
-	iPrivateCaMetadataCertificateAuthorityStatus         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaMetadataCertificateAuthorityStatus"}
-	iPrivateCaOcspConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaOcspConfiguration"}
-	iPrivateCaRevocationConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaRevocationConfiguration"}
-	iPrivateCaRevocationReason                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaRevocationReason"}
-	iPrivateCaS3ObjectAcl                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateCaS3ObjectAcl"}
-	i_PrivateKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateKey"}
-	i_PrivateKeyBlob                                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PrivateKeyBlob"}
-	iProvisioningStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ProvisioningStatus"}
-	iProvisioningStatusReason                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ProvisioningStatusReason"}
-	iProvisioningStatusReasonCode                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ProvisioningStatusReasonCode"}
-	iPublicCertificateAuthority                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PublicCertificateAuthority"}
-	iPublicKeyAlgorithm                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PublicKeyAlgorithm"}
-	i_PublicKeyAlgorithmList                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PublicKeyAlgorithmList"}
-	iRecordType                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RecordType"}
-	i_Region                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "Region"}
-	iRegionalScope                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RegionalScope"}
-	iRegionalScopeMode                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RegionalScopeMode"}
-	i_RegionList                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RegionList"}
-	iRelatedResourceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RelatedResourceType"}
-	iRenewalEligibility                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewalEligibility"}
-	iRenewalStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewalStatus"}
-	iRenewalSummary                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewalSummary"}
-	iRequestInProgressException                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RequestInProgressException"}
-	i_ResourceArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResourceArn"}
-	iResourceIdentifier                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResourceIdentifier"}
-	iResourceInUseException                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResourceInUseException"}
-	iResourceNotFoundException                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResourceNotFoundException"}
-	iResourceRecord                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResourceRecord"}
-	iRevocationReason                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevocationReason"}
-	i_RoleArn                                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RoleArn"}
-	iRootHierarchyType                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RootHierarchyType"}
-	i_RootHierarchyTypes                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RootHierarchyTypes"}
-	iSearchCertificatesSortBy                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchCertificatesSortBy"}
-	iSearchCertificatesSortOrder                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchCertificatesSortOrder"}
-	i_SearchMaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchMaxResults"}
-	i_SerialNumber                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SerialNumber"}
-	iSeriesFindingContext                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SeriesFindingContext"}
-	i_ServiceErrorMessage                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ServiceErrorMessage"}
-	iServiceQuotaExceededException                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ServiceQuotaExceededException"}
-	iSortBy                                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SortBy"}
-	iSortField                                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SortField"}
-	iSortOrder                                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SortOrder"}
-	i_String                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "String"}
-	iSubjectAlternativeNameFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SubjectAlternativeNameFilter"}
-	i_SubjectAlternativeNameList                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SubjectAlternativeNameList"}
-	iSubjectFilter                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SubjectFilter"}
-	iTag                                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "Tag"}
-	i_TagKey                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagKey"}
-	i_TagKeyList                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagKeyList"}
-	i_TagList                                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagList"}
-	iTagPolicyException                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagPolicyException"}
-	i_TagValue                                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagValue"}
-	iThrottlingException                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ThrottlingException"}
-	iThrottlingReason                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ThrottlingReason"}
-	i_ThrottlingReasonList                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ThrottlingReasonList"}
-	iTimestampRange                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TimestampRange"}
-	iTimeType                                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TimeType"}
-	iTooManyTagsException                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TooManyTagsException"}
-	iTotalCountRelation                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TotalCountRelation"}
-	i_TStamp                                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TStamp"}
-	iUpdateStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateStatus"}
-	iUpdateSummary                                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateSummary"}
-	iUpdateType                                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateType"}
-	iUsageTarget                                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UsageTarget"}
-	iUsageTargetResourceType                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UsageTargetResourceType"}
-	iValidationChallenge                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidationChallenge"}
-	iValidationConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidationConfiguration"}
-	i_ValidationEmailList                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidationEmailList"}
-	iValidationException                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidationException"}
-	i_ValidationExceptionMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidationExceptionMessage"}
-	iValidationMethod                                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidationMethod"}
-	iValidityWindow                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ValidityWindow"}
-	iX509AttributeFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "X509AttributeFilter"}
-	iX509Attributes                                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "X509Attributes"}
-	iAddTagsToCertificateRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "AddTagsToCertificateRequest"}
-	iCreateAcmeDomainValidationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeDomainValidationRequest"}
-	iCreateAcmeDomainValidationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeDomainValidationResponse"}
-	iCreateAcmeEndpointRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeEndpointRequest"}
-	iCreateAcmeEndpointResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeEndpointResponse"}
-	iCreateAcmeExternalAccountBindingRequest             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeExternalAccountBindingRequest"}
-	iCreateAcmeExternalAccountBindingResponse            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "CreateAcmeExternalAccountBindingResponse"}
-	iDeleteAcmeDomainValidationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteAcmeDomainValidationRequest"}
-	iDeleteAcmeEndpointRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteAcmeEndpointRequest"}
-	iDeleteAcmeExternalAccountBindingRequest             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteAcmeExternalAccountBindingRequest"}
-	iDeleteCertificateRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteCertificateRequest"}
-	iDeleteMemberCertificateAuthorityInput               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteMemberCertificateAuthorityInput"}
-	iDeleteMemberCertificateAuthorityOutput              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteMemberCertificateAuthorityOutput"}
-	iDeleteMemberCertificateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteMemberCertificateInput"}
-	iDeleteMemberCertificateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DeleteMemberCertificateOutput"}
-	iDescribeAcmeAccountRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeAccountRequest"}
-	iDescribeAcmeAccountResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeAccountResponse"}
-	iDescribeAcmeDomainValidationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeDomainValidationRequest"}
-	iDescribeAcmeDomainValidationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeDomainValidationResponse"}
-	iDescribeAcmeEndpointRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeEndpointRequest"}
-	iDescribeAcmeEndpointResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeEndpointResponse"}
-	iDescribeAcmeExternalAccountBindingRequest           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeExternalAccountBindingRequest"}
-	iDescribeAcmeExternalAccountBindingResponse          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeAcmeExternalAccountBindingResponse"}
-	iDescribeCertificateRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeCertificateRequest"}
-	iDescribeCertificateResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "DescribeCertificateResponse"}
-	iExportCertificateRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExportCertificateRequest"}
-	iExportCertificateResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ExportCertificateResponse"}
-	iGetAccountConfigurationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetAccountConfigurationResponse"}
-	iGetAcmeExternalAccountBindingCredentialsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetAcmeExternalAccountBindingCredentialsRequest"}
-	iGetAcmeExternalAccountBindingCredentialsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetAcmeExternalAccountBindingCredentialsResponse"}
-	iGetCertificateRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetCertificateRequest"}
-	iGetCertificateResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetCertificateResponse"}
-	iGetInventoryConfigurationInput                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetInventoryConfigurationInput"}
-	iGetInventoryConfigurationOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetInventoryConfigurationOutput"}
-	iGetInventoryInsightsInput                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetInventoryInsightsInput"}
-	iGetInventoryInsightsOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "GetInventoryInsightsOutput"}
-	iImportCertificateRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ImportCertificateRequest"}
-	iImportCertificateResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ImportCertificateResponse"}
-	iListAcmeAccountsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeAccountsRequest"}
-	iListAcmeAccountsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeAccountsResponse"}
-	iListAcmeDomainValidationsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeDomainValidationsRequest"}
-	iListAcmeDomainValidationsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeDomainValidationsResponse"}
-	iListAcmeEndpointsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeEndpointsRequest"}
-	iListAcmeEndpointsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeEndpointsResponse"}
-	iListAcmeExternalAccountBindingsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeExternalAccountBindingsRequest"}
-	iListAcmeExternalAccountBindingsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListAcmeExternalAccountBindingsResponse"}
-	iListCertificateDomainValidationsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListCertificateDomainValidationsRequest"}
-	iListCertificateDomainValidationsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListCertificateDomainValidationsResponse"}
-	iListCertificatesRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListCertificatesRequest"}
-	iListCertificatesResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListCertificatesResponse"}
-	iListInventoryFindingsInput                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryFindingsInput"}
-	iListInventoryFindingsOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryFindingsOutput"}
-	iListInventoryRelatedResourcesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryRelatedResourcesInput"}
-	iListInventoryRelatedResourcesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryRelatedResourcesOutput"}
-	iListInventoryUsagesInput                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryUsagesInput"}
-	iListInventoryUsagesOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListInventoryUsagesOutput"}
-	iListTagsForCertificateRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListTagsForCertificateRequest"}
-	iListTagsForCertificateResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListTagsForCertificateResponse"}
-	iListTagsForResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ListTagsForResourceResponse"}
-	iPutAccountConfigurationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PutAccountConfigurationRequest"}
-	iPutInventoryConfigurationInput                      = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PutInventoryConfigurationInput"}
-	iPutInventoryConfigurationOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "PutInventoryConfigurationOutput"}
-	iRemoveTagsFromCertificateRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RemoveTagsFromCertificateRequest"}
-	iRenewCertificateRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewCertificateRequest"}
-	iRenewMemberCertificateInput                         = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewMemberCertificateInput"}
-	iRenewMemberCertificateOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RenewMemberCertificateOutput"}
-	iRequestCertificateRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RequestCertificateRequest"}
-	iRequestCertificateResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RequestCertificateResponse"}
-	iResendValidationEmailRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "ResendValidationEmailRequest"}
-	iRestoreMemberCertificateAuthorityInput              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RestoreMemberCertificateAuthorityInput"}
-	iRestoreMemberCertificateAuthorityOutput             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RestoreMemberCertificateAuthorityOutput"}
-	iRevokeAcmeAccountRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeAcmeAccountRequest"}
-	iRevokeAcmeExternalAccountBindingRequest             = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeAcmeExternalAccountBindingRequest"}
-	iRevokeCertificateRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeCertificateRequest"}
-	iRevokeCertificateResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeCertificateResponse"}
-	iRevokeMemberCertificateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeMemberCertificateInput"}
-	iRevokeMemberCertificateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeMemberCertificateOutput"}
-	iRevokeMemberIssuedCertificateInput                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeMemberIssuedCertificateInput"}
-	iRevokeMemberIssuedCertificateOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "RevokeMemberIssuedCertificateOutput"}
-	iSearchCertificatesRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchCertificatesRequest"}
-	iSearchCertificatesResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchCertificatesResponse"}
-	iSearchInventoryInput                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchInventoryInput"}
-	iSearchInventoryOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "SearchInventoryOutput"}
-	iTagResourceRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "TagResourceRequest"}
-	iUntagResourceRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UntagResourceRequest"}
-	iUpdateAcmeDomainValidationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateAcmeDomainValidationRequest"}
-	iUpdateAcmeEndpointRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateAcmeEndpointRequest"}
-	iUpdateCertificateOptionsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateCertificateOptionsRequest"}
-	iUpdateMemberCertificateAuthorityInput               = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateMemberCertificateAuthorityInput"}
-	iUpdateMemberCertificateAuthorityOutput              = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateMemberCertificateAuthorityOutput"}
-	iUpdateMemberCertificateOptionsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateMemberCertificateOptionsInput"}
-	iUpdateMemberCertificateOptionsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.acm", Name: "UpdateMemberCertificateOptionsOutput"}
-	pUnit                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pString                                              = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pLong                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pInteger                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ePurT,
+	eHGg4,
+	eQbgV,
+	evpSH,
+	eOBWN,
+	ecLWk,
+	ed9IV,
+	ePjBc,
+	eFYWm,
+	ewl1i,
+	eVdLO,
+	eK7Mo,
+	eWW1A,
+	eofKm,
+	eaDSW,
+	eTOVh,
+	eAHzL,
+	eercQ,
+	eIrln,
+	eSj6o,
+	e1TT1,
+	eUJpe,
+	eTBNS,
+	eqYZV,
+	ecdXq,
+	eVcw2,
+	em5Aj,
+	egfHD,
+	e1Rkq,
+	eqKaw,
+	eRgIZ,
+	ehud3,
+	eM9Sf,
+	eiHzf,
+	ewMvt,
+	eZBvD,
+	eUrLA,
+	ernwo,
+	eE8lN,
+	e7IVj,
+	eHgBR,
+	eHLX7,
+	ed0Qo,
+	eaUx4,
+	eyd9K,
+	e7joY,
+	ecBuE,
+	eyNDt,
+	eTF9d,
+	edZFM,
+	e6M4s,
+	eGfEy,
+	eTqVF,
+	eXFFT,
+	eVioE,
+	ejZHb,
+	erhKV, exSnA,
+	eB6R6,
+	ee5n1, e9Uku,
+	eMev1, ehV04, edgSr, eWTXH,
+	eQSj1, edfKy, eX45f, eOhbM,
+	ePqVG, eJLAK, eZVOW,
+	eoCRV, edf7Z, ezYDT,
+	eCsyA, eEenN, e7tou,
+	eOcMy, e6Oux, eY0Kc, e7VM0,
+	eyjBP, ek6Xj,
+	em8vQ, e6ndm, eEPxd, e6irx, edAC1, emxFn, eX3P0, eMpS6, efpbt, eUvRz, eo12c, e51NH, eoVyu, ezmgX, eNmUW, eVmBE, eZmNa, ep0qh, ebV7D,
+	eaAgf, eDHZK, eSstc, ehJtU, e9o5N, eRbuI, ewFaq, eBsZk, ebqJk, ePbIx, e7Kc7, e3LfE, eQuS8,
+	erExt, eqrsn, eifDE,
+	eLWWe, euV3w, e4vaJ, e7Dgo, eRixG, eYjih, eiAz4, eFYso,
+	ejl8P, emUtz, eozDF, eBaKx,
+	eKCJi, eVUrW, eS3Y7, ezkFg, eboSE, ek5ET, e6TSo,
+	ej6nj,
+	eKdAF, eh9fr,
+	eikND, eK2ID, eXDtd, epSf4,
+	e0zWu, eHhg3, euuWG, e2k9V, eOxiA, ezEit, e9exq,
+	eiMFn, eARoo,
+	eVTyA, eTYL6, eW6JM,
+	eEBAa, eWQ4i, eIjFD, enV2d, eXDbR, elQED, e494d, en6Tv, eeR9S, eDW3P,
+	eUnoq,
+	eshBM, e9OFe, eK4wI, eF7dY, eBmYb, eVyC7, eYxqB, epkmF, eTEqE, et9LZ,
+	eSrNx, ecTmT,
+	ekAMD, eH9Rw, efEa1, ee2qQ, e0vrY,
+	e4VSe, ewYOF, eNzoz, emNn4, e7sxY, etpvI, eamAh, eYnVa, eDq4v, epQAZ,
+	eRI5K, e620F, eixhP, eDsti, eHLNX, ebWtj, e68BV, eV9pL, eDfxW, eyUiq, eOwlA,
+	egfAl,
+	eEgGm, ePGsW,
+	erPf9, e0Mjq, epQvt, eKQMY, eXtPd,
+	eiJ9v, eezfK, e8q1q, e5sK1, epfk6, eZFd2, eKarC, eKLR3, eyKhe, eOyOT, eqDyP,
+	ecam5, e2qgX, eQ2QW, eRRRW, e9uqh, eStVS, eJI8p, eqgmF, e62G6,
+	ejdWX,
+	eX9NL, epkiP,
+	exI64, eosVr, e94HD, eLVNC, eofuG, e796S, eLkUX, e5CXA, euXmG,
+	eZDsY, eQinw, etDqh, e2KRN, e5GqE, ey0Y6, eDVRx, evxzr, e67SP, e2q41, eLFCt, eE90z, eIg3d, eXnfn, eyGDH, eFOAN, e5t7W, exoZb,
+	el0Il, enZIO, e3Fvc, eSpXO, e05sJ, eKAtl, ejzZb, eDDpt, eINde, elgcH, esvww, ezrr0, eoLqo, eFRr2, e0gRb, eaiCC, eyYBR, eIrRe, eHaX7, e1pYq, ecNYm, eLW4d,
+	eLST4, erZrB, e3Owh,
+	ezAi8, e6QjG, eIBXB,
+	eOt4B, elPjf, evt2T, eQm33, e5Mqb, eWUCn, ew6Wt, eSwyh, e5UQz, eP8rT, eFCD2, ekGRE,
+	elCQX, eJdMU, egMIC, eP2Ml,
+	evUlv, eSMe7, eeQj9,
+	epDHM, eAAoi, eHEqF, eysOL, eidFt,
+	eZ3EE, eOZFU, ekxKi, e25hB,
+	e9uhB, epcE1, eThSA, e3glx, efBFM, e2GXD, eyryj, ePeSu, eHKUv, emaWG, eTTcs, eUOug,
+	eT5GX, ePNUd, eIbjK, eoZYh,
+	eSssC, eqHQ3, e60xa, eTjST, egeXf,
+	elnQ5, ezmXL,
+	eZDt1, eaoKZ, eFW24, ep0Vn,
+	eOrMl, eIser,
+	ew3xa, ePk5l, eA4JK,
+	ePKgn, eMBW2, eiZ1t,
+	ec9eP,
+	eZ3Kc,
+	eWrKr,
+	eU1VD, e91Z7,
+	eL9UY,
+	e7v80,
+	eprYf,
+	eUN9C,
+	eBpZM, eBfZQ, e6MI4, ezl4p, exPkO, eKGoH, eQ2s2, eL2Lb, eLLiP, eC6Vx, etlC6, eBRj7, eKXlk, eqq9r, eEOee, e7d3s, eggp6, eppmf, eGImA, eSg9R, eXFdP, etdri, eDScS, eWuw0, ef7RG, e7VCW, eD4OY, e96ER, equd3, eLsSI, eEzKH, enGPM, emS4p, eAD8B,
+	eQjS9, eFvjB, e6XP7,
+	eK7cK, eJbcz, eRLhJ, esaKC,
+	evUv3, eBkNF, eS7F6, esLch, eS5xN,
+	e5Udy, exZIJ,
+	ef4fj, eMK8f, eNHp6, e769r, eCHGz, eU7cD, e8R5r, e8K1d, evcBq,
+	eIUCn, eooOf, evldt, eG4XX,
+	e6CPo, eJ6PN,
+	ebiXx, e7PwF,
+	eI8yW, eL494,
+	eOvhu, eh4ng, eOZIP, eDihy,
+	e5Fzq, efg2N, enu3Y, e6f21,
+	eLig2, e6z5D,
+	efZwR,
+	eWCko, e8Qrd, eXY46, ezUcm, ePQDj, euUDe, esp5V, e7HqK,
+	ebpPa, eTofZ,
+	edZC9, e0fIW, egZAW, em1AL, e4uOV, eneiu, eSqwb, eMyLX, eduzO, e0APX, eJ1Yl, ewBal, eVXJJ, eCsy4, ehpMQ, eFWRz, e9sCJ, eDj0P, eiyBc, edFIE, ecSTn, eadHu, eHxcv, elXMr,
+	eaS0V, eL0Jd,
+	eMdkx, exSoG, el3gV,
+	eApBQ, eXLJq, eQtMJ, eylAX,
+	eDD7A, elTOp, euymJ,
+	eKe7O, evEwD, ej8HR,
+	ebUk0, eLUuy, exbDF,
+	erXRE, eXdI4,
+	ek8l1, eLpWh,
+	eMEIt,
+	efGnq,
+	eOl3o,
+	e96hF, eZtIz, eFySm,
+	eP1ov, ez9bM,
+	eN4rl, efj6V, epNFZ, eYCdb, egBQw, eMdrJ, eL91O, ev3HX, eFWsk, eAsGb, eD4Bg, emqYh, e5QW9, eUMbm, e2YjZ, egMjw, eFgfB,
+	e85Jl, eeH0L, ebdsZ,
+	e3RXh, e7I5y, ek1xx, ey0Hw,
+	eHHkp, eqxOA, eyh08,
+	egb3L, eGES3,
+	eji7Z, ewvH3,
+	eDVC0, eQId8,
+	eXhSS, eCEnu, e9BCa, evwtF,
+	evlIr,
+	eMxOB,
+	evoUV, eqb53, e5SYP,
+	eWm2x, e6mZi, e9rGB, emIHN,
+	eQgCJ, er3WZ, eEHuK,
+	e1DPe, e86hX, ezmDx, eOJBX,
+	e4uNh, eLCok, eU9p4, eX5ru, eGqwO, e49C5, ehP3D, eEOJv,
+	eHfrq, eX6uF,
+	ebZo0, ezJtV, eU6Ha,
+	e0pB4, eh4cR, eKji4,
+	elQUJ, eb0sq,
+	etkKL, eHG7J, etmnC, e3Tfq,
+	eUSfy, eh0AR,
+	eE4Km, ePwCP, eQnK3,
+	eHzbs, epQXo, enVhZ,
+	elqRi, e9GtW,
+	eo3CM, eVQH5, ekssw,
+	eyhvx, ewhDm,
+	eiP82, ehnI1,
+	eAuBK, elVzE, ex2PI, ehili, elMPP, ejilz, eYUw4, eldts, e8Nkm, ek2jc, e6WOc, ek5js, erYm1,
+	eWMSh, eXXW4,
+	eCauj, egtjk, ewHZL,
+	eVNdx, ezbfO, eW0zK, eA3iB, eSTgW, eHK5k, eYQZu, e8oJY, eXzQP, e3cmv, eHbeX, e48JZ, e5q2f, erL26, eUWXw, eO51y, erDzC, eU9G8,
+	ei65E, e53UB, eYQai, ei8xC, eVrFC, e11RA,
+	evPzm,
+	eL336,
+	eVUA6, eIfok, e0VGH, e2o1i, ewV6s, eegRw,
+	eELjV,
+	e4vsk, edHM6, e75jS, eDUgv,
+	efqwq, eeX11, eQkiq, enK0f, espbb, eaEYV,
+	eVIR0, eSxNY,
+	eOPna, eDdBf, e10Ym, eYX15, eLeCv, eDabv,
+	efcge, e5sJw, eq3w1, es9Wc, eQ8RY, erWwQ, ej3KD, eqgHI,
+	ejdJ6, eyLgc,
+	egJfa,
+	eoBnr, eC7X4, eOnYZ,
+	eeXvk,
+	egLBa, eepsN,
+	ew1MU, eFXmQ,
+	ebCbk, e5CTc,
+	eouR0, eMoQh,
+	emrvz, eRUKZ,
+	eBxhj, eDHrG,
+	eYGNY, e0pch,
+	ekhQe, eFZ8G,
+	eeSpK, e7fxX,
+	ewO9d,
+	eVmHX,
+	eIuc1,
+	e7riz,
+	egh7e, epF2N, erzRn, eKw5T, ehVQt, echjn, eO2Gv,
+	esggh, evcG7, e6Vkg, eSaiz, ejLl7,
+	evKLb, ef8Tq,
+	eyOtP, edwC5, e8FDF, eNk5R, eRGWz, eWRw0, ezaB5,
+	eu3NX, eFRsq,
+	eywKs, eNoCL, e12pX, euVl8, eRsrW, egxkV, ey7Cu,
+	ehjj1, eS01P,
+	eJOd0, eYFX6, ezyfT,
+	e0DSv, eyc9G, eeOTd,
+	ehsBO,
+	e41CL, eMp21, eCpmN, ejyTK, escU6, elL2y, egXUb, eywi1, eHFA3, eULx1,
+	eEgxp,
+	e9Dus, eyHql, elnAr, eHwei,
+	euVAh, exswe,
+	edySm, eDfSc, eLxRt, ePmEs, e2LwL, ehLWU,
+	eWVNc, entL0, ewGZ1, eo9LI,
+	eAYYr, eUxYB,
+	eukvP, eGSd5, eggmA, eNL2I, euirl, ePQRO, eiZqJ, eOx4c, eADoT, eHPo5, eCCxW, ezjC6,
+	ebQGk,
+	e8FjY, eulxw, eh1nt, eV2mY, ebprM, e1T2U,
+	eZADC,
+	eSonC, eDtzf, eS6qg, e1fa8, ePLgN, eLuPr, eUb3o, e5Djk, eGcPm, eukm6, enkBf, eeDfj, eYk7f, eo1Gu, eLuOI, ejuDb, ewar9, eVSXx,
+	evNVt, eSZKp, ereU6, eIlfg, eS4sw,
+	eLTZ2, eSROU,
+	exyZ9, eOj7g, eF4Sa, eOqhf, e5oOA, eIYYl, exrox, eZClw, ezOrj, eDXWj, efPOI,
+	eZe2V, etIei,
+	eKEy9, eKDK4,
+	egUiI, et2Fg,
+	eABMq,
+	elKN2,
+	elX4h,
+	e3Uxj, eyR0r, e1SFL, eH2eV, epgij, elOSo, e3k8O, eQ671, e3dBB, e0D8l, eZuwy,
+	eztJv,
+	eR6qz, eaAvs,
+	ewz0I, eYz1r, eOKY3, e0aKR,
+	edK0m, epT4a, eXZQh, esqQi, eg8F5, eEZzn,
+	edhpp, eHJcA, eMIvf, euevl,
+	e0VQv,
+	estSk,
+	eJB0I,
+	e0Fnf, etalh, e6IAT, eqw5p, e69Yw, elWC7,
+	eqqzo, ecL96,
+	eGtCG, exD1G, e3uwf,
+	eHjpW,
+	etK7C, eXeyA, enwsc,
+	eKVkA, esRcK, eau3j,
+	eB1gT, ebOtk, eHpXC,
+	ewBQz, emGZ3, eUzb5, eNyaR,
+	ejSry, eyIrz, e4boO,
+	eRUvj, ezRhN, eVSi2,
+	eJ2c3, ejkAJ, ezRuq,
+	eBQxy, entW0, eCa9h, ejvCj, eGCo0, eLBuX, eYpOG,
+	eL5ar, e2NDY,
+	eSjYP, e7AEw, ecVwq,
+	eD51l, eiBa1, eLxMV, eF33v, ehHQM, eUYQZ, eB1v7, eXwu9, eSqcL, e4Ihz,
+	eEAVX, eB5ZO, ewebz, eczcC, e49bi, eHSdz,
+	eLmuH, ePHrv, eU9xG, e0QSR, ekFTJ, ekX08, eArhV, e9P8u,
+	efteJ, er7x4,
+	eCdFy,
+	eaAqi, eBCzQ,
+	eIa5x, edvB0,
+	eB9Wf, eMxo2,
+	eqTHL, eL6Ob, e6unW, eCRIi, ebUZG, e7HPb, e82vE, eVh0L, eTVH9, eu6p9, eRuwb, epblY,
+	eCyaE, etKrC,
+	eZcT9, esHJA,
+	eUYGv, eK8FP, euMGm, ec98C,
+	eKnk0, ejh0v, eo3nZ,
+	eeC8n, ejZ9s,
+	eDMEQ,
+	eCfGx, ewasn,
+	eW6iw,
+	eyHhX,
+	eEGvZ,
+	eEW8R,
+	eZMQT,
+	e7sZe,
+	eKc4p, ebevF,
+	e4PZh, eyGrU, eGTTh,
+	eAVUW,
+	e8xwy,
+	e3j1L,
+	eGD0l, e9pcy,
+	ecAPn, e6Vck,
+	eHCMR, enuy4,
+	eII3n,
+	ehG1p,
+	elTFK, emj1T, eeWWp,
+	eroZU, etuSR, eQO5J,
+	e4Gre, ehYGk, eVNUy, eakLb, eYMt7, ekFUc, eAQT9, eIMui,
+	et262, e3JMx, e90bl,
+	eNCWz, esBfI, eG8BI,
+	eQKMa, eULvA, eQ69p, eIsoa, eDj5G, evjtV, eaneV, eGfAO,
+	ePQMq, elisN,
+	eyjjr, eWE7H, e19LN,
+	enFAI, e5QdI, erCic, eDWqL,
+	eOZN3, e2iDb, eL0DN, etmcc, etjd3, eqnqJ, euR2D, e8pNI, eGHnG, e73M2, eDper, eL4W9,
+	euQUP, eoZ5F, eE322, efDxE, e4Yvi, esf68, ejtmn, e2GiU,
+	evsiF, ejmJl, eoCo9,
+	eIMmc, eR1Is, e9nfE,
+	euHWI, eYVnv, eGc0r, eqxXP, eBsxi, eAlIx, etiWd, eudtZ, eGzvZ,
+	empzF, emB9P, e13na,
+	esOeM,
+	eZm4U,
+	eal0p, e0G5e, eik8d, e9ZDJ, ekfal, er2Kk,
+	eapNx, ejhDI, eO0dk,
+	euZoE, eIvn5, ep9gR,
+	eNYEw, e5uaW,
+	eVltT, e7ZqI, e1F1M, evs90,
+	eIxGP, e6Rfs,
+	eP30n, e1KD3,
+	esvEb,
+	eRU6z, eQ8sV, eQZIF,
+	eUlKB, eP23B, eBDo1, eBQdm,
+	esdQy, eUvp0,
+	eAIq3, eHog5, e0SJq, e1aod,
+	eoW7A, eJ66C, eJ9c5,
+	eSsgY, ezdsn, eFYDn, evP4k, eGMGr,
+	ecKY6, ei21n, eG0Gi, e86Tr, evDN3,
+	e4iuU, edgVO,
+	eL3Ec,
+	ew4o3, e1aD9, enYn0,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	ez6ms, eJPhJ, eZ3Bl, eE8mX,
+	eHZzi, e5NxT, eJIIF, eJpPo, eic3t, e31UF, eOToF, eqkLz, evlug, eWsol, e6Ade, ep3w8,
+	eRsV6,
+	eVQsZ, efCyd, eRD7n,
+	ehyjh, eb9R7,
+	eTLna, eMXcz, eoAGq, eA5TH, evGKe, eIP7W, elxHl, elQLX, ek1JZ, esihx, exblT, eg48s, exLQn, e8VH2, egxSy, eb1n2, e8VOa, eTKzN, ei9DL, exD6r, erAUh, eIFhh,
+	ecuSf, eGTnS, eqcz6,
+	eUiga,
+	e8Ix6,
+	e5s6w, e20cR, eqjsC, emMml,
+	e5qlG,
+	e0a0b, eqpX5,
+	etDef, ewEsS,
+	epQUL, eFSzg, ewef3, e5d72, eBfNw, elr6f,
+	eUAS0, e3j2g, eDAXC,
+	eLdlk,
+	e7Ynz, eEiNu,
+	e9MhB, eKguK,
+	eD1Q4, eLopq,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	ebUWC, ehrqJ,
+	eH8rv,
+	eOkKV, eJb8b, eHv7m,
+	esUTj, eRXJZ, ehG5J,
+	eKokf, e2lYN,
+	exS8F, euwB4, ecR2o,
+	eUorl, e0ixb, exkLP, esJdv,
+	eMPOC, ej1Vo,
+	e8OUC, eLloJ, epLis,
+	esF5I,
+	eESWe, ecw0Z, ekG9A, eI4dT,
+	eMxKP, e9X3x, er2Ya, eAVVp, eHTm2, exT5Z,
+	eIfkW, eHYNW,
+	eCBGy, ed3bD, etRgk,
+	elvpp, eKw4R, eBSjI,
+	exiWy, eA3DZ, eTR6y,
+	eLKZD, eZKPG, e9V2G, eSXBZ,
+	ehyQB, eondA,
+	eOfYK, eCVAt,
+	eyiO0,
+	ee2D2, ecg4v, e6T1P, eeMwf,
+	eh3un, e0evE, e7EC3,
+	eU3CH, e038Z, eJYXi, eILPb, e79nX, eUZCO, eQIac, eOqIR, eVnPu,
+	eDFy2, edruZ, eYOr0, eWtTG, edQdW, eoQd3, e7p1H, ewVGj, eoyEi, eN9H6,
+	eww33, eYJkN, esZHl,
+	eFHVH, e6k4y, eezbP, eUc4j, eQdHt, eBSxz,
+	etciZ, elkdk,
+	eATJg, eOWX8, ewIKv, e01EU, eEPdc, epcQ3, eTbjI,
+	eFIhT, eOE25,
+	eTYBT, eJNbP, eW8fE, eF9bl, epZru, eou0s,
+	eoOKE, eZOE4,
+	ejFts, eKLdo,
+	ewGT2, eqRrc,
+	eKngl, exShm,
+	eINqt, eFB1t,
+	eIOlv, eFdw6, e1lYA,
+	emzP1,
+	ekuR3, eGBtQ,
+	eXO9r,
+	ep41B, ekLlL, eb7d2,
+	e1jSm, eZgQ1,
+	e6Az1, ejYAl,
+	eyBXX, eJvYh,
+	eOhIy, ec1iT,
+	eRY1k, ecTZd,
+	e6l3H, ebBCH,
+	eM9gl, eCEui,
+	evVWh, eM8lW,
+	eTWEn, e03WA,
+	eUvbo, epCcd, eoSDi,
+	eO0iZ, egPC2, eNY3U, ecwxd,
+	eBIsN, eLAFz,
+	esjDQ, es4pJ,
+	eviW2, edvB9, eOokl,
+	eRWT7, e4mkf,
+	e3Smj, eakfv, eGkML,
+	eEZ8q,
+	eIH0x, eCqCh,
+	eBFz2, ekePI,
+	eKxcZ, eadp2, eU39Z, eEQtH,
+	eZ6Pa, eiekg, e5FpA, eQWhp, eQnr1, eHiHe,
+	e4wV8, em3IO,
+	e7QBT, eZe4C, e2RDB, eatCZ,
+	eMEqg, eMsE2, eNtTQ,
+	es88c, eik1W, esojF, ecXXA,
+	e6MLQ, eNv4m, eMDTP,
+	e5Eww, eYLl4, eLYx6,
+	eFFE2, elG7z, eTeBG,
+	eDHP2, e9Akz, e7Hvk, eXPHr,
+	e7Bf9, e9NZi, eaNAV,
+	e73EK, eyQrq, e1bCx, ezGQY,
+	eHnf2, eNqFq, euZbk,
+	epAOy, eHdCu, eb48q, eBlXN, e4aHj, eTr3a, eti5b, exF4Q, e9hHI,
+	eumKM, ekkqE, e90L0,
+	eMtY2, eLF39, eXZuP, eYWHK, exGr9,
+	eSCfu, eyKWC, etQ23, eNKMx, e1w0I, eSrzA,
+	eMNsL, e6xWY, eiYbG, eTUxr,
+	eNPSZ, eJtDM, ee01r, edn0X, erIg6,
+	e00bA, edm7h, eZSUl, e9hSv,
+	e9Huy, e6wzT, eJt4X, eNWZc, eq46G,
+	eeXcX, erFnk,
+	elIax, eFaNI,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e2KsS, eDAjR, eH3lY,
+	eej3f, ekXsX, eKpq9, e9nvb, ehv31, eah6v, eLTc8, e7E8N,
+	ehNA8, egTMG,
+	eiaJK, eRUZd, emtRB,
+	elwYR, emvdd,
+	eeRBk, efmjY,
+	eM2dj,
+	eZvFC, egFrJ, eW7wp, eomM8, e7GIJ, eUPqy, ebvuE, eoRq1, eamxq, e0JsE, evksC, evIaC, eze9q,
+	e76Ii, ehx1Q,
+	en4f1, esV3C, eUx3n, eCPer,
+	eyvVF, eC5v0,
+	e5vJW,
+	eclqS, eudi4, e80Xf,
+	er1qE, eFV8G,
+	eAWRt, ekCGC, eYNSi,
+	eeBKl, eSHLr,
+	e9dAk, eM7Yo, eQevx,
+	e8Q1d, eYso1,
+	eclVn, eisaJ, eo43q, eBTKC,
+	e1FGO,
+	eYfwG, eIs9B, eccB4, eKtH1, ef5kW, ei24r,
+	e3Isp, eeAdo, eJ9rn,
+	eawnj, eqh4d, evmnA, e9zTZ, eZCgI, eWeHL,
+	eri30, eQbPy, e4BDr, eQV73, e7Dxf,
+	eHpCO, eRXzc, eeLaW,
+	eHL0K, etqNI, eK3Vp,
+	epLSb, ezOpC, ek2ZD,
+	eHHXa, eViH5, eXOlc, esdWs, eZy4o,
+	ePXl4, e6VqT, ebfXg,
+	edBqX, eAlpd, egtXj, e63Il,
+	e4GWe,
+	eUx9p, eVkp6, ejSdE,
+	eVHPt smithy.SchemaExtensions
+
+var iPurT = n("AddTagsToCertificate")
+var iHGg4 = n("CreateAcmeDomainValidation")
+var iQbgV = n("CreateAcmeEndpoint")
+var ivpSH = n("CreateAcmeExternalAccountBinding")
+var iOBWN = n("DeleteAcmeDomainValidation")
+var icLWk = n("DeleteAcmeEndpoint")
+var id9IV = n("DeleteAcmeExternalAccountBinding")
+var iPjBc = n("DeleteCertificate")
+var iFYWm = n("DeleteMemberCertificate")
+var iwl1i = n("DeleteMemberCertificateAuthority")
+var iVdLO = n("DescribeAcmeAccount")
+var iK7Mo = n("DescribeAcmeDomainValidation")
+var iWW1A = n("DescribeAcmeEndpoint")
+var iofKm = n("DescribeAcmeExternalAccountBinding")
+var iaDSW = n("DescribeCertificate")
+var iTOVh = n("ExportCertificate")
+var iAHzL = n("GetAccountConfiguration")
+var iercQ = n("GetAcmeExternalAccountBindingCredentials")
+var iIrln = n("GetCertificate")
+var iSj6o = n("GetInventoryConfiguration")
+var i1TT1 = n("GetInventoryInsights")
+var iUJpe = n("ImportCertificate")
+var iTBNS = n("ListAcmeAccounts")
+var iqYZV = n("ListAcmeDomainValidations")
+var icdXq = n("ListAcmeEndpoints")
+var iVcw2 = n("ListAcmeExternalAccountBindings")
+var im5Aj = n("ListCertificateDomainValidations")
+var igfHD = n("ListCertificates")
+var i1Rkq = n("ListInventoryFindings")
+var iqKaw = n("ListInventoryRelatedResources")
+var iRgIZ = n("ListInventoryUsages")
+var ihud3 = n("ListTagsForCertificate")
+var iM9Sf = n("ListTagsForResource")
+var iiHzf = n("PutAccountConfiguration")
+var iwMvt = n("PutInventoryConfiguration")
+var iZBvD = n("RemoveTagsFromCertificate")
+var iUrLA = n("RenewCertificate")
+var irnwo = n("RenewMemberCertificate")
+var iE8lN = n("RequestCertificate")
+var i7IVj = n("ResendValidationEmail")
+var iHgBR = n("RestoreMemberCertificateAuthority")
+var iHLX7 = n("RevokeAcmeAccount")
+var id0Qo = n("RevokeAcmeExternalAccountBinding")
+var iaUx4 = n("RevokeCertificate")
+var iyd9K = n("RevokeMemberCertificate")
+var i7joY = n("RevokeMemberIssuedCertificate")
+var icBuE = n("SearchCertificates")
+var iyNDt = n("SearchInventory")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i6M4s = n("UpdateAcmeDomainValidation")
+var iGfEy = n("UpdateAcmeEndpoint")
+var iTqVF = n("UpdateCertificateOptions")
+var iXFFT = n("UpdateMemberCertificateAuthority")
+var iVioE = n("UpdateMemberCertificateOptions")
+var ijZHb = n("CertificateManager")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var iMev1 = n("AccountScope")
+var iQSj1 = n("AccountScopeMode")
+var iPqVG = n("AcmCertificateArnMatch")
+var ioCRV = n("AcmCertificateArnPredicate")
+var iCsyA = n("AcmCertificateExport")
+var iOcMy = n("AcmCertificateKeyPairOrigin")
+var iyjBP = n("AcmCertificateManagedBy")
+var im8vQ = n("AcmCertificateMetadata")
+var iaAgf = n("AcmCertificateMetadataFilter")
+var irExt = n("AcmCertificateOptions")
+var iLWWe = n("AcmCertificateStatus")
+var ijl8P = n("AcmCertificateType")
+var iKCJi = n("AcmeAccount")
+var ij6nj = n("AcmeAccountId")
+var iKdAF = n("AcmeAccountList")
+var iikND = n("AcmeAccountStatus")
+var i0zWu = n("AcmeAccountSummary")
+var iiMFn = n("AcmeAuthorizationBehavior")
+var iVTyA = n("AcmeContact")
+var iEBAa = n("AcmeDomainValidation")
+var iUnoq = n("AcmeDomainValidationArn")
+var ishBM = n("AcmeDomainValidationFailureReason")
+var iSrNx = n("AcmeDomainValidationList")
+var ikAMD = n("AcmeDomainValidationStatus")
+var i4VSe = n("AcmeDomainValidationSummary")
+var iRI5K = n("AcmeEndpoint")
+var igfAl = n("AcmeEndpointArn")
+var iEgGm = n("AcmeEndpointList")
+var irPf9 = n("AcmeEndpointStatus")
+var iiJ9v = n("AcmeEndpointSummary")
+var icam5 = n("AcmeExternalAccountBinding")
+var ijdWX = n("AcmeExternalAccountBindingArn")
+var iX9NL = n("AcmeExternalAccountBindingList")
+var ixI64 = n("AcmeExternalAccountBindingSummary")
+var iZDsY = n("AcmFailureReason")
+var il0Il = n("AcmMetadataCertificate")
+var iLST4 = n("AcmMetadataCertificateExport")
+var izAi8 = n("AcmMetadataCertificateOptions")
+var iOt4B = n("AcmMetadataRevocationReason")
+var ilCQX = n("AcmMetadataValidationMethod")
+var ivUlv = n("AcmRenewalEligibility")
+var ipDHM = n("AcmRenewalStatus")
+var iZ3EE = n("AcmRenewalSummary")
+var i9uhB = n("AcmRevocationReason")
+var iT5GX = n("AcmUpdateStatus")
+var iSssC = n("AcmUpdateSummary")
+var ilnQ5 = n("AcmUpdateType")
+var iZDt1 = n("AcmValidationMethod")
+var iOrMl = n("AgentAutomationDetail")
+var iw3xa = n("AgentDiscoveryDetail")
+var iPKgn = n("AgentUsageDetail")
+var ic9eP = n("Arn")
+var iZ3Kc = n("AvailabilityErrorMessage")
+var iWrKr = n("CertificateArn")
+var iU1VD = n("CertificateAuthority")
+var iL9UY = n("CertificateBody")
+var i7v80 = n("CertificateBodyBlob")
+var iprYf = n("CertificateChain")
+var iUN9C = n("CertificateChainBlob")
+var iBpZM = n("CertificateDetail")
+var iQjS9 = n("CertificateExport")
+var iK7cK = n("CertificateFilter")
+var ivUv3 = n("CertificateFilterStatement")
+var i5Udy = n("CertificateFilterStatementList")
+var if4fj = n("CertificateHealthSeverity")
+var iIUCn = n("CertificateKeyPairOrigin")
+var i6CPo = n("CertificateKeyPairOrigins")
+var ibiXx = n("CertificateManagedBy")
+var iI8yW = n("CertificateMetadata")
+var iOvhu = n("CertificateOptions")
+var i5Fzq = n("CertificateSearchResult")
+var iLig2 = n("CertificateSearchResultList")
+var ifZwR = n("CertificateSerialNumber")
+var iWCko = n("CertificateStatus")
+var ibpPa = n("CertificateStatuses")
+var idZC9 = n("CertificateSummary")
+var iaS0V = n("CertificateSummaryList")
+var iMdkx = n("CertificateTransparencyLoggingPreference")
+var iApBQ = n("CertificateType")
+var iDD7A = n("CertificateUsage")
+var iKe7O = n("CommonNameFilter")
+var ibUk0 = n("ComparisonOperator")
+var irXRE = n("ConflictException")
+var ik8l1 = n("ContactList")
+var iMEIt = n("ContentHashIdentifier")
+var ifGnq = n("CoralAvailabilityThrottledResource")
+var iOl3o = n("CoralAvailabilityThrottlingReason")
+var i96hF = n("CustomAttribute")
+var iP1ov = n("CustomAttributeList")
+var iN4rl = n("DistinguishedName")
+var i85Jl = n("DnsNameFilter")
+var i3RXh = n("DnsPrevalidationDetails")
+var iHHkp = n("DnsPrevalidationOptions")
+var igb3L = n("DnsValidationChallenge")
+var iji7Z = n("DomainComponentList")
+var iDVC0 = n("DomainList")
+var iXhSS = n("DomainMatch")
+var ivlIr = n("DomainName")
+var iMxOB = n("DomainNameString")
+var ivoUV = n("DomainPredicate")
+var iWm2x = n("DomainScope")
+var iQgCJ = n("DomainScopeOption")
+var i1DPe = n("DomainStatus")
+var i4uNh = n("DomainValidation")
+var iHfrq = n("DomainValidationList")
+var ibZo0 = n("DomainValidationMethodUpdateSummary")
+var i0pB4 = n("DomainValidationOption")
+var ilQUJ = n("DomainValidationOptionList")
+var itkKL = n("DomainValidationSummary")
+var iUSfy = n("DomainValidationSummaryList")
+var iE4Km = n("EmailValidationChallenge")
+var iHzbs = n("Expiration")
+var ilqRi = n("ExpiryEventsConfiguration")
+var io3CM = n("ExtendedKeyUsage")
+var iyhvx = n("ExtendedKeyUsageFilterList")
+var iiP82 = n("ExtendedKeyUsageList")
+var iAuBK = n("ExtendedKeyUsageName")
+var iWMSh = n("ExtendedKeyUsageNames")
+var iCauj = n("FailureDetails")
+var iVNdx = n("FailureReason")
+var ii65E = n("Filters")
+var ivPzm = n("FilterString")
+var iL336 = n("FindingCount")
+var iVUA6 = n("FindingCounts")
+var iELjV = n("FindingId")
+var i4vsk = n("FindingReason")
+var ifqwq = n("FindingRuleId")
+var iVIR0 = n("FindingScope")
+var iOPna = n("FindingSeverity")
+var ifcge = n("GeneralName")
+var ijdJ6 = n("GeneralNameList")
+var igJfa = n("HostedZoneId")
+var ioBnr = n("HttpRedirect")
+var ieXvk = n("IdempotencyToken")
+var igLBa = n("IdentityIdentifierList")
+var iw1MU = n("InternalServerException")
+var ibCbk = n("InUseList")
+var iouR0 = n("InvalidArgsException")
+var imrvz = n("InvalidArnException")
+var iBxhj = n("InvalidDomainValidationOptionsException")
+var iYGNY = n("InvalidParameterException")
+var ikhQe = n("InvalidStateException")
+var ieSpK = n("InvalidTagException")
+var iwO9d = n("InventoryAccountId")
+var iVmHX = n("InventoryAcmCertificateArn")
+var iIuc1 = n("InventoryAcmeAccountId")
+var i7riz = n("InventoryAcmeEndpointArn")
+var igh7e = n("InventoryAggregate")
+var isggh = n("InventoryAggregateGroup")
+var ivKLb = n("InventoryAggregateGroupList")
+var iyOtP = n("InventoryAggregateRequest")
+var iu3NX = n("InventoryAggregateRequestList")
+var iywKs = n("InventoryAggregateResult")
+var ihjj1 = n("InventoryAggregateResultList")
+var iJOd0 = n("InventoryAggregateStatus")
+var i0DSv = n("InventoryAssociationStatus")
+var ihsBO = n("InventoryBoolean")
+var i41CL = n("InventoryCertificate")
+var iEgxp = n("InventoryCertificateAuthorityArn")
+var i9Dus = n("InventoryCertificateIdentity")
+var iuVAh = n("InventoryCertificateList")
+var idySm = n("InventoryCertificateType")
+var iWVNc = n("InventoryCertificateTypeGroup")
+var iAYYr = n("InventoryCertificateTypeGroupList")
+var iukvP = n("InventoryConfiguration")
+var ibQGk = n("InventoryDomainName")
+var i8FjY = n("InventoryExpiryNotification")
+var iZADC = n("InventoryExpiryWindowOptions")
+var iSonC = n("InventoryFilterPredicate")
+var ivNVt = n("InventoryFilterStatement")
+var iLTZ2 = n("InventoryFilterStatementList")
+var ixyZ9 = n("InventoryFinding")
+var iZe2V = n("InventoryFindingList")
+var iKEy9 = n("InventoryHighestFindingSeverityGroupBy")
+var igUiI = n("InventoryHighestFindingSeverityOptions")
+var iABMq = n("InventoryInUseOptions")
+var ilKN2 = n("InventoryIssuanceTypeOptions")
+var ilX4h = n("InventoryIssuerDn")
+var i3Uxj = n("InventoryKeyAlgorithm")
+var iztJv = n("InventoryKeyAlgorithmOptions")
+var iR6qz = n("InventoryNotificationChannel")
+var iwz0I = n("InventoryNotificationDeliveryStatus")
+var idK0m = n("InventoryNotificationDeliveryStatusCode")
+var idhpp = n("InventoryNotificationFrequency")
+var i0VQv = n("InventoryNotificationTopicArn")
+var istSk = n("InventoryRegion")
+var iJB0I = n("InventoryRegionOptions")
+var i0Fnf = n("InventoryRelatedResource")
+var iqqzo = n("InventoryRelatedResourceList")
+var iGtCG = n("InventoryRelatedResourceMetadata")
+var iHjpW = n("InventorySignatureAlgorithm")
+var itK7C = n("InventorySortOrder")
+var iKVkA = n("InventoryStatus")
+var iB1gT = n("InventoryTier")
+var iwBQz = n("InventoryTierConfiguration")
+var ijSry = n("InventoryTierScheduledChange")
+var iRUvj = n("InventoryTierStatus")
+var iJ2c3 = n("InventoryTimeRange")
+var iBQxy = n("InventoryUsage")
+var iL5ar = n("InventoryUsageList")
+var iSjYP = n("InventoryUsageStatus")
+var iD51l = n("InventoryX509Details")
+var iEAVX = n("IssuanceType")
+var iLmuH = n("KeyAlgorithm")
+var ifteJ = n("KeyAlgorithmList")
+var iCdFy = n("KeySizeBits")
+var iaAqi = n("KeyUsage")
+var iIa5x = n("KeyUsageFilterList")
+var iB9Wf = n("KeyUsageList")
+var iqTHL = n("KeyUsageName")
+var iCyaE = n("KeyUsageNames")
+var iZcT9 = n("LifecycleManagement")
+var iUYGv = n("LifecycleManagementConfiguration")
+var iKnk0 = n("LifecycleManagementStatus")
+var ieC8n = n("LimitExceededException")
+var iDMEQ = n("MacKey")
+var iCfGx = n("MaterialType")
+var iW6iw = n("MaxItems")
+var iyHhX = n("MemberCertificateArn")
+var iEGvZ = n("MemberCertificateAuthorityArn")
+var iEW8R = n("NextToken")
+var iZMQT = n("NullableBoolean")
+var i7sZe = n("OrganizationalUnitId")
+var iKc4p = n("OrganizationalUnitIdList")
+var i4PZh = n("OtherName")
+var iAVUW = n("PassphraseBlob")
+var i8xwy = n("PcaArn")
+var i3j1L = n("PositiveInteger")
+var iGD0l = n("PrevalidationDetails")
+var icAPn = n("PrevalidationOptions")
+var iHCMR = n("PrevalidationType")
+var iII3n = n("PrivateCaBoolean")
+var ihG1p = n("PrivateCaCertificateArn")
+var ilTFK = n("PrivateCaCertificateAuthorityArnPredicate")
+var iroZU = n("PrivateCaCertificateAuthorityRelationship")
+var i4Gre = n("PrivateCaCertificateAuthorityStatus")
+var it262 = n("PrivateCaCertificateAuthorityType")
+var iNCWz = n("PrivateCaCertificateAuthorityUsageMode")
+var iQKMa = n("PrivateCaCrlConfiguration")
+var iPQMq = n("PrivateCaCrlDistributionPointExtensionConfiguration")
+var iyjjr = n("PrivateCaCrlType")
+var inFAI = n("PrivateCaKeyStorageSecurityStandard")
+var iOZN3 = n("PrivateCaMetadataCertificateAuthority")
+var iuQUP = n("PrivateCaMetadataCertificateAuthorityStatus")
+var ivsiF = n("PrivateCaOcspConfiguration")
+var iIMmc = n("PrivateCaRevocationConfiguration")
+var iuHWI = n("PrivateCaRevocationReason")
+var impzF = n("PrivateCaS3ObjectAcl")
+var isOeM = n("PrivateKey")
+var iZm4U = n("PrivateKeyBlob")
+var ial0p = n("ProvisioningStatus")
+var iapNx = n("ProvisioningStatusReason")
+var iuZoE = n("ProvisioningStatusReasonCode")
+var iNYEw = n("PublicCertificateAuthority")
+var iVltT = n("PublicKeyAlgorithm")
+var iIxGP = n("PublicKeyAlgorithmList")
+var iP30n = n("RecordType")
+var isvEb = n("Region")
+var iRU6z = n("RegionalScope")
+var iUlKB = n("RegionalScopeMode")
+var isdQy = n("RegionList")
+var iAIq3 = n("RelatedResourceType")
+var ioW7A = n("RenewalEligibility")
+var iSsgY = n("RenewalStatus")
+var icKY6 = n("RenewalSummary")
+var i4iuU = n("RequestInProgressException")
+var iL3Ec = n("ResourceArn")
+var iw4o3 = n("ResourceIdentifier")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iz6ms = n("ResourceRecord")
+var iHZzi = n("RevocationReason")
+var iRsV6 = n("RoleArn")
+var iVQsZ = n("RootHierarchyType")
+var ihyjh = n("RootHierarchyTypes")
+var iTLna = n("SearchCertificatesSortBy")
+var icuSf = n("SearchCertificatesSortOrder")
+var iUiga = n("SearchMaxResults")
+var i8Ix6 = n("SerialNumber")
+var i5s6w = n("SeriesFindingContext")
+var i5qlG = n("ServiceErrorMessage")
+var i0a0b = n("ServiceQuotaExceededException")
+var itDef = n("SortBy")
+var ipQUL = n("SortField")
+var iUAS0 = n("SortOrder")
+var iLdlk = n("String")
+var i7Ynz = n("SubjectAlternativeNameFilter")
+var i9MhB = n("SubjectAlternativeNameList")
+var iD1Q4 = n("SubjectFilter")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var ibUWC = n("TagPolicyException")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var isUTj = n("ThrottlingReason")
+var iKokf = n("ThrottlingReasonList")
+var ixS8F = n("TimestampRange")
+var iUorl = n("TimeType")
+var iMPOC = n("TooManyTagsException")
+var i8OUC = n("TotalCountRelation")
+var isF5I = n("TStamp")
+var iESWe = n("UpdateStatus")
+var iMxKP = n("UpdateSummary")
+var iIfkW = n("UpdateType")
+var iCBGy = n("UsageTarget")
+var ilvpp = n("UsageTargetResourceType")
+var ixiWy = n("ValidationChallenge")
+var iLKZD = n("ValidationConfiguration")
+var ihyQB = n("ValidationEmailList")
+var iOfYK = n("ValidationException")
+var iyiO0 = n("ValidationExceptionMessage")
+var ie2D2 = n("ValidationMethod")
+var ih3un = n("ValidityWindow")
+var iU3CH = n("X509AttributeFilter")
+var iDFy2 = n("X509Attributes")
+var iww33 = n("AddTagsToCertificateRequest")
+var iFHVH = n("CreateAcmeDomainValidationRequest")
+var itciZ = n("CreateAcmeDomainValidationResponse")
+var iATJg = n("CreateAcmeEndpointRequest")
+var iFIhT = n("CreateAcmeEndpointResponse")
+var iTYBT = n("CreateAcmeExternalAccountBindingRequest")
+var ioOKE = n("CreateAcmeExternalAccountBindingResponse")
+var ijFts = n("DeleteAcmeDomainValidationRequest")
+var iwGT2 = n("DeleteAcmeEndpointRequest")
+var iKngl = n("DeleteAcmeExternalAccountBindingRequest")
+var iINqt = n("DeleteCertificateRequest")
+var iIOlv = n("DeleteMemberCertificateAuthorityInput")
+var imzP1 = n("DeleteMemberCertificateAuthorityOutput")
+var ikuR3 = n("DeleteMemberCertificateInput")
+var iXO9r = n("DeleteMemberCertificateOutput")
+var ip41B = n("DescribeAcmeAccountRequest")
+var i1jSm = n("DescribeAcmeAccountResponse")
+var i6Az1 = n("DescribeAcmeDomainValidationRequest")
+var iyBXX = n("DescribeAcmeDomainValidationResponse")
+var iOhIy = n("DescribeAcmeEndpointRequest")
+var iRY1k = n("DescribeAcmeEndpointResponse")
+var i6l3H = n("DescribeAcmeExternalAccountBindingRequest")
+var iM9gl = n("DescribeAcmeExternalAccountBindingResponse")
+var ivVWh = n("DescribeCertificateRequest")
+var iTWEn = n("DescribeCertificateResponse")
+var iUvbo = n("ExportCertificateRequest")
+var iO0iZ = n("ExportCertificateResponse")
+var iBIsN = n("GetAccountConfigurationResponse")
+var isjDQ = n("GetAcmeExternalAccountBindingCredentialsRequest")
+var iviW2 = n("GetAcmeExternalAccountBindingCredentialsResponse")
+var iRWT7 = n("GetCertificateRequest")
+var i3Smj = n("GetCertificateResponse")
+var iEZ8q = n("GetInventoryConfigurationInput")
+var iIH0x = n("GetInventoryConfigurationOutput")
+var iBFz2 = n("GetInventoryInsightsInput")
+var iKxcZ = n("GetInventoryInsightsOutput")
+var iZ6Pa = n("ImportCertificateRequest")
+var i4wV8 = n("ImportCertificateResponse")
+var i7QBT = n("ListAcmeAccountsRequest")
+var iMEqg = n("ListAcmeAccountsResponse")
+var is88c = n("ListAcmeDomainValidationsRequest")
+var i6MLQ = n("ListAcmeDomainValidationsResponse")
+var i5Eww = n("ListAcmeEndpointsRequest")
+var iFFE2 = n("ListAcmeEndpointsResponse")
+var iDHP2 = n("ListAcmeExternalAccountBindingsRequest")
+var i7Bf9 = n("ListAcmeExternalAccountBindingsResponse")
+var i73EK = n("ListCertificateDomainValidationsRequest")
+var iHnf2 = n("ListCertificateDomainValidationsResponse")
+var ipAOy = n("ListCertificatesRequest")
+var iumKM = n("ListCertificatesResponse")
+var iMtY2 = n("ListInventoryFindingsInput")
+var iSCfu = n("ListInventoryFindingsOutput")
+var iMNsL = n("ListInventoryRelatedResourcesInput")
+var iNPSZ = n("ListInventoryRelatedResourcesOutput")
+var i00bA = n("ListInventoryUsagesInput")
+var i9Huy = n("ListInventoryUsagesOutput")
+var ieXcX = n("ListTagsForCertificateRequest")
+var ilIax = n("ListTagsForCertificateResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i2KsS = n("PutAccountConfigurationRequest")
+var iej3f = n("PutInventoryConfigurationInput")
+var ihNA8 = n("PutInventoryConfigurationOutput")
+var iiaJK = n("RemoveTagsFromCertificateRequest")
+var ilwYR = n("RenewCertificateRequest")
+var ieRBk = n("RenewMemberCertificateInput")
+var iM2dj = n("RenewMemberCertificateOutput")
+var iZvFC = n("RequestCertificateRequest")
+var i76Ii = n("RequestCertificateResponse")
+var in4f1 = n("ResendValidationEmailRequest")
+var iyvVF = n("RestoreMemberCertificateAuthorityInput")
+var i5vJW = n("RestoreMemberCertificateAuthorityOutput")
+var iclqS = n("RevokeAcmeAccountRequest")
+var ir1qE = n("RevokeAcmeExternalAccountBindingRequest")
+var iAWRt = n("RevokeCertificateRequest")
+var ieBKl = n("RevokeCertificateResponse")
+var i9dAk = n("RevokeMemberCertificateInput")
+var i8Q1d = n("RevokeMemberCertificateOutput")
+var iclVn = n("RevokeMemberIssuedCertificateInput")
+var i1FGO = n("RevokeMemberIssuedCertificateOutput")
+var iYfwG = n("SearchCertificatesRequest")
+var i3Isp = n("SearchCertificatesResponse")
+var iawnj = n("SearchInventoryInput")
+var iri30 = n("SearchInventoryOutput")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var ipLSb = n("UpdateAcmeDomainValidationRequest")
+var iHHXa = n("UpdateAcmeEndpointRequest")
+var iPXl4 = n("UpdateCertificateOptionsRequest")
+var idBqX = n("UpdateMemberCertificateAuthorityInput")
+var i4GWe = n("UpdateMemberCertificateAuthorityOutput")
+var iUx9p = n("UpdateMemberCertificateOptionsInput")
+var iVHPt = n("UpdateMemberCertificateOptionsOutput")
+var pUnit = p("Unit")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pLong = p("Long")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var m_AccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdList_member}}
-var mAccountScope = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountScope_Mode, &sAccountScope_OrganizationalUnitIds, &sAccountScope_AccountIds}}
-var mAccountScopeMode = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountScopeMode_ALL_ACCOUNTS, &sAccountScopeMode_INCLUDE, &sAccountScopeMode_EXCLUDE}}
-var mAcmCertificateArnMatch = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateArnMatch_CURRENT, &sAcmCertificateArnMatch_ANY}}
-var mAcmCertificateArnPredicate = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateArnPredicate_Value, &sAcmCertificateArnPredicate_Match}}
-var mAcmCertificateExport = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateExport_ENABLED, &sAcmCertificateExport_DISABLED}}
-var mAcmCertificateKeyPairOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateKeyPairOrigin_AWS_MANAGED, &sAcmCertificateKeyPairOrigin_ACME, &sAcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED}}
-var mAcmCertificateManagedBy = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateManagedBy_CLOUDFRONT}}
-var mAcmCertificateMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateMetadata_CreatedAt, &sAcmCertificateMetadata_Exported, &sAcmCertificateMetadata_ImportedAt, &sAcmCertificateMetadata_InUse, &sAcmCertificateMetadata_IssuedAt, &sAcmCertificateMetadata_RenewalEligibility, &sAcmCertificateMetadata_RevokedAt, &sAcmCertificateMetadata_Status, &sAcmCertificateMetadata_RenewalStatus, &sAcmCertificateMetadata_Type, &sAcmCertificateMetadata_ExportOption, &sAcmCertificateMetadata_ManagedBy, &sAcmCertificateMetadata_ValidationMethod, &sAcmCertificateMetadata_CertificateKeyPairOrigin, &sAcmCertificateMetadata_AcmeEndpointArn, &sAcmCertificateMetadata_AcmeAccountId, &sAcmCertificateMetadata_CertificateUsage, &sAcmCertificateMetadata_RootHierarchyType}, Hash: &hAcmCertificateMetadata}
-var mAcmCertificateMetadataFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateMetadataFilter_Status, &sAcmCertificateMetadataFilter_RenewalStatus, &sAcmCertificateMetadataFilter_Type, &sAcmCertificateMetadataFilter_InUse, &sAcmCertificateMetadataFilter_Exported, &sAcmCertificateMetadataFilter_ExportOption, &sAcmCertificateMetadataFilter_ManagedBy, &sAcmCertificateMetadataFilter_ValidationMethod, &sAcmCertificateMetadataFilter_CertificateKeyPairOrigin, &sAcmCertificateMetadataFilter_AcmeEndpointArn, &sAcmCertificateMetadataFilter_AcmeAccountId, &sAcmCertificateMetadataFilter_RootHierarchyType}, Hash: &hAcmCertificateMetadataFilter}
-var mAcmCertificateOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateOptions_Export, &sAcmCertificateOptions_ValidationMethod}}
-var mAcmCertificateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateStatus_PENDING_VALIDATION, &sAcmCertificateStatus_ISSUED, &sAcmCertificateStatus_INACTIVE, &sAcmCertificateStatus_EXPIRED, &sAcmCertificateStatus_VALIDATION_TIMED_OUT, &sAcmCertificateStatus_REVOKED, &sAcmCertificateStatus_FAILED}}
-var mAcmCertificateType = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmCertificateType_IMPORTED, &sAcmCertificateType_AMAZON_ISSUED, &sAcmCertificateType_PRIVATE}}
-var mAcmeAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeAccount_AccountUrl, &sAcmeAccount_PublicKeyThumbprint, &sAcmeAccount_Status, &sAcmeAccount_CreatedAt, &sAcmeAccount_AcmeExternalAccountBindingArn, &sAcmeAccount_Contacts}}
-var m_AcmeAccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AcmeAccountList_member}}
-var mAcmeAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeAccountStatus_VALID, &sAcmeAccountStatus_DEACTIVATED, &sAcmeAccountStatus_REVOKED}}
-var mAcmeAccountSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeAccountSummary_AccountUrl, &sAcmeAccountSummary_PublicKeyThumbprint, &sAcmeAccountSummary_Status, &sAcmeAccountSummary_CreatedAt, &sAcmeAccountSummary_AcmeExternalAccountBindingArn, &sAcmeAccountSummary_Contacts}}
-var mAcmeAuthorizationBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeAuthorizationBehavior_PRE_APPROVED}}
-var mAcmeContact = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeContact_REQUIRED, &sAcmeContact_NOT_REQUIRED}}
-var mAcmeDomainValidation = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeDomainValidation_AcmeDomainValidationArn, &sAcmeDomainValidation_AcmeEndpointArn, &sAcmeDomainValidation_DomainName, &sAcmeDomainValidation_PrevalidationType, &sAcmeDomainValidation_PrevalidationDetails, &sAcmeDomainValidation_Status, &sAcmeDomainValidation_FailureDetails, &sAcmeDomainValidation_CreatedAt, &sAcmeDomainValidation_UpdatedAt}, Hash: &hAcmeDomainValidation}
-var mAcmeDomainValidationFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeDomainValidationFailureReason_ACCESS_DENIED, &sAcmeDomainValidationFailureReason_DOMAIN_MISMATCH, &sAcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED, &sAcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE, &sAcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND, &sAcmeDomainValidationFailureReason_INTERNAL_FAILURE, &sAcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH, &sAcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN, &sAcmeDomainValidationFailureReason_TIMED_OUT}, Hash: &hAcmeDomainValidationFailureReason}
-var m_AcmeDomainValidationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AcmeDomainValidationList_member}}
-var mAcmeDomainValidationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeDomainValidationStatus_VALIDATING, &sAcmeDomainValidationStatus_VALID, &sAcmeDomainValidationStatus_INVALID, &sAcmeDomainValidationStatus_DELETING}}
-var mAcmeDomainValidationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeDomainValidationSummary_AcmeDomainValidationArn, &sAcmeDomainValidationSummary_AcmeEndpointArn, &sAcmeDomainValidationSummary_DomainName, &sAcmeDomainValidationSummary_PrevalidationType, &sAcmeDomainValidationSummary_PrevalidationDetails, &sAcmeDomainValidationSummary_Status, &sAcmeDomainValidationSummary_FailureDetails, &sAcmeDomainValidationSummary_CreatedAt, &sAcmeDomainValidationSummary_UpdatedAt}, Hash: &hAcmeDomainValidationSummary}
-var mAcmeEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeEndpoint_AcmeEndpointArn, &sAcmeEndpoint_EndpointUrl, &sAcmeEndpoint_Status, &sAcmeEndpoint_FailureReason, &sAcmeEndpoint_AuthorizationBehavior, &sAcmeEndpoint_Contact, &sAcmeEndpoint_CertificateAuthority, &sAcmeEndpoint_CertificateTags, &sAcmeEndpoint_CreatedAt, &sAcmeEndpoint_UpdatedAt}, Hash: &hAcmeEndpoint}
-var m_AcmeEndpointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AcmeEndpointList_member}}
-var mAcmeEndpointStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeEndpointStatus_CREATING, &sAcmeEndpointStatus_ACTIVE, &sAcmeEndpointStatus_DELETING, &sAcmeEndpointStatus_FAILED}}
-var mAcmeEndpointSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeEndpointSummary_AcmeEndpointArn, &sAcmeEndpointSummary_EndpointUrl, &sAcmeEndpointSummary_Status, &sAcmeEndpointSummary_FailureReason, &sAcmeEndpointSummary_AuthorizationBehavior, &sAcmeEndpointSummary_Contact, &sAcmeEndpointSummary_CertificateAuthority, &sAcmeEndpointSummary_CertificateTags, &sAcmeEndpointSummary_CreatedAt, &sAcmeEndpointSummary_UpdatedAt}, Hash: &hAcmeEndpointSummary}
-var mAcmeExternalAccountBinding = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeExternalAccountBinding_AcmeExternalAccountBindingArn, &sAcmeExternalAccountBinding_AcmeEndpointArn, &sAcmeExternalAccountBinding_RoleArn, &sAcmeExternalAccountBinding_ExpiresAt, &sAcmeExternalAccountBinding_RevokedAt, &sAcmeExternalAccountBinding_LastUsedAt, &sAcmeExternalAccountBinding_CreatedAt, &sAcmeExternalAccountBinding_UpdatedAt}}
-var m_AcmeExternalAccountBindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AcmeExternalAccountBindingList_member}}
-var mAcmeExternalAccountBindingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn, &sAcmeExternalAccountBindingSummary_AcmeEndpointArn, &sAcmeExternalAccountBindingSummary_RoleArn, &sAcmeExternalAccountBindingSummary_ExpiresAt, &sAcmeExternalAccountBindingSummary_RevokedAt, &sAcmeExternalAccountBindingSummary_LastUsedAt, &sAcmeExternalAccountBindingSummary_CreatedAt, &sAcmeExternalAccountBindingSummary_UpdatedAt}}
-var mAcmFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmFailureReason_NO_AVAILABLE_CONTACTS, &sAcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED, &sAcmFailureReason_DOMAIN_NOT_ALLOWED, &sAcmFailureReason_INVALID_PUBLIC_DOMAIN, &sAcmFailureReason_DOMAIN_VALIDATION_DENIED, &sAcmFailureReason_CAA_ERROR, &sAcmFailureReason_PCA_LIMIT_EXCEEDED, &sAcmFailureReason_PCA_INVALID_ARN, &sAcmFailureReason_PCA_INVALID_STATE, &sAcmFailureReason_PCA_REQUEST_FAILED, &sAcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION, &sAcmFailureReason_PCA_RESOURCE_NOT_FOUND, &sAcmFailureReason_PCA_INVALID_ARGS, &sAcmFailureReason_PCA_INVALID_DURATION, &sAcmFailureReason_PCA_ACCESS_DENIED, &sAcmFailureReason_SLR_NOT_FOUND, &sAcmFailureReason_OTHER}, Hash: &hAcmFailureReason}
-var mAcmMetadataCertificate = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmMetadataCertificate_UpdatedAt, &sAcmMetadataCertificate_DomainName, &sAcmMetadataCertificate_Serial, &sAcmMetadataCertificate_NotAfter, &sAcmMetadataCertificate_Status, &sAcmMetadataCertificate_Type, &sAcmMetadataCertificate_InUseByCount, &sAcmMetadataCertificate_RenewalEligibility, &sAcmMetadataCertificate_RenewalSummary, &sAcmMetadataCertificate_Options, &sAcmMetadataCertificate_UpdateSummary, &sAcmMetadataCertificate_CertificateKeyPairOrigin, &sAcmMetadataCertificate_ManagedBy, &sAcmMetadataCertificate_CreatedAt, &sAcmMetadataCertificate_IssuedAt, &sAcmMetadataCertificate_ImportedAt, &sAcmMetadataCertificate_RevokedAt, &sAcmMetadataCertificate_RevocationReason, &sAcmMetadataCertificate_CertificateAuthorityArn, &sAcmMetadataCertificate_AcmeEndpointArn, &sAcmMetadataCertificate_AcmeAccountId}, Hash: &hAcmMetadataCertificate}
-var mAcmMetadataCertificateExport = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmMetadataCertificateExport_ENABLED, &sAcmMetadataCertificateExport_DISABLED}}
-var mAcmMetadataCertificateOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmMetadataCertificateOptions_Export, &sAcmMetadataCertificateOptions_ValidationMethod}}
-var mAcmMetadataRevocationReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmMetadataRevocationReason_UNSPECIFIED, &sAcmMetadataRevocationReason_KEY_COMPROMISE, &sAcmMetadataRevocationReason_CA_COMPROMISE, &sAcmMetadataRevocationReason_AFFILIATION_CHANGED, &sAcmMetadataRevocationReason_SUPERCEDED, &sAcmMetadataRevocationReason_SUPERSEDED, &sAcmMetadataRevocationReason_CESSATION_OF_OPERATION, &sAcmMetadataRevocationReason_CERTIFICATE_HOLD, &sAcmMetadataRevocationReason_REMOVE_FROM_CRL, &sAcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN, &sAcmMetadataRevocationReason_A_A_COMPROMISE}, Hash: &hAcmMetadataRevocationReason}
-var mAcmMetadataValidationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmMetadataValidationMethod_EMAIL, &sAcmMetadataValidationMethod_DNS, &sAcmMetadataValidationMethod_HTTP}}
-var mAcmRenewalEligibility = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmRenewalEligibility_ELIGIBLE, &sAcmRenewalEligibility_INELIGIBLE}}
-var mAcmRenewalStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmRenewalStatus_PENDING_AUTO_RENEWAL, &sAcmRenewalStatus_PENDING_VALIDATION, &sAcmRenewalStatus_SUCCESS, &sAcmRenewalStatus_FAILED}}
-var mAcmRenewalSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmRenewalSummary_RenewalStatus, &sAcmRenewalSummary_RenewalStatusReason, &sAcmRenewalSummary_UpdatedAt}}
-var mAcmRevocationReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmRevocationReason_UNSPECIFIED, &sAcmRevocationReason_KEY_COMPROMISE, &sAcmRevocationReason_CA_COMPROMISE, &sAcmRevocationReason_AFFILIATION_CHANGED, &sAcmRevocationReason_SUPERCEDED, &sAcmRevocationReason_SUPERSEDED, &sAcmRevocationReason_CESSATION_OF_OPERATION, &sAcmRevocationReason_CERTIFICATE_HOLD, &sAcmRevocationReason_REMOVE_FROM_CRL, &sAcmRevocationReason_PRIVILEGE_WITHDRAWN, &sAcmRevocationReason_A_A_COMPROMISE}, Hash: &hAcmRevocationReason}
-var mAcmUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmUpdateStatus_PENDING_DOMAIN_VALIDATION, &sAcmUpdateStatus_SUCCESS, &sAcmUpdateStatus_FAILED}}
-var mAcmUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmUpdateSummary_Status, &sAcmUpdateSummary_Type, &sAcmUpdateSummary_RequestedAt, &sAcmUpdateSummary_UpdatedAt}}
-var mAcmUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmUpdateType_DOMAIN_VALIDATION_METHOD}}
-var mAcmValidationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sAcmValidationMethod_EMAIL, &sAcmValidationMethod_DNS, &sAcmValidationMethod_HTTP}}
-var mAgentAutomationDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentAutomationDetail_CertificateArn}}
-var mAgentDiscoveryDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentDiscoveryDetail_Port, &sAgentDiscoveryDetail_ServerName}}
-var mAgentUsageDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentUsageDetail_Discovery, &sAgentUsageDetail_Automation}}
-var mCertificateAuthority = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAuthority_PublicCertificateAuthority}}
-var mCertificateDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateDetail_CertificateArn, &sCertificateDetail_DomainName, &sCertificateDetail_SubjectAlternativeNames, &sCertificateDetail_ManagedBy, &sCertificateDetail_DomainValidationOptions, &sCertificateDetail_Serial, &sCertificateDetail_Subject, &sCertificateDetail_Issuer, &sCertificateDetail_CreatedAt, &sCertificateDetail_IssuedAt, &sCertificateDetail_ImportedAt, &sCertificateDetail_Status, &sCertificateDetail_RevokedAt, &sCertificateDetail_RevocationReason, &sCertificateDetail_NotBefore, &sCertificateDetail_NotAfter, &sCertificateDetail_KeyAlgorithm, &sCertificateDetail_SignatureAlgorithm, &sCertificateDetail_InUseBy, &sCertificateDetail_FailureReason, &sCertificateDetail_Type, &sCertificateDetail_RenewalSummary, &sCertificateDetail_KeyUsages, &sCertificateDetail_ExtendedKeyUsages, &sCertificateDetail_CertificateAuthorityArn, &sCertificateDetail_RenewalEligibility, &sCertificateDetail_Options, &sCertificateDetail_UpdateSummary, &sCertificateDetail_CertificateKeyPairOrigin, &sCertificateDetail_AcmeEndpointArn, &sCertificateDetail_AcmeAccountId, &sCertificateDetail_CertificateUsage, &sCertificateDetail_RootHierarchyType}, Hash: &hCertificateDetail}
-var mCertificateExport = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateExport_ENABLED, &sCertificateExport_DISABLED}}
-var mCertificateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateFilter_CertificateArn, &sCertificateFilter_X509AttributeFilter, &sCertificateFilter_AcmCertificateMetadataFilter}}
-var mCertificateFilterStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateFilterStatement_And, &sCertificateFilterStatement_Or, &sCertificateFilterStatement_Not, &sCertificateFilterStatement_Filter}}
-var m_CertificateFilterStatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateFilterStatementList_member}}
-var mCertificateHealthSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateHealthSeverity_CRITICAL, &sCertificateHealthSeverity_HIGH, &sCertificateHealthSeverity_MEDIUM, &sCertificateHealthSeverity_LOW, &sCertificateHealthSeverity_INFORMATIONAL, &sCertificateHealthSeverity_HEALTHY, &sCertificateHealthSeverity_NOT_APPLICABLE, &sCertificateHealthSeverity_NOT_EVALUATED}}
-var mCertificateKeyPairOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateKeyPairOrigin_AWS_MANAGED, &sCertificateKeyPairOrigin_ACME, &sCertificateKeyPairOrigin_CUSTOMER_PROVIDED}}
-var m_CertificateKeyPairOrigins = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateKeyPairOrigins_member}}
-var mCertificateManagedBy = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateManagedBy_CLOUDFRONT}}
-var mCertificateMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateMetadata_AcmCertificateMetadata}}
-var mCertificateOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateOptions_CertificateTransparencyLoggingPreference, &sCertificateOptions_Export, &sCertificateOptions_ValidationMethod}}
-var mCertificateSearchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateSearchResult_CertificateArn, &sCertificateSearchResult_X509Attributes, &sCertificateSearchResult_CertificateMetadata}}
-var m_CertificateSearchResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateSearchResultList_member}}
-var mCertificateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateStatus_PENDING_VALIDATION, &sCertificateStatus_ISSUED, &sCertificateStatus_INACTIVE, &sCertificateStatus_EXPIRED, &sCertificateStatus_VALIDATION_TIMED_OUT, &sCertificateStatus_REVOKED, &sCertificateStatus_FAILED}}
-var m_CertificateStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateStatuses_member}}
-var mCertificateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateSummary_CertificateArn, &sCertificateSummary_DomainName, &sCertificateSummary_SubjectAlternativeNameSummaries, &sCertificateSummary_HasAdditionalSubjectAlternativeNames, &sCertificateSummary_Status, &sCertificateSummary_Type, &sCertificateSummary_KeyAlgorithm, &sCertificateSummary_KeyUsages, &sCertificateSummary_ExtendedKeyUsages, &sCertificateSummary_ExportOption, &sCertificateSummary_InUse, &sCertificateSummary_Exported, &sCertificateSummary_RenewalEligibility, &sCertificateSummary_NotBefore, &sCertificateSummary_NotAfter, &sCertificateSummary_CreatedAt, &sCertificateSummary_IssuedAt, &sCertificateSummary_ImportedAt, &sCertificateSummary_RevokedAt, &sCertificateSummary_ManagedBy, &sCertificateSummary_CertificateKeyPairOrigin, &sCertificateSummary_CertificateUsage, &sCertificateSummary_RootHierarchyType}, Hash: &hCertificateSummary}
-var m_CertificateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateSummaryList_member}}
-var mCertificateTransparencyLoggingPreference = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateTransparencyLoggingPreference_ENABLED, &sCertificateTransparencyLoggingPreference_DISABLED}}
-var mCertificateType = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateType_IMPORTED, &sCertificateType_AMAZON_ISSUED, &sCertificateType_PRIVATE}}
-var mCertificateUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateUsage_CLIENT_AND_SERVER_AUTH, &sCertificateUsage_CLIENT_AUTH_ONLY}}
-var mCommonNameFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCommonNameFilter_Value, &sCommonNameFilter_ComparisonOperator}}
-var mComparisonOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sComparisonOperator_CONTAINS, &sComparisonOperator_EQUALS}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var m_ContactList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContactList_member}}
-var mCustomAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomAttribute_ObjectIdentifier, &sCustomAttribute_Value}}
-var m_CustomAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomAttributeList_member}}
-var mDistinguishedName = smithy.SchemaMembers{List: []*smithy.Schema{&sDistinguishedName_CommonName, &sDistinguishedName_DomainComponents, &sDistinguishedName_Country, &sDistinguishedName_CustomAttributes, &sDistinguishedName_DistinguishedNameQualifier, &sDistinguishedName_GenerationQualifier, &sDistinguishedName_GivenName, &sDistinguishedName_Initials, &sDistinguishedName_Locality, &sDistinguishedName_Organization, &sDistinguishedName_OrganizationalUnit, &sDistinguishedName_Pseudonym, &sDistinguishedName_SerialNumber, &sDistinguishedName_State, &sDistinguishedName_Surname, &sDistinguishedName_Title}, Hash: &hDistinguishedName}
-var mDnsNameFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsNameFilter_Value, &sDnsNameFilter_ComparisonOperator}}
-var mDnsPrevalidationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsPrevalidationDetails_DomainScope, &sDnsPrevalidationDetails_HostedZoneId, &sDnsPrevalidationDetails_ResourceRecord}}
-var mDnsPrevalidationOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsPrevalidationOptions_DomainScope, &sDnsPrevalidationOptions_HostedZoneId}}
-var mDnsValidationChallenge = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsValidationChallenge_ResourceRecord}}
-var m_DomainComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainComponentList_member}}
-var m_DomainList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainList_member}}
-var mDomainMatch = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainMatch_EQUALS, &sDomainMatch_IN_DOMAIN, &sDomainMatch_CONTAINS}}
-var mDomainPredicate = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainPredicate_Value, &sDomainPredicate_Match}}
-var mDomainScope = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainScope_ExactDomain, &sDomainScope_Subdomains, &sDomainScope_Wildcards}}
-var mDomainScopeOption = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainScopeOption_ENABLED, &sDomainScopeOption_DISABLED}}
-var mDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainStatus_PENDING_VALIDATION, &sDomainStatus_SUCCESS, &sDomainStatus_FAILED}}
-var mDomainValidation = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainValidation_DomainName, &sDomainValidation_ValidationEmails, &sDomainValidation_ValidationDomain, &sDomainValidation_ValidationStatus, &sDomainValidation_ResourceRecord, &sDomainValidation_HttpRedirect, &sDomainValidation_ValidationMethod}}
-var m_DomainValidationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainValidationList_member}}
-var mDomainValidationMethodUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainValidationMethodUpdateSummary_From, &sDomainValidationMethodUpdateSummary_To}}
-var mDomainValidationOption = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainValidationOption_DomainName, &sDomainValidationOption_ValidationDomain}}
-var m_DomainValidationOptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainValidationOptionList_member}}
-var mDomainValidationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainValidationSummary_DomainName, &sDomainValidationSummary_ActiveValidationConfiguration, &sDomainValidationSummary_RequestedValidationConfiguration}}
-var m_DomainValidationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainValidationSummaryList_member}}
-var mEmailValidationChallenge = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailValidationChallenge_ValidationEmails, &sEmailValidationChallenge_ValidationDomain}}
-var mExpiration = smithy.SchemaMembers{List: []*smithy.Schema{&sExpiration_Value, &sExpiration_Type}}
-var mExpiryEventsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExpiryEventsConfiguration_DaysBeforeExpiry}}
-var mExtendedKeyUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sExtendedKeyUsage_Name, &sExtendedKeyUsage_OID}}
-var m_ExtendedKeyUsageFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtendedKeyUsageFilterList_member}}
-var m_ExtendedKeyUsageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtendedKeyUsageList_member}}
-var mExtendedKeyUsageName = smithy.SchemaMembers{List: []*smithy.Schema{&sExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION, &sExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION, &sExtendedKeyUsageName_CODE_SIGNING, &sExtendedKeyUsageName_EMAIL_PROTECTION, &sExtendedKeyUsageName_TIME_STAMPING, &sExtendedKeyUsageName_OCSP_SIGNING, &sExtendedKeyUsageName_IPSEC_END_SYSTEM, &sExtendedKeyUsageName_IPSEC_TUNNEL, &sExtendedKeyUsageName_IPSEC_USER, &sExtendedKeyUsageName_ANY, &sExtendedKeyUsageName_NONE, &sExtendedKeyUsageName_CUSTOM}, Hash: &hExtendedKeyUsageName}
-var m_ExtendedKeyUsageNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtendedKeyUsageNames_member}}
-var mFailureDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureDetails_Reason, &sFailureDetails_Message}}
-var mFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureReason_NO_AVAILABLE_CONTACTS, &sFailureReason_ADDITIONAL_VERIFICATION_REQUIRED, &sFailureReason_DOMAIN_NOT_ALLOWED, &sFailureReason_INVALID_PUBLIC_DOMAIN, &sFailureReason_DOMAIN_VALIDATION_DENIED, &sFailureReason_CAA_ERROR, &sFailureReason_PCA_LIMIT_EXCEEDED, &sFailureReason_PCA_INVALID_ARN, &sFailureReason_PCA_INVALID_STATE, &sFailureReason_PCA_REQUEST_FAILED, &sFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION, &sFailureReason_PCA_RESOURCE_NOT_FOUND, &sFailureReason_PCA_INVALID_ARGS, &sFailureReason_PCA_INVALID_DURATION, &sFailureReason_PCA_ACCESS_DENIED, &sFailureReason_SLR_NOT_FOUND, &sFailureReason_OTHER}, Hash: &hFailureReason}
-var mFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sFilters_extendedKeyUsage, &sFilters_keyUsage, &sFilters_keyTypes, &sFilters_exportOption, &sFilters_managedBy}}
-var mFindingCounts = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingCounts_Critical, &sFindingCounts_High, &sFindingCounts_Medium, &sFindingCounts_Low, &sFindingCounts_Informational}}
-var mFindingReason = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingReason_USAGE_NOT_OBSERVABLE, &sFindingReason_EXPIRED_NOT_IN_USE, &sFindingReason_NOT_IN_USE}}
-var mFindingRuleId = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingRuleId_NO_VALID_CERTIFICATE, &sFindingRuleId_ACM_RENEWAL_OVERDUE, &sFindingRuleId_EXPIRING_SOON, &sFindingRuleId_NO_USAGE_EVIDENCE, &sFindingRuleId_EXPIRED_CERTIFICATE_IN_USE}}
-var mFindingScope = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingScope_Series}}
-var mFindingSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSeverity_CRITICAL, &sFindingSeverity_HIGH, &sFindingSeverity_MEDIUM, &sFindingSeverity_LOW, &sFindingSeverity_INFORMATIONAL}}
-var mGeneralName = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneralName_DirectoryName, &sGeneralName_DnsName, &sGeneralName_IpAddress, &sGeneralName_OtherName, &sGeneralName_RegisteredId, &sGeneralName_Rfc822Name, &sGeneralName_UniformResourceIdentifier}}
-var m_GeneralNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeneralNameList_member}}
-var mHttpRedirect = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpRedirect_RedirectFrom, &sHttpRedirect_RedirectTo}}
-var m_IdentityIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentityIdentifierList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_InUseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InUseList_member}}
-var mInvalidArgsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgsException_message}}
-var mInvalidArnException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArnException_message}}
-var mInvalidDomainValidationOptionsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidDomainValidationOptionsException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidStateException_message}}
-var mInvalidTagException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTagException_message}}
-var mInventoryAggregate = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryAggregate_EXPIRY_WINDOW, &sInventoryAggregate_ISSUANCE_TYPE, &sInventoryAggregate_REGION, &sInventoryAggregate_IN_USE, &sInventoryAggregate_KEY_ALGORITHM, &sInventoryAggregate_HIGHEST_FINDING_SEVERITY}}
-var mInventoryAggregateGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryAggregateGroup_Value, &sInventoryAggregateGroup_Count, &sInventoryAggregateGroup_MinDays, &sInventoryAggregateGroup_MaxDays}}
-var m_InventoryAggregateGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryAggregateGroupList_member}}
-var mInventoryAggregateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryAggregateRequest_ExpiryWindow, &sInventoryAggregateRequest_IssuanceType, &sInventoryAggregateRequest_Region, &sInventoryAggregateRequest_InUse, &sInventoryAggregateRequest_KeyAlgorithm, &sInventoryAggregateRequest_HighestFindingSeverity}}
-var m_InventoryAggregateRequestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryAggregateRequestList_member}}
-var mInventoryAggregateResult = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryAggregateResult_Aggregate, &sInventoryAggregateResult_Status, &sInventoryAggregateResult_UpdatedAt, &sInventoryAggregateResult_Groups, &sInventoryAggregateResult_OtherCount, &sInventoryAggregateResult_CertificateTypeGroups}}
-var m_InventoryAggregateResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryAggregateResultList_member}}
-var mInventoryAggregateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryAggregateStatus_COMPLETE, &sInventoryAggregateStatus_FAILED}}
-var mInventoryAssociationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryAssociationStatus_CURRENT, &sInventoryAssociationStatus_REPLACED}}
-var mInventoryCertificate = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryCertificate_Identifier, &sInventoryCertificate_MaterialType, &sInventoryCertificate_Validity, &sInventoryCertificate_Identity, &sInventoryCertificate_UsageCount, &sInventoryCertificate_FindingCounts, &sInventoryCertificate_X509Details, &sInventoryCertificate_HighestFindingSeverity, &sInventoryCertificate_RelatedResourceCount}, Hash: &hInventoryCertificate}
-var mInventoryCertificateIdentity = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryCertificateIdentity_Subject, &sInventoryCertificateIdentity_Identifiers, &sInventoryCertificateIdentity_HasAdditionalIdentifiers}}
-var m_InventoryCertificateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryCertificateList_member}}
-var mInventoryCertificateType = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryCertificateType_PUBLIC_TLS, &sInventoryCertificateType_PRIVATE_TLS, &sInventoryCertificateType_ACME, &sInventoryCertificateType_IMPORTED, &sInventoryCertificateType_OTHER}}
-var mInventoryCertificateTypeGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryCertificateTypeGroup_CertificateType, &sInventoryCertificateTypeGroup_CertificateCount, &sInventoryCertificateTypeGroup_Groups}}
-var m_InventoryCertificateTypeGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryCertificateTypeGroupList_member}}
-var mInventoryConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryConfiguration_RegionalScope, &sInventoryConfiguration_AccountScope, &sInventoryConfiguration_DataRetentionDays, &sInventoryConfiguration_Status, &sInventoryConfiguration_ProvisioningStatus, &sInventoryConfiguration_ProvisioningStatusReason, &sInventoryConfiguration_HomeRegion, &sInventoryConfiguration_LifecycleManagement, &sInventoryConfiguration_ExpiryNotification, &sInventoryConfiguration_LastDeliveryStatus, &sInventoryConfiguration_InventoryTierConfiguration}, Hash: &hInventoryConfiguration}
-var mInventoryExpiryNotification = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryExpiryNotification_Enabled, &sInventoryExpiryNotification_Channel, &sInventoryExpiryNotification_TopicArn, &sInventoryExpiryNotification_LeadTimeDays, &sInventoryExpiryNotification_Frequency}}
-var mInventoryFilterPredicate = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryFilterPredicate_Identifier, &sInventoryFilterPredicate_MaterialType, &sInventoryFilterPredicate_AccountId, &sInventoryFilterPredicate_Region, &sInventoryFilterPredicate_IssuanceType, &sInventoryFilterPredicate_KeyAlgorithm, &sInventoryFilterPredicate_UsageStatus, &sInventoryFilterPredicate_Issuer, &sInventoryFilterPredicate_Domain, &sInventoryFilterPredicate_NotAfter, &sInventoryFilterPredicate_RelatedResourceType, &sInventoryFilterPredicate_HighestFindingSeverity, &sInventoryFilterPredicate_AcmCertificateArn, &sInventoryFilterPredicate_PcaCertificateArn, &sInventoryFilterPredicate_PcaCertificateAuthorityArn, &sInventoryFilterPredicate_IssuerWords, &sInventoryFilterPredicate_SignatureAlgorithm}, Hash: &hInventoryFilterPredicate}
-var mInventoryFilterStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryFilterStatement_And, &sInventoryFilterStatement_Or, &sInventoryFilterStatement_Not, &sInventoryFilterStatement_Filter}}
-var m_InventoryFilterStatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryFilterStatementList_member}}
-var mInventoryFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryFinding_FindingId, &sInventoryFinding_CertificateIdentifier, &sInventoryFinding_RuleId, &sInventoryFinding_Severity, &sInventoryFinding_Scope, &sInventoryFinding_Reason, &sInventoryFinding_Expected, &sInventoryFinding_Actual, &sInventoryFinding_Remediation, &sInventoryFinding_EvaluatedAt}, Hash: &hInventoryFinding}
-var m_InventoryFindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryFindingList_member}}
-var mInventoryHighestFindingSeverityGroupBy = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE}}
-var mInventoryHighestFindingSeverityOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryHighestFindingSeverityOptions_GroupBy}}
-var mInventoryKeyAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryKeyAlgorithm_RSA_1024, &sInventoryKeyAlgorithm_RSA_2048, &sInventoryKeyAlgorithm_RSA_3072, &sInventoryKeyAlgorithm_RSA_4096, &sInventoryKeyAlgorithm_EC_PRIME256V1, &sInventoryKeyAlgorithm_EC_SECP384R1, &sInventoryKeyAlgorithm_EC_SECP521R1, &sInventoryKeyAlgorithm_ED25519, &sInventoryKeyAlgorithm_ED448, &sInventoryKeyAlgorithm_OTHER}, Hash: &hInventoryKeyAlgorithm}
-var mInventoryNotificationChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryNotificationChannel_SNS}}
-var mInventoryNotificationDeliveryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryNotificationDeliveryStatus_Status, &sInventoryNotificationDeliveryStatus_UpdatedAt, &sInventoryNotificationDeliveryStatus_Message}}
-var mInventoryNotificationDeliveryStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION, &sInventoryNotificationDeliveryStatusCode_VERIFIED, &sInventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED, &sInventoryNotificationDeliveryStatusCode_DELIVERED, &sInventoryNotificationDeliveryStatusCode_DELIVERY_FAILED}}
-var mInventoryNotificationFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryNotificationFrequency_ONCE, &sInventoryNotificationFrequency_DAILY, &sInventoryNotificationFrequency_WEEKLY}}
-var mInventoryRelatedResource = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryRelatedResource_ResourceType, &sInventoryRelatedResource_ResourceArn, &sInventoryRelatedResource_IssuanceType, &sInventoryRelatedResource_AssociationStatus, &sInventoryRelatedResource_Metadata}}
-var m_InventoryRelatedResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryRelatedResourceList_member}}
-var mInventoryRelatedResourceMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryRelatedResourceMetadata_AcmCertificate, &sInventoryRelatedResourceMetadata_PcaCertificateAuthority}}
-var mInventorySortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sInventorySortOrder_ASCENDING, &sInventorySortOrder_DESCENDING}}
-var mInventoryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryStatus_ENABLED, &sInventoryStatus_DISABLED}}
-var mInventoryTier = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryTier_ESSENTIALS, &sInventoryTier_PRO}}
-var mInventoryTierConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryTierConfiguration_Tier, &sInventoryTierConfiguration_Status, &sInventoryTierConfiguration_ScheduledChange}}
-var mInventoryTierScheduledChange = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryTierScheduledChange_Tier, &sInventoryTierScheduledChange_EffectiveAt}}
-var mInventoryTierStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryTierStatus_PENDING, &sInventoryTierStatus_ACTIVE}}
-var mInventoryTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryTimeRange_After, &sInventoryTimeRange_Before}}
-var mInventoryUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryUsage_CertificateIdentifier, &sInventoryUsage_Target, &sInventoryUsage_LastObservedAt, &sInventoryUsage_AccountId, &sInventoryUsage_Region, &sInventoryUsage_AgentReported}}
-var m_InventoryUsageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InventoryUsageList_member}}
-var mInventoryUsageStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryUsageStatus_IN_USE, &sInventoryUsageStatus_NOT_IN_USE}}
-var mInventoryX509Details = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryX509Details_Issuer, &sInventoryX509Details_SerialNumber, &sInventoryX509Details_NotBefore, &sInventoryX509Details_NotAfter, &sInventoryX509Details_SubjectAlternativeNames, &sInventoryX509Details_KeyAlgorithm, &sInventoryX509Details_IssuanceType, &sInventoryX509Details_SignatureAlgorithm, &sInventoryX509Details_KeySizeBits}, Hash: &hInventoryX509Details}
-var mIssuanceType = smithy.SchemaMembers{List: []*smithy.Schema{&sIssuanceType_AMAZON_ISSUED, &sIssuanceType_PRIVATE_CA_ISSUED, &sIssuanceType_IMPORTED, &sIssuanceType_EXTERNAL, &sIssuanceType_PRIVATE_CA_DIRECT}}
-var mKeyAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyAlgorithm_RSA_1024, &sKeyAlgorithm_RSA_2048, &sKeyAlgorithm_RSA_3072, &sKeyAlgorithm_RSA_4096, &sKeyAlgorithm_EC_prime256v1, &sKeyAlgorithm_EC_secp384r1, &sKeyAlgorithm_EC_secp521r1}}
-var m_KeyAlgorithmList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyAlgorithmList_member}}
-var mKeyUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyUsage_Name}}
-var m_KeyUsageFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyUsageFilterList_member}}
-var m_KeyUsageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyUsageList_member}}
-var mKeyUsageName = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyUsageName_DIGITAL_SIGNATURE, &sKeyUsageName_NON_REPUDATION, &sKeyUsageName_KEY_ENCIPHERMENT, &sKeyUsageName_DATA_ENCIPHERMENT, &sKeyUsageName_KEY_AGREEMENT, &sKeyUsageName_CERTIFICATE_SIGNING, &sKeyUsageName_CRL_SIGNING, &sKeyUsageName_ENCHIPER_ONLY, &sKeyUsageName_DECIPHER_ONLY, &sKeyUsageName_ANY, &sKeyUsageName_CUSTOM}, Hash: &hKeyUsageName}
-var m_KeyUsageNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyUsageNames_member}}
-var mLifecycleManagement = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecycleManagement_Status}}
-var mLifecycleManagementConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecycleManagementConfiguration_Status, &sLifecycleManagementConfiguration_ProvisioningStatus, &sLifecycleManagementConfiguration_ProvisioningStatusReason}}
-var mLifecycleManagementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecycleManagementStatus_ENABLED, &sLifecycleManagementStatus_DISABLED}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mMaterialType = smithy.SchemaMembers{List: []*smithy.Schema{&sMaterialType_X509_CERTIFICATE}}
-var m_OrganizationalUnitIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitIdList_member}}
-var mOtherName = smithy.SchemaMembers{List: []*smithy.Schema{&sOtherName_ObjectIdentifier, &sOtherName_Value}}
-var mPrevalidationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPrevalidationDetails_DnsPrevalidation}}
-var mPrevalidationOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sPrevalidationOptions_DnsPrevalidation}}
-var mPrevalidationType = smithy.SchemaMembers{List: []*smithy.Schema{&sPrevalidationType_DNS_PREVALIDATION}}
-var mPrivateCaCertificateAuthorityArnPredicate = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCertificateAuthorityArnPredicate_Value, &sPrivateCaCertificateAuthorityArnPredicate_Relationship}}
-var mPrivateCaCertificateAuthorityRelationship = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCertificateAuthorityRelationship_ISSUED_BY, &sPrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE}}
-var mPrivateCaCertificateAuthorityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCertificateAuthorityStatus_CREATING, &sPrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE, &sPrivateCaCertificateAuthorityStatus_ACTIVE, &sPrivateCaCertificateAuthorityStatus_DELETED, &sPrivateCaCertificateAuthorityStatus_DISABLED, &sPrivateCaCertificateAuthorityStatus_EXPIRED, &sPrivateCaCertificateAuthorityStatus_FAILED}}
-var mPrivateCaCertificateAuthorityType = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCertificateAuthorityType_ROOT, &sPrivateCaCertificateAuthorityType_SUBORDINATE}}
-var mPrivateCaCertificateAuthorityUsageMode = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE, &sPrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE}}
-var mPrivateCaCrlConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCrlConfiguration_Enabled, &sPrivateCaCrlConfiguration_ExpirationInDays, &sPrivateCaCrlConfiguration_CustomCname, &sPrivateCaCrlConfiguration_S3ObjectAcl, &sPrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration, &sPrivateCaCrlConfiguration_CrlType, &sPrivateCaCrlConfiguration_CustomPath}}
-var mPrivateCaCrlDistributionPointExtensionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension}}
-var mPrivateCaCrlType = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaCrlType_COMPLETE, &sPrivateCaCrlType_PARTITIONED}}
-var mPrivateCaKeyStorageSecurityStandard = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER, &sPrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER, &sPrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER}}
-var mPrivateCaMetadataCertificateAuthority = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaMetadataCertificateAuthority_UpdatedAt, &sPrivateCaMetadataCertificateAuthority_Status, &sPrivateCaMetadataCertificateAuthority_Type, &sPrivateCaMetadataCertificateAuthority_UsageMode, &sPrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard, &sPrivateCaMetadataCertificateAuthority_Serial, &sPrivateCaMetadataCertificateAuthority_NotBefore, &sPrivateCaMetadataCertificateAuthority_NotAfter, &sPrivateCaMetadataCertificateAuthority_CreatedAt, &sPrivateCaMetadataCertificateAuthority_LastStateChangeAt, &sPrivateCaMetadataCertificateAuthority_RestorableUntil}, Hash: &hPrivateCaMetadataCertificateAuthority}
-var mPrivateCaMetadataCertificateAuthorityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaMetadataCertificateAuthorityStatus_CREATING, &sPrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE, &sPrivateCaMetadataCertificateAuthorityStatus_ACTIVE, &sPrivateCaMetadataCertificateAuthorityStatus_DELETED, &sPrivateCaMetadataCertificateAuthorityStatus_DISABLED, &sPrivateCaMetadataCertificateAuthorityStatus_EXPIRED, &sPrivateCaMetadataCertificateAuthorityStatus_FAILED}}
-var mPrivateCaOcspConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaOcspConfiguration_Enabled, &sPrivateCaOcspConfiguration_OcspCustomCname}}
-var mPrivateCaRevocationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaRevocationConfiguration_CrlConfiguration, &sPrivateCaRevocationConfiguration_OcspConfiguration}}
-var mPrivateCaRevocationReason = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaRevocationReason_UNSPECIFIED, &sPrivateCaRevocationReason_KEY_COMPROMISE, &sPrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE, &sPrivateCaRevocationReason_AFFILIATION_CHANGED, &sPrivateCaRevocationReason_SUPERSEDED, &sPrivateCaRevocationReason_CESSATION_OF_OPERATION, &sPrivateCaRevocationReason_PRIVILEGE_WITHDRAWN, &sPrivateCaRevocationReason_A_A_COMPROMISE}}
-var mPrivateCaS3ObjectAcl = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateCaS3ObjectAcl_PUBLIC_READ, &sPrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL}}
-var mProvisioningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningStatus_ENABLING, &sProvisioningStatus_ENABLED, &sProvisioningStatus_DISABLING, &sProvisioningStatus_DISABLED, &sProvisioningStatus_FAILED}}
-var mProvisioningStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningStatusReason_Code, &sProvisioningStatusReason_Message}}
-var mProvisioningStatusReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED, &sProvisioningStatusReasonCode_INTERNAL_FAILURE}}
-var mPublicCertificateAuthority = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicCertificateAuthority_AllowedKeyAlgorithms}}
-var mPublicKeyAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicKeyAlgorithm_RSA_2048, &sPublicKeyAlgorithm_EC_PRIME256_V1, &sPublicKeyAlgorithm_EC_SECP384_R1}}
-var m_PublicKeyAlgorithmList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PublicKeyAlgorithmList_member}}
-var mRecordType = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordType_CNAME}}
-var mRegionalScope = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionalScope_Mode, &sRegionalScope_Regions}}
-var mRegionalScopeMode = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionalScopeMode_ALL_REGIONS, &sRegionalScopeMode_INCLUDE, &sRegionalScopeMode_EXCLUDE}}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mRelatedResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sRelatedResourceType_ACM_CERTIFICATE, &sRelatedResourceType_PCA_CERTIFICATE, &sRelatedResourceType_PCA_CERTIFICATE_AUTHORITY}}
-var mRenewalEligibility = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewalEligibility_ELIGIBLE, &sRenewalEligibility_INELIGIBLE}}
-var mRenewalStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewalStatus_PENDING_AUTO_RENEWAL, &sRenewalStatus_PENDING_VALIDATION, &sRenewalStatus_SUCCESS, &sRenewalStatus_FAILED}}
-var mRenewalSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewalSummary_RenewalStatus, &sRenewalSummary_DomainValidationOptions, &sRenewalSummary_RenewalStatusReason, &sRenewalSummary_UpdatedAt}}
-var mRequestInProgressException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestInProgressException_message}}
-var mResourceIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceIdentifier_ResourceType, &sResourceIdentifier_Value}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResourceRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceRecord_Name, &sResourceRecord_Type, &sResourceRecord_Value}}
-var mRevocationReason = smithy.SchemaMembers{List: []*smithy.Schema{&sRevocationReason_UNSPECIFIED, &sRevocationReason_KEY_COMPROMISE, &sRevocationReason_CA_COMPROMISE, &sRevocationReason_AFFILIATION_CHANGED, &sRevocationReason_SUPERCEDED, &sRevocationReason_SUPERSEDED, &sRevocationReason_CESSATION_OF_OPERATION, &sRevocationReason_CERTIFICATE_HOLD, &sRevocationReason_REMOVE_FROM_CRL, &sRevocationReason_PRIVILEGE_WITHDRAWN, &sRevocationReason_A_A_COMPROMISE}, Hash: &hRevocationReason}
-var mRootHierarchyType = smithy.SchemaMembers{List: []*smithy.Schema{&sRootHierarchyType_N2_AMAZON_MANAGED, &sRootHierarchyType_N2_SFG2_AMAZON_MANAGED}}
-var m_RootHierarchyTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_RootHierarchyTypes_member}}
-var mSearchCertificatesSortBy = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCertificatesSortBy_CREATED_AT, &sSearchCertificatesSortBy_NOT_AFTER, &sSearchCertificatesSortBy_STATUS, &sSearchCertificatesSortBy_RENEWAL_STATUS, &sSearchCertificatesSortBy_EXPORTED, &sSearchCertificatesSortBy_IN_USE, &sSearchCertificatesSortBy_NOT_BEFORE, &sSearchCertificatesSortBy_KEY_ALGORITHM, &sSearchCertificatesSortBy_TYPE, &sSearchCertificatesSortBy_CERTIFICATE_ARN, &sSearchCertificatesSortBy_COMMON_NAME, &sSearchCertificatesSortBy_REVOKED_AT, &sSearchCertificatesSortBy_RENEWAL_ELIGIBILITY, &sSearchCertificatesSortBy_ISSUED_AT, &sSearchCertificatesSortBy_MANAGED_BY, &sSearchCertificatesSortBy_EXPORT_OPTION, &sSearchCertificatesSortBy_VALIDATION_METHOD, &sSearchCertificatesSortBy_IMPORTED_AT, &sSearchCertificatesSortBy_ACME_ENDPOINT_ARN, &sSearchCertificatesSortBy_ACME_ACCOUNT_ID, &sSearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN}, Hash: &hSearchCertificatesSortBy}
-var mSearchCertificatesSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCertificatesSortOrder_ASCENDING, &sSearchCertificatesSortOrder_DESCENDING}}
-var mSeriesFindingContext = smithy.SchemaMembers{List: []*smithy.Schema{&sSeriesFindingContext_CertificateArn, &sSeriesFindingContext_AccountId, &sSeriesFindingContext_Region}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSortBy = smithy.SchemaMembers{List: []*smithy.Schema{&sSortBy_CREATED_AT}}
-var mSortField = smithy.SchemaMembers{List: []*smithy.Schema{&sSortField_NOT_AFTER, &sSortField_NOT_BEFORE, &sSortField_USAGE_COUNT, &sSortField_SUBJECT, &sSortField_HIGHEST_FINDING_SEVERITY}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mSubjectAlternativeNameFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectAlternativeNameFilter_DnsName}}
-var m_SubjectAlternativeNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubjectAlternativeNameList_member}}
-var mSubjectFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectFilter_CommonName}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTagPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagPolicyException_message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_throttlingReasons}}
-var mThrottlingReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingReason_reason, &sThrottlingReason_resource}}
-var m_ThrottlingReasonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThrottlingReasonList_member}}
-var mTimestampRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTimestampRange_Start, &sTimestampRange_End}}
-var mTimeType = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeType_MINUTES, &sTimeType_HOURS, &sTimeType_DAYS}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message}}
-var mTotalCountRelation = smithy.SchemaMembers{List: []*smithy.Schema{&sTotalCountRelation_EXACT, &sTotalCountRelation_AT_LEAST}}
-var mUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStatus_PENDING_DOMAIN_VALIDATION, &sUpdateStatus_SUCCESS, &sUpdateStatus_FAILED}}
-var mUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSummary_Status, &sUpdateSummary_Type, &sUpdateSummary_DomainValidationMethodUpdateSummary, &sUpdateSummary_RequestedAt, &sUpdateSummary_UpdatedAt}}
-var mUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateType_DOMAIN_VALIDATION_METHOD}}
-var mUsageTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageTarget_Arn, &sUsageTarget_ResourceIdentifier}}
-var mUsageTargetResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageTargetResourceType_HOST, &sUsageTargetResourceType_EKS_POD}}
-var mValidationChallenge = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationChallenge_EmailValidationChallenge, &sValidationChallenge_DnsValidationChallenge}}
-var mValidationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationConfiguration_ValidationMethod, &sValidationConfiguration_ValidationChallenge, &sValidationConfiguration_ValidationStatus}}
-var m_ValidationEmailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationEmailList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mValidationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationMethod_EMAIL, &sValidationMethod_DNS, &sValidationMethod_HTTP}}
-var mValidityWindow = smithy.SchemaMembers{List: []*smithy.Schema{&sValidityWindow_NotBefore, &sValidityWindow_NotAfter}}
-var mX509AttributeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sX509AttributeFilter_Subject, &sX509AttributeFilter_SubjectAlternativeName, &sX509AttributeFilter_ExtendedKeyUsage, &sX509AttributeFilter_KeyUsage, &sX509AttributeFilter_KeyAlgorithm, &sX509AttributeFilter_SerialNumber, &sX509AttributeFilter_NotAfter, &sX509AttributeFilter_NotBefore}}
-var mX509Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&sX509Attributes_Issuer, &sX509Attributes_Subject, &sX509Attributes_SubjectAlternativeNames, &sX509Attributes_ExtendedKeyUsages, &sX509Attributes_KeyAlgorithm, &sX509Attributes_KeyUsages, &sX509Attributes_SerialNumber, &sX509Attributes_NotAfter, &sX509Attributes_NotBefore}, Hash: &hX509Attributes}
-var mAddTagsToCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsToCertificateRequest_CertificateArn, &sAddTagsToCertificateRequest_Tags}}
-var mCreateAcmeDomainValidationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAcmeDomainValidationRequest_IdempotencyToken, &sCreateAcmeDomainValidationRequest_AcmeEndpointArn, &sCreateAcmeDomainValidationRequest_DomainName, &sCreateAcmeDomainValidationRequest_PrevalidationOptions, &sCreateAcmeDomainValidationRequest_Tags}}
-var mCreateAcmeDomainValidationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAcmeDomainValidationResponse_AcmeDomainValidationArn}}
-var mCreateAcmeEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAcmeEndpointRequest_IdempotencyToken, &sCreateAcmeEndpointRequest_AuthorizationBehavior, &sCreateAcmeEndpointRequest_Contact, &sCreateAcmeEndpointRequest_CertificateAuthority, &sCreateAcmeEndpointRequest_Tags, &sCreateAcmeEndpointRequest_CertificateTags}}
-var mCreateAcmeEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAcmeEndpointResponse_AcmeEndpointArn}}
-var mCreateAcmeExternalAccountBindingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAcmeExternalAccountBindingRequest_IdempotencyToken, &sCreateAcmeExternalAccountBindingRequest_AcmeEndpointArn, &sCreateAcmeExternalAccountBindingRequest_RoleArn, &sCreateAcmeExternalAccountBindingRequest_Expiration, &sCreateAcmeExternalAccountBindingRequest_Tags}}
-var mCreateAcmeExternalAccountBindingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAcmeExternalAccountBindingResponse_ExternalAccountBinding}}
-var mDeleteAcmeDomainValidationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAcmeDomainValidationRequest_AcmeDomainValidationArn}}
-var mDeleteAcmeEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAcmeEndpointRequest_AcmeEndpointArn}}
-var mDeleteAcmeExternalAccountBindingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn}}
-var mDeleteCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCertificateRequest_CertificateArn}}
-var mDeleteMemberCertificateAuthorityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMemberCertificateAuthorityInput_CertificateAuthorityArn, &sDeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays}}
-var mDeleteMemberCertificateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMemberCertificateInput_CertificateArn}}
-var mDescribeAcmeAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeAccountRequest_AcmeEndpointArn, &sDescribeAcmeAccountRequest_AccountUrl}}
-var mDescribeAcmeAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeAccountResponse_AcmeAccount}}
-var mDescribeAcmeDomainValidationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeDomainValidationRequest_AcmeDomainValidationArn}}
-var mDescribeAcmeDomainValidationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeDomainValidationResponse_AcmeDomainValidation}}
-var mDescribeAcmeEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeEndpointRequest_AcmeEndpointArn}}
-var mDescribeAcmeEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeEndpointResponse_AcmeEndpoint}}
-var mDescribeAcmeExternalAccountBindingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn}}
-var mDescribeAcmeExternalAccountBindingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding}}
-var mDescribeCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCertificateRequest_CertificateArn}}
-var mDescribeCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCertificateResponse_Certificate}}
-var mExportCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExportCertificateRequest_CertificateArn, &sExportCertificateRequest_Passphrase}}
-var mExportCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExportCertificateResponse_Certificate, &sExportCertificateResponse_CertificateChain, &sExportCertificateResponse_PrivateKey}}
-var mGetAccountConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountConfigurationResponse_ExpiryEvents}}
-var mGetAcmeExternalAccountBindingCredentialsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn}}
-var mGetAcmeExternalAccountBindingCredentialsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAcmeExternalAccountBindingCredentialsResponse_KeyId, &sGetAcmeExternalAccountBindingCredentialsResponse_MacKey}}
-var mGetCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCertificateRequest_CertificateArn}}
-var mGetCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCertificateResponse_Certificate, &sGetCertificateResponse_CertificateChain}}
-var mGetInventoryConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInventoryConfigurationOutput_Configuration}}
-var mGetInventoryInsightsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInventoryInsightsInput_RequestedAggregates}}
-var mGetInventoryInsightsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInventoryInsightsOutput_CertificateCount, &sGetInventoryInsightsOutput_UpdatedAt, &sGetInventoryInsightsOutput_Aggregates}}
-var mImportCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportCertificateRequest_CertificateArn, &sImportCertificateRequest_Certificate, &sImportCertificateRequest_PrivateKey, &sImportCertificateRequest_CertificateChain, &sImportCertificateRequest_Tags}}
-var mImportCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportCertificateResponse_CertificateArn}}
-var mListAcmeAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeAccountsRequest_NextToken, &sListAcmeAccountsRequest_MaxResults, &sListAcmeAccountsRequest_AcmeEndpointArn}}
-var mListAcmeAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeAccountsResponse_AcmeAccounts, &sListAcmeAccountsResponse_NextToken}}
-var mListAcmeDomainValidationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeDomainValidationsRequest_NextToken, &sListAcmeDomainValidationsRequest_MaxResults, &sListAcmeDomainValidationsRequest_AcmeEndpointArn}}
-var mListAcmeDomainValidationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeDomainValidationsResponse_AcmeDomainValidations, &sListAcmeDomainValidationsResponse_NextToken}}
-var mListAcmeEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeEndpointsRequest_NextToken, &sListAcmeEndpointsRequest_MaxResults}}
-var mListAcmeEndpointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeEndpointsResponse_AcmeEndpoints, &sListAcmeEndpointsResponse_NextToken}}
-var mListAcmeExternalAccountBindingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeExternalAccountBindingsRequest_NextToken, &sListAcmeExternalAccountBindingsRequest_MaxResults, &sListAcmeExternalAccountBindingsRequest_AcmeEndpointArn}}
-var mListAcmeExternalAccountBindingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAcmeExternalAccountBindingsResponse_ExternalAccountBindings, &sListAcmeExternalAccountBindingsResponse_NextToken}}
-var mListCertificateDomainValidationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificateDomainValidationsRequest_CertificateArn, &sListCertificateDomainValidationsRequest_NextToken, &sListCertificateDomainValidationsRequest_MaxItems}}
-var mListCertificateDomainValidationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificateDomainValidationsResponse_DomainValidationSummaryList, &sListCertificateDomainValidationsResponse_NextToken}}
-var mListCertificatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificatesRequest_CertificateStatuses, &sListCertificatesRequest_CertificateKeyPairOrigins, &sListCertificatesRequest_RootHierarchyTypes, &sListCertificatesRequest_Includes, &sListCertificatesRequest_NextToken, &sListCertificatesRequest_MaxItems, &sListCertificatesRequest_SortBy, &sListCertificatesRequest_SortOrder}}
-var mListCertificatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificatesResponse_NextToken, &sListCertificatesResponse_CertificateSummaryList}}
-var mListInventoryFindingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInventoryFindingsInput_CertificateIdentifier, &sListInventoryFindingsInput_Severity, &sListInventoryFindingsInput_MaxResults, &sListInventoryFindingsInput_NextToken}}
-var mListInventoryFindingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInventoryFindingsOutput_Findings, &sListInventoryFindingsOutput_HighestFindingSeverity, &sListInventoryFindingsOutput_NextToken, &sListInventoryFindingsOutput_TotalCount, &sListInventoryFindingsOutput_TotalCountRelation}}
-var mListInventoryRelatedResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInventoryRelatedResourcesInput_CertificateIdentifier, &sListInventoryRelatedResourcesInput_MaxResults, &sListInventoryRelatedResourcesInput_NextToken}}
-var mListInventoryRelatedResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInventoryRelatedResourcesOutput_RelatedResources, &sListInventoryRelatedResourcesOutput_NextToken, &sListInventoryRelatedResourcesOutput_TotalCount, &sListInventoryRelatedResourcesOutput_TotalCountRelation}}
-var mListInventoryUsagesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInventoryUsagesInput_CertificateIdentifier, &sListInventoryUsagesInput_MaxResults, &sListInventoryUsagesInput_NextToken}}
-var mListInventoryUsagesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInventoryUsagesOutput_Usages, &sListInventoryUsagesOutput_NextToken, &sListInventoryUsagesOutput_TotalCount, &sListInventoryUsagesOutput_TotalCountRelation}}
-var mListTagsForCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForCertificateRequest_CertificateArn}}
-var mListTagsForCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForCertificateResponse_Tags}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPutAccountConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountConfigurationRequest_ExpiryEvents, &sPutAccountConfigurationRequest_IdempotencyToken}}
-var mPutInventoryConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInventoryConfigurationInput_RegionalScope, &sPutInventoryConfigurationInput_AccountScope, &sPutInventoryConfigurationInput_DataRetentionDays, &sPutInventoryConfigurationInput_Status, &sPutInventoryConfigurationInput_LifecycleManagement, &sPutInventoryConfigurationInput_ExpiryNotification, &sPutInventoryConfigurationInput_InventoryTier}}
-var mPutInventoryConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInventoryConfigurationOutput_Configuration}}
-var mRemoveTagsFromCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsFromCertificateRequest_CertificateArn, &sRemoveTagsFromCertificateRequest_Tags}}
-var mRenewCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewCertificateRequest_CertificateArn}}
-var mRenewMemberCertificateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewMemberCertificateInput_CertificateArn}}
-var mRequestCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCertificateRequest_DomainName, &sRequestCertificateRequest_ValidationMethod, &sRequestCertificateRequest_SubjectAlternativeNames, &sRequestCertificateRequest_IdempotencyToken, &sRequestCertificateRequest_DomainValidationOptions, &sRequestCertificateRequest_Options, &sRequestCertificateRequest_CertificateAuthorityArn, &sRequestCertificateRequest_Tags, &sRequestCertificateRequest_KeyAlgorithm, &sRequestCertificateRequest_ManagedBy, &sRequestCertificateRequest_CertificateUsage, &sRequestCertificateRequest_RootHierarchyType}, Hash: &hRequestCertificateRequest}
-var mRequestCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCertificateResponse_CertificateArn}}
-var mResendValidationEmailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResendValidationEmailRequest_CertificateArn, &sResendValidationEmailRequest_Domain, &sResendValidationEmailRequest_ValidationDomain}}
-var mRestoreMemberCertificateAuthorityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreMemberCertificateAuthorityInput_CertificateAuthorityArn}}
-var mRevokeAcmeAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeAcmeAccountRequest_AcmeEndpointArn, &sRevokeAcmeAccountRequest_AccountUrl}}
-var mRevokeAcmeExternalAccountBindingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn}}
-var mRevokeCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeCertificateRequest_CertificateArn, &sRevokeCertificateRequest_RevocationReason}}
-var mRevokeCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeCertificateResponse_CertificateArn}}
-var mRevokeMemberCertificateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeMemberCertificateInput_CertificateArn, &sRevokeMemberCertificateInput_RevocationReason}}
-var mRevokeMemberCertificateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeMemberCertificateOutput_CertificateArn}}
-var mRevokeMemberIssuedCertificateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeMemberIssuedCertificateInput_CertificateAuthorityArn, &sRevokeMemberIssuedCertificateInput_CertificateSerial, &sRevokeMemberIssuedCertificateInput_RevocationReason}}
-var mSearchCertificatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCertificatesRequest_FilterStatement, &sSearchCertificatesRequest_MaxResults, &sSearchCertificatesRequest_NextToken, &sSearchCertificatesRequest_SortBy, &sSearchCertificatesRequest_SortOrder}}
-var mSearchCertificatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCertificatesResponse_Results, &sSearchCertificatesResponse_NextToken}}
-var mSearchInventoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchInventoryInput_Filter, &sSearchInventoryInput_SortBy, &sSearchInventoryInput_SortOrder, &sSearchInventoryInput_MaxResults, &sSearchInventoryInput_NextToken}}
-var mSearchInventoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchInventoryOutput_Certificates, &sSearchInventoryOutput_NextToken, &sSearchInventoryOutput_TotalCount, &sSearchInventoryOutput_TotalCountRelation}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateAcmeDomainValidationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAcmeDomainValidationRequest_AcmeDomainValidationArn, &sUpdateAcmeDomainValidationRequest_PrevalidationOptions}}
-var mUpdateAcmeEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAcmeEndpointRequest_AcmeEndpointArn, &sUpdateAcmeEndpointRequest_AuthorizationBehavior, &sUpdateAcmeEndpointRequest_Contact, &sUpdateAcmeEndpointRequest_CertificateAuthority}}
-var mUpdateCertificateOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCertificateOptionsRequest_CertificateArn, &sUpdateCertificateOptionsRequest_Options}}
-var mUpdateMemberCertificateAuthorityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMemberCertificateAuthorityInput_CertificateAuthorityArn, &sUpdateMemberCertificateAuthorityInput_Status, &sUpdateMemberCertificateAuthorityInput_RevocationConfiguration}}
-var mUpdateMemberCertificateOptionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMemberCertificateOptionsInput_CertificateArn, &sUpdateMemberCertificateOptionsInput_Options}}
+var mrhKV = l(&sxSnA)
+var me5n1 = l(&s9Uku)
+var mMev1 = l(&shV04, &sdgSr, &sWTXH)
+var mQSj1 = l(&sdfKy, &sX45f, &sOhbM)
+var mPqVG = l(&sJLAK, &sZVOW)
+var moCRV = l(&sdf7Z, &szYDT)
+var mCsyA = l(&sEenN, &s7tou)
+var mOcMy = l(&s6Oux, &sY0Kc, &s7VM0)
+var myjBP = l(&sk6Xj)
+var mm8vQ = lh(&hm8vQ, &s6ndm, &sEPxd, &s6irx, &sdAC1, &smxFn, &sX3P0, &sMpS6, &sfpbt, &sUvRz, &so12c, &s51NH, &soVyu, &szmgX, &sNmUW, &sVmBE, &sZmNa, &sp0qh, &sbV7D)
+var maAgf = lh(&haAgf, &sDHZK, &sSstc, &shJtU, &s9o5N, &sRbuI, &swFaq, &sBsZk, &sbqJk, &sPbIx, &s7Kc7, &s3LfE, &sQuS8)
+var mrExt = l(&sqrsn, &sifDE)
+var mLWWe = l(&suV3w, &s4vaJ, &s7Dgo, &sRixG, &sYjih, &siAz4, &sFYso)
+var mjl8P = l(&smUtz, &sozDF, &sBaKx)
+var mKCJi = l(&sVUrW, &sS3Y7, &szkFg, &sboSE, &sk5ET, &s6TSo)
+var mKdAF = l(&sh9fr)
+var mikND = l(&sK2ID, &sXDtd, &spSf4)
+var m0zWu = l(&sHhg3, &suuWG, &s2k9V, &sOxiA, &szEit, &s9exq)
+var miMFn = l(&sARoo)
+var mVTyA = l(&sTYL6, &sW6JM)
+var mEBAa = lh(&hEBAa, &sWQ4i, &sIjFD, &snV2d, &sXDbR, &slQED, &s494d, &sn6Tv, &seR9S, &sDW3P)
+var mshBM = lh(&hshBM, &s9OFe, &sK4wI, &sF7dY, &sBmYb, &sVyC7, &sYxqB, &spkmF, &sTEqE, &st9LZ)
+var mSrNx = l(&scTmT)
+var mkAMD = l(&sH9Rw, &sfEa1, &se2qQ, &s0vrY)
+var m4VSe = lh(&h4VSe, &swYOF, &sNzoz, &smNn4, &s7sxY, &stpvI, &samAh, &sYnVa, &sDq4v, &spQAZ)
+var mRI5K = lh(&hRI5K, &s620F, &sixhP, &sDsti, &sHLNX, &sbWtj, &s68BV, &sV9pL, &sDfxW, &syUiq, &sOwlA)
+var mEgGm = l(&sPGsW)
+var mrPf9 = l(&s0Mjq, &spQvt, &sKQMY, &sXtPd)
+var miJ9v = lh(&hiJ9v, &sezfK, &s8q1q, &s5sK1, &spfk6, &sZFd2, &sKarC, &sKLR3, &syKhe, &sOyOT, &sqDyP)
+var mcam5 = l(&s2qgX, &sQ2QW, &sRRRW, &s9uqh, &sStVS, &sJI8p, &sqgmF, &s62G6)
+var mX9NL = l(&spkiP)
+var mxI64 = l(&sosVr, &s94HD, &sLVNC, &sofuG, &s796S, &sLkUX, &s5CXA, &suXmG)
+var mZDsY = lh(&hZDsY, &sQinw, &stDqh, &s2KRN, &s5GqE, &sy0Y6, &sDVRx, &svxzr, &s67SP, &s2q41, &sLFCt, &sE90z, &sIg3d, &sXnfn, &syGDH, &sFOAN, &s5t7W, &sxoZb)
+var ml0Il = lh(&hl0Il, &snZIO, &s3Fvc, &sSpXO, &s05sJ, &sKAtl, &sjzZb, &sDDpt, &sINde, &slgcH, &ssvww, &szrr0, &soLqo, &sFRr2, &s0gRb, &saiCC, &syYBR, &sIrRe, &sHaX7, &s1pYq, &scNYm, &sLW4d)
+var mLST4 = l(&srZrB, &s3Owh)
+var mzAi8 = l(&s6QjG, &sIBXB)
+var mOt4B = lh(&hOt4B, &slPjf, &svt2T, &sQm33, &s5Mqb, &sWUCn, &sw6Wt, &sSwyh, &s5UQz, &sP8rT, &sFCD2, &skGRE)
+var mlCQX = l(&sJdMU, &sgMIC, &sP2Ml)
+var mvUlv = l(&sSMe7, &seQj9)
+var mpDHM = l(&sAAoi, &sHEqF, &sysOL, &sidFt)
+var mZ3EE = l(&sOZFU, &skxKi, &s25hB)
+var m9uhB = lh(&h9uhB, &spcE1, &sThSA, &s3glx, &sfBFM, &s2GXD, &syryj, &sPeSu, &sHKUv, &smaWG, &sTTcs, &sUOug)
+var mT5GX = l(&sPNUd, &sIbjK, &soZYh)
+var mSssC = l(&sqHQ3, &s60xa, &sTjST, &sgeXf)
+var mlnQ5 = l(&szmXL)
+var mZDt1 = l(&saoKZ, &sFW24, &sp0Vn)
+var mOrMl = l(&sIser)
+var mw3xa = l(&sPk5l, &sA4JK)
+var mPKgn = l(&sMBW2, &siZ1t)
+var mU1VD = l(&s91Z7)
+var mBpZM = lh(&hBpZM, &sBfZQ, &s6MI4, &szl4p, &sxPkO, &sKGoH, &sQ2s2, &sL2Lb, &sLLiP, &sC6Vx, &stlC6, &sBRj7, &sKXlk, &sqq9r, &sEOee, &s7d3s, &sggp6, &sppmf, &sGImA, &sSg9R, &sXFdP, &stdri, &sDScS, &sWuw0, &sf7RG, &s7VCW, &sD4OY, &s96ER, &squd3, &sLsSI, &sEzKH, &snGPM, &smS4p, &sAD8B)
+var mQjS9 = l(&sFvjB, &s6XP7)
+var mK7cK = l(&sJbcz, &sRLhJ, &ssaKC)
+var mvUv3 = l(&sBkNF, &sS7F6, &ssLch, &sS5xN)
+var m5Udy = l(&sxZIJ)
+var mf4fj = l(&sMK8f, &sNHp6, &s769r, &sCHGz, &sU7cD, &s8R5r, &s8K1d, &svcBq)
+var mIUCn = l(&sooOf, &svldt, &sG4XX)
+var m6CPo = l(&sJ6PN)
+var mbiXx = l(&s7PwF)
+var mI8yW = l(&sL494)
+var mOvhu = l(&sh4ng, &sOZIP, &sDihy)
+var m5Fzq = l(&sfg2N, &snu3Y, &s6f21)
+var mLig2 = l(&s6z5D)
+var mWCko = l(&s8Qrd, &sXY46, &szUcm, &sPQDj, &suUDe, &ssp5V, &s7HqK)
+var mbpPa = l(&sTofZ)
+var mdZC9 = lh(&hdZC9, &s0fIW, &sgZAW, &sm1AL, &s4uOV, &sneiu, &sSqwb, &sMyLX, &sduzO, &s0APX, &sJ1Yl, &swBal, &sVXJJ, &sCsy4, &shpMQ, &sFWRz, &s9sCJ, &sDj0P, &siyBc, &sdFIE, &scSTn, &sadHu, &sHxcv, &slXMr)
+var maS0V = l(&sL0Jd)
+var mMdkx = l(&sxSoG, &sl3gV)
+var mApBQ = l(&sXLJq, &sQtMJ, &sylAX)
+var mDD7A = l(&slTOp, &suymJ)
+var mKe7O = l(&svEwD, &sj8HR)
+var mbUk0 = l(&sLUuy, &sxbDF)
+var mrXRE = l(&sXdI4)
+var mk8l1 = l(&sLpWh)
+var m96hF = l(&sZtIz, &sFySm)
+var mP1ov = l(&sz9bM)
+var mN4rl = lh(&hN4rl, &sfj6V, &spNFZ, &sYCdb, &sgBQw, &sMdrJ, &sL91O, &sv3HX, &sFWsk, &sAsGb, &sD4Bg, &smqYh, &s5QW9, &sUMbm, &s2YjZ, &sgMjw, &sFgfB)
+var m85Jl = l(&seH0L, &sbdsZ)
+var m3RXh = l(&s7I5y, &sk1xx, &sy0Hw)
+var mHHkp = l(&sqxOA, &syh08)
+var mgb3L = l(&sGES3)
+var mji7Z = l(&swvH3)
+var mDVC0 = l(&sQId8)
+var mXhSS = l(&sCEnu, &s9BCa, &svwtF)
+var mvoUV = l(&sqb53, &s5SYP)
+var mWm2x = l(&s6mZi, &s9rGB, &smIHN)
+var mQgCJ = l(&sr3WZ, &sEHuK)
+var m1DPe = l(&s86hX, &szmDx, &sOJBX)
+var m4uNh = l(&sLCok, &sU9p4, &sX5ru, &sGqwO, &s49C5, &shP3D, &sEOJv)
+var mHfrq = l(&sX6uF)
+var mbZo0 = l(&szJtV, &sU6Ha)
+var m0pB4 = l(&sh4cR, &sKji4)
+var mlQUJ = l(&sb0sq)
+var mtkKL = l(&sHG7J, &stmnC, &s3Tfq)
+var mUSfy = l(&sh0AR)
+var mE4Km = l(&sPwCP, &sQnK3)
+var mHzbs = l(&spQXo, &snVhZ)
+var mlqRi = l(&s9GtW)
+var mo3CM = l(&sVQH5, &skssw)
+var myhvx = l(&swhDm)
+var miP82 = l(&shnI1)
+var mAuBK = lh(&hAuBK, &slVzE, &sx2PI, &shili, &slMPP, &sjilz, &sYUw4, &sldts, &s8Nkm, &sk2jc, &s6WOc, &sk5js, &srYm1)
+var mWMSh = l(&sXXW4)
+var mCauj = l(&sgtjk, &swHZL)
+var mVNdx = lh(&hVNdx, &szbfO, &sW0zK, &sA3iB, &sSTgW, &sHK5k, &sYQZu, &s8oJY, &sXzQP, &s3cmv, &sHbeX, &s48JZ, &s5q2f, &srL26, &sUWXw, &sO51y, &srDzC, &sU9G8)
+var mi65E = l(&s53UB, &sYQai, &si8xC, &sVrFC, &s11RA)
+var mVUA6 = l(&sIfok, &s0VGH, &s2o1i, &swV6s, &segRw)
+var m4vsk = l(&sdHM6, &s75jS, &sDUgv)
+var mfqwq = l(&seX11, &sQkiq, &snK0f, &sspbb, &saEYV)
+var mVIR0 = l(&sSxNY)
+var mOPna = l(&sDdBf, &s10Ym, &sYX15, &sLeCv, &sDabv)
+var mfcge = l(&s5sJw, &sq3w1, &ss9Wc, &sQ8RY, &srWwQ, &sj3KD, &sqgHI)
+var mjdJ6 = l(&syLgc)
+var moBnr = l(&sC7X4, &sOnYZ)
+var mgLBa = l(&sepsN)
+var mw1MU = l(&sFXmQ)
+var mbCbk = l(&s5CTc)
+var mouR0 = l(&sMoQh)
+var mmrvz = l(&sRUKZ)
+var mBxhj = l(&sDHrG)
+var mYGNY = l(&s0pch)
+var mkhQe = l(&sFZ8G)
+var meSpK = l(&s7fxX)
+var mgh7e = l(&spF2N, &srzRn, &sKw5T, &shVQt, &schjn, &sO2Gv)
+var msggh = l(&svcG7, &s6Vkg, &sSaiz, &sjLl7)
+var mvKLb = l(&sf8Tq)
+var myOtP = l(&sdwC5, &s8FDF, &sNk5R, &sRGWz, &sWRw0, &szaB5)
+var mu3NX = l(&sFRsq)
+var mywKs = l(&sNoCL, &s12pX, &suVl8, &sRsrW, &sgxkV, &sy7Cu)
+var mhjj1 = l(&sS01P)
+var mJOd0 = l(&sYFX6, &szyfT)
+var m0DSv = l(&syc9G, &seOTd)
+var m41CL = lh(&h41CL, &sMp21, &sCpmN, &sjyTK, &sscU6, &slL2y, &sgXUb, &sywi1, &sHFA3, &sULx1)
+var m9Dus = l(&syHql, &slnAr, &sHwei)
+var muVAh = l(&sxswe)
+var mdySm = l(&sDfSc, &sLxRt, &sPmEs, &s2LwL, &shLWU)
+var mWVNc = l(&sntL0, &swGZ1, &so9LI)
+var mAYYr = l(&sUxYB)
+var mukvP = lh(&hukvP, &sGSd5, &sggmA, &sNL2I, &suirl, &sPQRO, &siZqJ, &sOx4c, &sADoT, &sHPo5, &sCCxW, &szjC6)
+var m8FjY = l(&sulxw, &sh1nt, &sV2mY, &sbprM, &s1T2U)
+var mSonC = lh(&hSonC, &sDtzf, &sS6qg, &s1fa8, &sPLgN, &sLuPr, &sUb3o, &s5Djk, &sGcPm, &sukm6, &snkBf, &seDfj, &sYk7f, &so1Gu, &sLuOI, &sjuDb, &swar9, &sVSXx)
+var mvNVt = l(&sSZKp, &sreU6, &sIlfg, &sS4sw)
+var mLTZ2 = l(&sSROU)
+var mxyZ9 = lh(&hxyZ9, &sOj7g, &sF4Sa, &sOqhf, &s5oOA, &sIYYl, &sxrox, &sZClw, &szOrj, &sDXWj, &sfPOI)
+var mZe2V = l(&stIei)
+var mKEy9 = l(&sKDK4)
+var mgUiI = l(&st2Fg)
+var m3Uxj = lh(&h3Uxj, &syR0r, &s1SFL, &sH2eV, &spgij, &slOSo, &s3k8O, &sQ671, &s3dBB, &s0D8l, &sZuwy)
+var mR6qz = l(&saAvs)
+var mwz0I = l(&sYz1r, &sOKY3, &s0aKR)
+var mdK0m = l(&spT4a, &sXZQh, &ssqQi, &sg8F5, &sEZzn)
+var mdhpp = l(&sHJcA, &sMIvf, &suevl)
+var m0Fnf = l(&stalh, &s6IAT, &sqw5p, &s69Yw, &slWC7)
+var mqqzo = l(&scL96)
+var mGtCG = l(&sxD1G, &s3uwf)
+var mtK7C = l(&sXeyA, &snwsc)
+var mKVkA = l(&ssRcK, &sau3j)
+var mB1gT = l(&sbOtk, &sHpXC)
+var mwBQz = l(&smGZ3, &sUzb5, &sNyaR)
+var mjSry = l(&syIrz, &s4boO)
+var mRUvj = l(&szRhN, &sVSi2)
+var mJ2c3 = l(&sjkAJ, &szRuq)
+var mBQxy = l(&sntW0, &sCa9h, &sjvCj, &sGCo0, &sLBuX, &sYpOG)
+var mL5ar = l(&s2NDY)
+var mSjYP = l(&s7AEw, &scVwq)
+var mD51l = lh(&hD51l, &siBa1, &sLxMV, &sF33v, &shHQM, &sUYQZ, &sB1v7, &sXwu9, &sSqcL, &s4Ihz)
+var mEAVX = l(&sB5ZO, &swebz, &sczcC, &s49bi, &sHSdz)
+var mLmuH = l(&sPHrv, &sU9xG, &s0QSR, &skFTJ, &skX08, &sArhV, &s9P8u)
+var mfteJ = l(&sr7x4)
+var maAqi = l(&sBCzQ)
+var mIa5x = l(&sdvB0)
+var mB9Wf = l(&sMxo2)
+var mqTHL = lh(&hqTHL, &sL6Ob, &s6unW, &sCRIi, &sbUZG, &s7HPb, &s82vE, &sVh0L, &sTVH9, &su6p9, &sRuwb, &spblY)
+var mCyaE = l(&stKrC)
+var mZcT9 = l(&ssHJA)
+var mUYGv = l(&sK8FP, &suMGm, &sc98C)
+var mKnk0 = l(&sjh0v, &so3nZ)
+var meC8n = l(&sjZ9s)
+var mCfGx = l(&swasn)
+var mKc4p = l(&sbevF)
+var m4PZh = l(&syGrU, &sGTTh)
+var mGD0l = l(&s9pcy)
+var mcAPn = l(&s6Vck)
+var mHCMR = l(&snuy4)
+var mlTFK = l(&smj1T, &seWWp)
+var mroZU = l(&stuSR, &sQO5J)
+var m4Gre = l(&shYGk, &sVNUy, &sakLb, &sYMt7, &skFUc, &sAQT9, &sIMui)
+var mt262 = l(&s3JMx, &s90bl)
+var mNCWz = l(&ssBfI, &sG8BI)
+var mQKMa = l(&sULvA, &sQ69p, &sIsoa, &sDj5G, &svjtV, &saneV, &sGfAO)
+var mPQMq = l(&slisN)
+var myjjr = l(&sWE7H, &s19LN)
+var mnFAI = l(&s5QdI, &srCic, &sDWqL)
+var mOZN3 = lh(&hOZN3, &s2iDb, &sL0DN, &stmcc, &stjd3, &sqnqJ, &suR2D, &s8pNI, &sGHnG, &s73M2, &sDper, &sL4W9)
+var muQUP = l(&soZ5F, &sE322, &sfDxE, &s4Yvi, &ssf68, &sjtmn, &s2GiU)
+var mvsiF = l(&sjmJl, &soCo9)
+var mIMmc = l(&sR1Is, &s9nfE)
+var muHWI = l(&sYVnv, &sGc0r, &sqxXP, &sBsxi, &sAlIx, &stiWd, &sudtZ, &sGzvZ)
+var mmpzF = l(&smB9P, &s13na)
+var mal0p = l(&s0G5e, &sik8d, &s9ZDJ, &skfal, &sr2Kk)
+var mapNx = l(&sjhDI, &sO0dk)
+var muZoE = l(&sIvn5, &sp9gR)
+var mNYEw = l(&s5uaW)
+var mVltT = l(&s7ZqI, &s1F1M, &svs90)
+var mIxGP = l(&s6Rfs)
+var mP30n = l(&s1KD3)
+var mRU6z = l(&sQ8sV, &sQZIF)
+var mUlKB = l(&sP23B, &sBDo1, &sBQdm)
+var msdQy = l(&sUvp0)
+var mAIq3 = l(&sHog5, &s0SJq, &s1aod)
+var moW7A = l(&sJ66C, &sJ9c5)
+var mSsgY = l(&szdsn, &sFYDn, &svP4k, &sGMGr)
+var mcKY6 = l(&si21n, &sG0Gi, &s86Tr, &svDN3)
+var m4iuU = l(&sdgVO)
+var mw4o3 = l(&s1aD9, &snYn0)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var mz6ms = l(&sJPhJ, &sZ3Bl, &sE8mX)
+var mHZzi = lh(&hHZzi, &s5NxT, &sJIIF, &sJpPo, &sic3t, &s31UF, &sOToF, &sqkLz, &svlug, &sWsol, &s6Ade, &sp3w8)
+var mVQsZ = l(&sfCyd, &sRD7n)
+var mhyjh = l(&sb9R7)
+var mTLna = lh(&hTLna, &sMXcz, &soAGq, &sA5TH, &svGKe, &sIP7W, &slxHl, &slQLX, &sk1JZ, &ssihx, &sxblT, &sg48s, &sxLQn, &s8VH2, &sgxSy, &sb1n2, &s8VOa, &sTKzN, &si9DL, &sxD6r, &srAUh, &sIFhh)
+var mcuSf = l(&sGTnS, &sqcz6)
+var m5s6w = l(&s20cR, &sqjsC, &smMml)
+var m0a0b = l(&sqpX5)
+var mtDef = l(&swEsS)
+var mpQUL = l(&sFSzg, &swef3, &s5d72, &sBfNw, &slr6f)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var m7Ynz = l(&sEiNu)
+var m9MhB = l(&sKguK)
+var mD1Q4 = l(&sLopq)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mbUWC = l(&shrqJ)
+var mOkKV = l(&sJb8b, &sHv7m)
+var msUTj = l(&sRXJZ, &shG5J)
+var mKokf = l(&s2lYN)
+var mxS8F = l(&suwB4, &scR2o)
+var mUorl = l(&s0ixb, &sxkLP, &ssJdv)
+var mMPOC = l(&sj1Vo)
+var m8OUC = l(&sLloJ, &spLis)
+var mESWe = l(&scw0Z, &skG9A, &sI4dT)
+var mMxKP = l(&s9X3x, &sr2Ya, &sAVVp, &sHTm2, &sxT5Z)
+var mIfkW = l(&sHYNW)
+var mCBGy = l(&sd3bD, &stRgk)
+var mlvpp = l(&sKw4R, &sBSjI)
+var mxiWy = l(&sA3DZ, &sTR6y)
+var mLKZD = l(&sZKPG, &s9V2G, &sSXBZ)
+var mhyQB = l(&sondA)
+var mOfYK = l(&sCVAt)
+var me2D2 = l(&scg4v, &s6T1P, &seMwf)
+var mh3un = l(&s0evE, &s7EC3)
+var mU3CH = l(&s038Z, &sJYXi, &sILPb, &s79nX, &sUZCO, &sQIac, &sOqIR, &sVnPu)
+var mDFy2 = lh(&hDFy2, &sdruZ, &sYOr0, &sWtTG, &sdQdW, &soQd3, &s7p1H, &swVGj, &soyEi, &sN9H6)
+var mww33 = l(&sYJkN, &ssZHl)
+var mFHVH = l(&s6k4y, &sezbP, &sUc4j, &sQdHt, &sBSxz)
+var mtciZ = l(&slkdk)
+var mATJg = l(&sOWX8, &swIKv, &s01EU, &sEPdc, &spcQ3, &sTbjI)
+var mFIhT = l(&sOE25)
+var mTYBT = l(&sJNbP, &sW8fE, &sF9bl, &spZru, &sou0s)
+var moOKE = l(&sZOE4)
+var mjFts = l(&sKLdo)
+var mwGT2 = l(&sqRrc)
+var mKngl = l(&sxShm)
+var mINqt = l(&sFB1t)
+var mIOlv = l(&sFdw6, &s1lYA)
+var mkuR3 = l(&sGBtQ)
+var mp41B = l(&skLlL, &sb7d2)
+var m1jSm = l(&sZgQ1)
+var m6Az1 = l(&sjYAl)
+var myBXX = l(&sJvYh)
+var mOhIy = l(&sc1iT)
+var mRY1k = l(&scTZd)
+var m6l3H = l(&sbBCH)
+var mM9gl = l(&sCEui)
+var mvVWh = l(&sM8lW)
+var mTWEn = l(&s03WA)
+var mUvbo = l(&spCcd, &soSDi)
+var mO0iZ = l(&sgPC2, &sNY3U, &scwxd)
+var mBIsN = l(&sLAFz)
+var msjDQ = l(&ss4pJ)
+var mviW2 = l(&sdvB9, &sOokl)
+var mRWT7 = l(&s4mkf)
+var m3Smj = l(&sakfv, &sGkML)
+var mIH0x = l(&sCqCh)
+var mBFz2 = l(&skePI)
+var mKxcZ = l(&sadp2, &sU39Z, &sEQtH)
+var mZ6Pa = l(&siekg, &s5FpA, &sQWhp, &sQnr1, &sHiHe)
+var m4wV8 = l(&sm3IO)
+var m7QBT = l(&sZe4C, &s2RDB, &satCZ)
+var mMEqg = l(&sMsE2, &sNtTQ)
+var ms88c = l(&sik1W, &ssojF, &scXXA)
+var m6MLQ = l(&sNv4m, &sMDTP)
+var m5Eww = l(&sYLl4, &sLYx6)
+var mFFE2 = l(&slG7z, &sTeBG)
+var mDHP2 = l(&s9Akz, &s7Hvk, &sXPHr)
+var m7Bf9 = l(&s9NZi, &saNAV)
+var m73EK = l(&syQrq, &s1bCx, &szGQY)
+var mHnf2 = l(&sNqFq, &suZbk)
+var mpAOy = l(&sHdCu, &sb48q, &sBlXN, &s4aHj, &sTr3a, &sti5b, &sxF4Q, &s9hHI)
+var mumKM = l(&skkqE, &s90L0)
+var mMtY2 = l(&sLF39, &sXZuP, &sYWHK, &sxGr9)
+var mSCfu = l(&syKWC, &stQ23, &sNKMx, &s1w0I, &sSrzA)
+var mMNsL = l(&s6xWY, &siYbG, &sTUxr)
+var mNPSZ = l(&sJtDM, &se01r, &sdn0X, &srIg6)
+var m00bA = l(&sdm7h, &sZSUl, &s9hSv)
+var m9Huy = l(&s6wzT, &sJt4X, &sNWZc, &sq46G)
+var meXcX = l(&srFnk)
+var mlIax = l(&sFaNI)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m2KsS = l(&sDAjR, &sH3lY)
+var mej3f = l(&skXsX, &sKpq9, &s9nvb, &shv31, &sah6v, &sLTc8, &s7E8N)
+var mhNA8 = l(&sgTMG)
+var miaJK = l(&sRUZd, &smtRB)
+var mlwYR = l(&smvdd)
+var meRBk = l(&sfmjY)
+var mZvFC = lh(&hZvFC, &sgFrJ, &sW7wp, &somM8, &s7GIJ, &sUPqy, &sbvuE, &soRq1, &samxq, &s0JsE, &svksC, &svIaC, &sze9q)
+var m76Ii = l(&shx1Q)
+var mn4f1 = l(&ssV3C, &sUx3n, &sCPer)
+var myvVF = l(&sC5v0)
+var mclqS = l(&sudi4, &s80Xf)
+var mr1qE = l(&sFV8G)
+var mAWRt = l(&skCGC, &sYNSi)
+var meBKl = l(&sSHLr)
+var m9dAk = l(&sM7Yo, &sQevx)
+var m8Q1d = l(&sYso1)
+var mclVn = l(&sisaJ, &so43q, &sBTKC)
+var mYfwG = l(&sIs9B, &sccB4, &sKtH1, &sf5kW, &si24r)
+var m3Isp = l(&seAdo, &sJ9rn)
+var mawnj = l(&sqh4d, &svmnA, &s9zTZ, &sZCgI, &sWeHL)
+var mri30 = l(&sQbPy, &s4BDr, &sQV73, &s7Dxf)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mpLSb = l(&szOpC, &sk2ZD)
+var mHHXa = l(&sViH5, &sXOlc, &ssdWs, &sZy4o)
+var mPXl4 = l(&s6VqT, &sbfXg)
+var mdBqX = l(&sAlpd, &sgtXj, &s63Il)
+var mUx9p = l(&sVkp6, &sjSdE)
 
-var hAcmCertificateMetadata = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hm8vQ = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 16, 0, 0, 12, 0, 15, 0, 0, 0, 0, 0, 1, 4,
 	0, 0, 0, 13, 0, 0, 0, 14, 7, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 10, 5, 0, 17, 0,
 	2, 0, 0, 0, 0, 18, 0, 11, 8, 0, 0, 0, 3, 0, 0, 0,
 }}
-var hAcmCertificateMetadataFilter = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var haAgf = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 7, 5, 2, 4, 0, 10, 0, 0, 0, 3, 0, 11, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
 	0, 0, 0, 6, 0, 9, 12, 1,
 }}
-var hAcmeDomainValidation = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hEBAa = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 3, 0, 0, 0, 0, 2, 4, 0, 0, 0, 9, 8, 0,
 	6, 0, 0, 0, 5, 0, 0, 0,
 }}
-var hAcmeDomainValidationFailureReason = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hshBM = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	1, 0, 0, 0, 6, 0, 0, 0, 2, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 5, 3,
 	0, 0, 0, 0, 0, 7, 0, 0,
 }}
-var hAcmeDomainValidationSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h4VSe = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 3, 0, 0, 0, 0, 2, 4, 0, 0, 0, 9, 8, 0,
 	6, 0, 0, 0, 5, 0, 0, 0,
 }}
-var hAcmeEndpoint = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hRI5K = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	1, 0, 0, 0, 0, 4, 0, 0, 10, 6, 0, 7, 0, 0, 0, 0, 0, 9, 0, 0, 0, 3, 0, 0,
 	0, 0, 0, 8, 0, 0, 2, 5,
 }}
-var hAcmeEndpointSummary = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hiJ9v = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	1, 0, 0, 0, 0, 4, 0, 0, 10, 6, 0, 7, 0, 0, 0, 0, 0, 9, 0, 0, 0, 3, 0, 0,
 	0, 0, 0, 8, 0, 0, 2, 5,
 }}
-var hAcmFailureReason = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hZDsY = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 10, 0, 0, 13, 0, 0, 0, 0, 2,
 	0, 0, 14, 0, 0, 12, 0, 0, 0, 15, 0, 0, 6, 0, 4, 0, 0, 0, 0, 17, 3, 0, 11, 0,
 	1, 7, 0, 0, 0, 0, 9, 0, 0, 0, 8, 0, 5, 0, 0, 0,
 }}
-var hAcmMetadataCertificate = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hl0Il = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 0, 12, 0, 4, 18, 0, 9, 0, 0, 13, 16, 0, 0, 2, 5, 0, 0, 0, 0, 0, 10,
 	0, 0, 0, 0, 0, 15, 6, 3, 0, 7, 0, 19, 0, 0, 0, 1, 0, 0, 0, 11, 0, 20, 0, 0,
 	0, 17, 0, 14, 0, 0, 0, 0, 0, 0, 0, 8, 0, 21, 0, 0,
 }}
-var hAcmMetadataRevocationReason = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hOt4B = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 4, 3, 0, 0, 0, 1, 0, 8, 11, 0, 7, 0, 0, 0, 0, 5, 6, 0, 0, 9, 0, 0,
 	0, 0, 0, 2, 0, 10, 0, 0,
 }}
-var hAcmRevocationReason = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h9uhB = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 4, 3, 0, 0, 0, 1, 0, 8, 11, 0, 7, 0, 0, 0, 0, 5, 6, 0, 0, 9, 0, 0,
 	0, 0, 0, 2, 0, 10, 0, 0,
 }}
-var hCertificateDetail = smithy.MemberHash{Seed: 115, Slots: []uint16{
+var hBpZM = smithy.MemberHash{Seed: 115, Slots: []uint16{
 	20, 0, 0, 0, 24, 23, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0,
 	0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 21, 28, 22, 0, 0, 0, 3, 15, 0, 0, 0,
 	0, 0, 0, 0, 27, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 2, 0, 0, 0,
@@ -2481,3726 +1392,3726 @@ var hCertificateDetail = smithy.MemberHash{Seed: 115, Slots: []uint16{
 	18, 0, 0, 14, 0, 0, 29, 11, 0, 8, 0, 0, 0, 5, 32, 0, 0, 0, 6, 0, 0, 0, 12, 4,
 	0, 0, 0, 0, 0, 0, 0, 31,
 }}
-var hCertificateSummary = smithy.MemberHash{Seed: 44, Slots: []uint16{
+var hdZC9 = smithy.MemberHash{Seed: 44, Slots: []uint16{
 	0, 0, 0, 0, 14, 0, 0, 0, 0, 12, 0, 0, 0, 19, 0, 0, 0, 21, 8, 6, 3, 0, 0, 0,
 	0, 23, 0, 0, 15, 0, 0, 0, 0, 13, 20, 11, 2, 17, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 4, 9, 0, 10, 5, 0, 1, 16, 18, 0, 0, 0, 7, 0,
 }}
-var hDistinguishedName = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hN4rl = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 9, 5, 1, 6, 0, 15, 12, 0, 10, 4, 0, 7, 16, 0, 0, 14, 2, 11, 0, 0, 0,
 	0, 8, 3, 0, 0, 0, 13, 0,
 }}
-var hExtendedKeyUsageName = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hAuBK = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 0, 2, 1, 10, 0, 0, 6, 4, 0, 3, 0, 0, 0, 0, 12, 0, 8, 0, 9, 0, 5, 11,
 	0, 0, 0, 0, 7, 0, 0, 0,
 }}
-var hFailureReason = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hVNdx = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 10, 0, 0, 13, 0, 0, 0, 0, 2,
 	0, 0, 14, 0, 0, 12, 0, 0, 0, 15, 0, 0, 6, 0, 4, 0, 0, 0, 0, 17, 3, 0, 11, 0,
 	1, 7, 0, 0, 0, 0, 9, 0, 0, 0, 8, 0, 5, 0, 0, 0,
 }}
-var hInventoryCertificate = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h41CL = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 8, 0, 7, 1, 6, 0, 9, 0, 0,
 	0, 0, 5, 0, 0, 0, 0, 0,
 }}
-var hInventoryConfiguration = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hukvP = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 3, 9, 1, 0, 0, 0, 0, 0, 0, 5, 11, 4, 0, 10,
 	7, 2, 0, 0, 8, 0, 0, 0,
 }}
-var hInventoryFilterPredicate = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var hSonC = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 1, 0, 8, 0, 0, 7, 0, 0, 15, 0, 6, 17, 4,
 	0, 0, 0, 0, 14, 0, 0, 0, 5, 0, 0, 3, 10, 0, 0, 0, 9, 0, 0, 0, 0, 2, 0, 0,
 	0, 16, 0, 0, 0, 13, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0,
 }}
-var hInventoryFinding = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hxyZ9 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 10, 0, 0, 0, 3, 4, 5, 1, 0, 0, 0, 0, 0, 6, 0, 0, 7, 8, 0, 9, 0, 0, 2,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hInventoryKeyAlgorithm = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h3Uxj = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 0, 0, 0, 0, 5, 0, 3, 4, 0, 0, 10, 0, 0, 0, 7, 6, 0, 0, 1, 0, 0,
 	0, 0, 9, 0, 0, 0, 0, 2,
 }}
-var hInventoryX509Details = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hD51l = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 9, 0, 3, 0, 0, 7, 0, 4, 0, 0, 0, 6, 0, 8, 2, 0, 0, 0, 5, 0, 0,
 	0, 0, 0, 0, 0, 1, 0, 0,
 }}
-var hKeyUsageName = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hqTHL = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 7, 0, 6, 8, 0, 0, 0, 0, 1, 3, 0, 5, 10, 11, 0, 4, 0, 0, 0, 0, 0, 0, 9,
 	2, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hPrivateCaMetadataCertificateAuthority = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hOZN3 = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 11, 0, 7, 0, 1, 0, 10, 0, 5, 0, 0, 4, 0, 9, 0, 0, 0, 2, 0, 0,
 	3, 6, 0, 0, 0, 8, 0, 0,
 }}
-var hRevocationReason = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hHZzi = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 4, 3, 0, 0, 0, 1, 0, 8, 11, 0, 7, 0, 0, 0, 0, 5, 6, 0, 0, 9, 0, 0,
 	0, 0, 0, 2, 0, 10, 0, 0,
 }}
-var hSearchCertificatesSortBy = smithy.MemberHash{Seed: 28, Slots: []uint16{
+var hTLna = smithy.MemberHash{Seed: 28, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 0, 18, 0, 16, 0, 0, 0, 0, 7, 11, 20, 0, 0, 0, 9, 0, 0,
 	0, 0, 0, 0, 21, 0, 0, 0, 14, 0, 0, 0, 0, 10, 6, 0, 0, 0, 13, 0, 19, 8, 0, 5,
 	17, 1, 0, 3, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 2, 12,
 }}
-var hX509Attributes = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hDFy2 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 4, 9, 0, 2, 0, 6, 8, 0, 0, 0, 5, 0, 0, 7, 0, 0, 0, 3, 0, 0,
 	0, 0, 0, 0, 0, 1, 0, 0,
 }}
-var hRequestCertificateRequest = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hZvFC = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 12, 9, 0,
 	7, 11, 2, 10, 6, 0, 5, 8,
 }}
 
-var sAddTagsToCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToCertificate, Type: smithy.ShapeTypeOperation, Ext: &eAddTagsToCertificate})
-var sCreateAcmeDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeDomainValidation, Type: smithy.ShapeTypeOperation, Ext: &eCreateAcmeDomainValidation})
-var sCreateAcmeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eCreateAcmeEndpoint})
-var sCreateAcmeExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeExternalAccountBinding, Type: smithy.ShapeTypeOperation, Ext: &eCreateAcmeExternalAccountBinding})
-var sDeleteAcmeDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAcmeDomainValidation, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAcmeDomainValidation})
-var sDeleteAcmeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAcmeEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAcmeEndpoint})
-var sDeleteAcmeExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAcmeExternalAccountBinding, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAcmeExternalAccountBinding})
-var sDeleteCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCertificate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCertificate})
-var sDeleteMemberCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemberCertificate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMemberCertificate})
-var sDeleteMemberCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemberCertificateAuthority, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMemberCertificateAuthority})
-var sDescribeAcmeAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeAccount, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAcmeAccount})
-var sDescribeAcmeDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeDomainValidation, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAcmeDomainValidation})
-var sDescribeAcmeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAcmeEndpoint})
-var sDescribeAcmeExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeExternalAccountBinding, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAcmeExternalAccountBinding})
-var sDescribeCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCertificate, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCertificate})
-var sExportCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportCertificate, Type: smithy.ShapeTypeOperation, Ext: &eExportCertificate})
-var sGetAccountConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountConfiguration})
-var sGetAcmeExternalAccountBindingCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAcmeExternalAccountBindingCredentials, Type: smithy.ShapeTypeOperation, Ext: &eGetAcmeExternalAccountBindingCredentials})
-var sGetCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCertificate, Type: smithy.ShapeTypeOperation, Ext: &eGetCertificate})
-var sGetInventoryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInventoryConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetInventoryConfiguration})
-var sGetInventoryInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInventoryInsights, Type: smithy.ShapeTypeOperation, Ext: &eGetInventoryInsights})
-var sImportCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportCertificate, Type: smithy.ShapeTypeOperation, Ext: &eImportCertificate})
-var sListAcmeAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeAccounts, Type: smithy.ShapeTypeOperation, Ext: &eListAcmeAccounts})
-var sListAcmeDomainValidations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeDomainValidations, Type: smithy.ShapeTypeOperation, Ext: &eListAcmeDomainValidations})
-var sListAcmeEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeEndpoints, Type: smithy.ShapeTypeOperation, Ext: &eListAcmeEndpoints})
-var sListAcmeExternalAccountBindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeExternalAccountBindings, Type: smithy.ShapeTypeOperation, Ext: &eListAcmeExternalAccountBindings})
-var sListCertificateDomainValidations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateDomainValidations, Type: smithy.ShapeTypeOperation, Ext: &eListCertificateDomainValidations})
-var sListCertificates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificates, Type: smithy.ShapeTypeOperation, Ext: &eListCertificates})
-var sListInventoryFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryFindings, Type: smithy.ShapeTypeOperation, Ext: &eListInventoryFindings})
-var sListInventoryRelatedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryRelatedResources, Type: smithy.ShapeTypeOperation, Ext: &eListInventoryRelatedResources})
-var sListInventoryUsages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryUsages, Type: smithy.ShapeTypeOperation, Ext: &eListInventoryUsages})
-var sListTagsForCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForCertificate, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForCertificate})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutAccountConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutAccountConfiguration})
-var sPutInventoryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInventoryConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutInventoryConfiguration})
-var sRemoveTagsFromCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTagsFromCertificate})
-var sRenewCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRenewCertificate})
-var sRenewMemberCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewMemberCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRenewMemberCertificate})
-var sRequestCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRequestCertificate})
-var sResendValidationEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendValidationEmail, Type: smithy.ShapeTypeOperation, Ext: &eResendValidationEmail})
-var sRestoreMemberCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreMemberCertificateAuthority, Type: smithy.ShapeTypeOperation, Ext: &eRestoreMemberCertificateAuthority})
-var sRevokeAcmeAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeAcmeAccount, Type: smithy.ShapeTypeOperation, Ext: &eRevokeAcmeAccount})
-var sRevokeAcmeExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeAcmeExternalAccountBinding, Type: smithy.ShapeTypeOperation, Ext: &eRevokeAcmeExternalAccountBinding})
-var sRevokeCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRevokeCertificate})
-var sRevokeMemberCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeMemberCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRevokeMemberCertificate})
-var sRevokeMemberIssuedCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeMemberIssuedCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRevokeMemberIssuedCertificate})
-var sSearchCertificates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCertificates, Type: smithy.ShapeTypeOperation, Ext: &eSearchCertificates})
-var sSearchInventory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInventory, Type: smithy.ShapeTypeOperation, Ext: &eSearchInventory})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAcmeDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAcmeDomainValidation, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAcmeDomainValidation})
-var sUpdateAcmeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAcmeEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAcmeEndpoint})
-var sUpdateCertificateOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCertificateOptions, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCertificateOptions})
-var sUpdateMemberCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemberCertificateAuthority, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMemberCertificateAuthority})
-var sUpdateMemberCertificateOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemberCertificateOptions, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMemberCertificateOptions})
-var s_CertificateManager = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateManager, Type: smithy.ShapeTypeService, Ext: &e_CertificateManager})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ServiceErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdList})
-var s_AccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIdList_member})
-var sAccountScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountScope, Members: &mAccountScope, Type: smithy.ShapeTypeStructure, Ext: &eAccountScope})
-var sAccountScope_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iAccountScopeMode, Members: &mAccountScopeMode, Type: smithy.ShapeTypeEnum, Ext: &eAccountScope_Mode})
-var sAccountScope_OrganizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitIds", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eAccountScope_OrganizationalUnitIds})
-var sAccountScope_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eAccountScope_AccountIds})
-var sAccountScopeMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountScopeMode, Members: &mAccountScopeMode, Type: smithy.ShapeTypeEnum, Ext: &eAccountScopeMode})
-var sAccountScopeMode_ALL_ACCOUNTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_ACCOUNTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountScopeMode_ALL_ACCOUNTS})
-var sAccountScopeMode_INCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountScopeMode_INCLUDE})
-var sAccountScopeMode_EXCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountScopeMode_EXCLUDE})
-var sAcmCertificateArnMatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateArnMatch, Members: &mAcmCertificateArnMatch, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateArnMatch})
-var sAcmCertificateArnMatch_CURRENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CURRENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateArnMatch_CURRENT})
-var sAcmCertificateArnMatch_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateArnMatch_ANY})
-var sAcmCertificateArnPredicate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateArnPredicate, Members: &mAcmCertificateArnPredicate, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateArnPredicate})
-var sAcmCertificateArnPredicate_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eAcmCertificateArnPredicate_Value})
-var sAcmCertificateArnPredicate_Match = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Match", ID: &iAcmCertificateArnMatch, Members: &mAcmCertificateArnMatch, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateArnPredicate_Match})
-var sAcmCertificateExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateExport, Members: &mAcmCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateExport})
-var sAcmCertificateExport_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateExport_ENABLED})
-var sAcmCertificateExport_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateExport_DISABLED})
-var sAcmCertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateKeyPairOrigin, Members: &mAcmCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateKeyPairOrigin})
-var sAcmCertificateKeyPairOrigin_AWS_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateKeyPairOrigin_AWS_MANAGED})
-var sAcmCertificateKeyPairOrigin_ACME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateKeyPairOrigin_ACME})
-var sAcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_PROVIDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED})
-var sAcmCertificateManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateManagedBy, Members: &mAcmCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateManagedBy})
-var sAcmCertificateManagedBy_CLOUDFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateManagedBy_CLOUDFRONT})
-var sAcmCertificateMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateMetadata, Members: &mAcmCertificateMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateMetadata})
-var sAcmCertificateMetadata_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmCertificateMetadata_CreatedAt})
-var sAcmCertificateMetadata_Exported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exported", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAcmCertificateMetadata_Exported})
-var sAcmCertificateMetadata_ImportedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmCertificateMetadata_ImportedAt})
-var sAcmCertificateMetadata_InUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InUse", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAcmCertificateMetadata_InUse})
-var sAcmCertificateMetadata_IssuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmCertificateMetadata_IssuedAt})
-var sAcmCertificateMetadata_RenewalEligibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalEligibility", ID: &iRenewalEligibility, Members: &mRenewalEligibility, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_RenewalEligibility})
-var sAcmCertificateMetadata_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmCertificateMetadata_RevokedAt})
-var sAcmCertificateMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCertificateStatus, Members: &mCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_Status})
-var sAcmCertificateMetadata_RenewalStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalStatus", ID: &iRenewalStatus, Members: &mRenewalStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_RenewalStatus})
-var sAcmCertificateMetadata_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_Type})
-var sAcmCertificateMetadata_ExportOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportOption", ID: &iCertificateExport, Members: &mCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_ExportOption})
-var sAcmCertificateMetadata_ManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedBy", ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_ManagedBy})
-var sAcmCertificateMetadata_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_ValidationMethod})
-var sAcmCertificateMetadata_CertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateKeyPairOrigin", ID: &iCertificateKeyPairOrigin, Members: &mCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_CertificateKeyPairOrigin})
-var sAcmCertificateMetadata_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAcmCertificateMetadata_AcmeEndpointArn})
-var sAcmCertificateMetadata_AcmeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeAccountId", ID: &i_AcmeAccountId, Type: smithy.ShapeTypeString, Ext: &eAcmCertificateMetadata_AcmeAccountId})
-var sAcmCertificateMetadata_CertificateUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateUsage", ID: &iCertificateUsage, Members: &mCertificateUsage, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_CertificateUsage})
-var sAcmCertificateMetadata_RootHierarchyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootHierarchyType", ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadata_RootHierarchyType})
-var sAcmCertificateMetadataFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateMetadataFilter, Members: &mAcmCertificateMetadataFilter, Type: smithy.ShapeTypeUnion, Ext: &eAcmCertificateMetadataFilter})
-var sAcmCertificateMetadataFilter_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCertificateStatus, Members: &mCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_Status})
-var sAcmCertificateMetadataFilter_RenewalStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalStatus", ID: &iRenewalStatus, Members: &mRenewalStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_RenewalStatus})
-var sAcmCertificateMetadataFilter_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_Type})
-var sAcmCertificateMetadataFilter_InUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InUse", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAcmCertificateMetadataFilter_InUse})
-var sAcmCertificateMetadataFilter_Exported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exported", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAcmCertificateMetadataFilter_Exported})
-var sAcmCertificateMetadataFilter_ExportOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportOption", ID: &iCertificateExport, Members: &mCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_ExportOption})
-var sAcmCertificateMetadataFilter_ManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedBy", ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_ManagedBy})
-var sAcmCertificateMetadataFilter_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_ValidationMethod})
-var sAcmCertificateMetadataFilter_CertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateKeyPairOrigin", ID: &iCertificateKeyPairOrigin, Members: &mCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_CertificateKeyPairOrigin})
-var sAcmCertificateMetadataFilter_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAcmCertificateMetadataFilter_AcmeEndpointArn})
-var sAcmCertificateMetadataFilter_AcmeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeAccountId", ID: &i_AcmeAccountId, Type: smithy.ShapeTypeString, Ext: &eAcmCertificateMetadataFilter_AcmeAccountId})
-var sAcmCertificateMetadataFilter_RootHierarchyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootHierarchyType", ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateMetadataFilter_RootHierarchyType})
-var sAcmCertificateOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateOptions, Members: &mAcmCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateOptions})
-var sAcmCertificateOptions_Export = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Export", ID: &iAcmCertificateExport, Members: &mAcmCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateOptions_Export})
-var sAcmCertificateOptions_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iAcmValidationMethod, Members: &mAcmValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateOptions_ValidationMethod})
-var sAcmCertificateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateStatus, Members: &mAcmCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateStatus})
-var sAcmCertificateStatus_PENDING_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_PENDING_VALIDATION})
-var sAcmCertificateStatus_ISSUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_ISSUED})
-var sAcmCertificateStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_INACTIVE})
-var sAcmCertificateStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_EXPIRED})
-var sAcmCertificateStatus_VALIDATION_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATION_TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_VALIDATION_TIMED_OUT})
-var sAcmCertificateStatus_REVOKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_REVOKED})
-var sAcmCertificateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateStatus_FAILED})
-var sAcmCertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmCertificateType, Members: &mAcmCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eAcmCertificateType})
-var sAcmCertificateType_IMPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateType_IMPORTED})
-var sAcmCertificateType_AMAZON_ISSUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_ISSUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateType_AMAZON_ISSUED})
-var sAcmCertificateType_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmCertificateType_PRIVATE})
-var sAcmeAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeAccount, Members: &mAcmeAccount, Type: smithy.ShapeTypeStructure, Ext: &eAcmeAccount})
-var sAcmeAccount_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeAccount_AccountUrl})
-var sAcmeAccount_PublicKeyThumbprint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyThumbprint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeAccount_PublicKeyThumbprint})
-var sAcmeAccount_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmeAccountStatus, Members: &mAcmeAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeAccount_Status})
-var sAcmeAccount_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeAccount_CreatedAt})
-var sAcmeAccount_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eAcmeAccount_AcmeExternalAccountBindingArn})
-var sAcmeAccount_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contacts", ID: &i_ContactList, Members: &m_ContactList, Traits: &t1, Type: smithy.ShapeTypeList, Ext: &eAcmeAccount_Contacts})
-var s_AcmeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeAccountId, Type: smithy.ShapeTypeString, Ext: &e_AcmeAccountId})
-var s_AcmeAccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeAccountList, Members: &m_AcmeAccountList, Type: smithy.ShapeTypeList, Ext: &e_AcmeAccountList})
-var s_AcmeAccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAcmeAccountSummary, Members: &mAcmeAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AcmeAccountList_member})
-var sAcmeAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeAccountStatus, Members: &mAcmeAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeAccountStatus})
-var sAcmeAccountStatus_VALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeAccountStatus_VALID})
-var sAcmeAccountStatus_DEACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeAccountStatus_DEACTIVATED})
-var sAcmeAccountStatus_REVOKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeAccountStatus_REVOKED})
-var sAcmeAccountSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeAccountSummary, Members: &mAcmeAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmeAccountSummary})
-var sAcmeAccountSummary_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeAccountSummary_AccountUrl})
-var sAcmeAccountSummary_PublicKeyThumbprint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyThumbprint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeAccountSummary_PublicKeyThumbprint})
-var sAcmeAccountSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmeAccountStatus, Members: &mAcmeAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeAccountSummary_Status})
-var sAcmeAccountSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeAccountSummary_CreatedAt})
-var sAcmeAccountSummary_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eAcmeAccountSummary_AcmeExternalAccountBindingArn})
-var sAcmeAccountSummary_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contacts", ID: &i_ContactList, Members: &m_ContactList, Traits: &t1, Type: smithy.ShapeTypeList, Ext: &eAcmeAccountSummary_Contacts})
-var sAcmeAuthorizationBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeAuthorizationBehavior, Members: &mAcmeAuthorizationBehavior, Type: smithy.ShapeTypeEnum, Ext: &eAcmeAuthorizationBehavior})
-var sAcmeAuthorizationBehavior_PRE_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE_APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeAuthorizationBehavior_PRE_APPROVED})
-var sAcmeContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeContact, Members: &mAcmeContact, Type: smithy.ShapeTypeEnum, Ext: &eAcmeContact})
-var sAcmeContact_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeContact_REQUIRED})
-var sAcmeContact_NOT_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeContact_NOT_REQUIRED})
-var sAcmeDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeDomainValidation, Members: &mAcmeDomainValidation, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidation})
-var sAcmeDomainValidation_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidationArn", ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &eAcmeDomainValidation_AcmeDomainValidationArn})
-var sAcmeDomainValidation_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmeDomainValidation_AcmeEndpointArn})
-var sAcmeDomainValidation_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eAcmeDomainValidation_DomainName})
-var sAcmeDomainValidation_PrevalidationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrevalidationType", ID: &iPrevalidationType, Members: &mPrevalidationType, Type: smithy.ShapeTypeEnum, Ext: &eAcmeDomainValidation_PrevalidationType})
-var sAcmeDomainValidation_PrevalidationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrevalidationDetails", ID: &iPrevalidationDetails, Members: &mPrevalidationDetails, Type: smithy.ShapeTypeUnion, Ext: &eAcmeDomainValidation_PrevalidationDetails})
-var sAcmeDomainValidation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmeDomainValidationStatus, Members: &mAcmeDomainValidationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeDomainValidation_Status})
-var sAcmeDomainValidation_FailureDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureDetails", ID: &iFailureDetails, Members: &mFailureDetails, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidation_FailureDetails})
-var sAcmeDomainValidation_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeDomainValidation_CreatedAt})
-var sAcmeDomainValidation_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeDomainValidation_UpdatedAt})
-var s_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &e_AcmeDomainValidationArn})
-var sAcmeDomainValidationFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeDomainValidationFailureReason, Members: &mAcmeDomainValidationFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eAcmeDomainValidationFailureReason})
-var sAcmeDomainValidationFailureReason_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_ACCESS_DENIED})
-var sAcmeDomainValidationFailureReason_DOMAIN_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_DOMAIN_MISMATCH})
-var sAcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED})
-var sAcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDPOINT_NOT_ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE})
-var sAcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOSTED_ZONE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND})
-var sAcmeDomainValidationFailureReason_INTERNAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_INTERNAL_FAILURE})
-var sAcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CHANGE_BATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH})
-var sAcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PUBLIC_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN})
-var sAcmeDomainValidationFailureReason_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationFailureReason_TIMED_OUT})
-var s_AcmeDomainValidationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeDomainValidationList, Members: &m_AcmeDomainValidationList, Type: smithy.ShapeTypeList, Ext: &e_AcmeDomainValidationList})
-var s_AcmeDomainValidationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAcmeDomainValidationSummary, Members: &mAcmeDomainValidationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AcmeDomainValidationList_member})
-var sAcmeDomainValidationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeDomainValidationStatus, Members: &mAcmeDomainValidationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeDomainValidationStatus})
-var sAcmeDomainValidationStatus_VALIDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationStatus_VALIDATING})
-var sAcmeDomainValidationStatus_VALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationStatus_VALID})
-var sAcmeDomainValidationStatus_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationStatus_INVALID})
-var sAcmeDomainValidationStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationStatus_DELETING})
-var sAcmeDomainValidationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeDomainValidationSummary, Members: &mAcmeDomainValidationSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationSummary})
-var sAcmeDomainValidationSummary_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidationArn", ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &eAcmeDomainValidationSummary_AcmeDomainValidationArn})
-var sAcmeDomainValidationSummary_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmeDomainValidationSummary_AcmeEndpointArn})
-var sAcmeDomainValidationSummary_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eAcmeDomainValidationSummary_DomainName})
-var sAcmeDomainValidationSummary_PrevalidationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrevalidationType", ID: &iPrevalidationType, Members: &mPrevalidationType, Type: smithy.ShapeTypeEnum, Ext: &eAcmeDomainValidationSummary_PrevalidationType})
-var sAcmeDomainValidationSummary_PrevalidationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrevalidationDetails", ID: &iPrevalidationDetails, Members: &mPrevalidationDetails, Type: smithy.ShapeTypeUnion, Ext: &eAcmeDomainValidationSummary_PrevalidationDetails})
-var sAcmeDomainValidationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmeDomainValidationStatus, Members: &mAcmeDomainValidationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeDomainValidationSummary_Status})
-var sAcmeDomainValidationSummary_FailureDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureDetails", ID: &iFailureDetails, Members: &mFailureDetails, Type: smithy.ShapeTypeStructure, Ext: &eAcmeDomainValidationSummary_FailureDetails})
-var sAcmeDomainValidationSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeDomainValidationSummary_CreatedAt})
-var sAcmeDomainValidationSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeDomainValidationSummary_UpdatedAt})
-var sAcmeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeEndpoint, Members: &mAcmeEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eAcmeEndpoint})
-var sAcmeEndpoint_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmeEndpoint_AcmeEndpointArn})
-var sAcmeEndpoint_EndpointUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeEndpoint_EndpointUrl})
-var sAcmeEndpoint_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmeEndpointStatus, Members: &mAcmeEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpoint_Status})
-var sAcmeEndpoint_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeEndpoint_FailureReason})
-var sAcmeEndpoint_AuthorizationBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationBehavior", ID: &iAcmeAuthorizationBehavior, Members: &mAcmeAuthorizationBehavior, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpoint_AuthorizationBehavior})
-var sAcmeEndpoint_Contact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contact", ID: &iAcmeContact, Members: &mAcmeContact, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpoint_Contact})
-var sAcmeEndpoint_CertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthority", ID: &iCertificateAuthority, Members: &mCertificateAuthority, Type: smithy.ShapeTypeUnion, Ext: &eAcmeEndpoint_CertificateAuthority})
-var sAcmeEndpoint_CertificateTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eAcmeEndpoint_CertificateTags})
-var sAcmeEndpoint_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeEndpoint_CreatedAt})
-var sAcmeEndpoint_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeEndpoint_UpdatedAt})
-var s_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &e_AcmeEndpointArn})
-var s_AcmeEndpointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeEndpointList, Members: &m_AcmeEndpointList, Type: smithy.ShapeTypeList, Ext: &e_AcmeEndpointList})
-var s_AcmeEndpointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAcmeEndpointSummary, Members: &mAcmeEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AcmeEndpointList_member})
-var sAcmeEndpointStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeEndpointStatus, Members: &mAcmeEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpointStatus})
-var sAcmeEndpointStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeEndpointStatus_CREATING})
-var sAcmeEndpointStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeEndpointStatus_ACTIVE})
-var sAcmeEndpointStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeEndpointStatus_DELETING})
-var sAcmeEndpointStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmeEndpointStatus_FAILED})
-var sAcmeEndpointSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeEndpointSummary, Members: &mAcmeEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmeEndpointSummary})
-var sAcmeEndpointSummary_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmeEndpointSummary_AcmeEndpointArn})
-var sAcmeEndpointSummary_EndpointUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeEndpointSummary_EndpointUrl})
-var sAcmeEndpointSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmeEndpointStatus, Members: &mAcmeEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpointSummary_Status})
-var sAcmeEndpointSummary_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAcmeEndpointSummary_FailureReason})
-var sAcmeEndpointSummary_AuthorizationBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationBehavior", ID: &iAcmeAuthorizationBehavior, Members: &mAcmeAuthorizationBehavior, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpointSummary_AuthorizationBehavior})
-var sAcmeEndpointSummary_Contact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contact", ID: &iAcmeContact, Members: &mAcmeContact, Type: smithy.ShapeTypeEnum, Ext: &eAcmeEndpointSummary_Contact})
-var sAcmeEndpointSummary_CertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthority", ID: &iCertificateAuthority, Members: &mCertificateAuthority, Type: smithy.ShapeTypeUnion, Ext: &eAcmeEndpointSummary_CertificateAuthority})
-var sAcmeEndpointSummary_CertificateTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eAcmeEndpointSummary_CertificateTags})
-var sAcmeEndpointSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeEndpointSummary_CreatedAt})
-var sAcmeEndpointSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeEndpointSummary_UpdatedAt})
-var sAcmeExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeExternalAccountBinding, Members: &mAcmeExternalAccountBinding, Type: smithy.ShapeTypeStructure, Ext: &eAcmeExternalAccountBinding})
-var sAcmeExternalAccountBinding_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eAcmeExternalAccountBinding_AcmeExternalAccountBindingArn})
-var sAcmeExternalAccountBinding_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmeExternalAccountBinding_AcmeEndpointArn})
-var sAcmeExternalAccountBinding_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eAcmeExternalAccountBinding_RoleArn})
-var sAcmeExternalAccountBinding_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBinding_ExpiresAt})
-var sAcmeExternalAccountBinding_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBinding_RevokedAt})
-var sAcmeExternalAccountBinding_LastUsedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUsedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBinding_LastUsedAt})
-var sAcmeExternalAccountBinding_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBinding_CreatedAt})
-var sAcmeExternalAccountBinding_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBinding_UpdatedAt})
-var s_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &e_AcmeExternalAccountBindingArn})
-var s_AcmeExternalAccountBindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmeExternalAccountBindingList, Members: &m_AcmeExternalAccountBindingList, Type: smithy.ShapeTypeList, Ext: &e_AcmeExternalAccountBindingList})
-var s_AcmeExternalAccountBindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAcmeExternalAccountBindingSummary, Members: &mAcmeExternalAccountBindingSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AcmeExternalAccountBindingList_member})
-var sAcmeExternalAccountBindingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmeExternalAccountBindingSummary, Members: &mAcmeExternalAccountBindingSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmeExternalAccountBindingSummary})
-var sAcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eAcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn})
-var sAcmeExternalAccountBindingSummary_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmeExternalAccountBindingSummary_AcmeEndpointArn})
-var sAcmeExternalAccountBindingSummary_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eAcmeExternalAccountBindingSummary_RoleArn})
-var sAcmeExternalAccountBindingSummary_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBindingSummary_ExpiresAt})
-var sAcmeExternalAccountBindingSummary_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBindingSummary_RevokedAt})
-var sAcmeExternalAccountBindingSummary_LastUsedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUsedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBindingSummary_LastUsedAt})
-var sAcmeExternalAccountBindingSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBindingSummary_CreatedAt})
-var sAcmeExternalAccountBindingSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmeExternalAccountBindingSummary_UpdatedAt})
-var sAcmFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmFailureReason, Members: &mAcmFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eAcmFailureReason})
-var sAcmFailureReason_NO_AVAILABLE_CONTACTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_AVAILABLE_CONTACTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_NO_AVAILABLE_CONTACTS})
-var sAcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDITIONAL_VERIFICATION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED})
-var sAcmFailureReason_DOMAIN_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_DOMAIN_NOT_ALLOWED})
-var sAcmFailureReason_INVALID_PUBLIC_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PUBLIC_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_INVALID_PUBLIC_DOMAIN})
-var sAcmFailureReason_DOMAIN_VALIDATION_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_VALIDATION_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_DOMAIN_VALIDATION_DENIED})
-var sAcmFailureReason_CAA_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAA_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_CAA_ERROR})
-var sAcmFailureReason_PCA_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_LIMIT_EXCEEDED})
-var sAcmFailureReason_PCA_INVALID_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_INVALID_ARN})
-var sAcmFailureReason_PCA_INVALID_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_INVALID_STATE})
-var sAcmFailureReason_PCA_REQUEST_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_REQUEST_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_REQUEST_FAILED})
-var sAcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_NAME_CONSTRAINTS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION})
-var sAcmFailureReason_PCA_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_RESOURCE_NOT_FOUND})
-var sAcmFailureReason_PCA_INVALID_ARGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_ARGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_INVALID_ARGS})
-var sAcmFailureReason_PCA_INVALID_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_INVALID_DURATION})
-var sAcmFailureReason_PCA_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_PCA_ACCESS_DENIED})
-var sAcmFailureReason_SLR_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLR_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_SLR_NOT_FOUND})
-var sAcmFailureReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmFailureReason_OTHER})
-var sAcmMetadataCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmMetadataCertificate, Members: &mAcmMetadataCertificate, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificate})
-var sAcmMetadataCertificate_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmMetadataCertificate_UpdatedAt})
-var sAcmMetadataCertificate_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_InventoryDomainName, Type: smithy.ShapeTypeString, Ext: &eAcmMetadataCertificate_DomainName})
-var sAcmMetadataCertificate_Serial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Serial", ID: &i_CertificateSerialNumber, Type: smithy.ShapeTypeString, Ext: &eAcmMetadataCertificate_Serial})
-var sAcmMetadataCertificate_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmMetadataCertificate_NotAfter})
-var sAcmMetadataCertificate_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmCertificateStatus, Members: &mAcmCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificate_Status})
-var sAcmMetadataCertificate_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAcmCertificateType, Members: &mAcmCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificate_Type})
-var sAcmMetadataCertificate_InUseByCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InUseByCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eAcmMetadataCertificate_InUseByCount})
-var sAcmMetadataCertificate_RenewalEligibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalEligibility", ID: &iAcmRenewalEligibility, Members: &mAcmRenewalEligibility, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificate_RenewalEligibility})
-var sAcmMetadataCertificate_RenewalSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalSummary", ID: &iAcmRenewalSummary, Members: &mAcmRenewalSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificate_RenewalSummary})
-var sAcmMetadataCertificate_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iAcmMetadataCertificateOptions, Members: &mAcmMetadataCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificate_Options})
-var sAcmMetadataCertificate_UpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSummary", ID: &iAcmUpdateSummary, Members: &mAcmUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificate_UpdateSummary})
-var sAcmMetadataCertificate_CertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateKeyPairOrigin", ID: &iAcmCertificateKeyPairOrigin, Members: &mAcmCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificate_CertificateKeyPairOrigin})
-var sAcmMetadataCertificate_ManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedBy", ID: &iAcmCertificateManagedBy, Members: &mAcmCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificate_ManagedBy})
-var sAcmMetadataCertificate_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmMetadataCertificate_CreatedAt})
-var sAcmMetadataCertificate_IssuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmMetadataCertificate_IssuedAt})
-var sAcmMetadataCertificate_ImportedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmMetadataCertificate_ImportedAt})
-var sAcmMetadataCertificate_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmMetadataCertificate_RevokedAt})
-var sAcmMetadataCertificate_RevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationReason", ID: &iAcmMetadataRevocationReason, Members: &mAcmMetadataRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificate_RevocationReason})
-var sAcmMetadataCertificate_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_InventoryCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eAcmMetadataCertificate_CertificateAuthorityArn})
-var sAcmMetadataCertificate_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_InventoryAcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eAcmMetadataCertificate_AcmeEndpointArn})
-var sAcmMetadataCertificate_AcmeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeAccountId", ID: &i_InventoryAcmeAccountId, Type: smithy.ShapeTypeString, Ext: &eAcmMetadataCertificate_AcmeAccountId})
-var sAcmMetadataCertificateExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmMetadataCertificateExport, Members: &mAcmMetadataCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificateExport})
-var sAcmMetadataCertificateExport_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificateExport_ENABLED})
-var sAcmMetadataCertificateExport_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificateExport_DISABLED})
-var sAcmMetadataCertificateOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmMetadataCertificateOptions, Members: &mAcmMetadataCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataCertificateOptions})
-var sAcmMetadataCertificateOptions_Export = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Export", ID: &iAcmMetadataCertificateExport, Members: &mAcmMetadataCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificateOptions_Export})
-var sAcmMetadataCertificateOptions_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iAcmMetadataValidationMethod, Members: &mAcmMetadataValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataCertificateOptions_ValidationMethod})
-var sAcmMetadataRevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmMetadataRevocationReason, Members: &mAcmMetadataRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataRevocationReason})
-var sAcmMetadataRevocationReason_UNSPECIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSPECIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_UNSPECIFIED})
-var sAcmMetadataRevocationReason_KEY_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_KEY_COMPROMISE})
-var sAcmMetadataRevocationReason_CA_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_CA_COMPROMISE})
-var sAcmMetadataRevocationReason_AFFILIATION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFFILIATION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_AFFILIATION_CHANGED})
-var sAcmMetadataRevocationReason_SUPERCEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERCEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_SUPERCEDED})
-var sAcmMetadataRevocationReason_SUPERSEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERSEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_SUPERSEDED})
-var sAcmMetadataRevocationReason_CESSATION_OF_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CESSATION_OF_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_CESSATION_OF_OPERATION})
-var sAcmMetadataRevocationReason_CERTIFICATE_HOLD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_HOLD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_CERTIFICATE_HOLD})
-var sAcmMetadataRevocationReason_REMOVE_FROM_CRL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE_FROM_CRL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_REMOVE_FROM_CRL})
-var sAcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVILEGE_WITHDRAWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN})
-var sAcmMetadataRevocationReason_A_A_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A_A_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataRevocationReason_A_A_COMPROMISE})
-var sAcmMetadataValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmMetadataValidationMethod, Members: &mAcmMetadataValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAcmMetadataValidationMethod})
-var sAcmMetadataValidationMethod_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataValidationMethod_EMAIL})
-var sAcmMetadataValidationMethod_DNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataValidationMethod_DNS})
-var sAcmMetadataValidationMethod_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmMetadataValidationMethod_HTTP})
-var sAcmRenewalEligibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmRenewalEligibility, Members: &mAcmRenewalEligibility, Type: smithy.ShapeTypeEnum, Ext: &eAcmRenewalEligibility})
-var sAcmRenewalEligibility_ELIGIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELIGIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalEligibility_ELIGIBLE})
-var sAcmRenewalEligibility_INELIGIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INELIGIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalEligibility_INELIGIBLE})
-var sAcmRenewalStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmRenewalStatus, Members: &mAcmRenewalStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmRenewalStatus})
-var sAcmRenewalStatus_PENDING_AUTO_RENEWAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_AUTO_RENEWAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalStatus_PENDING_AUTO_RENEWAL})
-var sAcmRenewalStatus_PENDING_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalStatus_PENDING_VALIDATION})
-var sAcmRenewalStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalStatus_SUCCESS})
-var sAcmRenewalStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalStatus_FAILED})
-var sAcmRenewalSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmRenewalSummary, Members: &mAcmRenewalSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmRenewalSummary})
-var sAcmRenewalSummary_RenewalStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalStatus", ID: &iAcmRenewalStatus, Members: &mAcmRenewalStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmRenewalSummary_RenewalStatus})
-var sAcmRenewalSummary_RenewalStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalStatusReason", ID: &iAcmFailureReason, Members: &mAcmFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eAcmRenewalSummary_RenewalStatusReason})
-var sAcmRenewalSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmRenewalSummary_UpdatedAt})
-var sAcmRevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmRevocationReason, Members: &mAcmRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eAcmRevocationReason})
-var sAcmRevocationReason_UNSPECIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSPECIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_UNSPECIFIED})
-var sAcmRevocationReason_KEY_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_KEY_COMPROMISE})
-var sAcmRevocationReason_CA_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_CA_COMPROMISE})
-var sAcmRevocationReason_AFFILIATION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFFILIATION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_AFFILIATION_CHANGED})
-var sAcmRevocationReason_SUPERCEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERCEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_SUPERCEDED})
-var sAcmRevocationReason_SUPERSEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERSEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_SUPERSEDED})
-var sAcmRevocationReason_CESSATION_OF_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CESSATION_OF_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_CESSATION_OF_OPERATION})
-var sAcmRevocationReason_CERTIFICATE_HOLD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_HOLD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_CERTIFICATE_HOLD})
-var sAcmRevocationReason_REMOVE_FROM_CRL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE_FROM_CRL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_REMOVE_FROM_CRL})
-var sAcmRevocationReason_PRIVILEGE_WITHDRAWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVILEGE_WITHDRAWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_PRIVILEGE_WITHDRAWN})
-var sAcmRevocationReason_A_A_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A_A_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmRevocationReason_A_A_COMPROMISE})
-var sAcmUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmUpdateStatus, Members: &mAcmUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmUpdateStatus})
-var sAcmUpdateStatus_PENDING_DOMAIN_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DOMAIN_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmUpdateStatus_PENDING_DOMAIN_VALIDATION})
-var sAcmUpdateStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmUpdateStatus_SUCCESS})
-var sAcmUpdateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmUpdateStatus_FAILED})
-var sAcmUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmUpdateSummary, Members: &mAcmUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eAcmUpdateSummary})
-var sAcmUpdateSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAcmUpdateStatus, Members: &mAcmUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcmUpdateSummary_Status})
-var sAcmUpdateSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAcmUpdateType, Members: &mAcmUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eAcmUpdateSummary_Type})
-var sAcmUpdateSummary_RequestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmUpdateSummary_RequestedAt})
-var sAcmUpdateSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcmUpdateSummary_UpdatedAt})
-var sAcmUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmUpdateType, Members: &mAcmUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eAcmUpdateType})
-var sAcmUpdateType_DOMAIN_VALIDATION_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_VALIDATION_METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmUpdateType_DOMAIN_VALIDATION_METHOD})
-var sAcmValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcmValidationMethod, Members: &mAcmValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eAcmValidationMethod})
-var sAcmValidationMethod_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmValidationMethod_EMAIL})
-var sAcmValidationMethod_DNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmValidationMethod_DNS})
-var sAcmValidationMethod_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcmValidationMethod_HTTP})
-var sAgentAutomationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentAutomationDetail, Members: &mAgentAutomationDetail, Type: smithy.ShapeTypeStructure, Ext: &eAgentAutomationDetail})
-var sAgentAutomationDetail_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_InventoryAcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &eAgentAutomationDetail_CertificateArn})
-var sAgentDiscoveryDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentDiscoveryDetail, Members: &mAgentDiscoveryDetail, Type: smithy.ShapeTypeStructure, Ext: &eAgentDiscoveryDetail})
-var sAgentDiscoveryDetail_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAgentDiscoveryDetail_Port})
-var sAgentDiscoveryDetail_ServerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAgentDiscoveryDetail_ServerName})
-var sAgentUsageDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentUsageDetail, Members: &mAgentUsageDetail, Type: smithy.ShapeTypeUnion, Ext: &eAgentUsageDetail})
-var sAgentUsageDetail_Discovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Discovery", ID: &iAgentDiscoveryDetail, Members: &mAgentDiscoveryDetail, Type: smithy.ShapeTypeStructure, Ext: &eAgentUsageDetail_Discovery})
-var sAgentUsageDetail_Automation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Automation", ID: &iAgentAutomationDetail, Members: &mAgentAutomationDetail, Type: smithy.ShapeTypeStructure, Ext: &eAgentUsageDetail_Automation})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AvailabilityErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityErrorMessage})
-var s_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &e_CertificateArn})
-var sCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAuthority, Members: &mCertificateAuthority, Type: smithy.ShapeTypeUnion, Ext: &eCertificateAuthority})
-var sCertificateAuthority_PublicCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicCertificateAuthority", ID: &iPublicCertificateAuthority, Members: &mPublicCertificateAuthority, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAuthority_PublicCertificateAuthority})
-var s_CertificateBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateBody, Type: smithy.ShapeTypeString, Ext: &e_CertificateBody})
-var s_CertificateBodyBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateBodyBlob, Type: smithy.ShapeTypeBlob, Ext: &e_CertificateBodyBlob})
-var s_CertificateChain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateChain, Type: smithy.ShapeTypeString, Ext: &e_CertificateChain})
-var s_CertificateChainBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateChainBlob, Type: smithy.ShapeTypeBlob, Ext: &e_CertificateChainBlob})
-var sCertificateDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateDetail, Members: &mCertificateDetail, Type: smithy.ShapeTypeStructure, Ext: &eCertificateDetail})
-var sCertificateDetail_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_CertificateArn})
-var sCertificateDetail_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_DomainName})
-var sCertificateDetail_SubjectAlternativeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectAlternativeNames", ID: &i_DomainList, Members: &m_DomainList, Type: smithy.ShapeTypeList, Ext: &eCertificateDetail_SubjectAlternativeNames})
-var sCertificateDetail_ManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedBy", ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_ManagedBy})
-var sCertificateDetail_DomainValidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainValidationOptions", ID: &i_DomainValidationList, Members: &m_DomainValidationList, Type: smithy.ShapeTypeList, Ext: &eCertificateDetail_DomainValidationOptions})
-var sCertificateDetail_Serial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Serial", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_Serial})
-var sCertificateDetail_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_Subject})
-var sCertificateDetail_Issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Issuer", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_Issuer})
-var sCertificateDetail_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateDetail_CreatedAt})
-var sCertificateDetail_IssuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateDetail_IssuedAt})
-var sCertificateDetail_ImportedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateDetail_ImportedAt})
-var sCertificateDetail_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCertificateStatus, Members: &mCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_Status})
-var sCertificateDetail_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateDetail_RevokedAt})
-var sCertificateDetail_RevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationReason", ID: &iRevocationReason, Members: &mRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_RevocationReason})
-var sCertificateDetail_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateDetail_NotBefore})
-var sCertificateDetail_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateDetail_NotAfter})
-var sCertificateDetail_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_KeyAlgorithm})
-var sCertificateDetail_SignatureAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignatureAlgorithm", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_SignatureAlgorithm})
-var sCertificateDetail_InUseBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InUseBy", ID: &i_InUseList, Members: &m_InUseList, Type: smithy.ShapeTypeList, Ext: &eCertificateDetail_InUseBy})
-var sCertificateDetail_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &iFailureReason, Members: &mFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_FailureReason})
-var sCertificateDetail_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_Type})
-var sCertificateDetail_RenewalSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalSummary", ID: &iRenewalSummary, Members: &mRenewalSummary, Type: smithy.ShapeTypeStructure, Ext: &eCertificateDetail_RenewalSummary})
-var sCertificateDetail_KeyUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsages", ID: &i_KeyUsageList, Members: &m_KeyUsageList, Type: smithy.ShapeTypeList, Ext: &eCertificateDetail_KeyUsages})
-var sCertificateDetail_ExtendedKeyUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedKeyUsages", ID: &i_ExtendedKeyUsageList, Members: &m_ExtendedKeyUsageList, Type: smithy.ShapeTypeList, Ext: &eCertificateDetail_ExtendedKeyUsages})
-var sCertificateDetail_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_CertificateAuthorityArn})
-var sCertificateDetail_RenewalEligibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalEligibility", ID: &iRenewalEligibility, Members: &mRenewalEligibility, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_RenewalEligibility})
-var sCertificateDetail_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iCertificateOptions, Members: &mCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eCertificateDetail_Options})
-var sCertificateDetail_UpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSummary", ID: &iUpdateSummary, Members: &mUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCertificateDetail_UpdateSummary})
-var sCertificateDetail_CertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateKeyPairOrigin", ID: &iCertificateKeyPairOrigin, Members: &mCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_CertificateKeyPairOrigin})
-var sCertificateDetail_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_AcmeEndpointArn})
-var sCertificateDetail_AcmeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeAccountId", ID: &i_AcmeAccountId, Type: smithy.ShapeTypeString, Ext: &eCertificateDetail_AcmeAccountId})
-var sCertificateDetail_CertificateUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateUsage", ID: &iCertificateUsage, Members: &mCertificateUsage, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_CertificateUsage})
-var sCertificateDetail_RootHierarchyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootHierarchyType", ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateDetail_RootHierarchyType})
-var sCertificateExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateExport, Members: &mCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eCertificateExport})
-var sCertificateExport_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateExport_ENABLED})
-var sCertificateExport_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateExport_DISABLED})
-var sCertificateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateFilter, Members: &mCertificateFilter, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilter})
-var sCertificateFilter_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCertificateFilter_CertificateArn})
-var sCertificateFilter_X509AttributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X509AttributeFilter", ID: &iX509AttributeFilter, Members: &mX509AttributeFilter, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilter_X509AttributeFilter})
-var sCertificateFilter_AcmCertificateMetadataFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmCertificateMetadataFilter", ID: &iAcmCertificateMetadataFilter, Members: &mAcmCertificateMetadataFilter, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilter_AcmCertificateMetadataFilter})
-var sCertificateFilterStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateFilterStatement, Members: &mCertificateFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilterStatement})
-var sCertificateFilterStatement_And = smithy.NewStaticSchema(smithy.StaticSchema{Member: "And", ID: &i_CertificateFilterStatementList, Members: &m_CertificateFilterStatementList, Type: smithy.ShapeTypeList, Ext: &eCertificateFilterStatement_And})
-var sCertificateFilterStatement_Or = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Or", ID: &i_CertificateFilterStatementList, Members: &m_CertificateFilterStatementList, Type: smithy.ShapeTypeList, Ext: &eCertificateFilterStatement_Or})
-var sCertificateFilterStatement_Not = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Not", ID: &iCertificateFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilterStatement_Not})
-var sCertificateFilterStatement_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iCertificateFilter, Members: &mCertificateFilter, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilterStatement_Filter})
-var s_CertificateFilterStatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateFilterStatementList, Members: &m_CertificateFilterStatementList, Type: smithy.ShapeTypeList, Ext: &e_CertificateFilterStatementList})
-var s_CertificateFilterStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &e_CertificateFilterStatementList_member})
-var sCertificateHealthSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateHealthSeverity, Members: &mCertificateHealthSeverity, Type: smithy.ShapeTypeEnum, Ext: &eCertificateHealthSeverity})
-var sCertificateHealthSeverity_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_CRITICAL})
-var sCertificateHealthSeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_HIGH})
-var sCertificateHealthSeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_MEDIUM})
-var sCertificateHealthSeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_LOW})
-var sCertificateHealthSeverity_INFORMATIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFORMATIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_INFORMATIONAL})
-var sCertificateHealthSeverity_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_HEALTHY})
-var sCertificateHealthSeverity_NOT_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_NOT_APPLICABLE})
-var sCertificateHealthSeverity_NOT_EVALUATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EVALUATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateHealthSeverity_NOT_EVALUATED})
-var sCertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateKeyPairOrigin, Members: &mCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eCertificateKeyPairOrigin})
-var sCertificateKeyPairOrigin_AWS_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateKeyPairOrigin_AWS_MANAGED})
-var sCertificateKeyPairOrigin_ACME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateKeyPairOrigin_ACME})
-var sCertificateKeyPairOrigin_CUSTOMER_PROVIDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_PROVIDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateKeyPairOrigin_CUSTOMER_PROVIDED})
-var s_CertificateKeyPairOrigins = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateKeyPairOrigins, Members: &m_CertificateKeyPairOrigins, Type: smithy.ShapeTypeList, Ext: &e_CertificateKeyPairOrigins})
-var s_CertificateKeyPairOrigins_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateKeyPairOrigin, Members: &mCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &e_CertificateKeyPairOrigins_member})
-var sCertificateManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eCertificateManagedBy})
-var sCertificateManagedBy_CLOUDFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateManagedBy_CLOUDFRONT})
-var sCertificateMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateMetadata, Members: &mCertificateMetadata, Type: smithy.ShapeTypeUnion, Ext: &eCertificateMetadata})
-var sCertificateMetadata_AcmCertificateMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmCertificateMetadata", ID: &iAcmCertificateMetadata, Members: &mAcmCertificateMetadata, Type: smithy.ShapeTypeStructure, Ext: &eCertificateMetadata_AcmCertificateMetadata})
-var sCertificateOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateOptions, Members: &mCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eCertificateOptions})
-var sCertificateOptions_CertificateTransparencyLoggingPreference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateTransparencyLoggingPreference", ID: &iCertificateTransparencyLoggingPreference, Members: &mCertificateTransparencyLoggingPreference, Type: smithy.ShapeTypeEnum, Ext: &eCertificateOptions_CertificateTransparencyLoggingPreference})
-var sCertificateOptions_Export = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Export", ID: &iCertificateExport, Members: &mCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eCertificateOptions_Export})
-var sCertificateOptions_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eCertificateOptions_ValidationMethod})
-var sCertificateSearchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateSearchResult, Members: &mCertificateSearchResult, Type: smithy.ShapeTypeStructure, Ext: &eCertificateSearchResult})
-var sCertificateSearchResult_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCertificateSearchResult_CertificateArn})
-var sCertificateSearchResult_X509Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X509Attributes", ID: &iX509Attributes, Members: &mX509Attributes, Type: smithy.ShapeTypeStructure, Ext: &eCertificateSearchResult_X509Attributes})
-var sCertificateSearchResult_CertificateMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateMetadata", ID: &iCertificateMetadata, Members: &mCertificateMetadata, Type: smithy.ShapeTypeUnion, Ext: &eCertificateSearchResult_CertificateMetadata})
-var s_CertificateSearchResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateSearchResultList, Members: &m_CertificateSearchResultList, Type: smithy.ShapeTypeList, Ext: &e_CertificateSearchResultList})
-var s_CertificateSearchResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateSearchResult, Members: &mCertificateSearchResult, Type: smithy.ShapeTypeStructure, Ext: &e_CertificateSearchResultList_member})
-var s_CertificateSerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateSerialNumber, Type: smithy.ShapeTypeString, Ext: &e_CertificateSerialNumber})
-var sCertificateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateStatus, Members: &mCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateStatus})
-var sCertificateStatus_PENDING_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_PENDING_VALIDATION})
-var sCertificateStatus_ISSUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_ISSUED})
-var sCertificateStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_INACTIVE})
-var sCertificateStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_EXPIRED})
-var sCertificateStatus_VALIDATION_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATION_TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_VALIDATION_TIMED_OUT})
-var sCertificateStatus_REVOKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_REVOKED})
-var sCertificateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateStatus_FAILED})
-var s_CertificateStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateStatuses, Members: &m_CertificateStatuses, Type: smithy.ShapeTypeList, Ext: &e_CertificateStatuses})
-var s_CertificateStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateStatus, Members: &mCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &e_CertificateStatuses_member})
-var sCertificateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateSummary, Members: &mCertificateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCertificateSummary})
-var sCertificateSummary_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCertificateSummary_CertificateArn})
-var sCertificateSummary_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eCertificateSummary_DomainName})
-var sCertificateSummary_SubjectAlternativeNameSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectAlternativeNameSummaries", ID: &i_DomainList, Members: &m_DomainList, Type: smithy.ShapeTypeList, Ext: &eCertificateSummary_SubjectAlternativeNameSummaries})
-var sCertificateSummary_HasAdditionalSubjectAlternativeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasAdditionalSubjectAlternativeNames", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCertificateSummary_HasAdditionalSubjectAlternativeNames})
-var sCertificateSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCertificateStatus, Members: &mCertificateStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_Status})
-var sCertificateSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_Type})
-var sCertificateSummary_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_KeyAlgorithm})
-var sCertificateSummary_KeyUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsages", ID: &i_KeyUsageNames, Members: &m_KeyUsageNames, Type: smithy.ShapeTypeList, Ext: &eCertificateSummary_KeyUsages})
-var sCertificateSummary_ExtendedKeyUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedKeyUsages", ID: &i_ExtendedKeyUsageNames, Members: &m_ExtendedKeyUsageNames, Type: smithy.ShapeTypeList, Ext: &eCertificateSummary_ExtendedKeyUsages})
-var sCertificateSummary_ExportOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportOption", ID: &iCertificateExport, Members: &mCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_ExportOption})
-var sCertificateSummary_InUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InUse", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCertificateSummary_InUse})
-var sCertificateSummary_Exported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exported", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCertificateSummary_Exported})
-var sCertificateSummary_RenewalEligibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalEligibility", ID: &iRenewalEligibility, Members: &mRenewalEligibility, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_RenewalEligibility})
-var sCertificateSummary_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateSummary_NotBefore})
-var sCertificateSummary_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateSummary_NotAfter})
-var sCertificateSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateSummary_CreatedAt})
-var sCertificateSummary_IssuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateSummary_IssuedAt})
-var sCertificateSummary_ImportedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateSummary_ImportedAt})
-var sCertificateSummary_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateSummary_RevokedAt})
-var sCertificateSummary_ManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedBy", ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_ManagedBy})
-var sCertificateSummary_CertificateKeyPairOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateKeyPairOrigin", ID: &iCertificateKeyPairOrigin, Members: &mCertificateKeyPairOrigin, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_CertificateKeyPairOrigin})
-var sCertificateSummary_CertificateUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateUsage", ID: &iCertificateUsage, Members: &mCertificateUsage, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_CertificateUsage})
-var sCertificateSummary_RootHierarchyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootHierarchyType", ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSummary_RootHierarchyType})
-var s_CertificateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateSummaryList, Members: &m_CertificateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CertificateSummaryList})
-var s_CertificateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateSummary, Members: &mCertificateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CertificateSummaryList_member})
-var sCertificateTransparencyLoggingPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateTransparencyLoggingPreference, Members: &mCertificateTransparencyLoggingPreference, Type: smithy.ShapeTypeEnum, Ext: &eCertificateTransparencyLoggingPreference})
-var sCertificateTransparencyLoggingPreference_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateTransparencyLoggingPreference_ENABLED})
-var sCertificateTransparencyLoggingPreference_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateTransparencyLoggingPreference_DISABLED})
-var sCertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateType})
-var sCertificateType_IMPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_IMPORTED})
-var sCertificateType_AMAZON_ISSUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_ISSUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_AMAZON_ISSUED})
-var sCertificateType_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_PRIVATE})
-var sCertificateUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateUsage, Members: &mCertificateUsage, Type: smithy.ShapeTypeEnum, Ext: &eCertificateUsage})
-var sCertificateUsage_CLIENT_AND_SERVER_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_AND_SERVER_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateUsage_CLIENT_AND_SERVER_AUTH})
-var sCertificateUsage_CLIENT_AUTH_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_AUTH_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateUsage_CLIENT_AUTH_ONLY})
-var sCommonNameFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommonNameFilter, Members: &mCommonNameFilter, Type: smithy.ShapeTypeStructure, Ext: &eCommonNameFilter})
-var sCommonNameFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_FilterString, Type: smithy.ShapeTypeString, Ext: &eCommonNameFilter_Value})
-var sCommonNameFilter_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eCommonNameFilter_ComparisonOperator})
-var sComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eComparisonOperator})
-var sComparisonOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_CONTAINS})
-var sComparisonOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_EQUALS})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_ContactList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactList, Members: &m_ContactList, Traits: &t3, Type: smithy.ShapeTypeList, Ext: &e_ContactList})
-var s_ContactList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ContactList_member})
-var s_ContentHashIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ContentHashIdentifier})
-var s_CoralAvailabilityThrottledResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoralAvailabilityThrottledResource, Type: smithy.ShapeTypeString, Ext: &e_CoralAvailabilityThrottledResource})
-var s_CoralAvailabilityThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoralAvailabilityThrottlingReason, Type: smithy.ShapeTypeString, Ext: &e_CoralAvailabilityThrottlingReason})
-var sCustomAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomAttribute, Members: &mCustomAttribute, Type: smithy.ShapeTypeStructure, Ext: &eCustomAttribute})
-var sCustomAttribute_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCustomAttribute_ObjectIdentifier})
-var sCustomAttribute_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCustomAttribute_Value})
-var s_CustomAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomAttributeList, Members: &m_CustomAttributeList, Type: smithy.ShapeTypeList, Ext: &e_CustomAttributeList})
-var s_CustomAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomAttribute, Members: &mCustomAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_CustomAttributeList_member})
-var sDistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDistinguishedName, Members: &mDistinguishedName, Type: smithy.ShapeTypeStructure, Ext: &eDistinguishedName})
-var sDistinguishedName_CommonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_CommonName})
-var sDistinguishedName_DomainComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainComponents", ID: &i_DomainComponentList, Members: &m_DomainComponentList, Type: smithy.ShapeTypeList, Ext: &eDistinguishedName_DomainComponents})
-var sDistinguishedName_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Country})
-var sDistinguishedName_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributeList, Members: &m_CustomAttributeList, Type: smithy.ShapeTypeList, Ext: &eDistinguishedName_CustomAttributes})
-var sDistinguishedName_DistinguishedNameQualifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistinguishedNameQualifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_DistinguishedNameQualifier})
-var sDistinguishedName_GenerationQualifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationQualifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_GenerationQualifier})
-var sDistinguishedName_GivenName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GivenName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_GivenName})
-var sDistinguishedName_Initials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Initials", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Initials})
-var sDistinguishedName_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Locality})
-var sDistinguishedName_Organization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Organization", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Organization})
-var sDistinguishedName_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnit", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_OrganizationalUnit})
-var sDistinguishedName_Pseudonym = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pseudonym", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Pseudonym})
-var sDistinguishedName_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_SerialNumber})
-var sDistinguishedName_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_State})
-var sDistinguishedName_Surname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Surname", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Surname})
-var sDistinguishedName_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDistinguishedName_Title})
-var sDnsNameFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsNameFilter, Members: &mDnsNameFilter, Type: smithy.ShapeTypeStructure, Ext: &eDnsNameFilter})
-var sDnsNameFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_FilterString, Type: smithy.ShapeTypeString, Ext: &eDnsNameFilter_Value})
-var sDnsNameFilter_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eDnsNameFilter_ComparisonOperator})
-var sDnsPrevalidationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsPrevalidationDetails, Members: &mDnsPrevalidationDetails, Type: smithy.ShapeTypeStructure, Ext: &eDnsPrevalidationDetails})
-var sDnsPrevalidationDetails_DomainScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainScope", ID: &iDomainScope, Members: &mDomainScope, Type: smithy.ShapeTypeStructure, Ext: &eDnsPrevalidationDetails_DomainScope})
-var sDnsPrevalidationDetails_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostedZoneId", ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &eDnsPrevalidationDetails_HostedZoneId})
-var sDnsPrevalidationDetails_ResourceRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceRecord", ID: &iResourceRecord, Members: &mResourceRecord, Type: smithy.ShapeTypeStructure, Ext: &eDnsPrevalidationDetails_ResourceRecord})
-var sDnsPrevalidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsPrevalidationOptions, Members: &mDnsPrevalidationOptions, Type: smithy.ShapeTypeStructure, Ext: &eDnsPrevalidationOptions})
-var sDnsPrevalidationOptions_DomainScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainScope", ID: &iDomainScope, Members: &mDomainScope, Type: smithy.ShapeTypeStructure, Ext: &eDnsPrevalidationOptions_DomainScope})
-var sDnsPrevalidationOptions_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostedZoneId", ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &eDnsPrevalidationOptions_HostedZoneId})
-var sDnsValidationChallenge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsValidationChallenge, Members: &mDnsValidationChallenge, Type: smithy.ShapeTypeStructure, Ext: &eDnsValidationChallenge})
-var sDnsValidationChallenge_ResourceRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceRecord", ID: &iResourceRecord, Members: &mResourceRecord, Type: smithy.ShapeTypeStructure, Ext: &eDnsValidationChallenge_ResourceRecord})
-var s_DomainComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainComponentList, Members: &m_DomainComponentList, Type: smithy.ShapeTypeList, Ext: &e_DomainComponentList})
-var s_DomainComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_DomainComponentList_member})
-var s_DomainList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainList, Members: &m_DomainList, Type: smithy.ShapeTypeList, Ext: &e_DomainList})
-var s_DomainList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &e_DomainList_member})
-var sDomainMatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainMatch, Members: &mDomainMatch, Type: smithy.ShapeTypeEnum, Ext: &eDomainMatch})
-var sDomainMatch_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainMatch_EQUALS})
-var sDomainMatch_IN_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainMatch_IN_DOMAIN})
-var sDomainMatch_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainMatch_CONTAINS})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_DomainNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &e_DomainNameString})
-var sDomainPredicate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainPredicate, Members: &mDomainPredicate, Type: smithy.ShapeTypeStructure, Ext: &eDomainPredicate})
-var sDomainPredicate_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_InventoryDomainName, Type: smithy.ShapeTypeString, Ext: &eDomainPredicate_Value})
-var sDomainPredicate_Match = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Match", ID: &iDomainMatch, Members: &mDomainMatch, Type: smithy.ShapeTypeEnum, Ext: &eDomainPredicate_Match})
-var sDomainScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainScope, Members: &mDomainScope, Type: smithy.ShapeTypeStructure, Ext: &eDomainScope})
-var sDomainScope_ExactDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExactDomain", ID: &iDomainScopeOption, Members: &mDomainScopeOption, Type: smithy.ShapeTypeEnum, Ext: &eDomainScope_ExactDomain})
-var sDomainScope_Subdomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdomains", ID: &iDomainScopeOption, Members: &mDomainScopeOption, Type: smithy.ShapeTypeEnum, Ext: &eDomainScope_Subdomains})
-var sDomainScope_Wildcards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Wildcards", ID: &iDomainScopeOption, Members: &mDomainScopeOption, Type: smithy.ShapeTypeEnum, Ext: &eDomainScope_Wildcards})
-var sDomainScopeOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainScopeOption, Members: &mDomainScopeOption, Type: smithy.ShapeTypeEnum, Ext: &eDomainScopeOption})
-var sDomainScopeOption_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainScopeOption_ENABLED})
-var sDomainScopeOption_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainScopeOption_DISABLED})
-var sDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainStatus})
-var sDomainStatus_PENDING_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_PENDING_VALIDATION})
-var sDomainStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_SUCCESS})
-var sDomainStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_FAILED})
-var sDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainValidation, Members: &mDomainValidation, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidation})
-var sDomainValidation_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eDomainValidation_DomainName})
-var sDomainValidation_ValidationEmails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationEmails", ID: &i_ValidationEmailList, Members: &m_ValidationEmailList, Type: smithy.ShapeTypeList, Ext: &eDomainValidation_ValidationEmails})
-var sDomainValidation_ValidationDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationDomain", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eDomainValidation_ValidationDomain})
-var sDomainValidation_ValidationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationStatus", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainValidation_ValidationStatus})
-var sDomainValidation_ResourceRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceRecord", ID: &iResourceRecord, Members: &mResourceRecord, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidation_ResourceRecord})
-var sDomainValidation_HttpRedirect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpRedirect", ID: &iHttpRedirect, Members: &mHttpRedirect, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidation_HttpRedirect})
-var sDomainValidation_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eDomainValidation_ValidationMethod})
-var s_DomainValidationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainValidationList, Members: &m_DomainValidationList, Type: smithy.ShapeTypeList, Ext: &e_DomainValidationList})
-var s_DomainValidationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainValidation, Members: &mDomainValidation, Type: smithy.ShapeTypeStructure, Ext: &e_DomainValidationList_member})
-var sDomainValidationMethodUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainValidationMethodUpdateSummary, Members: &mDomainValidationMethodUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidationMethodUpdateSummary})
-var sDomainValidationMethodUpdateSummary_From = smithy.NewStaticSchema(smithy.StaticSchema{Member: "From", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eDomainValidationMethodUpdateSummary_From})
-var sDomainValidationMethodUpdateSummary_To = smithy.NewStaticSchema(smithy.StaticSchema{Member: "To", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eDomainValidationMethodUpdateSummary_To})
-var sDomainValidationOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainValidationOption, Members: &mDomainValidationOption, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidationOption})
-var sDomainValidationOption_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eDomainValidationOption_DomainName})
-var sDomainValidationOption_ValidationDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationDomain", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eDomainValidationOption_ValidationDomain})
-var s_DomainValidationOptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainValidationOptionList, Members: &m_DomainValidationOptionList, Type: smithy.ShapeTypeList, Ext: &e_DomainValidationOptionList})
-var s_DomainValidationOptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainValidationOption, Members: &mDomainValidationOption, Type: smithy.ShapeTypeStructure, Ext: &e_DomainValidationOptionList_member})
-var sDomainValidationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainValidationSummary, Members: &mDomainValidationSummary, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidationSummary})
-var sDomainValidationSummary_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eDomainValidationSummary_DomainName})
-var sDomainValidationSummary_ActiveValidationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveValidationConfiguration", ID: &iValidationConfiguration, Members: &mValidationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidationSummary_ActiveValidationConfiguration})
-var sDomainValidationSummary_RequestedValidationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedValidationConfiguration", ID: &iValidationConfiguration, Members: &mValidationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDomainValidationSummary_RequestedValidationConfiguration})
-var s_DomainValidationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainValidationSummaryList, Members: &m_DomainValidationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DomainValidationSummaryList})
-var s_DomainValidationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainValidationSummary, Members: &mDomainValidationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DomainValidationSummaryList_member})
-var sEmailValidationChallenge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailValidationChallenge, Members: &mEmailValidationChallenge, Type: smithy.ShapeTypeStructure, Ext: &eEmailValidationChallenge})
-var sEmailValidationChallenge_ValidationEmails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationEmails", ID: &i_ValidationEmailList, Members: &m_ValidationEmailList, Type: smithy.ShapeTypeList, Ext: &eEmailValidationChallenge_ValidationEmails})
-var sEmailValidationChallenge_ValidationDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationDomain", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eEmailValidationChallenge_ValidationDomain})
-var sExpiration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpiration, Members: &mExpiration, Type: smithy.ShapeTypeStructure, Ext: &eExpiration})
-var sExpiration_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eExpiration_Value})
-var sExpiration_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iTimeType, Members: &mTimeType, Type: smithy.ShapeTypeEnum, Ext: &eExpiration_Type})
-var sExpiryEventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpiryEventsConfiguration, Members: &mExpiryEventsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExpiryEventsConfiguration})
-var sExpiryEventsConfiguration_DaysBeforeExpiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DaysBeforeExpiry", ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eExpiryEventsConfiguration_DaysBeforeExpiry})
-var sExtendedKeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtendedKeyUsage, Members: &mExtendedKeyUsage, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsage})
-var sExtendedKeyUsage_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iExtendedKeyUsageName, Members: &mExtendedKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &eExtendedKeyUsage_Name})
-var sExtendedKeyUsage_OID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OID", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExtendedKeyUsage_OID})
-var s_ExtendedKeyUsageFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtendedKeyUsageFilterList, Members: &m_ExtendedKeyUsageFilterList, Type: smithy.ShapeTypeList, Ext: &e_ExtendedKeyUsageFilterList})
-var s_ExtendedKeyUsageFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtendedKeyUsageName, Members: &mExtendedKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &e_ExtendedKeyUsageFilterList_member})
-var s_ExtendedKeyUsageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtendedKeyUsageList, Members: &m_ExtendedKeyUsageList, Type: smithy.ShapeTypeList, Ext: &e_ExtendedKeyUsageList})
-var s_ExtendedKeyUsageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtendedKeyUsage, Members: &mExtendedKeyUsage, Type: smithy.ShapeTypeStructure, Ext: &e_ExtendedKeyUsageList_member})
-var sExtendedKeyUsageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtendedKeyUsageName, Members: &mExtendedKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &eExtendedKeyUsageName})
-var sExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS_WEB_SERVER_AUTHENTICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION})
-var sExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS_WEB_CLIENT_AUTHENTICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION})
-var sExtendedKeyUsageName_CODE_SIGNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_SIGNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_CODE_SIGNING})
-var sExtendedKeyUsageName_EMAIL_PROTECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_PROTECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_EMAIL_PROTECTION})
-var sExtendedKeyUsageName_TIME_STAMPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_STAMPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_TIME_STAMPING})
-var sExtendedKeyUsageName_OCSP_SIGNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OCSP_SIGNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_OCSP_SIGNING})
-var sExtendedKeyUsageName_IPSEC_END_SYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSEC_END_SYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_IPSEC_END_SYSTEM})
-var sExtendedKeyUsageName_IPSEC_TUNNEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSEC_TUNNEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_IPSEC_TUNNEL})
-var sExtendedKeyUsageName_IPSEC_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPSEC_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_IPSEC_USER})
-var sExtendedKeyUsageName_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_ANY})
-var sExtendedKeyUsageName_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_NONE})
-var sExtendedKeyUsageName_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtendedKeyUsageName_CUSTOM})
-var s_ExtendedKeyUsageNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtendedKeyUsageNames, Members: &m_ExtendedKeyUsageNames, Type: smithy.ShapeTypeList, Ext: &e_ExtendedKeyUsageNames})
-var s_ExtendedKeyUsageNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtendedKeyUsageName, Members: &mExtendedKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &e_ExtendedKeyUsageNames_member})
-var sFailureDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureDetails, Members: &mFailureDetails, Type: smithy.ShapeTypeStructure, Ext: &eFailureDetails})
-var sFailureDetails_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAcmeDomainValidationFailureReason, Members: &mAcmeDomainValidationFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eFailureDetails_Reason})
-var sFailureDetails_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFailureDetails_Message})
-var sFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureReason, Members: &mFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eFailureReason})
-var sFailureReason_NO_AVAILABLE_CONTACTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_AVAILABLE_CONTACTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_NO_AVAILABLE_CONTACTS})
-var sFailureReason_ADDITIONAL_VERIFICATION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDITIONAL_VERIFICATION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_ADDITIONAL_VERIFICATION_REQUIRED})
-var sFailureReason_DOMAIN_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_DOMAIN_NOT_ALLOWED})
-var sFailureReason_INVALID_PUBLIC_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PUBLIC_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_INVALID_PUBLIC_DOMAIN})
-var sFailureReason_DOMAIN_VALIDATION_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_VALIDATION_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_DOMAIN_VALIDATION_DENIED})
-var sFailureReason_CAA_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAA_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_CAA_ERROR})
-var sFailureReason_PCA_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_LIMIT_EXCEEDED})
-var sFailureReason_PCA_INVALID_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_INVALID_ARN})
-var sFailureReason_PCA_INVALID_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_INVALID_STATE})
-var sFailureReason_PCA_REQUEST_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_REQUEST_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_REQUEST_FAILED})
-var sFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_NAME_CONSTRAINTS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION})
-var sFailureReason_PCA_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_RESOURCE_NOT_FOUND})
-var sFailureReason_PCA_INVALID_ARGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_ARGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_INVALID_ARGS})
-var sFailureReason_PCA_INVALID_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_INVALID_DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_INVALID_DURATION})
-var sFailureReason_PCA_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_PCA_ACCESS_DENIED})
-var sFailureReason_SLR_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLR_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_SLR_NOT_FOUND})
-var sFailureReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureReason_OTHER})
-var sFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilters, Members: &mFilters, Type: smithy.ShapeTypeStructure, Ext: &eFilters})
-var sFilters_extendedKeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extendedKeyUsage", ID: &i_ExtendedKeyUsageFilterList, Members: &m_ExtendedKeyUsageFilterList, Type: smithy.ShapeTypeList, Ext: &eFilters_extendedKeyUsage})
-var sFilters_keyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyUsage", ID: &i_KeyUsageFilterList, Members: &m_KeyUsageFilterList, Type: smithy.ShapeTypeList, Ext: &eFilters_keyUsage})
-var sFilters_keyTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyTypes", ID: &i_KeyAlgorithmList, Members: &m_KeyAlgorithmList, Type: smithy.ShapeTypeList, Ext: &eFilters_keyTypes})
-var sFilters_exportOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportOption", ID: &iCertificateExport, Members: &mCertificateExport, Type: smithy.ShapeTypeEnum, Ext: &eFilters_exportOption})
-var sFilters_managedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedBy", ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eFilters_managedBy})
-var s_FilterString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterString, Type: smithy.ShapeTypeString, Ext: &e_FilterString})
-var s_FindingCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingCount, Type: smithy.ShapeTypeLong, Ext: &e_FindingCount})
-var sFindingCounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingCounts, Members: &mFindingCounts, Type: smithy.ShapeTypeStructure, Ext: &eFindingCounts})
-var sFindingCounts_Critical = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Critical", ID: &i_FindingCount, Type: smithy.ShapeTypeLong, Ext: &eFindingCounts_Critical})
-var sFindingCounts_High = smithy.NewStaticSchema(smithy.StaticSchema{Member: "High", ID: &i_FindingCount, Type: smithy.ShapeTypeLong, Ext: &eFindingCounts_High})
-var sFindingCounts_Medium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Medium", ID: &i_FindingCount, Type: smithy.ShapeTypeLong, Ext: &eFindingCounts_Medium})
-var sFindingCounts_Low = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Low", ID: &i_FindingCount, Type: smithy.ShapeTypeLong, Ext: &eFindingCounts_Low})
-var sFindingCounts_Informational = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Informational", ID: &i_FindingCount, Type: smithy.ShapeTypeLong, Ext: &eFindingCounts_Informational})
-var s_FindingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &e_FindingId})
-var sFindingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingReason, Members: &mFindingReason, Type: smithy.ShapeTypeEnum, Ext: &eFindingReason})
-var sFindingReason_USAGE_NOT_OBSERVABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE_NOT_OBSERVABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_USAGE_NOT_OBSERVABLE})
-var sFindingReason_EXPIRED_NOT_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED_NOT_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_EXPIRED_NOT_IN_USE})
-var sFindingReason_NOT_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_NOT_IN_USE})
-var sFindingRuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingRuleId, Members: &mFindingRuleId, Type: smithy.ShapeTypeEnum, Ext: &eFindingRuleId})
-var sFindingRuleId_NO_VALID_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_VALID_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingRuleId_NO_VALID_CERTIFICATE})
-var sFindingRuleId_ACM_RENEWAL_OVERDUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACM_RENEWAL_OVERDUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingRuleId_ACM_RENEWAL_OVERDUE})
-var sFindingRuleId_EXPIRING_SOON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRING_SOON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingRuleId_EXPIRING_SOON})
-var sFindingRuleId_NO_USAGE_EVIDENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_USAGE_EVIDENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingRuleId_NO_USAGE_EVIDENCE})
-var sFindingRuleId_EXPIRED_CERTIFICATE_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED_CERTIFICATE_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingRuleId_EXPIRED_CERTIFICATE_IN_USE})
-var sFindingScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingScope, Members: &mFindingScope, Type: smithy.ShapeTypeUnion, Ext: &eFindingScope})
-var sFindingScope_Series = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Series", ID: &iSeriesFindingContext, Members: &mSeriesFindingContext, Type: smithy.ShapeTypeStructure, Ext: &eFindingScope_Series})
-var sFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSeverity, Members: &mFindingSeverity, Type: smithy.ShapeTypeEnum, Ext: &eFindingSeverity})
-var sFindingSeverity_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_CRITICAL})
-var sFindingSeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_HIGH})
-var sFindingSeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_MEDIUM})
-var sFindingSeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_LOW})
-var sFindingSeverity_INFORMATIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFORMATIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_INFORMATIONAL})
-var sGeneralName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneralName, Members: &mGeneralName, Type: smithy.ShapeTypeUnion, Ext: &eGeneralName})
-var sGeneralName_DirectoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryName", ID: &iDistinguishedName, Members: &mDistinguishedName, Type: smithy.ShapeTypeStructure, Ext: &eGeneralName_DirectoryName})
-var sGeneralName_DnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGeneralName_DnsName})
-var sGeneralName_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddress", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGeneralName_IpAddress})
-var sGeneralName_OtherName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherName", ID: &iOtherName, Members: &mOtherName, Type: smithy.ShapeTypeStructure, Ext: &eGeneralName_OtherName})
-var sGeneralName_RegisteredId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegisteredId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGeneralName_RegisteredId})
-var sGeneralName_Rfc822Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rfc822Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGeneralName_Rfc822Name})
-var sGeneralName_UniformResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniformResourceIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGeneralName_UniformResourceIdentifier})
-var s_GeneralNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeneralNameList, Members: &m_GeneralNameList, Type: smithy.ShapeTypeList, Ext: &e_GeneralNameList})
-var s_GeneralNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeneralName, Members: &mGeneralName, Type: smithy.ShapeTypeUnion, Ext: &e_GeneralNameList_member})
-var s_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &e_HostedZoneId})
-var sHttpRedirect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpRedirect, Members: &mHttpRedirect, Type: smithy.ShapeTypeStructure, Ext: &eHttpRedirect})
-var sHttpRedirect_RedirectFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectFrom", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHttpRedirect_RedirectFrom})
-var sHttpRedirect_RedirectTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectTo", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHttpRedirect_RedirectTo})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var s_IdentityIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityIdentifierList, Members: &m_IdentityIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_IdentityIdentifierList})
-var s_IdentityIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_IdentityIdentifierList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_InUseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InUseList, Members: &m_InUseList, Type: smithy.ShapeTypeList, Ext: &e_InUseList})
-var s_InUseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_InUseList_member})
-var sInvalidArgsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgsException, Members: &mInvalidArgsException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgsException})
-var sInvalidArgsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidArgsException_message})
-var sInvalidArnException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArnException, Members: &mInvalidArnException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArnException})
-var sInvalidArnException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidArnException_message})
-var sInvalidDomainValidationOptionsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidDomainValidationOptionsException, Members: &mInvalidDomainValidationOptionsException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidDomainValidationOptionsException})
-var sInvalidDomainValidationOptionsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidDomainValidationOptionsException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidStateException, Members: &mInvalidStateException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidStateException})
-var sInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidStateException_message})
-var sInvalidTagException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTagException, Members: &mInvalidTagException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTagException})
-var sInvalidTagException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidTagException_message})
-var s_InventoryAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAccountId, Type: smithy.ShapeTypeString, Ext: &e_InventoryAccountId})
-var s_InventoryAcmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &e_InventoryAcmCertificateArn})
-var s_InventoryAcmeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAcmeAccountId, Type: smithy.ShapeTypeString, Ext: &e_InventoryAcmeAccountId})
-var s_InventoryAcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &e_InventoryAcmeEndpointArn})
-var sInventoryAggregate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryAggregate, Members: &mInventoryAggregate, Type: smithy.ShapeTypeEnum, Ext: &eInventoryAggregate})
-var sInventoryAggregate_EXPIRY_WINDOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRY_WINDOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregate_EXPIRY_WINDOW})
-var sInventoryAggregate_ISSUANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregate_ISSUANCE_TYPE})
-var sInventoryAggregate_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregate_REGION})
-var sInventoryAggregate_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregate_IN_USE})
-var sInventoryAggregate_KEY_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregate_KEY_ALGORITHM})
-var sInventoryAggregate_HIGHEST_FINDING_SEVERITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGHEST_FINDING_SEVERITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregate_HIGHEST_FINDING_SEVERITY})
-var sInventoryAggregateGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryAggregateGroup, Members: &mInventoryAggregateGroup, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateGroup})
-var sInventoryAggregateGroup_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryAggregateGroup_Value})
-var sInventoryAggregateGroup_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInventoryAggregateGroup_Count})
-var sInventoryAggregateGroup_MinDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInventoryAggregateGroup_MinDays})
-var sInventoryAggregateGroup_MaxDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInventoryAggregateGroup_MaxDays})
-var s_InventoryAggregateGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAggregateGroupList, Members: &m_InventoryAggregateGroupList, Type: smithy.ShapeTypeList, Ext: &e_InventoryAggregateGroupList})
-var s_InventoryAggregateGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryAggregateGroup, Members: &mInventoryAggregateGroup, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryAggregateGroupList_member})
-var sInventoryAggregateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryAggregateRequest, Members: &mInventoryAggregateRequest, Type: smithy.ShapeTypeUnion, Ext: &eInventoryAggregateRequest})
-var sInventoryAggregateRequest_ExpiryWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryWindow", ID: &iInventoryExpiryWindowOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateRequest_ExpiryWindow})
-var sInventoryAggregateRequest_IssuanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceType", ID: &iInventoryIssuanceTypeOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateRequest_IssuanceType})
-var sInventoryAggregateRequest_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &iInventoryRegionOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateRequest_Region})
-var sInventoryAggregateRequest_InUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InUse", ID: &iInventoryInUseOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateRequest_InUse})
-var sInventoryAggregateRequest_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iInventoryKeyAlgorithmOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateRequest_KeyAlgorithm})
-var sInventoryAggregateRequest_HighestFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HighestFindingSeverity", ID: &iInventoryHighestFindingSeverityOptions, Members: &mInventoryHighestFindingSeverityOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateRequest_HighestFindingSeverity})
-var s_InventoryAggregateRequestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAggregateRequestList, Members: &m_InventoryAggregateRequestList, Type: smithy.ShapeTypeList, Ext: &e_InventoryAggregateRequestList})
-var s_InventoryAggregateRequestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryAggregateRequest, Members: &mInventoryAggregateRequest, Type: smithy.ShapeTypeUnion, Ext: &e_InventoryAggregateRequestList_member})
-var sInventoryAggregateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryAggregateResult, Members: &mInventoryAggregateResult, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateResult})
-var sInventoryAggregateResult_Aggregate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aggregate", ID: &iInventoryAggregate, Members: &mInventoryAggregate, Type: smithy.ShapeTypeEnum, Ext: &eInventoryAggregateResult_Aggregate})
-var sInventoryAggregateResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInventoryAggregateStatus, Members: &mInventoryAggregateStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryAggregateResult_Status})
-var sInventoryAggregateResult_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryAggregateResult_UpdatedAt})
-var sInventoryAggregateResult_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_InventoryAggregateGroupList, Members: &m_InventoryAggregateGroupList, Type: smithy.ShapeTypeList, Ext: &eInventoryAggregateResult_Groups})
-var sInventoryAggregateResult_OtherCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInventoryAggregateResult_OtherCount})
-var sInventoryAggregateResult_CertificateTypeGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateTypeGroups", ID: &i_InventoryCertificateTypeGroupList, Members: &m_InventoryCertificateTypeGroupList, Type: smithy.ShapeTypeList, Ext: &eInventoryAggregateResult_CertificateTypeGroups})
-var s_InventoryAggregateResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryAggregateResultList, Members: &m_InventoryAggregateResultList, Type: smithy.ShapeTypeList, Ext: &e_InventoryAggregateResultList})
-var s_InventoryAggregateResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryAggregateResult, Members: &mInventoryAggregateResult, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryAggregateResultList_member})
-var sInventoryAggregateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryAggregateStatus, Members: &mInventoryAggregateStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryAggregateStatus})
-var sInventoryAggregateStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateStatus_COMPLETE})
-var sInventoryAggregateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAggregateStatus_FAILED})
-var sInventoryAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryAssociationStatus, Members: &mInventoryAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryAssociationStatus})
-var sInventoryAssociationStatus_CURRENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CURRENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAssociationStatus_CURRENT})
-var sInventoryAssociationStatus_REPLACED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryAssociationStatus_REPLACED})
-var s_InventoryBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_InventoryBoolean})
-var sInventoryCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryCertificate, Members: &mInventoryCertificate, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificate})
-var sInventoryCertificate_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eInventoryCertificate_Identifier})
-var sInventoryCertificate_MaterialType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaterialType", ID: &iMaterialType, Members: &mMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryCertificate_MaterialType})
-var sInventoryCertificate_Validity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Validity", ID: &iValidityWindow, Members: &mValidityWindow, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificate_Validity})
-var sInventoryCertificate_Identity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identity", ID: &iInventoryCertificateIdentity, Members: &mInventoryCertificateIdentity, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificate_Identity})
-var sInventoryCertificate_UsageCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInventoryCertificate_UsageCount})
-var sInventoryCertificate_FindingCounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FindingCounts", ID: &iFindingCounts, Members: &mFindingCounts, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificate_FindingCounts})
-var sInventoryCertificate_X509Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X509Details", ID: &iInventoryX509Details, Members: &mInventoryX509Details, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificate_X509Details})
-var sInventoryCertificate_HighestFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HighestFindingSeverity", ID: &iCertificateHealthSeverity, Members: &mCertificateHealthSeverity, Type: smithy.ShapeTypeEnum, Ext: &eInventoryCertificate_HighestFindingSeverity})
-var sInventoryCertificate_RelatedResourceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelatedResourceCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInventoryCertificate_RelatedResourceCount})
-var s_InventoryCertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &e_InventoryCertificateAuthorityArn})
-var sInventoryCertificateIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryCertificateIdentity, Members: &mInventoryCertificateIdentity, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateIdentity})
-var sInventoryCertificateIdentity_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryCertificateIdentity_Subject})
-var sInventoryCertificateIdentity_Identifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifiers", ID: &i_IdentityIdentifierList, Members: &m_IdentityIdentifierList, Type: smithy.ShapeTypeList, Ext: &eInventoryCertificateIdentity_Identifiers})
-var sInventoryCertificateIdentity_HasAdditionalIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasAdditionalIdentifiers", ID: &i_InventoryBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInventoryCertificateIdentity_HasAdditionalIdentifiers})
-var s_InventoryCertificateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryCertificateList, Members: &m_InventoryCertificateList, Type: smithy.ShapeTypeList, Ext: &e_InventoryCertificateList})
-var s_InventoryCertificateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryCertificate, Members: &mInventoryCertificate, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryCertificateList_member})
-var sInventoryCertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryCertificateType, Members: &mInventoryCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryCertificateType})
-var sInventoryCertificateType_PUBLIC_TLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_TLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateType_PUBLIC_TLS})
-var sInventoryCertificateType_PRIVATE_TLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE_TLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateType_PRIVATE_TLS})
-var sInventoryCertificateType_ACME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateType_ACME})
-var sInventoryCertificateType_IMPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateType_IMPORTED})
-var sInventoryCertificateType_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateType_OTHER})
-var sInventoryCertificateTypeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryCertificateTypeGroup, Members: &mInventoryCertificateTypeGroup, Type: smithy.ShapeTypeStructure, Ext: &eInventoryCertificateTypeGroup})
-var sInventoryCertificateTypeGroup_CertificateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateType", ID: &iInventoryCertificateType, Members: &mInventoryCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryCertificateTypeGroup_CertificateType})
-var sInventoryCertificateTypeGroup_CertificateCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInventoryCertificateTypeGroup_CertificateCount})
-var sInventoryCertificateTypeGroup_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_InventoryAggregateGroupList, Members: &m_InventoryAggregateGroupList, Type: smithy.ShapeTypeList, Ext: &eInventoryCertificateTypeGroup_Groups})
-var s_InventoryCertificateTypeGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryCertificateTypeGroupList, Members: &m_InventoryCertificateTypeGroupList, Type: smithy.ShapeTypeList, Ext: &e_InventoryCertificateTypeGroupList})
-var s_InventoryCertificateTypeGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryCertificateTypeGroup, Members: &mInventoryCertificateTypeGroup, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryCertificateTypeGroupList_member})
-var sInventoryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryConfiguration, Members: &mInventoryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration})
-var sInventoryConfiguration_RegionalScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionalScope", ID: &iRegionalScope, Members: &mRegionalScope, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_RegionalScope})
-var sInventoryConfiguration_AccountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountScope", ID: &iAccountScope, Members: &mAccountScope, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_AccountScope})
-var sInventoryConfiguration_DataRetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRetentionDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInventoryConfiguration_DataRetentionDays})
-var sInventoryConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInventoryStatus, Members: &mInventoryStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryConfiguration_Status})
-var sInventoryConfiguration_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryConfiguration_ProvisioningStatus})
-var sInventoryConfiguration_ProvisioningStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatusReason", ID: &iProvisioningStatusReason, Members: &mProvisioningStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_ProvisioningStatusReason})
-var sInventoryConfiguration_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eInventoryConfiguration_HomeRegion})
-var sInventoryConfiguration_LifecycleManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifecycleManagement", ID: &iLifecycleManagementConfiguration, Members: &mLifecycleManagementConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_LifecycleManagement})
-var sInventoryConfiguration_ExpiryNotification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryNotification", ID: &iInventoryExpiryNotification, Members: &mInventoryExpiryNotification, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_ExpiryNotification})
-var sInventoryConfiguration_LastDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastDeliveryStatus", ID: &iInventoryNotificationDeliveryStatus, Members: &mInventoryNotificationDeliveryStatus, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_LastDeliveryStatus})
-var sInventoryConfiguration_InventoryTierConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InventoryTierConfiguration", ID: &iInventoryTierConfiguration, Members: &mInventoryTierConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInventoryConfiguration_InventoryTierConfiguration})
-var s_InventoryDomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryDomainName, Type: smithy.ShapeTypeString, Ext: &e_InventoryDomainName})
-var sInventoryExpiryNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryExpiryNotification, Members: &mInventoryExpiryNotification, Type: smithy.ShapeTypeStructure, Ext: &eInventoryExpiryNotification})
-var sInventoryExpiryNotification_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_InventoryBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInventoryExpiryNotification_Enabled})
-var sInventoryExpiryNotification_Channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Channel", ID: &iInventoryNotificationChannel, Members: &mInventoryNotificationChannel, Type: smithy.ShapeTypeEnum, Ext: &eInventoryExpiryNotification_Channel})
-var sInventoryExpiryNotification_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_InventoryNotificationTopicArn, Type: smithy.ShapeTypeString, Ext: &eInventoryExpiryNotification_TopicArn})
-var sInventoryExpiryNotification_LeadTimeDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LeadTimeDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInventoryExpiryNotification_LeadTimeDays})
-var sInventoryExpiryNotification_Frequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Frequency", ID: &iInventoryNotificationFrequency, Members: &mInventoryNotificationFrequency, Type: smithy.ShapeTypeEnum, Ext: &eInventoryExpiryNotification_Frequency})
-var sInventoryExpiryWindowOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryExpiryWindowOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryExpiryWindowOptions})
-var sInventoryFilterPredicate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryFilterPredicate, Members: &mInventoryFilterPredicate, Type: smithy.ShapeTypeUnion, Ext: &eInventoryFilterPredicate})
-var sInventoryFilterPredicate_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_Identifier})
-var sInventoryFilterPredicate_MaterialType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaterialType", ID: &iMaterialType, Members: &mMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFilterPredicate_MaterialType})
-var sInventoryFilterPredicate_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_InventoryAccountId, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_AccountId})
-var sInventoryFilterPredicate_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_InventoryRegion, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_Region})
-var sInventoryFilterPredicate_IssuanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceType", ID: &iIssuanceType, Members: &mIssuanceType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFilterPredicate_IssuanceType})
-var sInventoryFilterPredicate_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iInventoryKeyAlgorithm, Members: &mInventoryKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFilterPredicate_KeyAlgorithm})
-var sInventoryFilterPredicate_UsageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageStatus", ID: &iInventoryUsageStatus, Members: &mInventoryUsageStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFilterPredicate_UsageStatus})
-var sInventoryFilterPredicate_Issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Issuer", ID: &i_InventoryIssuerDn, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_Issuer})
-var sInventoryFilterPredicate_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &iDomainPredicate, Members: &mDomainPredicate, Type: smithy.ShapeTypeStructure, Ext: &eInventoryFilterPredicate_Domain})
-var sInventoryFilterPredicate_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &iInventoryTimeRange, Members: &mInventoryTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eInventoryFilterPredicate_NotAfter})
-var sInventoryFilterPredicate_RelatedResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelatedResourceType", ID: &iRelatedResourceType, Members: &mRelatedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFilterPredicate_RelatedResourceType})
-var sInventoryFilterPredicate_HighestFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HighestFindingSeverity", ID: &iCertificateHealthSeverity, Members: &mCertificateHealthSeverity, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFilterPredicate_HighestFindingSeverity})
-var sInventoryFilterPredicate_AcmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmCertificateArn", ID: &iAcmCertificateArnPredicate, Members: &mAcmCertificateArnPredicate, Type: smithy.ShapeTypeStructure, Ext: &eInventoryFilterPredicate_AcmCertificateArn})
-var sInventoryFilterPredicate_PcaCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PcaCertificateArn", ID: &i_PrivateCaCertificateArn, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_PcaCertificateArn})
-var sInventoryFilterPredicate_PcaCertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PcaCertificateAuthorityArn", ID: &iPrivateCaCertificateAuthorityArnPredicate, Members: &mPrivateCaCertificateAuthorityArnPredicate, Type: smithy.ShapeTypeStructure, Ext: &eInventoryFilterPredicate_PcaCertificateAuthorityArn})
-var sInventoryFilterPredicate_IssuerWords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuerWords", ID: &i_InventoryIssuerDn, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_IssuerWords})
-var sInventoryFilterPredicate_SignatureAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignatureAlgorithm", ID: &i_InventorySignatureAlgorithm, Type: smithy.ShapeTypeString, Ext: &eInventoryFilterPredicate_SignatureAlgorithm})
-var sInventoryFilterStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryFilterStatement, Members: &mInventoryFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eInventoryFilterStatement})
-var sInventoryFilterStatement_And = smithy.NewStaticSchema(smithy.StaticSchema{Member: "And", ID: &i_InventoryFilterStatementList, Members: &m_InventoryFilterStatementList, Type: smithy.ShapeTypeList, Ext: &eInventoryFilterStatement_And})
-var sInventoryFilterStatement_Or = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Or", ID: &i_InventoryFilterStatementList, Members: &m_InventoryFilterStatementList, Type: smithy.ShapeTypeList, Ext: &eInventoryFilterStatement_Or})
-var sInventoryFilterStatement_Not = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Not", ID: &iInventoryFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eInventoryFilterStatement_Not})
-var sInventoryFilterStatement_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iInventoryFilterPredicate, Members: &mInventoryFilterPredicate, Type: smithy.ShapeTypeUnion, Ext: &eInventoryFilterStatement_Filter})
-var s_InventoryFilterStatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryFilterStatementList, Members: &m_InventoryFilterStatementList, Type: smithy.ShapeTypeList, Ext: &e_InventoryFilterStatementList})
-var s_InventoryFilterStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &e_InventoryFilterStatementList_member})
-var sInventoryFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryFinding, Members: &mInventoryFinding, Type: smithy.ShapeTypeStructure, Ext: &eInventoryFinding})
-var sInventoryFinding_FindingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FindingId", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eInventoryFinding_FindingId})
-var sInventoryFinding_CertificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateIdentifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eInventoryFinding_CertificateIdentifier})
-var sInventoryFinding_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &iFindingRuleId, Members: &mFindingRuleId, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFinding_RuleId})
-var sInventoryFinding_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iFindingSeverity, Members: &mFindingSeverity, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFinding_Severity})
-var sInventoryFinding_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &iFindingScope, Members: &mFindingScope, Type: smithy.ShapeTypeUnion, Ext: &eInventoryFinding_Scope})
-var sInventoryFinding_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iFindingReason, Members: &mFindingReason, Type: smithy.ShapeTypeEnum, Ext: &eInventoryFinding_Reason})
-var sInventoryFinding_Expected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expected", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryFinding_Expected})
-var sInventoryFinding_Actual = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Actual", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryFinding_Actual})
-var sInventoryFinding_Remediation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Remediation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryFinding_Remediation})
-var sInventoryFinding_EvaluatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryFinding_EvaluatedAt})
-var s_InventoryFindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryFindingList, Members: &m_InventoryFindingList, Type: smithy.ShapeTypeList, Ext: &e_InventoryFindingList})
-var s_InventoryFindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryFinding, Members: &mInventoryFinding, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryFindingList_member})
-var sInventoryHighestFindingSeverityGroupBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryHighestFindingSeverityGroupBy, Members: &mInventoryHighestFindingSeverityGroupBy, Type: smithy.ShapeTypeEnum, Ext: &eInventoryHighestFindingSeverityGroupBy})
-var sInventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE})
-var sInventoryHighestFindingSeverityOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryHighestFindingSeverityOptions, Members: &mInventoryHighestFindingSeverityOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryHighestFindingSeverityOptions})
-var sInventoryHighestFindingSeverityOptions_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupBy", ID: &iInventoryHighestFindingSeverityGroupBy, Members: &mInventoryHighestFindingSeverityGroupBy, Type: smithy.ShapeTypeEnum, Ext: &eInventoryHighestFindingSeverityOptions_GroupBy})
-var sInventoryInUseOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryInUseOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryInUseOptions})
-var sInventoryIssuanceTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryIssuanceTypeOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryIssuanceTypeOptions})
-var s_InventoryIssuerDn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryIssuerDn, Type: smithy.ShapeTypeString, Ext: &e_InventoryIssuerDn})
-var sInventoryKeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryKeyAlgorithm, Members: &mInventoryKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eInventoryKeyAlgorithm})
-var sInventoryKeyAlgorithm_RSA_1024 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_1024", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_RSA_1024})
-var sInventoryKeyAlgorithm_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_RSA_2048})
-var sInventoryKeyAlgorithm_RSA_3072 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_3072", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_RSA_3072})
-var sInventoryKeyAlgorithm_RSA_4096 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_4096", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_RSA_4096})
-var sInventoryKeyAlgorithm_EC_PRIME256V1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_PRIME256V1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_EC_PRIME256V1})
-var sInventoryKeyAlgorithm_EC_SECP384R1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_SECP384R1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_EC_SECP384R1})
-var sInventoryKeyAlgorithm_EC_SECP521R1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_SECP521R1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_EC_SECP521R1})
-var sInventoryKeyAlgorithm_ED25519 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ED25519", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_ED25519})
-var sInventoryKeyAlgorithm_ED448 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ED448", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_ED448})
-var sInventoryKeyAlgorithm_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithm_OTHER})
-var sInventoryKeyAlgorithmOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryKeyAlgorithmOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryKeyAlgorithmOptions})
-var sInventoryNotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryNotificationChannel, Members: &mInventoryNotificationChannel, Type: smithy.ShapeTypeEnum, Ext: &eInventoryNotificationChannel})
-var sInventoryNotificationChannel_SNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationChannel_SNS})
-var sInventoryNotificationDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryNotificationDeliveryStatus, Members: &mInventoryNotificationDeliveryStatus, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationDeliveryStatus})
-var sInventoryNotificationDeliveryStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInventoryNotificationDeliveryStatusCode, Members: &mInventoryNotificationDeliveryStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eInventoryNotificationDeliveryStatus_Status})
-var sInventoryNotificationDeliveryStatus_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryNotificationDeliveryStatus_UpdatedAt})
-var sInventoryNotificationDeliveryStatus_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryNotificationDeliveryStatus_Message})
-var sInventoryNotificationDeliveryStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryNotificationDeliveryStatusCode, Members: &mInventoryNotificationDeliveryStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eInventoryNotificationDeliveryStatusCode})
-var sInventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VERIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION})
-var sInventoryNotificationDeliveryStatusCode_VERIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationDeliveryStatusCode_VERIFIED})
-var sInventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFICATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED})
-var sInventoryNotificationDeliveryStatusCode_DELIVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationDeliveryStatusCode_DELIVERED})
-var sInventoryNotificationDeliveryStatusCode_DELIVERY_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERY_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationDeliveryStatusCode_DELIVERY_FAILED})
-var sInventoryNotificationFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryNotificationFrequency, Members: &mInventoryNotificationFrequency, Type: smithy.ShapeTypeEnum, Ext: &eInventoryNotificationFrequency})
-var sInventoryNotificationFrequency_ONCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationFrequency_ONCE})
-var sInventoryNotificationFrequency_DAILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationFrequency_DAILY})
-var sInventoryNotificationFrequency_WEEKLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEEKLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryNotificationFrequency_WEEKLY})
-var s_InventoryNotificationTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryNotificationTopicArn, Type: smithy.ShapeTypeString, Ext: &e_InventoryNotificationTopicArn})
-var s_InventoryRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryRegion, Type: smithy.ShapeTypeString, Ext: &e_InventoryRegion})
-var sInventoryRegionOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryRegionOptions, Type: smithy.ShapeTypeStructure, Ext: &eInventoryRegionOptions})
-var sInventoryRelatedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryRelatedResource, Members: &mInventoryRelatedResource, Type: smithy.ShapeTypeStructure, Ext: &eInventoryRelatedResource})
-var sInventoryRelatedResource_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iRelatedResourceType, Members: &mRelatedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryRelatedResource_ResourceType})
-var sInventoryRelatedResource_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eInventoryRelatedResource_ResourceArn})
-var sInventoryRelatedResource_IssuanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceType", ID: &iIssuanceType, Members: &mIssuanceType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryRelatedResource_IssuanceType})
-var sInventoryRelatedResource_AssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationStatus", ID: &iInventoryAssociationStatus, Members: &mInventoryAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryRelatedResource_AssociationStatus})
-var sInventoryRelatedResource_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iInventoryRelatedResourceMetadata, Members: &mInventoryRelatedResourceMetadata, Type: smithy.ShapeTypeUnion, Ext: &eInventoryRelatedResource_Metadata})
-var s_InventoryRelatedResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryRelatedResourceList, Members: &m_InventoryRelatedResourceList, Type: smithy.ShapeTypeList, Ext: &e_InventoryRelatedResourceList})
-var s_InventoryRelatedResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryRelatedResource, Members: &mInventoryRelatedResource, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryRelatedResourceList_member})
-var sInventoryRelatedResourceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryRelatedResourceMetadata, Members: &mInventoryRelatedResourceMetadata, Type: smithy.ShapeTypeUnion, Ext: &eInventoryRelatedResourceMetadata})
-var sInventoryRelatedResourceMetadata_AcmCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmCertificate", ID: &iAcmMetadataCertificate, Members: &mAcmMetadataCertificate, Type: smithy.ShapeTypeStructure, Ext: &eInventoryRelatedResourceMetadata_AcmCertificate})
-var sInventoryRelatedResourceMetadata_PcaCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PcaCertificateAuthority", ID: &iPrivateCaMetadataCertificateAuthority, Members: &mPrivateCaMetadataCertificateAuthority, Type: smithy.ShapeTypeStructure, Ext: &eInventoryRelatedResourceMetadata_PcaCertificateAuthority})
-var s_InventorySignatureAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventorySignatureAlgorithm, Type: smithy.ShapeTypeString, Ext: &e_InventorySignatureAlgorithm})
-var sInventorySortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventorySortOrder, Members: &mInventorySortOrder, Type: smithy.ShapeTypeEnum, Ext: &eInventorySortOrder})
-var sInventorySortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventorySortOrder_ASCENDING})
-var sInventorySortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventorySortOrder_DESCENDING})
-var sInventoryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryStatus, Members: &mInventoryStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryStatus})
-var sInventoryStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryStatus_ENABLED})
-var sInventoryStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryStatus_DISABLED})
-var sInventoryTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryTier, Members: &mInventoryTier, Type: smithy.ShapeTypeEnum, Ext: &eInventoryTier})
-var sInventoryTier_ESSENTIALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESSENTIALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTier_ESSENTIALS})
-var sInventoryTier_PRO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTier_PRO})
-var sInventoryTierConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryTierConfiguration, Members: &mInventoryTierConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTierConfiguration})
-var sInventoryTierConfiguration_Tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tier", ID: &iInventoryTier, Members: &mInventoryTier, Type: smithy.ShapeTypeEnum, Ext: &eInventoryTierConfiguration_Tier})
-var sInventoryTierConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInventoryTierStatus, Members: &mInventoryTierStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryTierConfiguration_Status})
-var sInventoryTierConfiguration_ScheduledChange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledChange", ID: &iInventoryTierScheduledChange, Members: &mInventoryTierScheduledChange, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTierConfiguration_ScheduledChange})
-var sInventoryTierScheduledChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryTierScheduledChange, Members: &mInventoryTierScheduledChange, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTierScheduledChange})
-var sInventoryTierScheduledChange_Tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tier", ID: &iInventoryTier, Members: &mInventoryTier, Type: smithy.ShapeTypeEnum, Ext: &eInventoryTierScheduledChange_Tier})
-var sInventoryTierScheduledChange_EffectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryTierScheduledChange_EffectiveAt})
-var sInventoryTierStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryTierStatus, Members: &mInventoryTierStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryTierStatus})
-var sInventoryTierStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTierStatus_PENDING})
-var sInventoryTierStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTierStatus_ACTIVE})
-var sInventoryTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryTimeRange, Members: &mInventoryTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eInventoryTimeRange})
-var sInventoryTimeRange_After = smithy.NewStaticSchema(smithy.StaticSchema{Member: "After", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryTimeRange_After})
-var sInventoryTimeRange_Before = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Before", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryTimeRange_Before})
-var sInventoryUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryUsage, Members: &mInventoryUsage, Type: smithy.ShapeTypeStructure, Ext: &eInventoryUsage})
-var sInventoryUsage_CertificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateIdentifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eInventoryUsage_CertificateIdentifier})
-var sInventoryUsage_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iUsageTarget, Members: &mUsageTarget, Type: smithy.ShapeTypeUnion, Ext: &eInventoryUsage_Target})
-var sInventoryUsage_LastObservedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastObservedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryUsage_LastObservedAt})
-var sInventoryUsage_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eInventoryUsage_AccountId})
-var sInventoryUsage_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eInventoryUsage_Region})
-var sInventoryUsage_AgentReported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentReported", ID: &iAgentUsageDetail, Members: &mAgentUsageDetail, Type: smithy.ShapeTypeUnion, Ext: &eInventoryUsage_AgentReported})
-var s_InventoryUsageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InventoryUsageList, Members: &m_InventoryUsageList, Type: smithy.ShapeTypeList, Ext: &e_InventoryUsageList})
-var s_InventoryUsageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryUsage, Members: &mInventoryUsage, Type: smithy.ShapeTypeStructure, Ext: &e_InventoryUsageList_member})
-var sInventoryUsageStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryUsageStatus, Members: &mInventoryUsageStatus, Type: smithy.ShapeTypeEnum, Ext: &eInventoryUsageStatus})
-var sInventoryUsageStatus_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryUsageStatus_IN_USE})
-var sInventoryUsageStatus_NOT_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInventoryUsageStatus_NOT_IN_USE})
-var sInventoryX509Details = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryX509Details, Members: &mInventoryX509Details, Type: smithy.ShapeTypeStructure, Ext: &eInventoryX509Details})
-var sInventoryX509Details_Issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Issuer", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryX509Details_Issuer})
-var sInventoryX509Details_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryX509Details_SerialNumber})
-var sInventoryX509Details_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryX509Details_NotBefore})
-var sInventoryX509Details_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInventoryX509Details_NotAfter})
-var sInventoryX509Details_SubjectAlternativeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectAlternativeNames", ID: &i_SubjectAlternativeNameList, Members: &m_SubjectAlternativeNameList, Type: smithy.ShapeTypeList, Ext: &eInventoryX509Details_SubjectAlternativeNames})
-var sInventoryX509Details_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iInventoryKeyAlgorithm, Members: &mInventoryKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eInventoryX509Details_KeyAlgorithm})
-var sInventoryX509Details_IssuanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceType", ID: &iIssuanceType, Members: &mIssuanceType, Type: smithy.ShapeTypeEnum, Ext: &eInventoryX509Details_IssuanceType})
-var sInventoryX509Details_SignatureAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignatureAlgorithm", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInventoryX509Details_SignatureAlgorithm})
-var sInventoryX509Details_KeySizeBits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySizeBits", ID: &i_KeySizeBits, Type: smithy.ShapeTypeInteger, Ext: &eInventoryX509Details_KeySizeBits})
-var sIssuanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIssuanceType, Members: &mIssuanceType, Type: smithy.ShapeTypeEnum, Ext: &eIssuanceType})
-var sIssuanceType_AMAZON_ISSUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_ISSUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceType_AMAZON_ISSUED})
-var sIssuanceType_PRIVATE_CA_ISSUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE_CA_ISSUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceType_PRIVATE_CA_ISSUED})
-var sIssuanceType_IMPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceType_IMPORTED})
-var sIssuanceType_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceType_EXTERNAL})
-var sIssuanceType_PRIVATE_CA_DIRECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE_CA_DIRECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceType_PRIVATE_CA_DIRECT})
-var sKeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eKeyAlgorithm})
-var sKeyAlgorithm_RSA_1024 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_1024", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_RSA_1024})
-var sKeyAlgorithm_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_RSA_2048})
-var sKeyAlgorithm_RSA_3072 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_3072", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_RSA_3072})
-var sKeyAlgorithm_RSA_4096 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_4096", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_RSA_4096})
-var sKeyAlgorithm_EC_prime256v1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_prime256v1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_EC_prime256v1})
-var sKeyAlgorithm_EC_secp384r1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_secp384r1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_EC_secp384r1})
-var sKeyAlgorithm_EC_secp521r1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_secp521r1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAlgorithm_EC_secp521r1})
-var s_KeyAlgorithmList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyAlgorithmList, Members: &m_KeyAlgorithmList, Type: smithy.ShapeTypeList, Ext: &e_KeyAlgorithmList})
-var s_KeyAlgorithmList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &e_KeyAlgorithmList_member})
-var s_KeySizeBits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeySizeBits, Type: smithy.ShapeTypeInteger, Ext: &e_KeySizeBits})
-var sKeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyUsage, Members: &mKeyUsage, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsage})
-var sKeyUsage_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iKeyUsageName, Members: &mKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &eKeyUsage_Name})
-var s_KeyUsageFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyUsageFilterList, Members: &m_KeyUsageFilterList, Type: smithy.ShapeTypeList, Ext: &e_KeyUsageFilterList})
-var s_KeyUsageFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyUsageName, Members: &mKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &e_KeyUsageFilterList_member})
-var s_KeyUsageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyUsageList, Members: &m_KeyUsageList, Type: smithy.ShapeTypeList, Ext: &e_KeyUsageList})
-var s_KeyUsageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyUsage, Members: &mKeyUsage, Type: smithy.ShapeTypeStructure, Ext: &e_KeyUsageList_member})
-var sKeyUsageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyUsageName, Members: &mKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &eKeyUsageName})
-var sKeyUsageName_DIGITAL_SIGNATURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIGITAL_SIGNATURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_DIGITAL_SIGNATURE})
-var sKeyUsageName_NON_REPUDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_REPUDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_NON_REPUDATION})
-var sKeyUsageName_KEY_ENCIPHERMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_ENCIPHERMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_KEY_ENCIPHERMENT})
-var sKeyUsageName_DATA_ENCIPHERMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_ENCIPHERMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_DATA_ENCIPHERMENT})
-var sKeyUsageName_KEY_AGREEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_AGREEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_KEY_AGREEMENT})
-var sKeyUsageName_CERTIFICATE_SIGNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_SIGNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_CERTIFICATE_SIGNING})
-var sKeyUsageName_CRL_SIGNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRL_SIGNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_CRL_SIGNING})
-var sKeyUsageName_ENCHIPER_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCHIPER_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_ENCHIPER_ONLY})
-var sKeyUsageName_DECIPHER_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECIPHER_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_DECIPHER_ONLY})
-var sKeyUsageName_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_ANY})
-var sKeyUsageName_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageName_CUSTOM})
-var s_KeyUsageNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyUsageNames, Members: &m_KeyUsageNames, Type: smithy.ShapeTypeList, Ext: &e_KeyUsageNames})
-var s_KeyUsageNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyUsageName, Members: &mKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &e_KeyUsageNames_member})
-var sLifecycleManagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecycleManagement, Members: &mLifecycleManagement, Type: smithy.ShapeTypeStructure, Ext: &eLifecycleManagement})
-var sLifecycleManagement_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iLifecycleManagementStatus, Members: &mLifecycleManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eLifecycleManagement_Status})
-var sLifecycleManagementConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecycleManagementConfiguration, Members: &mLifecycleManagementConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLifecycleManagementConfiguration})
-var sLifecycleManagementConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iLifecycleManagementStatus, Members: &mLifecycleManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eLifecycleManagementConfiguration_Status})
-var sLifecycleManagementConfiguration_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eLifecycleManagementConfiguration_ProvisioningStatus})
-var sLifecycleManagementConfiguration_ProvisioningStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatusReason", ID: &iProvisioningStatusReason, Members: &mProvisioningStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eLifecycleManagementConfiguration_ProvisioningStatusReason})
-var sLifecycleManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecycleManagementStatus, Members: &mLifecycleManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eLifecycleManagementStatus})
-var sLifecycleManagementStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecycleManagementStatus_ENABLED})
-var sLifecycleManagementStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecycleManagementStatus_DISABLED})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_MacKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MacKey, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_MacKey})
-var sMaterialType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaterialType, Members: &mMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eMaterialType})
-var sMaterialType_X509_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X509_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMaterialType_X509_CERTIFICATE})
-var s_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxItems, Type: smithy.ShapeTypeInteger, Ext: &e_MaxItems})
-var s_MemberCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &e_MemberCertificateArn})
-var s_MemberCertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &e_MemberCertificateAuthorityArn})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NullableBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_NullableBoolean})
-var s_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitId})
-var s_OrganizationalUnitIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitIdList})
-var s_OrganizationalUnitIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitIdList_member})
-var sOtherName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtherName, Members: &mOtherName, Type: smithy.ShapeTypeStructure, Ext: &eOtherName})
-var sOtherName_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOtherName_ObjectIdentifier})
-var sOtherName_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOtherName_Value})
-var s_PassphraseBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PassphraseBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_PassphraseBlob})
-var s_PcaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PcaArn, Type: smithy.ShapeTypeString, Ext: &e_PcaArn})
-var s_PositiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &e_PositiveInteger})
-var sPrevalidationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrevalidationDetails, Members: &mPrevalidationDetails, Type: smithy.ShapeTypeUnion, Ext: &ePrevalidationDetails})
-var sPrevalidationDetails_DnsPrevalidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsPrevalidation", ID: &iDnsPrevalidationDetails, Members: &mDnsPrevalidationDetails, Type: smithy.ShapeTypeStructure, Ext: &ePrevalidationDetails_DnsPrevalidation})
-var sPrevalidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrevalidationOptions, Members: &mPrevalidationOptions, Type: smithy.ShapeTypeUnion, Ext: &ePrevalidationOptions})
-var sPrevalidationOptions_DnsPrevalidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsPrevalidation", ID: &iDnsPrevalidationOptions, Members: &mDnsPrevalidationOptions, Type: smithy.ShapeTypeStructure, Ext: &ePrevalidationOptions_DnsPrevalidation})
-var sPrevalidationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrevalidationType, Members: &mPrevalidationType, Type: smithy.ShapeTypeEnum, Ext: &ePrevalidationType})
-var sPrevalidationType_DNS_PREVALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS_PREVALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrevalidationType_DNS_PREVALIDATION})
-var s_PrivateCaBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrivateCaBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_PrivateCaBoolean})
-var s_PrivateCaCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrivateCaCertificateArn, Type: smithy.ShapeTypeString, Ext: &e_PrivateCaCertificateArn})
-var sPrivateCaCertificateAuthorityArnPredicate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCertificateAuthorityArnPredicate, Members: &mPrivateCaCertificateAuthorityArnPredicate, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityArnPredicate})
-var sPrivateCaCertificateAuthorityArnPredicate_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_InventoryCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &ePrivateCaCertificateAuthorityArnPredicate_Value})
-var sPrivateCaCertificateAuthorityArnPredicate_Relationship = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relationship", ID: &iPrivateCaCertificateAuthorityRelationship, Members: &mPrivateCaCertificateAuthorityRelationship, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCertificateAuthorityArnPredicate_Relationship})
-var sPrivateCaCertificateAuthorityRelationship = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCertificateAuthorityRelationship, Members: &mPrivateCaCertificateAuthorityRelationship, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCertificateAuthorityRelationship})
-var sPrivateCaCertificateAuthorityRelationship_ISSUED_BY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUED_BY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityRelationship_ISSUED_BY})
-var sPrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE})
-var sPrivateCaCertificateAuthorityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCertificateAuthorityStatus, Members: &mPrivateCaCertificateAuthorityStatus, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCertificateAuthorityStatus})
-var sPrivateCaCertificateAuthorityStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_CREATING})
-var sPrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE})
-var sPrivateCaCertificateAuthorityStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_ACTIVE})
-var sPrivateCaCertificateAuthorityStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_DELETED})
-var sPrivateCaCertificateAuthorityStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_DISABLED})
-var sPrivateCaCertificateAuthorityStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_EXPIRED})
-var sPrivateCaCertificateAuthorityStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityStatus_FAILED})
-var sPrivateCaCertificateAuthorityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCertificateAuthorityType, Members: &mPrivateCaCertificateAuthorityType, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCertificateAuthorityType})
-var sPrivateCaCertificateAuthorityType_ROOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityType_ROOT})
-var sPrivateCaCertificateAuthorityType_SUBORDINATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBORDINATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityType_SUBORDINATE})
-var sPrivateCaCertificateAuthorityUsageMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCertificateAuthorityUsageMode, Members: &mPrivateCaCertificateAuthorityUsageMode, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCertificateAuthorityUsageMode})
-var sPrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERAL_PURPOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE})
-var sPrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHORT_LIVED_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE})
-var sPrivateCaCrlConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCrlConfiguration, Members: &mPrivateCaCrlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCrlConfiguration})
-var sPrivateCaCrlConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_PrivateCaBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePrivateCaCrlConfiguration_Enabled})
-var sPrivateCaCrlConfiguration_ExpirationInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePrivateCaCrlConfiguration_ExpirationInDays})
-var sPrivateCaCrlConfiguration_CustomCname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomCname", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrivateCaCrlConfiguration_CustomCname})
-var sPrivateCaCrlConfiguration_S3ObjectAcl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3ObjectAcl", ID: &iPrivateCaS3ObjectAcl, Members: &mPrivateCaS3ObjectAcl, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCrlConfiguration_S3ObjectAcl})
-var sPrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrlDistributionPointExtensionConfiguration", ID: &iPrivateCaCrlDistributionPointExtensionConfiguration, Members: &mPrivateCaCrlDistributionPointExtensionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration})
-var sPrivateCaCrlConfiguration_CrlType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrlType", ID: &iPrivateCaCrlType, Members: &mPrivateCaCrlType, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCrlConfiguration_CrlType})
-var sPrivateCaCrlConfiguration_CustomPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomPath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrivateCaCrlConfiguration_CustomPath})
-var sPrivateCaCrlDistributionPointExtensionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCrlDistributionPointExtensionConfiguration, Members: &mPrivateCaCrlDistributionPointExtensionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCrlDistributionPointExtensionConfiguration})
-var sPrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OmitExtension", ID: &i_PrivateCaBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension})
-var sPrivateCaCrlType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaCrlType, Members: &mPrivateCaCrlType, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaCrlType})
-var sPrivateCaCrlType_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCrlType_COMPLETE})
-var sPrivateCaCrlType_PARTITIONED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTITIONED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaCrlType_PARTITIONED})
-var sPrivateCaKeyStorageSecurityStandard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaKeyStorageSecurityStandard, Members: &mPrivateCaKeyStorageSecurityStandard, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaKeyStorageSecurityStandard})
-var sPrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIPS_140_2_LEVEL_2_OR_HIGHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER})
-var sPrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIPS_140_2_LEVEL_3_OR_HIGHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER})
-var sPrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CCPC_LEVEL_1_OR_HIGHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER})
-var sPrivateCaMetadataCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaMetadataCertificateAuthority, Members: &mPrivateCaMetadataCertificateAuthority, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthority})
-var sPrivateCaMetadataCertificateAuthority_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePrivateCaMetadataCertificateAuthority_UpdatedAt})
-var sPrivateCaMetadataCertificateAuthority_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPrivateCaMetadataCertificateAuthorityStatus, Members: &mPrivateCaMetadataCertificateAuthorityStatus, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaMetadataCertificateAuthority_Status})
-var sPrivateCaMetadataCertificateAuthority_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPrivateCaCertificateAuthorityType, Members: &mPrivateCaCertificateAuthorityType, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaMetadataCertificateAuthority_Type})
-var sPrivateCaMetadataCertificateAuthority_UsageMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageMode", ID: &iPrivateCaCertificateAuthorityUsageMode, Members: &mPrivateCaCertificateAuthorityUsageMode, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaMetadataCertificateAuthority_UsageMode})
-var sPrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyStorageSecurityStandard", ID: &iPrivateCaKeyStorageSecurityStandard, Members: &mPrivateCaKeyStorageSecurityStandard, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard})
-var sPrivateCaMetadataCertificateAuthority_Serial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Serial", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrivateCaMetadataCertificateAuthority_Serial})
-var sPrivateCaMetadataCertificateAuthority_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePrivateCaMetadataCertificateAuthority_NotBefore})
-var sPrivateCaMetadataCertificateAuthority_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePrivateCaMetadataCertificateAuthority_NotAfter})
-var sPrivateCaMetadataCertificateAuthority_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePrivateCaMetadataCertificateAuthority_CreatedAt})
-var sPrivateCaMetadataCertificateAuthority_LastStateChangeAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastStateChangeAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePrivateCaMetadataCertificateAuthority_LastStateChangeAt})
-var sPrivateCaMetadataCertificateAuthority_RestorableUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestorableUntil", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePrivateCaMetadataCertificateAuthority_RestorableUntil})
-var sPrivateCaMetadataCertificateAuthorityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaMetadataCertificateAuthorityStatus, Members: &mPrivateCaMetadataCertificateAuthorityStatus, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaMetadataCertificateAuthorityStatus})
-var sPrivateCaMetadataCertificateAuthorityStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_CREATING})
-var sPrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE})
-var sPrivateCaMetadataCertificateAuthorityStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_ACTIVE})
-var sPrivateCaMetadataCertificateAuthorityStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_DELETED})
-var sPrivateCaMetadataCertificateAuthorityStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_DISABLED})
-var sPrivateCaMetadataCertificateAuthorityStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_EXPIRED})
-var sPrivateCaMetadataCertificateAuthorityStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaMetadataCertificateAuthorityStatus_FAILED})
-var sPrivateCaOcspConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaOcspConfiguration, Members: &mPrivateCaOcspConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaOcspConfiguration})
-var sPrivateCaOcspConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_PrivateCaBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePrivateCaOcspConfiguration_Enabled})
-var sPrivateCaOcspConfiguration_OcspCustomCname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OcspCustomCname", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrivateCaOcspConfiguration_OcspCustomCname})
-var sPrivateCaRevocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaRevocationConfiguration, Members: &mPrivateCaRevocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationConfiguration})
-var sPrivateCaRevocationConfiguration_CrlConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrlConfiguration", ID: &iPrivateCaCrlConfiguration, Members: &mPrivateCaCrlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationConfiguration_CrlConfiguration})
-var sPrivateCaRevocationConfiguration_OcspConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OcspConfiguration", ID: &iPrivateCaOcspConfiguration, Members: &mPrivateCaOcspConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationConfiguration_OcspConfiguration})
-var sPrivateCaRevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaRevocationReason, Members: &mPrivateCaRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaRevocationReason})
-var sPrivateCaRevocationReason_UNSPECIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSPECIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_UNSPECIFIED})
-var sPrivateCaRevocationReason_KEY_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_KEY_COMPROMISE})
-var sPrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_AUTHORITY_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE})
-var sPrivateCaRevocationReason_AFFILIATION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFFILIATION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_AFFILIATION_CHANGED})
-var sPrivateCaRevocationReason_SUPERSEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERSEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_SUPERSEDED})
-var sPrivateCaRevocationReason_CESSATION_OF_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CESSATION_OF_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_CESSATION_OF_OPERATION})
-var sPrivateCaRevocationReason_PRIVILEGE_WITHDRAWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVILEGE_WITHDRAWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_PRIVILEGE_WITHDRAWN})
-var sPrivateCaRevocationReason_A_A_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A_A_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaRevocationReason_A_A_COMPROMISE})
-var sPrivateCaS3ObjectAcl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateCaS3ObjectAcl, Members: &mPrivateCaS3ObjectAcl, Type: smithy.ShapeTypeEnum, Ext: &ePrivateCaS3ObjectAcl})
-var sPrivateCaS3ObjectAcl_PUBLIC_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaS3ObjectAcl_PUBLIC_READ})
-var sPrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUCKET_OWNER_FULL_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL})
-var s_PrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrivateKey, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_PrivateKey})
-var s_PrivateKeyBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrivateKeyBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_PrivateKeyBlob})
-var sProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningStatus})
-var sProvisioningStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_ENABLING})
-var sProvisioningStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_ENABLED})
-var sProvisioningStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_DISABLING})
-var sProvisioningStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_DISABLED})
-var sProvisioningStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_FAILED})
-var sProvisioningStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningStatusReason, Members: &mProvisioningStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatusReason})
-var sProvisioningStatusReason_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iProvisioningStatusReasonCode, Members: &mProvisioningStatusReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningStatusReason_Code})
-var sProvisioningStatusReason_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProvisioningStatusReason_Message})
-var sProvisioningStatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningStatusReasonCode, Members: &mProvisioningStatusReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningStatusReasonCode})
-var sProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUSTED_ACCESS_DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED})
-var sProvisioningStatusReasonCode_INTERNAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatusReasonCode_INTERNAL_FAILURE})
-var sPublicCertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicCertificateAuthority, Members: &mPublicCertificateAuthority, Type: smithy.ShapeTypeStructure, Ext: &ePublicCertificateAuthority})
-var sPublicCertificateAuthority_AllowedKeyAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedKeyAlgorithms", ID: &i_PublicKeyAlgorithmList, Members: &m_PublicKeyAlgorithmList, Type: smithy.ShapeTypeList, Ext: &ePublicCertificateAuthority_AllowedKeyAlgorithms})
-var sPublicKeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicKeyAlgorithm, Members: &mPublicKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &ePublicKeyAlgorithm})
-var sPublicKeyAlgorithm_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublicKeyAlgorithm_RSA_2048})
-var sPublicKeyAlgorithm_EC_PRIME256_V1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_PRIME256_V1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublicKeyAlgorithm_EC_PRIME256_V1})
-var sPublicKeyAlgorithm_EC_SECP384_R1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC_SECP384_R1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublicKeyAlgorithm_EC_SECP384_R1})
-var s_PublicKeyAlgorithmList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicKeyAlgorithmList, Members: &m_PublicKeyAlgorithmList, Type: smithy.ShapeTypeList, Ext: &e_PublicKeyAlgorithmList})
-var s_PublicKeyAlgorithmList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPublicKeyAlgorithm, Members: &mPublicKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &e_PublicKeyAlgorithmList_member})
-var sRecordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eRecordType})
-var sRecordType_CNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_CNAME})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var sRegionalScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionalScope, Members: &mRegionalScope, Type: smithy.ShapeTypeStructure, Ext: &eRegionalScope})
-var sRegionalScope_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iRegionalScopeMode, Members: &mRegionalScopeMode, Type: smithy.ShapeTypeEnum, Ext: &eRegionalScope_Mode})
-var sRegionalScope_Regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eRegionalScope_Regions})
-var sRegionalScopeMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionalScopeMode, Members: &mRegionalScopeMode, Type: smithy.ShapeTypeEnum, Ext: &eRegionalScopeMode})
-var sRegionalScopeMode_ALL_REGIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_REGIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionalScopeMode_ALL_REGIONS})
-var sRegionalScopeMode_INCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionalScopeMode_INCLUDE})
-var sRegionalScopeMode_EXCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionalScopeMode_EXCLUDE})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
-var sRelatedResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelatedResourceType, Members: &mRelatedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eRelatedResourceType})
-var sRelatedResourceType_ACM_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACM_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelatedResourceType_ACM_CERTIFICATE})
-var sRelatedResourceType_PCA_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelatedResourceType_PCA_CERTIFICATE})
-var sRelatedResourceType_PCA_CERTIFICATE_AUTHORITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PCA_CERTIFICATE_AUTHORITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelatedResourceType_PCA_CERTIFICATE_AUTHORITY})
-var sRenewalEligibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewalEligibility, Members: &mRenewalEligibility, Type: smithy.ShapeTypeEnum, Ext: &eRenewalEligibility})
-var sRenewalEligibility_ELIGIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELIGIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenewalEligibility_ELIGIBLE})
-var sRenewalEligibility_INELIGIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INELIGIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenewalEligibility_INELIGIBLE})
-var sRenewalStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewalStatus, Members: &mRenewalStatus, Type: smithy.ShapeTypeEnum, Ext: &eRenewalStatus})
-var sRenewalStatus_PENDING_AUTO_RENEWAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_AUTO_RENEWAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenewalStatus_PENDING_AUTO_RENEWAL})
-var sRenewalStatus_PENDING_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenewalStatus_PENDING_VALIDATION})
-var sRenewalStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenewalStatus_SUCCESS})
-var sRenewalStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenewalStatus_FAILED})
-var sRenewalSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewalSummary, Members: &mRenewalSummary, Type: smithy.ShapeTypeStructure, Ext: &eRenewalSummary})
-var sRenewalSummary_RenewalStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalStatus", ID: &iRenewalStatus, Members: &mRenewalStatus, Type: smithy.ShapeTypeEnum, Ext: &eRenewalSummary_RenewalStatus})
-var sRenewalSummary_DomainValidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainValidationOptions", ID: &i_DomainValidationList, Members: &m_DomainValidationList, Type: smithy.ShapeTypeList, Ext: &eRenewalSummary_DomainValidationOptions})
-var sRenewalSummary_RenewalStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalStatusReason", ID: &iFailureReason, Members: &mFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eRenewalSummary_RenewalStatusReason})
-var sRenewalSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRenewalSummary_UpdatedAt})
-var sRequestInProgressException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestInProgressException, Members: &mRequestInProgressException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eRequestInProgressException})
-var sRequestInProgressException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRequestInProgressException_message})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceIdentifier, Members: &mResourceIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eResourceIdentifier})
-var sResourceIdentifier_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iUsageTargetResourceType, Members: &mUsageTargetResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceIdentifier_ResourceType})
-var sResourceIdentifier_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceIdentifier_Value})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceInUseException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceRecord, Members: &mResourceRecord, Type: smithy.ShapeTypeStructure, Ext: &eResourceRecord})
-var sResourceRecord_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceRecord_Name})
-var sResourceRecord_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eResourceRecord_Type})
-var sResourceRecord_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceRecord_Value})
-var sRevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevocationReason, Members: &mRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eRevocationReason})
-var sRevocationReason_UNSPECIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSPECIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_UNSPECIFIED})
-var sRevocationReason_KEY_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_KEY_COMPROMISE})
-var sRevocationReason_CA_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_CA_COMPROMISE})
-var sRevocationReason_AFFILIATION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFFILIATION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_AFFILIATION_CHANGED})
-var sRevocationReason_SUPERCEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERCEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_SUPERCEDED})
-var sRevocationReason_SUPERSEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERSEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_SUPERSEDED})
-var sRevocationReason_CESSATION_OF_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CESSATION_OF_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_CESSATION_OF_OPERATION})
-var sRevocationReason_CERTIFICATE_HOLD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_HOLD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_CERTIFICATE_HOLD})
-var sRevocationReason_REMOVE_FROM_CRL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE_FROM_CRL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_REMOVE_FROM_CRL})
-var sRevocationReason_PRIVILEGE_WITHDRAWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVILEGE_WITHDRAWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_PRIVILEGE_WITHDRAWN})
-var sRevocationReason_A_A_COMPROMISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A_A_COMPROMISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevocationReason_A_A_COMPROMISE})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sRootHierarchyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &eRootHierarchyType})
-var sRootHierarchyType_N2_AMAZON_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "N2_AMAZON_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRootHierarchyType_N2_AMAZON_MANAGED})
-var sRootHierarchyType_N2_SFG2_AMAZON_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "N2_SFG2_AMAZON_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRootHierarchyType_N2_SFG2_AMAZON_MANAGED})
-var s_RootHierarchyTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RootHierarchyTypes, Members: &m_RootHierarchyTypes, Type: smithy.ShapeTypeList, Ext: &e_RootHierarchyTypes})
-var s_RootHierarchyTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &e_RootHierarchyTypes_member})
-var sSearchCertificatesSortBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCertificatesSortBy, Members: &mSearchCertificatesSortBy, Type: smithy.ShapeTypeEnum, Ext: &eSearchCertificatesSortBy})
-var sSearchCertificatesSortBy_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_CREATED_AT})
-var sSearchCertificatesSortBy_NOT_AFTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_AFTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_NOT_AFTER})
-var sSearchCertificatesSortBy_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_STATUS})
-var sSearchCertificatesSortBy_RENEWAL_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RENEWAL_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_RENEWAL_STATUS})
-var sSearchCertificatesSortBy_EXPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_EXPORTED})
-var sSearchCertificatesSortBy_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_IN_USE})
-var sSearchCertificatesSortBy_NOT_BEFORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_BEFORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_NOT_BEFORE})
-var sSearchCertificatesSortBy_KEY_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_KEY_ALGORITHM})
-var sSearchCertificatesSortBy_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_TYPE})
-var sSearchCertificatesSortBy_CERTIFICATE_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_CERTIFICATE_ARN})
-var sSearchCertificatesSortBy_COMMON_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMON_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_COMMON_NAME})
-var sSearchCertificatesSortBy_REVOKED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_REVOKED_AT})
-var sSearchCertificatesSortBy_RENEWAL_ELIGIBILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RENEWAL_ELIGIBILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_RENEWAL_ELIGIBILITY})
-var sSearchCertificatesSortBy_ISSUED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_ISSUED_AT})
-var sSearchCertificatesSortBy_MANAGED_BY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_BY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_MANAGED_BY})
-var sSearchCertificatesSortBy_EXPORT_OPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPORT_OPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_EXPORT_OPTION})
-var sSearchCertificatesSortBy_VALIDATION_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATION_METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_VALIDATION_METHOD})
-var sSearchCertificatesSortBy_IMPORTED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_IMPORTED_AT})
-var sSearchCertificatesSortBy_ACME_ENDPOINT_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACME_ENDPOINT_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_ACME_ENDPOINT_ARN})
-var sSearchCertificatesSortBy_ACME_ACCOUNT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACME_ACCOUNT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_ACME_ACCOUNT_ID})
-var sSearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_KEY_PAIR_ORIGIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN})
-var sSearchCertificatesSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCertificatesSortOrder, Members: &mSearchCertificatesSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSearchCertificatesSortOrder})
-var sSearchCertificatesSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortOrder_ASCENDING})
-var sSearchCertificatesSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesSortOrder_DESCENDING})
-var s_SearchMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_SearchMaxResults})
-var s_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SerialNumber, Type: smithy.ShapeTypeString, Ext: &e_SerialNumber})
-var sSeriesFindingContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSeriesFindingContext, Members: &mSeriesFindingContext, Type: smithy.ShapeTypeStructure, Ext: &eSeriesFindingContext})
-var sSeriesFindingContext_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eSeriesFindingContext_CertificateArn})
-var sSeriesFindingContext_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSeriesFindingContext_AccountId})
-var sSeriesFindingContext_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eSeriesFindingContext_Region})
-var s_ServiceErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ServiceErrorMessage})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSortBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortBy, Members: &mSortBy, Type: smithy.ShapeTypeEnum, Ext: &eSortBy})
-var sSortBy_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortBy_CREATED_AT})
-var sSortField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortField, Members: &mSortField, Type: smithy.ShapeTypeEnum, Ext: &eSortField})
-var sSortField_NOT_AFTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_AFTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_NOT_AFTER})
-var sSortField_NOT_BEFORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_BEFORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_NOT_BEFORE})
-var sSortField_USAGE_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE_COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_USAGE_COUNT})
-var sSortField_SUBJECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBJECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_SUBJECT})
-var sSortField_HIGHEST_FINDING_SEVERITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGHEST_FINDING_SEVERITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_HIGHEST_FINDING_SEVERITY})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sSubjectAlternativeNameFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectAlternativeNameFilter, Members: &mSubjectAlternativeNameFilter, Type: smithy.ShapeTypeUnion, Ext: &eSubjectAlternativeNameFilter})
-var sSubjectAlternativeNameFilter_DnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsName", ID: &iDnsNameFilter, Members: &mDnsNameFilter, Type: smithy.ShapeTypeStructure, Ext: &eSubjectAlternativeNameFilter_DnsName})
-var s_SubjectAlternativeNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubjectAlternativeNameList, Members: &m_SubjectAlternativeNameList, Type: smithy.ShapeTypeList, Ext: &e_SubjectAlternativeNameList})
-var s_SubjectAlternativeNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SubjectAlternativeNameList_member})
-var sSubjectFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectFilter, Members: &mSubjectFilter, Type: smithy.ShapeTypeUnion, Ext: &eSubjectFilter})
-var sSubjectFilter_CommonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonName", ID: &iCommonNameFilter, Members: &mCommonNameFilter, Type: smithy.ShapeTypeStructure, Ext: &eSubjectFilter_CommonName})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTagPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagPolicyException, Members: &mTagPolicyException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTagPolicyException})
-var sTagPolicyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTagPolicyException_message})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AvailabilityErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_throttlingReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttlingReasons", ID: &i_ThrottlingReasonList, Members: &m_ThrottlingReasonList, Type: smithy.ShapeTypeList, Ext: &eThrottlingException_throttlingReasons})
-var sThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingReason})
-var sThrottlingReason_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_CoralAvailabilityThrottlingReason, Type: smithy.ShapeTypeString, Ext: &eThrottlingReason_reason})
-var sThrottlingReason_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_CoralAvailabilityThrottledResource, Type: smithy.ShapeTypeString, Ext: &eThrottlingReason_resource})
-var s_ThrottlingReasonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThrottlingReasonList, Members: &m_ThrottlingReasonList, Type: smithy.ShapeTypeList, Ext: &e_ThrottlingReasonList})
-var s_ThrottlingReasonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeStructure, Ext: &e_ThrottlingReasonList_member})
-var sTimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimestampRange, Members: &mTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eTimestampRange})
-var sTimestampRange_Start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Start", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimestampRange_Start})
-var sTimestampRange_End = smithy.NewStaticSchema(smithy.StaticSchema{Member: "End", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimestampRange_End})
-var sTimeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeType, Members: &mTimeType, Type: smithy.ShapeTypeEnum, Ext: &eTimeType})
-var sTimeType_MINUTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINUTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeType_MINUTES})
-var sTimeType_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeType_HOURS})
-var sTimeType_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeType_DAYS})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var sTotalCountRelation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTotalCountRelation, Members: &mTotalCountRelation, Type: smithy.ShapeTypeEnum, Ext: &eTotalCountRelation})
-var sTotalCountRelation_EXACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTotalCountRelation_EXACT})
-var sTotalCountRelation_AT_LEAST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AT_LEAST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTotalCountRelation_AT_LEAST})
-var s_TStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_TStamp})
-var sUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStatus})
-var sUpdateStatus_PENDING_DOMAIN_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DOMAIN_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_PENDING_DOMAIN_VALIDATION})
-var sUpdateStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_SUCCESS})
-var sUpdateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_FAILED})
-var sUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSummary, Members: &mUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSummary})
-var sUpdateSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSummary_Status})
-var sUpdateSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSummary_Type})
-var sUpdateSummary_DomainValidationMethodUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainValidationMethodUpdateSummary", ID: &iDomainValidationMethodUpdateSummary, Members: &mDomainValidationMethodUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSummary_DomainValidationMethodUpdateSummary})
-var sUpdateSummary_RequestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSummary_RequestedAt})
-var sUpdateSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSummary_UpdatedAt})
-var sUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateType})
-var sUpdateType_DOMAIN_VALIDATION_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_VALIDATION_METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_DOMAIN_VALIDATION_METHOD})
-var sUsageTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageTarget, Members: &mUsageTarget, Type: smithy.ShapeTypeUnion, Ext: &eUsageTarget})
-var sUsageTarget_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUsageTarget_Arn})
-var sUsageTarget_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceIdentifier", ID: &iResourceIdentifier, Members: &mResourceIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eUsageTarget_ResourceIdentifier})
-var sUsageTargetResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageTargetResourceType, Members: &mUsageTargetResourceType, Type: smithy.ShapeTypeEnum, Ext: &eUsageTargetResourceType})
-var sUsageTargetResourceType_HOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageTargetResourceType_HOST})
-var sUsageTargetResourceType_EKS_POD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EKS_POD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageTargetResourceType_EKS_POD})
-var sValidationChallenge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationChallenge, Members: &mValidationChallenge, Type: smithy.ShapeTypeUnion, Ext: &eValidationChallenge})
-var sValidationChallenge_EmailValidationChallenge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailValidationChallenge", ID: &iEmailValidationChallenge, Members: &mEmailValidationChallenge, Type: smithy.ShapeTypeStructure, Ext: &eValidationChallenge_EmailValidationChallenge})
-var sValidationChallenge_DnsValidationChallenge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsValidationChallenge", ID: &iDnsValidationChallenge, Members: &mDnsValidationChallenge, Type: smithy.ShapeTypeStructure, Ext: &eValidationChallenge_DnsValidationChallenge})
-var sValidationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationConfiguration, Members: &mValidationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eValidationConfiguration})
-var sValidationConfiguration_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eValidationConfiguration_ValidationMethod})
-var sValidationConfiguration_ValidationChallenge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationChallenge", ID: &iValidationChallenge, Members: &mValidationChallenge, Type: smithy.ShapeTypeUnion, Ext: &eValidationConfiguration_ValidationChallenge})
-var sValidationConfiguration_ValidationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationStatus", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eValidationConfiguration_ValidationStatus})
-var s_ValidationEmailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationEmailList, Members: &m_ValidationEmailList, Type: smithy.ShapeTypeList, Ext: &e_ValidationEmailList})
-var s_ValidationEmailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ValidationEmailList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_ValidationExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionMessage})
-var sValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eValidationMethod})
-var sValidationMethod_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationMethod_EMAIL})
-var sValidationMethod_DNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationMethod_DNS})
-var sValidationMethod_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationMethod_HTTP})
-var sValidityWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidityWindow, Members: &mValidityWindow, Type: smithy.ShapeTypeStructure, Ext: &eValidityWindow})
-var sValidityWindow_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eValidityWindow_NotBefore})
-var sValidityWindow_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eValidityWindow_NotAfter})
-var sX509AttributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX509AttributeFilter, Members: &mX509AttributeFilter, Type: smithy.ShapeTypeUnion, Ext: &eX509AttributeFilter})
-var sX509AttributeFilter_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &iSubjectFilter, Members: &mSubjectFilter, Type: smithy.ShapeTypeUnion, Ext: &eX509AttributeFilter_Subject})
-var sX509AttributeFilter_SubjectAlternativeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectAlternativeName", ID: &iSubjectAlternativeNameFilter, Members: &mSubjectAlternativeNameFilter, Type: smithy.ShapeTypeUnion, Ext: &eX509AttributeFilter_SubjectAlternativeName})
-var sX509AttributeFilter_ExtendedKeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedKeyUsage", ID: &iExtendedKeyUsageName, Members: &mExtendedKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &eX509AttributeFilter_ExtendedKeyUsage})
-var sX509AttributeFilter_KeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsage", ID: &iKeyUsageName, Members: &mKeyUsageName, Type: smithy.ShapeTypeEnum, Ext: &eX509AttributeFilter_KeyUsage})
-var sX509AttributeFilter_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eX509AttributeFilter_KeyAlgorithm})
-var sX509AttributeFilter_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_SerialNumber, Type: smithy.ShapeTypeString, Ext: &eX509AttributeFilter_SerialNumber})
-var sX509AttributeFilter_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &iTimestampRange, Members: &mTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eX509AttributeFilter_NotAfter})
-var sX509AttributeFilter_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &iTimestampRange, Members: &mTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eX509AttributeFilter_NotBefore})
-var sX509Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iX509Attributes, Members: &mX509Attributes, Type: smithy.ShapeTypeStructure, Ext: &eX509Attributes})
-var sX509Attributes_Issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Issuer", ID: &iDistinguishedName, Members: &mDistinguishedName, Type: smithy.ShapeTypeStructure, Ext: &eX509Attributes_Issuer})
-var sX509Attributes_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &iDistinguishedName, Members: &mDistinguishedName, Type: smithy.ShapeTypeStructure, Ext: &eX509Attributes_Subject})
-var sX509Attributes_SubjectAlternativeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectAlternativeNames", ID: &i_GeneralNameList, Members: &m_GeneralNameList, Type: smithy.ShapeTypeList, Ext: &eX509Attributes_SubjectAlternativeNames})
-var sX509Attributes_ExtendedKeyUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendedKeyUsages", ID: &i_ExtendedKeyUsageNames, Members: &m_ExtendedKeyUsageNames, Type: smithy.ShapeTypeList, Ext: &eX509Attributes_ExtendedKeyUsages})
-var sX509Attributes_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eX509Attributes_KeyAlgorithm})
-var sX509Attributes_KeyUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsages", ID: &i_KeyUsageNames, Members: &m_KeyUsageNames, Type: smithy.ShapeTypeList, Ext: &eX509Attributes_KeyUsages})
-var sX509Attributes_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_SerialNumber, Type: smithy.ShapeTypeString, Ext: &eX509Attributes_SerialNumber})
-var sX509Attributes_NotAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotAfter", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eX509Attributes_NotAfter})
-var sX509Attributes_NotBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotBefore", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eX509Attributes_NotBefore})
-var sAddTagsToCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToCertificateRequest, Members: &mAddTagsToCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsToCertificateRequest})
-var sAddTagsToCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAddTagsToCertificateRequest_CertificateArn})
-var sAddTagsToCertificateRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eAddTagsToCertificateRequest_Tags})
-var sCreateAcmeDomainValidationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeDomainValidationRequest, Members: &mCreateAcmeDomainValidationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeDomainValidationRequest})
-var sCreateAcmeDomainValidationRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeDomainValidationRequest_IdempotencyToken})
-var sCreateAcmeDomainValidationRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeDomainValidationRequest_AcmeEndpointArn})
-var sCreateAcmeDomainValidationRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeDomainValidationRequest_DomainName})
-var sCreateAcmeDomainValidationRequest_PrevalidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrevalidationOptions", ID: &iPrevalidationOptions, Members: &mPrevalidationOptions, Type: smithy.ShapeTypeUnion, Ext: &eCreateAcmeDomainValidationRequest_PrevalidationOptions})
-var sCreateAcmeDomainValidationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAcmeDomainValidationRequest_Tags})
-var sCreateAcmeDomainValidationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeDomainValidationResponse, Members: &mCreateAcmeDomainValidationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeDomainValidationResponse})
-var sCreateAcmeDomainValidationResponse_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidationArn", ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeDomainValidationResponse_AcmeDomainValidationArn})
-var sCreateAcmeEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeEndpointRequest, Members: &mCreateAcmeEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeEndpointRequest})
-var sCreateAcmeEndpointRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeEndpointRequest_IdempotencyToken})
-var sCreateAcmeEndpointRequest_AuthorizationBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationBehavior", ID: &iAcmeAuthorizationBehavior, Members: &mAcmeAuthorizationBehavior, Type: smithy.ShapeTypeEnum, Ext: &eCreateAcmeEndpointRequest_AuthorizationBehavior})
-var sCreateAcmeEndpointRequest_Contact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contact", ID: &iAcmeContact, Members: &mAcmeContact, Type: smithy.ShapeTypeEnum, Ext: &eCreateAcmeEndpointRequest_Contact})
-var sCreateAcmeEndpointRequest_CertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthority", ID: &iCertificateAuthority, Members: &mCertificateAuthority, Type: smithy.ShapeTypeUnion, Ext: &eCreateAcmeEndpointRequest_CertificateAuthority})
-var sCreateAcmeEndpointRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAcmeEndpointRequest_Tags})
-var sCreateAcmeEndpointRequest_CertificateTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAcmeEndpointRequest_CertificateTags})
-var sCreateAcmeEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeEndpointResponse, Members: &mCreateAcmeEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeEndpointResponse})
-var sCreateAcmeEndpointResponse_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeEndpointResponse_AcmeEndpointArn})
-var sCreateAcmeExternalAccountBindingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeExternalAccountBindingRequest, Members: &mCreateAcmeExternalAccountBindingRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeExternalAccountBindingRequest})
-var sCreateAcmeExternalAccountBindingRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeExternalAccountBindingRequest_IdempotencyToken})
-var sCreateAcmeExternalAccountBindingRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeExternalAccountBindingRequest_AcmeEndpointArn})
-var sCreateAcmeExternalAccountBindingRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateAcmeExternalAccountBindingRequest_RoleArn})
-var sCreateAcmeExternalAccountBindingRequest_Expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiration", ID: &iExpiration, Members: &mExpiration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeExternalAccountBindingRequest_Expiration})
-var sCreateAcmeExternalAccountBindingRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAcmeExternalAccountBindingRequest_Tags})
-var sCreateAcmeExternalAccountBindingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAcmeExternalAccountBindingResponse, Members: &mCreateAcmeExternalAccountBindingResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeExternalAccountBindingResponse})
-var sCreateAcmeExternalAccountBindingResponse_ExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalAccountBinding", ID: &iAcmeExternalAccountBinding, Members: &mAcmeExternalAccountBinding, Type: smithy.ShapeTypeStructure, Ext: &eCreateAcmeExternalAccountBindingResponse_ExternalAccountBinding})
-var sDeleteAcmeDomainValidationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAcmeDomainValidationRequest, Members: &mDeleteAcmeDomainValidationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAcmeDomainValidationRequest})
-var sDeleteAcmeDomainValidationRequest_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidationArn", ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAcmeDomainValidationRequest_AcmeDomainValidationArn})
-var sDeleteAcmeEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAcmeEndpointRequest, Members: &mDeleteAcmeEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAcmeEndpointRequest})
-var sDeleteAcmeEndpointRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAcmeEndpointRequest_AcmeEndpointArn})
-var sDeleteAcmeExternalAccountBindingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAcmeExternalAccountBindingRequest, Members: &mDeleteAcmeExternalAccountBindingRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAcmeExternalAccountBindingRequest})
-var sDeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn})
-var sDeleteCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCertificateRequest, Members: &mDeleteCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCertificateRequest})
-var sDeleteCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteCertificateRequest_CertificateArn})
-var sDeleteMemberCertificateAuthorityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemberCertificateAuthorityInput, Members: &mDeleteMemberCertificateAuthorityInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMemberCertificateAuthorityInput})
-var sDeleteMemberCertificateAuthorityInput_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_MemberCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eDeleteMemberCertificateAuthorityInput_CertificateAuthorityArn})
-var sDeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermanentDeletionTimeInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays})
-var sDeleteMemberCertificateAuthorityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemberCertificateAuthorityOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMemberCertificateAuthorityOutput})
-var sDeleteMemberCertificateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemberCertificateInput, Members: &mDeleteMemberCertificateInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMemberCertificateInput})
-var sDeleteMemberCertificateInput_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eDeleteMemberCertificateInput_CertificateArn})
-var sDeleteMemberCertificateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemberCertificateOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMemberCertificateOutput})
-var sDescribeAcmeAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeAccountRequest, Members: &mDescribeAcmeAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeAccountRequest})
-var sDescribeAcmeAccountRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAcmeAccountRequest_AcmeEndpointArn})
-var sDescribeAcmeAccountRequest_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeAcmeAccountRequest_AccountUrl})
-var sDescribeAcmeAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeAccountResponse, Members: &mDescribeAcmeAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeAccountResponse})
-var sDescribeAcmeAccountResponse_AcmeAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeAccount", ID: &iAcmeAccount, Members: &mAcmeAccount, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeAccountResponse_AcmeAccount})
-var sDescribeAcmeDomainValidationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeDomainValidationRequest, Members: &mDescribeAcmeDomainValidationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeDomainValidationRequest})
-var sDescribeAcmeDomainValidationRequest_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidationArn", ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAcmeDomainValidationRequest_AcmeDomainValidationArn})
-var sDescribeAcmeDomainValidationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeDomainValidationResponse, Members: &mDescribeAcmeDomainValidationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeDomainValidationResponse})
-var sDescribeAcmeDomainValidationResponse_AcmeDomainValidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidation", ID: &iAcmeDomainValidation, Members: &mAcmeDomainValidation, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeDomainValidationResponse_AcmeDomainValidation})
-var sDescribeAcmeEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeEndpointRequest, Members: &mDescribeAcmeEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeEndpointRequest})
-var sDescribeAcmeEndpointRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAcmeEndpointRequest_AcmeEndpointArn})
-var sDescribeAcmeEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeEndpointResponse, Members: &mDescribeAcmeEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeEndpointResponse})
-var sDescribeAcmeEndpointResponse_AcmeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpoint", ID: &iAcmeEndpoint, Members: &mAcmeEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeEndpointResponse_AcmeEndpoint})
-var sDescribeAcmeExternalAccountBindingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeExternalAccountBindingRequest, Members: &mDescribeAcmeExternalAccountBindingRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeExternalAccountBindingRequest})
-var sDescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn})
-var sDescribeAcmeExternalAccountBindingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAcmeExternalAccountBindingResponse, Members: &mDescribeAcmeExternalAccountBindingResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeExternalAccountBindingResponse})
-var sDescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalAccountBinding", ID: &iAcmeExternalAccountBinding, Members: &mAcmeExternalAccountBinding, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding})
-var sDescribeCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCertificateRequest, Members: &mDescribeCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCertificateRequest})
-var sDescribeCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeCertificateRequest_CertificateArn})
-var sDescribeCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCertificateResponse, Members: &mDescribeCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCertificateResponse})
-var sDescribeCertificateResponse_Certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificate", ID: &iCertificateDetail, Members: &mCertificateDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCertificateResponse_Certificate})
-var sExportCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportCertificateRequest, Members: &mExportCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eExportCertificateRequest})
-var sExportCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eExportCertificateRequest_CertificateArn})
-var sExportCertificateRequest_Passphrase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Passphrase", ID: &i_PassphraseBlob, Traits: &t1, Type: smithy.ShapeTypeBlob, Ext: &eExportCertificateRequest_Passphrase})
-var sExportCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportCertificateResponse, Members: &mExportCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eExportCertificateResponse})
-var sExportCertificateResponse_Certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificate", ID: &i_CertificateBody, Type: smithy.ShapeTypeString, Ext: &eExportCertificateResponse_Certificate})
-var sExportCertificateResponse_CertificateChain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateChain", ID: &i_CertificateChain, Type: smithy.ShapeTypeString, Ext: &eExportCertificateResponse_CertificateChain})
-var sExportCertificateResponse_PrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKey", ID: &i_PrivateKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eExportCertificateResponse_PrivateKey})
-var sGetAccountConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountConfigurationResponse, Members: &mGetAccountConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountConfigurationResponse})
-var sGetAccountConfigurationResponse_ExpiryEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryEvents", ID: &iExpiryEventsConfiguration, Members: &mExpiryEventsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountConfigurationResponse_ExpiryEvents})
-var sGetAcmeExternalAccountBindingCredentialsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAcmeExternalAccountBindingCredentialsRequest, Members: &mGetAcmeExternalAccountBindingCredentialsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAcmeExternalAccountBindingCredentialsRequest})
-var sGetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eGetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn})
-var sGetAcmeExternalAccountBindingCredentialsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAcmeExternalAccountBindingCredentialsResponse, Members: &mGetAcmeExternalAccountBindingCredentialsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAcmeExternalAccountBindingCredentialsResponse})
-var sGetAcmeExternalAccountBindingCredentialsResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetAcmeExternalAccountBindingCredentialsResponse_KeyId})
-var sGetAcmeExternalAccountBindingCredentialsResponse_MacKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacKey", ID: &i_MacKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eGetAcmeExternalAccountBindingCredentialsResponse_MacKey})
-var sGetCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCertificateRequest, Members: &mGetCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCertificateRequest})
-var sGetCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetCertificateRequest_CertificateArn})
-var sGetCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCertificateResponse, Members: &mGetCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCertificateResponse})
-var sGetCertificateResponse_Certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificate", ID: &i_CertificateBody, Type: smithy.ShapeTypeString, Ext: &eGetCertificateResponse_Certificate})
-var sGetCertificateResponse_CertificateChain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateChain", ID: &i_CertificateChain, Type: smithy.ShapeTypeString, Ext: &eGetCertificateResponse_CertificateChain})
-var sGetInventoryConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInventoryConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetInventoryConfigurationInput})
-var sGetInventoryConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInventoryConfigurationOutput, Members: &mGetInventoryConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetInventoryConfigurationOutput})
-var sGetInventoryConfigurationOutput_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iInventoryConfiguration, Members: &mInventoryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetInventoryConfigurationOutput_Configuration})
-var sGetInventoryInsightsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInventoryInsightsInput, Members: &mGetInventoryInsightsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetInventoryInsightsInput})
-var sGetInventoryInsightsInput_RequestedAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedAggregates", ID: &i_InventoryAggregateRequestList, Members: &m_InventoryAggregateRequestList, Type: smithy.ShapeTypeList, Ext: &eGetInventoryInsightsInput_RequestedAggregates})
-var sGetInventoryInsightsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInventoryInsightsOutput, Members: &mGetInventoryInsightsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetInventoryInsightsOutput})
-var sGetInventoryInsightsOutput_CertificateCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetInventoryInsightsOutput_CertificateCount})
-var sGetInventoryInsightsOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInventoryInsightsOutput_UpdatedAt})
-var sGetInventoryInsightsOutput_Aggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aggregates", ID: &i_InventoryAggregateResultList, Members: &m_InventoryAggregateResultList, Type: smithy.ShapeTypeList, Ext: &eGetInventoryInsightsOutput_Aggregates})
-var sImportCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportCertificateRequest, Members: &mImportCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportCertificateRequest})
-var sImportCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eImportCertificateRequest_CertificateArn})
-var sImportCertificateRequest_Certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificate", ID: &i_CertificateBodyBlob, Type: smithy.ShapeTypeBlob, Ext: &eImportCertificateRequest_Certificate})
-var sImportCertificateRequest_PrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKey", ID: &i_PrivateKeyBlob, Traits: &t1, Type: smithy.ShapeTypeBlob, Ext: &eImportCertificateRequest_PrivateKey})
-var sImportCertificateRequest_CertificateChain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateChain", ID: &i_CertificateChainBlob, Type: smithy.ShapeTypeBlob, Ext: &eImportCertificateRequest_CertificateChain})
-var sImportCertificateRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eImportCertificateRequest_Tags})
-var sImportCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportCertificateResponse, Members: &mImportCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportCertificateResponse})
-var sImportCertificateResponse_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eImportCertificateResponse_CertificateArn})
-var sListAcmeAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeAccountsRequest, Members: &mListAcmeAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeAccountsRequest})
-var sListAcmeAccountsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeAccountsRequest_NextToken})
-var sListAcmeAccountsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAcmeAccountsRequest_MaxResults})
-var sListAcmeAccountsRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eListAcmeAccountsRequest_AcmeEndpointArn})
-var sListAcmeAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeAccountsResponse, Members: &mListAcmeAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeAccountsResponse})
-var sListAcmeAccountsResponse_AcmeAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeAccounts", ID: &i_AcmeAccountList, Members: &m_AcmeAccountList, Type: smithy.ShapeTypeList, Ext: &eListAcmeAccountsResponse_AcmeAccounts})
-var sListAcmeAccountsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeAccountsResponse_NextToken})
-var sListAcmeDomainValidationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeDomainValidationsRequest, Members: &mListAcmeDomainValidationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeDomainValidationsRequest})
-var sListAcmeDomainValidationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeDomainValidationsRequest_NextToken})
-var sListAcmeDomainValidationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAcmeDomainValidationsRequest_MaxResults})
-var sListAcmeDomainValidationsRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eListAcmeDomainValidationsRequest_AcmeEndpointArn})
-var sListAcmeDomainValidationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeDomainValidationsResponse, Members: &mListAcmeDomainValidationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeDomainValidationsResponse})
-var sListAcmeDomainValidationsResponse_AcmeDomainValidations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidations", ID: &i_AcmeDomainValidationList, Members: &m_AcmeDomainValidationList, Type: smithy.ShapeTypeList, Ext: &eListAcmeDomainValidationsResponse_AcmeDomainValidations})
-var sListAcmeDomainValidationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeDomainValidationsResponse_NextToken})
-var sListAcmeEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeEndpointsRequest, Members: &mListAcmeEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeEndpointsRequest})
-var sListAcmeEndpointsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeEndpointsRequest_NextToken})
-var sListAcmeEndpointsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAcmeEndpointsRequest_MaxResults})
-var sListAcmeEndpointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeEndpointsResponse, Members: &mListAcmeEndpointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeEndpointsResponse})
-var sListAcmeEndpointsResponse_AcmeEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpoints", ID: &i_AcmeEndpointList, Members: &m_AcmeEndpointList, Type: smithy.ShapeTypeList, Ext: &eListAcmeEndpointsResponse_AcmeEndpoints})
-var sListAcmeEndpointsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeEndpointsResponse_NextToken})
-var sListAcmeExternalAccountBindingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeExternalAccountBindingsRequest, Members: &mListAcmeExternalAccountBindingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeExternalAccountBindingsRequest})
-var sListAcmeExternalAccountBindingsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeExternalAccountBindingsRequest_NextToken})
-var sListAcmeExternalAccountBindingsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAcmeExternalAccountBindingsRequest_MaxResults})
-var sListAcmeExternalAccountBindingsRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eListAcmeExternalAccountBindingsRequest_AcmeEndpointArn})
-var sListAcmeExternalAccountBindingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAcmeExternalAccountBindingsResponse, Members: &mListAcmeExternalAccountBindingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAcmeExternalAccountBindingsResponse})
-var sListAcmeExternalAccountBindingsResponse_ExternalAccountBindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalAccountBindings", ID: &i_AcmeExternalAccountBindingList, Members: &m_AcmeExternalAccountBindingList, Type: smithy.ShapeTypeList, Ext: &eListAcmeExternalAccountBindingsResponse_ExternalAccountBindings})
-var sListAcmeExternalAccountBindingsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAcmeExternalAccountBindingsResponse_NextToken})
-var sListCertificateDomainValidationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateDomainValidationsRequest, Members: &mListCertificateDomainValidationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCertificateDomainValidationsRequest})
-var sListCertificateDomainValidationsRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eListCertificateDomainValidationsRequest_CertificateArn})
-var sListCertificateDomainValidationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificateDomainValidationsRequest_NextToken})
-var sListCertificateDomainValidationsRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_MaxItems, Type: smithy.ShapeTypeInteger, Ext: &eListCertificateDomainValidationsRequest_MaxItems})
-var sListCertificateDomainValidationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateDomainValidationsResponse, Members: &mListCertificateDomainValidationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCertificateDomainValidationsResponse})
-var sListCertificateDomainValidationsResponse_DomainValidationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainValidationSummaryList", ID: &i_DomainValidationSummaryList, Members: &m_DomainValidationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCertificateDomainValidationsResponse_DomainValidationSummaryList})
-var sListCertificateDomainValidationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificateDomainValidationsResponse_NextToken})
-var sListCertificatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificatesRequest, Members: &mListCertificatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCertificatesRequest})
-var sListCertificatesRequest_CertificateStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateStatuses", ID: &i_CertificateStatuses, Members: &m_CertificateStatuses, Type: smithy.ShapeTypeList, Ext: &eListCertificatesRequest_CertificateStatuses})
-var sListCertificatesRequest_CertificateKeyPairOrigins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateKeyPairOrigins", ID: &i_CertificateKeyPairOrigins, Members: &m_CertificateKeyPairOrigins, Type: smithy.ShapeTypeList, Ext: &eListCertificatesRequest_CertificateKeyPairOrigins})
-var sListCertificatesRequest_RootHierarchyTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootHierarchyTypes", ID: &i_RootHierarchyTypes, Members: &m_RootHierarchyTypes, Type: smithy.ShapeTypeList, Ext: &eListCertificatesRequest_RootHierarchyTypes})
-var sListCertificatesRequest_Includes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Includes", ID: &iFilters, Members: &mFilters, Type: smithy.ShapeTypeStructure, Ext: &eListCertificatesRequest_Includes})
-var sListCertificatesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificatesRequest_NextToken})
-var sListCertificatesRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_MaxItems, Type: smithy.ShapeTypeInteger, Ext: &eListCertificatesRequest_MaxItems})
-var sListCertificatesRequest_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iSortBy, Members: &mSortBy, Type: smithy.ShapeTypeEnum, Ext: &eListCertificatesRequest_SortBy})
-var sListCertificatesRequest_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListCertificatesRequest_SortOrder})
-var sListCertificatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificatesResponse, Members: &mListCertificatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCertificatesResponse})
-var sListCertificatesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificatesResponse_NextToken})
-var sListCertificatesResponse_CertificateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateSummaryList", ID: &i_CertificateSummaryList, Members: &m_CertificateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCertificatesResponse_CertificateSummaryList})
-var sListInventoryFindingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryFindingsInput, Members: &mListInventoryFindingsInput, Type: smithy.ShapeTypeStructure, Ext: &eListInventoryFindingsInput})
-var sListInventoryFindingsInput_CertificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateIdentifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eListInventoryFindingsInput_CertificateIdentifier})
-var sListInventoryFindingsInput_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iFindingSeverity, Members: &mFindingSeverity, Type: smithy.ShapeTypeEnum, Ext: &eListInventoryFindingsInput_Severity})
-var sListInventoryFindingsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListInventoryFindingsInput_MaxResults})
-var sListInventoryFindingsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInventoryFindingsInput_NextToken})
-var sListInventoryFindingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryFindingsOutput, Members: &mListInventoryFindingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListInventoryFindingsOutput})
-var sListInventoryFindingsOutput_Findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Findings", ID: &i_InventoryFindingList, Members: &m_InventoryFindingList, Type: smithy.ShapeTypeList, Ext: &eListInventoryFindingsOutput_Findings})
-var sListInventoryFindingsOutput_HighestFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HighestFindingSeverity", ID: &iCertificateHealthSeverity, Members: &mCertificateHealthSeverity, Type: smithy.ShapeTypeEnum, Ext: &eListInventoryFindingsOutput_HighestFindingSeverity})
-var sListInventoryFindingsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInventoryFindingsOutput_NextToken})
-var sListInventoryFindingsOutput_TotalCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eListInventoryFindingsOutput_TotalCount})
-var sListInventoryFindingsOutput_TotalCountRelation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCountRelation", ID: &iTotalCountRelation, Members: &mTotalCountRelation, Type: smithy.ShapeTypeEnum, Ext: &eListInventoryFindingsOutput_TotalCountRelation})
-var sListInventoryRelatedResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryRelatedResourcesInput, Members: &mListInventoryRelatedResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eListInventoryRelatedResourcesInput})
-var sListInventoryRelatedResourcesInput_CertificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateIdentifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eListInventoryRelatedResourcesInput_CertificateIdentifier})
-var sListInventoryRelatedResourcesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListInventoryRelatedResourcesInput_MaxResults})
-var sListInventoryRelatedResourcesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInventoryRelatedResourcesInput_NextToken})
-var sListInventoryRelatedResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryRelatedResourcesOutput, Members: &mListInventoryRelatedResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListInventoryRelatedResourcesOutput})
-var sListInventoryRelatedResourcesOutput_RelatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelatedResources", ID: &i_InventoryRelatedResourceList, Members: &m_InventoryRelatedResourceList, Type: smithy.ShapeTypeList, Ext: &eListInventoryRelatedResourcesOutput_RelatedResources})
-var sListInventoryRelatedResourcesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInventoryRelatedResourcesOutput_NextToken})
-var sListInventoryRelatedResourcesOutput_TotalCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eListInventoryRelatedResourcesOutput_TotalCount})
-var sListInventoryRelatedResourcesOutput_TotalCountRelation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCountRelation", ID: &iTotalCountRelation, Members: &mTotalCountRelation, Type: smithy.ShapeTypeEnum, Ext: &eListInventoryRelatedResourcesOutput_TotalCountRelation})
-var sListInventoryUsagesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryUsagesInput, Members: &mListInventoryUsagesInput, Type: smithy.ShapeTypeStructure, Ext: &eListInventoryUsagesInput})
-var sListInventoryUsagesInput_CertificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateIdentifier", ID: &i_ContentHashIdentifier, Type: smithy.ShapeTypeString, Ext: &eListInventoryUsagesInput_CertificateIdentifier})
-var sListInventoryUsagesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListInventoryUsagesInput_MaxResults})
-var sListInventoryUsagesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInventoryUsagesInput_NextToken})
-var sListInventoryUsagesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInventoryUsagesOutput, Members: &mListInventoryUsagesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListInventoryUsagesOutput})
-var sListInventoryUsagesOutput_Usages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Usages", ID: &i_InventoryUsageList, Members: &m_InventoryUsageList, Type: smithy.ShapeTypeList, Ext: &eListInventoryUsagesOutput_Usages})
-var sListInventoryUsagesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInventoryUsagesOutput_NextToken})
-var sListInventoryUsagesOutput_TotalCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eListInventoryUsagesOutput_TotalCount})
-var sListInventoryUsagesOutput_TotalCountRelation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCountRelation", ID: &iTotalCountRelation, Members: &mTotalCountRelation, Type: smithy.ShapeTypeEnum, Ext: &eListInventoryUsagesOutput_TotalCountRelation})
-var sListTagsForCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForCertificateRequest, Members: &mListTagsForCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForCertificateRequest})
-var sListTagsForCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForCertificateRequest_CertificateArn})
-var sListTagsForCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForCertificateResponse, Members: &mListTagsForCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForCertificateResponse})
-var sListTagsForCertificateResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForCertificateResponse_Tags})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sPutAccountConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountConfigurationRequest, Members: &mPutAccountConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountConfigurationRequest})
-var sPutAccountConfigurationRequest_ExpiryEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryEvents", ID: &iExpiryEventsConfiguration, Members: &mExpiryEventsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountConfigurationRequest_ExpiryEvents})
-var sPutAccountConfigurationRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &ePutAccountConfigurationRequest_IdempotencyToken})
-var sPutInventoryConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInventoryConfigurationInput, Members: &mPutInventoryConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationInput})
-var sPutInventoryConfigurationInput_RegionalScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionalScope", ID: &iRegionalScope, Members: &mRegionalScope, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationInput_RegionalScope})
-var sPutInventoryConfigurationInput_AccountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountScope", ID: &iAccountScope, Members: &mAccountScope, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationInput_AccountScope})
-var sPutInventoryConfigurationInput_DataRetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRetentionDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePutInventoryConfigurationInput_DataRetentionDays})
-var sPutInventoryConfigurationInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInventoryStatus, Members: &mInventoryStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutInventoryConfigurationInput_Status})
-var sPutInventoryConfigurationInput_LifecycleManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifecycleManagement", ID: &iLifecycleManagement, Members: &mLifecycleManagement, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationInput_LifecycleManagement})
-var sPutInventoryConfigurationInput_ExpiryNotification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryNotification", ID: &iInventoryExpiryNotification, Members: &mInventoryExpiryNotification, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationInput_ExpiryNotification})
-var sPutInventoryConfigurationInput_InventoryTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InventoryTier", ID: &iInventoryTier, Members: &mInventoryTier, Type: smithy.ShapeTypeEnum, Ext: &ePutInventoryConfigurationInput_InventoryTier})
-var sPutInventoryConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInventoryConfigurationOutput, Members: &mPutInventoryConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationOutput})
-var sPutInventoryConfigurationOutput_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iInventoryConfiguration, Members: &mInventoryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutInventoryConfigurationOutput_Configuration})
-var sRemoveTagsFromCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromCertificateRequest, Members: &mRemoveTagsFromCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsFromCertificateRequest})
-var sRemoveTagsFromCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsFromCertificateRequest_CertificateArn})
-var sRemoveTagsFromCertificateRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsFromCertificateRequest_Tags})
-var sRenewCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewCertificateRequest, Members: &mRenewCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eRenewCertificateRequest})
-var sRenewCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRenewCertificateRequest_CertificateArn})
-var sRenewMemberCertificateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewMemberCertificateInput, Members: &mRenewMemberCertificateInput, Type: smithy.ShapeTypeStructure, Ext: &eRenewMemberCertificateInput})
-var sRenewMemberCertificateInput_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eRenewMemberCertificateInput_CertificateArn})
-var sRenewMemberCertificateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewMemberCertificateOutput, Type: smithy.ShapeTypeStructure, Ext: &eRenewMemberCertificateOutput})
-var sRequestCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCertificateRequest, Members: &mRequestCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eRequestCertificateRequest})
-var sRequestCertificateRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eRequestCertificateRequest_DomainName})
-var sRequestCertificateRequest_ValidationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationMethod", ID: &iValidationMethod, Members: &mValidationMethod, Type: smithy.ShapeTypeEnum, Ext: &eRequestCertificateRequest_ValidationMethod})
-var sRequestCertificateRequest_SubjectAlternativeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectAlternativeNames", ID: &i_DomainList, Members: &m_DomainList, Type: smithy.ShapeTypeList, Ext: &eRequestCertificateRequest_SubjectAlternativeNames})
-var sRequestCertificateRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eRequestCertificateRequest_IdempotencyToken})
-var sRequestCertificateRequest_DomainValidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainValidationOptions", ID: &i_DomainValidationOptionList, Members: &m_DomainValidationOptionList, Type: smithy.ShapeTypeList, Ext: &eRequestCertificateRequest_DomainValidationOptions})
-var sRequestCertificateRequest_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iCertificateOptions, Members: &mCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eRequestCertificateRequest_Options})
-var sRequestCertificateRequest_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_PcaArn, Type: smithy.ShapeTypeString, Ext: &eRequestCertificateRequest_CertificateAuthorityArn})
-var sRequestCertificateRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eRequestCertificateRequest_Tags})
-var sRequestCertificateRequest_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iKeyAlgorithm, Members: &mKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eRequestCertificateRequest_KeyAlgorithm})
-var sRequestCertificateRequest_ManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedBy", ID: &iCertificateManagedBy, Members: &mCertificateManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eRequestCertificateRequest_ManagedBy})
-var sRequestCertificateRequest_CertificateUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateUsage", ID: &iCertificateUsage, Members: &mCertificateUsage, Type: smithy.ShapeTypeEnum, Ext: &eRequestCertificateRequest_CertificateUsage})
-var sRequestCertificateRequest_RootHierarchyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootHierarchyType", ID: &iRootHierarchyType, Members: &mRootHierarchyType, Type: smithy.ShapeTypeEnum, Ext: &eRequestCertificateRequest_RootHierarchyType})
-var sRequestCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCertificateResponse, Members: &mRequestCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eRequestCertificateResponse})
-var sRequestCertificateResponse_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRequestCertificateResponse_CertificateArn})
-var sResendValidationEmailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendValidationEmailRequest, Members: &mResendValidationEmailRequest, Type: smithy.ShapeTypeStructure, Ext: &eResendValidationEmailRequest})
-var sResendValidationEmailRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResendValidationEmailRequest_CertificateArn})
-var sResendValidationEmailRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eResendValidationEmailRequest_Domain})
-var sResendValidationEmailRequest_ValidationDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationDomain", ID: &i_DomainNameString, Type: smithy.ShapeTypeString, Ext: &eResendValidationEmailRequest_ValidationDomain})
-var sRestoreMemberCertificateAuthorityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreMemberCertificateAuthorityInput, Members: &mRestoreMemberCertificateAuthorityInput, Type: smithy.ShapeTypeStructure, Ext: &eRestoreMemberCertificateAuthorityInput})
-var sRestoreMemberCertificateAuthorityInput_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_MemberCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eRestoreMemberCertificateAuthorityInput_CertificateAuthorityArn})
-var sRestoreMemberCertificateAuthorityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreMemberCertificateAuthorityOutput, Type: smithy.ShapeTypeStructure, Ext: &eRestoreMemberCertificateAuthorityOutput})
-var sRevokeAcmeAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeAcmeAccountRequest, Members: &mRevokeAcmeAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeAcmeAccountRequest})
-var sRevokeAcmeAccountRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eRevokeAcmeAccountRequest_AcmeEndpointArn})
-var sRevokeAcmeAccountRequest_AccountUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevokeAcmeAccountRequest_AccountUrl})
-var sRevokeAcmeExternalAccountBindingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeAcmeExternalAccountBindingRequest, Members: &mRevokeAcmeExternalAccountBindingRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeAcmeExternalAccountBindingRequest})
-var sRevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeExternalAccountBindingArn", ID: &i_AcmeExternalAccountBindingArn, Type: smithy.ShapeTypeString, Ext: &eRevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn})
-var sRevokeCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeCertificateRequest, Members: &mRevokeCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeCertificateRequest})
-var sRevokeCertificateRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRevokeCertificateRequest_CertificateArn})
-var sRevokeCertificateRequest_RevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationReason", ID: &iRevocationReason, Members: &mRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eRevokeCertificateRequest_RevocationReason})
-var sRevokeCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeCertificateResponse, Members: &mRevokeCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eRevokeCertificateResponse})
-var sRevokeCertificateResponse_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRevokeCertificateResponse_CertificateArn})
-var sRevokeMemberCertificateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeMemberCertificateInput, Members: &mRevokeMemberCertificateInput, Type: smithy.ShapeTypeStructure, Ext: &eRevokeMemberCertificateInput})
-var sRevokeMemberCertificateInput_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eRevokeMemberCertificateInput_CertificateArn})
-var sRevokeMemberCertificateInput_RevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationReason", ID: &iAcmRevocationReason, Members: &mAcmRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eRevokeMemberCertificateInput_RevocationReason})
-var sRevokeMemberCertificateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeMemberCertificateOutput, Members: &mRevokeMemberCertificateOutput, Type: smithy.ShapeTypeStructure, Ext: &eRevokeMemberCertificateOutput})
-var sRevokeMemberCertificateOutput_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eRevokeMemberCertificateOutput_CertificateArn})
-var sRevokeMemberIssuedCertificateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeMemberIssuedCertificateInput, Members: &mRevokeMemberIssuedCertificateInput, Type: smithy.ShapeTypeStructure, Ext: &eRevokeMemberIssuedCertificateInput})
-var sRevokeMemberIssuedCertificateInput_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_MemberCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eRevokeMemberIssuedCertificateInput_CertificateAuthorityArn})
-var sRevokeMemberIssuedCertificateInput_CertificateSerial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateSerial", ID: &i_CertificateSerialNumber, Type: smithy.ShapeTypeString, Ext: &eRevokeMemberIssuedCertificateInput_CertificateSerial})
-var sRevokeMemberIssuedCertificateInput_RevocationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationReason", ID: &iPrivateCaRevocationReason, Members: &mPrivateCaRevocationReason, Type: smithy.ShapeTypeEnum, Ext: &eRevokeMemberIssuedCertificateInput_RevocationReason})
-var sRevokeMemberIssuedCertificateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeMemberIssuedCertificateOutput, Type: smithy.ShapeTypeStructure, Ext: &eRevokeMemberIssuedCertificateOutput})
-var sSearchCertificatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCertificatesRequest, Members: &mSearchCertificatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesRequest})
-var sSearchCertificatesRequest_FilterStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterStatement", ID: &iCertificateFilterStatement, Members: &mCertificateFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eSearchCertificatesRequest_FilterStatement})
-var sSearchCertificatesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_SearchMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchCertificatesRequest_MaxResults})
-var sSearchCertificatesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchCertificatesRequest_NextToken})
-var sSearchCertificatesRequest_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iSearchCertificatesSortBy, Members: &mSearchCertificatesSortBy, Type: smithy.ShapeTypeEnum, Ext: &eSearchCertificatesRequest_SortBy})
-var sSearchCertificatesRequest_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSearchCertificatesSortOrder, Members: &mSearchCertificatesSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSearchCertificatesRequest_SortOrder})
-var sSearchCertificatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCertificatesResponse, Members: &mSearchCertificatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchCertificatesResponse})
-var sSearchCertificatesResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_CertificateSearchResultList, Members: &m_CertificateSearchResultList, Type: smithy.ShapeTypeList, Ext: &eSearchCertificatesResponse_Results})
-var sSearchCertificatesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchCertificatesResponse_NextToken})
-var sSearchInventoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInventoryInput, Members: &mSearchInventoryInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchInventoryInput})
-var sSearchInventoryInput_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iInventoryFilterStatement, Members: &mInventoryFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eSearchInventoryInput_Filter})
-var sSearchInventoryInput_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iSortField, Members: &mSortField, Type: smithy.ShapeTypeEnum, Ext: &eSearchInventoryInput_SortBy})
-var sSearchInventoryInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iInventorySortOrder, Members: &mInventorySortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSearchInventoryInput_SortOrder})
-var sSearchInventoryInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchInventoryInput_MaxResults})
-var sSearchInventoryInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchInventoryInput_NextToken})
-var sSearchInventoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchInventoryOutput, Members: &mSearchInventoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eSearchInventoryOutput})
-var sSearchInventoryOutput_Certificates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificates", ID: &i_InventoryCertificateList, Members: &m_InventoryCertificateList, Type: smithy.ShapeTypeList, Ext: &eSearchInventoryOutput_Certificates})
-var sSearchInventoryOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchInventoryOutput_NextToken})
-var sSearchInventoryOutput_TotalCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSearchInventoryOutput_TotalCount})
-var sSearchInventoryOutput_TotalCountRelation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalCountRelation", ID: &iTotalCountRelation, Members: &mTotalCountRelation, Type: smithy.ShapeTypeEnum, Ext: &eSearchInventoryOutput_TotalCountRelation})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateAcmeDomainValidationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAcmeDomainValidationRequest, Members: &mUpdateAcmeDomainValidationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAcmeDomainValidationRequest})
-var sUpdateAcmeDomainValidationRequest_AcmeDomainValidationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeDomainValidationArn", ID: &i_AcmeDomainValidationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateAcmeDomainValidationRequest_AcmeDomainValidationArn})
-var sUpdateAcmeDomainValidationRequest_PrevalidationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrevalidationOptions", ID: &iPrevalidationOptions, Members: &mPrevalidationOptions, Type: smithy.ShapeTypeUnion, Ext: &eUpdateAcmeDomainValidationRequest_PrevalidationOptions})
-var sUpdateAcmeEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAcmeEndpointRequest, Members: &mUpdateAcmeEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAcmeEndpointRequest})
-var sUpdateAcmeEndpointRequest_AcmeEndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcmeEndpointArn", ID: &i_AcmeEndpointArn, Type: smithy.ShapeTypeString, Ext: &eUpdateAcmeEndpointRequest_AcmeEndpointArn})
-var sUpdateAcmeEndpointRequest_AuthorizationBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationBehavior", ID: &iAcmeAuthorizationBehavior, Members: &mAcmeAuthorizationBehavior, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAcmeEndpointRequest_AuthorizationBehavior})
-var sUpdateAcmeEndpointRequest_Contact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contact", ID: &iAcmeContact, Members: &mAcmeContact, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAcmeEndpointRequest_Contact})
-var sUpdateAcmeEndpointRequest_CertificateAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthority", ID: &iCertificateAuthority, Members: &mCertificateAuthority, Type: smithy.ShapeTypeUnion, Ext: &eUpdateAcmeEndpointRequest_CertificateAuthority})
-var sUpdateCertificateOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCertificateOptionsRequest, Members: &mUpdateCertificateOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCertificateOptionsRequest})
-var sUpdateCertificateOptionsRequest_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateCertificateOptionsRequest_CertificateArn})
-var sUpdateCertificateOptionsRequest_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iCertificateOptions, Members: &mCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCertificateOptionsRequest_Options})
-var sUpdateMemberCertificateAuthorityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemberCertificateAuthorityInput, Members: &mUpdateMemberCertificateAuthorityInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemberCertificateAuthorityInput})
-var sUpdateMemberCertificateAuthorityInput_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_MemberCertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMemberCertificateAuthorityInput_CertificateAuthorityArn})
-var sUpdateMemberCertificateAuthorityInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPrivateCaCertificateAuthorityStatus, Members: &mPrivateCaCertificateAuthorityStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMemberCertificateAuthorityInput_Status})
-var sUpdateMemberCertificateAuthorityInput_RevocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationConfiguration", ID: &iPrivateCaRevocationConfiguration, Members: &mPrivateCaRevocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemberCertificateAuthorityInput_RevocationConfiguration})
-var sUpdateMemberCertificateAuthorityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemberCertificateAuthorityOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemberCertificateAuthorityOutput})
-var sUpdateMemberCertificateOptionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemberCertificateOptionsInput, Members: &mUpdateMemberCertificateOptionsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemberCertificateOptionsInput})
-var sUpdateMemberCertificateOptionsInput_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &i_MemberCertificateArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMemberCertificateOptionsInput_CertificateArn})
-var sUpdateMemberCertificateOptionsInput_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &iAcmCertificateOptions, Members: &mAcmCertificateOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemberCertificateOptionsInput_Options})
-var sUpdateMemberCertificateOptionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemberCertificateOptionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemberCertificateOptionsOutput})
+var sPurT = s(&iPurT, nil, nil, kO, &ePurT)
+var sHGg4 = s(&iHGg4, nil, nil, kO, &eHGg4)
+var sQbgV = s(&iQbgV, nil, nil, kO, &eQbgV)
+var svpSH = s(&ivpSH, nil, nil, kO, &evpSH)
+var sOBWN = s(&iOBWN, nil, nil, kO, &eOBWN)
+var scLWk = s(&icLWk, nil, nil, kO, &ecLWk)
+var sd9IV = s(&id9IV, nil, nil, kO, &ed9IV)
+var sPjBc = s(&iPjBc, nil, nil, kO, &ePjBc)
+var sFYWm = s(&iFYWm, nil, nil, kO, &eFYWm)
+var swl1i = s(&iwl1i, nil, nil, kO, &ewl1i)
+var sVdLO = s(&iVdLO, nil, nil, kO, &eVdLO)
+var sK7Mo = s(&iK7Mo, nil, nil, kO, &eK7Mo)
+var sWW1A = s(&iWW1A, nil, nil, kO, &eWW1A)
+var sofKm = s(&iofKm, nil, nil, kO, &eofKm)
+var saDSW = s(&iaDSW, nil, nil, kO, &eaDSW)
+var sTOVh = s(&iTOVh, nil, nil, kO, &eTOVh)
+var sAHzL = s(&iAHzL, nil, nil, kO, &eAHzL)
+var sercQ = s(&iercQ, nil, nil, kO, &eercQ)
+var sIrln = s(&iIrln, nil, nil, kO, &eIrln)
+var sSj6o = s(&iSj6o, nil, nil, kO, &eSj6o)
+var s1TT1 = s(&i1TT1, nil, nil, kO, &e1TT1)
+var sUJpe = s(&iUJpe, nil, nil, kO, &eUJpe)
+var sTBNS = s(&iTBNS, nil, nil, kO, &eTBNS)
+var sqYZV = s(&iqYZV, nil, nil, kO, &eqYZV)
+var scdXq = s(&icdXq, nil, nil, kO, &ecdXq)
+var sVcw2 = s(&iVcw2, nil, nil, kO, &eVcw2)
+var sm5Aj = s(&im5Aj, nil, nil, kO, &em5Aj)
+var sgfHD = s(&igfHD, nil, nil, kO, &egfHD)
+var s1Rkq = s(&i1Rkq, nil, nil, kO, &e1Rkq)
+var sqKaw = s(&iqKaw, nil, nil, kO, &eqKaw)
+var sRgIZ = s(&iRgIZ, nil, nil, kO, &eRgIZ)
+var shud3 = s(&ihud3, nil, nil, kO, &ehud3)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var siHzf = s(&iiHzf, nil, nil, kO, &eiHzf)
+var swMvt = s(&iwMvt, nil, nil, kO, &ewMvt)
+var sZBvD = s(&iZBvD, nil, nil, kO, &eZBvD)
+var sUrLA = s(&iUrLA, nil, nil, kO, &eUrLA)
+var srnwo = s(&irnwo, nil, nil, kO, &ernwo)
+var sE8lN = s(&iE8lN, nil, nil, kO, &eE8lN)
+var s7IVj = s(&i7IVj, nil, nil, kO, &e7IVj)
+var sHgBR = s(&iHgBR, nil, nil, kO, &eHgBR)
+var sHLX7 = s(&iHLX7, nil, nil, kO, &eHLX7)
+var sd0Qo = s(&id0Qo, nil, nil, kO, &ed0Qo)
+var saUx4 = s(&iaUx4, nil, nil, kO, &eaUx4)
+var syd9K = s(&iyd9K, nil, nil, kO, &eyd9K)
+var s7joY = s(&i7joY, nil, nil, kO, &e7joY)
+var scBuE = s(&icBuE, nil, nil, kO, &ecBuE)
+var syNDt = s(&iyNDt, nil, nil, kO, &eyNDt)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s6M4s = s(&i6M4s, nil, nil, kO, &e6M4s)
+var sGfEy = s(&iGfEy, nil, nil, kO, &eGfEy)
+var sTqVF = s(&iTqVF, nil, nil, kO, &eTqVF)
+var sXFFT = s(&iXFFT, nil, nil, kO, &eXFFT)
+var sVioE = s(&iVioE, nil, nil, kO, &eVioE)
+var sjZHb = s(&ijZHb, nil, nil, kV, &ejZHb)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &i5qlG, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sMev1 = s(&iMev1, &mMev1, nil, kT, &eMev1)
+var shV04 = f("Mode", &iQSj1, &mQSj1, nil, ke, &ehV04)
+var sdgSr = f("OrganizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &edgSr)
+var sWTXH = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eWTXH)
+var sQSj1 = s(&iQSj1, &mQSj1, nil, ke, &eQSj1)
+var sdfKy = f("ALL_ACCOUNTS", &pUnit, nil, nil, kT, &edfKy)
+var sX45f = f("INCLUDE", &pUnit, nil, nil, kT, &eX45f)
+var sOhbM = f("EXCLUDE", &pUnit, nil, nil, kT, &eOhbM)
+var sPqVG = s(&iPqVG, &mPqVG, nil, ke, &ePqVG)
+var sJLAK = f("CURRENT", &pUnit, nil, nil, kT, &eJLAK)
+var sZVOW = f("ANY", &pUnit, nil, nil, kT, &eZVOW)
+var soCRV = s(&ioCRV, &moCRV, nil, kT, &eoCRV)
+var sdf7Z = f("Value", &iyHhX, nil, nil, ks, &edf7Z)
+var szYDT = f("Match", &iPqVG, &mPqVG, nil, ke, &ezYDT)
+var sCsyA = s(&iCsyA, &mCsyA, nil, ke, &eCsyA)
+var sEenN = f("ENABLED", &pUnit, nil, nil, kT, &eEenN)
+var s7tou = f("DISABLED", &pUnit, nil, nil, kT, &e7tou)
+var sOcMy = s(&iOcMy, &mOcMy, nil, ke, &eOcMy)
+var s6Oux = f("AWS_MANAGED", &pUnit, nil, nil, kT, &e6Oux)
+var sY0Kc = f("ACME", &pUnit, nil, nil, kT, &eY0Kc)
+var s7VM0 = f("CUSTOMER_PROVIDED", &pUnit, nil, nil, kT, &e7VM0)
+var syjBP = s(&iyjBP, &myjBP, nil, ke, &eyjBP)
+var sk6Xj = f("CLOUDFRONT", &pUnit, nil, nil, kT, &ek6Xj)
+var sm8vQ = s(&im8vQ, &mm8vQ, nil, kT, &em8vQ)
+var s6ndm = f("CreatedAt", &isF5I, nil, nil, kt, &e6ndm)
+var sEPxd = f("Exported", &iZMQT, nil, nil, kz, &eEPxd)
+var s6irx = f("ImportedAt", &isF5I, nil, nil, kt, &e6irx)
+var sdAC1 = f("InUse", &iZMQT, nil, nil, kz, &edAC1)
+var smxFn = f("IssuedAt", &isF5I, nil, nil, kt, &emxFn)
+var sX3P0 = f("RenewalEligibility", &ioW7A, &moW7A, nil, ke, &eX3P0)
+var sMpS6 = f("RevokedAt", &isF5I, nil, nil, kt, &eMpS6)
+var sfpbt = f("Status", &iWCko, &mWCko, nil, ke, &efpbt)
+var sUvRz = f("RenewalStatus", &iSsgY, &mSsgY, nil, ke, &eUvRz)
+var so12c = f("Type", &iApBQ, &mApBQ, nil, ke, &eo12c)
+var s51NH = f("ExportOption", &iQjS9, &mQjS9, nil, ke, &e51NH)
+var soVyu = f("ManagedBy", &ibiXx, &mbiXx, nil, ke, &eoVyu)
+var szmgX = f("ValidationMethod", &ie2D2, &me2D2, nil, ke, &ezmgX)
+var sNmUW = f("CertificateKeyPairOrigin", &iIUCn, &mIUCn, nil, ke, &eNmUW)
+var sVmBE = f("AcmeEndpointArn", &ic9eP, nil, nil, ks, &eVmBE)
+var sZmNa = f("AcmeAccountId", &ij6nj, nil, nil, ks, &eZmNa)
+var sp0qh = f("CertificateUsage", &iDD7A, &mDD7A, nil, ke, &ep0qh)
+var sbV7D = f("RootHierarchyType", &iVQsZ, &mVQsZ, nil, ke, &ebV7D)
+var saAgf = s(&iaAgf, &maAgf, nil, kU, &eaAgf)
+var sDHZK = f("Status", &iWCko, &mWCko, nil, ke, &eDHZK)
+var sSstc = f("RenewalStatus", &iSsgY, &mSsgY, nil, ke, &eSstc)
+var shJtU = f("Type", &iApBQ, &mApBQ, nil, ke, &ehJtU)
+var s9o5N = f("InUse", &iZMQT, nil, nil, kz, &e9o5N)
+var sRbuI = f("Exported", &iZMQT, nil, nil, kz, &eRbuI)
+var swFaq = f("ExportOption", &iQjS9, &mQjS9, nil, ke, &ewFaq)
+var sBsZk = f("ManagedBy", &ibiXx, &mbiXx, nil, ke, &eBsZk)
+var sbqJk = f("ValidationMethod", &ie2D2, &me2D2, nil, ke, &ebqJk)
+var sPbIx = f("CertificateKeyPairOrigin", &iIUCn, &mIUCn, nil, ke, &ePbIx)
+var s7Kc7 = f("AcmeEndpointArn", &ic9eP, nil, nil, ks, &e7Kc7)
+var s3LfE = f("AcmeAccountId", &ij6nj, nil, nil, ks, &e3LfE)
+var sQuS8 = f("RootHierarchyType", &iVQsZ, &mVQsZ, nil, ke, &eQuS8)
+var srExt = s(&irExt, &mrExt, nil, kT, &erExt)
+var sqrsn = f("Export", &iCsyA, &mCsyA, nil, ke, &eqrsn)
+var sifDE = f("ValidationMethod", &iZDt1, &mZDt1, nil, ke, &eifDE)
+var sLWWe = s(&iLWWe, &mLWWe, nil, ke, &eLWWe)
+var suV3w = f("PENDING_VALIDATION", &pUnit, nil, nil, kT, &euV3w)
+var s4vaJ = f("ISSUED", &pUnit, nil, nil, kT, &e4vaJ)
+var s7Dgo = f("INACTIVE", &pUnit, nil, nil, kT, &e7Dgo)
+var sRixG = f("EXPIRED", &pUnit, nil, nil, kT, &eRixG)
+var sYjih = f("VALIDATION_TIMED_OUT", &pUnit, nil, nil, kT, &eYjih)
+var siAz4 = f("REVOKED", &pUnit, nil, nil, kT, &eiAz4)
+var sFYso = f("FAILED", &pUnit, nil, nil, kT, &eFYso)
+var sjl8P = s(&ijl8P, &mjl8P, nil, ke, &ejl8P)
+var smUtz = f("IMPORTED", &pUnit, nil, nil, kT, &emUtz)
+var sozDF = f("AMAZON_ISSUED", &pUnit, nil, nil, kT, &eozDF)
+var sBaKx = f("PRIVATE", &pUnit, nil, nil, kT, &eBaKx)
+var sKCJi = s(&iKCJi, &mKCJi, nil, kT, &eKCJi)
+var sVUrW = f("AccountUrl", &pString, nil, nil, ks, &eVUrW)
+var sS3Y7 = f("PublicKeyThumbprint", &pString, nil, nil, ks, &eS3Y7)
+var szkFg = f("Status", &iikND, &mikND, nil, ke, &ezkFg)
+var sboSE = f("CreatedAt", &pTimestamp, nil, nil, kt, &eboSE)
+var sk5ET = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &ek5ET)
+var s6TSo = f("Contacts", &ik8l1, &mk8l1, &t2, kL, &e6TSo)
+var sj6nj = s(&ij6nj, nil, nil, ks, &ej6nj)
+var sKdAF = s(&iKdAF, &mKdAF, nil, kL, &eKdAF)
+var sh9fr = f("member", &i0zWu, &m0zWu, nil, kT, &eh9fr)
+var sikND = s(&iikND, &mikND, nil, ke, &eikND)
+var sK2ID = f("VALID", &pUnit, nil, nil, kT, &eK2ID)
+var sXDtd = f("DEACTIVATED", &pUnit, nil, nil, kT, &eXDtd)
+var spSf4 = f("REVOKED", &pUnit, nil, nil, kT, &epSf4)
+var s0zWu = s(&i0zWu, &m0zWu, nil, kT, &e0zWu)
+var sHhg3 = f("AccountUrl", &pString, nil, nil, ks, &eHhg3)
+var suuWG = f("PublicKeyThumbprint", &pString, nil, nil, ks, &euuWG)
+var s2k9V = f("Status", &iikND, &mikND, nil, ke, &e2k9V)
+var sOxiA = f("CreatedAt", &pTimestamp, nil, nil, kt, &eOxiA)
+var szEit = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &ezEit)
+var s9exq = f("Contacts", &ik8l1, &mk8l1, &t2, kL, &e9exq)
+var siMFn = s(&iiMFn, &miMFn, nil, ke, &eiMFn)
+var sARoo = f("PRE_APPROVED", &pUnit, nil, nil, kT, &eARoo)
+var sVTyA = s(&iVTyA, &mVTyA, nil, ke, &eVTyA)
+var sTYL6 = f("REQUIRED", &pUnit, nil, nil, kT, &eTYL6)
+var sW6JM = f("NOT_REQUIRED", &pUnit, nil, nil, kT, &eW6JM)
+var sEBAa = s(&iEBAa, &mEBAa, nil, kT, &eEBAa)
+var sWQ4i = f("AcmeDomainValidationArn", &iUnoq, nil, nil, ks, &eWQ4i)
+var sIjFD = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eIjFD)
+var snV2d = f("DomainName", &ivlIr, nil, nil, ks, &enV2d)
+var sXDbR = f("PrevalidationType", &iHCMR, &mHCMR, nil, ke, &eXDbR)
+var slQED = f("PrevalidationDetails", &iGD0l, &mGD0l, nil, kU, &elQED)
+var s494d = f("Status", &ikAMD, &mkAMD, nil, ke, &e494d)
+var sn6Tv = f("FailureDetails", &iCauj, &mCauj, nil, kT, &en6Tv)
+var seR9S = f("CreatedAt", &pTimestamp, nil, nil, kt, &eeR9S)
+var sDW3P = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eDW3P)
+var sUnoq = s(&iUnoq, nil, nil, ks, &eUnoq)
+var sshBM = s(&ishBM, &mshBM, nil, ke, &eshBM)
+var s9OFe = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &e9OFe)
+var sK4wI = f("DOMAIN_MISMATCH", &pUnit, nil, nil, kT, &eK4wI)
+var sF7dY = f("DOMAIN_NOT_ALLOWED", &pUnit, nil, nil, kT, &eF7dY)
+var sBmYb = f("ENDPOINT_NOT_ACTIVE", &pUnit, nil, nil, kT, &eBmYb)
+var sVyC7 = f("HOSTED_ZONE_NOT_FOUND", &pUnit, nil, nil, kT, &eVyC7)
+var sYxqB = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &eYxqB)
+var spkmF = f("INVALID_CHANGE_BATCH", &pUnit, nil, nil, kT, &epkmF)
+var sTEqE = f("INVALID_PUBLIC_DOMAIN", &pUnit, nil, nil, kT, &eTEqE)
+var st9LZ = f("TIMED_OUT", &pUnit, nil, nil, kT, &et9LZ)
+var sSrNx = s(&iSrNx, &mSrNx, nil, kL, &eSrNx)
+var scTmT = f("member", &i4VSe, &m4VSe, nil, kT, &ecTmT)
+var skAMD = s(&ikAMD, &mkAMD, nil, ke, &ekAMD)
+var sH9Rw = f("VALIDATING", &pUnit, nil, nil, kT, &eH9Rw)
+var sfEa1 = f("VALID", &pUnit, nil, nil, kT, &efEa1)
+var se2qQ = f("INVALID", &pUnit, nil, nil, kT, &ee2qQ)
+var s0vrY = f("DELETING", &pUnit, nil, nil, kT, &e0vrY)
+var s4VSe = s(&i4VSe, &m4VSe, nil, kT, &e4VSe)
+var swYOF = f("AcmeDomainValidationArn", &iUnoq, nil, nil, ks, &ewYOF)
+var sNzoz = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eNzoz)
+var smNn4 = f("DomainName", &ivlIr, nil, nil, ks, &emNn4)
+var s7sxY = f("PrevalidationType", &iHCMR, &mHCMR, nil, ke, &e7sxY)
+var stpvI = f("PrevalidationDetails", &iGD0l, &mGD0l, nil, kU, &etpvI)
+var samAh = f("Status", &ikAMD, &mkAMD, nil, ke, &eamAh)
+var sYnVa = f("FailureDetails", &iCauj, &mCauj, nil, kT, &eYnVa)
+var sDq4v = f("CreatedAt", &pTimestamp, nil, nil, kt, &eDq4v)
+var spQAZ = f("UpdatedAt", &pTimestamp, nil, nil, kt, &epQAZ)
+var sRI5K = s(&iRI5K, &mRI5K, nil, kT, &eRI5K)
+var s620F = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &e620F)
+var sixhP = f("EndpointUrl", &pString, nil, nil, ks, &eixhP)
+var sDsti = f("Status", &irPf9, &mrPf9, nil, ke, &eDsti)
+var sHLNX = f("FailureReason", &pString, nil, nil, ks, &eHLNX)
+var sbWtj = f("AuthorizationBehavior", &iiMFn, &miMFn, nil, ke, &ebWtj)
+var s68BV = f("Contact", &iVTyA, &mVTyA, nil, ke, &e68BV)
+var sV9pL = f("CertificateAuthority", &iU1VD, &mU1VD, nil, kU, &eV9pL)
+var sDfxW = f("CertificateTags", &ivT8A, &mvT8A, nil, kL, &eDfxW)
+var syUiq = f("CreatedAt", &pTimestamp, nil, nil, kt, &eyUiq)
+var sOwlA = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eOwlA)
+var sgfAl = s(&igfAl, nil, nil, ks, &egfAl)
+var sEgGm = s(&iEgGm, &mEgGm, nil, kL, &eEgGm)
+var sPGsW = f("member", &iiJ9v, &miJ9v, nil, kT, &ePGsW)
+var srPf9 = s(&irPf9, &mrPf9, nil, ke, &erPf9)
+var s0Mjq = f("CREATING", &pUnit, nil, nil, kT, &e0Mjq)
+var spQvt = f("ACTIVE", &pUnit, nil, nil, kT, &epQvt)
+var sKQMY = f("DELETING", &pUnit, nil, nil, kT, &eKQMY)
+var sXtPd = f("FAILED", &pUnit, nil, nil, kT, &eXtPd)
+var siJ9v = s(&iiJ9v, &miJ9v, nil, kT, &eiJ9v)
+var sezfK = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eezfK)
+var s8q1q = f("EndpointUrl", &pString, nil, nil, ks, &e8q1q)
+var s5sK1 = f("Status", &irPf9, &mrPf9, nil, ke, &e5sK1)
+var spfk6 = f("FailureReason", &pString, nil, nil, ks, &epfk6)
+var sZFd2 = f("AuthorizationBehavior", &iiMFn, &miMFn, nil, ke, &eZFd2)
+var sKarC = f("Contact", &iVTyA, &mVTyA, nil, ke, &eKarC)
+var sKLR3 = f("CertificateAuthority", &iU1VD, &mU1VD, nil, kU, &eKLR3)
+var syKhe = f("CertificateTags", &ivT8A, &mvT8A, nil, kL, &eyKhe)
+var sOyOT = f("CreatedAt", &pTimestamp, nil, nil, kt, &eOyOT)
+var sqDyP = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eqDyP)
+var scam5 = s(&icam5, &mcam5, nil, kT, &ecam5)
+var s2qgX = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &e2qgX)
+var sQ2QW = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eQ2QW)
+var sRRRW = f("RoleArn", &iRsV6, nil, nil, ks, &eRRRW)
+var s9uqh = f("ExpiresAt", &pTimestamp, nil, nil, kt, &e9uqh)
+var sStVS = f("RevokedAt", &pTimestamp, nil, nil, kt, &eStVS)
+var sJI8p = f("LastUsedAt", &pTimestamp, nil, nil, kt, &eJI8p)
+var sqgmF = f("CreatedAt", &pTimestamp, nil, nil, kt, &eqgmF)
+var s62G6 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &e62G6)
+var sjdWX = s(&ijdWX, nil, nil, ks, &ejdWX)
+var sX9NL = s(&iX9NL, &mX9NL, nil, kL, &eX9NL)
+var spkiP = f("member", &ixI64, &mxI64, nil, kT, &epkiP)
+var sxI64 = s(&ixI64, &mxI64, nil, kT, &exI64)
+var sosVr = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &eosVr)
+var s94HD = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &e94HD)
+var sLVNC = f("RoleArn", &iRsV6, nil, nil, ks, &eLVNC)
+var sofuG = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eofuG)
+var s796S = f("RevokedAt", &pTimestamp, nil, nil, kt, &e796S)
+var sLkUX = f("LastUsedAt", &pTimestamp, nil, nil, kt, &eLkUX)
+var s5CXA = f("CreatedAt", &pTimestamp, nil, nil, kt, &e5CXA)
+var suXmG = f("UpdatedAt", &pTimestamp, nil, nil, kt, &euXmG)
+var sZDsY = s(&iZDsY, &mZDsY, nil, ke, &eZDsY)
+var sQinw = f("NO_AVAILABLE_CONTACTS", &pUnit, nil, nil, kT, &eQinw)
+var stDqh = f("ADDITIONAL_VERIFICATION_REQUIRED", &pUnit, nil, nil, kT, &etDqh)
+var s2KRN = f("DOMAIN_NOT_ALLOWED", &pUnit, nil, nil, kT, &e2KRN)
+var s5GqE = f("INVALID_PUBLIC_DOMAIN", &pUnit, nil, nil, kT, &e5GqE)
+var sy0Y6 = f("DOMAIN_VALIDATION_DENIED", &pUnit, nil, nil, kT, &ey0Y6)
+var sDVRx = f("CAA_ERROR", &pUnit, nil, nil, kT, &eDVRx)
+var svxzr = f("PCA_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &evxzr)
+var s67SP = f("PCA_INVALID_ARN", &pUnit, nil, nil, kT, &e67SP)
+var s2q41 = f("PCA_INVALID_STATE", &pUnit, nil, nil, kT, &e2q41)
+var sLFCt = f("PCA_REQUEST_FAILED", &pUnit, nil, nil, kT, &eLFCt)
+var sE90z = f("PCA_NAME_CONSTRAINTS_VALIDATION", &pUnit, nil, nil, kT, &eE90z)
+var sIg3d = f("PCA_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eIg3d)
+var sXnfn = f("PCA_INVALID_ARGS", &pUnit, nil, nil, kT, &eXnfn)
+var syGDH = f("PCA_INVALID_DURATION", &pUnit, nil, nil, kT, &eyGDH)
+var sFOAN = f("PCA_ACCESS_DENIED", &pUnit, nil, nil, kT, &eFOAN)
+var s5t7W = f("SLR_NOT_FOUND", &pUnit, nil, nil, kT, &e5t7W)
+var sxoZb = f("OTHER", &pUnit, nil, nil, kT, &exoZb)
+var sl0Il = s(&il0Il, &ml0Il, nil, kT, &el0Il)
+var snZIO = f("UpdatedAt", &pTimestamp, nil, nil, kt, &enZIO)
+var s3Fvc = f("DomainName", &ibQGk, nil, nil, ks, &e3Fvc)
+var sSpXO = f("Serial", &ifZwR, nil, nil, ks, &eSpXO)
+var s05sJ = f("NotAfter", &pTimestamp, nil, nil, kt, &e05sJ)
+var sKAtl = f("Status", &iLWWe, &mLWWe, nil, ke, &eKAtl)
+var sjzZb = f("Type", &ijl8P, &mjl8P, nil, ke, &ejzZb)
+var sDDpt = f("InUseByCount", &pLong, nil, nil, kl, &eDDpt)
+var sINde = f("RenewalEligibility", &ivUlv, &mvUlv, nil, ke, &eINde)
+var slgcH = f("RenewalSummary", &iZ3EE, &mZ3EE, nil, kT, &elgcH)
+var ssvww = f("Options", &izAi8, &mzAi8, nil, kT, &esvww)
+var szrr0 = f("UpdateSummary", &iSssC, &mSssC, nil, kT, &ezrr0)
+var soLqo = f("CertificateKeyPairOrigin", &iOcMy, &mOcMy, nil, ke, &eoLqo)
+var sFRr2 = f("ManagedBy", &iyjBP, &myjBP, nil, ke, &eFRr2)
+var s0gRb = f("CreatedAt", &pTimestamp, nil, nil, kt, &e0gRb)
+var saiCC = f("IssuedAt", &pTimestamp, nil, nil, kt, &eaiCC)
+var syYBR = f("ImportedAt", &pTimestamp, nil, nil, kt, &eyYBR)
+var sIrRe = f("RevokedAt", &pTimestamp, nil, nil, kt, &eIrRe)
+var sHaX7 = f("RevocationReason", &iOt4B, &mOt4B, nil, ke, &eHaX7)
+var s1pYq = f("CertificateAuthorityArn", &iEgxp, nil, nil, ks, &e1pYq)
+var scNYm = f("AcmeEndpointArn", &i7riz, nil, nil, ks, &ecNYm)
+var sLW4d = f("AcmeAccountId", &iIuc1, nil, nil, ks, &eLW4d)
+var sLST4 = s(&iLST4, &mLST4, nil, ke, &eLST4)
+var srZrB = f("ENABLED", &pUnit, nil, nil, kT, &erZrB)
+var s3Owh = f("DISABLED", &pUnit, nil, nil, kT, &e3Owh)
+var szAi8 = s(&izAi8, &mzAi8, nil, kT, &ezAi8)
+var s6QjG = f("Export", &iLST4, &mLST4, nil, ke, &e6QjG)
+var sIBXB = f("ValidationMethod", &ilCQX, &mlCQX, nil, ke, &eIBXB)
+var sOt4B = s(&iOt4B, &mOt4B, nil, ke, &eOt4B)
+var slPjf = f("UNSPECIFIED", &pUnit, nil, nil, kT, &elPjf)
+var svt2T = f("KEY_COMPROMISE", &pUnit, nil, nil, kT, &evt2T)
+var sQm33 = f("CA_COMPROMISE", &pUnit, nil, nil, kT, &eQm33)
+var s5Mqb = f("AFFILIATION_CHANGED", &pUnit, nil, nil, kT, &e5Mqb)
+var sWUCn = f("SUPERCEDED", &pUnit, nil, nil, kT, &eWUCn)
+var sw6Wt = f("SUPERSEDED", &pUnit, nil, nil, kT, &ew6Wt)
+var sSwyh = f("CESSATION_OF_OPERATION", &pUnit, nil, nil, kT, &eSwyh)
+var s5UQz = f("CERTIFICATE_HOLD", &pUnit, nil, nil, kT, &e5UQz)
+var sP8rT = f("REMOVE_FROM_CRL", &pUnit, nil, nil, kT, &eP8rT)
+var sFCD2 = f("PRIVILEGE_WITHDRAWN", &pUnit, nil, nil, kT, &eFCD2)
+var skGRE = f("A_A_COMPROMISE", &pUnit, nil, nil, kT, &ekGRE)
+var slCQX = s(&ilCQX, &mlCQX, nil, ke, &elCQX)
+var sJdMU = f("EMAIL", &pUnit, nil, nil, kT, &eJdMU)
+var sgMIC = f("DNS", &pUnit, nil, nil, kT, &egMIC)
+var sP2Ml = f("HTTP", &pUnit, nil, nil, kT, &eP2Ml)
+var svUlv = s(&ivUlv, &mvUlv, nil, ke, &evUlv)
+var sSMe7 = f("ELIGIBLE", &pUnit, nil, nil, kT, &eSMe7)
+var seQj9 = f("INELIGIBLE", &pUnit, nil, nil, kT, &eeQj9)
+var spDHM = s(&ipDHM, &mpDHM, nil, ke, &epDHM)
+var sAAoi = f("PENDING_AUTO_RENEWAL", &pUnit, nil, nil, kT, &eAAoi)
+var sHEqF = f("PENDING_VALIDATION", &pUnit, nil, nil, kT, &eHEqF)
+var sysOL = f("SUCCESS", &pUnit, nil, nil, kT, &eysOL)
+var sidFt = f("FAILED", &pUnit, nil, nil, kT, &eidFt)
+var sZ3EE = s(&iZ3EE, &mZ3EE, nil, kT, &eZ3EE)
+var sOZFU = f("RenewalStatus", &ipDHM, &mpDHM, nil, ke, &eOZFU)
+var skxKi = f("RenewalStatusReason", &iZDsY, &mZDsY, nil, ke, &ekxKi)
+var s25hB = f("UpdatedAt", &pTimestamp, nil, nil, kt, &e25hB)
+var s9uhB = s(&i9uhB, &m9uhB, nil, ke, &e9uhB)
+var spcE1 = f("UNSPECIFIED", &pUnit, nil, nil, kT, &epcE1)
+var sThSA = f("KEY_COMPROMISE", &pUnit, nil, nil, kT, &eThSA)
+var s3glx = f("CA_COMPROMISE", &pUnit, nil, nil, kT, &e3glx)
+var sfBFM = f("AFFILIATION_CHANGED", &pUnit, nil, nil, kT, &efBFM)
+var s2GXD = f("SUPERCEDED", &pUnit, nil, nil, kT, &e2GXD)
+var syryj = f("SUPERSEDED", &pUnit, nil, nil, kT, &eyryj)
+var sPeSu = f("CESSATION_OF_OPERATION", &pUnit, nil, nil, kT, &ePeSu)
+var sHKUv = f("CERTIFICATE_HOLD", &pUnit, nil, nil, kT, &eHKUv)
+var smaWG = f("REMOVE_FROM_CRL", &pUnit, nil, nil, kT, &emaWG)
+var sTTcs = f("PRIVILEGE_WITHDRAWN", &pUnit, nil, nil, kT, &eTTcs)
+var sUOug = f("A_A_COMPROMISE", &pUnit, nil, nil, kT, &eUOug)
+var sT5GX = s(&iT5GX, &mT5GX, nil, ke, &eT5GX)
+var sPNUd = f("PENDING_DOMAIN_VALIDATION", &pUnit, nil, nil, kT, &ePNUd)
+var sIbjK = f("SUCCESS", &pUnit, nil, nil, kT, &eIbjK)
+var soZYh = f("FAILED", &pUnit, nil, nil, kT, &eoZYh)
+var sSssC = s(&iSssC, &mSssC, nil, kT, &eSssC)
+var sqHQ3 = f("Status", &iT5GX, &mT5GX, nil, ke, &eqHQ3)
+var s60xa = f("Type", &ilnQ5, &mlnQ5, nil, ke, &e60xa)
+var sTjST = f("RequestedAt", &pTimestamp, nil, nil, kt, &eTjST)
+var sgeXf = f("UpdatedAt", &pTimestamp, nil, nil, kt, &egeXf)
+var slnQ5 = s(&ilnQ5, &mlnQ5, nil, ke, &elnQ5)
+var szmXL = f("DOMAIN_VALIDATION_METHOD", &pUnit, nil, nil, kT, &ezmXL)
+var sZDt1 = s(&iZDt1, &mZDt1, nil, ke, &eZDt1)
+var saoKZ = f("EMAIL", &pUnit, nil, nil, kT, &eaoKZ)
+var sFW24 = f("DNS", &pUnit, nil, nil, kT, &eFW24)
+var sp0Vn = f("HTTP", &pUnit, nil, nil, kT, &ep0Vn)
+var sOrMl = s(&iOrMl, &mOrMl, nil, kT, &eOrMl)
+var sIser = f("CertificateArn", &iVmHX, nil, nil, ks, &eIser)
+var sw3xa = s(&iw3xa, &mw3xa, nil, kT, &ew3xa)
+var sPk5l = f("Port", &pInteger, nil, nil, ki, &ePk5l)
+var sA4JK = f("ServerName", &pString, nil, nil, ks, &eA4JK)
+var sPKgn = s(&iPKgn, &mPKgn, nil, kU, &ePKgn)
+var sMBW2 = f("Discovery", &iw3xa, &mw3xa, nil, kT, &eMBW2)
+var siZ1t = f("Automation", &iOrMl, &mOrMl, nil, kT, &eiZ1t)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sZ3Kc = s(&iZ3Kc, nil, nil, ks, &eZ3Kc)
+var sWrKr = s(&iWrKr, nil, nil, ks, &eWrKr)
+var sU1VD = s(&iU1VD, &mU1VD, nil, kU, &eU1VD)
+var s91Z7 = f("PublicCertificateAuthority", &iNYEw, &mNYEw, nil, kT, &e91Z7)
+var sL9UY = s(&iL9UY, nil, nil, ks, &eL9UY)
+var s7v80 = s(&i7v80, nil, nil, kb, &e7v80)
+var sprYf = s(&iprYf, nil, nil, ks, &eprYf)
+var sUN9C = s(&iUN9C, nil, nil, kb, &eUN9C)
+var sBpZM = s(&iBpZM, &mBpZM, nil, kT, &eBpZM)
+var sBfZQ = f("CertificateArn", &ic9eP, nil, nil, ks, &eBfZQ)
+var s6MI4 = f("DomainName", &iMxOB, nil, nil, ks, &e6MI4)
+var szl4p = f("SubjectAlternativeNames", &iDVC0, &mDVC0, nil, kL, &ezl4p)
+var sxPkO = f("ManagedBy", &ibiXx, &mbiXx, nil, ke, &exPkO)
+var sKGoH = f("DomainValidationOptions", &iHfrq, &mHfrq, nil, kL, &eKGoH)
+var sQ2s2 = f("Serial", &iLdlk, nil, nil, ks, &eQ2s2)
+var sL2Lb = f("Subject", &iLdlk, nil, nil, ks, &eL2Lb)
+var sLLiP = f("Issuer", &iLdlk, nil, nil, ks, &eLLiP)
+var sC6Vx = f("CreatedAt", &isF5I, nil, nil, kt, &eC6Vx)
+var stlC6 = f("IssuedAt", &isF5I, nil, nil, kt, &etlC6)
+var sBRj7 = f("ImportedAt", &isF5I, nil, nil, kt, &eBRj7)
+var sKXlk = f("Status", &iWCko, &mWCko, nil, ke, &eKXlk)
+var sqq9r = f("RevokedAt", &isF5I, nil, nil, kt, &eqq9r)
+var sEOee = f("RevocationReason", &iHZzi, &mHZzi, nil, ke, &eEOee)
+var s7d3s = f("NotBefore", &isF5I, nil, nil, kt, &e7d3s)
+var sggp6 = f("NotAfter", &isF5I, nil, nil, kt, &eggp6)
+var sppmf = f("KeyAlgorithm", &iLmuH, &mLmuH, nil, ke, &eppmf)
+var sGImA = f("SignatureAlgorithm", &iLdlk, nil, nil, ks, &eGImA)
+var sSg9R = f("InUseBy", &ibCbk, &mbCbk, nil, kL, &eSg9R)
+var sXFdP = f("FailureReason", &iVNdx, &mVNdx, nil, ke, &eXFdP)
+var stdri = f("Type", &iApBQ, &mApBQ, nil, ke, &etdri)
+var sDScS = f("RenewalSummary", &icKY6, &mcKY6, nil, kT, &eDScS)
+var sWuw0 = f("KeyUsages", &iB9Wf, &mB9Wf, nil, kL, &eWuw0)
+var sf7RG = f("ExtendedKeyUsages", &iiP82, &miP82, nil, kL, &ef7RG)
+var s7VCW = f("CertificateAuthorityArn", &ic9eP, nil, nil, ks, &e7VCW)
+var sD4OY = f("RenewalEligibility", &ioW7A, &moW7A, nil, ke, &eD4OY)
+var s96ER = f("Options", &iOvhu, &mOvhu, nil, kT, &e96ER)
+var squd3 = f("UpdateSummary", &iMxKP, &mMxKP, nil, kT, &equd3)
+var sLsSI = f("CertificateKeyPairOrigin", &iIUCn, &mIUCn, nil, ke, &eLsSI)
+var sEzKH = f("AcmeEndpointArn", &ic9eP, nil, nil, ks, &eEzKH)
+var snGPM = f("AcmeAccountId", &ij6nj, nil, nil, ks, &enGPM)
+var smS4p = f("CertificateUsage", &iDD7A, &mDD7A, nil, ke, &emS4p)
+var sAD8B = f("RootHierarchyType", &iVQsZ, &mVQsZ, nil, ke, &eAD8B)
+var sQjS9 = s(&iQjS9, &mQjS9, nil, ke, &eQjS9)
+var sFvjB = f("ENABLED", &pUnit, nil, nil, kT, &eFvjB)
+var s6XP7 = f("DISABLED", &pUnit, nil, nil, kT, &e6XP7)
+var sK7cK = s(&iK7cK, &mK7cK, nil, kU, &eK7cK)
+var sJbcz = f("CertificateArn", &ic9eP, nil, nil, ks, &eJbcz)
+var sRLhJ = f("X509AttributeFilter", &iU3CH, &mU3CH, nil, kU, &eRLhJ)
+var ssaKC = f("AcmCertificateMetadataFilter", &iaAgf, &maAgf, nil, kU, &esaKC)
+var svUv3 = s(&ivUv3, &mvUv3, nil, kU, &evUv3)
+var sBkNF = f("And", &i5Udy, &m5Udy, nil, kL, &eBkNF)
+var sS7F6 = f("Or", &i5Udy, &m5Udy, nil, kL, &eS7F6)
+var ssLch = f("Not", &ivUv3, nil, nil, kU, &esLch)
+var sS5xN = f("Filter", &iK7cK, &mK7cK, nil, kU, &eS5xN)
+var s5Udy = s(&i5Udy, &m5Udy, nil, kL, &e5Udy)
+var sxZIJ = f("member", &ivUv3, nil, nil, kU, &exZIJ)
+var sf4fj = s(&if4fj, &mf4fj, nil, ke, &ef4fj)
+var sMK8f = f("CRITICAL", &pUnit, nil, nil, kT, &eMK8f)
+var sNHp6 = f("HIGH", &pUnit, nil, nil, kT, &eNHp6)
+var s769r = f("MEDIUM", &pUnit, nil, nil, kT, &e769r)
+var sCHGz = f("LOW", &pUnit, nil, nil, kT, &eCHGz)
+var sU7cD = f("INFORMATIONAL", &pUnit, nil, nil, kT, &eU7cD)
+var s8R5r = f("HEALTHY", &pUnit, nil, nil, kT, &e8R5r)
+var s8K1d = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &e8K1d)
+var svcBq = f("NOT_EVALUATED", &pUnit, nil, nil, kT, &evcBq)
+var sIUCn = s(&iIUCn, &mIUCn, nil, ke, &eIUCn)
+var sooOf = f("AWS_MANAGED", &pUnit, nil, nil, kT, &eooOf)
+var svldt = f("ACME", &pUnit, nil, nil, kT, &evldt)
+var sG4XX = f("CUSTOMER_PROVIDED", &pUnit, nil, nil, kT, &eG4XX)
+var s6CPo = s(&i6CPo, &m6CPo, nil, kL, &e6CPo)
+var sJ6PN = f("member", &iIUCn, &mIUCn, nil, ke, &eJ6PN)
+var sbiXx = s(&ibiXx, &mbiXx, nil, ke, &ebiXx)
+var s7PwF = f("CLOUDFRONT", &pUnit, nil, nil, kT, &e7PwF)
+var sI8yW = s(&iI8yW, &mI8yW, nil, kU, &eI8yW)
+var sL494 = f("AcmCertificateMetadata", &im8vQ, &mm8vQ, nil, kT, &eL494)
+var sOvhu = s(&iOvhu, &mOvhu, nil, kT, &eOvhu)
+var sh4ng = f("CertificateTransparencyLoggingPreference", &iMdkx, &mMdkx, nil, ke, &eh4ng)
+var sOZIP = f("Export", &iQjS9, &mQjS9, nil, ke, &eOZIP)
+var sDihy = f("ValidationMethod", &ie2D2, &me2D2, nil, ke, &eDihy)
+var s5Fzq = s(&i5Fzq, &m5Fzq, nil, kT, &e5Fzq)
+var sfg2N = f("CertificateArn", &ic9eP, nil, nil, ks, &efg2N)
+var snu3Y = f("X509Attributes", &iDFy2, &mDFy2, nil, kT, &enu3Y)
+var s6f21 = f("CertificateMetadata", &iI8yW, &mI8yW, nil, kU, &e6f21)
+var sLig2 = s(&iLig2, &mLig2, nil, kL, &eLig2)
+var s6z5D = f("member", &i5Fzq, &m5Fzq, nil, kT, &e6z5D)
+var sfZwR = s(&ifZwR, nil, nil, ks, &efZwR)
+var sWCko = s(&iWCko, &mWCko, nil, ke, &eWCko)
+var s8Qrd = f("PENDING_VALIDATION", &pUnit, nil, nil, kT, &e8Qrd)
+var sXY46 = f("ISSUED", &pUnit, nil, nil, kT, &eXY46)
+var szUcm = f("INACTIVE", &pUnit, nil, nil, kT, &ezUcm)
+var sPQDj = f("EXPIRED", &pUnit, nil, nil, kT, &ePQDj)
+var suUDe = f("VALIDATION_TIMED_OUT", &pUnit, nil, nil, kT, &euUDe)
+var ssp5V = f("REVOKED", &pUnit, nil, nil, kT, &esp5V)
+var s7HqK = f("FAILED", &pUnit, nil, nil, kT, &e7HqK)
+var sbpPa = s(&ibpPa, &mbpPa, nil, kL, &ebpPa)
+var sTofZ = f("member", &iWCko, &mWCko, nil, ke, &eTofZ)
+var sdZC9 = s(&idZC9, &mdZC9, nil, kT, &edZC9)
+var s0fIW = f("CertificateArn", &ic9eP, nil, nil, ks, &e0fIW)
+var sgZAW = f("DomainName", &iMxOB, nil, nil, ks, &egZAW)
+var sm1AL = f("SubjectAlternativeNameSummaries", &iDVC0, &mDVC0, nil, kL, &em1AL)
+var s4uOV = f("HasAdditionalSubjectAlternativeNames", &iZMQT, nil, nil, kz, &e4uOV)
+var sneiu = f("Status", &iWCko, &mWCko, nil, ke, &eneiu)
+var sSqwb = f("Type", &iApBQ, &mApBQ, nil, ke, &eSqwb)
+var sMyLX = f("KeyAlgorithm", &iLmuH, &mLmuH, nil, ke, &eMyLX)
+var sduzO = f("KeyUsages", &iCyaE, &mCyaE, nil, kL, &eduzO)
+var s0APX = f("ExtendedKeyUsages", &iWMSh, &mWMSh, nil, kL, &e0APX)
+var sJ1Yl = f("ExportOption", &iQjS9, &mQjS9, nil, ke, &eJ1Yl)
+var swBal = f("InUse", &iZMQT, nil, nil, kz, &ewBal)
+var sVXJJ = f("Exported", &iZMQT, nil, nil, kz, &eVXJJ)
+var sCsy4 = f("RenewalEligibility", &ioW7A, &moW7A, nil, ke, &eCsy4)
+var shpMQ = f("NotBefore", &isF5I, nil, nil, kt, &ehpMQ)
+var sFWRz = f("NotAfter", &isF5I, nil, nil, kt, &eFWRz)
+var s9sCJ = f("CreatedAt", &isF5I, nil, nil, kt, &e9sCJ)
+var sDj0P = f("IssuedAt", &isF5I, nil, nil, kt, &eDj0P)
+var siyBc = f("ImportedAt", &isF5I, nil, nil, kt, &eiyBc)
+var sdFIE = f("RevokedAt", &isF5I, nil, nil, kt, &edFIE)
+var scSTn = f("ManagedBy", &ibiXx, &mbiXx, nil, ke, &ecSTn)
+var sadHu = f("CertificateKeyPairOrigin", &iIUCn, &mIUCn, nil, ke, &eadHu)
+var sHxcv = f("CertificateUsage", &iDD7A, &mDD7A, nil, ke, &eHxcv)
+var slXMr = f("RootHierarchyType", &iVQsZ, &mVQsZ, nil, ke, &elXMr)
+var saS0V = s(&iaS0V, &maS0V, nil, kL, &eaS0V)
+var sL0Jd = f("member", &idZC9, &mdZC9, nil, kT, &eL0Jd)
+var sMdkx = s(&iMdkx, &mMdkx, nil, ke, &eMdkx)
+var sxSoG = f("ENABLED", &pUnit, nil, nil, kT, &exSoG)
+var sl3gV = f("DISABLED", &pUnit, nil, nil, kT, &el3gV)
+var sApBQ = s(&iApBQ, &mApBQ, nil, ke, &eApBQ)
+var sXLJq = f("IMPORTED", &pUnit, nil, nil, kT, &eXLJq)
+var sQtMJ = f("AMAZON_ISSUED", &pUnit, nil, nil, kT, &eQtMJ)
+var sylAX = f("PRIVATE", &pUnit, nil, nil, kT, &eylAX)
+var sDD7A = s(&iDD7A, &mDD7A, nil, ke, &eDD7A)
+var slTOp = f("CLIENT_AND_SERVER_AUTH", &pUnit, nil, nil, kT, &elTOp)
+var suymJ = f("CLIENT_AUTH_ONLY", &pUnit, nil, nil, kT, &euymJ)
+var sKe7O = s(&iKe7O, &mKe7O, nil, kT, &eKe7O)
+var svEwD = f("Value", &ivPzm, nil, nil, ks, &evEwD)
+var sj8HR = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &ej8HR)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sLUuy = f("CONTAINS", &pUnit, nil, nil, kT, &eLUuy)
+var sxbDF = f("EQUALS", &pUnit, nil, nil, kT, &exbDF)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sXdI4 = f("message", &iLdlk, nil, nil, ks, &eXdI4)
+var sk8l1 = s(&ik8l1, &mk8l1, &t4, kL, &ek8l1)
+var sLpWh = f("member", &pString, nil, nil, ks, &eLpWh)
+var sMEIt = s(&iMEIt, nil, nil, ks, &eMEIt)
+var sfGnq = s(&ifGnq, nil, nil, ks, &efGnq)
+var sOl3o = s(&iOl3o, nil, nil, ks, &eOl3o)
+var s96hF = s(&i96hF, &m96hF, nil, kT, &e96hF)
+var sZtIz = f("ObjectIdentifier", &iLdlk, nil, nil, ks, &eZtIz)
+var sFySm = f("Value", &iLdlk, nil, nil, ks, &eFySm)
+var sP1ov = s(&iP1ov, &mP1ov, nil, kL, &eP1ov)
+var sz9bM = f("member", &i96hF, &m96hF, nil, kT, &ez9bM)
+var sN4rl = s(&iN4rl, &mN4rl, nil, kT, &eN4rl)
+var sfj6V = f("CommonName", &iLdlk, nil, nil, ks, &efj6V)
+var spNFZ = f("DomainComponents", &iji7Z, &mji7Z, nil, kL, &epNFZ)
+var sYCdb = f("Country", &iLdlk, nil, nil, ks, &eYCdb)
+var sgBQw = f("CustomAttributes", &iP1ov, &mP1ov, nil, kL, &egBQw)
+var sMdrJ = f("DistinguishedNameQualifier", &iLdlk, nil, nil, ks, &eMdrJ)
+var sL91O = f("GenerationQualifier", &iLdlk, nil, nil, ks, &eL91O)
+var sv3HX = f("GivenName", &iLdlk, nil, nil, ks, &ev3HX)
+var sFWsk = f("Initials", &iLdlk, nil, nil, ks, &eFWsk)
+var sAsGb = f("Locality", &iLdlk, nil, nil, ks, &eAsGb)
+var sD4Bg = f("Organization", &iLdlk, nil, nil, ks, &eD4Bg)
+var smqYh = f("OrganizationalUnit", &iLdlk, nil, nil, ks, &emqYh)
+var s5QW9 = f("Pseudonym", &iLdlk, nil, nil, ks, &e5QW9)
+var sUMbm = f("SerialNumber", &iLdlk, nil, nil, ks, &eUMbm)
+var s2YjZ = f("State", &iLdlk, nil, nil, ks, &e2YjZ)
+var sgMjw = f("Surname", &iLdlk, nil, nil, ks, &egMjw)
+var sFgfB = f("Title", &iLdlk, nil, nil, ks, &eFgfB)
+var s85Jl = s(&i85Jl, &m85Jl, nil, kT, &e85Jl)
+var seH0L = f("Value", &ivPzm, nil, nil, ks, &eeH0L)
+var sbdsZ = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &ebdsZ)
+var s3RXh = s(&i3RXh, &m3RXh, nil, kT, &e3RXh)
+var s7I5y = f("DomainScope", &iWm2x, &mWm2x, nil, kT, &e7I5y)
+var sk1xx = f("HostedZoneId", &igJfa, nil, nil, ks, &ek1xx)
+var sy0Hw = f("ResourceRecord", &iz6ms, &mz6ms, nil, kT, &ey0Hw)
+var sHHkp = s(&iHHkp, &mHHkp, nil, kT, &eHHkp)
+var sqxOA = f("DomainScope", &iWm2x, &mWm2x, nil, kT, &eqxOA)
+var syh08 = f("HostedZoneId", &igJfa, nil, nil, ks, &eyh08)
+var sgb3L = s(&igb3L, &mgb3L, nil, kT, &egb3L)
+var sGES3 = f("ResourceRecord", &iz6ms, &mz6ms, nil, kT, &eGES3)
+var sji7Z = s(&iji7Z, &mji7Z, nil, kL, &eji7Z)
+var swvH3 = f("member", &iLdlk, nil, nil, ks, &ewvH3)
+var sDVC0 = s(&iDVC0, &mDVC0, nil, kL, &eDVC0)
+var sQId8 = f("member", &iMxOB, nil, nil, ks, &eQId8)
+var sXhSS = s(&iXhSS, &mXhSS, nil, ke, &eXhSS)
+var sCEnu = f("EQUALS", &pUnit, nil, nil, kT, &eCEnu)
+var s9BCa = f("IN_DOMAIN", &pUnit, nil, nil, kT, &e9BCa)
+var svwtF = f("CONTAINS", &pUnit, nil, nil, kT, &evwtF)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sMxOB = s(&iMxOB, nil, nil, ks, &eMxOB)
+var svoUV = s(&ivoUV, &mvoUV, nil, kT, &evoUV)
+var sqb53 = f("Value", &ibQGk, nil, nil, ks, &eqb53)
+var s5SYP = f("Match", &iXhSS, &mXhSS, nil, ke, &e5SYP)
+var sWm2x = s(&iWm2x, &mWm2x, nil, kT, &eWm2x)
+var s6mZi = f("ExactDomain", &iQgCJ, &mQgCJ, nil, ke, &e6mZi)
+var s9rGB = f("Subdomains", &iQgCJ, &mQgCJ, nil, ke, &e9rGB)
+var smIHN = f("Wildcards", &iQgCJ, &mQgCJ, nil, ke, &emIHN)
+var sQgCJ = s(&iQgCJ, &mQgCJ, nil, ke, &eQgCJ)
+var sr3WZ = f("ENABLED", &pUnit, nil, nil, kT, &er3WZ)
+var sEHuK = f("DISABLED", &pUnit, nil, nil, kT, &eEHuK)
+var s1DPe = s(&i1DPe, &m1DPe, nil, ke, &e1DPe)
+var s86hX = f("PENDING_VALIDATION", &pUnit, nil, nil, kT, &e86hX)
+var szmDx = f("SUCCESS", &pUnit, nil, nil, kT, &ezmDx)
+var sOJBX = f("FAILED", &pUnit, nil, nil, kT, &eOJBX)
+var s4uNh = s(&i4uNh, &m4uNh, nil, kT, &e4uNh)
+var sLCok = f("DomainName", &iMxOB, nil, nil, ks, &eLCok)
+var sU9p4 = f("ValidationEmails", &ihyQB, &mhyQB, nil, kL, &eU9p4)
+var sX5ru = f("ValidationDomain", &iMxOB, nil, nil, ks, &eX5ru)
+var sGqwO = f("ValidationStatus", &i1DPe, &m1DPe, nil, ke, &eGqwO)
+var s49C5 = f("ResourceRecord", &iz6ms, &mz6ms, nil, kT, &e49C5)
+var shP3D = f("HttpRedirect", &ioBnr, &moBnr, nil, kT, &ehP3D)
+var sEOJv = f("ValidationMethod", &ie2D2, &me2D2, nil, ke, &eEOJv)
+var sHfrq = s(&iHfrq, &mHfrq, nil, kL, &eHfrq)
+var sX6uF = f("member", &i4uNh, &m4uNh, nil, kT, &eX6uF)
+var sbZo0 = s(&ibZo0, &mbZo0, nil, kT, &ebZo0)
+var szJtV = f("From", &ie2D2, &me2D2, nil, ke, &ezJtV)
+var sU6Ha = f("To", &ie2D2, &me2D2, nil, ke, &eU6Ha)
+var s0pB4 = s(&i0pB4, &m0pB4, nil, kT, &e0pB4)
+var sh4cR = f("DomainName", &iMxOB, nil, nil, ks, &eh4cR)
+var sKji4 = f("ValidationDomain", &iMxOB, nil, nil, ks, &eKji4)
+var slQUJ = s(&ilQUJ, &mlQUJ, nil, kL, &elQUJ)
+var sb0sq = f("member", &i0pB4, &m0pB4, nil, kT, &eb0sq)
+var stkKL = s(&itkKL, &mtkKL, nil, kT, &etkKL)
+var sHG7J = f("DomainName", &iMxOB, nil, nil, ks, &eHG7J)
+var stmnC = f("ActiveValidationConfiguration", &iLKZD, &mLKZD, nil, kT, &etmnC)
+var s3Tfq = f("RequestedValidationConfiguration", &iLKZD, &mLKZD, nil, kT, &e3Tfq)
+var sUSfy = s(&iUSfy, &mUSfy, nil, kL, &eUSfy)
+var sh0AR = f("member", &itkKL, &mtkKL, nil, kT, &eh0AR)
+var sE4Km = s(&iE4Km, &mE4Km, nil, kT, &eE4Km)
+var sPwCP = f("ValidationEmails", &ihyQB, &mhyQB, nil, kL, &ePwCP)
+var sQnK3 = f("ValidationDomain", &iMxOB, nil, nil, ks, &eQnK3)
+var sHzbs = s(&iHzbs, &mHzbs, nil, kT, &eHzbs)
+var spQXo = f("Value", &pLong, nil, nil, kl, &epQXo)
+var snVhZ = f("Type", &iUorl, &mUorl, nil, ke, &enVhZ)
+var slqRi = s(&ilqRi, &mlqRi, nil, kT, &elqRi)
+var s9GtW = f("DaysBeforeExpiry", &i3j1L, nil, nil, ki, &e9GtW)
+var so3CM = s(&io3CM, &mo3CM, nil, kT, &eo3CM)
+var sVQH5 = f("Name", &iAuBK, &mAuBK, nil, ke, &eVQH5)
+var skssw = f("OID", &iLdlk, nil, nil, ks, &ekssw)
+var syhvx = s(&iyhvx, &myhvx, nil, kL, &eyhvx)
+var swhDm = f("member", &iAuBK, &mAuBK, nil, ke, &ewhDm)
+var siP82 = s(&iiP82, &miP82, nil, kL, &eiP82)
+var shnI1 = f("member", &io3CM, &mo3CM, nil, kT, &ehnI1)
+var sAuBK = s(&iAuBK, &mAuBK, nil, ke, &eAuBK)
+var slVzE = f("TLS_WEB_SERVER_AUTHENTICATION", &pUnit, nil, nil, kT, &elVzE)
+var sx2PI = f("TLS_WEB_CLIENT_AUTHENTICATION", &pUnit, nil, nil, kT, &ex2PI)
+var shili = f("CODE_SIGNING", &pUnit, nil, nil, kT, &ehili)
+var slMPP = f("EMAIL_PROTECTION", &pUnit, nil, nil, kT, &elMPP)
+var sjilz = f("TIME_STAMPING", &pUnit, nil, nil, kT, &ejilz)
+var sYUw4 = f("OCSP_SIGNING", &pUnit, nil, nil, kT, &eYUw4)
+var sldts = f("IPSEC_END_SYSTEM", &pUnit, nil, nil, kT, &eldts)
+var s8Nkm = f("IPSEC_TUNNEL", &pUnit, nil, nil, kT, &e8Nkm)
+var sk2jc = f("IPSEC_USER", &pUnit, nil, nil, kT, &ek2jc)
+var s6WOc = f("ANY", &pUnit, nil, nil, kT, &e6WOc)
+var sk5js = f("NONE", &pUnit, nil, nil, kT, &ek5js)
+var srYm1 = f("CUSTOM", &pUnit, nil, nil, kT, &erYm1)
+var sWMSh = s(&iWMSh, &mWMSh, nil, kL, &eWMSh)
+var sXXW4 = f("member", &iAuBK, &mAuBK, nil, ke, &eXXW4)
+var sCauj = s(&iCauj, &mCauj, nil, kT, &eCauj)
+var sgtjk = f("Reason", &ishBM, &mshBM, nil, ke, &egtjk)
+var swHZL = f("Message", &pString, nil, nil, ks, &ewHZL)
+var sVNdx = s(&iVNdx, &mVNdx, nil, ke, &eVNdx)
+var szbfO = f("NO_AVAILABLE_CONTACTS", &pUnit, nil, nil, kT, &ezbfO)
+var sW0zK = f("ADDITIONAL_VERIFICATION_REQUIRED", &pUnit, nil, nil, kT, &eW0zK)
+var sA3iB = f("DOMAIN_NOT_ALLOWED", &pUnit, nil, nil, kT, &eA3iB)
+var sSTgW = f("INVALID_PUBLIC_DOMAIN", &pUnit, nil, nil, kT, &eSTgW)
+var sHK5k = f("DOMAIN_VALIDATION_DENIED", &pUnit, nil, nil, kT, &eHK5k)
+var sYQZu = f("CAA_ERROR", &pUnit, nil, nil, kT, &eYQZu)
+var s8oJY = f("PCA_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e8oJY)
+var sXzQP = f("PCA_INVALID_ARN", &pUnit, nil, nil, kT, &eXzQP)
+var s3cmv = f("PCA_INVALID_STATE", &pUnit, nil, nil, kT, &e3cmv)
+var sHbeX = f("PCA_REQUEST_FAILED", &pUnit, nil, nil, kT, &eHbeX)
+var s48JZ = f("PCA_NAME_CONSTRAINTS_VALIDATION", &pUnit, nil, nil, kT, &e48JZ)
+var s5q2f = f("PCA_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &e5q2f)
+var srL26 = f("PCA_INVALID_ARGS", &pUnit, nil, nil, kT, &erL26)
+var sUWXw = f("PCA_INVALID_DURATION", &pUnit, nil, nil, kT, &eUWXw)
+var sO51y = f("PCA_ACCESS_DENIED", &pUnit, nil, nil, kT, &eO51y)
+var srDzC = f("SLR_NOT_FOUND", &pUnit, nil, nil, kT, &erDzC)
+var sU9G8 = f("OTHER", &pUnit, nil, nil, kT, &eU9G8)
+var si65E = s(&ii65E, &mi65E, nil, kT, &ei65E)
+var s53UB = f("extendedKeyUsage", &iyhvx, &myhvx, nil, kL, &e53UB)
+var sYQai = f("keyUsage", &iIa5x, &mIa5x, nil, kL, &eYQai)
+var si8xC = f("keyTypes", &ifteJ, &mfteJ, nil, kL, &ei8xC)
+var sVrFC = f("exportOption", &iQjS9, &mQjS9, nil, ke, &eVrFC)
+var s11RA = f("managedBy", &ibiXx, &mbiXx, nil, ke, &e11RA)
+var svPzm = s(&ivPzm, nil, nil, ks, &evPzm)
+var sL336 = s(&iL336, nil, nil, kl, &eL336)
+var sVUA6 = s(&iVUA6, &mVUA6, nil, kT, &eVUA6)
+var sIfok = f("Critical", &iL336, nil, nil, kl, &eIfok)
+var s0VGH = f("High", &iL336, nil, nil, kl, &e0VGH)
+var s2o1i = f("Medium", &iL336, nil, nil, kl, &e2o1i)
+var swV6s = f("Low", &iL336, nil, nil, kl, &ewV6s)
+var segRw = f("Informational", &iL336, nil, nil, kl, &eegRw)
+var sELjV = s(&iELjV, nil, nil, ks, &eELjV)
+var s4vsk = s(&i4vsk, &m4vsk, nil, ke, &e4vsk)
+var sdHM6 = f("USAGE_NOT_OBSERVABLE", &pUnit, nil, nil, kT, &edHM6)
+var s75jS = f("EXPIRED_NOT_IN_USE", &pUnit, nil, nil, kT, &e75jS)
+var sDUgv = f("NOT_IN_USE", &pUnit, nil, nil, kT, &eDUgv)
+var sfqwq = s(&ifqwq, &mfqwq, nil, ke, &efqwq)
+var seX11 = f("NO_VALID_CERTIFICATE", &pUnit, nil, nil, kT, &eeX11)
+var sQkiq = f("ACM_RENEWAL_OVERDUE", &pUnit, nil, nil, kT, &eQkiq)
+var snK0f = f("EXPIRING_SOON", &pUnit, nil, nil, kT, &enK0f)
+var sspbb = f("NO_USAGE_EVIDENCE", &pUnit, nil, nil, kT, &espbb)
+var saEYV = f("EXPIRED_CERTIFICATE_IN_USE", &pUnit, nil, nil, kT, &eaEYV)
+var sVIR0 = s(&iVIR0, &mVIR0, nil, kU, &eVIR0)
+var sSxNY = f("Series", &i5s6w, &m5s6w, nil, kT, &eSxNY)
+var sOPna = s(&iOPna, &mOPna, nil, ke, &eOPna)
+var sDdBf = f("CRITICAL", &pUnit, nil, nil, kT, &eDdBf)
+var s10Ym = f("HIGH", &pUnit, nil, nil, kT, &e10Ym)
+var sYX15 = f("MEDIUM", &pUnit, nil, nil, kT, &eYX15)
+var sLeCv = f("LOW", &pUnit, nil, nil, kT, &eLeCv)
+var sDabv = f("INFORMATIONAL", &pUnit, nil, nil, kT, &eDabv)
+var sfcge = s(&ifcge, &mfcge, nil, kU, &efcge)
+var s5sJw = f("DirectoryName", &iN4rl, &mN4rl, nil, kT, &e5sJw)
+var sq3w1 = f("DnsName", &iLdlk, nil, nil, ks, &eq3w1)
+var ss9Wc = f("IpAddress", &iLdlk, nil, nil, ks, &es9Wc)
+var sQ8RY = f("OtherName", &i4PZh, &m4PZh, nil, kT, &eQ8RY)
+var srWwQ = f("RegisteredId", &iLdlk, nil, nil, ks, &erWwQ)
+var sj3KD = f("Rfc822Name", &iLdlk, nil, nil, ks, &ej3KD)
+var sqgHI = f("UniformResourceIdentifier", &iLdlk, nil, nil, ks, &eqgHI)
+var sjdJ6 = s(&ijdJ6, &mjdJ6, nil, kL, &ejdJ6)
+var syLgc = f("member", &ifcge, &mfcge, nil, kU, &eyLgc)
+var sgJfa = s(&igJfa, nil, nil, ks, &egJfa)
+var soBnr = s(&ioBnr, &moBnr, nil, kT, &eoBnr)
+var sC7X4 = f("RedirectFrom", &iLdlk, nil, nil, ks, &eC7X4)
+var sOnYZ = f("RedirectTo", &iLdlk, nil, nil, ks, &eOnYZ)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sgLBa = s(&igLBa, &mgLBa, nil, kL, &egLBa)
+var sepsN = f("member", &pString, nil, nil, ks, &eepsN)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var sFXmQ = f("message", &iLdlk, nil, nil, ks, &eFXmQ)
+var sbCbk = s(&ibCbk, &mbCbk, nil, kL, &ebCbk)
+var s5CTc = f("member", &iLdlk, nil, nil, ks, &e5CTc)
+var souR0 = s(&iouR0, &mouR0, &t3, kT, &eouR0)
+var sMoQh = f("message", &iLdlk, nil, nil, ks, &eMoQh)
+var smrvz = s(&imrvz, &mmrvz, &t3, kT, &emrvz)
+var sRUKZ = f("message", &iLdlk, nil, nil, ks, &eRUKZ)
+var sBxhj = s(&iBxhj, &mBxhj, &t3, kT, &eBxhj)
+var sDHrG = f("message", &iLdlk, nil, nil, ks, &eDHrG)
+var sYGNY = s(&iYGNY, &mYGNY, &t3, kT, &eYGNY)
+var s0pch = f("message", &iLdlk, nil, nil, ks, &e0pch)
+var skhQe = s(&ikhQe, &mkhQe, &t3, kT, &ekhQe)
+var sFZ8G = f("message", &iLdlk, nil, nil, ks, &eFZ8G)
+var seSpK = s(&ieSpK, &meSpK, &t3, kT, &eeSpK)
+var s7fxX = f("message", &iLdlk, nil, nil, ks, &e7fxX)
+var swO9d = s(&iwO9d, nil, nil, ks, &ewO9d)
+var sVmHX = s(&iVmHX, nil, nil, ks, &eVmHX)
+var sIuc1 = s(&iIuc1, nil, nil, ks, &eIuc1)
+var s7riz = s(&i7riz, nil, nil, ks, &e7riz)
+var sgh7e = s(&igh7e, &mgh7e, nil, ke, &egh7e)
+var spF2N = f("EXPIRY_WINDOW", &pUnit, nil, nil, kT, &epF2N)
+var srzRn = f("ISSUANCE_TYPE", &pUnit, nil, nil, kT, &erzRn)
+var sKw5T = f("REGION", &pUnit, nil, nil, kT, &eKw5T)
+var shVQt = f("IN_USE", &pUnit, nil, nil, kT, &ehVQt)
+var schjn = f("KEY_ALGORITHM", &pUnit, nil, nil, kT, &echjn)
+var sO2Gv = f("HIGHEST_FINDING_SEVERITY", &pUnit, nil, nil, kT, &eO2Gv)
+var ssggh = s(&isggh, &msggh, nil, kT, &esggh)
+var svcG7 = f("Value", &pString, nil, nil, ks, &evcG7)
+var s6Vkg = f("Count", &pLong, nil, nil, kl, &e6Vkg)
+var sSaiz = f("MinDays", &pInteger, nil, nil, ki, &eSaiz)
+var sjLl7 = f("MaxDays", &pInteger, nil, nil, ki, &ejLl7)
+var svKLb = s(&ivKLb, &mvKLb, nil, kL, &evKLb)
+var sf8Tq = f("member", &isggh, &msggh, nil, kT, &ef8Tq)
+var syOtP = s(&iyOtP, &myOtP, nil, kU, &eyOtP)
+var sdwC5 = f("ExpiryWindow", &iZADC, nil, nil, kT, &edwC5)
+var s8FDF = f("IssuanceType", &ilKN2, nil, nil, kT, &e8FDF)
+var sNk5R = f("Region", &iJB0I, nil, nil, kT, &eNk5R)
+var sRGWz = f("InUse", &iABMq, nil, nil, kT, &eRGWz)
+var sWRw0 = f("KeyAlgorithm", &iztJv, nil, nil, kT, &eWRw0)
+var szaB5 = f("HighestFindingSeverity", &igUiI, &mgUiI, nil, kT, &ezaB5)
+var su3NX = s(&iu3NX, &mu3NX, nil, kL, &eu3NX)
+var sFRsq = f("member", &iyOtP, &myOtP, nil, kU, &eFRsq)
+var sywKs = s(&iywKs, &mywKs, nil, kT, &eywKs)
+var sNoCL = f("Aggregate", &igh7e, &mgh7e, nil, ke, &eNoCL)
+var s12pX = f("Status", &iJOd0, &mJOd0, nil, ke, &e12pX)
+var suVl8 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &euVl8)
+var sRsrW = f("Groups", &ivKLb, &mvKLb, nil, kL, &eRsrW)
+var sgxkV = f("OtherCount", &pLong, nil, nil, kl, &egxkV)
+var sy7Cu = f("CertificateTypeGroups", &iAYYr, &mAYYr, nil, kL, &ey7Cu)
+var shjj1 = s(&ihjj1, &mhjj1, nil, kL, &ehjj1)
+var sS01P = f("member", &iywKs, &mywKs, nil, kT, &eS01P)
+var sJOd0 = s(&iJOd0, &mJOd0, nil, ke, &eJOd0)
+var sYFX6 = f("COMPLETE", &pUnit, nil, nil, kT, &eYFX6)
+var szyfT = f("FAILED", &pUnit, nil, nil, kT, &ezyfT)
+var s0DSv = s(&i0DSv, &m0DSv, nil, ke, &e0DSv)
+var syc9G = f("CURRENT", &pUnit, nil, nil, kT, &eyc9G)
+var seOTd = f("REPLACED", &pUnit, nil, nil, kT, &eeOTd)
+var shsBO = s(&ihsBO, nil, nil, kz, &ehsBO)
+var s41CL = s(&i41CL, &m41CL, nil, kT, &e41CL)
+var sMp21 = f("Identifier", &iMEIt, nil, nil, ks, &eMp21)
+var sCpmN = f("MaterialType", &iCfGx, &mCfGx, nil, ke, &eCpmN)
+var sjyTK = f("Validity", &ih3un, &mh3un, nil, kT, &ejyTK)
+var sscU6 = f("Identity", &i9Dus, &m9Dus, nil, kT, &escU6)
+var slL2y = f("UsageCount", &pLong, nil, nil, kl, &elL2y)
+var sgXUb = f("FindingCounts", &iVUA6, &mVUA6, nil, kT, &egXUb)
+var sywi1 = f("X509Details", &iD51l, &mD51l, nil, kT, &eywi1)
+var sHFA3 = f("HighestFindingSeverity", &if4fj, &mf4fj, nil, ke, &eHFA3)
+var sULx1 = f("RelatedResourceCount", &pLong, nil, nil, kl, &eULx1)
+var sEgxp = s(&iEgxp, nil, nil, ks, &eEgxp)
+var s9Dus = s(&i9Dus, &m9Dus, nil, kT, &e9Dus)
+var syHql = f("Subject", &pString, nil, nil, ks, &eyHql)
+var slnAr = f("Identifiers", &igLBa, &mgLBa, nil, kL, &elnAr)
+var sHwei = f("HasAdditionalIdentifiers", &ihsBO, nil, nil, kz, &eHwei)
+var suVAh = s(&iuVAh, &muVAh, nil, kL, &euVAh)
+var sxswe = f("member", &i41CL, &m41CL, nil, kT, &exswe)
+var sdySm = s(&idySm, &mdySm, nil, ke, &edySm)
+var sDfSc = f("PUBLIC_TLS", &pUnit, nil, nil, kT, &eDfSc)
+var sLxRt = f("PRIVATE_TLS", &pUnit, nil, nil, kT, &eLxRt)
+var sPmEs = f("ACME", &pUnit, nil, nil, kT, &ePmEs)
+var s2LwL = f("IMPORTED", &pUnit, nil, nil, kT, &e2LwL)
+var shLWU = f("OTHER", &pUnit, nil, nil, kT, &ehLWU)
+var sWVNc = s(&iWVNc, &mWVNc, nil, kT, &eWVNc)
+var sntL0 = f("CertificateType", &idySm, &mdySm, nil, ke, &entL0)
+var swGZ1 = f("CertificateCount", &pLong, nil, nil, kl, &ewGZ1)
+var so9LI = f("Groups", &ivKLb, &mvKLb, nil, kL, &eo9LI)
+var sAYYr = s(&iAYYr, &mAYYr, nil, kL, &eAYYr)
+var sUxYB = f("member", &iWVNc, &mWVNc, nil, kT, &eUxYB)
+var sukvP = s(&iukvP, &mukvP, nil, kT, &eukvP)
+var sGSd5 = f("RegionalScope", &iRU6z, &mRU6z, nil, kT, &eGSd5)
+var sggmA = f("AccountScope", &iMev1, &mMev1, nil, kT, &eggmA)
+var sNL2I = f("DataRetentionDays", &pInteger, nil, nil, ki, &eNL2I)
+var suirl = f("Status", &iKVkA, &mKVkA, nil, ke, &euirl)
+var sPQRO = f("ProvisioningStatus", &ial0p, &mal0p, nil, ke, &ePQRO)
+var siZqJ = f("ProvisioningStatusReason", &iapNx, &mapNx, nil, kT, &eiZqJ)
+var sOx4c = f("HomeRegion", &isvEb, nil, nil, ks, &eOx4c)
+var sADoT = f("LifecycleManagement", &iUYGv, &mUYGv, nil, kT, &eADoT)
+var sHPo5 = f("ExpiryNotification", &i8FjY, &m8FjY, nil, kT, &eHPo5)
+var sCCxW = f("LastDeliveryStatus", &iwz0I, &mwz0I, nil, kT, &eCCxW)
+var szjC6 = f("InventoryTierConfiguration", &iwBQz, &mwBQz, nil, kT, &ezjC6)
+var sbQGk = s(&ibQGk, nil, nil, ks, &ebQGk)
+var s8FjY = s(&i8FjY, &m8FjY, nil, kT, &e8FjY)
+var sulxw = f("Enabled", &ihsBO, nil, nil, kz, &eulxw)
+var sh1nt = f("Channel", &iR6qz, &mR6qz, nil, ke, &eh1nt)
+var sV2mY = f("TopicArn", &i0VQv, nil, nil, ks, &eV2mY)
+var sbprM = f("LeadTimeDays", &pInteger, nil, nil, ki, &ebprM)
+var s1T2U = f("Frequency", &idhpp, &mdhpp, nil, ke, &e1T2U)
+var sZADC = s(&iZADC, nil, nil, kT, &eZADC)
+var sSonC = s(&iSonC, &mSonC, nil, kU, &eSonC)
+var sDtzf = f("Identifier", &iMEIt, nil, nil, ks, &eDtzf)
+var sS6qg = f("MaterialType", &iCfGx, &mCfGx, nil, ke, &eS6qg)
+var s1fa8 = f("AccountId", &iwO9d, nil, nil, ks, &e1fa8)
+var sPLgN = f("Region", &istSk, nil, nil, ks, &ePLgN)
+var sLuPr = f("IssuanceType", &iEAVX, &mEAVX, nil, ke, &eLuPr)
+var sUb3o = f("KeyAlgorithm", &i3Uxj, &m3Uxj, nil, ke, &eUb3o)
+var s5Djk = f("UsageStatus", &iSjYP, &mSjYP, nil, ke, &e5Djk)
+var sGcPm = f("Issuer", &ilX4h, nil, nil, ks, &eGcPm)
+var sukm6 = f("Domain", &ivoUV, &mvoUV, nil, kT, &eukm6)
+var snkBf = f("NotAfter", &iJ2c3, &mJ2c3, nil, kT, &enkBf)
+var seDfj = f("RelatedResourceType", &iAIq3, &mAIq3, nil, ke, &eeDfj)
+var sYk7f = f("HighestFindingSeverity", &if4fj, &mf4fj, nil, ke, &eYk7f)
+var so1Gu = f("AcmCertificateArn", &ioCRV, &moCRV, nil, kT, &eo1Gu)
+var sLuOI = f("PcaCertificateArn", &ihG1p, nil, nil, ks, &eLuOI)
+var sjuDb = f("PcaCertificateAuthorityArn", &ilTFK, &mlTFK, nil, kT, &ejuDb)
+var swar9 = f("IssuerWords", &ilX4h, nil, nil, ks, &ewar9)
+var sVSXx = f("SignatureAlgorithm", &iHjpW, nil, nil, ks, &eVSXx)
+var svNVt = s(&ivNVt, &mvNVt, nil, kU, &evNVt)
+var sSZKp = f("And", &iLTZ2, &mLTZ2, nil, kL, &eSZKp)
+var sreU6 = f("Or", &iLTZ2, &mLTZ2, nil, kL, &ereU6)
+var sIlfg = f("Not", &ivNVt, nil, nil, kU, &eIlfg)
+var sS4sw = f("Filter", &iSonC, &mSonC, nil, kU, &eS4sw)
+var sLTZ2 = s(&iLTZ2, &mLTZ2, nil, kL, &eLTZ2)
+var sSROU = f("member", &ivNVt, nil, nil, kU, &eSROU)
+var sxyZ9 = s(&ixyZ9, &mxyZ9, nil, kT, &exyZ9)
+var sOj7g = f("FindingId", &iELjV, nil, nil, ks, &eOj7g)
+var sF4Sa = f("CertificateIdentifier", &iMEIt, nil, nil, ks, &eF4Sa)
+var sOqhf = f("RuleId", &ifqwq, &mfqwq, nil, ke, &eOqhf)
+var s5oOA = f("Severity", &iOPna, &mOPna, nil, ke, &e5oOA)
+var sIYYl = f("Scope", &iVIR0, &mVIR0, nil, kU, &eIYYl)
+var sxrox = f("Reason", &i4vsk, &m4vsk, nil, ke, &exrox)
+var sZClw = f("Expected", &pString, nil, nil, ks, &eZClw)
+var szOrj = f("Actual", &pString, nil, nil, ks, &ezOrj)
+var sDXWj = f("Remediation", &pString, nil, nil, ks, &eDXWj)
+var sfPOI = f("EvaluatedAt", &pTimestamp, nil, nil, kt, &efPOI)
+var sZe2V = s(&iZe2V, &mZe2V, nil, kL, &eZe2V)
+var stIei = f("member", &ixyZ9, &mxyZ9, nil, kT, &etIei)
+var sKEy9 = s(&iKEy9, &mKEy9, nil, ke, &eKEy9)
+var sKDK4 = f("CERTIFICATE_TYPE", &pUnit, nil, nil, kT, &eKDK4)
+var sgUiI = s(&igUiI, &mgUiI, nil, kT, &egUiI)
+var st2Fg = f("GroupBy", &iKEy9, &mKEy9, nil, ke, &et2Fg)
+var sABMq = s(&iABMq, nil, nil, kT, &eABMq)
+var slKN2 = s(&ilKN2, nil, nil, kT, &elKN2)
+var slX4h = s(&ilX4h, nil, nil, ks, &elX4h)
+var s3Uxj = s(&i3Uxj, &m3Uxj, nil, ke, &e3Uxj)
+var syR0r = f("RSA_1024", &pUnit, nil, nil, kT, &eyR0r)
+var s1SFL = f("RSA_2048", &pUnit, nil, nil, kT, &e1SFL)
+var sH2eV = f("RSA_3072", &pUnit, nil, nil, kT, &eH2eV)
+var spgij = f("RSA_4096", &pUnit, nil, nil, kT, &epgij)
+var slOSo = f("EC_PRIME256V1", &pUnit, nil, nil, kT, &elOSo)
+var s3k8O = f("EC_SECP384R1", &pUnit, nil, nil, kT, &e3k8O)
+var sQ671 = f("EC_SECP521R1", &pUnit, nil, nil, kT, &eQ671)
+var s3dBB = f("ED25519", &pUnit, nil, nil, kT, &e3dBB)
+var s0D8l = f("ED448", &pUnit, nil, nil, kT, &e0D8l)
+var sZuwy = f("OTHER", &pUnit, nil, nil, kT, &eZuwy)
+var sztJv = s(&iztJv, nil, nil, kT, &eztJv)
+var sR6qz = s(&iR6qz, &mR6qz, nil, ke, &eR6qz)
+var saAvs = f("SNS", &pUnit, nil, nil, kT, &eaAvs)
+var swz0I = s(&iwz0I, &mwz0I, nil, kT, &ewz0I)
+var sYz1r = f("Status", &idK0m, &mdK0m, nil, ke, &eYz1r)
+var sOKY3 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eOKY3)
+var s0aKR = f("Message", &pString, nil, nil, ks, &e0aKR)
+var sdK0m = s(&idK0m, &mdK0m, nil, ke, &edK0m)
+var spT4a = f("PENDING_VERIFICATION", &pUnit, nil, nil, kT, &epT4a)
+var sXZQh = f("VERIFIED", &pUnit, nil, nil, kT, &eXZQh)
+var ssqQi = f("VERIFICATION_FAILED", &pUnit, nil, nil, kT, &esqQi)
+var sg8F5 = f("DELIVERED", &pUnit, nil, nil, kT, &eg8F5)
+var sEZzn = f("DELIVERY_FAILED", &pUnit, nil, nil, kT, &eEZzn)
+var sdhpp = s(&idhpp, &mdhpp, nil, ke, &edhpp)
+var sHJcA = f("ONCE", &pUnit, nil, nil, kT, &eHJcA)
+var sMIvf = f("DAILY", &pUnit, nil, nil, kT, &eMIvf)
+var suevl = f("WEEKLY", &pUnit, nil, nil, kT, &euevl)
+var s0VQv = s(&i0VQv, nil, nil, ks, &e0VQv)
+var sstSk = s(&istSk, nil, nil, ks, &estSk)
+var sJB0I = s(&iJB0I, nil, nil, kT, &eJB0I)
+var s0Fnf = s(&i0Fnf, &m0Fnf, nil, kT, &e0Fnf)
+var stalh = f("ResourceType", &iAIq3, &mAIq3, nil, ke, &etalh)
+var s6IAT = f("ResourceArn", &iL3Ec, nil, nil, ks, &e6IAT)
+var sqw5p = f("IssuanceType", &iEAVX, &mEAVX, nil, ke, &eqw5p)
+var s69Yw = f("AssociationStatus", &i0DSv, &m0DSv, nil, ke, &e69Yw)
+var slWC7 = f("Metadata", &iGtCG, &mGtCG, nil, kU, &elWC7)
+var sqqzo = s(&iqqzo, &mqqzo, nil, kL, &eqqzo)
+var scL96 = f("member", &i0Fnf, &m0Fnf, nil, kT, &ecL96)
+var sGtCG = s(&iGtCG, &mGtCG, nil, kU, &eGtCG)
+var sxD1G = f("AcmCertificate", &il0Il, &ml0Il, nil, kT, &exD1G)
+var s3uwf = f("PcaCertificateAuthority", &iOZN3, &mOZN3, nil, kT, &e3uwf)
+var sHjpW = s(&iHjpW, nil, nil, ks, &eHjpW)
+var stK7C = s(&itK7C, &mtK7C, nil, ke, &etK7C)
+var sXeyA = f("ASCENDING", &pUnit, nil, nil, kT, &eXeyA)
+var snwsc = f("DESCENDING", &pUnit, nil, nil, kT, &enwsc)
+var sKVkA = s(&iKVkA, &mKVkA, nil, ke, &eKVkA)
+var ssRcK = f("ENABLED", &pUnit, nil, nil, kT, &esRcK)
+var sau3j = f("DISABLED", &pUnit, nil, nil, kT, &eau3j)
+var sB1gT = s(&iB1gT, &mB1gT, nil, ke, &eB1gT)
+var sbOtk = f("ESSENTIALS", &pUnit, nil, nil, kT, &ebOtk)
+var sHpXC = f("PRO", &pUnit, nil, nil, kT, &eHpXC)
+var swBQz = s(&iwBQz, &mwBQz, nil, kT, &ewBQz)
+var smGZ3 = f("Tier", &iB1gT, &mB1gT, nil, ke, &emGZ3)
+var sUzb5 = f("Status", &iRUvj, &mRUvj, nil, ke, &eUzb5)
+var sNyaR = f("ScheduledChange", &ijSry, &mjSry, nil, kT, &eNyaR)
+var sjSry = s(&ijSry, &mjSry, nil, kT, &ejSry)
+var syIrz = f("Tier", &iB1gT, &mB1gT, nil, ke, &eyIrz)
+var s4boO = f("EffectiveAt", &pTimestamp, nil, nil, kt, &e4boO)
+var sRUvj = s(&iRUvj, &mRUvj, nil, ke, &eRUvj)
+var szRhN = f("PENDING", &pUnit, nil, nil, kT, &ezRhN)
+var sVSi2 = f("ACTIVE", &pUnit, nil, nil, kT, &eVSi2)
+var sJ2c3 = s(&iJ2c3, &mJ2c3, nil, kT, &eJ2c3)
+var sjkAJ = f("After", &pTimestamp, nil, nil, kt, &ejkAJ)
+var szRuq = f("Before", &pTimestamp, nil, nil, kt, &ezRuq)
+var sBQxy = s(&iBQxy, &mBQxy, nil, kT, &eBQxy)
+var sntW0 = f("CertificateIdentifier", &iMEIt, nil, nil, ks, &entW0)
+var sCa9h = f("Target", &iCBGy, &mCBGy, nil, kU, &eCa9h)
+var sjvCj = f("LastObservedAt", &pTimestamp, nil, nil, kt, &ejvCj)
+var sGCo0 = f("AccountId", &iB6R6, nil, nil, ks, &eGCo0)
+var sLBuX = f("Region", &isvEb, nil, nil, ks, &eLBuX)
+var sYpOG = f("AgentReported", &iPKgn, &mPKgn, nil, kU, &eYpOG)
+var sL5ar = s(&iL5ar, &mL5ar, nil, kL, &eL5ar)
+var s2NDY = f("member", &iBQxy, &mBQxy, nil, kT, &e2NDY)
+var sSjYP = s(&iSjYP, &mSjYP, nil, ke, &eSjYP)
+var s7AEw = f("IN_USE", &pUnit, nil, nil, kT, &e7AEw)
+var scVwq = f("NOT_IN_USE", &pUnit, nil, nil, kT, &ecVwq)
+var sD51l = s(&iD51l, &mD51l, nil, kT, &eD51l)
+var siBa1 = f("Issuer", &pString, nil, nil, ks, &eiBa1)
+var sLxMV = f("SerialNumber", &pString, nil, nil, ks, &eLxMV)
+var sF33v = f("NotBefore", &pTimestamp, nil, nil, kt, &eF33v)
+var shHQM = f("NotAfter", &pTimestamp, nil, nil, kt, &ehHQM)
+var sUYQZ = f("SubjectAlternativeNames", &i9MhB, &m9MhB, nil, kL, &eUYQZ)
+var sB1v7 = f("KeyAlgorithm", &i3Uxj, &m3Uxj, nil, ke, &eB1v7)
+var sXwu9 = f("IssuanceType", &iEAVX, &mEAVX, nil, ke, &eXwu9)
+var sSqcL = f("SignatureAlgorithm", &pString, nil, nil, ks, &eSqcL)
+var s4Ihz = f("KeySizeBits", &iCdFy, nil, nil, ki, &e4Ihz)
+var sEAVX = s(&iEAVX, &mEAVX, nil, ke, &eEAVX)
+var sB5ZO = f("AMAZON_ISSUED", &pUnit, nil, nil, kT, &eB5ZO)
+var swebz = f("PRIVATE_CA_ISSUED", &pUnit, nil, nil, kT, &ewebz)
+var sczcC = f("IMPORTED", &pUnit, nil, nil, kT, &eczcC)
+var s49bi = f("EXTERNAL", &pUnit, nil, nil, kT, &e49bi)
+var sHSdz = f("PRIVATE_CA_DIRECT", &pUnit, nil, nil, kT, &eHSdz)
+var sLmuH = s(&iLmuH, &mLmuH, nil, ke, &eLmuH)
+var sPHrv = f("RSA_1024", &pUnit, nil, nil, kT, &ePHrv)
+var sU9xG = f("RSA_2048", &pUnit, nil, nil, kT, &eU9xG)
+var s0QSR = f("RSA_3072", &pUnit, nil, nil, kT, &e0QSR)
+var skFTJ = f("RSA_4096", &pUnit, nil, nil, kT, &ekFTJ)
+var skX08 = f("EC_prime256v1", &pUnit, nil, nil, kT, &ekX08)
+var sArhV = f("EC_secp384r1", &pUnit, nil, nil, kT, &eArhV)
+var s9P8u = f("EC_secp521r1", &pUnit, nil, nil, kT, &e9P8u)
+var sfteJ = s(&ifteJ, &mfteJ, nil, kL, &efteJ)
+var sr7x4 = f("member", &iLmuH, &mLmuH, nil, ke, &er7x4)
+var sCdFy = s(&iCdFy, nil, nil, ki, &eCdFy)
+var saAqi = s(&iaAqi, &maAqi, nil, kT, &eaAqi)
+var sBCzQ = f("Name", &iqTHL, &mqTHL, nil, ke, &eBCzQ)
+var sIa5x = s(&iIa5x, &mIa5x, nil, kL, &eIa5x)
+var sdvB0 = f("member", &iqTHL, &mqTHL, nil, ke, &edvB0)
+var sB9Wf = s(&iB9Wf, &mB9Wf, nil, kL, &eB9Wf)
+var sMxo2 = f("member", &iaAqi, &maAqi, nil, kT, &eMxo2)
+var sqTHL = s(&iqTHL, &mqTHL, nil, ke, &eqTHL)
+var sL6Ob = f("DIGITAL_SIGNATURE", &pUnit, nil, nil, kT, &eL6Ob)
+var s6unW = f("NON_REPUDATION", &pUnit, nil, nil, kT, &e6unW)
+var sCRIi = f("KEY_ENCIPHERMENT", &pUnit, nil, nil, kT, &eCRIi)
+var sbUZG = f("DATA_ENCIPHERMENT", &pUnit, nil, nil, kT, &ebUZG)
+var s7HPb = f("KEY_AGREEMENT", &pUnit, nil, nil, kT, &e7HPb)
+var s82vE = f("CERTIFICATE_SIGNING", &pUnit, nil, nil, kT, &e82vE)
+var sVh0L = f("CRL_SIGNING", &pUnit, nil, nil, kT, &eVh0L)
+var sTVH9 = f("ENCHIPER_ONLY", &pUnit, nil, nil, kT, &eTVH9)
+var su6p9 = f("DECIPHER_ONLY", &pUnit, nil, nil, kT, &eu6p9)
+var sRuwb = f("ANY", &pUnit, nil, nil, kT, &eRuwb)
+var spblY = f("CUSTOM", &pUnit, nil, nil, kT, &epblY)
+var sCyaE = s(&iCyaE, &mCyaE, nil, kL, &eCyaE)
+var stKrC = f("member", &iqTHL, &mqTHL, nil, ke, &etKrC)
+var sZcT9 = s(&iZcT9, &mZcT9, nil, kT, &eZcT9)
+var ssHJA = f("Status", &iKnk0, &mKnk0, nil, ke, &esHJA)
+var sUYGv = s(&iUYGv, &mUYGv, nil, kT, &eUYGv)
+var sK8FP = f("Status", &iKnk0, &mKnk0, nil, ke, &eK8FP)
+var suMGm = f("ProvisioningStatus", &ial0p, &mal0p, nil, ke, &euMGm)
+var sc98C = f("ProvisioningStatusReason", &iapNx, &mapNx, nil, kT, &ec98C)
+var sKnk0 = s(&iKnk0, &mKnk0, nil, ke, &eKnk0)
+var sjh0v = f("ENABLED", &pUnit, nil, nil, kT, &ejh0v)
+var so3nZ = f("DISABLED", &pUnit, nil, nil, kT, &eo3nZ)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sjZ9s = f("message", &iLdlk, nil, nil, ks, &ejZ9s)
+var sDMEQ = s(&iDMEQ, nil, &t4, ks, &eDMEQ)
+var sCfGx = s(&iCfGx, &mCfGx, nil, ke, &eCfGx)
+var swasn = f("X509_CERTIFICATE", &pUnit, nil, nil, kT, &ewasn)
+var sW6iw = s(&iW6iw, nil, nil, ki, &eW6iw)
+var syHhX = s(&iyHhX, nil, nil, ks, &eyHhX)
+var sEGvZ = s(&iEGvZ, nil, nil, ks, &eEGvZ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
+var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var s4PZh = s(&i4PZh, &m4PZh, nil, kT, &e4PZh)
+var syGrU = f("ObjectIdentifier", &iLdlk, nil, nil, ks, &eyGrU)
+var sGTTh = f("Value", &iLdlk, nil, nil, ks, &eGTTh)
+var sAVUW = s(&iAVUW, nil, &t4, kb, &eAVUW)
+var s8xwy = s(&i8xwy, nil, nil, ks, &e8xwy)
+var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
+var sGD0l = s(&iGD0l, &mGD0l, nil, kU, &eGD0l)
+var s9pcy = f("DnsPrevalidation", &i3RXh, &m3RXh, nil, kT, &e9pcy)
+var scAPn = s(&icAPn, &mcAPn, nil, kU, &ecAPn)
+var s6Vck = f("DnsPrevalidation", &iHHkp, &mHHkp, nil, kT, &e6Vck)
+var sHCMR = s(&iHCMR, &mHCMR, nil, ke, &eHCMR)
+var snuy4 = f("DNS_PREVALIDATION", &pUnit, nil, nil, kT, &enuy4)
+var sII3n = s(&iII3n, nil, nil, kz, &eII3n)
+var shG1p = s(&ihG1p, nil, nil, ks, &ehG1p)
+var slTFK = s(&ilTFK, &mlTFK, nil, kT, &elTFK)
+var smj1T = f("Value", &iEgxp, nil, nil, ks, &emj1T)
+var seWWp = f("Relationship", &iroZU, &mroZU, nil, ke, &eeWWp)
+var sroZU = s(&iroZU, &mroZU, nil, ke, &eroZU)
+var stuSR = f("ISSUED_BY", &pUnit, nil, nil, kT, &etuSR)
+var sQO5J = f("CA_CERTIFICATE", &pUnit, nil, nil, kT, &eQO5J)
+var s4Gre = s(&i4Gre, &m4Gre, nil, ke, &e4Gre)
+var shYGk = f("CREATING", &pUnit, nil, nil, kT, &ehYGk)
+var sVNUy = f("PENDING_CERTIFICATE", &pUnit, nil, nil, kT, &eVNUy)
+var sakLb = f("ACTIVE", &pUnit, nil, nil, kT, &eakLb)
+var sYMt7 = f("DELETED", &pUnit, nil, nil, kT, &eYMt7)
+var skFUc = f("DISABLED", &pUnit, nil, nil, kT, &ekFUc)
+var sAQT9 = f("EXPIRED", &pUnit, nil, nil, kT, &eAQT9)
+var sIMui = f("FAILED", &pUnit, nil, nil, kT, &eIMui)
+var st262 = s(&it262, &mt262, nil, ke, &et262)
+var s3JMx = f("ROOT", &pUnit, nil, nil, kT, &e3JMx)
+var s90bl = f("SUBORDINATE", &pUnit, nil, nil, kT, &e90bl)
+var sNCWz = s(&iNCWz, &mNCWz, nil, ke, &eNCWz)
+var ssBfI = f("GENERAL_PURPOSE", &pUnit, nil, nil, kT, &esBfI)
+var sG8BI = f("SHORT_LIVED_CERTIFICATE", &pUnit, nil, nil, kT, &eG8BI)
+var sQKMa = s(&iQKMa, &mQKMa, nil, kT, &eQKMa)
+var sULvA = f("Enabled", &iII3n, nil, nil, kz, &eULvA)
+var sQ69p = f("ExpirationInDays", &pInteger, nil, nil, ki, &eQ69p)
+var sIsoa = f("CustomCname", &pString, nil, nil, ks, &eIsoa)
+var sDj5G = f("S3ObjectAcl", &impzF, &mmpzF, nil, ke, &eDj5G)
+var svjtV = f("CrlDistributionPointExtensionConfiguration", &iPQMq, &mPQMq, nil, kT, &evjtV)
+var saneV = f("CrlType", &iyjjr, &myjjr, nil, ke, &eaneV)
+var sGfAO = f("CustomPath", &pString, nil, nil, ks, &eGfAO)
+var sPQMq = s(&iPQMq, &mPQMq, nil, kT, &ePQMq)
+var slisN = f("OmitExtension", &iII3n, nil, nil, kz, &elisN)
+var syjjr = s(&iyjjr, &myjjr, nil, ke, &eyjjr)
+var sWE7H = f("COMPLETE", &pUnit, nil, nil, kT, &eWE7H)
+var s19LN = f("PARTITIONED", &pUnit, nil, nil, kT, &e19LN)
+var snFAI = s(&inFAI, &mnFAI, nil, ke, &enFAI)
+var s5QdI = f("FIPS_140_2_LEVEL_2_OR_HIGHER", &pUnit, nil, nil, kT, &e5QdI)
+var srCic = f("FIPS_140_2_LEVEL_3_OR_HIGHER", &pUnit, nil, nil, kT, &erCic)
+var sDWqL = f("CCPC_LEVEL_1_OR_HIGHER", &pUnit, nil, nil, kT, &eDWqL)
+var sOZN3 = s(&iOZN3, &mOZN3, nil, kT, &eOZN3)
+var s2iDb = f("UpdatedAt", &pTimestamp, nil, nil, kt, &e2iDb)
+var sL0DN = f("Status", &iuQUP, &muQUP, nil, ke, &eL0DN)
+var stmcc = f("Type", &it262, &mt262, nil, ke, &etmcc)
+var stjd3 = f("UsageMode", &iNCWz, &mNCWz, nil, ke, &etjd3)
+var sqnqJ = f("KeyStorageSecurityStandard", &inFAI, &mnFAI, nil, ke, &eqnqJ)
+var suR2D = f("Serial", &pString, nil, nil, ks, &euR2D)
+var s8pNI = f("NotBefore", &pTimestamp, nil, nil, kt, &e8pNI)
+var sGHnG = f("NotAfter", &pTimestamp, nil, nil, kt, &eGHnG)
+var s73M2 = f("CreatedAt", &pTimestamp, nil, nil, kt, &e73M2)
+var sDper = f("LastStateChangeAt", &pTimestamp, nil, nil, kt, &eDper)
+var sL4W9 = f("RestorableUntil", &pTimestamp, nil, nil, kt, &eL4W9)
+var suQUP = s(&iuQUP, &muQUP, nil, ke, &euQUP)
+var soZ5F = f("CREATING", &pUnit, nil, nil, kT, &eoZ5F)
+var sE322 = f("PENDING_CERTIFICATE", &pUnit, nil, nil, kT, &eE322)
+var sfDxE = f("ACTIVE", &pUnit, nil, nil, kT, &efDxE)
+var s4Yvi = f("DELETED", &pUnit, nil, nil, kT, &e4Yvi)
+var ssf68 = f("DISABLED", &pUnit, nil, nil, kT, &esf68)
+var sjtmn = f("EXPIRED", &pUnit, nil, nil, kT, &ejtmn)
+var s2GiU = f("FAILED", &pUnit, nil, nil, kT, &e2GiU)
+var svsiF = s(&ivsiF, &mvsiF, nil, kT, &evsiF)
+var sjmJl = f("Enabled", &iII3n, nil, nil, kz, &ejmJl)
+var soCo9 = f("OcspCustomCname", &pString, nil, nil, ks, &eoCo9)
+var sIMmc = s(&iIMmc, &mIMmc, nil, kT, &eIMmc)
+var sR1Is = f("CrlConfiguration", &iQKMa, &mQKMa, nil, kT, &eR1Is)
+var s9nfE = f("OcspConfiguration", &ivsiF, &mvsiF, nil, kT, &e9nfE)
+var suHWI = s(&iuHWI, &muHWI, nil, ke, &euHWI)
+var sYVnv = f("UNSPECIFIED", &pUnit, nil, nil, kT, &eYVnv)
+var sGc0r = f("KEY_COMPROMISE", &pUnit, nil, nil, kT, &eGc0r)
+var sqxXP = f("CERTIFICATE_AUTHORITY_COMPROMISE", &pUnit, nil, nil, kT, &eqxXP)
+var sBsxi = f("AFFILIATION_CHANGED", &pUnit, nil, nil, kT, &eBsxi)
+var sAlIx = f("SUPERSEDED", &pUnit, nil, nil, kT, &eAlIx)
+var stiWd = f("CESSATION_OF_OPERATION", &pUnit, nil, nil, kT, &etiWd)
+var sudtZ = f("PRIVILEGE_WITHDRAWN", &pUnit, nil, nil, kT, &eudtZ)
+var sGzvZ = f("A_A_COMPROMISE", &pUnit, nil, nil, kT, &eGzvZ)
+var smpzF = s(&impzF, &mmpzF, nil, ke, &empzF)
+var smB9P = f("PUBLIC_READ", &pUnit, nil, nil, kT, &emB9P)
+var s13na = f("BUCKET_OWNER_FULL_CONTROL", &pUnit, nil, nil, kT, &e13na)
+var ssOeM = s(&isOeM, nil, &t4, ks, &esOeM)
+var sZm4U = s(&iZm4U, nil, &t4, kb, &eZm4U)
+var sal0p = s(&ial0p, &mal0p, nil, ke, &eal0p)
+var s0G5e = f("ENABLING", &pUnit, nil, nil, kT, &e0G5e)
+var sik8d = f("ENABLED", &pUnit, nil, nil, kT, &eik8d)
+var s9ZDJ = f("DISABLING", &pUnit, nil, nil, kT, &e9ZDJ)
+var skfal = f("DISABLED", &pUnit, nil, nil, kT, &ekfal)
+var sr2Kk = f("FAILED", &pUnit, nil, nil, kT, &er2Kk)
+var sapNx = s(&iapNx, &mapNx, nil, kT, &eapNx)
+var sjhDI = f("Code", &iuZoE, &muZoE, nil, ke, &ejhDI)
+var sO0dk = f("Message", &pString, nil, nil, ks, &eO0dk)
+var suZoE = s(&iuZoE, &muZoE, nil, ke, &euZoE)
+var sIvn5 = f("TRUSTED_ACCESS_DISABLED", &pUnit, nil, nil, kT, &eIvn5)
+var sp9gR = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &ep9gR)
+var sNYEw = s(&iNYEw, &mNYEw, nil, kT, &eNYEw)
+var s5uaW = f("AllowedKeyAlgorithms", &iIxGP, &mIxGP, nil, kL, &e5uaW)
+var sVltT = s(&iVltT, &mVltT, nil, ke, &eVltT)
+var s7ZqI = f("RSA_2048", &pUnit, nil, nil, kT, &e7ZqI)
+var s1F1M = f("EC_PRIME256_V1", &pUnit, nil, nil, kT, &e1F1M)
+var svs90 = f("EC_SECP384_R1", &pUnit, nil, nil, kT, &evs90)
+var sIxGP = s(&iIxGP, &mIxGP, nil, kL, &eIxGP)
+var s6Rfs = f("member", &iVltT, &mVltT, nil, ke, &e6Rfs)
+var sP30n = s(&iP30n, &mP30n, nil, ke, &eP30n)
+var s1KD3 = f("CNAME", &pUnit, nil, nil, kT, &e1KD3)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sRU6z = s(&iRU6z, &mRU6z, nil, kT, &eRU6z)
+var sQ8sV = f("Mode", &iUlKB, &mUlKB, nil, ke, &eQ8sV)
+var sQZIF = f("Regions", &isdQy, &msdQy, nil, kL, &eQZIF)
+var sUlKB = s(&iUlKB, &mUlKB, nil, ke, &eUlKB)
+var sP23B = f("ALL_REGIONS", &pUnit, nil, nil, kT, &eP23B)
+var sBDo1 = f("INCLUDE", &pUnit, nil, nil, kT, &eBDo1)
+var sBQdm = f("EXCLUDE", &pUnit, nil, nil, kT, &eBQdm)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &isvEb, nil, nil, ks, &eUvp0)
+var sAIq3 = s(&iAIq3, &mAIq3, nil, ke, &eAIq3)
+var sHog5 = f("ACM_CERTIFICATE", &pUnit, nil, nil, kT, &eHog5)
+var s0SJq = f("PCA_CERTIFICATE", &pUnit, nil, nil, kT, &e0SJq)
+var s1aod = f("PCA_CERTIFICATE_AUTHORITY", &pUnit, nil, nil, kT, &e1aod)
+var soW7A = s(&ioW7A, &moW7A, nil, ke, &eoW7A)
+var sJ66C = f("ELIGIBLE", &pUnit, nil, nil, kT, &eJ66C)
+var sJ9c5 = f("INELIGIBLE", &pUnit, nil, nil, kT, &eJ9c5)
+var sSsgY = s(&iSsgY, &mSsgY, nil, ke, &eSsgY)
+var szdsn = f("PENDING_AUTO_RENEWAL", &pUnit, nil, nil, kT, &ezdsn)
+var sFYDn = f("PENDING_VALIDATION", &pUnit, nil, nil, kT, &eFYDn)
+var svP4k = f("SUCCESS", &pUnit, nil, nil, kT, &evP4k)
+var sGMGr = f("FAILED", &pUnit, nil, nil, kT, &eGMGr)
+var scKY6 = s(&icKY6, &mcKY6, nil, kT, &ecKY6)
+var si21n = f("RenewalStatus", &iSsgY, &mSsgY, nil, ke, &ei21n)
+var sG0Gi = f("DomainValidationOptions", &iHfrq, &mHfrq, nil, kL, &eG0Gi)
+var s86Tr = f("RenewalStatusReason", &iVNdx, &mVNdx, nil, ke, &e86Tr)
+var svDN3 = f("UpdatedAt", &isF5I, nil, nil, kt, &evDN3)
+var s4iuU = s(&i4iuU, &m4iuU, &t3, kT, &e4iuU)
+var sdgVO = f("message", &iLdlk, nil, nil, ks, &edgVO)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sw4o3 = s(&iw4o3, &mw4o3, nil, kT, &ew4o3)
+var s1aD9 = f("ResourceType", &ilvpp, &mlvpp, nil, ke, &e1aD9)
+var snYn0 = f("Value", &pString, nil, nil, ks, &enYn0)
+var sLBAp = s(&iLBAp, &mLBAp, &t3, kT, &eLBAp)
+var ssgjQ = f("message", &iLdlk, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sz6ms = s(&iz6ms, &mz6ms, nil, kT, &ez6ms)
+var sJPhJ = f("Name", &iLdlk, nil, nil, ks, &eJPhJ)
+var sZ3Bl = f("Type", &iP30n, &mP30n, nil, ke, &eZ3Bl)
+var sE8mX = f("Value", &iLdlk, nil, nil, ks, &eE8mX)
+var sHZzi = s(&iHZzi, &mHZzi, nil, ke, &eHZzi)
+var s5NxT = f("UNSPECIFIED", &pUnit, nil, nil, kT, &e5NxT)
+var sJIIF = f("KEY_COMPROMISE", &pUnit, nil, nil, kT, &eJIIF)
+var sJpPo = f("CA_COMPROMISE", &pUnit, nil, nil, kT, &eJpPo)
+var sic3t = f("AFFILIATION_CHANGED", &pUnit, nil, nil, kT, &eic3t)
+var s31UF = f("SUPERCEDED", &pUnit, nil, nil, kT, &e31UF)
+var sOToF = f("SUPERSEDED", &pUnit, nil, nil, kT, &eOToF)
+var sqkLz = f("CESSATION_OF_OPERATION", &pUnit, nil, nil, kT, &eqkLz)
+var svlug = f("CERTIFICATE_HOLD", &pUnit, nil, nil, kT, &evlug)
+var sWsol = f("REMOVE_FROM_CRL", &pUnit, nil, nil, kT, &eWsol)
+var s6Ade = f("PRIVILEGE_WITHDRAWN", &pUnit, nil, nil, kT, &e6Ade)
+var sp3w8 = f("A_A_COMPROMISE", &pUnit, nil, nil, kT, &ep3w8)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sVQsZ = s(&iVQsZ, &mVQsZ, nil, ke, &eVQsZ)
+var sfCyd = f("N2_AMAZON_MANAGED", &pUnit, nil, nil, kT, &efCyd)
+var sRD7n = f("N2_SFG2_AMAZON_MANAGED", &pUnit, nil, nil, kT, &eRD7n)
+var shyjh = s(&ihyjh, &mhyjh, nil, kL, &ehyjh)
+var sb9R7 = f("member", &iVQsZ, &mVQsZ, nil, ke, &eb9R7)
+var sTLna = s(&iTLna, &mTLna, nil, ke, &eTLna)
+var sMXcz = f("CREATED_AT", &pUnit, nil, nil, kT, &eMXcz)
+var soAGq = f("NOT_AFTER", &pUnit, nil, nil, kT, &eoAGq)
+var sA5TH = f("STATUS", &pUnit, nil, nil, kT, &eA5TH)
+var svGKe = f("RENEWAL_STATUS", &pUnit, nil, nil, kT, &evGKe)
+var sIP7W = f("EXPORTED", &pUnit, nil, nil, kT, &eIP7W)
+var slxHl = f("IN_USE", &pUnit, nil, nil, kT, &elxHl)
+var slQLX = f("NOT_BEFORE", &pUnit, nil, nil, kT, &elQLX)
+var sk1JZ = f("KEY_ALGORITHM", &pUnit, nil, nil, kT, &ek1JZ)
+var ssihx = f("TYPE", &pUnit, nil, nil, kT, &esihx)
+var sxblT = f("CERTIFICATE_ARN", &pUnit, nil, nil, kT, &exblT)
+var sg48s = f("COMMON_NAME", &pUnit, nil, nil, kT, &eg48s)
+var sxLQn = f("REVOKED_AT", &pUnit, nil, nil, kT, &exLQn)
+var s8VH2 = f("RENEWAL_ELIGIBILITY", &pUnit, nil, nil, kT, &e8VH2)
+var sgxSy = f("ISSUED_AT", &pUnit, nil, nil, kT, &egxSy)
+var sb1n2 = f("MANAGED_BY", &pUnit, nil, nil, kT, &eb1n2)
+var s8VOa = f("EXPORT_OPTION", &pUnit, nil, nil, kT, &e8VOa)
+var sTKzN = f("VALIDATION_METHOD", &pUnit, nil, nil, kT, &eTKzN)
+var si9DL = f("IMPORTED_AT", &pUnit, nil, nil, kT, &ei9DL)
+var sxD6r = f("ACME_ENDPOINT_ARN", &pUnit, nil, nil, kT, &exD6r)
+var srAUh = f("ACME_ACCOUNT_ID", &pUnit, nil, nil, kT, &erAUh)
+var sIFhh = f("CERTIFICATE_KEY_PAIR_ORIGIN", &pUnit, nil, nil, kT, &eIFhh)
+var scuSf = s(&icuSf, &mcuSf, nil, ke, &ecuSf)
+var sGTnS = f("ASCENDING", &pUnit, nil, nil, kT, &eGTnS)
+var sqcz6 = f("DESCENDING", &pUnit, nil, nil, kT, &eqcz6)
+var sUiga = s(&iUiga, nil, nil, ki, &eUiga)
+var s8Ix6 = s(&i8Ix6, nil, nil, ks, &e8Ix6)
+var s5s6w = s(&i5s6w, &m5s6w, nil, kT, &e5s6w)
+var s20cR = f("CertificateArn", &iyHhX, nil, nil, ks, &e20cR)
+var sqjsC = f("AccountId", &iB6R6, nil, nil, ks, &eqjsC)
+var smMml = f("Region", &isvEb, nil, nil, ks, &emMml)
+var s5qlG = s(&i5qlG, nil, nil, ks, &e5qlG)
+var s0a0b = s(&i0a0b, &m0a0b, &t3, kT, &e0a0b)
+var sqpX5 = f("message", &iLdlk, nil, nil, ks, &eqpX5)
+var stDef = s(&itDef, &mtDef, nil, ke, &etDef)
+var swEsS = f("CREATED_AT", &pUnit, nil, nil, kT, &ewEsS)
+var spQUL = s(&ipQUL, &mpQUL, nil, ke, &epQUL)
+var sFSzg = f("NOT_AFTER", &pUnit, nil, nil, kT, &eFSzg)
+var swef3 = f("NOT_BEFORE", &pUnit, nil, nil, kT, &ewef3)
+var s5d72 = f("USAGE_COUNT", &pUnit, nil, nil, kT, &e5d72)
+var sBfNw = f("SUBJECT", &pUnit, nil, nil, kT, &eBfNw)
+var slr6f = f("HIGHEST_FINDING_SEVERITY", &pUnit, nil, nil, kT, &elr6f)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s7Ynz = s(&i7Ynz, &m7Ynz, nil, kU, &e7Ynz)
+var sEiNu = f("DnsName", &i85Jl, &m85Jl, nil, kT, &eEiNu)
+var s9MhB = s(&i9MhB, &m9MhB, nil, kL, &e9MhB)
+var sKguK = f("member", &pString, nil, nil, ks, &eKguK)
+var sD1Q4 = s(&iD1Q4, &mD1Q4, nil, kU, &eD1Q4)
+var sLopq = f("CommonName", &iKe7O, &mKe7O, nil, kT, &eLopq)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sbUWC = s(&ibUWC, &mbUWC, &t3, kT, &ebUWC)
+var shrqJ = f("message", &iLdlk, nil, nil, ks, &ehrqJ)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var sJb8b = f("message", &iZ3Kc, nil, nil, ks, &eJb8b)
+var sHv7m = f("throttlingReasons", &iKokf, &mKokf, nil, kL, &eHv7m)
+var ssUTj = s(&isUTj, &msUTj, nil, kT, &esUTj)
+var sRXJZ = f("reason", &iOl3o, nil, nil, ks, &eRXJZ)
+var shG5J = f("resource", &ifGnq, nil, nil, ks, &ehG5J)
+var sKokf = s(&iKokf, &mKokf, nil, kL, &eKokf)
+var s2lYN = f("member", &isUTj, &msUTj, nil, kT, &e2lYN)
+var sxS8F = s(&ixS8F, &mxS8F, nil, kT, &exS8F)
+var suwB4 = f("Start", &isF5I, nil, nil, kt, &euwB4)
+var scR2o = f("End", &isF5I, nil, nil, kt, &ecR2o)
+var sUorl = s(&iUorl, &mUorl, nil, ke, &eUorl)
+var s0ixb = f("MINUTES", &pUnit, nil, nil, kT, &e0ixb)
+var sxkLP = f("HOURS", &pUnit, nil, nil, kT, &exkLP)
+var ssJdv = f("DAYS", &pUnit, nil, nil, kT, &esJdv)
+var sMPOC = s(&iMPOC, &mMPOC, &t3, kT, &eMPOC)
+var sj1Vo = f("message", &iLdlk, nil, nil, ks, &ej1Vo)
+var s8OUC = s(&i8OUC, &m8OUC, nil, ke, &e8OUC)
+var sLloJ = f("EXACT", &pUnit, nil, nil, kT, &eLloJ)
+var spLis = f("AT_LEAST", &pUnit, nil, nil, kT, &epLis)
+var ssF5I = s(&isF5I, nil, nil, kt, &esF5I)
+var sESWe = s(&iESWe, &mESWe, nil, ke, &eESWe)
+var scw0Z = f("PENDING_DOMAIN_VALIDATION", &pUnit, nil, nil, kT, &ecw0Z)
+var skG9A = f("SUCCESS", &pUnit, nil, nil, kT, &ekG9A)
+var sI4dT = f("FAILED", &pUnit, nil, nil, kT, &eI4dT)
+var sMxKP = s(&iMxKP, &mMxKP, nil, kT, &eMxKP)
+var s9X3x = f("Status", &iESWe, &mESWe, nil, ke, &e9X3x)
+var sr2Ya = f("Type", &iIfkW, &mIfkW, nil, ke, &er2Ya)
+var sAVVp = f("DomainValidationMethodUpdateSummary", &ibZo0, &mbZo0, nil, kT, &eAVVp)
+var sHTm2 = f("RequestedAt", &isF5I, nil, nil, kt, &eHTm2)
+var sxT5Z = f("UpdatedAt", &isF5I, nil, nil, kt, &exT5Z)
+var sIfkW = s(&iIfkW, &mIfkW, nil, ke, &eIfkW)
+var sHYNW = f("DOMAIN_VALIDATION_METHOD", &pUnit, nil, nil, kT, &eHYNW)
+var sCBGy = s(&iCBGy, &mCBGy, nil, kU, &eCBGy)
+var sd3bD = f("Arn", &iL3Ec, nil, nil, ks, &ed3bD)
+var stRgk = f("ResourceIdentifier", &iw4o3, &mw4o3, nil, kT, &etRgk)
+var slvpp = s(&ilvpp, &mlvpp, nil, ke, &elvpp)
+var sKw4R = f("HOST", &pUnit, nil, nil, kT, &eKw4R)
+var sBSjI = f("EKS_POD", &pUnit, nil, nil, kT, &eBSjI)
+var sxiWy = s(&ixiWy, &mxiWy, nil, kU, &exiWy)
+var sA3DZ = f("EmailValidationChallenge", &iE4Km, &mE4Km, nil, kT, &eA3DZ)
+var sTR6y = f("DnsValidationChallenge", &igb3L, &mgb3L, nil, kT, &eTR6y)
+var sLKZD = s(&iLKZD, &mLKZD, nil, kT, &eLKZD)
+var sZKPG = f("ValidationMethod", &ie2D2, &me2D2, nil, ke, &eZKPG)
+var s9V2G = f("ValidationChallenge", &ixiWy, &mxiWy, nil, kU, &e9V2G)
+var sSXBZ = f("ValidationStatus", &i1DPe, &m1DPe, nil, ke, &eSXBZ)
+var shyQB = s(&ihyQB, &mhyQB, nil, kL, &ehyQB)
+var sondA = f("member", &iLdlk, nil, nil, ks, &eondA)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sCVAt = f("message", &iyiO0, nil, nil, ks, &eCVAt)
+var syiO0 = s(&iyiO0, nil, nil, ks, &eyiO0)
+var se2D2 = s(&ie2D2, &me2D2, nil, ke, &ee2D2)
+var scg4v = f("EMAIL", &pUnit, nil, nil, kT, &ecg4v)
+var s6T1P = f("DNS", &pUnit, nil, nil, kT, &e6T1P)
+var seMwf = f("HTTP", &pUnit, nil, nil, kT, &eeMwf)
+var sh3un = s(&ih3un, &mh3un, nil, kT, &eh3un)
+var s0evE = f("NotBefore", &pTimestamp, nil, nil, kt, &e0evE)
+var s7EC3 = f("NotAfter", &pTimestamp, nil, nil, kt, &e7EC3)
+var sU3CH = s(&iU3CH, &mU3CH, nil, kU, &eU3CH)
+var s038Z = f("Subject", &iD1Q4, &mD1Q4, nil, kU, &e038Z)
+var sJYXi = f("SubjectAlternativeName", &i7Ynz, &m7Ynz, nil, kU, &eJYXi)
+var sILPb = f("ExtendedKeyUsage", &iAuBK, &mAuBK, nil, ke, &eILPb)
+var s79nX = f("KeyUsage", &iqTHL, &mqTHL, nil, ke, &e79nX)
+var sUZCO = f("KeyAlgorithm", &iLmuH, &mLmuH, nil, ke, &eUZCO)
+var sQIac = f("SerialNumber", &i8Ix6, nil, nil, ks, &eQIac)
+var sOqIR = f("NotAfter", &ixS8F, &mxS8F, nil, kT, &eOqIR)
+var sVnPu = f("NotBefore", &ixS8F, &mxS8F, nil, kT, &eVnPu)
+var sDFy2 = s(&iDFy2, &mDFy2, nil, kT, &eDFy2)
+var sdruZ = f("Issuer", &iN4rl, &mN4rl, nil, kT, &edruZ)
+var sYOr0 = f("Subject", &iN4rl, &mN4rl, nil, kT, &eYOr0)
+var sWtTG = f("SubjectAlternativeNames", &ijdJ6, &mjdJ6, nil, kL, &eWtTG)
+var sdQdW = f("ExtendedKeyUsages", &iWMSh, &mWMSh, nil, kL, &edQdW)
+var soQd3 = f("KeyAlgorithm", &iLmuH, &mLmuH, nil, ke, &eoQd3)
+var s7p1H = f("KeyUsages", &iCyaE, &mCyaE, nil, kL, &e7p1H)
+var swVGj = f("SerialNumber", &i8Ix6, nil, nil, ks, &ewVGj)
+var soyEi = f("NotAfter", &isF5I, nil, nil, kt, &eoyEi)
+var sN9H6 = f("NotBefore", &isF5I, nil, nil, kt, &eN9H6)
+var sww33 = s(&iww33, &mww33, nil, kT, &eww33)
+var sYJkN = f("CertificateArn", &ic9eP, nil, nil, ks, &eYJkN)
+var ssZHl = f("Tags", &ivT8A, &mvT8A, nil, kL, &esZHl)
+var sFHVH = s(&iFHVH, &mFHVH, nil, kT, &eFHVH)
+var s6k4y = f("IdempotencyToken", &pString, nil, nil, ks, &e6k4y)
+var sezbP = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eezbP)
+var sUc4j = f("DomainName", &ivlIr, nil, nil, ks, &eUc4j)
+var sQdHt = f("PrevalidationOptions", &icAPn, &mcAPn, nil, kU, &eQdHt)
+var sBSxz = f("Tags", &ivT8A, &mvT8A, nil, kL, &eBSxz)
+var stciZ = s(&itciZ, &mtciZ, nil, kT, &etciZ)
+var slkdk = f("AcmeDomainValidationArn", &iUnoq, nil, nil, ks, &elkdk)
+var sATJg = s(&iATJg, &mATJg, nil, kT, &eATJg)
+var sOWX8 = f("IdempotencyToken", &pString, nil, nil, ks, &eOWX8)
+var swIKv = f("AuthorizationBehavior", &iiMFn, &miMFn, nil, ke, &ewIKv)
+var s01EU = f("Contact", &iVTyA, &mVTyA, nil, ke, &e01EU)
+var sEPdc = f("CertificateAuthority", &iU1VD, &mU1VD, nil, kU, &eEPdc)
+var spcQ3 = f("Tags", &ivT8A, &mvT8A, nil, kL, &epcQ3)
+var sTbjI = f("CertificateTags", &ivT8A, &mvT8A, nil, kL, &eTbjI)
+var sFIhT = s(&iFIhT, &mFIhT, nil, kT, &eFIhT)
+var sOE25 = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eOE25)
+var sTYBT = s(&iTYBT, &mTYBT, nil, kT, &eTYBT)
+var sJNbP = f("IdempotencyToken", &pString, nil, nil, ks, &eJNbP)
+var sW8fE = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eW8fE)
+var sF9bl = f("RoleArn", &iRsV6, nil, nil, ks, &eF9bl)
+var spZru = f("Expiration", &iHzbs, &mHzbs, nil, kT, &epZru)
+var sou0s = f("Tags", &ivT8A, &mvT8A, nil, kL, &eou0s)
+var soOKE = s(&ioOKE, &moOKE, nil, kT, &eoOKE)
+var sZOE4 = f("ExternalAccountBinding", &icam5, &mcam5, nil, kT, &eZOE4)
+var sjFts = s(&ijFts, &mjFts, nil, kT, &ejFts)
+var sKLdo = f("AcmeDomainValidationArn", &iUnoq, nil, nil, ks, &eKLdo)
+var swGT2 = s(&iwGT2, &mwGT2, nil, kT, &ewGT2)
+var sqRrc = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eqRrc)
+var sKngl = s(&iKngl, &mKngl, nil, kT, &eKngl)
+var sxShm = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &exShm)
+var sINqt = s(&iINqt, &mINqt, nil, kT, &eINqt)
+var sFB1t = f("CertificateArn", &ic9eP, nil, nil, ks, &eFB1t)
+var sIOlv = s(&iIOlv, &mIOlv, nil, kT, &eIOlv)
+var sFdw6 = f("CertificateAuthorityArn", &iEGvZ, nil, nil, ks, &eFdw6)
+var s1lYA = f("PermanentDeletionTimeInDays", &pInteger, nil, nil, ki, &e1lYA)
+var smzP1 = s(&imzP1, nil, nil, kT, &emzP1)
+var skuR3 = s(&ikuR3, &mkuR3, nil, kT, &ekuR3)
+var sGBtQ = f("CertificateArn", &iyHhX, nil, nil, ks, &eGBtQ)
+var sXO9r = s(&iXO9r, nil, nil, kT, &eXO9r)
+var sp41B = s(&ip41B, &mp41B, nil, kT, &ep41B)
+var skLlL = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &ekLlL)
+var sb7d2 = f("AccountUrl", &pString, nil, nil, ks, &eb7d2)
+var s1jSm = s(&i1jSm, &m1jSm, nil, kT, &e1jSm)
+var sZgQ1 = f("AcmeAccount", &iKCJi, &mKCJi, nil, kT, &eZgQ1)
+var s6Az1 = s(&i6Az1, &m6Az1, nil, kT, &e6Az1)
+var sjYAl = f("AcmeDomainValidationArn", &iUnoq, nil, nil, ks, &ejYAl)
+var syBXX = s(&iyBXX, &myBXX, nil, kT, &eyBXX)
+var sJvYh = f("AcmeDomainValidation", &iEBAa, &mEBAa, nil, kT, &eJvYh)
+var sOhIy = s(&iOhIy, &mOhIy, nil, kT, &eOhIy)
+var sc1iT = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &ec1iT)
+var sRY1k = s(&iRY1k, &mRY1k, nil, kT, &eRY1k)
+var scTZd = f("AcmeEndpoint", &iRI5K, &mRI5K, nil, kT, &ecTZd)
+var s6l3H = s(&i6l3H, &m6l3H, nil, kT, &e6l3H)
+var sbBCH = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &ebBCH)
+var sM9gl = s(&iM9gl, &mM9gl, nil, kT, &eM9gl)
+var sCEui = f("ExternalAccountBinding", &icam5, &mcam5, nil, kT, &eCEui)
+var svVWh = s(&ivVWh, &mvVWh, nil, kT, &evVWh)
+var sM8lW = f("CertificateArn", &ic9eP, nil, nil, ks, &eM8lW)
+var sTWEn = s(&iTWEn, &mTWEn, nil, kT, &eTWEn)
+var s03WA = f("Certificate", &iBpZM, &mBpZM, nil, kT, &e03WA)
+var sUvbo = s(&iUvbo, &mUvbo, nil, kT, &eUvbo)
+var spCcd = f("CertificateArn", &ic9eP, nil, nil, ks, &epCcd)
+var soSDi = f("Passphrase", &iAVUW, nil, &t2, kb, &eoSDi)
+var sO0iZ = s(&iO0iZ, &mO0iZ, nil, kT, &eO0iZ)
+var sgPC2 = f("Certificate", &iL9UY, nil, nil, ks, &egPC2)
+var sNY3U = f("CertificateChain", &iprYf, nil, nil, ks, &eNY3U)
+var scwxd = f("PrivateKey", &isOeM, nil, &t2, ks, &ecwxd)
+var sBIsN = s(&iBIsN, &mBIsN, nil, kT, &eBIsN)
+var sLAFz = f("ExpiryEvents", &ilqRi, &mlqRi, nil, kT, &eLAFz)
+var ssjDQ = s(&isjDQ, &msjDQ, nil, kT, &esjDQ)
+var ss4pJ = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &es4pJ)
+var sviW2 = s(&iviW2, &mviW2, nil, kT, &eviW2)
+var sdvB9 = f("KeyId", &pString, nil, nil, ks, &edvB9)
+var sOokl = f("MacKey", &iDMEQ, nil, &t2, ks, &eOokl)
+var sRWT7 = s(&iRWT7, &mRWT7, nil, kT, &eRWT7)
+var s4mkf = f("CertificateArn", &ic9eP, nil, nil, ks, &e4mkf)
+var s3Smj = s(&i3Smj, &m3Smj, nil, kT, &e3Smj)
+var sakfv = f("Certificate", &iL9UY, nil, nil, ks, &eakfv)
+var sGkML = f("CertificateChain", &iprYf, nil, nil, ks, &eGkML)
+var sEZ8q = s(&iEZ8q, nil, nil, kT, &eEZ8q)
+var sIH0x = s(&iIH0x, &mIH0x, nil, kT, &eIH0x)
+var sCqCh = f("Configuration", &iukvP, &mukvP, nil, kT, &eCqCh)
+var sBFz2 = s(&iBFz2, &mBFz2, nil, kT, &eBFz2)
+var skePI = f("RequestedAggregates", &iu3NX, &mu3NX, nil, kL, &ekePI)
+var sKxcZ = s(&iKxcZ, &mKxcZ, nil, kT, &eKxcZ)
+var sadp2 = f("CertificateCount", &pLong, nil, nil, kl, &eadp2)
+var sU39Z = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eU39Z)
+var sEQtH = f("Aggregates", &ihjj1, &mhjj1, nil, kL, &eEQtH)
+var sZ6Pa = s(&iZ6Pa, &mZ6Pa, nil, kT, &eZ6Pa)
+var siekg = f("CertificateArn", &ic9eP, nil, nil, ks, &eiekg)
+var s5FpA = f("Certificate", &i7v80, nil, nil, kb, &e5FpA)
+var sQWhp = f("PrivateKey", &iZm4U, nil, &t2, kb, &eQWhp)
+var sQnr1 = f("CertificateChain", &iUN9C, nil, nil, kb, &eQnr1)
+var sHiHe = f("Tags", &ivT8A, &mvT8A, nil, kL, &eHiHe)
+var s4wV8 = s(&i4wV8, &m4wV8, nil, kT, &e4wV8)
+var sm3IO = f("CertificateArn", &ic9eP, nil, nil, ks, &em3IO)
+var s7QBT = s(&i7QBT, &m7QBT, nil, kT, &e7QBT)
+var sZe4C = f("NextToken", &pString, nil, nil, ks, &eZe4C)
+var s2RDB = f("MaxResults", &pInteger, nil, nil, ki, &e2RDB)
+var satCZ = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eatCZ)
+var sMEqg = s(&iMEqg, &mMEqg, nil, kT, &eMEqg)
+var sMsE2 = f("AcmeAccounts", &iKdAF, &mKdAF, nil, kL, &eMsE2)
+var sNtTQ = f("NextToken", &pString, nil, nil, ks, &eNtTQ)
+var ss88c = s(&is88c, &ms88c, nil, kT, &es88c)
+var sik1W = f("NextToken", &pString, nil, nil, ks, &eik1W)
+var ssojF = f("MaxResults", &pInteger, nil, nil, ki, &esojF)
+var scXXA = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &ecXXA)
+var s6MLQ = s(&i6MLQ, &m6MLQ, nil, kT, &e6MLQ)
+var sNv4m = f("AcmeDomainValidations", &iSrNx, &mSrNx, nil, kL, &eNv4m)
+var sMDTP = f("NextToken", &pString, nil, nil, ks, &eMDTP)
+var s5Eww = s(&i5Eww, &m5Eww, nil, kT, &e5Eww)
+var sYLl4 = f("NextToken", &pString, nil, nil, ks, &eYLl4)
+var sLYx6 = f("MaxResults", &pInteger, nil, nil, ki, &eLYx6)
+var sFFE2 = s(&iFFE2, &mFFE2, nil, kT, &eFFE2)
+var slG7z = f("AcmeEndpoints", &iEgGm, &mEgGm, nil, kL, &elG7z)
+var sTeBG = f("NextToken", &pString, nil, nil, ks, &eTeBG)
+var sDHP2 = s(&iDHP2, &mDHP2, nil, kT, &eDHP2)
+var s9Akz = f("NextToken", &pString, nil, nil, ks, &e9Akz)
+var s7Hvk = f("MaxResults", &pInteger, nil, nil, ki, &e7Hvk)
+var sXPHr = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eXPHr)
+var s7Bf9 = s(&i7Bf9, &m7Bf9, nil, kT, &e7Bf9)
+var s9NZi = f("ExternalAccountBindings", &iX9NL, &mX9NL, nil, kL, &e9NZi)
+var saNAV = f("NextToken", &pString, nil, nil, ks, &eaNAV)
+var s73EK = s(&i73EK, &m73EK, nil, kT, &e73EK)
+var syQrq = f("CertificateArn", &iWrKr, nil, nil, ks, &eyQrq)
+var s1bCx = f("NextToken", &iEW8R, nil, nil, ks, &e1bCx)
+var szGQY = f("MaxItems", &iW6iw, nil, nil, ki, &ezGQY)
+var sHnf2 = s(&iHnf2, &mHnf2, nil, kT, &eHnf2)
+var sNqFq = f("DomainValidationSummaryList", &iUSfy, &mUSfy, nil, kL, &eNqFq)
+var suZbk = f("NextToken", &iEW8R, nil, nil, ks, &euZbk)
+var spAOy = s(&ipAOy, &mpAOy, nil, kT, &epAOy)
+var sHdCu = f("CertificateStatuses", &ibpPa, &mbpPa, nil, kL, &eHdCu)
+var sb48q = f("CertificateKeyPairOrigins", &i6CPo, &m6CPo, nil, kL, &eb48q)
+var sBlXN = f("RootHierarchyTypes", &ihyjh, &mhyjh, nil, kL, &eBlXN)
+var s4aHj = f("Includes", &ii65E, &mi65E, nil, kT, &e4aHj)
+var sTr3a = f("NextToken", &iEW8R, nil, nil, ks, &eTr3a)
+var sti5b = f("MaxItems", &iW6iw, nil, nil, ki, &eti5b)
+var sxF4Q = f("SortBy", &itDef, &mtDef, nil, ke, &exF4Q)
+var s9hHI = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &e9hHI)
+var sumKM = s(&iumKM, &mumKM, nil, kT, &eumKM)
+var skkqE = f("NextToken", &iEW8R, nil, nil, ks, &ekkqE)
+var s90L0 = f("CertificateSummaryList", &iaS0V, &maS0V, nil, kL, &e90L0)
+var sMtY2 = s(&iMtY2, &mMtY2, nil, kT, &eMtY2)
+var sLF39 = f("CertificateIdentifier", &iMEIt, nil, nil, ks, &eLF39)
+var sXZuP = f("Severity", &iOPna, &mOPna, nil, ke, &eXZuP)
+var sYWHK = f("MaxResults", &pInteger, nil, nil, ki, &eYWHK)
+var sxGr9 = f("NextToken", &pString, nil, nil, ks, &exGr9)
+var sSCfu = s(&iSCfu, &mSCfu, nil, kT, &eSCfu)
+var syKWC = f("Findings", &iZe2V, &mZe2V, nil, kL, &eyKWC)
+var stQ23 = f("HighestFindingSeverity", &if4fj, &mf4fj, nil, ke, &etQ23)
+var sNKMx = f("NextToken", &pString, nil, nil, ks, &eNKMx)
+var s1w0I = f("TotalCount", &pLong, nil, nil, kl, &e1w0I)
+var sSrzA = f("TotalCountRelation", &i8OUC, &m8OUC, nil, ke, &eSrzA)
+var sMNsL = s(&iMNsL, &mMNsL, nil, kT, &eMNsL)
+var s6xWY = f("CertificateIdentifier", &iMEIt, nil, nil, ks, &e6xWY)
+var siYbG = f("MaxResults", &pInteger, nil, nil, ki, &eiYbG)
+var sTUxr = f("NextToken", &pString, nil, nil, ks, &eTUxr)
+var sNPSZ = s(&iNPSZ, &mNPSZ, nil, kT, &eNPSZ)
+var sJtDM = f("RelatedResources", &iqqzo, &mqqzo, nil, kL, &eJtDM)
+var se01r = f("NextToken", &pString, nil, nil, ks, &ee01r)
+var sdn0X = f("TotalCount", &pLong, nil, nil, kl, &edn0X)
+var srIg6 = f("TotalCountRelation", &i8OUC, &m8OUC, nil, ke, &erIg6)
+var s00bA = s(&i00bA, &m00bA, nil, kT, &e00bA)
+var sdm7h = f("CertificateIdentifier", &iMEIt, nil, nil, ks, &edm7h)
+var sZSUl = f("MaxResults", &pInteger, nil, nil, ki, &eZSUl)
+var s9hSv = f("NextToken", &pString, nil, nil, ks, &e9hSv)
+var s9Huy = s(&i9Huy, &m9Huy, nil, kT, &e9Huy)
+var s6wzT = f("Usages", &iL5ar, &mL5ar, nil, kL, &e6wzT)
+var sJt4X = f("NextToken", &pString, nil, nil, ks, &eJt4X)
+var sNWZc = f("TotalCount", &pLong, nil, nil, kl, &eNWZc)
+var sq46G = f("TotalCountRelation", &i8OUC, &m8OUC, nil, ke, &eq46G)
+var seXcX = s(&ieXcX, &meXcX, nil, kT, &eeXcX)
+var srFnk = f("CertificateArn", &ic9eP, nil, nil, ks, &erFnk)
+var slIax = s(&ilIax, &mlIax, nil, kT, &elIax)
+var sFaNI = f("Tags", &ivT8A, &mvT8A, nil, kL, &eFaNI)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s2KsS = s(&i2KsS, &m2KsS, nil, kT, &e2KsS)
+var sDAjR = f("ExpiryEvents", &ilqRi, &mlqRi, nil, kT, &eDAjR)
+var sH3lY = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eH3lY)
+var sej3f = s(&iej3f, &mej3f, nil, kT, &eej3f)
+var skXsX = f("RegionalScope", &iRU6z, &mRU6z, nil, kT, &ekXsX)
+var sKpq9 = f("AccountScope", &iMev1, &mMev1, nil, kT, &eKpq9)
+var s9nvb = f("DataRetentionDays", &pInteger, nil, nil, ki, &e9nvb)
+var shv31 = f("Status", &iKVkA, &mKVkA, nil, ke, &ehv31)
+var sah6v = f("LifecycleManagement", &iZcT9, &mZcT9, nil, kT, &eah6v)
+var sLTc8 = f("ExpiryNotification", &i8FjY, &m8FjY, nil, kT, &eLTc8)
+var s7E8N = f("InventoryTier", &iB1gT, &mB1gT, nil, ke, &e7E8N)
+var shNA8 = s(&ihNA8, &mhNA8, nil, kT, &ehNA8)
+var sgTMG = f("Configuration", &iukvP, &mukvP, nil, kT, &egTMG)
+var siaJK = s(&iiaJK, &miaJK, nil, kT, &eiaJK)
+var sRUZd = f("CertificateArn", &ic9eP, nil, nil, ks, &eRUZd)
+var smtRB = f("Tags", &ivT8A, &mvT8A, nil, kL, &emtRB)
+var slwYR = s(&ilwYR, &mlwYR, nil, kT, &elwYR)
+var smvdd = f("CertificateArn", &ic9eP, nil, nil, ks, &emvdd)
+var seRBk = s(&ieRBk, &meRBk, nil, kT, &eeRBk)
+var sfmjY = f("CertificateArn", &iyHhX, nil, nil, ks, &efmjY)
+var sM2dj = s(&iM2dj, nil, nil, kT, &eM2dj)
+var sZvFC = s(&iZvFC, &mZvFC, nil, kT, &eZvFC)
+var sgFrJ = f("DomainName", &iMxOB, nil, nil, ks, &egFrJ)
+var sW7wp = f("ValidationMethod", &ie2D2, &me2D2, nil, ke, &eW7wp)
+var somM8 = f("SubjectAlternativeNames", &iDVC0, &mDVC0, nil, kL, &eomM8)
+var s7GIJ = f("IdempotencyToken", &ieXvk, nil, nil, ks, &e7GIJ)
+var sUPqy = f("DomainValidationOptions", &ilQUJ, &mlQUJ, nil, kL, &eUPqy)
+var sbvuE = f("Options", &iOvhu, &mOvhu, nil, kT, &ebvuE)
+var soRq1 = f("CertificateAuthorityArn", &i8xwy, nil, nil, ks, &eoRq1)
+var samxq = f("Tags", &ivT8A, &mvT8A, nil, kL, &eamxq)
+var s0JsE = f("KeyAlgorithm", &iLmuH, &mLmuH, nil, ke, &e0JsE)
+var svksC = f("ManagedBy", &ibiXx, &mbiXx, nil, ke, &evksC)
+var svIaC = f("CertificateUsage", &iDD7A, &mDD7A, nil, ke, &evIaC)
+var sze9q = f("RootHierarchyType", &iVQsZ, &mVQsZ, nil, ke, &eze9q)
+var s76Ii = s(&i76Ii, &m76Ii, nil, kT, &e76Ii)
+var shx1Q = f("CertificateArn", &ic9eP, nil, nil, ks, &ehx1Q)
+var sn4f1 = s(&in4f1, &mn4f1, nil, kT, &en4f1)
+var ssV3C = f("CertificateArn", &ic9eP, nil, nil, ks, &esV3C)
+var sUx3n = f("Domain", &iMxOB, nil, nil, ks, &eUx3n)
+var sCPer = f("ValidationDomain", &iMxOB, nil, nil, ks, &eCPer)
+var syvVF = s(&iyvVF, &myvVF, nil, kT, &eyvVF)
+var sC5v0 = f("CertificateAuthorityArn", &iEGvZ, nil, nil, ks, &eC5v0)
+var s5vJW = s(&i5vJW, nil, nil, kT, &e5vJW)
+var sclqS = s(&iclqS, &mclqS, nil, kT, &eclqS)
+var sudi4 = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eudi4)
+var s80Xf = f("AccountUrl", &pString, nil, nil, ks, &e80Xf)
+var sr1qE = s(&ir1qE, &mr1qE, nil, kT, &er1qE)
+var sFV8G = f("AcmeExternalAccountBindingArn", &ijdWX, nil, nil, ks, &eFV8G)
+var sAWRt = s(&iAWRt, &mAWRt, nil, kT, &eAWRt)
+var skCGC = f("CertificateArn", &ic9eP, nil, nil, ks, &ekCGC)
+var sYNSi = f("RevocationReason", &iHZzi, &mHZzi, nil, ke, &eYNSi)
+var seBKl = s(&ieBKl, &meBKl, nil, kT, &eeBKl)
+var sSHLr = f("CertificateArn", &ic9eP, nil, nil, ks, &eSHLr)
+var s9dAk = s(&i9dAk, &m9dAk, nil, kT, &e9dAk)
+var sM7Yo = f("CertificateArn", &iyHhX, nil, nil, ks, &eM7Yo)
+var sQevx = f("RevocationReason", &i9uhB, &m9uhB, nil, ke, &eQevx)
+var s8Q1d = s(&i8Q1d, &m8Q1d, nil, kT, &e8Q1d)
+var sYso1 = f("CertificateArn", &iyHhX, nil, nil, ks, &eYso1)
+var sclVn = s(&iclVn, &mclVn, nil, kT, &eclVn)
+var sisaJ = f("CertificateAuthorityArn", &iEGvZ, nil, nil, ks, &eisaJ)
+var so43q = f("CertificateSerial", &ifZwR, nil, nil, ks, &eo43q)
+var sBTKC = f("RevocationReason", &iuHWI, &muHWI, nil, ke, &eBTKC)
+var s1FGO = s(&i1FGO, nil, nil, kT, &e1FGO)
+var sYfwG = s(&iYfwG, &mYfwG, nil, kT, &eYfwG)
+var sIs9B = f("FilterStatement", &ivUv3, &mvUv3, nil, kU, &eIs9B)
+var sccB4 = f("MaxResults", &iUiga, nil, nil, ki, &eccB4)
+var sKtH1 = f("NextToken", &iEW8R, nil, nil, ks, &eKtH1)
+var sf5kW = f("SortBy", &iTLna, &mTLna, nil, ke, &ef5kW)
+var si24r = f("SortOrder", &icuSf, &mcuSf, nil, ke, &ei24r)
+var s3Isp = s(&i3Isp, &m3Isp, nil, kT, &e3Isp)
+var seAdo = f("Results", &iLig2, &mLig2, nil, kL, &eeAdo)
+var sJ9rn = f("NextToken", &iEW8R, nil, nil, ks, &eJ9rn)
+var sawnj = s(&iawnj, &mawnj, nil, kT, &eawnj)
+var sqh4d = f("Filter", &ivNVt, &mvNVt, nil, kU, &eqh4d)
+var svmnA = f("SortBy", &ipQUL, &mpQUL, nil, ke, &evmnA)
+var s9zTZ = f("SortOrder", &itK7C, &mtK7C, nil, ke, &e9zTZ)
+var sZCgI = f("MaxResults", &pInteger, nil, nil, ki, &eZCgI)
+var sWeHL = f("NextToken", &pString, nil, nil, ks, &eWeHL)
+var sri30 = s(&iri30, &mri30, nil, kT, &eri30)
+var sQbPy = f("Certificates", &iuVAh, &muVAh, nil, kL, &eQbPy)
+var s4BDr = f("NextToken", &pString, nil, nil, ks, &e4BDr)
+var sQV73 = f("TotalCount", &pLong, nil, nil, kl, &eQV73)
+var s7Dxf = f("TotalCountRelation", &i8OUC, &m8OUC, nil, ke, &e7Dxf)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var spLSb = s(&ipLSb, &mpLSb, nil, kT, &epLSb)
+var szOpC = f("AcmeDomainValidationArn", &iUnoq, nil, nil, ks, &ezOpC)
+var sk2ZD = f("PrevalidationOptions", &icAPn, &mcAPn, nil, kU, &ek2ZD)
+var sHHXa = s(&iHHXa, &mHHXa, nil, kT, &eHHXa)
+var sViH5 = f("AcmeEndpointArn", &igfAl, nil, nil, ks, &eViH5)
+var sXOlc = f("AuthorizationBehavior", &iiMFn, &miMFn, nil, ke, &eXOlc)
+var ssdWs = f("Contact", &iVTyA, &mVTyA, nil, ke, &esdWs)
+var sZy4o = f("CertificateAuthority", &iU1VD, &mU1VD, nil, kU, &eZy4o)
+var sPXl4 = s(&iPXl4, &mPXl4, nil, kT, &ePXl4)
+var s6VqT = f("CertificateArn", &ic9eP, nil, nil, ks, &e6VqT)
+var sbfXg = f("Options", &iOvhu, &mOvhu, nil, kT, &ebfXg)
+var sdBqX = s(&idBqX, &mdBqX, nil, kT, &edBqX)
+var sAlpd = f("CertificateAuthorityArn", &iEGvZ, nil, nil, ks, &eAlpd)
+var sgtXj = f("Status", &i4Gre, &m4Gre, nil, ke, &egtXj)
+var s63Il = f("RevocationConfiguration", &iIMmc, &mIMmc, nil, kT, &e63Il)
+var s4GWe = s(&i4GWe, nil, nil, kT, &e4GWe)
+var sUx9p = s(&iUx9p, &mUx9p, nil, kT, &eUx9p)
+var sVkp6 = f("CertificateArn", &iyHhX, nil, nil, ks, &eVkp6)
+var sjSdE = f("Options", &irExt, &mrExt, nil, kT, &ejSdE)
+var sVHPt = s(&iVHPt, nil, nil, kT, &eVHPt)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sCertificateFilterStatement_Not = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Not", ID: &iCertificateFilterStatement, Members: &mCertificateFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eCertificateFilterStatement_Not})
-	s_CertificateFilterStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateFilterStatement, Members: &mCertificateFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &e_CertificateFilterStatementList_member})
-	sInventoryFilterStatement_Not = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Not", ID: &iInventoryFilterStatement, Members: &mInventoryFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &eInventoryFilterStatement_Not})
-	s_InventoryFilterStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInventoryFilterStatement, Members: &mInventoryFilterStatement, Type: smithy.ShapeTypeUnion, Ext: &e_InventoryFilterStatementList_member})
+	ssLch = f("Not", &ivUv3, &mvUv3, nil, kU, &esLch)
+	sxZIJ = f("member", &ivUv3, &mvUv3, nil, kU, &exZIJ)
+	sIlfg = f("Not", &ivNVt, &mvNVt, nil, kU, &eIlfg)
+	sSROU = f("member", &ivNVt, &mvNVt, nil, kU, &eSROU)
 }
 
-var AddTagsToCertificate = &sAddTagsToCertificate
+var AddTagsToCertificate = &sPurT
 
-var CreateAcmeDomainValidation = &sCreateAcmeDomainValidation
+var CreateAcmeDomainValidation = &sHGg4
 
-var CreateAcmeEndpoint = &sCreateAcmeEndpoint
+var CreateAcmeEndpoint = &sQbgV
 
-var CreateAcmeExternalAccountBinding = &sCreateAcmeExternalAccountBinding
+var CreateAcmeExternalAccountBinding = &svpSH
 
-var DeleteAcmeDomainValidation = &sDeleteAcmeDomainValidation
+var DeleteAcmeDomainValidation = &sOBWN
 
-var DeleteAcmeEndpoint = &sDeleteAcmeEndpoint
+var DeleteAcmeEndpoint = &scLWk
 
-var DeleteAcmeExternalAccountBinding = &sDeleteAcmeExternalAccountBinding
+var DeleteAcmeExternalAccountBinding = &sd9IV
 
-var DeleteCertificate = &sDeleteCertificate
+var DeleteCertificate = &sPjBc
 
-var DeleteMemberCertificate = &sDeleteMemberCertificate
+var DeleteMemberCertificate = &sFYWm
 
-var DeleteMemberCertificateAuthority = &sDeleteMemberCertificateAuthority
+var DeleteMemberCertificateAuthority = &swl1i
 
-var DescribeAcmeAccount = &sDescribeAcmeAccount
+var DescribeAcmeAccount = &sVdLO
 
-var DescribeAcmeDomainValidation = &sDescribeAcmeDomainValidation
+var DescribeAcmeDomainValidation = &sK7Mo
 
-var DescribeAcmeEndpoint = &sDescribeAcmeEndpoint
+var DescribeAcmeEndpoint = &sWW1A
 
-var DescribeAcmeExternalAccountBinding = &sDescribeAcmeExternalAccountBinding
+var DescribeAcmeExternalAccountBinding = &sofKm
 
-var DescribeCertificate = &sDescribeCertificate
+var DescribeCertificate = &saDSW
 
-var ExportCertificate = &sExportCertificate
+var ExportCertificate = &sTOVh
 
-var GetAccountConfiguration = &sGetAccountConfiguration
+var GetAccountConfiguration = &sAHzL
 
-var GetAcmeExternalAccountBindingCredentials = &sGetAcmeExternalAccountBindingCredentials
+var GetAcmeExternalAccountBindingCredentials = &sercQ
 
-var GetCertificate = &sGetCertificate
+var GetCertificate = &sIrln
 
-var GetInventoryConfiguration = &sGetInventoryConfiguration
+var GetInventoryConfiguration = &sSj6o
 
-var GetInventoryInsights = &sGetInventoryInsights
+var GetInventoryInsights = &s1TT1
 
-var ImportCertificate = &sImportCertificate
+var ImportCertificate = &sUJpe
 
-var ListAcmeAccounts = &sListAcmeAccounts
+var ListAcmeAccounts = &sTBNS
 
-var ListAcmeDomainValidations = &sListAcmeDomainValidations
+var ListAcmeDomainValidations = &sqYZV
 
-var ListAcmeEndpoints = &sListAcmeEndpoints
+var ListAcmeEndpoints = &scdXq
 
-var ListAcmeExternalAccountBindings = &sListAcmeExternalAccountBindings
+var ListAcmeExternalAccountBindings = &sVcw2
 
-var ListCertificateDomainValidations = &sListCertificateDomainValidations
+var ListCertificateDomainValidations = &sm5Aj
 
-var ListCertificates = &sListCertificates
+var ListCertificates = &sgfHD
 
-var ListInventoryFindings = &sListInventoryFindings
+var ListInventoryFindings = &s1Rkq
 
-var ListInventoryRelatedResources = &sListInventoryRelatedResources
+var ListInventoryRelatedResources = &sqKaw
 
-var ListInventoryUsages = &sListInventoryUsages
+var ListInventoryUsages = &sRgIZ
 
-var ListTagsForCertificate = &sListTagsForCertificate
+var ListTagsForCertificate = &shud3
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var PutAccountConfiguration = &sPutAccountConfiguration
+var PutAccountConfiguration = &siHzf
 
-var PutInventoryConfiguration = &sPutInventoryConfiguration
+var PutInventoryConfiguration = &swMvt
 
-var RemoveTagsFromCertificate = &sRemoveTagsFromCertificate
+var RemoveTagsFromCertificate = &sZBvD
 
-var RenewCertificate = &sRenewCertificate
+var RenewCertificate = &sUrLA
 
-var RenewMemberCertificate = &sRenewMemberCertificate
+var RenewMemberCertificate = &srnwo
 
-var RequestCertificate = &sRequestCertificate
+var RequestCertificate = &sE8lN
 
-var ResendValidationEmail = &sResendValidationEmail
+var ResendValidationEmail = &s7IVj
 
-var RestoreMemberCertificateAuthority = &sRestoreMemberCertificateAuthority
+var RestoreMemberCertificateAuthority = &sHgBR
 
-var RevokeAcmeAccount = &sRevokeAcmeAccount
+var RevokeAcmeAccount = &sHLX7
 
-var RevokeAcmeExternalAccountBinding = &sRevokeAcmeExternalAccountBinding
+var RevokeAcmeExternalAccountBinding = &sd0Qo
 
-var RevokeCertificate = &sRevokeCertificate
+var RevokeCertificate = &saUx4
 
-var RevokeMemberCertificate = &sRevokeMemberCertificate
+var RevokeMemberCertificate = &syd9K
 
-var RevokeMemberIssuedCertificate = &sRevokeMemberIssuedCertificate
+var RevokeMemberIssuedCertificate = &s7joY
 
-var SearchCertificates = &sSearchCertificates
+var SearchCertificates = &scBuE
 
-var SearchInventory = &sSearchInventory
+var SearchInventory = &syNDt
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateAcmeDomainValidation = &sUpdateAcmeDomainValidation
-
-var UpdateAcmeEndpoint = &sUpdateAcmeEndpoint
-
-var UpdateCertificateOptions = &sUpdateCertificateOptions
-
-var UpdateMemberCertificateAuthority = &sUpdateMemberCertificateAuthority
-
-var UpdateMemberCertificateOptions = &sUpdateMemberCertificateOptions
-
-var _CertificateManager = &s_CertificateManager
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AccountId = &s_AccountId
-
-var _AccountIdList = &s_AccountIdList
-var _AccountIdList_member = &s_AccountIdList_member
-
-var AccountScope = &sAccountScope
-var AccountScope_Mode = &sAccountScope_Mode
-var AccountScope_OrganizationalUnitIds = &sAccountScope_OrganizationalUnitIds
-var AccountScope_AccountIds = &sAccountScope_AccountIds
-
-var AccountScopeMode = &sAccountScopeMode
-var AccountScopeMode_ALL_ACCOUNTS = &sAccountScopeMode_ALL_ACCOUNTS
-var AccountScopeMode_INCLUDE = &sAccountScopeMode_INCLUDE
-var AccountScopeMode_EXCLUDE = &sAccountScopeMode_EXCLUDE
-
-var AcmCertificateArnMatch = &sAcmCertificateArnMatch
-var AcmCertificateArnMatch_CURRENT = &sAcmCertificateArnMatch_CURRENT
-var AcmCertificateArnMatch_ANY = &sAcmCertificateArnMatch_ANY
-
-var AcmCertificateArnPredicate = &sAcmCertificateArnPredicate
-var AcmCertificateArnPredicate_Value = &sAcmCertificateArnPredicate_Value
-var AcmCertificateArnPredicate_Match = &sAcmCertificateArnPredicate_Match
-
-var AcmCertificateExport = &sAcmCertificateExport
-var AcmCertificateExport_ENABLED = &sAcmCertificateExport_ENABLED
-var AcmCertificateExport_DISABLED = &sAcmCertificateExport_DISABLED
-
-var AcmCertificateKeyPairOrigin = &sAcmCertificateKeyPairOrigin
-var AcmCertificateKeyPairOrigin_AWS_MANAGED = &sAcmCertificateKeyPairOrigin_AWS_MANAGED
-var AcmCertificateKeyPairOrigin_ACME = &sAcmCertificateKeyPairOrigin_ACME
-var AcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED = &sAcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED
-
-var AcmCertificateManagedBy = &sAcmCertificateManagedBy
-var AcmCertificateManagedBy_CLOUDFRONT = &sAcmCertificateManagedBy_CLOUDFRONT
-
-var AcmCertificateMetadata = &sAcmCertificateMetadata
-var AcmCertificateMetadata_CreatedAt = &sAcmCertificateMetadata_CreatedAt
-var AcmCertificateMetadata_Exported = &sAcmCertificateMetadata_Exported
-var AcmCertificateMetadata_ImportedAt = &sAcmCertificateMetadata_ImportedAt
-var AcmCertificateMetadata_InUse = &sAcmCertificateMetadata_InUse
-var AcmCertificateMetadata_IssuedAt = &sAcmCertificateMetadata_IssuedAt
-var AcmCertificateMetadata_RenewalEligibility = &sAcmCertificateMetadata_RenewalEligibility
-var AcmCertificateMetadata_RevokedAt = &sAcmCertificateMetadata_RevokedAt
-var AcmCertificateMetadata_Status = &sAcmCertificateMetadata_Status
-var AcmCertificateMetadata_RenewalStatus = &sAcmCertificateMetadata_RenewalStatus
-var AcmCertificateMetadata_Type = &sAcmCertificateMetadata_Type
-var AcmCertificateMetadata_ExportOption = &sAcmCertificateMetadata_ExportOption
-var AcmCertificateMetadata_ManagedBy = &sAcmCertificateMetadata_ManagedBy
-var AcmCertificateMetadata_ValidationMethod = &sAcmCertificateMetadata_ValidationMethod
-var AcmCertificateMetadata_CertificateKeyPairOrigin = &sAcmCertificateMetadata_CertificateKeyPairOrigin
-var AcmCertificateMetadata_AcmeEndpointArn = &sAcmCertificateMetadata_AcmeEndpointArn
-var AcmCertificateMetadata_AcmeAccountId = &sAcmCertificateMetadata_AcmeAccountId
-var AcmCertificateMetadata_CertificateUsage = &sAcmCertificateMetadata_CertificateUsage
-var AcmCertificateMetadata_RootHierarchyType = &sAcmCertificateMetadata_RootHierarchyType
-
-var AcmCertificateMetadataFilter = &sAcmCertificateMetadataFilter
-var AcmCertificateMetadataFilter_Status = &sAcmCertificateMetadataFilter_Status
-var AcmCertificateMetadataFilter_RenewalStatus = &sAcmCertificateMetadataFilter_RenewalStatus
-var AcmCertificateMetadataFilter_Type = &sAcmCertificateMetadataFilter_Type
-var AcmCertificateMetadataFilter_InUse = &sAcmCertificateMetadataFilter_InUse
-var AcmCertificateMetadataFilter_Exported = &sAcmCertificateMetadataFilter_Exported
-var AcmCertificateMetadataFilter_ExportOption = &sAcmCertificateMetadataFilter_ExportOption
-var AcmCertificateMetadataFilter_ManagedBy = &sAcmCertificateMetadataFilter_ManagedBy
-var AcmCertificateMetadataFilter_ValidationMethod = &sAcmCertificateMetadataFilter_ValidationMethod
-var AcmCertificateMetadataFilter_CertificateKeyPairOrigin = &sAcmCertificateMetadataFilter_CertificateKeyPairOrigin
-var AcmCertificateMetadataFilter_AcmeEndpointArn = &sAcmCertificateMetadataFilter_AcmeEndpointArn
-var AcmCertificateMetadataFilter_AcmeAccountId = &sAcmCertificateMetadataFilter_AcmeAccountId
-var AcmCertificateMetadataFilter_RootHierarchyType = &sAcmCertificateMetadataFilter_RootHierarchyType
-
-var AcmCertificateOptions = &sAcmCertificateOptions
-var AcmCertificateOptions_Export = &sAcmCertificateOptions_Export
-var AcmCertificateOptions_ValidationMethod = &sAcmCertificateOptions_ValidationMethod
-
-var AcmCertificateStatus = &sAcmCertificateStatus
-var AcmCertificateStatus_PENDING_VALIDATION = &sAcmCertificateStatus_PENDING_VALIDATION
-var AcmCertificateStatus_ISSUED = &sAcmCertificateStatus_ISSUED
-var AcmCertificateStatus_INACTIVE = &sAcmCertificateStatus_INACTIVE
-var AcmCertificateStatus_EXPIRED = &sAcmCertificateStatus_EXPIRED
-var AcmCertificateStatus_VALIDATION_TIMED_OUT = &sAcmCertificateStatus_VALIDATION_TIMED_OUT
-var AcmCertificateStatus_REVOKED = &sAcmCertificateStatus_REVOKED
-var AcmCertificateStatus_FAILED = &sAcmCertificateStatus_FAILED
-
-var AcmCertificateType = &sAcmCertificateType
-var AcmCertificateType_IMPORTED = &sAcmCertificateType_IMPORTED
-var AcmCertificateType_AMAZON_ISSUED = &sAcmCertificateType_AMAZON_ISSUED
-var AcmCertificateType_PRIVATE = &sAcmCertificateType_PRIVATE
-
-var AcmeAccount = &sAcmeAccount
-var AcmeAccount_AccountUrl = &sAcmeAccount_AccountUrl
-var AcmeAccount_PublicKeyThumbprint = &sAcmeAccount_PublicKeyThumbprint
-var AcmeAccount_Status = &sAcmeAccount_Status
-var AcmeAccount_CreatedAt = &sAcmeAccount_CreatedAt
-var AcmeAccount_AcmeExternalAccountBindingArn = &sAcmeAccount_AcmeExternalAccountBindingArn
-var AcmeAccount_Contacts = &sAcmeAccount_Contacts
-
-var _AcmeAccountId = &s_AcmeAccountId
-
-var _AcmeAccountList = &s_AcmeAccountList
-var _AcmeAccountList_member = &s_AcmeAccountList_member
-
-var AcmeAccountStatus = &sAcmeAccountStatus
-var AcmeAccountStatus_VALID = &sAcmeAccountStatus_VALID
-var AcmeAccountStatus_DEACTIVATED = &sAcmeAccountStatus_DEACTIVATED
-var AcmeAccountStatus_REVOKED = &sAcmeAccountStatus_REVOKED
-
-var AcmeAccountSummary = &sAcmeAccountSummary
-var AcmeAccountSummary_AccountUrl = &sAcmeAccountSummary_AccountUrl
-var AcmeAccountSummary_PublicKeyThumbprint = &sAcmeAccountSummary_PublicKeyThumbprint
-var AcmeAccountSummary_Status = &sAcmeAccountSummary_Status
-var AcmeAccountSummary_CreatedAt = &sAcmeAccountSummary_CreatedAt
-var AcmeAccountSummary_AcmeExternalAccountBindingArn = &sAcmeAccountSummary_AcmeExternalAccountBindingArn
-var AcmeAccountSummary_Contacts = &sAcmeAccountSummary_Contacts
-
-var AcmeAuthorizationBehavior = &sAcmeAuthorizationBehavior
-var AcmeAuthorizationBehavior_PRE_APPROVED = &sAcmeAuthorizationBehavior_PRE_APPROVED
-
-var AcmeContact = &sAcmeContact
-var AcmeContact_REQUIRED = &sAcmeContact_REQUIRED
-var AcmeContact_NOT_REQUIRED = &sAcmeContact_NOT_REQUIRED
-
-var AcmeDomainValidation = &sAcmeDomainValidation
-var AcmeDomainValidation_AcmeDomainValidationArn = &sAcmeDomainValidation_AcmeDomainValidationArn
-var AcmeDomainValidation_AcmeEndpointArn = &sAcmeDomainValidation_AcmeEndpointArn
-var AcmeDomainValidation_DomainName = &sAcmeDomainValidation_DomainName
-var AcmeDomainValidation_PrevalidationType = &sAcmeDomainValidation_PrevalidationType
-var AcmeDomainValidation_PrevalidationDetails = &sAcmeDomainValidation_PrevalidationDetails
-var AcmeDomainValidation_Status = &sAcmeDomainValidation_Status
-var AcmeDomainValidation_FailureDetails = &sAcmeDomainValidation_FailureDetails
-var AcmeDomainValidation_CreatedAt = &sAcmeDomainValidation_CreatedAt
-var AcmeDomainValidation_UpdatedAt = &sAcmeDomainValidation_UpdatedAt
-
-var _AcmeDomainValidationArn = &s_AcmeDomainValidationArn
-
-var AcmeDomainValidationFailureReason = &sAcmeDomainValidationFailureReason
-var AcmeDomainValidationFailureReason_ACCESS_DENIED = &sAcmeDomainValidationFailureReason_ACCESS_DENIED
-var AcmeDomainValidationFailureReason_DOMAIN_MISMATCH = &sAcmeDomainValidationFailureReason_DOMAIN_MISMATCH
-var AcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED = &sAcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED
-var AcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE = &sAcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE
-var AcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND = &sAcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND
-var AcmeDomainValidationFailureReason_INTERNAL_FAILURE = &sAcmeDomainValidationFailureReason_INTERNAL_FAILURE
-var AcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH = &sAcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH
-var AcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN = &sAcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN
-var AcmeDomainValidationFailureReason_TIMED_OUT = &sAcmeDomainValidationFailureReason_TIMED_OUT
-
-var _AcmeDomainValidationList = &s_AcmeDomainValidationList
-var _AcmeDomainValidationList_member = &s_AcmeDomainValidationList_member
-
-var AcmeDomainValidationStatus = &sAcmeDomainValidationStatus
-var AcmeDomainValidationStatus_VALIDATING = &sAcmeDomainValidationStatus_VALIDATING
-var AcmeDomainValidationStatus_VALID = &sAcmeDomainValidationStatus_VALID
-var AcmeDomainValidationStatus_INVALID = &sAcmeDomainValidationStatus_INVALID
-var AcmeDomainValidationStatus_DELETING = &sAcmeDomainValidationStatus_DELETING
-
-var AcmeDomainValidationSummary = &sAcmeDomainValidationSummary
-var AcmeDomainValidationSummary_AcmeDomainValidationArn = &sAcmeDomainValidationSummary_AcmeDomainValidationArn
-var AcmeDomainValidationSummary_AcmeEndpointArn = &sAcmeDomainValidationSummary_AcmeEndpointArn
-var AcmeDomainValidationSummary_DomainName = &sAcmeDomainValidationSummary_DomainName
-var AcmeDomainValidationSummary_PrevalidationType = &sAcmeDomainValidationSummary_PrevalidationType
-var AcmeDomainValidationSummary_PrevalidationDetails = &sAcmeDomainValidationSummary_PrevalidationDetails
-var AcmeDomainValidationSummary_Status = &sAcmeDomainValidationSummary_Status
-var AcmeDomainValidationSummary_FailureDetails = &sAcmeDomainValidationSummary_FailureDetails
-var AcmeDomainValidationSummary_CreatedAt = &sAcmeDomainValidationSummary_CreatedAt
-var AcmeDomainValidationSummary_UpdatedAt = &sAcmeDomainValidationSummary_UpdatedAt
-
-var AcmeEndpoint = &sAcmeEndpoint
-var AcmeEndpoint_AcmeEndpointArn = &sAcmeEndpoint_AcmeEndpointArn
-var AcmeEndpoint_EndpointUrl = &sAcmeEndpoint_EndpointUrl
-var AcmeEndpoint_Status = &sAcmeEndpoint_Status
-var AcmeEndpoint_FailureReason = &sAcmeEndpoint_FailureReason
-var AcmeEndpoint_AuthorizationBehavior = &sAcmeEndpoint_AuthorizationBehavior
-var AcmeEndpoint_Contact = &sAcmeEndpoint_Contact
-var AcmeEndpoint_CertificateAuthority = &sAcmeEndpoint_CertificateAuthority
-var AcmeEndpoint_CertificateTags = &sAcmeEndpoint_CertificateTags
-var AcmeEndpoint_CreatedAt = &sAcmeEndpoint_CreatedAt
-var AcmeEndpoint_UpdatedAt = &sAcmeEndpoint_UpdatedAt
-
-var _AcmeEndpointArn = &s_AcmeEndpointArn
-
-var _AcmeEndpointList = &s_AcmeEndpointList
-var _AcmeEndpointList_member = &s_AcmeEndpointList_member
-
-var AcmeEndpointStatus = &sAcmeEndpointStatus
-var AcmeEndpointStatus_CREATING = &sAcmeEndpointStatus_CREATING
-var AcmeEndpointStatus_ACTIVE = &sAcmeEndpointStatus_ACTIVE
-var AcmeEndpointStatus_DELETING = &sAcmeEndpointStatus_DELETING
-var AcmeEndpointStatus_FAILED = &sAcmeEndpointStatus_FAILED
-
-var AcmeEndpointSummary = &sAcmeEndpointSummary
-var AcmeEndpointSummary_AcmeEndpointArn = &sAcmeEndpointSummary_AcmeEndpointArn
-var AcmeEndpointSummary_EndpointUrl = &sAcmeEndpointSummary_EndpointUrl
-var AcmeEndpointSummary_Status = &sAcmeEndpointSummary_Status
-var AcmeEndpointSummary_FailureReason = &sAcmeEndpointSummary_FailureReason
-var AcmeEndpointSummary_AuthorizationBehavior = &sAcmeEndpointSummary_AuthorizationBehavior
-var AcmeEndpointSummary_Contact = &sAcmeEndpointSummary_Contact
-var AcmeEndpointSummary_CertificateAuthority = &sAcmeEndpointSummary_CertificateAuthority
-var AcmeEndpointSummary_CertificateTags = &sAcmeEndpointSummary_CertificateTags
-var AcmeEndpointSummary_CreatedAt = &sAcmeEndpointSummary_CreatedAt
-var AcmeEndpointSummary_UpdatedAt = &sAcmeEndpointSummary_UpdatedAt
-
-var AcmeExternalAccountBinding = &sAcmeExternalAccountBinding
-var AcmeExternalAccountBinding_AcmeExternalAccountBindingArn = &sAcmeExternalAccountBinding_AcmeExternalAccountBindingArn
-var AcmeExternalAccountBinding_AcmeEndpointArn = &sAcmeExternalAccountBinding_AcmeEndpointArn
-var AcmeExternalAccountBinding_RoleArn = &sAcmeExternalAccountBinding_RoleArn
-var AcmeExternalAccountBinding_ExpiresAt = &sAcmeExternalAccountBinding_ExpiresAt
-var AcmeExternalAccountBinding_RevokedAt = &sAcmeExternalAccountBinding_RevokedAt
-var AcmeExternalAccountBinding_LastUsedAt = &sAcmeExternalAccountBinding_LastUsedAt
-var AcmeExternalAccountBinding_CreatedAt = &sAcmeExternalAccountBinding_CreatedAt
-var AcmeExternalAccountBinding_UpdatedAt = &sAcmeExternalAccountBinding_UpdatedAt
-
-var _AcmeExternalAccountBindingArn = &s_AcmeExternalAccountBindingArn
-
-var _AcmeExternalAccountBindingList = &s_AcmeExternalAccountBindingList
-var _AcmeExternalAccountBindingList_member = &s_AcmeExternalAccountBindingList_member
-
-var AcmeExternalAccountBindingSummary = &sAcmeExternalAccountBindingSummary
-var AcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn = &sAcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn
-var AcmeExternalAccountBindingSummary_AcmeEndpointArn = &sAcmeExternalAccountBindingSummary_AcmeEndpointArn
-var AcmeExternalAccountBindingSummary_RoleArn = &sAcmeExternalAccountBindingSummary_RoleArn
-var AcmeExternalAccountBindingSummary_ExpiresAt = &sAcmeExternalAccountBindingSummary_ExpiresAt
-var AcmeExternalAccountBindingSummary_RevokedAt = &sAcmeExternalAccountBindingSummary_RevokedAt
-var AcmeExternalAccountBindingSummary_LastUsedAt = &sAcmeExternalAccountBindingSummary_LastUsedAt
-var AcmeExternalAccountBindingSummary_CreatedAt = &sAcmeExternalAccountBindingSummary_CreatedAt
-var AcmeExternalAccountBindingSummary_UpdatedAt = &sAcmeExternalAccountBindingSummary_UpdatedAt
-
-var AcmFailureReason = &sAcmFailureReason
-var AcmFailureReason_NO_AVAILABLE_CONTACTS = &sAcmFailureReason_NO_AVAILABLE_CONTACTS
-var AcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED = &sAcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED
-var AcmFailureReason_DOMAIN_NOT_ALLOWED = &sAcmFailureReason_DOMAIN_NOT_ALLOWED
-var AcmFailureReason_INVALID_PUBLIC_DOMAIN = &sAcmFailureReason_INVALID_PUBLIC_DOMAIN
-var AcmFailureReason_DOMAIN_VALIDATION_DENIED = &sAcmFailureReason_DOMAIN_VALIDATION_DENIED
-var AcmFailureReason_CAA_ERROR = &sAcmFailureReason_CAA_ERROR
-var AcmFailureReason_PCA_LIMIT_EXCEEDED = &sAcmFailureReason_PCA_LIMIT_EXCEEDED
-var AcmFailureReason_PCA_INVALID_ARN = &sAcmFailureReason_PCA_INVALID_ARN
-var AcmFailureReason_PCA_INVALID_STATE = &sAcmFailureReason_PCA_INVALID_STATE
-var AcmFailureReason_PCA_REQUEST_FAILED = &sAcmFailureReason_PCA_REQUEST_FAILED
-var AcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = &sAcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION
-var AcmFailureReason_PCA_RESOURCE_NOT_FOUND = &sAcmFailureReason_PCA_RESOURCE_NOT_FOUND
-var AcmFailureReason_PCA_INVALID_ARGS = &sAcmFailureReason_PCA_INVALID_ARGS
-var AcmFailureReason_PCA_INVALID_DURATION = &sAcmFailureReason_PCA_INVALID_DURATION
-var AcmFailureReason_PCA_ACCESS_DENIED = &sAcmFailureReason_PCA_ACCESS_DENIED
-var AcmFailureReason_SLR_NOT_FOUND = &sAcmFailureReason_SLR_NOT_FOUND
-var AcmFailureReason_OTHER = &sAcmFailureReason_OTHER
-
-var AcmMetadataCertificate = &sAcmMetadataCertificate
-var AcmMetadataCertificate_UpdatedAt = &sAcmMetadataCertificate_UpdatedAt
-var AcmMetadataCertificate_DomainName = &sAcmMetadataCertificate_DomainName
-var AcmMetadataCertificate_Serial = &sAcmMetadataCertificate_Serial
-var AcmMetadataCertificate_NotAfter = &sAcmMetadataCertificate_NotAfter
-var AcmMetadataCertificate_Status = &sAcmMetadataCertificate_Status
-var AcmMetadataCertificate_Type = &sAcmMetadataCertificate_Type
-var AcmMetadataCertificate_InUseByCount = &sAcmMetadataCertificate_InUseByCount
-var AcmMetadataCertificate_RenewalEligibility = &sAcmMetadataCertificate_RenewalEligibility
-var AcmMetadataCertificate_RenewalSummary = &sAcmMetadataCertificate_RenewalSummary
-var AcmMetadataCertificate_Options = &sAcmMetadataCertificate_Options
-var AcmMetadataCertificate_UpdateSummary = &sAcmMetadataCertificate_UpdateSummary
-var AcmMetadataCertificate_CertificateKeyPairOrigin = &sAcmMetadataCertificate_CertificateKeyPairOrigin
-var AcmMetadataCertificate_ManagedBy = &sAcmMetadataCertificate_ManagedBy
-var AcmMetadataCertificate_CreatedAt = &sAcmMetadataCertificate_CreatedAt
-var AcmMetadataCertificate_IssuedAt = &sAcmMetadataCertificate_IssuedAt
-var AcmMetadataCertificate_ImportedAt = &sAcmMetadataCertificate_ImportedAt
-var AcmMetadataCertificate_RevokedAt = &sAcmMetadataCertificate_RevokedAt
-var AcmMetadataCertificate_RevocationReason = &sAcmMetadataCertificate_RevocationReason
-var AcmMetadataCertificate_CertificateAuthorityArn = &sAcmMetadataCertificate_CertificateAuthorityArn
-var AcmMetadataCertificate_AcmeEndpointArn = &sAcmMetadataCertificate_AcmeEndpointArn
-var AcmMetadataCertificate_AcmeAccountId = &sAcmMetadataCertificate_AcmeAccountId
-
-var AcmMetadataCertificateExport = &sAcmMetadataCertificateExport
-var AcmMetadataCertificateExport_ENABLED = &sAcmMetadataCertificateExport_ENABLED
-var AcmMetadataCertificateExport_DISABLED = &sAcmMetadataCertificateExport_DISABLED
-
-var AcmMetadataCertificateOptions = &sAcmMetadataCertificateOptions
-var AcmMetadataCertificateOptions_Export = &sAcmMetadataCertificateOptions_Export
-var AcmMetadataCertificateOptions_ValidationMethod = &sAcmMetadataCertificateOptions_ValidationMethod
-
-var AcmMetadataRevocationReason = &sAcmMetadataRevocationReason
-var AcmMetadataRevocationReason_UNSPECIFIED = &sAcmMetadataRevocationReason_UNSPECIFIED
-var AcmMetadataRevocationReason_KEY_COMPROMISE = &sAcmMetadataRevocationReason_KEY_COMPROMISE
-var AcmMetadataRevocationReason_CA_COMPROMISE = &sAcmMetadataRevocationReason_CA_COMPROMISE
-var AcmMetadataRevocationReason_AFFILIATION_CHANGED = &sAcmMetadataRevocationReason_AFFILIATION_CHANGED
-var AcmMetadataRevocationReason_SUPERCEDED = &sAcmMetadataRevocationReason_SUPERCEDED
-var AcmMetadataRevocationReason_SUPERSEDED = &sAcmMetadataRevocationReason_SUPERSEDED
-var AcmMetadataRevocationReason_CESSATION_OF_OPERATION = &sAcmMetadataRevocationReason_CESSATION_OF_OPERATION
-var AcmMetadataRevocationReason_CERTIFICATE_HOLD = &sAcmMetadataRevocationReason_CERTIFICATE_HOLD
-var AcmMetadataRevocationReason_REMOVE_FROM_CRL = &sAcmMetadataRevocationReason_REMOVE_FROM_CRL
-var AcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN = &sAcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN
-var AcmMetadataRevocationReason_A_A_COMPROMISE = &sAcmMetadataRevocationReason_A_A_COMPROMISE
-
-var AcmMetadataValidationMethod = &sAcmMetadataValidationMethod
-var AcmMetadataValidationMethod_EMAIL = &sAcmMetadataValidationMethod_EMAIL
-var AcmMetadataValidationMethod_DNS = &sAcmMetadataValidationMethod_DNS
-var AcmMetadataValidationMethod_HTTP = &sAcmMetadataValidationMethod_HTTP
-
-var AcmRenewalEligibility = &sAcmRenewalEligibility
-var AcmRenewalEligibility_ELIGIBLE = &sAcmRenewalEligibility_ELIGIBLE
-var AcmRenewalEligibility_INELIGIBLE = &sAcmRenewalEligibility_INELIGIBLE
-
-var AcmRenewalStatus = &sAcmRenewalStatus
-var AcmRenewalStatus_PENDING_AUTO_RENEWAL = &sAcmRenewalStatus_PENDING_AUTO_RENEWAL
-var AcmRenewalStatus_PENDING_VALIDATION = &sAcmRenewalStatus_PENDING_VALIDATION
-var AcmRenewalStatus_SUCCESS = &sAcmRenewalStatus_SUCCESS
-var AcmRenewalStatus_FAILED = &sAcmRenewalStatus_FAILED
-
-var AcmRenewalSummary = &sAcmRenewalSummary
-var AcmRenewalSummary_RenewalStatus = &sAcmRenewalSummary_RenewalStatus
-var AcmRenewalSummary_RenewalStatusReason = &sAcmRenewalSummary_RenewalStatusReason
-var AcmRenewalSummary_UpdatedAt = &sAcmRenewalSummary_UpdatedAt
-
-var AcmRevocationReason = &sAcmRevocationReason
-var AcmRevocationReason_UNSPECIFIED = &sAcmRevocationReason_UNSPECIFIED
-var AcmRevocationReason_KEY_COMPROMISE = &sAcmRevocationReason_KEY_COMPROMISE
-var AcmRevocationReason_CA_COMPROMISE = &sAcmRevocationReason_CA_COMPROMISE
-var AcmRevocationReason_AFFILIATION_CHANGED = &sAcmRevocationReason_AFFILIATION_CHANGED
-var AcmRevocationReason_SUPERCEDED = &sAcmRevocationReason_SUPERCEDED
-var AcmRevocationReason_SUPERSEDED = &sAcmRevocationReason_SUPERSEDED
-var AcmRevocationReason_CESSATION_OF_OPERATION = &sAcmRevocationReason_CESSATION_OF_OPERATION
-var AcmRevocationReason_CERTIFICATE_HOLD = &sAcmRevocationReason_CERTIFICATE_HOLD
-var AcmRevocationReason_REMOVE_FROM_CRL = &sAcmRevocationReason_REMOVE_FROM_CRL
-var AcmRevocationReason_PRIVILEGE_WITHDRAWN = &sAcmRevocationReason_PRIVILEGE_WITHDRAWN
-var AcmRevocationReason_A_A_COMPROMISE = &sAcmRevocationReason_A_A_COMPROMISE
-
-var AcmUpdateStatus = &sAcmUpdateStatus
-var AcmUpdateStatus_PENDING_DOMAIN_VALIDATION = &sAcmUpdateStatus_PENDING_DOMAIN_VALIDATION
-var AcmUpdateStatus_SUCCESS = &sAcmUpdateStatus_SUCCESS
-var AcmUpdateStatus_FAILED = &sAcmUpdateStatus_FAILED
-
-var AcmUpdateSummary = &sAcmUpdateSummary
-var AcmUpdateSummary_Status = &sAcmUpdateSummary_Status
-var AcmUpdateSummary_Type = &sAcmUpdateSummary_Type
-var AcmUpdateSummary_RequestedAt = &sAcmUpdateSummary_RequestedAt
-var AcmUpdateSummary_UpdatedAt = &sAcmUpdateSummary_UpdatedAt
-
-var AcmUpdateType = &sAcmUpdateType
-var AcmUpdateType_DOMAIN_VALIDATION_METHOD = &sAcmUpdateType_DOMAIN_VALIDATION_METHOD
-
-var AcmValidationMethod = &sAcmValidationMethod
-var AcmValidationMethod_EMAIL = &sAcmValidationMethod_EMAIL
-var AcmValidationMethod_DNS = &sAcmValidationMethod_DNS
-var AcmValidationMethod_HTTP = &sAcmValidationMethod_HTTP
-
-var AgentAutomationDetail = &sAgentAutomationDetail
-var AgentAutomationDetail_CertificateArn = &sAgentAutomationDetail_CertificateArn
-
-var AgentDiscoveryDetail = &sAgentDiscoveryDetail
-var AgentDiscoveryDetail_Port = &sAgentDiscoveryDetail_Port
-var AgentDiscoveryDetail_ServerName = &sAgentDiscoveryDetail_ServerName
-
-var AgentUsageDetail = &sAgentUsageDetail
-var AgentUsageDetail_Discovery = &sAgentUsageDetail_Discovery
-var AgentUsageDetail_Automation = &sAgentUsageDetail_Automation
-
-var _Arn = &s_Arn
-
-var _AvailabilityErrorMessage = &s_AvailabilityErrorMessage
-
-var _CertificateArn = &s_CertificateArn
-
-var CertificateAuthority = &sCertificateAuthority
-var CertificateAuthority_PublicCertificateAuthority = &sCertificateAuthority_PublicCertificateAuthority
-
-var _CertificateBody = &s_CertificateBody
-
-var _CertificateBodyBlob = &s_CertificateBodyBlob
-
-var _CertificateChain = &s_CertificateChain
-
-var _CertificateChainBlob = &s_CertificateChainBlob
-
-var CertificateDetail = &sCertificateDetail
-var CertificateDetail_CertificateArn = &sCertificateDetail_CertificateArn
-var CertificateDetail_DomainName = &sCertificateDetail_DomainName
-var CertificateDetail_SubjectAlternativeNames = &sCertificateDetail_SubjectAlternativeNames
-var CertificateDetail_ManagedBy = &sCertificateDetail_ManagedBy
-var CertificateDetail_DomainValidationOptions = &sCertificateDetail_DomainValidationOptions
-var CertificateDetail_Serial = &sCertificateDetail_Serial
-var CertificateDetail_Subject = &sCertificateDetail_Subject
-var CertificateDetail_Issuer = &sCertificateDetail_Issuer
-var CertificateDetail_CreatedAt = &sCertificateDetail_CreatedAt
-var CertificateDetail_IssuedAt = &sCertificateDetail_IssuedAt
-var CertificateDetail_ImportedAt = &sCertificateDetail_ImportedAt
-var CertificateDetail_Status = &sCertificateDetail_Status
-var CertificateDetail_RevokedAt = &sCertificateDetail_RevokedAt
-var CertificateDetail_RevocationReason = &sCertificateDetail_RevocationReason
-var CertificateDetail_NotBefore = &sCertificateDetail_NotBefore
-var CertificateDetail_NotAfter = &sCertificateDetail_NotAfter
-var CertificateDetail_KeyAlgorithm = &sCertificateDetail_KeyAlgorithm
-var CertificateDetail_SignatureAlgorithm = &sCertificateDetail_SignatureAlgorithm
-var CertificateDetail_InUseBy = &sCertificateDetail_InUseBy
-var CertificateDetail_FailureReason = &sCertificateDetail_FailureReason
-var CertificateDetail_Type = &sCertificateDetail_Type
-var CertificateDetail_RenewalSummary = &sCertificateDetail_RenewalSummary
-var CertificateDetail_KeyUsages = &sCertificateDetail_KeyUsages
-var CertificateDetail_ExtendedKeyUsages = &sCertificateDetail_ExtendedKeyUsages
-var CertificateDetail_CertificateAuthorityArn = &sCertificateDetail_CertificateAuthorityArn
-var CertificateDetail_RenewalEligibility = &sCertificateDetail_RenewalEligibility
-var CertificateDetail_Options = &sCertificateDetail_Options
-var CertificateDetail_UpdateSummary = &sCertificateDetail_UpdateSummary
-var CertificateDetail_CertificateKeyPairOrigin = &sCertificateDetail_CertificateKeyPairOrigin
-var CertificateDetail_AcmeEndpointArn = &sCertificateDetail_AcmeEndpointArn
-var CertificateDetail_AcmeAccountId = &sCertificateDetail_AcmeAccountId
-var CertificateDetail_CertificateUsage = &sCertificateDetail_CertificateUsage
-var CertificateDetail_RootHierarchyType = &sCertificateDetail_RootHierarchyType
-
-var CertificateExport = &sCertificateExport
-var CertificateExport_ENABLED = &sCertificateExport_ENABLED
-var CertificateExport_DISABLED = &sCertificateExport_DISABLED
-
-var CertificateFilter = &sCertificateFilter
-var CertificateFilter_CertificateArn = &sCertificateFilter_CertificateArn
-var CertificateFilter_X509AttributeFilter = &sCertificateFilter_X509AttributeFilter
-var CertificateFilter_AcmCertificateMetadataFilter = &sCertificateFilter_AcmCertificateMetadataFilter
-
-var CertificateFilterStatement = &sCertificateFilterStatement
-var CertificateFilterStatement_And = &sCertificateFilterStatement_And
-var CertificateFilterStatement_Or = &sCertificateFilterStatement_Or
-var CertificateFilterStatement_Not = &sCertificateFilterStatement_Not
-var CertificateFilterStatement_Filter = &sCertificateFilterStatement_Filter
-
-var _CertificateFilterStatementList = &s_CertificateFilterStatementList
-var _CertificateFilterStatementList_member = &s_CertificateFilterStatementList_member
-
-var CertificateHealthSeverity = &sCertificateHealthSeverity
-var CertificateHealthSeverity_CRITICAL = &sCertificateHealthSeverity_CRITICAL
-var CertificateHealthSeverity_HIGH = &sCertificateHealthSeverity_HIGH
-var CertificateHealthSeverity_MEDIUM = &sCertificateHealthSeverity_MEDIUM
-var CertificateHealthSeverity_LOW = &sCertificateHealthSeverity_LOW
-var CertificateHealthSeverity_INFORMATIONAL = &sCertificateHealthSeverity_INFORMATIONAL
-var CertificateHealthSeverity_HEALTHY = &sCertificateHealthSeverity_HEALTHY
-var CertificateHealthSeverity_NOT_APPLICABLE = &sCertificateHealthSeverity_NOT_APPLICABLE
-var CertificateHealthSeverity_NOT_EVALUATED = &sCertificateHealthSeverity_NOT_EVALUATED
-
-var CertificateKeyPairOrigin = &sCertificateKeyPairOrigin
-var CertificateKeyPairOrigin_AWS_MANAGED = &sCertificateKeyPairOrigin_AWS_MANAGED
-var CertificateKeyPairOrigin_ACME = &sCertificateKeyPairOrigin_ACME
-var CertificateKeyPairOrigin_CUSTOMER_PROVIDED = &sCertificateKeyPairOrigin_CUSTOMER_PROVIDED
-
-var _CertificateKeyPairOrigins = &s_CertificateKeyPairOrigins
-var _CertificateKeyPairOrigins_member = &s_CertificateKeyPairOrigins_member
-
-var CertificateManagedBy = &sCertificateManagedBy
-var CertificateManagedBy_CLOUDFRONT = &sCertificateManagedBy_CLOUDFRONT
-
-var CertificateMetadata = &sCertificateMetadata
-var CertificateMetadata_AcmCertificateMetadata = &sCertificateMetadata_AcmCertificateMetadata
-
-var CertificateOptions = &sCertificateOptions
-var CertificateOptions_CertificateTransparencyLoggingPreference = &sCertificateOptions_CertificateTransparencyLoggingPreference
-var CertificateOptions_Export = &sCertificateOptions_Export
-var CertificateOptions_ValidationMethod = &sCertificateOptions_ValidationMethod
-
-var CertificateSearchResult = &sCertificateSearchResult
-var CertificateSearchResult_CertificateArn = &sCertificateSearchResult_CertificateArn
-var CertificateSearchResult_X509Attributes = &sCertificateSearchResult_X509Attributes
-var CertificateSearchResult_CertificateMetadata = &sCertificateSearchResult_CertificateMetadata
-
-var _CertificateSearchResultList = &s_CertificateSearchResultList
-var _CertificateSearchResultList_member = &s_CertificateSearchResultList_member
-
-var _CertificateSerialNumber = &s_CertificateSerialNumber
-
-var CertificateStatus = &sCertificateStatus
-var CertificateStatus_PENDING_VALIDATION = &sCertificateStatus_PENDING_VALIDATION
-var CertificateStatus_ISSUED = &sCertificateStatus_ISSUED
-var CertificateStatus_INACTIVE = &sCertificateStatus_INACTIVE
-var CertificateStatus_EXPIRED = &sCertificateStatus_EXPIRED
-var CertificateStatus_VALIDATION_TIMED_OUT = &sCertificateStatus_VALIDATION_TIMED_OUT
-var CertificateStatus_REVOKED = &sCertificateStatus_REVOKED
-var CertificateStatus_FAILED = &sCertificateStatus_FAILED
-
-var _CertificateStatuses = &s_CertificateStatuses
-var _CertificateStatuses_member = &s_CertificateStatuses_member
-
-var CertificateSummary = &sCertificateSummary
-var CertificateSummary_CertificateArn = &sCertificateSummary_CertificateArn
-var CertificateSummary_DomainName = &sCertificateSummary_DomainName
-var CertificateSummary_SubjectAlternativeNameSummaries = &sCertificateSummary_SubjectAlternativeNameSummaries
-var CertificateSummary_HasAdditionalSubjectAlternativeNames = &sCertificateSummary_HasAdditionalSubjectAlternativeNames
-var CertificateSummary_Status = &sCertificateSummary_Status
-var CertificateSummary_Type = &sCertificateSummary_Type
-var CertificateSummary_KeyAlgorithm = &sCertificateSummary_KeyAlgorithm
-var CertificateSummary_KeyUsages = &sCertificateSummary_KeyUsages
-var CertificateSummary_ExtendedKeyUsages = &sCertificateSummary_ExtendedKeyUsages
-var CertificateSummary_ExportOption = &sCertificateSummary_ExportOption
-var CertificateSummary_InUse = &sCertificateSummary_InUse
-var CertificateSummary_Exported = &sCertificateSummary_Exported
-var CertificateSummary_RenewalEligibility = &sCertificateSummary_RenewalEligibility
-var CertificateSummary_NotBefore = &sCertificateSummary_NotBefore
-var CertificateSummary_NotAfter = &sCertificateSummary_NotAfter
-var CertificateSummary_CreatedAt = &sCertificateSummary_CreatedAt
-var CertificateSummary_IssuedAt = &sCertificateSummary_IssuedAt
-var CertificateSummary_ImportedAt = &sCertificateSummary_ImportedAt
-var CertificateSummary_RevokedAt = &sCertificateSummary_RevokedAt
-var CertificateSummary_ManagedBy = &sCertificateSummary_ManagedBy
-var CertificateSummary_CertificateKeyPairOrigin = &sCertificateSummary_CertificateKeyPairOrigin
-var CertificateSummary_CertificateUsage = &sCertificateSummary_CertificateUsage
-var CertificateSummary_RootHierarchyType = &sCertificateSummary_RootHierarchyType
-
-var _CertificateSummaryList = &s_CertificateSummaryList
-var _CertificateSummaryList_member = &s_CertificateSummaryList_member
-
-var CertificateTransparencyLoggingPreference = &sCertificateTransparencyLoggingPreference
-var CertificateTransparencyLoggingPreference_ENABLED = &sCertificateTransparencyLoggingPreference_ENABLED
-var CertificateTransparencyLoggingPreference_DISABLED = &sCertificateTransparencyLoggingPreference_DISABLED
-
-var CertificateType = &sCertificateType
-var CertificateType_IMPORTED = &sCertificateType_IMPORTED
-var CertificateType_AMAZON_ISSUED = &sCertificateType_AMAZON_ISSUED
-var CertificateType_PRIVATE = &sCertificateType_PRIVATE
-
-var CertificateUsage = &sCertificateUsage
-var CertificateUsage_CLIENT_AND_SERVER_AUTH = &sCertificateUsage_CLIENT_AND_SERVER_AUTH
-var CertificateUsage_CLIENT_AUTH_ONLY = &sCertificateUsage_CLIENT_AUTH_ONLY
-
-var CommonNameFilter = &sCommonNameFilter
-var CommonNameFilter_Value = &sCommonNameFilter_Value
-var CommonNameFilter_ComparisonOperator = &sCommonNameFilter_ComparisonOperator
-
-var ComparisonOperator = &sComparisonOperator
-var ComparisonOperator_CONTAINS = &sComparisonOperator_CONTAINS
-var ComparisonOperator_EQUALS = &sComparisonOperator_EQUALS
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _ContactList = &s_ContactList
-var _ContactList_member = &s_ContactList_member
-
-var _ContentHashIdentifier = &s_ContentHashIdentifier
-
-var _CoralAvailabilityThrottledResource = &s_CoralAvailabilityThrottledResource
-
-var _CoralAvailabilityThrottlingReason = &s_CoralAvailabilityThrottlingReason
-
-var CustomAttribute = &sCustomAttribute
-var CustomAttribute_ObjectIdentifier = &sCustomAttribute_ObjectIdentifier
-var CustomAttribute_Value = &sCustomAttribute_Value
-
-var _CustomAttributeList = &s_CustomAttributeList
-var _CustomAttributeList_member = &s_CustomAttributeList_member
-
-var DistinguishedName = &sDistinguishedName
-var DistinguishedName_CommonName = &sDistinguishedName_CommonName
-var DistinguishedName_DomainComponents = &sDistinguishedName_DomainComponents
-var DistinguishedName_Country = &sDistinguishedName_Country
-var DistinguishedName_CustomAttributes = &sDistinguishedName_CustomAttributes
-var DistinguishedName_DistinguishedNameQualifier = &sDistinguishedName_DistinguishedNameQualifier
-var DistinguishedName_GenerationQualifier = &sDistinguishedName_GenerationQualifier
-var DistinguishedName_GivenName = &sDistinguishedName_GivenName
-var DistinguishedName_Initials = &sDistinguishedName_Initials
-var DistinguishedName_Locality = &sDistinguishedName_Locality
-var DistinguishedName_Organization = &sDistinguishedName_Organization
-var DistinguishedName_OrganizationalUnit = &sDistinguishedName_OrganizationalUnit
-var DistinguishedName_Pseudonym = &sDistinguishedName_Pseudonym
-var DistinguishedName_SerialNumber = &sDistinguishedName_SerialNumber
-var DistinguishedName_State = &sDistinguishedName_State
-var DistinguishedName_Surname = &sDistinguishedName_Surname
-var DistinguishedName_Title = &sDistinguishedName_Title
-
-var DnsNameFilter = &sDnsNameFilter
-var DnsNameFilter_Value = &sDnsNameFilter_Value
-var DnsNameFilter_ComparisonOperator = &sDnsNameFilter_ComparisonOperator
-
-var DnsPrevalidationDetails = &sDnsPrevalidationDetails
-var DnsPrevalidationDetails_DomainScope = &sDnsPrevalidationDetails_DomainScope
-var DnsPrevalidationDetails_HostedZoneId = &sDnsPrevalidationDetails_HostedZoneId
-var DnsPrevalidationDetails_ResourceRecord = &sDnsPrevalidationDetails_ResourceRecord
-
-var DnsPrevalidationOptions = &sDnsPrevalidationOptions
-var DnsPrevalidationOptions_DomainScope = &sDnsPrevalidationOptions_DomainScope
-var DnsPrevalidationOptions_HostedZoneId = &sDnsPrevalidationOptions_HostedZoneId
-
-var DnsValidationChallenge = &sDnsValidationChallenge
-var DnsValidationChallenge_ResourceRecord = &sDnsValidationChallenge_ResourceRecord
-
-var _DomainComponentList = &s_DomainComponentList
-var _DomainComponentList_member = &s_DomainComponentList_member
-
-var _DomainList = &s_DomainList
-var _DomainList_member = &s_DomainList_member
-
-var DomainMatch = &sDomainMatch
-var DomainMatch_EQUALS = &sDomainMatch_EQUALS
-var DomainMatch_IN_DOMAIN = &sDomainMatch_IN_DOMAIN
-var DomainMatch_CONTAINS = &sDomainMatch_CONTAINS
-
-var _DomainName = &s_DomainName
-
-var _DomainNameString = &s_DomainNameString
-
-var DomainPredicate = &sDomainPredicate
-var DomainPredicate_Value = &sDomainPredicate_Value
-var DomainPredicate_Match = &sDomainPredicate_Match
-
-var DomainScope = &sDomainScope
-var DomainScope_ExactDomain = &sDomainScope_ExactDomain
-var DomainScope_Subdomains = &sDomainScope_Subdomains
-var DomainScope_Wildcards = &sDomainScope_Wildcards
-
-var DomainScopeOption = &sDomainScopeOption
-var DomainScopeOption_ENABLED = &sDomainScopeOption_ENABLED
-var DomainScopeOption_DISABLED = &sDomainScopeOption_DISABLED
-
-var DomainStatus = &sDomainStatus
-var DomainStatus_PENDING_VALIDATION = &sDomainStatus_PENDING_VALIDATION
-var DomainStatus_SUCCESS = &sDomainStatus_SUCCESS
-var DomainStatus_FAILED = &sDomainStatus_FAILED
-
-var DomainValidation = &sDomainValidation
-var DomainValidation_DomainName = &sDomainValidation_DomainName
-var DomainValidation_ValidationEmails = &sDomainValidation_ValidationEmails
-var DomainValidation_ValidationDomain = &sDomainValidation_ValidationDomain
-var DomainValidation_ValidationStatus = &sDomainValidation_ValidationStatus
-var DomainValidation_ResourceRecord = &sDomainValidation_ResourceRecord
-var DomainValidation_HttpRedirect = &sDomainValidation_HttpRedirect
-var DomainValidation_ValidationMethod = &sDomainValidation_ValidationMethod
-
-var _DomainValidationList = &s_DomainValidationList
-var _DomainValidationList_member = &s_DomainValidationList_member
-
-var DomainValidationMethodUpdateSummary = &sDomainValidationMethodUpdateSummary
-var DomainValidationMethodUpdateSummary_From = &sDomainValidationMethodUpdateSummary_From
-var DomainValidationMethodUpdateSummary_To = &sDomainValidationMethodUpdateSummary_To
-
-var DomainValidationOption = &sDomainValidationOption
-var DomainValidationOption_DomainName = &sDomainValidationOption_DomainName
-var DomainValidationOption_ValidationDomain = &sDomainValidationOption_ValidationDomain
-
-var _DomainValidationOptionList = &s_DomainValidationOptionList
-var _DomainValidationOptionList_member = &s_DomainValidationOptionList_member
-
-var DomainValidationSummary = &sDomainValidationSummary
-var DomainValidationSummary_DomainName = &sDomainValidationSummary_DomainName
-var DomainValidationSummary_ActiveValidationConfiguration = &sDomainValidationSummary_ActiveValidationConfiguration
-var DomainValidationSummary_RequestedValidationConfiguration = &sDomainValidationSummary_RequestedValidationConfiguration
-
-var _DomainValidationSummaryList = &s_DomainValidationSummaryList
-var _DomainValidationSummaryList_member = &s_DomainValidationSummaryList_member
-
-var EmailValidationChallenge = &sEmailValidationChallenge
-var EmailValidationChallenge_ValidationEmails = &sEmailValidationChallenge_ValidationEmails
-var EmailValidationChallenge_ValidationDomain = &sEmailValidationChallenge_ValidationDomain
-
-var Expiration = &sExpiration
-var Expiration_Value = &sExpiration_Value
-var Expiration_Type = &sExpiration_Type
-
-var ExpiryEventsConfiguration = &sExpiryEventsConfiguration
-var ExpiryEventsConfiguration_DaysBeforeExpiry = &sExpiryEventsConfiguration_DaysBeforeExpiry
-
-var ExtendedKeyUsage = &sExtendedKeyUsage
-var ExtendedKeyUsage_Name = &sExtendedKeyUsage_Name
-var ExtendedKeyUsage_OID = &sExtendedKeyUsage_OID
-
-var _ExtendedKeyUsageFilterList = &s_ExtendedKeyUsageFilterList
-var _ExtendedKeyUsageFilterList_member = &s_ExtendedKeyUsageFilterList_member
-
-var _ExtendedKeyUsageList = &s_ExtendedKeyUsageList
-var _ExtendedKeyUsageList_member = &s_ExtendedKeyUsageList_member
-
-var ExtendedKeyUsageName = &sExtendedKeyUsageName
-var ExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION = &sExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION
-var ExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION = &sExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION
-var ExtendedKeyUsageName_CODE_SIGNING = &sExtendedKeyUsageName_CODE_SIGNING
-var ExtendedKeyUsageName_EMAIL_PROTECTION = &sExtendedKeyUsageName_EMAIL_PROTECTION
-var ExtendedKeyUsageName_TIME_STAMPING = &sExtendedKeyUsageName_TIME_STAMPING
-var ExtendedKeyUsageName_OCSP_SIGNING = &sExtendedKeyUsageName_OCSP_SIGNING
-var ExtendedKeyUsageName_IPSEC_END_SYSTEM = &sExtendedKeyUsageName_IPSEC_END_SYSTEM
-var ExtendedKeyUsageName_IPSEC_TUNNEL = &sExtendedKeyUsageName_IPSEC_TUNNEL
-var ExtendedKeyUsageName_IPSEC_USER = &sExtendedKeyUsageName_IPSEC_USER
-var ExtendedKeyUsageName_ANY = &sExtendedKeyUsageName_ANY
-var ExtendedKeyUsageName_NONE = &sExtendedKeyUsageName_NONE
-var ExtendedKeyUsageName_CUSTOM = &sExtendedKeyUsageName_CUSTOM
-
-var _ExtendedKeyUsageNames = &s_ExtendedKeyUsageNames
-var _ExtendedKeyUsageNames_member = &s_ExtendedKeyUsageNames_member
-
-var FailureDetails = &sFailureDetails
-var FailureDetails_Reason = &sFailureDetails_Reason
-var FailureDetails_Message = &sFailureDetails_Message
-
-var FailureReason = &sFailureReason
-var FailureReason_NO_AVAILABLE_CONTACTS = &sFailureReason_NO_AVAILABLE_CONTACTS
-var FailureReason_ADDITIONAL_VERIFICATION_REQUIRED = &sFailureReason_ADDITIONAL_VERIFICATION_REQUIRED
-var FailureReason_DOMAIN_NOT_ALLOWED = &sFailureReason_DOMAIN_NOT_ALLOWED
-var FailureReason_INVALID_PUBLIC_DOMAIN = &sFailureReason_INVALID_PUBLIC_DOMAIN
-var FailureReason_DOMAIN_VALIDATION_DENIED = &sFailureReason_DOMAIN_VALIDATION_DENIED
-var FailureReason_CAA_ERROR = &sFailureReason_CAA_ERROR
-var FailureReason_PCA_LIMIT_EXCEEDED = &sFailureReason_PCA_LIMIT_EXCEEDED
-var FailureReason_PCA_INVALID_ARN = &sFailureReason_PCA_INVALID_ARN
-var FailureReason_PCA_INVALID_STATE = &sFailureReason_PCA_INVALID_STATE
-var FailureReason_PCA_REQUEST_FAILED = &sFailureReason_PCA_REQUEST_FAILED
-var FailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = &sFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION
-var FailureReason_PCA_RESOURCE_NOT_FOUND = &sFailureReason_PCA_RESOURCE_NOT_FOUND
-var FailureReason_PCA_INVALID_ARGS = &sFailureReason_PCA_INVALID_ARGS
-var FailureReason_PCA_INVALID_DURATION = &sFailureReason_PCA_INVALID_DURATION
-var FailureReason_PCA_ACCESS_DENIED = &sFailureReason_PCA_ACCESS_DENIED
-var FailureReason_SLR_NOT_FOUND = &sFailureReason_SLR_NOT_FOUND
-var FailureReason_OTHER = &sFailureReason_OTHER
-
-var Filters = &sFilters
-var Filters_extendedKeyUsage = &sFilters_extendedKeyUsage
-var Filters_keyUsage = &sFilters_keyUsage
-var Filters_keyTypes = &sFilters_keyTypes
-var Filters_exportOption = &sFilters_exportOption
-var Filters_managedBy = &sFilters_managedBy
-
-var _FilterString = &s_FilterString
-
-var _FindingCount = &s_FindingCount
-
-var FindingCounts = &sFindingCounts
-var FindingCounts_Critical = &sFindingCounts_Critical
-var FindingCounts_High = &sFindingCounts_High
-var FindingCounts_Medium = &sFindingCounts_Medium
-var FindingCounts_Low = &sFindingCounts_Low
-var FindingCounts_Informational = &sFindingCounts_Informational
-
-var _FindingId = &s_FindingId
-
-var FindingReason = &sFindingReason
-var FindingReason_USAGE_NOT_OBSERVABLE = &sFindingReason_USAGE_NOT_OBSERVABLE
-var FindingReason_EXPIRED_NOT_IN_USE = &sFindingReason_EXPIRED_NOT_IN_USE
-var FindingReason_NOT_IN_USE = &sFindingReason_NOT_IN_USE
-
-var FindingRuleId = &sFindingRuleId
-var FindingRuleId_NO_VALID_CERTIFICATE = &sFindingRuleId_NO_VALID_CERTIFICATE
-var FindingRuleId_ACM_RENEWAL_OVERDUE = &sFindingRuleId_ACM_RENEWAL_OVERDUE
-var FindingRuleId_EXPIRING_SOON = &sFindingRuleId_EXPIRING_SOON
-var FindingRuleId_NO_USAGE_EVIDENCE = &sFindingRuleId_NO_USAGE_EVIDENCE
-var FindingRuleId_EXPIRED_CERTIFICATE_IN_USE = &sFindingRuleId_EXPIRED_CERTIFICATE_IN_USE
-
-var FindingScope = &sFindingScope
-var FindingScope_Series = &sFindingScope_Series
-
-var FindingSeverity = &sFindingSeverity
-var FindingSeverity_CRITICAL = &sFindingSeverity_CRITICAL
-var FindingSeverity_HIGH = &sFindingSeverity_HIGH
-var FindingSeverity_MEDIUM = &sFindingSeverity_MEDIUM
-var FindingSeverity_LOW = &sFindingSeverity_LOW
-var FindingSeverity_INFORMATIONAL = &sFindingSeverity_INFORMATIONAL
-
-var GeneralName = &sGeneralName
-var GeneralName_DirectoryName = &sGeneralName_DirectoryName
-var GeneralName_DnsName = &sGeneralName_DnsName
-var GeneralName_IpAddress = &sGeneralName_IpAddress
-var GeneralName_OtherName = &sGeneralName_OtherName
-var GeneralName_RegisteredId = &sGeneralName_RegisteredId
-var GeneralName_Rfc822Name = &sGeneralName_Rfc822Name
-var GeneralName_UniformResourceIdentifier = &sGeneralName_UniformResourceIdentifier
-
-var _GeneralNameList = &s_GeneralNameList
-var _GeneralNameList_member = &s_GeneralNameList_member
-
-var _HostedZoneId = &s_HostedZoneId
-
-var HttpRedirect = &sHttpRedirect
-var HttpRedirect_RedirectFrom = &sHttpRedirect_RedirectFrom
-var HttpRedirect_RedirectTo = &sHttpRedirect_RedirectTo
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var _IdentityIdentifierList = &s_IdentityIdentifierList
-var _IdentityIdentifierList_member = &s_IdentityIdentifierList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _InUseList = &s_InUseList
-var _InUseList_member = &s_InUseList_member
-
-var InvalidArgsException = &sInvalidArgsException
-var InvalidArgsException_message = &sInvalidArgsException_message
-
-var InvalidArnException = &sInvalidArnException
-var InvalidArnException_message = &sInvalidArnException_message
-
-var InvalidDomainValidationOptionsException = &sInvalidDomainValidationOptionsException
-var InvalidDomainValidationOptionsException_message = &sInvalidDomainValidationOptionsException_message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var InvalidStateException = &sInvalidStateException
-var InvalidStateException_message = &sInvalidStateException_message
-
-var InvalidTagException = &sInvalidTagException
-var InvalidTagException_message = &sInvalidTagException_message
-
-var _InventoryAccountId = &s_InventoryAccountId
-
-var _InventoryAcmCertificateArn = &s_InventoryAcmCertificateArn
-
-var _InventoryAcmeAccountId = &s_InventoryAcmeAccountId
-
-var _InventoryAcmeEndpointArn = &s_InventoryAcmeEndpointArn
-
-var InventoryAggregate = &sInventoryAggregate
-var InventoryAggregate_EXPIRY_WINDOW = &sInventoryAggregate_EXPIRY_WINDOW
-var InventoryAggregate_ISSUANCE_TYPE = &sInventoryAggregate_ISSUANCE_TYPE
-var InventoryAggregate_REGION = &sInventoryAggregate_REGION
-var InventoryAggregate_IN_USE = &sInventoryAggregate_IN_USE
-var InventoryAggregate_KEY_ALGORITHM = &sInventoryAggregate_KEY_ALGORITHM
-var InventoryAggregate_HIGHEST_FINDING_SEVERITY = &sInventoryAggregate_HIGHEST_FINDING_SEVERITY
-
-var InventoryAggregateGroup = &sInventoryAggregateGroup
-var InventoryAggregateGroup_Value = &sInventoryAggregateGroup_Value
-var InventoryAggregateGroup_Count = &sInventoryAggregateGroup_Count
-var InventoryAggregateGroup_MinDays = &sInventoryAggregateGroup_MinDays
-var InventoryAggregateGroup_MaxDays = &sInventoryAggregateGroup_MaxDays
-
-var _InventoryAggregateGroupList = &s_InventoryAggregateGroupList
-var _InventoryAggregateGroupList_member = &s_InventoryAggregateGroupList_member
-
-var InventoryAggregateRequest = &sInventoryAggregateRequest
-var InventoryAggregateRequest_ExpiryWindow = &sInventoryAggregateRequest_ExpiryWindow
-var InventoryAggregateRequest_IssuanceType = &sInventoryAggregateRequest_IssuanceType
-var InventoryAggregateRequest_Region = &sInventoryAggregateRequest_Region
-var InventoryAggregateRequest_InUse = &sInventoryAggregateRequest_InUse
-var InventoryAggregateRequest_KeyAlgorithm = &sInventoryAggregateRequest_KeyAlgorithm
-var InventoryAggregateRequest_HighestFindingSeverity = &sInventoryAggregateRequest_HighestFindingSeverity
-
-var _InventoryAggregateRequestList = &s_InventoryAggregateRequestList
-var _InventoryAggregateRequestList_member = &s_InventoryAggregateRequestList_member
-
-var InventoryAggregateResult = &sInventoryAggregateResult
-var InventoryAggregateResult_Aggregate = &sInventoryAggregateResult_Aggregate
-var InventoryAggregateResult_Status = &sInventoryAggregateResult_Status
-var InventoryAggregateResult_UpdatedAt = &sInventoryAggregateResult_UpdatedAt
-var InventoryAggregateResult_Groups = &sInventoryAggregateResult_Groups
-var InventoryAggregateResult_OtherCount = &sInventoryAggregateResult_OtherCount
-var InventoryAggregateResult_CertificateTypeGroups = &sInventoryAggregateResult_CertificateTypeGroups
-
-var _InventoryAggregateResultList = &s_InventoryAggregateResultList
-var _InventoryAggregateResultList_member = &s_InventoryAggregateResultList_member
-
-var InventoryAggregateStatus = &sInventoryAggregateStatus
-var InventoryAggregateStatus_COMPLETE = &sInventoryAggregateStatus_COMPLETE
-var InventoryAggregateStatus_FAILED = &sInventoryAggregateStatus_FAILED
-
-var InventoryAssociationStatus = &sInventoryAssociationStatus
-var InventoryAssociationStatus_CURRENT = &sInventoryAssociationStatus_CURRENT
-var InventoryAssociationStatus_REPLACED = &sInventoryAssociationStatus_REPLACED
-
-var _InventoryBoolean = &s_InventoryBoolean
-
-var InventoryCertificate = &sInventoryCertificate
-var InventoryCertificate_Identifier = &sInventoryCertificate_Identifier
-var InventoryCertificate_MaterialType = &sInventoryCertificate_MaterialType
-var InventoryCertificate_Validity = &sInventoryCertificate_Validity
-var InventoryCertificate_Identity = &sInventoryCertificate_Identity
-var InventoryCertificate_UsageCount = &sInventoryCertificate_UsageCount
-var InventoryCertificate_FindingCounts = &sInventoryCertificate_FindingCounts
-var InventoryCertificate_X509Details = &sInventoryCertificate_X509Details
-var InventoryCertificate_HighestFindingSeverity = &sInventoryCertificate_HighestFindingSeverity
-var InventoryCertificate_RelatedResourceCount = &sInventoryCertificate_RelatedResourceCount
-
-var _InventoryCertificateAuthorityArn = &s_InventoryCertificateAuthorityArn
-
-var InventoryCertificateIdentity = &sInventoryCertificateIdentity
-var InventoryCertificateIdentity_Subject = &sInventoryCertificateIdentity_Subject
-var InventoryCertificateIdentity_Identifiers = &sInventoryCertificateIdentity_Identifiers
-var InventoryCertificateIdentity_HasAdditionalIdentifiers = &sInventoryCertificateIdentity_HasAdditionalIdentifiers
-
-var _InventoryCertificateList = &s_InventoryCertificateList
-var _InventoryCertificateList_member = &s_InventoryCertificateList_member
-
-var InventoryCertificateType = &sInventoryCertificateType
-var InventoryCertificateType_PUBLIC_TLS = &sInventoryCertificateType_PUBLIC_TLS
-var InventoryCertificateType_PRIVATE_TLS = &sInventoryCertificateType_PRIVATE_TLS
-var InventoryCertificateType_ACME = &sInventoryCertificateType_ACME
-var InventoryCertificateType_IMPORTED = &sInventoryCertificateType_IMPORTED
-var InventoryCertificateType_OTHER = &sInventoryCertificateType_OTHER
-
-var InventoryCertificateTypeGroup = &sInventoryCertificateTypeGroup
-var InventoryCertificateTypeGroup_CertificateType = &sInventoryCertificateTypeGroup_CertificateType
-var InventoryCertificateTypeGroup_CertificateCount = &sInventoryCertificateTypeGroup_CertificateCount
-var InventoryCertificateTypeGroup_Groups = &sInventoryCertificateTypeGroup_Groups
-
-var _InventoryCertificateTypeGroupList = &s_InventoryCertificateTypeGroupList
-var _InventoryCertificateTypeGroupList_member = &s_InventoryCertificateTypeGroupList_member
-
-var InventoryConfiguration = &sInventoryConfiguration
-var InventoryConfiguration_RegionalScope = &sInventoryConfiguration_RegionalScope
-var InventoryConfiguration_AccountScope = &sInventoryConfiguration_AccountScope
-var InventoryConfiguration_DataRetentionDays = &sInventoryConfiguration_DataRetentionDays
-var InventoryConfiguration_Status = &sInventoryConfiguration_Status
-var InventoryConfiguration_ProvisioningStatus = &sInventoryConfiguration_ProvisioningStatus
-var InventoryConfiguration_ProvisioningStatusReason = &sInventoryConfiguration_ProvisioningStatusReason
-var InventoryConfiguration_HomeRegion = &sInventoryConfiguration_HomeRegion
-var InventoryConfiguration_LifecycleManagement = &sInventoryConfiguration_LifecycleManagement
-var InventoryConfiguration_ExpiryNotification = &sInventoryConfiguration_ExpiryNotification
-var InventoryConfiguration_LastDeliveryStatus = &sInventoryConfiguration_LastDeliveryStatus
-var InventoryConfiguration_InventoryTierConfiguration = &sInventoryConfiguration_InventoryTierConfiguration
-
-var _InventoryDomainName = &s_InventoryDomainName
-
-var InventoryExpiryNotification = &sInventoryExpiryNotification
-var InventoryExpiryNotification_Enabled = &sInventoryExpiryNotification_Enabled
-var InventoryExpiryNotification_Channel = &sInventoryExpiryNotification_Channel
-var InventoryExpiryNotification_TopicArn = &sInventoryExpiryNotification_TopicArn
-var InventoryExpiryNotification_LeadTimeDays = &sInventoryExpiryNotification_LeadTimeDays
-var InventoryExpiryNotification_Frequency = &sInventoryExpiryNotification_Frequency
-
-var InventoryExpiryWindowOptions = &sInventoryExpiryWindowOptions
-
-var InventoryFilterPredicate = &sInventoryFilterPredicate
-var InventoryFilterPredicate_Identifier = &sInventoryFilterPredicate_Identifier
-var InventoryFilterPredicate_MaterialType = &sInventoryFilterPredicate_MaterialType
-var InventoryFilterPredicate_AccountId = &sInventoryFilterPredicate_AccountId
-var InventoryFilterPredicate_Region = &sInventoryFilterPredicate_Region
-var InventoryFilterPredicate_IssuanceType = &sInventoryFilterPredicate_IssuanceType
-var InventoryFilterPredicate_KeyAlgorithm = &sInventoryFilterPredicate_KeyAlgorithm
-var InventoryFilterPredicate_UsageStatus = &sInventoryFilterPredicate_UsageStatus
-var InventoryFilterPredicate_Issuer = &sInventoryFilterPredicate_Issuer
-var InventoryFilterPredicate_Domain = &sInventoryFilterPredicate_Domain
-var InventoryFilterPredicate_NotAfter = &sInventoryFilterPredicate_NotAfter
-var InventoryFilterPredicate_RelatedResourceType = &sInventoryFilterPredicate_RelatedResourceType
-var InventoryFilterPredicate_HighestFindingSeverity = &sInventoryFilterPredicate_HighestFindingSeverity
-var InventoryFilterPredicate_AcmCertificateArn = &sInventoryFilterPredicate_AcmCertificateArn
-var InventoryFilterPredicate_PcaCertificateArn = &sInventoryFilterPredicate_PcaCertificateArn
-var InventoryFilterPredicate_PcaCertificateAuthorityArn = &sInventoryFilterPredicate_PcaCertificateAuthorityArn
-var InventoryFilterPredicate_IssuerWords = &sInventoryFilterPredicate_IssuerWords
-var InventoryFilterPredicate_SignatureAlgorithm = &sInventoryFilterPredicate_SignatureAlgorithm
-
-var InventoryFilterStatement = &sInventoryFilterStatement
-var InventoryFilterStatement_And = &sInventoryFilterStatement_And
-var InventoryFilterStatement_Or = &sInventoryFilterStatement_Or
-var InventoryFilterStatement_Not = &sInventoryFilterStatement_Not
-var InventoryFilterStatement_Filter = &sInventoryFilterStatement_Filter
-
-var _InventoryFilterStatementList = &s_InventoryFilterStatementList
-var _InventoryFilterStatementList_member = &s_InventoryFilterStatementList_member
-
-var InventoryFinding = &sInventoryFinding
-var InventoryFinding_FindingId = &sInventoryFinding_FindingId
-var InventoryFinding_CertificateIdentifier = &sInventoryFinding_CertificateIdentifier
-var InventoryFinding_RuleId = &sInventoryFinding_RuleId
-var InventoryFinding_Severity = &sInventoryFinding_Severity
-var InventoryFinding_Scope = &sInventoryFinding_Scope
-var InventoryFinding_Reason = &sInventoryFinding_Reason
-var InventoryFinding_Expected = &sInventoryFinding_Expected
-var InventoryFinding_Actual = &sInventoryFinding_Actual
-var InventoryFinding_Remediation = &sInventoryFinding_Remediation
-var InventoryFinding_EvaluatedAt = &sInventoryFinding_EvaluatedAt
-
-var _InventoryFindingList = &s_InventoryFindingList
-var _InventoryFindingList_member = &s_InventoryFindingList_member
-
-var InventoryHighestFindingSeverityGroupBy = &sInventoryHighestFindingSeverityGroupBy
-var InventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE = &sInventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE
-
-var InventoryHighestFindingSeverityOptions = &sInventoryHighestFindingSeverityOptions
-var InventoryHighestFindingSeverityOptions_GroupBy = &sInventoryHighestFindingSeverityOptions_GroupBy
-
-var InventoryInUseOptions = &sInventoryInUseOptions
-
-var InventoryIssuanceTypeOptions = &sInventoryIssuanceTypeOptions
-
-var _InventoryIssuerDn = &s_InventoryIssuerDn
-
-var InventoryKeyAlgorithm = &sInventoryKeyAlgorithm
-var InventoryKeyAlgorithm_RSA_1024 = &sInventoryKeyAlgorithm_RSA_1024
-var InventoryKeyAlgorithm_RSA_2048 = &sInventoryKeyAlgorithm_RSA_2048
-var InventoryKeyAlgorithm_RSA_3072 = &sInventoryKeyAlgorithm_RSA_3072
-var InventoryKeyAlgorithm_RSA_4096 = &sInventoryKeyAlgorithm_RSA_4096
-var InventoryKeyAlgorithm_EC_PRIME256V1 = &sInventoryKeyAlgorithm_EC_PRIME256V1
-var InventoryKeyAlgorithm_EC_SECP384R1 = &sInventoryKeyAlgorithm_EC_SECP384R1
-var InventoryKeyAlgorithm_EC_SECP521R1 = &sInventoryKeyAlgorithm_EC_SECP521R1
-var InventoryKeyAlgorithm_ED25519 = &sInventoryKeyAlgorithm_ED25519
-var InventoryKeyAlgorithm_ED448 = &sInventoryKeyAlgorithm_ED448
-var InventoryKeyAlgorithm_OTHER = &sInventoryKeyAlgorithm_OTHER
-
-var InventoryKeyAlgorithmOptions = &sInventoryKeyAlgorithmOptions
-
-var InventoryNotificationChannel = &sInventoryNotificationChannel
-var InventoryNotificationChannel_SNS = &sInventoryNotificationChannel_SNS
-
-var InventoryNotificationDeliveryStatus = &sInventoryNotificationDeliveryStatus
-var InventoryNotificationDeliveryStatus_Status = &sInventoryNotificationDeliveryStatus_Status
-var InventoryNotificationDeliveryStatus_UpdatedAt = &sInventoryNotificationDeliveryStatus_UpdatedAt
-var InventoryNotificationDeliveryStatus_Message = &sInventoryNotificationDeliveryStatus_Message
-
-var InventoryNotificationDeliveryStatusCode = &sInventoryNotificationDeliveryStatusCode
-var InventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION = &sInventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION
-var InventoryNotificationDeliveryStatusCode_VERIFIED = &sInventoryNotificationDeliveryStatusCode_VERIFIED
-var InventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED = &sInventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED
-var InventoryNotificationDeliveryStatusCode_DELIVERED = &sInventoryNotificationDeliveryStatusCode_DELIVERED
-var InventoryNotificationDeliveryStatusCode_DELIVERY_FAILED = &sInventoryNotificationDeliveryStatusCode_DELIVERY_FAILED
-
-var InventoryNotificationFrequency = &sInventoryNotificationFrequency
-var InventoryNotificationFrequency_ONCE = &sInventoryNotificationFrequency_ONCE
-var InventoryNotificationFrequency_DAILY = &sInventoryNotificationFrequency_DAILY
-var InventoryNotificationFrequency_WEEKLY = &sInventoryNotificationFrequency_WEEKLY
-
-var _InventoryNotificationTopicArn = &s_InventoryNotificationTopicArn
-
-var _InventoryRegion = &s_InventoryRegion
-
-var InventoryRegionOptions = &sInventoryRegionOptions
-
-var InventoryRelatedResource = &sInventoryRelatedResource
-var InventoryRelatedResource_ResourceType = &sInventoryRelatedResource_ResourceType
-var InventoryRelatedResource_ResourceArn = &sInventoryRelatedResource_ResourceArn
-var InventoryRelatedResource_IssuanceType = &sInventoryRelatedResource_IssuanceType
-var InventoryRelatedResource_AssociationStatus = &sInventoryRelatedResource_AssociationStatus
-var InventoryRelatedResource_Metadata = &sInventoryRelatedResource_Metadata
-
-var _InventoryRelatedResourceList = &s_InventoryRelatedResourceList
-var _InventoryRelatedResourceList_member = &s_InventoryRelatedResourceList_member
-
-var InventoryRelatedResourceMetadata = &sInventoryRelatedResourceMetadata
-var InventoryRelatedResourceMetadata_AcmCertificate = &sInventoryRelatedResourceMetadata_AcmCertificate
-var InventoryRelatedResourceMetadata_PcaCertificateAuthority = &sInventoryRelatedResourceMetadata_PcaCertificateAuthority
-
-var _InventorySignatureAlgorithm = &s_InventorySignatureAlgorithm
-
-var InventorySortOrder = &sInventorySortOrder
-var InventorySortOrder_ASCENDING = &sInventorySortOrder_ASCENDING
-var InventorySortOrder_DESCENDING = &sInventorySortOrder_DESCENDING
-
-var InventoryStatus = &sInventoryStatus
-var InventoryStatus_ENABLED = &sInventoryStatus_ENABLED
-var InventoryStatus_DISABLED = &sInventoryStatus_DISABLED
-
-var InventoryTier = &sInventoryTier
-var InventoryTier_ESSENTIALS = &sInventoryTier_ESSENTIALS
-var InventoryTier_PRO = &sInventoryTier_PRO
-
-var InventoryTierConfiguration = &sInventoryTierConfiguration
-var InventoryTierConfiguration_Tier = &sInventoryTierConfiguration_Tier
-var InventoryTierConfiguration_Status = &sInventoryTierConfiguration_Status
-var InventoryTierConfiguration_ScheduledChange = &sInventoryTierConfiguration_ScheduledChange
-
-var InventoryTierScheduledChange = &sInventoryTierScheduledChange
-var InventoryTierScheduledChange_Tier = &sInventoryTierScheduledChange_Tier
-var InventoryTierScheduledChange_EffectiveAt = &sInventoryTierScheduledChange_EffectiveAt
-
-var InventoryTierStatus = &sInventoryTierStatus
-var InventoryTierStatus_PENDING = &sInventoryTierStatus_PENDING
-var InventoryTierStatus_ACTIVE = &sInventoryTierStatus_ACTIVE
-
-var InventoryTimeRange = &sInventoryTimeRange
-var InventoryTimeRange_After = &sInventoryTimeRange_After
-var InventoryTimeRange_Before = &sInventoryTimeRange_Before
-
-var InventoryUsage = &sInventoryUsage
-var InventoryUsage_CertificateIdentifier = &sInventoryUsage_CertificateIdentifier
-var InventoryUsage_Target = &sInventoryUsage_Target
-var InventoryUsage_LastObservedAt = &sInventoryUsage_LastObservedAt
-var InventoryUsage_AccountId = &sInventoryUsage_AccountId
-var InventoryUsage_Region = &sInventoryUsage_Region
-var InventoryUsage_AgentReported = &sInventoryUsage_AgentReported
-
-var _InventoryUsageList = &s_InventoryUsageList
-var _InventoryUsageList_member = &s_InventoryUsageList_member
-
-var InventoryUsageStatus = &sInventoryUsageStatus
-var InventoryUsageStatus_IN_USE = &sInventoryUsageStatus_IN_USE
-var InventoryUsageStatus_NOT_IN_USE = &sInventoryUsageStatus_NOT_IN_USE
-
-var InventoryX509Details = &sInventoryX509Details
-var InventoryX509Details_Issuer = &sInventoryX509Details_Issuer
-var InventoryX509Details_SerialNumber = &sInventoryX509Details_SerialNumber
-var InventoryX509Details_NotBefore = &sInventoryX509Details_NotBefore
-var InventoryX509Details_NotAfter = &sInventoryX509Details_NotAfter
-var InventoryX509Details_SubjectAlternativeNames = &sInventoryX509Details_SubjectAlternativeNames
-var InventoryX509Details_KeyAlgorithm = &sInventoryX509Details_KeyAlgorithm
-var InventoryX509Details_IssuanceType = &sInventoryX509Details_IssuanceType
-var InventoryX509Details_SignatureAlgorithm = &sInventoryX509Details_SignatureAlgorithm
-var InventoryX509Details_KeySizeBits = &sInventoryX509Details_KeySizeBits
-
-var IssuanceType = &sIssuanceType
-var IssuanceType_AMAZON_ISSUED = &sIssuanceType_AMAZON_ISSUED
-var IssuanceType_PRIVATE_CA_ISSUED = &sIssuanceType_PRIVATE_CA_ISSUED
-var IssuanceType_IMPORTED = &sIssuanceType_IMPORTED
-var IssuanceType_EXTERNAL = &sIssuanceType_EXTERNAL
-var IssuanceType_PRIVATE_CA_DIRECT = &sIssuanceType_PRIVATE_CA_DIRECT
-
-var KeyAlgorithm = &sKeyAlgorithm
-var KeyAlgorithm_RSA_1024 = &sKeyAlgorithm_RSA_1024
-var KeyAlgorithm_RSA_2048 = &sKeyAlgorithm_RSA_2048
-var KeyAlgorithm_RSA_3072 = &sKeyAlgorithm_RSA_3072
-var KeyAlgorithm_RSA_4096 = &sKeyAlgorithm_RSA_4096
-var KeyAlgorithm_EC_prime256v1 = &sKeyAlgorithm_EC_prime256v1
-var KeyAlgorithm_EC_secp384r1 = &sKeyAlgorithm_EC_secp384r1
-var KeyAlgorithm_EC_secp521r1 = &sKeyAlgorithm_EC_secp521r1
-
-var _KeyAlgorithmList = &s_KeyAlgorithmList
-var _KeyAlgorithmList_member = &s_KeyAlgorithmList_member
-
-var _KeySizeBits = &s_KeySizeBits
-
-var KeyUsage = &sKeyUsage
-var KeyUsage_Name = &sKeyUsage_Name
-
-var _KeyUsageFilterList = &s_KeyUsageFilterList
-var _KeyUsageFilterList_member = &s_KeyUsageFilterList_member
-
-var _KeyUsageList = &s_KeyUsageList
-var _KeyUsageList_member = &s_KeyUsageList_member
-
-var KeyUsageName = &sKeyUsageName
-var KeyUsageName_DIGITAL_SIGNATURE = &sKeyUsageName_DIGITAL_SIGNATURE
-var KeyUsageName_NON_REPUDATION = &sKeyUsageName_NON_REPUDATION
-var KeyUsageName_KEY_ENCIPHERMENT = &sKeyUsageName_KEY_ENCIPHERMENT
-var KeyUsageName_DATA_ENCIPHERMENT = &sKeyUsageName_DATA_ENCIPHERMENT
-var KeyUsageName_KEY_AGREEMENT = &sKeyUsageName_KEY_AGREEMENT
-var KeyUsageName_CERTIFICATE_SIGNING = &sKeyUsageName_CERTIFICATE_SIGNING
-var KeyUsageName_CRL_SIGNING = &sKeyUsageName_CRL_SIGNING
-var KeyUsageName_ENCHIPER_ONLY = &sKeyUsageName_ENCHIPER_ONLY
-var KeyUsageName_DECIPHER_ONLY = &sKeyUsageName_DECIPHER_ONLY
-var KeyUsageName_ANY = &sKeyUsageName_ANY
-var KeyUsageName_CUSTOM = &sKeyUsageName_CUSTOM
-
-var _KeyUsageNames = &s_KeyUsageNames
-var _KeyUsageNames_member = &s_KeyUsageNames_member
-
-var LifecycleManagement = &sLifecycleManagement
-var LifecycleManagement_Status = &sLifecycleManagement_Status
-
-var LifecycleManagementConfiguration = &sLifecycleManagementConfiguration
-var LifecycleManagementConfiguration_Status = &sLifecycleManagementConfiguration_Status
-var LifecycleManagementConfiguration_ProvisioningStatus = &sLifecycleManagementConfiguration_ProvisioningStatus
-var LifecycleManagementConfiguration_ProvisioningStatusReason = &sLifecycleManagementConfiguration_ProvisioningStatusReason
-
-var LifecycleManagementStatus = &sLifecycleManagementStatus
-var LifecycleManagementStatus_ENABLED = &sLifecycleManagementStatus_ENABLED
-var LifecycleManagementStatus_DISABLED = &sLifecycleManagementStatus_DISABLED
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _MacKey = &s_MacKey
-
-var MaterialType = &sMaterialType
-var MaterialType_X509_CERTIFICATE = &sMaterialType_X509_CERTIFICATE
-
-var _MaxItems = &s_MaxItems
-
-var _MemberCertificateArn = &s_MemberCertificateArn
-
-var _MemberCertificateAuthorityArn = &s_MemberCertificateAuthorityArn
-
-var _NextToken = &s_NextToken
-
-var _NullableBoolean = &s_NullableBoolean
-
-var _OrganizationalUnitId = &s_OrganizationalUnitId
-
-var _OrganizationalUnitIdList = &s_OrganizationalUnitIdList
-var _OrganizationalUnitIdList_member = &s_OrganizationalUnitIdList_member
-
-var OtherName = &sOtherName
-var OtherName_ObjectIdentifier = &sOtherName_ObjectIdentifier
-var OtherName_Value = &sOtherName_Value
-
-var _PassphraseBlob = &s_PassphraseBlob
-
-var _PcaArn = &s_PcaArn
-
-var _PositiveInteger = &s_PositiveInteger
-
-var PrevalidationDetails = &sPrevalidationDetails
-var PrevalidationDetails_DnsPrevalidation = &sPrevalidationDetails_DnsPrevalidation
-
-var PrevalidationOptions = &sPrevalidationOptions
-var PrevalidationOptions_DnsPrevalidation = &sPrevalidationOptions_DnsPrevalidation
-
-var PrevalidationType = &sPrevalidationType
-var PrevalidationType_DNS_PREVALIDATION = &sPrevalidationType_DNS_PREVALIDATION
-
-var _PrivateCaBoolean = &s_PrivateCaBoolean
-
-var _PrivateCaCertificateArn = &s_PrivateCaCertificateArn
-
-var PrivateCaCertificateAuthorityArnPredicate = &sPrivateCaCertificateAuthorityArnPredicate
-var PrivateCaCertificateAuthorityArnPredicate_Value = &sPrivateCaCertificateAuthorityArnPredicate_Value
-var PrivateCaCertificateAuthorityArnPredicate_Relationship = &sPrivateCaCertificateAuthorityArnPredicate_Relationship
-
-var PrivateCaCertificateAuthorityRelationship = &sPrivateCaCertificateAuthorityRelationship
-var PrivateCaCertificateAuthorityRelationship_ISSUED_BY = &sPrivateCaCertificateAuthorityRelationship_ISSUED_BY
-var PrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE = &sPrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE
-
-var PrivateCaCertificateAuthorityStatus = &sPrivateCaCertificateAuthorityStatus
-var PrivateCaCertificateAuthorityStatus_CREATING = &sPrivateCaCertificateAuthorityStatus_CREATING
-var PrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE = &sPrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE
-var PrivateCaCertificateAuthorityStatus_ACTIVE = &sPrivateCaCertificateAuthorityStatus_ACTIVE
-var PrivateCaCertificateAuthorityStatus_DELETED = &sPrivateCaCertificateAuthorityStatus_DELETED
-var PrivateCaCertificateAuthorityStatus_DISABLED = &sPrivateCaCertificateAuthorityStatus_DISABLED
-var PrivateCaCertificateAuthorityStatus_EXPIRED = &sPrivateCaCertificateAuthorityStatus_EXPIRED
-var PrivateCaCertificateAuthorityStatus_FAILED = &sPrivateCaCertificateAuthorityStatus_FAILED
-
-var PrivateCaCertificateAuthorityType = &sPrivateCaCertificateAuthorityType
-var PrivateCaCertificateAuthorityType_ROOT = &sPrivateCaCertificateAuthorityType_ROOT
-var PrivateCaCertificateAuthorityType_SUBORDINATE = &sPrivateCaCertificateAuthorityType_SUBORDINATE
-
-var PrivateCaCertificateAuthorityUsageMode = &sPrivateCaCertificateAuthorityUsageMode
-var PrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE = &sPrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE
-var PrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE = &sPrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE
-
-var PrivateCaCrlConfiguration = &sPrivateCaCrlConfiguration
-var PrivateCaCrlConfiguration_Enabled = &sPrivateCaCrlConfiguration_Enabled
-var PrivateCaCrlConfiguration_ExpirationInDays = &sPrivateCaCrlConfiguration_ExpirationInDays
-var PrivateCaCrlConfiguration_CustomCname = &sPrivateCaCrlConfiguration_CustomCname
-var PrivateCaCrlConfiguration_S3ObjectAcl = &sPrivateCaCrlConfiguration_S3ObjectAcl
-var PrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration = &sPrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration
-var PrivateCaCrlConfiguration_CrlType = &sPrivateCaCrlConfiguration_CrlType
-var PrivateCaCrlConfiguration_CustomPath = &sPrivateCaCrlConfiguration_CustomPath
-
-var PrivateCaCrlDistributionPointExtensionConfiguration = &sPrivateCaCrlDistributionPointExtensionConfiguration
-var PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension = &sPrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension
-
-var PrivateCaCrlType = &sPrivateCaCrlType
-var PrivateCaCrlType_COMPLETE = &sPrivateCaCrlType_COMPLETE
-var PrivateCaCrlType_PARTITIONED = &sPrivateCaCrlType_PARTITIONED
-
-var PrivateCaKeyStorageSecurityStandard = &sPrivateCaKeyStorageSecurityStandard
-var PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER = &sPrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER
-var PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER = &sPrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER
-var PrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER = &sPrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER
-
-var PrivateCaMetadataCertificateAuthority = &sPrivateCaMetadataCertificateAuthority
-var PrivateCaMetadataCertificateAuthority_UpdatedAt = &sPrivateCaMetadataCertificateAuthority_UpdatedAt
-var PrivateCaMetadataCertificateAuthority_Status = &sPrivateCaMetadataCertificateAuthority_Status
-var PrivateCaMetadataCertificateAuthority_Type = &sPrivateCaMetadataCertificateAuthority_Type
-var PrivateCaMetadataCertificateAuthority_UsageMode = &sPrivateCaMetadataCertificateAuthority_UsageMode
-var PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard = &sPrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard
-var PrivateCaMetadataCertificateAuthority_Serial = &sPrivateCaMetadataCertificateAuthority_Serial
-var PrivateCaMetadataCertificateAuthority_NotBefore = &sPrivateCaMetadataCertificateAuthority_NotBefore
-var PrivateCaMetadataCertificateAuthority_NotAfter = &sPrivateCaMetadataCertificateAuthority_NotAfter
-var PrivateCaMetadataCertificateAuthority_CreatedAt = &sPrivateCaMetadataCertificateAuthority_CreatedAt
-var PrivateCaMetadataCertificateAuthority_LastStateChangeAt = &sPrivateCaMetadataCertificateAuthority_LastStateChangeAt
-var PrivateCaMetadataCertificateAuthority_RestorableUntil = &sPrivateCaMetadataCertificateAuthority_RestorableUntil
-
-var PrivateCaMetadataCertificateAuthorityStatus = &sPrivateCaMetadataCertificateAuthorityStatus
-var PrivateCaMetadataCertificateAuthorityStatus_CREATING = &sPrivateCaMetadataCertificateAuthorityStatus_CREATING
-var PrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE = &sPrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE
-var PrivateCaMetadataCertificateAuthorityStatus_ACTIVE = &sPrivateCaMetadataCertificateAuthorityStatus_ACTIVE
-var PrivateCaMetadataCertificateAuthorityStatus_DELETED = &sPrivateCaMetadataCertificateAuthorityStatus_DELETED
-var PrivateCaMetadataCertificateAuthorityStatus_DISABLED = &sPrivateCaMetadataCertificateAuthorityStatus_DISABLED
-var PrivateCaMetadataCertificateAuthorityStatus_EXPIRED = &sPrivateCaMetadataCertificateAuthorityStatus_EXPIRED
-var PrivateCaMetadataCertificateAuthorityStatus_FAILED = &sPrivateCaMetadataCertificateAuthorityStatus_FAILED
-
-var PrivateCaOcspConfiguration = &sPrivateCaOcspConfiguration
-var PrivateCaOcspConfiguration_Enabled = &sPrivateCaOcspConfiguration_Enabled
-var PrivateCaOcspConfiguration_OcspCustomCname = &sPrivateCaOcspConfiguration_OcspCustomCname
-
-var PrivateCaRevocationConfiguration = &sPrivateCaRevocationConfiguration
-var PrivateCaRevocationConfiguration_CrlConfiguration = &sPrivateCaRevocationConfiguration_CrlConfiguration
-var PrivateCaRevocationConfiguration_OcspConfiguration = &sPrivateCaRevocationConfiguration_OcspConfiguration
-
-var PrivateCaRevocationReason = &sPrivateCaRevocationReason
-var PrivateCaRevocationReason_UNSPECIFIED = &sPrivateCaRevocationReason_UNSPECIFIED
-var PrivateCaRevocationReason_KEY_COMPROMISE = &sPrivateCaRevocationReason_KEY_COMPROMISE
-var PrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE = &sPrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE
-var PrivateCaRevocationReason_AFFILIATION_CHANGED = &sPrivateCaRevocationReason_AFFILIATION_CHANGED
-var PrivateCaRevocationReason_SUPERSEDED = &sPrivateCaRevocationReason_SUPERSEDED
-var PrivateCaRevocationReason_CESSATION_OF_OPERATION = &sPrivateCaRevocationReason_CESSATION_OF_OPERATION
-var PrivateCaRevocationReason_PRIVILEGE_WITHDRAWN = &sPrivateCaRevocationReason_PRIVILEGE_WITHDRAWN
-var PrivateCaRevocationReason_A_A_COMPROMISE = &sPrivateCaRevocationReason_A_A_COMPROMISE
-
-var PrivateCaS3ObjectAcl = &sPrivateCaS3ObjectAcl
-var PrivateCaS3ObjectAcl_PUBLIC_READ = &sPrivateCaS3ObjectAcl_PUBLIC_READ
-var PrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL = &sPrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL
-
-var _PrivateKey = &s_PrivateKey
-
-var _PrivateKeyBlob = &s_PrivateKeyBlob
-
-var ProvisioningStatus = &sProvisioningStatus
-var ProvisioningStatus_ENABLING = &sProvisioningStatus_ENABLING
-var ProvisioningStatus_ENABLED = &sProvisioningStatus_ENABLED
-var ProvisioningStatus_DISABLING = &sProvisioningStatus_DISABLING
-var ProvisioningStatus_DISABLED = &sProvisioningStatus_DISABLED
-var ProvisioningStatus_FAILED = &sProvisioningStatus_FAILED
-
-var ProvisioningStatusReason = &sProvisioningStatusReason
-var ProvisioningStatusReason_Code = &sProvisioningStatusReason_Code
-var ProvisioningStatusReason_Message = &sProvisioningStatusReason_Message
-
-var ProvisioningStatusReasonCode = &sProvisioningStatusReasonCode
-var ProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED = &sProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED
-var ProvisioningStatusReasonCode_INTERNAL_FAILURE = &sProvisioningStatusReasonCode_INTERNAL_FAILURE
-
-var PublicCertificateAuthority = &sPublicCertificateAuthority
-var PublicCertificateAuthority_AllowedKeyAlgorithms = &sPublicCertificateAuthority_AllowedKeyAlgorithms
-
-var PublicKeyAlgorithm = &sPublicKeyAlgorithm
-var PublicKeyAlgorithm_RSA_2048 = &sPublicKeyAlgorithm_RSA_2048
-var PublicKeyAlgorithm_EC_PRIME256_V1 = &sPublicKeyAlgorithm_EC_PRIME256_V1
-var PublicKeyAlgorithm_EC_SECP384_R1 = &sPublicKeyAlgorithm_EC_SECP384_R1
-
-var _PublicKeyAlgorithmList = &s_PublicKeyAlgorithmList
-var _PublicKeyAlgorithmList_member = &s_PublicKeyAlgorithmList_member
-
-var RecordType = &sRecordType
-var RecordType_CNAME = &sRecordType_CNAME
-
-var _Region = &s_Region
-
-var RegionalScope = &sRegionalScope
-var RegionalScope_Mode = &sRegionalScope_Mode
-var RegionalScope_Regions = &sRegionalScope_Regions
-
-var RegionalScopeMode = &sRegionalScopeMode
-var RegionalScopeMode_ALL_REGIONS = &sRegionalScopeMode_ALL_REGIONS
-var RegionalScopeMode_INCLUDE = &sRegionalScopeMode_INCLUDE
-var RegionalScopeMode_EXCLUDE = &sRegionalScopeMode_EXCLUDE
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var RelatedResourceType = &sRelatedResourceType
-var RelatedResourceType_ACM_CERTIFICATE = &sRelatedResourceType_ACM_CERTIFICATE
-var RelatedResourceType_PCA_CERTIFICATE = &sRelatedResourceType_PCA_CERTIFICATE
-var RelatedResourceType_PCA_CERTIFICATE_AUTHORITY = &sRelatedResourceType_PCA_CERTIFICATE_AUTHORITY
-
-var RenewalEligibility = &sRenewalEligibility
-var RenewalEligibility_ELIGIBLE = &sRenewalEligibility_ELIGIBLE
-var RenewalEligibility_INELIGIBLE = &sRenewalEligibility_INELIGIBLE
-
-var RenewalStatus = &sRenewalStatus
-var RenewalStatus_PENDING_AUTO_RENEWAL = &sRenewalStatus_PENDING_AUTO_RENEWAL
-var RenewalStatus_PENDING_VALIDATION = &sRenewalStatus_PENDING_VALIDATION
-var RenewalStatus_SUCCESS = &sRenewalStatus_SUCCESS
-var RenewalStatus_FAILED = &sRenewalStatus_FAILED
-
-var RenewalSummary = &sRenewalSummary
-var RenewalSummary_RenewalStatus = &sRenewalSummary_RenewalStatus
-var RenewalSummary_DomainValidationOptions = &sRenewalSummary_DomainValidationOptions
-var RenewalSummary_RenewalStatusReason = &sRenewalSummary_RenewalStatusReason
-var RenewalSummary_UpdatedAt = &sRenewalSummary_UpdatedAt
-
-var RequestInProgressException = &sRequestInProgressException
-var RequestInProgressException_message = &sRequestInProgressException_message
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceIdentifier = &sResourceIdentifier
-var ResourceIdentifier_ResourceType = &sResourceIdentifier_ResourceType
-var ResourceIdentifier_Value = &sResourceIdentifier_Value
-
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_message = &sResourceInUseException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ResourceRecord = &sResourceRecord
-var ResourceRecord_Name = &sResourceRecord_Name
-var ResourceRecord_Type = &sResourceRecord_Type
-var ResourceRecord_Value = &sResourceRecord_Value
-
-var RevocationReason = &sRevocationReason
-var RevocationReason_UNSPECIFIED = &sRevocationReason_UNSPECIFIED
-var RevocationReason_KEY_COMPROMISE = &sRevocationReason_KEY_COMPROMISE
-var RevocationReason_CA_COMPROMISE = &sRevocationReason_CA_COMPROMISE
-var RevocationReason_AFFILIATION_CHANGED = &sRevocationReason_AFFILIATION_CHANGED
-var RevocationReason_SUPERCEDED = &sRevocationReason_SUPERCEDED
-var RevocationReason_SUPERSEDED = &sRevocationReason_SUPERSEDED
-var RevocationReason_CESSATION_OF_OPERATION = &sRevocationReason_CESSATION_OF_OPERATION
-var RevocationReason_CERTIFICATE_HOLD = &sRevocationReason_CERTIFICATE_HOLD
-var RevocationReason_REMOVE_FROM_CRL = &sRevocationReason_REMOVE_FROM_CRL
-var RevocationReason_PRIVILEGE_WITHDRAWN = &sRevocationReason_PRIVILEGE_WITHDRAWN
-var RevocationReason_A_A_COMPROMISE = &sRevocationReason_A_A_COMPROMISE
-
-var _RoleArn = &s_RoleArn
-
-var RootHierarchyType = &sRootHierarchyType
-var RootHierarchyType_N2_AMAZON_MANAGED = &sRootHierarchyType_N2_AMAZON_MANAGED
-var RootHierarchyType_N2_SFG2_AMAZON_MANAGED = &sRootHierarchyType_N2_SFG2_AMAZON_MANAGED
-
-var _RootHierarchyTypes = &s_RootHierarchyTypes
-var _RootHierarchyTypes_member = &s_RootHierarchyTypes_member
-
-var SearchCertificatesSortBy = &sSearchCertificatesSortBy
-var SearchCertificatesSortBy_CREATED_AT = &sSearchCertificatesSortBy_CREATED_AT
-var SearchCertificatesSortBy_NOT_AFTER = &sSearchCertificatesSortBy_NOT_AFTER
-var SearchCertificatesSortBy_STATUS = &sSearchCertificatesSortBy_STATUS
-var SearchCertificatesSortBy_RENEWAL_STATUS = &sSearchCertificatesSortBy_RENEWAL_STATUS
-var SearchCertificatesSortBy_EXPORTED = &sSearchCertificatesSortBy_EXPORTED
-var SearchCertificatesSortBy_IN_USE = &sSearchCertificatesSortBy_IN_USE
-var SearchCertificatesSortBy_NOT_BEFORE = &sSearchCertificatesSortBy_NOT_BEFORE
-var SearchCertificatesSortBy_KEY_ALGORITHM = &sSearchCertificatesSortBy_KEY_ALGORITHM
-var SearchCertificatesSortBy_TYPE = &sSearchCertificatesSortBy_TYPE
-var SearchCertificatesSortBy_CERTIFICATE_ARN = &sSearchCertificatesSortBy_CERTIFICATE_ARN
-var SearchCertificatesSortBy_COMMON_NAME = &sSearchCertificatesSortBy_COMMON_NAME
-var SearchCertificatesSortBy_REVOKED_AT = &sSearchCertificatesSortBy_REVOKED_AT
-var SearchCertificatesSortBy_RENEWAL_ELIGIBILITY = &sSearchCertificatesSortBy_RENEWAL_ELIGIBILITY
-var SearchCertificatesSortBy_ISSUED_AT = &sSearchCertificatesSortBy_ISSUED_AT
-var SearchCertificatesSortBy_MANAGED_BY = &sSearchCertificatesSortBy_MANAGED_BY
-var SearchCertificatesSortBy_EXPORT_OPTION = &sSearchCertificatesSortBy_EXPORT_OPTION
-var SearchCertificatesSortBy_VALIDATION_METHOD = &sSearchCertificatesSortBy_VALIDATION_METHOD
-var SearchCertificatesSortBy_IMPORTED_AT = &sSearchCertificatesSortBy_IMPORTED_AT
-var SearchCertificatesSortBy_ACME_ENDPOINT_ARN = &sSearchCertificatesSortBy_ACME_ENDPOINT_ARN
-var SearchCertificatesSortBy_ACME_ACCOUNT_ID = &sSearchCertificatesSortBy_ACME_ACCOUNT_ID
-var SearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN = &sSearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN
-
-var SearchCertificatesSortOrder = &sSearchCertificatesSortOrder
-var SearchCertificatesSortOrder_ASCENDING = &sSearchCertificatesSortOrder_ASCENDING
-var SearchCertificatesSortOrder_DESCENDING = &sSearchCertificatesSortOrder_DESCENDING
-
-var _SearchMaxResults = &s_SearchMaxResults
-
-var _SerialNumber = &s_SerialNumber
-
-var SeriesFindingContext = &sSeriesFindingContext
-var SeriesFindingContext_CertificateArn = &sSeriesFindingContext_CertificateArn
-var SeriesFindingContext_AccountId = &sSeriesFindingContext_AccountId
-var SeriesFindingContext_Region = &sSeriesFindingContext_Region
-
-var _ServiceErrorMessage = &s_ServiceErrorMessage
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var SortBy = &sSortBy
-var SortBy_CREATED_AT = &sSortBy_CREATED_AT
-
-var SortField = &sSortField
-var SortField_NOT_AFTER = &sSortField_NOT_AFTER
-var SortField_NOT_BEFORE = &sSortField_NOT_BEFORE
-var SortField_USAGE_COUNT = &sSortField_USAGE_COUNT
-var SortField_SUBJECT = &sSortField_SUBJECT
-var SortField_HIGHEST_FINDING_SEVERITY = &sSortField_HIGHEST_FINDING_SEVERITY
-
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
-
-var _String = &s_String
-
-var SubjectAlternativeNameFilter = &sSubjectAlternativeNameFilter
-var SubjectAlternativeNameFilter_DnsName = &sSubjectAlternativeNameFilter_DnsName
-
-var _SubjectAlternativeNameList = &s_SubjectAlternativeNameList
-var _SubjectAlternativeNameList_member = &s_SubjectAlternativeNameList_member
-
-var SubjectFilter = &sSubjectFilter
-var SubjectFilter_CommonName = &sSubjectFilter_CommonName
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TagPolicyException = &sTagPolicyException
-var TagPolicyException_message = &sTagPolicyException_message
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_throttlingReasons = &sThrottlingException_throttlingReasons
-
-var ThrottlingReason = &sThrottlingReason
-var ThrottlingReason_reason = &sThrottlingReason_reason
-var ThrottlingReason_resource = &sThrottlingReason_resource
-
-var _ThrottlingReasonList = &s_ThrottlingReasonList
-var _ThrottlingReasonList_member = &s_ThrottlingReasonList_member
-
-var TimestampRange = &sTimestampRange
-var TimestampRange_Start = &sTimestampRange_Start
-var TimestampRange_End = &sTimestampRange_End
-
-var TimeType = &sTimeType
-var TimeType_MINUTES = &sTimeType_MINUTES
-var TimeType_HOURS = &sTimeType_HOURS
-var TimeType_DAYS = &sTimeType_DAYS
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-
-var TotalCountRelation = &sTotalCountRelation
-var TotalCountRelation_EXACT = &sTotalCountRelation_EXACT
-var TotalCountRelation_AT_LEAST = &sTotalCountRelation_AT_LEAST
-
-var _TStamp = &s_TStamp
-
-var UpdateStatus = &sUpdateStatus
-var UpdateStatus_PENDING_DOMAIN_VALIDATION = &sUpdateStatus_PENDING_DOMAIN_VALIDATION
-var UpdateStatus_SUCCESS = &sUpdateStatus_SUCCESS
-var UpdateStatus_FAILED = &sUpdateStatus_FAILED
-
-var UpdateSummary = &sUpdateSummary
-var UpdateSummary_Status = &sUpdateSummary_Status
-var UpdateSummary_Type = &sUpdateSummary_Type
-var UpdateSummary_DomainValidationMethodUpdateSummary = &sUpdateSummary_DomainValidationMethodUpdateSummary
-var UpdateSummary_RequestedAt = &sUpdateSummary_RequestedAt
-var UpdateSummary_UpdatedAt = &sUpdateSummary_UpdatedAt
-
-var UpdateType = &sUpdateType
-var UpdateType_DOMAIN_VALIDATION_METHOD = &sUpdateType_DOMAIN_VALIDATION_METHOD
-
-var UsageTarget = &sUsageTarget
-var UsageTarget_Arn = &sUsageTarget_Arn
-var UsageTarget_ResourceIdentifier = &sUsageTarget_ResourceIdentifier
-
-var UsageTargetResourceType = &sUsageTargetResourceType
-var UsageTargetResourceType_HOST = &sUsageTargetResourceType_HOST
-var UsageTargetResourceType_EKS_POD = &sUsageTargetResourceType_EKS_POD
-
-var ValidationChallenge = &sValidationChallenge
-var ValidationChallenge_EmailValidationChallenge = &sValidationChallenge_EmailValidationChallenge
-var ValidationChallenge_DnsValidationChallenge = &sValidationChallenge_DnsValidationChallenge
-
-var ValidationConfiguration = &sValidationConfiguration
-var ValidationConfiguration_ValidationMethod = &sValidationConfiguration_ValidationMethod
-var ValidationConfiguration_ValidationChallenge = &sValidationConfiguration_ValidationChallenge
-var ValidationConfiguration_ValidationStatus = &sValidationConfiguration_ValidationStatus
-
-var _ValidationEmailList = &s_ValidationEmailList
-var _ValidationEmailList_member = &s_ValidationEmailList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _ValidationExceptionMessage = &s_ValidationExceptionMessage
-
-var ValidationMethod = &sValidationMethod
-var ValidationMethod_EMAIL = &sValidationMethod_EMAIL
-var ValidationMethod_DNS = &sValidationMethod_DNS
-var ValidationMethod_HTTP = &sValidationMethod_HTTP
-
-var ValidityWindow = &sValidityWindow
-var ValidityWindow_NotBefore = &sValidityWindow_NotBefore
-var ValidityWindow_NotAfter = &sValidityWindow_NotAfter
-
-var X509AttributeFilter = &sX509AttributeFilter
-var X509AttributeFilter_Subject = &sX509AttributeFilter_Subject
-var X509AttributeFilter_SubjectAlternativeName = &sX509AttributeFilter_SubjectAlternativeName
-var X509AttributeFilter_ExtendedKeyUsage = &sX509AttributeFilter_ExtendedKeyUsage
-var X509AttributeFilter_KeyUsage = &sX509AttributeFilter_KeyUsage
-var X509AttributeFilter_KeyAlgorithm = &sX509AttributeFilter_KeyAlgorithm
-var X509AttributeFilter_SerialNumber = &sX509AttributeFilter_SerialNumber
-var X509AttributeFilter_NotAfter = &sX509AttributeFilter_NotAfter
-var X509AttributeFilter_NotBefore = &sX509AttributeFilter_NotBefore
-
-var X509Attributes = &sX509Attributes
-var X509Attributes_Issuer = &sX509Attributes_Issuer
-var X509Attributes_Subject = &sX509Attributes_Subject
-var X509Attributes_SubjectAlternativeNames = &sX509Attributes_SubjectAlternativeNames
-var X509Attributes_ExtendedKeyUsages = &sX509Attributes_ExtendedKeyUsages
-var X509Attributes_KeyAlgorithm = &sX509Attributes_KeyAlgorithm
-var X509Attributes_KeyUsages = &sX509Attributes_KeyUsages
-var X509Attributes_SerialNumber = &sX509Attributes_SerialNumber
-var X509Attributes_NotAfter = &sX509Attributes_NotAfter
-var X509Attributes_NotBefore = &sX509Attributes_NotBefore
-
-var AddTagsToCertificateRequest = &sAddTagsToCertificateRequest
-var AddTagsToCertificateRequest_CertificateArn = &sAddTagsToCertificateRequest_CertificateArn
-var AddTagsToCertificateRequest_Tags = &sAddTagsToCertificateRequest_Tags
-
-var CreateAcmeDomainValidationRequest = &sCreateAcmeDomainValidationRequest
-var CreateAcmeDomainValidationRequest_IdempotencyToken = &sCreateAcmeDomainValidationRequest_IdempotencyToken
-var CreateAcmeDomainValidationRequest_AcmeEndpointArn = &sCreateAcmeDomainValidationRequest_AcmeEndpointArn
-var CreateAcmeDomainValidationRequest_DomainName = &sCreateAcmeDomainValidationRequest_DomainName
-var CreateAcmeDomainValidationRequest_PrevalidationOptions = &sCreateAcmeDomainValidationRequest_PrevalidationOptions
-var CreateAcmeDomainValidationRequest_Tags = &sCreateAcmeDomainValidationRequest_Tags
-
-var CreateAcmeDomainValidationResponse = &sCreateAcmeDomainValidationResponse
-var CreateAcmeDomainValidationResponse_AcmeDomainValidationArn = &sCreateAcmeDomainValidationResponse_AcmeDomainValidationArn
-
-var CreateAcmeEndpointRequest = &sCreateAcmeEndpointRequest
-var CreateAcmeEndpointRequest_IdempotencyToken = &sCreateAcmeEndpointRequest_IdempotencyToken
-var CreateAcmeEndpointRequest_AuthorizationBehavior = &sCreateAcmeEndpointRequest_AuthorizationBehavior
-var CreateAcmeEndpointRequest_Contact = &sCreateAcmeEndpointRequest_Contact
-var CreateAcmeEndpointRequest_CertificateAuthority = &sCreateAcmeEndpointRequest_CertificateAuthority
-var CreateAcmeEndpointRequest_Tags = &sCreateAcmeEndpointRequest_Tags
-var CreateAcmeEndpointRequest_CertificateTags = &sCreateAcmeEndpointRequest_CertificateTags
-
-var CreateAcmeEndpointResponse = &sCreateAcmeEndpointResponse
-var CreateAcmeEndpointResponse_AcmeEndpointArn = &sCreateAcmeEndpointResponse_AcmeEndpointArn
-
-var CreateAcmeExternalAccountBindingRequest = &sCreateAcmeExternalAccountBindingRequest
-var CreateAcmeExternalAccountBindingRequest_IdempotencyToken = &sCreateAcmeExternalAccountBindingRequest_IdempotencyToken
-var CreateAcmeExternalAccountBindingRequest_AcmeEndpointArn = &sCreateAcmeExternalAccountBindingRequest_AcmeEndpointArn
-var CreateAcmeExternalAccountBindingRequest_RoleArn = &sCreateAcmeExternalAccountBindingRequest_RoleArn
-var CreateAcmeExternalAccountBindingRequest_Expiration = &sCreateAcmeExternalAccountBindingRequest_Expiration
-var CreateAcmeExternalAccountBindingRequest_Tags = &sCreateAcmeExternalAccountBindingRequest_Tags
-
-var CreateAcmeExternalAccountBindingResponse = &sCreateAcmeExternalAccountBindingResponse
-var CreateAcmeExternalAccountBindingResponse_ExternalAccountBinding = &sCreateAcmeExternalAccountBindingResponse_ExternalAccountBinding
-
-var DeleteAcmeDomainValidationRequest = &sDeleteAcmeDomainValidationRequest
-var DeleteAcmeDomainValidationRequest_AcmeDomainValidationArn = &sDeleteAcmeDomainValidationRequest_AcmeDomainValidationArn
-
-var DeleteAcmeEndpointRequest = &sDeleteAcmeEndpointRequest
-var DeleteAcmeEndpointRequest_AcmeEndpointArn = &sDeleteAcmeEndpointRequest_AcmeEndpointArn
-
-var DeleteAcmeExternalAccountBindingRequest = &sDeleteAcmeExternalAccountBindingRequest
-var DeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = &sDeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn
-
-var DeleteCertificateRequest = &sDeleteCertificateRequest
-var DeleteCertificateRequest_CertificateArn = &sDeleteCertificateRequest_CertificateArn
-
-var DeleteMemberCertificateAuthorityInput = &sDeleteMemberCertificateAuthorityInput
-var DeleteMemberCertificateAuthorityInput_CertificateAuthorityArn = &sDeleteMemberCertificateAuthorityInput_CertificateAuthorityArn
-var DeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays = &sDeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays
-
-var DeleteMemberCertificateAuthorityOutput = &sDeleteMemberCertificateAuthorityOutput
-
-var DeleteMemberCertificateInput = &sDeleteMemberCertificateInput
-var DeleteMemberCertificateInput_CertificateArn = &sDeleteMemberCertificateInput_CertificateArn
-
-var DeleteMemberCertificateOutput = &sDeleteMemberCertificateOutput
-
-var DescribeAcmeAccountRequest = &sDescribeAcmeAccountRequest
-var DescribeAcmeAccountRequest_AcmeEndpointArn = &sDescribeAcmeAccountRequest_AcmeEndpointArn
-var DescribeAcmeAccountRequest_AccountUrl = &sDescribeAcmeAccountRequest_AccountUrl
-
-var DescribeAcmeAccountResponse = &sDescribeAcmeAccountResponse
-var DescribeAcmeAccountResponse_AcmeAccount = &sDescribeAcmeAccountResponse_AcmeAccount
-
-var DescribeAcmeDomainValidationRequest = &sDescribeAcmeDomainValidationRequest
-var DescribeAcmeDomainValidationRequest_AcmeDomainValidationArn = &sDescribeAcmeDomainValidationRequest_AcmeDomainValidationArn
-
-var DescribeAcmeDomainValidationResponse = &sDescribeAcmeDomainValidationResponse
-var DescribeAcmeDomainValidationResponse_AcmeDomainValidation = &sDescribeAcmeDomainValidationResponse_AcmeDomainValidation
-
-var DescribeAcmeEndpointRequest = &sDescribeAcmeEndpointRequest
-var DescribeAcmeEndpointRequest_AcmeEndpointArn = &sDescribeAcmeEndpointRequest_AcmeEndpointArn
-
-var DescribeAcmeEndpointResponse = &sDescribeAcmeEndpointResponse
-var DescribeAcmeEndpointResponse_AcmeEndpoint = &sDescribeAcmeEndpointResponse_AcmeEndpoint
-
-var DescribeAcmeExternalAccountBindingRequest = &sDescribeAcmeExternalAccountBindingRequest
-var DescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = &sDescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn
-
-var DescribeAcmeExternalAccountBindingResponse = &sDescribeAcmeExternalAccountBindingResponse
-var DescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding = &sDescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding
-
-var DescribeCertificateRequest = &sDescribeCertificateRequest
-var DescribeCertificateRequest_CertificateArn = &sDescribeCertificateRequest_CertificateArn
-
-var DescribeCertificateResponse = &sDescribeCertificateResponse
-var DescribeCertificateResponse_Certificate = &sDescribeCertificateResponse_Certificate
-
-var ExportCertificateRequest = &sExportCertificateRequest
-var ExportCertificateRequest_CertificateArn = &sExportCertificateRequest_CertificateArn
-var ExportCertificateRequest_Passphrase = &sExportCertificateRequest_Passphrase
-
-var ExportCertificateResponse = &sExportCertificateResponse
-var ExportCertificateResponse_Certificate = &sExportCertificateResponse_Certificate
-var ExportCertificateResponse_CertificateChain = &sExportCertificateResponse_CertificateChain
-var ExportCertificateResponse_PrivateKey = &sExportCertificateResponse_PrivateKey
-
-var GetAccountConfigurationResponse = &sGetAccountConfigurationResponse
-var GetAccountConfigurationResponse_ExpiryEvents = &sGetAccountConfigurationResponse_ExpiryEvents
-
-var GetAcmeExternalAccountBindingCredentialsRequest = &sGetAcmeExternalAccountBindingCredentialsRequest
-var GetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn = &sGetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn
-
-var GetAcmeExternalAccountBindingCredentialsResponse = &sGetAcmeExternalAccountBindingCredentialsResponse
-var GetAcmeExternalAccountBindingCredentialsResponse_KeyId = &sGetAcmeExternalAccountBindingCredentialsResponse_KeyId
-var GetAcmeExternalAccountBindingCredentialsResponse_MacKey = &sGetAcmeExternalAccountBindingCredentialsResponse_MacKey
-
-var GetCertificateRequest = &sGetCertificateRequest
-var GetCertificateRequest_CertificateArn = &sGetCertificateRequest_CertificateArn
-
-var GetCertificateResponse = &sGetCertificateResponse
-var GetCertificateResponse_Certificate = &sGetCertificateResponse_Certificate
-var GetCertificateResponse_CertificateChain = &sGetCertificateResponse_CertificateChain
-
-var GetInventoryConfigurationInput = &sGetInventoryConfigurationInput
-
-var GetInventoryConfigurationOutput = &sGetInventoryConfigurationOutput
-var GetInventoryConfigurationOutput_Configuration = &sGetInventoryConfigurationOutput_Configuration
-
-var GetInventoryInsightsInput = &sGetInventoryInsightsInput
-var GetInventoryInsightsInput_RequestedAggregates = &sGetInventoryInsightsInput_RequestedAggregates
-
-var GetInventoryInsightsOutput = &sGetInventoryInsightsOutput
-var GetInventoryInsightsOutput_CertificateCount = &sGetInventoryInsightsOutput_CertificateCount
-var GetInventoryInsightsOutput_UpdatedAt = &sGetInventoryInsightsOutput_UpdatedAt
-var GetInventoryInsightsOutput_Aggregates = &sGetInventoryInsightsOutput_Aggregates
-
-var ImportCertificateRequest = &sImportCertificateRequest
-var ImportCertificateRequest_CertificateArn = &sImportCertificateRequest_CertificateArn
-var ImportCertificateRequest_Certificate = &sImportCertificateRequest_Certificate
-var ImportCertificateRequest_PrivateKey = &sImportCertificateRequest_PrivateKey
-var ImportCertificateRequest_CertificateChain = &sImportCertificateRequest_CertificateChain
-var ImportCertificateRequest_Tags = &sImportCertificateRequest_Tags
-
-var ImportCertificateResponse = &sImportCertificateResponse
-var ImportCertificateResponse_CertificateArn = &sImportCertificateResponse_CertificateArn
-
-var ListAcmeAccountsRequest = &sListAcmeAccountsRequest
-var ListAcmeAccountsRequest_NextToken = &sListAcmeAccountsRequest_NextToken
-var ListAcmeAccountsRequest_MaxResults = &sListAcmeAccountsRequest_MaxResults
-var ListAcmeAccountsRequest_AcmeEndpointArn = &sListAcmeAccountsRequest_AcmeEndpointArn
-
-var ListAcmeAccountsResponse = &sListAcmeAccountsResponse
-var ListAcmeAccountsResponse_AcmeAccounts = &sListAcmeAccountsResponse_AcmeAccounts
-var ListAcmeAccountsResponse_NextToken = &sListAcmeAccountsResponse_NextToken
-
-var ListAcmeDomainValidationsRequest = &sListAcmeDomainValidationsRequest
-var ListAcmeDomainValidationsRequest_NextToken = &sListAcmeDomainValidationsRequest_NextToken
-var ListAcmeDomainValidationsRequest_MaxResults = &sListAcmeDomainValidationsRequest_MaxResults
-var ListAcmeDomainValidationsRequest_AcmeEndpointArn = &sListAcmeDomainValidationsRequest_AcmeEndpointArn
-
-var ListAcmeDomainValidationsResponse = &sListAcmeDomainValidationsResponse
-var ListAcmeDomainValidationsResponse_AcmeDomainValidations = &sListAcmeDomainValidationsResponse_AcmeDomainValidations
-var ListAcmeDomainValidationsResponse_NextToken = &sListAcmeDomainValidationsResponse_NextToken
-
-var ListAcmeEndpointsRequest = &sListAcmeEndpointsRequest
-var ListAcmeEndpointsRequest_NextToken = &sListAcmeEndpointsRequest_NextToken
-var ListAcmeEndpointsRequest_MaxResults = &sListAcmeEndpointsRequest_MaxResults
-
-var ListAcmeEndpointsResponse = &sListAcmeEndpointsResponse
-var ListAcmeEndpointsResponse_AcmeEndpoints = &sListAcmeEndpointsResponse_AcmeEndpoints
-var ListAcmeEndpointsResponse_NextToken = &sListAcmeEndpointsResponse_NextToken
-
-var ListAcmeExternalAccountBindingsRequest = &sListAcmeExternalAccountBindingsRequest
-var ListAcmeExternalAccountBindingsRequest_NextToken = &sListAcmeExternalAccountBindingsRequest_NextToken
-var ListAcmeExternalAccountBindingsRequest_MaxResults = &sListAcmeExternalAccountBindingsRequest_MaxResults
-var ListAcmeExternalAccountBindingsRequest_AcmeEndpointArn = &sListAcmeExternalAccountBindingsRequest_AcmeEndpointArn
-
-var ListAcmeExternalAccountBindingsResponse = &sListAcmeExternalAccountBindingsResponse
-var ListAcmeExternalAccountBindingsResponse_ExternalAccountBindings = &sListAcmeExternalAccountBindingsResponse_ExternalAccountBindings
-var ListAcmeExternalAccountBindingsResponse_NextToken = &sListAcmeExternalAccountBindingsResponse_NextToken
-
-var ListCertificateDomainValidationsRequest = &sListCertificateDomainValidationsRequest
-var ListCertificateDomainValidationsRequest_CertificateArn = &sListCertificateDomainValidationsRequest_CertificateArn
-var ListCertificateDomainValidationsRequest_NextToken = &sListCertificateDomainValidationsRequest_NextToken
-var ListCertificateDomainValidationsRequest_MaxItems = &sListCertificateDomainValidationsRequest_MaxItems
-
-var ListCertificateDomainValidationsResponse = &sListCertificateDomainValidationsResponse
-var ListCertificateDomainValidationsResponse_DomainValidationSummaryList = &sListCertificateDomainValidationsResponse_DomainValidationSummaryList
-var ListCertificateDomainValidationsResponse_NextToken = &sListCertificateDomainValidationsResponse_NextToken
-
-var ListCertificatesRequest = &sListCertificatesRequest
-var ListCertificatesRequest_CertificateStatuses = &sListCertificatesRequest_CertificateStatuses
-var ListCertificatesRequest_CertificateKeyPairOrigins = &sListCertificatesRequest_CertificateKeyPairOrigins
-var ListCertificatesRequest_RootHierarchyTypes = &sListCertificatesRequest_RootHierarchyTypes
-var ListCertificatesRequest_Includes = &sListCertificatesRequest_Includes
-var ListCertificatesRequest_NextToken = &sListCertificatesRequest_NextToken
-var ListCertificatesRequest_MaxItems = &sListCertificatesRequest_MaxItems
-var ListCertificatesRequest_SortBy = &sListCertificatesRequest_SortBy
-var ListCertificatesRequest_SortOrder = &sListCertificatesRequest_SortOrder
-
-var ListCertificatesResponse = &sListCertificatesResponse
-var ListCertificatesResponse_NextToken = &sListCertificatesResponse_NextToken
-var ListCertificatesResponse_CertificateSummaryList = &sListCertificatesResponse_CertificateSummaryList
-
-var ListInventoryFindingsInput = &sListInventoryFindingsInput
-var ListInventoryFindingsInput_CertificateIdentifier = &sListInventoryFindingsInput_CertificateIdentifier
-var ListInventoryFindingsInput_Severity = &sListInventoryFindingsInput_Severity
-var ListInventoryFindingsInput_MaxResults = &sListInventoryFindingsInput_MaxResults
-var ListInventoryFindingsInput_NextToken = &sListInventoryFindingsInput_NextToken
-
-var ListInventoryFindingsOutput = &sListInventoryFindingsOutput
-var ListInventoryFindingsOutput_Findings = &sListInventoryFindingsOutput_Findings
-var ListInventoryFindingsOutput_HighestFindingSeverity = &sListInventoryFindingsOutput_HighestFindingSeverity
-var ListInventoryFindingsOutput_NextToken = &sListInventoryFindingsOutput_NextToken
-var ListInventoryFindingsOutput_TotalCount = &sListInventoryFindingsOutput_TotalCount
-var ListInventoryFindingsOutput_TotalCountRelation = &sListInventoryFindingsOutput_TotalCountRelation
-
-var ListInventoryRelatedResourcesInput = &sListInventoryRelatedResourcesInput
-var ListInventoryRelatedResourcesInput_CertificateIdentifier = &sListInventoryRelatedResourcesInput_CertificateIdentifier
-var ListInventoryRelatedResourcesInput_MaxResults = &sListInventoryRelatedResourcesInput_MaxResults
-var ListInventoryRelatedResourcesInput_NextToken = &sListInventoryRelatedResourcesInput_NextToken
-
-var ListInventoryRelatedResourcesOutput = &sListInventoryRelatedResourcesOutput
-var ListInventoryRelatedResourcesOutput_RelatedResources = &sListInventoryRelatedResourcesOutput_RelatedResources
-var ListInventoryRelatedResourcesOutput_NextToken = &sListInventoryRelatedResourcesOutput_NextToken
-var ListInventoryRelatedResourcesOutput_TotalCount = &sListInventoryRelatedResourcesOutput_TotalCount
-var ListInventoryRelatedResourcesOutput_TotalCountRelation = &sListInventoryRelatedResourcesOutput_TotalCountRelation
-
-var ListInventoryUsagesInput = &sListInventoryUsagesInput
-var ListInventoryUsagesInput_CertificateIdentifier = &sListInventoryUsagesInput_CertificateIdentifier
-var ListInventoryUsagesInput_MaxResults = &sListInventoryUsagesInput_MaxResults
-var ListInventoryUsagesInput_NextToken = &sListInventoryUsagesInput_NextToken
-
-var ListInventoryUsagesOutput = &sListInventoryUsagesOutput
-var ListInventoryUsagesOutput_Usages = &sListInventoryUsagesOutput_Usages
-var ListInventoryUsagesOutput_NextToken = &sListInventoryUsagesOutput_NextToken
-var ListInventoryUsagesOutput_TotalCount = &sListInventoryUsagesOutput_TotalCount
-var ListInventoryUsagesOutput_TotalCountRelation = &sListInventoryUsagesOutput_TotalCountRelation
-
-var ListTagsForCertificateRequest = &sListTagsForCertificateRequest
-var ListTagsForCertificateRequest_CertificateArn = &sListTagsForCertificateRequest_CertificateArn
-
-var ListTagsForCertificateResponse = &sListTagsForCertificateResponse
-var ListTagsForCertificateResponse_Tags = &sListTagsForCertificateResponse_Tags
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutAccountConfigurationRequest = &sPutAccountConfigurationRequest
-var PutAccountConfigurationRequest_ExpiryEvents = &sPutAccountConfigurationRequest_ExpiryEvents
-var PutAccountConfigurationRequest_IdempotencyToken = &sPutAccountConfigurationRequest_IdempotencyToken
-
-var PutInventoryConfigurationInput = &sPutInventoryConfigurationInput
-var PutInventoryConfigurationInput_RegionalScope = &sPutInventoryConfigurationInput_RegionalScope
-var PutInventoryConfigurationInput_AccountScope = &sPutInventoryConfigurationInput_AccountScope
-var PutInventoryConfigurationInput_DataRetentionDays = &sPutInventoryConfigurationInput_DataRetentionDays
-var PutInventoryConfigurationInput_Status = &sPutInventoryConfigurationInput_Status
-var PutInventoryConfigurationInput_LifecycleManagement = &sPutInventoryConfigurationInput_LifecycleManagement
-var PutInventoryConfigurationInput_ExpiryNotification = &sPutInventoryConfigurationInput_ExpiryNotification
-var PutInventoryConfigurationInput_InventoryTier = &sPutInventoryConfigurationInput_InventoryTier
-
-var PutInventoryConfigurationOutput = &sPutInventoryConfigurationOutput
-var PutInventoryConfigurationOutput_Configuration = &sPutInventoryConfigurationOutput_Configuration
-
-var RemoveTagsFromCertificateRequest = &sRemoveTagsFromCertificateRequest
-var RemoveTagsFromCertificateRequest_CertificateArn = &sRemoveTagsFromCertificateRequest_CertificateArn
-var RemoveTagsFromCertificateRequest_Tags = &sRemoveTagsFromCertificateRequest_Tags
-
-var RenewCertificateRequest = &sRenewCertificateRequest
-var RenewCertificateRequest_CertificateArn = &sRenewCertificateRequest_CertificateArn
-
-var RenewMemberCertificateInput = &sRenewMemberCertificateInput
-var RenewMemberCertificateInput_CertificateArn = &sRenewMemberCertificateInput_CertificateArn
-
-var RenewMemberCertificateOutput = &sRenewMemberCertificateOutput
-
-var RequestCertificateRequest = &sRequestCertificateRequest
-var RequestCertificateRequest_DomainName = &sRequestCertificateRequest_DomainName
-var RequestCertificateRequest_ValidationMethod = &sRequestCertificateRequest_ValidationMethod
-var RequestCertificateRequest_SubjectAlternativeNames = &sRequestCertificateRequest_SubjectAlternativeNames
-var RequestCertificateRequest_IdempotencyToken = &sRequestCertificateRequest_IdempotencyToken
-var RequestCertificateRequest_DomainValidationOptions = &sRequestCertificateRequest_DomainValidationOptions
-var RequestCertificateRequest_Options = &sRequestCertificateRequest_Options
-var RequestCertificateRequest_CertificateAuthorityArn = &sRequestCertificateRequest_CertificateAuthorityArn
-var RequestCertificateRequest_Tags = &sRequestCertificateRequest_Tags
-var RequestCertificateRequest_KeyAlgorithm = &sRequestCertificateRequest_KeyAlgorithm
-var RequestCertificateRequest_ManagedBy = &sRequestCertificateRequest_ManagedBy
-var RequestCertificateRequest_CertificateUsage = &sRequestCertificateRequest_CertificateUsage
-var RequestCertificateRequest_RootHierarchyType = &sRequestCertificateRequest_RootHierarchyType
-
-var RequestCertificateResponse = &sRequestCertificateResponse
-var RequestCertificateResponse_CertificateArn = &sRequestCertificateResponse_CertificateArn
-
-var ResendValidationEmailRequest = &sResendValidationEmailRequest
-var ResendValidationEmailRequest_CertificateArn = &sResendValidationEmailRequest_CertificateArn
-var ResendValidationEmailRequest_Domain = &sResendValidationEmailRequest_Domain
-var ResendValidationEmailRequest_ValidationDomain = &sResendValidationEmailRequest_ValidationDomain
-
-var RestoreMemberCertificateAuthorityInput = &sRestoreMemberCertificateAuthorityInput
-var RestoreMemberCertificateAuthorityInput_CertificateAuthorityArn = &sRestoreMemberCertificateAuthorityInput_CertificateAuthorityArn
-
-var RestoreMemberCertificateAuthorityOutput = &sRestoreMemberCertificateAuthorityOutput
-
-var RevokeAcmeAccountRequest = &sRevokeAcmeAccountRequest
-var RevokeAcmeAccountRequest_AcmeEndpointArn = &sRevokeAcmeAccountRequest_AcmeEndpointArn
-var RevokeAcmeAccountRequest_AccountUrl = &sRevokeAcmeAccountRequest_AccountUrl
-
-var RevokeAcmeExternalAccountBindingRequest = &sRevokeAcmeExternalAccountBindingRequest
-var RevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = &sRevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn
-
-var RevokeCertificateRequest = &sRevokeCertificateRequest
-var RevokeCertificateRequest_CertificateArn = &sRevokeCertificateRequest_CertificateArn
-var RevokeCertificateRequest_RevocationReason = &sRevokeCertificateRequest_RevocationReason
-
-var RevokeCertificateResponse = &sRevokeCertificateResponse
-var RevokeCertificateResponse_CertificateArn = &sRevokeCertificateResponse_CertificateArn
-
-var RevokeMemberCertificateInput = &sRevokeMemberCertificateInput
-var RevokeMemberCertificateInput_CertificateArn = &sRevokeMemberCertificateInput_CertificateArn
-var RevokeMemberCertificateInput_RevocationReason = &sRevokeMemberCertificateInput_RevocationReason
-
-var RevokeMemberCertificateOutput = &sRevokeMemberCertificateOutput
-var RevokeMemberCertificateOutput_CertificateArn = &sRevokeMemberCertificateOutput_CertificateArn
-
-var RevokeMemberIssuedCertificateInput = &sRevokeMemberIssuedCertificateInput
-var RevokeMemberIssuedCertificateInput_CertificateAuthorityArn = &sRevokeMemberIssuedCertificateInput_CertificateAuthorityArn
-var RevokeMemberIssuedCertificateInput_CertificateSerial = &sRevokeMemberIssuedCertificateInput_CertificateSerial
-var RevokeMemberIssuedCertificateInput_RevocationReason = &sRevokeMemberIssuedCertificateInput_RevocationReason
-
-var RevokeMemberIssuedCertificateOutput = &sRevokeMemberIssuedCertificateOutput
-
-var SearchCertificatesRequest = &sSearchCertificatesRequest
-var SearchCertificatesRequest_FilterStatement = &sSearchCertificatesRequest_FilterStatement
-var SearchCertificatesRequest_MaxResults = &sSearchCertificatesRequest_MaxResults
-var SearchCertificatesRequest_NextToken = &sSearchCertificatesRequest_NextToken
-var SearchCertificatesRequest_SortBy = &sSearchCertificatesRequest_SortBy
-var SearchCertificatesRequest_SortOrder = &sSearchCertificatesRequest_SortOrder
-
-var SearchCertificatesResponse = &sSearchCertificatesResponse
-var SearchCertificatesResponse_Results = &sSearchCertificatesResponse_Results
-var SearchCertificatesResponse_NextToken = &sSearchCertificatesResponse_NextToken
-
-var SearchInventoryInput = &sSearchInventoryInput
-var SearchInventoryInput_Filter = &sSearchInventoryInput_Filter
-var SearchInventoryInput_SortBy = &sSearchInventoryInput_SortBy
-var SearchInventoryInput_SortOrder = &sSearchInventoryInput_SortOrder
-var SearchInventoryInput_MaxResults = &sSearchInventoryInput_MaxResults
-var SearchInventoryInput_NextToken = &sSearchInventoryInput_NextToken
-
-var SearchInventoryOutput = &sSearchInventoryOutput
-var SearchInventoryOutput_Certificates = &sSearchInventoryOutput_Certificates
-var SearchInventoryOutput_NextToken = &sSearchInventoryOutput_NextToken
-var SearchInventoryOutput_TotalCount = &sSearchInventoryOutput_TotalCount
-var SearchInventoryOutput_TotalCountRelation = &sSearchInventoryOutput_TotalCountRelation
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateAcmeDomainValidationRequest = &sUpdateAcmeDomainValidationRequest
-var UpdateAcmeDomainValidationRequest_AcmeDomainValidationArn = &sUpdateAcmeDomainValidationRequest_AcmeDomainValidationArn
-var UpdateAcmeDomainValidationRequest_PrevalidationOptions = &sUpdateAcmeDomainValidationRequest_PrevalidationOptions
-
-var UpdateAcmeEndpointRequest = &sUpdateAcmeEndpointRequest
-var UpdateAcmeEndpointRequest_AcmeEndpointArn = &sUpdateAcmeEndpointRequest_AcmeEndpointArn
-var UpdateAcmeEndpointRequest_AuthorizationBehavior = &sUpdateAcmeEndpointRequest_AuthorizationBehavior
-var UpdateAcmeEndpointRequest_Contact = &sUpdateAcmeEndpointRequest_Contact
-var UpdateAcmeEndpointRequest_CertificateAuthority = &sUpdateAcmeEndpointRequest_CertificateAuthority
-
-var UpdateCertificateOptionsRequest = &sUpdateCertificateOptionsRequest
-var UpdateCertificateOptionsRequest_CertificateArn = &sUpdateCertificateOptionsRequest_CertificateArn
-var UpdateCertificateOptionsRequest_Options = &sUpdateCertificateOptionsRequest_Options
-
-var UpdateMemberCertificateAuthorityInput = &sUpdateMemberCertificateAuthorityInput
-var UpdateMemberCertificateAuthorityInput_CertificateAuthorityArn = &sUpdateMemberCertificateAuthorityInput_CertificateAuthorityArn
-var UpdateMemberCertificateAuthorityInput_Status = &sUpdateMemberCertificateAuthorityInput_Status
-var UpdateMemberCertificateAuthorityInput_RevocationConfiguration = &sUpdateMemberCertificateAuthorityInput_RevocationConfiguration
-
-var UpdateMemberCertificateAuthorityOutput = &sUpdateMemberCertificateAuthorityOutput
-
-var UpdateMemberCertificateOptionsInput = &sUpdateMemberCertificateOptionsInput
-var UpdateMemberCertificateOptionsInput_CertificateArn = &sUpdateMemberCertificateOptionsInput_CertificateArn
-var UpdateMemberCertificateOptionsInput_Options = &sUpdateMemberCertificateOptionsInput_Options
-
-var UpdateMemberCertificateOptionsOutput = &sUpdateMemberCertificateOptionsOutput
-
-var CertificateManager = &smithy.ServiceSchema{Schema: &s_CertificateManager, Version: "2015-12-08"}
+var UpdateAcmeDomainValidation = &s6M4s
+
+var UpdateAcmeEndpoint = &sGfEy
+
+var UpdateCertificateOptions = &sTqVF
+
+var UpdateMemberCertificateAuthority = &sXFFT
+
+var UpdateMemberCertificateOptions = &sVioE
+
+var _CertificateManager = &sjZHb
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var AccountScope = &sMev1
+var AccountScope_Mode = &shV04
+var AccountScope_OrganizationalUnitIds = &sdgSr
+var AccountScope_AccountIds = &sWTXH
+
+var AccountScopeMode = &sQSj1
+var AccountScopeMode_ALL_ACCOUNTS = &sdfKy
+var AccountScopeMode_INCLUDE = &sX45f
+var AccountScopeMode_EXCLUDE = &sOhbM
+
+var AcmCertificateArnMatch = &sPqVG
+var AcmCertificateArnMatch_CURRENT = &sJLAK
+var AcmCertificateArnMatch_ANY = &sZVOW
+
+var AcmCertificateArnPredicate = &soCRV
+var AcmCertificateArnPredicate_Value = &sdf7Z
+var AcmCertificateArnPredicate_Match = &szYDT
+
+var AcmCertificateExport = &sCsyA
+var AcmCertificateExport_ENABLED = &sEenN
+var AcmCertificateExport_DISABLED = &s7tou
+
+var AcmCertificateKeyPairOrigin = &sOcMy
+var AcmCertificateKeyPairOrigin_AWS_MANAGED = &s6Oux
+var AcmCertificateKeyPairOrigin_ACME = &sY0Kc
+var AcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED = &s7VM0
+
+var AcmCertificateManagedBy = &syjBP
+var AcmCertificateManagedBy_CLOUDFRONT = &sk6Xj
+
+var AcmCertificateMetadata = &sm8vQ
+var AcmCertificateMetadata_CreatedAt = &s6ndm
+var AcmCertificateMetadata_Exported = &sEPxd
+var AcmCertificateMetadata_ImportedAt = &s6irx
+var AcmCertificateMetadata_InUse = &sdAC1
+var AcmCertificateMetadata_IssuedAt = &smxFn
+var AcmCertificateMetadata_RenewalEligibility = &sX3P0
+var AcmCertificateMetadata_RevokedAt = &sMpS6
+var AcmCertificateMetadata_Status = &sfpbt
+var AcmCertificateMetadata_RenewalStatus = &sUvRz
+var AcmCertificateMetadata_Type = &so12c
+var AcmCertificateMetadata_ExportOption = &s51NH
+var AcmCertificateMetadata_ManagedBy = &soVyu
+var AcmCertificateMetadata_ValidationMethod = &szmgX
+var AcmCertificateMetadata_CertificateKeyPairOrigin = &sNmUW
+var AcmCertificateMetadata_AcmeEndpointArn = &sVmBE
+var AcmCertificateMetadata_AcmeAccountId = &sZmNa
+var AcmCertificateMetadata_CertificateUsage = &sp0qh
+var AcmCertificateMetadata_RootHierarchyType = &sbV7D
+
+var AcmCertificateMetadataFilter = &saAgf
+var AcmCertificateMetadataFilter_Status = &sDHZK
+var AcmCertificateMetadataFilter_RenewalStatus = &sSstc
+var AcmCertificateMetadataFilter_Type = &shJtU
+var AcmCertificateMetadataFilter_InUse = &s9o5N
+var AcmCertificateMetadataFilter_Exported = &sRbuI
+var AcmCertificateMetadataFilter_ExportOption = &swFaq
+var AcmCertificateMetadataFilter_ManagedBy = &sBsZk
+var AcmCertificateMetadataFilter_ValidationMethod = &sbqJk
+var AcmCertificateMetadataFilter_CertificateKeyPairOrigin = &sPbIx
+var AcmCertificateMetadataFilter_AcmeEndpointArn = &s7Kc7
+var AcmCertificateMetadataFilter_AcmeAccountId = &s3LfE
+var AcmCertificateMetadataFilter_RootHierarchyType = &sQuS8
+
+var AcmCertificateOptions = &srExt
+var AcmCertificateOptions_Export = &sqrsn
+var AcmCertificateOptions_ValidationMethod = &sifDE
+
+var AcmCertificateStatus = &sLWWe
+var AcmCertificateStatus_PENDING_VALIDATION = &suV3w
+var AcmCertificateStatus_ISSUED = &s4vaJ
+var AcmCertificateStatus_INACTIVE = &s7Dgo
+var AcmCertificateStatus_EXPIRED = &sRixG
+var AcmCertificateStatus_VALIDATION_TIMED_OUT = &sYjih
+var AcmCertificateStatus_REVOKED = &siAz4
+var AcmCertificateStatus_FAILED = &sFYso
+
+var AcmCertificateType = &sjl8P
+var AcmCertificateType_IMPORTED = &smUtz
+var AcmCertificateType_AMAZON_ISSUED = &sozDF
+var AcmCertificateType_PRIVATE = &sBaKx
+
+var AcmeAccount = &sKCJi
+var AcmeAccount_AccountUrl = &sVUrW
+var AcmeAccount_PublicKeyThumbprint = &sS3Y7
+var AcmeAccount_Status = &szkFg
+var AcmeAccount_CreatedAt = &sboSE
+var AcmeAccount_AcmeExternalAccountBindingArn = &sk5ET
+var AcmeAccount_Contacts = &s6TSo
+
+var _AcmeAccountId = &sj6nj
+
+var _AcmeAccountList = &sKdAF
+var _AcmeAccountList_member = &sh9fr
+
+var AcmeAccountStatus = &sikND
+var AcmeAccountStatus_VALID = &sK2ID
+var AcmeAccountStatus_DEACTIVATED = &sXDtd
+var AcmeAccountStatus_REVOKED = &spSf4
+
+var AcmeAccountSummary = &s0zWu
+var AcmeAccountSummary_AccountUrl = &sHhg3
+var AcmeAccountSummary_PublicKeyThumbprint = &suuWG
+var AcmeAccountSummary_Status = &s2k9V
+var AcmeAccountSummary_CreatedAt = &sOxiA
+var AcmeAccountSummary_AcmeExternalAccountBindingArn = &szEit
+var AcmeAccountSummary_Contacts = &s9exq
+
+var AcmeAuthorizationBehavior = &siMFn
+var AcmeAuthorizationBehavior_PRE_APPROVED = &sARoo
+
+var AcmeContact = &sVTyA
+var AcmeContact_REQUIRED = &sTYL6
+var AcmeContact_NOT_REQUIRED = &sW6JM
+
+var AcmeDomainValidation = &sEBAa
+var AcmeDomainValidation_AcmeDomainValidationArn = &sWQ4i
+var AcmeDomainValidation_AcmeEndpointArn = &sIjFD
+var AcmeDomainValidation_DomainName = &snV2d
+var AcmeDomainValidation_PrevalidationType = &sXDbR
+var AcmeDomainValidation_PrevalidationDetails = &slQED
+var AcmeDomainValidation_Status = &s494d
+var AcmeDomainValidation_FailureDetails = &sn6Tv
+var AcmeDomainValidation_CreatedAt = &seR9S
+var AcmeDomainValidation_UpdatedAt = &sDW3P
+
+var _AcmeDomainValidationArn = &sUnoq
+
+var AcmeDomainValidationFailureReason = &sshBM
+var AcmeDomainValidationFailureReason_ACCESS_DENIED = &s9OFe
+var AcmeDomainValidationFailureReason_DOMAIN_MISMATCH = &sK4wI
+var AcmeDomainValidationFailureReason_DOMAIN_NOT_ALLOWED = &sF7dY
+var AcmeDomainValidationFailureReason_ENDPOINT_NOT_ACTIVE = &sBmYb
+var AcmeDomainValidationFailureReason_HOSTED_ZONE_NOT_FOUND = &sVyC7
+var AcmeDomainValidationFailureReason_INTERNAL_FAILURE = &sYxqB
+var AcmeDomainValidationFailureReason_INVALID_CHANGE_BATCH = &spkmF
+var AcmeDomainValidationFailureReason_INVALID_PUBLIC_DOMAIN = &sTEqE
+var AcmeDomainValidationFailureReason_TIMED_OUT = &st9LZ
+
+var _AcmeDomainValidationList = &sSrNx
+var _AcmeDomainValidationList_member = &scTmT
+
+var AcmeDomainValidationStatus = &skAMD
+var AcmeDomainValidationStatus_VALIDATING = &sH9Rw
+var AcmeDomainValidationStatus_VALID = &sfEa1
+var AcmeDomainValidationStatus_INVALID = &se2qQ
+var AcmeDomainValidationStatus_DELETING = &s0vrY
+
+var AcmeDomainValidationSummary = &s4VSe
+var AcmeDomainValidationSummary_AcmeDomainValidationArn = &swYOF
+var AcmeDomainValidationSummary_AcmeEndpointArn = &sNzoz
+var AcmeDomainValidationSummary_DomainName = &smNn4
+var AcmeDomainValidationSummary_PrevalidationType = &s7sxY
+var AcmeDomainValidationSummary_PrevalidationDetails = &stpvI
+var AcmeDomainValidationSummary_Status = &samAh
+var AcmeDomainValidationSummary_FailureDetails = &sYnVa
+var AcmeDomainValidationSummary_CreatedAt = &sDq4v
+var AcmeDomainValidationSummary_UpdatedAt = &spQAZ
+
+var AcmeEndpoint = &sRI5K
+var AcmeEndpoint_AcmeEndpointArn = &s620F
+var AcmeEndpoint_EndpointUrl = &sixhP
+var AcmeEndpoint_Status = &sDsti
+var AcmeEndpoint_FailureReason = &sHLNX
+var AcmeEndpoint_AuthorizationBehavior = &sbWtj
+var AcmeEndpoint_Contact = &s68BV
+var AcmeEndpoint_CertificateAuthority = &sV9pL
+var AcmeEndpoint_CertificateTags = &sDfxW
+var AcmeEndpoint_CreatedAt = &syUiq
+var AcmeEndpoint_UpdatedAt = &sOwlA
+
+var _AcmeEndpointArn = &sgfAl
+
+var _AcmeEndpointList = &sEgGm
+var _AcmeEndpointList_member = &sPGsW
+
+var AcmeEndpointStatus = &srPf9
+var AcmeEndpointStatus_CREATING = &s0Mjq
+var AcmeEndpointStatus_ACTIVE = &spQvt
+var AcmeEndpointStatus_DELETING = &sKQMY
+var AcmeEndpointStatus_FAILED = &sXtPd
+
+var AcmeEndpointSummary = &siJ9v
+var AcmeEndpointSummary_AcmeEndpointArn = &sezfK
+var AcmeEndpointSummary_EndpointUrl = &s8q1q
+var AcmeEndpointSummary_Status = &s5sK1
+var AcmeEndpointSummary_FailureReason = &spfk6
+var AcmeEndpointSummary_AuthorizationBehavior = &sZFd2
+var AcmeEndpointSummary_Contact = &sKarC
+var AcmeEndpointSummary_CertificateAuthority = &sKLR3
+var AcmeEndpointSummary_CertificateTags = &syKhe
+var AcmeEndpointSummary_CreatedAt = &sOyOT
+var AcmeEndpointSummary_UpdatedAt = &sqDyP
+
+var AcmeExternalAccountBinding = &scam5
+var AcmeExternalAccountBinding_AcmeExternalAccountBindingArn = &s2qgX
+var AcmeExternalAccountBinding_AcmeEndpointArn = &sQ2QW
+var AcmeExternalAccountBinding_RoleArn = &sRRRW
+var AcmeExternalAccountBinding_ExpiresAt = &s9uqh
+var AcmeExternalAccountBinding_RevokedAt = &sStVS
+var AcmeExternalAccountBinding_LastUsedAt = &sJI8p
+var AcmeExternalAccountBinding_CreatedAt = &sqgmF
+var AcmeExternalAccountBinding_UpdatedAt = &s62G6
+
+var _AcmeExternalAccountBindingArn = &sjdWX
+
+var _AcmeExternalAccountBindingList = &sX9NL
+var _AcmeExternalAccountBindingList_member = &spkiP
+
+var AcmeExternalAccountBindingSummary = &sxI64
+var AcmeExternalAccountBindingSummary_AcmeExternalAccountBindingArn = &sosVr
+var AcmeExternalAccountBindingSummary_AcmeEndpointArn = &s94HD
+var AcmeExternalAccountBindingSummary_RoleArn = &sLVNC
+var AcmeExternalAccountBindingSummary_ExpiresAt = &sofuG
+var AcmeExternalAccountBindingSummary_RevokedAt = &s796S
+var AcmeExternalAccountBindingSummary_LastUsedAt = &sLkUX
+var AcmeExternalAccountBindingSummary_CreatedAt = &s5CXA
+var AcmeExternalAccountBindingSummary_UpdatedAt = &suXmG
+
+var AcmFailureReason = &sZDsY
+var AcmFailureReason_NO_AVAILABLE_CONTACTS = &sQinw
+var AcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED = &stDqh
+var AcmFailureReason_DOMAIN_NOT_ALLOWED = &s2KRN
+var AcmFailureReason_INVALID_PUBLIC_DOMAIN = &s5GqE
+var AcmFailureReason_DOMAIN_VALIDATION_DENIED = &sy0Y6
+var AcmFailureReason_CAA_ERROR = &sDVRx
+var AcmFailureReason_PCA_LIMIT_EXCEEDED = &svxzr
+var AcmFailureReason_PCA_INVALID_ARN = &s67SP
+var AcmFailureReason_PCA_INVALID_STATE = &s2q41
+var AcmFailureReason_PCA_REQUEST_FAILED = &sLFCt
+var AcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = &sE90z
+var AcmFailureReason_PCA_RESOURCE_NOT_FOUND = &sIg3d
+var AcmFailureReason_PCA_INVALID_ARGS = &sXnfn
+var AcmFailureReason_PCA_INVALID_DURATION = &syGDH
+var AcmFailureReason_PCA_ACCESS_DENIED = &sFOAN
+var AcmFailureReason_SLR_NOT_FOUND = &s5t7W
+var AcmFailureReason_OTHER = &sxoZb
+
+var AcmMetadataCertificate = &sl0Il
+var AcmMetadataCertificate_UpdatedAt = &snZIO
+var AcmMetadataCertificate_DomainName = &s3Fvc
+var AcmMetadataCertificate_Serial = &sSpXO
+var AcmMetadataCertificate_NotAfter = &s05sJ
+var AcmMetadataCertificate_Status = &sKAtl
+var AcmMetadataCertificate_Type = &sjzZb
+var AcmMetadataCertificate_InUseByCount = &sDDpt
+var AcmMetadataCertificate_RenewalEligibility = &sINde
+var AcmMetadataCertificate_RenewalSummary = &slgcH
+var AcmMetadataCertificate_Options = &ssvww
+var AcmMetadataCertificate_UpdateSummary = &szrr0
+var AcmMetadataCertificate_CertificateKeyPairOrigin = &soLqo
+var AcmMetadataCertificate_ManagedBy = &sFRr2
+var AcmMetadataCertificate_CreatedAt = &s0gRb
+var AcmMetadataCertificate_IssuedAt = &saiCC
+var AcmMetadataCertificate_ImportedAt = &syYBR
+var AcmMetadataCertificate_RevokedAt = &sIrRe
+var AcmMetadataCertificate_RevocationReason = &sHaX7
+var AcmMetadataCertificate_CertificateAuthorityArn = &s1pYq
+var AcmMetadataCertificate_AcmeEndpointArn = &scNYm
+var AcmMetadataCertificate_AcmeAccountId = &sLW4d
+
+var AcmMetadataCertificateExport = &sLST4
+var AcmMetadataCertificateExport_ENABLED = &srZrB
+var AcmMetadataCertificateExport_DISABLED = &s3Owh
+
+var AcmMetadataCertificateOptions = &szAi8
+var AcmMetadataCertificateOptions_Export = &s6QjG
+var AcmMetadataCertificateOptions_ValidationMethod = &sIBXB
+
+var AcmMetadataRevocationReason = &sOt4B
+var AcmMetadataRevocationReason_UNSPECIFIED = &slPjf
+var AcmMetadataRevocationReason_KEY_COMPROMISE = &svt2T
+var AcmMetadataRevocationReason_CA_COMPROMISE = &sQm33
+var AcmMetadataRevocationReason_AFFILIATION_CHANGED = &s5Mqb
+var AcmMetadataRevocationReason_SUPERCEDED = &sWUCn
+var AcmMetadataRevocationReason_SUPERSEDED = &sw6Wt
+var AcmMetadataRevocationReason_CESSATION_OF_OPERATION = &sSwyh
+var AcmMetadataRevocationReason_CERTIFICATE_HOLD = &s5UQz
+var AcmMetadataRevocationReason_REMOVE_FROM_CRL = &sP8rT
+var AcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN = &sFCD2
+var AcmMetadataRevocationReason_A_A_COMPROMISE = &skGRE
+
+var AcmMetadataValidationMethod = &slCQX
+var AcmMetadataValidationMethod_EMAIL = &sJdMU
+var AcmMetadataValidationMethod_DNS = &sgMIC
+var AcmMetadataValidationMethod_HTTP = &sP2Ml
+
+var AcmRenewalEligibility = &svUlv
+var AcmRenewalEligibility_ELIGIBLE = &sSMe7
+var AcmRenewalEligibility_INELIGIBLE = &seQj9
+
+var AcmRenewalStatus = &spDHM
+var AcmRenewalStatus_PENDING_AUTO_RENEWAL = &sAAoi
+var AcmRenewalStatus_PENDING_VALIDATION = &sHEqF
+var AcmRenewalStatus_SUCCESS = &sysOL
+var AcmRenewalStatus_FAILED = &sidFt
+
+var AcmRenewalSummary = &sZ3EE
+var AcmRenewalSummary_RenewalStatus = &sOZFU
+var AcmRenewalSummary_RenewalStatusReason = &skxKi
+var AcmRenewalSummary_UpdatedAt = &s25hB
+
+var AcmRevocationReason = &s9uhB
+var AcmRevocationReason_UNSPECIFIED = &spcE1
+var AcmRevocationReason_KEY_COMPROMISE = &sThSA
+var AcmRevocationReason_CA_COMPROMISE = &s3glx
+var AcmRevocationReason_AFFILIATION_CHANGED = &sfBFM
+var AcmRevocationReason_SUPERCEDED = &s2GXD
+var AcmRevocationReason_SUPERSEDED = &syryj
+var AcmRevocationReason_CESSATION_OF_OPERATION = &sPeSu
+var AcmRevocationReason_CERTIFICATE_HOLD = &sHKUv
+var AcmRevocationReason_REMOVE_FROM_CRL = &smaWG
+var AcmRevocationReason_PRIVILEGE_WITHDRAWN = &sTTcs
+var AcmRevocationReason_A_A_COMPROMISE = &sUOug
+
+var AcmUpdateStatus = &sT5GX
+var AcmUpdateStatus_PENDING_DOMAIN_VALIDATION = &sPNUd
+var AcmUpdateStatus_SUCCESS = &sIbjK
+var AcmUpdateStatus_FAILED = &soZYh
+
+var AcmUpdateSummary = &sSssC
+var AcmUpdateSummary_Status = &sqHQ3
+var AcmUpdateSummary_Type = &s60xa
+var AcmUpdateSummary_RequestedAt = &sTjST
+var AcmUpdateSummary_UpdatedAt = &sgeXf
+
+var AcmUpdateType = &slnQ5
+var AcmUpdateType_DOMAIN_VALIDATION_METHOD = &szmXL
+
+var AcmValidationMethod = &sZDt1
+var AcmValidationMethod_EMAIL = &saoKZ
+var AcmValidationMethod_DNS = &sFW24
+var AcmValidationMethod_HTTP = &sp0Vn
+
+var AgentAutomationDetail = &sOrMl
+var AgentAutomationDetail_CertificateArn = &sIser
+
+var AgentDiscoveryDetail = &sw3xa
+var AgentDiscoveryDetail_Port = &sPk5l
+var AgentDiscoveryDetail_ServerName = &sA4JK
+
+var AgentUsageDetail = &sPKgn
+var AgentUsageDetail_Discovery = &sMBW2
+var AgentUsageDetail_Automation = &siZ1t
+
+var _Arn = &sc9eP
+
+var _AvailabilityErrorMessage = &sZ3Kc
+
+var _CertificateArn = &sWrKr
+
+var CertificateAuthority = &sU1VD
+var CertificateAuthority_PublicCertificateAuthority = &s91Z7
+
+var _CertificateBody = &sL9UY
+
+var _CertificateBodyBlob = &s7v80
+
+var _CertificateChain = &sprYf
+
+var _CertificateChainBlob = &sUN9C
+
+var CertificateDetail = &sBpZM
+var CertificateDetail_CertificateArn = &sBfZQ
+var CertificateDetail_DomainName = &s6MI4
+var CertificateDetail_SubjectAlternativeNames = &szl4p
+var CertificateDetail_ManagedBy = &sxPkO
+var CertificateDetail_DomainValidationOptions = &sKGoH
+var CertificateDetail_Serial = &sQ2s2
+var CertificateDetail_Subject = &sL2Lb
+var CertificateDetail_Issuer = &sLLiP
+var CertificateDetail_CreatedAt = &sC6Vx
+var CertificateDetail_IssuedAt = &stlC6
+var CertificateDetail_ImportedAt = &sBRj7
+var CertificateDetail_Status = &sKXlk
+var CertificateDetail_RevokedAt = &sqq9r
+var CertificateDetail_RevocationReason = &sEOee
+var CertificateDetail_NotBefore = &s7d3s
+var CertificateDetail_NotAfter = &sggp6
+var CertificateDetail_KeyAlgorithm = &sppmf
+var CertificateDetail_SignatureAlgorithm = &sGImA
+var CertificateDetail_InUseBy = &sSg9R
+var CertificateDetail_FailureReason = &sXFdP
+var CertificateDetail_Type = &stdri
+var CertificateDetail_RenewalSummary = &sDScS
+var CertificateDetail_KeyUsages = &sWuw0
+var CertificateDetail_ExtendedKeyUsages = &sf7RG
+var CertificateDetail_CertificateAuthorityArn = &s7VCW
+var CertificateDetail_RenewalEligibility = &sD4OY
+var CertificateDetail_Options = &s96ER
+var CertificateDetail_UpdateSummary = &squd3
+var CertificateDetail_CertificateKeyPairOrigin = &sLsSI
+var CertificateDetail_AcmeEndpointArn = &sEzKH
+var CertificateDetail_AcmeAccountId = &snGPM
+var CertificateDetail_CertificateUsage = &smS4p
+var CertificateDetail_RootHierarchyType = &sAD8B
+
+var CertificateExport = &sQjS9
+var CertificateExport_ENABLED = &sFvjB
+var CertificateExport_DISABLED = &s6XP7
+
+var CertificateFilter = &sK7cK
+var CertificateFilter_CertificateArn = &sJbcz
+var CertificateFilter_X509AttributeFilter = &sRLhJ
+var CertificateFilter_AcmCertificateMetadataFilter = &ssaKC
+
+var CertificateFilterStatement = &svUv3
+var CertificateFilterStatement_And = &sBkNF
+var CertificateFilterStatement_Or = &sS7F6
+var CertificateFilterStatement_Not = &ssLch
+var CertificateFilterStatement_Filter = &sS5xN
+
+var _CertificateFilterStatementList = &s5Udy
+var _CertificateFilterStatementList_member = &sxZIJ
+
+var CertificateHealthSeverity = &sf4fj
+var CertificateHealthSeverity_CRITICAL = &sMK8f
+var CertificateHealthSeverity_HIGH = &sNHp6
+var CertificateHealthSeverity_MEDIUM = &s769r
+var CertificateHealthSeverity_LOW = &sCHGz
+var CertificateHealthSeverity_INFORMATIONAL = &sU7cD
+var CertificateHealthSeverity_HEALTHY = &s8R5r
+var CertificateHealthSeverity_NOT_APPLICABLE = &s8K1d
+var CertificateHealthSeverity_NOT_EVALUATED = &svcBq
+
+var CertificateKeyPairOrigin = &sIUCn
+var CertificateKeyPairOrigin_AWS_MANAGED = &sooOf
+var CertificateKeyPairOrigin_ACME = &svldt
+var CertificateKeyPairOrigin_CUSTOMER_PROVIDED = &sG4XX
+
+var _CertificateKeyPairOrigins = &s6CPo
+var _CertificateKeyPairOrigins_member = &sJ6PN
+
+var CertificateManagedBy = &sbiXx
+var CertificateManagedBy_CLOUDFRONT = &s7PwF
+
+var CertificateMetadata = &sI8yW
+var CertificateMetadata_AcmCertificateMetadata = &sL494
+
+var CertificateOptions = &sOvhu
+var CertificateOptions_CertificateTransparencyLoggingPreference = &sh4ng
+var CertificateOptions_Export = &sOZIP
+var CertificateOptions_ValidationMethod = &sDihy
+
+var CertificateSearchResult = &s5Fzq
+var CertificateSearchResult_CertificateArn = &sfg2N
+var CertificateSearchResult_X509Attributes = &snu3Y
+var CertificateSearchResult_CertificateMetadata = &s6f21
+
+var _CertificateSearchResultList = &sLig2
+var _CertificateSearchResultList_member = &s6z5D
+
+var _CertificateSerialNumber = &sfZwR
+
+var CertificateStatus = &sWCko
+var CertificateStatus_PENDING_VALIDATION = &s8Qrd
+var CertificateStatus_ISSUED = &sXY46
+var CertificateStatus_INACTIVE = &szUcm
+var CertificateStatus_EXPIRED = &sPQDj
+var CertificateStatus_VALIDATION_TIMED_OUT = &suUDe
+var CertificateStatus_REVOKED = &ssp5V
+var CertificateStatus_FAILED = &s7HqK
+
+var _CertificateStatuses = &sbpPa
+var _CertificateStatuses_member = &sTofZ
+
+var CertificateSummary = &sdZC9
+var CertificateSummary_CertificateArn = &s0fIW
+var CertificateSummary_DomainName = &sgZAW
+var CertificateSummary_SubjectAlternativeNameSummaries = &sm1AL
+var CertificateSummary_HasAdditionalSubjectAlternativeNames = &s4uOV
+var CertificateSummary_Status = &sneiu
+var CertificateSummary_Type = &sSqwb
+var CertificateSummary_KeyAlgorithm = &sMyLX
+var CertificateSummary_KeyUsages = &sduzO
+var CertificateSummary_ExtendedKeyUsages = &s0APX
+var CertificateSummary_ExportOption = &sJ1Yl
+var CertificateSummary_InUse = &swBal
+var CertificateSummary_Exported = &sVXJJ
+var CertificateSummary_RenewalEligibility = &sCsy4
+var CertificateSummary_NotBefore = &shpMQ
+var CertificateSummary_NotAfter = &sFWRz
+var CertificateSummary_CreatedAt = &s9sCJ
+var CertificateSummary_IssuedAt = &sDj0P
+var CertificateSummary_ImportedAt = &siyBc
+var CertificateSummary_RevokedAt = &sdFIE
+var CertificateSummary_ManagedBy = &scSTn
+var CertificateSummary_CertificateKeyPairOrigin = &sadHu
+var CertificateSummary_CertificateUsage = &sHxcv
+var CertificateSummary_RootHierarchyType = &slXMr
+
+var _CertificateSummaryList = &saS0V
+var _CertificateSummaryList_member = &sL0Jd
+
+var CertificateTransparencyLoggingPreference = &sMdkx
+var CertificateTransparencyLoggingPreference_ENABLED = &sxSoG
+var CertificateTransparencyLoggingPreference_DISABLED = &sl3gV
+
+var CertificateType = &sApBQ
+var CertificateType_IMPORTED = &sXLJq
+var CertificateType_AMAZON_ISSUED = &sQtMJ
+var CertificateType_PRIVATE = &sylAX
+
+var CertificateUsage = &sDD7A
+var CertificateUsage_CLIENT_AND_SERVER_AUTH = &slTOp
+var CertificateUsage_CLIENT_AUTH_ONLY = &suymJ
+
+var CommonNameFilter = &sKe7O
+var CommonNameFilter_Value = &svEwD
+var CommonNameFilter_ComparisonOperator = &sj8HR
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_CONTAINS = &sLUuy
+var ComparisonOperator_EQUALS = &sxbDF
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _ContactList = &sk8l1
+var _ContactList_member = &sLpWh
+
+var _ContentHashIdentifier = &sMEIt
+
+var _CoralAvailabilityThrottledResource = &sfGnq
+
+var _CoralAvailabilityThrottlingReason = &sOl3o
+
+var CustomAttribute = &s96hF
+var CustomAttribute_ObjectIdentifier = &sZtIz
+var CustomAttribute_Value = &sFySm
+
+var _CustomAttributeList = &sP1ov
+var _CustomAttributeList_member = &sz9bM
+
+var DistinguishedName = &sN4rl
+var DistinguishedName_CommonName = &sfj6V
+var DistinguishedName_DomainComponents = &spNFZ
+var DistinguishedName_Country = &sYCdb
+var DistinguishedName_CustomAttributes = &sgBQw
+var DistinguishedName_DistinguishedNameQualifier = &sMdrJ
+var DistinguishedName_GenerationQualifier = &sL91O
+var DistinguishedName_GivenName = &sv3HX
+var DistinguishedName_Initials = &sFWsk
+var DistinguishedName_Locality = &sAsGb
+var DistinguishedName_Organization = &sD4Bg
+var DistinguishedName_OrganizationalUnit = &smqYh
+var DistinguishedName_Pseudonym = &s5QW9
+var DistinguishedName_SerialNumber = &sUMbm
+var DistinguishedName_State = &s2YjZ
+var DistinguishedName_Surname = &sgMjw
+var DistinguishedName_Title = &sFgfB
+
+var DnsNameFilter = &s85Jl
+var DnsNameFilter_Value = &seH0L
+var DnsNameFilter_ComparisonOperator = &sbdsZ
+
+var DnsPrevalidationDetails = &s3RXh
+var DnsPrevalidationDetails_DomainScope = &s7I5y
+var DnsPrevalidationDetails_HostedZoneId = &sk1xx
+var DnsPrevalidationDetails_ResourceRecord = &sy0Hw
+
+var DnsPrevalidationOptions = &sHHkp
+var DnsPrevalidationOptions_DomainScope = &sqxOA
+var DnsPrevalidationOptions_HostedZoneId = &syh08
+
+var DnsValidationChallenge = &sgb3L
+var DnsValidationChallenge_ResourceRecord = &sGES3
+
+var _DomainComponentList = &sji7Z
+var _DomainComponentList_member = &swvH3
+
+var _DomainList = &sDVC0
+var _DomainList_member = &sQId8
+
+var DomainMatch = &sXhSS
+var DomainMatch_EQUALS = &sCEnu
+var DomainMatch_IN_DOMAIN = &s9BCa
+var DomainMatch_CONTAINS = &svwtF
+
+var _DomainName = &svlIr
+
+var _DomainNameString = &sMxOB
+
+var DomainPredicate = &svoUV
+var DomainPredicate_Value = &sqb53
+var DomainPredicate_Match = &s5SYP
+
+var DomainScope = &sWm2x
+var DomainScope_ExactDomain = &s6mZi
+var DomainScope_Subdomains = &s9rGB
+var DomainScope_Wildcards = &smIHN
+
+var DomainScopeOption = &sQgCJ
+var DomainScopeOption_ENABLED = &sr3WZ
+var DomainScopeOption_DISABLED = &sEHuK
+
+var DomainStatus = &s1DPe
+var DomainStatus_PENDING_VALIDATION = &s86hX
+var DomainStatus_SUCCESS = &szmDx
+var DomainStatus_FAILED = &sOJBX
+
+var DomainValidation = &s4uNh
+var DomainValidation_DomainName = &sLCok
+var DomainValidation_ValidationEmails = &sU9p4
+var DomainValidation_ValidationDomain = &sX5ru
+var DomainValidation_ValidationStatus = &sGqwO
+var DomainValidation_ResourceRecord = &s49C5
+var DomainValidation_HttpRedirect = &shP3D
+var DomainValidation_ValidationMethod = &sEOJv
+
+var _DomainValidationList = &sHfrq
+var _DomainValidationList_member = &sX6uF
+
+var DomainValidationMethodUpdateSummary = &sbZo0
+var DomainValidationMethodUpdateSummary_From = &szJtV
+var DomainValidationMethodUpdateSummary_To = &sU6Ha
+
+var DomainValidationOption = &s0pB4
+var DomainValidationOption_DomainName = &sh4cR
+var DomainValidationOption_ValidationDomain = &sKji4
+
+var _DomainValidationOptionList = &slQUJ
+var _DomainValidationOptionList_member = &sb0sq
+
+var DomainValidationSummary = &stkKL
+var DomainValidationSummary_DomainName = &sHG7J
+var DomainValidationSummary_ActiveValidationConfiguration = &stmnC
+var DomainValidationSummary_RequestedValidationConfiguration = &s3Tfq
+
+var _DomainValidationSummaryList = &sUSfy
+var _DomainValidationSummaryList_member = &sh0AR
+
+var EmailValidationChallenge = &sE4Km
+var EmailValidationChallenge_ValidationEmails = &sPwCP
+var EmailValidationChallenge_ValidationDomain = &sQnK3
+
+var Expiration = &sHzbs
+var Expiration_Value = &spQXo
+var Expiration_Type = &snVhZ
+
+var ExpiryEventsConfiguration = &slqRi
+var ExpiryEventsConfiguration_DaysBeforeExpiry = &s9GtW
+
+var ExtendedKeyUsage = &so3CM
+var ExtendedKeyUsage_Name = &sVQH5
+var ExtendedKeyUsage_OID = &skssw
+
+var _ExtendedKeyUsageFilterList = &syhvx
+var _ExtendedKeyUsageFilterList_member = &swhDm
+
+var _ExtendedKeyUsageList = &siP82
+var _ExtendedKeyUsageList_member = &shnI1
+
+var ExtendedKeyUsageName = &sAuBK
+var ExtendedKeyUsageName_TLS_WEB_SERVER_AUTHENTICATION = &slVzE
+var ExtendedKeyUsageName_TLS_WEB_CLIENT_AUTHENTICATION = &sx2PI
+var ExtendedKeyUsageName_CODE_SIGNING = &shili
+var ExtendedKeyUsageName_EMAIL_PROTECTION = &slMPP
+var ExtendedKeyUsageName_TIME_STAMPING = &sjilz
+var ExtendedKeyUsageName_OCSP_SIGNING = &sYUw4
+var ExtendedKeyUsageName_IPSEC_END_SYSTEM = &sldts
+var ExtendedKeyUsageName_IPSEC_TUNNEL = &s8Nkm
+var ExtendedKeyUsageName_IPSEC_USER = &sk2jc
+var ExtendedKeyUsageName_ANY = &s6WOc
+var ExtendedKeyUsageName_NONE = &sk5js
+var ExtendedKeyUsageName_CUSTOM = &srYm1
+
+var _ExtendedKeyUsageNames = &sWMSh
+var _ExtendedKeyUsageNames_member = &sXXW4
+
+var FailureDetails = &sCauj
+var FailureDetails_Reason = &sgtjk
+var FailureDetails_Message = &swHZL
+
+var FailureReason = &sVNdx
+var FailureReason_NO_AVAILABLE_CONTACTS = &szbfO
+var FailureReason_ADDITIONAL_VERIFICATION_REQUIRED = &sW0zK
+var FailureReason_DOMAIN_NOT_ALLOWED = &sA3iB
+var FailureReason_INVALID_PUBLIC_DOMAIN = &sSTgW
+var FailureReason_DOMAIN_VALIDATION_DENIED = &sHK5k
+var FailureReason_CAA_ERROR = &sYQZu
+var FailureReason_PCA_LIMIT_EXCEEDED = &s8oJY
+var FailureReason_PCA_INVALID_ARN = &sXzQP
+var FailureReason_PCA_INVALID_STATE = &s3cmv
+var FailureReason_PCA_REQUEST_FAILED = &sHbeX
+var FailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = &s48JZ
+var FailureReason_PCA_RESOURCE_NOT_FOUND = &s5q2f
+var FailureReason_PCA_INVALID_ARGS = &srL26
+var FailureReason_PCA_INVALID_DURATION = &sUWXw
+var FailureReason_PCA_ACCESS_DENIED = &sO51y
+var FailureReason_SLR_NOT_FOUND = &srDzC
+var FailureReason_OTHER = &sU9G8
+
+var Filters = &si65E
+var Filters_extendedKeyUsage = &s53UB
+var Filters_keyUsage = &sYQai
+var Filters_keyTypes = &si8xC
+var Filters_exportOption = &sVrFC
+var Filters_managedBy = &s11RA
+
+var _FilterString = &svPzm
+
+var _FindingCount = &sL336
+
+var FindingCounts = &sVUA6
+var FindingCounts_Critical = &sIfok
+var FindingCounts_High = &s0VGH
+var FindingCounts_Medium = &s2o1i
+var FindingCounts_Low = &swV6s
+var FindingCounts_Informational = &segRw
+
+var _FindingId = &sELjV
+
+var FindingReason = &s4vsk
+var FindingReason_USAGE_NOT_OBSERVABLE = &sdHM6
+var FindingReason_EXPIRED_NOT_IN_USE = &s75jS
+var FindingReason_NOT_IN_USE = &sDUgv
+
+var FindingRuleId = &sfqwq
+var FindingRuleId_NO_VALID_CERTIFICATE = &seX11
+var FindingRuleId_ACM_RENEWAL_OVERDUE = &sQkiq
+var FindingRuleId_EXPIRING_SOON = &snK0f
+var FindingRuleId_NO_USAGE_EVIDENCE = &sspbb
+var FindingRuleId_EXPIRED_CERTIFICATE_IN_USE = &saEYV
+
+var FindingScope = &sVIR0
+var FindingScope_Series = &sSxNY
+
+var FindingSeverity = &sOPna
+var FindingSeverity_CRITICAL = &sDdBf
+var FindingSeverity_HIGH = &s10Ym
+var FindingSeverity_MEDIUM = &sYX15
+var FindingSeverity_LOW = &sLeCv
+var FindingSeverity_INFORMATIONAL = &sDabv
+
+var GeneralName = &sfcge
+var GeneralName_DirectoryName = &s5sJw
+var GeneralName_DnsName = &sq3w1
+var GeneralName_IpAddress = &ss9Wc
+var GeneralName_OtherName = &sQ8RY
+var GeneralName_RegisteredId = &srWwQ
+var GeneralName_Rfc822Name = &sj3KD
+var GeneralName_UniformResourceIdentifier = &sqgHI
+
+var _GeneralNameList = &sjdJ6
+var _GeneralNameList_member = &syLgc
+
+var _HostedZoneId = &sgJfa
+
+var HttpRedirect = &soBnr
+var HttpRedirect_RedirectFrom = &sC7X4
+var HttpRedirect_RedirectTo = &sOnYZ
+
+var _IdempotencyToken = &seXvk
+
+var _IdentityIdentifierList = &sgLBa
+var _IdentityIdentifierList_member = &sepsN
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _InUseList = &sbCbk
+var _InUseList_member = &s5CTc
+
+var InvalidArgsException = &souR0
+var InvalidArgsException_message = &sMoQh
+
+var InvalidArnException = &smrvz
+var InvalidArnException_message = &sRUKZ
+
+var InvalidDomainValidationOptionsException = &sBxhj
+var InvalidDomainValidationOptionsException_message = &sDHrG
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var InvalidStateException = &skhQe
+var InvalidStateException_message = &sFZ8G
+
+var InvalidTagException = &seSpK
+var InvalidTagException_message = &s7fxX
+
+var _InventoryAccountId = &swO9d
+
+var _InventoryAcmCertificateArn = &sVmHX
+
+var _InventoryAcmeAccountId = &sIuc1
+
+var _InventoryAcmeEndpointArn = &s7riz
+
+var InventoryAggregate = &sgh7e
+var InventoryAggregate_EXPIRY_WINDOW = &spF2N
+var InventoryAggregate_ISSUANCE_TYPE = &srzRn
+var InventoryAggregate_REGION = &sKw5T
+var InventoryAggregate_IN_USE = &shVQt
+var InventoryAggregate_KEY_ALGORITHM = &schjn
+var InventoryAggregate_HIGHEST_FINDING_SEVERITY = &sO2Gv
+
+var InventoryAggregateGroup = &ssggh
+var InventoryAggregateGroup_Value = &svcG7
+var InventoryAggregateGroup_Count = &s6Vkg
+var InventoryAggregateGroup_MinDays = &sSaiz
+var InventoryAggregateGroup_MaxDays = &sjLl7
+
+var _InventoryAggregateGroupList = &svKLb
+var _InventoryAggregateGroupList_member = &sf8Tq
+
+var InventoryAggregateRequest = &syOtP
+var InventoryAggregateRequest_ExpiryWindow = &sdwC5
+var InventoryAggregateRequest_IssuanceType = &s8FDF
+var InventoryAggregateRequest_Region = &sNk5R
+var InventoryAggregateRequest_InUse = &sRGWz
+var InventoryAggregateRequest_KeyAlgorithm = &sWRw0
+var InventoryAggregateRequest_HighestFindingSeverity = &szaB5
+
+var _InventoryAggregateRequestList = &su3NX
+var _InventoryAggregateRequestList_member = &sFRsq
+
+var InventoryAggregateResult = &sywKs
+var InventoryAggregateResult_Aggregate = &sNoCL
+var InventoryAggregateResult_Status = &s12pX
+var InventoryAggregateResult_UpdatedAt = &suVl8
+var InventoryAggregateResult_Groups = &sRsrW
+var InventoryAggregateResult_OtherCount = &sgxkV
+var InventoryAggregateResult_CertificateTypeGroups = &sy7Cu
+
+var _InventoryAggregateResultList = &shjj1
+var _InventoryAggregateResultList_member = &sS01P
+
+var InventoryAggregateStatus = &sJOd0
+var InventoryAggregateStatus_COMPLETE = &sYFX6
+var InventoryAggregateStatus_FAILED = &szyfT
+
+var InventoryAssociationStatus = &s0DSv
+var InventoryAssociationStatus_CURRENT = &syc9G
+var InventoryAssociationStatus_REPLACED = &seOTd
+
+var _InventoryBoolean = &shsBO
+
+var InventoryCertificate = &s41CL
+var InventoryCertificate_Identifier = &sMp21
+var InventoryCertificate_MaterialType = &sCpmN
+var InventoryCertificate_Validity = &sjyTK
+var InventoryCertificate_Identity = &sscU6
+var InventoryCertificate_UsageCount = &slL2y
+var InventoryCertificate_FindingCounts = &sgXUb
+var InventoryCertificate_X509Details = &sywi1
+var InventoryCertificate_HighestFindingSeverity = &sHFA3
+var InventoryCertificate_RelatedResourceCount = &sULx1
+
+var _InventoryCertificateAuthorityArn = &sEgxp
+
+var InventoryCertificateIdentity = &s9Dus
+var InventoryCertificateIdentity_Subject = &syHql
+var InventoryCertificateIdentity_Identifiers = &slnAr
+var InventoryCertificateIdentity_HasAdditionalIdentifiers = &sHwei
+
+var _InventoryCertificateList = &suVAh
+var _InventoryCertificateList_member = &sxswe
+
+var InventoryCertificateType = &sdySm
+var InventoryCertificateType_PUBLIC_TLS = &sDfSc
+var InventoryCertificateType_PRIVATE_TLS = &sLxRt
+var InventoryCertificateType_ACME = &sPmEs
+var InventoryCertificateType_IMPORTED = &s2LwL
+var InventoryCertificateType_OTHER = &shLWU
+
+var InventoryCertificateTypeGroup = &sWVNc
+var InventoryCertificateTypeGroup_CertificateType = &sntL0
+var InventoryCertificateTypeGroup_CertificateCount = &swGZ1
+var InventoryCertificateTypeGroup_Groups = &so9LI
+
+var _InventoryCertificateTypeGroupList = &sAYYr
+var _InventoryCertificateTypeGroupList_member = &sUxYB
+
+var InventoryConfiguration = &sukvP
+var InventoryConfiguration_RegionalScope = &sGSd5
+var InventoryConfiguration_AccountScope = &sggmA
+var InventoryConfiguration_DataRetentionDays = &sNL2I
+var InventoryConfiguration_Status = &suirl
+var InventoryConfiguration_ProvisioningStatus = &sPQRO
+var InventoryConfiguration_ProvisioningStatusReason = &siZqJ
+var InventoryConfiguration_HomeRegion = &sOx4c
+var InventoryConfiguration_LifecycleManagement = &sADoT
+var InventoryConfiguration_ExpiryNotification = &sHPo5
+var InventoryConfiguration_LastDeliveryStatus = &sCCxW
+var InventoryConfiguration_InventoryTierConfiguration = &szjC6
+
+var _InventoryDomainName = &sbQGk
+
+var InventoryExpiryNotification = &s8FjY
+var InventoryExpiryNotification_Enabled = &sulxw
+var InventoryExpiryNotification_Channel = &sh1nt
+var InventoryExpiryNotification_TopicArn = &sV2mY
+var InventoryExpiryNotification_LeadTimeDays = &sbprM
+var InventoryExpiryNotification_Frequency = &s1T2U
+
+var InventoryExpiryWindowOptions = &sZADC
+
+var InventoryFilterPredicate = &sSonC
+var InventoryFilterPredicate_Identifier = &sDtzf
+var InventoryFilterPredicate_MaterialType = &sS6qg
+var InventoryFilterPredicate_AccountId = &s1fa8
+var InventoryFilterPredicate_Region = &sPLgN
+var InventoryFilterPredicate_IssuanceType = &sLuPr
+var InventoryFilterPredicate_KeyAlgorithm = &sUb3o
+var InventoryFilterPredicate_UsageStatus = &s5Djk
+var InventoryFilterPredicate_Issuer = &sGcPm
+var InventoryFilterPredicate_Domain = &sukm6
+var InventoryFilterPredicate_NotAfter = &snkBf
+var InventoryFilterPredicate_RelatedResourceType = &seDfj
+var InventoryFilterPredicate_HighestFindingSeverity = &sYk7f
+var InventoryFilterPredicate_AcmCertificateArn = &so1Gu
+var InventoryFilterPredicate_PcaCertificateArn = &sLuOI
+var InventoryFilterPredicate_PcaCertificateAuthorityArn = &sjuDb
+var InventoryFilterPredicate_IssuerWords = &swar9
+var InventoryFilterPredicate_SignatureAlgorithm = &sVSXx
+
+var InventoryFilterStatement = &svNVt
+var InventoryFilterStatement_And = &sSZKp
+var InventoryFilterStatement_Or = &sreU6
+var InventoryFilterStatement_Not = &sIlfg
+var InventoryFilterStatement_Filter = &sS4sw
+
+var _InventoryFilterStatementList = &sLTZ2
+var _InventoryFilterStatementList_member = &sSROU
+
+var InventoryFinding = &sxyZ9
+var InventoryFinding_FindingId = &sOj7g
+var InventoryFinding_CertificateIdentifier = &sF4Sa
+var InventoryFinding_RuleId = &sOqhf
+var InventoryFinding_Severity = &s5oOA
+var InventoryFinding_Scope = &sIYYl
+var InventoryFinding_Reason = &sxrox
+var InventoryFinding_Expected = &sZClw
+var InventoryFinding_Actual = &szOrj
+var InventoryFinding_Remediation = &sDXWj
+var InventoryFinding_EvaluatedAt = &sfPOI
+
+var _InventoryFindingList = &sZe2V
+var _InventoryFindingList_member = &stIei
+
+var InventoryHighestFindingSeverityGroupBy = &sKEy9
+var InventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE = &sKDK4
+
+var InventoryHighestFindingSeverityOptions = &sgUiI
+var InventoryHighestFindingSeverityOptions_GroupBy = &st2Fg
+
+var InventoryInUseOptions = &sABMq
+
+var InventoryIssuanceTypeOptions = &slKN2
+
+var _InventoryIssuerDn = &slX4h
+
+var InventoryKeyAlgorithm = &s3Uxj
+var InventoryKeyAlgorithm_RSA_1024 = &syR0r
+var InventoryKeyAlgorithm_RSA_2048 = &s1SFL
+var InventoryKeyAlgorithm_RSA_3072 = &sH2eV
+var InventoryKeyAlgorithm_RSA_4096 = &spgij
+var InventoryKeyAlgorithm_EC_PRIME256V1 = &slOSo
+var InventoryKeyAlgorithm_EC_SECP384R1 = &s3k8O
+var InventoryKeyAlgorithm_EC_SECP521R1 = &sQ671
+var InventoryKeyAlgorithm_ED25519 = &s3dBB
+var InventoryKeyAlgorithm_ED448 = &s0D8l
+var InventoryKeyAlgorithm_OTHER = &sZuwy
+
+var InventoryKeyAlgorithmOptions = &sztJv
+
+var InventoryNotificationChannel = &sR6qz
+var InventoryNotificationChannel_SNS = &saAvs
+
+var InventoryNotificationDeliveryStatus = &swz0I
+var InventoryNotificationDeliveryStatus_Status = &sYz1r
+var InventoryNotificationDeliveryStatus_UpdatedAt = &sOKY3
+var InventoryNotificationDeliveryStatus_Message = &s0aKR
+
+var InventoryNotificationDeliveryStatusCode = &sdK0m
+var InventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION = &spT4a
+var InventoryNotificationDeliveryStatusCode_VERIFIED = &sXZQh
+var InventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED = &ssqQi
+var InventoryNotificationDeliveryStatusCode_DELIVERED = &sg8F5
+var InventoryNotificationDeliveryStatusCode_DELIVERY_FAILED = &sEZzn
+
+var InventoryNotificationFrequency = &sdhpp
+var InventoryNotificationFrequency_ONCE = &sHJcA
+var InventoryNotificationFrequency_DAILY = &sMIvf
+var InventoryNotificationFrequency_WEEKLY = &suevl
+
+var _InventoryNotificationTopicArn = &s0VQv
+
+var _InventoryRegion = &sstSk
+
+var InventoryRegionOptions = &sJB0I
+
+var InventoryRelatedResource = &s0Fnf
+var InventoryRelatedResource_ResourceType = &stalh
+var InventoryRelatedResource_ResourceArn = &s6IAT
+var InventoryRelatedResource_IssuanceType = &sqw5p
+var InventoryRelatedResource_AssociationStatus = &s69Yw
+var InventoryRelatedResource_Metadata = &slWC7
+
+var _InventoryRelatedResourceList = &sqqzo
+var _InventoryRelatedResourceList_member = &scL96
+
+var InventoryRelatedResourceMetadata = &sGtCG
+var InventoryRelatedResourceMetadata_AcmCertificate = &sxD1G
+var InventoryRelatedResourceMetadata_PcaCertificateAuthority = &s3uwf
+
+var _InventorySignatureAlgorithm = &sHjpW
+
+var InventorySortOrder = &stK7C
+var InventorySortOrder_ASCENDING = &sXeyA
+var InventorySortOrder_DESCENDING = &snwsc
+
+var InventoryStatus = &sKVkA
+var InventoryStatus_ENABLED = &ssRcK
+var InventoryStatus_DISABLED = &sau3j
+
+var InventoryTier = &sB1gT
+var InventoryTier_ESSENTIALS = &sbOtk
+var InventoryTier_PRO = &sHpXC
+
+var InventoryTierConfiguration = &swBQz
+var InventoryTierConfiguration_Tier = &smGZ3
+var InventoryTierConfiguration_Status = &sUzb5
+var InventoryTierConfiguration_ScheduledChange = &sNyaR
+
+var InventoryTierScheduledChange = &sjSry
+var InventoryTierScheduledChange_Tier = &syIrz
+var InventoryTierScheduledChange_EffectiveAt = &s4boO
+
+var InventoryTierStatus = &sRUvj
+var InventoryTierStatus_PENDING = &szRhN
+var InventoryTierStatus_ACTIVE = &sVSi2
+
+var InventoryTimeRange = &sJ2c3
+var InventoryTimeRange_After = &sjkAJ
+var InventoryTimeRange_Before = &szRuq
+
+var InventoryUsage = &sBQxy
+var InventoryUsage_CertificateIdentifier = &sntW0
+var InventoryUsage_Target = &sCa9h
+var InventoryUsage_LastObservedAt = &sjvCj
+var InventoryUsage_AccountId = &sGCo0
+var InventoryUsage_Region = &sLBuX
+var InventoryUsage_AgentReported = &sYpOG
+
+var _InventoryUsageList = &sL5ar
+var _InventoryUsageList_member = &s2NDY
+
+var InventoryUsageStatus = &sSjYP
+var InventoryUsageStatus_IN_USE = &s7AEw
+var InventoryUsageStatus_NOT_IN_USE = &scVwq
+
+var InventoryX509Details = &sD51l
+var InventoryX509Details_Issuer = &siBa1
+var InventoryX509Details_SerialNumber = &sLxMV
+var InventoryX509Details_NotBefore = &sF33v
+var InventoryX509Details_NotAfter = &shHQM
+var InventoryX509Details_SubjectAlternativeNames = &sUYQZ
+var InventoryX509Details_KeyAlgorithm = &sB1v7
+var InventoryX509Details_IssuanceType = &sXwu9
+var InventoryX509Details_SignatureAlgorithm = &sSqcL
+var InventoryX509Details_KeySizeBits = &s4Ihz
+
+var IssuanceType = &sEAVX
+var IssuanceType_AMAZON_ISSUED = &sB5ZO
+var IssuanceType_PRIVATE_CA_ISSUED = &swebz
+var IssuanceType_IMPORTED = &sczcC
+var IssuanceType_EXTERNAL = &s49bi
+var IssuanceType_PRIVATE_CA_DIRECT = &sHSdz
+
+var KeyAlgorithm = &sLmuH
+var KeyAlgorithm_RSA_1024 = &sPHrv
+var KeyAlgorithm_RSA_2048 = &sU9xG
+var KeyAlgorithm_RSA_3072 = &s0QSR
+var KeyAlgorithm_RSA_4096 = &skFTJ
+var KeyAlgorithm_EC_prime256v1 = &skX08
+var KeyAlgorithm_EC_secp384r1 = &sArhV
+var KeyAlgorithm_EC_secp521r1 = &s9P8u
+
+var _KeyAlgorithmList = &sfteJ
+var _KeyAlgorithmList_member = &sr7x4
+
+var _KeySizeBits = &sCdFy
+
+var KeyUsage = &saAqi
+var KeyUsage_Name = &sBCzQ
+
+var _KeyUsageFilterList = &sIa5x
+var _KeyUsageFilterList_member = &sdvB0
+
+var _KeyUsageList = &sB9Wf
+var _KeyUsageList_member = &sMxo2
+
+var KeyUsageName = &sqTHL
+var KeyUsageName_DIGITAL_SIGNATURE = &sL6Ob
+var KeyUsageName_NON_REPUDATION = &s6unW
+var KeyUsageName_KEY_ENCIPHERMENT = &sCRIi
+var KeyUsageName_DATA_ENCIPHERMENT = &sbUZG
+var KeyUsageName_KEY_AGREEMENT = &s7HPb
+var KeyUsageName_CERTIFICATE_SIGNING = &s82vE
+var KeyUsageName_CRL_SIGNING = &sVh0L
+var KeyUsageName_ENCHIPER_ONLY = &sTVH9
+var KeyUsageName_DECIPHER_ONLY = &su6p9
+var KeyUsageName_ANY = &sRuwb
+var KeyUsageName_CUSTOM = &spblY
+
+var _KeyUsageNames = &sCyaE
+var _KeyUsageNames_member = &stKrC
+
+var LifecycleManagement = &sZcT9
+var LifecycleManagement_Status = &ssHJA
+
+var LifecycleManagementConfiguration = &sUYGv
+var LifecycleManagementConfiguration_Status = &sK8FP
+var LifecycleManagementConfiguration_ProvisioningStatus = &suMGm
+var LifecycleManagementConfiguration_ProvisioningStatusReason = &sc98C
+
+var LifecycleManagementStatus = &sKnk0
+var LifecycleManagementStatus_ENABLED = &sjh0v
+var LifecycleManagementStatus_DISABLED = &so3nZ
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _MacKey = &sDMEQ
+
+var MaterialType = &sCfGx
+var MaterialType_X509_CERTIFICATE = &swasn
+
+var _MaxItems = &sW6iw
+
+var _MemberCertificateArn = &syHhX
+
+var _MemberCertificateAuthorityArn = &sEGvZ
+
+var _NextToken = &sEW8R
+
+var _NullableBoolean = &sZMQT
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitIdList = &sKc4p
+var _OrganizationalUnitIdList_member = &sbevF
+
+var OtherName = &s4PZh
+var OtherName_ObjectIdentifier = &syGrU
+var OtherName_Value = &sGTTh
+
+var _PassphraseBlob = &sAVUW
+
+var _PcaArn = &s8xwy
+
+var _PositiveInteger = &s3j1L
+
+var PrevalidationDetails = &sGD0l
+var PrevalidationDetails_DnsPrevalidation = &s9pcy
+
+var PrevalidationOptions = &scAPn
+var PrevalidationOptions_DnsPrevalidation = &s6Vck
+
+var PrevalidationType = &sHCMR
+var PrevalidationType_DNS_PREVALIDATION = &snuy4
+
+var _PrivateCaBoolean = &sII3n
+
+var _PrivateCaCertificateArn = &shG1p
+
+var PrivateCaCertificateAuthorityArnPredicate = &slTFK
+var PrivateCaCertificateAuthorityArnPredicate_Value = &smj1T
+var PrivateCaCertificateAuthorityArnPredicate_Relationship = &seWWp
+
+var PrivateCaCertificateAuthorityRelationship = &sroZU
+var PrivateCaCertificateAuthorityRelationship_ISSUED_BY = &stuSR
+var PrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE = &sQO5J
+
+var PrivateCaCertificateAuthorityStatus = &s4Gre
+var PrivateCaCertificateAuthorityStatus_CREATING = &shYGk
+var PrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE = &sVNUy
+var PrivateCaCertificateAuthorityStatus_ACTIVE = &sakLb
+var PrivateCaCertificateAuthorityStatus_DELETED = &sYMt7
+var PrivateCaCertificateAuthorityStatus_DISABLED = &skFUc
+var PrivateCaCertificateAuthorityStatus_EXPIRED = &sAQT9
+var PrivateCaCertificateAuthorityStatus_FAILED = &sIMui
+
+var PrivateCaCertificateAuthorityType = &st262
+var PrivateCaCertificateAuthorityType_ROOT = &s3JMx
+var PrivateCaCertificateAuthorityType_SUBORDINATE = &s90bl
+
+var PrivateCaCertificateAuthorityUsageMode = &sNCWz
+var PrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE = &ssBfI
+var PrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE = &sG8BI
+
+var PrivateCaCrlConfiguration = &sQKMa
+var PrivateCaCrlConfiguration_Enabled = &sULvA
+var PrivateCaCrlConfiguration_ExpirationInDays = &sQ69p
+var PrivateCaCrlConfiguration_CustomCname = &sIsoa
+var PrivateCaCrlConfiguration_S3ObjectAcl = &sDj5G
+var PrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration = &svjtV
+var PrivateCaCrlConfiguration_CrlType = &saneV
+var PrivateCaCrlConfiguration_CustomPath = &sGfAO
+
+var PrivateCaCrlDistributionPointExtensionConfiguration = &sPQMq
+var PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension = &slisN
+
+var PrivateCaCrlType = &syjjr
+var PrivateCaCrlType_COMPLETE = &sWE7H
+var PrivateCaCrlType_PARTITIONED = &s19LN
+
+var PrivateCaKeyStorageSecurityStandard = &snFAI
+var PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER = &s5QdI
+var PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER = &srCic
+var PrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER = &sDWqL
+
+var PrivateCaMetadataCertificateAuthority = &sOZN3
+var PrivateCaMetadataCertificateAuthority_UpdatedAt = &s2iDb
+var PrivateCaMetadataCertificateAuthority_Status = &sL0DN
+var PrivateCaMetadataCertificateAuthority_Type = &stmcc
+var PrivateCaMetadataCertificateAuthority_UsageMode = &stjd3
+var PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard = &sqnqJ
+var PrivateCaMetadataCertificateAuthority_Serial = &suR2D
+var PrivateCaMetadataCertificateAuthority_NotBefore = &s8pNI
+var PrivateCaMetadataCertificateAuthority_NotAfter = &sGHnG
+var PrivateCaMetadataCertificateAuthority_CreatedAt = &s73M2
+var PrivateCaMetadataCertificateAuthority_LastStateChangeAt = &sDper
+var PrivateCaMetadataCertificateAuthority_RestorableUntil = &sL4W9
+
+var PrivateCaMetadataCertificateAuthorityStatus = &suQUP
+var PrivateCaMetadataCertificateAuthorityStatus_CREATING = &soZ5F
+var PrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE = &sE322
+var PrivateCaMetadataCertificateAuthorityStatus_ACTIVE = &sfDxE
+var PrivateCaMetadataCertificateAuthorityStatus_DELETED = &s4Yvi
+var PrivateCaMetadataCertificateAuthorityStatus_DISABLED = &ssf68
+var PrivateCaMetadataCertificateAuthorityStatus_EXPIRED = &sjtmn
+var PrivateCaMetadataCertificateAuthorityStatus_FAILED = &s2GiU
+
+var PrivateCaOcspConfiguration = &svsiF
+var PrivateCaOcspConfiguration_Enabled = &sjmJl
+var PrivateCaOcspConfiguration_OcspCustomCname = &soCo9
+
+var PrivateCaRevocationConfiguration = &sIMmc
+var PrivateCaRevocationConfiguration_CrlConfiguration = &sR1Is
+var PrivateCaRevocationConfiguration_OcspConfiguration = &s9nfE
+
+var PrivateCaRevocationReason = &suHWI
+var PrivateCaRevocationReason_UNSPECIFIED = &sYVnv
+var PrivateCaRevocationReason_KEY_COMPROMISE = &sGc0r
+var PrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE = &sqxXP
+var PrivateCaRevocationReason_AFFILIATION_CHANGED = &sBsxi
+var PrivateCaRevocationReason_SUPERSEDED = &sAlIx
+var PrivateCaRevocationReason_CESSATION_OF_OPERATION = &stiWd
+var PrivateCaRevocationReason_PRIVILEGE_WITHDRAWN = &sudtZ
+var PrivateCaRevocationReason_A_A_COMPROMISE = &sGzvZ
+
+var PrivateCaS3ObjectAcl = &smpzF
+var PrivateCaS3ObjectAcl_PUBLIC_READ = &smB9P
+var PrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL = &s13na
+
+var _PrivateKey = &ssOeM
+
+var _PrivateKeyBlob = &sZm4U
+
+var ProvisioningStatus = &sal0p
+var ProvisioningStatus_ENABLING = &s0G5e
+var ProvisioningStatus_ENABLED = &sik8d
+var ProvisioningStatus_DISABLING = &s9ZDJ
+var ProvisioningStatus_DISABLED = &skfal
+var ProvisioningStatus_FAILED = &sr2Kk
+
+var ProvisioningStatusReason = &sapNx
+var ProvisioningStatusReason_Code = &sjhDI
+var ProvisioningStatusReason_Message = &sO0dk
+
+var ProvisioningStatusReasonCode = &suZoE
+var ProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED = &sIvn5
+var ProvisioningStatusReasonCode_INTERNAL_FAILURE = &sp9gR
+
+var PublicCertificateAuthority = &sNYEw
+var PublicCertificateAuthority_AllowedKeyAlgorithms = &s5uaW
+
+var PublicKeyAlgorithm = &sVltT
+var PublicKeyAlgorithm_RSA_2048 = &s7ZqI
+var PublicKeyAlgorithm_EC_PRIME256_V1 = &s1F1M
+var PublicKeyAlgorithm_EC_SECP384_R1 = &svs90
+
+var _PublicKeyAlgorithmList = &sIxGP
+var _PublicKeyAlgorithmList_member = &s6Rfs
+
+var RecordType = &sP30n
+var RecordType_CNAME = &s1KD3
+
+var _Region = &ssvEb
+
+var RegionalScope = &sRU6z
+var RegionalScope_Mode = &sQ8sV
+var RegionalScope_Regions = &sQZIF
+
+var RegionalScopeMode = &sUlKB
+var RegionalScopeMode_ALL_REGIONS = &sP23B
+var RegionalScopeMode_INCLUDE = &sBDo1
+var RegionalScopeMode_EXCLUDE = &sBQdm
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var RelatedResourceType = &sAIq3
+var RelatedResourceType_ACM_CERTIFICATE = &sHog5
+var RelatedResourceType_PCA_CERTIFICATE = &s0SJq
+var RelatedResourceType_PCA_CERTIFICATE_AUTHORITY = &s1aod
+
+var RenewalEligibility = &soW7A
+var RenewalEligibility_ELIGIBLE = &sJ66C
+var RenewalEligibility_INELIGIBLE = &sJ9c5
+
+var RenewalStatus = &sSsgY
+var RenewalStatus_PENDING_AUTO_RENEWAL = &szdsn
+var RenewalStatus_PENDING_VALIDATION = &sFYDn
+var RenewalStatus_SUCCESS = &svP4k
+var RenewalStatus_FAILED = &sGMGr
+
+var RenewalSummary = &scKY6
+var RenewalSummary_RenewalStatus = &si21n
+var RenewalSummary_DomainValidationOptions = &sG0Gi
+var RenewalSummary_RenewalStatusReason = &s86Tr
+var RenewalSummary_UpdatedAt = &svDN3
+
+var RequestInProgressException = &s4iuU
+var RequestInProgressException_message = &sdgVO
+
+var _ResourceArn = &sL3Ec
+
+var ResourceIdentifier = &sw4o3
+var ResourceIdentifier_ResourceType = &s1aD9
+var ResourceIdentifier_Value = &snYn0
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceRecord = &sz6ms
+var ResourceRecord_Name = &sJPhJ
+var ResourceRecord_Type = &sZ3Bl
+var ResourceRecord_Value = &sE8mX
+
+var RevocationReason = &sHZzi
+var RevocationReason_UNSPECIFIED = &s5NxT
+var RevocationReason_KEY_COMPROMISE = &sJIIF
+var RevocationReason_CA_COMPROMISE = &sJpPo
+var RevocationReason_AFFILIATION_CHANGED = &sic3t
+var RevocationReason_SUPERCEDED = &s31UF
+var RevocationReason_SUPERSEDED = &sOToF
+var RevocationReason_CESSATION_OF_OPERATION = &sqkLz
+var RevocationReason_CERTIFICATE_HOLD = &svlug
+var RevocationReason_REMOVE_FROM_CRL = &sWsol
+var RevocationReason_PRIVILEGE_WITHDRAWN = &s6Ade
+var RevocationReason_A_A_COMPROMISE = &sp3w8
+
+var _RoleArn = &sRsV6
+
+var RootHierarchyType = &sVQsZ
+var RootHierarchyType_N2_AMAZON_MANAGED = &sfCyd
+var RootHierarchyType_N2_SFG2_AMAZON_MANAGED = &sRD7n
+
+var _RootHierarchyTypes = &shyjh
+var _RootHierarchyTypes_member = &sb9R7
+
+var SearchCertificatesSortBy = &sTLna
+var SearchCertificatesSortBy_CREATED_AT = &sMXcz
+var SearchCertificatesSortBy_NOT_AFTER = &soAGq
+var SearchCertificatesSortBy_STATUS = &sA5TH
+var SearchCertificatesSortBy_RENEWAL_STATUS = &svGKe
+var SearchCertificatesSortBy_EXPORTED = &sIP7W
+var SearchCertificatesSortBy_IN_USE = &slxHl
+var SearchCertificatesSortBy_NOT_BEFORE = &slQLX
+var SearchCertificatesSortBy_KEY_ALGORITHM = &sk1JZ
+var SearchCertificatesSortBy_TYPE = &ssihx
+var SearchCertificatesSortBy_CERTIFICATE_ARN = &sxblT
+var SearchCertificatesSortBy_COMMON_NAME = &sg48s
+var SearchCertificatesSortBy_REVOKED_AT = &sxLQn
+var SearchCertificatesSortBy_RENEWAL_ELIGIBILITY = &s8VH2
+var SearchCertificatesSortBy_ISSUED_AT = &sgxSy
+var SearchCertificatesSortBy_MANAGED_BY = &sb1n2
+var SearchCertificatesSortBy_EXPORT_OPTION = &s8VOa
+var SearchCertificatesSortBy_VALIDATION_METHOD = &sTKzN
+var SearchCertificatesSortBy_IMPORTED_AT = &si9DL
+var SearchCertificatesSortBy_ACME_ENDPOINT_ARN = &sxD6r
+var SearchCertificatesSortBy_ACME_ACCOUNT_ID = &srAUh
+var SearchCertificatesSortBy_CERTIFICATE_KEY_PAIR_ORIGIN = &sIFhh
+
+var SearchCertificatesSortOrder = &scuSf
+var SearchCertificatesSortOrder_ASCENDING = &sGTnS
+var SearchCertificatesSortOrder_DESCENDING = &sqcz6
+
+var _SearchMaxResults = &sUiga
+
+var _SerialNumber = &s8Ix6
+
+var SeriesFindingContext = &s5s6w
+var SeriesFindingContext_CertificateArn = &s20cR
+var SeriesFindingContext_AccountId = &sqjsC
+var SeriesFindingContext_Region = &smMml
+
+var _ServiceErrorMessage = &s5qlG
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var SortBy = &stDef
+var SortBy_CREATED_AT = &swEsS
+
+var SortField = &spQUL
+var SortField_NOT_AFTER = &sFSzg
+var SortField_NOT_BEFORE = &swef3
+var SortField_USAGE_COUNT = &s5d72
+var SortField_SUBJECT = &sBfNw
+var SortField_HIGHEST_FINDING_SEVERITY = &slr6f
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var _String = &sLdlk
+
+var SubjectAlternativeNameFilter = &s7Ynz
+var SubjectAlternativeNameFilter_DnsName = &sEiNu
+
+var _SubjectAlternativeNameList = &s9MhB
+var _SubjectAlternativeNameList_member = &sKguK
+
+var SubjectFilter = &sD1Q4
+var SubjectFilter_CommonName = &sLopq
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagPolicyException = &sbUWC
+var TagPolicyException_message = &shrqJ
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_throttlingReasons = &sHv7m
+
+var ThrottlingReason = &ssUTj
+var ThrottlingReason_reason = &sRXJZ
+var ThrottlingReason_resource = &shG5J
+
+var _ThrottlingReasonList = &sKokf
+var _ThrottlingReasonList_member = &s2lYN
+
+var TimestampRange = &sxS8F
+var TimestampRange_Start = &suwB4
+var TimestampRange_End = &scR2o
+
+var TimeType = &sUorl
+var TimeType_MINUTES = &s0ixb
+var TimeType_HOURS = &sxkLP
+var TimeType_DAYS = &ssJdv
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var TotalCountRelation = &s8OUC
+var TotalCountRelation_EXACT = &sLloJ
+var TotalCountRelation_AT_LEAST = &spLis
+
+var _TStamp = &ssF5I
+
+var UpdateStatus = &sESWe
+var UpdateStatus_PENDING_DOMAIN_VALIDATION = &scw0Z
+var UpdateStatus_SUCCESS = &skG9A
+var UpdateStatus_FAILED = &sI4dT
+
+var UpdateSummary = &sMxKP
+var UpdateSummary_Status = &s9X3x
+var UpdateSummary_Type = &sr2Ya
+var UpdateSummary_DomainValidationMethodUpdateSummary = &sAVVp
+var UpdateSummary_RequestedAt = &sHTm2
+var UpdateSummary_UpdatedAt = &sxT5Z
+
+var UpdateType = &sIfkW
+var UpdateType_DOMAIN_VALIDATION_METHOD = &sHYNW
+
+var UsageTarget = &sCBGy
+var UsageTarget_Arn = &sd3bD
+var UsageTarget_ResourceIdentifier = &stRgk
+
+var UsageTargetResourceType = &slvpp
+var UsageTargetResourceType_HOST = &sKw4R
+var UsageTargetResourceType_EKS_POD = &sBSjI
+
+var ValidationChallenge = &sxiWy
+var ValidationChallenge_EmailValidationChallenge = &sA3DZ
+var ValidationChallenge_DnsValidationChallenge = &sTR6y
+
+var ValidationConfiguration = &sLKZD
+var ValidationConfiguration_ValidationMethod = &sZKPG
+var ValidationConfiguration_ValidationChallenge = &s9V2G
+var ValidationConfiguration_ValidationStatus = &sSXBZ
+
+var _ValidationEmailList = &shyQB
+var _ValidationEmailList_member = &sondA
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ValidationExceptionMessage = &syiO0
+
+var ValidationMethod = &se2D2
+var ValidationMethod_EMAIL = &scg4v
+var ValidationMethod_DNS = &s6T1P
+var ValidationMethod_HTTP = &seMwf
+
+var ValidityWindow = &sh3un
+var ValidityWindow_NotBefore = &s0evE
+var ValidityWindow_NotAfter = &s7EC3
+
+var X509AttributeFilter = &sU3CH
+var X509AttributeFilter_Subject = &s038Z
+var X509AttributeFilter_SubjectAlternativeName = &sJYXi
+var X509AttributeFilter_ExtendedKeyUsage = &sILPb
+var X509AttributeFilter_KeyUsage = &s79nX
+var X509AttributeFilter_KeyAlgorithm = &sUZCO
+var X509AttributeFilter_SerialNumber = &sQIac
+var X509AttributeFilter_NotAfter = &sOqIR
+var X509AttributeFilter_NotBefore = &sVnPu
+
+var X509Attributes = &sDFy2
+var X509Attributes_Issuer = &sdruZ
+var X509Attributes_Subject = &sYOr0
+var X509Attributes_SubjectAlternativeNames = &sWtTG
+var X509Attributes_ExtendedKeyUsages = &sdQdW
+var X509Attributes_KeyAlgorithm = &soQd3
+var X509Attributes_KeyUsages = &s7p1H
+var X509Attributes_SerialNumber = &swVGj
+var X509Attributes_NotAfter = &soyEi
+var X509Attributes_NotBefore = &sN9H6
+
+var AddTagsToCertificateRequest = &sww33
+var AddTagsToCertificateRequest_CertificateArn = &sYJkN
+var AddTagsToCertificateRequest_Tags = &ssZHl
+
+var CreateAcmeDomainValidationRequest = &sFHVH
+var CreateAcmeDomainValidationRequest_IdempotencyToken = &s6k4y
+var CreateAcmeDomainValidationRequest_AcmeEndpointArn = &sezbP
+var CreateAcmeDomainValidationRequest_DomainName = &sUc4j
+var CreateAcmeDomainValidationRequest_PrevalidationOptions = &sQdHt
+var CreateAcmeDomainValidationRequest_Tags = &sBSxz
+
+var CreateAcmeDomainValidationResponse = &stciZ
+var CreateAcmeDomainValidationResponse_AcmeDomainValidationArn = &slkdk
+
+var CreateAcmeEndpointRequest = &sATJg
+var CreateAcmeEndpointRequest_IdempotencyToken = &sOWX8
+var CreateAcmeEndpointRequest_AuthorizationBehavior = &swIKv
+var CreateAcmeEndpointRequest_Contact = &s01EU
+var CreateAcmeEndpointRequest_CertificateAuthority = &sEPdc
+var CreateAcmeEndpointRequest_Tags = &spcQ3
+var CreateAcmeEndpointRequest_CertificateTags = &sTbjI
+
+var CreateAcmeEndpointResponse = &sFIhT
+var CreateAcmeEndpointResponse_AcmeEndpointArn = &sOE25
+
+var CreateAcmeExternalAccountBindingRequest = &sTYBT
+var CreateAcmeExternalAccountBindingRequest_IdempotencyToken = &sJNbP
+var CreateAcmeExternalAccountBindingRequest_AcmeEndpointArn = &sW8fE
+var CreateAcmeExternalAccountBindingRequest_RoleArn = &sF9bl
+var CreateAcmeExternalAccountBindingRequest_Expiration = &spZru
+var CreateAcmeExternalAccountBindingRequest_Tags = &sou0s
+
+var CreateAcmeExternalAccountBindingResponse = &soOKE
+var CreateAcmeExternalAccountBindingResponse_ExternalAccountBinding = &sZOE4
+
+var DeleteAcmeDomainValidationRequest = &sjFts
+var DeleteAcmeDomainValidationRequest_AcmeDomainValidationArn = &sKLdo
+
+var DeleteAcmeEndpointRequest = &swGT2
+var DeleteAcmeEndpointRequest_AcmeEndpointArn = &sqRrc
+
+var DeleteAcmeExternalAccountBindingRequest = &sKngl
+var DeleteAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = &sxShm
+
+var DeleteCertificateRequest = &sINqt
+var DeleteCertificateRequest_CertificateArn = &sFB1t
+
+var DeleteMemberCertificateAuthorityInput = &sIOlv
+var DeleteMemberCertificateAuthorityInput_CertificateAuthorityArn = &sFdw6
+var DeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays = &s1lYA
+
+var DeleteMemberCertificateAuthorityOutput = &smzP1
+
+var DeleteMemberCertificateInput = &skuR3
+var DeleteMemberCertificateInput_CertificateArn = &sGBtQ
+
+var DeleteMemberCertificateOutput = &sXO9r
+
+var DescribeAcmeAccountRequest = &sp41B
+var DescribeAcmeAccountRequest_AcmeEndpointArn = &skLlL
+var DescribeAcmeAccountRequest_AccountUrl = &sb7d2
+
+var DescribeAcmeAccountResponse = &s1jSm
+var DescribeAcmeAccountResponse_AcmeAccount = &sZgQ1
+
+var DescribeAcmeDomainValidationRequest = &s6Az1
+var DescribeAcmeDomainValidationRequest_AcmeDomainValidationArn = &sjYAl
+
+var DescribeAcmeDomainValidationResponse = &syBXX
+var DescribeAcmeDomainValidationResponse_AcmeDomainValidation = &sJvYh
+
+var DescribeAcmeEndpointRequest = &sOhIy
+var DescribeAcmeEndpointRequest_AcmeEndpointArn = &sc1iT
+
+var DescribeAcmeEndpointResponse = &sRY1k
+var DescribeAcmeEndpointResponse_AcmeEndpoint = &scTZd
+
+var DescribeAcmeExternalAccountBindingRequest = &s6l3H
+var DescribeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = &sbBCH
+
+var DescribeAcmeExternalAccountBindingResponse = &sM9gl
+var DescribeAcmeExternalAccountBindingResponse_ExternalAccountBinding = &sCEui
+
+var DescribeCertificateRequest = &svVWh
+var DescribeCertificateRequest_CertificateArn = &sM8lW
+
+var DescribeCertificateResponse = &sTWEn
+var DescribeCertificateResponse_Certificate = &s03WA
+
+var ExportCertificateRequest = &sUvbo
+var ExportCertificateRequest_CertificateArn = &spCcd
+var ExportCertificateRequest_Passphrase = &soSDi
+
+var ExportCertificateResponse = &sO0iZ
+var ExportCertificateResponse_Certificate = &sgPC2
+var ExportCertificateResponse_CertificateChain = &sNY3U
+var ExportCertificateResponse_PrivateKey = &scwxd
+
+var GetAccountConfigurationResponse = &sBIsN
+var GetAccountConfigurationResponse_ExpiryEvents = &sLAFz
+
+var GetAcmeExternalAccountBindingCredentialsRequest = &ssjDQ
+var GetAcmeExternalAccountBindingCredentialsRequest_AcmeExternalAccountBindingArn = &ss4pJ
+
+var GetAcmeExternalAccountBindingCredentialsResponse = &sviW2
+var GetAcmeExternalAccountBindingCredentialsResponse_KeyId = &sdvB9
+var GetAcmeExternalAccountBindingCredentialsResponse_MacKey = &sOokl
+
+var GetCertificateRequest = &sRWT7
+var GetCertificateRequest_CertificateArn = &s4mkf
+
+var GetCertificateResponse = &s3Smj
+var GetCertificateResponse_Certificate = &sakfv
+var GetCertificateResponse_CertificateChain = &sGkML
+
+var GetInventoryConfigurationInput = &sEZ8q
+
+var GetInventoryConfigurationOutput = &sIH0x
+var GetInventoryConfigurationOutput_Configuration = &sCqCh
+
+var GetInventoryInsightsInput = &sBFz2
+var GetInventoryInsightsInput_RequestedAggregates = &skePI
+
+var GetInventoryInsightsOutput = &sKxcZ
+var GetInventoryInsightsOutput_CertificateCount = &sadp2
+var GetInventoryInsightsOutput_UpdatedAt = &sU39Z
+var GetInventoryInsightsOutput_Aggregates = &sEQtH
+
+var ImportCertificateRequest = &sZ6Pa
+var ImportCertificateRequest_CertificateArn = &siekg
+var ImportCertificateRequest_Certificate = &s5FpA
+var ImportCertificateRequest_PrivateKey = &sQWhp
+var ImportCertificateRequest_CertificateChain = &sQnr1
+var ImportCertificateRequest_Tags = &sHiHe
+
+var ImportCertificateResponse = &s4wV8
+var ImportCertificateResponse_CertificateArn = &sm3IO
+
+var ListAcmeAccountsRequest = &s7QBT
+var ListAcmeAccountsRequest_NextToken = &sZe4C
+var ListAcmeAccountsRequest_MaxResults = &s2RDB
+var ListAcmeAccountsRequest_AcmeEndpointArn = &satCZ
+
+var ListAcmeAccountsResponse = &sMEqg
+var ListAcmeAccountsResponse_AcmeAccounts = &sMsE2
+var ListAcmeAccountsResponse_NextToken = &sNtTQ
+
+var ListAcmeDomainValidationsRequest = &ss88c
+var ListAcmeDomainValidationsRequest_NextToken = &sik1W
+var ListAcmeDomainValidationsRequest_MaxResults = &ssojF
+var ListAcmeDomainValidationsRequest_AcmeEndpointArn = &scXXA
+
+var ListAcmeDomainValidationsResponse = &s6MLQ
+var ListAcmeDomainValidationsResponse_AcmeDomainValidations = &sNv4m
+var ListAcmeDomainValidationsResponse_NextToken = &sMDTP
+
+var ListAcmeEndpointsRequest = &s5Eww
+var ListAcmeEndpointsRequest_NextToken = &sYLl4
+var ListAcmeEndpointsRequest_MaxResults = &sLYx6
+
+var ListAcmeEndpointsResponse = &sFFE2
+var ListAcmeEndpointsResponse_AcmeEndpoints = &slG7z
+var ListAcmeEndpointsResponse_NextToken = &sTeBG
+
+var ListAcmeExternalAccountBindingsRequest = &sDHP2
+var ListAcmeExternalAccountBindingsRequest_NextToken = &s9Akz
+var ListAcmeExternalAccountBindingsRequest_MaxResults = &s7Hvk
+var ListAcmeExternalAccountBindingsRequest_AcmeEndpointArn = &sXPHr
+
+var ListAcmeExternalAccountBindingsResponse = &s7Bf9
+var ListAcmeExternalAccountBindingsResponse_ExternalAccountBindings = &s9NZi
+var ListAcmeExternalAccountBindingsResponse_NextToken = &saNAV
+
+var ListCertificateDomainValidationsRequest = &s73EK
+var ListCertificateDomainValidationsRequest_CertificateArn = &syQrq
+var ListCertificateDomainValidationsRequest_NextToken = &s1bCx
+var ListCertificateDomainValidationsRequest_MaxItems = &szGQY
+
+var ListCertificateDomainValidationsResponse = &sHnf2
+var ListCertificateDomainValidationsResponse_DomainValidationSummaryList = &sNqFq
+var ListCertificateDomainValidationsResponse_NextToken = &suZbk
+
+var ListCertificatesRequest = &spAOy
+var ListCertificatesRequest_CertificateStatuses = &sHdCu
+var ListCertificatesRequest_CertificateKeyPairOrigins = &sb48q
+var ListCertificatesRequest_RootHierarchyTypes = &sBlXN
+var ListCertificatesRequest_Includes = &s4aHj
+var ListCertificatesRequest_NextToken = &sTr3a
+var ListCertificatesRequest_MaxItems = &sti5b
+var ListCertificatesRequest_SortBy = &sxF4Q
+var ListCertificatesRequest_SortOrder = &s9hHI
+
+var ListCertificatesResponse = &sumKM
+var ListCertificatesResponse_NextToken = &skkqE
+var ListCertificatesResponse_CertificateSummaryList = &s90L0
+
+var ListInventoryFindingsInput = &sMtY2
+var ListInventoryFindingsInput_CertificateIdentifier = &sLF39
+var ListInventoryFindingsInput_Severity = &sXZuP
+var ListInventoryFindingsInput_MaxResults = &sYWHK
+var ListInventoryFindingsInput_NextToken = &sxGr9
+
+var ListInventoryFindingsOutput = &sSCfu
+var ListInventoryFindingsOutput_Findings = &syKWC
+var ListInventoryFindingsOutput_HighestFindingSeverity = &stQ23
+var ListInventoryFindingsOutput_NextToken = &sNKMx
+var ListInventoryFindingsOutput_TotalCount = &s1w0I
+var ListInventoryFindingsOutput_TotalCountRelation = &sSrzA
+
+var ListInventoryRelatedResourcesInput = &sMNsL
+var ListInventoryRelatedResourcesInput_CertificateIdentifier = &s6xWY
+var ListInventoryRelatedResourcesInput_MaxResults = &siYbG
+var ListInventoryRelatedResourcesInput_NextToken = &sTUxr
+
+var ListInventoryRelatedResourcesOutput = &sNPSZ
+var ListInventoryRelatedResourcesOutput_RelatedResources = &sJtDM
+var ListInventoryRelatedResourcesOutput_NextToken = &se01r
+var ListInventoryRelatedResourcesOutput_TotalCount = &sdn0X
+var ListInventoryRelatedResourcesOutput_TotalCountRelation = &srIg6
+
+var ListInventoryUsagesInput = &s00bA
+var ListInventoryUsagesInput_CertificateIdentifier = &sdm7h
+var ListInventoryUsagesInput_MaxResults = &sZSUl
+var ListInventoryUsagesInput_NextToken = &s9hSv
+
+var ListInventoryUsagesOutput = &s9Huy
+var ListInventoryUsagesOutput_Usages = &s6wzT
+var ListInventoryUsagesOutput_NextToken = &sJt4X
+var ListInventoryUsagesOutput_TotalCount = &sNWZc
+var ListInventoryUsagesOutput_TotalCountRelation = &sq46G
+
+var ListTagsForCertificateRequest = &seXcX
+var ListTagsForCertificateRequest_CertificateArn = &srFnk
+
+var ListTagsForCertificateResponse = &slIax
+var ListTagsForCertificateResponse_Tags = &sFaNI
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutAccountConfigurationRequest = &s2KsS
+var PutAccountConfigurationRequest_ExpiryEvents = &sDAjR
+var PutAccountConfigurationRequest_IdempotencyToken = &sH3lY
+
+var PutInventoryConfigurationInput = &sej3f
+var PutInventoryConfigurationInput_RegionalScope = &skXsX
+var PutInventoryConfigurationInput_AccountScope = &sKpq9
+var PutInventoryConfigurationInput_DataRetentionDays = &s9nvb
+var PutInventoryConfigurationInput_Status = &shv31
+var PutInventoryConfigurationInput_LifecycleManagement = &sah6v
+var PutInventoryConfigurationInput_ExpiryNotification = &sLTc8
+var PutInventoryConfigurationInput_InventoryTier = &s7E8N
+
+var PutInventoryConfigurationOutput = &shNA8
+var PutInventoryConfigurationOutput_Configuration = &sgTMG
+
+var RemoveTagsFromCertificateRequest = &siaJK
+var RemoveTagsFromCertificateRequest_CertificateArn = &sRUZd
+var RemoveTagsFromCertificateRequest_Tags = &smtRB
+
+var RenewCertificateRequest = &slwYR
+var RenewCertificateRequest_CertificateArn = &smvdd
+
+var RenewMemberCertificateInput = &seRBk
+var RenewMemberCertificateInput_CertificateArn = &sfmjY
+
+var RenewMemberCertificateOutput = &sM2dj
+
+var RequestCertificateRequest = &sZvFC
+var RequestCertificateRequest_DomainName = &sgFrJ
+var RequestCertificateRequest_ValidationMethod = &sW7wp
+var RequestCertificateRequest_SubjectAlternativeNames = &somM8
+var RequestCertificateRequest_IdempotencyToken = &s7GIJ
+var RequestCertificateRequest_DomainValidationOptions = &sUPqy
+var RequestCertificateRequest_Options = &sbvuE
+var RequestCertificateRequest_CertificateAuthorityArn = &soRq1
+var RequestCertificateRequest_Tags = &samxq
+var RequestCertificateRequest_KeyAlgorithm = &s0JsE
+var RequestCertificateRequest_ManagedBy = &svksC
+var RequestCertificateRequest_CertificateUsage = &svIaC
+var RequestCertificateRequest_RootHierarchyType = &sze9q
+
+var RequestCertificateResponse = &s76Ii
+var RequestCertificateResponse_CertificateArn = &shx1Q
+
+var ResendValidationEmailRequest = &sn4f1
+var ResendValidationEmailRequest_CertificateArn = &ssV3C
+var ResendValidationEmailRequest_Domain = &sUx3n
+var ResendValidationEmailRequest_ValidationDomain = &sCPer
+
+var RestoreMemberCertificateAuthorityInput = &syvVF
+var RestoreMemberCertificateAuthorityInput_CertificateAuthorityArn = &sC5v0
+
+var RestoreMemberCertificateAuthorityOutput = &s5vJW
+
+var RevokeAcmeAccountRequest = &sclqS
+var RevokeAcmeAccountRequest_AcmeEndpointArn = &sudi4
+var RevokeAcmeAccountRequest_AccountUrl = &s80Xf
+
+var RevokeAcmeExternalAccountBindingRequest = &sr1qE
+var RevokeAcmeExternalAccountBindingRequest_AcmeExternalAccountBindingArn = &sFV8G
+
+var RevokeCertificateRequest = &sAWRt
+var RevokeCertificateRequest_CertificateArn = &skCGC
+var RevokeCertificateRequest_RevocationReason = &sYNSi
+
+var RevokeCertificateResponse = &seBKl
+var RevokeCertificateResponse_CertificateArn = &sSHLr
+
+var RevokeMemberCertificateInput = &s9dAk
+var RevokeMemberCertificateInput_CertificateArn = &sM7Yo
+var RevokeMemberCertificateInput_RevocationReason = &sQevx
+
+var RevokeMemberCertificateOutput = &s8Q1d
+var RevokeMemberCertificateOutput_CertificateArn = &sYso1
+
+var RevokeMemberIssuedCertificateInput = &sclVn
+var RevokeMemberIssuedCertificateInput_CertificateAuthorityArn = &sisaJ
+var RevokeMemberIssuedCertificateInput_CertificateSerial = &so43q
+var RevokeMemberIssuedCertificateInput_RevocationReason = &sBTKC
+
+var RevokeMemberIssuedCertificateOutput = &s1FGO
+
+var SearchCertificatesRequest = &sYfwG
+var SearchCertificatesRequest_FilterStatement = &sIs9B
+var SearchCertificatesRequest_MaxResults = &sccB4
+var SearchCertificatesRequest_NextToken = &sKtH1
+var SearchCertificatesRequest_SortBy = &sf5kW
+var SearchCertificatesRequest_SortOrder = &si24r
+
+var SearchCertificatesResponse = &s3Isp
+var SearchCertificatesResponse_Results = &seAdo
+var SearchCertificatesResponse_NextToken = &sJ9rn
+
+var SearchInventoryInput = &sawnj
+var SearchInventoryInput_Filter = &sqh4d
+var SearchInventoryInput_SortBy = &svmnA
+var SearchInventoryInput_SortOrder = &s9zTZ
+var SearchInventoryInput_MaxResults = &sZCgI
+var SearchInventoryInput_NextToken = &sWeHL
+
+var SearchInventoryOutput = &sri30
+var SearchInventoryOutput_Certificates = &sQbPy
+var SearchInventoryOutput_NextToken = &s4BDr
+var SearchInventoryOutput_TotalCount = &sQV73
+var SearchInventoryOutput_TotalCountRelation = &s7Dxf
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateAcmeDomainValidationRequest = &spLSb
+var UpdateAcmeDomainValidationRequest_AcmeDomainValidationArn = &szOpC
+var UpdateAcmeDomainValidationRequest_PrevalidationOptions = &sk2ZD
+
+var UpdateAcmeEndpointRequest = &sHHXa
+var UpdateAcmeEndpointRequest_AcmeEndpointArn = &sViH5
+var UpdateAcmeEndpointRequest_AuthorizationBehavior = &sXOlc
+var UpdateAcmeEndpointRequest_Contact = &ssdWs
+var UpdateAcmeEndpointRequest_CertificateAuthority = &sZy4o
+
+var UpdateCertificateOptionsRequest = &sPXl4
+var UpdateCertificateOptionsRequest_CertificateArn = &s6VqT
+var UpdateCertificateOptionsRequest_Options = &sbfXg
+
+var UpdateMemberCertificateAuthorityInput = &sdBqX
+var UpdateMemberCertificateAuthorityInput_CertificateAuthorityArn = &sAlpd
+var UpdateMemberCertificateAuthorityInput_Status = &sgtXj
+var UpdateMemberCertificateAuthorityInput_RevocationConfiguration = &s63Il
+
+var UpdateMemberCertificateAuthorityOutput = &s4GWe
+
+var UpdateMemberCertificateOptionsInput = &sUx9p
+var UpdateMemberCertificateOptionsInput_CertificateArn = &sVkp6
+var UpdateMemberCertificateOptionsInput_Options = &sjSdE
+
+var UpdateMemberCertificateOptionsOutput = &sVHPt
+
+var CertificateManager = &smithy.ServiceSchema{Schema: &sjZHb, Version: "2015-12-08"}

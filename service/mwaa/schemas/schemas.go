@@ -7,542 +7,385 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCliToken                                      smithy.SchemaExtensions
-	eCreateEnvironment                                   smithy.SchemaExtensions
-	eCreateWebLoginToken                                 smithy.SchemaExtensions
-	eDeleteEnvironment                                   smithy.SchemaExtensions
-	eGetEnvironment                                      smithy.SchemaExtensions
-	eInvokeRestApi                                       smithy.SchemaExtensions
-	eListEnvironments                                    smithy.SchemaExtensions
-	eListTagsForResource                                 smithy.SchemaExtensions
-	ePublishMetrics                                      smithy.SchemaExtensions
-	eTagResource                                         smithy.SchemaExtensions
-	eUntagResource                                       smithy.SchemaExtensions
-	eUpdateEnvironment                                   smithy.SchemaExtensions
-	e_AmazonMWAA                                         smithy.SchemaExtensions
-	eAccessDeniedException                               smithy.SchemaExtensions
-	eAccessDeniedException_Message                       smithy.SchemaExtensions
-	e_AirflowConfigurationOptions                        smithy.SchemaExtensions
-	e_AirflowConfigurationOptions_key                    smithy.SchemaExtensions
-	e_AirflowConfigurationOptions_value                  smithy.SchemaExtensions
-	e_AirflowIdentity                                    smithy.SchemaExtensions
-	e_AirflowVersion                                     smithy.SchemaExtensions
-	e_CeleryExecutorQueue                                smithy.SchemaExtensions
-	e_CloudWatchLogGroupArn                              smithy.SchemaExtensions
-	e_ConfigKey                                          smithy.SchemaExtensions
-	e_ConfigValue                                        smithy.SchemaExtensions
-	e_CreatedAt                                          smithy.SchemaExtensions
-	eDimension                                           smithy.SchemaExtensions
-	eDimension_Name                                      smithy.SchemaExtensions
-	eDimension_Value                                     smithy.SchemaExtensions
-	e_Dimensions                                         smithy.SchemaExtensions
-	e_Dimensions_member                                  smithy.SchemaExtensions
-	e_EndpointManagement                                 smithy.SchemaExtensions
-	eEnvironment                                         smithy.SchemaExtensions
-	eEnvironment_Name                                    smithy.SchemaExtensions
-	eEnvironment_Status                                  smithy.SchemaExtensions
-	eEnvironment_Arn                                     smithy.SchemaExtensions
-	eEnvironment_CreatedAt                               smithy.SchemaExtensions
-	eEnvironment_WebserverUrl                            smithy.SchemaExtensions
-	eEnvironment_ExecutionRoleArn                        smithy.SchemaExtensions
-	eEnvironment_ServiceRoleArn                          smithy.SchemaExtensions
-	eEnvironment_KmsKey                                  smithy.SchemaExtensions
-	eEnvironment_AirflowVersion                          smithy.SchemaExtensions
-	eEnvironment_SourceBucketArn                         smithy.SchemaExtensions
-	eEnvironment_DagS3Path                               smithy.SchemaExtensions
-	eEnvironment_PluginsS3Path                           smithy.SchemaExtensions
-	eEnvironment_PluginsS3ObjectVersion                  smithy.SchemaExtensions
-	eEnvironment_RequirementsS3Path                      smithy.SchemaExtensions
-	eEnvironment_RequirementsS3ObjectVersion             smithy.SchemaExtensions
-	eEnvironment_StartupScriptS3Path                     smithy.SchemaExtensions
-	eEnvironment_StartupScriptS3ObjectVersion            smithy.SchemaExtensions
-	eEnvironment_AirflowConfigurationOptions             smithy.SchemaExtensions
-	eEnvironment_EnvironmentClass                        smithy.SchemaExtensions
-	eEnvironment_MaxWorkers                              smithy.SchemaExtensions
-	eEnvironment_NetworkConfiguration                    smithy.SchemaExtensions
-	eEnvironment_LoggingConfiguration                    smithy.SchemaExtensions
-	eEnvironment_LastUpdate                              smithy.SchemaExtensions
-	eEnvironment_WeeklyMaintenanceWindowStart            smithy.SchemaExtensions
-	eEnvironment_Tags                                    smithy.SchemaExtensions
-	eEnvironment_WebserverAccessMode                     smithy.SchemaExtensions
-	eEnvironment_MinWorkers                              smithy.SchemaExtensions
-	eEnvironment_Schedulers                              smithy.SchemaExtensions
-	eEnvironment_WebserverVpcEndpointService             smithy.SchemaExtensions
-	eEnvironment_DatabaseVpcEndpointService              smithy.SchemaExtensions
-	eEnvironment_CeleryExecutorQueue                     smithy.SchemaExtensions
-	eEnvironment_EndpointManagement                      smithy.SchemaExtensions
-	eEnvironment_MinWebservers                           smithy.SchemaExtensions
-	eEnvironment_MaxWebservers                           smithy.SchemaExtensions
-	eEnvironment_IdentityCenterConfiguration             smithy.SchemaExtensions
-	eEnvironment_Teams                                   smithy.SchemaExtensions
-	e_EnvironmentArn                                     smithy.SchemaExtensions
-	e_EnvironmentClass                                   smithy.SchemaExtensions
-	e_EnvironmentList                                    smithy.SchemaExtensions
-	e_EnvironmentList_member                             smithy.SchemaExtensions
-	e_EnvironmentName                                    smithy.SchemaExtensions
-	e_EnvironmentStatus                                  smithy.SchemaExtensions
-	e_ErrorCode                                          smithy.SchemaExtensions
-	e_ErrorMessage                                       smithy.SchemaExtensions
-	e_Hostname                                           smithy.SchemaExtensions
-	e_IamIdentity                                        smithy.SchemaExtensions
-	e_IamRoleArn                                         smithy.SchemaExtensions
-	eIdentityCenterConfiguration                         smithy.SchemaExtensions
-	eIdentityCenterConfiguration_StartUrl                smithy.SchemaExtensions
-	eIdentityCenterConfiguration_IdentityStoreId         smithy.SchemaExtensions
-	e_IdentityCenterIdentityStoreId                      smithy.SchemaExtensions
-	e_IdentityCenterStartUrl                             smithy.SchemaExtensions
-	eInternalServerException                             smithy.SchemaExtensions
-	eInternalServerException_message                     smithy.SchemaExtensions
-	e_KmsKey                                             smithy.SchemaExtensions
-	eLastUpdate                                          smithy.SchemaExtensions
-	eLastUpdate_Status                                   smithy.SchemaExtensions
-	eLastUpdate_CreatedAt                                smithy.SchemaExtensions
-	eLastUpdate_Error                                    smithy.SchemaExtensions
-	eLastUpdate_Source                                   smithy.SchemaExtensions
-	eLastUpdate_WorkerReplacementStrategy                smithy.SchemaExtensions
-	eLoggingConfiguration                                smithy.SchemaExtensions
-	eLoggingConfiguration_DagProcessingLogs              smithy.SchemaExtensions
-	eLoggingConfiguration_SchedulerLogs                  smithy.SchemaExtensions
-	eLoggingConfiguration_WebserverLogs                  smithy.SchemaExtensions
-	eLoggingConfiguration_WorkerLogs                     smithy.SchemaExtensions
-	eLoggingConfiguration_TaskLogs                       smithy.SchemaExtensions
-	eLoggingConfigurationInput                           smithy.SchemaExtensions
-	eLoggingConfigurationInput_DagProcessingLogs         smithy.SchemaExtensions
-	eLoggingConfigurationInput_SchedulerLogs             smithy.SchemaExtensions
-	eLoggingConfigurationInput_WebserverLogs             smithy.SchemaExtensions
-	eLoggingConfigurationInput_WorkerLogs                smithy.SchemaExtensions
-	eLoggingConfigurationInput_TaskLogs                  smithy.SchemaExtensions
-	e_LoggingEnabled                                     smithy.SchemaExtensions
-	e_LoggingLevel                                       smithy.SchemaExtensions
-	e_MaxWebservers                                      smithy.SchemaExtensions
-	e_MaxWorkers                                         smithy.SchemaExtensions
-	e_MetricData                                         smithy.SchemaExtensions
-	e_MetricData_member                                  smithy.SchemaExtensions
-	eMetricDatum                                         smithy.SchemaExtensions
-	eMetricDatum_MetricName                              smithy.SchemaExtensions
-	eMetricDatum_Timestamp                               smithy.SchemaExtensions
-	eMetricDatum_Dimensions                              smithy.SchemaExtensions
-	eMetricDatum_Value                                   smithy.SchemaExtensions
-	eMetricDatum_Unit                                    smithy.SchemaExtensions
-	eMetricDatum_StatisticValues                         smithy.SchemaExtensions
-	e_MinWebservers                                      smithy.SchemaExtensions
-	e_MinWorkers                                         smithy.SchemaExtensions
-	eModuleLoggingConfiguration                          smithy.SchemaExtensions
-	eModuleLoggingConfiguration_Enabled                  smithy.SchemaExtensions
-	eModuleLoggingConfiguration_LogLevel                 smithy.SchemaExtensions
-	eModuleLoggingConfiguration_CloudWatchLogGroupArn    smithy.SchemaExtensions
-	eModuleLoggingConfigurationInput                     smithy.SchemaExtensions
-	eModuleLoggingConfigurationInput_Enabled             smithy.SchemaExtensions
-	eModuleLoggingConfigurationInput_LogLevel            smithy.SchemaExtensions
-	eNetworkConfiguration                                smithy.SchemaExtensions
-	eNetworkConfiguration_SubnetIds                      smithy.SchemaExtensions
-	eNetworkConfiguration_SecurityGroupIds               smithy.SchemaExtensions
-	e_NextToken                                          smithy.SchemaExtensions
-	e_RelativePath                                       smithy.SchemaExtensions
-	eResourceNotFoundException                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                   smithy.SchemaExtensions
-	eRestApiClientException                              smithy.SchemaExtensions
-	eRestApiClientException_RestApiStatusCode            smithy.SchemaExtensions
-	eRestApiClientException_RestApiResponse              smithy.SchemaExtensions
-	e_RestApiMethod                                      smithy.SchemaExtensions
-	e_RestApiPath                                        smithy.SchemaExtensions
-	e_RestApiRequestBody                                 smithy.SchemaExtensions
-	e_RestApiResponse                                    smithy.SchemaExtensions
-	eRestApiServerException                              smithy.SchemaExtensions
-	eRestApiServerException_RestApiStatusCode            smithy.SchemaExtensions
-	eRestApiServerException_RestApiResponse              smithy.SchemaExtensions
-	e_S3BucketArn                                        smithy.SchemaExtensions
-	e_S3ObjectVersion                                    smithy.SchemaExtensions
-	e_Schedulers                                         smithy.SchemaExtensions
-	e_SecurityGroupId                                    smithy.SchemaExtensions
-	e_SecurityGroupList                                  smithy.SchemaExtensions
-	e_SecurityGroupList_member                           smithy.SchemaExtensions
-	eServiceUnavailableException                         smithy.SchemaExtensions
-	eServiceUnavailableException_message                 smithy.SchemaExtensions
-	eStatisticSet                                        smithy.SchemaExtensions
-	eStatisticSet_SampleCount                            smithy.SchemaExtensions
-	eStatisticSet_Sum                                    smithy.SchemaExtensions
-	eStatisticSet_Minimum                                smithy.SchemaExtensions
-	eStatisticSet_Maximum                                smithy.SchemaExtensions
-	e_SubnetId                                           smithy.SchemaExtensions
-	e_SubnetList                                         smithy.SchemaExtensions
-	e_SubnetList_member                                  smithy.SchemaExtensions
-	e_TagKey                                             smithy.SchemaExtensions
-	e_TagKeyList                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                  smithy.SchemaExtensions
-	e_TagMap                                             smithy.SchemaExtensions
-	e_TagMap_key                                         smithy.SchemaExtensions
-	e_TagMap_value                                       smithy.SchemaExtensions
-	e_TagValue                                           smithy.SchemaExtensions
-	eTeamConfig                                          smithy.SchemaExtensions
-	eTeamConfig_SourceBucketArn                          smithy.SchemaExtensions
-	eTeamConfig_DagS3Path                                smithy.SchemaExtensions
-	e_TeamMap                                            smithy.SchemaExtensions
-	e_TeamMap_key                                        smithy.SchemaExtensions
-	e_TeamMap_value                                      smithy.SchemaExtensions
-	e_TeamNameList                                       smithy.SchemaExtensions
-	e_TeamNameList_member                                smithy.SchemaExtensions
-	e_TeamNameString                                     smithy.SchemaExtensions
-	e_Token                                              smithy.SchemaExtensions
-	e_Unit                                               smithy.SchemaExtensions
-	e_UpdateCreatedAt                                    smithy.SchemaExtensions
-	eUpdateError                                         smithy.SchemaExtensions
-	eUpdateError_ErrorCode                               smithy.SchemaExtensions
-	eUpdateError_ErrorMessage                            smithy.SchemaExtensions
-	eUpdateNetworkConfigurationInput                     smithy.SchemaExtensions
-	eUpdateNetworkConfigurationInput_SecurityGroupIds    smithy.SchemaExtensions
-	e_UpdateSource                                       smithy.SchemaExtensions
-	e_UpdateStatus                                       smithy.SchemaExtensions
-	eUpdateTeamsInput                                    smithy.SchemaExtensions
-	eUpdateTeamsInput_AddOrUpdate                        smithy.SchemaExtensions
-	eUpdateTeamsInput_Remove                             smithy.SchemaExtensions
-	eValidationException                                 smithy.SchemaExtensions
-	eValidationException_message                         smithy.SchemaExtensions
-	e_VpcEndpointServiceName                             smithy.SchemaExtensions
-	e_WebserverAccessMode                                smithy.SchemaExtensions
-	e_WebserverUrl                                       smithy.SchemaExtensions
-	e_WeeklyMaintenanceWindowStart                       smithy.SchemaExtensions
-	e_WorkerReplacementStrategy                          smithy.SchemaExtensions
-	eCreateCliTokenRequest                               smithy.SchemaExtensions
-	eCreateCliTokenRequest_Name                          smithy.SchemaExtensions
-	eCreateCliTokenResponse                              smithy.SchemaExtensions
-	eCreateCliTokenResponse_CliToken                     smithy.SchemaExtensions
-	eCreateCliTokenResponse_WebServerHostname            smithy.SchemaExtensions
-	eCreateEnvironmentInput                              smithy.SchemaExtensions
-	eCreateEnvironmentInput_Name                         smithy.SchemaExtensions
-	eCreateEnvironmentInput_ExecutionRoleArn             smithy.SchemaExtensions
-	eCreateEnvironmentInput_SourceBucketArn              smithy.SchemaExtensions
-	eCreateEnvironmentInput_DagS3Path                    smithy.SchemaExtensions
-	eCreateEnvironmentInput_NetworkConfiguration         smithy.SchemaExtensions
-	eCreateEnvironmentInput_PluginsS3Path                smithy.SchemaExtensions
-	eCreateEnvironmentInput_PluginsS3ObjectVersion       smithy.SchemaExtensions
-	eCreateEnvironmentInput_RequirementsS3Path           smithy.SchemaExtensions
-	eCreateEnvironmentInput_RequirementsS3ObjectVersion  smithy.SchemaExtensions
-	eCreateEnvironmentInput_StartupScriptS3Path          smithy.SchemaExtensions
-	eCreateEnvironmentInput_StartupScriptS3ObjectVersion smithy.SchemaExtensions
-	eCreateEnvironmentInput_AirflowConfigurationOptions  smithy.SchemaExtensions
-	eCreateEnvironmentInput_EnvironmentClass             smithy.SchemaExtensions
-	eCreateEnvironmentInput_MaxWorkers                   smithy.SchemaExtensions
-	eCreateEnvironmentInput_KmsKey                       smithy.SchemaExtensions
-	eCreateEnvironmentInput_AirflowVersion               smithy.SchemaExtensions
-	eCreateEnvironmentInput_LoggingConfiguration         smithy.SchemaExtensions
-	eCreateEnvironmentInput_WeeklyMaintenanceWindowStart smithy.SchemaExtensions
-	eCreateEnvironmentInput_Tags                         smithy.SchemaExtensions
-	eCreateEnvironmentInput_WebserverAccessMode          smithy.SchemaExtensions
-	eCreateEnvironmentInput_MinWorkers                   smithy.SchemaExtensions
-	eCreateEnvironmentInput_Schedulers                   smithy.SchemaExtensions
-	eCreateEnvironmentInput_EndpointManagement           smithy.SchemaExtensions
-	eCreateEnvironmentInput_MinWebservers                smithy.SchemaExtensions
-	eCreateEnvironmentInput_MaxWebservers                smithy.SchemaExtensions
-	eCreateEnvironmentInput_IdentityCenterConfiguration  smithy.SchemaExtensions
-	eCreateEnvironmentInput_Teams                        smithy.SchemaExtensions
-	eCreateEnvironmentOutput                             smithy.SchemaExtensions
-	eCreateEnvironmentOutput_Arn                         smithy.SchemaExtensions
-	eCreateWebLoginTokenRequest                          smithy.SchemaExtensions
-	eCreateWebLoginTokenRequest_Name                     smithy.SchemaExtensions
-	eCreateWebLoginTokenResponse                         smithy.SchemaExtensions
-	eCreateWebLoginTokenResponse_WebToken                smithy.SchemaExtensions
-	eCreateWebLoginTokenResponse_WebServerHostname       smithy.SchemaExtensions
-	eCreateWebLoginTokenResponse_IamIdentity             smithy.SchemaExtensions
-	eCreateWebLoginTokenResponse_AirflowIdentity         smithy.SchemaExtensions
-	eDeleteEnvironmentInput                              smithy.SchemaExtensions
-	eDeleteEnvironmentInput_Name                         smithy.SchemaExtensions
-	eDeleteEnvironmentOutput                             smithy.SchemaExtensions
-	eGetEnvironmentInput                                 smithy.SchemaExtensions
-	eGetEnvironmentInput_Name                            smithy.SchemaExtensions
-	eGetEnvironmentOutput                                smithy.SchemaExtensions
-	eGetEnvironmentOutput_Environment                    smithy.SchemaExtensions
-	eInvokeRestApiRequest                                smithy.SchemaExtensions
-	eInvokeRestApiRequest_Name                           smithy.SchemaExtensions
-	eInvokeRestApiRequest_Path                           smithy.SchemaExtensions
-	eInvokeRestApiRequest_Method                         smithy.SchemaExtensions
-	eInvokeRestApiRequest_QueryParameters                smithy.SchemaExtensions
-	eInvokeRestApiRequest_Body                           smithy.SchemaExtensions
-	eInvokeRestApiResponse                               smithy.SchemaExtensions
-	eInvokeRestApiResponse_RestApiStatusCode             smithy.SchemaExtensions
-	eInvokeRestApiResponse_RestApiResponse               smithy.SchemaExtensions
-	eListEnvironmentsInput                               smithy.SchemaExtensions
-	eListEnvironmentsInput_NextToken                     smithy.SchemaExtensions
-	eListEnvironmentsInput_MaxResults                    smithy.SchemaExtensions
-	eListEnvironmentsOutput                              smithy.SchemaExtensions
-	eListEnvironmentsOutput_Environments                 smithy.SchemaExtensions
-	eListEnvironmentsOutput_NextToken                    smithy.SchemaExtensions
-	eListTagsForResourceInput                            smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceArn                smithy.SchemaExtensions
-	eListTagsForResourceOutput                           smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                      smithy.SchemaExtensions
-	ePublishMetricsInput                                 smithy.SchemaExtensions
-	ePublishMetricsInput_EnvironmentName                 smithy.SchemaExtensions
-	ePublishMetricsInput_MetricData                      smithy.SchemaExtensions
-	ePublishMetricsOutput                                smithy.SchemaExtensions
-	eTagResourceInput                                    smithy.SchemaExtensions
-	eTagResourceInput_ResourceArn                        smithy.SchemaExtensions
-	eTagResourceInput_Tags                               smithy.SchemaExtensions
-	eTagResourceOutput                                   smithy.SchemaExtensions
-	eUntagResourceInput                                  smithy.SchemaExtensions
-	eUntagResourceInput_ResourceArn                      smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                          smithy.SchemaExtensions
-	eUntagResourceOutput                                 smithy.SchemaExtensions
-	eUpdateEnvironmentInput                              smithy.SchemaExtensions
-	eUpdateEnvironmentInput_Name                         smithy.SchemaExtensions
-	eUpdateEnvironmentInput_ExecutionRoleArn             smithy.SchemaExtensions
-	eUpdateEnvironmentInput_AirflowConfigurationOptions  smithy.SchemaExtensions
-	eUpdateEnvironmentInput_AirflowVersion               smithy.SchemaExtensions
-	eUpdateEnvironmentInput_DagS3Path                    smithy.SchemaExtensions
-	eUpdateEnvironmentInput_EnvironmentClass             smithy.SchemaExtensions
-	eUpdateEnvironmentInput_LoggingConfiguration         smithy.SchemaExtensions
-	eUpdateEnvironmentInput_MaxWorkers                   smithy.SchemaExtensions
-	eUpdateEnvironmentInput_MinWorkers                   smithy.SchemaExtensions
-	eUpdateEnvironmentInput_MaxWebservers                smithy.SchemaExtensions
-	eUpdateEnvironmentInput_MinWebservers                smithy.SchemaExtensions
-	eUpdateEnvironmentInput_WorkerReplacementStrategy    smithy.SchemaExtensions
-	eUpdateEnvironmentInput_NetworkConfiguration         smithy.SchemaExtensions
-	eUpdateEnvironmentInput_PluginsS3Path                smithy.SchemaExtensions
-	eUpdateEnvironmentInput_PluginsS3ObjectVersion       smithy.SchemaExtensions
-	eUpdateEnvironmentInput_RequirementsS3Path           smithy.SchemaExtensions
-	eUpdateEnvironmentInput_RequirementsS3ObjectVersion  smithy.SchemaExtensions
-	eUpdateEnvironmentInput_Schedulers                   smithy.SchemaExtensions
-	eUpdateEnvironmentInput_SourceBucketArn              smithy.SchemaExtensions
-	eUpdateEnvironmentInput_StartupScriptS3Path          smithy.SchemaExtensions
-	eUpdateEnvironmentInput_StartupScriptS3ObjectVersion smithy.SchemaExtensions
-	eUpdateEnvironmentInput_WebserverAccessMode          smithy.SchemaExtensions
-	eUpdateEnvironmentInput_WeeklyMaintenanceWindowStart smithy.SchemaExtensions
-	eUpdateEnvironmentInput_IdentityCenterConfiguration  smithy.SchemaExtensions
-	eUpdateEnvironmentInput_Teams                        smithy.SchemaExtensions
-	eUpdateEnvironmentOutput                             smithy.SchemaExtensions
-	eUpdateEnvironmentOutput_Arn                         smithy.SchemaExtensions
+const ns = "com.amazonaws.mwaa"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateCliToken                  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateCliToken"}
-	iCreateEnvironment               = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateEnvironment"}
-	iCreateWebLoginToken             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateWebLoginToken"}
-	iDeleteEnvironment               = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "DeleteEnvironment"}
-	iGetEnvironment                  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "GetEnvironment"}
-	iInvokeRestApi                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "InvokeRestApi"}
-	iListEnvironments                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ListEnvironments"}
-	iListTagsForResource             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ListTagsForResource"}
-	iPublishMetrics                  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "PublishMetrics"}
-	iTagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagResource"}
-	iUntagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UntagResource"}
-	iUpdateEnvironment               = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateEnvironment"}
-	i_AmazonMWAA                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "AmazonMWAA"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "AccessDeniedException"}
-	i_AirflowConfigurationOptions    = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "AirflowConfigurationOptions"}
-	i_AirflowIdentity                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "AirflowIdentity"}
-	i_AirflowVersion                 = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "AirflowVersion"}
-	i_CeleryExecutorQueue            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CeleryExecutorQueue"}
-	i_CloudWatchLogGroupArn          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CloudWatchLogGroupArn"}
-	i_ConfigKey                      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ConfigKey"}
-	i_ConfigValue                    = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ConfigValue"}
-	i_CreatedAt                      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreatedAt"}
-	iDimension                       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Dimension"}
-	i_Dimensions                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Dimensions"}
-	i_EndpointManagement             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "EndpointManagement"}
-	iEnvironment                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Environment"}
-	i_EnvironmentArn                 = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "EnvironmentArn"}
-	i_EnvironmentClass               = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "EnvironmentClass"}
-	i_EnvironmentList                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "EnvironmentList"}
-	i_EnvironmentName                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "EnvironmentName"}
-	i_EnvironmentStatus              = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "EnvironmentStatus"}
-	i_ErrorCode                      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ErrorCode"}
-	i_ErrorMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ErrorMessage"}
-	i_Hostname                       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Hostname"}
-	i_IamIdentity                    = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "IamIdentity"}
-	i_IamRoleArn                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "IamRoleArn"}
-	iIdentityCenterConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "IdentityCenterConfiguration"}
-	i_IdentityCenterIdentityStoreId  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "IdentityCenterIdentityStoreId"}
-	i_IdentityCenterStartUrl         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "IdentityCenterStartUrl"}
-	iInternalServerException         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "InternalServerException"}
-	i_KmsKey                         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "KmsKey"}
-	iLastUpdate                      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "LastUpdate"}
-	iLoggingConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "LoggingConfiguration"}
-	iLoggingConfigurationInput       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "LoggingConfigurationInput"}
-	i_LoggingEnabled                 = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "LoggingEnabled"}
-	i_LoggingLevel                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "LoggingLevel"}
-	i_MaxWebservers                  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "MaxWebservers"}
-	i_MaxWorkers                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "MaxWorkers"}
-	i_MetricData                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "MetricData"}
-	iMetricDatum                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "MetricDatum"}
-	i_MinWebservers                  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "MinWebservers"}
-	i_MinWorkers                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "MinWorkers"}
-	iModuleLoggingConfiguration      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ModuleLoggingConfiguration"}
-	iModuleLoggingConfigurationInput = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ModuleLoggingConfigurationInput"}
-	iNetworkConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "NetworkConfiguration"}
-	i_NextToken                      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "NextToken"}
-	i_RelativePath                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RelativePath"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ResourceNotFoundException"}
-	iRestApiClientException          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RestApiClientException"}
-	i_RestApiMethod                  = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RestApiMethod"}
-	i_RestApiPath                    = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RestApiPath"}
-	i_RestApiRequestBody             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RestApiRequestBody"}
-	i_RestApiResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RestApiResponse"}
-	iRestApiServerException          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "RestApiServerException"}
-	i_S3BucketArn                    = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "S3BucketArn"}
-	i_S3ObjectVersion                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "S3ObjectVersion"}
-	i_Schedulers                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Schedulers"}
-	i_SecurityGroupId                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "SecurityGroupId"}
-	i_SecurityGroupList              = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "SecurityGroupList"}
-	iServiceUnavailableException     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ServiceUnavailableException"}
-	iStatisticSet                    = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "StatisticSet"}
-	i_SubnetId                       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "SubnetId"}
-	i_SubnetList                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "SubnetList"}
-	i_TagKey                         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagKey"}
-	i_TagKeyList                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagKeyList"}
-	i_TagMap                         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagMap"}
-	i_TagValue                       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagValue"}
-	iTeamConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TeamConfig"}
-	i_TeamMap                        = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TeamMap"}
-	i_TeamNameList                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TeamNameList"}
-	i_TeamNameString                 = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TeamNameString"}
-	i_Token                          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Token"}
-	i_Unit                           = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "Unit"}
-	i_UpdateCreatedAt                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateCreatedAt"}
-	iUpdateError                     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateError"}
-	iUpdateNetworkConfigurationInput = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateNetworkConfigurationInput"}
-	i_UpdateSource                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateSource"}
-	i_UpdateStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateStatus"}
-	iUpdateTeamsInput                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateTeamsInput"}
-	iValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ValidationException"}
-	i_VpcEndpointServiceName         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "VpcEndpointServiceName"}
-	i_WebserverAccessMode            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "WebserverAccessMode"}
-	i_WebserverUrl                   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "WebserverUrl"}
-	i_WeeklyMaintenanceWindowStart   = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "WeeklyMaintenanceWindowStart"}
-	i_WorkerReplacementStrategy      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "WorkerReplacementStrategy"}
-	iCreateCliTokenRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateCliTokenRequest"}
-	iCreateCliTokenResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateCliTokenResponse"}
-	iCreateEnvironmentInput          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateEnvironmentInput"}
-	iCreateEnvironmentOutput         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateEnvironmentOutput"}
-	iCreateWebLoginTokenRequest      = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateWebLoginTokenRequest"}
-	iCreateWebLoginTokenResponse     = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "CreateWebLoginTokenResponse"}
-	iDeleteEnvironmentInput          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "DeleteEnvironmentInput"}
-	iDeleteEnvironmentOutput         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "DeleteEnvironmentOutput"}
-	iGetEnvironmentInput             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "GetEnvironmentInput"}
-	iGetEnvironmentOutput            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "GetEnvironmentOutput"}
-	iInvokeRestApiRequest            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "InvokeRestApiRequest"}
-	iInvokeRestApiResponse           = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "InvokeRestApiResponse"}
-	iListEnvironmentsInput           = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ListEnvironmentsInput"}
-	iListEnvironmentsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ListEnvironmentsOutput"}
-	iListTagsForResourceInput        = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "ListTagsForResourceOutput"}
-	iPublishMetricsInput             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "PublishMetricsInput"}
-	iPublishMetricsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "PublishMetricsOutput"}
-	iTagResourceInput                = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagResourceInput"}
-	iTagResourceOutput               = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "TagResourceOutput"}
-	iUntagResourceInput              = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UntagResourceInput"}
-	iUntagResourceOutput             = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UntagResourceOutput"}
-	iUpdateEnvironmentInput          = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateEnvironmentInput"}
-	iUpdateEnvironmentOutput         = smithy.ShapeName{Namespace: "com.amazonaws.mwaa", Name: "UpdateEnvironmentOutput"}
-	pString                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pDouble                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pInteger                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pDocument                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var esyLh,
+	erm17,
+	eRL4c,
+	e6PRf,
+	e8Qmn,
+	eoBxJ,
+	enuhj,
+	eM9Sf,
+	etmrg,
+	eTF9d,
+	edZFM,
+	eAwjC,
+	eyMHf,
+	erhKV, exSnA,
+	eaGqz, eWxNh, eOVxJ,
+	eTEmY,
+	em8JL,
+	eArLB,
+	enC7q,
+	eo1vH,
+	e1qEm,
+	e03K6,
+	eDAGq, e8SUs, eUMkd,
+	e9lHz, eDVtb,
+	eFImX,
+	ePFhA, eKz29, eL48o, etc4a, eHN48, eeocN, eTAxE, eApz3, eJ0ir, enyN0, er8Vu, eq01b, eQUVM, enuIT, ed5V8, eKzKJ, eN3gX, eozTq, e0AqT, eEnLD, e5lL8, eUwJY, enHAp, ekz00, eO0hK, eUPOz, eFa6N, eF5Za, e73DK, esz1f, ejQtk, edabA, eWZk7, etDKW, erVUi, e4nwL, eTYU4,
+	epmZy,
+	eenZO,
+	e1XVE, ejMht,
+	eGJ2L,
+	eWoB4,
+	ew8IN,
+	euPT3,
+	e55xb,
+	eGEJz,
+	eXW48,
+	eHks5, ep5Pp, exjmG,
+	elTmQ,
+	e4KRt,
+	ew1MU, eFXmQ,
+	eyG8G,
+	e0Tt7, e4yCd, eJbhz, exK24, eZnhn, ezteH,
+	eNNZy, eGBE3, eoGBZ, ewUVS, eUV1G, esKz6,
+	eBIIc, ewYtE, erya3, eXm59, eojZu, ezPER,
+	eaUjl,
+	e6NvJ,
+	eeKp1,
+	e3jpo,
+	elOxO, e5CR3,
+	ePP8U, eCwk8, eSIvs, eAdI4, eTy8p, eH6ae, eTX1L,
+	eiN4T,
+	eTc7H,
+	ecGQi, e0q7Y, e1w1B, eVnRz,
+	eOV7M, e9fO9, ePswb,
+	eEyg1, eIaFG, eYZ3N,
+	eEW8R,
+	eSGwF,
+	evunP, ezfzD,
+	eCtZC, eLdwa, ebm3z,
+	eR5na,
+	ezZQg,
+	e12lz,
+	eHFnZ,
+	eh0Eg, eYiQx, eXRJy,
+	eNCdc,
+	edngG,
+	epGS3,
+	eGTa8,
+	eKRp7, es8x7,
+	eywKk, elNco,
+	etYMX, eZSnP, eLsFU, e1Nd7, em1Qx,
+	epeDF,
+	exUEK, ey9lW,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	epPLP, eNlCB, erFOA,
+	emIQp, eFdSK, eRcfM,
+	e3NQh, e1WTF,
+	e6Dqu,
+	eu3R1,
+	en5pU,
+	e4R7v,
+	eUZ4T, eGpiT, eFEsH,
+	e9QAw, eioD2,
+	eVJzd,
+	e6M3Z,
+	eRz04, eDx2A, eysdQ,
+	eOfYK, eCVAt,
+	e4YHQ,
+	eyN6O,
+	eYR9P,
+	e8VhI,
+	el6zk,
+	eOoMz, eqk4E,
+	eePce, eQFeV, eeaKe,
+	euLiS, ep1vs, emdkR, e6f9Q, ezSn7, ekYT6, egqJA, eiATR, eFbld, eCYF6, ev4CR, el0aA, eWHQp, eMg1P, eo0I5, eepvC, ebMOW, ei6rP, eugTS, ewVZm, eOyO3, ea48J, eJCja, eSJJP, eXUcu, e3z4A, ecOSo, e5BBp,
+	e4o7l, e68mL,
+	eOH1g, eHgqE,
+	eyu99, e7w5W, eF38J, eS3Ul, e3Ekw,
+	e6Hjs, eoOPh,
+	eYUq9,
+	eS9JU, eV9U4,
+	ekP21, e1AYD,
+	e4YLn, eTYz0, esy2L, eEa9o, emizU, eYctp,
+	eJfwZ, eSe9F, ep4To,
+	eTNUz, ek2Dh, ezq2V,
+	eo0uC, e6Uj9, ehmal,
+	eICp0, ee0xn,
+	e1Zyj, ei1yv,
+	eEKnz, eBGtI, e7QTO,
+	eFN9l,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, etH3x,
+	eXYR6,
+	edUbk, e4Xgs, eWOHW, eS9iJ, ezdf6, eqGlF, eSFzy, emLuu, e1Bdj, ex7bM, ezryU, eq45T, e1DpQ, eCjBZ, et04R, ewOds, elQ8q, eE1cE, eRI5E, eBYJX, ewbFn, ekN1c, egPAQ, epiR7, e5geM, ePJx5,
+	ePg7Y, eFzpm smithy.SchemaExtensions
+
+var isyLh = n("CreateCliToken")
+var irm17 = n("CreateEnvironment")
+var iRL4c = n("CreateWebLoginToken")
+var i6PRf = n("DeleteEnvironment")
+var i8Qmn = n("GetEnvironment")
+var ioBxJ = n("InvokeRestApi")
+var inuhj = n("ListEnvironments")
+var iM9Sf = n("ListTagsForResource")
+var itmrg = n("PublishMetrics")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iAwjC = n("UpdateEnvironment")
+var iyMHf = n("AmazonMWAA")
+var irhKV = n("AccessDeniedException")
+var iaGqz = n("AirflowConfigurationOptions")
+var iTEmY = n("AirflowIdentity")
+var im8JL = n("AirflowVersion")
+var iArLB = n("CeleryExecutorQueue")
+var inC7q = n("CloudWatchLogGroupArn")
+var io1vH = n("ConfigKey")
+var i1qEm = n("ConfigValue")
+var i03K6 = n("CreatedAt")
+var iDAGq = n("Dimension")
+var i9lHz = n("Dimensions")
+var iFImX = n("EndpointManagement")
+var iPFhA = n("Environment")
+var ipmZy = n("EnvironmentArn")
+var ienZO = n("EnvironmentClass")
+var i1XVE = n("EnvironmentList")
+var iGJ2L = n("EnvironmentName")
+var iWoB4 = n("EnvironmentStatus")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var i55xb = n("Hostname")
+var iGEJz = n("IamIdentity")
+var iXW48 = n("IamRoleArn")
+var iHks5 = n("IdentityCenterConfiguration")
+var ilTmQ = n("IdentityCenterIdentityStoreId")
+var i4KRt = n("IdentityCenterStartUrl")
+var iw1MU = n("InternalServerException")
+var iyG8G = n("KmsKey")
+var i0Tt7 = n("LastUpdate")
+var iNNZy = n("LoggingConfiguration")
+var iBIIc = n("LoggingConfigurationInput")
+var iaUjl = n("LoggingEnabled")
+var i6NvJ = n("LoggingLevel")
+var ieKp1 = n("MaxWebservers")
+var i3jpo = n("MaxWorkers")
+var ilOxO = n("MetricData")
+var iPP8U = n("MetricDatum")
+var iiN4T = n("MinWebservers")
+var iTc7H = n("MinWorkers")
+var icGQi = n("ModuleLoggingConfiguration")
+var iOV7M = n("ModuleLoggingConfigurationInput")
+var iEyg1 = n("NetworkConfiguration")
+var iEW8R = n("NextToken")
+var iSGwF = n("RelativePath")
+var ivunP = n("ResourceNotFoundException")
+var iCtZC = n("RestApiClientException")
+var iR5na = n("RestApiMethod")
+var izZQg = n("RestApiPath")
+var i12lz = n("RestApiRequestBody")
+var iHFnZ = n("RestApiResponse")
+var ih0Eg = n("RestApiServerException")
+var iNCdc = n("S3BucketArn")
+var idngG = n("S3ObjectVersion")
+var ipGS3 = n("Schedulers")
+var iGTa8 = n("SecurityGroupId")
+var iKRp7 = n("SecurityGroupList")
+var iywKk = n("ServiceUnavailableException")
+var itYMX = n("StatisticSet")
+var ipeDF = n("SubnetId")
+var ixUEK = n("SubnetList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ipPLP = n("TeamConfig")
+var imIQp = n("TeamMap")
+var i3NQh = n("TeamNameList")
+var i6Dqu = n("TeamNameString")
+var iu3R1 = n("Token")
+var in5pU = n("Unit")
+var i4R7v = n("UpdateCreatedAt")
+var iUZ4T = n("UpdateError")
+var i9QAw = n("UpdateNetworkConfigurationInput")
+var iVJzd = n("UpdateSource")
+var i6M3Z = n("UpdateStatus")
+var iRz04 = n("UpdateTeamsInput")
+var iOfYK = n("ValidationException")
+var i4YHQ = n("VpcEndpointServiceName")
+var iyN6O = n("WebserverAccessMode")
+var iYR9P = n("WebserverUrl")
+var i8VhI = n("WeeklyMaintenanceWindowStart")
+var il6zk = n("WorkerReplacementStrategy")
+var iOoMz = n("CreateCliTokenRequest")
+var iePce = n("CreateCliTokenResponse")
+var iuLiS = n("CreateEnvironmentInput")
+var i4o7l = n("CreateEnvironmentOutput")
+var iOH1g = n("CreateWebLoginTokenRequest")
+var iyu99 = n("CreateWebLoginTokenResponse")
+var i6Hjs = n("DeleteEnvironmentInput")
+var iYUq9 = n("DeleteEnvironmentOutput")
+var iS9JU = n("GetEnvironmentInput")
+var ikP21 = n("GetEnvironmentOutput")
+var i4YLn = n("InvokeRestApiRequest")
+var iJfwZ = n("InvokeRestApiResponse")
+var iTNUz = n("ListEnvironmentsInput")
+var io0uC = n("ListEnvironmentsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iEKnz = n("PublishMetricsInput")
+var iFN9l = n("PublishMetricsOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var idUbk = n("UpdateEnvironmentInput")
+var iPg7Y = n("UpdateEnvironmentOutput")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pDocument = p("Document")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/clitoken/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/environments/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/webtoken/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/environments/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/environments/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/restapi/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/environments",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/metrics/environments/{EnvironmentName}",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/metrics/environments/{EnvironmentName}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/environments/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var m_AirflowConfigurationOptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_AirflowConfigurationOptions_key, &s_AirflowConfigurationOptions_value}}
-var mDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sDimension_Name, &sDimension_Value}}
-var m_Dimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Dimensions_member}}
-var mEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironment_Name, &sEnvironment_Status, &sEnvironment_Arn, &sEnvironment_CreatedAt, &sEnvironment_WebserverUrl, &sEnvironment_ExecutionRoleArn, &sEnvironment_ServiceRoleArn, &sEnvironment_KmsKey, &sEnvironment_AirflowVersion, &sEnvironment_SourceBucketArn, &sEnvironment_DagS3Path, &sEnvironment_PluginsS3Path, &sEnvironment_PluginsS3ObjectVersion, &sEnvironment_RequirementsS3Path, &sEnvironment_RequirementsS3ObjectVersion, &sEnvironment_StartupScriptS3Path, &sEnvironment_StartupScriptS3ObjectVersion, &sEnvironment_AirflowConfigurationOptions, &sEnvironment_EnvironmentClass, &sEnvironment_MaxWorkers, &sEnvironment_NetworkConfiguration, &sEnvironment_LoggingConfiguration, &sEnvironment_LastUpdate, &sEnvironment_WeeklyMaintenanceWindowStart, &sEnvironment_Tags, &sEnvironment_WebserverAccessMode, &sEnvironment_MinWorkers, &sEnvironment_Schedulers, &sEnvironment_WebserverVpcEndpointService, &sEnvironment_DatabaseVpcEndpointService, &sEnvironment_CeleryExecutorQueue, &sEnvironment_EndpointManagement, &sEnvironment_MinWebservers, &sEnvironment_MaxWebservers, &sEnvironment_IdentityCenterConfiguration, &sEnvironment_Teams}, Hash: &hEnvironment}
-var m_EnvironmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentList_member}}
-var mIdentityCenterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterConfiguration_StartUrl, &sIdentityCenterConfiguration_IdentityStoreId}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLastUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sLastUpdate_Status, &sLastUpdate_CreatedAt, &sLastUpdate_Error, &sLastUpdate_Source, &sLastUpdate_WorkerReplacementStrategy}}
-var mLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfiguration_DagProcessingLogs, &sLoggingConfiguration_SchedulerLogs, &sLoggingConfiguration_WebserverLogs, &sLoggingConfiguration_WorkerLogs, &sLoggingConfiguration_TaskLogs}}
-var mLoggingConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfigurationInput_DagProcessingLogs, &sLoggingConfigurationInput_SchedulerLogs, &sLoggingConfigurationInput_WebserverLogs, &sLoggingConfigurationInput_WorkerLogs, &sLoggingConfigurationInput_TaskLogs}}
-var m_MetricData = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricData_member}}
-var mMetricDatum = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDatum_MetricName, &sMetricDatum_Timestamp, &sMetricDatum_Dimensions, &sMetricDatum_Value, &sMetricDatum_Unit, &sMetricDatum_StatisticValues}}
-var mModuleLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sModuleLoggingConfiguration_Enabled, &sModuleLoggingConfiguration_LogLevel, &sModuleLoggingConfiguration_CloudWatchLogGroupArn}}
-var mModuleLoggingConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sModuleLoggingConfigurationInput_Enabled, &sModuleLoggingConfigurationInput_LogLevel}}
-var mNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConfiguration_SubnetIds, &sNetworkConfiguration_SecurityGroupIds}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mRestApiClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sRestApiClientException_RestApiStatusCode, &sRestApiClientException_RestApiResponse}}
-var mRestApiServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sRestApiServerException_RestApiStatusCode, &sRestApiServerException_RestApiResponse}}
-var m_SecurityGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupList_member}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mStatisticSet = smithy.SchemaMembers{List: []*smithy.Schema{&sStatisticSet_SampleCount, &sStatisticSet_Sum, &sStatisticSet_Minimum, &sStatisticSet_Maximum}}
-var m_SubnetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mTeamConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTeamConfig_SourceBucketArn, &sTeamConfig_DagS3Path}}
-var m_TeamMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TeamMap_key, &s_TeamMap_value}}
-var m_TeamNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TeamNameList_member}}
-var mUpdateError = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateError_ErrorCode, &sUpdateError_ErrorMessage}}
-var mUpdateNetworkConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNetworkConfigurationInput_SecurityGroupIds}}
-var mUpdateTeamsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTeamsInput_AddOrUpdate, &sUpdateTeamsInput_Remove}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateCliTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCliTokenRequest_Name}}
-var mCreateCliTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCliTokenResponse_CliToken, &sCreateCliTokenResponse_WebServerHostname}}
-var mCreateEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentInput_Name, &sCreateEnvironmentInput_ExecutionRoleArn, &sCreateEnvironmentInput_SourceBucketArn, &sCreateEnvironmentInput_DagS3Path, &sCreateEnvironmentInput_NetworkConfiguration, &sCreateEnvironmentInput_PluginsS3Path, &sCreateEnvironmentInput_PluginsS3ObjectVersion, &sCreateEnvironmentInput_RequirementsS3Path, &sCreateEnvironmentInput_RequirementsS3ObjectVersion, &sCreateEnvironmentInput_StartupScriptS3Path, &sCreateEnvironmentInput_StartupScriptS3ObjectVersion, &sCreateEnvironmentInput_AirflowConfigurationOptions, &sCreateEnvironmentInput_EnvironmentClass, &sCreateEnvironmentInput_MaxWorkers, &sCreateEnvironmentInput_KmsKey, &sCreateEnvironmentInput_AirflowVersion, &sCreateEnvironmentInput_LoggingConfiguration, &sCreateEnvironmentInput_WeeklyMaintenanceWindowStart, &sCreateEnvironmentInput_Tags, &sCreateEnvironmentInput_WebserverAccessMode, &sCreateEnvironmentInput_MinWorkers, &sCreateEnvironmentInput_Schedulers, &sCreateEnvironmentInput_EndpointManagement, &sCreateEnvironmentInput_MinWebservers, &sCreateEnvironmentInput_MaxWebservers, &sCreateEnvironmentInput_IdentityCenterConfiguration, &sCreateEnvironmentInput_Teams}, Hash: &hCreateEnvironmentInput}
-var mCreateEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentOutput_Arn}}
-var mCreateWebLoginTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebLoginTokenRequest_Name}}
-var mCreateWebLoginTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebLoginTokenResponse_WebToken, &sCreateWebLoginTokenResponse_WebServerHostname, &sCreateWebLoginTokenResponse_IamIdentity, &sCreateWebLoginTokenResponse_AirflowIdentity}}
-var mDeleteEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentInput_Name}}
-var mGetEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentInput_Name}}
-var mGetEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentOutput_Environment}}
-var mInvokeRestApiRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeRestApiRequest_Name, &sInvokeRestApiRequest_Path, &sInvokeRestApiRequest_Method, &sInvokeRestApiRequest_QueryParameters, &sInvokeRestApiRequest_Body}}
-var mInvokeRestApiResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeRestApiResponse_RestApiStatusCode, &sInvokeRestApiResponse_RestApiResponse}}
-var mListEnvironmentsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsInput_NextToken, &sListEnvironmentsInput_MaxResults}}
-var mListEnvironmentsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsOutput_Environments, &sListEnvironmentsOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mPublishMetricsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishMetricsInput_EnvironmentName, &sPublishMetricsInput_MetricData}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceArn, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentInput_Name, &sUpdateEnvironmentInput_ExecutionRoleArn, &sUpdateEnvironmentInput_AirflowConfigurationOptions, &sUpdateEnvironmentInput_AirflowVersion, &sUpdateEnvironmentInput_DagS3Path, &sUpdateEnvironmentInput_EnvironmentClass, &sUpdateEnvironmentInput_LoggingConfiguration, &sUpdateEnvironmentInput_MaxWorkers, &sUpdateEnvironmentInput_MinWorkers, &sUpdateEnvironmentInput_MaxWebservers, &sUpdateEnvironmentInput_MinWebservers, &sUpdateEnvironmentInput_WorkerReplacementStrategy, &sUpdateEnvironmentInput_NetworkConfiguration, &sUpdateEnvironmentInput_PluginsS3Path, &sUpdateEnvironmentInput_PluginsS3ObjectVersion, &sUpdateEnvironmentInput_RequirementsS3Path, &sUpdateEnvironmentInput_RequirementsS3ObjectVersion, &sUpdateEnvironmentInput_Schedulers, &sUpdateEnvironmentInput_SourceBucketArn, &sUpdateEnvironmentInput_StartupScriptS3Path, &sUpdateEnvironmentInput_StartupScriptS3ObjectVersion, &sUpdateEnvironmentInput_WebserverAccessMode, &sUpdateEnvironmentInput_WeeklyMaintenanceWindowStart, &sUpdateEnvironmentInput_IdentityCenterConfiguration, &sUpdateEnvironmentInput_Teams}, Hash: &hUpdateEnvironmentInput}
-var mUpdateEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentOutput_Arn}}
+var mrhKV = l(&sxSnA)
+var maGqz = l(&sWxNh, &sOVxJ)
+var mDAGq = l(&s8SUs, &sUMkd)
+var m9lHz = l(&sDVtb)
+var mPFhA = lh(&hPFhA, &sKz29, &sL48o, &stc4a, &sHN48, &seocN, &sTAxE, &sApz3, &sJ0ir, &snyN0, &sr8Vu, &sq01b, &sQUVM, &snuIT, &sd5V8, &sKzKJ, &sN3gX, &sozTq, &s0AqT, &sEnLD, &s5lL8, &sUwJY, &snHAp, &skz00, &sO0hK, &sUPOz, &sFa6N, &sF5Za, &s73DK, &ssz1f, &sjQtk, &sdabA, &sWZk7, &stDKW, &srVUi, &s4nwL, &sTYU4)
+var m1XVE = l(&sjMht)
+var mHks5 = l(&sp5Pp, &sxjmG)
+var mw1MU = l(&sFXmQ)
+var m0Tt7 = l(&s4yCd, &sJbhz, &sxK24, &sZnhn, &szteH)
+var mNNZy = l(&sGBE3, &soGBZ, &swUVS, &sUV1G, &ssKz6)
+var mBIIc = l(&swYtE, &srya3, &sXm59, &sojZu, &szPER)
+var mlOxO = l(&s5CR3)
+var mPP8U = l(&sCwk8, &sSIvs, &sAdI4, &sTy8p, &sH6ae, &sTX1L)
+var mcGQi = l(&s0q7Y, &s1w1B, &sVnRz)
+var mOV7M = l(&s9fO9, &sPswb)
+var mEyg1 = l(&sIaFG, &sYZ3N)
+var mvunP = l(&szfzD)
+var mCtZC = l(&sLdwa, &sbm3z)
+var mh0Eg = l(&sYiQx, &sXRJy)
+var mKRp7 = l(&ss8x7)
+var mywKk = l(&slNco)
+var mtYMX = l(&sZSnP, &sLsFU, &s1Nd7, &sm1Qx)
+var mxUEK = l(&sy9lW)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mpPLP = l(&sNlCB, &srFOA)
+var mmIQp = l(&sFdSK, &sRcfM)
+var m3NQh = l(&s1WTF)
+var mUZ4T = l(&sGpiT, &sFEsH)
+var m9QAw = l(&sioD2)
+var mRz04 = l(&sDx2A, &sysdQ)
+var mOfYK = l(&sCVAt)
+var mOoMz = l(&sqk4E)
+var mePce = l(&sQFeV, &seaKe)
+var muLiS = lh(&huLiS, &sp1vs, &smdkR, &s6f9Q, &szSn7, &skYT6, &sgqJA, &siATR, &sFbld, &sCYF6, &sv4CR, &sl0aA, &sWHQp, &sMg1P, &so0I5, &sepvC, &sbMOW, &si6rP, &sugTS, &swVZm, &sOyO3, &sa48J, &sJCja, &sSJJP, &sXUcu, &s3z4A, &scOSo, &s5BBp)
+var m4o7l = l(&s68mL)
+var mOH1g = l(&sHgqE)
+var myu99 = l(&s7w5W, &sF38J, &sS3Ul, &s3Ekw)
+var m6Hjs = l(&soOPh)
+var mS9JU = l(&sV9U4)
+var mkP21 = l(&s1AYD)
+var m4YLn = l(&sTYz0, &ssy2L, &sEa9o, &smizU, &sYctp)
+var mJfwZ = l(&sSe9F, &sp4To)
+var mTNUz = l(&sk2Dh, &szq2V)
+var mo0uC = l(&s6Uj9, &shmal)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&si1yv)
+var mEKnz = l(&sBGtI, &s7QTO)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &stH3x)
+var mdUbk = lh(&hdUbk, &s4Xgs, &sWOHW, &sS9iJ, &szdf6, &sqGlF, &sSFzy, &smLuu, &s1Bdj, &sx7bM, &szryU, &sq45T, &s1DpQ, &sCjBZ, &st04R, &swOds, &slQ8q, &sE1cE, &sRI5E, &sBYJX, &swbFn, &skN1c, &sgPAQ, &spiR7, &s5geM, &sPJx5)
+var mPg7Y = l(&sFzpm)
 
-var hEnvironment = smithy.MemberHash{Seed: 289, Slots: []uint16{
+var hPFhA = smithy.MemberHash{Seed: 289, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 33, 0, 7, 5, 0, 0, 22, 4, 0, 0, 0, 0, 0, 20, 0, 0, 0,
 	0, 0, 0, 29, 28, 0, 30, 24, 0, 0, 2, 0, 0, 31, 0, 0, 0, 0, 0, 17, 0, 0, 0, 9,
 	6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
@@ -550,743 +393,743 @@ var hEnvironment = smithy.MemberHash{Seed: 289, Slots: []uint16{
 	18, 0, 16, 0, 0, 10, 0, 0, 0, 0, 14, 0, 15, 0, 27, 23, 26, 0, 36, 34, 0, 0, 11, 1,
 	0, 0, 0, 0, 21, 19, 0, 0,
 }}
-var hCreateEnvironmentInput = smithy.MemberHash{Seed: 354, Slots: []uint16{
+var huLiS = smithy.MemberHash{Seed: 354, Slots: []uint16{
 	0, 14, 0, 0, 20, 0, 0, 0, 6, 0, 0, 0, 27, 0, 0, 2, 0, 0, 0, 0, 0, 0, 17, 22,
 	0, 0, 21, 11, 0, 0, 0, 9, 7, 19, 8, 0, 26, 0, 0, 25, 5, 0, 1, 0, 18, 13, 0, 0,
 	23, 0, 0, 24, 0, 0, 12, 10, 0, 3, 15, 0, 0, 0, 16, 4,
 }}
-var hUpdateEnvironmentInput = smithy.MemberHash{Seed: 97, Slots: []uint16{
+var hdUbk = smithy.MemberHash{Seed: 97, Slots: []uint16{
 	12, 0, 17, 0, 0, 10, 0, 0, 11, 0, 0, 24, 0, 3, 0, 0, 0, 7, 19, 0, 0, 0, 0, 5,
 	0, 16, 0, 14, 0, 0, 0, 0, 0, 13, 0, 15, 0, 0, 0, 4, 0, 25, 18, 20, 0, 0, 8, 1,
 	9, 0, 23, 0, 0, 0, 0, 22, 0, 0, 0, 0, 21, 0, 6, 2,
 }}
 
-var sCreateCliToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCliToken, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCliToken})
-var sCreateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironment, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironment})
-var sCreateWebLoginToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebLoginToken, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebLoginToken})
-var sDeleteEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironment, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironment})
-var sGetEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironment, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironment})
-var sInvokeRestApi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeRestApi, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eInvokeRestApi})
-var sListEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironments, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironments})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPublishMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishMetrics, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &ePublishMetrics})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironment, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnvironment})
-var s_AmazonMWAA = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonMWAA, Type: smithy.ShapeTypeService, Ext: &e_AmazonMWAA})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AirflowConfigurationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AirflowConfigurationOptions, Members: &m_AirflowConfigurationOptions, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &e_AirflowConfigurationOptions})
-var s_AirflowConfigurationOptions_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ConfigKey, Type: smithy.ShapeTypeString, Ext: &e_AirflowConfigurationOptions_key})
-var s_AirflowConfigurationOptions_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ConfigValue, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_AirflowConfigurationOptions_value})
-var s_AirflowIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AirflowIdentity, Type: smithy.ShapeTypeString, Ext: &e_AirflowIdentity})
-var s_AirflowVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AirflowVersion, Type: smithy.ShapeTypeString, Ext: &e_AirflowVersion})
-var s_CeleryExecutorQueue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CeleryExecutorQueue, Type: smithy.ShapeTypeString, Ext: &e_CeleryExecutorQueue})
-var s_CloudWatchLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchLogGroupArn, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchLogGroupArn})
-var s_ConfigKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigKey, Type: smithy.ShapeTypeString, Ext: &e_ConfigKey})
-var s_ConfigValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigValue, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &e_ConfigValue})
-var s_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedAt})
-var sDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &eDimension})
-var sDimension_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDimension_Name})
-var sDimension_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDimension_Value})
-var s_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &e_Dimensions})
-var s_Dimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &e_Dimensions_member})
-var s_EndpointManagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointManagement, Type: smithy.ShapeTypeString, Ext: &e_EndpointManagement})
-var sEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment})
-var sEnvironment_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eEnvironment_Name})
-var sEnvironment_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_EnvironmentStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironment_Status})
-var sEnvironment_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_Arn})
-var sEnvironment_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironment_CreatedAt})
-var sEnvironment_WebserverUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverUrl", ID: &i_WebserverUrl, Type: smithy.ShapeTypeString, Ext: &eEnvironment_WebserverUrl})
-var sEnvironment_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_ExecutionRoleArn})
-var sEnvironment_ServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_ServiceRoleArn})
-var sEnvironment_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eEnvironment_KmsKey})
-var sEnvironment_AirflowVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowVersion", ID: &i_AirflowVersion, Type: smithy.ShapeTypeString, Ext: &eEnvironment_AirflowVersion})
-var sEnvironment_SourceBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_SourceBucketArn})
-var sEnvironment_DagS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DagS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eEnvironment_DagS3Path})
-var sEnvironment_PluginsS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PluginsS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eEnvironment_PluginsS3Path})
-var sEnvironment_PluginsS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PluginsS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eEnvironment_PluginsS3ObjectVersion})
-var sEnvironment_RequirementsS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequirementsS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eEnvironment_RequirementsS3Path})
-var sEnvironment_RequirementsS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequirementsS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eEnvironment_RequirementsS3ObjectVersion})
-var sEnvironment_StartupScriptS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartupScriptS3Path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnvironment_StartupScriptS3Path})
-var sEnvironment_StartupScriptS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartupScriptS3ObjectVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnvironment_StartupScriptS3ObjectVersion})
-var sEnvironment_AirflowConfigurationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowConfigurationOptions", ID: &i_AirflowConfigurationOptions, Members: &m_AirflowConfigurationOptions, Traits: &t14, Type: smithy.ShapeTypeMap, Ext: &eEnvironment_AirflowConfigurationOptions})
-var sEnvironment_EnvironmentClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentClass", ID: &i_EnvironmentClass, Type: smithy.ShapeTypeString, Ext: &eEnvironment_EnvironmentClass})
-var sEnvironment_MaxWorkers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxWorkers", ID: &i_MaxWorkers, Type: smithy.ShapeTypeInteger, Ext: &eEnvironment_MaxWorkers})
-var sEnvironment_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment_NetworkConfiguration})
-var sEnvironment_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment_LoggingConfiguration})
-var sEnvironment_LastUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdate", ID: &iLastUpdate, Members: &mLastUpdate, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment_LastUpdate})
-var sEnvironment_WeeklyMaintenanceWindowStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WeeklyMaintenanceWindowStart", ID: &i_WeeklyMaintenanceWindowStart, Type: smithy.ShapeTypeString, Ext: &eEnvironment_WeeklyMaintenanceWindowStart})
-var sEnvironment_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eEnvironment_Tags})
-var sEnvironment_WebserverAccessMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverAccessMode", ID: &i_WebserverAccessMode, Type: smithy.ShapeTypeString, Ext: &eEnvironment_WebserverAccessMode})
-var sEnvironment_MinWorkers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinWorkers", ID: &i_MinWorkers, Type: smithy.ShapeTypeInteger, Ext: &eEnvironment_MinWorkers})
-var sEnvironment_Schedulers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedulers", ID: &i_Schedulers, Type: smithy.ShapeTypeInteger, Ext: &eEnvironment_Schedulers})
-var sEnvironment_WebserverVpcEndpointService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverVpcEndpointService", ID: &i_VpcEndpointServiceName, Type: smithy.ShapeTypeString, Ext: &eEnvironment_WebserverVpcEndpointService})
-var sEnvironment_DatabaseVpcEndpointService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseVpcEndpointService", ID: &i_VpcEndpointServiceName, Type: smithy.ShapeTypeString, Ext: &eEnvironment_DatabaseVpcEndpointService})
-var sEnvironment_CeleryExecutorQueue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CeleryExecutorQueue", ID: &i_CeleryExecutorQueue, Type: smithy.ShapeTypeString, Ext: &eEnvironment_CeleryExecutorQueue})
-var sEnvironment_EndpointManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointManagement", ID: &i_EndpointManagement, Type: smithy.ShapeTypeString, Ext: &eEnvironment_EndpointManagement})
-var sEnvironment_MinWebservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinWebservers", ID: &i_MinWebservers, Type: smithy.ShapeTypeInteger, Ext: &eEnvironment_MinWebservers})
-var sEnvironment_MaxWebservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxWebservers", ID: &i_MaxWebservers, Type: smithy.ShapeTypeInteger, Ext: &eEnvironment_MaxWebservers})
-var sEnvironment_IdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment_IdentityCenterConfiguration})
-var sEnvironment_Teams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Teams", ID: &i_TeamMap, Members: &m_TeamMap, Type: smithy.ShapeTypeMap, Ext: &eEnvironment_Teams})
-var s_EnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentArn})
-var s_EnvironmentClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentClass, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentClass})
-var s_EnvironmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentList, Members: &m_EnvironmentList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentList})
-var s_EnvironmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentList_member})
-var s_EnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentName})
-var s_EnvironmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentStatus, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentStatus})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_Hostname = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Hostname, Type: smithy.ShapeTypeString, Ext: &e_Hostname})
-var s_IamIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamIdentity, Type: smithy.ShapeTypeString, Ext: &e_IamIdentity})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sIdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterConfiguration})
-var sIdentityCenterConfiguration_StartUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartUrl", ID: &i_IdentityCenterStartUrl, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_StartUrl})
-var sIdentityCenterConfiguration_IdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreId", ID: &i_IdentityCenterIdentityStoreId, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_IdentityStoreId})
-var s_IdentityCenterIdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterIdentityStoreId, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterIdentityStoreId})
-var s_IdentityCenterStartUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterStartUrl, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterStartUrl})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &e_KmsKey})
-var sLastUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLastUpdate, Members: &mLastUpdate, Type: smithy.ShapeTypeStructure, Ext: &eLastUpdate})
-var sLastUpdate_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_UpdateStatus, Type: smithy.ShapeTypeString, Ext: &eLastUpdate_Status})
-var sLastUpdate_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_UpdateCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eLastUpdate_CreatedAt})
-var sLastUpdate_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iUpdateError, Members: &mUpdateError, Type: smithy.ShapeTypeStructure, Ext: &eLastUpdate_Error})
-var sLastUpdate_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_UpdateSource, Type: smithy.ShapeTypeString, Ext: &eLastUpdate_Source})
-var sLastUpdate_WorkerReplacementStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerReplacementStrategy", ID: &i_WorkerReplacementStrategy, Type: smithy.ShapeTypeString, Ext: &eLastUpdate_WorkerReplacementStrategy})
-var sLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration})
-var sLoggingConfiguration_DagProcessingLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DagProcessingLogs", ID: &iModuleLoggingConfiguration, Members: &mModuleLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration_DagProcessingLogs})
-var sLoggingConfiguration_SchedulerLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchedulerLogs", ID: &iModuleLoggingConfiguration, Members: &mModuleLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration_SchedulerLogs})
-var sLoggingConfiguration_WebserverLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverLogs", ID: &iModuleLoggingConfiguration, Members: &mModuleLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration_WebserverLogs})
-var sLoggingConfiguration_WorkerLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerLogs", ID: &iModuleLoggingConfiguration, Members: &mModuleLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration_WorkerLogs})
-var sLoggingConfiguration_TaskLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskLogs", ID: &iModuleLoggingConfiguration, Members: &mModuleLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration_TaskLogs})
-var sLoggingConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfigurationInput, Members: &mLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationInput})
-var sLoggingConfigurationInput_DagProcessingLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DagProcessingLogs", ID: &iModuleLoggingConfigurationInput, Members: &mModuleLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationInput_DagProcessingLogs})
-var sLoggingConfigurationInput_SchedulerLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchedulerLogs", ID: &iModuleLoggingConfigurationInput, Members: &mModuleLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationInput_SchedulerLogs})
-var sLoggingConfigurationInput_WebserverLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverLogs", ID: &iModuleLoggingConfigurationInput, Members: &mModuleLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationInput_WebserverLogs})
-var sLoggingConfigurationInput_WorkerLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerLogs", ID: &iModuleLoggingConfigurationInput, Members: &mModuleLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationInput_WorkerLogs})
-var sLoggingConfigurationInput_TaskLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskLogs", ID: &iModuleLoggingConfigurationInput, Members: &mModuleLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationInput_TaskLogs})
-var s_LoggingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_LoggingEnabled})
-var s_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingLevel, Type: smithy.ShapeTypeString, Ext: &e_LoggingLevel})
-var s_MaxWebservers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxWebservers, Type: smithy.ShapeTypeInteger, Ext: &e_MaxWebservers})
-var s_MaxWorkers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxWorkers, Type: smithy.ShapeTypeInteger, Ext: &e_MaxWorkers})
-var s_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &e_MetricData})
-var s_MetricData_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDatum, Members: &mMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &e_MetricData_member})
-var sMetricDatum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDatum, Members: &mMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &eMetricDatum})
-var sMetricDatum_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDatum_MetricName})
-var sMetricDatum_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricDatum_Timestamp})
-var sMetricDatum_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Dimensions})
-var sMetricDatum_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eMetricDatum_Value})
-var sMetricDatum_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_Unit, Type: smithy.ShapeTypeString, Ext: &eMetricDatum_Unit})
-var sMetricDatum_StatisticValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatisticValues", ID: &iStatisticSet, Members: &mStatisticSet, Type: smithy.ShapeTypeStructure, Ext: &eMetricDatum_StatisticValues})
-var s_MinWebservers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinWebservers, Type: smithy.ShapeTypeInteger, Ext: &e_MinWebservers})
-var s_MinWorkers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinWorkers, Type: smithy.ShapeTypeInteger, Ext: &e_MinWorkers})
-var sModuleLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModuleLoggingConfiguration, Members: &mModuleLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eModuleLoggingConfiguration})
-var sModuleLoggingConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_LoggingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eModuleLoggingConfiguration_Enabled})
-var sModuleLoggingConfiguration_LogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogLevel", ID: &i_LoggingLevel, Type: smithy.ShapeTypeString, Ext: &eModuleLoggingConfiguration_LogLevel})
-var sModuleLoggingConfiguration_CloudWatchLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogGroupArn", ID: &i_CloudWatchLogGroupArn, Type: smithy.ShapeTypeString, Ext: &eModuleLoggingConfiguration_CloudWatchLogGroupArn})
-var sModuleLoggingConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModuleLoggingConfigurationInput, Members: &mModuleLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eModuleLoggingConfigurationInput})
-var sModuleLoggingConfigurationInput_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_LoggingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eModuleLoggingConfigurationInput_Enabled})
-var sModuleLoggingConfigurationInput_LogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogLevel", ID: &i_LoggingLevel, Type: smithy.ShapeTypeString, Ext: &eModuleLoggingConfigurationInput_LogLevel})
-var sNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration})
-var sNetworkConfiguration_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetList, Members: &m_SubnetList, Type: smithy.ShapeTypeList, Ext: &eNetworkConfiguration_SubnetIds})
-var sNetworkConfiguration_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupList, Members: &m_SecurityGroupList, Type: smithy.ShapeTypeList, Ext: &eNetworkConfiguration_SecurityGroupIds})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_RelativePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &e_RelativePath})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sRestApiClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestApiClientException, Members: &mRestApiClientException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eRestApiClientException})
-var sRestApiClientException_RestApiStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestApiStatusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRestApiClientException_RestApiStatusCode})
-var sRestApiClientException_RestApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestApiResponse", ID: &i_RestApiResponse, Traits: &t14, Type: smithy.ShapeTypeDocument, Ext: &eRestApiClientException_RestApiResponse})
-var s_RestApiMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RestApiMethod, Type: smithy.ShapeTypeString, Ext: &e_RestApiMethod})
-var s_RestApiPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RestApiPath, Type: smithy.ShapeTypeString, Ext: &e_RestApiPath})
-var s_RestApiRequestBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RestApiRequestBody, Traits: &t13, Type: smithy.ShapeTypeDocument, Ext: &e_RestApiRequestBody})
-var s_RestApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RestApiResponse, Traits: &t13, Type: smithy.ShapeTypeDocument, Ext: &e_RestApiResponse})
-var sRestApiServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestApiServerException, Members: &mRestApiServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eRestApiServerException})
-var sRestApiServerException_RestApiStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestApiStatusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRestApiServerException_RestApiStatusCode})
-var sRestApiServerException_RestApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestApiResponse", ID: &i_RestApiResponse, Traits: &t14, Type: smithy.ShapeTypeDocument, Ext: &eRestApiServerException_RestApiResponse})
-var s_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &e_S3BucketArn})
-var s_S3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &e_S3ObjectVersion})
-var s_Schedulers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Schedulers, Type: smithy.ShapeTypeInteger, Ext: &e_Schedulers})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupList, Members: &m_SecurityGroupList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupList})
-var s_SecurityGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupList_member})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sStatisticSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatisticSet, Members: &mStatisticSet, Type: smithy.ShapeTypeStructure, Ext: &eStatisticSet})
-var sStatisticSet_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eStatisticSet_SampleCount})
-var sStatisticSet_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Sum})
-var sStatisticSet_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Minimum})
-var sStatisticSet_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Maximum})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetList, Members: &m_SubnetList, Type: smithy.ShapeTypeList, Ext: &e_SubnetList})
-var s_SubnetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTeamConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTeamConfig, Members: &mTeamConfig, Type: smithy.ShapeTypeStructure, Ext: &eTeamConfig})
-var sTeamConfig_SourceBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eTeamConfig_SourceBucketArn})
-var sTeamConfig_DagS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DagS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eTeamConfig_DagS3Path})
-var s_TeamMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamMap, Members: &m_TeamMap, Type: smithy.ShapeTypeMap, Ext: &e_TeamMap})
-var s_TeamMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TeamNameString, Type: smithy.ShapeTypeString, Ext: &e_TeamMap_key})
-var s_TeamMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iTeamConfig, Members: &mTeamConfig, Type: smithy.ShapeTypeStructure, Ext: &e_TeamMap_value})
-var s_TeamNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamNameList, Members: &m_TeamNameList, Type: smithy.ShapeTypeList, Ext: &e_TeamNameList})
-var s_TeamNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TeamNameString, Type: smithy.ShapeTypeString, Ext: &e_TeamNameList_member})
-var s_TeamNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamNameString, Type: smithy.ShapeTypeString, Ext: &e_TeamNameString})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var s_Unit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Unit, Type: smithy.ShapeTypeString, Ext: &e_Unit})
-var s_UpdateCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_UpdateCreatedAt})
-var sUpdateError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateError, Members: &mUpdateError, Type: smithy.ShapeTypeStructure, Ext: &eUpdateError})
-var sUpdateError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eUpdateError_ErrorCode})
-var sUpdateError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUpdateError_ErrorMessage})
-var sUpdateNetworkConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNetworkConfigurationInput, Members: &mUpdateNetworkConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNetworkConfigurationInput})
-var sUpdateNetworkConfigurationInput_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupList, Members: &m_SecurityGroupList, Type: smithy.ShapeTypeList, Ext: &eUpdateNetworkConfigurationInput_SecurityGroupIds})
-var s_UpdateSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateSource, Type: smithy.ShapeTypeString, Ext: &e_UpdateSource})
-var s_UpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateStatus, Type: smithy.ShapeTypeString, Ext: &e_UpdateStatus})
-var sUpdateTeamsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTeamsInput, Members: &mUpdateTeamsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTeamsInput})
-var sUpdateTeamsInput_AddOrUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddOrUpdate", ID: &i_TeamMap, Members: &m_TeamMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateTeamsInput_AddOrUpdate})
-var sUpdateTeamsInput_Remove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Remove", ID: &i_TeamNameList, Members: &m_TeamNameList, Type: smithy.ShapeTypeList, Ext: &eUpdateTeamsInput_Remove})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_VpcEndpointServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointServiceName, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointServiceName})
-var s_WebserverAccessMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebserverAccessMode, Type: smithy.ShapeTypeString, Ext: &e_WebserverAccessMode})
-var s_WebserverUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebserverUrl, Type: smithy.ShapeTypeString, Ext: &e_WebserverUrl})
-var s_WeeklyMaintenanceWindowStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WeeklyMaintenanceWindowStart, Type: smithy.ShapeTypeString, Ext: &e_WeeklyMaintenanceWindowStart})
-var s_WorkerReplacementStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkerReplacementStrategy, Type: smithy.ShapeTypeString, Ext: &e_WorkerReplacementStrategy})
-var sCreateCliTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCliTokenRequest, Members: &mCreateCliTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCliTokenRequest})
-var sCreateCliTokenRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateCliTokenRequest_Name})
-var sCreateCliTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCliTokenResponse, Members: &mCreateCliTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCliTokenResponse})
-var sCreateCliTokenResponse_CliToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CliToken", ID: &i_Token, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eCreateCliTokenResponse_CliToken})
-var sCreateCliTokenResponse_WebServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebServerHostname", ID: &i_Hostname, Type: smithy.ShapeTypeString, Ext: &eCreateCliTokenResponse_WebServerHostname})
-var sCreateEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentInput, Members: &mCreateEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentInput})
-var sCreateEnvironmentInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_Name})
-var sCreateEnvironmentInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_ExecutionRoleArn})
-var sCreateEnvironmentInput_SourceBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_SourceBucketArn})
-var sCreateEnvironmentInput_DagS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DagS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_DagS3Path})
-var sCreateEnvironmentInput_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentInput_NetworkConfiguration})
-var sCreateEnvironmentInput_PluginsS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PluginsS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_PluginsS3Path})
-var sCreateEnvironmentInput_PluginsS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PluginsS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_PluginsS3ObjectVersion})
-var sCreateEnvironmentInput_RequirementsS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequirementsS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_RequirementsS3Path})
-var sCreateEnvironmentInput_RequirementsS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequirementsS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_RequirementsS3ObjectVersion})
-var sCreateEnvironmentInput_StartupScriptS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartupScriptS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_StartupScriptS3Path})
-var sCreateEnvironmentInput_StartupScriptS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartupScriptS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_StartupScriptS3ObjectVersion})
-var sCreateEnvironmentInput_AirflowConfigurationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowConfigurationOptions", ID: &i_AirflowConfigurationOptions, Members: &m_AirflowConfigurationOptions, Traits: &t14, Type: smithy.ShapeTypeMap, Ext: &eCreateEnvironmentInput_AirflowConfigurationOptions})
-var sCreateEnvironmentInput_EnvironmentClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentClass", ID: &i_EnvironmentClass, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_EnvironmentClass})
-var sCreateEnvironmentInput_MaxWorkers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxWorkers", ID: &i_MaxWorkers, Type: smithy.ShapeTypeInteger, Ext: &eCreateEnvironmentInput_MaxWorkers})
-var sCreateEnvironmentInput_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_KmsKey})
-var sCreateEnvironmentInput_AirflowVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowVersion", ID: &i_AirflowVersion, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_AirflowVersion})
-var sCreateEnvironmentInput_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfigurationInput, Members: &mLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentInput_LoggingConfiguration})
-var sCreateEnvironmentInput_WeeklyMaintenanceWindowStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WeeklyMaintenanceWindowStart", ID: &i_WeeklyMaintenanceWindowStart, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_WeeklyMaintenanceWindowStart})
-var sCreateEnvironmentInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateEnvironmentInput_Tags})
-var sCreateEnvironmentInput_WebserverAccessMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverAccessMode", ID: &i_WebserverAccessMode, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_WebserverAccessMode})
-var sCreateEnvironmentInput_MinWorkers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinWorkers", ID: &i_MinWorkers, Type: smithy.ShapeTypeInteger, Ext: &eCreateEnvironmentInput_MinWorkers})
-var sCreateEnvironmentInput_Schedulers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedulers", ID: &i_Schedulers, Type: smithy.ShapeTypeInteger, Ext: &eCreateEnvironmentInput_Schedulers})
-var sCreateEnvironmentInput_EndpointManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointManagement", ID: &i_EndpointManagement, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_EndpointManagement})
-var sCreateEnvironmentInput_MinWebservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinWebservers", ID: &i_MinWebservers, Type: smithy.ShapeTypeInteger, Ext: &eCreateEnvironmentInput_MinWebservers})
-var sCreateEnvironmentInput_MaxWebservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxWebservers", ID: &i_MaxWebservers, Type: smithy.ShapeTypeInteger, Ext: &eCreateEnvironmentInput_MaxWebservers})
-var sCreateEnvironmentInput_IdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentInput_IdentityCenterConfiguration})
-var sCreateEnvironmentInput_Teams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Teams", ID: &i_TeamMap, Members: &m_TeamMap, Type: smithy.ShapeTypeMap, Ext: &eCreateEnvironmentInput_Teams})
-var sCreateEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentOutput, Members: &mCreateEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentOutput})
-var sCreateEnvironmentOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentOutput_Arn})
-var sCreateWebLoginTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebLoginTokenRequest, Members: &mCreateWebLoginTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebLoginTokenRequest})
-var sCreateWebLoginTokenRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateWebLoginTokenRequest_Name})
-var sCreateWebLoginTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebLoginTokenResponse, Members: &mCreateWebLoginTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebLoginTokenResponse})
-var sCreateWebLoginTokenResponse_WebToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebToken", ID: &i_Token, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eCreateWebLoginTokenResponse_WebToken})
-var sCreateWebLoginTokenResponse_WebServerHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebServerHostname", ID: &i_Hostname, Type: smithy.ShapeTypeString, Ext: &eCreateWebLoginTokenResponse_WebServerHostname})
-var sCreateWebLoginTokenResponse_IamIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamIdentity", ID: &i_IamIdentity, Type: smithy.ShapeTypeString, Ext: &eCreateWebLoginTokenResponse_IamIdentity})
-var sCreateWebLoginTokenResponse_AirflowIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowIdentity", ID: &i_AirflowIdentity, Type: smithy.ShapeTypeString, Ext: &eCreateWebLoginTokenResponse_AirflowIdentity})
-var sDeleteEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentInput, Members: &mDeleteEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentInput})
-var sDeleteEnvironmentInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentInput_Name})
-var sDeleteEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentOutput})
-var sGetEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentInput, Members: &mGetEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentInput})
-var sGetEnvironmentInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentInput_Name})
-var sGetEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentOutput, Members: &mGetEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentOutput})
-var sGetEnvironmentOutput_Environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentOutput_Environment})
-var sInvokeRestApiRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeRestApiRequest, Members: &mInvokeRestApiRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeRestApiRequest})
-var sInvokeRestApiRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eInvokeRestApiRequest_Name})
-var sInvokeRestApiRequest_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_RestApiPath, Type: smithy.ShapeTypeString, Ext: &eInvokeRestApiRequest_Path})
-var sInvokeRestApiRequest_Method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Method", ID: &i_RestApiMethod, Type: smithy.ShapeTypeString, Ext: &eInvokeRestApiRequest_Method})
-var sInvokeRestApiRequest_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eInvokeRestApiRequest_QueryParameters})
-var sInvokeRestApiRequest_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_RestApiRequestBody, Traits: &t14, Type: smithy.ShapeTypeDocument, Ext: &eInvokeRestApiRequest_Body})
-var sInvokeRestApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeRestApiResponse, Members: &mInvokeRestApiResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeRestApiResponse})
-var sInvokeRestApiResponse_RestApiStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestApiStatusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInvokeRestApiResponse_RestApiStatusCode})
-var sInvokeRestApiResponse_RestApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestApiResponse", ID: &i_RestApiResponse, Traits: &t14, Type: smithy.ShapeTypeDocument, Ext: &eInvokeRestApiResponse_RestApiResponse})
-var sListEnvironmentsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsInput, Members: &mListEnvironmentsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsInput})
-var sListEnvironmentsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsInput_NextToken})
-var sListEnvironmentsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentsInput_MaxResults})
-var sListEnvironmentsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsOutput, Members: &mListEnvironmentsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsOutput})
-var sListEnvironmentsOutput_Environments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Environments", ID: &i_EnvironmentList, Members: &m_EnvironmentList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsOutput_Environments})
-var sListEnvironmentsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_EnvironmentArn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_Tags})
-var sPublishMetricsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishMetricsInput, Members: &mPublishMetricsInput, Type: smithy.ShapeTypeStructure, Ext: &ePublishMetricsInput})
-var sPublishMetricsInput_EnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentName", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &ePublishMetricsInput_EnvironmentName})
-var sPublishMetricsInput_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricData", ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &ePublishMetricsInput_MetricData})
-var sPublishMetricsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishMetricsOutput, Type: smithy.ShapeTypeStructure, Ext: &ePublishMetricsOutput})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_EnvironmentArn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceArn})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_EnvironmentArn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t22, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentInput, Members: &mUpdateEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput})
-var sUpdateEnvironmentInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_Name})
-var sUpdateEnvironmentInput_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_ExecutionRoleArn})
-var sUpdateEnvironmentInput_AirflowConfigurationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowConfigurationOptions", ID: &i_AirflowConfigurationOptions, Members: &m_AirflowConfigurationOptions, Traits: &t14, Type: smithy.ShapeTypeMap, Ext: &eUpdateEnvironmentInput_AirflowConfigurationOptions})
-var sUpdateEnvironmentInput_AirflowVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AirflowVersion", ID: &i_AirflowVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_AirflowVersion})
-var sUpdateEnvironmentInput_DagS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DagS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_DagS3Path})
-var sUpdateEnvironmentInput_EnvironmentClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentClass", ID: &i_EnvironmentClass, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_EnvironmentClass})
-var sUpdateEnvironmentInput_LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingConfiguration", ID: &iLoggingConfigurationInput, Members: &mLoggingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput_LoggingConfiguration})
-var sUpdateEnvironmentInput_MaxWorkers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxWorkers", ID: &i_MaxWorkers, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEnvironmentInput_MaxWorkers})
-var sUpdateEnvironmentInput_MinWorkers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinWorkers", ID: &i_MinWorkers, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEnvironmentInput_MinWorkers})
-var sUpdateEnvironmentInput_MaxWebservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxWebservers", ID: &i_MaxWebservers, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEnvironmentInput_MaxWebservers})
-var sUpdateEnvironmentInput_MinWebservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinWebservers", ID: &i_MinWebservers, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEnvironmentInput_MinWebservers})
-var sUpdateEnvironmentInput_WorkerReplacementStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerReplacementStrategy", ID: &i_WorkerReplacementStrategy, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_WorkerReplacementStrategy})
-var sUpdateEnvironmentInput_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iUpdateNetworkConfigurationInput, Members: &mUpdateNetworkConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput_NetworkConfiguration})
-var sUpdateEnvironmentInput_PluginsS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PluginsS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_PluginsS3Path})
-var sUpdateEnvironmentInput_PluginsS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PluginsS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_PluginsS3ObjectVersion})
-var sUpdateEnvironmentInput_RequirementsS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequirementsS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_RequirementsS3Path})
-var sUpdateEnvironmentInput_RequirementsS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequirementsS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_RequirementsS3ObjectVersion})
-var sUpdateEnvironmentInput_Schedulers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedulers", ID: &i_Schedulers, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEnvironmentInput_Schedulers})
-var sUpdateEnvironmentInput_SourceBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_SourceBucketArn})
-var sUpdateEnvironmentInput_StartupScriptS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartupScriptS3Path", ID: &i_RelativePath, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_StartupScriptS3Path})
-var sUpdateEnvironmentInput_StartupScriptS3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartupScriptS3ObjectVersion", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_StartupScriptS3ObjectVersion})
-var sUpdateEnvironmentInput_WebserverAccessMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebserverAccessMode", ID: &i_WebserverAccessMode, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_WebserverAccessMode})
-var sUpdateEnvironmentInput_WeeklyMaintenanceWindowStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WeeklyMaintenanceWindowStart", ID: &i_WeeklyMaintenanceWindowStart, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_WeeklyMaintenanceWindowStart})
-var sUpdateEnvironmentInput_IdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput_IdentityCenterConfiguration})
-var sUpdateEnvironmentInput_Teams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Teams", ID: &iUpdateTeamsInput, Members: &mUpdateTeamsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput_Teams})
-var sUpdateEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentOutput, Members: &mUpdateEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentOutput})
-var sUpdateEnvironmentOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentOutput_Arn})
-
-var CreateCliToken = &sCreateCliToken
-
-var CreateEnvironment = &sCreateEnvironment
-
-var CreateWebLoginToken = &sCreateWebLoginToken
-
-var DeleteEnvironment = &sDeleteEnvironment
-
-var GetEnvironment = &sGetEnvironment
-
-var InvokeRestApi = &sInvokeRestApi
-
-var ListEnvironments = &sListEnvironments
-
-var ListTagsForResource = &sListTagsForResource
-
-var PublishMetrics = &sPublishMetrics
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateEnvironment = &sUpdateEnvironment
-
-var _AmazonMWAA = &s_AmazonMWAA
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AirflowConfigurationOptions = &s_AirflowConfigurationOptions
-var _AirflowConfigurationOptions_key = &s_AirflowConfigurationOptions_key
-var _AirflowConfigurationOptions_value = &s_AirflowConfigurationOptions_value
-
-var _AirflowIdentity = &s_AirflowIdentity
-
-var _AirflowVersion = &s_AirflowVersion
-
-var _CeleryExecutorQueue = &s_CeleryExecutorQueue
-
-var _CloudWatchLogGroupArn = &s_CloudWatchLogGroupArn
-
-var _ConfigKey = &s_ConfigKey
-
-var _ConfigValue = &s_ConfigValue
-
-var _CreatedAt = &s_CreatedAt
-
-var Dimension = &sDimension
-var Dimension_Name = &sDimension_Name
-var Dimension_Value = &sDimension_Value
-
-var _Dimensions = &s_Dimensions
-var _Dimensions_member = &s_Dimensions_member
-
-var _EndpointManagement = &s_EndpointManagement
-
-var Environment = &sEnvironment
-var Environment_Name = &sEnvironment_Name
-var Environment_Status = &sEnvironment_Status
-var Environment_Arn = &sEnvironment_Arn
-var Environment_CreatedAt = &sEnvironment_CreatedAt
-var Environment_WebserverUrl = &sEnvironment_WebserverUrl
-var Environment_ExecutionRoleArn = &sEnvironment_ExecutionRoleArn
-var Environment_ServiceRoleArn = &sEnvironment_ServiceRoleArn
-var Environment_KmsKey = &sEnvironment_KmsKey
-var Environment_AirflowVersion = &sEnvironment_AirflowVersion
-var Environment_SourceBucketArn = &sEnvironment_SourceBucketArn
-var Environment_DagS3Path = &sEnvironment_DagS3Path
-var Environment_PluginsS3Path = &sEnvironment_PluginsS3Path
-var Environment_PluginsS3ObjectVersion = &sEnvironment_PluginsS3ObjectVersion
-var Environment_RequirementsS3Path = &sEnvironment_RequirementsS3Path
-var Environment_RequirementsS3ObjectVersion = &sEnvironment_RequirementsS3ObjectVersion
-var Environment_StartupScriptS3Path = &sEnvironment_StartupScriptS3Path
-var Environment_StartupScriptS3ObjectVersion = &sEnvironment_StartupScriptS3ObjectVersion
-var Environment_AirflowConfigurationOptions = &sEnvironment_AirflowConfigurationOptions
-var Environment_EnvironmentClass = &sEnvironment_EnvironmentClass
-var Environment_MaxWorkers = &sEnvironment_MaxWorkers
-var Environment_NetworkConfiguration = &sEnvironment_NetworkConfiguration
-var Environment_LoggingConfiguration = &sEnvironment_LoggingConfiguration
-var Environment_LastUpdate = &sEnvironment_LastUpdate
-var Environment_WeeklyMaintenanceWindowStart = &sEnvironment_WeeklyMaintenanceWindowStart
-var Environment_Tags = &sEnvironment_Tags
-var Environment_WebserverAccessMode = &sEnvironment_WebserverAccessMode
-var Environment_MinWorkers = &sEnvironment_MinWorkers
-var Environment_Schedulers = &sEnvironment_Schedulers
-var Environment_WebserverVpcEndpointService = &sEnvironment_WebserverVpcEndpointService
-var Environment_DatabaseVpcEndpointService = &sEnvironment_DatabaseVpcEndpointService
-var Environment_CeleryExecutorQueue = &sEnvironment_CeleryExecutorQueue
-var Environment_EndpointManagement = &sEnvironment_EndpointManagement
-var Environment_MinWebservers = &sEnvironment_MinWebservers
-var Environment_MaxWebservers = &sEnvironment_MaxWebservers
-var Environment_IdentityCenterConfiguration = &sEnvironment_IdentityCenterConfiguration
-var Environment_Teams = &sEnvironment_Teams
-
-var _EnvironmentArn = &s_EnvironmentArn
-
-var _EnvironmentClass = &s_EnvironmentClass
-
-var _EnvironmentList = &s_EnvironmentList
-var _EnvironmentList_member = &s_EnvironmentList_member
-
-var _EnvironmentName = &s_EnvironmentName
-
-var _EnvironmentStatus = &s_EnvironmentStatus
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _Hostname = &s_Hostname
-
-var _IamIdentity = &s_IamIdentity
-
-var _IamRoleArn = &s_IamRoleArn
-
-var IdentityCenterConfiguration = &sIdentityCenterConfiguration
-var IdentityCenterConfiguration_StartUrl = &sIdentityCenterConfiguration_StartUrl
-var IdentityCenterConfiguration_IdentityStoreId = &sIdentityCenterConfiguration_IdentityStoreId
-
-var _IdentityCenterIdentityStoreId = &s_IdentityCenterIdentityStoreId
-
-var _IdentityCenterStartUrl = &s_IdentityCenterStartUrl
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _KmsKey = &s_KmsKey
-
-var LastUpdate = &sLastUpdate
-var LastUpdate_Status = &sLastUpdate_Status
-var LastUpdate_CreatedAt = &sLastUpdate_CreatedAt
-var LastUpdate_Error = &sLastUpdate_Error
-var LastUpdate_Source = &sLastUpdate_Source
-var LastUpdate_WorkerReplacementStrategy = &sLastUpdate_WorkerReplacementStrategy
-
-var LoggingConfiguration = &sLoggingConfiguration
-var LoggingConfiguration_DagProcessingLogs = &sLoggingConfiguration_DagProcessingLogs
-var LoggingConfiguration_SchedulerLogs = &sLoggingConfiguration_SchedulerLogs
-var LoggingConfiguration_WebserverLogs = &sLoggingConfiguration_WebserverLogs
-var LoggingConfiguration_WorkerLogs = &sLoggingConfiguration_WorkerLogs
-var LoggingConfiguration_TaskLogs = &sLoggingConfiguration_TaskLogs
-
-var LoggingConfigurationInput = &sLoggingConfigurationInput
-var LoggingConfigurationInput_DagProcessingLogs = &sLoggingConfigurationInput_DagProcessingLogs
-var LoggingConfigurationInput_SchedulerLogs = &sLoggingConfigurationInput_SchedulerLogs
-var LoggingConfigurationInput_WebserverLogs = &sLoggingConfigurationInput_WebserverLogs
-var LoggingConfigurationInput_WorkerLogs = &sLoggingConfigurationInput_WorkerLogs
-var LoggingConfigurationInput_TaskLogs = &sLoggingConfigurationInput_TaskLogs
-
-var _LoggingEnabled = &s_LoggingEnabled
-
-var _LoggingLevel = &s_LoggingLevel
-
-var _MaxWebservers = &s_MaxWebservers
-
-var _MaxWorkers = &s_MaxWorkers
-
-var _MetricData = &s_MetricData
-var _MetricData_member = &s_MetricData_member
-
-var MetricDatum = &sMetricDatum
-var MetricDatum_MetricName = &sMetricDatum_MetricName
-var MetricDatum_Timestamp = &sMetricDatum_Timestamp
-var MetricDatum_Dimensions = &sMetricDatum_Dimensions
-var MetricDatum_Value = &sMetricDatum_Value
-var MetricDatum_Unit = &sMetricDatum_Unit
-var MetricDatum_StatisticValues = &sMetricDatum_StatisticValues
-
-var _MinWebservers = &s_MinWebservers
-
-var _MinWorkers = &s_MinWorkers
-
-var ModuleLoggingConfiguration = &sModuleLoggingConfiguration
-var ModuleLoggingConfiguration_Enabled = &sModuleLoggingConfiguration_Enabled
-var ModuleLoggingConfiguration_LogLevel = &sModuleLoggingConfiguration_LogLevel
-var ModuleLoggingConfiguration_CloudWatchLogGroupArn = &sModuleLoggingConfiguration_CloudWatchLogGroupArn
-
-var ModuleLoggingConfigurationInput = &sModuleLoggingConfigurationInput
-var ModuleLoggingConfigurationInput_Enabled = &sModuleLoggingConfigurationInput_Enabled
-var ModuleLoggingConfigurationInput_LogLevel = &sModuleLoggingConfigurationInput_LogLevel
-
-var NetworkConfiguration = &sNetworkConfiguration
-var NetworkConfiguration_SubnetIds = &sNetworkConfiguration_SubnetIds
-var NetworkConfiguration_SecurityGroupIds = &sNetworkConfiguration_SecurityGroupIds
-
-var _NextToken = &s_NextToken
-
-var _RelativePath = &s_RelativePath
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var RestApiClientException = &sRestApiClientException
-var RestApiClientException_RestApiStatusCode = &sRestApiClientException_RestApiStatusCode
-var RestApiClientException_RestApiResponse = &sRestApiClientException_RestApiResponse
-
-var _RestApiMethod = &s_RestApiMethod
-
-var _RestApiPath = &s_RestApiPath
-
-var _RestApiRequestBody = &s_RestApiRequestBody
-
-var _RestApiResponse = &s_RestApiResponse
-
-var RestApiServerException = &sRestApiServerException
-var RestApiServerException_RestApiStatusCode = &sRestApiServerException_RestApiStatusCode
-var RestApiServerException_RestApiResponse = &sRestApiServerException_RestApiResponse
-
-var _S3BucketArn = &s_S3BucketArn
-
-var _S3ObjectVersion = &s_S3ObjectVersion
-
-var _Schedulers = &s_Schedulers
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupList = &s_SecurityGroupList
-var _SecurityGroupList_member = &s_SecurityGroupList_member
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var StatisticSet = &sStatisticSet
-var StatisticSet_SampleCount = &sStatisticSet_SampleCount
-var StatisticSet_Sum = &sStatisticSet_Sum
-var StatisticSet_Minimum = &sStatisticSet_Minimum
-var StatisticSet_Maximum = &sStatisticSet_Maximum
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetList = &s_SubnetList
-var _SubnetList_member = &s_SubnetList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var TeamConfig = &sTeamConfig
-var TeamConfig_SourceBucketArn = &sTeamConfig_SourceBucketArn
-var TeamConfig_DagS3Path = &sTeamConfig_DagS3Path
-
-var _TeamMap = &s_TeamMap
-var _TeamMap_key = &s_TeamMap_key
-var _TeamMap_value = &s_TeamMap_value
-
-var _TeamNameList = &s_TeamNameList
-var _TeamNameList_member = &s_TeamNameList_member
-
-var _TeamNameString = &s_TeamNameString
-
-var _Token = &s_Token
-
-var _Unit = &s_Unit
-
-var _UpdateCreatedAt = &s_UpdateCreatedAt
-
-var UpdateError = &sUpdateError
-var UpdateError_ErrorCode = &sUpdateError_ErrorCode
-var UpdateError_ErrorMessage = &sUpdateError_ErrorMessage
-
-var UpdateNetworkConfigurationInput = &sUpdateNetworkConfigurationInput
-var UpdateNetworkConfigurationInput_SecurityGroupIds = &sUpdateNetworkConfigurationInput_SecurityGroupIds
-
-var _UpdateSource = &s_UpdateSource
-
-var _UpdateStatus = &s_UpdateStatus
-
-var UpdateTeamsInput = &sUpdateTeamsInput
-var UpdateTeamsInput_AddOrUpdate = &sUpdateTeamsInput_AddOrUpdate
-var UpdateTeamsInput_Remove = &sUpdateTeamsInput_Remove
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _VpcEndpointServiceName = &s_VpcEndpointServiceName
-
-var _WebserverAccessMode = &s_WebserverAccessMode
-
-var _WebserverUrl = &s_WebserverUrl
-
-var _WeeklyMaintenanceWindowStart = &s_WeeklyMaintenanceWindowStart
-
-var _WorkerReplacementStrategy = &s_WorkerReplacementStrategy
-
-var CreateCliTokenRequest = &sCreateCliTokenRequest
-var CreateCliTokenRequest_Name = &sCreateCliTokenRequest_Name
-
-var CreateCliTokenResponse = &sCreateCliTokenResponse
-var CreateCliTokenResponse_CliToken = &sCreateCliTokenResponse_CliToken
-var CreateCliTokenResponse_WebServerHostname = &sCreateCliTokenResponse_WebServerHostname
-
-var CreateEnvironmentInput = &sCreateEnvironmentInput
-var CreateEnvironmentInput_Name = &sCreateEnvironmentInput_Name
-var CreateEnvironmentInput_ExecutionRoleArn = &sCreateEnvironmentInput_ExecutionRoleArn
-var CreateEnvironmentInput_SourceBucketArn = &sCreateEnvironmentInput_SourceBucketArn
-var CreateEnvironmentInput_DagS3Path = &sCreateEnvironmentInput_DagS3Path
-var CreateEnvironmentInput_NetworkConfiguration = &sCreateEnvironmentInput_NetworkConfiguration
-var CreateEnvironmentInput_PluginsS3Path = &sCreateEnvironmentInput_PluginsS3Path
-var CreateEnvironmentInput_PluginsS3ObjectVersion = &sCreateEnvironmentInput_PluginsS3ObjectVersion
-var CreateEnvironmentInput_RequirementsS3Path = &sCreateEnvironmentInput_RequirementsS3Path
-var CreateEnvironmentInput_RequirementsS3ObjectVersion = &sCreateEnvironmentInput_RequirementsS3ObjectVersion
-var CreateEnvironmentInput_StartupScriptS3Path = &sCreateEnvironmentInput_StartupScriptS3Path
-var CreateEnvironmentInput_StartupScriptS3ObjectVersion = &sCreateEnvironmentInput_StartupScriptS3ObjectVersion
-var CreateEnvironmentInput_AirflowConfigurationOptions = &sCreateEnvironmentInput_AirflowConfigurationOptions
-var CreateEnvironmentInput_EnvironmentClass = &sCreateEnvironmentInput_EnvironmentClass
-var CreateEnvironmentInput_MaxWorkers = &sCreateEnvironmentInput_MaxWorkers
-var CreateEnvironmentInput_KmsKey = &sCreateEnvironmentInput_KmsKey
-var CreateEnvironmentInput_AirflowVersion = &sCreateEnvironmentInput_AirflowVersion
-var CreateEnvironmentInput_LoggingConfiguration = &sCreateEnvironmentInput_LoggingConfiguration
-var CreateEnvironmentInput_WeeklyMaintenanceWindowStart = &sCreateEnvironmentInput_WeeklyMaintenanceWindowStart
-var CreateEnvironmentInput_Tags = &sCreateEnvironmentInput_Tags
-var CreateEnvironmentInput_WebserverAccessMode = &sCreateEnvironmentInput_WebserverAccessMode
-var CreateEnvironmentInput_MinWorkers = &sCreateEnvironmentInput_MinWorkers
-var CreateEnvironmentInput_Schedulers = &sCreateEnvironmentInput_Schedulers
-var CreateEnvironmentInput_EndpointManagement = &sCreateEnvironmentInput_EndpointManagement
-var CreateEnvironmentInput_MinWebservers = &sCreateEnvironmentInput_MinWebservers
-var CreateEnvironmentInput_MaxWebservers = &sCreateEnvironmentInput_MaxWebservers
-var CreateEnvironmentInput_IdentityCenterConfiguration = &sCreateEnvironmentInput_IdentityCenterConfiguration
-var CreateEnvironmentInput_Teams = &sCreateEnvironmentInput_Teams
-
-var CreateEnvironmentOutput = &sCreateEnvironmentOutput
-var CreateEnvironmentOutput_Arn = &sCreateEnvironmentOutput_Arn
-
-var CreateWebLoginTokenRequest = &sCreateWebLoginTokenRequest
-var CreateWebLoginTokenRequest_Name = &sCreateWebLoginTokenRequest_Name
-
-var CreateWebLoginTokenResponse = &sCreateWebLoginTokenResponse
-var CreateWebLoginTokenResponse_WebToken = &sCreateWebLoginTokenResponse_WebToken
-var CreateWebLoginTokenResponse_WebServerHostname = &sCreateWebLoginTokenResponse_WebServerHostname
-var CreateWebLoginTokenResponse_IamIdentity = &sCreateWebLoginTokenResponse_IamIdentity
-var CreateWebLoginTokenResponse_AirflowIdentity = &sCreateWebLoginTokenResponse_AirflowIdentity
-
-var DeleteEnvironmentInput = &sDeleteEnvironmentInput
-var DeleteEnvironmentInput_Name = &sDeleteEnvironmentInput_Name
-
-var DeleteEnvironmentOutput = &sDeleteEnvironmentOutput
-
-var GetEnvironmentInput = &sGetEnvironmentInput
-var GetEnvironmentInput_Name = &sGetEnvironmentInput_Name
-
-var GetEnvironmentOutput = &sGetEnvironmentOutput
-var GetEnvironmentOutput_Environment = &sGetEnvironmentOutput_Environment
-
-var InvokeRestApiRequest = &sInvokeRestApiRequest
-var InvokeRestApiRequest_Name = &sInvokeRestApiRequest_Name
-var InvokeRestApiRequest_Path = &sInvokeRestApiRequest_Path
-var InvokeRestApiRequest_Method = &sInvokeRestApiRequest_Method
-var InvokeRestApiRequest_QueryParameters = &sInvokeRestApiRequest_QueryParameters
-var InvokeRestApiRequest_Body = &sInvokeRestApiRequest_Body
-
-var InvokeRestApiResponse = &sInvokeRestApiResponse
-var InvokeRestApiResponse_RestApiStatusCode = &sInvokeRestApiResponse_RestApiStatusCode
-var InvokeRestApiResponse_RestApiResponse = &sInvokeRestApiResponse_RestApiResponse
-
-var ListEnvironmentsInput = &sListEnvironmentsInput
-var ListEnvironmentsInput_NextToken = &sListEnvironmentsInput_NextToken
-var ListEnvironmentsInput_MaxResults = &sListEnvironmentsInput_MaxResults
-
-var ListEnvironmentsOutput = &sListEnvironmentsOutput
-var ListEnvironmentsOutput_Environments = &sListEnvironmentsOutput_Environments
-var ListEnvironmentsOutput_NextToken = &sListEnvironmentsOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceArn = &sListTagsForResourceInput_ResourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var PublishMetricsInput = &sPublishMetricsInput
-var PublishMetricsInput_EnvironmentName = &sPublishMetricsInput_EnvironmentName
-var PublishMetricsInput_MetricData = &sPublishMetricsInput_MetricData
-
-var PublishMetricsOutput = &sPublishMetricsOutput
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceArn = &sTagResourceInput_ResourceArn
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceArn = &sUntagResourceInput_ResourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateEnvironmentInput = &sUpdateEnvironmentInput
-var UpdateEnvironmentInput_Name = &sUpdateEnvironmentInput_Name
-var UpdateEnvironmentInput_ExecutionRoleArn = &sUpdateEnvironmentInput_ExecutionRoleArn
-var UpdateEnvironmentInput_AirflowConfigurationOptions = &sUpdateEnvironmentInput_AirflowConfigurationOptions
-var UpdateEnvironmentInput_AirflowVersion = &sUpdateEnvironmentInput_AirflowVersion
-var UpdateEnvironmentInput_DagS3Path = &sUpdateEnvironmentInput_DagS3Path
-var UpdateEnvironmentInput_EnvironmentClass = &sUpdateEnvironmentInput_EnvironmentClass
-var UpdateEnvironmentInput_LoggingConfiguration = &sUpdateEnvironmentInput_LoggingConfiguration
-var UpdateEnvironmentInput_MaxWorkers = &sUpdateEnvironmentInput_MaxWorkers
-var UpdateEnvironmentInput_MinWorkers = &sUpdateEnvironmentInput_MinWorkers
-var UpdateEnvironmentInput_MaxWebservers = &sUpdateEnvironmentInput_MaxWebservers
-var UpdateEnvironmentInput_MinWebservers = &sUpdateEnvironmentInput_MinWebservers
-var UpdateEnvironmentInput_WorkerReplacementStrategy = &sUpdateEnvironmentInput_WorkerReplacementStrategy
-var UpdateEnvironmentInput_NetworkConfiguration = &sUpdateEnvironmentInput_NetworkConfiguration
-var UpdateEnvironmentInput_PluginsS3Path = &sUpdateEnvironmentInput_PluginsS3Path
-var UpdateEnvironmentInput_PluginsS3ObjectVersion = &sUpdateEnvironmentInput_PluginsS3ObjectVersion
-var UpdateEnvironmentInput_RequirementsS3Path = &sUpdateEnvironmentInput_RequirementsS3Path
-var UpdateEnvironmentInput_RequirementsS3ObjectVersion = &sUpdateEnvironmentInput_RequirementsS3ObjectVersion
-var UpdateEnvironmentInput_Schedulers = &sUpdateEnvironmentInput_Schedulers
-var UpdateEnvironmentInput_SourceBucketArn = &sUpdateEnvironmentInput_SourceBucketArn
-var UpdateEnvironmentInput_StartupScriptS3Path = &sUpdateEnvironmentInput_StartupScriptS3Path
-var UpdateEnvironmentInput_StartupScriptS3ObjectVersion = &sUpdateEnvironmentInput_StartupScriptS3ObjectVersion
-var UpdateEnvironmentInput_WebserverAccessMode = &sUpdateEnvironmentInput_WebserverAccessMode
-var UpdateEnvironmentInput_WeeklyMaintenanceWindowStart = &sUpdateEnvironmentInput_WeeklyMaintenanceWindowStart
-var UpdateEnvironmentInput_IdentityCenterConfiguration = &sUpdateEnvironmentInput_IdentityCenterConfiguration
-var UpdateEnvironmentInput_Teams = &sUpdateEnvironmentInput_Teams
-
-var UpdateEnvironmentOutput = &sUpdateEnvironmentOutput
-var UpdateEnvironmentOutput_Arn = &sUpdateEnvironmentOutput_Arn
-
-var AmazonMWAA = &smithy.ServiceSchema{Schema: &s_AmazonMWAA, Version: "2020-07-01"}
+var ssyLh = s(&isyLh, nil, &t1, kO, &esyLh)
+var srm17 = s(&irm17, nil, &t2, kO, &erm17)
+var sRL4c = s(&iRL4c, nil, &t3, kO, &eRL4c)
+var s6PRf = s(&i6PRf, nil, &t4, kO, &e6PRf)
+var s8Qmn = s(&i8Qmn, nil, &t5, kO, &e8Qmn)
+var soBxJ = s(&ioBxJ, nil, &t6, kO, &eoBxJ)
+var snuhj = s(&inuhj, nil, &t7, kO, &enuhj)
+var sM9Sf = s(&iM9Sf, nil, &t8, kO, &eM9Sf)
+var stmrg = s(&itmrg, nil, &t9, kO, &etmrg)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t11, kO, &edZFM)
+var sAwjC = s(&iAwjC, nil, &t12, kO, &eAwjC)
+var syMHf = s(&iyMHf, nil, nil, kV, &eyMHf)
+var srhKV = s(&irhKV, &mrhKV, &t13, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var saGqz = s(&iaGqz, &maGqz, &t14, kM, &eaGqz)
+var sWxNh = f("key", &io1vH, nil, nil, ks, &eWxNh)
+var sOVxJ = f("value", &i1qEm, nil, &t15, ks, &eOVxJ)
+var sTEmY = s(&iTEmY, nil, nil, ks, &eTEmY)
+var sm8JL = s(&im8JL, nil, nil, ks, &em8JL)
+var sArLB = s(&iArLB, nil, nil, ks, &eArLB)
+var snC7q = s(&inC7q, nil, nil, ks, &enC7q)
+var so1vH = s(&io1vH, nil, nil, ks, &eo1vH)
+var s1qEm = s(&i1qEm, nil, &t14, ks, &e1qEm)
+var s03K6 = s(&i03K6, nil, nil, kt, &e03K6)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var s8SUs = f("Name", &pString, nil, nil, ks, &e8SUs)
+var sUMkd = f("Value", &pString, nil, nil, ks, &eUMkd)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var sFImX = s(&iFImX, nil, nil, ks, &eFImX)
+var sPFhA = s(&iPFhA, &mPFhA, nil, kT, &ePFhA)
+var sKz29 = f("Name", &iGJ2L, nil, nil, ks, &eKz29)
+var sL48o = f("Status", &iWoB4, nil, nil, ks, &eL48o)
+var stc4a = f("Arn", &ipmZy, nil, nil, ks, &etc4a)
+var sHN48 = f("CreatedAt", &i03K6, nil, nil, kt, &eHN48)
+var seocN = f("WebserverUrl", &iYR9P, nil, nil, ks, &eeocN)
+var sTAxE = f("ExecutionRoleArn", &iXW48, nil, nil, ks, &eTAxE)
+var sApz3 = f("ServiceRoleArn", &iXW48, nil, nil, ks, &eApz3)
+var sJ0ir = f("KmsKey", &iyG8G, nil, nil, ks, &eJ0ir)
+var snyN0 = f("AirflowVersion", &im8JL, nil, nil, ks, &enyN0)
+var sr8Vu = f("SourceBucketArn", &iNCdc, nil, nil, ks, &er8Vu)
+var sq01b = f("DagS3Path", &iSGwF, nil, nil, ks, &eq01b)
+var sQUVM = f("PluginsS3Path", &iSGwF, nil, nil, ks, &eQUVM)
+var snuIT = f("PluginsS3ObjectVersion", &idngG, nil, nil, ks, &enuIT)
+var sd5V8 = f("RequirementsS3Path", &iSGwF, nil, nil, ks, &ed5V8)
+var sKzKJ = f("RequirementsS3ObjectVersion", &idngG, nil, nil, ks, &eKzKJ)
+var sN3gX = f("StartupScriptS3Path", &pString, nil, nil, ks, &eN3gX)
+var sozTq = f("StartupScriptS3ObjectVersion", &pString, nil, nil, ks, &eozTq)
+var s0AqT = f("AirflowConfigurationOptions", &iaGqz, &maGqz, &t15, kM, &e0AqT)
+var sEnLD = f("EnvironmentClass", &ienZO, nil, nil, ks, &eEnLD)
+var s5lL8 = f("MaxWorkers", &i3jpo, nil, nil, ki, &e5lL8)
+var sUwJY = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &eUwJY)
+var snHAp = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &enHAp)
+var skz00 = f("LastUpdate", &i0Tt7, &m0Tt7, nil, kT, &ekz00)
+var sO0hK = f("WeeklyMaintenanceWindowStart", &i8VhI, nil, nil, ks, &eO0hK)
+var sUPOz = f("Tags", &i3suJ, &m3suJ, nil, kM, &eUPOz)
+var sFa6N = f("WebserverAccessMode", &iyN6O, nil, nil, ks, &eFa6N)
+var sF5Za = f("MinWorkers", &iTc7H, nil, nil, ki, &eF5Za)
+var s73DK = f("Schedulers", &ipGS3, nil, nil, ki, &e73DK)
+var ssz1f = f("WebserverVpcEndpointService", &i4YHQ, nil, nil, ks, &esz1f)
+var sjQtk = f("DatabaseVpcEndpointService", &i4YHQ, nil, nil, ks, &ejQtk)
+var sdabA = f("CeleryExecutorQueue", &iArLB, nil, nil, ks, &edabA)
+var sWZk7 = f("EndpointManagement", &iFImX, nil, nil, ks, &eWZk7)
+var stDKW = f("MinWebservers", &iiN4T, nil, nil, ki, &etDKW)
+var srVUi = f("MaxWebservers", &ieKp1, nil, nil, ki, &erVUi)
+var s4nwL = f("IdentityCenterConfiguration", &iHks5, &mHks5, nil, kT, &e4nwL)
+var sTYU4 = f("Teams", &imIQp, &mmIQp, nil, kM, &eTYU4)
+var spmZy = s(&ipmZy, nil, nil, ks, &epmZy)
+var senZO = s(&ienZO, nil, nil, ks, &eenZO)
+var s1XVE = s(&i1XVE, &m1XVE, nil, kL, &e1XVE)
+var sjMht = f("member", &iGJ2L, nil, nil, ks, &ejMht)
+var sGJ2L = s(&iGJ2L, nil, nil, ks, &eGJ2L)
+var sWoB4 = s(&iWoB4, nil, nil, ks, &eWoB4)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s55xb = s(&i55xb, nil, nil, ks, &e55xb)
+var sGEJz = s(&iGEJz, nil, nil, ks, &eGEJz)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sHks5 = s(&iHks5, &mHks5, nil, kT, &eHks5)
+var sp5Pp = f("StartUrl", &i4KRt, nil, nil, ks, &ep5Pp)
+var sxjmG = f("IdentityStoreId", &ilTmQ, nil, nil, ks, &exjmG)
+var slTmQ = s(&ilTmQ, nil, nil, ks, &elTmQ)
+var s4KRt = s(&i4KRt, nil, nil, ks, &e4KRt)
+var sw1MU = s(&iw1MU, &mw1MU, &t16, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var syG8G = s(&iyG8G, nil, nil, ks, &eyG8G)
+var s0Tt7 = s(&i0Tt7, &m0Tt7, nil, kT, &e0Tt7)
+var s4yCd = f("Status", &i6M3Z, nil, nil, ks, &e4yCd)
+var sJbhz = f("CreatedAt", &i4R7v, nil, nil, kt, &eJbhz)
+var sxK24 = f("Error", &iUZ4T, &mUZ4T, nil, kT, &exK24)
+var sZnhn = f("Source", &iVJzd, nil, nil, ks, &eZnhn)
+var szteH = f("WorkerReplacementStrategy", &il6zk, nil, nil, ks, &ezteH)
+var sNNZy = s(&iNNZy, &mNNZy, nil, kT, &eNNZy)
+var sGBE3 = f("DagProcessingLogs", &icGQi, &mcGQi, nil, kT, &eGBE3)
+var soGBZ = f("SchedulerLogs", &icGQi, &mcGQi, nil, kT, &eoGBZ)
+var swUVS = f("WebserverLogs", &icGQi, &mcGQi, nil, kT, &ewUVS)
+var sUV1G = f("WorkerLogs", &icGQi, &mcGQi, nil, kT, &eUV1G)
+var ssKz6 = f("TaskLogs", &icGQi, &mcGQi, nil, kT, &esKz6)
+var sBIIc = s(&iBIIc, &mBIIc, nil, kT, &eBIIc)
+var swYtE = f("DagProcessingLogs", &iOV7M, &mOV7M, nil, kT, &ewYtE)
+var srya3 = f("SchedulerLogs", &iOV7M, &mOV7M, nil, kT, &erya3)
+var sXm59 = f("WebserverLogs", &iOV7M, &mOV7M, nil, kT, &eXm59)
+var sojZu = f("WorkerLogs", &iOV7M, &mOV7M, nil, kT, &eojZu)
+var szPER = f("TaskLogs", &iOV7M, &mOV7M, nil, kT, &ezPER)
+var saUjl = s(&iaUjl, nil, nil, kz, &eaUjl)
+var s6NvJ = s(&i6NvJ, nil, nil, ks, &e6NvJ)
+var seKp1 = s(&ieKp1, nil, nil, ki, &eeKp1)
+var s3jpo = s(&i3jpo, nil, nil, ki, &e3jpo)
+var slOxO = s(&ilOxO, &mlOxO, nil, kL, &elOxO)
+var s5CR3 = f("member", &iPP8U, &mPP8U, nil, kT, &e5CR3)
+var sPP8U = s(&iPP8U, &mPP8U, nil, kT, &ePP8U)
+var sCwk8 = f("MetricName", &pString, nil, nil, ks, &eCwk8)
+var sSIvs = f("Timestamp", &pTimestamp, nil, nil, kt, &eSIvs)
+var sAdI4 = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eAdI4)
+var sTy8p = f("Value", &pDouble, nil, nil, kx, &eTy8p)
+var sH6ae = f("Unit", &in5pU, nil, nil, ks, &eH6ae)
+var sTX1L = f("StatisticValues", &itYMX, &mtYMX, nil, kT, &eTX1L)
+var siN4T = s(&iiN4T, nil, nil, ki, &eiN4T)
+var sTc7H = s(&iTc7H, nil, nil, ki, &eTc7H)
+var scGQi = s(&icGQi, &mcGQi, nil, kT, &ecGQi)
+var s0q7Y = f("Enabled", &iaUjl, nil, nil, kz, &e0q7Y)
+var s1w1B = f("LogLevel", &i6NvJ, nil, nil, ks, &e1w1B)
+var sVnRz = f("CloudWatchLogGroupArn", &inC7q, nil, nil, ks, &eVnRz)
+var sOV7M = s(&iOV7M, &mOV7M, nil, kT, &eOV7M)
+var s9fO9 = f("Enabled", &iaUjl, nil, nil, kz, &e9fO9)
+var sPswb = f("LogLevel", &i6NvJ, nil, nil, ks, &ePswb)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kT, &eEyg1)
+var sIaFG = f("SubnetIds", &ixUEK, &mxUEK, nil, kL, &eIaFG)
+var sYZ3N = f("SecurityGroupIds", &iKRp7, &mKRp7, nil, kL, &eYZ3N)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sSGwF = s(&iSGwF, nil, nil, ks, &eSGwF)
+var svunP = s(&ivunP, &mvunP, &t17, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sCtZC = s(&iCtZC, &mCtZC, &t18, kT, &eCtZC)
+var sLdwa = f("RestApiStatusCode", &pInteger, nil, nil, ki, &eLdwa)
+var sbm3z = f("RestApiResponse", &iHFnZ, nil, &t15, kd, &ebm3z)
+var sR5na = s(&iR5na, nil, nil, ks, &eR5na)
+var szZQg = s(&izZQg, nil, nil, ks, &ezZQg)
+var s12lz = s(&i12lz, nil, &t14, kd, &e12lz)
+var sHFnZ = s(&iHFnZ, nil, &t14, kd, &eHFnZ)
+var sh0Eg = s(&ih0Eg, &mh0Eg, &t18, kT, &eh0Eg)
+var sYiQx = f("RestApiStatusCode", &pInteger, nil, nil, ki, &eYiQx)
+var sXRJy = f("RestApiResponse", &iHFnZ, nil, &t15, kd, &eXRJy)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var sdngG = s(&idngG, nil, nil, ks, &edngG)
+var spGS3 = s(&ipGS3, nil, nil, ki, &epGS3)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sKRp7 = s(&iKRp7, &mKRp7, nil, kL, &eKRp7)
+var ss8x7 = f("member", &iGTa8, nil, nil, ks, &es8x7)
+var sywKk = s(&iywKk, &mywKk, &t19, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var stYMX = s(&itYMX, &mtYMX, nil, kT, &etYMX)
+var sZSnP = f("SampleCount", &pInteger, nil, nil, ki, &eZSnP)
+var sLsFU = f("Sum", &pDouble, nil, nil, kx, &eLsFU)
+var s1Nd7 = f("Minimum", &pDouble, nil, nil, kx, &e1Nd7)
+var sm1Qx = f("Maximum", &pDouble, nil, nil, kx, &em1Qx)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sxUEK = s(&ixUEK, &mxUEK, nil, kL, &exUEK)
+var sy9lW = f("member", &ipeDF, nil, nil, ks, &ey9lW)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var spPLP = s(&ipPLP, &mpPLP, nil, kT, &epPLP)
+var sNlCB = f("SourceBucketArn", &iNCdc, nil, nil, ks, &eNlCB)
+var srFOA = f("DagS3Path", &iSGwF, nil, nil, ks, &erFOA)
+var smIQp = s(&imIQp, &mmIQp, nil, kM, &emIQp)
+var sFdSK = f("key", &i6Dqu, nil, nil, ks, &eFdSK)
+var sRcfM = f("value", &ipPLP, &mpPLP, nil, kT, &eRcfM)
+var s3NQh = s(&i3NQh, &m3NQh, nil, kL, &e3NQh)
+var s1WTF = f("member", &i6Dqu, nil, nil, ks, &e1WTF)
+var s6Dqu = s(&i6Dqu, nil, nil, ks, &e6Dqu)
+var su3R1 = s(&iu3R1, nil, &t14, ks, &eu3R1)
+var sn5pU = s(&in5pU, nil, nil, ks, &en5pU)
+var s4R7v = s(&i4R7v, nil, nil, kt, &e4R7v)
+var sUZ4T = s(&iUZ4T, &mUZ4T, nil, kT, &eUZ4T)
+var sGpiT = f("ErrorCode", &iw8IN, nil, nil, ks, &eGpiT)
+var sFEsH = f("ErrorMessage", &iuPT3, nil, nil, ks, &eFEsH)
+var s9QAw = s(&i9QAw, &m9QAw, nil, kT, &e9QAw)
+var sioD2 = f("SecurityGroupIds", &iKRp7, &mKRp7, nil, kL, &eioD2)
+var sVJzd = s(&iVJzd, nil, nil, ks, &eVJzd)
+var s6M3Z = s(&i6M3Z, nil, nil, ks, &e6M3Z)
+var sRz04 = s(&iRz04, &mRz04, nil, kT, &eRz04)
+var sDx2A = f("AddOrUpdate", &imIQp, &mmIQp, nil, kM, &eDx2A)
+var sysdQ = f("Remove", &i3NQh, &m3NQh, nil, kL, &eysdQ)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s4YHQ = s(&i4YHQ, nil, nil, ks, &e4YHQ)
+var syN6O = s(&iyN6O, nil, nil, ks, &eyN6O)
+var sYR9P = s(&iYR9P, nil, nil, ks, &eYR9P)
+var s8VhI = s(&i8VhI, nil, nil, ks, &e8VhI)
+var sl6zk = s(&il6zk, nil, nil, ks, &el6zk)
+var sOoMz = s(&iOoMz, &mOoMz, nil, kT, &eOoMz)
+var sqk4E = f("Name", &iGJ2L, nil, &t20, ks, &eqk4E)
+var sePce = s(&iePce, &mePce, nil, kT, &eePce)
+var sQFeV = f("CliToken", &iu3R1, nil, &t15, ks, &eQFeV)
+var seaKe = f("WebServerHostname", &i55xb, nil, nil, ks, &eeaKe)
+var suLiS = s(&iuLiS, &muLiS, nil, kT, &euLiS)
+var sp1vs = f("Name", &iGJ2L, nil, &t20, ks, &ep1vs)
+var smdkR = f("ExecutionRoleArn", &iXW48, nil, nil, ks, &emdkR)
+var s6f9Q = f("SourceBucketArn", &iNCdc, nil, nil, ks, &e6f9Q)
+var szSn7 = f("DagS3Path", &iSGwF, nil, nil, ks, &ezSn7)
+var skYT6 = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &ekYT6)
+var sgqJA = f("PluginsS3Path", &iSGwF, nil, nil, ks, &egqJA)
+var siATR = f("PluginsS3ObjectVersion", &idngG, nil, nil, ks, &eiATR)
+var sFbld = f("RequirementsS3Path", &iSGwF, nil, nil, ks, &eFbld)
+var sCYF6 = f("RequirementsS3ObjectVersion", &idngG, nil, nil, ks, &eCYF6)
+var sv4CR = f("StartupScriptS3Path", &iSGwF, nil, nil, ks, &ev4CR)
+var sl0aA = f("StartupScriptS3ObjectVersion", &idngG, nil, nil, ks, &el0aA)
+var sWHQp = f("AirflowConfigurationOptions", &iaGqz, &maGqz, &t15, kM, &eWHQp)
+var sMg1P = f("EnvironmentClass", &ienZO, nil, nil, ks, &eMg1P)
+var so0I5 = f("MaxWorkers", &i3jpo, nil, nil, ki, &eo0I5)
+var sepvC = f("KmsKey", &iyG8G, nil, nil, ks, &eepvC)
+var sbMOW = f("AirflowVersion", &im8JL, nil, nil, ks, &ebMOW)
+var si6rP = f("LoggingConfiguration", &iBIIc, &mBIIc, nil, kT, &ei6rP)
+var sugTS = f("WeeklyMaintenanceWindowStart", &i8VhI, nil, nil, ks, &eugTS)
+var swVZm = f("Tags", &i3suJ, &m3suJ, nil, kM, &ewVZm)
+var sOyO3 = f("WebserverAccessMode", &iyN6O, nil, nil, ks, &eOyO3)
+var sa48J = f("MinWorkers", &iTc7H, nil, nil, ki, &ea48J)
+var sJCja = f("Schedulers", &ipGS3, nil, nil, ki, &eJCja)
+var sSJJP = f("EndpointManagement", &iFImX, nil, nil, ks, &eSJJP)
+var sXUcu = f("MinWebservers", &iiN4T, nil, nil, ki, &eXUcu)
+var s3z4A = f("MaxWebservers", &ieKp1, nil, nil, ki, &e3z4A)
+var scOSo = f("IdentityCenterConfiguration", &iHks5, &mHks5, nil, kT, &ecOSo)
+var s5BBp = f("Teams", &imIQp, &mmIQp, nil, kM, &e5BBp)
+var s4o7l = s(&i4o7l, &m4o7l, nil, kT, &e4o7l)
+var s68mL = f("Arn", &ipmZy, nil, nil, ks, &e68mL)
+var sOH1g = s(&iOH1g, &mOH1g, nil, kT, &eOH1g)
+var sHgqE = f("Name", &iGJ2L, nil, &t20, ks, &eHgqE)
+var syu99 = s(&iyu99, &myu99, nil, kT, &eyu99)
+var s7w5W = f("WebToken", &iu3R1, nil, &t15, ks, &e7w5W)
+var sF38J = f("WebServerHostname", &i55xb, nil, nil, ks, &eF38J)
+var sS3Ul = f("IamIdentity", &iGEJz, nil, nil, ks, &eS3Ul)
+var s3Ekw = f("AirflowIdentity", &iTEmY, nil, nil, ks, &e3Ekw)
+var s6Hjs = s(&i6Hjs, &m6Hjs, nil, kT, &e6Hjs)
+var soOPh = f("Name", &iGJ2L, nil, &t20, ks, &eoOPh)
+var sYUq9 = s(&iYUq9, nil, nil, kT, &eYUq9)
+var sS9JU = s(&iS9JU, &mS9JU, nil, kT, &eS9JU)
+var sV9U4 = f("Name", &iGJ2L, nil, &t20, ks, &eV9U4)
+var skP21 = s(&ikP21, &mkP21, nil, kT, &ekP21)
+var s1AYD = f("Environment", &iPFhA, &mPFhA, nil, kT, &e1AYD)
+var s4YLn = s(&i4YLn, &m4YLn, nil, kT, &e4YLn)
+var sTYz0 = f("Name", &iGJ2L, nil, &t20, ks, &eTYz0)
+var ssy2L = f("Path", &izZQg, nil, nil, ks, &esy2L)
+var sEa9o = f("Method", &iR5na, nil, nil, ks, &eEa9o)
+var smizU = f("QueryParameters", &pDocument, nil, nil, kd, &emizU)
+var sYctp = f("Body", &i12lz, nil, &t15, kd, &eYctp)
+var sJfwZ = s(&iJfwZ, &mJfwZ, nil, kT, &eJfwZ)
+var sSe9F = f("RestApiStatusCode", &pInteger, nil, nil, ki, &eSe9F)
+var sp4To = f("RestApiResponse", &iHFnZ, nil, &t15, kd, &ep4To)
+var sTNUz = s(&iTNUz, &mTNUz, nil, kT, &eTNUz)
+var sk2Dh = f("NextToken", &iEW8R, nil, &t21, ks, &ek2Dh)
+var szq2V = f("MaxResults", &pInteger, nil, &t22, ki, &ezq2V)
+var so0uC = s(&io0uC, &mo0uC, nil, kT, &eo0uC)
+var s6Uj9 = f("Environments", &i1XVE, &m1XVE, nil, kL, &e6Uj9)
+var shmal = f("NextToken", &iEW8R, nil, nil, ks, &ehmal)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &ipmZy, nil, &t20, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &i3suJ, &m3suJ, nil, kM, &ei1yv)
+var sEKnz = s(&iEKnz, &mEKnz, nil, kT, &eEKnz)
+var sBGtI = f("EnvironmentName", &iGJ2L, nil, &t20, ks, &eBGtI)
+var s7QTO = f("MetricData", &ilOxO, &mlOxO, nil, kL, &e7QTO)
+var sFN9l = s(&iFN9l, nil, nil, kT, &eFN9l)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &ipmZy, nil, &t20, ks, &e1qS3)
+var sKSNS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &ipmZy, nil, &t20, ks, &esuQ9)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t23, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sdUbk = s(&idUbk, &mdUbk, nil, kT, &edUbk)
+var s4Xgs = f("Name", &iGJ2L, nil, &t20, ks, &e4Xgs)
+var sWOHW = f("ExecutionRoleArn", &iXW48, nil, nil, ks, &eWOHW)
+var sS9iJ = f("AirflowConfigurationOptions", &iaGqz, &maGqz, &t15, kM, &eS9iJ)
+var szdf6 = f("AirflowVersion", &im8JL, nil, nil, ks, &ezdf6)
+var sqGlF = f("DagS3Path", &iSGwF, nil, nil, ks, &eqGlF)
+var sSFzy = f("EnvironmentClass", &ienZO, nil, nil, ks, &eSFzy)
+var smLuu = f("LoggingConfiguration", &iBIIc, &mBIIc, nil, kT, &emLuu)
+var s1Bdj = f("MaxWorkers", &i3jpo, nil, nil, ki, &e1Bdj)
+var sx7bM = f("MinWorkers", &iTc7H, nil, nil, ki, &ex7bM)
+var szryU = f("MaxWebservers", &ieKp1, nil, nil, ki, &ezryU)
+var sq45T = f("MinWebservers", &iiN4T, nil, nil, ki, &eq45T)
+var s1DpQ = f("WorkerReplacementStrategy", &il6zk, nil, nil, ks, &e1DpQ)
+var sCjBZ = f("NetworkConfiguration", &i9QAw, &m9QAw, nil, kT, &eCjBZ)
+var st04R = f("PluginsS3Path", &iSGwF, nil, nil, ks, &et04R)
+var swOds = f("PluginsS3ObjectVersion", &idngG, nil, nil, ks, &ewOds)
+var slQ8q = f("RequirementsS3Path", &iSGwF, nil, nil, ks, &elQ8q)
+var sE1cE = f("RequirementsS3ObjectVersion", &idngG, nil, nil, ks, &eE1cE)
+var sRI5E = f("Schedulers", &ipGS3, nil, nil, ki, &eRI5E)
+var sBYJX = f("SourceBucketArn", &iNCdc, nil, nil, ks, &eBYJX)
+var swbFn = f("StartupScriptS3Path", &iSGwF, nil, nil, ks, &ewbFn)
+var skN1c = f("StartupScriptS3ObjectVersion", &idngG, nil, nil, ks, &ekN1c)
+var sgPAQ = f("WebserverAccessMode", &iyN6O, nil, nil, ks, &egPAQ)
+var spiR7 = f("WeeklyMaintenanceWindowStart", &i8VhI, nil, nil, ks, &epiR7)
+var s5geM = f("IdentityCenterConfiguration", &iHks5, &mHks5, nil, kT, &e5geM)
+var sPJx5 = f("Teams", &iRz04, &mRz04, nil, kT, &ePJx5)
+var sPg7Y = s(&iPg7Y, &mPg7Y, nil, kT, &ePg7Y)
+var sFzpm = f("Arn", &ipmZy, nil, nil, ks, &eFzpm)
+
+var CreateCliToken = &ssyLh
+
+var CreateEnvironment = &srm17
+
+var CreateWebLoginToken = &sRL4c
+
+var DeleteEnvironment = &s6PRf
+
+var GetEnvironment = &s8Qmn
+
+var InvokeRestApi = &soBxJ
+
+var ListEnvironments = &snuhj
+
+var ListTagsForResource = &sM9Sf
+
+var PublishMetrics = &stmrg
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateEnvironment = &sAwjC
+
+var _AmazonMWAA = &syMHf
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AirflowConfigurationOptions = &saGqz
+var _AirflowConfigurationOptions_key = &sWxNh
+var _AirflowConfigurationOptions_value = &sOVxJ
+
+var _AirflowIdentity = &sTEmY
+
+var _AirflowVersion = &sm8JL
+
+var _CeleryExecutorQueue = &sArLB
+
+var _CloudWatchLogGroupArn = &snC7q
+
+var _ConfigKey = &so1vH
+
+var _ConfigValue = &s1qEm
+
+var _CreatedAt = &s03K6
+
+var Dimension = &sDAGq
+var Dimension_Name = &s8SUs
+var Dimension_Value = &sUMkd
+
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
+
+var _EndpointManagement = &sFImX
+
+var Environment = &sPFhA
+var Environment_Name = &sKz29
+var Environment_Status = &sL48o
+var Environment_Arn = &stc4a
+var Environment_CreatedAt = &sHN48
+var Environment_WebserverUrl = &seocN
+var Environment_ExecutionRoleArn = &sTAxE
+var Environment_ServiceRoleArn = &sApz3
+var Environment_KmsKey = &sJ0ir
+var Environment_AirflowVersion = &snyN0
+var Environment_SourceBucketArn = &sr8Vu
+var Environment_DagS3Path = &sq01b
+var Environment_PluginsS3Path = &sQUVM
+var Environment_PluginsS3ObjectVersion = &snuIT
+var Environment_RequirementsS3Path = &sd5V8
+var Environment_RequirementsS3ObjectVersion = &sKzKJ
+var Environment_StartupScriptS3Path = &sN3gX
+var Environment_StartupScriptS3ObjectVersion = &sozTq
+var Environment_AirflowConfigurationOptions = &s0AqT
+var Environment_EnvironmentClass = &sEnLD
+var Environment_MaxWorkers = &s5lL8
+var Environment_NetworkConfiguration = &sUwJY
+var Environment_LoggingConfiguration = &snHAp
+var Environment_LastUpdate = &skz00
+var Environment_WeeklyMaintenanceWindowStart = &sO0hK
+var Environment_Tags = &sUPOz
+var Environment_WebserverAccessMode = &sFa6N
+var Environment_MinWorkers = &sF5Za
+var Environment_Schedulers = &s73DK
+var Environment_WebserverVpcEndpointService = &ssz1f
+var Environment_DatabaseVpcEndpointService = &sjQtk
+var Environment_CeleryExecutorQueue = &sdabA
+var Environment_EndpointManagement = &sWZk7
+var Environment_MinWebservers = &stDKW
+var Environment_MaxWebservers = &srVUi
+var Environment_IdentityCenterConfiguration = &s4nwL
+var Environment_Teams = &sTYU4
+
+var _EnvironmentArn = &spmZy
+
+var _EnvironmentClass = &senZO
+
+var _EnvironmentList = &s1XVE
+var _EnvironmentList_member = &sjMht
+
+var _EnvironmentName = &sGJ2L
+
+var _EnvironmentStatus = &sWoB4
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _Hostname = &s55xb
+
+var _IamIdentity = &sGEJz
+
+var _IamRoleArn = &sXW48
+
+var IdentityCenterConfiguration = &sHks5
+var IdentityCenterConfiguration_StartUrl = &sp5Pp
+var IdentityCenterConfiguration_IdentityStoreId = &sxjmG
+
+var _IdentityCenterIdentityStoreId = &slTmQ
+
+var _IdentityCenterStartUrl = &s4KRt
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KmsKey = &syG8G
+
+var LastUpdate = &s0Tt7
+var LastUpdate_Status = &s4yCd
+var LastUpdate_CreatedAt = &sJbhz
+var LastUpdate_Error = &sxK24
+var LastUpdate_Source = &sZnhn
+var LastUpdate_WorkerReplacementStrategy = &szteH
+
+var LoggingConfiguration = &sNNZy
+var LoggingConfiguration_DagProcessingLogs = &sGBE3
+var LoggingConfiguration_SchedulerLogs = &soGBZ
+var LoggingConfiguration_WebserverLogs = &swUVS
+var LoggingConfiguration_WorkerLogs = &sUV1G
+var LoggingConfiguration_TaskLogs = &ssKz6
+
+var LoggingConfigurationInput = &sBIIc
+var LoggingConfigurationInput_DagProcessingLogs = &swYtE
+var LoggingConfigurationInput_SchedulerLogs = &srya3
+var LoggingConfigurationInput_WebserverLogs = &sXm59
+var LoggingConfigurationInput_WorkerLogs = &sojZu
+var LoggingConfigurationInput_TaskLogs = &szPER
+
+var _LoggingEnabled = &saUjl
+
+var _LoggingLevel = &s6NvJ
+
+var _MaxWebservers = &seKp1
+
+var _MaxWorkers = &s3jpo
+
+var _MetricData = &slOxO
+var _MetricData_member = &s5CR3
+
+var MetricDatum = &sPP8U
+var MetricDatum_MetricName = &sCwk8
+var MetricDatum_Timestamp = &sSIvs
+var MetricDatum_Dimensions = &sAdI4
+var MetricDatum_Value = &sTy8p
+var MetricDatum_Unit = &sH6ae
+var MetricDatum_StatisticValues = &sTX1L
+
+var _MinWebservers = &siN4T
+
+var _MinWorkers = &sTc7H
+
+var ModuleLoggingConfiguration = &scGQi
+var ModuleLoggingConfiguration_Enabled = &s0q7Y
+var ModuleLoggingConfiguration_LogLevel = &s1w1B
+var ModuleLoggingConfiguration_CloudWatchLogGroupArn = &sVnRz
+
+var ModuleLoggingConfigurationInput = &sOV7M
+var ModuleLoggingConfigurationInput_Enabled = &s9fO9
+var ModuleLoggingConfigurationInput_LogLevel = &sPswb
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_SubnetIds = &sIaFG
+var NetworkConfiguration_SecurityGroupIds = &sYZ3N
+
+var _NextToken = &sEW8R
+
+var _RelativePath = &sSGwF
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RestApiClientException = &sCtZC
+var RestApiClientException_RestApiStatusCode = &sLdwa
+var RestApiClientException_RestApiResponse = &sbm3z
+
+var _RestApiMethod = &sR5na
+
+var _RestApiPath = &szZQg
+
+var _RestApiRequestBody = &s12lz
+
+var _RestApiResponse = &sHFnZ
+
+var RestApiServerException = &sh0Eg
+var RestApiServerException_RestApiStatusCode = &sYiQx
+var RestApiServerException_RestApiResponse = &sXRJy
+
+var _S3BucketArn = &sNCdc
+
+var _S3ObjectVersion = &sdngG
+
+var _Schedulers = &spGS3
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupList = &sKRp7
+var _SecurityGroupList_member = &ss8x7
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var StatisticSet = &stYMX
+var StatisticSet_SampleCount = &sZSnP
+var StatisticSet_Sum = &sLsFU
+var StatisticSet_Minimum = &s1Nd7
+var StatisticSet_Maximum = &sm1Qx
+
+var _SubnetId = &speDF
+
+var _SubnetList = &sxUEK
+var _SubnetList_member = &sy9lW
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TeamConfig = &spPLP
+var TeamConfig_SourceBucketArn = &sNlCB
+var TeamConfig_DagS3Path = &srFOA
+
+var _TeamMap = &smIQp
+var _TeamMap_key = &sFdSK
+var _TeamMap_value = &sRcfM
+
+var _TeamNameList = &s3NQh
+var _TeamNameList_member = &s1WTF
+
+var _TeamNameString = &s6Dqu
+
+var _Token = &su3R1
+
+var _Unit = &sn5pU
+
+var _UpdateCreatedAt = &s4R7v
+
+var UpdateError = &sUZ4T
+var UpdateError_ErrorCode = &sGpiT
+var UpdateError_ErrorMessage = &sFEsH
+
+var UpdateNetworkConfigurationInput = &s9QAw
+var UpdateNetworkConfigurationInput_SecurityGroupIds = &sioD2
+
+var _UpdateSource = &sVJzd
+
+var _UpdateStatus = &s6M3Z
+
+var UpdateTeamsInput = &sRz04
+var UpdateTeamsInput_AddOrUpdate = &sDx2A
+var UpdateTeamsInput_Remove = &sysdQ
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _VpcEndpointServiceName = &s4YHQ
+
+var _WebserverAccessMode = &syN6O
+
+var _WebserverUrl = &sYR9P
+
+var _WeeklyMaintenanceWindowStart = &s8VhI
+
+var _WorkerReplacementStrategy = &sl6zk
+
+var CreateCliTokenRequest = &sOoMz
+var CreateCliTokenRequest_Name = &sqk4E
+
+var CreateCliTokenResponse = &sePce
+var CreateCliTokenResponse_CliToken = &sQFeV
+var CreateCliTokenResponse_WebServerHostname = &seaKe
+
+var CreateEnvironmentInput = &suLiS
+var CreateEnvironmentInput_Name = &sp1vs
+var CreateEnvironmentInput_ExecutionRoleArn = &smdkR
+var CreateEnvironmentInput_SourceBucketArn = &s6f9Q
+var CreateEnvironmentInput_DagS3Path = &szSn7
+var CreateEnvironmentInput_NetworkConfiguration = &skYT6
+var CreateEnvironmentInput_PluginsS3Path = &sgqJA
+var CreateEnvironmentInput_PluginsS3ObjectVersion = &siATR
+var CreateEnvironmentInput_RequirementsS3Path = &sFbld
+var CreateEnvironmentInput_RequirementsS3ObjectVersion = &sCYF6
+var CreateEnvironmentInput_StartupScriptS3Path = &sv4CR
+var CreateEnvironmentInput_StartupScriptS3ObjectVersion = &sl0aA
+var CreateEnvironmentInput_AirflowConfigurationOptions = &sWHQp
+var CreateEnvironmentInput_EnvironmentClass = &sMg1P
+var CreateEnvironmentInput_MaxWorkers = &so0I5
+var CreateEnvironmentInput_KmsKey = &sepvC
+var CreateEnvironmentInput_AirflowVersion = &sbMOW
+var CreateEnvironmentInput_LoggingConfiguration = &si6rP
+var CreateEnvironmentInput_WeeklyMaintenanceWindowStart = &sugTS
+var CreateEnvironmentInput_Tags = &swVZm
+var CreateEnvironmentInput_WebserverAccessMode = &sOyO3
+var CreateEnvironmentInput_MinWorkers = &sa48J
+var CreateEnvironmentInput_Schedulers = &sJCja
+var CreateEnvironmentInput_EndpointManagement = &sSJJP
+var CreateEnvironmentInput_MinWebservers = &sXUcu
+var CreateEnvironmentInput_MaxWebservers = &s3z4A
+var CreateEnvironmentInput_IdentityCenterConfiguration = &scOSo
+var CreateEnvironmentInput_Teams = &s5BBp
+
+var CreateEnvironmentOutput = &s4o7l
+var CreateEnvironmentOutput_Arn = &s68mL
+
+var CreateWebLoginTokenRequest = &sOH1g
+var CreateWebLoginTokenRequest_Name = &sHgqE
+
+var CreateWebLoginTokenResponse = &syu99
+var CreateWebLoginTokenResponse_WebToken = &s7w5W
+var CreateWebLoginTokenResponse_WebServerHostname = &sF38J
+var CreateWebLoginTokenResponse_IamIdentity = &sS3Ul
+var CreateWebLoginTokenResponse_AirflowIdentity = &s3Ekw
+
+var DeleteEnvironmentInput = &s6Hjs
+var DeleteEnvironmentInput_Name = &soOPh
+
+var DeleteEnvironmentOutput = &sYUq9
+
+var GetEnvironmentInput = &sS9JU
+var GetEnvironmentInput_Name = &sV9U4
+
+var GetEnvironmentOutput = &skP21
+var GetEnvironmentOutput_Environment = &s1AYD
+
+var InvokeRestApiRequest = &s4YLn
+var InvokeRestApiRequest_Name = &sTYz0
+var InvokeRestApiRequest_Path = &ssy2L
+var InvokeRestApiRequest_Method = &sEa9o
+var InvokeRestApiRequest_QueryParameters = &smizU
+var InvokeRestApiRequest_Body = &sYctp
+
+var InvokeRestApiResponse = &sJfwZ
+var InvokeRestApiResponse_RestApiStatusCode = &sSe9F
+var InvokeRestApiResponse_RestApiResponse = &sp4To
+
+var ListEnvironmentsInput = &sTNUz
+var ListEnvironmentsInput_NextToken = &sk2Dh
+var ListEnvironmentsInput_MaxResults = &szq2V
+
+var ListEnvironmentsOutput = &so0uC
+var ListEnvironmentsOutput_Environments = &s6Uj9
+var ListEnvironmentsOutput_NextToken = &shmal
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var PublishMetricsInput = &sEKnz
+var PublishMetricsInput_EnvironmentName = &sBGtI
+var PublishMetricsInput_MetricData = &s7QTO
+
+var PublishMetricsOutput = &sFN9l
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateEnvironmentInput = &sdUbk
+var UpdateEnvironmentInput_Name = &s4Xgs
+var UpdateEnvironmentInput_ExecutionRoleArn = &sWOHW
+var UpdateEnvironmentInput_AirflowConfigurationOptions = &sS9iJ
+var UpdateEnvironmentInput_AirflowVersion = &szdf6
+var UpdateEnvironmentInput_DagS3Path = &sqGlF
+var UpdateEnvironmentInput_EnvironmentClass = &sSFzy
+var UpdateEnvironmentInput_LoggingConfiguration = &smLuu
+var UpdateEnvironmentInput_MaxWorkers = &s1Bdj
+var UpdateEnvironmentInput_MinWorkers = &sx7bM
+var UpdateEnvironmentInput_MaxWebservers = &szryU
+var UpdateEnvironmentInput_MinWebservers = &sq45T
+var UpdateEnvironmentInput_WorkerReplacementStrategy = &s1DpQ
+var UpdateEnvironmentInput_NetworkConfiguration = &sCjBZ
+var UpdateEnvironmentInput_PluginsS3Path = &st04R
+var UpdateEnvironmentInput_PluginsS3ObjectVersion = &swOds
+var UpdateEnvironmentInput_RequirementsS3Path = &slQ8q
+var UpdateEnvironmentInput_RequirementsS3ObjectVersion = &sE1cE
+var UpdateEnvironmentInput_Schedulers = &sRI5E
+var UpdateEnvironmentInput_SourceBucketArn = &sBYJX
+var UpdateEnvironmentInput_StartupScriptS3Path = &swbFn
+var UpdateEnvironmentInput_StartupScriptS3ObjectVersion = &skN1c
+var UpdateEnvironmentInput_WebserverAccessMode = &sgPAQ
+var UpdateEnvironmentInput_WeeklyMaintenanceWindowStart = &spiR7
+var UpdateEnvironmentInput_IdentityCenterConfiguration = &s5geM
+var UpdateEnvironmentInput_Teams = &sPJx5
+
+var UpdateEnvironmentOutput = &sPg7Y
+var UpdateEnvironmentOutput_Arn = &sFzpm
+
+var AmazonMWAA = &smithy.ServiceSchema{Schema: &syMHf, Version: "2020-07-01"}

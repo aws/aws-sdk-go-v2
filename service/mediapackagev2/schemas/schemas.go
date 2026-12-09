@@ -7,1666 +7,843 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelHarvestJob                                                                      smithy.SchemaExtensions
-	eCreateChannel                                                                         smithy.SchemaExtensions
-	eCreateChannelGroup                                                                    smithy.SchemaExtensions
-	eCreateHarvestJob                                                                      smithy.SchemaExtensions
-	eCreateOriginEndpoint                                                                  smithy.SchemaExtensions
-	eDeleteChannel                                                                         smithy.SchemaExtensions
-	eDeleteChannelGroup                                                                    smithy.SchemaExtensions
-	eDeleteChannelPolicy                                                                   smithy.SchemaExtensions
-	eDeleteOriginEndpoint                                                                  smithy.SchemaExtensions
-	eDeleteOriginEndpointPolicy                                                            smithy.SchemaExtensions
-	eGetChannel                                                                            smithy.SchemaExtensions
-	eGetChannelGroup                                                                       smithy.SchemaExtensions
-	eGetChannelPolicy                                                                      smithy.SchemaExtensions
-	eGetHarvestJob                                                                         smithy.SchemaExtensions
-	eGetOriginEndpoint                                                                     smithy.SchemaExtensions
-	eGetOriginEndpointPolicy                                                               smithy.SchemaExtensions
-	eListChannelGroups                                                                     smithy.SchemaExtensions
-	eListChannels                                                                          smithy.SchemaExtensions
-	eListHarvestJobs                                                                       smithy.SchemaExtensions
-	eListOriginEndpoints                                                                   smithy.SchemaExtensions
-	eListTagsForResource                                                                   smithy.SchemaExtensions
-	ePutChannelPolicy                                                                      smithy.SchemaExtensions
-	ePutOriginEndpointPolicy                                                               smithy.SchemaExtensions
-	eResetChannelState                                                                     smithy.SchemaExtensions
-	eResetOriginEndpointState                                                              smithy.SchemaExtensions
-	eTagResource                                                                           smithy.SchemaExtensions
-	eUntagResource                                                                         smithy.SchemaExtensions
-	eUpdateChannel                                                                         smithy.SchemaExtensions
-	eUpdateChannelGroup                                                                    smithy.SchemaExtensions
-	eUpdateOriginEndpoint                                                                  smithy.SchemaExtensions
-	e_mediapackagev2                                                                       smithy.SchemaExtensions
-	eAccessDeniedException                                                                 smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                         smithy.SchemaExtensions
-	eAdMarkerDash                                                                          smithy.SchemaExtensions
-	eAdMarkerDash_BINARY                                                                   smithy.SchemaExtensions
-	eAdMarkerDash_XML                                                                      smithy.SchemaExtensions
-	eAdMarkerHls                                                                           smithy.SchemaExtensions
-	eAdMarkerHls_DATERANGE                                                                 smithy.SchemaExtensions
-	eAdMarkerHls_SCTE35_ENHANCED                                                           smithy.SchemaExtensions
-	e_AttachedMultiviewChannelList                                                         smithy.SchemaExtensions
-	e_AttachedMultiviewChannelList_member                                                  smithy.SchemaExtensions
-	eCdnAuthConfiguration                                                                  smithy.SchemaExtensions
-	eCdnAuthConfiguration_CdnIdentifierSecretArns                                          smithy.SchemaExtensions
-	eCdnAuthConfiguration_SecretsRoleArn                                                   smithy.SchemaExtensions
-	e_CdnIdentifierSecretArn                                                               smithy.SchemaExtensions
-	e_CdnIdentifierSecretArns                                                              smithy.SchemaExtensions
-	e_CdnIdentifierSecretArns_member                                                       smithy.SchemaExtensions
-	eChannelGroupListConfiguration                                                         smithy.SchemaExtensions
-	eChannelGroupListConfiguration_ChannelGroupName                                        smithy.SchemaExtensions
-	eChannelGroupListConfiguration_Arn                                                     smithy.SchemaExtensions
-	eChannelGroupListConfiguration_CreatedAt                                               smithy.SchemaExtensions
-	eChannelGroupListConfiguration_ModifiedAt                                              smithy.SchemaExtensions
-	eChannelGroupListConfiguration_Description                                             smithy.SchemaExtensions
-	e_ChannelGroupsList                                                                    smithy.SchemaExtensions
-	e_ChannelGroupsList_member                                                             smithy.SchemaExtensions
-	e_ChannelList                                                                          smithy.SchemaExtensions
-	e_ChannelList_member                                                                   smithy.SchemaExtensions
-	eChannelListConfiguration                                                              smithy.SchemaExtensions
-	eChannelListConfiguration_Arn                                                          smithy.SchemaExtensions
-	eChannelListConfiguration_ChannelName                                                  smithy.SchemaExtensions
-	eChannelListConfiguration_ChannelGroupName                                             smithy.SchemaExtensions
-	eChannelListConfiguration_CreatedAt                                                    smithy.SchemaExtensions
-	eChannelListConfiguration_ModifiedAt                                                   smithy.SchemaExtensions
-	eChannelListConfiguration_Description                                                  smithy.SchemaExtensions
-	eChannelListConfiguration_InputType                                                    smithy.SchemaExtensions
-	eChannelListConfiguration_OutputLockingMode                                            smithy.SchemaExtensions
-	eChannelListConfiguration_MultiviewConfiguration                                       smithy.SchemaExtensions
-	eChannelListConfiguration_AttachedMultiviewChannels                                    smithy.SchemaExtensions
-	eCmafEncryptionMethod                                                                  smithy.SchemaExtensions
-	eCmafEncryptionMethod_CENC                                                             smithy.SchemaExtensions
-	eCmafEncryptionMethod_CBCS                                                             smithy.SchemaExtensions
-	eConflictException                                                                     smithy.SchemaExtensions
-	eConflictException_Message                                                             smithy.SchemaExtensions
-	eConflictException_ConflictExceptionType                                               smithy.SchemaExtensions
-	eConflictExceptionType                                                                 smithy.SchemaExtensions
-	eConflictExceptionType_RESOURCE_IN_USE                                                 smithy.SchemaExtensions
-	eConflictExceptionType_RESOURCE_ALREADY_EXISTS                                         smithy.SchemaExtensions
-	eConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH                                   smithy.SchemaExtensions
-	eConflictExceptionType_CONFLICTING_OPERATION                                           smithy.SchemaExtensions
-	eContainerType                                                                         smithy.SchemaExtensions
-	eContainerType_TS                                                                      smithy.SchemaExtensions
-	eContainerType_CMAF                                                                    smithy.SchemaExtensions
-	eContainerType_ISM                                                                     smithy.SchemaExtensions
-	eContentKeyPeriodConfiguration                                                         smithy.SchemaExtensions
-	eContentKeyPeriodConfiguration_ContentKeyPeriodTiming                                  smithy.SchemaExtensions
-	eContentKeyPeriodTiming                                                                smithy.SchemaExtensions
-	eContentKeyPeriodTiming_INDEX_ONLY                                                     smithy.SchemaExtensions
-	eContentKeyPeriodTiming_START_END_ONLY                                                 smithy.SchemaExtensions
-	eContentKeyPeriodTiming_INDEX_WITH_START_END                                           smithy.SchemaExtensions
-	eCreateDashManifestConfiguration                                                       smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_ManifestName                                          smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_ManifestWindowSeconds                                 smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_FilterConfiguration                                   smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_MinUpdatePeriodSeconds                                smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_MinBufferTimeSeconds                                  smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_SuggestedPresentationDelaySeconds                     smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_SegmentTemplateFormat                                 smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_PeriodTriggers                                        smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_ScteDash                                              smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_DrmSignaling                                          smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_UtcTiming                                             smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_Profiles                                              smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_BaseUrls                                              smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_ProgramInformation                                    smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_DvbSettings                                           smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_Compactness                                           smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_BandwidthReportingMode                                smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_AudioTimelinePattern                                  smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_SubtitleConfiguration                                 smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_UriPathType                                           smithy.SchemaExtensions
-	eCreateDashManifestConfiguration_AvailabilityStartTimeConfiguration                    smithy.SchemaExtensions
-	e_CreateDashManifests                                                                  smithy.SchemaExtensions
-	e_CreateDashManifests_member                                                           smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration                                                        smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_ManifestName                                           smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_ChildManifestName                                      smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_ScteHls                                                smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_StartTag                                               smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_ManifestWindowSeconds                                  smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds                         smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_FilterConfiguration                                    smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_UrlEncodeChildManifest                                 smithy.SchemaExtensions
-	eCreateHlsManifestConfiguration_UriPathType                                            smithy.SchemaExtensions
-	e_CreateHlsManifests                                                                   smithy.SchemaExtensions
-	e_CreateHlsManifests_member                                                            smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration                                              smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_ManifestName                                 smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_ChildManifestName                            smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_ScteHls                                      smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_StartTag                                     smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds                        smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds               smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_FilterConfiguration                          smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest                       smithy.SchemaExtensions
-	eCreateLowLatencyHlsManifestConfiguration_UriPathType                                  smithy.SchemaExtensions
-	e_CreateLowLatencyHlsManifests                                                         smithy.SchemaExtensions
-	e_CreateLowLatencyHlsManifests_member                                                  smithy.SchemaExtensions
-	eCreateMssManifestConfiguration                                                        smithy.SchemaExtensions
-	eCreateMssManifestConfiguration_ManifestName                                           smithy.SchemaExtensions
-	eCreateMssManifestConfiguration_ManifestWindowSeconds                                  smithy.SchemaExtensions
-	eCreateMssManifestConfiguration_FilterConfiguration                                    smithy.SchemaExtensions
-	eCreateMssManifestConfiguration_ManifestLayout                                         smithy.SchemaExtensions
-	e_CreateMssManifests                                                                   smithy.SchemaExtensions
-	e_CreateMssManifests_member                                                            smithy.SchemaExtensions
-	eCustomAdType                                                                          smithy.SchemaExtensions
-	eCustomAdType_PROGRAM                                                                  smithy.SchemaExtensions
-	eCustomAdType_CHAPTER                                                                  smithy.SchemaExtensions
-	eCustomAdType_UNSCHEDULED_EVENT                                                        smithy.SchemaExtensions
-	eCustomAdType_ALTERNATE_CONTENT_OPPORTUNITY                                            smithy.SchemaExtensions
-	eCustomAdType_NETWORK                                                                  smithy.SchemaExtensions
-	e_CustomAdTypeList                                                                     smithy.SchemaExtensions
-	e_CustomAdTypeList_member                                                              smithy.SchemaExtensions
-	eDashAudioTimelinePattern                                                              smithy.SchemaExtensions
-	eDashAudioTimelinePattern_NONE                                                         smithy.SchemaExtensions
-	eDashAudioTimelinePattern_PATTERNED                                                    smithy.SchemaExtensions
-	eDashAvailabilityStartTimeConfiguration                                                smithy.SchemaExtensions
-	eDashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime                     smithy.SchemaExtensions
-	eDashBandwidthReportingMode                                                            smithy.SchemaExtensions
-	eDashBandwidthReportingMode_AVERAGE                                                    smithy.SchemaExtensions
-	eDashBandwidthReportingMode_MAX                                                        smithy.SchemaExtensions
-	eDashBaseUrl                                                                           smithy.SchemaExtensions
-	eDashBaseUrl_Url                                                                       smithy.SchemaExtensions
-	eDashBaseUrl_ServiceLocation                                                           smithy.SchemaExtensions
-	eDashBaseUrl_DvbPriority                                                               smithy.SchemaExtensions
-	eDashBaseUrl_DvbWeight                                                                 smithy.SchemaExtensions
-	e_DashBaseUrls                                                                         smithy.SchemaExtensions
-	e_DashBaseUrls_member                                                                  smithy.SchemaExtensions
-	eDashCompactness                                                                       smithy.SchemaExtensions
-	eDashCompactness_STANDARD                                                              smithy.SchemaExtensions
-	eDashCompactness_NONE                                                                  smithy.SchemaExtensions
-	eDashDrmSignaling                                                                      smithy.SchemaExtensions
-	eDashDrmSignaling_INDIVIDUAL                                                           smithy.SchemaExtensions
-	eDashDrmSignaling_REFERENCED                                                           smithy.SchemaExtensions
-	e_DashDvbErrorMetrics                                                                  smithy.SchemaExtensions
-	e_DashDvbErrorMetrics_member                                                           smithy.SchemaExtensions
-	eDashDvbFontDownload                                                                   smithy.SchemaExtensions
-	eDashDvbFontDownload_Url                                                               smithy.SchemaExtensions
-	eDashDvbFontDownload_MimeType                                                          smithy.SchemaExtensions
-	eDashDvbFontDownload_FontFamily                                                        smithy.SchemaExtensions
-	eDashDvbMetricsReporting                                                               smithy.SchemaExtensions
-	eDashDvbMetricsReporting_ReportingUrl                                                  smithy.SchemaExtensions
-	eDashDvbMetricsReporting_Probability                                                   smithy.SchemaExtensions
-	eDashDvbSettings                                                                       smithy.SchemaExtensions
-	eDashDvbSettings_FontDownload                                                          smithy.SchemaExtensions
-	eDashDvbSettings_ErrorMetrics                                                          smithy.SchemaExtensions
-	eDashPeriodTrigger                                                                     smithy.SchemaExtensions
-	eDashPeriodTrigger_AVAILS                                                              smithy.SchemaExtensions
-	eDashPeriodTrigger_DRM_KEY_ROTATION                                                    smithy.SchemaExtensions
-	eDashPeriodTrigger_SOURCE_CHANGES                                                      smithy.SchemaExtensions
-	eDashPeriodTrigger_SOURCE_DISRUPTIONS                                                  smithy.SchemaExtensions
-	eDashPeriodTrigger_NONE                                                                smithy.SchemaExtensions
-	e_DashPeriodTriggers                                                                   smithy.SchemaExtensions
-	e_DashPeriodTriggers_member                                                            smithy.SchemaExtensions
-	eDashProfile                                                                           smithy.SchemaExtensions
-	eDashProfile_DVB_DASH                                                                  smithy.SchemaExtensions
-	e_DashProfiles                                                                         smithy.SchemaExtensions
-	e_DashProfiles_member                                                                  smithy.SchemaExtensions
-	eDashProgramInformation                                                                smithy.SchemaExtensions
-	eDashProgramInformation_Title                                                          smithy.SchemaExtensions
-	eDashProgramInformation_Source                                                         smithy.SchemaExtensions
-	eDashProgramInformation_Copyright                                                      smithy.SchemaExtensions
-	eDashProgramInformation_LanguageCode                                                   smithy.SchemaExtensions
-	eDashProgramInformation_MoreInformationUrl                                             smithy.SchemaExtensions
-	eDashSegmentTemplateFormat                                                             smithy.SchemaExtensions
-	eDashSegmentTemplateFormat_NUMBER_WITH_TIMELINE                                        smithy.SchemaExtensions
-	eDashSubtitleConfiguration                                                             smithy.SchemaExtensions
-	eDashSubtitleConfiguration_TtmlConfiguration                                           smithy.SchemaExtensions
-	eDashTtmlConfiguration                                                                 smithy.SchemaExtensions
-	eDashTtmlConfiguration_TtmlProfile                                                     smithy.SchemaExtensions
-	eDashTtmlProfile                                                                       smithy.SchemaExtensions
-	eDashTtmlProfile_IMSC_1                                                                smithy.SchemaExtensions
-	eDashTtmlProfile_EBU_TT_D_101                                                          smithy.SchemaExtensions
-	eDashUtcTiming                                                                         smithy.SchemaExtensions
-	eDashUtcTiming_TimingMode                                                              smithy.SchemaExtensions
-	eDashUtcTiming_TimingSource                                                            smithy.SchemaExtensions
-	eDashUtcTimingMode                                                                     smithy.SchemaExtensions
-	eDashUtcTimingMode_HTTP_HEAD                                                           smithy.SchemaExtensions
-	eDashUtcTimingMode_HTTP_ISO                                                            smithy.SchemaExtensions
-	eDashUtcTimingMode_HTTP_XSDATE                                                         smithy.SchemaExtensions
-	eDashUtcTimingMode_UTC_DIRECT                                                          smithy.SchemaExtensions
-	eDestination                                                                           smithy.SchemaExtensions
-	eDestination_S3Destination                                                             smithy.SchemaExtensions
-	eDrmSystem                                                                             smithy.SchemaExtensions
-	eDrmSystem_CLEAR_KEY_AES_128                                                           smithy.SchemaExtensions
-	eDrmSystem_FAIRPLAY                                                                    smithy.SchemaExtensions
-	eDrmSystem_PLAYREADY                                                                   smithy.SchemaExtensions
-	eDrmSystem_WIDEVINE                                                                    smithy.SchemaExtensions
-	eDrmSystem_IRDETO                                                                      smithy.SchemaExtensions
-	e_DrmSystems                                                                           smithy.SchemaExtensions
-	e_DrmSystems_member                                                                    smithy.SchemaExtensions
-	eEncryption                                                                            smithy.SchemaExtensions
-	eEncryption_ConstantInitializationVector                                               smithy.SchemaExtensions
-	eEncryption_EncryptionMethod                                                           smithy.SchemaExtensions
-	eEncryption_KeyRotationIntervalSeconds                                                 smithy.SchemaExtensions
-	eEncryption_CmafExcludeSegmentDrmMetadata                                              smithy.SchemaExtensions
-	eEncryption_SpekeKeyProvider                                                           smithy.SchemaExtensions
-	eEncryptionContractConfiguration                                                       smithy.SchemaExtensions
-	eEncryptionContractConfiguration_PresetSpeke20Audio                                    smithy.SchemaExtensions
-	eEncryptionContractConfiguration_PresetSpeke20Video                                    smithy.SchemaExtensions
-	eEncryptionMethod                                                                      smithy.SchemaExtensions
-	eEncryptionMethod_TsEncryptionMethod                                                   smithy.SchemaExtensions
-	eEncryptionMethod_CmafEncryptionMethod                                                 smithy.SchemaExtensions
-	eEncryptionMethod_IsmEncryptionMethod                                                  smithy.SchemaExtensions
-	eEndpointErrorCondition                                                                smithy.SchemaExtensions
-	eEndpointErrorCondition_STALE_MANIFEST                                                 smithy.SchemaExtensions
-	eEndpointErrorCondition_INCOMPLETE_MANIFEST                                            smithy.SchemaExtensions
-	eEndpointErrorCondition_MISSING_DRM_KEY                                                smithy.SchemaExtensions
-	eEndpointErrorCondition_SLATE_INPUT                                                    smithy.SchemaExtensions
-	e_EndpointErrorConditions                                                              smithy.SchemaExtensions
-	e_EndpointErrorConditions_member                                                       smithy.SchemaExtensions
-	e_EntityTag                                                                            smithy.SchemaExtensions
-	eFilterConfiguration                                                                   smithy.SchemaExtensions
-	eFilterConfiguration_ManifestFilter                                                    smithy.SchemaExtensions
-	eFilterConfiguration_DrmSettings                                                       smithy.SchemaExtensions
-	eFilterConfiguration_Start                                                             smithy.SchemaExtensions
-	eFilterConfiguration_End                                                               smithy.SchemaExtensions
-	eFilterConfiguration_TimeDelaySeconds                                                  smithy.SchemaExtensions
-	eFilterConfiguration_ClipStartTime                                                     smithy.SchemaExtensions
-	eFilterConfiguration_Multiview                                                         smithy.SchemaExtensions
-	eForceEndpointErrorConfiguration                                                       smithy.SchemaExtensions
-	eForceEndpointErrorConfiguration_EndpointErrorConditions                               smithy.SchemaExtensions
-	eGetDashManifestConfiguration                                                          smithy.SchemaExtensions
-	eGetDashManifestConfiguration_ManifestName                                             smithy.SchemaExtensions
-	eGetDashManifestConfiguration_Url                                                      smithy.SchemaExtensions
-	eGetDashManifestConfiguration_ManifestWindowSeconds                                    smithy.SchemaExtensions
-	eGetDashManifestConfiguration_FilterConfiguration                                      smithy.SchemaExtensions
-	eGetDashManifestConfiguration_MinUpdatePeriodSeconds                                   smithy.SchemaExtensions
-	eGetDashManifestConfiguration_MinBufferTimeSeconds                                     smithy.SchemaExtensions
-	eGetDashManifestConfiguration_SuggestedPresentationDelaySeconds                        smithy.SchemaExtensions
-	eGetDashManifestConfiguration_SegmentTemplateFormat                                    smithy.SchemaExtensions
-	eGetDashManifestConfiguration_PeriodTriggers                                           smithy.SchemaExtensions
-	eGetDashManifestConfiguration_ScteDash                                                 smithy.SchemaExtensions
-	eGetDashManifestConfiguration_DrmSignaling                                             smithy.SchemaExtensions
-	eGetDashManifestConfiguration_UtcTiming                                                smithy.SchemaExtensions
-	eGetDashManifestConfiguration_Profiles                                                 smithy.SchemaExtensions
-	eGetDashManifestConfiguration_BaseUrls                                                 smithy.SchemaExtensions
-	eGetDashManifestConfiguration_ProgramInformation                                       smithy.SchemaExtensions
-	eGetDashManifestConfiguration_DvbSettings                                              smithy.SchemaExtensions
-	eGetDashManifestConfiguration_Compactness                                              smithy.SchemaExtensions
-	eGetDashManifestConfiguration_BandwidthReportingMode                                   smithy.SchemaExtensions
-	eGetDashManifestConfiguration_AudioTimelinePattern                                     smithy.SchemaExtensions
-	eGetDashManifestConfiguration_SubtitleConfiguration                                    smithy.SchemaExtensions
-	eGetDashManifestConfiguration_UriPathType                                              smithy.SchemaExtensions
-	eGetDashManifestConfiguration_AvailabilityStartTimeConfiguration                       smithy.SchemaExtensions
-	e_GetDashManifests                                                                     smithy.SchemaExtensions
-	e_GetDashManifests_member                                                              smithy.SchemaExtensions
-	eGetHlsManifestConfiguration                                                           smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_ManifestName                                              smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_Url                                                       smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_ChildManifestName                                         smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_ManifestWindowSeconds                                     smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds                            smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_ScteHls                                                   smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_FilterConfiguration                                       smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_StartTag                                                  smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_UrlEncodeChildManifest                                    smithy.SchemaExtensions
-	eGetHlsManifestConfiguration_UriPathType                                               smithy.SchemaExtensions
-	e_GetHlsManifests                                                                      smithy.SchemaExtensions
-	e_GetHlsManifests_member                                                               smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration                                                 smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_ManifestName                                    smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_Url                                             smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_ChildManifestName                               smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds                           smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds                  smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_ScteHls                                         smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_FilterConfiguration                             smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_StartTag                                        smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest                          smithy.SchemaExtensions
-	eGetLowLatencyHlsManifestConfiguration_UriPathType                                     smithy.SchemaExtensions
-	e_GetLowLatencyHlsManifests                                                            smithy.SchemaExtensions
-	e_GetLowLatencyHlsManifests_member                                                     smithy.SchemaExtensions
-	eGetMssManifestConfiguration                                                           smithy.SchemaExtensions
-	eGetMssManifestConfiguration_ManifestName                                              smithy.SchemaExtensions
-	eGetMssManifestConfiguration_Url                                                       smithy.SchemaExtensions
-	eGetMssManifestConfiguration_FilterConfiguration                                       smithy.SchemaExtensions
-	eGetMssManifestConfiguration_ManifestWindowSeconds                                     smithy.SchemaExtensions
-	eGetMssManifestConfiguration_ManifestLayout                                            smithy.SchemaExtensions
-	e_GetMssManifests                                                                      smithy.SchemaExtensions
-	e_GetMssManifests_member                                                               smithy.SchemaExtensions
-	eHarvestedDashManifest                                                                 smithy.SchemaExtensions
-	eHarvestedDashManifest_ManifestName                                                    smithy.SchemaExtensions
-	e_HarvestedDashManifestsList                                                           smithy.SchemaExtensions
-	e_HarvestedDashManifestsList_member                                                    smithy.SchemaExtensions
-	eHarvestedHlsManifest                                                                  smithy.SchemaExtensions
-	eHarvestedHlsManifest_ManifestName                                                     smithy.SchemaExtensions
-	e_HarvestedHlsManifestsList                                                            smithy.SchemaExtensions
-	e_HarvestedHlsManifestsList_member                                                     smithy.SchemaExtensions
-	eHarvestedLowLatencyHlsManifest                                                        smithy.SchemaExtensions
-	eHarvestedLowLatencyHlsManifest_ManifestName                                           smithy.SchemaExtensions
-	e_HarvestedLowLatencyHlsManifestsList                                                  smithy.SchemaExtensions
-	e_HarvestedLowLatencyHlsManifestsList_member                                           smithy.SchemaExtensions
-	eHarvestedManifests                                                                    smithy.SchemaExtensions
-	eHarvestedManifests_HlsManifests                                                       smithy.SchemaExtensions
-	eHarvestedManifests_DashManifests                                                      smithy.SchemaExtensions
-	eHarvestedManifests_LowLatencyHlsManifests                                             smithy.SchemaExtensions
-	eHarvesterScheduleConfiguration                                                        smithy.SchemaExtensions
-	eHarvesterScheduleConfiguration_StartTime                                              smithy.SchemaExtensions
-	eHarvesterScheduleConfiguration_EndTime                                                smithy.SchemaExtensions
-	eHarvestJob                                                                            smithy.SchemaExtensions
-	eHarvestJob_ChannelGroupName                                                           smithy.SchemaExtensions
-	eHarvestJob_ChannelName                                                                smithy.SchemaExtensions
-	eHarvestJob_OriginEndpointName                                                         smithy.SchemaExtensions
-	eHarvestJob_Destination                                                                smithy.SchemaExtensions
-	eHarvestJob_HarvestJobName                                                             smithy.SchemaExtensions
-	eHarvestJob_HarvestedManifests                                                         smithy.SchemaExtensions
-	eHarvestJob_Description                                                                smithy.SchemaExtensions
-	eHarvestJob_ScheduleConfiguration                                                      smithy.SchemaExtensions
-	eHarvestJob_Arn                                                                        smithy.SchemaExtensions
-	eHarvestJob_CreatedAt                                                                  smithy.SchemaExtensions
-	eHarvestJob_ModifiedAt                                                                 smithy.SchemaExtensions
-	eHarvestJob_Status                                                                     smithy.SchemaExtensions
-	eHarvestJob_ErrorMessage                                                               smithy.SchemaExtensions
-	eHarvestJob_ETag                                                                       smithy.SchemaExtensions
-	e_HarvestJobsList                                                                      smithy.SchemaExtensions
-	e_HarvestJobsList_member                                                               smithy.SchemaExtensions
-	eHarvestJobStatus                                                                      smithy.SchemaExtensions
-	eHarvestJobStatus_QUEUED                                                               smithy.SchemaExtensions
-	eHarvestJobStatus_IN_PROGRESS                                                          smithy.SchemaExtensions
-	eHarvestJobStatus_CANCELLED                                                            smithy.SchemaExtensions
-	eHarvestJobStatus_COMPLETED                                                            smithy.SchemaExtensions
-	eHarvestJobStatus_FAILED                                                               smithy.SchemaExtensions
-	e_IdempotencyToken                                                                     smithy.SchemaExtensions
-	eIngestEndpoint                                                                        smithy.SchemaExtensions
-	eIngestEndpoint_Id                                                                     smithy.SchemaExtensions
-	eIngestEndpoint_Url                                                                    smithy.SchemaExtensions
-	e_IngestEndpointList                                                                   smithy.SchemaExtensions
-	e_IngestEndpointList_member                                                            smithy.SchemaExtensions
-	eInputSwitchConfiguration                                                              smithy.SchemaExtensions
-	eInputSwitchConfiguration_MQCSInputSwitching                                           smithy.SchemaExtensions
-	eInputSwitchConfiguration_PreferredInput                                               smithy.SchemaExtensions
-	eInputType                                                                             smithy.SchemaExtensions
-	eInputType_HLS                                                                         smithy.SchemaExtensions
-	eInputType_CMAF                                                                        smithy.SchemaExtensions
-	eInputType_MULTIVIEW                                                                   smithy.SchemaExtensions
-	eInternalServerException                                                               smithy.SchemaExtensions
-	eInternalServerException_Message                                                       smithy.SchemaExtensions
-	eIsmEncryptionMethod                                                                   smithy.SchemaExtensions
-	eIsmEncryptionMethod_CENC                                                              smithy.SchemaExtensions
-	eListDashManifestConfiguration                                                         smithy.SchemaExtensions
-	eListDashManifestConfiguration_ManifestName                                            smithy.SchemaExtensions
-	eListDashManifestConfiguration_Url                                                     smithy.SchemaExtensions
-	e_ListDashManifests                                                                    smithy.SchemaExtensions
-	e_ListDashManifests_member                                                             smithy.SchemaExtensions
-	eListHlsManifestConfiguration                                                          smithy.SchemaExtensions
-	eListHlsManifestConfiguration_ManifestName                                             smithy.SchemaExtensions
-	eListHlsManifestConfiguration_ChildManifestName                                        smithy.SchemaExtensions
-	eListHlsManifestConfiguration_Url                                                      smithy.SchemaExtensions
-	e_ListHlsManifests                                                                     smithy.SchemaExtensions
-	e_ListHlsManifests_member                                                              smithy.SchemaExtensions
-	eListLowLatencyHlsManifestConfiguration                                                smithy.SchemaExtensions
-	eListLowLatencyHlsManifestConfiguration_ManifestName                                   smithy.SchemaExtensions
-	eListLowLatencyHlsManifestConfiguration_ChildManifestName                              smithy.SchemaExtensions
-	eListLowLatencyHlsManifestConfiguration_Url                                            smithy.SchemaExtensions
-	e_ListLowLatencyHlsManifests                                                           smithy.SchemaExtensions
-	e_ListLowLatencyHlsManifests_member                                                    smithy.SchemaExtensions
-	eListMssManifestConfiguration                                                          smithy.SchemaExtensions
-	eListMssManifestConfiguration_ManifestName                                             smithy.SchemaExtensions
-	eListMssManifestConfiguration_Url                                                      smithy.SchemaExtensions
-	e_ListMssManifests                                                                     smithy.SchemaExtensions
-	e_ListMssManifests_member                                                              smithy.SchemaExtensions
-	e_ListResourceMaxResults                                                               smithy.SchemaExtensions
-	e_ManifestName                                                                         smithy.SchemaExtensions
-	eMssManifestLayout                                                                     smithy.SchemaExtensions
-	eMssManifestLayout_FULL                                                                smithy.SchemaExtensions
-	eMssManifestLayout_COMPACT                                                             smithy.SchemaExtensions
-	eMultiviewConfiguration                                                                smithy.SchemaExtensions
-	eMultiviewConfiguration_AvailableSources                                               smithy.SchemaExtensions
-	eMultiviewConfiguration_AvailableLayouts                                               smithy.SchemaExtensions
-	eMultiviewFilterConfiguration                                                          smithy.SchemaExtensions
-	eMultiviewFilterConfiguration_Layout                                                   smithy.SchemaExtensions
-	eMultiviewFilterConfiguration_Sources                                                  smithy.SchemaExtensions
-	e_MultiviewLayoutList                                                                  smithy.SchemaExtensions
-	e_MultiviewLayoutList_member                                                           smithy.SchemaExtensions
-	eMultiviewLayoutType                                                                   smithy.SchemaExtensions
-	eMultiviewLayoutType_LAYOUT_2EH                                                        smithy.SchemaExtensions
-	eMultiviewLayoutType_LAYOUT_2PL                                                        smithy.SchemaExtensions
-	eMultiviewLayoutType_LAYOUT_3EL                                                        smithy.SchemaExtensions
-	eMultiviewLayoutType_LAYOUT_3PL                                                        smithy.SchemaExtensions
-	eMultiviewLayoutType_LAYOUT_4E                                                         smithy.SchemaExtensions
-	eMultiviewLayoutType_LAYOUT_4PL                                                        smithy.SchemaExtensions
-	e_MultiviewSourceList                                                                  smithy.SchemaExtensions
-	e_MultiviewSourceList_member                                                           smithy.SchemaExtensions
-	eOriginEndpointListConfiguration                                                       smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_Arn                                                   smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_ChannelGroupName                                      smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_ChannelName                                           smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_OriginEndpointName                                    smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_ContainerType                                         smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_Description                                           smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_CreatedAt                                             smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_ModifiedAt                                            smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_HlsManifests                                          smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_LowLatencyHlsManifests                                smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_DashManifests                                         smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_MssManifests                                          smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_ForceEndpointErrorConfiguration                       smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_UriSeparator                                          smithy.SchemaExtensions
-	eOriginEndpointListConfiguration_StreamNameOutputMode                                  smithy.SchemaExtensions
-	e_OriginEndpointsList                                                                  smithy.SchemaExtensions
-	e_OriginEndpointsList_member                                                           smithy.SchemaExtensions
-	eOutputHeaderConfiguration                                                             smithy.SchemaExtensions
-	eOutputHeaderConfiguration_PublishMQCS                                                 smithy.SchemaExtensions
-	eOutputLockingMode                                                                     smithy.SchemaExtensions
-	eOutputLockingMode_EPOCH_LOCKED                                                        smithy.SchemaExtensions
-	eOutputLockingMode_NON_EPOCH_LOCKED                                                    smithy.SchemaExtensions
-	eOutputTimestampMode                                                                   smithy.SchemaExtensions
-	eOutputTimestampMode_PASSTHROUGH                                                       smithy.SchemaExtensions
-	eOutputTimestampMode_REBASED_TO_CHANNEL_START                                          smithy.SchemaExtensions
-	e_PolicyText                                                                           smithy.SchemaExtensions
-	ePresetSpeke20Audio                                                                    smithy.SchemaExtensions
-	ePresetSpeke20Audio_PRESET_AUDIO_1                                                     smithy.SchemaExtensions
-	ePresetSpeke20Audio_PRESET_AUDIO_2                                                     smithy.SchemaExtensions
-	ePresetSpeke20Audio_PRESET_AUDIO_3                                                     smithy.SchemaExtensions
-	ePresetSpeke20Audio_SHARED                                                             smithy.SchemaExtensions
-	ePresetSpeke20Audio_UNENCRYPTED                                                        smithy.SchemaExtensions
-	ePresetSpeke20Video                                                                    smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_1                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_2                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_3                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_4                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_5                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_6                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_7                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_PRESET_VIDEO_8                                                     smithy.SchemaExtensions
-	ePresetSpeke20Video_SHARED                                                             smithy.SchemaExtensions
-	ePresetSpeke20Video_UNENCRYPTED                                                        smithy.SchemaExtensions
-	e_ResourceDescription                                                                  smithy.SchemaExtensions
-	e_ResourceName                                                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                                             smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                                     smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceTypeNotFound                                        smithy.SchemaExtensions
-	eResourceTypeNotFound                                                                  smithy.SchemaExtensions
-	eResourceTypeNotFound_CHANNEL_GROUP                                                    smithy.SchemaExtensions
-	eResourceTypeNotFound_CHANNEL                                                          smithy.SchemaExtensions
-	eResourceTypeNotFound_ORIGIN_ENDPOINT                                                  smithy.SchemaExtensions
-	eResourceTypeNotFound_HARVEST_JOB                                                      smithy.SchemaExtensions
-	e_S3BucketName                                                                         smithy.SchemaExtensions
-	eS3DestinationConfig                                                                   smithy.SchemaExtensions
-	eS3DestinationConfig_BucketName                                                        smithy.SchemaExtensions
-	eS3DestinationConfig_DestinationPath                                                   smithy.SchemaExtensions
-	e_S3DestinationPath                                                                    smithy.SchemaExtensions
-	eScte                                                                                  smithy.SchemaExtensions
-	eScte_ScteFilter                                                                       smithy.SchemaExtensions
-	eScte_ScteInSegments                                                                   smithy.SchemaExtensions
-	eScte_CustomAdTypes                                                                    smithy.SchemaExtensions
-	eScteDash                                                                              smithy.SchemaExtensions
-	eScteDash_AdMarkerDash                                                                 smithy.SchemaExtensions
-	eScteDash_ScteInManifests                                                              smithy.SchemaExtensions
-	eScteFilter                                                                            smithy.SchemaExtensions
-	eScteFilter_SPLICE_INSERT                                                              smithy.SchemaExtensions
-	eScteFilter_BREAK                                                                      smithy.SchemaExtensions
-	eScteFilter_PROVIDER_ADVERTISEMENT                                                     smithy.SchemaExtensions
-	eScteFilter_DISTRIBUTOR_ADVERTISEMENT                                                  smithy.SchemaExtensions
-	eScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY                                             smithy.SchemaExtensions
-	eScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY                                          smithy.SchemaExtensions
-	eScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY                                     smithy.SchemaExtensions
-	eScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY                                  smithy.SchemaExtensions
-	eScteFilter_PROGRAM                                                                    smithy.SchemaExtensions
-	eScteFilter_CHAPTER                                                                    smithy.SchemaExtensions
-	eScteFilter_UNSCHEDULED_EVENT                                                          smithy.SchemaExtensions
-	eScteFilter_ALTERNATE_CONTENT_OPPORTUNITY                                              smithy.SchemaExtensions
-	eScteFilter_NETWORK                                                                    smithy.SchemaExtensions
-	eScteFilter_PROVIDER_PROMO                                                             smithy.SchemaExtensions
-	eScteFilter_DISTRIBUTOR_PROMO                                                          smithy.SchemaExtensions
-	eScteFilter_PROVIDER_AD_BLOCK                                                          smithy.SchemaExtensions
-	eScteFilter_DISTRIBUTOR_AD_BLOCK                                                       smithy.SchemaExtensions
-	eScteFilter_CONTENT_IDENTIFICATION                                                     smithy.SchemaExtensions
-	eScteFilter_CALL_AD_SERVER                                                             smithy.SchemaExtensions
-	e_ScteFilterList                                                                       smithy.SchemaExtensions
-	e_ScteFilterList_member                                                                smithy.SchemaExtensions
-	eScteHls                                                                               smithy.SchemaExtensions
-	eScteHls_AdMarkerHls                                                                   smithy.SchemaExtensions
-	eScteHls_ScteInManifests                                                               smithy.SchemaExtensions
-	eScteInManifests                                                                       smithy.SchemaExtensions
-	eScteInManifests_ALL                                                                   smithy.SchemaExtensions
-	eScteInManifests_MATCHES_FILTER                                                        smithy.SchemaExtensions
-	eScteInSegments                                                                        smithy.SchemaExtensions
-	eScteInSegments_NONE                                                                   smithy.SchemaExtensions
-	eScteInSegments_ALL                                                                    smithy.SchemaExtensions
-	eScteInSegments_MATCHES_FILTER                                                         smithy.SchemaExtensions
-	eSegment                                                                               smithy.SchemaExtensions
-	eSegment_SegmentDurationSeconds                                                        smithy.SchemaExtensions
-	eSegment_SegmentName                                                                   smithy.SchemaExtensions
-	eSegment_TsUseAudioRenditionGroup                                                      smithy.SchemaExtensions
-	eSegment_IncludeIframeOnlyStreams                                                      smithy.SchemaExtensions
-	eSegment_TsIncludeDvbSubtitles                                                         smithy.SchemaExtensions
-	eSegment_Scte                                                                          smithy.SchemaExtensions
-	eSegment_Encryption                                                                    smithy.SchemaExtensions
-	eSegment_OutputTimestampMode                                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                                 smithy.SchemaExtensions
-	eSpekeKeyProvider                                                                      smithy.SchemaExtensions
-	eSpekeKeyProvider_EncryptionContractConfiguration                                      smithy.SchemaExtensions
-	eSpekeKeyProvider_ResourceId                                                           smithy.SchemaExtensions
-	eSpekeKeyProvider_DrmSystems                                                           smithy.SchemaExtensions
-	eSpekeKeyProvider_RoleArn                                                              smithy.SchemaExtensions
-	eSpekeKeyProvider_Url                                                                  smithy.SchemaExtensions
-	eSpekeKeyProvider_CertificateArn                                                       smithy.SchemaExtensions
-	eSpekeKeyProvider_SpekeVersion                                                         smithy.SchemaExtensions
-	eSpekeKeyProvider_ContentKeyPeriodConfiguration                                        smithy.SchemaExtensions
-	eSpekeVersion                                                                          smithy.SchemaExtensions
-	eSpekeVersion_V2_0                                                                     smithy.SchemaExtensions
-	eSpekeVersion_V2_1                                                                     smithy.SchemaExtensions
-	eStartTag                                                                              smithy.SchemaExtensions
-	eStartTag_TimeOffset                                                                   smithy.SchemaExtensions
-	eStartTag_Precise                                                                      smithy.SchemaExtensions
-	eStreamNameOutputMode                                                                  smithy.SchemaExtensions
-	eStreamNameOutputMode_INDEX                                                            smithy.SchemaExtensions
-	eStreamNameOutputMode_PASSTHROUGH_NAME                                                 smithy.SchemaExtensions
-	e_TagArn                                                                               smithy.SchemaExtensions
-	e_TagKey                                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                                    smithy.SchemaExtensions
-	e_TagMap                                                                               smithy.SchemaExtensions
-	e_TagMap_key                                                                           smithy.SchemaExtensions
-	e_TagMap_value                                                                         smithy.SchemaExtensions
-	e_TagValue                                                                             smithy.SchemaExtensions
-	eThrottlingException                                                                   smithy.SchemaExtensions
-	eThrottlingException_Message                                                           smithy.SchemaExtensions
-	eTsEncryptionMethod                                                                    smithy.SchemaExtensions
-	eTsEncryptionMethod_AES_128                                                            smithy.SchemaExtensions
-	eTsEncryptionMethod_SAMPLE_AES                                                         smithy.SchemaExtensions
-	eUriPathType                                                                           smithy.SchemaExtensions
-	eUriPathType_LEAF                                                                      smithy.SchemaExtensions
-	eUriPathType_ROOT                                                                      smithy.SchemaExtensions
-	eUriSeparator                                                                          smithy.SchemaExtensions
-	eUriSeparator_UNDERSCORE                                                               smithy.SchemaExtensions
-	eUriSeparator_HYPHEN                                                                   smithy.SchemaExtensions
-	eValidationException                                                                   smithy.SchemaExtensions
-	eValidationException_Message                                                           smithy.SchemaExtensions
-	eValidationException_ValidationExceptionType                                           smithy.SchemaExtensions
-	eValidationExceptionType                                                               smithy.SchemaExtensions
-	eValidationExceptionType_CONTAINER_TYPE_IMMUTABLE                                      smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_PAGINATION_TOKEN                                      smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS                                smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_POLICY                                                smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_ROLE_ARN                                              smithy.SchemaExtensions
-	eValidationExceptionType_MANIFEST_NAME_COLLISION                                       smithy.SchemaExtensions
-	eValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH                     smithy.SchemaExtensions
-	eValidationExceptionType_CENC_IV_INCOMPATIBLE                                          smithy.SchemaExtensions
-	eValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE      smithy.SchemaExtensions
-	eValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE           smithy.SchemaExtensions
-	eValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED                               smithy.SchemaExtensions
-	eValidationExceptionType_ENCRYPTION_CONTRACT_SHARED                                    smithy.SchemaExtensions
-	eValidationExceptionType_NUM_MANIFESTS_LOW                                             smithy.SchemaExtensions
-	eValidationExceptionType_NUM_MANIFESTS_HIGH                                            smithy.SchemaExtensions
-	eValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE                             smithy.SchemaExtensions
-	eValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE                    smithy.SchemaExtensions
-	eValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE                                        smithy.SchemaExtensions
-	eValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE                                  smithy.SchemaExtensions
-	eValidationExceptionType_ROLE_ARN_INVALID_FORMAT                                       smithy.SchemaExtensions
-	eValidationExceptionType_URL_INVALID                                                   smithy.SchemaExtensions
-	eValidationExceptionType_URL_SCHEME                                                    smithy.SchemaExtensions
-	eValidationExceptionType_URL_USER_INFO                                                 smithy.SchemaExtensions
-	eValidationExceptionType_URL_PORT                                                      smithy.SchemaExtensions
-	eValidationExceptionType_URL_UNKNOWN_HOST                                              smithy.SchemaExtensions
-	eValidationExceptionType_URL_LOCAL_ADDRESS                                             smithy.SchemaExtensions
-	eValidationExceptionType_URL_LOOPBACK_ADDRESS                                          smithy.SchemaExtensions
-	eValidationExceptionType_URL_LINK_LOCAL_ADDRESS                                        smithy.SchemaExtensions
-	eValidationExceptionType_URL_MULTICAST_ADDRESS                                         smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_INVALID                                                smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_MISSING                                                smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_MIN_VALUE                                              smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_MAX_VALUE                                              smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_MIN_LENGTH                                             smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_MAX_LENGTH                                             smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_INVALID_ENUM_VALUE                                     smithy.SchemaExtensions
-	eValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN                                 smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_MANIFEST_FILTER                                       smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_DRM_SETTINGS                                          smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_TIME_DELAY_SECONDS                                    smithy.SchemaExtensions
-	eValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME                              smithy.SchemaExtensions
-	eValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST                          smithy.SchemaExtensions
-	eValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE                                smithy.SchemaExtensions
-	eValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE                                  smithy.SchemaExtensions
-	eValidationExceptionType_TIMING_SOURCE_MISSING                                         smithy.SchemaExtensions
-	eValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION                   smithy.SchemaExtensions
-	eValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES         smithy.SchemaExtensions
-	eValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS              smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION smithy.SchemaExtensions
-	eValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY                        smithy.SchemaExtensions
-	eValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION         smithy.SchemaExtensions
-	eValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT                      smithy.SchemaExtensions
-	eValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS                             smithy.SchemaExtensions
-	eValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION                       smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_HARVEST_JOB_DURATION                                  smithy.SchemaExtensions
-	eValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE              smithy.SchemaExtensions
-	eValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION                 smithy.SchemaExtensions
-	eValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED              smithy.SchemaExtensions
-	eValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END                             smithy.SchemaExtensions
-	eValidationExceptionType_START_TAG_TIME_OFFSET_INVALID                                 smithy.SchemaExtensions
-	eValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION              smithy.SchemaExtensions
-	eValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE                  smithy.SchemaExtensions
-	eValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION                   smithy.SchemaExtensions
-	eValidationExceptionType_INCOMPATIBLE_XML_ENCODING                                     smithy.SchemaExtensions
-	eValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING               smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION          smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION      smithy.SchemaExtensions
-	eValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST                           smithy.SchemaExtensions
-	eValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST                         smithy.SchemaExtensions
-	eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST                          smithy.SchemaExtensions
-	eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST                       smithy.SchemaExtensions
-	eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST                         smithy.SchemaExtensions
-	eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE                                  smithy.SchemaExtensions
-	eValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION                               smithy.SchemaExtensions
-	eValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED                                 smithy.SchemaExtensions
-	eValidationExceptionType_GET_SECRET_VALUE_DENIED                                       smithy.SchemaExtensions
-	eValidationExceptionType_DESCRIBE_SECRET_DENIED                                        smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_SECRET_FORMAT                                         smithy.SchemaExtensions
-	eValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR                              smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_SECRET_KEY                                            smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_SECRET_VALUE                                          smithy.SchemaExtensions
-	eValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND                                 smithy.SchemaExtensions
-	eValidationExceptionType_DECRYPT_SECRET_FAILED                                         smithy.SchemaExtensions
-	eValidationExceptionType_TOO_MANY_SECRETS                                              smithy.SchemaExtensions
-	eValidationExceptionType_DUPLICATED_SECRET                                             smithy.SchemaExtensions
-	eValidationExceptionType_MALFORMED_SECRET_ARN                                          smithy.SchemaExtensions
-	eValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT                                 smithy.SchemaExtensions
-	eValidationExceptionType_SECRET_FROM_DIFFERENT_REGION                                  smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_SECRET                                                smithy.SchemaExtensions
-	eValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION                                   smithy.SchemaExtensions
-	eValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND                                smithy.SchemaExtensions
-	eValidationExceptionType_CERTIFICATE_ACCESS_DENIED                                     smithy.SchemaExtensions
-	eValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED                                   smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_CERTIFICATE_STATUS                                    smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM                             smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM                       smithy.SchemaExtensions
-	eValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME                               smithy.SchemaExtensions
-	eValidationExceptionType_INVALID_ARN                                                   smithy.SchemaExtensions
-	eValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION                       smithy.SchemaExtensions
-	eValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION                         smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE                smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE             smithy.SchemaExtensions
-	eValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE                               smithy.SchemaExtensions
-	eValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION      smithy.SchemaExtensions
-	eValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE             smithy.SchemaExtensions
-	eValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE                             smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED                              smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED                           smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND                                    smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE                           smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED                          smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST                     smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST                        smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER                       smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION                smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG                           smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB                         smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED                                   smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE                                    smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT                                    smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED                            smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED                           smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED                        smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS                          smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG                            smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS                 smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED                    smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION                    smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED                             smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER                 smithy.SchemaExtensions
-	eValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION                smithy.SchemaExtensions
-	eValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1                 smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED                    smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE                         smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE                         smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH                        smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED                       smithy.SchemaExtensions
-	eValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED               smithy.SchemaExtensions
-	eCancelHarvestJobRequest                                                               smithy.SchemaExtensions
-	eCancelHarvestJobRequest_ChannelGroupName                                              smithy.SchemaExtensions
-	eCancelHarvestJobRequest_ChannelName                                                   smithy.SchemaExtensions
-	eCancelHarvestJobRequest_OriginEndpointName                                            smithy.SchemaExtensions
-	eCancelHarvestJobRequest_HarvestJobName                                                smithy.SchemaExtensions
-	eCancelHarvestJobRequest_ETag                                                          smithy.SchemaExtensions
-	eCancelHarvestJobResponse                                                              smithy.SchemaExtensions
-	eCreateChannelGroupRequest                                                             smithy.SchemaExtensions
-	eCreateChannelGroupRequest_ChannelGroupName                                            smithy.SchemaExtensions
-	eCreateChannelGroupRequest_ClientToken                                                 smithy.SchemaExtensions
-	eCreateChannelGroupRequest_Description                                                 smithy.SchemaExtensions
-	eCreateChannelGroupRequest_Tags                                                        smithy.SchemaExtensions
-	eCreateChannelGroupResponse                                                            smithy.SchemaExtensions
-	eCreateChannelGroupResponse_ChannelGroupName                                           smithy.SchemaExtensions
-	eCreateChannelGroupResponse_Arn                                                        smithy.SchemaExtensions
-	eCreateChannelGroupResponse_EgressDomain                                               smithy.SchemaExtensions
-	eCreateChannelGroupResponse_CreatedAt                                                  smithy.SchemaExtensions
-	eCreateChannelGroupResponse_ModifiedAt                                                 smithy.SchemaExtensions
-	eCreateChannelGroupResponse_ETag                                                       smithy.SchemaExtensions
-	eCreateChannelGroupResponse_Description                                                smithy.SchemaExtensions
-	eCreateChannelGroupResponse_Tags                                                       smithy.SchemaExtensions
-	eCreateChannelRequest                                                                  smithy.SchemaExtensions
-	eCreateChannelRequest_ChannelGroupName                                                 smithy.SchemaExtensions
-	eCreateChannelRequest_ChannelName                                                      smithy.SchemaExtensions
-	eCreateChannelRequest_ClientToken                                                      smithy.SchemaExtensions
-	eCreateChannelRequest_InputType                                                        smithy.SchemaExtensions
-	eCreateChannelRequest_Description                                                      smithy.SchemaExtensions
-	eCreateChannelRequest_InputSwitchConfiguration                                         smithy.SchemaExtensions
-	eCreateChannelRequest_OutputHeaderConfiguration                                        smithy.SchemaExtensions
-	eCreateChannelRequest_MultiviewConfiguration                                           smithy.SchemaExtensions
-	eCreateChannelRequest_OutputLockingMode                                                smithy.SchemaExtensions
-	eCreateChannelRequest_Tags                                                             smithy.SchemaExtensions
-	eCreateChannelResponse                                                                 smithy.SchemaExtensions
-	eCreateChannelResponse_MultiviewConfiguration                                          smithy.SchemaExtensions
-	eCreateChannelResponse_AttachedMultiviewChannels                                       smithy.SchemaExtensions
-	eCreateChannelResponse_Arn                                                             smithy.SchemaExtensions
-	eCreateChannelResponse_ChannelName                                                     smithy.SchemaExtensions
-	eCreateChannelResponse_ChannelGroupName                                                smithy.SchemaExtensions
-	eCreateChannelResponse_CreatedAt                                                       smithy.SchemaExtensions
-	eCreateChannelResponse_ModifiedAt                                                      smithy.SchemaExtensions
-	eCreateChannelResponse_Description                                                     smithy.SchemaExtensions
-	eCreateChannelResponse_IngestEndpoints                                                 smithy.SchemaExtensions
-	eCreateChannelResponse_InputType                                                       smithy.SchemaExtensions
-	eCreateChannelResponse_ETag                                                            smithy.SchemaExtensions
-	eCreateChannelResponse_Tags                                                            smithy.SchemaExtensions
-	eCreateChannelResponse_InputSwitchConfiguration                                        smithy.SchemaExtensions
-	eCreateChannelResponse_OutputHeaderConfiguration                                       smithy.SchemaExtensions
-	eCreateChannelResponse_OutputLockingMode                                               smithy.SchemaExtensions
-	eCreateHarvestJobRequest                                                               smithy.SchemaExtensions
-	eCreateHarvestJobRequest_ChannelGroupName                                              smithy.SchemaExtensions
-	eCreateHarvestJobRequest_ChannelName                                                   smithy.SchemaExtensions
-	eCreateHarvestJobRequest_OriginEndpointName                                            smithy.SchemaExtensions
-	eCreateHarvestJobRequest_Description                                                   smithy.SchemaExtensions
-	eCreateHarvestJobRequest_HarvestedManifests                                            smithy.SchemaExtensions
-	eCreateHarvestJobRequest_ScheduleConfiguration                                         smithy.SchemaExtensions
-	eCreateHarvestJobRequest_Destination                                                   smithy.SchemaExtensions
-	eCreateHarvestJobRequest_ClientToken                                                   smithy.SchemaExtensions
-	eCreateHarvestJobRequest_HarvestJobName                                                smithy.SchemaExtensions
-	eCreateHarvestJobRequest_Tags                                                          smithy.SchemaExtensions
-	eCreateHarvestJobResponse                                                              smithy.SchemaExtensions
-	eCreateHarvestJobResponse_ChannelGroupName                                             smithy.SchemaExtensions
-	eCreateHarvestJobResponse_ChannelName                                                  smithy.SchemaExtensions
-	eCreateHarvestJobResponse_OriginEndpointName                                           smithy.SchemaExtensions
-	eCreateHarvestJobResponse_Destination                                                  smithy.SchemaExtensions
-	eCreateHarvestJobResponse_HarvestJobName                                               smithy.SchemaExtensions
-	eCreateHarvestJobResponse_HarvestedManifests                                           smithy.SchemaExtensions
-	eCreateHarvestJobResponse_Description                                                  smithy.SchemaExtensions
-	eCreateHarvestJobResponse_ScheduleConfiguration                                        smithy.SchemaExtensions
-	eCreateHarvestJobResponse_Arn                                                          smithy.SchemaExtensions
-	eCreateHarvestJobResponse_CreatedAt                                                    smithy.SchemaExtensions
-	eCreateHarvestJobResponse_ModifiedAt                                                   smithy.SchemaExtensions
-	eCreateHarvestJobResponse_Status                                                       smithy.SchemaExtensions
-	eCreateHarvestJobResponse_ErrorMessage                                                 smithy.SchemaExtensions
-	eCreateHarvestJobResponse_ETag                                                         smithy.SchemaExtensions
-	eCreateHarvestJobResponse_Tags                                                         smithy.SchemaExtensions
-	eCreateOriginEndpointRequest                                                           smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_ChannelGroupName                                          smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_ChannelName                                               smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_OriginEndpointName                                        smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_ContainerType                                             smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_Segment                                                   smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_ClientToken                                               smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_Description                                               smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_StartoverWindowSeconds                                    smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_HlsManifests                                              smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_LowLatencyHlsManifests                                    smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_DashManifests                                             smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_MssManifests                                              smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_ForceEndpointErrorConfiguration                           smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_UriSeparator                                              smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_StreamNameOutputMode                                      smithy.SchemaExtensions
-	eCreateOriginEndpointRequest_Tags                                                      smithy.SchemaExtensions
-	eCreateOriginEndpointResponse                                                          smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_Arn                                                      smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_ChannelGroupName                                         smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_ChannelName                                              smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_OriginEndpointName                                       smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_ContainerType                                            smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_Segment                                                  smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_CreatedAt                                                smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_ModifiedAt                                               smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_Description                                              smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_StartoverWindowSeconds                                   smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_HlsManifests                                             smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_LowLatencyHlsManifests                                   smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_DashManifests                                            smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_MssManifests                                             smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_ForceEndpointErrorConfiguration                          smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_UriSeparator                                             smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_StreamNameOutputMode                                     smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_ETag                                                     smithy.SchemaExtensions
-	eCreateOriginEndpointResponse_Tags                                                     smithy.SchemaExtensions
-	eDeleteChannelGroupRequest                                                             smithy.SchemaExtensions
-	eDeleteChannelGroupRequest_ChannelGroupName                                            smithy.SchemaExtensions
-	eDeleteChannelGroupResponse                                                            smithy.SchemaExtensions
-	eDeleteChannelRequest                                                                  smithy.SchemaExtensions
-	eDeleteChannelRequest_ChannelGroupName                                                 smithy.SchemaExtensions
-	eDeleteChannelRequest_ChannelName                                                      smithy.SchemaExtensions
-	eDeleteChannelResponse                                                                 smithy.SchemaExtensions
-	eDeleteChannelPolicyRequest                                                            smithy.SchemaExtensions
-	eDeleteChannelPolicyRequest_ChannelGroupName                                           smithy.SchemaExtensions
-	eDeleteChannelPolicyRequest_ChannelName                                                smithy.SchemaExtensions
-	eDeleteChannelPolicyResponse                                                           smithy.SchemaExtensions
-	eDeleteOriginEndpointRequest                                                           smithy.SchemaExtensions
-	eDeleteOriginEndpointRequest_ChannelGroupName                                          smithy.SchemaExtensions
-	eDeleteOriginEndpointRequest_ChannelName                                               smithy.SchemaExtensions
-	eDeleteOriginEndpointRequest_OriginEndpointName                                        smithy.SchemaExtensions
-	eDeleteOriginEndpointResponse                                                          smithy.SchemaExtensions
-	eDeleteOriginEndpointPolicyRequest                                                     smithy.SchemaExtensions
-	eDeleteOriginEndpointPolicyRequest_ChannelGroupName                                    smithy.SchemaExtensions
-	eDeleteOriginEndpointPolicyRequest_ChannelName                                         smithy.SchemaExtensions
-	eDeleteOriginEndpointPolicyRequest_OriginEndpointName                                  smithy.SchemaExtensions
-	eDeleteOriginEndpointPolicyResponse                                                    smithy.SchemaExtensions
-	eGetChannelGroupRequest                                                                smithy.SchemaExtensions
-	eGetChannelGroupRequest_ChannelGroupName                                               smithy.SchemaExtensions
-	eGetChannelGroupResponse                                                               smithy.SchemaExtensions
-	eGetChannelGroupResponse_ChannelGroupName                                              smithy.SchemaExtensions
-	eGetChannelGroupResponse_Arn                                                           smithy.SchemaExtensions
-	eGetChannelGroupResponse_EgressDomain                                                  smithy.SchemaExtensions
-	eGetChannelGroupResponse_CreatedAt                                                     smithy.SchemaExtensions
-	eGetChannelGroupResponse_ModifiedAt                                                    smithy.SchemaExtensions
-	eGetChannelGroupResponse_Description                                                   smithy.SchemaExtensions
-	eGetChannelGroupResponse_ETag                                                          smithy.SchemaExtensions
-	eGetChannelGroupResponse_Tags                                                          smithy.SchemaExtensions
-	eGetChannelRequest                                                                     smithy.SchemaExtensions
-	eGetChannelRequest_ChannelGroupName                                                    smithy.SchemaExtensions
-	eGetChannelRequest_ChannelName                                                         smithy.SchemaExtensions
-	eGetChannelResponse                                                                    smithy.SchemaExtensions
-	eGetChannelResponse_MultiviewConfiguration                                             smithy.SchemaExtensions
-	eGetChannelResponse_AttachedMultiviewChannels                                          smithy.SchemaExtensions
-	eGetChannelResponse_Arn                                                                smithy.SchemaExtensions
-	eGetChannelResponse_ChannelName                                                        smithy.SchemaExtensions
-	eGetChannelResponse_ChannelGroupName                                                   smithy.SchemaExtensions
-	eGetChannelResponse_CreatedAt                                                          smithy.SchemaExtensions
-	eGetChannelResponse_ModifiedAt                                                         smithy.SchemaExtensions
-	eGetChannelResponse_ResetAt                                                            smithy.SchemaExtensions
-	eGetChannelResponse_Description                                                        smithy.SchemaExtensions
-	eGetChannelResponse_IngestEndpoints                                                    smithy.SchemaExtensions
-	eGetChannelResponse_InputType                                                          smithy.SchemaExtensions
-	eGetChannelResponse_ETag                                                               smithy.SchemaExtensions
-	eGetChannelResponse_Tags                                                               smithy.SchemaExtensions
-	eGetChannelResponse_InputSwitchConfiguration                                           smithy.SchemaExtensions
-	eGetChannelResponse_OutputHeaderConfiguration                                          smithy.SchemaExtensions
-	eGetChannelResponse_OutputLockingMode                                                  smithy.SchemaExtensions
-	eGetChannelPolicyRequest                                                               smithy.SchemaExtensions
-	eGetChannelPolicyRequest_ChannelGroupName                                              smithy.SchemaExtensions
-	eGetChannelPolicyRequest_ChannelName                                                   smithy.SchemaExtensions
-	eGetChannelPolicyResponse                                                              smithy.SchemaExtensions
-	eGetChannelPolicyResponse_ChannelGroupName                                             smithy.SchemaExtensions
-	eGetChannelPolicyResponse_ChannelName                                                  smithy.SchemaExtensions
-	eGetChannelPolicyResponse_Policy                                                       smithy.SchemaExtensions
-	eGetHarvestJobRequest                                                                  smithy.SchemaExtensions
-	eGetHarvestJobRequest_ChannelGroupName                                                 smithy.SchemaExtensions
-	eGetHarvestJobRequest_ChannelName                                                      smithy.SchemaExtensions
-	eGetHarvestJobRequest_OriginEndpointName                                               smithy.SchemaExtensions
-	eGetHarvestJobRequest_HarvestJobName                                                   smithy.SchemaExtensions
-	eGetHarvestJobResponse                                                                 smithy.SchemaExtensions
-	eGetHarvestJobResponse_ChannelGroupName                                                smithy.SchemaExtensions
-	eGetHarvestJobResponse_ChannelName                                                     smithy.SchemaExtensions
-	eGetHarvestJobResponse_OriginEndpointName                                              smithy.SchemaExtensions
-	eGetHarvestJobResponse_Destination                                                     smithy.SchemaExtensions
-	eGetHarvestJobResponse_HarvestJobName                                                  smithy.SchemaExtensions
-	eGetHarvestJobResponse_HarvestedManifests                                              smithy.SchemaExtensions
-	eGetHarvestJobResponse_Description                                                     smithy.SchemaExtensions
-	eGetHarvestJobResponse_ScheduleConfiguration                                           smithy.SchemaExtensions
-	eGetHarvestJobResponse_Arn                                                             smithy.SchemaExtensions
-	eGetHarvestJobResponse_CreatedAt                                                       smithy.SchemaExtensions
-	eGetHarvestJobResponse_ModifiedAt                                                      smithy.SchemaExtensions
-	eGetHarvestJobResponse_Status                                                          smithy.SchemaExtensions
-	eGetHarvestJobResponse_ErrorMessage                                                    smithy.SchemaExtensions
-	eGetHarvestJobResponse_ETag                                                            smithy.SchemaExtensions
-	eGetHarvestJobResponse_Tags                                                            smithy.SchemaExtensions
-	eGetOriginEndpointRequest                                                              smithy.SchemaExtensions
-	eGetOriginEndpointRequest_ChannelGroupName                                             smithy.SchemaExtensions
-	eGetOriginEndpointRequest_ChannelName                                                  smithy.SchemaExtensions
-	eGetOriginEndpointRequest_OriginEndpointName                                           smithy.SchemaExtensions
-	eGetOriginEndpointResponse                                                             smithy.SchemaExtensions
-	eGetOriginEndpointResponse_Arn                                                         smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ChannelGroupName                                            smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ChannelName                                                 smithy.SchemaExtensions
-	eGetOriginEndpointResponse_OriginEndpointName                                          smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ContainerType                                               smithy.SchemaExtensions
-	eGetOriginEndpointResponse_Segment                                                     smithy.SchemaExtensions
-	eGetOriginEndpointResponse_CreatedAt                                                   smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ModifiedAt                                                  smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ResetAt                                                     smithy.SchemaExtensions
-	eGetOriginEndpointResponse_Description                                                 smithy.SchemaExtensions
-	eGetOriginEndpointResponse_StartoverWindowSeconds                                      smithy.SchemaExtensions
-	eGetOriginEndpointResponse_HlsManifests                                                smithy.SchemaExtensions
-	eGetOriginEndpointResponse_LowLatencyHlsManifests                                      smithy.SchemaExtensions
-	eGetOriginEndpointResponse_DashManifests                                               smithy.SchemaExtensions
-	eGetOriginEndpointResponse_MssManifests                                                smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ForceEndpointErrorConfiguration                             smithy.SchemaExtensions
-	eGetOriginEndpointResponse_UriSeparator                                                smithy.SchemaExtensions
-	eGetOriginEndpointResponse_StreamNameOutputMode                                        smithy.SchemaExtensions
-	eGetOriginEndpointResponse_ETag                                                        smithy.SchemaExtensions
-	eGetOriginEndpointResponse_Tags                                                        smithy.SchemaExtensions
-	eGetOriginEndpointPolicyRequest                                                        smithy.SchemaExtensions
-	eGetOriginEndpointPolicyRequest_ChannelGroupName                                       smithy.SchemaExtensions
-	eGetOriginEndpointPolicyRequest_ChannelName                                            smithy.SchemaExtensions
-	eGetOriginEndpointPolicyRequest_OriginEndpointName                                     smithy.SchemaExtensions
-	eGetOriginEndpointPolicyResponse                                                       smithy.SchemaExtensions
-	eGetOriginEndpointPolicyResponse_ChannelGroupName                                      smithy.SchemaExtensions
-	eGetOriginEndpointPolicyResponse_ChannelName                                           smithy.SchemaExtensions
-	eGetOriginEndpointPolicyResponse_OriginEndpointName                                    smithy.SchemaExtensions
-	eGetOriginEndpointPolicyResponse_Policy                                                smithy.SchemaExtensions
-	eGetOriginEndpointPolicyResponse_CdnAuthConfiguration                                  smithy.SchemaExtensions
-	eListChannelGroupsRequest                                                              smithy.SchemaExtensions
-	eListChannelGroupsRequest_MaxResults                                                   smithy.SchemaExtensions
-	eListChannelGroupsRequest_NextToken                                                    smithy.SchemaExtensions
-	eListChannelGroupsResponse                                                             smithy.SchemaExtensions
-	eListChannelGroupsResponse_Items                                                       smithy.SchemaExtensions
-	eListChannelGroupsResponse_NextToken                                                   smithy.SchemaExtensions
-	eListChannelsRequest                                                                   smithy.SchemaExtensions
-	eListChannelsRequest_ChannelGroupName                                                  smithy.SchemaExtensions
-	eListChannelsRequest_MaxResults                                                        smithy.SchemaExtensions
-	eListChannelsRequest_NextToken                                                         smithy.SchemaExtensions
-	eListChannelsResponse                                                                  smithy.SchemaExtensions
-	eListChannelsResponse_Items                                                            smithy.SchemaExtensions
-	eListChannelsResponse_NextToken                                                        smithy.SchemaExtensions
-	eListHarvestJobsRequest                                                                smithy.SchemaExtensions
-	eListHarvestJobsRequest_ChannelGroupName                                               smithy.SchemaExtensions
-	eListHarvestJobsRequest_ChannelName                                                    smithy.SchemaExtensions
-	eListHarvestJobsRequest_OriginEndpointName                                             smithy.SchemaExtensions
-	eListHarvestJobsRequest_Status                                                         smithy.SchemaExtensions
-	eListHarvestJobsRequest_MaxResults                                                     smithy.SchemaExtensions
-	eListHarvestJobsRequest_NextToken                                                      smithy.SchemaExtensions
-	eListHarvestJobsResponse                                                               smithy.SchemaExtensions
-	eListHarvestJobsResponse_Items                                                         smithy.SchemaExtensions
-	eListHarvestJobsResponse_NextToken                                                     smithy.SchemaExtensions
-	eListOriginEndpointsRequest                                                            smithy.SchemaExtensions
-	eListOriginEndpointsRequest_ChannelGroupName                                           smithy.SchemaExtensions
-	eListOriginEndpointsRequest_ChannelName                                                smithy.SchemaExtensions
-	eListOriginEndpointsRequest_MaxResults                                                 smithy.SchemaExtensions
-	eListOriginEndpointsRequest_NextToken                                                  smithy.SchemaExtensions
-	eListOriginEndpointsResponse                                                           smithy.SchemaExtensions
-	eListOriginEndpointsResponse_Items                                                     smithy.SchemaExtensions
-	eListOriginEndpointsResponse_NextToken                                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                                smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                                      smithy.SchemaExtensions
-	ePutChannelPolicyRequest                                                               smithy.SchemaExtensions
-	ePutChannelPolicyRequest_ChannelGroupName                                              smithy.SchemaExtensions
-	ePutChannelPolicyRequest_ChannelName                                                   smithy.SchemaExtensions
-	ePutChannelPolicyRequest_Policy                                                        smithy.SchemaExtensions
-	ePutChannelPolicyResponse                                                              smithy.SchemaExtensions
-	ePutOriginEndpointPolicyRequest                                                        smithy.SchemaExtensions
-	ePutOriginEndpointPolicyRequest_ChannelGroupName                                       smithy.SchemaExtensions
-	ePutOriginEndpointPolicyRequest_ChannelName                                            smithy.SchemaExtensions
-	ePutOriginEndpointPolicyRequest_OriginEndpointName                                     smithy.SchemaExtensions
-	ePutOriginEndpointPolicyRequest_Policy                                                 smithy.SchemaExtensions
-	ePutOriginEndpointPolicyRequest_CdnAuthConfiguration                                   smithy.SchemaExtensions
-	ePutOriginEndpointPolicyResponse                                                       smithy.SchemaExtensions
-	eResetChannelStateRequest                                                              smithy.SchemaExtensions
-	eResetChannelStateRequest_ChannelGroupName                                             smithy.SchemaExtensions
-	eResetChannelStateRequest_ChannelName                                                  smithy.SchemaExtensions
-	eResetChannelStateResponse                                                             smithy.SchemaExtensions
-	eResetChannelStateResponse_ChannelGroupName                                            smithy.SchemaExtensions
-	eResetChannelStateResponse_ChannelName                                                 smithy.SchemaExtensions
-	eResetChannelStateResponse_Arn                                                         smithy.SchemaExtensions
-	eResetChannelStateResponse_ResetAt                                                     smithy.SchemaExtensions
-	eResetOriginEndpointStateRequest                                                       smithy.SchemaExtensions
-	eResetOriginEndpointStateRequest_ChannelGroupName                                      smithy.SchemaExtensions
-	eResetOriginEndpointStateRequest_ChannelName                                           smithy.SchemaExtensions
-	eResetOriginEndpointStateRequest_OriginEndpointName                                    smithy.SchemaExtensions
-	eResetOriginEndpointStateResponse                                                      smithy.SchemaExtensions
-	eResetOriginEndpointStateResponse_ChannelGroupName                                     smithy.SchemaExtensions
-	eResetOriginEndpointStateResponse_ChannelName                                          smithy.SchemaExtensions
-	eResetOriginEndpointStateResponse_OriginEndpointName                                   smithy.SchemaExtensions
-	eResetOriginEndpointStateResponse_Arn                                                  smithy.SchemaExtensions
-	eResetOriginEndpointStateResponse_ResetAt                                              smithy.SchemaExtensions
-	eTagResourceRequest                                                                    smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                                        smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                               smithy.SchemaExtensions
-	eUntagResourceRequest                                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                                      smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                          smithy.SchemaExtensions
-	eUpdateChannelGroupRequest                                                             smithy.SchemaExtensions
-	eUpdateChannelGroupRequest_ChannelGroupName                                            smithy.SchemaExtensions
-	eUpdateChannelGroupRequest_ETag                                                        smithy.SchemaExtensions
-	eUpdateChannelGroupRequest_Description                                                 smithy.SchemaExtensions
-	eUpdateChannelGroupResponse                                                            smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_ChannelGroupName                                           smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_Arn                                                        smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_EgressDomain                                               smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_CreatedAt                                                  smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_ModifiedAt                                                 smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_Description                                                smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_ETag                                                       smithy.SchemaExtensions
-	eUpdateChannelGroupResponse_Tags                                                       smithy.SchemaExtensions
-	eUpdateChannelRequest                                                                  smithy.SchemaExtensions
-	eUpdateChannelRequest_ChannelGroupName                                                 smithy.SchemaExtensions
-	eUpdateChannelRequest_ChannelName                                                      smithy.SchemaExtensions
-	eUpdateChannelRequest_ETag                                                             smithy.SchemaExtensions
-	eUpdateChannelRequest_Description                                                      smithy.SchemaExtensions
-	eUpdateChannelRequest_InputSwitchConfiguration                                         smithy.SchemaExtensions
-	eUpdateChannelRequest_OutputHeaderConfiguration                                        smithy.SchemaExtensions
-	eUpdateChannelRequest_MultiviewConfiguration                                           smithy.SchemaExtensions
-	eUpdateChannelResponse                                                                 smithy.SchemaExtensions
-	eUpdateChannelResponse_MultiviewConfiguration                                          smithy.SchemaExtensions
-	eUpdateChannelResponse_AttachedMultiviewChannels                                       smithy.SchemaExtensions
-	eUpdateChannelResponse_Arn                                                             smithy.SchemaExtensions
-	eUpdateChannelResponse_ChannelName                                                     smithy.SchemaExtensions
-	eUpdateChannelResponse_ChannelGroupName                                                smithy.SchemaExtensions
-	eUpdateChannelResponse_CreatedAt                                                       smithy.SchemaExtensions
-	eUpdateChannelResponse_ModifiedAt                                                      smithy.SchemaExtensions
-	eUpdateChannelResponse_Description                                                     smithy.SchemaExtensions
-	eUpdateChannelResponse_IngestEndpoints                                                 smithy.SchemaExtensions
-	eUpdateChannelResponse_InputType                                                       smithy.SchemaExtensions
-	eUpdateChannelResponse_ETag                                                            smithy.SchemaExtensions
-	eUpdateChannelResponse_Tags                                                            smithy.SchemaExtensions
-	eUpdateChannelResponse_InputSwitchConfiguration                                        smithy.SchemaExtensions
-	eUpdateChannelResponse_OutputHeaderConfiguration                                       smithy.SchemaExtensions
-	eUpdateChannelResponse_OutputLockingMode                                               smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest                                                           smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_ChannelGroupName                                          smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_ChannelName                                               smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_OriginEndpointName                                        smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_ContainerType                                             smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_Segment                                                   smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_Description                                               smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_StartoverWindowSeconds                                    smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_HlsManifests                                              smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_LowLatencyHlsManifests                                    smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_DashManifests                                             smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_MssManifests                                              smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_ForceEndpointErrorConfiguration                           smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_UriSeparator                                              smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_StreamNameOutputMode                                      smithy.SchemaExtensions
-	eUpdateOriginEndpointRequest_ETag                                                      smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse                                                          smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_Arn                                                      smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_ChannelGroupName                                         smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_ChannelName                                              smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_OriginEndpointName                                       smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_ContainerType                                            smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_Segment                                                  smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_CreatedAt                                                smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_ModifiedAt                                               smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_Description                                              smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_StartoverWindowSeconds                                   smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_HlsManifests                                             smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_LowLatencyHlsManifests                                   smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_MssManifests                                             smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_ForceEndpointErrorConfiguration                          smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_UriSeparator                                             smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_StreamNameOutputMode                                     smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_ETag                                                     smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_Tags                                                     smithy.SchemaExtensions
-	eUpdateOriginEndpointResponse_DashManifests                                            smithy.SchemaExtensions
+const ns = "com.amazonaws.mediapackagev2"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCancelHarvestJob                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CancelHarvestJob"}
-	iCreateChannel                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateChannel"}
-	iCreateChannelGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateChannelGroup"}
-	iCreateHarvestJob                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateHarvestJob"}
-	iCreateOriginEndpoint                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateOriginEndpoint"}
-	iDeleteChannel                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannel"}
-	iDeleteChannelGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelGroup"}
-	iDeleteChannelPolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelPolicy"}
-	iDeleteOriginEndpoint                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteOriginEndpoint"}
-	iDeleteOriginEndpointPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteOriginEndpointPolicy"}
-	iGetChannel                               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannel"}
-	iGetChannelGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelGroup"}
-	iGetChannelPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelPolicy"}
-	iGetHarvestJob                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetHarvestJob"}
-	iGetOriginEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetOriginEndpoint"}
-	iGetOriginEndpointPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetOriginEndpointPolicy"}
-	iListChannelGroups                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListChannelGroups"}
-	iListChannels                             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListChannels"}
-	iListHarvestJobs                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListHarvestJobs"}
-	iListOriginEndpoints                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListOriginEndpoints"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListTagsForResource"}
-	iPutChannelPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PutChannelPolicy"}
-	iPutOriginEndpointPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PutOriginEndpointPolicy"}
-	iResetChannelState                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResetChannelState"}
-	iResetOriginEndpointState                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResetOriginEndpointState"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UntagResource"}
-	iUpdateChannel                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateChannel"}
-	iUpdateChannelGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateChannelGroup"}
-	iUpdateOriginEndpoint                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateOriginEndpoint"}
-	i_mediapackagev2                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "mediapackagev2"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "AccessDeniedException"}
-	iAdMarkerDash                             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "AdMarkerDash"}
-	iAdMarkerHls                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "AdMarkerHls"}
-	i_AttachedMultiviewChannelList            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "AttachedMultiviewChannelList"}
-	iCdnAuthConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CdnAuthConfiguration"}
-	i_CdnIdentifierSecretArn                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CdnIdentifierSecretArn"}
-	i_CdnIdentifierSecretArns                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CdnIdentifierSecretArns"}
-	iChannelGroupListConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ChannelGroupListConfiguration"}
-	i_ChannelGroupsList                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ChannelGroupsList"}
-	i_ChannelList                             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ChannelList"}
-	iChannelListConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ChannelListConfiguration"}
-	iCmafEncryptionMethod                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CmafEncryptionMethod"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ConflictException"}
-	iConflictExceptionType                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ConflictExceptionType"}
-	iContainerType                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ContainerType"}
-	iContentKeyPeriodConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ContentKeyPeriodConfiguration"}
-	iContentKeyPeriodTiming                   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ContentKeyPeriodTiming"}
-	iCreateDashManifestConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateDashManifestConfiguration"}
-	i_CreateDashManifests                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateDashManifests"}
-	iCreateHlsManifestConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateHlsManifestConfiguration"}
-	i_CreateHlsManifests                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateHlsManifests"}
-	iCreateLowLatencyHlsManifestConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateLowLatencyHlsManifestConfiguration"}
-	i_CreateLowLatencyHlsManifests            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateLowLatencyHlsManifests"}
-	iCreateMssManifestConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateMssManifestConfiguration"}
-	i_CreateMssManifests                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateMssManifests"}
-	iCustomAdType                             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CustomAdType"}
-	i_CustomAdTypeList                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CustomAdTypeList"}
-	iDashAudioTimelinePattern                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashAudioTimelinePattern"}
-	iDashAvailabilityStartTimeConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashAvailabilityStartTimeConfiguration"}
-	iDashBandwidthReportingMode               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashBandwidthReportingMode"}
-	iDashBaseUrl                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashBaseUrl"}
-	i_DashBaseUrls                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashBaseUrls"}
-	iDashCompactness                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashCompactness"}
-	iDashDrmSignaling                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashDrmSignaling"}
-	i_DashDvbErrorMetrics                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashDvbErrorMetrics"}
-	iDashDvbFontDownload                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashDvbFontDownload"}
-	iDashDvbMetricsReporting                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashDvbMetricsReporting"}
-	iDashDvbSettings                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashDvbSettings"}
-	iDashPeriodTrigger                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashPeriodTrigger"}
-	i_DashPeriodTriggers                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashPeriodTriggers"}
-	iDashProfile                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashProfile"}
-	i_DashProfiles                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashProfiles"}
-	iDashProgramInformation                   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashProgramInformation"}
-	iDashSegmentTemplateFormat                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashSegmentTemplateFormat"}
-	iDashSubtitleConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashSubtitleConfiguration"}
-	iDashTtmlConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashTtmlConfiguration"}
-	iDashTtmlProfile                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashTtmlProfile"}
-	iDashUtcTiming                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashUtcTiming"}
-	iDashUtcTimingMode                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DashUtcTimingMode"}
-	iDestination                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "Destination"}
-	iDrmSystem                                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DrmSystem"}
-	i_DrmSystems                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DrmSystems"}
-	iEncryption                               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "Encryption"}
-	iEncryptionContractConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "EncryptionContractConfiguration"}
-	iEncryptionMethod                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "EncryptionMethod"}
-	iEndpointErrorCondition                   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "EndpointErrorCondition"}
-	i_EndpointErrorConditions                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "EndpointErrorConditions"}
-	i_EntityTag                               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "EntityTag"}
-	iFilterConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "FilterConfiguration"}
-	iForceEndpointErrorConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ForceEndpointErrorConfiguration"}
-	iGetDashManifestConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetDashManifestConfiguration"}
-	i_GetDashManifests                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetDashManifests"}
-	iGetHlsManifestConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetHlsManifestConfiguration"}
-	i_GetHlsManifests                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetHlsManifests"}
-	iGetLowLatencyHlsManifestConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetLowLatencyHlsManifestConfiguration"}
-	i_GetLowLatencyHlsManifests               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetLowLatencyHlsManifests"}
-	iGetMssManifestConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetMssManifestConfiguration"}
-	i_GetMssManifests                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetMssManifests"}
-	iHarvestedDashManifest                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedDashManifest"}
-	i_HarvestedDashManifestsList              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedDashManifestsList"}
-	iHarvestedHlsManifest                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedHlsManifest"}
-	i_HarvestedHlsManifestsList               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedHlsManifestsList"}
-	iHarvestedLowLatencyHlsManifest           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedLowLatencyHlsManifest"}
-	i_HarvestedLowLatencyHlsManifestsList     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedLowLatencyHlsManifestsList"}
-	iHarvestedManifests                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestedManifests"}
-	iHarvesterScheduleConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvesterScheduleConfiguration"}
-	iHarvestJob                               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestJob"}
-	i_HarvestJobsList                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestJobsList"}
-	iHarvestJobStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "HarvestJobStatus"}
-	i_IdempotencyToken                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "IdempotencyToken"}
-	iIngestEndpoint                           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "IngestEndpoint"}
-	i_IngestEndpointList                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "IngestEndpointList"}
-	iInputSwitchConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "InputSwitchConfiguration"}
-	iInputType                                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "InputType"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "InternalServerException"}
-	iIsmEncryptionMethod                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "IsmEncryptionMethod"}
-	iListDashManifestConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListDashManifestConfiguration"}
-	i_ListDashManifests                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListDashManifests"}
-	iListHlsManifestConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListHlsManifestConfiguration"}
-	i_ListHlsManifests                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListHlsManifests"}
-	iListLowLatencyHlsManifestConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListLowLatencyHlsManifestConfiguration"}
-	i_ListLowLatencyHlsManifests              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListLowLatencyHlsManifests"}
-	iListMssManifestConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListMssManifestConfiguration"}
-	i_ListMssManifests                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListMssManifests"}
-	i_ListResourceMaxResults                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListResourceMaxResults"}
-	i_ManifestName                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ManifestName"}
-	iMssManifestLayout                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "MssManifestLayout"}
-	iMultiviewConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "MultiviewConfiguration"}
-	iMultiviewFilterConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "MultiviewFilterConfiguration"}
-	i_MultiviewLayoutList                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "MultiviewLayoutList"}
-	iMultiviewLayoutType                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "MultiviewLayoutType"}
-	i_MultiviewSourceList                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "MultiviewSourceList"}
-	iOriginEndpointListConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "OriginEndpointListConfiguration"}
-	i_OriginEndpointsList                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "OriginEndpointsList"}
-	iOutputHeaderConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "OutputHeaderConfiguration"}
-	iOutputLockingMode                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "OutputLockingMode"}
-	iOutputTimestampMode                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "OutputTimestampMode"}
-	i_PolicyText                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PolicyText"}
-	iPresetSpeke20Audio                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PresetSpeke20Audio"}
-	iPresetSpeke20Video                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PresetSpeke20Video"}
-	i_ResourceDescription                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResourceDescription"}
-	i_ResourceName                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResourceName"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResourceNotFoundException"}
-	iResourceTypeNotFound                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResourceTypeNotFound"}
-	i_S3BucketName                            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "S3BucketName"}
-	iS3DestinationConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "S3DestinationConfig"}
-	i_S3DestinationPath                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "S3DestinationPath"}
-	iScte                                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "Scte"}
-	iScteDash                                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ScteDash"}
-	iScteFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ScteFilter"}
-	i_ScteFilterList                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ScteFilterList"}
-	iScteHls                                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ScteHls"}
-	iScteInManifests                          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ScteInManifests"}
-	iScteInSegments                           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ScteInSegments"}
-	iSegment                                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "Segment"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ServiceQuotaExceededException"}
-	iSpekeKeyProvider                         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "SpekeKeyProvider"}
-	iSpekeVersion                             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "SpekeVersion"}
-	iStartTag                                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "StartTag"}
-	iStreamNameOutputMode                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "StreamNameOutputMode"}
-	i_TagArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagArn"}
-	i_TagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagKey"}
-	i_TagKeyList                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagKeyList"}
-	i_TagMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagMap"}
-	i_TagValue                                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagValue"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ThrottlingException"}
-	iTsEncryptionMethod                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TsEncryptionMethod"}
-	iUriPathType                              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UriPathType"}
-	iUriSeparator                             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UriSeparator"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ValidationException"}
-	iValidationExceptionType                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ValidationExceptionType"}
-	iCancelHarvestJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CancelHarvestJobRequest"}
-	iCancelHarvestJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CancelHarvestJobResponse"}
-	iCreateChannelGroupRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateChannelGroupRequest"}
-	iCreateChannelGroupResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateChannelGroupResponse"}
-	iCreateChannelRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateChannelRequest"}
-	iCreateChannelResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateChannelResponse"}
-	iCreateHarvestJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateHarvestJobRequest"}
-	iCreateHarvestJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateHarvestJobResponse"}
-	iCreateOriginEndpointRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateOriginEndpointRequest"}
-	iCreateOriginEndpointResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "CreateOriginEndpointResponse"}
-	iDeleteChannelGroupRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelGroupRequest"}
-	iDeleteChannelGroupResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelGroupResponse"}
-	iDeleteChannelRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelRequest"}
-	iDeleteChannelResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelResponse"}
-	iDeleteChannelPolicyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelPolicyRequest"}
-	iDeleteChannelPolicyResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteChannelPolicyResponse"}
-	iDeleteOriginEndpointRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteOriginEndpointRequest"}
-	iDeleteOriginEndpointResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteOriginEndpointResponse"}
-	iDeleteOriginEndpointPolicyRequest        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteOriginEndpointPolicyRequest"}
-	iDeleteOriginEndpointPolicyResponse       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "DeleteOriginEndpointPolicyResponse"}
-	iGetChannelGroupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelGroupRequest"}
-	iGetChannelGroupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelGroupResponse"}
-	iGetChannelRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelRequest"}
-	iGetChannelResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelResponse"}
-	iGetChannelPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelPolicyRequest"}
-	iGetChannelPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetChannelPolicyResponse"}
-	iGetHarvestJobRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetHarvestJobRequest"}
-	iGetHarvestJobResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetHarvestJobResponse"}
-	iGetOriginEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetOriginEndpointRequest"}
-	iGetOriginEndpointResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetOriginEndpointResponse"}
-	iGetOriginEndpointPolicyRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetOriginEndpointPolicyRequest"}
-	iGetOriginEndpointPolicyResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "GetOriginEndpointPolicyResponse"}
-	iListChannelGroupsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListChannelGroupsRequest"}
-	iListChannelGroupsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListChannelGroupsResponse"}
-	iListChannelsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListChannelsRequest"}
-	iListChannelsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListChannelsResponse"}
-	iListHarvestJobsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListHarvestJobsRequest"}
-	iListHarvestJobsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListHarvestJobsResponse"}
-	iListOriginEndpointsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListOriginEndpointsRequest"}
-	iListOriginEndpointsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListOriginEndpointsResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ListTagsForResourceResponse"}
-	iPutChannelPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PutChannelPolicyRequest"}
-	iPutChannelPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PutChannelPolicyResponse"}
-	iPutOriginEndpointPolicyRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PutOriginEndpointPolicyRequest"}
-	iPutOriginEndpointPolicyResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "PutOriginEndpointPolicyResponse"}
-	iResetChannelStateRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResetChannelStateRequest"}
-	iResetChannelStateResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResetChannelStateResponse"}
-	iResetOriginEndpointStateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResetOriginEndpointStateRequest"}
-	iResetOriginEndpointStateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "ResetOriginEndpointStateResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "TagResourceRequest"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UntagResourceRequest"}
-	iUpdateChannelGroupRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateChannelGroupRequest"}
-	iUpdateChannelGroupResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateChannelGroupResponse"}
-	iUpdateChannelRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateChannelRequest"}
-	iUpdateChannelResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateChannelResponse"}
-	iUpdateOriginEndpointRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateOriginEndpointRequest"}
-	iUpdateOriginEndpointResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mediapackagev2", Name: "UpdateOriginEndpointResponse"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pFloat                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eM35m,
+	el2tk,
+	eSo2H,
+	e09vW,
+	ex1ro,
+	eNjYG,
+	evEqO,
+	eOGoy,
+	ePaMR,
+	eLv7T,
+	e9TDX,
+	e6rD0,
+	estPu,
+	e6Mx5,
+	eQag4,
+	eFBaN,
+	eUTCL,
+	e6PzG,
+	eczKm,
+	e0DMr,
+	eM9Sf,
+	eRJz9,
+	eLHyV,
+	ewemL,
+	ehOQ7,
+	eTF9d,
+	edZFM,
+	eY72D,
+	eM18J,
+	erjYD,
+	eVYyl,
+	erhKV, exSnA,
+	ed6ZW, e0GdC, eBtGO,
+	ergCD, e3tln, eW5je,
+	ejjsE, erxbP,
+	eDOEj, eplow, eUdwF,
+	eEPGB,
+	eLfjP, e8se2,
+	eJVf1, e1zU2, ex4Jx, eR53H, ecAp1, e4ltt,
+	evt6U, ernUG,
+	eX02K, eZZez,
+	eooJV, elrXN, eNWVt, eB0yf, efT1q, eywBy, e5HQV, ecoxY, eeli8, em7YP, ePB7L,
+	ekJqS, eOqSd, eAZ1q,
+	erXRE, eNc7w, e0nGP,
+	etkK7, e5PGp, eJtvq, eEctX, eOfp0,
+	eCnSx, e2o7R, eoK95, eVkdn,
+	ezYHN, ehKmg,
+	eBR2u, eoyHg, eYnN8, ern6D,
+	eHYZJ, eCP4e, etqbH, efklC, ehgun, e7qGW, ebmOE, eYV7g, eCves, eLvYJ, ef3Wh, e9E8h, eUzUf, eA8Zs, e8cng, eQBAM, eqLBO, eMOvp, erWzI, eql73, eZfoD, eEsW5,
+	eIRTC, e958i,
+	eTmVt, eZ4le, eB3jH, eGsOi, egZ9b, euVfD, eUkTs, eeCMW, eskpv, ea1MK,
+	e8Vex, ee0cf,
+	eG3tR, ebuyY, e5gdT, etU82, e1bHS, e0kYa, eelU5, eAMSL, eu0J0, eDXTJ,
+	e8tsy, e0rQZ,
+	etWui, e2ktv, eE6yF, elvGj, eVo5w,
+	erPBv, epBwF,
+	eFsxY, eEnYr, evXAE, eVNIu, e37P5, eb1CX,
+	eDYkx, ejl2L,
+	e6cbS, e9wJX, eLs08,
+	eeRpp, e8JPT,
+	e7ZkR, epADl, eKMkH,
+	eHEFJ, eHTGu, e50VL, eNZXV, exfRc,
+	e2G17, e7yrl,
+	eiz60, eipxb, eVgcf,
+	eJgZB, e3riv, e3f3J,
+	eNgQt, eVRQg,
+	eV5ig, e0bVZ, eV0Zb, e6wuQ,
+	e21dO, e8DKX, ePN5d,
+	e5eeC, emkYE, eitM0,
+	e8tYF, efFuS, ee04D, eDNUO, e3Lu2, eTWx0,
+	eKVcf, eoetE,
+	e0odk, ennOy,
+	elOYX, eD1Ji,
+	e03OX, eM9xg, eWqV5, eT9Rc, empFJ, erHcM,
+	eiOXe, eZOsG,
+	e1WsZ, eiYAJ,
+	edSPE, eI8YQ,
+	e5Xid, edLwp, ed36t,
+	e2A0E, e0fOH, eCXQT,
+	eF1ju, eZluh, epZuv, eiqkb, emJAA,
+	eQg6S, eqJPI,
+	eUu7e, e1OWE, e9oZm, eR2PA, ekMSD, egM85,
+	esfVt, e4fLM,
+	eyPeB, e1f6S, etOKE, egmzn, etdTG, esquk,
+	eoV7O, eoI5n, etBsV,
+	eiYY1, en8jt, e0cWy, edlyM,
+	eOhIO, eXx5W, emwl5, ecG0v, eymp3,
+	eUsBp, e3qnv,
+	eobol,
+	ezLpD, e4kPh, eTWjz, efheX, eBwHn, ecNPD, eaqyl, evxyl,
+	eBY8V, e4fPg,
+	eBhLM, e2AnR, e6bdY, e9ckz, eYI1t, ehIiU, eoArZ, eqrH1, eIsGi, errGi, eXvsj, eQWoy, eK9xy, ep7ho, elxnb, egyPZ, eXKqx, eyfH4, ee6NP, eKV90, eSIlI, eHRHD, e0l2M,
+	eCmcu, eyh3G,
+	eg0sR, eqvni, eMQGa, eSUCb, ebzCF, eornl, eMz5s, egsCc, e2DQF, ejFcl, eMOqe,
+	e6wGP, ePBrE,
+	ezYHX, eXGT9, eZlrH, elTNg, elYIE, ey3Fu, ea6hB, eBuwc, exC3M, eB3Oj, e2KUE,
+	euMMZ, eS6z4,
+	eRHvr, esJF7, e93zs, e9JjL, eipYk, eMLKX,
+	ej3Vm, elH7p,
+	eIjOC, eLLSx,
+	e4oSV, e0CJS,
+	eizkY, eKJ7r,
+	eMoWc, eBeqQ,
+	eRFrQ, eEwTh,
+	ecyw9, eZOWT,
+	e9WeQ, eMxYr, efiUR, e8HUu,
+	eX9Wd, eILke, engWl,
+	eYOcL, ekRtr, e2dve, eHDY8, egHI7, eA4gU, en7k9, eto2E, eNKPb, efc53, e7XJZ, ekNXm, eRmJ4, e7tKp, eKwGL,
+	eDBqm, enF9H,
+	eFbYe, eqb8J, eKkiX, eTrkl, e28Mc, esRv2,
+	eeXvk,
+	eJrSw, ePfF4, eJXaC,
+	eZVee, eUKRJ,
+	eYo9Y, e9wLk, eHw9o,
+	eIbi4, eGPZU, em8ly, epAq0,
+	ew1MU, evx6u,
+	eBpxk, ev7ln,
+	eRTEm, e7D0w, eCnbO,
+	eo0ah, eIvVU,
+	e5KcG, eYgqQ, eFqzK, eg2FV,
+	emzfu, eORpO,
+	eOP3e, eARIO, eZjai, eDXl0,
+	eELEz, ewnBX,
+	e8bsA, eZiDI, edxZT,
+	ePWnP, ete6z,
+	eapB2,
+	ewnsi,
+	eYCke, eGoFB, etsr6,
+	eIN7k, ePHSR, exfJa,
+	eAsPW, eb5S5, e5D4H,
+	eUJZh, eLmiR,
+	elNef, eGb2b, eB6A1, ePr3U, eDNi4, ej140, ehffe,
+	eQMZf, elsCS,
+	ee2ig, eTDbK, ejasx, enmD7, eOlcG, eoUAn, eVave, ewgpq, eByfv, eNmpl, e5eQD, eiFXs, eRWTh, epGWw, ezF8Y, ejLqe,
+	epdcL, ezXc3,
+	ee7oV, ejae8,
+	eAPEe, eIuzh, e7rEu,
+	eR5qn, efeuG, e5SJK,
+	eBM8q,
+	eFXfV, elYYl, el7G1, eSPSs, eeFRm, ev4GF,
+	eochP, eZkvQ, eLDzR, edKkE, evGw9, eyNB2, eWDYD, eJzPu, ecXPu, eAQBo, e7IT1,
+	etFqn,
+	eSKtp,
+	evunP, eYgrR, elE40,
+	elRzl, e6LZU, eiERf, e13fq, e03p3,
+	eoY9E,
+	eg8ht, eKB3e, e2FwM,
+	epOni,
+	eczMf, eCZSY, e5gef, e28P2,
+	efwuZ, e3Rxu, eK3Ga,
+	eeuOp, eEo0H, eyf9W, eFtJB, ezvkE, e2qtT, eVSuF, e9qAA, evUuo, e2P6S, e1Xxz, emnrJ, e5Uj8, eE5cd, eEkwy, eOTbT, enb8i, e7xEH, e9FQ5, ebFQB,
+	eJAqP, eZTNG,
+	en0Ql, ehJKj, eskVH,
+	eNmxE, e8Ns1, elA8z,
+	evWWM, eWHnR, ereAq, eP3d0,
+	evzOd, esp2e, efRyo, elCme, e4urj, egRfE, epYZA, eiYbD, eaOYq,
+	e0a0b, eCqnO,
+	eieLO, eA4lJ, ezXfR, efWVj, emxnu, eKQYw, eDS9c, e6O4Z, eEf8v,
+	eC45v, erxZ0, ev1OT,
+	eIrFP, edJpo, e3GQw,
+	eNJkm, eyeWO, e7dwK,
+	e5CAl,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, emGb8,
+	e769x, eINDG, eTBOt,
+	eQrO6, eTWUz, ebbYc,
+	ex7Hx, eB8P6, eUGWk,
+	eOfYK, ed9Ix, e7hme,
+	eHMxw, eELU5, esi68, eKVST, eN3mz, e6F4J, eQ549, er0jH, eBi6y, eWl5W, enEwC, eBDpU, elrUT, e8Hf4, eDe1n, eNdSt, ezJiS, e6MWR, eFz6t, eMEnI, e3KYM, eVsHf, eYC8x, edfGV, epTuy, ewvkp, e9p3f, eHU3J, eZZDO, eipry, eulbm, e4r3z, eaKfq, eF4Pu, eJnVT, ee7pf, eHSJD, eTpWX, eybUJ, eVaWw, epCKc, eUO10, e7akb, eXTQ4, eYXwI, eU9pX, exrHE, eLVti, elmgY, euGK5, eSkPT, exT2I, eZu72, eznLv, eBuog, e8Tqy, ehfDX, eSs9Q, eRCkP, eNpxP, ellFV, eekyu, e2jHv, eKObH, eX6we, eD7mH, eR3yB, e469x, ePgxI, ecj0g, eTXzG, emCB5, e2mZg, epB2N, eHxd5, eGrwd, eZmvT, enxwH, eXF5B, eE55G, eb1q2, egVG1, endLZ, eoOms, ezmE9, eBdIH, eZ0Fo, ea2E0, e1CUk, eAmxl, eBzWm, e7GwU, ebppu, e3WCX, ezxwt, efGjy, eOaZN, eB3oc, e0l5l, eWBsD, er57q, eMFCl, elwD7, efwEa, eRPQ1, eXWGl, e7rE4, e2j1J, efBvJ, eE8sU, eJrDK, eUZZ4, esa4M, efuFC, e7Qd9, eo9dT, ec4m7, ecQgz, ewvid, eIvt7, edAx9, eIjTb, er2hx, eKGrM, es6KO, eJOIC, epaOC, eQ52u, ePtdD, e2f39, epPwz, ed4Ar, eyotJ, eMngH, elKPa, eu0Zw, e0qzL, ebgoa, egWTH,
+	eSmgd, eWlTL, eiZpA, eMFdJ, eZCjQ, eCimW,
+	etYcG,
+	encDv, eLSVe, eco99, eDJuo, enu6f,
+	ebcxh, eTl8q, egXlV, eWpo2, e0FZ6, eejnD, eri20, ej0My, eDClY,
+	eWkiP, e7DOo, eoZLS, eepfP, e8arH, eEagW, eQo2V, evYlk, ewV0o, eaV3U, eYduS,
+	eZHE2, eQf5x, eRKut, ej8cY, erSCW, eAwUP, eUTaX, eNyRR, evraB, eRrfO, elorv, e9pun, eX0BS, epiDQ, ezNgW, eLiox,
+	eFAmd, ehj6y, eDKhm, eYwvb, eUPXw, eFlBa, e6tiO, elllA, el5bN, eXXwT, e9rfG,
+	e4DyI, e6gDg, eIvrR, e6ORu, ebgVh, enzZH, ePrnS, eWMwc, eLdWo, eXS3F, eoh4W, eqtYV, ekEat, e0uJE, ejECV, eUC5s,
+	eTCKu, eYKlf, ex8xq, eiJQN, eOc31, egxqL, eB95K, eSp1h, er3vy, e20ql, ecdsR, eCXxH, efNWG, eWFdT, ecvoZ, eM056, e9QQe,
+	eIVmx, e4C6a, eFTx8, eRRDP, eabt4, eE1AJ, eGrAH, evHvD, eDXIp, eZ3uJ, eWP0i, eYbGo, eDfeT, e8n7M, eqTsf, eAG05, eAnCb, eT8BU, e4S7u, ejDLK,
+	eTnev, eQp3n,
+	eOEA7,
+	exNKM, eFlYf, eukPn,
+	eMw9j,
+	eXmTS, efaIF, eFhBX,
+	e2HHo,
+	ejJjr, ehM0s, eBSWP, eK2nB,
+	eZ8M6,
+	e1pSf, eCBCl, eNb6r, eO0Yf,
+	enUa8,
+	eb7ik, ejp2U,
+	eRgPs, eUplt, eg9io, e0OmI, eh6vw, e2Hdv, eRrHN, ezJOI, ehcRY,
+	e3aIK, efhPb, efi5o,
+	ezkv4, eQF7h, e21Gq, eZpgz, eWBWG, e9DSX, eCDyS, ewuli, eo7rC, epSe0, ennvE, eZXv9, eWimY, e1kIh, erONP, e4STl, exNHG,
+	ecBgN, e2sKo, ed3Ly,
+	eeYuO, exmim, eju2s, eufku,
+	eGfDW, eZ0nb, etpd7, e9igH, efYDJ,
+	eZVEf, eqw2y, etFUE, eo5pS, ezBst, eb1o6, eEyhH, e3ztG, e7QFA, eaV9K, eqNPQ, evcBx, es0lM, eFGB9, eTuff, ecJWJ,
+	eRb9A, e4Nmd, eAu8N, ez4Yg,
+	e2U6a, eohM1, eMuJw, eTHvN, e4cRd, eD6in, eW4io, eIRvt, eksee, eMWpA, ecJCY, eOVeP, eovjT, ejWK6, enlYs, eFzLU, e9Hhs, elX8H, ejY2p, eU4R4, eRz32,
+	eBYs0, e5HV3, e1sC5, eRstk,
+	eb06J, e9ydq, eKwV3, eL1xZ, ecet0, e6EP6,
+	eVGNr, e9zS9, e1emY,
+	eEJ0T, euaN6, eRsiF,
+	etQWf, eA86u, esb5f, ebaQs,
+	ezPjx, e8hHj, eFW94,
+	eeeye, eHhzv, e5W5d, ess2h, eGOtA, eNku0, e16yX,
+	e2d54, eB6kQ, eAp5N,
+	eJ2lt, eH8wN, eCPW6, emYvY, ejJIB,
+	esgD4, e8C9u, eJ1mA,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eX9Xf, ez6he, eUnCq, e21Vt,
+	eeeYH,
+	e4jxe, eY1wI, eFTey, eXVAT, efvY2, eGwgn,
+	eVGZx,
+	ewtVV, eOLbQ, eZJg9,
+	eOoNn, eRAKS, eBdeB, ekky7, ew9Pz,
+	eMn5h, e6yoe, ev9kF, eYLiJ,
+	eF9bI, eW6jy, eu1Eo, ei3Pa, eXgvw, er4wJ,
+	eHpCO, eRXzc, eeLaW,
+	eHL0K, etqNI, eK3Vp,
+	eMiDp, ed71J, ewXvS, e6fVQ,
+	eSMC3, eNYDa, ehsyi, ewmSD, ePpU0, eFGt1, efhZP, ejPtE, e6deI,
+	e3XIt, eWFzr, ed36J, ecMDC, ePYo5, ezjhj, eNYen, e54hN,
+	e17Dc, ey3Wq, e0bOs, eVWVh, ejVFW, eCeAQ, e7Jyk, e51jm, evATW, ekpqB, eq1Jd, eZzUx, eWUN5, e45jz, eYmKS, eLVW9,
+	eN8XB, ey45W, eb5JE, ePT3z, e39L9, e7BDj, etF7P, er3Af, eH297, euWML, exHeY, eNGqy, egfVa, envsA, eUpw7, e9h7j,
+	eWs2O, eaoNf, eFekV, ey2bt, eAy16, e7zUc, eFeMn, elGWs, eiDdy, e4ulv, esTkB, eOHsB, eibxh, eRiZG, eEM4y, eqsvD, eFIT4, e9GEn, eu6B2, eHXed smithy.SchemaExtensions
+
+var iM35m = n("CancelHarvestJob")
+var il2tk = n("CreateChannel")
+var iSo2H = n("CreateChannelGroup")
+var i09vW = n("CreateHarvestJob")
+var ix1ro = n("CreateOriginEndpoint")
+var iNjYG = n("DeleteChannel")
+var ivEqO = n("DeleteChannelGroup")
+var iOGoy = n("DeleteChannelPolicy")
+var iPaMR = n("DeleteOriginEndpoint")
+var iLv7T = n("DeleteOriginEndpointPolicy")
+var i9TDX = n("GetChannel")
+var i6rD0 = n("GetChannelGroup")
+var istPu = n("GetChannelPolicy")
+var i6Mx5 = n("GetHarvestJob")
+var iQag4 = n("GetOriginEndpoint")
+var iFBaN = n("GetOriginEndpointPolicy")
+var iUTCL = n("ListChannelGroups")
+var i6PzG = n("ListChannels")
+var iczKm = n("ListHarvestJobs")
+var i0DMr = n("ListOriginEndpoints")
+var iM9Sf = n("ListTagsForResource")
+var iRJz9 = n("PutChannelPolicy")
+var iLHyV = n("PutOriginEndpointPolicy")
+var iwemL = n("ResetChannelState")
+var ihOQ7 = n("ResetOriginEndpointState")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iY72D = n("UpdateChannel")
+var iM18J = n("UpdateChannelGroup")
+var irjYD = n("UpdateOriginEndpoint")
+var iVYyl = n("mediapackagev2")
+var irhKV = n("AccessDeniedException")
+var id6ZW = n("AdMarkerDash")
+var irgCD = n("AdMarkerHls")
+var ijjsE = n("AttachedMultiviewChannelList")
+var iDOEj = n("CdnAuthConfiguration")
+var iEPGB = n("CdnIdentifierSecretArn")
+var iLfjP = n("CdnIdentifierSecretArns")
+var iJVf1 = n("ChannelGroupListConfiguration")
+var ivt6U = n("ChannelGroupsList")
+var iX02K = n("ChannelList")
+var iooJV = n("ChannelListConfiguration")
+var ikJqS = n("CmafEncryptionMethod")
+var irXRE = n("ConflictException")
+var itkK7 = n("ConflictExceptionType")
+var iCnSx = n("ContainerType")
+var izYHN = n("ContentKeyPeriodConfiguration")
+var iBR2u = n("ContentKeyPeriodTiming")
+var iHYZJ = n("CreateDashManifestConfiguration")
+var iIRTC = n("CreateDashManifests")
+var iTmVt = n("CreateHlsManifestConfiguration")
+var i8Vex = n("CreateHlsManifests")
+var iG3tR = n("CreateLowLatencyHlsManifestConfiguration")
+var i8tsy = n("CreateLowLatencyHlsManifests")
+var itWui = n("CreateMssManifestConfiguration")
+var irPBv = n("CreateMssManifests")
+var iFsxY = n("CustomAdType")
+var iDYkx = n("CustomAdTypeList")
+var i6cbS = n("DashAudioTimelinePattern")
+var ieRpp = n("DashAvailabilityStartTimeConfiguration")
+var i7ZkR = n("DashBandwidthReportingMode")
+var iHEFJ = n("DashBaseUrl")
+var i2G17 = n("DashBaseUrls")
+var iiz60 = n("DashCompactness")
+var iJgZB = n("DashDrmSignaling")
+var iNgQt = n("DashDvbErrorMetrics")
+var iV5ig = n("DashDvbFontDownload")
+var i21dO = n("DashDvbMetricsReporting")
+var i5eeC = n("DashDvbSettings")
+var i8tYF = n("DashPeriodTrigger")
+var iKVcf = n("DashPeriodTriggers")
+var i0odk = n("DashProfile")
+var ilOYX = n("DashProfiles")
+var i03OX = n("DashProgramInformation")
+var iiOXe = n("DashSegmentTemplateFormat")
+var i1WsZ = n("DashSubtitleConfiguration")
+var idSPE = n("DashTtmlConfiguration")
+var i5Xid = n("DashTtmlProfile")
+var i2A0E = n("DashUtcTiming")
+var iF1ju = n("DashUtcTimingMode")
+var iQg6S = n("Destination")
+var iUu7e = n("DrmSystem")
+var isfVt = n("DrmSystems")
+var iyPeB = n("Encryption")
+var ioV7O = n("EncryptionContractConfiguration")
+var iiYY1 = n("EncryptionMethod")
+var iOhIO = n("EndpointErrorCondition")
+var iUsBp = n("EndpointErrorConditions")
+var iobol = n("EntityTag")
+var izLpD = n("FilterConfiguration")
+var iBY8V = n("ForceEndpointErrorConfiguration")
+var iBhLM = n("GetDashManifestConfiguration")
+var iCmcu = n("GetDashManifests")
+var ig0sR = n("GetHlsManifestConfiguration")
+var i6wGP = n("GetHlsManifests")
+var izYHX = n("GetLowLatencyHlsManifestConfiguration")
+var iuMMZ = n("GetLowLatencyHlsManifests")
+var iRHvr = n("GetMssManifestConfiguration")
+var ij3Vm = n("GetMssManifests")
+var iIjOC = n("HarvestedDashManifest")
+var i4oSV = n("HarvestedDashManifestsList")
+var iizkY = n("HarvestedHlsManifest")
+var iMoWc = n("HarvestedHlsManifestsList")
+var iRFrQ = n("HarvestedLowLatencyHlsManifest")
+var icyw9 = n("HarvestedLowLatencyHlsManifestsList")
+var i9WeQ = n("HarvestedManifests")
+var iX9Wd = n("HarvesterScheduleConfiguration")
+var iYOcL = n("HarvestJob")
+var iDBqm = n("HarvestJobsList")
+var iFbYe = n("HarvestJobStatus")
+var ieXvk = n("IdempotencyToken")
+var iJrSw = n("IngestEndpoint")
+var iZVee = n("IngestEndpointList")
+var iYo9Y = n("InputSwitchConfiguration")
+var iIbi4 = n("InputType")
+var iw1MU = n("InternalServerException")
+var iBpxk = n("IsmEncryptionMethod")
+var iRTEm = n("ListDashManifestConfiguration")
+var io0ah = n("ListDashManifests")
+var i5KcG = n("ListHlsManifestConfiguration")
+var imzfu = n("ListHlsManifests")
+var iOP3e = n("ListLowLatencyHlsManifestConfiguration")
+var iELEz = n("ListLowLatencyHlsManifests")
+var i8bsA = n("ListMssManifestConfiguration")
+var iPWnP = n("ListMssManifests")
+var iapB2 = n("ListResourceMaxResults")
+var iwnsi = n("ManifestName")
+var iYCke = n("MssManifestLayout")
+var iIN7k = n("MultiviewConfiguration")
+var iAsPW = n("MultiviewFilterConfiguration")
+var iUJZh = n("MultiviewLayoutList")
+var ilNef = n("MultiviewLayoutType")
+var iQMZf = n("MultiviewSourceList")
+var ie2ig = n("OriginEndpointListConfiguration")
+var ipdcL = n("OriginEndpointsList")
+var ie7oV = n("OutputHeaderConfiguration")
+var iAPEe = n("OutputLockingMode")
+var iR5qn = n("OutputTimestampMode")
+var iBM8q = n("PolicyText")
+var iFXfV = n("PresetSpeke20Audio")
+var iochP = n("PresetSpeke20Video")
+var itFqn = n("ResourceDescription")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var ilRzl = n("ResourceTypeNotFound")
+var ioY9E = n("S3BucketName")
+var ig8ht = n("S3DestinationConfig")
+var ipOni = n("S3DestinationPath")
+var iczMf = n("Scte")
+var ifwuZ = n("ScteDash")
+var ieuOp = n("ScteFilter")
+var iJAqP = n("ScteFilterList")
+var in0Ql = n("ScteHls")
+var iNmxE = n("ScteInManifests")
+var ivWWM = n("ScteInSegments")
+var ivzOd = n("Segment")
+var i0a0b = n("ServiceQuotaExceededException")
+var iieLO = n("SpekeKeyProvider")
+var iC45v = n("SpekeVersion")
+var iIrFP = n("StartTag")
+var iNJkm = n("StreamNameOutputMode")
+var i5CAl = n("TagArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var i769x = n("TsEncryptionMethod")
+var iQrO6 = n("UriPathType")
+var ix7Hx = n("UriSeparator")
+var iOfYK = n("ValidationException")
+var iHMxw = n("ValidationExceptionType")
+var iSmgd = n("CancelHarvestJobRequest")
+var itYcG = n("CancelHarvestJobResponse")
+var incDv = n("CreateChannelGroupRequest")
+var ibcxh = n("CreateChannelGroupResponse")
+var iWkiP = n("CreateChannelRequest")
+var iZHE2 = n("CreateChannelResponse")
+var iFAmd = n("CreateHarvestJobRequest")
+var i4DyI = n("CreateHarvestJobResponse")
+var iTCKu = n("CreateOriginEndpointRequest")
+var iIVmx = n("CreateOriginEndpointResponse")
+var iTnev = n("DeleteChannelGroupRequest")
+var iOEA7 = n("DeleteChannelGroupResponse")
+var ixNKM = n("DeleteChannelRequest")
+var iMw9j = n("DeleteChannelResponse")
+var iXmTS = n("DeleteChannelPolicyRequest")
+var i2HHo = n("DeleteChannelPolicyResponse")
+var ijJjr = n("DeleteOriginEndpointRequest")
+var iZ8M6 = n("DeleteOriginEndpointResponse")
+var i1pSf = n("DeleteOriginEndpointPolicyRequest")
+var inUa8 = n("DeleteOriginEndpointPolicyResponse")
+var ib7ik = n("GetChannelGroupRequest")
+var iRgPs = n("GetChannelGroupResponse")
+var i3aIK = n("GetChannelRequest")
+var izkv4 = n("GetChannelResponse")
+var icBgN = n("GetChannelPolicyRequest")
+var ieYuO = n("GetChannelPolicyResponse")
+var iGfDW = n("GetHarvestJobRequest")
+var iZVEf = n("GetHarvestJobResponse")
+var iRb9A = n("GetOriginEndpointRequest")
+var i2U6a = n("GetOriginEndpointResponse")
+var iBYs0 = n("GetOriginEndpointPolicyRequest")
+var ib06J = n("GetOriginEndpointPolicyResponse")
+var iVGNr = n("ListChannelGroupsRequest")
+var iEJ0T = n("ListChannelGroupsResponse")
+var itQWf = n("ListChannelsRequest")
+var izPjx = n("ListChannelsResponse")
+var ieeye = n("ListHarvestJobsRequest")
+var i2d54 = n("ListHarvestJobsResponse")
+var iJ2lt = n("ListOriginEndpointsRequest")
+var isgD4 = n("ListOriginEndpointsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iX9Xf = n("PutChannelPolicyRequest")
+var ieeYH = n("PutChannelPolicyResponse")
+var i4jxe = n("PutOriginEndpointPolicyRequest")
+var iVGZx = n("PutOriginEndpointPolicyResponse")
+var iwtVV = n("ResetChannelStateRequest")
+var iOoNn = n("ResetChannelStateResponse")
+var iMn5h = n("ResetOriginEndpointStateRequest")
+var iF9bI = n("ResetOriginEndpointStateResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iMiDp = n("UpdateChannelGroupRequest")
+var iSMC3 = n("UpdateChannelGroupResponse")
+var i3XIt = n("UpdateChannelRequest")
+var i17Dc = n("UpdateChannelResponse")
+var iN8XB = n("UpdateOriginEndpointRequest")
+var iWs2O = n("UpdateOriginEndpointResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pFloat = p("Float")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob/{HarvestJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup/{ChannelGroupName}/channel",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channelGroup/{ChannelGroupName}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob/{HarvestJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/channelGroup/{ChannelGroupName}/channel",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channelGroup/{ChannelGroupName}/harvestJob",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channelGroup",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/reset",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/reset",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/channelGroup/{ChannelGroupName}",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-update-if-match"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-client-token"}}, DirectMask: 0x80}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelName"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originEndpointName"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeStatus"}}, DirectMask: 0x10}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/harvestJob/{HarvestJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/harvestJob",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/reset",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}/reset",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channelGroup/{ChannelGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channelGroup/{ChannelGroupName}/channel/{ChannelName}/originEndpoint/{OriginEndpointName}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-update-if-match"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-client-token"}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelName"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originEndpointName"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeStatus"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAdMarkerDash = smithy.SchemaMembers{List: []*smithy.Schema{&sAdMarkerDash_BINARY, &sAdMarkerDash_XML}}
-var mAdMarkerHls = smithy.SchemaMembers{List: []*smithy.Schema{&sAdMarkerHls_DATERANGE, &sAdMarkerHls_SCTE35_ENHANCED}}
-var m_AttachedMultiviewChannelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttachedMultiviewChannelList_member}}
-var mCdnAuthConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCdnAuthConfiguration_CdnIdentifierSecretArns, &sCdnAuthConfiguration_SecretsRoleArn}}
-var m_CdnIdentifierSecretArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_CdnIdentifierSecretArns_member}}
-var mChannelGroupListConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelGroupListConfiguration_ChannelGroupName, &sChannelGroupListConfiguration_Arn, &sChannelGroupListConfiguration_CreatedAt, &sChannelGroupListConfiguration_ModifiedAt, &sChannelGroupListConfiguration_Description}}
-var m_ChannelGroupsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelGroupsList_member}}
-var m_ChannelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelList_member}}
-var mChannelListConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelListConfiguration_Arn, &sChannelListConfiguration_ChannelName, &sChannelListConfiguration_ChannelGroupName, &sChannelListConfiguration_CreatedAt, &sChannelListConfiguration_ModifiedAt, &sChannelListConfiguration_Description, &sChannelListConfiguration_InputType, &sChannelListConfiguration_OutputLockingMode, &sChannelListConfiguration_MultiviewConfiguration, &sChannelListConfiguration_AttachedMultiviewChannels}, Hash: &hChannelListConfiguration}
-var mCmafEncryptionMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sCmafEncryptionMethod_CENC, &sCmafEncryptionMethod_CBCS}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ConflictExceptionType}}
-var mConflictExceptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictExceptionType_RESOURCE_IN_USE, &sConflictExceptionType_RESOURCE_ALREADY_EXISTS, &sConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH, &sConflictExceptionType_CONFLICTING_OPERATION}}
-var mContainerType = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerType_TS, &sContainerType_CMAF, &sContainerType_ISM}}
-var mContentKeyPeriodConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sContentKeyPeriodConfiguration_ContentKeyPeriodTiming}}
-var mContentKeyPeriodTiming = smithy.SchemaMembers{List: []*smithy.Schema{&sContentKeyPeriodTiming_INDEX_ONLY, &sContentKeyPeriodTiming_START_END_ONLY, &sContentKeyPeriodTiming_INDEX_WITH_START_END}}
-var mCreateDashManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDashManifestConfiguration_ManifestName, &sCreateDashManifestConfiguration_ManifestWindowSeconds, &sCreateDashManifestConfiguration_FilterConfiguration, &sCreateDashManifestConfiguration_MinUpdatePeriodSeconds, &sCreateDashManifestConfiguration_MinBufferTimeSeconds, &sCreateDashManifestConfiguration_SuggestedPresentationDelaySeconds, &sCreateDashManifestConfiguration_SegmentTemplateFormat, &sCreateDashManifestConfiguration_PeriodTriggers, &sCreateDashManifestConfiguration_ScteDash, &sCreateDashManifestConfiguration_DrmSignaling, &sCreateDashManifestConfiguration_UtcTiming, &sCreateDashManifestConfiguration_Profiles, &sCreateDashManifestConfiguration_BaseUrls, &sCreateDashManifestConfiguration_ProgramInformation, &sCreateDashManifestConfiguration_DvbSettings, &sCreateDashManifestConfiguration_Compactness, &sCreateDashManifestConfiguration_BandwidthReportingMode, &sCreateDashManifestConfiguration_AudioTimelinePattern, &sCreateDashManifestConfiguration_SubtitleConfiguration, &sCreateDashManifestConfiguration_UriPathType, &sCreateDashManifestConfiguration_AvailabilityStartTimeConfiguration}, Hash: &hCreateDashManifestConfiguration}
-var m_CreateDashManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateDashManifests_member}}
-var mCreateHlsManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHlsManifestConfiguration_ManifestName, &sCreateHlsManifestConfiguration_ChildManifestName, &sCreateHlsManifestConfiguration_ScteHls, &sCreateHlsManifestConfiguration_StartTag, &sCreateHlsManifestConfiguration_ManifestWindowSeconds, &sCreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds, &sCreateHlsManifestConfiguration_FilterConfiguration, &sCreateHlsManifestConfiguration_UrlEncodeChildManifest, &sCreateHlsManifestConfiguration_UriPathType}, Hash: &hCreateHlsManifestConfiguration}
-var m_CreateHlsManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateHlsManifests_member}}
-var mCreateLowLatencyHlsManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLowLatencyHlsManifestConfiguration_ManifestName, &sCreateLowLatencyHlsManifestConfiguration_ChildManifestName, &sCreateLowLatencyHlsManifestConfiguration_ScteHls, &sCreateLowLatencyHlsManifestConfiguration_StartTag, &sCreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds, &sCreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds, &sCreateLowLatencyHlsManifestConfiguration_FilterConfiguration, &sCreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest, &sCreateLowLatencyHlsManifestConfiguration_UriPathType}, Hash: &hCreateLowLatencyHlsManifestConfiguration}
-var m_CreateLowLatencyHlsManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateLowLatencyHlsManifests_member}}
-var mCreateMssManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMssManifestConfiguration_ManifestName, &sCreateMssManifestConfiguration_ManifestWindowSeconds, &sCreateMssManifestConfiguration_FilterConfiguration, &sCreateMssManifestConfiguration_ManifestLayout}}
-var m_CreateMssManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateMssManifests_member}}
-var mCustomAdType = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomAdType_PROGRAM, &sCustomAdType_CHAPTER, &sCustomAdType_UNSCHEDULED_EVENT, &sCustomAdType_ALTERNATE_CONTENT_OPPORTUNITY, &sCustomAdType_NETWORK}}
-var m_CustomAdTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomAdTypeList_member}}
-var mDashAudioTimelinePattern = smithy.SchemaMembers{List: []*smithy.Schema{&sDashAudioTimelinePattern_NONE, &sDashAudioTimelinePattern_PATTERNED}}
-var mDashAvailabilityStartTimeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime}}
-var mDashBandwidthReportingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sDashBandwidthReportingMode_AVERAGE, &sDashBandwidthReportingMode_MAX}}
-var mDashBaseUrl = smithy.SchemaMembers{List: []*smithy.Schema{&sDashBaseUrl_Url, &sDashBaseUrl_ServiceLocation, &sDashBaseUrl_DvbPriority, &sDashBaseUrl_DvbWeight}}
-var m_DashBaseUrls = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashBaseUrls_member}}
-var mDashCompactness = smithy.SchemaMembers{List: []*smithy.Schema{&sDashCompactness_STANDARD, &sDashCompactness_NONE}}
-var mDashDrmSignaling = smithy.SchemaMembers{List: []*smithy.Schema{&sDashDrmSignaling_INDIVIDUAL, &sDashDrmSignaling_REFERENCED}}
-var m_DashDvbErrorMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashDvbErrorMetrics_member}}
-var mDashDvbFontDownload = smithy.SchemaMembers{List: []*smithy.Schema{&sDashDvbFontDownload_Url, &sDashDvbFontDownload_MimeType, &sDashDvbFontDownload_FontFamily}}
-var mDashDvbMetricsReporting = smithy.SchemaMembers{List: []*smithy.Schema{&sDashDvbMetricsReporting_ReportingUrl, &sDashDvbMetricsReporting_Probability}}
-var mDashDvbSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sDashDvbSettings_FontDownload, &sDashDvbSettings_ErrorMetrics}}
-var mDashPeriodTrigger = smithy.SchemaMembers{List: []*smithy.Schema{&sDashPeriodTrigger_AVAILS, &sDashPeriodTrigger_DRM_KEY_ROTATION, &sDashPeriodTrigger_SOURCE_CHANGES, &sDashPeriodTrigger_SOURCE_DISRUPTIONS, &sDashPeriodTrigger_NONE}}
-var m_DashPeriodTriggers = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashPeriodTriggers_member}}
-var mDashProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sDashProfile_DVB_DASH}}
-var m_DashProfiles = smithy.SchemaMembers{List: []*smithy.Schema{&s_DashProfiles_member}}
-var mDashProgramInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sDashProgramInformation_Title, &sDashProgramInformation_Source, &sDashProgramInformation_Copyright, &sDashProgramInformation_LanguageCode, &sDashProgramInformation_MoreInformationUrl}}
-var mDashSegmentTemplateFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sDashSegmentTemplateFormat_NUMBER_WITH_TIMELINE}}
-var mDashSubtitleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDashSubtitleConfiguration_TtmlConfiguration}}
-var mDashTtmlConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDashTtmlConfiguration_TtmlProfile}}
-var mDashTtmlProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sDashTtmlProfile_IMSC_1, &sDashTtmlProfile_EBU_TT_D_101}}
-var mDashUtcTiming = smithy.SchemaMembers{List: []*smithy.Schema{&sDashUtcTiming_TimingMode, &sDashUtcTiming_TimingSource}}
-var mDashUtcTimingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sDashUtcTimingMode_HTTP_HEAD, &sDashUtcTimingMode_HTTP_ISO, &sDashUtcTimingMode_HTTP_XSDATE, &sDashUtcTimingMode_UTC_DIRECT}}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_S3Destination}}
-var mDrmSystem = smithy.SchemaMembers{List: []*smithy.Schema{&sDrmSystem_CLEAR_KEY_AES_128, &sDrmSystem_FAIRPLAY, &sDrmSystem_PLAYREADY, &sDrmSystem_WIDEVINE, &sDrmSystem_IRDETO}}
-var m_DrmSystems = smithy.SchemaMembers{List: []*smithy.Schema{&s_DrmSystems_member}}
-var mEncryption = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryption_ConstantInitializationVector, &sEncryption_EncryptionMethod, &sEncryption_KeyRotationIntervalSeconds, &sEncryption_CmafExcludeSegmentDrmMetadata, &sEncryption_SpekeKeyProvider}}
-var mEncryptionContractConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionContractConfiguration_PresetSpeke20Audio, &sEncryptionContractConfiguration_PresetSpeke20Video}}
-var mEncryptionMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionMethod_TsEncryptionMethod, &sEncryptionMethod_CmafEncryptionMethod, &sEncryptionMethod_IsmEncryptionMethod}}
-var mEndpointErrorCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointErrorCondition_STALE_MANIFEST, &sEndpointErrorCondition_INCOMPLETE_MANIFEST, &sEndpointErrorCondition_MISSING_DRM_KEY, &sEndpointErrorCondition_SLATE_INPUT}}
-var m_EndpointErrorConditions = smithy.SchemaMembers{List: []*smithy.Schema{&s_EndpointErrorConditions_member}}
-var mFilterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterConfiguration_ManifestFilter, &sFilterConfiguration_DrmSettings, &sFilterConfiguration_Start, &sFilterConfiguration_End, &sFilterConfiguration_TimeDelaySeconds, &sFilterConfiguration_ClipStartTime, &sFilterConfiguration_Multiview}}
-var mForceEndpointErrorConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sForceEndpointErrorConfiguration_EndpointErrorConditions}}
-var mGetDashManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashManifestConfiguration_ManifestName, &sGetDashManifestConfiguration_Url, &sGetDashManifestConfiguration_ManifestWindowSeconds, &sGetDashManifestConfiguration_FilterConfiguration, &sGetDashManifestConfiguration_MinUpdatePeriodSeconds, &sGetDashManifestConfiguration_MinBufferTimeSeconds, &sGetDashManifestConfiguration_SuggestedPresentationDelaySeconds, &sGetDashManifestConfiguration_SegmentTemplateFormat, &sGetDashManifestConfiguration_PeriodTriggers, &sGetDashManifestConfiguration_ScteDash, &sGetDashManifestConfiguration_DrmSignaling, &sGetDashManifestConfiguration_UtcTiming, &sGetDashManifestConfiguration_Profiles, &sGetDashManifestConfiguration_BaseUrls, &sGetDashManifestConfiguration_ProgramInformation, &sGetDashManifestConfiguration_DvbSettings, &sGetDashManifestConfiguration_Compactness, &sGetDashManifestConfiguration_BandwidthReportingMode, &sGetDashManifestConfiguration_AudioTimelinePattern, &sGetDashManifestConfiguration_SubtitleConfiguration, &sGetDashManifestConfiguration_UriPathType, &sGetDashManifestConfiguration_AvailabilityStartTimeConfiguration}, Hash: &hGetDashManifestConfiguration}
-var m_GetDashManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetDashManifests_member}}
-var mGetHlsManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHlsManifestConfiguration_ManifestName, &sGetHlsManifestConfiguration_Url, &sGetHlsManifestConfiguration_ChildManifestName, &sGetHlsManifestConfiguration_ManifestWindowSeconds, &sGetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds, &sGetHlsManifestConfiguration_ScteHls, &sGetHlsManifestConfiguration_FilterConfiguration, &sGetHlsManifestConfiguration_StartTag, &sGetHlsManifestConfiguration_UrlEncodeChildManifest, &sGetHlsManifestConfiguration_UriPathType}, Hash: &hGetHlsManifestConfiguration}
-var m_GetHlsManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetHlsManifests_member}}
-var mGetLowLatencyHlsManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLowLatencyHlsManifestConfiguration_ManifestName, &sGetLowLatencyHlsManifestConfiguration_Url, &sGetLowLatencyHlsManifestConfiguration_ChildManifestName, &sGetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds, &sGetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds, &sGetLowLatencyHlsManifestConfiguration_ScteHls, &sGetLowLatencyHlsManifestConfiguration_FilterConfiguration, &sGetLowLatencyHlsManifestConfiguration_StartTag, &sGetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest, &sGetLowLatencyHlsManifestConfiguration_UriPathType}, Hash: &hGetLowLatencyHlsManifestConfiguration}
-var m_GetLowLatencyHlsManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetLowLatencyHlsManifests_member}}
-var mGetMssManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMssManifestConfiguration_ManifestName, &sGetMssManifestConfiguration_Url, &sGetMssManifestConfiguration_FilterConfiguration, &sGetMssManifestConfiguration_ManifestWindowSeconds, &sGetMssManifestConfiguration_ManifestLayout}}
-var m_GetMssManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetMssManifests_member}}
-var mHarvestedDashManifest = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvestedDashManifest_ManifestName}}
-var m_HarvestedDashManifestsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HarvestedDashManifestsList_member}}
-var mHarvestedHlsManifest = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvestedHlsManifest_ManifestName}}
-var m_HarvestedHlsManifestsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HarvestedHlsManifestsList_member}}
-var mHarvestedLowLatencyHlsManifest = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvestedLowLatencyHlsManifest_ManifestName}}
-var m_HarvestedLowLatencyHlsManifestsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HarvestedLowLatencyHlsManifestsList_member}}
-var mHarvestedManifests = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvestedManifests_HlsManifests, &sHarvestedManifests_DashManifests, &sHarvestedManifests_LowLatencyHlsManifests}}
-var mHarvesterScheduleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvesterScheduleConfiguration_StartTime, &sHarvesterScheduleConfiguration_EndTime}}
-var mHarvestJob = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvestJob_ChannelGroupName, &sHarvestJob_ChannelName, &sHarvestJob_OriginEndpointName, &sHarvestJob_Destination, &sHarvestJob_HarvestJobName, &sHarvestJob_HarvestedManifests, &sHarvestJob_Description, &sHarvestJob_ScheduleConfiguration, &sHarvestJob_Arn, &sHarvestJob_CreatedAt, &sHarvestJob_ModifiedAt, &sHarvestJob_Status, &sHarvestJob_ErrorMessage, &sHarvestJob_ETag}, Hash: &hHarvestJob}
-var m_HarvestJobsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HarvestJobsList_member}}
-var mHarvestJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHarvestJobStatus_QUEUED, &sHarvestJobStatus_IN_PROGRESS, &sHarvestJobStatus_CANCELLED, &sHarvestJobStatus_COMPLETED, &sHarvestJobStatus_FAILED}}
-var mIngestEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestEndpoint_Id, &sIngestEndpoint_Url}}
-var m_IngestEndpointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestEndpointList_member}}
-var mInputSwitchConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInputSwitchConfiguration_MQCSInputSwitching, &sInputSwitchConfiguration_PreferredInput}}
-var mInputType = smithy.SchemaMembers{List: []*smithy.Schema{&sInputType_HLS, &sInputType_CMAF, &sInputType_MULTIVIEW}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mIsmEncryptionMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sIsmEncryptionMethod_CENC}}
-var mListDashManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sListDashManifestConfiguration_ManifestName, &sListDashManifestConfiguration_Url}}
-var m_ListDashManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListDashManifests_member}}
-var mListHlsManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sListHlsManifestConfiguration_ManifestName, &sListHlsManifestConfiguration_ChildManifestName, &sListHlsManifestConfiguration_Url}}
-var m_ListHlsManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListHlsManifests_member}}
-var mListLowLatencyHlsManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sListLowLatencyHlsManifestConfiguration_ManifestName, &sListLowLatencyHlsManifestConfiguration_ChildManifestName, &sListLowLatencyHlsManifestConfiguration_Url}}
-var m_ListLowLatencyHlsManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListLowLatencyHlsManifests_member}}
-var mListMssManifestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sListMssManifestConfiguration_ManifestName, &sListMssManifestConfiguration_Url}}
-var m_ListMssManifests = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListMssManifests_member}}
-var mMssManifestLayout = smithy.SchemaMembers{List: []*smithy.Schema{&sMssManifestLayout_FULL, &sMssManifestLayout_COMPACT}}
-var mMultiviewConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiviewConfiguration_AvailableSources, &sMultiviewConfiguration_AvailableLayouts}}
-var mMultiviewFilterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiviewFilterConfiguration_Layout, &sMultiviewFilterConfiguration_Sources}}
-var m_MultiviewLayoutList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MultiviewLayoutList_member}}
-var mMultiviewLayoutType = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiviewLayoutType_LAYOUT_2EH, &sMultiviewLayoutType_LAYOUT_2PL, &sMultiviewLayoutType_LAYOUT_3EL, &sMultiviewLayoutType_LAYOUT_3PL, &sMultiviewLayoutType_LAYOUT_4E, &sMultiviewLayoutType_LAYOUT_4PL}}
-var m_MultiviewSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MultiviewSourceList_member}}
-var mOriginEndpointListConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOriginEndpointListConfiguration_Arn, &sOriginEndpointListConfiguration_ChannelGroupName, &sOriginEndpointListConfiguration_ChannelName, &sOriginEndpointListConfiguration_OriginEndpointName, &sOriginEndpointListConfiguration_ContainerType, &sOriginEndpointListConfiguration_Description, &sOriginEndpointListConfiguration_CreatedAt, &sOriginEndpointListConfiguration_ModifiedAt, &sOriginEndpointListConfiguration_HlsManifests, &sOriginEndpointListConfiguration_LowLatencyHlsManifests, &sOriginEndpointListConfiguration_DashManifests, &sOriginEndpointListConfiguration_MssManifests, &sOriginEndpointListConfiguration_ForceEndpointErrorConfiguration, &sOriginEndpointListConfiguration_UriSeparator, &sOriginEndpointListConfiguration_StreamNameOutputMode}, Hash: &hOriginEndpointListConfiguration}
-var m_OriginEndpointsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OriginEndpointsList_member}}
-var mOutputHeaderConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputHeaderConfiguration_PublishMQCS}}
-var mOutputLockingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputLockingMode_EPOCH_LOCKED, &sOutputLockingMode_NON_EPOCH_LOCKED}}
-var mOutputTimestampMode = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputTimestampMode_PASSTHROUGH, &sOutputTimestampMode_REBASED_TO_CHANNEL_START}}
-var mPresetSpeke20Audio = smithy.SchemaMembers{List: []*smithy.Schema{&sPresetSpeke20Audio_PRESET_AUDIO_1, &sPresetSpeke20Audio_PRESET_AUDIO_2, &sPresetSpeke20Audio_PRESET_AUDIO_3, &sPresetSpeke20Audio_SHARED, &sPresetSpeke20Audio_UNENCRYPTED}}
-var mPresetSpeke20Video = smithy.SchemaMembers{List: []*smithy.Schema{&sPresetSpeke20Video_PRESET_VIDEO_1, &sPresetSpeke20Video_PRESET_VIDEO_2, &sPresetSpeke20Video_PRESET_VIDEO_3, &sPresetSpeke20Video_PRESET_VIDEO_4, &sPresetSpeke20Video_PRESET_VIDEO_5, &sPresetSpeke20Video_PRESET_VIDEO_6, &sPresetSpeke20Video_PRESET_VIDEO_7, &sPresetSpeke20Video_PRESET_VIDEO_8, &sPresetSpeke20Video_SHARED, &sPresetSpeke20Video_UNENCRYPTED}, Hash: &hPresetSpeke20Video}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceTypeNotFound}}
-var mResourceTypeNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTypeNotFound_CHANNEL_GROUP, &sResourceTypeNotFound_CHANNEL, &sResourceTypeNotFound_ORIGIN_ENDPOINT, &sResourceTypeNotFound_HARVEST_JOB}}
-var mS3DestinationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DestinationConfig_BucketName, &sS3DestinationConfig_DestinationPath}}
-var mScte = smithy.SchemaMembers{List: []*smithy.Schema{&sScte_ScteFilter, &sScte_ScteInSegments, &sScte_CustomAdTypes}}
-var mScteDash = smithy.SchemaMembers{List: []*smithy.Schema{&sScteDash_AdMarkerDash, &sScteDash_ScteInManifests}}
-var mScteFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sScteFilter_SPLICE_INSERT, &sScteFilter_BREAK, &sScteFilter_PROVIDER_ADVERTISEMENT, &sScteFilter_DISTRIBUTOR_ADVERTISEMENT, &sScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY, &sScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY, &sScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY, &sScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY, &sScteFilter_PROGRAM, &sScteFilter_CHAPTER, &sScteFilter_UNSCHEDULED_EVENT, &sScteFilter_ALTERNATE_CONTENT_OPPORTUNITY, &sScteFilter_NETWORK, &sScteFilter_PROVIDER_PROMO, &sScteFilter_DISTRIBUTOR_PROMO, &sScteFilter_PROVIDER_AD_BLOCK, &sScteFilter_DISTRIBUTOR_AD_BLOCK, &sScteFilter_CONTENT_IDENTIFICATION, &sScteFilter_CALL_AD_SERVER}, Hash: &hScteFilter}
-var m_ScteFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScteFilterList_member}}
-var mScteHls = smithy.SchemaMembers{List: []*smithy.Schema{&sScteHls_AdMarkerHls, &sScteHls_ScteInManifests}}
-var mScteInManifests = smithy.SchemaMembers{List: []*smithy.Schema{&sScteInManifests_ALL, &sScteInManifests_MATCHES_FILTER}}
-var mScteInSegments = smithy.SchemaMembers{List: []*smithy.Schema{&sScteInSegments_NONE, &sScteInSegments_ALL, &sScteInSegments_MATCHES_FILTER}}
-var mSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sSegment_SegmentDurationSeconds, &sSegment_SegmentName, &sSegment_TsUseAudioRenditionGroup, &sSegment_IncludeIframeOnlyStreams, &sSegment_TsIncludeDvbSubtitles, &sSegment_Scte, &sSegment_Encryption, &sSegment_OutputTimestampMode}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSpekeKeyProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sSpekeKeyProvider_EncryptionContractConfiguration, &sSpekeKeyProvider_ResourceId, &sSpekeKeyProvider_DrmSystems, &sSpekeKeyProvider_RoleArn, &sSpekeKeyProvider_Url, &sSpekeKeyProvider_CertificateArn, &sSpekeKeyProvider_SpekeVersion, &sSpekeKeyProvider_ContentKeyPeriodConfiguration}}
-var mSpekeVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sSpekeVersion_V2_0, &sSpekeVersion_V2_1}}
-var mStartTag = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTag_TimeOffset, &sStartTag_Precise}}
-var mStreamNameOutputMode = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamNameOutputMode_INDEX, &sStreamNameOutputMode_PASSTHROUGH_NAME}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTsEncryptionMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sTsEncryptionMethod_AES_128, &sTsEncryptionMethod_SAMPLE_AES}}
-var mUriPathType = smithy.SchemaMembers{List: []*smithy.Schema{&sUriPathType_LEAF, &sUriPathType_ROOT}}
-var mUriSeparator = smithy.SchemaMembers{List: []*smithy.Schema{&sUriSeparator_UNDERSCORE, &sUriSeparator_HYPHEN}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_ValidationExceptionType}}
-var mValidationExceptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionType_CONTAINER_TYPE_IMMUTABLE, &sValidationExceptionType_INVALID_PAGINATION_TOKEN, &sValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS, &sValidationExceptionType_INVALID_POLICY, &sValidationExceptionType_INVALID_ROLE_ARN, &sValidationExceptionType_MANIFEST_NAME_COLLISION, &sValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH, &sValidationExceptionType_CENC_IV_INCOMPATIBLE, &sValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE, &sValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE, &sValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED, &sValidationExceptionType_ENCRYPTION_CONTRACT_SHARED, &sValidationExceptionType_NUM_MANIFESTS_LOW, &sValidationExceptionType_NUM_MANIFESTS_HIGH, &sValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE, &sValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE, &sValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE, &sValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE, &sValidationExceptionType_ROLE_ARN_INVALID_FORMAT, &sValidationExceptionType_URL_INVALID, &sValidationExceptionType_URL_SCHEME, &sValidationExceptionType_URL_USER_INFO, &sValidationExceptionType_URL_PORT, &sValidationExceptionType_URL_UNKNOWN_HOST, &sValidationExceptionType_URL_LOCAL_ADDRESS, &sValidationExceptionType_URL_LOOPBACK_ADDRESS, &sValidationExceptionType_URL_LINK_LOCAL_ADDRESS, &sValidationExceptionType_URL_MULTICAST_ADDRESS, &sValidationExceptionType_MEMBER_INVALID, &sValidationExceptionType_MEMBER_MISSING, &sValidationExceptionType_MEMBER_MIN_VALUE, &sValidationExceptionType_MEMBER_MAX_VALUE, &sValidationExceptionType_MEMBER_MIN_LENGTH, &sValidationExceptionType_MEMBER_MAX_LENGTH, &sValidationExceptionType_MEMBER_INVALID_ENUM_VALUE, &sValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN, &sValidationExceptionType_INVALID_MANIFEST_FILTER, &sValidationExceptionType_INVALID_DRM_SETTINGS, &sValidationExceptionType_INVALID_TIME_DELAY_SECONDS, &sValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME, &sValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST, &sValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE, &sValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE, &sValidationExceptionType_TIMING_SOURCE_MISSING, &sValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION, &sValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES, &sValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS, &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION, &sValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY, &sValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION, &sValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT, &sValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS, &sValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION, &sValidationExceptionType_INVALID_HARVEST_JOB_DURATION, &sValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE, &sValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION, &sValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED, &sValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END, &sValidationExceptionType_START_TAG_TIME_OFFSET_INVALID, &sValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION, &sValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE, &sValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION, &sValidationExceptionType_INCOMPATIBLE_XML_ENCODING, &sValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE, &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING, &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION, &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION, &sValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST, &sValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST, &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST, &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST, &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST, &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE, &sValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION, &sValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED, &sValidationExceptionType_GET_SECRET_VALUE_DENIED, &sValidationExceptionType_DESCRIBE_SECRET_DENIED, &sValidationExceptionType_INVALID_SECRET_FORMAT, &sValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR, &sValidationExceptionType_INVALID_SECRET_KEY, &sValidationExceptionType_INVALID_SECRET_VALUE, &sValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND, &sValidationExceptionType_DECRYPT_SECRET_FAILED, &sValidationExceptionType_TOO_MANY_SECRETS, &sValidationExceptionType_DUPLICATED_SECRET, &sValidationExceptionType_MALFORMED_SECRET_ARN, &sValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT, &sValidationExceptionType_SECRET_FROM_DIFFERENT_REGION, &sValidationExceptionType_INVALID_SECRET, &sValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION, &sValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND, &sValidationExceptionType_CERTIFICATE_ACCESS_DENIED, &sValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED, &sValidationExceptionType_INVALID_CERTIFICATE_STATUS, &sValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM, &sValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM, &sValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME, &sValidationExceptionType_INVALID_ARN, &sValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION, &sValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION, &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE, &sValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE, &sValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE, &sValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION, &sValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE, &sValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE, &sValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED, &sValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND, &sValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE, &sValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB, &sValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE, &sValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT, &sValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS, &sValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED, &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION, &sValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED, &sValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER, &sValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION, &sValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1, &sValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED, &sValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE, &sValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE, &sValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH, &sValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED, &sValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED}, Hash: &hValidationExceptionType}
-var mCancelHarvestJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelHarvestJobRequest_ChannelGroupName, &sCancelHarvestJobRequest_ChannelName, &sCancelHarvestJobRequest_OriginEndpointName, &sCancelHarvestJobRequest_HarvestJobName, &sCancelHarvestJobRequest_ETag}}
-var mCreateChannelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelGroupRequest_ChannelGroupName, &sCreateChannelGroupRequest_ClientToken, &sCreateChannelGroupRequest_Description, &sCreateChannelGroupRequest_Tags}}
-var mCreateChannelGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelGroupResponse_ChannelGroupName, &sCreateChannelGroupResponse_Arn, &sCreateChannelGroupResponse_EgressDomain, &sCreateChannelGroupResponse_CreatedAt, &sCreateChannelGroupResponse_ModifiedAt, &sCreateChannelGroupResponse_ETag, &sCreateChannelGroupResponse_Description, &sCreateChannelGroupResponse_Tags}}
-var mCreateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelRequest_ChannelGroupName, &sCreateChannelRequest_ChannelName, &sCreateChannelRequest_ClientToken, &sCreateChannelRequest_InputType, &sCreateChannelRequest_Description, &sCreateChannelRequest_InputSwitchConfiguration, &sCreateChannelRequest_OutputHeaderConfiguration, &sCreateChannelRequest_MultiviewConfiguration, &sCreateChannelRequest_OutputLockingMode, &sCreateChannelRequest_Tags}, Hash: &hCreateChannelRequest}
-var mCreateChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelResponse_MultiviewConfiguration, &sCreateChannelResponse_AttachedMultiviewChannels, &sCreateChannelResponse_Arn, &sCreateChannelResponse_ChannelName, &sCreateChannelResponse_ChannelGroupName, &sCreateChannelResponse_CreatedAt, &sCreateChannelResponse_ModifiedAt, &sCreateChannelResponse_Description, &sCreateChannelResponse_IngestEndpoints, &sCreateChannelResponse_InputType, &sCreateChannelResponse_ETag, &sCreateChannelResponse_Tags, &sCreateChannelResponse_InputSwitchConfiguration, &sCreateChannelResponse_OutputHeaderConfiguration, &sCreateChannelResponse_OutputLockingMode}, Hash: &hCreateChannelResponse}
-var mCreateHarvestJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHarvestJobRequest_ChannelGroupName, &sCreateHarvestJobRequest_ChannelName, &sCreateHarvestJobRequest_OriginEndpointName, &sCreateHarvestJobRequest_Description, &sCreateHarvestJobRequest_HarvestedManifests, &sCreateHarvestJobRequest_ScheduleConfiguration, &sCreateHarvestJobRequest_Destination, &sCreateHarvestJobRequest_ClientToken, &sCreateHarvestJobRequest_HarvestJobName, &sCreateHarvestJobRequest_Tags}, Hash: &hCreateHarvestJobRequest}
-var mCreateHarvestJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHarvestJobResponse_ChannelGroupName, &sCreateHarvestJobResponse_ChannelName, &sCreateHarvestJobResponse_OriginEndpointName, &sCreateHarvestJobResponse_Destination, &sCreateHarvestJobResponse_HarvestJobName, &sCreateHarvestJobResponse_HarvestedManifests, &sCreateHarvestJobResponse_Description, &sCreateHarvestJobResponse_ScheduleConfiguration, &sCreateHarvestJobResponse_Arn, &sCreateHarvestJobResponse_CreatedAt, &sCreateHarvestJobResponse_ModifiedAt, &sCreateHarvestJobResponse_Status, &sCreateHarvestJobResponse_ErrorMessage, &sCreateHarvestJobResponse_ETag, &sCreateHarvestJobResponse_Tags}, Hash: &hCreateHarvestJobResponse}
-var mCreateOriginEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOriginEndpointRequest_ChannelGroupName, &sCreateOriginEndpointRequest_ChannelName, &sCreateOriginEndpointRequest_OriginEndpointName, &sCreateOriginEndpointRequest_ContainerType, &sCreateOriginEndpointRequest_Segment, &sCreateOriginEndpointRequest_ClientToken, &sCreateOriginEndpointRequest_Description, &sCreateOriginEndpointRequest_StartoverWindowSeconds, &sCreateOriginEndpointRequest_HlsManifests, &sCreateOriginEndpointRequest_LowLatencyHlsManifests, &sCreateOriginEndpointRequest_DashManifests, &sCreateOriginEndpointRequest_MssManifests, &sCreateOriginEndpointRequest_ForceEndpointErrorConfiguration, &sCreateOriginEndpointRequest_UriSeparator, &sCreateOriginEndpointRequest_StreamNameOutputMode, &sCreateOriginEndpointRequest_Tags}, Hash: &hCreateOriginEndpointRequest}
-var mCreateOriginEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOriginEndpointResponse_Arn, &sCreateOriginEndpointResponse_ChannelGroupName, &sCreateOriginEndpointResponse_ChannelName, &sCreateOriginEndpointResponse_OriginEndpointName, &sCreateOriginEndpointResponse_ContainerType, &sCreateOriginEndpointResponse_Segment, &sCreateOriginEndpointResponse_CreatedAt, &sCreateOriginEndpointResponse_ModifiedAt, &sCreateOriginEndpointResponse_Description, &sCreateOriginEndpointResponse_StartoverWindowSeconds, &sCreateOriginEndpointResponse_HlsManifests, &sCreateOriginEndpointResponse_LowLatencyHlsManifests, &sCreateOriginEndpointResponse_DashManifests, &sCreateOriginEndpointResponse_MssManifests, &sCreateOriginEndpointResponse_ForceEndpointErrorConfiguration, &sCreateOriginEndpointResponse_UriSeparator, &sCreateOriginEndpointResponse_StreamNameOutputMode, &sCreateOriginEndpointResponse_ETag, &sCreateOriginEndpointResponse_Tags}, Hash: &hCreateOriginEndpointResponse}
-var mDeleteChannelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChannelGroupRequest_ChannelGroupName}}
-var mDeleteChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChannelRequest_ChannelGroupName, &sDeleteChannelRequest_ChannelName}}
-var mDeleteChannelPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChannelPolicyRequest_ChannelGroupName, &sDeleteChannelPolicyRequest_ChannelName}}
-var mDeleteOriginEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOriginEndpointRequest_ChannelGroupName, &sDeleteOriginEndpointRequest_ChannelName, &sDeleteOriginEndpointRequest_OriginEndpointName}}
-var mDeleteOriginEndpointPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOriginEndpointPolicyRequest_ChannelGroupName, &sDeleteOriginEndpointPolicyRequest_ChannelName, &sDeleteOriginEndpointPolicyRequest_OriginEndpointName}}
-var mGetChannelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelGroupRequest_ChannelGroupName}}
-var mGetChannelGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelGroupResponse_ChannelGroupName, &sGetChannelGroupResponse_Arn, &sGetChannelGroupResponse_EgressDomain, &sGetChannelGroupResponse_CreatedAt, &sGetChannelGroupResponse_ModifiedAt, &sGetChannelGroupResponse_Description, &sGetChannelGroupResponse_ETag, &sGetChannelGroupResponse_Tags}}
-var mGetChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelRequest_ChannelGroupName, &sGetChannelRequest_ChannelName}}
-var mGetChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelResponse_MultiviewConfiguration, &sGetChannelResponse_AttachedMultiviewChannels, &sGetChannelResponse_Arn, &sGetChannelResponse_ChannelName, &sGetChannelResponse_ChannelGroupName, &sGetChannelResponse_CreatedAt, &sGetChannelResponse_ModifiedAt, &sGetChannelResponse_ResetAt, &sGetChannelResponse_Description, &sGetChannelResponse_IngestEndpoints, &sGetChannelResponse_InputType, &sGetChannelResponse_ETag, &sGetChannelResponse_Tags, &sGetChannelResponse_InputSwitchConfiguration, &sGetChannelResponse_OutputHeaderConfiguration, &sGetChannelResponse_OutputLockingMode}, Hash: &hGetChannelResponse}
-var mGetChannelPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelPolicyRequest_ChannelGroupName, &sGetChannelPolicyRequest_ChannelName}}
-var mGetChannelPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelPolicyResponse_ChannelGroupName, &sGetChannelPolicyResponse_ChannelName, &sGetChannelPolicyResponse_Policy}}
-var mGetHarvestJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHarvestJobRequest_ChannelGroupName, &sGetHarvestJobRequest_ChannelName, &sGetHarvestJobRequest_OriginEndpointName, &sGetHarvestJobRequest_HarvestJobName}}
-var mGetHarvestJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHarvestJobResponse_ChannelGroupName, &sGetHarvestJobResponse_ChannelName, &sGetHarvestJobResponse_OriginEndpointName, &sGetHarvestJobResponse_Destination, &sGetHarvestJobResponse_HarvestJobName, &sGetHarvestJobResponse_HarvestedManifests, &sGetHarvestJobResponse_Description, &sGetHarvestJobResponse_ScheduleConfiguration, &sGetHarvestJobResponse_Arn, &sGetHarvestJobResponse_CreatedAt, &sGetHarvestJobResponse_ModifiedAt, &sGetHarvestJobResponse_Status, &sGetHarvestJobResponse_ErrorMessage, &sGetHarvestJobResponse_ETag, &sGetHarvestJobResponse_Tags}, Hash: &hGetHarvestJobResponse}
-var mGetOriginEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOriginEndpointRequest_ChannelGroupName, &sGetOriginEndpointRequest_ChannelName, &sGetOriginEndpointRequest_OriginEndpointName}}
-var mGetOriginEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOriginEndpointResponse_Arn, &sGetOriginEndpointResponse_ChannelGroupName, &sGetOriginEndpointResponse_ChannelName, &sGetOriginEndpointResponse_OriginEndpointName, &sGetOriginEndpointResponse_ContainerType, &sGetOriginEndpointResponse_Segment, &sGetOriginEndpointResponse_CreatedAt, &sGetOriginEndpointResponse_ModifiedAt, &sGetOriginEndpointResponse_ResetAt, &sGetOriginEndpointResponse_Description, &sGetOriginEndpointResponse_StartoverWindowSeconds, &sGetOriginEndpointResponse_HlsManifests, &sGetOriginEndpointResponse_LowLatencyHlsManifests, &sGetOriginEndpointResponse_DashManifests, &sGetOriginEndpointResponse_MssManifests, &sGetOriginEndpointResponse_ForceEndpointErrorConfiguration, &sGetOriginEndpointResponse_UriSeparator, &sGetOriginEndpointResponse_StreamNameOutputMode, &sGetOriginEndpointResponse_ETag, &sGetOriginEndpointResponse_Tags}, Hash: &hGetOriginEndpointResponse}
-var mGetOriginEndpointPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOriginEndpointPolicyRequest_ChannelGroupName, &sGetOriginEndpointPolicyRequest_ChannelName, &sGetOriginEndpointPolicyRequest_OriginEndpointName}}
-var mGetOriginEndpointPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOriginEndpointPolicyResponse_ChannelGroupName, &sGetOriginEndpointPolicyResponse_ChannelName, &sGetOriginEndpointPolicyResponse_OriginEndpointName, &sGetOriginEndpointPolicyResponse_Policy, &sGetOriginEndpointPolicyResponse_CdnAuthConfiguration}}
-var mListChannelGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelGroupsRequest_MaxResults, &sListChannelGroupsRequest_NextToken}}
-var mListChannelGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelGroupsResponse_Items, &sListChannelGroupsResponse_NextToken}}
-var mListChannelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsRequest_ChannelGroupName, &sListChannelsRequest_MaxResults, &sListChannelsRequest_NextToken}}
-var mListChannelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsResponse_Items, &sListChannelsResponse_NextToken}}
-var mListHarvestJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListHarvestJobsRequest_ChannelGroupName, &sListHarvestJobsRequest_ChannelName, &sListHarvestJobsRequest_OriginEndpointName, &sListHarvestJobsRequest_Status, &sListHarvestJobsRequest_MaxResults, &sListHarvestJobsRequest_NextToken}}
-var mListHarvestJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListHarvestJobsResponse_Items, &sListHarvestJobsResponse_NextToken}}
-var mListOriginEndpointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOriginEndpointsRequest_ChannelGroupName, &sListOriginEndpointsRequest_ChannelName, &sListOriginEndpointsRequest_MaxResults, &sListOriginEndpointsRequest_NextToken}}
-var mListOriginEndpointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOriginEndpointsResponse_Items, &sListOriginEndpointsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPutChannelPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutChannelPolicyRequest_ChannelGroupName, &sPutChannelPolicyRequest_ChannelName, &sPutChannelPolicyRequest_Policy}}
-var mPutOriginEndpointPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutOriginEndpointPolicyRequest_ChannelGroupName, &sPutOriginEndpointPolicyRequest_ChannelName, &sPutOriginEndpointPolicyRequest_OriginEndpointName, &sPutOriginEndpointPolicyRequest_Policy, &sPutOriginEndpointPolicyRequest_CdnAuthConfiguration}}
-var mResetChannelStateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetChannelStateRequest_ChannelGroupName, &sResetChannelStateRequest_ChannelName}}
-var mResetChannelStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResetChannelStateResponse_ChannelGroupName, &sResetChannelStateResponse_ChannelName, &sResetChannelStateResponse_Arn, &sResetChannelStateResponse_ResetAt}}
-var mResetOriginEndpointStateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetOriginEndpointStateRequest_ChannelGroupName, &sResetOriginEndpointStateRequest_ChannelName, &sResetOriginEndpointStateRequest_OriginEndpointName}}
-var mResetOriginEndpointStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResetOriginEndpointStateResponse_ChannelGroupName, &sResetOriginEndpointStateResponse_ChannelName, &sResetOriginEndpointStateResponse_OriginEndpointName, &sResetOriginEndpointStateResponse_Arn, &sResetOriginEndpointStateResponse_ResetAt}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateChannelGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelGroupRequest_ChannelGroupName, &sUpdateChannelGroupRequest_ETag, &sUpdateChannelGroupRequest_Description}}
-var mUpdateChannelGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelGroupResponse_ChannelGroupName, &sUpdateChannelGroupResponse_Arn, &sUpdateChannelGroupResponse_EgressDomain, &sUpdateChannelGroupResponse_CreatedAt, &sUpdateChannelGroupResponse_ModifiedAt, &sUpdateChannelGroupResponse_Description, &sUpdateChannelGroupResponse_ETag, &sUpdateChannelGroupResponse_Tags}}
-var mUpdateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelRequest_ChannelGroupName, &sUpdateChannelRequest_ChannelName, &sUpdateChannelRequest_ETag, &sUpdateChannelRequest_Description, &sUpdateChannelRequest_InputSwitchConfiguration, &sUpdateChannelRequest_OutputHeaderConfiguration, &sUpdateChannelRequest_MultiviewConfiguration}}
-var mUpdateChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelResponse_MultiviewConfiguration, &sUpdateChannelResponse_AttachedMultiviewChannels, &sUpdateChannelResponse_Arn, &sUpdateChannelResponse_ChannelName, &sUpdateChannelResponse_ChannelGroupName, &sUpdateChannelResponse_CreatedAt, &sUpdateChannelResponse_ModifiedAt, &sUpdateChannelResponse_Description, &sUpdateChannelResponse_IngestEndpoints, &sUpdateChannelResponse_InputType, &sUpdateChannelResponse_ETag, &sUpdateChannelResponse_Tags, &sUpdateChannelResponse_InputSwitchConfiguration, &sUpdateChannelResponse_OutputHeaderConfiguration, &sUpdateChannelResponse_OutputLockingMode}, Hash: &hUpdateChannelResponse}
-var mUpdateOriginEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOriginEndpointRequest_ChannelGroupName, &sUpdateOriginEndpointRequest_ChannelName, &sUpdateOriginEndpointRequest_OriginEndpointName, &sUpdateOriginEndpointRequest_ContainerType, &sUpdateOriginEndpointRequest_Segment, &sUpdateOriginEndpointRequest_Description, &sUpdateOriginEndpointRequest_StartoverWindowSeconds, &sUpdateOriginEndpointRequest_HlsManifests, &sUpdateOriginEndpointRequest_LowLatencyHlsManifests, &sUpdateOriginEndpointRequest_DashManifests, &sUpdateOriginEndpointRequest_MssManifests, &sUpdateOriginEndpointRequest_ForceEndpointErrorConfiguration, &sUpdateOriginEndpointRequest_UriSeparator, &sUpdateOriginEndpointRequest_StreamNameOutputMode, &sUpdateOriginEndpointRequest_ETag}, Hash: &hUpdateOriginEndpointRequest}
-var mUpdateOriginEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOriginEndpointResponse_Arn, &sUpdateOriginEndpointResponse_ChannelGroupName, &sUpdateOriginEndpointResponse_ChannelName, &sUpdateOriginEndpointResponse_OriginEndpointName, &sUpdateOriginEndpointResponse_ContainerType, &sUpdateOriginEndpointResponse_Segment, &sUpdateOriginEndpointResponse_CreatedAt, &sUpdateOriginEndpointResponse_ModifiedAt, &sUpdateOriginEndpointResponse_Description, &sUpdateOriginEndpointResponse_StartoverWindowSeconds, &sUpdateOriginEndpointResponse_HlsManifests, &sUpdateOriginEndpointResponse_LowLatencyHlsManifests, &sUpdateOriginEndpointResponse_MssManifests, &sUpdateOriginEndpointResponse_ForceEndpointErrorConfiguration, &sUpdateOriginEndpointResponse_UriSeparator, &sUpdateOriginEndpointResponse_StreamNameOutputMode, &sUpdateOriginEndpointResponse_ETag, &sUpdateOriginEndpointResponse_Tags, &sUpdateOriginEndpointResponse_DashManifests}, Hash: &hUpdateOriginEndpointResponse}
+var mrhKV = l(&sxSnA)
+var md6ZW = l(&s0GdC, &sBtGO)
+var mrgCD = l(&s3tln, &sW5je)
+var mjjsE = l(&srxbP)
+var mDOEj = l(&splow, &sUdwF)
+var mLfjP = l(&s8se2)
+var mJVf1 = l(&s1zU2, &sx4Jx, &sR53H, &scAp1, &s4ltt)
+var mvt6U = l(&srnUG)
+var mX02K = l(&sZZez)
+var mooJV = lh(&hooJV, &slrXN, &sNWVt, &sB0yf, &sfT1q, &sywBy, &s5HQV, &scoxY, &seli8, &sm7YP, &sPB7L)
+var mkJqS = l(&sOqSd, &sAZ1q)
+var mrXRE = l(&sNc7w, &s0nGP)
+var mtkK7 = l(&s5PGp, &sJtvq, &sEctX, &sOfp0)
+var mCnSx = l(&s2o7R, &soK95, &sVkdn)
+var mzYHN = l(&shKmg)
+var mBR2u = l(&soyHg, &sYnN8, &srn6D)
+var mHYZJ = lh(&hHYZJ, &sCP4e, &stqbH, &sfklC, &shgun, &s7qGW, &sbmOE, &sYV7g, &sCves, &sLvYJ, &sf3Wh, &s9E8h, &sUzUf, &sA8Zs, &s8cng, &sQBAM, &sqLBO, &sMOvp, &srWzI, &sql73, &sZfoD, &sEsW5)
+var mIRTC = l(&s958i)
+var mTmVt = lh(&hTmVt, &sZ4le, &sB3jH, &sGsOi, &sgZ9b, &suVfD, &sUkTs, &seCMW, &sskpv, &sa1MK)
+var m8Vex = l(&se0cf)
+var mG3tR = lh(&hG3tR, &sbuyY, &s5gdT, &stU82, &s1bHS, &s0kYa, &selU5, &sAMSL, &su0J0, &sDXTJ)
+var m8tsy = l(&s0rQZ)
+var mtWui = l(&s2ktv, &sE6yF, &slvGj, &sVo5w)
+var mrPBv = l(&spBwF)
+var mFsxY = l(&sEnYr, &svXAE, &sVNIu, &s37P5, &sb1CX)
+var mDYkx = l(&sjl2L)
+var m6cbS = l(&s9wJX, &sLs08)
+var meRpp = l(&s8JPT)
+var m7ZkR = l(&spADl, &sKMkH)
+var mHEFJ = l(&sHTGu, &s50VL, &sNZXV, &sxfRc)
+var m2G17 = l(&s7yrl)
+var miz60 = l(&sipxb, &sVgcf)
+var mJgZB = l(&s3riv, &s3f3J)
+var mNgQt = l(&sVRQg)
+var mV5ig = l(&s0bVZ, &sV0Zb, &s6wuQ)
+var m21dO = l(&s8DKX, &sPN5d)
+var m5eeC = l(&smkYE, &sitM0)
+var m8tYF = l(&sfFuS, &se04D, &sDNUO, &s3Lu2, &sTWx0)
+var mKVcf = l(&soetE)
+var m0odk = l(&snnOy)
+var mlOYX = l(&sD1Ji)
+var m03OX = l(&sM9xg, &sWqV5, &sT9Rc, &smpFJ, &srHcM)
+var miOXe = l(&sZOsG)
+var m1WsZ = l(&siYAJ)
+var mdSPE = l(&sI8YQ)
+var m5Xid = l(&sdLwp, &sd36t)
+var m2A0E = l(&s0fOH, &sCXQT)
+var mF1ju = l(&sZluh, &spZuv, &siqkb, &smJAA)
+var mQg6S = l(&sqJPI)
+var mUu7e = l(&s1OWE, &s9oZm, &sR2PA, &skMSD, &sgM85)
+var msfVt = l(&s4fLM)
+var myPeB = l(&s1f6S, &stOKE, &sgmzn, &stdTG, &ssquk)
+var moV7O = l(&soI5n, &stBsV)
+var miYY1 = l(&sn8jt, &s0cWy, &sdlyM)
+var mOhIO = l(&sXx5W, &smwl5, &scG0v, &symp3)
+var mUsBp = l(&s3qnv)
+var mzLpD = l(&s4kPh, &sTWjz, &sfheX, &sBwHn, &scNPD, &saqyl, &svxyl)
+var mBY8V = l(&s4fPg)
+var mBhLM = lh(&hBhLM, &s2AnR, &s6bdY, &s9ckz, &sYI1t, &shIiU, &soArZ, &sqrH1, &sIsGi, &srrGi, &sXvsj, &sQWoy, &sK9xy, &sp7ho, &slxnb, &sgyPZ, &sXKqx, &syfH4, &se6NP, &sKV90, &sSIlI, &sHRHD, &s0l2M)
+var mCmcu = l(&syh3G)
+var mg0sR = lh(&hg0sR, &sqvni, &sMQGa, &sSUCb, &sbzCF, &sornl, &sMz5s, &sgsCc, &s2DQF, &sjFcl, &sMOqe)
+var m6wGP = l(&sPBrE)
+var mzYHX = lh(&hzYHX, &sXGT9, &sZlrH, &slTNg, &slYIE, &sy3Fu, &sa6hB, &sBuwc, &sxC3M, &sB3Oj, &s2KUE)
+var muMMZ = l(&sS6z4)
+var mRHvr = l(&ssJF7, &s93zs, &s9JjL, &sipYk, &sMLKX)
+var mj3Vm = l(&slH7p)
+var mIjOC = l(&sLLSx)
+var m4oSV = l(&s0CJS)
+var mizkY = l(&sKJ7r)
+var mMoWc = l(&sBeqQ)
+var mRFrQ = l(&sEwTh)
+var mcyw9 = l(&sZOWT)
+var m9WeQ = l(&sMxYr, &sfiUR, &s8HUu)
+var mX9Wd = l(&sILke, &sngWl)
+var mYOcL = lh(&hYOcL, &skRtr, &s2dve, &sHDY8, &sgHI7, &sA4gU, &sn7k9, &sto2E, &sNKPb, &sfc53, &s7XJZ, &skNXm, &sRmJ4, &s7tKp, &sKwGL)
+var mDBqm = l(&snF9H)
+var mFbYe = l(&sqb8J, &sKkiX, &sTrkl, &s28Mc, &ssRv2)
+var mJrSw = l(&sPfF4, &sJXaC)
+var mZVee = l(&sUKRJ)
+var mYo9Y = l(&s9wLk, &sHw9o)
+var mIbi4 = l(&sGPZU, &sm8ly, &spAq0)
+var mw1MU = l(&svx6u)
+var mBpxk = l(&sv7ln)
+var mRTEm = l(&s7D0w, &sCnbO)
+var mo0ah = l(&sIvVU)
+var m5KcG = l(&sYgqQ, &sFqzK, &sg2FV)
+var mmzfu = l(&sORpO)
+var mOP3e = l(&sARIO, &sZjai, &sDXl0)
+var mELEz = l(&swnBX)
+var m8bsA = l(&sZiDI, &sdxZT)
+var mPWnP = l(&ste6z)
+var mYCke = l(&sGoFB, &stsr6)
+var mIN7k = l(&sPHSR, &sxfJa)
+var mAsPW = l(&sb5S5, &s5D4H)
+var mUJZh = l(&sLmiR)
+var mlNef = l(&sGb2b, &sB6A1, &sPr3U, &sDNi4, &sj140, &shffe)
+var mQMZf = l(&slsCS)
+var me2ig = lh(&he2ig, &sTDbK, &sjasx, &snmD7, &sOlcG, &soUAn, &sVave, &swgpq, &sByfv, &sNmpl, &s5eQD, &siFXs, &sRWTh, &spGWw, &szF8Y, &sjLqe)
+var mpdcL = l(&szXc3)
+var me7oV = l(&sjae8)
+var mAPEe = l(&sIuzh, &s7rEu)
+var mR5qn = l(&sfeuG, &s5SJK)
+var mFXfV = l(&slYYl, &sl7G1, &sSPSs, &seFRm, &sv4GF)
+var mochP = lh(&hochP, &sZkvQ, &sLDzR, &sdKkE, &svGw9, &syNB2, &sWDYD, &sJzPu, &scXPu, &sAQBo, &s7IT1)
+var mvunP = l(&sYgrR, &slE40)
+var mlRzl = l(&s6LZU, &siERf, &s13fq, &s03p3)
+var mg8ht = l(&sKB3e, &s2FwM)
+var mczMf = l(&sCZSY, &s5gef, &s28P2)
+var mfwuZ = l(&s3Rxu, &sK3Ga)
+var meuOp = lh(&heuOp, &sEo0H, &syf9W, &sFtJB, &szvkE, &s2qtT, &sVSuF, &s9qAA, &svUuo, &s2P6S, &s1Xxz, &smnrJ, &s5Uj8, &sE5cd, &sEkwy, &sOTbT, &snb8i, &s7xEH, &s9FQ5, &sbFQB)
+var mJAqP = l(&sZTNG)
+var mn0Ql = l(&shJKj, &sskVH)
+var mNmxE = l(&s8Ns1, &slA8z)
+var mvWWM = l(&sWHnR, &sreAq, &sP3d0)
+var mvzOd = l(&ssp2e, &sfRyo, &slCme, &s4urj, &sgRfE, &spYZA, &siYbD, &saOYq)
+var m0a0b = l(&sCqnO)
+var mieLO = l(&sA4lJ, &szXfR, &sfWVj, &smxnu, &sKQYw, &sDS9c, &s6O4Z, &sEf8v)
+var mC45v = l(&srxZ0, &sv1OT)
+var mIrFP = l(&sdJpo, &s3GQw)
+var mNJkm = l(&syeWO, &s7dwK)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8)
+var m769x = l(&sINDG, &sTBOt)
+var mQrO6 = l(&sTWUz, &sbbYc)
+var mx7Hx = l(&sB8P6, &sUGWk)
+var mOfYK = l(&sd9Ix, &s7hme)
+var mHMxw = lh(&hHMxw, &sELU5, &ssi68, &sKVST, &sN3mz, &s6F4J, &sQ549, &sr0jH, &sBi6y, &sWl5W, &snEwC, &sBDpU, &slrUT, &s8Hf4, &sDe1n, &sNdSt, &szJiS, &s6MWR, &sFz6t, &sMEnI, &s3KYM, &sVsHf, &sYC8x, &sdfGV, &spTuy, &swvkp, &s9p3f, &sHU3J, &sZZDO, &sipry, &sulbm, &s4r3z, &saKfq, &sF4Pu, &sJnVT, &se7pf, &sHSJD, &sTpWX, &sybUJ, &sVaWw, &spCKc, &sUO10, &s7akb, &sXTQ4, &sYXwI, &sU9pX, &sxrHE, &sLVti, &slmgY, &suGK5, &sSkPT, &sxT2I, &sZu72, &sznLv, &sBuog, &s8Tqy, &shfDX, &sSs9Q, &sRCkP, &sNpxP, &sllFV, &sekyu, &s2jHv, &sKObH, &sX6we, &sD7mH, &sR3yB, &s469x, &sPgxI, &scj0g, &sTXzG, &smCB5, &s2mZg, &spB2N, &sHxd5, &sGrwd, &sZmvT, &snxwH, &sXF5B, &sE55G, &sb1q2, &sgVG1, &sndLZ, &soOms, &szmE9, &sBdIH, &sZ0Fo, &sa2E0, &s1CUk, &sAmxl, &sBzWm, &s7GwU, &sbppu, &s3WCX, &szxwt, &sfGjy, &sOaZN, &sB3oc, &s0l5l, &sWBsD, &sr57q, &sMFCl, &slwD7, &sfwEa, &sRPQ1, &sXWGl, &s7rE4, &s2j1J, &sfBvJ, &sE8sU, &sJrDK, &sUZZ4, &ssa4M, &sfuFC, &s7Qd9, &so9dT, &sc4m7, &scQgz, &swvid, &sIvt7, &sdAx9, &sIjTb, &sr2hx, &sKGrM, &ss6KO, &sJOIC, &spaOC, &sQ52u, &sPtdD, &s2f39, &spPwz, &sd4Ar, &syotJ, &sMngH, &slKPa, &su0Zw, &s0qzL, &sbgoa, &sgWTH)
+var mSmgd = l(&sWlTL, &siZpA, &sMFdJ, &sZCjQ, &sCimW)
+var mncDv = l(&sLSVe, &sco99, &sDJuo, &snu6f)
+var mbcxh = l(&sTl8q, &sgXlV, &sWpo2, &s0FZ6, &sejnD, &sri20, &sj0My, &sDClY)
+var mWkiP = lh(&hWkiP, &s7DOo, &soZLS, &sepfP, &s8arH, &sEagW, &sQo2V, &svYlk, &swV0o, &saV3U, &sYduS)
+var mZHE2 = lh(&hZHE2, &sQf5x, &sRKut, &sj8cY, &srSCW, &sAwUP, &sUTaX, &sNyRR, &svraB, &sRrfO, &slorv, &s9pun, &sX0BS, &spiDQ, &szNgW, &sLiox)
+var mFAmd = lh(&hFAmd, &shj6y, &sDKhm, &sYwvb, &sUPXw, &sFlBa, &s6tiO, &slllA, &sl5bN, &sXXwT, &s9rfG)
+var m4DyI = lh(&h4DyI, &s6gDg, &sIvrR, &s6ORu, &sbgVh, &snzZH, &sPrnS, &sWMwc, &sLdWo, &sXS3F, &soh4W, &sqtYV, &skEat, &s0uJE, &sjECV, &sUC5s)
+var mTCKu = lh(&hTCKu, &sYKlf, &sx8xq, &siJQN, &sOc31, &sgxqL, &sB95K, &sSp1h, &sr3vy, &s20ql, &scdsR, &sCXxH, &sfNWG, &sWFdT, &scvoZ, &sM056, &s9QQe)
+var mIVmx = lh(&hIVmx, &s4C6a, &sFTx8, &sRRDP, &sabt4, &sE1AJ, &sGrAH, &svHvD, &sDXIp, &sZ3uJ, &sWP0i, &sYbGo, &sDfeT, &s8n7M, &sqTsf, &sAG05, &sAnCb, &sT8BU, &s4S7u, &sjDLK)
+var mTnev = l(&sQp3n)
+var mxNKM = l(&sFlYf, &sukPn)
+var mXmTS = l(&sfaIF, &sFhBX)
+var mjJjr = l(&shM0s, &sBSWP, &sK2nB)
+var m1pSf = l(&sCBCl, &sNb6r, &sO0Yf)
+var mb7ik = l(&sjp2U)
+var mRgPs = l(&sUplt, &sg9io, &s0OmI, &sh6vw, &s2Hdv, &sRrHN, &szJOI, &shcRY)
+var m3aIK = l(&sfhPb, &sfi5o)
+var mzkv4 = lh(&hzkv4, &sQF7h, &s21Gq, &sZpgz, &sWBWG, &s9DSX, &sCDyS, &swuli, &so7rC, &spSe0, &snnvE, &sZXv9, &sWimY, &s1kIh, &srONP, &s4STl, &sxNHG)
+var mcBgN = l(&s2sKo, &sd3Ly)
+var meYuO = l(&sxmim, &sju2s, &sufku)
+var mGfDW = l(&sZ0nb, &stpd7, &s9igH, &sfYDJ)
+var mZVEf = lh(&hZVEf, &sqw2y, &stFUE, &so5pS, &szBst, &sb1o6, &sEyhH, &s3ztG, &s7QFA, &saV9K, &sqNPQ, &svcBx, &ss0lM, &sFGB9, &sTuff, &scJWJ)
+var mRb9A = l(&s4Nmd, &sAu8N, &sz4Yg)
+var m2U6a = lh(&h2U6a, &sohM1, &sMuJw, &sTHvN, &s4cRd, &sD6in, &sW4io, &sIRvt, &sksee, &sMWpA, &scJCY, &sOVeP, &sovjT, &sjWK6, &snlYs, &sFzLU, &s9Hhs, &slX8H, &sjY2p, &sU4R4, &sRz32)
+var mBYs0 = l(&s5HV3, &s1sC5, &sRstk)
+var mb06J = l(&s9ydq, &sKwV3, &sL1xZ, &scet0, &s6EP6)
+var mVGNr = l(&s9zS9, &s1emY)
+var mEJ0T = l(&suaN6, &sRsiF)
+var mtQWf = l(&sA86u, &ssb5f, &sbaQs)
+var mzPjx = l(&s8hHj, &sFW94)
+var meeye = l(&sHhzv, &s5W5d, &sss2h, &sGOtA, &sNku0, &s16yX)
+var m2d54 = l(&sB6kQ, &sAp5N)
+var mJ2lt = l(&sH8wN, &sCPW6, &smYvY, &sjJIB)
+var msgD4 = l(&s8C9u, &sJ1mA)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mX9Xf = l(&sz6he, &sUnCq, &s21Vt)
+var m4jxe = l(&sY1wI, &sFTey, &sXVAT, &sfvY2, &sGwgn)
+var mwtVV = l(&sOLbQ, &sZJg9)
+var mOoNn = l(&sRAKS, &sBdeB, &skky7, &sw9Pz)
+var mMn5h = l(&s6yoe, &sv9kF, &sYLiJ)
+var mF9bI = l(&sW6jy, &su1Eo, &si3Pa, &sXgvw, &sr4wJ)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mMiDp = l(&sd71J, &swXvS, &s6fVQ)
+var mSMC3 = l(&sNYDa, &shsyi, &swmSD, &sPpU0, &sFGt1, &sfhZP, &sjPtE, &s6deI)
+var m3XIt = l(&sWFzr, &sd36J, &scMDC, &sPYo5, &szjhj, &sNYen, &s54hN)
+var m17Dc = lh(&h17Dc, &sy3Wq, &s0bOs, &sVWVh, &sjVFW, &sCeAQ, &s7Jyk, &s51jm, &svATW, &skpqB, &sq1Jd, &sZzUx, &sWUN5, &s45jz, &sYmKS, &sLVW9)
+var mN8XB = lh(&hN8XB, &sy45W, &sb5JE, &sPT3z, &s39L9, &s7BDj, &stF7P, &sr3Af, &sH297, &suWML, &sxHeY, &sNGqy, &sgfVa, &snvsA, &sUpw7, &s9h7j)
+var mWs2O = lh(&hWs2O, &saoNf, &sFekV, &sy2bt, &sAy16, &s7zUc, &sFeMn, &slGWs, &siDdy, &s4ulv, &ssTkB, &sOHsB, &sibxh, &sRiZG, &sEM4y, &sqsvD, &sFIT4, &s9GEn, &su6B2, &sHXed)
 
-var hChannelListConfiguration = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hooJV = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 10, 0, 2, 0, 0, 0, 0, 6, 0, 7, 3, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 1, 0,
 	0, 4, 0, 5, 0, 9, 0, 0,
 }}
-var hCreateDashManifestConfiguration = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hHYZJ = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	16, 1, 0, 0, 0, 0, 0, 0, 17, 4, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 15, 8, 14,
 	0, 9, 13, 0, 0, 0, 3, 20, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 12, 0, 0, 0, 21,
 	6, 2, 0, 0, 10, 11, 5, 19, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hCreateHlsManifestConfiguration = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hTmVt = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	2, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 4, 3, 0, 8, 7,
 	0, 0, 0, 0, 6, 0, 0, 0,
 }}
-var hCreateLowLatencyHlsManifestConfiguration = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hG3tR = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	2, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 4, 3, 0, 8, 7,
 	0, 0, 0, 0, 6, 0, 0, 0,
 }}
-var hGetDashManifestConfiguration = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hBhLM = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	17, 1, 0, 0, 0, 0, 0, 0, 18, 5, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 16, 9, 15,
 	0, 10, 14, 0, 0, 0, 4, 21, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 0, 13, 0, 0, 0, 22,
 	7, 3, 0, 0, 11, 12, 6, 20, 0, 0, 0, 2, 0, 0, 0, 0,
 }}
-var hGetHlsManifestConfiguration = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hg0sR = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	3, 0, 2, 10, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 8, 6, 0, 9, 7,
 	0, 0, 0, 0, 5, 0, 0, 0,
 }}
-var hGetLowLatencyHlsManifestConfiguration = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hzYHX = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	3, 0, 2, 10, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 8, 6, 0, 9, 7,
 	0, 0, 0, 0, 5, 0, 0, 0,
 }}
-var hHarvestJob = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hYOcL = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	3, 0, 0, 12, 0, 5, 0, 0, 0, 0, 0, 0, 0, 1, 11, 0, 7, 2, 0, 9, 14, 0, 0, 0,
 	13, 0, 0, 8, 6, 4, 0, 10,
 }}
-var hOriginEndpointListConfiguration = smithy.MemberHash{Seed: 85, Slots: []uint16{
+var he2ig = smithy.MemberHash{Seed: 85, Slots: []uint16{
 	5, 2, 0, 0, 0, 7, 0, 4, 0, 12, 15, 0, 9, 1, 0, 0, 0, 0, 8, 0, 0, 0, 11, 0,
 	3, 6, 13, 14, 0, 0, 10, 0,
 }}
-var hPresetSpeke20Video = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hochP = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 7, 0, 10, 0, 9, 4, 0, 0, 0, 1, 0, 5, 0, 0, 0, 8, 2, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 6, 0, 0, 0, 3,
 }}
-var hScteFilter = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var heuOp = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 10, 5, 0, 0, 11, 0, 8, 0, 13,
 	0, 6, 0, 0, 15, 0, 3, 0, 7, 0, 0, 16, 0, 0, 0, 0, 0, 0, 9, 17, 0, 0, 4, 0,
 	18, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 14,
 }}
-var hValidationExceptionType = smithy.MemberHash{Seed: 1612, Slots: []uint16{
+var hHMxw = smithy.MemberHash{Seed: 1612, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 82, 113, 94, 0, 96, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 92, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 69,
 	0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 99, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 89,
@@ -1711,2451 +888,2451 @@ var hValidationExceptionType = smithy.MemberHash{Seed: 1612, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95, 0,
 }}
-var hCreateChannelRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hWkiP = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 2, 0, 7, 0, 0, 5, 0, 4, 1, 0, 10, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6,
 	0, 0, 0, 3, 0, 8, 0, 0,
 }}
-var hCreateChannelResponse = smithy.MemberHash{Seed: 99, Slots: []uint16{
+var hZHE2 = smithy.MemberHash{Seed: 99, Slots: []uint16{
 	0, 0, 3, 7, 0, 11, 0, 0, 5, 12, 9, 0, 1, 4, 0, 0, 10, 0, 0, 0, 13, 0, 0, 2,
 	0, 8, 14, 0, 15, 6, 0, 0,
 }}
-var hCreateHarvestJobRequest = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hFAmd = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	3, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 0, 10, 9, 0, 0, 0, 7, 2, 0, 1, 0, 0, 0,
 	0, 0, 0, 8, 0, 0, 6, 0,
 }}
-var hCreateHarvestJobResponse = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var h4DyI = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	6, 5, 1, 13, 0, 0, 4, 0, 15, 0, 0, 0, 2, 11, 7, 0, 0, 9, 10, 3, 0, 0, 0, 0,
 	8, 0, 0, 0, 0, 0, 14, 12,
 }}
-var hCreateOriginEndpointRequest = smithy.MemberHash{Seed: 47, Slots: []uint16{
+var hTCKu = smithy.MemberHash{Seed: 47, Slots: []uint16{
 	0, 0, 16, 0, 13, 0, 6, 5, 4, 1, 0, 15, 12, 14, 0, 3, 0, 0, 0, 0, 0, 0, 10, 0,
 	0, 0, 11, 7, 8, 9, 2, 0,
 }}
-var hCreateOriginEndpointResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hIVmx = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 18, 0, 12, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0,
 	10, 0, 6, 8, 0, 0, 16, 0, 0, 0, 0, 3, 14, 0, 0, 0, 9, 0, 0, 2, 0, 19, 13, 0,
 	0, 0, 0, 0, 0, 0, 1, 0, 0, 7, 0, 0, 5, 15, 0, 4,
 }}
-var hGetChannelResponse = smithy.MemberHash{Seed: 112, Slots: []uint16{
+var hzkv4 = smithy.MemberHash{Seed: 112, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 0, 0, 1, 16, 6, 5, 12, 0, 0, 4, 13, 0, 7, 0, 0, 14, 2, 11,
 	0, 3, 0, 15, 8, 0, 10, 0,
 }}
-var hGetHarvestJobResponse = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hZVEf = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	6, 5, 1, 13, 0, 0, 4, 0, 15, 0, 0, 0, 2, 11, 7, 0, 0, 9, 10, 3, 0, 0, 0, 0,
 	8, 0, 0, 0, 0, 0, 14, 12,
 }}
-var hGetOriginEndpointResponse = smithy.MemberHash{Seed: 28, Slots: []uint16{
+var h2U6a = smithy.MemberHash{Seed: 28, Slots: []uint16{
 	0, 0, 0, 0, 18, 0, 0, 0, 0, 2, 16, 17, 0, 0, 0, 0, 19, 0, 0, 9, 0, 0, 0, 0,
 	1, 0, 12, 10, 8, 14, 0, 20, 15, 11, 0, 0, 4, 0, 0, 0, 0, 0, 13, 7, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 3, 0, 0, 6, 0, 0,
 }}
-var hUpdateChannelResponse = smithy.MemberHash{Seed: 99, Slots: []uint16{
+var h17Dc = smithy.MemberHash{Seed: 99, Slots: []uint16{
 	0, 0, 3, 7, 0, 11, 0, 0, 5, 12, 9, 0, 1, 4, 0, 0, 10, 0, 0, 0, 13, 0, 0, 2,
 	0, 8, 14, 0, 15, 6, 0, 0,
 }}
-var hUpdateOriginEndpointRequest = smithy.MemberHash{Seed: 55, Slots: []uint16{
+var hN8XB = smithy.MemberHash{Seed: 55, Slots: []uint16{
 	1, 0, 4, 0, 2, 0, 13, 12, 14, 9, 5, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 11, 7, 0,
 	6, 0, 0, 8, 0, 15, 3, 0,
 }}
-var hUpdateOriginEndpointResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hWs2O = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 17, 0, 12, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0,
 	10, 0, 6, 8, 0, 0, 15, 0, 0, 0, 0, 3, 13, 0, 0, 0, 9, 0, 0, 2, 0, 18, 19, 0,
 	0, 0, 0, 0, 0, 0, 1, 0, 0, 7, 0, 0, 5, 14, 0, 4,
 }}
 
-var sCancelHarvestJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelHarvestJob, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCancelHarvestJob})
-var sCreateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannel, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannel})
-var sCreateChannelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelGroup, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannelGroup})
-var sCreateHarvestJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHarvestJob, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateHarvestJob})
-var sCreateOriginEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOriginEndpoint, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateOriginEndpoint})
-var sDeleteChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannel, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChannel})
-var sDeleteChannelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelGroup, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChannelGroup})
-var sDeleteChannelPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelPolicy, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChannelPolicy})
-var sDeleteOriginEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOriginEndpoint, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOriginEndpoint})
-var sDeleteOriginEndpointPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOriginEndpointPolicy, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOriginEndpointPolicy})
-var sGetChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannel, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetChannel})
-var sGetChannelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelGroup, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetChannelGroup})
-var sGetChannelPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelPolicy, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetChannelPolicy})
-var sGetHarvestJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHarvestJob, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetHarvestJob})
-var sGetOriginEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOriginEndpoint, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetOriginEndpoint})
-var sGetOriginEndpointPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOriginEndpointPolicy, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetOriginEndpointPolicy})
-var sListChannelGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelGroups, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListChannelGroups})
-var sListChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannels, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListChannels})
-var sListHarvestJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHarvestJobs, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListHarvestJobs})
-var sListOriginEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOriginEndpoints, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListOriginEndpoints})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutChannelPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutChannelPolicy, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &ePutChannelPolicy})
-var sPutOriginEndpointPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutOriginEndpointPolicy, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &ePutOriginEndpointPolicy})
-var sResetChannelState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetChannelState, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eResetChannelState})
-var sResetOriginEndpointState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetOriginEndpointState, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eResetOriginEndpointState})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannel, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChannel})
-var sUpdateChannelGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelGroup, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChannelGroup})
-var sUpdateOriginEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOriginEndpoint, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateOriginEndpoint})
-var s_mediapackagev2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_mediapackagev2, Type: smithy.ShapeTypeService, Ext: &e_mediapackagev2})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAdMarkerDash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdMarkerDash, Members: &mAdMarkerDash, Type: smithy.ShapeTypeEnum, Ext: &eAdMarkerDash})
-var sAdMarkerDash_BINARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BINARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdMarkerDash_BINARY})
-var sAdMarkerDash_XML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdMarkerDash_XML})
-var sAdMarkerHls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdMarkerHls, Members: &mAdMarkerHls, Type: smithy.ShapeTypeEnum, Ext: &eAdMarkerHls})
-var sAdMarkerHls_DATERANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATERANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdMarkerHls_DATERANGE})
-var sAdMarkerHls_SCTE35_ENHANCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCTE35_ENHANCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdMarkerHls_SCTE35_ENHANCED})
-var s_AttachedMultiviewChannelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachedMultiviewChannelList, Members: &m_AttachedMultiviewChannelList, Type: smithy.ShapeTypeList, Ext: &e_AttachedMultiviewChannelList})
-var s_AttachedMultiviewChannelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_AttachedMultiviewChannelList_member})
-var sCdnAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCdnAuthConfiguration, Members: &mCdnAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCdnAuthConfiguration})
-var sCdnAuthConfiguration_CdnIdentifierSecretArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CdnIdentifierSecretArns", ID: &i_CdnIdentifierSecretArns, Members: &m_CdnIdentifierSecretArns, Type: smithy.ShapeTypeList, Ext: &eCdnAuthConfiguration_CdnIdentifierSecretArns})
-var sCdnAuthConfiguration_SecretsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsRoleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCdnAuthConfiguration_SecretsRoleArn})
-var s_CdnIdentifierSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CdnIdentifierSecretArn, Type: smithy.ShapeTypeString, Ext: &e_CdnIdentifierSecretArn})
-var s_CdnIdentifierSecretArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CdnIdentifierSecretArns, Members: &m_CdnIdentifierSecretArns, Type: smithy.ShapeTypeList, Ext: &e_CdnIdentifierSecretArns})
-var s_CdnIdentifierSecretArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CdnIdentifierSecretArn, Type: smithy.ShapeTypeString, Ext: &e_CdnIdentifierSecretArns_member})
-var sChannelGroupListConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelGroupListConfiguration, Members: &mChannelGroupListConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eChannelGroupListConfiguration})
-var sChannelGroupListConfiguration_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelGroupListConfiguration_ChannelGroupName})
-var sChannelGroupListConfiguration_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelGroupListConfiguration_Arn})
-var sChannelGroupListConfiguration_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelGroupListConfiguration_CreatedAt})
-var sChannelGroupListConfiguration_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelGroupListConfiguration_ModifiedAt})
-var sChannelGroupListConfiguration_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eChannelGroupListConfiguration_Description})
-var s_ChannelGroupsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelGroupsList, Members: &m_ChannelGroupsList, Type: smithy.ShapeTypeList, Ext: &e_ChannelGroupsList})
-var s_ChannelGroupsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelGroupListConfiguration, Members: &mChannelGroupListConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelGroupsList_member})
-var s_ChannelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelList, Members: &m_ChannelList, Type: smithy.ShapeTypeList, Ext: &e_ChannelList})
-var s_ChannelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelListConfiguration, Members: &mChannelListConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelList_member})
-var sChannelListConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelListConfiguration, Members: &mChannelListConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eChannelListConfiguration})
-var sChannelListConfiguration_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelListConfiguration_Arn})
-var sChannelListConfiguration_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelListConfiguration_ChannelName})
-var sChannelListConfiguration_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eChannelListConfiguration_ChannelGroupName})
-var sChannelListConfiguration_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelListConfiguration_CreatedAt})
-var sChannelListConfiguration_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelListConfiguration_ModifiedAt})
-var sChannelListConfiguration_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eChannelListConfiguration_Description})
-var sChannelListConfiguration_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eChannelListConfiguration_InputType})
-var sChannelListConfiguration_OutputLockingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLockingMode", ID: &iOutputLockingMode, Members: &mOutputLockingMode, Type: smithy.ShapeTypeEnum, Ext: &eChannelListConfiguration_OutputLockingMode})
-var sChannelListConfiguration_MultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiviewConfiguration", ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eChannelListConfiguration_MultiviewConfiguration})
-var sChannelListConfiguration_AttachedMultiviewChannels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedMultiviewChannels", ID: &i_AttachedMultiviewChannelList, Members: &m_AttachedMultiviewChannelList, Type: smithy.ShapeTypeList, Ext: &eChannelListConfiguration_AttachedMultiviewChannels})
-var sCmafEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCmafEncryptionMethod, Members: &mCmafEncryptionMethod, Type: smithy.ShapeTypeEnum, Ext: &eCmafEncryptionMethod})
-var sCmafEncryptionMethod_CENC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CENC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCmafEncryptionMethod_CENC})
-var sCmafEncryptionMethod_CBCS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CBCS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCmafEncryptionMethod_CBCS})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ConflictExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConflictExceptionType", ID: &iConflictExceptionType, Members: &mConflictExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_ConflictExceptionType})
-var sConflictExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictExceptionType, Members: &mConflictExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eConflictExceptionType})
-var sConflictExceptionType_RESOURCE_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionType_RESOURCE_IN_USE})
-var sConflictExceptionType_RESOURCE_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionType_RESOURCE_ALREADY_EXISTS})
-var sConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDEMPOTENT_PARAMETER_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH})
-var sConflictExceptionType_CONFLICTING_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFLICTING_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConflictExceptionType_CONFLICTING_OPERATION})
-var sContainerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eContainerType})
-var sContainerType_TS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerType_TS})
-var sContainerType_CMAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerType_CMAF})
-var sContainerType_ISM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerType_ISM})
-var sContentKeyPeriodConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentKeyPeriodConfiguration, Members: &mContentKeyPeriodConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eContentKeyPeriodConfiguration})
-var sContentKeyPeriodConfiguration_ContentKeyPeriodTiming = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentKeyPeriodTiming", ID: &iContentKeyPeriodTiming, Members: &mContentKeyPeriodTiming, Type: smithy.ShapeTypeEnum, Ext: &eContentKeyPeriodConfiguration_ContentKeyPeriodTiming})
-var sContentKeyPeriodTiming = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentKeyPeriodTiming, Members: &mContentKeyPeriodTiming, Type: smithy.ShapeTypeEnum, Ext: &eContentKeyPeriodTiming})
-var sContentKeyPeriodTiming_INDEX_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDEX_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentKeyPeriodTiming_INDEX_ONLY})
-var sContentKeyPeriodTiming_START_END_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_END_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentKeyPeriodTiming_START_END_ONLY})
-var sContentKeyPeriodTiming_INDEX_WITH_START_END = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDEX_WITH_START_END", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentKeyPeriodTiming_INDEX_WITH_START_END})
-var sCreateDashManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDashManifestConfiguration, Members: &mCreateDashManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration})
-var sCreateDashManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eCreateDashManifestConfiguration_ManifestName})
-var sCreateDashManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateDashManifestConfiguration_ManifestWindowSeconds})
-var sCreateDashManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration_FilterConfiguration})
-var sCreateDashManifestConfiguration_MinUpdatePeriodSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinUpdatePeriodSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateDashManifestConfiguration_MinUpdatePeriodSeconds})
-var sCreateDashManifestConfiguration_MinBufferTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinBufferTimeSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateDashManifestConfiguration_MinBufferTimeSeconds})
-var sCreateDashManifestConfiguration_SuggestedPresentationDelaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggestedPresentationDelaySeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateDashManifestConfiguration_SuggestedPresentationDelaySeconds})
-var sCreateDashManifestConfiguration_SegmentTemplateFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SegmentTemplateFormat", ID: &iDashSegmentTemplateFormat, Members: &mDashSegmentTemplateFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashManifestConfiguration_SegmentTemplateFormat})
-var sCreateDashManifestConfiguration_PeriodTriggers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PeriodTriggers", ID: &i_DashPeriodTriggers, Members: &m_DashPeriodTriggers, Type: smithy.ShapeTypeList, Ext: &eCreateDashManifestConfiguration_PeriodTriggers})
-var sCreateDashManifestConfiguration_ScteDash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteDash", ID: &iScteDash, Members: &mScteDash, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration_ScteDash})
-var sCreateDashManifestConfiguration_DrmSignaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DrmSignaling", ID: &iDashDrmSignaling, Members: &mDashDrmSignaling, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashManifestConfiguration_DrmSignaling})
-var sCreateDashManifestConfiguration_UtcTiming = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UtcTiming", ID: &iDashUtcTiming, Members: &mDashUtcTiming, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration_UtcTiming})
-var sCreateDashManifestConfiguration_Profiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Profiles", ID: &i_DashProfiles, Members: &m_DashProfiles, Type: smithy.ShapeTypeList, Ext: &eCreateDashManifestConfiguration_Profiles})
-var sCreateDashManifestConfiguration_BaseUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseUrls", ID: &i_DashBaseUrls, Members: &m_DashBaseUrls, Type: smithy.ShapeTypeList, Ext: &eCreateDashManifestConfiguration_BaseUrls})
-var sCreateDashManifestConfiguration_ProgramInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgramInformation", ID: &iDashProgramInformation, Members: &mDashProgramInformation, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration_ProgramInformation})
-var sCreateDashManifestConfiguration_DvbSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DvbSettings", ID: &iDashDvbSettings, Members: &mDashDvbSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration_DvbSettings})
-var sCreateDashManifestConfiguration_Compactness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compactness", ID: &iDashCompactness, Members: &mDashCompactness, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashManifestConfiguration_Compactness})
-var sCreateDashManifestConfiguration_BandwidthReportingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthReportingMode", ID: &iDashBandwidthReportingMode, Members: &mDashBandwidthReportingMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashManifestConfiguration_BandwidthReportingMode})
-var sCreateDashManifestConfiguration_AudioTimelinePattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AudioTimelinePattern", ID: &iDashAudioTimelinePattern, Members: &mDashAudioTimelinePattern, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashManifestConfiguration_AudioTimelinePattern})
-var sCreateDashManifestConfiguration_SubtitleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubtitleConfiguration", ID: &iDashSubtitleConfiguration, Members: &mDashSubtitleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashManifestConfiguration_SubtitleConfiguration})
-var sCreateDashManifestConfiguration_UriPathType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathType", ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashManifestConfiguration_UriPathType})
-var sCreateDashManifestConfiguration_AvailabilityStartTimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityStartTimeConfiguration", ID: &iDashAvailabilityStartTimeConfiguration, Members: &mDashAvailabilityStartTimeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateDashManifestConfiguration_AvailabilityStartTimeConfiguration})
-var s_CreateDashManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateDashManifests, Members: &m_CreateDashManifests, Type: smithy.ShapeTypeList, Ext: &e_CreateDashManifests})
-var s_CreateDashManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateDashManifestConfiguration, Members: &mCreateDashManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_CreateDashManifests_member})
-var sCreateHlsManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHlsManifestConfiguration, Members: &mCreateHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateHlsManifestConfiguration})
-var sCreateHlsManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eCreateHlsManifestConfiguration_ManifestName})
-var sCreateHlsManifestConfiguration_ChildManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eCreateHlsManifestConfiguration_ChildManifestName})
-var sCreateHlsManifestConfiguration_ScteHls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteHls", ID: &iScteHls, Members: &mScteHls, Type: smithy.ShapeTypeStructure, Ext: &eCreateHlsManifestConfiguration_ScteHls})
-var sCreateHlsManifestConfiguration_StartTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTag", ID: &iStartTag, Members: &mStartTag, Type: smithy.ShapeTypeStructure, Ext: &eCreateHlsManifestConfiguration_StartTag})
-var sCreateHlsManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateHlsManifestConfiguration_ManifestWindowSeconds})
-var sCreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgramDateTimeIntervalSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds})
-var sCreateHlsManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateHlsManifestConfiguration_FilterConfiguration})
-var sCreateHlsManifestConfiguration_UrlEncodeChildManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEncodeChildManifest", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateHlsManifestConfiguration_UrlEncodeChildManifest})
-var sCreateHlsManifestConfiguration_UriPathType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathType", ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eCreateHlsManifestConfiguration_UriPathType})
-var s_CreateHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateHlsManifests, Members: &m_CreateHlsManifests, Type: smithy.ShapeTypeList, Ext: &e_CreateHlsManifests})
-var s_CreateHlsManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateHlsManifestConfiguration, Members: &mCreateHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_CreateHlsManifests_member})
-var sCreateLowLatencyHlsManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLowLatencyHlsManifestConfiguration, Members: &mCreateLowLatencyHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLowLatencyHlsManifestConfiguration})
-var sCreateLowLatencyHlsManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eCreateLowLatencyHlsManifestConfiguration_ManifestName})
-var sCreateLowLatencyHlsManifestConfiguration_ChildManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eCreateLowLatencyHlsManifestConfiguration_ChildManifestName})
-var sCreateLowLatencyHlsManifestConfiguration_ScteHls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteHls", ID: &iScteHls, Members: &mScteHls, Type: smithy.ShapeTypeStructure, Ext: &eCreateLowLatencyHlsManifestConfiguration_ScteHls})
-var sCreateLowLatencyHlsManifestConfiguration_StartTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTag", ID: &iStartTag, Members: &mStartTag, Type: smithy.ShapeTypeStructure, Ext: &eCreateLowLatencyHlsManifestConfiguration_StartTag})
-var sCreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds})
-var sCreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgramDateTimeIntervalSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds})
-var sCreateLowLatencyHlsManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLowLatencyHlsManifestConfiguration_FilterConfiguration})
-var sCreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEncodeChildManifest", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest})
-var sCreateLowLatencyHlsManifestConfiguration_UriPathType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathType", ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eCreateLowLatencyHlsManifestConfiguration_UriPathType})
-var s_CreateLowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateLowLatencyHlsManifests, Members: &m_CreateLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &e_CreateLowLatencyHlsManifests})
-var s_CreateLowLatencyHlsManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateLowLatencyHlsManifestConfiguration, Members: &mCreateLowLatencyHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_CreateLowLatencyHlsManifests_member})
-var sCreateMssManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMssManifestConfiguration, Members: &mCreateMssManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateMssManifestConfiguration})
-var sCreateMssManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eCreateMssManifestConfiguration_ManifestName})
-var sCreateMssManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateMssManifestConfiguration_ManifestWindowSeconds})
-var sCreateMssManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateMssManifestConfiguration_FilterConfiguration})
-var sCreateMssManifestConfiguration_ManifestLayout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestLayout", ID: &iMssManifestLayout, Members: &mMssManifestLayout, Type: smithy.ShapeTypeEnum, Ext: &eCreateMssManifestConfiguration_ManifestLayout})
-var s_CreateMssManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateMssManifests, Members: &m_CreateMssManifests, Type: smithy.ShapeTypeList, Ext: &e_CreateMssManifests})
-var s_CreateMssManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateMssManifestConfiguration, Members: &mCreateMssManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_CreateMssManifests_member})
-var sCustomAdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomAdType, Members: &mCustomAdType, Type: smithy.ShapeTypeEnum, Ext: &eCustomAdType})
-var sCustomAdType_PROGRAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROGRAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomAdType_PROGRAM})
-var sCustomAdType_CHAPTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHAPTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomAdType_CHAPTER})
-var sCustomAdType_UNSCHEDULED_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSCHEDULED_EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomAdType_UNSCHEDULED_EVENT})
-var sCustomAdType_ALTERNATE_CONTENT_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALTERNATE_CONTENT_OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomAdType_ALTERNATE_CONTENT_OPPORTUNITY})
-var sCustomAdType_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomAdType_NETWORK})
-var s_CustomAdTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomAdTypeList, Members: &m_CustomAdTypeList, Type: smithy.ShapeTypeList, Ext: &e_CustomAdTypeList})
-var s_CustomAdTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomAdType, Members: &mCustomAdType, Type: smithy.ShapeTypeEnum, Ext: &e_CustomAdTypeList_member})
-var sDashAudioTimelinePattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashAudioTimelinePattern, Members: &mDashAudioTimelinePattern, Type: smithy.ShapeTypeEnum, Ext: &eDashAudioTimelinePattern})
-var sDashAudioTimelinePattern_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashAudioTimelinePattern_NONE})
-var sDashAudioTimelinePattern_PATTERNED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATTERNED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashAudioTimelinePattern_PATTERNED})
-var sDashAvailabilityStartTimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashAvailabilityStartTimeConfiguration, Members: &mDashAvailabilityStartTimeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDashAvailabilityStartTimeConfiguration})
-var sDashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FixedAvailabilityStartTime", ID: &pTimestamp, Traits: &t32, Type: smithy.ShapeTypeTimestamp, Ext: &eDashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime})
-var sDashBandwidthReportingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashBandwidthReportingMode, Members: &mDashBandwidthReportingMode, Type: smithy.ShapeTypeEnum, Ext: &eDashBandwidthReportingMode})
-var sDashBandwidthReportingMode_AVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashBandwidthReportingMode_AVERAGE})
-var sDashBandwidthReportingMode_MAX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashBandwidthReportingMode_MAX})
-var sDashBaseUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashBaseUrl, Members: &mDashBaseUrl, Type: smithy.ShapeTypeStructure, Ext: &eDashBaseUrl})
-var sDashBaseUrl_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashBaseUrl_Url})
-var sDashBaseUrl_ServiceLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashBaseUrl_ServiceLocation})
-var sDashBaseUrl_DvbPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DvbPriority", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDashBaseUrl_DvbPriority})
-var sDashBaseUrl_DvbWeight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DvbWeight", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDashBaseUrl_DvbWeight})
-var s_DashBaseUrls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashBaseUrls, Members: &m_DashBaseUrls, Type: smithy.ShapeTypeList, Ext: &e_DashBaseUrls})
-var s_DashBaseUrls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashBaseUrl, Members: &mDashBaseUrl, Type: smithy.ShapeTypeStructure, Ext: &e_DashBaseUrls_member})
-var sDashCompactness = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashCompactness, Members: &mDashCompactness, Type: smithy.ShapeTypeEnum, Ext: &eDashCompactness})
-var sDashCompactness_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashCompactness_STANDARD})
-var sDashCompactness_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashCompactness_NONE})
-var sDashDrmSignaling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashDrmSignaling, Members: &mDashDrmSignaling, Type: smithy.ShapeTypeEnum, Ext: &eDashDrmSignaling})
-var sDashDrmSignaling_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashDrmSignaling_INDIVIDUAL})
-var sDashDrmSignaling_REFERENCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REFERENCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashDrmSignaling_REFERENCED})
-var s_DashDvbErrorMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashDvbErrorMetrics, Members: &m_DashDvbErrorMetrics, Type: smithy.ShapeTypeList, Ext: &e_DashDvbErrorMetrics})
-var s_DashDvbErrorMetrics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashDvbMetricsReporting, Members: &mDashDvbMetricsReporting, Type: smithy.ShapeTypeStructure, Ext: &e_DashDvbErrorMetrics_member})
-var sDashDvbFontDownload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashDvbFontDownload, Members: &mDashDvbFontDownload, Type: smithy.ShapeTypeStructure, Ext: &eDashDvbFontDownload})
-var sDashDvbFontDownload_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashDvbFontDownload_Url})
-var sDashDvbFontDownload_MimeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MimeType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashDvbFontDownload_MimeType})
-var sDashDvbFontDownload_FontFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FontFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashDvbFontDownload_FontFamily})
-var sDashDvbMetricsReporting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashDvbMetricsReporting, Members: &mDashDvbMetricsReporting, Type: smithy.ShapeTypeStructure, Ext: &eDashDvbMetricsReporting})
-var sDashDvbMetricsReporting_ReportingUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportingUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashDvbMetricsReporting_ReportingUrl})
-var sDashDvbMetricsReporting_Probability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Probability", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDashDvbMetricsReporting_Probability})
-var sDashDvbSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashDvbSettings, Members: &mDashDvbSettings, Type: smithy.ShapeTypeStructure, Ext: &eDashDvbSettings})
-var sDashDvbSettings_FontDownload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FontDownload", ID: &iDashDvbFontDownload, Members: &mDashDvbFontDownload, Type: smithy.ShapeTypeStructure, Ext: &eDashDvbSettings_FontDownload})
-var sDashDvbSettings_ErrorMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMetrics", ID: &i_DashDvbErrorMetrics, Members: &m_DashDvbErrorMetrics, Type: smithy.ShapeTypeList, Ext: &eDashDvbSettings_ErrorMetrics})
-var sDashPeriodTrigger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashPeriodTrigger, Members: &mDashPeriodTrigger, Type: smithy.ShapeTypeEnum, Ext: &eDashPeriodTrigger})
-var sDashPeriodTrigger_AVAILS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashPeriodTrigger_AVAILS})
-var sDashPeriodTrigger_DRM_KEY_ROTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRM_KEY_ROTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashPeriodTrigger_DRM_KEY_ROTATION})
-var sDashPeriodTrigger_SOURCE_CHANGES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_CHANGES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashPeriodTrigger_SOURCE_CHANGES})
-var sDashPeriodTrigger_SOURCE_DISRUPTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_DISRUPTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashPeriodTrigger_SOURCE_DISRUPTIONS})
-var sDashPeriodTrigger_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashPeriodTrigger_NONE})
-var s_DashPeriodTriggers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashPeriodTriggers, Members: &m_DashPeriodTriggers, Type: smithy.ShapeTypeList, Ext: &e_DashPeriodTriggers})
-var s_DashPeriodTriggers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashPeriodTrigger, Members: &mDashPeriodTrigger, Type: smithy.ShapeTypeEnum, Ext: &e_DashPeriodTriggers_member})
-var sDashProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashProfile, Members: &mDashProfile, Type: smithy.ShapeTypeEnum, Ext: &eDashProfile})
-var sDashProfile_DVB_DASH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DVB_DASH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashProfile_DVB_DASH})
-var s_DashProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashProfiles, Members: &m_DashProfiles, Type: smithy.ShapeTypeList, Ext: &e_DashProfiles})
-var s_DashProfiles_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashProfile, Members: &mDashProfile, Type: smithy.ShapeTypeEnum, Ext: &e_DashProfiles_member})
-var sDashProgramInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashProgramInformation, Members: &mDashProgramInformation, Type: smithy.ShapeTypeStructure, Ext: &eDashProgramInformation})
-var sDashProgramInformation_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashProgramInformation_Title})
-var sDashProgramInformation_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashProgramInformation_Source})
-var sDashProgramInformation_Copyright = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Copyright", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashProgramInformation_Copyright})
-var sDashProgramInformation_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashProgramInformation_LanguageCode})
-var sDashProgramInformation_MoreInformationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MoreInformationUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashProgramInformation_MoreInformationUrl})
-var sDashSegmentTemplateFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashSegmentTemplateFormat, Members: &mDashSegmentTemplateFormat, Type: smithy.ShapeTypeEnum, Ext: &eDashSegmentTemplateFormat})
-var sDashSegmentTemplateFormat_NUMBER_WITH_TIMELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMBER_WITH_TIMELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashSegmentTemplateFormat_NUMBER_WITH_TIMELINE})
-var sDashSubtitleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashSubtitleConfiguration, Members: &mDashSubtitleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDashSubtitleConfiguration})
-var sDashSubtitleConfiguration_TtmlConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TtmlConfiguration", ID: &iDashTtmlConfiguration, Members: &mDashTtmlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDashSubtitleConfiguration_TtmlConfiguration})
-var sDashTtmlConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashTtmlConfiguration, Members: &mDashTtmlConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDashTtmlConfiguration})
-var sDashTtmlConfiguration_TtmlProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TtmlProfile", ID: &iDashTtmlProfile, Members: &mDashTtmlProfile, Type: smithy.ShapeTypeEnum, Ext: &eDashTtmlConfiguration_TtmlProfile})
-var sDashTtmlProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashTtmlProfile, Members: &mDashTtmlProfile, Type: smithy.ShapeTypeEnum, Ext: &eDashTtmlProfile})
-var sDashTtmlProfile_IMSC_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMSC_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashTtmlProfile_IMSC_1})
-var sDashTtmlProfile_EBU_TT_D_101 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBU_TT_D_101", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashTtmlProfile_EBU_TT_D_101})
-var sDashUtcTiming = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashUtcTiming, Members: &mDashUtcTiming, Type: smithy.ShapeTypeStructure, Ext: &eDashUtcTiming})
-var sDashUtcTiming_TimingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimingMode", ID: &iDashUtcTimingMode, Members: &mDashUtcTimingMode, Type: smithy.ShapeTypeEnum, Ext: &eDashUtcTiming_TimingMode})
-var sDashUtcTiming_TimingSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimingSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDashUtcTiming_TimingSource})
-var sDashUtcTimingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashUtcTimingMode, Members: &mDashUtcTimingMode, Type: smithy.ShapeTypeEnum, Ext: &eDashUtcTimingMode})
-var sDashUtcTimingMode_HTTP_HEAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_HEAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashUtcTimingMode_HTTP_HEAD})
-var sDashUtcTimingMode_HTTP_ISO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_ISO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashUtcTimingMode_HTTP_ISO})
-var sDashUtcTimingMode_HTTP_XSDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_XSDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashUtcTimingMode_HTTP_XSDATE})
-var sDashUtcTimingMode_UTC_DIRECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UTC_DIRECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashUtcTimingMode_UTC_DIRECT})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eDestination})
-var sDestination_S3Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Destination", ID: &iS3DestinationConfig, Members: &mS3DestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eDestination_S3Destination})
-var sDrmSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDrmSystem, Members: &mDrmSystem, Type: smithy.ShapeTypeEnum, Ext: &eDrmSystem})
-var sDrmSystem_CLEAR_KEY_AES_128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLEAR_KEY_AES_128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDrmSystem_CLEAR_KEY_AES_128})
-var sDrmSystem_FAIRPLAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIRPLAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDrmSystem_FAIRPLAY})
-var sDrmSystem_PLAYREADY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAYREADY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDrmSystem_PLAYREADY})
-var sDrmSystem_WIDEVINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WIDEVINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDrmSystem_WIDEVINE})
-var sDrmSystem_IRDETO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IRDETO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDrmSystem_IRDETO})
-var s_DrmSystems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DrmSystems, Members: &m_DrmSystems, Type: smithy.ShapeTypeList, Ext: &e_DrmSystems})
-var s_DrmSystems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDrmSystem, Members: &mDrmSystem, Type: smithy.ShapeTypeEnum, Ext: &e_DrmSystems_member})
-var sEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryption, Members: &mEncryption, Type: smithy.ShapeTypeStructure, Ext: &eEncryption})
-var sEncryption_ConstantInitializationVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConstantInitializationVector", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEncryption_ConstantInitializationVector})
-var sEncryption_EncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionMethod", ID: &iEncryptionMethod, Members: &mEncryptionMethod, Type: smithy.ShapeTypeStructure, Ext: &eEncryption_EncryptionMethod})
-var sEncryption_KeyRotationIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyRotationIntervalSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eEncryption_KeyRotationIntervalSeconds})
-var sEncryption_CmafExcludeSegmentDrmMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmafExcludeSegmentDrmMetadata", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEncryption_CmafExcludeSegmentDrmMetadata})
-var sEncryption_SpekeKeyProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpekeKeyProvider", ID: &iSpekeKeyProvider, Members: &mSpekeKeyProvider, Type: smithy.ShapeTypeStructure, Ext: &eEncryption_SpekeKeyProvider})
-var sEncryptionContractConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionContractConfiguration, Members: &mEncryptionContractConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionContractConfiguration})
-var sEncryptionContractConfiguration_PresetSpeke20Audio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PresetSpeke20Audio", ID: &iPresetSpeke20Audio, Members: &mPresetSpeke20Audio, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionContractConfiguration_PresetSpeke20Audio})
-var sEncryptionContractConfiguration_PresetSpeke20Video = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PresetSpeke20Video", ID: &iPresetSpeke20Video, Members: &mPresetSpeke20Video, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionContractConfiguration_PresetSpeke20Video})
-var sEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionMethod, Members: &mEncryptionMethod, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMethod})
-var sEncryptionMethod_TsEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TsEncryptionMethod", ID: &iTsEncryptionMethod, Members: &mTsEncryptionMethod, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionMethod_TsEncryptionMethod})
-var sEncryptionMethod_CmafEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmafEncryptionMethod", ID: &iCmafEncryptionMethod, Members: &mCmafEncryptionMethod, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionMethod_CmafEncryptionMethod})
-var sEncryptionMethod_IsmEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsmEncryptionMethod", ID: &iIsmEncryptionMethod, Members: &mIsmEncryptionMethod, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionMethod_IsmEncryptionMethod})
-var sEndpointErrorCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointErrorCondition, Members: &mEndpointErrorCondition, Type: smithy.ShapeTypeEnum, Ext: &eEndpointErrorCondition})
-var sEndpointErrorCondition_STALE_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STALE_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointErrorCondition_STALE_MANIFEST})
-var sEndpointErrorCondition_INCOMPLETE_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPLETE_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointErrorCondition_INCOMPLETE_MANIFEST})
-var sEndpointErrorCondition_MISSING_DRM_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_DRM_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointErrorCondition_MISSING_DRM_KEY})
-var sEndpointErrorCondition_SLATE_INPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLATE_INPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointErrorCondition_SLATE_INPUT})
-var s_EndpointErrorConditions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointErrorConditions, Members: &m_EndpointErrorConditions, Type: smithy.ShapeTypeList, Ext: &e_EndpointErrorConditions})
-var s_EndpointErrorConditions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEndpointErrorCondition, Members: &mEndpointErrorCondition, Type: smithy.ShapeTypeEnum, Ext: &e_EndpointErrorConditions_member})
-var s_EntityTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &e_EntityTag})
-var sFilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFilterConfiguration})
-var sFilterConfiguration_ManifestFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestFilter", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilterConfiguration_ManifestFilter})
-var sFilterConfiguration_DrmSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DrmSettings", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilterConfiguration_DrmSettings})
-var sFilterConfiguration_Start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Start", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFilterConfiguration_Start})
-var sFilterConfiguration_End = smithy.NewStaticSchema(smithy.StaticSchema{Member: "End", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFilterConfiguration_End})
-var sFilterConfiguration_TimeDelaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeDelaySeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFilterConfiguration_TimeDelaySeconds})
-var sFilterConfiguration_ClipStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClipStartTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFilterConfiguration_ClipStartTime})
-var sFilterConfiguration_Multiview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Multiview", ID: &iMultiviewFilterConfiguration, Members: &mMultiviewFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFilterConfiguration_Multiview})
-var sForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eForceEndpointErrorConfiguration})
-var sForceEndpointErrorConfiguration_EndpointErrorConditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointErrorConditions", ID: &i_EndpointErrorConditions, Members: &m_EndpointErrorConditions, Type: smithy.ShapeTypeList, Ext: &eForceEndpointErrorConfiguration_EndpointErrorConditions})
-var sGetDashManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashManifestConfiguration, Members: &mGetDashManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration})
-var sGetDashManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetDashManifestConfiguration_ManifestName})
-var sGetDashManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDashManifestConfiguration_Url})
-var sGetDashManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDashManifestConfiguration_ManifestWindowSeconds})
-var sGetDashManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration_FilterConfiguration})
-var sGetDashManifestConfiguration_MinUpdatePeriodSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinUpdatePeriodSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDashManifestConfiguration_MinUpdatePeriodSeconds})
-var sGetDashManifestConfiguration_MinBufferTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinBufferTimeSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDashManifestConfiguration_MinBufferTimeSeconds})
-var sGetDashManifestConfiguration_SuggestedPresentationDelaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggestedPresentationDelaySeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDashManifestConfiguration_SuggestedPresentationDelaySeconds})
-var sGetDashManifestConfiguration_SegmentTemplateFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SegmentTemplateFormat", ID: &iDashSegmentTemplateFormat, Members: &mDashSegmentTemplateFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetDashManifestConfiguration_SegmentTemplateFormat})
-var sGetDashManifestConfiguration_PeriodTriggers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PeriodTriggers", ID: &i_DashPeriodTriggers, Members: &m_DashPeriodTriggers, Type: smithy.ShapeTypeList, Ext: &eGetDashManifestConfiguration_PeriodTriggers})
-var sGetDashManifestConfiguration_ScteDash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteDash", ID: &iScteDash, Members: &mScteDash, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration_ScteDash})
-var sGetDashManifestConfiguration_DrmSignaling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DrmSignaling", ID: &iDashDrmSignaling, Members: &mDashDrmSignaling, Type: smithy.ShapeTypeEnum, Ext: &eGetDashManifestConfiguration_DrmSignaling})
-var sGetDashManifestConfiguration_UtcTiming = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UtcTiming", ID: &iDashUtcTiming, Members: &mDashUtcTiming, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration_UtcTiming})
-var sGetDashManifestConfiguration_Profiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Profiles", ID: &i_DashProfiles, Members: &m_DashProfiles, Type: smithy.ShapeTypeList, Ext: &eGetDashManifestConfiguration_Profiles})
-var sGetDashManifestConfiguration_BaseUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseUrls", ID: &i_DashBaseUrls, Members: &m_DashBaseUrls, Type: smithy.ShapeTypeList, Ext: &eGetDashManifestConfiguration_BaseUrls})
-var sGetDashManifestConfiguration_ProgramInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgramInformation", ID: &iDashProgramInformation, Members: &mDashProgramInformation, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration_ProgramInformation})
-var sGetDashManifestConfiguration_DvbSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DvbSettings", ID: &iDashDvbSettings, Members: &mDashDvbSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration_DvbSettings})
-var sGetDashManifestConfiguration_Compactness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compactness", ID: &iDashCompactness, Members: &mDashCompactness, Type: smithy.ShapeTypeEnum, Ext: &eGetDashManifestConfiguration_Compactness})
-var sGetDashManifestConfiguration_BandwidthReportingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthReportingMode", ID: &iDashBandwidthReportingMode, Members: &mDashBandwidthReportingMode, Type: smithy.ShapeTypeEnum, Ext: &eGetDashManifestConfiguration_BandwidthReportingMode})
-var sGetDashManifestConfiguration_AudioTimelinePattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AudioTimelinePattern", ID: &iDashAudioTimelinePattern, Members: &mDashAudioTimelinePattern, Type: smithy.ShapeTypeEnum, Ext: &eGetDashManifestConfiguration_AudioTimelinePattern})
-var sGetDashManifestConfiguration_SubtitleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubtitleConfiguration", ID: &iDashSubtitleConfiguration, Members: &mDashSubtitleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDashManifestConfiguration_SubtitleConfiguration})
-var sGetDashManifestConfiguration_UriPathType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathType", ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eGetDashManifestConfiguration_UriPathType})
-var sGetDashManifestConfiguration_AvailabilityStartTimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityStartTimeConfiguration", ID: &iDashAvailabilityStartTimeConfiguration, Members: &mDashAvailabilityStartTimeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetDashManifestConfiguration_AvailabilityStartTimeConfiguration})
-var s_GetDashManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetDashManifests, Members: &m_GetDashManifests, Type: smithy.ShapeTypeList, Ext: &e_GetDashManifests})
-var s_GetDashManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetDashManifestConfiguration, Members: &mGetDashManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_GetDashManifests_member})
-var sGetHlsManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHlsManifestConfiguration, Members: &mGetHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetHlsManifestConfiguration})
-var sGetHlsManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetHlsManifestConfiguration_ManifestName})
-var sGetHlsManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetHlsManifestConfiguration_Url})
-var sGetHlsManifestConfiguration_ChildManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetHlsManifestConfiguration_ChildManifestName})
-var sGetHlsManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetHlsManifestConfiguration_ManifestWindowSeconds})
-var sGetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgramDateTimeIntervalSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds})
-var sGetHlsManifestConfiguration_ScteHls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteHls", ID: &iScteHls, Members: &mScteHls, Type: smithy.ShapeTypeStructure, Ext: &eGetHlsManifestConfiguration_ScteHls})
-var sGetHlsManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetHlsManifestConfiguration_FilterConfiguration})
-var sGetHlsManifestConfiguration_StartTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTag", ID: &iStartTag, Members: &mStartTag, Type: smithy.ShapeTypeStructure, Ext: &eGetHlsManifestConfiguration_StartTag})
-var sGetHlsManifestConfiguration_UrlEncodeChildManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEncodeChildManifest", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetHlsManifestConfiguration_UrlEncodeChildManifest})
-var sGetHlsManifestConfiguration_UriPathType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathType", ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eGetHlsManifestConfiguration_UriPathType})
-var s_GetHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetHlsManifests, Members: &m_GetHlsManifests, Type: smithy.ShapeTypeList, Ext: &e_GetHlsManifests})
-var s_GetHlsManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetHlsManifestConfiguration, Members: &mGetHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_GetHlsManifests_member})
-var sGetLowLatencyHlsManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLowLatencyHlsManifestConfiguration, Members: &mGetLowLatencyHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetLowLatencyHlsManifestConfiguration})
-var sGetLowLatencyHlsManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetLowLatencyHlsManifestConfiguration_ManifestName})
-var sGetLowLatencyHlsManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLowLatencyHlsManifestConfiguration_Url})
-var sGetLowLatencyHlsManifestConfiguration_ChildManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetLowLatencyHlsManifestConfiguration_ChildManifestName})
-var sGetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds})
-var sGetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgramDateTimeIntervalSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds})
-var sGetLowLatencyHlsManifestConfiguration_ScteHls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteHls", ID: &iScteHls, Members: &mScteHls, Type: smithy.ShapeTypeStructure, Ext: &eGetLowLatencyHlsManifestConfiguration_ScteHls})
-var sGetLowLatencyHlsManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetLowLatencyHlsManifestConfiguration_FilterConfiguration})
-var sGetLowLatencyHlsManifestConfiguration_StartTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTag", ID: &iStartTag, Members: &mStartTag, Type: smithy.ShapeTypeStructure, Ext: &eGetLowLatencyHlsManifestConfiguration_StartTag})
-var sGetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEncodeChildManifest", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest})
-var sGetLowLatencyHlsManifestConfiguration_UriPathType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathType", ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eGetLowLatencyHlsManifestConfiguration_UriPathType})
-var s_GetLowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetLowLatencyHlsManifests, Members: &m_GetLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &e_GetLowLatencyHlsManifests})
-var s_GetLowLatencyHlsManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetLowLatencyHlsManifestConfiguration, Members: &mGetLowLatencyHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_GetLowLatencyHlsManifests_member})
-var sGetMssManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMssManifestConfiguration, Members: &mGetMssManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetMssManifestConfiguration})
-var sGetMssManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &eGetMssManifestConfiguration_ManifestName})
-var sGetMssManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMssManifestConfiguration_Url})
-var sGetMssManifestConfiguration_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConfiguration", ID: &iFilterConfiguration, Members: &mFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetMssManifestConfiguration_FilterConfiguration})
-var sGetMssManifestConfiguration_ManifestWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetMssManifestConfiguration_ManifestWindowSeconds})
-var sGetMssManifestConfiguration_ManifestLayout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestLayout", ID: &iMssManifestLayout, Members: &mMssManifestLayout, Type: smithy.ShapeTypeEnum, Ext: &eGetMssManifestConfiguration_ManifestLayout})
-var s_GetMssManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetMssManifests, Members: &m_GetMssManifests, Type: smithy.ShapeTypeList, Ext: &e_GetMssManifests})
-var s_GetMssManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetMssManifestConfiguration, Members: &mGetMssManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_GetMssManifests_member})
-var sHarvestedDashManifest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvestedDashManifest, Members: &mHarvestedDashManifest, Type: smithy.ShapeTypeStructure, Ext: &eHarvestedDashManifest})
-var sHarvestedDashManifest_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestedDashManifest_ManifestName})
-var s_HarvestedDashManifestsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HarvestedDashManifestsList, Members: &m_HarvestedDashManifestsList, Type: smithy.ShapeTypeList, Ext: &e_HarvestedDashManifestsList})
-var s_HarvestedDashManifestsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHarvestedDashManifest, Members: &mHarvestedDashManifest, Type: smithy.ShapeTypeStructure, Ext: &e_HarvestedDashManifestsList_member})
-var sHarvestedHlsManifest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvestedHlsManifest, Members: &mHarvestedHlsManifest, Type: smithy.ShapeTypeStructure, Ext: &eHarvestedHlsManifest})
-var sHarvestedHlsManifest_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestedHlsManifest_ManifestName})
-var s_HarvestedHlsManifestsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HarvestedHlsManifestsList, Members: &m_HarvestedHlsManifestsList, Type: smithy.ShapeTypeList, Ext: &e_HarvestedHlsManifestsList})
-var s_HarvestedHlsManifestsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHarvestedHlsManifest, Members: &mHarvestedHlsManifest, Type: smithy.ShapeTypeStructure, Ext: &e_HarvestedHlsManifestsList_member})
-var sHarvestedLowLatencyHlsManifest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvestedLowLatencyHlsManifest, Members: &mHarvestedLowLatencyHlsManifest, Type: smithy.ShapeTypeStructure, Ext: &eHarvestedLowLatencyHlsManifest})
-var sHarvestedLowLatencyHlsManifest_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestedLowLatencyHlsManifest_ManifestName})
-var s_HarvestedLowLatencyHlsManifestsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HarvestedLowLatencyHlsManifestsList, Members: &m_HarvestedLowLatencyHlsManifestsList, Type: smithy.ShapeTypeList, Ext: &e_HarvestedLowLatencyHlsManifestsList})
-var s_HarvestedLowLatencyHlsManifestsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHarvestedLowLatencyHlsManifest, Members: &mHarvestedLowLatencyHlsManifest, Type: smithy.ShapeTypeStructure, Ext: &e_HarvestedLowLatencyHlsManifestsList_member})
-var sHarvestedManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvestedManifests, Members: &mHarvestedManifests, Type: smithy.ShapeTypeStructure, Ext: &eHarvestedManifests})
-var sHarvestedManifests_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_HarvestedHlsManifestsList, Members: &m_HarvestedHlsManifestsList, Type: smithy.ShapeTypeList, Ext: &eHarvestedManifests_HlsManifests})
-var sHarvestedManifests_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_HarvestedDashManifestsList, Members: &m_HarvestedDashManifestsList, Type: smithy.ShapeTypeList, Ext: &eHarvestedManifests_DashManifests})
-var sHarvestedManifests_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_HarvestedLowLatencyHlsManifestsList, Members: &m_HarvestedLowLatencyHlsManifestsList, Type: smithy.ShapeTypeList, Ext: &eHarvestedManifests_LowLatencyHlsManifests})
-var sHarvesterScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvesterScheduleConfiguration, Members: &mHarvesterScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHarvesterScheduleConfiguration})
-var sHarvesterScheduleConfiguration_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHarvesterScheduleConfiguration_StartTime})
-var sHarvesterScheduleConfiguration_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHarvesterScheduleConfiguration_EndTime})
-var sHarvestJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvestJob, Members: &mHarvestJob, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJob})
-var sHarvestJob_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_ChannelGroupName})
-var sHarvestJob_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_ChannelName})
-var sHarvestJob_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_OriginEndpointName})
-var sHarvestJob_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJob_Destination})
-var sHarvestJob_HarvestJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestJobName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_HarvestJobName})
-var sHarvestJob_HarvestedManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestedManifests", ID: &iHarvestedManifests, Members: &mHarvestedManifests, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJob_HarvestedManifests})
-var sHarvestJob_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_Description})
-var sHarvestJob_ScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfiguration", ID: &iHarvesterScheduleConfiguration, Members: &mHarvesterScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJob_ScheduleConfiguration})
-var sHarvestJob_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_Arn})
-var sHarvestJob_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHarvestJob_CreatedAt})
-var sHarvestJob_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHarvestJob_ModifiedAt})
-var sHarvestJob_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iHarvestJobStatus, Members: &mHarvestJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eHarvestJob_Status})
-var sHarvestJob_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_ErrorMessage})
-var sHarvestJob_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eHarvestJob_ETag})
-var s_HarvestJobsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HarvestJobsList, Members: &m_HarvestJobsList, Type: smithy.ShapeTypeList, Ext: &e_HarvestJobsList})
-var s_HarvestJobsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHarvestJob, Members: &mHarvestJob, Type: smithy.ShapeTypeStructure, Ext: &e_HarvestJobsList_member})
-var sHarvestJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHarvestJobStatus, Members: &mHarvestJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eHarvestJobStatus})
-var sHarvestJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJobStatus_QUEUED})
-var sHarvestJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJobStatus_IN_PROGRESS})
-var sHarvestJobStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJobStatus_CANCELLED})
-var sHarvestJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJobStatus_COMPLETED})
-var sHarvestJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHarvestJobStatus_FAILED})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sIngestEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestEndpoint, Members: &mIngestEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eIngestEndpoint})
-var sIngestEndpoint_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngestEndpoint_Id})
-var sIngestEndpoint_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngestEndpoint_Url})
-var s_IngestEndpointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestEndpointList, Members: &m_IngestEndpointList, Type: smithy.ShapeTypeList, Ext: &e_IngestEndpointList})
-var s_IngestEndpointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestEndpoint, Members: &mIngestEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_IngestEndpointList_member})
-var sInputSwitchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputSwitchConfiguration, Members: &mInputSwitchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInputSwitchConfiguration})
-var sInputSwitchConfiguration_MQCSInputSwitching = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MQCSInputSwitching", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInputSwitchConfiguration_MQCSInputSwitching})
-var sInputSwitchConfiguration_PreferredInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreferredInput", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInputSwitchConfiguration_PreferredInput})
-var sInputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eInputType})
-var sInputType_HLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_HLS})
-var sInputType_CMAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_CMAF})
-var sInputType_MULTIVIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_MULTIVIEW})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sIsmEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIsmEncryptionMethod, Members: &mIsmEncryptionMethod, Type: smithy.ShapeTypeEnum, Ext: &eIsmEncryptionMethod})
-var sIsmEncryptionMethod_CENC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CENC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsmEncryptionMethod_CENC})
-var sListDashManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashManifestConfiguration, Members: &mListDashManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eListDashManifestConfiguration})
-var sListDashManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListDashManifestConfiguration_ManifestName})
-var sListDashManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDashManifestConfiguration_Url})
-var s_ListDashManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListDashManifests, Members: &m_ListDashManifests, Type: smithy.ShapeTypeList, Ext: &e_ListDashManifests})
-var s_ListDashManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListDashManifestConfiguration, Members: &mListDashManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ListDashManifests_member})
-var sListHlsManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHlsManifestConfiguration, Members: &mListHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eListHlsManifestConfiguration})
-var sListHlsManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListHlsManifestConfiguration_ManifestName})
-var sListHlsManifestConfiguration_ChildManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListHlsManifestConfiguration_ChildManifestName})
-var sListHlsManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListHlsManifestConfiguration_Url})
-var s_ListHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListHlsManifests, Members: &m_ListHlsManifests, Type: smithy.ShapeTypeList, Ext: &e_ListHlsManifests})
-var s_ListHlsManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListHlsManifestConfiguration, Members: &mListHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ListHlsManifests_member})
-var sListLowLatencyHlsManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLowLatencyHlsManifestConfiguration, Members: &mListLowLatencyHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eListLowLatencyHlsManifestConfiguration})
-var sListLowLatencyHlsManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListLowLatencyHlsManifestConfiguration_ManifestName})
-var sListLowLatencyHlsManifestConfiguration_ChildManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListLowLatencyHlsManifestConfiguration_ChildManifestName})
-var sListLowLatencyHlsManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLowLatencyHlsManifestConfiguration_Url})
-var s_ListLowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListLowLatencyHlsManifests, Members: &m_ListLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &e_ListLowLatencyHlsManifests})
-var s_ListLowLatencyHlsManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListLowLatencyHlsManifestConfiguration, Members: &mListLowLatencyHlsManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ListLowLatencyHlsManifests_member})
-var sListMssManifestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMssManifestConfiguration, Members: &mListMssManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eListMssManifestConfiguration})
-var sListMssManifestConfiguration_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListMssManifestConfiguration_ManifestName})
-var sListMssManifestConfiguration_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListMssManifestConfiguration_Url})
-var s_ListMssManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListMssManifests, Members: &m_ListMssManifests, Type: smithy.ShapeTypeList, Ext: &e_ListMssManifests})
-var s_ListMssManifests_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListMssManifestConfiguration, Members: &mListMssManifestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ListMssManifests_member})
-var s_ListResourceMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListResourceMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListResourceMaxResults})
-var s_ManifestName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManifestName, Type: smithy.ShapeTypeString, Ext: &e_ManifestName})
-var sMssManifestLayout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMssManifestLayout, Members: &mMssManifestLayout, Type: smithy.ShapeTypeEnum, Ext: &eMssManifestLayout})
-var sMssManifestLayout_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMssManifestLayout_FULL})
-var sMssManifestLayout_COMPACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMssManifestLayout_COMPACT})
-var sMultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewConfiguration})
-var sMultiviewConfiguration_AvailableSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailableSources", ID: &i_MultiviewSourceList, Members: &m_MultiviewSourceList, Type: smithy.ShapeTypeList, Ext: &eMultiviewConfiguration_AvailableSources})
-var sMultiviewConfiguration_AvailableLayouts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailableLayouts", ID: &i_MultiviewLayoutList, Members: &m_MultiviewLayoutList, Type: smithy.ShapeTypeList, Ext: &eMultiviewConfiguration_AvailableLayouts})
-var sMultiviewFilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiviewFilterConfiguration, Members: &mMultiviewFilterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewFilterConfiguration})
-var sMultiviewFilterConfiguration_Layout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Layout", ID: &iMultiviewLayoutType, Members: &mMultiviewLayoutType, Type: smithy.ShapeTypeEnum, Ext: &eMultiviewFilterConfiguration_Layout})
-var sMultiviewFilterConfiguration_Sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sources", ID: &i_MultiviewSourceList, Members: &m_MultiviewSourceList, Type: smithy.ShapeTypeList, Ext: &eMultiviewFilterConfiguration_Sources})
-var s_MultiviewLayoutList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MultiviewLayoutList, Members: &m_MultiviewLayoutList, Type: smithy.ShapeTypeList, Ext: &e_MultiviewLayoutList})
-var s_MultiviewLayoutList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMultiviewLayoutType, Members: &mMultiviewLayoutType, Type: smithy.ShapeTypeEnum, Ext: &e_MultiviewLayoutList_member})
-var sMultiviewLayoutType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiviewLayoutType, Members: &mMultiviewLayoutType, Type: smithy.ShapeTypeEnum, Ext: &eMultiviewLayoutType})
-var sMultiviewLayoutType_LAYOUT_2EH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_2EH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewLayoutType_LAYOUT_2EH})
-var sMultiviewLayoutType_LAYOUT_2PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_2PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewLayoutType_LAYOUT_2PL})
-var sMultiviewLayoutType_LAYOUT_3EL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_3EL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewLayoutType_LAYOUT_3EL})
-var sMultiviewLayoutType_LAYOUT_3PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_3PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewLayoutType_LAYOUT_3PL})
-var sMultiviewLayoutType_LAYOUT_4E = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_4E", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewLayoutType_LAYOUT_4E})
-var sMultiviewLayoutType_LAYOUT_4PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_4PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiviewLayoutType_LAYOUT_4PL})
-var s_MultiviewSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MultiviewSourceList, Members: &m_MultiviewSourceList, Type: smithy.ShapeTypeList, Ext: &e_MultiviewSourceList})
-var s_MultiviewSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_MultiviewSourceList_member})
-var sOriginEndpointListConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOriginEndpointListConfiguration, Members: &mOriginEndpointListConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOriginEndpointListConfiguration})
-var sOriginEndpointListConfiguration_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOriginEndpointListConfiguration_Arn})
-var sOriginEndpointListConfiguration_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eOriginEndpointListConfiguration_ChannelGroupName})
-var sOriginEndpointListConfiguration_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eOriginEndpointListConfiguration_ChannelName})
-var sOriginEndpointListConfiguration_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eOriginEndpointListConfiguration_OriginEndpointName})
-var sOriginEndpointListConfiguration_ContainerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerType", ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eOriginEndpointListConfiguration_ContainerType})
-var sOriginEndpointListConfiguration_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eOriginEndpointListConfiguration_Description})
-var sOriginEndpointListConfiguration_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOriginEndpointListConfiguration_CreatedAt})
-var sOriginEndpointListConfiguration_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOriginEndpointListConfiguration_ModifiedAt})
-var sOriginEndpointListConfiguration_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_ListHlsManifests, Members: &m_ListHlsManifests, Type: smithy.ShapeTypeList, Ext: &eOriginEndpointListConfiguration_HlsManifests})
-var sOriginEndpointListConfiguration_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_ListLowLatencyHlsManifests, Members: &m_ListLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &eOriginEndpointListConfiguration_LowLatencyHlsManifests})
-var sOriginEndpointListConfiguration_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_ListDashManifests, Members: &m_ListDashManifests, Type: smithy.ShapeTypeList, Ext: &eOriginEndpointListConfiguration_DashManifests})
-var sOriginEndpointListConfiguration_MssManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssManifests", ID: &i_ListMssManifests, Members: &m_ListMssManifests, Type: smithy.ShapeTypeList, Ext: &eOriginEndpointListConfiguration_MssManifests})
-var sOriginEndpointListConfiguration_ForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceEndpointErrorConfiguration", ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOriginEndpointListConfiguration_ForceEndpointErrorConfiguration})
-var sOriginEndpointListConfiguration_UriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriSeparator", ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eOriginEndpointListConfiguration_UriSeparator})
-var sOriginEndpointListConfiguration_StreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameOutputMode", ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eOriginEndpointListConfiguration_StreamNameOutputMode})
-var s_OriginEndpointsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginEndpointsList, Members: &m_OriginEndpointsList, Type: smithy.ShapeTypeList, Ext: &e_OriginEndpointsList})
-var s_OriginEndpointsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOriginEndpointListConfiguration, Members: &mOriginEndpointListConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_OriginEndpointsList_member})
-var sOutputHeaderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputHeaderConfiguration, Members: &mOutputHeaderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOutputHeaderConfiguration})
-var sOutputHeaderConfiguration_PublishMQCS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishMQCS", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOutputHeaderConfiguration_PublishMQCS})
-var sOutputLockingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputLockingMode, Members: &mOutputLockingMode, Type: smithy.ShapeTypeEnum, Ext: &eOutputLockingMode})
-var sOutputLockingMode_EPOCH_LOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EPOCH_LOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputLockingMode_EPOCH_LOCKED})
-var sOutputLockingMode_NON_EPOCH_LOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_EPOCH_LOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputLockingMode_NON_EPOCH_LOCKED})
-var sOutputTimestampMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputTimestampMode, Members: &mOutputTimestampMode, Type: smithy.ShapeTypeEnum, Ext: &eOutputTimestampMode})
-var sOutputTimestampMode_PASSTHROUGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSTHROUGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputTimestampMode_PASSTHROUGH})
-var sOutputTimestampMode_REBASED_TO_CHANNEL_START = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REBASED_TO_CHANNEL_START", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputTimestampMode_REBASED_TO_CHANNEL_START})
-var s_PolicyText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyText, Type: smithy.ShapeTypeString, Ext: &e_PolicyText})
-var sPresetSpeke20Audio = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPresetSpeke20Audio, Members: &mPresetSpeke20Audio, Type: smithy.ShapeTypeEnum, Ext: &ePresetSpeke20Audio})
-var sPresetSpeke20Audio_PRESET_AUDIO_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_AUDIO_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Audio_PRESET_AUDIO_1})
-var sPresetSpeke20Audio_PRESET_AUDIO_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_AUDIO_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Audio_PRESET_AUDIO_2})
-var sPresetSpeke20Audio_PRESET_AUDIO_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_AUDIO_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Audio_PRESET_AUDIO_3})
-var sPresetSpeke20Audio_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Audio_SHARED})
-var sPresetSpeke20Audio_UNENCRYPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNENCRYPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Audio_UNENCRYPTED})
-var sPresetSpeke20Video = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPresetSpeke20Video, Members: &mPresetSpeke20Video, Type: smithy.ShapeTypeEnum, Ext: &ePresetSpeke20Video})
-var sPresetSpeke20Video_PRESET_VIDEO_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_1})
-var sPresetSpeke20Video_PRESET_VIDEO_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_2})
-var sPresetSpeke20Video_PRESET_VIDEO_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_3})
-var sPresetSpeke20Video_PRESET_VIDEO_4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_4})
-var sPresetSpeke20Video_PRESET_VIDEO_5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_5", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_5})
-var sPresetSpeke20Video_PRESET_VIDEO_6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_6})
-var sPresetSpeke20Video_PRESET_VIDEO_7 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_7", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_7})
-var sPresetSpeke20Video_PRESET_VIDEO_8 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESET_VIDEO_8", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_PRESET_VIDEO_8})
-var sPresetSpeke20Video_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_SHARED})
-var sPresetSpeke20Video_UNENCRYPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNENCRYPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePresetSpeke20Video_UNENCRYPTED})
-var s_ResourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &e_ResourceDescription})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceTypeNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypeNotFound", ID: &iResourceTypeNotFound, Members: &mResourceTypeNotFound, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_ResourceTypeNotFound})
-var sResourceTypeNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTypeNotFound, Members: &mResourceTypeNotFound, Type: smithy.ShapeTypeEnum, Ext: &eResourceTypeNotFound})
-var sResourceTypeNotFound_CHANNEL_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHANNEL_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeNotFound_CHANNEL_GROUP})
-var sResourceTypeNotFound_CHANNEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHANNEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeNotFound_CHANNEL})
-var sResourceTypeNotFound_ORIGIN_ENDPOINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORIGIN_ENDPOINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeNotFound_ORIGIN_ENDPOINT})
-var sResourceTypeNotFound_HARVEST_JOB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVEST_JOB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeNotFound_HARVEST_JOB})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var sS3DestinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DestinationConfig, Members: &mS3DestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfig})
-var sS3DestinationConfig_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfig_BucketName})
-var sS3DestinationConfig_DestinationPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationPath", ID: &i_S3DestinationPath, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfig_DestinationPath})
-var s_S3DestinationPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3DestinationPath, Type: smithy.ShapeTypeString, Ext: &e_S3DestinationPath})
-var sScte = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScte, Members: &mScte, Type: smithy.ShapeTypeStructure, Ext: &eScte})
-var sScte_ScteFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteFilter", ID: &i_ScteFilterList, Members: &m_ScteFilterList, Type: smithy.ShapeTypeList, Ext: &eScte_ScteFilter})
-var sScte_ScteInSegments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteInSegments", ID: &iScteInSegments, Members: &mScteInSegments, Type: smithy.ShapeTypeEnum, Ext: &eScte_ScteInSegments})
-var sScte_CustomAdTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAdTypes", ID: &i_CustomAdTypeList, Members: &m_CustomAdTypeList, Type: smithy.ShapeTypeList, Ext: &eScte_CustomAdTypes})
-var sScteDash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScteDash, Members: &mScteDash, Type: smithy.ShapeTypeStructure, Ext: &eScteDash})
-var sScteDash_AdMarkerDash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdMarkerDash", ID: &iAdMarkerDash, Members: &mAdMarkerDash, Type: smithy.ShapeTypeEnum, Ext: &eScteDash_AdMarkerDash})
-var sScteDash_ScteInManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteInManifests", ID: &iScteInManifests, Members: &mScteInManifests, Type: smithy.ShapeTypeEnum, Ext: &eScteDash_ScteInManifests})
-var sScteFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScteFilter, Members: &mScteFilter, Type: smithy.ShapeTypeEnum, Ext: &eScteFilter})
-var sScteFilter_SPLICE_INSERT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPLICE_INSERT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_SPLICE_INSERT})
-var sScteFilter_BREAK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BREAK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_BREAK})
-var sScteFilter_PROVIDER_ADVERTISEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_ADVERTISEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_PROVIDER_ADVERTISEMENT})
-var sScteFilter_DISTRIBUTOR_ADVERTISEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR_ADVERTISEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_DISTRIBUTOR_ADVERTISEMENT})
-var sScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_PLACEMENT_OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY})
-var sScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR_PLACEMENT_OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY})
-var sScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY})
-var sScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY})
-var sScteFilter_PROGRAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROGRAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_PROGRAM})
-var sScteFilter_CHAPTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHAPTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_CHAPTER})
-var sScteFilter_UNSCHEDULED_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSCHEDULED_EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_UNSCHEDULED_EVENT})
-var sScteFilter_ALTERNATE_CONTENT_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALTERNATE_CONTENT_OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_ALTERNATE_CONTENT_OPPORTUNITY})
-var sScteFilter_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_NETWORK})
-var sScteFilter_PROVIDER_PROMO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_PROMO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_PROVIDER_PROMO})
-var sScteFilter_DISTRIBUTOR_PROMO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR_PROMO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_DISTRIBUTOR_PROMO})
-var sScteFilter_PROVIDER_AD_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_AD_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_PROVIDER_AD_BLOCK})
-var sScteFilter_DISTRIBUTOR_AD_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR_AD_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_DISTRIBUTOR_AD_BLOCK})
-var sScteFilter_CONTENT_IDENTIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_IDENTIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_CONTENT_IDENTIFICATION})
-var sScteFilter_CALL_AD_SERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CALL_AD_SERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteFilter_CALL_AD_SERVER})
-var s_ScteFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScteFilterList, Members: &m_ScteFilterList, Type: smithy.ShapeTypeList, Ext: &e_ScteFilterList})
-var s_ScteFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScteFilter, Members: &mScteFilter, Type: smithy.ShapeTypeEnum, Ext: &e_ScteFilterList_member})
-var sScteHls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScteHls, Members: &mScteHls, Type: smithy.ShapeTypeStructure, Ext: &eScteHls})
-var sScteHls_AdMarkerHls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdMarkerHls", ID: &iAdMarkerHls, Members: &mAdMarkerHls, Type: smithy.ShapeTypeEnum, Ext: &eScteHls_AdMarkerHls})
-var sScteHls_ScteInManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScteInManifests", ID: &iScteInManifests, Members: &mScteInManifests, Type: smithy.ShapeTypeEnum, Ext: &eScteHls_ScteInManifests})
-var sScteInManifests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScteInManifests, Members: &mScteInManifests, Type: smithy.ShapeTypeEnum, Ext: &eScteInManifests})
-var sScteInManifests_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteInManifests_ALL})
-var sScteInManifests_MATCHES_FILTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MATCHES_FILTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteInManifests_MATCHES_FILTER})
-var sScteInSegments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScteInSegments, Members: &mScteInSegments, Type: smithy.ShapeTypeEnum, Ext: &eScteInSegments})
-var sScteInSegments_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteInSegments_NONE})
-var sScteInSegments_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteInSegments_ALL})
-var sScteInSegments_MATCHES_FILTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MATCHES_FILTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScteInSegments_MATCHES_FILTER})
-var sSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSegment, Members: &mSegment, Type: smithy.ShapeTypeStructure, Ext: &eSegment})
-var sSegment_SegmentDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SegmentDurationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSegment_SegmentDurationSeconds})
-var sSegment_SegmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SegmentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSegment_SegmentName})
-var sSegment_TsUseAudioRenditionGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TsUseAudioRenditionGroup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSegment_TsUseAudioRenditionGroup})
-var sSegment_IncludeIframeOnlyStreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeIframeOnlyStreams", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSegment_IncludeIframeOnlyStreams})
-var sSegment_TsIncludeDvbSubtitles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TsIncludeDvbSubtitles", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSegment_TsIncludeDvbSubtitles})
-var sSegment_Scte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scte", ID: &iScte, Members: &mScte, Type: smithy.ShapeTypeStructure, Ext: &eSegment_Scte})
-var sSegment_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iEncryption, Members: &mEncryption, Type: smithy.ShapeTypeStructure, Ext: &eSegment_Encryption})
-var sSegment_OutputTimestampMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputTimestampMode", ID: &iOutputTimestampMode, Members: &mOutputTimestampMode, Type: smithy.ShapeTypeEnum, Ext: &eSegment_OutputTimestampMode})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sSpekeKeyProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpekeKeyProvider, Members: &mSpekeKeyProvider, Type: smithy.ShapeTypeStructure, Ext: &eSpekeKeyProvider})
-var sSpekeKeyProvider_EncryptionContractConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContractConfiguration", ID: &iEncryptionContractConfiguration, Members: &mEncryptionContractConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSpekeKeyProvider_EncryptionContractConfiguration})
-var sSpekeKeyProvider_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpekeKeyProvider_ResourceId})
-var sSpekeKeyProvider_DrmSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DrmSystems", ID: &i_DrmSystems, Members: &m_DrmSystems, Type: smithy.ShapeTypeList, Ext: &eSpekeKeyProvider_DrmSystems})
-var sSpekeKeyProvider_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpekeKeyProvider_RoleArn})
-var sSpekeKeyProvider_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpekeKeyProvider_Url})
-var sSpekeKeyProvider_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSpekeKeyProvider_CertificateArn})
-var sSpekeKeyProvider_SpekeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpekeVersion", ID: &iSpekeVersion, Members: &mSpekeVersion, Type: smithy.ShapeTypeEnum, Ext: &eSpekeKeyProvider_SpekeVersion})
-var sSpekeKeyProvider_ContentKeyPeriodConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentKeyPeriodConfiguration", ID: &iContentKeyPeriodConfiguration, Members: &mContentKeyPeriodConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSpekeKeyProvider_ContentKeyPeriodConfiguration})
-var sSpekeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpekeVersion, Members: &mSpekeVersion, Type: smithy.ShapeTypeEnum, Ext: &eSpekeVersion})
-var sSpekeVersion_V2_0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V2_0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpekeVersion_V2_0})
-var sSpekeVersion_V2_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V2_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpekeVersion_V2_1})
-var sStartTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTag, Members: &mStartTag, Type: smithy.ShapeTypeStructure, Ext: &eStartTag})
-var sStartTag_TimeOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffset", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eStartTag_TimeOffset})
-var sStartTag_Precise = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Precise", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartTag_Precise})
-var sStreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eStreamNameOutputMode})
-var sStreamNameOutputMode_INDEX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDEX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamNameOutputMode_INDEX})
-var sStreamNameOutputMode_PASSTHROUGH_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSTHROUGH_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamNameOutputMode_PASSTHROUGH_NAME})
-var s_TagArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagArn, Type: smithy.ShapeTypeString, Ext: &e_TagArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTsEncryptionMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTsEncryptionMethod, Members: &mTsEncryptionMethod, Type: smithy.ShapeTypeEnum, Ext: &eTsEncryptionMethod})
-var sTsEncryptionMethod_AES_128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTsEncryptionMethod_AES_128})
-var sTsEncryptionMethod_SAMPLE_AES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAMPLE_AES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTsEncryptionMethod_SAMPLE_AES})
-var sUriPathType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUriPathType, Members: &mUriPathType, Type: smithy.ShapeTypeEnum, Ext: &eUriPathType})
-var sUriPathType_LEAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUriPathType_LEAF})
-var sUriPathType_ROOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUriPathType_ROOT})
-var sUriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eUriSeparator})
-var sUriSeparator_UNDERSCORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNDERSCORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUriSeparator_UNDERSCORE})
-var sUriSeparator_HYPHEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYPHEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUriSeparator_HYPHEN})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_ValidationExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationExceptionType", ID: &iValidationExceptionType, Members: &mValidationExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_ValidationExceptionType})
-var sValidationExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionType, Members: &mValidationExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionType})
-var sValidationExceptionType_CONTAINER_TYPE_IMMUTABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINER_TYPE_IMMUTABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CONTAINER_TYPE_IMMUTABLE})
-var sValidationExceptionType_INVALID_PAGINATION_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGINATION_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_PAGINATION_TOKEN})
-var sValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGINATION_MAX_RESULTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS})
-var sValidationExceptionType_INVALID_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_POLICY})
-var sValidationExceptionType_INVALID_ROLE_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ROLE_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_ROLE_ARN})
-var sValidationExceptionType_MANIFEST_NAME_COLLISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANIFEST_NAME_COLLISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MANIFEST_NAME_COLLISION})
-var sValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH})
-var sValidationExceptionType_CENC_IV_INCOMPATIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CENC_IV_INCOMPATIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CENC_IV_INCOMPATIBLE})
-var sValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE})
-var sValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE})
-var sValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPTION_CONTRACT_UNENCRYPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED})
-var sValidationExceptionType_ENCRYPTION_CONTRACT_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPTION_CONTRACT_SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ENCRYPTION_CONTRACT_SHARED})
-var sValidationExceptionType_NUM_MANIFESTS_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUM_MANIFESTS_LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_NUM_MANIFESTS_LOW})
-var sValidationExceptionType_NUM_MANIFESTS_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUM_MANIFESTS_HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_NUM_MANIFESTS_HIGH})
-var sValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANIFEST_DRM_SYSTEMS_INCOMPATIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE})
-var sValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE})
-var sValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLE_ARN_NOT_ASSUMABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE})
-var sValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLE_ARN_LENGTH_OUT_OF_RANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE})
-var sValidationExceptionType_ROLE_ARN_INVALID_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLE_ARN_INVALID_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ROLE_ARN_INVALID_FORMAT})
-var sValidationExceptionType_URL_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_INVALID})
-var sValidationExceptionType_URL_SCHEME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_SCHEME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_SCHEME})
-var sValidationExceptionType_URL_USER_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_USER_INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_USER_INFO})
-var sValidationExceptionType_URL_PORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_PORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_PORT})
-var sValidationExceptionType_URL_UNKNOWN_HOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_UNKNOWN_HOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_UNKNOWN_HOST})
-var sValidationExceptionType_URL_LOCAL_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_LOCAL_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_LOCAL_ADDRESS})
-var sValidationExceptionType_URL_LOOPBACK_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_LOOPBACK_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_LOOPBACK_ADDRESS})
-var sValidationExceptionType_URL_LINK_LOCAL_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_LINK_LOCAL_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_LINK_LOCAL_ADDRESS})
-var sValidationExceptionType_URL_MULTICAST_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_MULTICAST_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_URL_MULTICAST_ADDRESS})
-var sValidationExceptionType_MEMBER_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_INVALID})
-var sValidationExceptionType_MEMBER_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_MISSING})
-var sValidationExceptionType_MEMBER_MIN_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_MIN_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_MIN_VALUE})
-var sValidationExceptionType_MEMBER_MAX_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_MAX_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_MAX_VALUE})
-var sValidationExceptionType_MEMBER_MIN_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_MIN_LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_MIN_LENGTH})
-var sValidationExceptionType_MEMBER_MAX_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_MAX_LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_MAX_LENGTH})
-var sValidationExceptionType_MEMBER_INVALID_ENUM_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_INVALID_ENUM_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_INVALID_ENUM_VALUE})
-var sValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_DOES_NOT_MATCH_PATTERN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN})
-var sValidationExceptionType_INVALID_MANIFEST_FILTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_MANIFEST_FILTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_MANIFEST_FILTER})
-var sValidationExceptionType_INVALID_DRM_SETTINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_DRM_SETTINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_DRM_SETTINGS})
-var sValidationExceptionType_INVALID_TIME_DELAY_SECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_TIME_DELAY_SECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_TIME_DELAY_SECONDS})
-var sValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_TIME_EARLIER_THAN_START_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME})
-var sValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TS_CONTAINER_TYPE_WITH_DASH_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST})
-var sValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIRECT_MODE_WITH_TIMING_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE})
-var sValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE_MODE_WITH_TIMING_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE})
-var sValidationExceptionType_TIMING_SOURCE_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMING_SOURCE_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_TIMING_SOURCE_MISSING})
-var sValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION})
-var sValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES})
-var sValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS})
-var sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION})
-var sValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY})
-var sValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION})
-var sValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT})
-var sValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOO_MANY_IN_PROGRESS_HARVEST_JOBS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS})
-var sValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION})
-var sValidationExceptionType_INVALID_HARVEST_JOB_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_HARVEST_JOB_DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_HARVEST_JOB_DURATION})
-var sValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE})
-var sValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION})
-var sValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED})
-var sValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIP_START_TIME_WITH_START_OR_END", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END})
-var sValidationExceptionType_START_TAG_TIME_OFFSET_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_TAG_TIME_OFFSET_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_START_TAG_TIME_OFFSET_INVALID})
-var sValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION})
-var sValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE})
-var sValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION})
-var sValidationExceptionType_INCOMPATIBLE_XML_ENCODING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPATIBLE_XML_ENCODING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INCOMPATIBLE_XML_ENCODING})
-var sValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE})
-var sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING})
-var sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION})
-var sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION})
-var sValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TS_CONTAINER_TYPE_WITH_MSS_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST})
-var sValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST})
-var sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST})
-var sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST})
-var sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST})
-var sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISM_CONTAINER_TYPE_WITH_SCTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE})
-var sValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISM_CONTAINER_WITH_KEY_ROTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION})
-var sValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BATCH_GET_SECRET_VALUE_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED})
-var sValidationExceptionType_GET_SECRET_VALUE_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_SECRET_VALUE_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_GET_SECRET_VALUE_DENIED})
-var sValidationExceptionType_DESCRIBE_SECRET_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCRIBE_SECRET_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DESCRIBE_SECRET_DENIED})
-var sValidationExceptionType_INVALID_SECRET_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SECRET_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_SECRET_FORMAT})
-var sValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRET_IS_NOT_ONE_KEY_VALUE_PAIR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR})
-var sValidationExceptionType_INVALID_SECRET_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SECRET_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_SECRET_KEY})
-var sValidationExceptionType_INVALID_SECRET_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SECRET_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_SECRET_VALUE})
-var sValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRET_ARN_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND})
-var sValidationExceptionType_DECRYPT_SECRET_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECRYPT_SECRET_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DECRYPT_SECRET_FAILED})
-var sValidationExceptionType_TOO_MANY_SECRETS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOO_MANY_SECRETS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_TOO_MANY_SECRETS})
-var sValidationExceptionType_DUPLICATED_SECRET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATED_SECRET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DUPLICATED_SECRET})
-var sValidationExceptionType_MALFORMED_SECRET_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALFORMED_SECRET_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MALFORMED_SECRET_ARN})
-var sValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRET_FROM_DIFFERENT_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT})
-var sValidationExceptionType_SECRET_FROM_DIFFERENT_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRET_FROM_DIFFERENT_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_SECRET_FROM_DIFFERENT_REGION})
-var sValidationExceptionType_INVALID_SECRET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SECRET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_SECRET})
-var sValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_IN_SAME_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION})
-var sValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND})
-var sValidationExceptionType_CERTIFICATE_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CERTIFICATE_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CERTIFICATE_ACCESS_DENIED})
-var sValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCRIBE_CERTIFICATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED})
-var sValidationExceptionType_INVALID_CERTIFICATE_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CERTIFICATE_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_CERTIFICATE_STATUS})
-var sValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CERTIFICATE_KEY_ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM})
-var sValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CERTIFICATE_SIGNATURE_ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM})
-var sValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_CERTIFICATE_DOMAIN_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME})
-var sValidationExceptionType_INVALID_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_INVALID_ARN})
-var sValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCTE_IN_MANIFESTS_INVALID_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION})
-var sValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_AD_TYPES_INVALID_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION})
-var sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE})
-var sValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE})
-var sValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTPUT_TIMESTAMP_MODE_IMMUTABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE})
-var sValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION})
-var sValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE})
-var sValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREAM_NAME_OUTPUT_MODE_IMMUTABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE})
-var sValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_CONFIGURATION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED})
-var sValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_CONFIGURATION_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_SOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND})
-var sValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_SOURCE_INVALID_INPUT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE})
-var sValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_START_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB})
-var sValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_RESET_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_DUPLICATE_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE})
-var sValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_DUPLICATE_LAYOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT})
-var sValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INVALID_TIME_DELAY_SECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS})
-var sValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_MANIFEST_WINDOW_TOO_LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED})
-var sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION})
-var sValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_SOURCE_NON_EPOCH_LOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED})
-var sValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER})
-var sValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION})
-var sValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1})
-var sValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED})
-var sValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE})
-var sValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE})
-var sValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH})
-var sValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED})
-var sValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED})
-var sCancelHarvestJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelHarvestJobRequest, Members: &mCancelHarvestJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelHarvestJobRequest})
-var sCancelHarvestJobRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCancelHarvestJobRequest_ChannelGroupName})
-var sCancelHarvestJobRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCancelHarvestJobRequest_ChannelName})
-var sCancelHarvestJobRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCancelHarvestJobRequest_OriginEndpointName})
-var sCancelHarvestJobRequest_HarvestJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestJobName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCancelHarvestJobRequest_HarvestJobName})
-var sCancelHarvestJobRequest_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCancelHarvestJobRequest_ETag})
-var sCancelHarvestJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelHarvestJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelHarvestJobResponse})
-var sCreateChannelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelGroupRequest, Members: &mCreateChannelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelGroupRequest})
-var sCreateChannelGroupRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupRequest_ChannelGroupName})
-var sCreateChannelGroupRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupRequest_ClientToken})
-var sCreateChannelGroupRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupRequest_Description})
-var sCreateChannelGroupRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eCreateChannelGroupRequest_Tags})
-var sCreateChannelGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelGroupResponse, Members: &mCreateChannelGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelGroupResponse})
-var sCreateChannelGroupResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupResponse_ChannelGroupName})
-var sCreateChannelGroupResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupResponse_Arn})
-var sCreateChannelGroupResponse_EgressDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EgressDomain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupResponse_EgressDomain})
-var sCreateChannelGroupResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateChannelGroupResponse_CreatedAt})
-var sCreateChannelGroupResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateChannelGroupResponse_ModifiedAt})
-var sCreateChannelGroupResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupResponse_ETag})
-var sCreateChannelGroupResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateChannelGroupResponse_Description})
-var sCreateChannelGroupResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateChannelGroupResponse_Tags})
-var sCreateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelRequest, Members: &mCreateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest})
-var sCreateChannelRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_ChannelGroupName})
-var sCreateChannelRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_ChannelName})
-var sCreateChannelRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_ClientToken})
-var sCreateChannelRequest_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelRequest_InputType})
-var sCreateChannelRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_Description})
-var sCreateChannelRequest_InputSwitchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputSwitchConfiguration", ID: &iInputSwitchConfiguration, Members: &mInputSwitchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest_InputSwitchConfiguration})
-var sCreateChannelRequest_OutputHeaderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputHeaderConfiguration", ID: &iOutputHeaderConfiguration, Members: &mOutputHeaderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest_OutputHeaderConfiguration})
-var sCreateChannelRequest_MultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiviewConfiguration", ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest_MultiviewConfiguration})
-var sCreateChannelRequest_OutputLockingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLockingMode", ID: &iOutputLockingMode, Members: &mOutputLockingMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelRequest_OutputLockingMode})
-var sCreateChannelRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eCreateChannelRequest_Tags})
-var sCreateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelResponse, Members: &mCreateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse})
-var sCreateChannelResponse_MultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiviewConfiguration", ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse_MultiviewConfiguration})
-var sCreateChannelResponse_AttachedMultiviewChannels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedMultiviewChannels", ID: &i_AttachedMultiviewChannelList, Members: &m_AttachedMultiviewChannelList, Type: smithy.ShapeTypeList, Ext: &eCreateChannelResponse_AttachedMultiviewChannels})
-var sCreateChannelResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_Arn})
-var sCreateChannelResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_ChannelName})
-var sCreateChannelResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_ChannelGroupName})
-var sCreateChannelResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateChannelResponse_CreatedAt})
-var sCreateChannelResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateChannelResponse_ModifiedAt})
-var sCreateChannelResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_Description})
-var sCreateChannelResponse_IngestEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestEndpoints", ID: &i_IngestEndpointList, Members: &m_IngestEndpointList, Type: smithy.ShapeTypeList, Ext: &eCreateChannelResponse_IngestEndpoints})
-var sCreateChannelResponse_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelResponse_InputType})
-var sCreateChannelResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_ETag})
-var sCreateChannelResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateChannelResponse_Tags})
-var sCreateChannelResponse_InputSwitchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputSwitchConfiguration", ID: &iInputSwitchConfiguration, Members: &mInputSwitchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse_InputSwitchConfiguration})
-var sCreateChannelResponse_OutputHeaderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputHeaderConfiguration", ID: &iOutputHeaderConfiguration, Members: &mOutputHeaderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse_OutputHeaderConfiguration})
-var sCreateChannelResponse_OutputLockingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLockingMode", ID: &iOutputLockingMode, Members: &mOutputLockingMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelResponse_OutputLockingMode})
-var sCreateHarvestJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHarvestJobRequest, Members: &mCreateHarvestJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobRequest})
-var sCreateHarvestJobRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobRequest_ChannelGroupName})
-var sCreateHarvestJobRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobRequest_ChannelName})
-var sCreateHarvestJobRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobRequest_OriginEndpointName})
-var sCreateHarvestJobRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobRequest_Description})
-var sCreateHarvestJobRequest_HarvestedManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestedManifests", ID: &iHarvestedManifests, Members: &mHarvestedManifests, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobRequest_HarvestedManifests})
-var sCreateHarvestJobRequest_ScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfiguration", ID: &iHarvesterScheduleConfiguration, Members: &mHarvesterScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobRequest_ScheduleConfiguration})
-var sCreateHarvestJobRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobRequest_Destination})
-var sCreateHarvestJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobRequest_ClientToken})
-var sCreateHarvestJobRequest_HarvestJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestJobName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobRequest_HarvestJobName})
-var sCreateHarvestJobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateHarvestJobRequest_Tags})
-var sCreateHarvestJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHarvestJobResponse, Members: &mCreateHarvestJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobResponse})
-var sCreateHarvestJobResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_ChannelGroupName})
-var sCreateHarvestJobResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_ChannelName})
-var sCreateHarvestJobResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_OriginEndpointName})
-var sCreateHarvestJobResponse_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobResponse_Destination})
-var sCreateHarvestJobResponse_HarvestJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestJobName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_HarvestJobName})
-var sCreateHarvestJobResponse_HarvestedManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestedManifests", ID: &iHarvestedManifests, Members: &mHarvestedManifests, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobResponse_HarvestedManifests})
-var sCreateHarvestJobResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_Description})
-var sCreateHarvestJobResponse_ScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfiguration", ID: &iHarvesterScheduleConfiguration, Members: &mHarvesterScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateHarvestJobResponse_ScheduleConfiguration})
-var sCreateHarvestJobResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_Arn})
-var sCreateHarvestJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateHarvestJobResponse_CreatedAt})
-var sCreateHarvestJobResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateHarvestJobResponse_ModifiedAt})
-var sCreateHarvestJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iHarvestJobStatus, Members: &mHarvestJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateHarvestJobResponse_Status})
-var sCreateHarvestJobResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_ErrorMessage})
-var sCreateHarvestJobResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eCreateHarvestJobResponse_ETag})
-var sCreateHarvestJobResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateHarvestJobResponse_Tags})
-var sCreateOriginEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOriginEndpointRequest, Members: &mCreateOriginEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOriginEndpointRequest})
-var sCreateOriginEndpointRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointRequest_ChannelGroupName})
-var sCreateOriginEndpointRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointRequest_ChannelName})
-var sCreateOriginEndpointRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointRequest_OriginEndpointName})
-var sCreateOriginEndpointRequest_ContainerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerType", ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eCreateOriginEndpointRequest_ContainerType})
-var sCreateOriginEndpointRequest_Segment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Segment", ID: &iSegment, Members: &mSegment, Type: smithy.ShapeTypeStructure, Ext: &eCreateOriginEndpointRequest_Segment})
-var sCreateOriginEndpointRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointRequest_ClientToken})
-var sCreateOriginEndpointRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointRequest_Description})
-var sCreateOriginEndpointRequest_StartoverWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartoverWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateOriginEndpointRequest_StartoverWindowSeconds})
-var sCreateOriginEndpointRequest_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_CreateHlsManifests, Members: &m_CreateHlsManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointRequest_HlsManifests})
-var sCreateOriginEndpointRequest_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_CreateLowLatencyHlsManifests, Members: &m_CreateLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointRequest_LowLatencyHlsManifests})
-var sCreateOriginEndpointRequest_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_CreateDashManifests, Members: &m_CreateDashManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointRequest_DashManifests})
-var sCreateOriginEndpointRequest_MssManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssManifests", ID: &i_CreateMssManifests, Members: &m_CreateMssManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointRequest_MssManifests})
-var sCreateOriginEndpointRequest_ForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceEndpointErrorConfiguration", ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateOriginEndpointRequest_ForceEndpointErrorConfiguration})
-var sCreateOriginEndpointRequest_UriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriSeparator", ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eCreateOriginEndpointRequest_UriSeparator})
-var sCreateOriginEndpointRequest_StreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameOutputMode", ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateOriginEndpointRequest_StreamNameOutputMode})
-var sCreateOriginEndpointRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateOriginEndpointRequest_Tags})
-var sCreateOriginEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOriginEndpointResponse, Members: &mCreateOriginEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOriginEndpointResponse})
-var sCreateOriginEndpointResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointResponse_Arn})
-var sCreateOriginEndpointResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointResponse_ChannelGroupName})
-var sCreateOriginEndpointResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointResponse_ChannelName})
-var sCreateOriginEndpointResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointResponse_OriginEndpointName})
-var sCreateOriginEndpointResponse_ContainerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerType", ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eCreateOriginEndpointResponse_ContainerType})
-var sCreateOriginEndpointResponse_Segment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Segment", ID: &iSegment, Members: &mSegment, Type: smithy.ShapeTypeStructure, Ext: &eCreateOriginEndpointResponse_Segment})
-var sCreateOriginEndpointResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateOriginEndpointResponse_CreatedAt})
-var sCreateOriginEndpointResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateOriginEndpointResponse_ModifiedAt})
-var sCreateOriginEndpointResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointResponse_Description})
-var sCreateOriginEndpointResponse_StartoverWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartoverWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateOriginEndpointResponse_StartoverWindowSeconds})
-var sCreateOriginEndpointResponse_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_GetHlsManifests, Members: &m_GetHlsManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointResponse_HlsManifests})
-var sCreateOriginEndpointResponse_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_GetLowLatencyHlsManifests, Members: &m_GetLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointResponse_LowLatencyHlsManifests})
-var sCreateOriginEndpointResponse_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_GetDashManifests, Members: &m_GetDashManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointResponse_DashManifests})
-var sCreateOriginEndpointResponse_MssManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssManifests", ID: &i_GetMssManifests, Members: &m_GetMssManifests, Type: smithy.ShapeTypeList, Ext: &eCreateOriginEndpointResponse_MssManifests})
-var sCreateOriginEndpointResponse_ForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceEndpointErrorConfiguration", ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateOriginEndpointResponse_ForceEndpointErrorConfiguration})
-var sCreateOriginEndpointResponse_UriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriSeparator", ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eCreateOriginEndpointResponse_UriSeparator})
-var sCreateOriginEndpointResponse_StreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameOutputMode", ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateOriginEndpointResponse_StreamNameOutputMode})
-var sCreateOriginEndpointResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eCreateOriginEndpointResponse_ETag})
-var sCreateOriginEndpointResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateOriginEndpointResponse_Tags})
-var sDeleteChannelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelGroupRequest, Members: &mDeleteChannelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelGroupRequest})
-var sDeleteChannelGroupRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelGroupRequest_ChannelGroupName})
-var sDeleteChannelGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelGroupResponse})
-var sDeleteChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelRequest, Members: &mDeleteChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelRequest})
-var sDeleteChannelRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelRequest_ChannelGroupName})
-var sDeleteChannelRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelRequest_ChannelName})
-var sDeleteChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelResponse})
-var sDeleteChannelPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelPolicyRequest, Members: &mDeleteChannelPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelPolicyRequest})
-var sDeleteChannelPolicyRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelPolicyRequest_ChannelGroupName})
-var sDeleteChannelPolicyRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelPolicyRequest_ChannelName})
-var sDeleteChannelPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelPolicyResponse})
-var sDeleteOriginEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOriginEndpointRequest, Members: &mDeleteOriginEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOriginEndpointRequest})
-var sDeleteOriginEndpointRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteOriginEndpointRequest_ChannelGroupName})
-var sDeleteOriginEndpointRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteOriginEndpointRequest_ChannelName})
-var sDeleteOriginEndpointRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteOriginEndpointRequest_OriginEndpointName})
-var sDeleteOriginEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOriginEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOriginEndpointResponse})
-var sDeleteOriginEndpointPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOriginEndpointPolicyRequest, Members: &mDeleteOriginEndpointPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOriginEndpointPolicyRequest})
-var sDeleteOriginEndpointPolicyRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteOriginEndpointPolicyRequest_ChannelGroupName})
-var sDeleteOriginEndpointPolicyRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteOriginEndpointPolicyRequest_ChannelName})
-var sDeleteOriginEndpointPolicyRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteOriginEndpointPolicyRequest_OriginEndpointName})
-var sDeleteOriginEndpointPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOriginEndpointPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOriginEndpointPolicyResponse})
-var sGetChannelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelGroupRequest, Members: &mGetChannelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelGroupRequest})
-var sGetChannelGroupRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetChannelGroupRequest_ChannelGroupName})
-var sGetChannelGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelGroupResponse, Members: &mGetChannelGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelGroupResponse})
-var sGetChannelGroupResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelGroupResponse_ChannelGroupName})
-var sGetChannelGroupResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelGroupResponse_Arn})
-var sGetChannelGroupResponse_EgressDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EgressDomain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelGroupResponse_EgressDomain})
-var sGetChannelGroupResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelGroupResponse_CreatedAt})
-var sGetChannelGroupResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelGroupResponse_ModifiedAt})
-var sGetChannelGroupResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eGetChannelGroupResponse_Description})
-var sGetChannelGroupResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eGetChannelGroupResponse_ETag})
-var sGetChannelGroupResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eGetChannelGroupResponse_Tags})
-var sGetChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelRequest, Members: &mGetChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelRequest})
-var sGetChannelRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetChannelRequest_ChannelGroupName})
-var sGetChannelRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetChannelRequest_ChannelName})
-var sGetChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelResponse, Members: &mGetChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse})
-var sGetChannelResponse_MultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiviewConfiguration", ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse_MultiviewConfiguration})
-var sGetChannelResponse_AttachedMultiviewChannels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedMultiviewChannels", ID: &i_AttachedMultiviewChannelList, Members: &m_AttachedMultiviewChannelList, Type: smithy.ShapeTypeList, Ext: &eGetChannelResponse_AttachedMultiviewChannels})
-var sGetChannelResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_Arn})
-var sGetChannelResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_ChannelName})
-var sGetChannelResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_ChannelGroupName})
-var sGetChannelResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelResponse_CreatedAt})
-var sGetChannelResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelResponse_ModifiedAt})
-var sGetChannelResponse_ResetAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResetAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetChannelResponse_ResetAt})
-var sGetChannelResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_Description})
-var sGetChannelResponse_IngestEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestEndpoints", ID: &i_IngestEndpointList, Members: &m_IngestEndpointList, Type: smithy.ShapeTypeList, Ext: &eGetChannelResponse_IngestEndpoints})
-var sGetChannelResponse_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eGetChannelResponse_InputType})
-var sGetChannelResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_ETag})
-var sGetChannelResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetChannelResponse_Tags})
-var sGetChannelResponse_InputSwitchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputSwitchConfiguration", ID: &iInputSwitchConfiguration, Members: &mInputSwitchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse_InputSwitchConfiguration})
-var sGetChannelResponse_OutputHeaderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputHeaderConfiguration", ID: &iOutputHeaderConfiguration, Members: &mOutputHeaderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse_OutputHeaderConfiguration})
-var sGetChannelResponse_OutputLockingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLockingMode", ID: &iOutputLockingMode, Members: &mOutputLockingMode, Type: smithy.ShapeTypeEnum, Ext: &eGetChannelResponse_OutputLockingMode})
-var sGetChannelPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelPolicyRequest, Members: &mGetChannelPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelPolicyRequest})
-var sGetChannelPolicyRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetChannelPolicyRequest_ChannelGroupName})
-var sGetChannelPolicyRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetChannelPolicyRequest_ChannelName})
-var sGetChannelPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelPolicyResponse, Members: &mGetChannelPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelPolicyResponse})
-var sGetChannelPolicyResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelPolicyResponse_ChannelGroupName})
-var sGetChannelPolicyResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetChannelPolicyResponse_ChannelName})
-var sGetChannelPolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyText, Type: smithy.ShapeTypeString, Ext: &eGetChannelPolicyResponse_Policy})
-var sGetHarvestJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHarvestJobRequest, Members: &mGetHarvestJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetHarvestJobRequest})
-var sGetHarvestJobRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobRequest_ChannelGroupName})
-var sGetHarvestJobRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobRequest_ChannelName})
-var sGetHarvestJobRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobRequest_OriginEndpointName})
-var sGetHarvestJobRequest_HarvestJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestJobName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobRequest_HarvestJobName})
-var sGetHarvestJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHarvestJobResponse, Members: &mGetHarvestJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetHarvestJobResponse})
-var sGetHarvestJobResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_ChannelGroupName})
-var sGetHarvestJobResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_ChannelName})
-var sGetHarvestJobResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_OriginEndpointName})
-var sGetHarvestJobResponse_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eGetHarvestJobResponse_Destination})
-var sGetHarvestJobResponse_HarvestJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestJobName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_HarvestJobName})
-var sGetHarvestJobResponse_HarvestedManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HarvestedManifests", ID: &iHarvestedManifests, Members: &mHarvestedManifests, Type: smithy.ShapeTypeStructure, Ext: &eGetHarvestJobResponse_HarvestedManifests})
-var sGetHarvestJobResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_Description})
-var sGetHarvestJobResponse_ScheduleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfiguration", ID: &iHarvesterScheduleConfiguration, Members: &mHarvesterScheduleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetHarvestJobResponse_ScheduleConfiguration})
-var sGetHarvestJobResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_Arn})
-var sGetHarvestJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHarvestJobResponse_CreatedAt})
-var sGetHarvestJobResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHarvestJobResponse_ModifiedAt})
-var sGetHarvestJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iHarvestJobStatus, Members: &mHarvestJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetHarvestJobResponse_Status})
-var sGetHarvestJobResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_ErrorMessage})
-var sGetHarvestJobResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eGetHarvestJobResponse_ETag})
-var sGetHarvestJobResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetHarvestJobResponse_Tags})
-var sGetOriginEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOriginEndpointRequest, Members: &mGetOriginEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointRequest})
-var sGetOriginEndpointRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointRequest_ChannelGroupName})
-var sGetOriginEndpointRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointRequest_ChannelName})
-var sGetOriginEndpointRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointRequest_OriginEndpointName})
-var sGetOriginEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOriginEndpointResponse, Members: &mGetOriginEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointResponse})
-var sGetOriginEndpointResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointResponse_Arn})
-var sGetOriginEndpointResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointResponse_ChannelGroupName})
-var sGetOriginEndpointResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointResponse_ChannelName})
-var sGetOriginEndpointResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointResponse_OriginEndpointName})
-var sGetOriginEndpointResponse_ContainerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerType", ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eGetOriginEndpointResponse_ContainerType})
-var sGetOriginEndpointResponse_Segment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Segment", ID: &iSegment, Members: &mSegment, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointResponse_Segment})
-var sGetOriginEndpointResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOriginEndpointResponse_CreatedAt})
-var sGetOriginEndpointResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOriginEndpointResponse_ModifiedAt})
-var sGetOriginEndpointResponse_ResetAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResetAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOriginEndpointResponse_ResetAt})
-var sGetOriginEndpointResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointResponse_Description})
-var sGetOriginEndpointResponse_StartoverWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartoverWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetOriginEndpointResponse_StartoverWindowSeconds})
-var sGetOriginEndpointResponse_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_GetHlsManifests, Members: &m_GetHlsManifests, Type: smithy.ShapeTypeList, Ext: &eGetOriginEndpointResponse_HlsManifests})
-var sGetOriginEndpointResponse_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_GetLowLatencyHlsManifests, Members: &m_GetLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &eGetOriginEndpointResponse_LowLatencyHlsManifests})
-var sGetOriginEndpointResponse_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_GetDashManifests, Members: &m_GetDashManifests, Type: smithy.ShapeTypeList, Ext: &eGetOriginEndpointResponse_DashManifests})
-var sGetOriginEndpointResponse_MssManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssManifests", ID: &i_GetMssManifests, Members: &m_GetMssManifests, Type: smithy.ShapeTypeList, Ext: &eGetOriginEndpointResponse_MssManifests})
-var sGetOriginEndpointResponse_ForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceEndpointErrorConfiguration", ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointResponse_ForceEndpointErrorConfiguration})
-var sGetOriginEndpointResponse_UriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriSeparator", ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eGetOriginEndpointResponse_UriSeparator})
-var sGetOriginEndpointResponse_StreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameOutputMode", ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eGetOriginEndpointResponse_StreamNameOutputMode})
-var sGetOriginEndpointResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointResponse_ETag})
-var sGetOriginEndpointResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetOriginEndpointResponse_Tags})
-var sGetOriginEndpointPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOriginEndpointPolicyRequest, Members: &mGetOriginEndpointPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointPolicyRequest})
-var sGetOriginEndpointPolicyRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyRequest_ChannelGroupName})
-var sGetOriginEndpointPolicyRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyRequest_ChannelName})
-var sGetOriginEndpointPolicyRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyRequest_OriginEndpointName})
-var sGetOriginEndpointPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOriginEndpointPolicyResponse, Members: &mGetOriginEndpointPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointPolicyResponse})
-var sGetOriginEndpointPolicyResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyResponse_ChannelGroupName})
-var sGetOriginEndpointPolicyResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyResponse_ChannelName})
-var sGetOriginEndpointPolicyResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyResponse_OriginEndpointName})
-var sGetOriginEndpointPolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyText, Type: smithy.ShapeTypeString, Ext: &eGetOriginEndpointPolicyResponse_Policy})
-var sGetOriginEndpointPolicyResponse_CdnAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CdnAuthConfiguration", ID: &iCdnAuthConfiguration, Members: &mCdnAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetOriginEndpointPolicyResponse_CdnAuthConfiguration})
-var sListChannelGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelGroupsRequest, Members: &mListChannelGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelGroupsRequest})
-var sListChannelGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListResourceMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListChannelGroupsRequest_MaxResults})
-var sListChannelGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListChannelGroupsRequest_NextToken})
-var sListChannelGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelGroupsResponse, Members: &mListChannelGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelGroupsResponse})
-var sListChannelGroupsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ChannelGroupsList, Members: &m_ChannelGroupsList, Type: smithy.ShapeTypeList, Ext: &eListChannelGroupsResponse_Items})
-var sListChannelGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListChannelGroupsResponse_NextToken})
-var sListChannelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsRequest, Members: &mListChannelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsRequest})
-var sListChannelsRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_ChannelGroupName})
-var sListChannelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListResourceMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListChannelsRequest_MaxResults})
-var sListChannelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_NextToken})
-var sListChannelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsResponse, Members: &mListChannelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsResponse})
-var sListChannelsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ChannelList, Members: &m_ChannelList, Type: smithy.ShapeTypeList, Ext: &eListChannelsResponse_Items})
-var sListChannelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListChannelsResponse_NextToken})
-var sListHarvestJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHarvestJobsRequest, Members: &mListHarvestJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListHarvestJobsRequest})
-var sListHarvestJobsRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListHarvestJobsRequest_ChannelGroupName})
-var sListHarvestJobsRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListHarvestJobsRequest_ChannelName})
-var sListHarvestJobsRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &eListHarvestJobsRequest_OriginEndpointName})
-var sListHarvestJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iHarvestJobStatus, Members: &mHarvestJobStatus, Traits: &t46, Type: smithy.ShapeTypeEnum, Ext: &eListHarvestJobsRequest_Status})
-var sListHarvestJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListResourceMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListHarvestJobsRequest_MaxResults})
-var sListHarvestJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListHarvestJobsRequest_NextToken})
-var sListHarvestJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHarvestJobsResponse, Members: &mListHarvestJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListHarvestJobsResponse})
-var sListHarvestJobsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_HarvestJobsList, Members: &m_HarvestJobsList, Type: smithy.ShapeTypeList, Ext: &eListHarvestJobsResponse_Items})
-var sListHarvestJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListHarvestJobsResponse_NextToken})
-var sListOriginEndpointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOriginEndpointsRequest, Members: &mListOriginEndpointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOriginEndpointsRequest})
-var sListOriginEndpointsRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListOriginEndpointsRequest_ChannelGroupName})
-var sListOriginEndpointsRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListOriginEndpointsRequest_ChannelName})
-var sListOriginEndpointsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListResourceMaxResults, Traits: &t42, Type: smithy.ShapeTypeInteger, Ext: &eListOriginEndpointsRequest_MaxResults})
-var sListOriginEndpointsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListOriginEndpointsRequest_NextToken})
-var sListOriginEndpointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOriginEndpointsResponse, Members: &mListOriginEndpointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOriginEndpointsResponse})
-var sListOriginEndpointsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_OriginEndpointsList, Members: &m_OriginEndpointsList, Type: smithy.ShapeTypeList, Ext: &eListOriginEndpointsResponse_Items})
-var sListOriginEndpointsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListOriginEndpointsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TagArn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sPutChannelPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutChannelPolicyRequest, Members: &mPutChannelPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutChannelPolicyRequest})
-var sPutChannelPolicyRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutChannelPolicyRequest_ChannelGroupName})
-var sPutChannelPolicyRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutChannelPolicyRequest_ChannelName})
-var sPutChannelPolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyText, Type: smithy.ShapeTypeString, Ext: &ePutChannelPolicyRequest_Policy})
-var sPutChannelPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutChannelPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutChannelPolicyResponse})
-var sPutOriginEndpointPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutOriginEndpointPolicyRequest, Members: &mPutOriginEndpointPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutOriginEndpointPolicyRequest})
-var sPutOriginEndpointPolicyRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutOriginEndpointPolicyRequest_ChannelGroupName})
-var sPutOriginEndpointPolicyRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutOriginEndpointPolicyRequest_ChannelName})
-var sPutOriginEndpointPolicyRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &ePutOriginEndpointPolicyRequest_OriginEndpointName})
-var sPutOriginEndpointPolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyText, Type: smithy.ShapeTypeString, Ext: &ePutOriginEndpointPolicyRequest_Policy})
-var sPutOriginEndpointPolicyRequest_CdnAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CdnAuthConfiguration", ID: &iCdnAuthConfiguration, Members: &mCdnAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutOriginEndpointPolicyRequest_CdnAuthConfiguration})
-var sPutOriginEndpointPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutOriginEndpointPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutOriginEndpointPolicyResponse})
-var sResetChannelStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetChannelStateRequest, Members: &mResetChannelStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetChannelStateRequest})
-var sResetChannelStateRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eResetChannelStateRequest_ChannelGroupName})
-var sResetChannelStateRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eResetChannelStateRequest_ChannelName})
-var sResetChannelStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetChannelStateResponse, Members: &mResetChannelStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eResetChannelStateResponse})
-var sResetChannelStateResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResetChannelStateResponse_ChannelGroupName})
-var sResetChannelStateResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResetChannelStateResponse_ChannelName})
-var sResetChannelStateResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResetChannelStateResponse_Arn})
-var sResetChannelStateResponse_ResetAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResetAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResetChannelStateResponse_ResetAt})
-var sResetOriginEndpointStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetOriginEndpointStateRequest, Members: &mResetOriginEndpointStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetOriginEndpointStateRequest})
-var sResetOriginEndpointStateRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateRequest_ChannelGroupName})
-var sResetOriginEndpointStateRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateRequest_ChannelName})
-var sResetOriginEndpointStateRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateRequest_OriginEndpointName})
-var sResetOriginEndpointStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetOriginEndpointStateResponse, Members: &mResetOriginEndpointStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eResetOriginEndpointStateResponse})
-var sResetOriginEndpointStateResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateResponse_ChannelGroupName})
-var sResetOriginEndpointStateResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateResponse_ChannelName})
-var sResetOriginEndpointStateResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateResponse_OriginEndpointName})
-var sResetOriginEndpointStateResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResetOriginEndpointStateResponse_Arn})
-var sResetOriginEndpointStateResponse_ResetAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResetAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResetOriginEndpointStateResponse_ResetAt})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TagArn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TagArn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t47, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateChannelGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelGroupRequest, Members: &mUpdateChannelGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelGroupRequest})
-var sUpdateChannelGroupRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupRequest_ChannelGroupName})
-var sUpdateChannelGroupRequest_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupRequest_ETag})
-var sUpdateChannelGroupRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupRequest_Description})
-var sUpdateChannelGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelGroupResponse, Members: &mUpdateChannelGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelGroupResponse})
-var sUpdateChannelGroupResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupResponse_ChannelGroupName})
-var sUpdateChannelGroupResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupResponse_Arn})
-var sUpdateChannelGroupResponse_EgressDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EgressDomain", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupResponse_EgressDomain})
-var sUpdateChannelGroupResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateChannelGroupResponse_CreatedAt})
-var sUpdateChannelGroupResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateChannelGroupResponse_ModifiedAt})
-var sUpdateChannelGroupResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupResponse_Description})
-var sUpdateChannelGroupResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelGroupResponse_ETag})
-var sUpdateChannelGroupResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eUpdateChannelGroupResponse_Tags})
-var sUpdateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelRequest, Members: &mUpdateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest})
-var sUpdateChannelRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_ChannelGroupName})
-var sUpdateChannelRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_ChannelName})
-var sUpdateChannelRequest_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_ETag})
-var sUpdateChannelRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_Description})
-var sUpdateChannelRequest_InputSwitchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputSwitchConfiguration", ID: &iInputSwitchConfiguration, Members: &mInputSwitchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest_InputSwitchConfiguration})
-var sUpdateChannelRequest_OutputHeaderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputHeaderConfiguration", ID: &iOutputHeaderConfiguration, Members: &mOutputHeaderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest_OutputHeaderConfiguration})
-var sUpdateChannelRequest_MultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiviewConfiguration", ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest_MultiviewConfiguration})
-var sUpdateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelResponse, Members: &mUpdateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse})
-var sUpdateChannelResponse_MultiviewConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiviewConfiguration", ID: &iMultiviewConfiguration, Members: &mMultiviewConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse_MultiviewConfiguration})
-var sUpdateChannelResponse_AttachedMultiviewChannels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedMultiviewChannels", ID: &i_AttachedMultiviewChannelList, Members: &m_AttachedMultiviewChannelList, Type: smithy.ShapeTypeList, Ext: &eUpdateChannelResponse_AttachedMultiviewChannels})
-var sUpdateChannelResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_Arn})
-var sUpdateChannelResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_ChannelName})
-var sUpdateChannelResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_ChannelGroupName})
-var sUpdateChannelResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateChannelResponse_CreatedAt})
-var sUpdateChannelResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateChannelResponse_ModifiedAt})
-var sUpdateChannelResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_Description})
-var sUpdateChannelResponse_IngestEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestEndpoints", ID: &i_IngestEndpointList, Members: &m_IngestEndpointList, Type: smithy.ShapeTypeList, Ext: &eUpdateChannelResponse_IngestEndpoints})
-var sUpdateChannelResponse_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateChannelResponse_InputType})
-var sUpdateChannelResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_ETag})
-var sUpdateChannelResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eUpdateChannelResponse_Tags})
-var sUpdateChannelResponse_InputSwitchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputSwitchConfiguration", ID: &iInputSwitchConfiguration, Members: &mInputSwitchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse_InputSwitchConfiguration})
-var sUpdateChannelResponse_OutputHeaderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputHeaderConfiguration", ID: &iOutputHeaderConfiguration, Members: &mOutputHeaderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse_OutputHeaderConfiguration})
-var sUpdateChannelResponse_OutputLockingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLockingMode", ID: &iOutputLockingMode, Members: &mOutputLockingMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateChannelResponse_OutputLockingMode})
-var sUpdateOriginEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOriginEndpointRequest, Members: &mUpdateOriginEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOriginEndpointRequest})
-var sUpdateOriginEndpointRequest_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointRequest_ChannelGroupName})
-var sUpdateOriginEndpointRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointRequest_ChannelName})
-var sUpdateOriginEndpointRequest_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointRequest_OriginEndpointName})
-var sUpdateOriginEndpointRequest_ContainerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerType", ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOriginEndpointRequest_ContainerType})
-var sUpdateOriginEndpointRequest_Segment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Segment", ID: &iSegment, Members: &mSegment, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOriginEndpointRequest_Segment})
-var sUpdateOriginEndpointRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointRequest_Description})
-var sUpdateOriginEndpointRequest_StartoverWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartoverWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateOriginEndpointRequest_StartoverWindowSeconds})
-var sUpdateOriginEndpointRequest_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_CreateHlsManifests, Members: &m_CreateHlsManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointRequest_HlsManifests})
-var sUpdateOriginEndpointRequest_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_CreateLowLatencyHlsManifests, Members: &m_CreateLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointRequest_LowLatencyHlsManifests})
-var sUpdateOriginEndpointRequest_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_CreateDashManifests, Members: &m_CreateDashManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointRequest_DashManifests})
-var sUpdateOriginEndpointRequest_MssManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssManifests", ID: &i_CreateMssManifests, Members: &m_CreateMssManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointRequest_MssManifests})
-var sUpdateOriginEndpointRequest_ForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceEndpointErrorConfiguration", ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOriginEndpointRequest_ForceEndpointErrorConfiguration})
-var sUpdateOriginEndpointRequest_UriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriSeparator", ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOriginEndpointRequest_UriSeparator})
-var sUpdateOriginEndpointRequest_StreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameOutputMode", ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOriginEndpointRequest_StreamNameOutputMode})
-var sUpdateOriginEndpointRequest_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointRequest_ETag})
-var sUpdateOriginEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOriginEndpointResponse, Members: &mUpdateOriginEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOriginEndpointResponse})
-var sUpdateOriginEndpointResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointResponse_Arn})
-var sUpdateOriginEndpointResponse_ChannelGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelGroupName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointResponse_ChannelGroupName})
-var sUpdateOriginEndpointResponse_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointResponse_ChannelName})
-var sUpdateOriginEndpointResponse_OriginEndpointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginEndpointName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointResponse_OriginEndpointName})
-var sUpdateOriginEndpointResponse_ContainerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerType", ID: &iContainerType, Members: &mContainerType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOriginEndpointResponse_ContainerType})
-var sUpdateOriginEndpointResponse_Segment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Segment", ID: &iSegment, Members: &mSegment, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOriginEndpointResponse_Segment})
-var sUpdateOriginEndpointResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateOriginEndpointResponse_CreatedAt})
-var sUpdateOriginEndpointResponse_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateOriginEndpointResponse_ModifiedAt})
-var sUpdateOriginEndpointResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointResponse_Description})
-var sUpdateOriginEndpointResponse_StartoverWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartoverWindowSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateOriginEndpointResponse_StartoverWindowSeconds})
-var sUpdateOriginEndpointResponse_HlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HlsManifests", ID: &i_GetHlsManifests, Members: &m_GetHlsManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointResponse_HlsManifests})
-var sUpdateOriginEndpointResponse_LowLatencyHlsManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LowLatencyHlsManifests", ID: &i_GetLowLatencyHlsManifests, Members: &m_GetLowLatencyHlsManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointResponse_LowLatencyHlsManifests})
-var sUpdateOriginEndpointResponse_MssManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssManifests", ID: &i_GetMssManifests, Members: &m_GetMssManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointResponse_MssManifests})
-var sUpdateOriginEndpointResponse_ForceEndpointErrorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceEndpointErrorConfiguration", ID: &iForceEndpointErrorConfiguration, Members: &mForceEndpointErrorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOriginEndpointResponse_ForceEndpointErrorConfiguration})
-var sUpdateOriginEndpointResponse_UriSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriSeparator", ID: &iUriSeparator, Members: &mUriSeparator, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOriginEndpointResponse_UriSeparator})
-var sUpdateOriginEndpointResponse_StreamNameOutputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameOutputMode", ID: &iStreamNameOutputMode, Members: &mStreamNameOutputMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOriginEndpointResponse_StreamNameOutputMode})
-var sUpdateOriginEndpointResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &i_EntityTag, Type: smithy.ShapeTypeString, Ext: &eUpdateOriginEndpointResponse_ETag})
-var sUpdateOriginEndpointResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t41, Type: smithy.ShapeTypeMap, Ext: &eUpdateOriginEndpointResponse_Tags})
-var sUpdateOriginEndpointResponse_DashManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashManifests", ID: &i_GetDashManifests, Members: &m_GetDashManifests, Type: smithy.ShapeTypeList, Ext: &eUpdateOriginEndpointResponse_DashManifests})
-
-var CancelHarvestJob = &sCancelHarvestJob
-
-var CreateChannel = &sCreateChannel
-
-var CreateChannelGroup = &sCreateChannelGroup
-
-var CreateHarvestJob = &sCreateHarvestJob
-
-var CreateOriginEndpoint = &sCreateOriginEndpoint
-
-var DeleteChannel = &sDeleteChannel
-
-var DeleteChannelGroup = &sDeleteChannelGroup
-
-var DeleteChannelPolicy = &sDeleteChannelPolicy
-
-var DeleteOriginEndpoint = &sDeleteOriginEndpoint
-
-var DeleteOriginEndpointPolicy = &sDeleteOriginEndpointPolicy
-
-var GetChannel = &sGetChannel
-
-var GetChannelGroup = &sGetChannelGroup
-
-var GetChannelPolicy = &sGetChannelPolicy
-
-var GetHarvestJob = &sGetHarvestJob
-
-var GetOriginEndpoint = &sGetOriginEndpoint
-
-var GetOriginEndpointPolicy = &sGetOriginEndpointPolicy
-
-var ListChannelGroups = &sListChannelGroups
-
-var ListChannels = &sListChannels
-
-var ListHarvestJobs = &sListHarvestJobs
-
-var ListOriginEndpoints = &sListOriginEndpoints
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutChannelPolicy = &sPutChannelPolicy
-
-var PutOriginEndpointPolicy = &sPutOriginEndpointPolicy
-
-var ResetChannelState = &sResetChannelState
-
-var ResetOriginEndpointState = &sResetOriginEndpointState
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateChannel = &sUpdateChannel
-
-var UpdateChannelGroup = &sUpdateChannelGroup
-
-var UpdateOriginEndpoint = &sUpdateOriginEndpoint
-
-var _mediapackagev2 = &s_mediapackagev2
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AdMarkerDash = &sAdMarkerDash
-var AdMarkerDash_BINARY = &sAdMarkerDash_BINARY
-var AdMarkerDash_XML = &sAdMarkerDash_XML
-
-var AdMarkerHls = &sAdMarkerHls
-var AdMarkerHls_DATERANGE = &sAdMarkerHls_DATERANGE
-var AdMarkerHls_SCTE35_ENHANCED = &sAdMarkerHls_SCTE35_ENHANCED
-
-var _AttachedMultiviewChannelList = &s_AttachedMultiviewChannelList
-var _AttachedMultiviewChannelList_member = &s_AttachedMultiviewChannelList_member
-
-var CdnAuthConfiguration = &sCdnAuthConfiguration
-var CdnAuthConfiguration_CdnIdentifierSecretArns = &sCdnAuthConfiguration_CdnIdentifierSecretArns
-var CdnAuthConfiguration_SecretsRoleArn = &sCdnAuthConfiguration_SecretsRoleArn
-
-var _CdnIdentifierSecretArn = &s_CdnIdentifierSecretArn
-
-var _CdnIdentifierSecretArns = &s_CdnIdentifierSecretArns
-var _CdnIdentifierSecretArns_member = &s_CdnIdentifierSecretArns_member
-
-var ChannelGroupListConfiguration = &sChannelGroupListConfiguration
-var ChannelGroupListConfiguration_ChannelGroupName = &sChannelGroupListConfiguration_ChannelGroupName
-var ChannelGroupListConfiguration_Arn = &sChannelGroupListConfiguration_Arn
-var ChannelGroupListConfiguration_CreatedAt = &sChannelGroupListConfiguration_CreatedAt
-var ChannelGroupListConfiguration_ModifiedAt = &sChannelGroupListConfiguration_ModifiedAt
-var ChannelGroupListConfiguration_Description = &sChannelGroupListConfiguration_Description
-
-var _ChannelGroupsList = &s_ChannelGroupsList
-var _ChannelGroupsList_member = &s_ChannelGroupsList_member
-
-var _ChannelList = &s_ChannelList
-var _ChannelList_member = &s_ChannelList_member
-
-var ChannelListConfiguration = &sChannelListConfiguration
-var ChannelListConfiguration_Arn = &sChannelListConfiguration_Arn
-var ChannelListConfiguration_ChannelName = &sChannelListConfiguration_ChannelName
-var ChannelListConfiguration_ChannelGroupName = &sChannelListConfiguration_ChannelGroupName
-var ChannelListConfiguration_CreatedAt = &sChannelListConfiguration_CreatedAt
-var ChannelListConfiguration_ModifiedAt = &sChannelListConfiguration_ModifiedAt
-var ChannelListConfiguration_Description = &sChannelListConfiguration_Description
-var ChannelListConfiguration_InputType = &sChannelListConfiguration_InputType
-var ChannelListConfiguration_OutputLockingMode = &sChannelListConfiguration_OutputLockingMode
-var ChannelListConfiguration_MultiviewConfiguration = &sChannelListConfiguration_MultiviewConfiguration
-var ChannelListConfiguration_AttachedMultiviewChannels = &sChannelListConfiguration_AttachedMultiviewChannels
-
-var CmafEncryptionMethod = &sCmafEncryptionMethod
-var CmafEncryptionMethod_CENC = &sCmafEncryptionMethod_CENC
-var CmafEncryptionMethod_CBCS = &sCmafEncryptionMethod_CBCS
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ConflictExceptionType = &sConflictException_ConflictExceptionType
-
-var ConflictExceptionType = &sConflictExceptionType
-var ConflictExceptionType_RESOURCE_IN_USE = &sConflictExceptionType_RESOURCE_IN_USE
-var ConflictExceptionType_RESOURCE_ALREADY_EXISTS = &sConflictExceptionType_RESOURCE_ALREADY_EXISTS
-var ConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH = &sConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH
-var ConflictExceptionType_CONFLICTING_OPERATION = &sConflictExceptionType_CONFLICTING_OPERATION
-
-var ContainerType = &sContainerType
-var ContainerType_TS = &sContainerType_TS
-var ContainerType_CMAF = &sContainerType_CMAF
-var ContainerType_ISM = &sContainerType_ISM
-
-var ContentKeyPeriodConfiguration = &sContentKeyPeriodConfiguration
-var ContentKeyPeriodConfiguration_ContentKeyPeriodTiming = &sContentKeyPeriodConfiguration_ContentKeyPeriodTiming
-
-var ContentKeyPeriodTiming = &sContentKeyPeriodTiming
-var ContentKeyPeriodTiming_INDEX_ONLY = &sContentKeyPeriodTiming_INDEX_ONLY
-var ContentKeyPeriodTiming_START_END_ONLY = &sContentKeyPeriodTiming_START_END_ONLY
-var ContentKeyPeriodTiming_INDEX_WITH_START_END = &sContentKeyPeriodTiming_INDEX_WITH_START_END
-
-var CreateDashManifestConfiguration = &sCreateDashManifestConfiguration
-var CreateDashManifestConfiguration_ManifestName = &sCreateDashManifestConfiguration_ManifestName
-var CreateDashManifestConfiguration_ManifestWindowSeconds = &sCreateDashManifestConfiguration_ManifestWindowSeconds
-var CreateDashManifestConfiguration_FilterConfiguration = &sCreateDashManifestConfiguration_FilterConfiguration
-var CreateDashManifestConfiguration_MinUpdatePeriodSeconds = &sCreateDashManifestConfiguration_MinUpdatePeriodSeconds
-var CreateDashManifestConfiguration_MinBufferTimeSeconds = &sCreateDashManifestConfiguration_MinBufferTimeSeconds
-var CreateDashManifestConfiguration_SuggestedPresentationDelaySeconds = &sCreateDashManifestConfiguration_SuggestedPresentationDelaySeconds
-var CreateDashManifestConfiguration_SegmentTemplateFormat = &sCreateDashManifestConfiguration_SegmentTemplateFormat
-var CreateDashManifestConfiguration_PeriodTriggers = &sCreateDashManifestConfiguration_PeriodTriggers
-var CreateDashManifestConfiguration_ScteDash = &sCreateDashManifestConfiguration_ScteDash
-var CreateDashManifestConfiguration_DrmSignaling = &sCreateDashManifestConfiguration_DrmSignaling
-var CreateDashManifestConfiguration_UtcTiming = &sCreateDashManifestConfiguration_UtcTiming
-var CreateDashManifestConfiguration_Profiles = &sCreateDashManifestConfiguration_Profiles
-var CreateDashManifestConfiguration_BaseUrls = &sCreateDashManifestConfiguration_BaseUrls
-var CreateDashManifestConfiguration_ProgramInformation = &sCreateDashManifestConfiguration_ProgramInformation
-var CreateDashManifestConfiguration_DvbSettings = &sCreateDashManifestConfiguration_DvbSettings
-var CreateDashManifestConfiguration_Compactness = &sCreateDashManifestConfiguration_Compactness
-var CreateDashManifestConfiguration_BandwidthReportingMode = &sCreateDashManifestConfiguration_BandwidthReportingMode
-var CreateDashManifestConfiguration_AudioTimelinePattern = &sCreateDashManifestConfiguration_AudioTimelinePattern
-var CreateDashManifestConfiguration_SubtitleConfiguration = &sCreateDashManifestConfiguration_SubtitleConfiguration
-var CreateDashManifestConfiguration_UriPathType = &sCreateDashManifestConfiguration_UriPathType
-var CreateDashManifestConfiguration_AvailabilityStartTimeConfiguration = &sCreateDashManifestConfiguration_AvailabilityStartTimeConfiguration
-
-var _CreateDashManifests = &s_CreateDashManifests
-var _CreateDashManifests_member = &s_CreateDashManifests_member
-
-var CreateHlsManifestConfiguration = &sCreateHlsManifestConfiguration
-var CreateHlsManifestConfiguration_ManifestName = &sCreateHlsManifestConfiguration_ManifestName
-var CreateHlsManifestConfiguration_ChildManifestName = &sCreateHlsManifestConfiguration_ChildManifestName
-var CreateHlsManifestConfiguration_ScteHls = &sCreateHlsManifestConfiguration_ScteHls
-var CreateHlsManifestConfiguration_StartTag = &sCreateHlsManifestConfiguration_StartTag
-var CreateHlsManifestConfiguration_ManifestWindowSeconds = &sCreateHlsManifestConfiguration_ManifestWindowSeconds
-var CreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sCreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds
-var CreateHlsManifestConfiguration_FilterConfiguration = &sCreateHlsManifestConfiguration_FilterConfiguration
-var CreateHlsManifestConfiguration_UrlEncodeChildManifest = &sCreateHlsManifestConfiguration_UrlEncodeChildManifest
-var CreateHlsManifestConfiguration_UriPathType = &sCreateHlsManifestConfiguration_UriPathType
-
-var _CreateHlsManifests = &s_CreateHlsManifests
-var _CreateHlsManifests_member = &s_CreateHlsManifests_member
-
-var CreateLowLatencyHlsManifestConfiguration = &sCreateLowLatencyHlsManifestConfiguration
-var CreateLowLatencyHlsManifestConfiguration_ManifestName = &sCreateLowLatencyHlsManifestConfiguration_ManifestName
-var CreateLowLatencyHlsManifestConfiguration_ChildManifestName = &sCreateLowLatencyHlsManifestConfiguration_ChildManifestName
-var CreateLowLatencyHlsManifestConfiguration_ScteHls = &sCreateLowLatencyHlsManifestConfiguration_ScteHls
-var CreateLowLatencyHlsManifestConfiguration_StartTag = &sCreateLowLatencyHlsManifestConfiguration_StartTag
-var CreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds = &sCreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds
-var CreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sCreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds
-var CreateLowLatencyHlsManifestConfiguration_FilterConfiguration = &sCreateLowLatencyHlsManifestConfiguration_FilterConfiguration
-var CreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest = &sCreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest
-var CreateLowLatencyHlsManifestConfiguration_UriPathType = &sCreateLowLatencyHlsManifestConfiguration_UriPathType
-
-var _CreateLowLatencyHlsManifests = &s_CreateLowLatencyHlsManifests
-var _CreateLowLatencyHlsManifests_member = &s_CreateLowLatencyHlsManifests_member
-
-var CreateMssManifestConfiguration = &sCreateMssManifestConfiguration
-var CreateMssManifestConfiguration_ManifestName = &sCreateMssManifestConfiguration_ManifestName
-var CreateMssManifestConfiguration_ManifestWindowSeconds = &sCreateMssManifestConfiguration_ManifestWindowSeconds
-var CreateMssManifestConfiguration_FilterConfiguration = &sCreateMssManifestConfiguration_FilterConfiguration
-var CreateMssManifestConfiguration_ManifestLayout = &sCreateMssManifestConfiguration_ManifestLayout
-
-var _CreateMssManifests = &s_CreateMssManifests
-var _CreateMssManifests_member = &s_CreateMssManifests_member
-
-var CustomAdType = &sCustomAdType
-var CustomAdType_PROGRAM = &sCustomAdType_PROGRAM
-var CustomAdType_CHAPTER = &sCustomAdType_CHAPTER
-var CustomAdType_UNSCHEDULED_EVENT = &sCustomAdType_UNSCHEDULED_EVENT
-var CustomAdType_ALTERNATE_CONTENT_OPPORTUNITY = &sCustomAdType_ALTERNATE_CONTENT_OPPORTUNITY
-var CustomAdType_NETWORK = &sCustomAdType_NETWORK
-
-var _CustomAdTypeList = &s_CustomAdTypeList
-var _CustomAdTypeList_member = &s_CustomAdTypeList_member
-
-var DashAudioTimelinePattern = &sDashAudioTimelinePattern
-var DashAudioTimelinePattern_NONE = &sDashAudioTimelinePattern_NONE
-var DashAudioTimelinePattern_PATTERNED = &sDashAudioTimelinePattern_PATTERNED
-
-var DashAvailabilityStartTimeConfiguration = &sDashAvailabilityStartTimeConfiguration
-var DashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime = &sDashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime
-
-var DashBandwidthReportingMode = &sDashBandwidthReportingMode
-var DashBandwidthReportingMode_AVERAGE = &sDashBandwidthReportingMode_AVERAGE
-var DashBandwidthReportingMode_MAX = &sDashBandwidthReportingMode_MAX
-
-var DashBaseUrl = &sDashBaseUrl
-var DashBaseUrl_Url = &sDashBaseUrl_Url
-var DashBaseUrl_ServiceLocation = &sDashBaseUrl_ServiceLocation
-var DashBaseUrl_DvbPriority = &sDashBaseUrl_DvbPriority
-var DashBaseUrl_DvbWeight = &sDashBaseUrl_DvbWeight
-
-var _DashBaseUrls = &s_DashBaseUrls
-var _DashBaseUrls_member = &s_DashBaseUrls_member
-
-var DashCompactness = &sDashCompactness
-var DashCompactness_STANDARD = &sDashCompactness_STANDARD
-var DashCompactness_NONE = &sDashCompactness_NONE
-
-var DashDrmSignaling = &sDashDrmSignaling
-var DashDrmSignaling_INDIVIDUAL = &sDashDrmSignaling_INDIVIDUAL
-var DashDrmSignaling_REFERENCED = &sDashDrmSignaling_REFERENCED
-
-var _DashDvbErrorMetrics = &s_DashDvbErrorMetrics
-var _DashDvbErrorMetrics_member = &s_DashDvbErrorMetrics_member
-
-var DashDvbFontDownload = &sDashDvbFontDownload
-var DashDvbFontDownload_Url = &sDashDvbFontDownload_Url
-var DashDvbFontDownload_MimeType = &sDashDvbFontDownload_MimeType
-var DashDvbFontDownload_FontFamily = &sDashDvbFontDownload_FontFamily
-
-var DashDvbMetricsReporting = &sDashDvbMetricsReporting
-var DashDvbMetricsReporting_ReportingUrl = &sDashDvbMetricsReporting_ReportingUrl
-var DashDvbMetricsReporting_Probability = &sDashDvbMetricsReporting_Probability
-
-var DashDvbSettings = &sDashDvbSettings
-var DashDvbSettings_FontDownload = &sDashDvbSettings_FontDownload
-var DashDvbSettings_ErrorMetrics = &sDashDvbSettings_ErrorMetrics
-
-var DashPeriodTrigger = &sDashPeriodTrigger
-var DashPeriodTrigger_AVAILS = &sDashPeriodTrigger_AVAILS
-var DashPeriodTrigger_DRM_KEY_ROTATION = &sDashPeriodTrigger_DRM_KEY_ROTATION
-var DashPeriodTrigger_SOURCE_CHANGES = &sDashPeriodTrigger_SOURCE_CHANGES
-var DashPeriodTrigger_SOURCE_DISRUPTIONS = &sDashPeriodTrigger_SOURCE_DISRUPTIONS
-var DashPeriodTrigger_NONE = &sDashPeriodTrigger_NONE
-
-var _DashPeriodTriggers = &s_DashPeriodTriggers
-var _DashPeriodTriggers_member = &s_DashPeriodTriggers_member
-
-var DashProfile = &sDashProfile
-var DashProfile_DVB_DASH = &sDashProfile_DVB_DASH
-
-var _DashProfiles = &s_DashProfiles
-var _DashProfiles_member = &s_DashProfiles_member
-
-var DashProgramInformation = &sDashProgramInformation
-var DashProgramInformation_Title = &sDashProgramInformation_Title
-var DashProgramInformation_Source = &sDashProgramInformation_Source
-var DashProgramInformation_Copyright = &sDashProgramInformation_Copyright
-var DashProgramInformation_LanguageCode = &sDashProgramInformation_LanguageCode
-var DashProgramInformation_MoreInformationUrl = &sDashProgramInformation_MoreInformationUrl
-
-var DashSegmentTemplateFormat = &sDashSegmentTemplateFormat
-var DashSegmentTemplateFormat_NUMBER_WITH_TIMELINE = &sDashSegmentTemplateFormat_NUMBER_WITH_TIMELINE
-
-var DashSubtitleConfiguration = &sDashSubtitleConfiguration
-var DashSubtitleConfiguration_TtmlConfiguration = &sDashSubtitleConfiguration_TtmlConfiguration
-
-var DashTtmlConfiguration = &sDashTtmlConfiguration
-var DashTtmlConfiguration_TtmlProfile = &sDashTtmlConfiguration_TtmlProfile
-
-var DashTtmlProfile = &sDashTtmlProfile
-var DashTtmlProfile_IMSC_1 = &sDashTtmlProfile_IMSC_1
-var DashTtmlProfile_EBU_TT_D_101 = &sDashTtmlProfile_EBU_TT_D_101
-
-var DashUtcTiming = &sDashUtcTiming
-var DashUtcTiming_TimingMode = &sDashUtcTiming_TimingMode
-var DashUtcTiming_TimingSource = &sDashUtcTiming_TimingSource
-
-var DashUtcTimingMode = &sDashUtcTimingMode
-var DashUtcTimingMode_HTTP_HEAD = &sDashUtcTimingMode_HTTP_HEAD
-var DashUtcTimingMode_HTTP_ISO = &sDashUtcTimingMode_HTTP_ISO
-var DashUtcTimingMode_HTTP_XSDATE = &sDashUtcTimingMode_HTTP_XSDATE
-var DashUtcTimingMode_UTC_DIRECT = &sDashUtcTimingMode_UTC_DIRECT
-
-var Destination = &sDestination
-var Destination_S3Destination = &sDestination_S3Destination
-
-var DrmSystem = &sDrmSystem
-var DrmSystem_CLEAR_KEY_AES_128 = &sDrmSystem_CLEAR_KEY_AES_128
-var DrmSystem_FAIRPLAY = &sDrmSystem_FAIRPLAY
-var DrmSystem_PLAYREADY = &sDrmSystem_PLAYREADY
-var DrmSystem_WIDEVINE = &sDrmSystem_WIDEVINE
-var DrmSystem_IRDETO = &sDrmSystem_IRDETO
-
-var _DrmSystems = &s_DrmSystems
-var _DrmSystems_member = &s_DrmSystems_member
-
-var Encryption = &sEncryption
-var Encryption_ConstantInitializationVector = &sEncryption_ConstantInitializationVector
-var Encryption_EncryptionMethod = &sEncryption_EncryptionMethod
-var Encryption_KeyRotationIntervalSeconds = &sEncryption_KeyRotationIntervalSeconds
-var Encryption_CmafExcludeSegmentDrmMetadata = &sEncryption_CmafExcludeSegmentDrmMetadata
-var Encryption_SpekeKeyProvider = &sEncryption_SpekeKeyProvider
-
-var EncryptionContractConfiguration = &sEncryptionContractConfiguration
-var EncryptionContractConfiguration_PresetSpeke20Audio = &sEncryptionContractConfiguration_PresetSpeke20Audio
-var EncryptionContractConfiguration_PresetSpeke20Video = &sEncryptionContractConfiguration_PresetSpeke20Video
-
-var EncryptionMethod = &sEncryptionMethod
-var EncryptionMethod_TsEncryptionMethod = &sEncryptionMethod_TsEncryptionMethod
-var EncryptionMethod_CmafEncryptionMethod = &sEncryptionMethod_CmafEncryptionMethod
-var EncryptionMethod_IsmEncryptionMethod = &sEncryptionMethod_IsmEncryptionMethod
-
-var EndpointErrorCondition = &sEndpointErrorCondition
-var EndpointErrorCondition_STALE_MANIFEST = &sEndpointErrorCondition_STALE_MANIFEST
-var EndpointErrorCondition_INCOMPLETE_MANIFEST = &sEndpointErrorCondition_INCOMPLETE_MANIFEST
-var EndpointErrorCondition_MISSING_DRM_KEY = &sEndpointErrorCondition_MISSING_DRM_KEY
-var EndpointErrorCondition_SLATE_INPUT = &sEndpointErrorCondition_SLATE_INPUT
-
-var _EndpointErrorConditions = &s_EndpointErrorConditions
-var _EndpointErrorConditions_member = &s_EndpointErrorConditions_member
-
-var _EntityTag = &s_EntityTag
-
-var FilterConfiguration = &sFilterConfiguration
-var FilterConfiguration_ManifestFilter = &sFilterConfiguration_ManifestFilter
-var FilterConfiguration_DrmSettings = &sFilterConfiguration_DrmSettings
-var FilterConfiguration_Start = &sFilterConfiguration_Start
-var FilterConfiguration_End = &sFilterConfiguration_End
-var FilterConfiguration_TimeDelaySeconds = &sFilterConfiguration_TimeDelaySeconds
-var FilterConfiguration_ClipStartTime = &sFilterConfiguration_ClipStartTime
-var FilterConfiguration_Multiview = &sFilterConfiguration_Multiview
-
-var ForceEndpointErrorConfiguration = &sForceEndpointErrorConfiguration
-var ForceEndpointErrorConfiguration_EndpointErrorConditions = &sForceEndpointErrorConfiguration_EndpointErrorConditions
-
-var GetDashManifestConfiguration = &sGetDashManifestConfiguration
-var GetDashManifestConfiguration_ManifestName = &sGetDashManifestConfiguration_ManifestName
-var GetDashManifestConfiguration_Url = &sGetDashManifestConfiguration_Url
-var GetDashManifestConfiguration_ManifestWindowSeconds = &sGetDashManifestConfiguration_ManifestWindowSeconds
-var GetDashManifestConfiguration_FilterConfiguration = &sGetDashManifestConfiguration_FilterConfiguration
-var GetDashManifestConfiguration_MinUpdatePeriodSeconds = &sGetDashManifestConfiguration_MinUpdatePeriodSeconds
-var GetDashManifestConfiguration_MinBufferTimeSeconds = &sGetDashManifestConfiguration_MinBufferTimeSeconds
-var GetDashManifestConfiguration_SuggestedPresentationDelaySeconds = &sGetDashManifestConfiguration_SuggestedPresentationDelaySeconds
-var GetDashManifestConfiguration_SegmentTemplateFormat = &sGetDashManifestConfiguration_SegmentTemplateFormat
-var GetDashManifestConfiguration_PeriodTriggers = &sGetDashManifestConfiguration_PeriodTriggers
-var GetDashManifestConfiguration_ScteDash = &sGetDashManifestConfiguration_ScteDash
-var GetDashManifestConfiguration_DrmSignaling = &sGetDashManifestConfiguration_DrmSignaling
-var GetDashManifestConfiguration_UtcTiming = &sGetDashManifestConfiguration_UtcTiming
-var GetDashManifestConfiguration_Profiles = &sGetDashManifestConfiguration_Profiles
-var GetDashManifestConfiguration_BaseUrls = &sGetDashManifestConfiguration_BaseUrls
-var GetDashManifestConfiguration_ProgramInformation = &sGetDashManifestConfiguration_ProgramInformation
-var GetDashManifestConfiguration_DvbSettings = &sGetDashManifestConfiguration_DvbSettings
-var GetDashManifestConfiguration_Compactness = &sGetDashManifestConfiguration_Compactness
-var GetDashManifestConfiguration_BandwidthReportingMode = &sGetDashManifestConfiguration_BandwidthReportingMode
-var GetDashManifestConfiguration_AudioTimelinePattern = &sGetDashManifestConfiguration_AudioTimelinePattern
-var GetDashManifestConfiguration_SubtitleConfiguration = &sGetDashManifestConfiguration_SubtitleConfiguration
-var GetDashManifestConfiguration_UriPathType = &sGetDashManifestConfiguration_UriPathType
-var GetDashManifestConfiguration_AvailabilityStartTimeConfiguration = &sGetDashManifestConfiguration_AvailabilityStartTimeConfiguration
-
-var _GetDashManifests = &s_GetDashManifests
-var _GetDashManifests_member = &s_GetDashManifests_member
-
-var GetHlsManifestConfiguration = &sGetHlsManifestConfiguration
-var GetHlsManifestConfiguration_ManifestName = &sGetHlsManifestConfiguration_ManifestName
-var GetHlsManifestConfiguration_Url = &sGetHlsManifestConfiguration_Url
-var GetHlsManifestConfiguration_ChildManifestName = &sGetHlsManifestConfiguration_ChildManifestName
-var GetHlsManifestConfiguration_ManifestWindowSeconds = &sGetHlsManifestConfiguration_ManifestWindowSeconds
-var GetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sGetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds
-var GetHlsManifestConfiguration_ScteHls = &sGetHlsManifestConfiguration_ScteHls
-var GetHlsManifestConfiguration_FilterConfiguration = &sGetHlsManifestConfiguration_FilterConfiguration
-var GetHlsManifestConfiguration_StartTag = &sGetHlsManifestConfiguration_StartTag
-var GetHlsManifestConfiguration_UrlEncodeChildManifest = &sGetHlsManifestConfiguration_UrlEncodeChildManifest
-var GetHlsManifestConfiguration_UriPathType = &sGetHlsManifestConfiguration_UriPathType
-
-var _GetHlsManifests = &s_GetHlsManifests
-var _GetHlsManifests_member = &s_GetHlsManifests_member
-
-var GetLowLatencyHlsManifestConfiguration = &sGetLowLatencyHlsManifestConfiguration
-var GetLowLatencyHlsManifestConfiguration_ManifestName = &sGetLowLatencyHlsManifestConfiguration_ManifestName
-var GetLowLatencyHlsManifestConfiguration_Url = &sGetLowLatencyHlsManifestConfiguration_Url
-var GetLowLatencyHlsManifestConfiguration_ChildManifestName = &sGetLowLatencyHlsManifestConfiguration_ChildManifestName
-var GetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds = &sGetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds
-var GetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sGetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds
-var GetLowLatencyHlsManifestConfiguration_ScteHls = &sGetLowLatencyHlsManifestConfiguration_ScteHls
-var GetLowLatencyHlsManifestConfiguration_FilterConfiguration = &sGetLowLatencyHlsManifestConfiguration_FilterConfiguration
-var GetLowLatencyHlsManifestConfiguration_StartTag = &sGetLowLatencyHlsManifestConfiguration_StartTag
-var GetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest = &sGetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest
-var GetLowLatencyHlsManifestConfiguration_UriPathType = &sGetLowLatencyHlsManifestConfiguration_UriPathType
-
-var _GetLowLatencyHlsManifests = &s_GetLowLatencyHlsManifests
-var _GetLowLatencyHlsManifests_member = &s_GetLowLatencyHlsManifests_member
-
-var GetMssManifestConfiguration = &sGetMssManifestConfiguration
-var GetMssManifestConfiguration_ManifestName = &sGetMssManifestConfiguration_ManifestName
-var GetMssManifestConfiguration_Url = &sGetMssManifestConfiguration_Url
-var GetMssManifestConfiguration_FilterConfiguration = &sGetMssManifestConfiguration_FilterConfiguration
-var GetMssManifestConfiguration_ManifestWindowSeconds = &sGetMssManifestConfiguration_ManifestWindowSeconds
-var GetMssManifestConfiguration_ManifestLayout = &sGetMssManifestConfiguration_ManifestLayout
-
-var _GetMssManifests = &s_GetMssManifests
-var _GetMssManifests_member = &s_GetMssManifests_member
-
-var HarvestedDashManifest = &sHarvestedDashManifest
-var HarvestedDashManifest_ManifestName = &sHarvestedDashManifest_ManifestName
-
-var _HarvestedDashManifestsList = &s_HarvestedDashManifestsList
-var _HarvestedDashManifestsList_member = &s_HarvestedDashManifestsList_member
-
-var HarvestedHlsManifest = &sHarvestedHlsManifest
-var HarvestedHlsManifest_ManifestName = &sHarvestedHlsManifest_ManifestName
-
-var _HarvestedHlsManifestsList = &s_HarvestedHlsManifestsList
-var _HarvestedHlsManifestsList_member = &s_HarvestedHlsManifestsList_member
-
-var HarvestedLowLatencyHlsManifest = &sHarvestedLowLatencyHlsManifest
-var HarvestedLowLatencyHlsManifest_ManifestName = &sHarvestedLowLatencyHlsManifest_ManifestName
-
-var _HarvestedLowLatencyHlsManifestsList = &s_HarvestedLowLatencyHlsManifestsList
-var _HarvestedLowLatencyHlsManifestsList_member = &s_HarvestedLowLatencyHlsManifestsList_member
-
-var HarvestedManifests = &sHarvestedManifests
-var HarvestedManifests_HlsManifests = &sHarvestedManifests_HlsManifests
-var HarvestedManifests_DashManifests = &sHarvestedManifests_DashManifests
-var HarvestedManifests_LowLatencyHlsManifests = &sHarvestedManifests_LowLatencyHlsManifests
-
-var HarvesterScheduleConfiguration = &sHarvesterScheduleConfiguration
-var HarvesterScheduleConfiguration_StartTime = &sHarvesterScheduleConfiguration_StartTime
-var HarvesterScheduleConfiguration_EndTime = &sHarvesterScheduleConfiguration_EndTime
-
-var HarvestJob = &sHarvestJob
-var HarvestJob_ChannelGroupName = &sHarvestJob_ChannelGroupName
-var HarvestJob_ChannelName = &sHarvestJob_ChannelName
-var HarvestJob_OriginEndpointName = &sHarvestJob_OriginEndpointName
-var HarvestJob_Destination = &sHarvestJob_Destination
-var HarvestJob_HarvestJobName = &sHarvestJob_HarvestJobName
-var HarvestJob_HarvestedManifests = &sHarvestJob_HarvestedManifests
-var HarvestJob_Description = &sHarvestJob_Description
-var HarvestJob_ScheduleConfiguration = &sHarvestJob_ScheduleConfiguration
-var HarvestJob_Arn = &sHarvestJob_Arn
-var HarvestJob_CreatedAt = &sHarvestJob_CreatedAt
-var HarvestJob_ModifiedAt = &sHarvestJob_ModifiedAt
-var HarvestJob_Status = &sHarvestJob_Status
-var HarvestJob_ErrorMessage = &sHarvestJob_ErrorMessage
-var HarvestJob_ETag = &sHarvestJob_ETag
-
-var _HarvestJobsList = &s_HarvestJobsList
-var _HarvestJobsList_member = &s_HarvestJobsList_member
-
-var HarvestJobStatus = &sHarvestJobStatus
-var HarvestJobStatus_QUEUED = &sHarvestJobStatus_QUEUED
-var HarvestJobStatus_IN_PROGRESS = &sHarvestJobStatus_IN_PROGRESS
-var HarvestJobStatus_CANCELLED = &sHarvestJobStatus_CANCELLED
-var HarvestJobStatus_COMPLETED = &sHarvestJobStatus_COMPLETED
-var HarvestJobStatus_FAILED = &sHarvestJobStatus_FAILED
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var IngestEndpoint = &sIngestEndpoint
-var IngestEndpoint_Id = &sIngestEndpoint_Id
-var IngestEndpoint_Url = &sIngestEndpoint_Url
-
-var _IngestEndpointList = &s_IngestEndpointList
-var _IngestEndpointList_member = &s_IngestEndpointList_member
-
-var InputSwitchConfiguration = &sInputSwitchConfiguration
-var InputSwitchConfiguration_MQCSInputSwitching = &sInputSwitchConfiguration_MQCSInputSwitching
-var InputSwitchConfiguration_PreferredInput = &sInputSwitchConfiguration_PreferredInput
-
-var InputType = &sInputType
-var InputType_HLS = &sInputType_HLS
-var InputType_CMAF = &sInputType_CMAF
-var InputType_MULTIVIEW = &sInputType_MULTIVIEW
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var IsmEncryptionMethod = &sIsmEncryptionMethod
-var IsmEncryptionMethod_CENC = &sIsmEncryptionMethod_CENC
-
-var ListDashManifestConfiguration = &sListDashManifestConfiguration
-var ListDashManifestConfiguration_ManifestName = &sListDashManifestConfiguration_ManifestName
-var ListDashManifestConfiguration_Url = &sListDashManifestConfiguration_Url
-
-var _ListDashManifests = &s_ListDashManifests
-var _ListDashManifests_member = &s_ListDashManifests_member
-
-var ListHlsManifestConfiguration = &sListHlsManifestConfiguration
-var ListHlsManifestConfiguration_ManifestName = &sListHlsManifestConfiguration_ManifestName
-var ListHlsManifestConfiguration_ChildManifestName = &sListHlsManifestConfiguration_ChildManifestName
-var ListHlsManifestConfiguration_Url = &sListHlsManifestConfiguration_Url
-
-var _ListHlsManifests = &s_ListHlsManifests
-var _ListHlsManifests_member = &s_ListHlsManifests_member
-
-var ListLowLatencyHlsManifestConfiguration = &sListLowLatencyHlsManifestConfiguration
-var ListLowLatencyHlsManifestConfiguration_ManifestName = &sListLowLatencyHlsManifestConfiguration_ManifestName
-var ListLowLatencyHlsManifestConfiguration_ChildManifestName = &sListLowLatencyHlsManifestConfiguration_ChildManifestName
-var ListLowLatencyHlsManifestConfiguration_Url = &sListLowLatencyHlsManifestConfiguration_Url
-
-var _ListLowLatencyHlsManifests = &s_ListLowLatencyHlsManifests
-var _ListLowLatencyHlsManifests_member = &s_ListLowLatencyHlsManifests_member
-
-var ListMssManifestConfiguration = &sListMssManifestConfiguration
-var ListMssManifestConfiguration_ManifestName = &sListMssManifestConfiguration_ManifestName
-var ListMssManifestConfiguration_Url = &sListMssManifestConfiguration_Url
-
-var _ListMssManifests = &s_ListMssManifests
-var _ListMssManifests_member = &s_ListMssManifests_member
-
-var _ListResourceMaxResults = &s_ListResourceMaxResults
-
-var _ManifestName = &s_ManifestName
-
-var MssManifestLayout = &sMssManifestLayout
-var MssManifestLayout_FULL = &sMssManifestLayout_FULL
-var MssManifestLayout_COMPACT = &sMssManifestLayout_COMPACT
-
-var MultiviewConfiguration = &sMultiviewConfiguration
-var MultiviewConfiguration_AvailableSources = &sMultiviewConfiguration_AvailableSources
-var MultiviewConfiguration_AvailableLayouts = &sMultiviewConfiguration_AvailableLayouts
-
-var MultiviewFilterConfiguration = &sMultiviewFilterConfiguration
-var MultiviewFilterConfiguration_Layout = &sMultiviewFilterConfiguration_Layout
-var MultiviewFilterConfiguration_Sources = &sMultiviewFilterConfiguration_Sources
-
-var _MultiviewLayoutList = &s_MultiviewLayoutList
-var _MultiviewLayoutList_member = &s_MultiviewLayoutList_member
-
-var MultiviewLayoutType = &sMultiviewLayoutType
-var MultiviewLayoutType_LAYOUT_2EH = &sMultiviewLayoutType_LAYOUT_2EH
-var MultiviewLayoutType_LAYOUT_2PL = &sMultiviewLayoutType_LAYOUT_2PL
-var MultiviewLayoutType_LAYOUT_3EL = &sMultiviewLayoutType_LAYOUT_3EL
-var MultiviewLayoutType_LAYOUT_3PL = &sMultiviewLayoutType_LAYOUT_3PL
-var MultiviewLayoutType_LAYOUT_4E = &sMultiviewLayoutType_LAYOUT_4E
-var MultiviewLayoutType_LAYOUT_4PL = &sMultiviewLayoutType_LAYOUT_4PL
-
-var _MultiviewSourceList = &s_MultiviewSourceList
-var _MultiviewSourceList_member = &s_MultiviewSourceList_member
-
-var OriginEndpointListConfiguration = &sOriginEndpointListConfiguration
-var OriginEndpointListConfiguration_Arn = &sOriginEndpointListConfiguration_Arn
-var OriginEndpointListConfiguration_ChannelGroupName = &sOriginEndpointListConfiguration_ChannelGroupName
-var OriginEndpointListConfiguration_ChannelName = &sOriginEndpointListConfiguration_ChannelName
-var OriginEndpointListConfiguration_OriginEndpointName = &sOriginEndpointListConfiguration_OriginEndpointName
-var OriginEndpointListConfiguration_ContainerType = &sOriginEndpointListConfiguration_ContainerType
-var OriginEndpointListConfiguration_Description = &sOriginEndpointListConfiguration_Description
-var OriginEndpointListConfiguration_CreatedAt = &sOriginEndpointListConfiguration_CreatedAt
-var OriginEndpointListConfiguration_ModifiedAt = &sOriginEndpointListConfiguration_ModifiedAt
-var OriginEndpointListConfiguration_HlsManifests = &sOriginEndpointListConfiguration_HlsManifests
-var OriginEndpointListConfiguration_LowLatencyHlsManifests = &sOriginEndpointListConfiguration_LowLatencyHlsManifests
-var OriginEndpointListConfiguration_DashManifests = &sOriginEndpointListConfiguration_DashManifests
-var OriginEndpointListConfiguration_MssManifests = &sOriginEndpointListConfiguration_MssManifests
-var OriginEndpointListConfiguration_ForceEndpointErrorConfiguration = &sOriginEndpointListConfiguration_ForceEndpointErrorConfiguration
-var OriginEndpointListConfiguration_UriSeparator = &sOriginEndpointListConfiguration_UriSeparator
-var OriginEndpointListConfiguration_StreamNameOutputMode = &sOriginEndpointListConfiguration_StreamNameOutputMode
-
-var _OriginEndpointsList = &s_OriginEndpointsList
-var _OriginEndpointsList_member = &s_OriginEndpointsList_member
-
-var OutputHeaderConfiguration = &sOutputHeaderConfiguration
-var OutputHeaderConfiguration_PublishMQCS = &sOutputHeaderConfiguration_PublishMQCS
-
-var OutputLockingMode = &sOutputLockingMode
-var OutputLockingMode_EPOCH_LOCKED = &sOutputLockingMode_EPOCH_LOCKED
-var OutputLockingMode_NON_EPOCH_LOCKED = &sOutputLockingMode_NON_EPOCH_LOCKED
-
-var OutputTimestampMode = &sOutputTimestampMode
-var OutputTimestampMode_PASSTHROUGH = &sOutputTimestampMode_PASSTHROUGH
-var OutputTimestampMode_REBASED_TO_CHANNEL_START = &sOutputTimestampMode_REBASED_TO_CHANNEL_START
-
-var _PolicyText = &s_PolicyText
-
-var PresetSpeke20Audio = &sPresetSpeke20Audio
-var PresetSpeke20Audio_PRESET_AUDIO_1 = &sPresetSpeke20Audio_PRESET_AUDIO_1
-var PresetSpeke20Audio_PRESET_AUDIO_2 = &sPresetSpeke20Audio_PRESET_AUDIO_2
-var PresetSpeke20Audio_PRESET_AUDIO_3 = &sPresetSpeke20Audio_PRESET_AUDIO_3
-var PresetSpeke20Audio_SHARED = &sPresetSpeke20Audio_SHARED
-var PresetSpeke20Audio_UNENCRYPTED = &sPresetSpeke20Audio_UNENCRYPTED
-
-var PresetSpeke20Video = &sPresetSpeke20Video
-var PresetSpeke20Video_PRESET_VIDEO_1 = &sPresetSpeke20Video_PRESET_VIDEO_1
-var PresetSpeke20Video_PRESET_VIDEO_2 = &sPresetSpeke20Video_PRESET_VIDEO_2
-var PresetSpeke20Video_PRESET_VIDEO_3 = &sPresetSpeke20Video_PRESET_VIDEO_3
-var PresetSpeke20Video_PRESET_VIDEO_4 = &sPresetSpeke20Video_PRESET_VIDEO_4
-var PresetSpeke20Video_PRESET_VIDEO_5 = &sPresetSpeke20Video_PRESET_VIDEO_5
-var PresetSpeke20Video_PRESET_VIDEO_6 = &sPresetSpeke20Video_PRESET_VIDEO_6
-var PresetSpeke20Video_PRESET_VIDEO_7 = &sPresetSpeke20Video_PRESET_VIDEO_7
-var PresetSpeke20Video_PRESET_VIDEO_8 = &sPresetSpeke20Video_PRESET_VIDEO_8
-var PresetSpeke20Video_SHARED = &sPresetSpeke20Video_SHARED
-var PresetSpeke20Video_UNENCRYPTED = &sPresetSpeke20Video_UNENCRYPTED
-
-var _ResourceDescription = &s_ResourceDescription
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceTypeNotFound = &sResourceNotFoundException_ResourceTypeNotFound
-
-var ResourceTypeNotFound = &sResourceTypeNotFound
-var ResourceTypeNotFound_CHANNEL_GROUP = &sResourceTypeNotFound_CHANNEL_GROUP
-var ResourceTypeNotFound_CHANNEL = &sResourceTypeNotFound_CHANNEL
-var ResourceTypeNotFound_ORIGIN_ENDPOINT = &sResourceTypeNotFound_ORIGIN_ENDPOINT
-var ResourceTypeNotFound_HARVEST_JOB = &sResourceTypeNotFound_HARVEST_JOB
-
-var _S3BucketName = &s_S3BucketName
-
-var S3DestinationConfig = &sS3DestinationConfig
-var S3DestinationConfig_BucketName = &sS3DestinationConfig_BucketName
-var S3DestinationConfig_DestinationPath = &sS3DestinationConfig_DestinationPath
-
-var _S3DestinationPath = &s_S3DestinationPath
-
-var Scte = &sScte
-var Scte_ScteFilter = &sScte_ScteFilter
-var Scte_ScteInSegments = &sScte_ScteInSegments
-var Scte_CustomAdTypes = &sScte_CustomAdTypes
-
-var ScteDash = &sScteDash
-var ScteDash_AdMarkerDash = &sScteDash_AdMarkerDash
-var ScteDash_ScteInManifests = &sScteDash_ScteInManifests
-
-var ScteFilter = &sScteFilter
-var ScteFilter_SPLICE_INSERT = &sScteFilter_SPLICE_INSERT
-var ScteFilter_BREAK = &sScteFilter_BREAK
-var ScteFilter_PROVIDER_ADVERTISEMENT = &sScteFilter_PROVIDER_ADVERTISEMENT
-var ScteFilter_DISTRIBUTOR_ADVERTISEMENT = &sScteFilter_DISTRIBUTOR_ADVERTISEMENT
-var ScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY = &sScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY
-var ScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY = &sScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY
-var ScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY = &sScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY
-var ScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY = &sScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY
-var ScteFilter_PROGRAM = &sScteFilter_PROGRAM
-var ScteFilter_CHAPTER = &sScteFilter_CHAPTER
-var ScteFilter_UNSCHEDULED_EVENT = &sScteFilter_UNSCHEDULED_EVENT
-var ScteFilter_ALTERNATE_CONTENT_OPPORTUNITY = &sScteFilter_ALTERNATE_CONTENT_OPPORTUNITY
-var ScteFilter_NETWORK = &sScteFilter_NETWORK
-var ScteFilter_PROVIDER_PROMO = &sScteFilter_PROVIDER_PROMO
-var ScteFilter_DISTRIBUTOR_PROMO = &sScteFilter_DISTRIBUTOR_PROMO
-var ScteFilter_PROVIDER_AD_BLOCK = &sScteFilter_PROVIDER_AD_BLOCK
-var ScteFilter_DISTRIBUTOR_AD_BLOCK = &sScteFilter_DISTRIBUTOR_AD_BLOCK
-var ScteFilter_CONTENT_IDENTIFICATION = &sScteFilter_CONTENT_IDENTIFICATION
-var ScteFilter_CALL_AD_SERVER = &sScteFilter_CALL_AD_SERVER
-
-var _ScteFilterList = &s_ScteFilterList
-var _ScteFilterList_member = &s_ScteFilterList_member
-
-var ScteHls = &sScteHls
-var ScteHls_AdMarkerHls = &sScteHls_AdMarkerHls
-var ScteHls_ScteInManifests = &sScteHls_ScteInManifests
-
-var ScteInManifests = &sScteInManifests
-var ScteInManifests_ALL = &sScteInManifests_ALL
-var ScteInManifests_MATCHES_FILTER = &sScteInManifests_MATCHES_FILTER
-
-var ScteInSegments = &sScteInSegments
-var ScteInSegments_NONE = &sScteInSegments_NONE
-var ScteInSegments_ALL = &sScteInSegments_ALL
-var ScteInSegments_MATCHES_FILTER = &sScteInSegments_MATCHES_FILTER
-
-var Segment = &sSegment
-var Segment_SegmentDurationSeconds = &sSegment_SegmentDurationSeconds
-var Segment_SegmentName = &sSegment_SegmentName
-var Segment_TsUseAudioRenditionGroup = &sSegment_TsUseAudioRenditionGroup
-var Segment_IncludeIframeOnlyStreams = &sSegment_IncludeIframeOnlyStreams
-var Segment_TsIncludeDvbSubtitles = &sSegment_TsIncludeDvbSubtitles
-var Segment_Scte = &sSegment_Scte
-var Segment_Encryption = &sSegment_Encryption
-var Segment_OutputTimestampMode = &sSegment_OutputTimestampMode
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var SpekeKeyProvider = &sSpekeKeyProvider
-var SpekeKeyProvider_EncryptionContractConfiguration = &sSpekeKeyProvider_EncryptionContractConfiguration
-var SpekeKeyProvider_ResourceId = &sSpekeKeyProvider_ResourceId
-var SpekeKeyProvider_DrmSystems = &sSpekeKeyProvider_DrmSystems
-var SpekeKeyProvider_RoleArn = &sSpekeKeyProvider_RoleArn
-var SpekeKeyProvider_Url = &sSpekeKeyProvider_Url
-var SpekeKeyProvider_CertificateArn = &sSpekeKeyProvider_CertificateArn
-var SpekeKeyProvider_SpekeVersion = &sSpekeKeyProvider_SpekeVersion
-var SpekeKeyProvider_ContentKeyPeriodConfiguration = &sSpekeKeyProvider_ContentKeyPeriodConfiguration
-
-var SpekeVersion = &sSpekeVersion
-var SpekeVersion_V2_0 = &sSpekeVersion_V2_0
-var SpekeVersion_V2_1 = &sSpekeVersion_V2_1
-
-var StartTag = &sStartTag
-var StartTag_TimeOffset = &sStartTag_TimeOffset
-var StartTag_Precise = &sStartTag_Precise
-
-var StreamNameOutputMode = &sStreamNameOutputMode
-var StreamNameOutputMode_INDEX = &sStreamNameOutputMode_INDEX
-var StreamNameOutputMode_PASSTHROUGH_NAME = &sStreamNameOutputMode_PASSTHROUGH_NAME
-
-var _TagArn = &s_TagArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var TsEncryptionMethod = &sTsEncryptionMethod
-var TsEncryptionMethod_AES_128 = &sTsEncryptionMethod_AES_128
-var TsEncryptionMethod_SAMPLE_AES = &sTsEncryptionMethod_SAMPLE_AES
-
-var UriPathType = &sUriPathType
-var UriPathType_LEAF = &sUriPathType_LEAF
-var UriPathType_ROOT = &sUriPathType_ROOT
-
-var UriSeparator = &sUriSeparator
-var UriSeparator_UNDERSCORE = &sUriSeparator_UNDERSCORE
-var UriSeparator_HYPHEN = &sUriSeparator_HYPHEN
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_ValidationExceptionType = &sValidationException_ValidationExceptionType
-
-var ValidationExceptionType = &sValidationExceptionType
-var ValidationExceptionType_CONTAINER_TYPE_IMMUTABLE = &sValidationExceptionType_CONTAINER_TYPE_IMMUTABLE
-var ValidationExceptionType_INVALID_PAGINATION_TOKEN = &sValidationExceptionType_INVALID_PAGINATION_TOKEN
-var ValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS = &sValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS
-var ValidationExceptionType_INVALID_POLICY = &sValidationExceptionType_INVALID_POLICY
-var ValidationExceptionType_INVALID_ROLE_ARN = &sValidationExceptionType_INVALID_ROLE_ARN
-var ValidationExceptionType_MANIFEST_NAME_COLLISION = &sValidationExceptionType_MANIFEST_NAME_COLLISION
-var ValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH = &sValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH
-var ValidationExceptionType_CENC_IV_INCOMPATIBLE = &sValidationExceptionType_CENC_IV_INCOMPATIBLE
-var ValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE = &sValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE
-var ValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE = &sValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE
-var ValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED = &sValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED
-var ValidationExceptionType_ENCRYPTION_CONTRACT_SHARED = &sValidationExceptionType_ENCRYPTION_CONTRACT_SHARED
-var ValidationExceptionType_NUM_MANIFESTS_LOW = &sValidationExceptionType_NUM_MANIFESTS_LOW
-var ValidationExceptionType_NUM_MANIFESTS_HIGH = &sValidationExceptionType_NUM_MANIFESTS_HIGH
-var ValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE = &sValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE
-var ValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE = &sValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE
-var ValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE = &sValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE
-var ValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE = &sValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE
-var ValidationExceptionType_ROLE_ARN_INVALID_FORMAT = &sValidationExceptionType_ROLE_ARN_INVALID_FORMAT
-var ValidationExceptionType_URL_INVALID = &sValidationExceptionType_URL_INVALID
-var ValidationExceptionType_URL_SCHEME = &sValidationExceptionType_URL_SCHEME
-var ValidationExceptionType_URL_USER_INFO = &sValidationExceptionType_URL_USER_INFO
-var ValidationExceptionType_URL_PORT = &sValidationExceptionType_URL_PORT
-var ValidationExceptionType_URL_UNKNOWN_HOST = &sValidationExceptionType_URL_UNKNOWN_HOST
-var ValidationExceptionType_URL_LOCAL_ADDRESS = &sValidationExceptionType_URL_LOCAL_ADDRESS
-var ValidationExceptionType_URL_LOOPBACK_ADDRESS = &sValidationExceptionType_URL_LOOPBACK_ADDRESS
-var ValidationExceptionType_URL_LINK_LOCAL_ADDRESS = &sValidationExceptionType_URL_LINK_LOCAL_ADDRESS
-var ValidationExceptionType_URL_MULTICAST_ADDRESS = &sValidationExceptionType_URL_MULTICAST_ADDRESS
-var ValidationExceptionType_MEMBER_INVALID = &sValidationExceptionType_MEMBER_INVALID
-var ValidationExceptionType_MEMBER_MISSING = &sValidationExceptionType_MEMBER_MISSING
-var ValidationExceptionType_MEMBER_MIN_VALUE = &sValidationExceptionType_MEMBER_MIN_VALUE
-var ValidationExceptionType_MEMBER_MAX_VALUE = &sValidationExceptionType_MEMBER_MAX_VALUE
-var ValidationExceptionType_MEMBER_MIN_LENGTH = &sValidationExceptionType_MEMBER_MIN_LENGTH
-var ValidationExceptionType_MEMBER_MAX_LENGTH = &sValidationExceptionType_MEMBER_MAX_LENGTH
-var ValidationExceptionType_MEMBER_INVALID_ENUM_VALUE = &sValidationExceptionType_MEMBER_INVALID_ENUM_VALUE
-var ValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN = &sValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN
-var ValidationExceptionType_INVALID_MANIFEST_FILTER = &sValidationExceptionType_INVALID_MANIFEST_FILTER
-var ValidationExceptionType_INVALID_DRM_SETTINGS = &sValidationExceptionType_INVALID_DRM_SETTINGS
-var ValidationExceptionType_INVALID_TIME_DELAY_SECONDS = &sValidationExceptionType_INVALID_TIME_DELAY_SECONDS
-var ValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME = &sValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME
-var ValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST = &sValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST
-var ValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE = &sValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE
-var ValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE = &sValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE
-var ValidationExceptionType_TIMING_SOURCE_MISSING = &sValidationExceptionType_TIMING_SOURCE_MISSING
-var ValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION = &sValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION
-var ValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES = &sValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES
-var ValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS = &sValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS
-var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION = &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION
-var ValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY = &sValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY
-var ValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION = &sValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION
-var ValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT = &sValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT
-var ValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS = &sValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS
-var ValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION = &sValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION
-var ValidationExceptionType_INVALID_HARVEST_JOB_DURATION = &sValidationExceptionType_INVALID_HARVEST_JOB_DURATION
-var ValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE = &sValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE
-var ValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION = &sValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION
-var ValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED = &sValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED
-var ValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END = &sValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END
-var ValidationExceptionType_START_TAG_TIME_OFFSET_INVALID = &sValidationExceptionType_START_TAG_TIME_OFFSET_INVALID
-var ValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION = &sValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION
-var ValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE = &sValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE
-var ValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION = &sValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION
-var ValidationExceptionType_INCOMPATIBLE_XML_ENCODING = &sValidationExceptionType_INCOMPATIBLE_XML_ENCODING
-var ValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE = &sValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE
-var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING = &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING
-var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION = &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION
-var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION = &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION
-var ValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST = &sValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST
-var ValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST = &sValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST
-var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST = &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST
-var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST = &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST
-var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST = &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST
-var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE = &sValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE
-var ValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION = &sValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION
-var ValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED = &sValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED
-var ValidationExceptionType_GET_SECRET_VALUE_DENIED = &sValidationExceptionType_GET_SECRET_VALUE_DENIED
-var ValidationExceptionType_DESCRIBE_SECRET_DENIED = &sValidationExceptionType_DESCRIBE_SECRET_DENIED
-var ValidationExceptionType_INVALID_SECRET_FORMAT = &sValidationExceptionType_INVALID_SECRET_FORMAT
-var ValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR = &sValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR
-var ValidationExceptionType_INVALID_SECRET_KEY = &sValidationExceptionType_INVALID_SECRET_KEY
-var ValidationExceptionType_INVALID_SECRET_VALUE = &sValidationExceptionType_INVALID_SECRET_VALUE
-var ValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND = &sValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND
-var ValidationExceptionType_DECRYPT_SECRET_FAILED = &sValidationExceptionType_DECRYPT_SECRET_FAILED
-var ValidationExceptionType_TOO_MANY_SECRETS = &sValidationExceptionType_TOO_MANY_SECRETS
-var ValidationExceptionType_DUPLICATED_SECRET = &sValidationExceptionType_DUPLICATED_SECRET
-var ValidationExceptionType_MALFORMED_SECRET_ARN = &sValidationExceptionType_MALFORMED_SECRET_ARN
-var ValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT = &sValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT
-var ValidationExceptionType_SECRET_FROM_DIFFERENT_REGION = &sValidationExceptionType_SECRET_FROM_DIFFERENT_REGION
-var ValidationExceptionType_INVALID_SECRET = &sValidationExceptionType_INVALID_SECRET
-var ValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION = &sValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION
-var ValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND = &sValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND
-var ValidationExceptionType_CERTIFICATE_ACCESS_DENIED = &sValidationExceptionType_CERTIFICATE_ACCESS_DENIED
-var ValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED = &sValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED
-var ValidationExceptionType_INVALID_CERTIFICATE_STATUS = &sValidationExceptionType_INVALID_CERTIFICATE_STATUS
-var ValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM = &sValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM
-var ValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM = &sValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM
-var ValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME = &sValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME
-var ValidationExceptionType_INVALID_ARN = &sValidationExceptionType_INVALID_ARN
-var ValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION = &sValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION
-var ValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION = &sValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION
-var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE = &sValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE
-var ValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE = &sValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE
-var ValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE = &sValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE
-var ValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION = &sValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION
-var ValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE = &sValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE
-var ValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE = &sValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE
-var ValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED = &sValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED
-var ValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND = &sValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND
-var ValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE = &sValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE
-var ValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB
-var ValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE = &sValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE
-var ValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT = &sValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT
-var ValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS = &sValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS
-var ValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG = &sValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED
-var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION = &sValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION
-var ValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED = &sValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED
-var ValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER = &sValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER
-var ValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION = &sValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION
-var ValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1 = &sValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1
-var ValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED = &sValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED
-var ValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE = &sValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE
-var ValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE = &sValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE
-var ValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH = &sValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH
-var ValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED = &sValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED
-var ValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED = &sValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED
-
-var CancelHarvestJobRequest = &sCancelHarvestJobRequest
-var CancelHarvestJobRequest_ChannelGroupName = &sCancelHarvestJobRequest_ChannelGroupName
-var CancelHarvestJobRequest_ChannelName = &sCancelHarvestJobRequest_ChannelName
-var CancelHarvestJobRequest_OriginEndpointName = &sCancelHarvestJobRequest_OriginEndpointName
-var CancelHarvestJobRequest_HarvestJobName = &sCancelHarvestJobRequest_HarvestJobName
-var CancelHarvestJobRequest_ETag = &sCancelHarvestJobRequest_ETag
-
-var CancelHarvestJobResponse = &sCancelHarvestJobResponse
-
-var CreateChannelGroupRequest = &sCreateChannelGroupRequest
-var CreateChannelGroupRequest_ChannelGroupName = &sCreateChannelGroupRequest_ChannelGroupName
-var CreateChannelGroupRequest_ClientToken = &sCreateChannelGroupRequest_ClientToken
-var CreateChannelGroupRequest_Description = &sCreateChannelGroupRequest_Description
-var CreateChannelGroupRequest_Tags = &sCreateChannelGroupRequest_Tags
-
-var CreateChannelGroupResponse = &sCreateChannelGroupResponse
-var CreateChannelGroupResponse_ChannelGroupName = &sCreateChannelGroupResponse_ChannelGroupName
-var CreateChannelGroupResponse_Arn = &sCreateChannelGroupResponse_Arn
-var CreateChannelGroupResponse_EgressDomain = &sCreateChannelGroupResponse_EgressDomain
-var CreateChannelGroupResponse_CreatedAt = &sCreateChannelGroupResponse_CreatedAt
-var CreateChannelGroupResponse_ModifiedAt = &sCreateChannelGroupResponse_ModifiedAt
-var CreateChannelGroupResponse_ETag = &sCreateChannelGroupResponse_ETag
-var CreateChannelGroupResponse_Description = &sCreateChannelGroupResponse_Description
-var CreateChannelGroupResponse_Tags = &sCreateChannelGroupResponse_Tags
-
-var CreateChannelRequest = &sCreateChannelRequest
-var CreateChannelRequest_ChannelGroupName = &sCreateChannelRequest_ChannelGroupName
-var CreateChannelRequest_ChannelName = &sCreateChannelRequest_ChannelName
-var CreateChannelRequest_ClientToken = &sCreateChannelRequest_ClientToken
-var CreateChannelRequest_InputType = &sCreateChannelRequest_InputType
-var CreateChannelRequest_Description = &sCreateChannelRequest_Description
-var CreateChannelRequest_InputSwitchConfiguration = &sCreateChannelRequest_InputSwitchConfiguration
-var CreateChannelRequest_OutputHeaderConfiguration = &sCreateChannelRequest_OutputHeaderConfiguration
-var CreateChannelRequest_MultiviewConfiguration = &sCreateChannelRequest_MultiviewConfiguration
-var CreateChannelRequest_OutputLockingMode = &sCreateChannelRequest_OutputLockingMode
-var CreateChannelRequest_Tags = &sCreateChannelRequest_Tags
-
-var CreateChannelResponse = &sCreateChannelResponse
-var CreateChannelResponse_MultiviewConfiguration = &sCreateChannelResponse_MultiviewConfiguration
-var CreateChannelResponse_AttachedMultiviewChannels = &sCreateChannelResponse_AttachedMultiviewChannels
-var CreateChannelResponse_Arn = &sCreateChannelResponse_Arn
-var CreateChannelResponse_ChannelName = &sCreateChannelResponse_ChannelName
-var CreateChannelResponse_ChannelGroupName = &sCreateChannelResponse_ChannelGroupName
-var CreateChannelResponse_CreatedAt = &sCreateChannelResponse_CreatedAt
-var CreateChannelResponse_ModifiedAt = &sCreateChannelResponse_ModifiedAt
-var CreateChannelResponse_Description = &sCreateChannelResponse_Description
-var CreateChannelResponse_IngestEndpoints = &sCreateChannelResponse_IngestEndpoints
-var CreateChannelResponse_InputType = &sCreateChannelResponse_InputType
-var CreateChannelResponse_ETag = &sCreateChannelResponse_ETag
-var CreateChannelResponse_Tags = &sCreateChannelResponse_Tags
-var CreateChannelResponse_InputSwitchConfiguration = &sCreateChannelResponse_InputSwitchConfiguration
-var CreateChannelResponse_OutputHeaderConfiguration = &sCreateChannelResponse_OutputHeaderConfiguration
-var CreateChannelResponse_OutputLockingMode = &sCreateChannelResponse_OutputLockingMode
-
-var CreateHarvestJobRequest = &sCreateHarvestJobRequest
-var CreateHarvestJobRequest_ChannelGroupName = &sCreateHarvestJobRequest_ChannelGroupName
-var CreateHarvestJobRequest_ChannelName = &sCreateHarvestJobRequest_ChannelName
-var CreateHarvestJobRequest_OriginEndpointName = &sCreateHarvestJobRequest_OriginEndpointName
-var CreateHarvestJobRequest_Description = &sCreateHarvestJobRequest_Description
-var CreateHarvestJobRequest_HarvestedManifests = &sCreateHarvestJobRequest_HarvestedManifests
-var CreateHarvestJobRequest_ScheduleConfiguration = &sCreateHarvestJobRequest_ScheduleConfiguration
-var CreateHarvestJobRequest_Destination = &sCreateHarvestJobRequest_Destination
-var CreateHarvestJobRequest_ClientToken = &sCreateHarvestJobRequest_ClientToken
-var CreateHarvestJobRequest_HarvestJobName = &sCreateHarvestJobRequest_HarvestJobName
-var CreateHarvestJobRequest_Tags = &sCreateHarvestJobRequest_Tags
-
-var CreateHarvestJobResponse = &sCreateHarvestJobResponse
-var CreateHarvestJobResponse_ChannelGroupName = &sCreateHarvestJobResponse_ChannelGroupName
-var CreateHarvestJobResponse_ChannelName = &sCreateHarvestJobResponse_ChannelName
-var CreateHarvestJobResponse_OriginEndpointName = &sCreateHarvestJobResponse_OriginEndpointName
-var CreateHarvestJobResponse_Destination = &sCreateHarvestJobResponse_Destination
-var CreateHarvestJobResponse_HarvestJobName = &sCreateHarvestJobResponse_HarvestJobName
-var CreateHarvestJobResponse_HarvestedManifests = &sCreateHarvestJobResponse_HarvestedManifests
-var CreateHarvestJobResponse_Description = &sCreateHarvestJobResponse_Description
-var CreateHarvestJobResponse_ScheduleConfiguration = &sCreateHarvestJobResponse_ScheduleConfiguration
-var CreateHarvestJobResponse_Arn = &sCreateHarvestJobResponse_Arn
-var CreateHarvestJobResponse_CreatedAt = &sCreateHarvestJobResponse_CreatedAt
-var CreateHarvestJobResponse_ModifiedAt = &sCreateHarvestJobResponse_ModifiedAt
-var CreateHarvestJobResponse_Status = &sCreateHarvestJobResponse_Status
-var CreateHarvestJobResponse_ErrorMessage = &sCreateHarvestJobResponse_ErrorMessage
-var CreateHarvestJobResponse_ETag = &sCreateHarvestJobResponse_ETag
-var CreateHarvestJobResponse_Tags = &sCreateHarvestJobResponse_Tags
-
-var CreateOriginEndpointRequest = &sCreateOriginEndpointRequest
-var CreateOriginEndpointRequest_ChannelGroupName = &sCreateOriginEndpointRequest_ChannelGroupName
-var CreateOriginEndpointRequest_ChannelName = &sCreateOriginEndpointRequest_ChannelName
-var CreateOriginEndpointRequest_OriginEndpointName = &sCreateOriginEndpointRequest_OriginEndpointName
-var CreateOriginEndpointRequest_ContainerType = &sCreateOriginEndpointRequest_ContainerType
-var CreateOriginEndpointRequest_Segment = &sCreateOriginEndpointRequest_Segment
-var CreateOriginEndpointRequest_ClientToken = &sCreateOriginEndpointRequest_ClientToken
-var CreateOriginEndpointRequest_Description = &sCreateOriginEndpointRequest_Description
-var CreateOriginEndpointRequest_StartoverWindowSeconds = &sCreateOriginEndpointRequest_StartoverWindowSeconds
-var CreateOriginEndpointRequest_HlsManifests = &sCreateOriginEndpointRequest_HlsManifests
-var CreateOriginEndpointRequest_LowLatencyHlsManifests = &sCreateOriginEndpointRequest_LowLatencyHlsManifests
-var CreateOriginEndpointRequest_DashManifests = &sCreateOriginEndpointRequest_DashManifests
-var CreateOriginEndpointRequest_MssManifests = &sCreateOriginEndpointRequest_MssManifests
-var CreateOriginEndpointRequest_ForceEndpointErrorConfiguration = &sCreateOriginEndpointRequest_ForceEndpointErrorConfiguration
-var CreateOriginEndpointRequest_UriSeparator = &sCreateOriginEndpointRequest_UriSeparator
-var CreateOriginEndpointRequest_StreamNameOutputMode = &sCreateOriginEndpointRequest_StreamNameOutputMode
-var CreateOriginEndpointRequest_Tags = &sCreateOriginEndpointRequest_Tags
-
-var CreateOriginEndpointResponse = &sCreateOriginEndpointResponse
-var CreateOriginEndpointResponse_Arn = &sCreateOriginEndpointResponse_Arn
-var CreateOriginEndpointResponse_ChannelGroupName = &sCreateOriginEndpointResponse_ChannelGroupName
-var CreateOriginEndpointResponse_ChannelName = &sCreateOriginEndpointResponse_ChannelName
-var CreateOriginEndpointResponse_OriginEndpointName = &sCreateOriginEndpointResponse_OriginEndpointName
-var CreateOriginEndpointResponse_ContainerType = &sCreateOriginEndpointResponse_ContainerType
-var CreateOriginEndpointResponse_Segment = &sCreateOriginEndpointResponse_Segment
-var CreateOriginEndpointResponse_CreatedAt = &sCreateOriginEndpointResponse_CreatedAt
-var CreateOriginEndpointResponse_ModifiedAt = &sCreateOriginEndpointResponse_ModifiedAt
-var CreateOriginEndpointResponse_Description = &sCreateOriginEndpointResponse_Description
-var CreateOriginEndpointResponse_StartoverWindowSeconds = &sCreateOriginEndpointResponse_StartoverWindowSeconds
-var CreateOriginEndpointResponse_HlsManifests = &sCreateOriginEndpointResponse_HlsManifests
-var CreateOriginEndpointResponse_LowLatencyHlsManifests = &sCreateOriginEndpointResponse_LowLatencyHlsManifests
-var CreateOriginEndpointResponse_DashManifests = &sCreateOriginEndpointResponse_DashManifests
-var CreateOriginEndpointResponse_MssManifests = &sCreateOriginEndpointResponse_MssManifests
-var CreateOriginEndpointResponse_ForceEndpointErrorConfiguration = &sCreateOriginEndpointResponse_ForceEndpointErrorConfiguration
-var CreateOriginEndpointResponse_UriSeparator = &sCreateOriginEndpointResponse_UriSeparator
-var CreateOriginEndpointResponse_StreamNameOutputMode = &sCreateOriginEndpointResponse_StreamNameOutputMode
-var CreateOriginEndpointResponse_ETag = &sCreateOriginEndpointResponse_ETag
-var CreateOriginEndpointResponse_Tags = &sCreateOriginEndpointResponse_Tags
-
-var DeleteChannelGroupRequest = &sDeleteChannelGroupRequest
-var DeleteChannelGroupRequest_ChannelGroupName = &sDeleteChannelGroupRequest_ChannelGroupName
-
-var DeleteChannelGroupResponse = &sDeleteChannelGroupResponse
-
-var DeleteChannelRequest = &sDeleteChannelRequest
-var DeleteChannelRequest_ChannelGroupName = &sDeleteChannelRequest_ChannelGroupName
-var DeleteChannelRequest_ChannelName = &sDeleteChannelRequest_ChannelName
-
-var DeleteChannelResponse = &sDeleteChannelResponse
-
-var DeleteChannelPolicyRequest = &sDeleteChannelPolicyRequest
-var DeleteChannelPolicyRequest_ChannelGroupName = &sDeleteChannelPolicyRequest_ChannelGroupName
-var DeleteChannelPolicyRequest_ChannelName = &sDeleteChannelPolicyRequest_ChannelName
-
-var DeleteChannelPolicyResponse = &sDeleteChannelPolicyResponse
-
-var DeleteOriginEndpointRequest = &sDeleteOriginEndpointRequest
-var DeleteOriginEndpointRequest_ChannelGroupName = &sDeleteOriginEndpointRequest_ChannelGroupName
-var DeleteOriginEndpointRequest_ChannelName = &sDeleteOriginEndpointRequest_ChannelName
-var DeleteOriginEndpointRequest_OriginEndpointName = &sDeleteOriginEndpointRequest_OriginEndpointName
-
-var DeleteOriginEndpointResponse = &sDeleteOriginEndpointResponse
-
-var DeleteOriginEndpointPolicyRequest = &sDeleteOriginEndpointPolicyRequest
-var DeleteOriginEndpointPolicyRequest_ChannelGroupName = &sDeleteOriginEndpointPolicyRequest_ChannelGroupName
-var DeleteOriginEndpointPolicyRequest_ChannelName = &sDeleteOriginEndpointPolicyRequest_ChannelName
-var DeleteOriginEndpointPolicyRequest_OriginEndpointName = &sDeleteOriginEndpointPolicyRequest_OriginEndpointName
-
-var DeleteOriginEndpointPolicyResponse = &sDeleteOriginEndpointPolicyResponse
-
-var GetChannelGroupRequest = &sGetChannelGroupRequest
-var GetChannelGroupRequest_ChannelGroupName = &sGetChannelGroupRequest_ChannelGroupName
-
-var GetChannelGroupResponse = &sGetChannelGroupResponse
-var GetChannelGroupResponse_ChannelGroupName = &sGetChannelGroupResponse_ChannelGroupName
-var GetChannelGroupResponse_Arn = &sGetChannelGroupResponse_Arn
-var GetChannelGroupResponse_EgressDomain = &sGetChannelGroupResponse_EgressDomain
-var GetChannelGroupResponse_CreatedAt = &sGetChannelGroupResponse_CreatedAt
-var GetChannelGroupResponse_ModifiedAt = &sGetChannelGroupResponse_ModifiedAt
-var GetChannelGroupResponse_Description = &sGetChannelGroupResponse_Description
-var GetChannelGroupResponse_ETag = &sGetChannelGroupResponse_ETag
-var GetChannelGroupResponse_Tags = &sGetChannelGroupResponse_Tags
-
-var GetChannelRequest = &sGetChannelRequest
-var GetChannelRequest_ChannelGroupName = &sGetChannelRequest_ChannelGroupName
-var GetChannelRequest_ChannelName = &sGetChannelRequest_ChannelName
-
-var GetChannelResponse = &sGetChannelResponse
-var GetChannelResponse_MultiviewConfiguration = &sGetChannelResponse_MultiviewConfiguration
-var GetChannelResponse_AttachedMultiviewChannels = &sGetChannelResponse_AttachedMultiviewChannels
-var GetChannelResponse_Arn = &sGetChannelResponse_Arn
-var GetChannelResponse_ChannelName = &sGetChannelResponse_ChannelName
-var GetChannelResponse_ChannelGroupName = &sGetChannelResponse_ChannelGroupName
-var GetChannelResponse_CreatedAt = &sGetChannelResponse_CreatedAt
-var GetChannelResponse_ModifiedAt = &sGetChannelResponse_ModifiedAt
-var GetChannelResponse_ResetAt = &sGetChannelResponse_ResetAt
-var GetChannelResponse_Description = &sGetChannelResponse_Description
-var GetChannelResponse_IngestEndpoints = &sGetChannelResponse_IngestEndpoints
-var GetChannelResponse_InputType = &sGetChannelResponse_InputType
-var GetChannelResponse_ETag = &sGetChannelResponse_ETag
-var GetChannelResponse_Tags = &sGetChannelResponse_Tags
-var GetChannelResponse_InputSwitchConfiguration = &sGetChannelResponse_InputSwitchConfiguration
-var GetChannelResponse_OutputHeaderConfiguration = &sGetChannelResponse_OutputHeaderConfiguration
-var GetChannelResponse_OutputLockingMode = &sGetChannelResponse_OutputLockingMode
-
-var GetChannelPolicyRequest = &sGetChannelPolicyRequest
-var GetChannelPolicyRequest_ChannelGroupName = &sGetChannelPolicyRequest_ChannelGroupName
-var GetChannelPolicyRequest_ChannelName = &sGetChannelPolicyRequest_ChannelName
-
-var GetChannelPolicyResponse = &sGetChannelPolicyResponse
-var GetChannelPolicyResponse_ChannelGroupName = &sGetChannelPolicyResponse_ChannelGroupName
-var GetChannelPolicyResponse_ChannelName = &sGetChannelPolicyResponse_ChannelName
-var GetChannelPolicyResponse_Policy = &sGetChannelPolicyResponse_Policy
-
-var GetHarvestJobRequest = &sGetHarvestJobRequest
-var GetHarvestJobRequest_ChannelGroupName = &sGetHarvestJobRequest_ChannelGroupName
-var GetHarvestJobRequest_ChannelName = &sGetHarvestJobRequest_ChannelName
-var GetHarvestJobRequest_OriginEndpointName = &sGetHarvestJobRequest_OriginEndpointName
-var GetHarvestJobRequest_HarvestJobName = &sGetHarvestJobRequest_HarvestJobName
-
-var GetHarvestJobResponse = &sGetHarvestJobResponse
-var GetHarvestJobResponse_ChannelGroupName = &sGetHarvestJobResponse_ChannelGroupName
-var GetHarvestJobResponse_ChannelName = &sGetHarvestJobResponse_ChannelName
-var GetHarvestJobResponse_OriginEndpointName = &sGetHarvestJobResponse_OriginEndpointName
-var GetHarvestJobResponse_Destination = &sGetHarvestJobResponse_Destination
-var GetHarvestJobResponse_HarvestJobName = &sGetHarvestJobResponse_HarvestJobName
-var GetHarvestJobResponse_HarvestedManifests = &sGetHarvestJobResponse_HarvestedManifests
-var GetHarvestJobResponse_Description = &sGetHarvestJobResponse_Description
-var GetHarvestJobResponse_ScheduleConfiguration = &sGetHarvestJobResponse_ScheduleConfiguration
-var GetHarvestJobResponse_Arn = &sGetHarvestJobResponse_Arn
-var GetHarvestJobResponse_CreatedAt = &sGetHarvestJobResponse_CreatedAt
-var GetHarvestJobResponse_ModifiedAt = &sGetHarvestJobResponse_ModifiedAt
-var GetHarvestJobResponse_Status = &sGetHarvestJobResponse_Status
-var GetHarvestJobResponse_ErrorMessage = &sGetHarvestJobResponse_ErrorMessage
-var GetHarvestJobResponse_ETag = &sGetHarvestJobResponse_ETag
-var GetHarvestJobResponse_Tags = &sGetHarvestJobResponse_Tags
-
-var GetOriginEndpointRequest = &sGetOriginEndpointRequest
-var GetOriginEndpointRequest_ChannelGroupName = &sGetOriginEndpointRequest_ChannelGroupName
-var GetOriginEndpointRequest_ChannelName = &sGetOriginEndpointRequest_ChannelName
-var GetOriginEndpointRequest_OriginEndpointName = &sGetOriginEndpointRequest_OriginEndpointName
-
-var GetOriginEndpointResponse = &sGetOriginEndpointResponse
-var GetOriginEndpointResponse_Arn = &sGetOriginEndpointResponse_Arn
-var GetOriginEndpointResponse_ChannelGroupName = &sGetOriginEndpointResponse_ChannelGroupName
-var GetOriginEndpointResponse_ChannelName = &sGetOriginEndpointResponse_ChannelName
-var GetOriginEndpointResponse_OriginEndpointName = &sGetOriginEndpointResponse_OriginEndpointName
-var GetOriginEndpointResponse_ContainerType = &sGetOriginEndpointResponse_ContainerType
-var GetOriginEndpointResponse_Segment = &sGetOriginEndpointResponse_Segment
-var GetOriginEndpointResponse_CreatedAt = &sGetOriginEndpointResponse_CreatedAt
-var GetOriginEndpointResponse_ModifiedAt = &sGetOriginEndpointResponse_ModifiedAt
-var GetOriginEndpointResponse_ResetAt = &sGetOriginEndpointResponse_ResetAt
-var GetOriginEndpointResponse_Description = &sGetOriginEndpointResponse_Description
-var GetOriginEndpointResponse_StartoverWindowSeconds = &sGetOriginEndpointResponse_StartoverWindowSeconds
-var GetOriginEndpointResponse_HlsManifests = &sGetOriginEndpointResponse_HlsManifests
-var GetOriginEndpointResponse_LowLatencyHlsManifests = &sGetOriginEndpointResponse_LowLatencyHlsManifests
-var GetOriginEndpointResponse_DashManifests = &sGetOriginEndpointResponse_DashManifests
-var GetOriginEndpointResponse_MssManifests = &sGetOriginEndpointResponse_MssManifests
-var GetOriginEndpointResponse_ForceEndpointErrorConfiguration = &sGetOriginEndpointResponse_ForceEndpointErrorConfiguration
-var GetOriginEndpointResponse_UriSeparator = &sGetOriginEndpointResponse_UriSeparator
-var GetOriginEndpointResponse_StreamNameOutputMode = &sGetOriginEndpointResponse_StreamNameOutputMode
-var GetOriginEndpointResponse_ETag = &sGetOriginEndpointResponse_ETag
-var GetOriginEndpointResponse_Tags = &sGetOriginEndpointResponse_Tags
-
-var GetOriginEndpointPolicyRequest = &sGetOriginEndpointPolicyRequest
-var GetOriginEndpointPolicyRequest_ChannelGroupName = &sGetOriginEndpointPolicyRequest_ChannelGroupName
-var GetOriginEndpointPolicyRequest_ChannelName = &sGetOriginEndpointPolicyRequest_ChannelName
-var GetOriginEndpointPolicyRequest_OriginEndpointName = &sGetOriginEndpointPolicyRequest_OriginEndpointName
-
-var GetOriginEndpointPolicyResponse = &sGetOriginEndpointPolicyResponse
-var GetOriginEndpointPolicyResponse_ChannelGroupName = &sGetOriginEndpointPolicyResponse_ChannelGroupName
-var GetOriginEndpointPolicyResponse_ChannelName = &sGetOriginEndpointPolicyResponse_ChannelName
-var GetOriginEndpointPolicyResponse_OriginEndpointName = &sGetOriginEndpointPolicyResponse_OriginEndpointName
-var GetOriginEndpointPolicyResponse_Policy = &sGetOriginEndpointPolicyResponse_Policy
-var GetOriginEndpointPolicyResponse_CdnAuthConfiguration = &sGetOriginEndpointPolicyResponse_CdnAuthConfiguration
-
-var ListChannelGroupsRequest = &sListChannelGroupsRequest
-var ListChannelGroupsRequest_MaxResults = &sListChannelGroupsRequest_MaxResults
-var ListChannelGroupsRequest_NextToken = &sListChannelGroupsRequest_NextToken
-
-var ListChannelGroupsResponse = &sListChannelGroupsResponse
-var ListChannelGroupsResponse_Items = &sListChannelGroupsResponse_Items
-var ListChannelGroupsResponse_NextToken = &sListChannelGroupsResponse_NextToken
-
-var ListChannelsRequest = &sListChannelsRequest
-var ListChannelsRequest_ChannelGroupName = &sListChannelsRequest_ChannelGroupName
-var ListChannelsRequest_MaxResults = &sListChannelsRequest_MaxResults
-var ListChannelsRequest_NextToken = &sListChannelsRequest_NextToken
-
-var ListChannelsResponse = &sListChannelsResponse
-var ListChannelsResponse_Items = &sListChannelsResponse_Items
-var ListChannelsResponse_NextToken = &sListChannelsResponse_NextToken
-
-var ListHarvestJobsRequest = &sListHarvestJobsRequest
-var ListHarvestJobsRequest_ChannelGroupName = &sListHarvestJobsRequest_ChannelGroupName
-var ListHarvestJobsRequest_ChannelName = &sListHarvestJobsRequest_ChannelName
-var ListHarvestJobsRequest_OriginEndpointName = &sListHarvestJobsRequest_OriginEndpointName
-var ListHarvestJobsRequest_Status = &sListHarvestJobsRequest_Status
-var ListHarvestJobsRequest_MaxResults = &sListHarvestJobsRequest_MaxResults
-var ListHarvestJobsRequest_NextToken = &sListHarvestJobsRequest_NextToken
-
-var ListHarvestJobsResponse = &sListHarvestJobsResponse
-var ListHarvestJobsResponse_Items = &sListHarvestJobsResponse_Items
-var ListHarvestJobsResponse_NextToken = &sListHarvestJobsResponse_NextToken
-
-var ListOriginEndpointsRequest = &sListOriginEndpointsRequest
-var ListOriginEndpointsRequest_ChannelGroupName = &sListOriginEndpointsRequest_ChannelGroupName
-var ListOriginEndpointsRequest_ChannelName = &sListOriginEndpointsRequest_ChannelName
-var ListOriginEndpointsRequest_MaxResults = &sListOriginEndpointsRequest_MaxResults
-var ListOriginEndpointsRequest_NextToken = &sListOriginEndpointsRequest_NextToken
-
-var ListOriginEndpointsResponse = &sListOriginEndpointsResponse
-var ListOriginEndpointsResponse_Items = &sListOriginEndpointsResponse_Items
-var ListOriginEndpointsResponse_NextToken = &sListOriginEndpointsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutChannelPolicyRequest = &sPutChannelPolicyRequest
-var PutChannelPolicyRequest_ChannelGroupName = &sPutChannelPolicyRequest_ChannelGroupName
-var PutChannelPolicyRequest_ChannelName = &sPutChannelPolicyRequest_ChannelName
-var PutChannelPolicyRequest_Policy = &sPutChannelPolicyRequest_Policy
-
-var PutChannelPolicyResponse = &sPutChannelPolicyResponse
-
-var PutOriginEndpointPolicyRequest = &sPutOriginEndpointPolicyRequest
-var PutOriginEndpointPolicyRequest_ChannelGroupName = &sPutOriginEndpointPolicyRequest_ChannelGroupName
-var PutOriginEndpointPolicyRequest_ChannelName = &sPutOriginEndpointPolicyRequest_ChannelName
-var PutOriginEndpointPolicyRequest_OriginEndpointName = &sPutOriginEndpointPolicyRequest_OriginEndpointName
-var PutOriginEndpointPolicyRequest_Policy = &sPutOriginEndpointPolicyRequest_Policy
-var PutOriginEndpointPolicyRequest_CdnAuthConfiguration = &sPutOriginEndpointPolicyRequest_CdnAuthConfiguration
-
-var PutOriginEndpointPolicyResponse = &sPutOriginEndpointPolicyResponse
-
-var ResetChannelStateRequest = &sResetChannelStateRequest
-var ResetChannelStateRequest_ChannelGroupName = &sResetChannelStateRequest_ChannelGroupName
-var ResetChannelStateRequest_ChannelName = &sResetChannelStateRequest_ChannelName
-
-var ResetChannelStateResponse = &sResetChannelStateResponse
-var ResetChannelStateResponse_ChannelGroupName = &sResetChannelStateResponse_ChannelGroupName
-var ResetChannelStateResponse_ChannelName = &sResetChannelStateResponse_ChannelName
-var ResetChannelStateResponse_Arn = &sResetChannelStateResponse_Arn
-var ResetChannelStateResponse_ResetAt = &sResetChannelStateResponse_ResetAt
-
-var ResetOriginEndpointStateRequest = &sResetOriginEndpointStateRequest
-var ResetOriginEndpointStateRequest_ChannelGroupName = &sResetOriginEndpointStateRequest_ChannelGroupName
-var ResetOriginEndpointStateRequest_ChannelName = &sResetOriginEndpointStateRequest_ChannelName
-var ResetOriginEndpointStateRequest_OriginEndpointName = &sResetOriginEndpointStateRequest_OriginEndpointName
-
-var ResetOriginEndpointStateResponse = &sResetOriginEndpointStateResponse
-var ResetOriginEndpointStateResponse_ChannelGroupName = &sResetOriginEndpointStateResponse_ChannelGroupName
-var ResetOriginEndpointStateResponse_ChannelName = &sResetOriginEndpointStateResponse_ChannelName
-var ResetOriginEndpointStateResponse_OriginEndpointName = &sResetOriginEndpointStateResponse_OriginEndpointName
-var ResetOriginEndpointStateResponse_Arn = &sResetOriginEndpointStateResponse_Arn
-var ResetOriginEndpointStateResponse_ResetAt = &sResetOriginEndpointStateResponse_ResetAt
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateChannelGroupRequest = &sUpdateChannelGroupRequest
-var UpdateChannelGroupRequest_ChannelGroupName = &sUpdateChannelGroupRequest_ChannelGroupName
-var UpdateChannelGroupRequest_ETag = &sUpdateChannelGroupRequest_ETag
-var UpdateChannelGroupRequest_Description = &sUpdateChannelGroupRequest_Description
-
-var UpdateChannelGroupResponse = &sUpdateChannelGroupResponse
-var UpdateChannelGroupResponse_ChannelGroupName = &sUpdateChannelGroupResponse_ChannelGroupName
-var UpdateChannelGroupResponse_Arn = &sUpdateChannelGroupResponse_Arn
-var UpdateChannelGroupResponse_EgressDomain = &sUpdateChannelGroupResponse_EgressDomain
-var UpdateChannelGroupResponse_CreatedAt = &sUpdateChannelGroupResponse_CreatedAt
-var UpdateChannelGroupResponse_ModifiedAt = &sUpdateChannelGroupResponse_ModifiedAt
-var UpdateChannelGroupResponse_Description = &sUpdateChannelGroupResponse_Description
-var UpdateChannelGroupResponse_ETag = &sUpdateChannelGroupResponse_ETag
-var UpdateChannelGroupResponse_Tags = &sUpdateChannelGroupResponse_Tags
-
-var UpdateChannelRequest = &sUpdateChannelRequest
-var UpdateChannelRequest_ChannelGroupName = &sUpdateChannelRequest_ChannelGroupName
-var UpdateChannelRequest_ChannelName = &sUpdateChannelRequest_ChannelName
-var UpdateChannelRequest_ETag = &sUpdateChannelRequest_ETag
-var UpdateChannelRequest_Description = &sUpdateChannelRequest_Description
-var UpdateChannelRequest_InputSwitchConfiguration = &sUpdateChannelRequest_InputSwitchConfiguration
-var UpdateChannelRequest_OutputHeaderConfiguration = &sUpdateChannelRequest_OutputHeaderConfiguration
-var UpdateChannelRequest_MultiviewConfiguration = &sUpdateChannelRequest_MultiviewConfiguration
-
-var UpdateChannelResponse = &sUpdateChannelResponse
-var UpdateChannelResponse_MultiviewConfiguration = &sUpdateChannelResponse_MultiviewConfiguration
-var UpdateChannelResponse_AttachedMultiviewChannels = &sUpdateChannelResponse_AttachedMultiviewChannels
-var UpdateChannelResponse_Arn = &sUpdateChannelResponse_Arn
-var UpdateChannelResponse_ChannelName = &sUpdateChannelResponse_ChannelName
-var UpdateChannelResponse_ChannelGroupName = &sUpdateChannelResponse_ChannelGroupName
-var UpdateChannelResponse_CreatedAt = &sUpdateChannelResponse_CreatedAt
-var UpdateChannelResponse_ModifiedAt = &sUpdateChannelResponse_ModifiedAt
-var UpdateChannelResponse_Description = &sUpdateChannelResponse_Description
-var UpdateChannelResponse_IngestEndpoints = &sUpdateChannelResponse_IngestEndpoints
-var UpdateChannelResponse_InputType = &sUpdateChannelResponse_InputType
-var UpdateChannelResponse_ETag = &sUpdateChannelResponse_ETag
-var UpdateChannelResponse_Tags = &sUpdateChannelResponse_Tags
-var UpdateChannelResponse_InputSwitchConfiguration = &sUpdateChannelResponse_InputSwitchConfiguration
-var UpdateChannelResponse_OutputHeaderConfiguration = &sUpdateChannelResponse_OutputHeaderConfiguration
-var UpdateChannelResponse_OutputLockingMode = &sUpdateChannelResponse_OutputLockingMode
-
-var UpdateOriginEndpointRequest = &sUpdateOriginEndpointRequest
-var UpdateOriginEndpointRequest_ChannelGroupName = &sUpdateOriginEndpointRequest_ChannelGroupName
-var UpdateOriginEndpointRequest_ChannelName = &sUpdateOriginEndpointRequest_ChannelName
-var UpdateOriginEndpointRequest_OriginEndpointName = &sUpdateOriginEndpointRequest_OriginEndpointName
-var UpdateOriginEndpointRequest_ContainerType = &sUpdateOriginEndpointRequest_ContainerType
-var UpdateOriginEndpointRequest_Segment = &sUpdateOriginEndpointRequest_Segment
-var UpdateOriginEndpointRequest_Description = &sUpdateOriginEndpointRequest_Description
-var UpdateOriginEndpointRequest_StartoverWindowSeconds = &sUpdateOriginEndpointRequest_StartoverWindowSeconds
-var UpdateOriginEndpointRequest_HlsManifests = &sUpdateOriginEndpointRequest_HlsManifests
-var UpdateOriginEndpointRequest_LowLatencyHlsManifests = &sUpdateOriginEndpointRequest_LowLatencyHlsManifests
-var UpdateOriginEndpointRequest_DashManifests = &sUpdateOriginEndpointRequest_DashManifests
-var UpdateOriginEndpointRequest_MssManifests = &sUpdateOriginEndpointRequest_MssManifests
-var UpdateOriginEndpointRequest_ForceEndpointErrorConfiguration = &sUpdateOriginEndpointRequest_ForceEndpointErrorConfiguration
-var UpdateOriginEndpointRequest_UriSeparator = &sUpdateOriginEndpointRequest_UriSeparator
-var UpdateOriginEndpointRequest_StreamNameOutputMode = &sUpdateOriginEndpointRequest_StreamNameOutputMode
-var UpdateOriginEndpointRequest_ETag = &sUpdateOriginEndpointRequest_ETag
-
-var UpdateOriginEndpointResponse = &sUpdateOriginEndpointResponse
-var UpdateOriginEndpointResponse_Arn = &sUpdateOriginEndpointResponse_Arn
-var UpdateOriginEndpointResponse_ChannelGroupName = &sUpdateOriginEndpointResponse_ChannelGroupName
-var UpdateOriginEndpointResponse_ChannelName = &sUpdateOriginEndpointResponse_ChannelName
-var UpdateOriginEndpointResponse_OriginEndpointName = &sUpdateOriginEndpointResponse_OriginEndpointName
-var UpdateOriginEndpointResponse_ContainerType = &sUpdateOriginEndpointResponse_ContainerType
-var UpdateOriginEndpointResponse_Segment = &sUpdateOriginEndpointResponse_Segment
-var UpdateOriginEndpointResponse_CreatedAt = &sUpdateOriginEndpointResponse_CreatedAt
-var UpdateOriginEndpointResponse_ModifiedAt = &sUpdateOriginEndpointResponse_ModifiedAt
-var UpdateOriginEndpointResponse_Description = &sUpdateOriginEndpointResponse_Description
-var UpdateOriginEndpointResponse_StartoverWindowSeconds = &sUpdateOriginEndpointResponse_StartoverWindowSeconds
-var UpdateOriginEndpointResponse_HlsManifests = &sUpdateOriginEndpointResponse_HlsManifests
-var UpdateOriginEndpointResponse_LowLatencyHlsManifests = &sUpdateOriginEndpointResponse_LowLatencyHlsManifests
-var UpdateOriginEndpointResponse_MssManifests = &sUpdateOriginEndpointResponse_MssManifests
-var UpdateOriginEndpointResponse_ForceEndpointErrorConfiguration = &sUpdateOriginEndpointResponse_ForceEndpointErrorConfiguration
-var UpdateOriginEndpointResponse_UriSeparator = &sUpdateOriginEndpointResponse_UriSeparator
-var UpdateOriginEndpointResponse_StreamNameOutputMode = &sUpdateOriginEndpointResponse_StreamNameOutputMode
-var UpdateOriginEndpointResponse_ETag = &sUpdateOriginEndpointResponse_ETag
-var UpdateOriginEndpointResponse_Tags = &sUpdateOriginEndpointResponse_Tags
-var UpdateOriginEndpointResponse_DashManifests = &sUpdateOriginEndpointResponse_DashManifests
-
-var Mediapackagev2 = &smithy.ServiceSchema{Schema: &s_mediapackagev2, Version: "2022-12-25"}
+var sM35m = s(&iM35m, nil, &t1, kO, &eM35m)
+var sl2tk = s(&il2tk, nil, &t2, kO, &el2tk)
+var sSo2H = s(&iSo2H, nil, &t3, kO, &eSo2H)
+var s09vW = s(&i09vW, nil, &t4, kO, &e09vW)
+var sx1ro = s(&ix1ro, nil, &t5, kO, &ex1ro)
+var sNjYG = s(&iNjYG, nil, &t6, kO, &eNjYG)
+var svEqO = s(&ivEqO, nil, &t7, kO, &evEqO)
+var sOGoy = s(&iOGoy, nil, &t8, kO, &eOGoy)
+var sPaMR = s(&iPaMR, nil, &t9, kO, &ePaMR)
+var sLv7T = s(&iLv7T, nil, &t10, kO, &eLv7T)
+var s9TDX = s(&i9TDX, nil, &t11, kO, &e9TDX)
+var s6rD0 = s(&i6rD0, nil, &t12, kO, &e6rD0)
+var sstPu = s(&istPu, nil, &t13, kO, &estPu)
+var s6Mx5 = s(&i6Mx5, nil, &t14, kO, &e6Mx5)
+var sQag4 = s(&iQag4, nil, &t15, kO, &eQag4)
+var sFBaN = s(&iFBaN, nil, &t16, kO, &eFBaN)
+var sUTCL = s(&iUTCL, nil, &t17, kO, &eUTCL)
+var s6PzG = s(&i6PzG, nil, &t18, kO, &e6PzG)
+var sczKm = s(&iczKm, nil, &t19, kO, &eczKm)
+var s0DMr = s(&i0DMr, nil, &t20, kO, &e0DMr)
+var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
+var sRJz9 = s(&iRJz9, nil, &t22, kO, &eRJz9)
+var sLHyV = s(&iLHyV, nil, &t23, kO, &eLHyV)
+var swemL = s(&iwemL, nil, &t24, kO, &ewemL)
+var shOQ7 = s(&ihOQ7, nil, &t25, kO, &ehOQ7)
+var sTF9d = s(&iTF9d, nil, &t26, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t27, kO, &edZFM)
+var sY72D = s(&iY72D, nil, &t28, kO, &eY72D)
+var sM18J = s(&iM18J, nil, &t29, kO, &eM18J)
+var srjYD = s(&irjYD, nil, &t30, kO, &erjYD)
+var sVYyl = s(&iVYyl, nil, nil, kV, &eVYyl)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sd6ZW = s(&id6ZW, &md6ZW, nil, ke, &ed6ZW)
+var s0GdC = f("BINARY", &pUnit, nil, nil, kT, &e0GdC)
+var sBtGO = f("XML", &pUnit, nil, nil, kT, &eBtGO)
+var srgCD = s(&irgCD, &mrgCD, nil, ke, &ergCD)
+var s3tln = f("DATERANGE", &pUnit, nil, nil, kT, &e3tln)
+var sW5je = f("SCTE35_ENHANCED", &pUnit, nil, nil, kT, &eW5je)
+var sjjsE = s(&ijjsE, &mjjsE, nil, kL, &ejjsE)
+var srxbP = f("member", &iSKtp, nil, nil, ks, &erxbP)
+var sDOEj = s(&iDOEj, &mDOEj, nil, kT, &eDOEj)
+var splow = f("CdnIdentifierSecretArns", &iLfjP, &mLfjP, nil, kL, &eplow)
+var sUdwF = f("SecretsRoleArn", &pString, nil, nil, ks, &eUdwF)
+var sEPGB = s(&iEPGB, nil, nil, ks, &eEPGB)
+var sLfjP = s(&iLfjP, &mLfjP, nil, kL, &eLfjP)
+var s8se2 = f("member", &iEPGB, nil, nil, ks, &e8se2)
+var sJVf1 = s(&iJVf1, &mJVf1, nil, kT, &eJVf1)
+var s1zU2 = f("ChannelGroupName", &pString, nil, nil, ks, &e1zU2)
+var sx4Jx = f("Arn", &pString, nil, nil, ks, &ex4Jx)
+var sR53H = f("CreatedAt", &pTimestamp, nil, nil, kt, &eR53H)
+var scAp1 = f("ModifiedAt", &pTimestamp, nil, nil, kt, &ecAp1)
+var s4ltt = f("Description", &itFqn, nil, nil, ks, &e4ltt)
+var svt6U = s(&ivt6U, &mvt6U, nil, kL, &evt6U)
+var srnUG = f("member", &iJVf1, &mJVf1, nil, kT, &ernUG)
+var sX02K = s(&iX02K, &mX02K, nil, kL, &eX02K)
+var sZZez = f("member", &iooJV, &mooJV, nil, kT, &eZZez)
+var sooJV = s(&iooJV, &mooJV, nil, kT, &eooJV)
+var slrXN = f("Arn", &pString, nil, nil, ks, &elrXN)
+var sNWVt = f("ChannelName", &pString, nil, nil, ks, &eNWVt)
+var sB0yf = f("ChannelGroupName", &pString, nil, nil, ks, &eB0yf)
+var sfT1q = f("CreatedAt", &pTimestamp, nil, nil, kt, &efT1q)
+var sywBy = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eywBy)
+var s5HQV = f("Description", &itFqn, nil, nil, ks, &e5HQV)
+var scoxY = f("InputType", &iIbi4, &mIbi4, nil, ke, &ecoxY)
+var seli8 = f("OutputLockingMode", &iAPEe, &mAPEe, nil, ke, &eeli8)
+var sm7YP = f("MultiviewConfiguration", &iIN7k, &mIN7k, nil, kT, &em7YP)
+var sPB7L = f("AttachedMultiviewChannels", &ijjsE, &mjjsE, nil, kL, &ePB7L)
+var skJqS = s(&ikJqS, &mkJqS, nil, ke, &ekJqS)
+var sOqSd = f("CENC", &pUnit, nil, nil, kT, &eOqSd)
+var sAZ1q = f("CBCS", &pUnit, nil, nil, kT, &eAZ1q)
+var srXRE = s(&irXRE, &mrXRE, &t32, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var s0nGP = f("ConflictExceptionType", &itkK7, &mtkK7, nil, ke, &e0nGP)
+var stkK7 = s(&itkK7, &mtkK7, nil, ke, &etkK7)
+var s5PGp = f("RESOURCE_IN_USE", &pUnit, nil, nil, kT, &e5PGp)
+var sJtvq = f("RESOURCE_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eJtvq)
+var sEctX = f("IDEMPOTENT_PARAMETER_MISMATCH", &pUnit, nil, nil, kT, &eEctX)
+var sOfp0 = f("CONFLICTING_OPERATION", &pUnit, nil, nil, kT, &eOfp0)
+var sCnSx = s(&iCnSx, &mCnSx, nil, ke, &eCnSx)
+var s2o7R = f("TS", &pUnit, nil, nil, kT, &e2o7R)
+var soK95 = f("CMAF", &pUnit, nil, nil, kT, &eoK95)
+var sVkdn = f("ISM", &pUnit, nil, nil, kT, &eVkdn)
+var szYHN = s(&izYHN, &mzYHN, nil, kT, &ezYHN)
+var shKmg = f("ContentKeyPeriodTiming", &iBR2u, &mBR2u, nil, ke, &ehKmg)
+var sBR2u = s(&iBR2u, &mBR2u, nil, ke, &eBR2u)
+var soyHg = f("INDEX_ONLY", &pUnit, nil, nil, kT, &eoyHg)
+var sYnN8 = f("START_END_ONLY", &pUnit, nil, nil, kT, &eYnN8)
+var srn6D = f("INDEX_WITH_START_END", &pUnit, nil, nil, kT, &ern6D)
+var sHYZJ = s(&iHYZJ, &mHYZJ, nil, kT, &eHYZJ)
+var sCP4e = f("ManifestName", &iwnsi, nil, nil, ks, &eCP4e)
+var stqbH = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &etqbH)
+var sfklC = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &efklC)
+var shgun = f("MinUpdatePeriodSeconds", &pInteger, nil, nil, ki, &ehgun)
+var s7qGW = f("MinBufferTimeSeconds", &pInteger, nil, nil, ki, &e7qGW)
+var sbmOE = f("SuggestedPresentationDelaySeconds", &pInteger, nil, nil, ki, &ebmOE)
+var sYV7g = f("SegmentTemplateFormat", &iiOXe, &miOXe, nil, ke, &eYV7g)
+var sCves = f("PeriodTriggers", &iKVcf, &mKVcf, nil, kL, &eCves)
+var sLvYJ = f("ScteDash", &ifwuZ, &mfwuZ, nil, kT, &eLvYJ)
+var sf3Wh = f("DrmSignaling", &iJgZB, &mJgZB, nil, ke, &ef3Wh)
+var s9E8h = f("UtcTiming", &i2A0E, &m2A0E, nil, kT, &e9E8h)
+var sUzUf = f("Profiles", &ilOYX, &mlOYX, nil, kL, &eUzUf)
+var sA8Zs = f("BaseUrls", &i2G17, &m2G17, nil, kL, &eA8Zs)
+var s8cng = f("ProgramInformation", &i03OX, &m03OX, nil, kT, &e8cng)
+var sQBAM = f("DvbSettings", &i5eeC, &m5eeC, nil, kT, &eQBAM)
+var sqLBO = f("Compactness", &iiz60, &miz60, nil, ke, &eqLBO)
+var sMOvp = f("BandwidthReportingMode", &i7ZkR, &m7ZkR, nil, ke, &eMOvp)
+var srWzI = f("AudioTimelinePattern", &i6cbS, &m6cbS, nil, ke, &erWzI)
+var sql73 = f("SubtitleConfiguration", &i1WsZ, &m1WsZ, nil, kT, &eql73)
+var sZfoD = f("UriPathType", &iQrO6, &mQrO6, nil, ke, &eZfoD)
+var sEsW5 = f("AvailabilityStartTimeConfiguration", &ieRpp, &meRpp, nil, kU, &eEsW5)
+var sIRTC = s(&iIRTC, &mIRTC, nil, kL, &eIRTC)
+var s958i = f("member", &iHYZJ, &mHYZJ, nil, kT, &e958i)
+var sTmVt = s(&iTmVt, &mTmVt, nil, kT, &eTmVt)
+var sZ4le = f("ManifestName", &iwnsi, nil, nil, ks, &eZ4le)
+var sB3jH = f("ChildManifestName", &iwnsi, nil, nil, ks, &eB3jH)
+var sGsOi = f("ScteHls", &in0Ql, &mn0Ql, nil, kT, &eGsOi)
+var sgZ9b = f("StartTag", &iIrFP, &mIrFP, nil, kT, &egZ9b)
+var suVfD = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &euVfD)
+var sUkTs = f("ProgramDateTimeIntervalSeconds", &pInteger, nil, nil, ki, &eUkTs)
+var seCMW = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &eeCMW)
+var sskpv = f("UrlEncodeChildManifest", &pBoolean, nil, nil, kz, &eskpv)
+var sa1MK = f("UriPathType", &iQrO6, &mQrO6, nil, ke, &ea1MK)
+var s8Vex = s(&i8Vex, &m8Vex, nil, kL, &e8Vex)
+var se0cf = f("member", &iTmVt, &mTmVt, nil, kT, &ee0cf)
+var sG3tR = s(&iG3tR, &mG3tR, nil, kT, &eG3tR)
+var sbuyY = f("ManifestName", &iwnsi, nil, nil, ks, &ebuyY)
+var s5gdT = f("ChildManifestName", &iwnsi, nil, nil, ks, &e5gdT)
+var stU82 = f("ScteHls", &in0Ql, &mn0Ql, nil, kT, &etU82)
+var s1bHS = f("StartTag", &iIrFP, &mIrFP, nil, kT, &e1bHS)
+var s0kYa = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &e0kYa)
+var selU5 = f("ProgramDateTimeIntervalSeconds", &pInteger, nil, nil, ki, &eelU5)
+var sAMSL = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &eAMSL)
+var su0J0 = f("UrlEncodeChildManifest", &pBoolean, nil, nil, kz, &eu0J0)
+var sDXTJ = f("UriPathType", &iQrO6, &mQrO6, nil, ke, &eDXTJ)
+var s8tsy = s(&i8tsy, &m8tsy, nil, kL, &e8tsy)
+var s0rQZ = f("member", &iG3tR, &mG3tR, nil, kT, &e0rQZ)
+var stWui = s(&itWui, &mtWui, nil, kT, &etWui)
+var s2ktv = f("ManifestName", &iwnsi, nil, nil, ks, &e2ktv)
+var sE6yF = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &eE6yF)
+var slvGj = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &elvGj)
+var sVo5w = f("ManifestLayout", &iYCke, &mYCke, nil, ke, &eVo5w)
+var srPBv = s(&irPBv, &mrPBv, nil, kL, &erPBv)
+var spBwF = f("member", &itWui, &mtWui, nil, kT, &epBwF)
+var sFsxY = s(&iFsxY, &mFsxY, nil, ke, &eFsxY)
+var sEnYr = f("PROGRAM", &pUnit, nil, nil, kT, &eEnYr)
+var svXAE = f("CHAPTER", &pUnit, nil, nil, kT, &evXAE)
+var sVNIu = f("UNSCHEDULED_EVENT", &pUnit, nil, nil, kT, &eVNIu)
+var s37P5 = f("ALTERNATE_CONTENT_OPPORTUNITY", &pUnit, nil, nil, kT, &e37P5)
+var sb1CX = f("NETWORK", &pUnit, nil, nil, kT, &eb1CX)
+var sDYkx = s(&iDYkx, &mDYkx, nil, kL, &eDYkx)
+var sjl2L = f("member", &iFsxY, &mFsxY, nil, ke, &ejl2L)
+var s6cbS = s(&i6cbS, &m6cbS, nil, ke, &e6cbS)
+var s9wJX = f("NONE", &pUnit, nil, nil, kT, &e9wJX)
+var sLs08 = f("PATTERNED", &pUnit, nil, nil, kT, &eLs08)
+var seRpp = s(&ieRpp, &meRpp, nil, kU, &eeRpp)
+var s8JPT = f("FixedAvailabilityStartTime", &pTimestamp, nil, &t33, kt, &e8JPT)
+var s7ZkR = s(&i7ZkR, &m7ZkR, nil, ke, &e7ZkR)
+var spADl = f("AVERAGE", &pUnit, nil, nil, kT, &epADl)
+var sKMkH = f("MAX", &pUnit, nil, nil, kT, &eKMkH)
+var sHEFJ = s(&iHEFJ, &mHEFJ, nil, kT, &eHEFJ)
+var sHTGu = f("Url", &pString, nil, nil, ks, &eHTGu)
+var s50VL = f("ServiceLocation", &pString, nil, nil, ks, &e50VL)
+var sNZXV = f("DvbPriority", &pInteger, nil, nil, ki, &eNZXV)
+var sxfRc = f("DvbWeight", &pInteger, nil, nil, ki, &exfRc)
+var s2G17 = s(&i2G17, &m2G17, nil, kL, &e2G17)
+var s7yrl = f("member", &iHEFJ, &mHEFJ, nil, kT, &e7yrl)
+var siz60 = s(&iiz60, &miz60, nil, ke, &eiz60)
+var sipxb = f("STANDARD", &pUnit, nil, nil, kT, &eipxb)
+var sVgcf = f("NONE", &pUnit, nil, nil, kT, &eVgcf)
+var sJgZB = s(&iJgZB, &mJgZB, nil, ke, &eJgZB)
+var s3riv = f("INDIVIDUAL", &pUnit, nil, nil, kT, &e3riv)
+var s3f3J = f("REFERENCED", &pUnit, nil, nil, kT, &e3f3J)
+var sNgQt = s(&iNgQt, &mNgQt, nil, kL, &eNgQt)
+var sVRQg = f("member", &i21dO, &m21dO, nil, kT, &eVRQg)
+var sV5ig = s(&iV5ig, &mV5ig, nil, kT, &eV5ig)
+var s0bVZ = f("Url", &pString, nil, nil, ks, &e0bVZ)
+var sV0Zb = f("MimeType", &pString, nil, nil, ks, &eV0Zb)
+var s6wuQ = f("FontFamily", &pString, nil, nil, ks, &e6wuQ)
+var s21dO = s(&i21dO, &m21dO, nil, kT, &e21dO)
+var s8DKX = f("ReportingUrl", &pString, nil, nil, ks, &e8DKX)
+var sPN5d = f("Probability", &pInteger, nil, nil, ki, &ePN5d)
+var s5eeC = s(&i5eeC, &m5eeC, nil, kT, &e5eeC)
+var smkYE = f("FontDownload", &iV5ig, &mV5ig, nil, kT, &emkYE)
+var sitM0 = f("ErrorMetrics", &iNgQt, &mNgQt, nil, kL, &eitM0)
+var s8tYF = s(&i8tYF, &m8tYF, nil, ke, &e8tYF)
+var sfFuS = f("AVAILS", &pUnit, nil, nil, kT, &efFuS)
+var se04D = f("DRM_KEY_ROTATION", &pUnit, nil, nil, kT, &ee04D)
+var sDNUO = f("SOURCE_CHANGES", &pUnit, nil, nil, kT, &eDNUO)
+var s3Lu2 = f("SOURCE_DISRUPTIONS", &pUnit, nil, nil, kT, &e3Lu2)
+var sTWx0 = f("NONE", &pUnit, nil, nil, kT, &eTWx0)
+var sKVcf = s(&iKVcf, &mKVcf, nil, kL, &eKVcf)
+var soetE = f("member", &i8tYF, &m8tYF, nil, ke, &eoetE)
+var s0odk = s(&i0odk, &m0odk, nil, ke, &e0odk)
+var snnOy = f("DVB_DASH", &pUnit, nil, nil, kT, &ennOy)
+var slOYX = s(&ilOYX, &mlOYX, nil, kL, &elOYX)
+var sD1Ji = f("member", &i0odk, &m0odk, nil, ke, &eD1Ji)
+var s03OX = s(&i03OX, &m03OX, nil, kT, &e03OX)
+var sM9xg = f("Title", &pString, nil, nil, ks, &eM9xg)
+var sWqV5 = f("Source", &pString, nil, nil, ks, &eWqV5)
+var sT9Rc = f("Copyright", &pString, nil, nil, ks, &eT9Rc)
+var smpFJ = f("LanguageCode", &pString, nil, nil, ks, &empFJ)
+var srHcM = f("MoreInformationUrl", &pString, nil, nil, ks, &erHcM)
+var siOXe = s(&iiOXe, &miOXe, nil, ke, &eiOXe)
+var sZOsG = f("NUMBER_WITH_TIMELINE", &pUnit, nil, nil, kT, &eZOsG)
+var s1WsZ = s(&i1WsZ, &m1WsZ, nil, kT, &e1WsZ)
+var siYAJ = f("TtmlConfiguration", &idSPE, &mdSPE, nil, kT, &eiYAJ)
+var sdSPE = s(&idSPE, &mdSPE, nil, kT, &edSPE)
+var sI8YQ = f("TtmlProfile", &i5Xid, &m5Xid, nil, ke, &eI8YQ)
+var s5Xid = s(&i5Xid, &m5Xid, nil, ke, &e5Xid)
+var sdLwp = f("IMSC_1", &pUnit, nil, nil, kT, &edLwp)
+var sd36t = f("EBU_TT_D_101", &pUnit, nil, nil, kT, &ed36t)
+var s2A0E = s(&i2A0E, &m2A0E, nil, kT, &e2A0E)
+var s0fOH = f("TimingMode", &iF1ju, &mF1ju, nil, ke, &e0fOH)
+var sCXQT = f("TimingSource", &pString, nil, nil, ks, &eCXQT)
+var sF1ju = s(&iF1ju, &mF1ju, nil, ke, &eF1ju)
+var sZluh = f("HTTP_HEAD", &pUnit, nil, nil, kT, &eZluh)
+var spZuv = f("HTTP_ISO", &pUnit, nil, nil, kT, &epZuv)
+var siqkb = f("HTTP_XSDATE", &pUnit, nil, nil, kT, &eiqkb)
+var smJAA = f("UTC_DIRECT", &pUnit, nil, nil, kT, &emJAA)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kT, &eQg6S)
+var sqJPI = f("S3Destination", &ig8ht, &mg8ht, nil, kT, &eqJPI)
+var sUu7e = s(&iUu7e, &mUu7e, nil, ke, &eUu7e)
+var s1OWE = f("CLEAR_KEY_AES_128", &pUnit, nil, nil, kT, &e1OWE)
+var s9oZm = f("FAIRPLAY", &pUnit, nil, nil, kT, &e9oZm)
+var sR2PA = f("PLAYREADY", &pUnit, nil, nil, kT, &eR2PA)
+var skMSD = f("WIDEVINE", &pUnit, nil, nil, kT, &ekMSD)
+var sgM85 = f("IRDETO", &pUnit, nil, nil, kT, &egM85)
+var ssfVt = s(&isfVt, &msfVt, nil, kL, &esfVt)
+var s4fLM = f("member", &iUu7e, &mUu7e, nil, ke, &e4fLM)
+var syPeB = s(&iyPeB, &myPeB, nil, kT, &eyPeB)
+var s1f6S = f("ConstantInitializationVector", &pString, nil, nil, ks, &e1f6S)
+var stOKE = f("EncryptionMethod", &iiYY1, &miYY1, nil, kT, &etOKE)
+var sgmzn = f("KeyRotationIntervalSeconds", &pInteger, nil, nil, ki, &egmzn)
+var stdTG = f("CmafExcludeSegmentDrmMetadata", &pBoolean, nil, nil, kz, &etdTG)
+var ssquk = f("SpekeKeyProvider", &iieLO, &mieLO, nil, kT, &esquk)
+var soV7O = s(&ioV7O, &moV7O, nil, kT, &eoV7O)
+var soI5n = f("PresetSpeke20Audio", &iFXfV, &mFXfV, nil, ke, &eoI5n)
+var stBsV = f("PresetSpeke20Video", &iochP, &mochP, nil, ke, &etBsV)
+var siYY1 = s(&iiYY1, &miYY1, nil, kT, &eiYY1)
+var sn8jt = f("TsEncryptionMethod", &i769x, &m769x, nil, ke, &en8jt)
+var s0cWy = f("CmafEncryptionMethod", &ikJqS, &mkJqS, nil, ke, &e0cWy)
+var sdlyM = f("IsmEncryptionMethod", &iBpxk, &mBpxk, nil, ke, &edlyM)
+var sOhIO = s(&iOhIO, &mOhIO, nil, ke, &eOhIO)
+var sXx5W = f("STALE_MANIFEST", &pUnit, nil, nil, kT, &eXx5W)
+var smwl5 = f("INCOMPLETE_MANIFEST", &pUnit, nil, nil, kT, &emwl5)
+var scG0v = f("MISSING_DRM_KEY", &pUnit, nil, nil, kT, &ecG0v)
+var symp3 = f("SLATE_INPUT", &pUnit, nil, nil, kT, &eymp3)
+var sUsBp = s(&iUsBp, &mUsBp, nil, kL, &eUsBp)
+var s3qnv = f("member", &iOhIO, &mOhIO, nil, ke, &e3qnv)
+var sobol = s(&iobol, nil, nil, ks, &eobol)
+var szLpD = s(&izLpD, &mzLpD, nil, kT, &ezLpD)
+var s4kPh = f("ManifestFilter", &pString, nil, nil, ks, &e4kPh)
+var sTWjz = f("DrmSettings", &pString, nil, nil, ks, &eTWjz)
+var sfheX = f("Start", &pTimestamp, nil, nil, kt, &efheX)
+var sBwHn = f("End", &pTimestamp, nil, nil, kt, &eBwHn)
+var scNPD = f("TimeDelaySeconds", &pInteger, nil, nil, ki, &ecNPD)
+var saqyl = f("ClipStartTime", &pTimestamp, nil, nil, kt, &eaqyl)
+var svxyl = f("Multiview", &iAsPW, &mAsPW, nil, kT, &evxyl)
+var sBY8V = s(&iBY8V, &mBY8V, nil, kT, &eBY8V)
+var s4fPg = f("EndpointErrorConditions", &iUsBp, &mUsBp, nil, kL, &e4fPg)
+var sBhLM = s(&iBhLM, &mBhLM, nil, kT, &eBhLM)
+var s2AnR = f("ManifestName", &iSKtp, nil, nil, ks, &e2AnR)
+var s6bdY = f("Url", &pString, nil, nil, ks, &e6bdY)
+var s9ckz = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &e9ckz)
+var sYI1t = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &eYI1t)
+var shIiU = f("MinUpdatePeriodSeconds", &pInteger, nil, nil, ki, &ehIiU)
+var soArZ = f("MinBufferTimeSeconds", &pInteger, nil, nil, ki, &eoArZ)
+var sqrH1 = f("SuggestedPresentationDelaySeconds", &pInteger, nil, nil, ki, &eqrH1)
+var sIsGi = f("SegmentTemplateFormat", &iiOXe, &miOXe, nil, ke, &eIsGi)
+var srrGi = f("PeriodTriggers", &iKVcf, &mKVcf, nil, kL, &errGi)
+var sXvsj = f("ScteDash", &ifwuZ, &mfwuZ, nil, kT, &eXvsj)
+var sQWoy = f("DrmSignaling", &iJgZB, &mJgZB, nil, ke, &eQWoy)
+var sK9xy = f("UtcTiming", &i2A0E, &m2A0E, nil, kT, &eK9xy)
+var sp7ho = f("Profiles", &ilOYX, &mlOYX, nil, kL, &ep7ho)
+var slxnb = f("BaseUrls", &i2G17, &m2G17, nil, kL, &elxnb)
+var sgyPZ = f("ProgramInformation", &i03OX, &m03OX, nil, kT, &egyPZ)
+var sXKqx = f("DvbSettings", &i5eeC, &m5eeC, nil, kT, &eXKqx)
+var syfH4 = f("Compactness", &iiz60, &miz60, nil, ke, &eyfH4)
+var se6NP = f("BandwidthReportingMode", &i7ZkR, &m7ZkR, nil, ke, &ee6NP)
+var sKV90 = f("AudioTimelinePattern", &i6cbS, &m6cbS, nil, ke, &eKV90)
+var sSIlI = f("SubtitleConfiguration", &i1WsZ, &m1WsZ, nil, kT, &eSIlI)
+var sHRHD = f("UriPathType", &iQrO6, &mQrO6, nil, ke, &eHRHD)
+var s0l2M = f("AvailabilityStartTimeConfiguration", &ieRpp, &meRpp, nil, kU, &e0l2M)
+var sCmcu = s(&iCmcu, &mCmcu, nil, kL, &eCmcu)
+var syh3G = f("member", &iBhLM, &mBhLM, nil, kT, &eyh3G)
+var sg0sR = s(&ig0sR, &mg0sR, nil, kT, &eg0sR)
+var sqvni = f("ManifestName", &iSKtp, nil, nil, ks, &eqvni)
+var sMQGa = f("Url", &pString, nil, nil, ks, &eMQGa)
+var sSUCb = f("ChildManifestName", &iSKtp, nil, nil, ks, &eSUCb)
+var sbzCF = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &ebzCF)
+var sornl = f("ProgramDateTimeIntervalSeconds", &pInteger, nil, nil, ki, &eornl)
+var sMz5s = f("ScteHls", &in0Ql, &mn0Ql, nil, kT, &eMz5s)
+var sgsCc = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &egsCc)
+var s2DQF = f("StartTag", &iIrFP, &mIrFP, nil, kT, &e2DQF)
+var sjFcl = f("UrlEncodeChildManifest", &pBoolean, nil, nil, kz, &ejFcl)
+var sMOqe = f("UriPathType", &iQrO6, &mQrO6, nil, ke, &eMOqe)
+var s6wGP = s(&i6wGP, &m6wGP, nil, kL, &e6wGP)
+var sPBrE = f("member", &ig0sR, &mg0sR, nil, kT, &ePBrE)
+var szYHX = s(&izYHX, &mzYHX, nil, kT, &ezYHX)
+var sXGT9 = f("ManifestName", &iSKtp, nil, nil, ks, &eXGT9)
+var sZlrH = f("Url", &pString, nil, nil, ks, &eZlrH)
+var slTNg = f("ChildManifestName", &iSKtp, nil, nil, ks, &elTNg)
+var slYIE = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &elYIE)
+var sy3Fu = f("ProgramDateTimeIntervalSeconds", &pInteger, nil, nil, ki, &ey3Fu)
+var sa6hB = f("ScteHls", &in0Ql, &mn0Ql, nil, kT, &ea6hB)
+var sBuwc = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &eBuwc)
+var sxC3M = f("StartTag", &iIrFP, &mIrFP, nil, kT, &exC3M)
+var sB3Oj = f("UrlEncodeChildManifest", &pBoolean, nil, nil, kz, &eB3Oj)
+var s2KUE = f("UriPathType", &iQrO6, &mQrO6, nil, ke, &e2KUE)
+var suMMZ = s(&iuMMZ, &muMMZ, nil, kL, &euMMZ)
+var sS6z4 = f("member", &izYHX, &mzYHX, nil, kT, &eS6z4)
+var sRHvr = s(&iRHvr, &mRHvr, nil, kT, &eRHvr)
+var ssJF7 = f("ManifestName", &iwnsi, nil, nil, ks, &esJF7)
+var s93zs = f("Url", &pString, nil, nil, ks, &e93zs)
+var s9JjL = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &e9JjL)
+var sipYk = f("ManifestWindowSeconds", &pInteger, nil, nil, ki, &eipYk)
+var sMLKX = f("ManifestLayout", &iYCke, &mYCke, nil, ke, &eMLKX)
+var sj3Vm = s(&ij3Vm, &mj3Vm, nil, kL, &ej3Vm)
+var slH7p = f("member", &iRHvr, &mRHvr, nil, kT, &elH7p)
+var sIjOC = s(&iIjOC, &mIjOC, nil, kT, &eIjOC)
+var sLLSx = f("ManifestName", &iSKtp, nil, nil, ks, &eLLSx)
+var s4oSV = s(&i4oSV, &m4oSV, nil, kL, &e4oSV)
+var s0CJS = f("member", &iIjOC, &mIjOC, nil, kT, &e0CJS)
+var sizkY = s(&iizkY, &mizkY, nil, kT, &eizkY)
+var sKJ7r = f("ManifestName", &iSKtp, nil, nil, ks, &eKJ7r)
+var sMoWc = s(&iMoWc, &mMoWc, nil, kL, &eMoWc)
+var sBeqQ = f("member", &iizkY, &mizkY, nil, kT, &eBeqQ)
+var sRFrQ = s(&iRFrQ, &mRFrQ, nil, kT, &eRFrQ)
+var sEwTh = f("ManifestName", &iSKtp, nil, nil, ks, &eEwTh)
+var scyw9 = s(&icyw9, &mcyw9, nil, kL, &ecyw9)
+var sZOWT = f("member", &iRFrQ, &mRFrQ, nil, kT, &eZOWT)
+var s9WeQ = s(&i9WeQ, &m9WeQ, nil, kT, &e9WeQ)
+var sMxYr = f("HlsManifests", &iMoWc, &mMoWc, nil, kL, &eMxYr)
+var sfiUR = f("DashManifests", &i4oSV, &m4oSV, nil, kL, &efiUR)
+var s8HUu = f("LowLatencyHlsManifests", &icyw9, &mcyw9, nil, kL, &e8HUu)
+var sX9Wd = s(&iX9Wd, &mX9Wd, nil, kT, &eX9Wd)
+var sILke = f("StartTime", &pTimestamp, nil, nil, kt, &eILke)
+var sngWl = f("EndTime", &pTimestamp, nil, nil, kt, &engWl)
+var sYOcL = s(&iYOcL, &mYOcL, nil, kT, &eYOcL)
+var skRtr = f("ChannelGroupName", &iSKtp, nil, nil, ks, &ekRtr)
+var s2dve = f("ChannelName", &iSKtp, nil, nil, ks, &e2dve)
+var sHDY8 = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eHDY8)
+var sgHI7 = f("Destination", &iQg6S, &mQg6S, nil, kT, &egHI7)
+var sA4gU = f("HarvestJobName", &iSKtp, nil, nil, ks, &eA4gU)
+var sn7k9 = f("HarvestedManifests", &i9WeQ, &m9WeQ, nil, kT, &en7k9)
+var sto2E = f("Description", &itFqn, nil, nil, ks, &eto2E)
+var sNKPb = f("ScheduleConfiguration", &iX9Wd, &mX9Wd, nil, kT, &eNKPb)
+var sfc53 = f("Arn", &pString, nil, nil, ks, &efc53)
+var s7XJZ = f("CreatedAt", &pTimestamp, nil, nil, kt, &e7XJZ)
+var skNXm = f("ModifiedAt", &pTimestamp, nil, nil, kt, &ekNXm)
+var sRmJ4 = f("Status", &iFbYe, &mFbYe, nil, ke, &eRmJ4)
+var s7tKp = f("ErrorMessage", &pString, nil, nil, ks, &e7tKp)
+var sKwGL = f("ETag", &iobol, nil, nil, ks, &eKwGL)
+var sDBqm = s(&iDBqm, &mDBqm, nil, kL, &eDBqm)
+var snF9H = f("member", &iYOcL, &mYOcL, nil, kT, &enF9H)
+var sFbYe = s(&iFbYe, &mFbYe, nil, ke, &eFbYe)
+var sqb8J = f("QUEUED", &pUnit, nil, nil, kT, &eqb8J)
+var sKkiX = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKkiX)
+var sTrkl = f("CANCELLED", &pUnit, nil, nil, kT, &eTrkl)
+var s28Mc = f("COMPLETED", &pUnit, nil, nil, kT, &e28Mc)
+var ssRv2 = f("FAILED", &pUnit, nil, nil, kT, &esRv2)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sJrSw = s(&iJrSw, &mJrSw, nil, kT, &eJrSw)
+var sPfF4 = f("Id", &pString, nil, nil, ks, &ePfF4)
+var sJXaC = f("Url", &pString, nil, nil, ks, &eJXaC)
+var sZVee = s(&iZVee, &mZVee, nil, kL, &eZVee)
+var sUKRJ = f("member", &iJrSw, &mJrSw, nil, kT, &eUKRJ)
+var sYo9Y = s(&iYo9Y, &mYo9Y, nil, kT, &eYo9Y)
+var s9wLk = f("MQCSInputSwitching", &pBoolean, nil, nil, kz, &e9wLk)
+var sHw9o = f("PreferredInput", &pInteger, nil, nil, ki, &eHw9o)
+var sIbi4 = s(&iIbi4, &mIbi4, nil, ke, &eIbi4)
+var sGPZU = f("HLS", &pUnit, nil, nil, kT, &eGPZU)
+var sm8ly = f("CMAF", &pUnit, nil, nil, kT, &em8ly)
+var spAq0 = f("MULTIVIEW", &pUnit, nil, nil, kT, &epAq0)
+var sw1MU = s(&iw1MU, &mw1MU, &t34, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sBpxk = s(&iBpxk, &mBpxk, nil, ke, &eBpxk)
+var sv7ln = f("CENC", &pUnit, nil, nil, kT, &ev7ln)
+var sRTEm = s(&iRTEm, &mRTEm, nil, kT, &eRTEm)
+var s7D0w = f("ManifestName", &iSKtp, nil, nil, ks, &e7D0w)
+var sCnbO = f("Url", &pString, nil, nil, ks, &eCnbO)
+var so0ah = s(&io0ah, &mo0ah, nil, kL, &eo0ah)
+var sIvVU = f("member", &iRTEm, &mRTEm, nil, kT, &eIvVU)
+var s5KcG = s(&i5KcG, &m5KcG, nil, kT, &e5KcG)
+var sYgqQ = f("ManifestName", &iSKtp, nil, nil, ks, &eYgqQ)
+var sFqzK = f("ChildManifestName", &iSKtp, nil, nil, ks, &eFqzK)
+var sg2FV = f("Url", &pString, nil, nil, ks, &eg2FV)
+var smzfu = s(&imzfu, &mmzfu, nil, kL, &emzfu)
+var sORpO = f("member", &i5KcG, &m5KcG, nil, kT, &eORpO)
+var sOP3e = s(&iOP3e, &mOP3e, nil, kT, &eOP3e)
+var sARIO = f("ManifestName", &iSKtp, nil, nil, ks, &eARIO)
+var sZjai = f("ChildManifestName", &iSKtp, nil, nil, ks, &eZjai)
+var sDXl0 = f("Url", &pString, nil, nil, ks, &eDXl0)
+var sELEz = s(&iELEz, &mELEz, nil, kL, &eELEz)
+var swnBX = f("member", &iOP3e, &mOP3e, nil, kT, &ewnBX)
+var s8bsA = s(&i8bsA, &m8bsA, nil, kT, &e8bsA)
+var sZiDI = f("ManifestName", &iSKtp, nil, nil, ks, &eZiDI)
+var sdxZT = f("Url", &pString, nil, nil, ks, &edxZT)
+var sPWnP = s(&iPWnP, &mPWnP, nil, kL, &ePWnP)
+var ste6z = f("member", &i8bsA, &m8bsA, nil, kT, &ete6z)
+var sapB2 = s(&iapB2, nil, nil, ki, &eapB2)
+var swnsi = s(&iwnsi, nil, nil, ks, &ewnsi)
+var sYCke = s(&iYCke, &mYCke, nil, ke, &eYCke)
+var sGoFB = f("FULL", &pUnit, nil, nil, kT, &eGoFB)
+var stsr6 = f("COMPACT", &pUnit, nil, nil, kT, &etsr6)
+var sIN7k = s(&iIN7k, &mIN7k, nil, kT, &eIN7k)
+var sPHSR = f("AvailableSources", &iQMZf, &mQMZf, nil, kL, &ePHSR)
+var sxfJa = f("AvailableLayouts", &iUJZh, &mUJZh, nil, kL, &exfJa)
+var sAsPW = s(&iAsPW, &mAsPW, nil, kT, &eAsPW)
+var sb5S5 = f("Layout", &ilNef, &mlNef, nil, ke, &eb5S5)
+var s5D4H = f("Sources", &iQMZf, &mQMZf, nil, kL, &e5D4H)
+var sUJZh = s(&iUJZh, &mUJZh, nil, kL, &eUJZh)
+var sLmiR = f("member", &ilNef, &mlNef, nil, ke, &eLmiR)
+var slNef = s(&ilNef, &mlNef, nil, ke, &elNef)
+var sGb2b = f("LAYOUT_2EH", &pUnit, nil, nil, kT, &eGb2b)
+var sB6A1 = f("LAYOUT_2PL", &pUnit, nil, nil, kT, &eB6A1)
+var sPr3U = f("LAYOUT_3EL", &pUnit, nil, nil, kT, &ePr3U)
+var sDNi4 = f("LAYOUT_3PL", &pUnit, nil, nil, kT, &eDNi4)
+var sj140 = f("LAYOUT_4E", &pUnit, nil, nil, kT, &ej140)
+var shffe = f("LAYOUT_4PL", &pUnit, nil, nil, kT, &ehffe)
+var sQMZf = s(&iQMZf, &mQMZf, nil, kL, &eQMZf)
+var slsCS = f("member", &iSKtp, nil, nil, ks, &elsCS)
+var se2ig = s(&ie2ig, &me2ig, nil, kT, &ee2ig)
+var sTDbK = f("Arn", &pString, nil, nil, ks, &eTDbK)
+var sjasx = f("ChannelGroupName", &iSKtp, nil, nil, ks, &ejasx)
+var snmD7 = f("ChannelName", &iSKtp, nil, nil, ks, &enmD7)
+var sOlcG = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eOlcG)
+var soUAn = f("ContainerType", &iCnSx, &mCnSx, nil, ke, &eoUAn)
+var sVave = f("Description", &itFqn, nil, nil, ks, &eVave)
+var swgpq = f("CreatedAt", &pTimestamp, nil, nil, kt, &ewgpq)
+var sByfv = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eByfv)
+var sNmpl = f("HlsManifests", &imzfu, &mmzfu, nil, kL, &eNmpl)
+var s5eQD = f("LowLatencyHlsManifests", &iELEz, &mELEz, nil, kL, &e5eQD)
+var siFXs = f("DashManifests", &io0ah, &mo0ah, nil, kL, &eiFXs)
+var sRWTh = f("MssManifests", &iPWnP, &mPWnP, nil, kL, &eRWTh)
+var spGWw = f("ForceEndpointErrorConfiguration", &iBY8V, &mBY8V, nil, kT, &epGWw)
+var szF8Y = f("UriSeparator", &ix7Hx, &mx7Hx, nil, ke, &ezF8Y)
+var sjLqe = f("StreamNameOutputMode", &iNJkm, &mNJkm, nil, ke, &ejLqe)
+var spdcL = s(&ipdcL, &mpdcL, nil, kL, &epdcL)
+var szXc3 = f("member", &ie2ig, &me2ig, nil, kT, &ezXc3)
+var se7oV = s(&ie7oV, &me7oV, nil, kT, &ee7oV)
+var sjae8 = f("PublishMQCS", &pBoolean, nil, nil, kz, &ejae8)
+var sAPEe = s(&iAPEe, &mAPEe, nil, ke, &eAPEe)
+var sIuzh = f("EPOCH_LOCKED", &pUnit, nil, nil, kT, &eIuzh)
+var s7rEu = f("NON_EPOCH_LOCKED", &pUnit, nil, nil, kT, &e7rEu)
+var sR5qn = s(&iR5qn, &mR5qn, nil, ke, &eR5qn)
+var sfeuG = f("PASSTHROUGH", &pUnit, nil, nil, kT, &efeuG)
+var s5SJK = f("REBASED_TO_CHANNEL_START", &pUnit, nil, nil, kT, &e5SJK)
+var sBM8q = s(&iBM8q, nil, nil, ks, &eBM8q)
+var sFXfV = s(&iFXfV, &mFXfV, nil, ke, &eFXfV)
+var slYYl = f("PRESET_AUDIO_1", &pUnit, nil, nil, kT, &elYYl)
+var sl7G1 = f("PRESET_AUDIO_2", &pUnit, nil, nil, kT, &el7G1)
+var sSPSs = f("PRESET_AUDIO_3", &pUnit, nil, nil, kT, &eSPSs)
+var seFRm = f("SHARED", &pUnit, nil, nil, kT, &eeFRm)
+var sv4GF = f("UNENCRYPTED", &pUnit, nil, nil, kT, &ev4GF)
+var sochP = s(&iochP, &mochP, nil, ke, &eochP)
+var sZkvQ = f("PRESET_VIDEO_1", &pUnit, nil, nil, kT, &eZkvQ)
+var sLDzR = f("PRESET_VIDEO_2", &pUnit, nil, nil, kT, &eLDzR)
+var sdKkE = f("PRESET_VIDEO_3", &pUnit, nil, nil, kT, &edKkE)
+var svGw9 = f("PRESET_VIDEO_4", &pUnit, nil, nil, kT, &evGw9)
+var syNB2 = f("PRESET_VIDEO_5", &pUnit, nil, nil, kT, &eyNB2)
+var sWDYD = f("PRESET_VIDEO_6", &pUnit, nil, nil, kT, &eWDYD)
+var sJzPu = f("PRESET_VIDEO_7", &pUnit, nil, nil, kT, &eJzPu)
+var scXPu = f("PRESET_VIDEO_8", &pUnit, nil, nil, kT, &ecXPu)
+var sAQBo = f("SHARED", &pUnit, nil, nil, kT, &eAQBo)
+var s7IT1 = f("UNENCRYPTED", &pUnit, nil, nil, kT, &e7IT1)
+var stFqn = s(&itFqn, nil, nil, ks, &etFqn)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t35, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var slE40 = f("ResourceTypeNotFound", &ilRzl, &mlRzl, nil, ke, &elE40)
+var slRzl = s(&ilRzl, &mlRzl, nil, ke, &elRzl)
+var s6LZU = f("CHANNEL_GROUP", &pUnit, nil, nil, kT, &e6LZU)
+var siERf = f("CHANNEL", &pUnit, nil, nil, kT, &eiERf)
+var s13fq = f("ORIGIN_ENDPOINT", &pUnit, nil, nil, kT, &e13fq)
+var s03p3 = f("HARVEST_JOB", &pUnit, nil, nil, kT, &e03p3)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sg8ht = s(&ig8ht, &mg8ht, nil, kT, &eg8ht)
+var sKB3e = f("BucketName", &ioY9E, nil, nil, ks, &eKB3e)
+var s2FwM = f("DestinationPath", &ipOni, nil, nil, ks, &e2FwM)
+var spOni = s(&ipOni, nil, nil, ks, &epOni)
+var sczMf = s(&iczMf, &mczMf, nil, kT, &eczMf)
+var sCZSY = f("ScteFilter", &iJAqP, &mJAqP, nil, kL, &eCZSY)
+var s5gef = f("ScteInSegments", &ivWWM, &mvWWM, nil, ke, &e5gef)
+var s28P2 = f("CustomAdTypes", &iDYkx, &mDYkx, nil, kL, &e28P2)
+var sfwuZ = s(&ifwuZ, &mfwuZ, nil, kT, &efwuZ)
+var s3Rxu = f("AdMarkerDash", &id6ZW, &md6ZW, nil, ke, &e3Rxu)
+var sK3Ga = f("ScteInManifests", &iNmxE, &mNmxE, nil, ke, &eK3Ga)
+var seuOp = s(&ieuOp, &meuOp, nil, ke, &eeuOp)
+var sEo0H = f("SPLICE_INSERT", &pUnit, nil, nil, kT, &eEo0H)
+var syf9W = f("BREAK", &pUnit, nil, nil, kT, &eyf9W)
+var sFtJB = f("PROVIDER_ADVERTISEMENT", &pUnit, nil, nil, kT, &eFtJB)
+var szvkE = f("DISTRIBUTOR_ADVERTISEMENT", &pUnit, nil, nil, kT, &ezvkE)
+var s2qtT = f("PROVIDER_PLACEMENT_OPPORTUNITY", &pUnit, nil, nil, kT, &e2qtT)
+var sVSuF = f("DISTRIBUTOR_PLACEMENT_OPPORTUNITY", &pUnit, nil, nil, kT, &eVSuF)
+var s9qAA = f("PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY", &pUnit, nil, nil, kT, &e9qAA)
+var svUuo = f("DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY", &pUnit, nil, nil, kT, &evUuo)
+var s2P6S = f("PROGRAM", &pUnit, nil, nil, kT, &e2P6S)
+var s1Xxz = f("CHAPTER", &pUnit, nil, nil, kT, &e1Xxz)
+var smnrJ = f("UNSCHEDULED_EVENT", &pUnit, nil, nil, kT, &emnrJ)
+var s5Uj8 = f("ALTERNATE_CONTENT_OPPORTUNITY", &pUnit, nil, nil, kT, &e5Uj8)
+var sE5cd = f("NETWORK", &pUnit, nil, nil, kT, &eE5cd)
+var sEkwy = f("PROVIDER_PROMO", &pUnit, nil, nil, kT, &eEkwy)
+var sOTbT = f("DISTRIBUTOR_PROMO", &pUnit, nil, nil, kT, &eOTbT)
+var snb8i = f("PROVIDER_AD_BLOCK", &pUnit, nil, nil, kT, &enb8i)
+var s7xEH = f("DISTRIBUTOR_AD_BLOCK", &pUnit, nil, nil, kT, &e7xEH)
+var s9FQ5 = f("CONTENT_IDENTIFICATION", &pUnit, nil, nil, kT, &e9FQ5)
+var sbFQB = f("CALL_AD_SERVER", &pUnit, nil, nil, kT, &ebFQB)
+var sJAqP = s(&iJAqP, &mJAqP, nil, kL, &eJAqP)
+var sZTNG = f("member", &ieuOp, &meuOp, nil, ke, &eZTNG)
+var sn0Ql = s(&in0Ql, &mn0Ql, nil, kT, &en0Ql)
+var shJKj = f("AdMarkerHls", &irgCD, &mrgCD, nil, ke, &ehJKj)
+var sskVH = f("ScteInManifests", &iNmxE, &mNmxE, nil, ke, &eskVH)
+var sNmxE = s(&iNmxE, &mNmxE, nil, ke, &eNmxE)
+var s8Ns1 = f("ALL", &pUnit, nil, nil, kT, &e8Ns1)
+var slA8z = f("MATCHES_FILTER", &pUnit, nil, nil, kT, &elA8z)
+var svWWM = s(&ivWWM, &mvWWM, nil, ke, &evWWM)
+var sWHnR = f("NONE", &pUnit, nil, nil, kT, &eWHnR)
+var sreAq = f("ALL", &pUnit, nil, nil, kT, &ereAq)
+var sP3d0 = f("MATCHES_FILTER", &pUnit, nil, nil, kT, &eP3d0)
+var svzOd = s(&ivzOd, &mvzOd, nil, kT, &evzOd)
+var ssp2e = f("SegmentDurationSeconds", &pInteger, nil, nil, ki, &esp2e)
+var sfRyo = f("SegmentName", &pString, nil, nil, ks, &efRyo)
+var slCme = f("TsUseAudioRenditionGroup", &pBoolean, nil, nil, kz, &elCme)
+var s4urj = f("IncludeIframeOnlyStreams", &pBoolean, nil, nil, kz, &e4urj)
+var sgRfE = f("TsIncludeDvbSubtitles", &pBoolean, nil, nil, kz, &egRfE)
+var spYZA = f("Scte", &iczMf, &mczMf, nil, kT, &epYZA)
+var siYbD = f("Encryption", &iyPeB, &myPeB, nil, kT, &eiYbD)
+var saOYq = f("OutputTimestampMode", &iR5qn, &mR5qn, nil, ke, &eaOYq)
+var s0a0b = s(&i0a0b, &m0a0b, &t36, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sieLO = s(&iieLO, &mieLO, nil, kT, &eieLO)
+var sA4lJ = f("EncryptionContractConfiguration", &ioV7O, &moV7O, nil, kT, &eA4lJ)
+var szXfR = f("ResourceId", &pString, nil, nil, ks, &ezXfR)
+var sfWVj = f("DrmSystems", &isfVt, &msfVt, nil, kL, &efWVj)
+var smxnu = f("RoleArn", &pString, nil, nil, ks, &emxnu)
+var sKQYw = f("Url", &pString, nil, nil, ks, &eKQYw)
+var sDS9c = f("CertificateArn", &pString, nil, nil, ks, &eDS9c)
+var s6O4Z = f("SpekeVersion", &iC45v, &mC45v, nil, ke, &e6O4Z)
+var sEf8v = f("ContentKeyPeriodConfiguration", &izYHN, &mzYHN, nil, kT, &eEf8v)
+var sC45v = s(&iC45v, &mC45v, nil, ke, &eC45v)
+var srxZ0 = f("V2_0", &pUnit, nil, nil, kT, &erxZ0)
+var sv1OT = f("V2_1", &pUnit, nil, nil, kT, &ev1OT)
+var sIrFP = s(&iIrFP, &mIrFP, nil, kT, &eIrFP)
+var sdJpo = f("TimeOffset", &pFloat, nil, nil, kf, &edJpo)
+var s3GQw = f("Precise", &pBoolean, nil, nil, kz, &e3GQw)
+var sNJkm = s(&iNJkm, &mNJkm, nil, ke, &eNJkm)
+var syeWO = f("INDEX", &pUnit, nil, nil, kT, &eyeWO)
+var s7dwK = f("PASSTHROUGH_NAME", &pUnit, nil, nil, kT, &e7dwK)
+var s5CAl = s(&i5CAl, nil, nil, ks, &e5CAl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t37, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var s769x = s(&i769x, &m769x, nil, ke, &e769x)
+var sINDG = f("AES_128", &pUnit, nil, nil, kT, &eINDG)
+var sTBOt = f("SAMPLE_AES", &pUnit, nil, nil, kT, &eTBOt)
+var sQrO6 = s(&iQrO6, &mQrO6, nil, ke, &eQrO6)
+var sTWUz = f("LEAF", &pUnit, nil, nil, kT, &eTWUz)
+var sbbYc = f("ROOT", &pUnit, nil, nil, kT, &ebbYc)
+var sx7Hx = s(&ix7Hx, &mx7Hx, nil, ke, &ex7Hx)
+var sB8P6 = f("UNDERSCORE", &pUnit, nil, nil, kT, &eB8P6)
+var sUGWk = f("HYPHEN", &pUnit, nil, nil, kT, &eUGWk)
+var sOfYK = s(&iOfYK, &mOfYK, &t38, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var s7hme = f("ValidationExceptionType", &iHMxw, &mHMxw, nil, ke, &e7hme)
+var sHMxw = s(&iHMxw, &mHMxw, nil, ke, &eHMxw)
+var sELU5 = f("CONTAINER_TYPE_IMMUTABLE", &pUnit, nil, nil, kT, &eELU5)
+var ssi68 = f("INVALID_PAGINATION_TOKEN", &pUnit, nil, nil, kT, &esi68)
+var sKVST = f("INVALID_PAGINATION_MAX_RESULTS", &pUnit, nil, nil, kT, &eKVST)
+var sN3mz = f("INVALID_POLICY", &pUnit, nil, nil, kT, &eN3mz)
+var s6F4J = f("INVALID_ROLE_ARN", &pUnit, nil, nil, kT, &e6F4J)
+var sQ549 = f("MANIFEST_NAME_COLLISION", &pUnit, nil, nil, kT, &eQ549)
+var sr0jH = f("ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH", &pUnit, nil, nil, kT, &er0jH)
+var sBi6y = f("CENC_IV_INCOMPATIBLE", &pUnit, nil, nil, kT, &eBi6y)
+var sWl5W = f("ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE", &pUnit, nil, nil, kT, &eWl5W)
+var snEwC = f("ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE", &pUnit, nil, nil, kT, &enEwC)
+var sBDpU = f("ENCRYPTION_CONTRACT_UNENCRYPTED", &pUnit, nil, nil, kT, &eBDpU)
+var slrUT = f("ENCRYPTION_CONTRACT_SHARED", &pUnit, nil, nil, kT, &elrUT)
+var s8Hf4 = f("NUM_MANIFESTS_LOW", &pUnit, nil, nil, kT, &e8Hf4)
+var sDe1n = f("NUM_MANIFESTS_HIGH", &pUnit, nil, nil, kT, &eDe1n)
+var sNdSt = f("MANIFEST_DRM_SYSTEMS_INCOMPATIBLE", &pUnit, nil, nil, kT, &eNdSt)
+var szJiS = f("DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE", &pUnit, nil, nil, kT, &ezJiS)
+var s6MWR = f("ROLE_ARN_NOT_ASSUMABLE", &pUnit, nil, nil, kT, &e6MWR)
+var sFz6t = f("ROLE_ARN_LENGTH_OUT_OF_RANGE", &pUnit, nil, nil, kT, &eFz6t)
+var sMEnI = f("ROLE_ARN_INVALID_FORMAT", &pUnit, nil, nil, kT, &eMEnI)
+var s3KYM = f("URL_INVALID", &pUnit, nil, nil, kT, &e3KYM)
+var sVsHf = f("URL_SCHEME", &pUnit, nil, nil, kT, &eVsHf)
+var sYC8x = f("URL_USER_INFO", &pUnit, nil, nil, kT, &eYC8x)
+var sdfGV = f("URL_PORT", &pUnit, nil, nil, kT, &edfGV)
+var spTuy = f("URL_UNKNOWN_HOST", &pUnit, nil, nil, kT, &epTuy)
+var swvkp = f("URL_LOCAL_ADDRESS", &pUnit, nil, nil, kT, &ewvkp)
+var s9p3f = f("URL_LOOPBACK_ADDRESS", &pUnit, nil, nil, kT, &e9p3f)
+var sHU3J = f("URL_LINK_LOCAL_ADDRESS", &pUnit, nil, nil, kT, &eHU3J)
+var sZZDO = f("URL_MULTICAST_ADDRESS", &pUnit, nil, nil, kT, &eZZDO)
+var sipry = f("MEMBER_INVALID", &pUnit, nil, nil, kT, &eipry)
+var sulbm = f("MEMBER_MISSING", &pUnit, nil, nil, kT, &eulbm)
+var s4r3z = f("MEMBER_MIN_VALUE", &pUnit, nil, nil, kT, &e4r3z)
+var saKfq = f("MEMBER_MAX_VALUE", &pUnit, nil, nil, kT, &eaKfq)
+var sF4Pu = f("MEMBER_MIN_LENGTH", &pUnit, nil, nil, kT, &eF4Pu)
+var sJnVT = f("MEMBER_MAX_LENGTH", &pUnit, nil, nil, kT, &eJnVT)
+var se7pf = f("MEMBER_INVALID_ENUM_VALUE", &pUnit, nil, nil, kT, &ee7pf)
+var sHSJD = f("MEMBER_DOES_NOT_MATCH_PATTERN", &pUnit, nil, nil, kT, &eHSJD)
+var sTpWX = f("INVALID_MANIFEST_FILTER", &pUnit, nil, nil, kT, &eTpWX)
+var sybUJ = f("INVALID_DRM_SETTINGS", &pUnit, nil, nil, kT, &eybUJ)
+var sVaWw = f("INVALID_TIME_DELAY_SECONDS", &pUnit, nil, nil, kT, &eVaWw)
+var spCKc = f("END_TIME_EARLIER_THAN_START_TIME", &pUnit, nil, nil, kT, &epCKc)
+var sUO10 = f("TS_CONTAINER_TYPE_WITH_DASH_MANIFEST", &pUnit, nil, nil, kT, &eUO10)
+var s7akb = f("DIRECT_MODE_WITH_TIMING_SOURCE", &pUnit, nil, nil, kT, &e7akb)
+var sXTQ4 = f("NONE_MODE_WITH_TIMING_SOURCE", &pUnit, nil, nil, kT, &eXTQ4)
+var sYXwI = f("TIMING_SOURCE_MISSING", &pUnit, nil, nil, kT, &eYXwI)
+var sU9pX = f("UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION", &pUnit, nil, nil, kT, &eU9pX)
+var sxrHE = f("PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES", &pUnit, nil, nil, kT, &exrHE)
+var sLVti = f("DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS", &pUnit, nil, nil, kT, &eLVti)
+var slmgY = f("ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION", &pUnit, nil, nil, kT, &elmgY)
+var suGK5 = f("SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY", &pUnit, nil, nil, kT, &euGK5)
+var sSkPT = f("HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION", &pUnit, nil, nil, kT, &eSkPT)
+var sxT2I = f("HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT", &pUnit, nil, nil, kT, &exT2I)
+var sZu72 = f("TOO_MANY_IN_PROGRESS_HARVEST_JOBS", &pUnit, nil, nil, kT, &eZu72)
+var sznLv = f("HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION", &pUnit, nil, nil, kT, &eznLv)
+var sBuog = f("INVALID_HARVEST_JOB_DURATION", &pUnit, nil, nil, kT, &eBuog)
+var s8Tqy = f("HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE", &pUnit, nil, nil, kT, &e8Tqy)
+var shfDX = f("HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION", &pUnit, nil, nil, kT, &ehfDX)
+var sSs9Q = f("HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED", &pUnit, nil, nil, kT, &eSs9Q)
+var sRCkP = f("CLIP_START_TIME_WITH_START_OR_END", &pUnit, nil, nil, kT, &eRCkP)
+var sNpxP = f("START_TAG_TIME_OFFSET_INVALID", &pUnit, nil, nil, kT, &eNpxP)
+var sllFV = f("INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION", &pUnit, nil, nil, kT, &ellFV)
+var sekyu = f("DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE", &pUnit, nil, nil, kT, &eekyu)
+var s2jHv = f("INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION", &pUnit, nil, nil, kT, &e2jHv)
+var sKObH = f("INCOMPATIBLE_XML_ENCODING", &pUnit, nil, nil, kT, &eKObH)
+var sX6we = f("CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE", &pUnit, nil, nil, kT, &eX6we)
+var sD7mH = f("ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING", &pUnit, nil, nil, kT, &eD7mH)
+var sR3yB = f("ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION", &pUnit, nil, nil, kT, &eR3yB)
+var s469x = f("ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION", &pUnit, nil, nil, kT, &e469x)
+var sPgxI = f("TS_CONTAINER_TYPE_WITH_MSS_MANIFEST", &pUnit, nil, nil, kT, &ePgxI)
+var scj0g = f("CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST", &pUnit, nil, nil, kT, &ecj0g)
+var sTXzG = f("ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST", &pUnit, nil, nil, kT, &eTXzG)
+var smCB5 = f("ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST", &pUnit, nil, nil, kT, &emCB5)
+var s2mZg = f("ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST", &pUnit, nil, nil, kT, &e2mZg)
+var spB2N = f("ISM_CONTAINER_TYPE_WITH_SCTE", &pUnit, nil, nil, kT, &epB2N)
+var sHxd5 = f("ISM_CONTAINER_WITH_KEY_ROTATION", &pUnit, nil, nil, kT, &eHxd5)
+var sGrwd = f("BATCH_GET_SECRET_VALUE_DENIED", &pUnit, nil, nil, kT, &eGrwd)
+var sZmvT = f("GET_SECRET_VALUE_DENIED", &pUnit, nil, nil, kT, &eZmvT)
+var snxwH = f("DESCRIBE_SECRET_DENIED", &pUnit, nil, nil, kT, &enxwH)
+var sXF5B = f("INVALID_SECRET_FORMAT", &pUnit, nil, nil, kT, &eXF5B)
+var sE55G = f("SECRET_IS_NOT_ONE_KEY_VALUE_PAIR", &pUnit, nil, nil, kT, &eE55G)
+var sb1q2 = f("INVALID_SECRET_KEY", &pUnit, nil, nil, kT, &eb1q2)
+var sgVG1 = f("INVALID_SECRET_VALUE", &pUnit, nil, nil, kT, &egVG1)
+var sndLZ = f("SECRET_ARN_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &endLZ)
+var soOms = f("DECRYPT_SECRET_FAILED", &pUnit, nil, nil, kT, &eoOms)
+var szmE9 = f("TOO_MANY_SECRETS", &pUnit, nil, nil, kT, &ezmE9)
+var sBdIH = f("DUPLICATED_SECRET", &pUnit, nil, nil, kT, &eBdIH)
+var sZ0Fo = f("MALFORMED_SECRET_ARN", &pUnit, nil, nil, kT, &eZ0Fo)
+var sa2E0 = f("SECRET_FROM_DIFFERENT_ACCOUNT", &pUnit, nil, nil, kT, &ea2E0)
+var s1CUk = f("SECRET_FROM_DIFFERENT_REGION", &pUnit, nil, nil, kT, &e1CUk)
+var sAmxl = f("INVALID_SECRET", &pUnit, nil, nil, kT, &eAmxl)
+var sBzWm = f("RESOURCE_NOT_IN_SAME_REGION", &pUnit, nil, nil, kT, &eBzWm)
+var s7GwU = f("CERTIFICATE_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &e7GwU)
+var sbppu = f("CERTIFICATE_ACCESS_DENIED", &pUnit, nil, nil, kT, &ebppu)
+var s3WCX = f("DESCRIBE_CERTIFICATE_FAILED", &pUnit, nil, nil, kT, &e3WCX)
+var szxwt = f("INVALID_CERTIFICATE_STATUS", &pUnit, nil, nil, kT, &ezxwt)
+var sfGjy = f("INVALID_CERTIFICATE_KEY_ALGORITHM", &pUnit, nil, nil, kT, &efGjy)
+var sOaZN = f("INVALID_CERTIFICATE_SIGNATURE_ALGORITHM", &pUnit, nil, nil, kT, &eOaZN)
+var sB3oc = f("MISSING_CERTIFICATE_DOMAIN_NAME", &pUnit, nil, nil, kT, &eB3oc)
+var s0l5l = f("INVALID_ARN", &pUnit, nil, nil, kT, &e0l5l)
+var sWBsD = f("SCTE_IN_MANIFESTS_INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &eWBsD)
+var sr57q = f("CUSTOM_AD_TYPES_INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &er57q)
+var sMFCl = f("ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE", &pUnit, nil, nil, kT, &eMFCl)
+var slwD7 = f("ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE", &pUnit, nil, nil, kT, &elwD7)
+var sfwEa = f("OUTPUT_TIMESTAMP_MODE_IMMUTABLE", &pUnit, nil, nil, kT, &efwEa)
+var sRPQ1 = f("NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION", &pUnit, nil, nil, kT, &eRPQ1)
+var sXWGl = f("ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE", &pUnit, nil, nil, kT, &eXWGl)
+var s7rE4 = f("STREAM_NAME_OUTPUT_MODE_IMMUTABLE", &pUnit, nil, nil, kT, &e7rE4)
+var s2j1J = f("MULTIVIEW_CONFIGURATION_REQUIRED", &pUnit, nil, nil, kT, &e2j1J)
+var sfBvJ = f("MULTIVIEW_CONFIGURATION_NOT_ALLOWED", &pUnit, nil, nil, kT, &efBvJ)
+var sE8sU = f("MULTIVIEW_SOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eE8sU)
+var sJrDK = f("MULTIVIEW_SOURCE_INVALID_INPUT_TYPE", &pUnit, nil, nil, kT, &eJrDK)
+var sUZZ4 = f("MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED", &pUnit, nil, nil, kT, &eUZZ4)
+var ssa4M = f("MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST", &pUnit, nil, nil, kT, &esa4M)
+var sfuFC = f("MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST", &pUnit, nil, nil, kT, &efuFC)
+var s7Qd9 = f("MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER", &pUnit, nil, nil, kT, &e7Qd9)
+var so9dT = f("MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION", &pUnit, nil, nil, kT, &eo9dT)
+var sc4m7 = f("MULTIVIEW_INPUT_TYPE_WITH_START_TAG", &pUnit, nil, nil, kT, &ec4m7)
+var scQgz = f("MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB", &pUnit, nil, nil, kT, &ecQgz)
+var swvid = f("MULTIVIEW_RESET_NOT_ALLOWED", &pUnit, nil, nil, kT, &ewvid)
+var sIvt7 = f("MULTIVIEW_DUPLICATE_SOURCE", &pUnit, nil, nil, kT, &eIvt7)
+var sdAx9 = f("MULTIVIEW_DUPLICATE_LAYOUT", &pUnit, nil, nil, kT, &edAx9)
+var sIjTb = f("MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED", &pUnit, nil, nil, kT, &eIjTb)
+var sr2hx = f("MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED", &pUnit, nil, nil, kT, &er2hx)
+var sKGrM = f("MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED", &pUnit, nil, nil, kT, &eKGrM)
+var ss6KO = f("MULTIVIEW_INVALID_TIME_DELAY_SECONDS", &pUnit, nil, nil, kT, &es6KO)
+var sJOIC = f("MULTIVIEW_MANIFEST_WINDOW_TOO_LONG", &pUnit, nil, nil, kT, &eJOIC)
+var spaOC = f("MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS", &pUnit, nil, nil, kT, &epaOC)
+var sQ52u = f("MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED", &pUnit, nil, nil, kT, &eQ52u)
+var sPtdD = f("MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION", &pUnit, nil, nil, kT, &ePtdD)
+var s2f39 = f("MULTIVIEW_SOURCE_NON_EPOCH_LOCKED", &pUnit, nil, nil, kT, &e2f39)
+var spPwz = f("MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER", &pUnit, nil, nil, kT, &epPwz)
+var sd4Ar = f("CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION", &pUnit, nil, nil, kT, &ed4Ar)
+var syotJ = f("CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1", &pUnit, nil, nil, kT, &eyotJ)
+var sMngH = f("MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED", &pUnit, nil, nil, kT, &eMngH)
+var slKPa = f("MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE", &pUnit, nil, nil, kT, &elKPa)
+var su0Zw = f("MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE", &pUnit, nil, nil, kT, &eu0Zw)
+var s0qzL = f("MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH", &pUnit, nil, nil, kT, &e0qzL)
+var sbgoa = f("MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ebgoa)
+var sgWTH = f("MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED", &pUnit, nil, nil, kT, &egWTH)
+var sSmgd = s(&iSmgd, &mSmgd, nil, kT, &eSmgd)
+var sWlTL = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eWlTL)
+var siZpA = f("ChannelName", &iSKtp, nil, &t39, ks, &eiZpA)
+var sMFdJ = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eMFdJ)
+var sZCjQ = f("HarvestJobName", &iSKtp, nil, &t39, ks, &eZCjQ)
+var sCimW = f("ETag", &iobol, nil, &t40, ks, &eCimW)
+var stYcG = s(&itYcG, nil, nil, kT, &etYcG)
+var sncDv = s(&incDv, &mncDv, nil, kT, &encDv)
+var sLSVe = f("ChannelGroupName", &iSKtp, nil, nil, ks, &eLSVe)
+var sco99 = f("ClientToken", &ieXvk, nil, &t41, ks, &eco99)
+var sDJuo = f("Description", &itFqn, nil, nil, ks, &eDJuo)
+var snu6f = f("Tags", &i3suJ, &m3suJ, &t42, kM, &enu6f)
+var sbcxh = s(&ibcxh, &mbcxh, nil, kT, &ebcxh)
+var sTl8q = f("ChannelGroupName", &pString, nil, nil, ks, &eTl8q)
+var sgXlV = f("Arn", &pString, nil, nil, ks, &egXlV)
+var sWpo2 = f("EgressDomain", &pString, nil, nil, ks, &eWpo2)
+var s0FZ6 = f("CreatedAt", &pTimestamp, nil, nil, kt, &e0FZ6)
+var sejnD = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eejnD)
+var sri20 = f("ETag", &iobol, nil, nil, ks, &eri20)
+var sj0My = f("Description", &itFqn, nil, nil, ks, &ej0My)
+var sDClY = f("Tags", &i3suJ, &m3suJ, nil, kM, &eDClY)
+var sWkiP = s(&iWkiP, &mWkiP, nil, kT, &eWkiP)
+var s7DOo = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &e7DOo)
+var soZLS = f("ChannelName", &iSKtp, nil, nil, ks, &eoZLS)
+var sepfP = f("ClientToken", &ieXvk, nil, &t41, ks, &eepfP)
+var s8arH = f("InputType", &iIbi4, &mIbi4, nil, ke, &e8arH)
+var sEagW = f("Description", &itFqn, nil, nil, ks, &eEagW)
+var sQo2V = f("InputSwitchConfiguration", &iYo9Y, &mYo9Y, nil, kT, &eQo2V)
+var svYlk = f("OutputHeaderConfiguration", &ie7oV, &me7oV, nil, kT, &evYlk)
+var swV0o = f("MultiviewConfiguration", &iIN7k, &mIN7k, nil, kT, &ewV0o)
+var saV3U = f("OutputLockingMode", &iAPEe, &mAPEe, nil, ke, &eaV3U)
+var sYduS = f("Tags", &i3suJ, &m3suJ, &t42, kM, &eYduS)
+var sZHE2 = s(&iZHE2, &mZHE2, nil, kT, &eZHE2)
+var sQf5x = f("MultiviewConfiguration", &iIN7k, &mIN7k, nil, kT, &eQf5x)
+var sRKut = f("AttachedMultiviewChannels", &ijjsE, &mjjsE, nil, kL, &eRKut)
+var sj8cY = f("Arn", &pString, nil, nil, ks, &ej8cY)
+var srSCW = f("ChannelName", &pString, nil, nil, ks, &erSCW)
+var sAwUP = f("ChannelGroupName", &pString, nil, nil, ks, &eAwUP)
+var sUTaX = f("CreatedAt", &pTimestamp, nil, nil, kt, &eUTaX)
+var sNyRR = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eNyRR)
+var svraB = f("Description", &itFqn, nil, nil, ks, &evraB)
+var sRrfO = f("IngestEndpoints", &iZVee, &mZVee, nil, kL, &eRrfO)
+var slorv = f("InputType", &iIbi4, &mIbi4, nil, ke, &elorv)
+var s9pun = f("ETag", &iobol, nil, nil, ks, &e9pun)
+var sX0BS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eX0BS)
+var spiDQ = f("InputSwitchConfiguration", &iYo9Y, &mYo9Y, nil, kT, &epiDQ)
+var szNgW = f("OutputHeaderConfiguration", &ie7oV, &me7oV, nil, kT, &ezNgW)
+var sLiox = f("OutputLockingMode", &iAPEe, &mAPEe, nil, ke, &eLiox)
+var sFAmd = s(&iFAmd, &mFAmd, nil, kT, &eFAmd)
+var shj6y = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &ehj6y)
+var sDKhm = f("ChannelName", &iSKtp, nil, &t39, ks, &eDKhm)
+var sYwvb = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eYwvb)
+var sUPXw = f("Description", &itFqn, nil, nil, ks, &eUPXw)
+var sFlBa = f("HarvestedManifests", &i9WeQ, &m9WeQ, nil, kT, &eFlBa)
+var s6tiO = f("ScheduleConfiguration", &iX9Wd, &mX9Wd, nil, kT, &e6tiO)
+var slllA = f("Destination", &iQg6S, &mQg6S, nil, kT, &elllA)
+var sl5bN = f("ClientToken", &ieXvk, nil, &t41, ks, &el5bN)
+var sXXwT = f("HarvestJobName", &iSKtp, nil, nil, ks, &eXXwT)
+var s9rfG = f("Tags", &i3suJ, &m3suJ, nil, kM, &e9rfG)
+var s4DyI = s(&i4DyI, &m4DyI, nil, kT, &e4DyI)
+var s6gDg = f("ChannelGroupName", &iSKtp, nil, nil, ks, &e6gDg)
+var sIvrR = f("ChannelName", &iSKtp, nil, nil, ks, &eIvrR)
+var s6ORu = f("OriginEndpointName", &iSKtp, nil, nil, ks, &e6ORu)
+var sbgVh = f("Destination", &iQg6S, &mQg6S, nil, kT, &ebgVh)
+var snzZH = f("HarvestJobName", &iSKtp, nil, nil, ks, &enzZH)
+var sPrnS = f("HarvestedManifests", &i9WeQ, &m9WeQ, nil, kT, &ePrnS)
+var sWMwc = f("Description", &itFqn, nil, nil, ks, &eWMwc)
+var sLdWo = f("ScheduleConfiguration", &iX9Wd, &mX9Wd, nil, kT, &eLdWo)
+var sXS3F = f("Arn", &pString, nil, nil, ks, &eXS3F)
+var soh4W = f("CreatedAt", &pTimestamp, nil, nil, kt, &eoh4W)
+var sqtYV = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eqtYV)
+var skEat = f("Status", &iFbYe, &mFbYe, nil, ke, &ekEat)
+var s0uJE = f("ErrorMessage", &pString, nil, nil, ks, &e0uJE)
+var sjECV = f("ETag", &iobol, nil, nil, ks, &ejECV)
+var sUC5s = f("Tags", &i3suJ, &m3suJ, nil, kM, &eUC5s)
+var sTCKu = s(&iTCKu, &mTCKu, nil, kT, &eTCKu)
+var sYKlf = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eYKlf)
+var sx8xq = f("ChannelName", &iSKtp, nil, &t39, ks, &ex8xq)
+var siJQN = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eiJQN)
+var sOc31 = f("ContainerType", &iCnSx, &mCnSx, nil, ke, &eOc31)
+var sgxqL = f("Segment", &ivzOd, &mvzOd, nil, kT, &egxqL)
+var sB95K = f("ClientToken", &ieXvk, nil, &t41, ks, &eB95K)
+var sSp1h = f("Description", &itFqn, nil, nil, ks, &eSp1h)
+var sr3vy = f("StartoverWindowSeconds", &pInteger, nil, nil, ki, &er3vy)
+var s20ql = f("HlsManifests", &i8Vex, &m8Vex, nil, kL, &e20ql)
+var scdsR = f("LowLatencyHlsManifests", &i8tsy, &m8tsy, nil, kL, &ecdsR)
+var sCXxH = f("DashManifests", &iIRTC, &mIRTC, nil, kL, &eCXxH)
+var sfNWG = f("MssManifests", &irPBv, &mrPBv, nil, kL, &efNWG)
+var sWFdT = f("ForceEndpointErrorConfiguration", &iBY8V, &mBY8V, nil, kT, &eWFdT)
+var scvoZ = f("UriSeparator", &ix7Hx, &mx7Hx, nil, ke, &ecvoZ)
+var sM056 = f("StreamNameOutputMode", &iNJkm, &mNJkm, nil, ke, &eM056)
+var s9QQe = f("Tags", &i3suJ, &m3suJ, nil, kM, &e9QQe)
+var sIVmx = s(&iIVmx, &mIVmx, nil, kT, &eIVmx)
+var s4C6a = f("Arn", &pString, nil, nil, ks, &e4C6a)
+var sFTx8 = f("ChannelGroupName", &iSKtp, nil, nil, ks, &eFTx8)
+var sRRDP = f("ChannelName", &iSKtp, nil, nil, ks, &eRRDP)
+var sabt4 = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eabt4)
+var sE1AJ = f("ContainerType", &iCnSx, &mCnSx, nil, ke, &eE1AJ)
+var sGrAH = f("Segment", &ivzOd, &mvzOd, nil, kT, &eGrAH)
+var svHvD = f("CreatedAt", &pTimestamp, nil, nil, kt, &evHvD)
+var sDXIp = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eDXIp)
+var sZ3uJ = f("Description", &itFqn, nil, nil, ks, &eZ3uJ)
+var sWP0i = f("StartoverWindowSeconds", &pInteger, nil, nil, ki, &eWP0i)
+var sYbGo = f("HlsManifests", &i6wGP, &m6wGP, nil, kL, &eYbGo)
+var sDfeT = f("LowLatencyHlsManifests", &iuMMZ, &muMMZ, nil, kL, &eDfeT)
+var s8n7M = f("DashManifests", &iCmcu, &mCmcu, nil, kL, &e8n7M)
+var sqTsf = f("MssManifests", &ij3Vm, &mj3Vm, nil, kL, &eqTsf)
+var sAG05 = f("ForceEndpointErrorConfiguration", &iBY8V, &mBY8V, nil, kT, &eAG05)
+var sAnCb = f("UriSeparator", &ix7Hx, &mx7Hx, nil, ke, &eAnCb)
+var sT8BU = f("StreamNameOutputMode", &iNJkm, &mNJkm, nil, ke, &eT8BU)
+var s4S7u = f("ETag", &iobol, nil, nil, ks, &e4S7u)
+var sjDLK = f("Tags", &i3suJ, &m3suJ, nil, kM, &ejDLK)
+var sTnev = s(&iTnev, &mTnev, nil, kT, &eTnev)
+var sQp3n = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eQp3n)
+var sOEA7 = s(&iOEA7, nil, nil, kT, &eOEA7)
+var sxNKM = s(&ixNKM, &mxNKM, nil, kT, &exNKM)
+var sFlYf = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eFlYf)
+var sukPn = f("ChannelName", &iSKtp, nil, &t39, ks, &eukPn)
+var sMw9j = s(&iMw9j, nil, nil, kT, &eMw9j)
+var sXmTS = s(&iXmTS, &mXmTS, nil, kT, &eXmTS)
+var sfaIF = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &efaIF)
+var sFhBX = f("ChannelName", &iSKtp, nil, &t39, ks, &eFhBX)
+var s2HHo = s(&i2HHo, nil, nil, kT, &e2HHo)
+var sjJjr = s(&ijJjr, &mjJjr, nil, kT, &ejJjr)
+var shM0s = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &ehM0s)
+var sBSWP = f("ChannelName", &iSKtp, nil, &t39, ks, &eBSWP)
+var sK2nB = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eK2nB)
+var sZ8M6 = s(&iZ8M6, nil, nil, kT, &eZ8M6)
+var s1pSf = s(&i1pSf, &m1pSf, nil, kT, &e1pSf)
+var sCBCl = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eCBCl)
+var sNb6r = f("ChannelName", &iSKtp, nil, &t39, ks, &eNb6r)
+var sO0Yf = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eO0Yf)
+var snUa8 = s(&inUa8, nil, nil, kT, &enUa8)
+var sb7ik = s(&ib7ik, &mb7ik, nil, kT, &eb7ik)
+var sjp2U = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &ejp2U)
+var sRgPs = s(&iRgPs, &mRgPs, nil, kT, &eRgPs)
+var sUplt = f("ChannelGroupName", &pString, nil, nil, ks, &eUplt)
+var sg9io = f("Arn", &pString, nil, nil, ks, &eg9io)
+var s0OmI = f("EgressDomain", &pString, nil, nil, ks, &e0OmI)
+var sh6vw = f("CreatedAt", &pTimestamp, nil, nil, kt, &eh6vw)
+var s2Hdv = f("ModifiedAt", &pTimestamp, nil, nil, kt, &e2Hdv)
+var sRrHN = f("Description", &itFqn, nil, nil, ks, &eRrHN)
+var szJOI = f("ETag", &iobol, nil, nil, ks, &ezJOI)
+var shcRY = f("Tags", &i3suJ, &m3suJ, &t42, kM, &ehcRY)
+var s3aIK = s(&i3aIK, &m3aIK, nil, kT, &e3aIK)
+var sfhPb = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &efhPb)
+var sfi5o = f("ChannelName", &iSKtp, nil, &t39, ks, &efi5o)
+var szkv4 = s(&izkv4, &mzkv4, nil, kT, &ezkv4)
+var sQF7h = f("MultiviewConfiguration", &iIN7k, &mIN7k, nil, kT, &eQF7h)
+var s21Gq = f("AttachedMultiviewChannels", &ijjsE, &mjjsE, nil, kL, &e21Gq)
+var sZpgz = f("Arn", &pString, nil, nil, ks, &eZpgz)
+var sWBWG = f("ChannelName", &pString, nil, nil, ks, &eWBWG)
+var s9DSX = f("ChannelGroupName", &pString, nil, nil, ks, &e9DSX)
+var sCDyS = f("CreatedAt", &pTimestamp, nil, nil, kt, &eCDyS)
+var swuli = f("ModifiedAt", &pTimestamp, nil, nil, kt, &ewuli)
+var so7rC = f("ResetAt", &pTimestamp, nil, nil, kt, &eo7rC)
+var spSe0 = f("Description", &itFqn, nil, nil, ks, &epSe0)
+var snnvE = f("IngestEndpoints", &iZVee, &mZVee, nil, kL, &ennvE)
+var sZXv9 = f("InputType", &iIbi4, &mIbi4, nil, ke, &eZXv9)
+var sWimY = f("ETag", &iobol, nil, nil, ks, &eWimY)
+var s1kIh = f("Tags", &i3suJ, &m3suJ, nil, kM, &e1kIh)
+var srONP = f("InputSwitchConfiguration", &iYo9Y, &mYo9Y, nil, kT, &erONP)
+var s4STl = f("OutputHeaderConfiguration", &ie7oV, &me7oV, nil, kT, &e4STl)
+var sxNHG = f("OutputLockingMode", &iAPEe, &mAPEe, nil, ke, &exNHG)
+var scBgN = s(&icBgN, &mcBgN, nil, kT, &ecBgN)
+var s2sKo = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &e2sKo)
+var sd3Ly = f("ChannelName", &iSKtp, nil, &t39, ks, &ed3Ly)
+var seYuO = s(&ieYuO, &meYuO, nil, kT, &eeYuO)
+var sxmim = f("ChannelGroupName", &pString, nil, nil, ks, &exmim)
+var sju2s = f("ChannelName", &pString, nil, nil, ks, &eju2s)
+var sufku = f("Policy", &iBM8q, nil, nil, ks, &eufku)
+var sGfDW = s(&iGfDW, &mGfDW, nil, kT, &eGfDW)
+var sZ0nb = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eZ0nb)
+var stpd7 = f("ChannelName", &iSKtp, nil, &t39, ks, &etpd7)
+var s9igH = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &e9igH)
+var sfYDJ = f("HarvestJobName", &iSKtp, nil, &t39, ks, &efYDJ)
+var sZVEf = s(&iZVEf, &mZVEf, nil, kT, &eZVEf)
+var sqw2y = f("ChannelGroupName", &iSKtp, nil, nil, ks, &eqw2y)
+var stFUE = f("ChannelName", &iSKtp, nil, nil, ks, &etFUE)
+var so5pS = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eo5pS)
+var szBst = f("Destination", &iQg6S, &mQg6S, nil, kT, &ezBst)
+var sb1o6 = f("HarvestJobName", &iSKtp, nil, nil, ks, &eb1o6)
+var sEyhH = f("HarvestedManifests", &i9WeQ, &m9WeQ, nil, kT, &eEyhH)
+var s3ztG = f("Description", &itFqn, nil, nil, ks, &e3ztG)
+var s7QFA = f("ScheduleConfiguration", &iX9Wd, &mX9Wd, nil, kT, &e7QFA)
+var saV9K = f("Arn", &pString, nil, nil, ks, &eaV9K)
+var sqNPQ = f("CreatedAt", &pTimestamp, nil, nil, kt, &eqNPQ)
+var svcBx = f("ModifiedAt", &pTimestamp, nil, nil, kt, &evcBx)
+var ss0lM = f("Status", &iFbYe, &mFbYe, nil, ke, &es0lM)
+var sFGB9 = f("ErrorMessage", &pString, nil, nil, ks, &eFGB9)
+var sTuff = f("ETag", &iobol, nil, nil, ks, &eTuff)
+var scJWJ = f("Tags", &i3suJ, &m3suJ, nil, kM, &ecJWJ)
+var sRb9A = s(&iRb9A, &mRb9A, nil, kT, &eRb9A)
+var s4Nmd = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &e4Nmd)
+var sAu8N = f("ChannelName", &iSKtp, nil, &t39, ks, &eAu8N)
+var sz4Yg = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &ez4Yg)
+var s2U6a = s(&i2U6a, &m2U6a, nil, kT, &e2U6a)
+var sohM1 = f("Arn", &pString, nil, nil, ks, &eohM1)
+var sMuJw = f("ChannelGroupName", &iSKtp, nil, nil, ks, &eMuJw)
+var sTHvN = f("ChannelName", &iSKtp, nil, nil, ks, &eTHvN)
+var s4cRd = f("OriginEndpointName", &iSKtp, nil, nil, ks, &e4cRd)
+var sD6in = f("ContainerType", &iCnSx, &mCnSx, nil, ke, &eD6in)
+var sW4io = f("Segment", &ivzOd, &mvzOd, nil, kT, &eW4io)
+var sIRvt = f("CreatedAt", &pTimestamp, nil, nil, kt, &eIRvt)
+var sksee = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eksee)
+var sMWpA = f("ResetAt", &pTimestamp, nil, nil, kt, &eMWpA)
+var scJCY = f("Description", &itFqn, nil, nil, ks, &ecJCY)
+var sOVeP = f("StartoverWindowSeconds", &pInteger, nil, nil, ki, &eOVeP)
+var sovjT = f("HlsManifests", &i6wGP, &m6wGP, nil, kL, &eovjT)
+var sjWK6 = f("LowLatencyHlsManifests", &iuMMZ, &muMMZ, nil, kL, &ejWK6)
+var snlYs = f("DashManifests", &iCmcu, &mCmcu, nil, kL, &enlYs)
+var sFzLU = f("MssManifests", &ij3Vm, &mj3Vm, nil, kL, &eFzLU)
+var s9Hhs = f("ForceEndpointErrorConfiguration", &iBY8V, &mBY8V, nil, kT, &e9Hhs)
+var slX8H = f("UriSeparator", &ix7Hx, &mx7Hx, nil, ke, &elX8H)
+var sjY2p = f("StreamNameOutputMode", &iNJkm, &mNJkm, nil, ke, &ejY2p)
+var sU4R4 = f("ETag", &iobol, nil, nil, ks, &eU4R4)
+var sRz32 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eRz32)
+var sBYs0 = s(&iBYs0, &mBYs0, nil, kT, &eBYs0)
+var s5HV3 = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &e5HV3)
+var s1sC5 = f("ChannelName", &iSKtp, nil, &t39, ks, &e1sC5)
+var sRstk = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eRstk)
+var sb06J = s(&ib06J, &mb06J, nil, kT, &eb06J)
+var s9ydq = f("ChannelGroupName", &iSKtp, nil, nil, ks, &e9ydq)
+var sKwV3 = f("ChannelName", &iSKtp, nil, nil, ks, &eKwV3)
+var sL1xZ = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eL1xZ)
+var scet0 = f("Policy", &iBM8q, nil, nil, ks, &ecet0)
+var s6EP6 = f("CdnAuthConfiguration", &iDOEj, &mDOEj, nil, kT, &e6EP6)
+var sVGNr = s(&iVGNr, &mVGNr, nil, kT, &eVGNr)
+var s9zS9 = f("MaxResults", &iapB2, nil, &t43, ki, &e9zS9)
+var s1emY = f("NextToken", &pString, nil, &t44, ks, &e1emY)
+var sEJ0T = s(&iEJ0T, &mEJ0T, nil, kT, &eEJ0T)
+var suaN6 = f("Items", &ivt6U, &mvt6U, nil, kL, &euaN6)
+var sRsiF = f("NextToken", &pString, nil, nil, ks, &eRsiF)
+var stQWf = s(&itQWf, &mtQWf, nil, kT, &etQWf)
+var sA86u = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eA86u)
+var ssb5f = f("MaxResults", &iapB2, nil, &t43, ki, &esb5f)
+var sbaQs = f("NextToken", &pString, nil, &t44, ks, &ebaQs)
+var szPjx = s(&izPjx, &mzPjx, nil, kT, &ezPjx)
+var s8hHj = f("Items", &iX02K, &mX02K, nil, kL, &e8hHj)
+var sFW94 = f("NextToken", &pString, nil, nil, ks, &eFW94)
+var seeye = s(&ieeye, &meeye, nil, kT, &eeeye)
+var sHhzv = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eHhzv)
+var s5W5d = f("ChannelName", &iSKtp, nil, &t45, ks, &e5W5d)
+var sss2h = f("OriginEndpointName", &iSKtp, nil, &t46, ks, &ess2h)
+var sGOtA = f("Status", &iFbYe, &mFbYe, &t47, ke, &eGOtA)
+var sNku0 = f("MaxResults", &iapB2, nil, &t43, ki, &eNku0)
+var s16yX = f("NextToken", &pString, nil, &t44, ks, &e16yX)
+var s2d54 = s(&i2d54, &m2d54, nil, kT, &e2d54)
+var sB6kQ = f("Items", &iDBqm, &mDBqm, nil, kL, &eB6kQ)
+var sAp5N = f("NextToken", &pString, nil, nil, ks, &eAp5N)
+var sJ2lt = s(&iJ2lt, &mJ2lt, nil, kT, &eJ2lt)
+var sH8wN = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eH8wN)
+var sCPW6 = f("ChannelName", &iSKtp, nil, &t39, ks, &eCPW6)
+var smYvY = f("MaxResults", &iapB2, nil, &t43, ki, &emYvY)
+var sjJIB = f("NextToken", &pString, nil, &t44, ks, &ejJIB)
+var ssgD4 = s(&isgD4, &msgD4, nil, kT, &esgD4)
+var s8C9u = f("Items", &ipdcL, &mpdcL, nil, kL, &e8C9u)
+var sJ1mA = f("NextToken", &pString, nil, nil, ks, &eJ1mA)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i5CAl, nil, &t39, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, &t42, kM, &eXaSM)
+var sX9Xf = s(&iX9Xf, &mX9Xf, nil, kT, &eX9Xf)
+var sz6he = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &ez6he)
+var sUnCq = f("ChannelName", &iSKtp, nil, &t39, ks, &eUnCq)
+var s21Vt = f("Policy", &iBM8q, nil, nil, ks, &e21Vt)
+var seeYH = s(&ieeYH, nil, nil, kT, &eeeYH)
+var s4jxe = s(&i4jxe, &m4jxe, nil, kT, &e4jxe)
+var sY1wI = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eY1wI)
+var sFTey = f("ChannelName", &iSKtp, nil, &t39, ks, &eFTey)
+var sXVAT = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eXVAT)
+var sfvY2 = f("Policy", &iBM8q, nil, nil, ks, &efvY2)
+var sGwgn = f("CdnAuthConfiguration", &iDOEj, &mDOEj, nil, kT, &eGwgn)
+var sVGZx = s(&iVGZx, nil, nil, kT, &eVGZx)
+var swtVV = s(&iwtVV, &mwtVV, nil, kT, &ewtVV)
+var sOLbQ = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eOLbQ)
+var sZJg9 = f("ChannelName", &iSKtp, nil, &t39, ks, &eZJg9)
+var sOoNn = s(&iOoNn, &mOoNn, nil, kT, &eOoNn)
+var sRAKS = f("ChannelGroupName", &pString, nil, nil, ks, &eRAKS)
+var sBdeB = f("ChannelName", &pString, nil, nil, ks, &eBdeB)
+var skky7 = f("Arn", &pString, nil, nil, ks, &ekky7)
+var sw9Pz = f("ResetAt", &pTimestamp, nil, nil, kt, &ew9Pz)
+var sMn5h = s(&iMn5h, &mMn5h, nil, kT, &eMn5h)
+var s6yoe = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &e6yoe)
+var sv9kF = f("ChannelName", &iSKtp, nil, &t39, ks, &ev9kF)
+var sYLiJ = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &eYLiJ)
+var sF9bI = s(&iF9bI, &mF9bI, nil, kT, &eF9bI)
+var sW6jy = f("ChannelGroupName", &iSKtp, nil, nil, ks, &eW6jy)
+var su1Eo = f("ChannelName", &iSKtp, nil, nil, ks, &eu1Eo)
+var si3Pa = f("OriginEndpointName", &iSKtp, nil, nil, ks, &ei3Pa)
+var sXgvw = f("Arn", &pString, nil, nil, ks, &eXgvw)
+var sr4wJ = f("ResetAt", &pTimestamp, nil, nil, kt, &er4wJ)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i5CAl, nil, &t39, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, &t42, kM, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i5CAl, nil, &t39, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t48, kL, &eK3Vp)
+var sMiDp = s(&iMiDp, &mMiDp, nil, kT, &eMiDp)
+var sd71J = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &ed71J)
+var swXvS = f("ETag", &iobol, nil, &t40, ks, &ewXvS)
+var s6fVQ = f("Description", &itFqn, nil, nil, ks, &e6fVQ)
+var sSMC3 = s(&iSMC3, &mSMC3, nil, kT, &eSMC3)
+var sNYDa = f("ChannelGroupName", &pString, nil, nil, ks, &eNYDa)
+var shsyi = f("Arn", &pString, nil, nil, ks, &ehsyi)
+var swmSD = f("EgressDomain", &pString, nil, nil, ks, &ewmSD)
+var sPpU0 = f("CreatedAt", &pTimestamp, nil, nil, kt, &ePpU0)
+var sFGt1 = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eFGt1)
+var sfhZP = f("Description", &itFqn, nil, nil, ks, &efhZP)
+var sjPtE = f("ETag", &iobol, nil, nil, ks, &ejPtE)
+var s6deI = f("Tags", &i3suJ, &m3suJ, &t42, kM, &e6deI)
+var s3XIt = s(&i3XIt, &m3XIt, nil, kT, &e3XIt)
+var sWFzr = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eWFzr)
+var sd36J = f("ChannelName", &iSKtp, nil, &t39, ks, &ed36J)
+var scMDC = f("ETag", &iobol, nil, &t40, ks, &ecMDC)
+var sPYo5 = f("Description", &itFqn, nil, nil, ks, &ePYo5)
+var szjhj = f("InputSwitchConfiguration", &iYo9Y, &mYo9Y, nil, kT, &ezjhj)
+var sNYen = f("OutputHeaderConfiguration", &ie7oV, &me7oV, nil, kT, &eNYen)
+var s54hN = f("MultiviewConfiguration", &iIN7k, &mIN7k, nil, kT, &e54hN)
+var s17Dc = s(&i17Dc, &m17Dc, nil, kT, &e17Dc)
+var sy3Wq = f("MultiviewConfiguration", &iIN7k, &mIN7k, nil, kT, &ey3Wq)
+var s0bOs = f("AttachedMultiviewChannels", &ijjsE, &mjjsE, nil, kL, &e0bOs)
+var sVWVh = f("Arn", &pString, nil, nil, ks, &eVWVh)
+var sjVFW = f("ChannelName", &pString, nil, nil, ks, &ejVFW)
+var sCeAQ = f("ChannelGroupName", &pString, nil, nil, ks, &eCeAQ)
+var s7Jyk = f("CreatedAt", &pTimestamp, nil, nil, kt, &e7Jyk)
+var s51jm = f("ModifiedAt", &pTimestamp, nil, nil, kt, &e51jm)
+var svATW = f("Description", &itFqn, nil, nil, ks, &evATW)
+var skpqB = f("IngestEndpoints", &iZVee, &mZVee, nil, kL, &ekpqB)
+var sq1Jd = f("InputType", &iIbi4, &mIbi4, nil, ke, &eq1Jd)
+var sZzUx = f("ETag", &iobol, nil, nil, ks, &eZzUx)
+var sWUN5 = f("Tags", &i3suJ, &m3suJ, &t42, kM, &eWUN5)
+var s45jz = f("InputSwitchConfiguration", &iYo9Y, &mYo9Y, nil, kT, &e45jz)
+var sYmKS = f("OutputHeaderConfiguration", &ie7oV, &me7oV, nil, kT, &eYmKS)
+var sLVW9 = f("OutputLockingMode", &iAPEe, &mAPEe, nil, ke, &eLVW9)
+var sN8XB = s(&iN8XB, &mN8XB, nil, kT, &eN8XB)
+var sy45W = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &ey45W)
+var sb5JE = f("ChannelName", &iSKtp, nil, &t39, ks, &eb5JE)
+var sPT3z = f("OriginEndpointName", &iSKtp, nil, &t39, ks, &ePT3z)
+var s39L9 = f("ContainerType", &iCnSx, &mCnSx, nil, ke, &e39L9)
+var s7BDj = f("Segment", &ivzOd, &mvzOd, nil, kT, &e7BDj)
+var stF7P = f("Description", &itFqn, nil, nil, ks, &etF7P)
+var sr3Af = f("StartoverWindowSeconds", &pInteger, nil, nil, ki, &er3Af)
+var sH297 = f("HlsManifests", &i8Vex, &m8Vex, nil, kL, &eH297)
+var suWML = f("LowLatencyHlsManifests", &i8tsy, &m8tsy, nil, kL, &euWML)
+var sxHeY = f("DashManifests", &iIRTC, &mIRTC, nil, kL, &exHeY)
+var sNGqy = f("MssManifests", &irPBv, &mrPBv, nil, kL, &eNGqy)
+var sgfVa = f("ForceEndpointErrorConfiguration", &iBY8V, &mBY8V, nil, kT, &egfVa)
+var snvsA = f("UriSeparator", &ix7Hx, &mx7Hx, nil, ke, &envsA)
+var sUpw7 = f("StreamNameOutputMode", &iNJkm, &mNJkm, nil, ke, &eUpw7)
+var s9h7j = f("ETag", &iobol, nil, &t40, ks, &e9h7j)
+var sWs2O = s(&iWs2O, &mWs2O, nil, kT, &eWs2O)
+var saoNf = f("Arn", &pString, nil, nil, ks, &eaoNf)
+var sFekV = f("ChannelGroupName", &iSKtp, nil, nil, ks, &eFekV)
+var sy2bt = f("ChannelName", &iSKtp, nil, nil, ks, &ey2bt)
+var sAy16 = f("OriginEndpointName", &iSKtp, nil, nil, ks, &eAy16)
+var s7zUc = f("ContainerType", &iCnSx, &mCnSx, nil, ke, &e7zUc)
+var sFeMn = f("Segment", &ivzOd, &mvzOd, nil, kT, &eFeMn)
+var slGWs = f("CreatedAt", &pTimestamp, nil, nil, kt, &elGWs)
+var siDdy = f("ModifiedAt", &pTimestamp, nil, nil, kt, &eiDdy)
+var s4ulv = f("Description", &itFqn, nil, nil, ks, &e4ulv)
+var ssTkB = f("StartoverWindowSeconds", &pInteger, nil, nil, ki, &esTkB)
+var sOHsB = f("HlsManifests", &i6wGP, &m6wGP, nil, kL, &eOHsB)
+var sibxh = f("LowLatencyHlsManifests", &iuMMZ, &muMMZ, nil, kL, &eibxh)
+var sRiZG = f("MssManifests", &ij3Vm, &mj3Vm, nil, kL, &eRiZG)
+var sEM4y = f("ForceEndpointErrorConfiguration", &iBY8V, &mBY8V, nil, kT, &eEM4y)
+var sqsvD = f("UriSeparator", &ix7Hx, &mx7Hx, nil, ke, &eqsvD)
+var sFIT4 = f("StreamNameOutputMode", &iNJkm, &mNJkm, nil, ke, &eFIT4)
+var s9GEn = f("ETag", &iobol, nil, nil, ks, &e9GEn)
+var su6B2 = f("Tags", &i3suJ, &m3suJ, &t42, kM, &eu6B2)
+var sHXed = f("DashManifests", &iCmcu, &mCmcu, nil, kL, &eHXed)
+
+var CancelHarvestJob = &sM35m
+
+var CreateChannel = &sl2tk
+
+var CreateChannelGroup = &sSo2H
+
+var CreateHarvestJob = &s09vW
+
+var CreateOriginEndpoint = &sx1ro
+
+var DeleteChannel = &sNjYG
+
+var DeleteChannelGroup = &svEqO
+
+var DeleteChannelPolicy = &sOGoy
+
+var DeleteOriginEndpoint = &sPaMR
+
+var DeleteOriginEndpointPolicy = &sLv7T
+
+var GetChannel = &s9TDX
+
+var GetChannelGroup = &s6rD0
+
+var GetChannelPolicy = &sstPu
+
+var GetHarvestJob = &s6Mx5
+
+var GetOriginEndpoint = &sQag4
+
+var GetOriginEndpointPolicy = &sFBaN
+
+var ListChannelGroups = &sUTCL
+
+var ListChannels = &s6PzG
+
+var ListHarvestJobs = &sczKm
+
+var ListOriginEndpoints = &s0DMr
+
+var ListTagsForResource = &sM9Sf
+
+var PutChannelPolicy = &sRJz9
+
+var PutOriginEndpointPolicy = &sLHyV
+
+var ResetChannelState = &swemL
+
+var ResetOriginEndpointState = &shOQ7
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateChannel = &sY72D
+
+var UpdateChannelGroup = &sM18J
+
+var UpdateOriginEndpoint = &srjYD
+
+var _mediapackagev2 = &sVYyl
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AdMarkerDash = &sd6ZW
+var AdMarkerDash_BINARY = &s0GdC
+var AdMarkerDash_XML = &sBtGO
+
+var AdMarkerHls = &srgCD
+var AdMarkerHls_DATERANGE = &s3tln
+var AdMarkerHls_SCTE35_ENHANCED = &sW5je
+
+var _AttachedMultiviewChannelList = &sjjsE
+var _AttachedMultiviewChannelList_member = &srxbP
+
+var CdnAuthConfiguration = &sDOEj
+var CdnAuthConfiguration_CdnIdentifierSecretArns = &splow
+var CdnAuthConfiguration_SecretsRoleArn = &sUdwF
+
+var _CdnIdentifierSecretArn = &sEPGB
+
+var _CdnIdentifierSecretArns = &sLfjP
+var _CdnIdentifierSecretArns_member = &s8se2
+
+var ChannelGroupListConfiguration = &sJVf1
+var ChannelGroupListConfiguration_ChannelGroupName = &s1zU2
+var ChannelGroupListConfiguration_Arn = &sx4Jx
+var ChannelGroupListConfiguration_CreatedAt = &sR53H
+var ChannelGroupListConfiguration_ModifiedAt = &scAp1
+var ChannelGroupListConfiguration_Description = &s4ltt
+
+var _ChannelGroupsList = &svt6U
+var _ChannelGroupsList_member = &srnUG
+
+var _ChannelList = &sX02K
+var _ChannelList_member = &sZZez
+
+var ChannelListConfiguration = &sooJV
+var ChannelListConfiguration_Arn = &slrXN
+var ChannelListConfiguration_ChannelName = &sNWVt
+var ChannelListConfiguration_ChannelGroupName = &sB0yf
+var ChannelListConfiguration_CreatedAt = &sfT1q
+var ChannelListConfiguration_ModifiedAt = &sywBy
+var ChannelListConfiguration_Description = &s5HQV
+var ChannelListConfiguration_InputType = &scoxY
+var ChannelListConfiguration_OutputLockingMode = &seli8
+var ChannelListConfiguration_MultiviewConfiguration = &sm7YP
+var ChannelListConfiguration_AttachedMultiviewChannels = &sPB7L
+
+var CmafEncryptionMethod = &skJqS
+var CmafEncryptionMethod_CENC = &sOqSd
+var CmafEncryptionMethod_CBCS = &sAZ1q
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ConflictExceptionType = &s0nGP
+
+var ConflictExceptionType = &stkK7
+var ConflictExceptionType_RESOURCE_IN_USE = &s5PGp
+var ConflictExceptionType_RESOURCE_ALREADY_EXISTS = &sJtvq
+var ConflictExceptionType_IDEMPOTENT_PARAMETER_MISMATCH = &sEctX
+var ConflictExceptionType_CONFLICTING_OPERATION = &sOfp0
+
+var ContainerType = &sCnSx
+var ContainerType_TS = &s2o7R
+var ContainerType_CMAF = &soK95
+var ContainerType_ISM = &sVkdn
+
+var ContentKeyPeriodConfiguration = &szYHN
+var ContentKeyPeriodConfiguration_ContentKeyPeriodTiming = &shKmg
+
+var ContentKeyPeriodTiming = &sBR2u
+var ContentKeyPeriodTiming_INDEX_ONLY = &soyHg
+var ContentKeyPeriodTiming_START_END_ONLY = &sYnN8
+var ContentKeyPeriodTiming_INDEX_WITH_START_END = &srn6D
+
+var CreateDashManifestConfiguration = &sHYZJ
+var CreateDashManifestConfiguration_ManifestName = &sCP4e
+var CreateDashManifestConfiguration_ManifestWindowSeconds = &stqbH
+var CreateDashManifestConfiguration_FilterConfiguration = &sfklC
+var CreateDashManifestConfiguration_MinUpdatePeriodSeconds = &shgun
+var CreateDashManifestConfiguration_MinBufferTimeSeconds = &s7qGW
+var CreateDashManifestConfiguration_SuggestedPresentationDelaySeconds = &sbmOE
+var CreateDashManifestConfiguration_SegmentTemplateFormat = &sYV7g
+var CreateDashManifestConfiguration_PeriodTriggers = &sCves
+var CreateDashManifestConfiguration_ScteDash = &sLvYJ
+var CreateDashManifestConfiguration_DrmSignaling = &sf3Wh
+var CreateDashManifestConfiguration_UtcTiming = &s9E8h
+var CreateDashManifestConfiguration_Profiles = &sUzUf
+var CreateDashManifestConfiguration_BaseUrls = &sA8Zs
+var CreateDashManifestConfiguration_ProgramInformation = &s8cng
+var CreateDashManifestConfiguration_DvbSettings = &sQBAM
+var CreateDashManifestConfiguration_Compactness = &sqLBO
+var CreateDashManifestConfiguration_BandwidthReportingMode = &sMOvp
+var CreateDashManifestConfiguration_AudioTimelinePattern = &srWzI
+var CreateDashManifestConfiguration_SubtitleConfiguration = &sql73
+var CreateDashManifestConfiguration_UriPathType = &sZfoD
+var CreateDashManifestConfiguration_AvailabilityStartTimeConfiguration = &sEsW5
+
+var _CreateDashManifests = &sIRTC
+var _CreateDashManifests_member = &s958i
+
+var CreateHlsManifestConfiguration = &sTmVt
+var CreateHlsManifestConfiguration_ManifestName = &sZ4le
+var CreateHlsManifestConfiguration_ChildManifestName = &sB3jH
+var CreateHlsManifestConfiguration_ScteHls = &sGsOi
+var CreateHlsManifestConfiguration_StartTag = &sgZ9b
+var CreateHlsManifestConfiguration_ManifestWindowSeconds = &suVfD
+var CreateHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sUkTs
+var CreateHlsManifestConfiguration_FilterConfiguration = &seCMW
+var CreateHlsManifestConfiguration_UrlEncodeChildManifest = &sskpv
+var CreateHlsManifestConfiguration_UriPathType = &sa1MK
+
+var _CreateHlsManifests = &s8Vex
+var _CreateHlsManifests_member = &se0cf
+
+var CreateLowLatencyHlsManifestConfiguration = &sG3tR
+var CreateLowLatencyHlsManifestConfiguration_ManifestName = &sbuyY
+var CreateLowLatencyHlsManifestConfiguration_ChildManifestName = &s5gdT
+var CreateLowLatencyHlsManifestConfiguration_ScteHls = &stU82
+var CreateLowLatencyHlsManifestConfiguration_StartTag = &s1bHS
+var CreateLowLatencyHlsManifestConfiguration_ManifestWindowSeconds = &s0kYa
+var CreateLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &selU5
+var CreateLowLatencyHlsManifestConfiguration_FilterConfiguration = &sAMSL
+var CreateLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest = &su0J0
+var CreateLowLatencyHlsManifestConfiguration_UriPathType = &sDXTJ
+
+var _CreateLowLatencyHlsManifests = &s8tsy
+var _CreateLowLatencyHlsManifests_member = &s0rQZ
+
+var CreateMssManifestConfiguration = &stWui
+var CreateMssManifestConfiguration_ManifestName = &s2ktv
+var CreateMssManifestConfiguration_ManifestWindowSeconds = &sE6yF
+var CreateMssManifestConfiguration_FilterConfiguration = &slvGj
+var CreateMssManifestConfiguration_ManifestLayout = &sVo5w
+
+var _CreateMssManifests = &srPBv
+var _CreateMssManifests_member = &spBwF
+
+var CustomAdType = &sFsxY
+var CustomAdType_PROGRAM = &sEnYr
+var CustomAdType_CHAPTER = &svXAE
+var CustomAdType_UNSCHEDULED_EVENT = &sVNIu
+var CustomAdType_ALTERNATE_CONTENT_OPPORTUNITY = &s37P5
+var CustomAdType_NETWORK = &sb1CX
+
+var _CustomAdTypeList = &sDYkx
+var _CustomAdTypeList_member = &sjl2L
+
+var DashAudioTimelinePattern = &s6cbS
+var DashAudioTimelinePattern_NONE = &s9wJX
+var DashAudioTimelinePattern_PATTERNED = &sLs08
+
+var DashAvailabilityStartTimeConfiguration = &seRpp
+var DashAvailabilityStartTimeConfiguration_FixedAvailabilityStartTime = &s8JPT
+
+var DashBandwidthReportingMode = &s7ZkR
+var DashBandwidthReportingMode_AVERAGE = &spADl
+var DashBandwidthReportingMode_MAX = &sKMkH
+
+var DashBaseUrl = &sHEFJ
+var DashBaseUrl_Url = &sHTGu
+var DashBaseUrl_ServiceLocation = &s50VL
+var DashBaseUrl_DvbPriority = &sNZXV
+var DashBaseUrl_DvbWeight = &sxfRc
+
+var _DashBaseUrls = &s2G17
+var _DashBaseUrls_member = &s7yrl
+
+var DashCompactness = &siz60
+var DashCompactness_STANDARD = &sipxb
+var DashCompactness_NONE = &sVgcf
+
+var DashDrmSignaling = &sJgZB
+var DashDrmSignaling_INDIVIDUAL = &s3riv
+var DashDrmSignaling_REFERENCED = &s3f3J
+
+var _DashDvbErrorMetrics = &sNgQt
+var _DashDvbErrorMetrics_member = &sVRQg
+
+var DashDvbFontDownload = &sV5ig
+var DashDvbFontDownload_Url = &s0bVZ
+var DashDvbFontDownload_MimeType = &sV0Zb
+var DashDvbFontDownload_FontFamily = &s6wuQ
+
+var DashDvbMetricsReporting = &s21dO
+var DashDvbMetricsReporting_ReportingUrl = &s8DKX
+var DashDvbMetricsReporting_Probability = &sPN5d
+
+var DashDvbSettings = &s5eeC
+var DashDvbSettings_FontDownload = &smkYE
+var DashDvbSettings_ErrorMetrics = &sitM0
+
+var DashPeriodTrigger = &s8tYF
+var DashPeriodTrigger_AVAILS = &sfFuS
+var DashPeriodTrigger_DRM_KEY_ROTATION = &se04D
+var DashPeriodTrigger_SOURCE_CHANGES = &sDNUO
+var DashPeriodTrigger_SOURCE_DISRUPTIONS = &s3Lu2
+var DashPeriodTrigger_NONE = &sTWx0
+
+var _DashPeriodTriggers = &sKVcf
+var _DashPeriodTriggers_member = &soetE
+
+var DashProfile = &s0odk
+var DashProfile_DVB_DASH = &snnOy
+
+var _DashProfiles = &slOYX
+var _DashProfiles_member = &sD1Ji
+
+var DashProgramInformation = &s03OX
+var DashProgramInformation_Title = &sM9xg
+var DashProgramInformation_Source = &sWqV5
+var DashProgramInformation_Copyright = &sT9Rc
+var DashProgramInformation_LanguageCode = &smpFJ
+var DashProgramInformation_MoreInformationUrl = &srHcM
+
+var DashSegmentTemplateFormat = &siOXe
+var DashSegmentTemplateFormat_NUMBER_WITH_TIMELINE = &sZOsG
+
+var DashSubtitleConfiguration = &s1WsZ
+var DashSubtitleConfiguration_TtmlConfiguration = &siYAJ
+
+var DashTtmlConfiguration = &sdSPE
+var DashTtmlConfiguration_TtmlProfile = &sI8YQ
+
+var DashTtmlProfile = &s5Xid
+var DashTtmlProfile_IMSC_1 = &sdLwp
+var DashTtmlProfile_EBU_TT_D_101 = &sd36t
+
+var DashUtcTiming = &s2A0E
+var DashUtcTiming_TimingMode = &s0fOH
+var DashUtcTiming_TimingSource = &sCXQT
+
+var DashUtcTimingMode = &sF1ju
+var DashUtcTimingMode_HTTP_HEAD = &sZluh
+var DashUtcTimingMode_HTTP_ISO = &spZuv
+var DashUtcTimingMode_HTTP_XSDATE = &siqkb
+var DashUtcTimingMode_UTC_DIRECT = &smJAA
+
+var Destination = &sQg6S
+var Destination_S3Destination = &sqJPI
+
+var DrmSystem = &sUu7e
+var DrmSystem_CLEAR_KEY_AES_128 = &s1OWE
+var DrmSystem_FAIRPLAY = &s9oZm
+var DrmSystem_PLAYREADY = &sR2PA
+var DrmSystem_WIDEVINE = &skMSD
+var DrmSystem_IRDETO = &sgM85
+
+var _DrmSystems = &ssfVt
+var _DrmSystems_member = &s4fLM
+
+var Encryption = &syPeB
+var Encryption_ConstantInitializationVector = &s1f6S
+var Encryption_EncryptionMethod = &stOKE
+var Encryption_KeyRotationIntervalSeconds = &sgmzn
+var Encryption_CmafExcludeSegmentDrmMetadata = &stdTG
+var Encryption_SpekeKeyProvider = &ssquk
+
+var EncryptionContractConfiguration = &soV7O
+var EncryptionContractConfiguration_PresetSpeke20Audio = &soI5n
+var EncryptionContractConfiguration_PresetSpeke20Video = &stBsV
+
+var EncryptionMethod = &siYY1
+var EncryptionMethod_TsEncryptionMethod = &sn8jt
+var EncryptionMethod_CmafEncryptionMethod = &s0cWy
+var EncryptionMethod_IsmEncryptionMethod = &sdlyM
+
+var EndpointErrorCondition = &sOhIO
+var EndpointErrorCondition_STALE_MANIFEST = &sXx5W
+var EndpointErrorCondition_INCOMPLETE_MANIFEST = &smwl5
+var EndpointErrorCondition_MISSING_DRM_KEY = &scG0v
+var EndpointErrorCondition_SLATE_INPUT = &symp3
+
+var _EndpointErrorConditions = &sUsBp
+var _EndpointErrorConditions_member = &s3qnv
+
+var _EntityTag = &sobol
+
+var FilterConfiguration = &szLpD
+var FilterConfiguration_ManifestFilter = &s4kPh
+var FilterConfiguration_DrmSettings = &sTWjz
+var FilterConfiguration_Start = &sfheX
+var FilterConfiguration_End = &sBwHn
+var FilterConfiguration_TimeDelaySeconds = &scNPD
+var FilterConfiguration_ClipStartTime = &saqyl
+var FilterConfiguration_Multiview = &svxyl
+
+var ForceEndpointErrorConfiguration = &sBY8V
+var ForceEndpointErrorConfiguration_EndpointErrorConditions = &s4fPg
+
+var GetDashManifestConfiguration = &sBhLM
+var GetDashManifestConfiguration_ManifestName = &s2AnR
+var GetDashManifestConfiguration_Url = &s6bdY
+var GetDashManifestConfiguration_ManifestWindowSeconds = &s9ckz
+var GetDashManifestConfiguration_FilterConfiguration = &sYI1t
+var GetDashManifestConfiguration_MinUpdatePeriodSeconds = &shIiU
+var GetDashManifestConfiguration_MinBufferTimeSeconds = &soArZ
+var GetDashManifestConfiguration_SuggestedPresentationDelaySeconds = &sqrH1
+var GetDashManifestConfiguration_SegmentTemplateFormat = &sIsGi
+var GetDashManifestConfiguration_PeriodTriggers = &srrGi
+var GetDashManifestConfiguration_ScteDash = &sXvsj
+var GetDashManifestConfiguration_DrmSignaling = &sQWoy
+var GetDashManifestConfiguration_UtcTiming = &sK9xy
+var GetDashManifestConfiguration_Profiles = &sp7ho
+var GetDashManifestConfiguration_BaseUrls = &slxnb
+var GetDashManifestConfiguration_ProgramInformation = &sgyPZ
+var GetDashManifestConfiguration_DvbSettings = &sXKqx
+var GetDashManifestConfiguration_Compactness = &syfH4
+var GetDashManifestConfiguration_BandwidthReportingMode = &se6NP
+var GetDashManifestConfiguration_AudioTimelinePattern = &sKV90
+var GetDashManifestConfiguration_SubtitleConfiguration = &sSIlI
+var GetDashManifestConfiguration_UriPathType = &sHRHD
+var GetDashManifestConfiguration_AvailabilityStartTimeConfiguration = &s0l2M
+
+var _GetDashManifests = &sCmcu
+var _GetDashManifests_member = &syh3G
+
+var GetHlsManifestConfiguration = &sg0sR
+var GetHlsManifestConfiguration_ManifestName = &sqvni
+var GetHlsManifestConfiguration_Url = &sMQGa
+var GetHlsManifestConfiguration_ChildManifestName = &sSUCb
+var GetHlsManifestConfiguration_ManifestWindowSeconds = &sbzCF
+var GetHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sornl
+var GetHlsManifestConfiguration_ScteHls = &sMz5s
+var GetHlsManifestConfiguration_FilterConfiguration = &sgsCc
+var GetHlsManifestConfiguration_StartTag = &s2DQF
+var GetHlsManifestConfiguration_UrlEncodeChildManifest = &sjFcl
+var GetHlsManifestConfiguration_UriPathType = &sMOqe
+
+var _GetHlsManifests = &s6wGP
+var _GetHlsManifests_member = &sPBrE
+
+var GetLowLatencyHlsManifestConfiguration = &szYHX
+var GetLowLatencyHlsManifestConfiguration_ManifestName = &sXGT9
+var GetLowLatencyHlsManifestConfiguration_Url = &sZlrH
+var GetLowLatencyHlsManifestConfiguration_ChildManifestName = &slTNg
+var GetLowLatencyHlsManifestConfiguration_ManifestWindowSeconds = &slYIE
+var GetLowLatencyHlsManifestConfiguration_ProgramDateTimeIntervalSeconds = &sy3Fu
+var GetLowLatencyHlsManifestConfiguration_ScteHls = &sa6hB
+var GetLowLatencyHlsManifestConfiguration_FilterConfiguration = &sBuwc
+var GetLowLatencyHlsManifestConfiguration_StartTag = &sxC3M
+var GetLowLatencyHlsManifestConfiguration_UrlEncodeChildManifest = &sB3Oj
+var GetLowLatencyHlsManifestConfiguration_UriPathType = &s2KUE
+
+var _GetLowLatencyHlsManifests = &suMMZ
+var _GetLowLatencyHlsManifests_member = &sS6z4
+
+var GetMssManifestConfiguration = &sRHvr
+var GetMssManifestConfiguration_ManifestName = &ssJF7
+var GetMssManifestConfiguration_Url = &s93zs
+var GetMssManifestConfiguration_FilterConfiguration = &s9JjL
+var GetMssManifestConfiguration_ManifestWindowSeconds = &sipYk
+var GetMssManifestConfiguration_ManifestLayout = &sMLKX
+
+var _GetMssManifests = &sj3Vm
+var _GetMssManifests_member = &slH7p
+
+var HarvestedDashManifest = &sIjOC
+var HarvestedDashManifest_ManifestName = &sLLSx
+
+var _HarvestedDashManifestsList = &s4oSV
+var _HarvestedDashManifestsList_member = &s0CJS
+
+var HarvestedHlsManifest = &sizkY
+var HarvestedHlsManifest_ManifestName = &sKJ7r
+
+var _HarvestedHlsManifestsList = &sMoWc
+var _HarvestedHlsManifestsList_member = &sBeqQ
+
+var HarvestedLowLatencyHlsManifest = &sRFrQ
+var HarvestedLowLatencyHlsManifest_ManifestName = &sEwTh
+
+var _HarvestedLowLatencyHlsManifestsList = &scyw9
+var _HarvestedLowLatencyHlsManifestsList_member = &sZOWT
+
+var HarvestedManifests = &s9WeQ
+var HarvestedManifests_HlsManifests = &sMxYr
+var HarvestedManifests_DashManifests = &sfiUR
+var HarvestedManifests_LowLatencyHlsManifests = &s8HUu
+
+var HarvesterScheduleConfiguration = &sX9Wd
+var HarvesterScheduleConfiguration_StartTime = &sILke
+var HarvesterScheduleConfiguration_EndTime = &sngWl
+
+var HarvestJob = &sYOcL
+var HarvestJob_ChannelGroupName = &skRtr
+var HarvestJob_ChannelName = &s2dve
+var HarvestJob_OriginEndpointName = &sHDY8
+var HarvestJob_Destination = &sgHI7
+var HarvestJob_HarvestJobName = &sA4gU
+var HarvestJob_HarvestedManifests = &sn7k9
+var HarvestJob_Description = &sto2E
+var HarvestJob_ScheduleConfiguration = &sNKPb
+var HarvestJob_Arn = &sfc53
+var HarvestJob_CreatedAt = &s7XJZ
+var HarvestJob_ModifiedAt = &skNXm
+var HarvestJob_Status = &sRmJ4
+var HarvestJob_ErrorMessage = &s7tKp
+var HarvestJob_ETag = &sKwGL
+
+var _HarvestJobsList = &sDBqm
+var _HarvestJobsList_member = &snF9H
+
+var HarvestJobStatus = &sFbYe
+var HarvestJobStatus_QUEUED = &sqb8J
+var HarvestJobStatus_IN_PROGRESS = &sKkiX
+var HarvestJobStatus_CANCELLED = &sTrkl
+var HarvestJobStatus_COMPLETED = &s28Mc
+var HarvestJobStatus_FAILED = &ssRv2
+
+var _IdempotencyToken = &seXvk
+
+var IngestEndpoint = &sJrSw
+var IngestEndpoint_Id = &sPfF4
+var IngestEndpoint_Url = &sJXaC
+
+var _IngestEndpointList = &sZVee
+var _IngestEndpointList_member = &sUKRJ
+
+var InputSwitchConfiguration = &sYo9Y
+var InputSwitchConfiguration_MQCSInputSwitching = &s9wLk
+var InputSwitchConfiguration_PreferredInput = &sHw9o
+
+var InputType = &sIbi4
+var InputType_HLS = &sGPZU
+var InputType_CMAF = &sm8ly
+var InputType_MULTIVIEW = &spAq0
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var IsmEncryptionMethod = &sBpxk
+var IsmEncryptionMethod_CENC = &sv7ln
+
+var ListDashManifestConfiguration = &sRTEm
+var ListDashManifestConfiguration_ManifestName = &s7D0w
+var ListDashManifestConfiguration_Url = &sCnbO
+
+var _ListDashManifests = &so0ah
+var _ListDashManifests_member = &sIvVU
+
+var ListHlsManifestConfiguration = &s5KcG
+var ListHlsManifestConfiguration_ManifestName = &sYgqQ
+var ListHlsManifestConfiguration_ChildManifestName = &sFqzK
+var ListHlsManifestConfiguration_Url = &sg2FV
+
+var _ListHlsManifests = &smzfu
+var _ListHlsManifests_member = &sORpO
+
+var ListLowLatencyHlsManifestConfiguration = &sOP3e
+var ListLowLatencyHlsManifestConfiguration_ManifestName = &sARIO
+var ListLowLatencyHlsManifestConfiguration_ChildManifestName = &sZjai
+var ListLowLatencyHlsManifestConfiguration_Url = &sDXl0
+
+var _ListLowLatencyHlsManifests = &sELEz
+var _ListLowLatencyHlsManifests_member = &swnBX
+
+var ListMssManifestConfiguration = &s8bsA
+var ListMssManifestConfiguration_ManifestName = &sZiDI
+var ListMssManifestConfiguration_Url = &sdxZT
+
+var _ListMssManifests = &sPWnP
+var _ListMssManifests_member = &ste6z
+
+var _ListResourceMaxResults = &sapB2
+
+var _ManifestName = &swnsi
+
+var MssManifestLayout = &sYCke
+var MssManifestLayout_FULL = &sGoFB
+var MssManifestLayout_COMPACT = &stsr6
+
+var MultiviewConfiguration = &sIN7k
+var MultiviewConfiguration_AvailableSources = &sPHSR
+var MultiviewConfiguration_AvailableLayouts = &sxfJa
+
+var MultiviewFilterConfiguration = &sAsPW
+var MultiviewFilterConfiguration_Layout = &sb5S5
+var MultiviewFilterConfiguration_Sources = &s5D4H
+
+var _MultiviewLayoutList = &sUJZh
+var _MultiviewLayoutList_member = &sLmiR
+
+var MultiviewLayoutType = &slNef
+var MultiviewLayoutType_LAYOUT_2EH = &sGb2b
+var MultiviewLayoutType_LAYOUT_2PL = &sB6A1
+var MultiviewLayoutType_LAYOUT_3EL = &sPr3U
+var MultiviewLayoutType_LAYOUT_3PL = &sDNi4
+var MultiviewLayoutType_LAYOUT_4E = &sj140
+var MultiviewLayoutType_LAYOUT_4PL = &shffe
+
+var _MultiviewSourceList = &sQMZf
+var _MultiviewSourceList_member = &slsCS
+
+var OriginEndpointListConfiguration = &se2ig
+var OriginEndpointListConfiguration_Arn = &sTDbK
+var OriginEndpointListConfiguration_ChannelGroupName = &sjasx
+var OriginEndpointListConfiguration_ChannelName = &snmD7
+var OriginEndpointListConfiguration_OriginEndpointName = &sOlcG
+var OriginEndpointListConfiguration_ContainerType = &soUAn
+var OriginEndpointListConfiguration_Description = &sVave
+var OriginEndpointListConfiguration_CreatedAt = &swgpq
+var OriginEndpointListConfiguration_ModifiedAt = &sByfv
+var OriginEndpointListConfiguration_HlsManifests = &sNmpl
+var OriginEndpointListConfiguration_LowLatencyHlsManifests = &s5eQD
+var OriginEndpointListConfiguration_DashManifests = &siFXs
+var OriginEndpointListConfiguration_MssManifests = &sRWTh
+var OriginEndpointListConfiguration_ForceEndpointErrorConfiguration = &spGWw
+var OriginEndpointListConfiguration_UriSeparator = &szF8Y
+var OriginEndpointListConfiguration_StreamNameOutputMode = &sjLqe
+
+var _OriginEndpointsList = &spdcL
+var _OriginEndpointsList_member = &szXc3
+
+var OutputHeaderConfiguration = &se7oV
+var OutputHeaderConfiguration_PublishMQCS = &sjae8
+
+var OutputLockingMode = &sAPEe
+var OutputLockingMode_EPOCH_LOCKED = &sIuzh
+var OutputLockingMode_NON_EPOCH_LOCKED = &s7rEu
+
+var OutputTimestampMode = &sR5qn
+var OutputTimestampMode_PASSTHROUGH = &sfeuG
+var OutputTimestampMode_REBASED_TO_CHANNEL_START = &s5SJK
+
+var _PolicyText = &sBM8q
+
+var PresetSpeke20Audio = &sFXfV
+var PresetSpeke20Audio_PRESET_AUDIO_1 = &slYYl
+var PresetSpeke20Audio_PRESET_AUDIO_2 = &sl7G1
+var PresetSpeke20Audio_PRESET_AUDIO_3 = &sSPSs
+var PresetSpeke20Audio_SHARED = &seFRm
+var PresetSpeke20Audio_UNENCRYPTED = &sv4GF
+
+var PresetSpeke20Video = &sochP
+var PresetSpeke20Video_PRESET_VIDEO_1 = &sZkvQ
+var PresetSpeke20Video_PRESET_VIDEO_2 = &sLDzR
+var PresetSpeke20Video_PRESET_VIDEO_3 = &sdKkE
+var PresetSpeke20Video_PRESET_VIDEO_4 = &svGw9
+var PresetSpeke20Video_PRESET_VIDEO_5 = &syNB2
+var PresetSpeke20Video_PRESET_VIDEO_6 = &sWDYD
+var PresetSpeke20Video_PRESET_VIDEO_7 = &sJzPu
+var PresetSpeke20Video_PRESET_VIDEO_8 = &scXPu
+var PresetSpeke20Video_SHARED = &sAQBo
+var PresetSpeke20Video_UNENCRYPTED = &s7IT1
+
+var _ResourceDescription = &stFqn
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceTypeNotFound = &slE40
+
+var ResourceTypeNotFound = &slRzl
+var ResourceTypeNotFound_CHANNEL_GROUP = &s6LZU
+var ResourceTypeNotFound_CHANNEL = &siERf
+var ResourceTypeNotFound_ORIGIN_ENDPOINT = &s13fq
+var ResourceTypeNotFound_HARVEST_JOB = &s03p3
+
+var _S3BucketName = &soY9E
+
+var S3DestinationConfig = &sg8ht
+var S3DestinationConfig_BucketName = &sKB3e
+var S3DestinationConfig_DestinationPath = &s2FwM
+
+var _S3DestinationPath = &spOni
+
+var Scte = &sczMf
+var Scte_ScteFilter = &sCZSY
+var Scte_ScteInSegments = &s5gef
+var Scte_CustomAdTypes = &s28P2
+
+var ScteDash = &sfwuZ
+var ScteDash_AdMarkerDash = &s3Rxu
+var ScteDash_ScteInManifests = &sK3Ga
+
+var ScteFilter = &seuOp
+var ScteFilter_SPLICE_INSERT = &sEo0H
+var ScteFilter_BREAK = &syf9W
+var ScteFilter_PROVIDER_ADVERTISEMENT = &sFtJB
+var ScteFilter_DISTRIBUTOR_ADVERTISEMENT = &szvkE
+var ScteFilter_PROVIDER_PLACEMENT_OPPORTUNITY = &s2qtT
+var ScteFilter_DISTRIBUTOR_PLACEMENT_OPPORTUNITY = &sVSuF
+var ScteFilter_PROVIDER_OVERLAY_PLACEMENT_OPPORTUNITY = &s9qAA
+var ScteFilter_DISTRIBUTOR_OVERLAY_PLACEMENT_OPPORTUNITY = &svUuo
+var ScteFilter_PROGRAM = &s2P6S
+var ScteFilter_CHAPTER = &s1Xxz
+var ScteFilter_UNSCHEDULED_EVENT = &smnrJ
+var ScteFilter_ALTERNATE_CONTENT_OPPORTUNITY = &s5Uj8
+var ScteFilter_NETWORK = &sE5cd
+var ScteFilter_PROVIDER_PROMO = &sEkwy
+var ScteFilter_DISTRIBUTOR_PROMO = &sOTbT
+var ScteFilter_PROVIDER_AD_BLOCK = &snb8i
+var ScteFilter_DISTRIBUTOR_AD_BLOCK = &s7xEH
+var ScteFilter_CONTENT_IDENTIFICATION = &s9FQ5
+var ScteFilter_CALL_AD_SERVER = &sbFQB
+
+var _ScteFilterList = &sJAqP
+var _ScteFilterList_member = &sZTNG
+
+var ScteHls = &sn0Ql
+var ScteHls_AdMarkerHls = &shJKj
+var ScteHls_ScteInManifests = &sskVH
+
+var ScteInManifests = &sNmxE
+var ScteInManifests_ALL = &s8Ns1
+var ScteInManifests_MATCHES_FILTER = &slA8z
+
+var ScteInSegments = &svWWM
+var ScteInSegments_NONE = &sWHnR
+var ScteInSegments_ALL = &sreAq
+var ScteInSegments_MATCHES_FILTER = &sP3d0
+
+var Segment = &svzOd
+var Segment_SegmentDurationSeconds = &ssp2e
+var Segment_SegmentName = &sfRyo
+var Segment_TsUseAudioRenditionGroup = &slCme
+var Segment_IncludeIframeOnlyStreams = &s4urj
+var Segment_TsIncludeDvbSubtitles = &sgRfE
+var Segment_Scte = &spYZA
+var Segment_Encryption = &siYbD
+var Segment_OutputTimestampMode = &saOYq
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var SpekeKeyProvider = &sieLO
+var SpekeKeyProvider_EncryptionContractConfiguration = &sA4lJ
+var SpekeKeyProvider_ResourceId = &szXfR
+var SpekeKeyProvider_DrmSystems = &sfWVj
+var SpekeKeyProvider_RoleArn = &smxnu
+var SpekeKeyProvider_Url = &sKQYw
+var SpekeKeyProvider_CertificateArn = &sDS9c
+var SpekeKeyProvider_SpekeVersion = &s6O4Z
+var SpekeKeyProvider_ContentKeyPeriodConfiguration = &sEf8v
+
+var SpekeVersion = &sC45v
+var SpekeVersion_V2_0 = &srxZ0
+var SpekeVersion_V2_1 = &sv1OT
+
+var StartTag = &sIrFP
+var StartTag_TimeOffset = &sdJpo
+var StartTag_Precise = &s3GQw
+
+var StreamNameOutputMode = &sNJkm
+var StreamNameOutputMode_INDEX = &syeWO
+var StreamNameOutputMode_PASSTHROUGH_NAME = &s7dwK
+
+var _TagArn = &s5CAl
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TsEncryptionMethod = &s769x
+var TsEncryptionMethod_AES_128 = &sINDG
+var TsEncryptionMethod_SAMPLE_AES = &sTBOt
+
+var UriPathType = &sQrO6
+var UriPathType_LEAF = &sTWUz
+var UriPathType_ROOT = &sbbYc
+
+var UriSeparator = &sx7Hx
+var UriSeparator_UNDERSCORE = &sB8P6
+var UriSeparator_HYPHEN = &sUGWk
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_ValidationExceptionType = &s7hme
+
+var ValidationExceptionType = &sHMxw
+var ValidationExceptionType_CONTAINER_TYPE_IMMUTABLE = &sELU5
+var ValidationExceptionType_INVALID_PAGINATION_TOKEN = &ssi68
+var ValidationExceptionType_INVALID_PAGINATION_MAX_RESULTS = &sKVST
+var ValidationExceptionType_INVALID_POLICY = &sN3mz
+var ValidationExceptionType_INVALID_ROLE_ARN = &s6F4J
+var ValidationExceptionType_MANIFEST_NAME_COLLISION = &sQ549
+var ValidationExceptionType_ENCRYPTION_METHOD_CONTAINER_TYPE_MISMATCH = &sr0jH
+var ValidationExceptionType_CENC_IV_INCOMPATIBLE = &sBi6y
+var ValidationExceptionType_ENCRYPTION_CONTRACT_WITHOUT_AUDIO_RENDITION_INCOMPATIBLE = &sWl5W
+var ValidationExceptionType_ENCRYPTION_CONTRACT_WITH_ISM_CONTAINER_INCOMPATIBLE = &snEwC
+var ValidationExceptionType_ENCRYPTION_CONTRACT_UNENCRYPTED = &sBDpU
+var ValidationExceptionType_ENCRYPTION_CONTRACT_SHARED = &slrUT
+var ValidationExceptionType_NUM_MANIFESTS_LOW = &s8Hf4
+var ValidationExceptionType_NUM_MANIFESTS_HIGH = &sDe1n
+var ValidationExceptionType_MANIFEST_DRM_SYSTEMS_INCOMPATIBLE = &sNdSt
+var ValidationExceptionType_DRM_SYSTEMS_ENCRYPTION_METHOD_INCOMPATIBLE = &szJiS
+var ValidationExceptionType_ROLE_ARN_NOT_ASSUMABLE = &s6MWR
+var ValidationExceptionType_ROLE_ARN_LENGTH_OUT_OF_RANGE = &sFz6t
+var ValidationExceptionType_ROLE_ARN_INVALID_FORMAT = &sMEnI
+var ValidationExceptionType_URL_INVALID = &s3KYM
+var ValidationExceptionType_URL_SCHEME = &sVsHf
+var ValidationExceptionType_URL_USER_INFO = &sYC8x
+var ValidationExceptionType_URL_PORT = &sdfGV
+var ValidationExceptionType_URL_UNKNOWN_HOST = &spTuy
+var ValidationExceptionType_URL_LOCAL_ADDRESS = &swvkp
+var ValidationExceptionType_URL_LOOPBACK_ADDRESS = &s9p3f
+var ValidationExceptionType_URL_LINK_LOCAL_ADDRESS = &sHU3J
+var ValidationExceptionType_URL_MULTICAST_ADDRESS = &sZZDO
+var ValidationExceptionType_MEMBER_INVALID = &sipry
+var ValidationExceptionType_MEMBER_MISSING = &sulbm
+var ValidationExceptionType_MEMBER_MIN_VALUE = &s4r3z
+var ValidationExceptionType_MEMBER_MAX_VALUE = &saKfq
+var ValidationExceptionType_MEMBER_MIN_LENGTH = &sF4Pu
+var ValidationExceptionType_MEMBER_MAX_LENGTH = &sJnVT
+var ValidationExceptionType_MEMBER_INVALID_ENUM_VALUE = &se7pf
+var ValidationExceptionType_MEMBER_DOES_NOT_MATCH_PATTERN = &sHSJD
+var ValidationExceptionType_INVALID_MANIFEST_FILTER = &sTpWX
+var ValidationExceptionType_INVALID_DRM_SETTINGS = &sybUJ
+var ValidationExceptionType_INVALID_TIME_DELAY_SECONDS = &sVaWw
+var ValidationExceptionType_END_TIME_EARLIER_THAN_START_TIME = &spCKc
+var ValidationExceptionType_TS_CONTAINER_TYPE_WITH_DASH_MANIFEST = &sUO10
+var ValidationExceptionType_DIRECT_MODE_WITH_TIMING_SOURCE = &s7akb
+var ValidationExceptionType_NONE_MODE_WITH_TIMING_SOURCE = &sXTQ4
+var ValidationExceptionType_TIMING_SOURCE_MISSING = &sYXwI
+var ValidationExceptionType_UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION = &sU9pX
+var ValidationExceptionType_PERIOD_TRIGGERS_NONE_SPECIFIED_WITH_ADDITIONAL_VALUES = &sxrHE
+var ValidationExceptionType_DRM_SIGNALING_MISMATCH_SEGMENT_ENCRYPTION_STATUS = &sLVti
+var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_FORCE_ENDPOINT_ERROR_CONFIGURATION = &slmgY
+var ValidationExceptionType_SOURCE_DISRUPTIONS_ENABLED_INCORRECTLY = &suGK5
+var ValidationExceptionType_HARVESTED_MANIFEST_HAS_START_END_FILTER_CONFIGURATION = &sSkPT
+var ValidationExceptionType_HARVESTED_MANIFEST_NOT_FOUND_ON_ENDPOINT = &sxT2I
+var ValidationExceptionType_TOO_MANY_IN_PROGRESS_HARVEST_JOBS = &sZu72
+var ValidationExceptionType_HARVEST_JOB_INELIGIBLE_FOR_CANCELLATION = &sznLv
+var ValidationExceptionType_INVALID_HARVEST_JOB_DURATION = &sBuog
+var ValidationExceptionType_HARVEST_JOB_S3_DESTINATION_MISSING_OR_INCOMPLETE = &s8Tqy
+var ValidationExceptionType_HARVEST_JOB_UNABLE_TO_WRITE_TO_S3_DESTINATION = &shfDX
+var ValidationExceptionType_HARVEST_JOB_CUSTOMER_ENDPOINT_READ_ACCESS_DENIED = &sSs9Q
+var ValidationExceptionType_CLIP_START_TIME_WITH_START_OR_END = &sRCkP
+var ValidationExceptionType_START_TAG_TIME_OFFSET_INVALID = &sNpxP
+var ValidationExceptionType_INCOMPATIBLE_DASH_PROFILE_DVB_DASH_CONFIGURATION = &sllFV
+var ValidationExceptionType_DASH_DVB_ATTRIBUTES_WITHOUT_DVB_DASH_PROFILE = &sekyu
+var ValidationExceptionType_INCOMPATIBLE_DASH_COMPACTNESS_CONFIGURATION = &s2jHv
+var ValidationExceptionType_INCOMPATIBLE_XML_ENCODING = &sKObH
+var ValidationExceptionType_CMAF_EXCLUDE_SEGMENT_DRM_METADATA_INCOMPATIBLE_CONTAINER_TYPE = &sX6we
+var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_INPUT_SWITCHING = &sD7mH
+var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_MQCS_OUTPUT_CONFIGURATION = &sR3yB
+var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_PREFERRED_INPUT_CONFIGURATION = &s469x
+var ValidationExceptionType_TS_CONTAINER_TYPE_WITH_MSS_MANIFEST = &sPgxI
+var ValidationExceptionType_CMAF_CONTAINER_TYPE_WITH_MSS_MANIFEST = &scj0g
+var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_HLS_MANIFEST = &sTXzG
+var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_LL_HLS_MANIFEST = &smCB5
+var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_DASH_MANIFEST = &s2mZg
+var ValidationExceptionType_ISM_CONTAINER_TYPE_WITH_SCTE = &spB2N
+var ValidationExceptionType_ISM_CONTAINER_WITH_KEY_ROTATION = &sHxd5
+var ValidationExceptionType_BATCH_GET_SECRET_VALUE_DENIED = &sGrwd
+var ValidationExceptionType_GET_SECRET_VALUE_DENIED = &sZmvT
+var ValidationExceptionType_DESCRIBE_SECRET_DENIED = &snxwH
+var ValidationExceptionType_INVALID_SECRET_FORMAT = &sXF5B
+var ValidationExceptionType_SECRET_IS_NOT_ONE_KEY_VALUE_PAIR = &sE55G
+var ValidationExceptionType_INVALID_SECRET_KEY = &sb1q2
+var ValidationExceptionType_INVALID_SECRET_VALUE = &sgVG1
+var ValidationExceptionType_SECRET_ARN_RESOURCE_NOT_FOUND = &sndLZ
+var ValidationExceptionType_DECRYPT_SECRET_FAILED = &soOms
+var ValidationExceptionType_TOO_MANY_SECRETS = &szmE9
+var ValidationExceptionType_DUPLICATED_SECRET = &sBdIH
+var ValidationExceptionType_MALFORMED_SECRET_ARN = &sZ0Fo
+var ValidationExceptionType_SECRET_FROM_DIFFERENT_ACCOUNT = &sa2E0
+var ValidationExceptionType_SECRET_FROM_DIFFERENT_REGION = &s1CUk
+var ValidationExceptionType_INVALID_SECRET = &sAmxl
+var ValidationExceptionType_RESOURCE_NOT_IN_SAME_REGION = &sBzWm
+var ValidationExceptionType_CERTIFICATE_RESOURCE_NOT_FOUND = &s7GwU
+var ValidationExceptionType_CERTIFICATE_ACCESS_DENIED = &sbppu
+var ValidationExceptionType_DESCRIBE_CERTIFICATE_FAILED = &s3WCX
+var ValidationExceptionType_INVALID_CERTIFICATE_STATUS = &szxwt
+var ValidationExceptionType_INVALID_CERTIFICATE_KEY_ALGORITHM = &sfGjy
+var ValidationExceptionType_INVALID_CERTIFICATE_SIGNATURE_ALGORITHM = &sOaZN
+var ValidationExceptionType_MISSING_CERTIFICATE_DOMAIN_NAME = &sB3oc
+var ValidationExceptionType_INVALID_ARN = &s0l5l
+var ValidationExceptionType_SCTE_IN_MANIFESTS_INVALID_CONFIGURATION = &sWBsD
+var ValidationExceptionType_CUSTOM_AD_TYPES_INVALID_CONFIGURATION = &sr57q
+var ValidationExceptionType_ONLY_CMAF_INPUT_TYPE_ALLOW_OUTPUT_LOCKING_MODE = &sMFCl
+var ValidationExceptionType_ONLY_NON_EPOCH_LOCKED_ALLOW_OUTPUT_TIMESTAMP_MODE = &slwD7
+var ValidationExceptionType_OUTPUT_TIMESTAMP_MODE_IMMUTABLE = &sfwEa
+var ValidationExceptionType_NON_EPOCH_LOCKED_WITH_FORCE_ENDPOINT_ERROR_CONFIGURATION = &sRPQ1
+var ValidationExceptionType_ONLY_HLS_INPUT_TYPE_ALLOW_STREAM_NAME_OUTPUT_MODE = &sXWGl
+var ValidationExceptionType_STREAM_NAME_OUTPUT_MODE_IMMUTABLE = &s7rE4
+var ValidationExceptionType_MULTIVIEW_CONFIGURATION_REQUIRED = &s2j1J
+var ValidationExceptionType_MULTIVIEW_CONFIGURATION_NOT_ALLOWED = &sfBvJ
+var ValidationExceptionType_MULTIVIEW_SOURCE_NOT_FOUND = &sE8sU
+var ValidationExceptionType_MULTIVIEW_SOURCE_INVALID_INPUT_TYPE = &sJrDK
+var ValidationExceptionType_MULTIVIEW_CHANNEL_POLICY_NOT_ALLOWED = &sUZZ4
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_LL_HLS_MANIFEST = &ssa4M
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_MSS_MANIFEST = &sfuFC
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_ISM_CONTAINER = &s7Qd9
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_FILTER_CONFIGURATION = &so9dT
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_START_TAG = &sc4m7
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_HARVEST_JOB = &scQgz
+var ValidationExceptionType_MULTIVIEW_RESET_NOT_ALLOWED = &swvid
+var ValidationExceptionType_MULTIVIEW_DUPLICATE_SOURCE = &sIvt7
+var ValidationExceptionType_MULTIVIEW_DUPLICATE_LAYOUT = &sdAx9
+var ValidationExceptionType_MULTIVIEW_INPUT_SWITCH_NOT_ALLOWED = &sIjTb
+var ValidationExceptionType_MULTIVIEW_OUTPUT_HEADER_NOT_ALLOWED = &sr2hx
+var ValidationExceptionType_MULTIVIEW_STARTOVER_WINDOW_NOT_ALLOWED = &sKGrM
+var ValidationExceptionType_MULTIVIEW_INVALID_TIME_DELAY_SECONDS = &ss6KO
+var ValidationExceptionType_MULTIVIEW_MANIFEST_WINDOW_TOO_LONG = &sJOIC
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_IFRAME_ONLY_STREAMS = &spaOC
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_NON_EPOCH_LOCKED = &sQ52u
+var ValidationExceptionType_MULTIVIEW_INPUT_TYPE_WITH_SEGMENT_DURATION = &sPtdD
+var ValidationExceptionType_MULTIVIEW_SOURCE_NON_EPOCH_LOCKED = &s2f39
+var ValidationExceptionType_MULTIVIEW_SCTE_REQUIRES_AVAILS_PERIOD_TRIGGER = &spPwz
+var ValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_WITHOUT_KEY_ROTATION = &sd4Ar
+var ValidationExceptionType_CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1 = &syotJ
+var ValidationExceptionType_MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED = &sMngH
+var ValidationExceptionType_MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE = &slKPa
+var ValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE = &su0Zw
+var ValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH = &s0qzL
+var ValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED = &sbgoa
+var ValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED = &sgWTH
+
+var CancelHarvestJobRequest = &sSmgd
+var CancelHarvestJobRequest_ChannelGroupName = &sWlTL
+var CancelHarvestJobRequest_ChannelName = &siZpA
+var CancelHarvestJobRequest_OriginEndpointName = &sMFdJ
+var CancelHarvestJobRequest_HarvestJobName = &sZCjQ
+var CancelHarvestJobRequest_ETag = &sCimW
+
+var CancelHarvestJobResponse = &stYcG
+
+var CreateChannelGroupRequest = &sncDv
+var CreateChannelGroupRequest_ChannelGroupName = &sLSVe
+var CreateChannelGroupRequest_ClientToken = &sco99
+var CreateChannelGroupRequest_Description = &sDJuo
+var CreateChannelGroupRequest_Tags = &snu6f
+
+var CreateChannelGroupResponse = &sbcxh
+var CreateChannelGroupResponse_ChannelGroupName = &sTl8q
+var CreateChannelGroupResponse_Arn = &sgXlV
+var CreateChannelGroupResponse_EgressDomain = &sWpo2
+var CreateChannelGroupResponse_CreatedAt = &s0FZ6
+var CreateChannelGroupResponse_ModifiedAt = &sejnD
+var CreateChannelGroupResponse_ETag = &sri20
+var CreateChannelGroupResponse_Description = &sj0My
+var CreateChannelGroupResponse_Tags = &sDClY
+
+var CreateChannelRequest = &sWkiP
+var CreateChannelRequest_ChannelGroupName = &s7DOo
+var CreateChannelRequest_ChannelName = &soZLS
+var CreateChannelRequest_ClientToken = &sepfP
+var CreateChannelRequest_InputType = &s8arH
+var CreateChannelRequest_Description = &sEagW
+var CreateChannelRequest_InputSwitchConfiguration = &sQo2V
+var CreateChannelRequest_OutputHeaderConfiguration = &svYlk
+var CreateChannelRequest_MultiviewConfiguration = &swV0o
+var CreateChannelRequest_OutputLockingMode = &saV3U
+var CreateChannelRequest_Tags = &sYduS
+
+var CreateChannelResponse = &sZHE2
+var CreateChannelResponse_MultiviewConfiguration = &sQf5x
+var CreateChannelResponse_AttachedMultiviewChannels = &sRKut
+var CreateChannelResponse_Arn = &sj8cY
+var CreateChannelResponse_ChannelName = &srSCW
+var CreateChannelResponse_ChannelGroupName = &sAwUP
+var CreateChannelResponse_CreatedAt = &sUTaX
+var CreateChannelResponse_ModifiedAt = &sNyRR
+var CreateChannelResponse_Description = &svraB
+var CreateChannelResponse_IngestEndpoints = &sRrfO
+var CreateChannelResponse_InputType = &slorv
+var CreateChannelResponse_ETag = &s9pun
+var CreateChannelResponse_Tags = &sX0BS
+var CreateChannelResponse_InputSwitchConfiguration = &spiDQ
+var CreateChannelResponse_OutputHeaderConfiguration = &szNgW
+var CreateChannelResponse_OutputLockingMode = &sLiox
+
+var CreateHarvestJobRequest = &sFAmd
+var CreateHarvestJobRequest_ChannelGroupName = &shj6y
+var CreateHarvestJobRequest_ChannelName = &sDKhm
+var CreateHarvestJobRequest_OriginEndpointName = &sYwvb
+var CreateHarvestJobRequest_Description = &sUPXw
+var CreateHarvestJobRequest_HarvestedManifests = &sFlBa
+var CreateHarvestJobRequest_ScheduleConfiguration = &s6tiO
+var CreateHarvestJobRequest_Destination = &slllA
+var CreateHarvestJobRequest_ClientToken = &sl5bN
+var CreateHarvestJobRequest_HarvestJobName = &sXXwT
+var CreateHarvestJobRequest_Tags = &s9rfG
+
+var CreateHarvestJobResponse = &s4DyI
+var CreateHarvestJobResponse_ChannelGroupName = &s6gDg
+var CreateHarvestJobResponse_ChannelName = &sIvrR
+var CreateHarvestJobResponse_OriginEndpointName = &s6ORu
+var CreateHarvestJobResponse_Destination = &sbgVh
+var CreateHarvestJobResponse_HarvestJobName = &snzZH
+var CreateHarvestJobResponse_HarvestedManifests = &sPrnS
+var CreateHarvestJobResponse_Description = &sWMwc
+var CreateHarvestJobResponse_ScheduleConfiguration = &sLdWo
+var CreateHarvestJobResponse_Arn = &sXS3F
+var CreateHarvestJobResponse_CreatedAt = &soh4W
+var CreateHarvestJobResponse_ModifiedAt = &sqtYV
+var CreateHarvestJobResponse_Status = &skEat
+var CreateHarvestJobResponse_ErrorMessage = &s0uJE
+var CreateHarvestJobResponse_ETag = &sjECV
+var CreateHarvestJobResponse_Tags = &sUC5s
+
+var CreateOriginEndpointRequest = &sTCKu
+var CreateOriginEndpointRequest_ChannelGroupName = &sYKlf
+var CreateOriginEndpointRequest_ChannelName = &sx8xq
+var CreateOriginEndpointRequest_OriginEndpointName = &siJQN
+var CreateOriginEndpointRequest_ContainerType = &sOc31
+var CreateOriginEndpointRequest_Segment = &sgxqL
+var CreateOriginEndpointRequest_ClientToken = &sB95K
+var CreateOriginEndpointRequest_Description = &sSp1h
+var CreateOriginEndpointRequest_StartoverWindowSeconds = &sr3vy
+var CreateOriginEndpointRequest_HlsManifests = &s20ql
+var CreateOriginEndpointRequest_LowLatencyHlsManifests = &scdsR
+var CreateOriginEndpointRequest_DashManifests = &sCXxH
+var CreateOriginEndpointRequest_MssManifests = &sfNWG
+var CreateOriginEndpointRequest_ForceEndpointErrorConfiguration = &sWFdT
+var CreateOriginEndpointRequest_UriSeparator = &scvoZ
+var CreateOriginEndpointRequest_StreamNameOutputMode = &sM056
+var CreateOriginEndpointRequest_Tags = &s9QQe
+
+var CreateOriginEndpointResponse = &sIVmx
+var CreateOriginEndpointResponse_Arn = &s4C6a
+var CreateOriginEndpointResponse_ChannelGroupName = &sFTx8
+var CreateOriginEndpointResponse_ChannelName = &sRRDP
+var CreateOriginEndpointResponse_OriginEndpointName = &sabt4
+var CreateOriginEndpointResponse_ContainerType = &sE1AJ
+var CreateOriginEndpointResponse_Segment = &sGrAH
+var CreateOriginEndpointResponse_CreatedAt = &svHvD
+var CreateOriginEndpointResponse_ModifiedAt = &sDXIp
+var CreateOriginEndpointResponse_Description = &sZ3uJ
+var CreateOriginEndpointResponse_StartoverWindowSeconds = &sWP0i
+var CreateOriginEndpointResponse_HlsManifests = &sYbGo
+var CreateOriginEndpointResponse_LowLatencyHlsManifests = &sDfeT
+var CreateOriginEndpointResponse_DashManifests = &s8n7M
+var CreateOriginEndpointResponse_MssManifests = &sqTsf
+var CreateOriginEndpointResponse_ForceEndpointErrorConfiguration = &sAG05
+var CreateOriginEndpointResponse_UriSeparator = &sAnCb
+var CreateOriginEndpointResponse_StreamNameOutputMode = &sT8BU
+var CreateOriginEndpointResponse_ETag = &s4S7u
+var CreateOriginEndpointResponse_Tags = &sjDLK
+
+var DeleteChannelGroupRequest = &sTnev
+var DeleteChannelGroupRequest_ChannelGroupName = &sQp3n
+
+var DeleteChannelGroupResponse = &sOEA7
+
+var DeleteChannelRequest = &sxNKM
+var DeleteChannelRequest_ChannelGroupName = &sFlYf
+var DeleteChannelRequest_ChannelName = &sukPn
+
+var DeleteChannelResponse = &sMw9j
+
+var DeleteChannelPolicyRequest = &sXmTS
+var DeleteChannelPolicyRequest_ChannelGroupName = &sfaIF
+var DeleteChannelPolicyRequest_ChannelName = &sFhBX
+
+var DeleteChannelPolicyResponse = &s2HHo
+
+var DeleteOriginEndpointRequest = &sjJjr
+var DeleteOriginEndpointRequest_ChannelGroupName = &shM0s
+var DeleteOriginEndpointRequest_ChannelName = &sBSWP
+var DeleteOriginEndpointRequest_OriginEndpointName = &sK2nB
+
+var DeleteOriginEndpointResponse = &sZ8M6
+
+var DeleteOriginEndpointPolicyRequest = &s1pSf
+var DeleteOriginEndpointPolicyRequest_ChannelGroupName = &sCBCl
+var DeleteOriginEndpointPolicyRequest_ChannelName = &sNb6r
+var DeleteOriginEndpointPolicyRequest_OriginEndpointName = &sO0Yf
+
+var DeleteOriginEndpointPolicyResponse = &snUa8
+
+var GetChannelGroupRequest = &sb7ik
+var GetChannelGroupRequest_ChannelGroupName = &sjp2U
+
+var GetChannelGroupResponse = &sRgPs
+var GetChannelGroupResponse_ChannelGroupName = &sUplt
+var GetChannelGroupResponse_Arn = &sg9io
+var GetChannelGroupResponse_EgressDomain = &s0OmI
+var GetChannelGroupResponse_CreatedAt = &sh6vw
+var GetChannelGroupResponse_ModifiedAt = &s2Hdv
+var GetChannelGroupResponse_Description = &sRrHN
+var GetChannelGroupResponse_ETag = &szJOI
+var GetChannelGroupResponse_Tags = &shcRY
+
+var GetChannelRequest = &s3aIK
+var GetChannelRequest_ChannelGroupName = &sfhPb
+var GetChannelRequest_ChannelName = &sfi5o
+
+var GetChannelResponse = &szkv4
+var GetChannelResponse_MultiviewConfiguration = &sQF7h
+var GetChannelResponse_AttachedMultiviewChannels = &s21Gq
+var GetChannelResponse_Arn = &sZpgz
+var GetChannelResponse_ChannelName = &sWBWG
+var GetChannelResponse_ChannelGroupName = &s9DSX
+var GetChannelResponse_CreatedAt = &sCDyS
+var GetChannelResponse_ModifiedAt = &swuli
+var GetChannelResponse_ResetAt = &so7rC
+var GetChannelResponse_Description = &spSe0
+var GetChannelResponse_IngestEndpoints = &snnvE
+var GetChannelResponse_InputType = &sZXv9
+var GetChannelResponse_ETag = &sWimY
+var GetChannelResponse_Tags = &s1kIh
+var GetChannelResponse_InputSwitchConfiguration = &srONP
+var GetChannelResponse_OutputHeaderConfiguration = &s4STl
+var GetChannelResponse_OutputLockingMode = &sxNHG
+
+var GetChannelPolicyRequest = &scBgN
+var GetChannelPolicyRequest_ChannelGroupName = &s2sKo
+var GetChannelPolicyRequest_ChannelName = &sd3Ly
+
+var GetChannelPolicyResponse = &seYuO
+var GetChannelPolicyResponse_ChannelGroupName = &sxmim
+var GetChannelPolicyResponse_ChannelName = &sju2s
+var GetChannelPolicyResponse_Policy = &sufku
+
+var GetHarvestJobRequest = &sGfDW
+var GetHarvestJobRequest_ChannelGroupName = &sZ0nb
+var GetHarvestJobRequest_ChannelName = &stpd7
+var GetHarvestJobRequest_OriginEndpointName = &s9igH
+var GetHarvestJobRequest_HarvestJobName = &sfYDJ
+
+var GetHarvestJobResponse = &sZVEf
+var GetHarvestJobResponse_ChannelGroupName = &sqw2y
+var GetHarvestJobResponse_ChannelName = &stFUE
+var GetHarvestJobResponse_OriginEndpointName = &so5pS
+var GetHarvestJobResponse_Destination = &szBst
+var GetHarvestJobResponse_HarvestJobName = &sb1o6
+var GetHarvestJobResponse_HarvestedManifests = &sEyhH
+var GetHarvestJobResponse_Description = &s3ztG
+var GetHarvestJobResponse_ScheduleConfiguration = &s7QFA
+var GetHarvestJobResponse_Arn = &saV9K
+var GetHarvestJobResponse_CreatedAt = &sqNPQ
+var GetHarvestJobResponse_ModifiedAt = &svcBx
+var GetHarvestJobResponse_Status = &ss0lM
+var GetHarvestJobResponse_ErrorMessage = &sFGB9
+var GetHarvestJobResponse_ETag = &sTuff
+var GetHarvestJobResponse_Tags = &scJWJ
+
+var GetOriginEndpointRequest = &sRb9A
+var GetOriginEndpointRequest_ChannelGroupName = &s4Nmd
+var GetOriginEndpointRequest_ChannelName = &sAu8N
+var GetOriginEndpointRequest_OriginEndpointName = &sz4Yg
+
+var GetOriginEndpointResponse = &s2U6a
+var GetOriginEndpointResponse_Arn = &sohM1
+var GetOriginEndpointResponse_ChannelGroupName = &sMuJw
+var GetOriginEndpointResponse_ChannelName = &sTHvN
+var GetOriginEndpointResponse_OriginEndpointName = &s4cRd
+var GetOriginEndpointResponse_ContainerType = &sD6in
+var GetOriginEndpointResponse_Segment = &sW4io
+var GetOriginEndpointResponse_CreatedAt = &sIRvt
+var GetOriginEndpointResponse_ModifiedAt = &sksee
+var GetOriginEndpointResponse_ResetAt = &sMWpA
+var GetOriginEndpointResponse_Description = &scJCY
+var GetOriginEndpointResponse_StartoverWindowSeconds = &sOVeP
+var GetOriginEndpointResponse_HlsManifests = &sovjT
+var GetOriginEndpointResponse_LowLatencyHlsManifests = &sjWK6
+var GetOriginEndpointResponse_DashManifests = &snlYs
+var GetOriginEndpointResponse_MssManifests = &sFzLU
+var GetOriginEndpointResponse_ForceEndpointErrorConfiguration = &s9Hhs
+var GetOriginEndpointResponse_UriSeparator = &slX8H
+var GetOriginEndpointResponse_StreamNameOutputMode = &sjY2p
+var GetOriginEndpointResponse_ETag = &sU4R4
+var GetOriginEndpointResponse_Tags = &sRz32
+
+var GetOriginEndpointPolicyRequest = &sBYs0
+var GetOriginEndpointPolicyRequest_ChannelGroupName = &s5HV3
+var GetOriginEndpointPolicyRequest_ChannelName = &s1sC5
+var GetOriginEndpointPolicyRequest_OriginEndpointName = &sRstk
+
+var GetOriginEndpointPolicyResponse = &sb06J
+var GetOriginEndpointPolicyResponse_ChannelGroupName = &s9ydq
+var GetOriginEndpointPolicyResponse_ChannelName = &sKwV3
+var GetOriginEndpointPolicyResponse_OriginEndpointName = &sL1xZ
+var GetOriginEndpointPolicyResponse_Policy = &scet0
+var GetOriginEndpointPolicyResponse_CdnAuthConfiguration = &s6EP6
+
+var ListChannelGroupsRequest = &sVGNr
+var ListChannelGroupsRequest_MaxResults = &s9zS9
+var ListChannelGroupsRequest_NextToken = &s1emY
+
+var ListChannelGroupsResponse = &sEJ0T
+var ListChannelGroupsResponse_Items = &suaN6
+var ListChannelGroupsResponse_NextToken = &sRsiF
+
+var ListChannelsRequest = &stQWf
+var ListChannelsRequest_ChannelGroupName = &sA86u
+var ListChannelsRequest_MaxResults = &ssb5f
+var ListChannelsRequest_NextToken = &sbaQs
+
+var ListChannelsResponse = &szPjx
+var ListChannelsResponse_Items = &s8hHj
+var ListChannelsResponse_NextToken = &sFW94
+
+var ListHarvestJobsRequest = &seeye
+var ListHarvestJobsRequest_ChannelGroupName = &sHhzv
+var ListHarvestJobsRequest_ChannelName = &s5W5d
+var ListHarvestJobsRequest_OriginEndpointName = &sss2h
+var ListHarvestJobsRequest_Status = &sGOtA
+var ListHarvestJobsRequest_MaxResults = &sNku0
+var ListHarvestJobsRequest_NextToken = &s16yX
+
+var ListHarvestJobsResponse = &s2d54
+var ListHarvestJobsResponse_Items = &sB6kQ
+var ListHarvestJobsResponse_NextToken = &sAp5N
+
+var ListOriginEndpointsRequest = &sJ2lt
+var ListOriginEndpointsRequest_ChannelGroupName = &sH8wN
+var ListOriginEndpointsRequest_ChannelName = &sCPW6
+var ListOriginEndpointsRequest_MaxResults = &smYvY
+var ListOriginEndpointsRequest_NextToken = &sjJIB
+
+var ListOriginEndpointsResponse = &ssgD4
+var ListOriginEndpointsResponse_Items = &s8C9u
+var ListOriginEndpointsResponse_NextToken = &sJ1mA
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutChannelPolicyRequest = &sX9Xf
+var PutChannelPolicyRequest_ChannelGroupName = &sz6he
+var PutChannelPolicyRequest_ChannelName = &sUnCq
+var PutChannelPolicyRequest_Policy = &s21Vt
+
+var PutChannelPolicyResponse = &seeYH
+
+var PutOriginEndpointPolicyRequest = &s4jxe
+var PutOriginEndpointPolicyRequest_ChannelGroupName = &sY1wI
+var PutOriginEndpointPolicyRequest_ChannelName = &sFTey
+var PutOriginEndpointPolicyRequest_OriginEndpointName = &sXVAT
+var PutOriginEndpointPolicyRequest_Policy = &sfvY2
+var PutOriginEndpointPolicyRequest_CdnAuthConfiguration = &sGwgn
+
+var PutOriginEndpointPolicyResponse = &sVGZx
+
+var ResetChannelStateRequest = &swtVV
+var ResetChannelStateRequest_ChannelGroupName = &sOLbQ
+var ResetChannelStateRequest_ChannelName = &sZJg9
+
+var ResetChannelStateResponse = &sOoNn
+var ResetChannelStateResponse_ChannelGroupName = &sRAKS
+var ResetChannelStateResponse_ChannelName = &sBdeB
+var ResetChannelStateResponse_Arn = &skky7
+var ResetChannelStateResponse_ResetAt = &sw9Pz
+
+var ResetOriginEndpointStateRequest = &sMn5h
+var ResetOriginEndpointStateRequest_ChannelGroupName = &s6yoe
+var ResetOriginEndpointStateRequest_ChannelName = &sv9kF
+var ResetOriginEndpointStateRequest_OriginEndpointName = &sYLiJ
+
+var ResetOriginEndpointStateResponse = &sF9bI
+var ResetOriginEndpointStateResponse_ChannelGroupName = &sW6jy
+var ResetOriginEndpointStateResponse_ChannelName = &su1Eo
+var ResetOriginEndpointStateResponse_OriginEndpointName = &si3Pa
+var ResetOriginEndpointStateResponse_Arn = &sXgvw
+var ResetOriginEndpointStateResponse_ResetAt = &sr4wJ
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateChannelGroupRequest = &sMiDp
+var UpdateChannelGroupRequest_ChannelGroupName = &sd71J
+var UpdateChannelGroupRequest_ETag = &swXvS
+var UpdateChannelGroupRequest_Description = &s6fVQ
+
+var UpdateChannelGroupResponse = &sSMC3
+var UpdateChannelGroupResponse_ChannelGroupName = &sNYDa
+var UpdateChannelGroupResponse_Arn = &shsyi
+var UpdateChannelGroupResponse_EgressDomain = &swmSD
+var UpdateChannelGroupResponse_CreatedAt = &sPpU0
+var UpdateChannelGroupResponse_ModifiedAt = &sFGt1
+var UpdateChannelGroupResponse_Description = &sfhZP
+var UpdateChannelGroupResponse_ETag = &sjPtE
+var UpdateChannelGroupResponse_Tags = &s6deI
+
+var UpdateChannelRequest = &s3XIt
+var UpdateChannelRequest_ChannelGroupName = &sWFzr
+var UpdateChannelRequest_ChannelName = &sd36J
+var UpdateChannelRequest_ETag = &scMDC
+var UpdateChannelRequest_Description = &sPYo5
+var UpdateChannelRequest_InputSwitchConfiguration = &szjhj
+var UpdateChannelRequest_OutputHeaderConfiguration = &sNYen
+var UpdateChannelRequest_MultiviewConfiguration = &s54hN
+
+var UpdateChannelResponse = &s17Dc
+var UpdateChannelResponse_MultiviewConfiguration = &sy3Wq
+var UpdateChannelResponse_AttachedMultiviewChannels = &s0bOs
+var UpdateChannelResponse_Arn = &sVWVh
+var UpdateChannelResponse_ChannelName = &sjVFW
+var UpdateChannelResponse_ChannelGroupName = &sCeAQ
+var UpdateChannelResponse_CreatedAt = &s7Jyk
+var UpdateChannelResponse_ModifiedAt = &s51jm
+var UpdateChannelResponse_Description = &svATW
+var UpdateChannelResponse_IngestEndpoints = &skpqB
+var UpdateChannelResponse_InputType = &sq1Jd
+var UpdateChannelResponse_ETag = &sZzUx
+var UpdateChannelResponse_Tags = &sWUN5
+var UpdateChannelResponse_InputSwitchConfiguration = &s45jz
+var UpdateChannelResponse_OutputHeaderConfiguration = &sYmKS
+var UpdateChannelResponse_OutputLockingMode = &sLVW9
+
+var UpdateOriginEndpointRequest = &sN8XB
+var UpdateOriginEndpointRequest_ChannelGroupName = &sy45W
+var UpdateOriginEndpointRequest_ChannelName = &sb5JE
+var UpdateOriginEndpointRequest_OriginEndpointName = &sPT3z
+var UpdateOriginEndpointRequest_ContainerType = &s39L9
+var UpdateOriginEndpointRequest_Segment = &s7BDj
+var UpdateOriginEndpointRequest_Description = &stF7P
+var UpdateOriginEndpointRequest_StartoverWindowSeconds = &sr3Af
+var UpdateOriginEndpointRequest_HlsManifests = &sH297
+var UpdateOriginEndpointRequest_LowLatencyHlsManifests = &suWML
+var UpdateOriginEndpointRequest_DashManifests = &sxHeY
+var UpdateOriginEndpointRequest_MssManifests = &sNGqy
+var UpdateOriginEndpointRequest_ForceEndpointErrorConfiguration = &sgfVa
+var UpdateOriginEndpointRequest_UriSeparator = &snvsA
+var UpdateOriginEndpointRequest_StreamNameOutputMode = &sUpw7
+var UpdateOriginEndpointRequest_ETag = &s9h7j
+
+var UpdateOriginEndpointResponse = &sWs2O
+var UpdateOriginEndpointResponse_Arn = &saoNf
+var UpdateOriginEndpointResponse_ChannelGroupName = &sFekV
+var UpdateOriginEndpointResponse_ChannelName = &sy2bt
+var UpdateOriginEndpointResponse_OriginEndpointName = &sAy16
+var UpdateOriginEndpointResponse_ContainerType = &s7zUc
+var UpdateOriginEndpointResponse_Segment = &sFeMn
+var UpdateOriginEndpointResponse_CreatedAt = &slGWs
+var UpdateOriginEndpointResponse_ModifiedAt = &siDdy
+var UpdateOriginEndpointResponse_Description = &s4ulv
+var UpdateOriginEndpointResponse_StartoverWindowSeconds = &ssTkB
+var UpdateOriginEndpointResponse_HlsManifests = &sOHsB
+var UpdateOriginEndpointResponse_LowLatencyHlsManifests = &sibxh
+var UpdateOriginEndpointResponse_MssManifests = &sRiZG
+var UpdateOriginEndpointResponse_ForceEndpointErrorConfiguration = &sEM4y
+var UpdateOriginEndpointResponse_UriSeparator = &sqsvD
+var UpdateOriginEndpointResponse_StreamNameOutputMode = &sFIT4
+var UpdateOriginEndpointResponse_ETag = &s9GEn
+var UpdateOriginEndpointResponse_Tags = &su6B2
+var UpdateOriginEndpointResponse_DashManifests = &sHXed
+
+var Mediapackagev2 = &smithy.ServiceSchema{Schema: &sVYyl, Version: "2022-12-25"}

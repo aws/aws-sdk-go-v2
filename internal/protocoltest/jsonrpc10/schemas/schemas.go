@@ -7,862 +7,743 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eContentTypeParameters                                            smithy.SchemaExtensions
-	eEmptyInputAndEmptyOutput                                         smithy.SchemaExtensions
-	eEndpointOperation                                                smithy.SchemaExtensions
-	eEndpointWithHostLabelOperation                                   smithy.SchemaExtensions
-	eGreetingWithErrors                                               smithy.SchemaExtensions
-	eHostWithPathOperation                                            smithy.SchemaExtensions
-	eJsonUnions                                                       smithy.SchemaExtensions
-	eNoInputAndNoOutput                                               smithy.SchemaExtensions
-	eNoInputAndOutput                                                 smithy.SchemaExtensions
-	eOperationWithDefaults                                            smithy.SchemaExtensions
-	eOperationWithNestedStructure                                     smithy.SchemaExtensions
-	eOperationWithRequiredMembers                                     smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaults                         smithy.SchemaExtensions
-	ePutWithContentEncoding                                           smithy.SchemaExtensions
-	eQueryIncompatibleOperation                                       smithy.SchemaExtensions
-	eSimpleScalarProperties                                           smithy.SchemaExtensions
-	e_JsonRpc10                                                       smithy.SchemaExtensions
-	eClientOptionalDefaults                                           smithy.SchemaExtensions
-	eClientOptionalDefaults_member                                    smithy.SchemaExtensions
-	eComplexError                                                     smithy.SchemaExtensions
-	eComplexError_TopLevel                                            smithy.SchemaExtensions
-	eComplexError_Nested                                              smithy.SchemaExtensions
-	eComplexNestedErrorData                                           smithy.SchemaExtensions
-	eComplexNestedErrorData_Foo                                       smithy.SchemaExtensions
-	eDefaults                                                         smithy.SchemaExtensions
-	eDefaults_defaultString                                           smithy.SchemaExtensions
-	eDefaults_defaultBoolean                                          smithy.SchemaExtensions
-	eDefaults_defaultList                                             smithy.SchemaExtensions
-	eDefaults_defaultDocumentMap                                      smithy.SchemaExtensions
-	eDefaults_defaultDocumentString                                   smithy.SchemaExtensions
-	eDefaults_defaultDocumentBoolean                                  smithy.SchemaExtensions
-	eDefaults_defaultDocumentList                                     smithy.SchemaExtensions
-	eDefaults_defaultNullDocument                                     smithy.SchemaExtensions
-	eDefaults_defaultTimestamp                                        smithy.SchemaExtensions
-	eDefaults_defaultBlob                                             smithy.SchemaExtensions
-	eDefaults_defaultByte                                             smithy.SchemaExtensions
-	eDefaults_defaultShort                                            smithy.SchemaExtensions
-	eDefaults_defaultInteger                                          smithy.SchemaExtensions
-	eDefaults_defaultLong                                             smithy.SchemaExtensions
-	eDefaults_defaultFloat                                            smithy.SchemaExtensions
-	eDefaults_defaultDouble                                           smithy.SchemaExtensions
-	eDefaults_defaultMap                                              smithy.SchemaExtensions
-	eDefaults_defaultEnum                                             smithy.SchemaExtensions
-	eDefaults_defaultIntEnum                                          smithy.SchemaExtensions
-	eDefaults_emptyString                                             smithy.SchemaExtensions
-	eDefaults_falseBoolean                                            smithy.SchemaExtensions
-	eDefaults_emptyBlob                                               smithy.SchemaExtensions
-	eDefaults_zeroByte                                                smithy.SchemaExtensions
-	eDefaults_zeroShort                                               smithy.SchemaExtensions
-	eDefaults_zeroInteger                                             smithy.SchemaExtensions
-	eDefaults_zeroLong                                                smithy.SchemaExtensions
-	eDefaults_zeroFloat                                               smithy.SchemaExtensions
-	eDefaults_zeroDouble                                              smithy.SchemaExtensions
-	eDialog                                                           smithy.SchemaExtensions
-	eDialog_language                                                  smithy.SchemaExtensions
-	eDialog_greeting                                                  smithy.SchemaExtensions
-	eDialog_farewell                                                  smithy.SchemaExtensions
-	e_DialogList                                                      smithy.SchemaExtensions
-	e_DialogList_member                                               smithy.SchemaExtensions
-	e_DialogMap                                                       smithy.SchemaExtensions
-	e_DialogMap_key                                                   smithy.SchemaExtensions
-	e_DialogMap_value                                                 smithy.SchemaExtensions
-	eFarewell                                                         smithy.SchemaExtensions
-	eFarewell_phrase                                                  smithy.SchemaExtensions
-	eFooError                                                         smithy.SchemaExtensions
-	eInvalidGreeting                                                  smithy.SchemaExtensions
-	eInvalidGreeting_Message                                          smithy.SchemaExtensions
-	eMyUnion                                                          smithy.SchemaExtensions
-	eMyUnion_stringValue                                              smithy.SchemaExtensions
-	eMyUnion_booleanValue                                             smithy.SchemaExtensions
-	eMyUnion_numberValue                                              smithy.SchemaExtensions
-	eMyUnion_blobValue                                                smithy.SchemaExtensions
-	eMyUnion_timestampValue                                           smithy.SchemaExtensions
-	eMyUnion_enumValue                                                smithy.SchemaExtensions
-	eMyUnion_intEnumValue                                             smithy.SchemaExtensions
-	eMyUnion_listValue                                                smithy.SchemaExtensions
-	eMyUnion_mapValue                                                 smithy.SchemaExtensions
-	eMyUnion_structureValue                                           smithy.SchemaExtensions
-	eRequiredEnum                                                     smithy.SchemaExtensions
-	eRequiredEnum_FOO                                                 smithy.SchemaExtensions
-	eRequiredEnum_BAR                                                 smithy.SchemaExtensions
-	eRequiredEnum_BAZ                                                 smithy.SchemaExtensions
-	e_RequiredIntEnum                                                 smithy.SchemaExtensions
-	e_RequiredIntEnum_ONE                                             smithy.SchemaExtensions
-	e_RequiredIntEnum_TWO                                             smithy.SchemaExtensions
-	e_RequiredStringList                                              smithy.SchemaExtensions
-	e_RequiredStringList_member                                       smithy.SchemaExtensions
-	e_RequiredStringMap                                               smithy.SchemaExtensions
-	e_RequiredStringMap_key                                           smithy.SchemaExtensions
-	e_RequiredStringMap_value                                         smithy.SchemaExtensions
-	eTestEnum                                                         smithy.SchemaExtensions
-	eTestEnum_FOO                                                     smithy.SchemaExtensions
-	eTestEnum_BAR                                                     smithy.SchemaExtensions
-	eTestEnum_BAZ                                                     smithy.SchemaExtensions
-	e_TestIntEnum                                                     smithy.SchemaExtensions
-	e_TestIntEnum_ONE                                                 smithy.SchemaExtensions
-	e_TestIntEnum_TWO                                                 smithy.SchemaExtensions
-	e_TestStringList                                                  smithy.SchemaExtensions
-	e_TestStringList_member                                           smithy.SchemaExtensions
-	e_TestStringMap                                                   smithy.SchemaExtensions
-	e_TestStringMap_key                                               smithy.SchemaExtensions
-	e_TestStringMap_value                                             smithy.SchemaExtensions
-	eTopLevel                                                         smithy.SchemaExtensions
-	eTopLevel_dialog                                                  smithy.SchemaExtensions
-	eTopLevel_dialogList                                              smithy.SchemaExtensions
-	eTopLevel_dialogMap                                               smithy.SchemaExtensions
-	eFooEnum                                                          smithy.SchemaExtensions
-	eFooEnum_FOO                                                      smithy.SchemaExtensions
-	eFooEnum_BAZ                                                      smithy.SchemaExtensions
-	eFooEnum_BAR                                                      smithy.SchemaExtensions
-	eFooEnum_ONE                                                      smithy.SchemaExtensions
-	eFooEnum_ZERO                                                     smithy.SchemaExtensions
-	eGreetingStruct                                                   smithy.SchemaExtensions
-	eGreetingStruct_hi                                                smithy.SchemaExtensions
-	e_IntegerEnum                                                     smithy.SchemaExtensions
-	e_IntegerEnum_A                                                   smithy.SchemaExtensions
-	e_IntegerEnum_B                                                   smithy.SchemaExtensions
-	e_IntegerEnum_C                                                   smithy.SchemaExtensions
-	e_StringList                                                      smithy.SchemaExtensions
-	e_StringList_member                                               smithy.SchemaExtensions
-	e_StringMap                                                       smithy.SchemaExtensions
-	e_StringMap_key                                                   smithy.SchemaExtensions
-	e_StringMap_value                                                 smithy.SchemaExtensions
-	eContentTypeParametersInput                                       smithy.SchemaExtensions
-	eContentTypeParametersInput_value                                 smithy.SchemaExtensions
-	eContentTypeParametersOutput                                      smithy.SchemaExtensions
-	eEmptyInputAndEmptyOutputInput                                    smithy.SchemaExtensions
-	eEmptyInputAndEmptyOutputOutput                                   smithy.SchemaExtensions
-	eEndpointWithHostLabelOperationInput                              smithy.SchemaExtensions
-	eEndpointWithHostLabelOperationInput_label                        smithy.SchemaExtensions
-	eGreetingWithErrorsInput                                          smithy.SchemaExtensions
-	eGreetingWithErrorsInput_greeting                                 smithy.SchemaExtensions
-	eGreetingWithErrorsOutput                                         smithy.SchemaExtensions
-	eGreetingWithErrorsOutput_greeting                                smithy.SchemaExtensions
-	eJsonUnionsInput                                                  smithy.SchemaExtensions
-	eJsonUnionsInput_contents                                         smithy.SchemaExtensions
-	eJsonUnionsOutput                                                 smithy.SchemaExtensions
-	eJsonUnionsOutput_contents                                        smithy.SchemaExtensions
-	eNoInputAndOutputOutput                                           smithy.SchemaExtensions
-	eOperationWithDefaultsInput                                       smithy.SchemaExtensions
-	eOperationWithDefaultsInput_defaults                              smithy.SchemaExtensions
-	eOperationWithDefaultsInput_clientOptionalDefaults                smithy.SchemaExtensions
-	eOperationWithDefaultsInput_topLevelDefault                       smithy.SchemaExtensions
-	eOperationWithDefaultsInput_otherTopLevelDefault                  smithy.SchemaExtensions
-	eOperationWithDefaultsOutput                                      smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultString                        smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultBoolean                       smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultList                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultDocumentMap                   smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultDocumentString                smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultDocumentBoolean               smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultDocumentList                  smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultNullDocument                  smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultTimestamp                     smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultBlob                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultByte                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultShort                         smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultInteger                       smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultLong                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultFloat                         smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultDouble                        smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultMap                           smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultEnum                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_defaultIntEnum                       smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_emptyString                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_falseBoolean                         smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_emptyBlob                            smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_zeroByte                             smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_zeroShort                            smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_zeroInteger                          smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_zeroLong                             smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_zeroFloat                            smithy.SchemaExtensions
-	eOperationWithDefaultsOutput_zeroDouble                           smithy.SchemaExtensions
-	eOperationWithNestedStructureInput                                smithy.SchemaExtensions
-	eOperationWithNestedStructureInput_topLevel                       smithy.SchemaExtensions
-	eOperationWithNestedStructureOutput                               smithy.SchemaExtensions
-	eOperationWithNestedStructureOutput_dialog                        smithy.SchemaExtensions
-	eOperationWithNestedStructureOutput_dialogList                    smithy.SchemaExtensions
-	eOperationWithNestedStructureOutput_dialogMap                     smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput                               smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredString                smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredBoolean               smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredList                  smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredTimestamp             smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredBlob                  smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredByte                  smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredShort                 smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredInteger               smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredLong                  smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredFloat                 smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredDouble                smithy.SchemaExtensions
-	eOperationWithRequiredMembersOutput_requiredMap                   smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput                   smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredString    smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredBoolean   smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredList      smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredBlob      smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredByte      smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredShort     smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredInteger   smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredLong      smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredFloat     smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredDouble    smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredMap       smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredEnum      smithy.SchemaExtensions
-	eOperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum   smithy.SchemaExtensions
-	ePutWithContentEncodingInput                                      smithy.SchemaExtensions
-	ePutWithContentEncodingInput_encoding                             smithy.SchemaExtensions
-	ePutWithContentEncodingInput_data                                 smithy.SchemaExtensions
-	eSimpleScalarPropertiesInput                                      smithy.SchemaExtensions
-	eSimpleScalarPropertiesInput_floatValue                           smithy.SchemaExtensions
-	eSimpleScalarPropertiesInput_doubleValue                          smithy.SchemaExtensions
-	eSimpleScalarPropertiesOutput                                     smithy.SchemaExtensions
-	eSimpleScalarPropertiesOutput_floatValue                          smithy.SchemaExtensions
-	eSimpleScalarPropertiesOutput_doubleValue                         smithy.SchemaExtensions
+const ns = "aws.protocoltests.json10"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ky = smithy.ShapeTypeByte
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	kn = smithy.ShapeTypeIntEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	kh = smithy.ShapeTypeShort
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iContentTypeParameters                          = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "ContentTypeParameters"}
-	iEmptyInputAndEmptyOutput                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "EmptyInputAndEmptyOutput"}
-	iEndpointOperation                              = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "EndpointOperation"}
-	iEndpointWithHostLabelOperation                 = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "EndpointWithHostLabelOperation"}
-	iGreetingWithErrors                             = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "GreetingWithErrors"}
-	iHostWithPathOperation                          = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "HostWithPathOperation"}
-	iJsonUnions                                     = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "JsonUnions"}
-	iNoInputAndNoOutput                             = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "NoInputAndNoOutput"}
-	iNoInputAndOutput                               = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "NoInputAndOutput"}
-	iOperationWithDefaults                          = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithDefaults"}
-	iOperationWithNestedStructure                   = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithNestedStructure"}
-	iOperationWithRequiredMembers                   = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithRequiredMembers"}
-	iOperationWithRequiredMembersWithDefaults       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithRequiredMembersWithDefaults"}
-	iPutWithContentEncoding                         = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "PutWithContentEncoding"}
-	iQueryIncompatibleOperation                     = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "QueryIncompatibleOperation"}
-	iSimpleScalarProperties                         = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "SimpleScalarProperties"}
-	i_JsonRpc10                                     = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "JsonRpc10"}
-	iClientOptionalDefaults                         = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "ClientOptionalDefaults"}
-	iComplexError                                   = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "ComplexError"}
-	iComplexNestedErrorData                         = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "ComplexNestedErrorData"}
-	iDefaults                                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "Defaults"}
-	iDialog                                         = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "Dialog"}
-	i_DialogList                                    = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "DialogList"}
-	i_DialogMap                                     = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "DialogMap"}
-	iFarewell                                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "Farewell"}
-	iFooError                                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "FooError"}
-	iInvalidGreeting                                = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "InvalidGreeting"}
-	iMyUnion                                        = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "MyUnion"}
-	iRequiredEnum                                   = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "RequiredEnum"}
-	i_RequiredIntEnum                               = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "RequiredIntEnum"}
-	i_RequiredStringList                            = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "RequiredStringList"}
-	i_RequiredStringMap                             = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "RequiredStringMap"}
-	iTestEnum                                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "TestEnum"}
-	i_TestIntEnum                                   = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "TestIntEnum"}
-	i_TestStringList                                = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "TestStringList"}
-	i_TestStringMap                                 = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "TestStringMap"}
-	iTopLevel                                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "TopLevel"}
-	iFooEnum                                        = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "FooEnum"}
-	iGreetingStruct                                 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "GreetingStruct"}
-	i_IntegerEnum                                   = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerEnum"}
-	i_StringList                                    = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringList"}
-	i_StringMap                                     = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringMap"}
-	iContentTypeParametersInput                     = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "ContentTypeParametersInput"}
-	iContentTypeParametersOutput                    = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "ContentTypeParametersOutput"}
-	iEmptyInputAndEmptyOutputInput                  = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "EmptyInputAndEmptyOutputInput"}
-	iEmptyInputAndEmptyOutputOutput                 = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "EmptyInputAndEmptyOutputOutput"}
-	iEndpointWithHostLabelOperationInput            = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "EndpointWithHostLabelOperationInput"}
-	iGreetingWithErrorsInput                        = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "GreetingWithErrorsInput"}
-	iGreetingWithErrorsOutput                       = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "GreetingWithErrorsOutput"}
-	iJsonUnionsInput                                = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "JsonUnionsInput"}
-	iJsonUnionsOutput                               = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "JsonUnionsOutput"}
-	iNoInputAndOutputOutput                         = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "NoInputAndOutputOutput"}
-	iOperationWithDefaultsInput                     = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithDefaultsInput"}
-	iOperationWithDefaultsOutput                    = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithDefaultsOutput"}
-	iOperationWithNestedStructureInput              = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithNestedStructureInput"}
-	iOperationWithNestedStructureOutput             = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithNestedStructureOutput"}
-	iOperationWithRequiredMembersOutput             = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithRequiredMembersOutput"}
-	iOperationWithRequiredMembersWithDefaultsOutput = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "OperationWithRequiredMembersWithDefaultsOutput"}
-	iPutWithContentEncodingInput                    = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "PutWithContentEncodingInput"}
-	iSimpleScalarPropertiesInput                    = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "SimpleScalarPropertiesInput"}
-	iSimpleScalarPropertiesOutput                   = smithy.ShapeName{Namespace: "aws.protocoltests.json10", Name: "SimpleScalarPropertiesOutput"}
-	pInteger                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pString                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pDocument                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pTimestamp                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBlob                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-	pByte                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Byte"}
-	pShort                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Short"}
-	pLong                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pFloat                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-	pDouble                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pUnit                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "Fooooo"}}, DirectMask: 0x1}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HostLabel{}}, DirectMask: 0x4000}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mClientOptionalDefaults = smithy.SchemaMembers{List: []*smithy.Schema{&sClientOptionalDefaults_member}}
-var mComplexError = smithy.SchemaMembers{List: []*smithy.Schema{&sComplexError_TopLevel, &sComplexError_Nested}}
-var mComplexNestedErrorData = smithy.SchemaMembers{List: []*smithy.Schema{&sComplexNestedErrorData_Foo}}
-var mDefaults = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaults_defaultString, &sDefaults_defaultBoolean, &sDefaults_defaultList, &sDefaults_defaultDocumentMap, &sDefaults_defaultDocumentString, &sDefaults_defaultDocumentBoolean, &sDefaults_defaultDocumentList, &sDefaults_defaultNullDocument, &sDefaults_defaultTimestamp, &sDefaults_defaultBlob, &sDefaults_defaultByte, &sDefaults_defaultShort, &sDefaults_defaultInteger, &sDefaults_defaultLong, &sDefaults_defaultFloat, &sDefaults_defaultDouble, &sDefaults_defaultMap, &sDefaults_defaultEnum, &sDefaults_defaultIntEnum, &sDefaults_emptyString, &sDefaults_falseBoolean, &sDefaults_emptyBlob, &sDefaults_zeroByte, &sDefaults_zeroShort, &sDefaults_zeroInteger, &sDefaults_zeroLong, &sDefaults_zeroFloat, &sDefaults_zeroDouble}, Hash: &hDefaults}
-var mDialog = smithy.SchemaMembers{List: []*smithy.Schema{&sDialog_language, &sDialog_greeting, &sDialog_farewell}}
-var m_DialogList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DialogList_member}}
-var m_DialogMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DialogMap_key, &s_DialogMap_value}}
-var mFarewell = smithy.SchemaMembers{List: []*smithy.Schema{&sFarewell_phrase}}
-var mInvalidGreeting = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidGreeting_Message}}
-var mMyUnion = smithy.SchemaMembers{List: []*smithy.Schema{&sMyUnion_stringValue, &sMyUnion_booleanValue, &sMyUnion_numberValue, &sMyUnion_blobValue, &sMyUnion_timestampValue, &sMyUnion_enumValue, &sMyUnion_intEnumValue, &sMyUnion_listValue, &sMyUnion_mapValue, &sMyUnion_structureValue}, Hash: &hMyUnion}
-var mRequiredEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sRequiredEnum_FOO, &sRequiredEnum_BAR, &sRequiredEnum_BAZ}}
-var m_RequiredIntEnum = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequiredIntEnum_ONE, &s_RequiredIntEnum_TWO}}
-var m_RequiredStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequiredStringList_member}}
-var m_RequiredStringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequiredStringMap_key, &s_RequiredStringMap_value}}
-var mTestEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sTestEnum_FOO, &sTestEnum_BAR, &sTestEnum_BAZ}}
-var m_TestIntEnum = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestIntEnum_ONE, &s_TestIntEnum_TWO}}
-var m_TestStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestStringList_member}}
-var m_TestStringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestStringMap_key, &s_TestStringMap_value}}
-var mTopLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sTopLevel_dialog, &sTopLevel_dialogList, &sTopLevel_dialogMap}}
-var mFooEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sFooEnum_FOO, &sFooEnum_BAZ, &sFooEnum_BAR, &sFooEnum_ONE, &sFooEnum_ZERO}}
-var mGreetingStruct = smithy.SchemaMembers{List: []*smithy.Schema{&sGreetingStruct_hi}}
-var m_IntegerEnum = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntegerEnum_A, &s_IntegerEnum_B, &s_IntegerEnum_C}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var mContentTypeParametersInput = smithy.SchemaMembers{List: []*smithy.Schema{&sContentTypeParametersInput_value}}
-var mEndpointWithHostLabelOperationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointWithHostLabelOperationInput_label}}
-var mGreetingWithErrorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGreetingWithErrorsInput_greeting}}
-var mGreetingWithErrorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGreetingWithErrorsOutput_greeting}}
-var mJsonUnionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sJsonUnionsInput_contents}}
-var mJsonUnionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sJsonUnionsOutput_contents}}
-var mOperationWithDefaultsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationWithDefaultsInput_defaults, &sOperationWithDefaultsInput_clientOptionalDefaults, &sOperationWithDefaultsInput_topLevelDefault, &sOperationWithDefaultsInput_otherTopLevelDefault}}
-var mOperationWithDefaultsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationWithDefaultsOutput_defaultString, &sOperationWithDefaultsOutput_defaultBoolean, &sOperationWithDefaultsOutput_defaultList, &sOperationWithDefaultsOutput_defaultDocumentMap, &sOperationWithDefaultsOutput_defaultDocumentString, &sOperationWithDefaultsOutput_defaultDocumentBoolean, &sOperationWithDefaultsOutput_defaultDocumentList, &sOperationWithDefaultsOutput_defaultNullDocument, &sOperationWithDefaultsOutput_defaultTimestamp, &sOperationWithDefaultsOutput_defaultBlob, &sOperationWithDefaultsOutput_defaultByte, &sOperationWithDefaultsOutput_defaultShort, &sOperationWithDefaultsOutput_defaultInteger, &sOperationWithDefaultsOutput_defaultLong, &sOperationWithDefaultsOutput_defaultFloat, &sOperationWithDefaultsOutput_defaultDouble, &sOperationWithDefaultsOutput_defaultMap, &sOperationWithDefaultsOutput_defaultEnum, &sOperationWithDefaultsOutput_defaultIntEnum, &sOperationWithDefaultsOutput_emptyString, &sOperationWithDefaultsOutput_falseBoolean, &sOperationWithDefaultsOutput_emptyBlob, &sOperationWithDefaultsOutput_zeroByte, &sOperationWithDefaultsOutput_zeroShort, &sOperationWithDefaultsOutput_zeroInteger, &sOperationWithDefaultsOutput_zeroLong, &sOperationWithDefaultsOutput_zeroFloat, &sOperationWithDefaultsOutput_zeroDouble}, Hash: &hOperationWithDefaultsOutput}
-var mOperationWithNestedStructureInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationWithNestedStructureInput_topLevel}}
-var mOperationWithNestedStructureOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationWithNestedStructureOutput_dialog, &sOperationWithNestedStructureOutput_dialogList, &sOperationWithNestedStructureOutput_dialogMap}}
-var mOperationWithRequiredMembersOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationWithRequiredMembersOutput_requiredString, &sOperationWithRequiredMembersOutput_requiredBoolean, &sOperationWithRequiredMembersOutput_requiredList, &sOperationWithRequiredMembersOutput_requiredTimestamp, &sOperationWithRequiredMembersOutput_requiredBlob, &sOperationWithRequiredMembersOutput_requiredByte, &sOperationWithRequiredMembersOutput_requiredShort, &sOperationWithRequiredMembersOutput_requiredInteger, &sOperationWithRequiredMembersOutput_requiredLong, &sOperationWithRequiredMembersOutput_requiredFloat, &sOperationWithRequiredMembersOutput_requiredDouble, &sOperationWithRequiredMembersOutput_requiredMap}, Hash: &hOperationWithRequiredMembersOutput}
-var mOperationWithRequiredMembersWithDefaultsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationWithRequiredMembersWithDefaultsOutput_requiredString, &sOperationWithRequiredMembersWithDefaultsOutput_requiredBoolean, &sOperationWithRequiredMembersWithDefaultsOutput_requiredList, &sOperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp, &sOperationWithRequiredMembersWithDefaultsOutput_requiredBlob, &sOperationWithRequiredMembersWithDefaultsOutput_requiredByte, &sOperationWithRequiredMembersWithDefaultsOutput_requiredShort, &sOperationWithRequiredMembersWithDefaultsOutput_requiredInteger, &sOperationWithRequiredMembersWithDefaultsOutput_requiredLong, &sOperationWithRequiredMembersWithDefaultsOutput_requiredFloat, &sOperationWithRequiredMembersWithDefaultsOutput_requiredDouble, &sOperationWithRequiredMembersWithDefaultsOutput_requiredMap, &sOperationWithRequiredMembersWithDefaultsOutput_requiredEnum, &sOperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum}, Hash: &hOperationWithRequiredMembersWithDefaultsOutput}
-var mPutWithContentEncodingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutWithContentEncodingInput_encoding, &sPutWithContentEncodingInput_data}}
-var mSimpleScalarPropertiesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSimpleScalarPropertiesInput_floatValue, &sSimpleScalarPropertiesInput_doubleValue}}
-var mSimpleScalarPropertiesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSimpleScalarPropertiesOutput_floatValue, &sSimpleScalarPropertiesOutput_doubleValue}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hDefaults = smithy.MemberHash{Seed: 447, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eIgC3,
+	euZNR,
+	eeVk3,
+	eZKrk,
+	esYn0,
+	eQyNu,
+	eUNDM,
+	edLqU,
+	ectFi,
+	e18nk,
+	epxrD,
+	eg7WX,
+	efrRs,
+	ezmqq,
+	ehZZg,
+	e5Ejt,
+	etTiT,
+	e80Qj, eYxXi,
+	e6mmy, eCKSw, elpvQ,
+	ea16B, eZpul,
+	eX7JR, e14rA, e9FzZ, ea7Gv, egkEy, eUnn1, elwUQ, e9gjl, e7OdW, exGzA, ewNTX, egjyu, eI8RU, ejyPz, eIQAs, eXIzQ, er4Hd, emWYY, eYKnf, eTj8p, eUHG9, ezxCR, ekgnX, eInYc, eQJzt, ezALZ, erptH, ea30B, eeQlh,
+	ephtH, eHwvA, eGqyp, ekjvc,
+	eSWU9, eynTr,
+	eAnam, e5Rg5, etCyb,
+	eArQV, eRNS4,
+	eoQtU,
+	eJDsd, evRHC,
+	ep4wv, edVZI, eFGSo, eHWHs, eJlg1, e5SJx, eUX7o, eBBn7, elxPC, eU38a, eiMn7,
+	eHnaO, eoxae, egrZA, ev4Td,
+	e5U8s, eXSEh, ejnoE,
+	eJgWm, ePxqo,
+	eNC88, eJaTT, es2p8,
+	elySq, ejUjW, eTD25, e8MXt,
+	eBDd6, eHzJ0, e33NC,
+	eJSTQ, eTr4D,
+	eC9jJ, eTv8O, etAQ5,
+	eDLzK, eniit, e6vYa, eXOlq,
+	eSXlI, eY1Lv, e68IA, eSICO, eacPN, e0L1Z,
+	emeJC, ehcqu,
+	eoQc3, e6oA8, ekq2P, eMW15,
+	e8AwC, eC1Gl,
+	e5fqj, eitSt, eSF18,
+	e2lUQ, eRfnH,
+	eQcCF,
+	e6rJu,
+	ed3WG,
+	eoR5A, ejIKl,
+	eT9XF, e2lMA,
+	el7Z1, eLFdX,
+	eDHgm, eHDui,
+	ernOx, egGX5,
+	eKvkQ,
+	eAg0E, eosPq, enRkw, e1Ggg, eTLcA,
+	eXabP, efTPI, ePHj5, ek5GS, eJ5LL, e5ujh, eiH3Y, eqeE2, emxlm, eMWJS, e4kCT, eRcun, ehLRE, eBhkR, esPKN, egUGq, eV1m6, erkY1, e5afP, e3wnl, e2HlS, eZsGI, eygWZ, e0unx, eXayS, el2dH, eitpy, e4ks2, eL5o2,
+	eRHDu, eEZ5B,
+	eyLF8, eRz9O, ehIS4, ezfxJ,
+	ePmoF, eiftl, eI2aX, eJC6V, esEkX, e000a, eapfM, eyDZM, eL8FE, eCdOv, edx78, etvuZ, eaeBR,
+	esRcY, e6UjG, elPdX, eIJd6, e9ZZg, eSI4w, e2Ln0, ekeVq, eZ00C, enBdS, e6VF8, eDAin, euHG5, eyjtx, eQ8it,
+	eCiw6, erNSf, eSdxk,
+	eJEOU, eFURD, ewX9s,
+	erkqL, eKTON, ekpB7 smithy.SchemaExtensions
+
+var iIgC3 = n("ContentTypeParameters")
+var iuZNR = n("EmptyInputAndEmptyOutput")
+var ieVk3 = n("EndpointOperation")
+var iZKrk = n("EndpointWithHostLabelOperation")
+var isYn0 = n("GreetingWithErrors")
+var iQyNu = n("HostWithPathOperation")
+var iUNDM = n("JsonUnions")
+var idLqU = n("NoInputAndNoOutput")
+var ictFi = n("NoInputAndOutput")
+var i18nk = n("OperationWithDefaults")
+var ipxrD = n("OperationWithNestedStructure")
+var ig7WX = n("OperationWithRequiredMembers")
+var ifrRs = n("OperationWithRequiredMembersWithDefaults")
+var izmqq = n("PutWithContentEncoding")
+var ihZZg = n("QueryIncompatibleOperation")
+var i5Ejt = n("SimpleScalarProperties")
+var itTiT = n("JsonRpc10")
+var i80Qj = n("ClientOptionalDefaults")
+var i6mmy = n("ComplexError")
+var ia16B = n("ComplexNestedErrorData")
+var iX7JR = n("Defaults")
+var iphtH = n("Dialog")
+var iSWU9 = n("DialogList")
+var iAnam = n("DialogMap")
+var iArQV = n("Farewell")
+var ioQtU = n("FooError")
+var iJDsd = n("InvalidGreeting")
+var ip4wv = n("MyUnion")
+var iHnaO = n("RequiredEnum")
+var i5U8s = n("RequiredIntEnum")
+var iJgWm = n("RequiredStringList")
+var iNC88 = n("RequiredStringMap")
+var ilySq = n("TestEnum")
+var iBDd6 = n("TestIntEnum")
+var iJSTQ = n("TestStringList")
+var iC9jJ = n("TestStringMap")
+var iDLzK = n("TopLevel")
+var iSXlI = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "FooEnum"}
+var imeJC = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "GreetingStruct"}
+var ioQc3 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerEnum"}
+var i8AwC = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringList"}
+var i5fqj = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringMap"}
+var i2lUQ = n("ContentTypeParametersInput")
+var iQcCF = n("ContentTypeParametersOutput")
+var i6rJu = n("EmptyInputAndEmptyOutputInput")
+var id3WG = n("EmptyInputAndEmptyOutputOutput")
+var ioR5A = n("EndpointWithHostLabelOperationInput")
+var iT9XF = n("GreetingWithErrorsInput")
+var il7Z1 = n("GreetingWithErrorsOutput")
+var iDHgm = n("JsonUnionsInput")
+var irnOx = n("JsonUnionsOutput")
+var iKvkQ = n("NoInputAndOutputOutput")
+var iAg0E = n("OperationWithDefaultsInput")
+var iXabP = n("OperationWithDefaultsOutput")
+var iRHDu = n("OperationWithNestedStructureInput")
+var iyLF8 = n("OperationWithNestedStructureOutput")
+var iPmoF = n("OperationWithRequiredMembersOutput")
+var isRcY = n("OperationWithRequiredMembersWithDefaultsOutput")
+var iCiw6 = n("PutWithContentEncodingInput")
+var iJEOU = n("SimpleScalarPropertiesInput")
+var irkqL = n("SimpleScalarPropertiesOutput")
+var pInteger = p("Integer")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pDocument = p("Document")
+var pTimestamp = p("Timestamp")
+var pBlob = p("Blob")
+var pByte = p("Byte")
+var pShort = p("Short")
+var pLong = p("Long")
+var pFloat = p("Float")
+var pDouble = p("Double")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "Fooooo"}}, DirectMask: 0x1}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HostLabel{}}, DirectMask: 0x4000}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
+
+var m80Qj = l(&sYxXi)
+var m6mmy = l(&sCKSw, &slpvQ)
+var ma16B = l(&sZpul)
+var mX7JR = lh(&hX7JR, &s14rA, &s9FzZ, &sa7Gv, &sgkEy, &sUnn1, &slwUQ, &s9gjl, &s7OdW, &sxGzA, &swNTX, &sgjyu, &sI8RU, &sjyPz, &sIQAs, &sXIzQ, &sr4Hd, &smWYY, &sYKnf, &sTj8p, &sUHG9, &szxCR, &skgnX, &sInYc, &sQJzt, &szALZ, &srptH, &sa30B, &seQlh)
+var mphtH = l(&sHwvA, &sGqyp, &skjvc)
+var mSWU9 = l(&synTr)
+var mAnam = l(&s5Rg5, &stCyb)
+var mArQV = l(&sRNS4)
+var mJDsd = l(&svRHC)
+var mp4wv = lh(&hp4wv, &sdVZI, &sFGSo, &sHWHs, &sJlg1, &s5SJx, &sUX7o, &sBBn7, &slxPC, &sU38a, &siMn7)
+var mHnaO = l(&soxae, &sgrZA, &sv4Td)
+var m5U8s = l(&sXSEh, &sjnoE)
+var mJgWm = l(&sPxqo)
+var mNC88 = l(&sJaTT, &ss2p8)
+var mlySq = l(&sjUjW, &sTD25, &s8MXt)
+var mBDd6 = l(&sHzJ0, &s33NC)
+var mJSTQ = l(&sTr4D)
+var mC9jJ = l(&sTv8O, &stAQ5)
+var mDLzK = l(&sniit, &s6vYa, &sXOlq)
+var mSXlI = l(&sY1Lv, &s68IA, &sSICO, &sacPN, &s0L1Z)
+var mmeJC = l(&shcqu)
+var moQc3 = l(&s6oA8, &skq2P, &sMW15)
+var m8AwC = l(&sC1Gl)
+var m5fqj = l(&sitSt, &sSF18)
+var m2lUQ = l(&sRfnH)
+var moR5A = l(&sjIKl)
+var mT9XF = l(&s2lMA)
+var ml7Z1 = l(&sLFdX)
+var mDHgm = l(&sHDui)
+var mrnOx = l(&sgGX5)
+var mAg0E = l(&sosPq, &snRkw, &s1Ggg, &sTLcA)
+var mXabP = lh(&hXabP, &sfTPI, &sPHj5, &sk5GS, &sJ5LL, &s5ujh, &siH3Y, &sqeE2, &smxlm, &sMWJS, &s4kCT, &sRcun, &shLRE, &sBhkR, &ssPKN, &sgUGq, &sV1m6, &srkY1, &s5afP, &s3wnl, &s2HlS, &sZsGI, &sygWZ, &s0unx, &sXayS, &sl2dH, &sitpy, &s4ks2, &sL5o2)
+var mRHDu = l(&sEZ5B)
+var myLF8 = l(&sRz9O, &shIS4, &szfxJ)
+var mPmoF = lh(&hPmoF, &siftl, &sI2aX, &sJC6V, &ssEkX, &s000a, &sapfM, &syDZM, &sL8FE, &sCdOv, &sdx78, &stvuZ, &saeBR)
+var msRcY = lh(&hsRcY, &s6UjG, &slPdX, &sIJd6, &s9ZZg, &sSI4w, &s2Ln0, &skeVq, &sZ00C, &snBdS, &s6VF8, &sDAin, &suHG5, &syjtx, &sQ8it)
+var mCiw6 = l(&srNSf, &sSdxk)
+var mJEOU = l(&sFURD, &swX9s)
+var mrkqL = l(&sKTON, &skpB7)
+
+var hX7JR = smithy.MemberHash{Seed: 447, Slots: []uint16{
 	17, 13, 0, 24, 0, 0, 0, 9, 0, 0, 0, 0, 21, 0, 16, 0, 0, 0, 18, 0, 0, 14, 0, 4,
 	0, 5, 27, 20, 1, 0, 0, 0, 0, 0, 0, 0, 0, 19, 15, 0, 0, 2, 0, 0, 8, 0, 0, 6,
 	10, 0, 0, 7, 22, 0, 11, 25, 23, 3, 0, 0, 0, 12, 28, 26,
 }}
-var hMyUnion = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hp4wv = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	7, 0, 0, 2, 0, 0, 0, 6, 0, 0, 9, 1, 0, 0, 0, 0, 0, 0, 0, 10, 0, 4, 0, 0,
 	0, 8, 0, 0, 0, 3, 0, 5,
 }}
-var hOperationWithDefaultsOutput = smithy.MemberHash{Seed: 447, Slots: []uint16{
+var hXabP = smithy.MemberHash{Seed: 447, Slots: []uint16{
 	17, 13, 0, 24, 0, 0, 0, 9, 0, 0, 0, 0, 21, 0, 16, 0, 0, 0, 18, 0, 0, 14, 0, 4,
 	0, 5, 27, 20, 1, 0, 0, 0, 0, 0, 0, 0, 0, 19, 15, 0, 0, 2, 0, 0, 8, 0, 0, 6,
 	10, 0, 0, 7, 22, 0, 11, 25, 23, 3, 0, 0, 0, 12, 28, 26,
 }}
-var hOperationWithRequiredMembersOutput = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hPmoF = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	8, 0, 10, 0, 0, 0, 3, 0, 0, 0, 0, 0, 11, 0, 0, 2, 0, 12, 0, 0, 1, 7, 0, 6,
 	0, 0, 0, 4, 9, 5, 0, 0,
 }}
-var hOperationWithRequiredMembersWithDefaultsOutput = smithy.MemberHash{Seed: 40, Slots: []uint16{
+var hsRcY = smithy.MemberHash{Seed: 40, Slots: []uint16{
 	0, 1, 0, 0, 3, 0, 0, 0, 0, 11, 0, 8, 0, 14, 13, 0, 0, 5, 7, 4, 2, 0, 0, 6,
 	0, 0, 0, 0, 10, 0, 9, 12,
 }}
 
-var sContentTypeParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentTypeParameters, Type: smithy.ShapeTypeOperation, Ext: &eContentTypeParameters})
-var sEmptyInputAndEmptyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmptyInputAndEmptyOutput, Type: smithy.ShapeTypeOperation, Ext: &eEmptyInputAndEmptyOutput})
-var sEndpointOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointOperation, Type: smithy.ShapeTypeOperation, Ext: &eEndpointOperation})
-var sEndpointWithHostLabelOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointWithHostLabelOperation, Type: smithy.ShapeTypeOperation, Ext: &eEndpointWithHostLabelOperation})
-var sGreetingWithErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGreetingWithErrors, Type: smithy.ShapeTypeOperation, Ext: &eGreetingWithErrors})
-var sHostWithPathOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHostWithPathOperation, Type: smithy.ShapeTypeOperation, Ext: &eHostWithPathOperation})
-var sJsonUnions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJsonUnions, Type: smithy.ShapeTypeOperation, Ext: &eJsonUnions})
-var sNoInputAndNoOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoInputAndNoOutput, Type: smithy.ShapeTypeOperation, Ext: &eNoInputAndNoOutput})
-var sNoInputAndOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoInputAndOutput, Type: smithy.ShapeTypeOperation, Ext: &eNoInputAndOutput})
-var sOperationWithDefaults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithDefaults, Type: smithy.ShapeTypeOperation, Ext: &eOperationWithDefaults})
-var sOperationWithNestedStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithNestedStructure, Type: smithy.ShapeTypeOperation, Ext: &eOperationWithNestedStructure})
-var sOperationWithRequiredMembers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithRequiredMembers, Type: smithy.ShapeTypeOperation, Ext: &eOperationWithRequiredMembers})
-var sOperationWithRequiredMembersWithDefaults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithRequiredMembersWithDefaults, Type: smithy.ShapeTypeOperation, Ext: &eOperationWithRequiredMembersWithDefaults})
-var sPutWithContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWithContentEncoding, Type: smithy.ShapeTypeOperation, Ext: &ePutWithContentEncoding})
-var sQueryIncompatibleOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryIncompatibleOperation, Type: smithy.ShapeTypeOperation, Ext: &eQueryIncompatibleOperation})
-var sSimpleScalarProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSimpleScalarProperties, Type: smithy.ShapeTypeOperation, Ext: &eSimpleScalarProperties})
-var s_JsonRpc10 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JsonRpc10, Type: smithy.ShapeTypeService, Ext: &e_JsonRpc10})
-var sClientOptionalDefaults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientOptionalDefaults, Members: &mClientOptionalDefaults, Type: smithy.ShapeTypeStructure, Ext: &eClientOptionalDefaults})
-var sClientOptionalDefaults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eClientOptionalDefaults_member})
-var sComplexError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComplexError, Members: &mComplexError, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eComplexError})
-var sComplexError_TopLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopLevel", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComplexError_TopLevel})
-var sComplexError_Nested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nested", ID: &iComplexNestedErrorData, Members: &mComplexNestedErrorData, Type: smithy.ShapeTypeStructure, Ext: &eComplexError_Nested})
-var sComplexNestedErrorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComplexNestedErrorData, Members: &mComplexNestedErrorData, Type: smithy.ShapeTypeStructure, Ext: &eComplexNestedErrorData})
-var sComplexNestedErrorData_Foo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Foo", ID: &pString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eComplexNestedErrorData_Foo})
-var sDefaults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaults, Members: &mDefaults, Type: smithy.ShapeTypeStructure, Ext: &eDefaults})
-var sDefaults_defaultString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultString", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDefaults_defaultString})
-var sDefaults_defaultBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultBoolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDefaults_defaultBoolean})
-var sDefaults_defaultList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultList", ID: &i_TestStringList, Members: &m_TestStringList, Type: smithy.ShapeTypeList, Ext: &eDefaults_defaultList})
-var sDefaults_defaultDocumentMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentMap", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eDefaults_defaultDocumentMap})
-var sDefaults_defaultDocumentString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentString", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eDefaults_defaultDocumentString})
-var sDefaults_defaultDocumentBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentBoolean", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eDefaults_defaultDocumentBoolean})
-var sDefaults_defaultDocumentList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentList", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eDefaults_defaultDocumentList})
-var sDefaults_defaultNullDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultNullDocument", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eDefaults_defaultNullDocument})
-var sDefaults_defaultTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDefaults_defaultTimestamp})
-var sDefaults_defaultBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eDefaults_defaultBlob})
-var sDefaults_defaultByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultByte", ID: &pByte, Type: smithy.ShapeTypeByte, Ext: &eDefaults_defaultByte})
-var sDefaults_defaultShort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultShort", ID: &pShort, Type: smithy.ShapeTypeShort, Ext: &eDefaults_defaultShort})
-var sDefaults_defaultInteger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultInteger", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDefaults_defaultInteger})
-var sDefaults_defaultLong = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLong", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eDefaults_defaultLong})
-var sDefaults_defaultFloat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultFloat", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eDefaults_defaultFloat})
-var sDefaults_defaultDouble = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDouble", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eDefaults_defaultDouble})
-var sDefaults_defaultMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultMap", ID: &i_TestStringMap, Members: &m_TestStringMap, Type: smithy.ShapeTypeMap, Ext: &eDefaults_defaultMap})
-var sDefaults_defaultEnum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultEnum", ID: &iTestEnum, Members: &mTestEnum, Type: smithy.ShapeTypeEnum, Ext: &eDefaults_defaultEnum})
-var sDefaults_defaultIntEnum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultIntEnum", ID: &i_TestIntEnum, Members: &m_TestIntEnum, Type: smithy.ShapeTypeIntEnum, Ext: &eDefaults_defaultIntEnum})
-var sDefaults_emptyString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emptyString", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDefaults_emptyString})
-var sDefaults_falseBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "falseBoolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDefaults_falseBoolean})
-var sDefaults_emptyBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emptyBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eDefaults_emptyBlob})
-var sDefaults_zeroByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroByte", ID: &pByte, Type: smithy.ShapeTypeByte, Ext: &eDefaults_zeroByte})
-var sDefaults_zeroShort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroShort", ID: &pShort, Type: smithy.ShapeTypeShort, Ext: &eDefaults_zeroShort})
-var sDefaults_zeroInteger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroInteger", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDefaults_zeroInteger})
-var sDefaults_zeroLong = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroLong", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eDefaults_zeroLong})
-var sDefaults_zeroFloat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroFloat", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eDefaults_zeroFloat})
-var sDefaults_zeroDouble = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroDouble", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eDefaults_zeroDouble})
-var sDialog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDialog, Members: &mDialog, Type: smithy.ShapeTypeStructure, Ext: &eDialog})
-var sDialog_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDialog_language})
-var sDialog_greeting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greeting", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDialog_greeting})
-var sDialog_farewell = smithy.NewStaticSchema(smithy.StaticSchema{Member: "farewell", ID: &iFarewell, Members: &mFarewell, Type: smithy.ShapeTypeStructure, Ext: &eDialog_farewell})
-var s_DialogList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DialogList, Members: &m_DialogList, Type: smithy.ShapeTypeList, Ext: &e_DialogList})
-var s_DialogList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDialog, Members: &mDialog, Type: smithy.ShapeTypeStructure, Ext: &e_DialogList_member})
-var s_DialogMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DialogMap, Members: &m_DialogMap, Type: smithy.ShapeTypeMap, Ext: &e_DialogMap})
-var s_DialogMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DialogMap_key})
-var s_DialogMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iDialog, Members: &mDialog, Type: smithy.ShapeTypeStructure, Ext: &e_DialogMap_value})
-var sFarewell = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFarewell, Members: &mFarewell, Type: smithy.ShapeTypeStructure, Ext: &eFarewell})
-var sFarewell_phrase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phrase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFarewell_phrase})
-var sFooError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFooError, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eFooError})
-var sInvalidGreeting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidGreeting, Members: &mInvalidGreeting, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidGreeting})
-var sInvalidGreeting_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidGreeting_Message})
-var sMyUnion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMyUnion, Members: &mMyUnion, Type: smithy.ShapeTypeUnion, Ext: &eMyUnion})
-var sMyUnion_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMyUnion_stringValue})
-var sMyUnion_booleanValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "booleanValue", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMyUnion_booleanValue})
-var sMyUnion_numberValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberValue", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMyUnion_numberValue})
-var sMyUnion_blobValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blobValue", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eMyUnion_blobValue})
-var sMyUnion_timestampValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestampValue", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMyUnion_timestampValue})
-var sMyUnion_enumValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enumValue", ID: &iFooEnum, Members: &mFooEnum, Type: smithy.ShapeTypeEnum, Ext: &eMyUnion_enumValue})
-var sMyUnion_intEnumValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intEnumValue", ID: &i_IntegerEnum, Members: &m_IntegerEnum, Type: smithy.ShapeTypeIntEnum, Ext: &eMyUnion_intEnumValue})
-var sMyUnion_listValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listValue", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eMyUnion_listValue})
-var sMyUnion_mapValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mapValue", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eMyUnion_mapValue})
-var sMyUnion_structureValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "structureValue", ID: &iGreetingStruct, Members: &mGreetingStruct, Type: smithy.ShapeTypeStructure, Ext: &eMyUnion_structureValue})
-var sRequiredEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequiredEnum, Members: &mRequiredEnum, Type: smithy.ShapeTypeEnum, Ext: &eRequiredEnum})
-var sRequiredEnum_FOO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredEnum_FOO})
-var sRequiredEnum_BAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredEnum_BAR})
-var sRequiredEnum_BAZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredEnum_BAZ})
-var s_RequiredIntEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequiredIntEnum, Members: &m_RequiredIntEnum, Type: smithy.ShapeTypeIntEnum, Ext: &e_RequiredIntEnum})
-var s_RequiredIntEnum_ONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_RequiredIntEnum_ONE})
-var s_RequiredIntEnum_TWO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TWO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_RequiredIntEnum_TWO})
-var s_RequiredStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequiredStringList, Members: &m_RequiredStringList, Type: smithy.ShapeTypeList, Ext: &e_RequiredStringList})
-var s_RequiredStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RequiredStringList_member})
-var s_RequiredStringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequiredStringMap, Members: &m_RequiredStringMap, Type: smithy.ShapeTypeMap, Ext: &e_RequiredStringMap})
-var s_RequiredStringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RequiredStringMap_key})
-var s_RequiredStringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RequiredStringMap_value})
-var sTestEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestEnum, Members: &mTestEnum, Type: smithy.ShapeTypeEnum, Ext: &eTestEnum})
-var sTestEnum_FOO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestEnum_FOO})
-var sTestEnum_BAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestEnum_BAR})
-var sTestEnum_BAZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestEnum_BAZ})
-var s_TestIntEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestIntEnum, Members: &m_TestIntEnum, Type: smithy.ShapeTypeIntEnum, Ext: &e_TestIntEnum})
-var s_TestIntEnum_ONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_TestIntEnum_ONE})
-var s_TestIntEnum_TWO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TWO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_TestIntEnum_TWO})
-var s_TestStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestStringList, Members: &m_TestStringList, Type: smithy.ShapeTypeList, Ext: &e_TestStringList})
-var s_TestStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TestStringList_member})
-var s_TestStringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestStringMap, Members: &m_TestStringMap, Type: smithy.ShapeTypeMap, Ext: &e_TestStringMap})
-var s_TestStringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TestStringMap_key})
-var s_TestStringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TestStringMap_value})
-var sTopLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTopLevel, Members: &mTopLevel, Type: smithy.ShapeTypeStructure, Ext: &eTopLevel})
-var sTopLevel_dialog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialog", ID: &iDialog, Members: &mDialog, Type: smithy.ShapeTypeStructure, Ext: &eTopLevel_dialog})
-var sTopLevel_dialogList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogList", ID: &i_DialogList, Members: &m_DialogList, Type: smithy.ShapeTypeList, Ext: &eTopLevel_dialogList})
-var sTopLevel_dialogMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogMap", ID: &i_DialogMap, Members: &m_DialogMap, Type: smithy.ShapeTypeMap, Ext: &eTopLevel_dialogMap})
-var sFooEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFooEnum, Members: &mFooEnum, Type: smithy.ShapeTypeEnum, Ext: &eFooEnum})
-var sFooEnum_FOO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFooEnum_FOO})
-var sFooEnum_BAZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFooEnum_BAZ})
-var sFooEnum_BAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFooEnum_BAR})
-var sFooEnum_ONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFooEnum_ONE})
-var sFooEnum_ZERO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZERO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFooEnum_ZERO})
-var sGreetingStruct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGreetingStruct, Members: &mGreetingStruct, Type: smithy.ShapeTypeStructure, Ext: &eGreetingStruct})
-var sGreetingStruct_hi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hi", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGreetingStruct_hi})
-var s_IntegerEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerEnum, Members: &m_IntegerEnum, Type: smithy.ShapeTypeIntEnum, Ext: &e_IntegerEnum})
-var s_IntegerEnum_A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_IntegerEnum_A})
-var s_IntegerEnum_B = smithy.NewStaticSchema(smithy.StaticSchema{Member: "B", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_IntegerEnum_B})
-var s_IntegerEnum_C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "C", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &e_IntegerEnum_C})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var sContentTypeParametersInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentTypeParametersInput, Members: &mContentTypeParametersInput, Type: smithy.ShapeTypeStructure, Ext: &eContentTypeParametersInput})
-var sContentTypeParametersInput_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eContentTypeParametersInput_value})
-var sContentTypeParametersOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentTypeParametersOutput, Type: smithy.ShapeTypeStructure, Ext: &eContentTypeParametersOutput})
-var sEmptyInputAndEmptyOutputInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmptyInputAndEmptyOutputInput, Type: smithy.ShapeTypeStructure, Ext: &eEmptyInputAndEmptyOutputInput})
-var sEmptyInputAndEmptyOutputOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmptyInputAndEmptyOutputOutput, Type: smithy.ShapeTypeStructure, Ext: &eEmptyInputAndEmptyOutputOutput})
-var sEndpointWithHostLabelOperationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointWithHostLabelOperationInput, Members: &mEndpointWithHostLabelOperationInput, Type: smithy.ShapeTypeStructure, Ext: &eEndpointWithHostLabelOperationInput})
-var sEndpointWithHostLabelOperationInput_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &pString, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eEndpointWithHostLabelOperationInput_label})
-var sGreetingWithErrorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGreetingWithErrorsInput, Members: &mGreetingWithErrorsInput, Type: smithy.ShapeTypeStructure, Ext: &eGreetingWithErrorsInput})
-var sGreetingWithErrorsInput_greeting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greeting", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGreetingWithErrorsInput_greeting})
-var sGreetingWithErrorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGreetingWithErrorsOutput, Members: &mGreetingWithErrorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGreetingWithErrorsOutput})
-var sGreetingWithErrorsOutput_greeting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greeting", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGreetingWithErrorsOutput_greeting})
-var sJsonUnionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJsonUnionsInput, Members: &mJsonUnionsInput, Type: smithy.ShapeTypeStructure, Ext: &eJsonUnionsInput})
-var sJsonUnionsInput_contents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contents", ID: &iMyUnion, Members: &mMyUnion, Type: smithy.ShapeTypeUnion, Ext: &eJsonUnionsInput_contents})
-var sJsonUnionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJsonUnionsOutput, Members: &mJsonUnionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eJsonUnionsOutput})
-var sJsonUnionsOutput_contents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contents", ID: &iMyUnion, Members: &mMyUnion, Type: smithy.ShapeTypeUnion, Ext: &eJsonUnionsOutput_contents})
-var sNoInputAndOutputOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoInputAndOutputOutput, Type: smithy.ShapeTypeStructure, Ext: &eNoInputAndOutputOutput})
-var sOperationWithDefaultsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithDefaultsInput, Members: &mOperationWithDefaultsInput, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithDefaultsInput})
-var sOperationWithDefaultsInput_defaults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaults", ID: &iDefaults, Members: &mDefaults, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithDefaultsInput_defaults})
-var sOperationWithDefaultsInput_clientOptionalDefaults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientOptionalDefaults", ID: &iClientOptionalDefaults, Members: &mClientOptionalDefaults, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithDefaultsInput_clientOptionalDefaults})
-var sOperationWithDefaultsInput_topLevelDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topLevelDefault", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperationWithDefaultsInput_topLevelDefault})
-var sOperationWithDefaultsInput_otherTopLevelDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "otherTopLevelDefault", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eOperationWithDefaultsInput_otherTopLevelDefault})
-var sOperationWithDefaultsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithDefaultsOutput, Members: &mOperationWithDefaultsOutput, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithDefaultsOutput})
-var sOperationWithDefaultsOutput_defaultString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultString", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperationWithDefaultsOutput_defaultString})
-var sOperationWithDefaultsOutput_defaultBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultBoolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOperationWithDefaultsOutput_defaultBoolean})
-var sOperationWithDefaultsOutput_defaultList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultList", ID: &i_TestStringList, Members: &m_TestStringList, Type: smithy.ShapeTypeList, Ext: &eOperationWithDefaultsOutput_defaultList})
-var sOperationWithDefaultsOutput_defaultDocumentMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentMap", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eOperationWithDefaultsOutput_defaultDocumentMap})
-var sOperationWithDefaultsOutput_defaultDocumentString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentString", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eOperationWithDefaultsOutput_defaultDocumentString})
-var sOperationWithDefaultsOutput_defaultDocumentBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentBoolean", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eOperationWithDefaultsOutput_defaultDocumentBoolean})
-var sOperationWithDefaultsOutput_defaultDocumentList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDocumentList", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eOperationWithDefaultsOutput_defaultDocumentList})
-var sOperationWithDefaultsOutput_defaultNullDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultNullDocument", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eOperationWithDefaultsOutput_defaultNullDocument})
-var sOperationWithDefaultsOutput_defaultTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationWithDefaultsOutput_defaultTimestamp})
-var sOperationWithDefaultsOutput_defaultBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eOperationWithDefaultsOutput_defaultBlob})
-var sOperationWithDefaultsOutput_defaultByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultByte", ID: &pByte, Type: smithy.ShapeTypeByte, Ext: &eOperationWithDefaultsOutput_defaultByte})
-var sOperationWithDefaultsOutput_defaultShort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultShort", ID: &pShort, Type: smithy.ShapeTypeShort, Ext: &eOperationWithDefaultsOutput_defaultShort})
-var sOperationWithDefaultsOutput_defaultInteger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultInteger", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eOperationWithDefaultsOutput_defaultInteger})
-var sOperationWithDefaultsOutput_defaultLong = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLong", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eOperationWithDefaultsOutput_defaultLong})
-var sOperationWithDefaultsOutput_defaultFloat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultFloat", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eOperationWithDefaultsOutput_defaultFloat})
-var sOperationWithDefaultsOutput_defaultDouble = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDouble", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eOperationWithDefaultsOutput_defaultDouble})
-var sOperationWithDefaultsOutput_defaultMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultMap", ID: &i_TestStringMap, Members: &m_TestStringMap, Type: smithy.ShapeTypeMap, Ext: &eOperationWithDefaultsOutput_defaultMap})
-var sOperationWithDefaultsOutput_defaultEnum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultEnum", ID: &iTestEnum, Members: &mTestEnum, Type: smithy.ShapeTypeEnum, Ext: &eOperationWithDefaultsOutput_defaultEnum})
-var sOperationWithDefaultsOutput_defaultIntEnum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultIntEnum", ID: &i_TestIntEnum, Members: &m_TestIntEnum, Type: smithy.ShapeTypeIntEnum, Ext: &eOperationWithDefaultsOutput_defaultIntEnum})
-var sOperationWithDefaultsOutput_emptyString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emptyString", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperationWithDefaultsOutput_emptyString})
-var sOperationWithDefaultsOutput_falseBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "falseBoolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOperationWithDefaultsOutput_falseBoolean})
-var sOperationWithDefaultsOutput_emptyBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emptyBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eOperationWithDefaultsOutput_emptyBlob})
-var sOperationWithDefaultsOutput_zeroByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroByte", ID: &pByte, Type: smithy.ShapeTypeByte, Ext: &eOperationWithDefaultsOutput_zeroByte})
-var sOperationWithDefaultsOutput_zeroShort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroShort", ID: &pShort, Type: smithy.ShapeTypeShort, Ext: &eOperationWithDefaultsOutput_zeroShort})
-var sOperationWithDefaultsOutput_zeroInteger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroInteger", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eOperationWithDefaultsOutput_zeroInteger})
-var sOperationWithDefaultsOutput_zeroLong = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroLong", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eOperationWithDefaultsOutput_zeroLong})
-var sOperationWithDefaultsOutput_zeroFloat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroFloat", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eOperationWithDefaultsOutput_zeroFloat})
-var sOperationWithDefaultsOutput_zeroDouble = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zeroDouble", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eOperationWithDefaultsOutput_zeroDouble})
-var sOperationWithNestedStructureInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithNestedStructureInput, Members: &mOperationWithNestedStructureInput, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithNestedStructureInput})
-var sOperationWithNestedStructureInput_topLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topLevel", ID: &iTopLevel, Members: &mTopLevel, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithNestedStructureInput_topLevel})
-var sOperationWithNestedStructureOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithNestedStructureOutput, Members: &mOperationWithNestedStructureOutput, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithNestedStructureOutput})
-var sOperationWithNestedStructureOutput_dialog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialog", ID: &iDialog, Members: &mDialog, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithNestedStructureOutput_dialog})
-var sOperationWithNestedStructureOutput_dialogList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogList", ID: &i_DialogList, Members: &m_DialogList, Type: smithy.ShapeTypeList, Ext: &eOperationWithNestedStructureOutput_dialogList})
-var sOperationWithNestedStructureOutput_dialogMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogMap", ID: &i_DialogMap, Members: &m_DialogMap, Type: smithy.ShapeTypeMap, Ext: &eOperationWithNestedStructureOutput_dialogMap})
-var sOperationWithRequiredMembersOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithRequiredMembersOutput, Members: &mOperationWithRequiredMembersOutput, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithRequiredMembersOutput})
-var sOperationWithRequiredMembersOutput_requiredString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredString", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperationWithRequiredMembersOutput_requiredString})
-var sOperationWithRequiredMembersOutput_requiredBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredBoolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOperationWithRequiredMembersOutput_requiredBoolean})
-var sOperationWithRequiredMembersOutput_requiredList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredList", ID: &i_RequiredStringList, Members: &m_RequiredStringList, Type: smithy.ShapeTypeList, Ext: &eOperationWithRequiredMembersOutput_requiredList})
-var sOperationWithRequiredMembersOutput_requiredTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationWithRequiredMembersOutput_requiredTimestamp})
-var sOperationWithRequiredMembersOutput_requiredBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eOperationWithRequiredMembersOutput_requiredBlob})
-var sOperationWithRequiredMembersOutput_requiredByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredByte", ID: &pByte, Type: smithy.ShapeTypeByte, Ext: &eOperationWithRequiredMembersOutput_requiredByte})
-var sOperationWithRequiredMembersOutput_requiredShort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredShort", ID: &pShort, Type: smithy.ShapeTypeShort, Ext: &eOperationWithRequiredMembersOutput_requiredShort})
-var sOperationWithRequiredMembersOutput_requiredInteger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredInteger", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eOperationWithRequiredMembersOutput_requiredInteger})
-var sOperationWithRequiredMembersOutput_requiredLong = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredLong", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eOperationWithRequiredMembersOutput_requiredLong})
-var sOperationWithRequiredMembersOutput_requiredFloat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredFloat", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eOperationWithRequiredMembersOutput_requiredFloat})
-var sOperationWithRequiredMembersOutput_requiredDouble = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredDouble", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eOperationWithRequiredMembersOutput_requiredDouble})
-var sOperationWithRequiredMembersOutput_requiredMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredMap", ID: &i_RequiredStringMap, Members: &m_RequiredStringMap, Type: smithy.ShapeTypeMap, Ext: &eOperationWithRequiredMembersOutput_requiredMap})
-var sOperationWithRequiredMembersWithDefaultsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationWithRequiredMembersWithDefaultsOutput, Members: &mOperationWithRequiredMembersWithDefaultsOutput, Type: smithy.ShapeTypeStructure, Ext: &eOperationWithRequiredMembersWithDefaultsOutput})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredString", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredString})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredBoolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredBoolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredBoolean})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredList", ID: &i_RequiredStringList, Members: &m_RequiredStringList, Type: smithy.ShapeTypeList, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredList})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredBlob})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredByte", ID: &pByte, Type: smithy.ShapeTypeByte, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredByte})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredShort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredShort", ID: &pShort, Type: smithy.ShapeTypeShort, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredShort})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredInteger = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredInteger", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredInteger})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredLong = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredLong", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredLong})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredFloat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredFloat", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredFloat})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredDouble = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredDouble", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredDouble})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredMap", ID: &i_RequiredStringMap, Members: &m_RequiredStringMap, Type: smithy.ShapeTypeMap, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredMap})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredEnum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredEnum", ID: &iRequiredEnum, Members: &mRequiredEnum, Type: smithy.ShapeTypeEnum, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredEnum})
-var sOperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredIntEnum", ID: &i_RequiredIntEnum, Members: &m_RequiredIntEnum, Type: smithy.ShapeTypeIntEnum, Ext: &eOperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum})
-var sPutWithContentEncodingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutWithContentEncodingInput, Members: &mPutWithContentEncodingInput, Type: smithy.ShapeTypeStructure, Ext: &ePutWithContentEncodingInput})
-var sPutWithContentEncodingInput_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &pString, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &ePutWithContentEncodingInput_encoding})
-var sPutWithContentEncodingInput_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutWithContentEncodingInput_data})
-var sSimpleScalarPropertiesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSimpleScalarPropertiesInput, Members: &mSimpleScalarPropertiesInput, Type: smithy.ShapeTypeStructure, Ext: &eSimpleScalarPropertiesInput})
-var sSimpleScalarPropertiesInput_floatValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "floatValue", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eSimpleScalarPropertiesInput_floatValue})
-var sSimpleScalarPropertiesInput_doubleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "doubleValue", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSimpleScalarPropertiesInput_doubleValue})
-var sSimpleScalarPropertiesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSimpleScalarPropertiesOutput, Members: &mSimpleScalarPropertiesOutput, Type: smithy.ShapeTypeStructure, Ext: &eSimpleScalarPropertiesOutput})
-var sSimpleScalarPropertiesOutput_floatValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "floatValue", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eSimpleScalarPropertiesOutput_floatValue})
-var sSimpleScalarPropertiesOutput_doubleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "doubleValue", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSimpleScalarPropertiesOutput_doubleValue})
+var sIgC3 = s(&iIgC3, nil, nil, kO, &eIgC3)
+var suZNR = s(&iuZNR, nil, nil, kO, &euZNR)
+var seVk3 = s(&ieVk3, nil, nil, kO, &eeVk3)
+var sZKrk = s(&iZKrk, nil, nil, kO, &eZKrk)
+var ssYn0 = s(&isYn0, nil, nil, kO, &esYn0)
+var sQyNu = s(&iQyNu, nil, nil, kO, &eQyNu)
+var sUNDM = s(&iUNDM, nil, nil, kO, &eUNDM)
+var sdLqU = s(&idLqU, nil, nil, kO, &edLqU)
+var sctFi = s(&ictFi, nil, nil, kO, &ectFi)
+var s18nk = s(&i18nk, nil, nil, kO, &e18nk)
+var spxrD = s(&ipxrD, nil, nil, kO, &epxrD)
+var sg7WX = s(&ig7WX, nil, nil, kO, &eg7WX)
+var sfrRs = s(&ifrRs, nil, nil, kO, &efrRs)
+var szmqq = s(&izmqq, nil, nil, kO, &ezmqq)
+var shZZg = s(&ihZZg, nil, nil, kO, &ehZZg)
+var s5Ejt = s(&i5Ejt, nil, nil, kO, &e5Ejt)
+var stTiT = s(&itTiT, nil, nil, kV, &etTiT)
+var s80Qj = s(&i80Qj, &m80Qj, nil, kT, &e80Qj)
+var sYxXi = f("member", &pInteger, nil, nil, ki, &eYxXi)
+var s6mmy = s(&i6mmy, &m6mmy, &t1, kT, &e6mmy)
+var sCKSw = f("TopLevel", &pString, nil, nil, ks, &eCKSw)
+var slpvQ = f("Nested", &ia16B, &ma16B, nil, kT, &elpvQ)
+var sa16B = s(&ia16B, &ma16B, nil, kT, &ea16B)
+var sZpul = f("Foo", &pString, nil, &t2, ks, &eZpul)
+var sX7JR = s(&iX7JR, &mX7JR, nil, kT, &eX7JR)
+var s14rA = f("defaultString", &pString, nil, nil, ks, &e14rA)
+var s9FzZ = f("defaultBoolean", &pBoolean, nil, nil, kz, &e9FzZ)
+var sa7Gv = f("defaultList", &iJSTQ, &mJSTQ, nil, kL, &ea7Gv)
+var sgkEy = f("defaultDocumentMap", &pDocument, nil, nil, kd, &egkEy)
+var sUnn1 = f("defaultDocumentString", &pDocument, nil, nil, kd, &eUnn1)
+var slwUQ = f("defaultDocumentBoolean", &pDocument, nil, nil, kd, &elwUQ)
+var s9gjl = f("defaultDocumentList", &pDocument, nil, nil, kd, &e9gjl)
+var s7OdW = f("defaultNullDocument", &pDocument, nil, nil, kd, &e7OdW)
+var sxGzA = f("defaultTimestamp", &pTimestamp, nil, nil, kt, &exGzA)
+var swNTX = f("defaultBlob", &pBlob, nil, nil, kb, &ewNTX)
+var sgjyu = f("defaultByte", &pByte, nil, nil, ky, &egjyu)
+var sI8RU = f("defaultShort", &pShort, nil, nil, kh, &eI8RU)
+var sjyPz = f("defaultInteger", &pInteger, nil, nil, ki, &ejyPz)
+var sIQAs = f("defaultLong", &pLong, nil, nil, kl, &eIQAs)
+var sXIzQ = f("defaultFloat", &pFloat, nil, nil, kf, &eXIzQ)
+var sr4Hd = f("defaultDouble", &pDouble, nil, nil, kx, &er4Hd)
+var smWYY = f("defaultMap", &iC9jJ, &mC9jJ, nil, kM, &emWYY)
+var sYKnf = f("defaultEnum", &ilySq, &mlySq, nil, ke, &eYKnf)
+var sTj8p = f("defaultIntEnum", &iBDd6, &mBDd6, nil, kn, &eTj8p)
+var sUHG9 = f("emptyString", &pString, nil, nil, ks, &eUHG9)
+var szxCR = f("falseBoolean", &pBoolean, nil, nil, kz, &ezxCR)
+var skgnX = f("emptyBlob", &pBlob, nil, nil, kb, &ekgnX)
+var sInYc = f("zeroByte", &pByte, nil, nil, ky, &eInYc)
+var sQJzt = f("zeroShort", &pShort, nil, nil, kh, &eQJzt)
+var szALZ = f("zeroInteger", &pInteger, nil, nil, ki, &ezALZ)
+var srptH = f("zeroLong", &pLong, nil, nil, kl, &erptH)
+var sa30B = f("zeroFloat", &pFloat, nil, nil, kf, &ea30B)
+var seQlh = f("zeroDouble", &pDouble, nil, nil, kx, &eeQlh)
+var sphtH = s(&iphtH, &mphtH, nil, kT, &ephtH)
+var sHwvA = f("language", &pString, nil, nil, ks, &eHwvA)
+var sGqyp = f("greeting", &pString, nil, nil, ks, &eGqyp)
+var skjvc = f("farewell", &iArQV, &mArQV, nil, kT, &ekjvc)
+var sSWU9 = s(&iSWU9, &mSWU9, nil, kL, &eSWU9)
+var synTr = f("member", &iphtH, &mphtH, nil, kT, &eynTr)
+var sAnam = s(&iAnam, &mAnam, nil, kM, &eAnam)
+var s5Rg5 = f("key", &pString, nil, nil, ks, &e5Rg5)
+var stCyb = f("value", &iphtH, &mphtH, nil, kT, &etCyb)
+var sArQV = s(&iArQV, &mArQV, nil, kT, &eArQV)
+var sRNS4 = f("phrase", &pString, nil, nil, ks, &eRNS4)
+var soQtU = s(&ioQtU, nil, &t3, kT, &eoQtU)
+var sJDsd = s(&iJDsd, &mJDsd, &t1, kT, &eJDsd)
+var svRHC = f("Message", &pString, nil, nil, ks, &evRHC)
+var sp4wv = s(&ip4wv, &mp4wv, nil, kU, &ep4wv)
+var sdVZI = f("stringValue", &pString, nil, nil, ks, &edVZI)
+var sFGSo = f("booleanValue", &pBoolean, nil, nil, kz, &eFGSo)
+var sHWHs = f("numberValue", &pInteger, nil, nil, ki, &eHWHs)
+var sJlg1 = f("blobValue", &pBlob, nil, nil, kb, &eJlg1)
+var s5SJx = f("timestampValue", &pTimestamp, nil, nil, kt, &e5SJx)
+var sUX7o = f("enumValue", &iSXlI, &mSXlI, nil, ke, &eUX7o)
+var sBBn7 = f("intEnumValue", &ioQc3, &moQc3, nil, kn, &eBBn7)
+var slxPC = f("listValue", &i8AwC, &m8AwC, nil, kL, &elxPC)
+var sU38a = f("mapValue", &i5fqj, &m5fqj, nil, kM, &eU38a)
+var siMn7 = f("structureValue", &imeJC, &mmeJC, nil, kT, &eiMn7)
+var sHnaO = s(&iHnaO, &mHnaO, nil, ke, &eHnaO)
+var soxae = f("FOO", &pUnit, nil, nil, kT, &eoxae)
+var sgrZA = f("BAR", &pUnit, nil, nil, kT, &egrZA)
+var sv4Td = f("BAZ", &pUnit, nil, nil, kT, &ev4Td)
+var s5U8s = s(&i5U8s, &m5U8s, nil, kn, &e5U8s)
+var sXSEh = f("ONE", &pUnit, nil, nil, kT, &eXSEh)
+var sjnoE = f("TWO", &pUnit, nil, nil, kT, &ejnoE)
+var sJgWm = s(&iJgWm, &mJgWm, nil, kL, &eJgWm)
+var sPxqo = f("member", &pString, nil, nil, ks, &ePxqo)
+var sNC88 = s(&iNC88, &mNC88, nil, kM, &eNC88)
+var sJaTT = f("key", &pString, nil, nil, ks, &eJaTT)
+var ss2p8 = f("value", &pString, nil, nil, ks, &es2p8)
+var slySq = s(&ilySq, &mlySq, nil, ke, &elySq)
+var sjUjW = f("FOO", &pUnit, nil, nil, kT, &ejUjW)
+var sTD25 = f("BAR", &pUnit, nil, nil, kT, &eTD25)
+var s8MXt = f("BAZ", &pUnit, nil, nil, kT, &e8MXt)
+var sBDd6 = s(&iBDd6, &mBDd6, nil, kn, &eBDd6)
+var sHzJ0 = f("ONE", &pUnit, nil, nil, kT, &eHzJ0)
+var s33NC = f("TWO", &pUnit, nil, nil, kT, &e33NC)
+var sJSTQ = s(&iJSTQ, &mJSTQ, nil, kL, &eJSTQ)
+var sTr4D = f("member", &pString, nil, nil, ks, &eTr4D)
+var sC9jJ = s(&iC9jJ, &mC9jJ, nil, kM, &eC9jJ)
+var sTv8O = f("key", &pString, nil, nil, ks, &eTv8O)
+var stAQ5 = f("value", &pString, nil, nil, ks, &etAQ5)
+var sDLzK = s(&iDLzK, &mDLzK, nil, kT, &eDLzK)
+var sniit = f("dialog", &iphtH, &mphtH, nil, kT, &eniit)
+var s6vYa = f("dialogList", &iSWU9, &mSWU9, nil, kL, &e6vYa)
+var sXOlq = f("dialogMap", &iAnam, &mAnam, nil, kM, &eXOlq)
+var sSXlI = s(&iSXlI, &mSXlI, nil, ke, &eSXlI)
+var sY1Lv = f("FOO", &pUnit, nil, nil, kT, &eY1Lv)
+var s68IA = f("BAZ", &pUnit, nil, nil, kT, &e68IA)
+var sSICO = f("BAR", &pUnit, nil, nil, kT, &eSICO)
+var sacPN = f("ONE", &pUnit, nil, nil, kT, &eacPN)
+var s0L1Z = f("ZERO", &pUnit, nil, nil, kT, &e0L1Z)
+var smeJC = s(&imeJC, &mmeJC, nil, kT, &emeJC)
+var shcqu = f("hi", &pString, nil, nil, ks, &ehcqu)
+var soQc3 = s(&ioQc3, &moQc3, nil, kn, &eoQc3)
+var s6oA8 = f("A", &pUnit, nil, nil, kT, &e6oA8)
+var skq2P = f("B", &pUnit, nil, nil, kT, &ekq2P)
+var sMW15 = f("C", &pUnit, nil, nil, kT, &eMW15)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var s2lUQ = s(&i2lUQ, &m2lUQ, nil, kT, &e2lUQ)
+var sRfnH = f("value", &pInteger, nil, nil, ki, &eRfnH)
+var sQcCF = s(&iQcCF, nil, nil, kT, &eQcCF)
+var s6rJu = s(&i6rJu, nil, nil, kT, &e6rJu)
+var sd3WG = s(&id3WG, nil, nil, kT, &ed3WG)
+var soR5A = s(&ioR5A, &moR5A, nil, kT, &eoR5A)
+var sjIKl = f("label", &pString, nil, &t4, ks, &ejIKl)
+var sT9XF = s(&iT9XF, &mT9XF, nil, kT, &eT9XF)
+var s2lMA = f("greeting", &pString, nil, nil, ks, &e2lMA)
+var sl7Z1 = s(&il7Z1, &ml7Z1, nil, kT, &el7Z1)
+var sLFdX = f("greeting", &pString, nil, nil, ks, &eLFdX)
+var sDHgm = s(&iDHgm, &mDHgm, nil, kT, &eDHgm)
+var sHDui = f("contents", &ip4wv, &mp4wv, nil, kU, &eHDui)
+var srnOx = s(&irnOx, &mrnOx, nil, kT, &ernOx)
+var sgGX5 = f("contents", &ip4wv, &mp4wv, nil, kU, &egGX5)
+var sKvkQ = s(&iKvkQ, nil, nil, kT, &eKvkQ)
+var sAg0E = s(&iAg0E, &mAg0E, nil, kT, &eAg0E)
+var sosPq = f("defaults", &iX7JR, &mX7JR, nil, kT, &eosPq)
+var snRkw = f("clientOptionalDefaults", &i80Qj, &m80Qj, nil, kT, &enRkw)
+var s1Ggg = f("topLevelDefault", &pString, nil, nil, ks, &e1Ggg)
+var sTLcA = f("otherTopLevelDefault", &pInteger, nil, nil, ki, &eTLcA)
+var sXabP = s(&iXabP, &mXabP, nil, kT, &eXabP)
+var sfTPI = f("defaultString", &pString, nil, nil, ks, &efTPI)
+var sPHj5 = f("defaultBoolean", &pBoolean, nil, nil, kz, &ePHj5)
+var sk5GS = f("defaultList", &iJSTQ, &mJSTQ, nil, kL, &ek5GS)
+var sJ5LL = f("defaultDocumentMap", &pDocument, nil, nil, kd, &eJ5LL)
+var s5ujh = f("defaultDocumentString", &pDocument, nil, nil, kd, &e5ujh)
+var siH3Y = f("defaultDocumentBoolean", &pDocument, nil, nil, kd, &eiH3Y)
+var sqeE2 = f("defaultDocumentList", &pDocument, nil, nil, kd, &eqeE2)
+var smxlm = f("defaultNullDocument", &pDocument, nil, nil, kd, &emxlm)
+var sMWJS = f("defaultTimestamp", &pTimestamp, nil, nil, kt, &eMWJS)
+var s4kCT = f("defaultBlob", &pBlob, nil, nil, kb, &e4kCT)
+var sRcun = f("defaultByte", &pByte, nil, nil, ky, &eRcun)
+var shLRE = f("defaultShort", &pShort, nil, nil, kh, &ehLRE)
+var sBhkR = f("defaultInteger", &pInteger, nil, nil, ki, &eBhkR)
+var ssPKN = f("defaultLong", &pLong, nil, nil, kl, &esPKN)
+var sgUGq = f("defaultFloat", &pFloat, nil, nil, kf, &egUGq)
+var sV1m6 = f("defaultDouble", &pDouble, nil, nil, kx, &eV1m6)
+var srkY1 = f("defaultMap", &iC9jJ, &mC9jJ, nil, kM, &erkY1)
+var s5afP = f("defaultEnum", &ilySq, &mlySq, nil, ke, &e5afP)
+var s3wnl = f("defaultIntEnum", &iBDd6, &mBDd6, nil, kn, &e3wnl)
+var s2HlS = f("emptyString", &pString, nil, nil, ks, &e2HlS)
+var sZsGI = f("falseBoolean", &pBoolean, nil, nil, kz, &eZsGI)
+var sygWZ = f("emptyBlob", &pBlob, nil, nil, kb, &eygWZ)
+var s0unx = f("zeroByte", &pByte, nil, nil, ky, &e0unx)
+var sXayS = f("zeroShort", &pShort, nil, nil, kh, &eXayS)
+var sl2dH = f("zeroInteger", &pInteger, nil, nil, ki, &el2dH)
+var sitpy = f("zeroLong", &pLong, nil, nil, kl, &eitpy)
+var s4ks2 = f("zeroFloat", &pFloat, nil, nil, kf, &e4ks2)
+var sL5o2 = f("zeroDouble", &pDouble, nil, nil, kx, &eL5o2)
+var sRHDu = s(&iRHDu, &mRHDu, nil, kT, &eRHDu)
+var sEZ5B = f("topLevel", &iDLzK, &mDLzK, nil, kT, &eEZ5B)
+var syLF8 = s(&iyLF8, &myLF8, nil, kT, &eyLF8)
+var sRz9O = f("dialog", &iphtH, &mphtH, nil, kT, &eRz9O)
+var shIS4 = f("dialogList", &iSWU9, &mSWU9, nil, kL, &ehIS4)
+var szfxJ = f("dialogMap", &iAnam, &mAnam, nil, kM, &ezfxJ)
+var sPmoF = s(&iPmoF, &mPmoF, nil, kT, &ePmoF)
+var siftl = f("requiredString", &pString, nil, nil, ks, &eiftl)
+var sI2aX = f("requiredBoolean", &pBoolean, nil, nil, kz, &eI2aX)
+var sJC6V = f("requiredList", &iJgWm, &mJgWm, nil, kL, &eJC6V)
+var ssEkX = f("requiredTimestamp", &pTimestamp, nil, nil, kt, &esEkX)
+var s000a = f("requiredBlob", &pBlob, nil, nil, kb, &e000a)
+var sapfM = f("requiredByte", &pByte, nil, nil, ky, &eapfM)
+var syDZM = f("requiredShort", &pShort, nil, nil, kh, &eyDZM)
+var sL8FE = f("requiredInteger", &pInteger, nil, nil, ki, &eL8FE)
+var sCdOv = f("requiredLong", &pLong, nil, nil, kl, &eCdOv)
+var sdx78 = f("requiredFloat", &pFloat, nil, nil, kf, &edx78)
+var stvuZ = f("requiredDouble", &pDouble, nil, nil, kx, &etvuZ)
+var saeBR = f("requiredMap", &iNC88, &mNC88, nil, kM, &eaeBR)
+var ssRcY = s(&isRcY, &msRcY, nil, kT, &esRcY)
+var s6UjG = f("requiredString", &pString, nil, nil, ks, &e6UjG)
+var slPdX = f("requiredBoolean", &pBoolean, nil, nil, kz, &elPdX)
+var sIJd6 = f("requiredList", &iJgWm, &mJgWm, nil, kL, &eIJd6)
+var s9ZZg = f("requiredTimestamp", &pTimestamp, nil, nil, kt, &e9ZZg)
+var sSI4w = f("requiredBlob", &pBlob, nil, nil, kb, &eSI4w)
+var s2Ln0 = f("requiredByte", &pByte, nil, nil, ky, &e2Ln0)
+var skeVq = f("requiredShort", &pShort, nil, nil, kh, &ekeVq)
+var sZ00C = f("requiredInteger", &pInteger, nil, nil, ki, &eZ00C)
+var snBdS = f("requiredLong", &pLong, nil, nil, kl, &enBdS)
+var s6VF8 = f("requiredFloat", &pFloat, nil, nil, kf, &e6VF8)
+var sDAin = f("requiredDouble", &pDouble, nil, nil, kx, &eDAin)
+var suHG5 = f("requiredMap", &iNC88, &mNC88, nil, kM, &euHG5)
+var syjtx = f("requiredEnum", &iHnaO, &mHnaO, nil, ke, &eyjtx)
+var sQ8it = f("requiredIntEnum", &i5U8s, &m5U8s, nil, kn, &eQ8it)
+var sCiw6 = s(&iCiw6, &mCiw6, nil, kT, &eCiw6)
+var srNSf = f("encoding", &pString, nil, &t5, ks, &erNSf)
+var sSdxk = f("data", &pString, nil, nil, ks, &eSdxk)
+var sJEOU = s(&iJEOU, &mJEOU, nil, kT, &eJEOU)
+var sFURD = f("floatValue", &pFloat, nil, nil, kf, &eFURD)
+var swX9s = f("doubleValue", &pDouble, nil, nil, kx, &ewX9s)
+var srkqL = s(&irkqL, &mrkqL, nil, kT, &erkqL)
+var sKTON = f("floatValue", &pFloat, nil, nil, kf, &eKTON)
+var skpB7 = f("doubleValue", &pDouble, nil, nil, kx, &ekpB7)
 
-var ContentTypeParameters = &sContentTypeParameters
+var ContentTypeParameters = &sIgC3
 
-var EmptyInputAndEmptyOutput = &sEmptyInputAndEmptyOutput
+var EmptyInputAndEmptyOutput = &suZNR
 
-var EndpointOperation = &sEndpointOperation
+var EndpointOperation = &seVk3
 
-var EndpointWithHostLabelOperation = &sEndpointWithHostLabelOperation
+var EndpointWithHostLabelOperation = &sZKrk
 
-var GreetingWithErrors = &sGreetingWithErrors
+var GreetingWithErrors = &ssYn0
 
-var HostWithPathOperation = &sHostWithPathOperation
+var HostWithPathOperation = &sQyNu
 
-var JsonUnions = &sJsonUnions
+var JsonUnions = &sUNDM
 
-var NoInputAndNoOutput = &sNoInputAndNoOutput
+var NoInputAndNoOutput = &sdLqU
 
-var NoInputAndOutput = &sNoInputAndOutput
+var NoInputAndOutput = &sctFi
 
-var OperationWithDefaults = &sOperationWithDefaults
+var OperationWithDefaults = &s18nk
 
-var OperationWithNestedStructure = &sOperationWithNestedStructure
+var OperationWithNestedStructure = &spxrD
 
-var OperationWithRequiredMembers = &sOperationWithRequiredMembers
+var OperationWithRequiredMembers = &sg7WX
 
-var OperationWithRequiredMembersWithDefaults = &sOperationWithRequiredMembersWithDefaults
+var OperationWithRequiredMembersWithDefaults = &sfrRs
 
-var PutWithContentEncoding = &sPutWithContentEncoding
+var PutWithContentEncoding = &szmqq
 
-var QueryIncompatibleOperation = &sQueryIncompatibleOperation
+var QueryIncompatibleOperation = &shZZg
 
-var SimpleScalarProperties = &sSimpleScalarProperties
+var SimpleScalarProperties = &s5Ejt
 
-var _JsonRpc10 = &s_JsonRpc10
+var _JsonRpc10 = &stTiT
 
-var ClientOptionalDefaults = &sClientOptionalDefaults
-var ClientOptionalDefaults_member = &sClientOptionalDefaults_member
+var ClientOptionalDefaults = &s80Qj
+var ClientOptionalDefaults_member = &sYxXi
 
-var ComplexError = &sComplexError
-var ComplexError_TopLevel = &sComplexError_TopLevel
-var ComplexError_Nested = &sComplexError_Nested
+var ComplexError = &s6mmy
+var ComplexError_TopLevel = &sCKSw
+var ComplexError_Nested = &slpvQ
 
-var ComplexNestedErrorData = &sComplexNestedErrorData
-var ComplexNestedErrorData_Foo = &sComplexNestedErrorData_Foo
+var ComplexNestedErrorData = &sa16B
+var ComplexNestedErrorData_Foo = &sZpul
 
-var Defaults = &sDefaults
-var Defaults_defaultString = &sDefaults_defaultString
-var Defaults_defaultBoolean = &sDefaults_defaultBoolean
-var Defaults_defaultList = &sDefaults_defaultList
-var Defaults_defaultDocumentMap = &sDefaults_defaultDocumentMap
-var Defaults_defaultDocumentString = &sDefaults_defaultDocumentString
-var Defaults_defaultDocumentBoolean = &sDefaults_defaultDocumentBoolean
-var Defaults_defaultDocumentList = &sDefaults_defaultDocumentList
-var Defaults_defaultNullDocument = &sDefaults_defaultNullDocument
-var Defaults_defaultTimestamp = &sDefaults_defaultTimestamp
-var Defaults_defaultBlob = &sDefaults_defaultBlob
-var Defaults_defaultByte = &sDefaults_defaultByte
-var Defaults_defaultShort = &sDefaults_defaultShort
-var Defaults_defaultInteger = &sDefaults_defaultInteger
-var Defaults_defaultLong = &sDefaults_defaultLong
-var Defaults_defaultFloat = &sDefaults_defaultFloat
-var Defaults_defaultDouble = &sDefaults_defaultDouble
-var Defaults_defaultMap = &sDefaults_defaultMap
-var Defaults_defaultEnum = &sDefaults_defaultEnum
-var Defaults_defaultIntEnum = &sDefaults_defaultIntEnum
-var Defaults_emptyString = &sDefaults_emptyString
-var Defaults_falseBoolean = &sDefaults_falseBoolean
-var Defaults_emptyBlob = &sDefaults_emptyBlob
-var Defaults_zeroByte = &sDefaults_zeroByte
-var Defaults_zeroShort = &sDefaults_zeroShort
-var Defaults_zeroInteger = &sDefaults_zeroInteger
-var Defaults_zeroLong = &sDefaults_zeroLong
-var Defaults_zeroFloat = &sDefaults_zeroFloat
-var Defaults_zeroDouble = &sDefaults_zeroDouble
+var Defaults = &sX7JR
+var Defaults_defaultString = &s14rA
+var Defaults_defaultBoolean = &s9FzZ
+var Defaults_defaultList = &sa7Gv
+var Defaults_defaultDocumentMap = &sgkEy
+var Defaults_defaultDocumentString = &sUnn1
+var Defaults_defaultDocumentBoolean = &slwUQ
+var Defaults_defaultDocumentList = &s9gjl
+var Defaults_defaultNullDocument = &s7OdW
+var Defaults_defaultTimestamp = &sxGzA
+var Defaults_defaultBlob = &swNTX
+var Defaults_defaultByte = &sgjyu
+var Defaults_defaultShort = &sI8RU
+var Defaults_defaultInteger = &sjyPz
+var Defaults_defaultLong = &sIQAs
+var Defaults_defaultFloat = &sXIzQ
+var Defaults_defaultDouble = &sr4Hd
+var Defaults_defaultMap = &smWYY
+var Defaults_defaultEnum = &sYKnf
+var Defaults_defaultIntEnum = &sTj8p
+var Defaults_emptyString = &sUHG9
+var Defaults_falseBoolean = &szxCR
+var Defaults_emptyBlob = &skgnX
+var Defaults_zeroByte = &sInYc
+var Defaults_zeroShort = &sQJzt
+var Defaults_zeroInteger = &szALZ
+var Defaults_zeroLong = &srptH
+var Defaults_zeroFloat = &sa30B
+var Defaults_zeroDouble = &seQlh
 
-var Dialog = &sDialog
-var Dialog_language = &sDialog_language
-var Dialog_greeting = &sDialog_greeting
-var Dialog_farewell = &sDialog_farewell
+var Dialog = &sphtH
+var Dialog_language = &sHwvA
+var Dialog_greeting = &sGqyp
+var Dialog_farewell = &skjvc
 
-var _DialogList = &s_DialogList
-var _DialogList_member = &s_DialogList_member
+var _DialogList = &sSWU9
+var _DialogList_member = &synTr
 
-var _DialogMap = &s_DialogMap
-var _DialogMap_key = &s_DialogMap_key
-var _DialogMap_value = &s_DialogMap_value
+var _DialogMap = &sAnam
+var _DialogMap_key = &s5Rg5
+var _DialogMap_value = &stCyb
 
-var Farewell = &sFarewell
-var Farewell_phrase = &sFarewell_phrase
+var Farewell = &sArQV
+var Farewell_phrase = &sRNS4
 
-var FooError = &sFooError
+var FooError = &soQtU
 
-var InvalidGreeting = &sInvalidGreeting
-var InvalidGreeting_Message = &sInvalidGreeting_Message
+var InvalidGreeting = &sJDsd
+var InvalidGreeting_Message = &svRHC
 
-var MyUnion = &sMyUnion
-var MyUnion_stringValue = &sMyUnion_stringValue
-var MyUnion_booleanValue = &sMyUnion_booleanValue
-var MyUnion_numberValue = &sMyUnion_numberValue
-var MyUnion_blobValue = &sMyUnion_blobValue
-var MyUnion_timestampValue = &sMyUnion_timestampValue
-var MyUnion_enumValue = &sMyUnion_enumValue
-var MyUnion_intEnumValue = &sMyUnion_intEnumValue
-var MyUnion_listValue = &sMyUnion_listValue
-var MyUnion_mapValue = &sMyUnion_mapValue
-var MyUnion_structureValue = &sMyUnion_structureValue
+var MyUnion = &sp4wv
+var MyUnion_stringValue = &sdVZI
+var MyUnion_booleanValue = &sFGSo
+var MyUnion_numberValue = &sHWHs
+var MyUnion_blobValue = &sJlg1
+var MyUnion_timestampValue = &s5SJx
+var MyUnion_enumValue = &sUX7o
+var MyUnion_intEnumValue = &sBBn7
+var MyUnion_listValue = &slxPC
+var MyUnion_mapValue = &sU38a
+var MyUnion_structureValue = &siMn7
 
-var RequiredEnum = &sRequiredEnum
-var RequiredEnum_FOO = &sRequiredEnum_FOO
-var RequiredEnum_BAR = &sRequiredEnum_BAR
-var RequiredEnum_BAZ = &sRequiredEnum_BAZ
+var RequiredEnum = &sHnaO
+var RequiredEnum_FOO = &soxae
+var RequiredEnum_BAR = &sgrZA
+var RequiredEnum_BAZ = &sv4Td
 
-var _RequiredIntEnum = &s_RequiredIntEnum
-var _RequiredIntEnum_ONE = &s_RequiredIntEnum_ONE
-var _RequiredIntEnum_TWO = &s_RequiredIntEnum_TWO
+var _RequiredIntEnum = &s5U8s
+var _RequiredIntEnum_ONE = &sXSEh
+var _RequiredIntEnum_TWO = &sjnoE
 
-var _RequiredStringList = &s_RequiredStringList
-var _RequiredStringList_member = &s_RequiredStringList_member
+var _RequiredStringList = &sJgWm
+var _RequiredStringList_member = &sPxqo
 
-var _RequiredStringMap = &s_RequiredStringMap
-var _RequiredStringMap_key = &s_RequiredStringMap_key
-var _RequiredStringMap_value = &s_RequiredStringMap_value
+var _RequiredStringMap = &sNC88
+var _RequiredStringMap_key = &sJaTT
+var _RequiredStringMap_value = &ss2p8
 
-var TestEnum = &sTestEnum
-var TestEnum_FOO = &sTestEnum_FOO
-var TestEnum_BAR = &sTestEnum_BAR
-var TestEnum_BAZ = &sTestEnum_BAZ
+var TestEnum = &slySq
+var TestEnum_FOO = &sjUjW
+var TestEnum_BAR = &sTD25
+var TestEnum_BAZ = &s8MXt
 
-var _TestIntEnum = &s_TestIntEnum
-var _TestIntEnum_ONE = &s_TestIntEnum_ONE
-var _TestIntEnum_TWO = &s_TestIntEnum_TWO
+var _TestIntEnum = &sBDd6
+var _TestIntEnum_ONE = &sHzJ0
+var _TestIntEnum_TWO = &s33NC
 
-var _TestStringList = &s_TestStringList
-var _TestStringList_member = &s_TestStringList_member
+var _TestStringList = &sJSTQ
+var _TestStringList_member = &sTr4D
 
-var _TestStringMap = &s_TestStringMap
-var _TestStringMap_key = &s_TestStringMap_key
-var _TestStringMap_value = &s_TestStringMap_value
+var _TestStringMap = &sC9jJ
+var _TestStringMap_key = &sTv8O
+var _TestStringMap_value = &stAQ5
 
-var TopLevel = &sTopLevel
-var TopLevel_dialog = &sTopLevel_dialog
-var TopLevel_dialogList = &sTopLevel_dialogList
-var TopLevel_dialogMap = &sTopLevel_dialogMap
+var TopLevel = &sDLzK
+var TopLevel_dialog = &sniit
+var TopLevel_dialogList = &s6vYa
+var TopLevel_dialogMap = &sXOlq
 
-var FooEnum = &sFooEnum
-var FooEnum_FOO = &sFooEnum_FOO
-var FooEnum_BAZ = &sFooEnum_BAZ
-var FooEnum_BAR = &sFooEnum_BAR
-var FooEnum_ONE = &sFooEnum_ONE
-var FooEnum_ZERO = &sFooEnum_ZERO
+var FooEnum = &sSXlI
+var FooEnum_FOO = &sY1Lv
+var FooEnum_BAZ = &s68IA
+var FooEnum_BAR = &sSICO
+var FooEnum_ONE = &sacPN
+var FooEnum_ZERO = &s0L1Z
 
-var GreetingStruct = &sGreetingStruct
-var GreetingStruct_hi = &sGreetingStruct_hi
+var GreetingStruct = &smeJC
+var GreetingStruct_hi = &shcqu
 
-var _IntegerEnum = &s_IntegerEnum
-var _IntegerEnum_A = &s_IntegerEnum_A
-var _IntegerEnum_B = &s_IntegerEnum_B
-var _IntegerEnum_C = &s_IntegerEnum_C
+var _IntegerEnum = &soQc3
+var _IntegerEnum_A = &s6oA8
+var _IntegerEnum_B = &skq2P
+var _IntegerEnum_C = &sMW15
 
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
 
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
 
-var ContentTypeParametersInput = &sContentTypeParametersInput
-var ContentTypeParametersInput_value = &sContentTypeParametersInput_value
+var ContentTypeParametersInput = &s2lUQ
+var ContentTypeParametersInput_value = &sRfnH
 
-var ContentTypeParametersOutput = &sContentTypeParametersOutput
+var ContentTypeParametersOutput = &sQcCF
 
-var EmptyInputAndEmptyOutputInput = &sEmptyInputAndEmptyOutputInput
+var EmptyInputAndEmptyOutputInput = &s6rJu
 
-var EmptyInputAndEmptyOutputOutput = &sEmptyInputAndEmptyOutputOutput
+var EmptyInputAndEmptyOutputOutput = &sd3WG
 
-var EndpointWithHostLabelOperationInput = &sEndpointWithHostLabelOperationInput
-var EndpointWithHostLabelOperationInput_label = &sEndpointWithHostLabelOperationInput_label
+var EndpointWithHostLabelOperationInput = &soR5A
+var EndpointWithHostLabelOperationInput_label = &sjIKl
 
-var GreetingWithErrorsInput = &sGreetingWithErrorsInput
-var GreetingWithErrorsInput_greeting = &sGreetingWithErrorsInput_greeting
+var GreetingWithErrorsInput = &sT9XF
+var GreetingWithErrorsInput_greeting = &s2lMA
 
-var GreetingWithErrorsOutput = &sGreetingWithErrorsOutput
-var GreetingWithErrorsOutput_greeting = &sGreetingWithErrorsOutput_greeting
+var GreetingWithErrorsOutput = &sl7Z1
+var GreetingWithErrorsOutput_greeting = &sLFdX
 
-var JsonUnionsInput = &sJsonUnionsInput
-var JsonUnionsInput_contents = &sJsonUnionsInput_contents
+var JsonUnionsInput = &sDHgm
+var JsonUnionsInput_contents = &sHDui
 
-var JsonUnionsOutput = &sJsonUnionsOutput
-var JsonUnionsOutput_contents = &sJsonUnionsOutput_contents
+var JsonUnionsOutput = &srnOx
+var JsonUnionsOutput_contents = &sgGX5
 
-var NoInputAndOutputOutput = &sNoInputAndOutputOutput
+var NoInputAndOutputOutput = &sKvkQ
 
-var OperationWithDefaultsInput = &sOperationWithDefaultsInput
-var OperationWithDefaultsInput_defaults = &sOperationWithDefaultsInput_defaults
-var OperationWithDefaultsInput_clientOptionalDefaults = &sOperationWithDefaultsInput_clientOptionalDefaults
-var OperationWithDefaultsInput_topLevelDefault = &sOperationWithDefaultsInput_topLevelDefault
-var OperationWithDefaultsInput_otherTopLevelDefault = &sOperationWithDefaultsInput_otherTopLevelDefault
+var OperationWithDefaultsInput = &sAg0E
+var OperationWithDefaultsInput_defaults = &sosPq
+var OperationWithDefaultsInput_clientOptionalDefaults = &snRkw
+var OperationWithDefaultsInput_topLevelDefault = &s1Ggg
+var OperationWithDefaultsInput_otherTopLevelDefault = &sTLcA
 
-var OperationWithDefaultsOutput = &sOperationWithDefaultsOutput
-var OperationWithDefaultsOutput_defaultString = &sOperationWithDefaultsOutput_defaultString
-var OperationWithDefaultsOutput_defaultBoolean = &sOperationWithDefaultsOutput_defaultBoolean
-var OperationWithDefaultsOutput_defaultList = &sOperationWithDefaultsOutput_defaultList
-var OperationWithDefaultsOutput_defaultDocumentMap = &sOperationWithDefaultsOutput_defaultDocumentMap
-var OperationWithDefaultsOutput_defaultDocumentString = &sOperationWithDefaultsOutput_defaultDocumentString
-var OperationWithDefaultsOutput_defaultDocumentBoolean = &sOperationWithDefaultsOutput_defaultDocumentBoolean
-var OperationWithDefaultsOutput_defaultDocumentList = &sOperationWithDefaultsOutput_defaultDocumentList
-var OperationWithDefaultsOutput_defaultNullDocument = &sOperationWithDefaultsOutput_defaultNullDocument
-var OperationWithDefaultsOutput_defaultTimestamp = &sOperationWithDefaultsOutput_defaultTimestamp
-var OperationWithDefaultsOutput_defaultBlob = &sOperationWithDefaultsOutput_defaultBlob
-var OperationWithDefaultsOutput_defaultByte = &sOperationWithDefaultsOutput_defaultByte
-var OperationWithDefaultsOutput_defaultShort = &sOperationWithDefaultsOutput_defaultShort
-var OperationWithDefaultsOutput_defaultInteger = &sOperationWithDefaultsOutput_defaultInteger
-var OperationWithDefaultsOutput_defaultLong = &sOperationWithDefaultsOutput_defaultLong
-var OperationWithDefaultsOutput_defaultFloat = &sOperationWithDefaultsOutput_defaultFloat
-var OperationWithDefaultsOutput_defaultDouble = &sOperationWithDefaultsOutput_defaultDouble
-var OperationWithDefaultsOutput_defaultMap = &sOperationWithDefaultsOutput_defaultMap
-var OperationWithDefaultsOutput_defaultEnum = &sOperationWithDefaultsOutput_defaultEnum
-var OperationWithDefaultsOutput_defaultIntEnum = &sOperationWithDefaultsOutput_defaultIntEnum
-var OperationWithDefaultsOutput_emptyString = &sOperationWithDefaultsOutput_emptyString
-var OperationWithDefaultsOutput_falseBoolean = &sOperationWithDefaultsOutput_falseBoolean
-var OperationWithDefaultsOutput_emptyBlob = &sOperationWithDefaultsOutput_emptyBlob
-var OperationWithDefaultsOutput_zeroByte = &sOperationWithDefaultsOutput_zeroByte
-var OperationWithDefaultsOutput_zeroShort = &sOperationWithDefaultsOutput_zeroShort
-var OperationWithDefaultsOutput_zeroInteger = &sOperationWithDefaultsOutput_zeroInteger
-var OperationWithDefaultsOutput_zeroLong = &sOperationWithDefaultsOutput_zeroLong
-var OperationWithDefaultsOutput_zeroFloat = &sOperationWithDefaultsOutput_zeroFloat
-var OperationWithDefaultsOutput_zeroDouble = &sOperationWithDefaultsOutput_zeroDouble
+var OperationWithDefaultsOutput = &sXabP
+var OperationWithDefaultsOutput_defaultString = &sfTPI
+var OperationWithDefaultsOutput_defaultBoolean = &sPHj5
+var OperationWithDefaultsOutput_defaultList = &sk5GS
+var OperationWithDefaultsOutput_defaultDocumentMap = &sJ5LL
+var OperationWithDefaultsOutput_defaultDocumentString = &s5ujh
+var OperationWithDefaultsOutput_defaultDocumentBoolean = &siH3Y
+var OperationWithDefaultsOutput_defaultDocumentList = &sqeE2
+var OperationWithDefaultsOutput_defaultNullDocument = &smxlm
+var OperationWithDefaultsOutput_defaultTimestamp = &sMWJS
+var OperationWithDefaultsOutput_defaultBlob = &s4kCT
+var OperationWithDefaultsOutput_defaultByte = &sRcun
+var OperationWithDefaultsOutput_defaultShort = &shLRE
+var OperationWithDefaultsOutput_defaultInteger = &sBhkR
+var OperationWithDefaultsOutput_defaultLong = &ssPKN
+var OperationWithDefaultsOutput_defaultFloat = &sgUGq
+var OperationWithDefaultsOutput_defaultDouble = &sV1m6
+var OperationWithDefaultsOutput_defaultMap = &srkY1
+var OperationWithDefaultsOutput_defaultEnum = &s5afP
+var OperationWithDefaultsOutput_defaultIntEnum = &s3wnl
+var OperationWithDefaultsOutput_emptyString = &s2HlS
+var OperationWithDefaultsOutput_falseBoolean = &sZsGI
+var OperationWithDefaultsOutput_emptyBlob = &sygWZ
+var OperationWithDefaultsOutput_zeroByte = &s0unx
+var OperationWithDefaultsOutput_zeroShort = &sXayS
+var OperationWithDefaultsOutput_zeroInteger = &sl2dH
+var OperationWithDefaultsOutput_zeroLong = &sitpy
+var OperationWithDefaultsOutput_zeroFloat = &s4ks2
+var OperationWithDefaultsOutput_zeroDouble = &sL5o2
 
-var OperationWithNestedStructureInput = &sOperationWithNestedStructureInput
-var OperationWithNestedStructureInput_topLevel = &sOperationWithNestedStructureInput_topLevel
+var OperationWithNestedStructureInput = &sRHDu
+var OperationWithNestedStructureInput_topLevel = &sEZ5B
 
-var OperationWithNestedStructureOutput = &sOperationWithNestedStructureOutput
-var OperationWithNestedStructureOutput_dialog = &sOperationWithNestedStructureOutput_dialog
-var OperationWithNestedStructureOutput_dialogList = &sOperationWithNestedStructureOutput_dialogList
-var OperationWithNestedStructureOutput_dialogMap = &sOperationWithNestedStructureOutput_dialogMap
+var OperationWithNestedStructureOutput = &syLF8
+var OperationWithNestedStructureOutput_dialog = &sRz9O
+var OperationWithNestedStructureOutput_dialogList = &shIS4
+var OperationWithNestedStructureOutput_dialogMap = &szfxJ
 
-var OperationWithRequiredMembersOutput = &sOperationWithRequiredMembersOutput
-var OperationWithRequiredMembersOutput_requiredString = &sOperationWithRequiredMembersOutput_requiredString
-var OperationWithRequiredMembersOutput_requiredBoolean = &sOperationWithRequiredMembersOutput_requiredBoolean
-var OperationWithRequiredMembersOutput_requiredList = &sOperationWithRequiredMembersOutput_requiredList
-var OperationWithRequiredMembersOutput_requiredTimestamp = &sOperationWithRequiredMembersOutput_requiredTimestamp
-var OperationWithRequiredMembersOutput_requiredBlob = &sOperationWithRequiredMembersOutput_requiredBlob
-var OperationWithRequiredMembersOutput_requiredByte = &sOperationWithRequiredMembersOutput_requiredByte
-var OperationWithRequiredMembersOutput_requiredShort = &sOperationWithRequiredMembersOutput_requiredShort
-var OperationWithRequiredMembersOutput_requiredInteger = &sOperationWithRequiredMembersOutput_requiredInteger
-var OperationWithRequiredMembersOutput_requiredLong = &sOperationWithRequiredMembersOutput_requiredLong
-var OperationWithRequiredMembersOutput_requiredFloat = &sOperationWithRequiredMembersOutput_requiredFloat
-var OperationWithRequiredMembersOutput_requiredDouble = &sOperationWithRequiredMembersOutput_requiredDouble
-var OperationWithRequiredMembersOutput_requiredMap = &sOperationWithRequiredMembersOutput_requiredMap
+var OperationWithRequiredMembersOutput = &sPmoF
+var OperationWithRequiredMembersOutput_requiredString = &siftl
+var OperationWithRequiredMembersOutput_requiredBoolean = &sI2aX
+var OperationWithRequiredMembersOutput_requiredList = &sJC6V
+var OperationWithRequiredMembersOutput_requiredTimestamp = &ssEkX
+var OperationWithRequiredMembersOutput_requiredBlob = &s000a
+var OperationWithRequiredMembersOutput_requiredByte = &sapfM
+var OperationWithRequiredMembersOutput_requiredShort = &syDZM
+var OperationWithRequiredMembersOutput_requiredInteger = &sL8FE
+var OperationWithRequiredMembersOutput_requiredLong = &sCdOv
+var OperationWithRequiredMembersOutput_requiredFloat = &sdx78
+var OperationWithRequiredMembersOutput_requiredDouble = &stvuZ
+var OperationWithRequiredMembersOutput_requiredMap = &saeBR
 
-var OperationWithRequiredMembersWithDefaultsOutput = &sOperationWithRequiredMembersWithDefaultsOutput
-var OperationWithRequiredMembersWithDefaultsOutput_requiredString = &sOperationWithRequiredMembersWithDefaultsOutput_requiredString
-var OperationWithRequiredMembersWithDefaultsOutput_requiredBoolean = &sOperationWithRequiredMembersWithDefaultsOutput_requiredBoolean
-var OperationWithRequiredMembersWithDefaultsOutput_requiredList = &sOperationWithRequiredMembersWithDefaultsOutput_requiredList
-var OperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp = &sOperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp
-var OperationWithRequiredMembersWithDefaultsOutput_requiredBlob = &sOperationWithRequiredMembersWithDefaultsOutput_requiredBlob
-var OperationWithRequiredMembersWithDefaultsOutput_requiredByte = &sOperationWithRequiredMembersWithDefaultsOutput_requiredByte
-var OperationWithRequiredMembersWithDefaultsOutput_requiredShort = &sOperationWithRequiredMembersWithDefaultsOutput_requiredShort
-var OperationWithRequiredMembersWithDefaultsOutput_requiredInteger = &sOperationWithRequiredMembersWithDefaultsOutput_requiredInteger
-var OperationWithRequiredMembersWithDefaultsOutput_requiredLong = &sOperationWithRequiredMembersWithDefaultsOutput_requiredLong
-var OperationWithRequiredMembersWithDefaultsOutput_requiredFloat = &sOperationWithRequiredMembersWithDefaultsOutput_requiredFloat
-var OperationWithRequiredMembersWithDefaultsOutput_requiredDouble = &sOperationWithRequiredMembersWithDefaultsOutput_requiredDouble
-var OperationWithRequiredMembersWithDefaultsOutput_requiredMap = &sOperationWithRequiredMembersWithDefaultsOutput_requiredMap
-var OperationWithRequiredMembersWithDefaultsOutput_requiredEnum = &sOperationWithRequiredMembersWithDefaultsOutput_requiredEnum
-var OperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum = &sOperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum
+var OperationWithRequiredMembersWithDefaultsOutput = &ssRcY
+var OperationWithRequiredMembersWithDefaultsOutput_requiredString = &s6UjG
+var OperationWithRequiredMembersWithDefaultsOutput_requiredBoolean = &slPdX
+var OperationWithRequiredMembersWithDefaultsOutput_requiredList = &sIJd6
+var OperationWithRequiredMembersWithDefaultsOutput_requiredTimestamp = &s9ZZg
+var OperationWithRequiredMembersWithDefaultsOutput_requiredBlob = &sSI4w
+var OperationWithRequiredMembersWithDefaultsOutput_requiredByte = &s2Ln0
+var OperationWithRequiredMembersWithDefaultsOutput_requiredShort = &skeVq
+var OperationWithRequiredMembersWithDefaultsOutput_requiredInteger = &sZ00C
+var OperationWithRequiredMembersWithDefaultsOutput_requiredLong = &snBdS
+var OperationWithRequiredMembersWithDefaultsOutput_requiredFloat = &s6VF8
+var OperationWithRequiredMembersWithDefaultsOutput_requiredDouble = &sDAin
+var OperationWithRequiredMembersWithDefaultsOutput_requiredMap = &suHG5
+var OperationWithRequiredMembersWithDefaultsOutput_requiredEnum = &syjtx
+var OperationWithRequiredMembersWithDefaultsOutput_requiredIntEnum = &sQ8it
 
-var PutWithContentEncodingInput = &sPutWithContentEncodingInput
-var PutWithContentEncodingInput_encoding = &sPutWithContentEncodingInput_encoding
-var PutWithContentEncodingInput_data = &sPutWithContentEncodingInput_data
+var PutWithContentEncodingInput = &sCiw6
+var PutWithContentEncodingInput_encoding = &srNSf
+var PutWithContentEncodingInput_data = &sSdxk
 
-var SimpleScalarPropertiesInput = &sSimpleScalarPropertiesInput
-var SimpleScalarPropertiesInput_floatValue = &sSimpleScalarPropertiesInput_floatValue
-var SimpleScalarPropertiesInput_doubleValue = &sSimpleScalarPropertiesInput_doubleValue
+var SimpleScalarPropertiesInput = &sJEOU
+var SimpleScalarPropertiesInput_floatValue = &sFURD
+var SimpleScalarPropertiesInput_doubleValue = &swX9s
 
-var SimpleScalarPropertiesOutput = &sSimpleScalarPropertiesOutput
-var SimpleScalarPropertiesOutput_floatValue = &sSimpleScalarPropertiesOutput_floatValue
-var SimpleScalarPropertiesOutput_doubleValue = &sSimpleScalarPropertiesOutput_doubleValue
+var SimpleScalarPropertiesOutput = &srkqL
+var SimpleScalarPropertiesOutput_floatValue = &sKTON
+var SimpleScalarPropertiesOutput_doubleValue = &skpB7
 
-var JsonRpc10 = &smithy.ServiceSchema{Schema: &s_JsonRpc10, Version: "2020-07-14"}
+var JsonRpc10 = &smithy.ServiceSchema{Schema: &stTiT, Version: "2020-07-14"}
